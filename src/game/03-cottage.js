@@ -379,16 +379,36 @@ function renderBooks(){
   const shelves=['currently-reading','to-read','read'].concat([...new Set(L.map(b=>b.sh))].filter(x=>!['currently-reading','to-read','read'].includes(x)));
   shelves.forEach(sh=>{
     const arr=L.filter(b=>b.sh===sh).sort((a,b)=>sh==='read'?(b.dr||b.da)-(a.dr||a.da):b.da-a.da);
-    if(!arr.length&&sh!=='currently-reading')return;
-    const sec=document.createElement('section');sec.className='shelf';
+    if(!arr.length&&!['currently-reading','to-read','read'].includes(sh))return;
+    if(!arr.length&&!own&&sh!=='currently-reading')return;
+    const sec=document.createElement('section');sec.className='shelf';sec.dataset.sh=sh;
     const hd=document.createElement('div');hd.className='shh';
     const n=document.createElement('b');n.textContent=shelfName(sh);const c=document.createElement('span');c.textContent=arr.length===1?'1 book':arr.length+' books';
     hd.appendChild(n);hd.appendChild(c);sec.appendChild(hd);
     const row=document.createElement('div');row.className='srow';
-    if(!arr.length){const m=document.createElement('div');m.className='sempty';m.textContent='Nothing here right now.';row.appendChild(m);}
-    arr.slice(0,250).forEach(bk=>{const sl=document.createElement('div');sl.className='slot';const el=bookEl(bk);el.onclick=()=>{bkOpen=bk;renderBooks();list.scrollTop=0;};sl.appendChild(el);row.appendChild(sl);});
+    if(!arr.length){const m=document.createElement('div');m.className='sempty';m.textContent=own?'Nothing here yet. Drag a book here.':'Nothing here right now.';row.appendChild(m);}
+    arr.slice(0,250).forEach(bk=>{const sl=document.createElement('div');sl.className='slot';const el=bookEl(bk);el.onclick=()=>{if(bkDragged)return;bkOpen=bk;renderBooks();list.scrollTop=0;};if(own)bkDraggable(el,bk,list);sl.appendChild(el);row.appendChild(sl);});
     sec.appendChild(row);list.appendChild(sec);
   });
+}
+/* drag a book onto another shelf (mouse and touch) */
+let bkDragged=false;
+function bkMoveTo(bk,sh){if(bk.sh===sh)return;bk.sh=sh;if(sh==='read')bk.dr=Date.now();if(sh==='currently-reading')bk.da=Date.now();saveBooks();renderBooks();try{Sfx.click();}catch(e){}}
+function bkDraggable(el,bk,list){
+  el.addEventListener('pointerdown',e=>{if(e.button)return;const x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect();let ghost=null,over=null,scr=0;bkDragged=false;
+    const shelfAt=(x,y)=>{if(ghost)ghost.style.visibility='hidden';const h=document.elementFromPoint(x,y);if(ghost)ghost.style.visibility='';return h&&h.closest?h.closest('#booksM .shelf'):null;};
+    const move=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;
+      if(!ghost){if(Math.hypot(dx,dy)<6)return;bkDragged=true;ghost=el.cloneNode(true);ghost.classList.add('bkghost');ghost.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:30;pointer-events:none`;
+        document.body.appendChild(ghost);el.classList.add('bkfrom');try{el.setPointerCapture(ev.pointerId);}catch(x){}}
+      ghost.style.transform=`translate(${dx}px,${dy}px) rotate(${clamp(dx*.05,-8,8)}deg)`;
+      const s=shelfAt(ev.clientX,ev.clientY);if(s!==over){if(over)over.classList.remove('drop');over=s&&s.dataset.sh!==bk.sh?s:null;if(over)over.classList.add('drop');}
+      // scroll the list when dragging near its top or bottom edge
+      const lr=list.getBoundingClientRect();scr=ev.clientY<lr.top+40?-8:ev.clientY>lr.bottom-40?8:0;ev.preventDefault();};
+    const tick=setInterval(()=>{if(scr)list.scrollTop+=scr;},16);
+    const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);clearInterval(tick);
+      el.classList.remove('bkfrom');if(ghost)ghost.remove();if(over){over.classList.remove('drop');if(ev.type==='pointerup')bkMoveTo(bk,over.dataset.sh);}
+      setTimeout(()=>{bkDragged=false;},0);};
+    addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);});
 }
 function renderBook(bk,own,list){
   const wrap=document.createElement('div');wrap.className='bkd';

@@ -1048,3 +1048,8 @@
 #quizM .qgent{text-align:center;font-size:13px;color:#8a7f72;margin-top:6px}
 body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;transition:opacity .3s}
 #gxHud,#isleHud{transition:opacity .4s}
+
+#booksM .shelf .bk3{touch-action:none}
+#booksM .shelf.drop .srow{outline:3px dashed #c98a1e;outline-offset:2px;background-color:rgba(242,201,76,.12)}
+.bk3.bkfrom{opacity:.3}
+.bk3.bkghost{filter:drop-shadow(4px 6px 0 rgba(42,36,48,.25));cursor:grabbing}

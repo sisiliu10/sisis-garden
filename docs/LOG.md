@@ -23,5 +23,7 @@ Newest on top. A few lines per session: built, decided, assumed.
   and sends 15 old ones to avoid (shorter prompt, faster).
 - Boat trips (07-voyage.js): walk to a boat, hop in, it sails off, screen goes dark, the boat glides up to the
   other island and you hop out. Both ways (big island <-> small islands). Input is paused during the trip.
+- Bookshelf: drag a book onto another shelf (mouse and touch), the target shelf lights up; the three main
+  shelves always show for the owner so there is somewhere to drop. A plain tap still opens the book.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
