@@ -11,7 +11,10 @@ const HOBJ=[
   {x:174,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[156,12,192,68]},
 ];
 function roomOrigin(){RX=Math.floor((W-RW)/2);RY=Math.max(52,Math.floor((H-RH)/2)+6);}
+// Christmas in the cottage: from 25 November to 6 January
+function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
+  if(xmasOn()&&x>164&&x<194&&y>112&&y<134) return true;
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
@@ -111,6 +114,7 @@ function renderHouse(t){
   if(nt>.3){[[107,14],[113,18],[124,13],[131,17],[128,24],[109,24]].forEach(([a,b])=>R(a,b,1,1,'#ffffff'));R(126,15,3,3,'#fff3c8');}
   if(nt<.3){R(108,15,7,2,'#ffffff');R(110,14,4,1,'#ffffff');R(124,19,6,2,'#ffffff');}
   R(119,11,2,24,'#ffffff');R(104,21,32,2,'#ffffff');R(100,37,40,2,'#e2d0ac');
+  if(xmasOn())drawXmasWall(t,nt);
   // sticky notes + a small frame
   R(80,16,5,5,'#f6d860');R(86,20,5,5,'#9fc4ef');R(82,24,5,5,'#f4a7b9');
   // rug
@@ -121,6 +125,7 @@ function renderHouse(t){
   // furniture + avatar, depth-sorted
   const myLook=me().look, blink=(t%4)<.12;
   const list=[
+    ...(xmasOn()?[{y:132,d:()=>drawXmasTree(t)},{y:76.5,d:()=>drawCandle(93,52,t)}]:[]),
     {y:66,d:()=>{ // bookshelf
       R(6,18,28,48,'#6a3f27');R(7,19,26,46,'#8a5a36');R(9,21,22,42,'#5a3420');
       [34,46].forEach(sy=>R(9,sy,22,2,'#8a5a36'));
@@ -365,3 +370,36 @@ function openDash(){
   dashM.classList.add('show');
 }
 
+
+/* ---------- Christmas decorations ---------- */
+const XL=['#e8443a','#f2c94c','#4fb3e8','#7cf08a','#ff9ad5'];
+function drawXmasWall(t,nt){
+  // fairy lights along the top of the wall
+  for(let x=0;x<RW;x++){const y=4+Math.round(Math.sin(Math.PI*((x%49)/49))*4);R(x,y,1,1,'#3f6a3a');}
+  for(let i=0;i<24;i++){const x=4+i*8,y=4+Math.round(Math.sin(Math.PI*((x%49)/49))*4)+1,on=(Math.floor(t*2.2)+i)%3!==0,c=XL[i%XL.length];
+    R(x,y,2,2,on?c:shade(c,-.45));if(on){g.globalAlpha=.25;R(x-1,y-1,4,4,c);g.globalAlpha=1;}}
+  // a wreath with a red bow next to the window
+  const cx=148,cy=21;for(let a=0;a<24;a++){const an=a/24*6.283,x=Math.round(cx+Math.cos(an)*6),y=Math.round(cy+Math.sin(an)*6);R(x-1,y-1,3,3,a%2?'#2f7a3a':'#3f9a44');}
+  [[0,-6],[5,-3],[-5,-3],[4,4],[-4,4]].forEach(([a,b],i)=>R(cx+a,cy+b,1,1,i%2?'#e8443a':'#f2c94c'));
+  R(cx-3,cy+5,2,2,'#e8443a');R(cx+2,cy+5,2,2,'#e8443a');R(cx-1,cy+5,2,2,'#b83a30');R(cx-2,cy+7,1,2,'#e8443a');R(cx+2,cy+7,1,2,'#e8443a');
+  // snow falling outside the window, snow on the sill
+  for(let i=0;i<10;i++){const x=104+((i*7+Math.floor(t*3+i))%32),y=11+((Math.floor(t*9)+i*5)%24);if(!(x>=119&&x<=120)&&!(y>=21&&y<=22))R(x,y,1,1,'#ffffff');}
+  R(104,33,32,2,'#ffffff');R(100,36,40,1,'#ffffff');R(104,11,2,2,'#e8f4ff');R(134,11,2,2,'#e8f4ff');
+}
+function drawCandle(x,y,t){R(x-1,y-8,3,8,'#fff6e0');R(x-1,y-8,1,8,'#e8dcc0');R(x-2,y,5,1,'#c9962a');const f=Math.floor(t*8)%2;R(x,y-10-f,1,2,'#f2c94c');R(x,y-9,1,1,'#ff9a3c');
+  g.globalAlpha=.16;disc(x,y-9,6,'#fff2b0');g.globalAlpha=1;}
+function drawXmasTree(t){
+  const x=179,y=132;
+  ell(x,y+1,12,2,'rgba(40,30,20,.25)');R(x-2,y-6,4,6,'#6b4a2e');
+  // presents under the tree
+  R(x-13,y-5,8,6,'#e8443a');R(x-10,y-5,2,6,'#f2c94c');R(x-13,y-3,8,1,'#f2c94c');R(x-11,y-7,1,2,'#f2c94c');R(x-9,y-7,1,2,'#f2c94c');
+  R(x+6,y-4,7,5,'#4f7fe0');R(x+9,y-4,1,5,'#ffffff');R(x+6,y-2,7,1,'#ffffff');
+  // three layers of branches
+  [[y-6,13,10],[y-15,10,9],[y-23,7,8]].forEach(([by,hw,h])=>{for(let r=0;r<h;r++){const w=Math.round(hw*(r+1)/h);R(x-w,by-h+r,w*2+1,1,r%3===2?'#2f7a3a':'#3f9a44');R(x-w,by-h+r,Math.max(1,Math.round(w*.6)),1,'#2f7a3a');}});
+  // gold garland and blinking baubles
+  [[-8,-9],[-5,-10],[-2,-11],[1,-12],[4,-13],[7,-14],[-5,-19],[-2,-20],[1,-21],[4,-22]].forEach(([a,b])=>R(x+a,y+b,2,1,'#f2c94c'));
+  [[-9,-8],[6,-8],[-3,-15],[5,-17],[-5,-24],[2,-27],[-9,-13],[8,-12],[-1,-30]].forEach(([a,b],i)=>{const on=(Math.floor(t*2)+i)%3!==0,c=XL[i%XL.length];R(x+a,y+b,2,2,on?c:shade(c,-.4));});
+  // star on top
+  const st=y-36,gl=.3+.2*Math.sin(t*3);g.globalAlpha=gl;disc(x,st,5,'#fff2b0');g.globalAlpha=1;
+  R(x,st-3,1,7,'#f2c94c');R(x-3,st,7,1,'#f2c94c');R(x-1,st-1,3,3,'#f2c94c');R(x,st,1,1,'#fff6c0');
+}
