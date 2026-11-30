@@ -5745,8 +5745,11 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 const SLC=document.createElement('canvas');SLC.width=48;SLC.height=48;const slx=SLC.getContext('2d');
 function drawRiderSlide(x,y,look,t,pass){
   slx.clearRect(0,0,48,48);const keep=X;X=slx;
-  try{drawAlpaca(24,40,-1,0,t,true);if(pass)drawAvatar(slx,30,36,pass.look,{sit:true,ride:true,shadow:false,t});drawAvatar(slx,25,36,look,{sit:true,ride:true,shadow:false,happy:true,t});R(23,32,4,2,'#e8506c');}finally{X=keep;}
-  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40;for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+Math.round(k*(c-24)),1,48);
+  try{drawAlpaca(24,40,-1,0,t,true);R(23,32,4,2,'#e8506c');}finally{X=keep;}
+  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40,off=c=>Math.round(k*(c-24));for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+off(c),1,48);
+  // the riders stay upright, only the alpaca leans
+  if(pass)drawAvatar(g,x0+30,y0+36+off(30),pass.look,{sit:true,ride:true,shadow:false,t});
+  drawAvatar(g,x0+25,y0+36+off(25),look,{sit:true,ride:true,shadow:false,happy:true,t});
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
@@ -7310,7 +7313,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796036016"></script>
+<script src="config.js?v=1796036271"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7341,7 +7344,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 11:53';
+  const BUILD = '30.11. 11:57';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -7696,7 +7699,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 11:53';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 11:57';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

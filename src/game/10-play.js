@@ -145,8 +145,11 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 const SLC=document.createElement('canvas');SLC.width=48;SLC.height=48;const slx=SLC.getContext('2d');
 function drawRiderSlide(x,y,look,t,pass){
   slx.clearRect(0,0,48,48);const keep=X;X=slx;
-  try{drawAlpaca(24,40,-1,0,t,true);if(pass)drawAvatar(slx,30,36,pass.look,{sit:true,ride:true,shadow:false,t});drawAvatar(slx,25,36,look,{sit:true,ride:true,shadow:false,happy:true,t});R(23,32,4,2,'#e8506c');}finally{X=keep;}
-  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40;for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+Math.round(k*(c-24)),1,48);
+  try{drawAlpaca(24,40,-1,0,t,true);R(23,32,4,2,'#e8506c');}finally{X=keep;}
+  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40,off=c=>Math.round(k*(c-24));for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+off(c),1,48);
+  // the riders stay upright, only the alpaca leans
+  if(pass)drawAvatar(g,x0+30,y0+36+off(30),pass.look,{sit:true,ride:true,shadow:false,t});
+  drawAvatar(g,x0+25,y0+36+off(25),look,{sit:true,ride:true,shadow:false,happy:true,t});
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
