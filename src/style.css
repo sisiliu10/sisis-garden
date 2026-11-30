@@ -1080,3 +1080,9 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .fptx span{font-size:12px;line-height:16px;color:#8a6a58}
 .fpst{font-size:11px;line-height:14px;color:#5e9a4a;white-space:nowrap}
 .fpnone{font-size:13px;color:#8a6a58}
+/* friend book: just the avatar and the name, no photo frame */
+.apol,.apol:hover,.apol.sel{background:none;box-shadow:none!important}
+.apol .ph{background:none!important;aspect-ratio:auto;height:auto;overflow:visible}
+.apol .ph canvas,.apols .apol .ph canvas{width:32px;height:48px;margin:0}
+.apol:hover .ph canvas{transform:translateY(-2px)}
+.apol.sel b{color:#5e8a4a;text-decoration:underline;text-underline-offset:3px}
