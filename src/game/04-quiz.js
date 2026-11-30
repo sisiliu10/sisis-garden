@@ -318,14 +318,15 @@ function qNew(ph,top,qs,ck){const now=Date.now();qMine={id:'q'+now.toString(36)+
 function qCanStart(){return qOpen&&!qOpenRounds(Date.now()).length;}
 function qStartCat(cat){if(!qCanStart())return;Sfx.click();qNew('play',QCAT_NAME[cat]||'Gemischt',qPick(cat),cat);}
 async function qStartTopic(t){
-  t=String(t||'').trim().slice(0,60);if(!t||!qCanStart())return;
+  t=String(t||'').trim().slice(0,60);if(!t)return;
+  if(!qCanStart()){qErr='Gerade läuft noch eine Runde. Warte, bis sie fertig ist.';qRender(true);return;}
   const make=window.__quiz&&window.__quiz.make;if(!make){qErr='Eigene Themen gehen hier gerade nicht. Nimm eine Kategorie.';qRender(true);return;}
   Sfx.click();qNew('gen',t);const id=qMine.id;
   const r=await Promise.race([make({topic:t,level:'mittel',n:Q_N,avoid:qAsked.slice(-20)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
   if(!qMine||qMine.id!==id)return;
   const ok=x=>x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(v=>String(v).trim())&&new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===3&&Number.isInteger(x.a)&&x.a>=0&&x.a<3;
   const qs=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
-  if(qs.length<4){qMine=null;qPub();qErr=r&&r.error==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':'Dazu kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.';qRender(true);return;}
+  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':why==='auth'?'Deine Anmeldung ist abgelaufen. Lade die Seite neu, dann klappt es.':why==='net'||why==='slow'?'Keine Verbindung zum Fragen-Server. Nochmal versuchen.':'Zu „'+t+'“ kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.';qRender(true);return;}
   qs.forEach(q=>qAsked.push(q[0]));try{localStorage.setItem('garden-quiz-asked',JSON.stringify(qAsked.slice(-30)));}catch(e){}
   qMine.qs=qs;qMine.ph='play';qMine.t0=Date.now()+Q_LEAD;qPub();qTick();
 }

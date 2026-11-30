@@ -301,11 +301,21 @@
   window.__quiz = {
     // the server already tries several models, so one call is enough
     async make(o) {
-      try {
-        const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'quiz', topic: String(o.topic || '').slice(0, 80), level: o.level, n: o.n, avoid: (o.avoid || []).slice(-30) } });
-        if (error) return { error: 'net' };
-        return data || { error: 'net' };
-      } catch (e) { return { error: 'net' }; }
+      const body = { kind: 'quiz', topic: String(o.topic || '').slice(0, 80), level: o.level, n: o.n, avoid: (o.avoid || []).slice(-30) };
+      // one retry: after a dropped connection, or with a fresh login token when the old one was refused
+      for (let k = 0; k < 2; k++) {
+        let status = 0;
+        try {
+          const { data, error } = await sb.functions.invoke('agents', { body });
+          if (!error) return data || { error: 'net' };
+          status = (error.context && error.context.status) || 0;
+          console.warn('[garden] quiz', status, error.message || error);
+        } catch (e) { console.warn('[garden] quiz', e); }
+        if (k) return { error: status === 401 ? 'auth' : 'net' };
+        if (status === 401) { try { await sb.auth.refreshSession(); } catch (e) {} }
+        else await new Promise(r => setTimeout(r, 900));
+      }
+      return { error: 'net' };
     },
   };
 
