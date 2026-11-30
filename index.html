@@ -1102,12 +1102,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .apol:hover .ph canvas{transform:translateY(-2px)}
 .apol.sel b{color:#5e8a4a;text-decoration:underline;text-underline-offset:3px}
 
-/* ---- cosy polish: clock, menus (warm cream, muted lavender, dusty pink, walnut) ---- */
-.clock{display:inline-flex;align-items:center;gap:7px;font-family:"Pixelify Sans",sans-serif;font-size:13px;line-height:18px;font-weight:600;color:#4a2e20;background:#fbf1dc;border:2px solid #4a2e20;box-shadow:2px 2px 0 rgba(74,46,32,.3);padding:3px 9px 3px 7px;white-space:nowrap}
-.clock svg{display:block}
-.clock #clkT{font-family:Silkscreen,monospace;font-size:12px;color:#8f7fae}
-@media (max-width:560px){.clock{font-size:12px;padding:3px 7px 3px 6px;gap:5px}.clock #clkT{font-size:11px}}
-@media (max-width:560px){body.inhouse .hud.l{top:46px;bottom:auto;align-items:center}}
+/* ---- cosy polish: menus (warm cream, muted lavender, dusty pink, walnut) ---- */
 .modal .panel{background-color:#fdf6e8;border:3px solid #4a2e20;box-shadow:inset 0 0 0 3px #fbf1dc,inset 0 0 0 5px #e8c9d0,6px 6px 0 rgba(74,46,32,.28);
   background-image:linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae),linear-gradient(#d9a0ae,#d9a0ae);
   background-size:6px 6px;background-repeat:no-repeat;background-position:7px 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px)}
@@ -1998,7 +1993,7 @@ const HOBJ=[
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil((innerWidth<=560?84:56)/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
+function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -7868,35 +7863,16 @@ async function loadChat(){
 }
 function toggleChatLog(on){chatLogEl.classList.toggle('show',on);if(on){chatList.dataset.seen='';renderChat();loadChat();}}
 
-/* ================= cosy polish: clock, focus brackets, light and shadow in the cottage =================
+/* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
 
-/* ---- the clock: date and time, upper left ---- */
-const clockEl=document.createElement('div');clockEl.className='clock';clockEl.setAttribute('aria-label','Datum und Uhrzeit');
-clockEl.innerHTML='<svg id="clkI" viewBox="0 0 7 7" width="14" height="14" shape-rendering="crispEdges"></svg><span id="clkD"></span><span id="clkT"></span>';
-document.querySelector('.hud.l').prepend(clockEl);
-const CLK_WD=['So','Mo','Di','Mi','Do','Fr','Sa'],CLK_MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const CLK_SUN=PX(["...y...",".y.y.y.","..yyy..","yyyyyyy","..yyy..",".y.y.y.","...y..."],{y:'#e8b830'});
-const CLK_MOON=PX(["..mmm..",".mm....","mm.....","mm.....","mm.....",".mm....","..mmm.."],{m:'#8f7fae'});
-function paintClock(){const d=new Date(),night=(typeof skyState==='function'?skyState().night:0)>.5;
-  document.getElementById('clkI').innerHTML=night?CLK_MOON:CLK_SUN;
-  document.getElementById('clkD').textContent=CLK_WD[d.getDay()]+' '+d.getDate()+'. '+CLK_MO[d.getMonth()];
-  document.getElementById('clkT').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-paintClock();setInterval(paintClock,10000);
-
-// in the cottage the clock row moves to the top on phones
-setInterval(()=>document.body.classList.toggle('inhouse',scene==='house'&&started),250);
-
-/* ---- focus brackets: around the furniture you point at (desktop) or stand next to ---- */
+/* ---- pointing at furniture on desktop shows a hand cursor ---- */
 let houseHover=null;
 cvs.addEventListener('pointermove',e=>{if(scene!=='house'){houseHover=null;return;}const lx=e.clientX/S-RX,ly=e.clientY/S-RY;
   houseHover=HOBJ.find(o=>(!o.own||!visiting)&&lx>o.box[0]&&lx<o.box[2]&&ly>o.box[1]&&ly<o.box[3])||null;cvs.style.cursor=houseHover?'pointer':'';});
 cvs.addEventListener('pointerleave',()=>{houseHover=null;cvs.style.cursor='';});
-function drawHouseFocus(t){const o=houseHover||houseNear;if(!o||!o.box||napping)return;
-  const [a,b,c,d]=o.box,p=Math.round((Math.sin(t*3)+1)*.5),x0=a-1-p,y0=b-1-p,x1=c+p,y1=d+p,L=4;
-  const br=(col,o2)=>{[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,sx,sy])=>{R(Math.min(x,x+sx*(L-1))+o2,y+o2,L,1,col);R(x+o2,Math.min(y,y+sy*(L-1))+o2,1,L,col);});};
-  br('rgba(42,36,48,.45)',1);br(PAL.cream,0);}
+function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
 
 /* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */
 function drawHouseShadows(){g.globalAlpha=.16;
@@ -8260,7 +8236,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796080788"></script>
+<script src="config.js?v=1796080889"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8291,7 +8267,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 00:19';
+  const BUILD = '01.12. 00:21';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8673,7 +8649,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:21';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

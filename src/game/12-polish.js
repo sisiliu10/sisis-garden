@@ -1,32 +1,13 @@
-/* ================= cosy polish: clock, focus brackets, light and shadow in the cottage =================
+/* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
 
-/* ---- the clock: date and time, upper left ---- */
-const clockEl=document.createElement('div');clockEl.className='clock';clockEl.setAttribute('aria-label','Datum und Uhrzeit');
-clockEl.innerHTML='<svg id="clkI" viewBox="0 0 7 7" width="14" height="14" shape-rendering="crispEdges"></svg><span id="clkD"></span><span id="clkT"></span>';
-document.querySelector('.hud.l').prepend(clockEl);
-const CLK_WD=['So','Mo','Di','Mi','Do','Fr','Sa'],CLK_MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const CLK_SUN=PX(["...y...",".y.y.y.","..yyy..","yyyyyyy","..yyy..",".y.y.y.","...y..."],{y:'#e8b830'});
-const CLK_MOON=PX(["..mmm..",".mm....","mm.....","mm.....","mm.....",".mm....","..mmm.."],{m:'#8f7fae'});
-function paintClock(){const d=new Date(),night=(typeof skyState==='function'?skyState().night:0)>.5;
-  document.getElementById('clkI').innerHTML=night?CLK_MOON:CLK_SUN;
-  document.getElementById('clkD').textContent=CLK_WD[d.getDay()]+' '+d.getDate()+'. '+CLK_MO[d.getMonth()];
-  document.getElementById('clkT').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-paintClock();setInterval(paintClock,10000);
-
-// in the cottage the clock row moves to the top on phones
-setInterval(()=>document.body.classList.toggle('inhouse',scene==='house'&&started),250);
-
-/* ---- focus brackets: around the furniture you point at (desktop) or stand next to ---- */
+/* ---- pointing at furniture on desktop shows a hand cursor ---- */
 let houseHover=null;
 cvs.addEventListener('pointermove',e=>{if(scene!=='house'){houseHover=null;return;}const lx=e.clientX/S-RX,ly=e.clientY/S-RY;
   houseHover=HOBJ.find(o=>(!o.own||!visiting)&&lx>o.box[0]&&lx<o.box[2]&&ly>o.box[1]&&ly<o.box[3])||null;cvs.style.cursor=houseHover?'pointer':'';});
 cvs.addEventListener('pointerleave',()=>{houseHover=null;cvs.style.cursor='';});
-function drawHouseFocus(t){const o=houseHover||houseNear;if(!o||!o.box||napping)return;
-  const [a,b,c,d]=o.box,p=Math.round((Math.sin(t*3)+1)*.5),x0=a-1-p,y0=b-1-p,x1=c+p,y1=d+p,L=4;
-  const br=(col,o2)=>{[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,sx,sy])=>{R(Math.min(x,x+sx*(L-1))+o2,y+o2,L,1,col);R(x+o2,Math.min(y,y+sy*(L-1))+o2,1,L,col);});};
-  br('rgba(42,36,48,.45)',1);br(PAL.cream,0);}
+function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
 
 /* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */
 function drawHouseShadows(){g.globalAlpha=.16;
