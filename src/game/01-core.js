@@ -32,12 +32,18 @@ const OPT={
   hair:['long','bob','bun','pony','short'],
   hairColor:['#1d1a22','#3b2a22','#6b4430','#c99b5c','#eba3bb','#8fa0d6'],
   top:['#ffffff','#f4a7b9','#9fc4ef','#b8e0a8','#2d2d35','#f2d16b','#c9a6e8'],
-  bottom:['skirt','pants'],
+  bottom:['skirt','pants','shorts','dress','swim'],
   bottomColor:['#2d2d35','#ffffff','#7a90c2','#c96f6f','#d9c4a3'],
-  acc:['none','shades','headband','clip'],
+  acc:['none','shades','headband','clip','goggles','nose','stache'],
+  hat:['none','beanie','bucket','frog','party','prop'],
+  feet:['shoes','duck','boots','flip'],
 };
-const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none'};
-const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown'};
+const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes'};
+const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
+const HAT_LABEL={none:'None',beanie:'Beanie',bucket:'Bucket hat',frog:'Frog hat',party:'Party hat',prop:'Propeller'};
+const FEET_LABEL={shoes:'Shoes',duck:'Duck slippers',boots:'Rain boots',flip:'Flip-flops'};
+const BOTTOM_LABEL={skirt:'Skirt',pants:'Pants',shorts:'Shorts',dress:'Dress',swim:'Swimsuit'};
+const HEAD_ACC=['cap','straw','crown','bow'];
 const HAIR_LABEL={long:'Long',bob:'Bob',bun:'Bun',pony:'Ponytail',short:'Short'};
 
 /* ================= helpers ================= */

@@ -266,7 +266,14 @@ function wItems(k,label,make,name,cls){const o=document.createElement('div');o.c
   o.innerHTML=`<div class="k">${label}</div><div class="${cls}"></div>`;const box=o.lastChild;
   wOptions(k).forEach(v=>{const b=document.createElement('button');b.type='button';b.className='witem';b.setAttribute('aria-label',name(v));b.title=name(v);
     b.appendChild(make(v));const n=document.createElement('span');n.textContent=name(v);b.appendChild(n);if(me().look[k]===v)b.classList.add('on');
-    b.onclick=()=>{me().look[k]=v;buildCreator();};box.appendChild(b);});return o;}
+    b.onclick=()=>{const L=me().look;L[k]=v;
+      // one thing on the head at a time: a wardrobe hat and a shop hat replace each other
+      if(k==='hat'&&v!=='none'&&HEAD_ACC.includes(L.acc))L.acc='none';if(k==='acc'&&HEAD_ACC.includes(v))L.hat='none';
+      buildCreator();};box.appendChild(b);});return o;}
+// a crop of the avatar from the chest down, so a dress or swimsuit shows how it really looks
+function bodyCv(change,fy,h){const L=Object.assign({},me().look,change),c=miniCv(14,h||14,x=>drawAvatar(x,7,fy,L,{shadow:false,t:0}),'mini bottom');if(h&&h<14)c.style.height=Math.round(44*h/14)+'px';return c;}
+// taller than headCv so a party hat or frog eyes fit
+function hatCv(change){const L=Object.assign({},me().look,change),c=miniCv(18,24,x=>drawAvatar(x,9,34,L,{shadow:false,t:0}),'mini head');c.style.width='33px';return c;}
 function buildCreator(){
   const tabs=document.getElementById('wtabs');tabs.innerHTML='';
   WTABS.forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.className='wtab'+(wTab===k?' on':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',wTab===k);b.textContent=lab;
@@ -275,16 +282,18 @@ function buildCreator(){
   optsEl.querySelector('.wname').hidden=wTab!=='look';
   const add=o=>optsEl.appendChild(o);
   if(wTab==='look')add(wSwatches('skin','SKIN'));
-  if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','HAIR COLOUR'));}
+  if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none',hat:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','HAIR COLOUR'));}
   if(wTab==='clothes'){add(wItems('top','TOPS',v=>shirtCv(v),v=>'Top','wrail'));
-    add(wItems('bottom','BOTTOMS',v=>bottomCv(v,me().look.bottomColor),v=>v[0].toUpperCase()+v.slice(1),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));}
-  if(wTab==='acc')add(wItems('acc','ACCESSORIES',v=>headCv({acc:v}),v=>ACC_LABEL[v]||v,'wcubby'));
+    add(wItems('bottom','BOTTOMS',v=>bodyCv({bottom:v},14),v=>BOTTOM_LABEL[v]||cap(v),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));
+    add(wItems('feet','SHOES',v=>bodyCv({feet:v},10,10),v=>FEET_LABEL[v]||cap(v),'wcubby'));}
+  if(wTab==='acc'){add(wItems('hat','HATS',v=>hatCv({hat:v,acc:HEAD_ACC.includes(me().look.acc)?'none':me().look.acc}),v=>HAT_LABEL[v]||v,'wcubby'));
+    add(wItems('acc','ACCESSORIES',v=>headCv({acc:v,hat:HEAD_ACC.includes(v)?'none':me().look.hat}),v=>ACC_LABEL[v]||v,'wcubby'));}
   if(!nm.dataset.kept)nm.value=me().name||'';
   // cubbies: fill the last shelf row with empty compartments so the cabinet looks whole
   requestAnimationFrame(()=>optsEl.querySelectorAll('.wcubby').forEach(c=>{c.querySelectorAll('.wempty').forEach(e=>e.remove());const it=c.querySelectorAll('.witem');if(!it.length)return;
     const cols=Math.max(1,Math.round(c.clientWidth/it[0].offsetWidth)),n=it.length,pad=(cols-n%cols)%cols;for(let i=0;i<pad;i++){const e=document.createElement('div');e.className='wempty';c.appendChild(e);}}));
 }
-const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses'};
+const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
 function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';}creator.classList.add('show');}
 function closeCreator(){
@@ -307,7 +316,7 @@ function showHomeHint(){const b=document.getElementById('bHome');if(!visiting||!
   const r=b.getBoundingClientRect(),up=r.top>innerHeight/2;homeHint.classList.toggle('up',up);homeHint.style.left=Math.max(6,r.left)+'px';homeHint.style.top=(up?Math.max(6,r.top-10-(homeHint.offsetHeight||60)):(r.bottom+10))+'px';
   homeHint.classList.add('show');b.classList.add('nudge');setTimeout(()=>hideHomeHint(false),12000);}
 addEventListener('resize',()=>hideHomeHint(false));
-document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>me().look[k]=pick(OPT[k]));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
+document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
 document.getElementById('done').onclick=closeCreator;
 const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};

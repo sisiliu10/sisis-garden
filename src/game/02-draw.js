@@ -41,11 +41,31 @@ function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/
 function drawCloud(x,y,s){x=Math.round(x);y=Math.round(y);const parts=[[0,0,s],[s+2,1,s-1],[-s-1,2,s-2],[Math.round(s*.4),-Math.round(s*.6),s-1]];parts.forEach(([a,b,r])=>disc(x+a,y+b+1,r,'#d6ebfb'));parts.forEach(([a,b,r])=>disc(x+a,y+b,r,'#ffffff'));}
 
 /* ================= avatar ================= */
+// shoes: plain, duck slippers (yellow, with a beak), rain boots, flip-flops
+function feetFn(r,kind,O,sk){
+  const f=(x,y)=>{
+    if(kind==='duck'){r(x,y,3,2,'#f2c94c');r(x,y+1,3,1,'#d9a92a');r(x,y-1,3,1,'#f2c94c');r(x,y-1,1,1,O);r(x+2,y-1,1,1,O);r(x+1,y,1,1,'#f08a24');}
+    else if(kind==='boots'){r(x,y-2,3,4,'#4f9e3f');r(x,y-2,3,1,'#78c65e');r(x,y+1,3,1,'#2f6f2a');}
+    else if(kind==='flip'){r(x,y,3,1,sk);r(x,y+1,3,1,'#4fb3e8');r(x+1,y,1,1,'#e8506c');}
+    else r(x,y,3,2,O);};
+  f.c=kind==='duck'?'#f2c94c':kind==='boots'?'#4f9e3f':kind==='flip'?'#4fb3e8':O;return f;
+}
+// hats from the wardrobe; they sit on top of the hair like the shop hats
+function drawHat2(r,h,t,O){
+  if(h==='beanie'){const c='#e8506c',d='#b83a50';r(3,-3,8,1,c);r(2,-2,10,3,c);r(2,0,10,1,d);for(let i=3;i<11;i+=2)r(i,-2,1,2,d);r(6,-5,2,2,'#fff6e0');}
+  if(h==='bucket'){r(3,-3,8,3,'#d9c4a3');r(3,-3,8,1,'#eadbbd');r(3,-1,8,1,'#a8875a');r(1,0,12,1,'#bfa57e');r(1,1,12,1,'#a8875a');}
+  if(h==='frog'){const c='#6cc04a',d='#4a9a34';r(3,-3,8,2,c);r(2,-1,10,2,c);r(2,0,10,1,d);r(2,-6,4,4,c);r(8,-6,4,4,c);r(3,-5,2,2,'#ffffff');r(9,-5,2,2,'#ffffff');r(4,-4,1,1,O);r(10,-4,1,1,O);r(5,-1,4,1,'#e8506c');}
+  if(h==='party'){const c='#4fb3e8';r(6,-8,2,1,c);r(5,-7,4,2,c);r(4,-5,6,2,c);r(3,-3,8,3,c);r(5,-6,1,1,'#f2c94c');r(7,-4,1,1,'#e8506c');r(4,-2,1,1,'#f2c94c');r(9,-2,1,1,'#f2c94c');r(6,-1,1,1,'#e8506c');r(6,-10,2,2,'#f2c94c');}
+  if(h==='prop'){r(4,-3,3,1,'#f2c94c');r(7,-3,3,1,'#e8506c');r(3,-2,4,3,'#f2c94c');r(7,-2,4,3,'#e8506c');r(2,1,10,1,'#4f7fe0');r(6,-5,2,2,O);
+    if(Math.floor(t*14)%2)r(2,-6,10,1,'#4fb3e8');else{r(5,-6,4,1,'#4fb3e8');r(6,-7,2,1,'#7cf08a');}}
+}
+
 // side view (profile), used while climbing the slide ladder; dir 1 = facing right, -1 = facing left
 function drawAvatarSide(ctx,fx,fy,look,o){
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25, fl=(o.dir||1)<0;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
-  const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),tc=look.top,td=shade(tc,-.16),bc=look.bottomColor,bd=shade(bc,-.22);
+  const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
+  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
   const st=look.hair,f=o.frame||0,up=f===1,legC=look.bottom==='pants'?bc:sk;
   // hair that hangs behind the head
   if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
@@ -54,14 +74,14 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(st==='bun'){r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
-  r(5,20,2,3-bl,shade(legC,-.18));r(5,23-bl,3,2,O);
+  r(5,20,2,3-bl,shade(legC,-.18));ft(5,23-bl);
   // back arm reaching forward to the rail (other phase than the front arm)
   {const hy=up?12:10,c=shade(tc,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
-  if(look.bottom==='pants'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
+  if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
   // front leg: knee lifted onto the next rung on alternate steps
-  if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,O);r(8,22,1,1,O);}else{r(7,20,2,3,legC);r(7,23,3,2,O);}
+  if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
   // front arm
   {const hy=up?10:12;r(6,12,3,3,O);r(7,12,2,2,tc);r(8,15,3,1,O);r(9,14,2,1,tc);r(9,13,1,1,tc);r(10,hy+2,2,1,O);r(11,hy+1,1,1,tc);r(10,hy+1,1,1,tc);r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
   // head in profile (same 10px width as the front view), nose pokes out one pixel
@@ -76,13 +96,19 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(look.acc==='shades'){r(8,6,3,2,'#141418');r(5,6,3,1,'#141418');r(10,6,1,1,'#66779a');}
   if(look.acc==='headband'){for(let i=0;i<8;i++)r(3+i,2,1,1,i%2?'#ffffff':'#e3dcef');}
   if(look.acc==='clip'){r(4,1,2,1,'#f49ab0');r(6,1,1,1,'#ffd1dc');}
-  drawHat(r,look.acc,true);
+  if(look.acc==='goggles'){r(8,5,3,3,'#2a7fa8');r(9,6,1,1,'#4fb3e8');r(3,6,5,1,'#2a7fa8');}
+  if(look.acc==='nose')r(12,7,2,2,'#e8443a');
+  if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
+  if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
 }
 function drawAvatar(ctx,fx,fy,look,o){
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
-  const O='#2a2430',sk=look.skin,hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),tc=look.top,td=shade(tc,-.16),bc=look.bottomColor,bd=shade(bc,-.22);
+  const O='#2a2430',sk=look.skin,hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
+  // a dress takes the top's place; a swimsuit leaves the arms bare
+  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16);
+  const ft=feetFn(r,look.feet,O,sk);
   const back=!!o.back,f=o.frame||0,st=look.hair;
   if(o.shadow!==false){ctx.fillStyle='rgba(40,80,40,.28)';ctx.fillRect(ox+3,oy+24,8,1);ctx.fillRect(ox+2,oy+25,10,1);ctx.fillRect(ox+3,oy+26,8,1);}
   if(o.heart){const hy=-10+(Math.sin(o.t*3)>0?0:-1);[[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>r(5+a,hy+b,1,1,o.heart));r(6,hy+1,1,1,'rgba(255,255,255,.7)');}
@@ -94,26 +120,27 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(o.sit){
     // sitting on the swing: hands up on the chains, legs kick forward or tuck back with the swing
     const k=o.kick||0;
-    if(o.ride){r(3,20,2,3,legC);r(9,20,2,3,legC);r(2,23,3,2,O);r(9,23,3,2,O);}
-    else if(k>.3){r(3,20,2,2,legC);r(7,20,2,2,legC);r(2,22,2,1,legC);r(6,22,2,1,legC);r(0,23,3,2,O);r(4,23,3,2,O);}
-    else if(k<-.3){r(5,20,2,2,legC);r(9,20,2,2,legC);r(5,22,3,2,O);r(9,22,3,2,O);}
-    else{r(4,20,2,3,legC);r(8,20,2,3,legC);r(3,23,3,2,O);r(8,23,3,2,O);}
+    if(o.ride){r(3,20,2,3,legC);r(9,20,2,3,legC);ft(2,23);ft(9,23);}
+    else if(k>.3){r(3,20,2,2,legC);r(7,20,2,2,legC);r(2,22,2,1,legC);r(6,22,2,1,legC);ft(0,23);ft(4,23);}
+    else if(k<-.3){r(5,20,2,2,legC);r(9,20,2,2,legC);ft(5,22);ft(9,22);}
+    else{r(4,20,2,3,legC);r(8,20,2,3,legC);ft(3,23);ft(8,23);}
     if(o.ride){r(1,12,1,5,O);r(12,12,1,5,O);r(2,12,2,5,tc);r(10,12,2,5,tc);r(2,16,2,1,td);r(10,16,2,1,td);r(2,17,2,1,sk);r(10,17,2,1,sk);}
     else{r(1,12,3,2,tc);r(10,12,3,2,tc);r(0,9,2,4,tc);r(12,9,2,4,tc);r(0,12,2,1,td);r(12,12,2,1,td);r(0,8,2,1,sk);r(12,8,2,1,sk);}
   }else if(o.run){
     // running: one knee pulled up high, the other leg stretched back; arms swing hard
     const A=f!==2, up=A?4:8, dn=A?8:4, so=A?-1:1;
-    r(up,20,2,1,legC);r(up+(A?-1:1),21,2,1,legC);r(up+(A?-2:1),21,3,2,O);
-    r(dn,20,2,4,legC);r(dn+so*-1,23,3,2,O);
+    r(up,20,2,1,legC);r(up+(A?-1:1),21,2,1,legC);ft(up+(A?-2:1),21);
+    r(dn,20,2,4,legC);ft(dn+so*-1,23);
     r(1,12+(A?-1:2),1,4,O);r(2,12+(A?-1:2),2,4,tc);r(2,15+(A?-1:2),2,1,sk);
     r(12,12+(A?2:-1),1,4,O);r(10,12+(A?2:-1),2,4,tc);r(10,15+(A?2:-1),2,1,sk);
   }else{
   const lu=f===1?1:0,ru=f===2?1:0;
-  r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);r(3,23-lu,3,2,O);r(8,23-ru,3,2,O);
+  r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
   r(1,12,1,5,O);r(12,12,1,5,O);r(2,12,2,5,tc);r(10,12,2,5,tc);r(2,16,2,1,td);r(10,16,2,1,td);r(2,17,2,1,sk);r(10,17,2,1,sk);
   }
   r(4,12,6,6,tc);r(4,17,6,1,td);if(!back){if(tc==='#2b3550')r(5,12,4,1,'#f2f2f2');r(6,12,2,1,sk);}
-  if(look.bottom==='pants'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
+  if(B==='swim'){r(4,12,6,6,bc);r(4,17,6,1,bd);r(5,12,4,1,sk);if(!back)r(6,13,2,1,sk);}
+  if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,8,1,bc);r(2,19,10,3,bc);r(2,21,10,1,bd);r(4,19,1,2,bd);r(9,19,1,2,bd);r(2,22,10,1,shade(bc,.3));}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){
@@ -127,10 +154,14 @@ function drawAvatar(ctx,fx,fy,look,o){
     r(3,8,2,1,'#f5a0ac');r(9,8,2,1,'#f5a0ac');r(6,9,2,1,'#c75b6c');
     if(look.acc==='glasses'){const G='#9a5a26',GL='#c98a4e';r(4,5,2,1,G);r(8,5,2,1,G);r(4,8,2,1,G);r(8,8,2,1,G);r(3,6,1,2,G);r(6,6,1,2,G);r(7,6,1,2,GL);r(10,6,1,2,G);r(4,5,1,1,GL);r(8,5,1,1,GL);}
     if(look.acc==='shades'){r(3,6,3,2,'#141418');r(8,6,3,2,'#141418');r(6,6,2,1,'#141418');r(4,6,1,1,'#66779a');r(9,6,1,1,'#66779a');}
+    if(look.acc==='goggles'){const GS='#2a7fa8',GL='#4fb3e8';r(2,6,1,1,GS);r(11,6,1,1,GS);r(3,5,4,4,GS);r(7,5,4,4,GS);r(4,6,2,2,GL);r(8,6,2,2,GL);r(4,6,1,1,'#d6f3ff');r(8,6,1,1,'#d6f3ff');r(6,6,2,1,GS);}
+    if(look.acc==='nose'){r(6,7,2,2,'#e8443a');r(6,7,1,1,'#ff9a8a');}
+    if(look.acc==='stache'){const M='#3b2a22';r(4,9,6,1,M);r(3,8,1,1,M);r(10,8,1,1,M);r(5,10,1,1,M);r(8,10,1,1,M);}
   }
+  if(back&&look.acc==='goggles')r(2,6,10,1,'#2a7fa8');
   if(look.acc==='headband'){for(let i=0;i<10;i++)r(2+i,2,1,1,i%2?'#ffffff':'#e3dcef');}
   if(look.acc==='clip'){r(9,1,2,1,'#f49ab0');r(11,1,1,1,'#ffd1dc');}
-  drawHat(r,look.acc,false);
+  if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,false);
   if(o.can){r(12,14,4,4,'#6fb0c8');r(12,14,4,1,'#a2d6e6');r(12,17,4,1,'#4f8ea6');r(13,13,2,1,'#4f8ea6');
     if(o.pour){r(16,16,2,1,'#6fb0c8');r(18,17,1,1,'#6fb0c8');}else{r(16,14,1,1,'#6fb0c8');r(17,13,1,1,'#6fb0c8');r(18,12,1,1,'#6fb0c8');}}
 }

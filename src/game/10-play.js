@@ -203,7 +203,7 @@ let slide=null,pendSlide=false;
 const slBase=()=>[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}
 function onSlide(lx,ly){return lx>SL.x-30&&lx<SL.x+36&&ly>SL.y-48&&ly<SL.y+9;}
-function goSlide(){if(av.swim||av.jump||knock||slide)return;if(riding)dismount();pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
+function goSlide(){if(av.swim||av.jump||knock||slide)return;pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
 function updateSlide(dt){
   const S=slide;
   if(S.ph==='climb'){S.t+=dt/.9;const k=Math.min(1,S.t),lk=Math.min(1,k/.85),st=Math.floor(lk*6);
@@ -212,7 +212,7 @@ function updateSlide(dt){
     av.x=k<.85?lx:lx+(SL.x+16-lx)*sstep(.85,1,k);av.y=ly;S.step=st;av.back=true;av.moving=true;if(k>=1){S.ph='slide';S.t=0;Sfx.whee();}}
   else{S.t+=dt/.85;const k=Math.min(1,S.t),s=k*k*.6+k*.4,[cx,cy]=chute(s);av.x=cx;av.y=cy+4;av.back=false;av.moving=false;
     if(k>=1){slide=null;av.dir=-1;Sfx.yay();for(let i=0;i<8;i++)spawn({kind:'spark',x:av.x+(Math.random()*16-8),y:av.y-10-Math.random()*8,vy:-12,life:.6});const tx=clamp(av.x-13,-OX+8,CW+OX-8),ty=av.y+5;
-      if(!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
+      if(!riding&&!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
       for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
 }
 function drawSlide(t){
@@ -223,11 +223,13 @@ function drawSlide(t){
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,'#d6d0c5');R(x+9,y-28,15,1,'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   const mine=slide,L=me().look;
-  if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{side:true,dir:-1,frame:(mine.step||0)%2,happy:true,shadow:false,t});
+  // on the alpaca? then the alpaca goes up the ladder and down the chute too
+  const onAlp=mine&&riding,heart=myHeartUntil>performance.now()?'#e8506c':null;
+  if(mine&&mine.ph==='climb')onAlp?drawRider(av.x,av.y,-1,L,true,t,heart,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{side:true,dir:-1,frame:(mine.step||0)%2,happy:true,shadow:false,t});
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
-  if(mine&&mine.ph==='slide')drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
+  if(mine&&mine.ph==='slide')onAlp?drawRider(av.x,av.y-2,-1,L,false,t,heart,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
 }
 
 /* ================= clotheslines = to-do list ================= */
