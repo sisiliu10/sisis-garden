@@ -63,7 +63,7 @@ function update(dt,t){
 function updateRest(dt,t){
   if(scene==='house'){houseUpdate(dt,t);shibaUpdate(dt);return;}
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
-  if(scene==='thought'){gxUpdate(dt,t);return;}
+  if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
   if(av.x>55&&av.x<65&&av.y<150.5){if(riding)dismount();enterHouse();return;}
   fishUpdate(dt);coinsUpdate(dt);

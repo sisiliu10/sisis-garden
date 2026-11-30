@@ -14,6 +14,7 @@ function drawBoat(x,y,f,t){const b=Math.round(Math.sin(t*2+x)*.6);y+=b;
 function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+14,d.f,t);}
 // the buildings on the small islands, one per experiment
 function drawPlace(k,x,y,t){
+  if(drawPlace2(k,x,y,t))return;
   if(k==='cave'){ // a pile of rock with a dark mouth
     ell(x,y+1,16,4,'rgba(30,58,30,.3)');ell(x,y-4,15,8,'#7a7f88');ell(x-4,y-8,9,6,'#8f949c');ell(x+5,y-9,8,6,'#9aa0a8');ell(x,y-13,7,4,'#a7abb3');
     R(x-4,y-9,9,9,'#17121a');R(x-5,y-6,11,6,'#17121a');R(x-3,y-10,7,1,'#17121a');R(x-2,y-8,5,8,'#241b26');
@@ -52,8 +53,8 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',78,92],['mary',156,92]],col:'#9fd88a',
-  start(){gxR='in';gxSay('Zwei Gedankenexperimente. Geh hinein und probier sie aus.');},
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',60,78],['room',116,64],['mary',172,78],['tank',56,108],['ship',92,124],['beetle',140,108],['veil',176,108]],col:'#9fd88a',
+  start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:166,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
   update(){if(av.y>169)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
@@ -173,8 +174,9 @@ function gxPointer(lx,ly){
 
 /* ---------- drawing ---------- */
 function gxPeers(){return livePeers().filter(p=>p.scene==='thought'&&(p.gr||'in')===gxR);}
+let gxHideMe=false;
 function gxPeople(t,list){
-  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  if(!gxHideMe)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   gxPeers().forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 }
@@ -330,6 +332,7 @@ function drawPa(t){
 }
 // the world around the 232x200 room: same colours, all the way to the screen's edges
 function gxEnv(){const k=gxK,r=gxR;
+  if(GX[k]&&GX[k].env)return GX[k].env();
   if(GX[k]&&GX[k].hub)return {c:'#4b9bd6',water:1};
   if(k==='cave'&&r==='in')return {c:'#1a1418'};
   if((k==='cave'||k==='mary'||k==='sunk')&&r==='out')return k==='cave'?{sky:[120,190,255,200,230,255,90],gy:70,gc:'#86c96f'}:{sky:[110,180,250,200,230,250,80],gy:76,gc:'#86c96f'};
