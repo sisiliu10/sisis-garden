@@ -80,7 +80,7 @@ function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidd
   clearTimeout(tcardTimer);tcardTimer=setTimeout(()=>{tcard.hidden=true;tcard.classList.remove('go');},2900);}
 function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
 function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Ideen-Insel';
-  if(scene==='house')return visiting?((visiting.data&&visiting.data.name)||'Jemand')+'s Häuschen':'Dein Häuschen';if(scene==='group')return 'Gruppengarten';return '';}
+  if(scene==='group')return 'Gruppengarten';return '';}
 let lastPlace=null,pendPlace=null;
 setInterval(()=>{if(!started)return;const k=placeKey();if(k===lastPlace)return;if(voy&&voy.ph!=='in'&&voy.ph!=='land')return;
   const first=lastPlace===null;lastPlace=k;if(first)return;const n=placeName();if(n)showTitle(n);if(!voy)irisOpen();},120);

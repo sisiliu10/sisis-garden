@@ -69,3 +69,6 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Buchcover im Regal laden auf Retina die große Version (-L).
 - „+ Freund hinzufügen“ ist jetzt ein Pixel-Button wie die anderen (Pixelify Sans, Tinte-Rahmen, harter Schatten). Global: button/input/select/textarea erben die Spielschrift.
 - Blind-Test: Klick auf den Steg in die Stegmitte verschoben (Geometrie hängt von S ab).
+
+## 2026-12-01 Kein Häuschen-Banner
+- Beim Betreten des Häuschens erscheint kein Titel-Banner mehr (Sisis Wunsch).
