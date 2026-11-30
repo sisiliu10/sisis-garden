@@ -53,6 +53,8 @@ Newest on top. A few lines per session: built, decided, assumed.
   Sisi's wish (hand cursor on furniture stays); soft furniture shadows; calmer floor; warm light from lamp,
   candle, screen and tree, daylight from the window; fairy lights fade softly; screen scanline and plant
   sway; menus get a walnut frame, cream inset, dusty pink corner studs. Palette in PAL.
+- Fix: the garden list loaded gardens/% with a 500-row limit, and the sub-docs (gardens/<id>/x/…) filled it,
+  so some gardens were missing (Focus in the friend search). Now only top-level docs are fetched.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

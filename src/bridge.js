@@ -81,7 +81,9 @@
         onSnapshot(cb, onErr) {
           let alive = true, t = null;
           const load = async () => {
-            const { data, error } = await sb.from('docs').select('path,data').like('path', name + '/%').limit(500);
+            // only the top-level docs (gardens/<id>), not their sub-docs (gardens/<id>/x/…): those used to fill the
+            // 500-row limit, so some gardens never showed up (for example in the friend search)
+            const { data, error } = await sb.from('docs').select('path,data').like('path', name + '/%').not('path', 'like', name + '/%/%').limit(1000);
             if (!alive) return;
             if (error) { onErr && onErr(err(error)); return; }
             const docs = data.filter(r => r.path.split('/').length === 2).slice(0, n)

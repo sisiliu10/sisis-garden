@@ -2,13 +2,13 @@
 (()=>{
 const store=window.__store=window.__store||{};
 window.__track=null; window.__remote={};
-function q(table){let f={},lk=null,single=false;const api={
- select(){return api;}, eq(k,v){f[k]=v;return api;}, like(k,v){lk=new RegExp('^'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*')+'$');return api;}, limit(){return api;},
+function q(table){let f={},lk=null,nlk=null,single=false;const rx=v=>new RegExp('^'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*')+'$');const api={
+ select(){return api;}, eq(k,v){f[k]=v;return api;}, like(k,v){lk=new RegExp('^'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*')+'$');return api;}, not(k,op,v){if(op==='like')nlk=rx(v);return api;}, limit(){return api;},
  maybeSingle(){single=true;return api;},
  upsert(row){ (window.__wpaths=window.__wpaths||[]).push(row.path); if(row.path==='app/owner'&&!window.__isSisi) return Promise.resolve({error:{message:'denied by rule'}});
    store[row.path]={path:row.path,data:JSON.parse(JSON.stringify(row.data))}; window.__writes=(window.__writes||0)+1; return Promise.resolve({error:null});},
  then(res,rej){let out;if(single){if(window.__failRead&&new RegExp(window.__failRead).test(f.path))return Promise.resolve({data:null,error:{message:'network down'}}).then(res,rej);const r=store[f.path];out={data:r?{data:r.data}:null,error:null};}
-   else{out={data:Object.values(store).filter(r=>lk.test(r.path)),error:null};} return Promise.resolve(out).then(res,rej);}
+   else{out={data:Object.values(store).filter(r=>lk.test(r.path)&&!(nlk&&nlk.test(r.path))),error:null};} return Promise.resolve(out).then(res,rej);}
 };return api;}
 function channel(name,opts){let pres=[],status=null;const key=opts&&opts.config&&opts.config.presence&&opts.config.presence.key;
  const bc=[];const c={on(kind,o,fn){if(kind==='presence')pres.push(fn);if(kind==='broadcast')bc.push(fn);return c;},send(m){(window.__sent=window.__sent||[]).push(m.payload);return Promise.resolve('ok');},_bc(p){bc.forEach(f=>f({payload:p}));},
