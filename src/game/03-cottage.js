@@ -395,17 +395,21 @@ function renderBooks(){
 let bkDragged=false;
 function bkMoveTo(bk,sh){if(bk.sh===sh)return;bk.sh=sh;if(sh==='read')bk.dr=Date.now();if(sh==='currently-reading')bk.da=Date.now();saveBooks();renderBooks();try{Sfx.click();}catch(e){}}
 function bkDraggable(el,bk,list){
-  el.addEventListener('pointerdown',e=>{if(e.button)return;const x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect();let ghost=null,over=null,scr=0;bkDragged=false;
-    const shelfAt=(x,y)=>{if(ghost)ghost.style.visibility='hidden';const h=document.elementFromPoint(x,y);if(ghost)ghost.style.visibility='';return h&&h.closest?h.closest('#booksM .shelf'):null;};
-    const move=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;
-      if(!ghost){if(Math.hypot(dx,dy)<6)return;bkDragged=true;ghost=el.cloneNode(true);ghost.classList.add('bkghost');ghost.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:30;pointer-events:none`;
+  el.addEventListener('pointerdown',e=>{if(e.button)return;const x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect();let ghost=null,over=null,scr=0,px=x0,py=y0,raf=0,rects=[];bkDragged=false;
+    // shelf positions are measured once (and again after scrolling), not on every move
+    const measure=()=>{rects=[...list.querySelectorAll('.shelf')].map(s=>({s,r:s.getBoundingClientRect()}));};
+    const shelfAt=(x,y)=>{const h=rects.find(o=>x>=o.r.left&&x<=o.r.right&&y>=o.r.top&&y<=o.r.bottom);return h?h.s:null;};
+    const paint=()=>{raf=0;if(!ghost)return;const dx=px-x0,dy=py-y0;
+      ghost.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${clamp(dx*.05,-8,8)}deg)`;
+      const s=shelfAt(px,py),t=s&&s.dataset.sh!==bk.sh?s:null;if(t!==over){if(over)over.classList.remove('drop');over=t;if(over)over.classList.add('drop');}};
+    const move=ev=>{px=ev.clientX;py=ev.clientY;
+      if(!ghost){if(Math.hypot(px-x0,py-y0)<6)return;bkDragged=true;measure();ghost=el.cloneNode(true);ghost.classList.add('bkghost');
+        ghost.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:30;pointer-events:none`;
         document.body.appendChild(ghost);el.classList.add('bkfrom');try{el.setPointerCapture(ev.pointerId);}catch(x){}}
-      ghost.style.transform=`translate(${dx}px,${dy}px) rotate(${clamp(dx*.05,-8,8)}deg)`;
-      const s=shelfAt(ev.clientX,ev.clientY);if(s!==over){if(over)over.classList.remove('drop');over=s&&s.dataset.sh!==bk.sh?s:null;if(over)over.classList.add('drop');}
-      // scroll the list when dragging near its top or bottom edge
-      const lr=list.getBoundingClientRect();scr=ev.clientY<lr.top+40?-8:ev.clientY>lr.bottom-40?8:0;ev.preventDefault();};
-    const tick=setInterval(()=>{if(scr)list.scrollTop+=scr;},16);
-    const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);clearInterval(tick);
+      const lr=list.getBoundingClientRect();scr=py<lr.top+40?-8:py>lr.bottom-40?8:0;ev.preventDefault();
+      if(!raf)raf=requestAnimationFrame(paint);};
+    const tick=setInterval(()=>{if(scr&&ghost){const before=list.scrollTop;list.scrollTop+=scr;if(list.scrollTop!==before){measure();if(!raf)raf=requestAnimationFrame(paint);}}},16);
+    const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);clearInterval(tick);if(raf)cancelAnimationFrame(raf);
       el.classList.remove('bkfrom');if(ghost)ghost.remove();if(over){over.classList.remove('drop');if(ev.type==='pointerup')bkMoveTo(bk,over.dataset.sh);}
       setTimeout(()=>{bkDragged=false;},0);};
     addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);});
