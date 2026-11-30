@@ -34,6 +34,8 @@
     try {
       const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
       const v = (await r.text()).trim(); if (!v || v === BUILD) return;
+      // already reloaded for this version: the page itself is just not there yet, don't nag
+      if (new URLSearchParams(location.search).get('v') === v) return;
       let done = null; try { done = sessionStorage.getItem('upd'); } catch (e) {}
       if (auto && done !== v) { try { sessionStorage.setItem('upd', v); } catch (e) {} goNew(v); return; }
       if (!updChip) { updChip = document.createElement('button'); updChip.type = 'button'; updChip.className = 'btn dark';

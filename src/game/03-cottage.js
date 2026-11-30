@@ -267,18 +267,19 @@ function bkSugPick(d){const sh=document.getElementById('bkSh').value||'to-read';
   const nb={id:'',ti:str(d.title,120),au:str((d.author_name||[]).slice(0,2).join(', '),60),sh,ra:0,dr:sh==='read'?Date.now():0,da:Date.now(),m:true,en:'',ds:'',yr:d.first_publish_year>0?d.first_publish_year:0};
   if(d.cover_i>0){nb.ci=d.cover_i;nb.cp=true;}
   addBook(nb);}
-async function bkSugFetch(q){const n=++bkSugN;
+function bkSugMsg(t){bkSug.innerHTML='';const m=document.createElement('div');m.className='sgm';m.textContent=t;bkSug.appendChild(m);bkSug.hidden=false;}
+async function bkSugFetch(q){const n=++bkSugN;if(!bkSugL.length)bkSugMsg('Searching…');
   try{const r=await fetch('https://openlibrary.org/search.json?limit=6&fields=title,author_name,cover_i,first_publish_year&q='+encodeURIComponent(q));if(!r.ok)return;const j=await r.json();
     if(n!==bkSugN||document.getElementById('bkT').value.trim()!==q)return;
     bkSugL=(j.docs||[]).filter(d=>d.title).slice(0,6);bkSug.innerHTML='';bkSugI=-1;
-    if(!bkSugL.length){bkSug.hidden=true;return;}
+    if(!bkSugL.length){bkSugMsg('No match. Press Add to put it on the shelf anyway.');return;}
     bkSugL.forEach((d,i)=>{const o=document.createElement('button');o.type='button';o.className='sg';o.setAttribute('role','option');
       const cw=document.createElement('span');cw.className='sgc';
       if(d.cover_i>0){const im=document.createElement('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.src='https://covers.openlibrary.org/b/id/'+d.cover_i+'-S.jpg';im.onerror=()=>im.remove();cw.appendChild(im);}
       const tx=document.createElement('span');tx.className='sgt';const b=document.createElement('b');b.textContent=d.title;const a=document.createElement('span');
       a.textContent=[(d.author_name||[]).slice(0,2).join(', '),d.first_publish_year||''].filter(Boolean).join(', ');tx.appendChild(b);tx.appendChild(a);
       o.appendChild(cw);o.appendChild(tx);o.onmousedown=e=>e.preventDefault();o.onclick=()=>bkSugPick(d);bkSug.appendChild(o);});
-    bkSug.hidden=false;}catch(e){}}
+    bkSug.hidden=false;}catch(e){if(n===bkSugN)bkSugMsg('Suggestions are not loading right now.');}}
 (()=>{const inp=document.getElementById('bkT');
   inp.addEventListener('input',()=>{const q=inp.value.trim();clearTimeout(bkSugT);if(q.length<3){bkSugHide();return;}bkSugT=setTimeout(()=>bkSugFetch(q),280);});
   inp.addEventListener('keydown',e=>{if(bkSug.hidden)return;
