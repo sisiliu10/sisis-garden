@@ -2250,19 +2250,30 @@ function bkWarm(){if(bkWarm.done)return;bkWarm.done=1;['https://openlibrary.org'
   inp.addEventListener('blur',()=>setTimeout(bkSugHide,150));})();
 let sampleFn=null, sampleChecked=false;
 async function getSample(){ if(!sampleChecked){sampleChecked=true; try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null;}catch(e){sampleFn=null;}} return sampleFn; }
+// a description for every book: Open Library's text, put into 2 or 3 German sentences by the AI on the server.
+// Without the AI (limit, offline) Open Library's text is shown as it is.
+async function bkOLText(bk){
+  const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
+  for(const [ti,au] of tries){
+    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
+      const d=((await r.json()).docs||[])[0];if(!d)continue;
+      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json');if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
+      if(!txt&&d.first_sentence)txt=[].concat(d.first_sentence)[0]||'';
+      txt=String(txt).replace(/\r/g,'').split(/\n-{3,}|\n\*{3,}|\(\[source\]|\[source\]/i)[0].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
+      return {txt,yr:d.first_publish_year||0};}catch(e){return null;}}
+  return {txt:'',yr:0};}
+function bkShort(t){t=String(t||'').trim();if(t.length<=300)return t;const cut=t.slice(0,300);const i=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('! '),cut.lastIndexOf('? '));return (i>120?cut.slice(0,i+1):cut.replace(/\s+\S*$/,'')+' …');}
 async function describeBook(bk){
-  const sample=await getSample(); if(!sample){renderBooks();return;}
-  bk.pending=true; renderBooks();
+  if(!bk||bk.pending||bk.ds)return;
+  bk.pending=true;renderBooks();
   try{
-    const prompt=`You are filling in an entry on a personal reading list.\nBook title as entered: "${bk.ti}"\nAuthor as entered: "${bk.au||'unknown'}"\n\nReply with JSON only, no markdown, in this shape: {"au":"...","en":"...","yr":1927,"ds":"..."}\n- au: the author's full name.\n- en: the title of this book's English edition. If the book was written in English, its original title. If there is no English edition, a faithful English translation of the title.\n- yr: the year the book was first published, in its original language, as a number (0 if unknown).\n- ds: exactly two plain sentences in English on what the book is about. No spoilers, no praise, no quotes.\nIf you do not know this book, set ds to "" and keep en as your best translation.`;
-    const r=await sample(prompt,{modelTier:'quick'});
-    const m=String(r&&r.text||'').match(/\{[\s\S]*\}/); const j=m?JSON.parse(m[0]):{};
-    if(typeof j.au==='string'&&j.au.trim()&&(!bk.au||bk.au.length<4))bk.au=j.au.trim().slice(0,60);
-    if(typeof j.en==='string') bk.en=j.en.slice(0,120);
-    if(typeof j.ds==='string') bk.ds=j.ds.slice(0,420);
-    if(Number.isFinite(+j.yr)&&+j.yr>0&&+j.yr<2200) bk.yr=Math.round(+j.yr);
+    const ol=await bkOLText(bk);if(ol&&ol.yr&&!bk.yr)bk.yr=ol.yr;
+    let ds='';const ai=window.__book&&window.__book.describe;
+    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
+    if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
+    if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
   }catch(e){}
-  delete bk.pending; saveBooks(); renderBooks(); bkCovers();
+  delete bk.pending;if(!visiting)saveBooks();renderBooks();
 }
 function shelfName(sh){return sh==='currently-reading'?'Reading':sh==='to-read'?'Next up':sh==='read'?'Read':sh.replace(/-/g,' ');}
 /* every book gets its own little pixel cover, made from its title */
@@ -2371,7 +2382,8 @@ function renderBook(bk,own,list){
   const ds=document.createElement('p');ds.className='ds';
   if(bk.pending){ds.textContent='Looking up a short description…';ds.classList.add('wait');r.appendChild(ds);}
   else if(bk.ds){ds.textContent=bk.ds;r.appendChild(ds);}
-  else if(own&&sampleFn){const bt=document.createElement('button');bt.type='button';bt.className='mv';bt.textContent='Add description & year';bt.onclick=()=>describeBook(bk);r.appendChild(bt);}
+  else if(!bk.dsTried||Date.now()-bk.dsTried>60000){ds.textContent='Looking up a short description…';ds.classList.add('wait');r.appendChild(ds);setTimeout(()=>describeBook(bk),0);}
+  else{ds.textContent='No description found for this book yet.';ds.classList.add('wait');r.appendChild(ds);}
   const meta=document.createElement('div');meta.className='au';
   meta.textContent=bk.sh==='read'?(bk.dr?'Finished '+new Date(bk.dr).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'Read'):bk.da?(bk.sh==='currently-reading'?'Reading since ':'Added ')+new Date(bk.da).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'';
   if(meta.textContent)r.appendChild(meta);
@@ -8014,7 +8026,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796061116"></script>
+<script src="config.js?v=1796061402"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8045,7 +8057,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 18:51';
+  const BUILD = '30.11. 18:56';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8353,6 +8365,15 @@ function drawMirror(c,t){
     },
   };
 
+  /* ---------- a short description for a book on the shelf (limits are enforced on the server) ---------- */
+  window.__book = {
+    async describe(o) {
+      const body = { kind: 'book', title: String(o.title || '').slice(0, 120), author: String(o.author || '').slice(0, 80), source: String(o.source || '').slice(0, 1500) };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
+      catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- AI quiz questions for an own topic (limits are enforced on the server) ---------- */
   window.__quiz = {
     // the server already tries several models, so one call is enough
@@ -8402,7 +8423,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 18:51';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 18:56';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

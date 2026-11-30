@@ -305,19 +305,30 @@ function bkWarm(){if(bkWarm.done)return;bkWarm.done=1;['https://openlibrary.org'
   inp.addEventListener('blur',()=>setTimeout(bkSugHide,150));})();
 let sampleFn=null, sampleChecked=false;
 async function getSample(){ if(!sampleChecked){sampleChecked=true; try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null;}catch(e){sampleFn=null;}} return sampleFn; }
+// a description for every book: Open Library's text, put into 2 or 3 German sentences by the AI on the server.
+// Without the AI (limit, offline) Open Library's text is shown as it is.
+async function bkOLText(bk){
+  const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
+  for(const [ti,au] of tries){
+    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
+      const d=((await r.json()).docs||[])[0];if(!d)continue;
+      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json');if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
+      if(!txt&&d.first_sentence)txt=[].concat(d.first_sentence)[0]||'';
+      txt=String(txt).replace(/\r/g,'').split(/\n-{3,}|\n\*{3,}|\(\[source\]|\[source\]/i)[0].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
+      return {txt,yr:d.first_publish_year||0};}catch(e){return null;}}
+  return {txt:'',yr:0};}
+function bkShort(t){t=String(t||'').trim();if(t.length<=300)return t;const cut=t.slice(0,300);const i=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('! '),cut.lastIndexOf('? '));return (i>120?cut.slice(0,i+1):cut.replace(/\s+\S*$/,'')+' …');}
 async function describeBook(bk){
-  const sample=await getSample(); if(!sample){renderBooks();return;}
-  bk.pending=true; renderBooks();
+  if(!bk||bk.pending||bk.ds)return;
+  bk.pending=true;renderBooks();
   try{
-    const prompt=`You are filling in an entry on a personal reading list.\nBook title as entered: "${bk.ti}"\nAuthor as entered: "${bk.au||'unknown'}"\n\nReply with JSON only, no markdown, in this shape: {"au":"...","en":"...","yr":1927,"ds":"..."}\n- au: the author's full name.\n- en: the title of this book's English edition. If the book was written in English, its original title. If there is no English edition, a faithful English translation of the title.\n- yr: the year the book was first published, in its original language, as a number (0 if unknown).\n- ds: exactly two plain sentences in English on what the book is about. No spoilers, no praise, no quotes.\nIf you do not know this book, set ds to "" and keep en as your best translation.`;
-    const r=await sample(prompt,{modelTier:'quick'});
-    const m=String(r&&r.text||'').match(/\{[\s\S]*\}/); const j=m?JSON.parse(m[0]):{};
-    if(typeof j.au==='string'&&j.au.trim()&&(!bk.au||bk.au.length<4))bk.au=j.au.trim().slice(0,60);
-    if(typeof j.en==='string') bk.en=j.en.slice(0,120);
-    if(typeof j.ds==='string') bk.ds=j.ds.slice(0,420);
-    if(Number.isFinite(+j.yr)&&+j.yr>0&&+j.yr<2200) bk.yr=Math.round(+j.yr);
+    const ol=await bkOLText(bk);if(ol&&ol.yr&&!bk.yr)bk.yr=ol.yr;
+    let ds='';const ai=window.__book&&window.__book.describe;
+    if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
+    if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
+    if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
   }catch(e){}
-  delete bk.pending; saveBooks(); renderBooks(); bkCovers();
+  delete bk.pending;if(!visiting)saveBooks();renderBooks();
 }
 function shelfName(sh){return sh==='currently-reading'?'Reading':sh==='to-read'?'Next up':sh==='read'?'Read':sh.replace(/-/g,' ');}
 /* every book gets its own little pixel cover, made from its title */
@@ -426,7 +437,8 @@ function renderBook(bk,own,list){
   const ds=document.createElement('p');ds.className='ds';
   if(bk.pending){ds.textContent='Looking up a short description…';ds.classList.add('wait');r.appendChild(ds);}
   else if(bk.ds){ds.textContent=bk.ds;r.appendChild(ds);}
-  else if(own&&sampleFn){const bt=document.createElement('button');bt.type='button';bt.className='mv';bt.textContent='Add description & year';bt.onclick=()=>describeBook(bk);r.appendChild(bt);}
+  else if(!bk.dsTried||Date.now()-bk.dsTried>60000){ds.textContent='Looking up a short description…';ds.classList.add('wait');r.appendChild(ds);setTimeout(()=>describeBook(bk),0);}
+  else{ds.textContent='No description found for this book yet.';ds.classList.add('wait');r.appendChild(ds);}
   const meta=document.createElement('div');meta.className='au';
   meta.textContent=bk.sh==='read'?(bk.dr?'Finished '+new Date(bk.dr).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'Read'):bk.da?(bk.sh==='currently-reading'?'Reading since ':'Added ')+new Date(bk.da).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'';
   if(meta.textContent)r.appendChild(meta);

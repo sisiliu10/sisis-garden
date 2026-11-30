@@ -14,6 +14,7 @@ const OWNER = 'b813b566-08f0-40c8-b392-6cc38a770940';
 const PER_USER_PER_DAY = 1;
 const QUIZ_PER_USER_PER_DAY = 15;
 const TOPICS_PER_USER_PER_DAY = 30;
+const BOOKS_PER_USER_PER_DAY = 40;
 const ALL_PER_DAY = 150;
 const ALL_PER_MONTH = 3000;
 
@@ -131,27 +132,44 @@ Deno.serve(async (req) => {
   let body: any; try { body = await req.json(); } catch { return out({ error: 'bad' }, 400); }
   const isQuiz = body?.kind === 'quiz';
 const isTopics = body?.kind === 'topics';
+  const isBook = body?.kind === 'book';
   const projects = (Array.isArray(body?.projects) ? body.projects : []).slice(0, 8).map((p: any) => ({
     id: s(p?.id, 24), code: s(p?.code, 14), name: s(p?.name, 40), about: s(p?.about, 200),
     progress: num(p?.progress), water: num(p?.water), lastWatered: num(p?.lastWatered),
     note: s(p?.note, 90), log: (Array.isArray(p?.log) ? p.log : []).slice(-5).map((e: unknown) => s(e, 100)),
   })).filter((p: any) => p.id);
-  if (!isQuiz && !isTopics && !projects.length) return out({ agents: [] });
+  if (!isQuiz && !isTopics && !isBook && !projects.length) return out({ agents: [] });
   // project notes are personal: they only go to Anthropic, never to the free Gemini tier
-  if (!isQuiz && !isTopics && !KEY) return out({ error: 'off' });
+  if (!isQuiz && !isTopics && !isBook && !KEY) return out({ error: 'off' });
 
   // limits, counted before the AI call so a burst of requests cannot slip past them
   const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7), path = 'app/ai-usage/' + month;
   const { data: row } = await admin.from('docs').select('data').eq('path', path).maybeSingle();
   const u: any = row?.data || { total: 0, days: {}, users: {} };
-  const uk = (isQuiz ? 'q|' : isTopics ? 't|' : '') + user.id + '|' + day;
-  if ((u.total || 0) >= ALL_PER_MONTH || ((u.days || {})[day] || 0) >= ALL_PER_DAY || ((u.users || {})[uk] || 0) >= (isQuiz ? QUIZ_PER_USER_PER_DAY : isTopics ? TOPICS_PER_USER_PER_DAY : PER_USER_PER_DAY)) return out({ error: 'limit' });
+  const uk = (isQuiz ? 'q|' : isTopics ? 't|' : isBook ? 'b|' : '') + user.id + '|' + day;
+  if ((u.total || 0) >= ALL_PER_MONTH || ((u.days || {})[day] || 0) >= ALL_PER_DAY || ((u.users || {})[uk] || 0) >= (isQuiz ? QUIZ_PER_USER_PER_DAY : isTopics ? TOPICS_PER_USER_PER_DAY : isBook ? BOOKS_PER_USER_PER_DAY : PER_USER_PER_DAY)) return out({ error: 'limit' });
   const users: Record<string, number> = {};
   for (const k in (u.users || {})) if (k.endsWith('|' + day)) users[k] = u.users[k];
   users[uk] = (users[uk] || 0) + 1;
   const next = { total: (u.total || 0) + 1, days: { ...(u.days || {}), [day]: ((u.days || {})[day] || 0) + 1 }, users };
   const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data: next, updated_at: new Date().toISOString() });
   if (we) return out({ error: 'count' });
+
+  if (isBook) {
+    // a short German description for the bookshelf; based on Open Library's text when there is one
+    const ti = s(body?.title, 120).trim(), au = s(body?.author, 80).trim(), src = s(body?.source, 1500).trim();
+    if (!ti) return out({ error: 'bad' });
+    const bp = `Schreib eine kurze Beschreibung des Buchs „${ti}“${au ? ' von ' + au : ''} für ein persönliches Bücherregal. Sprache: Deutsch.
+- 2 bis 3 kurze Sätze, höchstens 300 Zeichen. Worum geht es, ohne das Ende zu verraten.
+- Schlicht und sachlich, keine Werbesprache, keine Bewertung.
+${src ? '- Grundlage (Klappentext, oft Englisch): ' + src + '\n- Halte dich an die Grundlage, erfinde nichts dazu.\n' : '- Wenn du das Buch nicht sicher kennst, antworte nur mit: LEER\n'}Antworte nur mit dem Text.`;
+    const bt = await ask(bp, 400, undefined, true);
+    if (bt === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
+    let ds = bt.trim().replace(/^["„]|["“]$/g, '');
+    try { const j = JSON.parse(ds); if (typeof j === 'string') ds = j; else if (j && typeof j.text === 'string') ds = j.text; else if (j && typeof j.ds === 'string') ds = j.ds; } catch { /* plain text */ }
+    if (!ds || /^LEER\b/i.test(ds)) return out({ ds: '' });
+    return out({ ds: ds.slice(0, 420) });
+  }
 
   if (isTopics) {
 const avoidT = (Array.isArray(body?.avoid) ? body.avoid : []).slice(-24).map((x: unknown) => s(x, 28)).filter(Boolean);

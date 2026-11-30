@@ -32,5 +32,8 @@ Newest on top. A few lines per session: built, decided, assumed.
   50/50; then Schrödinger 1935 and the many-worlds view). Island now has 8 experiments.
 - Thought experiment texts are paged (about 150 characters per page, read on with tap or space, timers
   wait). Text boxes and HUDs sit on whole pixels (no translate(-50%)) so text is sharp; more contrast.
+- Book descriptions: on opening a book without one, Open Library's text is fetched and the agents function
+  (kind 'book', 40 per person per day) turns it into 2 or 3 German sentences; without the AI the Open
+  Library text is shown shortened. Needs a deploy of functions/agents.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

@@ -335,6 +335,15 @@
     },
   };
 
+  /* ---------- a short description for a book on the shelf (limits are enforced on the server) ---------- */
+  window.__book = {
+    async describe(o) {
+      const body = { kind: 'book', title: String(o.title || '').slice(0, 120), author: String(o.author || '').slice(0, 80), source: String(o.source || '').slice(0, 1500) };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
+      catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- AI quiz questions for an own topic (limits are enforced on the server) ---------- */
   window.__quiz = {
     // the server already tries several models, so one call is enough
