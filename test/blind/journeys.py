@@ -232,19 +232,16 @@ def menu_and_cottage(pw, chk, device):
     try:
         c.enter()
         c.menu()
-        names = ["Garden", "Cottage", "Island", "Map"]
-        chk("menu lists Garden, Cottage, Island, Map", all(seen(c.btn(n)) for n in names),
+        names = ["Garten", "Ideen-Insel"]
+        chk("menu lists only Garten and Ideen-Insel", all(seen(c.btn(n)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Gruppen")),
             str([n for n in names if not seen(c.btn(n))]))
-        c.press(c.btn("Island")); pg.wait_for_timeout(2000)
-        chk("menu: Island goes to community island", seen(pg.get_by_text("Ideen-Insel", exact=True)))
-        c.menu(); c.press(c.btn("Map")); pg.wait_for_timeout(1000)
-        chk("menu: Map opens the map", seen(pg.get_by_role("heading", name="Map")))
-        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        if seen(c.btn("×")): c.press(c.btn("×")); pg.wait_for_timeout(500)
-        c.menu(); c.press(c.btn("Garden")); pg.wait_for_timeout(2000)
-        chk("menu: Garden goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
-        c.menu(); c.press(c.btn("Cottage")); pg.wait_for_timeout(2000)
-        chk("menu: Cottage enters the cottage", seen(c.btn("Go outside", exact=False)))
+        c.press(c.btn("Ideen-Insel")); pg.wait_for_timeout(2000)
+        chk("menu: Ideen-Insel goes to the island", seen(pg.get_by_text("Ideen-Insel", exact=True)))
+        c.menu(); c.press(c.btn("Garten")); pg.wait_for_timeout(2000)
+        chk("menu: Garten goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
+        # the cottage is entered through its door; jump in directly to check what is inside
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+        chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
         c.point(*((105, 520) if c.mobile else (505, 520)))  # walk to the arcade cabinet
         prompt = c.btn("Arcade", exact=False)
         got = wait_seen(pg, prompt, 7000)
@@ -414,7 +411,7 @@ def chat_and_panels(pw, chk, device):
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
         chk("no Avatar button at the top (the outfit lives in the cottage wardrobe)", not seen(c.btn("Avatar")))
         c.home()  # new people start as visitors; the wardrobe is in their own cottage
-        c.menu(); c.press(c.btn("Cottage")); pg.wait_for_timeout(2000)
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         # tap the wardrobe on the right wall of the cottage, like a person would
         box = pg.locator("canvas#c").bounding_box(); W = pg.evaluate("()=>document.getElementById('c').width")
         sc = box["width"] / W; rw, rh = 196, 172; H = pg.evaluate("()=>document.getElementById('c').height")
@@ -424,7 +421,7 @@ def chat_and_panels(pw, chk, device):
             seen(c.btn("✦ Surprise me")))
         c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
         pg.wait_for_timeout(800)
-        c.menu(); c.press(c.btn("Garden")); pg.wait_for_timeout(1500)
+        c.menu(); c.press(c.btn("Garten")); pg.wait_for_timeout(1500)
         c.press(c.btn("Friends")); pg.wait_for_timeout(800)
         chk("Friends opens the friend book", seen(pg.get_by_role("heading", name="Freunde", exact=True)) and
             seen(pg.get_by_text("Sisi", exact=True)))

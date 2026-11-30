@@ -65,8 +65,9 @@ function updateRest(dt,t){
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
+  if(av.x>55&&av.x<65&&av.y<150.5){if(riding)dismount();enterHouse();return;}
   fishUpdate(dt);coinsUpdate(dt);
-  setPrompt(null);
+  setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
   smokeT+=dt;if(smokeT>.45){smokeT=0;spawn({kind:'smoke',x:HC+10+Math.random()*2,y:HB-42,vx:3+Math.random()*3,vy:-6-Math.random()*3,life:2.2});}
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
