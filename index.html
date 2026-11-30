@@ -1945,6 +1945,7 @@ function renderHouse(t){
       R(12,116,14,2,qs&&qs.ph!=='lobby'?'#f2c94c':'#7cf08a');R(12,120,4,3,'#4f9e3f');R(17,120,4,3,'#e8506c');R(22,120,4,3,'#4f7fe0');if(bl)R(12,124,2,1,'#ffffff');
       R(8,128,22,7,'#53318a');R(12,129,2,4,'#2a2430');R(11,128,4,2,'#e8506c');R(19,130,3,2,'#f2c94c');R(24,130,3,2,'#4fb3e8');
       R(9,135,20,14,'#5b3690');R(13,138,12,7,'#4a2a78');R(17,140,4,1,'#f2c94c');R(7,149,24,1,'#2a2430');
+      if(arcAnyLive()&&bl)R(27,101,3,3,'#7cf08a');
     }},
     {y:hereOwns('lamp')?130:-99,d:()=>{if(hereOwns('lamp'))drawFloorLamp(nt>.3);}},
     {y:163,d:()=>{ // plant
@@ -4217,7 +4218,7 @@ function blocked(x,y){
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
   if(scene==='garden'&&lineBlocked(x,y)) return true;
-  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||arcadeBlocked(x,y))) return true;
+  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y))) return true;
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(visiting&&Math.abs(x-host.x)<14&&Math.abs(y-host.y)<5) return true;
@@ -4256,7 +4257,6 @@ cvs.addEventListener('pointerdown',e=>{
   if(passOf){hopOff();return;}
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
-  if(arcadeAt(lx,ly)){av.target={x:ARCADE.x,y:ARCADE.y+6,onArrive:()=>{av.back=true;askQuiz();}};return;}
   if(onPondTap(lx,ly)){goFish();return;}
   if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
   if(lx>40&&lx<92&&ly>HB-46&&ly<HB+2){goToDoor();return;}
@@ -5865,19 +5865,8 @@ function arcDraw(){
   if(arcState==='play'){const dt=Math.min(0.05,(t-arcLast)/1000);arcLast=t;if(!arcG.step(dt))arcOver();else arcPres(false);}else arcLast=t;
   arcDraw();})(0);
 
-/* ---------- the cabinet that stands in every garden ---------- */
-const ARCADE={x:150,y:150};
-function arcadeAt(x,y){return Math.abs(x-ARCADE.x)<9&&y>ARCADE.y-26&&y<ARCADE.y+3;}
-function arcadeBlocked(x,y){return Math.abs(x-ARCADE.x)<8&&Math.abs(y-ARCADE.y)<3;}
-function drawArcade(t){const x=ARCADE.x,y=ARCADE.y,R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h);};
-  R(-7,-1,15,2,'rgba(0,0,0,.18)');
-  R(-7,-24,14,23,'#3b2a6e');R(-7,-24,14,1,'#5a43a0');R(-7,-24,1,23,'#5a43a0');R(6,-24,1,23,'#2a1d52');
-  R(-6,-23,12,4,'#e8506c');const on=Math.floor(t*2)%2;R(-5,-22,2,2,on?'#fff6a0':'#f2c94c');R(-1,-22,2,2,on?'#f2c94c':'#fff6a0');R(3,-22,2,2,on?'#fff6a0':'#f2c94c');
-  R(-5,-18,10,7,'#1d1238');const ph=Math.floor(t*3)%3;R(-4,-17,8,5,['#4fb3e8','#7cf08a','#c98aff'][ph]);R(-3,-16,2,1,'#fff');
-  R(-6,-10,12,3,'#5a43a0');R(-4,-10,1,1,'#e8443a');R(-4,-11,1,1,'#2a2430');R(1,-9,1,1,'#f2c94c');R(3,-9,1,1,'#4fb3e8');
-  R(-6,-7,12,6,'#2d1c60');R(-2,-5,4,2,'#f2c94c');
-  if(arcLivePeers('bee').length||arcLivePeers('rain').length)R(5,-28,3,3,'#7cf08a');
-}
+/* a friend playing right now lights a green dot on the cottage cabinet */
+function arcAnyLive(){return ['bee','rain'].some(k=>arcLivePeers(k).length>0);}
 /* ================= sound effects (generated live, no samples) ================= */
 const Sfx=(()=>{
   // water splash, built from noise and bubbles (no pitched "thump"):
@@ -6292,7 +6281,6 @@ function render(t){
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
-  list.push({y:ARCADE.y,d:()=>drawArcade(t)});
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
   list.push({y:SL.y,d:()=>drawSlide(t)});
   for(let r0=0;r0<lineRows();r0++)list.push({y:CLN.rows[r0],d:()=>drawLineRow(r0,t)});
@@ -6482,7 +6470,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796029454"></script>
+<script src="config.js?v=1796031107"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -6513,7 +6501,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 10:04';
+  const BUILD = '30.11. 10:31';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -6847,7 +6835,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 10:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 10:31';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

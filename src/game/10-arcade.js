@@ -194,16 +194,5 @@ function arcDraw(){
   if(arcState==='play'){const dt=Math.min(0.05,(t-arcLast)/1000);arcLast=t;if(!arcG.step(dt))arcOver();else arcPres(false);}else arcLast=t;
   arcDraw();})(0);
 
-/* ---------- the cabinet that stands in every garden ---------- */
-const ARCADE={x:150,y:150};
-function arcadeAt(x,y){return Math.abs(x-ARCADE.x)<9&&y>ARCADE.y-26&&y<ARCADE.y+3;}
-function arcadeBlocked(x,y){return Math.abs(x-ARCADE.x)<8&&Math.abs(y-ARCADE.y)<3;}
-function drawArcade(t){const x=ARCADE.x,y=ARCADE.y,R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h);};
-  R(-7,-1,15,2,'rgba(0,0,0,.18)');
-  R(-7,-24,14,23,'#3b2a6e');R(-7,-24,14,1,'#5a43a0');R(-7,-24,1,23,'#5a43a0');R(6,-24,1,23,'#2a1d52');
-  R(-6,-23,12,4,'#e8506c');const on=Math.floor(t*2)%2;R(-5,-22,2,2,on?'#fff6a0':'#f2c94c');R(-1,-22,2,2,on?'#f2c94c':'#fff6a0');R(3,-22,2,2,on?'#fff6a0':'#f2c94c');
-  R(-5,-18,10,7,'#1d1238');const ph=Math.floor(t*3)%3;R(-4,-17,8,5,['#4fb3e8','#7cf08a','#c98aff'][ph]);R(-3,-16,2,1,'#fff');
-  R(-6,-10,12,3,'#5a43a0');R(-4,-10,1,1,'#e8443a');R(-4,-11,1,1,'#2a2430');R(1,-9,1,1,'#f2c94c');R(3,-9,1,1,'#4fb3e8');
-  R(-6,-7,12,6,'#2d1c60');R(-2,-5,4,2,'#f2c94c');
-  if(arcLivePeers('bee').length||arcLivePeers('rain').length)R(5,-28,3,3,'#7cf08a');
-}
+/* a friend playing right now lights a green dot on the cottage cabinet */
+function arcAnyLive(){return ['bee','rain'].some(k=>arcLivePeers(k).length>0);}
