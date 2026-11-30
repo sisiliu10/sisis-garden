@@ -62,7 +62,6 @@ mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="22" height="16" shape-rendering
 const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
   island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-mapMenu.innerHTML='<svg class="mh" viewBox="0 0 31 5" width="93" height="15" shape-rendering="crispEdges" aria-hidden="true">'+PX(["..........................r...r","...........................r.r.","b.b.b........b.b.b..........r..",".......b.b.b........b.b.b..r.r.","..........................r...r"],{b:'#8a5a36',r:'#d8402e'})+'</svg>';
 [['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;try{Sfx.paper(!mapMenu.hidden);}catch(_){}};
