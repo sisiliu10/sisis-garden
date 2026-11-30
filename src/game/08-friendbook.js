@@ -183,7 +183,7 @@ function renderFbPage(){
     const field=(name,lab,val,max,ph)=>{const l=el('label','');l.appendChild(el('span','small',lab));const i=el('input','');i.name=name;i.maxLength=max;i.value=val||'';if(ph)i.placeholder=ph;l.appendChild(i);f.appendChild(l);return i;};
     const hi=field('handle','Benutzername',home.handle||suggestHandle(),15);hi.setAttribute('autocapitalize','none');hi.spellcheck=false;
     FB_Q.forEach(([k,lab])=>field(k,lab,fb[k],40,k==='bday'?'TT.MM.':''));
-    field('motto','Eine kleine Nachricht',fb.motto,40,'für deine Freunde');
+    field('motto','Mein Motto',fb.motto,40,'');
     const er=el('div','fberr');f.appendChild(er);
     const sv=el('button','fbtn red','Speichern');sv.type='submit';sv.disabled=true;const done=el('span','fsaved','');
     const row=el('div','fsrow');row.appendChild(sv);row.appendChild(done);f.appendChild(row);
