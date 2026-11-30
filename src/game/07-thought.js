@@ -136,12 +136,12 @@ const GX={
  phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,86],['mary',174,76],['tank',46,114],['veil',182,108],['ship',82,134],['beetle',150,134]],col:'#9fd88a',
   start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
   update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
  econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
   start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
   update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
   start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.');},
@@ -247,7 +247,8 @@ function gxAct(){const o=gxNear();if(o)o.a();else if(gxK==='cave'&&gxR==='in'&&g
 function gxPointer(lx,ly){
   if(!gxK)return;
   if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
-  for(const o of GX[gxK].things()){if(Math.hypot(lx-o.x,ly-o.y)<Math.max(10,o.r*.7)){const near=Math.hypot(av.x-o.x,av.y-o.y)<o.r;if(near){o.a();return;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return;}}
+  // tapping a building or object counts, not only the spot in front of it
+  for(const o of GX[gxK].things()){const b=o.box,hit=b?(lx>b[0]&&lx<b[2]&&ly>b[1]&&ly<b[3]):Math.hypot(lx-o.x,ly-o.y)<Math.max(12,o.r*.9);if(hit){const near=Math.hypot(av.x-o.x,av.y-o.y)<o.r;if(near){o.a();return;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return;}}
   let tx=lx,ty=ly;if(gxBlocked(tx,ty)){for(let k=1;k<=14;k++){const x=av.x+(lx-av.x)*(1-k/15),y=av.y+(ly-av.y)*(1-k/15);if(!gxBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};
 }
