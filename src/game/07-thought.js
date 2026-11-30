@@ -153,7 +153,7 @@ const GX={
     return x<8||x>GX_W-8||y<70||y>194||(x<70&&y>176);},
   things(){if(gxR==='in'){if(gxStep===0)return [{x:98,y:118,r:40,p:'Umdrehen',k:'E',a:()=>gxCaveTurn()}];
       // the passage up to the light: tap anywhere in it to walk up
-      const up={x:190,y:122,r:14,box:[172,10,210,192],p:'Dem Licht folgen',k:'↑',a:()=>{av.target={x:192,y:16};}};
+      const up={x:190,y:122,r:14,box:[172,10,210,192],p:'Dem Licht folgen',k:'↑',a:()=>{av.target={x:192,y:16,onArrive:()=>{if(gxR==='in')gxCaveOut();}};}};
       return [{x:98,y:116,r:40,p:'Mit den anderen reden',k:'E',a:()=>gxCaveTalk()},up];}
     return [{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){
@@ -164,7 +164,7 @@ const GX={
     else{if(gxBlind>0)gxBlind=Math.max(0,gxBlind-dt/5);
       if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar. Bei Platon steht sie für das Gute.');}
       if(gxStep===3&&gxT>8){gxStep=3.5;gxSay('Und die anderen da unten? Geh zurück in die Höhle (Pfeil) und erzähl es ihnen.');}}
-    gxGuide=caveGuide();},
+    },
   draw(t){gxR==='in'?drawCaveIn(t):drawCaveOut(t);},
  },
  mary:{t:'Marys Zimmer',in:'phil',
@@ -183,7 +183,7 @@ const GX={
  },
  pd:{t:'Gefangenendilemma',in:'econ',
   start(){gxR='in';pdRound=0;pdMe=0;pdKim=0;pdLast=null;pdShow=0;av.x=60;av.y=150;av.back=true;
-    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt. Schweigen beide: je 1 Jahr. Verrät nur einer: Er geht frei, der andere kriegt 3. Verraten beide: je 2.');},
+    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt. Schweigen beide: je 1 Jahr. Verrät nur einer: Er geht frei, der andere kriegt 3. Verraten beide: je 2. Tipp auf den grünen Knopf (schweigen) oder den roten (verraten).');},
   blocked(x,y){return !(x>20&&x<104&&y>96&&y<180);},
   things(){if(pdRound>=5)return [{x:84,y:174,r:12,p:'Noch mal',k:'E',a:()=>GX.pd.start()},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
     return [{x:40,y:112,r:12,p:'Schweigen',k:'E',a:()=>pdPlay(0)},{x:84,y:112,r:12,p:'Kim verraten',k:'E',a:()=>pdPlay(1)},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
@@ -191,7 +191,7 @@ const GX={
   draw(t){drawPd(t);},
  },
  sunk:{t:'Sunk Costs',in:'econ',
-  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig.');},
+  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig. Bleibst du sitzen oder gehst du raus?');},
   blocked(x,y){if(gxR==='in')return !(x>24&&x<208&&y>96&&y<184)||(y>118&&y<124&&x>40&&x<192)||(y>146&&y<152&&x>40&&x<192);
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
   things(){return gxR==='in'?[{x:116,y:132,r:12,p:'Sitzen bleiben',k:'E',a:()=>sunkStay()},{x:204,y:178,r:14,p:'Kino verlassen',k:'→',a:()=>sunkLeave()}]
@@ -205,18 +205,13 @@ const GX={
   start(){gxR='in';gxStep=0;paPay='fix';paPl=[.9,.8,.7,.85,.75,.95];paA={x:110,y:120,tx:110,ty:120,nap:0};av.x=116;av.y=176;av.back=true;
     gxSay('Du hast einen Gärtner angestellt. Er bekommt einen festen Lohn, egal wie es den Blumen geht. Schau ihm zu, dann geh weg.');},
   blocked(x,y){return !(x>14&&x<218&&y>78&&y<192)||PA_PL.some(([px,py])=>Math.abs(x-px)<6&&Math.abs(y-py)<3);},
-  things(){return [{x:40,y:92,r:14,p:paPay==='fix'?'Vertrag ändern: Lohn pro Blüte':'Vertrag ändern: fester Lohn',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
+  things(){return (gxStep===0?[{x:200,y:178,r:12,p:'Weggehen',k:'E',a:()=>{av.target={x:206,y:184};}}]:[]).concat([{x:40,y:92,r:14,p:paPay==='fix'?'Vertrag ändern: Lohn pro Blüte':'Vertrag ändern: fester Lohn',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}]);},
   update(dt){paUpdate(dt);if(av.y>189)gxBack();},
   draw(t){drawPa(t);},
  },
 };
 function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(el)el.textContent=s;}
 function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
-// where the arrow points next
-let gxGuide=null;
-function caveGuide(){
-  if(gxR==='in'){if(gxStep===0)return null;if(gxStep===4)return gxSaid>=1?null:{x:98,y:96};return av.x>178?{x:192,y:26}:{x:190,y:116};}
-  if(gxStep<3||gxBlind>.2)return null;if(gxStep===3)return {x:190,y:46};if(gxStep===3.5)return {x:116,y:176};return {x:40,y:154};}
 function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
   // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
   g.globalCompositeOperation='lighter';g.globalAlpha=.35+.15*Math.sin(t*5);disc(x,y-10,9,'#5a4a10');g.globalCompositeOperation='source-over';g.globalAlpha=1;
@@ -227,7 +222,7 @@ function gxCaveOut(){const again=gxStep>=5;gxR='out';gxStep=again?6:2;gxT=0;gxBl
   gxSay(again?'Wieder im Licht. Das Floß links bringt dich zurück zur Insel.':'Das Licht blendet. Erst nach und nach erkennst du die Dinge selbst, nicht nur ihre Schatten.');}
 function gxCaveIn(){gxR='in';gxStep=4;gxT=0;gxBlind=0;gxSaid=0;av.x=192;av.y=30;av.target={x:190,y:60};try{Sfx.door(.4);}catch(e){}gxSay('Hier unten siehst du jetzt fast nichts mehr. Deine Augen sind ans Licht gewöhnt.');}
 function gxCaveTalk(){const L=gxStep>=4?['„Draußen soll es schöner sein? Du bist doch blind zurückgekommen.“','„Die Schatten sind echt. Was willst du?“','„Bleib hier. Draußen tut es nur weh.“']:['„Psst. Gleich kommt wieder der Vogel.“','„Ich wette, als Nächstes kommt das Pferd.“'];
-  gxSay(L[(gxSaid++)%L.length]);gxT=0;}
+  gxSay(L[(gxSaid++)%L.length]);if(gxSaid===1)gxT=0;}
 const GX_FACTS=['Rotes Licht hat eine Wellenlänge um 700 Nanometer.','In der Netzhaut reagieren vor allem die L-Zapfen darauf.','Das Signal läuft über den Sehnerv bis in den visuellen Kortex.','Du kennst jede physikalische Tatsache über Farbe. Alles.'];
 function gxMaryRead(){gxSay(GX_FACTS[gxFact%GX_FACTS.length]);gxFact++;try{Sfx.click();}catch(e){}}
 function gxMaryOut(){if(gxR!=='in')return;gxR='out';gxT=0;gxColor=0;av.x=116;av.y=108;av.back=false;av.target={x:116,y:130};try{Sfx.door(.5);}catch(e){}gxSay('Zum ersten Mal siehst du Rot.');}
@@ -258,15 +253,22 @@ function gxBlocked(x,y){return !gxK||GX[gxK].blocked(x,y);}
 function gxNear(){if(!gxK)return null;let best=null,bd=1e9;for(const o of GX[gxK].things()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
 function gxUpdate(dt,t){
   if(!gxK)return;gxT+=dt;GX[gxK].update(dt);
-  const o=gxNear();if(o&&!av.moving)setPrompt(o.p,o.k);else setPrompt(null);
+  const o=gxNear(),n=gxNext();
+  if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
   {const ty=Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10))+'px';if(gxHud.style.top!==ty)gxHud.style.top=ty;}
 }
-function gxAct(){const o=gxNear();if(o)o.a();else if(gxK==='cave'&&gxR==='in'&&gxStep===0)gxCaveTurn();}
+function gxAct(){const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
+  // space/E: the next step wins over whatever you happen to stand next to, unless that is one of the choices
+  if(n.length===1&&(!o||o.p!==n[0].p)){gxGoNext();return;}if(o)o.a();}
+// the one obvious next step: walk there and do it (space bar, the prompt, or a tap on empty ground)
+function gxNext(){const G=gxK&&GX[gxK];if(!G||!G.next)return [];const want=G.next()||[],ths=G.things();return want.map(w=>ths.find(o=>o.p.startsWith(w))).filter(Boolean);}
+function gxGoNext(){const n=gxNext();if(n.length!==1)return false;if(av.target)return true;const o=n[0];if(Math.hypot(av.x-o.x,av.y-o.y)<o.r||o.r>200){o.a();return true;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return true;}
 function gxPointer(lx,ly){
   if(!gxK)return;
   if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
   // tapping a building or object counts, not only the spot in front of it
   for(const o of GX[gxK].things()){const b=o.box,hit=b?(lx>b[0]&&lx<b[2]&&ly>b[1]&&ly<b[3]):Math.hypot(lx-o.x,ly-o.y)<Math.max(12,o.r*.9);if(hit){const near=Math.hypot(av.x-o.x,av.y-o.y)<o.r;if(near){o.a();return;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return;}}
+  if(gxGoNext())return;
   let tx=lx,ty=ly;if(gxBlocked(tx,ty)){for(let k=1;k<=14;k++){const x=av.x+(lx-av.x)*(1-k/15),y=av.y+(ly-av.y)*(1-k/15);if(!gxBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};
 }
@@ -449,7 +451,8 @@ function renderGx(t){
   paintEnv(gxEnv(),gxOX,gxOY,t);
   g.save();g.translate(gxOX,gxOY);
   GX[gxK].draw(t);
-  if(gxK==='cave'&&gxGuide)drawGuide(gxGuide.x,gxGuide.y,t);
+  // arrows over whatever comes next (hidden once you stand right there)
+  gxNext().forEach(o=>{if(Math.hypot(av.x-o.x,av.y-o.y)>=o.r||o.r>200)drawGuide(o.gx!==undefined?o.gx:o.x,o.gy!==undefined?o.gy:o.y-12,t);});
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   g.restore();
   placeTags(gxPeers(),(x,y)=>[(gxOX+x)*S,(gxOY+y)*S]);

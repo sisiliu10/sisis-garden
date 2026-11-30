@@ -48,7 +48,7 @@ Object.assign(GX,{
 /* ---------- Gehirn im Tank ---------- */
  tank:{t:'Gehirn im Tank',in:'phil',
   env(){return gxR==='in'?SKY_OUT:{c:'#0d1118'};},
-  start(){gxR='in';gxStep=0;gxHideMe=false;av.x=116;av.y=150;av.back=true;gxSay('Eine ganz normale Wiese. Die Sonne scheint, das Gras bewegt sich. Alles echt. Oder?');},
+  start(){gxR='in';gxStep=0;gxHideMe=false;tankSeen=false;av.x=116;av.y=150;av.back=true;gxSay('Eine ganz normale Wiese. Die Sonne scheint, das Gras bewegt sich. Alles echt. Oder? Bleib kurz stehen und schau genau hin.');},
   blocked(x,y){if(gxR==='out')return true;return x<8||x>GX_W-8||y<76||y>194||(x<70&&y>176)||(Math.abs(x-60)<5&&y>92&&y<100);},
   things(){if(gxR==='out')return [{x:av.x,y:av.y,r:999,p:'Zurück in die Welt',k:'E',a:()=>tankIn()}];
     const out=[{x:60,y:104,r:12,p:'Den Baum anfassen',k:'E',a:()=>gxSay('Die Rinde fühlt sich rau an. Aber auch Fühlen ist nur ein Signal, das in deinem Gehirn ankommt.')},GX_BOAT];
@@ -60,7 +60,7 @@ Object.assign(GX,{
   draw(t){gxR==='in'?drawTankIn(t):drawTankOut(t);},
  },
 });
-function tankOut(){gxR='out';gxT=0;gxHideMe=true;av.target=null;try{Sfx.door(.4);}catch(e){}gxSay('Das bist du: ein Gehirn in einem Tank. Alles, was du gesehen und gefühlt hast, kam über diese Kabel.');gxSaid=0;}
+function tankOut(){tankSeen=true;gxR='out';gxT=0;gxHideMe=true;av.target=null;try{Sfx.door(.4);}catch(e){}gxSay('Das bist du: ein Gehirn in einem Tank. Alles, was du gesehen und gefühlt hast, kam über diese Kabel.');gxSaid=0;}
 function tankIn(){gxR='in';gxT=21;gxStep=3;gxHideMe=false;av.x=196;av.y=132;try{Sfx.door(.4);}catch(e){}gxSay('Wieder auf der Wiese. Fühlt sich echt an. Woher willst du es wissen?');}
 function drawTankIn(t){
   drawSkyGrass(t);disc(186,26,8,'#ffe066');
@@ -96,10 +96,10 @@ const VL_PED=[[64,104],[116,94],[168,104]];
 let vlR=[0,0,0],vlRole=null;
 GX.veil={t:'Schleier des Nichtwissens',in:'phil',
   env(){return gxR==='in'?{c:'#e9e4f5'}:SKY_OUT;},
-  start(){gxR='in';gxSaid=0;vlRole=null;av.x=116;av.y=168;av.back=true;gxSay('Du bist noch nicht geboren. Leg die Regeln für dein Dorf fest. Danach wird ausgelost, wer du dort bist.');},
+  start(){gxR='in';gxSaid=0;vlRole=null;vlSeen=[0,0,0];av.x=116;av.y=168;av.back=true;gxSay('Du bist noch nicht geboren. Leg die Regeln für dein Dorf fest. Danach wird ausgelost, wer du dort bist.');},
   blocked(x,y){if(gxR==='in')return !(x>16&&x<216&&y>76&&y<186)||VL_PED.some(([px,py])=>Math.abs(x-px)<7&&y>py-6&&y<py+2)||(Math.abs(x-116)<8&&y>126&&y<134);
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
-  things(){if(gxR==='in')return VL_PED.map(([x,y],i)=>({x,y:y+9,r:12,p:VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'. Umschalten',k:'E',a:()=>{vlR[i]=1-vlR[i];try{Sfx.click();}catch(e){}gxSay(VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'.');}}))
+  things(){if(gxR==='in')return VL_PED.map(([x,y],i)=>({x,y:y+9,r:12,p:VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'. Umschalten',k:'E',a:()=>{try{Sfx.click();}catch(e){}if(!vlSeen[i]){vlSeen[i]=1;gxSay(VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'. Tipp das Schild nochmal an, um die Regel zu ändern. Sonst einfach weiter.');return;}vlR[i]=1-vlR[i];gxSay(VL_RULES[i][0]+' jetzt: '+VL_RULES[i][1+vlR[i]]+'.');}}))
       .concat([{x:116,y:142,r:12,p:'Rolle auslosen',k:'E',a:()=>vlDraw()}]);
     return [{x:116,y:168,r:12,p:'Noch mal von vorn',k:'E',a:()=>GX.veil.start()},GX_BOAT];},
   update(){if(gxR!=='out'||!vlRole)return;
@@ -202,3 +202,17 @@ function drawShip(t){
   gxPeople(t,list);
   parts.forEach(q=>{if(q.kind==='spark'){q.age=(q.age||0);const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=Math.max(0,1-q.age/q.life);R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');g.globalAlpha=1;}});
 }
+
+/* ---------- what comes next in each experiment (arrow, space bar, tap) ---------- */
+let tankSeen=false,vlSeen=[0,0,0];
+GX.cave.next=()=>{if(gxR==='in'){if(gxStep===0)return ['Umdrehen'];if(gxStep===1||gxStep>=5)return ['Dem Licht folgen'];if(gxStep===4)return gxSaid>=1?[]:['Mit den anderen reden'];return [];}
+  if(gxStep===3.5)return ['Zurück in die Höhle'];if(gxStep>=6)return ['Zurück zur Insel'];return [];};
+GX.mary.next=()=>gxR==='in'?(gxFact<2?['Ein Buch lesen']:['Tür öffnen']):(gxAsked===2?['Zurück zur Insel']:[]);
+GX.room.next=()=>rmQ<3?[['Zettel nehmen','Im Regelbuch','Antwort rausschieben'][rmStep]]:(gxSaid?['Zurück zur Insel']:[]);
+GX.tank.next=()=>gxR==='out'?(gxSaid?['Zurück in die Welt']:[]):(gxStep<3?[]:tankSeen?['Zurück zur Insel']:['Hinter die Welt']);
+GX.veil.next=()=>{if(gxR==='in'){const i=vlSeen.findIndex(v=>!v);return i>=0?[VL_RULES[i][0]+':']:['Rolle auslosen'];}return gxSaid>=2?['Noch mal','Zurück zur Insel']:[];};
+GX.beetle.next=()=>{if(!btLooked)return ['In deine Schachtel'];const i=btTalk.findIndex(v=>!v);if(btTalk.filter(v=>v).length<2&&i>=0)return ['Mit '+BT_NPC[i].n];return gxSaid?['Zurück zur Insel']:[];};
+GX.ship.next=()=>shN<10?['Eine Planke']:(gxStep>=4?['Zurück zur Insel']:[]);
+GX.pd.next=()=>pdRound<5?['Schweigen','Kim verraten']:['Noch mal','Zurück zur Insel'];
+GX.sunk.next=()=>gxR==='in'?(gxStep===0?['Sitzen bleiben','Kino verlassen']:['Kino verlassen']):(gxStep>=4?['Zurück zur Insel']:[]);
+GX.pa.next=()=>gxStep===0?['Weggehen']:gxStep===1?[]:(paPay==='fix'?['Vertrag ändern']:['Zurück zur Insel']);
