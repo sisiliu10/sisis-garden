@@ -499,8 +499,9 @@
   #live .all{color:var(--muted,#8a8378);font-weight:500;margin-left:8px}
   #isleHud{position:fixed;left:50%;top:54px;transform:translate(-50%,-100%);z-index:4;text-align:center;color:#fff;pointer-events:none;text-shadow:0 2px 0 #2f6ea8;white-space:nowrap}
   #isleHud[hidden]{display:none}
-  #isleHud .ih1{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;opacity:.9}
-  #isleHud .ih2{font-family:"Pixelify Sans",sans-serif;font-size:20px;font-weight:700;margin-top:1px}
+  #isleHud .ih1{font-family:"Pixelify Sans",sans-serif;font-size:20px;font-weight:700}
+  #isleHud .ih2{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;opacity:.9;margin-top:3px}
+  #isleHud .ih2:empty{display:none}
   .ipanel{width:min(360px,100%);text-align:center;padding:16px 14px 10px}
   .ipick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
   .ipick button{background:none;border:0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -4041,7 +4042,7 @@ function islandSparkTick(dt){parts.forEach(q=>{if(q.kind==='spark'){q.age+=dt;q.
 
 /* counter on the island */
 const isleHud=document.createElement('div');isleHud.id='isleHud';isleHud.hidden=true;isleHud.innerHTML='<div class="ih1">Ideen-Insel</div><div class="ih2" id="isleN"></div>';document.body.appendChild(isleHud);
-function isleHudTxt(){const el=document.getElementById('isleN');if(!el)return;const n=isleItems.length;el.textContent=n===1?'1 Beitrag':n?n+' Beiträge':isleLoaded?'Noch keine Beiträge':'';}
+function isleHudTxt(){const el=document.getElementById('isleN');if(!el)return;const n=isleItems.length;el.textContent=n===1?'1 Sache liegt hier':n?n+' Sachen liegen hier':'';}
 
 /* picker: what to leave here */
 const isleM=document.createElement('div');isleM.className='modal';isleM.id='isleM';
@@ -4102,7 +4103,7 @@ function renderMap(soft){
     if(sub){const s=document.createElement('span');s.className='is';s.textContent=sub;b.appendChild(s);}
     b.onclick=onTap;return b;};
   const isleN=peopleAt('isle').length+(scene==='island'?1:0);
-  place(mk('Ideen-Insel',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 Beitrag':isleItems.length+' Beiträge'):''),sx,sy);
+  place(mk('Ideen-Insel',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 Sache':isleItems.length+' Sachen'):''),sx,sy);
   let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
       const a=-Math.PI/2+2*Math.PI*(j+.5)/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
       const x=clamp(sx+Math.cos(a)*rx,46,Wd-46),y=sy+Math.sin(a)*ry;
@@ -7438,7 +7439,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796047043"></script>
+<script src="config.js?v=1796050113"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7469,7 +7470,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 14:57';
+  const BUILD = '30.11. 15:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -7824,7 +7825,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 14:57';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 15:48';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

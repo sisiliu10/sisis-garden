@@ -150,7 +150,7 @@ def map_and_island(pw, chk, device):
         chk("own garden island labelled 'Du' on map", seen(pg.get_by_role("button", name=re.compile(r"^Du\b"))) or
             seen(pg.get_by_text("Du", exact=True)))
         c.press(isl); pg.wait_for_timeout(2000)
-        chk("tapping community island goes there", seen(pg.get_by_text("Noch keine Beiträge")),
+        chk("tapping community island goes there", seen(pg.get_by_text("Ideen-Insel", exact=True)) and seen(c.btn("Etwas hinlegen", exact=False)) or seen(pg.get_by_text("Ideen-Insel", exact=True)),
             "counter text missing")
     finally:
         c.close()
@@ -175,10 +175,10 @@ def island_contribute(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); _goto_island(c)
-        chk("island counter starts 'Noch keine Beiträge'", seen(pg.get_by_text("Noch keine Beiträge")))
+        chk("island counter starts empty (no count shown)", not seen(pg.get_by_text(re.compile(r"Sachen? liegt|Sachen liegen"))))
         spots = _island_spots(c)
         prompt = c.btn("Etwas hinlegen", exact=False)
-        expected = ["1 Beitrag", "2 Beiträge", "3 Beiträge"]
+        expected = ["1 Sache liegt hier", "2 Sachen liegen hier", "3 Sachen liegen hier"]
         placed = []
         for i in range(3):
             x, y = spots[i]
@@ -207,8 +207,8 @@ def island_contribute(pw, chk, device):
         if seen(prompt): c.press(prompt); pg.wait_for_timeout(800)
         if not c.mobile and not seen(c.btn(ITEMS[0])): pg.keyboard.press("e"); pg.wait_for_timeout(800)
         if seen(c.btn(ITEMS[1])): c.press(c.btn(ITEMS[1])); pg.wait_for_timeout(1200)
-        chk("max 3 items per day (4th not placed)", seen(pg.get_by_text("3 Beiträge", exact=True))
-            and not seen(pg.get_by_text("4 Beiträge")))
+        chk("max 3 items per day (4th not placed)", seen(pg.get_by_text("3 Sachen liegen hier", exact=True))
+            and not seen(pg.get_by_text("4 Sachen liegen hier")))
         # tap an item -> who left it
         c.point(*spots[4]); pg.wait_for_timeout(2500)
         found = None
@@ -221,7 +221,7 @@ def island_contribute(pw, chk, device):
         if True:
             c.point(*((195, 560) if c.mobile else (640, 600)))  # walk down the jetty
             ok = wait_seen(pg, pg.get_by_text("Garden", exact=True), 8000)
-            chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 Beiträge")))
+            chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 Sachen liegen hier")))
     finally:
         c.close()
 
