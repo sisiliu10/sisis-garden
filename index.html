@@ -1521,18 +1521,35 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(st==='bob'){r(1,4,5,8,hc);r(1,4,1,8,hd);r(0,4,1,8,O);r(1,12,5,1,O);}
   if(st==='pony'){r(1,3,2,2,hc);r(0,5,2,7,hc);r(0,5,1,7,hd);r(2,3,1,1,'#e85a7a');}
   if(st==='bun'){r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
+  // ride: sitting on the alpaca; seat: sitting on the slide, legs along o.seat=[ux,uy] (forward, down)
+  const mode=o.ride?'ride':o.seat?'seat':null;
+  if(!mode){
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
   r(5,20,2,3-bl,shade(legC,-.18));ft(5,23-bl);
   // back arm reaching forward to the rail (other phase than the front arm)
   {const hy=up?12:10,c=shade(tc,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
+  }
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
+  if(!mode){
   // front leg: knee lifted onto the next rung on alternate steps
   if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
   // front arm
   {const hy=up?10:12;r(6,12,3,3,O);r(7,12,2,2,tc);r(8,15,3,1,O);r(9,14,2,1,tc);r(9,13,1,1,tc);r(10,hy+2,2,1,O);r(11,hy+1,1,1,tc);r(10,hy+1,1,1,tc);r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
+  }else if(mode==='ride'){
+    // near leg: thigh forward over the blanket, shin hanging down the flank
+    r(6,18,5,2,O);r(6,18,5,2,legC);r(9,19,2,5,legC);r(10,19,1,5,shade(legC,-.18));ft(9,24);
+    // arm forward, hand resting on the neck
+    r(6,12,3,3,O);r(7,12,2,2,tc);r(8,14,4,2,tc);r(8,15,4,1,td);r(12,14,2,2,sk);
+  }else{
+    const [ux,uy]=o.seat;let ex=7,ey=18;
+    for(let i=0;i<9;i++){ex=7+Math.round(i*ux);ey=18+Math.round(i*uy);r(ex,ey,2,2,legC);}
+    r(ex,ey,2,1,shade(legC,.1));ft(ex+1,ey);
+    // hands holding the edges of the chute
+    r(5,13,2,4,tc);r(5,17,2,1,sk);
+  }
   // head in profile (same 10px width as the front view), nose pokes out one pixel
   r(2,3,10,8,O);r(3,11,7,1,O);r(3,3,8,8,sk);r(11,6,1,2,sk);r(12,6,1,1,O);r(12,7,1,1,O);r(11,8,1,1,O);r(3,10,1,1,O);r(10,10,1,1,O);r(4,10,6,1,skd);
   // hair cap, back of the head, little fringe; ear sits just in front of the hair
@@ -3458,7 +3475,7 @@ function roomPeers(){
 function isHostPeer(p){ return !p.isMe&&!!visiting&&((!!p.by&&p.by===visiting.id)||(!!p.presence&&p.presence.u===visiting.id)); }
 function sendPresence(now){
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:slide.ph==='land'?0:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
   if(scene==='island')st.il=isleMine.length;
   {const fp=fishPresence();if(fp)st.fi=fp;}
   if(scene==='garden'&&alpIdle()&&alpLeader().me)st.ap=[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0];
@@ -5722,17 +5739,34 @@ const alp={x:164,y:240,hx:164,hy:240,tx:164,ty:240,next:performance.now()+9000,d
 // pendRide: walking over to the alpaca to get on
 let riding=false,pendRide=false;
 function alpIdle(){return !riding&&!livePeers().some(p=>p.ride);}
-function drawAlpaca(x,y,dir,frame,t,tuck){
-  x=Math.round(x);y=Math.round(y);const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
-  if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
-  else{ell(x,y,11,2,'rgba(40,80,40,.28)');
-  [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});}
-  R(x-9,y-15,18,9,C);R(x-8,y-16,16,1,C);R(x-10,y-13,1,5,C);R(x+9,y-13,1,5,C);R(x-8,y-6,16,1,Cs);
-  R(x-7,y-16,3,1,Cl);R(x+2,y-16,4,1,Cl);R(x-dir*10-1,y-14,2,3,Cl);
-  const nx=x+dir*7;R(nx-2,y-23,4,10,C);R(nx-2,y-17,4,1,Cs);
-  const hx=x+dir*8;R(hx-3,y-28,6,6,C);R(hx-2,y-29,4,1,Cl);R(hx-3,y-31,1,3,C);R(hx+2,y-31,1,3,C);
-  R(dir>0?hx+2:hx-5,y-25,4,3,Cl);R(dir>0?hx+5:hx-5,y-25,1,1,O);R(hx+dir,y-26,1,1,O);R(dir>0?hx+3:hx-4,y-23,2,1,'#e9a0a8');
-  R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');
+// side view (three-quarter), facing dir. part: 'body' = legs, wool body, tail, blanket; 'head' = neck and head; nothing = all
+function drawAlpaca(x,y,dir,frame,t,part){
+  x=Math.round(x);y=Math.round(y);
+  const r=(a,b,w,h,c)=>R(dir>0?x+a:x-a-w,y+b,w,h,c);
+  const C='#f4ecdc',Cl='#fffaf0',Cs='#ddd0b4',Cd='#c4b494',L='#a8987a',H='#6b5a46',O='#2a2430';
+  const lift=i=>frame&&((i%2)===(frame-1))?1:0;
+  if(part!=='head'){
+    ell(x,y,12,2,'rgba(40,80,40,.28)');
+    // far legs, a shade darker
+    [[-7,1],[4,0]].forEach(([a,i])=>{const l=lift(i);r(a,-8,2,8-l,Cd);r(a,-1-l,2,1,H);});
+    // tail
+    r(-12,-16,3,4,L);r(-11,-16,2,3,C);r(-11,-16,1,1,Cl);
+    // fluffy body with an outline, bumps on top and a soft belly
+    r(-10,-17,19,11,L);r(-9,-18,17,1,L);
+    r(-9,-17,17,10,C);[-8,-5,-2,1,4].forEach(a=>{r(a,-18,2,1,C);r(a,-19,2,1,L);});
+    [-8,-4,0,4].forEach(a=>r(a,-7,3,1,Cs));r(-9,-9,17,1,Cs);r(-7,-17,3,1,Cl);r(-1,-16,3,1,Cl);
+    // blanket with a fringe
+    r(-5,-18,9,4,'#e8506c');r(-5,-15,9,1,'#f2c94c');r(-5,-14,1,2,'#f2c94c');r(3,-14,1,2,'#f2c94c');r(-4,-18,7,1,'#ff7a90');
+    // near legs
+    [[-8,0],[3,1]].forEach(([a,i])=>{const l=lift(i);r(a-1,-9,4,2,C);r(a,-8,2,8-l,C);r(a+1,-8,1,8-l,Cs);r(a,-1-l,2,1,H);});
+  }
+  if(part!=='body'){
+    // long neck, head, upright ears, snout
+    r(4,-27,5,13,L);r(5,-27,3,13,C);r(7,-26,1,11,Cs);r(5,-21,1,1,Cl);
+    r(4,-33,8,7,L);r(5,-32,6,6,C);r(5,-33,5,1,Cl);
+    r(5,-37,2,5,L);r(5,-36,1,4,C);r(8,-37,2,5,L);r(9,-36,1,4,C);r(9,-35,1,2,'#e9a0a8');
+    r(11,-30,3,4,L);r(11,-29,3,3,Cl);r(13,-29,1,1,O);r(12,-27,2,1,'#e9a0a8');r(8,-30,1,1,O);r(8,-31,1,1,'#ffffff');
+  }
 }
 function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
   const wl=Math.round(y-7+Math.sin(t*3)*0.6);
@@ -5741,23 +5775,15 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
   const k=Math.floor(t*4)%2;ell(Math.round(x),wl,14+k,2,'#9fdcfa');ell(Math.round(x),wl,11,1,'#3f9ad8');
   if(moving){R(Math.round(x-dir*15),wl,3,1,'#cfeefc');R(Math.round(x-dir*18),wl+1,2,1,'#cfeefc');}
 }
-// on the slide: the alpaca lies down with its legs tucked in and leans with the chute
-const SLC=document.createElement('canvas');SLC.width=48;SLC.height=48;const slx=SLC.getContext('2d');
-function drawRiderSlide(x,y,look,t,pass){
-  slx.clearRect(0,0,48,48);const keep=X;X=slx;
-  try{drawAlpaca(24,40,-1,0,t,true);R(23,32,4,2,'#e8506c');}finally{X=keep;}
-  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40,off=c=>Math.round(k*(c-24));for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+off(c),1,48);
-  // the riders stay upright, only the alpaca leans
-  if(pass)drawAvatar(g,x0+30,y0+36+off(30),pass.look,{sit:true,ride:true,shadow:false,t});
-  drawAvatar(g,x0+25,y0+36+off(25),look,{sit:true,ride:true,shadow:false,happy:true,t});
-}
+// riding: the alpaca body, then the riders in profile sitting behind the neck (near leg hanging down the flank,
+// far leg hidden by the body), then neck and head in front of them
 function drawRider(x,y,dir,look,moving,t,heart,pass){
-  const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=9;
-  drawAlpaca(x,y-bob,dir,fr,t);
-  if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
-  drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
-  R(Math.round(x+front)-2,Math.round(y)-13-bob,4,2,'#e8506c');
+  const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0,yy=y-bob;
+  drawAlpaca(x,yy,dir,fr,t,'body');
+  if(pass)drawAvatarSide(g,x-dir*8,yy-13,pass.look,{dir,ride:true,blink:((t+1.3)%4)<.12,t});
+  drawAvatarSide(g,x-dir*2,yy-13,look,{dir,ride:true,blink:(t%4)<.12,t});
+  drawAlpaca(x,yy,dir,fr,t,'head');
+  if(heart){const hx=Math.round(x-dir*2),hy=Math.round(yy)-46+(Math.sin(t*3)>0?0:-1);[[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(hx-2+a,hy+b,1,1,heart));}
 }
 // riding together: tap someone on the alpaca, "Mitreiten", and you sit behind them; any tap or step gets you off again
 let passOf=null,pendPass=null;
@@ -5803,7 +5829,7 @@ function updateAlpaca(dt){
   if(pendRide){if(!alpIdle()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-(alp.y+3))<11){mount();return;}else if(!av.target)pendRide=false;}
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
-    if(!blocked(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
+    if(!blocked(tx,ty)&&!isWater(tx,ty)&&!nearSlide(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
   const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;
   if(alp.moving){alp.x+=dx/d*11*dt;alp.y+=dy/d*11*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
 }
@@ -5814,18 +5840,30 @@ let slide=null,pendSlide=false;
 const slBase=()=>[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}
 function onSlide(lx,ly){return lx>SL.x-30&&lx<SL.x+36&&ly>SL.y-48&&ly<SL.y+9;}
-function goSlide(){if(av.swim||av.jump||knock||slide)return;pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
+function goSlide(){if(av.swim||av.jump||knock||slide)return;
+  // the alpaca waits on the grass, away from the ladder and the chute
+  if(riding){dismount();if(nearSlide(alp.x,alp.y)){alp.ty=alp.hy=SL.y+20;alp.tx=alp.hx=clamp(alp.x,SL.x-30,SL.x+40);}}
+  pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
+function nearSlide(x,y){return x>SL.x-38&&x<SL.x+44&&y>SL.y-14&&y<SL.y+14;}
+// unit direction down the chute at s (world coordinates)
+function chuteDir(s){const dx=-35,dy=30+5*Math.PI*Math.cos(Math.PI*s),l=Math.hypot(dx,dy);return [dx/l,dy/l];}
+function slideS(x){return clamp((SL.x+11-x)/35,0,1);}
+// climb the ladder, sit down at the top, slide down along the chute, land on your feet
 function updateSlide(dt){
   const S=slide;
   if(S.ph==='climb'){S.t+=dt/.9;const k=Math.min(1,S.t),lk=Math.min(1,k/.85),st=Math.floor(lk*6);
     // up the ladder rung by rung (little hops), feet on the rungs, then one step across onto the platform
     const ly=SL.y-1-29*Math.min(1,(st+sstep(0,1,(lk*6)%1))/6),lx=SL.x+29-8*((SL.y-1-ly)/29)+2;
-    av.x=k<.85?lx:lx+(SL.x+16-lx)*sstep(.85,1,k);av.y=ly;S.step=st;av.back=true;av.moving=true;if(k>=1){S.ph='slide';S.t=0;Sfx.whee();}}
-  else{S.t+=dt/.85;const k=Math.min(1,S.t),s=k*k*.6+k*.4,[cx,cy]=chute(s);av.x=cx;av.y=cy+4;av.back=false;av.moving=false;
-    if(k>=1){slide=null;av.dir=-1;Sfx.yay();for(let i=0;i<8;i++)spawn({kind:'spark',x:av.x+(Math.random()*16-8),y:av.y-10-Math.random()*8,vy:-12,life:.6});const tx=clamp(av.x-13,-OX+8,CW+OX-8),ty=av.y+5;
-      if(!riding&&!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
-      for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
+    av.x=k<.85?lx:lx+(SL.x+16-lx)*sstep(.85,1,k);av.y=ly;S.step=st;av.back=true;av.moving=true;if(k>=1){S.ph='sit';S.t=0;}}
+  else if(S.ph==='sit'){S.t+=dt/.4;const [cx,cy]=chute(0);av.x=cx+(1-Math.min(1,S.t))*4;av.y=cy+4;av.back=false;av.moving=false;av.dir=-1;if(S.t>=1){S.ph='slide';S.t=0;Sfx.whee();}}
+  else if(S.ph==='slide'){S.t+=dt/.85;const k=Math.min(1,S.t),s=k*k*.6+k*.4,[cx,cy]=chute(s);av.x=cx;av.y=cy+4;av.back=false;av.moving=false;S.s=s;
+    if(k>=1){const [ex,ey]=chute(1);S.ph='land';S.t=0;S.fx=ex;S.fy=ey+4;S.tx=clamp(ex-9,-OX+8,CW+OX-8);S.ty=ey+7;if(blocked(S.tx,S.ty)){S.tx=ex-4;S.ty=ey+6;}
+      for(let i=0;i<5;i++)spawn({kind:'puff',x:ex-6+(Math.random()*8-4),y:ey+6,vy:-5,life:.35});}}
+  else{S.t+=dt/.3;const k=Math.min(1,S.t);av.x=S.fx+(S.tx-S.fx)*k;av.y=S.fy+(S.ty-S.fy)*k;av.kh=Math.sin(Math.PI*k)*3;av.dir=-1;av.moving=false;
+    if(k>=1){slide=null;av.kh=0;Sfx.yay();for(let i=0;i<8;i++)spawn({kind:'spark',x:av.x+(Math.random()*16-8),y:av.y-10-Math.random()*8,vy:-12,life:.6});}}
 }
+// someone sitting on the chute: legs straight out along the slope
+function drawSlider(x,y,look,s,t,happy){const [dx,dy]=chuteDir(s);drawAvatarSide(g,x,y+1,look,{dir:-1,seat:[Math.abs(dx),dy],happy,t});}
 function drawSlide(t){
   const x=SL.x,y=SL.y,M='#8f9aa3',Ml='#c3ccd3',Rd='#e8506c',Rl='#f58aa0',Rk='#b93a55';
   ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
@@ -5834,13 +5872,12 @@ function drawSlide(t){
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,'#d6d0c5');R(x+9,y-28,15,1,'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   const mine=slide,L=me().look;
-  // on the alpaca? then the alpaca goes up the ladder and down the chute too
-  const onAlp=mine&&riding,heart=myHeartUntil>performance.now()?'#e8506c':null;
-  if(mine&&mine.ph==='climb')onAlp?drawRider(av.x,av.y,-1,L,true,t,heart,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{side:true,dir:-1,frame:(mine.step||0)%2,happy:true,shadow:false,t});
+  if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{side:true,dir:-1,frame:(mine.step||0)%2,happy:true,shadow:false,t});
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
-  if(mine&&mine.ph==='slide')onAlp?drawRiderSlide(av.x,av.y-1,L,t,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
+  if(mine&&mine.ph==='sit')drawSlider(av.x,av.y,L,0,t,false);
+  if(mine&&mine.ph==='slide')drawSlider(av.x,av.y,L,mine.s||0,t,true);
 }
 
 /* ================= clotheslines = to-do list ================= */
@@ -7136,12 +7173,13 @@ function render(t){
   else if(passOf&&peerById(passOf)){}
   else if(av.swim&&riding) list.push({y:av.y,d:()=>drawRiderSwim(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
   else if(av.swim) list.push({y:av.y,d:()=>drawSwimmer(av.x,av.y,myLook,{t,moving:av.moving,back:av.back,blink})});
+  else if(slide&&slide.ph==='land') list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(av.kh||0),myLook,{frame:av.kh>1?1:0,happy:true,blink:false,t})});
   else if(slide){}
   else if(mySeat===null&&riding) list.push({y:av.y,d:()=>drawRider(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
   else if(mySeat===null) list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-(av.kh||0),myLook,{run:rn||!!knock,frame:knock?1:fr,back:av.back,blink:blink||!!knock,can:!rn&&!knock&&!visiting&&!!active&&av.water<=0,pour:false,happy:av.water>0&&av.water<.7,heart:myHeartUntil>performance.now()?'#e8506c':(visiting?null:moodColor(gardenAvg(home))),t,shadow:!knock});}});
   if(hasCat()) list.push({y:cat.y,d:()=>drawCat(t)});
-  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:p.y,d:()=>p.sl&&p.ride?(p.sl===2?drawRiderSlide(p.x,p.y-1,p.look,t,passengerOf(p.id)):drawRider(p.x,p.y,-1,p.look,true,t,null,passengerOf(p.id))):p.sl?drawAvatar(g,p.x,p.y,p.look,p.sl===1?{side:true,dir:-1,frame:Math.floor((SL.y-1-p.y)/4.9)%2,happy:true,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,p.look,p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,p.look,p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id)):p.swim?drawSwimmer(p.x,p.y,p.look,{t,moving:p.moving,back:p.back}):drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t})}));
+  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:p.y,d:()=>p.sl===1?drawAvatar(g,p.x,p.y,p.look,{side:true,dir:-1,frame:Math.floor((SL.y-1-p.y)/4.9)%2,happy:true,shadow:false,t}):p.sl===2?drawSlider(p.x,p.y,p.look,slideS(p.x),t,true):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,p.look,p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,p.look,p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id)):p.swim?drawSwimmer(p.x,p.y,p.look,{t,moving:p.moving,back:p.back}):drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t})}));
   {const nowp=performance.now(),drip=(x,y)=>{if(Math.random()<.6)spawn({kind:'drop',x:x+Math.round(Math.random()*10-5),y:y-20+Math.random()*10,vy:10,floor:y,life:1});};
    if(myWetUntil>nowp&&!av.swim)drip(av.x,av.y);
    livePeers().forEach(p=>{const gh=ghosts[p.id];if(gh&&gh.wetUntil>nowp&&p.scene==='garden'&&!p.swim)drip(p.x,p.y);});}
@@ -7313,7 +7351,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796036379"></script>
+<script src="config.js?v=1796036896"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7344,7 +7382,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 11:59';
+  const BUILD = '30.11. 12:08';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -7699,7 +7737,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 11:59';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 12:08';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
