@@ -37,5 +37,7 @@ Newest on top. A few lines per session: built, decided, assumed.
   Library text is shown shortened. Needs a deploy of functions/agents.
 - Every experiment (8 philosophy, 3 economics) now ends with a highlighted „Quintessenz“ card and an
   „Einordnung“ card with thinker, year and an era timeline (Antike to Heute). Closing instructions come last.
+- Friend book: while typing a username a preview shows avatar, name and @name (tap to send the request).
+  Exact usernames always show; partial matches only for listed or already connected gardens (privacy).
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

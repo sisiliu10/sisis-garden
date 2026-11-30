@@ -1069,3 +1069,14 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #gxHud .gx2 .tl span.on{background:#e8443a;color:#fff;font-weight:700}
 #gxHud .gx2 .tl{margin-top:14px}
 #gxHud .gx2 .tl i{position:absolute;top:-11px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid #e8443a;border-bottom:0}
+
+.fbprev{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fbprev:empty{display:none}
+.fprow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:2px solid #5a3a2e;background:#fffaf0;color:#5a3a2e;cursor:pointer;text-align:left;font:inherit;box-shadow:2px 2px 0 rgba(90,58,46,.2)}
+.fprow:hover{background:#f6dccb}
+.fprow .fbav.sm{width:20px;height:30px;flex:0 0 auto}
+.fptx{display:flex;flex-direction:column;min-width:0;flex:1}
+.fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fptx span{font-size:12px;line-height:16px;color:#8a6a58}
+.fpst{font-size:11px;line-height:14px;color:#5e9a4a;white-space:nowrap}
+.fpnone{font-size:13px;color:#8a6a58}

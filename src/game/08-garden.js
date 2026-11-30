@@ -367,7 +367,7 @@ document.getElementById('gEnter').addEventListener('submit',e=>{e.preventDefault
   if(!gd){msg('Niemand heißt @'+h+'. Tippfehler?');inp.select();return;}
   if((home.fr||[]).includes(gd.id)){msg((gd.data.fr||[]).includes(myId)?gd.data.name+' ist schon dein:e Freund:in.':'Anfrage an '+gd.data.name+' ist schon unterwegs.');return;}
   const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);inp.value='';
-  renderGardens(true);msg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);});
+  renderGardens(true);try{fbPrevRender();}catch(x){}msg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);});
 function isListed(){return !!home&&(home.listed===undefined?!!home.owner:!!home.listed);}
 const inviteUrl=()=>location.origin+location.pathname+'?g='+encodeURIComponent(myId||'');
 document.getElementById('gInvite').addEventListener('click',async()=>{if(!myId)return;const u=inviteUrl();

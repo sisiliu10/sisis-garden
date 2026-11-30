@@ -90,6 +90,20 @@ function drawEnvelope(open){const c=document.getElementById('fbEnvCv'),x=c.getCo
 document.getElementById('fbEnvBtn').onclick=()=>{envOpen=!envOpen;envTouched=true;envMsg('');renderEnv();if(envOpen)setTimeout(()=>document.getElementById('gEnterIn').focus(),60);};
 document.getElementById('fbEnvX').onclick=()=>{envOpen=false;envTouched=true;envMsg('');renderEnv();};
 document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('gListedRow');r2.hidden=!r2.hidden;};
+/* while typing a username: show who that is (avatar, name, @name), so you know you've got the right person.
+   Exact usernames always show; partial matches only for gardens that are listed or already connected to you. */
+function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)return;box.textContent='';
+  const h=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(h.length<2)return;
+  const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data&&g.data.handle);
+  const exact=all.filter(g=>g.data.handle===h),part=all.filter(g=>g.data.handle!==h&&g.data.handle.startsWith(h)&&vis.has(g.id)).slice(0,3);
+  const list=exact.concat(part);
+  if(!list.length){if(h.length>=3)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
+  list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
+    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','','@'+gd.data.handle));r.appendChild(tx);
+    const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));
+    r.onclick=()=>{const i=document.getElementById('gEnterIn');i.value=gd.data.handle;if(!isFriend(gd)&&!isPending(gd))document.getElementById('gEnter').requestSubmit();else fbPrevRender();};
+    box.appendChild(r);});}
+document.getElementById('gEnterIn').addEventListener('input',()=>{envMsg('');fbPrevRender();});
 function envMsg(t,ok){const m=document.getElementById('fbEnvMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('ok',!!ok);}
 window.__envMsg=envMsg;
 function renderEnv(){drawEnvelope(envOpen);document.getElementById('fbEnvForm').hidden=!envOpen;document.getElementById('fbEnvBtn').setAttribute('aria-expanded',envOpen);

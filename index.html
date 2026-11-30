@@ -1084,6 +1084,17 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #gxHud .gx2 .tl span.on{background:#e8443a;color:#fff;font-weight:700}
 #gxHud .gx2 .tl{margin-top:14px}
 #gxHud .gx2 .tl i{position:absolute;top:-11px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid #e8443a;border-bottom:0}
+
+.fbprev{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fbprev:empty{display:none}
+.fprow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:2px solid #5a3a2e;background:#fffaf0;color:#5a3a2e;cursor:pointer;text-align:left;font:inherit;box-shadow:2px 2px 0 rgba(90,58,46,.2)}
+.fprow:hover{background:#f6dccb}
+.fprow .fbav.sm{width:20px;height:30px;flex:0 0 auto}
+.fptx{display:flex;flex-direction:column;min-width:0;flex:1}
+.fptx b{font-size:14px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fptx span{font-size:12px;line-height:16px;color:#8a6a58}
+.fpst{font-size:11px;line-height:14px;color:#5e9a4a;white-space:nowrap}
+.fpnone{font-size:13px;color:#8a6a58}
 </style>
 </head>
 <body>
@@ -1280,6 +1291,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
           <button class="fclose" type="button" id="fbEnvX" aria-label="schließen">×</button>
           <div class="fhint">Noch keine Freunde. Schick eine Anfrage per Benutzername.</div>
           <form id="gEnter" autocomplete="off" class="fbfind"><div class="fbin"><span class="at">@</span><input class="inp" id="gEnterIn" maxlength="16" placeholder="Benutzername" autocapitalize="none" autocorrect="off" spellcheck="false"></div><button class="fbtn red" type="submit">Senden</button></form>
+          <div class="fbprev" id="fbPrev" aria-live="polite"></div>
           <div class="fmsg" id="fbEnvMsg" aria-live="polite"></div>
           <div class="fsmall">Noch nicht dabei? <button class="blink" type="button" id="gInvite">Einladung kopieren</button></div>
           <button class="blink" type="button" id="fbSet">⚙ Einstellungen</button>
@@ -5940,7 +5952,7 @@ document.getElementById('gEnter').addEventListener('submit',e=>{e.preventDefault
   if(!gd){msg('Niemand heißt @'+h+'. Tippfehler?');inp.select();return;}
   if((home.fr||[]).includes(gd.id)){msg((gd.data.fr||[]).includes(myId)?gd.data.name+' ist schon dein:e Freund:in.':'Anfrage an '+gd.data.name+' ist schon unterwegs.');return;}
   const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);inp.value='';
-  renderGardens(true);msg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);});
+  renderGardens(true);try{fbPrevRender();}catch(x){}msg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);});
 function isListed(){return !!home&&(home.listed===undefined?!!home.owner:!!home.listed);}
 const inviteUrl=()=>location.origin+location.pathname+'?g='+encodeURIComponent(myId||'');
 document.getElementById('gInvite').addEventListener('click',async()=>{if(!myId)return;const u=inviteUrl();
@@ -6069,6 +6081,20 @@ function drawEnvelope(open){const c=document.getElementById('fbEnvCv'),x=c.getCo
 document.getElementById('fbEnvBtn').onclick=()=>{envOpen=!envOpen;envTouched=true;envMsg('');renderEnv();if(envOpen)setTimeout(()=>document.getElementById('gEnterIn').focus(),60);};
 document.getElementById('fbEnvX').onclick=()=>{envOpen=false;envTouched=true;envMsg('');renderEnv();};
 document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('gListedRow');r2.hidden=!r2.hidden;};
+/* while typing a username: show who that is (avatar, name, @name), so you know you've got the right person.
+   Exact usernames always show; partial matches only for gardens that are listed or already connected to you. */
+function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)return;box.textContent='';
+  const h=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(h.length<2)return;
+  const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data&&g.data.handle);
+  const exact=all.filter(g=>g.data.handle===h),part=all.filter(g=>g.data.handle!==h&&g.data.handle.startsWith(h)&&vis.has(g.id)).slice(0,3);
+  const list=exact.concat(part);
+  if(!list.length){if(h.length>=3)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
+  list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
+    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','','@'+gd.data.handle));r.appendChild(tx);
+    const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));
+    r.onclick=()=>{const i=document.getElementById('gEnterIn');i.value=gd.data.handle;if(!isFriend(gd)&&!isPending(gd))document.getElementById('gEnter').requestSubmit();else fbPrevRender();};
+    box.appendChild(r);});}
+document.getElementById('gEnterIn').addEventListener('input',()=>{envMsg('');fbPrevRender();});
 function envMsg(t,ok){const m=document.getElementById('fbEnvMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('ok',!!ok);}
 window.__envMsg=envMsg;
 function renderEnv(){drawEnvelope(envOpen);document.getElementById('fbEnvForm').hidden=!envOpen;document.getElementById('fbEnvBtn').setAttribute('aria-expanded',envOpen);
@@ -8066,7 +8092,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796070512"></script>
+<script src="config.js?v=1796077407"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8097,7 +8123,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 21:28';
+  const BUILD = '30.11. 23:23';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8463,7 +8489,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 21:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 23:23';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
