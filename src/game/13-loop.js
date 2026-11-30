@@ -51,7 +51,9 @@ function update(dt,t){
     dx/=len;dy/=len;if(Math.abs(dx)>.2)av.dir=dx>0?1:-1;const sp=(av.swim?38:riding?(av.run?185:112):av.run?150:70)*dt,nx=av.x+dx*sp,ny=av.y+dy*sp;let mx=false,my=false;
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){startJump(nx+dx*10,ny+dy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
-    if(!blocked(nx,av.y)){av.x=nx;mx=true;} if(!blocked(av.x,ny)){av.y=ny;my=true;}
+    // standing inside something (it can happen when a scene changes around you): let the avatar walk out
+    const stuck=blocked(av.x,av.y);
+    if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;} if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}
     if(!mx&&!my&&av.target){const sx=av.x+dy*sp,sy=av.y-dx*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}else av.target=null;}
     av.moving=mx||my; if(Math.abs(dy)>.3)av.back=dy<0;
     if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-dx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});

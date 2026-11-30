@@ -262,7 +262,7 @@ function gxAct(){const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep
   if(n.length===1&&(!o||o.p!==n[0].p)){gxGoNext();return;}if(o)o.a();}
 // the one obvious next step: walk there and do it (space bar, the prompt, or a tap on empty ground)
 function gxNext(){const G=gxK&&GX[gxK];if(!G||!G.next)return [];const want=G.next()||[],ths=G.things();return want.map(w=>ths.find(o=>o.p.startsWith(w))).filter(Boolean);}
-function gxGoNext(){const n=gxNext();if(n.length!==1)return false;if(av.target)return true;const o=n[0];if(Math.hypot(av.x-o.x,av.y-o.y)<o.r||o.r>200){o.a();return true;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return true;}
+function gxGoNext(){const n=gxNext();if(n.length!==1)return false;if(av.target&&av.moving)return true;const o=n[0];if(Math.hypot(av.x-o.x,av.y-o.y)<o.r||o.r>200){o.a();return true;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return true;}
 function gxPointer(lx,ly){
   if(!gxK)return;
   if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
