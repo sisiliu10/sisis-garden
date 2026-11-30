@@ -5,12 +5,15 @@ const GX_W=232,GX_H=200;
 let gxK=null,gxR='in',gxT=0,gxStep=0,gxLine='',gxBlind=0,gxColor=1,gxFact=0,gxAsked=false,gxOX=0,gxOY=0,gxSaid=0;
 function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-GX_H)/2));}
 // boats on the main island that take you to the small islands
-const GX_DOOR={phil:{x:80,y:140,n:'Zur Insel der Gedankenexperimente',f:'#c98aff'},econ:{x:152,y:140,n:'Zur Insel der Ökonomie',f:'#f2c94c'}};
+const GX_DOOR={phil:{x:80,y:140,n:'Zur Insel der Gedankenexperimente',f:'#c98aff',b:'paper'},econ:{x:152,y:140,n:'Zur Insel der Ökonomie',f:'#f2c94c',b:'leaf'}};
 function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}
 function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<12&&ly>d.y-4&&ly<d.y+26)return k;}return null;}
 function gxDoorBlocked(x,y){return false;}
 // a little sailing boat: wooden hull with a stripe in the island's colour, white sail, fluttering pennant
-function drawBoat(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*2+x)*.6);
+// boats of different kinds: 'sail', 'paper', 'leaf', 'raft'
+function drawBoat(x,y,f,t,kind){
+  if(kind==='paper')return drawPaperBoat(x,y,f,t);if(kind==='leaf')return drawLeafBoat(x,y,f,t);if(kind==='raft')return drawRaft(x,y,f,t);
+  x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*2+x)*.6);
   ell(x,y+2,14,2,'rgba(20,60,100,.35)');
   const fo=Math.floor(t*3+x)%3;R(x-13+fo,y+1,4,1,'#cfeefc');R(x+9-fo,y+2,4,1,'#cfeefc');
   // hull, narrowing towards the keel, pointed bow on the right
@@ -24,7 +27,31 @@ function drawBoat(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t
   // pennant
   const wv=Math.floor(t*5+x)%2;R(x,y-26,5,2,f);R(x+5,y-26+wv,2,1,f);R(x,y-25,5,1,shade(f,-.2));
 }
-function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+22,d.f,t);}
+
+function boatWater(x,y,t,w){ell(x,y+2,w,2,'rgba(20,60,100,.35)');const fo=Math.floor(t*3+x)%3;R(x-w+fo,y+1,4,1,'#cfeefc');R(x+w-4-fo,y+2,4,1,'#cfeefc');}
+// a folded paper boat, a little coloured stamp on its sail
+function drawPaperBoat(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*2.2+x)*.7);boatWater(x,y,t,14);
+  const O='#5a6a9a',L='#f6f8fd',M='#dfe7f6',D='#b9c8e6';
+  for(let i=0;i<6;i++){const w=25-i*2;R(x-12+i,y-6+i,w,1,i===0?O:i<3?L:M);R(x-12+i,y-6+i,1,1,O);R(x+12-i,y-6+i,1,1,O);}
+  R(x-7,y,15,1,O);
+  for(let r=0;r<10;r++){const hw=Math.round(r*.8);R(x-hw,y-16+r,hw,1,D);R(x,y-16+r,hw+1,1,L);R(x-hw-1,y-16+r,1,1,O);R(x+hw+1,y-16+r,1,1,O);}
+  R(x,y-17,1,1,O);R(x+2,y-11,3,3,f);R(x+2,y-11,3,1,shade(f,.3));
+}
+// a big leaf with curled tips, a twig mast and a petal for a sail
+function drawLeafBoat(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*1.8+x)*.8);boatWater(x,y,t,15);
+  const G='#4f8f34',Gl='#7cc45a',Gd='#3a6e26';
+  ell(x,y-2,13,3,G);ell(x,y-3,11,2,Gl);R(x-11,y-3,23,1,Gd);
+  for(let i=-8;i<=8;i+=4){R(x+i,y-4,1,1,Gd);R(x+i+1,y-5,1,1,Gd);R(x+i,y-2,1,1,Gd);R(x+i+1,y-1,1,1,Gd);}
+  R(x-15,y-6,2,2,G);R(x-14,y-5,2,2,G);R(x+13,y-7,2,3,G);R(x+12,y-5,2,2,G);R(x+14,y-8,1,1,Gl);R(x-17,y-4,3,1,'#7a5a34');
+  R(x,y-17,1,13,'#7a5a34');R(x+1,y-16,4,6,f);R(x+2,y-17,3,1,f);R(x+5,y-15,1,4,f);R(x+2,y-15,2,2,shade(f,.35));R(x+1,y-11,3,1,shade(f,-.2));
+}
+// logs tied with rope, a square cloth sail
+function drawRaft(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*1.6+x)*.5);boatWater(x,y,t,15);
+  for(let i=0;i<3;i++){const yy=y-6+i*2;R(x-12,yy,25,2,i%2?'#8a5a36':'#a8714a');R(x-12,yy,25,1,i%2?'#9a6a42':'#c08458');R(x-13,yy,1,2,'#d8a878');R(x+13,yy,1,2,'#d8a878');}
+  R(x-12,y,25,1,'#5a3420');[-7,6].forEach(a=>{R(x+a,y-7,1,7,'#e8d4a8');R(x+a+1,y-7,1,7,'#c8b088');});
+  R(x-1,y-22,1,16,'#6b4a2e');R(x,y-21,10,9,shade(f,.45));R(x,y-21,10,1,f);R(x,y-13,10,1,shade(f,.1));R(x+6,y-18,3,3,shade(f,.2));R(x+9,y-21,1,9,shade(f,.25));
+}
+function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+22,d.f,t,d.b);}
 // the buildings on the small islands, one per experiment
 function drawPlace(k,x,y,t){
   if(drawPlace2(k,x,y,t))return;
@@ -51,7 +78,7 @@ function hubShape(x,y,f){const dx=(x-GX_ISLE.cx)/(GX_ISLE.rx*f),dy=(y-GX_ISLE.cy
 function hubBlocked(x,y,places){if(x>110&&x<122&&y>136&&y<170)return false;if(!hubShape(x,y,.95))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
 function drawHub(t,places,col){
   for(let y=0;y<GX_H;y++)for(let x=0;x<GX_W;x+=2){if(hubShape(x,y,1))R(x,y,2,1,col);else if(hubShape(x,y,1.1))R(x,y,2,1,'#f0d8a0');}
-  R(110,138,12,34,'#b98a5a');for(let y=141;y<172;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,170,'#ffffff',t);
+  R(110,138,12,34,'#b98a5a');for(let y=141;y<172;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,170,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
   const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
 }
 // little shapes: the puppets in the cave and the real things outside
@@ -232,7 +259,7 @@ function drawCaveOut(t){
   list.push({y:96,d:()=>{bmp('tree',60,96,5,'#3f8f3a');R(58,76,5,20,'#7a4a2c');}});
   {const hx=150+Math.sin(t*.3)*20;list.push({y:132,d:()=>{bmp('horse',hx,132,3,'#8a5a34');R(Math.round(hx)+9,111,3,3,'#5a3a22');}});}
   list.push({y:190,d:()=>{ell(116,190,16,5,'#6f737c');ell(116,186,12,7,'#8f949c');R(110,182,12,9,'#17121a');}});
-  list.push({y:174,d:()=>{R(28,176,24,2,'#7a4a2c');R(30,178,20,4,'#a8714a');R(32,182,16,2,'#7a4a2c');R(39,166,1,10,'#6b4a2e');R(40,167,6,6,'#fffdf6');}});
+  list.push({y:174,d:()=>drawBoat(40,180,'#c98aff',t,'raft')});
   gxPeople(t,list);
   [[0,40],[70,30],[130,46]].forEach(([o,y],i)=>{const x=((t*18+o)%(GX_W+20))-10;bmp('bird',x,y+Math.sin(t*3+i)*2,1+(i%2),'#2a2430');});
   if(gxBlind>0){g.globalAlpha=Math.min(1,gxBlind*1.15);g.fillStyle='#fffdf2';g.fillRect(-gxOX,-gxOY,W,H);g.globalAlpha=1;}
@@ -261,7 +288,7 @@ function drawMaryOut(t){
   const r=rng(4);for(let i=0;i<26;i++){const x=10+Math.floor(r()*212),y=110+Math.floor(r()*60);if(x<70&&y>168)continue;if(Math.abs(x-116)<14&&y<130)continue;R(x,y-3,1,3,'#4f9e3f');R(x-1,y-5,3,2,'#e8443a');R(x,y-6,1,1,'#ff8a80');}
   disc(190,74,18,'#3f8f3a');disc(180,66,10,'#58a84a');R(188,88,4,14,'#7a4a2c');[[182,70],[194,64],[198,78],[186,80],[176,76]].forEach(([x,y])=>{R(x,y,3,3,'#e8443a');R(x,y,1,1,'#ff9a90');});
   const list=[];
-  list.push({y:174,d:()=>{R(28,176,24,2,'#7a4a2c');R(30,178,20,4,'#a8714a');R(32,182,16,2,'#7a4a2c');R(39,166,1,10,'#6b4a2e');R(40,167,6,6,'#fffdf6');}});
+  list.push({y:174,d:()=>drawBoat(40,180,'#c98aff',t,'paper')});
   gxPeople(t,list);
   if(gxColor<1){g.globalCompositeOperation='saturation';g.globalAlpha=1-gxColor;g.fillStyle='#808080';g.fillRect(-gxOX,-gxOY,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
 }
@@ -310,7 +337,7 @@ function drawSunkOut(t){
   R(86,52,60,40,'#7a2a3a');R(84,46,64,8,'#2a2430');R(108,72,16,20,'#17121a');
   R(170,110,26,4,'#7a4a2c');R(172,114,2,8,'#5a3420');R(192,114,2,8,'#5a3420');
   R(30,100,20,16,'#f2c94c');R(28,96,24,5,'#e8506c');R(36,104,8,6,'#fff');
-  const list=[{y:174,d:()=>drawBoat(40,180,'#f2c94c',t)}];gxPeople(t,list);
+  const list=[{y:174,d:()=>drawBoat(40,180,'#f2c94c',t,'raft')}];gxPeople(t,list);
 }
 /* ---------- Prinzipal-Agent: the gardener works only while you watch, unless his pay depends on the flowers ---------- */
 const PA_PL=[[50,120],[82,120],[114,120],[146,120],[178,120],[82,152]];
