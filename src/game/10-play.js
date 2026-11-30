@@ -122,10 +122,11 @@ const alp={x:164,y:240,hx:164,hy:240,tx:164,ty:240,next:performance.now()+9000,d
 // pendRide: walking over to the alpaca to get on
 let riding=false,pendRide=false;
 function alpIdle(){return !riding&&!livePeers().some(p=>p.ride);}
-function drawAlpaca(x,y,dir,frame,t){
+function drawAlpaca(x,y,dir,frame,t,tuck){
   x=Math.round(x);y=Math.round(y);const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
-  ell(x,y,11,2,'rgba(40,80,40,.28)');
-  [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});
+  if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
+  else{ell(x,y,11,2,'rgba(40,80,40,.28)');
+  [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});}
   R(x-9,y-15,18,9,C);R(x-8,y-16,16,1,C);R(x-10,y-13,1,5,C);R(x+9,y-13,1,5,C);R(x-8,y-6,16,1,Cs);
   R(x-7,y-16,3,1,Cl);R(x+2,y-16,4,1,Cl);R(x-dir*10-1,y-14,2,3,Cl);
   const nx=x+dir*7;R(nx-2,y-23,4,10,C);R(nx-2,y-17,4,1,Cs);
@@ -139,6 +140,13 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
   drawRider(x,y+6,dir,look,false,t,heart,pass);g.restore();
   const k=Math.floor(t*4)%2;ell(Math.round(x),wl,14+k,2,'#9fdcfa');ell(Math.round(x),wl,11,1,'#3f9ad8');
   if(moving){R(Math.round(x-dir*15),wl,3,1,'#cfeefc');R(Math.round(x-dir*18),wl+1,2,1,'#cfeefc');}
+}
+// on the slide: the alpaca lies down with its legs tucked in and leans with the chute
+const SLC=document.createElement('canvas');SLC.width=48;SLC.height=48;const slx=SLC.getContext('2d');
+function drawRiderSlide(x,y,look,t,pass){
+  slx.clearRect(0,0,48,48);const keep=X;X=slx;
+  try{drawAlpaca(24,40,-1,0,t,true);if(pass)drawAvatar(slx,30,36,pass.look,{sit:true,ride:true,shadow:false,t});drawAvatar(slx,25,36,look,{sit:true,ride:true,shadow:false,happy:true,t});R(23,32,4,2,'#e8506c');}finally{X=keep;}
+  const k=-.55,x0=Math.round(x)-24,y0=Math.round(y)-40;for(let c=0;c<48;c++)g.drawImage(SLC,c,0,1,48,x0+c,y0+Math.round(k*(c-24)),1,48);
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
@@ -229,7 +237,7 @@ function drawSlide(t){
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
-  if(mine&&mine.ph==='slide')onAlp?drawRider(av.x,av.y-2,-1,L,false,t,heart,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
+  if(mine&&mine.ph==='slide')onAlp?drawRiderSlide(av.x,av.y-1,L,t,passengerOf(myPeer())):drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
 }
 
 /* ================= clotheslines = to-do list ================= */
