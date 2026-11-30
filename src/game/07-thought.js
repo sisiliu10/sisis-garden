@@ -144,7 +144,7 @@ const GX={
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
   update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
-  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt. Tipp irgendwo hin oder drück E, um dich umzudrehen.');},
+  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.\n\nTipp irgendwo hin oder drück E, um dich umzudrehen.');},
   blocked(x,y){
     if(gxR==='in'){if(gxStep===0)return true;
       const floor=(x>14&&x<180&&y>90&&y<192)||(x>178&&x<206&&y>14&&y<192)||(x>160&&x<206&&y>150&&y<192);if(!floor)return true;
@@ -159,10 +159,10 @@ const GX={
   update(dt){
     if(gxR==='in'){if(gxStep===0){av.back=true;av.target=null;}
       if(gxStep===1&&gxT>5&&!gxSaid){gxSaid=1;gxSay('Siehst du das Licht rechts oben? Folge dem Pfeil durch den Gang nach draußen.');}
-      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSay('Platon meint: Wer zurückkommt, dem glauben die anderen nicht. Folge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
+      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSay('Platon meint: Wer zurückkommt, dem glauben die anderen nicht.\n\nFolge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
       if(av.y<22&&av.x>176)gxCaveOut();}
     else{if(gxBlind>0)gxBlind=Math.max(0,gxBlind-dt/5);
-      if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar. Bei Platon steht sie für das Gute.');}
+      if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar.\n\nBei Platon steht sie für das Gute.');}
       if(gxStep===3&&gxT>8){gxStep=3.5;gxSay('Und die anderen da unten? Geh zurück in die Höhle (Pfeil) und erzähl es ihnen.');}}
     },
   draw(t){gxR==='in'?drawCaveIn(t):drawCaveOut(t);},
@@ -177,13 +177,13 @@ const GX={
     :[{x:116,y:102,r:10,p:'Zurück ins Zimmer',k:'↑',a:()=>gxMaryIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(av.y>181)gxMaryOut();}
-    else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Hast du gerade etwas Neues gelernt? Frank Jackson meinte 1982: ja. Dann wäre nicht alles Wissen physikalisch.');}
-      if(gxAsked===true&&gxT>12){gxAsked=2;gxSay('Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht. Und Jackson hat seine Meinung später selbst geändert.');}}},
+    else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Hast du gerade etwas Neues gelernt?\n\nFrank Jackson meinte 1982: ja. Dann wäre nicht alles Wissen physikalisch.');}
+      if(gxAsked===true&&gxT>12){gxAsked=2;gxSay('Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht.\n\nUnd Jackson hat seine Meinung später selbst geändert.');}}},
   draw(t){gxR==='in'?drawMaryIn(t):drawMaryOut(t);},
  },
  pd:{t:'Gefangenendilemma',in:'econ',
   start(){gxR='in';pdRound=0;pdMe=0;pdKim=0;pdLast=null;pdShow=0;av.x=60;av.y=150;av.back=true;
-    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt. Schweigen beide: je 1 Jahr. Verrät nur einer: Er geht frei, der andere kriegt 3. Verraten beide: je 2. Tipp auf den grünen Knopf (schweigen) oder den roten (verraten).');},
+    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt.\n\nSchweigen beide: je 1 Jahr.\nVerrät nur einer: Er geht frei, der andere kriegt 3.\nVerraten beide: je 2.\n\nTipp auf den grünen Knopf (schweigen) oder den roten (verraten).');},
   blocked(x,y){return !(x>20&&x<104&&y>96&&y<180);},
   things(){if(pdRound>=5)return [{x:84,y:174,r:12,p:'Noch mal',k:'E',a:()=>GX.pd.start()},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
     return [{x:40,y:112,r:12,p:'Schweigen',k:'E',a:()=>pdPlay(0)},{x:84,y:112,r:12,p:'Kim verraten',k:'E',a:()=>pdPlay(1)},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
@@ -191,26 +191,34 @@ const GX={
   draw(t){drawPd(t);},
  },
  sunk:{t:'Sunk Costs',in:'econ',
-  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig. Bleibst du sitzen oder gehst du raus?');},
+  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig.\n\nBleibst du sitzen oder gehst du raus?');},
   blocked(x,y){if(gxR==='in')return !(x>24&&x<208&&y>96&&y<184)||(y>118&&y<124&&x>40&&x<192)||(y>146&&y<152&&x>40&&x<192);
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
   things(){return gxR==='in'?[{x:116,y:132,r:12,p:'Sitzen bleiben',k:'E',a:()=>sunkStay()},{x:204,y:178,r:14,p:'Kino verlassen',k:'→',a:()=>sunkLeave()}]
     :[{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){if(gxR==='in'&&av.x>203&&av.y>170)sunkLeave();
     if(gxStep===1&&gxT>6){gxStep=2;gxSay('Die 15 € sind weg, egal ob du bleibst oder gehst. Jetzt bezahlst du zusätzlich mit deiner Zeit.');}
-    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSay('Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt. Was schon investiert ist, ist kein Grund weiterzumachen.');}},
+    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSay('Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt.\n\nWas schon investiert ist, ist kein Grund weiterzumachen.');}},
   draw(t){gxR==='in'?drawSunkIn(t):drawSunkOut(t);},
  },
  pa:{t:'Prinzipal-Agent',in:'econ',
   start(){gxR='in';gxStep=0;paPay='fix';paPl=[.9,.8,.7,.85,.75,.95];paA={x:110,y:120,tx:110,ty:120,nap:0};av.x=116;av.y=176;av.back=true;
-    gxSay('Du hast einen Gärtner angestellt. Er bekommt einen festen Lohn, egal wie es den Blumen geht. Schau ihm zu, dann geh weg.');},
+    gxSay('Du hast einen Gärtner angestellt. Er bekommt einen festen Lohn, egal wie es den Blumen geht.\n\nSchau ihm zu, dann geh weg.');},
   blocked(x,y){return !(x>14&&x<218&&y>78&&y<192)||PA_PL.some(([px,py])=>Math.abs(x-px)<6&&Math.abs(y-py)<3);},
   things(){return (gxStep===0?[{x:200,y:178,r:12,p:'Weggehen',k:'E',a:()=>{av.target={x:206,y:184};}}]:[]).concat([{x:40,y:92,r:14,p:paPay==='fix'?'Vertrag ändern: Lohn pro Blüte':'Vertrag ändern: fester Lohn',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}]);},
   update(dt){paUpdate(dt);if(av.y>189)gxBack();},
   draw(t){drawPa(t);},
  },
 };
-function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(el)el.textContent=s;}
+// text box: '\n\n' starts a new paragraph, '\n' a new line; a trailing instruction ("Tipp …", "Folge …") gets its own small line
+const GX_HINT=/^(Tipp|Folge|Geh |Drück|Schau|Bleib|Tausch|Wähl|Sonst|Am Schild)/;
+function gxParas(s){const out=[];String(s).split('\n\n').forEach(p=>{
+  const lines=p.split('\n');const last=lines[lines.length-1];const sn=last.match(/[^.!?]+[.!?]+[“"]?\s*|[^.!?]+$/g)||[last];
+  let i=sn.length;while(i>0&&GX_HINT.test(sn[i-1].trim()))i--;
+  if(i<sn.length&&(i>0||lines.length>1)){lines[lines.length-1]=sn.slice(0,i).join('').trim();out.push({l:lines.filter(Boolean)});out.push({l:[sn.slice(i).join('').trim()],h:1});}
+  else out.push({l:lines,h:i===0&&sn.length&&GX_HINT.test(sn[0].trim())&&lines.length===1?1:0});});return out;}
+function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(!el)return;el.textContent='';
+  gxParas(s).forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});}
 function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
 function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
   // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
@@ -360,7 +368,7 @@ const PD_Y=[[1,1],[3,0],[0,3],[2,2]]; // [me,kim] years for (me,kim) = (silent,s
 function pdPlay(me){if(pdRound>=5)return;const kim=pdLast===null?0:pdLast;const y=PD_Y[me*2+kim];pdMe+=y[0];pdKim+=y[1];pdLast=me;pdRound++;pdShow=2.2;pdKimMove=kim;pdMyMove=me;try{Sfx.click();}catch(e){}
   const w=['schweigst','verrätst'],wk=['schweigt','verrät'];
   let s='Runde '+pdRound+': Du '+w[me]+', Kim '+wk[kim]+'. Du kriegst '+y[0]+(y[0]===1?' Jahr':' Jahre')+', Kim '+y[1]+'.';
-  if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'. Einmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser. Kim macht einfach, was du in der Runde davor gemacht hast.';
+  if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'.\n\nEinmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser.\n\nKim macht einfach, was du in der Runde davor gemacht hast.';
   gxSay(s);}
 function drawPd(t){
   R(0,0,GX_W,GX_H,'#55565e');
@@ -379,7 +387,7 @@ function drawPd(t){
 /* ---------- Sunk Costs: a boring film you already paid for ---------- */
 function sunkStay(){if(gxStep>0)return;gxStep=1;gxT=0;av.x=116;av.y=134;av.back=true;gxSay('Du bleibst sitzen, weil die 15 € sonst verschwendet wären. Die Schnecke auf der Leinwand braucht noch 90 Minuten.');}
 function sunkLeave(){if(gxR!=='in')return;gxR='out';gxStep=3;gxT=0;av.x=116;av.y=120;av.back=false;av.target={x:116,y:140};try{Sfx.door(.5);}catch(e){}
-  gxSay('Draußen scheint die Sonne. Das Geld ist ausgegeben, das nennt man versunkene Kosten. Zählen sollte nur, was ab jetzt kommt.');}
+  gxSay('Draußen scheint die Sonne. Das Geld ist ausgegeben, das nennt man versunkene Kosten.\n\nZählen sollte nur, was ab jetzt kommt.');}
 function drawSunkIn(t){
   R(0,0,GX_W,GX_H,'#2a1218');R(24,96,184,88,'#3a1a26');
   R(30,14,172,70,'#2a2430');R(34,18,164,62,'#d8d0c0');
@@ -404,7 +412,7 @@ function drawSunkOut(t){
 const PA_PL=[[50,120],[82,120],[114,120],[146,120],[178,120],[82,152]];
 let paPay='fix',paPl=[],paA={x:110,y:120,tx:110,ty:120,nap:0};
 function paSwitch(){paPay=paPay==='fix'?'bloom':'fix';try{Sfx.click();}catch(e){}
-  gxSay(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele. Achte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
+  gxSay(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele.\n\nAchte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
 function paUpdate(dt){
   for(let i=0;i<paPl.length;i++)paPl[i]=Math.max(0,paPl[i]-dt*.035);
   const watched=Math.hypot(av.x-paA.x,av.y-paA.y)<64,work=paPay==='bloom'||watched;
@@ -413,7 +421,7 @@ function paUpdate(dt){
   const dx=paA.tx-paA.x,dy=paA.ty-paA.y,d=Math.hypot(dx,dy);paA.moving=d>1.5;if(paA.moving){paA.x+=dx/d*42*dt;paA.y+=dy/d*42*dt;}
   paA.nap=!work&&!paA.moving;
   if(gxStep===0&&paA.nap&&!watched){gxStep=1;gxT=0;}
-  if(gxStep===1&&gxT>2.5){gxStep=2;gxSay('Sobald du wegschaust, legt er sich hin. Er weiß mehr als du und will etwas anderes als du. Das ist das Prinzipal-Agent-Problem. Am Schild links kannst du den Vertrag ändern.');}
+  if(gxStep===1&&gxT>2.5){gxStep=2;gxSay('Sobald du wegschaust, legt er sich hin. Er weiß mehr als du und will etwas anderes als du.\n\nDas ist das Prinzipal-Agent-Problem.\n\nAm Schild links kannst du den Vertrag ändern.');}
 }
 function drawPa(t){
   R(0,0,GX_W,GX_H,'#7dc46c');const r=rng(3);for(let i=0;i<80;i++){const x=Math.floor(r()*GX_W),y=Math.floor(r()*GX_H);R(x,y,1,2,'#6bb35c');}

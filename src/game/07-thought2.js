@@ -24,7 +24,7 @@ let rmStep=0,rmQ=0;
 Object.assign(GX,{
  room:{t:'Das Chinesische Zimmer',in:'phil',
   env(){return {c:'#6a4a30'};},
-  start(){gxR='in';rmStep=0;rmQ=0;gxSaid=0;av.x=116;av.y=164;av.back=true;gxSay('Du sitzt in einem Zimmer und kannst kein Wort Chinesisch. Durch den Schlitz links kommen Zettel. Für jede Frage gibt es eine Regel im großen Buch.');},
+  start(){gxR='in';rmStep=0;rmQ=0;gxSaid=0;av.x=116;av.y=164;av.back=true;gxSay('Du sitzt in einem Zimmer und kannst kein Wort Chinesisch.\n\nDurch den Schlitz links kommen Zettel. Für jede Frage gibt es eine Regel im großen Buch.');},
   blocked(x,y){return !(x>32&&x<200&&y>78&&y<180)||(x>86&&x<146&&y>78&&y<90);},
   things(){const out=[{x:116,y:178,r:9,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
     if(rmQ<3){if(rmStep===0)out.push({x:40,y:116,r:14,p:'Zettel nehmen',k:'E',a:()=>{rmStep=1;try{Sfx.click();}catch(e){}gxSay('Auf dem Zettel steht: '+RM_Q[rmQ][0]+' Für dich sind das nur Striche.');}});
@@ -32,7 +32,7 @@ Object.assign(GX,{
       if(rmStep===2)out.push({x:40,y:116,r:14,p:'Antwort rausschieben',k:'E',a:()=>{gxSay(RM_OUT[rmQ]);rmQ++;rmStep=0;gxT=0;try{Sfx.coin(false);}catch(e){}}});}
     return out;},
   update(){if(av.y>178)gxBack();
-    if(rmQ>=3&&gxT>4&&!gxSaid){gxSaid=1;gxSay('Du hast alles richtig beantwortet und nichts verstanden. John Searle, 1980: Ein Computer folgt auch nur Regeln. Versteht er dann etwas? Viele halten dagegen: Das ganze System aus Mensch, Buch und Zimmer versteht.');}},
+    if(rmQ>=3&&gxT>4&&!gxSaid){gxSaid=1;gxSay('Du hast alles richtig beantwortet und nichts verstanden.\n\nJohn Searle, 1980: Ein Computer folgt auch nur Regeln. Versteht er dann etwas?\n\nViele halten dagegen: Das ganze System aus Mensch, Buch und Zimmer versteht.');}},
   draw(t){
     R(0,0,GX_W,GX_H,'#6a4a30');R(32,24,168,56,'#e8d9b8');R(32,78,168,2,'#c8b898');R(32,80,168,100,'#b98a5a');for(let y=86;y<180;y+=7)R(32,y,168,1,'#a8794a');
     for(let s=0;s<2;s++){const x=s?150:40;R(x,30,42,40,'#7a4a2c');for(let r=0;r<3;r++){R(x+2,33+r*12,38,10,'#5a3420');for(let b=0;b<8;b++)R(x+3+b*5,34+r*12,4,9,['#8a2a2a','#2a4a7a','#c9962a','#3a6a3a'][(b+r+s)%4]);}}
@@ -86,7 +86,7 @@ function drawTankOut(t){
     R(x-22,40,44,30,'#2a2430');R(x-20,42,40,26,'#9cc8f1');R(x-20,56,40,12,'#86c96f');bmp('tree',x-10,62,1,'#3f8f3a');R(x+6,57,2,4,'#2a2430');R(x+6,55,2,2,'#f7d3b5');
     if(Math.floor(t*4+i)%7===0)R(x-20,42+Math.floor((t*30)%26),40,1,'#ffffff');});
   g.globalCompositeOperation='lighter';g.globalAlpha=.25;disc(116,100,30,'#1a5a4a');g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  if(gxT>7&&!gxSaid){gxSaid=1;gxSay('Descartes fragte: Was, wenn mir ein Dämon alles nur vorgaukelt? Sicher bleibt nur, dass ich zweifle, also denke. Hilary Putnam machte daraus das Gehirn im Tank.');}
+  if(gxT>7&&!gxSaid){gxSaid=1;gxSay('Descartes fragte: Was, wenn mir ein Dämon alles nur vorgaukelt? Sicher bleibt nur, dass ich zweifle, also denke.\n\nHilary Putnam machte daraus das Gehirn im Tank.');}
 }
 
 /* ---------- Schleier des Nichtwissens ---------- */
@@ -96,7 +96,7 @@ const VL_PED=[[64,104],[116,94],[168,104]];
 let vlR=[0,0,0],vlRole=null;
 GX.veil={t:'Schleier des Nichtwissens',in:'phil',
   env(){return gxR==='in'?{c:'#e9e4f5'}:SKY_OUT;},
-  start(){gxR='in';gxSaid=0;vlRole=null;vlSeen=[0,0,0];av.x=116;av.y=168;av.back=true;gxSay('Du bist noch nicht geboren. Leg die Regeln für dein Dorf fest. Danach wird ausgelost, wer du dort bist.');},
+  start(){gxR='in';gxSaid=0;vlRole=null;vlSeen=[0,0,0];av.x=116;av.y=168;av.back=true;gxSay('Du bist noch nicht geboren.\n\nLeg die Regeln für dein Dorf fest.\nDanach wird ausgelost, wer du dort bist.');},
   blocked(x,y){if(gxR==='in')return !(x>16&&x<216&&y>76&&y<186)||VL_PED.some(([px,py])=>Math.abs(x-px)<7&&y>py-6&&y<py+2)||(Math.abs(x-116)<8&&y>126&&y<134);
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
   things(){if(gxR==='in')return VL_PED.map(([x,y],i)=>({x,y:y+9,r:12,p:VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'. Umschalten',k:'E',a:()=>{try{Sfx.click();}catch(e){}if(!vlSeen[i]){vlSeen[i]=1;gxSay(VL_RULES[i][0]+': '+VL_RULES[i][1+vlR[i]]+'. Tipp das Schild nochmal an, um die Regel zu ändern. Sonst einfach weiter.');return;}vlR[i]=1-vlR[i];gxSay(VL_RULES[i][0]+' jetzt: '+VL_RULES[i][1+vlR[i]]+'.');}}))
@@ -104,7 +104,7 @@ GX.veil={t:'Schleier des Nichtwissens',in:'phil',
     return [{x:116,y:168,r:12,p:'Noch mal von vorn',k:'E',a:()=>GX.veil.start()},GX_BOAT];},
   update(){if(gxR!=='out'||!vlRole)return;
     if(gxT>3&&gxSaid===0){gxSaid=1;gxSay(vlOutcome());}
-    if(gxT>12&&gxSaid===1){gxSaid=2;gxSay('John Rawls: Gerecht sind die Regeln, die du wählen würdest, ohne zu wissen, wer du sein wirst. Wer das ernst nimmt, schützt meistens die Schwächsten.');}},
+    if(gxT>12&&gxSaid===1){gxSaid=2;gxSay('John Rawls: Gerecht sind die Regeln, die du wählen würdest, ohne zu wissen, wer du sein wirst.\n\nWer das ernst nimmt, schützt meistens die Schwächsten.');}},
   draw(t){gxR==='in'?drawVeilIn(t):drawVeilOut(t);},
 };
 function vlDraw(){vlRole=VL_ROLES[Math.floor(Math.random()*VL_ROLES.length)];gxR='out';gxT=0;gxSaid=0;try{Sfx.door(.5);}catch(e){}
@@ -112,7 +112,7 @@ function vlDraw(){vlRole=VL_ROLES[Math.floor(Math.random()*VL_ROLES.length)];gxR
 function vlOutcome(){const w=vlRole[1],s=[];
   s.push(vlR[0]===0?(w===0?'Du bekommst Brot von denen, die viel haben.':'Du gibst etwas von deinem Brot ab.'):(w===0?'Du hast oft Hunger.':'Du behältst alles für dich.'));
   s.push(vlR[1]===0?'Du kannst lesen und schreiben lernen.':(w===0?'Die Schule kannst du dir nicht leisten.':'Du gehst auf eine gute Schule.'));
-  s.push(vlR[2]===0?'Dein Haus ist so groß wie alle anderen.':(w===2?'Du wohnst im größten Haus.':w===1?'Dein Haus ist ordentlich.':'Du wohnst in einer kleinen Hütte.'));return s.join(' ');}
+  s.push(vlR[2]===0?'Dein Haus ist so groß wie alle anderen.':(w===2?'Du wohnst im größten Haus.':w===1?'Dein Haus ist ordentlich.':'Du wohnst in einer kleinen Hütte.'));return s.join('\n');}
 function drawVeilIn(t){
   R(0,0,GX_W,GX_H,'#e9e4f5');for(let i=0;i<7;i++){const x=((t*5+i*47)%(GX_W+60))-30;ell(Math.round(x),40+i*22,30,6,'rgba(255,255,255,.6)');}
   for(let i=-gxOX-2;i<W-gxOX;i+=2)R(i,-gxOY,2,gxOY+60+Math.round(Math.sin(i*.12+t*1.5)*4),'rgba(201,184,232,.55)');R(-gxOX,-gxOY,W,gxOY+21,'rgba(185,162,216,.35)');
@@ -143,14 +143,14 @@ function btMine(){return hashStr(String(myId||me().name||'ich'))%BT_IN.length;}
 GX.beetle={t:'Der Käfer in der Schachtel',in:'phil',
   env(){return SKY_OUT;},
   start(){gxR='in';gxSaid=0;btOpen=0;btTalk=[0,0,0];btLooked=false;av.x=116;av.y=156;av.back=true;
-    gxSay('Alle hier haben eine Schachtel. Darin ist etwas, das alle „Käfer“ nennen. In jede Schachtel kann nur die Person selbst schauen.');},
+    gxSay('Alle hier haben eine Schachtel. Darin ist etwas, das alle „Käfer“ nennen.\n\nIn jede Schachtel kann nur die Person selbst schauen.');},
   blocked(x,y){return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176)||BT_NPC.some(n=>Math.abs(x-n.x)<5&&Math.abs(y-n.y)<3);},
   things(){const out=BT_NPC.map((n,i)=>({x:n.x,y:n.y+8,r:14,p:'Mit '+n.n+' reden',k:'E',a:()=>{gxSay(n.n+': '+n.say[Math.min(1,btTalk[i])]);btTalk[i]++;}}));
     out.push(GX_BOAT);
     if(!out.some(o=>Math.hypot(av.x-o.x,av.y-o.y)<o.r))out.push({x:av.x,y:av.y,r:3,p:'In deine Schachtel schauen',k:'E',a:()=>{btOpen=4;btLooked=true;gxSay('In deiner Schachtel ist '+BT_IN[btMine()]+'. Das ist dein „Käfer“. Niemand sonst kann es sehen.');}});
     return out;},
   update(dt){if(btOpen>0)btOpen-=dt;
-    if(!gxSaid&&btLooked&&btTalk.filter(x=>x>0).length>=2&&btOpen<=0){gxSaid=1;gxSay('Alle sagen „Käfer“, aber niemand kann in die anderen Schachteln schauen. Vielleicht ist bei manchen gar nichts drin. Wittgenstein: Ein Wort bekommt seine Bedeutung daraus, wie wir es gemeinsam benutzen. So ist es auch mit „Schmerz“ oder „Rot“.');}},
+    if(!gxSaid&&btLooked&&btTalk.filter(x=>x>0).length>=2&&btOpen<=0){gxSaid=1;gxSay('Alle sagen „Käfer“, aber niemand kann in die anderen Schachteln schauen. Vielleicht ist bei manchen gar nichts drin.\n\nWittgenstein: Ein Wort bekommt seine Bedeutung daraus, wie wir es gemeinsam benutzen.\n\nSo ist es auch mit „Schmerz“ oder „Rot“.');}},
   draw(t){drawBeetle(t);},
 };
 function btBox(x,y,open,k){x=Math.round(x);y=Math.round(y);R(x-6,y-1,12,8,'#5a3420');R(x-5,y,10,6,'#c9a26e');R(x-5,y,10,1,'#e8c896');R(x-5,y+5,10,1,'#a8814e');
@@ -171,14 +171,14 @@ function drawBeetle(t){
 let shN=0,shBuilt=0;
 GX.ship={t:'Das Schiff des Theseus',in:'phil',
   env(){return {c:'#4b9bd6',water:1};},
-  start(){gxR='in';shN=0;shBuilt=0;gxSaid=0;gxStep=0;av.x=116;av.y=178;av.back=true;gxSay('Das ist das Schiff des Theseus. Seine Planken sind alt und morsch. Tausch sie nach und nach gegen neue aus.');},
+  start(){gxR='in';shN=0;shBuilt=0;gxSaid=0;gxStep=0;av.x=116;av.y=178;av.back=true;gxSay('Das ist das Schiff des Theseus. Seine Planken sind alt und morsch.\n\nTausch sie nach und nach gegen neue aus.');},
   blocked(x,y){return !(x>20&&x<212&&y>122&&y<192);},
   things(){const out=[{x:116,y:188,r:9,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
     if(shN<10)out.push({x:80,y:130,r:16,p:'Eine Planke austauschen ('+shN+'/10)',k:'E',a:()=>shSwap()});return out;},
   update(dt){if(av.y>190)gxBack();
     if(shN>=10&&gxStep===1&&gxT>3){gxStep=2;gxT=0;gxSay('Ein Schiffsbauer sammelt die alten Planken ein und baut daraus das Schiff wieder zusammen.');}
-    if(gxStep===2){shBuilt=Math.min(1,gxT/5);if(shBuilt>=1){gxStep=3;gxT=0;gxSay('Jetzt liegen zwei Schiffe im Hafen. Welches ist das Schiff des Theseus? Das mit den neuen Planken oder das aus den alten?');}}
-    if(gxStep===3&&gxT>9){gxStep=4;gxSay('Plutarch hat die Geschichte erzählt, Thomas Hobbes das zweite Schiff dazuerfunden. Die Frage betrifft auch dich: Deine Zellen erneuern sich ständig. Was macht dich zu dir?');}},
+    if(gxStep===2){shBuilt=Math.min(1,gxT/5);if(shBuilt>=1){gxStep=3;gxT=0;gxSay('Jetzt liegen zwei Schiffe im Hafen. Welches ist das Schiff des Theseus?\nDas mit den neuen Planken oder das aus den alten?');}}
+    if(gxStep===3&&gxT>9){gxStep=4;gxSay('Plutarch hat die Geschichte erzählt, Thomas Hobbes das zweite Schiff dazuerfunden.\n\nDie Frage betrifft auch dich: Deine Zellen erneuern sich ständig. Was macht dich zu dir?');}},
   draw(t){drawShip(t);},
 };
 function shSwap(){if(shN>=10)return;shN++;try{Sfx.click();}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:53+shN*6,y:100,vy:-8,life:.4});
