@@ -54,7 +54,13 @@ let fishBooks={}, visFish={};
 function fishKey(){return 'garden-fish-'+(myId||'me');}
 function cleanFish(o){const c={},g={};if(o&&o.c&&typeof o.c==='object')FISH.forEach(f=>{const v=+o.c[f.id];if(Number.isFinite(v)&&v>0)c[f.id]=Math.min(9999,Math.floor(v));});
   if(o&&o.g&&typeof o.g==='object')FISH.forEach(f=>{const v=+o.g[f.id];if(c[f.id]&&Number.isFinite(v)&&v>0)g[f.id]=Math.min(c[f.id],Math.floor(v));});return {c,g};}
-const inBucket=(b,id)=>Math.max(0,(b.c[id]||0)-((b.g||{})[id]||0));
+// what is still in a bucket: caught, minus grilled by the owner (g), minus grilled by guests (gx)
+const inBucket=(b,id)=>Math.max(0,(b.c[id]||0)-((b.g||{})[id]||0)-((b.gx||{})[id]||0));
+// guests' grilled fish for a bucket: loaded with the bucket; myGuest keeps what I grilled at whose garden
+const myGuest={};
+function loadGuestGrills(host,b){if(!window.__fish||!window.__fish.guests||!host)return;
+  window.__fish.guests(host).then(r=>{if(!r)return;b.gx=r.sum;if(host!==myId)myGuest[host]=Object.assign({},r.mine,myGuest[host]&&myGuest[host].pend||{});
+    if(fishM.classList.contains('show'))renderAquarium();}).catch(()=>{});}
 function myFish(){
   const k=fishKey();if(fishBooks[k])return fishBooks[k];
   let b={c:{},g:{}};try{b=cleanFish(JSON.parse(localStorage.getItem(k)));}catch(e){}
@@ -64,13 +70,14 @@ function myFish(){
     for(const id in b.c)if(!(id in s.c))more=true;
     for(const id in s.g){if((b.g[id]||0)<s.g[id])b.g[id]=s.g[id];else if((b.g[id]||0)>s.g[id])more=true;}for(const id in b.g)if(!(id in s.g))more=true;
     try{localStorage.setItem(k,JSON.stringify(b));}catch(e){}if(more)window.__fish.save(b);}).catch(()=>{});
+  if(myId)loadGuestGrills(myId,b);
   return b;
 }
 function saveFish(){const b=myFish();try{localStorage.setItem(fishKey(),JSON.stringify(b));}catch(e){}if(window.__fish&&myId)window.__fish.save(b);}
 // whose fish to show in this cottage: yours at home, the host's when visiting
 function tankFish(){
   if(!visiting)return myFish();
-  const id=String(visiting.id||'');if(!visFish[id]){visFish[id]={c:{}};if(window.__fish&&/^[\w-]{1,64}$/.test(id))window.__fish.load(id).then(d=>{if(d){visFish[id]=cleanFish(d);if(fishM.classList.contains('show'))renderAquarium();}}).catch(()=>{});}
+  const id=String(visiting.id||'');if(!visFish[id]){visFish[id]={c:{}};if(window.__fish&&/^[\w-]{1,64}$/.test(id))window.__fish.load(id).then(d=>{if(d){const gx=visFish[id].gx;visFish[id]=cleanFish(d);if(gx)visFish[id].gx=gx;if(fishM.classList.contains('show'))renderAquarium();}}).catch(()=>{});loadGuestGrills(id,visFish[id]);}
   return visFish[id];
 }
 
@@ -297,14 +304,15 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
   c.drawImage(src,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(120,62,20,.55)';c.fillRect(0,0,cv.width,cv.height);
   c.fillStyle='rgba(40,20,10,.8)';for(let x=2;x<cv.width-1;x+=3)c.fillRect(x,1,1,cv.height-2);return grillCache[id]=cv;}
 function goGrill(){
-  if(visiting){sayFish('Der Grill gehört '+(visiting.data&&visiting.data.name||'jemand anderem')+'.',1800);return;}
+  // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
+  if(visiting&&!myId){sayFish('Zum Grillen erst anmelden',1800);return;}
   av.target={x:GRILL.x-15,y:GRILL.y+1,onArrive:()=>{av.back=false;openGrill();}};
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
-  const b=myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  if(!have.length){sayFish('Erst einen Fisch fangen',1800);return;}
+  const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
+  if(!have.length){sayFish(visiting?'Der Eimer ist leer':'Erst einen Fisch fangen',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
@@ -314,8 +322,10 @@ function openGrill(){
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
-  const b=myFish();if(!inBucket(b,f.id)||grilling)return;
-  b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();
+  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id)||grilling)return;
+  if(visiting){const host=String(visiting.id||'');b.gx=b.gx||{};b.gx[f.id]=(b.gx[f.id]||0)+1;
+    const mg=myGuest[host]=myGuest[host]||{};mg[f.id]=(mg[f.id]||0)+1;if(window.__fish&&window.__fish.guestSave){const o=Object.assign({},mg);delete o.pend;window.__fish.guestSave(host,o);}}
+  else{b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();}
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Lecker!','Mmh, '+f.n+'!','Schmeckt nach Sommer']),2000);try{Sfx.yay(.4);}catch(e){}

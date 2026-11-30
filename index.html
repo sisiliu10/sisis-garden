@@ -1559,6 +1559,8 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 function resize(){
   const vw=innerWidth, vh=innerHeight;
   S=Math.min(vw/CW,vh/CH);
+  // inside the cottage the room is zoomed in to fill the screen (minus the buttons on top and the chat bar below)
+  if(scene==='house'&&typeof RW!=='undefined')S=Math.max(S,Math.min(vw/(RW+8),(vh-168)/(RH+12)));
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
@@ -1985,7 +1987,7 @@ const HOBJ=[
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:174,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[156,12,192,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);RY=Math.max(52,Math.floor((H-RH)/2)+6);}
+function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -1999,7 +2001,7 @@ function houseBlocked(x,y){
 }
 function enterHouse(){hideHomeHint(false);
   av.swim=false;av.jump=null;
-  scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
+  scene='house'; resize(); roomOrigin(); try{Sfx.door();}catch(e){}
   av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
@@ -2007,7 +2009,7 @@ function enterHouse(){hideHomeHint(false);
   shiba.x=RW/2-30;shiba.y=RH-14;shiba.mode='walk';shiba.tx=RW/2-8;shiba.ty=RH-20;shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
 }
 function exitHouse(){
-  scene='garden'; worldEl.style.visibility='';
+  scene='garden'; resize(); worldEl.style.visibility='';
   av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false;
   camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H)); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
@@ -6752,7 +6754,13 @@ let fishBooks={}, visFish={};
 function fishKey(){return 'garden-fish-'+(myId||'me');}
 function cleanFish(o){const c={},g={};if(o&&o.c&&typeof o.c==='object')FISH.forEach(f=>{const v=+o.c[f.id];if(Number.isFinite(v)&&v>0)c[f.id]=Math.min(9999,Math.floor(v));});
   if(o&&o.g&&typeof o.g==='object')FISH.forEach(f=>{const v=+o.g[f.id];if(c[f.id]&&Number.isFinite(v)&&v>0)g[f.id]=Math.min(c[f.id],Math.floor(v));});return {c,g};}
-const inBucket=(b,id)=>Math.max(0,(b.c[id]||0)-((b.g||{})[id]||0));
+// what is still in a bucket: caught, minus grilled by the owner (g), minus grilled by guests (gx)
+const inBucket=(b,id)=>Math.max(0,(b.c[id]||0)-((b.g||{})[id]||0)-((b.gx||{})[id]||0));
+// guests' grilled fish for a bucket: loaded with the bucket; myGuest keeps what I grilled at whose garden
+const myGuest={};
+function loadGuestGrills(host,b){if(!window.__fish||!window.__fish.guests||!host)return;
+  window.__fish.guests(host).then(r=>{if(!r)return;b.gx=r.sum;if(host!==myId)myGuest[host]=Object.assign({},r.mine,myGuest[host]&&myGuest[host].pend||{});
+    if(fishM.classList.contains('show'))renderAquarium();}).catch(()=>{});}
 function myFish(){
   const k=fishKey();if(fishBooks[k])return fishBooks[k];
   let b={c:{},g:{}};try{b=cleanFish(JSON.parse(localStorage.getItem(k)));}catch(e){}
@@ -6762,13 +6770,14 @@ function myFish(){
     for(const id in b.c)if(!(id in s.c))more=true;
     for(const id in s.g){if((b.g[id]||0)<s.g[id])b.g[id]=s.g[id];else if((b.g[id]||0)>s.g[id])more=true;}for(const id in b.g)if(!(id in s.g))more=true;
     try{localStorage.setItem(k,JSON.stringify(b));}catch(e){}if(more)window.__fish.save(b);}).catch(()=>{});
+  if(myId)loadGuestGrills(myId,b);
   return b;
 }
 function saveFish(){const b=myFish();try{localStorage.setItem(fishKey(),JSON.stringify(b));}catch(e){}if(window.__fish&&myId)window.__fish.save(b);}
 // whose fish to show in this cottage: yours at home, the host's when visiting
 function tankFish(){
   if(!visiting)return myFish();
-  const id=String(visiting.id||'');if(!visFish[id]){visFish[id]={c:{}};if(window.__fish&&/^[\w-]{1,64}$/.test(id))window.__fish.load(id).then(d=>{if(d){visFish[id]=cleanFish(d);if(fishM.classList.contains('show'))renderAquarium();}}).catch(()=>{});}
+  const id=String(visiting.id||'');if(!visFish[id]){visFish[id]={c:{}};if(window.__fish&&/^[\w-]{1,64}$/.test(id))window.__fish.load(id).then(d=>{if(d){const gx=visFish[id].gx;visFish[id]=cleanFish(d);if(gx)visFish[id].gx=gx;if(fishM.classList.contains('show'))renderAquarium();}}).catch(()=>{});loadGuestGrills(id,visFish[id]);}
   return visFish[id];
 }
 
@@ -6995,14 +7004,15 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
   c.drawImage(src,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(120,62,20,.55)';c.fillRect(0,0,cv.width,cv.height);
   c.fillStyle='rgba(40,20,10,.8)';for(let x=2;x<cv.width-1;x+=3)c.fillRect(x,1,1,cv.height-2);return grillCache[id]=cv;}
 function goGrill(){
-  if(visiting){sayFish('Der Grill gehört '+(visiting.data&&visiting.data.name||'jemand anderem')+'.',1800);return;}
+  // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
+  if(visiting&&!myId){sayFish('Zum Grillen erst anmelden',1800);return;}
   av.target={x:GRILL.x-15,y:GRILL.y+1,onArrive:()=>{av.back=false;openGrill();}};
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
-  const b=myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  if(!have.length){sayFish('Erst einen Fisch fangen',1800);return;}
+  const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
+  if(!have.length){sayFish(visiting?'Der Eimer ist leer':'Erst einen Fisch fangen',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
@@ -7012,8 +7022,10 @@ function openGrill(){
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
-  const b=myFish();if(!inBucket(b,f.id)||grilling)return;
-  b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();
+  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id)||grilling)return;
+  if(visiting){const host=String(visiting.id||'');b.gx=b.gx||{};b.gx[f.id]=(b.gx[f.id]||0)+1;
+    const mg=myGuest[host]=myGuest[host]||{};mg[f.id]=(mg[f.id]||0)+1;if(window.__fish&&window.__fish.guestSave){const o=Object.assign({},mg);delete o.pend;window.__fish.guestSave(host,o);}}
+  else{b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();}
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Lecker!','Mmh, '+f.n+'!','Schmeckt nach Sommer']),2000);try{Sfx.yay(.4);}catch(e){}
@@ -8103,7 +8115,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796077938"></script>
+<script src="config.js?v=1796078229"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8134,7 +8146,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 23:32';
+  const BUILD = '30.11. 23:37';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8392,6 +8404,22 @@ function drawMirror(c,t){
       const g = {}; if (o.g && typeof o.g === 'object') for (const k in o.g) { const v = +o.g[k]; if (c[k] && Number.isFinite(v) && v > 0) g[k] = Math.min(c[k], Math.floor(v)); }
       try { await setDoc('gardens/' + uid + '/x/fish', { c, g }); return true; } catch (e) { return false; }
     },
+    // fish that guests grilled from someone's bucket: every guest keeps their own record in their own row
+    async guests(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/fg-' + host).limit(300);
+        if (error) return null; const sum = {}, mine = {};
+        (data || []).forEach(r => { const gg = (r.data && r.data.g) || {}; const me = r.path === 'gardens/' + uid + '/x/fg-' + host;
+          for (const k in gg) { const v = +gg[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) { sum[k] = (sum[k] || 0) + Math.min(9999, Math.floor(v)); if (me) mine[k] = Math.floor(v); } } });
+        return { sum, mine };
+      } catch (e) { return null; }
+    },
+    async guestSave(host, g) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      const o = {}; for (const k in (g || {})) { const v = +g[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) o[k] = Math.min(9999, Math.floor(v)); }
+      try { await setDoc('gardens/' + uid + '/x/fg-' + host, { g: o, t: Date.now() }); return true; } catch (e) { return false; }
+    },
   };
 
   /* ---------- arcade: your best scores; friends read them for the leaderboards ---------- */
@@ -8500,7 +8528,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 23:32';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 23:37';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

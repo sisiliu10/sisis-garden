@@ -39,7 +39,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - Minimalist. Never the "numbered columns with hairlines" layout.
 - No "·" separators in UI text. Fountain stays centred. No fog effect in the weather.
 - The sentence „Nichts wächst hier, weil man daran zieht. Es wächst, weil man regelmäßig gießt." stays as is.
-- Visitors are read-only everywhere.
+- Visitors are read-only everywhere. Exception (Sisi's wish): signed-in guests may grill fish from the
+  host's bucket; they write only their own row `gardens/<guest>/x/fg-<host>`, the host's bucket subtracts it.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction gets its own small line.
 - Never too much text at once: `gxSay` cuts texts into pages of about 150 characters (at most 2 short
   paragraphs); the player reads on with a tap or space, and timers wait until everything is read. Write

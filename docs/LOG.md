@@ -39,5 +39,10 @@ Newest on top. A few lines per session: built, decided, assumed.
   „Einordnung“ card with thinker, year and an era timeline (Antike to Heute). Closing instructions come last.
 - Friend book: while typing a username a preview shows avatar, name and @name (tap to send the request).
   Exact usernames always show; partial matches only for listed or already connected gardens (privacy).
+- Guests can grill fish from the host's bucket: each guest writes only gardens/<guest>/x/fg-<host>; buckets
+  subtract all guests' grills (gx). Coins go to the guest.
+- Cottage zoomed in: own scale S in the house (resize() on enter/exit), room fills the screen between
+  the top buttons and the chat bar. Blind test uses the new roomOrigin formula.
+- Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

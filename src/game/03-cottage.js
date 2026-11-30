@@ -10,7 +10,7 @@ const HOBJ=[
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:174,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[156,12,192,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);RY=Math.max(52,Math.floor((H-RH)/2)+6);}
+function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -24,7 +24,7 @@ function houseBlocked(x,y){
 }
 function enterHouse(){hideHomeHint(false);
   av.swim=false;av.jump=null;
-  scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
+  scene='house'; resize(); roomOrigin(); try{Sfx.door();}catch(e){}
   av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
@@ -32,7 +32,7 @@ function enterHouse(){hideHomeHint(false);
   shiba.x=RW/2-30;shiba.y=RH-14;shiba.mode='walk';shiba.tx=RW/2-8;shiba.ty=RH-20;shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
 }
 function exitHouse(){
-  scene='garden'; worldEl.style.visibility='';
+  scene='garden'; resize(); worldEl.style.visibility='';
   av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false;
   camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H)); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;

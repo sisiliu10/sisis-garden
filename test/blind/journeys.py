@@ -415,7 +415,8 @@ def chat_and_panels(pw, chk, device):
         # tap the wardrobe on the right wall of the cottage, like a person would
         box = pg.locator("canvas#c").bounding_box(); W = pg.evaluate("()=>document.getElementById('c').width")
         sc = box["width"] / W; rw, rh = 196, 172; H = pg.evaluate("()=>document.getElementById('c').height")
-        rx = (W - rw) // 2; ry = max(52, (H - rh) // 2 + 6)
+        import math; top = math.ceil(56 / sc); bot = math.ceil(112 / sc)  # same as roomOrigin() in the game
+        rx = (W - rw) // 2; ry = max(top, math.floor(top + (H - top - bot - rh) / 2))
         pg.mouse.click(box["x"] + (rx + 174) * sc, box["y"] + (ry + 40) * sc); pg.wait_for_timeout(3500)
         chk("the wardrobe opens the outfit editor", seen(pg.get_by_role("heading", name=re.compile("wardrobe", re.I))) and
             seen(c.btn("✦ Surprise me")))

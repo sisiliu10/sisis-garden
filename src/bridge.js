@@ -285,6 +285,22 @@
       const g = {}; if (o.g && typeof o.g === 'object') for (const k in o.g) { const v = +o.g[k]; if (c[k] && Number.isFinite(v) && v > 0) g[k] = Math.min(c[k], Math.floor(v)); }
       try { await setDoc('gardens/' + uid + '/x/fish', { c, g }); return true; } catch (e) { return false; }
     },
+    // fish that guests grilled from someone's bucket: every guest keeps their own record in their own row
+    async guests(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/fg-' + host).limit(300);
+        if (error) return null; const sum = {}, mine = {};
+        (data || []).forEach(r => { const gg = (r.data && r.data.g) || {}; const me = r.path === 'gardens/' + uid + '/x/fg-' + host;
+          for (const k in gg) { const v = +gg[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) { sum[k] = (sum[k] || 0) + Math.min(9999, Math.floor(v)); if (me) mine[k] = Math.floor(v); } } });
+        return { sum, mine };
+      } catch (e) { return null; }
+    },
+    async guestSave(host, g) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      const o = {}; for (const k in (g || {})) { const v = +g[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) o[k] = Math.min(9999, Math.floor(v)); }
+      try { await setDoc('gardens/' + uid + '/x/fg-' + host, { g: o, t: Date.now() }); return true; } catch (e) { return false; }
+    },
   };
 
   /* ---------- arcade: your best scores; friends read them for the leaderboards ---------- */
