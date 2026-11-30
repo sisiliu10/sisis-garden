@@ -371,7 +371,7 @@ async function bkCovers(){
       clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show'))renderBooks();},250);}
     if(changed)saveBooks();
   }finally{bkCovBusy=false;}}
-function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big?'-L':'-M')+'.jpg?default=false':'';}
+function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big||(devicePixelRatio||1)>1.2?'-L':'-M')+'.jpg?default=false':'';} // sharp covers on retina screens
 function bookEl(bk,big){
   const key=(bk.en||bk.ti)+'|'+bk.au,h=bkHash(key),c=BK_COL[h%BK_COL.length];let c2=BK_COL[(h>>>4)%BK_COL.length];if(c2===c)c2=BK_COL[(h%BK_COL.length+5)%BK_COL.length];
   const el=document.createElement('button');el.type='button';el.className='bk3'+(big?' big':'');

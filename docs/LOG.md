@@ -63,3 +63,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
+
+## 2026-12-01 Schärfe und Schrift
+- Canvas skaliert jetzt immer ganzzahlig in echten Bildschirmpixeln (S = k/dpr), dadurch keine ungleich breiten Pixel mehr; auf Retina sind Spielpixel exakt 2x/3x/4x.
+- Buchcover im Regal laden auf Retina die große Version (-L).
+- „+ Freund hinzufügen“ ist jetzt ein Pixel-Button wie die anderen (Pixelify Sans, Tinte-Rahmen, harter Schatten). Global: button/input/select/textarea erben die Spielschrift.
+- Blind-Test: Klick auf den Steg in die Stegmitte verschoben (Geometrie hängt von S ab).

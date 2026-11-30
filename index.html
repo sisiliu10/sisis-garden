@@ -15,6 +15,7 @@
 <style>
   :root{--ink:#2a2430;--paper:#fffdf7;--sky:#6fa6e3;--grass:#7dc46c;--water:#4fb3e8;--muted:#6b6475}
   *{box-sizing:border-box;margin:0;padding:0}
+  button,input,select,textarea{font-family:inherit}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   #c{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
@@ -926,9 +927,9 @@
 .afill input{color:var(--cocoa)!important;font-weight:600}
 /* no envelope: a plain text button */
 #fbEnvCv{display:none}
-.fenv{margin-left:0;padding:5px 10px;border:1px solid #d9bf92;background:#fffaf0}
-.fenv:hover{border-color:#b89868;background:#fff}
-.fenv .elab{font-size:12.5px;font-weight:600;color:var(--cocoa)}
+.fenv{margin-left:0;padding:6px 10px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 rgba(42,36,48,.25);border-radius:0;font-family:"Pixelify Sans",sans-serif}
+.fenv:hover{background:#fff}.fenv:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
+.fenv .elab{font-family:"Pixelify Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.1;color:var(--ink)}
 #fbTools{margin-left:0}
 .fenvform{position:relative}
 .fclose{position:absolute;top:2px;right:4px;width:24px;height:24px;border:0;background:none;color:#a08a6e;font-size:18px;line-height:1;cursor:pointer;padding:0}
@@ -1583,7 +1584,10 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 
 function resize(){
   const vw=innerWidth, vh=innerHeight;
-  S=Math.min(vw/CW,vh/CH);
+  // crisp pixels: one game pixel is always a whole number of screen pixels (k), never 2.4 or 3.6,
+  // so the browser scales the picture evenly instead of making some pixels wider than others
+  {const dpr=devicePixelRatio||1,S0=Math.min(vw/CW,vh/CH);let k=Math.max(1,Math.round(S0*dpr));
+    while(k>1&&(CW*k>vw*dpr+1||CH*k>vh*dpr*1.1))k--;S=k/dpr;}
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
@@ -2371,7 +2375,7 @@ async function bkCovers(){
       clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show'))renderBooks();},250);}
     if(changed)saveBooks();
   }finally{bkCovBusy=false;}}
-function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big?'-L':'-M')+'.jpg?default=false':'';}
+function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big||(devicePixelRatio||1)>1.2?'-L':'-M')+'.jpg?default=false':'';} // sharp covers on retina screens
 function bookEl(bk,big){
   const key=(bk.en||bk.ti)+'|'+bk.au,h=bkHash(key),c=BK_COL[h%BK_COL.length];let c2=BK_COL[(h>>>4)%BK_COL.length];if(c2===c)c2=BK_COL[(h%BK_COL.length+5)%BK_COL.length];
   const el=document.createElement('button');el.type='button';el.className='bk3'+(big?' big':'');
@@ -8399,7 +8403,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796081452"></script>
+<script src="config.js?v=1796081916"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8430,7 +8434,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 00:30';
+  const BUILD = '01.12. 00:38';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8814,7 +8818,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:30';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:38';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

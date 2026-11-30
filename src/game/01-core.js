@@ -215,7 +215,10 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 
 function resize(){
   const vw=innerWidth, vh=innerHeight;
-  S=Math.min(vw/CW,vh/CH);
+  // crisp pixels: one game pixel is always a whole number of screen pixels (k), never 2.4 or 3.6,
+  // so the browser scales the picture evenly instead of making some pixels wider than others
+  {const dpr=devicePixelRatio||1,S0=Math.min(vw/CW,vh/CH);let k=Math.max(1,Math.round(S0*dpr));
+    while(k>1&&(CW*k>vw*dpr+1||CH*k>vh*dpr*1.1))k--;S=k/dpr;}
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';

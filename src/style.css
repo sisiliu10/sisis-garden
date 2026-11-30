@@ -1,5 +1,6 @@
   :root{--ink:#2a2430;--paper:#fffdf7;--sky:#6fa6e3;--grass:#7dc46c;--water:#4fb3e8;--muted:#6b6475}
   *{box-sizing:border-box;margin:0;padding:0}
+  button,input,select,textarea{font-family:inherit}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   #c{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
@@ -911,9 +912,9 @@
 .afill input{color:var(--cocoa)!important;font-weight:600}
 /* no envelope: a plain text button */
 #fbEnvCv{display:none}
-.fenv{margin-left:0;padding:5px 10px;border:1px solid #d9bf92;background:#fffaf0}
-.fenv:hover{border-color:#b89868;background:#fff}
-.fenv .elab{font-size:12.5px;font-weight:600;color:var(--cocoa)}
+.fenv{margin-left:0;padding:6px 10px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 rgba(42,36,48,.25);border-radius:0;font-family:"Pixelify Sans",sans-serif}
+.fenv:hover{background:#fff}.fenv:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
+.fenv .elab{font-family:"Pixelify Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.1;color:var(--ink)}
 #fbTools{margin-left:0}
 .fenvform{position:relative}
 .fclose{position:absolute;top:2px;right:4px;width:24px;height:24px;border:0;background:none;color:#a08a6e;font-size:18px;line-height:1;cursor:pointer;padding:0}
