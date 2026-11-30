@@ -14,5 +14,9 @@ Newest on top. A few lines per session: built, decided, assumed.
   connection to Open Library opened when the bookshelf opens. Faster source (Google Books) not used without Sisi's OK.
 - Double tap or double click on the grass: the avatar leaps there in an arc (shadow, puffs, hop sound)
   instead of running. Into the pool it becomes the dive. Single tap still walks.
+- Quiz: question bank rewritten in the style of „Wer wird Millionär“ (mid level, about 2.000 to 32.000 €):
+  what an educated adult should know, no unknown names, no expert details, no trick questions, not too easy.
+  357 questions in 9 categories (was 200). Each player remembers the last 1000 seen questions, AI questions
+  for own topics skip ones already asked. AI prompt in functions/agents updated: needs a deploy in Supabase.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

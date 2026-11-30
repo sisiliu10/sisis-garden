@@ -36,7 +36,7 @@ Answer only with JSON like {"agents":[{"id":"...","line":"...","next":"..."}]}. 
 
 const LEVELS: Record<string, string> = {
   leicht: 'leicht. Fragen, die die meisten Erwachsenen ohne Spezialwissen beantworten können.',
-  mittel: 'mittel. Für Leute mit gutem Allgemeinwissen. Man soll kurz nachdenken müssen.',
+  mittel: 'mittel, wie die Fragen von etwa 2.000 bis 32.000 Euro bei „Wer wird Millionär?“: Wissen, das man als gebildeter Erwachsener haben sollte (zum Beispiel: Welche Länder bildeten die Achsenmächte?). Nicht zu leicht, man soll kurz nachdenken müssen, aber mit Allgemeinbildung lösbar.',
   schwer: 'schwer. Für Leute, die sich mit dem Thema gut auskennen. Frag nach konkreten Details: Jahreszahlen, Namen, Zahlen, Orten und weniger bekannten Fakten. Wenn du dir bei einem Fakt nicht sicher bist, nimm einen anderen.',
 };
 const AREAS = ['Geschichte', 'Natur und Tiere', 'Popkultur', 'Essen und Trinken', 'Geografie', 'Wissenschaft', 'Sprache und Wörter', 'Kunst und Design', 'Sport', 'Technik und Internet', 'Musik', 'Filme und Serien', 'Bücher', 'Erfindungen', 'Weltraum', 'Mythen und Legenden', 'China', 'Japan', 'Deutschland', 'Mode', 'Architektur', 'Philosophie', 'Psychologie', 'Wirtschaft und Marken', 'Kurioses'];
@@ -49,6 +49,9 @@ Regeln:
 - Die falschen Antworten sind plausibel und aus derselben Kategorie wie die richtige. Keine Scherzantworten.
 - Die Frage verrät die Antwort nicht. Decke verschiedene Seiten des Themas ab.
 - Nur gesicherte, eindeutige Fakten. Nichts, was sich laufend ändert.
+- Nicht zu nischig: keine unbekannten Namen, kein Spezialwissen für Fachleute, keine Fangfragen oder Wortspiele. Exakte Zahlen und Jahreszahlen nur bei wirklich bekannten Daten.
+- Nicht zu leicht: keine Fragen, die jedes Kind beantworten kann (wie Hauptstadt von Frankreich oder Beine einer Spinne).
+- Abwechslungsreich: verschiedene Bereiche und Fragetypen (wer, was, wo, warum), gern mit einem Aha-Effekt.
 - Fragen höchstens 140 Zeichen, Antworten höchstens 40 Zeichen.
 - Wenn das Thema anstößig ist oder kein Quiz-Thema, nimm stattdessen gemischtes Allgemeinwissen.
 ${avoid.length ? '- Diese Fragen gab es schon, stelle andere: ' + avoid.join(' / ') + '\n' : ''}Antworte nur mit JSON: [{"q":"Frage","o":["A","B","C"],"a":0}]. "a" ist der Index der richtigen Antwort.`;
