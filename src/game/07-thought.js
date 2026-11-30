@@ -118,8 +118,8 @@ function drawHub(t,places,col){
     for(let i=0;i<4;i++){const k=((t*.25+i/4)%1),x=GX_VOLC.x+Math.sin(t+i*2)*3+k*10,y=GX_VOLC.y-46-k*22;g.globalAlpha=.55*(1-k);disc(Math.round(x),Math.round(y),2+Math.round(k*4),'#e8e8ee');}g.globalAlpha=1;}
   {const I=hubIsle();for(let i=0;i<46;i++){const a=i/46*6.283+t*.04,m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),f=1.11+.012*Math.sin(t*1.7+i*2.1);
     const fx=I.cx+Math.cos(a)*I.rx*f*m,fy=I.cy+Math.sin(a)*I.ry*f*m;if(Math.abs(fx-116)<10&&fy>I.cy)continue;R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}}
-  const jy=hubIsle().jy;R(110,jy,12,34,'#b98a5a');for(let y=jy+3;y<jy+34;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,jy+32,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
-  const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
+  const jy=hubIsle().jy;R(110,jy,12,34,'#b98a5a');for(let y=jy+3;y<jy+34;y+=4)R(110,y,12,1,'#93673f');if(!voyHidesBoat('hub',gxK))drawBoat(132,jy+32,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
+  const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));if(voy)list.push({y:Math.max(av.y,voy.by),d:()=>drawVoyage(t)});gxPeople(t,list);
 }
 // little shapes: the puppets in the cave and the real things outside
 const GX_BMP={
@@ -136,13 +136,13 @@ const GX={
  phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,86],['mary',174,76],['tank',46,114],['veil',182,108],['ship',82,134],['beetle',150,134]],col:'#9fd88a',
   start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
  econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
   start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
   start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.\n\nTipp irgendwo hin oder drück E, um dich umzudrehen.');},
   blocked(x,y){
@@ -247,6 +247,7 @@ function enterGx(k){
   if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{const jy=hubIsle().jy;av.x=116;av.y=jy+22;av.target={x:116,y:jy-8};}av.back=!pl;}
 }
 // out of an experiment: back to its small island; out of a small island: back to the big one
+function gxSailHome(){const k=gxK;if(!k||!GX[k].hub||voy)return;startVoyage({s:'hub',k},{s:'isle',k},()=>exitGx());}
 function gxBack(){const h=gxK&&GX[gxK].in;if(h)enterGx(h);else exitGx();}
 function exitGx(){
   if(gxK&&GX[gxK].in){gxBack();return;}
@@ -265,7 +266,7 @@ function gxUpdate(dt,t){
   if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
   {const ty=Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10))+'px';if(gxHud.style.top!==ty)gxHud.style.top=ty;}
 }
-function gxAct(){const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
+function gxAct(){if(voy)return;const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
   // space/E: the next step wins over whatever you happen to stand next to, unless that is one of the choices
   if(n.length===1&&(!o||o.p!==n[0].p)){gxGoNext();return;}if(o)o.a();}
 // the one obvious next step: walk there and do it (space bar, the prompt, or a tap on empty ground)
@@ -285,7 +286,7 @@ function gxPointer(lx,ly){
 function gxPeers(){return livePeers().filter(p=>p.scene==='thought'&&(p.gr||'in')===gxR);}
 let gxHideMe=false;
 function gxPeople(t,list){
-  if(!gxHideMe)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  if(!gxHideMe&&!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   gxPeers().forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 }

@@ -1046,3 +1046,5 @@
 #quizM .qgen{width:min(260px,80%);height:14px;margin:12px auto 0;border:2px solid var(--ink);background:#fffdf7;box-shadow:2px 2px 0 rgba(0,0,0,.2);overflow:hidden}
 #quizM .qgen i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#f2c94c 0 6px,#e8b830 6px 8px);transition:width .12s linear}
 #quizM .qgent{text-align:center;font-size:13px;color:#8a7f72;margin-top:6px}
+body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;transition:opacity .3s}
+#gxHud,#isleHud{transition:opacity .4s}

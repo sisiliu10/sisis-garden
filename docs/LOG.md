@@ -21,5 +21,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Quiz own topics: Gemini 3 needs thinkingLevel (thinkingBudget gave 400), gemini-2.5-flash is gone (404).
   Loading bar while questions are written, based on how long it took the last times; asks for 8 questions
   and sends 15 old ones to avoid (shorter prompt, faster).
+- Boat trips (07-voyage.js): walk to a boat, hop in, it sails off, screen goes dark, the boat glides up to the
+  other island and you hop out. Both ways (big island <-> small islands). Input is paused during the trip.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

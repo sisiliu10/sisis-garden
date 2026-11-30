@@ -1061,6 +1061,8 @@
 #quizM .qgen{width:min(260px,80%);height:14px;margin:12px auto 0;border:2px solid var(--ink);background:#fffdf7;box-shadow:2px 2px 0 rgba(0,0,0,.2);overflow:hidden}
 #quizM .qgen i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#f2c94c 0 6px,#e8b830 6px 8px);transition:width .12s linear}
 #quizM .qgent{text-align:center;font-size:13px;color:#8a7f72;margin-top:6px}
+body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;transition:opacity .3s}
+#gxHud,#isleHud{transition:opacity .4s}
 </style>
 </head>
 <body>
@@ -2004,7 +2006,7 @@ document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;try{Sfx.paper(!mapMenu.hidden);}catch(_){}};
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k); // used by the automated checks
-function goScene(k){
+function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
   if(k===scene||!started)return;
@@ -4351,12 +4353,13 @@ function isleUpdate(dt,t){
 function islePointer(lx,ly){
   const it=isleItems.slice().reverse().find(i=>Math.abs(i.x-lx)<6&&ly>i.y-10&&ly<i.y+3);
   if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' von '+(it.mine?'dir':it.n)+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',2600);return;}
-  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){enterGx(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>enterGx(gd)};return;}}
+  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){sailTo(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>sailTo(gd)};return;}}
   if(onJetty(lx,ly)&&ly>176){av.target={x:116,y:JET.y1};return;}
   let tx=lx,ty=ly;if(isleBlocked(tx,ty)){for(let k=1;k<=12;k++){const x=ISL.cx+(lx-ISL.cx)*(1-k/14),y=ISL.cy+(ly-ISL.cy)*(1-k/14);if(!isleBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};
 }
-function isleAct(){{const gd=gxDoorNear();if(gd){enterGx(gd);return;}}if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
+function sailTo(k){startVoyage({s:'isle',k},{s:'hub',k},()=>enterGx(k));}
+function isleAct(){if(voy)return;{const gd=gxDoorNear();if(gd){sailTo(gd);return;}}if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
 // small pixel things; also drawn big as icons in the picker
 const ISLE_COL=[['#e8506c','#ffb3c4'],['#f2c94c','#fff0a8'],['#ffffff','#f4e9ff'],['#7f8cff','#c8cfff']];
 function drawIsleThing(k,x,y,c,t,night){
@@ -4401,8 +4404,9 @@ function renderIsland(t){
     const m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);fx=ISL.cx+dx*m;fy=ISL.cy+dy*m;if(!onJetty(fx,fy))R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=isleItems.map(it=>({y:it.y,d:()=>drawIsleThing(it.k,it.x,it.y,it.c,t,night)}));
-  for(const k in GX_DOOR)list.push({y:GX_DOOR[k].y+22,d:()=>drawGxDoor(k,t)});
-  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  for(const k in GX_DOOR)if(!voyHidesBoat('isle',k))list.push({y:GX_DOOR[k].y+22,d:()=>drawGxDoor(k,t)});
+  if(voy)list.push({y:Math.max(av.y,voy.by),d:()=>drawVoyage(t)});
+  if(!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   livePeers().filter(p=>p.scene==='island').forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   parts.forEach(q=>{if(q.kind==='spark'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');g.globalAlpha=1;}});
@@ -4616,8 +4620,8 @@ function drawHub(t,places,col){
     for(let i=0;i<4;i++){const k=((t*.25+i/4)%1),x=GX_VOLC.x+Math.sin(t+i*2)*3+k*10,y=GX_VOLC.y-46-k*22;g.globalAlpha=.55*(1-k);disc(Math.round(x),Math.round(y),2+Math.round(k*4),'#e8e8ee');}g.globalAlpha=1;}
   {const I=hubIsle();for(let i=0;i<46;i++){const a=i/46*6.283+t*.04,m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),f=1.11+.012*Math.sin(t*1.7+i*2.1);
     const fx=I.cx+Math.cos(a)*I.rx*f*m,fy=I.cy+Math.sin(a)*I.ry*f*m;if(Math.abs(fx-116)<10&&fy>I.cy)continue;R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}}
-  const jy=hubIsle().jy;R(110,jy,12,34,'#b98a5a');for(let y=jy+3;y<jy+34;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,jy+32,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
-  const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
+  const jy=hubIsle().jy;R(110,jy,12,34,'#b98a5a');for(let y=jy+3;y<jy+34;y+=4)R(110,y,12,1,'#93673f');if(!voyHidesBoat('hub',gxK))drawBoat(132,jy+32,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
+  const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));if(voy)list.push({y:Math.max(av.y,voy.by),d:()=>drawVoyage(t)});gxPeople(t,list);
 }
 // little shapes: the puppets in the cave and the real things outside
 const GX_BMP={
@@ -4634,13 +4638,13 @@ const GX={
  phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,86],['mary',174,76],['tank',46,114],['veil',182,108],['ship',82,134],['beetle',150,134]],col:'#9fd88a',
   start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
  econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
   start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
   start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.\n\nTipp irgendwo hin oder drück E, um dich umzudrehen.');},
   blocked(x,y){
@@ -4745,6 +4749,7 @@ function enterGx(k){
   if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{const jy=hubIsle().jy;av.x=116;av.y=jy+22;av.target={x:116,y:jy-8};}av.back=!pl;}
 }
 // out of an experiment: back to its small island; out of a small island: back to the big one
+function gxSailHome(){const k=gxK;if(!k||!GX[k].hub||voy)return;startVoyage({s:'hub',k},{s:'isle',k},()=>exitGx());}
 function gxBack(){const h=gxK&&GX[gxK].in;if(h)enterGx(h);else exitGx();}
 function exitGx(){
   if(gxK&&GX[gxK].in){gxBack();return;}
@@ -4763,7 +4768,7 @@ function gxUpdate(dt,t){
   if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
   {const ty=Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10))+'px';if(gxHud.style.top!==ty)gxHud.style.top=ty;}
 }
-function gxAct(){const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
+function gxAct(){if(voy)return;const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
   // space/E: the next step wins over whatever you happen to stand next to, unless that is one of the choices
   if(n.length===1&&(!o||o.p!==n[0].p)){gxGoNext();return;}if(o)o.a();}
 // the one obvious next step: walk there and do it (space bar, the prompt, or a tap on empty ground)
@@ -4783,7 +4788,7 @@ function gxPointer(lx,ly){
 function gxPeers(){return livePeers().filter(p=>p.scene==='thought'&&(p.gr||'in')===gxR);}
 let gxHideMe=false;
 function gxPeople(t,list){
-  if(!gxHideMe)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  if(!gxHideMe&&!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   gxPeers().forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 }
@@ -5181,6 +5186,52 @@ GX.ship.next=()=>shN<10?['Eine Planke']:(gxStep>=4?['Zurück zur Insel']:[]);
 GX.pd.next=()=>pdRound<5?['Schweigen','Kim verraten']:['Noch mal','Zurück zur Insel'];
 GX.sunk.next=()=>gxR==='in'?(gxStep===0?['Sitzen bleiben','Kino verlassen']:['Kino verlassen']):(gxStep>=4?['Zurück zur Insel']:[]);
 GX.pa.next=()=>gxStep===0?['Weggehen']:gxStep===1?[]:(paPay==='fix'?['Vertrag ändern']:['Zurück zur Insel']);
+/* ================= boat trips between the islands =================
+   Walk to a boat: hop in, it sails off, the screen goes dark for a moment,
+   then the boat glides up to the other island and you hop out. */
+let voy=null;
+const VOY_BOARD=.35,VOY_SAIL=1.8,VOY_FADE=.5,VOY_HOLD=.7,VOY_IN=1.4,VOY_LAND=.35;
+// where the boat lies, which way it leaves, and where you step ashore
+function voyBoatOf(w){
+  if(w.s==='isle'){const d=GX_DOOR[w.k];return {x:d.x,y:d.y+22,kind:d.b,col:d.f,dx:w.k==='phil'?-46:46,dy:95,land:{x:d.x,y:d.y}};}
+  const I=hubIsle(),phil=w.k==='phil';return {x:132,y:I.jy+32,kind:phil?'raft':'sail',col:phil?'#c98aff':'#f2c94c',dx:54,dy:85,land:{x:118,y:I.jy+24}};
+}
+function startVoyage(from,to,go){
+  if(voy)return;const b=voyBoatOf(from);
+  voy={ph:'board',t:0,from,to,go,b,ax:av.x,ay:av.y,bx:b.x,by:b.y,fade:0,lift:0,went:false};
+  av.target=null;av.moving=false;av.run=false;av.back=false;setPrompt(null);document.body.classList.add('voyaging');
+  try{Sfx.hop(.7);}catch(e){}
+}
+function voyEase(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
+function updateVoyage(dt){
+  const v=voy;v.t+=dt;
+  if(v.ph==='board'){const k=Math.min(1,v.t/VOY_BOARD);av.x=v.ax+(v.bx-2-v.ax)*k;av.y=v.ay+(v.by-2-v.ay)*k;v.lift=Math.sin(Math.PI*k)*9;
+    if(k>=1){v.ph='sail';v.t=0;v.lift=0;try{Sfx.splash(false,.2);}catch(e){}}}
+  else if(v.ph==='sail'){const k=Math.min(1,v.t/VOY_SAIL),e=k*k;v.bx=v.b.x+v.b.dx*e;v.by=v.b.y+v.b.dy*e;
+    v.fade=clamp((v.t-(VOY_SAIL-VOY_FADE))/VOY_FADE,0,1);if(k>=1){v.ph='dark';v.t=0;v.fade=1;}}
+  else if(v.ph==='dark'){
+    if(!v.went&&v.t>VOY_HOLD*.3){v.went=true;v.go();const b=voyBoatOf(v.to);v.b=b;v.bx=b.x+b.dx;v.by=b.y+b.dy;av.target=null;av.moving=false;setPrompt(null);}
+    if(v.t>VOY_HOLD){v.ph='in';v.t=0;}}
+  else if(v.ph==='in'){const k=Math.min(1,v.t/VOY_IN),e=1-(1-k)*(1-k);v.bx=v.b.x+v.b.dx*(1-e);v.by=v.b.y+v.b.dy*(1-e);
+    v.fade=clamp(1-v.t/.6,0,1);if(k>=1){v.ph='land';v.t=0;v.ax=v.bx-2;v.ay=v.by-2;av.back=true;try{Sfx.hop(.6);}catch(e){}}}
+  else if(v.ph==='land'){const k=Math.min(1,v.t/VOY_LAND),L=v.b.land;av.x=v.ax+(L.x-v.ax)*k;av.y=v.ay+(L.y-v.ay)*k;v.lift=Math.sin(Math.PI*k)*9;
+    if(k>=1){voy=null;document.body.classList.remove('voyaging');return;}}
+  if(v.ph==='sail'||v.ph==='in'||v.ph==='dark'){av.x=v.bx-2;av.y=v.by-2;}
+}
+// the boat that is part of the trip is drawn by drawVoyage, not where it usually lies
+function voyHidesBoat(s,k){if(!voy)return false;const w=voy.went?voy.to:voy.from;return w.s===s&&w.k===k;}
+function voyHidesMe(){return !!voy;}
+function drawVoyage(t){
+  const v=voy;if(!v)return;const look=me().look,bob=(v.ph==='sail'||v.ph==='in')?Math.round(Math.sin(t*7)*.6):0;
+  const bx=Math.round(v.ph==='board'?v.b.x:v.bx),by=Math.round(v.ph==='board'?v.b.y:v.by)+bob;
+  // a little wake behind the moving boat
+  if(v.ph==='sail'||v.ph==='in'){const dir=v.ph==='sail'?-1:1,n=Math.hypot(v.b.dx,v.b.dy),ux=v.b.dx/n*dir,uy=v.b.dy/n*dir;
+    for(let i=1;i<6;i++){const f=(t*6+i)%1,x=bx+ux*(i*5+f*3),y=by+uy*(i*5+f*3);g.globalAlpha=.55-i*.09;R(Math.round(x-3-i),Math.round(y),2,1,'#eaf6ff');R(Math.round(x+3+i),Math.round(y),2,1,'#eaf6ff');}g.globalAlpha=1;}
+  const seated=v.ph==='sail'||v.ph==='in'||v.ph==='dark';
+  if(seated){drawAvatar(g,bx-2,by-1,look,{frame:0,back:false,blink:(t%4)<.12,t,shadow:false});drawBoat(bx,by,v.b.col,t,v.b.kind);}
+  else{drawBoat(bx,by,v.b.col,t,v.b.kind);drawAvatar(g,av.x,av.y-v.lift,look,{frame:1,back:av.back,blink:false,t,shadow:v.lift<2});}
+}
+function drawVoyFade(){if(voy&&voy.fade>0){g.globalAlpha=voy.fade;g.fillStyle='#07060b';g.fillRect(0,0,W,H);g.globalAlpha=1;}}
 /* ================= group gardens: one shared garden for a course, a community or a cohort ================= */
 // Separate from your own garden and from the island. Everyone in the group has one bed for their goal and
 // waters it after working on it (a short note). Each member keeps their part in their own doc
@@ -5571,6 +5622,7 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 let lastTap={t:0,x:0,y:0};
 cvs.addEventListener('pointerdown',e=>{
+  if(voy)return;
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;
   if(slide)return;
   if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
@@ -7530,7 +7582,7 @@ function drawBubbles(){
 }
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
-  update(dt,t);updateAlpaca(dt);render(t);drawBubbles();processActs();sendPresence(now);tickLive(now);
+  update(dt,t);updateAlpaca(dt);render(t);drawVoyFade();drawBubbles();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -7541,6 +7593,7 @@ function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
 function startJump(tx,ty,high){av.jump={t:0,fx:av.x,fy:av.y,tx:clamp(tx,POOL.x0+8,POOL.x1-8),ty:clamp(ty,POOL.y0+9,POOL.y1-5),h:high?22:10,d:high?.75:.45};av.target=null;av.run=false;}
 function splash(x,y,n,vol,big){Sfx.splash(big===undefined?n>=20:big,vol===undefined?(n<10?.35:1):vol);for(let i=0;i<n;i++)spawn({kind:'splash',x:x+(Math.random()*10-5),y:y-2,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,floor:y,life:.8});}
 function update(dt,t){
+  if(voy){updateVoyage(dt);if(scene==='island'||scene==='thought')islandSparkTick(dt);return;}
   if(pendSlide&&!slide){const [bx,by]=slBase();if(Math.hypot(av.x-bx,av.y-by)<8){pendSlide=false;av.target=null;slide={ph:'climb',t:0};}else if(!av.target)pendSlide=false;}
   if(slide&&scene==='garden'){updateSlide(dt);updateCat(dt);return updateRest(dt,t);}
   if(scene==='garden'&&updateSwing(dt)){updateCat(dt);return updateRest(dt,t);}
@@ -7848,7 +7901,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796059401"></script>
+<script src="config.js?v=1796059773"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7879,7 +7932,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 18:23';
+  const BUILD = '30.11. 18:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8236,7 +8289,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 18:23';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 18:29';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

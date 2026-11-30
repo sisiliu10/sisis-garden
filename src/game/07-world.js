@@ -194,12 +194,13 @@ function isleUpdate(dt,t){
 function islePointer(lx,ly){
   const it=isleItems.slice().reverse().find(i=>Math.abs(i.x-lx)<6&&ly>i.y-10&&ly<i.y+3);
   if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' von '+(it.mine?'dir':it.n)+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',2600);return;}
-  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){enterGx(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>enterGx(gd)};return;}}
+  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){sailTo(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>sailTo(gd)};return;}}
   if(onJetty(lx,ly)&&ly>176){av.target={x:116,y:JET.y1};return;}
   let tx=lx,ty=ly;if(isleBlocked(tx,ty)){for(let k=1;k<=12;k++){const x=ISL.cx+(lx-ISL.cx)*(1-k/14),y=ISL.cy+(ly-ISL.cy)*(1-k/14);if(!isleBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};
 }
-function isleAct(){{const gd=gxDoorNear();if(gd){enterGx(gd);return;}}if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
+function sailTo(k){startVoyage({s:'isle',k},{s:'hub',k},()=>enterGx(k));}
+function isleAct(){if(voy)return;{const gd=gxDoorNear();if(gd){sailTo(gd);return;}}if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
 // small pixel things; also drawn big as icons in the picker
 const ISLE_COL=[['#e8506c','#ffb3c4'],['#f2c94c','#fff0a8'],['#ffffff','#f4e9ff'],['#7f8cff','#c8cfff']];
 function drawIsleThing(k,x,y,c,t,night){
@@ -244,8 +245,9 @@ function renderIsland(t){
     const m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);fx=ISL.cx+dx*m;fy=ISL.cy+dy*m;if(!onJetty(fx,fy))R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=isleItems.map(it=>({y:it.y,d:()=>drawIsleThing(it.k,it.x,it.y,it.c,t,night)}));
-  for(const k in GX_DOOR)list.push({y:GX_DOOR[k].y+22,d:()=>drawGxDoor(k,t)});
-  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  for(const k in GX_DOOR)if(!voyHidesBoat('isle',k))list.push({y:GX_DOOR[k].y+22,d:()=>drawGxDoor(k,t)});
+  if(voy)list.push({y:Math.max(av.y,voy.by),d:()=>drawVoyage(t)});
+  if(!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   livePeers().filter(p=>p.scene==='island').forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   parts.forEach(q=>{if(q.kind==='spark'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');g.globalAlpha=1;}});
