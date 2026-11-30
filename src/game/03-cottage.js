@@ -10,7 +10,7 @@ const HOBJ=[
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
+function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil((innerWidth<=560?84:56)/S),bot=Math.ceil(124/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -102,9 +102,10 @@ function renderHouse(t){
   // shell
   R(-4,-4,RW+8,RH+8,'#2e2734');
   // floor
-  R(0,WALL,RW,RH-WALL,'#e2a35c');
-  for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#c98a46');
-  for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#c98a46');
+  R(0,WALL,RW,RH-WALL,'#dfa868');
+  for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#d39b5e');
+  for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#d39b5e');
+  drawHouseShadows();
   R(RW/2-12,RH,24,6,'#e2a35c');R(RW/2-12,RH+5,24,1,'#c98a46');
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#e8d6b2');R(0,WALL-5,RW,5,'#d6bb92');R(0,WALL-5,RW,1,'#c4a678');
@@ -141,6 +142,7 @@ function renderHouse(t){
       R(49,33,22,19,'#d8d1bb');R(50,34,20,17,'#ece6d2');R(52,36,16,12,'#22343f');
       const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
       if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');
+      {const sl=36+Math.floor((t*5)%12);g.globalAlpha=.18;R(52,sl,16,1,'#bfffd0');g.globalAlpha=1;}
       R(56,51,8,1,'#c4bca4');
       R(77,43,13,9,'#7f97a3');R(78,44,11,3,'#9fb3bd');R(79,48,2,2,'#e8506c');R(83,48,5,1,'#cfdde3');
     }},
@@ -189,7 +191,7 @@ function renderHouse(t){
     {y:hereOwns('lamp')?130+HDY:-99,d:()=>{if(hereOwns('lamp')){g.save();g.translate(0,HDY);drawFloorLamp(nt>.3);g.restore();}}},
     {y:163+HDY,d:()=>{g.save();g.translate(HDX,HDY); // plant
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
-      disc(178,142,6,'#3c8a3a');disc(173,144,4,'#4f9e43');disc(183,143,4,'#4f9e43');disc(178,137,4,'#58a84a');R(176,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
+      const sw=Math.round(Math.sin(t*1.1)*.7);disc(178,142,6,'#3c8a3a');disc(173+Math.min(0,sw),144,4,'#4f9e43');disc(183+Math.max(0,sw),143,4,'#4f9e43');disc(178+sw,137,4,'#58a84a');R(176+sw,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
     {y:napping?94:av.y,d:()=>{
       if(napping){ // in bed: head on the pillow, eyes closed, body under the blanket; a friend can lie down next to you
@@ -214,6 +216,7 @@ function renderHouse(t){
   for(let b=0;b<4;b++){const an=a+b*Math.PI/2;for(let d=3;d<16;d++){const px=Math.round(98+Math.cos(an)*d),py=Math.round(9+Math.sin(an)*d*.3);R(px,py,2,1,'#f4f4f4');}}
   disc(98,9,2,'#d8d8d8');g.restore();
   if(nt>0){g.globalCompositeOperation='multiply';g.globalAlpha=nt*.45;R(-4,-4,RW+8,RH+8,'#4a5296');g.globalCompositeOperation='lighter';g.globalAlpha=nt*.35;disc(111+HDX,38,15,'#2a1e06');disc(111+HDX,38,8,'#4a3810');disc(61,44,10,'#0a2a14');g.globalCompositeOperation='source-over';g.globalAlpha=1;}
+  drawHouseLight(t,nt);drawHouseFocus(t);
   // naps
   if(napping&&napT>0){g.globalAlpha=napT*.38;R(-RX-4,-RY-4,W+8,H+8,'#1d1932');g.globalAlpha=1;}
   parts.forEach(q=>{if(q.kind==='z'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=1-q.age/q.life;R(x,y,3,1,'#ffffff');R(x+1,y+1,1,1,'#ffffff');R(x,y+2,3,1,'#ffffff');g.globalAlpha=1;}});
@@ -526,7 +529,7 @@ function drawXmasWall(t,nt){
   // fairy lights along the top of the wall
   for(let x=0;x<RW;x++){const y=4+Math.round(Math.sin(Math.PI*((x%49)/49))*4);R(x,y,1,1,'#3f6a3a');}
   for(let i=0;i<26;i++){const x=4+i*8,y=4+Math.round(Math.sin(Math.PI*((x%49)/49))*4)+1,on=(Math.floor(t*2.2)+i)%3!==0,c=XL[i%XL.length];
-    R(x,y,2,2,on?c:shade(c,-.45));if(on){g.globalAlpha=.25;R(x-1,y-1,4,4,c);g.globalAlpha=1;}}
+    const k=.5+.5*Math.sin(t*1.6+i*1.3);R(x,y,2,2,shade(c,-.45*(1-k)));g.globalAlpha=.28*k;R(x-1,y-1,4,4,c);g.globalAlpha=1;}
   // a wreath with a red bow next to the window
   const cx=118,cy=20;for(let a=0;a<24;a++){const an=a/24*6.283,x=Math.round(cx+Math.cos(an)*6),y=Math.round(cy+Math.sin(an)*6);R(x-1,y-1,3,3,a%2?'#2f7a3a':'#3f9a44');}
   [[0,-6],[5,-3],[-5,-3],[4,4],[-4,4]].forEach(([a,b],i)=>R(cx+a,cy+b,1,1,i%2?'#e8443a':'#f2c94c'));

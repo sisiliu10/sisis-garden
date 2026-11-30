@@ -129,7 +129,10 @@ class Ctx:
         return wait_seen(self.pg, self.pg.get_by_role("heading", name="Map"), 5000)
 
     def menu(self):
-        self.press(self.pg.locator('button[aria-label="Map"]'))
+        # the map button, or in the cottage the map in the dock
+        m = self.pg.locator('button[aria-label="Map"]')
+        if not m.is_visible(): m = self.pg.locator('#dock button[aria-label="Karte"]')
+        self.press(m)
         self.pg.wait_for_timeout(600)
 
 

@@ -49,6 +49,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Economics island: two new places, Zinseszins (hourglass, two coin stacks over 40 years, rule of 72) and
   Schwarzer Schwan (count white swans, then a black one; Taleb, Hume, Popper). Island has 5 places now.
 - Fix: sleeping avatar is drawn after the bed again (was hidden behind the new footboard).
+- Cosy polish (12-polish.js): date and time chip upper left; dock in the cottage (friend book, wardrobe,
+  bag/shop, map, settings/help) with pixel icons, replaces the map button there; corner brackets around the
+  furniture you point at or stand next to; soft furniture shadows; calmer floor; warm light from lamp,
+  candle, screen and tree, daylight from the window; fairy lights fade softly; screen scanline and plant
+  sway; menus get a walnut frame, cream inset, dusty pink corner studs. Palette in PAL.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
