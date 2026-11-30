@@ -7,11 +7,24 @@ function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-G
 // boats on the main island that take you to the small islands
 const GX_DOOR={phil:{x:80,y:140,n:'Zur Insel der Gedankenexperimente',f:'#c98aff'},econ:{x:152,y:140,n:'Zur Insel der Ökonomie',f:'#f2c94c'}};
 function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}
-function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<10&&ly>d.y-4&&ly<d.y+18)return k;}return null;}
+function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<12&&ly>d.y-4&&ly<d.y+26)return k;}return null;}
 function gxDoorBlocked(x,y){return false;}
-function drawBoat(x,y,f,t){const b=Math.round(Math.sin(t*2+x)*.6);y+=b;
-  ell(x,y+3,11,2,'rgba(20,60,100,.35)');R(x-9,y-2,18,3,'#7a4a2c');R(x-8,y+1,16,2,'#5a3420');R(x-9,y-2,18,1,'#a8714a');R(x,y-13,1,11,'#5a4636');R(x+1,y-13,6,4,f);R(x+1,y-10,6,1,shade(f,-.2));}
-function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+14,d.f,t);}
+// a little sailing boat: wooden hull with a stripe in the island's colour, white sail, fluttering pennant
+function drawBoat(x,y,f,t){x=Math.round(x);y=Math.round(y)+Math.round(Math.sin(t*2+x)*.6);
+  ell(x,y+2,14,2,'rgba(20,60,100,.35)');
+  const fo=Math.floor(t*3+x)%3;R(x-13+fo,y+1,4,1,'#cfeefc');R(x+9-fo,y+2,4,1,'#cfeefc');
+  // hull, narrowing towards the keel, pointed bow on the right
+  R(x-11,y-6,23,1,'#5a3420');R(x+12,y-8,1,3,'#5a3420');R(x-12,y-7,1,2,'#5a3420');
+  R(x-11,y-5,23,1,'#c98a5a');R(x-10,y-4,22,1,f);R(x-10,y-3,21,1,'#a8714a');R(x-9,y-2,19,1,'#8a5a36');R(x-7,y-1,15,1,'#7a4a2c');R(x-5,y,11,1,'#5a3420');
+  R(x+11,y-5,1,1,'#a8714a');R(x-11,y-4,1,1,shade(f,-.25));
+  // mast and sails
+  R(x-1,y-24,1,18,'#6b4a2e');
+  for(let i=0;i<15;i++){const w=Math.max(1,Math.round(i*.62));R(x,y-22+i,w,1,i%5===4?'#e8e2d6':'#fffdf6');R(x+w-1,y-22+i,1,1,'#d8d0c0');}
+  for(let i=0;i<10;i++){const w=Math.round(i*.45);if(w)R(x-1-w,y-17+i,w,1,'#f4ecdc');}
+  // pennant
+  const wv=Math.floor(t*5+x)%2;R(x,y-26,5,2,f);R(x+5,y-26+wv,2,1,f);R(x,y-25,5,1,shade(f,-.2));
+}
+function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+22,d.f,t);}
 // the buildings on the small islands, one per experiment
 function drawPlace(k,x,y,t){
   if(drawPlace2(k,x,y,t))return;

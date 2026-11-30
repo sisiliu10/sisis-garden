@@ -245,7 +245,7 @@ function renderIsland(t){
     const m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);fx=ISL.cx+dx*m;fy=ISL.cy+dy*m;if(!onJetty(fx,fy))R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=isleItems.map(it=>({y:it.y,d:()=>drawIsleThing(it.k,it.x,it.y,it.c,t,night)}));
-  for(const k in GX_DOOR)list.push({y:GX_DOOR[k].y,d:()=>drawGxDoor(k,t)});
+  for(const k in GX_DOOR)list.push({y:GX_DOOR[k].y+22,d:()=>drawGxDoor(k,t)});
   list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   livePeers().filter(p=>p.scene==='island').forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
