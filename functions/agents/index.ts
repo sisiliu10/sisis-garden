@@ -74,12 +74,15 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
   }
   // Free Gemini models get overloaded (503) or hit their daily quota (429) often, and a model name can disappear (404).
   // So: try a few models in turn, with thinking off (thinking can use up the whole output budget and leave no answer).
+  // Gemini 3 and later want thinkingLevel instead of the old thinkingBudget (that one gives a 400 there).
+  // Flash-Lite already thinks minimally by default, so it gets no setting at all.
+  const thinkCfg = (m: string) => /^gemini-2\./.test(m) ? { thinkingBudget: 0 } : /lite/.test(m) ? null : { thinkingLevel: 'low' };
   const models = fast
-    ? [...new Set(['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', GMODEL, 'gemini-2.5-flash'])]
-    : [...new Set([GMODEL, 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash'])];
+    ? [...new Set(['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', GMODEL])]
+    : [...new Set([GMODEL, 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'])];
   const until = Date.now() + (fast ? 20000 : 60000);
   for (const model of models) {
-    for (const think of (fast ? [false] : [false, true])) {
+    for (const think of [false, true]) {
       if (Date.now() > until) return null;
       let r: Response;
       try { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
@@ -91,7 +94,7 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
           // newer Gemini models no longer accept temperature, so it is left out here
           generationConfig: {
             maxOutputTokens: fast ? maxTokens * 2 : Math.max(4096, maxTokens * 4), responseMimeType: 'application/json',
-            ...(think ? {} : { thinkingConfig: { thinkingBudget: 0 } }),
+            ...(think || !thinkCfg(model) ? {} : { thinkingConfig: thinkCfg(model) }),
           },
         }),
         signal: AbortSignal.timeout(fast ? 9000 : 30000),
@@ -99,8 +102,8 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
       if (!r.ok) {
         const t = (await r.text()).slice(0, 300);
         console.error('gemini', model, think ? 'thinking' : 'no-thinking', r.status, t);
-        lastFail.push(model + ' ' + r.status);
-        if (r.status === 400 && !think && !fast) continue;   // this model may not accept thinkingBudget 0: try again without it
+        lastFail.push(model + ' ' + r.status + (r.status === 400 ? ' ' + ((t.match(/"message":\s*"([^"]{0,70})/) || [])[1] || '') : ''));
+        if (r.status === 400 && !think && thinkCfg(model)) continue;   // this model may not accept the thinking setting: try again without it
         break;                                      // 429, 503, 404 ...: next model
       }
       const j: any = await r.json();
