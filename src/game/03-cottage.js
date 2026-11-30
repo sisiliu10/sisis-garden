@@ -66,7 +66,7 @@ document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contain
 function goScene(k){
   if(k==='map'){openMap();return;}
   if(k===scene||!started)return;
-  if(scene==='thought'){exitGx();if(k==='island')return;}
+  if(scene==='thought'){exitGxAll();if(k==='island')return;}
   if(k==='island'){enterIsland();return;}
   if(scene==='house')exitHouse();else if(scene==='island')exitIsland();
   if(k==='house')enterHouse();

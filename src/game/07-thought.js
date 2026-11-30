@@ -4,21 +4,42 @@
 const GX_W=232,GX_H=200;
 let gxK=null,gxR='in',gxT=0,gxStep=0,gxLine='',gxBlind=0,gxColor=1,gxFact=0,gxAsked=false,gxOX=0,gxOY=0,gxSaid=0;
 function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-GX_H)/2));}
-// doors on the island
-const GX_DOOR={cave:{x:46,y:84,n:'Platons Höhle'},mary:{x:164,y:88,n:'Marys Zimmer'}};
-function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<11&&av.y>d.y-2&&av.y<d.y+14)return k;}return null;}
-function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<14&&ly>d.y-22&&ly<d.y+6)return k;}return null;}
-function gxDoorBlocked(x,y){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(x-d.x)<(k==='cave'?15:10)&&y>d.y-6&&y<d.y+2)return true;}return false;}
-function drawGxDoor(k,t){
-  const d=GX_DOOR[k],x=d.x,y=d.y;
+// boats on the main island that take you to the small islands
+const GX_DOOR={phil:{x:80,y:140,n:'Zur Insel der Gedankenexperimente',f:'#c98aff'},econ:{x:152,y:140,n:'Zur Insel der Ökonomie',f:'#f2c94c'}};
+function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}
+function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<10&&ly>d.y-4&&ly<d.y+18)return k;}return null;}
+function gxDoorBlocked(x,y){return false;}
+function drawBoat(x,y,f,t){const b=Math.round(Math.sin(t*2+x)*.6);y+=b;
+  ell(x,y+3,11,2,'rgba(20,60,100,.35)');R(x-9,y-2,18,3,'#7a4a2c');R(x-8,y+1,16,2,'#5a3420');R(x-9,y-2,18,1,'#a8714a');R(x,y-13,1,11,'#5a4636');R(x+1,y-13,6,4,f);R(x+1,y-10,6,1,shade(f,-.2));}
+function drawGxDoor(k,t){const d=GX_DOOR[k];drawBoat(d.x,d.y+14,d.f,t);}
+// the buildings on the small islands, one per experiment
+function drawPlace(k,x,y,t){
   if(k==='cave'){ // a pile of rock with a dark mouth
     ell(x,y+1,16,4,'rgba(30,58,30,.3)');ell(x,y-4,15,8,'#7a7f88');ell(x-4,y-8,9,6,'#8f949c');ell(x+5,y-9,8,6,'#9aa0a8');ell(x,y-13,7,4,'#a7abb3');
     R(x-4,y-9,9,9,'#17121a');R(x-5,y-6,11,6,'#17121a');R(x-3,y-10,7,1,'#17121a');R(x-2,y-8,5,8,'#241b26');
-    const f=Math.floor(t*6)%2;R(x-1,y-3,2,2,f?'#ff9a3c':'#f2c94c');R(x,y-4,1,1,'#ffe08a');
-  }else{ // a box with no colour at all
+    const f=Math.floor(t*6)%2;R(x-1,y-3,2,2,f?'#ff9a3c':'#f2c94c');R(x,y-4,1,1,'#ffe08a');}
+  else if(k==='mary'){ // a box with no colour at all
     ell(x,y+1,12,3,'rgba(30,58,30,.3)');R(x-10,y-15,20,15,'#d6d6d6');R(x-10,y-15,20,1,'#f2f2f2');R(x-11,y-18,22,3,'#7c7c7c');R(x-9,y-19,18,1,'#9a9a9a');
-    R(x-3,y-9,6,9,'#4a4a4a');R(x+2,y-5,1,1,'#bdbdbd');R(x-8,y-12,4,4,'#a8a8a8');R(x+4,y-12,4,4,'#a8a8a8');R(x-8,y-10,4,1,'#8a8a8a');R(x+4,y-10,4,1,'#8a8a8a');
-  }
+    R(x-3,y-9,6,9,'#4a4a4a');R(x+2,y-5,1,1,'#bdbdbd');R(x-8,y-12,4,4,'#a8a8a8');R(x+4,y-12,4,4,'#a8a8a8');R(x-8,y-10,4,1,'#8a8a8a');R(x+4,y-10,4,1,'#8a8a8a');}
+  else if(k==='pd'){ // two prison cells
+    ell(x,y+1,14,3,'rgba(30,58,30,.3)');R(x-12,y-16,24,16,'#9aa0a8');R(x-12,y-16,24,2,'#c3c9d0');R(x-1,y-14,2,14,'#6f737c');
+    [x-9,x+3].forEach(cx=>{R(cx,y-11,6,6,'#2a2430');for(let i=0;i<3;i++)R(cx+1+i*2,y-11,1,6,'#c3c9d0');});R(x-3,y-4,6,4,'#4a4a52');}
+  else if(k==='sunk'){ // a small cinema with a blinking marquee
+    ell(x,y+1,14,3,'rgba(30,58,30,.3)');R(x-12,y-15,24,15,'#7a2a3a');R(x-13,y-20,26,6,'#2a2430');const on=Math.floor(t*3)%2;
+    for(let i=0;i<6;i++)R(x-11+i*4,y-19+(i%2),2,2,(i%2)===on?'#ffe08a':'#c9962a');R(x-4,y-9,8,9,'#17121a');R(x-10,y-12,4,6,'#f2d27a');R(x+6,y-12,4,6,'#f2d27a');}
+  else if(k==='pa'){ // a garden with a shed
+    ell(x,y+1,14,3,'rgba(30,58,30,.3)');R(x-4,y-14,14,14,'#b98a5a');R(x-5,y-17,16,4,'#7a4a2c');R(x+1,y-8,4,8,'#5a3420');
+    [[-12,-1],[-8,1],[-12,3]].forEach(([dx,dy])=>{R(x+dx,y+dy-5,1,5,'#4f9e3f');R(x+dx-1,y+dy-7,3,2,'#e8506c');});}
+}
+// small islands: water, a beach, a jetty with a boat back
+const GX_ISLE={cx:116,cy:92,rx:80,ry:50};
+function hubShape(x,y,f){const dx=(x-GX_ISLE.cx)/(GX_ISLE.rx*f),dy=(y-GX_ISLE.cy)/(GX_ISLE.ry*f);return dx*dx+dy*dy<1;}
+function hubBlocked(x,y,places){if(x>110&&x<122&&y>136&&y<170)return false;if(!hubShape(x,y,.95))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
+function drawHub(t,places,col){
+  R(0,0,GX_W,GX_H,'#4b9bd6');for(let i=0;i<90;i++){const x=Math.floor((i*61.3+t*(3+i%3))%(GX_W+8))-4,y=Math.floor((i*37.9)%GX_H);if(Math.sin(t*1.3+i)>.2)R(x,y,3,1,'#6fb5e6');}
+  for(let y=0;y<GX_H;y++)for(let x=0;x<GX_W;x+=2){if(hubShape(x,y,1))R(x,y,2,1,col);else if(hubShape(x,y,1.1))R(x,y,2,1,'#f0d8a0');}
+  R(110,138,12,34,'#b98a5a');for(let y=141;y<172;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,170,'#ffffff',t);
+  const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
 }
 // little shapes: the puppets in the cave and the real things outside
 const GX_BMP={
@@ -32,7 +53,17 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- cave:{t:'Platons Höhlengleichnis',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',78,92],['mary',156,92]],col:'#9fd88a',
+  start(){gxR='in';gxSay('Zwei Gedankenexperimente. Geh hinein und probier sie aus.');},
+  blocked(x,y){return hubBlocked(x,y,this.places);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:166,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  update(){if(av.y>169)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
+ econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
+  start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
+  blocked(x,y){return hubBlocked(x,y,this.places);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:166,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  update(){if(av.y>169)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
+ cave:{t:'Platons Höhle',in:'phil',
   start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.');},
   blocked(x,y){
     if(gxR==='in'){if(gxStep===0)return true;
@@ -41,7 +72,7 @@ const GX={
       return [50,74,122,146].some(px=>Math.abs(x-px)<5&&y>112&&y<120);}
     return x<8||x>GX_W-8||y<70||y>194||(x<70&&y>176);},
   things(){return gxR==='in'?(gxStep===0?[{x:98,y:118,r:40,p:'Umdrehen',k:'E',a:()=>gxCaveTurn()}]:[{x:98,y:116,r:40,p:'Mit den anderen reden',k:'E',a:()=>gxCaveTalk()}])
-    :[{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Mit dem Boot zur Insel',k:'E',a:()=>exitGx()}];},
+    :[{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(gxStep===0){av.back=true;av.target=null;}
       if(gxStep===1&&gxT>7&&!gxSaid){gxSaid=1;gxSay('Rechts führt ein Gang nach oben. Von dort kommt Licht.');}
@@ -50,19 +81,47 @@ const GX={
       if(gxStep===2&&gxT>9){gxStep=3;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar. Bei Platon steht sie für das Gute.');}}},
   draw(t){gxR==='in'?drawCaveIn(t):drawCaveOut(t);},
  },
- mary:{t:'Marys Zimmer',
+ mary:{t:'Marys Zimmer',in:'phil',
   start(){gxR='in';gxStep=0;gxFact=0;gxColor=0;av.x=116;av.y=150;av.back=true;gxSay('Du bist Mary. Du hast noch nie eine Farbe gesehen. Aber du weißt alles, was die Physik über Farben weiß.');},
   blocked(x,y){
     if(gxR==='in'){if(!(x>30&&x<202&&y>62&&y<172))return !(x>108&&x<124&&y>=172&&y<186);
       if(x>34&&x<66&&y>118&&y<160)return true;if(x>146&&x<196&&y>62&&y<74)return true;return false;}
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176)||(Math.abs(x-116)<20&&y<100);},
   things(){return gxR==='in'?[{x:66,y:66,r:18,p:'Ein Buch lesen',k:'E',a:()=>gxMaryRead()},{x:170,y:78,r:16,p:'Auf den Bildschirm schauen',k:'E',a:()=>gxSay('Eine Tomate auf dem Bildschirm. Natürlich grau, wie alles hier.')},{x:116,y:178,r:10,p:'Tür öffnen',k:'↓',a:()=>gxMaryOut()}]
-    :[{x:116,y:102,r:10,p:'Zurück ins Zimmer',k:'↑',a:()=>gxMaryIn()},{x:40,y:172,r:16,p:'Mit dem Boot zur Insel',k:'E',a:()=>exitGx()}];},
+    :[{x:116,y:102,r:10,p:'Zurück ins Zimmer',k:'↑',a:()=>gxMaryIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(av.y>181)gxMaryOut();}
     else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Hast du gerade etwas Neues gelernt? Frank Jackson meinte 1982: ja. Dann wäre nicht alles Wissen physikalisch.');}
       if(gxAsked===true&&gxT>12){gxAsked=2;gxSay('Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht. Und Jackson hat seine Meinung später selbst geändert.');}}},
   draw(t){gxR==='in'?drawMaryIn(t):drawMaryOut(t);},
+ },
+ pd:{t:'Gefangenendilemma',in:'econ',
+  start(){gxR='in';pdRound=0;pdMe=0;pdKim=0;pdLast=null;pdShow=0;av.x=60;av.y=150;av.back=true;
+    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt. Schweigen beide: je 1 Jahr. Verrät nur einer: Er geht frei, der andere kriegt 3. Verraten beide: je 2.');},
+  blocked(x,y){return !(x>20&&x<104&&y>96&&y<180);},
+  things(){if(pdRound>=5)return [{x:84,y:174,r:12,p:'Noch mal',k:'E',a:()=>GX.pd.start()},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
+    return [{x:40,y:112,r:12,p:'Schweigen',k:'E',a:()=>pdPlay(0)},{x:84,y:112,r:12,p:'Kim verraten',k:'E',a:()=>pdPlay(1)},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
+  update(dt){if(pdShow>0)pdShow-=dt;},
+  draw(t){drawPd(t);},
+ },
+ sunk:{t:'Sunk Costs',in:'econ',
+  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig.');},
+  blocked(x,y){if(gxR==='in')return !(x>24&&x<208&&y>96&&y<184)||(y>118&&y<124&&x>40&&x<192)||(y>146&&y<152&&x>40&&x<192);
+    return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
+  things(){return gxR==='in'?[{x:116,y:132,r:12,p:'Sitzen bleiben',k:'E',a:()=>sunkStay()},{x:204,y:178,r:14,p:'Kino verlassen',k:'→',a:()=>sunkLeave()}]
+    :[{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
+  update(dt){if(gxR==='in'&&av.x>203&&av.y>170)sunkLeave();
+    if(gxStep===1&&gxT>6){gxStep=2;gxSay('Die 15 € sind weg, egal ob du bleibst oder gehst. Jetzt bezahlst du zusätzlich mit deiner Zeit.');}
+    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSay('Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt. Was schon investiert ist, ist kein Grund weiterzumachen.');}},
+  draw(t){gxR==='in'?drawSunkIn(t):drawSunkOut(t);},
+ },
+ pa:{t:'Prinzipal-Agent',in:'econ',
+  start(){gxR='in';gxStep=0;paPay='fix';paPl=[.9,.8,.7,.85,.75,.95];paA={x:110,y:120,tx:110,ty:120,nap:0};av.x=116;av.y=176;av.back=true;
+    gxSay('Du hast einen Gärtner angestellt. Er bekommt einen festen Lohn, egal wie es den Blumen geht. Schau ihm zu, dann geh weg.');},
+  blocked(x,y){return !(x>14&&x<218&&y>78&&y<192)||PA_PL.some(([px,py])=>Math.abs(x-px)<6&&Math.abs(y-py)<3);},
+  things(){return [{x:40,y:92,r:14,p:paPay==='fix'?'Vertrag ändern: Lohn pro Blüte':'Vertrag ändern: fester Lohn',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
+  update(dt){paUpdate(dt);if(av.y>189)gxBack();},
+  draw(t){drawPa(t);},
  },
 };
 function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(el)el.textContent=s;}
@@ -81,13 +140,21 @@ const gxHud=document.createElement('div');gxHud.id='gxHud';gxHud.hidden=true;gxH
 
 /* ---------- entering and leaving ---------- */
 function enterGx(k){
-  if(!GX[k])return;gxK=k;gxT=0;gxSaid=0;gxBlind=0;gxColor=1;gxAsked=false;
+  if(!GX[k])return;const from=gxK;gxK=k;gxT=0;gxSaid=0;gxBlind=0;gxColor=1;gxAsked=false;gxStep=0;
   scene='thought';gxOrigin();isleHud.hidden=true;isleM.classList.remove('show');setPrompt(null);av.target=null;av.moving=false;
-  document.getElementById('gxT').textContent=GX[k].t;gxHud.hidden=false;GX[k].start();syncRoom();try{Sfx.door(.5);}catch(e){}
+  document.getElementById('gxT').textContent=GX[k].t;gxHud.hidden=false;GX[k].start(from);syncRoom();try{Sfx.door(.5);}catch(e){}
+  if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{av.x=116;av.y=160;av.target={x:116,y:130};}av.back=!pl;}
 }
+// out of an experiment: back to its small island; out of a small island: back to the big one
+function gxBack(){const h=gxK&&GX[gxK].in;if(h)enterGx(h);else exitGx();}
 function exitGx(){
-  const k=gxK;gxHud.hidden=true;gxK=null;
-  scene='island';enterIsland();const d=GX_DOOR[k];if(d){av.x=d.x;av.y=d.y+9;av.target=null;av.back=false;}
+  if(gxK&&GX[gxK].in){gxBack();return;}
+  const k=gxK;gxLeave();
+  scene='island';enterIsland();const d=GX_DOOR[k];if(d){av.x=d.x;av.y=d.y;av.target=null;av.back=false;}
+}
+// leave everything at once (map menu, going home)
+function gxLeave(){gxHud.hidden=true;gxK=null;}
+function exitGxAll(){const k=gxK&&(GX[gxK].in||gxK);gxLeave();scene='island';enterIsland();const d=GX_DOOR[k];if(d){av.x=d.x;av.y=d.y;av.target=null;}
 }
 function gxBlocked(x,y){return !gxK||GX[gxK].blocked(x,y);}
 function gxNear(){if(!gxK)return null;let best=null,bd=1e9;for(const o of GX[gxK].things()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
@@ -183,6 +250,84 @@ function drawMaryOut(t){
   list.push({y:174,d:()=>{R(28,176,24,2,'#7a4a2c');R(30,178,20,4,'#a8714a');R(32,182,16,2,'#7a4a2c');R(39,166,1,10,'#6b4a2e');R(40,167,6,6,'#fffdf6');}});
   gxPeople(t,list);
   if(gxColor<1){g.globalCompositeOperation='saturation';g.globalAlpha=1-gxColor;g.fillStyle='#808080';g.fillRect(0,0,GX_W,GX_H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
+}
+
+/* ---------- Gefangenendilemma: five rounds against Kim, who plays tit for tat ---------- */
+let pdRound=0,pdMe=0,pdKim=0,pdLast=null,pdShow=0,pdKimMove=0,pdMyMove=0;
+const PD_Y=[[1,1],[3,0],[0,3],[2,2]]; // [me,kim] years for (me,kim) = (silent,silent),(silent,betray),(betray,silent),(betray,betray)
+function pdPlay(me){if(pdRound>=5)return;const kim=pdLast===null?0:pdLast;const y=PD_Y[me*2+kim];pdMe+=y[0];pdKim+=y[1];pdLast=me;pdRound++;pdShow=2.2;pdKimMove=kim;pdMyMove=me;try{Sfx.click();}catch(e){}
+  const w=['schweigst','verrätst'],wk=['schweigt','verrät'];
+  let s='Runde '+pdRound+': Du '+w[me]+', Kim '+wk[kim]+'. Du kriegst '+y[0]+(y[0]===1?' Jahr':' Jahre')+', Kim '+y[1]+'.';
+  if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'. Einmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser. Kim macht einfach, was du in der Runde davor gemacht hast.';
+  gxSay(s);}
+function drawPd(t){
+  R(0,0,GX_W,GX_H,'#2a2430');
+  [[16,'#b9b2a6'],[124,'#a9a296']].forEach(([x,c])=>{R(x,92,92,92,c);for(let y=96;y<184;y+=8)R(x,y,92,1,shade(c,-.06));R(x,86,92,8,'#6f737c');});
+  R(108,86,16,98,'#4a4a52');for(let y=92;y<184;y+=6)R(110,y,12,1,'#5e5e66');
+  // two buttons in your cell
+  [[40,'#4f9e3f','Schweigen'],[84,'#e8443a','Verraten']].forEach(([x,c],i)=>{R(x-6,98,12,10,'#3a3a42');R(x-4,100,8,6,c);if(pdShow>0&&pdMyMove===i)R(x-5,99,10,8,'rgba(255,255,255,.35)');});
+  // what Kim did, shown for a moment
+  if(pdShow>0){const c=pdKimMove?'#e8443a':'#4f9e3f';R(158,98,24,10,'#3a3a42');R(160,100,20,6,c);}
+  // years so far
+  for(let i=0;i<pdMe;i++)R(22+i*5,186,3,8,'#e8e2d6');for(let i=0;i<pdKim;i++)R(130+i*5,186,3,8,'#e8e2d6');
+  const list=[{y:150,d:()=>drawAvatar(g,170,150,{skin:'#cf9670',hair:'bun',hairColor:'#1d1a22',top:'#e8a23a',bottom:'pants',bottomColor:'#e8a23a',acc:'none'},{t,blink:(t%4)<.12})}];
+  gxPeople(t,list);
+  g.globalAlpha=.9;R(124,92,92,92,'rgba(20,17,26,.25)');g.globalAlpha=1;
+}
+/* ---------- Sunk Costs: a boring film you already paid for ---------- */
+function sunkStay(){if(gxStep>0)return;gxStep=1;gxT=0;av.x=116;av.y=134;av.back=true;gxSay('Du bleibst sitzen, weil die 15 € sonst verschwendet wären. Die Schnecke auf der Leinwand braucht noch 90 Minuten.');}
+function sunkLeave(){if(gxR!=='in')return;gxR='out';gxStep=3;gxT=0;av.x=116;av.y=120;av.back=false;av.target={x:116,y:140};try{Sfx.door(.5);}catch(e){}
+  gxSay('Draußen scheint die Sonne. Das Geld ist ausgegeben, das nennt man versunkene Kosten. Zählen sollte nur, was ab jetzt kommt.');}
+function drawSunkIn(t){
+  R(0,0,GX_W,GX_H,'#17121a');R(24,96,184,88,'#3a1a26');
+  R(30,14,172,70,'#2a2430');R(34,18,164,62,'#d8d0c0');
+  // the film: a snail that barely moves
+  const sx=50+((t*1.5)%120);R(34,64,164,16,'#b8b0a0');ell(sx,62,6,5,'#a8714a');ell(sx,62,3,2,'#7a4a2c');R(sx+4,64,8,3,'#c9b88a');R(sx+10,58,1,6,'#c9b88a');R(sx+12,58,1,6,'#c9b88a');
+  for(let i=0;i<3;i++)R(40+i*60,24,30,1,'#c8c0b0');
+  [120,148].forEach(y=>{for(let x=42;x<192;x+=12){R(x,y-4,10,6,'#8a2a3a');R(x,y-6,10,2,'#a8404e');}});
+  R(198,166,10,18,'#2a8a4a');R(200,168,6,4,'#7cf08a');
+  const list=[];[[54,120],[90,148],[150,120],[174,148]].forEach(([x,y],i)=>list.push({y,d:()=>drawAvatar(g,x,y,{skin:['#eab892','#f7d3b5','#cf9670','#fde4d0'][i],hair:['short','bob','bun','long'][i],hairColor:'#2a2430',top:'#5a5a6a',bottom:'pants',bottomColor:'#3a3a4a',acc:'none'},{back:true,t,shadow:false,blink:true})}));
+  gxPeople(t,list);
+  g.globalCompositeOperation='multiply';g.fillStyle='#6a6080';g.fillRect(0,86,GX_W,GX_H);g.globalCompositeOperation='source-over';
+}
+function drawSunkOut(t){
+  for(let y=0;y<80;y++){const k=y/80;g.fillStyle='rgb('+Math.round(110+90*k)+','+Math.round(180+50*k)+',250)';g.fillRect(0,y,GX_W,1);}
+  disc(196,24,9,'#ffe066');R(0,76,GX_W,124,'#86c96f');R(0,178,70,22,'#4b9bd6');
+  R(86,52,60,40,'#7a2a3a');R(84,46,64,8,'#2a2430');R(108,72,16,20,'#17121a');
+  R(170,110,26,4,'#7a4a2c');R(172,114,2,8,'#5a3420');R(192,114,2,8,'#5a3420');
+  R(30,100,20,16,'#f2c94c');R(28,96,24,5,'#e8506c');R(36,104,8,6,'#fff');
+  const list=[{y:174,d:()=>drawBoat(40,180,'#f2c94c',t)}];gxPeople(t,list);
+}
+/* ---------- Prinzipal-Agent: the gardener works only while you watch, unless his pay depends on the flowers ---------- */
+const PA_PL=[[50,120],[82,120],[114,120],[146,120],[178,120],[82,152]];
+let paPay='fix',paPl=[],paA={x:110,y:120,tx:110,ty:120,nap:0};
+function paSwitch(){paPay=paPay==='fix'?'bloom':'fix';try{Sfx.click();}catch(e){}
+  gxSay(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele. Achte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
+function paUpdate(dt){
+  for(let i=0;i<paPl.length;i++)paPl[i]=Math.max(0,paPl[i]-dt*.035);
+  const watched=Math.hypot(av.x-paA.x,av.y-paA.y)<64,work=paPay==='bloom'||watched;
+  if(!work){paA.tx=196;paA.ty=96;}else{let k=0;paPl.forEach((v,i)=>{if(v<paPl[k])k=i;});paA.tx=PA_PL[k][0]+8;paA.ty=PA_PL[k][1]+2;
+    if(Math.hypot(paA.x-paA.tx,paA.y-paA.ty)<3)paPl[k]=Math.min(1,paPl[k]+dt*.6);}
+  const dx=paA.tx-paA.x,dy=paA.ty-paA.y,d=Math.hypot(dx,dy);paA.moving=d>1.5;if(paA.moving){paA.x+=dx/d*42*dt;paA.y+=dy/d*42*dt;}
+  paA.nap=!work&&!paA.moving;
+  if(gxStep===0&&paA.nap&&!watched){gxStep=1;gxT=0;}
+  if(gxStep===1&&gxT>2.5){gxStep=2;gxSay('Sobald du wegschaust, legt er sich hin. Er weiß mehr als du und will etwas anderes als du. Das ist das Prinzipal-Agent-Problem. Am Schild links kannst du den Vertrag ändern.');}
+}
+function drawPa(t){
+  R(0,0,GX_W,GX_H,'#7dc46c');const r=rng(3);for(let i=0;i<80;i++){const x=Math.floor(r()*GX_W),y=Math.floor(r()*GX_H);R(x,y,1,2,'#6bb35c');}
+  R(0,0,GX_W,72,'#9fd88a');R(0,70,GX_W,4,'#5a8a3a');R(110,186,12,14,'#d8c08f');
+  // the contract sign
+  R(39,74,2,18,'#7a4a2c');R(28,74,24,12,'#fffdf6');R(30,77,20,1,'#6d6472');R(30,80,14,1,'#6d6472');R(44,82,6,3,paPay==='fix'?'#9aa0a8':'#e8506c');
+  // hammock
+  R(186,84,2,14,'#7a4a2c');R(212,84,2,14,'#7a4a2c');R(188,92,24,3,'#e8a23a');
+  const list=[];
+  PA_PL.forEach(([x,y],i)=>list.push({y,d:()=>{const v=paPl[i],h=Math.round(4+v*8),wilt=v<.3;R(x-4,y-1,9,3,'#7a4a2c');R(x,y-h,1,h,wilt?'#a8a060':'#4f9e3f');
+    if(v>.55){R(x-2,y-h-3,5,3,'#e8506c');R(x,y-h-2,1,1,'#f2c94c');}else if(!wilt)R(x-1,y-h-2,3,2,'#6fc25a');else R(x+1,y-h+1,2,1,'#a8a060');
+    R(x-4,y+3,9,1,'#3a5a2a');R(x-4,y+3,Math.round(9*v),1,'#4fb3e8');}}));
+  list.push({y:paA.nap?93:paA.y,d:()=>{const L={skin:'#a06c48',hair:'short',hairColor:'#1d1a22',top:'#4f7fe0',bottom:'pants',bottomColor:'#6b4a2e',acc:'straw'};
+    if(paA.nap){drawAvatar(g,200,94,L,{sit:true,ride:true,shadow:false,blink:true,t});const z=Math.floor(t*2)%3;R(206+z*2,72-z*3,3,1,'#fffdf6');R(208+z*2,70-z*3,1,1,'#fffdf6');}
+    else drawAvatar(g,paA.x,paA.y,L,{frame:paA.moving?[1,0,2,0][Math.floor(t*8)%4]:0,can:!paA.moving,pour:!paA.moving,t});}});
+  gxPeople(t,list);
 }
 function renderGx(t){
   gxOrigin();g.fillStyle='#14111a';g.fillRect(0,0,W,H);

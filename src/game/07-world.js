@@ -186,7 +186,7 @@ function isleUpdate(dt,t){
   if(av.y>JET.y1-3&&onJetty(av.x,av.y-2)){exitIsland();return;}
   const canDrop=!av.moving&&!av.target&&isleShape(av.x,av.y,.96)&&!!isleSpot()&&isleLeft()>0&&!!myId;
   const gd=gxDoorNear();
-  if(gd&&!av.moving)setPrompt(GX_DOOR[gd].n+' betreten','E');else if(isleNearExit())setPrompt('Zurück zum Garten','↓');else if(canDrop)setPrompt('Etwas hinlegen','E');else setPrompt(null);
+  if(gd&&!av.moving)setPrompt(GX_DOOR[gd].n,'E');else if(isleNearExit())setPrompt('Zurück zum Garten','↓');else if(canDrop)setPrompt('Etwas hinlegen','E');else setPrompt(null);
   // someone placed something: fetch the new state right away; otherwise look again every 20 s
   let sig='';roomPeers().forEach(p=>{if(!p.isMe&&p.presence&&p.presence.s==='i')sig+=p.peer+':'+(p.presence.il||0)+',';});
   if(sig!==isleSig){const grew=isleSig&&sig.length>=isleSig.length;isleSig=sig;if(grew)loadIsle();}
@@ -195,7 +195,7 @@ function isleUpdate(dt,t){
 function islePointer(lx,ly){
   const it=isleItems.slice().reverse().find(i=>Math.abs(i.x-lx)<6&&ly>i.y-10&&ly<i.y+3);
   if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' von '+(it.mine?'dir':it.n)+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',2600);return;}
-  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){enterGx(gd);return;}av.target={x:d.x,y:d.y+6,onArrive:()=>enterGx(gd)};return;}}
+  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){enterGx(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>enterGx(gd)};return;}}
   if(onJetty(lx,ly)&&ly>176){av.target={x:116,y:JET.y1};return;}
   let tx=lx,ty=ly;if(isleBlocked(tx,ty)){for(let k=1;k<=12;k++){const x=ISL.cx+(lx-ISL.cx)*(1-k/14),y=ISL.cy+(ly-ISL.cy)*(1-k/14);if(!isleBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};

@@ -385,7 +385,7 @@ function enterGarden(){
   av.swim=false;av.jump=null;
   if(moving)endMove();
   if(scene==='house')exitHouse();
-  if(scene==='thought')exitGx();
+  if(scene==='thought')exitGxAll();
   if(scene==='island')exitIsland();
   syncRoom();
   camY=0;
