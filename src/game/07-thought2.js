@@ -5,6 +5,10 @@ function drawSkyGrass(t){for(let y=0;y<90;y++){const k=y/90;g.fillStyle='rgb('+M
   R(-gxOX,178,gxOX+70,H,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');}
 const GX_BOAT={x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()};
 function drawPlace2(k,x,y,t){
+  if(k==='cat'){ell(x,y+1,13,3,'rgba(30,58,30,.3)');R(x-12,y-18,24,18,'#a0682e');R(x-12,y-18,24,1,'#c98a5a');for(let i=0;i<3;i++)R(x-12,y-13+i*5,24,1,'#7a4a2c');
+    R(x-12,y-18,1,18,'#7a4a2c');R(x+11,y-18,1,18,'#7a4a2c');R(x-2,y-12,4,1,'#fffdf7');R(x+1,y-11,1,2,'#fffdf7');R(x-1,y-9,2,1,'#fffdf7');R(x-1,y-7,2,1,'#fffdf7');
+    // two ears peeking over the edge, now and then
+    if(Math.sin(t*1.3)>-.2){R(x-6,y-21,2,3,'#e8964a');R(x-1,y-21,2,3,'#e8964a');R(x-6,y-21,1,1,'#b8662a');R(x,y-21,1,1,'#b8662a');}return true;}
   if(k==='room'){ell(x,y+1,13,3,'rgba(30,58,30,.3)');R(x-11,y-16,22,16,'#c9a26e');R(x-11,y-16,22,1,'#e0bf8a');R(x-14,y-20,28,4,'#8a2a2a');R(x-12,y-22,24,2,'#a8403a');
     R(x-3,y-9,6,9,'#5a3420');R(x-9,y-11,5,1,'#17121a');R(x+6,y-13,3,5,'#e8443a');R(x+7,y-14,1,1,'#f2c94c');return true;}
   if(k==='tank'){ell(x,y+1,9,3,'rgba(30,58,30,.3)');R(x-7,y-4,14,4,'#6f737c');R(x-6,y-20,12,16,'#9fe0cf');R(x-6,y-20,12,1,'#d6f3ff');R(x-6,y-20,1,16,'#d6f3ff');
@@ -216,3 +220,59 @@ GX.ship.next=()=>shN<10?['Eine Planke']:(gxStep>=4?['Zurück zur Insel']:[]);
 GX.pd.next=()=>pdRound<5?['Schweigen','Kim verraten']:['Noch mal','Zurück zur Insel'];
 GX.sunk.next=()=>gxR==='in'?(gxStep===0?['Sitzen bleiben','Kino verlassen']:['Kino verlassen']):(gxStep>=4?['Zurück zur Insel']:[]);
 GX.pa.next=()=>gxStep===0?['Weggehen']:gxStep===1?[]:(paPay==='fix'?['Vertrag ändern']:['Zurück zur Insel']);
+
+/* ---------- Schrödingers Katze ---------- */
+let catSt='in',catX=116,catY=118,catTx=116,catTy=150,catOpen=0;
+function drawCatPx(x,y,pose,t,dir){x=Math.round(x);y=Math.round(y);const c='#e8964a',d='#b8662a',k='#17121a',f=dir||1;
+  const r=(a,b,w,h,col)=>R(f>0?x+a:x-a-w+1,y+b,w,h,col);
+  if(pose==='lie'){r(-6,-3,11,3,c);r(-4,-3,1,3,d);r(-1,-3,1,3,d);r(4,-6,5,4,c);r(4,-7,1,1,c);r(8,-7,1,1,c);r(5,-5,1,1,k);r(7,-5,1,1,k);r(-8,-2,2,1,c);return;}
+  const step=pose==='walk'?Math.floor(t*8)%2:0;
+  r(-4,-6,8,5,c);r(-2,-6,1,3,d);r(1,-6,1,3,d);r(-6,-5,2,1,c);r(-7,-8,1,3,c);
+  r(1,-11,6,5,c);r(1,-12,1,1,c);r(6,-12,1,1,c);r(2,-9,1,1,k);r(5,-9,1,1,k);r(4,-8,1,1,'#e8506c');
+  r(-3,-1,1,1+step,d);r(2,-1,1,2-step,d);}
+function drawCatLab(t){
+  R(0,0,GX_W,GX_H,'#2e2a38');R(32,24,168,56,'#cfd6e0');R(32,78,168,2,'#a8b0bc');R(32,80,168,100,'#8a8f9a');
+  for(let y=86;y<180;y+=10)R(32,y,168,1,'#7c818c');for(let x=42;x<200;x+=14)R(x,80,1,100,'#7c818c');
+  // the chain of events on the wall: atom → counter → hammer → vial
+  R(40,32,96,34,'#fffdf7');R(40,32,96,1,'#2a2430');R(40,65,96,1,'#2a2430');R(40,32,1,34,'#2a2430');R(135,32,1,34,'#2a2430');
+  disc(52,49,4,'#f2c94c');R(51,48,2,2,'#e8443a');R(47,44,1,1,'#4fb3e8');R(57,53,1,1,'#4fb3e8');
+  [[60,49],[84,49],[106,49]].forEach(([a,b])=>{R(a,b,6,1,'#2a2430');R(a+5,b-1,1,3,'#2a2430');});
+  R(70,43,12,12,'#6f737c');R(72,45,8,5,'#d6f3ff');R(75,46,1,3,'#e8443a');R(94,44,8,3,'#8a8f9a');R(97,47,2,8,'#a0682e');
+  R(116,42,5,3,'#6f737c');R(115,45,7,10,'#9fe0cf');R(115,45,7,1,'#d6f3ff');R(117,48,3,3,'#3f8f3a');
+  R(160,34,24,20,'#9fd0f0');R(160,34,24,1,'#e8eef4');R(171,34,1,20,'#e8eef4');R(160,43,24,1,'#e8eef4');
+  // the box
+  const bx=94,by=98;ell(116,128,26,4,'rgba(20,18,30,.3)');
+  if(catOpen>0){const a=Math.min(1,catOpen);R(bx,by-8-Math.round(a*10),44,6,'#9aa0a8');R(bx,by-8-Math.round(a*10),44,1,'#c8ccd4');}
+  R(bx,by,44,30,'#7c818c');R(bx,by,44,2,'#a8b0bc');R(bx+2,by+4,40,1,'#6a6f78');R(bx+2,by+24,40,1,'#6a6f78');
+  R(bx+3,by+8,2,2,'#c8ccd4');R(bx+39,by+8,2,2,'#c8ccd4');R(bx+3,by+20,2,2,'#c8ccd4');R(bx+39,by+20,2,2,'#c8ccd4');
+  if(catOpen<=0){R(bx,by-3,44,4,'#9aa0a8');R(bx,by-3,44,1,'#c8ccd4');R(bx+19,by+10,6,8,'#f2c94c');R(bx+21,by+12,2,4,'#2a2430');}
+  else{R(bx+2,by+1,40,6,'#3a3640');if(catSt==='dead'){drawCatPx(116,by+7,'lie',t);
+      const k=(t*.5)%1;g.globalAlpha=.6*(1-k);R(118,by-4-Math.round(k*18),5,4,'#ffffff');R(119,by-5-Math.round(k*18),3,1,'#ffffff');g.globalAlpha=1;
+      R(106,by+4,3,2,'#9fe0cf');R(110,by+5,2,1,'#9fe0cf');}}
+  // closed and looked at: both cats at once
+  if(gxStep===1&&catOpen<=0){const a=.35+.3*Math.sin(t*3);R(96,58,40,24,'#fffdf7');R(96,58,40,1,'#2a2430');R(96,81,40,1,'#2a2430');R(96,58,1,24,'#2a2430');R(135,58,1,24,'#2a2430');R(112,82,3,3,'#fffdf7');R(108,86,2,2,'#fffdf7');
+    g.globalAlpha=a;drawCatPx(106,78,'sit',t);g.globalAlpha=1-a;drawCatPx(124,76,'lie',t,-1);g.globalAlpha=1;}
+  const list=[{y:178,d:()=>{R(110,176,12,4,'#5a5f68');}}];
+  if(catSt==='alive')list.push({y:catY,d:()=>drawCatPx(catX,catY,Math.hypot(catTx-catX,catTy-catY)>1?'walk':'sit',t,catTx<catX?-1:1)});
+  gxPeople(t,list);
+}
+function catOpenBox(){if(catOpen>0)return;catOpen=.01;gxStep=2;gxT=0;gxSaid=0;catSt=Math.random()<.5?'alive':'dead';catX=116;catY=120;catTx=150;catTy=146;try{Sfx.door(.4);}catch(e){}
+  gxSay(catSt==='alive'?'Die Katze lebt! Sie springt aus der Kiste und schaut dich vorwurfsvoll an.':'Das Fläschchen ist zerbrochen. Diesmal hat es die Katze nicht geschafft.');}
+GX.cat={t:'Schrödingers Katze',in:'phil',
+  env(){return {c:'#2e2a38'};},
+  start(){gxR='in';gxStep=0;gxSaid=0;catSt='in';catOpen=0;av.x=116;av.y=166;av.back=true;
+    gxSay('In der Kiste sitzt eine Katze. Dazu ein einzelnes Atom, ein Geigerzähler und ein Fläschchen Gift.\n\nZerfällt das Atom, schlägt der Zähler aus und das Fläschchen zerbricht. Die Chance dafür: genau die Hälfte.\n\nGeh zur Kiste.');},
+  blocked(x,y){return !(x>34&&x<198&&y>84&&y<182)||(x>90&&x<142&&y>94&&y<131);},
+  things(){const out=[{x:116,y:178,r:9,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
+    if(gxStep===0)out.push({x:116,y:140,r:14,p:'Zur Kiste gehen',k:'E',a:()=>{gxStep=1;gxT=0;try{Sfx.click();}catch(e){}
+      gxSay('Die Kiste ist zu. Nach der Quantenmechanik ist das Atom jetzt zerfallen und nicht zerfallen zugleich.\n\nDann wäre auch die Katze tot und lebendig zugleich. Erst wer hinschaut, bekommt ein Ergebnis.\n\nÖffne die Kiste.');}});
+    if(gxStep===1)out.push({x:116,y:140,r:14,p:'Die Kiste öffnen',k:'E',a:()=>catOpenBox()});
+    if(gxStep>=3)out.push({x:150,y:150,r:12,p:'Noch mal',k:'E',a:()=>{GX.cat.start();av.x=150;av.y=150;}});
+    return out;},
+  update(dt){if(av.y>179)gxBack();if(catOpen>0&&catOpen<1)catOpen=Math.min(1,catOpen+dt*3);
+    if(catSt==='alive'){const dx=catTx-catX,dy=catTy-catY,d=Math.hypot(dx,dy);if(d>1){const sp=Math.min(d,40*dt);catX+=dx/d*sp;catY+=dy/d*sp;}
+      else if(Math.random()<dt*.5){catTx=clamp(av.x+(Math.random()*60-30),40,192);catTy=clamp(av.y+(Math.random()*30-10),134,176);}}
+    if(gxStep===2&&gxT>4.5){gxStep=3;gxSay('Erwin Schrödinger erfand die Kiste 1935. Er wollte zeigen, wie seltsam es klingt, die Regeln für winzige Teilchen auf eine Katze zu übertragen.\n\nWas beim Hinschauen genau passiert, ist bis heute umstritten. In der Viele-Welten-Deutung gibt es beide Katzen, nur in verschiedenen Welten.');}},
+  draw(t){drawCatLab(t);},
+};
+GX.cat.next=()=>gxStep===0?['Zur Kiste']:gxStep===1?['Die Kiste öffnen']:gxStep>=3?['Noch mal','Zurück zur Insel']:[];

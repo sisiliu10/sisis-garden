@@ -25,5 +25,10 @@ Newest on top. A few lines per session: built, decided, assumed.
   other island and you hop out. Both ways (big island <-> small islands). Input is paused during the trip.
 - Bookshelf: drag a book onto another shelf (mouse and touch), the target shelf lights up; the three main
   shelves always show for the owner so there is somewhere to drop. A plain tap still opens the book.
+- Bookshelf drag made smooth (no transition on the dragged copy, shelves measured once, one update per
+  frame, garden render paused while dragging).
+- New thought experiment: Schrödingers Katze (crate in the middle of the island; lab with the chain
+  atom, counter, hammer, vial on the wall; both cats shown at once while the box is closed; opening it is
+  50/50; then Schrödinger 1935 and the many-worlds view). Island now has 8 experiments.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

@@ -133,8 +133,8 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,86],['mary',174,76],['tank',46,114],['veil',182,108],['ship',82,134],['beetle',150,134]],col:'#9fd88a',
-  start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,80],['mary',174,76],['tank',46,114],['veil',182,108],['cat',116,116],['ship',80,136],['beetle',152,136]],col:'#9fd88a',
+  start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
@@ -211,7 +211,7 @@ const GX={
  },
 };
 // text box: '\n\n' starts a new paragraph, '\n' a new line; a trailing instruction ("Tipp …", "Folge …") gets its own small line
-const GX_HINT=/^(Tipp|Folge|Geh |Drück|Schau|Bleib|Tausch|Wähl|Sonst|Am Schild)/;
+const GX_HINT=/^(Tipp|Folge|Geh |Drück|Schau|Bleib|Tausch|Wähl|Sonst|Am Schild|Öffne)/;
 function gxParas(s){const out=[];String(s).split('\n\n').forEach(p=>{
   const lines=p.split('\n');const last=lines[lines.length-1];const sn=last.match(/[^.!?]+[.!?]+[“"]?\s*|[^.!?]+$/g)||[last];
   let i=sn.length;while(i>0&&GX_HINT.test(sn[i-1].trim()))i--;
