@@ -57,11 +57,15 @@ function houseUpdate(dt,t){
 
 /* ---- map: one button, bottom right, to switch between the places ---- */
 const mapBtn=document.createElement('button');mapBtn.id='mapBtn';mapBtn.type='button';mapBtn.setAttribute('aria-label','Map');
-mapBtn.innerHTML='<svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges"><path d="M1 3h4v11H1zM6 2h4v11H6zM11 3h4v11h-4z" fill="#fffdf6" stroke="#2a2430" stroke-width="1"/><path d="M3 5h1v1H3zM8 6h1v1H8zM12 9h2v1h-2zM7 9h2v1H7z" fill="#58a84a"/><path d="M12 5h1v2h-1z" fill="#e8506c"/></svg>';
+const PX=(g,c)=>g.map((r,y)=>[...r].map((ch,x)=>c[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c[ch]+'"/>':'').join('')).join('');
+mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="22" height="16" shape-rendering="crispEdges">'+PX(["ooooooooooo","opppqqqpppo","opgpqqqprpo","oggpqqqppro","opgppqqprpo","opppsqqpppo","oppssqqpppo","ooooooooooo"],{o:'#5a3420',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'})+'</svg><span>MAP</span>';
+const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
+  island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-[['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=l;b.onclick=()=>{mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
+mapMenu.innerHTML='<svg class="mh" viewBox="0 0 31 5" width="93" height="15" shape-rendering="crispEdges" aria-hidden="true">'+PX(["..........................r...r","...........................r.r.","b.b.b........b.b.b..........r..",".......b.b.b........b.b.b..r.r.","..........................r...r"],{b:'#8a5a36',r:'#d8402e'})+'</svg>';
+[['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
-mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;};
+mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;try{Sfx.paper(!mapMenu.hidden);}catch(_){}};
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k); // used by the automated checks
 function goScene(k){

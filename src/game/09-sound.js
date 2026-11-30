@@ -91,7 +91,7 @@ bMusic.addEventListener('click',e=>{e.stopPropagation();Snd.unlock();musicWanted
 // one rule for the whole interface: anything you can press makes the same small click, right at the press
 const PRESSABLE='button,.btn,a[href],select,input[type=checkbox],input[type=radio],label.chk,[role=button],.lockb,.dsec [cursor],.swatch,.opt';
 let lastClickSnd=0;
-function uiClick(e){const el=e.target&&e.target.closest&&e.target.closest(PRESSABLE);if(!el||el.disabled||el.id==='bMusic')return;
+function uiClick(e){const el=e.target&&e.target.closest&&e.target.closest(PRESSABLE);if(!el||el.disabled||el.id==='bMusic'||el.id==='mapBtn'||el.closest('#mapMenu'))return;
   const now=performance.now();if(now-lastClickSnd<60)return;lastClickSnd=now;
   try{Snd.unlock();Sfx.click(el.classList.contains('dark')||el.getAttribute('type')==='submit'||el.id==='done');}catch(_){}}
 document.addEventListener('pointerdown',uiClick,true);

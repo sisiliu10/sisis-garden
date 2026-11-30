@@ -46,13 +46,18 @@
   .banner{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);font-size:14px;background:var(--paper);border:2px solid var(--ink);padding:6px 12px;z-index:4;max-width:calc(100vw - 24px);text-align:center}
 
 .movebar{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:6;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:6px 6px 6px 12px;font-size:15px;max-width:calc(100vw - 24px)}
-  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer}
-  #mapMenu{position:fixed;right:12px;bottom:58px;z-index:7;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25)}
+  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;height:38px;padding:0 12px 0 9px;display:flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:13px;line-height:1;color:#fff;background:#8a5a36;border:2px solid #5a3420;box-shadow:3px 3px 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .15s ease}
+  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translateY(1px)}
+  #mapBtn svg{display:block}
+  /* the place menu is a little treasure map that unrolls */
+  #mapMenu{position:fixed;right:12px;bottom:60px;z-index:7;display:flex;flex-direction:column;min-width:160px;padding:6px 6px 8px;background:#efd8a4 radial-gradient(ellipse at 50% 45%,#f7e8c2 35%,#e9cd92 80%,#d9b471 100%);border:2px solid #6b4423;box-shadow:inset 0 0 0 2px #f3e2b4,inset 0 0 0 4px rgba(107,68,35,.18),3px 3px 0 rgba(0,0,0,.22);transform-origin:50% 100%;animation:unroll .42s steps(7) both}
+  @keyframes unroll{0%{transform:scaleY(.06);opacity:.6}60%{transform:scaleY(1.04)}100%{transform:none;opacity:1}}
+  #mapMenu .mh{display:block;margin:2px auto 6px}
   #mapMenu[hidden]{display:none}
-  #mapMenu button{font:inherit;font-family:"Pixelify Sans",sans-serif;font-size:15px;text-align:left;padding:9px 16px;background:none;border:0;border-bottom:1px solid #e6dfcf;color:var(--ink);cursor:pointer}
-  #mapMenu button:last-child{border-bottom:0}
-  #mapMenu button.here{background:var(--ink);color:#fffdf6}
-  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:108px}}
+  #mapMenu button{display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:12px;line-height:1;text-align:left;padding:9px 10px;background:none;border:0;color:#5a3420;cursor:pointer}
+  #mapMenu button:hover{background:rgba(138,90,54,.16)}
+  #mapMenu button.here{background:#8a5a36;color:#fff}
+  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
   .chatbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}
   .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
   .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 14px;cursor:pointer;color:var(--ink)}
@@ -1907,11 +1912,15 @@ function houseUpdate(dt,t){
 
 /* ---- map: one button, bottom right, to switch between the places ---- */
 const mapBtn=document.createElement('button');mapBtn.id='mapBtn';mapBtn.type='button';mapBtn.setAttribute('aria-label','Map');
-mapBtn.innerHTML='<svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges"><path d="M1 3h4v11H1zM6 2h4v11H6zM11 3h4v11h-4z" fill="#fffdf6" stroke="#2a2430" stroke-width="1"/><path d="M3 5h1v1H3zM8 6h1v1H8zM12 9h2v1h-2zM7 9h2v1H7z" fill="#58a84a"/><path d="M12 5h1v2h-1z" fill="#e8506c"/></svg>';
+const PX=(g,c)=>g.map((r,y)=>[...r].map((ch,x)=>c[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c[ch]+'"/>':'').join('')).join('');
+mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="22" height="16" shape-rendering="crispEdges">'+PX(["ooooooooooo","opppqqqpppo","opgpqqqprpo","oggpqqqppro","opgppqqprpo","opppsqqpppo","oppssqqpppo","ooooooooooo"],{o:'#5a3420',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'})+'</svg><span>MAP</span>';
+const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
+  island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-[['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=l;b.onclick=()=>{mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
+mapMenu.innerHTML='<svg class="mh" viewBox="0 0 31 5" width="93" height="15" shape-rendering="crispEdges" aria-hidden="true">'+PX(["..........................r...r","...........................r.r.","b.b.b........b.b.b..........r..",".......b.b.b........b.b.b..r.r.","..........................r...r"],{b:'#8a5a36',r:'#d8402e'})+'</svg>';
+[['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
-mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;};
+mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;try{Sfx.paper(!mapMenu.hidden);}catch(_){}};
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k); // used by the automated checks
 function goScene(k){
@@ -5690,7 +5699,7 @@ bMusic.addEventListener('click',e=>{e.stopPropagation();Snd.unlock();musicWanted
 // one rule for the whole interface: anything you can press makes the same small click, right at the press
 const PRESSABLE='button,.btn,a[href],select,input[type=checkbox],input[type=radio],label.chk,[role=button],.lockb,.dsec [cursor],.swatch,.opt';
 let lastClickSnd=0;
-function uiClick(e){const el=e.target&&e.target.closest&&e.target.closest(PRESSABLE);if(!el||el.disabled||el.id==='bMusic')return;
+function uiClick(e){const el=e.target&&e.target.closest&&e.target.closest(PRESSABLE);if(!el||el.disabled||el.id==='bMusic'||el.id==='mapBtn'||el.closest('#mapMenu'))return;
   const now=performance.now();if(now-lastClickSnd<60)return;lastClickSnd=now;
   try{Snd.unlock();Sfx.click(el.classList.contains('dark')||el.getAttribute('type')==='submit'||el.id==='done');}catch(_){}}
 document.addEventListener('pointerdown',uiClick,true);
@@ -6943,7 +6952,18 @@ const Sfx=(()=>{
   // a coin: two quick bright notes (three for a big win)
   function coin(big){const c=ready();if(!c)return;const t0=c.currentTime+.01;(big?[988,1319,1976]:[988,1319]).forEach((f,i)=>{const t=t0+i*.07,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+(i===(big?2:1)?.28:.08));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3);});}
-  return {coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // treasure map: parchment rustling open (a swell of dry rustle and crackles, then a soft flap), or a short rustle when it rolls up
+  function paper(open){if(document.hidden)return;const c=Snd.get();if(!c)return;if(c.state==='suspended')Snd.unlock();
+    const sr=c.sampleRate,len=open?.75:.3,b=c.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0),N=d.length,t=c.currentTime+.01;
+    for(let j=0;j<N;j++){const u=j/N,e=Math.pow(Math.sin(Math.PI*Math.min(1,u*1.25)),1.5)*(1-u*.4);d[j]=(Math.random()*2-1)*.09*e;}
+    for(let i=0,n=open?34:10;i<n;i++){const u=open?.08+.8*Math.pow(Math.random(),.9)*(.5+.5*Math.random()):Math.random()*.8,at=Math.floor(u*(N-sr*.04)),dur=Math.floor(sr*(.002+Math.random()*.022)),a=.15+Math.random()*.6;
+      for(let j=0;j<dur;j++)d[at+j]+=(Math.random()*2-1)*a*Math.pow(1-j/dur,3);}
+    const s=c.createBufferSource(),hp=c.createBiquadFilter(),pk=c.createBiquadFilter(),g=c.createGain();
+    s.buffer=b;hp.type='highpass';hp.frequency.value=700;pk.type='peaking';pk.frequency.value=3200;pk.Q.value=.7;pk.gain.value=5;g.gain.value=open?.34:.22;
+    s.connect(hp);hp.connect(pk);pk.connect(g);g.connect(c.destination);s.start(t);
+    if(open){const o=c.createOscillator(),og=c.createGain(),f=t+.5;o.type='sine';o.frequency.setValueAtTime(140,f);o.frequency.exponentialRampToValueAtTime(70,f+.12);
+      og.gain.setValueAtTime(.0001,f);og.gain.linearRampToValueAtTime(.12,f+.01);og.gain.exponentialRampToValueAtTime(.001,f+.16);o.connect(og);og.connect(c.destination);o.start(f);o.stop(f+.18);}}
+  return {paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
 /* ================= compost heap: projects you let go ================= */
@@ -7402,7 +7422,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796042623"></script>
+<script src="config.js?v=1796043307"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7433,7 +7453,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 13:43';
+  const BUILD = '30.11. 13:55';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -7788,7 +7808,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 13:43';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 13:55';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

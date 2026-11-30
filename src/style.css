@@ -31,13 +31,18 @@
   .banner{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);font-size:14px;background:var(--paper);border:2px solid var(--ink);padding:6px 12px;z-index:4;max-width:calc(100vw - 24px);text-align:center}
 
 .movebar{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:6;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:6px 6px 6px 12px;font-size:15px;max-width:calc(100vw - 24px)}
-  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer}
-  #mapMenu{position:fixed;right:12px;bottom:58px;z-index:7;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25)}
+  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;height:38px;padding:0 12px 0 9px;display:flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:13px;line-height:1;color:#fff;background:#8a5a36;border:2px solid #5a3420;box-shadow:3px 3px 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .15s ease}
+  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translateY(1px)}
+  #mapBtn svg{display:block}
+  /* the place menu is a little treasure map that unrolls */
+  #mapMenu{position:fixed;right:12px;bottom:60px;z-index:7;display:flex;flex-direction:column;min-width:160px;padding:6px 6px 8px;background:#efd8a4 radial-gradient(ellipse at 50% 45%,#f7e8c2 35%,#e9cd92 80%,#d9b471 100%);border:2px solid #6b4423;box-shadow:inset 0 0 0 2px #f3e2b4,inset 0 0 0 4px rgba(107,68,35,.18),3px 3px 0 rgba(0,0,0,.22);transform-origin:50% 100%;animation:unroll .42s steps(7) both}
+  @keyframes unroll{0%{transform:scaleY(.06);opacity:.6}60%{transform:scaleY(1.04)}100%{transform:none;opacity:1}}
+  #mapMenu .mh{display:block;margin:2px auto 6px}
   #mapMenu[hidden]{display:none}
-  #mapMenu button{font:inherit;font-family:"Pixelify Sans",sans-serif;font-size:15px;text-align:left;padding:9px 16px;background:none;border:0;border-bottom:1px solid #e6dfcf;color:var(--ink);cursor:pointer}
-  #mapMenu button:last-child{border-bottom:0}
-  #mapMenu button.here{background:var(--ink);color:#fffdf6}
-  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:108px}}
+  #mapMenu button{display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:12px;line-height:1;text-align:left;padding:9px 10px;background:none;border:0;color:#5a3420;cursor:pointer}
+  #mapMenu button:hover{background:rgba(138,90,54,.16)}
+  #mapMenu button.here{background:#8a5a36;color:#fff}
+  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
   .chatbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}
   .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
   .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 14px;cursor:pointer;color:var(--ink)}

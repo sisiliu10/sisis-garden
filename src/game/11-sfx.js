@@ -146,6 +146,17 @@ const Sfx=(()=>{
   // a coin: two quick bright notes (three for a big win)
   function coin(big){const c=ready();if(!c)return;const t0=c.currentTime+.01;(big?[988,1319,1976]:[988,1319]).forEach((f,i)=>{const t=t0+i*.07,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+(i===(big?2:1)?.28:.08));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3);});}
-  return {coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // treasure map: parchment rustling open (a swell of dry rustle and crackles, then a soft flap), or a short rustle when it rolls up
+  function paper(open){if(document.hidden)return;const c=Snd.get();if(!c)return;if(c.state==='suspended')Snd.unlock();
+    const sr=c.sampleRate,len=open?.75:.3,b=c.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0),N=d.length,t=c.currentTime+.01;
+    for(let j=0;j<N;j++){const u=j/N,e=Math.pow(Math.sin(Math.PI*Math.min(1,u*1.25)),1.5)*(1-u*.4);d[j]=(Math.random()*2-1)*.09*e;}
+    for(let i=0,n=open?34:10;i<n;i++){const u=open?.08+.8*Math.pow(Math.random(),.9)*(.5+.5*Math.random()):Math.random()*.8,at=Math.floor(u*(N-sr*.04)),dur=Math.floor(sr*(.002+Math.random()*.022)),a=.15+Math.random()*.6;
+      for(let j=0;j<dur;j++)d[at+j]+=(Math.random()*2-1)*a*Math.pow(1-j/dur,3);}
+    const s=c.createBufferSource(),hp=c.createBiquadFilter(),pk=c.createBiquadFilter(),g=c.createGain();
+    s.buffer=b;hp.type='highpass';hp.frequency.value=700;pk.type='peaking';pk.frequency.value=3200;pk.Q.value=.7;pk.gain.value=5;g.gain.value=open?.34:.22;
+    s.connect(hp);hp.connect(pk);pk.connect(g);g.connect(c.destination);s.start(t);
+    if(open){const o=c.createOscillator(),og=c.createGain(),f=t+.5;o.type='sine';o.frequency.setValueAtTime(140,f);o.frequency.exponentialRampToValueAtTime(70,f+.12);
+      og.gain.setValueAtTime(.0001,f);og.gain.linearRampToValueAtTime(.12,f+.01);og.gain.exponentialRampToValueAtTime(.001,f+.16);o.connect(og);og.connect(c.destination);o.start(f);o.stop(f+.18);}}
+  return {paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
