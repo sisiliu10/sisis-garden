@@ -268,20 +268,36 @@ function bkSugPick(d){const sh=document.getElementById('bkSh').value||'to-read';
   if(d.cover_i>0){nb.ci=d.cover_i;nb.cp=true;}
   addBook(nb);}
 function bkSugMsg(t){bkSug.innerHTML='';const m=document.createElement('div');m.className='sgm';m.textContent=t;bkSug.appendChild(m);bkSug.hidden=false;}
-async function bkSugFetch(q){const n=++bkSugN;if(!bkSugL.length)bkSugMsg('Searching…');
-  try{const r=await fetch('https://openlibrary.org/search.json?limit=6&fields=title,author_name,cover_i,first_publish_year&q='+encodeURIComponent(q));if(!r.ok)return;const j=await r.json();
+// answers are kept, and a longer query is first answered from a shorter one already loaded, so the list shows up at once
+const bkSugCache=new Map();
+const bkNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function bkSugShow(list,q){bkSugL=list.slice(0,6);bkSug.innerHTML='';bkSugI=-1;
+  if(!bkSugL.length)return false;
+  bkSugL.forEach(d=>{const o=document.createElement('button');o.type='button';o.className='sg';o.setAttribute('role','option');
+    const cw=document.createElement('span');cw.className='sgc';
+    if(d.cover_i>0){const im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.src='https://covers.openlibrary.org/b/id/'+d.cover_i+'-S.jpg';im.onerror=()=>im.remove();cw.appendChild(im);}
+    const tx=document.createElement('span');tx.className='sgt';const b=document.createElement('b');b.textContent=d.title;const a=document.createElement('span');
+    a.textContent=[(d.author_name||[]).slice(0,2).join(', '),d.first_publish_year||''].filter(Boolean).join(', ');tx.appendChild(b);tx.appendChild(a);
+    o.appendChild(cw);o.appendChild(tx);o.onmousedown=e=>e.preventDefault();o.onclick=()=>bkSugPick(d);bkSug.appendChild(o);});
+  bkSug.hidden=false;return true;}
+function bkSugLocal(q){const nq=bkNorm(q),ws=nq.split(/\s+/).filter(Boolean);let best=null;
+  for(const [k,v] of bkSugCache)if(nq.startsWith(k)&&(!best||k.length>best[0].length))best=[k,v];
+  if(!best)return null;if(best[0]===nq)return best[1];
+  return best[1].filter(d=>{const h=bkNorm(d.title+' '+(d.author_name||[]).join(' '));return ws.every(w=>h.includes(w));});}
+async function bkSugFetch(q){const n=++bkSugN,key=bkNorm(q);
+  const local=bkSugLocal(q);if(local&&local.length)bkSugShow(local,q);else if(!bkSugL.length)bkSugMsg('Searching…');
+  if(bkSugCache.has(key))return;
+  try{const r=await fetch('https://openlibrary.org/search.json?limit=8&fields=title,author_name,cover_i,first_publish_year&q='+encodeURIComponent(q));if(!r.ok)return;const j=await r.json();
+    const docs=(j.docs||[]).filter(d=>d.title);bkSugCache.set(key,docs);
     if(n!==bkSugN||document.getElementById('bkT').value.trim()!==q)return;
-    bkSugL=(j.docs||[]).filter(d=>d.title).slice(0,6);bkSug.innerHTML='';bkSugI=-1;
-    if(!bkSugL.length){bkSugMsg('No match. Press Add to put it on the shelf anyway.');return;}
-    bkSugL.forEach((d,i)=>{const o=document.createElement('button');o.type='button';o.className='sg';o.setAttribute('role','option');
-      const cw=document.createElement('span');cw.className='sgc';
-      if(d.cover_i>0){const im=document.createElement('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.src='https://covers.openlibrary.org/b/id/'+d.cover_i+'-S.jpg';im.onerror=()=>im.remove();cw.appendChild(im);}
-      const tx=document.createElement('span');tx.className='sgt';const b=document.createElement('b');b.textContent=d.title;const a=document.createElement('span');
-      a.textContent=[(d.author_name||[]).slice(0,2).join(', '),d.first_publish_year||''].filter(Boolean).join(', ');tx.appendChild(b);tx.appendChild(a);
-      o.appendChild(cw);o.appendChild(tx);o.onmousedown=e=>e.preventDefault();o.onclick=()=>bkSugPick(d);bkSug.appendChild(o);});
-    bkSug.hidden=false;}catch(e){if(n===bkSugN)bkSugMsg('Suggestions are not loading right now.');}}
+    if(!bkSugShow(docs,q))bkSugMsg('No match. Press Add to put it on the shelf anyway.');
+  }catch(e){if(n===bkSugN&&!bkSugL.length)bkSugMsg('Suggestions are not loading right now.');}}
+function bkWarm(){if(bkWarm.done)return;bkWarm.done=1;['https://openlibrary.org','https://covers.openlibrary.org'].forEach(h=>{const l=document.createElement('link');l.rel='preconnect';l.href=h;l.crossOrigin='';document.head.appendChild(l);});}
 (()=>{const inp=document.getElementById('bkT');
-  inp.addEventListener('input',()=>{const q=inp.value.trim();clearTimeout(bkSugT);if(q.length<3){bkSugHide();return;}bkSugT=setTimeout(()=>bkSugFetch(q),280);});
+  inp.addEventListener('focus',bkWarm);
+  inp.addEventListener('input',()=>{const q=inp.value.trim();clearTimeout(bkSugT);if(q.length<2){bkSugHide();return;}
+    const local=bkSugLocal(q);if(local&&local.length)bkSugShow(local,q);
+    bkSugT=setTimeout(()=>bkSugFetch(q),q.length<4?220:120);});
   inp.addEventListener('keydown',e=>{if(bkSug.hidden)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=bkSugL.length;bkSugI=e.key==='ArrowDown'?(bkSugI+1)%n:(bkSugI-1+n)%n;bkSugMark();}
     else if(e.key==='Enter'&&bkSugI>=0){e.preventDefault();bkSugPick(bkSugL[bkSugI]);}
@@ -408,7 +424,7 @@ async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(vis
   try{const sn=await db.doc('gardens/'+visiting.id+'/x/books').get(); visBooks=sn&&sn.exists?cleanBooks(sn.data()):null;}catch(e){visBooks=null;}
   if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
-function openBooks(){ bkOpen=null; bkSugHide(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
+function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
 
 /* ================= dashboard ================= */
 const dashM=document.getElementById('dashM');

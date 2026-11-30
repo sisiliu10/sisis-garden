@@ -10,5 +10,7 @@ Newest on top. A few lines per session: built, decided, assumed.
   no fog in the weather; real book covers (not pixel) on the bookshelf.
 - Fixed: "New version" chip stuck because `version.txt` was missing from commits (now in the workflow).
 - Assumed: Open Library is reachable from players' browsers (not testable from the build sandbox).
+- Book suggestions faster: from 2 letters, shorter wait, answers cached and filtered instantly while typing,
+  connection to Open Library opened when the bookshelf opens. Faster source (Google Books) not used without Sisi's OK.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
