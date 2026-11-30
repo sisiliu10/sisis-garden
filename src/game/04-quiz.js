@@ -471,6 +471,13 @@ function qPick(cat){
   const sc=shuffled(pool).map(x=>({x,n:seen.reduce((k,S)=>k+(S.has(qHash(x[0]))?1:0),0)}));sc.sort((a,b)=>a.n-b.n);
   return sc.slice(0,Q_N).map(({x:[q,r,w1,w2]})=>{const o=shuffled([r,w1,w2]);return [q,o,o.indexOf(r)];});
 }
+// loading bar while the questions are written: there is no real progress from the server, so it follows how long it usually takes
+let qGenAvg=(()=>{try{const v=+localStorage.getItem('garden-quiz-gen');return v>1500&&v<30000?v:6000;}catch(e){return 6000;}})();
+function qGenLearn(ms){if(!(ms>500&&ms<40000))return;qGenAvg=Math.round(qGenAvg*.6+ms*.4);try{localStorage.setItem('garden-quiz-gen',String(qGenAvg));}catch(e){}}
+function qGenPaint(){const b=document.getElementById('qGenBar');if(!b)return;const g=qRound();if(!g||g.ph!=='gen')return;
+  const el_=Date.now()-g.at,k=1-Math.exp(-1.7*el_/qGenAvg),p=Math.min(.96,k);b.style.width=(p*100).toFixed(1)+'%';
+  const left=Math.max(0,Math.ceil((qGenAvg-el_)/1000)),t=document.getElementById('qGenT');if(t)t.textContent=left>0?'noch etwa '+left+' Sek.':'gleich fertig …';}
+setInterval(qGenPaint,120);
 function qNew(ph,top,qs,ck){const now=Date.now();qMine={id:'q'+now.toString(36)+Math.random().toString(36).slice(2,5),ph,top,ck:ck||'',by:(me().name||'Friend').slice(0,14),t0:ph==='play'?now+Q_LEAD:0,qs:qs||[],cut:[],at:now};qErr='';qPub();qTick();}
 function qCanStart(){return qOpen&&!qOpenRounds(Date.now()).length;}
 function qStartCat(cat){if(!qCanStart())return;Sfx.click();qNew('play',QCAT_NAME[cat]||'Gemischt',qPick(cat),cat);}
@@ -479,12 +486,13 @@ async function qStartTopic(t){
   if(!qCanStart()){qErr='Gerade läuft noch eine Runde. Warte, bis sie fertig ist.';qRender(true);return;}
   const make=window.__quiz&&window.__quiz.make;if(!make){qErr='Eigene Themen gehen hier gerade nicht. Nimm eine Kategorie.';qRender(true);return;}
   Sfx.click();qNew('gen',t);const id=qMine.id;
-  const r=await Promise.race([make({topic:t,level:'mittel',n:Math.min(10,Q_N+2),avoid:qAsked.slice(-30)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
+  const r=await Promise.race([make({topic:t,level:'mittel',n:Q_N,avoid:qAsked.slice(-15)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
   if(!qMine||qMine.id!==id)return;
   const ok=x=>x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(v=>String(v).trim())&&new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===3&&Number.isInteger(x.a)&&x.a>=0&&x.a<3;
   const all=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok);const fresh=all.filter(x=>{const h=qHash(x.q.trim());return !qSeen.includes(h)&&!qAsked.some(a=>qHash(a)===h);});const qs=(fresh.length>=4?fresh:all).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
   if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':why==='auth'?'Deine Anmeldung ist abgelaufen. Lade die Seite neu, dann klappt es.':why==='net'||why==='slow'?'Keine Verbindung zum Fragen-Server. Nochmal versuchen.':'Zu „'+t+'“ kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
   qs.forEach(q=>qAsked.push(q[0]));try{localStorage.setItem('garden-quiz-asked',JSON.stringify(qAsked.slice(-150)));}catch(e){}
+  qGenLearn(Date.now()-qMine.at);
   qMine.qs=qs;qMine.ph='play';qMine.t0=Date.now()+Q_LEAD;qPub();qTick();
 }
 function qAnswer(c){
@@ -578,6 +586,7 @@ function qRender(force){
     pop(board,gen?`„${g.top}“`:ended?(tie?'Unentschieden':rank.length?(rank[0].p.me?'Du gewinnst':`${rank[0].p.n} gewinnt`):'Fertig'):'Was spielen wir?');
     keyed(lobby,['L',gen?g.id:'',ended?g.id+rank.map(r=>r.p.peer+r.s).join():'',qErr,qOwn?1:0].join('|'),(v,f)=>{
       if(gen){lobby.appendChild(el('div','qnote',g.mine?'Die Fragen werden geschrieben …':`${g.by} hat ein Thema ausgesucht …`));
+        const bar=el('div','qgen'),fill=el('i');fill.id='qGenBar';bar.appendChild(fill);lobby.appendChild(bar);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();
         if(g.mine){const c=el('button','qlink','Abbrechen');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
       if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'Du':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
       const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Nochmal':'Los geht’s');go.type='button';go.onclick=()=>qStartCat(again);lobby.appendChild(go);

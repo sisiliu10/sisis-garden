@@ -18,5 +18,8 @@ Newest on top. A few lines per session: built, decided, assumed.
   what an educated adult should know, no unknown names, no expert details, no trick questions, not too easy.
   357 questions in 9 categories (was 200). Each player remembers the last 1000 seen questions, AI questions
   for own topics skip ones already asked. AI prompt in functions/agents updated and deployed by Sisi.
+- Quiz own topics: Gemini 3 needs thinkingLevel (thinkingBudget gave 400), gemini-2.5-flash is gone (404).
+  Loading bar while questions are written, based on how long it took the last times; asks for 8 questions
+  and sends 15 old ones to avoid (shorter prompt, faster).
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
