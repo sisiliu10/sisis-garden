@@ -121,9 +121,20 @@
     <canvas id="stillGrass" width="160" height="12" aria-hidden="true"></canvas>
   </div>
 </div>
+<div class="modal" id="arcM">
+  <div class="arcp" role="dialog" aria-labelledby="arcT">
+    <div class="arctop"><div class="arct" id="arcT">Arcade</div><button class="gclose arcx" id="arcX" type="button">Zurück</button></div>
+    <canvas id="arcCv" width="160" height="120" tabindex="0" aria-label="Spielfeld"></canvas>
+    <div class="arcmsg" id="arcMsg" aria-live="polite"></div>
+    <button class="btn dark arcgo" id="arcGo" type="button">Start</button>
+    <div class="arcsub">Bestenliste unter Freunden</div>
+    <ol class="arcboard" id="arcBoard"></ol>
+    <div class="arclive" id="arcLive"></div>
+  </div>
+</div>
 <div class="modal" id="askM">
   <div class="askp" role="dialog" aria-labelledby="askT">
-    <div class="askt" id="askT">Mini Games</div>
+    <div class="askt" id="askT">Arcade</div>
     <div class="gcards" id="gPick"></div>
     <button class="gclose" id="askNo" type="button">Schließen</button>
     <canvas id="askGrass" width="160" height="12" aria-hidden="true"></canvas>

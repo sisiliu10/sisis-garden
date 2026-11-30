@@ -337,6 +337,7 @@ function qAnswer(c){
 }
 
 /* ---- every 100 ms ---- */
+let qRecId='';
 function qTick(){
   const now=Date.now();
   if(qMine){
@@ -351,6 +352,8 @@ function qTick(){
     } else if(qMine.ph==='gen'&&now-qMine.at>Q_GEN+4000){qMine=null;qPub();}
   }
   const g=qRound();
+  // a finished round counts for the quiz cabinet's leaderboard
+  if(g&&g.ph==='play'&&qMy.id===g.id&&qRecId!==g.id&&qPhase(g,now).ph==='end'){qRecId=g.id;if(typeof arcRecord==='function')arcRecord('quiz',qScore(g,qMy.a,g.qs.length-1));}
   if(qOpen&&g&&g.ph==='play'&&qPhase(g,now).ph!=='end'){if(qMy.id!==g.id){qMy={id:g.id,a:{}};qPubMe();}qCur=g;}
   // keep who played what, for the results after they leave
   if(g&&g.ph==='play')qPlayers(g).forEach(p=>{if(p.gone)return;(qBook[g.id]=qBook[g.id]||{})[p.peer]={n:p.n,l:p.l,a:p.a};});

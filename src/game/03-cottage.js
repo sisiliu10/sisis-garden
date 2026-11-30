@@ -6,7 +6,7 @@ const HOBJ=[
   {x:66,y:84,label:'Open dashboard',act:()=>openDash(),box:[40,30,100,78]},
   {x:139,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[120,32,158,92]},
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
-  {x:42,y:140,label:'Play a game',act:()=>askQuiz(),box:[4,100,34,152]},
+  {x:42,y:140,label:'Arcade',act:()=>askQuiz(),box:[4,100,34,152]},
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:174,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[156,12,192,68]},
 ];

@@ -246,17 +246,17 @@ def menu_and_cottage(pw, chk, device):
         c.menu(); c.press(c.btn("Cottage")); pg.wait_for_timeout(2000)
         chk("menu: Cottage enters the cottage", seen(c.btn("Go outside", exact=False)))
         c.point(*((105, 520) if c.mobile else (505, 520)))  # walk to the arcade cabinet
-        prompt = c.btn("Play a game", exact=False)
+        prompt = c.btn("Arcade", exact=False)
         got = wait_seen(pg, prompt, 7000)
-        chk("cottage: 'Play a game' offered at the arcade", got)
+        chk("cottage: 'Arcade' offered at the cabinet", got)
         pg.wait_for_timeout(600)
         if got: c.press(prompt)
         pg.wait_for_timeout(1000)
-        opened = seen(pg.get_by_text("Mini Games"))
-        chk(("tap" if c.mobile else "click") + " 'Play a game' opens 'Mini Games'", opened)
+        opened = seen(c.btn("Bienenflug", exact=False))
+        chk(("tap" if c.mobile else "click") + " 'Arcade' opens the arcade", opened)
         if not opened and not c.mobile:
-            pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(pg.get_by_text("Mini Games"))
-        chk("Mini Games offers Quiz Show and Vier gewinnt",
+            pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(c.btn("Bienenflug", exact=False))
+        chk("Arcade offers Quiz Show and Vier gewinnt",
             opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Vier gewinnt", exact=False)))
         if opened:
             connect_four(c, chk)

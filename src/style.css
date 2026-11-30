@@ -917,3 +917,23 @@
 .grf{cursor:pointer;font:inherit;text-align:left}
 .grf:hover{filter:brightness(1.06)}
 .grf .gc{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#8a6a2a}
+/* ===== arcade cabinet window ===== */
+#arcM .arcp{width:min(480px,100%);max-height:100%;overflow:auto;background:#241650;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:12px 14px 14px;color:#fff6e0;position:relative}
+.arctop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.arct{font-family:Silkscreen,monospace;font-size:20px;letter-spacing:.5px;color:#f2c94c;text-shadow:2px 2px 0 #e8506c}
+.arcx{margin:0 0 0 auto!important;width:auto!important;padding:6px 12px!important;background:#3b2a6e!important;color:#fff6e0!important;border-color:#fff6e0!important}
+#arcCv{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;border:3px solid #fff6e0;box-shadow:0 0 0 3px #1d1238;background:#1d1238;touch-action:none;cursor:pointer;outline:none}
+#arcCv:focus-visible{box-shadow:0 0 0 3px #f2c94c}
+.arcmsg{min-height:22px;margin-top:8px;font-size:15px;font-weight:600;text-align:center;color:#f2c94c}
+.arcmsg:empty{min-height:0;margin:0}
+.arcgo{display:block;width:100%;margin-top:8px;font-size:17px;padding:10px;background:#e8506c!important;border-color:#fff6e0!important;color:#fff!important}
+.arcgo[hidden]{display:none}
+.arcsub{margin-top:12px;font-size:13px;opacity:.75}
+.arcboard{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.arcboard li{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;background:#3b2a6e;font-size:14.5px}
+.arcboard li b{font-variant-numeric:tabular-nums;color:#f2c94c}
+.arcboard li.me{outline:2px solid #f2c94c;outline-offset:-2px}
+.arcboard li.live{background:#1f5a3a}.arcboard li.live b{color:#7cf08a}
+.arcboard li.hint{background:none;padding:2px 0;opacity:.7;font-size:13px}
+.arclive{margin-top:6px;font-size:13px;color:#7cf08a}.arclive:empty{display:none}
+@media (max-width:480px){#arcM .arcp{padding:10px 10px 12px}.arct{font-size:17px}}

@@ -71,6 +71,8 @@ const GAMES=[
  {k:'quiz',n:'Quiz Show',s:'Fragen raten, startet sofort',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Läuft bei ${q.by}`:'';}},
  {k:'draw',n:'Montagsmaler',s:'Einer malt, alle raten',open:()=>openDraw(),live:()=>pgLive('draw')},
  {k:'hang',n:'Galgenmännchen',s:'Wort erraten, bevor die Blume welkt',open:()=>openHang(),live:()=>pgLive('hang')},
+ {k:'bee',n:'Bienenflug',s:'Tippen und durch die Blumen fliegen',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
+ {k:'rain',n:'Regenfang',s:'Fang jeden Tropfen mit der Tonne',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
  {k:'c4',n:'Vier gewinnt',s:'Zu zweit oder gegen den Computer',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} sucht jemanden`:`${c.p1[1]} spielt`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Läuft bei ${by}`:'';}
@@ -101,6 +103,12 @@ const GART={
  hang(X){X.fillStyle='#3a7a3a';X.fillRect(0,0,48,30);X.fillStyle='#2e6a30';for(let x=0;x<48;x+=3)X.fillRect(x,26,2,4);X.fillStyle='#5aa84a';X.fillRect(23,12,2,15);X.fillRect(19,18,4,2);
    X.fillStyle='#f2c94c';X.fillRect(22,8,4,4);X.fillStyle='#f49ab8';[[22,4],[27,7],[27,11],[17,11],[17,7]].forEach(([x,y])=>X.fillRect(x,y,4,3));X.fillStyle='#f49ab8';X.fillRect(36,20,2,2);X.fillRect(40,24,2,1);
    X.fillStyle='#fffdf7';for(let i=0;i<5;i++)X.fillRect(5+i*4,27,3,1);},
+ bee(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7cc7ef');r(4,4,10,3,'#fff');r(30,7,12,3,'#fff');
+   r(10,0,2,9,'#3f8f3a');r(7,9,8,3,'#2f6f2a');r(34,19,2,11,'#3f8f3a');r(31,15,8,5,'#e8506c');r(33,16,4,2,'#7a4a1a');r(0,26,48,4,'#5aa84a');
+   r(19,13,8,6,'#f2c94c');r(21,13,2,6,'#2a2430');r(24,13,2,6,'#2a2430');r(20,9,4,4,'rgba(255,255,255,.9)');r(26,15,1,1,'#fff');},
+ rain(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#7d8db0');r(2,2,18,5,'#e9edf4');r(26,1,20,6,'#e9edf4');
+   [[8,10],[20,13],[33,9],[40,15],[14,18]].forEach(([x,y],i)=>{const c=i===2?'#f2c94c':'#4fb3e8';r(x,y,2,3,c);r(x-1,y+2,4,2,c);});
+   r(0,27,48,3,'#5aa84a');r(17,19,14,8,'#8a5a36');r(17,19,14,2,'#b07a4a');r(18,20,12,1,'#2f6fa8');r(17,23,14,1,'#5a3a22');},
  c4(X){X.fillStyle='#142456';X.fillRect(0,0,48,30);X.fillStyle='#2f5fd0';X.fillRect(8,4,32,24);
    for(let r=0;r<4;r++)for(let c=0;c<6;c++){const v=(r===3&&c<4)||(r===2&&c===2)||(r===2&&c===3)||(r===1&&c===3);X.fillStyle=!v?'#142456':((r+c)%2?'#e8506c':'#f2c94c');X.fillRect(10+c*5,6+r*5,4,4);}},
 };
@@ -112,7 +120,7 @@ function renderMenu(){
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';
-    const t=lv?lv+': mitmachen':g.s;if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
+    const rb=g.rec&&arcBest(g.k),t=lv?lv+': mitmachen':rb?'Dein Rekord: '+rb:g.s;if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
   return best||box.firstChild;
 }
 function askQuiz(){const f=renderMenu();askM.classList.add('show');setTimeout(()=>f&&f.focus(),30);}

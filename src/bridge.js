@@ -264,6 +264,21 @@
     },
   };
 
+  /* ---------- arcade: your best scores; friends read them for the leaderboards ---------- */
+  window.__arcade = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/arcade'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      const best = {}, at = {};
+      for (const k in (o.best || {})) { const v = +o.best[k]; if (/^[a-z]{2,8}$/.test(k) && Number.isFinite(v) && v > 0) best[k] = Math.min(99999, Math.floor(v)); }
+      for (const k in (o.at || {})) { const v = +o.at[k]; if (best[k] && Number.isFinite(v) && v > 0) at[k] = Math.floor(v); }
+      try { await setDoc('gardens/' + uid + '/x/arcade', { best, at }); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- coins: your own wallet and what you bought; visitors can read it to show your decorations ---------- */
   window.__coins = {
     async load(id) {
