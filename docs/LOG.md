@@ -44,6 +44,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Cottage: zoom removed again (blurred, Sisi wanted a bigger room, not a stretched one). The room itself is
   bigger now: RW 212, RH 212; right-wall furniture moved by HDX=16, bottom corners by HDY=40. Blind test
   uses the new size and roomOrigin formula.
+- Cottage rearranged: window above the bed (no longer behind the lamp), wreath over the nightstand, bed in
+  proper 3/4 view (headboard cap, side rails, mattress edge, footboard, shadow), green reading chair on the left.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
