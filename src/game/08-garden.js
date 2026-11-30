@@ -242,7 +242,12 @@ cvs.addEventListener('pointerdown',e=>{
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
-  av.target={x:clamp(lx,-OX+6,CW+OX-6),y:clamp(ly,145,WORLD_H-6)};
+  {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
+    // double tap on the grass: leap there instead of running
+    if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
+      if(tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
+      if(!blocked(tx,ty)){startHop(tx,ty);return;}}
+    av.target={x:tx,y:ty};}
 });
 
 function besideTarget(p){if(p.bed){const [bx,by]=posOf(p);return {x:bx,y:by+BED_H/2+7,plant:p};}const [px,py]=posOf(p),s=Math.min(scaleOf(p),1.6),side=px<120?1:-1;return {x:px+side*(10+6*s),y:py+3,plant:p};}

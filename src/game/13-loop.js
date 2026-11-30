@@ -30,6 +30,9 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 function isWater(x,y){if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
+function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
+  av.hop={t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
+  for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
 function startJump(tx,ty,high){av.jump={t:0,fx:av.x,fy:av.y,tx:clamp(tx,POOL.x0+8,POOL.x1-8),ty:clamp(ty,POOL.y0+9,POOL.y1-5),h:high?22:10,d:high?.75:.45};av.target=null;av.run=false;}
 function splash(x,y,n,vol,big){Sfx.splash(big===undefined?n>=20:big,vol===undefined?(n<10?.35:1):vol);for(let i=0;i<n;i++)spawn({kind:'splash',x:x+(Math.random()*10-5),y:y-2,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,floor:y,life:.8});}
 function update(dt,t){
@@ -37,6 +40,11 @@ function update(dt,t){
   if(slide&&scene==='garden'){updateSlide(dt);updateCat(dt);return updateRest(dt,t);}
   if(scene==='garden'&&updateSwing(dt)){updateCat(dt);return updateRest(dt,t);}
   if(knock&&scene==='garden'){updateKnock(dt);updateCat(dt);return updateRest(dt,t);}
+  if(av.hop&&(scene!=='garden'||av.jump||riding||slide))av.hop=null;
+  if(av.hop){const J=av.hop;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
+    if(k>=1){av.hop=null;av.land=.14;for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
+    updateCat(dt);return updateRest(dt,t);}
+  if(av.land>0)av.land=Math.max(0,av.land-dt);
   if(av.jump&&scene==='garden'){const J=av.jump;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
     if(k>=1){av.jump=null;av.swim=true;splash(av.x,av.y-6,riding?28:J.h>15?22:12,undefined,riding||undefined);}
     updateCat(dt);return updateRest(dt,t);}
@@ -152,6 +160,9 @@ function render(t){
   list.push({y:HB,d:()=>drawCottage(t)});
   const myLook=me().look, blink=(t%4)<.12;
   if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
+  else if(av.hop){const J=av.hop,k=Math.min(1,J.t),lift=Math.sin(Math.PI*k)*J.h;
+    list.push({y:av.y,d:()=>{g.globalAlpha=.22*(1-lift/(J.h+20));ell(av.x,av.y,Math.max(3,7-lift*.12),2,'#1d1a22');g.globalAlpha=1;}});
+    list.push({y:9999,d:()=>drawAvatar(g,av.x,av.y-lift,myLook,{frame:k<.5?2:1,back:av.back,blink:false,t,shadow:false})});}
   else if(passOf&&peerById(passOf)){}
   else if(av.swim&&riding) list.push({y:av.y,d:()=>drawRiderSwim(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
   else if(av.swim) list.push({y:av.y,d:()=>drawSwimmer(av.x,av.y,myLook,{t,moving:av.moving,back:av.back,blink})});

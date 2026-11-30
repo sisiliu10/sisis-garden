@@ -12,5 +12,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Assumed: Open Library is reachable from players' browsers (not testable from the build sandbox).
 - Book suggestions faster: from 2 letters, shorter wait, answers cached and filtered instantly while typing,
   connection to Open Library opened when the bookshelf opens. Faster source (Google Books) not used without Sisi's OK.
+- Double tap or double click on the grass: the avatar leaps there in an arc (shadow, puffs, hop sound)
+  instead of running. Into the pool it becomes the dive. Single tap still walks.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
