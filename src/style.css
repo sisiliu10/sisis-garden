@@ -938,10 +938,10 @@
 .arclive{margin-top:6px;font-size:13px;color:#7cf08a}.arclive:empty{display:none}
 @media (max-width:480px){#arcM .arcp{padding:10px 10px 12px}.arct{font-size:17px}}
 /* thought experiments: title and the current sentence */
-#gxHud{position:fixed;left:50%;top:54px;transform:translate(-50%,-100%);z-index:4;width:min(560px,calc(100vw - 24px));text-align:center;color:#fffdf6;pointer-events:none;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+#gxHud{position:fixed;left:50%;top:54px;transform:translate(-50%,-100%);z-index:4;width:min(560px,calc(100vw - 24px));text-align:center;color:#fffdf6;pointer-events:none}
 #gxHud[hidden]{display:none}
-#gxHud .gx1{font-family:"Pixelify Sans",sans-serif;font-size:19px;font-weight:700}
-#gxHud .gx2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.4;margin-top:4px;background:rgba(20,17,26,.62);padding:7px 12px;border-radius:6px;text-shadow:none;display:inline-block}
+#gxHud .gx1{font-family:"Pixelify Sans",sans-serif;font-size:20px;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#gxHud .gx2{font-family:"Pixelify Sans",sans-serif;font-size:16px;font-weight:500;line-height:1.35;color:var(--ink);margin-top:6px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.25);padding:7px 12px;border-radius:0;text-shadow:none;display:inline-block;-webkit-font-smoothing:antialiased}
 #gxHud .gx2:empty{display:none}
 /* group gardens */
 #grpHud{position:fixed;left:50%;top:54px;transform:translate(-50%,-100%);z-index:4;text-align:center;color:#fffdf6;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}

@@ -73,12 +73,13 @@ function drawPlace(k,x,y,t){
     [[-12,-1],[-8,1],[-12,3]].forEach(([dx,dy])=>{R(x+dx,y+dy-5,1,5,'#4f9e3f');R(x+dx-1,y+dy-7,3,2,'#e8506c');});}
 }
 // small islands: water, a beach, a jetty with a boat back
-const GX_ISLE={cx:116,cy:92,rx:80,ry:50};
-function hubShape(x,y,f){const dx=(x-GX_ISLE.cx)/(GX_ISLE.rx*f),dy=(y-GX_ISLE.cy)/(GX_ISLE.ry*f);return dx*dx+dy*dy<1;}
-function hubBlocked(x,y,places){if(x>110&&x<122&&y>136&&y<170)return false;if(!hubShape(x,y,.95))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
+// the island of thought experiments is bigger, so its seven places have room between them
+function hubIsle(){return gxK==='phil'?{cx:116,cy:94,rx:106,ry:72,jy:160}:{cx:116,cy:92,rx:80,ry:50,jy:138};}
+function hubShape(x,y,f){const I=hubIsle(),dx=(x-I.cx)/(I.rx*f),dy=(y-I.cy)/(I.ry*f);return dx*dx+dy*dy<1;}
+function hubBlocked(x,y,places){const jy=hubIsle().jy;if(x>110&&x<122&&y>jy-2&&y<jy+32)return false;if(!hubShape(x,y,.95))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
 function drawHub(t,places,col){
   for(let y=0;y<GX_H;y++)for(let x=0;x<GX_W;x+=2){if(hubShape(x,y,1))R(x,y,2,1,col);else if(hubShape(x,y,1.1))R(x,y,2,1,'#f0d8a0');}
-  R(110,138,12,34,'#b98a5a');for(let y=141;y<172;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,170,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
+  const jy=hubIsle().jy;R(110,jy,12,34,'#b98a5a');for(let y=jy+3;y<jy+34;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,jy+32,col==='#9fd88a'?'#c98aff':'#f2c94c',t,col==='#9fd88a'?'raft':'sail');
   const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
 }
 // little shapes: the puppets in the cave and the real things outside
@@ -93,16 +94,16 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',60,78],['room',116,64],['mary',172,78],['tank',56,108],['ship',92,124],['beetle',140,108],['veil',176,108]],col:'#9fd88a',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',60,62],['room',116,42],['mary',172,62],['tank',34,104],['veil',198,104],['ship',66,142],['beetle',166,142]],col:'#9fd88a',
   start(){gxR='in';gxSay('Sieben Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:166,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>169)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#9fd88a');}},
  econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
   start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:166,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
-  update(){if(av.y>169)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:12,p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
+  update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
   start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.');},
   blocked(x,y){
@@ -183,7 +184,7 @@ function enterGx(k){
   if(!GX[k])return;const from=gxK;gxK=k;gxT=0;gxSaid=0;gxBlind=0;gxColor=1;gxAsked=false;gxStep=0;
   scene='thought';gxOrigin();isleHud.hidden=true;worldEl.style.visibility='hidden';bJump.hidden=true;isleM.classList.remove('show');setPrompt(null);av.target=null;av.moving=false;
   document.getElementById('gxT').textContent=GX[k].t;gxHud.hidden=false;GX[k].start(from);syncRoom();try{Sfx.door(.5);}catch(e){}
-  if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{av.x=116;av.y=160;av.target={x:116,y:130};}av.back=!pl;}
+  if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{const jy=hubIsle().jy;av.x=116;av.y=jy+22;av.target={x:116,y:jy-8};}av.back=!pl;}
 }
 // out of an experiment: back to its small island; out of a small island: back to the big one
 function gxBack(){const h=gxK&&GX[gxK].in;if(h)enterGx(h);else exitGx();}
