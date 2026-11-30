@@ -175,6 +175,7 @@ let t0=performance.now(),petalT=0,sprayT=0;
 function blocked(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
+  if(scene==='thought') return gxBlocked(x,y);
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>46&&x<86&&y<159&&!(x>55&&x<65)) return true;
@@ -199,6 +200,7 @@ addEventListener('keydown',e=>{
   if(k==='e'||k===' '){
     if(scene==='house'){if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
+    else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(fish){fishTap();e.preventDefault();}
     else if(atSpot()){castLine();e.preventDefault();}
     else if(active&&!editing){logPlant=active;submitLog();e.preventDefault();}
@@ -216,6 +218,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();
   if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
   if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
+  if(scene==='thought'){gxPointer(e.clientX/S-gxOX,e.clientY/S-gxOY);return;}
   const lx=e.clientX/S-OX,ly=e.clientY/S+camR-OY;
   if(fish){if(fish.ph==='bite'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
@@ -382,6 +385,7 @@ function enterGarden(){
   av.swim=false;av.jump=null;
   if(moving)endMove();
   if(scene==='house')exitHouse();
+  if(scene==='thought')exitGx();
   if(scene==='island')exitIsland();
   syncRoom();
   camY=0;

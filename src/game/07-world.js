@@ -125,11 +125,13 @@ function isleOrigin(){IX=Math.floor((W-IW)/2);IY=Math.max(46,Math.floor((H-IH)/2
 function isleShape(x,y,f){const dx=x-ISL.cx,dy=y-ISL.cy,a=Math.atan2(dy/ISL.ry,dx/ISL.rx),m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);const ex=dx/(ISL.rx*f*m),ey=dy/(ISL.ry*f*m);return ex*ex+ey*ey<1;}
 function onJetty(x,y){return x>JET.x0+1&&x<JET.x1-1&&y>JET.y0-4&&y<JET.y1;}
 function isleBlocked(x,y){
+  if(gxDoorBlocked(x,y))return true;
   if(Math.abs(x-LH.x)<9&&y>LH.y-4&&y<LH.y+5)return true;
   return !(isleShape(x,y,.96)||onJetty(x,y));
 }
 function isleFree(x,y){
   if(!isleShape(x,y,.9)||onJetty(x,y+6)||Math.abs(x-LH.x)<12&&Math.abs(y-LH.y)<10)return false;
+  for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(x-d.x)<20&&y>d.y-22&&y<d.y+14)return false;}
   return !isleItems.some(it=>Math.abs(it.x-x)<6&&Math.abs(it.y-y)<5);
 }
 function cleanIsle(it,n,mine){if(!it||typeof it!=='object')return null;const k=ISLE_K.some(q=>q[0]===it.k)?it.k:null;if(!k)return null;
@@ -183,7 +185,8 @@ function isleNearExit(){return onJetty(av.x,av.y)&&av.y>180;}
 function isleUpdate(dt,t){
   if(av.y>JET.y1-3&&onJetty(av.x,av.y-2)){exitIsland();return;}
   const canDrop=!av.moving&&!av.target&&isleShape(av.x,av.y,.96)&&!!isleSpot()&&isleLeft()>0&&!!myId;
-  if(isleNearExit())setPrompt('Zurück zum Garten','↓');else if(canDrop)setPrompt('Etwas hinlegen','E');else setPrompt(null);
+  const gd=gxDoorNear();
+  if(gd&&!av.moving)setPrompt(GX_DOOR[gd].n+' betreten','E');else if(isleNearExit())setPrompt('Zurück zum Garten','↓');else if(canDrop)setPrompt('Etwas hinlegen','E');else setPrompt(null);
   // someone placed something: fetch the new state right away; otherwise look again every 20 s
   let sig='';roomPeers().forEach(p=>{if(!p.isMe&&p.presence&&p.presence.s==='i')sig+=p.peer+':'+(p.presence.il||0)+',';});
   if(sig!==isleSig){const grew=isleSig&&sig.length>=isleSig.length;isleSig=sig;if(grew)loadIsle();}
@@ -192,11 +195,12 @@ function isleUpdate(dt,t){
 function islePointer(lx,ly){
   const it=isleItems.slice().reverse().find(i=>Math.abs(i.x-lx)<6&&ly>i.y-10&&ly<i.y+3);
   if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' von '+(it.mine?'dir':it.n)+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',2600);return;}
+  {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){enterGx(gd);return;}av.target={x:d.x,y:d.y+6,onArrive:()=>enterGx(gd)};return;}}
   if(onJetty(lx,ly)&&ly>176){av.target={x:116,y:JET.y1};return;}
   let tx=lx,ty=ly;if(isleBlocked(tx,ty)){for(let k=1;k<=12;k++){const x=ISL.cx+(lx-ISL.cx)*(1-k/14),y=ISL.cy+(ly-ISL.cy)*(1-k/14);if(!isleBlocked(x,y)){tx=x;ty=y;break;}}}
   av.target={x:tx,y:ty};
 }
-function isleAct(){if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
+function isleAct(){{const gd=gxDoorNear();if(gd){enterGx(gd);return;}}if(isleNearExit()){av.target={x:116,y:JET.y1};return;}openIslePick();}
 // small pixel things; also drawn big as icons in the picker
 const ISLE_COL=[['#e8506c','#ffb3c4'],['#f2c94c','#fff0a8'],['#ffffff','#f4e9ff'],['#7f8cff','#c8cfff']];
 function drawIsleThing(k,x,y,c,t,night){
@@ -241,6 +245,7 @@ function renderIsland(t){
     const m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);fx=ISL.cx+dx*m;fy=ISL.cy+dy*m;if(!onJetty(fx,fy))R(Math.round(fx),Math.round(fy),2,1,'#eaf6ff');}
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=isleItems.map(it=>({y:it.y,d:()=>drawIsleThing(it.k,it.x,it.y,it.c,t,night)}));
+  for(const k in GX_DOOR)list.push({y:GX_DOOR[k].y,d:()=>drawGxDoor(k,t)});
   list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   livePeers().filter(p=>p.scene==='island').forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());

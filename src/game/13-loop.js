@@ -9,8 +9,8 @@ document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefaul
   try{if(window.__chatlog&&gardenKey())window.__chatlog.add({g:gardenKey(),n:(me().name||'Me').slice(0,14),text:t});}catch(e){}});
 function drawBubbles(){
   const now=performance.now(), items=[];
-  const sc=scene==='house'?'house':scene==='island'?'island':'garden';
-  const toS=(x,y)=>sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
+  const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':'garden';
+  const toS=(x,y)=>sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
   if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:av.y,t:mySay.t});
   else if(fishSay&&fishSay.until>now&&sc==='garden') items.push({id:'me',x:av.x,y:av.y-(fish&&fish.ph==='show'?16:0),t:fishSay.t});
   else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:av.y,ty:true});
@@ -63,6 +63,7 @@ function update(dt,t){
 function updateRest(dt,t){
   if(scene==='house'){houseUpdate(dt,t);shibaUpdate(dt);return;}
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
+  if(scene==='thought'){gxUpdate(dt,t);return;}
   if(av.x>55&&av.x<65&&av.y<150.5){if(riding)dismount();enterHouse();return;}
   fishUpdate(dt);coinsUpdate(dt);
   setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
@@ -123,6 +124,7 @@ function render(t){
   X=g;
   if(scene==='house'){renderHouse(t);return;}
   if(scene==='island'){renderIsland(t);return;}
+  if(scene==='thought'){renderGx(t);return;}
   const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();}
   g.drawImage(bg,0,-camR);
   clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));

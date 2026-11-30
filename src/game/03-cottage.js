@@ -66,6 +66,7 @@ document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contain
 function goScene(k){
   if(k==='map'){openMap();return;}
   if(k===scene||!started)return;
+  if(scene==='thought'){exitGx();if(k==='island')return;}
   if(k==='island'){enterIsland();return;}
   if(scene==='house')exitHouse();else if(scene==='island')exitIsland();
   if(k==='house')enterHouse();
@@ -80,6 +81,7 @@ function setPrompt(txt,key){
 promptEl.onclick=()=>{
   if(scene==='house'){ if(houseNear) houseNear.act(); else av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();
+  else if(scene==='thought') gxAct();
   else goToDoor();
 };
 function renderHouse(t){
