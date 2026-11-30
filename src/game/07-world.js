@@ -266,7 +266,7 @@ function renderIsland(t){
 function islandSparkTick(dt){parts.forEach(q=>{if(q.kind==='spark'){q.age+=dt;q.y+=q.vy*dt;}});parts=parts.filter(q=>q.age<q.life);}
 
 /* counter on the island */
-const isleHud=document.createElement('div');isleHud.id='isleHud';isleHud.hidden=true;isleHud.innerHTML='<div class="ih1">Gemeinschafts-Insel</div><div class="ih2" id="isleN"></div>';document.body.appendChild(isleHud);
+const isleHud=document.createElement('div');isleHud.id='isleHud';isleHud.hidden=true;isleHud.innerHTML='<div class="ih1">Ideen-Insel</div><div class="ih2" id="isleN"></div>';document.body.appendChild(isleHud);
 function isleHudTxt(){const el=document.getElementById('isleN');if(!el)return;const n=isleItems.length;el.textContent=n===1?'1 Beitrag':n?n+' Beiträge':isleLoaded?'Noch keine Beiträge':'';}
 
 /* picker: what to leave here */
@@ -328,7 +328,7 @@ function renderMap(soft){
     if(sub){const s=document.createElement('span');s.className='is';s.textContent=sub;b.appendChild(s);}
     b.onclick=onTap;return b;};
   const isleN=peopleAt('isle').length+(scene==='island'?1:0);
-  place(mk('Gemeinschafts-Insel',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 Beitrag':isleItems.length+' Beiträge'):''),sx,sy);
+  place(mk('Ideen-Insel',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 Beitrag':isleItems.length+' Beiträge'):''),sx,sy);
   let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
       const a=-Math.PI/2+2*Math.PI*(j+.5)/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
       const x=clamp(sx+Math.cos(a)*rx,46,Wd-46),y=sy+Math.sin(a)*ry;

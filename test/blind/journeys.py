@@ -140,8 +140,8 @@ def map_and_island(pw, chk, device):
         c.enter(); c.home()
         chk("online chip says 'Only you' when alone", seen(pg.get_by_text("Only you", exact=True)))
         chk("tapping the chip opens the Map", c.open_map_via_chip())
-        isl = c.btn("Gemeinschafts-Insel", exact=False)
-        chk("map shows community island 'Gemeinschafts-Insel'", seen(isl))
+        isl = c.btn("Ideen-Insel", exact=False)
+        chk("map shows community island 'Ideen-Insel'", seen(isl))
         bb = first_seen(isl).bounding_box()
         others = [b for b in pg.get_by_role("button").all() if b.evaluate(JS_SEEN) and b.bounding_box()
                   and b.bounding_box()["width"] * b.bounding_box()["height"] < bb["width"] * bb["height"]
@@ -159,8 +159,8 @@ def map_and_island(pw, chk, device):
 # 8 ---------------------------------------------------------------------------
 def _goto_island(c):
     c.open_map_via_chip()
-    c.press(c.btn("Gemeinschafts-Insel", exact=False))
-    wait_seen(c.pg, c.pg.get_by_text("Gemeinschafts-Insel", exact=True), 5000)
+    c.press(c.btn("Ideen-Insel", exact=False))
+    wait_seen(c.pg, c.pg.get_by_text("Ideen-Insel", exact=True), 5000)
     c.pg.wait_for_timeout(1200)
 
 
@@ -236,7 +236,7 @@ def menu_and_cottage(pw, chk, device):
         chk("menu lists Garden, Cottage, Island, Map", all(seen(c.btn(n)) for n in names),
             str([n for n in names if not seen(c.btn(n))]))
         c.press(c.btn("Island")); pg.wait_for_timeout(2000)
-        chk("menu: Island goes to community island", seen(pg.get_by_text("Gemeinschafts-Insel", exact=True)))
+        chk("menu: Island goes to community island", seen(pg.get_by_text("Ideen-Insel", exact=True)))
         c.menu(); c.press(c.btn("Map")); pg.wait_for_timeout(1000)
         chk("menu: Map opens the map", seen(pg.get_by_role("heading", name="Map")))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
