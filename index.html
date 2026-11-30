@@ -2917,8 +2917,8 @@ async function qStartTopic(t){
   const r=await Promise.race([make({topic:t,level:'mittel',n:Math.min(10,Q_N+2),avoid:qAsked.slice(-30)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
   if(!qMine||qMine.id!==id)return;
   const ok=x=>x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(v=>String(v).trim())&&new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===3&&Number.isInteger(x.a)&&x.a>=0&&x.a<3;
-  const qs=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok).filter(x=>{const h=qHash(x.q.trim());return !qSeen.includes(h)&&!qAsked.some(a=>qHash(a)===h);}).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
-  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':why==='auth'?'Deine Anmeldung ist abgelaufen. Lade die Seite neu, dann klappt es.':why==='net'||why==='slow'?'Keine Verbindung zum Fragen-Server. Nochmal versuchen.':'Zu „'+t+'“ kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.';qRender(true);return;}
+  const all=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok);const fresh=all.filter(x=>{const h=qHash(x.q.trim());return !qSeen.includes(h)&&!qAsked.some(a=>qHash(a)===h);});const qs=(fresh.length>=4?fresh:all).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
+  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':why==='auth'?'Deine Anmeldung ist abgelaufen. Lade die Seite neu, dann klappt es.':why==='net'||why==='slow'?'Keine Verbindung zum Fragen-Server. Nochmal versuchen.':'Zu „'+t+'“ kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
   qs.forEach(q=>qAsked.push(q[0]));try{localStorage.setItem('garden-quiz-asked',JSON.stringify(qAsked.slice(-150)));}catch(e){}
   qMine.qs=qs;qMine.ph='play';qMine.t0=Date.now()+Q_LEAD;qPub();qTick();
 }
@@ -7835,7 +7835,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796057392"></script>
+<script src="config.js?v=1796058925"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -7866,7 +7866,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 17:49';
+  const BUILD = '30.11. 18:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8223,7 +8223,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 17:49';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 18:15';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

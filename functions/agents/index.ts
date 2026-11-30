@@ -58,14 +58,17 @@ ${avoid.length ? '- Diese Fragen gab es schon, stelle andere: ' + avoid.join(' /
 
 // ask the model; returns its text or null
 // fast: for quiz questions people are waiting for. The quickest model goes first, each try has a hard time limit.
+// why the last call failed, short, so the game can show it (no secrets, just provider and status)
+let lastFail: string[] = [];
 async function ask(prompt: string, maxTokens: number, system?: string, fast = false): Promise<string | null> {
+  lastFail = [];
   if (KEY) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
     });
-    if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); return null; }
+    if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); lastFail.push('anthropic ' + r.status); return null; }
     const j: any = await r.json();
     return (j?.content || []).map((c: any) => c?.text || '').join('');
   }
@@ -92,10 +95,11 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
           },
         }),
         signal: AbortSignal.timeout(fast ? 9000 : 30000),
-      }); } catch { console.error('gemini', model, 'too slow'); break; }
+      }); } catch { console.error('gemini', model, 'too slow'); lastFail.push(model + ' slow'); break; }
       if (!r.ok) {
         const t = (await r.text()).slice(0, 300);
         console.error('gemini', model, think ? 'thinking' : 'no-thinking', r.status, t);
+        lastFail.push(model + ' ' + r.status);
         if (r.status === 400 && !think && !fast) continue;   // this model may not accept thinkingBudget 0: try again without it
         break;                                      // 429, 503, 404 ...: next model
       }
@@ -103,6 +107,7 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
       const text = (j?.candidates?.[0]?.content?.parts || []).filter((p: any) => !p?.thought).map((p: any) => p?.text || '').join('');
       if (text.trim()) return text;
       console.error('gemini', model, 'empty answer', j?.candidates?.[0]?.finishReason, JSON.stringify(j?.promptFeedback || {}).slice(0, 200));
+      lastFail.push(model + ' empty');
       break;
     }
   }
@@ -163,7 +168,7 @@ if (isQuiz) {
     const avoid = (Array.isArray(body?.avoid) ? body.avoid : []).slice(-30).map((x: unknown) => s(x, 140)).filter(Boolean);
     const level = ['leicht', 'mittel', 'schwer'].includes(body?.level) ? body.level : 'mittel';
     const tq = await ask(QUIZ(s(body?.topic, 80).trim(), level, n, avoid), 1600, undefined, true);
-    if (tq === null) return out({ error: 'ai' });
+    if (tq === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     const mq = tq.match(/\[[\s\S]*\]/);
     let arr: any; try { arr = JSON.parse(mq ? mq[0] : ''); } catch {
       // a cut-off answer: keep every question that arrived complete
