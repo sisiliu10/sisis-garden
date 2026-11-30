@@ -217,8 +217,25 @@ function gxParas(s){const out=[];String(s).split('\n\n').forEach(p=>{
   let i=sn.length;while(i>0&&GX_HINT.test(sn[i-1].trim()))i--;
   if(i<sn.length&&(i>0||lines.length>1)){lines[lines.length-1]=sn.slice(0,i).join('').trim();out.push({l:lines.filter(Boolean)});out.push({l:[sn.slice(i).join('').trim()],h:1});}
   else out.push({l:lines,h:i===0&&sn.length&&GX_HINT.test(sn[0].trim())&&lines.length===1?1:0});});return out;}
-function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(!el)return;el.textContent='';
-  gxParas(s).forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});}
+// never too much text at once: long texts are cut into short pages (about 2 short paragraphs each)
+// that you read on with a tap or the space bar; the story waits until you have read everything
+const GX_PAGE=150;
+let gxPages=[],gxPage=0;
+function gxPaginate(s){const P=String(s).split('\n\n').filter(Boolean),out=[];let cur=[],n=0;
+  const flush=()=>{if(cur.length){out.push(cur.join('\n\n'));cur=[];n=0;}};
+  P.forEach(p=>{const L=p.replace(/\n/g,' ').length;
+    if(GX_HINT.test(p.trim())&&cur.length){cur.push(p);return;}   // a closing instruction stays with its page
+    if(L>GX_PAGE+40&&!p.includes('\n')){flush();const sn=p.match(/[^.!?]+[.!?]+[“"]?\s*|[^.!?]+$/g)||[p];let c='';
+      sn.forEach(x=>{if(c&&(c+x).length>GX_PAGE){out.push(c.trim());c='';}c+=x;});if(c.trim())cur=[c.trim()],n=c.length;return;}
+    if(cur.length&&(n+L>GX_PAGE||cur.length>=2))flush();cur.push(p);n+=L;});
+  flush();return out.length?out:[''];}
+function gxMoreLeft(){return gxPage<gxPages.length-1;}
+function gxMore(){if(!gxMoreLeft())return false;gxPage++;gxShow();try{Sfx.click(false);}catch(e){}return true;}
+function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textContent='';
+  gxParas(gxPages[gxPage]||'').forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});
+  el.classList.toggle('more',gxMoreLeft());
+  if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}}
+function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
 function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
 function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
   // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
@@ -238,6 +255,7 @@ function gxMaryIn(){gxR='in';gxT=0;av.x=116;av.y=166;av.back=true;av.target={x:1
 
 /* title and the current sentence at the top */
 const gxHud=document.createElement('div');gxHud.id='gxHud';gxHud.hidden=true;gxHud.innerHTML='<div class="gx1" id="gxT"></div><div class="gx2" id="gxL"></div>';document.body.appendChild(gxHud);
+document.getElementById('gxL').addEventListener('pointerdown',e=>{if(gxMoreLeft()){e.stopPropagation();gxMore();}});
 
 /* ---------- entering and leaving ---------- */
 function enterGx(k){
@@ -261,19 +279,20 @@ function exitGxAll(){const k=gxK&&(GX[gxK].in||gxK);gxLeave();scene='island';ent
 function gxBlocked(x,y){return !gxK||GX[gxK].blocked(x,y);}
 function gxNear(){if(!gxK)return null;let best=null,bd=1e9;for(const o of GX[gxK].things()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
 function gxUpdate(dt,t){
-  if(!gxK)return;gxT+=dt;GX[gxK].update(dt);
+  if(!gxK)return;if(!gxMoreLeft())gxT+=dt;GX[gxK].update(dt);
   const o=gxNear(),n=gxNext();
-  if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
-  {const ty=Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10))+'px';if(gxHud.style.top!==ty)gxHud.style.top=ty;}
+  const tapKey=matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste';
+  if(gxMoreLeft()&&!av.moving)setPrompt('Weiterlesen',tapKey);else if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
+  {const ty=Math.round(innerHeight-Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10)))+'px';if(gxHud.style.bottom!==ty)gxHud.style.bottom=ty;const lx=Math.round((innerWidth-gxHud.offsetWidth)/2)+'px';if(gxHud.style.left!==lx)gxHud.style.left=lx;}
 }
-function gxAct(){if(voy)return;const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
+function gxAct(){if(voy)return;if(gxMore())return;const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
   // space/E: the next step wins over whatever you happen to stand next to, unless that is one of the choices
   if(n.length===1&&(!o||o.p!==n[0].p)){gxGoNext();return;}if(o)o.a();}
 // the one obvious next step: walk there and do it (space bar, the prompt, or a tap on empty ground)
 function gxNext(){const G=gxK&&GX[gxK];if(!G||!G.next)return [];const want=G.next()||[],ths=G.things();return want.map(w=>ths.find(o=>o.p.startsWith(w))).filter(Boolean);}
 function gxGoNext(){const n=gxNext();if(n.length!==1)return false;if(av.target&&av.moving)return true;const o=n[0];if(Math.hypot(av.x-o.x,av.y-o.y)<o.r||o.r>200){o.a();return true;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return true;}
 function gxPointer(lx,ly){
-  if(!gxK)return;
+  if(!gxK)return;if(gxMore())return;
   if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
   // tapping a building or object counts, not only the spot in front of it
   for(const o of GX[gxK].things()){const b=o.box,hit=b?(lx>b[0]&&lx<b[2]&&ly>b[1]&&ly<b[3]):Math.hypot(lx-o.x,ly-o.y)<Math.max(12,o.r*.9);if(hit){const near=Math.hypot(av.x-o.x,av.y-o.y)<o.r;if(near){o.a();return;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return;}}

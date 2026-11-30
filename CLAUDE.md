@@ -41,6 +41,11 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - The sentence „Nichts wächst hier, weil man daran zieht. Es wächst, weil man regelmäßig gießt." stays as is.
 - Visitors are read-only everywhere.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction gets its own small line.
+- Never too much text at once: `gxSay` cuts texts into pages of about 150 characters (at most 2 short
+  paragraphs); the player reads on with a tap or space, and timers wait until everything is read. Write
+  short paragraphs anyway.
+- Text must stay sharp: no `translate(-50%)` centring on text boxes (half pixels blur), whole-pixel
+  positions and line heights.
 - No 1:1 copies of other people's work and no known characters.
 
 ## Privacy and security (hard rules)

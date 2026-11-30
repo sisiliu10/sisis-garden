@@ -262,7 +262,7 @@ function renderIsland(t){
       isleItems.forEach(it=>{if(it.k==='lantern')R(IX+it.x-1,IY+it.y-10,3,3,'#ffe08a');});R(IX+LH.x-4,IY+LH.y-27,9,2,'#ffe08a');}}
   wxParticles(t,wx,IY+30);wxOver(t,wx);
   placeTags(livePeers().filter(p=>p.scene==='island'),(x,y)=>[(IX+x)*S,(IY+y)*S]);
-  {const ty=Math.round((IY+20)*S)+'px';if(isleHud.style.top!==ty)isleHud.style.top=ty;}
+  {const ty=Math.round(innerHeight-(IY+20)*S)+'px';if(isleHud.style.bottom!==ty)isleHud.style.bottom=ty;}
 }
 function islandSparkTick(dt){parts.forEach(q=>{if(q.kind==='spark'){q.age+=dt;q.y+=q.vy*dt;}});parts=parts.filter(q=>q.age<q.life);}
 

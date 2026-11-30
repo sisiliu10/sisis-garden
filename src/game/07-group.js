@@ -63,7 +63,7 @@ function grpUpdate(dt){
   let sig='';roomPeers().forEach(p=>{if(!p.isMe&&p.presence&&p.presence.s==='r')sig+=p.peer+':'+(p.presence.gl||0)+',';});
   if(sig!==grpSig){const grew=grpSig&&sig.length>=grpSig.length;grpSig=sig;if(grew)grpLoad();}
   grpT+=dt;if(grpT>20){grpT=0;grpLoad();}
-  {const ty=Math.max(grpHud.offsetHeight+48,Math.round(grpOY*S-10))+'px';if(grpHud.style.top!==ty)grpHud.style.top=ty;}
+  {const ty=Math.round(innerHeight-Math.max(grpHud.offsetHeight+48,Math.round(grpOY*S-10)))+'px';if(grpHud.style.bottom!==ty)grpHud.style.bottom=ty;}
 }
 function grpAct(){const o=grpNear();if(o)o.a();}
 function grpPointer(lx,ly){

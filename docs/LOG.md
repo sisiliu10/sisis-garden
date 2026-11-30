@@ -30,5 +30,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - New thought experiment: Schrödingers Katze (crate in the middle of the island; lab with the chain
   atom, counter, hammer, vial on the wall; both cats shown at once while the box is closed; opening it is
   50/50; then Schrödinger 1935 and the many-worlds view). Island now has 8 experiments.
+- Thought experiment texts are paged (about 150 characters per page, read on with tap or space, timers
+  wait). Text boxes and HUDs sit on whole pixels (no translate(-50%)) so text is sharp; more contrast.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
