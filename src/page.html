@@ -99,11 +99,11 @@
 </div>
 
 <div class="modal" id="booksM">
-  <div class="panel">
+  <div class="panel shelfp">
     <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1;margin:0">Bookshelf</h2><button type="button" class="lockb" id="bkLock"></button></div>
     <div class="lead" id="bkLead"></div>
     <div class="tabs" id="bkTabs"></div>
-    <form id="bkAdd" autocomplete="off"><input class="inp" id="bkT" maxlength="160" placeholder="Add a book, e.g. Steppenwolf, Hesse" aria-label="Add a book"><button class="btn dark" type="submit">Add</button></form>
+    <form id="bkAdd" autocomplete="off"><input class="inp" id="bkT" maxlength="160" placeholder="Add a book, e.g. Steppenwolf, Hesse" aria-label="Add a book"><select id="bkSh" class="inp" aria-label="Shelf"><option value="currently-reading">Reading</option><option value="to-read" selected>Next up</option><option value="read">Read</option></select><button class="btn dark" type="submit">Add</button></form>
     <div id="bkList"></div>
     <div class="pfoot"><span></span><button class="btn dark" id="bkClose">Close</button></div>
   </div>
