@@ -72,35 +72,18 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(st==='bob'){r(1,4,5,8,hc);r(1,4,1,8,hd);r(0,4,1,8,O);r(1,12,5,1,O);}
   if(st==='pony'){r(1,3,2,2,hc);r(0,5,2,7,hc);r(0,5,1,7,hd);r(2,3,1,1,'#e85a7a');}
   if(st==='bun'){r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
-  // ride: sitting on the alpaca; seat: sitting on the slide, legs along o.seat=[ux,uy] (forward, down)
-  const mode=o.ride?'ride':o.seat?'seat':null;
-  if(!mode){
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
   r(5,20,2,3-bl,shade(legC,-.18));ft(5,23-bl);
   // back arm reaching forward to the rail (other phase than the front arm)
   {const hy=up?12:10,c=shade(tc,-.3);r(9,13,2,1,c);r(11,hy+1,2,1,c);r(13,hy,1,1,skd);r(13,hy-1,1,1,skd);}
-  }
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
-  if(!mode){
   // front leg: knee lifted onto the next rung on alternate steps
   if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
   // front arm
   {const hy=up?10:12;r(6,12,3,3,O);r(7,12,2,2,tc);r(8,15,3,1,O);r(9,14,2,1,tc);r(9,13,1,1,tc);r(10,hy+2,2,1,O);r(11,hy+1,1,1,tc);r(10,hy+1,1,1,tc);r(12,hy,2,2,sk);r(12,hy-1,2,1,O);r(14,hy,1,2,O);r(12,hy+2,2,1,O);}
-  }else if(mode==='ride'){
-    // near leg: thigh forward over the blanket, shin hanging down the flank
-    r(6,18,5,2,O);r(6,18,5,2,legC);r(9,19,2,5,legC);r(10,19,1,5,shade(legC,-.18));ft(9,24);
-    // arm forward, hand resting on the neck
-    r(6,12,3,3,O);r(7,12,2,2,tc);r(8,14,4,2,tc);r(8,15,4,1,td);r(12,14,2,2,sk);
-  }else{
-    const [ux,uy]=o.seat;let ex=7,ey=18;
-    for(let i=0;i<9;i++){ex=7+Math.round(i*ux);ey=18+Math.round(i*uy);r(ex,ey,2,2,legC);}
-    r(ex,ey,2,1,shade(legC,.1));ft(ex+1,ey);
-    // hands holding the edges of the chute
-    r(5,13,2,4,tc);r(5,17,2,1,sk);
-  }
   // head in profile (same 10px width as the front view), nose pokes out one pixel
   r(2,3,10,8,O);r(3,11,7,1,O);r(3,3,8,8,sk);r(11,6,1,2,sk);r(12,6,1,1,O);r(12,7,1,1,O);r(11,8,1,1,O);r(3,10,1,1,O);r(10,10,1,1,O);r(4,10,6,1,skd);
   // hair cap, back of the head, little fringe; ear sits just in front of the hair
