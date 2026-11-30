@@ -44,6 +44,9 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - Never too much text at once: `gxSay` cuts texts into pages of about 150 characters (at most 2 short
   paragraphs); the player reads on with a tap or space, and timers wait until everything is read. Write
   short paragraphs anyway.
+- Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, „Quintessenz“ (one
+  strong sentence) and „Einordnung“ (thinker, year, era on a small timeline, short context). A new
+  experiment needs its entry in `GX_ESS`.
 - Text must stay sharp: no `translate(-50%)` centring on text boxes (half pixels blur), whole-pixel
   positions and line heights.
 - No 1:1 copies of other people's work and no known characters.

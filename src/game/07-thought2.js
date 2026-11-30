@@ -36,7 +36,7 @@ Object.assign(GX,{
       if(rmStep===2)out.push({x:40,y:116,r:14,p:'Antwort rausschieben',k:'E',a:()=>{gxSay(RM_OUT[rmQ]);rmQ++;rmStep=0;gxT=0;try{Sfx.coin(false);}catch(e){}}});}
     return out;},
   update(){if(av.y>178)gxBack();
-    if(rmQ>=3&&gxT>4&&!gxSaid){gxSaid=1;gxSay('Du hast alles richtig beantwortet und nichts verstanden.\n\nJohn Searle, 1980: Ein Computer folgt auch nur Regeln. Versteht er dann etwas?\n\nViele halten dagegen: Das ganze System aus Mensch, Buch und Zimmer versteht.');}},
+    if(rmQ>=3&&gxT>4&&!gxSaid){gxSaid=1;gxSayEnd('room','Du hast alles richtig beantwortet und nichts verstanden.\n\nJohn Searle, 1980: Ein Computer folgt auch nur Regeln. Versteht er dann etwas?\n\nViele halten dagegen: Das ganze System aus Mensch, Buch und Zimmer versteht.');}},
   draw(t){
     R(0,0,GX_W,GX_H,'#6a4a30');R(32,24,168,56,'#e8d9b8');R(32,78,168,2,'#c8b898');R(32,80,168,100,'#b98a5a');for(let y=86;y<180;y+=7)R(32,y,168,1,'#a8794a');
     for(let s=0;s<2;s++){const x=s?150:40;R(x,30,42,40,'#7a4a2c');for(let r=0;r<3;r++){R(x+2,33+r*12,38,10,'#5a3420');for(let b=0;b<8;b++)R(x+3+b*5,34+r*12,4,9,['#8a2a2a','#2a4a7a','#c9962a','#3a6a3a'][(b+r+s)%4]);}}
@@ -90,7 +90,7 @@ function drawTankOut(t){
     R(x-22,40,44,30,'#2a2430');R(x-20,42,40,26,'#9cc8f1');R(x-20,56,40,12,'#86c96f');bmp('tree',x-10,62,1,'#3f8f3a');R(x+6,57,2,4,'#2a2430');R(x+6,55,2,2,'#f7d3b5');
     if(Math.floor(t*4+i)%7===0)R(x-20,42+Math.floor((t*30)%26),40,1,'#ffffff');});
   g.globalCompositeOperation='lighter';g.globalAlpha=.25;disc(116,100,30,'#1a5a4a');g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  if(gxT>7&&!gxSaid){gxSaid=1;gxSay('Descartes fragte: Was, wenn mir ein Dämon alles nur vorgaukelt? Sicher bleibt nur, dass ich zweifle, also denke.\n\nHilary Putnam machte daraus das Gehirn im Tank.');}
+  if(gxT>7&&!gxSaid){gxSaid=1;gxSayEnd('tank','Descartes fragte: Was, wenn mir ein Dämon alles nur vorgaukelt? Sicher bleibt nur, dass ich zweifle, also denke.\n\nHilary Putnam machte daraus das Gehirn im Tank.');}
 }
 
 /* ---------- Schleier des Nichtwissens ---------- */
@@ -108,7 +108,7 @@ GX.veil={t:'Schleier des Nichtwissens',in:'phil',
     return [{x:116,y:168,r:12,p:'Noch mal von vorn',k:'E',a:()=>GX.veil.start()},GX_BOAT];},
   update(){if(gxR!=='out'||!vlRole)return;
     if(gxT>3&&gxSaid===0){gxSaid=1;gxSay(vlOutcome());}
-    if(gxT>12&&gxSaid===1){gxSaid=2;gxSay('John Rawls: Gerecht sind die Regeln, die du wählen würdest, ohne zu wissen, wer du sein wirst.\n\nWer das ernst nimmt, schützt meistens die Schwächsten.');}},
+    if(gxT>12&&gxSaid===1){gxSaid=2;gxSayEnd('veil','John Rawls: Gerecht sind die Regeln, die du wählen würdest, ohne zu wissen, wer du sein wirst.\n\nWer das ernst nimmt, schützt meistens die Schwächsten.');}},
   draw(t){gxR==='in'?drawVeilIn(t):drawVeilOut(t);},
 };
 function vlDraw(){vlRole=VL_ROLES[Math.floor(Math.random()*VL_ROLES.length)];gxR='out';gxT=0;gxSaid=0;try{Sfx.door(.5);}catch(e){}
@@ -154,7 +154,7 @@ GX.beetle={t:'Der Käfer in der Schachtel',in:'phil',
     if(!out.some(o=>Math.hypot(av.x-o.x,av.y-o.y)<o.r))out.push({x:av.x,y:av.y,r:3,p:'In deine Schachtel schauen',k:'E',a:()=>{btOpen=4;btLooked=true;gxSay('In deiner Schachtel ist '+BT_IN[btMine()]+'. Das ist dein „Käfer“. Niemand sonst kann es sehen.');}});
     return out;},
   update(dt){if(btOpen>0)btOpen-=dt;
-    if(!gxSaid&&btLooked&&btTalk.filter(x=>x>0).length>=2&&btOpen<=0){gxSaid=1;gxSay('Alle sagen „Käfer“, aber niemand kann in die anderen Schachteln schauen. Vielleicht ist bei manchen gar nichts drin.\n\nWittgenstein: Ein Wort bekommt seine Bedeutung daraus, wie wir es gemeinsam benutzen.\n\nSo ist es auch mit „Schmerz“ oder „Rot“.');}},
+    if(!gxSaid&&btLooked&&btTalk.filter(x=>x>0).length>=2&&btOpen<=0){gxSaid=1;gxSayEnd('beetle','Alle sagen „Käfer“, aber niemand kann in die anderen Schachteln schauen. Vielleicht ist bei manchen gar nichts drin.\n\nWittgenstein: Ein Wort bekommt seine Bedeutung daraus, wie wir es gemeinsam benutzen.\n\nSo ist es auch mit „Schmerz“ oder „Rot“.');}},
   draw(t){drawBeetle(t);},
 };
 function btBox(x,y,open,k){x=Math.round(x);y=Math.round(y);R(x-6,y-1,12,8,'#5a3420');R(x-5,y,10,6,'#c9a26e');R(x-5,y,10,1,'#e8c896');R(x-5,y+5,10,1,'#a8814e');
@@ -182,7 +182,7 @@ GX.ship={t:'Das Schiff des Theseus',in:'phil',
   update(dt){if(av.y>190)gxBack();
     if(shN>=10&&gxStep===1&&gxT>3){gxStep=2;gxT=0;gxSay('Ein Schiffsbauer sammelt die alten Planken ein und baut daraus das Schiff wieder zusammen.');}
     if(gxStep===2){shBuilt=Math.min(1,gxT/5);if(shBuilt>=1){gxStep=3;gxT=0;gxSay('Jetzt liegen zwei Schiffe im Hafen. Welches ist das Schiff des Theseus?\nDas mit den neuen Planken oder das aus den alten?');}}
-    if(gxStep===3&&gxT>9){gxStep=4;gxSay('Plutarch hat die Geschichte erzählt, Thomas Hobbes das zweite Schiff dazuerfunden.\n\nDie Frage betrifft auch dich: Deine Zellen erneuern sich ständig. Was macht dich zu dir?');}},
+    if(gxStep===3&&gxT>9){gxStep=4;gxSayEnd('ship','Plutarch hat die Geschichte erzählt, Thomas Hobbes das zweite Schiff dazuerfunden.\n\nDie Frage betrifft auch dich: Deine Zellen erneuern sich ständig. Was macht dich zu dir?');}},
   draw(t){drawShip(t);},
 };
 function shSwap(){if(shN>=10)return;shN++;try{Sfx.click();}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:53+shN*6,y:100,vy:-8,life:.4});
@@ -272,7 +272,7 @@ GX.cat={t:'Schrödingers Katze',in:'phil',
   update(dt){if(av.y>179)gxBack();if(catOpen>0&&catOpen<1)catOpen=Math.min(1,catOpen+dt*3);
     if(catSt==='alive'){const dx=catTx-catX,dy=catTy-catY,d=Math.hypot(dx,dy);if(d>1){const sp=Math.min(d,40*dt);catX+=dx/d*sp;catY+=dy/d*sp;}
       else if(Math.random()<dt*.5){catTx=clamp(av.x+(Math.random()*60-30),40,192);catTy=clamp(av.y+(Math.random()*30-10),134,176);}}
-    if(gxStep===2&&gxT>4.5){gxStep=3;gxSay('Erwin Schrödinger erfand die Kiste 1935. Er wollte zeigen, wie seltsam es klingt, die Regeln für winzige Teilchen auf eine Katze zu übertragen.\n\nWas beim Hinschauen genau passiert, ist bis heute umstritten. In der Viele-Welten-Deutung gibt es beide Katzen, nur in verschiedenen Welten.');}},
+    if(gxStep===2&&gxT>4.5){gxStep=3;gxSayEnd('cat','Erwin Schrödinger erfand die Kiste 1935. Er wollte zeigen, wie seltsam es klingt, die Regeln für winzige Teilchen auf eine Katze zu übertragen.\n\nWas beim Hinschauen genau passiert, ist bis heute umstritten. In der Viele-Welten-Deutung gibt es beide Katzen, nur in verschiedenen Welten.');}},
   draw(t){drawCatLab(t);},
 };
 GX.cat.next=()=>gxStep===0?['Zur Kiste']:gxStep===1?['Die Kiste öffnen']:gxStep>=3?['Noch mal','Zurück zur Insel']:[];

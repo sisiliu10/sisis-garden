@@ -1057,3 +1057,15 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #booksM .shelf.drop .srow{outline:3px dashed #c98a1e;outline-offset:2px;background-color:rgba(242,201,76,.12)}
 .bk3.bkfrom{opacity:.3}
 .bk3.bkghost{transition:none!important;will-change:transform;filter:drop-shadow(4px 6px 0 rgba(42,36,48,.25));cursor:grabbing}
+
+#gxHud .gx2.ess{background:#fff3c4;box-shadow:3px 3px 0 #c98a1e}
+#gxHud .gx2 p.lab{font-family:Silkscreen,monospace;font-size:11px;line-height:14px;letter-spacing:1px;text-transform:uppercase;color:#a0682e;margin:0 0 6px}
+#gxHud .gx2 p.qs{font-size:20px;line-height:27px;font-weight:700;margin:0}
+#gxHud .gx2 p.who{font-weight:700;margin-top:0}
+#gxHud .gx2 .tl{position:relative;display:flex;margin:4px 0 12px;border:2px solid var(--ink);height:22px}
+#gxHud .gx2 .tl span{flex:1;font-size:11px;line-height:18px;text-align:center;color:#5d5566;white-space:nowrap;overflow:hidden}
+#gxHud .gx2 .tl span:nth-child(odd){background:#f3e2a6}
+#gxHud .gx2 .tl span+span{border-left:2px solid var(--ink)}
+#gxHud .gx2 .tl span.on{background:#e8443a;color:#fff;font-weight:700}
+#gxHud .gx2 .tl{margin-top:14px}
+#gxHud .gx2 .tl i{position:absolute;top:-11px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid #e8443a;border-bottom:0}

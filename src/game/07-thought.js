@@ -159,7 +159,7 @@ const GX={
   update(dt){
     if(gxR==='in'){if(gxStep===0){av.back=true;av.target=null;}
       if(gxStep===1&&gxT>5&&!gxSaid){gxSaid=1;gxSay('Siehst du das Licht rechts oben? Folge dem Pfeil durch den Gang nach draußen.');}
-      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSay('Platon meint: Wer zurückkommt, dem glauben die anderen nicht.\n\nFolge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
+      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSayEnd('cave','Platon meint: Wer zurückkommt, dem glauben die anderen nicht.\n\nFolge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
       if(av.y<22&&av.x>176)gxCaveOut();}
     else{if(gxBlind>0)gxBlind=Math.max(0,gxBlind-dt/5);
       if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar.\n\nBei Platon steht sie für das Gute.');}
@@ -178,7 +178,7 @@ const GX={
   update(dt){
     if(gxR==='in'){if(av.y>181)gxMaryOut();}
     else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Hast du gerade etwas Neues gelernt?\n\nFrank Jackson meinte 1982: ja. Dann wäre nicht alles Wissen physikalisch.');}
-      if(gxAsked===true&&gxT>12){gxAsked=2;gxSay('Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht.\n\nUnd Jackson hat seine Meinung später selbst geändert.');}}},
+      if(gxAsked===true&&gxT>12){gxAsked=2;gxSayEnd('mary','Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht.\n\nUnd Jackson hat seine Meinung später selbst geändert.');}}},
   draw(t){gxR==='in'?drawMaryIn(t):drawMaryOut(t);},
  },
  pd:{t:'Gefangenendilemma',in:'econ',
@@ -198,7 +198,7 @@ const GX={
     :[{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){if(gxR==='in'&&av.x>203&&av.y>170)sunkLeave();
     if(gxStep===1&&gxT>6){gxStep=2;gxSay('Die 15 € sind weg, egal ob du bleibst oder gehst. Jetzt bezahlst du zusätzlich mit deiner Zeit.');}
-    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSay('Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt.\n\nWas schon investiert ist, ist kein Grund weiterzumachen.');}},
+    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSayEnd('sunk','Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt.\n\nWas schon investiert ist, ist kein Grund weiterzumachen.');}},
   draw(t){gxR==='in'?drawSunkIn(t):drawSunkOut(t);},
  },
  pa:{t:'Prinzipal-Agent',in:'econ',
@@ -232,10 +232,38 @@ function gxPaginate(s){const P=String(s).split('\n\n').filter(Boolean),out=[];le
 function gxMoreLeft(){return gxPage<gxPages.length-1;}
 function gxMore(){if(!gxMoreLeft())return false;gxPage++;gxShow();try{Sfx.click(false);}catch(e){}return true;}
 function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textContent='';
+  const pg=gxPages[gxPage];el.classList.toggle('ess',!!(pg&&typeof pg==='object'));
+  if(pg&&typeof pg==='object'){const lab=document.createElement('p');lab.className='lab';lab.textContent=pg.q?'Quintessenz':'Einordnung';el.appendChild(lab);
+    if(pg.q){const q=document.createElement('p');q.className='qs';q.textContent=pg.q;el.appendChild(q);}
+    else{const tl=document.createElement('div');tl.className='tl';const pos=gxEraPos(pg.yr),on=Math.min(GX_ERAS.length-1,Math.floor(pos*GX_ERAS.length));GX_ERAS.forEach(([n],i)=>{const s=document.createElement('span');s.textContent=n;if(i===on)s.className='on';tl.appendChild(s);});
+      const mk=document.createElement('i');mk.style.left=Math.round(pos*100)+'%';tl.appendChild(mk);el.appendChild(tl);
+      const w=document.createElement('p');w.className='who';w.textContent=pg.who;el.appendChild(w);const e=document.createElement('p');e.textContent=pg.e;el.appendChild(e);}
+    el.classList.toggle('more',gxMoreLeft());if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}return;}
   gxParas(gxPages[gxPage]||'').forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});
   el.classList.toggle('more',gxMoreLeft());
   if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}}
 function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
+/* the end of every experiment: what it comes down to, and where it sits in the history of ideas */
+const GX_ESS={
+  cave:{q:'Was wir für die Wirklichkeit halten, kann nur ihr Schatten sein.',yr:-375,who:'Platon, Politeia, um 375 v. Chr.',e:'Grundstein der westlichen Philosophie: der Unterschied zwischen Schein und Sein. Daraus wurde Platons Ideenlehre.'},
+  room:{q:'Regeln befolgen ist nicht dasselbe wie verstehen.',yr:1980,who:'John Searle, 1980',e:'Philosophie des Geistes im Computerzeitalter. Eine Antwort auf den Turing-Test von 1950, heute zentral in der Debatte über KI.'},
+  mary:{q:'Alles über etwas wissen ist nicht dasselbe, wie es zu erleben.',yr:1982,who:'Frank Jackson, 1982',e:'Ein Argument gegen den Physikalismus, also die Idee, dass alles Physik ist. Teil der großen Debatte über das Bewusstsein.'},
+  tank:{q:'Sicher ist nur: Wer zweifelt, denkt. Und wer denkt, existiert.',yr:1641,who:'René Descartes, 1641; Hilary Putnam, 1981',e:'Mit Descartes beginnt die Philosophie der Neuzeit: Erst der Zweifel, dann Gewissheit. Putnam holte die Frage ins Zeitalter der Hirnforschung.'},
+  veil:{q:'Gerecht ist, was du auch wählen würdest, wenn du nicht weißt, wer du sein wirst.',yr:1971,who:'John Rawls, Eine Theorie der Gerechtigkeit, 1971',e:'Belebte die politische Philosophie neu. Steht in der Tradition des Gesellschaftsvertrags von Hobbes, Locke und Rousseau.'},
+  ship:{q:'Was dich ausmacht, steckt vielleicht nicht im Material, sondern im Zusammenhang.',yr:100,who:'Plutarch, um 100 n. Chr.; Thomas Hobbes, 1655',e:'Eine der ältesten Fragen nach Identität. Heute geht es um uns selbst: Bleibt ein Mensch derselbe, wenn sich alles an ihm erneuert?'},
+  beetle:{q:'Wörter bedeuten, wofür wir sie gemeinsam benutzen, nicht was jeder für sich im Kopf hat.',yr:1953,who:'Ludwig Wittgenstein, Philosophische Untersuchungen, 1953',e:'Ein Wendepunkt der Sprachphilosophie: Bedeutung entsteht im Gebrauch. Eine Sprache, die nur einer versteht, kann es nicht geben.'},
+  cat:{q:'Wann aus vielen Möglichkeiten eine Wirklichkeit wird, ist bis heute offen.',yr:1935,who:'Erwin Schrödinger, 1935',e:'Hier trifft Physik auf Philosophie: der Streit um die Deutung der Quantenmechanik. Einstein stand auf Schrödingers Seite.'},
+  pd:{q:'Was für jeden einzeln klug ist, kann für alle zusammen schlecht sein.',yr:1950,who:'Flood, Dresher und Tucker, 1950',e:'Der Anfang der Spieltheorie im Alltag. Erklärt Wettrüsten, Preiskämpfe und warum Klimaschutz so schwer ist.'},
+  sunk:{q:'Was schon weg ist, sollte nicht entscheiden. Nur was noch kommt.',yr:1980,who:'Richard Thaler und Daniel Kahneman, um 1980',e:'Verhaltensökonomie: Menschen entscheiden oft anders, als die klassische Ökonomie annimmt. Kahneman bekam dafür 2002 den Nobelpreis.'},
+  pa:{q:'Wer für dich arbeitet, verfolgt eigene Ziele, außer die Anreize passen.',yr:1976,who:'Michael Jensen und William Meckling, 1976',e:'Grundlage der modernen Unternehmensführung. Den Gedanken hatte schon Adam Smith 1776: Angestellte Manager achten weniger aufs fremde Geld.'},
+};
+const GX_ERAS=[['Antike',-800,500],['Mittelalter',500,1500],['Neuzeit',1500,1800],['Moderne',1800,1950],['Heute',1950,2030]];
+function gxSayEnd(k,s){gxSay(s);const E=GX_ESS[k];if(!E)return;
+  // a closing instruction ("Folge dem Pfeil …") comes after the two cards, so it is the last thing you read
+  let tail=null;const last=gxPages[gxPages.length-1],ps=String(last).split('\n\n');
+  if(ps.length>1&&GX_HINT.test(ps[ps.length-1].trim())){tail=ps.pop();gxPages[gxPages.length-1]=ps.join('\n\n');}
+  gxPages.push({q:E.q},{e:E.e,yr:E.yr,who:E.who});if(tail)gxPages.push(tail);gxShow();}
+function gxEraPos(y){for(let i=0;i<GX_ERAS.length;i++){const [,a,b]=GX_ERAS[i];if(y<b||i===GX_ERAS.length-1)return (i+clamp((y-a)/(b-a),0,1))/GX_ERAS.length;}return 1;}
 function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
 function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
   // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
@@ -389,7 +417,7 @@ function pdPlay(me){if(pdRound>=5)return;const kim=pdLast===null?0:pdLast;const 
   const w=['schweigst','verrätst'],wk=['schweigt','verrät'];
   let s='Runde '+pdRound+': Du '+w[me]+', Kim '+wk[kim]+'. Du kriegst '+y[0]+(y[0]===1?' Jahr':' Jahre')+', Kim '+y[1]+'.';
   if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'.\n\nEinmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser.\n\nKim macht einfach, was du in der Runde davor gemacht hast.';
-  gxSay(s);}
+  if(pdRound>=5)gxSayEnd('pd',s);else gxSay(s);}
 function drawPd(t){
   R(0,0,GX_W,GX_H,'#55565e');
   [[16,'#b9b2a6'],[124,'#a9a296']].forEach(([x,c])=>{R(x,92,92,92,c);for(let y=96;y<184;y+=8)R(x,y,92,1,shade(c,-.06));R(x,86,92,8,'#6f737c');});
@@ -432,7 +460,7 @@ function drawSunkOut(t){
 const PA_PL=[[50,120],[82,120],[114,120],[146,120],[178,120],[82,152]];
 let paPay='fix',paPl=[],paA={x:110,y:120,tx:110,ty:120,nap:0};
 function paSwitch(){paPay=paPay==='fix'?'bloom':'fix';try{Sfx.click();}catch(e){}
-  gxSay(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele.\n\nAchte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
+  (paPay==='bloom'?(x=>gxSayEnd('pa',x)):gxSay)(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele.\n\nAchte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
 function paUpdate(dt){
   for(let i=0;i<paPl.length;i++)paPl[i]=Math.max(0,paPl[i]-dt*.035);
   const watched=Math.hypot(av.x-paA.x,av.y-paA.y)<64,work=paPay==='bloom'||watched;

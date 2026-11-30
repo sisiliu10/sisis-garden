@@ -35,5 +35,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Book descriptions: on opening a book without one, Open Library's text is fetched and the agents function
   (kind 'book', 40 per person per day) turns it into 2 or 3 German sentences; without the AI the Open
   Library text is shown shortened. Needs a deploy of functions/agents.
+- Every experiment (8 philosophy, 3 economics) now ends with a highlighted „Quintessenz“ card and an
+  „Einordnung“ card with thinker, year and an era timeline (Antike to Heute). Closing instructions come last.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
