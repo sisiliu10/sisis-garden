@@ -261,7 +261,7 @@ function drawCatLab(t){
   if(catSt==='alive')list.push({y:catY,d:()=>drawCatPx(catX,catY,Math.hypot(catTx-catX,catTy-catY)>1?'walk':'sit',t,catTx<catX?-1:1)});
   gxPeople(t,list);
 }
-function catOpenBox(){if(catOpen>0)return;catOpen=.01;gxStep=2;gxT=0;gxSaid=0;catSt=Math.random()<.5?'alive':'dead';catX=116;catY=120;catTx=150;catTy=146;try{Sfx.door(.4);}catch(e){}
+function catOpenBox(){if(catOpen>0)return;catOpen=.01;shake(1,.35);gxStep=2;gxT=0;gxSaid=0;catSt=Math.random()<.5?'alive':'dead';catX=116;catY=120;catTx=150;catTy=146;try{Sfx.door(.4);}catch(e){}
   gxSay(catSt==='alive'?'Die Katze lebt! Sie springt aus der Kiste und schaut dich vorwurfsvoll an.':'Das Fläschchen ist zerbrochen. Diesmal hat es die Katze nicht geschafft.');}
 GX.cat={t:'Schrödingers Katze',in:'phil',
   env(){return {c:'#2e2a38'};},
@@ -327,7 +327,7 @@ GX.swan={t:'Schwarzer Schwan',in:'econ',
   blocked(x,y){const dx=(x-116)/62,dy=(y-118)/26;return !(x>24&&x<208&&y>86&&y<186)||dx*dx+dy*dy<1||(Math.abs(x-184)<6&&y>146&&y<156);},
   things(){const out=[GX_BOAT];if(swStep===0)out.push({x:184,y:162,r:14,p:'Schwäne zählen',k:'E',a:()=>{swN++;try{Sfx.click();}catch(e){}
       if(swN<3)gxSay(swN===1?'1.000 weiße Schwäne. Je mehr du siehst, desto sicherer wirst du.':'2.000 weiße Schwäne. Die Regel scheint bombenfest.');
-      else{swStep=1;gxT=0;swBlack=.01;try{Sfx.splash(false,.3);}catch(e){}gxSay('3.000 … Moment. Da hinten schwimmt ein schwarzer Schwan.\n\nEin einziger reicht, und die Regel ist widerlegt. So ging es Europäern 1697 in Australien.');}}});
+      else{swStep=1;gxT=0;swBlack=.01;shake(1.5,.5);try{Sfx.splash(false,.3);}catch(e){}gxSay('3.000 … Moment. Da hinten schwimmt ein schwarzer Schwan.\n\nEin einziger reicht, und die Regel ist widerlegt. So ging es Europäern 1697 in Australien.');}}});
     return out;},
   update(dt){if(swBlack>0&&swBlack<1)swBlack=Math.min(1,swBlack+dt*.25);
     if(swStep===1&&gxT>3){swStep=2;gxT=0;gxSay('Nassim Taleb nennt das einen Schwarzen Schwan: selten, von niemandem erwartet, mit riesiger Wirkung. Hinterher hält man es für vorhersehbar.\n\nBeispiele: das Internet, die Finanzkrise 2008, Corona.');}

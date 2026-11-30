@@ -23,9 +23,15 @@ const Lofi=(()=>{
   let ctx=null,out=null,on=false,timer=null,step=0,nextT=0,bar=0,noiseBuf=null,vinyl=null;
   const BPM=72,S16=60/BPM/4;
   const mtof=m=>440*Math.pow(2,(m-69)/12);
-  const CH=[[53,57,60,64,67],[52,55,59,62,66],[50,53,57,60,64],[48,52,55,59,62]];
-  const BASS=[41,40,38,36];
-  const PENTA=[72,74,76,79,81,84];
+  // every place has its own little tune: chords, bass and the notes the melody picks from
+  const MOODS={garden:[[[53,57,60,64,67],[52,55,59,62,66],[50,53,57,60,64],[48,52,55,59,62]],[41,40,38,36],[72,74,76,79,81,84]],
+    home:[[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]],[36,33,29,31],[72,74,76,79,81]],
+    sea:[[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]],[38,35,31,33],[74,76,78,81,83,86]],
+    phil:[[[45,52,57,60,64],[41,48,53,57,60],[38,45,50,53,57],[40,47,52,56,59]],[33,29,26,28],[69,72,74,76,79,81]],
+    econ:[[[41,48,53,57,60],[43,50,55,58,62],[45,52,57,60,64],[48,55,60,64,67]],[29,31,33,36],[72,74,77,79,81,84]],
+    cave:[[[40,47,52,55,59],[40,47,52,55,59],[38,45,50,53,57],[36,43,48,52,55]],[28,28,26,24],[64,67,69,71,74]]};
+  let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
+  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
@@ -78,7 +84,7 @@ const Lofi=(()=>{
     out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setTargetAtTime(0,ctx.currentTime,.2);
     setTimeout(()=>{if(!on){clearInterval(timer);timer=null;}},900);
   }
-  return {start,stop,get on(){return on;}};
+  return {start,stop,mood,get on(){return on;}};
 })();
 let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off';}catch(e){}
 const bMusic=document.getElementById('bMusic');

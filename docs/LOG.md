@@ -55,6 +55,11 @@ Newest on top. A few lines per session: built, decided, assumed.
   sway; menus get a walnut frame, cream inset, dusty pink corner studs. Palette in PAL.
 - Fix: the garden list loaded gardens/% with a 500-row limit, and the sub-docs (gardens/<id>/x/…) filled it,
   so some gardens were missing (Focus in the friend search). Now only top-level docs are fetched.
+- Game feel (12-juice.js): pixel portraits of the speaker next to every text box (owl guide by default,
+  thinkers built from face parts), typewriter text with a soft blip (tap shows all, timers wait), title
+  ribbon when entering a place (permanent titles hidden), iris opening around the avatar, shake on surprises
+  (black swan, cat box), sparkles over usable things, squash on landing, own tune per place (Lofi.mood)
+  and ambience: waves on the islands, fire in the cave, birds in the garden by day.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

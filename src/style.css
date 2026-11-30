@@ -1094,3 +1094,20 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .modal .panel h2{color:#4a2e20}
 .modal .panel .btn.dark{background:#6b4430;border-color:#4a2e20}
 .modal .panel .btn:not(.dark):hover{background:#ece4f2}
+
+/* ---- game feel: portraits, typewriter, title card ---- */
+#gxHud .gx1{display:none}
+#isleHud .ih1{display:none}
+#gxHud .gx2 canvas.pt{float:left;width:48px;height:48px;margin:2px 12px 2px 0;image-rendering:pixelated;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.2)}
+#gxHud .gx2 p{overflow:hidden}
+#gxHud .gx2 .twh{visibility:hidden}
+@media (max-width:560px){#gxHud .gx2 canvas.pt{width:40px;height:40px;margin-right:10px}}
+#tcard{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;max-width:calc(100vw - 24px);top:38vh;z-index:7;display:flex;align-items:stretch;pointer-events:none;opacity:0}
+#tcard[hidden]{display:none}
+#tcard b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:30px;font-weight:700;color:#fbf1dc;background:#b97a8c;padding:4px 18px;border-top:3px solid #4a2e20;border-bottom:3px solid #4a2e20;text-shadow:2px 2px 0 #4a2e20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcard .rb{width:16px;position:relative;margin-top:8px;margin-bottom:-8px;background:#8f5f70;border-top:3px solid #4a2e20;border-bottom:3px solid #4a2e20}
+#tcard .rb.l{border-left:3px solid #4a2e20;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,8px 50%)}
+#tcard .rb.r{border-right:3px solid #4a2e20;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
+#tcard.go{animation:tcard 2.9s steps(1,end) forwards}
+@keyframes tcard{0%{opacity:0;transform:translateY(-12px)}6%{opacity:.5;transform:translateY(-6px)}12%{opacity:1;transform:translateY(0)}84%{opacity:1;transform:translateY(0)}90%{opacity:.5;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-12px)}}
+@media (max-width:560px){#tcard{top:40vh}#tcard b{font-size:18px;line-height:26px;padding:3px 12px}}

@@ -230,7 +230,7 @@ function gxPaginate(s){const P=String(s).split('\n\n').filter(Boolean),out=[];le
     if(cur.length&&(n+L>GX_PAGE||cur.length>=2))flush();cur.push(p);n+=L;});
   flush();return out.length?out:[''];}
 function gxMoreLeft(){return gxPage<gxPages.length-1;}
-function gxMore(){if(!gxMoreLeft())return false;gxPage++;gxShow();try{Sfx.click(false);}catch(e){}return true;}
+function gxMore(){if(gxTyping){gxTypeFinish();return true;}if(!gxMoreLeft())return false;gxPage++;gxShow();try{Sfx.click(false);}catch(e){}return true;}
 function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textContent='';
   const pg=gxPages[gxPage];el.classList.toggle('ess',!!(pg&&typeof pg==='object'));
   if(pg&&typeof pg==='object'){const lab=document.createElement('p');lab.className='lab';lab.textContent=pg.q?'Quintessenz':'Einordnung';el.appendChild(lab);
@@ -238,10 +238,12 @@ function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textC
     else{const tl=document.createElement('div');tl.className='tl';const pos=gxEraPos(pg.yr),on=Math.min(GX_ERAS.length-1,Math.floor(pos*GX_ERAS.length));GX_ERAS.forEach(([n],i)=>{const s=document.createElement('span');s.textContent=n;if(i===on)s.className='on';tl.appendChild(s);});
       const mk=document.createElement('i');mk.style.left=Math.round(pos*100)+'%';tl.appendChild(mk);el.appendChild(tl);
       const w=document.createElement('p');w.className='who';w.textContent=pg.who;el.appendChild(w);const e=document.createElement('p');e.textContent=pg.e;el.appendChild(e);}
-    el.classList.toggle('more',gxMoreLeft());if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}return;}
+    el.classList.toggle('more',gxMoreLeft());if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,pg);return;}
   gxParas(gxPages[gxPage]||'').forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});
   el.classList.toggle('more',gxMoreLeft());
-  if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}}
+  if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,gxPages[gxPage]);}
+// a portrait of whoever speaks, then the text types itself
+function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(cv);gxTypeStart(el);}
 function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
 /* the end of every experiment: what it comes down to, and where it sits in the history of ideas */
 const GX_ESS={
@@ -285,7 +287,7 @@ function gxMaryIn(){gxR='in';gxT=0;av.x=116;av.y=166;av.back=true;av.target={x:1
 
 /* title and the current sentence at the top */
 const gxHud=document.createElement('div');gxHud.id='gxHud';gxHud.hidden=true;gxHud.innerHTML='<div class="gx1" id="gxT"></div><div class="gx2" id="gxL"></div>';document.body.appendChild(gxHud);
-document.getElementById('gxL').addEventListener('pointerdown',e=>{if(gxMoreLeft()){e.stopPropagation();gxMore();}});
+document.getElementById('gxL').addEventListener('pointerdown',e=>{if(gxTyping||gxMoreLeft()){e.stopPropagation();gxMore();}});
 
 /* ---------- entering and leaving ---------- */
 function enterGx(k){
@@ -309,7 +311,7 @@ function exitGxAll(){const k=gxK&&(GX[gxK].in||gxK);gxLeave();scene='island';ent
 function gxBlocked(x,y){return !gxK||GX[gxK].blocked(x,y);}
 function gxNear(){if(!gxK)return null;let best=null,bd=1e9;for(const o of GX[gxK].things()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
 function gxUpdate(dt,t){
-  if(!gxK)return;if(!gxMoreLeft())gxT+=dt;GX[gxK].update(dt);
+  if(!gxK)return;if(!gxMoreLeft()&&!gxTyping)gxT+=dt;GX[gxK].update(dt);
   const o=gxNear(),n=gxNext();
   const tapKey=matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste';
   if(gxMoreLeft()&&!av.moving)setPrompt('Weiterlesen',tapKey);else if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
