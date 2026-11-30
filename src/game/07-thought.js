@@ -144,21 +144,27 @@ const GX={
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>exitGx()}]);},
   update(){if(av.y>hubIsle().jy+31)exitGx();},draw(t){drawHub(t,this.places,'#c9e07a');}},
  cave:{t:'Platons Höhle',in:'phil',
-  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.');},
+  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt. Tipp irgendwo hin oder drück E, um dich umzudrehen.');},
   blocked(x,y){
     if(gxR==='in'){if(gxStep===0)return true;
-      const floor=(x>14&&x<170&&y>90&&y<192)||(x>178&&x<206&&y>14&&y<192)||(x>160&&x<206&&y>150&&y<192);if(!floor)return true;
+      const floor=(x>14&&x<180&&y>90&&y<192)||(x>178&&x<206&&y>14&&y<192)||(x>160&&x<206&&y>150&&y<192);if(!floor)return true;
       if(x>22&&x<166&&y>129&&y<140)return true;if(Math.hypot(x-94,(y-176)*1.4)<9)return true;
       return [50,74,122,146].some(px=>Math.abs(x-px)<5&&y>112&&y<120);}
     return x<8||x>GX_W-8||y<70||y>194||(x<70&&y>176);},
-  things(){return gxR==='in'?(gxStep===0?[{x:98,y:118,r:40,p:'Umdrehen',k:'E',a:()=>gxCaveTurn()}]:[{x:98,y:116,r:40,p:'Mit den anderen reden',k:'E',a:()=>gxCaveTalk()}])
-    :[{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
+  things(){if(gxR==='in'){if(gxStep===0)return [{x:98,y:118,r:40,p:'Umdrehen',k:'E',a:()=>gxCaveTurn()}];
+      // the passage up to the light: tap anywhere in it to walk up
+      const up={x:190,y:122,r:14,box:[172,10,210,192],p:'Dem Licht folgen',k:'↑',a:()=>{av.target={x:192,y:16};}};
+      return [{x:98,y:116,r:40,p:'Mit den anderen reden',k:'E',a:()=>gxCaveTalk()},up];}
+    return [{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(gxStep===0){av.back=true;av.target=null;}
-      if(gxStep===1&&gxT>7&&!gxSaid){gxSaid=1;gxSay('Rechts führt ein Gang nach oben. Von dort kommt Licht.');}
+      if(gxStep===1&&gxT>5&&!gxSaid){gxSaid=1;gxSay('Siehst du das Licht rechts oben? Folge dem Pfeil durch den Gang nach draußen.');}
+      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSay('Platon meint: Wer zurückkommt, dem glauben die anderen nicht. Folge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
       if(av.y<22&&av.x>176)gxCaveOut();}
     else{if(gxBlind>0)gxBlind=Math.max(0,gxBlind-dt/5);
-      if(gxStep===2&&gxT>9){gxStep=3;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar. Bei Platon steht sie für das Gute.');}}},
+      if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar. Bei Platon steht sie für das Gute.');}
+      if(gxStep===3&&gxT>8){gxStep=3.5;gxSay('Und die anderen da unten? Geh zurück in die Höhle (Pfeil) und erzähl es ihnen.');}}
+    gxGuide=caveGuide();},
   draw(t){gxR==='in'?drawCaveIn(t):drawCaveOut(t);},
  },
  mary:{t:'Marys Zimmer',in:'phil',
@@ -206,10 +212,22 @@ const GX={
 };
 function gxSay(s){gxLine=s;const el=document.getElementById('gxL');if(el)el.textContent=s;}
 function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
-function gxCaveOut(){gxR='out';gxStep=2;gxT=0;gxBlind=1;av.x=116;av.y=180;av.back=true;av.target={x:116,y:160};try{Sfx.door(.5);}catch(e){}gxSay('Das Licht blendet. Erst nach und nach erkennst du die Dinge selbst, nicht nur ihre Schatten.');}
-function gxCaveIn(){gxR='in';gxStep=4;gxT=0;gxBlind=0;av.x=192;av.y=30;av.target={x:190,y:60};try{Sfx.door(.4);}catch(e){}gxSay('Hier unten siehst du jetzt fast nichts mehr. Deine Augen sind ans Licht gewöhnt.');}
+// where the arrow points next
+let gxGuide=null;
+function caveGuide(){
+  if(gxR==='in'){if(gxStep===0)return null;if(gxStep===4)return gxSaid>=1?null:{x:98,y:96};return av.x>178?{x:192,y:26}:{x:190,y:116};}
+  if(gxStep<3||gxBlind>.2)return null;if(gxStep===3)return {x:190,y:46};if(gxStep===3.5)return {x:116,y:176};return {x:40,y:154};}
+function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
+  // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
+  g.globalCompositeOperation='lighter';g.globalAlpha=.35+.15*Math.sin(t*5);disc(x,y-10,9,'#5a4a10');g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  const rows=['..###..','..#a#..','..#a#..','..#a#..','###a###','#aaaaa#','.#aaa#.','..#a#..','...#...'];
+  rows.forEach((r,j)=>{for(let i=0;i<7;i++){const c=r[i];if(c==='.')continue;R(x-7+i*2,y-19+j*2,2,2,c==='a'?'#f2c94c':'#2a2430');}});
+  R(x-1,y-17,2,6,'#fff3b0');}
+function gxCaveOut(){const again=gxStep>=5;gxR='out';gxStep=again?6:2;gxT=0;gxBlind=again?.4:1;av.x=116;av.y=180;av.back=true;av.target={x:116,y:160};try{Sfx.door(.5);}catch(e){}
+  gxSay(again?'Wieder im Licht. Das Floß links bringt dich zurück zur Insel.':'Das Licht blendet. Erst nach und nach erkennst du die Dinge selbst, nicht nur ihre Schatten.');}
+function gxCaveIn(){gxR='in';gxStep=4;gxT=0;gxBlind=0;gxSaid=0;av.x=192;av.y=30;av.target={x:190,y:60};try{Sfx.door(.4);}catch(e){}gxSay('Hier unten siehst du jetzt fast nichts mehr. Deine Augen sind ans Licht gewöhnt.');}
 function gxCaveTalk(){const L=gxStep>=4?['„Draußen soll es schöner sein? Du bist doch blind zurückgekommen.“','„Die Schatten sind echt. Was willst du?“','„Bleib hier. Draußen tut es nur weh.“']:['„Psst. Gleich kommt wieder der Vogel.“','„Ich wette, als Nächstes kommt das Pferd.“'];
-  gxSay(L[(gxSaid++)%L.length]+(gxStep>=4?' Platon meint: Wer zurückkommt, dem glaubt man nicht.':''));}
+  gxSay(L[(gxSaid++)%L.length]);gxT=0;}
 const GX_FACTS=['Rotes Licht hat eine Wellenlänge um 700 Nanometer.','In der Netzhaut reagieren vor allem die L-Zapfen darauf.','Das Signal läuft über den Sehnerv bis in den visuellen Kortex.','Du kennst jede physikalische Tatsache über Farbe. Alles.'];
 function gxMaryRead(){gxSay(GX_FACTS[gxFact%GX_FACTS.length]);gxFact++;try{Sfx.click();}catch(e){}}
 function gxMaryOut(){if(gxR!=='in')return;gxR='out';gxT=0;gxColor=0;av.x=116;av.y=108;av.back=false;av.target={x:116,y:130};try{Sfx.door(.5);}catch(e){}gxSay('Zum ersten Mal siehst du Rot.');}
@@ -265,7 +283,7 @@ const GX_PRIS=[{x:50,l:{skin:'#eab892',hair:'short',hairColor:'#3b2a22',top:'#9a
 const GX_CARRY=['bird','horse','tree','vase'];
 function drawCaveIn(t){
   R(0,0,GX_W,GX_H,'#1a1418');
-  R(14,88,156,104,'#4a3a34');R(178,14,28,178,'#4a3a34');R(160,150,46,42,'#4a3a34');
+  R(14,88,166,104,'#4a3a34');R(178,14,28,178,'#4a3a34');R(160,150,46,42,'#4a3a34');
   const r=rng(5);for(let i=0;i<120;i++){const x=Math.floor(r()*GX_W),y=Math.floor(r()*GX_H);R(x,y,2,1,'#3a2e2c');}
   // the wall the prisoners stare at, lit by the fire
   R(16,28,150,56,'#7a6250');R(16,28,150,2,'#8f775f');R(16,82,150,2,'#5e4a3e');
@@ -431,6 +449,7 @@ function renderGx(t){
   paintEnv(gxEnv(),gxOX,gxOY,t);
   g.save();g.translate(gxOX,gxOY);
   GX[gxK].draw(t);
+  if(gxK==='cave'&&gxGuide)drawGuide(gxGuide.x,gxGuide.y,t);
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   g.restore();
   placeTags(gxPeers(),(x,y)=>[(gxOX+x)*S,(gxOY+y)*S]);
