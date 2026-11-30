@@ -216,8 +216,6 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 function resize(){
   const vw=innerWidth, vh=innerHeight;
   S=Math.min(vw/CW,vh/CH);
-  // inside the cottage the room is zoomed in to fill the screen (minus the buttons on top and the chat bar below)
-  if(scene==='house'&&typeof RW!=='undefined')S=Math.max(S,Math.min(vw/(RW+8),(vh-168)/(RH+12)));
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';

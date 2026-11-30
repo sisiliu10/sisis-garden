@@ -5,7 +5,7 @@
 // hops and wags when you pet it, and looks sad when nobody petted it for a while.
 const dogImg=new Image();dogImg.src=DOG_SHEET;
 const shiba={x:60,y:140,tx:60,ty:140,dir:-1,mode:'idle',next:0,t:0,hop:0,heart:0,wagT:0,eatT:0,after:null,run:false};
-const BOWL={x:46,y:160};
+const BOWL={x:46,y:200};
 function shibaHere(){return scene==='house'&&(visiting?visiting.id===OWNER_ID:(isOwner||myId===OWNER_ID));}
 function dogKey(k){return 'shiba-'+k+'-'+(myId||'me');}
 function dogGet(k){try{return localStorage.getItem(dogKey(k));}catch(e){return null;}}

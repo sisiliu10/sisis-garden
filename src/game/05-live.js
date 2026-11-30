@@ -34,7 +34,7 @@ function bedSleepers(){
   const L=livePeers().filter(p=>p.scene==='house'&&p.nap).map(p=>({id:p.id,look:p.look}));
   if(napping)L.push({id:myPeer(),look:me().look,me:true});
   L.sort((a,b)=>String(a.id)<String(b.id)?-1:1);
-  const two=L.slice(0,2);two.forEach((z,i)=>z.x=two.length===1?139:(i?147:131));return two;
+  const two=L.slice(0,2);two.forEach((z,i)=>z.x=(two.length===1?139:(i?147:131))+(typeof HDX!=='undefined'?HDX:0));return two;
 }
 function livePeers(){
   if(!room) return [];
