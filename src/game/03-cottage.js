@@ -191,7 +191,7 @@ function renderHouse(t){
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       disc(178,142,6,'#3c8a3a');disc(173,144,4,'#4f9e43');disc(183,143,4,'#4f9e43');disc(178,137,4,'#58a84a');R(176,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
-    {y:napping?91:av.y,d:()=>{
+    {y:napping?94:av.y,d:()=>{
       if(napping){ // in bed: head on the pillow, eyes closed, body under the blanket; a friend can lie down next to you
         bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         const br=Math.sin(t*1.6)>0?1:0;
@@ -203,7 +203,7 @@ function renderHouse(t){
     {y:shibaHere()?BOWL.y:-99,d:()=>{if(shibaHere())drawBowl();}},
     {y:shibaHere()?shiba.y:-99,d:()=>{if(shibaHere())drawShiba(t);}},
     {y:hasCat()?cat.y:-99,d:()=>{if(hasCat())drawCat(t);}},
-    ...(!napping&&bedSleepers().length?[{y:91,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
+    ...(!napping&&bedSleepers().length?[{y:94,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         g.save();g.translate(HDX,0);R(123,63,32,21,'#8fb6ea');R(123,63,32,3,'#c7defa');for(let y=70;y<82;y+=5)for(let x=127;x<153;x+=6)R(x+(y%10?3:0),y,1,1,'#ffffff');g.restore();}}]:[]),
     ...livePeers().filter(p=>p.scene==='house'&&!p.nap).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
   ];

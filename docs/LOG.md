@@ -46,6 +46,9 @@ Newest on top. A few lines per session: built, decided, assumed.
   uses the new size and roomOrigin formula.
 - Cottage rearranged: window above the bed (no longer behind the lamp), wreath over the nightstand, bed in
   proper 3/4 view (headboard cap, side rails, mattress edge, footboard, shadow), green reading chair on the left.
+- Economics island: two new places, Zinseszins (hourglass, two coin stacks over 40 years, rule of 72) and
+  Schwarzer Schwan (count white swans, then a black one; Taleb, Hume, Popper). Island has 5 places now.
+- Fix: sleeping avatar is drawn after the bed again (was hidden behind the new footboard).
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).

@@ -138,8 +138,8 @@ const GX={
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
- econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
-  start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
+ econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',66,88],['sunk',116,72],['pa',166,88],['ci',86,126],['swan',146,126]],
+  start(){gxR='in';gxSay('Fünf Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#c9e07a');}},
@@ -255,6 +255,8 @@ const GX_ESS={
   cat:{q:'Wann aus vielen Möglichkeiten eine Wirklichkeit wird, ist bis heute offen.',yr:1935,who:'Erwin Schrödinger, 1935',e:'Hier trifft Physik auf Philosophie: der Streit um die Deutung der Quantenmechanik. Einstein stand auf Schrödingers Seite.'},
   pd:{q:'Was für jeden einzeln klug ist, kann für alle zusammen schlecht sein.',yr:1950,who:'Flood, Dresher und Tucker, 1950',e:'Der Anfang der Spieltheorie im Alltag. Erklärt Wettrüsten, Preiskämpfe und warum Klimaschutz so schwer ist.'},
   sunk:{q:'Was schon weg ist, sollte nicht entscheiden. Nur was noch kommt.',yr:1980,who:'Richard Thaler und Daniel Kahneman, um 1980',e:'Verhaltensökonomie: Menschen entscheiden oft anders, als die klassische Ökonomie annimmt. Kahneman bekam dafür 2002 den Nobelpreis.'},
+  ci:{q:'Was auf sich selbst wächst, wird mit der Zeit riesig. Die wichtigste Zutat ist Zeit.',yr:1683,who:'Jacob Bernoulli, 1683',e:'Schon babylonische Tontafeln um 1700 v. Chr. rechnen mit Zinseszins. Bernoulli stieß dabei auf die Zahl e. Heute steckt die Idee in jeder Altersvorsorge.'},
+  swan:{q:'Viele Bestätigungen beweisen nichts. Ein einziges Gegenbeispiel kann alles umwerfen.',yr:2007,who:'Nassim Taleb, Der Schwarze Schwan, 2007',e:'Die Frage ist alt: David Hume zweifelte 1748 am Schluss vom Bekannten aufs Unbekannte. Karl Popper machte daraus die Idee der Widerlegung.'},
   pa:{q:'Wer für dich arbeitet, verfolgt eigene Ziele, außer die Anreize passen.',yr:1976,who:'Michael Jensen und William Meckling, 1976',e:'Grundlage der modernen Unternehmensführung. Den Gedanken hatte schon Adam Smith 1776: Angestellte Manager achten weniger aufs fremde Geld.'},
 };
 const GX_ERAS=[['Antike',-800,500],['Mittelalter',500,1500],['Neuzeit',1500,1800],['Moderne',1800,1950],['Heute',1950,2030]];

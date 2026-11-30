@@ -2166,7 +2166,7 @@ function renderHouse(t){
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       disc(178,142,6,'#3c8a3a');disc(173,144,4,'#4f9e43');disc(183,143,4,'#4f9e43');disc(178,137,4,'#58a84a');R(176,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
-    {y:napping?91:av.y,d:()=>{
+    {y:napping?94:av.y,d:()=>{
       if(napping){ // in bed: head on the pillow, eyes closed, body under the blanket; a friend can lie down next to you
         bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         const br=Math.sin(t*1.6)>0?1:0;
@@ -2178,7 +2178,7 @@ function renderHouse(t){
     {y:shibaHere()?BOWL.y:-99,d:()=>{if(shibaHere())drawBowl();}},
     {y:shibaHere()?shiba.y:-99,d:()=>{if(shibaHere())drawShiba(t);}},
     {y:hasCat()?cat.y:-99,d:()=>{if(hasCat())drawCat(t);}},
-    ...(!napping&&bedSleepers().length?[{y:91,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
+    ...(!napping&&bedSleepers().length?[{y:94,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         g.save();g.translate(HDX,0);R(123,63,32,21,'#8fb6ea');R(123,63,32,3,'#c7defa');for(let y=70;y<82;y+=5)for(let x=127;x<153;x+=6)R(x+(y%10?3:0),y,1,1,'#ffffff');g.restore();}}]:[]),
     ...livePeers().filter(p=>p.scene==='house'&&!p.nap).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
   ];
@@ -4728,8 +4728,8 @@ const GX={
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
- econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',70,90],['sunk',116,74],['pa',162,90]],
-  start(){gxR='in';gxSay('Drei Ideen aus der Ökonomie, die auch im Leben helfen.');},
+ econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',66,88],['sunk',116,72],['pa',166,88],['ci',86,126],['swan',146,126]],
+  start(){gxR='in';gxSay('Fünf Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#c9e07a');}},
@@ -4845,6 +4845,8 @@ const GX_ESS={
   cat:{q:'Wann aus vielen Möglichkeiten eine Wirklichkeit wird, ist bis heute offen.',yr:1935,who:'Erwin Schrödinger, 1935',e:'Hier trifft Physik auf Philosophie: der Streit um die Deutung der Quantenmechanik. Einstein stand auf Schrödingers Seite.'},
   pd:{q:'Was für jeden einzeln klug ist, kann für alle zusammen schlecht sein.',yr:1950,who:'Flood, Dresher und Tucker, 1950',e:'Der Anfang der Spieltheorie im Alltag. Erklärt Wettrüsten, Preiskämpfe und warum Klimaschutz so schwer ist.'},
   sunk:{q:'Was schon weg ist, sollte nicht entscheiden. Nur was noch kommt.',yr:1980,who:'Richard Thaler und Daniel Kahneman, um 1980',e:'Verhaltensökonomie: Menschen entscheiden oft anders, als die klassische Ökonomie annimmt. Kahneman bekam dafür 2002 den Nobelpreis.'},
+  ci:{q:'Was auf sich selbst wächst, wird mit der Zeit riesig. Die wichtigste Zutat ist Zeit.',yr:1683,who:'Jacob Bernoulli, 1683',e:'Schon babylonische Tontafeln um 1700 v. Chr. rechnen mit Zinseszins. Bernoulli stieß dabei auf die Zahl e. Heute steckt die Idee in jeder Altersvorsorge.'},
+  swan:{q:'Viele Bestätigungen beweisen nichts. Ein einziges Gegenbeispiel kann alles umwerfen.',yr:2007,who:'Nassim Taleb, Der Schwarze Schwan, 2007',e:'Die Frage ist alt: David Hume zweifelte 1748 am Schluss vom Bekannten aufs Unbekannte. Karl Popper machte daraus die Idee der Widerlegung.'},
   pa:{q:'Wer für dich arbeitet, verfolgt eigene Ziele, außer die Anreize passen.',yr:1976,who:'Michael Jensen und William Meckling, 1976',e:'Grundlage der modernen Unternehmensführung. Den Gedanken hatte schon Adam Smith 1776: Angestellte Manager achten weniger aufs fremde Geld.'},
 };
 const GX_ERAS=[['Antike',-800,500],['Mittelalter',500,1500],['Neuzeit',1500,1800],['Moderne',1800,1950],['Heute',1950,2030]];
@@ -5110,6 +5112,11 @@ function drawSkyGrass(t){for(let y=0;y<90;y++){const k=y/90;g.fillStyle='rgb('+M
   R(-gxOX,178,gxOX+70,H,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');}
 const GX_BOAT={x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()};
 function drawPlace2(k,x,y,t){
+  if(k==='ci'){ell(x,y+1,12,3,'rgba(30,58,30,.3)');R(x-6,y-7,12,7,'#a8462c');R(x-7,y-8,14,2,'#d9744c');R(x-1,y-16,2,9,'#8a5a36');
+    disc(x,y-21,9,'#3c8a3a');disc(x-5,y-18,5,'#4f9e43');disc(x+5,y-19,5,'#4f9e43');
+    [[-5,-24],[3,-26],[6,-19],[-2,-18],[-7,-17]].forEach(([a,b],i)=>{R(x+a,y+b,3,3,'#f2c94c');R(x+a,y+b,3,1,'#fff0a8');if((Math.floor(t*2)+i)%5===0)R(x+a+2,y+b,1,1,'#ffffff');});return true;}
+  if(k==='swan'){ell(x,y-4,15,6,'#4f9fd8');ell(x,y-5,12,4,'#6fb5e6');drawSwan(x-5,y-4,false,t,1);drawSwan(x+6,y-6,true,t,-1);
+    R(x-15,y-12,1,8,'#3f8f3a');R(x-13,y-10,1,6,'#3f8f3a');R(x+14,y-11,1,7,'#3f8f3a');return true;}
   if(k==='cat'){ell(x,y+1,13,3,'rgba(30,58,30,.3)');R(x-12,y-18,24,18,'#a0682e');R(x-12,y-18,24,1,'#c98a5a');for(let i=0;i<3;i++)R(x-12,y-13+i*5,24,1,'#7a4a2c');
     R(x-12,y-18,1,18,'#7a4a2c');R(x+11,y-18,1,18,'#7a4a2c');R(x-2,y-12,4,1,'#fffdf7');R(x+1,y-11,1,2,'#fffdf7');R(x-1,y-9,2,1,'#fffdf7');R(x-1,y-7,2,1,'#fffdf7');
     // two ears peeking over the edge, now and then
@@ -5381,6 +5388,72 @@ GX.cat={t:'Schrödingers Katze',in:'phil',
   draw(t){drawCatLab(t);},
 };
 GX.cat.next=()=>gxStep===0?['Zur Kiste']:gxStep===1?['Die Kiste öffnen']:gxStep>=3?['Noch mal','Zurück zur Insel']:[];
+
+/* ---------- Zinseszins: 1.000 € at 7 %, simple interest on the left, compound on the right ---------- */
+let ciYear=0,ciShow=0,ciSaid=0;
+const ciSimple=y=>1000+70*y,ciComp=y=>1000*Math.pow(1.07,y);
+const CI_SAY={10:'10 Jahre: links 1.700 €, rechts 1.967 €. Noch kaum ein Unterschied.',
+  20:'20 Jahre: 2.400 € gegen 3.870 €. Rechts bekommen jetzt auch die Zinsen der Zinsen Zinsen.',
+  30:'30 Jahre: 3.100 € gegen 7.612 €.\n\nFaustregel 72: Bei 7 % verdoppelt sich Geld etwa alle 10 Jahre, denn 72 geteilt durch 7 ist ungefähr 10.'};
+function drawCoinStack(x,y,val,gold,t){const h=Math.round(val/15000*96);const c1=gold?'#f2c94c':'#c8ccd4',c2=gold?'#c98a1e':'#9aa0a8',c3=gold?'#fff0a8':'#eef1f5';
+  ell(x,y+1,11,2,'rgba(30,58,30,.3)');for(let i=0;i<h;i+=2){R(x-8,y-i-2,16,2,i%4?c1:c2);R(x-8,y-i-2,16,1,c3);}
+  if(gold&&h>2&&Math.sin(t*4)>.6)R(x+4,y-h-1,1,1,'#ffffff');}
+GX.ci={t:'Zinseszins',in:'econ',
+  env(){return {c:'#7dc46c'};},
+  start(){gxR='in';ciYear=0;ciShow=0;ciSaid=0;av.x=116;av.y=168;av.back=true;
+    gxSay('Du legst 1.000 € an, mit 7 % Zinsen im Jahr.\n\nLinks: einfache Zinsen, jedes Jahr 70 €. Rechts: Zinseszins, auch die Zinsen bekommen Zinsen.\n\nTipp auf die Sanduhr.');},
+  blocked(x,y){return !(x>24&&x<208&&y>92&&y<186)||(Math.abs(x-60)<9&&y>136&&y<152)||(x>118&&x<186&&y>136&&y<152);},
+  things(){const out=[GX_BOAT];if(ciYear<40)out.push({x:60,y:160,r:14,p:'Die Zeit laufen lassen',k:'E',a:()=>{if(ciShow<ciYear-.5)return;ciYear+=10;try{Sfx.coin(false);}catch(e){}}});return out;},
+  update(dt){if(ciShow<ciYear){ciShow=Math.min(ciYear,ciShow+dt*8);if(ciShow>=ciYear&&ciSaid<ciYear){ciSaid=ciYear;
+      if(ciYear<40)gxSay(CI_SAY[ciYear]);else gxSayEnd('ci','40 Jahre: 3.800 € gegen fast 15.000 €. Fast die Hälfte davon kam erst in den letzten zehn Jahren.\n\nDas gilt auch fürs Leben: Wissen, Gewohnheiten und Freundschaften wachsen auf sich selbst.');}}},
+  draw(t){const yr=Math.floor(ciShow);
+    R(0,0,GX_W,GX_H,'#7dc46c');const r=rng(5);for(let i=0;i<90;i++)R(Math.floor(r()*GX_W),Math.floor(r()*GX_H),1,2,'#6bb35c');
+    R(24,92,184,94,'#8fd07c');R(24,92,184,1,'#a8dc94');
+    // the sign with the year
+    R(108,98,2,16,'#8a5a36');R(122,98,2,16,'#8a5a36');R(102,92,28,10,'#fffdf7');R(102,92,28,1,'#2a2430');R(102,101,28,1,'#2a2430');R(102,92,1,10,'#2a2430');R(129,92,1,10,'#2a2430');
+    for(let i=0;i<4;i++)R(106+i*6,95,4,4,i<yr/10?'#f2c94c':'#e2d39a');
+    // hourglass
+    const flip=(ciShow<ciYear)?Math.sin(t*10)*1:0;R(52,136,16,2,'#8a5a36');R(52,150,16,2,'#8a5a36');R(53,138,1,12,'#8a5a36');R(66,138,1,12,'#8a5a36');
+    R(55,138,10,2,'#fff6d8');R(56,140,8,2,'#fff6d8');R(58,142,4,2,'#fff6d8');R(56,146,8,2,'#fff6d8');R(55,148,10,2,'#fff6d8');
+    R(56,140,8,1,'#e8b830');R(58,142,4,1,'#e8b830');R(59+Math.round(flip),144,2,2,'#e8b830');R(56,148,8,2,'#e8b830');
+    gxPeople(t,[{y:150,d:()=>{drawCoinStack(136,150,ciSimple(ciShow),false,t);drawCoinStack(170,150,ciComp(ciShow),true,t);
+      R(132,154,8,3,'#9aa0a8');R(166,154,8,3,'#c98a1e');}},{y:174,d:()=>drawBoat(40,180,'#f2c94c',t,'leaf')}]);}
+};
+GX.ci.next=()=>ciShow<ciYear?[]:ciYear<40?['Die Zeit laufen lassen']:ciSaid>=40?['Zurück zur Insel']:[];
+
+/* ---------- Schwarzer Schwan: a thousand white swans prove nothing ---------- */
+let swN=0,swBlack=0,swStep=0;
+function drawSwan(x,y,black,t,dir){x=Math.round(x);y=Math.round(y+Math.sin(t*2+x)*.5);const b=black?'#1d1a22':'#ffffff',s=black?'#3a3440':'#d8dde6',f=dir||1;
+  const r=(a,c,w,h,col)=>R(f>0?x+a:x-a-w+1,y+c,w,h,col);
+  r(-5,-3,9,3,b);r(-6,-2,1,1,b);r(-3,-4,5,1,s);r(2,-8,2,5,b);r(2,-9,4,2,b);r(5,-8,2,1,black?'#e8443a':'#f2a03a');r(3,-9,1,1,black?'#e8443a':'#2a2430');
+  R(x-6,y,13,1,'rgba(255,255,255,.35)');}
+GX.swan={t:'Schwarzer Schwan',in:'econ',
+  env(){return {c:'#7dc46c'};},
+  start(){gxR='in';swN=0;swBlack=0;swStep=0;gxSaid=0;av.x=116;av.y=170;av.back=true;
+    gxSay('Du hast in deinem Leben viele Schwäne gesehen. Alle waren weiß.\n\nAlso sind alle Schwäne weiß, oder? Zähl nach: Tipp auf das Schild am See.');},
+  blocked(x,y){const dx=(x-116)/62,dy=(y-118)/26;return !(x>24&&x<208&&y>86&&y<186)||dx*dx+dy*dy<1||(Math.abs(x-184)<6&&y>146&&y<156);},
+  things(){const out=[GX_BOAT];if(swStep===0)out.push({x:184,y:162,r:14,p:'Schwäne zählen',k:'E',a:()=>{swN++;try{Sfx.click();}catch(e){}
+      if(swN<3)gxSay(swN===1?'1.000 weiße Schwäne. Je mehr du siehst, desto sicherer wirst du.':'2.000 weiße Schwäne. Die Regel scheint bombenfest.');
+      else{swStep=1;gxT=0;swBlack=.01;try{Sfx.splash(false,.3);}catch(e){}gxSay('3.000 … Moment. Da hinten schwimmt ein schwarzer Schwan.\n\nEin einziger reicht, und die Regel ist widerlegt. So ging es Europäern 1697 in Australien.');}}});
+    return out;},
+  update(dt){if(swBlack>0&&swBlack<1)swBlack=Math.min(1,swBlack+dt*.25);
+    if(swStep===1&&gxT>3){swStep=2;gxT=0;gxSay('Nassim Taleb nennt das einen Schwarzen Schwan: selten, von niemandem erwartet, mit riesiger Wirkung. Hinterher hält man es für vorhersehbar.\n\nBeispiele: das Internet, die Finanzkrise 2008, Corona.');}
+    if(swStep===2&&gxT>3){swStep=3;gxSayEnd('swan','Im Leben heißt das: Plane nicht nur für den Normalfall. Halte Reserven, und lass Raum für unerwartete Chancen.');}},
+  draw(t){R(0,0,GX_W,GX_H,'#7dc46c');const r=rng(9);for(let i=0;i<90;i++)R(Math.floor(r()*GX_W),Math.floor(r()*GX_H),1,2,'#6bb35c');
+    ell(116,118,66,30,'#5aa84a');ell(116,118,62,26,'#4f9fd8');ell(116,116,56,20,'#6fb5e6');
+    for(let i=0;i<8;i++){const x=70+((i*23+Math.floor(t*6))%92),y=106+(i*7)%22;if(Math.sin(t*1.5+i)>.3)R(x,y,3,1,'#9fd0f0');}
+    // reeds
+    [[56,104],[60,128],[172,102],[178,126]].forEach(([x,y])=>{R(x,y-8,1,8,'#3f8f3a');R(x+2,y-6,1,6,'#3f8f3a');R(x,y-10,1,2,'#8a5a36');});
+    const list=[];
+    const n=Math.min(7,3+swN*2);for(let i=0;i<n;i++){const ph=t*.15+i*.9,x=116+Math.cos(ph)*(38-i%3*8),y=118+Math.sin(ph)*(12-i%3*3);list.push({y,d:()=>drawSwan(x,y,false,t,Math.sin(ph)>0?-1:1)});}
+    if(swBlack>0){const k=swBlack,x=190-k*84,y=112;g.globalAlpha=Math.min(1,k*3);drawSwan(x,y,true,t,-1);g.globalAlpha=1;}
+    // the counting sign
+    list.push({y:156,d:()=>{R(183,146,2,10,'#8a5a36');R(176,138,16,9,'#fffdf7');R(176,138,16,1,'#2a2430');R(176,146,16,1,'#2a2430');R(176,138,1,9,'#2a2430');R(191,138,1,9,'#2a2430');
+      for(let i=0;i<3;i++)R(179+i*4,141,3,3,i<swN?'#ffffff':'#e2e6ee');if(swN>=3)R(179+8,141,3,3,'#1d1a22');}});
+    list.push({y:174,d:()=>drawBoat(40,180,'#f2c94c',t,'leaf')});
+    gxPeople(t,list);}
+};
+GX.swan.next=()=>swStep===0?['Schwäne zählen']:swStep>=3?['Zurück zur Insel']:[];
 /* ================= boat trips between the islands =================
    Walk to a boat: hop in, it sails off, the screen goes dark for a moment,
    then the boat glides up to the other island and you hop out. */
@@ -8126,7 +8199,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796079450"></script>
+<script src="config.js?v=1796080129"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8157,7 +8230,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 23:57';
+  const BUILD = '01.12. 00:08';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8539,7 +8612,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 23:57';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:08';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
