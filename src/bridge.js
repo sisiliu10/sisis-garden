@@ -236,6 +236,27 @@
     },
   };
 
+  /* ---------- group gardens: each member keeps their part in gardens/<uid>/x/grp-<id> ---------- */
+  const grpOk = g => typeof g === 'string' && /^[a-z0-9]{8}$/.test(g);
+  window.__grp = {
+    async mine() {
+      if (!uid) return [];
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/' + uid + '/x/grp-%');
+      if (error || !Array.isArray(data)) return [];
+      return data.map(r => ({ g: r.path.split('/x/grp-')[1], data: r.data || {} })).filter(r => grpOk(r.g));
+    },
+    async load(g) {
+      if (!grpOk(g)) return [];
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/grp-' + g).limit(200);
+      if (error || !Array.isArray(data)) return null;
+      return data.map(r => { const id = r.path.split('/')[1]; return { uid: id, me: id === uid, data: r.data || {} }; });
+    },
+    async save(g, o) {
+      if (!uid || !grpOk(g)) return false;
+      try { await setDoc('gardens/' + uid + '/x/grp-' + g, o); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Vier gewinnt: everyone keeps their own wins against friends, the board shows all of them ---------- */
   window.__c4 = {
     async load() {

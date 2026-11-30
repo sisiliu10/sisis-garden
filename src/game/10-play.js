@@ -50,7 +50,7 @@ function processActs(){
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
     if(!['hug','kiss','push','balloon','swing'].includes(a.k))continue;
-    const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':'g';if((ss||'g')!==myS)continue;
+    const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
     const love=a.k==='hug'||a.k==='kiss';

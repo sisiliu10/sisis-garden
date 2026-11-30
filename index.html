@@ -958,6 +958,25 @@
 #gxHud .gx1{font-family:"Pixelify Sans",sans-serif;font-size:19px;font-weight:700}
 #gxHud .gx2{font-size:15px;line-height:1.4;margin-top:4px;background:rgba(20,17,26,.62);padding:7px 12px;border-radius:6px;text-shadow:none;display:inline-block}
 #gxHud .gx2:empty{display:none}
+/* group gardens */
+#grpHud{position:fixed;left:50%;top:54px;transform:translate(-50%,-100%);z-index:4;text-align:center;color:#fffdf6;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+#grpHud[hidden]{display:none}
+#grpHud .gr1{font-family:"Pixelify Sans",sans-serif;font-size:21px;font-weight:700}
+#grpHud .gr2{font-size:14px;margin-top:2px}
+#grpHud .blink{color:#fffdf6;text-shadow:inherit;font-size:14px}
+.grpp{max-width:460px}
+.grlead{margin:6px 0 12px;font-size:15px;line-height:1.5;color:#4a4350}
+.grk{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#6d6472;margin:10px 0 4px}
+.grlist{display:grid;gap:6px;margin:4px 0 8px}
+.grrow{text-align:left;font:inherit;font-size:16px;font-weight:600;padding:10px 12px;background:#fffdf6;border:2px solid #d8c4a4;cursor:pointer}
+.grrow:hover{border-color:#7f9a72}
+.grnew{display:grid;gap:6px;margin:8px 0}
+.grnew textarea{resize:vertical;font-family:inherit}
+.grnew .btn{justify-self:start;margin-top:4px}
+.grnone{font-size:14px;color:#6d6472;margin:6px 0}
+.grgoal{font-size:16px;margin:4px 0 10px}
+.grlog{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
+.grlog b{font-weight:600;margin-right:4px}
 </style>
 </head>
 <body>
@@ -1890,13 +1909,15 @@ function houseUpdate(dt,t){
 const mapBtn=document.createElement('button');mapBtn.id='mapBtn';mapBtn.type='button';mapBtn.setAttribute('aria-label','Map');
 mapBtn.innerHTML='<svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges"><path d="M1 3h4v11H1zM6 2h4v11H6zM11 3h4v11h-4z" fill="#fffdf6" stroke="#2a2430" stroke-width="1"/><path d="M3 5h1v1H3zM8 6h1v1H8zM12 9h2v1h-2zM7 9h2v1H7z" fill="#58a84a"/><path d="M12 5h1v2h-1z" fill="#e8506c"/></svg>';
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-[['garden','Garden'],['house','Cottage'],['island','Island'],['map','Map']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=l;b.onclick=()=>{mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
+[['garden','Garden'],['house','Cottage'],['island','Island'],['groups','Gruppen'],['map','Map']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=l;b.onclick=()=>{mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.querySelectorAll('button').forEach(b=>b.classList.toggle('here',b.dataset.k===scene));mapMenu.hidden=!mapMenu.hidden;};
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 function goScene(k){
   if(k==='map'){openMap();return;}
+  if(k==='groups'){openGroups();return;}
   if(k===scene||!started)return;
+  if(scene==='group'){exitGrp();if(k==='garden')return;}
   if(scene==='thought'){exitGxAll();if(k==='island')return;}
   if(k==='island'){enterIsland();return;}
   if(scene==='house')exitHouse();else if(scene==='island')exitIsland();
@@ -1913,6 +1934,7 @@ promptEl.onclick=()=>{
   if(scene==='house'){ if(houseNear) houseNear.act(); else av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();
   else if(scene==='thought') gxAct();
+  else if(scene==='group') grpAct();
   else goToDoor();
 };
 function renderHouse(t){
@@ -3416,7 +3438,7 @@ function dRenderBot(force){
 /* ================= live: see friends walking around ================= */
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
-function gardenKey(){if(scene==='island')return 'isle';if(scene==='thought')return 'gx-'+(gxK||'');const id=visiting?visiting.id:myId;return id?'g-'+hashStr(id).toString(36):null;}
+function gardenKey(){if(scene==='island')return 'isle';if(scene==='thought')return 'gx-'+(gxK||'');if(scene==='group')return 'grp-'+(grpId||'');const id=visiting?visiting.id:myId;return id?'g-'+hashStr(id).toString(36):null;}
 async function initRoom(){
   if(roomInit) return; roomInit=true; roomT0=performance.now();
   try{
@@ -3436,7 +3458,7 @@ function roomPeers(){
 function isHostPeer(p){ return !p.isMe&&!!visiting&&((!!p.by&&p.by===visiting.id)||(!!p.presence&&p.presence.u===visiting.id)); }
 function sendPresence(now){
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':'g',gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
   if(scene==='island')st.il=isleMine.length;
   {const fp=fishPresence();if(fp)st.fi=fp;}
   if(scene==='garden'&&alpIdle()&&alpLeader().me)st.ap=[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0];
@@ -3458,7 +3480,7 @@ function livePeers(){
   for(const p of ps){
     if(p.isMe||p.kind!=='viewer') continue;
     const q=p.presence||{}; if(typeof q.x!=='number'||typeof q.y!=='number') continue;
-    const inside=q.s==='h'||q.s==='i'||q.s==='t', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,600);
+    const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,600);
     let gh=ghosts[p.peer]; if(!gh){ gh=ghosts[p.peer]={x:tx,y:ty,sc:q.s}; if(now-roomT0>4000){try{Sfx.join();}catch(e){}} }
     let fresh=false;if(gh.sc!==q.s){gh.sc=q.s;gh.buf=[];gh.off=undefined;gh.jit=0;gh.x=tx;gh.y=ty;gh.pxx=undefined;fresh=true;}
     if(typeof q._t==='number'){
@@ -3484,7 +3506,7 @@ function livePeers(){
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,sl:q.sl===1||q.sl===2?q.sl:0,ride:!!q.al,sg:sgq,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:str(q.n,14)||'Friend',look:cleanLook(q.l)});
+    out.push({fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,sl:q.sl===1||q.sl===2?q.sl:0,ride:!!q.al,sg:sgq,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:str(q.n,14)||'Friend',look:cleanLook(q.l)});
   }
   return out;
 }
@@ -4121,7 +4143,6 @@ const GX_ISLE={cx:116,cy:92,rx:80,ry:50};
 function hubShape(x,y,f){const dx=(x-GX_ISLE.cx)/(GX_ISLE.rx*f),dy=(y-GX_ISLE.cy)/(GX_ISLE.ry*f);return dx*dx+dy*dy<1;}
 function hubBlocked(x,y,places){if(x>110&&x<122&&y>136&&y<170)return false;if(!hubShape(x,y,.95))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
 function drawHub(t,places,col){
-  R(0,0,GX_W,GX_H,'#4b9bd6');for(let i=0;i<90;i++){const x=Math.floor((i*61.3+t*(3+i%3))%(GX_W+8))-4,y=Math.floor((i*37.9)%GX_H);if(Math.sin(t*1.3+i)>.2)R(x,y,3,1,'#6fb5e6');}
   for(let y=0;y<GX_H;y++)for(let x=0;x<GX_W;x+=2){if(hubShape(x,y,1))R(x,y,2,1,col);else if(hubShape(x,y,1.1))R(x,y,2,1,'#f0d8a0');}
   R(110,138,12,34,'#b98a5a');for(let y=141;y<172;y+=4)R(110,y,12,1,'#93673f');drawBoat(132,170,'#ffffff',t);
   const list=places.map(([k,x,y])=>({y,d:()=>drawPlace(k,x,y,t)}));gxPeople(t,list);
@@ -4226,7 +4247,7 @@ const gxHud=document.createElement('div');gxHud.id='gxHud';gxHud.hidden=true;gxH
 /* ---------- entering and leaving ---------- */
 function enterGx(k){
   if(!GX[k])return;const from=gxK;gxK=k;gxT=0;gxSaid=0;gxBlind=0;gxColor=1;gxAsked=false;gxStep=0;
-  scene='thought';gxOrigin();isleHud.hidden=true;isleM.classList.remove('show');setPrompt(null);av.target=null;av.moving=false;
+  scene='thought';gxOrigin();isleHud.hidden=true;worldEl.style.visibility='hidden';bJump.hidden=true;isleM.classList.remove('show');setPrompt(null);av.target=null;av.moving=false;
   document.getElementById('gxT').textContent=GX[k].t;gxHud.hidden=false;GX[k].start(from);syncRoom();try{Sfx.door(.5);}catch(e){}
   if(GX[k].hub){const pl=from&&GX[k].places.find(q=>q[0]===from);if(pl){av.x=pl[1];av.y=pl[2]+9;}else{av.x=116;av.y=160;av.target={x:116,y:130};}av.back=!pl;}
 }
@@ -4287,7 +4308,7 @@ function drawCaveIn(t){
     R(89,166-f,10,9+f,'#e8443a');R(91,162-f,6,8,'#ff9a3c');R(93,160+f,3,6,'#ffe08a');}});
   gxPeople(t,list);
   // darkness, warm light around the fire
-  g.globalCompositeOperation='multiply';g.fillStyle=gxStep>=4?'#3a3048':'#6a5878';g.fillRect(0,0,GX_W,GX_H);
+  g.globalCompositeOperation='multiply';g.fillStyle=gxStep>=4?'#3a3048':'#6a5878';g.fillRect(-gxOX,-gxOY,W,H);
   g.globalCompositeOperation='lighter';const fl=.85+.15*Math.sin(t*9);g.globalAlpha=.35*fl;disc(94,168,40,'#5a3010');g.globalAlpha=.3*fl;disc(94,168,22,'#7a4a14');g.globalAlpha=.25;disc(94,56,46,'#3a2408');
   g.globalAlpha=.4;disc(192,18,16,'#6a5a30');g.globalCompositeOperation='source-over';g.globalAlpha=1;
 }
@@ -4298,7 +4319,7 @@ function drawCaveOut(t){
   R(0,70,GX_W,130,'#86c96f');ell(60,72,70,8,'#9bd67f');ell(170,74,80,7,'#9bd67f');
   const r=rng(9);for(let i=0;i<90;i++){const x=Math.floor(r()*GX_W),y=80+Math.floor(r()*110);R(x,y,1,2,'#73b85e');}
   for(let i=0;i<14;i++){const x=Math.floor(r()*GX_W),y=90+Math.floor(r()*80);R(x,y,2,2,['#e8506c','#f2c94c','#ffffff'][i%3]);}
-  R(0,178,70,22,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');
+  R(-gxOX,178,gxOX+70,H,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');
   const list=[];
   list.push({y:96,d:()=>{bmp('tree',60,96,5,'#3f8f3a');R(58,76,5,20,'#7a4a2c');}});
   {const hx=150+Math.sin(t*.3)*20;list.push({y:132,d:()=>{bmp('horse',hx,132,3,'#8a5a34');R(Math.round(hx)+9,111,3,3,'#5a3a22');}});}
@@ -4306,10 +4327,10 @@ function drawCaveOut(t){
   list.push({y:174,d:()=>{R(28,176,24,2,'#7a4a2c');R(30,178,20,4,'#a8714a');R(32,182,16,2,'#7a4a2c');R(39,166,1,10,'#6b4a2e');R(40,167,6,6,'#fffdf6');}});
   gxPeople(t,list);
   [[0,40],[70,30],[130,46]].forEach(([o,y],i)=>{const x=((t*18+o)%(GX_W+20))-10;bmp('bird',x,y+Math.sin(t*3+i)*2,1+(i%2),'#2a2430');});
-  if(gxBlind>0){g.globalAlpha=Math.min(1,gxBlind*1.15);g.fillStyle='#fffdf2';g.fillRect(0,0,GX_W,GX_H);g.globalAlpha=1;}
+  if(gxBlind>0){g.globalAlpha=Math.min(1,gxBlind*1.15);g.fillStyle='#fffdf2';g.fillRect(-gxOX,-gxOY,W,H);g.globalAlpha=1;}
 }
 function drawMaryIn(t){
-  R(0,0,GX_W,GX_H,'#1d1924');
+  R(0,0,GX_W,GX_H,'#bdb4a4');
   R(26,20,180,44,'#e8e2d6');R(26,62,180,2,'#c8c0b0');R(30,64,172,108,'#cdbb9c');for(let y=68;y<172;y+=8)R(30,y,172,1,'#bba98a');
   // bookshelves full of books about colour
   [[36,24],[66,24]].forEach(([x,y])=>{R(x,y,28,38,'#7a4a2c');for(let s=0;s<4;s++){R(x+2,y+3+s*9,24,7,'#5a3420');for(let b=0;b<6;b++)R(x+3+b*4,y+4+s*9,3,6,['#e8506c','#4f7fe0','#f2c94c','#4f9e3f','#c98aff','#ff9a3c'][(b+s)%6]);}});
@@ -4321,11 +4342,11 @@ function drawMaryIn(t){
   R(108,170,16,6,'#7a4a2c');R(110,171,12,4,'#5a3420');
   const list=[];gxPeople(t,list);
   // nothing in here has colour
-  g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,GX_W,GX_H);g.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(-gxOX,-gxOY,W,H);g.globalCompositeOperation='source-over';
 }
 function drawMaryOut(t){
   for(let y=0;y<80;y++){const k=y/80;g.fillStyle='rgb('+Math.round(110+90*k)+','+Math.round(180+50*k)+',250)';g.fillRect(0,y,GX_W,1);}
-  R(0,76,GX_W,124,'#86c96f');R(0,178,70,22,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');
+  R(0,76,GX_W,124,'#86c96f');R(-gxOX,178,gxOX+70,H,'#4b9bd6');for(let i=0;i<6;i++)R(6+i*11,184+(i%2)*6,5,1,'#7cc4ea');
   // the grey house she came from
   R(92,54,48,42,'#d6d6d6');R(88,48,56,7,'#7c7c7c');R(108,74,16,22,'#4a4a4a');
   // red everywhere: roses, tomatoes, a big apple tree
@@ -4334,7 +4355,7 @@ function drawMaryOut(t){
   const list=[];
   list.push({y:174,d:()=>{R(28,176,24,2,'#7a4a2c');R(30,178,20,4,'#a8714a');R(32,182,16,2,'#7a4a2c');R(39,166,1,10,'#6b4a2e');R(40,167,6,6,'#fffdf6');}});
   gxPeople(t,list);
-  if(gxColor<1){g.globalCompositeOperation='saturation';g.globalAlpha=1-gxColor;g.fillStyle='#808080';g.fillRect(0,0,GX_W,GX_H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
+  if(gxColor<1){g.globalCompositeOperation='saturation';g.globalAlpha=1-gxColor;g.fillStyle='#808080';g.fillRect(-gxOX,-gxOY,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
 }
 
 /* ---------- Gefangenendilemma: five rounds against Kim, who plays tit for tat ---------- */
@@ -4346,7 +4367,7 @@ function pdPlay(me){if(pdRound>=5)return;const kim=pdLast===null?0:pdLast;const 
   if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'. Einmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser. Kim macht einfach, was du in der Runde davor gemacht hast.';
   gxSay(s);}
 function drawPd(t){
-  R(0,0,GX_W,GX_H,'#2a2430');
+  R(0,0,GX_W,GX_H,'#55565e');
   [[16,'#b9b2a6'],[124,'#a9a296']].forEach(([x,c])=>{R(x,92,92,92,c);for(let y=96;y<184;y+=8)R(x,y,92,1,shade(c,-.06));R(x,86,92,8,'#6f737c');});
   R(108,86,16,98,'#4a4a52');for(let y=92;y<184;y+=6)R(110,y,12,1,'#5e5e66');
   // two buttons in your cell
@@ -4364,7 +4385,7 @@ function sunkStay(){if(gxStep>0)return;gxStep=1;gxT=0;av.x=116;av.y=134;av.back=
 function sunkLeave(){if(gxR!=='in')return;gxR='out';gxStep=3;gxT=0;av.x=116;av.y=120;av.back=false;av.target={x:116,y:140};try{Sfx.door(.5);}catch(e){}
   gxSay('Draußen scheint die Sonne. Das Geld ist ausgegeben, das nennt man versunkene Kosten. Zählen sollte nur, was ab jetzt kommt.');}
 function drawSunkIn(t){
-  R(0,0,GX_W,GX_H,'#17121a');R(24,96,184,88,'#3a1a26');
+  R(0,0,GX_W,GX_H,'#2a1218');R(24,96,184,88,'#3a1a26');
   R(30,14,172,70,'#2a2430');R(34,18,164,62,'#d8d0c0');
   // the film: a snail that barely moves
   const sx=50+((t*1.5)%120);R(34,64,164,16,'#b8b0a0');ell(sx,62,6,5,'#a8714a');ell(sx,62,3,2,'#7a4a2c');R(sx+4,64,8,3,'#c9b88a');R(sx+10,58,1,6,'#c9b88a');R(sx+12,58,1,6,'#c9b88a');
@@ -4373,11 +4394,11 @@ function drawSunkIn(t){
   R(198,166,10,18,'#2a8a4a');R(200,168,6,4,'#7cf08a');
   const list=[];[[54,120],[90,148],[150,120],[174,148]].forEach(([x,y],i)=>list.push({y,d:()=>drawAvatar(g,x,y,{skin:['#eab892','#f7d3b5','#cf9670','#fde4d0'][i],hair:['short','bob','bun','long'][i],hairColor:'#2a2430',top:'#5a5a6a',bottom:'pants',bottomColor:'#3a3a4a',acc:'none'},{back:true,t,shadow:false,blink:true})}));
   gxPeople(t,list);
-  g.globalCompositeOperation='multiply';g.fillStyle='#6a6080';g.fillRect(0,86,GX_W,GX_H);g.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='multiply';g.fillStyle='#6a6080';g.fillRect(-gxOX,-gxOY,W,H);g.globalCompositeOperation='source-over';
 }
 function drawSunkOut(t){
   for(let y=0;y<80;y++){const k=y/80;g.fillStyle='rgb('+Math.round(110+90*k)+','+Math.round(180+50*k)+',250)';g.fillRect(0,y,GX_W,1);}
-  disc(196,24,9,'#ffe066');R(0,76,GX_W,124,'#86c96f');R(0,178,70,22,'#4b9bd6');
+  disc(196,24,9,'#ffe066');R(0,76,GX_W,124,'#86c96f');R(-gxOX,178,gxOX+70,H,'#4b9bd6');
   R(86,52,60,40,'#7a2a3a');R(84,46,64,8,'#2a2430');R(108,72,16,20,'#17121a');
   R(170,110,26,4,'#7a4a2c');R(172,114,2,8,'#5a3420');R(192,114,2,8,'#5a3420');
   R(30,100,20,16,'#f2c94c');R(28,96,24,5,'#e8506c');R(36,104,8,6,'#fff');
@@ -4414,15 +4435,204 @@ function drawPa(t){
     else drawAvatar(g,paA.x,paA.y,L,{frame:paA.moving?[1,0,2,0][Math.floor(t*8)%4]:0,can:!paA.moving,pour:!paA.moving,t});}});
   gxPeople(t,list);
 }
+// the world around the 232x200 room: same colours, all the way to the screen's edges
+function gxEnv(){const k=gxK,r=gxR;
+  if(GX[k]&&GX[k].hub)return {c:'#4b9bd6',water:1};
+  if(k==='cave'&&r==='in')return {c:'#1a1418'};
+  if((k==='cave'||k==='mary'||k==='sunk')&&r==='out')return k==='cave'?{sky:[120,190,255,200,230,255,90],gy:70,gc:'#86c96f'}:{sky:[110,180,250,200,230,250,80],gy:76,gc:'#86c96f'};
+  if(k==='mary')return {c:'#bdb4a4'};if(k==='pd')return {c:'#55565e'};if(k==='sunk')return {c:'#2a1218'};
+  if(k==='pa')return {c:'#9fd88a',gy:72,gc:'#7dc46c'};return {c:'#14111a'};}
+function paintEnv(e,ox,oy,t){
+  if(e.sky){const [a0,a1,a2,b0,b1,b2,hh]=e.sky;for(let y=0;y<H;y++){const ly=y-oy;if(e.gy!==undefined&&ly>=e.gy)break;const k=clamp(ly/hh,0,1);g.fillStyle='rgb('+Math.round(a0+(b0-a0)*k)+','+Math.round(a1+(b1-a1)*k)+','+Math.round(a2+(b2-a2)*k)+')';g.fillRect(0,y,W,1);}}
+  else{g.fillStyle=e.c;g.fillRect(0,0,W,H);}
+  if(e.gy!==undefined){g.fillStyle=e.gc;g.fillRect(0,oy+e.gy,W,H);}
+  if(e.water)for(let i=0;i<Math.floor(W*H/450);i++){const x=Math.floor((i*61.3+t*(3+i%3))%(W+8))-4,y=Math.floor((i*37.9)%H);if(Math.sin(t*1.3+i)>.2){g.fillStyle='#6fb5e6';g.fillRect(x,y,3,1);}}
+}
 function renderGx(t){
-  gxOrigin();g.fillStyle='#14111a';g.fillRect(0,0,W,H);
-  if(!gxK)return;
-  g.save();g.translate(gxOX,gxOY);g.beginPath();g.rect(0,0,GX_W,GX_H);g.clip();
+  gxOrigin();
+  if(!gxK){g.fillStyle='#14111a';g.fillRect(0,0,W,H);return;}
+  paintEnv(gxEnv(),gxOX,gxOY,t);
+  g.save();g.translate(gxOX,gxOY);
   GX[gxK].draw(t);
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   g.restore();
   placeTags(gxPeers(),(x,y)=>[(gxOX+x)*S,(gxOY+y)*S]);
 }
+/* ================= group gardens: one shared garden for a course, a community or a cohort ================= */
+// Separate from your own garden and from the island. Everyone in the group has one bed for their goal and
+// waters it after working on it (a short note). Each member keeps their part in their own doc
+// gardens/<uid>/x/grp-<gid>; the person who founds the group also stores its name there.
+const GRW=232,GRH=200,GR_GATE={x:116,y:188},GR_BOARD={x:200,y:46};
+let grpId=null,grpMembers=[],grpLoaded=0,grpBusy=false,grpT=0,grpSig='',grpOX=0,grpOY=0,grpMine=[],grpMode='';
+function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46,Math.floor((H-GRH)/2));}
+const grpOk=g=>typeof g==='string'&&/^[a-z0-9]{8}$/.test(g);
+function grpNewId(){const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
+function grpClean(d){d=d&&typeof d==='object'?d:{};return {meta:d.meta&&typeof d.meta==='object'?{n:str(d.meta.n,40),d:str(d.meta.d,120),by:str(d.meta.by,64),at:num(d.meta.at,0)}:null,
+  name:str(d.name,14)||'Jemand',look:cleanLook(d.look),goal:str(d.goal,60),at:num(d.at,0),left:!!d.left,
+  log:(Array.isArray(d.log)?d.log:[]).filter(x=>x&&typeof x==='object').slice(-30).map(x=>({t:num(x.t,0),x:str(x.x,140)}))};}
+function grpMeta(){const m=grpMembers.filter(p=>p.meta&&p.meta.by===p.uid).sort((a,b)=>a.meta.at-b.meta.at)[0];return m?m.meta:{n:'Gruppe',d:''};}
+function grpMe(){return grpMembers.find(p=>p.me);}
+async function grpLoad(){
+  if(grpBusy||!grpId||!window.__grp)return;grpBusy=true;
+  try{const rows=await window.__grp.load(grpId);if(Array.isArray(rows))grpMembers=rows.map(r=>Object.assign(grpClean(r.data),{uid:r.uid,me:r.me})).filter(p=>!p.left).sort((a,b)=>a.at-b.at);grpLoaded=Date.now();grpHudTxt();}catch(e){}
+  grpBusy=false;
+}
+async function grpSaveMe(p){if(!window.__grp||!grpId)return false;const o={g:grpId,name:(me().name||'Ich').slice(0,14),look:me().look,goal:p.goal||'',log:(p.log||[]).slice(-30),at:p.at||Date.now()};if(p.meta)o.meta=p.meta;return window.__grp.save(grpId,o);}
+// beds: four per row, three rows
+function grpBed(i){return {x:44+(i%4)*48,y:78+Math.floor(i/4)*42};}
+function grpRecent(p,days){const c=Date.now()-days*864e5;return p.log.filter(x=>x.t>c).length;}
+function grpToday(p){const d=new Date().toDateString();return p.log.filter(x=>new Date(x.t).toDateString()===d).length;}
+
+/* ---------- entering and leaving ---------- */
+async function enterGrp(gid){
+  if(!grpOk(gid))return;if(!myId||!window.__grp){toast('Melde dich an, um Gruppen zu nutzen.',2600);return;}
+  if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene==='house')exitHouse();
+  if(mySeat!==null)standUp();if(riding)dismount();riding=false;pendRide=false;slide=null;pendSlide=false;av.swim=false;av.jump=null;if(moving)endMove();
+  grpId=gid;grpMembers=[];scene='group';grpOrigin();closePanel();editing=false;
+  worldEl.style.visibility='hidden';bJump.hidden=true;setPrompt(null);grpHud.hidden=false;grpHudTxt();
+  av.x=GR_GATE.x;av.y=GR_GATE.y-2;av.back=true;av.target={x:116,y:170};av.water=0;syncRoom();
+  await grpLoad();
+  if(grpId===gid&&!grpMe()){await grpSaveMe({goal:'',log:[],at:Date.now()});grpRemember(gid);await grpLoad();toast('Willkommen in „'+grpMeta().n+'“. Tipp dein Beet an und schreib dein Ziel rein.',3600);}
+}
+function exitGrp(){
+  grpId=null;grpMembers=[];grpHud.hidden=true;grpM.classList.remove('show');
+  scene='garden';worldEl.style.visibility='';av.x=120;av.y=216;av.back=false;av.target=null;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));camR=-1;setPrompt(null);
+  cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
+}
+function grpRemember(gid){try{const a=JSON.parse(localStorage.getItem('garden-grp')||'[]').filter(x=>x!==gid);a.unshift(gid);localStorage.setItem('garden-grp',JSON.stringify(a.slice(0,20)));}catch(e){}}
+
+/* ---------- walking around ---------- */
+function grpBlocked(x,y){
+  if(Math.abs(x-GR_GATE.x)<8&&y>180&&y<196)return false;
+  if(x<14||x>GRW-14||y<40||y>184)return true;
+  if(Math.abs(x-GR_BOARD.x)<11&&y>GR_BOARD.y-4&&y<GR_BOARD.y+3)return true;
+  for(let i=0;i<Math.min(12,grpMembers.length);i++){const b=grpBed(i);if(Math.abs(x-b.x)<16&&y>b.y-6&&y<b.y+3)return true;}
+  return false;
+}
+function grpThings(){
+  const out=[];grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);out.push({x:b.x,y:b.y+8,r:13,p:p.me?(grpToday(p)?'Dein Beet':'Gießen: was hast du heute gemacht?'):p.name+'s Beet ansehen',k:'E',a:()=>grpOpenBed(p)});});
+  out.push({x:GR_BOARD.x,y:GR_BOARD.y+9,r:13,p:'Pinnwand lesen',k:'E',a:()=>grpOpenBoard()});
+  out.push({x:GR_GATE.x,y:GR_GATE.y,r:9,p:'Zurück in deinen Garten',k:'↓',a:()=>exitGrp()});
+  return out;
+}
+function grpNear(){let best=null,bd=1e9;for(const o of grpThings()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
+function grpUpdate(dt){
+  if(av.y>192){exitGrp();return;}
+  const o=grpNear();if(o&&!av.moving)setPrompt(o.p,o.k);else setPrompt(null);
+  // someone watered: load right away; otherwise look again every 20 s
+  let sig='';roomPeers().forEach(p=>{if(!p.isMe&&p.presence&&p.presence.s==='r')sig+=p.peer+':'+(p.presence.gl||0)+',';});
+  if(sig!==grpSig){const grew=grpSig&&sig.length>=grpSig.length;grpSig=sig;if(grew)grpLoad();}
+  grpT+=dt;if(grpT>20){grpT=0;grpLoad();}
+  {const ty=Math.max(grpHud.offsetHeight+48,Math.round(grpOY*S-10))+'px';if(grpHud.style.top!==ty)grpHud.style.top=ty;}
+}
+function grpAct(){const o=grpNear();if(o)o.a();}
+function grpPointer(lx,ly){
+  for(const o of grpThings()){if(Math.abs(lx-o.x)<13&&ly>o.y-24&&ly<o.y+6){if(Math.hypot(av.x-o.x,av.y-o.y)<o.r){o.a();return;}av.target={x:o.x,y:o.y,onArrive:()=>o.a()};return;}}
+  let tx=lx,ty=ly;if(grpBlocked(tx,ty)){for(let k=1;k<=14;k++){const x=av.x+(lx-av.x)*(1-k/15),y=av.y+(ly-av.y)*(1-k/15);if(!grpBlocked(x,y)){tx=x;ty=y;break;}}}
+  av.target={x:tx,y:ty};
+}
+
+/* ---------- drawing ---------- */
+const GR_FLOWER=['#e8506c','#f2c94c','#c98aff','#4fb3e8','#ff9a3c','#ffffff'];
+function drawGrpBed(p,i,t){
+  const {x,y}=grpBed(i),n=grpRecent(p,14),last=p.log.length?p.log[p.log.length-1].t:0,dry=last&&Date.now()-last>3*864e5,st=Math.min(5,n);
+  ell(x,y+2,17,3,'rgba(30,58,30,.25)');R(x-15,y-6,30,8,'#8a5a36');R(x-14,y-6,28,2,'#a8714a');R(x-13,y-4,26,5,dry?'#8a6a4a':'#5a3a22');
+  if(p.me){R(x-16,y-7,32,1,'#f2c94c');}
+  const c=GR_FLOWER[hashStr(p.uid||p.name)%GR_FLOWER.length];
+  if(!p.log.length){R(x,y-6,1,2,'#6fc25a');return;}
+  for(let k=0;k<Math.max(1,Math.ceil(st/2)+1);k++){const px=x-8+k*8,h=4+st*3-(k%2)*2,sway=Math.round(Math.sin(t*1.5+k+i)*.6);
+    if(dry){R(px,y-5-h/2,1,h/2,'#a8a060');R(px+1,y-5-h/2,2,1,'#a8a060');continue;}
+    R(px+sway,y-4-h,1,h,'#4f9e3f');R(px+1+sway,y-2-h/2,2,1,'#6fc25a');R(px-2+sway,y-h/2,2,1,'#6fc25a');
+    if(st>=3){R(px-1+sway,y-7-h,3,3,c);R(px+sway,y-6-h,1,1,'#f2c94c');}}
+  if(grpToday(p))R(x+12,y-10,2,3,'#4fb3e8');
+}
+function renderGrp(t){
+  grpOrigin();g.fillStyle='#9cc8f1';g.fillRect(0,0,W,grpOY+26);g.fillStyle='#5aa84a';g.fillRect(0,grpOY+26,W,6);g.fillStyle='#7dc46c';g.fillRect(0,grpOY+32,W,H);
+  g.save();g.translate(grpOX,grpOY);
+  R(0,0,GRW,GRH,'#7dc46c');R(0,0,GRW,30,'#9cc8f1');R(0,26,GRW,6,'#5aa84a');
+  const r=rng(17);for(let i=0;i<110;i++){const x=Math.floor(r()*GRW),y=34+Math.floor(r()*160);R(x,y,1,2,'#6bb35c');}
+  R(108,150,16,50,'#d8c08f');
+  // fence with a gate
+  for(let x=8;x<GRW-6;x+=6){if(Math.abs(x-116)<10)continue;R(x,34,2,8,'#c9a26e');R(x,184,2,8,'#c9a26e');}
+  R(8,36,GRW-16,1,'#a8814e');R(8,40,GRW-16,1,'#a8814e');R(8,186,96,1,'#a8814e');R(8,190,96,1,'#a8814e');R(128,186,96,1,'#a8814e');R(128,190,96,1,'#a8814e');
+  for(let y=40;y<186;y+=6){R(8,y,2,6,'#c9a26e');R(GRW-10,y,2,6,'#c9a26e');}
+  const list=[];
+  grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);list.push({y:b.y,d:()=>drawGrpBed(p,i,t)});});
+  list.push({y:GR_BOARD.y,d:()=>{const x=GR_BOARD.x,y=GR_BOARD.y;R(x-1,y-6,2,8,'#7a4a2c');R(x-11,y-20,22,15,'#a8714a');R(x-10,y-19,20,13,'#e8d4a8');
+    const n=Math.min(4,grpFeed().length);for(let i=0;i<n;i++)R(x-8+(i%2)*9,y-17+Math.floor(i/2)*6,7,4,['#fff6b0','#ffd1dc','#d6f3ff','#e2ffd0'][i]);}});
+  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  const peers=livePeers().filter(p=>p.scene==='group');
+  peers.forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
+  list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
+  g.restore();
+  // names under the beds, and the people walking around
+  const tags=peers.map(p=>({id:p.id,name:p.name,x:p.x,y:p.y}));
+  grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);tags.push({id:'bed-'+i,name:p.me?'Du':p.name,x:b.x,y:b.y+38});});
+  placeTags(tags,(x,y)=>[(grpOX+x)*S,(grpOY+y)*S]);
+}
+
+/* ---------- top line: name, people, invite ---------- */
+const grpHud=document.createElement('div');grpHud.id='grpHud';grpHud.hidden=true;
+grpHud.innerHTML='<div class="gr1" id="grpN"></div><div class="gr2"><span id="grpC"></span> <button type="button" class="blink" id="grpInv">Einladen</button></div>';
+document.body.appendChild(grpHud);
+function grpHudTxt(){const m=grpMeta(),n=grpMembers.length;document.getElementById('grpN').textContent=m.n;document.getElementById('grpC').textContent=n===1?'1 Person':n+' Leute';}
+grpHud.querySelector('#grpInv').onclick=async()=>{const u=location.origin+location.pathname+'?grp='+grpId;let ok=false;try{await navigator.clipboard.writeText(u);ok=true;}catch(e){}
+  toast(ok?'Link kopiert. Wer ihn öffnet, kommt in eure Gruppe.':'Link: '+u,4000);};
+
+/* ---------- the panel: list, found, water, look at a bed, board ---------- */
+const grpM=document.createElement('div');grpM.className='modal';grpM.id='grpM';grpM.innerHTML='<div class="panel grpp" id="grpP"></div>';document.body.appendChild(grpM);
+grpM.addEventListener('click',e=>{if(e.target===grpM)grpM.classList.remove('show');});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function grpDate(t){const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.';}
+function grpLogHtml(list){return list.length?'<ul class="grlog">'+list.map(x=>'<li><b>'+esc(grpDate(x.t))+(x.n?' '+esc(x.n):'')+'</b> '+esc(x.x)+'</li>').join('')+'</ul>':'<p class="grnone">Noch nichts gegossen.</p>';}
+async function openGroups(){
+  if(!myId||!window.__grp){toast('Melde dich an, um Gruppen zu nutzen.',2600);return;}
+  grpMode='list';const P=document.getElementById('grpP');
+  P.innerHTML='<h2 class="askt">Gruppen</h2><p class="grlead">Ein gemeinsamer Garten für einen Kurs, eine Community oder eine Cohort. Jede Person hat dort ein Beet für ihr Ziel und gießt es, wenn sie daran gearbeitet hat.</p>'+
+    '<div id="grList" class="grlist"><p class="grnone">Lädt…</p></div>'+
+    '<form id="grNew" class="grnew"><div class="grk">Neue Gruppe</div><input class="inp" id="grName" maxlength="40" placeholder="Name, z. B. Bootcamp Herbst" required><input class="inp" id="grDesc" maxlength="120" placeholder="Worum geht es? (optional)"><button class="btn dark" type="submit">Gründen</button></form>'+
+    '<p class="grnone">Zum Beitreten brauchst du einen Einladungslink.</p><button class="gclose" type="button" id="grX">Schließen</button>';
+  grpM.classList.add('show');P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');
+  P.querySelector('#grNew').onsubmit=async e=>{e.preventDefault();const n=P.querySelector('#grName').value.trim().slice(0,40);if(!n)return;
+    const gid=grpNewId(),d=P.querySelector('#grDesc').value.trim().slice(0,120);
+    grpId=gid;const ok=await grpSaveMe({goal:'',log:[],at:Date.now(),meta:{n,d,by:myId,at:Date.now()}});grpId=null;
+    if(!ok){toast('Konnte nicht speichern. Prüf deine Verbindung.',3000);return;}
+    grpRemember(gid);grpM.classList.remove('show');enterGrp(gid);};
+  let rows=null;try{rows=await window.__grp.mine();}catch(e){}
+  const box=P.querySelector('#grList');if(!box||grpMode!=='list')return;
+  const mine=(rows||[]).map(r=>({g:r.g,d:grpClean(r.data)})).filter(x=>grpOk(x.g)&&!x.d.left);
+  if(!mine.length){box.innerHTML='<p class="grnone">Du bist noch in keiner Gruppe.</p>';return;}
+  // names come from the founder's doc
+  const names={};await Promise.all(mine.map(async x=>{if(x.d.meta){names[x.g]=x.d.meta.n;return;}try{const all=await window.__grp.load(x.g);const f=(all||[]).map(r=>grpClean(r.data)).find(d=>d.meta);if(f)names[x.g]=f.meta.n;}catch(e){}}));
+  box.innerHTML='';mine.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='grrow';b.textContent=names[x.g]||'Gruppe';b.onclick=()=>{grpM.classList.remove('show');enterGrp(x.g);};box.appendChild(b);});
+}
+function grpOpenBed(p){
+  const P=document.getElementById('grpP');grpMode='bed';
+  if(!p.me){P.innerHTML='<h2 class="askt">'+esc(p.name)+'</h2><p class="grgoal">'+(p.goal?esc(p.goal):'Noch kein Ziel eingetragen.')+'</p>'+grpLogHtml(p.log.slice(-6).reverse())+'<button class="gclose" type="button" id="grX">Schließen</button>';}
+  else{P.innerHTML='<h2 class="askt">Dein Beet</h2><form id="grW" class="grnew"><div class="grk">Dein Ziel in dieser Gruppe</div><input class="inp" id="grGoal" maxlength="60" placeholder="z. B. Jeden Tag 30 Minuten Python" value="'+esc(p.goal)+'">'+
+    '<div class="grk">Was hast du heute dafür gemacht?</div><textarea class="inp" id="grTxt" maxlength="140" rows="3" placeholder="Kurz und ehrlich, das reicht"></textarea><button class="btn dark" type="submit">Gießen</button></form>'+
+    grpLogHtml(p.log.slice(-5).reverse())+'<button class="gclose" type="button" id="grX">Schließen</button>';
+    P.querySelector('#grW').onsubmit=async e=>{e.preventDefault();const goal=P.querySelector('#grGoal').value.trim().slice(0,60),txt=P.querySelector('#grTxt').value.trim().slice(0,140);
+      if(!txt&&goal===p.goal){grpM.classList.remove('show');return;}
+      if(txt&&grpToday(p)>=3){toast('Für heute ist genug gegossen. Morgen wieder.',2600);return;}
+      const np=Object.assign({},p,{goal,log:txt?p.log.concat([{t:Date.now(),x:txt}]):p.log});
+      const ok=await grpSaveMe(np);if(!ok){toast('Konnte nicht speichern. Prüf deine Verbindung.',3000);return;}
+      grpM.classList.remove('show');if(txt){try{Sfx.water();}catch(e){}const i=grpMembers.indexOf(p),b=grpBed(Math.max(0,i));for(let k=0;k<6;k++)spawn({kind:'spark',x:b.x+(Math.random()*20-10),y:b.y-12,vy:-10,life:.6});}
+      await grpLoad();syncRoom();};}
+  P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');grpM.classList.add('show');
+}
+function grpFeed(){const all=[];grpMembers.forEach(p=>p.log.forEach(x=>all.push({t:x.t,x:x.x,n:p.me?'Du':p.name})));return all.sort((a,b)=>b.t-a.t).slice(0,20);}
+function grpOpenBoard(){const P=document.getElementById('grpP'),m=grpMeta();grpMode='board';
+  P.innerHTML='<h2 class="askt">'+esc(m.n)+'</h2>'+(m.d?'<p class="grlead">'+esc(m.d)+'</p>':'')+'<div class="grk">Zuletzt gegossen</div>'+grpLogHtml(grpFeed())+'<button class="gclose" type="button" id="grX">Schließen</button>';
+  P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');grpM.classList.add('show');}
+
+/* ---------- invite links: ?grp=<id> ---------- */
+(function(){let gid=null;try{gid=new URLSearchParams(location.search).get('grp');}catch(e){}if(!grpOk(gid))return;
+  const tick=setInterval(()=>{if(typeof started==='undefined'||!started||!myId||!window.__grp)return;clearInterval(tick);
+    try{const u=new URL(location.href);u.searchParams.delete('grp');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+    enterGrp(gid);},700);
+  setTimeout(()=>clearInterval(tick),10*60*1000);})();
 /* ================= the cat ================= */
 const cat={x:100,y:230,moving:false,face:1,sit:0,purr:0};
 function hasCat(){return !visiting&&!!(home&&home.cat);}
@@ -4601,6 +4811,7 @@ function blocked(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
+  if(scene==='group') return grpBlocked(x,y);
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>46&&x<86&&y<159&&!(x>55&&x<65)) return true;
@@ -4626,6 +4837,7 @@ addEventListener('keydown',e=>{
     if(scene==='house'){if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
+    else if(scene==='group'){grpAct();e.preventDefault();}
     else if(fish){fishTap();e.preventDefault();}
     else if(atSpot()){castLine();e.preventDefault();}
     else if(active&&!editing){logPlant=active;submitLog();e.preventDefault();}
@@ -4644,6 +4856,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
   if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
   if(scene==='thought'){gxPointer(e.clientX/S-gxOX,e.clientY/S-gxOY);return;}
+  if(scene==='group'){grpPointer(e.clientX/S-grpOX,e.clientY/S-grpOY);return;}
   const lx=e.clientX/S-OX,ly=e.clientY/S+camR-OY;
   if(fish){if(fish.ph==='bite'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
@@ -4811,6 +5024,7 @@ function enterGarden(){
   if(moving)endMove();
   if(scene==='house')exitHouse();
   if(scene==='thought')exitGxAll();
+  if(scene==='group')exitGrp();
   if(scene==='island')exitIsland();
   syncRoom();
   camY=0;
@@ -5229,7 +5443,7 @@ function processActs(){
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
     if(!['hug','kiss','push','balloon','swing'].includes(a.k))continue;
-    const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':'g';if((ss||'g')!==myS)continue;
+    const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
     const love=a.k==='hug'||a.k==='kiss';
@@ -6560,8 +6774,8 @@ document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefaul
   try{if(window.__chatlog&&gardenKey())window.__chatlog.add({g:gardenKey(),n:(me().name||'Me').slice(0,14),text:t});}catch(e){}});
 function drawBubbles(){
   const now=performance.now(), items=[];
-  const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':'garden';
-  const toS=(x,y)=>sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
+  const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
+  const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
   if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:av.y,t:mySay.t});
   else if(fishSay&&fishSay.until>now&&sc==='garden') items.push({id:'me',x:av.x,y:av.y-(fish&&fish.ph==='show'?16:0),t:fishSay.t});
   else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:av.y,ty:true});
@@ -6615,6 +6829,7 @@ function updateRest(dt,t){
   if(scene==='house'){houseUpdate(dt,t);shibaUpdate(dt);return;}
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='thought'){gxUpdate(dt,t);return;}
+  if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
   if(av.x>55&&av.x<65&&av.y<150.5){if(riding)dismount();enterHouse();return;}
   fishUpdate(dt);coinsUpdate(dt);
   setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
@@ -6676,6 +6891,7 @@ function render(t){
   if(scene==='house'){renderHouse(t);return;}
   if(scene==='island'){renderIsland(t);return;}
   if(scene==='thought'){renderGx(t);return;}
+  if(scene==='group'){renderGrp(t);return;}
   const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();}
   g.drawImage(bg,0,-camR);
   clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
@@ -6879,7 +7095,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796033534"></script>
+<script src="config.js?v=1796034039"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -6910,7 +7126,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '30.11. 11:12';
+  const BUILD = '30.11. 11:20';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -7119,6 +7335,27 @@ function drawMirror(c,t){
     },
   };
 
+  /* ---------- group gardens: each member keeps their part in gardens/<uid>/x/grp-<id> ---------- */
+  const grpOk = g => typeof g === 'string' && /^[a-z0-9]{8}$/.test(g);
+  window.__grp = {
+    async mine() {
+      if (!uid) return [];
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/' + uid + '/x/grp-%');
+      if (error || !Array.isArray(data)) return [];
+      return data.map(r => ({ g: r.path.split('/x/grp-')[1], data: r.data || {} })).filter(r => grpOk(r.g));
+    },
+    async load(g) {
+      if (!grpOk(g)) return [];
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/grp-' + g).limit(200);
+      if (error || !Array.isArray(data)) return null;
+      return data.map(r => { const id = r.path.split('/')[1]; return { uid: id, me: id === uid, data: r.data || {} }; });
+    },
+    async save(g, o) {
+      if (!uid || !grpOk(g)) return false;
+      try { await setDoc('gardens/' + uid + '/x/grp-' + g, o); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Vier gewinnt: everyone keeps their own wins against friends, the board shows all of them ---------- */
   window.__c4 = {
     async load() {
@@ -7244,7 +7481,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 11:12';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 30.11. 11:20';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
