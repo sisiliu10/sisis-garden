@@ -6,6 +6,8 @@ const ARC_DAY_MAX=30;
 const ARC={bee:{n:'Bienenflug',s:'Flieg durch die Blumen'},rain:{n:'Regenfang',s:'Fang jeden Tropfen'},quiz:{n:'Quiz Show'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
+// draw at 4x so text stays sharp; the game still thinks in 160x120 pixels
+const ARC_SC=4;arcCv.width=ARC_W*ARC_SC;arcCv.height=ARC_H*ARC_SC;arcX.setTransform(ARC_SC,0,0,ARC_SC,0,0);arcX.imageSmoothingEnabled=false;
 const arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
 arcX.imageSmoothingEnabled=false;
 
