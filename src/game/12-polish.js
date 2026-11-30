@@ -1,4 +1,4 @@
-/* ================= cosy polish: clock, dock, focus brackets, light and shadow in the cottage =================
+/* ================= cosy polish: clock, focus brackets, light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
 
@@ -15,24 +15,8 @@ function paintClock(){const d=new Date(),night=(typeof skyState==='function'?sky
   document.getElementById('clkT').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 paintClock();setInterval(paintClock,10000);
 
-/* ---- the dock in the cottage: friend book, wardrobe, bag, map, settings ---- */
-const DOCK_ICO={
-  book:PX(["pppppppp.","pwwwwwwpk","pwrr.rrwk","pwrrrrrwk","pwwrrrwwk","pwwwrwwwk","pwwwwwwwk","ppppppppk",".kkkkkkkk"],{p:'#b97a8c',w:'#fbf1dc',r:'#d9506c',k:'#4a2e20'}),
-  ward:PX([".wwwwwww.","wcccwcccw","wcccwcccw","wcckwkccw","wcccwcccw","wcccwcccw","wcccwcccw","wwwwwwwww",".w.....w."],{w:'#6b4430',c:'#e8cf9a',k:'#4a2e20'}),
-  bag:PX(["...lll...","..l...l..",".bbbbbbb.","bbbbbbbbb","bbbyybbbb","bbbyybbbb","bbbbbbbbb","bbbbbbbbb",".bbbbbbb."],{l:'#6b4430',b:'#b9a7cf',y:'#e8b830'}),
-  map:PX(["ooooooooo","opppqqppo","opgpqqpro","oggpqqppo","opgpsqpro","oppssqppo","oppsqqppo","ooooooooo"],{o:'#6b4430',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'}),
-  set:PX(["...kk....",".k.kk.k..","..kkkk...","kkk..kkk.","kkk..kkk.","..kkkk...",".k.kk.k..","...kk....","........."],{k:'#6b4430'})};
-const dock=document.createElement('nav');dock.id='dock';dock.hidden=true;dock.setAttribute('aria-label','Menü');
-[['book','Freundebuch',()=>document.getElementById('bGardens').click()],
- ['ward','Kleiderschrank',()=>{if(visiting){toast('Der Kleiderschrank gehört '+(visiting.data&&visiting.data.name||'jemand anderem')+'.',2000);return;}openCreator(true);}],
- ['bag','Tasche und Laden',()=>{if(typeof openShop==='function')openShop();}],
- ['map','Karte',()=>mapBtn.click()],
- ['set','Einstellungen und Hilfe',()=>document.getElementById('bHelp').click()]].forEach(([k,l,fn])=>{
-  const b=document.createElement('button');b.type='button';b.title=l;b.setAttribute('aria-label',l);
-  b.innerHTML='<svg viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges">'+DOCK_ICO[k]+'</svg>';
-  b.onclick=e=>{e.stopPropagation();fn();};dock.appendChild(b);});
-document.body.appendChild(dock);
-setInterval(()=>{const on=scene==='house'&&started;if(dock.hidden===on)dock.hidden=!on;document.body.classList.toggle('inhouse',on);},250);
+// in the cottage the clock row moves to the top on phones
+setInterval(()=>document.body.classList.toggle('inhouse',scene==='house'&&started),250);
 
 /* ---- focus brackets: around the furniture you point at (desktop) or stand next to ---- */
 let houseHover=null;

@@ -10,7 +10,7 @@ const HOBJ=[
   // the wardrobe: only in your own cottage, it is where you change your outfit
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil((innerWidth<=560?84:56)/S),bot=Math.ceil(124/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
+function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil((innerWidth<=560?84:56)/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
