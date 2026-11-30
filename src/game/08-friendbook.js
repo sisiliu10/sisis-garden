@@ -94,14 +94,18 @@ document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('
    Exact usernames always show; partial matches only for gardens that are listed or already connected to you. */
 function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)return;box.textContent='';
   const h=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(h.length<2)return;
-  const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data&&g.data.handle);
-  const exact=all.filter(g=>g.data.handle===h),part=all.filter(g=>g.data.handle!==h&&g.data.handle.startsWith(h)&&vis.has(g.id)).slice(0,3);
+  // also finds people by their garden name (exactly, accents don't matter), for friends who never picked a username
+  const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data);
+  const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&vis.has(g.id)&&((g.data.handle||'').startsWith(h)||nn(g.data.name).startsWith(nn(h)))).slice(0,3);
   const list=exact.concat(part);
   if(!list.length){if(h.length>=3)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
   list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
-    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','','@'+gd.data.handle));r.appendChild(tx);
+    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'noch ohne Benutzernamen'));r.appendChild(tx);
     const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));
-    r.onclick=()=>{const i=document.getElementById('gEnterIn');i.value=gd.data.handle;if(!isFriend(gd)&&!isPending(gd))document.getElementById('gEnter').requestSubmit();else fbPrevRender();};
+    r.onclick=()=>{const i=document.getElementById('gEnterIn');if(isFriend(gd)||isPending(gd)){fbPrevRender();return;}
+      if(gd.data.handle){i.value=gd.data.handle;document.getElementById('gEnter').requestSubmit();return;}
+      const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);i.value='';renderGardens(true);fbPrevRender();envMsg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);};
     box.appendChild(r);});}
 document.getElementById('gEnterIn').addEventListener('input',()=>{envMsg('');fbPrevRender();});
 function envMsg(t,ok){const m=document.getElementById('fbEnvMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('ok',!!ok);}
@@ -175,7 +179,7 @@ function renderFbPage(){
   if(!own&&!facts3.length)facts.appendChild(el('div','fsmall',d.name+' hat die Seite noch nicht ausgefüllt.'));
   if(!own)pg.appendChild(facts);
   if(!own){const more=FB_Q.filter(([k])=>!['flower','bday','food'].includes(k)&&fb[k]);if(more.length){const m=el('div','amore');more.forEach(([k,lab])=>{const r=el('div','');r.appendChild(el('span','small',lab+':'));r.appendChild(el('b','',fb[k]));m.appendChild(r);});pg.appendChild(m);}
-    if(fb.motto){const n=el('div','anote msg');n.appendChild(el('b','','„'+fb.motto+'“'));n.appendChild(el('span','sig','– '+d.name));pg.appendChild(n);}
+    if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
     const tk=el('div','atix');const st=fbStatusDe(gd);
     const tick=(a,b,c)=>{const t=el('div','tix');t.appendChild(el('span','small',a));t.appendChild(el('b','',b));tk.appendChild(t);};
@@ -197,7 +201,7 @@ function renderFbPage(){
     const field=(name,lab,val,max,ph)=>{const l=el('label','');l.appendChild(el('span','small',lab));const i=el('input','');i.name=name;i.maxLength=max;i.value=val||'';if(ph)i.placeholder=ph;l.appendChild(i);f.appendChild(l);return i;};
     const hi=field('handle','Benutzername',home.handle||suggestHandle(),15);hi.setAttribute('autocapitalize','none');hi.spellcheck=false;
     FB_Q.forEach(([k,lab])=>field(k,lab,fb[k],40,k==='bday'?'TT.MM.':''));
-    field('motto','Mein Motto',fb.motto,40,'');
+    field('motto','Status',fb.motto,40,'');
     const er=el('div','fberr');f.appendChild(er);
     const sv=el('button','fbtn red','Speichern');sv.type='submit';sv.disabled=true;const done=el('span','fsaved','');
     const row=el('div','fsrow');row.appendChild(sv);row.appendChild(done);f.appendChild(row);

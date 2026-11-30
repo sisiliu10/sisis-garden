@@ -363,7 +363,8 @@ function addFriend(id){if(!home||!id||id===myId)return;home.fr=home.fr||[];if(!h
 document.getElementById('gEnter').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('gEnterIn'),h=inp.value.trim().replace(/^@/,'').toLowerCase();const msg=window.__envMsg||(()=>{});if(!h){msg('Gib einen Benutzernamen ein.');inp.focus();return;}
   if(!home){msg('Leg zuerst deinen Garten an.');return;}
   if(home.handle&&h===home.handle){msg('Das bist du selbst.');return;}
-  const gd=gardensList.find(x=>x.id!==myId&&x.data.handle===h);
+  const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),byName=gardensList.filter(x=>x.id!==myId&&nn(x.data.name)===nn(h));
+  const gd=gardensList.find(x=>x.id!==myId&&x.data.handle===h)||(byName.length===1?byName[0]:null);
   if(!gd){msg('Niemand heißt @'+h+'. Tippfehler?');inp.select();return;}
   if((home.fr||[]).includes(gd.id)){msg((gd.data.fr||[]).includes(myId)?gd.data.name+' ist schon dein:e Freund:in.':'Anfrage an '+gd.data.name+' ist schon unterwegs.');return;}
   const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);inp.value='';
