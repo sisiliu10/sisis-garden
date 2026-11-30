@@ -74,7 +74,7 @@ function drawPlace(k,x,y,t){
 }
 // small islands: water, a beach, a jetty with a boat back
 // the island of thought experiments is bigger, so its seven places have room between them
-function hubIsle(){return gxK==='phil'?{cx:116,cy:94,rx:96,ry:66,jy:146}:{cx:116,cy:92,rx:80,ry:50,jy:138};}
+function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:108,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
 // not a perfect oval: the coast bulges in and out like the big island's
 function hubShape(x,y,f){const I=hubIsle(),ddx=x-I.cx,ddy=y-I.cy,a=Math.atan2(ddy/I.ry,ddx/I.rx),m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),dx=ddx/(I.rx*f*m),dy=ddy/(I.ry*f*m);return dx*dx+dy*dy<1;}
 function hubBlocked(x,y,places){const jy=hubIsle().jy;if(x>110&&x<122&&y>jy-2&&y<jy+32)return false;if(!hubShape(x,y,gxK==='phil'?.88:.95))return true;if(volcBlocked(x,y))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
@@ -84,10 +84,10 @@ function volcBlocked(x,y){if(gxK!=='phil')return false;const dx=(x-GX_VOLC.x)/50
 // backgrounds are drawn once into a canvas, then copied every frame
 const hubBg={};
 function buildHubBg(k,col){
-  const c=document.createElement('canvas');c.width=GX_W+48;c.height=GX_H+10;const x0=c.getContext('2d'),keep=X;X=x0;x0.translate(24,10);const r=rng(k==='phil'?77:21);
+  const c=document.createElement('canvas');c.width=GX_W+120;c.height=GX_H+30;const x0=c.getContext('2d'),keep=X;X=x0;x0.translate(60,10);const r=rng(k==='phil'?77:21);
   try{
     const lush=k==='phil',G1=lush?'#6cc04e':col,G2=lush?'#4f9e3f':shade(col,-.12),G3=lush?'#8fd46a':shade(col,.1);
-    for(let y=-10;y<GX_H;y++)for(let x=-24;x<GX_W+24;x++){
+    for(let y=-10;y<GX_H+20;y++)for(let x=-60;x<GX_W+60;x++){
       if(hubShape(x,y,1)){let c1=G1;if(lush){const n=Math.sin(x*.31+y*.17)+Math.sin(x*.07-y*.23)*1.3+(r()-.5)*.8;c1=n>1.1?G3:n<-1.2?G2:(Math.floor((x*2+y)/3)%7===0?'#5db04a':G1);}R(x,y,1,1,c1);}
       else if(hubShape(x,y,1.1)){R(x,y,1,1,hubShape(x,y-2,1)?(lush?'#3f8a3a':shade(col,-.12)):hubShape(x,y,1.06)?'#f0d8a0':'#e2c588');}
       else if(hubShape(x,y,1.2))R(x,y,1,1,hubShape(x,y,1.15)?(lush?'#6fd0dc':'#7cc4ea'):'#7cc4ea');
@@ -107,13 +107,13 @@ function buildHubBg(k,col){
         let c2=rock?(left?(st===0?'#7a7a84':'#a7a7b0'):(st===0?'#9a9aa4':'#6f6f7a')):(left?(st===0?'#3f8f44':st===3?'#a8c84a':'#7cc85e'):(st===0?'#7cc85e':st===3?'#2f9f8a':'#3f8f44'));R(x,y,1,1,c2);}}
       R(vx-8,vb-vh,17,3,'#3a3a44');R(vx-6,vb-vh+1,13,1,'#7a2a1a');R(vx-3,vb-vh+1,6,1,'#e8643a');R(vx-4,vb-vh,9,1,'#2a2430');
       // a band of trees at the foot of the mountains
-      for(let x=44;x<190;x+=5){const y=vb-1+Math.round(Math.sin(x*.5)*1.5);disc(x,y,3,'#2f7a3a');disc(x-1,y-1,2,'#3f9a44');}
+      for(let x=34;x<200;x+=5){const y=vb-1+Math.round(Math.sin(x*.5)*1.5);disc(x,y,3,'#2f7a3a');disc(x-1,y-1,2,'#3f9a44');}
     }
   }finally{X=keep;}
   return c;
 }
 function drawHub(t,places,col){
-  if(!hubBg[gxK])hubBg[gxK]=buildHubBg(gxK,col);g.drawImage(hubBg[gxK],-24,-10);
+  if(!hubBg[gxK])hubBg[gxK]=buildHubBg(gxK,col);g.drawImage(hubBg[gxK],-60,-10);
   if(gxK==='phil'){ // smoke from the volcano and foam along the coast
     for(let i=0;i<4;i++){const k=((t*.25+i/4)%1),x=GX_VOLC.x+Math.sin(t+i*2)*3+k*10,y=GX_VOLC.y-46-k*22;g.globalAlpha=.55*(1-k);disc(Math.round(x),Math.round(y),2+Math.round(k*4),'#e8e8ee');}g.globalAlpha=1;}
   {const I=hubIsle();for(let i=0;i<46;i++){const a=i/46*6.283+t*.04,m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),f=1.11+.012*Math.sin(t*1.7+i*2.1);
@@ -133,12 +133,12 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,80],['mary',174,76],['tank',46,114],['veil',182,108],['cat',116,116],['ship',80,136],['beetle',152,136]],col:'#9fd88a',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',54,90],['room',94,80],['cat',138,80],['mary',178,90],['tank',38,124],['veil',194,124],['ship',68,146],['beetle',164,146]],col:'#9fd88a',
   start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
- econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',66,88],['sunk',116,72],['pa',166,88],['ci',86,126],['swan',146,126]],
+ econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',54,90],['sunk',116,72],['pa',178,90],['ci',78,128],['swan',154,128]],
   start(){gxR='in';gxSay('Fünf Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},

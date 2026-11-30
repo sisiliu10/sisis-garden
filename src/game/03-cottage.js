@@ -22,7 +22,8 @@ function houseBlocked(x,y){
   if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
   return false;
 }
-function enterHouse(){hideHomeHint(false);
+function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
+
   av.swim=false;av.jump=null;
   scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
   av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
@@ -257,6 +258,7 @@ async function loadRemoteBooks(){
   try{const snap=await ref.get(); if(snap&&snap.exists){const r=cleanBooks(snap.data()); if(r&&(!books||r.saved>books.saved)){books=r;try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}}}
       else if(books) writeBooks();}catch(e){}
   if(!books) books={saved:1,list:[]};
+  bkWarmCovers(books);
   if(isOwner){const n=books.list.length;seedBooks();if(books.list.length!==n)saveBooks();}
   else if(unseedBooks())saveBooks();
 }
@@ -371,7 +373,14 @@ async function bkCovers(){
       clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show'))renderBooks();},250);}
     if(changed)saveBooks();
   }finally{bkCovBusy=false;}}
-function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big||(devicePixelRatio||1)>1.2?'-L':'-M')+'.jpg?default=false':'';} // sharp covers on retina screens
+// -M (about 180 px wide) is already sharp for a shelf book on a retina screen and loads much faster than -L
+function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big?'-L':'-M')+'.jpg?default=false':'';}
+// covers that already loaded once show at once, also after the shelf is drawn again (drag, sorting, new book)
+const bkCovOk=new Set(),bkCovBad=new Set(),bkWarmed=new Set();
+// load the covers in the background as soon as the books are known, so the shelf opens with its real covers
+function bkWarmCovers(B){if(!B||!B.list)return;const go=()=>B.list.slice(0,80).forEach(bk=>{const u=bkCovUrl(bk,false);if(!u||bkWarmed.has(u))return;bkWarmed.add(u);
+  const im=new Image();im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>bkCovOk.add(u);im.onerror=()=>bkCovBad.add(u);im.src=u;});
+  (window.requestIdleCallback||(f=>setTimeout(f,400)))(go);}
 function bookEl(bk,big){
   const key=(bk.en||bk.ti)+'|'+bk.au,h=bkHash(key),c=BK_COL[h%BK_COL.length];let c2=BK_COL[(h>>>4)%BK_COL.length];if(c2===c)c2=BK_COL[(h%BK_COL.length+5)%BK_COL.length];
   const el=document.createElement('button');el.type='button';el.className='bk3'+(big?' big':'');
@@ -383,8 +392,12 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,big);if(cu){const im=document.createElement('img');im.className='ci';im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';
-    im.onload=()=>el.classList.add('real');im.onerror=()=>im.remove();im.src=cu;el.appendChild(im);}
+  const cu=bkCovUrl(bk,big);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+    // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
+    const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
+    const tw=setTimeout(()=>el.classList.remove('ld'),5000);
+    im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
+    if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg';tg.textContent='★'+bk.ra;el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
@@ -474,6 +487,7 @@ function renderBook(bk,own,list){
 let visBooks=undefined, visBooksFor=null;
 async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(visBooksFor===visiting.id) return; visBooksFor=visiting.id; visBooks=undefined;
   try{const sn=await db.doc('gardens/'+visiting.id+'/x/books').get(); visBooks=sn&&sn.exists?cleanBooks(sn.data()):null;}catch(e){visBooks=null;}
+  bkWarmCovers(visBooks);
   if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
 function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}

@@ -1047,6 +1047,7 @@
 
 .bk3 .ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;box-shadow:inset 3px 0 0 rgba(0,0,0,.16)}
 .bk3.real .ci{opacity:1}
+.bk3.ld .cv{background:#e6dccb}.bk3.ld .cv>*{visibility:hidden}.bk3.ld::after{background:#cfc2ac}
 .bk3.real .cv>*{visibility:hidden}
 .bk3.real::after{background:#3a3036}
 .bk3.real{filter:drop-shadow(0 3px 4px rgba(42,36,48,.22))}
@@ -2026,7 +2027,8 @@ function houseBlocked(x,y){
   if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
   return false;
 }
-function enterHouse(){hideHomeHint(false);
+function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
+
   av.swim=false;av.jump=null;
   scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
   av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
@@ -2261,6 +2263,7 @@ async function loadRemoteBooks(){
   try{const snap=await ref.get(); if(snap&&snap.exists){const r=cleanBooks(snap.data()); if(r&&(!books||r.saved>books.saved)){books=r;try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}}}
       else if(books) writeBooks();}catch(e){}
   if(!books) books={saved:1,list:[]};
+  bkWarmCovers(books);
   if(isOwner){const n=books.list.length;seedBooks();if(books.list.length!==n)saveBooks();}
   else if(unseedBooks())saveBooks();
 }
@@ -2375,7 +2378,14 @@ async function bkCovers(){
       clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show'))renderBooks();},250);}
     if(changed)saveBooks();
   }finally{bkCovBusy=false;}}
-function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big||(devicePixelRatio||1)>1.2?'-L':'-M')+'.jpg?default=false':'';} // sharp covers on retina screens
+// -M (about 180 px wide) is already sharp for a shelf book on a retina screen and loads much faster than -L
+function bkCovUrl(bk,big){return bk.ci>0?'https://covers.openlibrary.org/b/id/'+bk.ci+(big?'-L':'-M')+'.jpg?default=false':'';}
+// covers that already loaded once show at once, also after the shelf is drawn again (drag, sorting, new book)
+const bkCovOk=new Set(),bkCovBad=new Set(),bkWarmed=new Set();
+// load the covers in the background as soon as the books are known, so the shelf opens with its real covers
+function bkWarmCovers(B){if(!B||!B.list)return;const go=()=>B.list.slice(0,80).forEach(bk=>{const u=bkCovUrl(bk,false);if(!u||bkWarmed.has(u))return;bkWarmed.add(u);
+  const im=new Image();im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>bkCovOk.add(u);im.onerror=()=>bkCovBad.add(u);im.src=u;});
+  (window.requestIdleCallback||(f=>setTimeout(f,400)))(go);}
 function bookEl(bk,big){
   const key=(bk.en||bk.ti)+'|'+bk.au,h=bkHash(key),c=BK_COL[h%BK_COL.length];let c2=BK_COL[(h>>>4)%BK_COL.length];if(c2===c)c2=BK_COL[(h%BK_COL.length+5)%BK_COL.length];
   const el=document.createElement('button');el.type='button';el.className='bk3'+(big?' big':'');
@@ -2387,8 +2397,12 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,big);if(cu){const im=document.createElement('img');im.className='ci';im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';
-    im.onload=()=>el.classList.add('real');im.onerror=()=>im.remove();im.src=cu;el.appendChild(im);}
+  const cu=bkCovUrl(bk,big);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+    // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
+    const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
+    const tw=setTimeout(()=>el.classList.remove('ld'),5000);
+    im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
+    if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg';tg.textContent='★'+bk.ra;el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
@@ -2478,6 +2492,7 @@ function renderBook(bk,own,list){
 let visBooks=undefined, visBooksFor=null;
 async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(visBooksFor===visiting.id) return; visBooksFor=visiting.id; visBooks=undefined;
   try{const sn=await db.doc('gardens/'+visiting.id+'/x/books').get(); visBooks=sn&&sn.exists?cleanBooks(sn.data()):null;}catch(e){visBooks=null;}
+  bkWarmCovers(visBooks);
   if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
 function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
@@ -4696,7 +4711,7 @@ function drawPlace(k,x,y,t){
 }
 // small islands: water, a beach, a jetty with a boat back
 // the island of thought experiments is bigger, so its seven places have room between them
-function hubIsle(){return gxK==='phil'?{cx:116,cy:94,rx:96,ry:66,jy:146}:{cx:116,cy:92,rx:80,ry:50,jy:138};}
+function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:108,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
 // not a perfect oval: the coast bulges in and out like the big island's
 function hubShape(x,y,f){const I=hubIsle(),ddx=x-I.cx,ddy=y-I.cy,a=Math.atan2(ddy/I.ry,ddx/I.rx),m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),dx=ddx/(I.rx*f*m),dy=ddy/(I.ry*f*m);return dx*dx+dy*dy<1;}
 function hubBlocked(x,y,places){const jy=hubIsle().jy;if(x>110&&x<122&&y>jy-2&&y<jy+32)return false;if(!hubShape(x,y,gxK==='phil'?.88:.95))return true;if(volcBlocked(x,y))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
@@ -4706,10 +4721,10 @@ function volcBlocked(x,y){if(gxK!=='phil')return false;const dx=(x-GX_VOLC.x)/50
 // backgrounds are drawn once into a canvas, then copied every frame
 const hubBg={};
 function buildHubBg(k,col){
-  const c=document.createElement('canvas');c.width=GX_W+48;c.height=GX_H+10;const x0=c.getContext('2d'),keep=X;X=x0;x0.translate(24,10);const r=rng(k==='phil'?77:21);
+  const c=document.createElement('canvas');c.width=GX_W+120;c.height=GX_H+30;const x0=c.getContext('2d'),keep=X;X=x0;x0.translate(60,10);const r=rng(k==='phil'?77:21);
   try{
     const lush=k==='phil',G1=lush?'#6cc04e':col,G2=lush?'#4f9e3f':shade(col,-.12),G3=lush?'#8fd46a':shade(col,.1);
-    for(let y=-10;y<GX_H;y++)for(let x=-24;x<GX_W+24;x++){
+    for(let y=-10;y<GX_H+20;y++)for(let x=-60;x<GX_W+60;x++){
       if(hubShape(x,y,1)){let c1=G1;if(lush){const n=Math.sin(x*.31+y*.17)+Math.sin(x*.07-y*.23)*1.3+(r()-.5)*.8;c1=n>1.1?G3:n<-1.2?G2:(Math.floor((x*2+y)/3)%7===0?'#5db04a':G1);}R(x,y,1,1,c1);}
       else if(hubShape(x,y,1.1)){R(x,y,1,1,hubShape(x,y-2,1)?(lush?'#3f8a3a':shade(col,-.12)):hubShape(x,y,1.06)?'#f0d8a0':'#e2c588');}
       else if(hubShape(x,y,1.2))R(x,y,1,1,hubShape(x,y,1.15)?(lush?'#6fd0dc':'#7cc4ea'):'#7cc4ea');
@@ -4729,13 +4744,13 @@ function buildHubBg(k,col){
         let c2=rock?(left?(st===0?'#7a7a84':'#a7a7b0'):(st===0?'#9a9aa4':'#6f6f7a')):(left?(st===0?'#3f8f44':st===3?'#a8c84a':'#7cc85e'):(st===0?'#7cc85e':st===3?'#2f9f8a':'#3f8f44'));R(x,y,1,1,c2);}}
       R(vx-8,vb-vh,17,3,'#3a3a44');R(vx-6,vb-vh+1,13,1,'#7a2a1a');R(vx-3,vb-vh+1,6,1,'#e8643a');R(vx-4,vb-vh,9,1,'#2a2430');
       // a band of trees at the foot of the mountains
-      for(let x=44;x<190;x+=5){const y=vb-1+Math.round(Math.sin(x*.5)*1.5);disc(x,y,3,'#2f7a3a');disc(x-1,y-1,2,'#3f9a44');}
+      for(let x=34;x<200;x+=5){const y=vb-1+Math.round(Math.sin(x*.5)*1.5);disc(x,y,3,'#2f7a3a');disc(x-1,y-1,2,'#3f9a44');}
     }
   }finally{X=keep;}
   return c;
 }
 function drawHub(t,places,col){
-  if(!hubBg[gxK])hubBg[gxK]=buildHubBg(gxK,col);g.drawImage(hubBg[gxK],-24,-10);
+  if(!hubBg[gxK])hubBg[gxK]=buildHubBg(gxK,col);g.drawImage(hubBg[gxK],-60,-10);
   if(gxK==='phil'){ // smoke from the volcano and foam along the coast
     for(let i=0;i<4;i++){const k=((t*.25+i/4)%1),x=GX_VOLC.x+Math.sin(t+i*2)*3+k*10,y=GX_VOLC.y-46-k*22;g.globalAlpha=.55*(1-k);disc(Math.round(x),Math.round(y),2+Math.round(k*4),'#e8e8ee');}g.globalAlpha=1;}
   {const I=hubIsle();for(let i=0;i<46;i++){const a=i/46*6.283+t*.04,m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),f=1.11+.012*Math.sin(t*1.7+i*2.1);
@@ -4755,12 +4770,12 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,76],['room',116,80],['mary',174,76],['tank',46,114],['veil',182,108],['cat',116,116],['ship',80,136],['beetle',152,136]],col:'#9fd88a',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',54,90],['room',94,80],['cat',138,80],['mary',178,90],['tank',38,124],['veil',194,124],['ship',68,146],['beetle',164,146]],col:'#9fd88a',
   start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
- econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',66,88],['sunk',116,72],['pa',166,88],['ci',86,126],['swan',146,126]],
+ econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',54,90],['sunk',116,72],['pa',178,90],['ci',78,128],['swan',154,128]],
   start(){gxR='in';gxSay('Fünf Ideen aus der Ökonomie, die auch im Leben helfen.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
@@ -8403,7 +8418,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796082231"></script>
+<script src="config.js?v=1796082517"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8434,7 +8449,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 00:43';
+  const BUILD = '01.12. 00:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -8818,7 +8833,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:43';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 00:48';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

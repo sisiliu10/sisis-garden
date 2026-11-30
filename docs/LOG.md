@@ -72,3 +72,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-01 Kein Häuschen-Banner
 - Beim Betreten des Häuschens erscheint kein Titel-Banner mehr (Sisis Wunsch).
+
+## 2026-12-01 Größere Inseln, schnellere Buchcover
+- Gedankenexperiment-Insel größer (rx 108, ry 76), Orte im Ring um einen freien Platz; vom Steg läuft man nicht mehr in Schrödingers Kiste. Ökonomie-Insel ebenfalls größer.
+- Buchcover: im Regal wieder -M (scharf genug auf Retina, viel schneller), Vorladen im Hintergrund sobald die Bücher bekannt sind (eigene beim Start, fremde beim Betreten des Häuschens), schon geladene Cover erscheinen sofort, während des Ladens ein ruhiger leerer Umschlag statt erst des erfundenen Covers.
