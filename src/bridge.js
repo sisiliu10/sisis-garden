@@ -101,105 +101,176 @@
     }),
   };
 
-  /* ---------- live room (Supabase Realtime presence) ---------- */
+  /* ---------- live (Supabase Realtime) ----------
+     Built to stay small with many players:
+     - a lobby channel only says who is online and where (changes when someone comes, goes or changes place),
+     - every place has its own room channel, so you only get the people you can actually see,
+     - walking goes out as small broadcasts, about 8 a second and only while you move (the others replay it smoothly
+       a moment behind, see 05-live.js); standing still sends nothing,
+     - the presence state (name, look, games…) is only sent again when it changes, at most once a second. */
   const peerKey = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-  let ch = null, connected = false, mine = {}, snap = [], connFns = [], lastTrack = 0, tTimer = null, retry = null, lastCast = 0, cTimer = null;
-  const live = {}; // fast position updates (broadcast), newer than the slow presence state
   const sessT = Date.now();
+  // fields that change while walking: these go out as light partial broadcasts, everything else is "slow"
+  const FAST = new Set(['x', 'y', 'm', 'r', 'b', 'sw', 'w', 'ap', 'sg', 'sl', 'al', 'ty', 'fi', 'arc']);
+  const MOVE_MS = 125, TRACK_MS = 1000, LOBBY_MS = 2000;
+  let mine = {}, snap = [], connFns = [], connected = false;
+  let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
+  let rm = null, rmName = null, rmOk = false, rmRetry = null;
+  let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
+  const live = {}; // per peer: newest broadcast state {at, p (merged, complete when known), h (path history), u}
+  const roomTopic = g => g ? 'live:' + String(g).slice(0, 60) : null;
+  const lastMeta = (st, k) => { const a = st && st[k]; return a && a.length ? a[a.length - 1] : null; };
+
   // One avatar per person: my own other tabs or an old session of mine are never shown,
   // and of somebody else's sessions only the newest counts (a reload leaves a stale one behind for a moment).
   function rebuild() {
-    const st = ch ? ch.presenceState() : {}, best = {};
-    for (const k in st) {
-      const metas = st[k]; if (!metas || !metas.length || k === peerKey) continue;
-      const m = metas[metas.length - 1], u = m.u || k;
-      if (u === uid) continue;
-      if (!best[u] || (m.s || 0) > (best[u].m.s || 0)) best[u] = { k, m };
-    }
-    // a friend whose movement already arrived but who is not in the presence list yet (it lags behind): show them now
-    const now = Date.now();
-    for (const k in live) { const lv = live[k]; if (st[k] || k === peerKey || !lv.u || lv.u === uid || now - lv.at > 10000) continue;
-      if (!best[lv.u] || lv.at > (best[lv.u].m.s || 0)) best[lv.u] = { k, m: { u: lv.u, s: lv.at, at: 0, p: {} } }; }
-    const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: Date.now() })];
-    for (const u in best) { const { k, m } = best[u];
-      const lv = live[k], p = lv && lv.at > (m.at || 0) ? Object.assign({}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {});
-      out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: Date.now() })); }
-    for (const k in live) if (!st[k] && now - live[k].at > 10000) delete live[k];
+    const rs = rm ? rm.presenceState() : {}, ls = lob ? lob.presenceState() : {}, best = {}, now = Date.now();
+    const consider = (k, m, full) => {
+      if (!m || k === peerKey) return; const u = m.u || k; if (u === uid) return;
+      const b = best[u]; if (!b || (full && !b.full) || (full === b.full && (m.s || 0) > (b.m.s || 0))) best[u] = { k, m, full };
+    };
+    for (const k in rs) consider(k, lastMeta(rs, k), true);
+    // somebody whose walking already arrived but who is not in the room's presence list yet (it lags behind): show them now
+    for (const k in live) { const lv = live[k]; if (rs[k] || !lv.u || now - lv.at > 10000 || !lv.p || lv.p.g !== mine.g) continue;
+      consider(k, { u: lv.u, s: lv.at, at: 0, p: {} }, true); }
+    for (const k in ls) consider(k, lastMeta(ls, k), false);
+    const out = [Object.freeze({ peer: peerKey, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: now })];
+    for (const u in best) { const { k, m, full } = best[u]; let p;
+      if (full) { const lv = live[k]; p = lv && lv.at > (m.at || 0) ? Object.assign({}, m.p || {}, lv.p, { _t: lv.at, _h: lv.h }) : Object.assign({}, m.p || {}, m.at ? { _t: m.at } : {}); }
+      else p = { u: m.u || null, g: m.g || null, arc: m.arc || null }; // elsewhere in the game: only where they are
+      out.push(Object.freeze({ peer: k, by: m.u || null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: Object.freeze(p), updatedAt: now })); }
+    for (const k in live) if (!rs[k] && now - live[k].at > 10000) delete live[k];
     snap = Object.freeze(out);
   }
-  function setConn(c) { if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
-  function flush() {
-    clearTimeout(tTimer); tTimer = null;
-    if (!ch || !connected) return;
-    lastTrack = performance.now();
-    const c = ch;
-    // if the server did not take it, the line is dead even if the browser still thinks it is open: reconnect
-    ch.track({ u: uid, s: sessT, at: Date.now(), p: JSON.parse(JSON.stringify(mine)) }).then(r => { if (r !== 'ok' && ch === c) { clearTimeout(retry); retry = setTimeout(connect, 800); } }).catch(() => { if (ch === c) { clearTimeout(retry); retry = setTimeout(connect, 800); } });
+  function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
+
+  // ---- lobby: who is online, and where ----
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, arc: mine.arc || null }; }
+  function lobbySoon(now) {
+    clearTimeout(lobTimer); lobTimer = null;
+    if (!lob || !lobOk) return;
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
+    const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
+    if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
+    lobSent = sig; lobT = performance.now(); const c = lob;
+    lob.track(m).then(r => { if (r !== 'ok' && lob === c) { lobSent = ''; clearTimeout(lobRetry); lobRetry = setTimeout(connectLobby, 1500); } }).catch(() => {});
   }
-  // movement goes out ~15 times a second as a light broadcast; the presence state (who is here) only every 1.5 s
-  function cast() {
-    clearTimeout(cTimer); cTimer = null;
-    if (!ch || !connected) return;
-    lastCast = performance.now();
-    try { ch.send({ type: 'broadcast', event: 'p', payload: { k: peerKey, u: uid, at: Date.now(), p: JSON.parse(JSON.stringify(mine)) } }); } catch (e) {}
+  function connectLobby() {
+    clearTimeout(lobRetry);
+    if (lob) { try { sb.removeChannel(lob); } catch (e) {} lob = null; }
+    lobOk = false; lobSent = ''; setConn();
+    const c = sb.channel('garden-lobby', { config: { presence: { key: peerKey } } }); lob = c;
+    c.on('presence', { event: 'sync' }, () => { if (lob === c) rebuild(); })
+     .subscribe(status => {
+       if (lob !== c) return;
+       if (status === 'SUBSCRIBED') { lobOk = true; setConn(); lobbySoon(true); rebuild(); }
+       else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') { lobOk = false; setConn(); rebuild(); clearTimeout(lobRetry); lobRetry = setTimeout(connectLobby, 2500 + Math.random() * 2000); }
+     });
   }
-  function schedule() {
-    rebuild();
-    if (!cTimer) cTimer = setTimeout(cast, Math.max(0, 66 - (performance.now() - lastCast)));
-    if (!tTimer) tTimer = setTimeout(flush, Math.max(0, 1500 - (performance.now() - lastTrack)));
+
+  // ---- room: the people at my place ----
+  function track(now) {
+    clearTimeout(trackTimer); trackTimer = null;
+    if (!rm || !rmOk) return;
+    const wait = now ? 0 : Math.max(0, TRACK_MS - (performance.now() - lastTrack));
+    if (wait > 0) { trackTimer = setTimeout(() => track(true), wait); return; }
+    lastTrack = performance.now(); const c = rm;
+    // if the server did not take it, the line is dead even if the browser still thinks it is open: rejoin
+    rm.track({ u: uid, s: sessT, at: Date.now(), p: JSON.parse(JSON.stringify(mine)) })
+      .then(r => { if (r !== 'ok' && rm === c) { clearTimeout(rmRetry); rmRetry = setTimeout(() => joinRoom(true), 800); } })
+      .catch(() => { if (rm === c) { clearTimeout(rmRetry); rmRetry = setTimeout(() => joinRoom(true), 800); } });
   }
-  function connect() {
-    clearTimeout(retry);
-    if (ch) { try { sb.removeChannel(ch); } catch (e) {} ch = null; }
-    setConn(false);
-    const c = sb.channel('garden-live', { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } });
-    ch = c;
-    c.on('presence', { event: 'sync' }, () => { if (ch === c) rebuild(); })
-     .on('presence', { event: 'join' }, (e) => { const key = e && e.key; if (ch === c && key && key !== peerKey) { cast(); rebuild(); } })
-     .on('presence', { event: 'leave' }, (e) => { const key = e && e.key; if (ch === c && key && key !== peerKey) { const st = c.presenceState() || {}; if (!st[key]) { delete live[key]; rebuild(); } } })
+  function cast(full) {
+    clearTimeout(castTimer); castTimer = null;
+    if (!rm || !rmOk) return;
+    full = full || castFull; castFull = false; lastCast = performance.now();
+    let p;
+    if (full) p = JSON.parse(JSON.stringify(mine));
+    else { p = { g: mine.g, s: mine.s }; FAST.forEach(k => { if (k in mine) p[k] = mine[k]; }); }
+    try { rm.send({ type: 'broadcast', event: 'p', payload: { k: peerKey, u: uid, at: Date.now(), f: full ? 1 : 0, p } }); } catch (e) {}
+  }
+  function castSoon(full, now) {
+    if (full) castFull = true;
+    const wait = now ? Math.max(0, 50 - (performance.now() - lastCast)) : Math.max(0, MOVE_MS - (performance.now() - lastCast));
+    if (castTimer && !now) return; // already planned: the newest state goes out then
+    clearTimeout(castTimer); castTimer = setTimeout(() => cast(false), wait);
+  }
+  function joinRoom(force) {
+    const name = roomTopic(mine.g);
+    if (!force && name === rmName && rm) return;
+    clearTimeout(rmRetry); clearTimeout(trackTimer); trackTimer = null; clearTimeout(castTimer); castTimer = null;
+    if (rm) { const old = rm; rm = null; try { old.untrack(); } catch (e) {} try { sb.removeChannel(old); } catch (e) {} }
+    for (const k in live) delete live[k];
+    rmOk = false; rmName = name;
+    if (!name) { setConn(); rebuild(); return; }
+    setConn();
+    const c = sb.channel(name, { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); rm = c;
+    c.on('presence', { event: 'sync' }, () => { if (rm === c) rebuild(); })
+     .on('presence', { event: 'join' }, (e) => { const key = e && e.key; if (rm !== c || !key || key === peerKey) return;
+        // someone new is here: tell them right away where I am and what I look like (newcomers arriving together share one message)
+        if (!joinTimer) joinTimer = setTimeout(() => { joinTimer = null; cast(true); }, 150); rebuild(); })
+     .on('presence', { event: 'leave' }, (e) => { const key = e && e.key; if (rm === c && key && key !== peerKey) { const st = c.presenceState() || {}; if (!st[key]) { delete live[key]; rebuild(); } } })
      .on('broadcast', { event: 'p' }, ({ payload: q }) => {
-        if (ch !== c || !q || !q.k || q.k === peerKey || q.u === uid || !q.p) return;
-        if (live[q.k] && live[q.k].at >= q.at) return;
+        if (rm !== c || !q || !q.k || q.k === peerKey || q.u === uid || !q.p || typeof q.at !== 'number') return;
+        const prev = live[q.k]; if (prev && prev.at >= q.at) return;
+        // a partial update (just the walking) goes on top of the newest complete state I know of this person
+        const meta = lastMeta(c.presenceState(), q.k);
+        const base = q.f ? {} : (prev && (!meta || prev.at >= (meta.at || 0)) ? prev.p : (meta && meta.p) || (prev && prev.p) || {});
+        const p = Object.assign({}, base, q.p);
         // a new place starts a new path: never replay the walk from the cottage in the garden
-        const h = (live[q.k] && live[q.k].p && live[q.k].p.s === q.p.s && live[q.k].h) || [];
-        if (typeof q.p.x === 'number' && typeof q.p.y === 'number') { h.push([q.at, q.p.x, q.p.y]); if (h.length > 30) h.shift(); }
-        const fresh = !live[q.k] && !(ch.presenceState() || {})[q.k];
-        live[q.k] = { at: q.at || Date.now(), p: q.p, h, u: q.u || null }; rebuild();
-        // someone new is here: tell them where I am right away instead of at my next move
-        if (fresh) cast();
+        const h = (prev && prev.p && prev.p.s === p.s && prev.h) || [];
+        if (typeof p.x === 'number' && typeof p.y === 'number') { h.push([q.at, p.x, p.y]); if (h.length > 30) h.shift(); }
+        const fresh = !prev && !meta;
+        live[q.k] = { at: q.at, p, h, u: q.u || null }; rebuild();
+        if (fresh && !joinTimer) joinTimer = setTimeout(() => { joinTimer = null; cast(true); }, 150);
       })
      .subscribe(status => {
-        if (ch !== c) return;
-        if (status === 'SUBSCRIBED') { setConn(true); flush(); cast(); rebuild(); }
+        if (rm !== c) return;
+        if (status === 'SUBSCRIBED') { rmOk = true; setConn(); track(true); cast(true); rebuild(); }
         else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          setConn(false); rebuild(); clearTimeout(retry); retry = setTimeout(connect, 2500);
+          rmOk = false; setConn(); rebuild(); clearTimeout(rmRetry); rmRetry = setTimeout(() => joinRoom(true), 2500 + Math.random() * 2000);
         }
       });
   }
+  function connectAll() { connectLobby(); joinRoom(true); }
   // a tab in the background loses its live line without noticing (browsers slow its timers down);
   // coming back after a while always rejoins fresh, so friends see you again right away, no reload needed
   let hiddenAt = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { hiddenAt = Date.now(); return; }
-    if (!connected || Date.now() - hiddenAt > 15000) connect(); else flush();
+    if (!connected || Date.now() - hiddenAt > 15000) connectAll();
   });
-  addEventListener('pageshow', e => { if (e.persisted) connect(); });
-  // keep my presence fresh while I stand still, and repair a channel that dropped out
+  addEventListener('pageshow', e => { if (e.persisted) connectAll(); });
+  // repair a channel that dropped out (no heartbeat needed: presence stays until the connection closes)
   setInterval(() => {
     if (document.hidden || !uid) return;
-    const st = ch && ch.state;
-    if (!ch || st === 'closed' || st === 'errored') { connect(); return; }
-    if (connected && performance.now() - lastTrack > 10000) flush();
+    const bad = c => !c || c.state === 'closed' || c.state === 'errored';
+    if (bad(lob)) connectLobby();
+    if (rmName && bad(rm)) joinRoom(true);
   }, 5000);
   // leaving the page: take my avatar out right away instead of waiting for the server to notice
-  addEventListener('pagehide', () => { try { if (ch) { ch.untrack(); sb.removeChannel(ch); } } catch (e) {} });
-  addEventListener('online', () => { if (!connected) connect(); });
+  addEventListener('pagehide', () => { try { if (rm) { rm.untrack(); sb.removeChannel(rm); } if (lob) { lob.untrack(); sb.removeChannel(lob); } } catch (e) {} });
+  addEventListener('online', () => { if (!connected) connectAll(); });
+  const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
   const room = {
     peers: () => snap,
-    presence: async patch => { for (const k in patch) { if (patch[k] === null) delete mine[k]; else mine[k] = patch[k]; }
-      // game moves (quiz, party games: a new round, an answer, a stroke) go out at once, also as presence, so a friend never waits for them
-      if ('qs' in patch || 'qz' in patch || 'pg' in patch || 'pj' in patch) { rebuild(); cast(); flush(); return; }
-      schedule(); },
+    presence: async patch => {
+      let changed = false, gone = false, startStop = false;
+      for (const k in patch) { const v = patch[k];
+        if (v === null || v === undefined) { if (k in mine) { delete mine[k]; changed = gone = true; } continue; }
+        if (same(mine[k], v)) continue;
+        if (k === 'm' || k === 'g' || k === 's') startStop = true;
+        mine[k] = v; changed = true; }
+      if (!changed) return;
+      if (roomTopic(mine.g) !== rmName) { joinRoom(); lobbySoon(); rebuild(); return; }
+      const ss = JSON.stringify(Object.keys(mine).filter(k => !FAST.has(k)).sort().map(k => [k, mine[k]]));
+      const slow = ss !== slowSig || gone; slowSig = ss;
+      // game moves (quiz, party games, a chat line) go out at once; walking at most ~8 times a second,
+      // but starting and stopping right away so the others' picture starts and stops at the right spot
+      if (slow) { castSoon(true, true); track(); lobbySoon(); }
+      else { castSoon(false, startStop); if ('arc' in patch) lobbySoon(); }
+      rebuild();
+    },
     connected: () => connected,
     onConnection: (fn) => { connFns.push(fn); setTimeout(() => fn(connected), 0); return () => { connFns = connFns.filter(f => f !== fn); }; },
     onPeers: () => () => {},
@@ -400,7 +471,7 @@
     catch (e) { try { const o = await getDoc('app/owner'); if (o.exists && o.data() && o.data().id) ownerId = o.data().id; } catch (e2) {} }
     window.__OWNER_ID = ownerId || '__none__';
     window.claude = { use: async n => ({ db, user, room })[n] || null };
-    rebuild(); connect();
+    rebuild(); connectAll();
     const s = document.createElement('script'); s.textContent = $('gameSrc').textContent; document.body.appendChild(s);
     addAccountUi();
     if (isOwner && location.hash === '#import') openImport();

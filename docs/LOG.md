@@ -76,3 +76,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-01 Größere Inseln, schnellere Buchcover
 - Gedankenexperiment-Insel größer (rx 108, ry 76), Orte im Ring um einen freien Platz; vom Steg läuft man nicht mehr in Schrödingers Kiste. Ökonomie-Insel ebenfalls größer.
 - Buchcover: im Regal wieder -M (scharf genug auf Retina, viel schneller), Vorladen im Hintergrund sobald die Bücher bekannt sind (eigene beim Start, fremde beim Betreten des Häuschens), schon geladene Cover erscheinen sofort, während des Ladens ein ruhiger leerer Umschlag statt erst des erfundenen Covers.
+
+## 2026-12-01 Live-Sync skaliert (Kanal pro Ort)
+- Statt eines globalen Kanals 'garden-live': Lobby-Kanal 'garden-lobby' (Presence nur {u,s,g,arc}: wer ist online und wo, Update max. alle 2 s und nur bei Ortswechsel/Arcade-Runde) und ein Raum-Kanal pro Ort 'live:<gardenKey>'.
+- Bewegung: partielle Broadcasts (nur FAST-Felder) max. ~8/s und nur während man läuft; Start/Stopp sofort; Stehen sendet nichts. Vollständiger Zustand per Broadcast nur bei langsamen Änderungen (Spielzüge, Chat, Look) und für Neuankömmlinge. Presence-Track max. 1/s, kein Herzschlag mehr.
+- Empfänger: Wiedergabe mindestens 210 ms hinter dem Sender (statt 120), damit 8 Hz ohne Stocken interpolieren. Partielle Updates werden auf den letzten vollständigen Stand gelegt.
+- fi/il/ap werden beim Enden gelöscht statt alt stehen zu bleiben.
+- Test-Mock: Kanäle sprechen über BroadcastChannel wirklich zwischen Tabs; window.__rt zählt Nachrichten. /tmp-Skript mp.py: zwei Spieler, vorher 61 Nachrichten beim 5-s-Laufen + Herzschlag, jetzt 37 und im Stehen 0, keine Stockungen.

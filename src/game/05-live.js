@@ -22,9 +22,9 @@ function isHostPeer(p){ return !p.isMe&&!!visiting&&((!!p.by&&p.by===visiting.id
 function sendPresence(now){
   if(!room||now-lastPresT<60) return;
   const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
-  if(scene==='island')st.il=isleMine.length;
-  {const fp=fishPresence();if(fp)st.fi=fp;}
-  if(scene==='garden'&&alpIdle()&&alpLeader().me)st.ap=[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0];
+  st.il=scene==='island'?isleMine.length:null;
+  st.fi=fishPresence()||null;
+  st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
   const k=JSON.stringify(st); if(k===lastPres&&now-lastPresT<2500) return;
   lastPres=k; lastPresT=now; try{const pr=room.presence(st);if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
 }
@@ -54,8 +54,8 @@ function livePeers(){
         B.push({t,x,y});if(B.length>60)B.shift();const d=wall-t;gh.off=gh.off===undefined||d<gh.off?d:gh.off+(d-gh.off)*.03;const late=d-gh.off;gh.jit=Math.max(late,(gh.jit||0)*.985);};
       if(!fresh&&Array.isArray(q._h))q._h.forEach(e=>{if(Array.isArray(e)&&typeof e[0]==='number'&&typeof e[1]==='number'&&typeof e[2]==='number')add(e[0],e[1],e[2]);});
       add(q._t,tx,ty);
-      // the playback delay grows with how bursty this friend's connection is (120 to 500 ms)
-      const T=wall-gh.off-clamp(90+(gh.jit||0)*1.15,120,500);let px=B[B.length-1].x,py=B[B.length-1].y;
+      // the playback delay grows with how bursty this friend's connection is (210 to 500 ms)
+      const T=wall-gh.off-clamp(90+(gh.jit||0)*1.15,210,500); // at least ~1.7 sending intervals behind (walking goes out ~8x a second)let px=B[B.length-1].x,py=B[B.length-1].y;
       if(T<=B[0].t){px=B[0].x;py=B[0].y;}
       else for(let i=B.length-1;i>0;i--){const a=B[i-1],b=B[i];if(T>=a.t&&T<=b.t){if(Math.hypot(b.x-a.x,b.y-a.y)>90){px=b.x;py=b.y;}else{const k=(T-a.t)/Math.max(1,b.t-a.t);px=a.x+(b.x-a.x)*k;py=a.y+(b.y-a.y)*k;}break;}}
       if(Math.hypot(px-gh.x,py-gh.y)>.05)gh.mvT=now;gh.x=px;gh.y=py;

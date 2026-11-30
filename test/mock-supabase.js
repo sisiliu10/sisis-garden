@@ -10,17 +10,33 @@ function q(table){let f={},lk=null,nlk=null,single=false;const rx=v=>new RegExp(
  then(res,rej){let out;if(single){if(window.__failRead&&new RegExp(window.__failRead).test(f.path))return Promise.resolve({data:null,error:{message:'network down'}}).then(res,rej);const r=store[f.path];out={data:r?{data:r.data}:null,error:null};}
    else{out={data:Object.values(store).filter(r=>lk.test(r.path)&&!(nlk&&nlk.test(r.path))),error:null};} return Promise.resolve(out).then(res,rej);}
 };return api;}
-function channel(name,opts){let pres=[],status=null;const key=opts&&opts.config&&opts.config.presence&&opts.config.presence.key;
- const bc=[];const c={on(kind,o,fn){if(kind==='presence')pres.push(fn);if(kind==='broadcast')bc.push(fn);return c;},send(m){(window.__sent=window.__sent||[]).push(m.payload);return Promise.resolve('ok');},_bc(p){bc.forEach(f=>f({payload:p}));},
-  subscribe(cb){if(name==='garden-live'){window.__liveCh=c;window.__myKey=key;setTimeout(()=>cb('SUBSCRIBED'),50);}return c;},
-  track(p){window.__track=p;return Promise.resolve('ok');},untrack(){window.__track=null;return Promise.resolve('ok');},
-  presenceState(){const s={};if(window.__track)s[key]=[window.__track];for(const k in window.__remote)s[k]=[window.__remote[k]];return s;},
-  _sync(){pres.forEach(f=>f());}};return c;}
+// Realtime: tabs of the same test browser really talk to each other (BroadcastChannel per channel name),
+// so live sync between two players can be tested; window.__rt counts what each channel sent (load checks).
+function channel(name,opts){const key=opts&&opts.config&&opts.config.presence&&opts.config.presence.key;
+ const pres={sync:[],join:[],leave:[]},bc={};let net=null,own=null;const st={};
+ const stat=()=>{const R=window.__rt=window.__rt||{};return R[name]=R[name]||{send:0,track:0,recv:0};};
+ const fire=(ev,o)=>pres[ev].forEach(f=>f(o||{}));
+ const c={state:'joining',
+  on(kind,o,fn){if(kind==='presence')(pres[o.event]||pres.sync).push(fn);if(kind==='broadcast')(bc[o.event]=bc[o.event]||[]).push(fn);return c;},
+  subscribe(cb){if(name==='garden-live'||/^live:|^garden-lobby/.test(name)){if(name==='garden-live'){window.__liveCh=c;window.__myKey=key;}
+    net=new BroadcastChannel('rt:'+name);
+    net.onmessage=({data:m})=>{if(!m||m.k===key)return;stat().recv++;
+      if(m.t==='track'){const nw=!st[m.k];st[m.k]=[m.p];if(nw)fire('join',{key:m.k});fire('sync');}
+      else if(m.t==='untrack'){if(st[m.k]){delete st[m.k];fire('leave',{key:m.k});fire('sync');}}
+      else if(m.t==='hello'){if(own)net.postMessage({t:'track',k:key,p:own});}
+      else if(m.t==='bc')(bc[m.e]||[]).forEach(f=>f({payload:m.p}));};
+    setTimeout(()=>{c.state='joined';net.postMessage({t:'hello',k:key});cb('SUBSCRIBED');},50);}return c;},
+  send(m){(window.__sent=window.__sent||[]).push(m.payload);stat().send++;if(net)net.postMessage({t:'bc',k:key,e:m.event,p:m.payload});return Promise.resolve('ok');},
+  track(p){own=p;window.__track=p;stat().track++;if(net)net.postMessage({t:'track',k:key,p});fire('sync');return Promise.resolve('ok');},
+  untrack(){own=null;if(net)net.postMessage({t:'untrack',k:key});return Promise.resolve('ok');},
+  presenceState(){const s={};if(own)s[key]=[own];for(const k in st)s[k]=st[k];for(const k in window.__remote)s[k]=[window.__remote[k]];return s;},
+  _close(){if(net){try{if(own)net.postMessage({t:'untrack',k:key});net.close();}catch(e){}net=null;}c.state='closed';},
+  _sync(){fire('sync');}};return c;}
 window.supabase={createClient(){return{
  functions:{invoke:async(name,o)=>{(window.__ai=window.__ai||[]).push(o&&o.body);if(window.__aiReply)return{data:window.__aiReply(o.body),error:null};return{data:null,error:{message:'no function'}};}},auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange(cb){window.__authCb=cb;return{data:{subscription:{unsubscribe(){}}}};},
    signInWithOAuth:async(o)=>{window.__oauth=o;return{data:{url:'https://accounts.example/'+o.provider+'?to='+encodeURIComponent(o.options.redirectTo)},error:null};},
    refreshSession:async(o)=>{window.__refresh=o;const se={user:{id:'uid-oauth',email:'o@x'},refresh_token:'rt2'};window.__session=se;setTimeout(()=>window.__authCb&&window.__authCb('SIGNED_IN',se),0);return{data:{session:se},error:null};},
    stopAutoRefresh(){window.__stopped=true;},
    signInWithOtp:async(o)=>{window.__otp=o;const known=(window.__known||[]).includes(o.email);if(!known&&!(o.options&&o.options.shouldCreateUser))return{error:{message:'Signups not allowed for otp',code:'otp_disabled'}};return{error:null};},verifyOtp:async(o)=>{(window.__vo=window.__vo||[]).push(o);if(o.token===(window.__code||'12345678')&&o.type==='email'){const se={user:{id:'uid-code',email:o.email}};window.__session=se;return{data:{session:se},error:null};}return{data:{},error:{message:'Token has expired or is invalid'}};},signOut:async()=>{}},
- from:q, rpc:async(n,a)=>window.__rpc&&window.__rpc[n]?window.__rpc[n](a):n==="admin_users"?(window.__users?{data:window.__users,error:null}:{data:null,error:{message:"no fn"}}):({data:n==="garden_count"?(window.__gc??1240):null,error:null}), channel, removeChannel(){} };}};
+ from:q, rpc:async(n,a)=>window.__rpc&&window.__rpc[n]?window.__rpc[n](a):n==="admin_users"?(window.__users?{data:window.__users,error:null}:{data:null,error:{message:"no fn"}}):({data:n==="garden_count"?(window.__gc??1240):null,error:null}), channel, removeChannel(c){if(c&&c._close)c._close();} };}};
 })();
