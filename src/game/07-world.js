@@ -106,12 +106,6 @@ function wxTint(t,wx){
   if(wx.snow>0){g.globalCompositeOperation='multiply';g.globalAlpha=.12;g.fillStyle='#c6cfe0';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
 }
 function wxOver(t,wx){
-  if(wx.fog>0){ // soft haze, thicker towards the back, plus a few slow drifting banks (no hard lines)
-    const base=g.createLinearGradient(0,0,0,H);base.addColorStop(0,'rgba(233,238,242,.34)');base.addColorStop(.45,'rgba(233,238,242,.26)');base.addColorStop(1,'rgba(233,238,242,.14)');
-    g.fillStyle=base;g.fillRect(0,0,W,H);
-    [[.36,.16,.0],[.58,.12,2.1],[.82,.1,4.2]].forEach(([cy,hh,ph])=>{const y=H*(cy+.015*Math.sin(t*.07+ph)),h=H*hh;
-      const gr=g.createLinearGradient(0,y-h,0,y+h);gr.addColorStop(0,'rgba(240,243,246,0)');gr.addColorStop(.5,'rgba(240,243,246,.2)');gr.addColorStop(1,'rgba(240,243,246,0)');
-      g.fillStyle=gr;g.fillRect(0,y-h,W,h*2);});}
   if(wx.storm>0){const f=t%11;if(f<.1||(f>.22&&f<.28)){g.globalAlpha=.32;g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.globalAlpha=1;}}
 }
 
