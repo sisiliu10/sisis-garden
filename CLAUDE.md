@@ -1,0 +1,52 @@
+# Sisi's Garden: project memory for Claude
+
+Read this, `docs/SCOPE.md` and the latest entries of `docs/LOG.md` at the start of every session.
+End every session with a short entry in `docs/LOG.md` (what was built, decisions, new assumptions).
+More than one Claude session pushes to this repo, so this file is how they stay in sync.
+
+## What it is
+A pixel garden web game. Projects are plants, skills are flower beds; you water them when you work on them.
+Friends visit each other's gardens and meet live. Around it: a cottage (bookshelf, arcade, wardrobe), the
+Ideen-Insel with boats to small islands (Gedankenexperimente, Ökonomie), and group gardens.
+
+Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: Supabase. Email: Resend.
+
+## Architecture
+- `index.html` is built. Never edit it by hand. `python3 build.py` builds `index.html` and `version.txt`.
+- `src/page.html` markup, `src/style.css`, `src/bridge.js` (login, saving, live sync, update check),
+  `src/game/*.js` concatenated in the order of `src/game/order.json` into one script (shared globals).
+- One canvas, logical pixels, `S` = scale. Helpers: `R`, `disc`, `ell`, `shade`, `mix`, `rng`.
+- Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches.
+- Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
+  Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
+- Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles
+  and authors are sent), Open-Meteo (weather for Munich, no user data).
+
+## Workflow (every change)
+1. `git fetch origin main:refs/remotes/origin/main` and fast-forward first (another session pushes too).
+2. Change `src/`, then `python3 build.py`.
+3. Blind suite: `python3 test/serve.py 8766` in the background, then `python3 test/blind/run.py`.
+   It must print exactly `ALL PASS`. Commit only then.
+4. Commit `src/`, `index.html` AND `version.txt` together. If `version.txt` is missing from a commit,
+   the live page shows "New version, tap to update" forever.
+5. Commit messages in German, describing what changed for the player.
+
+## Design rules (from Sisi, keep them)
+- Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
+  Exception: book covers on the bookshelf are real photos from Open Library.
+- Optimise every change for phone and desktop equally. Tap on phone, keyboard on desktop.
+- Garden interactions stay subtle: no button boxes, no popups, no toast when tapping the alpaca.
+- Minimalist. Never the "numbered columns with hairlines" layout.
+- No "·" separators in UI text. Fountain stays centred. No fog effect in the weather.
+- The sentence „Nichts wächst hier, weil man daran zieht. Es wächst, weil man regelmäßig gießt." stays as is.
+- Visitors are read-only everywhere.
+- Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction gets its own small line.
+- No 1:1 copies of other people's work and no known characters.
+
+## Privacy and security (hard rules)
+- Never commit SQL setup files (`*.sql` is gitignored): they contain personal data.
+- No personal addresses, emails or phone numbers anywhere in the game or this repo.
+- Never put passwords, API keys or tokens in code or chat. Secrets are set by Sisi in Supabase.
+- User text goes into the DOM with `textContent` or `esc()`, never raw `innerHTML`.
+- Don't send user data to a new external service without asking Sisi first.
+- Permanent deletions of data need Sisi's explicit OK.

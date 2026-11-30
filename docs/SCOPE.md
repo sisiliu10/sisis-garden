@@ -1,0 +1,32 @@
+# Scope
+
+Draft. Sisi decides; edit freely. Before adding a feature, check it against this page.
+
+## What the game is for
+A calm place to keep your projects and skills alive by working on them regularly, and to do that
+alongside friends. Progress comes from showing up, not from pulling.
+
+## Core loop (must always work, on phone and desktop)
+1. Add a project or skill, it appears as a plant or bed.
+2. Water it when you worked on it, optionally with a note.
+3. Plants dry out when neglected; the garden shows what needs care.
+4. Visit friends' gardens (read-only) and meet live.
+
+## Around the core (exists, keep simple)
+- Cottage: bookshelf, arcade, wardrobe, friend book.
+- Ideen-Insel with small islands: Gedankenexperimente, Ökonomie.
+- Group gardens (only via invite link right now).
+
+## Deliberately not (proposed, to confirm)
+- No lottery or gacha mechanics, no streak pressure that punishes.
+- No popups or button boxes in the garden.
+- No public feed or follower counts.
+
+## When a new feature is worth adding
+- Someone other than Sisi asked for it, or used the nearest existing thing and hit a limit.
+- It strengthens the core loop (coming back to water) rather than adding a new place to visit.
+
+## Open questions
+- Where do group gardens get an entry point?
+- Third small island: what is it?
+- What counts as success: how many friends water at least once a week, after 7 and after 30 days?

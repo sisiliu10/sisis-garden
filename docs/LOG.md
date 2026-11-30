@@ -1,0 +1,14 @@
+# Session log
+
+Newest on top. A few lines per session: built, decided, assumed.
+
+## 2026-11-30
+- Built: thought experiment islands (7 philosophy, 3 economics) with arrow guidance, tap or space for the
+  next step; group gardens; cottage Christmas decoration (25 Nov to 6 Jan); bookshelf with wooden shelves,
+  real covers and suggestions from Open Library; left-aligned text boxes; stuck-avatar fix.
+- Decided: menu only Garten and Ideen-Insel, the cottage only through its door; no sliding with the alpaca;
+  no fog in the weather; real book covers (not pixel) on the bookshelf.
+- Fixed: "New version" chip stuck because `version.txt` was missing from commits (now in the workflow).
+- Assumed: Open Library is reachable from players' browsers (not testable from the build sandbox).
+- Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
+  publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
