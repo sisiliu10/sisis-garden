@@ -110,3 +110,6 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Bewertungs-Schild neu: kleines Walnuss-Etikett (36x9 px) vorne auf dem Regalbrett mittig unter dem Buch, fünf 5x5-Pixelsterne (gefüllt = Bewertung, Rest dunkel), keine Ziffer/Schrift. Ganze Pixel (Buchbreite 72/60, Etikett 36), bleibt beim Anheben des Buchs auf dem Brett.
 - Gezeichnete Cover: Titel in ganzen Pixelgrößen (11/10 px, bis 7), schrumpfen bis kein Wort mehr umbricht (vorher „Almanac k“ auf dem Handy).
 - Blind-Suite mit WORKERS=3 (CLAUDE.md): present() kostet im GPU-losen Testbrowser 2-4 ms pro Frame, mit 4 parallelen Browsern wurden zeitkritische Reisen (Karte -> Insel) wackelig.
+
+## 2026-12-01 Gelesen: Fiction / Non-fiction
+- Read ist in zwei Regale geteilt (Fiction, Non-fiction). bk.fi 1/2 aus Open-Library-Subjects (nur Titel+Autor gesendet, wie bei Covern), nichts gefunden = Fiction; bk.fm = von Hand gesetzt, wird nie überschrieben. Ändern: Buch ins andere Regal ziehen oder in der Buchansicht umschalten. Keine Verbindung: später erneut versuchen.

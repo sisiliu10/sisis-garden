@@ -231,7 +231,7 @@ try{const b=JSON.parse(localStorage.getItem(BKEY));if(b&&Array.isArray(b.list))b
 const booksM=document.getElementById('booksM');
 function cleanBooks(b){
   if(!b||!Array.isArray(b.list)) return null;
-  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp}))};
+  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm}))};
 }
 books=cleanBooks(books);
 if(!books) books={saved:1,list:[]};
@@ -274,7 +274,7 @@ document.getElementById('bkAdd').addEventListener('submit',e=>{
 function addBook(nb){
   books.list.unshift(nb);bkSugHide();
   document.getElementById('bkT').value='';
-  bkOpen=null; saveBooks(); renderBooks(); bkCovers(); describeBook(nb);
+  bkOpen=null; saveBooks(); renderBooks(); bkCovers().then(()=>bkGenres()); describeBook(nb);
 }
 /* suggestions with covers while typing a title */
 const bkSug=document.createElement('div');bkSug.id='bkSug';bkSug.hidden=true;bkSug.setAttribute('role','listbox');document.getElementById('bkAdd').after(bkSug);
@@ -348,6 +348,27 @@ async function describeBook(bk){
   }catch(e){}
   delete bk.pending;if(!visiting)saveBooks();renderBooks();
 }
+// fiction or non-fiction (bk.fi: 1 fiction, 2 non-fiction, 0 not known yet; bk.fm: set by hand, never overwritten).
+// From the book's subjects at Open Library (only title and author are sent, as for covers).
+const BK_FIC=/\b(fiction|novel|novels|roman|romane|novela|novelle|erz(ä|a)hlung|short stories|kurzgeschichten|drama|plays|theater|theatre|poetry|poems|gedichte|lyrik|fantasy|science fiction|thriller|mystery|krimi|fairy tales|m(ä|a)rchen)\b/i;
+const BK_NF=/\b(nonfiction|non-fiction|biography|autobiography|memoir|philosophy|psychology|self-help|business|economics|history|science|politics|essays|sachbuch|ratgeber|management|finance|investing|wealth|happiness|love)\b/i;
+async function bkGenreFind(bk){
+  const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
+  for(const [ti,au] of tries){
+    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=subject&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
+      const j=await r.json(),subs=(j.docs||[]).flatMap(d=>Array.isArray(d.subject)?d.subject.slice(0,60):[]);if(!subs.length)continue;
+      const f=subs.filter(x=>BK_FIC.test(x)).length,n=subs.filter(x=>BK_NF.test(x)).length;
+      return f>=Math.max(1,n*.5)?1:2;}catch(e){return -1;}} // -1: no connection, try again next time
+  return 0;}
+let bkGenreBusy=false;
+async function bkGenres(){
+  if(bkGenreBusy||visiting||!books)return;bkGenreBusy=true;let changed=false;
+  try{for(const bk of books.list.filter(b=>b.sh==='read'&&!b.fi&&!b.fm).slice(0,60)){
+      if(!booksM.classList.contains('show'))break;
+      const fi=await bkGenreFind(bk);if(fi<0)break;if(!fi){bk.fi=1;bk.fm=false;}else bk.fi=fi; // nothing found: a novel is the safe guess, easy to move
+      changed=true;clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show')&&!bkDragged)renderBooks();},250);}
+    if(changed)saveBooks();
+  }finally{bkGenreBusy=false;}}
 function shelfName(sh){return sh==='currently-reading'?'Reading':sh==='to-read'?'Next up':sh==='read'?'Read':sh.replace(/-/g,' ');}
 /* every book gets its own little pixel cover, made from its title */
 const BK_COL=['#e8443a','#2f5d8a','#f2c94c','#3f6a3a','#e98a3c','#7a4fa0','#1d1a22','#c9d6df','#f4e9d8','#d96c8a','#5aa39a','#8a5a3c','#f7f2e6','#4fb3e8'];
@@ -423,23 +444,29 @@ function renderBooks(){
   if(bkOpen&&L.includes(bkOpen)){renderBook(bkOpen,own,list);return;}
   bkOpen=null;
   const shelves=['currently-reading','to-read','read'].concat([...new Set(L.map(b=>b.sh))].filter(x=>!['currently-reading','to-read','read'].includes(x)));
-  shelves.forEach(sh=>{
-    const arr=L.filter(b=>b.sh===sh).sort((a,b)=>sh==='read'?(b.dr||b.da)-(a.dr||a.da):b.da-a.da);
+  const parts=[];shelves.forEach(sh=>{if(sh==='read'){parts.push({sh,fi:1,first:true},{sh,fi:2});}else parts.push({sh});});
+  const readN=L.filter(b=>b.sh==='read').length;
+  parts.forEach(({sh,fi,first})=>{
+    const arr=L.filter(b=>b.sh===sh&&(!fi||(fi===2?b.fi===2:b.fi!==2))).sort((a,b)=>sh==='read'?(b.dr||b.da)-(a.dr||a.da):b.da-a.da);
+    if(fi&&!arr.length&&(!own||!readN))return;
     if(!arr.length&&!['currently-reading','to-read','read'].includes(sh))return;
     if(!arr.length&&!own&&sh!=='currently-reading')return;
-    const sec=document.createElement('section');sec.className='shelf';sec.dataset.sh=sh;
-    const hd=document.createElement('div');hd.className='shh';
-    const n=document.createElement('b');n.textContent=shelfName(sh);const c=document.createElement('span');c.textContent=arr.length===1?'1 book':arr.length+' books';
-    hd.appendChild(n);hd.appendChild(c);sec.appendChild(hd);
+    const sec=document.createElement('section');sec.className='shelf'+(fi?' sub':'');sec.dataset.sh=sh;if(fi)sec.dataset.fi=fi;
+    const cnt=k=>k===1?'1 book':k+' books';
+    if(!fi||first){const hd=document.createElement('div');hd.className='shh';
+      const n=document.createElement('b');n.textContent=shelfName(sh);const c=document.createElement('span');c.textContent=cnt(fi?readN:arr.length);
+      hd.appendChild(n);hd.appendChild(c);sec.appendChild(hd);}
+    if(fi){const sh2=document.createElement('div');sh2.className='shs';const n=document.createElement('b');n.textContent=fi===1?'Fiction':'Non-fiction';
+      const c=document.createElement('span');c.textContent=arr.length;sh2.appendChild(n);sh2.appendChild(c);sec.appendChild(sh2);}
     const row=document.createElement('div');row.className='srow';
-    if(!arr.length){const m=document.createElement('div');m.className='sempty';m.textContent=own?'Nothing here yet. Drag a book here.':'Nothing here right now.';row.appendChild(m);}
+    if(!arr.length){const m=document.createElement('div');m.className='sempty';m.textContent=own?(fi?'Drag a book here.':'Nothing here yet. Drag a book here.'):'Nothing here right now.';row.appendChild(m);}
     arr.slice(0,250).forEach(bk=>{const sl=document.createElement('div');sl.className='slot';const el=bookEl(bk);el.onclick=()=>{if(bkDragged)return;bkOpen=bk;renderBooks();list.scrollTop=0;};if(own)bkDraggable(el,bk,list);sl.appendChild(el);row.appendChild(sl);});
     sec.appendChild(row);list.appendChild(sec);
   });
 }
 /* drag a book onto another shelf (mouse and touch) */
 let bkDragged=false;
-function bkMoveTo(bk,sh){if(bk.sh===sh)return;bk.sh=sh;if(sh==='read')bk.dr=Date.now();if(sh==='currently-reading')bk.da=Date.now();saveBooks();renderBooks();try{Sfx.click();}catch(e){}}
+function bkMoveTo(bk,sh){if(bk.sh===sh)return;bk.sh=sh;if(sh==='read'){bk.dr=Date.now();setTimeout(bkGenres,300);}if(sh==='currently-reading')bk.da=Date.now();saveBooks();renderBooks();try{Sfx.click();}catch(e){}}
 function bkDraggable(el,bk,list){
   el.addEventListener('pointerdown',e=>{if(e.button)return;const x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect();let ghost=null,over=null,scr=0,px=x0,py=y0,raf=0,rects=[];bkDragged=false;
     // shelf positions are measured once (and again after scrolling), not on every move
@@ -447,7 +474,7 @@ function bkDraggable(el,bk,list){
     const shelfAt=(x,y)=>{const h=rects.find(o=>x>=o.r.left&&x<=o.r.right&&y>=o.r.top&&y<=o.r.bottom);return h?h.s:null;};
     const paint=()=>{raf=0;if(!ghost)return;const dx=px-x0,dy=py-y0;
       ghost.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${clamp(dx*.05,-8,8)}deg)`;
-      const s=shelfAt(px,py),t=s&&s.dataset.sh!==bk.sh?s:null;if(t!==over){if(over)over.classList.remove('drop');over=t;if(over)over.classList.add('drop');}};
+      const s=shelfAt(px,py),t=s&&(s.dataset.sh!==bk.sh||(s.dataset.fi&&+s.dataset.fi!==(bk.fi===2?2:1)))?s:null;if(t!==over){if(over)over.classList.remove('drop');over=t;if(over)over.classList.add('drop');}};
     const move=ev=>{px=ev.clientX;py=ev.clientY;
       if(!ghost){if(Math.hypot(px-x0,py-y0)<6)return;bkDragged=true;measure();ghost=el.cloneNode(true);ghost.classList.add('bkghost');
         ghost.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:30;pointer-events:none`;
@@ -456,7 +483,7 @@ function bkDraggable(el,bk,list){
       if(!raf)raf=requestAnimationFrame(paint);};
     const tick=setInterval(()=>{if(scr&&ghost){const before=list.scrollTop;list.scrollTop+=scr;if(list.scrollTop!==before){measure();if(!raf)raf=requestAnimationFrame(paint);}}},16);
     const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);clearInterval(tick);if(raf)cancelAnimationFrame(raf);
-      el.classList.remove('bkfrom');if(ghost)ghost.remove();if(over){over.classList.remove('drop');if(ev.type==='pointerup')bkMoveTo(bk,over.dataset.sh);}
+      el.classList.remove('bkfrom');if(ghost)ghost.remove();if(over){over.classList.remove('drop');if(ev.type==='pointerup'){if(over.dataset.fi){bk.fi=+over.dataset.fi;bk.fm=true;}if(bk.sh===over.dataset.sh){saveBooks();renderBooks();try{Sfx.click();}catch(x){}}else bkMoveTo(bk,over.dataset.sh);}}
       setTimeout(()=>{bkDragged=false;},0);};
     addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);});
 }
@@ -479,7 +506,11 @@ function renderBook(bk,own,list){
   if(meta.textContent)r.appendChild(meta);
   if(bk.sh==='read'){const st=document.createElement('div');st.className='st';
     for(let i=1;i<=5;i++){const sp=document.createElement('span');sp.className='pxst'+(i<=bk.ra?'':' off');sp.title=i+(i===1?' Stern':' Sterne');if(own)sp.onclick=()=>{bk.ra=bk.ra===i?0:i;saveBooks();renderBooks();};st.appendChild(sp);}
-    r.appendChild(st);}
+    r.appendChild(st);
+    const gt=document.createElement('div');gt.className='bkgen';
+    [[1,'Fiction'],[2,'Non-fiction']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.className=(bk.fi===2?2:1)===v?'on':'';b.disabled=!own;
+      if(own)b.onclick=()=>{bk.fi=v;bk.fm=true;saveBooks();renderBooks();};gt.appendChild(b);});
+    r.appendChild(gt);}
   if(own){const acts=document.createElement('div');acts.className='acts';
     const mv=(label,sh)=>{const bt=document.createElement('button');bt.className='mv';bt.type='button';bt.textContent=label;bt.onclick=()=>{bk.sh=sh;if(sh==='read')bk.dr=Date.now();if(sh==='currently-reading')bk.da=Date.now();saveBooks();renderBooks();};acts.appendChild(bt);};
     if(bk.sh!=='currently-reading')mv('Start reading','currently-reading');
@@ -496,7 +527,7 @@ async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(vis
   bkWarmCovers(visBooks);
   if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
-function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
+function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers().then(()=>bkGenres());getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
 
 /* ================= dashboard ================= */
 const dashM=document.getElementById('dashM');
