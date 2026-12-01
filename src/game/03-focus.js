@@ -92,7 +92,7 @@ function foChoices(){
   if(d.last&&d.last.l&&!all.some(x=>x.l.toLowerCase()===d.last.l.toLowerCase())&&!(d.last.p&&!foOwnItems().some(o=>o.id===d.last.p)))all.unshift({l:d.last.l,p:d.last.p});
   return all;
 }
-let foCardSig='';
+let foCardSig='',foOther=false;
 function foCardTick(){const r=foRun(),el=$fo('foLeftT');if(!r||!el){if(focusM.classList.contains('show')&&!!r!==!$fo('foNow').hidden)renderFocus();return;}
   const sig=r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000);if(sig!==foCardSig){renderFocus();return;}
   const tx=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;if(el.textContent!==tx)el.textContent=tx;}
@@ -112,39 +112,40 @@ function renderFocus(){
     if(!foPick)foPick=d.last&&ch.find(x=>x.l===d.last.l&&x.p===d.last.p)||ch[0]||null;
     if(d.last&&!focusM.classList.contains('show'))foMin=d.last.d;
     const wh=$fo('foWhat');wh.textContent='';
-    ch.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='foc'+(x.p?' proj':'');b.textContent=x.l;if(x.t)b.title=x.t;
-      const on=foPick&&!$fo('foOwn').value.trim()&&foPick.l===x.l&&foPick.p===x.p;b.setAttribute('aria-pressed',on?'true':'false');
-      b.onclick=()=>{foPick=x;$fo('foOwn').value='';renderFocus();};wh.appendChild(b);});
+    const ownIn=$fo('foOwn');if(ownIn.value.trim())foOther=true;ownIn.hidden=!foOther;
+    ch.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='foc'+(x.p?' proj':'');b.textContent=x.l;if(x.t)b.title=x.t+(x.p?', watered after 10 min':'');
+      const on=!foOther&&foPick&&foPick.l===x.l&&foPick.p===x.p;b.setAttribute('aria-pressed',on?'true':'false');
+      b.onclick=()=>{foPick=x;foOther=false;ownIn.value='';renderFocus();};wh.appendChild(b);});
+    // something that is not in the list: a small + opens a text field
+    const plus=document.createElement('button');plus.type='button';plus.className='foc foplus';plus.textContent='+';plus.setAttribute('aria-label','Something else');plus.setAttribute('aria-pressed',foOther?'true':'false');
+    plus.onclick=()=>{foOther=!foOther;if(!foOther)ownIn.value='';renderFocus();if(foOther)ownIn.focus();};wh.appendChild(plus);
     const ln=$fo('foLen');ln.textContent='';
     FO_LENS.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='foc';b.textContent=m;b.setAttribute('aria-label',m+' minutes');
       b.setAttribute('aria-pressed',m===foMin?'true':'false');b.onclick=()=>{foMin=m;renderFocus();};ln.appendChild(b);});
     const u=document.createElement('span');u.className='fou';u.textContent='min';ln.appendChild(u);
-    const pk=foPickNow();$fo('foHint').textContent=pk.p?`${pk.l} gets watered after 10 minutes or more.`:'Pick a project and the session waters it.';
   }
   // today, the way a day planner shows it: from, to, what, how long
   const day=new Date();day.setHours(0,0,0,0);
   const td=d.log.filter(e=>e.s>=+day);const list=$fo('foToday');list.textContent='';
   const tot=td.reduce((a,e)=>a+e.m,0)+(r?Math.floor((r.d-foLeft(r))/60000):0);
   $fo('foSum').textContent=td.length||r?`${td.length+(r?1:0)} session${td.length+(r?1:0)===1?'':'s'}, ${fmtMin(tot)}`:'';
-  if(!td.length&&!r){const e=document.createElement('div');e.className='foe';e.textContent='Nothing yet today.';list.appendChild(e);}
-  td.slice(-8).forEach(e=>list.appendChild(foRow(hhmm(e.s)+'–'+hhmm(e.e),e.l,fmtMin(e.m))));
+  $fo('foDay').hidden=!td.length&&!r;
+  td.slice(r?-3:-4).forEach(e=>list.appendChild(foRow(hhmm(e.s)+'–'+hhmm(e.e),e.l,fmtMin(e.m))));
   if(r)list.appendChild(foRow(hhmm(r.s)+'–now',r.l,fmtMin(Math.floor((r.d-foLeft(r))/60000)),true));
-  const wk=new Date(day);wk.setDate(wk.getDate()-((wk.getDay()+6)%7));
-  const wm=d.log.filter(e=>e.s>=+wk).reduce((a,e)=>a+e.m,0);$fo('foWeek').textContent=wm?'This week: '+fmtMin(wm):'';
 }
 function foRow(tm,l,mn,live){const row=document.createElement('div');row.className='fos'+(live?' live':'');
   const a=document.createElement('span');a.className='tm';a.textContent=tm;const b=document.createElement('b');b.textContent=l||'Focus';
   const c=document.createElement('span');c.className='mn';c.textContent=mn;row.appendChild(a);row.appendChild(b);row.appendChild(c);return row;}
 function foPickNow(){
-  const own=$fo('foOwn').value.trim();
+  const own=foOther?$fo('foOwn').value.trim():'';
   if(own){const p=foOwnItems().find(x=>x.code.toLowerCase()===own.toLowerCase()||x.name.toLowerCase()===own.toLowerCase());return {l:p?p.code:own.slice(0,24),p:p?p.id:''};}
   return foPick||{l:'Focus',p:''};
 }
-$fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p,foMin);};
+$fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p,foMin);};
 $fo('foOwn').addEventListener('input',()=>{renderFocus();});
 $fo('foOwn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$fo('foGo').click();}if(e.key==='Escape'){e.stopPropagation();$fo('foOwn').blur();closeFocus();}});
-$fo('foClose').onclick=closeFocus;
-$fo('foUp').onclick=()=>{closeFocus();standDesk();};
+// closing the card without a session running also gets you up from the desk
+$fo('foClose').onclick=()=>{closeFocus();if(!foRun())standDesk();};
 $fo('foDash').onclick=()=>{closeFocus();openDash();};
 
 /* ---------- the timer at the top: big numbers, what you work on, pause and stop ---------- */

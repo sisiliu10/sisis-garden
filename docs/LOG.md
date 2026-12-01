@@ -167,3 +167,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Edge Function (functions/agents): Quiz-, Themen- und Buchbeschreibungs-Prompts auf Englisch, Schwierigkeit easy/medium/hard (alte deutsche Werte werden noch angenommen). Muss von Sisi neu deployt werden; bis dahin kommen eigene Quiz-Themen noch auf Deutsch.
 - Bleibt deutsch: Sisis eigene Bücher im Regal (echte Titel), Commit-Nachrichten.
 - Blind-Tests auf die englischen Texte umgestellt.
+
+## 2026-12-01 Fokus-Karte entschlackt
+- Sisi: „too much text, not user friendly“. Weg sind der Einleitungssatz, die Überschriften „What are you working on?“ und „How long?“, der Gieß-Hinweis (steht jetzt im Tooltip der Projekt-Chips), „Nothing yet today.“, „This week“ und der Knopf „Get up“.
+- Neu: Chips, darunter 15/25/50/90 min und ein breiter Start-Knopf. Eigene Eingabe nur noch über einen kleinen „+“-Chip. „Today“ erscheint nur, wenn es heute schon Sitzungen gab (höchstens 4). Dashboard als leiser Textlink, Close steht auch vom Tisch auf, solange keine Sitzung läuft.

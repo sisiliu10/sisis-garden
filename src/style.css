@@ -1190,10 +1190,16 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .foc:active{transform:translate(2px,2px);box-shadow:none}
 #foLen .foc{min-width:42px;justify-content:center}
 .fou{align-self:center;font-size:13px;line-height:16px;color:var(--muted);margin-left:2px}
+#foWhat{margin-top:12px}
+.folen{margin-top:14px}
+.foplus{min-width:34px;justify-content:center}
+.fogo{display:block;width:100%;margin-top:16px}
 #foOwn{margin-top:8px;font-size:14px;padding:5px 8px}
+.foq{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;line-height:18px;color:var(--muted);cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px}
+.foq:hover{color:var(--ink)}
 .foh{font-size:12px;line-height:16px;color:var(--muted);margin-top:8px}
 .foh:empty{display:none}
-.fohd{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.fohd{display:flex;align-items:baseline;gap:10px;margin-top:20px}
 .fohd .fol{margin:0}
 .fosum{font-size:13px;line-height:16px;color:var(--muted)}
 #foToday{margin-top:6px;display:flex;flex-direction:column;gap:2px;max-height:168px;overflow:auto}

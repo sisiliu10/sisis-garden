@@ -103,20 +103,17 @@
   <div class="panel fop">
     <h2>Focus</h2>
     <div id="foSet">
-      <div class="lead">Pick one thing and start. Soft music plays, and you get a nudge when it is time for a little break.</div>
-      <div class="fol">What are you working on?</div>
       <div class="foch" id="foWhat"></div>
-      <input class="inp" id="foOwn" maxlength="24" placeholder="Or type it here" aria-label="What are you working on" autocomplete="off">
-      <div class="fol">How long?</div>
-      <div class="foch" id="foLen"></div>
-      <div class="dbtns"><button class="btn dark" id="foGo" type="button">Start</button></div>
-      <div class="foh" id="foHint"></div>
+      <input class="inp" id="foOwn" maxlength="24" placeholder="What else?" aria-label="What are you working on" autocomplete="off" hidden>
+      <div class="foch folen" id="foLen"></div>
+      <button class="btn dark fogo" id="foGo" type="button">Start</button>
     </div>
     <div id="foNow" hidden></div>
-    <div class="fohd"><span class="fol">Today</span><span class="fosum" id="foSum"></span></div>
-    <div id="foToday"></div>
-    <div class="foh" id="foWeek"></div>
-    <div class="pfoot"><span><button class="btn" id="foDash" type="button">Dashboard</button></span><span class="pr"><button class="btn" id="foUp" type="button">Get up</button><button class="btn dark" id="foClose" type="button">Close</button></span></div>
+    <div id="foDay" hidden>
+      <div class="fohd"><span class="fol">Today</span><span class="fosum" id="foSum"></span></div>
+      <div id="foToday"></div>
+    </div>
+    <div class="pfoot"><button class="foq" id="foDash" type="button">Dashboard</button><button class="btn dark" id="foClose" type="button">Close</button></div>
   </div>
 </div>
 
