@@ -26,7 +26,7 @@ function drawBubbles(){
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);}drawBubbles();processActs();sendPresence(now);tickLive(now);
+  update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }

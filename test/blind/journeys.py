@@ -219,7 +219,7 @@ def island_contribute(pw, chk, device):
             if m: found = m.group(0); break
         chk("tapping an item shows who left it", bool(found) and re.search(r"dir|Tessa", found) is not None, str(found))
         if True:
-            c.point(*((195, 560) if c.mobile else (640, 560)))  # walk down the jetty (middle of it)
+            c.point(*((195, 560) if c.mobile else (640, 600)))  # walk down the jetty
             ok = wait_seen(pg, pg.get_by_text("Garden", exact=True), 8000)
             chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 Sachen liegen hier")))
     finally:

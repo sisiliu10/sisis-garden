@@ -204,6 +204,11 @@ let lastRemoteCheck=Date.now();
 
 /* ================= canvas ================= */
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
+// what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
+// and clicks) and copied into out, enlarged by a whole number, every frame (see present())
+const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1;
+out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
+function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);out.style.transform=cvs.style.transform;}
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
@@ -215,13 +220,14 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 
 function resize(){
   const vw=innerWidth, vh=innerHeight;
-  // crisp pixels: one game pixel is always a whole number of screen pixels (k), never 2.4 or 3.6,
-  // so the browser scales the picture evenly instead of making some pixels wider than others
-  {const dpr=devicePixelRatio||1,S0=Math.min(vw/CW,vh/CH);let k=Math.max(1,Math.round(S0*dpr));
-    while(k>1&&(CW*k>vw*dpr+1||CH*k>vh*dpr*1.1))k--;S=k/dpr;}
+  S=Math.min(vw/CW,vh/CH);
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
+  // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
+  // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
+  {const dpr=devicePixelRatio||1;outK=Math.max(1,Math.ceil(S*dpr-.02));
+    out.width=W*outK; out.height=H*outK; out.style.width=(W*S)+'px'; out.style.height=(H*S)+'px'; outX.imageSmoothingEnabled=false;}
   worldEl.style.width=(W*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
   const dpr=devicePixelRatio||1, fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;

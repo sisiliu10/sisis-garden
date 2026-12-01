@@ -100,9 +100,9 @@ function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)retu
   // also finds people by their garden name (exactly, accents don't matter), for friends who never picked a username
   const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data);
-  const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&vis.has(g.id)&&((g.data.handle||'').startsWith(h)||nn(g.data.name).startsWith(nn(h)))).slice(0,3);
+  const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&(vis.has(g.id)||h.length>=3)&&((g.data.handle||'').startsWith(h)||(h.length>=3?nn(g.data.name).includes(nn(h)):nn(g.data.name).startsWith(nn(h))))).slice(0,5); // from 3 letters on, everyone whose username starts or garden name contains it
   const list=exact.concat(part);
-  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
+  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Noch niemand gefunden.'));return;}
   list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
     const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'noch ohne Benutzernamen'));r.appendChild(tx);
     const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));

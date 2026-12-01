@@ -95,3 +95,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Supabase zählt laut Doku jedes an einen Client gelieferte Event; Fan-out zählt also. Darum: Sender schickt Position + Geschwindigkeit (vx, vy in px/s) nur bei Richtungs-/Tempowechsel (>10° oder >15 %), Start/Stopp und etwa 1x/s auf geradem Weg; Empfänger rechnet weiter (max. 1,25 s) und glättet Korrekturen (150 ms) statt zu springen. 5 s Zickzack-Laufen: 15-17 Nachrichten (vorher 61), Stehen: 0.
 - ROOM_CAP 25 pro Raum-Kanal: ist ein Ort voll, wird 'live:<ort>#2' usw. geöffnet; Freunde und der Gastgeber werden bevorzugt in denselben Raum gelegt (window.__liveFriends). Lobby-Presence trägt dafür r (Raum).
 - Lasttest (test/live/crowd.py): 100 simulierte Mitspieler in einem Raum zeichnen flüssig (60 fps, p95 24 ms). test/live/two_players.py prüft Sichtbarkeit, Flüssigkeit, Chat-Blase, Ortswechsel, Besuch.
+
+## 2026-12-01 Schärfe richtig gemacht, klare Ziffern
+- Ganzzahliges S (vorher heute) hat auf manchen Fenstern das Bild vergrößert und oben/unten abgeschnitten: zurück zu S=min(vw/CW,vh/CH). Stattdessen „sharp bilinear“ wie bei Emulatoren: Spiel wird in cvs (1 px = 1 Spielpixel, unsichtbar, nimmt weiter Klicks an) gezeichnet und jedes Frame per present() in #cOut ganzzahlig vergrößert (outK=ceil(S*dpr)); der Browser verkleinert nur noch minimal weich auf exakte Fenstergröße. Gleich große Pixel, passt genau ins Fenster.
+- Pixelify Sans zeichnet 2 und 5 fast wie S: Ziffern 0-9 kommen jetzt aus fonts/pxnum.woff2 (Jersey 10, OFL, nur Ziffern, 3 KB, selbst gehostet), Familie PxNum vor "Pixelify Sans" in allen font-family, size-adjust 125 % (16 px Text = 20 px Ziffern = pixelgenau).
+- Bewertungs-Badge im Regal: PxNum 8 px + gezeichneter Pixelstern; Sterne in der Buchansicht als Pixelsterne statt ★/☆.
+- Freundessuche: ab 3 Zeichen auch Teiltreffer (Benutzername beginnt so, Gartenname enthält es), serverseitig; Freundebuch-Formular kürzer („Einladen“, „Einstellungen“ in einer Zeile).

@@ -322,7 +322,7 @@
     async find(q) {
       q = String(q || '').trim().replace(/^@/, '').slice(0, 30); if (q.length < 2) return [];
       const pat = likeEsc(q) + '%';
-      const res = await Promise.all([topQ().ilike('data->>handle', pat).limit(8), topQ().ilike('data->>name', pat).limit(8)]);
+      const res = await Promise.all([topQ().ilike('data->>handle', pat).limit(8), topQ().ilike('data->>name', (q.length >= 3 ? '%' : '') + pat).limit(8)]);
       const out = new Map(); res.forEach(r => { if (!r.error) topRows(r.data).forEach(g => out.set(g.id, g)); });
       return [...out.values()];
     },
