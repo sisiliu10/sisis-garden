@@ -113,7 +113,9 @@ function juiceFrame(t){const now=performance.now(),dt=Math.min(.05,(now-juiceLas
 
 /* ---------- music and sounds of each place ---------- */
 const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on=false;
+  let wb=null;
   function init(){ctx=Snd.get();if(!ctx)return false;out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);
+    wb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);{const w=wb.getChannelData(0);for(let i=0;i<w.length;i++)w[i]=Math.random()*2-1;}
     nb=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);const d=nb.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5;}return true;}
   function stopSrc(){if(src){try{src.forEach(n=>{try{n.stop();}catch(e){}});}catch(e){}src=null;}clearInterval(timer);timer=null;}
   function chirp(){const t=ctx.currentTime,o=ctx.createOscillator(),g2=ctx.createGain(),f=2200+Math.random()*1400;o.type='sine';
@@ -127,10 +129,16 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
       s.connect(f);f.connect(g2);g2.connect(out);s.start();lfo.start();src=[s,lfo];}
     else if(k==='fire'){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g2=ctx.createGain();s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=260;g2.gain.value=.22;
       s.connect(f);f.connect(g2);g2.connect(out);s.start();src=[s];timer=setInterval(()=>{if(Math.random()<.55)crackle();},110);}
-    else if(k==='birds'){src=[];timer=setInterval(()=>{if(Math.random()<.18)chirp();},700);}}
+    else if(k==='birds'){src=[];timer=setInterval(()=>{if(Math.random()<.18)chirp();},700);}
+    // soft rain on the window while you focus: a hush of filtered noise and a few single drops
+    else if(k==='rain'){const s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g2=ctx.createGain();s.buffer=wb;s.loop=true;
+      hp.type='highpass';hp.frequency.value=700;lp.type='lowpass';lp.frequency.value=4200;g2.gain.value=.035;s.connect(hp);hp.connect(lp);lp.connect(g2);g2.connect(out);s.start();src=[s];
+      timer=setInterval(()=>{if(Math.random()<.35)drop();},120);}}
+  function drop(){const t=ctx.currentTime,o=ctx.createOscillator(),g2=ctx.createGain(),f=1800+Math.random()*2600;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.04);
+    g2.gain.setValueAtTime(.0001,t);g2.gain.linearRampToValueAtTime(.006+Math.random()*.008,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g2);g2.connect(out);o.start(t);o.stop(t+.07);}
   function power(v){if(v===on)return;on=v;if(!ctx&&!init())return;out.gain.setTargetAtTime(v?1:0,ctx.currentTime,.4);if(v){const k=kind;kind='';set(k);}else stopSrc();}
   return {set,power};})();
-function placeMood(){if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
+function placeMood(){if(foRunning())return ['focus','rain'];if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);

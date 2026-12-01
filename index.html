@@ -1192,6 +1192,59 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #wmM .wml.nope{animation:wmno .3s steps(3)}
 @keyframes wmno{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 @media (max-width:560px){#wmM .panel.wmp{padding:10px}#wmM .wml{font-size:11px;line-height:14px;padding:1px 5px;gap:4px}#wmM .wml .ws,#wmM .wml .wy{font-size:10px}}
+
+/* ---- focus desk: the card at the desk and the timer at the top ---- */
+.fop{width:min(420px,100%)}
+.fop .fol{display:block;font-size:13px;line-height:16px;font-weight:700;color:#4a2e20;margin:14px 0 6px}
+.foch{display:flex;flex-wrap:wrap;gap:6px}
+.foc{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:18px;font-weight:600;padding:4px 9px;border:2px solid #4a2e20;background:#fff;color:#4a2e20;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;gap:6px;box-shadow:2px 2px 0 rgba(74,46,32,.18)}
+.foc.proj::before{content:"";width:6px;height:6px;background:#5aa84a;box-shadow:0 0 0 1px #2f6b2a;flex:none}
+.foc:hover{background:#ece4f2}
+.foc[aria-pressed="true"],.foc[aria-pressed="true"]:hover{background:#6b4430;color:#fff}
+.foc[aria-pressed="true"].proj::before{background:#8fd17c}
+.foc:active{transform:translate(2px,2px);box-shadow:none}
+#foLen .foc{min-width:42px;justify-content:center}
+.fou{align-self:center;font-size:13px;line-height:16px;color:var(--muted);margin-left:2px}
+#foOwn{margin-top:8px;font-size:14px;padding:5px 8px}
+.foh{font-size:12px;line-height:16px;color:var(--muted);margin-top:8px}
+.foh:empty{display:none}
+.fohd{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.fohd .fol{margin:0}
+.fosum{font-size:13px;line-height:16px;color:var(--muted)}
+#foToday{margin-top:6px;display:flex;flex-direction:column;gap:2px;max-height:168px;overflow:auto}
+.fos{display:flex;gap:12px;font-size:14px;line-height:20px;align-items:baseline;color:#4a2e20}
+.fos .tm{color:#9a7a6a;min-width:92px;flex:none}
+.fos b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fos .mn{flex:none}
+.fos.live b::after{content:"";display:inline-block;width:6px;height:6px;background:#e8506c;margin-left:8px;vertical-align:1px;animation:foBlink 1s steps(1) infinite}
+@keyframes foBlink{50%{opacity:0}}
+.foe{font-size:13px;line-height:16px;color:var(--muted)}
+.fonow{font-size:15px;line-height:20px;margin-top:10px;color:#4a2e20}
+.fonow b{display:block;font-size:20px;line-height:24px}
+.fop .pfoot .pr{display:flex;gap:8px}
+#foHud{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;max-width:calc(100vw - 24px);top:54px;z-index:6;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:8px 10px 8px 16px;
+  background:#fdf6e8;color:#4a2e20;border:3px solid #4a2e20;box-shadow:inset 0 0 0 2px #fbf1dc,4px 4px 0 rgba(20,16,24,.35)}
+#foHud[hidden]{display:none}
+#foHud .fot{display:flex;flex-direction:column;align-items:flex-start}
+#foHud .fot[hidden],#foHud .fom[hidden]{display:none}
+#foHud .fot b{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:32px;line-height:32px;font-weight:700}
+#foHud .fot span{font-size:13px;line-height:16px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a6a7a}
+#foHud[data-k="pause"] .fot b{color:#b9a3ab}
+#foHud[data-k="brk"] .fot b{color:#5e8a4a}
+#foHud .fom{font-size:14px;line-height:18px;max-width:260px}
+#foHud[data-k="done"],#foHud[data-k="over"]{flex-direction:column;align-items:flex-start;gap:10px;padding:10px 14px 12px}
+#foHud .fom span{display:block}
+#foHud .fob{display:flex;gap:6px}
+#foHud .foi{width:32px;height:32px;display:grid;place-items:center;background:#fff;border:2px solid #4a2e20;box-shadow:2px 2px 0 rgba(74,46,32,.3);cursor:pointer;color:#4a2e20;padding:0;border-radius:0}
+#foHud .foi:hover{background:#ece4f2}
+#foHud .foi svg{width:20px;height:20px;fill:currentColor;shape-rendering:crispEdges;display:block}
+#foHud .foi:active{transform:translate(2px,2px);box-shadow:none}
+#foHud .btn{font-size:14px;padding:5px 10px}
+#foHud .btn.dark{background:#6b4430;border-color:#4a2e20}
+body.foOn .toast,body.foOn .btn.qjoin{top:calc(var(--foB,110px) + 10px)}
+body.foOn #title{opacity:0} /* the timer takes the garden name's place at the top while it runs */
+@media (min-width:720px){#foHud{top:8px}}
 </style>
 </head>
 <body>
@@ -1203,6 +1256,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 <div class="hud r"><button class="btn" id="bGardens">Friends</button><button class="btn" id="bAdd" title="Add a project or skill">+ Add</button><button class="btn" id="bJump" hidden>Skills ↓</button><button class="btn" id="bMusic" type="button">♪</button><button class="btn" id="bHelp">?</button></div>
 <div class="banner" id="banner" hidden></div>
 <div class="toast" id="toast" hidden></div>
+<div id="foHud" hidden role="timer"><div class="fot" id="foT"><b id="foTime"></b><span id="foLbl"></span></div><div class="fom" id="foMsg"></div><div class="fob" id="foBtns"></div></div>
 <button class="btn dark prompt" id="prompt" hidden></button>
 <div class="movebar" id="moveBar" hidden><span id="moveTxt"></span><button class="btn" id="moveCancel" type="button">Cancel</button></div>
 <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
@@ -1273,6 +1327,27 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
     <div class="lead" id="dashLead"></div>
     <div id="dashList"></div>
     <div class="pfoot"><span></span><button class="btn dark" id="dashClose">Close</button></div>
+  </div>
+</div>
+
+<div class="modal" id="focusM">
+  <div class="panel fop">
+    <h2>Focus</h2>
+    <div id="foSet">
+      <div class="lead">Pick one thing and start. Soft music plays, and you get a nudge when it is time for a little break.</div>
+      <div class="fol">What are you working on?</div>
+      <div class="foch" id="foWhat"></div>
+      <input class="inp" id="foOwn" maxlength="24" placeholder="Or type it here" aria-label="What are you working on" autocomplete="off">
+      <div class="fol">How long?</div>
+      <div class="foch" id="foLen"></div>
+      <div class="dbtns"><button class="btn dark" id="foGo" type="button">Start</button></div>
+      <div class="foh" id="foHint"></div>
+    </div>
+    <div id="foNow" hidden></div>
+    <div class="fohd"><span class="fol">Today</span><span class="fosum" id="foSum"></span></div>
+    <div id="foToday"></div>
+    <div class="foh" id="foWeek"></div>
+    <div class="pfoot"><span><button class="btn" id="foDash" type="button">Dashboard</button></span><span class="pr"><button class="btn" id="foUp" type="button">Get up</button><button class="btn dark" id="foClose" type="button">Close</button></span></div>
   </div>
 </div>
 
@@ -1530,7 +1605,20 @@ function cleanGarden(g){
       c.lg=Array.isArray(x.lg)?x.lg.slice(-LOG_MAX).filter(e=>e&&typeof e.text==='string').map(e=>({t:num(e.t,0),text:str(e.text,140)})):[];return c;}).filter(Boolean):[],
     todos:Array.isArray(g.todos)?g.todos.filter(x=>x&&typeof x.text==='string'&&x.text.trim()).slice(0,10).map((x,i)=>Object.assign({id:str(x.id,24)||('t'+i),text:str(x.text,60),t:num(x.t,0)},x.lk?{lk:true}:{},Number.isInteger(x.k)?{k:x.k%10}:{},Number.isInteger(x.c)?{c:x.c%8}:{})):[],
     notes:(g.notes&&typeof g.notes==='object')?Object.fromEntries(Object.entries(g.notes).slice(0,20).map(([k,v])=>[k,str(v,90)])):{},
+    fo:cleanFocus(g.fo),
     logs:(g.logs&&typeof g.logs==='object')?Object.fromEntries(Object.entries(g.logs).slice(0,20).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>[k,v.slice(-LOG_MAX).filter(e=>e&&typeof e.text==='string').map(e=>({t:num(e.t,0),text:str(e.text,140)}))])):{}};
+}
+// focus desk: finished sessions (s start, e end, m minutes, l label, p project id), the one running now
+// (end while it counts down, left while paused) and the last choice. Lives in the private garden doc only.
+// Plain numbers on purpose: this runs while the page is still loading, before the focus file exists.
+function cleanFocus(f){
+  const o={log:[],run:null,last:null};if(!f||typeof f!=='object')return o;
+  const seen=new Set();
+  if(Array.isArray(f.log))o.log=f.log.filter(e=>e&&typeof e.s==='number'&&isFinite(e.s)&&!seen.has(e.s)&&seen.add(e.s)).slice(-400)
+    .map(e=>({s:e.s,e:num(e.e,e.s),m:clamp(Math.round(num(e.m,1)),1,600),l:str(e.l,24),p:str(e.p,24)}));
+  const r=f.run;if(r&&typeof r==='object'&&num(r.s,0)>0&&num(r.d,0)>0)o.run={s:r.s,d:clamp(r.d,60000,4*3600000),end:num(r.end,0),left:clamp(num(r.left,0),0,4*3600000),l:str(r.l,24),p:str(r.p,24)};
+  if(f.last&&typeof f.last==='object')o.last={l:str(f.last.l,24),p:str(f.last.p,24),d:clamp(Math.round(num(f.last.d,25)),5,180)};
+  return o;
 }
 function preset(list,name,sk){
   const now=Date.now();
@@ -2077,10 +2165,11 @@ function drawCottage(t){
 
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
-let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false;
-const HCOL=[[5,0,35,69],[39,0,99,77],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
+let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
+const HCOL=[[5,0,35,69],[39,0,99,77],[50,76,70,86],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
 const HOBJ=[
-  {x:66,y:84,label:'Open dashboard',act:()=>openDash(),box:[40,30,100,78]},
+  // the desk: sit down for a focus session (visitors still open the dashboard here; you open yours on the computer screen)
+  {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
   {x:42,y:180,label:'Arcade',act:()=>askQuiz(),box:[4,140,34,192]},
@@ -2103,7 +2192,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 
   av.swim=false;av.jump=null;
   scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
-  av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
+  av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
   cat.x=RW/2+14; cat.y=RH-10;
@@ -2111,7 +2200,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 }
 function exitHouse(){
   scene='garden'; worldEl.style.visibility='';
-  av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false;
+  av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H)); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
@@ -2120,6 +2209,7 @@ function housePointer(lx,ly){
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
+  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk(false);openDash();}};return;}
   for(const o of HOBJ){ if(o.own&&visiting)continue; const b=o.box; if(b?(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]):(Math.abs(lx-o.x)<14&&Math.abs(ly-o.y)<10)){ av.target={x:o.x,y:o.y,onArrive:o.act}; return; } }
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }
@@ -2131,6 +2221,7 @@ function houseUpdate(dt,t){
   else if(av.y>RH-24&&Math.abs(av.x-RW/2)<20) setPrompt('Go outside','↓');
   else setPrompt(null);
   if(napping&&(av.moving||av.target)){napping=false;napT=0;}
+  if(deskSit&&(av.moving||av.target))standDesk();
   if(napping){napT=Math.min(1,napT+dt); if(Math.random()<dt*1.6) spawn({kind:'z',x:146+HDX+Math.random()*4,y:50,vy:-9,life:1.6});}
   parts.forEach(q=>{q.age+=dt;if(q.kind==='z'){q.y+=q.vy*dt;q.x+=Math.sin(q.age*4)*.3;}});
   parts=parts.filter(q=>q.age<q.life);
@@ -2173,7 +2264,7 @@ promptEl.onclick=()=>{
   else goToDoor();
 };
 function renderHouse(t){
-  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house').map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
+  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house').map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();
   g.save(); g.translate(RX,RY);
@@ -2218,12 +2309,20 @@ function renderHouse(t){
       R(40,52,59,4,'#b07a4a');R(40,52,59,1,'#c99260');R(42,56,4,19,'#8a5a36');R(93,56,4,19,'#8a5a36');
       R(74,56,19,13,'#9a6a46');R(74,62,19,1,'#7a4a2f');R(81,59,5,1,'#5a3420');R(81,65,5,1,'#5a3420');
       R(49,33,22,19,'#d8d1bb');R(50,34,20,17,'#ece6d2');R(52,36,16,12,'#22343f');
-      const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
-      if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');
+      const sc=deskScreen();
+      if(sc)drawDeskScreen(t,sc);
+      else{const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
+      if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');}
       {const sl=36+Math.floor((t*5)%12);g.globalAlpha=.18;R(52,sl,16,1,'#bfffd0');g.globalAlpha=1;}
       R(56,51,8,1,'#c4bca4');
       R(77,43,13,9,'#7f97a3');R(78,44,11,3,'#9fb3bd');R(79,48,2,2,'#e8506c');R(83,48,5,1,'#cfdde3');
+      if(sc&&!sc.brk)drawMug(t);
     }},
+    // the desk chair, and whoever sits on it: you in your own cottage, the host when you visit
+    {y:80,d:drawChairLow},
+    ...(deskSit&&!visiting?[{y:81,d:()=>drawDeskSitter(myLook,t,foRunning())}]:[]),
+    ...livePeers().filter(p=>p.scene==='house'&&p.dk).slice(0,1).map(p=>({y:81,d:()=>drawDeskSitter(p.look,t,!!(p.fo&&p.fo[0]))})),
+    {y:82,d:drawChairBack},
     {y:65,d:()=>{g.save();g.translate(HDX,0); // nightstand + lamp
       R(101,46,20,18,'#b0804e');R(102,47,18,16,'#c99a62');R(103,51,16,6,'#b0804e');R(110,53,3,1,'#7a4a2f');
       R(109,40,4,6,'#e6e0cc');R(105,30,12,10,'#9fc4ef');R(105,30,12,2,'#c7defa');R(106,39,10,1,'#7fa6d6');
@@ -2271,7 +2370,7 @@ function renderHouse(t){
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       const sw=Math.round(Math.sin(t*1.1)*.7);disc(178,142,6,'#3c8a3a');disc(173+Math.min(0,sw),144,4,'#4f9e43');disc(183+Math.max(0,sw),143,4,'#4f9e43');disc(178+sw,137,4,'#58a84a');R(176+sw,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
-    {y:napping?94:av.y,d:()=>{
+    {y:deskSit?-99:napping?94:av.y,d:()=>{if(deskSit)return;
       if(napping){ // in bed: head on the pillow, eyes closed, body under the blanket; a friend can lie down next to you
         bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         const br=Math.sin(t*1.6)>0?1:0;
@@ -2285,7 +2384,7 @@ function renderHouse(t){
     {y:hasCat()?cat.y:-99,d:()=>{if(hasCat())drawCat(t);}},
     ...(!napping&&bedSleepers().length?[{y:94,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         g.save();g.translate(HDX,0);R(123,63,32,21,'#8fb6ea');R(123,63,32,3,'#c7defa');for(let y=70;y<82;y+=5)for(let x=127;x<153;x+=6)R(x+(y%10?3:0),y,1,1,'#ffffff');g.restore();}}]:[]),
-    ...livePeers().filter(p=>p.scene==='house'&&!p.nap).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
+    ...livePeers().filter(p=>p.scene==='house'&&!p.nap&&!p.dk).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
   ];
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // ceiling fan
@@ -2684,6 +2783,238 @@ function drawXmasTree(t){
   const st=y-36,gl=.3+.2*Math.sin(t*3);g.globalAlpha=gl;disc(x,st,5,'#fff2b0');g.globalAlpha=1;
   R(x,st-3,1,7,'#f2c94c');R(x-3,st,7,1,'#f2c94c');R(x-1,st-1,3,3,'#f2c94c');R(x,st,1,1,'#fff6c0');
 }
+/* ================= focus desk: sit down at your desk, pick one thing, the timer keeps you company ================= */
+// you sit on the chair in front of the computer, back to the room. A session runs on its own clock (timestamps), so it
+// keeps going in another tab, on the phone in your pocket or after a reload, and it is saved in the private garden doc.
+// A session of 10 minutes or more on a project or skill waters it, like logging work by hand.
+const DESK={x:60,y:92};                 // where you stand to sit down (and stand up again)
+const FO_LENS=[15,25,50,90];
+let FOL=null;try{FOL=cleanFocus(JSON.parse(localStorage.getItem('garden-focus')));}catch(e){}if(!FOL)FOL=cleanFocus(null);
+let foUi=null, foTO=0, foKey='', foPick=null, foMin=25;
+const TITLE0=document.title;
+const focusM=document.getElementById('focusM'), foHud=document.getElementById('foHud');
+const $fo=id=>document.getElementById(id);
+
+function foData(){if(home){if(!home.fo)home.fo=cleanFocus(null);return home.fo;}return FOL;}
+function foSave(){if(home)persist();else try{localStorage.setItem('garden-focus',JSON.stringify(FOL));}catch(e){}}
+function foRun(){const r=foData().run;return r&&r.d>0?r:null;}
+function foLeft(r){return r.end?Math.max(0,r.end-Date.now()):Math.max(0,r.left);}
+function foRunning(){const r=foRun();return !!(r&&r.end);}
+function foBreakLen(d){return clamp(Math.round(d/60000/5),5,15);}
+function mmss(ms){const s=Math.ceil(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function fmtMin(m){m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return r?h+'h '+r+'min':h+'h';}
+function hhmm(t){return new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function foOwnItems(){return home?home.projects.concat(home.skills||[]):[];}
+
+/* ---------- the session ---------- */
+function foStart(l,p,mins){
+  const d=foData(),now=Date.now();mins=clamp(Math.round(mins)||25,5,180);
+  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24)};
+  d.last={l:d.run.l,p:d.run.p,d:mins};
+  foUi=null;foSave();foSchedule();foPaint();lastPres='';
+  try{Snd.unlock();Lofi.mood('focus');if(musicWanted&&!Lofi.on)Lofi.start();}catch(e){}
+}
+function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;foSave();foSchedule();foPaint();lastPres='';}
+function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;foSave();foSchedule();foPaint();lastPres='';}
+// full: the timer ran out (now or while you were away); otherwise you stopped early and the minutes so far count
+function foFinish(full){
+  const d=foData(),r=d.run;if(!r)return;
+  const now=Date.now(),away=full&&r.end>0&&now-r.end>60000,m=Math.round((r.d-(full?0:foLeft(r)))/60000);
+  d.run=null;let wp=null;
+  if(m>=1){if(!d.log.some(e=>e.s===r.s)){d.log.push({s:r.s,e:full&&r.end?Math.min(r.end,now):now,m,l:r.l,p:r.p});if(d.log.length>400)d.log.splice(0,d.log.length-400);}
+    if(r.p&&m>=10)wp=foWater(r.p,m);}
+  foSave();lastPres='';
+  if(full&&!(away&&now-r.end>15*60000)){foUi={k:'done',m,l:r.l,wp:wp?wp.code:'',b:foBreakLen(r.d),again:{l:r.l,p:r.p,d:Math.round(r.d/60000)}};if(!away)foChime(false);}
+  else{foUi=null;if(m>=1)toast((away?`Your focus session ended while you were away. Logged ${fmtMin(m)}.`:`Logged ${fmtMin(m)}${r.l?' on '+r.l:''}.`)+(wp?` ${wp.code} is watered.`:''),4200);
+    else if(!away)toast('Stopped. Under a minute, so nothing was logged.',3200);}
+  foSchedule();foPaint();if(focusM.classList.contains('show'))renderFocus();
+}
+// the same as logging work on the plant by hand: fresh water, a line in its log, a little growth and the daily coins
+function foWater(pid,m){
+  const p=foOwnItems().find(x=>x.id===pid);if(!p)return null;
+  const L=home.logs[p.id]||(home.logs[p.id]=[]);L.push({t:Date.now(),text:'Focus, '+fmtMin(m)});if(L.length>LOG_MAX)L.splice(0,L.length-LOG_MAX);
+  p.w=100;p.t=Date.now();p.last=Date.now();if(p.progress<100)p.progress=Math.min(100,p.progress+4);
+  if(!home.cat&&streakDays()>=7)home.cat=true;
+  try{coinsForWatering(p);}catch(e){}
+  try{refreshLabels();}catch(e){}
+  return p;
+}
+function foBreak(mins){foUi={k:'brk',end:Date.now()+mins*60000};foSchedule();foPaint();}
+// one timeout for the exact end, set from the tap that started it: background tabs keep those on time
+function foSchedule(){clearTimeout(foTO);foTO=0;const r=foRun();const at=r&&r.end?r.end:foUi&&foUi.k==='brk'?foUi.end:0;
+  foKey=r?r.s+':'+r.end:'';if(at)foTO=setTimeout(foCheck,Math.max(0,at-Date.now())+80);}
+function foCheck(){const r=foRun();
+  if(r&&r.end&&r.end<=Date.now()){foFinish(true);return;}
+  if(foUi&&foUi.k==='brk'&&foUi.end<=Date.now()){foUi={k:'over'};foChime(true);foSchedule();foPaint();return;}}
+
+// a soft bell, also when the game is in a background tab (the shared sound is already running then)
+function foChime(brk){
+  const c=Snd.started()&&Snd.get();if(!c)return;if(c.state==='suspended'){try{c.resume();}catch(e){}}
+  const t0=c.currentTime+.03,out=c.createGain();out.gain.value=1;out.connect(c.destination);
+  const echo=c.createDelay();echo.delayTime.value=.22;const fb=c.createGain();fb.gain.value=.3;out.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(c.destination);
+  (brk?[[784,0],[1047,.22]]:[[1047,0],[1319,.2],[1568,.4],[2093,.68]]).forEach(([f,dt],i,a)=>{const t=t0+dt,long=i===a.length-1;
+    [['triangle',.09],['sine',.06]].forEach(([ty,v],k)=>{const o=c.createOscillator(),g2=c.createGain();o.type=ty;o.frequency.value=f*(k?2.01:1);
+      g2.gain.setValueAtTime(.0001,t);g2.gain.linearRampToValueAtTime(k?v*.35:v,t+.008);g2.gain.exponentialRampToValueAtTime(.0004,t+(long?1.8:.9));
+      o.connect(g2);g2.connect(out);o.start(t);o.stop(t+(long?1.9:1));});});
+}
+
+/* ---------- sitting down ---------- */
+function sitDesk(card){
+  if(visiting||scene!=='house')return;
+  napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
+  try{Sfx.chair();}catch(e){}
+  if(card!==false)openFocus();
+}
+function standDesk(){if(!deskSit)return;deskSit=false;av.x=DESK.x;av.y=DESK.y;lastPres='';}
+function openFocus(){if(visiting)return;renderFocus();focusM.classList.add('show');}
+function closeFocus(){focusM.classList.remove('show');}
+
+/* ---------- the card at the desk: what, how long, start; today's sessions ---------- */
+function foChoices(){
+  const d=foData(),own=foOwnItems().slice().sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,8).map(p=>({l:p.code,p:p.id,t:p.name}));
+  const gen=['Read','Write','Study'].map(l=>({l,p:''}));
+  const all=own.concat(gen.filter(x=>!own.some(o=>o.l.toLowerCase()===x.l.toLowerCase())));
+  if(d.last&&d.last.l&&!all.some(x=>x.l.toLowerCase()===d.last.l.toLowerCase())&&!(d.last.p&&!foOwnItems().some(o=>o.id===d.last.p)))all.unshift({l:d.last.l,p:d.last.p});
+  return all;
+}
+let foCardSig='';
+function foCardTick(){const r=foRun(),el=$fo('foLeftT');if(!r||!el){if(focusM.classList.contains('show')&&!!r!==!$fo('foNow').hidden)renderFocus();return;}
+  const sig=r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000);if(sig!==foCardSig){renderFocus();return;}
+  const tx=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;if(el.textContent!==tx)el.textContent=tx;}
+function renderFocus(){
+  const d=foData(),r=foRun();foCardSig=r?r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000):'';
+  $fo('foSet').hidden=!!r;$fo('foNow').hidden=!r;
+  if(r){
+    const now=$fo('foNow');now.textContent='';
+    const t=document.createElement('div');t.className='fonow';const b=document.createElement('b');b.textContent=r.l||'Focus';t.appendChild(b);
+    const lt=document.createElement('span');lt.id='foLeftT';lt.textContent=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;t.appendChild(lt);now.appendChild(t);
+    const bs=document.createElement('div');bs.className='dbtns';
+    const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.textContent=r.end?'Pause':'Resume';pb.onclick=()=>{r.end?foPause():foResume();renderFocus();};
+    const sb=document.createElement('button');sb.type='button';sb.className='btn';sb.textContent='Stop and log it';sb.onclick=()=>{foFinish(false);renderFocus();};
+    bs.appendChild(pb);bs.appendChild(sb);now.appendChild(bs);
+  }else{
+    const ch=foChoices();
+    if(!foPick)foPick=d.last&&ch.find(x=>x.l===d.last.l&&x.p===d.last.p)||ch[0]||null;
+    if(d.last&&!focusM.classList.contains('show'))foMin=d.last.d;
+    const wh=$fo('foWhat');wh.textContent='';
+    ch.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='foc'+(x.p?' proj':'');b.textContent=x.l;if(x.t)b.title=x.t;
+      const on=foPick&&!$fo('foOwn').value.trim()&&foPick.l===x.l&&foPick.p===x.p;b.setAttribute('aria-pressed',on?'true':'false');
+      b.onclick=()=>{foPick=x;$fo('foOwn').value='';renderFocus();};wh.appendChild(b);});
+    const ln=$fo('foLen');ln.textContent='';
+    FO_LENS.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='foc';b.textContent=m;b.setAttribute('aria-label',m+' minutes');
+      b.setAttribute('aria-pressed',m===foMin?'true':'false');b.onclick=()=>{foMin=m;renderFocus();};ln.appendChild(b);});
+    const u=document.createElement('span');u.className='fou';u.textContent='min';ln.appendChild(u);
+    const pk=foPickNow();$fo('foHint').textContent=pk.p?`${pk.l} gets watered after 10 minutes or more.`:'Pick a project and the session waters it.';
+  }
+  // today, the way a day planner shows it: from, to, what, how long
+  const day=new Date();day.setHours(0,0,0,0);
+  const td=d.log.filter(e=>e.s>=+day);const list=$fo('foToday');list.textContent='';
+  const tot=td.reduce((a,e)=>a+e.m,0)+(r?Math.floor((r.d-foLeft(r))/60000):0);
+  $fo('foSum').textContent=td.length||r?`${td.length+(r?1:0)} session${td.length+(r?1:0)===1?'':'s'}, ${fmtMin(tot)}`:'';
+  if(!td.length&&!r){const e=document.createElement('div');e.className='foe';e.textContent='Nothing yet today.';list.appendChild(e);}
+  td.slice(-8).forEach(e=>list.appendChild(foRow(hhmm(e.s)+'–'+hhmm(e.e),e.l,fmtMin(e.m))));
+  if(r)list.appendChild(foRow(hhmm(r.s)+'–now',r.l,fmtMin(Math.floor((r.d-foLeft(r))/60000)),true));
+  const wk=new Date(day);wk.setDate(wk.getDate()-((wk.getDay()+6)%7));
+  const wm=d.log.filter(e=>e.s>=+wk).reduce((a,e)=>a+e.m,0);$fo('foWeek').textContent=wm?'This week: '+fmtMin(wm):'';
+}
+function foRow(tm,l,mn,live){const row=document.createElement('div');row.className='fos'+(live?' live':'');
+  const a=document.createElement('span');a.className='tm';a.textContent=tm;const b=document.createElement('b');b.textContent=l||'Focus';
+  const c=document.createElement('span');c.className='mn';c.textContent=mn;row.appendChild(a);row.appendChild(b);row.appendChild(c);return row;}
+function foPickNow(){
+  const own=$fo('foOwn').value.trim();
+  if(own){const p=foOwnItems().find(x=>x.code.toLowerCase()===own.toLowerCase()||x.name.toLowerCase()===own.toLowerCase());return {l:p?p.code:own.slice(0,24),p:p?p.id:''};}
+  return foPick||{l:'Focus',p:''};
+}
+$fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p,foMin);};
+$fo('foOwn').addEventListener('input',()=>{renderFocus();});
+$fo('foOwn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$fo('foGo').click();}if(e.key==='Escape'){e.stopPropagation();$fo('foOwn').blur();closeFocus();}});
+$fo('foClose').onclick=closeFocus;
+$fo('foUp').onclick=()=>{closeFocus();standDesk();};
+$fo('foDash').onclick=()=>{closeFocus();openDash();};
+
+/* ---------- the timer at the top: big numbers, what you work on, pause and stop ---------- */
+const FO_ICON={pause:'<rect x="2" y="1" width="2" height="8"/><rect x="6" y="1" width="2" height="8"/>',
+  play:'<rect x="2" y="1" width="2" height="8"/><rect x="4" y="2" width="2" height="6"/><rect x="6" y="3" width="2" height="4"/><rect x="8" y="4" width="1" height="2"/>',
+  stop:'<rect x="2" y="2" width="6" height="6"/>'};
+let foShown='';
+function foBtn(txt,fn,icon,dark){const b=document.createElement('button');b.type='button';
+  if(icon){b.className='foi';b.setAttribute('aria-label',txt);b.title=txt;b.innerHTML='<svg viewBox="0 0 10 10" aria-hidden="true">'+FO_ICON[icon]+'</svg>';}
+  else{b.className='btn'+(dark?' dark':'');b.textContent=txt;}
+  b.onclick=e=>{e.stopPropagation();fn();};return b;}
+function foPaint(){
+  const r=foRun(),u=foUi;
+  const k=r?(r.end?'run':'pause'):u?u.k:'';
+  document.body.classList.toggle('foOn',!!k);
+  if(!k){if(!foHud.hidden){foHud.hidden=true;}if(document.title!==TITLE0)document.title=TITLE0;foShown='';return;}
+  foHud.hidden=false;foHud.dataset.k=k;
+  const sig=k+'|'+(r?r.l:u.l||'')+'|'+(u&&u.k==='done'?u.m+u.wp:'');
+  const tEl=$fo('foTime'),lEl=$fo('foLbl'),mEl=$fo('foMsg'),bEl=$fo('foBtns');
+  if(sig!==foShown){foShown=sig;bEl.textContent='';mEl.textContent='';
+    if(k==='run'||k==='pause'){lEl.textContent=k==='pause'?'Paused':r.l||'Focus';bEl.appendChild(foBtn(k==='run'?'Pause':'Resume',k==='run'?foPause:foResume,k==='run'?'pause':'play'));bEl.appendChild(foBtn('Stop and log it',()=>foFinish(false),'stop'));}
+    else if(k==='brk'){lEl.textContent='Break';bEl.appendChild(foBtn('Skip',()=>{foUi=null;foSchedule();foPaint();}));}
+    else if(k==='done'){const a=document.createElement('b');a.textContent=fmtMin(u.m)+' done.';mEl.appendChild(a);
+      mEl.appendChild(document.createTextNode((u.wp?' '+u.wp+' is watered.':'')));const s=document.createElement('span');s.textContent='Time for a little break.';mEl.appendChild(s);
+      bEl.appendChild(foBtn('Break, '+u.b+' min',()=>foBreak(u.b),null,true));bEl.appendChild(foBtn('Later',()=>{foUi=null;foPaint();}));}
+    else if(k==='over'){const a=document.createElement('b');a.textContent='Break is over.';mEl.appendChild(a);const s=document.createElement('span');s.textContent='Ready for another round?';mEl.appendChild(s);
+      const ag=foData().last;bEl.appendChild(foBtn('Again',()=>{foStart(ag?ag.l:'Focus',ag?ag.p:'',ag?ag.d:25);},null,true));bEl.appendChild(foBtn('Done',()=>{foUi=null;foPaint();}));}
+  }
+  const timed=k==='run'||k==='pause'||k==='brk';$fo('foT').hidden=!timed;mEl.hidden=timed;
+  {const bt=foHud.offsetTop+foHud.offsetHeight;if(bt!==foHud._b){foHud._b=bt;document.body.style.setProperty('--foB',bt+'px');}} // toasts go below the timer
+  if(timed){const left=k==='brk'?Math.max(0,u.end-Date.now()):foLeft(r),tx=mmss(left);if(tEl.textContent!==tx)tEl.textContent=tx;
+    const tt=k==='brk'?'Break '+tx:k==='pause'?'Paused '+tx:tx+' '+(r.l||'Focus');if(document.title!==tt)document.title=tt;}
+  else{const tt=k==='done'?'Time for a little break':TITLE0;if(document.title!==tt)document.title=tt;}
+}
+foHud.addEventListener('pointerdown',e=>e.stopPropagation());
+
+// four times a second: the numbers, the title, and anything that changed on the other device (phone and laptop share a session)
+let foBooted=false;
+setInterval(()=>{
+  if(!started)return;
+  const r=foRun();
+  if(!foBooted){foBooted=true;if(r&&r.end&&r.end<=Date.now()){foFinish(true);return;}foSchedule();}
+  if((r?r.s+':'+r.end:'')!==foKey)foSchedule();
+  if(r&&r.end&&r.end<=Date.now()-1500){foFinish(true);return;}
+  if(foUi&&foUi.k==='brk'&&foUi.end<=Date.now()-1500){foCheck();return;}
+  foPaint();
+  if(focusM.classList.contains('show'))foCardTick();
+},250);
+
+/* ---------- drawing: the chair, you on it, and what the computer shows ---------- */
+// what the screen shows: your own session in your own cottage, or the host's when you visit and they sit there
+function deskScreen(){
+  if(!visiting){const r=foRun();if(r)return {left:foLeft(r),d:r.d,pause:!r.end};if(foUi&&foUi.k==='brk')return {brk:true};return null;}
+  const h=livePeers().find(p=>p.scene==='house'&&p.dk&&p.fo);if(!h)return null;
+  const [end,d,left]=h.fo;return {left:end?Math.max(0,end-Date.now()):left,d,pause:!end};
+}
+const DIG3=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111'];
+function drawDigits3(n,x,y,c){String(n).split('').forEach((ch,i)=>{const b=DIG3[+ch];if(!b)return;for(let k=0;k<15;k++)if(b[k]==='1')R(x+i*4+k%3,y+Math.floor(k/3),1,1,c);});}
+function drawDeskScreen(t,sc){
+  R(52,36,16,12,'#22343f');
+  if(sc.brk){ // a little cup with steam: break time
+    R(57,41,6,5,'#f4ead2');R(63,42,2,2,'#f4ead2');R(58,42,4,1,'#c98a4e');const s=Math.floor(t*3)%2;R(58+s,38,1,2,'#9fb3bd');R(61-s,38,1,2,'#9fb3bd');return;}
+  const mins=Math.ceil(sc.left/60000),w=String(mins).length*4-1;
+  if(!sc.pause||Math.floor(t*2)%2)drawDigits3(mins,60-Math.ceil(w/2),38,'#7cf08a');
+  const k=sc.d?clamp(1-sc.left/sc.d,0,1):0;R(54,45,12,1,'#2f4c58');R(54,45,Math.round(12*k),1,'#7cf08a');
+}
+function drawChairLow(){ // legs and seat; drawn before whoever sits on it
+  g.globalAlpha=.16;ell(60,80,9,2,'#3a2416');g.globalAlpha=1;
+  R(53,74,2,7,'#6a3f27');R(65,74,2,7,'#6a3f27');R(53,80,2,1,'#4a2e20');R(65,80,2,1,'#4a2e20');
+  R(52,72,16,3,'#b07a4a');R(52,72,16,1,'#c99260');R(52,74,16,1,'#8a5a36');
+}
+function drawChairBack(){ // a low backrest with a pink cushion; drawn over the sitter, so head and shoulders stay visible
+  R(53,67,2,6,'#8a5a36');R(65,67,2,6,'#8a5a36');
+  R(52,66,16,2,'#8a5a36');R(52,66,16,1,'#a8714a');
+  R(55,68,10,4,'#e8a3b5');R(55,68,10,1,'#f6c9d4');R(55,71,10,1,'#c97f93');R(55,68,1,4,'#d48ea2');
+}
+// sitting with your back to the room: only the part above the seat shows, the backrest covers the rest
+function drawDeskSitter(look,t,busy){
+  const bob=busy&&Math.sin(t*2.2)>.55?1:0;
+  g.save();g.beginPath();g.rect(DESK.x-12,0,24,72);g.clip();
+  drawAvatar(g,DESK.x,76+bob,look,{back:true,frame:0,shadow:false,blink:false,t});
+  g.restore();
+}
+function drawMug(t){R(70,47,4,5,'#f4ead2');R(74,48,1,2,'#f4ead2');R(70,47,4,1,'#ffffff');R(71,48,2,1,'#8a5a36');
+  const s=Math.floor(t*2.5)%3;g.globalAlpha=.55;R(71+(s===1?1:0),43-s%2,1,2,'#ffffff');R(72-(s===2?1:0),41+s%2,1,2,'#ffffff');g.globalAlpha=1;}
 /* ================= quiz show =================
    A category starts at once with built-in questions; an own topic asks the AI.
    Whoever starts a round publishes it whole (questions and start time) in their presence, and every player
@@ -4106,7 +4437,8 @@ function myVel(now){const x=av.x,y=av.y-(av.kh||0);if(velPX===null||now-velT>250
 function sendPresence(now){
   myVel(now);
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0};
+  {const r=foRun();st.fo=r?[r.end,r.d,r.end?0:Math.round(r.left)]:null;} // the focus timer: only times, never what you work on
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
   st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
@@ -4155,7 +4487,7 @@ function livePeers(){
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,sl:q.sl===1||q.sl===2?q.sl:0,ride:!!q.al,sg:sgq,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:str(q.n,14)||'Friend',look:cleanLook(q.l)});
+    out.push({fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length===3&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,ride:!!q.al,sg:sgq,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:str(q.n,14)||'Friend',look:cleanLook(q.l)});
   }
   return out;
 }
@@ -6296,7 +6628,7 @@ const gardensM=document.getElementById('gardens');
 document.getElementById('bGardens').onclick=()=>{fbPage=null;renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
-function closeModals(){shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');ideasM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');}
+function closeModals(){shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');ideasM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');}
 
 /* ================= gardens (visiting) ================= */
 function renderNeighbours(){
@@ -6676,7 +7008,9 @@ const Lofi=(()=>{
     sea:[[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]],[38,35,31,33],[74,76,78,81,83,86]],
     phil:[[[45,52,57,60,64],[41,48,53,57,60],[38,45,50,53,57],[40,47,52,56,59]],[33,29,26,28],[69,72,74,76,79,81]],
     econ:[[[41,48,53,57,60],[43,50,55,58,62],[45,52,57,60,64],[48,55,60,64,67]],[29,31,33,36],[72,74,77,79,81,84]],
-    cave:[[[40,47,52,55,59],[40,47,52,55,59],[38,45,50,53,57],[36,43,48,52,55]],[28,28,26,24],[64,67,69,71,74]]};
+    cave:[[[40,47,52,55,59],[40,47,52,55,59],[38,45,50,53,57],[36,43,48,52,55]],[28,28,26,24],[64,67,69,71,74]],
+    // the focus desk: slow, warm major sevenths, a melody that mostly stays out of the way
+    focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]]};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
@@ -6709,11 +7043,12 @@ const Lofi=(()=>{
     if(i===0||i===7&&Math.random()<.5||i===10)kick(t);
     if(i===4||i===12)hit(t,1700,'bandpass',.22,.18);
     if(i%2===0)hit(t,7500,'highpass',i%4?.03:.05,.05);
-    if(i%4===2&&Math.random()<.32)tone(mtof(PENTA[Math.floor(Math.random()*PENTA.length)]),t,S16*6,.045,'sine');
+    if(i%4===2&&Math.random()<(moodK==='focus'?.18:.32))tone(mtof(PENTA[Math.floor(Math.random()*PENTA.length)]),t,S16*6,.045,'sine');
   }
   function tick(){
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
-    while(nextT<ctx.currentTime+.15){
+    const ahead=document.hidden?1.4:.15;
+    while(nextT<ctx.currentTime+ahead){
       const sw=(step%2)?S16*.18:0;
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
@@ -6751,7 +7086,7 @@ document.addEventListener('pointerdown',uiClick,true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('button,.btn,a[href],input[type=checkbox]'))uiClick(e);},true);
 function onGesture(e){Snd.unlock();try{Sfx.preload();}catch(_){}if(e.target&&e.target.id==='bMusic')return;if(musicWanted&&!Lofi.on&&!document.hidden)Lofi.start();}
 ['pointerdown','mousedown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,onGesture,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Lofi.on)Lofi.stop();}else if(musicWanted&&!Lofi.on&&Snd.started())Lofi.start();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Lofi.on&&!foRunning())Lofi.stop();}else if(musicWanted&&!Lofi.on&&Snd.started())Lofi.start();});
 
 /* ================= actions: hug, kiss, push ================= */
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
@@ -8020,7 +8355,14 @@ const Sfx=(()=>{
     s.connect(hp);hp.connect(pk);pk.connect(g);g.connect(c.destination);s.start(t);
     if(open){const o=c.createOscillator(),og=c.createGain(),f=t+.5;o.type='sine';o.frequency.setValueAtTime(140,f);o.frequency.exponentialRampToValueAtTime(70,f+.12);
       og.gain.setValueAtTime(.0001,f);og.gain.linearRampToValueAtTime(.12,f+.01);og.gain.exponentialRampToValueAtTime(.001,f+.16);o.connect(og);og.connect(c.destination);o.start(f);o.stop(f+.18);}}
-  return {hop,paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // sitting down on the desk chair: a soft wooden knock and a short creak
+  function chair(){const c=ready();if(!c)return;const t=c.currentTime+.01;
+    const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+.09);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.14);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.16);
+    const k=c.createOscillator(),kg=c.createGain(),f=c.createBiquadFilter();k.type='sawtooth';f.type='bandpass';f.frequency.value=900;f.Q.value=6;
+    k.frequency.setValueAtTime(70,t+.1);k.frequency.linearRampToValueAtTime(95,t+.3);kg.gain.setValueAtTime(.0001,t+.1);kg.gain.linearRampToValueAtTime(.03,t+.14);kg.gain.exponentialRampToValueAtTime(.0005,t+.32);
+    k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
+  return {hop,paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
 /* ================= compost heap: projects you let go ================= */
@@ -8165,7 +8507,7 @@ function drawHouseShadows(){g.globalAlpha=.16;
 
 /* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
 function drawHouseLight(t,nt){
-  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const w=36+i*2;R(138+HDX+20-1-i,37+i*2,w,2,'#fff3c8');}g.globalAlpha=1;}
+  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const x=138+HDX+20-1-i,w=Math.min(36+i*2,RW-x);R(x,37+i*2,w,2,'#fff3c8');}g.globalAlpha=1;}
   const pulse=.85+.15*Math.sin(t*2.1);
   g.globalCompositeOperation='lighter';
   g.globalAlpha=(.02+nt*.06)*pulse;disc(111+HDX,40,16,'#ffd28a');
@@ -8288,7 +8630,9 @@ function juiceFrame(t){const now=performance.now(),dt=Math.min(.05,(now-juiceLas
 
 /* ---------- music and sounds of each place ---------- */
 const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on=false;
+  let wb=null;
   function init(){ctx=Snd.get();if(!ctx)return false;out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);
+    wb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);{const w=wb.getChannelData(0);for(let i=0;i<w.length;i++)w[i]=Math.random()*2-1;}
     nb=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);const d=nb.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5;}return true;}
   function stopSrc(){if(src){try{src.forEach(n=>{try{n.stop();}catch(e){}});}catch(e){}src=null;}clearInterval(timer);timer=null;}
   function chirp(){const t=ctx.currentTime,o=ctx.createOscillator(),g2=ctx.createGain(),f=2200+Math.random()*1400;o.type='sine';
@@ -8302,10 +8646,16 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
       s.connect(f);f.connect(g2);g2.connect(out);s.start();lfo.start();src=[s,lfo];}
     else if(k==='fire'){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g2=ctx.createGain();s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=260;g2.gain.value=.22;
       s.connect(f);f.connect(g2);g2.connect(out);s.start();src=[s];timer=setInterval(()=>{if(Math.random()<.55)crackle();},110);}
-    else if(k==='birds'){src=[];timer=setInterval(()=>{if(Math.random()<.18)chirp();},700);}}
+    else if(k==='birds'){src=[];timer=setInterval(()=>{if(Math.random()<.18)chirp();},700);}
+    // soft rain on the window while you focus: a hush of filtered noise and a few single drops
+    else if(k==='rain'){const s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g2=ctx.createGain();s.buffer=wb;s.loop=true;
+      hp.type='highpass';hp.frequency.value=700;lp.type='lowpass';lp.frequency.value=4200;g2.gain.value=.035;s.connect(hp);hp.connect(lp);lp.connect(g2);g2.connect(out);s.start();src=[s];
+      timer=setInterval(()=>{if(Math.random()<.35)drop();},120);}}
+  function drop(){const t=ctx.currentTime,o=ctx.createOscillator(),g2=ctx.createGain(),f=1800+Math.random()*2600;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.04);
+    g2.gain.setValueAtTime(.0001,t);g2.gain.linearRampToValueAtTime(.006+Math.random()*.008,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g2);g2.connect(out);o.start(t);o.stop(t+.07);}
   function power(v){if(v===on)return;on=v;if(!ctx&&!init())return;out.gain.setTargetAtTime(v?1:0,ctx.currentTime,.4);if(v){const k=kind;kind='';set(k);}else stopSrc();}
   return {set,power};})();
-function placeMood(){if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
+function placeMood(){if(foRunning())return ['focus','rain'];if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
@@ -8322,10 +8672,11 @@ function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
   const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
-  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:av.y,t:mySay.t});
+  const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
+  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t});
   else if(fishSay&&fishSay.until>now&&sc==='garden') items.push({id:'me',x:av.x,y:av.y-(fish&&fish.ph==='show'?16:0),t:fishSay.t});
-  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:av.y,ty:true});
-  livePeers().forEach(p=>{if(p.scene!==sc)return;if(p.say)items.push({id:p.id,x:p.x,y:p.y,t:p.say});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:p.y,ty:true});});
+  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true});
+  livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y;if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true});});
   const keep=new Set();
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
@@ -8684,7 +9035,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796088079"></script>
+<script src="config.js?v=1796124019"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8715,7 +9066,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 02:21';
+  const BUILD = '01.12. 12:20';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -9234,7 +9585,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 02:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 12:20';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

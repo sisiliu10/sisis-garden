@@ -159,6 +159,13 @@ const Sfx=(()=>{
     s.connect(hp);hp.connect(pk);pk.connect(g);g.connect(c.destination);s.start(t);
     if(open){const o=c.createOscillator(),og=c.createGain(),f=t+.5;o.type='sine';o.frequency.setValueAtTime(140,f);o.frequency.exponentialRampToValueAtTime(70,f+.12);
       og.gain.setValueAtTime(.0001,f);og.gain.linearRampToValueAtTime(.12,f+.01);og.gain.exponentialRampToValueAtTime(.001,f+.16);o.connect(og);og.connect(c.destination);o.start(f);o.stop(f+.18);}}
-  return {hop,paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // sitting down on the desk chair: a soft wooden knock and a short creak
+  function chair(){const c=ready();if(!c)return;const t=c.currentTime+.01;
+    const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+.09);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.14,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.14);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.16);
+    const k=c.createOscillator(),kg=c.createGain(),f=c.createBiquadFilter();k.type='sawtooth';f.type='bandpass';f.frequency.value=900;f.Q.value=6;
+    k.frequency.setValueAtTime(70,t+.1);k.frequency.linearRampToValueAtTime(95,t+.3);kg.gain.setValueAtTime(.0001,t+.1);kg.gain.linearRampToValueAtTime(.03,t+.14);kg.gain.exponentialRampToValueAtTime(.0005,t+.32);
+    k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
+  return {hop,paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

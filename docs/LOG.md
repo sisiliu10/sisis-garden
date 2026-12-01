@@ -129,3 +129,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-01 Handy wieder scharf
 - Safari macht jedes Verkleinern weich, auch mit pixelated. Auf dichten Displays (>= 3,5 Bildschirmpixel pro Spielpixel, also Handys und Retina-Macs) und bei fast ganzzahligem Maßstab: present() vergrößert nur noch ganzzahlig nach unten gerundet (outK=floor), der Browser vergrößert den Rest mit nearest neighbour (image-rendering pixelated), nie verkleinern. Nur bei niedriger Dichte (z. B. 1x-Monitor mit 2,27) bleibt der weiche Zwischenschritt.
+
+## 2026-12-01 Fokus-Schreibtisch (Idee: Lofumi)
+- Im eigenen Häuschen steht ein Stuhl mit rosa Kissen vor dem Schreibtisch. Tippen auf den Tisch (oder E): man setzt sich (Rücken zum Raum, Kopf und Schultern über der Lehne) und die Karte „Focus“ geht auf: woran (Projekte/Skills als Chips, Read/Write/Study, eigenes Wort), wie lange (15/25/50/90), Start; darunter „Today“ (von–bis, was, Minuten, Summe) und „This week“. Tippen auf den Bildschirm öffnet weiter das Dashboard (man setzt sich dazu). Gäste öffnen am Tisch wie bisher das Dashboard des Gastgebers.
+- Timer oben (Handy unter der Leiste, Desktop in der Mitte der Leiste): große Ziffern, Label, Pause/Stop als Pixel-Icons; Tab-Titel zeigt die Restzeit. Ende: Glöckchen, „25 min done. Time for a little break.“, Pause 5-15 min (d/5), danach „Again“. Läuft über Zeitstempel weiter (anderer Tab, Reload, Handy und Laptop teilen die Sitzung); ein setTimeout ab dem Start-Tipp trifft das Ende auch im Hintergrund-Tab.
+- Eine Sitzung ab 10 Minuten auf einem Projekt gießt es wie Loggen von Hand (Log-Zeile „Focus, 25 min“, +4 %, Münzen des Tages). Früh stoppen loggt die bisherigen Minuten.
+- Musik: eigene ruhige „focus“-Stimmung plus leiser Regen, läuft im Hintergrund-Tab weiter, solange der Timer läuft (Scheduler plant dann 1,4 s voraus). Bildschirm am Schreibtisch zeigt Restminuten + Balken, daneben eine dampfende Tasse.
+- Daten: home.fo (log, run, last) nur im privaten Garten-Dokument, nie in gardens/<uid>. Live-Presence nur dk (sitzt) und fo [Ende, Dauer, Rest], kein Label: Besucher sehen dich sitzen und die Minuten auf dem Bildschirm.
+- Nebenbei: Sonnenstrahl vom Fenster lief rechts aus dem Raum (grauer Keil), jetzt abgeschnitten.
+- Blind-Test: Gast-Tisch = Dashboard, eigener Tisch = Focus, Start zeigt Timer, Stop ohne Minuten loggt nichts.

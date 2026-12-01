@@ -16,7 +16,7 @@ function drawHouseShadows(){g.globalAlpha=.16;
 
 /* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
 function drawHouseLight(t,nt){
-  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const w=36+i*2;R(138+HDX+20-1-i,37+i*2,w,2,'#fff3c8');}g.globalAlpha=1;}
+  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const x=138+HDX+20-1-i,w=Math.min(36+i*2,RW-x);R(x,37+i*2,w,2,'#fff3c8');}g.globalAlpha=1;}
   const pulse=.85+.15*Math.sin(t*2.1);
   g.globalCompositeOperation='lighter';
   g.globalAlpha=(.02+nt*.06)*pulse;disc(111+HDX,40,16,'#ffd28a');

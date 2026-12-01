@@ -1177,3 +1177,56 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 #wmM .wml.nope{animation:wmno .3s steps(3)}
 @keyframes wmno{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 @media (max-width:560px){#wmM .panel.wmp{padding:10px}#wmM .wml{font-size:11px;line-height:14px;padding:1px 5px;gap:4px}#wmM .wml .ws,#wmM .wml .wy{font-size:10px}}
+
+/* ---- focus desk: the card at the desk and the timer at the top ---- */
+.fop{width:min(420px,100%)}
+.fop .fol{display:block;font-size:13px;line-height:16px;font-weight:700;color:#4a2e20;margin:14px 0 6px}
+.foch{display:flex;flex-wrap:wrap;gap:6px}
+.foc{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:18px;font-weight:600;padding:4px 9px;border:2px solid #4a2e20;background:#fff;color:#4a2e20;cursor:pointer;border-radius:0;display:inline-flex;align-items:center;gap:6px;box-shadow:2px 2px 0 rgba(74,46,32,.18)}
+.foc.proj::before{content:"";width:6px;height:6px;background:#5aa84a;box-shadow:0 0 0 1px #2f6b2a;flex:none}
+.foc:hover{background:#ece4f2}
+.foc[aria-pressed="true"],.foc[aria-pressed="true"]:hover{background:#6b4430;color:#fff}
+.foc[aria-pressed="true"].proj::before{background:#8fd17c}
+.foc:active{transform:translate(2px,2px);box-shadow:none}
+#foLen .foc{min-width:42px;justify-content:center}
+.fou{align-self:center;font-size:13px;line-height:16px;color:var(--muted);margin-left:2px}
+#foOwn{margin-top:8px;font-size:14px;padding:5px 8px}
+.foh{font-size:12px;line-height:16px;color:var(--muted);margin-top:8px}
+.foh:empty{display:none}
+.fohd{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.fohd .fol{margin:0}
+.fosum{font-size:13px;line-height:16px;color:var(--muted)}
+#foToday{margin-top:6px;display:flex;flex-direction:column;gap:2px;max-height:168px;overflow:auto}
+.fos{display:flex;gap:12px;font-size:14px;line-height:20px;align-items:baseline;color:#4a2e20}
+.fos .tm{color:#9a7a6a;min-width:92px;flex:none}
+.fos b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fos .mn{flex:none}
+.fos.live b::after{content:"";display:inline-block;width:6px;height:6px;background:#e8506c;margin-left:8px;vertical-align:1px;animation:foBlink 1s steps(1) infinite}
+@keyframes foBlink{50%{opacity:0}}
+.foe{font-size:13px;line-height:16px;color:var(--muted)}
+.fonow{font-size:15px;line-height:20px;margin-top:10px;color:#4a2e20}
+.fonow b{display:block;font-size:20px;line-height:24px}
+.fop .pfoot .pr{display:flex;gap:8px}
+#foHud{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;max-width:calc(100vw - 24px);top:54px;z-index:6;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:8px 10px 8px 16px;
+  background:#fdf6e8;color:#4a2e20;border:3px solid #4a2e20;box-shadow:inset 0 0 0 2px #fbf1dc,4px 4px 0 rgba(20,16,24,.35)}
+#foHud[hidden]{display:none}
+#foHud .fot{display:flex;flex-direction:column;align-items:flex-start}
+#foHud .fot[hidden],#foHud .fom[hidden]{display:none}
+#foHud .fot b{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:32px;line-height:32px;font-weight:700}
+#foHud .fot span{font-size:13px;line-height:16px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a6a7a}
+#foHud[data-k="pause"] .fot b{color:#b9a3ab}
+#foHud[data-k="brk"] .fot b{color:#5e8a4a}
+#foHud .fom{font-size:14px;line-height:18px;max-width:260px}
+#foHud[data-k="done"],#foHud[data-k="over"]{flex-direction:column;align-items:flex-start;gap:10px;padding:10px 14px 12px}
+#foHud .fom span{display:block}
+#foHud .fob{display:flex;gap:6px}
+#foHud .foi{width:32px;height:32px;display:grid;place-items:center;background:#fff;border:2px solid #4a2e20;box-shadow:2px 2px 0 rgba(74,46,32,.3);cursor:pointer;color:#4a2e20;padding:0;border-radius:0}
+#foHud .foi:hover{background:#ece4f2}
+#foHud .foi svg{width:20px;height:20px;fill:currentColor;shape-rendering:crispEdges;display:block}
+#foHud .foi:active{transform:translate(2px,2px);box-shadow:none}
+#foHud .btn{font-size:14px;padding:5px 10px}
+#foHud .btn.dark{background:#6b4430;border-color:#4a2e20}
+body.foOn .toast,body.foOn .btn.qjoin{top:calc(var(--foB,110px) + 10px)}
+body.foOn #title{opacity:0} /* the timer takes the garden name's place at the top while it runs */
+@media (min-width:720px){#foHud{top:8px}}

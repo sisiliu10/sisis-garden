@@ -1,9 +1,10 @@
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
-let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false;
-const HCOL=[[5,0,35,69],[39,0,99,77],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
+let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
+const HCOL=[[5,0,35,69],[39,0,99,77],[50,76,70,86],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
 const HOBJ=[
-  {x:66,y:84,label:'Open dashboard',act:()=>openDash(),box:[40,30,100,78]},
+  // the desk: sit down for a focus session (visitors still open the dashboard here; you open yours on the computer screen)
+  {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
   {x:42,y:180,label:'Arcade',act:()=>askQuiz(),box:[4,140,34,192]},
@@ -26,7 +27,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 
   av.swim=false;av.jump=null;
   scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
-  av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0;
+  av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
   cat.x=RW/2+14; cat.y=RH-10;
@@ -34,7 +35,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 }
 function exitHouse(){
   scene='garden'; worldEl.style.visibility='';
-  av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false;
+  av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H)); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
@@ -43,6 +44,7 @@ function housePointer(lx,ly){
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
+  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk(false);openDash();}};return;}
   for(const o of HOBJ){ if(o.own&&visiting)continue; const b=o.box; if(b?(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]):(Math.abs(lx-o.x)<14&&Math.abs(ly-o.y)<10)){ av.target={x:o.x,y:o.y,onArrive:o.act}; return; } }
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }
@@ -54,6 +56,7 @@ function houseUpdate(dt,t){
   else if(av.y>RH-24&&Math.abs(av.x-RW/2)<20) setPrompt('Go outside','↓');
   else setPrompt(null);
   if(napping&&(av.moving||av.target)){napping=false;napT=0;}
+  if(deskSit&&(av.moving||av.target))standDesk();
   if(napping){napT=Math.min(1,napT+dt); if(Math.random()<dt*1.6) spawn({kind:'z',x:146+HDX+Math.random()*4,y:50,vy:-9,life:1.6});}
   parts.forEach(q=>{q.age+=dt;if(q.kind==='z'){q.y+=q.vy*dt;q.x+=Math.sin(q.age*4)*.3;}});
   parts=parts.filter(q=>q.age<q.life);
@@ -96,7 +99,7 @@ promptEl.onclick=()=>{
   else goToDoor();
 };
 function renderHouse(t){
-  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house').map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
+  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house').map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();
   g.save(); g.translate(RX,RY);
@@ -141,12 +144,20 @@ function renderHouse(t){
       R(40,52,59,4,'#b07a4a');R(40,52,59,1,'#c99260');R(42,56,4,19,'#8a5a36');R(93,56,4,19,'#8a5a36');
       R(74,56,19,13,'#9a6a46');R(74,62,19,1,'#7a4a2f');R(81,59,5,1,'#5a3420');R(81,65,5,1,'#5a3420');
       R(49,33,22,19,'#d8d1bb');R(50,34,20,17,'#ece6d2');R(52,36,16,12,'#22343f');
-      const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
-      if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');
+      const sc=deskScreen();
+      if(sc)drawDeskScreen(t,sc);
+      else{const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
+      if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');}
       {const sl=36+Math.floor((t*5)%12);g.globalAlpha=.18;R(52,sl,16,1,'#bfffd0');g.globalAlpha=1;}
       R(56,51,8,1,'#c4bca4');
       R(77,43,13,9,'#7f97a3');R(78,44,11,3,'#9fb3bd');R(79,48,2,2,'#e8506c');R(83,48,5,1,'#cfdde3');
+      if(sc&&!sc.brk)drawMug(t);
     }},
+    // the desk chair, and whoever sits on it: you in your own cottage, the host when you visit
+    {y:80,d:drawChairLow},
+    ...(deskSit&&!visiting?[{y:81,d:()=>drawDeskSitter(myLook,t,foRunning())}]:[]),
+    ...livePeers().filter(p=>p.scene==='house'&&p.dk).slice(0,1).map(p=>({y:81,d:()=>drawDeskSitter(p.look,t,!!(p.fo&&p.fo[0]))})),
+    {y:82,d:drawChairBack},
     {y:65,d:()=>{g.save();g.translate(HDX,0); // nightstand + lamp
       R(101,46,20,18,'#b0804e');R(102,47,18,16,'#c99a62');R(103,51,16,6,'#b0804e');R(110,53,3,1,'#7a4a2f');
       R(109,40,4,6,'#e6e0cc');R(105,30,12,10,'#9fc4ef');R(105,30,12,2,'#c7defa');R(106,39,10,1,'#7fa6d6');
@@ -194,7 +205,7 @@ function renderHouse(t){
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       const sw=Math.round(Math.sin(t*1.1)*.7);disc(178,142,6,'#3c8a3a');disc(173+Math.min(0,sw),144,4,'#4f9e43');disc(183+Math.max(0,sw),143,4,'#4f9e43');disc(178+sw,137,4,'#58a84a');R(176+sw,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
-    {y:napping?94:av.y,d:()=>{
+    {y:deskSit?-99:napping?94:av.y,d:()=>{if(deskSit)return;
       if(napping){ // in bed: head on the pillow, eyes closed, body under the blanket; a friend can lie down next to you
         bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         const br=Math.sin(t*1.6)>0?1:0;
@@ -208,7 +219,7 @@ function renderHouse(t){
     {y:hasCat()?cat.y:-99,d:()=>{if(hasCat())drawCat(t);}},
     ...(!napping&&bedSleepers().length?[{y:94,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         g.save();g.translate(HDX,0);R(123,63,32,21,'#8fb6ea');R(123,63,32,3,'#c7defa');for(let y=70;y<82;y+=5)for(let x=127;x<153;x+=6)R(x+(y%10?3:0),y,1,1,'#ffffff');g.restore();}}]:[]),
-    ...livePeers().filter(p=>p.scene==='house'&&!p.nap).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
+    ...livePeers().filter(p=>p.scene==='house'&&!p.nap&&!p.dk).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
   ];
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // ceiling fan

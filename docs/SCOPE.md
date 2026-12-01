@@ -13,7 +13,7 @@ alongside friends. Progress comes from showing up, not from pulling.
 4. Visit friends' gardens (read-only) and meet live.
 
 ## Around the core (exists, keep simple)
-- Cottage: bookshelf, arcade, wardrobe, friend book.
+- Cottage: bookshelf, arcade, wardrobe, friend book, focus desk (timer; a session on a project waters it).
 - Ideen-Insel with small islands: Gedankenexperimente, Ökonomie.
 - Group gardens (only via invite link right now).
 

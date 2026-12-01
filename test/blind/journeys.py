@@ -242,6 +242,7 @@ def menu_and_cottage(pw, chk, device):
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
+        focus_desk(c, chk)
         c.point(*((105, 520) if c.mobile else (505, 520)))  # walk to the arcade cabinet
         prompt = c.btn("Arcade", exact=False)
         got = wait_seen(pg, prompt, 7000)
@@ -259,6 +260,31 @@ def menu_and_cottage(pw, chk, device):
             connect_four(c, chk)
     finally:
         c.close()
+
+
+# --- focus desk: sit down, start a session, the timer shows, stop it -------------
+def focus_desk(c, chk):
+    pg = c.pg
+    desk = (145, 327) if c.mobile else (567, 277)  # the desk drawers, not the computer screen
+    # as a guest in someone's cottage the desk only shows their dashboard: nobody sits at another person's desk
+    c.point(*desk)
+    dash = wait_seen(pg, pg.get_by_role("heading", name="Dashboard", exact=True), 8000)
+    chk("as a guest the desk opens the host's dashboard", dash)
+    if dash: c.press(c.btn("Close")); pg.wait_for_timeout(500)
+    c.press(c.btn("← Home", exact=False)); pg.wait_for_timeout(1500)
+    pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+    c.point(*desk)
+    got = wait_seen(pg, pg.get_by_role("heading", name="Focus", exact=True), 8000)
+    chk(("tap" if c.mobile else "click") + " on the desk sits you down and opens Focus", got)
+    if not got: return
+    chk("Focus offers lengths 15, 25, 50, 90 minutes", all(seen(c.btn(f"{m} minutes")) for m in (15, 25, 50, 90)))
+    c.press(c.btn("Start")); pg.wait_for_timeout(1500)
+    clock = pg.get_by_role("timer").get_by_text(re.compile(r"^\d\d:\d\d$"))
+    chk("Start shows the focus timer counting down", seen(clock) and clock.first.inner_text() in ("25:00", "24:59", "24:58", "24:57"),
+        clock.first.inner_text() if clock.count() else "no timer")
+    chk("the timer can be paused", seen(c.btn("Pause")))
+    c.press(c.btn("Stop and log it")); pg.wait_for_timeout(800)
+    chk("stopping right away logs nothing and says so", seen(pg.get_by_text("nothing was logged", exact=False)) and not seen(clock))
 
 
 # --- Connect Four -------------------------------------------------------------

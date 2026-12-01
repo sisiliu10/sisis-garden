@@ -29,7 +29,9 @@ const Lofi=(()=>{
     sea:[[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]],[38,35,31,33],[74,76,78,81,83,86]],
     phil:[[[45,52,57,60,64],[41,48,53,57,60],[38,45,50,53,57],[40,47,52,56,59]],[33,29,26,28],[69,72,74,76,79,81]],
     econ:[[[41,48,53,57,60],[43,50,55,58,62],[45,52,57,60,64],[48,55,60,64,67]],[29,31,33,36],[72,74,77,79,81,84]],
-    cave:[[[40,47,52,55,59],[40,47,52,55,59],[38,45,50,53,57],[36,43,48,52,55]],[28,28,26,24],[64,67,69,71,74]]};
+    cave:[[[40,47,52,55,59],[40,47,52,55,59],[38,45,50,53,57],[36,43,48,52,55]],[28,28,26,24],[64,67,69,71,74]],
+    // the focus desk: slow, warm major sevenths, a melody that mostly stays out of the way
+    focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]]};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
@@ -62,11 +64,12 @@ const Lofi=(()=>{
     if(i===0||i===7&&Math.random()<.5||i===10)kick(t);
     if(i===4||i===12)hit(t,1700,'bandpass',.22,.18);
     if(i%2===0)hit(t,7500,'highpass',i%4?.03:.05,.05);
-    if(i%4===2&&Math.random()<.32)tone(mtof(PENTA[Math.floor(Math.random()*PENTA.length)]),t,S16*6,.045,'sine');
+    if(i%4===2&&Math.random()<(moodK==='focus'?.18:.32))tone(mtof(PENTA[Math.floor(Math.random()*PENTA.length)]),t,S16*6,.045,'sine');
   }
   function tick(){
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
-    while(nextT<ctx.currentTime+.15){
+    const ahead=document.hidden?1.4:.15;
+    while(nextT<ctx.currentTime+ahead){
       const sw=(step%2)?S16*.18:0;
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
@@ -104,5 +107,5 @@ document.addEventListener('pointerdown',uiClick,true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('button,.btn,a[href],input[type=checkbox]'))uiClick(e);},true);
 function onGesture(e){Snd.unlock();try{Sfx.preload();}catch(_){}if(e.target&&e.target.id==='bMusic')return;if(musicWanted&&!Lofi.on&&!document.hidden)Lofi.start();}
 ['pointerdown','mousedown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,onGesture,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Lofi.on)Lofi.stop();}else if(musicWanted&&!Lofi.on&&Snd.started())Lofi.start();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Lofi.on&&!foRunning())Lofi.stop();}else if(musicWanted&&!Lofi.on&&Snd.started())Lofi.start();});
 
