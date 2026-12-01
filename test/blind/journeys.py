@@ -259,6 +259,16 @@ def menu_and_cottage(pw, chk, device):
         chk("Arcade offers Quiz Show and Vier gewinnt",
             opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Vier gewinnt", exact=False)))
         chk("Arcade offers Office Crush", opened and seen(c.btn("Office Crush", exact=False)))
+        chk("Arcade offers Sun & Rain", opened and seen(c.btn("Sun & Rain", exact=False)))
+        if opened:
+            c.press(c.btn("Sun & Rain", exact=False)); pg.wait_for_timeout(800)
+            chk("Sun & Rain offers online, together and alone", seen(c.btn("Play online")) and seen(c.btn("Alone")))
+            c.press(c.btn("Alone")); pg.wait_for_timeout(800)
+            chk("Alone starts a level (the menu goes away)", not seen(c.btn("Play online")) and seen(c.btn("Back")))
+            c.press(c.btn("Back")); pg.wait_for_timeout(500)
+            c.pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(800)
+            c.point(*pg.evaluate("()=>window.__room(46,172)")); wait_seen(pg, c.btn("Arcade", exact=False), 7000); pg.wait_for_timeout(500)
+            c.press(c.btn("Arcade", exact=False)); pg.wait_for_timeout(1000)
         if opened:
             connect_four(c, chk)
     finally:

@@ -406,6 +406,31 @@
   };
 
   /* ---------- fishing: your own catches, anyone signed in can look at a garden's aquarium ---------- */
+  /* ---------- a match of two players (Sun & Rain): its own small channel, so fast moves never load the place's channel ---------- */
+  window.__co = {
+    open(id, onMsg, onState) {
+      if (!/^[\w-]{4,40}$/.test(String(id || ''))) return null;
+      let c = null, ok = false, closed = false, retry = null;
+      const connect = () => {
+        if (closed) return;
+        if (c) { try { sb.removeChannel(c); } catch (e) {} }
+        c = sb.channel('co:' + id, { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); const me = c; ok = false;
+        c.on('broadcast', { event: 'm' }, ({ payload: q }) => { if (c === me && q && q.k !== peerKey && q.m) { try { onMsg(q.m); } catch (e) {} } })
+         .subscribe(st => {
+           if (c !== me) return;
+           if (st === 'SUBSCRIBED') { ok = true; try { onState && onState(true); } catch (e) {} }
+           else if (st === 'CLOSED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { ok = false; try { onState && onState(false); } catch (e) {} clearTimeout(retry); if (!closed) retry = setTimeout(connect, 1500); }
+         });
+      };
+      connect();
+      return {
+        send(m) { if (!c || !ok) return false; try { c.send({ type: 'broadcast', event: 'm', payload: { k: peerKey, m } }); return true; } catch (e) { return false; } },
+        ready: () => ok,
+        close() { closed = true; clearTimeout(retry); if (c) { try { sb.removeChannel(c); } catch (e) {} c = null; } },
+      };
+    },
+  };
+
   window.__fish = {
     async load(id) {
       const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;

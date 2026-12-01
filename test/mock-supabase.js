@@ -22,7 +22,7 @@ function channel(name,opts){const key=opts&&opts.config&&opts.config.presence&&o
  const fire=(ev,o)=>pres[ev].forEach(f=>f(o||{}));
  const c={state:'joining',
   on(kind,o,fn){if(kind==='presence')(pres[o.event]||pres.sync).push(fn);if(kind==='broadcast')(bc[o.event]=bc[o.event]||[]).push(fn);return c;},
-  subscribe(cb){if(name==='garden-live'||/^live:|^garden-lobby/.test(name)){if(name==='garden-live'){window.__liveCh=c;window.__myKey=key;}
+  subscribe(cb){if(name==='garden-live'||/^live:|^garden-lobby|^co:/.test(name)){if(name==='garden-live'){window.__liveCh=c;window.__myKey=key;}
     net=new BroadcastChannel('rt:'+name);
     net.onmessage=({data:m})=>{if(!m||m.k===key)return;stat().recv++;
       if(m.t==='track'){const nw=!st[m.k];st[m.k]=[m.p];if(nw)fire('join',{key:m.k});fire('sync');}

@@ -1230,3 +1230,36 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 body.foOn .toast,body.foOn .btn.qjoin{top:calc(var(--foB,110px) + 10px)}
 body.foOn #title{opacity:0} /* the timer takes the garden name's place at the top while it runs */
 @media (min-width:720px){#foHud{top:8px}}
+
+/* ---- Sun & Rain: the co-op platformer ---- */
+#coM .cop{width:min(1000px,100%);max-height:100%;overflow:auto;background:#241650;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:12px 14px 14px;color:#fff6e0;position:relative}
+.costage{display:flex;justify-content:center}
+.cowrap{position:relative;line-height:0;box-shadow:0 0 0 3px #1d1238,0 0 0 6px #fff6e0}
+#coCv{display:block;image-rendering:pixelated;touch-action:none;-webkit-user-select:none;user-select:none}
+.coov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:rgba(20,16,26,.8);line-height:1.35;text-align:center;overflow:auto}
+.coov[hidden]{display:none}
+.coov .coh{font-family:Silkscreen,monospace;font-size:24px;line-height:28px;color:#ffd034;text-shadow:2px 2px 0 #7a1414}
+.coov .cop2{font-size:14px;line-height:19px;max-width:460px;color:#fff6e0}
+.coov .corow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.coov .btn{font-size:14px;padding:6px 12px}
+.coov .btn.dark{background:#e8506c;border-color:#fff6e0;color:#fff}
+.coov .colv{gap:6px}
+.coov .lvb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;background:#3b2a6e;color:#fff6e0;border-color:#fff6e0;min-width:150px;text-align:left}
+.coov .lvb b{font-size:13px;line-height:16px}.coov .lvb span{font-size:12px;line-height:15px;color:#ffd034}
+.coov .lvb.on{background:#fff6e0;color:#241650}.coov .lvb.on span{color:#b3407a}
+.coctl{display:flex;justify-content:space-between;gap:12px;margin-top:12px;touch-action:none;-webkit-user-select:none;user-select:none}
+.coctl[hidden]{display:none}
+.coset{display:flex;gap:8px}
+.coset:not(.sun):not(.rain){width:100%}
+.coset:not(.sun):not(.rain) .cob-r+.cob-j,.coset .cob-sw{margin-left:auto}
+.cob{width:68px;height:58px;font-size:24px;line-height:1;background:#fff6e0;color:#241650;border:3px solid #1d1238;box-shadow:inset 0 -4px 0 #d9cdb5,3px 3px 0 rgba(0,0,0,.4);border-radius:0;cursor:pointer;-webkit-touch-callout:none;touch-action:none}
+.cob.on{transform:translate(2px,2px);box-shadow:inset 0 3px 0 #d9cdb5,1px 1px 0 rgba(0,0,0,.4)}
+.coset.sun .cob{background:#ffe08a}.coset.rain .cob{background:#bfe6ff}
+.coset.sun .cob,.coset.rain .cob{width:52px;height:52px;font-size:20px}
+.cob-sw{background:#f4a7b9!important}
+.cohint{font-size:12px;line-height:16px;color:#cbbfe0;text-align:center;margin-top:8px;min-height:16px}
+@media (max-width:480px){#coM .cop{padding:10px 8px 12px}.coov .coh{font-size:18px;line-height:22px}.coov .cop2{font-size:13px;line-height:17px}}
+#coM.comenu #coCv{display:none}
+#coM.comenu .cowrap{box-shadow:none;width:100%}
+#coM.comenu .coov{position:static;background:none;padding:10px 4px 4px}
+.coov .copair{width:78px;height:39px;image-rendering:pixelated}
