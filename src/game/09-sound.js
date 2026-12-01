@@ -20,8 +20,8 @@ const Snd=(()=>{
 })();
 /* ================= lofi music (generated live, no samples) ================= */
 const Lofi=(()=>{
-  let ctx=null,out=null,on=false,timer=null,step=0,nextT=0,bar=0,noiseBuf=null,vinyl=null;
-  const BPM=72,S16=60/BPM/4;
+  let ctx=null,out=null,on=false,timer=null,step=0,nextT=0,bar=0,noiseBuf=null,vinyl=null,vg=null;
+  let S16=60/72/4;   // one sixteenth note; the focus music is slower
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   // every place has its own little tune: chords, bass and the notes the melody picks from
   const MOODS={garden:[[[53,57,60,64,67],[52,55,59,62,66],[50,53,57,60,64],[48,52,55,59,62]],[41,40,38,36],[72,74,76,79,81,84]],
@@ -33,7 +33,9 @@ const Lofi=(()=>{
     // the focus desk: slow, warm major sevenths, a melody that mostly stays out of the way
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]]};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
-  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];}
+  // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
+  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(k==='focus'?62:72)/4;
+    if(vg&&ctx)vg.gain.setTargetAtTime(k==='focus'?0:.25,ctx.currentTime,.5);}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
@@ -45,7 +47,7 @@ const Lofi=(()=>{
     for(let i=0;i<vd.length;i++){vd[i]=(Math.random()*2-1)*.06+(Math.random()<.0007?(Math.random()*2-1)*.9:0);}
     vinyl=ctx.createBufferSource();vinyl.buffer=vb;vinyl.loop=true;
     const vf=ctx.createBiquadFilter();vf.type='bandpass';vf.frequency.value=3000;vf.Q.value=.6;
-    const vg=ctx.createGain();vg.gain.value=.25;vinyl.connect(vf);vf.connect(vg);vg.connect(out);vinyl.start();
+    vg=ctx.createGain();vg.gain.value=moodK==='focus'?0:.25;vinyl.connect(vf);vf.connect(vg);vg.connect(out);vinyl.start();
   }
   function tone(f,t,dur,vol,type){
     const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
@@ -57,7 +59,19 @@ const Lofi=(()=>{
     g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(out);o.start(t);o.stop(t+.4);}
   function hit(t,freq,type,vol,dur){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random());s.stop(t+dur+.02);}
+  // a held chord that swells in and fades out slowly (two soft voices, a hair apart)
+  function pad(f,t,dur,vol){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*1.004;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.9);g.gain.setValueAtTime(vol,t+Math.max(1,dur-.8));g.gain.linearRampToValueAtTime(.0001,t+dur+.6);
+    o.connect(g);o2.connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+dur+.7);o2.stop(t+dur+.7);}
+  const ARP=[0,2,4,2,1,3,4,3];
+  function playFocus(i,t){
+    const c=Math.floor(bar/2)%4,ch=CH[c];                       // each chord lasts two bars
+    if(i===0&&bar%2===0){ch.forEach(m=>pad(mtof(m),t,S16*32,.022));tone(mtof(BASS[c]),t,S16*30,.11,'sine');}
+    if(i%2===0)tone(mtof(ch[ARP[(i/2)%8]%ch.length]+12),t,S16*5,.018+(i%8===0?.008:0),'sine');
+    if(i===6&&Math.random()<.25)tone(mtof(PENTA[Math.floor(Math.random()*PENTA.length)]),t,S16*10,.026,'sine');
+  }
   function play(i,t){
+    if(moodK==='focus')return playFocus(i,t);
     const c=bar%4;
     if(i===0){CH[c].forEach((m,k)=>tone(mtof(m),t+k*.018+Math.random()*.01,S16*15,.05,'triangle'));}
     if(i===0||i===10)tone(mtof(BASS[c]),t,S16*(i?5:8),.16,'sine');
@@ -70,7 +84,7 @@ const Lofi=(()=>{
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
     const ahead=document.hidden?1.4:.15;
     while(nextT<ctx.currentTime+ahead){
-      const sw=(step%2)?S16*.18:0;
+      const sw=(step%2&&moodK!=='focus')?S16*.18:0;   // a little swing, but not in the calm focus music
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
     }

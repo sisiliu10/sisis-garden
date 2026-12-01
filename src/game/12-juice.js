@@ -138,7 +138,7 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
     g2.gain.setValueAtTime(.0001,t);g2.gain.linearRampToValueAtTime(.006+Math.random()*.008,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g2);g2.connect(out);o.start(t);o.stop(t+.07);}
   function power(v){if(v===on)return;on=v;if(!ctx&&!init())return;out.gain.setTargetAtTime(v?1:0,ctx.currentTime,.4);if(v){const k=kind;kind='';set(k);}else stopSrc();}
   return {set,power};})();
-function placeMood(){if(foRunning())return ['focus','rain'];if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
+function placeMood(){if(foRunning())return ['focus','none'];   // at the desk: only the focus music, no rain hissif(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
