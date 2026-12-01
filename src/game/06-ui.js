@@ -95,7 +95,9 @@ function updateDialog(full){
     document.getElementById('dNoteRO').textContent='';   // there is no "next step" any more (Sisi); old ones stay saved, just not shown
     dNote.placeholder=p.bed?'Next practice step…':'Next step for this project…';
     const dl=document.getElementById('dLinks'); dl.innerHTML='';
-    (p.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';a.href=l.u;a.target='_blank';a.rel='noopener';a.textContent=l.t+' ↗';dl.appendChild(a);});
+    (p.links||[]).forEach(l=>{if(l.lk&&!own)return;const a=document.createElement('a');a.className='lnk'+(l.lk?' priv':'');a.href=l.u;a.target='_blank';a.rel='noopener';
+      if(l.lk){const k=document.createElement('span');k.className='lk';k.innerHTML=lockSvg(false);k.title='Only you can see this link';a.appendChild(k);}
+      a.appendChild(document.createTextNode(l.t+' ↗'));dl.appendChild(a);});
     document.getElementById('dWater').hidden=!own; document.getElementById('dEdit').hidden=!own; document.getElementById('dMove').hidden=!own; document.getElementById('fKill').hidden=!own; closeKill();
     logAll=false; logEdit=null; logSure=false; closeLog(); renderLog(p);
     dProg.disabled=!own; dProg.value=p.progress;
@@ -117,6 +119,9 @@ function updateDialog(full){
 }
 // the description box wraps over a few lines but stays one paragraph: Enter saves, like the other fields
 const fSubEl=document.getElementById('fSub');
+// the lock next to the link: closed = only you see the link (visitors still see the plant)
+const fLinkLk=document.getElementById('fLinkLk');let fLinkPriv=false;
+fLinkLk.onclick=()=>{fLinkPriv=!fLinkPriv;paintLock(fLinkLk,fLinkPriv,'link');};
 fSubEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();try{dForm.requestSubmit();}catch(x){}}});
 // it grows with the text, so the whole description is always in view
 function fitSub(){fSubEl.style.height='auto';fSubEl.style.height=(fSubEl.scrollHeight+4)+'px';}
@@ -135,30 +140,35 @@ document.getElementById('dWater').addEventListener('click',()=>{if(active)submit
 
 /* edit form */
 const fKind=document.getElementById('fKind'),fKindN=document.getElementById('fKindN'); let fKindVal='sunflower', delArmed=false;
-// each choice is the plant itself, fully grown (flowers: three in bloom on a strip of soil), cut to one common box so they line up
+// each choice is the plant itself, fully grown (flowers: three in bloom on a strip of soil). Every picture is cut
+// around its own plant, centred on the pot, and the cells sit on one line per row, so the pots line up
 let kindPics=null;
 function kindPics_(){
   if(kindPics)return kindPics;
-  const tiles={},bb=[64,56,0,0],bf=[64,56,0,0],grow=(b,c)=>{const d=pctx.getImageData(0,0,64,56).data;
-    for(let y=0;y<56;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x+1);b[3]=Math.max(b[3],y+1);}};
-  const snap=()=>{const c=document.createElement('canvas');c.width=64;c.height=56;c.getContext('2d').drawImage(pcv,0,0);return c;};
-  KINDS.forEach(k=>{drawPlantTile({id:'pick',kind:k,progress:100,w:100,t:Date.now(),slot:0},0);grow(bb);tiles[k]=snap();});
-  FLOWERS.forEach((k,i)=>{X=pctx;pctx.clearRect(0,0,64,56);R(22,46,21,6,'#6a3f27');R(23,46,19,5,'#8f5a38');R(23,46,19,1,'#a8714a');
-    [[26,48],[32,47],[38,48]].forEach(([cx,cy],j)=>drawBloom(k,cx,cy,1,'#4f9e3f','#2f6f2c',0,0,0,j));X=g;grow(bf);tiles[k]=snap();});
-  const cut=(k,b,sc)=>{const w=b[2]-b[0],h=b[3]-b[1],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(tiles[k],b[0],b[1],w,h,0,0,w,h);
-    c.style.width=w*sc+'px';c.style.height=h*sc+'px';return c;};
-  kindPics={};KINDS.forEach(k=>kindPics[k]=cut(k,bb,2));FLOWERS.forEach(k=>kindPics[k]=cut(k,bf,3));
-  return kindPics;
+  const out={};
+  const cut=(sc)=>{const d=pctx.getImageData(0,0,64,56).data;let x0=64,y0=56,x1=0,y1=0;
+    for(let y=0;y<56;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1);}
+    const half=Math.max(32-x0,x1-32),w=half*2,h=y1-y0,c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(pcv,32-half,y0,w,h,0,0,w,h);c.style.width=w*sc+'px';c.style.height=h*sc+'px';return c;};
+  KINDS.forEach(k=>{drawPlantTile({id:'pick',kind:k,progress:100,w:100,t:Date.now(),slot:0},.5);out[k]=cut(2);});
+  FLOWERS.forEach(k=>{X=pctx;pctx.clearRect(0,0,64,56);R(22,46,21,6,'#6a3f27');R(23,46,19,5,'#8f5a38');R(23,46,19,1,'#a8714a');
+    [[26,48],[32,47],[38,48]].forEach(([cx,cy],j)=>drawBloom(k,cx,cy,1,'#4f9e3f','#2f6f2c',0,0,0,j));X=g;out[k]=cut(3);});
+  return kindPics=out;
 }
+const kindName=k=>(KIND_LABEL[k]||FLOWER_LABEL[k]||'').toUpperCase();
 function pickKind(k){fKindVal=k;[...fKind.children].forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});
-  fKindN.textContent=(KIND_LABEL[k]||FLOWER_LABEL[k]||'').toUpperCase();}
-KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',KIND_LABEL[k]||FLOWER_LABEL[k]);b.title=KIND_LABEL[k]||FLOWER_LABEL[k];
-  b.dataset.k=k;b.dataset.bed=FLOWERS.includes(k)?'1':'';b.onclick=()=>pickKind(k);fKind.appendChild(b);});
+  fKindN.textContent=kindName(k);}
+// pointing at a plant shows its name; leaving shows the chosen one again
+KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',KIND_LABEL[k]||FLOWER_LABEL[k]);
+  b.dataset.k=k;b.dataset.bed=FLOWERS.includes(k)?'1':'';b.onclick=()=>pickKind(k);
+  const show=()=>{fKindN.textContent=kindName(k);fKindN.classList.toggle('hov',k!==fKindVal);},back=()=>{fKindN.textContent=kindName(fKindVal);fKindN.classList.remove('hov');};
+  b.addEventListener('pointerenter',show);b.addEventListener('pointerleave',back);b.addEventListener('focus',show);b.addEventListener('blur',back);
+  fKind.appendChild(b);});
 function paintKindPics(){const P=kindPics_();[...fKind.children].forEach(b=>{if(!b.firstChild)b.appendChild(P[b.dataset.k]);});}
 function openEdit(p){
   editing=true; dView.hidden=true; dForm.hidden=false; delArmed=false;
   document.getElementById('fCode').value=p.code; document.getElementById('fWhy').value=p.why;
-  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); document.getElementById('fLink').value=(p.links&&p.links[0]&&p.links[0].u)||''; document.getElementById('fVis').checked=p.vis!==false;
+  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); document.getElementById('fLink').value=(p.links&&p.links[0]&&p.links[0].u)||''; fLinkPriv=!!(p.links&&p.links[0]&&p.links[0].lk); paintLock(fLinkLk,fLinkPriv,'link'); document.getElementById('fVis').checked=p.vis!==false;
   paintKindPics(); [...fKind.children].forEach(x=>{x.hidden=!!x.dataset.bed!==!!p.bed;}); pickKind(p.kind);
   document.getElementById('fKindL').textContent=p.bed?'FLOWERS':'PLANT';
   document.getElementById('fTitle').textContent=p.bed?'Edit skill bed':'Edit plant';
@@ -202,7 +212,7 @@ dForm.addEventListener('submit',e=>{
   // one link per plant; its label is the old name if the address stayed the same, otherwise the site's name (p99.de)
   {let u=document.getElementById('fLink').value.trim().slice(0,300);if(u&&!/^[a-z]+:\/\//i.test(u))u='https://'+u;
    const old=(p.links||[])[0],host=(()=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}})();
-   p.links=/^https:\/\//.test(u)&&host?[{t:old&&old.u===u?old.t:host.slice(0,40),u}]:[];}
+   p.links=/^https:\/\//.test(u)&&host?[Object.assign({t:old&&old.u===u?old.t:host.slice(0,40),u},fLinkPriv?{lk:1}:{})]:[];}
   p.url=p.links[0]?p.links[0].u:'';
   p.kind=fKindVal; p.vis=document.getElementById('fVis').checked;
   persist(); rebuildLabels(); updateDialog(true);

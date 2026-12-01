@@ -178,7 +178,8 @@ function drawPlantTile(p,t){
   ell(x,y,7,2,'#6c4229');ell(x,y-1,6,1,'#8a5a3a');
   if(st===0){R(x,y-4,1,3,c.LD);R(x-2,y-5,2,1,c.L);R(x+1,y-6,2,1,c.LL);}
   else if(st===1){R(x,y-8,1,7,c.LD);R(x-3,y-8,3,2,c.L);R(x-4,y-7,1,1,c.L);R(x+1,y-10,3,2,c.LL);R(x+4,y-10,1,1,c.LL);}
-  else ({sunflower:pSun,lantern:pLantern,plum:pPlum,tea:pTea,tree:pTree,bamboo:pBamboo,beet:pBeet})[p.kind](x,y,st,c);
+  else ({sunflower:pSun,lantern:pLantern,plum:pPlum,tea:pTea,tree:pTree,bamboo:pBamboo,beet:pBeet,
+    toadstool:pToad,lollipop:pLolly,cloud:pCloud,balloon:pBalloon,flytrap:pTrap,crystal:pCrystal,star:pStar})[p.kind](x,y,st,c);
   X=g;
 }
 function pSun(x,y,st,c){
@@ -259,6 +260,91 @@ function pBeet(x,y,st,c){
   R(x-3,y-15,1,7,stem);R(x,y-17,1,8,stem);R(x+3,y-14,1,6,stem);
   disc(x-6,y-17,3,c.L);disc(x+6,y-16,3,c.L);disc(x,y-20,3,c.LL);disc(x-2,y-14,2,c.L);disc(x+3,y-12,2,c.LD);
   R(x-6,y-17,1,2,stem);R(x+6,y-16,1,2,stem);R(x,y-20,1,2,stem);
+}
+
+/* the whimsical ones */
+// a red toadstool with white dots; fully grown it has a little door and a baby toadstool next to it
+function pToad(x,y,st,c){
+  const Rd=c.fl('#e0483e'),Rl=c.fl('#ff7a6a'),Rk=c.fl('#a52c2c'),W=c.fl('#fff6e6'),St='#f1e7d2',Sd='#d6c7a6';
+  const cap=(cx,cy,rx,ry)=>{ell(cx,cy,rx,ry,Rd);R(cx-rx+1,cy,rx*2-1,1,Rk);R(cx-Math.floor(rx/2),cy-ry+1,Math.max(1,rx-2),1,Rl);};
+  if(st===2){R(x-1,y-5,2,5,St);cap(x,y-6,3,2);R(x-1,y-7,1,1,W);R(x+1,y-6,1,1,W);return;}
+  if(st===3){R(x-1,y-8,3,8,St);R(x+1,y-8,1,8,Sd);cap(x,y-10+c.dr,6,3);[[-3,-11],[1,-12],[3,-10]].forEach(([a,b])=>R(x+a,y+b+c.dr,1,1,W));return;}
+  R(x-2,y-12,5,12,St);R(x+2,y-12,1,12,Sd);R(x-1,y-5,2,4,'#7a4a2c');R(x,y-3,1,1,'#f2c94c');R(x-3,y-1,7,1,Sd);   // the door
+  cap(x,y-14+c.dr,10,5);[[-6,-15],[-2,-17],[3,-16],[6,-14],[0,-13],[-4,-12]].forEach(([a,b])=>{R(x+a,y+b+c.dr,2,1,W);R(x+a,y+b-1+c.dr,1,1,W);});
+  R(x+8,y-4,2,4,St);cap(x+9,y-5,3,2);R(x+8,y-6,1,1,W);
+}
+// candy on sticks: swirled discs in pink, mint and lemon
+function pLolly(x,y,st,c){
+  const stick='#f7f1e6',sd='#ddd2c0';
+  const candy=(cx,cy,r,a,b)=>{disc(cx,cy,r,c.fl(a));if(r>=3)disc(cx,cy,r-2,c.fl(b));if(r>=5)disc(cx,cy,r-4,c.fl(a));R(cx-Math.max(1,r-2),cy-Math.max(1,r-2),1,1,'#ffffff');};
+  if(st===2){R(x,y-9,1,9,stick);candy(x,y-11+c.dr,3,'#f58aa0','#ffd1dc');return;}
+  if(st===3){R(x,y-15,1,15,stick);R(x+1,y-15,1,15,sd);candy(x,y-18+c.dr,5,'#f58aa0','#ffd1dc');R(x-5,y-9,1,9,stick);candy(x-5,y-11,3,'#7fd6b6','#d6fff0');return;}
+  R(x,y-21,1,21,stick);R(x+1,y-21,1,21,sd);candy(x,y-25+c.dr,6,'#f58aa0','#ffd1dc');
+  R(x-6,y-12,1,12,stick);candy(x-6,y-14+c.dr,3,'#7fd6b6','#d6fff0');
+  R(x+6,y-15,1,15,stick);candy(x+6,y-18+c.dr,4,'#f2c94c','#fff0a8');
+  disc(x-3,y-2,2,c.L);disc(x+3,y-2,2,c.LD);
+}
+// a trunk with a little cloud for a crown; it rains on itself
+function pCloud(x,y,st,c){
+  const T='#7a4a2c',TD='#5a3420',W=c.fl('#ffffff'),Sh=c.fl('#cfdcea');
+  const fluff=(pts)=>{pts.forEach(([a,b,r])=>{disc(x+a,y+b+1,r,Sh);disc(x+a+1,y+b,r,Sh);});pts.forEach(([a,b,r])=>disc(x+a,y+b,r,W));};   // a blue-grey rim below and on the right
+  if(st===2){R(x,y-8,1,8,T);fluff([[-2,-10,2],[2,-11,3]]);return;}
+  if(st===3){R(x,y-12,1,12,T);R(x+1,y-12,1,12,TD);fluff([[-4,-14,3],[3,-15,4],[0,-18,4]]);return;}
+  R(x-1,y-15,2,15,T);R(x+1,y-15,1,15,TD);R(x-3,y-1,1,1,T);R(x+2,y-1,1,1,TD);
+  fluff([[-7,-19,5],[6,-20,5],[0,-25,6],[-3,-20,5],[3,-22,5]]);
+  if(c.w>=35)for(let i=0;i<3;i++){const dy=Math.floor((c.t*16+i*6)%11);R(x-6+i*6,y-13+dy,1,2,'#7cc4ea');}
+}
+// thin curly stems that carry round balloons; they bob a little
+function pBalloon(x,y,st,c){
+  const bal=(bx,by,r,col)=>{disc(bx,by,r,c.fl(col));R(bx-Math.floor(r/2),by-Math.floor(r/2),1,1,'#ffffff');R(bx,by+r,1,1,c.fl(shade(col,-.3)));};
+  const bob=k=>Math.round(Math.sin(c.t*2+k)*1);
+  const line=(x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const f=i/n;R(Math.round(x0+(x1-x0)*f+Math.sin(f*6)*.6),Math.round(y0+(y1-y0)*f),1,1,c.LD);}};
+  disc(x-2,y-2,2,c.L);disc(x+2,y-2,2,c.LD);
+  if(st===2){line(x,y-2,x,y-10);bal(x,y-12+bob(0),2,'#8fd17c');return;}
+  if(st===3){line(x,y-2,x-3,y-14);line(x,y-2,x+4,y-11);bal(x-3,y-17+bob(0),3,'#f58aa0');bal(x+4,y-14+bob(1),3,'#7cc4ea');return;}
+  line(x,y-2,x-5,y-18);line(x,y-2,x+1,y-23);line(x,y-2,x+6,y-15);
+  bal(x-5,y-22+bob(0),4,'#f58aa0');bal(x+1,y-27+bob(2),4,'#f2c94c');bal(x+6,y-19+bob(1),4,'#7cc4ea');
+}
+// a venus flytrap with toothy pink mouths; the big one snaps shut now and then
+function pTrap(x,y,st,c){
+  const P=c.fl('#f07a9a'),Pd=c.fl('#c2416a'),Wt='#fffaf0';
+  const trap=(cx,cy,s,open)=>{const g=open?2:0,w=s*2+1;
+    R(cx-s,cy-2-g,w,2,c.L);R(cx-s+1,cy-3-g,w-2,1,c.LL);R(cx-s,cy+1,w,2,c.L);R(cx-s+1,cy+3,w-2,1,c.LD);
+    if(open){R(cx-s+1,cy-2,w-2,3,P);R(cx-s+1,cy,w-2,1,Pd);}else R(cx-s,cy,w,1,Pd);
+    for(let i=-s;i<=s;i+=2){R(cx+i,cy-g-(open?0:1),1,1,Wt);R(cx+i,cy+1,1,1,Wt);}
+    for(let i=-s+1;i<s;i+=2){R(cx+i,cy-4-g,1,1,c.LD);R(cx+i,cy+4,1,1,c.LD);}};   // the little bristles on the rims
+  const snap=Math.sin(c.t*.9)>.85;
+  disc(x-4,y-2,2,c.L);disc(x+4,y-2,2,c.L);R(x-6,y-3,3,1,c.LL);
+  if(st===2){R(x,y-7,1,6,c.LD);trap(x,y-9,2,true);return;}
+  if(st===3){R(x-2,y-10,1,9,c.LD);trap(x-3,y-12,3,true);R(x+3,y-7,1,6,c.LD);trap(x+4,y-9,2,true);return;}
+  R(x-3,y-13,1,12,c.LD);R(x-2,y-14,1,1,c.LD);trap(x-3,y-16,3,true);
+  R(x+3,y-17,1,16,c.LD);trap(x+4,y-20,4,!snap);
+  R(x,y-6,1,5,c.LD);trap(x+1,y-8,2,true);
+}
+// crystals that grow like a plant, with a twinkle
+function pCrystal(x,y,st,c){
+  const shard=(cx,h,w,col)=>{const a=c.fl(col),l=c.fl(shade(col,.35)),d=c.fl(shade(col,-.25));
+    R(cx-w,y-h+w,w*2+1,h-w,a);R(cx-w,y-h+w,1,h-w,l);R(cx+w,y-h+w,1,h-w,d);for(let i=1;i<=w;i++)R(cx-w+i,y-h+w-i,(w-i)*2+1,1,i===w?l:a);R(cx,y-h+w,1,Math.max(1,h-w-2),l);};
+  R(x-6,y-2,13,2,'#8f8a9c');R(x-5,y-2,11,1,'#b3aec2');
+  if(st===2){shard(x,8,1,'#a77bdc');shard(x+3,5,1,'#6fd0d6');return;}
+  if(st===3){shard(x,12,2,'#a77bdc');shard(x-4,8,1,'#6fd0d6');shard(x+4,9,1,'#f49ab8');return;}
+  shard(x,18,2,'#a77bdc');shard(x-4,12,2,'#6fd0d6');shard(x+5,13,1,'#f49ab8');shard(x-7,6,1,'#f49ab8');shard(x+8,7,1,'#6fd0d6');
+  const tw=Math.floor(c.t*1.5)%4;if(tw<2){const [sx,sy]=[[x,y-20],[x-4,y-14]][tw];R(sx,sy-1,1,3,'#ffffff');R(sx-1,sy,3,1,'#ffffff');}
+}
+// a tall stem with a glowing star for a flower (it shines at night like the lantern plant)
+function pStar(x,y,st,c){
+  const Y=c.fl('#f8d13a'),Yl=c.fl('#fff3a0'),Yd=c.fl('#d99a1c');
+  const STAR=['....#....','...###...','#########','.#######.','..#####..','..##.##..','.##...##.'];
+  const star=(cx,cy,big)=>{
+    if(big&&c.w>=35){X.globalAlpha=.12+.06*Math.sin(c.t*2);disc(cx,cy,8,'#ffe9a0');X.globalAlpha=1;}
+    if(big){STAR.forEach((row,j)=>{for(let i=0;i<9;i++)if(row[i]==='#')R(cx-4+i,cy-3+j,1,1,j<=1||j===2&&i>2&&i<6?Yl:j>=5?Yd:Y);});}
+    else{R(cx,cy-1,1,3,Y);R(cx-1,cy,3,1,Y);R(cx,cy,1,1,Yl);}};
+  const stem=(x0,h,lean)=>{for(let i=0;i<h;i++)R(x0+Math.round(lean*i/h),y-i,1,1,c.LD);};
+  if(st===2){stem(x,12,0);disc(x-2,y-5,1,c.L);star(x,y-13+c.dr,false);return;}
+  if(st===3){stem(x,18,0);disc(x-2,y-6,2,c.L);disc(x+2,y-9,2,c.L);star(x,y-20+c.dr,true);return;}
+  stem(x,23,0);stem(x-1,14,-4);stem(x+1,17,4);
+  disc(x-3,y-5,2,c.L);disc(x+3,y-8,2,c.L);R(x-3,y-6,1,1,c.LL);
+  star(x,y-26+c.dr,true);star(x-5,y-15+c.dr,false);star(x+5,y-18+c.dr,false);
 }
 
 /* skill beds */

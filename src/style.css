@@ -167,6 +167,11 @@
   .lockb{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:0}
   .lockb:hover{border-color:#e4dccb}.lockb.on{color:var(--ink);background:#f1ead9;border-color:var(--ink)}
   .lockb svg{width:14px;height:16px;shape-rendering:crispEdges;display:block}
+  /* the link field with its lock: the lock is as tall as the field */
+  .flink{display:flex;gap:6px;align-items:stretch}.flink .inp{flex:1;min-width:0}
+  .flink .lockb{width:38px;height:auto;align-self:stretch;border-color:var(--ink);background:#fff}
+  .flink .lockb.on{background:#f1ead9}
+  .lnk.priv{background:#f1ead9}.lnk .lk{display:inline-block;vertical-align:-1px;margin-right:6px}.lnk .lk svg{width:10px;height:12px;shape-rendering:crispEdges;display:block}
   .label .lki{display:inline-block;width:calc(var(--gl)*5);height:calc(var(--gl)*7);margin-right:calc(var(--gl)*2);vertical-align:0;shape-rendering:crispEdges}
   .label.lk>div:first-child{opacity:.8}
   #dName{font-size:15px;margin-top:1px;overflow-wrap:anywhere}
@@ -211,13 +216,13 @@
   .lnk{font-size:14px;color:var(--ink);background:#eef7ff;border:2px solid var(--ink);padding:4px 9px;text-decoration:none}
   .lnk:hover{background:#d9eeff}
   /* plant choice: the grown plants themselves, all in the same box so pots and stems line up; the chosen one in full colour */
-  .kpick{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 4px;margin-top:4px}
-  .kpick button{display:flex;justify-content:center;align-items:flex-end;padding:2px 0 4px;background:none;border:0;cursor:pointer;opacity:.38;filter:grayscale(.6);border-radius:0}
-  .kpick button:hover{opacity:.75;filter:none}
-  .kpick button.on{opacity:1;filter:none}
+  .kpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px 2px;margin-top:6px;align-items:end}
+  .kpick button{display:flex;justify-content:center;align-items:flex-end;height:100%;padding:2px 0 4px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;opacity:.6;filter:saturate(.45);border-radius:0}
+  .kpick button:hover,.kpick button:focus-visible{opacity:.85;filter:none;outline:none}
+  .kpick button.on{opacity:1;filter:none;border-bottom-color:var(--ink)}
   .kpick button[hidden]{display:none}
   .kpick canvas{display:block;image-rendering:pixelated}
-  .kname{font-family:Silkscreen,monospace;font-size:var(--sk8,8px);letter-spacing:1px;color:var(--muted);text-align:center;margin-top:2px;min-height:10px}
+  .kname{font-family:Silkscreen,monospace;font-size:var(--sk8,8px);letter-spacing:1px;color:var(--ink);text-align:center;margin-top:6px;min-height:10px}.kname.hov{color:var(--muted)}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;cursor:pointer}
   .chk input{width:16px;height:16px;accent-color:#2a2430}
   .nbrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);padding:8px 10px;background:#fff;margin-top:8px}

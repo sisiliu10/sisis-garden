@@ -2,10 +2,12 @@
 const CW=240, CH=352;
 const DAY=86400000, DECAY_MS=7*DAY, LOG_MAX=60;
 const STAGE_NAMES=['Seed','Sprout','Sapling','Budding','In bloom'];
-const KINDS=['tree','sunflower','lantern','plum','tea','bamboo','beet'];
-const KIND_LABEL={tree:'Tree',sunflower:'Sunflower',lantern:'Lantern plant',plum:'Plum blossom',tea:'Tea bush',bamboo:'Bamboo',beet:'Beet'};
+const KINDS=['tree','sunflower','lantern','plum','tea','bamboo','beet','toadstool','lollipop','cloud','balloon','flytrap','crystal','star'];
+const KIND_LABEL={tree:'Tree',sunflower:'Sunflower',lantern:'Lantern plant',plum:'Plum blossom',tea:'Tea bush',bamboo:'Bamboo',beet:'Beet',
+  toadstool:'Fairy toadstool',lollipop:'Lollipop tree',cloud:'Cloud tree',balloon:'Balloon flower',flytrap:'Snap trap',crystal:'Crystal sprout',star:'Star bloom'};
 const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],[166,276]];
-const TOPS={sunflower:[5,10,15,23,34],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21]};
+const TOPS={sunflower:[5,10,15,23,34],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
+  toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
 const FOUNT={x:120,y:258};
 const WORLD_H=570, BED_W=46, BED_H=28;
 // the pond at the end of the path, with a little wooden dock to fish from
@@ -67,7 +69,7 @@ function cleanLook(l){const o={};for(const k in DEF_LOOK){const ok=(OPT[k]||[]).
 const LINK_TITLES={'https://claude.ai/artifact/CJPuQdDQXnnWkWCnHuHcux':'Recruiting landing page','https://claude.ai/artifact/YB33W7TjgC9V4cnaaG5YYB':'Product Education landing page','https://claude.ai/artifact/UW8b7bF8Rk5wKHQ7k9Hveh':'Freiraum website'};
 function cleanLinks(p){
   let L=Array.isArray(p.links)?p.links:(p.url?[{t:LINK_TITLES[p.url]||'Open page',u:p.url}]:[]);
-  return L.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,6).map(x=>({t:str(x.t,40)||'Open page',u:str(x.u,300)}));
+  return L.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,6).map(x=>Object.assign({t:str(x.t,40)||'Open page',u:str(x.u,300)},x.lk?{lk:1}:{}));   // lk: only I see it
 }
 function cleanProject(p,i,bed){
   if(!p||typeof p!=='object') return null;
@@ -185,8 +187,10 @@ const booksRef=()=>(db&&myId)?db.doc('data/users/'+myId+'/books'):null;
 const pubRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId):null;
 const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)));
 const open_=a=>(a||[]).filter(x=>!x.lk);
+// what visitors get of a plant: without its locked links (they never leave this device's private copy)
+const pubPlant=p=>{if(!(p.links||[]).some(l=>l.lk))return p;const links=p.links.filter(l=>!l.lk);return Object.assign({},p,{links,url:links[0]?links[0].u:''});};
 function sharedPart(obj){const out={};home.projects.concat(home.skills||[]).forEach(p=>{if(p.vis!==false&&!p.lk&&obj&&obj[p.id])out[p.id]=obj[p.id];});return out;}
-const writePub=makeWriter(pubRef,()=>({v:2,name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects),skills:open_(home.skills),notes:{},logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
+const writePub=makeWriter(pubRef,()=>({v:2,name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects).map(pubPlant),skills:open_(home.skills).map(pubPlant),notes:{},logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
 const pubBooksRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId+'/x/books'):null;
 const writePubBooks=makeWriter(pubBooksRef,()=>({saved:Date.now(),list:(home&&home.sb!==false&&books)?books.list.slice(0,400):[]}));
 let pTimer=null;
