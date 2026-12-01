@@ -1,6 +1,8 @@
 /* ================= live: see friends walking around ================= */
 let lobby=null, room=null, roomInit=false, roomDead=false, roomUp=false, roomT0=0, roomErr='', lastPres='', lastPresT=0;
 const ghosts={}, tagBox=document.createElement('div'); document.body.appendChild(tagBox);
+// who I'd like to share a live room with when a place is full: friends and the host of the garden I visit
+window.__liveFriends=()=>{const s=new Set((home&&home.fr)||[]);if(visiting)s.add(visiting.id);return s;};
 function gardenKey(){if(scene==='island')return 'isle';if(scene==='thought')return 'gx-'+(gxK||'');if(scene==='group')return 'grp-'+(grpId||'');const id=visiting?visiting.id:myId;return id?'g-'+hashStr(id).toString(36):null;}
 async function initRoom(){
   if(roomInit) return; roomInit=true; roomT0=performance.now();
@@ -19,9 +21,16 @@ function roomPeers(){
   const k=gardenKey(); return ps.filter(p=>(p.isMe&&p.sameTab)||(!!k&&p.presence&&p.presence.g===k));
 }
 function isHostPeer(p){ return !p.isMe&&!!visiting&&((!!p.by&&p.by===visiting.id)||(!!p.presence&&p.presence.u===visiting.id)); }
+let velT=0,velX=0,velY=0,velPX=null,velPY=null;
+// how fast I walk right now (px/s, smoothed over a few frames); 0 when standing
+function myVel(now){const x=av.x,y=av.y-(av.kh||0);if(velPX===null||now-velT>250){velPX=x;velPY=y;velT=now;velX=velY=0;return;}
+  const dt=(now-velT)/1000;if(dt<=0)return;const ix=(x-velPX)/dt,iy=(y-velPY)/dt;velPX=x;velPY=y;velT=now;
+  if(Math.hypot(ix,iy)>400){velX=velY=0;return;} // a jump to another spot, not walking
+  const a=.8;velX+=(ix-velX)*a;velY+=(iy-velY)*a;if(!av.moving&&!av.jump&&Math.hypot(ix,iy)<1){velX=velY=0;}}
 function sendPresence(now){
+  myVel(now);
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0};
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
   st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
@@ -45,20 +54,21 @@ function livePeers(){
     const q=p.presence||{}; if(typeof q.x!=='number'||typeof q.y!=='number') continue;
     const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,600);
     let gh=ghosts[p.peer]; if(!gh){ gh=ghosts[p.peer]={x:tx,y:ty,sc:q.s}; if(now-roomT0>4000){try{Sfx.join();}catch(e){}} }
-    let fresh=false;if(gh.sc!==q.s){gh.sc=q.s;gh.buf=[];gh.off=undefined;gh.jit=0;gh.x=tx;gh.y=ty;gh.pxx=undefined;fresh=true;}
+    let fresh=false;if(gh.sc!==q.s){gh.sc=q.s;gh.dr=null;gh.lt0=undefined;gh.x=tx;gh.y=ty;gh.pxx=undefined;fresh=true;}
     if(typeof q._t==='number'){
-      // smooth playback: keep the last positions with the sender's timestamps and replay them ~140 ms behind, interpolating in between,
-      // so a friend's walk looks continuous even when network packets arrive in bursts
-      const B=gh.buf||(gh.buf=[]),wall=Date.now();
-      const add=(t,x,y)=>{if(B.length&&t<=B[B.length-1].t)return;x=cx(x);y=clamp(y,0,600);
-        B.push({t,x,y});if(B.length>60)B.shift();const d=wall-t;gh.off=gh.off===undefined||d<gh.off?d:gh.off+(d-gh.off)*.03;const late=d-gh.off;gh.jit=Math.max(late,(gh.jit||0)*.985);};
-      if(!fresh&&Array.isArray(q._h))q._h.forEach(e=>{if(Array.isArray(e)&&typeof e[0]==='number'&&typeof e[1]==='number'&&typeof e[2]==='number')add(e[0],e[1],e[2]);});
-      add(q._t,tx,ty);
-      // the playback delay grows with how bursty this friend's connection is (210 to 500 ms)
-      const T=wall-gh.off-clamp(90+(gh.jit||0)*1.15,210,500); // at least ~1.7 sending intervals behind (walking goes out ~8x a second)let px=B[B.length-1].x,py=B[B.length-1].y;
-      if(T<=B[0].t){px=B[0].x;py=B[0].y;}
-      else for(let i=B.length-1;i>0;i--){const a=B[i-1],b=B[i];if(T>=a.t&&T<=b.t){if(Math.hypot(b.x-a.x,b.y-a.y)>90){px=b.x;py=b.y;}else{const k=(T-a.t)/Math.max(1,b.t-a.t);px=a.x+(b.x-a.x)*k;py=a.y+(b.y-a.y)*k;}break;}}
-      if(Math.hypot(px-gh.x,py-gh.y)>.05)gh.mvT=now;gh.x=px;gh.y=py;
+      // dead reckoning: a friend sends where they are plus how fast and which way they walk (vx, vy in px/s), only when that
+      // changes and about once a second on a straight path. Between messages we keep walking them forward ourselves; a new
+      // message never makes them jump, the small difference melts away within ~150 ms.
+      if(gh.lt0!==q._t){
+        const vx=num(q.vx,0),vy=num(q.vy,0),wasX=gh.x,wasY=gh.y;
+        gh.dr={x:tx,y:ty,vx:clamp(vx,-260,260),vy:clamp(vy,-260,260),at:now};gh.lt0=q._t;
+        if(fresh||Math.hypot(tx-wasX,ty-wasY)>90){gh.ex=0;gh.ey=0;}else{gh.ex=wasX-tx;gh.ey=wasY-ty;}
+        gh.et=now;
+      }
+      const D=gh.dr;if(D){const k=Math.min(1.25,(now-D.at)/1000),dt=Math.min(.1,Math.max(0,(now-(gh.et||now))/1000));gh.et=now;
+        const f=Math.exp(-dt/.15);gh.ex=(gh.ex||0)*f;gh.ey=(gh.ey||0)*f;
+        const px=cx(D.x+D.vx*k)+gh.ex,py=clamp(D.y+D.vy*k,0,600)+gh.ey;
+        if(Math.hypot(px-gh.x,py-gh.y)>.05)gh.mvT=now;gh.x=px;gh.y=py;}
     }else{const dt=Math.min(250,now-(gh.lt||now));gh.lt=now;const f=1-Math.exp(-dt/85);if(Math.hypot(tx-gh.x,ty-gh.y)>90){gh.x=tx;gh.y=ty;}else{gh.x+=(tx-gh.x)*f;gh.y+=(ty-gh.y)*f;}}
     gh.seen=now;
     {const swn=!!q.sw&&q.s!=='h';if(gh.swp===false&&swn&&scene==='garden')setTimeout(()=>Sfx.splash(false,.45),380);gh.swp=swn;}

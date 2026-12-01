@@ -88,8 +88,12 @@
   const peerKey = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const sessT = Date.now();
   // fields that change while walking: these go out as light partial broadcasts, everything else is "slow"
-  const FAST = new Set(['x', 'y', 'm', 'r', 'b', 'sw', 'w', 'ap', 'sg', 'sl', 'al', 'ty', 'fi', 'arc']);
-  const MOVE_MS = 125, TRACK_MS = 1000, LOBBY_MS = 2000;
+  const FAST = new Set(['x', 'y', 'vx', 'vy', 'm', 'r', 'b', 'sw', 'w', 'ap', 'sg', 'sl', 'al', 'ty', 'fi', 'arc']);
+  // walking (dead reckoning): position + velocity go out when the velocity changes (turn, speed), when you start or stop,
+  // and about once a second on a straight path to correct small drift. Discrete things (swimming, typing…) at once.
+  const STEP = new Set(['m', 'r', 'b', 'sw', 'w', 'sl', 'al', 'ty']), SLOWISH = new Set(['ap', 'fi', 'sg']);
+  const MOVE_MS = 100, KEEP_MS = 1000, SLOWISH_MS = 300, TRACK_MS = 1000, LOBBY_MS = 2000;
+  let sentV = [0, 0], lastMoveCast = 0;
   let mine = {}, snap = [], connFns = [], connected = false;
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
@@ -99,7 +103,24 @@
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
   const live = {}; // per peer: newest broadcast state {at, p (merged, complete when known), h (path history), u}
-  const roomTopic = g => g ? 'live:' + String(g).slice(0, 60) : null;
+  // A full place opens another room (like game servers): at most ROOM_CAP people see each other at once.
+  // Friends (and the host of the garden I visit) go into the same room when there is space.
+  const ROOM_CAP = 25;
+  const baseTopic = g => g ? 'live:' + String(g).slice(0, 60) : null;
+  function roomTopic(g) {
+    const base = baseTopic(g); if (!base) return null;
+    if (rmName && rmName.split('#')[0] === base) return rmName; // already in a room of this place: stay
+    const ls = lob ? lob.presenceState() : {}, cnt = {}, fr = {}, mates = (window.__liveFriends && window.__liveFriends()) || null;
+    for (const k in ls) { const m = lastMeta(ls, k); if (!m || k === peerKey || m.u === uid || !m.r || m.r.split('#')[0] !== base) continue;
+      cnt[m.r] = (cnt[m.r] || 0) + 1; if (mates && mates.has(m.u)) fr[m.r] = (fr[m.r] || 0) + 1; }
+    const open = Object.keys(cnt).filter(t => cnt[t] < ROOM_CAP);
+    const withFriends = open.filter(t => fr[t]).sort((a, b) => fr[b] - fr[a]);
+    if (withFriends.length) return withFriends[0];
+    if (open.length) return open.sort((a, b) => cnt[b] - cnt[a])[0]; // fill rooms up instead of spreading people thin
+    if (!cnt[base]) return base;
+    for (let i = 2; i < 999; i++) if (!cnt[base + '#' + i]) return base + '#' + i;
+    return base;
+  }
   const lastMeta = (st, k) => { const a = st && st[k]; return a && a.length ? a[a.length - 1] : null; };
 
   // One avatar per person: my own other tabs or an old session of mine are never shown,
@@ -126,11 +147,11 @@
   function setConn() { const c = rmName ? rmOk : lobOk; if (c === connected) return; connected = c; connFns.forEach(f => { try { f(c); } catch (e) {} }); }
 
   // ---- lobby: who is online, and where ----
-  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, arc: mine.arc || null }; }
+  function lobbyMeta() { return { u: uid, s: sessT, g: mine.g || null, r: rmName || null, arc: mine.arc || null }; }
   function lobbySoon(now) {
     clearTimeout(lobTimer); lobTimer = null;
     if (!lob || !lobOk) return;
-    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
+    const m = lobbyMeta(), sig = JSON.stringify([m.g, m.r, m.arc && [m.arc.g, m.arc.o, m.arc.o ? m.arc.s : 0]]); // the score itself only when the round is over if (sig === lobSent) return;
     const wait = now ? 0 : Math.max(0, LOBBY_MS - (performance.now() - lobT));
     if (wait > 0) { lobTimer = setTimeout(() => lobbySoon(true), wait); return; }
     lobSent = sig; lobT = performance.now(); const c = lob;
@@ -169,21 +190,32 @@
     let p;
     if (full) p = JSON.parse(JSON.stringify(mine));
     else { p = { g: mine.g, s: mine.s }; FAST.forEach(k => { if (k in mine) p[k] = mine[k]; }); }
+    sentV = [mine.vx || 0, mine.vy || 0]; lastMoveCast = performance.now();
     try { rm.send({ type: 'broadcast', event: 'p', payload: { k: peerKey, u: uid, at: Date.now(), f: full ? 1 : 0, p } }); } catch (e) {}
   }
-  function castSoon(full, now) {
+  function castSoon(full, gap) {
     if (full) castFull = true;
-    const wait = now ? Math.max(0, 50 - (performance.now() - lastCast)) : Math.max(0, MOVE_MS - (performance.now() - lastCast));
-    if (castTimer && !now) return; // already planned: the newest state goes out then
-    clearTimeout(castTimer); castTimer = setTimeout(() => cast(false), wait);
+    const wait = Math.max(0, gap - (performance.now() - lastCast));
+    if (castTimer) return; // already planned: the newest state goes out then
+    castTimer = setTimeout(() => cast(false), wait);
+  }
+  // did my walking change enough that the others' prediction would go wrong?
+  function velChanged() {
+    const vx = mine.vx || 0, vy = mine.vy || 0, [ax, ay] = sentV, s1 = Math.hypot(vx, vy), s0 = Math.hypot(ax, ay);
+    if ((s1 < 2) !== (s0 < 2)) return true;
+    if (s1 < 2) return false;
+    if (Math.abs(s1 - s0) > Math.max(6, s0 * .15)) return true;
+    const cos = (vx * ax + vy * ay) / (s1 * s0); return cos < Math.cos(10 * Math.PI / 180);
   }
   function joinRoom(force) {
-    const name = roomTopic(mine.g);
-    if (!force && name === rmName && rm) return;
+    const base = baseTopic(mine.g), keep = !!(rmName && base && rmName.split('#')[0] === base);
+    if (!keep) rmName = null;
+    const name = keep ? rmName : roomTopic(mine.g);
+    if (!force && keep && rm) return;
     clearTimeout(rmRetry); clearTimeout(trackTimer); trackTimer = null; clearTimeout(castTimer); castTimer = null;
     if (rm) { const old = rm; rm = null; try { old.untrack(); } catch (e) {} try { sb.removeChannel(old); } catch (e) {} }
     for (const k in live) delete live[k];
-    rmOk = false; rmName = name;
+    rmOk = false; rmName = name; lobbySoon();
     if (!name) { setConn(); rebuild(); return; }
     setConn();
     const c = sb.channel(name, { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); rm = c;
@@ -238,20 +270,25 @@
   const room = {
     peers: () => snap,
     presence: async patch => {
-      let changed = false, gone = false, startStop = false;
+      let changed = false, gone = false, step = false, slowish = false;
       for (const k in patch) { const v = patch[k];
         if (v === null || v === undefined) { if (k in mine) { delete mine[k]; changed = gone = true; } continue; }
         if (same(mine[k], v)) continue;
-        if (k === 'm' || k === 'g' || k === 's') startStop = true;
+        if (STEP.has(k)) step = true; else if (SLOWISH.has(k)) slowish = true;
         mine[k] = v; changed = true; }
       if (!changed) return;
-      if (roomTopic(mine.g) !== rmName) { joinRoom(); lobbySoon(); rebuild(); return; }
+      if (baseTopic(mine.g) !== (rmName && rmName.split('#')[0])) { joinRoom(); lobbySoon(); rebuild(); return; }
       const ss = JSON.stringify(Object.keys(mine).filter(k => !FAST.has(k)).sort().map(k => [k, mine[k]]));
       const slow = ss !== slowSig || gone; slowSig = ss;
-      // game moves (quiz, party games, a chat line) go out at once; walking at most ~8 times a second,
-      // but starting and stopping right away so the others' picture starts and stops at the right spot
-      if (slow) { castSoon(true, true); track(); lobbySoon(); }
-      else { castSoon(false, startStop); if ('arc' in patch) lobbySoon(); }
+      // game moves (quiz, party games, a chat line) go out at once; walking only when it changes (see velChanged)
+      if (slow) { castSoon(true, 50); track(); lobbySoon(); }
+      else {
+        const moving = Math.hypot(mine.vx || 0, mine.vy || 0) >= 2;
+        if (step || velChanged()) castSoon(false, MOVE_MS);
+        else if (moving && performance.now() - lastMoveCast > KEEP_MS) castSoon(false, MOVE_MS);
+        else if (slowish) castSoon(false, SLOWISH_MS);
+        if ('arc' in patch) lobbySoon();
+      }
       rebuild();
     },
     connected: () => connected,

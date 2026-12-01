@@ -90,3 +90,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Aktualisierung: alle 60 s + beim Zurückkehren in den Tab; ein Host-Save schickt 'doc' in den Raum-Kanal (Besucher laden nur diesen einen Garten neu); eine Freundschaftsanfrage schickt 'ping' über die Lobby an die Person.
 - Ideen in einer Abfrage statt einer pro Garten; Chat lädt nur Chat-Docs mit Nachrichten in diesem Garten (contains), Insel und Vier-gewinnt begrenzt und nach Aktualität sortiert.
 - Tipp für später (Sisi, SQL-Editor): ein GIN-Index auf docs.data beschleunigt die contains-Abfragen, ab ein paar tausend Zeilen sinnvoll.
+
+## 2026-12-01 Laufen per Dead Reckoning, Räume mit Obergrenze
+- Supabase zählt laut Doku jedes an einen Client gelieferte Event; Fan-out zählt also. Darum: Sender schickt Position + Geschwindigkeit (vx, vy in px/s) nur bei Richtungs-/Tempowechsel (>10° oder >15 %), Start/Stopp und etwa 1x/s auf geradem Weg; Empfänger rechnet weiter (max. 1,25 s) und glättet Korrekturen (150 ms) statt zu springen. 5 s Zickzack-Laufen: 15-17 Nachrichten (vorher 61), Stehen: 0.
+- ROOM_CAP 25 pro Raum-Kanal: ist ein Ort voll, wird 'live:<ort>#2' usw. geöffnet; Freunde und der Gastgeber werden bevorzugt in denselben Raum gelegt (window.__liveFriends). Lobby-Presence trägt dafür r (Raum).
+- Lasttest (test/live/crowd.py): 100 simulierte Mitspieler in einem Raum zeichnen flüssig (60 fps, p95 24 ms). test/live/two_players.py prüft Sichtbarkeit, Flüssigkeit, Chat-Blase, Ortswechsel, Besuch.
