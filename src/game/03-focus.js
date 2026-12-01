@@ -14,6 +14,8 @@ function foData(){if(home){if(!home.fo)home.fo=cleanFocus(null);return home.fo;}
 function foSave(){if(home)persist();else try{localStorage.setItem('garden-focus',JSON.stringify(FOL));}catch(e){}}
 function foRun(){const r=foData().run;return r&&r.d>0?r:null;}
 function foLeft(r){return r.end?Math.max(0,r.end-Date.now()):Math.max(0,r.left);}
+// a stopwatch (up) counts the time you sat there, from 00:01; the old countdown sessions show the time left
+function foShow(r){return r.up?r.d-foLeft(r):foLeft(r);}
 function foRunning(){const r=foRun();return !!(r&&r.end);}
 function foBreakLen(d){return clamp(Math.round(d/60000/5),5,15);}
 function mmss(ms){const s=Math.ceil(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
@@ -22,22 +24,23 @@ function hhmm(t){return new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',m
 function foOwnItems(){return home?home.projects.concat(home.skills||[]):[];}
 
 /* ---------- the session ---------- */
-function foStart(l,p,mins){
-  const d=foData(),now=Date.now();mins=clamp(Math.round(mins)||25,5,180);
-  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24)};
+// every session is a stopwatch now: it counts up while you sit, at most 3 hours (then it ends and logs them)
+function foStart(l,p){
+  const d=foData(),now=Date.now(),mins=180;
+  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24),up:1};
   d.last={l:d.run.l,p:d.run.p,d:mins};
   foUi=null;foSave();foSchedule();foPaint();lastPres='';
   try{Snd.unlock();Lofi.mood('focus');if(musicWanted&&!Lofi.on)Lofi.start();}catch(e){}
 }
-// sitting down starts a session right away: the last project and length you used (or your newest project, 25 min)
-function foAutoStart(){const d=foData(),ch=foChoices(),pk=(d.last&&ch.find(x=>x.l===d.last.l&&x.p===d.last.p))||ch[0]||{l:'Focus',p:''};
-  foPick=pk;foOther=false;foStart(pk.l,pk.p,d.last?d.last.d:25);}
+// sitting down starts a plain timer right away (no project; the length you used last, or 25 min).
+// A project can be picked afterwards on the card, then the session waters it.
+function foAutoStart(){foPick={l:'Focus',p:''};foOther=false;foStart('Focus','');}
 // change what the running session is about, or how long it is, without starting over
 function foRetarget(l,p){const d=foData(),r=foRun();if(!r)return;r.l=str(l,24)||'Focus';r.p=str(p,24);d.last={l:r.l,p:r.p,d:Math.round(r.d/60000)};foSave();foPaint();lastPres='';}
 function foSetLen(mins){const d=foData(),r=foRun();if(!r)return;const done=r.d-foLeft(r),nd=clamp(Math.round(mins),5,180)*60000,left=Math.max(0,nd-done);
   r.d=nd;if(r.end)r.end=Date.now()+left;else r.left=left;d.last={l:r.l,p:r.p,d:Math.round(nd/60000)};foSave();foSchedule();foPaint();lastPres='';}
-function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;foSave();foSchedule();foPaint();lastPres='';}
-function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;foSave();foSchedule();foPaint();lastPres='';}
+function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;r.ps=Date.now();foSave();foSchedule();foPaint();lastPres='';}
+function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;delete r.ps;foSave();foSchedule();foPaint();lastPres='';}
 // full: the timer ran out (now or while you were away); otherwise you stopped early and the minutes so far count
 function foFinish(full){
   const d=foData(),r=d.run;if(!r)return;
@@ -85,8 +88,11 @@ function sitDesk(card){
   if(visiting||scene!=='house')return;
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
   try{Sfx.chair();}catch(e){}
-  // no card first: you sit down and the timer runs (tap the timer or the desk again to change what it is about)
-  if(card!==false){const r=foRun();if(!r)foAutoStart();else if(!r.end)foResume();}
+  // no card first: you sit down and the timer runs (tap the computer to pause, stop or pick a project).
+  // It only runs while you sit: getting up pauses it, sitting down goes on; after more than 30 minutes away it starts fresh.
+  if(card!==false){const r=foRun();
+    if(r&&!r.end&&r.ps&&Date.now()-r.ps>30*60000){foFinish(false);foAutoStart();}
+    else if(!r)foAutoStart();else if(!r.end)foResume();}
 }
 function standDesk(){if(!deskSit)return;deskSit=false;av.x=DESK.x;av.y=DESK.y;lastPres='';}
 function openFocus(){if(visiting)return;renderFocus();focusM.classList.add('show');}
@@ -103,7 +109,7 @@ function foChoices(){
 let foCardSig='',foOther=false;
 function foCardTick(){const r=foRun(),el=$fo('foLeftT');if(!r||!el){if(focusM.classList.contains('show')&&!!r!==!$fo('foNow').hidden)renderFocus();return;}
   const sig=r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000);if(sig!==foCardSig){renderFocus();return;}
-  const tx=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;if(el.textContent!==tx)el.textContent=tx;}
+  const tx=r.up?(r.end?mmss(foShow(r)):`paused at ${mmss(foShow(r))}`):r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;if(el.textContent!==tx)el.textContent=tx;}
 function renderFocus(){
   const d=foData(),r=foRun();foCardSig=r?r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000):'';
   $fo('foGo').hidden=!!r;$fo('foNow').hidden=!r;
@@ -111,10 +117,10 @@ function renderFocus(){
   if(r){
     const now=$fo('foNow');now.textContent='';
     const t=document.createElement('div');t.className='fonow';const b=document.createElement('b');b.textContent=r.l||'Focus';t.appendChild(b);
-    const lt=document.createElement('span');lt.id='foLeftT';lt.textContent=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;t.appendChild(lt);now.appendChild(t);
+    const lt=document.createElement('span');lt.id='foLeftT';lt.textContent=r.up?(r.end?mmss(foShow(r)):`paused at ${mmss(foShow(r))}`):r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;t.appendChild(lt);now.appendChild(t);
     const bs=document.createElement('div');bs.className='dbtns';
     const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.textContent=r.end?'Pause':'Resume';pb.onclick=()=>{r.end?foPause():foResume();renderFocus();};
-    const sb=document.createElement('button');sb.type='button';sb.className='btn';sb.textContent='Stop and log it';sb.onclick=()=>{foFinish(false);renderFocus();};
+    const sb=document.createElement('button');sb.type='button';sb.className='btn';sb.textContent='Stop and log it';sb.onclick=()=>{foFinish(false);closeFocus();standDesk();};
     bs.appendChild(pb);bs.appendChild(sb);now.appendChild(bs);
   }
   {
@@ -129,10 +135,7 @@ function renderFocus(){
     // something that is not in the list: a small + opens a text field
     const plus=document.createElement('button');plus.type='button';plus.className='foc foplus';plus.textContent='+';plus.setAttribute('aria-label','Something else');plus.setAttribute('aria-pressed',foOther?'true':'false');
     plus.onclick=()=>{foOther=!foOther;if(!foOther)ownIn.value='';renderFocus();if(foOther)ownIn.focus();};wh.appendChild(plus);
-    const ln=$fo('foLen');ln.textContent='';
-    FO_LENS.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='foc';b.textContent=m;b.setAttribute('aria-label',m+' minutes');
-      b.setAttribute('aria-pressed',m===foMin?'true':'false');b.onclick=()=>{foMin=m;if(foRun())foSetLen(m);renderFocus();};ln.appendChild(b);});
-    const u=document.createElement('span');u.className='fou';u.textContent='min';ln.appendChild(u);
+    $fo('foLen').hidden=true;   // no lengths to pick: it is a stopwatch
   }
   // today, the way a day planner shows it: from, to, what, how long
   const day=new Date();day.setHours(0,0,0,0);
@@ -151,7 +154,7 @@ function foPickNow(){
   if(own){const p=foOwnItems().find(x=>x.code.toLowerCase()===own.toLowerCase()||x.name.toLowerCase()===own.toLowerCase());return {l:p?p.code:own.slice(0,24),p:p?p.id:''};}
   return foPick||{l:'Focus',p:''};
 }
-$fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p,foMin);};
+$fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p);};
 $fo('foOwn').addEventListener('input',()=>{renderFocus();});
 $fo('foOwn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(foRun()){const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';foRetarget(pk.l,pk.p);renderFocus();}else $fo('foGo').click();}if(e.key==='Escape'){e.stopPropagation();$fo('foOwn').blur();closeFocus();}});
 // closing the card without a session running also gets you up from the desk
@@ -169,9 +172,11 @@ function foBtn(txt,fn,icon,dark){const b=document.createElement('button');b.type
   b.onclick=e=>{e.stopPropagation();fn();};return b;}
 function foPaint(){
   const r=foRun(),u=foUi;
-  const k=r?(r.end?'run':'pause'):u?u.k:'';
+  const k0=r?(r.end?'run':'pause'):u?u.k:'',k=k0==='run'||k0==='pause'?'':k0;
   document.body.classList.toggle('foOn',!!k);
-  if(!k){if(!foHud.hidden){foHud.hidden=true;}if(document.title!==TITLE0)document.title=TITLE0;foShown='';return;}
+  if(!k){if(!foHud.hidden){foHud.hidden=true;}foShown='';
+    const tt=k0&&r?(r.end?mmss(foShow(r))+' '+(r.l||'Focus'):'Paused '+mmss(foShow(r))):k0==='brk'?'Break '+mmss(Math.max(0,u.end-Date.now())):TITLE0;
+    if(document.title!==tt)document.title=tt;return;}
   foHud.hidden=false;foHud.dataset.k=k;
   const sig=k+'|'+(r?r.l:u.l||'')+'|'+(u&&u.k==='done'?u.m+u.wp:'');
   const tEl=$fo('foTime'),lEl=$fo('foLbl'),mEl=$fo('foMsg'),bEl=$fo('foBtns');
@@ -182,11 +187,11 @@ function foPaint(){
       mEl.appendChild(document.createTextNode((u.wp?' '+u.wp+' is watered.':'')));const s=document.createElement('span');s.textContent='Time for a little break.';mEl.appendChild(s);
       bEl.appendChild(foBtn('Break, '+u.b+' min',()=>foBreak(u.b),null,true));bEl.appendChild(foBtn('Later',()=>{foUi=null;foPaint();}));}
     else if(k==='over'){const a=document.createElement('b');a.textContent='Break is over.';mEl.appendChild(a);const s=document.createElement('span');s.textContent='Ready for another round?';mEl.appendChild(s);
-      const ag=foData().last;bEl.appendChild(foBtn('Again',()=>{foStart(ag?ag.l:'Focus',ag?ag.p:'',ag?ag.d:25);},null,true));bEl.appendChild(foBtn('Done',()=>{foUi=null;foPaint();}));}
+      bEl.appendChild(foBtn('Done',()=>{foUi=null;foPaint();},null,true));}
   }
   const timed=k==='run'||k==='pause'||k==='brk';$fo('foT').hidden=!timed;mEl.hidden=timed;
   {const bt=foHud.offsetTop+foHud.offsetHeight;if(bt!==foHud._b){foHud._b=bt;document.body.style.setProperty('--foB',bt+'px');}} // toasts go below the timer
-  if(timed){const left=k==='brk'?Math.max(0,u.end-Date.now()):foLeft(r),tx=mmss(left);if(tEl.textContent!==tx)tEl.textContent=tx;
+  if(timed){const left=k==='brk'?Math.max(0,u.end-Date.now()):foShow(r),tx=mmss(left);if(tEl.textContent!==tx)tEl.textContent=tx;
     const tt=k==='brk'?'Break '+tx:k==='pause'?'Paused '+tx:tx+' '+(r.l||'Focus');if(document.title!==tt)document.title=tt;}
   else{const tt=k==='done'?'Time for a little break':TITLE0;if(document.title!==tt)document.title=tt;}
 }
@@ -195,9 +200,13 @@ foHud.addEventListener('pointerdown',e=>e.stopPropagation());
 $fo('foT').addEventListener('click',()=>{if(foRun()&&!visiting)openFocus();});
 
 // four times a second: the numbers, the title, and anything that changed on the other device (phone and laptop share a session)
-let foBooted=false;
+let foBooted=false,foWasSit=false;
+function foSitting(){return deskSit&&scene==='house'&&!visiting;}
+// the timer only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) pauses it
+addEventListener('pagehide',()=>{if(foSitting()){const r=foRun();if(r&&r.end)foPause();}});
 setInterval(()=>{
   if(!started)return;
+  {const s=foSitting();if(foWasSit&&!s){const r0=foRun();if(r0&&r0.end)foPause();}foWasSit=s;}
   const r=foRun();
   if(!foBooted){foBooted=true;if(r&&r.end&&r.end<=Date.now()){foFinish(true);return;}foSchedule();}
   if((r?r.s+':'+r.end:'')!==foKey)foSchedule();
@@ -210,19 +219,25 @@ setInterval(()=>{
 /* ---------- drawing: the chair, you on it, and what the computer shows ---------- */
 // what the screen shows: your own session in your own cottage, or the host's when you visit and they sit there
 function deskScreen(){
-  if(!visiting){const r=foRun();if(r)return {left:foLeft(r),d:r.d,pause:!r.end};if(foUi&&foUi.k==='brk')return {brk:true};return null;}
+  if(!visiting){const r=foRun();if(r)return {left:foLeft(r),d:r.d,pause:!r.end,up:!!r.up};if(foUi&&foUi.k==='brk')return {brk:true};return null;}
   const h=livePeers().find(p=>p.scene==='house'&&p.dk&&p.fo);if(!h)return null;
-  const [end,d,left]=h.fo;return {left:end?Math.max(0,end-Date.now()):left,d,pause:!end};
+  const [end,d,left,up]=h.fo;return {left:end?Math.max(0,end-Date.now()):left,d,pause:!end,up:!!up};
 }
 const DIG3=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111'];
 function drawDigits3(n,x,y,c){String(n).split('').forEach((ch,i)=>{const b=DIG3[+ch];if(!b)return;for(let k=0;k<15;k++)if(b[k]==='1')R(x+i*4+k%3,y+Math.floor(k/3),1,1,c);});}
 function drawDeskScreen(t,sc){
-  R(52,36,16,12,'#22343f');
+  R(50,36,21,12,'#22343f');
   if(sc.brk){ // a little cup with steam: break time
     R(57,41,6,5,'#f4ead2');R(63,42,2,2,'#f4ead2');R(58,42,4,1,'#c98a4e');const s=Math.floor(t*3)%2;R(58+s,38,1,2,'#9fb3bd');R(61-s,38,1,2,'#9fb3bd');return;}
-  const mins=Math.ceil(sc.left/60000),w=String(mins).length*4-1;
-  if(!sc.pause||Math.floor(t*2)%2)drawDigits3(mins,60-Math.ceil(w/2),38,'#7cf08a');
-  const k=sc.d?clamp(1-sc.left/sc.d,0,1):0;R(54,45,12,1,'#2f4c58');R(54,45,Math.round(12*k),1,'#7cf08a');
+  // minutes and seconds, 24:48 (from 100 minutes on just the minutes, they would not fit)
+  const s=Math.ceil((sc.up?sc.d-sc.left:sc.left)/1000),mm=Math.floor(s/60),ss=s%60,G='#7cf08a';
+  if(!sc.pause||Math.floor(t*2)%2){
+    // 17 pixels wide (2+2 digits of 3, gaps of 1, the colon) on a 21-pixel screen: 2 pixels free on each side
+    if(mm>=100){const w=String(mm).length*4-1;drawDigits3(mm,50+Math.floor((21-w)/2),38,G);}
+    else{const a=String(mm).padStart(2,'0'),b=String(ss).padStart(2,'0'),x0=52;drawDigits3(a,x0,38,G);R(x0+8,39,1,1,G);R(x0+8,41,1,1,G);drawDigits3(b,x0+10,38,G);}}
+  // under the time: a countdown fills its bar; the stopwatch shows a dot that moves once a second
+  if(sc.up){R(52,45,17,1,'#2f4c58');R(52+s%17,45,1,1,G);}
+  else{const k=sc.d?clamp(1-sc.left/sc.d,0,1):0;R(52,45,17,1,'#2f4c58');R(52,45,Math.round(17*k),1,G);}
 }
 function drawChairLow(){ // legs and seat; drawn before whoever sits on it
   g.globalAlpha=.16;ell(60,80,9,2,'#3a2416');g.globalAlpha=1;
@@ -241,5 +256,5 @@ function drawDeskSitter(look,t,busy){
   drawAvatar(g,DESK.x,76+bob,look,{back:true,frame:0,shadow:false,blink:false,t});
   g.restore();
 }
-function drawMug(t){R(70,47,4,5,'#f4ead2');R(74,48,1,2,'#f4ead2');R(70,47,4,1,'#ffffff');R(71,48,2,1,'#8a5a36');
-  const s=Math.floor(t*2.5)%3;g.globalAlpha=.55;R(71+(s===1?1:0),43-s%2,1,2,'#ffffff');R(72-(s===2?1:0),41+s%2,1,2,'#ffffff');g.globalAlpha=1;}
+function drawMug(t){R(41,47,4,5,'#f4ead2');R(45,48,1,2,'#f4ead2');R(41,47,4,1,'#ffffff');R(42,48,2,1,'#8a5a36');
+  const s=Math.floor(t*2.5)%3;g.globalAlpha=.55;R(42+(s===1?1:0),43-s%2,1,2,'#ffffff');R(43-(s===2?1:0),41+s%2,1,2,'#ffffff');g.globalAlpha=1;}

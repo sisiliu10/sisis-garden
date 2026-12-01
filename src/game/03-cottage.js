@@ -44,7 +44,9 @@ function housePointer(lx,ly){
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
-  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk(false);openDash();}};return;}
+  // already sitting: a tap on the desk or computer opens the card (pause, stop, a project) and you stay seated
+  if(!visiting&&deskSit&&lx>=40&&lx<=100&&ly>=30&&ly<=86){if(foRun())openFocus();else openDash();return;}
+  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk(false);if(foRun())openFocus();else openDash();}};return;}
   for(const o of HOBJ){ if(o.own&&visiting)continue; const b=o.box; if(b?(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]):(Math.abs(lx-o.x)<14&&Math.abs(ly-o.y)<10)){ av.target={x:o.x,y:o.y,onArrive:o.act}; return; } }
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }
@@ -144,12 +146,12 @@ function renderHouse(t){
     {y:76,d:()=>{ // desk + computer
       R(40,52,59,4,'#b07a4a');R(40,52,59,1,'#c99260');R(42,56,4,19,'#8a5a36');R(93,56,4,19,'#8a5a36');
       R(74,56,19,13,'#9a6a46');R(74,62,19,1,'#7a4a2f');R(81,59,5,1,'#5a3420');R(81,65,5,1,'#5a3420');
-      R(49,33,22,19,'#d8d1bb');R(50,34,20,17,'#ece6d2');R(52,36,16,12,'#22343f');
+      R(47,33,27,19,'#d8d1bb');R(48,34,25,17,'#ece6d2');R(50,36,21,12,'#22343f');   // screen 21 wide, centred on x 60
       const sc=deskScreen();
       if(sc)drawDeskScreen(t,sc);
       else{const ps=items().slice(0,5);ps.forEach((p,i)=>{const w=Math.max(1,Math.round(p.progress/100*12));R(54,38+i*2,w,1,waterOf(p)<35?'#f0a46a':'#7cf08a');});
       if(Math.floor(t*2)%2)R(54+0,38+ps.length*2,2,1,'#7cf08a');}
-      {const sl=36+Math.floor((t*5)%12);g.globalAlpha=.18;R(52,sl,16,1,'#bfffd0');g.globalAlpha=1;}
+      {const sl=36+Math.floor((t*5)%12);g.globalAlpha=.18;R(50,sl,21,1,'#bfffd0');g.globalAlpha=1;}
       R(56,51,8,1,'#c4bca4');
       R(77,43,13,9,'#7f97a3');R(78,44,11,3,'#9fb3bd');R(79,48,2,2,'#e8506c');R(83,48,5,1,'#cfdde3');
       if(sc&&!sc.brk)drawMug(t);

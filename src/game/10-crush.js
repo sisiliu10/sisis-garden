@@ -193,7 +193,7 @@ function crGoldWord(s,x,y){const X=arcX;X.font='16px Silkscreen, monospace';X.te
 /* ---------- into the arcade ---------- */
 ARC.crush={n:'Office Crush',s:'Kiss when nobody looks'};
 ARC_GAMES.crush=CRUSH;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Hold to kiss, let go when the boss looks',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Kiss when the boss looks away',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
 // the card in the arcade menu: mint office wall, the desk, two heads leaning in, a heart
 GART.crush=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
   r(0,0,48,30,'#d6e6dc');r(0,0,48,4,'#000000');r(2,1,6,2,'#6f9dff');r(36,1,10,2,'#ffd034');

@@ -68,12 +68,12 @@ function pgStrip(W,players,score,mark,win){
 
 /* ================= Mini Games menu: arcade cards with a little pixel scene for each game ================= */
 const GAMES=[
- {k:'quiz',n:'Quiz Show',s:'Guess the answers, starts right away',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
- {k:'draw',n:'Doodle Guess',s:'One draws, everyone guesses',open:()=>openDraw(),live:()=>pgLive('draw')},
- {k:'hang',n:'Hangman',s:'Guess the word before the flower wilts',open:()=>openHang(),live:()=>pgLive('hang')},
- {k:'bee',n:'Bee Flight',s:'Tap and fly through the flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
- {k:'rain',n:'Rain Catch',s:'Catch every drop with the barrel',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
- {k:'c4',n:'Four in a Row',s:'Two players or against the computer',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
+ {k:'quiz',n:'Quiz Show',s:'Answer quick, beat your friends',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
+ {k:'draw',n:'Doodle Guess',s:'One draws, the others guess',open:()=>openDraw(),live:()=>pgLive('draw')},
+ {k:'hang',n:'Hangman',s:'Guess the word letter by letter',open:()=>openHang(),live:()=>pgLive('hang')},
+ {k:'bee',n:'Bee Flight',s:'Fly the bee through the flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
+ {k:'rain',n:'Rain Catch',s:'Catch the rain in your barrel',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
+ {k:'c4',n:'Four in a Row',s:'Line up four before they do',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
 const GART={
@@ -117,7 +117,7 @@ function renderMenu(){
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';
-    const rb=g.rec&&arcBest(g.k),t=lv?lv+': join':rb?'Your record: '+rb:g.s;if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
+    const t=lv?lv+': join':g.s;/* the same kind of line on every tile; records show inside the game */if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
   return best||box.firstChild;
 }
 function askQuiz(){const f=renderMenu();askM.classList.add('show');setTimeout(()=>f&&f.focus(),30);}

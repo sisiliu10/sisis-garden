@@ -275,6 +275,16 @@ def menu_and_cottage(pw, chk, device):
         c.close()
 
 
+def wait_text_fn(pg, f, ms):
+    """wait until f() is truthy (polls every 200 ms)"""
+    for _ in range(max(1, ms // 200)):
+        try:
+            if f(): return True
+        except Exception: pass
+        pg.wait_for_timeout(200)
+    return False
+
+
 # --- focus desk: sit down, start a session, the timer shows, stop it -------------
 def focus_desk(c, chk):
     pg = c.pg
@@ -287,23 +297,25 @@ def focus_desk(c, chk):
     c.press(c.btn("← Home", exact=False)); pg.wait_for_timeout(1500)
     pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
     c.point(*pg.evaluate("()=>window.__room(84,64)"))
-    # sitting down starts the timer at once, no card first
-    clock = pg.get_by_role("timer").get_by_text(re.compile(r"^\d\d:\d\d$"))
-    got = wait_seen(pg, clock, 8000)
-    chk(("tap" if c.mobile else "click") + " on the desk sits you down and starts the timer", got and clock.first.inner_text() in ("25:00", "24:59", "24:58", "24:57", "24:56"),
-        clock.first.inner_text() if clock.count() else "no timer")
-    chk("no card pops up when you sit down", not seen(pg.get_by_role("heading", name="Focus", exact=True)))
+    # sitting down starts a stopwatch at once (counts up from 00:00), no card first; the computer and the tab title show it
+    title = lambda: pg.title()
+    got = wait_text_fn(pg, lambda: re.match(r"^\d\d:\d\d Focus$", title()), 8000)
+    chk(("tap" if c.mobile else "click") + " on the desk sits you down and starts a stopwatch", got and title()[:5] in ("00:00", "00:01", "00:02", "00:03", "00:04", "00:05", "00:06"), title())
+    chk("no card pops up and no timer bar on top", not seen(pg.get_by_role("heading", name="Focus", exact=True)) and not seen(pg.get_by_role("timer")))
     if not got: return
-    c.press(clock.first); pg.wait_for_timeout(800)
+    c.point(*pg.evaluate("()=>window.__room(60,42)")); pg.wait_for_timeout(900)   # the computer
     card = seen(pg.get_by_role("heading", name="Focus", exact=True))
-    chk("tapping the timer opens Focus with lengths 15, 25, 50, 90 minutes", card and all(seen(c.btn(f"{m} minutes")) for m in (15, 25, 50, 90)))
-    if card:
-        c.press(c.btn("50 minutes")); pg.wait_for_timeout(800)
-        chk("choosing 50 minutes while it runs changes the timer", clock.first.inner_text() in ("50:00", "49:59", "49:58", "49:57", "49:56", "49:55"), clock.first.inner_text())
-        c.press(c.btn("Close")); pg.wait_for_timeout(500)
-    chk("the timer can be paused", seen(c.btn("Pause")))
-    c.press(c.btn("Stop and log it")); pg.wait_for_timeout(800)
-    chk("stopping right away logs nothing and says so", seen(pg.get_by_text("nothing was logged", exact=False)) and not seen(clock))
+    chk("tapping the computer opens Focus with pause and stop, no lengths", card and seen(c.btn("Pause")) and seen(c.btn("Stop and log it")) and not seen(c.btn("25 minutes")))
+    if card: c.press(c.btn("Close")); pg.wait_for_timeout(500)
+    chk("still sitting and running after the card", re.match(r"^\d\d:\d\d Focus$", title()) is not None, title())
+    c.point(*pg.evaluate("()=>window.__room(150,150)")); pg.wait_for_timeout(1800)   # get up and walk away
+    chk("getting up pauses the timer", title().startswith("Paused"), title())
+    c.point(*pg.evaluate("()=>window.__room(84,64)"))
+    ok = wait_text_fn(pg, lambda: re.match(r"^\d\d:\d\d Focus$", title()), 8000)
+    chk("sitting down again lets it run on", ok, title())
+    c.point(*pg.evaluate("()=>window.__room(60,42)")); pg.wait_for_timeout(900)
+    if seen(c.btn("Stop and log it")): c.press(c.btn("Stop and log it")); pg.wait_for_timeout(800)
+    chk("stopping right away logs nothing and says so", seen(pg.get_by_text("nothing was logged", exact=False)))
 
 
 # --- Connect Four -------------------------------------------------------------

@@ -197,3 +197,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Spiel (bridge.js whereFrom): ruft das 4 s nach dem Start auf, nur eingeloggt.
 - Admin: Spalte „City“ (Handy: unter dem Namen), „lately …“ wenn sich der Ort geändert hat.
 - Sisi muss functions/agents neu deployen. Bisherige Spieler bekommen ihre Stadt beim nächsten Besuch (das ist dann nicht der Anmeldeort). Hinweis in einer Datenschutzerklärung nötig, falls es eine gibt (im Repo keine gefunden).
+
+## 2026-12-01 Schreibtisch: Stoppuhr auf dem Computer, nur solange man sitzt
+- Sisi: „countdown should be on the computer“, „add seconds“, „I like that green“, „make sure time is well aligned“, „no dedicated project … just a generic timer“, „timer should only laufen as long as avatar sits on that chair“, „es soll von 00:01 starten und hochzählen statt timer“.
+- Jede Sitzung ist jetzt eine Stoppuhr (run.up=1, intern d=180 min als Obergrenze; foShow = vergangene Zeit). Hinsetzen startet sie ohne Projekt („Focus“), Aufstehen (weggehen, Häuschen verlassen, Seite schließen) pausiert, wieder Hinsetzen läuft weiter; nach über 30 min Pause wird die alte geloggt und eine neue startet. Keine Längen mehr auf der Karte, „Again“ nach der Pause entfällt.
+- Der Computer zeigt MM:SS in Grün (#7cf08a), 3x5-Ziffern, Bildschirm auf 21 px verbreitert und auf x 60 zentriert, 2 px Rand links und rechts; darunter ein Punkt, der jede Sekunde weiterwandert. Tasse links vom Monitor. Ab 100 min nur Minuten.
+- Die Zeitleiste oben ist für laufende Sitzungen weg (Titel im Browser-Tab zeigt die Zeit weiter); „fertig“ und Pause bleiben oben.
+- Sitzend Tippen auf Tisch oder Computer öffnet die Karte (Pause, Stop, Projekt wählen), ohne aufzustehen. Stop schließt die Karte und man steht auf.
+- Fix: Der Tipp, der eine Ansicht öffnet, darf keinen Knopf darin auslösen (Handy schickt den click nach dem Tipp hinterher; vorher wurde so ein Projekt-Chip gewählt, „NEW SEED“). Nur der click genau dieser Geste wird verworfen (mxDownT < _shownAt).
+- Arcade: einheitliche Beschreibungen, je ein kurzer Satz, kein „Your record“ mehr auf der Kachel.
+- Präsenz fo hat ein 4. Feld (up), Besucher sehen auch die Stoppuhr.

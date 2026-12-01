@@ -393,9 +393,12 @@ function mxFit(m){const box=m.firstElementChild;if(!box)return;
   if(!has){const b=document.createElement('button');b.type='button';b.className='mx';b.textContent='×';b.setAttribute('aria-label','Close');
     b.addEventListener('click',e=>{e.stopPropagation();closeModal(m);});box.prepend(b);}
   const x=box.querySelector('.mx');if(x)x.hidden=!mxCan(m);
-  if(!m._mxTap){m._mxTap=1;m.addEventListener('pointerdown',e=>{if(e.target===m&&!MX_NOTAP.has(m.id)&&!m.classList.contains('pgm'))closeModal(m);});}}
+  if(!m._mxTap){m._mxTap=1;m.addEventListener('pointerdown',e=>{if(e.target===m&&!MX_NOTAP.has(m.id)&&!m.classList.contains('pgm'))closeModal(m);});
+    // the tap that opened a view is still going on: its click must not press a button that just appeared under the finger
+    m.addEventListener('click',e=>{if(e.isTrusted&&mxDownT<(m._shownAt||0)&&performance.now()-(m._shownAt||0)<1000){e.stopPropagation();e.preventDefault();}},true);}}
+let mxDownT=0;addEventListener('pointerdown',()=>{mxDownT=performance.now();},true);
 document.querySelectorAll('.modal').forEach(mxFit);
 new MutationObserver(ms=>{for(const r of ms){const t=r.target;
-  if(r.type==='attributes'&&t.classList&&t.classList.contains('modal')&&t.classList.contains('show'))mxFit(t);
+  if(r.type==='attributes'&&t.classList&&t.classList.contains('modal')){const on=t.classList.contains('show');if(on&&!t._wasOn)t._shownAt=performance.now();t._wasOn=on;if(on)mxFit(t);}
   if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('modal'))mxFit(n);});}})
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
