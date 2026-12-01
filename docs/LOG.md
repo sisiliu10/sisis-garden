@@ -237,3 +237,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Spalten jetzt: Gardener (Gesicht, Name, Tags, E-Mail darunter), Garden („4 projects, 1 skill“ und ein Pixel-Balken mit dem Fortschritt), From (Stadt, „lately …“), Last online, Visit als kleiner Pixel-Knopf. Die eigene E-Mail-Spalte ist weg.
 - Handy: nur Gardener und Last online; Stadt und Garten stehen unter dem Namen, „Visit“ als Link unter der Zeit (vorher ragte die Zeile aus der Karte).
 - Silkscreen nur noch in Vielfachen von 8 px (Überschrift 24, Zahlen 24, Spaltenköpfe und Tags 8), damit die Schrift scharf bleibt.
+
+## 2026-12-01 Chat: Feld unten zum Tippen, Fenster nur per CHAT-Knopf
+- Sisi: „Chatfenster sollte nicht automatisch kommen“, „unten kann man einfach tippen und abschicken“, „aber richtiges Chatbox-Fenster sollte man normal öffnen können … ähnlich wie die Karte … aber schon irgendwie visible“.
+- Das Eingabefeld steht wieder unten in der Mitte (Desktop 440 px, Handy volle Breite neben dem Knopf). Tippen und Enter schickt die Sprechblase, das Fenster bleibt zu. Enter im Garten springt ins Feld, Escape verlässt es.
+- Unten links ein lila CHAT-Knopf im Stil des MAP-Knopfs (Sprechblase, rote Zahl für ungelesene Nachrichten als Ecke oben rechts). Er öffnet und schließt das Fenster über sich (gleiche Aufroll-Animation wie die Karte). Handy: nur die Sprechblase, links im Feld-Streifen (unten links liegen dort schon „Only you“ und die Münzen).
+- Leeres Fenster: „Nothing said yet. Only this visit shows up here.“

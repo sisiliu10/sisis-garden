@@ -117,17 +117,20 @@ function replant(id){
   const [px,py]=posOf(p);for(let i=0;i<10;i++)spawn({kind:'spark',x:px+(Math.random()*14-7),y:py-6-Math.random()*10,vy:-10,life:.7});
   toast(p.code+' is growing again.',2200);
 }
-/* ================= chat: a window you open and close, only what was said during this visit ================= */
+/* ================= chat: type at the bottom and send; the CHAT button opens a window with this visit's messages ================= */
 // Nothing is loaded from or saved to the database: when you leave the place or reload, the chat starts empty.
 let chatMem=[],chatG=null,chatUnread=0;
 const chatWin=document.getElementById('chatWin'),chatBtn=document.getElementById('chatBtn'),chatList=document.getElementById('chatList');
 function chatOpen(){return !chatWin.hidden;}
-function openChat(focus){chatWin.hidden=false;chatBtn.hidden=true;document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);
-  if(focus!==false)setTimeout(()=>{try{document.getElementById('chatIn').focus();}catch(e){}},30);}
-function closeChat(){chatWin.hidden=true;chatBtn.hidden=false;document.body.classList.remove('chatOn');try{document.getElementById('chatIn').blur();}catch(e){}}
-chatBtn.onclick=()=>openChat();
+// the window only opens with the button (never by itself, also not when a message comes in or when you write)
+function openChat(){chatWin.hidden=false;chatBtn.setAttribute('aria-expanded','true');chatBtn.setAttribute('aria-label','Hide the chat');document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);}
+function closeChat(){chatWin.hidden=true;chatBtn.setAttribute('aria-expanded','false');chatBtn.setAttribute('aria-label','Open the chat');document.body.classList.remove('chatOn');}
+// Enter in the garden: straight into the field at the bottom
+function focusChatIn(){try{document.getElementById('chatIn').focus();}catch(e){}}
+chatBtn.onclick=()=>chatOpen()?closeChat():openChat();
 document.getElementById('chatX').onclick=closeChat;
-document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeChat();}});
+document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.target.blur();if(chatOpen())closeChat();}});
+document.getElementById('chatbar').addEventListener('pointerdown',e=>e.stopPropagation());
 chatWin.addEventListener('pointerdown',e=>e.stopPropagation());
 function paintChatN(){const n=document.getElementById('chatN');n.hidden=!chatUnread;n.textContent=chatUnread>9?'9+':String(chatUnread);}
 function chatPlace(){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];chatUnread=0;paintChatN();}}
@@ -140,7 +143,7 @@ function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean
 function renderChat(jump){
   chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
   const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
-  chatWin.classList.toggle('empty',!chatMem.length);   // nothing said yet: just the header and the field, no empty box
+  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Nothing said yet. Only this visit shows up here.';chatList.appendChild(e);}
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
@@ -148,4 +151,4 @@ function renderChat(jump){
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
-setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(chatWin.classList.contains('empty')!==!chatMem.length)renderChat();}},1500);
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!!chatList.querySelector('.ce')!==!chatMem.length)renderChat();}},1500);

@@ -458,15 +458,16 @@ def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter()
-        chk("chat is a button at first, no field", seen(c.btn("Open the chat")) and not seen(pg.get_by_placeholder(re.compile("^Say something"))))
-        c.press(c.btn("Open the chat")); pg.wait_for_timeout(500)
         box = pg.get_by_placeholder(re.compile("^Say something"))
-        chk("the chat button opens a chat window with a field", seen(box) and seen(pg.get_by_text("Chat", exact=True)))
+        chk("the field to type sits at the bottom, the chat window is closed", seen(box) and seen(c.btn("Open the chat")) and not seen(pg.locator("#chatList")))
         box.fill("hello from the blind test")
         c.press(pg.get_by_role("button", name="Send"))
-        chk("chat: sent message is shown", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000))
+        pg.wait_for_timeout(600)
+        chk("sending does not open the chat window", not seen(pg.locator("#chatList")) and seen(box))
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(700)
+        chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
-        chk("the chat window closes again", not seen(box) and seen(c.btn("Open the chat")))
+        chk("the chat window closes again, the field stays", not seen(pg.locator("#chatList")) and seen(box) and seen(c.btn("Open the chat")))
         c.press(c.btn("?")); pg.wait_for_timeout(800)
         chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("How it works|Help", re.I))))
         for n in ["Got it", "Close", "×"]:

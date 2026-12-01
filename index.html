@@ -66,32 +66,35 @@
   #mapMenu button:hover{background:rgba(138,90,54,.16)}
   #mapMenu button.here{background:#8a5a36;color:#fff}
   @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
-  /* chat: a small button at the bottom left; it opens a compact window there with this visit's messages and the field
-     to write (only as tall as the messages, so the garden stays in view) */
-  .chatbtn{position:fixed;left:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 12px;
-    font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer;border-radius:0}
-  .chatbtn svg{width:18px;height:16px;fill:var(--ink);shape-rendering:crispEdges}
-  .chatbtn b{min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;background:#e8506c;color:#fff;font-size:13px;line-height:13px;box-shadow:0 0 0 2px var(--ink)}
-  .chatbtn b[hidden],.chatbtn[hidden]{display:none}
-  .chatbtn:hover{background:#ece4f2}.chatbtn:active{transform:translate(2px,2px);box-shadow:none}
-  #chatWin{position:fixed;left:12px;bottom:12px;z-index:8;width:min(330px,calc(100vw - 24px));max-height:min(320px,calc(100dvh - 140px));
-    display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(42,36,48,.28)}
+  /* chat: the field to type sits at the bottom (type, send, done); a CHAT button at the bottom left, like the map on the
+     right, opens the window with this visit's messages above it. The window never opens by itself. */
+  .chatbar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;width:min(440px,calc(100vw - 300px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}
+  .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
+  .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 14px;cursor:pointer;color:var(--ink)}
+  .chatbtn{position:fixed;left:12px;bottom:12px;z-index:6;height:38px;padding:0 12px 0 10px;display:flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk13,13px);line-height:1;color:#fff;background:#6a55a8;border:2px solid #3f3170;box-shadow:3px 3px 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .15s ease}
+  .chatbtn:hover{transform:translateY(-2px)}.chatbtn:active{transform:translateY(1px)}
+  .chatbtn[aria-expanded="true"]{background:#3f3170;border-color:#2a2148}
+  .chatbtn svg{width:18px;height:16px;fill:#fff;shape-rendering:crispEdges;display:block}
+  .chatbtn b{position:absolute;top:-10px;right:-12px;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;background:#e8506c;color:#fff;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:13px;line-height:13px;box-shadow:0 0 0 2px #2a2430}
+  .chatbtn b[hidden]{display:none}
+  #chatWin{position:fixed;left:12px;bottom:60px;z-index:8;width:min(330px,calc(100vw - 24px));max-height:min(300px,calc(100dvh - 190px));display:flex;flex-direction:column;
+    background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.3);transform-origin:0 100%;animation:unroll .42s steps(7) both}
   #chatWin[hidden]{display:none}
   #chatWin .cwh{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 10px;border-bottom:2px solid var(--ink);background:#f3ecdd}
   #chatWin .cwt{font-size:14px;font-weight:700}
   #chatWin .cww{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #chatWin .cwx{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:17px;line-height:17px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
   #chatWin .cwx:hover{background:#ece4f2}
-  #chatWin .cwl{flex:1 1 auto;min-height:0;max-height:210px;overflow:auto;padding:8px 8px 4px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-  #chatWin.empty .cwl{display:none}
+  #chatWin .cwl{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
   #chatWin .cm{max-width:88%;display:flex;flex-direction:column;padding:3px 8px 4px;background:#fff;border:2px solid var(--ink);font-size:14px;line-height:18px;overflow-wrap:anywhere}
   #chatWin .cm.me{align-self:flex-end;background:#eef6ff}
   #chatWin .cm b{font-size:11px;line-height:14px;font-weight:700;color:#8e6cc8}
   #chatWin .cm i{align-self:flex-end;font-style:normal;font-size:10px;line-height:12px;color:#a39c90}
-  #chatWin .chatbar{display:flex;background:#fff}
-  #chatWin .cwl+.chatbar{border-top:2px solid var(--ink)}
-  #chatWin .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
-  #chatWin .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:14px;padding:0 14px;cursor:pointer;color:var(--ink)}
+  #chatWin .ce{font-size:13px;line-height:18px;color:var(--muted);padding:2px 2px 4px}
+  /* phone: the button sits in the bottom row left of the field, just the bubble (and the red count); the window opens above */
+  @media (max-width:560px){.chatbar{left:64px;right:12px;width:auto;margin:0;height:40px}
+    .chatbtn{height:40px;width:44px;padding:0;justify-content:center}.chatbtn span{display:none}
+    #chatWin{bottom:62px;max-height:min(260px,calc(100dvh - 200px))}}
   body.chatOn .prompt{display:none}
   /* who is here: a small pill under the garden chip (top left), tap for names */
   #homeHint{position:fixed;z-index:60;max-width:210px;background:var(--ink,#2a2430);color:#fffdf6;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:1.3;padding:8px 11px;box-shadow:3px 3px 0 rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
@@ -170,7 +173,7 @@
   /* editing a plant needs the whole form: let the panel grow up to the top buttons */
   #dlg.low:has(#dForm:not([hidden])){max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}
   /* phones: the map button sits where the panel ends, so it steps aside while a panel is open */
-  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #mapMenu{display:none}}
+  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #mapMenu,body:has(#dlg.show) .chatbtn,body:has(#dlg.show) .chatbar,body:has(#dlg.show) #chatWin{display:none}}
   .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   #dCode{font-size:22px;font-weight:700;letter-spacing:1px}
   #dLv{display:none}
@@ -1339,12 +1342,12 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div id="foHud" hidden role="timer"><div class="fot" id="foT"><b id="foTime"></b><span id="foLbl"></span></div><div class="fom" id="foMsg"></div><div class="fob" id="foBtns"></div></div>
 <button class="btn dark prompt" id="prompt" hidden></button>
 <div class="movebar" id="moveBar" hidden><span id="moveTxt"></span><button class="btn" id="moveCancel" type="button">Cancel</button></div>
-<button type="button" class="chatbtn" id="chatBtn" aria-label="Open the chat"><svg viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h7v1h1v4h-1v1h-4l-2 2v-2h-1v-1h-1v-4h1z"/></svg><span>Chat</span><b id="chatN" hidden></b></button>
+<button type="button" class="chatbtn" id="chatBtn" aria-label="Open the chat" aria-expanded="false"><svg viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h7v1h1v4h-1v1h-4l-2 2v-2h-1v-1h-1v-4h1z"/></svg><span>Chat</span><b id="chatN" hidden></b></button>
 <div id="chatWin" hidden role="dialog" aria-label="Chat">
   <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
   <div class="cwl" id="chatList" aria-live="polite"></div>
-  <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something (only this visit)…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
 </div>
+<form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
 <div id="bubbles"></div>
 <div id="loading">Growing the garden…</div>
 
@@ -6686,7 +6689,7 @@ addEventListener('keydown',e=>{
   const tg=e.target.tagName;
   if(tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&e.key===' '){ if(e.key==='Escape')e.target.blur(); return; }
   if(document.querySelector('.modal.show')){if(e.key==='Escape')closeModals();return;}
-  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openChat();return;}   // Enter: write in the chat
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();focusChatIn();return;}   // Enter: write in the field at the bottom
   if(e.key==='Escape'&&chatOpen()){closeChat();return;}
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
@@ -9321,17 +9324,20 @@ function replant(id){
   const [px,py]=posOf(p);for(let i=0;i<10;i++)spawn({kind:'spark',x:px+(Math.random()*14-7),y:py-6-Math.random()*10,vy:-10,life:.7});
   toast(p.code+' is growing again.',2200);
 }
-/* ================= chat: a window you open and close, only what was said during this visit ================= */
+/* ================= chat: type at the bottom and send; the CHAT button opens a window with this visit's messages ================= */
 // Nothing is loaded from or saved to the database: when you leave the place or reload, the chat starts empty.
 let chatMem=[],chatG=null,chatUnread=0;
 const chatWin=document.getElementById('chatWin'),chatBtn=document.getElementById('chatBtn'),chatList=document.getElementById('chatList');
 function chatOpen(){return !chatWin.hidden;}
-function openChat(focus){chatWin.hidden=false;chatBtn.hidden=true;document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);
-  if(focus!==false)setTimeout(()=>{try{document.getElementById('chatIn').focus();}catch(e){}},30);}
-function closeChat(){chatWin.hidden=true;chatBtn.hidden=false;document.body.classList.remove('chatOn');try{document.getElementById('chatIn').blur();}catch(e){}}
-chatBtn.onclick=()=>openChat();
+// the window only opens with the button (never by itself, also not when a message comes in or when you write)
+function openChat(){chatWin.hidden=false;chatBtn.setAttribute('aria-expanded','true');chatBtn.setAttribute('aria-label','Hide the chat');document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);}
+function closeChat(){chatWin.hidden=true;chatBtn.setAttribute('aria-expanded','false');chatBtn.setAttribute('aria-label','Open the chat');document.body.classList.remove('chatOn');}
+// Enter in the garden: straight into the field at the bottom
+function focusChatIn(){try{document.getElementById('chatIn').focus();}catch(e){}}
+chatBtn.onclick=()=>chatOpen()?closeChat():openChat();
 document.getElementById('chatX').onclick=closeChat;
-document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeChat();}});
+document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.target.blur();if(chatOpen())closeChat();}});
+document.getElementById('chatbar').addEventListener('pointerdown',e=>e.stopPropagation());
 chatWin.addEventListener('pointerdown',e=>e.stopPropagation());
 function paintChatN(){const n=document.getElementById('chatN');n.hidden=!chatUnread;n.textContent=chatUnread>9?'9+':String(chatUnread);}
 function chatPlace(){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];chatUnread=0;paintChatN();}}
@@ -9344,7 +9350,7 @@ function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean
 function renderChat(jump){
   chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
   const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
-  chatWin.classList.toggle('empty',!chatMem.length);   // nothing said yet: just the header and the field, no empty box
+  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Nothing said yet. Only this visit shows up here.';chatList.appendChild(e);}
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
@@ -9352,7 +9358,7 @@ function renderChat(jump){
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
-setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(chatWin.classList.contains('empty')!==!chatMem.length)renderChat();}},1500);
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!!chatList.querySelector('.ce')!==!chatMem.length)renderChat();}},1500);
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -9946,7 +9952,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796136588"></script>
+<script src="config.js?v=1796137269"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -9977,7 +9983,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 15:49';
+  const BUILD = '01.12. 16:01';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10529,7 +10535,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 15:49';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 16:01';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
