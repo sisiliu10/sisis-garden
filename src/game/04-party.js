@@ -48,7 +48,7 @@ function pgWindow(id,logoA,logoB,theme,onClose){
   const info=pgEl('div','qinfo'),x=pgBtn('btn','×',()=>onClose());x.setAttribute('aria-label','Schließen');
   top.appendChild(lg);top.appendChild(info);top.appendChild(x);p.appendChild(top);
   const body=pgEl('div','gbody');p.appendChild(body);
-  const strip=pgEl('div','pstrip'),cv=pgEl('canvas');cv.width=240;cv.height=34;const nm=pgEl('div','qnames');strip.appendChild(cv);strip.appendChild(nm);p.appendChild(strip);
+  const strip=pgEl('div','pstrip'),cv=pxCanvas(pgEl('canvas'),{live:true});cv.width=240;cv.height=34;const nm=pgEl('div','qnames');strip.appendChild(cv);strip.appendChild(nm);p.appendChild(strip);
   m.appendChild(p);document.body.appendChild(m);m._close=onClose;
   return {m,info,body,cv,nm,ctx:cv.getContext('2d'),k:'',floor:PG_FLOOR[theme]||PG_FLOOR.def};
 }
@@ -116,7 +116,7 @@ function renderMenu(){
   const box=document.getElementById('gPick');let best=null;
   if(!box.dataset.built){box.dataset.built=1;box.innerHTML='';
     GAMES.forEach(g=>{const b=pgEl('button','mcard g-'+g.k);b.type='button';b.dataset.k=g.k;
-      const cv=pgEl('canvas'),wide=g.k==='quiz';cv.width=wide?128:48;cv.height=wide?40:30;GART[g.k](cv.getContext('2d'));b.appendChild(cv);
+      const cv=pgEl('canvas'),wide=g.k==='quiz';cv.width=wide?128:48;cv.height=wide?40:30;GART[g.k](cv.getContext('2d'));b.appendChild(pxCanvas(cv,{edge:true}));
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';

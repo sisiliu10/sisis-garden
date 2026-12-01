@@ -5,7 +5,7 @@ const askM=document.getElementById('askM');
    Alone? Play against the computer. */
 const c4M=document.getElementById('c4M'),c4JoinB=document.getElementById('c4Join');
 const C4W=7,C4H=6;
-drawBunting(document.querySelector('#c4M .bunt').getContext('2d'));
+drawBunting(document.querySelector('#c4M .bunt').getContext('2d'));pxCanvas(document.querySelector('#c4M .bunt'),{tile:true});
 let c4H=null, c4LastPub='', c4LastPubT=0, c4Seen={}, c4BotAt=0;
 function c4Rank(id,ph,key){const t=parseInt(String(id).slice(1),36)||0;return [ph==='wait'?1:0,t,String(key)];}
 function c4Leader(){
@@ -85,7 +85,7 @@ let c4Mine=null,c4Board=null,c4Rec={};
 async function c4LoadBoard(){const f=window.__c4;if(!f)return;const L=await f.load();if(!L)return;c4Board=L;const m=L.find(x=>x.me);c4Mine=m?{w:m.w,l:m.l,d:m.d}:(c4Mine||{w:0,l:0,d:0});renderC4Board();}
 async function c4Record(r){const f=window.__c4;if(!f)return;if(!c4Mine)await c4LoadBoard();c4Mine=c4Mine||{w:0,l:0,d:0};c4Mine[r]++;
   await f.save({w:c4Mine.w,l:c4Mine.l,d:c4Mine.d,n:(me().name||'').slice(0,14),look:me().look});c4LoadBoard();}
-function c4Face(look){const c=document.createElement('canvas');c.width=18;c.height=18;const X=c.getContext('2d');X.fillStyle='#cfe3f7';X.fillRect(0,0,18,18);try{drawAvatar(X,9,31,cleanLook(look),{blink:false,t:0,shadow:false});}catch(e){}return c;}
+function c4Face(look){const c=document.createElement('canvas');c.width=18;c.height=18;const X=c.getContext('2d');X.fillStyle='#cfe3f7';X.fillRect(0,0,18,18);try{drawAvatar(X,9,31,cleanLook(look),{blink:false,t:0,shadow:false});}catch(e){}return pxCanvas(c);}
 function renderC4Board(){
   const L=document.getElementById('c4Lb');if(!L)return;
   const rows=(c4Board||[]).filter(x=>x.w+x.l+x.d>0).sort((a,b)=>b.w-a.w||a.l-b.l).slice(0,8);
@@ -189,7 +189,7 @@ document.getElementById('stillNo').onclick=()=>{const p=stillP;if(!p)return;
   if(active===p)closePanel();
   persist();rebuildLabels();refreshChrome();stillClose();};
 (()=>{const c=document.getElementById('stillGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#5aa84a';c.fillRect(0,4,160,1);
-  for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}})();
+  for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}})();pxCanvas(document.getElementById('stillGrass'),{tile:true});
 setInterval(()=>{
   if(stillDone||document.querySelector('.modal.show')||creator.classList.contains('show')||!document.getElementById('loading').hidden)return;
   const p=stillCandidate();if(p){stillDone=true;setTimeout(()=>{if(!document.querySelector('.modal.show')&&stillCandidate()===p)stillAsk(p);else stillDone=false;},2500);}
@@ -197,5 +197,5 @@ setInterval(()=>{
 document.getElementById('askNo').onclick=()=>askM.classList.remove('show');
 (()=>{const c=document.getElementById('askGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#5aa84a';c.fillRect(0,4,160,1);
   for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}
-  [[18,'#e85a5a'],[52,'#ffffff'],[90,'#f2c94c'],[131,'#f49ab8']].forEach(([x,col])=>{c.fillStyle=col;c.fillRect(x-1,3,3,1);c.fillRect(x,2,1,3);});})();
+  [[18,'#e85a5a'],[52,'#ffffff'],[90,'#f2c94c'],[131,'#f49ab8']].forEach(([x,col])=>{c.fillStyle=col;c.fillRect(x-1,3,3,1);c.fillRect(x,2,1,3);});})();pxCanvas(document.getElementById('askGrass'),{tile:true});
 

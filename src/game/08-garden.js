@@ -255,13 +255,13 @@ function besideTarget(p){if(p.bed){const [bx,by]=posOf(p);return {x:bx,y:by+BED_
 
 /* ================= creator ================= */
 const creator=document.getElementById('creator'),optsEl=document.getElementById('opts'),nm=document.getElementById('nm');
-const pv=document.getElementById('prev'),pvc=pv.getContext('2d');
+const pv=pxCanvas(document.getElementById('prev'),{live:true}),pvc=pv.getContext('2d');
 // the wardrobe: a standing mirror on the left, four tabs on the right. Every choice is a little pixel
 // picture drawn with the avatar renderer itself (heads for hair and accessories, garments for clothes).
 const WTABS=[['look','Appearance'],['hair','Hair'],['clothes','Clothes'],['acc','Accessories']];
 let wTab='look';
 function wOptions(k){return (isOwner?OPT[k]:(EXTRA_LOOK[k]||[]).filter(v=>!SHOP_ACC.includes(v)).concat(OPT[k])).concat(k==='acc'?SHOP_ACC.filter(owns):[]);}
-function miniCv(w,h,draw,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls||'mini';const x=c.getContext('2d'),keep=X;try{X=x;draw(x);}catch(e){}finally{X=keep;}return c;}
+function miniCv(w,h,draw,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls||'mini';const x=c.getContext('2d'),keep=X;try{X=x;draw(x);}catch(e){}finally{X=keep;}return pxCanvas(c);}
 // a head and shoulders of the avatar with one thing changed
 function headCv(change){const L=Object.assign({},me().look,change);return miniCv(18,20,x=>drawAvatar(x,9,30,L,{shadow:false,t:0}),'mini head');}
 function shirtCv(col){return miniCv(16,17,x=>{const d=shade(col,-.18),r=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
@@ -391,7 +391,7 @@ let stayHome=false;
 function goHome(){if(!home)return;stayHome=true;if(home.created&&!home.hs){home.hs=true;persist();}visiting=null;enterGarden();}
 const bJump=document.getElementById('bJump');
 function updateJump(){const need=TH-H>8;bJump.hidden=!need;if(need){const up=camR>(TH-H)/2,narrow=innerWidth<560;bJump.textContent=narrow?(up?'↑':'↓'):(up?'Projects ↑':'Skills ↓');}}
-bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));};
+bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;
   riding=false;pendRide=false;

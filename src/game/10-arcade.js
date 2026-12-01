@@ -6,8 +6,17 @@ const ARC_DAY_MAX=30;
 const ARC={bee:{n:'Bienenflug',s:'Flieg durch die Blumen'},rain:{n:'Regenfang',s:'Fang jeden Tropfen'},quiz:{n:'Quiz Show'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
-// draw at 4x so text stays sharp; the game still thinks in 160x120 pixels
-const ARC_SC=4;arcCv.width=ARC_W*ARC_SC;arcCv.height=ARC_H*ARC_SC;arcX.setTransform(ARC_SC,0,0,ARC_SC,0,0);arcX.imageSmoothingEnabled=false;
+// the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
+// k x k screen pixels (k as big as the window allows), so pixels and the lettering are sharp on every screen
+let ARC_K=4;arcCv.width=ARC_W*ARC_K;arcCv.height=ARC_H*ARC_K;arcX.setTransform(ARC_K,0,0,ARC_K,0,0);arcX.imageSmoothingEnabled=false;
+function arcFit(){
+  const box=arcCv.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-6;if(avail<60)return;
+  const dpr=devicePixelRatio||1,k=Math.max(1,Math.floor(avail*dpr/ARC_W+.001));
+  if(arcCv.width!==ARC_W*k){ARC_K=k;arcCv.width=ARC_W*k;arcCv.height=ARC_H*k;}
+  arcCv.style.width=(ARC_W*k/dpr+6)+'px';arcCv.style.height=(ARC_H*k/dpr+6)+'px';arcCv.style.aspectRatio='auto';arcCv.style.marginLeft=arcCv.style.marginRight='auto';
+  arcX.setTransform(k,0,0,k,0,0);arcX.imageSmoothingEnabled=false;
+}
+addEventListener('resize',()=>{if(arcM.classList.contains('show')){arcFit();if(arcK)arcDraw();}});
 const arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
 arcX.imageSmoothingEnabled=false;
 
@@ -86,7 +95,7 @@ function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
   arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
-  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcG.reset();arcDraw();arcBoardPaint();
+  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();arcDraw();arcBoardPaint();
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}

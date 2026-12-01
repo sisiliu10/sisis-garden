@@ -1734,14 +1734,77 @@ const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
+
+/* ================= sharp pixel pictures outside the game canvas ================= */
+// Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
+// are drawn at their own small size and shown bigger with CSS. A browser enlarging by an odd factor (1.67x, 2.8x, 7.875x on
+// many phones) makes some pixels a screen pixel wider than their neighbours. pxCanvas fixes that for one canvas: the code
+// keeps drawing on it at its small size (width, height and getContext show the small picture), and what the screen shows is
+// that picture copied at the screen's own resolution, every pixel exactly k x k screen pixels, centred. Scenes (edge) stretch
+// their outer rows and columns to the border, strips (tile) repeat. live: redrawn every frame while visible (animations).
+const PXW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),PXH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
+function pxCanvas(cv,o){
+  if(!cv||cv._src)return cv;o=o||{};
+  const s=document.createElement('canvas');s.width=PXW.get.call(cv);s.height=PXH.get.call(cv);
+  try{s.getContext('2d').drawImage(cv,0,0);}catch(e){}
+  cv._src=s;cv._mode=o.edge?'edge':o.tile?'tile':'';cv._live=!!o.live;cv._g=null;
+  Object.defineProperty(cv,'width',{configurable:true,get:()=>s.width,set:v=>{s.width=v;cv._g=null;pxSoon();}});
+  Object.defineProperty(cv,'height',{configurable:true,get:()=>s.height,set:v=>{s.height=v;cv._g=null;pxSoon();}});
+  cv.getContext=function(){return s.getContext.apply(s,arguments);};
+  cv.dataset.px=cv._live?'live':'1';pxSoon();return cv;
+}
+// where the picture goes on the screen (read from the layout; transforms like an opening animation are ignored)
+function pxMeasure(cv){
+  if(!cv.isConnected){cv._g=null;return;}
+  const cs=getComputedStyle(cv);if(cs.display==='none'||!cv.getClientRects().length){cv._g=null;return;}
+  const dpr=devicePixelRatio||1,n=v=>parseFloat(v)||0,bb=cs.boxSizing==='border-box';
+  const w=n(cs.width)-(bb?n(cs.borderLeftWidth)+n(cs.borderRightWidth)+n(cs.paddingLeft)+n(cs.paddingRight):0);
+  const h=n(cs.height)-(bb?n(cs.borderTopWidth)+n(cs.borderBottomWidth)+n(cs.paddingTop)+n(cs.paddingBottom):0);
+  const W=Math.max(1,Math.round(w*dpr)),H=Math.max(1,Math.round(h*dpr)),s=cv._src;
+  const k=Math.max(1,Math.floor(Math.min(W/s.width,H/s.height)+.002));
+  cv._g={W,H,k,ox:Math.floor((W-s.width*k)/2),oy:Math.floor((H-s.height*k)/2)};
+}
+function pxBlit(cv){
+  const G=cv._g,s=cv._src;if(!G||!s.width||!s.height)return;
+  if(PXW.get.call(cv)!==G.W)PXW.set.call(cv,G.W);if(PXH.get.call(cv)!==G.H)PXH.set.call(cv,G.H);
+  const x=HTMLCanvasElement.prototype.getContext.call(cv,'2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,G.W,G.H);
+  const dw=s.width*G.k,dh=s.height*G.k;
+  if(cv._mode==='tile'){const oy=G.H-dh;let tx=(G.W%dw)>>1;if(tx>0)tx-=dw;for(;tx<G.W;tx+=dw)x.drawImage(s,0,0,s.width,s.height,tx,oy,dw,dh);return;}
+  x.drawImage(s,0,0,s.width,s.height,G.ox,G.oy,dw,dh);
+  if(cv._mode==='edge'){
+    if(G.ox>0){x.drawImage(s,0,0,1,s.height,0,G.oy,G.ox,dh);x.drawImage(s,s.width-1,0,1,s.height,G.ox+dw,G.oy,G.W-G.ox-dw,dh);}
+    if(G.oy>0){x.drawImage(cv,0,G.oy,G.W,1,0,0,G.W,G.oy);x.drawImage(cv,0,G.oy+dh-1,G.W,1,0,G.oy+dh,G.W,G.H-G.oy-dh);}}
+}
+let pxPend=false;
+function pxSoon(){if(pxPend)return;pxPend=true;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
+// the animated ones: copied again every frame while they can be seen
+(function pxLoop(){requestAnimationFrame(pxLoop);document.querySelectorAll('canvas[data-px="live"]').forEach(cv=>{if(cv._g)pxBlit(cv);});})();
+addEventListener('resize',pxSoon);
+// a menu opens or a page inside it changes: lay the pictures out again
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=devicePixelRatio||1;return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 function disc(cx,cy,r,c){X.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 
+// where the camera starts when you arrive somewhere in the garden: as high as possible, with you inside the calm middle band
+function camFor(y){return clamp(y+OY-H*.62,0,Math.max(0,TH-H));}
+let pxExact=false,scaledFor='';
+// what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
+// is a single room, so it gets its own, larger scale: on a laptop it fills the window instead of sitting small in the dark.
+function sceneBox(){return scene==='house'?{w:228,h:218,top:56,bot:112}:{w:CW,h:CH,top:0,bot:0};}
 function resize(){
-  const vw=innerWidth, vh=innerHeight;
-  S=Math.min(vw/CW,vh/CH);
+  const vw=innerWidth, vh=innerHeight, dpr0=devicePixelRatio||1, SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
+  scaledFor=scene==='house'?'house':'world';
+  // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
+  // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
+  // k is the whole number just below the ideal size, or just above it when that only trims a few game pixels at the very
+  // edges. The picture can get up to 20% smaller than the ideal fit; the world then simply shows a little more around it.
+  let k=Math.floor(f+.02);const kr=Math.round(f);
+  if(kr>k&&SB.w-vw*dpr0/kr<=6&&SB.h-vh2*dpr0/kr<=6)k=kr;
+  pxExact=k>=1&&k/f>=.8;
+  S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
@@ -1749,8 +1812,8 @@ function resize(){
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
-  {const dpr=devicePixelRatio||1,f=S*dpr,hard=f>=3.5||Math.abs(f-Math.round(f))<.06;outK=Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink)
-    out.width=W*outK; out.height=H*outK; out.style.width=(W*S)+'px'; out.style.height=(H*S)+'px'; outX.imageSmoothingEnabled=false;
+  {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
+    out.width=W*outK; out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(W*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
@@ -2201,7 +2264,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 function exitHouse(){
   scene='garden'; worldEl.style.visibility='';
   av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
-  camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H)); camR=-1; setPrompt(null);
+  camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
 function goToDoor(){ if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
@@ -2239,6 +2302,7 @@ document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();}; // the drawn world map (07-worldmap.js)
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k); // used by the automated checks
+window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cottage on the screen (the cottage has its own scale)
 function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
@@ -3565,7 +3629,7 @@ document.getElementById('qClose').onclick=closeQuiz;
 qJoin.onclick=()=>{qJoin.hidden=true;openQuiz();};
 
 /* ---- drawing: calm and plain. Night blue, cream, one yellow; green and red only for right and wrong ---- */
-const qStage=document.getElementById('qStage'),qsx=qStage.getContext('2d');
+const qStage=pxCanvas(document.getElementById('qStage'),{live:true}),qsx=qStage.getContext('2d');
 function qRender(force){
   if(!quizM.classList.contains('show'))return;
   const now=Date.now(),g=qRound(),P=qPhase(g,now),players=qPlayers(g),upto=g&&g.ph==='play'?qUpto(g,P):-1;
@@ -3621,10 +3685,10 @@ function qRender(force){
 }
 let qOwn=false,qTalk=0,qStageArgs=null,qConfAt=0,qConfId='';
 const Q_CONF=['#f2c94c','#e8506c','#4fb3e8','#7cf08a','#ffffff','#c98aff','#ff9a3c'];
-const qDuckX=document.getElementById('qDuck').getContext('2d'),qBuntX=document.getElementById('qBunt').getContext('2d');
+const qDuckX=pxCanvas(document.getElementById('qDuck'),{live:true}).getContext('2d'),qBuntX=document.getElementById('qBunt').getContext('2d');
 // bunting along the top (also used by Vier gewinnt)
 function drawBunting(X){const C=['#e8506c','#f2c94c','#4f9a94','#7aa8e0'];X.fillStyle='#8a7f72';X.fillRect(0,1,180,1);for(let i=0;i<18;i++){X.fillStyle=C[i%4];for(let r=0;r<6;r++)X.fillRect(i*10+2+(r/2|0),2+r,7-r,1);}}
-drawBunting(qBuntX);
+drawBunting(qBuntX);pxCanvas(document.getElementById('qBunt'),{tile:true});
 let qDuckK='';
 function qDrawDuck(){const now=performance.now(),open=now<qTalk&&Math.floor(now/110)%2===0,bob=now<qTalk?0:Math.floor(now/600)%2,k=(open?1:0)+':'+bob;
   if(k===qDuckK)return;qDuckK=k;qDuckX.clearRect(0,0,24,29);try{qDuckX.drawImage(duckImg['1'][open?1:0],0,bob);}catch(e){}}
@@ -3670,7 +3734,7 @@ const askM=document.getElementById('askM');
    Alone? Play against the computer. */
 const c4M=document.getElementById('c4M'),c4JoinB=document.getElementById('c4Join');
 const C4W=7,C4H=6;
-drawBunting(document.querySelector('#c4M .bunt').getContext('2d'));
+drawBunting(document.querySelector('#c4M .bunt').getContext('2d'));pxCanvas(document.querySelector('#c4M .bunt'),{tile:true});
 let c4H=null, c4LastPub='', c4LastPubT=0, c4Seen={}, c4BotAt=0;
 function c4Rank(id,ph,key){const t=parseInt(String(id).slice(1),36)||0;return [ph==='wait'?1:0,t,String(key)];}
 function c4Leader(){
@@ -3750,7 +3814,7 @@ let c4Mine=null,c4Board=null,c4Rec={};
 async function c4LoadBoard(){const f=window.__c4;if(!f)return;const L=await f.load();if(!L)return;c4Board=L;const m=L.find(x=>x.me);c4Mine=m?{w:m.w,l:m.l,d:m.d}:(c4Mine||{w:0,l:0,d:0});renderC4Board();}
 async function c4Record(r){const f=window.__c4;if(!f)return;if(!c4Mine)await c4LoadBoard();c4Mine=c4Mine||{w:0,l:0,d:0};c4Mine[r]++;
   await f.save({w:c4Mine.w,l:c4Mine.l,d:c4Mine.d,n:(me().name||'').slice(0,14),look:me().look});c4LoadBoard();}
-function c4Face(look){const c=document.createElement('canvas');c.width=18;c.height=18;const X=c.getContext('2d');X.fillStyle='#cfe3f7';X.fillRect(0,0,18,18);try{drawAvatar(X,9,31,cleanLook(look),{blink:false,t:0,shadow:false});}catch(e){}return c;}
+function c4Face(look){const c=document.createElement('canvas');c.width=18;c.height=18;const X=c.getContext('2d');X.fillStyle='#cfe3f7';X.fillRect(0,0,18,18);try{drawAvatar(X,9,31,cleanLook(look),{blink:false,t:0,shadow:false});}catch(e){}return pxCanvas(c);}
 function renderC4Board(){
   const L=document.getElementById('c4Lb');if(!L)return;
   const rows=(c4Board||[]).filter(x=>x.w+x.l+x.d>0).sort((a,b)=>b.w-a.w||a.l-b.l).slice(0,8);
@@ -3854,7 +3918,7 @@ document.getElementById('stillNo').onclick=()=>{const p=stillP;if(!p)return;
   if(active===p)closePanel();
   persist();rebuildLabels();refreshChrome();stillClose();};
 (()=>{const c=document.getElementById('stillGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#5aa84a';c.fillRect(0,4,160,1);
-  for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}})();
+  for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}})();pxCanvas(document.getElementById('stillGrass'),{tile:true});
 setInterval(()=>{
   if(stillDone||document.querySelector('.modal.show')||creator.classList.contains('show')||!document.getElementById('loading').hidden)return;
   const p=stillCandidate();if(p){stillDone=true;setTimeout(()=>{if(!document.querySelector('.modal.show')&&stillCandidate()===p)stillAsk(p);else stillDone=false;},2500);}
@@ -3862,7 +3926,7 @@ setInterval(()=>{
 document.getElementById('askNo').onclick=()=>askM.classList.remove('show');
 (()=>{const c=document.getElementById('askGrass').getContext('2d');c.fillStyle='#7dc46c';c.fillRect(0,4,160,8);c.fillStyle='#5aa84a';c.fillRect(0,4,160,1);
   for(let x=1;x<160;x+=3){const h=2+((x*7)%4);c.fillStyle=x%2?'#6bb35c':'#8fd17c';c.fillRect(x,6-h+2,1,h);}
-  [[18,'#e85a5a'],[52,'#ffffff'],[90,'#f2c94c'],[131,'#f49ab8']].forEach(([x,col])=>{c.fillStyle=col;c.fillRect(x-1,3,3,1);c.fillRect(x,2,1,3);});})();
+  [[18,'#e85a5a'],[52,'#ffffff'],[90,'#f2c94c'],[131,'#f49ab8']].forEach(([x,col])=>{c.fillStyle=col;c.fillRect(x-1,3,3,1);c.fillRect(x,2,1,3);});})();pxCanvas(document.getElementById('askGrass'),{tile:true});
 
 /* ================= party games: what the multiplayer mini games share =================
    Same idea as the quiz: whoever starts a round publishes it once in their presence ("pg"),
@@ -3914,7 +3978,7 @@ function pgWindow(id,logoA,logoB,theme,onClose){
   const info=pgEl('div','qinfo'),x=pgBtn('btn','×',()=>onClose());x.setAttribute('aria-label','Schließen');
   top.appendChild(lg);top.appendChild(info);top.appendChild(x);p.appendChild(top);
   const body=pgEl('div','gbody');p.appendChild(body);
-  const strip=pgEl('div','pstrip'),cv=pgEl('canvas');cv.width=240;cv.height=34;const nm=pgEl('div','qnames');strip.appendChild(cv);strip.appendChild(nm);p.appendChild(strip);
+  const strip=pgEl('div','pstrip'),cv=pxCanvas(pgEl('canvas'),{live:true});cv.width=240;cv.height=34;const nm=pgEl('div','qnames');strip.appendChild(cv);strip.appendChild(nm);p.appendChild(strip);
   m.appendChild(p);document.body.appendChild(m);m._close=onClose;
   return {m,info,body,cv,nm,ctx:cv.getContext('2d'),k:'',floor:PG_FLOOR[theme]||PG_FLOOR.def};
 }
@@ -3982,7 +4046,7 @@ function renderMenu(){
   const box=document.getElementById('gPick');let best=null;
   if(!box.dataset.built){box.dataset.built=1;box.innerHTML='';
     GAMES.forEach(g=>{const b=pgEl('button','mcard g-'+g.k);b.type='button';b.dataset.k=g.k;
-      const cv=pgEl('canvas'),wide=g.k==='quiz';cv.width=wide?128:48;cv.height=wide?40:30;GART[g.k](cv.getContext('2d'));b.appendChild(cv);
+      const cv=pgEl('canvas'),wide=g.k==='quiz';cv.width=wide?128:48;cv.height=wide?40:30;GART[g.k](cv.getContext('2d'));b.appendChild(pxCanvas(cv,{edge:true}));
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';
@@ -4063,7 +4127,7 @@ function hRender(force){
   // the flower is drawn every frame; the rest only when it changes
   const key=[g?g.id:'',st?[...st.set].join(''):'',over?1:0,hErr,watch?1:0].join('|');
   if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';
-    if(g){const cv=pgEl('canvas','hflower');cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
+    if(g){const cv=pxCanvas(pgEl('canvas','hflower'),{live:true});cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
       const wd=pgEl('div','hword');g.w.split('').forEach(c=>{const b=pgEl('span',st.set.has(c)?'on':'',st.set.has(c)||over?c:'');if(over&&!st.set.has(c))b.className='miss';wd.appendChild(b);});B.appendChild(wd);}
     if(g&&!over){
       if(watch){B.appendChild(pgEl('div','qnote','Dein Wort: '+g.w+'. Die anderen raten jetzt.'));}
@@ -4301,7 +4365,7 @@ function dRender(force){
       else if(ph==='draw'){head.appendChild(pgEl('div','qnote',(g.nm[i]||'Jemand')+' malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
       else{const d=dDrawer(g,i,ps),w=d&&d.j&&d.j.w&&d.j.w[i]?str(d.j.w[i],20):(iDraw?dWord[g.id+'|'+i]:'')||'…';head.appendChild(pgEl('div','dword','Das Wort war: '+w));}
       B.appendChild(head);
-      const cv=pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':''));cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
+      const cv=pxCanvas(pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':'')),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
       if(iDraw&&ph==='draw'){
         let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const [x,y]=dCell(cv,e);dLast=[x,y];dPaint(x,y,x,y);dSendPx(i);e.preventDefault();});
         cv.addEventListener('pointermove',e=>{if(!down)return;const [x,y]=dCell(cv,e);dPaint(dLast[0],dLast[1],x,y);dLast=[x,y];dSendPx(i);});
@@ -4390,7 +4454,7 @@ function dRenderBot(force){
       if(b.fin)head.appendChild(pgEl('div','dword',(b.got[b.i]!==undefined?'Richtig: ':'Das war: ')+word));
       else{head.appendChild(pgEl('div','qnote','Bild '+(b.i+1)+' von '+b.words.length+': der Computer malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
       B.appendChild(head);
-      const cv=pgEl('canvas','dcanvas');cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
+      const cv=pxCanvas(pgEl('canvas','dcanvas'),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
       if(!b.fin){const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='Was ist das?';inp.autocomplete='off';inp.setAttribute('aria-label','Raten');
         const go=pgBtn('btn dark','Raten',()=>{dBotGuess(inp.value);});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
         row.appendChild(inp);row.appendChild(go);B.appendChild(row);setTimeout(()=>inp.focus(),0);
@@ -4867,6 +4931,7 @@ let IX=0,IY=0,isleItems=[],isleMine=[],isleLoaded=0,isleBusy=false,isleSig='',is
 const ISLE_K=[['flower','Blume'],['tulip','Tulpe'],['stone','Steine'],['lantern','Laterne'],['shell','Muschel'],['mushroom','Pilz']];
 const ISLE_DAY=3;
 function isleOrigin(){IX=Math.floor((W-IW)/2);IY=Math.max(46,Math.floor((H-IH)/2));}
+window.__isle=(x,y)=>{isleOrigin();return [(IX+x)*S,(IY+y)*S];}; // automated checks: a spot on the island on the screen
 function isleShape(x,y,f){const dx=x-ISL.cx,dy=y-ISL.cy,a=Math.atan2(dy/ISL.ry,dx/ISL.rx),m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);const ex=dx/(ISL.rx*f*m),ey=dy/(ISL.ry*f*m);return ex*ex+ey*ey<1;}
 function onJetty(x,y){return x>JET.x0+1&&x<JET.x1-1&&y>JET.y0-4&&y<JET.y1;}
 function isleBlocked(x,y){
@@ -4923,7 +4988,7 @@ function enterIsland(){
 }
 function exitIsland(){
   scene='garden';worldEl.style.visibility='';isleHud.hidden=true;isleM.classList.remove('show');
-  av.x=120;av.y=216;av.back=false;av.target=null;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));camR=-1;setPrompt(null);
+  av.x=120;av.y=216;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;setPrompt(null);
   cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
 }
 function isleNearExit(){return onJetty(av.x,av.y)&&av.y>180;}
@@ -5021,7 +5086,7 @@ const isleM=document.createElement('div');isleM.className='modal';isleM.id='isle
 isleM.innerHTML='<div class="panel ipanel"><div class="askt">Was legst du hier hin?</div><div class="ipick" id="iPick"></div><p class="ileft" id="iLeft"></p><button class="gclose" id="iNo" type="button">Abbrechen</button></div>';
 document.body.appendChild(isleM);
 (function(){const box=isleM.querySelector('#iPick');ISLE_K.forEach(([k,l],i)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;
-  const c=document.createElement('canvas');c.width=16;c.height=14;const keep=X;X=c.getContext('2d');drawIsleThing(k,8,13,i%4===0?0:i%4,0,0);X=keep;
+  const c=document.createElement('canvas');c.width=16;c.height=14;const keep=X;X=c.getContext('2d');drawIsleThing(k,8,13,i%4===0?0:i%4,0,0);X=keep;pxCanvas(c);
   const s=document.createElement('span');s.textContent=l;b.appendChild(c);b.appendChild(s);b.onclick=()=>isleDrop(k);box.appendChild(b);});})();
 isleM.querySelector('#iNo').onclick=()=>isleM.classList.remove('show');
 let isleOpenT=0;
@@ -5057,7 +5122,7 @@ function islandSprite(gd,big){
   else if(gd){const ps=(gd.data.projects||[]).slice(0,6),r=rng(hashStr(gd.id));
     ps.forEach((p,i)=>{const x=Math.round(cx-12+i*5+r()*2),y=Math.round(cy-2+(i%2?2:-1));const tall=p.progress>60;R(x,y-(tall?5:3),1,tall?5:3,'#4f9e3f');R(x-1,y-(tall?7:4),3,2,p.kind==='tree'||p.kind==='plum'?'#3f8f44':ISLE_COL[i%4][0]);});
     R(cx+10,cy-6,6,4,'#f6ead2');R(cx+9,cy-8,8,2,'#c55a3c');R(cx+12,cy-4,2,2,'#7a5434');}
-  X=keep;return c;
+  X=keep;return pxCanvas(c);
 }
 function renderMap(soft){
   const sea=document.getElementById('mapSea');if(!sea)return;
@@ -5445,7 +5510,7 @@ function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textC
   el.classList.toggle('more',gxMoreLeft());
   if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,gxPages[gxPage]);}
 // a portrait of whoever speaks, then the text types itself
-function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(cv);gxTypeStart(el);}
+function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(pxCanvas(cv));gxTypeStart(el);}
 function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
 /* the end of every experiment: what it comes down to, and where it sits in the history of ideas */
 const GX_ESS={
@@ -6152,7 +6217,7 @@ async function enterGrp(gid){
 }
 function exitGrp(){
   grpId=null;grpMembers=[];grpHud.hidden=true;grpM.classList.remove('show');
-  scene='garden';worldEl.style.visibility='';av.x=120;av.y=216;av.back=false;av.target=null;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));camR=-1;setPrompt(null);
+  scene='garden';worldEl.style.visibility='';av.x=120;av.y=216;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;setPrompt(null);
   cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
 }
 function grpRemember(gid){try{const a=JSON.parse(localStorage.getItem('garden-grp')||'[]').filter(x=>x!==gid);a.unshift(gid);localStorage.setItem('garden-grp',JSON.stringify(a.slice(0,20)));}catch(e){}}
@@ -6546,13 +6611,13 @@ function besideTarget(p){if(p.bed){const [bx,by]=posOf(p);return {x:bx,y:by+BED_
 
 /* ================= creator ================= */
 const creator=document.getElementById('creator'),optsEl=document.getElementById('opts'),nm=document.getElementById('nm');
-const pv=document.getElementById('prev'),pvc=pv.getContext('2d');
+const pv=pxCanvas(document.getElementById('prev'),{live:true}),pvc=pv.getContext('2d');
 // the wardrobe: a standing mirror on the left, four tabs on the right. Every choice is a little pixel
 // picture drawn with the avatar renderer itself (heads for hair and accessories, garments for clothes).
 const WTABS=[['look','Appearance'],['hair','Hair'],['clothes','Clothes'],['acc','Accessories']];
 let wTab='look';
 function wOptions(k){return (isOwner?OPT[k]:(EXTRA_LOOK[k]||[]).filter(v=>!SHOP_ACC.includes(v)).concat(OPT[k])).concat(k==='acc'?SHOP_ACC.filter(owns):[]);}
-function miniCv(w,h,draw,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls||'mini';const x=c.getContext('2d'),keep=X;try{X=x;draw(x);}catch(e){}finally{X=keep;}return c;}
+function miniCv(w,h,draw,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls||'mini';const x=c.getContext('2d'),keep=X;try{X=x;draw(x);}catch(e){}finally{X=keep;}return pxCanvas(c);}
 // a head and shoulders of the avatar with one thing changed
 function headCv(change){const L=Object.assign({},me().look,change);return miniCv(18,20,x=>drawAvatar(x,9,30,L,{shadow:false,t:0}),'mini head');}
 function shirtCv(col){return miniCv(16,17,x=>{const d=shade(col,-.18),r=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
@@ -6682,7 +6747,7 @@ let stayHome=false;
 function goHome(){if(!home)return;stayHome=true;if(home.created&&!home.hs){home.hs=true;persist();}visiting=null;enterGarden();}
 const bJump=document.getElementById('bJump');
 function updateJump(){const need=TH-H>8;bJump.hidden=!need;if(need){const up=camR>(TH-H)/2,narrow=innerWidth<560;bJump.textContent=narrow?(up?'↑':'↓'):(up?'Projects ↑':'Skills ↓');}}
-bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));};
+bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;
   riding=false;pendRide=false;
@@ -6710,7 +6775,7 @@ function agoTxt(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)r
   if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
   return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});}
 function avatarCv(look,cls){const c=document.createElement('canvas');c.width=20;c.height=30;c.className=cls||'fbav';const keep=X;
-  try{X=c.getContext('2d');drawAvatar(X,10,28,look,{shadow:false,t:0});}catch(e){}finally{X=keep;}return c;}
+  try{X=c.getContext('2d');drawAvatar(X,10,28,look,{shadow:false,t:0});}catch(e){}finally{X=keep;}return pxCanvas(c);}
 // friends: both sides have each other in fr. a request: they have me, I don't have them (and I did not decline)
 function myFr(){return (home&&home.fr)||[];}
 function isFriend(gd){return myFr().includes(gd.id)&&(gd.data.fr||[]).includes(myId);}
@@ -7655,7 +7720,7 @@ function drawRoomTank(t){
     R(x-1,y,3,2,f.c.b);R(x-d*2,y,1,2,f.c.f||f.c.b);R(x+d,y,1,1,'#1d1924');});
   R(161,91,1,20,'rgba(255,255,255,.35)');
 }
-const fishM=document.getElementById('fishM'),aqCv=document.getElementById('aqCv'),aqX=aqCv.getContext('2d');
+const fishM=document.getElementById('fishM'),aqCv=pxCanvas(document.getElementById('aqCv'),{live:true}),aqX=aqCv.getContext('2d');
 let aqSwim=[],aqRaf=0;
 function openAquarium(){renderAquarium();fishM.classList.add('show');cancelAnimationFrame(aqRaf);aqRaf=requestAnimationFrame(aqLoop);}
 function closeAquarium(){fishM.classList.remove('show');cancelAnimationFrame(aqRaf);}
@@ -7668,7 +7733,7 @@ function renderAquarium(){
   document.getElementById('fishS').textContent=!got.length?(visiting?'Noch keine Fische gefangen.':'Noch leer. Tipp aufs Wasser, dann wirfst du am Steg die Angel aus.'):got.length+' von '+FISH.length+' Arten entdeckt, '+total+(total===1?' Fisch':' Fische')+' im Eimer.';
   const grid=document.getElementById('aqGrid');grid.innerHTML='';
   FISH.forEach(f=>{const n=b.c[f.id]||0,nb=inBucket(b,f.id),d=document.createElement('div');d.className='aqf'+(n?'':' no');
-    const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
+    const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=n?f.n:'???';const c=document.createElement('span');c.className='c';c.textContent=n?nb+'×':'';
     d.append(cv,nm,c);grid.appendChild(d);});
   aqSwim=[];got.forEach((f,i)=>{for(let k=0;k<Math.min(3,inBucket(b,f.id));k++)aqSwim.push({id:f.id,x:20+Math.random()*160,y:16+((aqSwim.length*13)%62),v:(6+Math.random()*8)*(Math.random()<.5?-1:1),ph:Math.random()*6});});
@@ -7729,7 +7794,7 @@ function openGrill(){
   if(!have.length){sayFish(visiting?'Der Eimer ist leer':'Erst einen Fisch fangen',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
-    const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
+    const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=f.n;const c=document.createElement('span');c.className='c';c.textContent=inBucket(b,f.id)+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+grillCoins(f);const ci=document.createElement('i');ci.className='ci';gc.appendChild(ci);
     bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillFish(f);};grid.appendChild(bt);});
   grillM.classList.add('show');
@@ -7963,7 +8028,7 @@ function shopPreview(it){
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
     else if(it.id==='bait'){R(9,8,14,12,'#8a6a44');R(9,8,14,2,'#a5825a');R(11,11,10,7,'#5a3a22');R(12,12,3,1,'#e88aa0');R(16,14,4,1,'#e88aa0');R(13,16,3,1,'#e88aa0');}
   }finally{X=keep;}
-  return cv;
+  return pxCanvas(cv);
 }
 function openShop(){renderShop();shopM.classList.add('show');}
 function closeShop(){shopM.classList.remove('show');}
@@ -8002,8 +8067,17 @@ const ARC_DAY_MAX=30;
 const ARC={bee:{n:'Bienenflug',s:'Flieg durch die Blumen'},rain:{n:'Regenfang',s:'Fang jeden Tropfen'},quiz:{n:'Quiz Show'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
-// draw at 4x so text stays sharp; the game still thinks in 160x120 pixels
-const ARC_SC=4;arcCv.width=ARC_W*ARC_SC;arcCv.height=ARC_H*ARC_SC;arcX.setTransform(ARC_SC,0,0,ARC_SC,0,0);arcX.imageSmoothingEnabled=false;
+// the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
+// k x k screen pixels (k as big as the window allows), so pixels and the lettering are sharp on every screen
+let ARC_K=4;arcCv.width=ARC_W*ARC_K;arcCv.height=ARC_H*ARC_K;arcX.setTransform(ARC_K,0,0,ARC_K,0,0);arcX.imageSmoothingEnabled=false;
+function arcFit(){
+  const box=arcCv.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-6;if(avail<60)return;
+  const dpr=devicePixelRatio||1,k=Math.max(1,Math.floor(avail*dpr/ARC_W+.001));
+  if(arcCv.width!==ARC_W*k){ARC_K=k;arcCv.width=ARC_W*k;arcCv.height=ARC_H*k;}
+  arcCv.style.width=(ARC_W*k/dpr+6)+'px';arcCv.style.height=(ARC_H*k/dpr+6)+'px';arcCv.style.aspectRatio='auto';arcCv.style.marginLeft=arcCv.style.marginRight='auto';
+  arcX.setTransform(k,0,0,k,0,0);arcX.imageSmoothingEnabled=false;
+}
+addEventListener('resize',()=>{if(arcM.classList.contains('show')){arcFit();if(arcK)arcDraw();}});
 const arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
 arcX.imageSmoothingEnabled=false;
 
@@ -8082,7 +8156,7 @@ function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
   arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
-  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcG.reset();arcDraw();arcBoardPaint();
+  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();arcDraw();arcBoardPaint();
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
@@ -8894,6 +8968,7 @@ function drawBubbles(){
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
+  if(started&&scaledFor!==(scene==='house'?'house':'world'))resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
   update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();processActs();sendPresence(now);tickLive(now);
@@ -8954,7 +9029,10 @@ function updateRest(dt,t){
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
-  const camT=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));
+  // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
+  // so it does not drift with every step and the garden's name stays in view at the top
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*.62;let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
+  camT=clamp(camT,0,Math.max(0,TH-H));
   camY+=(camT-camY)*Math.min(1,dt*5);
   active=moving?null:best;
   if(active!==lastActive){
@@ -9092,6 +9170,8 @@ function start(){
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);
 }
 addEventListener('resize',()=>{if(started)resize();});
+// moving the window to another screen (or zooming) changes the pixel density without always resizing: lay out again
+(function dprWatch(){try{const m=matchMedia('(resolution: '+(devicePixelRatio||1)+'dppx)');m.addEventListener('change',()=>{if(started)resize();dprWatch();},{once:true});}catch(e){}})();
 function adoptHome(h){
   home=h; localSave();
   if(started){ if(!visiting)closePanel(); rebuildLabels(); refreshChrome(); if(!home.created)openCreator(); }
@@ -9243,7 +9323,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796125696"></script>
+<script src="config.js?v=1796127167"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -9274,7 +9354,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 12:48';
+  const BUILD = '01.12. 13:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -9793,7 +9873,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 12:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 13:12';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

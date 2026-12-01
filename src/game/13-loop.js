@@ -25,6 +25,7 @@ function drawBubbles(){
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
+  if(started&&scaledFor!==(scene==='house'?'house':'world'))resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
   update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();processActs();sendPresence(now);tickLive(now);
@@ -85,7 +86,10 @@ function updateRest(dt,t){
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
-  const camT=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));
+  // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
+  // so it does not drift with every step and the garden's name stays in view at the top
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*.62;let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
+  camT=clamp(camT,0,Math.max(0,TH-H));
   camY+=(camT-camY)*Math.min(1,dt*5);
   active=moving?null:best;
   if(active!==lastActive){
@@ -223,6 +227,8 @@ function start(){
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);
 }
 addEventListener('resize',()=>{if(started)resize();});
+// moving the window to another screen (or zooming) changes the pixel density without always resizing: lay out again
+(function dprWatch(){try{const m=matchMedia('(resolution: '+(devicePixelRatio||1)+'dppx)');m.addEventListener('change',()=>{if(started)resize();dprWatch();},{once:true});}catch(e){}})();
 function adoptHome(h){
   home=h; localSave();
   if(started){ if(!visiting)closePanel(); rebuildLabels(); refreshChrome(); if(!home.created)openCreator(); }

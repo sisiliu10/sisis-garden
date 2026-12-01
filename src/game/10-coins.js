@@ -153,7 +153,7 @@ function shopPreview(it){
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
     else if(it.id==='bait'){R(9,8,14,12,'#8a6a44');R(9,8,14,2,'#a5825a');R(11,11,10,7,'#5a3a22');R(12,12,3,1,'#e88aa0');R(16,14,4,1,'#e88aa0');R(13,16,3,1,'#e88aa0');}
   }finally{X=keep;}
-  return cv;
+  return pxCanvas(cv);
 }
 function openShop(){renderShop();shopM.classList.add('show');}
 function closeShop(){shopM.classList.remove('show');}

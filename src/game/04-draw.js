@@ -97,7 +97,7 @@ function dRender(force){
       else if(ph==='draw'){head.appendChild(pgEl('div','qnote',(g.nm[i]||'Jemand')+' malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
       else{const d=dDrawer(g,i,ps),w=d&&d.j&&d.j.w&&d.j.w[i]?str(d.j.w[i],20):(iDraw?dWord[g.id+'|'+i]:'')||'…';head.appendChild(pgEl('div','dword','Das Wort war: '+w));}
       B.appendChild(head);
-      const cv=pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':''));cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
+      const cv=pxCanvas(pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':'')),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
       if(iDraw&&ph==='draw'){
         let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const [x,y]=dCell(cv,e);dLast=[x,y];dPaint(x,y,x,y);dSendPx(i);e.preventDefault();});
         cv.addEventListener('pointermove',e=>{if(!down)return;const [x,y]=dCell(cv,e);dPaint(dLast[0],dLast[1],x,y);dLast=[x,y];dSendPx(i);});
@@ -186,7 +186,7 @@ function dRenderBot(force){
       if(b.fin)head.appendChild(pgEl('div','dword',(b.got[b.i]!==undefined?'Richtig: ':'Das war: ')+word));
       else{head.appendChild(pgEl('div','qnote','Bild '+(b.i+1)+' von '+b.words.length+': der Computer malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
       B.appendChild(head);
-      const cv=pgEl('canvas','dcanvas');cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
+      const cv=pxCanvas(pgEl('canvas','dcanvas'),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
       if(!b.fin){const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='Was ist das?';inp.autocomplete='off';inp.setAttribute('aria-label','Raten');
         const go=pgBtn('btn dark','Raten',()=>{dBotGuess(inp.value);});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
         row.appendChild(inp);row.appendChild(go);B.appendChild(row);setTimeout(()=>inp.focus(),0);

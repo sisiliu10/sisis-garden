@@ -36,7 +36,7 @@ async function enterGrp(gid){
 }
 function exitGrp(){
   grpId=null;grpMembers=[];grpHud.hidden=true;grpM.classList.remove('show');
-  scene='garden';worldEl.style.visibility='';av.x=120;av.y=216;av.back=false;av.target=null;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));camR=-1;setPrompt(null);
+  scene='garden';worldEl.style.visibility='';av.x=120;av.y=216;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;setPrompt(null);
   cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
 }
 function grpRemember(gid){try{const a=JSON.parse(localStorage.getItem('garden-grp')||'[]').filter(x=>x!==gid);a.unshift(gid);localStorage.setItem('garden-grp',JSON.stringify(a.slice(0,20)));}catch(e){}}

@@ -241,7 +241,7 @@ function drawRoomTank(t){
     R(x-1,y,3,2,f.c.b);R(x-d*2,y,1,2,f.c.f||f.c.b);R(x+d,y,1,1,'#1d1924');});
   R(161,91,1,20,'rgba(255,255,255,.35)');
 }
-const fishM=document.getElementById('fishM'),aqCv=document.getElementById('aqCv'),aqX=aqCv.getContext('2d');
+const fishM=document.getElementById('fishM'),aqCv=pxCanvas(document.getElementById('aqCv'),{live:true}),aqX=aqCv.getContext('2d');
 let aqSwim=[],aqRaf=0;
 function openAquarium(){renderAquarium();fishM.classList.add('show');cancelAnimationFrame(aqRaf);aqRaf=requestAnimationFrame(aqLoop);}
 function closeAquarium(){fishM.classList.remove('show');cancelAnimationFrame(aqRaf);}
@@ -254,7 +254,7 @@ function renderAquarium(){
   document.getElementById('fishS').textContent=!got.length?(visiting?'Noch keine Fische gefangen.':'Noch leer. Tipp aufs Wasser, dann wirfst du am Steg die Angel aus.'):got.length+' von '+FISH.length+' Arten entdeckt, '+total+(total===1?' Fisch':' Fische')+' im Eimer.';
   const grid=document.getElementById('aqGrid');grid.innerHTML='';
   FISH.forEach(f=>{const n=b.c[f.id]||0,nb=inBucket(b,f.id),d=document.createElement('div');d.className='aqf'+(n?'':' no');
-    const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
+    const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=n?f.n:'???';const c=document.createElement('span');c.className='c';c.textContent=n?nb+'×':'';
     d.append(cv,nm,c);grid.appendChild(d);});
   aqSwim=[];got.forEach((f,i)=>{for(let k=0;k<Math.min(3,inBucket(b,f.id));k++)aqSwim.push({id:f.id,x:20+Math.random()*160,y:16+((aqSwim.length*13)%62),v:(6+Math.random()*8)*(Math.random()<.5?-1:1),ph:Math.random()*6});});
@@ -315,7 +315,7 @@ function openGrill(){
   if(!have.length){sayFish(visiting?'Der Eimer ist leer':'Erst einen Fisch fangen',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
-    const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));
+    const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=f.n;const c=document.createElement('span');c.className='c';c.textContent=inBucket(b,f.id)+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+grillCoins(f);const ci=document.createElement('i');ci.className='ci';gc.appendChild(ci);
     bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillFish(f);};grid.appendChild(bt);});
   grillM.classList.add('show');

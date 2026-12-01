@@ -121,6 +121,7 @@ let IX=0,IY=0,isleItems=[],isleMine=[],isleLoaded=0,isleBusy=false,isleSig='',is
 const ISLE_K=[['flower','Blume'],['tulip','Tulpe'],['stone','Steine'],['lantern','Laterne'],['shell','Muschel'],['mushroom','Pilz']];
 const ISLE_DAY=3;
 function isleOrigin(){IX=Math.floor((W-IW)/2);IY=Math.max(46,Math.floor((H-IH)/2));}
+window.__isle=(x,y)=>{isleOrigin();return [(IX+x)*S,(IY+y)*S];}; // automated checks: a spot on the island on the screen
 function isleShape(x,y,f){const dx=x-ISL.cx,dy=y-ISL.cy,a=Math.atan2(dy/ISL.ry,dx/ISL.rx),m=1+.06*Math.sin(3*a+1)+.04*Math.sin(5*a+2);const ex=dx/(ISL.rx*f*m),ey=dy/(ISL.ry*f*m);return ex*ex+ey*ey<1;}
 function onJetty(x,y){return x>JET.x0+1&&x<JET.x1-1&&y>JET.y0-4&&y<JET.y1;}
 function isleBlocked(x,y){
@@ -177,7 +178,7 @@ function enterIsland(){
 }
 function exitIsland(){
   scene='garden';worldEl.style.visibility='';isleHud.hidden=true;isleM.classList.remove('show');
-  av.x=120;av.y=216;av.back=false;av.target=null;camY=clamp(av.y+OY-H*.55,0,Math.max(0,TH-H));camR=-1;setPrompt(null);
+  av.x=120;av.y=216;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;setPrompt(null);
   cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
 }
 function isleNearExit(){return onJetty(av.x,av.y)&&av.y>180;}
@@ -275,7 +276,7 @@ const isleM=document.createElement('div');isleM.className='modal';isleM.id='isle
 isleM.innerHTML='<div class="panel ipanel"><div class="askt">Was legst du hier hin?</div><div class="ipick" id="iPick"></div><p class="ileft" id="iLeft"></p><button class="gclose" id="iNo" type="button">Abbrechen</button></div>';
 document.body.appendChild(isleM);
 (function(){const box=isleM.querySelector('#iPick');ISLE_K.forEach(([k,l],i)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;
-  const c=document.createElement('canvas');c.width=16;c.height=14;const keep=X;X=c.getContext('2d');drawIsleThing(k,8,13,i%4===0?0:i%4,0,0);X=keep;
+  const c=document.createElement('canvas');c.width=16;c.height=14;const keep=X;X=c.getContext('2d');drawIsleThing(k,8,13,i%4===0?0:i%4,0,0);X=keep;pxCanvas(c);
   const s=document.createElement('span');s.textContent=l;b.appendChild(c);b.appendChild(s);b.onclick=()=>isleDrop(k);box.appendChild(b);});})();
 isleM.querySelector('#iNo').onclick=()=>isleM.classList.remove('show');
 let isleOpenT=0;
@@ -311,7 +312,7 @@ function islandSprite(gd,big){
   else if(gd){const ps=(gd.data.projects||[]).slice(0,6),r=rng(hashStr(gd.id));
     ps.forEach((p,i)=>{const x=Math.round(cx-12+i*5+r()*2),y=Math.round(cy-2+(i%2?2:-1));const tall=p.progress>60;R(x,y-(tall?5:3),1,tall?5:3,'#4f9e3f');R(x-1,y-(tall?7:4),3,2,p.kind==='tree'||p.kind==='plum'?'#3f8f44':ISLE_COL[i%4][0]);});
     R(cx+10,cy-6,6,4,'#f6ead2');R(cx+9,cy-8,8,2,'#c55a3c');R(cx+12,cy-4,2,2,'#7a5434');}
-  X=keep;return c;
+  X=keep;return pxCanvas(c);
 }
 function renderMap(soft){
   const sea=document.getElementById('mapSea');if(!sea)return;

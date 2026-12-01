@@ -221,7 +221,7 @@ def island_contribute(pw, chk, device):
             if m: found = m.group(0); break
         chk("tapping an item shows who left it", bool(found) and re.search(r"dir|Tessa", found) is not None, str(found))
         if True:
-            c.point(*((195, 560) if c.mobile else (640, 600)))  # walk down the jetty
+            c.point(*pg.evaluate("()=>window.__isle(116,190)"))  # walk down the jetty
             ok = wait_seen(pg, pg.get_by_text("Garden", exact=True), 8000)
             chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 Sachen liegen hier")))
     finally:
@@ -245,7 +245,7 @@ def menu_and_cottage(pw, chk, device):
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
         focus_desk(c, chk)
-        c.point(*((105, 520) if c.mobile else (505, 520)))  # walk to the arcade cabinet
+        c.point(*pg.evaluate("()=>window.__room(46,172)"))  # walk to the arcade cabinet
         prompt = c.btn("Arcade", exact=False)
         got = wait_seen(pg, prompt, 7000)
         chk("cottage: 'Arcade' offered at the cabinet", got)
@@ -268,7 +268,7 @@ def menu_and_cottage(pw, chk, device):
 # --- focus desk: sit down, start a session, the timer shows, stop it -------------
 def focus_desk(c, chk):
     pg = c.pg
-    desk = (145, 327) if c.mobile else (567, 277)  # the desk drawers, not the computer screen
+    desk = tuple(pg.evaluate("()=>window.__room(84,64)"))  # the desk drawers, not the computer screen
     # as a guest in someone's cottage the desk only shows their dashboard: nobody sits at another person's desk
     c.point(*desk)
     dash = wait_seen(pg, pg.get_by_role("heading", name="Dashboard", exact=True), 8000)
@@ -276,7 +276,7 @@ def focus_desk(c, chk):
     if dash: c.press(c.btn("Close")); pg.wait_for_timeout(500)
     c.press(c.btn("← Home", exact=False)); pg.wait_for_timeout(1500)
     pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
-    c.point(*desk)
+    c.point(*pg.evaluate("()=>window.__room(84,64)"))
     got = wait_seen(pg, pg.get_by_role("heading", name="Focus", exact=True), 8000)
     chk(("tap" if c.mobile else "click") + " on the desk sits you down and opens Focus", got)
     if not got: return

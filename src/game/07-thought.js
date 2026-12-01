@@ -243,7 +243,7 @@ function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textC
   el.classList.toggle('more',gxMoreLeft());
   if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,gxPages[gxPage]);}
 // a portrait of whoever speaks, then the text types itself
-function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(cv);gxTypeStart(el);}
+function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(pxCanvas(cv));gxTypeStart(el);}
 function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
 /* the end of every experiment: what it comes down to, and where it sits in the history of ideas */
 const GX_ESS={

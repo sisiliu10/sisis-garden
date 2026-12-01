@@ -226,14 +226,77 @@ const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
+
+/* ================= sharp pixel pictures outside the game canvas ================= */
+// Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
+// are drawn at their own small size and shown bigger with CSS. A browser enlarging by an odd factor (1.67x, 2.8x, 7.875x on
+// many phones) makes some pixels a screen pixel wider than their neighbours. pxCanvas fixes that for one canvas: the code
+// keeps drawing on it at its small size (width, height and getContext show the small picture), and what the screen shows is
+// that picture copied at the screen's own resolution, every pixel exactly k x k screen pixels, centred. Scenes (edge) stretch
+// their outer rows and columns to the border, strips (tile) repeat. live: redrawn every frame while visible (animations).
+const PXW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),PXH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height');
+function pxCanvas(cv,o){
+  if(!cv||cv._src)return cv;o=o||{};
+  const s=document.createElement('canvas');s.width=PXW.get.call(cv);s.height=PXH.get.call(cv);
+  try{s.getContext('2d').drawImage(cv,0,0);}catch(e){}
+  cv._src=s;cv._mode=o.edge?'edge':o.tile?'tile':'';cv._live=!!o.live;cv._g=null;
+  Object.defineProperty(cv,'width',{configurable:true,get:()=>s.width,set:v=>{s.width=v;cv._g=null;pxSoon();}});
+  Object.defineProperty(cv,'height',{configurable:true,get:()=>s.height,set:v=>{s.height=v;cv._g=null;pxSoon();}});
+  cv.getContext=function(){return s.getContext.apply(s,arguments);};
+  cv.dataset.px=cv._live?'live':'1';pxSoon();return cv;
+}
+// where the picture goes on the screen (read from the layout; transforms like an opening animation are ignored)
+function pxMeasure(cv){
+  if(!cv.isConnected){cv._g=null;return;}
+  const cs=getComputedStyle(cv);if(cs.display==='none'||!cv.getClientRects().length){cv._g=null;return;}
+  const dpr=devicePixelRatio||1,n=v=>parseFloat(v)||0,bb=cs.boxSizing==='border-box';
+  const w=n(cs.width)-(bb?n(cs.borderLeftWidth)+n(cs.borderRightWidth)+n(cs.paddingLeft)+n(cs.paddingRight):0);
+  const h=n(cs.height)-(bb?n(cs.borderTopWidth)+n(cs.borderBottomWidth)+n(cs.paddingTop)+n(cs.paddingBottom):0);
+  const W=Math.max(1,Math.round(w*dpr)),H=Math.max(1,Math.round(h*dpr)),s=cv._src;
+  const k=Math.max(1,Math.floor(Math.min(W/s.width,H/s.height)+.002));
+  cv._g={W,H,k,ox:Math.floor((W-s.width*k)/2),oy:Math.floor((H-s.height*k)/2)};
+}
+function pxBlit(cv){
+  const G=cv._g,s=cv._src;if(!G||!s.width||!s.height)return;
+  if(PXW.get.call(cv)!==G.W)PXW.set.call(cv,G.W);if(PXH.get.call(cv)!==G.H)PXH.set.call(cv,G.H);
+  const x=HTMLCanvasElement.prototype.getContext.call(cv,'2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,G.W,G.H);
+  const dw=s.width*G.k,dh=s.height*G.k;
+  if(cv._mode==='tile'){const oy=G.H-dh;let tx=(G.W%dw)>>1;if(tx>0)tx-=dw;for(;tx<G.W;tx+=dw)x.drawImage(s,0,0,s.width,s.height,tx,oy,dw,dh);return;}
+  x.drawImage(s,0,0,s.width,s.height,G.ox,G.oy,dw,dh);
+  if(cv._mode==='edge'){
+    if(G.ox>0){x.drawImage(s,0,0,1,s.height,0,G.oy,G.ox,dh);x.drawImage(s,s.width-1,0,1,s.height,G.ox+dw,G.oy,G.W-G.ox-dw,dh);}
+    if(G.oy>0){x.drawImage(cv,0,G.oy,G.W,1,0,0,G.W,G.oy);x.drawImage(cv,0,G.oy+dh-1,G.W,1,0,G.oy+dh,G.W,G.H-G.oy-dh);}}
+}
+let pxPend=false;
+function pxSoon(){if(pxPend)return;pxPend=true;requestAnimationFrame(()=>{pxPend=false;document.querySelectorAll('canvas[data-px]').forEach(cv=>{pxMeasure(cv);pxBlit(cv);});});}
+// the animated ones: copied again every frame while they can be seen
+(function pxLoop(){requestAnimationFrame(pxLoop);document.querySelectorAll('canvas[data-px="live"]').forEach(cv=>{if(cv._g)pxBlit(cv);});})();
+addEventListener('resize',pxSoon);
+// a menu opens or a page inside it changes: lay the pictures out again
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=devicePixelRatio||1;return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 function disc(cx,cy,r,c){X.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 
+// where the camera starts when you arrive somewhere in the garden: as high as possible, with you inside the calm middle band
+function camFor(y){return clamp(y+OY-H*.62,0,Math.max(0,TH-H));}
+let pxExact=false,scaledFor='';
+// what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
+// is a single room, so it gets its own, larger scale: on a laptop it fills the window instead of sitting small in the dark.
+function sceneBox(){return scene==='house'?{w:228,h:218,top:56,bot:112}:{w:CW,h:CH,top:0,bot:0};}
 function resize(){
-  const vw=innerWidth, vh=innerHeight;
-  S=Math.min(vw/CW,vh/CH);
+  const vw=innerWidth, vh=innerHeight, dpr0=devicePixelRatio||1, SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
+  scaledFor=scene==='house'?'house':'world';
+  // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
+  // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
+  // k is the whole number just below the ideal size, or just above it when that only trims a few game pixels at the very
+  // edges. The picture can get up to 20% smaller than the ideal fit; the world then simply shows a little more around it.
+  let k=Math.floor(f+.02);const kr=Math.round(f);
+  if(kr>k&&SB.w-vw*dpr0/kr<=6&&SB.h-vh2*dpr0/kr<=6)k=kr;
+  pxExact=k>=1&&k/f>=.8;
+  S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
@@ -241,8 +304,8 @@ function resize(){
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
-  {const dpr=devicePixelRatio||1,f=S*dpr,hard=f>=3.5||Math.abs(f-Math.round(f))<.06;outK=Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink)
-    out.width=W*outK; out.height=H*outK; out.style.width=(W*S)+'px'; out.style.height=(H*S)+'px'; outX.imageSmoothingEnabled=false;
+  {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
+    out.width=W*outK; out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(W*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp

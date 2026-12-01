@@ -70,7 +70,7 @@ function hRender(force){
   // the flower is drawn every frame; the rest only when it changes
   const key=[g?g.id:'',st?[...st.set].join(''):'',over?1:0,hErr,watch?1:0].join('|');
   if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';
-    if(g){const cv=pgEl('canvas','hflower');cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
+    if(g){const cv=pxCanvas(pgEl('canvas','hflower'),{live:true});cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
       const wd=pgEl('div','hword');g.w.split('').forEach(c=>{const b=pgEl('span',st.set.has(c)?'on':'',st.set.has(c)||over?c:'');if(over&&!st.set.has(c))b.className='miss';wd.appendChild(b);});B.appendChild(wd);}
     if(g&&!over){
       if(watch){B.appendChild(pgEl('div','qnote','Dein Wort: '+g.w+'. Die anderen raten jetzt.'));}
