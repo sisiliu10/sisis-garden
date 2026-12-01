@@ -287,14 +287,20 @@ def focus_desk(c, chk):
     c.press(c.btn("← Home", exact=False)); pg.wait_for_timeout(1500)
     pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
     c.point(*pg.evaluate("()=>window.__room(84,64)"))
-    got = wait_seen(pg, pg.get_by_role("heading", name="Focus", exact=True), 8000)
-    chk(("tap" if c.mobile else "click") + " on the desk sits you down and opens Focus", got)
-    if not got: return
-    chk("Focus offers lengths 15, 25, 50, 90 minutes", all(seen(c.btn(f"{m} minutes")) for m in (15, 25, 50, 90)))
-    c.press(c.btn("Start")); pg.wait_for_timeout(1500)
+    # sitting down starts the timer at once, no card first
     clock = pg.get_by_role("timer").get_by_text(re.compile(r"^\d\d:\d\d$"))
-    chk("Start shows the focus timer counting down", seen(clock) and clock.first.inner_text() in ("25:00", "24:59", "24:58", "24:57"),
+    got = wait_seen(pg, clock, 8000)
+    chk(("tap" if c.mobile else "click") + " on the desk sits you down and starts the timer", got and clock.first.inner_text() in ("25:00", "24:59", "24:58", "24:57", "24:56"),
         clock.first.inner_text() if clock.count() else "no timer")
+    chk("no card pops up when you sit down", not seen(pg.get_by_role("heading", name="Focus", exact=True)))
+    if not got: return
+    c.press(clock.first); pg.wait_for_timeout(800)
+    card = seen(pg.get_by_role("heading", name="Focus", exact=True))
+    chk("tapping the timer opens Focus with lengths 15, 25, 50, 90 minutes", card and all(seen(c.btn(f"{m} minutes")) for m in (15, 25, 50, 90)))
+    if card:
+        c.press(c.btn("50 minutes")); pg.wait_for_timeout(800)
+        chk("choosing 50 minutes while it runs changes the timer", clock.first.inner_text() in ("50:00", "49:59", "49:58", "49:57", "49:56", "49:55"), clock.first.inner_text())
+        c.press(c.btn("Close")); pg.wait_for_timeout(500)
     chk("the timer can be paused", seen(c.btn("Pause")))
     c.press(c.btn("Stop and log it")); pg.wait_for_timeout(800)
     chk("stopping right away logs nothing and says so", seen(pg.get_by_text("nothing was logged", exact=False)) and not seen(clock))

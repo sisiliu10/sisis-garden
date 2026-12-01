@@ -29,6 +29,13 @@ function foStart(l,p,mins){
   foUi=null;foSave();foSchedule();foPaint();lastPres='';
   try{Snd.unlock();Lofi.mood('focus');if(musicWanted&&!Lofi.on)Lofi.start();}catch(e){}
 }
+// sitting down starts a session right away: the last project and length you used (or your newest project, 25 min)
+function foAutoStart(){const d=foData(),ch=foChoices(),pk=(d.last&&ch.find(x=>x.l===d.last.l&&x.p===d.last.p))||ch[0]||{l:'Focus',p:''};
+  foPick=pk;foOther=false;foStart(pk.l,pk.p,d.last?d.last.d:25);}
+// change what the running session is about, or how long it is, without starting over
+function foRetarget(l,p){const d=foData(),r=foRun();if(!r)return;r.l=str(l,24)||'Focus';r.p=str(p,24);d.last={l:r.l,p:r.p,d:Math.round(r.d/60000)};foSave();foPaint();lastPres='';}
+function foSetLen(mins){const d=foData(),r=foRun();if(!r)return;const done=r.d-foLeft(r),nd=clamp(Math.round(mins),5,180)*60000,left=Math.max(0,nd-done);
+  r.d=nd;if(r.end)r.end=Date.now()+left;else r.left=left;d.last={l:r.l,p:r.p,d:Math.round(nd/60000)};foSave();foSchedule();foPaint();lastPres='';}
 function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;foSave();foSchedule();foPaint();lastPres='';}
 function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;foSave();foSchedule();foPaint();lastPres='';}
 // full: the timer ran out (now or while you were away); otherwise you stopped early and the minutes so far count
@@ -78,7 +85,8 @@ function sitDesk(card){
   if(visiting||scene!=='house')return;
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
   try{Sfx.chair();}catch(e){}
-  if(card!==false)openFocus();
+  // no card first: you sit down and the timer runs (tap the timer or the desk again to change what it is about)
+  if(card!==false){const r=foRun();if(!r)foAutoStart();else if(!r.end)foResume();}
 }
 function standDesk(){if(!deskSit)return;deskSit=false;av.x=DESK.x;av.y=DESK.y;lastPres='';}
 function openFocus(){if(visiting)return;renderFocus();focusM.classList.add('show');}
@@ -98,7 +106,8 @@ function foCardTick(){const r=foRun(),el=$fo('foLeftT');if(!r||!el){if(focusM.cl
   const tx=r.end?`${mmss(foLeft(r))} left`:`paused, ${mmss(foLeft(r))} left`;if(el.textContent!==tx)el.textContent=tx;}
 function renderFocus(){
   const d=foData(),r=foRun();foCardSig=r?r.s+':'+r.end+':'+Math.floor((r.d-foLeft(r))/60000):'';
-  $fo('foSet').hidden=!!r;$fo('foNow').hidden=!r;
+  $fo('foGo').hidden=!!r;$fo('foNow').hidden=!r;
+  if(r&&!focusM.classList.contains('show')){foPick={l:r.l,p:r.p};foOther=false;foMin=Math.round(r.d/60000);}
   if(r){
     const now=$fo('foNow');now.textContent='';
     const t=document.createElement('div');t.className='fonow';const b=document.createElement('b');b.textContent=r.l||'Focus';t.appendChild(b);
@@ -107,21 +116,22 @@ function renderFocus(){
     const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.textContent=r.end?'Pause':'Resume';pb.onclick=()=>{r.end?foPause():foResume();renderFocus();};
     const sb=document.createElement('button');sb.type='button';sb.className='btn';sb.textContent='Stop and log it';sb.onclick=()=>{foFinish(false);renderFocus();};
     bs.appendChild(pb);bs.appendChild(sb);now.appendChild(bs);
-  }else{
-    const ch=foChoices();
+  }
+  {
+    const ch=foChoices();if(r&&!ch.some(x=>x.l===r.l&&x.p===r.p))ch.unshift({l:r.l,p:r.p});
     if(!foPick)foPick=d.last&&ch.find(x=>x.l===d.last.l&&x.p===d.last.p)||ch[0]||null;
     if(d.last&&!focusM.classList.contains('show'))foMin=d.last.d;
     const wh=$fo('foWhat');wh.textContent='';
     const ownIn=$fo('foOwn');if(ownIn.value.trim())foOther=true;ownIn.hidden=!foOther;
     ch.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='foc'+(x.p?' proj':'');b.textContent=x.l;if(x.t)b.title=x.t+(x.p?', watered after 10 min':'');
       const on=!foOther&&foPick&&foPick.l===x.l&&foPick.p===x.p;b.setAttribute('aria-pressed',on?'true':'false');
-      b.onclick=()=>{foPick=x;foOther=false;ownIn.value='';renderFocus();};wh.appendChild(b);});
+      b.onclick=()=>{foPick=x;foOther=false;ownIn.value='';if(foRun())foRetarget(x.l,x.p);renderFocus();};wh.appendChild(b);});
     // something that is not in the list: a small + opens a text field
     const plus=document.createElement('button');plus.type='button';plus.className='foc foplus';plus.textContent='+';plus.setAttribute('aria-label','Something else');plus.setAttribute('aria-pressed',foOther?'true':'false');
     plus.onclick=()=>{foOther=!foOther;if(!foOther)ownIn.value='';renderFocus();if(foOther)ownIn.focus();};wh.appendChild(plus);
     const ln=$fo('foLen');ln.textContent='';
     FO_LENS.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='foc';b.textContent=m;b.setAttribute('aria-label',m+' minutes');
-      b.setAttribute('aria-pressed',m===foMin?'true':'false');b.onclick=()=>{foMin=m;renderFocus();};ln.appendChild(b);});
+      b.setAttribute('aria-pressed',m===foMin?'true':'false');b.onclick=()=>{foMin=m;if(foRun())foSetLen(m);renderFocus();};ln.appendChild(b);});
     const u=document.createElement('span');u.className='fou';u.textContent='min';ln.appendChild(u);
   }
   // today, the way a day planner shows it: from, to, what, how long
@@ -143,7 +153,7 @@ function foPickNow(){
 }
 $fo('foGo').onclick=()=>{const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';closeFocus();foStart(pk.l,pk.p,foMin);};
 $fo('foOwn').addEventListener('input',()=>{renderFocus();});
-$fo('foOwn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$fo('foGo').click();}if(e.key==='Escape'){e.stopPropagation();$fo('foOwn').blur();closeFocus();}});
+$fo('foOwn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(foRun()){const pk=foPickNow();foPick=pk;foOther=false;$fo('foOwn').value='';foRetarget(pk.l,pk.p);renderFocus();}else $fo('foGo').click();}if(e.key==='Escape'){e.stopPropagation();$fo('foOwn').blur();closeFocus();}});
 // closing the card without a session running also gets you up from the desk
 $fo('foClose').onclick=()=>{closeFocus();if(!foRun())standDesk();};
 $fo('foDash').onclick=()=>{closeFocus();openDash();};
@@ -181,6 +191,8 @@ function foPaint(){
   else{const tt=k==='done'?'Time for a little break':TITLE0;if(document.title!==tt)document.title=tt;}
 }
 foHud.addEventListener('pointerdown',e=>e.stopPropagation());
+// tap the time or the name to change what the session is about or how long it runs
+$fo('foT').addEventListener('click',()=>{if(foRun()&&!visiting)openFocus();});
 
 // four times a second: the numbers, the title, and anything that changed on the other device (phone and laptop share a session)
 let foBooted=false;

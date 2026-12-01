@@ -77,23 +77,20 @@ const GAMES=[
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
 const GART={
- // the quiz gets a wide stage (128x40): curtains, bulbs, spotlights, the duck host, the question board and a buzzer desk
+ // the quiz as a small stage, the same size as every other game: curtains, bulbs, the question board, a buzzer
  quiz(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
-   r(0,0,128,40,'#241650');
-   for(let i=0;i<9;i++){X.fillStyle=i%2?'rgba(255,240,190,.07)':'rgba(255,240,190,.12)';X.beginPath();X.moveTo(64,-6);X.lineTo(18+i*11,33);X.lineTo(24+i*11,33);X.fill();}
-   for(let x=16;x<112;x+=5){r(x,6,2,2,(x/5)%2<1?'#f2c94c':'#ffe9a0');r(x,8,2,1,'#8a6a20');}
-   for(let x=0;x<128;x++){const sc=Math.round(Math.abs(Math.sin(x*Math.PI/16))*2);r(x,0,1,3+sc,x%4<2?'#c8344c':'#b22d43');}
-   r(0,0,128,1,'#f2c94c');
-   [[0,1],[114,-1]].forEach(([x0,d])=>{for(let i=0;i<14;i++)r(x0+i,0,1,36,(i+(d<0?1:0))%3===0?'#8e2236':i%3===1?'#c8344c':'#b22d43');r(x0+(d>0?9:2),18,3,2,'#f2c94c');});
-   r(0,33,128,7,'#b07a4a');r(0,33,128,1,'#d39a5e');for(let x=6;x<128;x+=13)r(x,35,1,4,'#8a5a36');r(0,39,128,1,'#7a4a2c');
-   r(63,24,2,9,'#5a3a22');r(56,9,16,15,'#1d1238');r(57,10,14,13,'#fffdf7');
-   // a bold two-pixel question mark with a gold drop shadow and a small highlight
-   {const Q=[".#####.","##...##","##...##","....##.","...##..","...##..",".......","...##..","...##.."];
-    [[1,1,'#f2c94c'],[0,0,'#e8506c']].forEach(([dx,dy,c])=>{X.fillStyle=c;Q.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='#')X.fillRect(60+x+dx,11+y+dy,1,1);}));});
-    X.fillStyle='#ff9ab0';X.fillRect(61,11,2,1);X.fillRect(60,12,1,1);}
-   try{X.drawImage(duckImg['1'][1],28,5);}catch(e){}
-   r(84,22,22,11,'#3b2a6e');r(84,22,22,2,'#5a43a0');r(87,26,16,5,'#2d1c60');r(93,19,4,3,'#e8443a');r(92,21,6,1,'#7a1e2a');r(94,19,1,1,'#ff9a8a');
-   r(86,27,3,1,'#f2c94c');r(101,27,3,1,'#f2c94c');},
+   r(0,0,48,30,'#241650');
+   for(let i=0;i<4;i++){X.fillStyle='rgba(255,240,190,.09)';X.beginPath();X.moveTo(24,-4);X.lineTo(9+i*8,25);X.lineTo(13+i*8,25);X.fill();}
+   for(let x=0;x<48;x++){const sc=Math.round(Math.abs(Math.sin(x*Math.PI/8)));r(x,0,1,2+sc,x%4<2?'#c8344c':'#b22d43');}
+   r(0,0,48,1,'#f2c94c');
+   for(let x=8;x<40;x+=4)r(x,5,2,1,(x/4)%2<1?'#f2c94c':'#ffe9a0');
+   [[0,1],[43,-1]].forEach(([x0])=>{for(let i=0;i<5;i++)r(x0+i,0,1,25,i%3===0?'#8e2236':i%3===1?'#c8344c':'#b22d43');});
+   r(1,12,3,1,'#f2c94c');r(44,12,3,1,'#f2c94c');
+   r(0,25,48,5,'#b07a4a');r(0,25,48,1,'#d39a5e');for(let x=5;x<48;x+=9)r(x,27,1,3,'#8a5a36');
+   r(17,20,2,5,'#5a3a22');r(11,7,14,13,'#1d1238');r(12,8,12,11,'#fffdf7');
+   {const Q=[".#####.","##...##","....##.","...##..","...##..",".......","...##.."];
+    [[1,1,'#f2c94c'],[0,0,'#e8506c']].forEach(([dx,dy,c])=>{X.fillStyle=c;Q.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='#')X.fillRect(14+x+dx,9+y+dy,1,1);}));});}
+   r(29,19,12,6,'#3b2a6e');r(29,19,12,1,'#5a43a0');r(34,17,3,2,'#e8443a');r(33,18,5,1,'#7a1e2a');r(31,22,2,1,'#f2c94c');r(37,22,2,1,'#f2c94c');},
  draw(X){X.fillStyle='#2f7d7a';X.fillRect(0,0,48,30);X.fillStyle='#7a4a2a';X.fillRect(14,22,2,8);X.fillRect(32,22,2,8);X.fillRect(23,2,2,4);X.fillStyle='#5a3418';X.fillRect(12,21,24,2);
    X.fillStyle='#fffdf7';X.fillRect(12,5,24,16);X.fillStyle='#f2c94c';X.fillRect(15,8,4,4);X.fillStyle='#3f9a4a';X.fillRect(12,17,24,4);X.fillStyle='#e8506c';X.fillRect(25,12,7,5);X.fillStyle='#b5552a';X.fillRect(24,10,9,2);X.fillStyle='#1d1238';X.fillRect(27,14,2,3);
    X.fillStyle='#f49ab8';X.fillRect(38,9,2,10);X.fillStyle='#1d1238';X.fillRect(38,19,2,2);},
@@ -116,7 +113,7 @@ function renderMenu(){
   const box=document.getElementById('gPick');let best=null;
   if(!box.dataset.built){box.dataset.built=1;box.innerHTML='';
     GAMES.forEach(g=>{const b=pgEl('button','mcard g-'+g.k);b.type='button';b.dataset.k=g.k;
-      const cv=pgEl('canvas'),wide=g.k==='quiz';cv.width=wide?128:48;cv.height=wide?40:30;GART[g.k](cv.getContext('2d'));b.appendChild(pxCanvas(cv,{edge:true}));
+      const cv=pgEl('canvas');cv.width=48;cv.height=30;GART[g.k](cv.getContext('2d'));b.appendChild(pxCanvas(cv,{edge:true}));
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';

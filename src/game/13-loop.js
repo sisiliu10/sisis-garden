@@ -374,3 +374,28 @@ function drawMirror(c,t){
   // small carved top ornament
   r(21,3,6,1,'#8a5a36');r(23,2,2,1,'#e8c08a');
 }
+
+/* ================= every view can be left the same way: a × in its top-right corner, Escape, a tap beside it ================= */
+// each view closes through its own function, so games end cleanly and the desk lets you get up
+const MX_CLOSE={coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
+  wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();}};
+// games: a tap next to the board would end them by accident, so there only the × and Escape close
+const MX_NOTAP=new Set(['arcM','coM','quizM','c4M','creator']);
+function mxCan(m){return !(m.id==='creator'&&!(home&&home.created));}   // the very first avatar has to be made
+function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
+  if(m.classList.contains('pgm')&&m._close)return m._close();
+  const f=MX_CLOSE[m.id];if(f)return f();
+  const own=[...m.querySelectorAll('button')].find(b=>b.offsetParent&&!b.classList.contains('mx')&&(/^(close|cancel|not now|done)$/i.test(b.textContent.trim())||b.getAttribute('aria-label')==='Close'));
+  if(own)return own.click();
+  m.classList.remove('show');}
+function mxFit(m){const box=m.firstElementChild;if(!box)return;
+  const has=box.querySelector('.mx,.qtop button[aria-label="Close"],.arctop .arcx,.maph #mapClose,.wmh #wmClose,.fbx');
+  if(!has){const b=document.createElement('button');b.type='button';b.className='mx';b.textContent='×';b.setAttribute('aria-label','Close');
+    b.addEventListener('click',e=>{e.stopPropagation();closeModal(m);});box.prepend(b);}
+  const x=box.querySelector('.mx');if(x)x.hidden=!mxCan(m);
+  if(!m._mxTap){m._mxTap=1;m.addEventListener('pointerdown',e=>{if(e.target===m&&!MX_NOTAP.has(m.id)&&!m.classList.contains('pgm'))closeModal(m);});}}
+document.querySelectorAll('.modal').forEach(mxFit);
+new MutationObserver(ms=>{for(const r of ms){const t=r.target;
+  if(r.type==='attributes'&&t.classList&&t.classList.contains('modal')&&t.classList.contains('show'))mxFit(t);
+  if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('modal'))mxFit(n);});}})
+  .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});

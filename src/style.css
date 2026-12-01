@@ -208,7 +208,7 @@
   .nbrow a{color:var(--ink);font-weight:600;text-decoration:none}
   .ro{font-size:14px;margin-top:8px;padding:6px 9px;background:#fff8e6;border:2px dashed #d9c49a}
   .ro:empty{display:none}
-.askp{width:min(420px,100%);background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(42,36,48,.3);padding:16px 18px 0;position:relative;overflow:hidden}
+.askp{width:min(420px,100%);max-height:100%;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(42,36,48,.3);padding:16px 18px 0;position:relative;overflow-x:hidden;overflow-y:auto}
   .askt{font-size:24px;font-weight:700;letter-spacing:.5px}
   .askp p{font-size:16px;margin-top:6px}
   .gpick{margin-top:10px}
@@ -218,7 +218,7 @@
   .gopt:hover .gn,.gopt:focus-visible .gn{color:#e8506c}
   .gopt .gn{display:block;font-size:20px;font-weight:700}
   .gopt .gs{display:block;font-size:14px;color:#6d6472;margin-top:2px}
-  .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin-top:12px}
   .mcard{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;background:#fffdf7;border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.35);cursor:pointer;font:inherit;color:var(--ink);overflow:hidden;min-width:0}
   .mcard canvas{display:block;width:100%;height:auto;aspect-ratio:48/30;image-rendering:pixelated;border-bottom:3px solid var(--ink)}
   .mcard .gtx{display:block;padding:7px 9px 9px}
@@ -229,11 +229,10 @@
   .mcard.live .gs{color:#2f8a3a;font-weight:700}
   .mcard.live::after{content:'';position:absolute;top:7px;right:7px;width:8px;height:8px;background:#7cf08a;box-shadow:0 0 0 2px var(--ink);animation:glive 1s steps(2) infinite}
   @keyframes glive{50%{background:#2f8a3a}}
-  .mcard.g-quiz{grid-column:1/-1}.mcard.g-quiz canvas{aspect-ratio:128/40}
   @media (min-width:640px){#askM .askp{width:min(560px,100%)}}
   .gcards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  /* phones: the quiz stage on top, the other games as rows (small picture left, name right) so names are never cut */
-  @media (max-width:480px){.gcards{grid-template-columns:1fr!important;gap:8px}.gcards .mcard:not(.g-quiz){flex-direction:row;align-items:center}.gcards .mcard:not(.g-quiz) canvas{width:34%;flex:none;border-bottom:0;border-right:3px solid var(--ink)}.gcards .mcard:not(.g-quiz) .gtx{padding:6px 12px}}
+  /* every game gets the same tile; phones: one per row (small picture left, name right) so names are never cut */
+  @media (max-width:480px){.gcards{grid-template-columns:1fr!important;gap:8px}.gcards .mcard{flex-direction:row;align-items:center}.gcards .mcard canvas{width:34%;flex:none;border-bottom:0;border-right:3px solid var(--ink)}.gcards .mcard .gtx{padding:6px 12px}}
   @media (prefers-reduced-motion:reduce){.mcard.live::after{animation:none}}
   .gclose{display:block;margin:12px auto 10px;background:none;border:0;font:inherit;font-size:15px;color:#6d6472;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px}
   .c4c.drop{animation:c4drop .32s cubic-bezier(.4,0,1,1)}
@@ -1218,7 +1217,7 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:8px 10px 8px 16px;
   background:#fdf6e8;color:#4a2e20;border:3px solid #4a2e20;box-shadow:inset 0 0 0 2px #fbf1dc,4px 4px 0 rgba(20,16,24,.35)}
 #foHud[hidden]{display:none}
-#foHud .fot{display:flex;flex-direction:column;align-items:flex-start}
+#foHud .fot{display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}
 #foHud .fot[hidden],#foHud .fom[hidden]{display:none}
 #foHud .fot b{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:32px;line-height:32px;font-weight:700}
 #foHud .fot span{font-size:13px;line-height:16px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a6a7a}
@@ -1291,3 +1290,9 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .cpl b{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .cpmore{font-size:12px;color:var(--muted);margin-top:4px}
 .cprep{margin-top:16px}
+/* ---- the × in the top-right corner of every view: always there, also when the view scrolls ---- */
+.mx{position:sticky;top:0;float:right;z-index:4;width:32px;height:32px;margin:-8px -10px 4px 10px;display:flex;align-items:center;justify-content:center;padding:0;
+  font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:22px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.25);cursor:pointer;border-radius:0}
+.mx:hover{background:#ece4f2}
+.mx:active{transform:translate(2px,2px);box-shadow:none}
+.mx[hidden]{display:none}
