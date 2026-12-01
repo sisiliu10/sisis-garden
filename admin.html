@@ -29,6 +29,9 @@
   td a{color:#2a2430}
   .tag{font-family:Silkscreen,monospace;font-size:9px;border:2px solid #2a2430;padding:1px 5px;margin-left:6px;white-space:nowrap}
   .dim{color:#8b8490}
+  .on{color:#2f8a3a;font-weight:600}
+  .on::before{content:"";display:inline-block;width:7px;height:7px;background:#5aa84a;box-shadow:0 0 0 1px #2f6b2a;margin-right:6px;vertical-align:1px}
+  .rel{display:block;font-size:12px;color:#8b8490}
   .mail{font-size:13px;color:#6b6372;word-break:break-all}
   .showm{display:none}
   #msg{color:#fffdf6;font-size:17px;padding:30px 0;text-align:center}
@@ -56,7 +59,7 @@
     <div class="card">
       <div class="bar"><input id="q" placeholder="Search by name…" maxlength="20"><button id="reload" type="button">Refresh</button></div>
       <table>
-        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="email" id="thMail" hidden>Email</th><th class="n" data-k="projects">Projects</th><th class="n hidem" data-k="skills">Skills</th><th class="n hidem" data-k="prog">Progress</th><th data-k="at">Last active</th><th></th></tr></thead>
+        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="email" id="thMail" hidden>Email</th><th class="n" data-k="projects">Projects</th><th class="n hidem" data-k="skills">Skills</th><th class="n hidem" data-k="prog">Progress</th><th data-k="at">Last online</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p class="note">Counts only. Other people's project names, notes and logs are not shown here. <span id="noteAcc">An account appears once its owner has created an avatar.</span></p>
@@ -79,10 +82,15 @@
   try { const { data } = await sb.from('docs').select('data').eq('path', 'app/owner').maybeSingle(); owner = (data && data.data && data.data.id) || ''; } catch (e) {}
   if (owner !== uid) return say('This page is only for the garden keeper. <a href="./">Back to the garden</a>');
 
-  let list = [], hasUsers = false, sort = { k: 'at', d: -1 };
+  let list = [], hasUsers = false, sort = { k: 'at', d: -1 }, onNow = new Set();
   const ago = t => { if (!t) return 'unknown'; const m = (Date.now() - t) / 60000;
     if (m < 2) return 'just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m / 60) + ' h ago';
     if (m < 1440 * 30) return Math.round(m / 1440) + ' d ago'; return new Date(t).toLocaleDateString('de-DE'); };
+  // the exact time: "Today 14:05", "Yesterday 09:12", "Sat 28 Nov 21:40"
+  const exact = t => { if (!t) return 'unknown'; const d = new Date(t), hm = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const day = x => new Date(x).toDateString(), now = Date.now();
+    if (day(t) === day(now)) return 'Today ' + hm; if (day(t) === day(now - 864e5)) return 'Yesterday ' + hm;
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + ' ' + hm; };
   function draw() {
     const q = $('q').value.trim().toLowerCase(), rows = $('rows'); rows.textContent = '';
     const l = list.filter(g => !q || g.name.toLowerCase().includes(q) || g.email.toLowerCase().includes(q)).sort((a, b) => {
@@ -98,7 +106,9 @@
       let d = tr.insertCell(); d.className = 'n'; d.textContent = g.garden ? g.projects : '–';
       d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.garden ? g.skills : '–';
       d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.projects ? g.prog + '%' : '–';
-      d = tr.insertCell(); d.textContent = ago(g.at); if (!g.at || Date.now() - g.at > 7 * 864e5) d.className = 'dim';
+      d = tr.insertCell();
+      if (onNow.has(g.id)) { d.className = 'on'; d.textContent = 'Online now'; }
+      else { d.textContent = exact(g.at); if (g.at) { const r = document.createElement('span'); r.className = 'rel'; r.textContent = ago(g.at); d.appendChild(r); } if (!g.at || Date.now() - g.at > 7 * 864e5) d.className = 'dim'; }
       d = tr.insertCell(); d.className = 'n';
       if (g.id !== uid && g.garden) { const a = document.createElement('a'); a.href = './?g=' + encodeURIComponent(g.id); a.textContent = 'Visit'; d.appendChild(a); }
     }
@@ -109,7 +119,8 @@
     const now = Date.now();
     list = (data || []).filter(r => /^gardens\/[^/]+$/.test(r.path) && r.data).map(r => {
       const g = r.data, ps = Array.isArray(g.projects) ? g.projects : [], sk = Array.isArray(g.skills) ? g.skills : [];
-      const at = Date.parse(r.updated_at || '') || Number(g.saved) || 0;
+      // last online: the game notes the time while it is open (every 10 min) and when you leave
+      const at = Math.max(Date.parse(r.updated_at || '') || 0, Number(g.seen) || 0, Number(g.saved) || 0);
       const prog = ps.length ? Math.round(ps.reduce((a, p) => a + (Number(p.progress) || 0), 0) / ps.length) : 0;
       return { garden: true, email: '', id: r.path.slice(8), name: String(g.name || 'Someone').slice(0, 14), projects: ps.length, skills: sk.length, prog, at, listed: !!g.listed || !!g.owner };
     });
@@ -117,7 +128,8 @@
     try { const u = await sb.rpc('admin_users'); if (!u.error && Array.isArray(u.data)) { hasUsers = true;
       const by = Object.fromEntries(list.map(g => [g.id, g]));
       for (const a of u.data) { const at = Date.parse(a.last_sign_in_at || a.created_at || '') || 0;
-        if (by[a.id]) by[a.id].email = a.email || ''; else list.push({ garden: false, id: a.id, email: a.email || '', name: 'New', projects: 0, skills: 0, prog: 0, at, listed: false }); } } } catch (e) {}
+        if (by[a.id]) { by[a.id].email = a.email || ''; by[a.id].at = Math.max(by[a.id].at, Date.parse(a.last_sign_in_at || '') || 0); } else list.push({ garden: false, id: a.id, email: a.email || '', name: 'New', projects: 0, skills: 0, prog: 0, at, listed: false }); } } } catch (e) {}
+    list.forEach(g => { if (onNow.has(g.id)) g.at = Math.max(g.at, now); });
     $('thMail').hidden = !hasUsers; $('noteAcc').hidden = hasUsers; $('q').placeholder = hasUsers ? 'Search by name or email…' : 'Search by name…';
     $('sAllL').textContent = hasUsers ? 'sign-ups, ' + list.filter(g => g.garden).length + ' with a garden' : 'gardens';
     $('sAll').textContent = list.length;
@@ -126,6 +138,11 @@
     $('sProj').textContent = list.reduce((a, g) => a + g.projects, 0);
     msg.hidden = true; $('app').hidden = false; draw();
   }
+  // who has the game open right now: the lobby every player joins (only listening, this page does not show up there)
+  try { const ch = sb.channel('garden-lobby', { config: { presence: { key: 'admin-' + Math.random().toString(36).slice(2) } } });
+    const upd = () => { const s = new Set(); Object.values(ch.presenceState() || {}).forEach(ms => (ms || []).forEach(m => { if (m && m.u) s.add(m.u); }));
+      const k = [...s].sort().join(); if (k !== [...onNow].sort().join()) { onNow = s; list.forEach(g => { if (s.has(g.id)) g.at = Date.now(); }); draw(); } };
+    ch.on('presence', { event: 'sync' }, upd).subscribe(() => {}); setInterval(upd, 30000); } catch (e) {}
   $('q').addEventListener('input', draw);
   $('reload').addEventListener('click', load);
   document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {

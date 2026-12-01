@@ -345,6 +345,11 @@ function edgeTint(){
 // "last around": while the game is open and visible, note the time in your garden about every 10 minutes
 function markSeen(){if(!started||loadFailed||!home||!home.created||!db||!myId||document.hidden)return;
   if(Date.now()-(home.seen||0)>10*60e3){home.seen=Date.now();persist();}}
+// and once more when you leave (tab hidden or closed), so "last online" is the real time, not up to 10 minutes old
+function markLeft(){if(!started||loadFailed||!home||!home.created||!db||!myId)return;
+  if(Date.now()-(home.seen||0)>60e3){home.seen=Date.now();persist();flushSave();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)markLeft();});
+addEventListener('pagehide',markLeft);
 
 // the wardrobe mirror: a wooden standing mirror (48x74), soft reflection, the avatar with a small floor shadow
 function drawMirror(c,t){
