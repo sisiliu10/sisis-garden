@@ -144,7 +144,7 @@ document.getElementById('dEdit').onclick=()=>{if(active&&!visiting)openEdit(acti
 let moving=null, moveHover=null;
 const moveBar=document.getElementById('moveBar');
 document.getElementById('dMove').onclick=()=>{if(!active||visiting)return;moving=active;moveHover=null;dlg.classList.remove('show');
-  document.getElementById('moveTxt').textContent=`Tippe, wo ${moving.code} hin soll`;moveBar.hidden=false;av.target=null;};
+  document.getElementById('moveTxt').textContent=`Tap where ${moving.code} should go`;moveBar.hidden=false;av.target=null;};
 document.getElementById('moveCancel').onclick=()=>endMove();
 function endMove(){moving=null;moveHover=null;moveBar.hidden=true;lastActive=undefined;}
 function canPlace(p,x,y){
@@ -161,7 +161,7 @@ function canPlace(p,x,y){
 }
 function placeAt(lx,ly){
   const p=moving,x=Math.round(lx),y=Math.round(ly);
-  if(!canPlace(p,x,y)){document.getElementById('moveTxt').textContent=p.bed?'Da passt das Beet nicht hin. Unten links bei den Skills.':'Da passt die Pflanze nicht hin. Woanders auf der Wiese probieren.';return;}
+  if(!canPlace(p,x,y)){document.getElementById('moveTxt').textContent=p.bed?'The bed doesn’t fit there. Bottom left, with the skills.':'The plant doesn’t fit there. Try another spot on the lawn.';return;}
   p.pos={x,y};persist();rebuildLabels();
   for(let i=0;i<10;i++)spawn({kind:'puff',x:x+(Math.random()*20-10),y:y+(Math.random()*4-2),vy:-6,life:.5});
   av.target=besideTarget(p);endMove();

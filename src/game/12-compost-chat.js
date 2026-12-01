@@ -105,8 +105,8 @@ document.getElementById('chatIn').addEventListener('blur',()=>{setTimeout(()=>{i
 chatLogEl.addEventListener('mousedown',e=>{if(e.target.tagName!=='BUTTON')e.preventDefault();});
 function sameMsg(a,b){return a.n===b.n&&a.text===b.text&&Math.abs(a.t-b.t)<20000;}
 function logChat(m){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}if(chatMem.some(x=>sameMsg(x,m)))return;chatMem.push(m);if(chatMem.length>200)chatMem.shift();if(chatLogEl.classList.contains('show'))renderChat();}
-function fmtT(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  if(d.toDateString()===n.toDateString())return hm;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return 'yesterday '+hm;return d.toLocaleDateString([],{day:'numeric',month:'short'})+' '+hm;}
+function fmtT(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  if(d.toDateString()===n.toDateString())return hm;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return 'yesterday '+hm;return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;}
 function renderChat(){
   const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}
   const L=chatMem.slice().sort((a,b)=>a.t-b.t).slice(-80),stick=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.innerHTML='';

@@ -3,7 +3,7 @@
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
 // Coins per round, at most ARC_DAY_MAX a day from the arcade.
 const ARC_DAY_MAX=30;
-const ARC={bee:{n:'Bienenflug',s:'Flieg durch die Blumen'},rain:{n:'Regenfang',s:'Fang jeden Tropfen'},quiz:{n:'Quiz Show'}};
+const ARC={bee:{n:'Bee Flight',s:'Fly through the flowers'},rain:{n:'Rain Catch',s:'Catch every drop'},quiz:{n:'Quiz Show'}};
 const ARC_W=160,ARC_H=120;
 const arcM=document.getElementById('arcM'),arcCv=document.getElementById('arcCv'),arcX=arcCv.getContext('2d');
 // the game thinks in 160x120 pixels and is drawn straight at the screen's own resolution: every game pixel is exactly
@@ -57,7 +57,7 @@ async function arcLoadFriends(force){
   await Promise.all(fs.map(gd=>window.__arcade.load(gd.id).then(d=>{if(d)out[gd.id]=cleanArc(d);}).catch(()=>{})));
   arcFB=out;return out;
 }
-function arcName(id){const gd=(gardensList||[]).find(x=>x.id===id);return (gd&&str(gd.data.name,14))||'Freund';}
+function arcName(id){const gd=(gardensList||[]).find(x=>x.id===id);return (gd&&str(gd.data.name,14))||'Friend';}
 // friends playing a cabinet right now, anywhere in the game
 function arcLivePeers(k){
   if(!room)return [];let ps=[];try{ps=room.peers();}catch(e){return [];}
@@ -65,17 +65,17 @@ function arcLivePeers(k){
   return ps.filter(p=>!p.isMe&&p.presence&&p.presence.arc&&p.presence.arc.g===k&&fr.has(p.presence.u))
     .map(p=>({n:str(p.presence.arc.n,14)||arcName(p.presence.u),s:Math.max(0,Math.floor(num(p.presence.arc.s,0))),over:!!p.presence.arc.o}));
 }
-function arcLiveLabel(k){const L=arcLivePeers(k);return L.length?(L.length===1?L[0].n+' spielt gerade':L.length+' Freunde spielen'):'';}
+function arcLiveLabel(k){const L=arcLivePeers(k);return L.length?(L.length===1?L[0].n+' is playing':L.length+' friends are playing'):'';}
 // "André hat deinen Rekord in Bienenflug geknackt": once per new record
 async function arcNotify(){
   if(!myId||!window.__arcade)return;
   const fb=await arcLoadFriends(true);let seen={};try{seen=JSON.parse(localStorage.getItem('garden-arc-seen-'+myId)||'{}')||{};}catch(e){}
   const msgs=[];
   for(const id in fb)for(const k in fb[id].best){const mine=arcBest(k),theirs=fb[id].best[k],t=fb[id].at[k]||0,key=id+'|'+k;
-    if(mine>0&&theirs>mine&&t>(seen[key]||0)){msgs.push(arcName(id)+' hat deinen Rekord in '+(ARC[k]?ARC[k].n:k)+' geknackt: '+theirs);}
+    if(mine>0&&theirs>mine&&t>(seen[key]||0)){msgs.push(arcName(id)+' beat your record in '+(ARC[k]?ARC[k].n:k)+': '+theirs);}
     if(t)seen[key]=Math.max(seen[key]||0,t);}
   try{localStorage.setItem('garden-arc-seen-'+myId,JSON.stringify(seen));}catch(e){}
-  if(msgs.length)toast(msgs[0]+(msgs.length>1?' (und '+(msgs.length-1)+' mehr)':''),5000);
+  if(msgs.length)toast(msgs[0]+(msgs.length>1?' (and '+(msgs.length-1)+' more)':''),5000);
 }
 setTimeout(()=>arcNotify().catch(()=>{}),9000);
 setInterval(()=>{if(!document.hidden)arcNotify().catch(()=>{});},300000);
@@ -103,17 +103,17 @@ function arcStart(){Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hi
 function arcOver(){
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
-  arcMsg.textContent=(rec?'Neuer Rekord: '+arcScore+'!':'Punkte: '+arcScore)+(c?'  +'+c+' Münzen':'');
-  arcGo.textContent='Nochmal';arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
+  arcMsg.textContent=(rec?'New record: '+arcScore+'!':'Score: '+arcScore)+(c?'  +'+c+' coins':'');
+  arcGo.textContent='Again';arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
 }
 function arcBoardPaint(){
-  if(!arcK)return;const L=[{n:'Du',s:arcBest(arcK),me:true}];
+  if(!arcK)return;const L=[{n:'You',s:arcBest(arcK),me:true}];
   for(const id in arcFB){const s=arcFB[id].best[arcK];if(s)L.push({n:arcName(id),s});}
   L.sort((a,b)=>b.s-a.s);arcBoard.innerHTML='';
   const live=arcLivePeers(arcK);
-  live.forEach(p=>{const li=pgEl('li','live');li.appendChild(pgEl('span','',p.n+(p.over?' (fertig)':' spielt')));li.appendChild(pgEl('b','',String(p.s)));arcBoard.appendChild(li);});
+  live.forEach(p=>{const li=pgEl('li','live');li.appendChild(pgEl('span','',p.n+(p.over?' (done)':' playing')));li.appendChild(pgEl('b','',String(p.s)));arcBoard.appendChild(li);});
   L.slice(0,8).forEach((r,i)=>{const li=pgEl('li',r.me?'me':'');li.appendChild(pgEl('span','',(i+1)+'. '+r.n));li.appendChild(pgEl('b','',r.s?String(r.s):'–'));arcBoard.appendChild(li);});
-  if(L.length===1&&!live.length)arcBoard.appendChild(pgEl('li','hint','Noch keine Freunde hier. Ihre Rekorde erscheinen, sobald sie spielen.'));
+  if(L.length===1&&!live.length)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
   arcLive.textContent=live.length?'Live: '+live.map(p=>p.n+' '+p.s).join(', '):'';
 }
 setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
@@ -200,10 +200,10 @@ function arcDraw(){
   arcG.draw();
   if(arcG.ownHud){arcG.hud();return;} // a game that draws its own score bar and start/end screens
   AR(0,0,ARC_W,13,'rgba(29,18,56,.55)');arcText(String(arcScore),ARC_W/2,10,'#fff');
-  arcX.textAlign='left';arcX.fillStyle='#f2c94c';arcX.font='8px Silkscreen, monospace';arcX.fillText('REKORD '+arcBest(arcK),4,10);
+  arcX.textAlign='left';arcX.fillStyle='#f2c94c';arcX.font='8px Silkscreen, monospace';arcX.fillText('RECORD '+arcBest(arcK),4,10);
   const live=arcLivePeers(arcK).filter(p=>!p.over);if(live.length){arcX.textAlign='right';arcX.fillStyle='#7cf08a';arcX.fillText(live[0].n.toUpperCase()+' '+live[0].s,ARC_W-4,10);}
-  if(arcState==='idle'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.7)');arcText(ARC[arcK].n.toUpperCase(),ARC_W/2,ARC_H/2-2,'#fff');arcText(arcK==='bee'?'TIPPEN = FLIEGEN':'ZIEHEN ODER PFEILE',ARC_W/2,ARC_H/2+9,'#f2c94c');}
-  if(arcState==='over'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.75)');arcText('VORBEI',ARC_W/2,ARC_H/2-2,'#fff');arcText(arcScore+' PUNKTE',ARC_W/2,ARC_H/2+9,'#f2c94c');}
+  if(arcState==='idle'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.7)');arcText(ARC[arcK].n.toUpperCase(),ARC_W/2,ARC_H/2-2,'#fff');arcText(arcK==='bee'?'TAP = FLY':'DRAG OR ARROWS',ARC_W/2,ARC_H/2+9,'#f2c94c');}
+  if(arcState==='over'){AR(0,ARC_H/2-16,ARC_W,30,'rgba(29,18,56,.75)');arcText('GAME OVER',ARC_W/2,ARC_H/2-2,'#fff');arcText(arcScore+' POINTS',ARC_W/2,ARC_H/2+9,'#f2c94c');}
 }
 (function arcFrame(t){requestAnimationFrame(arcFrame);if(!arcK||!arcM.classList.contains('show'))return;
   if(arcState==='play'){const dt=Math.min(0.05,(t-arcLast)/1000);arcLast=t;if(!arcG.step(dt))arcOver();else arcPres(false);}else arcLast=t;

@@ -2,7 +2,7 @@
 import re
 from helpers import *
 
-ITEMS = ["Blume", "Tulpe", "Steine", "Laterne", "Muschel", "Pilz"]
+ITEMS = ["Flower", "Tulip", "Stones", "Lantern", "Shell", "Mushroom"]
 
 
 # 1 ---------------------------------------------------------------------------
@@ -140,19 +140,19 @@ def map_and_island(pw, chk, device):
         c.enter(); c.home()
         chk("online chip says 'Only you' when alone", seen(pg.get_by_text("Only you", exact=True)))
         chk("tapping the chip opens the Map", c.open_map_via_chip())
-        isl = c.btn("Ideen-Insel", exact=False)
-        chk("map shows community island 'Ideen-Insel'", seen(isl))
+        isl = c.btn("Idea Island", exact=False)
+        chk("map shows community island 'Idea Island'", seen(isl))
         bb = first_seen(isl).bounding_box()
         others = [b for b in pg.get_by_role("button").all() if b.evaluate(JS_SEEN) and b.bounding_box()
                   and b.bounding_box()["width"] * b.bounding_box()["height"] < bb["width"] * bb["height"]
                   and b.bounding_box()["width"] > 40]
         chk("map shows smaller garden islands", len(others) >= 1, f"{[o.inner_text()[:10] for o in others]}")
-        chk("own garden island labelled 'Du' on map", seen(pg.get_by_role("button", name=re.compile(r"^Du\b"))) or
-            seen(pg.get_by_text("Du", exact=True)))
+        chk("own garden island labelled 'You' on map", seen(pg.get_by_role("button", name=re.compile(r"^You\b"))) or
+            seen(pg.get_by_text("You", exact=True)))
         c.press(isl)
         # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
-        wait_seen(pg, pg.get_by_text(re.compile(r"^(Ideen-Insel|Idea Island)$")), 8000); pg.wait_for_timeout(300)
-        chk("tapping community island goes there", seen(pg.get_by_text("Ideen-Insel", exact=True)) and seen(c.btn("Etwas hinlegen", exact=False)) or seen(pg.get_by_text("Ideen-Insel", exact=True)),
+        wait_seen(pg, pg.get_by_text("Idea Island", exact=True), 8000); pg.wait_for_timeout(300)
+        chk("tapping community island goes there", seen(pg.get_by_text("Idea Island", exact=True)) and seen(c.btn("Leave something", exact=False)) or seen(pg.get_by_text("Idea Island", exact=True)),
             "counter text missing")
     finally:
         c.close()
@@ -161,8 +161,8 @@ def map_and_island(pw, chk, device):
 # 8 ---------------------------------------------------------------------------
 def _goto_island(c):
     c.open_map_via_chip()
-    c.press(c.btn("Ideen-Insel", exact=False))
-    wait_seen(c.pg, c.pg.get_by_text("Ideen-Insel", exact=True), 5000)
+    c.press(c.btn("Idea Island", exact=False))
+    wait_seen(c.pg, c.pg.get_by_text("Idea Island", exact=True), 5000)
     c.pg.wait_for_timeout(1200)
 
 
@@ -177,31 +177,31 @@ def island_contribute(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); _goto_island(c)
-        chk("island counter starts empty (no count shown)", not seen(pg.get_by_text(re.compile(r"Sachen? liegt|Sachen liegen"))))
+        chk("island counter starts empty (no count shown)", not seen(pg.get_by_text(re.compile(r"things? (is|are) here"))))
         spots = _island_spots(c)
-        prompt = c.btn("Etwas hinlegen", exact=False)
-        expected = ["1 Sache liegt hier", "2 Sachen liegen hier", "3 Sachen liegen hier"]
+        prompt = c.btn("Leave something", exact=False)
+        expected = ["1 thing is here", "2 things are here", "3 things are here"]
         placed = []
         for i in range(3):
             x, y = spots[i]
             c.point(x, y)
             got = wait_seen(pg, prompt, 7000)
-            if i == 0: chk("standing on grass shows 'Etwas hinlegen' prompt", got)
+            if i == 0: chk("standing on grass shows 'Leave something' prompt", got)
             pg.wait_for_timeout(600)
             if got: c.press(prompt)
             pg.wait_for_timeout(800)
             opened = seen(c.btn(ITEMS[0]))
             if i == 0:
-                chk(("tap" if c.mobile else "click") + " on 'Etwas hinlegen' opens picker", opened)
+                chk(("tap" if c.mobile else "click") + " on 'Leave something' opens picker", opened)
             if not opened and not c.mobile:  # fallback (key E) so the rest of the journey is still tested
                 pg.keyboard.press("e"); pg.wait_for_timeout(800); opened = seen(c.btn(ITEMS[0]))
                 if i == 0: chk("key E on grass opens picker", opened)
             if i == 0:
-                chk("picker offers Blume, Tulpe, Steine, Laterne, Muschel, Pilz",
+                chk("picker offers Flower, Tulip, Stones, Lantern, Shell, Mushroom",
                     opened and all(seen(c.btn(n)) for n in ITEMS))
             if not opened:
                 chk(f"place item #{i+1}", False, "picker did not open"); return
-            c.press(c.btn(["Blume", "Laterne", "Pilz"][i])); pg.wait_for_timeout(1200)
+            c.press(c.btn(["Flower", "Lantern", "Mushroom"][i])); pg.wait_for_timeout(1200)
             placed.append((x, y))
             chk(f"counter shows '{expected[i]}'", seen(pg.get_by_text(expected[i], exact=True)), c.text()[-80:])
         # 4th item the same day
@@ -209,21 +209,21 @@ def island_contribute(pw, chk, device):
         if seen(prompt): c.press(prompt); pg.wait_for_timeout(800)
         if not c.mobile and not seen(c.btn(ITEMS[0])): pg.keyboard.press("e"); pg.wait_for_timeout(800)
         if seen(c.btn(ITEMS[1])): c.press(c.btn(ITEMS[1])); pg.wait_for_timeout(1200)
-        chk("max 3 items per day (4th not placed)", seen(pg.get_by_text("3 Sachen liegen hier", exact=True))
-            and not seen(pg.get_by_text("4 Sachen liegen hier")))
+        chk("max 3 items per day (4th not placed)", seen(pg.get_by_text("3 things are here", exact=True))
+            and not seen(pg.get_by_text("4 things are here")))
         # tap an item -> who left it
         c.point(*spots[4]); pg.wait_for_timeout(2500)
         found = None
         x0, y0 = placed[0]
         for dx, dy in [(0, 0), (-16, -10), (16, -10), (-16, 0), (16, 0), (0, -16), (-24, -14), (24, -14), (0, 10)]:
             c.point(x0 + dx, y0 + dy)
-            m = wait_text(pg, r"Blume von ([^\n]+)", 900)
+            m = wait_text(pg, r"Flower from ([^\n]+)", 900)
             if m: found = m.group(0); break
-        chk("tapping an item shows who left it", bool(found) and re.search(r"dir|Tessa", found) is not None, str(found))
+        chk("tapping an item shows who left it", bool(found) and re.search(r"you|Tessa", found) is not None, str(found))
         if True:
             c.point(*pg.evaluate("()=>window.__isle(116,190)"))  # walk down the jetty
             ok = wait_seen(pg, pg.get_by_text("Garden", exact=True), 8000)
-            chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 Sachen liegen hier")))
+            chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 things are here")))
     finally:
         c.close()
 
@@ -235,10 +235,10 @@ def menu_and_cottage(pw, chk, device):
         c.enter()
         c.menu()
         names = ["Garden", "Idea Island"]
-        chk("map lists Garden and Idea Island", all(seen(c.btn(n, exact=False)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Gruppen")),
+        chk("map lists Garden and Idea Island", all(seen(c.btn(n, exact=False)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")),
             str([n for n in names if not seen(c.btn(n))]))
         c.press(c.btn("Idea Island", exact=False)); pg.wait_for_timeout(2000)
-        chk("map: Idea Island goes to the island", seen(pg.get_by_text("Ideen-Insel", exact=True)) or seen(pg.get_by_text("Idea Island", exact=True)))
+        chk("map: Idea Island goes to the island", seen(pg.get_by_text("Idea Island", exact=True)))
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
         chk("map: Garden goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
         # the cottage is entered through its door; jump in directly to check what is inside
@@ -252,12 +252,12 @@ def menu_and_cottage(pw, chk, device):
         pg.wait_for_timeout(600)
         if got: c.press(prompt)
         pg.wait_for_timeout(1000)
-        opened = seen(c.btn("Bienenflug", exact=False))
+        opened = seen(c.btn("Bee Flight", exact=False))
         chk(("tap" if c.mobile else "click") + " 'Arcade' opens the arcade", opened)
         if not opened and not c.mobile:
-            pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(c.btn("Bienenflug", exact=False))
-        chk("Arcade offers Quiz Show and Vier gewinnt",
-            opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Vier gewinnt", exact=False)))
+            pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(c.btn("Bee Flight", exact=False))
+        chk("Arcade offers Quiz Show and Four in a Row",
+            opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Four in a Row", exact=False)))
         chk("Arcade offers Office Crush", opened and seen(c.btn("Office Crush", exact=False)))
         chk("Arcade offers Sun & Rain", opened and seen(c.btn("Sun & Rain", exact=False)))
         if opened:
@@ -302,7 +302,7 @@ def focus_desk(c, chk):
 
 # --- Connect Four -------------------------------------------------------------
 def _board(c):
-    cols = c.pg.get_by_role("button", name=re.compile(r"^Spalte \d$"))
+    cols = c.pg.get_by_role("button", name=re.compile(r"^Column \d$"))
     raw = cols.evaluate_all("""cs=>cs.map(c=>[...c.children].map(x=>{const s=getComputedStyle(x);const m=(s.backgroundColor.match(/\\d+/g)||[0,0,0]).map(Number);return m}))""")
     def cls(rgb):
         r, g, b = rgb[:3]
@@ -359,10 +359,10 @@ def _minimax(board, depth, me):
 
 def connect_four(c, chk):
     pg = c.pg
-    c.press(c.btn("Vier gewinnt", exact=False)); pg.wait_for_timeout(1000)
-    if seen(c.btn("Gegen den Computer", exact=False)):
-        c.press(c.btn("Gegen den Computer", exact=False)); pg.wait_for_timeout(1000)
-    cols = pg.get_by_role("button", name=re.compile(r"^Spalte \d$"))
+    c.press(c.btn("Four in a Row", exact=False)); pg.wait_for_timeout(1000)
+    if seen(c.btn("Against the computer", exact=False)):
+        c.press(c.btn("Against the computer", exact=False)); pg.wait_for_timeout(1000)
+    cols = pg.get_by_role("button", name=re.compile(r"^Column \d$"))
     vp = pg.viewport_size
     cells = cols.evaluate_all("""cs=>cs.flatMap(c=>[...c.children].map(x=>{const r=x.getBoundingClientRect();
         const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
@@ -370,7 +370,7 @@ def connect_four(c, chk):
     rows = len(cells) // max(1, cols.count())
     fits = cells and all(x["l"] >= 0 and x["t"] >= 0 and x["r"] <= vp["width"] and x["b"] <= vp["height"] and x["ok"]
                          for x in cells)
-    chk(f"Vier gewinnt: 7 columns x 6 rows all visible in {vp['width']}x{vp['height']}",
+    chk(f"Four in a Row: 7 columns x 6 rows all visible in {vp['width']}x{vp['height']}",
         cols.count() == 7 and rows == 6 and fits, f"cols={cols.count()} rows={rows} fits={fits}")
     if cols.count() != 7: return
     c.press(cols.nth(3)); pg.wait_for_timeout(400)
@@ -385,7 +385,7 @@ def connect_four(c, chk):
     # play on until the game is over
     for _ in range(25):
         if _four(b, 1) or _four(b, 2) or all(col[0] for col in b): break
-        if not wait_text(pg, r"Du bist dran", 5000): break
+        if not wait_text(pg, r"Your turn", 5000): break
         b = _board(c)
         _, m = _minimax(b, 4, True)
         if m is None: break
@@ -400,14 +400,14 @@ def connect_four(c, chk):
     t = c.text()
     status = t[t.find("Computer"):][:120].replace("\n", " ") if "Computer" in t else ""
     if _four(b, 1):
-        chk("4 in a row wins (player)", not re.search(r"Du bist dran|Computer ist dran", t) and
-            re.search(r"gewonnen|gewinnst|Sieg|win", t, re.I) is not None, status)
+        chk("4 in a row wins (player)", not re.search(r"Your turn|Computer’s turn", t) and
+            re.search(r"You won", t) is not None, status)
     elif _four(b, 2):
-        chk("4 in a row wins (computer)", not re.search(r"Du bist dran", t) and
-            re.search(r"gewinnt|gewonnen|verloren|win", t, re.I) is not None, status)
+        chk("4 in a row wins (computer)", not re.search(r"Your turn", t) and
+            re.search(r"Computer wins", t) is not None, status)
     elif all(col[0] for col in b):
         # a full board without four in a row is a fair draw, not a bug
-        chk("full board ends as a draw", re.search(r"Unentschieden", t) is not None and not re.search(r"Du bist dran", t), status)
+        chk("full board ends as a draw", re.search(r"A draw", t) is not None and not re.search(r"Your turn", t), status)
     else:
         chk("game reaches an end with 4 in a row", False, f"no four found; {status}")
 
@@ -427,7 +427,7 @@ def weather(pw, chk, device):
             if code in (2, 71):
                 # the garden shows the weather only as sky, rain and snow: no city, no temperature
                 chk(f"no city or temperature shown (weather code {code})",
-                    "München" not in c.text() and "°C" not in c.text(), re.findall(r"[^\n]*(?:°C|München)[^\n]*", c.text()))
+                    "München" not in c.text() and "Munich" not in c.text() and "°C" not in c.text(), re.findall(r"[^\n]*(?:°C|München|Munich)[^\n]*", c.text()))
             rates[code] = moving_pixels(pg, clip)
         finally:
             c.close()
@@ -441,9 +441,9 @@ def chat_and_panels(pw, chk, device):
     try:
         c.enter()
         box = pg.get_by_placeholder("Say something…")
-        box.fill("hallo vom blindtest")
+        box.fill("hello from the blind test")
         c.press(pg.get_by_role("button", name="Send"))
-        chk("chat: sent message is shown", wait_seen(pg, pg.get_by_text("hallo vom blindtest"), 4000))
+        chk("chat: sent message is shown", wait_seen(pg, pg.get_by_text("hello from the blind test"), 4000))
         c.press(c.btn("?")); pg.wait_for_timeout(800)
         chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("How it works|Help", re.I))))
         for n in ["Got it", "Close", "×"]:
@@ -463,7 +463,7 @@ def chat_and_panels(pw, chk, device):
         pg.wait_for_timeout(800)
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
         c.press(c.btn("Friends")); pg.wait_for_timeout(800)
-        chk("Friends opens the friend book", seen(pg.get_by_role("heading", name="Freunde", exact=True)) and
+        chk("Friends opens the friend book", seen(pg.get_by_role("heading", name="Friends", exact=True)) and
             seen(pg.get_by_text("Sisi", exact=True)))
     finally:
         c.close()

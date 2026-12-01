@@ -36,26 +36,26 @@ For every project return:
 Answer only with JSON like {"agents":[{"id":"...","line":"...","next":"..."}]}. Write in English.`;
 
 const LEVELS: Record<string, string> = {
-  leicht: 'leicht. Fragen, die die meisten Erwachsenen ohne Spezialwissen beantworten können.',
-  mittel: 'mittel, wie die Fragen von etwa 2.000 bis 32.000 Euro bei „Wer wird Millionär?“: Wissen, das man als gebildeter Erwachsener haben sollte (zum Beispiel: Welche Länder bildeten die Achsenmächte?). Nicht zu leicht, man soll kurz nachdenken müssen, aber mit Allgemeinbildung lösbar.',
-  schwer: 'schwer. Für Leute, die sich mit dem Thema gut auskennen. Frag nach konkreten Details: Jahreszahlen, Namen, Zahlen, Orten und weniger bekannten Fakten. Wenn du dir bei einem Fakt nicht sicher bist, nimm einen anderen.',
+  easy: 'easy. Questions most adults can answer without special knowledge.',
+  medium: 'medium, like the middle rounds of "Who Wants to Be a Millionaire?": knowledge an educated adult should have (for example: Which countries formed the Axis powers?). Not too easy, you should have to think for a moment, but solvable with general knowledge.',
+  hard: 'hard. For people who know the topic well. Ask about concrete details: years, names, numbers, places and lesser-known facts. If you are not sure about a fact, pick another one.',
 };
-const AREAS = ['Geschichte', 'Natur und Tiere', 'Popkultur', 'Essen und Trinken', 'Geografie', 'Wissenschaft', 'Sprache und Wörter', 'Kunst und Design', 'Sport', 'Technik und Internet', 'Musik', 'Filme und Serien', 'Bücher', 'Erfindungen', 'Weltraum', 'Mythen und Legenden', 'China', 'Japan', 'Deutschland', 'Mode', 'Architektur', 'Philosophie', 'Psychologie', 'Wirtschaft und Marken', 'Kurioses'];
+const AREAS = ['History', 'Nature and animals', 'Pop culture', 'Food and drink', 'Geography', 'Science', 'Language and words', 'Art and design', 'Sport', 'Tech and the internet', 'Music', 'Film and TV', 'Books', 'Inventions', 'Space', 'Myths and legends', 'China', 'Japan', 'Germany', 'Fashion', 'Architecture', 'Philosophy', 'Psychology', 'Business and brands', 'Curiosities'];
 const pickAreas = () => [...AREAS].sort(() => Math.random() - 0.5).slice(0, 4).join(', ');
-const QUIZ = (topic: string, level: string, n: number, avoid: string[]) => `Du schreibst Fragen für eine Quiz-Show unter Freunden. Sprache: Deutsch.
-Thema: ${topic ? '"' + topic + '"' + (topic.includes(',') ? ' (mehrere Themen: verteile die Fragen gleichmäßig darauf)' : '') : 'gemischtes Allgemeinwissen, diesmal vor allem aus: ' + pickAreas()}
-Schwierigkeit: ${LEVELS[level] || LEVELS.mittel}
-Regeln:
-- Genau ${n} Fragen, jede mit genau 3 kurzen Antwortmöglichkeiten. Genau eine ist richtig.
-- Die falschen Antworten sind plausibel und aus derselben Kategorie wie die richtige. Keine Scherzantworten.
-- Die Frage verrät die Antwort nicht. Decke verschiedene Seiten des Themas ab.
-- Nur gesicherte, eindeutige Fakten. Nichts, was sich laufend ändert.
-- Nicht zu nischig: keine unbekannten Namen, kein Spezialwissen für Fachleute, keine Fangfragen oder Wortspiele. Exakte Zahlen und Jahreszahlen nur bei wirklich bekannten Daten.
-- Nicht zu leicht: keine Fragen, die jedes Kind beantworten kann (wie Hauptstadt von Frankreich oder Beine einer Spinne).
-- Abwechslungsreich: verschiedene Bereiche und Fragetypen (wer, was, wo, warum), gern mit einem Aha-Effekt.
-- Fragen höchstens 140 Zeichen, Antworten höchstens 40 Zeichen.
-- Wenn das Thema anstößig ist oder kein Quiz-Thema, nimm stattdessen gemischtes Allgemeinwissen.
-${avoid.length ? '- Diese Fragen gab es schon, stelle andere: ' + avoid.join(' / ') + '\n' : ''}Antworte nur mit JSON: [{"q":"Frage","o":["A","B","C"],"a":0}]. "a" ist der Index der richtigen Antwort.`;
+const QUIZ = (topic: string, level: string, n: number, avoid: string[]) => `You write questions for a quiz show among friends. Language: English.
+Topic: ${topic ? '"' + topic + '"' + (topic.includes(',') ? ' (several topics: spread the questions evenly across them)' : '') : 'mixed general knowledge, this time mostly from: ' + pickAreas()}
+Difficulty: ${LEVELS[level] || LEVELS.medium}
+Rules:
+- Exactly ${n} questions, each with exactly 3 short answer options. Exactly one is right.
+- The wrong answers are plausible and from the same category as the right one. No joke answers.
+- The question does not give away the answer. Cover different sides of the topic.
+- Only well-established, unambiguous facts. Nothing that keeps changing.
+- Not too niche: no obscure names, no expert knowledge, no trick questions or wordplay. Exact numbers and years only for really well-known dates.
+- Not too easy: no questions every child can answer (like the capital of France or how many legs a spider has).
+- Varied: different areas and question types (who, what, where, why), ideally with an aha moment.
+- Questions at most 140 characters, answers at most 40 characters.
+- If the topic is offensive or not a quiz topic, use mixed general knowledge instead.
+${avoid.length ? '- These questions came up already, ask different ones: ' + avoid.join(' / ') + '\n' : ''}Answer only with JSON: [{"q":"Question","o":["A","B","C"],"a":0}]. "a" is the index of the right answer.`;
 
 // ask the model; returns its text or null
 // fast: for quiz questions people are waiting for. The quickest model goes first, each try has a hard time limit.
@@ -156,27 +156,27 @@ const isTopics = body?.kind === 'topics';
   if (we) return out({ error: 'count' });
 
   if (isBook) {
-    // a short German description for the bookshelf; based on Open Library's text when there is one
+    // a short English description for the bookshelf; based on Open Library's text when there is one
     const ti = s(body?.title, 120).trim(), au = s(body?.author, 80).trim(), src = s(body?.source, 1500).trim();
     if (!ti) return out({ error: 'bad' });
-    const bp = `Schreib eine kurze Beschreibung des Buchs „${ti}“${au ? ' von ' + au : ''} für ein persönliches Bücherregal. Sprache: Deutsch.
-- 2 bis 3 kurze Sätze, höchstens 300 Zeichen. Worum geht es, ohne das Ende zu verraten.
-- Schlicht und sachlich, keine Werbesprache, keine Bewertung.
-${src ? '- Grundlage (Klappentext, oft Englisch): ' + src + '\n- Halte dich an die Grundlage, erfinde nichts dazu.\n' : '- Wenn du das Buch nicht sicher kennst, antworte nur mit: LEER\n'}Antworte nur mit dem Text.`;
+    const bp = `Write a short description of the book "${ti}"${au ? ' by ' + au : ''} for a personal bookshelf. Language: English.
+- 2 to 3 short sentences, at most 300 characters. What it is about, without giving away the ending.
+- Plain and factual, no marketing language, no rating.
+${src ? '- Source (blurb): ' + src + '\n- Stick to the source, invent nothing.\n' : '- If you do not know the book for sure, answer only with: EMPTY\n'}Answer only with the text.`;
     const bt = await ask(bp, 400, undefined, true);
     if (bt === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     let ds = bt.trim().replace(/^["„]|["“]$/g, '');
     try { const j = JSON.parse(ds); if (typeof j === 'string') ds = j; else if (j && typeof j.text === 'string') ds = j.text; else if (j && typeof j.ds === 'string') ds = j.ds; } catch { /* plain text */ }
-    if (!ds || /^LEER\b/i.test(ds)) return out({ ds: '' });
+    if (!ds || /^(EMPTY|LEER)\b/i.test(ds)) return out({ ds: '' });
     return out({ ds: ds.slice(0, 420) });
   }
 
   if (isTopics) {
 const avoidT = (Array.isArray(body?.avoid) ? body.avoid : []).slice(-24).map((x: unknown) => s(x, 28)).filter(Boolean);
-const prompt = `Schlag 6 Themen für eine Quiz-Show unter Freunden vor. Sprache: Deutsch.
-- Konkret und überraschend statt allgemein (also eher "Erfindungen aus China" als "Geschichte"), quer durch verschiedene Bereiche, mindestens eins aus Popkultur und eins aus Natur oder Wissenschaft.
-- Jedes Thema höchstens 3 Wörter, ohne Emojis.
-${avoidT.length ? '- Nicht wiederholen: ' + avoidT.join(', ') + '\n' : ''}Antworte nur mit JSON: ["Thema 1","Thema 2","Thema 3","Thema 4","Thema 5","Thema 6"]`;
+const prompt = `Suggest 6 topics for a quiz show among friends. Language: English.
+- Concrete and surprising rather than general (so "Inventions from China" rather than "History"), across different areas, at least one from pop culture and one from nature or science.
+- Each topic at most 3 words, no emojis.
+${avoidT.length ? '- Do not repeat: ' + avoidT.join(', ') + '\n' : ''}Answer only with JSON: ["Topic 1","Topic 2","Topic 3","Topic 4","Topic 5","Topic 6"]`;
 const tt = await ask(prompt, 200);
 if (tt === null) return out({ error: 'ai' });
 const mt = tt.match(/\[[\s\S]*\]/);
@@ -187,7 +187,8 @@ return out({ topics: (Array.isArray(ta) ? ta : []).filter((x: unknown) => typeof
 if (isQuiz) {
     const n = Math.min(10, Math.max(4, num(body?.n) || 8));
     const avoid = (Array.isArray(body?.avoid) ? body.avoid : []).slice(-30).map((x: unknown) => s(x, 140)).filter(Boolean);
-    const level = ['leicht', 'mittel', 'schwer'].includes(body?.level) ? body.level : 'mittel';
+    const LV: Record<string, string> = { leicht: 'easy', mittel: 'medium', schwer: 'hard', easy: 'easy', medium: 'medium', hard: 'hard' };
+    const level = LV[body?.level] || 'medium';
     const tq = await ask(QUIZ(s(body?.topic, 80).trim(), level, n, avoid), 1600, undefined, true);
     if (tq === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     const mq = tq.match(/\[[\s\S]*\]/);

@@ -158,3 +158,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Online: Gastgeber setzt Presence co {id,n,ph:'wait'} am Ort, andere sehen „Join Sisi“ (auch in der Arcade-Karte). Das Spiel selbst läuft auf einem eigenen Kanal co:<id> (bridge window.__co), damit schnelle Bewegungen den Ortskanal nicht belasten: jede Figur gehört ihrem Spieler (Zustand bei Tastenwechsel, alle 120 ms in Bewegung, 1 s im Stand), Gegenseite rechnet weiter (Dead Reckoning). Platten folgen beiden Figuren auf jedem Bildschirm, Hebel/Edelsteine als Ereignisse, ein Sturz startet das Level für beide neu, Gastgeber wählt das nächste Level.
 - Physik: 2 Unterschritte pro Frame, Sprung ~24 px (2 Kacheln hoch erreichbar, 3 nicht), kurzer Sprung beim frühen Loslassen, Coyote-Time und Sprungpuffer, 6-px-Stufe (aus Becken heraus), Mitfahren auf Plattformen. Levels per Simulation geprüft (Treppen, Becken überspringen, Aufzug, Hebel, Floß, Türen, Online-Sync mit zwei Tabs). Gehaltene Tasten überleben einen Neustart.
 - Mock: BroadcastChannel auch für co:-Kanäle. Blind-Test: Arcade bietet Sun & Rain, Menü, „Alone“ startet ein Level.
+
+## 2026-12-01 Das ganze Spiel auf Englisch
+- Sisis Wunsch „make sure everything is in english … the whole game“: alle sichtbaren Texte englisch. Arcade-Menü, Vier gewinnt (Four in a Row), Galgenmännchen (englische Wörter, QWERTY, nur A-Z), Malen und Raten (Doodle Guess, englische Wörter und Bot-Zeichnungen), Stadt Land Fluss (City Country River), Party, Gruppen, Insel, Freundebuch, Münzen, Fische.
+- Quiz: alle 357 Fragen in 10 Kategorien übersetzt (Mixed, Geography, History, Nature & Animals, Science, Food & Drink, Film & Music, Sports & Games, Tech & Internet, Art & Books), Zahlen im englischen Format, Fakten unverändert. Oberfläche englisch.
+- Gedankenexperimente und Ökonomie-Insel: alle Texte, Hinweise, Quintessence/Context-Karten, Epochen (Ancient … Today), „next 1/3“. GX_HINT erkennt jetzt englische Anweisungen (Tap, Follow, Go, Watch, Stay, Swap, Use the sign, Open, Otherwise). next()-Präfixe passen zu den neuen Beschriftungen.
+- Datumsangaben überall en-GB („1 Dec“), auch wenn der Browser deutsch eingestellt ist.
+- Edge Function (functions/agents): Quiz-, Themen- und Buchbeschreibungs-Prompts auf Englisch, Schwierigkeit easy/medium/hard (alte deutsche Werte werden noch angenommen). Muss von Sisi neu deployt werden; bis dahin kommen eigene Quiz-Themen noch auf Deutsch.
+- Bleibt deutsch: Sisis eigene Bücher im Regal (echte Titel), Commit-Nachrichten.
+- Blind-Tests auf die englischen Texte umgestellt.

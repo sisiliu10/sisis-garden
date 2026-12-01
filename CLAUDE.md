@@ -7,7 +7,7 @@ More than one Claude session pushes to this repo, so this file is how they stay 
 ## What it is
 A pixel garden web game. Projects are plants, skills are flower beds; you water them when you work on them.
 Friends visit each other's gardens and meet live. Around it: a cottage (bookshelf, arcade, wardrobe), the
-Ideen-Insel with boats to small islands (Gedankenexperimente, Ökonomie), and group gardens.
+Idea Island with boats to small islands (Thought Experiments, Economics), and group gardens.
 
 Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: Supabase. Email: Resend.
 
@@ -33,6 +33,7 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 5. Commit messages in German, describing what changed for the player.
 
 ## Design rules (from Sisi, keep them)
+- All game text is in English (UI, quiz bank, thought experiments, AI prompts). Commit messages stay German.
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
   Exception: book covers on the bookshelf are real photos from Open Library.
 - Optimise every change for phone and desktop equally. Tap on phone, keyboard on desktop.
@@ -46,8 +47,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - Never too much text at once: `gxSay` cuts texts into pages of about 150 characters (at most 2 short
   paragraphs); the player reads on with a tap or space, and timers wait until everything is read. Write
   short paragraphs anyway.
-- Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, „Quintessenz“ (one
-  strong sentence) and „Einordnung“ (thinker, year, era on a small timeline, short context). A new
+- Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, “Quintessence” (one
+  strong sentence) and “Context” (thinker, year, era on a small timeline, short context). A new
   experiment needs its entry in `GX_ESS`.
 - Text must stay sharp: no `translate(-50%)` centring on text boxes (half pixels blur), whole-pixel
   positions and line heights.

@@ -1,25 +1,25 @@
-/* ================= Galgenmännchen, as a flower =================
+/* ================= Hangman, as a flower =================
    Everyone guesses letters together; every wrong letter costs the flower a petal (7 petals).
    A random word from the list, or one that a friend makes up (then they watch). */
 const HANG_WORDS={
- 'Tiere':'ELEFANT GIRAFFE PINGUIN SCHMETTERLING KROKODIL EICHHÖRNCHEN SCHILDKRÖTE KÄNGURU FLAMINGO ERDMÄNNCHEN DELFIN QUALLE PAPAGEI WASCHBÄR MAULWURF NASHORN',
- 'Essen':'SPAGHETTI BREZEL PFANNKUCHEN ERDBEERE SCHOKOLADE KARTOFFEL KÄSEKUCHEN WASSERMELONE MANDARINE KNOBLAUCH PFIRSICH BROKKOLI LEBKUCHEN PIZZA HONIGMELONE',
- 'Zuhause':'KÜHLSCHRANK STAUBSAUGER BÜCHERREGAL KISSEN SCHUBLADE WASCHMASCHINE BADEWANNE TEPPICH FERNSEHER TREPPE FENSTER KERZE WECKER BLUMENTOPF',
- 'Natur':'REGENBOGEN WASSERFALL VULKAN GEWITTER SONNENBLUME LÖWENZAHN TANNENBAUM SCHNEEFLOCKE GLETSCHER WÜSTE PILZ KASTANIE SEEROSE',
- 'Länder':'JAPAN ARGENTINIEN NORWEGEN ÄGYPTEN AUSTRALIEN MEXIKO PORTUGAL ISLAND KANADA INDONESIEN NEUSEELAND MAROKKO',
- 'Freizeit':'FAHRRAD ACHTERBAHN SCHWIMMBAD PICKNICK GITARRE SKATEBOARD KARAOKE TRAMPOLIN SANDBURG ZELTLAGER RIESENRAD',
+ 'Animals':'ELEPHANT GIRAFFE PENGUIN BUTTERFLY CROCODILE SQUIRREL TURTLE KANGAROO FLAMINGO MEERKAT DOLPHIN JELLYFISH PARROT RACCOON HEDGEHOG RHINO',
+ 'Food':'SPAGHETTI PRETZEL PANCAKE STRAWBERRY CHOCOLATE POTATO CHEESECAKE WATERMELON TANGERINE GARLIC PEACH BROCCOLI GINGERBREAD PIZZA DUMPLING',
+ 'At home':'FRIDGE VACUUM BOOKSHELF PILLOW DRAWER BATHTUB CARPET TELEVISION STAIRCASE WINDOW CANDLE BLANKET FLOWERPOT TEAPOT',
+ 'Nature':'RAINBOW WATERFALL VOLCANO THUNDERSTORM SUNFLOWER DANDELION SNOWFLAKE GLACIER DESERT MUSHROOM CHESTNUT WATERLILY MEADOW',
+ 'Countries':'JAPAN ARGENTINA NORWAY EGYPT AUSTRALIA MEXICO PORTUGAL ICELAND CANADA INDONESIA MOROCCO VIETNAM',
+ 'Free time':'BICYCLE ROLLERCOASTER SWIMMING PICNIC GUITAR SKATEBOARD KARAOKE TRAMPOLINE SANDCASTLE CAMPING CARNIVAL',
 };
-const HANG_MAX=7, HANG_KEYS=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'];
+const HANG_MAX=7, HANG_KEYS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
 let hOpen=false, hMy={id:'',l:{}}, hErr='', hFx={w:0,at:0,id:''}, hDone='';
-const hW=pgWindow('hangM','GALGEN','MÄNNCHEN','t-hang',()=>closeHang());
-const hClean=g=>{const w=str(g.w,20);if(typeof g.id!=='string'||!/^h[0-9a-z]{4,16}$/.test(g.id)||!/^[A-ZÄÖÜ]{3,20}$/.test(w))return null;
+const hW=pgWindow('hangM','HANG','MAN','t-hang',()=>closeHang());
+const hClean=g=>{const w=str(g.w,20);if(typeof g.id!=='string'||!/^h[0-9a-z]{4,16}$/.test(g.id)||!/^[A-Z]{3,20}$/.test(w))return null;
   return {k:'hang',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',w,cat:str(g.cat,20),own:g.own?1:0};};
 const hLoc=(g,o)=>Object.assign(g,{at:g.at+o});
 function hPlayers(g){
   const ps=pgFriends('hang',g?g.id:'');if(hOpen)ps.unshift(pgMe({l:g&&hMy.id===g.id?hMy.l:{}}));
   return g?pgKeep('hang',g.id,ps):ps;
 }
-function hLetters(j){const o={};if(j&&j.l&&typeof j.l==='object')for(const c in j.l)if(/^[A-ZÄÖÜ]$/.test(c))o[c]=num(j.l[c],0);return o;}
+function hLetters(j){const o={};if(j&&j.l&&typeof j.l==='object')for(const c in j.l)if(/^[A-Z]$/.test(c))o[c]=num(j.l[c],0);return o;}
 function hState(g,ps){
   ps=ps||hPlayers(g);const first={};
   ps.forEach(p=>{const L=hLetters(p.j);for(const c in L)if(!(c in first)||L[c]<first[c].t)first[c]={t:L[c],p:p.peer};});
@@ -34,8 +34,8 @@ function hRound(){return pgRound('hang',hClean,hLoc,hOver);}
 function hStart(word,own){
   const g=hRound();if(g&&!hOver(g,Date.now()))return;
   let cat='';if(!word){const cats=Object.keys(HANG_WORDS);cat=cats[Math.floor(Math.random()*cats.length)];const L=HANG_WORDS[cat].split(' ');word=L[Math.floor(Math.random()*L.length)];}
-  word=String(word).toUpperCase().replace(/ß/g,'SS').replace(/[^A-ZÄÖÜ]/g,'');
-  if(word.length<3||word.length>20){hErr='Das Wort braucht 3 bis 20 Buchstaben, ohne Leerzeichen.';hRender(true);return;}
+  word=String(word).toUpperCase().replace(/ß/g,'SS').replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').normalize('NFD').replace(/[^A-Z]/g,'');
+  if(word.length<3||word.length>20){hErr='The word needs 3 to 20 letters, no spaces.';hRender(true);return;}
   const S=pgS('hang');S.mine={k:'hang',id:pgId('h'),at:Date.now(),by:(me().name||'Friend').slice(0,14),w:word,cat:own?'':cat,own:own?1:0};hErr='';
   pgPub();Sfx.click();hTick();hRender(true);
 }
@@ -61,32 +61,32 @@ setInterval(hTick,150);
 function openHang(){hOpen=true;hErr='';hW.m.classList.add('show');pjPub({k:'hang',id:'',l:{}});hTick();hRender(true);}
 function closeHang(){hW.m.classList.remove('show');hOpen=false;pjPub(null);const S=pgS('hang');S.cur=null;
   if(S.mine&&!hPlayers(Object.assign({},S.mine,{mine:true})).some(p=>!p.gone)){S.mine=null;pgPub();}}
-document.addEventListener('keydown',e=>{if(!hOpen||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.key.toUpperCase();if(/^[A-ZÄÖÜ]$/.test(c)){e.preventDefault();hGuess(c);}});
+document.addEventListener('keydown',e=>{if(!hOpen||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.key.toUpperCase();if(/^[A-Z]$/.test(c)){e.preventDefault();hGuess(c);}});
 function hRender(force){
   if(!hOpen)return;
   const now=Date.now(),g=hRound(),B=hW.body,st=g?hState(g):null,over=g&&hOver(g,now),watch=g&&g.own&&g.mine;
   const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
-  set(hW.info,g&&!over?(g.own?'WORT VON '+String(g.by).toUpperCase():String(g.cat).toUpperCase()):'');
+  set(hW.info,g&&!over?(g.own?'WORD BY '+String(g.by).toUpperCase():String(g.cat).toUpperCase()):'');
   // the flower is drawn every frame; the rest only when it changes
   const key=[g?g.id:'',st?[...st.set].join(''):'',over?1:0,hErr,watch?1:0].join('|');
   if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';
     if(g){const cv=pxCanvas(pgEl('canvas','hflower'),{live:true});cv.width=96;cv.height=56;B.appendChild(cv);hW.flower=cv;
       const wd=pgEl('div','hword');g.w.split('').forEach(c=>{const b=pgEl('span',st.set.has(c)?'on':'',st.set.has(c)||over?c:'');if(over&&!st.set.has(c))b.className='miss';wd.appendChild(b);});B.appendChild(wd);}
     if(g&&!over){
-      if(watch){B.appendChild(pgEl('div','qnote','Dein Wort: '+g.w+'. Die anderen raten jetzt.'));}
+      if(watch){B.appendChild(pgEl('div','qnote','Your word: '+g.w+'. The others are guessing now.'));}
       else{const kb=pgEl('div','hkeys');HANG_KEYS.forEach(r=>{const row=pgEl('div','hrow');r.split('').forEach(c=>{const ok=st.set.has(c);const b=pgBtn('hkey'+(ok?(g.w.includes(c)?' hit':' miss'):''),c,()=>hGuess(c));b.disabled=ok;row.appendChild(b);});kb.appendChild(row);});B.appendChild(kb);}
     } else {
-      if(g){const won=st.solved;B.appendChild(pgEl('div','gres '+(won?'ok':'bad'),won?'Geschafft! Die Blume blüht.':'Verwelkt. Das Wort war '+g.w+'.'));
+      if(g){const won=st.solved;B.appendChild(pgEl('div','gres '+(won?'ok':'bad'),won?'Done! The flower is in bloom.':'Wilted. The word was '+g.w+'.'));
         if(won&&hDone!==g.id&&hMy.id===g.id){hDone=g.id;qConfetti();coinsForWin(5);}}
-      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Zufallswort',()=>hStart('',false)));B.appendChild(row);
-      const r2=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=20;inp.placeholder='Oder Wort für die anderen ausdenken';inp.autocomplete='off';inp.setAttribute('aria-label','Eigenes Wort');
-      const go=pgBtn('btn','Los',()=>hStart(inp.value,true));inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});r2.appendChild(inp);r2.appendChild(go);B.appendChild(r2);
+      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Random word',()=>hStart('',false)));B.appendChild(row);
+      const r2=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=20;inp.placeholder='Or make up a word for the others';inp.autocomplete='off';inp.setAttribute('aria-label','Your own word');
+      const go=pgBtn('btn','Go',()=>hStart(inp.value,true));inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});r2.appendChild(inp);r2.appendChild(go);B.appendChild(r2);
       if(hErr)B.appendChild(pgEl('div','qnote',hErr));
     }
   }
   if(g&&hW.flower)hDrawFlower(hW.flower.getContext('2d'),g,st,now);
   const ps=st?st.ps:hPlayers(null);
-  pgStrip(hW,ps,st?p=>(st.credit[p.peer]||0)+' B':null,null,over&&st.solved?p=>(st.credit[p.peer]||0)>0:null);
+  pgStrip(hW,ps,st?p=>(st.credit[p.peer]||0)+' ✓':null,null,over&&st.solved?p=>(st.credit[p.peer]||0)>0:null);
 }
 function hDrawFlower(X,g,st,now){
   const t=performance.now(),left=Math.max(0,HANG_MAX-st.wrong.length);

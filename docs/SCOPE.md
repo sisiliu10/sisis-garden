@@ -14,7 +14,7 @@ alongside friends. Progress comes from showing up, not from pulling.
 
 ## Around the core (exists, keep simple)
 - Cottage: bookshelf, arcade, wardrobe, friend book, focus desk (timer; a session on a project waters it).
-- Ideen-Insel with small islands: Gedankenexperimente, Ökonomie.
+- Idea Island with small islands: Thought Experiments, Economics.
 - Group gardens (only via invite link right now).
 
 ## Deliberately not (proposed, to confirm)

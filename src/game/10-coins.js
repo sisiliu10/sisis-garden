@@ -2,20 +2,20 @@
 // coins come from: shiny coins in the grass, watering a project (once a day each), fish, and mini game wins.
 // they buy decorations for the garden and cottage, hats for the wardrobe, and bait for the pond.
 const SHOP=[
-  {id:'bench',n:'Bank am Teich',p:40,g:'Garten'},
-  {id:'lant',n:'Laternen am Weg',p:60,g:'Garten'},
-  {id:'arch',n:'Rosenbogen am Tor',p:80,g:'Garten'},
-  {id:'bird',n:'Vogelhäuschen',p:35,g:'Garten'},
-  {id:'flam',n:'Flamingo im Teich',p:45,g:'Garten'},
-  {id:'gnome',n:'Gartenzwerg',p:25,g:'Garten'},
-  {id:'poster',n:'Poster',p:20,g:'Häuschen'},
-  {id:'lamp',n:'Stehlampe',p:30,g:'Häuschen'},
-  {id:'rug',n:'Mintgrüner Teppich',p:25,g:'Häuschen'},
-  {id:'bow',n:'Schleife',p:20,g:'Outfit',acc:1},
+  {id:'bench',n:'Bench by the pond',p:40,g:'Garden'},
+  {id:'lant',n:'Lanterns along the path',p:60,g:'Garden'},
+  {id:'arch',n:'Rose arch at the gate',p:80,g:'Garden'},
+  {id:'bird',n:'Birdhouse',p:35,g:'Garden'},
+  {id:'flam',n:'Flamingo in the pond',p:45,g:'Garden'},
+  {id:'gnome',n:'Garden gnome',p:25,g:'Garden'},
+  {id:'poster',n:'Poster',p:20,g:'Cottage'},
+  {id:'lamp',n:'Floor lamp',p:30,g:'Cottage'},
+  {id:'rug',n:'Mint green rug',p:25,g:'Cottage'},
+  {id:'bow',n:'Bow',p:20,g:'Outfit',acc:1},
   {id:'cap',n:'Cap',p:25,g:'Outfit',acc:1},
-  {id:'straw',n:'Strohhut',p:30,g:'Outfit',acc:1},
-  {id:'crown',n:'Krone',p:150,g:'Outfit',acc:1},
-  {id:'bait',n:'Köder für 5 Würfe',p:15,g:'Teich',use:1},
+  {id:'straw',n:'Straw hat',p:30,g:'Outfit',acc:1},
+  {id:'crown',n:'Crown',p:150,g:'Outfit',acc:1},
+  {id:'bait',n:'Bait for 5 casts',p:15,g:'Pond',use:1},
 ];
 const SHOP_ACC=SHOP.filter(s=>s.acc).map(s=>s.id);
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -163,19 +163,19 @@ function renderShop(){
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
-  ['Garten','Häuschen','Outfit','Teich'].forEach(grp=>{
+  ['Garden','Cottage','Outfit','Pond'].forEach(grp=>{
     const h=document.createElement('div');h.className='shg';h.textContent=grp;box.appendChild(h);
     const grid=document.createElement('div');grid.className='shgrid';box.appendChild(grid);
     SHOP.filter(s=>s.g===grp).forEach(it=>{
       const have=!it.use&&w.own.includes(it.id),d=document.createElement('div');d.className='shi'+(have?' have':'');
       const nm=document.createElement('span');nm.className='n';nm.textContent=it.n;
       const b=document.createElement('button');b.type='button';b.className='shb';
-      if(have){b.textContent=it.acc?'Im Schrank':'Gekauft';b.disabled=true;}
+      if(have){b.textContent=it.acc?'In the wardrobe':'Bought';b.disabled=true;}
       else{b.innerHTML='<i class="ci"></i>'+it.p;b.disabled=w.n<it.p;b.onclick=()=>buy(it);}
-      if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' übrig)';}
+      if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
       d.append(shopPreview(it),nm,b);grid.appendChild(d);});
   });
-  document.getElementById('shopHow').textContent=w.n?'Münzen gibt es fürs Gießen, für Fische, für Siege in den Mini-Games und manchmal glitzern sie im Gras.':'Noch keine Münzen. Gießen, Angeln, Mini-Games gewinnen, und manchmal glitzern sie im Gras.';
+  document.getElementById('shopHow').textContent=w.n?'Coins come from watering, fish, mini game wins, and sometimes they glitter in the grass.':'No coins yet. Water, fish, win mini games, and sometimes they glitter in the grass.';
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;

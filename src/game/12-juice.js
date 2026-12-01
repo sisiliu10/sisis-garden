@@ -23,7 +23,7 @@ const PT_PEOPLE={
   kahneman:{bg:'#dfe2ea',sk:'#efc6a2',hair:'#d0d0d0',st:'short',glasses:1,cl:'#6a6a7a'},
   smith:{bg:'#e6dccf',sk:'#f0c6a2',hair:'#f2f2f2',st:'wig',cl:'#5a3a2e'},
 };
-const PT_NAMES=[[/Platon/,'platon'],[/Plutarch/,'plutarch'],[/Descartes/,'descartes'],[/Hobbes/,'hobbes'],[/Hume/,'hume'],[/Bernoulli/,'bernoulli'],
+const PT_NAMES=[[/Platon|Plato\b/,'platon'],[/Plutarch/,'plutarch'],[/Descartes/,'descartes'],[/Hobbes/,'hobbes'],[/Hume/,'hume'],[/Bernoulli/,'bernoulli'],
   [/Schrödinger/,'schroedinger'],[/Wittgenstein/,'wittgenstein'],[/Rawls/,'rawls'],[/Searle/,'searle'],[/Jackson/,'jackson'],[/Dennett/,'dennett'],
   [/Putnam/,'putnam'],[/Popper/,'popper'],[/Taleb/,'taleb'],[/Kahneman|Thaler/,'kahneman'],[/Adam Smith|Jensen|Meckling/,'smith']];
 const ptCache={};
@@ -79,7 +79,7 @@ let tcardTimer=0;
 function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidden=false;tcard.classList.remove('go');void tcard.offsetWidth;tcard.classList.add('go');
   clearTimeout(tcardTimer);tcardTimer=setTimeout(()=>{tcard.hidden=true;tcard.classList.remove('go');},2900);}
 function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
-function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Ideen-Insel';
+function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';
   if(scene==='group')return 'Gruppengarten';return '';}
 let lastPlace=null,pendPlace=null;
 setInterval(()=>{if(!started)return;const k=placeKey();if(k===lastPlace)return;if(voy&&voy.ph!=='in'&&voy.ph!=='land')return;

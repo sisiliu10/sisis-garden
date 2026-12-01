@@ -1,9 +1,9 @@
-/* ================= Stadt Land Fluss =================
-   A letter is drawn, everyone fills six fields. Whoever has all six can call "Stopp", then everyone has 5 more seconds.
+/* ================= City Country River =================
+   A letter is drawn, everyone fills six fields. Whoever has all six can call "Stop", then everyone has 5 more seconds.
    Then everybody checks the answers together: tap a friend's answer to vote it out. Unique answers score more. */
-const SLF_CATS=['Stadt','Land','Fluss','Tier','Name','Beruf'], SLF_LET='ABDEFGHIKLMNOPRSTUW', SLF_T=120000, SLF_GRACE=5000, SLF_VOTE=60000, SLF_LEAD=3000;
+const SLF_CATS=['City','Country','River','Animal','Name','Job'], SLF_LET='ABCDEFGHIKLMNOPRSTW', SLF_T=120000, SLF_GRACE=5000, SLF_VOTE=60000, SLF_LEAD=3000;
 let sOpen=false, sMy={id:'',a:['','','','','',''],st:0,v:{},vd:0}, sDone='', sBeepK='';
-const sW=pgWindow('slfM','STADT LAND','FLUSS','t-slf',()=>closeSlf());
+const sW=pgWindow('slfM','CITY COUNTRY','RIVER','t-slf',()=>closeSlf());
 const sClean=g=>{if(typeof g.id!=='string'||!/^s[0-9a-z]{4,16}$/.test(g.id)||typeof g.L!=='string'||!/^[A-Z]$/.test(g.L))return null;
   return {k:'slf',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',L:g.L,t0:num(g.t0,0)};};
 const sLoc=(g,o)=>Object.assign(g,{at:g.at+o,t0:g.t0+o});
@@ -15,7 +15,7 @@ function sPlayers(g){
   return g?pgKeep('slf',g.id,ps).map(p=>p.s?p:Object.assign(p,{s:sJ(p.j)})):ps;
 }
 function sTimes(g,ps){
-  let stop=0,by='';ps.forEach(p=>{if(p.s.st){const t=p.s.st+(p.o||0);if(!stop||t<stop){stop=t;by=p.me?'Du':p.n;}}});
+  let stop=0,by='';ps.forEach(p=>{if(p.s.st){const t=p.s.st+(p.o||0);if(!stop||t<stop){stop=t;by=p.me?'You':p.n;}}});
   const W=Math.min(g.t0+SLF_T,stop?stop+SLF_GRACE:Infinity);
   const live=ps.filter(p=>!p.gone),allDone=live.length&&live.every(p=>p.s.vd);
   return {stop,by,W,V:W+SLF_VOTE,allDone};
@@ -58,39 +58,39 @@ function sRender(force){
   if(!sOpen)return;
   const now=Date.now(),g=sRound(),B=sW.body,P=g?sPhase(g,now):null,ph=P?P.ph:'lobby',ps=P?P.ps:sPlayers(null);
   const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
-  set(sW.info,ph==='write'?Math.max(0,Math.ceil((P.W-now)/1000))+' S':ph==='vote'?'PRÜFEN':'');
+  set(sW.info,ph==='write'?Math.max(0,Math.ceil((P.W-now)/1000))+' S':ph==='vote'?'CHECK':'');
   const key=[g?g.id:'',ph,ph==='vote'||ph==='end'?ps.map(p=>p.peer+p.s.a.join(',')+Object.keys(p.s.v).join(',')+p.s.vd).join(';'):'',ph==='write'?(P.stop?1:0):''].join('|');
   if(force||B.dataset.k!==key){const keepFocus=document.activeElement&&B.contains(document.activeElement)?document.activeElement.dataset.i:null;B.dataset.k=key;B.innerHTML='';
     if(ph==='count'||ph==='write'){
       const top=pgEl('div','sletter');top.appendChild(pgEl('span','sL',ph==='count'?'?':g.L));
-      top.appendChild(pgEl('span','qnote',ph==='count'?'Gleich wird der Buchstabe gezogen …':P.stop?`Stopp von ${P.by}! Noch kurz zu Ende schreiben.`:'Alles mit diesem Buchstaben'));B.appendChild(top);
+      top.appendChild(pgEl('span','qnote',ph==='count'?'The letter is drawn in a moment …':P.stop?`${P.by} called stop! Finish what you are writing.`:'Everything starts with this letter'));B.appendChild(top);
       const bar=pgEl('div','qbar sbar');const bi=pgEl('i');bar.appendChild(bi);B.appendChild(bar);sW.bar=bi;
       if(ph==='write'){const f=pgEl('div','sform');
         SLF_CATS.forEach((c,i)=>{const lab=pgEl('label','sfield');lab.appendChild(pgEl('span','',c));const inp=pgEl('input','inp');inp.maxLength=30;inp.autocomplete='off';inp.autocapitalize='words';inp.spellcheck=false;inp.dataset.i=i;inp.value=sMy.a[i]||'';
           inp.addEventListener('input',()=>{sMy.a[i]=inp.value.slice(0,30);sPubMe(true);sStopBtn(g);});
           inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=f.querySelector('input[data-i="'+(i+1)+'"]');n?n.focus():inp.blur();}});
           lab.appendChild(inp);f.appendChild(lab);});
-        B.appendChild(f);const stp=pgBtn('btn dark gbig sstop','Stopp!',()=>{if(sMy.st||!sAllFilled(g))return;sMy.st=Date.now();sPubMe();try{Sfx.beep(true);}catch(e){}sTick();});
+        B.appendChild(f);const stp=pgBtn('btn dark gbig sstop','Stop!',()=>{if(sMy.st||!sAllFilled(g))return;sMy.st=Date.now();sPubMe();try{Sfx.beep(true);}catch(e){}sTick();});
         B.appendChild(stp);sW.stop=stp;sStopBtn(g);
         if(keepFocus!==null){const n=f.querySelector('input[data-i="'+keepFocus+'"]');if(n)n.focus();}}
     } else if(ph==='vote'||ph==='end'){
       const sc=ph==='end'?sScores(g,ps):null;
       if(ph==='end'){const R=ps.slice().sort((a,b)=>sc[b.peer]-sc[a.peer]),top=R.length?sc[R[0].peer]:0;
-        B.appendChild(pgEl('div','gres ok',R.length>1&&sc[R[1].peer]===top?'Unentschieden!':R[0]&&R[0].me?'Du gewinnst!':R[0]?R[0].n+' gewinnt!':'Fertig'));
-        const rk=pgEl('div','qrank');R.forEach((p,i)=>{const d=pgEl('div');d.appendChild(pgEl('span','',(i+1)+'. '+(p.me?'Du':p.n)));d.appendChild(pgEl('span','',sc[p.peer]+' Punkte'));rk.appendChild(d);});B.appendChild(rk);
+        B.appendChild(pgEl('div','gres ok',R.length>1&&sc[R[1].peer]===top?'A draw!':R[0]&&R[0].me?'You win!':R[0]?R[0].n+' wins!':'Done'));
+        const rk=pgEl('div','qrank');R.forEach((p,i)=>{const d=pgEl('div');d.appendChild(pgEl('span','',(i+1)+'. '+(p.me?'You':p.n)));d.appendChild(pgEl('span','',sc[p.peer]+' points'));rk.appendChild(d);});B.appendChild(rk);
         if(top>0&&sDone!==g.id&&sMy.id===g.id&&R.some(p=>p.me&&sc[p.peer]===top)){sDone=g.id;qConfetti();coinsForWin(R.length>1?8:3);}}
-      else B.appendChild(pgEl('div','qnote','Prüft zusammen: Tipp auf eine Antwort, die nicht zählen soll.'));
+      else B.appendChild(pgEl('div','qnote','Check together: tap an answer that should not count.'));
       const L=pgEl('div','svote');
-      SLF_CATS.forEach((c,i)=>{const card=pgEl('div','scat');card.appendChild(pgEl('b','',c+' mit '+g.L));
+      SLF_CATS.forEach((c,i)=>{const card=pgEl('div','scat');card.appendChild(pgEl('b','',c+' with '+g.L));
         ps.forEach(p=>{const ok=sValid(g,ps,p,i),mine=!!sMy.v[p.peer+'|'+i],a=p.s.a[i]||'–';
           const row=pgBtn('sans'+(ok?'':' out')+(mine?' veto':''),'',()=>{if(ph!=='vote'||p.me||!p.s.a[i])return;const k=p.peer+'|'+i;if(sMy.v[k])delete sMy.v[k];else sMy.v[k]=1;sPubMe();sTick();});
-          row.disabled=ph!=='vote'||!!p.me||!p.s.a[i];row.appendChild(pgEl('span','sn',p.me?'Du':p.n));row.appendChild(pgEl('span','sa',a));card.appendChild(row);});
+          row.disabled=ph!=='vote'||!!p.me||!p.s.a[i];row.appendChild(pgEl('span','sn',p.me?'You':p.n));row.appendChild(pgEl('span','sa',a));card.appendChild(row);});
         L.appendChild(card);});
       B.appendChild(L);
-      if(ph==='vote'){const done=pgBtn('btn dark gbig',sMy.vd?'Warte auf die anderen …':'Fertig geprüft',()=>{sMy.vd=1;sPubMe();sTick();});done.disabled=!!sMy.vd;B.appendChild(done);}
+      if(ph==='vote'){const done=pgBtn('btn dark gbig',sMy.vd?'Waiting for the others …':'Done checking',()=>{sMy.vd=1;sPubMe();sTick();});done.disabled=!!sMy.vd;B.appendChild(done);}
     }
-    if(ph==='lobby'||ph==='end'){const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig',ph==='end'?'Nächste Runde':'Runde starten',()=>sStart()));B.appendChild(row);
-      if(ph==='lobby')B.appendChild(pgEl('div','qnote','Ein Buchstabe, sechs Felder: Stadt, Land, Fluss, Tier, Name, Beruf.'));}
+    if(ph==='lobby'||ph==='end'){const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig',ph==='end'?'Next round':'Start a round',()=>sStart()));B.appendChild(row);
+      if(ph==='lobby')B.appendChild(pgEl('div','qnote','One letter, six fields: city, country, river, animal, name, job.'));}
   }
   if((ph==='count'||ph==='write')&&sW.bar){const left=ph==='count'?1:Math.max(0,(P.W-now)/SLF_T);sW.bar.style.width=(100*Math.min(1,left)).toFixed(1)+'%';sW.bar.parentNode.classList.toggle('low',ph==='write'&&P.W-now<10000);}
   if(ph==='count'){const l=B.querySelector('.sL');if(l)l.textContent=SLF_LET[Math.floor(performance.now()/90)%SLF_LET.length];}
@@ -98,4 +98,4 @@ function sRender(force){
   pgStrip(sW,ps,sc?p=>sc[p.peer]+' P':null,ph==='write'?p=>p.s.st?'#e8506c':(sAllFilled(g,p.s.a)?'#3f9a4a':null):ph==='vote'?p=>p.s.vd?'#3f9a4a':null:null,sc?p=>top>0&&sc[p.peer]===top:null);
 }
 function sAllFilled(g,a){a=a||sMy.a;return a.every(x=>{const n=pgNorm(x);return n&&n[0]===g.L.toLowerCase();});}
-function sStopBtn(g){if(!sW.stop)return;const ok=sAllFilled(g)&&!sMy.st;sW.stop.disabled=!ok;sW.stop.textContent=sMy.st?'Gestoppt':'Stopp!';}
+function sStopBtn(g){if(!sW.stop)return;const ok=sAllFilled(g)&&!sMy.st;sW.stop.disabled=!ok;sW.stop.textContent=sMy.st?'Stopped':'Stop!';}

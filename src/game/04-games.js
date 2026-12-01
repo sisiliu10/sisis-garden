@@ -78,7 +78,7 @@ function c4Tick(){
   const L=c4Leader(),st=L.self?null:c4State();
   const showJ=!!(st&&st.ph==='wait'&&!st.p2&&!c4M.classList.contains('show')&&scene==='house');
   if(c4JoinB.hidden===showJ)c4JoinB.hidden=!showJ;
-  if(showJ){const tx=`Vier gewinnt mit ${st.p1[1]}: mitspielen`;if(c4JoinB.textContent!==tx)c4JoinB.textContent=tx;}
+  if(showJ){const tx=`Four in a row with ${st.p1[1]}: join`;if(c4JoinB.textContent!==tx)c4JoinB.textContent=tx;}
 }
 /* the leaderboard: wins against friends only (games against the computer don't count), kept by every player in their own doc */
 let c4Mine=null,c4Board=null,c4Rec={};
@@ -90,11 +90,11 @@ function renderC4Board(){
   const L=document.getElementById('c4Lb');if(!L)return;
   const rows=(c4Board||[]).filter(x=>x.w+x.l+x.d>0).sort((a,b)=>b.w-a.w||a.l-b.l).slice(0,8);
   const k=rows.map(x=>(x.me?1:0)+x.n+x.w+'/'+x.l).join(',');if(L.dataset.k===k)return;L.dataset.k=k;L.innerHTML='';
-  if(!rows.length){const e=document.createElement('li');e.className='empty';e.textContent='Noch keine Siege. Spielt zu zweit, dann steht ihr hier.';L.appendChild(e);return;}
+  if(!rows.length){const e=document.createElement('li');e.className='empty';e.textContent='No wins yet. Play as two and you show up here.';L.appendChild(e);return;}
   rows.forEach((x,i)=>{const li=document.createElement('li');if(i===0)li.className='top';if(x.me)li.classList.add('me');
     const r=document.createElement('span');r.className='rk';r.textContent=i+1;li.appendChild(r);li.appendChild(c4Face(x.look));
-    const n=document.createElement('span');n.className='nm';n.textContent=x.me?'Du':(x.n||'Friend');li.appendChild(n);
-    const w=document.createElement('b');w.textContent=x.w+(x.w===1?' Sieg':' Siege');li.appendChild(w);L.appendChild(li);});
+    const n=document.createElement('span');n.className='nm';n.textContent=x.me?'You':(x.n||'Friend');li.appendChild(n);
+    const w=document.createElement('b');w.textContent=x.w+(x.w===1?' win':' wins');li.appendChild(w);L.appendChild(li);});
 }
 function c4Reset(first){const H=c4H;if(!H)return;H.b=Array(42).fill(0);H.ph=H.p2?'play':'wait';H.w=0;H.l=[];H.last=-1;H.mv=0;if(!first){H.rd++;H.start=H.start===1?2:1;}H.t=H.start;c4BotAt=0;c4Seen={};}
 function c4MyRole(st){if(!st)return 0;if(st.p1[0]===myPeer())return 1;if(st.p2&&st.p2[0]===myPeer())return 2;return 0;}
@@ -123,18 +123,18 @@ function renderC4(){
   const st=c4State(),L=c4Leader(),who=document.getElementById('c4Who'),stE=document.getElementById('c4St'),B=document.getElementById('c4B'),row=document.getElementById('c4Row');
   if(!st){
     if(L.self&&!c4H){c4New();return renderC4();}
-    stE.textContent='Das Spiel wurde beendet.';who.innerHTML='';B.innerHTML='';row.innerHTML='';return;
+    stE.textContent='The game was ended.';who.innerHTML='';B.innerHTML='';row.innerHTML='';return;
   }
   const role=c4MyRole(st), isHost=!!c4H&&L.self;
-  const nm=p=>p?(p[0]===myPeer()?'Du':p[1]):'…';
+  const nm=p=>p?(p[0]===myPeer()?'You':p[1]):'…';
   const whoK=[st.id,st.t,st.ph,nm(st.p1),nm(st.p2)].join('|');
   if(who.dataset.k!==whoK){who.dataset.k=whoK;who.innerHTML='';
     [[st.p1,1,'#e8506c'],[st.p2,2,'#f2c94c']].forEach(([p,v,col])=>{const d=document.createElement('div');d.className=st.ph==='play'&&st.t===v?'on':'off';
-      const b=document.createElement('b');b.style.background=col;d.appendChild(b);d.appendChild(document.createTextNode(p?nm(p):'wartet …'));who.appendChild(d);});}
+      const b=document.createElement('b');b.style.background=col;d.appendChild(b);d.appendChild(document.createTextNode(p?nm(p):'waiting …'));who.appendChild(d);});}
   let msg='';
-  if(st.ph==='wait')msg=isHost?'Warte auf jemanden im Haus, oder spiel gegen den Computer.':(role===2?'Gleich geht’s los …':`${st.p1[1]} sucht jemanden.`);
-  else if(st.ph==='play')msg=role===st.t?'Du bist dran.':`${nm(st.t===1?st.p1:st.p2)} ist dran.`;
-  else msg=st.w===3?'Unentschieden.':(role===st.w?'Du hast gewonnen!':`${nm(st.w===1?st.p1:st.p2)} gewinnt.`);
+  if(st.ph==='wait')msg=isHost?'Waiting for someone in the cottage, or play against the computer.':(role===2?'Starting in a moment …':`${st.p1[1]} is looking for someone.`);
+  else if(st.ph==='play')msg=role===st.t?'Your turn.':`${nm(st.t===1?st.p1:st.p2)}’s turn.`;
+  else msg=st.w===3?'A draw.':(role===st.w?'You won!':`${nm(st.w===1?st.p1:st.p2)} wins.`);
   if(stE.textContent!==msg)stE.textContent=msg;
   if(st.ph==='end'&&!c4Seen['w'+st.id+st.rd]){c4Seen['w'+st.id+st.rd]=1;if(role&&role===st.w)Sfx.yay();}
   // board
@@ -142,7 +142,7 @@ function renderC4(){
   const bK=st.b+'|'+st.l.join(',')+'|'+(canMove?1:0)+'|'+st.last;
   if(B.dataset.k!==bK){
     const prev=B.dataset.b||'';B.dataset.k=bK;B.dataset.b=st.b;B.innerHTML='';
-    for(let c=0;c<C4W;c++){const col=document.createElement('div');col.className='c4col'+(canMove&&c4Free(st.b.split('').map(Number),c)>=0?'':' no');col.setAttribute('role','button');col.setAttribute('aria-label','Spalte '+(c+1));
+    for(let c=0;c<C4W;c++){const col=document.createElement('div');col.className='c4col'+(canMove&&c4Free(st.b.split('').map(Number),c)>=0?'':' no');col.setAttribute('role','button');col.setAttribute('aria-label','Column '+(c+1));
       col.onclick=()=>c4Move(c);
       for(let r=0;r<C4H;r++){const i=r*C4W+c,v=st.b[i];const d=document.createElement('div');d.className='c4c'+(v==='1'?' p1':v==='2'?' p2':'')+(st.l.includes(i)?' win':'');
         if(i===st.last&&prev&&prev[i]==='0'){d.classList.add('drop');d.style.setProperty('--r',r+1);if(!isHost||role!==st.t)try{Sfx.click();}catch(e){}}
@@ -153,8 +153,8 @@ function renderC4(){
   const rK=[st.ph,isHost?1:0,role,st.bot?1:0,st.p2?1:0,st.rd].join('|');
   if(row.dataset.k!==rK){row.dataset.k=rK;row.innerHTML='';
     const add=(t,f,main)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(main)b.className='go';row.appendChild(b);};
-    if(isHost&&st.ph==='wait')add('Gegen den Computer',()=>{c4H.p2=['bot','Computer'];c4H.bot=true;c4Reset(true);renderC4();});
-    if(st.ph==='end'&&role){if(isHost)add('Nochmal',()=>{c4Reset();renderC4();},1);else add('Nochmal',()=>{if(room)room.presence({c4r:{id:st.id,n:st.rd+1}}).catch(()=>{});},1);}
+    if(isHost&&st.ph==='wait')add('Against the computer',()=>{c4H.p2=['bot','Computer'];c4H.bot=true;c4Reset(true);renderC4();});
+    if(st.ph==='end'&&role){if(isHost)add('Again',()=>{c4Reset();renderC4();},1);else add('Again',()=>{if(room)room.presence({c4r:{id:st.id,n:st.rd+1}}).catch(()=>{});},1);}
   }
 }
 setInterval(c4Tick,200);
@@ -171,18 +171,18 @@ function stillCandidate(){
 function stillAsk(p){
   stillP=p;stillArmed=false;
   const days=Math.floor((Date.now()-lastTouch(p))/864e5);
-  document.getElementById('stillT').textContent=`Arbeitest du noch an ${p.code}?`;
-  document.getElementById('stillS').textContent=[p.name&&p.name!==p.code?p.name:'',`Seit ${days} Tagen nicht gegossen.`].filter(Boolean).join('. ').replace('..','.');
-  document.getElementById('stillNoS').textContent='Kommt auf den Kompost und bleibt dort sichtbar';
+  document.getElementById('stillT').textContent=`Still working on ${p.code}?`;
+  document.getElementById('stillS').textContent=[p.name&&p.name!==p.code?p.name:'',`Not watered for ${days} days.`].filter(Boolean).join('. ').replace('..','.');
+  document.getElementById('stillNoS').textContent='Goes on the compost and stays visible there';
   home.askDay=ofToday();persist();
   stillM.classList.add('show');setTimeout(()=>document.getElementById('stillYes').focus(),30);
 }
 function stillClose(){stillM.classList.remove('show');stillP=null;}
 document.getElementById('stillYes').onclick=()=>{const p=stillP;if(!p)return;home.ask[p.id]=Date.now()+3*864e5;persist();stillClose();
   const [x,y]=posOf(p);av.target={x,y:y+10};};
-document.getElementById('stillLater').onclick=()=>{const p=stillP;if(!p)return;home.ask[p.id]=Date.now()+14*864e5;persist();stillClose();toast(`Okay, ${p.code} macht Pause. Ich frag in zwei Wochen wieder.`,4000);};
+document.getElementById('stillLater').onclick=()=>{const p=stillP;if(!p)return;home.ask[p.id]=Date.now()+14*864e5;persist();stillClose();toast(`Okay, ${p.code} takes a break. I’ll ask again in two weeks.`,4000);};
 document.getElementById('stillNo').onclick=()=>{const p=stillP;if(!p)return;
-  if(!stillArmed){stillArmed=true;document.getElementById('stillNoS').textContent='Nochmal tippen zum Kompostieren';return;}
+  if(!stillArmed){stillArmed=true;document.getElementById('stillNoS').textContent='Tap again to compost';return;}
   {const c=JSON.parse(JSON.stringify(p));c.ct=Date.now();c.note=home.notes[p.id]||'';c.lg=(home.logs&&home.logs[p.id])||[];delete c.pos;
    home.compost=[c].concat(home.compost||[]).slice(0,30);compostFx(p.code);}
   home.projects=home.projects.filter(x=>x!==p);delete home.notes[p.id];if(home.logs)delete home.logs[p.id];delete home.ask[p.id];

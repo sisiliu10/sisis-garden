@@ -3,11 +3,11 @@
 // friends as polaroids hanging on a twine with little pegs, memory notes with scalloped edges, an envelope
 // pocket to add or invite friends, and on the right page the selected friend's own scrapbook page.
 // All friend logic (usernames, requests, invite) is unchanged; only the art direction is new.
-const FB_Q=[['bday','Geburtstag']];
+const FB_Q=[['bday','Birthday']];
 let fbPage=null,fbTurn=false,envOpen=false,envTouched=false;
 function agoTxt(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.round(m/5)*5+' min ago';if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return Math.floor(m/60)+(Math.floor(m/60)===1?' hour ago':' hours ago');
   if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
-  return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});}
+  return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
 function avatarCv(look,cls){const c=document.createElement('canvas');c.width=20;c.height=30;c.className=cls||'fbav';const keep=X;
   try{X=c.getContext('2d');drawAvatar(X,10,28,look,{shadow:false,t:0});}catch(e){}finally{X=keep;}return pxCanvas(c);}
 // friends: both sides have each other in fr. a request: they have me, I don't have them (and I did not decline)
@@ -30,11 +30,11 @@ function handleError(h){if(!/^[a-z0-9_]{3,15}$/.test(h))return 'Use 3 to 15 lett
 function suggestHandle(){const b=(home&&home.name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_]/g,'').slice(0,12)||'gardener';
   let h=b.length<3?b+'_gr':b,i=1;while(handleTaken(h)&&i<99){h=(b+i).slice(0,15);i++;}return h;}
 
-function deAgo(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'gerade eben';if(m<60)return 'vor '+Math.round(m/5)*5+' Min';
-  if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return 'heute '+new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'gestern';if(d<30)return 'vor '+Math.max(1,Math.round(d))+' Tagen';
-  return new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'});}
-function fbStatusDe(gd){if(onlineIds().has(gd.id))return {on:true,t:'gerade im Garten'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t):''};}
+function deAgo(t){if(!t)return '';const m=(Date.now()-t)/6e4,d=m/1440;if(m<15)return 'just now';if(m<60)return Math.round(m/5)*5+' min ago';
+  if(m<24*60&&new Date(t).toDateString()===new Date().toDateString())return 'today '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  if(d<2&&new Date(t).toDateString()===new Date(Date.now()-864e5).toDateString())return 'yesterday';if(d<30)return Math.max(1,Math.round(d))+' days ago';
+  return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function fbStatusDe(gd){if(onlineIds().has(gd.id))return {on:true,t:'in the garden now'};const t=lastAround(gd.data);return {on:false,t:t?deAgo(t):''};}
 
 /* ---------- handmade pixel stickers ---------- */
 const FA={k:'#5a3a2e',w:'#fffaf0',r:'#ff6f91',R:'#d94a6c',p:'#ffb3c6',y:'#ffd966',Y:'#e8a93a',b:'#9cc9ff',B:'#5b8fd9',g:'#9cc97a',G:'#5e9a4a',o:'#ff9a3c',n:'#a0673e',e:'#2a1e1e',c:'#ffe8d6'};
@@ -102,28 +102,28 @@ function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)retu
   const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data);
   const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&(vis.has(g.id)||h.length>=3)&&((g.data.handle||'').startsWith(h)||(h.length>=3?nn(g.data.name).includes(nn(h)):nn(g.data.name).startsWith(nn(h))))).slice(0,5); // from 3 letters on, everyone whose username starts or garden name contains it
   const list=exact.concat(part);
-  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Noch niemand gefunden.'));return;}
+  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Nobody found yet.'));return;}
   list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
-    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'noch ohne Benutzernamen'));r.appendChild(tx);
-    const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));
+    const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gardener'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'no username yet'));r.appendChild(tx);
+    const st=isFriend(gd)?'friends':isPending(gd)?'requested':(gd.data.fr||[]).includes(myId)?'wants to be your friend':'';if(st)r.appendChild(el('span','fpst',st));
     r.onclick=()=>{const i=document.getElementById('gEnterIn');if(isFriend(gd)||isPending(gd)){fbPrevRender();return;}
       if(gd.data.handle){i.value=gd.data.handle;document.getElementById('gEnter').requestSubmit();return;}
-      const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);i.value='';renderGardens(true);fbPrevRender();envMsg(back?'Ihr seid jetzt Freunde.':'Anfrage an '+gd.data.name+' geschickt.',true);};
+      const back=(gd.data.fr||[]).includes(myId);addFriend(gd.id);i.value='';renderGardens(true);fbPrevRender();envMsg(back?'You’re friends now.':'Request to '+gd.data.name+' sent.',true);};
     box.appendChild(r);});}
 document.getElementById('gEnterIn').addEventListener('input',()=>{envMsg('');fbPrevRender();});
 function envMsg(t,ok){const m=document.getElementById('fbEnvMsg');if(!m)return;m.textContent=t||'';m.classList.toggle('ok',!!ok);}
 window.__envMsg=envMsg;
 function renderEnv(){drawEnvelope(envOpen);document.getElementById('fbEnvForm').hidden=!envOpen;document.getElementById('fbEnvBtn').setAttribute('aria-expanded',envOpen);
   const L=document.getElementById('fbLetters');L.innerHTML='';const n=incoming().length;
-  L.appendChild(el('span','elab','+ Freund hinzufügen'));document.getElementById('fbTools').hidden=envOpen;if(n)L.appendChild(el('span','ebadge',String(n)));}
+  L.appendChild(el('span','elab','+ Add friend'));document.getElementById('fbTools').hidden=envOpen;if(n)L.appendChild(el('span','ebadge',String(n)));}
 
 /* ---------- left page: polaroids on the twine, memory notes, requests ---------- */
 function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,b=photoBg(id);
   const t=el('button','apol');t.type='button';
   if((fbPage||'')===(mine?'me':gd.id))t.classList.add('sel');
   const ph=el('span','ph');ph.style.backgroundColor=b.c;ph.appendChild(avatarCv(d.look));t.appendChild(ph);
-  t.appendChild(el('b','',mine?'ich':d.name));
-  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Anfrage gesendet'));else if(st.on)t.appendChild(el('span','pst on','im Garten'));}
+  t.appendChild(el('b','',mine?'me':d.name));
+  if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','in the garden'));}
   t.onclick=()=>openFb(mine?'me':gd.id);return t;}
 function garland(items){const w=el('div','garland');const tw=el('div','twine');w.appendChild(tw);const row=el('div','gpols');items.forEach(n=>row.appendChild(n));w.appendChild(row);return w;}
 function note(txt,cls,rot){const n=el('div','anote '+(cls||''));n.style.setProperty('--rot',(rot||0)+'deg');n.innerHTML='';txt.forEach(([t,c])=>n.appendChild(el(c||'span','',t)));return n;}
@@ -131,13 +131,13 @@ function renderGardens(keep){
   if(!keep)renderNeighbours();
   const box=document.getElementById('glist'),side=document.getElementById('fbSide');box.innerHTML='';side.innerHTML='';
   renderEnv();
-  if(!db){box.appendChild(el('div','empty','Freunde gibt es, sobald du angemeldet bist.'));renderFbPage();return;}
+  if(!db){box.appendChild(el('div','empty','Friends appear once you’re signed in.'));renderFbPage();return;}
   if(home&&!home.handle)side.appendChild(handleBox());
   const inc=incoming();
-  inc.forEach(gd=>{const r=el('div','areq');r.appendChild(avatarCv(gd.data.look,'fbav sm'));const tx=el('div','');tx.appendChild(el('b','',gd.data.name+' möchte deine Freund:in sein'));
+  inc.forEach(gd=>{const r=el('div','areq');r.appendChild(avatarCv(gd.data.look,'fbav sm'));const tx=el('div','');tx.appendChild(el('b','',gd.data.name+' wants to be your friend'));
       if(gd.data.handle)tx.appendChild(el('span','fh','@'+gd.data.handle));r.appendChild(tx);
-      const ok=el('button','fbtn red','Annehmen');ok.type='button';ok.onclick=()=>{addFriend(gd.id);toast('Ihr seid jetzt Freunde.',2600);updateReqBadge();renderGardens(true);};
-      const no=el('button','blink','später');no.type='button';no.onclick=()=>{home.fdecl=(home.fdecl||[]).concat([gd.id]).slice(-200);persist();updateReqBadge();renderGardens(true);};
+      const ok=el('button','fbtn red','Accept');ok.type='button';ok.onclick=()=>{addFriend(gd.id);toast('You’re friends now.',2600);updateReqBadge();renderGardens(true);};
+      const no=el('button','blink','later');no.type='button';no.onclick=()=>{home.fdecl=(home.fdecl||[]).concat([gd.id]).slice(-200);persist();updateReqBadge();renderGardens(true);};
       const bt=el('div','fbrb');bt.appendChild(ok);bt.appendChild(no);r.appendChild(bt);side.appendChild(r);});
   const q=(document.getElementById('gSearch').value||'').trim().toLowerCase().replace(/^@/,''),on=onlineIds();
   const all=fbVisible().filter(gd=>!inc.includes(gd));document.getElementById('gSearch').hidden=all.length<7&&!q;
@@ -148,70 +148,70 @@ function renderGardens(keep){
   if(pols.length){const g=el('div','apols');pols.forEach(n=>g.appendChild(n));box.appendChild(g);}
   const none=!friends.length&&!q;if(none&&!envTouched&&!envOpen){envOpen=true;renderEnv();}
   document.getElementById('fbEnvForm').classList.toggle('first',none);
-  if(others.length){box.appendChild(el('div','asec','andere Gärten'));const row=el('div','aothers');others.forEach(gd=>{const b=el('button','aoth');b.type='button';b.appendChild(avatarCv(gd.data.look,'fbav sm'));b.appendChild(el('span','',gd.data.name));b.onclick=()=>openFb(gd.id);row.appendChild(b);});box.appendChild(row);}
+  if(others.length){box.appendChild(el('div','asec','other gardens'));const row=el('div','aothers');others.forEach(gd=>{const b=el('button','aoth');b.type='button';b.appendChild(avatarCv(gd.data.look,'fbav sm'));b.appendChild(el('span','',gd.data.name));b.onclick=()=>openFb(gd.id);row.appendChild(b);});box.appendChild(row);}
   renderFbPage();
 }
 function openFb(id){fbPage=id;fbTurn=true;renderGardens(true);if(innerWidth<=760)document.getElementById('fbR').scrollIntoView({block:'start',behavior:'smooth'});}
 function handleBox(){
   const box=el('form','aname');box.autocomplete='off';
-  box.appendChild(el('b','','Wähl deinen Benutzernamen'));box.appendChild(el('span','fsmall','Damit finden dich deine Freunde. Ändern geht auf deiner Seite.'));
+  box.appendChild(el('b','','Pick your username'));box.appendChild(el('span','fsmall','So your friends can find you. You can change it on your page.'));
   const row=el('div','fbin');row.appendChild(el('span','at','@'));const i=el('input','inp');i.maxLength=15;i.value=suggestHandle();i.setAttribute('autocapitalize','none');i.spellcheck=false;row.appendChild(i);box.appendChild(row);
-  const b=el('button','fbtn red','Speichern');b.type='submit';box.appendChild(b);const er=el('div','fberr');box.appendChild(er);
-  box.onsubmit=async e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase();let m=handleError(h);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(h)))m='@'+h+' is taken';if(m){er.textContent=m;return;}home.handle=h;persist();toast('Du bist jetzt @'+h,2200);renderGardens(true);};
+  const b=el('button','fbtn red','Save');b.type='submit';box.appendChild(b);const er=el('div','fberr');box.appendChild(er);
+  box.onsubmit=async e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase();let m=handleError(h);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(h)))m='@'+h+' is taken';if(m){er.textContent=m;return;}home.handle=h;persist();toast('You’re now @'+h,2200);renderGardens(true);};
   return box;}
 
 /* ---------- right page: the selected friend's own scrapbook page ---------- */
 const fbFish={};
 function fishCount(id,cb){if(fbFish[id]!==undefined)return fbFish[id];fbFish[id]=null;if(window.__fish)window.__fish.load(id).then(d=>{let n=0;if(d&&d.c)for(const k in d.c)n+=+d.c[k]||0;fbFish[id]=n;cb&&cb();}).catch(()=>{});return null;}
-function prettyBday(v){const m=String(v||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);if(!m)return v;const mo=['Jan','Feb','März','April','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'][+m[2]-1];return mo?(+m[1])+'. '+mo:v;}
+function prettyBday(v){const m=String(v||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);if(!m)return v;const mo=['Jan','Feb','March','April','May','June','July','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return mo?(+m[1])+' '+mo:v;}
 function renderFbPage(){
   const box=document.getElementById('fbPageBox');box.innerHTML='';
   let sel=fbPage;if(!sel){const f=gardensList.find(g=>isFriend(g));sel=f?f.id:'me';}
   const own=sel==='me',gd=own?null:gardensList.find(x=>x.id===sel);
-  if(own&&!home||!own&&!gd){if(home)box.appendChild(el('div','empty','Wähl links jemanden aus.'));return;}
+  if(own&&!home||!own&&!gd){if(home)box.appendChild(el('div','empty','Pick someone on the left.'));return;}
   const d=own?home:gd.data,id=own?(myId||'me'):gd.id,bg=photoBg(id),fb=d.fb||{};
   const pg=el('div','apage');box.appendChild(pg);
-  const back=el('button','fbback','← zurück');back.type='button';back.onclick=()=>document.getElementById('fbL').scrollIntoView({block:'start',behavior:'smooth'});pg.appendChild(back);
-  const hd=el('div','ahead');const h=el('h3','',own?'Meine Seite':d.name);hd.appendChild(h);
+  const back=el('button','fbback','← back');back.type='button';back.onclick=()=>document.getElementById('fbL').scrollIntoView({block:'start',behavior:'smooth'});pg.appendChild(back);
+  const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);
   pg.appendChild(ph);
   const facts=el('div','afacts');
-  const facts3=[['bday','Geburtstag']].filter(([k])=>fb[k]);
+  const facts3=[['bday','Birthday']].filter(([k])=>fb[k]);
   facts3.forEach(([k,lab],j)=>{const f=el('div','afact');const t=el('div','');t.appendChild(el('span','small',lab));t.appendChild(el('b','',k==='bday'?prettyBday(fb[k]):fb[k]));f.appendChild(t);facts.appendChild(f);});
-  if(!own&&!facts3.length)facts.appendChild(el('div','fsmall',d.name+' hat die Seite noch nicht ausgefüllt.'));
+  if(!own&&!facts3.length)facts.appendChild(el('div','fsmall',d.name+' hasn’t filled in the page yet.'));
   if(!own)pg.appendChild(facts);
   if(!own){const more=FB_Q.filter(([k])=>!['flower','bday','food'].includes(k)&&fb[k]);if(more.length){const m=el('div','amore');more.forEach(([k,lab])=>{const r=el('div','');r.appendChild(el('span','small',lab+':'));r.appendChild(el('b','',fb[k]));m.appendChild(r);});pg.appendChild(m);}
     if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
     const tk=el('div','atix');const st=fbStatusDe(gd);
     const tick=(a,b,c)=>{const t=el('div','tix');t.appendChild(el('span','small',a));t.appendChild(el('b','',b));tk.appendChild(t);};
-    if(home&&home.frT&&home.frT[gd.id])tick('Freunde seit',new Date(home.frT[gd.id]).toLocaleDateString('de-DE',{day:'numeric',month:'short'}),'pink');
-    if(st.t)tick(st.on?'gerade':'zuletzt da',st.on?'im Garten':st.t,'blue');
-    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fische gefangen',fc+' 🐟','yellow');
+    if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
+    if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
+    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',fc+' 🐟','yellow');
     pg.appendChild(tk);
     const acts=el('div','aacts');const friend=isFriend(gd),pend=isPending(gd);
-    const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'du bist in diesem Garten':'✿ Garten besuchen');v.type='button';v.disabled=here;
+    const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
     v.onclick=()=>{gardensM.classList.remove('show');fbPage=null;visit(gd);};acts.appendChild(v);
-    if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Anfrage annehmen':'Freundschaftsanfrage');a.type='button';
-      a.onclick=()=>{addFriend(gd.id);toast(inc?'Ihr seid jetzt Freunde.':'Anfrage an '+d.name+' geschickt.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
-    else if(pend)acts.appendChild(el('span','fsmall','Anfrage gesendet, wartet auf '+d.name));
-    else if(friend){const u=el('button','blink','Freundschaft beenden');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='nochmal tippen zum Beenden';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
+    if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
+      a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
+    else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
+    else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
     pg.appendChild(acts);
   } else {
     // your own page: fill-in lines like in a real friendship book
     const f=el('form','afill');f.autocomplete='off';
     const field=(name,lab,val,max,ph)=>{const l=el('label','');l.appendChild(el('span','small',lab));const i=el('input','');i.name=name;i.maxLength=max;i.value=val||'';if(ph)i.placeholder=ph;l.appendChild(i);f.appendChild(l);return i;};
-    const hi=field('handle','Benutzername',home.handle||suggestHandle(),15);hi.setAttribute('autocapitalize','none');hi.spellcheck=false;
-    FB_Q.forEach(([k,lab])=>field(k,lab,fb[k],40,k==='bday'?'TT.MM.':''));
+    const hi=field('handle','Username',home.handle||suggestHandle(),15);hi.setAttribute('autocapitalize','none');hi.spellcheck=false;
+    FB_Q.forEach(([k,lab])=>field(k,lab,fb[k],40,k==='bday'?'DD.MM':''));
     field('motto','Status',fb.motto,40,'');
     const er=el('div','fberr');f.appendChild(er);
-    const sv=el('button','fbtn red','Speichern');sv.type='submit';sv.disabled=true;const done=el('span','fsaved','');
+    const sv=el('button','fbtn red','Save');sv.type='submit';sv.disabled=true;const done=el('span','fsaved','');
     const row=el('div','fsrow');row.appendChild(sv);row.appendChild(done);f.appendChild(row);
     f.oninput=()=>{sv.disabled=false;done.textContent='';er.textContent='';};
-    f.onsubmit=async e=>{e.preventDefault();const hh=f.elements.handle.value.trim().replace(/^@/,'').toLowerCase();if(hh!==home.handle){let m=handleError(hh);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(hh)))m='@'+hh+' ist schon vergeben';if(m){er.textContent=m;f.elements.handle.focus();return;}home.handle=hh;}
-      const bd=f.elements.bday.value.trim();if(bd&&!/^\d{1,2}\.\d{1,2}\.?$/.test(bd)){er.textContent='Geburtstag bitte als TT.MM., z.B. 12.03.';return;}
-      const nfb={};FB_Q.concat([['motto']]).forEach(([k])=>{const v=nodot(f.elements[k].value.trim()).slice(0,40);if(v)nfb[k]=v;});home.fb=nfb;persist();renderGardens(true);const s2=document.querySelector('#fbPageBox .fsaved');if(s2)s2.textContent='✓ gespeichert';};
+    f.onsubmit=async e=>{e.preventDefault();const hh=f.elements.handle.value.trim().replace(/^@/,'').toLowerCase();if(hh!==home.handle){let m=handleError(hh);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(hh)))m='@'+hh+' is already taken';if(m){er.textContent=m;f.elements.handle.focus();return;}home.handle=hh;}
+      const bd=f.elements.bday.value.trim();if(bd&&!/^\d{1,2}\.\d{1,2}\.?$/.test(bd)){er.textContent='Birthday as DD.MM, e.g. 12.03';return;}
+      const nfb={};FB_Q.concat([['motto']]).forEach(([k])=>{const v=nodot(f.elements[k].value.trim()).slice(0,40);if(v)nfb[k]=v;});home.fb=nfb;persist();renderGardens(true);const s2=document.querySelector('#fbPageBox .fsaved');if(s2)s2.textContent='✓ saved';};
     pg.appendChild(f);
   }
   if(fbTurn){pg.classList.add('turn');fbTurn=false;}

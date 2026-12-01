@@ -23,17 +23,17 @@ const FT={
   b:["..oooo....","..obbo....","..obbo....","..obbo....","..obbbooo.",".obbbbbbbo",".obbbbbbbo",".oddddddo."],
 };
 const FISH=[
-  {id:'gold',n:'Goldfisch',w:30,win:950,coin:2,t:'s',c:{b:'#f28c28',d:'#d8641c',l:'#ffc36a',f:'#f7a54a',o:'#a84a16'}},
-  {id:'rotf',n:'Rotfeder',w:22,win:880,coin:2,t:'s',c:{b:'#cfd6d8',d:'#8f9ea6',l:'#f4f6f6',f:'#e0503c',o:'#5f6c74'}},
-  {id:'karp',n:'Karpfen',w:18,win:820,coin:3,t:'k',c:{b:'#c49a52',d:'#8f6a32',l:'#e8cc8a',f:'#a87f40',o:'#5e4220',p:'#a98340'},pat:(x,y,ch)=>ch==='b'&&(x+y*2)%4===0?'p':ch},
-  {id:'bars',n:'Barsch',w:13,win:740,coin:4,t:'s',c:{b:'#a9c25a',d:'#5a7430',l:'#ece6a6',f:'#f0883a',o:'#405424'},pat:(x,y,ch)=>(ch==='b'||ch==='l')&&y<=3&&(x===5||x===7||x===9)?'d':ch},
-  {id:'fore',n:'Forelle',w:9,win:660,coin:6,t:'s',c:{b:'#a6b7ae',d:'#6f8a80',l:'#eef0e6',f:'#9aaba2',o:'#46584f',p:'#ea8aa2',q:'#3a4a44'},pat:(x,y,ch)=>y===3&&ch==='b'&&x>3&&x<10?'p':(y===2&&ch==='b'&&(x===5||x===8))||(y===1&&x===7)?'q':ch},
+  {id:'gold',n:'Goldfish',w:30,win:950,coin:2,t:'s',c:{b:'#f28c28',d:'#d8641c',l:'#ffc36a',f:'#f7a54a',o:'#a84a16'}},
+  {id:'rotf',n:'Rudd',w:22,win:880,coin:2,t:'s',c:{b:'#cfd6d8',d:'#8f9ea6',l:'#f4f6f6',f:'#e0503c',o:'#5f6c74'}},
+  {id:'karp',n:'Carp',w:18,win:820,coin:3,t:'k',c:{b:'#c49a52',d:'#8f6a32',l:'#e8cc8a',f:'#a87f40',o:'#5e4220',p:'#a98340'},pat:(x,y,ch)=>ch==='b'&&(x+y*2)%4===0?'p':ch},
+  {id:'bars',n:'Perch',w:13,win:740,coin:4,t:'s',c:{b:'#a9c25a',d:'#5a7430',l:'#ece6a6',f:'#f0883a',o:'#405424'},pat:(x,y,ch)=>(ch==='b'||ch==='l')&&y<=3&&(x===5||x===7||x===9)?'d':ch},
+  {id:'fore',n:'Trout',w:9,win:660,coin:6,t:'s',c:{b:'#a6b7ae',d:'#6f8a80',l:'#eef0e6',f:'#9aaba2',o:'#46584f',p:'#ea8aa2',q:'#3a4a44'},pat:(x,y,ch)=>y===3&&ch==='b'&&x>3&&x<10?'p':(y===2&&ch==='b'&&(x===5||x===8))||(y===1&&x===7)?'q':ch},
   {id:'koi',n:'Koi',w:6,win:600,coin:8,t:'s',c:{b:'#f6f2ea',d:'#ece4d6',l:'#ffffff',f:'#f2ece0',o:'#a89a88',p:'#e0443a'},pat:(x,y,ch)=>((y===1&&x>=5&&x<=7)||(y===2&&x>=5&&x<=8)||(y===3&&x>=8&&x<=9)||(y===2&&x===3))&&ch!=='o'&&ch!=='e'?'p':ch},
-  {id:'hech',n:'Hecht',w:4,win:520,coin:12,t:'h',c:{b:'#7fa05a',d:'#4f6e34',l:'#dfe4b0',f:'#8aa060',o:'#344a24',p:'#c8dc98'},pat:(x,y,ch)=>ch==='b'&&(x*3+y*5)%7===0?'p':ch},
-  {id:'wels',n:'Wels',w:3,win:490,coin:15,t:'k',c:{b:'#6a5f56',d:'#4a423c',l:'#a89a8a',f:'#5a5048',o:'#2a2420'},extra:[[14,3,'#2a2420'],[14,5,'#2a2420'],[15,6,'#2a2420']]},
-  {id:'gkoi',n:'Goldkoi',w:1,win:430,coin:30,t:'s',c:{b:'#f2c94c',d:'#d9a62a',l:'#fff0a0',f:'#ffe27a',o:'#9a6e12',p:'#ffffff'},pat:(x,y,ch)=>(y===2&&x===6)||(y===1&&x===7)?'p':ch},
+  {id:'hech',n:'Pike',w:4,win:520,coin:12,t:'h',c:{b:'#7fa05a',d:'#4f6e34',l:'#dfe4b0',f:'#8aa060',o:'#344a24',p:'#c8dc98'},pat:(x,y,ch)=>ch==='b'&&(x*3+y*5)%7===0?'p':ch},
+  {id:'wels',n:'Catfish',w:3,win:490,coin:15,t:'k',c:{b:'#6a5f56',d:'#4a423c',l:'#a89a8a',f:'#5a5048',o:'#2a2420'},extra:[[14,3,'#2a2420'],[14,5,'#2a2420'],[15,6,'#2a2420']]},
+  {id:'gkoi',n:'Golden koi',w:1,win:430,coin:30,t:'s',c:{b:'#f2c94c',d:'#d9a62a',l:'#fff0a0',f:'#ffe27a',o:'#9a6e12',p:'#ffffff'},pat:(x,y,ch)=>(y===2&&x===6)||(y===1&&x===7)?'p':ch},
 ];
-const BOOT={id:'boot',n:'Alter Stiefel',w:6,win:1000,coin:0,t:'b',c:{b:'#6a4a30',d:'#3a2a1e',o:'#24180f'}};
+const BOOT={id:'boot',n:'Old boot',w:6,win:1000,coin:0,t:'b',c:{b:'#6a4a30',d:'#3a2a1e',o:'#24180f'}};
 const fishCache={};
 function fishById(id){return FISH.find(f=>f.id===id)||(id==='boot'?BOOT:null);}
 function fishImg(id,sil){
@@ -106,7 +106,7 @@ function castLine(){
   fish={ph:'cast',t:0,bx,by,side,wait,sp,nib:[],dip:0};
   if(Math.random()<.7)fish.nib.push(.5+Math.random()*Math.max(.3,wait-1.1));
   if(Math.random()<.3)fish.nib.push(.5+Math.random()*Math.max(.3,wait-1.1));
-  fishSay=null;if(Object.values(myFish().c).reduce((a,b)=>a+b,0)<3){sayFish('Tippen, sobald das ! kommt',1500);fish.wait=Math.max(fish.wait,2.4);}
+  fishSay=null;if(Object.values(myFish().c).reduce((a,b)=>a+b,0)<3){sayFish('Tap as soon as the ! shows',1500);fish.wait=Math.max(fish.wait,2.4);}
   try{Sfx.cast();}catch(e){}
 }
 function rodTip(x,y,side){return [Math.round(x)+side*17,Math.round(y)-27];}
@@ -115,7 +115,7 @@ function fishTap(){
   if(!fish)return false;
   const F=fish;
   if(F.ph==='bite'){F.ph='reel';F.t=0;try{Sfx.reel();}catch(e){}splash(F.bx,F.by,8,.3,false);return true;}
-  if(F.ph==='wait'){sayFish('Noch nicht … warte aufs !',1400);F.wait=Math.max(F.wait,F.t+1.2);return true;}
+  if(F.ph==='wait'){sayFish('Not yet … wait for the !',1400);F.wait=Math.max(F.wait,F.t+1.2);return true;}
   if(F.ph==='show'){fish=null;return true;}
   return true;
 }
@@ -130,14 +130,14 @@ function fishUpdate(dt){
     if(F.t>=F.wait){F.ph='bite';F.t=0;spawn({kind:'ring',x:F.bx,y:F.by,r:9,life:.7});spawn({kind:'ring',x:F.bx,y:F.by,r:5,life:.5});
       try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(35);}catch(e){}}
     return;}
-  if(F.ph==='bite'&&F.t>=F.sp.win/1000+.6){sayFish(F.sp.id==='boot'?'Hm, nichts.':'Weg ist er …',1600);fish=null;return;}
+  if(F.ph==='bite'&&F.t>=F.sp.win/1000+.6){sayFish(F.sp.id==='boot'?'Hm, nothing.':'It got away …',1600);fish=null;return;}
   if(F.ph==='reel'&&F.t>=.5){F.ph='show';F.t=0;landFish(F.sp);return;}
   if(F.ph==='show'&&F.t>=2.4){fish=null;}
 }
 function landFish(sp){
-  if(sp.id==='boot'){sayFish('Nur ein alter Stiefel',2200);return;}
+  if(sp.id==='boot'){sayFish('Just an old boot',2200);return;}
   const b=myFish(),isNew=!b.c[sp.id];b.c[sp.id]=(b.c[sp.id]||0)+1;saveFish();
-  sayFish((isNew?'Neu: ':'')+sp.n+'!',2400);
+  sayFish((isNew?'New: ':'')+sp.n+'!',2400);
   try{Sfx.yay(.5);}catch(e){}
   for(let i=0;i<8;i++)spawn({kind:'spark',x:av.x+(Math.random()*20-10),y:av.y-44-Math.random()*10,vy:-10,life:.7});
   if(typeof earnCoins==='function')earnCoins(sp.coin,av.x,av.y-40,'fish');
@@ -250,8 +250,8 @@ fishM.addEventListener('click',e=>{if(e.target===fishM)closeAquarium();});
 function renderAquarium(){
   const b=tankFish(),got=FISH.filter(f=>b.c[f.id]),total=FISH.reduce((a,f)=>a+inBucket(b,f.id),0);
   const who=visiting&&visiting.data&&visiting.data.name;
-  document.getElementById('fishT').textContent=who?who+'s Fang':'Dein Fang';
-  document.getElementById('fishS').textContent=!got.length?(visiting?'Noch keine Fische gefangen.':'Noch leer. Tipp aufs Wasser, dann wirfst du am Steg die Angel aus.'):got.length+' von '+FISH.length+' Arten entdeckt, '+total+(total===1?' Fisch':' Fische')+' im Eimer.';
+  document.getElementById('fishT').textContent=who?who+'’s catch':'Your catch';
+  document.getElementById('fishS').textContent=!got.length?(visiting?'No fish caught yet.':'Still empty. Tap the water and you cast your line from the dock.'):got.length+' of '+FISH.length+' kinds found, '+total+(total===1?' fish':' fish')+' in the bucket.';
   const grid=document.getElementById('aqGrid');grid.innerHTML='';
   FISH.forEach(f=>{const n=b.c[f.id]||0,nb=inBucket(b,f.id),d=document.createElement('div');d.className='aqf'+(n?'':' no');
     const cv=document.createElement('canvas'),im=fishImg(f.id,!n);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
@@ -305,14 +305,14 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
   c.fillStyle='rgba(40,20,10,.8)';for(let x=2;x<cv.width-1;x+=3)c.fillRect(x,1,1,cv.height-2);return grillCache[id]=cv;}
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
-  if(visiting&&!myId){sayFish('Zum Grillen erst anmelden',1800);return;}
+  if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
   av.target={x:GRILL.x-15,y:GRILL.y+1,onArrive:()=>{av.back=false;openGrill();}};
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
   const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  if(!have.length){sayFish(visiting?'Der Eimer ist leer':'Erst einen Fisch fangen',1800);return;}
+  if(!have.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
@@ -328,7 +328,7 @@ function grillFish(f){
   else{b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();}
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
-  setTimeout(()=>{grilling=null;sayFish(pick(['Lecker!','Mmh, '+f.n+'!','Schmeckt nach Sommer']),2000);try{Sfx.yay(.4);}catch(e){}
+  setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
     if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-16,'grill');},3000);
 }
 document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');

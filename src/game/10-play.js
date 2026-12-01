@@ -1,7 +1,7 @@
 /* ================= actions: hug, kiss, push ================= */
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
-[['pill','🦙 Mitreiten'],['swing','🎐 Anschubsen'],['kiss','💋 Kiss'],['push','💨 Push'],['balloon','💦 Balloon']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=l;b.dataset.k=k;
+[['pill','🦙 Ride along'],['swing','🎐 Give a push'],['kiss','💋 Kiss'],['push','💨 Push'],['balloon','💦 Balloon']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
 function openActMenu(p,cx,cy){actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actMenu.classList.add('show');
@@ -149,7 +149,7 @@ function drawRider(x,y,dir,look,moving,t,heart,pass){
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
   R(Math.round(x+front)-2,Math.round(y)-13-bob,4,2,'#e8506c');
 }
-// riding together: tap someone on the alpaca, "Mitreiten", and you sit behind them; any tap or step gets you off again
+// riding together: tap someone on the alpaca, "Ride along", and you sit behind them; any tap or step gets you off again
 let passOf=null,pendPass=null;
 function passengerOf(id){return id===myPeer()?livePeers().find(p=>p.pl===id&&p.scene==='garden'):passOf===id?{me:true,look:me().look}:livePeers().find(p=>p.pl===id&&p.scene==='garden');}
 function canPillion(p){return !!p&&p.ride&&!p.swim&&p.scene==='garden'&&!riding&&!passOf&&mySeat===null&&!passengerOf(p.id);}
@@ -282,7 +282,7 @@ function openTip(i,cx,cy){
 }
 addEventListener('pointerdown',e=>{if(!clTip.contains(e.target))closeTip();},true);
 const lineM=document.createElement('div');lineM.className='modal';lineM.id='lineM';
-lineM.innerHTML='<div class="panel"><h2>To-dos</h2><div class="lead" id="lnLead"></div><form id="lnForm" autocomplete="off" style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="lnIn" maxlength="60" placeholder="z. B. Retouren absenden" style="flex:1;min-width:0"><button class="btn dark" type="submit">Hang up</button></form><div id="lnList" style="margin-top:12px"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="lnClose">Close</button></div></div>';
+lineM.innerHTML='<div class="panel"><h2>To-dos</h2><div class="lead" id="lnLead"></div><form id="lnForm" autocomplete="off" style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="lnIn" maxlength="60" placeholder="e.g. Send back the parcel" style="flex:1;min-width:0"><button class="btn dark" type="submit">Hang up</button></form><div id="lnList" style="margin-top:12px"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="lnClose">Close</button></div></div>';
 document.body.appendChild(lineM);
 function renderLine(){
   const L=todosOf(),own=!visiting&&!!home,box=document.getElementById('lnList');box.innerHTML='';

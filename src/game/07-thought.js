@@ -5,7 +5,7 @@ const GX_W=232,GX_H=200;
 let gxK=null,gxR='in',gxT=0,gxStep=0,gxLine='',gxBlind=0,gxColor=1,gxFact=0,gxAsked=false,gxOX=0,gxOY=0,gxSaid=0;
 function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-GX_H)/2));}
 // boats on the main island that take you to the small islands
-const GX_DOOR={phil:{x:80,y:140,n:'Zur Insel der Gedankenexperimente',f:'#c98aff',b:'paper'},econ:{x:152,y:140,n:'Zur Insel der Ökonomie',f:'#f2c94c',b:'leaf'}};
+const GX_DOOR={phil:{x:80,y:140,n:'To the Island of Thought Experiments',f:'#c98aff',b:'paper'},econ:{x:152,y:140,n:'To Economics Island',f:'#f2c94c',b:'leaf'}};
 function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}
 function gxDoorAt(lx,ly){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(lx-d.x)<12&&ly>d.y-4&&ly<d.y+26)return k;}return null;}
 function gxDoorBlocked(x,y){return false;}
@@ -133,85 +133,85 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,90],['room',96,80],['cat',136,80],['mary',174,90],['tank',46,122],['veil',186,122],['ship',74,146],['beetle',158,146]],col:'#9fd88a',
-  start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
+ phil:{t:'Island of Thought Experiments',hub:1,places:[['cave',58,90],['room',96,80],['cat',136,80],['mary',174,90],['tank',46,122],['veil',186,122],['ship',74,146],['beetle',158,146]],col:'#9fd88a',
+  start(){gxR='in';gxSay('Eight thought experiments. Walk in and try them out.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:'Enter '+GX[k].t,k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Back to the big island',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#9fd88a');}},
- econ:{t:'Insel der Ökonomie',hub:1,places:[['pd',54,90],['sunk',116,72],['pa',178,90],['ci',78,128],['swan',154,128]],
-  start(){gxR='in';gxSay('Fünf Ideen aus der Ökonomie, die auch im Leben helfen.');},
+ econ:{t:'Economics Island',hub:1,places:[['pd',54,90],['sunk',116,72],['pa',178,90],['ci',78,128],['swan',154,128]],
+  start(){gxR='in';gxSay('Five ideas from economics that help in life too.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
-  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
+  things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:'Enter '+GX[k].t,k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Back to the big island',k:'↓',a:()=>gxSailHome()}]);},
   update(){if(!voy&&av.y>hubIsle().jy+27)gxSailHome();},draw(t){drawHub(t,this.places,'#c9e07a');}},
- cave:{t:'Platons Höhle',in:'phil',
-  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Du sitzt seit deiner Geburt gefesselt in einer Höhle. Vor dir tanzen Schatten an der Wand. Für dich ist das die ganze Welt.\n\nTipp irgendwo hin oder drück E, um dich umzudrehen.');},
+ cave:{t:'Plato’s Cave',in:'phil',
+  start(){gxR='in';gxStep=0;av.x=98;av.y=118;av.back=true;gxSay('Since birth you have sat chained in a cave. Shadows dance on the wall in front of you. To you, that is the whole world.\n\nTap anywhere or press E to turn around.');},
   blocked(x,y){
     if(gxR==='in'){if(gxStep===0)return true;
       const floor=(x>14&&x<180&&y>90&&y<192)||(x>178&&x<206&&y>14&&y<192)||(x>160&&x<206&&y>150&&y<192);if(!floor)return true;
       if(x>22&&x<166&&y>129&&y<140)return true;if(Math.hypot(x-94,(y-176)*1.4)<9)return true;
       return [50,74,122,146].some(px=>Math.abs(x-px)<5&&y>112&&y<120);}
     return x<8||x>GX_W-8||y<70||y>194||(x<70&&y>176);},
-  things(){if(gxR==='in'){if(gxStep===0)return [{x:98,y:118,r:40,p:'Umdrehen',k:'E',a:()=>gxCaveTurn()}];
+  things(){if(gxR==='in'){if(gxStep===0)return [{x:98,y:118,r:40,p:'Turn around',k:'E',a:()=>gxCaveTurn()}];
       // the passage up to the light: tap anywhere in it to walk up
-      const up={x:190,y:122,r:14,box:[172,10,210,192],p:'Dem Licht folgen',k:'↑',a:()=>{av.target={x:192,y:16,onArrive:()=>{if(gxR==='in')gxCaveOut();}};}};
-      return [{x:98,y:116,r:40,p:'Mit den anderen reden',k:'E',a:()=>gxCaveTalk()},up];}
-    return [{x:116,y:190,r:12,p:'Zurück in die Höhle',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
+      const up={x:190,y:122,r:14,box:[172,10,210,192],p:'Follow the light',k:'↑',a:()=>{av.target={x:192,y:16,onArrive:()=>{if(gxR==='in')gxCaveOut();}};}};
+      return [{x:98,y:116,r:40,p:'Talk to the others',k:'E',a:()=>gxCaveTalk()},up];}
+    return [{x:116,y:190,r:12,p:'Back into the cave',k:'↓',a:()=>gxCaveIn()},{x:40,y:172,r:16,p:'Back to the island',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(gxStep===0){av.back=true;av.target=null;}
-      if(gxStep===1&&gxT>5&&!gxSaid){gxSaid=1;gxSay('Siehst du das Licht rechts oben? Folge dem Pfeil durch den Gang nach draußen.');}
-      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSayEnd('cave','Platon meint: Wer zurückkommt, dem glauben die anderen nicht.\n\nFolge dem Pfeil nach oben, draußen wartet das Floß zurück zur Insel.');}
+      if(gxStep===1&&gxT>5&&!gxSaid){gxSaid=1;gxSay('See the light at the top right? Follow the arrow through the passage outside.');}
+      if(gxStep===4&&gxSaid>=1&&gxT>3.5){gxStep=5;gxSayEnd('cave','Plato says: whoever comes back is not believed by the others.\n\nFollow the arrow up, the raft back to the island waits outside.');}
       if(av.y<22&&av.x>176)gxCaveOut();}
     else{if(gxBlind>0)gxBlind=Math.max(0,gxBlind-dt/5);
-      if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('Zuletzt kannst du sogar in die Sonne sehen. Sie macht alles andere erst sichtbar.\n\nBei Platon steht sie für das Gute.');}
-      if(gxStep===3&&gxT>8){gxStep=3.5;gxSay('Und die anderen da unten? Geh zurück in die Höhle (Pfeil) und erzähl es ihnen.');}}
+      if(gxStep===2&&gxT>9){gxStep=3;gxT=0;gxSay('In the end you can even look at the sun. It is what makes everything else visible.\n\nFor Plato, it stands for the Good.');}
+      if(gxStep===3&&gxT>8){gxStep=3.5;gxSay('And the others down there? Go back into the cave (arrow) and tell them.');}}
     },
   draw(t){gxR==='in'?drawCaveIn(t):drawCaveOut(t);},
  },
- mary:{t:'Marys Zimmer',in:'phil',
-  start(){gxR='in';gxStep=0;gxFact=0;gxColor=0;av.x=116;av.y=150;av.back=true;gxSay('Du bist Mary. Du hast noch nie eine Farbe gesehen. Aber du weißt alles, was die Physik über Farben weiß.');},
+ mary:{t:'Mary’s Room',in:'phil',
+  start(){gxR='in';gxStep=0;gxFact=0;gxColor=0;av.x=116;av.y=150;av.back=true;gxSay('You are Mary. You have never seen a colour. But you know everything physics knows about colour.');},
   blocked(x,y){
     if(gxR==='in'){if(!(x>30&&x<202&&y>62&&y<172))return !(x>108&&x<124&&y>=172&&y<186);
       if(x>34&&x<66&&y>118&&y<160)return true;if(x>146&&x<196&&y>62&&y<74)return true;return false;}
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176)||(Math.abs(x-116)<20&&y<100);},
-  things(){return gxR==='in'?[{x:66,y:66,r:18,p:'Ein Buch lesen',k:'E',a:()=>gxMaryRead()},{x:170,y:78,r:16,p:'Auf den Bildschirm schauen',k:'E',a:()=>gxSay('Eine Tomate auf dem Bildschirm. Natürlich grau, wie alles hier.')},{x:116,y:178,r:10,p:'Tür öffnen',k:'↓',a:()=>gxMaryOut()}]
-    :[{x:116,y:102,r:10,p:'Zurück ins Zimmer',k:'↑',a:()=>gxMaryIn()},{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
+  things(){return gxR==='in'?[{x:66,y:66,r:18,p:'Read a book',k:'E',a:()=>gxMaryRead()},{x:170,y:78,r:16,p:'Look at the screen',k:'E',a:()=>gxSay('A tomato on the screen. Grey, of course, like everything here.')},{x:116,y:178,r:10,p:'Open the door',k:'↓',a:()=>gxMaryOut()}]
+    :[{x:116,y:102,r:10,p:'Back into the room',k:'↑',a:()=>gxMaryIn()},{x:40,y:172,r:16,p:'Back to the island',k:'E',a:()=>gxBack()}];},
   update(dt){
     if(gxR==='in'){if(av.y>181)gxMaryOut();}
-    else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Hast du gerade etwas Neues gelernt?\n\nFrank Jackson meinte 1982: ja. Dann wäre nicht alles Wissen physikalisch.');}
-      if(gxAsked===true&&gxT>12){gxAsked=2;gxSayEnd('mary','Physikalisten wie Daniel Dennett sagen: Wer wirklich alles wüsste, wäre nicht überrascht.\n\nUnd Jackson hat seine Meinung später selbst geändert.');}}},
+    else{gxColor=Math.min(1,gxColor+dt/2.5);if(gxColor>=1&&!gxAsked&&gxT>4){gxAsked=true;gxSay('Did you just learn something new?\n\nFrank Jackson said yes, in 1982. Then not all knowledge would be physical.');}
+      if(gxAsked===true&&gxT>12){gxAsked=2;gxSayEnd('mary','Physicalists like Daniel Dennett say: someone who truly knew everything would not be surprised.\n\nAnd Jackson later changed his own mind.');}}},
   draw(t){gxR==='in'?drawMaryIn(t):drawMaryOut(t);},
  },
- pd:{t:'Gefangenendilemma',in:'econ',
+ pd:{t:'Prisoner’s Dilemma',in:'econ',
   start(){gxR='in';pdRound=0;pdMe=0;pdKim=0;pdLast=null;pdShow=0;av.x=60;av.y=150;av.back=true;
-    gxSay('Du und Kim wurdet zusammen erwischt. Ihr sitzt getrennt.\n\nSchweigen beide: je 1 Jahr.\nVerrät nur einer: Er geht frei, der andere kriegt 3.\nVerraten beide: je 2.\n\nTipp auf den grünen Knopf (schweigen) oder den roten (verraten).');},
+    gxSay('You and Kim got caught together. You sit in separate cells.\n\nBoth stay silent: 1 year each.\nOnly one betrays: they go free, the other gets 3.\nBoth betray: 2 each.\n\nTap the green button (stay silent) or the red one (betray).');},
   blocked(x,y){return !(x>20&&x<104&&y>96&&y<180);},
-  things(){if(pdRound>=5)return [{x:84,y:174,r:12,p:'Noch mal',k:'E',a:()=>GX.pd.start()},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];
-    return [{x:40,y:112,r:12,p:'Schweigen',k:'E',a:()=>pdPlay(0)},{x:84,y:112,r:12,p:'Kim verraten',k:'E',a:()=>pdPlay(1)},{x:40,y:174,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}];},
+  things(){if(pdRound>=5)return [{x:84,y:174,r:12,p:'Again',k:'E',a:()=>GX.pd.start()},{x:40,y:174,r:10,p:'Back to the island',k:'↓',a:()=>gxBack()}];
+    return [{x:40,y:112,r:12,p:'Stay silent',k:'E',a:()=>pdPlay(0)},{x:84,y:112,r:12,p:'Betray Kim',k:'E',a:()=>pdPlay(1)},{x:40,y:174,r:10,p:'Back to the island',k:'↓',a:()=>gxBack()}];},
   update(dt){if(pdShow>0)pdShow-=dt;},
   draw(t){drawPd(t);},
  },
  sunk:{t:'Sunk Costs',in:'econ',
-  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('Du hast 15 € für diesen Film bezahlt. Nach 20 Minuten merkst du: Er ist furchtbar langweilig.\n\nBleibst du sitzen oder gehst du raus?');},
+  start(){gxR='in';gxStep=0;av.x=116;av.y=150;av.back=true;gxSay('You paid €15 for this film. After 20 minutes you realise: it is terribly boring.\n\nDo you stay in your seat or walk out?');},
   blocked(x,y){if(gxR==='in')return !(x>24&&x<208&&y>96&&y<184)||(y>118&&y<124&&x>40&&x<192)||(y>146&&y<152&&x>40&&x<192);
     return x<8||x>GX_W-8||y<84||y>194||(x<70&&y>176);},
-  things(){return gxR==='in'?[{x:116,y:132,r:12,p:'Sitzen bleiben',k:'E',a:()=>sunkStay()},{x:204,y:178,r:14,p:'Kino verlassen',k:'→',a:()=>sunkLeave()}]
-    :[{x:40,y:172,r:16,p:'Zurück zur Insel',k:'E',a:()=>gxBack()}];},
+  things(){return gxR==='in'?[{x:116,y:132,r:12,p:'Stay seated',k:'E',a:()=>sunkStay()},{x:204,y:178,r:14,p:'Leave the cinema',k:'→',a:()=>sunkLeave()}]
+    :[{x:40,y:172,r:16,p:'Back to the island',k:'E',a:()=>gxBack()}];},
   update(dt){if(gxR==='in'&&av.x>203&&av.y>170)sunkLeave();
-    if(gxStep===1&&gxT>6){gxStep=2;gxSay('Die 15 € sind weg, egal ob du bleibst oder gehst. Jetzt bezahlst du zusätzlich mit deiner Zeit.');}
-    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSayEnd('sunk','Das gilt auch fürs Leben: ein Studium, ein Job, ein Projekt.\n\nWas schon investiert ist, ist kein Grund weiterzumachen.');}},
+    if(gxStep===1&&gxT>6){gxStep=2;gxSay('The €15 is gone whether you stay or go. Now you are paying with your time as well.');}
+    if(gxR==='out'&&gxStep===3&&gxT>8){gxStep=4;gxSayEnd('sunk','The same goes for life: a degree, a job, a project.\n\nWhat you have already put in is no reason to keep going.');}},
   draw(t){gxR==='in'?drawSunkIn(t):drawSunkOut(t);},
  },
- pa:{t:'Prinzipal-Agent',in:'econ',
+ pa:{t:'Principal–Agent',in:'econ',
   start(){gxR='in';gxStep=0;paPay='fix';paPl=[.9,.8,.7,.85,.75,.95];paA={x:110,y:120,tx:110,ty:120,nap:0};av.x=116;av.y=176;av.back=true;
-    gxSay('Du hast einen Gärtner angestellt. Er bekommt einen festen Lohn, egal wie es den Blumen geht.\n\nSchau ihm zu, dann geh weg.');},
+    gxSay('You hired a gardener. He gets a fixed wage, no matter how the flowers do.\n\nWatch him, then walk away.');},
   blocked(x,y){return !(x>14&&x<218&&y>78&&y<192)||PA_PL.some(([px,py])=>Math.abs(x-px)<6&&Math.abs(y-py)<3);},
-  things(){return (gxStep===0?[{x:200,y:178,r:12,p:'Weggehen',k:'E',a:()=>{av.target={x:206,y:184};}}]:[]).concat([{x:40,y:92,r:14,p:paPay==='fix'?'Vertrag ändern: Lohn pro Blüte':'Vertrag ändern: fester Lohn',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Zurück zur Insel',k:'↓',a:()=>gxBack()}]);},
+  things(){return (gxStep===0?[{x:200,y:178,r:12,p:'Walk away',k:'E',a:()=>{av.target={x:206,y:184};}}]:[]).concat([{x:40,y:92,r:14,p:paPay==='fix'?'Change the contract: pay per bloom':'Change the contract: fixed wage',k:'E',a:()=>paSwitch()},{x:116,y:188,r:10,p:'Back to the island',k:'↓',a:()=>gxBack()}]);},
   update(dt){paUpdate(dt);if(av.y>189)gxBack();},
   draw(t){drawPa(t);},
  },
 };
-// text box: '\n\n' starts a new paragraph, '\n' a new line; a trailing instruction ("Tipp …", "Folge …") gets its own small line
-const GX_HINT=/^(Tipp|Folge|Geh |Drück|Schau|Bleib|Tausch|Wähl|Sonst|Am Schild|Öffne)/;
+// text box: '\n\n' starts a new paragraph, '\n' a new line; a trailing instruction ("Tap …", "Follow …") gets its own small line
+const GX_HINT=/^(Tap|Follow|Go |Press|Watch|Look|Stay|Swap|Pick|Otherwise|Use the sign|Open)/;
 function gxParas(s){const out=[];String(s).split('\n\n').forEach(p=>{
   const lines=p.split('\n');const last=lines[lines.length-1];const sn=last.match(/[^.!?]+[.!?]+[“"]?\s*|[^.!?]+$/g)||[last];
   let i=sn.length;while(i>0&&GX_HINT.test(sn[i-1].trim()))i--;
@@ -233,42 +233,42 @@ function gxMoreLeft(){return gxPage<gxPages.length-1;}
 function gxMore(){if(gxTyping){gxTypeFinish();return true;}if(!gxMoreLeft())return false;gxPage++;gxShow();try{Sfx.click(false);}catch(e){}return true;}
 function gxShow(){const el=document.getElementById('gxL');if(!el)return;el.textContent='';
   const pg=gxPages[gxPage];el.classList.toggle('ess',!!(pg&&typeof pg==='object'));
-  if(pg&&typeof pg==='object'){const lab=document.createElement('p');lab.className='lab';lab.textContent=pg.q?'Quintessenz':'Einordnung';el.appendChild(lab);
+  if(pg&&typeof pg==='object'){const lab=document.createElement('p');lab.className='lab';lab.textContent=pg.q?'Quintessence':'Context';el.appendChild(lab);
     if(pg.q){const q=document.createElement('p');q.className='qs';q.textContent=pg.q;el.appendChild(q);}
     else{const tl=document.createElement('div');tl.className='tl';const pos=gxEraPos(pg.yr),on=Math.min(GX_ERAS.length-1,Math.floor(pos*GX_ERAS.length));GX_ERAS.forEach(([n],i)=>{const s=document.createElement('span');s.textContent=n;if(i===on)s.className='on';tl.appendChild(s);});
       const mk=document.createElement('i');mk.style.left=Math.round(pos*100)+'%';tl.appendChild(mk);el.appendChild(tl);
       const w=document.createElement('p');w.className='who';w.textContent=pg.who;el.appendChild(w);const e=document.createElement('p');e.textContent=pg.e;el.appendChild(e);}
-    el.classList.toggle('more',gxMoreLeft());if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,pg);return;}
+    el.classList.toggle('more',gxMoreLeft());if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='next '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,pg);return;}
   gxParas(gxPages[gxPage]||'').forEach(p=>{const d=document.createElement('p');if(p.h)d.className='h';p.l.forEach((t,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(t));});el.appendChild(d);});
   el.classList.toggle('more',gxMoreLeft());
-  if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='weiter '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,gxPages[gxPage]);}
+  if(gxMoreLeft()){const m=document.createElement('p');m.className='mr';m.textContent='next '+(gxPage+1)+'/'+gxPages.length;el.appendChild(m);}gxDecorate(el,gxPages[gxPage]);}
 // a portrait of whoever speaks, then the text types itself
 function gxDecorate(el,pg){const old=el.querySelector('canvas.pt');if(old)old.remove();const c=ptCanvas(ptFor(pg)),cv=document.createElement('canvas');cv.className='pt';cv.width=16;cv.height=16;cv.getContext('2d').drawImage(c,0,0);el.prepend(pxCanvas(cv));gxTypeStart(el);}
 function gxSay(s){gxLine=s;gxPages=gxPaginate(s);gxPage=0;gxShow();}
 /* the end of every experiment: what it comes down to, and where it sits in the history of ideas */
 const GX_ESS={
-  cave:{q:'Was wir für die Wirklichkeit halten, kann nur ihr Schatten sein.',yr:-375,who:'Platon, Politeia, um 375 v. Chr.',e:'Grundstein der westlichen Philosophie: der Unterschied zwischen Schein und Sein. Daraus wurde Platons Ideenlehre.'},
-  room:{q:'Regeln befolgen ist nicht dasselbe wie verstehen.',yr:1980,who:'John Searle, 1980',e:'Philosophie des Geistes im Computerzeitalter. Eine Antwort auf den Turing-Test von 1950, heute zentral in der Debatte über KI.'},
-  mary:{q:'Alles über etwas wissen ist nicht dasselbe, wie es zu erleben.',yr:1982,who:'Frank Jackson, 1982',e:'Ein Argument gegen den Physikalismus, also die Idee, dass alles Physik ist. Teil der großen Debatte über das Bewusstsein.'},
-  tank:{q:'Sicher ist nur: Wer zweifelt, denkt. Und wer denkt, existiert.',yr:1641,who:'René Descartes, 1641; Hilary Putnam, 1981',e:'Mit Descartes beginnt die Philosophie der Neuzeit: Erst der Zweifel, dann Gewissheit. Putnam holte die Frage ins Zeitalter der Hirnforschung.'},
-  veil:{q:'Gerecht ist, was du auch wählen würdest, wenn du nicht weißt, wer du sein wirst.',yr:1971,who:'John Rawls, Eine Theorie der Gerechtigkeit, 1971',e:'Belebte die politische Philosophie neu. Steht in der Tradition des Gesellschaftsvertrags von Hobbes, Locke und Rousseau.'},
-  ship:{q:'Was dich ausmacht, steckt vielleicht nicht im Material, sondern im Zusammenhang.',yr:100,who:'Plutarch, um 100 n. Chr.; Thomas Hobbes, 1655',e:'Eine der ältesten Fragen nach Identität. Heute geht es um uns selbst: Bleibt ein Mensch derselbe, wenn sich alles an ihm erneuert?'},
-  beetle:{q:'Wörter bedeuten, wofür wir sie gemeinsam benutzen, nicht was jeder für sich im Kopf hat.',yr:1953,who:'Ludwig Wittgenstein, Philosophische Untersuchungen, 1953',e:'Ein Wendepunkt der Sprachphilosophie: Bedeutung entsteht im Gebrauch. Eine Sprache, die nur einer versteht, kann es nicht geben.'},
-  cat:{q:'Wann aus vielen Möglichkeiten eine Wirklichkeit wird, ist bis heute offen.',yr:1935,who:'Erwin Schrödinger, 1935',e:'Hier trifft Physik auf Philosophie: der Streit um die Deutung der Quantenmechanik. Einstein stand auf Schrödingers Seite.'},
-  pd:{q:'Was für jeden einzeln klug ist, kann für alle zusammen schlecht sein.',yr:1950,who:'Flood, Dresher und Tucker, 1950',e:'Der Anfang der Spieltheorie im Alltag. Erklärt Wettrüsten, Preiskämpfe und warum Klimaschutz so schwer ist.'},
-  sunk:{q:'Was schon weg ist, sollte nicht entscheiden. Nur was noch kommt.',yr:1980,who:'Richard Thaler und Daniel Kahneman, um 1980',e:'Verhaltensökonomie: Menschen entscheiden oft anders, als die klassische Ökonomie annimmt. Kahneman bekam dafür 2002 den Nobelpreis.'},
-  ci:{q:'Was auf sich selbst wächst, wird mit der Zeit riesig. Die wichtigste Zutat ist Zeit.',yr:1683,who:'Jacob Bernoulli, 1683',e:'Schon babylonische Tontafeln um 1700 v. Chr. rechnen mit Zinseszins. Bernoulli stieß dabei auf die Zahl e. Heute steckt die Idee in jeder Altersvorsorge.'},
-  swan:{q:'Viele Bestätigungen beweisen nichts. Ein einziges Gegenbeispiel kann alles umwerfen.',yr:2007,who:'Nassim Taleb, Der Schwarze Schwan, 2007',e:'Die Frage ist alt: David Hume zweifelte 1748 am Schluss vom Bekannten aufs Unbekannte. Karl Popper machte daraus die Idee der Widerlegung.'},
-  pa:{q:'Wer für dich arbeitet, verfolgt eigene Ziele, außer die Anreize passen.',yr:1976,who:'Michael Jensen und William Meckling, 1976',e:'Grundlage der modernen Unternehmensführung. Den Gedanken hatte schon Adam Smith 1776: Angestellte Manager achten weniger aufs fremde Geld.'},
+  cave:{q:'What we take for reality may only be its shadow.',yr:-375,who:'Plato, The Republic, around 375 BC',e:'A cornerstone of Western philosophy: the difference between appearance and reality. It grew into Plato’s theory of Forms.'},
+  room:{q:'Following rules is not the same as understanding.',yr:1980,who:'John Searle, 1980',e:'Philosophy of mind in the computer age. A reply to the Turing test of 1950, and central to the debate about AI today.'},
+  mary:{q:'Knowing everything about something is not the same as experiencing it.',yr:1982,who:'Frank Jackson, 1982',e:'An argument against physicalism, the idea that everything is physics. Part of the great debate about consciousness.'},
+  tank:{q:'Only this is certain: whoever doubts is thinking. And whoever thinks exists.',yr:1641,who:'René Descartes, 1641; Hilary Putnam, 1981',e:'Modern philosophy begins with Descartes: first doubt, then certainty. Putnam brought the question into the age of brain science.'},
+  veil:{q:'Fair is what you would choose without knowing who you will be.',yr:1971,who:'John Rawls, A Theory of Justice, 1971',e:'It revived political philosophy. It stands in the social contract tradition of Hobbes, Locke and Rousseau.'},
+  ship:{q:'What makes you you may lie not in the material, but in how it hangs together.',yr:100,who:'Plutarch, around AD 100; Thomas Hobbes, 1655',e:'One of the oldest questions about identity. Today it is about us: does a person stay the same when everything about them is renewed?'},
+  beetle:{q:'Words mean what we use them for together, not what each of us has in our head.',yr:1953,who:'Ludwig Wittgenstein, Philosophical Investigations, 1953',e:'A turning point in the philosophy of language: meaning comes from use. A language only one person understands cannot exist.'},
+  cat:{q:'When many possibilities turn into one reality is still an open question.',yr:1935,who:'Erwin Schrödinger, 1935',e:'Physics meets philosophy: the dispute over how to interpret quantum mechanics. Einstein was on Schrödinger’s side.'},
+  pd:{q:'What is smart for each person alone can be bad for everyone together.',yr:1950,who:'Flood, Dresher and Tucker, 1950',e:'Where game theory meets everyday life. It explains arms races, price wars and why fighting climate change is so hard.'},
+  sunk:{q:'What is already gone should not decide. Only what is still to come.',yr:1980,who:'Richard Thaler and Daniel Kahneman, around 1980',e:'Behavioural economics: people often decide differently than classical economics assumes. Kahneman won the Nobel Prize for it in 2002.'},
+  ci:{q:'What grows on itself becomes huge over time. The key ingredient is time.',yr:1683,who:'Jacob Bernoulli, 1683',e:'Babylonian clay tablets from around 1700 BC already work with compound interest. Bernoulli found the number e this way. Today the idea is in every pension plan.'},
+  swan:{q:'Many confirmations prove nothing. A single counterexample can overturn everything.',yr:2007,who:'Nassim Taleb, The Black Swan, 2007',e:'The question is old: in 1748 David Hume doubted reasoning from the known to the unknown. Karl Popper turned it into the idea of falsification.'},
+  pa:{q:'Whoever works for you pursues their own goals, unless the incentives line up.',yr:1976,who:'Michael Jensen and William Meckling, 1976',e:'A basis of modern corporate governance. Adam Smith had the thought back in 1776: hired managers take less care of other people’s money.'},
 };
-const GX_ERAS=[['Antike',-800,500],['Mittelalter',500,1500],['Neuzeit',1500,1800],['Moderne',1800,1950],['Heute',1950,2030]];
+const GX_ERAS=[['Ancient',-800,500],['Medieval',500,1500],['Early modern',1500,1800],['Modern',1800,1950],['Today',1950,2030]];
 function gxSayEnd(k,s){gxSay(s);const E=GX_ESS[k];if(!E)return;
-  // a closing instruction ("Folge dem Pfeil …") comes after the two cards, so it is the last thing you read
+  // a closing instruction ("Follow the arrow …") comes after the two cards, so it is the last thing you read
   let tail=null;const last=gxPages[gxPages.length-1],ps=String(last).split('\n\n');
   if(ps.length>1&&GX_HINT.test(ps[ps.length-1].trim())){tail=ps.pop();gxPages[gxPages.length-1]=ps.join('\n\n');}
   gxPages.push({q:E.q},{e:E.e,yr:E.yr,who:E.who});if(tail)gxPages.push(tail);gxShow();}
 function gxEraPos(y){for(let i=0;i<GX_ERAS.length;i++){const [,a,b]=GX_ERAS[i];if(y<b||i===GX_ERAS.length-1)return (i+clamp((y-a)/(b-a),0,1))/GX_ERAS.length;}return 1;}
-function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Hinter dir brennt ein Feuer. Leute tragen Figuren vorbei. Die Schatten waren nur Abbilder davon.');}
+function gxCaveTurn(){gxStep=1;gxT=0;gxSaid=0;av.back=false;try{Sfx.click();}catch(e){}gxSay('Behind you a fire is burning. People carry figures past it. The shadows were only images of them.');}
 function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);y=Math.round(y)+b;
   // a big yellow arrow pointing down, with a soft glow so it shows in the dark cave too
   g.globalCompositeOperation='lighter';g.globalAlpha=.35+.15*Math.sin(t*5);disc(x,y-10,9,'#5a4a10');g.globalCompositeOperation='source-over';g.globalAlpha=1;
@@ -276,14 +276,14 @@ function drawGuide(x,y,t){const b=Math.round(Math.sin(t*5)*2.5);x=Math.round(x);
   rows.forEach((r,j)=>{for(let i=0;i<7;i++){const c=r[i];if(c==='.')continue;R(x-7+i*2,y-19+j*2,2,2,c==='a'?'#f2c94c':'#2a2430');}});
   R(x-1,y-17,2,6,'#fff3b0');}
 function gxCaveOut(){const again=gxStep>=5;gxR='out';gxStep=again?6:2;gxT=0;gxBlind=again?.4:1;av.x=116;av.y=180;av.back=true;av.target={x:116,y:160};try{Sfx.door(.5);}catch(e){}
-  gxSay(again?'Wieder im Licht. Das Floß links bringt dich zurück zur Insel.':'Das Licht blendet. Erst nach und nach erkennst du die Dinge selbst, nicht nur ihre Schatten.');}
-function gxCaveIn(){gxR='in';gxStep=4;gxT=0;gxBlind=0;gxSaid=0;av.x=192;av.y=30;av.target={x:190,y:60};try{Sfx.door(.4);}catch(e){}gxSay('Hier unten siehst du jetzt fast nichts mehr. Deine Augen sind ans Licht gewöhnt.');}
-function gxCaveTalk(){const L=gxStep>=4?['„Draußen soll es schöner sein? Du bist doch blind zurückgekommen.“','„Die Schatten sind echt. Was willst du?“','„Bleib hier. Draußen tut es nur weh.“']:['„Psst. Gleich kommt wieder der Vogel.“','„Ich wette, als Nächstes kommt das Pferd.“'];
+  gxSay(again?'Back in the light. The raft on the left takes you back to the island.':'The light is blinding. Bit by bit you make out the things themselves, not just their shadows.');}
+function gxCaveIn(){gxR='in';gxStep=4;gxT=0;gxBlind=0;gxSaid=0;av.x=192;av.y=30;av.target={x:190,y:60};try{Sfx.door(.4);}catch(e){}gxSay('Down here you can hardly see a thing now. Your eyes are used to the light.');}
+function gxCaveTalk(){const L=gxStep>=4?['“Nicer outside? You came back blind.”','“The shadows are real. What do you want?”','“Stay here. Outside it only hurts.”']:['“Shh. The bird is coming round again.”','“I bet the horse comes next.”'];
   gxSay(L[(gxSaid++)%L.length]);if(gxSaid===1)gxT=0;}
-const GX_FACTS=['Rotes Licht hat eine Wellenlänge um 700 Nanometer.','In der Netzhaut reagieren vor allem die L-Zapfen darauf.','Das Signal läuft über den Sehnerv bis in den visuellen Kortex.','Du kennst jede physikalische Tatsache über Farbe. Alles.'];
+const GX_FACTS=['Red light has a wavelength of around 700 nanometres.','In the retina, mostly the L-cones respond to it.','The signal travels along the optic nerve to the visual cortex.','You know every physical fact about colour. All of them.'];
 function gxMaryRead(){gxSay(GX_FACTS[gxFact%GX_FACTS.length]);gxFact++;try{Sfx.click();}catch(e){}}
-function gxMaryOut(){if(gxR!=='in')return;gxR='out';gxT=0;gxColor=0;av.x=116;av.y=108;av.back=false;av.target={x:116,y:130};try{Sfx.door(.5);}catch(e){}gxSay('Zum ersten Mal siehst du Rot.');}
-function gxMaryIn(){gxR='in';gxT=0;av.x=116;av.y=166;av.back=true;av.target={x:116,y:150};try{Sfx.door(.4);}catch(e){}gxSay('Wieder grau. Aber jetzt weißt du, wie Rot aussieht.');}
+function gxMaryOut(){if(gxR!=='in')return;gxR='out';gxT=0;gxColor=0;av.x=116;av.y=108;av.back=false;av.target={x:116,y:130};try{Sfx.door(.5);}catch(e){}gxSay('For the first time, you see red.');}
+function gxMaryIn(){gxR='in';gxT=0;av.x=116;av.y=166;av.back=true;av.target={x:116,y:150};try{Sfx.door(.4);}catch(e){}gxSay('Grey again. But now you know what red looks like.');}
 
 /* title and the current sentence at the top */
 const gxHud=document.createElement('div');gxHud.id='gxHud';gxHud.hidden=true;gxHud.innerHTML='<div class="gx1" id="gxT"></div><div class="gx2" id="gxL"></div>';document.body.appendChild(gxHud);
@@ -313,8 +313,8 @@ function gxNear(){if(!gxK)return null;let best=null,bd=1e9;for(const o of GX[gxK
 function gxUpdate(dt,t){
   if(!gxK)return;if(!gxMoreLeft()&&!gxTyping)gxT+=dt;GX[gxK].update(dt);
   const o=gxNear(),n=gxNext();
-  const tapKey=matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste';
-  if(gxMoreLeft()&&!av.moving)setPrompt('Weiterlesen',tapKey);else if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Weiter: '+n[0].p,matchMedia('(pointer:coarse)').matches?'tippen':'Leertaste');else setPrompt(null);
+  const tapKey=matchMedia('(pointer:coarse)').matches?'tap':'space';
+  if(gxMoreLeft()&&!av.moving)setPrompt('Read on',tapKey);else if(o&&!av.moving)setPrompt(o.p,o.k);else if(n.length===1&&!av.moving&&!av.target)setPrompt('Next: '+n[0].p,tapKey);else setPrompt(null);
   {const ty=Math.round(innerHeight-Math.max(gxHud.offsetHeight+48,Math.round(gxOY*S-10)))+'px';if(gxHud.style.bottom!==ty)gxHud.style.bottom=ty;const lx=Math.round((innerWidth-gxHud.offsetWidth)/2)+'px';if(gxHud.style.left!==lx)gxHud.style.left=lx;}
 }
 function gxAct(){if(voy)return;if(gxMore())return;const o=gxNear(),n=gxNext();if(gxK==='cave'&&gxR==='in'&&gxStep===0){gxCaveTurn();return;}
@@ -414,20 +414,20 @@ function drawMaryOut(t){
   if(gxColor<1){g.globalCompositeOperation='saturation';g.globalAlpha=1-gxColor;g.fillStyle='#808080';g.fillRect(-gxOX,-gxOY,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
 }
 
-/* ---------- Gefangenendilemma: five rounds against Kim, who plays tit for tat ---------- */
+/* ---------- Prisoner’s dilemma: five rounds against Kim, who plays tit for tat ---------- */
 let pdRound=0,pdMe=0,pdKim=0,pdLast=null,pdShow=0,pdKimMove=0,pdMyMove=0;
 const PD_Y=[[1,1],[3,0],[0,3],[2,2]]; // [me,kim] years for (me,kim) = (silent,silent),(silent,betray),(betray,silent),(betray,betray)
 function pdPlay(me){if(pdRound>=5)return;const kim=pdLast===null?0:pdLast;const y=PD_Y[me*2+kim];pdMe+=y[0];pdKim+=y[1];pdLast=me;pdRound++;pdShow=2.2;pdKimMove=kim;pdMyMove=me;try{Sfx.click();}catch(e){}
-  const w=['schweigst','verrätst'],wk=['schweigt','verrät'];
-  let s='Runde '+pdRound+': Du '+w[me]+', Kim '+wk[kim]+'. Du kriegst '+y[0]+(y[0]===1?' Jahr':' Jahre')+', Kim '+y[1]+'.';
-  if(pdRound>=5)s='Fertig. Du hast insgesamt '+pdMe+' Jahre, Kim '+pdKim+'.\n\nEinmal gespielt lohnt sich Verrat immer. Wer sich wieder begegnet, fährt mit Vertrauen besser.\n\nKim macht einfach, was du in der Runde davor gemacht hast.';
+  const w=['stay silent','betray'],wk=['stays silent','betrays'];
+  let s='Round '+pdRound+': You '+w[me]+', Kim '+wk[kim]+'. You get '+y[0]+(y[0]===1?' year':' years')+', Kim '+y[1]+'.';
+  if(pdRound>=5)s='Done. In total you got '+pdMe+' years, Kim '+pdKim+'.\n\nPlayed once, betrayal always pays. If you meet again, trust does better.\n\nKim simply does what you did the round before.';
   if(pdRound>=5)gxSayEnd('pd',s);else gxSay(s);}
 function drawPd(t){
   R(0,0,GX_W,GX_H,'#55565e');
   [[16,'#b9b2a6'],[124,'#a9a296']].forEach(([x,c])=>{R(x,92,92,92,c);for(let y=96;y<184;y+=8)R(x,y,92,1,shade(c,-.06));R(x,86,92,8,'#6f737c');});
   R(108,86,16,98,'#4a4a52');for(let y=92;y<184;y+=6)R(110,y,12,1,'#5e5e66');
   // two buttons in your cell
-  [[40,'#4f9e3f','Schweigen'],[84,'#e8443a','Verraten']].forEach(([x,c],i)=>{R(x-6,98,12,10,'#3a3a42');R(x-4,100,8,6,c);if(pdShow>0&&pdMyMove===i)R(x-5,99,10,8,'rgba(255,255,255,.35)');});
+  [[40,'#4f9e3f','Stay silent'],[84,'#e8443a','Betray']].forEach(([x,c],i)=>{R(x-6,98,12,10,'#3a3a42');R(x-4,100,8,6,c);if(pdShow>0&&pdMyMove===i)R(x-5,99,10,8,'rgba(255,255,255,.35)');});
   // what Kim did, shown for a moment
   if(pdShow>0){const c=pdKimMove?'#e8443a':'#4f9e3f';R(158,98,24,10,'#3a3a42');R(160,100,20,6,c);}
   // years so far
@@ -437,9 +437,9 @@ function drawPd(t){
   g.globalAlpha=.9;R(124,92,92,92,'rgba(20,17,26,.25)');g.globalAlpha=1;
 }
 /* ---------- Sunk Costs: a boring film you already paid for ---------- */
-function sunkStay(){if(gxStep>0)return;gxStep=1;gxT=0;av.x=116;av.y=134;av.back=true;gxSay('Du bleibst sitzen, weil die 15 € sonst verschwendet wären. Die Schnecke auf der Leinwand braucht noch 90 Minuten.');}
+function sunkStay(){if(gxStep>0)return;gxStep=1;gxT=0;av.x=116;av.y=134;av.back=true;gxSay('You stay in your seat, because otherwise the €15 would be wasted. The snail on the screen needs another 90 minutes.');}
 function sunkLeave(){if(gxR!=='in')return;gxR='out';gxStep=3;gxT=0;av.x=116;av.y=120;av.back=false;av.target={x:116,y:140};try{Sfx.door(.5);}catch(e){}
-  gxSay('Draußen scheint die Sonne. Das Geld ist ausgegeben, das nennt man versunkene Kosten.\n\nZählen sollte nur, was ab jetzt kommt.');}
+  gxSay('Outside the sun is shining. The money is spent; that is called a sunk cost.\n\nOnly what comes from now on should count.');}
 function drawSunkIn(t){
   R(0,0,GX_W,GX_H,'#2a1218');R(24,96,184,88,'#3a1a26');
   R(30,14,172,70,'#2a2430');R(34,18,164,62,'#d8d0c0');
@@ -460,11 +460,11 @@ function drawSunkOut(t){
   R(30,100,20,16,'#f2c94c');R(28,96,24,5,'#e8506c');R(36,104,8,6,'#fff');
   const list=[{y:174,d:()=>drawBoat(40,180,'#f2c94c',t,'raft')}];gxPeople(t,list);
 }
-/* ---------- Prinzipal-Agent: the gardener works only while you watch, unless his pay depends on the flowers ---------- */
+/* ---------- Principal–agent: the gardener works only while you watch, unless his pay depends on the flowers ---------- */
 const PA_PL=[[50,120],[82,120],[114,120],[146,120],[178,120],[82,152]];
 let paPay='fix',paPl=[],paA={x:110,y:120,tx:110,ty:120,nap:0};
 function paSwitch(){paPay=paPay==='fix'?'bloom':'fix';try{Sfx.click();}catch(e){}
-  (paPay==='bloom'?(x=>gxSayEnd('pa',x)):gxSay)(paPay==='bloom'?'Jetzt verdient er nur, wenn es blüht. Seine Ziele sind deine Ziele.\n\nAchte im Leben darauf, wofür Leute wirklich belohnt werden: Chefs, Berater, Makler.':'Wieder fester Lohn. Mal sehen, was passiert, wenn du nicht hinschaust.');}
+  (paPay==='bloom'?(x=>gxSayEnd('pa',x)):gxSay)(paPay==='bloom'?'Now he only earns when things bloom. His goals are your goals.\n\nIn life, notice what people are really rewarded for: bosses, consultants, agents.':'Fixed wage again. Let’s see what happens when you’re not looking.');}
 function paUpdate(dt){
   for(let i=0;i<paPl.length;i++)paPl[i]=Math.max(0,paPl[i]-dt*.035);
   const watched=Math.hypot(av.x-paA.x,av.y-paA.y)<64,work=paPay==='bloom'||watched;
@@ -473,7 +473,7 @@ function paUpdate(dt){
   const dx=paA.tx-paA.x,dy=paA.ty-paA.y,d=Math.hypot(dx,dy);paA.moving=d>1.5;if(paA.moving){paA.x+=dx/d*42*dt;paA.y+=dy/d*42*dt;}
   paA.nap=!work&&!paA.moving;
   if(gxStep===0&&paA.nap&&!watched){gxStep=1;gxT=0;}
-  if(gxStep===1&&gxT>2.5){gxStep=2;gxSay('Sobald du wegschaust, legt er sich hin. Er weiß mehr als du und will etwas anderes als du.\n\nDas ist das Prinzipal-Agent-Problem.\n\nAm Schild links kannst du den Vertrag ändern.');}
+  if(gxStep===1&&gxT>2.5){gxStep=2;gxSay('As soon as you look away, he lies down. He knows more than you and wants something else than you.\n\nThat is the principal–agent problem.\n\nUse the sign on the left to change the contract.');}
 }
 function drawPa(t){
   R(0,0,GX_W,GX_H,'#7dc46c');const r=rng(3);for(let i=0;i<80;i++){const x=Math.floor(r()*GX_W),y=Math.floor(r()*GX_H);R(x,y,1,2,'#6bb35c');}

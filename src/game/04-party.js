@@ -30,7 +30,7 @@ function pgFriends(k,id){
     L.push({peer:p.peer,n:str(p.presence.n,14)||'Friend',l:cleanLook(p.presence.l),j,o:qOffOf(p)});});
   return L;
 }
-function pgMe(j){return {peer:myPeer(),n:me().name||'Ich',l:me().look,j:j||{},o:0,me:true};}
+function pgMe(j){return {peer:myPeer(),n:me().name||'Me',l:me().look,j:j||{},o:0,me:true};}
 // friends who left during a round still count in its results
 function pgKeep(k,id,ps){const B=pgS(k).book[id]=pgS(k).book[id]||{};ps.forEach(p=>{if(!p.gone)B[p.peer]={n:p.n,l:p.l,j:p.j,o:p.o};});
   for(const q in B)if(!ps.some(p=>p.peer===q))ps.push(Object.assign({peer:q,gone:true},B[q]));return ps;}
@@ -45,7 +45,7 @@ function pgWindow(id,logoA,logoB,theme,onClose){
   const m=pgEl('div','modal pgm');m.id=id;
   const p=pgEl('div','gpnl '+theme);p.setAttribute('role','dialog');p.setAttribute('aria-label',logoA+' '+logoB);
   const top=pgEl('div','qtop'),lg=pgEl('div','c4logo',logoA),sp=pgEl('span','',logoB);lg.appendChild(sp);
-  const info=pgEl('div','qinfo'),x=pgBtn('btn','×',()=>onClose());x.setAttribute('aria-label','Schließen');
+  const info=pgEl('div','qinfo'),x=pgBtn('btn','×',()=>onClose());x.setAttribute('aria-label','Close');
   top.appendChild(lg);top.appendChild(info);top.appendChild(x);p.appendChild(top);
   const body=pgEl('div','gbody');p.appendChild(body);
   const strip=pgEl('div','pstrip'),cv=pxCanvas(pgEl('canvas'),{live:true});cv.width=240;cv.height=34;const nm=pgEl('div','qnames');strip.appendChild(cv);strip.appendChild(nm);p.appendChild(strip);
@@ -63,19 +63,19 @@ function pgStrip(W,players,score,mark,win){
     const mk=mark&&mark(p);if(mk){X.fillStyle='#fffdf7';X.fillRect(cx+5,4,7,7);X.fillStyle=mk;X.fillRect(cx+6,5,5,5);}});
   const k=players.map(p=>p.peer+':'+p.n+':'+(score?score(p):'')+':'+(win&&win(p)?1:0)).join(',');
   if(W.nm.dataset.k!==k){W.nm.dataset.k=k;W.nm.innerHTML='';
-    players.forEach(p=>{const d=pgEl('div',win&&win(p)?'win':'',p.me?'Du':p.n);if(score){d.appendChild(pgEl('b','',String(score(p))));}W.nm.appendChild(d);});}
+    players.forEach(p=>{const d=pgEl('div',win&&win(p)?'win':'',p.me?'You':p.n);if(score){d.appendChild(pgEl('b','',String(score(p))));}W.nm.appendChild(d);});}
 }
 
 /* ================= Mini Games menu: arcade cards with a little pixel scene for each game ================= */
 const GAMES=[
- {k:'quiz',n:'Quiz Show',s:'Fragen raten, startet sofort',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Läuft bei ${q.by}`:'';}},
- {k:'draw',n:'Montagsmaler',s:'Einer malt, alle raten',open:()=>openDraw(),live:()=>pgLive('draw')},
- {k:'hang',n:'Galgenmännchen',s:'Wort erraten, bevor die Blume welkt',open:()=>openHang(),live:()=>pgLive('hang')},
- {k:'bee',n:'Bienenflug',s:'Tippen und durch die Blumen fliegen',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
- {k:'rain',n:'Regenfang',s:'Fang jeden Tropfen mit der Tonne',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
- {k:'c4',n:'Vier gewinnt',s:'Zu zweit oder gegen den Computer',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} sucht jemanden`:`${c.p1[1]} spielt`):'';}},
+ {k:'quiz',n:'Quiz Show',s:'Guess the answers, starts right away',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
+ {k:'draw',n:'Doodle Guess',s:'One draws, everyone guesses',open:()=>openDraw(),live:()=>pgLive('draw')},
+ {k:'hang',n:'Hangman',s:'Guess the word before the flower wilts',open:()=>openHang(),live:()=>pgLive('hang')},
+ {k:'bee',n:'Bee Flight',s:'Tap and fly through the flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
+ {k:'rain',n:'Rain Catch',s:'Catch every drop with the barrel',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
+ {k:'c4',n:'Four in a Row',s:'Two players or against the computer',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
-function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Läuft bei ${by}`:'';}
+function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
 const GART={
  // the quiz gets a wide stage (128x40): curtains, bulbs, spotlights, the duck host, the question board and a buzzer desk
  quiz(X){const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
@@ -120,7 +120,7 @@ function renderMenu(){
       const tx=pgEl('span','gtx');tx.appendChild(pgEl('span','gn',g.n));tx.appendChild(pgEl('span','gs',g.s));b.appendChild(tx);
       b.onclick=()=>{askM.classList.remove('show');Sfx.click();g.open();};box.appendChild(b);});}
   GAMES.forEach(g=>{const b=box.querySelector('[data-k="'+g.k+'"]'),s=b.querySelector('.gs'),lv=g.live()||'';
-    const rb=g.rec&&arcBest(g.k),t=lv?lv+': mitmachen':rb?'Dein Rekord: '+rb:g.s;if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
+    const rb=g.rec&&arcBest(g.k),t=lv?lv+': join':rb?'Your record: '+rb:g.s;if(s.textContent!==t)s.textContent=t;b.classList.toggle('live',!!lv);if(lv&&!best)best=b;});
   return best||box.firstChild;
 }
 function askQuiz(){const f=renderMenu();askM.classList.add('show');setTimeout(()=>f&&f.focus(),30);}

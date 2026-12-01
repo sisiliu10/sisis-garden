@@ -8,16 +8,16 @@ function grpOrigin(){grpOX=Math.floor((W-GRW)/2);grpOY=Math.max(46,Math.floor((H
 const grpOk=g=>typeof g==='string'&&/^[a-z0-9]{8}$/.test(g);
 function grpNewId(){const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
 function grpClean(d){d=d&&typeof d==='object'?d:{};return {meta:d.meta&&typeof d.meta==='object'?{n:str(d.meta.n,40),d:str(d.meta.d,120),by:str(d.meta.by,64),at:num(d.meta.at,0)}:null,
-  name:str(d.name,14)||'Jemand',look:cleanLook(d.look),goal:str(d.goal,60),at:num(d.at,0),left:!!d.left,
+  name:str(d.name,14)||'Someone',look:cleanLook(d.look),goal:str(d.goal,60),at:num(d.at,0),left:!!d.left,
   log:(Array.isArray(d.log)?d.log:[]).filter(x=>x&&typeof x==='object').slice(-30).map(x=>({t:num(x.t,0),x:str(x.x,140)}))};}
-function grpMeta(){const m=grpMembers.filter(p=>p.meta&&p.meta.by===p.uid).sort((a,b)=>a.meta.at-b.meta.at)[0];return m?m.meta:{n:'Gruppe',d:''};}
+function grpMeta(){const m=grpMembers.filter(p=>p.meta&&p.meta.by===p.uid).sort((a,b)=>a.meta.at-b.meta.at)[0];return m?m.meta:{n:'Group',d:''};}
 function grpMe(){return grpMembers.find(p=>p.me);}
 async function grpLoad(){
   if(grpBusy||!grpId||!window.__grp)return;grpBusy=true;
   try{const rows=await window.__grp.load(grpId);if(Array.isArray(rows))grpMembers=rows.map(r=>Object.assign(grpClean(r.data),{uid:r.uid,me:r.me})).filter(p=>!p.left).sort((a,b)=>a.at-b.at);grpLoaded=Date.now();grpHudTxt();}catch(e){}
   grpBusy=false;
 }
-async function grpSaveMe(p){if(!window.__grp||!grpId)return false;const o={g:grpId,name:(me().name||'Ich').slice(0,14),look:me().look,goal:p.goal||'',log:(p.log||[]).slice(-30),at:p.at||Date.now()};if(p.meta)o.meta=p.meta;return window.__grp.save(grpId,o);}
+async function grpSaveMe(p){if(!window.__grp||!grpId)return false;const o={g:grpId,name:(me().name||'Me').slice(0,14),look:me().look,goal:p.goal||'',log:(p.log||[]).slice(-30),at:p.at||Date.now()};if(p.meta)o.meta=p.meta;return window.__grp.save(grpId,o);}
 // beds: four per row, three rows
 function grpBed(i){return {x:44+(i%4)*48,y:78+Math.floor(i/4)*42};}
 function grpRecent(p,days){const c=Date.now()-days*864e5;return p.log.filter(x=>x.t>c).length;}
@@ -25,14 +25,14 @@ function grpToday(p){const d=new Date().toDateString();return p.log.filter(x=>ne
 
 /* ---------- entering and leaving ---------- */
 async function enterGrp(gid){
-  if(!grpOk(gid))return;if(!myId||!window.__grp){toast('Melde dich an, um Gruppen zu nutzen.',2600);return;}
+  if(!grpOk(gid))return;if(!myId||!window.__grp){toast('Sign in to use groups.',2600);return;}
   if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene==='house')exitHouse();
   if(mySeat!==null)standUp();if(riding)dismount();riding=false;pendRide=false;slide=null;pendSlide=false;av.swim=false;av.jump=null;if(moving)endMove();
   grpId=gid;grpMembers=[];scene='group';grpOrigin();closePanel();editing=false;
   worldEl.style.visibility='hidden';bJump.hidden=true;setPrompt(null);grpHud.hidden=false;grpHudTxt();
   av.x=GR_GATE.x;av.y=GR_GATE.y-2;av.back=true;av.target={x:116,y:170};av.water=0;syncRoom();
   await grpLoad();
-  if(grpId===gid&&!grpMe()){await grpSaveMe({goal:'',log:[],at:Date.now()});grpRemember(gid);await grpLoad();toast('Willkommen in „'+grpMeta().n+'“. Tipp dein Beet an und schreib dein Ziel rein.',3600);}
+  if(grpId===gid&&!grpMe()){await grpSaveMe({goal:'',log:[],at:Date.now()});grpRemember(gid);await grpLoad();toast('Welcome to “'+grpMeta().n+'”. Tap your bed and write down your goal.',3600);}
 }
 function exitGrp(){
   grpId=null;grpMembers=[];grpHud.hidden=true;grpM.classList.remove('show');
@@ -50,9 +50,9 @@ function grpBlocked(x,y){
   return false;
 }
 function grpThings(){
-  const out=[];grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);out.push({x:b.x,y:b.y+8,r:13,p:p.me?(grpToday(p)?'Dein Beet':'Gießen: was hast du heute gemacht?'):p.name+'s Beet ansehen',k:'E',a:()=>grpOpenBed(p)});});
-  out.push({x:GR_BOARD.x,y:GR_BOARD.y+9,r:13,p:'Pinnwand lesen',k:'E',a:()=>grpOpenBoard()});
-  out.push({x:GR_GATE.x,y:GR_GATE.y,r:9,p:'Zurück in deinen Garten',k:'↓',a:()=>exitGrp()});
+  const out=[];grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);out.push({x:b.x,y:b.y+8,r:13,p:p.me?(grpToday(p)?'Your bed':'Water: what did you do today?'):'See '+p.name+'’s bed',k:'E',a:()=>grpOpenBed(p)});});
+  out.push({x:GR_BOARD.x,y:GR_BOARD.y+9,r:13,p:'Read the board',k:'E',a:()=>grpOpenBoard()});
+  out.push({x:GR_GATE.x,y:GR_GATE.y,r:9,p:'Back to your garden',k:'↓',a:()=>exitGrp()});
   return out;
 }
 function grpNear(){let best=null,bd=1e9;for(const o of grpThings()){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<o.r&&d<bd){bd=d;best=o;}}return best;}
@@ -108,63 +108,63 @@ function renderGrp(t){
   g.restore();
   // names under the beds, and the people walking around
   const tags=peers.map(p=>({id:p.id,name:p.name,x:p.x,y:p.y}));
-  grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);tags.push({id:'bed-'+i,name:p.me?'Du':p.name,x:b.x,y:b.y+38});});
+  grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);tags.push({id:'bed-'+i,name:p.me?'You':p.name,x:b.x,y:b.y+38});});
   placeTags(tags,(x,y)=>[(grpOX+x)*S,(grpOY+y)*S]);
 }
 
 /* ---------- top line: name, people, invite ---------- */
 const grpHud=document.createElement('div');grpHud.id='grpHud';grpHud.hidden=true;
-grpHud.innerHTML='<div class="gr1" id="grpN"></div><div class="gr2"><span id="grpC"></span> <button type="button" class="blink" id="grpInv">Einladen</button></div>';
+grpHud.innerHTML='<div class="gr1" id="grpN"></div><div class="gr2"><span id="grpC"></span> <button type="button" class="blink" id="grpInv">Invite</button></div>';
 document.body.appendChild(grpHud);
-function grpHudTxt(){const m=grpMeta(),n=grpMembers.length;document.getElementById('grpN').textContent=m.n;document.getElementById('grpC').textContent=n===1?'1 Person':n+' Leute';}
+function grpHudTxt(){const m=grpMeta(),n=grpMembers.length;document.getElementById('grpN').textContent=m.n;document.getElementById('grpC').textContent=n===1?'1 person':n+' people';}
 grpHud.querySelector('#grpInv').onclick=async()=>{const u=location.origin+location.pathname+'?grp='+grpId;let ok=false;try{await navigator.clipboard.writeText(u);ok=true;}catch(e){}
-  toast(ok?'Link kopiert. Wer ihn öffnet, kommt in eure Gruppe.':'Link: '+u,4000);};
+  toast(ok?'Link copied. Whoever opens it joins your group.':'Link: '+u,4000);};
 
 /* ---------- the panel: list, found, water, look at a bed, board ---------- */
 const grpM=document.createElement('div');grpM.className='modal';grpM.id='grpM';grpM.innerHTML='<div class="panel grpp" id="grpP"></div>';document.body.appendChild(grpM);
 grpM.addEventListener('click',e=>{if(e.target===grpM)grpM.classList.remove('show');});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function grpDate(t){const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.';}
-function grpLogHtml(list){return list.length?'<ul class="grlog">'+list.map(x=>'<li><b>'+esc(grpDate(x.t))+(x.n?' '+esc(x.n):'')+'</b> '+esc(x.x)+'</li>').join('')+'</ul>':'<p class="grnone">Noch nichts gegossen.</p>';}
+function grpDate(t){const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function grpLogHtml(list){return list.length?'<ul class="grlog">'+list.map(x=>'<li><b>'+esc(grpDate(x.t))+(x.n?' '+esc(x.n):'')+'</b> '+esc(x.x)+'</li>').join('')+'</ul>':'<p class="grnone">Nothing watered yet.</p>';}
 async function openGroups(){
-  if(!myId||!window.__grp){toast('Melde dich an, um Gruppen zu nutzen.',2600);return;}
+  if(!myId||!window.__grp){toast('Sign in to use groups.',2600);return;}
   grpMode='list';const P=document.getElementById('grpP');
-  P.innerHTML='<h2 class="askt">Gruppen</h2><p class="grlead">Ein gemeinsamer Garten für einen Kurs, eine Community oder eine Cohort. Jede Person hat dort ein Beet für ihr Ziel und gießt es, wenn sie daran gearbeitet hat.</p>'+
-    '<div id="grList" class="grlist"><p class="grnone">Lädt…</p></div>'+
-    '<form id="grNew" class="grnew"><div class="grk">Neue Gruppe</div><input class="inp" id="grName" maxlength="40" placeholder="Name, z. B. Bootcamp Herbst" required><input class="inp" id="grDesc" maxlength="120" placeholder="Worum geht es? (optional)"><button class="btn dark" type="submit">Gründen</button></form>'+
-    '<p class="grnone">Zum Beitreten brauchst du einen Einladungslink.</p><button class="gclose" type="button" id="grX">Schließen</button>';
+  P.innerHTML='<h2 class="askt">Groups</h2><p class="grlead">A shared garden for a course, a community or a cohort. Everyone gets a bed for their goal and waters it after working on it.</p>'+
+    '<div id="grList" class="grlist"><p class="grnone">Loading…</p></div>'+
+    '<form id="grNew" class="grnew"><div class="grk">New group</div><input class="inp" id="grName" maxlength="40" placeholder="Name, e.g. Autumn bootcamp" required><input class="inp" id="grDesc" maxlength="120" placeholder="What is it about? (optional)"><button class="btn dark" type="submit">Create</button></form>'+
+    '<p class="grnone">To join, you need an invite link.</p><button class="gclose" type="button" id="grX">Close</button>';
   grpM.classList.add('show');P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');
   P.querySelector('#grNew').onsubmit=async e=>{e.preventDefault();const n=P.querySelector('#grName').value.trim().slice(0,40);if(!n)return;
     const gid=grpNewId(),d=P.querySelector('#grDesc').value.trim().slice(0,120);
     grpId=gid;const ok=await grpSaveMe({goal:'',log:[],at:Date.now(),meta:{n,d,by:myId,at:Date.now()}});grpId=null;
-    if(!ok){toast('Konnte nicht speichern. Prüf deine Verbindung.',3000);return;}
+    if(!ok){toast('Couldn’t save. Check your connection.',3000);return;}
     grpRemember(gid);grpM.classList.remove('show');enterGrp(gid);};
   let rows=null;try{rows=await window.__grp.mine();}catch(e){}
   const box=P.querySelector('#grList');if(!box||grpMode!=='list')return;
   const mine=(rows||[]).map(r=>({g:r.g,d:grpClean(r.data)})).filter(x=>grpOk(x.g)&&!x.d.left);
-  if(!mine.length){box.innerHTML='<p class="grnone">Du bist noch in keiner Gruppe.</p>';return;}
+  if(!mine.length){box.innerHTML='<p class="grnone">You’re not in a group yet.</p>';return;}
   // names come from the founder's doc
   const names={};await Promise.all(mine.map(async x=>{if(x.d.meta){names[x.g]=x.d.meta.n;return;}try{const all=await window.__grp.load(x.g);const f=(all||[]).map(r=>grpClean(r.data)).find(d=>d.meta);if(f)names[x.g]=f.meta.n;}catch(e){}}));
-  box.innerHTML='';mine.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='grrow';b.textContent=names[x.g]||'Gruppe';b.onclick=()=>{grpM.classList.remove('show');enterGrp(x.g);};box.appendChild(b);});
+  box.innerHTML='';mine.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='grrow';b.textContent=names[x.g]||'Group';b.onclick=()=>{grpM.classList.remove('show');enterGrp(x.g);};box.appendChild(b);});
 }
 function grpOpenBed(p){
   const P=document.getElementById('grpP');grpMode='bed';
-  if(!p.me){P.innerHTML='<h2 class="askt">'+esc(p.name)+'</h2><p class="grgoal">'+(p.goal?esc(p.goal):'Noch kein Ziel eingetragen.')+'</p>'+grpLogHtml(p.log.slice(-6).reverse())+'<button class="gclose" type="button" id="grX">Schließen</button>';}
-  else{P.innerHTML='<h2 class="askt">Dein Beet</h2><form id="grW" class="grnew"><div class="grk">Dein Ziel in dieser Gruppe</div><input class="inp" id="grGoal" maxlength="60" placeholder="z. B. Jeden Tag 30 Minuten Python" value="'+esc(p.goal)+'">'+
-    '<div class="grk">Was hast du heute dafür gemacht?</div><textarea class="inp" id="grTxt" maxlength="140" rows="3" placeholder="Kurz und ehrlich, das reicht"></textarea><button class="btn dark" type="submit">Gießen</button></form>'+
-    grpLogHtml(p.log.slice(-5).reverse())+'<button class="gclose" type="button" id="grX">Schließen</button>';
+  if(!p.me){P.innerHTML='<h2 class="askt">'+esc(p.name)+'</h2><p class="grgoal">'+(p.goal?esc(p.goal):'No goal yet.')+'</p>'+grpLogHtml(p.log.slice(-6).reverse())+'<button class="gclose" type="button" id="grX">Close</button>';}
+  else{P.innerHTML='<h2 class="askt">Your bed</h2><form id="grW" class="grnew"><div class="grk">Your goal in this group</div><input class="inp" id="grGoal" maxlength="60" placeholder="e.g. 30 minutes of Python every day" value="'+esc(p.goal)+'">'+
+    '<div class="grk">What did you do for it today?</div><textarea class="inp" id="grTxt" maxlength="140" rows="3" placeholder="Short and honest is enough"></textarea><button class="btn dark" type="submit">Water</button></form>'+
+    grpLogHtml(p.log.slice(-5).reverse())+'<button class="gclose" type="button" id="grX">Close</button>';
     P.querySelector('#grW').onsubmit=async e=>{e.preventDefault();const goal=P.querySelector('#grGoal').value.trim().slice(0,60),txt=P.querySelector('#grTxt').value.trim().slice(0,140);
       if(!txt&&goal===p.goal){grpM.classList.remove('show');return;}
-      if(txt&&grpToday(p)>=3){toast('Für heute ist genug gegossen. Morgen wieder.',2600);return;}
+      if(txt&&grpToday(p)>=3){toast('That’s enough watering for today. Come back tomorrow.',2600);return;}
       const np=Object.assign({},p,{goal,log:txt?p.log.concat([{t:Date.now(),x:txt}]):p.log});
-      const ok=await grpSaveMe(np);if(!ok){toast('Konnte nicht speichern. Prüf deine Verbindung.',3000);return;}
+      const ok=await grpSaveMe(np);if(!ok){toast('Couldn’t save. Check your connection.',3000);return;}
       grpM.classList.remove('show');if(txt){try{Sfx.water();}catch(e){}const i=grpMembers.indexOf(p),b=grpBed(Math.max(0,i));for(let k=0;k<6;k++)spawn({kind:'spark',x:b.x+(Math.random()*20-10),y:b.y-12,vy:-10,life:.6});}
       await grpLoad();syncRoom();};}
   P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');grpM.classList.add('show');
 }
-function grpFeed(){const all=[];grpMembers.forEach(p=>p.log.forEach(x=>all.push({t:x.t,x:x.x,n:p.me?'Du':p.name})));return all.sort((a,b)=>b.t-a.t).slice(0,20);}
+function grpFeed(){const all=[];grpMembers.forEach(p=>p.log.forEach(x=>all.push({t:x.t,x:x.x,n:p.me?'You':p.name})));return all.sort((a,b)=>b.t-a.t).slice(0,20);}
 function grpOpenBoard(){const P=document.getElementById('grpP'),m=grpMeta();grpMode='board';
-  P.innerHTML='<h2 class="askt">'+esc(m.n)+'</h2>'+(m.d?'<p class="grlead">'+esc(m.d)+'</p>':'')+'<div class="grk">Zuletzt gegossen</div>'+grpLogHtml(grpFeed())+'<button class="gclose" type="button" id="grX">Schließen</button>';
+  P.innerHTML='<h2 class="askt">'+esc(m.n)+'</h2>'+(m.d?'<p class="grlead">'+esc(m.d)+'</p>':'')+'<div class="grk">Recently watered</div>'+grpLogHtml(grpFeed())+'<button class="gclose" type="button" id="grX">Close</button>';
   P.querySelector('#grX').onclick=()=>grpM.classList.remove('show');grpM.classList.add('show');}
 
 /* ---------- invite links: ?grp=<id> ---------- */

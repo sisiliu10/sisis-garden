@@ -9,373 +9,373 @@ function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floo
 
 // one question per line: question|right answer|wrong|wrong
 const Q_CATS=[
-['mix','Gemischt',''],
-['geo','Geografie',`
-Welches Land hat die meisten Einwohner der Welt?|Indien|China|USA
-Welche Hauptstadt liegt am weitesten im Norden?|Reykjavík|Oslo|Helsinki
-Wie viele Nachbarländer hat Deutschland?|9|7|11
-Welches Land ist flächenmäßig das größte der Welt?|Russland|Kanada|China
-Welche Meerenge trennt Europa und Afrika?|Straße von Gibraltar|Bosporus|Ärmelkanal
-Welcher Kleinstaat liegt mitten in Italien?|San Marino|Monaco|Andorra
-Welche Großstadt liegt auf zwei Kontinenten?|Istanbul|Kairo|Athen
-Was ist die Hauptstadt der Türkei?|Ankara|Istanbul|Izmir
-Was ist die Hauptstadt von Kanada?|Ottawa|Toronto|Vancouver
-Was ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne
-Was ist die Hauptstadt von Neuseeland?|Wellington|Auckland|Christchurch
-Was ist die Hauptstadt der Schweiz?|Bern|Zürich|Genf
-Was ist die Hauptstadt von Brasilien?|Brasília|Rio de Janeiro|São Paulo
-Was ist die Hauptstadt von Marokko?|Rabat|Casablanca|Marrakesch
-Was ist die Hauptstadt von Vietnam?|Hanoi|Ho-Chi-Minh-Stadt|Da Nang
-Welches ist der größte See, der ganz in Deutschland liegt?|Müritz|Chiemsee|Starnberger See
-Welches Gebirge gilt als Grenze zwischen Europa und Asien?|Ural|Karpaten|Pyrenäen
-In welchem Land steht der Kilimandscharo?|Tansania|Kenia|Uganda
-Welcher Ozean liegt zwischen Afrika und Australien?|Indischer Ozean|Pazifik|Atlantik
-In welcher Stadt sitzt die EU-Kommission?|Brüssel|Straßburg|Luxemburg
-In welcher Stadt sitzt die Europäische Zentralbank?|Frankfurt am Main|Brüssel|Luxemburg
-In welchem Bundesland liegt die Insel Rügen?|Mecklenburg-Vorpommern|Schleswig-Holstein|Niedersachsen
-Welche deutsche Stadt ist nach Berlin die größte?|Hamburg|München|Köln
-Zu welchem Land gehören die Galápagos-Inseln?|Ecuador|Peru|Chile
-Zu welchem Land gehört Grönland?|Dänemark|Norwegen|Kanada
-Welcher Fluss fließt durch Paris?|Seine|Loire|Rhône
-Welcher Fluss fließt durch Prag?|Moldau|Elbe|Donau
-Welcher Fluss fließt durch München?|Isar|Inn|Lech
-Welches Land in Afrika hat die meisten Einwohner?|Nigeria|Ägypten|Äthiopien
-Welche Wüste liegt in der Mongolei und in China?|Gobi|Kalahari|Atacama
-In welchem Land steht die Tempelanlage Angkor Wat?|Kambodscha|Thailand|Vietnam
-In welchem Land liegt die Felsenstadt Petra?|Jordanien|Ägypten|Syrien
-In welchem Land liegt Machu Picchu?|Peru|Bolivien|Mexiko
-Welche Stadt nennt man die „Ewige Stadt“?|Rom|Athen|Jerusalem
-Welcher Kanal verbindet das Mittelmeer mit dem Roten Meer?|Suezkanal|Panamakanal|Nord-Ostsee-Kanal
-Welcher Kanal verbindet Atlantik und Pazifik?|Panamakanal|Suezkanal|Kanal von Korinth
-Aus wie vielen Bundesstaaten bestehen die USA?|50|48|52
-In welchem Land heißen die Gliedstaaten Kantone?|Schweiz|Österreich|Belgien
-In welchem Gewässer treibt man wegen des Salzes fast von allein?|Totes Meer|Rotes Meer|Kaspisches Meer
-Welcher Fluss ist der längste Europas?|Wolga|Donau|Rhein
-Welcher Staat ist der kleinste der Welt?|Vatikanstadt|Monaco|Nauru
-An welchem Meer liegt Kiel?|Ostsee|Nordsee|Mittelmeer`],
-['his','Geschichte',`
-Welche Länder bildeten im Zweiten Weltkrieg die Achsenmächte?|Deutschland, Italien, Japan|Deutschland, Österreich, Ungarn|Deutschland, Italien, Spanien
-Welches Ereignis löste 1914 den Ersten Weltkrieg aus?|Das Attentat von Sarajevo|Der Untergang der Titanic|Der Sturm auf die Bastille
-In welchem Jahr begann der Zweite Weltkrieg?|1939|1933|1941
-In welchem Jahr begann der Erste Weltkrieg?|1914|1918|1912
-Wer war Reichskanzler bei der Gründung des Kaiserreichs 1871?|Otto von Bismarck|Friedrich Ebert|Wilhelm II.
-An welchem Tag feiert Deutschland die Deutsche Einheit?|3. Oktober|9. November|17. Juni
-Wie nennt man die erste parlamentarische Demokratie in Deutschland?|Weimarer Republik|Norddeutscher Bund|Rheinbund
-Wer war der erste Bundespräsident der Bundesrepublik?|Theodor Heuss|Heinrich Lübke|Richard von Weizsäcker
-Wer war der erste Bundeskanzler der Bundesrepublik?|Konrad Adenauer|Ludwig Erhard|Willy Brandt
-Welcher Bundeskanzler kniete 1970 in Warschau nieder?|Willy Brandt|Helmut Schmidt|Konrad Adenauer
-Was war der Marshallplan?|US-Hilfe für den Wiederaufbau Europas|Ein Militärbündnis gegen die Sowjetunion|Der Plan zur Teilung Berlins
-Welches Militärbündnis wurde 1949 gegründet?|NATO|Warschauer Pakt|Europäische Union
-Welche Organisation wurde 1945 gegründet, um den Frieden zu sichern?|Vereinte Nationen|Völkerbund|NATO
-Welcher Pharao wurde durch sein fast unberührtes Grab berühmt?|Tutanchamun|Ramses II.|Cheops
-Wer wurde 44 v. Chr. an den Iden des März ermordet?|Julius Caesar|Augustus|Nero
-Welche Stadt wurde 79 n. Chr. vom Vesuv verschüttet?|Pompeji|Karthago|Syrakus
-Wessen Grab bewacht die Terrakotta-Armee?|Das des ersten Kaisers von China|Das von Dschingis Khan|Das von Kublai Khan
-Welche Dynastie regierte als letzte über China?|Qing|Ming|Han
-Wer gründete das Mongolische Reich?|Dschingis Khan|Attila|Kublai Khan
-Welcher Krieg endete 1975 mit dem Fall von Saigon?|Vietnamkrieg|Koreakrieg|Golfkrieg
-Welche Krise brachte die Welt 1962 an den Rand eines Atomkriegs?|Kubakrise|Berlin-Blockade|Suezkrise
-Welcher US-Präsident wurde 1963 in Dallas erschossen?|John F. Kennedy|Abraham Lincoln|Richard Nixon
-Wer sagte 1963 in Berlin „Ich bin ein Berliner“?|John F. Kennedy|Ronald Reagan|Richard Nixon
-Wer hielt 1963 die Rede „I have a dream“?|Martin Luther King|Malcolm X|Barack Obama
-Wer saß 27 Jahre in Haft und wurde dann Präsident Südafrikas?|Nelson Mandela|Desmond Tutu|Jacob Zuma
-Wer führte Indien gewaltfrei in die Unabhängigkeit?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi
-Wer krönte sich 1804 selbst zum Kaiser der Franzosen?|Napoleon Bonaparte|Ludwig XIV.|Karl der Große
-Wo verlor Napoleon 1815 seine letzte Schlacht?|Waterloo|Leipzig|Austerlitz
-Welcher französische König wurde „Sonnenkönig“ genannt?|Ludwig XIV.|Ludwig XVI.|Heinrich IV.
-Wer wurde im Jahr 800 in Rom zum Kaiser gekrönt?|Karl der Große|Otto der Große|Friedrich Barbarossa
-Wer erfand in Europa den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg|Martin Luther|Albrecht Dürer
-Wer veröffentlichte 1517 die 95 Thesen?|Martin Luther|Johannes Calvin|Ulrich Zwingli
-Welche Seuche tötete im 14. Jahrhundert etwa ein Drittel der Europäer?|Pest|Pocken|Cholera
-Wer fand als Erster den Seeweg nach Indien rund um Afrika?|Vasco da Gama|Christoph Kolumbus|Ferdinand Magellan
-Wessen Expedition umsegelte als erste die ganze Welt?|Ferdinand Magellan|James Cook|Francis Drake
-Wie nannte man die britischen Frauenrechtlerinnen um 1900?|Suffragetten|Amazonen|Emanzen
-In welchem Jahr wurde in Deutschland das Frauenwahlrecht eingeführt?|1918|1949|1871
-In welchem Jahr wurde die Bastille gestürmt?|1789|1776|1815
-Welches Volk baute die Stadt Chichén Itzá?|Maya|Azteken|Inka
-Welches Volk baute Machu Picchu?|Inka|Maya|Azteken
-Welches Schiff sank 1912 nach einem Zusammenstoß mit einem Eisberg?|Titanic|Lusitania|Bismarck
-Wer flog 1961 als erster Mensch ins All?|Juri Gagarin|Neil Armstrong|John Glenn
-Wo fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?|Athen|Paris|London
-In welchem Jahr kam der Euro als Bargeld?|2002|1999|2001
-Welche Königin regierte das Vereinigte Königreich über 70 Jahre?|Elisabeth II.|Victoria|Anne
-Bis zu welchem Jahr war Bonn Sitz von Bundestag und Regierung?|1999|1990|1994`],
-['nat','Natur & Tiere',`
-Welches Tier ist der größte Fisch der Welt?|Walhai|Weißer Hai|Blauwal
-Welcher Vogel ist der größte der Welt?|Strauß|Emu|Albatros
-Welches Tier legt die größten Eier?|Strauß|Emu|Krokodil
-Welches Säugetier legt Eier?|Schnabeltier|Fledermaus|Igel
-Wie viele Herzen hat ein Oktopus?|3|1|2
-Welcher Vogel kann rückwärts fliegen?|Kolibri|Schwalbe|Specht
-Wovon ernähren sich Koalas fast ausschließlich?|Eukalyptusblättern|Bambus|Gräsern
-Zu welcher Tiergruppe gehört der Frosch?|Amphibien|Reptilien|Fische
-Welches ist das größte Tier der Welt?|Blauwal|Pottwal|Afrikanischer Elefant
-Welches ist das schnellste Landtier?|Gepard|Gazelle|Löwe
-Wie nennt man die Verwandlung der Raupe zum Schmetterling?|Metamorphose|Mitose|Mutation
-Wie nennt man Tiere, die nur Pflanzen fressen?|Herbivoren|Karnivoren|Omnivoren
-Wo leben Pinguine fast ausschließlich?|Auf der Südhalbkugel|In der Arktis|In Nordeuropa
-Wie viele Magenabschnitte hat eine Kuh?|4|2|3
-Womit atmet ein Wal?|Mit Lungen|Mit Kiemen|Über die Haut
-Welcher Nadelbaum verliert im Winter seine Nadeln?|Lärche|Fichte|Tanne
-Wie orientieren sich Fledermäuse im Dunkeln?|Mit Ultraschall-Echos|Mit dem Erdmagnetfeld|Mit dem Geruchssinn
-Wie lange ist eine Elefantenkuh ungefähr trächtig?|22 Monate|9 Monate|14 Monate
-Welches dieser Tiere ist ein Beuteltier?|Känguru|Faultier|Gürteltier
-Welches dieser Tiere ist kein Insekt?|Spinne|Ameise|Käfer
-Wie viele Beine hat ein Insekt?|6|8|4
-Wie heißt der größte Regenwald der Erde?|Amazonas-Regenwald|Kongo-Regenwald|Regenwald auf Borneo
-Welche Baumart kann über 100 Meter hoch werden?|Küstenmammutbaum|Affenbrotbaum|Eiche
-Welches Tier baut Dämme in Flüssen?|Biber|Fischotter|Bisamratte
-Wie nennt man ein männliches Reh?|Rehbock|Hirsch|Keiler
-Was hat eine Qualle nicht?|Ein Gehirn|Nesselzellen|Tentakel
-Welche dieser Pflanzen ist ein Gras?|Bambus|Farn|Efeu
-Welche dieser Früchte ist botanisch eine Beere?|Banane|Erdbeere|Himbeere
-Warum werden Blätter im Herbst bunt?|Das grüne Chlorophyll wird abgebaut|Sie bekommen zu wenig Wasser|Die Kälte färbt sie
-Was ist Plankton?|Im Wasser treibende Kleinstlebewesen|Algen am Meeresgrund|Fischlaich
-Wie heißt das größte Korallenriff der Erde?|Great Barrier Reef|Belize-Barriereriff|Rotes-Meer-Riff
-Welches Tier wechselt zur Tarnung seine Farbe?|Chamäleon|Leguan|Waran
-Welches Gas nehmen Pflanzen für die Photosynthese auf?|Kohlendioxid|Sauerstoff|Stickstoff
-Welche Blume gilt als Symbol der Niederlande?|Tulpe|Rose|Narzisse
-Welches Tier hält Winterschlaf?|Igel|Fuchs|Eichhörnchen
-Welche Farbe hat das Blut eines Oktopus?|Blau|Rot|Grün
-Welches Tier ist dem Menschen genetisch am nächsten?|Schimpanse|Gorilla|Orang-Utan`],
-['sci','Wissenschaft',`
-Was ist das chemische Symbol für Gold?|Au|Ag|Go
-Welches Element hat das Symbol Fe?|Eisen|Fluor|Francium
-Welches Element steht an erster Stelle im Periodensystem?|Wasserstoff|Helium|Sauerstoff
-Wie viele Planeten hat unser Sonnensystem?|8|9|7
-Welcher Himmelskörper verlor 2006 seinen Status als Planet?|Pluto|Ceres|Eris
-Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars
-Welcher ist der größte Planet im Sonnensystem?|Jupiter|Saturn|Neptun
-Was misst ein Barometer?|Luftdruck|Temperatur|Luftfeuchtigkeit
-Was misst die Richterskala?|Stärke von Erdbeben|Windstärke|Lautstärke
-Welche Blutgruppe gilt als Universalspender?|0 negativ|AB positiv|A negativ
-Was transportiert den Sauerstoff im Blut?|Rote Blutkörperchen|Weiße Blutkörperchen|Blutplättchen
-Welches Organ bildet Insulin?|Bauchspeicheldrüse|Leber|Niere
-Wo sitzt der kleinste Knochen des Menschen?|Im Ohr|In der Hand|Im Fuß
-Wie viele Knochen hat ein erwachsener Mensch?|206|156|306
-Wer formulierte das Gesetz der Schwerkraft?|Isaac Newton|Galileo Galilei|Johannes Kepler
-Wer begründete die Evolutionstheorie?|Charles Darwin|Gregor Mendel|Alexander von Humboldt
-Wer bekam als erste Frau einen Nobelpreis?|Marie Curie|Lise Meitner|Rosalind Franklin
-Wer entdeckte das Penicillin?|Alexander Fleming|Louis Pasteur|Robert Koch
-Wer entwickelte die Relativitätstheorie?|Albert Einstein|Niels Bohr|Max Planck
-Wie schnell ist Licht ungefähr?|300.000 km pro Sekunde|30.000 km pro Sekunde|3 Millionen km pro Sekunde
-Wie lange braucht Sonnenlicht ungefähr bis zur Erde?|8 Minuten|8 Sekunden|8 Stunden
-Woraus besteht ein Atomkern?|Protonen und Neutronen|Elektronen und Protonen|Nur aus Elektronen
-Warum ist der Himmel blau?|Blaues Licht wird stärker gestreut|Das Meer spiegelt sich darin|Die Ozonschicht ist blau
-Was verursacht vor allem Ebbe und Flut?|Der Mond|Der Wind|Die Sonnenwärme
-Wie heißt die Galaxie, in der wir leben?|Milchstraße|Andromeda|Sombrero
-Was gibt ein Lichtjahr an?|Eine Entfernung|Eine Zeitspanne|Eine Helligkeit
-Wo liegt ungefähr der absolute Nullpunkt?|-273 °C|-100 °C|-459 °C
-Mit welchem Edelgas füllt man schwebende Luftballons meistens?|Helium|Neon|Argon
-Welches Vitamin fehlt bei Skorbut?|Vitamin C|Vitamin D|Vitamin B12
-Welches Vitamin bildet der Körper mithilfe von Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A
-Was misst man in Hertz?|Frequenz|Leistung|Druck
-In welcher Einheit misst man elektrischen Widerstand?|Ohm|Volt|Ampere
-Wie viele Chromosomen hat ein Mensch normalerweise?|46|23|48
-Welches Organ filtert das Blut und bildet Urin?|Niere|Leber|Milz
-Was ist der härteste natürliche Stoff?|Diamant|Granit|Quarz
-Aus welchem Element besteht ein Diamant?|Kohlenstoff|Silizium|Kalzium
-Wie groß ist die Winkelsumme in einem Dreieck?|180 Grad|360 Grad|90 Grad
-Welcher Wert entspricht ungefähr der Kreiszahl Pi?|3,14|2,72|1,62
-Wie viele Nullen hat eine Milliarde?|9|6|12
-Wie lange braucht der Mond ungefähr für eine Runde um die Erde?|Etwa einen Monat|Etwa eine Woche|Etwa ein Jahr
-Welches Metall ist bei Raumtemperatur flüssig?|Quecksilber|Blei|Zinn
-Welches Gas macht den größten Teil der Luft aus?|Stickstoff|Sauerstoff|Kohlendioxid
-Was ist das größte Organ des Menschen?|Die Haut|Die Leber|Die Lunge
-Was ist die kleinste Primzahl?|2|1|3`],
-['food','Essen & Trinken',`
-Aus welcher Pflanze wird Tequila gemacht?|Agave|Kaktusfeige|Zuckerrohr
-Woraus besteht Hummus hauptsächlich?|Kichererbsen|Linsen|Weißen Bohnen
-Welches Gewürz ist das teuerste der Welt?|Safran|Vanille|Kardamom
-Welche Zutat macht Bier bitter?|Hopfen|Malz|Hefe
-Was ist die Hauptzutat von Pesto Genovese?|Basilikum|Petersilie|Rucola
-Was ist Matcha?|Grüntee als Pulver|Gerösteter Reis|Japanischer Kaffee
-Aus welchem Land kommt Kimchi?|Korea|Japan|Thailand
-Aus welchem Land kommt die Pho-Suppe?|Vietnam|Thailand|Kambodscha
-Woraus wird Tofu gemacht?|Sojabohnen|Reis|Kichererbsen
-Aus welchem Land kommt der Camembert?|Frankreich|Schweiz|Belgien
-Aus welchem Land kommt der Gouda?|Niederlande|Belgien|Dänemark
-Woraus besteht ein klassisches Carpaccio?|Hauchdünnem rohem Rindfleisch|Geräuchertem Lachs|Gegrilltem Gemüse
-Aus welchem Land kommt die kalte Suppe Gazpacho?|Spanien|Portugal|Mexiko
-Was ist Sake?|Japanischer Reiswein|Pflaumenschnaps|Grüner Tee
-Aus welcher Frucht wird Calvados gebrannt?|Äpfeln|Pflaumen|Trauben
-Woraus wird Rum hergestellt?|Zuckerrohr|Kartoffeln|Gerste
-Welches Gewürz gibt Currypulver die gelbe Farbe?|Kurkuma|Safran|Paprika
-Was ist Wasabi?|Eine scharfe Meerrettich-Art|Senf aus Algen|Eine Chilipaste
-Aus welcher Stadt stammt die Sachertorte?|Wien|Salzburg|Budapest
-Was ist ein Ristretto?|Ein besonders kurzer Espresso|Ein Espresso mit Milch|Ein kalter Kaffee
-Bei welcher Frucht sitzen die Samen außen?|Erdbeere|Himbeere|Kiwi
-Woraus wird Marzipan gemacht?|Mandeln und Zucker|Haselnüssen und Honig|Kokos und Sahne
-Was ist Dim Sum?|Kleine chinesische Häppchen|Japanische Nudelsuppe|Koreanisches Grillfleisch
-Woraus wird Tahini gemacht?|Sesam|Kichererbsen|Erdnüssen
-Was bedeutet „al dente“?|Bissfest gegart|Weich gekocht|Roh
-Aus welchem Getreide wird schottischer Malt Whisky gemacht?|Gerste|Mais|Roggen
-Woher stammt die Kartoffel ursprünglich?|Südamerika|Nordamerika|Europa
-Aus welchem Land stammt der Kaffee ursprünglich?|Äthiopien|Brasilien|Kolumbien
-Was gehört in eine klassische römische Carbonara?|Eigelb und Pecorino|Sahne und Kochschinken|Tomaten und Speck
-Wie heißt das japanische Gericht aus Gemüse oder Garnelen im Backteig?|Tempura|Teriyaki|Sashimi
-Was ist Sashimi?|Roher Fisch ohne Reis|Eine Reisrolle mit Seetang|Gegrillter Aal
-Aus welchem Land kommt das Käsefondue?|Schweiz|Italien|Österreich
-Was bewirkt Hefe im Teig?|Sie lässt ihn aufgehen|Sie macht ihn süß|Sie macht ihn knusprig
-Wo wurde Bubble Tea erfunden?|Taiwan|Japan|Thailand
-Was ist Kombucha?|Fermentierter Tee|Japanisches Bier|Kokoswasser
-Aus welchem Land kommt Paella?|Spanien|Portugal|Italien
-Welche Nuss steckt in Nutella?|Haselnuss|Walnuss|Mandel
-Aus welchem Land kommt Moussaka?|Griechenland|Italien|Spanien`],
-['pop','Film & Musik',`
-Welches Instrument hat meistens 88 Tasten?|Klavier|Orgel|Akkordeon
-Welcher Komponist wurde in Bonn geboren?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach
-Wer komponierte „Die Zauberflöte“?|Mozart|Haydn|Beethoven
-Aus welchem Land kommt die Band ABBA?|Schweden|Norwegen|Dänemark
-Aus welcher Stadt kommen die Beatles?|Liverpool|London|Manchester
-Welcher Film gewann 2020 als erster nicht englischsprachiger den Oscar als bester Film?|Parasite|Roma|Amélie
-Welche Band sang „Bohemian Rhapsody“?|Queen|The Rolling Stones|Pink Floyd
-In welchem Land entstand K-Pop?|Südkorea|Japan|China
-Wer führte Regie bei „Titanic“ von 1997?|James Cameron|Steven Spielberg|Ridley Scott
-Welche Pille schluckt Neo in „Matrix“?|Die rote|Die blaue|Die grüne
-Wer sang „Purple Rain“?|Prince|Michael Jackson|David Bowie
-Welche Band veröffentlichte „The Dark Side of the Moon“?|Pink Floyd|Led Zeppelin|The Who
-Wer spielte Jack in „Titanic“?|Leonardo DiCaprio|Brad Pitt|Matt Damon
-Welcher Film gewann 2024 den Oscar als bester Film?|Oppenheimer|Barbie|Poor Things
-Welche Serie handelt vom Chemielehrer Walter White?|Breaking Bad|Ozark|Dexter
-In welcher Kleinstadt spielt „Stranger Things“?|Hawkins|Twin Peaks|Riverdale
-In welchem Ort spielt die deutsche Netflix-Serie „Dark“?|Winden|Hawkins|Babylon
-Welche koreanische Serie wurde 2021 ein weltweiter Netflix-Hit?|Squid Game|Kingdom|Crash Landing on You
-Welche Sängerin ging 2023 mit der „Eras Tour“ auf Welttournee?|Taylor Swift|Beyoncé|Adele
-Wer komponierte „Die vier Jahreszeiten“?|Antonio Vivaldi|Johann Sebastian Bach|Joseph Haydn
-Welches Stück aus Beethovens 9. Sinfonie ist die Europahymne?|Ode an die Freude|Für Elise|Mondscheinsonate
-Welcher berühmte Komponist wurde im Laufe seines Lebens taub?|Beethoven|Mozart|Chopin
-Welche Filmreihe beginnt mit „Es war einmal vor langer Zeit in einer weit, weit entfernten Galaxis“?|Star Wars|Star Trek|Dune
-Wer führte Regie bei „Jurassic Park“?|Steven Spielberg|James Cameron|George Lucas
-Welches Studio machte „Toy Story“?|Pixar|DreamWorks|Studio Ghibli
-Welches Studio machte „Chihiros Reise ins Zauberland“?|Studio Ghibli|Pixar|Toei Animation
-Wie heißt der wichtigste Musikpreis der USA?|Grammy|Emmy|Tony
-Wofür bekommt man einen Emmy?|Fernsehen|Musik|Theater
-In welcher Stadt vergibt ein Filmfestival den Goldenen Bären?|Berlin|Cannes|Venedig
-Welches Filmfestival vergibt die Goldene Palme?|Cannes|Venedig|Berlin
-Welche Musikrichtung entstand in Jamaika?|Reggae|Salsa|Samba
-Aus welchem Land stammt der Tango?|Argentinien|Spanien|Brasilien
-Welcher Rapper heißt eigentlich Marshall Mathers?|Eminem|50 Cent|Dr. Dre
-Welches Musical handelt von einem maskierten Mann in der Pariser Oper?|Das Phantom der Oper|Les Misérables|Cats
-Welche Oper schrieb Georges Bizet?|Carmen|Aida|Tosca
-Wer wurde „King of Rock ’n’ Roll“ genannt?|Elvis Presley|Chuck Berry|Little Richard
-Wie heißt der Zauberer in „Der Herr der Ringe“?|Gandalf|Merlin|Saruman
-Welches Instrument spielte Jimi Hendrix?|E-Gitarre|Schlagzeug|Bass
-Welcher Musikwettbewerb wird jedes Jahr zwischen Ländern Europas ausgetragen?|Eurovision Song Contest|Grammy Awards|MTV Music Awards`],
-['sport','Sport & Spiele',`
-In welcher Sportart spielt man um den Stanley Cup?|Eishockey|Baseball|Basketball
-Welches große Tennisturnier wird auf Rasen gespielt?|Wimbledon|French Open|US Open
-Welche Schachfigur zieht nur diagonal?|Läufer|Turm|Springer
-Welche Schachfigur kann über andere hinwegspringen?|Springer|Läufer|Dame
-Wie heißt der Schachzug, bei dem König und Turm zugleich ziehen?|Rochade|Gambit|En passant
-Wie viele Augen hat ein Spielwürfel zusammen?|21|18|24
-Wie lang ist ein Marathon ungefähr?|42 km|21 km|50 km
-Wie heißt das Videospiel mit fallenden Blöcken aus der Sowjetunion?|Tetris|Pac-Man|Pong
-Wie viele Löcher hat ein normaler Golfplatz?|18|9|12
-Was ist beim Golf ein „Birdie“?|Ein Schlag unter Par|Ein Schlag über Par|Ein Loch mit einem Schlag
-Wie viele Punkte zählt ein Touchdown?|6|3|7
-Welches Land ist Rekord-Weltmeister im Fußball?|Brasilien|Deutschland|Italien
-In welchem Land fand die Fußball-WM 2022 statt?|Katar|Russland|Saudi-Arabien
-Welches Land gewann die Fußball-WM 2022?|Argentinien|Frankreich|Kroatien
-Wo fanden die Olympischen Sommerspiele 2024 statt?|Paris|Tokio|Los Angeles
-Wo finden die Olympischen Sommerspiele 2028 statt?|Los Angeles|Brisbane|Rom
-Wie viele Grand-Slam-Turniere gibt es im Tennis pro Jahr?|4|3|5
-Wie heißt im Tennis der Spielstand 40:40?|Einstand|Vorteil|Satzball
-Welche Höchstpunktzahl gibt es beim Bowling?|300|200|250
-Welche Farbe hat das Trikot des Führenden der Tour de France?|Gelb|Grün|Rot
-Wie viele Spieler einer Basketballmannschaft stehen auf dem Feld?|5|6|7
-Welcher Schwimmer gewann die meisten olympischen Goldmedaillen?|Michael Phelps|Mark Spitz|Ian Thorpe
-Wer hält den Weltrekord über 100 Meter?|Usain Bolt|Carl Lewis|Tyson Gay
-Wie lang ist eine Runde auf der Laufbahn im Stadion?|400 m|200 m|500 m
-Aus welchem Land stammt das Brettspiel Go?|China|Japan|Korea
-Aus welchem Land stammt Mahjong?|China|Japan|Vietnam
-Welche Firma erfand Super Mario?|Nintendo|Sega|Sony
-In welchem Spiel besiegte der Computer Deep Blue 1997 Garri Kasparow?|Schach|Go|Dame
-Wie viele Runden hat ein WM-Boxkampf höchstens?|12|10|15
-Welche Sportart verbindet Skilanglauf und Schießen?|Biathlon|Triathlon|Moderner Fünfkampf
-Welche Disziplinen hat ein Triathlon?|Schwimmen, Radfahren, Laufen|Laufen, Schießen, Reiten|Rudern, Radfahren, Laufen
-In welcher Stadt steht das Wembley-Stadion?|London|Manchester|Liverpool
-Welcher Verein spielt im Camp Nou?|FC Barcelona|Real Madrid|Atlético Madrid
-Was ist ein Hattrick im Fußball?|Drei Tore eines Spielers in einem Spiel|Drei Siege hintereinander|Ein Tor per Fallrückzieher
-In welchem Land wurden die modernen Fußballregeln festgelegt?|England|Italien|Brasilien
-Wie viele Pins stehen beim Bowling?|10|9|12
-Wie viele Karten hat ein Pokerblatt ohne Joker?|52|48|54`],
-['tech','Technik & Internet',`
-In welchem Jahr wurde das erste iPhone vorgestellt?|2007|2005|2009
-Welche Programmiersprache ist nach einer Comedy-Gruppe benannt?|Python|Ruby|Java
-Wie viele Bits hat ein Byte?|8|4|16
-Wer gründete Microsoft zusammen mit Paul Allen?|Bill Gates|Steve Jobs|Larry Page
-In welchem Jahr wurde Google gegründet?|1998|1996|2001
-Wofür steht „PDF“?|Portable Document Format|Personal Data File|Print Document Form
-Wofür steht „USB“?|Universal Serial Bus|United System Board|Universal Signal Box
-Aus welchem Land kommt die Firma hinter TikTok?|China|USA|Südkorea
-Wofür steht „GPS“?|Global Positioning System|General Position Service|Global Phone Signal
-Wer erfand das World Wide Web?|Tim Berners-Lee|Steve Wozniak|Bill Gates
-Welches Gerät ließ sich Alexander Graham Bell 1876 patentieren?|Telefon|Glühbirne|Radio
-Was speichert ein Browser-Cookie?|Kleine Daten von Websites|Fotos vom Handy|Das WLAN-Passwort
-Welche Firma entwickelte ChatGPT?|OpenAI|Google|Meta
-Welche Firma stellt die GeForce-Grafikkarten her?|Nvidia|AMD|Intel
-Wofür steht „HTML“?|Hypertext Markup Language|Hyperlink Text Mode Language|Home Tool Markup Language
-Wofür steht „CPU“?|Central Processing Unit|Computer Power Unit|Central Program Utility
-Wie viele Gigabyte hat ein Terabyte ungefähr?|1000|100|10.000
-Welchem Konzern gehört YouTube?|Google|Meta|Amazon
-Wer gründete Amazon?|Jeff Bezos|Elon Musk|Larry Ellison
-Was zeichnet Open-Source-Software aus?|Der Quellcode ist offen|Sie läuft nur online|Sie ist werbefinanziert
-In welchem US-Bundesstaat liegt das Silicon Valley?|Kalifornien|Washington|Texas
-Wofür steht „QR“ beim QR-Code?|Quick Response|Quality Rate|Quick Read
-Welcher chinesische Konzern baut Smartphones und Mobilfunknetze und steht unter US-Sanktionen?|Huawei|Xiaomi|Lenovo
-Was ist ein „Bug“ in einer Software?|Ein Fehler|Ein Virus|Ein Update
-Wofür steht „VPN“?|Virtual Private Network|Very Personal Node|Video Protocol Network
-Unter welchem Pseudonym wurde Bitcoin erfunden?|Satoshi Nakamoto|Hal Finney|Anonymous
-Aus welcher Sprache stammt das Wort „Roboter“?|Tschechisch|Englisch|Japanisch
-Welche Programmiersprache läuft in jedem Webbrowser?|JavaScript|Java|C++
-Was ist „Phishing“?|Betrug, um Passwörter zu stehlen|Ein Angriff auf Server|Massenhafte Werbe-Mails
-Wofür steht das „G“ in 5G?|Generation|Gigahertz|Global
-Wofür steht „LED“?|Light Emitting Diode|Low Energy Device|Light Electric Display
-Welche Firma verkauft den E-Reader Kindle?|Amazon|Apple|Sony
-In welchem Jahr gründete Mark Zuckerberg Facebook?|2004|2000|2008
-Welchem Konzern gehört Instagram?|Meta|Google|Snap
-Welche Firma entwickelt das Betriebssystem Android?|Google|Samsung|Microsoft`],
-['art','Kunst & Bücher',`
-Wer malte die Mona Lisa?|Leonardo da Vinci|Michelangelo|Raffael
-Wer malte „Die Sternennacht“?|Vincent van Gogh|Claude Monet|Paul Cézanne
-Wer schrieb „Romeo und Julia“?|William Shakespeare|Christopher Marlowe|Charles Dickens
-Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller|Gotthold Ephraim Lessing
-Wer malte die Decke der Sixtinischen Kapelle?|Michelangelo|Raffael|Botticelli
-In welchem Museum hängt die Mona Lisa?|Louvre|Prado|Uffizien
-Wer schrieb „Der kleine Prinz“?|Antoine de Saint-Exupéry|Jules Verne|Victor Hugo
-Wer erfand den Detektiv Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe
-In welcher Stadt wurde 1919 das Bauhaus gegründet?|Weimar|Dessau|Berlin
-Wer malte „Der Schrei“?|Edvard Munch|Gustav Klimt|Egon Schiele
-Welcher Künstler malte berühmte Suppendosen?|Andy Warhol|Roy Lichtenstein|Keith Haring
-Wer schrieb „Die Verwandlung“?|Franz Kafka|Thomas Mann|Hermann Hesse
-Wer schrieb „Pippi Langstrumpf“?|Astrid Lindgren|Erich Kästner|Selma Lagerlöf
-Wer schrieb „Die unendliche Geschichte“?|Michael Ende|Cornelia Funke|Otfried Preußler
-Wie heißt Klimts berühmtes Bild mit viel Blattgold?|Der Kuss|Die Umarmung|Der Traum
-Wer schrieb „Die Leiden des jungen Werthers“?|Goethe|Schiller|Heine
-Wer malte „Das Mädchen mit dem Perlenohrring“?|Jan Vermeer|Rembrandt|Rubens
-Wie heißt Picassos Kunstrichtung mit eckig zerlegten Formen?|Kubismus|Impressionismus|Expressionismus
-Wer schrieb „1984“?|George Orwell|Aldous Huxley|Ray Bradbury
-Wer schrieb „Die Blechtrommel“?|Günter Grass|Heinrich Böll|Siegfried Lenz
-Wer schrieb „Der Steppenwolf“?|Hermann Hesse|Thomas Mann|Stefan Zweig
-Wer schrieb „Buddenbrooks“?|Thomas Mann|Theodor Fontane|Heinrich Mann
-Wer schrieb „Krieg und Frieden“?|Leo Tolstoi|Fjodor Dostojewski|Anton Tschechow
-Wer schrieb „Don Quijote“?|Miguel de Cervantes|Lope de Vega|Gabriel García Márquez
-Wer schrieb „Hundert Jahre Einsamkeit“?|Gabriel García Márquez|Isabel Allende|Jorge Luis Borges
-Welcher Maler ist für seine Seerosen-Bilder bekannt?|Claude Monet|Édouard Manet|Paul Gauguin
-Welcher Street-Art-Künstler hält seine Identität geheim?|Banksy|Keith Haring|Shepard Fairey
-Wer schuf die Skulptur „Der Denker“?|Auguste Rodin|Michelangelo|Constantin Brâncuși
-Welcher Architekt entwarf die Sagrada Família in Barcelona?|Antoni Gaudí|Le Corbusier|Frank Gehry
-In welcher Stadt steht das Guggenheim-Museum von Frank Gehry?|Bilbao|Madrid|Barcelona
-Wer malte „Guernica“?|Pablo Picasso|Salvador Dalí|Joan Miró
-Welcher Surrealist malte zerfließende Uhren?|Salvador Dalí|René Magritte|Max Ernst
-Wie heißt das Epos über die Irrfahrt des Odysseus?|Odyssee|Ilias|Aeneis
-Wer schrieb „Die Räuber“?|Friedrich Schiller|Goethe|Lessing
-Wer sammelte die bekanntesten deutschen Volksmärchen?|Die Brüder Grimm|Hans Christian Andersen|Wilhelm Hauff
-Wer schrieb „Die kleine Meerjungfrau“?|Hans Christian Andersen|Die Brüder Grimm|Charles Perrault
-Welcher Roman beginnt mit „Nennt mich Ismael“?|Moby Dick|Die Schatzinsel|Robinson Crusoe
-Wer schrieb „Stolz und Vorurteil“?|Jane Austen|Charlotte Brontë|Virginia Woolf
-Wie heißt der Kunststil um 1900 mit geschwungenen Ornamenten?|Jugendstil|Barock|Bauhaus`],
+['mix','Mixed',''],
+['geo','Geography',`
+Which country has the largest population in the world?|India|China|USA
+Which capital city lies furthest north?|Reykjavík|Oslo|Helsinki
+How many countries border Germany?|9|7|11
+Which is the largest country in the world by area?|Russia|Canada|China
+Which strait separates Europe and Africa?|Strait of Gibraltar|Bosporus|English Channel
+Which microstate lies in the middle of Italy?|San Marino|Monaco|Andorra
+Which major city lies on two continents?|Istanbul|Cairo|Athens
+What is the capital of Turkey?|Ankara|Istanbul|Izmir
+What is the capital of Canada?|Ottawa|Toronto|Vancouver
+What is the capital of Australia?|Canberra|Sydney|Melbourne
+What is the capital of New Zealand?|Wellington|Auckland|Christchurch
+What is the capital of Switzerland?|Bern|Zurich|Geneva
+What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo
+What is the capital of Morocco?|Rabat|Casablanca|Marrakesh
+What is the capital of Vietnam?|Hanoi|Ho Chi Minh City|Da Nang
+What is the largest lake entirely within Germany?|Müritz|Chiemsee|Lake Starnberg
+Which mountain range is seen as the border between Europe and Asia?|Urals|Carpathians|Pyrenees
+In which country is Mount Kilimanjaro?|Tanzania|Kenya|Uganda
+Which ocean lies between Africa and Australia?|Indian Ocean|Pacific|Atlantic
+In which city is the European Commission based?|Brussels|Strasbourg|Luxembourg
+In which city is the European Central Bank based?|Frankfurt|Brussels|Luxembourg
+In which German state is the island of Rügen?|Mecklenburg-Western Pomerania|Schleswig-Holstein|Lower Saxony
+After Berlin, which is the largest city in Germany?|Hamburg|Munich|Cologne
+Which country do the Galápagos Islands belong to?|Ecuador|Peru|Chile
+Which country does Greenland belong to?|Denmark|Norway|Canada
+Which river flows through Paris?|Seine|Loire|Rhône
+Which river flows through Prague?|Vltava|Elbe|Danube
+Which river flows through Munich?|Isar|Inn|Lech
+Which African country has the most people?|Nigeria|Egypt|Ethiopia
+Which desert lies in Mongolia and China?|Gobi|Kalahari|Atacama
+In which country is the temple complex of Angkor Wat?|Cambodia|Thailand|Vietnam
+In which country is the rock city of Petra?|Jordan|Egypt|Syria
+In which country is Machu Picchu?|Peru|Bolivia|Mexico
+Which city is called the “Eternal City”?|Rome|Athens|Jerusalem
+Which canal links the Mediterranean with the Red Sea?|Suez Canal|Panama Canal|Kiel Canal
+Which canal links the Atlantic and the Pacific?|Panama Canal|Suez Canal|Corinth Canal
+How many states make up the USA?|50|48|52
+In which country are the states called cantons?|Switzerland|Austria|Belgium
+In which body of water do you float almost by yourself because of the salt?|Dead Sea|Red Sea|Caspian Sea
+Which is the longest river in Europe?|Volga|Danube|Rhine
+Which is the smallest country in the world?|Vatican City|Monaco|Nauru
+Which sea is the German city of Kiel on?|Baltic Sea|North Sea|Mediterranean`],
+['his','History',`
+Which countries formed the Axis powers in the Second World War?|Germany, Italy, Japan|Germany, Austria, Hungary|Germany, Italy, Spain
+Which event set off the First World War in 1914?|The assassination in Sarajevo|The sinking of the Titanic|The storming of the Bastille
+In which year did the Second World War begin?|1939|1933|1941
+In which year did the First World War begin?|1914|1918|1912
+Who was chancellor when the German Empire was founded in 1871?|Otto von Bismarck|Friedrich Ebert|Wilhelm II
+On which day does Germany celebrate German Unity?|3 October|9 November|17 June
+What was Germany's first parliamentary democracy called?|Weimar Republic|North German Confederation|Confederation of the Rhine
+Who was the first president of West Germany?|Theodor Heuss|Heinrich Lübke|Richard von Weizsäcker
+Who was the first chancellor of West Germany?|Konrad Adenauer|Ludwig Erhard|Willy Brandt
+Which German chancellor knelt in Warsaw in 1970?|Willy Brandt|Helmut Schmidt|Konrad Adenauer
+What was the Marshall Plan?|US aid to rebuild Europe|A military alliance against the Soviet Union|The plan to divide Berlin
+Which military alliance was founded in 1949?|NATO|Warsaw Pact|European Union
+Which organisation was founded in 1945 to keep the peace?|United Nations|League of Nations|NATO
+Which pharaoh became famous for his almost untouched tomb?|Tutankhamun|Ramesses II|Khufu
+Who was murdered on the Ides of March in 44 BC?|Julius Caesar|Augustus|Nero
+Which city was buried by Vesuvius in AD 79?|Pompeii|Carthage|Syracuse
+Whose tomb does the Terracotta Army guard?|The first emperor of China's|Genghis Khan's|Kublai Khan's
+Which was the last dynasty to rule China?|Qing|Ming|Han
+Who founded the Mongol Empire?|Genghis Khan|Attila|Kublai Khan
+Which war ended in 1975 with the fall of Saigon?|Vietnam War|Korean War|Gulf War
+Which crisis brought the world to the edge of nuclear war in 1962?|Cuban Missile Crisis|Berlin Blockade|Suez Crisis
+Which US president was shot in Dallas in 1963?|John F. Kennedy|Abraham Lincoln|Richard Nixon
+Who said “Ich bin ein Berliner” in Berlin in 1963?|John F. Kennedy|Ronald Reagan|Richard Nixon
+Who gave the “I have a dream” speech in 1963?|Martin Luther King|Malcolm X|Barack Obama
+Who spent 27 years in prison and then became president of South Africa?|Nelson Mandela|Desmond Tutu|Jacob Zuma
+Who led India to independence without violence?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi
+Who crowned himself Emperor of the French in 1804?|Napoleon Bonaparte|Louis XIV|Charlemagne
+Where did Napoleon lose his last battle in 1815?|Waterloo|Leipzig|Austerlitz
+Which French king was called the “Sun King”?|Louis XIV|Louis XVI|Henry IV
+Who was crowned emperor in Rome in the year 800?|Charlemagne|Otto the Great|Frederick Barbarossa
+Who invented printing with movable type in Europe?|Johannes Gutenberg|Martin Luther|Albrecht Dürer
+Who published the 95 Theses in 1517?|Martin Luther|John Calvin|Huldrych Zwingli
+Which plague killed about a third of Europeans in the 14th century?|The Black Death|Smallpox|Cholera
+Who first found the sea route to India around Africa?|Vasco da Gama|Christopher Columbus|Ferdinand Magellan
+Whose expedition was the first to sail around the whole world?|Ferdinand Magellan's|James Cook's|Francis Drake's
+What were the British women's rights campaigners around 1900 called?|Suffragettes|Amazons|Bluestockings
+In which year did women get the vote in Germany?|1918|1949|1871
+In which year was the Bastille stormed?|1789|1776|1815
+Which people built the city of Chichén Itzá?|The Maya|The Aztecs|The Inca
+Which people built Machu Picchu?|The Inca|The Maya|The Aztecs
+Which ship sank in 1912 after hitting an iceberg?|Titanic|Lusitania|Bismarck
+Who was the first person in space, in 1961?|Yuri Gagarin|Neil Armstrong|John Glenn
+Where were the first modern Olympic Games held in 1896?|Athens|Paris|London
+In which year did euro notes and coins arrive?|2002|1999|2001
+Which queen reigned over the United Kingdom for more than 70 years?|Elizabeth II|Victoria|Anne
+Until which year was Bonn the seat of the German parliament and government?|1999|1990|1994`],
+['nat','Nature & Animals',`
+Which animal is the largest fish in the world?|Whale shark|Great white shark|Blue whale
+Which is the largest bird in the world?|Ostrich|Emu|Albatross
+Which animal lays the largest eggs?|Ostrich|Emu|Crocodile
+Which mammal lays eggs?|Platypus|Bat|Hedgehog
+How many hearts does an octopus have?|3|1|2
+Which bird can fly backwards?|Hummingbird|Swallow|Woodpecker
+What do koalas eat almost exclusively?|Eucalyptus leaves|Bamboo|Grass
+Which group of animals does the frog belong to?|Amphibians|Reptiles|Fish
+Which is the largest animal in the world?|Blue whale|Sperm whale|African elephant
+Which is the fastest land animal?|Cheetah|Gazelle|Lion
+What is the change from caterpillar to butterfly called?|Metamorphosis|Mitosis|Mutation
+What do you call animals that only eat plants?|Herbivores|Carnivores|Omnivores
+Where do penguins live almost exclusively?|In the southern hemisphere|In the Arctic|In northern Europe
+How many stomach chambers does a cow have?|4|2|3
+What does a whale breathe with?|Lungs|Gills|Its skin
+Which conifer loses its needles in winter?|Larch|Spruce|Fir
+How do bats find their way in the dark?|With ultrasound echoes|With the earth's magnetic field|With their sense of smell
+Roughly how long is an elephant pregnant?|22 months|9 months|14 months
+Which of these animals is a marsupial?|Kangaroo|Sloth|Armadillo
+Which of these animals is not an insect?|Spider|Ant|Beetle
+How many legs does an insect have?|6|8|4
+What is the largest rainforest on earth called?|The Amazon rainforest|The Congo rainforest|The Borneo rainforest
+Which tree can grow over 100 metres tall?|Coast redwood|Baobab|Oak
+Which animal builds dams in rivers?|Beaver|Otter|Muskrat
+What is a male roe deer called?|Buck|Doe|Fawn
+What does a jellyfish not have?|A brain|Stinging cells|Tentacles
+Which of these plants is a grass?|Bamboo|Fern|Ivy
+Which of these fruits is a berry, botanically?|Banana|Strawberry|Raspberry
+Why do leaves turn colourful in autumn?|The green chlorophyll breaks down|They get too little water|The cold colours them
+What is plankton?|Tiny living things drifting in water|Algae on the sea floor|Fish eggs
+What is the largest coral reef on earth called?|Great Barrier Reef|Belize Barrier Reef|Red Sea Reef
+Which animal changes its colour to hide?|Chameleon|Iguana|Monitor lizard
+Which gas do plants take in for photosynthesis?|Carbon dioxide|Oxygen|Nitrogen
+Which flower is a symbol of the Netherlands?|Tulip|Rose|Daffodil
+Which animal hibernates?|Hedgehog|Fox|Squirrel
+What colour is an octopus's blood?|Blue|Red|Green
+Which animal is genetically closest to humans?|Chimpanzee|Gorilla|Orangutan`],
+['sci','Science',`
+What is the chemical symbol for gold?|Au|Ag|Go
+Which element has the symbol Fe?|Iron|Fluorine|Francium
+Which element comes first in the periodic table?|Hydrogen|Helium|Oxygen
+How many planets does our solar system have?|8|9|7
+Which body lost its status as a planet in 2006?|Pluto|Ceres|Eris
+Which planet is closest to the sun?|Mercury|Venus|Mars
+Which is the largest planet in the solar system?|Jupiter|Saturn|Neptune
+What does a barometer measure?|Air pressure|Temperature|Humidity
+What does the Richter scale measure?|The strength of earthquakes|Wind strength|Loudness
+Which blood type is the universal donor?|O negative|AB positive|A negative
+What carries oxygen in the blood?|Red blood cells|White blood cells|Platelets
+Which organ makes insulin?|Pancreas|Liver|Kidney
+Where is the smallest bone in the human body?|In the ear|In the hand|In the foot
+How many bones does an adult human have?|206|156|306
+Who described the law of gravity?|Isaac Newton|Galileo Galilei|Johannes Kepler
+Who founded the theory of evolution?|Charles Darwin|Gregor Mendel|Alexander von Humboldt
+Who was the first woman to win a Nobel Prize?|Marie Curie|Lise Meitner|Rosalind Franklin
+Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Robert Koch
+Who developed the theory of relativity?|Albert Einstein|Niels Bohr|Max Planck
+Roughly how fast is light?|300,000 km per second|30,000 km per second|3 million km per second
+Roughly how long does sunlight take to reach the earth?|8 minutes|8 seconds|8 hours
+What is an atomic nucleus made of?|Protons and neutrons|Electrons and protons|Only electrons
+Why is the sky blue?|Blue light is scattered more|It reflects the sea|The ozone layer is blue
+What mainly causes the tides?|The moon|The wind|The sun's warmth
+What is the galaxy we live in called?|Milky Way|Andromeda|Sombrero
+What does a light year measure?|A distance|A span of time|A brightness
+Roughly where is absolute zero?|-273 °C|-100 °C|-459 °C
+Which noble gas usually fills floating balloons?|Helium|Neon|Argon
+Which vitamin is missing in scurvy?|Vitamin C|Vitamin D|Vitamin B12
+Which vitamin does the body make with the help of sunlight?|Vitamin D|Vitamin C|Vitamin A
+What is measured in hertz?|Frequency|Power|Pressure
+In which unit is electrical resistance measured?|Ohm|Volt|Ampere
+How many chromosomes does a human normally have?|46|23|48
+Which organ filters the blood and makes urine?|Kidney|Liver|Spleen
+What is the hardest natural material?|Diamond|Granite|Quartz
+Which element is a diamond made of?|Carbon|Silicon|Calcium
+What do the angles in a triangle add up to?|180 degrees|360 degrees|90 degrees
+Which value is roughly the number pi?|3.14|2.72|1.62
+How many zeros does a billion have?|9|6|12
+Roughly how long does the moon take to go once around the earth?|About a month|About a week|About a year
+Which metal is liquid at room temperature?|Mercury|Lead|Tin
+Which gas makes up most of the air?|Nitrogen|Oxygen|Carbon dioxide
+What is the largest organ of the human body?|The skin|The liver|The lungs
+What is the smallest prime number?|2|1|3`],
+['food','Food & Drink',`
+Which plant is tequila made from?|Agave|Prickly pear|Sugar cane
+What is hummus mainly made of?|Chickpeas|Lentils|White beans
+Which spice is the most expensive in the world?|Saffron|Vanilla|Cardamom
+Which ingredient makes beer bitter?|Hops|Malt|Yeast
+What is the main ingredient of pesto genovese?|Basil|Parsley|Rocket
+What is matcha?|Powdered green tea|Roasted rice|Japanese coffee
+Which country does kimchi come from?|Korea|Japan|Thailand
+Which country does pho come from?|Vietnam|Thailand|Cambodia
+What is tofu made from?|Soybeans|Rice|Chickpeas
+Which country does Camembert come from?|France|Switzerland|Belgium
+Which country does Gouda come from?|The Netherlands|Belgium|Denmark
+What is a classic carpaccio made of?|Wafer-thin raw beef|Smoked salmon|Grilled vegetables
+Which country does the cold soup gazpacho come from?|Spain|Portugal|Mexico
+What is sake?|Japanese rice wine|Plum brandy|Green tea
+Which fruit is calvados distilled from?|Apples|Plums|Grapes
+What is rum made from?|Sugar cane|Potatoes|Barley
+Which spice gives curry powder its yellow colour?|Turmeric|Saffron|Paprika
+What is wasabi?|A hot kind of horseradish|Mustard made from seaweed|A chilli paste
+Which city does the Sachertorte come from?|Vienna|Salzburg|Budapest
+What is a ristretto?|An extra short espresso|An espresso with milk|A cold coffee
+On which fruit are the seeds on the outside?|Strawberry|Raspberry|Kiwi
+What is marzipan made from?|Almonds and sugar|Hazelnuts and honey|Coconut and cream
+What is dim sum?|Small Chinese bites|Japanese noodle soup|Korean barbecue
+What is tahini made from?|Sesame|Chickpeas|Peanuts
+What does “al dente” mean?|Cooked firm to the bite|Cooked soft|Raw
+Which grain is Scottish malt whisky made from?|Barley|Maize|Rye
+Where does the potato originally come from?|South America|North America|Europe
+Where does coffee originally come from?|Ethiopia|Brazil|Colombia
+What goes into a classic Roman carbonara?|Egg yolk and pecorino|Cream and ham|Tomatoes and bacon
+What is the Japanese dish of vegetables or prawns in batter called?|Tempura|Teriyaki|Sashimi
+What is sashimi?|Raw fish without rice|A rice roll with seaweed|Grilled eel
+Which country does cheese fondue come from?|Switzerland|Italy|Austria
+What does yeast do in a dough?|It makes it rise|It makes it sweet|It makes it crispy
+Where was bubble tea invented?|Taiwan|Japan|Thailand
+What is kombucha?|Fermented tea|Japanese beer|Coconut water
+Which country does paella come from?|Spain|Portugal|Italy
+Which nut is in Nutella?|Hazelnut|Walnut|Almond
+Which country does moussaka come from?|Greece|Italy|Spain`],
+['pop','Film & Music',`
+Which instrument usually has 88 keys?|Piano|Organ|Accordion
+Which composer was born in Bonn?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach
+Who composed “The Magic Flute”?|Mozart|Haydn|Beethoven
+Which country is the band ABBA from?|Sweden|Norway|Denmark
+Which city are the Beatles from?|Liverpool|London|Manchester
+Which film was the first in a language other than English to win Best Picture, in 2020?|Parasite|Roma|Amélie
+Which band sang “Bohemian Rhapsody”?|Queen|The Rolling Stones|Pink Floyd
+In which country did K-pop begin?|South Korea|Japan|China
+Who directed “Titanic” (1997)?|James Cameron|Steven Spielberg|Ridley Scott
+Which pill does Neo swallow in “The Matrix”?|The red one|The blue one|The green one
+Who sang “Purple Rain”?|Prince|Michael Jackson|David Bowie
+Which band released “The Dark Side of the Moon”?|Pink Floyd|Led Zeppelin|The Who
+Who played Jack in “Titanic”?|Leonardo DiCaprio|Brad Pitt|Matt Damon
+Which film won Best Picture at the 2024 Oscars?|Oppenheimer|Barbie|Poor Things
+Which series is about the chemistry teacher Walter White?|Breaking Bad|Ozark|Dexter
+In which small town is “Stranger Things” set?|Hawkins|Twin Peaks|Riverdale
+In which town is the German Netflix series “Dark” set?|Winden|Hawkins|Babylon
+Which Korean series became a worldwide Netflix hit in 2021?|Squid Game|Kingdom|Crash Landing on You
+Which singer toured the world with the “Eras Tour” in 2023?|Taylor Swift|Beyoncé|Adele
+Who composed “The Four Seasons”?|Antonio Vivaldi|Johann Sebastian Bach|Joseph Haydn
+Which part of Beethoven's 9th Symphony is the European anthem?|Ode to Joy|Für Elise|Moonlight Sonata
+Which famous composer went deaf during his life?|Beethoven|Mozart|Chopin
+Which film series begins with “A long time ago in a galaxy far, far away”?|Star Wars|Star Trek|Dune
+Who directed “Jurassic Park”?|Steven Spielberg|James Cameron|George Lucas
+Which studio made “Toy Story”?|Pixar|DreamWorks|Studio Ghibli
+Which studio made “Spirited Away”?|Studio Ghibli|Pixar|Toei Animation
+What is the most important music award in the USA called?|Grammy|Emmy|Tony
+What do you get an Emmy for?|Television|Music|Theatre
+In which city does a film festival award the Golden Bear?|Berlin|Cannes|Venice
+Which film festival awards the Palme d'Or?|Cannes|Venice|Berlin
+Which style of music began in Jamaica?|Reggae|Salsa|Samba
+Which country does the tango come from?|Argentina|Spain|Brazil
+Which rapper's real name is Marshall Mathers?|Eminem|50 Cent|Dr. Dre
+Which musical is about a masked man in the Paris opera house?|The Phantom of the Opera|Les Misérables|Cats
+Which opera did Georges Bizet write?|Carmen|Aida|Tosca
+Who was called the “King of Rock 'n' Roll”?|Elvis Presley|Chuck Berry|Little Richard
+What is the wizard in “The Lord of the Rings” called?|Gandalf|Merlin|Saruman
+Which instrument did Jimi Hendrix play?|Electric guitar|Drums|Bass
+Which music contest is held every year between European countries?|Eurovision Song Contest|Grammy Awards|MTV Music Awards`],
+['sport','Sports & Games',`
+In which sport do teams play for the Stanley Cup?|Ice hockey|Baseball|Basketball
+Which big tennis tournament is played on grass?|Wimbledon|French Open|US Open
+Which chess piece only moves diagonally?|Bishop|Rook|Knight
+Which chess piece can jump over others?|Knight|Bishop|Queen
+What is the chess move where king and rook move at once called?|Castling|Gambit|En passant
+How many pips does a die have in total?|21|18|24
+Roughly how long is a marathon?|42 km|21 km|50 km
+What is the Soviet video game with falling blocks called?|Tetris|Pac-Man|Pong
+How many holes does a normal golf course have?|18|9|12
+What is a “birdie” in golf?|One stroke under par|One stroke over par|A hole in one
+How many points is a touchdown worth?|6|3|7
+Which country has won the most football World Cups?|Brazil|Germany|Italy
+In which country was the 2022 football World Cup held?|Qatar|Russia|Saudi Arabia
+Which country won the 2022 football World Cup?|Argentina|France|Croatia
+Where were the 2024 Summer Olympics held?|Paris|Tokyo|Los Angeles
+Where will the 2028 Summer Olympics be held?|Los Angeles|Brisbane|Rome
+How many Grand Slam tournaments are there in tennis each year?|4|3|5
+What is a score of 40–40 called in tennis?|Deuce|Advantage|Set point
+What is the highest possible score in bowling?|300|200|250
+What colour is the jersey of the leader of the Tour de France?|Yellow|Green|Red
+How many players of a basketball team are on the court?|5|6|7
+Which swimmer has won the most Olympic gold medals?|Michael Phelps|Mark Spitz|Ian Thorpe
+Who holds the 100 metres world record?|Usain Bolt|Carl Lewis|Tyson Gay
+How long is one lap of a stadium running track?|400 m|200 m|500 m
+Which country does the board game Go come from?|China|Japan|Korea
+Which country does mahjong come from?|China|Japan|Vietnam
+Which company created Super Mario?|Nintendo|Sega|Sony
+In which game did the computer Deep Blue beat Garry Kasparov in 1997?|Chess|Go|Draughts
+What is the maximum number of rounds in a world title boxing fight?|12|10|15
+Which sport combines cross-country skiing and shooting?|Biathlon|Triathlon|Modern pentathlon
+What are the disciplines of a triathlon?|Swimming, cycling, running|Running, shooting, riding|Rowing, cycling, running
+In which city is Wembley Stadium?|London|Manchester|Liverpool
+Which club plays at the Camp Nou?|FC Barcelona|Real Madrid|Atlético Madrid
+What is a hat-trick in football?|Three goals by one player in a game|Three wins in a row|A goal from an overhead kick
+In which country were the modern rules of football written?|England|Italy|Brazil
+How many pins are there in bowling?|10|9|12
+How many cards are in a poker deck without jokers?|52|48|54`],
+['tech','Tech & Internet',`
+In which year was the first iPhone shown?|2007|2005|2009
+Which programming language is named after a comedy group?|Python|Ruby|Java
+How many bits are in a byte?|8|4|16
+Who founded Microsoft together with Paul Allen?|Bill Gates|Steve Jobs|Larry Page
+In which year was Google founded?|1998|1996|2001
+What does “PDF” stand for?|Portable Document Format|Personal Data File|Print Document Form
+What does “USB” stand for?|Universal Serial Bus|United System Board|Universal Signal Box
+Which country is the company behind TikTok from?|China|USA|South Korea
+What does “GPS” stand for?|Global Positioning System|General Position Service|Global Phone Signal
+Who invented the World Wide Web?|Tim Berners-Lee|Steve Wozniak|Bill Gates
+Which device did Alexander Graham Bell patent in 1876?|Telephone|Light bulb|Radio
+What does a browser cookie store?|Small bits of data from websites|Photos from your phone|The Wi-Fi password
+Which company made ChatGPT?|OpenAI|Google|Meta
+Which company makes GeForce graphics cards?|Nvidia|AMD|Intel
+What does “HTML” stand for?|Hypertext Markup Language|Hyperlink Text Mode Language|Home Tool Markup Language
+What does “CPU” stand for?|Central Processing Unit|Computer Power Unit|Central Program Utility
+Roughly how many gigabytes are in a terabyte?|1,000|100|10,000
+Which company owns YouTube?|Google|Meta|Amazon
+Who founded Amazon?|Jeff Bezos|Elon Musk|Larry Ellison
+What makes software open source?|Its source code is open|It only runs online|It is paid for by ads
+In which US state is Silicon Valley?|California|Washington|Texas
+What does “QR” stand for in QR code?|Quick Response|Quality Rate|Quick Read
+Which Chinese company builds phones and mobile networks and is under US sanctions?|Huawei|Xiaomi|Lenovo
+What is a “bug” in software?|A mistake|A virus|An update
+What does “VPN” stand for?|Virtual Private Network|Very Personal Node|Video Protocol Network
+Under which pseudonym was Bitcoin invented?|Satoshi Nakamoto|Hal Finney|Anonymous
+Which language does the word “robot” come from?|Czech|English|Japanese
+Which programming language runs in every web browser?|JavaScript|Java|C++
+What is “phishing”?|A scam to steal passwords|An attack on servers|Mass advertising emails
+What does the “G” in 5G stand for?|Generation|Gigahertz|Global
+What does “LED” stand for?|Light Emitting Diode|Low Energy Device|Light Electric Display
+Which company sells the Kindle e-reader?|Amazon|Apple|Sony
+In which year did Mark Zuckerberg found Facebook?|2004|2000|2008
+Which company owns Instagram?|Meta|Google|Snap
+Which company develops the Android operating system?|Google|Samsung|Microsoft`],
+['art','Art & Books',`
+Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Raphael
+Who painted “The Starry Night”?|Vincent van Gogh|Claude Monet|Paul Cézanne
+Who wrote “Romeo and Juliet”?|William Shakespeare|Christopher Marlowe|Charles Dickens
+Who wrote “Faust”?|Johann Wolfgang von Goethe|Friedrich Schiller|Gotthold Ephraim Lessing
+Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Botticelli
+In which museum does the Mona Lisa hang?|The Louvre|The Prado|The Uffizi
+Who wrote “The Little Prince”?|Antoine de Saint-Exupéry|Jules Verne|Victor Hugo
+Who created the detective Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe
+In which city was the Bauhaus founded in 1919?|Weimar|Dessau|Berlin
+Who painted “The Scream”?|Edvard Munch|Gustav Klimt|Egon Schiele
+Which artist painted famous soup cans?|Andy Warhol|Roy Lichtenstein|Keith Haring
+Who wrote “The Metamorphosis”?|Franz Kafka|Thomas Mann|Hermann Hesse
+Who wrote “Pippi Longstocking”?|Astrid Lindgren|Erich Kästner|Selma Lagerlöf
+Who wrote “The Neverending Story”?|Michael Ende|Cornelia Funke|Otfried Preußler
+What is Klimt's famous painting with lots of gold leaf called?|The Kiss|The Embrace|The Dream
+Who wrote “The Sorrows of Young Werther”?|Goethe|Schiller|Heine
+Who painted “Girl with a Pearl Earring”?|Johannes Vermeer|Rembrandt|Rubens
+What is Picasso's style with angular, broken-up forms called?|Cubism|Impressionism|Expressionism
+Who wrote “1984”?|George Orwell|Aldous Huxley|Ray Bradbury
+Who wrote “The Tin Drum”?|Günter Grass|Heinrich Böll|Siegfried Lenz
+Who wrote “Steppenwolf”?|Hermann Hesse|Thomas Mann|Stefan Zweig
+Who wrote “Buddenbrooks”?|Thomas Mann|Theodor Fontane|Heinrich Mann
+Who wrote “War and Peace”?|Leo Tolstoy|Fyodor Dostoevsky|Anton Chekhov
+Who wrote “Don Quixote”?|Miguel de Cervantes|Lope de Vega|Gabriel García Márquez
+Who wrote “One Hundred Years of Solitude”?|Gabriel García Márquez|Isabel Allende|Jorge Luis Borges
+Which painter is known for his water lily paintings?|Claude Monet|Édouard Manet|Paul Gauguin
+Which street artist keeps their identity secret?|Banksy|Keith Haring|Shepard Fairey
+Who made the sculpture “The Thinker”?|Auguste Rodin|Michelangelo|Constantin Brâncuși
+Which architect designed the Sagrada Família in Barcelona?|Antoni Gaudí|Le Corbusier|Frank Gehry
+In which city is Frank Gehry's Guggenheim Museum?|Bilbao|Madrid|Barcelona
+Who painted “Guernica”?|Pablo Picasso|Salvador Dalí|Joan Miró
+Which surrealist painted melting clocks?|Salvador Dalí|René Magritte|Max Ernst
+What is the epic about Odysseus's long journey home called?|The Odyssey|The Iliad|The Aeneid
+Who wrote “The Robbers”?|Friedrich Schiller|Goethe|Lessing
+Who collected the best-known German folk tales?|The Brothers Grimm|Hans Christian Andersen|Wilhelm Hauff
+Who wrote “The Little Mermaid”?|Hans Christian Andersen|The Brothers Grimm|Charles Perrault
+Which novel begins with “Call me Ishmael”?|Moby-Dick|Treasure Island|Robinson Crusoe
+Who wrote “Pride and Prejudice”?|Jane Austen|Charlotte Brontë|Virginia Woolf
+What is the style around 1900 with flowing ornaments called?|Art Nouveau|Baroque|Bauhaus`],
 ];
 
 
@@ -454,7 +454,7 @@ function qRound(){
 function quizState(){const g=qRound();return g&&qPhase(g,Date.now()).ph!=='end'?{ph:'q',by:g.by,mine:!!g.mine}:null;}
 function qPlayers(g){
   const L=[],inG=g&&g.ph!=='gen';
-  if(qOpen)L.push({peer:myPeer(),n:me().name||'Ich',l:me().look,a:inG&&qMy.id===g.id?qMy.a:{},me:true});
+  if(qOpen)L.push({peer:myPeer(),n:me().name||'Me',l:me().look,a:inG&&qMy.id===g.id?qMy.a:{},me:true});
   qFriends().forEach(p=>{const z=p.presence.qz;if(!z||typeof z!=='object')return;if(inG&&z.id!==g.id)return;
     L.push({peer:p.peer,n:str(p.presence.n,14)||'Friend',l:cleanLook(p.presence.l),a:inG?qAns(z.a):{}});});
   // friends who left during the round still count in its results
@@ -476,21 +476,21 @@ let qGenAvg=(()=>{try{const v=+localStorage.getItem('garden-quiz-gen');return v>
 function qGenLearn(ms){if(!(ms>500&&ms<40000))return;qGenAvg=Math.round(qGenAvg*.6+ms*.4);try{localStorage.setItem('garden-quiz-gen',String(qGenAvg));}catch(e){}}
 function qGenPaint(){const b=document.getElementById('qGenBar');if(!b)return;const g=qRound();if(!g||g.ph!=='gen')return;
   const el_=Date.now()-g.at,k=1-Math.exp(-1.7*el_/qGenAvg),p=Math.min(.96,k);b.style.width=(p*100).toFixed(1)+'%';
-  const left=Math.max(0,Math.ceil((qGenAvg-el_)/1000)),t=document.getElementById('qGenT');if(t)t.textContent=left>0?'noch etwa '+left+' Sek.':'gleich fertig …';}
+  const left=Math.max(0,Math.ceil((qGenAvg-el_)/1000)),t=document.getElementById('qGenT');if(t)t.textContent=left>0?'about '+left+' s left':'almost done …';}
 setInterval(qGenPaint,120);
 function qNew(ph,top,qs,ck){const now=Date.now();qMine={id:'q'+now.toString(36)+Math.random().toString(36).slice(2,5),ph,top,ck:ck||'',by:(me().name||'Friend').slice(0,14),t0:ph==='play'?now+Q_LEAD:0,qs:qs||[],cut:[],at:now};qErr='';qPub();qTick();}
 function qCanStart(){return qOpen&&!qOpenRounds(Date.now()).length;}
-function qStartCat(cat){if(!qCanStart())return;Sfx.click();qNew('play',QCAT_NAME[cat]||'Gemischt',qPick(cat),cat);}
+function qStartCat(cat){if(!qCanStart())return;Sfx.click();qNew('play',QCAT_NAME[cat]||'Mixed',qPick(cat),cat);}
 async function qStartTopic(t){
   t=String(t||'').trim().slice(0,60);if(!t)return;
-  if(!qCanStart()){qErr='Gerade läuft noch eine Runde. Warte, bis sie fertig ist.';qRender(true);return;}
-  const make=window.__quiz&&window.__quiz.make;if(!make){qErr='Eigene Themen gehen hier gerade nicht. Nimm eine Kategorie.';qRender(true);return;}
+  if(!qCanStart()){qErr='A round is still running. Wait until it’s over.';qRender(true);return;}
+  const make=window.__quiz&&window.__quiz.make;if(!make){qErr='Your own topics don’t work here right now. Pick a category.';qRender(true);return;}
   Sfx.click();qNew('gen',t);const id=qMine.id;
-  const r=await Promise.race([make({topic:t,level:'mittel',n:Q_N,avoid:qAsked.slice(-15)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
+  const r=await Promise.race([make({topic:t,level:'medium',n:Q_N,avoid:qAsked.slice(-15)}),new Promise(f=>setTimeout(()=>f({error:'slow'}),Q_GEN))]);
   if(!qMine||qMine.id!==id)return;
   const ok=x=>x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(v=>String(v).trim())&&new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===3&&Number.isInteger(x.a)&&x.a>=0&&x.a<3;
   const all=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok);const fresh=all.filter(x=>{const h=qHash(x.q.trim());return !qSeen.includes(h)&&!qAsked.some(a=>qHash(a)===h);});const qs=(fresh.length>=4?fresh:all).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
-  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'Eigene Themen sind für heute aufgebraucht. Nimm eine Kategorie.':why==='auth'?'Deine Anmeldung ist abgelaufen. Lade die Seite neu, dann klappt es.':why==='net'||why==='slow'?'Keine Verbindung zum Fragen-Server. Nochmal versuchen.':'Zu „'+t+'“ kamen gerade keine Fragen. Nochmal versuchen oder eine Kategorie nehmen.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
+  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'No more own topics today. Pick a category.':why==='auth'?'Your sign-in has expired. Reload the page and try again.':why==='net'||why==='slow'?'Can’t reach the question server. Try again.':'No questions came back for “'+t+'”. Try again or pick a category.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
   qs.forEach(q=>qAsked.push(q[0]));try{localStorage.setItem('garden-quiz-asked',JSON.stringify(qAsked.slice(-150)));}catch(e){}
   qGenLearn(Date.now()-qMine.at);
   qMine.qs=qs;qMine.ph='play';qMine.t0=Date.now()+Q_LEAD;qPub();qTick();
@@ -534,7 +534,7 @@ function qTick(){
     qRender();}
   const show=!qOpen&&scene==='house'&&g&&!g.mine&&g.ph==='play'&&qPhase(g,now).ph!=='end';
   if(qJoin.hidden===!!show)qJoin.hidden=!show;
-  if(show){const tx=`Quiz läuft bei ${g.by}: mitmachen`;if(qJoin.textContent!==tx)qJoin.textContent=tx;}
+  if(show){const tx=`${g.by} is running a quiz: join`;if(qJoin.textContent!==tx)qJoin.textContent=tx;}
 }
 setInterval(qTick,100);
 
@@ -564,7 +564,7 @@ function qRender(force){
     for(let k=0;k<g.qs.length;k++)info.appendChild(el('i',k<P.i||(k===P.i&&P.ph==='rev')?'done':k===P.i?'now':''));});
   bar.hidden=P.ph!=='q';
   if(P.ph==='q'){bar.style.setProperty('--w',(100*P.left/Q_T).toFixed(1)+'%');bar.classList.toggle('low',P.left<3500);}
-  if(P.ph==='count'){pop(board,String(Math.ceil(P.left/1000)));keyed(opts,'',()=>{});keyed(lobby,'c'+g.id,()=>lobby.appendChild(el('div','qnote',g.mine?'Gleich geht’s los':`${g.by} hat „${g.top}“ gestartet`)));}
+  if(P.ph==='count'){pop(board,String(Math.ceil(P.left/1000)));keyed(opts,'',()=>{});keyed(lobby,'c'+g.id,()=>lobby.appendChild(el('div','qnote',g.mine?'Starting in a moment':`${g.by} started “${g.top}”`)));}
   else if(P.ph==='q'||P.ph==='rev'){
     const q=g.qs[P.i],joined=qMy.id===g.id,x=joined&&qMy.a[P.i],mine=x?x[0]:-1;
     pop(board,q[0]);
@@ -575,26 +575,26 @@ function qRender(force){
         b.onclick=()=>qAnswer(i);opts.appendChild(b);});});
     // one quiet line: saved, who we wait for, right or wrong
     let fb='',fc='';
-    if(P.ph==='q'&&x){const wait=players.filter(p=>!p.gone&&!p.me&&!p.a[P.i]).map(p=>p.n);fb=wait.length?'Warte auf '+wait.slice(0,3).join(', '):'';fc='wait';}
-    else if(P.ph==='rev'){if(x&&x[0]===q[2]){fb='Richtig  +'+(100+Math.round(50*clamp(1-x[1]/Q_T,0,1)));fc='ok';}else{fb=x?'Leider falsch':'Zu spät';fc='bad';}}
+    if(P.ph==='q'&&x){const wait=players.filter(p=>!p.gone&&!p.me&&!p.a[P.i]).map(p=>p.n);fb=wait.length?'Waiting for '+wait.slice(0,3).join(', '):'';fc='wait';}
+    else if(P.ph==='rev'){if(x&&x[0]===q[2]){fb='Right  +'+(100+Math.round(50*clamp(1-x[1]/Q_T,0,1)));fc='ok';}else{fb=x?'Wrong':'Too late';fc='bad';}}
     keyed(lobby,'fb|'+fc+fb,()=>{if(fb)lobby.appendChild(el('div','qfb '+fc,fb));});
   } else {
     keyed(opts,'',()=>{});
     const ended=P.ph==='end'&&g,gen=P.ph==='gen';let rank=[];
     if(ended)rank=players.map(p=>({p,s:qScore(g,p.a,upto)})).sort((a,b)=>b.s-a.s);
     const tie=rank.length>1&&rank[0].s===rank[1].s;
-    pop(board,gen?`„${g.top}“`:ended?(tie?'Unentschieden':rank.length?(rank[0].p.me?'Du gewinnst':`${rank[0].p.n} gewinnt`):'Fertig'):'Was spielen wir?');
+    pop(board,gen?`“${g.top}”`:ended?(tie?'Draw':rank.length?(rank[0].p.me?'You win':`${rank[0].p.n} wins`):'Done'):'What shall we play?');
     keyed(lobby,['L',gen?g.id:'',ended?g.id+rank.map(r=>r.p.peer+r.s).join():'',qErr,qOwn?1:0].join('|'),(v,f)=>{
-      if(gen){lobby.appendChild(el('div','qnote',g.mine?'Die Fragen werden geschrieben …':`${g.by} hat ein Thema ausgesucht …`));
+      if(gen){lobby.appendChild(el('div','qnote',g.mine?'Writing the questions …':`${g.by} picked a topic …`));
         const bar=el('div','qgen'),fill=el('i');fill.id='qGenBar';bar.appendChild(fill);lobby.appendChild(bar);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();
-        if(g.mine){const c=el('button','qlink','Abbrechen');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
-      if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'Du':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
-      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Nochmal':'Los geht’s');go.type='button';go.onclick=()=>qStartCat(again);lobby.appendChild(go);
+        if(g.mine){const c=el('button','qlink','Cancel');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
+      if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'You':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
+      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>qStartCat(again);lobby.appendChild(go);
       const C=el('div','qchips');
       Q_CATS.forEach(([k,n])=>{if(k==='mix')return;const b=el('button','qt');b.type='button';b.style.setProperty('--bg',QCOL[k][0]);b.style.setProperty('--fg',QCOL[k][1]);const im=el('img');im.src=qIcon(k);im.alt='';b.appendChild(im);b.appendChild(el('span','',n));b.onclick=()=>qStartCat(k);C.appendChild(b);});
-      const own=el('button','own',qOwn?'×':'Eigenes Thema …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);
+      const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);
       lobby.appendChild(C);
-      if(qOwn){const row=el('div','row'),inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Thema eintippen';inp.value=v;inp.setAttribute('aria-label','Eigenes Thema');
+      if(qOwn){const row=el('div','row'),inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Type a topic';inp.value=v;inp.setAttribute('aria-label','Your own topic');
         const b=el('button','btn dark','Los');b.type='button';b.onclick=()=>qStartTopic(inp.value);inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});
         row.appendChild(inp);row.appendChild(b);lobby.appendChild(row);setTimeout(()=>{if(qOwn&&!f)inp.focus();},0);if(f)inp.focus();}
       if(qErr)lobby.appendChild(el('div','qnote',qErr));
@@ -629,7 +629,7 @@ function qDrawStage(g,P,players,upto){
   const names=document.getElementById('qNames');
   const nk=players.map((p,i)=>p.peer+':'+p.n+':'+(p.me?1:0)+':'+(play?sc[i]:'')).join(',');
   if(names.dataset.k!==nk){names.dataset.k=nk;names.innerHTML='';
-    players.forEach((p,i)=>{const d=document.createElement('div');d.textContent=p.me?'Du':p.n;if(play){const b=document.createElement('b');b.textContent=sc[i];d.appendChild(b);}names.appendChild(d);});}
+    players.forEach((p,i)=>{const d=document.createElement('div');d.textContent=p.me?'You':p.n;if(play){const b=document.createElement('b');b.textContent=sc[i];d.appendChild(b);}names.appendChild(d);});}
 }
 // whoever wins gets confetti over the whole screen
 const qConf=document.getElementById('qConf'),qcx=qConf.getContext('2d');let qBits=[];

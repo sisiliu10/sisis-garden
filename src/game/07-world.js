@@ -118,7 +118,7 @@ function peopleAt(key){return allPeers().filter(p=>!p.isMe&&p.presence&&p.presen
 /* ================= the community island: everyone leaves one small thing ================= */
 const IW=232,IH=200,ISL={cx:116,cy:92,rx:98,ry:62},JET={x0:108,x1:124,y0:146,y1:196},LH={x:188,y:58};
 let IX=0,IY=0,isleItems=[],isleMine=[],isleLoaded=0,isleBusy=false,isleSig='',isleBg=null,isleT=0;
-const ISLE_K=[['flower','Blume'],['tulip','Tulpe'],['stone','Steine'],['lantern','Laterne'],['shell','Muschel'],['mushroom','Pilz']];
+const ISLE_K=[['flower','Flower'],['tulip','Tulip'],['stone','Stones'],['lantern','Lantern'],['shell','Shell'],['mushroom','Mushroom']];
 const ISLE_DAY=3;
 function isleOrigin(){IX=Math.floor((W-IW)/2);IY=Math.max(46,Math.floor((H-IH)/2));}
 window.__isle=(x,y)=>{isleOrigin();return [(IX+x)*S,(IY+y)*S];}; // automated checks: a spot on the island on the screen
@@ -136,7 +136,7 @@ function isleFree(x,y){
 }
 function cleanIsle(it,n,mine){if(!it||typeof it!=='object')return null;const k=ISLE_K.some(q=>q[0]===it.k)?it.k:null;if(!k)return null;
   const x=Math.round(num(it.x,-1)),y=Math.round(num(it.y,-1));if(!isleShape(x,y,.95))return null;
-  return {k,x,y,t:num(it.t,0),n:str(it.n,14)||n||'Jemand',c:Math.abs(Math.round(num(it.c,0)))%4,mine:!!mine};}
+  return {k,x,y,t:num(it.t,0),n:str(it.n,14)||n||'Someone',c:Math.abs(Math.round(num(it.c,0)))%4,mine:!!mine};}
 async function loadIsle(){
   if(isleBusy||!window.__isle)return;isleBusy=true;
   try{const rows=await window.__isle.load();if(Array.isArray(rows)){const out=[],mine=[];
@@ -153,16 +153,16 @@ function isleSpot(){
 }
 async function isleDrop(k){
   isleM.classList.remove('show');
-  if(!myId||!window.__isle){toast('Melde dich an, dann kannst du etwas hinlegen.',2600);return;}
-  if(!isleLeft()){toast('Für heute hast du genug hingelegt. Morgen wieder.',2600);return;}
-  const sp=isleSpot();if(!sp){toast('Hier ist kein Platz. Geh ein Stück weiter.',2400);return;}
-  const it={k,x:sp[0],y:sp[1],t:Date.now(),n:(me().name||'Jemand').slice(0,14),c:Math.floor(Math.random()*4)};
+  if(!myId||!window.__isle){toast('Sign in to leave something here.',2600);return;}
+  if(!isleLeft()){toast('That’s enough for today. More tomorrow.',2600);return;}
+  const sp=isleSpot();if(!sp){toast('No room here. Walk on a little.',2400);return;}
+  const it={k,x:sp[0],y:sp[1],t:Date.now(),n:(me().name||'Someone').slice(0,14),c:Math.floor(Math.random()*4)};
   const c=cleanIsle(it,'',true);if(!c)return;
   isleItems.push(c);isleMine.push(c);isleHudTxt();
   for(let i=0;i<8;i++)spawn({kind:'spark',x:c.x+(Math.random()*10-5),y:c.y-2-Math.random()*6,vy:-8-Math.random()*6,life:.6});
   try{Sfx.grow();}catch(e){}
   const ok=await window.__isle.save(isleMine.slice(-60).map(i=>({k:i.k,x:i.x,y:i.y,t:i.t,n:i.n,c:i.c})));
-  if(!ok){toast('Konnte nicht speichern. Prüf deine Verbindung.',3000);isleItems=isleItems.filter(i=>i!==c);isleMine=isleMine.filter(i=>i!==c);isleHudTxt();return;}
+  if(!ok){toast('Couldn’t save. Check your connection.',3000);isleItems=isleItems.filter(i=>i!==c);isleMine=isleMine.filter(i=>i!==c);isleHudTxt();return;}
   syncRoom();
 }
 function enterIsland(){
@@ -186,7 +186,7 @@ function isleUpdate(dt,t){
   if(av.y>JET.y1-3&&onJetty(av.x,av.y-2)){exitIsland();return;}
   const canDrop=!av.moving&&!av.target&&isleShape(av.x,av.y,.96)&&!!isleSpot()&&isleLeft()>0&&!!myId;
   const gd=gxDoorNear();
-  if(gd&&!av.moving)setPrompt(GX_DOOR[gd].n,'E');else if(isleNearExit())setPrompt('Zurück zum Garten','↓');else if(canDrop)setPrompt('Etwas hinlegen','E');else setPrompt(null);
+  if(gd&&!av.moving)setPrompt(GX_DOOR[gd].n,'E');else if(isleNearExit())setPrompt('Back to the garden','↓');else if(canDrop)setPrompt('Leave something','E');else setPrompt(null);
   // someone placed something: fetch the new state right away; otherwise look again every 20 s
   let sig='';roomPeers().forEach(p=>{if(!p.isMe&&p.presence&&p.presence.s==='i')sig+=p.peer+':'+(p.presence.il||0)+',';});
   if(sig!==isleSig){const grew=isleSig&&sig.length>=isleSig.length;isleSig=sig;if(grew)loadIsle();}
@@ -194,7 +194,7 @@ function isleUpdate(dt,t){
 }
 function islePointer(lx,ly){
   const it=isleItems.slice().reverse().find(i=>Math.abs(i.x-lx)<6&&ly>i.y-10&&ly<i.y+3);
-  if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' von '+(it.mine?'dir':it.n)+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',2600);return;}
+  if(it){const nm=(ISLE_K.find(q=>q[0]===it.k)||['',''])[1],d=new Date(it.t);toast(nm+' from '+(it.mine?'you':it.n)+', '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),2600);return;}
   {const gd=gxDoorAt(lx,ly);if(gd){const d=GX_DOOR[gd];if(gxDoorNear()===gd){sailTo(gd);return;}av.target={x:d.x,y:d.y,onArrive:()=>sailTo(gd)};return;}}
   if(onJetty(lx,ly)&&ly>176){av.target={x:116,y:JET.y1};return;}
   let tx=lx,ty=ly;if(isleBlocked(tx,ty)){for(let k=1;k<=12;k++){const x=ISL.cx+(lx-ISL.cx)*(1-k/14),y=ISL.cy+(ly-ISL.cy)*(1-k/14);if(!isleBlocked(x,y)){tx=x;ty=y;break;}}}
@@ -268,12 +268,12 @@ function renderIsland(t){
 function islandSparkTick(dt){parts.forEach(q=>{if(q.kind==='spark'){q.age+=dt;q.y+=q.vy*dt;}});parts=parts.filter(q=>q.age<q.life);}
 
 /* counter on the island */
-const isleHud=document.createElement('div');isleHud.id='isleHud';isleHud.hidden=true;isleHud.innerHTML='<div class="ih1">Ideen-Insel</div><div class="ih2" id="isleN"></div>';document.body.appendChild(isleHud);
-function isleHudTxt(){const el=document.getElementById('isleN');if(!el)return;const n=isleItems.length;el.textContent=n===1?'1 Sache liegt hier':n?n+' Sachen liegen hier':'';}
+const isleHud=document.createElement('div');isleHud.id='isleHud';isleHud.hidden=true;isleHud.innerHTML='<div class="ih1">Idea Island</div><div class="ih2" id="isleN"></div>';document.body.appendChild(isleHud);
+function isleHudTxt(){const el=document.getElementById('isleN');if(!el)return;const n=isleItems.length;el.textContent=n===1?'1 thing is here':n?n+' things are here':'';}
 
 /* picker: what to leave here */
 const isleM=document.createElement('div');isleM.className='modal';isleM.id='isleM';
-isleM.innerHTML='<div class="panel ipanel"><div class="askt">Was legst du hier hin?</div><div class="ipick" id="iPick"></div><p class="ileft" id="iLeft"></p><button class="gclose" id="iNo" type="button">Abbrechen</button></div>';
+isleM.innerHTML='<div class="panel ipanel"><div class="askt">What do you leave here?</div><div class="ipick" id="iPick"></div><p class="ileft" id="iLeft"></p><button class="gclose" id="iNo" type="button">Cancel</button></div>';
 document.body.appendChild(isleM);
 (function(){const box=isleM.querySelector('#iPick');ISLE_K.forEach(([k,l],i)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;
   const c=document.createElement('canvas');c.width=16;c.height=14;const keep=X;X=c.getContext('2d');drawIsleThing(k,8,13,i%4===0?0:i%4,0,0);X=keep;pxCanvas(c);
@@ -282,10 +282,10 @@ isleM.querySelector('#iNo').onclick=()=>isleM.classList.remove('show');
 let isleOpenT=0;
 isleM.addEventListener('click',e=>{if(e.target===isleM&&performance.now()-isleOpenT>600)isleM.classList.remove('show');});
 function openIslePick(){
-  if(!myId){toast('Melde dich an, dann kannst du etwas hinlegen.',2600);return;}
-  const left=isleLeft();if(!left){toast('Für heute hast du genug hingelegt. Morgen wieder.',2600);return;}
-  if(!isleSpot()){toast('Hier ist kein Platz. Geh ein Stück weiter.',2400);return;}
-  document.getElementById('iLeft').textContent=left===1?'Heute geht noch eins.':'Heute gehen noch '+left+'.';
+  if(!myId){toast('Sign in to leave something here.',2600);return;}
+  const left=isleLeft();if(!left){toast('That’s enough for today. More tomorrow.',2600);return;}
+  if(!isleSpot()){toast('No room here. Walk on a little.',2400);return;}
+  document.getElementById('iLeft').textContent=left===1?'One more today.':'Today: '+left+' more.';
   isleOpenT=performance.now();isleM.classList.add('show');
 }
 
@@ -317,7 +317,7 @@ function islandSprite(gd,big){
 function renderMap(soft){
   const sea=document.getElementById('mapSea');if(!sea)return;
   const gs=mapGardens(),on=globalOnline();
-  document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'Nur du online':'';
+  document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'Only you online':'';
   const sig=gs.map(gd=>gd.id+':'+peopleAt(keyOf(gd.id)).length+':'+Math.round(gardenAvg(gd.data)/10)).join('|')+'#'+peopleAt('isle').length+':'+isleItems.length+':'+(visiting?visiting.id:'')+scene+':'+sea.clientWidth;
   if(soft&&sea.dataset.sig===sig)return;sea.dataset.sig=sig;sea.innerHTML='';
   const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}
@@ -326,17 +326,17 @@ function renderMap(soft){
   const place=(el,x,y)=>{el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';sea.appendChild(el);};
   const mk=(name,sprite,count,cls,onTap,sub)=>{const b=document.createElement('button');b.type='button';b.className='isl '+(cls||'');b.appendChild(sprite);
     const n=document.createElement('span');n.className='in';n.textContent=name;b.appendChild(n);
-    if(count>0){const o=document.createElement('span');o.className='io';o.textContent=count;o.title=count+' gerade da';n.appendChild(o);}
+    if(count>0){const o=document.createElement('span');o.className='io';o.textContent=count;o.title=count+' here now';n.appendChild(o);}
     if(sub){const s=document.createElement('span');s.className='is';s.textContent=sub;b.appendChild(s);}
     b.onclick=onTap;return b;};
   const isleN=peopleAt('isle').length+(scene==='island'?1:0);
-  place(mk('Ideen-Insel',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 Sache':isleItems.length+' Sachen'):''),sx,sy);
+  place(mk('Idea Island',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 thing':isleItems.length+' things'):''),sx,sy);
   let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
       const a=-Math.PI/2+2*Math.PI*(j+.5)/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
       const x=clamp(sx+Math.cos(a)*rx,46,Wd-46),y=sy+Math.sin(a)*ry;
       const mine=gd.id===myId,here=scene!=='island'&&((mine&&!visiting)||(visiting&&visiting.id===gd.id));
       const cnt2=peopleAt(keyOf(gd.id)).length+(here?1:0);
-      place(mk(mine?'Du':gd.data.name,islandSprite(gd,false),cnt2,here?'here':'',()=>{mapM.classList.remove('show');
+      place(mk(mine?'You':gd.data.name,islandSprite(gd,false),cnt2,here?'here':'',()=>{mapM.classList.remove('show');
         if(mine){if(visiting)goHome();else if(scene!=='garden')goScene('garden');}
         else if(visiting&&visiting.id===gd.id){if(scene!=='garden')goScene('garden');}
         else{visit(gd);toast('Welcome to '+gd.data.name+"'s garden 🌱",2600);}}),x,y);}});

@@ -69,7 +69,7 @@ mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="22" height="16" shape-rendering
 const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
   island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-[['garden','Garten'],['island','Ideen-Insel']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
+[['garden','Garden'],['island','Idea Island']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();}; // the drawn world map (07-worldmap.js)
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
@@ -432,7 +432,7 @@ function bookEl(bk,big){
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
-  if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' Sterne');el.appendChild(tg);}
+  if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' stars');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
 // titles on drawn covers: whole-pixel font sizes only (sharp pixel font), and small enough that no word is cut in two
@@ -515,10 +515,10 @@ function renderBook(bk,own,list){
   else if(!bk.dsTried||Date.now()-bk.dsTried>60000){ds.textContent='Looking up a short description…';ds.classList.add('wait');r.appendChild(ds);setTimeout(()=>describeBook(bk),0);}
   else{ds.textContent='No description found for this book yet.';ds.classList.add('wait');r.appendChild(ds);}
   const meta=document.createElement('div');meta.className='au';
-  meta.textContent=bk.sh==='read'?(bk.dr?'Finished '+new Date(bk.dr).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'Read'):bk.da?(bk.sh==='currently-reading'?'Reading since ':'Added ')+new Date(bk.da).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'';
+  meta.textContent=bk.sh==='read'?(bk.dr?'Finished '+new Date(bk.dr).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'Read'):bk.da?(bk.sh==='currently-reading'?'Reading since ':'Added ')+new Date(bk.da).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
   if(meta.textContent)r.appendChild(meta);
   if(bk.sh==='read'){const st=document.createElement('div');st.className='st';
-    for(let i=1;i<=5;i++){const sp=document.createElement('span');sp.className='pxst'+(i<=bk.ra?'':' off');sp.title=i+(i===1?' Stern':' Sterne');if(own)sp.onclick=()=>{bk.ra=bk.ra===i?0:i;saveBooks();renderBooks();};st.appendChild(sp);}
+    for(let i=1;i<=5;i++){const sp=document.createElement('span');sp.className='pxst'+(i<=bk.ra?'':' off');sp.title=i+(i===1?' Stern':' stars');if(own)sp.onclick=()=>{bk.ra=bk.ra===i?0:i;saveBooks();renderBooks();};st.appendChild(sp);}
     r.appendChild(st);
     const gt=document.createElement('div');gt.className='bkgen';
     [[1,'Fiction'],[2,'Non-fiction']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.className=(bk.fi===2?2:1)===v?'on':'';b.disabled=!own;

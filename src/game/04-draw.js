@@ -1,11 +1,11 @@
-/* ================= Montagsmaler =================
+/* ================= Doodle Guess =================
    Everyone draws once on a small pixel canvas; the others guess the word. The drawer's device checks the guesses
    (the word never leaves it until the turn is over). The starter ends a turn early once everyone has it. */
-const DRAW_WORDS='SONNE HAUS BAUM KATZE HUND FISCH AUTO FAHRRAD BLUME APFEL BANANE PIZZA EIS HERZ STERN MOND WOLKE SCHIFF FLUGZEUG RAKETE SCHNEEMANN BRILLE HUT SCHUH UHR SCHLÜSSEL BUCH LAMPE STUHL BETT GITARRE KUCHEN KERZE GESCHENK BALLON DRACHE SCHMETTERLING SPINNE SCHNECKE ENTE PINGUIN ELEFANT GIRAFFE SCHLANGE KRONE BURG LEUCHTTURM BERG VULKAN INSEL PALME KAKTUS PILZ KIRSCHE ERDBEERE KAROTTE BREZEL TASSE ZAHNBÜRSTE REGENSCHIRM BRIEF HANDY KAMERA AMPEL ZUG ANKER BRÜCKE ZELT LAGERFEUER REGENBOGEN BLITZ SCHNEEFLOCKE GEIST ROBOTER EINHORN KROKODIL HASE MAUS EULE BIENE IGEL WAL QUALLE TOMATE DONUT HAMBURGER GLÜHBIRNE KOPFHÖRER SOCKE RUCKSACK SCHERE KAKTUS SCHAUKEL'.split(' ');
+const DRAW_WORDS='SUN,HOUSE,TREE,CAT,DOG,FISH,CAR,BICYCLE,FLOWER,APPLE,BANANA,PIZZA,ICE CREAM,HEART,STAR,MOON,CLOUD,SHIP,PLANE,ROCKET,SNOWMAN,GLASSES,HAT,SHOE,CLOCK,KEY,BOOK,LAMP,CHAIR,BED,GUITAR,CAKE,CANDLE,PRESENT,BALLOON,KITE,BUTTERFLY,SPIDER,SNAIL,DUCK,PENGUIN,ELEPHANT,GIRAFFE,SNAKE,CROWN,CASTLE,LIGHTHOUSE,MOUNTAIN,VOLCANO,ISLAND,PALM TREE,CACTUS,MUSHROOM,CHERRY,STRAWBERRY,CARROT,PRETZEL,CUP,TOOTHBRUSH,UMBRELLA,LETTER,PHONE,CAMERA,TRAFFIC LIGHT,TRAIN,ANCHOR,BRIDGE,TENT,CAMPFIRE,RAINBOW,LIGHTNING,SNOWFLAKE,GHOST,ROBOT,UNICORN,CROCODILE,RABBIT,MOUSE,OWL,BEE,HEDGEHOG,WHALE,JELLYFISH,TOMATO,DONUT,HAMBURGER,LIGHT BULB,HEADPHONES,SOCK,BACKPACK,SCISSORS,SWING'.split(',');
 const DRAW_PAL=['#fffdf7','#1d1238','#e8506c','#f2a33a','#f2c94c','#3f9a4a','#4f7fe0','#8a4fc0','#8a5a2a','#f49ab8'];
 const D_GW=32, D_GH=24, D_T=75000, D_R=4500, D_LEAD=3000;
 let dOpen=false, dMy={id:'',c:null,n:{},ok:{},w:{},gs:[]}, dWord={}, dCol=1, dPx=null, dLast=null, dDone='', dBeepK='', dFeedK='';
-const dW=pgWindow('drawM','MONTAGS','MALER','t-draw',()=>closeDraw());
+const dW=pgWindow('drawM','DOODLE','GUESS','t-draw',()=>closeDraw());
 const dClean=g=>{if(typeof g.id!=='string'||!/^d[0-9a-z]{4,16}$/.test(g.id)||!Array.isArray(g.order)||g.order.length<2)return null;
   return {k:'draw',id:g.id,at:num(g.at,0),by:str(g.by,14)||'Friend',order:g.order.slice(0,6).map(x=>str(x,80)),nm:(Array.isArray(g.nm)?g.nm:[]).slice(0,6).map(x=>str(x,14)||'Friend'),t0:num(g.t0,0),
     cut:(Array.isArray(g.cut)?g.cut:[]).slice(0,6).map(v=>Number.isFinite(v)?v:0)};};
@@ -26,7 +26,7 @@ function dScores(g,ps,upto){const sc={};ps.forEach(p=>sc[p.peer]=0);
 // the canvas travels as runs: "<colour><count in base 36>,"
 function dEnc(px){let s='',c=px[0],n=0;for(let i=0;i<=px.length;i++){if(i<px.length&&px[i]===c)n++;else{s+=c+n.toString(36)+',';c=px[i];n=1;}}return s;}
 function dDec(s){const px=new Array(D_GW*D_GH).fill(0);if(typeof s!=='string')return px;let i=0;s.split(',').forEach(r=>{if(!r)return;const c=+r[0],n=parseInt(r.slice(1),36);if(!(c>=0&&c<DRAW_PAL.length)||!(n>0))return;for(let k=0;k<n&&i<px.length;k++)px[i++]=c;});return px;}
-function dNorm(t){return pgNorm(t).split(' ').filter(w=>w&&!['der','die','das','ein','eine','einen'].includes(w)).join('');}
+function dNorm(t){return pgNorm(t).split(' ').filter(w=>w&&!['a','an','the'].includes(w)).join('');}
 function dStart(){
   const g=dRound();if(g&&!dOver(g,Date.now()))return;
   const ps=dPlayers(null).filter(p=>!p.gone).slice(0,6);if(ps.length<2)return;
@@ -48,7 +48,7 @@ function dTick(){
   if(g&&dMy.id===g.id){const P=dPhase(g,now),ps=dPlayers(g);let ch=false;
     // my turn to draw: pick a word, check what the others guess
     g.order.forEach((pe,i)=>{if(pe!==myPeer())return;const k=g.id+'|'+i;
-      if((P.ph==='draw'&&P.i===i)&&!dWord[k]){const used=new Set(Object.values(dWord));dWord[k]=shuffled(DRAW_WORDS).find(w=>!used.has(w))||'SONNE';dMy.n[i]=dWord[k].length;dMy.c={i,px:''};dPx=new Array(D_GW*D_GH).fill(0);ch=true;}
+      if((P.ph==='draw'&&P.i===i)&&!dWord[k]){const used=new Set(Object.values(dWord));dWord[k]=shuffled(DRAW_WORDS).find(w=>!used.has(w))||'SUN';dMy.n[i]=dWord[k].length;dMy.c={i,px:''};dPx=new Array(D_GW*D_GH).fill(0);ch=true;}
       if(P.ph==='draw'&&P.i===i){const ok=dMy.ok[i]=dMy.ok[i]||{};
         ps.forEach(p=>{if(p.me||p.gone||ok[p.peer]!==undefined)return;const gs=Array.isArray(p.j.gs)?p.j.gs:[];
           const hit=gs.find(x=>Array.isArray(x)&&x[0]===i&&dNorm(x[1])===dNorm(dWord[k]));if(hit){ok[p.peer]=clamp(num(hit[2],D_T),0,D_T);ch=true;}});}
@@ -76,37 +76,37 @@ function dRender(force){
   const now=Date.now(),g=dRound(),B=dW.body,P=g?dPhase(g,now):{ph:'lobby'},ps=dPlayers(g),ph=P.ph,i=P.i;
   const set=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
   const drawer=g&&(ph==='draw'||ph==='rev')?g.order[i]:null,iDraw=drawer===myPeer();
-  set(dW.info,ph==='draw'?Math.max(0,Math.ceil((P.T.E[i]-now)/1000))+' S':ph==='count'?'GLEICH':'');
+  set(dW.info,ph==='draw'?Math.max(0,Math.ceil((P.T.E[i]-now)/1000))+' S':ph==='count'?'SOON':'');
   const key=[g?g.id:'',ph,i??'',ph==='lobby'?ps.length:'',ph==='end'?ps.map(p=>p.peer).join():''].join('|');
   if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';dW.cv=null;dW.feed=null;dW.hint=null;
     if(ph==='lobby'||ph==='end'){
       if(ph==='end'){const sc=dScores(g,ps,g.order.length-1),R=ps.slice().sort((a,b)=>sc[b.peer]-sc[a.peer]),top=R.length?sc[R[0].peer]:0;
-        B.appendChild(pgEl('div','gres ok',R.length>1&&sc[R[1].peer]===top?'Unentschieden!':R[0]&&R[0].me?'Du gewinnst!':R[0]?R[0].n+' gewinnt!':'Fertig'));
-        const rk=pgEl('div','qrank');R.forEach((p,k)=>{const d=pgEl('div');d.appendChild(pgEl('span','',(k+1)+'. '+(p.me?'Du':p.n)));d.appendChild(pgEl('span','',sc[p.peer]+' Punkte'));rk.appendChild(d);});B.appendChild(rk);
+        B.appendChild(pgEl('div','gres ok',R.length>1&&sc[R[1].peer]===top?'A draw!':R[0]&&R[0].me?'You win!':R[0]?R[0].n+' wins!':'Done'));
+        const rk=pgEl('div','qrank');R.forEach((p,k)=>{const d=pgEl('div');d.appendChild(pgEl('span','',(k+1)+'. '+(p.me?'You':p.n)));d.appendChild(pgEl('span','',sc[p.peer]+' points'));rk.appendChild(d);});B.appendChild(rk);
         if(top>0&&dDone!==g.id&&dMy.id===g.id&&R.some(p=>p.me&&sc[p.peer]===top)){dDone=g.id;qConfetti();coinsForWin(8);}}
       const n=ps.filter(p=>!p.gone).length,row=pgEl('div','gstart');
-      if(n>=2){row.appendChild(pgBtn('btn dark gbig',ph==='end'?'Nochmal':'Runde starten',()=>dStart()));}
-      else row.appendChild(pgBtn('btn dark gbig','Gegen den Computer',()=>dBotStart()));
+      if(n>=2){row.appendChild(pgBtn('btn dark gbig',ph==='end'?'Again':'Start a round',()=>dStart()));}
+      else row.appendChild(pgBtn('btn dark gbig','Against the computer',()=>dBotStart()));
       B.appendChild(row);
-      B.appendChild(pgEl('div','qnote',n<2?'Allein? Der Computer malt, du rätst. Sobald jemand dazukommt, könnt ihr gegeneinander spielen.':`${n} Leute sind da. Jeder malt einmal, die anderen raten.`));
-      if(n>=2)B.appendChild(pgBtn('qlink','Oder allein gegen den Computer',()=>dBotStart()));
-    } else if(ph==='count'){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((P.T.S[0]-now)/1000)))));B.appendChild(pgEl('div','qnote',`Als Erstes malt ${g.order[0]===myPeer()?'du':g.nm[0]}.`));}
+      B.appendChild(pgEl('div','qnote',n<2?'Alone? The computer draws, you guess. As soon as someone joins, you can play each other.':`${n} people are here. Everyone draws once, the others guess.`));
+      if(n>=2)B.appendChild(pgBtn('qlink','Or alone against the computer',()=>dBotStart()));
+    } else if(ph==='count'){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((P.T.S[0]-now)/1000)))));B.appendChild(pgEl('div','qnote',`${g.order[0]===myPeer()?'You draw':g.nm[0]+' draws'} first.`));}
     else {
       const head=pgEl('div','dhead');
-      if(ph==='draw'&&iDraw)head.appendChild(pgEl('div','dword','Du malst: '+(dWord[g.id+'|'+i]||'')));
-      else if(ph==='draw'){head.appendChild(pgEl('div','qnote',(g.nm[i]||'Jemand')+' malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
-      else{const d=dDrawer(g,i,ps),w=d&&d.j&&d.j.w&&d.j.w[i]?str(d.j.w[i],20):(iDraw?dWord[g.id+'|'+i]:'')||'…';head.appendChild(pgEl('div','dword','Das Wort war: '+w));}
+      if(ph==='draw'&&iDraw)head.appendChild(pgEl('div','dword','You draw: '+(dWord[g.id+'|'+i]||'')));
+      else if(ph==='draw'){head.appendChild(pgEl('div','qnote',(g.nm[i]||'Someone')+' is drawing'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
+      else{const d=dDrawer(g,i,ps),w=d&&d.j&&d.j.w&&d.j.w[i]?str(d.j.w[i],20):(iDraw?dWord[g.id+'|'+i]:'')||'…';head.appendChild(pgEl('div','dword','The word was: '+w));}
       B.appendChild(head);
       const cv=pxCanvas(pgEl('canvas','dcanvas'+(iDraw&&ph==='draw'?' mine':'')),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
       if(iDraw&&ph==='draw'){
         let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const [x,y]=dCell(cv,e);dLast=[x,y];dPaint(x,y,x,y);dSendPx(i);e.preventDefault();});
         cv.addEventListener('pointermove',e=>{if(!down)return;const [x,y]=dCell(cv,e);dPaint(dLast[0],dLast[1],x,y);dLast=[x,y];dSendPx(i);});
         const up=()=>{down=false;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-        const pal=pgEl('div','dpal');DRAW_PAL.forEach((c,k)=>{const b=pgBtn('dsw'+(k===dCol?' on':'')+(k===0?' er':''),'',()=>{dCol=k;pal.querySelectorAll('.dsw').forEach((x,j)=>x.classList.toggle('on',j===k));});b.style.background=c;b.setAttribute('aria-label',k===0?'Radierer':'Farbe '+k);pal.appendChild(b);});
-        pal.appendChild(pgBtn('qlink','Leeren',()=>{dPx.fill(0);dSendPx(i);}));B.appendChild(pal);
+        const pal=pgEl('div','dpal');DRAW_PAL.forEach((c,k)=>{const b=pgBtn('dsw'+(k===dCol?' on':'')+(k===0?' er':''),'',()=>{dCol=k;pal.querySelectorAll('.dsw').forEach((x,j)=>x.classList.toggle('on',j===k));});b.style.background=c;b.setAttribute('aria-label',k===0?'Eraser':'Colour '+k);pal.appendChild(b);});
+        pal.appendChild(pgBtn('qlink','Clear',()=>{dPx.fill(0);dSendPx(i);}));B.appendChild(pal);
       } else if(ph==='draw'){
-        const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='Was ist das?';inp.autocomplete='off';inp.setAttribute('aria-label','Raten');
-        const go=pgBtn('btn dark','Raten',()=>{dGuess(inp.value);inp.value='';inp.focus();});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
+        const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='What is it?';inp.autocomplete='off';inp.setAttribute('aria-label','Guess');
+        const go=pgBtn('btn dark','Guess',()=>{dGuess(inp.value);inp.value='';inp.focus();});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
         row.appendChild(inp);row.appendChild(go);B.appendChild(row);dW.inp=inp;
       }
       const f=pgEl('div','dfeed');B.appendChild(f);dW.feed=f;dFeedK='';
@@ -115,10 +115,10 @@ function dRender(force){
   // live parts: the picture, the hint, the guesses
   if(dW.cv&&g){const X=dW.cv.getContext('2d'),px=iDraw&&ph==='draw'?dPx:(()=>{const d=dDrawer(g,i,ps);return dDec(d&&d.j&&d.j.c&&d.j.c.i===i?d.j.c.px:(iDraw&&dPx?dEnc(dPx):''));})();
     for(let y=0;y<D_GH;y++)for(let x=0;x<D_GW;x++){const c=px[y*D_GW+x];X.fillStyle=c?DRAW_PAL[c]:((x+y)%2?'#fffdf7':'#f5efe2');X.fillRect(x,y,1,1);}}
-  if(dW.hint&&g){const d=dDrawer(g,i,ps),n=d&&d.j&&d.j.n?num(d.j.n[i],0):0,ok=dOk(g,i,ps)[myPeer()]!==undefined;set(dW.hint,ok?'Richtig geraten!':n?'_ '.repeat(n).trim():'');dW.hint.classList.toggle('ok',ok);
+  if(dW.hint&&g){const d=dDrawer(g,i,ps),n=d&&d.j&&d.j.n?num(d.j.n[i],0):0,ok=dOk(g,i,ps)[myPeer()]!==undefined;set(dW.hint,ok?'You got it!':n?'_ '.repeat(n).trim():'');dW.hint.classList.toggle('ok',ok);
     if(dW.inp)dW.inp.disabled=ok;}
   if(dW.feed&&g){const ok=dOk(g,i,ps),items=[];ps.forEach(p=>{(Array.isArray(p.j.gs)?p.j.gs:[]).forEach(x=>{if(Array.isArray(x)&&x[0]===i)items.push({p,t:str(x[1],30),ms:num(x[2],0)});});});
-    items.sort((a,b)=>a.ms-b.ms);const seen=new Set(),out=[];items.forEach(x=>{if(ok[x.p.peer]!==undefined&&Math.abs(ok[x.p.peer]-x.ms)<5){if(seen.has(x.p.peer))return;seen.add(x.p.peer);out.push([x.p.me?'Du':x.p.n,'hat es erraten!',1]);}else if(!(ok[x.p.peer]!==undefined&&x.ms>ok[x.p.peer]))out.push([x.p.me?'Du':x.p.n,x.t,0]);});
+    items.sort((a,b)=>a.ms-b.ms);const seen=new Set(),out=[];items.forEach(x=>{if(ok[x.p.peer]!==undefined&&Math.abs(ok[x.p.peer]-x.ms)<5){if(seen.has(x.p.peer))return;seen.add(x.p.peer);out.push([x.p.me?'You':x.p.n,'got it!',1]);}else if(!(ok[x.p.peer]!==undefined&&x.ms>ok[x.p.peer]))out.push([x.p.me?'You':x.p.n,x.t,0]);});
     const k=JSON.stringify(out.slice(-6));if(k!==dFeedK){dFeedK=k;dW.feed.innerHTML='';out.slice(-6).forEach(([n,t,o])=>{const d=pgEl('div',o?'ok':'');d.appendChild(pgEl('b','',n));d.appendChild(document.createTextNode(' '+t));dW.feed.appendChild(d);});}}
   const sc=g?dScores(g,ps,ph==='end'?g.order.length-1:ph==='rev'?i:(i??0)-1):null,top=sc?Math.max(0,...Object.values(sc)):0;
   pgStrip(dW,ps,sc?p=>(sc[p.peer]||0)+' P':null,g&&ph==='draw'?p=>p.peer===drawer?'#f2a33a':(dOk(g,i,ps)[p.peer]!==undefined?'#3f9a4a':null):null,ph==='end'?p=>top>0&&sc[p.peer]===top:null);
@@ -127,26 +127,26 @@ function dRender(force){
 /* ---- alone: the computer draws, you guess ----
    Small hand-pixelled pictures (16x12, shown at double size). The computer draws them stroke by stroke. */
 const DRAW_BOT={
- SONNE:['.......y','...y...y...y','....y.....y','......yyyy','.....yyyyyy','.yy.yyyyyyyy.yy','.....yyyyyy','......yyyy','....y.....y','...y...y...y','.......y'],
- HAUS:['.......rr','......rrrr','.....rrrrrr','....rrrrrrrr','...rrrrrrrrrr','....oooooooo','....obbooooo','....obboonno','....oooonno','....oooonno','....oooonno','gggggggggggggggg'],
- BAUM:['......ggg','....ggggggg','...ggggggggg','..ggggggrgggg','..ggggggggggg','...ggrgggggg','....ggggggg','......nn','......nn','......nn','.....nnnn','gggggggggggggggg'],
- KATZE:['','...k.......k','...kk.....kk','...kkkkkkkkk','..kkkkkkkkkkk','..kkgkkkkkgkk','..kkkkkkkkkkk','kkkkkkkikkkkkkk','..kkkkkkkkkkk','...kkkkkkkkk'],
- FISCH:['','','.....bbbbb','...bbbbbbbb...b','..bbkbbbbbbb.bb','.bbbbbbbbbbbbbb','..bbbbbbbbbb.bb','...bbbbbbbb...b','.....bbbbb'],
- AUTO:['','','.....rrrrrr','....rbbrrbbr','...rrbbrrbbrr','.rrrrrrrrrrrrrr','.rrrrrrrrrrrrrr','.rrkkkrrrrkkkrr','...kkk....kkk'],
- BLUME:['......ii','.....iiii','....ii..ii','....iiyyii','....ii..ii','.....iiii','......ii','.......g','....gg.g','.....ggg','.......g','.......g'],
- APFEL:['.......n','.......n.gg','......nggg','....rrrrrrr','...rrrrrrrrr','...rrirrrrrr','...rrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rr.rr'],
- HERZ:['','...rrr...rrr','..rrrrr.rrrrr','..rrirrrrrrrr','..rrrrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rrrrr','......rrr','.......r'],
- STERN:['.......y','.......y','......yyy','.yyyyyyyyyyyyy','...yyyyyyyyy','....yyyyyyy','....yyy.yyy','...yyy...yyy','...y.......y'],
- MOND:['','.....yyyy','...yyyy','..yyy','.yyy','.yyy','.yyy','..yyy','...yyyy','.....yyyy'],
- WOLKE:['','','.....bbb','....bbbbb.bb','..bbbbbbbbbbbb','.bbbbbbbbbbbbbb','.bbbbbbbbbbbbbb','..bbbbbbbbbbbb'],
- SCHIFF:['.......k','.......kr','.......krr','.......krrr','.......k','..nnnnnnnnnnnn','...nnnnnnnnnn','....nnnnnnnn','bbbbbbbbbbbbbbbb','.b.b.b.b.b.b.b.b'],
- PILZ:['.....rrrrrr','...rrrrrrrrrr','..rr.rrrrr.rrr','.rrrrrrrrrrrrrr','.....kkkkk','.....kooook','.....kooook','.....kkkkk','gggggggggggggggg'],
- EIS:['.....ii','....iiii','...iiiiii','....bbbb','...bbbbbb','....oooo','....oooo','.....oo','.....oo','......o'],
- BALLON:['.....rrrr','....rrrrrr','...rrrirrrr','...rrrrrrrr','...rrrrrrrr','....rrrrrr','.....rrrr','.......r','.......k','......k','.......k','......k'],
- KERZE:['.......o','......oyo','.......y','......kk','.....iiii','.....iiii','.....iiii','.....iiii','....nnnnnn'],
- TASSE:['','....o.o.o','.....o.o','...bbbbbbb','...bbbbbbbbb','...bbbbbb.bb','...bbbbbbbbb','...bbbbbbb','....bbbbb','..nnnnnnnnnn'],
- KIRSCHE:['........g','.......gg','......g.g','.....g...g','....g.....g','...rr....rr','..rrrr..rrrr','..rirr..rirr','..rrrr..rrrr','...rr....rr'],
- REGENSCHIRM:['.......k','....pppppp','..pppppppppp','.pppppppppppp','pppppppppppppp','.......k','.......k','.......k','.....k.k','......k'],
+ SUN:['.......y','...y...y...y','....y.....y','......yyyy','.....yyyyyy','.yy.yyyyyyyy.yy','.....yyyyyy','......yyyy','....y.....y','...y...y...y','.......y'],
+ HOUSE:['.......rr','......rrrr','.....rrrrrr','....rrrrrrrr','...rrrrrrrrrr','....oooooooo','....obbooooo','....obboonno','....oooonno','....oooonno','....oooonno','gggggggggggggggg'],
+ TREE:['......ggg','....ggggggg','...ggggggggg','..ggggggrgggg','..ggggggggggg','...ggrgggggg','....ggggggg','......nn','......nn','......nn','.....nnnn','gggggggggggggggg'],
+ CAT:['','...k.......k','...kk.....kk','...kkkkkkkkk','..kkkkkkkkkkk','..kkgkkkkkgkk','..kkkkkkkkkkk','kkkkkkkikkkkkkk','..kkkkkkkkkkk','...kkkkkkkkk'],
+ FISH:['','','.....bbbbb','...bbbbbbbb...b','..bbkbbbbbbb.bb','.bbbbbbbbbbbbbb','..bbbbbbbbbb.bb','...bbbbbbbb...b','.....bbbbb'],
+ CAR:['','','.....rrrrrr','....rbbrrbbr','...rrbbrrbbrr','.rrrrrrrrrrrrrr','.rrrrrrrrrrrrrr','.rrkkkrrrrkkkrr','...kkk....kkk'],
+ FLOWER:['......ii','.....iiii','....ii..ii','....iiyyii','....ii..ii','.....iiii','......ii','.......g','....gg.g','.....ggg','.......g','.......g'],
+ APPLE:['.......n','.......n.gg','......nggg','....rrrrrrr','...rrrrrrrrr','...rrirrrrrr','...rrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rr.rr'],
+ HEART:['','...rrr...rrr','..rrrrr.rrrrr','..rrirrrrrrrr','..rrrrrrrrrrr','...rrrrrrrrr','....rrrrrrr','.....rrrrr','......rrr','.......r'],
+ STAR:['.......y','.......y','......yyy','.yyyyyyyyyyyyy','...yyyyyyyyy','....yyyyyyy','....yyy.yyy','...yyy...yyy','...y.......y'],
+ MOON:['','.....yyyy','...yyyy','..yyy','.yyy','.yyy','.yyy','..yyy','...yyyy','.....yyyy'],
+ CLOUD:['','','.....bbb','....bbbbb.bb','..bbbbbbbbbbbb','.bbbbbbbbbbbbbb','.bbbbbbbbbbbbbb','..bbbbbbbbbbbb'],
+ SHIP:['.......k','.......kr','.......krr','.......krrr','.......k','..nnnnnnnnnnnn','...nnnnnnnnnn','....nnnnnnnn','bbbbbbbbbbbbbbbb','.b.b.b.b.b.b.b.b'],
+ MUSHROOM:['.....rrrrrr','...rrrrrrrrrr','..rr.rrrrr.rrr','.rrrrrrrrrrrrrr','.....kkkkk','.....kooook','.....kooook','.....kkkkk','gggggggggggggggg'],
+ 'ICE CREAM':['.....ii','....iiii','...iiiiii','....bbbb','...bbbbbb','....oooo','....oooo','.....oo','.....oo','......o'],
+ BALLOON:['.....rrrr','....rrrrrr','...rrrirrrr','...rrrrrrrr','...rrrrrrrr','....rrrrrr','.....rrrr','.......r','.......k','......k','.......k','......k'],
+ CANDLE:['.......o','......oyo','.......y','......kk','.....iiii','.....iiii','.....iiii','.....iiii','....nnnnnn'],
+ CUP:['','....o.o.o','.....o.o','...bbbbbbb','...bbbbbbbbb','...bbbbbb.bb','...bbbbbbbbb','...bbbbbbb','....bbbbb','..nnnnnnnnnn'],
+ CHERRY:['........g','.......gg','......g.g','.....g...g','....g.....g','...rr....rr','..rrrr..rrrr','..rirr..rirr','..rrrr..rrrr','...rr....rr'],
+ UMBRELLA:['.......k','....pppppp','..pppppppppp','.pppppppppppp','pppppppppppppp','.......k','.......k','.......k','.....k.k','......k'],
 };
 const DB_COL={k:1,r:2,o:3,y:4,g:5,b:6,p:7,n:8,i:9}, DB_N=8, DB_T=40000, DB_DRAW=18000, DB_REV=3000;
 let dBot=null;
@@ -176,21 +176,21 @@ function dRenderBot(force){
   set(dW.info,done||count?'':b.fin?'':Math.max(0,Math.ceil((b.S+DB_T-now)/1000))+' S');
   const key=['bot',b.i,count?1:0,b.fin?1:0,done?1:0].join('|');
   if(force||B.dataset.k!==key){B.dataset.k=key;B.innerHTML='';dW.cv=null;dW.hint=null;dW.feed=null;
-    if(done){const s=dBotScore(),n=Object.keys(b.got).length;B.appendChild(pgEl('div','gres ok',n+' von '+b.words.length+' erraten'));B.appendChild(pgEl('div','qnote',s+' Punkte'));
+    if(done){const s=dBotScore(),n=Object.keys(b.got).length;B.appendChild(pgEl('div','gres ok',n+' of '+b.words.length+' guessed'));B.appendChild(pgEl('div','qnote',s+' points'));
       if(n>=b.words.length/2&&dDone!=='bot'+b.S){dDone='bot'+b.S;qConfetti();coinsForWin(3);}
-      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Nochmal',()=>dBotStart()));B.appendChild(row);
-      B.appendChild(pgBtn('qlink','Zurück',()=>{dBot=null;dRender(true);}));}
-    else if(count){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((b.S-now)/1000)))));B.appendChild(pgEl('div','qnote','Der Computer malt, du rätst.'));}
+      const row=pgEl('div','gstart');row.appendChild(pgBtn('btn dark gbig','Again',()=>dBotStart()));B.appendChild(row);
+      B.appendChild(pgBtn('qlink','Back',()=>{dBot=null;dRender(true);}));}
+    else if(count){B.appendChild(pgEl('div','gres ok',String(Math.max(1,Math.ceil((b.S-now)/1000)))));B.appendChild(pgEl('div','qnote','The computer draws, you guess.'));}
     else{
       const head=pgEl('div','dhead');
-      if(b.fin)head.appendChild(pgEl('div','dword',(b.got[b.i]!==undefined?'Richtig: ':'Das war: ')+word));
-      else{head.appendChild(pgEl('div','qnote','Bild '+(b.i+1)+' von '+b.words.length+': der Computer malt'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
+      if(b.fin)head.appendChild(pgEl('div','dword',(b.got[b.i]!==undefined?'Right: ':'It was: ')+word));
+      else{head.appendChild(pgEl('div','qnote','Picture '+(b.i+1)+' of '+b.words.length+': the computer draws'));const h=pgEl('div','dhint');head.appendChild(h);dW.hint=h;}
       B.appendChild(head);
       const cv=pxCanvas(pgEl('canvas','dcanvas'),{live:true});cv.width=D_GW;cv.height=D_GH;B.appendChild(cv);dW.cv=cv;
-      if(!b.fin){const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='Was ist das?';inp.autocomplete='off';inp.setAttribute('aria-label','Raten');
-        const go=pgBtn('btn dark','Raten',()=>{dBotGuess(inp.value);});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
+      if(!b.fin){const row=pgEl('div','row');const inp=pgEl('input','inp');inp.maxLength=30;inp.placeholder='What is it?';inp.autocomplete='off';inp.setAttribute('aria-label','Guess');
+        const go=pgBtn('btn dark','Guess',()=>{dBotGuess(inp.value);});inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();});
         row.appendChild(inp);row.appendChild(go);B.appendChild(row);setTimeout(()=>inp.focus(),0);
-        if(b.last)B.appendChild(pgEl('div','qnote','„'+b.last+'“ war es nicht.'));}
+        if(b.last)B.appendChild(pgEl('div','qnote','“'+b.last+'” was not it.'));}
     }
   }
   // the picture grows while the computer draws; letters show up as hints after a while
