@@ -267,18 +267,24 @@ function unseedBooks(){
  books.list=books.list.filter(b=>!(SEEDS.some(x=>x.ti===b.ti&&x.au===b.au)&&!b.ra&&!b.dr&&!b.id));
  delete books.seeds;delete books.seeded;return true;
 }
-const writeBooks=makeWriter(booksRef,()=>books);
-async function loadRemoteBooks(){
+let bBase=null,booksLoaded=false;const setBBase=v=>{bBase=typeof v==='number'?v:null;setBaseOf('garden-books-base',bBase);};
+const writeBooks=makeWriter(booksRef,()=>books,{get:()=>bBase,set:setBBase,ready:()=>booksLoaded,conflict:()=>loadRemoteBooks(true)});
+async function loadRemoteBooks(took){
   const ref=booksRef(); if(!ref) return;
-  try{const snap=await ref.get(); if(snap&&snap.exists){const r=cleanBooks(snap.data()); if(r&&(!books||r.saved>books.saved)){books=r;try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}}}
+  try{const snap=await ref.get();booksLoaded=true; if(snap&&snap.exists){const r=cleanBooks(snap.data()),base=baseOf('garden-books-base');
+        // same rule as the garden: this device's shelf only wins if the server was not saved elsewhere since
+        const mineNewer=!took&&books&&r&&base!==null&&r.saved===base&&books.saved!==base;
+        if(r&&!mineNewer){books=r;setBBase(r.saved);try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}if(took&&booksM.classList.contains('show'))try{renderBooks();}catch(e){}}
+        else if(mineNewer){bBase=base;writeBooks();}}
       else if(books) writeBooks();}catch(e){}
+  if(took)return;
   if(!books) books={saved:1,list:[]};
   bkWarmCovers(books);
   if(isOwner){const n=books.list.length;seedBooks();if(books.list.length!==n)saveBooks();}
   else if(unseedBooks())saveBooks();
 }
 document.getElementById('bkClose').onclick=()=>booksM.classList.remove('show');
-function saveBooks(){books.saved=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}writeBooks();if(home&&home.created)writePubBooks();}
+function saveBooks(){books.saved=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(books));setBaseOf('garden-books-base',bBase);}catch(e){}writeBooks();if(home&&home.created)writePubBooks();}
 document.getElementById('bkAdd').addEventListener('submit',e=>{
   e.preventDefault(); if(visiting) return;
   const raw=document.getElementById('bkT').value.trim(), sh=document.getElementById('bkSh').value||'to-read';

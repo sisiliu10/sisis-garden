@@ -1782,25 +1782,46 @@ const posOf=p=>{
 
 /* ================= persistence ================= */
 function localSave(){
-  try{ if(home) localStorage.setItem(LKEY,JSON.stringify(home)); else localStorage.setItem(MEKEY,JSON.stringify(localMe)); }catch(e){}
+  try{ if(home){ localStorage.setItem(LKEY,JSON.stringify(home)); if(bootSynced) setBaseOf('garden-base',gBase); } else localStorage.setItem(MEKEY,JSON.stringify(localMe)); }catch(e){}   // the copy and the stamp it is based on go together
 }
-function makeWriter(getRef,getData){
+/* Whole documents are saved at once (the newest copy simply replaces the old one). So a copy must never be written
+   over a newer one that another device or tab saved meanwhile: that undid things done elsewhere (a composted plant
+   came back, 1 Dec 2026). Each guarded document remembers the server's "saved" stamp its copy is based on (its base).
+   The base lives in this tab's memory (two tabs can hold different copies) and is stored next to the copy in the
+   browser, for the next start. Before writing, a tiny read checks that the server still has that stamp (or the one
+   being written). If not, someone else saved in between: their version wins and is loaded, this copy is not written.
+   Stamps are only compared for equality, so a wrong clock on a device cannot make an old copy look newer. */
+function baseOf(key){try{const v=JSON.parse(localStorage.getItem(key));return typeof v==='number'?v:null;}catch(e){return null;}}
+function setBaseOf(key,v){try{localStorage.setItem(key,JSON.stringify(typeof v==='number'?v:null));}catch(e){}}
+let gBase=null;   // the server stamp this tab's garden is based on
+function setGBase(v){gBase=typeof v==='number'?v:null;setBaseOf('garden-base',gBase);}
+function makeWriter(getRef,getData,guard){
   let busy=false,again=false,fails=0;
   const run=async()=>{
     const ref=getRef(); if(!ref) return;
     if(busy){again=true;return;}
     busy=true;
-    try{ await ref.set(getData()); fails=0; }
+    try{
+      if(guard&&guard.ready&&!guard.ready()){busy=false;again=false;return;}   // not before the server's copy was read
+      const data=getData();
+      if(guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
+        const base=guard.get();
+        if(typeof s==='number'&&base!==null&&s!==base&&s!==data.saved){busy=false;again=false;guard.conflict(s);return;}}
+      await ref.set(data); fails=0;
+      if(guard){guard.set(data.saved);if(guard.ok)guard.ok(data);}
+    }
     catch(e){ if(e&&e.code==='invalid_argument'&&ref===pubRef()){ canWrite=false; } else if(++fails<=5) setTimeout(run,8000*fails); }
     busy=false;
     if(again){again=false;run();}
   };
   return run;
 }
+
 const privRef=()=>(db&&myId)?db.doc('data/users/'+myId+'/garden'):null;
 const booksRef=()=>(db&&myId)?db.doc('data/users/'+myId+'/books'):null;
 const pubRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId):null;
-const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)));
+// the public copy is only written after the private one went through (it is made from the same garden)
+const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)),{get:()=>gBase,set:setGBase,ok:()=>{if(home&&home.created)writePub();},conflict:()=>takeRemoteGarden()});
 const open_=a=>(a||[]).filter(x=>!x.lk);
 // what visitors get of a plant: without its locked links (they never leave this device's private copy)
 const pubPlant=p=>{if(!(p.links||[]).some(l=>l.lk))return p;const links=p.links.filter(l=>!l.lk);return Object.assign({},p,{links,url:links[0]?links[0].u:''});};
@@ -1814,7 +1835,13 @@ function persist(){
   if(bootSynced)home.saved=Date.now(); if(home.created&&!home.since)home.since=Date.now(); localSave();
   clearTimeout(pTimer); pTimer=setTimeout(flushSave,700);
 }
-function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home||!bootSynced) return; writePriv(); if(home.created) writePub(); }   // never before the server's copy was read
+function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home||!bootSynced) return; writePriv(); }   // never before the server's copy was read
+// someone else saved the garden meanwhile (phone, another tab): load theirs; what this copy changed since is dropped
+async function takeRemoteGarden(){
+  try{ const snap=await db.doc('data/users/'+myId+'/garden').get(); const remote=snap&&snap.exists?migrate(snap.data()):null; if(!remote) return;
+    setGBase(remote.saved||0); const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show');
+    toast('Your garden changed on another device. This is the newest version.',4200); }catch(e){}
+}
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(pTimer) flushSave(); } else refreshFromRemote(); });
 addEventListener('pagehide',()=>{ if(pTimer) flushSave(); });
 // F2 the same account on phone and laptop: when this tab comes back, take over what the other device saved meanwhile
@@ -1825,9 +1852,11 @@ async function refreshFromRemote(){
   refreshing=true;
   try{ const snap=await db.doc('data/users/'+myId+'/garden').get();
     if(loadFailed){ loadFailed=false; if(!home){ location.reload(); return; } }
-    const remote=snap&&snap.exists?migrate(snap.data()):null;
-    if(remote&&home&&!pTimer&&(remote.saved||0)>(home.saved||0)){ const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show'); }
-    else if(home&&home.created&&(!remote||(home.saved||0)>(remote.saved||0))) flushSave();
+    const remote=snap&&snap.exists?migrate(snap.data()):null, base=gBase;
+    // the server changed since this copy was loaded or saved: take the server's (never compare clocks of two devices)
+    if(remote&&home&&!pTimer&&(remote.saved||0)!==base){ if((remote.saved||0)!==(home.saved||0)){ const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show'); } setGBase(remote.saved||0); }
+    // the server still has this copy's base and this copy has changes it does not: send them
+    else if(home&&home.created&&(!remote||(home.saved||0)!==base)) flushSave();
   }catch(e){}
   refreshing=false;
 }
@@ -2698,18 +2727,24 @@ function unseedBooks(){
  books.list=books.list.filter(b=>!(SEEDS.some(x=>x.ti===b.ti&&x.au===b.au)&&!b.ra&&!b.dr&&!b.id));
  delete books.seeds;delete books.seeded;return true;
 }
-const writeBooks=makeWriter(booksRef,()=>books);
-async function loadRemoteBooks(){
+let bBase=null,booksLoaded=false;const setBBase=v=>{bBase=typeof v==='number'?v:null;setBaseOf('garden-books-base',bBase);};
+const writeBooks=makeWriter(booksRef,()=>books,{get:()=>bBase,set:setBBase,ready:()=>booksLoaded,conflict:()=>loadRemoteBooks(true)});
+async function loadRemoteBooks(took){
   const ref=booksRef(); if(!ref) return;
-  try{const snap=await ref.get(); if(snap&&snap.exists){const r=cleanBooks(snap.data()); if(r&&(!books||r.saved>books.saved)){books=r;try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}}}
+  try{const snap=await ref.get();booksLoaded=true; if(snap&&snap.exists){const r=cleanBooks(snap.data()),base=baseOf('garden-books-base');
+        // same rule as the garden: this device's shelf only wins if the server was not saved elsewhere since
+        const mineNewer=!took&&books&&r&&base!==null&&r.saved===base&&books.saved!==base;
+        if(r&&!mineNewer){books=r;setBBase(r.saved);try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}if(took&&booksM.classList.contains('show'))try{renderBooks();}catch(e){}}
+        else if(mineNewer){bBase=base;writeBooks();}}
       else if(books) writeBooks();}catch(e){}
+  if(took)return;
   if(!books) books={saved:1,list:[]};
   bkWarmCovers(books);
   if(isOwner){const n=books.list.length;seedBooks();if(books.list.length!==n)saveBooks();}
   else if(unseedBooks())saveBooks();
 }
 document.getElementById('bkClose').onclick=()=>booksM.classList.remove('show');
-function saveBooks(){books.saved=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(books));}catch(e){}writeBooks();if(home&&home.created)writePubBooks();}
+function saveBooks(){books.saved=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(books));setBaseOf('garden-books-base',bBase);}catch(e){}writeBooks();if(home&&home.created)writePubBooks();}
 document.getElementById('bkAdd').addEventListener('submit',e=>{
   e.preventDefault(); if(visiting) return;
   const raw=document.getElementById('bkT').value.trim(), sh=document.getElementById('bkSh').value||'to-read';
@@ -10062,8 +10097,11 @@ function maybeAutoVisit(){
     try{ const snap=await Promise.race([db.doc('data/users/'+myId+'/garden').get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]); if(snap&&snap.exists) remote=migrate(snap.data()); }catch(e){ loadFailed=true; }
     if(loadFailed&&!home){ toast('Could not load your garden. Check your connection and reload the page.',9000); }
     bootSynced=true;
-    if(remote&&(!home||(remote.saved||0)>(home.saved||0))) adoptHome(remote);
-    else if(!home&&!loadFailed){
+    // this device's copy only wins if the server still has the stamp the copy is based on (it was not saved elsewhere
+    // since) and the copy has changes the server lacks; otherwise the server's garden is the one (see makeWriter)
+    {const base=baseOf('garden-base'),mineNewer=home&&remote&&base!==null&&(remote.saved||0)===base&&(home.saved||0)!==base;
+     if(remote&&!mineNewer){gBase=remote.saved||0;adoptHome(remote);setGBase(remote.saved||0);}else if(remote)gBase=base;}
+    if(!home&&!loadFailed){
       if(isOwner) adoptHome(preset(SISI,'Sisi',SISI_SKILLS));
       else if(canWrite) adoptHome(preset(STARTER,'Me'));
     }
@@ -10074,7 +10112,7 @@ function maybeAutoVisit(){
     if(isOwner&&home&&Array.isArray(home.projects)){const PH={SANOVIO:'HIPPOCRATES',RECRUITING:'PLATO',EDUCATION:'SOCRATES',EVENTS:'EPICURUS',TEA:'LAOZI',SUBSTACK:'MONTAIGNE',WEBSITE:'NIETZSCHE',BABYSITTER:'ROUSSEAU',CHINESE:'CONFUCIUS'};let ch=false;
       home.projects.concat(home.skills||[]).forEach(q=>{const n=q&&PH[q.code];if(n&&!home.projects.concat(home.skills||[]).some(o=>o.code===n)){q.code=n;q.name=n.charAt(0)+n.slice(1).toLowerCase();ch=true;}});
       if(ch){home.saved=Date.now();localSave();if(started)rebuildLabels();}}
-    if(home&&home.created&&!loadFailed){ writePriv(); writePub(); }
+    if(home&&home.created&&!loadFailed) flushSave();
     loadRemoteBooks().then(()=>{if(home&&home.created)writePubBooks();});
     if((isOwner||myId===OWNER_ID)&&ownerVisited&&visiting&&home){visiting=null;if(started)enterGarden();}
     if(!handleInvite())forceOwnerVisit();
@@ -10173,7 +10211,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796143284"></script>
+<script src="config.js?v=1796144082"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -10204,7 +10242,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 17:41';
+  const BUILD = '01.12. 17:54';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10249,7 +10287,16 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     if (error) throw err(error);
     if (path === 'gardens/' + uid) docSaved();
   }
-  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o) });
+  // only the "saved" stamp of a document (a few bytes): the game checks it before writing, so an old copy never
+  // replaces a newer one saved on another device (null: no such document yet)
+  async function savedAt(path) {
+    const { data, error } = await sb.from('docs').select('s:data->saved').eq('path', path).maybeSingle();
+    if (error) throw err(error);
+    if (!data) return null;
+    const v = data.s !== undefined ? data.s : (data.data && data.data.saved);
+    return typeof v === 'number' ? v : (v == null ? null : Number(v));
+  }
+  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path) });
   const db = {
     doc,
     // no collection listener any more: it reloaded the whole gardens table for every player on every save (see window.__gardens)
@@ -10617,6 +10664,11 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       if (!uid || !o || typeof o.c !== 'object') return false;
       const c = {}; for (const k in o.c) { const v = +o.c[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) c[k] = Math.min(9999, Math.floor(v)); }
       const g = {}; if (o.g && typeof o.g === 'object') for (const k in o.g) { const v = +o.g[k]; if (c[k] && Number.isFinite(v) && v > 0) g[k] = Math.min(c[k], Math.floor(v)); }
+      // catches only ever go up: keep the higher count of this copy and the server's, so an old tab or the other
+      // device can never undo a catch (the whole document is written at once)
+      try { const d = await getDoc('gardens/' + uid + '/x/fish'); const s = d.exists ? (d.data() || {}) : {};
+        for (const k in (s.c || {})) { const v = Math.floor(+s.c[k]); if (/^[a-z]{2,6}$/.test(k) && v > (c[k] || 0)) c[k] = Math.min(9999, v); }
+        for (const k in (s.g || {})) { const v = Math.floor(+s.g[k]); if (c[k] && v > (g[k] || 0)) g[k] = Math.min(c[k], v); } } catch (e) { return false; }
       try { await setDoc('gardens/' + uid + '/x/fish', { c, g }); return true; } catch (e) { return false; }
     },
     // fish that guests grilled from someone's bucket: every guest keeps their own record in their own row
@@ -10648,6 +10700,9 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       const best = {}, at = {};
       for (const k in (o.best || {})) { const v = +o.best[k]; if (/^[a-z]{2,8}$/.test(k) && Number.isFinite(v) && v > 0) best[k] = Math.min(99999, Math.floor(v)); }
       for (const k in (o.at || {})) { const v = +o.at[k]; if (best[k] && Number.isFinite(v) && v > 0) at[k] = Math.floor(v); }
+      // best scores only go up: keep the server's where it is higher (another device may have set it meanwhile)
+      try { const d = await getDoc('gardens/' + uid + '/x/arcade'); const s = d.exists ? (d.data() || {}) : {};
+        for (const k in (s.best || {})) { const v = Math.floor(+s.best[k]); if (/^[a-z]{2,8}$/.test(k) && v > (best[k] || 0)) { best[k] = Math.min(99999, v); at[k] = Math.floor(+((s.at || {})[k]) || 0); } } } catch (e) { return false; }
       try { await setDoc('gardens/' + uid + '/x/arcade', { best, at }); return true; } catch (e) { return false; }
     },
   };
@@ -10725,7 +10780,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const user = { id: async () => uid, isOwner: async () => isOwner, can: async () => true };
 
   /* ---------- start ---------- */
-  const DEVICE_KEYS = ['sisis-garden-v2', 'sisis-garden-v1', 'garden-me', 'garden-books', 'garden-homehint', 'garden-brezn'];
+  const DEVICE_KEYS = ['sisis-garden-v2', 'sisis-garden-v1', 'garden-me', 'garden-books', 'garden-homehint', 'garden-brezn', 'garden-base', 'garden-books-base'];
   async function launch(session) {
     if (launched) return; launched = true;
     uid = session.user.id;
@@ -10756,7 +10811,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 17:41';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 17:54';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

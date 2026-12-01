@@ -314,8 +314,11 @@ function maybeAutoVisit(){
     try{ const snap=await Promise.race([db.doc('data/users/'+myId+'/garden').get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]); if(snap&&snap.exists) remote=migrate(snap.data()); }catch(e){ loadFailed=true; }
     if(loadFailed&&!home){ toast('Could not load your garden. Check your connection and reload the page.',9000); }
     bootSynced=true;
-    if(remote&&(!home||(remote.saved||0)>(home.saved||0))) adoptHome(remote);
-    else if(!home&&!loadFailed){
+    // this device's copy only wins if the server still has the stamp the copy is based on (it was not saved elsewhere
+    // since) and the copy has changes the server lacks; otherwise the server's garden is the one (see makeWriter)
+    {const base=baseOf('garden-base'),mineNewer=home&&remote&&base!==null&&(remote.saved||0)===base&&(home.saved||0)!==base;
+     if(remote&&!mineNewer){gBase=remote.saved||0;adoptHome(remote);setGBase(remote.saved||0);}else if(remote)gBase=base;}
+    if(!home&&!loadFailed){
       if(isOwner) adoptHome(preset(SISI,'Sisi',SISI_SKILLS));
       else if(canWrite) adoptHome(preset(STARTER,'Me'));
     }
@@ -326,7 +329,7 @@ function maybeAutoVisit(){
     if(isOwner&&home&&Array.isArray(home.projects)){const PH={SANOVIO:'HIPPOCRATES',RECRUITING:'PLATO',EDUCATION:'SOCRATES',EVENTS:'EPICURUS',TEA:'LAOZI',SUBSTACK:'MONTAIGNE',WEBSITE:'NIETZSCHE',BABYSITTER:'ROUSSEAU',CHINESE:'CONFUCIUS'};let ch=false;
       home.projects.concat(home.skills||[]).forEach(q=>{const n=q&&PH[q.code];if(n&&!home.projects.concat(home.skills||[]).some(o=>o.code===n)){q.code=n;q.name=n.charAt(0)+n.slice(1).toLowerCase();ch=true;}});
       if(ch){home.saved=Date.now();localSave();if(started)rebuildLabels();}}
-    if(home&&home.created&&!loadFailed){ writePriv(); writePub(); }
+    if(home&&home.created&&!loadFailed) flushSave();
     loadRemoteBooks().then(()=>{if(home&&home.created)writePubBooks();});
     if((isOwner||myId===OWNER_ID)&&ownerVisited&&visiting&&home){visiting=null;if(started)enterGarden();}
     if(!handleInvite())forceOwnerVisit();

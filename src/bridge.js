@@ -72,7 +72,16 @@
     if (error) throw err(error);
     if (path === 'gardens/' + uid) docSaved();
   }
-  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o) });
+  // only the "saved" stamp of a document (a few bytes): the game checks it before writing, so an old copy never
+  // replaces a newer one saved on another device (null: no such document yet)
+  async function savedAt(path) {
+    const { data, error } = await sb.from('docs').select('s:data->saved').eq('path', path).maybeSingle();
+    if (error) throw err(error);
+    if (!data) return null;
+    const v = data.s !== undefined ? data.s : (data.data && data.data.saved);
+    return typeof v === 'number' ? v : (v == null ? null : Number(v));
+  }
+  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path) });
   const db = {
     doc,
     // no collection listener any more: it reloaded the whole gardens table for every player on every save (see window.__gardens)
@@ -440,6 +449,11 @@
       if (!uid || !o || typeof o.c !== 'object') return false;
       const c = {}; for (const k in o.c) { const v = +o.c[k]; if (/^[a-z]{2,6}$/.test(k) && Number.isFinite(v) && v > 0) c[k] = Math.min(9999, Math.floor(v)); }
       const g = {}; if (o.g && typeof o.g === 'object') for (const k in o.g) { const v = +o.g[k]; if (c[k] && Number.isFinite(v) && v > 0) g[k] = Math.min(c[k], Math.floor(v)); }
+      // catches only ever go up: keep the higher count of this copy and the server's, so an old tab or the other
+      // device can never undo a catch (the whole document is written at once)
+      try { const d = await getDoc('gardens/' + uid + '/x/fish'); const s = d.exists ? (d.data() || {}) : {};
+        for (const k in (s.c || {})) { const v = Math.floor(+s.c[k]); if (/^[a-z]{2,6}$/.test(k) && v > (c[k] || 0)) c[k] = Math.min(9999, v); }
+        for (const k in (s.g || {})) { const v = Math.floor(+s.g[k]); if (c[k] && v > (g[k] || 0)) g[k] = Math.min(c[k], v); } } catch (e) { return false; }
       try { await setDoc('gardens/' + uid + '/x/fish', { c, g }); return true; } catch (e) { return false; }
     },
     // fish that guests grilled from someone's bucket: every guest keeps their own record in their own row
@@ -471,6 +485,9 @@
       const best = {}, at = {};
       for (const k in (o.best || {})) { const v = +o.best[k]; if (/^[a-z]{2,8}$/.test(k) && Number.isFinite(v) && v > 0) best[k] = Math.min(99999, Math.floor(v)); }
       for (const k in (o.at || {})) { const v = +o.at[k]; if (best[k] && Number.isFinite(v) && v > 0) at[k] = Math.floor(v); }
+      // best scores only go up: keep the server's where it is higher (another device may have set it meanwhile)
+      try { const d = await getDoc('gardens/' + uid + '/x/arcade'); const s = d.exists ? (d.data() || {}) : {};
+        for (const k in (s.best || {})) { const v = Math.floor(+s.best[k]); if (/^[a-z]{2,8}$/.test(k) && v > (best[k] || 0)) { best[k] = Math.min(99999, v); at[k] = Math.floor(+((s.at || {})[k]) || 0); } } } catch (e) { return false; }
       try { await setDoc('gardens/' + uid + '/x/arcade', { best, at }); return true; } catch (e) { return false; }
     },
   };
@@ -548,7 +565,7 @@
   const user = { id: async () => uid, isOwner: async () => isOwner, can: async () => true };
 
   /* ---------- start ---------- */
-  const DEVICE_KEYS = ['sisis-garden-v2', 'sisis-garden-v1', 'garden-me', 'garden-books', 'garden-homehint', 'garden-brezn'];
+  const DEVICE_KEYS = ['sisis-garden-v2', 'sisis-garden-v1', 'garden-me', 'garden-books', 'garden-homehint', 'garden-brezn', 'garden-base', 'garden-books-base'];
   async function launch(session) {
     if (launched) return; launched = true;
     uid = session.user.id;

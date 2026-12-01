@@ -279,3 +279,17 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Fix: bootSynced. Bis der Server-Garten gelesen ist, schreibt flushSave nichts und persist zählt saved nicht hoch; das Stoppuhr-Aufräumen wartet ebenfalls. Gilt für alles, was früh speichert, nicht nur die Stoppuhr.
 - Neue Blind-Journey „D old copy“: alte Kopie mit LAOZI und alter Stoppuhr im Browser, Server liest 1,5 s langsam; die Server-Kopie darf LAOZI nicht zurückbekommen. Schlägt mit dem alten Stand fehl, besteht mit dem neuen.
 - Für Sisi: LAOZI wieder kompostieren; prüfen, ob sonst etwas zurückgesprungen ist (Änderungen auf dem anderen Gerät seit dessen letzter Kopie). Wiederherstellen kann ich es nicht (kein Zugriff, keine Versionsgeschichte im Spiel).
+
+## 2026-12-01 Fehleranalyse Datenverlust und Absicherung aller Garten-Speicherwege
+- Sisi: „mach Fehleranalyse, finde heraus, woran es lag, geh sicher, dass es nicht nochmal vorkommt“.
+- Grundproblem: Der Garten wird als ganzes Dokument gespeichert, und bisher gewann, wessen `saved`-Zeit größer war (Uhrzeiten zweier Geräte). Drei Wege konnten so Neueres überschreiben:
+  1. Start: Speichern, bevor der Server-Garten gelesen war (heute ausgelöst durch das Stoppuhr-Aufräumen). Behoben mit bootSynced (vorheriger Eintrag).
+  2. Offener alter Tab oder zweites Gerät: speichert er etwas (Gießen, Münzen, „zuletzt online“ alle 10 min, Stoppuhr-Ende), schrieb er seinen alten Garten über den neueren. Der Abgleich lief nur alle 2 min und beim Zurückholen des Tabs.
+  3. Uhren: Geht eine Geräteuhr falsch, kann eine alte Kopie „neuer“ aussehen.
+- Neu: Jede Kopie merkt sich den Server-Stempel, auf dem sie beruht (gBase, pro Tab im Speicher und mit der Kopie in localStorage „garden-base“). Vor jedem Schreiben liest das Spiel nur den Stempel (bridge savedAt, select data->saved). Hat der Server einen anderen Stempel (jemand anderes hat gespeichert), wird nicht geschrieben, sondern dessen Garten geladen („Your garden changed on another device. This is the newest version.“). Was dieser Tab seitdem geändert hat, geht dann verloren, nie das vom anderen Gerät. Stempel werden nur auf Gleichheit verglichen, Uhren spielen keine Rolle mehr.
+- Start: Die Kopie im Browser gewinnt nur, wenn der Server noch ihren Stempel hat und sie Änderungen hat, die der Server nicht kennt (z. B. Seite geschlossen, bevor das Speichern ankam). Sonst gewinnt der Server. Abgleich (refreshFromRemote) nach derselben Regel.
+- Die öffentliche Kopie (gardens/<uid>) wird erst nach der privaten geschrieben.
+- Bücherregal: dieselbe Regel (bBase, „garden-books-base“), schreibt erst, nachdem das Regal vom Server gelesen wurde.
+- Fischeimer und Arcade-Bestwerte: beim Speichern mit dem Server zusammengeführt (höherer Wert gewinnt, Zahlen wachsen nur), damit kein Fang und kein Rekord verloren geht.
+- Neue Blind-Journeys: „D old copy“ (alte Kopie beim Start, langsamer Server) und „D other device“ (Garten anderswo gespeichert, dann hier gegossen). Beide schlagen mit dem alten Stand fehl und bestehen mit dem neuen.
+- Rest-Risiko: Zwischen Stempel-Lesen und Schreiben liegen Millisekunden; wer auf zwei Geräten genau gleichzeitig speichert, kann sich noch überschreiben. Ganz ausschließen ginge nur mit einer Prüfung in der Datenbank (SQL-Funktion), die Sisi einspielen müsste.

@@ -562,6 +562,27 @@ def stale_copy(pw, chk, device):
         c.close()
 
 
+# 16 ----------------------------------------------------------------------------
+# The garden is open here, and meanwhile it is saved on another device (PLATO composted there). When this tab saves
+# next, it must not write its older garden back: the other device's version wins and shows up here.
+def other_device(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
+        chk("own garden with PLATO to start with", bool(pg.evaluate(JS_LABELS, "PLATO")))
+        pg.evaluate("""(id)=>{const r=window.__store['data/users/'+id+'/garden'];const d=JSON.parse(JSON.stringify(r.data));
+          d.projects=d.projects.filter(p=>p.code!=='PLATO');d.saved=Date.now()+1000;r.data=d;}""", SISI)
+        c.walk_to_plant("HIPPOCRATES")   # water a plant here: that saves
+        c.press(c.btn("Water", exact=False)); pg.wait_for_timeout(600)
+        if seen(c.btn("Water it")): c.press(c.btn("Water it"))
+        pg.wait_for_timeout(3500)
+        codes = pg.evaluate("(id)=>((window.__store['data/users/'+id+'/garden']||{}).data.projects||[]).map(p=>p.code).join()", SISI)
+        chk("the older garden here is not written over the other device's", "PLATO" not in codes, codes)
+        chk("the other device's version shows here, with a short note", not pg.evaluate(JS_LABELS, "PLATO") and seen(pg.get_by_text(re.compile("changed on another device"))))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -582,4 +603,5 @@ JOURNEYS = [
     ("D seesaw", seesaw, DESKTOP),
     ("P seesaw", seesaw, PHONE),
     ("D old copy", stale_copy, DESKTOP),
+    ("D other device", other_device, DESKTOP),
 ]

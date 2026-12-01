@@ -171,25 +171,46 @@ const posOf=p=>{
 
 /* ================= persistence ================= */
 function localSave(){
-  try{ if(home) localStorage.setItem(LKEY,JSON.stringify(home)); else localStorage.setItem(MEKEY,JSON.stringify(localMe)); }catch(e){}
+  try{ if(home){ localStorage.setItem(LKEY,JSON.stringify(home)); if(bootSynced) setBaseOf('garden-base',gBase); } else localStorage.setItem(MEKEY,JSON.stringify(localMe)); }catch(e){}   // the copy and the stamp it is based on go together
 }
-function makeWriter(getRef,getData){
+/* Whole documents are saved at once (the newest copy simply replaces the old one). So a copy must never be written
+   over a newer one that another device or tab saved meanwhile: that undid things done elsewhere (a composted plant
+   came back, 1 Dec 2026). Each guarded document remembers the server's "saved" stamp its copy is based on (its base).
+   The base lives in this tab's memory (two tabs can hold different copies) and is stored next to the copy in the
+   browser, for the next start. Before writing, a tiny read checks that the server still has that stamp (or the one
+   being written). If not, someone else saved in between: their version wins and is loaded, this copy is not written.
+   Stamps are only compared for equality, so a wrong clock on a device cannot make an old copy look newer. */
+function baseOf(key){try{const v=JSON.parse(localStorage.getItem(key));return typeof v==='number'?v:null;}catch(e){return null;}}
+function setBaseOf(key,v){try{localStorage.setItem(key,JSON.stringify(typeof v==='number'?v:null));}catch(e){}}
+let gBase=null;   // the server stamp this tab's garden is based on
+function setGBase(v){gBase=typeof v==='number'?v:null;setBaseOf('garden-base',gBase);}
+function makeWriter(getRef,getData,guard){
   let busy=false,again=false,fails=0;
   const run=async()=>{
     const ref=getRef(); if(!ref) return;
     if(busy){again=true;return;}
     busy=true;
-    try{ await ref.set(getData()); fails=0; }
+    try{
+      if(guard&&guard.ready&&!guard.ready()){busy=false;again=false;return;}   // not before the server's copy was read
+      const data=getData();
+      if(guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
+        const base=guard.get();
+        if(typeof s==='number'&&base!==null&&s!==base&&s!==data.saved){busy=false;again=false;guard.conflict(s);return;}}
+      await ref.set(data); fails=0;
+      if(guard){guard.set(data.saved);if(guard.ok)guard.ok(data);}
+    }
     catch(e){ if(e&&e.code==='invalid_argument'&&ref===pubRef()){ canWrite=false; } else if(++fails<=5) setTimeout(run,8000*fails); }
     busy=false;
     if(again){again=false;run();}
   };
   return run;
 }
+
 const privRef=()=>(db&&myId)?db.doc('data/users/'+myId+'/garden'):null;
 const booksRef=()=>(db&&myId)?db.doc('data/users/'+myId+'/books'):null;
 const pubRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId):null;
-const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)));
+// the public copy is only written after the private one went through (it is made from the same garden)
+const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)),{get:()=>gBase,set:setGBase,ok:()=>{if(home&&home.created)writePub();},conflict:()=>takeRemoteGarden()});
 const open_=a=>(a||[]).filter(x=>!x.lk);
 // what visitors get of a plant: without its locked links (they never leave this device's private copy)
 const pubPlant=p=>{if(!(p.links||[]).some(l=>l.lk))return p;const links=p.links.filter(l=>!l.lk);return Object.assign({},p,{links,url:links[0]?links[0].u:''});};
@@ -203,7 +224,13 @@ function persist(){
   if(bootSynced)home.saved=Date.now(); if(home.created&&!home.since)home.since=Date.now(); localSave();
   clearTimeout(pTimer); pTimer=setTimeout(flushSave,700);
 }
-function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home||!bootSynced) return; writePriv(); if(home.created) writePub(); }   // never before the server's copy was read
+function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home||!bootSynced) return; writePriv(); }   // never before the server's copy was read
+// someone else saved the garden meanwhile (phone, another tab): load theirs; what this copy changed since is dropped
+async function takeRemoteGarden(){
+  try{ const snap=await db.doc('data/users/'+myId+'/garden').get(); const remote=snap&&snap.exists?migrate(snap.data()):null; if(!remote) return;
+    setGBase(remote.saved||0); const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show');
+    toast('Your garden changed on another device. This is the newest version.',4200); }catch(e){}
+}
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(pTimer) flushSave(); } else refreshFromRemote(); });
 addEventListener('pagehide',()=>{ if(pTimer) flushSave(); });
 // F2 the same account on phone and laptop: when this tab comes back, take over what the other device saved meanwhile
@@ -214,9 +241,11 @@ async function refreshFromRemote(){
   refreshing=true;
   try{ const snap=await db.doc('data/users/'+myId+'/garden').get();
     if(loadFailed){ loadFailed=false; if(!home){ location.reload(); return; } }
-    const remote=snap&&snap.exists?migrate(snap.data()):null;
-    if(remote&&home&&!pTimer&&(remote.saved||0)>(home.saved||0)){ const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show'); }
-    else if(home&&home.created&&(!remote||(home.saved||0)>(remote.saved||0))) flushSave();
+    const remote=snap&&snap.exists?migrate(snap.data()):null, base=gBase;
+    // the server changed since this copy was loaded or saved: take the server's (never compare clocks of two devices)
+    if(remote&&home&&!pTimer&&(remote.saved||0)!==base){ if((remote.saved||0)!==(home.saved||0)){ const hadDialog=typeof dlg!=='undefined'&&dlg.classList.contains('show'); adoptHome(remote); if(hadDialog&&!visiting) dlg.classList.remove('show'); } setGBase(remote.saved||0); }
+    // the server still has this copy's base and this copy has changes it does not: send them
+    else if(home&&home.created&&(!remote||(home.saved||0)!==base)) flushSave();
   }catch(e){}
   refreshing=false;
 }
