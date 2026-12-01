@@ -193,10 +193,15 @@ function makeWriter(getRef,getData,guard){
     try{
       if(guard&&guard.ready&&!guard.ready()){busy=false;again=false;return;}   // not before the server's copy was read
       const data=getData();
-      if(guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
+      // best: the database checks the stamp and writes in one step (save_doc_if); without it, read the stamp first
+      let done=false;
+      if(guard&&ref.setIf){const r=await ref.setIf(data,guard.get());
+        if(r&&!r.ok){busy=false;again=false;guard.conflict(r.saved);return;}
+        done=!!r;}
+      if(!done&&guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
         const base=guard.get();
         if(typeof s==='number'&&base!==null&&s!==base&&s!==data.saved){busy=false;again=false;guard.conflict(s);return;}}
-      await ref.set(data); fails=0;
+      if(!done)await ref.set(data); fails=0;
       if(guard){guard.set(data.saved);if(guard.ok)guard.ok(data);}
     }
     catch(e){ if(e&&e.code==='invalid_argument'&&ref===pubRef()){ canWrite=false; } else if(++fails<=5) setTimeout(run,8000*fails); }

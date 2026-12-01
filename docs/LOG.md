@@ -293,3 +293,30 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Fischeimer und Arcade-Bestwerte: beim Speichern mit dem Server zusammengeführt (höherer Wert gewinnt, Zahlen wachsen nur), damit kein Fang und kein Rekord verloren geht.
 - Neue Blind-Journeys: „D old copy“ (alte Kopie beim Start, langsamer Server) und „D other device“ (Garten anderswo gespeichert, dann hier gegossen). Beide schlagen mit dem alten Stand fehl und bestehen mit dem neuen.
 - Rest-Risiko: Zwischen Stempel-Lesen und Schreiben liegen Millisekunden; wer auf zwei Geräten genau gleichzeitig speichert, kann sich noch überschreiben. Ganz ausschließen ginge nur mit einer Prüfung in der Datenbank (SQL-Funktion), die Sisi einspielen müsste.
+
+## 2026-12-01 Speichern mit Prüfung in der Datenbank (save_doc_if)
+- Sisi: „ja“ (zur Prüfung direkt in der Datenbank gegen gleichzeitiges Speichern).
+- Spiel: makeWriter ruft für geschützte Dokumente (Garten privat, Bücherregal) zuerst die RPC save_doc_if(p_path, p_data, p_expect) auf: die Datenbank sperrt die Zeile, vergleicht den Stempel und schreibt in einem Schritt. Antwort {ok:false, saved} = jemand anderes war schneller, dann lädt das Spiel dessen Stand. Fehlt die Funktion (noch nicht eingespielt, Mock), nimmt das Spiel den bisherigen Weg (savedAt lesen, dann schreiben).
+- Tests: „D other device (db check)“ mit nachgebauter Funktion im Mock (window.__rpc.save_doc_if).
+- SQL, das Sisi im Supabase SQL Editor einspielt (keine persönlichen Daten; nicht als .sql-Datei im Repo):
+```sql
+create or replace function public.save_doc_if(p_path text, p_data jsonb, p_expect bigint)
+returns jsonb language plpgsql security invoker set search_path = public as $$
+declare cur_saved bigint;
+begin
+  select (data->>'saved')::numeric::bigint into cur_saved from docs where path = p_path for update;
+  if found then
+    if p_expect is not null and cur_saved is distinct from p_expect
+       and cur_saved is distinct from (p_data->>'saved')::numeric::bigint then
+      return jsonb_build_object('ok', false, 'saved', cur_saved);
+    end if;
+    update docs set data = p_data, updated_at = now() where path = p_path;
+  else
+    insert into docs (path, owner, data, updated_at) values (p_path, auth.uid(), p_data, now());
+  end if;
+  return jsonb_build_object('ok', true);
+end $$;
+revoke all on function public.save_doc_if(text, jsonb, bigint) from public, anon;
+grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticated;
+```
+- security invoker: die bestehenden Zeilenregeln gelten weiter (jeder schreibt nur eigene Zeilen).

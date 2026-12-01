@@ -565,9 +565,14 @@ def stale_copy(pw, chk, device):
 # 16 ----------------------------------------------------------------------------
 # The garden is open here, and meanwhile it is saved on another device (PLATO composted there). When this tab saves
 # next, it must not write its older garden back: the other device's version wins and shows up here.
-def other_device(pw, chk, device):
+CAS_MOCK = """window.__rpc=Object.assign(window.__rpc||{},{save_doc_if:({p_path,p_data,p_expect})=>{window.__casCalls=(window.__casCalls||0)+1;
+  const r=window.__store[p_path],cur=r&&r.data?r.data.saved:null;
+  if(r&&p_expect!=null&&cur!==p_expect&&cur!==p_data.saved)return {data:{ok:false,saved:cur},error:null};
+  window.__store[p_path]={path:p_path,data:JSON.parse(JSON.stringify(p_data))};return {data:{ok:true},error:null};}});"""
+def other_device(pw, chk, device, cas=False):
     c = Ctx(pw, device); pg = c.pg
     try:
+        if cas: c.context.add_init_script(CAS_MOCK)   # the database function save_doc_if is installed
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
         chk("own garden with PLATO to start with", bool(pg.evaluate(JS_LABELS, "PLATO")))
         pg.evaluate("""(id)=>{const r=window.__store['data/users/'+id+'/garden'];const d=JSON.parse(JSON.stringify(r.data));
@@ -579,6 +584,7 @@ def other_device(pw, chk, device):
         codes = pg.evaluate("(id)=>((window.__store['data/users/'+id+'/garden']||{}).data.projects||[]).map(p=>p.code).join()", SISI)
         chk("the older garden here is not written over the other device's", "PLATO" not in codes, codes)
         chk("the other device's version shows here, with a short note", not pg.evaluate(JS_LABELS, "PLATO") and seen(pg.get_by_text(re.compile("changed on another device"))))
+        if cas: chk("the check ran inside the database", (pg.evaluate("()=>window.__casCalls||0") or 0) > 0)
     finally:
         c.close()
 
@@ -604,4 +610,5 @@ JOURNEYS = [
     ("P seesaw", seesaw, PHONE),
     ("D old copy", stale_copy, DESKTOP),
     ("D other device", other_device, DESKTOP),
+    ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
 ]

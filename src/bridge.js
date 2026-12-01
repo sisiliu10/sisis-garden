@@ -81,7 +81,20 @@
     const v = data.s !== undefined ? data.s : (data.data && data.data.saved);
     return typeof v === 'number' ? v : (v == null ? null : Number(v));
   }
-  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path) });
+  // write only if the server still has the stamp `expect` (or none expected): checked and written in one step inside the
+  // database (function save_doc_if, see docs/LOG.md 1 Dec 2026), so two devices saving at the same moment cannot
+  // overwrite each other. Returns {ok:true}, {ok:false, saved} when someone else saved first, or null when the
+  // function is not in the database (then the game checks with savedAt and writes with set, as before).
+  let casMissing = false;
+  async function setIf(path, obj, expect) {
+    if (casMissing) return null;
+    const { data, error } = await sb.rpc('save_doc_if', { p_path: path, p_data: obj, p_expect: typeof expect === 'number' ? expect : null });
+    if (error) { if (/save_doc_if|PGRST202|404|not find|does not exist/i.test((error.code || '') + ' ' + (error.message || ''))) { casMissing = true; return null; } throw err(error); }
+    if (!data || typeof data !== 'object') { casMissing = true; return null; }
+    if (data.ok && path === 'gardens/' + uid) docSaved();
+    return { ok: !!data.ok, saved: typeof data.saved === 'number' ? data.saved : Number(data.saved) || null };
+  }
+  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path), setIf: (o, expect) => setIf(path, o, expect) });
   const db = {
     doc,
     // no collection listener any more: it reloaded the whole gardens table for every player on every save (see window.__gardens)

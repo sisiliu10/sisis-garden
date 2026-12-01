@@ -1804,10 +1804,15 @@ function makeWriter(getRef,getData,guard){
     try{
       if(guard&&guard.ready&&!guard.ready()){busy=false;again=false;return;}   // not before the server's copy was read
       const data=getData();
-      if(guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
+      // best: the database checks the stamp and writes in one step (save_doc_if); without it, read the stamp first
+      let done=false;
+      if(guard&&ref.setIf){const r=await ref.setIf(data,guard.get());
+        if(r&&!r.ok){busy=false;again=false;guard.conflict(r.saved);return;}
+        done=!!r;}
+      if(!done&&guard&&ref.savedAt){let s;try{s=await ref.savedAt();}catch(e){s=undefined;}
         const base=guard.get();
         if(typeof s==='number'&&base!==null&&s!==base&&s!==data.saved){busy=false;again=false;guard.conflict(s);return;}}
-      await ref.set(data); fails=0;
+      if(!done)await ref.set(data); fails=0;
       if(guard){guard.set(data.saved);if(guard.ok)guard.ok(data);}
     }
     catch(e){ if(e&&e.code==='invalid_argument'&&ref===pubRef()){ canWrite=false; } else if(++fails<=5) setTimeout(run,8000*fails); }
@@ -10211,7 +10216,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796144082"></script>
+<script src="config.js?v=1796144221"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -10242,7 +10247,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 17:54';
+  const BUILD = '01.12. 17:57';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10296,7 +10301,20 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const v = data.s !== undefined ? data.s : (data.data && data.data.saved);
     return typeof v === 'number' ? v : (v == null ? null : Number(v));
   }
-  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path) });
+  // write only if the server still has the stamp `expect` (or none expected): checked and written in one step inside the
+  // database (function save_doc_if, see docs/LOG.md 1 Dec 2026), so two devices saving at the same moment cannot
+  // overwrite each other. Returns {ok:true}, {ok:false, saved} when someone else saved first, or null when the
+  // function is not in the database (then the game checks with savedAt and writes with set, as before).
+  let casMissing = false;
+  async function setIf(path, obj, expect) {
+    if (casMissing) return null;
+    const { data, error } = await sb.rpc('save_doc_if', { p_path: path, p_data: obj, p_expect: typeof expect === 'number' ? expect : null });
+    if (error) { if (/save_doc_if|PGRST202|404|not find|does not exist/i.test((error.code || '') + ' ' + (error.message || ''))) { casMissing = true; return null; } throw err(error); }
+    if (!data || typeof data !== 'object') { casMissing = true; return null; }
+    if (data.ok && path === 'gardens/' + uid) docSaved();
+    return { ok: !!data.ok, saved: typeof data.saved === 'number' ? data.saved : Number(data.saved) || null };
+  }
+  const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o), savedAt: () => savedAt(path), setIf: (o, expect) => setIf(path, o, expect) });
   const db = {
     doc,
     // no collection listener any more: it reloaded the whole gardens table for every player on every save (see window.__gardens)
@@ -10811,7 +10829,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 17:54';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 17:57';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
