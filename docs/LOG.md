@@ -121,3 +121,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-01 Runde Sterne, bessere Fiction-Regel
 - Sterne im Stil von Sisis Vorlage (eigene Form, 12x11): dunkelbraune Kontur, Gold, Glanz oben links, warmer Schatten unten; leere blass. Regal 1x (64 px Reihe), Buchansicht 2x.
 - Fiction-Regel umgedreht: Non-fiction nur bei klaren Sachbuch-Subjects (Psychologie, Business ...), sonst Fiction (The Family Experiment, Geschlossene Gesellschaft waren falsch). bk.fv Regelversion: automatisch einsortierte Bücher werden neu eingeordnet, von Hand gesetzte (fm) nie.
+
+## 2026-12-01 Weltkarte, keine Kreisblende
+- MAP-Knopf öffnet jetzt eine gezeichnete Pixel-Weltkarte (07-worldmap.js, 240x150 Spielpixel, ganzzahlig vergrößert): Festland mit Garten (Zaun, Häuschen, Brunnen, Beete), Berge, Wälder, Wege, Steg mit Boot und Bootsroute zur Idea Island (Leuchtturm blinkt), Baustellen „9 to 5“ und „Cinema“ (soon). Namensschilder sind Buttons, beim Hover/Fokus hüpft ein Pfeil; aktueller Ort dunkel mit „you“; Leute-Zähler. Das alte Mini-Menü ist aus. Labels englisch (Sisi will alles auf Englisch, Rest folgt).
+- Schwarze Kreisblende beim Ortswechsel entfernt (irisOpen leer). Die Bootsfahrt-Abblende bleibt.
+- Blind-Test „menu“ auf die Karte umgestellt (Garden, Idea Island).

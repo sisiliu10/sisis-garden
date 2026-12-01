@@ -232,13 +232,13 @@ def menu_and_cottage(pw, chk, device):
     try:
         c.enter()
         c.menu()
-        names = ["Garten", "Ideen-Insel"]
-        chk("menu lists only Garten and Ideen-Insel", all(seen(c.btn(n)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Gruppen")),
+        names = ["Garden", "Idea Island"]
+        chk("map lists Garden and Idea Island", all(seen(c.btn(n, exact=False)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Gruppen")),
             str([n for n in names if not seen(c.btn(n))]))
-        c.press(c.btn("Ideen-Insel")); pg.wait_for_timeout(2000)
-        chk("menu: Ideen-Insel goes to the island", seen(pg.get_by_text("Ideen-Insel", exact=True)))
-        c.menu(); c.press(c.btn("Garten")); pg.wait_for_timeout(2000)
-        chk("menu: Garten goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
+        c.press(c.btn("Idea Island", exact=False)); pg.wait_for_timeout(2000)
+        chk("map: Idea Island goes to the island", seen(pg.get_by_text("Ideen-Insel", exact=True)) or seen(pg.get_by_text("Idea Island", exact=True)))
+        c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
+        chk("map: Garden goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
@@ -422,7 +422,7 @@ def chat_and_panels(pw, chk, device):
             seen(c.btn("✦ Surprise me")))
         c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
         pg.wait_for_timeout(800)
-        c.menu(); c.press(c.btn("Garten")); pg.wait_for_timeout(1500)
+        c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
         c.press(c.btn("Friends")); pg.wait_for_timeout(800)
         chk("Friends opens the friend book", seen(pg.get_by_role("heading", name="Freunde", exact=True)) and
             seen(pg.get_by_text("Sisi", exact=True)))
