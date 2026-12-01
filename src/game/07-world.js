@@ -86,6 +86,15 @@ function drawMoon(mx,my,r){
       if(lit){R(mx+dx,my+dy,1,1,cr.some(c=>c[0]===dx&&c[1]===dy)?'#e9dcae':'#fff3c8');}
       else{const a=X.globalAlpha;X.globalAlpha=a*.28;R(mx+dx,my+dy,1,1,'#aab4d8');X.globalAlpha=a;}}}
 }
+// the snowflakes for this screen size: place, depth (0 far, 1 middle, 2 near), speed, sway (made once, the same every frame)
+let SNOWF=null;
+function snowFlakes(){
+  if(SNOWF&&SNOWF.W===W&&SNOWF.H===H)return SNOWF.f;
+  const n=Math.round(W*H/1100),f=[];
+  for(let i=0;i<n;i++){const r=k=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v);},z=r(1),l=z<.58?0:z<.92?1:2;
+    f.push({l,x:r(2)*(W+20),y:r(3)*(H+20),sp:[8,14,21][l]+r(4)*4,wind:[1.5,3,4.5][l],sw:[1.5,3,4.5][l]*(.6+r(5)*.8),ph:r(6)*6.283,fq:.35+r(7)*.45});}
+  SNOWF={W,H,f};return f;
+}
 // falling rain or snow over the whole screen (garden and island share it)
 function wxParticles(t,wx,groundY){
   if(wx.rain>0){
@@ -95,9 +104,14 @@ function wxParticles(t,wx,groundY){
     g.globalAlpha=1;
   }
   if(wx.snow>0){
-    const n=Math.floor(W*H/380);
-    for(let i=0;i<n;i++){const sp=10+(i%5)*4,y=Math.floor((i*91.7+t*sp)%(H+8))-4,x=Math.floor((i*57.3+Math.sin(t*.9+i)*5+t*4)%(W+10))-5;
-      g.globalAlpha=i%3?.75:.95;R(x,y,i%4?1:2,i%4?1:2,'#ffffff');}
+    // Snow in three depths, far fewer flakes than before (Sisi: "looks weird", it was a screen full of white squares):
+    // far flakes are faint single pixels that fall slowly, nearer ones brighter and faster, the nearest few are a
+    // small soft plus. Each flake sways on its own gentle curve, so they drift instead of jittering.
+    const f=snowFlakes();
+    for(const s of f){const y=Math.floor((s.y+t*s.sp)%(H+20))-10,x=Math.floor(((s.x+t*s.wind+Math.sin(t*s.fq+s.ph)*s.sw)%(W+20)+(W+20))%(W+20))-10;
+      if(s.l===0){g.globalAlpha=.5;R(x,y,1,1,'#e6edf8');}
+      else if(s.l===1){g.globalAlpha=.85;R(x,y,1,1,'#f5f8ff');}
+      else{g.globalAlpha=.4;R(x-1,y,3,1,'#ffffff');R(x,y-1,1,3,'#ffffff');g.globalAlpha=.9;R(x,y,1,1,'#ffffff');}}
     g.globalAlpha=1;
   }
 }

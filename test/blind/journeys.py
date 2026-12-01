@@ -465,7 +465,8 @@ def weather(pw, chk, device):
         finally:
             c.close()
     chk("rain code 61 shows falling rain (moving pixels vs clear)", rates[61] > max(0.003, 5 * rates[2]), str(rates))
-    chk("snow code 71 shows falling snow (moving pixels vs clear)", rates[71] > max(0.003, 5 * rates[2]), str(rates))
+    # snow is lighter since 1 Dec 2026 (fewer flakes, Sisi), so the bar is lower than for rain
+    chk("snow code 71 shows falling snow (moving pixels vs clear)", rates[71] > max(0.0012, 5 * rates[2]), str(rates))
 
 
 # 12/13 -----------------------------------------------------------------------

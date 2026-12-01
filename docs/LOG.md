@@ -326,3 +326,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 2026-12-01 Sonnenblume mit echten Blütenblättern
 - Sisi: „die sieht ugly aus“, „das ist einfach ein Kreis“ (Sonnenblume in der Pflanzenwahl).
 - Der Kopf war eine gelbe Scheibe mit braunem Punkt, dazu eine zweite kleine Scheibe. Jetzt ein Kopf (sunHead, R 10): 12 spitze Blütenblätter (Rand R·0,66 + R·0,36·|cos 6a|^1,5), helle Spitzen, orange Ansatz, dunklere Lücken, brauner Samenkreis mit dunklen Körnern. Die zweite Blüte ist weg. Blätter jetzt spitz mit heller Oberkante. TOPS Stufe 4: 38. Varianten nebeneinander verglichen, die mit den klarsten Blättern genommen.
+
+## 2026-12-01 Schnee ruhiger
+- Sisi (Screenshot bei echtem Schnee in München): „I don't like this snow, it looks weird“.
+- Vorher: rund W·H/380 Flocken (bei 685x457 etwa 820) als weiße 1x1- und 2x2-Quadrate, alle fast gleich hell, gezittert per sin(t+i). Wirkte wie Bildrauschen.
+- Jetzt (snowFlakes, einmal pro Bildgröße erzeugt): W·H/1100 Flocken in drei Tiefen. Hinten: blasse Einzelpixel, langsam (8–12 px/s). Mitte: hellere Einzelpixel (14–18 px/s). Vorne (etwa 8 %): kleines weiches Plus mit hellem Kern (21–25 px/s). Jede Flocke schwingt sanft auf ihrer eigenen Kurve und treibt leicht mit dem Wind.
+- Blind-Test „snow code 71“: Schwelle für bewegte Pixel 0,0012 statt 0,003 (weniger Flocken gewollt).
