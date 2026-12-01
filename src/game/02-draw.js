@@ -182,21 +182,29 @@ function drawPlantTile(p,t){
     toadstool:pToad,lollipop:pLolly,cloud:pCloud,balloon:pBalloon,flytrap:pTrap,crystal:pCrystal,star:pStar})[p.kind](x,y,st,c);
   X=g;
 }
+// a sunflower head with single petals around a seed centre (not just a yellow disc): 12 pointed petals, each with a
+// light tip and an orange base, gaps between them, and a brown centre with dark seeds
+function sunHead(hx,hy,R0,c){
+  const Y=c.fl('#f8cd3a'),YL=c.fl('#ffe486'),YD=c.fl('#e3a21f'),OR=c.fl('#b86a14'),BR=c.fl('#6b3f1f'),BL=c.fl('#8b5a32'),BD='#3e2412',rc=R0*.4;
+  for(let dy=-R0-1;dy<=R0+1;dy++)for(let dx=-R0-1;dx<=R0+1;dx++){
+    const d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),k=Math.abs(Math.cos(a*6)),rim=R0*.66+R0*.36*Math.pow(k,1.5);   // 12 petals
+    if(d<=rc){R(hx+dx,hy+dy,1,1,(dx+dy)%2===0&&d>.8?BD:(dx<0&&dy<0?BL:BR));continue;}
+    if(d>rim+.25)continue;
+    R(hx+dx,hy+dy,1,1,d<rc+1.2?OR:k<.45?YD:d>rim-1.1?YL:Y);
+  }
+  R(hx-1,hy-1,1,1,BL);
+}
 function pSun(x,y,st,c){
   const h=st===2?13:st===3?19:24;
+  // stem (light on the left), pointed leaves with a light top edge
   R(x,y-h,2,h,c.LD);R(x,y-h,1,h,c.L);
-  R(x-5,y-7,5,2,c.L);R(x-6,y-6,1,1,c.L);R(x-4,y-7,3,1,c.LL);
-  R(x+2,y-10,5,2,c.L);R(x+7,y-11,1,1,c.L);R(x+3,y-10,3,1,c.LL);
-  if(st>=3){R(x-5,y-15,5,2,c.L);R(x-4,y-15,3,1,c.LL);}
-  if(st===2){disc(x,y-h,2,c.LL);return;}
-  const Y=c.fl('#f8cd3a'),YD=c.fl('#e0a020'),BR=c.fl('#6b3f1f');
-  if(st===3){const hx=x+c.dr,hy=y-h-1+c.dr;disc(hx,hy,3,c.L);[[-1,-4],[1,-4],[-4,0],[4,0],[0,4]].forEach(([a,b])=>R(hx+a,hy+b,1,1,Y));return;}
-  [[-1,-15],[-2,-16],[-3,-17],[-4,-18]].forEach(([a,b])=>R(x+a,y+b,1,1,c.LD));
-  const sx=x-7,sy=y-21+c.dr;disc(sx,sy,4,YD);disc(sx,sy,3,Y);disc(sx,sy,1,BR);
-  const hx=x+c.dr*2+c.sw,hy=y-h-3+c.dr*2;
-  disc(hx,hy,7,YD);disc(hx,hy,6,Y);
-  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;R(Math.round(hx+Math.cos(a)*5),Math.round(hy+Math.sin(a)*5),1,1,c.fl('#ffe27a'));}
-  disc(hx,hy,3,BR);R(hx-1,hy-1,1,1,c.fl('#8b5a32'));R(hx+1,hy,1,1,'#4a2a14');R(hx-1,hy+1,1,1,'#4a2a14');R(hx+1,hy+2,1,1,'#4a2a14');
+  const leaf=(lx,ly,dir,n)=>{for(let i=0;i<n;i++){const t=i/(n-1);R(lx+dir*i,ly-Math.round(t*1.5),1,1,c.LL);R(lx+dir*i,ly+1-Math.round(t*1.5),1,1,c.L);if(i<n-2)R(lx+dir*i,ly+2-Math.round(t*1.5),1,1,c.LD);}};
+  leaf(x-1,y-7,-1,6);leaf(x+2,y-10,1,6);
+  if(st>=3)leaf(x-1,y-15,-1,5);
+  if(st===2){disc(x,y-h,2,c.LL);R(x,y-h-2,1,1,c.L);return;}
+  const hx=x+c.dr+(st===4?c.sw:0),hy=y-h-(st===4?4:2)+c.dr;
+  if(st===3){disc(hx,hy,3,c.L);disc(hx,hy,2,c.LD);[[0,-4],[-3,-3],[3,-3],[-4,0],[4,0]].forEach(([a,b])=>R(hx+a,hy+b,1,1,c.fl('#f8cd3a')));return;}
+  sunHead(hx,hy,10,c);
 }
 function pLantern(x,y,st,c){
   const h=st===2?11:st===3?16:20, lit=st===4;

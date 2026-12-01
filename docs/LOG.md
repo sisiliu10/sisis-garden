@@ -322,3 +322,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - security invoker: die bestehenden Zeilenregeln gelten weiter (jeder schreibt nur eigene Zeilen).
 - Sisi hat save_doc_if eingespielt („Success. No rows returned“, 1 Dec 2026 18:00).
 - Absicherung: Gibt die Funktion einen Fehler zurück (egal welchen), speichert das Spiel für den Rest des Besuchs auf dem alten Weg weiter, statt gar nicht mehr zu speichern. Journey „D db check broken“.
+
+## 2026-12-01 Sonnenblume mit echten Blütenblättern
+- Sisi: „die sieht ugly aus“, „das ist einfach ein Kreis“ (Sonnenblume in der Pflanzenwahl).
+- Der Kopf war eine gelbe Scheibe mit braunem Punkt, dazu eine zweite kleine Scheibe. Jetzt ein Kopf (sunHead, R 10): 12 spitze Blütenblätter (Rand R·0,66 + R·0,36·|cos 6a|^1,5), helle Spitzen, orange Ansatz, dunklere Lücken, brauner Samenkreis mit dunklen Körnern. Die zweite Blüte ist weg. Blätter jetzt spitz mit heller Oberkante. TOPS Stufe 4: 38. Varianten nebeneinander verglichen, die mit den klarsten Blättern genommen.
