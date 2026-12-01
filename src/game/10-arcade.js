@@ -92,7 +92,7 @@ function openArcade(k){
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
 function arcStart(){Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
 function arcOver(){
-  arcState='over';arcPres(true);try{Sfx.splash&&Sfx.splash();}catch(e){}
+  arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
   arcMsg.textContent=(rec?'Neuer Rekord: '+arcScore+'!':'Punkte: '+arcScore)+(c?'  +'+c+' Münzen':'');
   arcGo.textContent='Nochmal';arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
@@ -110,16 +110,19 @@ function arcBoardPaint(){
 setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
 
 /* ---------- input ---------- */
-let arcPtr=null;
-arcCv.addEventListener('pointerdown',e=>{e.preventDefault();const r=arcCv.getBoundingClientRect();arcPtr=(e.clientX-r.left)/r.width*ARC_W;
+// arcHold: pressed right now (mouse, finger or space), for games where you hold instead of tap
+let arcPtr=null,arcHold=false;
+arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const r=arcCv.getBoundingClientRect();arcPtr=(e.clientX-r.left)/r.width*ARC_W;
   if(arcState!=='play'){if(arcState==='idle'||arcState==='over')arcStart();return;}arcG.tap&&arcG.tap(arcPtr);});
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;}));addEventListener('blur',()=>{arcHold=false;});
+arcCv.addEventListener('contextmenu',e=>e.preventDefault());
 arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const r=arcCv.getBoundingClientRect();arcPtr=(e.clientX-r.left)/r.width*ARC_W;arcG.aim&&arcG.aim(arcPtr);});
 const arcKeys={};
 addEventListener('keydown',e=>{if(!arcM.classList.contains('show'))return;
   if(e.key==='Escape'){arcClose();return;}
-  if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();if(arcState==='play')arcG.tap&&arcG.tap();else if(document.activeElement!==arcGo)arcStart();}
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();arcHold=true;if(e.repeat&&arcG&&arcG.ownHud)return;if(arcState==='play')arcG.tap&&arcG.tap();else if(document.activeElement!==arcGo)arcStart();}
   arcKeys[e.key]=true;});
-addEventListener('keyup',e=>{arcKeys[e.key]=false;});
+addEventListener('keyup',e=>{arcKeys[e.key]=false;if(e.key===' '||e.key==='ArrowUp'||e.key==='w')arcHold=false;});
 arcGo.onclick=()=>arcStart();
 document.getElementById('arcX').onclick=()=>arcClose();
 arcM.addEventListener('click',e=>{if(e.target===arcM)arcClose();});
@@ -186,6 +189,7 @@ const ARC_GAMES={bee:BEE,rain:RAIN};
 
 function arcDraw(){
   arcG.draw();
+  if(arcG.ownHud){arcG.hud();return;} // a game that draws its own score bar and start/end screens
   AR(0,0,ARC_W,13,'rgba(29,18,56,.55)');arcText(String(arcScore),ARC_W/2,10,'#fff');
   arcX.textAlign='left';arcX.fillStyle='#f2c94c';arcX.font='8px Silkscreen, monospace';arcX.fillText('REKORD '+arcBest(arcK),4,10);
   const live=arcLivePeers(arcK).filter(p=>!p.over);if(live.length){arcX.textAlign='right';arcX.fillStyle='#7cf08a';arcX.fillText(live[0].n.toUpperCase()+' '+live[0].s,ARC_W-4,10);}
@@ -197,4 +201,4 @@ function arcDraw(){
   arcDraw();})(0);
 
 /* a friend playing right now lights a green dot on the cottage cabinet */
-function arcAnyLive(){return ['bee','rain'].some(k=>arcLivePeers(k).length>0);}
+function arcAnyLive(){return Object.keys(ARC_GAMES).some(k=>arcLivePeers(k).length>0);}

@@ -149,7 +149,9 @@ def map_and_island(pw, chk, device):
         chk("map shows smaller garden islands", len(others) >= 1, f"{[o.inner_text()[:10] for o in others]}")
         chk("own garden island labelled 'Du' on map", seen(pg.get_by_role("button", name=re.compile(r"^Du\b"))) or
             seen(pg.get_by_text("Du", exact=True)))
-        c.press(isl); pg.wait_for_timeout(2000)
+        c.press(isl)
+        # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
+        wait_seen(pg, pg.get_by_text(re.compile(r"^(Ideen-Insel|Idea Island)$")), 8000); pg.wait_for_timeout(300)
         chk("tapping community island goes there", seen(pg.get_by_text("Ideen-Insel", exact=True)) and seen(c.btn("Etwas hinlegen", exact=False)) or seen(pg.get_by_text("Ideen-Insel", exact=True)),
             "counter text missing")
     finally:
@@ -256,6 +258,7 @@ def menu_and_cottage(pw, chk, device):
             pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(c.btn("Bienenflug", exact=False))
         chk("Arcade offers Quiz Show and Vier gewinnt",
             opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Vier gewinnt", exact=False)))
+        chk("Arcade offers Office Crush", opened and seen(c.btn("Office Crush", exact=False)))
         if opened:
             connect_four(c, chk)
     finally:

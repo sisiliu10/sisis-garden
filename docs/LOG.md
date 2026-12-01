@@ -138,3 +138,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Daten: home.fo (log, run, last) nur im privaten Garten-Dokument, nie in gardens/<uid>. Live-Presence nur dk (sitzt) und fo [Ende, Dauer, Rest], kein Label: Besucher sehen dich sitzen und die Minuten auf dem Bildschirm.
 - Nebenbei: Sonnenstrahl vom Fenster lief rechts aus dem Raum (grauer Keil), jetzt abgeschnitten.
 - Blind-Test: Gast-Tisch = Dashboard, eigener Tisch = Focus, Start zeigt Timer, Stop ohne Minuten loggt nichts.
+
+## 2026-12-01 Arcade: Office Crush
+- Neues Automatenspiel nach Sisis Wunsch (Idee wie „Office Kissing“, aber eigene Grafik, eigene Figuren, eigener Name): Gedrückt halten (Maus, Finger, Leertaste) = zur Crush rüberlehnen und küssen, loslassen bevor der Chef schaut. Arbeitstag 9:00-17:00 an der Wanduhr (80 s). Love-Level (5 Herzen) füllt sich beim Küssen am Stück und multipliziert die Punkte (alle 0,5 s +Level), sinkt beim Arbeiten. Feierabend = +20.
+- Chef: telefoniert mit Sprechblase abgewandt (sicher), dreht erst den Stuhl (Seitenansicht = Warnung, 0,9 s morgens bis 0,5 s abends), dann schaut er; Telefon klingelt, er dreht sich weg. Später: Fake-Drehungen und kurze Blicke mitten im Anruf. Ab ca. 11:40 läuft eine Praktikantin mit Kaffee vorne vorbei (sieht euch ab der Mitte). Bot-Test: mit 0,3 s Reaktion schafft man den Tag immer, mit 0,4 s meist nicht mehr am Ende.
+- Du sitzt mit deinem eigenen Avatar am Schreibtisch, die Crush ist eine von fünf gezeichneten Kolleginnen/Kollegen. Score-Leiste nach Sisis Vorlage: schwarz, „score“ blau, rosa Pixelherz, goldene Ziffern mit dunkelrotem Rand (alles eigene Pixelbuchstaben).
+- Arcade-Rahmen: arcHold (gedrückt halten), Spiele mit eigener Leiste (ownHud), ohne Platsch-Ton am Ende (quiet). Bestenliste unter Freunden wie bei den anderen (Schlüssel „crush“).

@@ -935,7 +935,7 @@
 .arctop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .arct{font-family:Silkscreen,monospace;font-size:20px;letter-spacing:.5px;color:#f2c94c;text-shadow:2px 2px 0 #e8506c}
 .arcx{margin:0 0 0 auto!important;width:auto!important;padding:6px 12px!important;background:#3b2a6e!important;color:#fff6e0!important;border-color:#fff6e0!important}
-#arcCv{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;border:3px solid #fff6e0;box-shadow:0 0 0 3px #1d1238;background:#1d1238;touch-action:none;cursor:pointer;outline:none}
+#arcCv{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:3px solid #fff6e0;box-shadow:0 0 0 3px #1d1238;background:#1d1238;touch-action:none;cursor:pointer;outline:none}
 #arcCv:focus-visible{box-shadow:0 0 0 3px #f2c94c}
 .arcmsg{min-height:22px;margin-top:8px;font-size:15px;font-weight:600;text-align:center;color:#f2c94c}
 .arcmsg:empty{min-height:0;margin:0}
