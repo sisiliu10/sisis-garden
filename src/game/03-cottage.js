@@ -231,7 +231,7 @@ try{const b=JSON.parse(localStorage.getItem(BKEY));if(b&&Array.isArray(b.list))b
 const booksM=document.getElementById('booksM');
 function cleanBooks(b){
   if(!b||!Array.isArray(b.list)) return null;
-  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm}))};
+  return {saved:num(b.saved,0),seeded:!!b.seeded,seeds:Array.isArray(b.seeds)?b.seeds.filter(x=>typeof x==='string').slice(0,20):undefined,list:b.list.slice(0,BK_MAX).filter(x=>x&&typeof x.ti==='string').map(x=>({id:str(String(x.id||''),20).replace(/[^\d]/g,''),ti:str(x.ti,120),au:str(x.au,60),sh:str(x.sh,40)||'to-read',ra:clamp(Math.round(num(x.ra,0)),0,5),dr:num(x.dr,0),da:num(x.da,0),m:!!x.m,en:str(x.en,120),ds:str(x.ds,420),yr:(num(x.yr,0)>0&&num(x.yr,0)<2200)?Math.round(x.yr):0,ci:clamp(Math.round(num(x.ci,0)),-1,1e9),cq:str(x.cq,200),cp:!!x.cp,fi:clamp(Math.round(num(x.fi,0)),0,2),fm:!!x.fm,fv:clamp(Math.round(num(x.fv,0)),0,9)}))};
 }
 books=cleanBooks(books);
 if(!books) books={saved:1,list:[]};
@@ -350,22 +350,23 @@ async function describeBook(bk){
 }
 // fiction or non-fiction (bk.fi: 1 fiction, 2 non-fiction, 0 not known yet; bk.fm: set by hand, never overwritten).
 // From the book's subjects at Open Library (only title and author are sent, as for covers).
-const BK_FIC=/\b(fiction|novel|novels|roman|romane|novela|novelle|erz(ä|a)hlung|short stories|kurzgeschichten|drama|plays|theater|theatre|poetry|poems|gedichte|lyrik|fantasy|science fiction|thriller|mystery|krimi|fairy tales|m(ä|a)rchen)\b/i;
-const BK_NF=/\b(nonfiction|non-fiction|biography|autobiography|memoir|philosophy|psychology|self-help|business|economics|history|science|politics|essays|sachbuch|ratgeber|management|finance|investing|wealth|happiness|love)\b/i;
+const BK_FIC=/\b(fiction|novel|novels|roman|romane|novela|novelle|erz(ä|a)hlung|short stories|kurzgeschichten|drama|plays|theater|theatre|poetry|poems|gedichte|lyrik|fantasy|science fiction|thriller|mystery|krimi|fairy tales|m(ä|a)rchen|stories|suspense|crime|romance|satire|dystopia|dystopias)\b/i;
+const BK_NF=/\b(nonfiction|non-fiction|biography|autobiography|memoir|philosophy|psychology|self-help|business|economics|history|science|politics|essays|sachbuch|ratgeber|management|finance|investing|wealth|happiness|love|self-realization|self-actualization|success|conduct of life|spirituality|religion|sociology|neuroscience|leadership|entrepreneurship)\b/i;
 async function bkGenreFind(bk){
   const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
   for(const [ti,au] of tries){
     try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=subject&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
       const j=await r.json(),subs=(j.docs||[]).flatMap(d=>Array.isArray(d.subject)?d.subject.slice(0,60):[]);if(!subs.length)continue;
       const f=subs.filter(x=>BK_FIC.test(x)).length,n=subs.filter(x=>BK_NF.test(x)).length;
-      return f>=Math.max(1,n*.5)?1:2;}catch(e){return -1;}} // -1: no connection, try again next time
+      // non-fiction only with clear signs of it (psychology, business …); a novel's subjects often never say "fiction"
+      return n>0&&f<n*.5?2:1;}catch(e){return -1;}} // -1: no connection, try again next time
   return 0;}
-let bkGenreBusy=false;
+let bkGenreBusy=false;const BK_FV=2; // rule version: books sorted by an older rule are sorted again (never ones set by hand)
 async function bkGenres(){
   if(bkGenreBusy||visiting||!books)return;bkGenreBusy=true;let changed=false;
-  try{for(const bk of books.list.filter(b=>b.sh==='read'&&!b.fi&&!b.fm).slice(0,60)){
+  try{for(const bk of books.list.filter(b=>b.sh==='read'&&!b.fm&&(!b.fi||b.fv!==BK_FV)).slice(0,60)){
       if(!booksM.classList.contains('show'))break;
-      const fi=await bkGenreFind(bk);if(fi<0)break;if(!fi){bk.fi=1;bk.fm=false;}else bk.fi=fi; // nothing found: a novel is the safe guess, easy to move
+      const fi=await bkGenreFind(bk);if(fi<0)break;bk.fi=fi||1;bk.fv=BK_FV; // nothing found: a novel is the safe guess, easy to move
       changed=true;clearTimeout(bkCovTimer);bkCovTimer=setTimeout(()=>{if(booksM.classList.contains('show')&&!bkDragged)renderBooks();},250);}
     if(changed)saveBooks();
   }finally{bkGenreBusy=false;}}

@@ -117,3 +117,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-01 Sterne neu
 - Bewertung: fünf 11x11-Pixelsterne (9x9-Stern mit 1-px-Tintenkontur, leere Sterne zart creme), frei mittig unter dem Buch unter dem Regalbrett, kein Etikett mehr. Read-Regale mit mehr Abstand (--gp 46px). Gleicher Stern in der Buchansicht (22 px).
 - Pixelify-Sans-Ligatur „fi“ sah aus wie „A“ (Non-Action): Ligaturen global aus.
+
+## 2026-12-01 Runde Sterne, bessere Fiction-Regel
+- Sterne im Stil von Sisis Vorlage (eigene Form, 12x11): dunkelbraune Kontur, Gold, Glanz oben links, warmer Schatten unten; leere blass. Regal 1x (64 px Reihe), Buchansicht 2x.
+- Fiction-Regel umgedreht: Non-fiction nur bei klaren Sachbuch-Subjects (Psychologie, Business ...), sonst Fiction (The Family Experiment, Geschlossene Gesellschaft waren falsch). bk.fv Regelversion: automatisch einsortierte Bücher werden neu eingeordnet, von Hand gesetzte (fm) nie.
