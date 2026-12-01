@@ -171,3 +171,6 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-01 Fokus-Karte entschlackt
 - Sisi: „too much text, not user friendly“. Weg sind der Einleitungssatz, die Überschriften „What are you working on?“ und „How long?“, der Gieß-Hinweis (steht jetzt im Tooltip der Projekt-Chips), „Nothing yet today.“, „This week“ und der Knopf „Get up“.
 - Neu: Chips, darunter 15/25/50/90 min und ein breiter Start-Knopf. Eigene Eingabe nur noch über einen kleinen „+“-Chip. „Today“ erscheint nur, wenn es heute schon Sitzungen gab (höchstens 4). Dashboard als leiser Textlink, Close steht auch vom Tisch auf, solange keine Sitzung läuft.
+
+## 2026-12-01 Ziffern nicht mehr zu dick
+- Sisi: „die Zahlen sind so dick, neben den Buchstaben sieht das nicht well aligned aus“. Ursache: PxNum (Jersey 10) hat nur eine Strichstärke; bei font-weight 600/700 hat der Browser eine fette Version dazugerechnet. @font-face hat jetzt font-weight:100 900, damit wird nichts mehr künstlich verdickt. Ziffern haben jetzt dieselbe Strichstärke wie die Buchstaben, überall im Spiel.

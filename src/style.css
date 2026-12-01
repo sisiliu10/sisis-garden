@@ -1,6 +1,7 @@
 /* digits 0-9 come from a clearer pixel font (see fonts/README.md); letters stay Pixelify Sans. 125% = digits at
    exactly 20 px when the text is 16 px, so they sit on whole pixels */
-@font-face{font-family:PxNum;src:url(fonts/pxnum.woff2) format("woff2");unicode-range:U+0030-0039;size-adjust:125%;font-display:swap}
+@font-face{font-family:PxNum;src:url(fonts/pxnum.woff2) format("woff2");unicode-range:U+0030-0039;size-adjust:125%;font-weight:100 900;font-display:swap}
+  /* one weight only: the range stops browsers from faking a bold version, which made digits much thicker than the letters */
   :root{--ink:#2a2430;--paper:#fffdf7;--sky:#6fa6e3;--grass:#7dc46c;--water:#4fb3e8;--muted:#6b6475}
   *{box-sizing:border-box;margin:0;padding:0}
   button,input,select,textarea{font-family:inherit}
