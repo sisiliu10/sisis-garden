@@ -243,3 +243,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Das Eingabefeld steht wieder unten in der Mitte (Desktop 440 px, Handy volle Breite neben dem Knopf). Tippen und Enter schickt die Sprechblase, das Fenster bleibt zu. Enter im Garten springt ins Feld, Escape verlässt es.
 - Unten links ein lila CHAT-Knopf im Stil des MAP-Knopfs (Sprechblase, rote Zahl für ungelesene Nachrichten als Ecke oben rechts). Er öffnet und schließt das Fenster über sich (gleiche Aufroll-Animation wie die Karte). Handy: nur die Sprechblase, links im Feld-Streifen (unten links liegen dort schon „Only you“ und die Münzen).
 - Leeres Fenster: „Nothing said yet. Only this visit shows up here.“
+
+## 2026-12-01 Wippe für zwei
+- Sisi: „füge noch ne Wippe hinzu, die so funktioniert, dass wenn 2 Avatare drauf sitzen, man interaktiv miteinander wippen kann“.
+- Steht im unteren Garten rechts vom Weg, unter der Wäscheleine (WS x 190, y 466). Gelbes Brett mit roten Sitzen und Griffen auf einem kleinen Metallbock.
+- Antippen: der Avatar läuft zum nächsten freien Sitz und setzt sich (Seitenansicht, Hände am Griff; neue Pose drawAvatarSide o.seat). Wer unten ist, stößt sich ab (Wippe antippen oder Leertaste), dann geht das andere Ende runter; so wechselt man sich ab. Allein hüpft man nur kurz hoch und landet wieder. Aufprall mit Staubwölkchen und dumpfem Ton, beim Schwung lachen die beiden.
+- Gras antippen oder Pfeiltasten: absteigen. „Push“ eines Freundes schubst einen von der Wippe.
+- Sync: niemand „besitzt“ das Brett, alle rechnen dieselbe kleine Simulation. Präsenz ws:[Sitz, Zahl der Stöße, welches Ende unten ist]. Ein neuer Stoß eines Mitspielers wird nachgespielt; wer später dazukommt, übernimmt das untere Ende vom Reiter; sitzen zwei auf demselben Platz, behält ihn die kleinere ID.
+- Der Pfeilknopf oben („↓“ auf dem Handy) hat jetzt einen Namen für Screenreader („Down to the skills“ / „Up to the projects“).
+- Test-Hooks: window.__seesawSpot(), window.__ws(). Neue Blind-Journeys „D seesaw“ / „P seesaw“.

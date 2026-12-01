@@ -34,7 +34,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
     if(toMe)startKnock(ax,ay);}
 }
 function startKnock(ax,ay){
-  slide=null;
+  slide=null;if(wsSeat!==null){wsSeat=null;lastPres='';}   // pushed off the seesaw
   if(riding)dismount();
   if(scene!=='garden'||av.jump)return;let dx=av.x-ax,dy=av.y-ay,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;if(Math.abs(dx)<.3){dx=dx<0?-.6:.6;}
   let dist=46,tx,ty;for(;dist>6;dist-=6){tx=clamp(av.x+dx*dist,-OX+8,CW+OX-8);ty=clamp(av.y+dy*dist*.5,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
@@ -229,6 +229,84 @@ function drawSlide(t){
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
   if(mine&&mine.ph==='slide')drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
+}
+
+/* ================= seesaw for two ================= */
+// One seat at each end. Whoever's end is on the ground pushes off (tap the seesaw, or space) and the other end comes
+// down, so two people take turns. Alone you just bounce up and land again. Nobody owns the plank: everyone runs the
+// same little simulation from the riders' pushes, which travel in presence as ws:[seat, pushes, end that is down].
+const WS={x:190,y:466,h:7,L:23,seat:18};        // ground under the pivot, pivot height, half the plank, where the seats are
+const WS_MAX=Math.asin(WS.h/WS.L);              // tilt at which an end touches the grass
+let wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
+const wsSide=i=>i?1:-1;                          // seat 0 is the left end (down = negative tilt), seat 1 the right
+function wsEnd(i,d){const k=wsSide(i)*d;return [WS.x+k*Math.cos(wsA),WS.y-WS.h+k*Math.sin(wsA)];}   // a point on the plank
+function wsStand(i){return [WS.x+wsSide(i)*(WS.seat+3),WS.y+6];}
+function onSeesaw(lx,ly){return Math.abs(lx-WS.x)<WS.L+4&&ly>WS.y-30&&ly<WS.y+7;}
+// who sits where: me, or the friend sitting there (two on one seat: the lower id keeps it)
+function wsRiders(){const r=[null,null];
+  livePeers().forEach(p=>{if(p.scene==='garden'&&p.ws){const i=p.ws[0];if(!r[i]||String(p.id)<String(r[i].id))r[i]=p;}});
+  if(wsSeat!==null&&!(r[wsSeat]&&String(r[wsSeat].id)<String(myPeer())))r[wsSeat]={me:true,id:myPeer()};
+  return r;}
+function goSeesaw(lx){
+  if(av.swim||av.jump||knock||slide||passOf)return;if(riding)dismount();
+  const r=wsRiders();let i=lx<WS.x?0:1;if(r[i])i=1-i;if(r[i]){const [gx,gy]=wsStand(lx<WS.x?0:1);av.target={x:gx,y:gy+4};return;}
+  pendWs=i;av.run=false;const [gx,gy]=wsStand(i);av.target={x:gx,y:gy};}
+function wsSit(i){pendWs=null;wsSeat=i;av.target=null;av.moving=false;av.swim=false;wsN=0;lastPres='';Sfx.sit(.6);
+  const r=wsRiders();if(!r[1-i])wsDown=i;}       // alone: your end goes down
+function wsStandUp(walkTo){if(wsSeat===null)return;const [gx,gy]=wsStand(wsSeat);wsSeat=null;av.x=gx;av.y=gy;av.dir=gx<WS.x?-1:1;lastPres='';
+  if(walkTo)av.target={x:clamp(walkTo.x,-OX+6,CW+OX-6),y:clamp(walkTo.y,145,WORLD_H-6)};}
+// a push from seat i (mine or a friend's): with two on it the other end comes down, alone it is a hop
+function wsKick(i,r){const both=!!(r[0]&&r[1]);if(both)wsDown=1-i;wsV=-wsSide(i)*(both?1.15:1.9);
+  try{Sfx.hop(.45);}catch(e){}const [ex,ey]=wsEnd(i,WS.L-1);for(let k=0;k<4;k++)spawn({kind:'puff',x:ex+(Math.random()*6-3),y:WS.y-1,vy:-5,life:.3});}
+function wsPush(){if(wsSeat===null)return;const i=wsSeat;
+  if(Math.abs(wsA-wsSide(i)*WS_MAX)>.07||wsDown!==i&&wsRiders()[1-i])return;   // only from the ground, when it is your turn
+  wsN=(wsN+1)%1000;lastPres='';wsKick(i,wsRiders());}
+// every frame, for everyone in the garden: pushes from friends, then the plank swings and lands
+function wsSim(dt){
+  if(scene!=='garden'){if(wsSeat!==null){wsSeat=null;lastPres='';}pendWs=null;return false;}
+  if(gardenKey()!==wsKey){wsKey=gardenKey();wsSeen={};if(wsSeat!==null){wsSeat=null;lastPres='';}}
+  if(pendWs!==null){const [gx,gy]=wsStand(pendWs);if(wsRiders()[pendWs])pendWs=null;else if(Math.hypot(av.x-gx,av.y-gy)<7)wsSit(pendWs);else if(!av.target)pendWs=null;}
+  const r=wsRiders();
+  if(wsSeat!==null&&!(r[wsSeat]&&r[wsSeat].me))wsStandUp();   // a friend took the same seat a moment earlier
+  r.forEach((p,i)=>{if(!p||p.me)return;const n=p.ws[1];
+    if(wsSeen[p.id]===undefined){wsSeen[p.id]=n;if(!(r[1-i]&&r[1-i].me))wsDown=p.ws[2];return;}
+    if(n!==wsSeen[p.id]){wsSeen[p.id]=n;wsKick(i,r);}});
+  if(r[0]&&!r[1])wsDown=0;else if(r[1]&&!r[0])wsDown=1;
+  // two on it and both resting: if a friend sees the other end down for a while, follow them (the higher id gives in)
+  else if(r[0]&&r[1]&&Math.abs(wsV)<.05){const o=r[0].me?r[1]:r[1].me?r[0]:r[0];
+    if(o.ws&&o.ws[2]!==wsDown&&(!r[0].me&&!r[1].me||String(myPeer())>String(o.id))){wsDiffT+=dt;if(wsDiffT>1.2){wsDown=o.ws[2];wsDiffT=0;}}else wsDiffT=0;}
+  const both=!!(r[0]&&r[1]),G=both?2.2:5.5;
+  wsV+=wsSide(wsDown)*G*dt;wsV*=1-.6*dt;wsA+=wsV*dt;
+  for(const sd of [-1,1])if(sd*wsA>WS_MAX){const hit=Math.abs(wsV);wsA=sd*WS_MAX;wsV=-wsV*.28;if(Math.abs(wsV)<.25)wsV=0;
+    if(hit>.7){try{Sfx.sit(Math.min(.55,hit*.3));}catch(e){}const [ex]=wsEnd(sd>0?1:0,WS.L-1);for(let k=0;k<5;k++)spawn({kind:'puff',x:ex+(Math.random()*8-4),y:WS.y,vy:-6,life:.35});}}
+  if(wsSeat===null)return false;
+  const [sx,sy]=wsEnd(wsSeat,WS.seat);av.x=sx;av.y=Math.round(sy)+2;av.dir=wsSeat?-1:1;av.moving=false;av.target=null;av.back=false;
+  return true;}
+addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();e.stopImmediatePropagation();wsPush();}
+  else if(['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k)){wsStandUp();}},true);
+// automated checks: a spot of the garden on the screen, and where you sit on the seesaw
+window.__garden=(x,y)=>[(OX+x)*S,(y+OY-camR)*S];window.__seesawSpot=()=>window.__garden(WS.x-12,WS.y-6);
+window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
+function drawSeesaw(t){
+  const x=WS.x,y=WS.y,py=y-WS.h,M='#8f9aa3',Ml='#c3ccd3',Md='#66717a',Y='#f2c94c',Yd='#c9962a',Yl='#fff0a8',Rd='#e8506c',Rk='#b93a55';
+  ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
+  // the stand: a little metal A-frame on a wooden foot
+  R(x-6,y-1,13,2,'#7a4a2c');R(x-6,y-1,13,1,'#a8714a');
+  for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,'#7d8890');}
+  const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
+  // the plank, 2 pixels thick with a dark underside, red seats at the ends
+  for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-2,1,1,Yl);R(px,qy-1,1,1,Y);R(px,qy,1,1,Yd);}
+  for(const i of [0,1]){for(let k=WS.seat-3;k<=WS.seat+3;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-3,1,1,Rd);R(px,qy-2,1,1,Rk);}
+    const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-2,2,3,Yd);}
+  R(x-1,py-2,3,3,M);R(x,py-1,1,1,Ml);   // the bolt
+  // the riders: hands on the handles in front of them
+  const r=wsRiders(),blink=(t%4)<.12;
+  for(const i of [0,1]){const p=r[i];
+    const [hx,hy]=P(wsSide(i)*(WS.seat-6));R(hx,hy-8,1,6,M);R(hx-1,hy-9,3,1,Ml);R(hx+(i?1:-1),hy-8,1,1,Md);
+    if(!p)continue;const [sx,sy]=P(wsSide(i)*WS.seat),look=p.me?(myWetUntil>performance.now()?wetLook(me().look):me().look):wetL(p);
+    drawAvatar(g,sx,sy+2,look,{side:true,seat:true,dir:i?-1:1,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs(wsV)<=.6,shadow:false,t});
+    R(hx-1,hy-9,3,1,Ml);}   // the grip stays in front of the hand
 }
 
 /* ================= clotheslines = to-do list ================= */

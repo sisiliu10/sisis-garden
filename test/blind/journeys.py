@@ -493,6 +493,33 @@ def chat_and_panels(pw, chk, device):
         c.close()
 
 
+# 14 ----------------------------------------------------------------------------
+def seesaw(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter()
+        # down to the lower garden with the arrow button at the top (on the phone it is just "↓")
+        down = pg.get_by_role("button", name="Down to the skills")
+        chk("the arrow button at the top has a name for screen readers", seen(down))
+        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        spot = lambda: tuple(pg.evaluate("()=>window.__seesawSpot()"))
+        c.point(*spot())
+        sat = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__ws()") is not None, 9000)
+        chk(("tap" if c.mobile else "click") + " on the seesaw walks there and sits down", sat)
+        if not sat: return
+        pg.wait_for_timeout(700)
+        a0 = pg.evaluate("()=>window.__ws().a")
+        c.point(*spot()); pg.wait_for_timeout(250)
+        a1 = pg.evaluate("()=>window.__ws().a")
+        chk("a tap on the seesaw pushes off: the end goes up", a0 is not None and a1 is not None and abs(a1 - a0) > .1, f"{a0} -> {a1}")
+        pg.wait_for_timeout(1500)
+        chk("alone, the end comes down again", abs(pg.evaluate("()=>window.__ws().a") - a0) < .05)
+        c.point(*tuple(pg.evaluate("()=>window.__garden(40,470)"))); pg.wait_for_timeout(800)
+        chk("a tap on the grass gets you off", pg.evaluate("()=>window.__ws()") is None)
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -510,4 +537,6 @@ JOURNEYS = [
     ("D weather", weather, DESKTOP),
     ("D chat+panels", chat_and_panels, DESKTOP),
     ("P chat+panels", chat_and_panels, PHONE),
+    ("D seesaw", seesaw, DESKTOP),
+    ("P seesaw", seesaw, PHONE),
 ]
