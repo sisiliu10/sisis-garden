@@ -74,7 +74,7 @@ function drawPlace(k,x,y,t){
 }
 // small islands: water, a beach, a jetty with a boat back
 // the island of thought experiments is bigger, so its seven places have room between them
-function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:108,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
+function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:96,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
 // not a perfect oval: the coast bulges in and out like the big island's
 function hubShape(x,y,f){const I=hubIsle(),ddx=x-I.cx,ddy=y-I.cy,a=Math.atan2(ddy/I.ry,ddx/I.rx),m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),dx=ddx/(I.rx*f*m),dy=ddy/(I.ry*f*m);return dx*dx+dy*dy<1;}
 function hubBlocked(x,y,places){const jy=hubIsle().jy;if(x>110&&x<122&&y>jy-2&&y<jy+32)return false;if(!hubShape(x,y,gxK==='phil'?.88:.95))return true;if(volcBlocked(x,y))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
@@ -133,7 +133,7 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',54,90],['room',94,80],['cat',138,80],['mary',178,90],['tank',38,124],['veil',194,124],['ship',68,146],['beetle',164,146]],col:'#9fd88a',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,90],['room',96,80],['cat',136,80],['mary',174,90],['tank',46,122],['veil',186,122],['ship',74,146],['beetle',158,146]],col:'#9fd88a',
   start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},

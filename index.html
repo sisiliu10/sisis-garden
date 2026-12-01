@@ -1141,6 +1141,17 @@ body.voyaging #gxHud,body.voyaging #isleHud,body.voyaging #prompt{opacity:0;tran
 .bk .st .pxst{width:9px;height:9px;-webkit-mask-size:9px 9px;mask-size:9px 9px}
 
 .fenvform .frow{display:flex;gap:16px;align-items:center}.fenvform .frow .blink{margin:0}
+
+/* rating tag: star + digit drawn as pixel art (2x2 px blocks, sharp on every screen), all tags on one line at the
+   bottom right of the book, standing on the shelf like a little label */
+.bk3 .tg{top:auto;bottom:-5px;right:-9px;padding:4px 5px;border:2px solid var(--ink);background:#f2c94c;display:block;gap:0;font-size:0;line-height:0;color:transparent;box-shadow:2px 2px 0 rgba(42,36,48,.25)}
+.bk3 .tg::before{content:"";display:block;width:18px;height:10px;background:var(--ink);-webkit-mask:var(--rt) 0 0/18px 10px no-repeat;mask:var(--rt) 0 0/18px 10px no-repeat}
+.bk3 .tg.r1{--rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='7' y='0' width='1' height='1'/%3E%3Crect x='0' y='1' width='5' height='1'/%3E%3Crect x='6' y='1' width='2' height='1'/%3E%3Crect x='1' y='2' width='3' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='7' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='3' height='1'/%3E%3C/svg%3E")}
+.bk3 .tg.r2{--rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='2' height='1'/%3E%3Crect x='0' y='1' width='5' height='1'/%3E%3Crect x='8' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='3' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='3' height='1'/%3E%3C/svg%3E")}
+.bk3 .tg.r3{--rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='2' height='1'/%3E%3Crect x='0' y='1' width='5' height='1'/%3E%3Crect x='8' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='3' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='8' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/svg%3E")}
+.bk3 .tg.r4{--rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='1' height='1'/%3E%3Crect x='8' y='0' width='1' height='1'/%3E%3Crect x='0' y='1' width='5' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='8' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='3' height='1'/%3E%3Crect x='6' y='2' width='3' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='8' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='8' y='4' width='1' height='1'/%3E%3C/svg%3E")}
+.bk3 .tg.r5{--rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='3' height='1'/%3E%3Crect x='0' y='1' width='5' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='3' height='1'/%3E%3Crect x='6' y='2' width='2' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='8' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/svg%3E")}
+@media (max-width:400px){#tcard b{font-size:16px;line-height:24px;padding:3px 10px}#tcard .rb{width:12px}}
 </style>
 </head>
 <body>
@@ -2421,7 +2432,7 @@ function bookEl(bk,big){
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
-  if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg';tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' Sterne');el.appendChild(tg);}
+  if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' Sterne');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
 function renderBooks(){
@@ -4739,7 +4750,7 @@ function drawPlace(k,x,y,t){
 }
 // small islands: water, a beach, a jetty with a boat back
 // the island of thought experiments is bigger, so its seven places have room between them
-function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:108,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
+function hubIsle(){return gxK==='phil'?{cx:116,cy:96,rx:96,ry:76,jy:156}:{cx:116,cy:94,rx:98,ry:62,jy:143};}
 // not a perfect oval: the coast bulges in and out like the big island's
 function hubShape(x,y,f){const I=hubIsle(),ddx=x-I.cx,ddy=y-I.cy,a=Math.atan2(ddy/I.ry,ddx/I.rx),m=1+.07*Math.sin(3*a+1)+.05*Math.sin(5*a+2)+.03*Math.sin(8*a+.5)+(gxK==='phil'?.02*Math.sin(11*a):0),dx=ddx/(I.rx*f*m),dy=ddy/(I.ry*f*m);return dx*dx+dy*dy<1;}
 function hubBlocked(x,y,places){const jy=hubIsle().jy;if(x>110&&x<122&&y>jy-2&&y<jy+32)return false;if(!hubShape(x,y,gxK==='phil'?.88:.95))return true;if(volcBlocked(x,y))return true;return places.some(([k,px,py])=>Math.abs(x-px)<14&&y>py-8&&y<py+2);}
@@ -4798,7 +4809,7 @@ function bmp(k,x,y,s,col){const rows=GX_BMP[k],w=rows[0].length,h=rows.length,x0
 
 /* ---------- the experiments ---------- */
 const GX={
- phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',54,90],['room',94,80],['cat',138,80],['mary',178,90],['tank',38,124],['veil',194,124],['ship',68,146],['beetle',164,146]],col:'#9fd88a',
+ phil:{t:'Insel der Gedankenexperimente',hub:1,places:[['cave',58,90],['room',96,80],['cat',136,80],['mary',174,90],['tank',46,122],['veil',186,122],['ship',74,146],['beetle',158,146]],col:'#9fd88a',
   start(){gxR='in';gxSay('Acht Gedankenexperimente. Geh hinein und probier sie aus.');},
   blocked(x,y){return hubBlocked(x,y,this.places);},
   things(){return this.places.map(([k,x,y])=>({x,y:y+8,r:14,box:[x-16,y-26,x+16,y+12],p:GX[k].t+' betreten',k:'E',a:()=>enterGx(k)})).concat([{x:116,y:hubIsle().jy+28,r:10,p:'Zurück zur großen Insel',k:'↓',a:()=>gxSailHome()}]);},
@@ -8479,7 +8490,7 @@ function drawMirror(c,t){
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796085077"></script>
+<script src="config.js?v=1796085476"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -8510,7 +8521,7 @@ function drawMirror(c,t){
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 01:31';
+  const BUILD = '01.12. 01:37';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -9029,7 +9040,7 @@ function drawMirror(c,t){
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 01:31';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 01:37';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

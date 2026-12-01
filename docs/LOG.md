@@ -101,3 +101,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Pixelify Sans zeichnet 2 und 5 fast wie S: Ziffern 0-9 kommen jetzt aus fonts/pxnum.woff2 (Jersey 10, OFL, nur Ziffern, 3 KB, selbst gehostet), Familie PxNum vor "Pixelify Sans" in allen font-family, size-adjust 125 % (16 px Text = 20 px Ziffern = pixelgenau).
 - Bewertungs-Badge im Regal: PxNum 8 px + gezeichneter Pixelstern; Sterne in der Buchansicht als Pixelsterne statt ★/☆.
 - Freundessuche: ab 3 Zeichen auch Teiltreffer (Benutzername beginnt so, Gartenname enthält es), serverseitig; Freundebuch-Formular kürzer („Einladen“, „Einstellungen“ in einer Zeile).
+
+## 2026-12-01 Bewertungs-Schilder, Handy-Check
+- Bewertung im Regal: Stern + Ziffer als Pixelgrafik (SVG-Maske, 2x2-px-Blöcke, Klassen .tg.r1-.r5), scharf auf jedem Bildschirm; alle Schilder unten rechts am Buch auf dem Regalbrett, dadurch auf einer Linie.
+- Handy-Check (390x844, 360x740): Garten, Häuschen, Regal, Freundebuch, Ideen-Insel, Gedankenexperiment-Insel, Höhle, Karte. Gedankenexperiment-Insel rx 96 (war 108, rechts abgeschnitten, Handys sind ~240 Spielpixel breit), Orte nachgerückt; Titel-Banner unter 400 px kleiner, damit lange Namen nicht abgeschnitten werden.
