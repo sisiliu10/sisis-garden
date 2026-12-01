@@ -108,7 +108,7 @@ function cleanFocus(f){
   const seen=new Set();
   if(Array.isArray(f.log))o.log=f.log.filter(e=>e&&typeof e.s==='number'&&isFinite(e.s)&&!seen.has(e.s)&&seen.add(e.s)).slice(-400)
     .map(e=>({s:e.s,e:num(e.e,e.s),m:clamp(Math.round(num(e.m,1)),1,600),l:str(e.l,24),p:str(e.p,24)}));
-  const r=f.run;if(r&&typeof r==='object'&&num(r.s,0)>0&&num(r.d,0)>0)o.run={s:r.s,d:clamp(r.d,60000,4*3600000),end:num(r.end,0),left:clamp(num(r.left,0),0,4*3600000),l:str(r.l,24),p:str(r.p,24)};
+  const r=f.run;if(r&&typeof r==='object'&&num(r.s,0)>0&&num(r.d,0)>0)o.run={s:r.s,d:clamp(r.d,60000,4*3600000),end:num(r.end,0),left:clamp(num(r.left,0),0,4*3600000),l:str(r.l,24),p:str(r.p,24),up:1,tab:str(r.tab,12)}; // every session counts up now (old countdowns too: d-left is the time sat)
   if(f.last&&typeof f.last==='object')o.last={l:str(f.last.l,24),p:str(f.last.p,24),d:clamp(Math.round(num(f.last.d,25)),5,180)};
   return o;
 }

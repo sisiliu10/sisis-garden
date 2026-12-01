@@ -309,10 +309,10 @@ def focus_desk(c, chk):
     if card: c.press(c.btn("Close")); pg.wait_for_timeout(500)
     chk("still sitting and running after the card", re.match(r"^\d\d:\d\d Focus$", title()) is not None, title())
     c.point(*pg.evaluate("()=>window.__room(150,150)")); pg.wait_for_timeout(1800)   # get up and walk away
-    chk("getting up pauses the timer", title().startswith("Paused"), title())
+    chk("getting up ends the stopwatch", not re.match(r"^(\d\d:\d\d|Paused)", title()), title())
     c.point(*pg.evaluate("()=>window.__room(84,64)"))
     ok = wait_text_fn(pg, lambda: re.match(r"^\d\d:\d\d Focus$", title()), 8000)
-    chk("sitting down again lets it run on", ok, title())
+    chk("sitting down again starts at 00:00", ok and title()[:5] in ("00:00", "00:01", "00:02", "00:03", "00:04", "00:05"), title())
     c.point(*pg.evaluate("()=>window.__room(60,42)")); pg.wait_for_timeout(900)
     if seen(c.btn("Stop and log it")): c.press(c.btn("Stop and log it")); pg.wait_for_timeout(800)
     chk("stopping right away logs nothing and says so", seen(pg.get_by_text("nothing was logged", exact=False)))
@@ -458,10 +458,10 @@ def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter()
-        chk("chat is a button at first, no field", seen(c.btn("Open the chat")) and not seen(pg.get_by_placeholder("Say something…")))
+        chk("chat is a button at first, no field", seen(c.btn("Open the chat")) and not seen(pg.get_by_placeholder(re.compile("^Say something"))))
         c.press(c.btn("Open the chat")); pg.wait_for_timeout(500)
-        box = pg.get_by_placeholder("Say something…")
-        chk("the chat button opens a chat window with a field", seen(box) and seen(pg.get_by_text("Only this visit shows here", exact=False)))
+        box = pg.get_by_placeholder(re.compile("^Say something"))
+        chk("the chat button opens a chat window with a field", seen(box) and seen(pg.get_by_text("Chat", exact=True)))
         box.fill("hello from the blind test")
         c.press(pg.get_by_role("button", name="Send"))
         chk("chat: sent message is shown", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000))

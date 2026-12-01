@@ -66,30 +66,32 @@
   #mapMenu button:hover{background:rgba(138,90,54,.16)}
   #mapMenu button.here{background:#8a5a36;color:#fff}
   @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
-  /* chat: a small button at the bottom; it opens a window with this visit's messages and the field to write */
-  .chatbtn{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;
+  /* chat: a small button at the bottom left; it opens a compact window there with this visit's messages and the field
+     to write (only as tall as the messages, so the garden stays in view) */
+  .chatbtn{position:fixed;left:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 12px;
     font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer;border-radius:0}
   .chatbtn svg{width:18px;height:16px;fill:var(--ink);shape-rendering:crispEdges}
   .chatbtn b{min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;background:#e8506c;color:#fff;font-size:13px;line-height:13px;box-shadow:0 0 0 2px var(--ink)}
   .chatbtn b[hidden],.chatbtn[hidden]{display:none}
   .chatbtn:hover{background:#ece4f2}.chatbtn:active{transform:translate(2px,2px);box-shadow:none}
-  #chatWin{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;z-index:8;width:min(380px,calc(100vw - 24px));height:min(340px,calc(100dvh - 140px));
-    display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(42,36,48,.3)}
+  #chatWin{position:fixed;left:12px;bottom:12px;z-index:8;width:min(330px,calc(100vw - 24px));max-height:min(320px,calc(100dvh - 140px));
+    display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(42,36,48,.28)}
   #chatWin[hidden]{display:none}
-  #chatWin .cwh{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-bottom:2px solid var(--ink);background:#f3ecdd}
-  #chatWin .cwt{font-size:17px;font-weight:700}
-  #chatWin .cww{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #chatWin .cwx{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:20px;line-height:20px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
+  #chatWin .cwh{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 10px;border-bottom:2px solid var(--ink);background:#f3ecdd}
+  #chatWin .cwt{font-size:14px;font-weight:700}
+  #chatWin .cww{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #chatWin .cwx{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:17px;line-height:17px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
   #chatWin .cwx:hover{background:#ece4f2}
-  #chatWin .cwl{flex:1;overflow:auto;padding:10px 10px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  #chatWin .cm{max-width:85%;display:flex;flex-direction:column;padding:5px 9px 6px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.18);font-size:15px;line-height:19px;overflow-wrap:anywhere}
+  #chatWin .cwl{flex:1 1 auto;min-height:0;max-height:210px;overflow:auto;padding:8px 8px 4px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  #chatWin.empty .cwl{display:none}
+  #chatWin .cm{max-width:88%;display:flex;flex-direction:column;padding:3px 8px 4px;background:#fff;border:2px solid var(--ink);font-size:14px;line-height:18px;overflow-wrap:anywhere}
   #chatWin .cm.me{align-self:flex-end;background:#eef6ff}
-  #chatWin .cm b{font-size:12px;line-height:15px;font-weight:700;color:#8e6cc8}
-  #chatWin .cm i{align-self:flex-end;font-style:normal;font-size:11px;line-height:13px;color:#a39c90;margin-top:1px}
-  #chatWin .ce{align-self:center;margin:auto 0;font-size:14px;color:var(--muted)}
-  #chatWin .chatbar{display:flex;border-top:2px solid var(--ink);background:#fff}
-  #chatWin .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:10px 10px;outline:none;color:var(--ink)}
-  #chatWin .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 16px;cursor:pointer;color:var(--ink)}
+  #chatWin .cm b{font-size:11px;line-height:14px;font-weight:700;color:#8e6cc8}
+  #chatWin .cm i{align-self:flex-end;font-style:normal;font-size:10px;line-height:12px;color:#a39c90}
+  #chatWin .chatbar{display:flex;background:#fff}
+  #chatWin .cwl+.chatbar{border-top:2px solid var(--ink)}
+  #chatWin .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
+  #chatWin .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:14px;padding:0 14px;cursor:pointer;color:var(--ink)}
   body.chatOn .prompt{display:none}
   /* who is here: a small pill under the garden chip (top left), tap for names */
   #homeHint{position:fixed;z-index:60;max-width:210px;background:var(--ink,#2a2430);color:#fffdf6;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:1.3;padding:8px 11px;box-shadow:3px 3px 0 rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
@@ -1341,7 +1343,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div id="chatWin" hidden role="dialog" aria-label="Chat">
   <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
   <div class="cwl" id="chatList" aria-live="polite"></div>
-  <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
+  <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something (only this visit)…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
 </div>
 <div id="bubbles"></div>
 <div id="loading">Growing the garden…</div>
@@ -1704,7 +1706,7 @@ function cleanFocus(f){
   const seen=new Set();
   if(Array.isArray(f.log))o.log=f.log.filter(e=>e&&typeof e.s==='number'&&isFinite(e.s)&&!seen.has(e.s)&&seen.add(e.s)).slice(-400)
     .map(e=>({s:e.s,e:num(e.e,e.s),m:clamp(Math.round(num(e.m,1)),1,600),l:str(e.l,24),p:str(e.p,24)}));
-  const r=f.run;if(r&&typeof r==='object'&&num(r.s,0)>0&&num(r.d,0)>0)o.run={s:r.s,d:clamp(r.d,60000,4*3600000),end:num(r.end,0),left:clamp(num(r.left,0),0,4*3600000),l:str(r.l,24),p:str(r.p,24)};
+  const r=f.run;if(r&&typeof r==='object'&&num(r.s,0)>0&&num(r.d,0)>0)o.run={s:r.s,d:clamp(r.d,60000,4*3600000),end:num(r.end,0),left:clamp(num(r.left,0),0,4*3600000),l:str(r.l,24),p:str(r.p,24),up:1,tab:str(r.tab,12)}; // every session counts up now (old countdowns too: d-left is the time sat)
   if(f.last&&typeof f.last==='object')o.last={l:str(f.last.l,24),p:str(f.last.p,24),d:clamp(Math.round(num(f.last.d,25)),5,180)};
   return o;
 }
@@ -2951,6 +2953,8 @@ const FO_LENS=[15,25,50,90];
 let FOL=null;try{FOL=cleanFocus(JSON.parse(localStorage.getItem('garden-focus')));}catch(e){}if(!FOL)FOL=cleanFocus(null);
 let foUi=null, foTO=0, foKey='', foPick=null, foMin=25;
 const TITLE0=document.title;
+// which tab started the session (kept over a reload of the same tab, a new tab gets its own)
+let FO_TAB='';try{FO_TAB=sessionStorage.getItem('garden-fo-tab')||'';if(!FO_TAB){FO_TAB=Math.random().toString(36).slice(2,10);sessionStorage.setItem('garden-fo-tab',FO_TAB);}}catch(e){FO_TAB='t';}
 const focusM=document.getElementById('focusM'), foHud=document.getElementById('foHud');
 const $fo=id=>document.getElementById(id);
 
@@ -2971,7 +2975,7 @@ function foOwnItems(){return home?home.projects.concat(home.skills||[]):[];}
 // every session is a stopwatch now: it counts up while you sit, at most 3 hours (then it ends and logs them)
 function foStart(l,p){
   const d=foData(),now=Date.now(),mins=180;
-  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24),up:1};
+  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24),up:1,tab:FO_TAB};
   d.last={l:d.run.l,p:d.run.p,d:mins};
   foUi=null;foSave();foSchedule();foPaint();lastPres='';
   try{Snd.unlock();Lofi.mood('focus');if(musicWanted&&!Lofi.on)Lofi.start();}catch(e){}
@@ -2986,16 +2990,18 @@ function foSetLen(mins){const d=foData(),r=foRun();if(!r)return;const done=r.d-f
 function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;r.ps=Date.now();foSave();foSchedule();foPaint();lastPres='';}
 function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;delete r.ps;foSave();foSchedule();foPaint();lastPres='';}
 // full: the timer ran out (now or while you were away); otherwise you stopped early and the minutes so far count
-function foFinish(full){
+// at: count only up to this time (a session left behind by a reload counts until the last moment you sat there)
+function foFinish(full,quiet,at){
   const d=foData(),r=d.run;if(!r)return;
-  const now=Date.now(),away=full&&r.end>0&&now-r.end>60000,m=Math.round((r.d-(full?0:foLeft(r)))/60000);
+  const now=Date.now(),away=full&&r.end>0&&now-r.end>60000,
+    done=full?r.d:(at!==undefined&&r.end?clamp(at-(r.end-r.d),0,r.d):r.d-foLeft(r)),m=Math.round(done/60000);
   d.run=null;let wp=null;
-  if(m>=1){if(!d.log.some(e=>e.s===r.s)){d.log.push({s:r.s,e:full&&r.end?Math.min(r.end,now):now,m,l:r.l,p:r.p});if(d.log.length>400)d.log.splice(0,d.log.length-400);}
+  if(m>=1){if(!d.log.some(e=>e.s===r.s)){d.log.push({s:r.s,e:full&&r.end?Math.min(r.end,now):at!==undefined?Math.max(r.s,at):now,m,l:r.l,p:r.p});if(d.log.length>400)d.log.splice(0,d.log.length-400);}
     if(r.p&&m>=10)wp=foWater(r.p,m);}
   foSave();lastPres='';
   if(full&&!(away&&now-r.end>15*60000)){foUi={k:'done',m,l:r.l,wp:wp?wp.code:'',b:foBreakLen(r.d),again:{l:r.l,p:r.p,d:Math.round(r.d/60000)}};if(!away)foChime(false);}
   else{foUi=null;if(m>=1)toast((away?`Your focus session ended while you were away. Logged ${fmtMin(m)}.`:`Logged ${fmtMin(m)}${r.l?' on '+r.l:''}.`)+(wp?` ${wp.code} is watered.`:''),4200);
-    else if(!away)toast('Stopped. Under a minute, so nothing was logged.',3200);}
+    else if(!away&&!quiet)toast('Stopped. Under a minute, so nothing was logged.',3200);}
   foSchedule();foPaint();if(focusM.classList.contains('show'))renderFocus();
 }
 // the same as logging work on the plant by hand: fresh water, a line in its log, a little growth and the daily coins
@@ -3033,10 +3039,8 @@ function sitDesk(card){
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
   try{Sfx.chair();}catch(e){}
   // no card first: you sit down and the timer runs (tap the computer to pause, stop or pick a project).
-  // It only runs while you sit: getting up pauses it, sitting down goes on; after more than 30 minutes away it starts fresh.
-  if(card!==false){const r=foRun();
-    if(r&&!r.end&&r.ps&&Date.now()-r.ps>30*60000){foFinish(false);foAutoStart();}
-    else if(!r)foAutoStart();else if(!r.end)foResume();}
+  // It only runs while you sit: getting up ends the session (the minutes are logged), the next time starts at 00:00.
+  if(card!==false){const r=foRun();if(!r)foAutoStart();else if(!r.end)foResume();}
 }
 function standDesk(){if(!deskSit)return;deskSit=false;av.x=DESK.x;av.y=DESK.y;lastPres='';}
 function openFocus(){if(visiting)return;renderFocus();focusM.classList.add('show');}
@@ -3144,13 +3148,20 @@ foHud.addEventListener('pointerdown',e=>e.stopPropagation());
 $fo('foT').addEventListener('click',()=>{if(foRun()&&!visiting)openFocus();});
 
 // four times a second: the numbers, the title, and anything that changed on the other device (phone and laptop share a session)
-let foBooted=false,foWasSit=false;
+let foBooted=false,foWasSit=false,foHbT=0;
 function foSitting(){return deskSit&&scene==='house'&&!visiting;}
-// the timer only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) pauses it
-addEventListener('pagehide',()=>{if(foSitting()){const r=foRun();if(r&&r.end)foPause();}});
+// the stopwatch only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) ends it
+addEventListener('pagehide',()=>{if(foSitting()&&foRun())foFinish(false,true);});
 setInterval(()=>{
   if(!started)return;
-  {const s=foSitting();if(foWasSit&&!s){const r0=foRun();if(r0&&r0.end)foPause();}foWasSit=s;}
+  {const s=foSitting(),r=foRun();
+    if(!s&&r){
+      if(foWasSit)foFinish(false,true);
+      // still running from before a reload of this tab (or from an older version), but nobody sits: end it, counted until the last second you sat there
+      else if(r.tab===FO_TAB||!r.tab){let hb=null;try{hb=JSON.parse(localStorage.getItem('garden-fo-hb'));}catch(e){}
+        foFinish(false,true,hb&&hb.s===r.s?num(hb.t,0):0);}
+    }else if(s&&r&&Date.now()-foHbT>2000){foHbT=Date.now();try{localStorage.setItem('garden-fo-hb',JSON.stringify({s:r.s,t:foHbT}));}catch(e){}}
+    foWasSit=s;}
   const r=foRun();
   if(!foBooted){foBooted=true;if(r&&r.end&&r.end<=Date.now()){foFinish(true);return;}foSchedule();}
   if((r?r.s+':'+r.end:'')!==foKey)foSchedule();
@@ -9333,7 +9344,7 @@ function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean
 function renderChat(jump){
   chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
   const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
-  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Only this visit shows here. Say hi.';chatList.appendChild(e);}
+  chatWin.classList.toggle('empty',!chatMem.length);   // nothing said yet: just the header and the field, no empty box
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
@@ -9341,7 +9352,7 @@ function renderChat(jump){
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
-setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!chatMem.length&&!chatList.firstChild)renderChat();}},1500);
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(chatWin.classList.contains('empty')!==!chatMem.length)renderChat();}},1500);
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -9935,7 +9946,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796136125"></script>
+<script src="config.js?v=1796136588"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -9966,7 +9977,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 15:42';
+  const BUILD = '01.12. 15:49';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10518,7 +10529,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 15:42';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 15:49';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

@@ -7,6 +7,8 @@ const FO_LENS=[15,25,50,90];
 let FOL=null;try{FOL=cleanFocus(JSON.parse(localStorage.getItem('garden-focus')));}catch(e){}if(!FOL)FOL=cleanFocus(null);
 let foUi=null, foTO=0, foKey='', foPick=null, foMin=25;
 const TITLE0=document.title;
+// which tab started the session (kept over a reload of the same tab, a new tab gets its own)
+let FO_TAB='';try{FO_TAB=sessionStorage.getItem('garden-fo-tab')||'';if(!FO_TAB){FO_TAB=Math.random().toString(36).slice(2,10);sessionStorage.setItem('garden-fo-tab',FO_TAB);}}catch(e){FO_TAB='t';}
 const focusM=document.getElementById('focusM'), foHud=document.getElementById('foHud');
 const $fo=id=>document.getElementById(id);
 
@@ -27,7 +29,7 @@ function foOwnItems(){return home?home.projects.concat(home.skills||[]):[];}
 // every session is a stopwatch now: it counts up while you sit, at most 3 hours (then it ends and logs them)
 function foStart(l,p){
   const d=foData(),now=Date.now(),mins=180;
-  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24),up:1};
+  d.run={s:now,d:mins*60000,end:now+mins*60000,left:0,l:str(l,24)||'Focus',p:str(p,24),up:1,tab:FO_TAB};
   d.last={l:d.run.l,p:d.run.p,d:mins};
   foUi=null;foSave();foSchedule();foPaint();lastPres='';
   try{Snd.unlock();Lofi.mood('focus');if(musicWanted&&!Lofi.on)Lofi.start();}catch(e){}
@@ -42,16 +44,18 @@ function foSetLen(mins){const d=foData(),r=foRun();if(!r)return;const done=r.d-f
 function foPause(){const r=foRun();if(!r||!r.end)return;r.left=foLeft(r);r.end=0;r.ps=Date.now();foSave();foSchedule();foPaint();lastPres='';}
 function foResume(){const r=foRun();if(!r||r.end)return;r.end=Date.now()+r.left;r.left=0;delete r.ps;foSave();foSchedule();foPaint();lastPres='';}
 // full: the timer ran out (now or while you were away); otherwise you stopped early and the minutes so far count
-function foFinish(full){
+// at: count only up to this time (a session left behind by a reload counts until the last moment you sat there)
+function foFinish(full,quiet,at){
   const d=foData(),r=d.run;if(!r)return;
-  const now=Date.now(),away=full&&r.end>0&&now-r.end>60000,m=Math.round((r.d-(full?0:foLeft(r)))/60000);
+  const now=Date.now(),away=full&&r.end>0&&now-r.end>60000,
+    done=full?r.d:(at!==undefined&&r.end?clamp(at-(r.end-r.d),0,r.d):r.d-foLeft(r)),m=Math.round(done/60000);
   d.run=null;let wp=null;
-  if(m>=1){if(!d.log.some(e=>e.s===r.s)){d.log.push({s:r.s,e:full&&r.end?Math.min(r.end,now):now,m,l:r.l,p:r.p});if(d.log.length>400)d.log.splice(0,d.log.length-400);}
+  if(m>=1){if(!d.log.some(e=>e.s===r.s)){d.log.push({s:r.s,e:full&&r.end?Math.min(r.end,now):at!==undefined?Math.max(r.s,at):now,m,l:r.l,p:r.p});if(d.log.length>400)d.log.splice(0,d.log.length-400);}
     if(r.p&&m>=10)wp=foWater(r.p,m);}
   foSave();lastPres='';
   if(full&&!(away&&now-r.end>15*60000)){foUi={k:'done',m,l:r.l,wp:wp?wp.code:'',b:foBreakLen(r.d),again:{l:r.l,p:r.p,d:Math.round(r.d/60000)}};if(!away)foChime(false);}
   else{foUi=null;if(m>=1)toast((away?`Your focus session ended while you were away. Logged ${fmtMin(m)}.`:`Logged ${fmtMin(m)}${r.l?' on '+r.l:''}.`)+(wp?` ${wp.code} is watered.`:''),4200);
-    else if(!away)toast('Stopped. Under a minute, so nothing was logged.',3200);}
+    else if(!away&&!quiet)toast('Stopped. Under a minute, so nothing was logged.',3200);}
   foSchedule();foPaint();if(focusM.classList.contains('show'))renderFocus();
 }
 // the same as logging work on the plant by hand: fresh water, a line in its log, a little growth and the daily coins
@@ -89,10 +93,8 @@ function sitDesk(card){
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
   try{Sfx.chair();}catch(e){}
   // no card first: you sit down and the timer runs (tap the computer to pause, stop or pick a project).
-  // It only runs while you sit: getting up pauses it, sitting down goes on; after more than 30 minutes away it starts fresh.
-  if(card!==false){const r=foRun();
-    if(r&&!r.end&&r.ps&&Date.now()-r.ps>30*60000){foFinish(false);foAutoStart();}
-    else if(!r)foAutoStart();else if(!r.end)foResume();}
+  // It only runs while you sit: getting up ends the session (the minutes are logged), the next time starts at 00:00.
+  if(card!==false){const r=foRun();if(!r)foAutoStart();else if(!r.end)foResume();}
 }
 function standDesk(){if(!deskSit)return;deskSit=false;av.x=DESK.x;av.y=DESK.y;lastPres='';}
 function openFocus(){if(visiting)return;renderFocus();focusM.classList.add('show');}
@@ -200,13 +202,20 @@ foHud.addEventListener('pointerdown',e=>e.stopPropagation());
 $fo('foT').addEventListener('click',()=>{if(foRun()&&!visiting)openFocus();});
 
 // four times a second: the numbers, the title, and anything that changed on the other device (phone and laptop share a session)
-let foBooted=false,foWasSit=false;
+let foBooted=false,foWasSit=false,foHbT=0;
 function foSitting(){return deskSit&&scene==='house'&&!visiting;}
-// the timer only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) pauses it
-addEventListener('pagehide',()=>{if(foSitting()){const r=foRun();if(r&&r.end)foPause();}});
+// the stopwatch only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) ends it
+addEventListener('pagehide',()=>{if(foSitting()&&foRun())foFinish(false,true);});
 setInterval(()=>{
   if(!started)return;
-  {const s=foSitting();if(foWasSit&&!s){const r0=foRun();if(r0&&r0.end)foPause();}foWasSit=s;}
+  {const s=foSitting(),r=foRun();
+    if(!s&&r){
+      if(foWasSit)foFinish(false,true);
+      // still running from before a reload of this tab (or from an older version), but nobody sits: end it, counted until the last second you sat there
+      else if(r.tab===FO_TAB||!r.tab){let hb=null;try{hb=JSON.parse(localStorage.getItem('garden-fo-hb'));}catch(e){}
+        foFinish(false,true,hb&&hb.s===r.s?num(hb.t,0):0);}
+    }else if(s&&r&&Date.now()-foHbT>2000){foHbT=Date.now();try{localStorage.setItem('garden-fo-hb',JSON.stringify({s:r.s,t:foHbT}));}catch(e){}}
+    foWasSit=s;}
   const r=foRun();
   if(!foBooted){foBooted=true;if(r&&r.end&&r.end<=Date.now()){foFinish(true);return;}foSchedule();}
   if((r?r.s+':'+r.end:'')!==foKey)foSchedule();

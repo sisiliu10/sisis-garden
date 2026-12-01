@@ -140,7 +140,7 @@ function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean
 function renderChat(jump){
   chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
   const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
-  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Only this visit shows here. Say hi.';chatList.appendChild(e);}
+  chatWin.classList.toggle('empty',!chatMem.length);   // nothing said yet: just the header and the field, no empty box
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
@@ -148,4 +148,4 @@ function renderChat(jump){
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
-setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!chatMem.length&&!chatList.firstChild)renderChat();}},1500);
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(chatWin.classList.contains('empty')!==!chatMem.length)renderChat();}},1500);
