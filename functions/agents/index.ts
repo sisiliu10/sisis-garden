@@ -1,4 +1,6 @@
-// Sisi's Garden: the office agents' daily AI round, and quiz questions on any topic.
+// Sisi's Garden: the office agents' daily AI round, quiz questions on any topic, and where a player signs in from.
+// Where from: the city is looked up from the player's IP at ipapi.is (Germany, EU servers). The IP itself is never
+// stored, only city, region and country, in a row only the garden keeper can read (data/users/<OWNER>/geo/<uid>).
 // Hard limits so the bill stays tiny: 1 agent round and 15 quizzes per person per day, 150 calls a day for everyone,
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -121,8 +123,6 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return out({ error: 'method' }, 405);
-  if (!KEY && !GKEY) return out({ error: 'off' });
-
   const admin = createClient(URL, SRV, { auth: { persistSession: false } });
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   const { data: au } = await admin.auth.getUser(jwt);
@@ -130,6 +130,29 @@ Deno.serve(async (req) => {
   if (!user) return out({ error: 'auth' }, 401);
 
   let body: any; try { body = await req.json(); } catch { return out({ error: 'bad' }, 400); }
+
+  if (body?.kind === 'geo') {
+    const path = 'data/users/' + OWNER + '/geo/' + user.id;
+    const { data: had } = await admin.from('docs').select('data').eq('path', path).maybeSingle();
+    const old: any = had?.data || null;
+    if (old && Date.now() - (old.t || 0) < 7 * 864e5) return out({ ok: true });   // looked up this week already
+    const ip = ((req.headers.get('x-forwarded-for') || '').split(',')[0] || req.headers.get('x-real-ip') || '').trim();
+    if (!/^[0-9a-fA-F:.]{3,45}$/.test(ip)) return out({ error: 'ip' });
+    let loc: any = null;
+    try {
+      const r = await fetch('https://api.ipapi.is/?q=' + encodeURIComponent(ip), { signal: AbortSignal.timeout(5000) });
+      if (r.ok) loc = (await r.json())?.location || null;
+    } catch { /* service down: try again next visit */ }
+    if (!loc) return out({ error: 'lookup' });
+    const now = Date.now(), place = { c: s(loc.city, 60), r: s(loc.state, 60), cc: s(loc.country_code, 2).toUpperCase(), n: s(loc.country, 60) };
+    if (!place.c && !place.cc) return out({ error: 'lookup' });
+    // su: where they were first seen (for new players: where they signed up), never overwritten
+    const data = { ...place, t: now, su: old?.su || { ...place, t: now } };
+    const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data, updated_at: new Date().toISOString() });
+    return out(we ? { error: 'save' } : { ok: true });
+  }
+
+  if (!KEY && !GKEY) return out({ error: 'off' });
   const isQuiz = body?.kind === 'quiz';
 const isTopics = body?.kind === 'topics';
   const isBook = body?.kind === 'book';

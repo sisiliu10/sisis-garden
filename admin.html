@@ -59,7 +59,7 @@
     <div class="card">
       <div class="bar"><input id="q" placeholder="Search by name…" maxlength="20"><button id="reload" type="button">Refresh</button></div>
       <table>
-        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="email" id="thMail" hidden>Email</th><th class="n" data-k="projects">Projects</th><th class="n hidem" data-k="skills">Skills</th><th class="n hidem" data-k="prog">Progress</th><th data-k="at">Last online</th><th></th></tr></thead>
+        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="email" id="thMail" hidden>Email</th><th class="n" data-k="projects">Projects</th><th class="n hidem" data-k="skills">Skills</th><th class="n hidem" data-k="prog">Progress</th><th class="hidem" data-k="city">City</th><th data-k="at">Last online</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p class="note">Counts only. Other people's project names, notes and logs are not shown here. <span id="noteAcc">An account appears once its owner has created an avatar.</span></p>
@@ -95,17 +95,20 @@
     const q = $('q').value.trim().toLowerCase(), rows = $('rows'); rows.textContent = '';
     const l = list.filter(g => !q || g.name.toLowerCase().includes(q) || g.email.toLowerCase().includes(q)).sort((a, b) => {
       const x = a[sort.k], y = b[sort.k]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.d; });
-    if (!l.length) { const tr = rows.insertRow(), td = tr.insertCell(); td.colSpan = 7; td.className = 'dim'; td.textContent = q ? 'No gardener with that name.' : 'No gardens yet.'; return; }
+    if (!l.length) { const tr = rows.insertRow(), td = tr.insertCell(); td.colSpan = 8; td.className = 'dim'; td.textContent = q ? 'No gardener with that name.' : 'No gardens yet.'; return; }
     for (const g of l) {
       const tr = rows.insertRow();
       const c = tr.insertCell(); c.textContent = g.name; if (!g.garden) c.className = 'dim';
       if (hasUsers && g.email) { const sm = document.createElement('div'); sm.className = 'mail showm'; sm.textContent = g.email; c.appendChild(sm); }
+      if (g.city) { const sm = document.createElement('div'); sm.className = 'mail showm'; sm.textContent = g.city; c.appendChild(sm); }
       const tag = t => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; c.appendChild(s); };
       if (g.id === uid) tag('you'); if (g.listed) tag('listed'); if (!g.garden) tag('no avatar yet');
       if (hasUsers) { const e = tr.insertCell(); e.className = 'hidem mail'; e.textContent = g.email; }
       let d = tr.insertCell(); d.className = 'n'; d.textContent = g.garden ? g.projects : '–';
       d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.garden ? g.skills : '–';
       d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.projects ? g.prog + '%' : '–';
+      d = tr.insertCell(); d.className = 'hidem'; d.textContent = g.city || '–'; if (!g.city) d.classList.add('dim');
+      if (g.now && g.now !== g.city) { const r = document.createElement('span'); r.className = 'rel'; r.textContent = 'lately ' + g.now; d.appendChild(r); }
       d = tr.insertCell();
       if (onNow.has(g.id)) { d.className = 'on'; d.textContent = 'Online now'; }
       else { d.textContent = exact(g.at); if (g.at) { const r = document.createElement('span'); r.className = 'rel'; r.textContent = ago(g.at); d.appendChild(r); } if (!g.at || Date.now() - g.at > 7 * 864e5) d.className = 'dim'; }
@@ -130,6 +133,13 @@
       for (const a of u.data) { const at = Date.parse(a.last_sign_in_at || a.created_at || '') || 0;
         if (by[a.id]) { by[a.id].email = a.email || ''; by[a.id].at = Math.max(by[a.id].at, Date.parse(a.last_sign_in_at || '') || 0); } else list.push({ garden: false, id: a.id, email: a.email || '', name: 'New', projects: 0, skills: 0, prog: 0, at, listed: false }); } } } catch (e) {}
     list.forEach(g => { if (onNow.has(g.id)) g.at = Math.max(g.at, now); });
+    // where they signed up from (city from the IP, looked up on the server; the IP itself is not kept)
+    try { const { data: geo } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/geo/%').limit(1000);
+      const place = p => p ? [p.c, p.cc].filter(Boolean).join(', ') : '';
+      const by = Object.fromEntries(list.map(g => [g.id, g]));
+      (geo || []).forEach(r => { const g = by[r.path.split('/').pop()], d = r.data || {}; if (!g) return; g.city = place(d.su) || place(d); g.now = place(d); });
+    } catch (e) {}
+    list.forEach(g => { g.city = g.city || ''; });
     $('thMail').hidden = !hasUsers; $('noteAcc').hidden = hasUsers; $('q').placeholder = hasUsers ? 'Search by name or email…' : 'Search by name…';
     $('sAllL').textContent = hasUsers ? 'sign-ups, ' + list.filter(g => g.garden).length + ' with a garden' : 'gardens';
     $('sAll').textContent = list.length;

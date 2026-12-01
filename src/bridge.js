@@ -564,6 +564,14 @@
     const s = document.createElement('script'); s.textContent = $('gameSrc').textContent; document.body.appendChild(s);
     addAccountUi();
     if (isOwner && location.hash === '#import') openImport();
+    whereFrom();
+  }
+  // where you sign in from (city, for the garden keeper's admin page): the server looks it up from your IP and keeps only
+  // the city, never the IP. At most once a week per device.
+  function whereFrom() {
+    try { const k = 'garden-geo-' + uid, t = Number(localStorage.getItem(k)) || 0; if (Date.now() - t < 7 * 864e5) return;
+      setTimeout(async () => { try { const { data } = await sb.functions.invoke('agents', { body: { kind: 'geo' } }); if (data && data.ok) localStorage.setItem(k, String(Date.now())); } catch (e) {} }, 4000);
+    } catch (e) {}
   }
 
   function addAccountUi() {
