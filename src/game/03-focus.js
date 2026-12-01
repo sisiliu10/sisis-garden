@@ -207,7 +207,7 @@ function foSitting(){return deskSit&&scene==='house'&&!visiting;}
 // the stopwatch only runs while you sit at the desk: getting up (walking off, leaving the cottage, closing the page) ends it
 addEventListener('pagehide',()=>{if(foSitting()&&foRun())foFinish(false,true);});
 setInterval(()=>{
-  if(!started)return;
+  if(!started||!bootSynced)return;   // first the saved garden from the server (see bootSynced)
   {const s=foSitting(),r=foRun();
     if(!s&&r){
       if(foWasSit)foFinish(false,true);

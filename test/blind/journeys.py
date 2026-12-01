@@ -535,6 +535,33 @@ def seesaw(pw, chk, device):
         c.close()
 
 
+# 15 ----------------------------------------------------------------------------
+# An older copy of the garden in this browser (the plant was composted on the phone meanwhile) and a slow server:
+# whatever the game does in the first moments must never write that old copy over the newer one on the server.
+SISI = "b813b566-08f0-40c8-b392-6cc38a770940"
+def stale_copy(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.context.add_init_script("""(()=>{try{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');
+          const old=Date.now()-3*3600e3;localStorage.setItem('garden-uid','%s');
+          localStorage.setItem('sisis-garden-v2',JSON.stringify({v:2,name:'Sisi',created:true,saved:old,look:{},notes:{},skills:[],
+            projects:[{id:'p0',slot:0,code:'HIPPOCRATES',progress:40,w:80,t:old},{id:'lz',slot:4,code:'LAOZI',progress:30,w:80,t:old}],
+            fo:{log:[],run:{s:old,d:180*60000,end:old+180*60000,left:0,l:'Focus',p:''}}}));}catch(e){}
+          window.__readDelay=1500;})()""" % SISI)
+        def slow(route):
+            r = route.fetch(); t = r.text(); a = "then(res,rej){let out;if(single){"
+            t = t.replace(a, "then(res,rej){if(single&&window.__readDelay&&/garden$/.test(f.path)){const d=window.__readDelay;window.__readDelay=0;"
+                             "return new Promise(z=>setTimeout(z,d)).then(()=>this.then(res,rej));}let out;if(single){", 1)
+            route.fulfill(response=r, body=t)
+        c.context.route("**/supabase.js", slow)
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(4500)
+        codes = pg.evaluate("(id)=>{const d=(window.__store['data/users/'+id+'/garden']||{}).data||{};return (d.projects||[]).map(p=>p.code).join()}", SISI)
+        chk("an old copy in this browser does not overwrite the newer garden on the server", "LAOZI" not in codes and "PLATO" in codes, codes)
+        chk("and the composted plant does not come back on screen", not pg.evaluate(JS_LABELS, "LAOZI"))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -554,4 +581,5 @@ JOURNEYS = [
     ("P chat+panels", chat_and_panels, PHONE),
     ("D seesaw", seesaw, DESKTOP),
     ("P seesaw", seesaw, PHONE),
+    ("D old copy", stale_copy, DESKTOP),
 ]

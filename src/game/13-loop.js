@@ -300,7 +300,7 @@ function maybeAutoVisit(){
   if(o){visiting={id:o.id,data:o.data}; visBooksFor=null; if(started)enterGarden(); start(); if(!localSeen()&&!loadFailed)openCreator();}
 }
 (async()=>{
-  let fallbackTimer=setTimeout(()=>{ if(!home&&!visiting){ home=preset(STARTER,'Me'); } forceOwnerVisit(); start(); initRoom(); },10000);
+  let fallbackTimer=setTimeout(()=>{ bootSynced=true; if(!home&&!visiting){ home=preset(STARTER,'Me'); } forceOwnerVisit(); start(); initRoom(); },10000);
   if(home) start();
   try{
     if(!window.claude||!window.claude.use){ throw 0; }
@@ -313,6 +313,7 @@ function maybeAutoVisit(){
     let remote=null;
     try{ const snap=await Promise.race([db.doc('data/users/'+myId+'/garden').get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]); if(snap&&snap.exists) remote=migrate(snap.data()); }catch(e){ loadFailed=true; }
     if(loadFailed&&!home){ toast('Could not load your garden. Check your connection and reload the page.',9000); }
+    bootSynced=true;
     if(remote&&(!home||(remote.saved||0)>(home.saved||0))) adoptHome(remote);
     else if(!home&&!loadFailed){
       if(isOwner) adoptHome(preset(SISI,'Sisi',SISI_SKILLS));
@@ -333,7 +334,7 @@ function maybeAutoVisit(){
     clearTimeout(fallbackTimer);
     if(home||visiting){ start(); if(!home&&!localSeen()&&!loadFailed) openCreator(); } else setTimeout(()=>{ if(!home&&!visiting){ localMe.name='Visitor'; } start(); },4000);
   }catch(e){
-    clearTimeout(fallbackTimer);
+    clearTimeout(fallbackTimer);bootSynced=true;
     if(!home) home=preset(STARTER,'Me');
     forceOwnerVisit(); initRoom();
     start();

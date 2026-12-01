@@ -133,6 +133,10 @@ function migrate(s){
 /* ================= state ================= */
 const LKEY='sisis-garden-v2', LKEY1='sisis-garden-v1', MEKEY='garden-me';
 let loadFailed=false;
+// false until the start has asked the server for the saved garden. Before that the game runs on this device's copy,
+// which can be older (something done on the phone meanwhile): changes then must not count as newer than the server's,
+// or the old copy would win and undo what happened elsewhere (that brought a composted plant back, Dec 2026)
+let bootSynced=false;
 let home=null, visiting=null, myId=null, isOwner=false, canWrite=true, db=null, gardensList=[], started=false;
 let localMe={name:'Me',look:Object.assign({},DEF_LOOK)};
 try{ home=migrate(JSON.parse(localStorage.getItem(LKEY))); }catch(e){}
@@ -196,10 +200,10 @@ const writePubBooks=makeWriter(pubBooksRef,()=>({saved:Date.now(),list:(home&&ho
 let pTimer=null;
 function persist(){
   if(!home) { localSave(); return; }
-  home.saved=Date.now(); if(home.created&&!home.since)home.since=Date.now(); localSave();
+  if(bootSynced)home.saved=Date.now(); if(home.created&&!home.since)home.since=Date.now(); localSave();
   clearTimeout(pTimer); pTimer=setTimeout(flushSave,700);
 }
-function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home) return; writePriv(); if(home.created) writePub(); }
+function flushSave(){ clearTimeout(pTimer); pTimer=null; if(!db||!myId||loadFailed||!home||!bootSynced) return; writePriv(); if(home.created) writePub(); }   // never before the server's copy was read
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(pTimer) flushSave(); } else refreshFromRemote(); });
 addEventListener('pagehide',()=>{ if(pTimer) flushSave(); });
 // F2 the same account on phone and laptop: when this tab comes back, take over what the other device saved meanwhile
