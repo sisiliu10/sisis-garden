@@ -320,3 +320,5 @@ revoke all on function public.save_doc_if(text, jsonb, bigint) from public, anon
 grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticated;
 ```
 - security invoker: die bestehenden Zeilenregeln gelten weiter (jeder schreibt nur eigene Zeilen).
+- Sisi hat save_doc_if eingespielt („Success. No rows returned“, 1 Dec 2026 18:00).
+- Absicherung: Gibt die Funktion einen Fehler zurück (egal welchen), speichert das Spiel für den Rest des Besuchs auf dem alten Weg weiter, statt gar nicht mehr zu speichern. Journey „D db check broken“.

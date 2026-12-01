@@ -89,7 +89,9 @@
   async function setIf(path, obj, expect) {
     if (casMissing) return null;
     const { data, error } = await sb.rpc('save_doc_if', { p_path: path, p_data: obj, p_expect: typeof expect === 'number' ? expect : null });
-    if (error) { if (/save_doc_if|PGRST202|404|not find|does not exist/i.test((error.code || '') + ' ' + (error.message || ''))) { casMissing = true; return null; } throw err(error); }
+    // any trouble with the function (missing, or an error inside it): never stop saving because of it, fall back to
+    // the check-then-write way for the rest of this visit
+    if (error) { casMissing = true; try { console.warn('save_doc_if:', error.message || error); } catch (e) {} return null; }
     if (!data || typeof data !== 'object') { casMissing = true; return null; }
     if (data.ok && path === 'gardens/' + uid) docSaved();
     return { ok: !!data.ok, saved: typeof data.saved === 'number' ? data.saved : Number(data.saved) || null };

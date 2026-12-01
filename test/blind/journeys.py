@@ -589,6 +589,23 @@ def other_device(pw, chk, device, cas=False):
         c.close()
 
 
+# if the database function breaks, the garden still saves (the game falls back to checking first, then writing)
+def cas_broken(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.context.add_init_script("window.__rpc=Object.assign(window.__rpc||{},{save_doc_if:()=>({data:null,error:{message:'boom'}})});")
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
+        before = pg.evaluate("(id)=>(window.__store['data/users/'+id+'/garden']||{}).data.saved", SISI)
+        c.walk_to_plant("HIPPOCRATES")
+        c.press(c.btn("Water", exact=False)); pg.wait_for_timeout(600)
+        if seen(c.btn("Water it")): c.press(c.btn("Water it"))
+        pg.wait_for_timeout(3500)
+        after = pg.evaluate("(id)=>(window.__store['data/users/'+id+'/garden']||{}).data.saved", SISI)
+        chk("with a broken database check the garden still saves", after and before and after > before, f"{before} -> {after}")
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -611,4 +628,5 @@ JOURNEYS = [
     ("D old copy", stale_copy, DESKTOP),
     ("D other device", other_device, DESKTOP),
     ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
+    ("D db check broken", cas_broken, DESKTOP),
 ]
