@@ -105,3 +105,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-01 Bewertungs-Schilder, Handy-Check
 - Bewertung im Regal: Stern + Ziffer als Pixelgrafik (SVG-Maske, 2x2-px-Blöcke, Klassen .tg.r1-.r5), scharf auf jedem Bildschirm; alle Schilder unten rechts am Buch auf dem Regalbrett, dadurch auf einer Linie.
 - Handy-Check (390x844, 360x740): Garten, Häuschen, Regal, Freundebuch, Ideen-Insel, Gedankenexperiment-Insel, Höhle, Karte. Gedankenexperiment-Insel rx 96 (war 108, rechts abgeschnitten, Handys sind ~240 Spielpixel breit), Orte nachgerückt; Titel-Banner unter 400 px kleiner, damit lange Namen nicht abgeschnitten werden.
+
+## 2026-12-01 Bewertung als Regal-Etikett
+- Bewertungs-Schild neu: kleines Walnuss-Etikett (36x9 px) vorne auf dem Regalbrett mittig unter dem Buch, fünf 5x5-Pixelsterne (gefüllt = Bewertung, Rest dunkel), keine Ziffer/Schrift. Ganze Pixel (Buchbreite 72/60, Etikett 36), bleibt beim Anheben des Buchs auf dem Brett.
+- Gezeichnete Cover: Titel in ganzen Pixelgrößen (11/10 px, bis 7), schrumpfen bis kein Wort mehr umbricht (vorher „Almanac k“ auf dem Handy).
+- Blind-Suite mit WORKERS=3 (CLAUDE.md): present() kostet im GPU-losen Testbrowser 2-4 ms pro Frame, mit 4 parallelen Browsern wurden zeitkritische Reisen (Karte -> Insel) wackelig.

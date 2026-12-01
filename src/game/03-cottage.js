@@ -401,7 +401,13 @@ function bookEl(bk,big){
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' Sterne');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
+// titles on drawn covers: whole-pixel font sizes only (sharp pixel font), and small enough that no word is cut in two
+function bkFitTitles(root){requestAnimationFrame(()=>{(root||document).querySelectorAll('.bk3:not(.real) .bt').forEach(t=>{
+  const big=t.closest('.bk3.big'),max=big?18:innerWidth<=560?10:11;let fs=max;t.style.fontSize=fs+'px';
+  // a word wider than the cover makes the box scroll sideways: shrink until every word fits
+  while(fs>7&&t.scrollWidth>t.clientWidth+1){fs--;t.style.fontSize=fs+'px';}});});}
 function renderBooks(){
+  setTimeout(()=>bkFitTitles(document.getElementById('booksM')),0);
   const lead=document.getElementById('bkLead'),tabs=document.getElementById('bkTabs'),list=document.getElementById('bkList');
   tabs.innerHTML='';tabs.hidden=true;list.innerHTML='';document.querySelectorAll('.bkhint').forEach(n=>n.remove());
   const own=!visiting;
