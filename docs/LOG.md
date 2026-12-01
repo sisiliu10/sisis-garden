@@ -126,3 +126,6 @@ Newest on top. A few lines per session: built, decided, assumed.
 - MAP-Knopf öffnet jetzt eine gezeichnete Pixel-Weltkarte (07-worldmap.js, 240x150 Spielpixel, ganzzahlig vergrößert): Festland mit Garten (Zaun, Häuschen, Brunnen, Beete), Berge, Wälder, Wege, Steg mit Boot und Bootsroute zur Idea Island (Leuchtturm blinkt), Baustellen „9 to 5“ und „Cinema“ (soon). Namensschilder sind Buttons, beim Hover/Fokus hüpft ein Pfeil; aktueller Ort dunkel mit „you“; Leute-Zähler. Das alte Mini-Menü ist aus. Labels englisch (Sisi will alles auf Englisch, Rest folgt).
 - Schwarze Kreisblende beim Ortswechsel entfernt (irisOpen leer). Die Bootsfahrt-Abblende bleibt.
 - Blind-Test „menu“ auf die Karte umgestellt (Garden, Idea Island).
+
+## 2026-12-01 Handy wieder scharf
+- Safari macht jedes Verkleinern weich, auch mit pixelated. Auf dichten Displays (>= 3,5 Bildschirmpixel pro Spielpixel, also Handys und Retina-Macs) und bei fast ganzzahligem Maßstab: present() vergrößert nur noch ganzzahlig nach unten gerundet (outK=floor), der Browser vergrößert den Rest mit nearest neighbour (image-rendering pixelated), nie verkleinern. Nur bei niedriger Dichte (z. B. 1x-Monitor mit 2,27) bleibt der weiche Zwischenschritt.

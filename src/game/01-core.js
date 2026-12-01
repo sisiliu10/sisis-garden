@@ -226,8 +226,11 @@ function resize(){
   cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
-  {const dpr=devicePixelRatio||1;outK=Math.max(1,Math.ceil(S*dpr-.02));
-    out.width=W*outK; out.height=H*outK; out.style.width=(W*S)+'px'; out.style.height=(H*S)+'px'; outX.imageSmoothingEnabled=false;}
+  // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
+  // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
+  {const dpr=devicePixelRatio||1,f=S*dpr,hard=f>=3.5||Math.abs(f-Math.round(f))<.06;outK=Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink)
+    out.width=W*outK; out.height=H*outK; out.style.width=(W*S)+'px'; out.style.height=(H*S)+'px'; outX.imageSmoothingEnabled=false;
+    out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(W*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
   const dpr=devicePixelRatio||1, fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
