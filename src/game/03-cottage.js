@@ -46,7 +46,8 @@ function housePointer(lx,ly){
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
   // already sitting: a tap on the desk or computer opens the card (pause, stop, a project) and you stay seated
   if(!visiting&&deskSit&&lx>=40&&lx<=100&&ly>=30&&ly<=86){if(foRun())openFocus();else openDash();return;}
-  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk(false);if(foRun())openFocus();else openDash();}};return;}
+  // the computer: same as the chair, you sit down and the stopwatch runs (the dashboard is a link on the focus card)
+  if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk();}};return;}
   for(const o of HOBJ){ if(o.own&&visiting)continue; const b=o.box; if(b?(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]):(Math.abs(lx-o.x)<14&&Math.abs(ly-o.y)<10)){ av.target={x:o.x,y:o.y,onArrive:o.act}; return; } }
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }

@@ -296,6 +296,10 @@ function resize(){
   let k=Math.floor(f+.02);const kr=Math.round(f);
   if(kr>k&&SB.w-vw*dpr0/kr<=6&&SB.h-vh2*dpr0/kr<=6)k=kr;
   pxExact=k>=1&&k/f>=.8;
+  // never soft (Sisi: no smoothing, the hard pixels are the look): where the whole number below would leave the picture
+  // much too small, take the nearest one; the world scrolls, so a few rows cut at the top or bottom are fine, as long as
+  // the width still fits. The cottage keeps the smaller whole number (it is one fixed room).
+  if(!pxExact){const kr2=Math.max(1,Math.round(f));k=(scene!=='house'&&SB.w*kr2<=vw*dpr0+6*kr2)?kr2:Math.max(1,Math.floor(f));pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;

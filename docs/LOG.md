@@ -215,3 +215,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-01 Wasserballon macht nass
 - Sisi: „wenn ich irgendwem mit nem Ballon Wasser abwerfe, soll sein Avatar kurz nass werden“. Bei Treffer (4 s, wie bisher myWetUntil / ghosts[id].wetUntil): Haare und Kleidung dunkler und leicht blau (wetLook, mix mit #1d3557 zu 30 %, gecacht pro look), glänzende Tropfen auf Kopf und Schultern, eine Pfütze unter den Füßen, die in der letzten Sekunde verblasst; die fallenden Tropfen gab es schon. Gilt für dich und für andere, auf jedem Bildschirm.
+
+## 2026-12-01 Harte Pixel überall, Computer startet die Stoppuhr
+- „Mehr HD“: zwei Versuche verworfen (nicht live gegangen): feinere Avatar-Details auf halben Pixeln („Avatar sah davor besser aus“, „nicht mehr Feinheiten“) und eine Pixel-Glättung (Scale2x/EPX zweimal) über das ganze Bild („Glättung sieht kacke aus … mit Glättung würdest du den look zerstören“). Regel ab jetzt: keine Glättung, keine Filter, die harten Pixel sind der Look.
+- Was blieb: Auf Bildschirmen ohne Retina (dpr 1, Windows 125/150 %) hat der Browser den Garten weich skaliert (sharp-bilinear, wenn die ganze Zahl darunter mehr als 20 % zu klein gewesen wäre). Jetzt immer ganzzahlig und hart: dann die nächste ganze Zahl, solange die Breite passt (oben/unten scrollt die Welt ohnehin), im Häuschen die kleinere.
+- Sisi: „wenn ich mich an den Laptop setze, kommt das Dashboard raus? ich wollte ja nur diese Stoppuhr“. Tippen auf den Computer setzt dich jetzt hin und startet die Stoppuhr wie der Stuhl; das Dashboard ist ein Link auf der Fokus-Karte.

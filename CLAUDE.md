@@ -53,6 +53,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, “Quintessence” (one
   strong sentence) and “Context” (thinker, year, era on a small timeline, short context). A new
   experiment needs its entry in `GX_ESS`.
+- No smoothing or upscaling filters on the game picture (Sisi tried EPX and finer half-pixel detail: "destroys the look").
+  The hard pixels are the look; every screen shows whole-number pixel scaling.
 - Text must stay sharp: no `translate(-50%)` centring on text boxes (half pixels blur), whole-pixel
   positions and line heights.
 - No 1:1 copies of other people's work and no known characters.
