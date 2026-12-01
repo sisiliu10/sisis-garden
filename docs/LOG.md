@@ -113,3 +113,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-01 Gelesen: Fiction / Non-fiction
 - Read ist in zwei Regale geteilt (Fiction, Non-fiction). bk.fi 1/2 aus Open-Library-Subjects (nur Titel+Autor gesendet, wie bei Covern), nichts gefunden = Fiction; bk.fm = von Hand gesetzt, wird nie überschrieben. Ändern: Buch ins andere Regal ziehen oder in der Buchansicht umschalten. Keine Verbindung: später erneut versuchen.
+
+## 2026-12-01 Sterne neu
+- Bewertung: fünf 11x11-Pixelsterne (9x9-Stern mit 1-px-Tintenkontur, leere Sterne zart creme), frei mittig unter dem Buch unter dem Regalbrett, kein Etikett mehr. Read-Regale mit mehr Abstand (--gp 46px). Gleicher Stern in der Buchansicht (22 px).
+- Pixelify-Sans-Ligatur „fi“ sah aus wie „A“ (Non-Action): Ligaturen global aus.
