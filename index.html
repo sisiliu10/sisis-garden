@@ -66,11 +66,31 @@
   #mapMenu button:hover{background:rgba(138,90,54,.16)}
   #mapMenu button.here{background:#8a5a36;color:#fff}
   @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
-  .chatbar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;width:min(440px,calc(100vw - 24px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}
-  .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:8px 10px;outline:none;color:var(--ink)}
-  .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 14px;cursor:pointer;color:var(--ink)}
-  .chatbar .live{border-left:0;border-right:2px solid var(--ink);background:#fff;font-family:Silkscreen,monospace;font-size:var(--sk11,11px);padding:0 9px;color:#9a938a;white-space:nowrap}
-  .chatbar .live.on{color:#2f9e52}
+  /* chat: a small button at the bottom; it opens a window with this visit's messages and the field to write */
+  .chatbtn{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;
+    font-family:PxNum,"Pixelify Sans",sans-serif;font-size:15px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer;border-radius:0}
+  .chatbtn svg{width:18px;height:16px;fill:var(--ink);shape-rendering:crispEdges}
+  .chatbtn b{min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;background:#e8506c;color:#fff;font-size:13px;line-height:13px;box-shadow:0 0 0 2px var(--ink)}
+  .chatbtn b[hidden],.chatbtn[hidden]{display:none}
+  .chatbtn:hover{background:#ece4f2}.chatbtn:active{transform:translate(2px,2px);box-shadow:none}
+  #chatWin{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;z-index:8;width:min(380px,calc(100vw - 24px));height:min(340px,calc(100dvh - 140px));
+    display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(42,36,48,.3)}
+  #chatWin[hidden]{display:none}
+  #chatWin .cwh{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-bottom:2px solid var(--ink);background:#f3ecdd}
+  #chatWin .cwt{font-size:17px;font-weight:700}
+  #chatWin .cww{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #chatWin .cwx{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:20px;line-height:20px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
+  #chatWin .cwx:hover{background:#ece4f2}
+  #chatWin .cwl{flex:1;overflow:auto;padding:10px 10px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  #chatWin .cm{max-width:85%;display:flex;flex-direction:column;padding:5px 9px 6px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.18);font-size:15px;line-height:19px;overflow-wrap:anywhere}
+  #chatWin .cm.me{align-self:flex-end;background:#eef6ff}
+  #chatWin .cm b{font-size:12px;line-height:15px;font-weight:700;color:#8e6cc8}
+  #chatWin .cm i{align-self:flex-end;font-style:normal;font-size:11px;line-height:13px;color:#a39c90;margin-top:1px}
+  #chatWin .ce{align-self:center;margin:auto 0;font-size:14px;color:var(--muted)}
+  #chatWin .chatbar{display:flex;border-top:2px solid var(--ink);background:#fff}
+  #chatWin .chatbar input{flex:1;min-width:0;border:0;background:transparent;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;padding:10px 10px;outline:none;color:var(--ink)}
+  #chatWin .chatbar button{border:0;border-left:2px solid var(--ink);background:#eae3d2;font-size:15px;padding:0 16px;cursor:pointer;color:var(--ink)}
+  body.chatOn .prompt{display:none}
   /* who is here: a small pill under the garden chip (top left), tap for names */
   #homeHint{position:fixed;z-index:60;max-width:210px;background:var(--ink,#2a2430);color:#fffdf6;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:1.3;padding:8px 11px;box-shadow:3px 3px 0 rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
   #homeHint.show{opacity:1;transform:none}
@@ -85,21 +105,6 @@
   @keyframes livep{50%{background:#7fd890}}
   @media (max-width:560px){#live{font-size:12px;padding:3px 8px 3px 6px}}
   /* chat history: little pixel message cards stacked above the chat field, older ones fade out; no box over the garden */
-  #chatLog{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:58px;width:min(440px,calc(100vw - 24px));max-height:min(26vh,170px);display:none;flex-direction:column;z-index:6;pointer-events:none}
-  #chatLog.show{display:flex}
-  #chatLog .ch{display:none}
-  #chatLog .cl{overflow:auto;padding:16px 4px 2px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;scrollbar-width:none;pointer-events:auto;
-    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 26px);mask-image:linear-gradient(to bottom,transparent,#000 26px)}
-  #chatLog .cl::-webkit-scrollbar{display:none}
-  #chatLog .cm{max-width:100%;display:flex;align-items:baseline;gap:7px;padding:4px 9px 5px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);
-    box-shadow:inset 0 -2px 0 #e3d7ef,2px 2px 0 rgba(42,36,48,.28);font-size:14px;line-height:1.25;overflow-wrap:anywhere;animation:cmIn .18s steps(3)}
-  #chatLog .cm.me{align-self:flex-end;background:#eef6ff;box-shadow:inset 0 -2px 0 #cfe3f6,2px 2px 0 rgba(42,36,48,.28)}
-  #chatLog .cm b{flex:none;font-family:Silkscreen,monospace;font-weight:400;font-size:var(--sk10,10px);letter-spacing:.5px;text-transform:uppercase;color:#8e6cc8}
-  #chatLog .cm.me b{display:none}
-  #chatLog .cm i{flex:none;font-style:normal;font-family:Silkscreen,monospace;font-size:var(--sk9,9px);color:#a39c90;margin-left:2px}
-  #chatLog .cm:nth-last-child(n+4){opacity:.85}#chatLog .cm:nth-last-child(n+6){opacity:.65}
-  @keyframes cmIn{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
-  #chatLog .ce{align-self:center;color:#fff;font-size:13px;padding:3px 10px;background:rgba(28,24,40,.55);text-shadow:1px 1px 0 rgba(0,0,0,.4)}
   .toast{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;top:58px;z-index:8;font-size:14px;line-height:1.35;background:var(--ink);color:#fff;padding:8px 12px;width:max-content;max-width:calc(100vw - 24px);text-align:center;box-shadow:3px 3px 0 rgba(42,36,48,.25)}
   @media (max-width:560px){.bub{max-width:130px;font-size:13px}}
   .bub{position:fixed;max-width:180px;color:var(--ink);border:10px solid transparent;border-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHg9IjQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSI1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iNiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSI4IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iOSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMTEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iOSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjEwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEzIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjUiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI2IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjgiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI5IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEyIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxNCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI1IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjciIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI4IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iOSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTEiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEzIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTQiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIwIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjgiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI5IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTAiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTMiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxNCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjE1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMCIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIyIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjQiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI1IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjciIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI4IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iOSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEwIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTEiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEzIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTQiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSIxNSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjAiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMiIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI3IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iOCIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjkiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMCIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjExIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTIiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMyIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjE0IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTUiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIwIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjIiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIzIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjUiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjgiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI5IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTAiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEyIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxNCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjE1IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMCIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIyIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMyIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjQiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI1IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iNiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjciIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iOSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEwIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZjZmM2U2Ii8+PHJlY3QgeD0iMTEiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmNmYzZTYiLz48cmVjdCB4PSIxMiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Y2ZjNlNiIvPjxyZWN0IHg9IjEzIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTQiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSIxNSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjEiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIyIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMyIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjQiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSI1IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iNiIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjciIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSI4IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjEwIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTEiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSIxMiIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjEzIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTQiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSIyIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjMiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iNCIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSI1IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjYiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNjOGEyZDgiLz48cmVjdCB4PSI4IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2M4YTJkOCIvPjxyZWN0IHg9IjkiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYzhhMmQ4Ii8+PHJlY3QgeD0iMTIiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMTMiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iNCIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjYiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iNyIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMyYTI0MzAiLz48cmVjdCB4PSI4IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzJhMjQzMCIvPjxyZWN0IHg9IjkiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMTAiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PHJlY3QgeD0iMTEiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmEyNDMwIi8+PC9zdmc+') 5 fill / 10px / 0 stretch;image-rendering:pixelated;padding:0 3px;font-size:14px;line-height:1.25;pointer-events:none;z-index:4;word-wrap:break-word;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.18))}
@@ -1332,7 +1337,12 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div id="foHud" hidden role="timer"><div class="fot" id="foT"><b id="foTime"></b><span id="foLbl"></span></div><div class="fom" id="foMsg"></div><div class="fob" id="foBtns"></div></div>
 <button class="btn dark prompt" id="prompt" hidden></button>
 <div class="movebar" id="moveBar" hidden><span id="moveTxt"></span><button class="btn" id="moveCancel" type="button">Cancel</button></div>
-<form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
+<button type="button" class="chatbtn" id="chatBtn" aria-label="Open the chat"><svg viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h7v1h1v4h-1v1h-4l-2 2v-2h-1v-1h-1v-4h1z"/></svg><span>Chat</span><b id="chatN" hidden></b></button>
+<div id="chatWin" hidden role="dialog" aria-label="Chat">
+  <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
+  <div class="cwl" id="chatList" aria-live="polite"></div>
+  <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
+</div>
 <div id="bubbles"></div>
 <div id="loading">Growing the garden…</div>
 
@@ -6660,6 +6670,8 @@ addEventListener('keydown',e=>{
   const tg=e.target.tagName;
   if(tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&e.key===' '){ if(e.key==='Escape')e.target.blur(); return; }
   if(document.querySelector('.modal.show')){if(e.key==='Escape')closeModals();return;}
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openChat();return;}   // Enter: write in the chat
+  if(e.key==='Escape'&&chatOpen()){closeChat();return;}
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){
@@ -9279,35 +9291,38 @@ function replant(id){
   const [px,py]=posOf(p);for(let i=0;i<10;i++)spawn({kind:'spark',x:px+(Math.random()*14-7),y:py-6-Math.random()*10,vy:-10,life:.7});
   toast(p.code+' is growing again.',2200);
 }
-/* ================= chat history ================= */
-let chatMem=[],chatG=null;
-const chatLogEl=document.createElement('div');chatLogEl.id='chatLog';
-chatLogEl.innerHTML='<div class="ch"><span>Chat</span><button type="button" aria-label="Close">✕</button></div><div class="cl"></div>';document.body.appendChild(chatLogEl);
-const chatList=chatLogEl.querySelector('.cl');
-chatLogEl.querySelector('.ch button').onclick=()=>toggleChatLog(false);
-// the chat history slides up while you are in the chat field (like in most online games), and hides again when you leave it
-document.getElementById('chatIn').addEventListener('focus',()=>{if(window.__chatlog||chatMem.length)toggleChatLog(true);});
-document.getElementById('chatIn').addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==document.getElementById('chatIn')&&!chatLogEl.matches(':hover'))toggleChatLog(false);},150);});
-chatLogEl.addEventListener('mousedown',e=>{if(e.target.tagName!=='BUTTON')e.preventDefault();});
+/* ================= chat: a window you open and close, only what was said during this visit ================= */
+// Nothing is loaded from or saved to the database: when you leave the place or reload, the chat starts empty.
+let chatMem=[],chatG=null,chatUnread=0;
+const chatWin=document.getElementById('chatWin'),chatBtn=document.getElementById('chatBtn'),chatList=document.getElementById('chatList');
+function chatOpen(){return !chatWin.hidden;}
+function openChat(focus){chatWin.hidden=false;chatBtn.hidden=true;document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);
+  if(focus!==false)setTimeout(()=>{try{document.getElementById('chatIn').focus();}catch(e){}},30);}
+function closeChat(){chatWin.hidden=true;chatBtn.hidden=false;document.body.classList.remove('chatOn');try{document.getElementById('chatIn').blur();}catch(e){}}
+chatBtn.onclick=()=>openChat();
+document.getElementById('chatX').onclick=closeChat;
+document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeChat();}});
+chatWin.addEventListener('pointerdown',e=>e.stopPropagation());
+function paintChatN(){const n=document.getElementById('chatN');n.hidden=!chatUnread;n.textContent=chatUnread>9?'9+':String(chatUnread);}
+function chatPlace(){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];chatUnread=0;paintChatN();}}
 function sameMsg(a,b){return a.n===b.n&&a.text===b.text&&Math.abs(a.t-b.t)<20000;}
-function logChat(m){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}if(chatMem.some(x=>sameMsg(x,m)))return;chatMem.push(m);if(chatMem.length>200)chatMem.shift();if(chatLogEl.classList.contains('show'))renderChat();}
-function fmtT(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(d.toDateString()===n.toDateString())return hm;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return 'yesterday '+hm;return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;}
-function renderChat(){
-  const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}
-  const L=chatMem.slice().sort((a,b)=>a.t-b.t).slice(-80),stick=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.innerHTML='';
-  if(!L.length){const e=document.createElement('div');e.className='ce';e.textContent='No messages yet. Say hi below.';chatList.appendChild(e);}
-  L.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);
-    r.appendChild(document.createTextNode(m.text));const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
-  if(stick||!chatList.dataset.seen){chatList.scrollTop=chatList.scrollHeight;chatList.dataset.seen=1;}
+function logChat(m){chatPlace();if(chatMem.some(x=>sameMsg(x,m)))return;chatMem.push(m);if(chatMem.length>200)chatMem.shift();
+  if(chatOpen())renderChat();else if(!m.me){chatUnread++;paintChatN();}}
+function fmtT(t){return new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean);}catch(e){}ns=[...new Set(ns)];
+  return ns.length?'with '+(ns.length>3?ns.slice(0,3).join(', ')+' +'+(ns.length-3):ns.join(', ')):'only you here';}
+function renderChat(jump){
+  chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
+  const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
+  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Only this visit shows here. Say hi.';chatList.appendChild(e);}
+  chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
+    if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
+    const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
+    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
+  if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
-async function loadChat(){
-  if(!window.__chatlog||!gardenKey())return;
-  try{const L=await window.__chatlog.load(gardenKey(),myId);const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}
-    L.forEach(m=>{if(!chatMem.some(x=>sameMsg(x,m)))chatMem.push(m);});renderChat();}catch(e){}
-}
-function toggleChatLog(on){chatLogEl.classList.toggle('show',on);if(on){chatList.dataset.seen='';renderChat();loadChat();}}
-
+// who is here changes now and then: keep the line in the header fresh while the window is open
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!chatMem.length&&!chatList.firstChild)renderChat();}},1500);
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -9484,9 +9499,8 @@ let mySay=null, sayN=0;
 const chatIn=document.getElementById('chatIn'), bubBox=document.getElementById('bubbles');let typingAt=0;
 chatIn.addEventListener('input',()=>{typingAt=performance.now();});chatIn.addEventListener('blur',()=>{typingAt=0;});
 document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=chatIn.value.trim().slice(0,80);if(!t)return;
-  sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';chatIn.blur();
-  logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});
-  try{if(window.__chatlog&&gardenKey())window.__chatlog.add({g:gardenKey(),n:(me().name||'Me').slice(0,14),text:t});}catch(e){}});
+  sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
+  logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});});
 function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
@@ -9894,7 +9908,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796134046"></script>
+<script src="config.js?v=1796134333"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -9925,7 +9939,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 15:07';
+  const BUILD = '01.12. 15:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10477,7 +10491,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 15:07';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 15:12';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

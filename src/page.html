@@ -35,7 +35,12 @@
 <div id="foHud" hidden role="timer"><div class="fot" id="foT"><b id="foTime"></b><span id="foLbl"></span></div><div class="fom" id="foMsg"></div><div class="fob" id="foBtns"></div></div>
 <button class="btn dark prompt" id="prompt" hidden></button>
 <div class="movebar" id="moveBar" hidden><span id="moveTxt"></span><button class="btn" id="moveCancel" type="button">Cancel</button></div>
-<form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
+<button type="button" class="chatbtn" id="chatBtn" aria-label="Open the chat"><svg viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h7v1h1v4h-1v1h-4l-2 2v-2h-1v-1h-1v-4h1z"/></svg><span>Chat</span><b id="chatN" hidden></b></button>
+<div id="chatWin" hidden role="dialog" aria-label="Chat">
+  <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
+  <div class="cwl" id="chatList" aria-live="polite"></div>
+  <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
+</div>
 <div id="bubbles"></div>
 <div id="loading">Growing the garden…</div>
 

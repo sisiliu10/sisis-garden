@@ -207,3 +207,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Fix: Der Tipp, der eine Ansicht öffnet, darf keinen Knopf darin auslösen (Handy schickt den click nach dem Tipp hinterher; vorher wurde so ein Projekt-Chip gewählt, „NEW SEED“). Nur der click genau dieser Geste wird verworfen (mxDownT < _shownAt).
 - Arcade: einheitliche Beschreibungen, je ein kurzer Satz, kein „Your record“ mehr auf der Kachel.
 - Präsenz fo hat ein 4. Feld (up), Besucher sehen auch die Stoppuhr.
+
+## 2026-12-01 Chat als Fenster, nur dieser Besuch
+- Sisi: „pls have a real chatbox somewhere … like a chat fenster I can open and close … I don't want to see old chat from 10 days ago, only current session with someone“.
+- Unten in der Mitte statt der Eingabezeile ein kleiner Knopf „Chat“ (Pixel-Sprechblase, rote Zahl für ungelesene). Er öffnet ein Fenster: Kopf „Chat“ + „with André, …“ / „only you here“ + ×, Nachrichten (eigene rechts blau, andere links mit Namen, Uhrzeit), unten das Eingabefeld. Enter öffnet den Chat, Escape oder × schließt ihn. Nach dem Senden bleibt der Cursor im Feld. Sprechblasen über den Figuren bleiben.
+- Nur dieser Besuch: nichts wird mehr aus der Datenbank geladen oder dort gespeichert (window.__chatlog wird nicht mehr benutzt). Ortswechsel oder Neuladen leert den Chat. Alte Einträge in gardens/<uid>/x/chat bleiben liegen (Löschen nur mit Sisis OK).

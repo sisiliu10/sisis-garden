@@ -196,6 +196,8 @@ addEventListener('keydown',e=>{
   const tg=e.target.tagName;
   if(tg==='INPUT'||tg==='TEXTAREA'||tg==='BUTTON'&&e.key===' '){ if(e.key==='Escape')e.target.blur(); return; }
   if(document.querySelector('.modal.show')){if(e.key==='Escape')closeModals();return;}
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openChat();return;}   // Enter: write in the chat
+  if(e.key==='Escape'&&chatOpen()){closeChat();return;}
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){

@@ -117,32 +117,35 @@ function replant(id){
   const [px,py]=posOf(p);for(let i=0;i<10;i++)spawn({kind:'spark',x:px+(Math.random()*14-7),y:py-6-Math.random()*10,vy:-10,life:.7});
   toast(p.code+' is growing again.',2200);
 }
-/* ================= chat history ================= */
-let chatMem=[],chatG=null;
-const chatLogEl=document.createElement('div');chatLogEl.id='chatLog';
-chatLogEl.innerHTML='<div class="ch"><span>Chat</span><button type="button" aria-label="Close">✕</button></div><div class="cl"></div>';document.body.appendChild(chatLogEl);
-const chatList=chatLogEl.querySelector('.cl');
-chatLogEl.querySelector('.ch button').onclick=()=>toggleChatLog(false);
-// the chat history slides up while you are in the chat field (like in most online games), and hides again when you leave it
-document.getElementById('chatIn').addEventListener('focus',()=>{if(window.__chatlog||chatMem.length)toggleChatLog(true);});
-document.getElementById('chatIn').addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==document.getElementById('chatIn')&&!chatLogEl.matches(':hover'))toggleChatLog(false);},150);});
-chatLogEl.addEventListener('mousedown',e=>{if(e.target.tagName!=='BUTTON')e.preventDefault();});
+/* ================= chat: a window you open and close, only what was said during this visit ================= */
+// Nothing is loaded from or saved to the database: when you leave the place or reload, the chat starts empty.
+let chatMem=[],chatG=null,chatUnread=0;
+const chatWin=document.getElementById('chatWin'),chatBtn=document.getElementById('chatBtn'),chatList=document.getElementById('chatList');
+function chatOpen(){return !chatWin.hidden;}
+function openChat(focus){chatWin.hidden=false;chatBtn.hidden=true;document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);
+  if(focus!==false)setTimeout(()=>{try{document.getElementById('chatIn').focus();}catch(e){}},30);}
+function closeChat(){chatWin.hidden=true;chatBtn.hidden=false;document.body.classList.remove('chatOn');try{document.getElementById('chatIn').blur();}catch(e){}}
+chatBtn.onclick=()=>openChat();
+document.getElementById('chatX').onclick=closeChat;
+document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeChat();}});
+chatWin.addEventListener('pointerdown',e=>e.stopPropagation());
+function paintChatN(){const n=document.getElementById('chatN');n.hidden=!chatUnread;n.textContent=chatUnread>9?'9+':String(chatUnread);}
+function chatPlace(){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];chatUnread=0;paintChatN();}}
 function sameMsg(a,b){return a.n===b.n&&a.text===b.text&&Math.abs(a.t-b.t)<20000;}
-function logChat(m){const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}if(chatMem.some(x=>sameMsg(x,m)))return;chatMem.push(m);if(chatMem.length>200)chatMem.shift();if(chatLogEl.classList.contains('show'))renderChat();}
-function fmtT(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(d.toDateString()===n.toDateString())return hm;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return 'yesterday '+hm;return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;}
-function renderChat(){
-  const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}
-  const L=chatMem.slice().sort((a,b)=>a.t-b.t).slice(-80),stick=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.innerHTML='';
-  if(!L.length){const e=document.createElement('div');e.className='ce';e.textContent='No messages yet. Say hi below.';chatList.appendChild(e);}
-  L.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);
-    r.appendChild(document.createTextNode(m.text));const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
-  if(stick||!chatList.dataset.seen){chatList.scrollTop=chatList.scrollHeight;chatList.dataset.seen=1;}
+function logChat(m){chatPlace();if(chatMem.some(x=>sameMsg(x,m)))return;chatMem.push(m);if(chatMem.length>200)chatMem.shift();
+  if(chatOpen())renderChat();else if(!m.me){chatUnread++;paintChatN();}}
+function fmtT(t){return new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function chatWhoTxt(){let ns=[];try{ns=livePeers().map(p=>p.name).filter(Boolean);}catch(e){}ns=[...new Set(ns)];
+  return ns.length?'with '+(ns.length>3?ns.slice(0,3).join(', ')+' +'+(ns.length-3):ns.join(', ')):'only you here';}
+function renderChat(jump){
+  chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;
+  const stick=jump||chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<30;chatList.textContent='';
+  if(!chatMem.length){const e=document.createElement('div');e.className='ce';e.textContent='Only this visit shows here. Say hi.';chatList.appendChild(e);}
+  chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
+    if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
+    const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
+    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
+  if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
-async function loadChat(){
-  if(!window.__chatlog||!gardenKey())return;
-  try{const L=await window.__chatlog.load(gardenKey(),myId);const g=gardenKey();if(g!==chatG){chatG=g;chatMem=[];}
-    L.forEach(m=>{if(!chatMem.some(x=>sameMsg(x,m)))chatMem.push(m);});renderChat();}catch(e){}
-}
-function toggleChatLog(on){chatLogEl.classList.toggle('show',on);if(on){chatList.dataset.seen='';renderChat();loadChat();}}
-
+// who is here changes now and then: keep the line in the header fresh while the window is open
+setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!chatMem.length&&!chatList.firstChild)renderChat();}},1500);
