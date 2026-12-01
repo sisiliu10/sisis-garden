@@ -83,3 +83,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Empfänger: Wiedergabe mindestens 210 ms hinter dem Sender (statt 120), damit 8 Hz ohne Stocken interpolieren. Partielle Updates werden auf den letzten vollständigen Stand gelegt.
 - fi/il/ap werden beim Enden gelöscht statt alt stehen zu bleiben.
 - Test-Mock: Kanäle sprechen über BroadcastChannel wirklich zwischen Tabs; window.__rt zählt Nachrichten. /tmp-Skript mp.py: zwei Spieler, vorher 61 Nachrichten beim 5-s-Laufen + Herzschlag, jetzt 37 und im Stehen 0, keine Stockungen.
+
+## 2026-12-01 Gartenliste skaliert
+- Kein postgres_changes-Listener mehr auf der ganzen docs-Tabelle (jede Speicherung lud bei allen Spielern bis zu 1000 Gärten neu; außerdem war die Liste auf 60 Gärten begrenzt, die Freundessuche fand ab 60 Spielern nicht mehr alle).
+- window.__gardens: relevant(ids) lädt nur eigenen Garten, Freunde, Leute mit mir in fr (Anfragen), Owner, besuchten Garten, Einladung und bis zu 30 gelistete Gärten. find(q) sucht Benutzername/Name serverseitig (ilike Präfix), handleFree(h) prüft Benutzernamen in der Datenbank.
+- Aktualisierung: alle 60 s + beim Zurückkehren in den Tab; ein Host-Save schickt 'doc' in den Raum-Kanal (Besucher laden nur diesen einen Garten neu); eine Freundschaftsanfrage schickt 'ping' über die Lobby an die Person.
+- Ideen in einer Abfrage statt einer pro Garten; Chat lädt nur Chat-Docs mit Nachrichten in diesem Garten (contains), Insel und Vier-gewinnt begrenzt und nach Aktualität sortiert.
+- Tipp für später (Sisi, SQL-Editor): ein GIN-Index auf docs.data beschleunigt die contains-Abfragen, ab ein paar tausend Zeilen sinnvoll.

@@ -358,11 +358,14 @@ document.getElementById('gSB').addEventListener('change',e=>{if(!home)return;hom
 document.getElementById('gListed').addEventListener('change',e=>{if(!home)return;home.listed=e.target.checked;persist();toast(home.listed?'Your garden is now in the list for everyone.':'Your garden is hidden from the list. Friends with your invite link can still visit.',3200);});
 document.getElementById('gSearch').addEventListener('input',()=>renderGardens(true));
 // friendship = both sides have each other in their (public) fr list; adding someone is sending them a request
-function addFriend(id){if(!home||!id||id===myId)return;home.fr=home.fr||[];if(!home.fr.includes(id)){home.fr.push(id);home.frT=Object.assign({},home.frT,{[id]:Date.now()});home.fdecl=(home.fdecl||[]).filter(x=>x!==id);persist();}}
+function addFriend(id){if(!home||!id||id===myId)return;home.fr=home.fr||[];if(!home.fr.includes(id)){home.fr.push(id);home.frT=Object.assign({},home.frT,{[id]:Date.now()});home.fdecl=(home.fdecl||[]).filter(x=>x!==id);persist();
+  // tell them (their friend book updates right away) once my garden with the new friend list is saved
+  setTimeout(()=>{try{flushSave();}catch(e){}setTimeout(()=>{if(window.__gardens)window.__gardens.ping(id);},1200);},50);}}
 // add a friend by username: sends a friend request (they accept it in their friend book)
-document.getElementById('gEnter').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('gEnterIn'),h=inp.value.trim().replace(/^@/,'').toLowerCase();const msg=window.__envMsg||(()=>{});if(!h){msg('Gib einen Benutzernamen ein.');inp.focus();return;}
+document.getElementById('gEnter').addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('gEnterIn'),h=inp.value.trim().replace(/^@/,'').toLowerCase();const msg=window.__envMsg||(()=>{});if(!h){msg('Gib einen Benutzernamen ein.');inp.focus();return;}
   if(!home){msg('Leg zuerst deinen Garten an.');return;}
   if(home.handle&&h===home.handle){msg('Das bist du selbst.');return;}
+  await findGardens(h);
   const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),byName=gardensList.filter(x=>x.id!==myId&&nn(x.data.name)===nn(h));
   const gd=gardensList.find(x=>x.id!==myId&&x.data.handle===h)||(byName.length===1?byName[0]:null);
   if(!gd){msg('Niemand heißt @'+h+'. Tippfehler?');inp.select();return;}
@@ -378,12 +381,12 @@ document.getElementById('gInvite').addEventListener('click',async()=>{if(!myId)r
 let inviteId='';try{inviteId=new URLSearchParams(location.search).get('g')||localStorage.getItem('garden-invite')||'';}catch(e){}
 function handleInvite(){
   if(!inviteId||!myId||stayHome)return false; if(inviteId===myId){inviteId='';try{localStorage.removeItem('garden-invite');}catch(e){}return false;}
-  const gd=gardensList.find(x=>x.id===inviteId); if(!gd)return false;
+  const gd=gardensList.find(x=>x.id===inviteId); if(!gd){if(!gLoading)refreshGardens();return false;}
   if(home&&!home.inv){home.inv=gd.id;}addFriend(gd.id);
   inviteId='';try{localStorage.removeItem('garden-invite');history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
   ownerVisited=true;visiting={id:gd.id,data:gd.data};visBooksFor=null;if(started)enterGarden();toast('Welcome to '+gd.data.name+"'s garden 🌱",3000);return true;
 }
-function visit(gd){visiting={id:gd.id,data:gd.data};visBooksFor=null;enterGarden();}
+function visit(gd){visiting={id:gd.id,data:gd.data};visBooksFor=null;enterGarden();refreshGarden(gd.id);}
 let stayHome=false;
 function goHome(){if(!home)return;stayHome=true;if(home.created&&!home.hs){home.hs=true;persist();}visiting=null;enterGarden();}
 const bJump=document.getElementById('bJump');

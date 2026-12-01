@@ -70,35 +70,12 @@
   async function setDoc(path, obj) {
     const { error } = await sb.from('docs').upsert({ path, owner: uid, data: obj, updated_at: new Date().toISOString() });
     if (error) throw err(error);
+    if (path === 'gardens/' + uid) docSaved();
   }
   const doc = path => ({ get: () => getDoc(path), set: o => setDoc(path, o) });
-  let chN = 0;
   const db = {
     doc,
-    collection: name => ({
-      doc: id => doc(name + '/' + id),
-      limit: n => ({
-        onSnapshot(cb, onErr) {
-          let alive = true, t = null;
-          const load = async () => {
-            // only the top-level docs (gardens/<id>), not their sub-docs (gardens/<id>/x/…): those used to fill the
-            // 500-row limit, so some gardens never showed up (for example in the friend search)
-            const { data, error } = await sb.from('docs').select('path,data').like('path', name + '/%').not('path', 'like', name + '/%/%').limit(1000);
-            if (!alive) return;
-            if (error) { onErr && onErr(err(error)); return; }
-            const docs = data.filter(r => r.path.split('/').length === 2).slice(0, n)
-              .map(r => ({ id: r.path.split('/')[1], exists: true, data: () => r.data }));
-            cb({ docs });
-          };
-          load();
-          const ch = sb.channel('docs-' + name + '-' + (++chN))
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, () => { clearTimeout(t); t = setTimeout(load, 250); })
-            .subscribe();
-          const iv = setInterval(load, 60000);
-          return () => { alive = false; clearInterval(iv); sb.removeChannel(ch); };
-        },
-      }),
-    }),
+    // no collection listener any more: it reloaded the whole gardens table for every player on every save (see window.__gardens)
   };
 
   /* ---------- live (Supabase Realtime) ----------
@@ -117,6 +94,10 @@
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
+  const pingFns = [], docFns = [];
+  let docTimer = null;
+  // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
+  function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
   const live = {}; // per peer: newest broadcast state {at, p (merged, complete when known), h (path history), u}
   const roomTopic = g => g ? 'live:' + String(g).slice(0, 60) : null;
   const lastMeta = (st, k) => { const a = st && st[k]; return a && a.length ? a[a.length - 1] : null; };
@@ -159,8 +140,9 @@
     clearTimeout(lobRetry);
     if (lob) { try { sb.removeChannel(lob); } catch (e) {} lob = null; }
     lobOk = false; lobSent = ''; setConn();
-    const c = sb.channel('garden-lobby', { config: { presence: { key: peerKey } } }); lob = c;
+    const c = sb.channel('garden-lobby', { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); lob = c;
     c.on('presence', { event: 'sync' }, () => { if (lob === c) rebuild(); })
+     .on('broadcast', { event: 'ping' }, ({ payload: q }) => { if (lob === c && q && q.to === uid && q.from && q.from !== uid) pingFns.forEach(f => { try { f(q.from); } catch (e) {} }); })
      .subscribe(status => {
        if (lob !== c) return;
        if (status === 'SUBSCRIBED') { lobOk = true; setConn(); lobbySoon(true); rebuild(); }
@@ -210,6 +192,7 @@
         // someone new is here: tell them right away where I am and what I look like (newcomers arriving together share one message)
         if (!joinTimer) joinTimer = setTimeout(() => { joinTimer = null; cast(true); }, 150); rebuild(); })
      .on('presence', { event: 'leave' }, (e) => { const key = e && e.key; if (rm === c && key && key !== peerKey) { const st = c.presenceState() || {}; if (!st[key]) { delete live[key]; rebuild(); } } })
+     .on('broadcast', { event: 'doc' }, ({ payload: q }) => { if (rm === c && q && q.id && q.id !== uid) docFns.forEach(f => { try { f(q.id); } catch (e) {} }); })
      .on('broadcast', { event: 'p' }, ({ payload: q }) => {
         if (rm !== c || !q || !q.k || q.k === peerKey || q.u === uid || !q.p || typeof q.at !== 'number') return;
         const prev = live[q.k]; if (prev && prev.at >= q.at) return;
@@ -278,6 +261,44 @@
     on: () => () => {},
   };
 
+  /* ---------- gardens: only the ones that matter to me, never the whole table ----------
+     friends, people who sent me a request, the owner, listed gardens, the one I visit; anybody else only through search.
+     Changes arrive as small notes instead of the whole table on every save: a host's save pings the visitors in that
+     garden, a friend request pings the person it is for; besides that the list refreshes once a minute. */
+  const G_COLS = 'path,data';
+  const topRows = d => (d || []).filter(r => r && typeof r.path === 'string' && r.path.split('/').length === 2).map(r => ({ id: r.path.split('/')[1], data: r.data }));
+  const topQ = () => sb.from('docs').select(G_COLS).like('path', 'gardens/%').not('path', 'like', 'gardens/%/%');
+  const likeEsc = v => String(v).replace(/[\\%_]/g, m => '\\' + m);
+  const okId = id => typeof id === 'string' && /^[\w-]{1,64}$/.test(id);
+  window.__gardens = {
+    async relevant(ids) {
+      const want = [...new Set((ids || []).filter(okId))].slice(0, 400), qs = [];
+      for (let i = 0; i < want.length; i += 60) qs.push(sb.from('docs').select(G_COLS).in('path', want.slice(i, i + 60).map(id => 'gardens/' + id)));
+      if (uid) qs.push(topQ().contains('data', { fr: [uid] }).limit(300));        // they added me: requests and friends
+      qs.push(topQ().contains('data', { listed: true }).order('updated_at', { ascending: false }).limit(30));
+      const res = await Promise.all(qs), out = new Map();
+      for (const r of res) { if (r.error) throw err(r.error); topRows(r.data).forEach(g => out.set(g.id, g)); }
+      return [...out.values()];
+    },
+    async one(id) { if (!okId(id)) return null; try { const d = await getDoc('gardens/' + id); return d.exists ? { id, data: d.data() } : null; } catch (e) { return null; } },
+    // search by username or garden name (start of it, accents and case don't matter for the name)
+    async find(q) {
+      q = String(q || '').trim().replace(/^@/, '').slice(0, 30); if (q.length < 2) return [];
+      const pat = likeEsc(q) + '%';
+      const res = await Promise.all([topQ().ilike('data->>handle', pat).limit(8), topQ().ilike('data->>name', pat).limit(8)]);
+      const out = new Map(); res.forEach(r => { if (!r.error) topRows(r.data).forEach(g => out.set(g.id, g)); });
+      return [...out.values()];
+    },
+    async handleFree(h) {
+      const { data, error } = await topQ().eq('data->>handle', h).limit(3);
+      if (error) return true; // can't check right now: the database rule still keeps usernames unique enough for friends
+      return !(data || []).some(r => r.path !== 'gardens/' + uid);
+    },
+    ping(to) { if (!okId(to) || !lob || !lobOk) return; try { lob.send({ type: 'broadcast', event: 'ping', payload: { to, from: uid } }); } catch (e) {} },
+    onPing(fn) { pingFns.push(fn); },
+    onDoc(fn) { docFns.push(fn); },
+  };
+
   /* ---------- chat history: everyone keeps their own messages, a garden's history is all of them merged ---------- */
   let myChat = null;
   window.__chatlog = {
@@ -289,7 +310,8 @@
       try { await setDoc('gardens/' + uid + '/x/chat', { list: myChat }); } catch (e) {}
     },
     async load(g) {
-      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/chat');
+      // only the chat docs of people who ever wrote in this garden (not everyone's), newest first
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/chat').contains('data', { list: [{ g: String(g).slice(0, 20) }] }).order('updated_at', { ascending: false }).limit(60);
       if (error || !Array.isArray(data)) return [];
       const out = [];
       data.forEach(r => { const mineRow = r.path === 'gardens/' + uid + '/x/chat';
@@ -301,7 +323,7 @@
   /* ---------- community island: everyone keeps their own little things, the island shows all of them ---------- */
   window.__isle = {
     async load() {
-      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/isle');
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/isle').order('updated_at', { ascending: false }).limit(200);
       if (error || !Array.isArray(data)) return null;
       return data.map(r => ({ me: r.path === 'gardens/' + uid + '/x/isle', list: (r.data && Array.isArray(r.data.list)) ? r.data.list.slice(-60) : [] }));
     },
@@ -335,7 +357,7 @@
   /* ---------- Vier gewinnt: everyone keeps their own wins against friends, the board shows all of them ---------- */
   window.__c4 = {
     async load() {
-      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/c4');
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/c4').order('updated_at', { ascending: false }).limit(300);
       if (error || !Array.isArray(data)) return null;
       const n = v => (Number.isFinite(v) && v > 0 ? Math.min(99999, Math.floor(v)) : 0);
       return data.map(r => { const d = r.data || {}; return { me: r.path === 'gardens/' + uid + '/x/c4', w: n(d.w), l: n(d.l), d: n(d.d), n: String(d.n || '').slice(0, 14), look: d.look && typeof d.look === 'object' ? d.look : null }; });
@@ -408,6 +430,11 @@
 
   /* ---------- ideas: everyone keeps their own ideas and votes; all signed-in players can read them ---------- */
   window.__ideas = {
+    async all() {
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ideas').order('updated_at', { ascending: false }).limit(500);
+      if (error || !Array.isArray(data)) return null;
+      const out = {}; data.forEach(r => { const id = r.path.split('/')[1]; if (r.data) out[id] = r.data; }); return out;
+    },
     async load(id) {
       const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
       try { const d = await getDoc('gardens/' + who + '/x/ideas'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }

@@ -92,14 +92,17 @@ document.getElementById('fbEnvX').onclick=()=>{envOpen=false;envTouched=true;env
 document.getElementById('fbSet').onclick=()=>{const r2=document.getElementById('gListedRow');r2.hidden=!r2.hidden;};
 /* while typing a username: show who that is (avatar, name, @name), so you know you've got the right person.
    Exact usernames always show; partial matches only for gardens that are listed or already connected to you. */
+let fbFindT=0,fbFound='';
 function fbPrevRender(){const box=document.getElementById('fbPrev');if(!box)return;box.textContent='';
   const h=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(h.length<2)return;
+  // ask the database (all gardens, not only the ones loaded here), a moment after the last key press
+  if(fbFound!==h){clearTimeout(fbFindT);fbFindT=setTimeout(async()=>{await findGardens(h);fbFound=h;const cur=(document.getElementById('gEnterIn').value||'').trim().replace(/^@/,'').toLowerCase();if(cur===h)fbPrevRender();},250);}
   // also finds people by their garden name (exactly, accents don't matter), for friends who never picked a username
   const nn=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const vis=new Set(fbVisible().map(g=>g.id)),all=gardensList.filter(g=>g.id!==myId&&g.data);
   const exact=all.filter(g=>g.data.handle===h||nn(g.data.name)===nn(h)),part=all.filter(g=>!exact.includes(g)&&vis.has(g.id)&&((g.data.handle||'').startsWith(h)||nn(g.data.name).startsWith(nn(h)))).slice(0,3);
   const list=exact.concat(part);
-  if(!list.length){if(h.length>=3)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
+  if(!list.length){if(h.length>=3&&fbFound===h)box.appendChild(el('div','fpnone','Noch niemand gefunden. Tipp den ganzen Benutzernamen.'));return;}
   list.forEach(gd=>{const r=el('button','fprow');r.type='button';r.appendChild(avatarCv(gd.data.look,'fbav sm'));
     const tx=el('span','fptx');tx.appendChild(el('b','',gd.data.name||'Gärtner:in'));tx.appendChild(el('span','',gd.data.handle?'@'+gd.data.handle:'noch ohne Benutzernamen'));r.appendChild(tx);
     const st=isFriend(gd)?'befreundet':isPending(gd)?'angefragt':(gd.data.fr||[]).includes(myId)?'möchte dich als Freund:in':'';if(st)r.appendChild(el('span','fpst',st));
@@ -154,7 +157,7 @@ function handleBox(){
   box.appendChild(el('b','','Wähl deinen Benutzernamen'));box.appendChild(el('span','fsmall','Damit finden dich deine Freunde. Ändern geht auf deiner Seite.'));
   const row=el('div','fbin');row.appendChild(el('span','at','@'));const i=el('input','inp');i.maxLength=15;i.value=suggestHandle();i.setAttribute('autocapitalize','none');i.spellcheck=false;row.appendChild(i);box.appendChild(row);
   const b=el('button','fbtn red','Speichern');b.type='submit';box.appendChild(b);const er=el('div','fberr');box.appendChild(er);
-  box.onsubmit=e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase(),m=handleError(h);if(m){er.textContent=m;return;}home.handle=h;persist();toast('Du bist jetzt @'+h,2200);renderGardens(true);};
+  box.onsubmit=async e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase();let m=handleError(h);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(h)))m='@'+h+' is taken';if(m){er.textContent=m;return;}home.handle=h;persist();toast('Du bist jetzt @'+h,2200);renderGardens(true);};
   return box;}
 
 /* ---------- right page: the selected friend's own scrapbook page ---------- */
@@ -206,7 +209,7 @@ function renderFbPage(){
     const sv=el('button','fbtn red','Speichern');sv.type='submit';sv.disabled=true;const done=el('span','fsaved','');
     const row=el('div','fsrow');row.appendChild(sv);row.appendChild(done);f.appendChild(row);
     f.oninput=()=>{sv.disabled=false;done.textContent='';er.textContent='';};
-    f.onsubmit=e=>{e.preventDefault();const hh=f.elements.handle.value.trim().replace(/^@/,'').toLowerCase();if(hh!==home.handle){const m=handleError(hh);if(m){er.textContent=m;f.elements.handle.focus();return;}home.handle=hh;}
+    f.onsubmit=async e=>{e.preventDefault();const hh=f.elements.handle.value.trim().replace(/^@/,'').toLowerCase();if(hh!==home.handle){let m=handleError(hh);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(hh)))m='@'+hh+' ist schon vergeben';if(m){er.textContent=m;f.elements.handle.focus();return;}home.handle=hh;}
       const bd=f.elements.bday.value.trim();if(bd&&!/^\d{1,2}\.\d{1,2}\.?$/.test(bd)){er.textContent='Geburtstag bitte als TT.MM., z.B. 12.03.';return;}
       const nfb={};FB_Q.concat([['motto']]).forEach(([k])=>{const v=nodot(f.elements[k].value.trim()).slice(0,40);if(v)nfb[k]=v;});home.fb=nfb;persist();renderGardens(true);const s2=document.querySelector('#fbPageBox .fsaved');if(s2)s2.textContent='✓ gespeichert';};
     pg.appendChild(f);

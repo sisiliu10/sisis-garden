@@ -7,9 +7,10 @@ function ideaKey(by,id){return by+':'+id;}
 async function loadIdeas(force){
   if(!window.__ideas||!myId)return;
   if(!force&&Date.now()-ideaLoaded<20000)return;ideaLoaded=Date.now();
-  const ids=[...new Set(gardensList.map(g=>g.id).concat([myId]))];
-  const res=await Promise.all(ids.map(id=>window.__ideas.load(id).catch(()=>null)));
-  ideaDocs={};ids.forEach((id,i)=>{if(res[i])ideaDocs[id]=res[i];});
+  // everyone's ideas in one request (not one per garden)
+  let all=window.__ideas.all?await window.__ideas.all().catch(()=>null):null;
+  if(!all){const ids=[...new Set(gardensList.map(g=>g.id).concat([myId]))];const res=await Promise.all(ids.map(id=>window.__ideas.load(id).catch(()=>null)));all={};ids.forEach((id,i)=>{if(res[i])all[id]=res[i];});}
+  ideaDocs=all;
   myIdeas=ideaDocs[myId]||{list:[],votes:[],st:{}};
   renderIdeas();ideaBadge();
 }

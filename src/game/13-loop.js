@@ -227,6 +227,40 @@ function adoptHome(h){
   if(started){ if(!visiting)closePanel(); rebuildLabels(); refreshChrome(); if(!home.created)openCreator(); }
 }
 const OWNER_ID=window.__OWNER_ID||'__none__';
+// ---- gardens list: never the whole table, only what this player needs (scales to many players) ----
+const gExtra=new Map(); // gardens found through search this session (so the friend book can show them)
+let gLoadT=0,gLoading=null,gAgain=false;
+function gardenIds(){return [myId,OWNER_ID!=='__none__'?OWNER_ID:null,visiting&&visiting.id,inviteId].concat((home&&home.fr)||[]);}
+function setGardens(list){
+  const m=new Map();list.forEach(g=>m.set(g.id,g));gExtra.forEach((g,id)=>{if(!m.has(id))m.set(id,g);});
+  gardensList=[...m.values()].map(x=>({id:x.id,data:cleanGarden(x.data)})).filter(x=>x.data);
+  if(OWNER_ID!=='__none__')gardensList.forEach(x=>{x.data.owner=x.id===OWNER_ID;});
+  handleInvite();updateReqBadge();
+  if(visiting){const v=gardensList.find(x=>x.id===visiting.id);if(v){visiting.data=v.data;rebuildLabels();refreshChrome();}}
+  if(gardensM.classList.contains('show')) renderGardens(true);
+  maybeAutoVisit();
+  autoVisitOwner();
+}
+async function refreshGardens(){
+  if(!window.__gardens||!myId)return;
+  if(gLoading){gAgain=true;return gLoading;}
+  gLoading=(async()=>{try{const list=await window.__gardens.relevant(gardenIds());gLoadT=Date.now();setGardens(list);}catch(e){}})();
+  await gLoading;gLoading=null;if(gAgain){gAgain=false;refreshGardens();}
+}
+// one garden changed (its owner saved while I am there): reload just that one
+const gOneT={};
+function refreshGarden(id){clearTimeout(gOneT[id]);gOneT[id]=setTimeout(async()=>{const g=window.__gardens&&await window.__gardens.one(id);if(!g)return;
+  const i=gardensList.findIndex(x=>x.id===id),cg=cleanGarden(g.data);if(!cg)return;if(OWNER_ID!=='__none__')cg.owner=id===OWNER_ID;
+  if(i>=0)gardensList[i]={id,data:cg};else gardensList.push({id,data:cg});if(gExtra.has(id))gExtra.set(id,{id,data:g.data});
+  updateReqBadge();if(visiting&&visiting.id===id){visiting.data=cg;rebuildLabels();refreshChrome();}if(gardensM.classList.contains('show'))renderGardens(true);},300);}
+// search: puts matching gardens into the list (friend book preview, adding by username)
+async function findGardens(q){if(!window.__gardens)return [];const r=await window.__gardens.find(q).catch(()=>[]);
+  r.forEach(g=>{gExtra.set(g.id,g);});if(gExtra.size>80)[...gExtra.keys()].slice(0,gExtra.size-80).forEach(k=>gExtra.delete(k));
+  r.forEach(g=>{const cg=cleanGarden(g.data);if(!cg)return;if(OWNER_ID!=='__none__')cg.owner=g.id===OWNER_ID;const i=gardensList.findIndex(x=>x.id===g.id);if(i>=0)gardensList[i]={id:g.id,data:cg};else gardensList.push({id:g.id,data:cg});});
+  return r;}
+if(window.__gardens){window.__gardens.onPing(()=>setTimeout(refreshGardens,800));window.__gardens.onDoc(id=>refreshGarden(id));}
+setInterval(()=>{if(!document.hidden&&started)refreshGardens();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started&&Date.now()-gLoadT>20000)refreshGardens();});
 let ownerVisited=false;
 function forceOwnerVisit(){
   if(stayHome||(home&&home.hs)) return;
@@ -267,16 +301,8 @@ function maybeAutoVisit(){
       else if(canWrite) adoptHome(preset(STARTER,'Me'));
     }
     if(home&&home.name==='Sisi'&&isOwner) home.owner=true;
-    // live list of everyone's gardens
-    db.collection('gardens').limit(60).onSnapshot(snap=>{
-      gardensList=snap.docs.filter(x=>x.exists).map(x=>({id:x.id,data:cleanGarden(x.data())})).filter(x=>x.data);
-      if(OWNER_ID!=='__none__')gardensList.forEach(x=>{x.data.owner=x.id===OWNER_ID;});
-      handleInvite();updateReqBadge();
-      if(visiting){const v=gardensList.find(x=>x.id===visiting.id);if(v){visiting.data=v.data;rebuildLabels();refreshChrome();}}
-      if(gardensM.classList.contains('show')) renderGardens();
-      maybeAutoVisit();
-      autoVisitOwner();
-    },()=>{});
+    // the gardens that matter to me (friends, requests, the owner, listed ones, the one I visit), refreshed by small notes
+    refreshGardens();
     // Sisi's plants carry philosophers' names again (one-time rename of the descriptive labels)
     if(isOwner&&home&&Array.isArray(home.projects)){const PH={SANOVIO:'HIPPOCRATES',RECRUITING:'PLATO',EDUCATION:'SOCRATES',EVENTS:'EPICURUS',TEA:'LAOZI',SUBSTACK:'MONTAIGNE',WEBSITE:'NIETZSCHE',BABYSITTER:'ROUSSEAU',CHINESE:'CONFUCIUS'};let ch=false;
       home.projects.concat(home.skills||[]).forEach(q=>{const n=q&&PH[q.code];if(n&&!home.projects.concat(home.skills||[]).some(o=>o.code===n)){q.code=n;q.name=n.charAt(0)+n.slice(1).toLowerCase();ch=true;}});
