@@ -12,26 +12,36 @@
   body{margin:0;background:#2b3a7a;color:#2a2430;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
   main{max-width:860px;margin:0 auto;padding:20px 14px 40px}
   header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:#fffdf6;margin-bottom:14px}
-  h1{font-family:Silkscreen,monospace;font-size:20px;font-weight:400;margin:0}
+  h1{font-family:Silkscreen,monospace;font-size:24px;font-weight:400;margin:0}
   header a{color:#fffdf6;font-size:15px}
   .card{background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:16px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
   .stat{background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:12px}
-  .stat b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:26px;line-height:1.1}
-  .stat span{font-size:13px;color:#6b6372}
+  .stat b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:24px;line-height:32px}
+  .stat span{display:block;font-size:13px;line-height:18px;color:#6b6372}
   .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
   .bar input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:2px solid #2a2430;background:#fff}
   .bar button{font:inherit;padding:8px 12px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}
   table{width:100%;border-collapse:collapse}
-  th{font-family:Silkscreen,monospace;font-weight:400;font-size:10px;letter-spacing:.5px;color:#6b6372;text-align:left;padding:6px 8px;border-bottom:2px solid #2a2430;cursor:pointer;white-space:nowrap;user-select:none}
+  th{font-family:Silkscreen,monospace;font-weight:400;font-size:8px;letter-spacing:1px;color:#6b6372;text-align:left;padding:6px 8px;border-bottom:2px solid #2a2430;cursor:pointer;white-space:nowrap;user-select:none}
   td{padding:9px 8px;border-bottom:1px solid #e6dfcf;vertical-align:middle}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   td a{color:#2a2430}
-  .tag{font-family:Silkscreen,monospace;font-size:9px;border:2px solid #2a2430;padding:1px 5px;margin-left:6px;white-space:nowrap}
+  .tag{font-family:Silkscreen,monospace;font-size:8px;line-height:8px;border:2px solid #2a2430;padding:2px 4px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+  .who{display:flex;align-items:center;gap:10px;min-width:0}
+  .who>div{min-width:0}
+  canvas.face{width:36px;height:36px;flex:none;border:2px solid #2a2430;background:#cfe6b6;image-rendering:pixelated;image-rendering:crisp-edges}
+  canvas.face.none{background:#ece6d8}
+  .sub{display:block;font-size:13px;line-height:18px;color:#6b6372;word-break:break-all}
+  a.sub{color:#2a2430;margin-top:2px}
+  .pbar{display:inline-block;width:52px;height:10px;border:2px solid #2a2430;background:#fff;vertical-align:-1px;margin-right:6px}
+  .pbar i{display:block;height:100%;background:#5aa84a}
+  .vis{display:inline-block;padding:3px 9px;border:2px solid #2a2430;background:#fff;color:#2a2430;text-decoration:none;box-shadow:2px 2px 0 #2a2430;white-space:nowrap}
+  .vis:active{transform:translate(2px,2px);box-shadow:none}
   .dim{color:#8b8490}
   .on{color:#2f8a3a;font-weight:600}
   .on::before{content:"";display:inline-block;width:7px;height:7px;background:#5aa84a;box-shadow:0 0 0 1px #2f6b2a;margin-right:6px;vertical-align:1px}
-  .rel{display:block;font-size:12px;color:#8b8490}
+  .rel{display:block;font-size:13px;line-height:18px;color:#8b8490}
   .mail{font-size:13px;color:#6b6372;word-break:break-all}
   .showm{display:none}
   #msg{color:#fffdf6;font-size:17px;padding:30px 0;text-align:center}
@@ -59,7 +69,7 @@
     <div class="card">
       <div class="bar"><input id="q" placeholder="Search by name…" maxlength="20"><button id="reload" type="button">Refresh</button></div>
       <table>
-        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="email" id="thMail" hidden>Email</th><th class="n" data-k="projects">Projects</th><th class="n hidem" data-k="skills">Skills</th><th class="n hidem" data-k="prog">Progress</th><th class="hidem" data-k="city">City</th><th data-k="at">Last online</th><th></th></tr></thead>
+        <thead><tr><th data-k="name">Gardener</th><th class="hidem" data-k="projects">Garden</th><th class="hidem" data-k="city">From</th><th data-k="at">Last online</th><th class="hidem"></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p class="note">Counts only. Other people's project names, notes and logs are not shown here. <span id="noteAcc">An account appears once its owner has created an avatar.</span></p>
@@ -91,29 +101,86 @@
     const day = x => new Date(x).toDateString(), now = Date.now();
     if (day(t) === day(now)) return 'Today ' + hm; if (day(t) === day(now - 864e5)) return 'Yesterday ' + hm;
     return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + ' ' + hm; };
+  // the avatar's head, the same pixels as in the game (front view), 18x18, shown at 2x
+  const mixc = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b);
+    return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const shade = (c, a) => a < 0 ? mixc(c, '#000000', -a) : mixc(c, '#ffffff', a);
+  const hex = (v, d) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : d;
+  function face(look) {
+    const cv = document.createElement('canvas'); cv.width = 18; cv.height = 18; cv.className = 'face';
+    const x = cv.getContext('2d');
+    if (!look || typeof look !== 'object') { // no avatar yet: a question mark
+      cv.classList.add('none'); x.fillStyle = '#9d95a3';
+      ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '#') x.fillRect(7 + i, 5 + j, 1, 1); }));
+      return cv; }
+    const O = '#2a2430', sk = hex(look.skin, '#f7d3b5'), hc = hex(look.hairColor, '#1d1a22'), hd = shade(hc, -.3), hl = shade(hc, .2);
+    const st = look.hair, hat = look.hat && look.hat !== 'none' ? look.hat : '', acc = look.acc || 'none';
+    const top = { party: -10, prop: -7, frog: -6, beanie: -5, bucket: -3 }[hat] ?? (['straw', 'cap', 'bow'].includes(acc) ? -3 : acc === 'crown' ? -4 : st === 'bun' ? -5 : -1);
+    const ox = 2, oy = Math.min(6, 1 - top), r = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(ox + a, oy + b, w, h); };
+    if (st === 'long') { r(1, 3, 12, 15, hc); r(1, 3, 1, 15, hd); r(12, 3, 1, 15, hd); r(2, 17, 10, 1, hd); }
+    if (st === 'bob') { r(1, 3, 12, 9, hc); r(1, 3, 1, 9, hd); r(12, 3, 1, 9, hd); }
+    if (st === 'pony') { r(11, 1, 3, 3, hc); r(12, 4, 2, 8, hc); r(13, 4, 1, 8, hd); r(12, 12, 1, 1, hd); r(11, 2, 1, 1, '#e85a7a'); }
+    if (st === 'bun') { r(4, -4, 6, 4, hc); r(5, -5, 4, 1, hc); r(4, -4, 1, 4, hd); r(5, -3, 2, 1, hl); }
+    r(2, 3, 10, 8, O); r(4, 11, 6, 1, O); r(3, 3, 8, 8, sk); r(3, 10, 1, 1, O); r(10, 10, 1, 1, O);
+    r(3, -1, 8, 1, O); r(2, 0, 1, 1, O); r(11, 0, 1, 1, O); r(1, 1, 1, 2, O); r(12, 1, 1, 2, O); r(3, 0, 8, 1, hc); r(2, 1, 10, 2, hc); r(4, 0, 3, 1, hl);
+    r(3, 3, 8, 1, hc); r(3, 4, 2, 1, hc); r(6, 4, 2, 1, hc); r(9, 4, 2, 1, hc);
+    if (st === 'long' || st === 'bob') { r(2, 3, 1, 7, hc); r(11, 3, 1, 7, hc); } else { r(2, 3, 1, 3, hc); r(11, 3, 1, 3, hc); if (st === 'short') { r(2, 6, 1, 2, sk); r(11, 6, 1, 2, sk); } }
+    r(4, 6, 2, 2, O); r(8, 6, 2, 2, O); r(4, 6, 1, 1, '#fff'); r(8, 6, 1, 1, '#fff');
+    r(3, 8, 2, 1, '#f5a0ac'); r(9, 8, 2, 1, '#f5a0ac'); r(6, 9, 2, 1, '#c75b6c');
+    if (acc === 'glasses') { const G = '#9a5a26', GL = '#c98a4e'; r(4, 5, 2, 1, G); r(8, 5, 2, 1, G); r(4, 8, 2, 1, G); r(8, 8, 2, 1, G); r(3, 6, 1, 2, G); r(6, 6, 1, 2, G); r(7, 6, 1, 2, GL); r(10, 6, 1, 2, G); r(4, 5, 1, 1, GL); r(8, 5, 1, 1, GL); }
+    if (acc === 'shades') { r(3, 6, 3, 2, '#141418'); r(8, 6, 3, 2, '#141418'); r(6, 6, 2, 1, '#141418'); r(4, 6, 1, 1, '#66779a'); r(9, 6, 1, 1, '#66779a'); }
+    if (acc === 'goggles') { const GS = '#2a7fa8', GL = '#4fb3e8'; r(2, 6, 1, 1, GS); r(11, 6, 1, 1, GS); r(3, 5, 4, 4, GS); r(7, 5, 4, 4, GS); r(4, 6, 2, 2, GL); r(8, 6, 2, 2, GL); r(4, 6, 1, 1, '#d6f3ff'); r(8, 6, 1, 1, '#d6f3ff'); r(6, 6, 2, 1, GS); }
+    if (acc === 'nose') { r(6, 7, 2, 2, '#e8443a'); r(6, 7, 1, 1, '#ff9a8a'); }
+    if (acc === 'stache') { const M = '#3b2a22'; r(4, 9, 6, 1, M); r(3, 8, 1, 1, M); r(10, 8, 1, 1, M); r(5, 10, 1, 1, M); r(8, 10, 1, 1, M); }
+    if (acc === 'headband') for (let i = 0; i < 10; i++) r(2 + i, 2, 1, 1, i % 2 ? '#ffffff' : '#e3dcef');
+    if (acc === 'clip') { r(9, 1, 2, 1, '#f49ab0'); r(11, 1, 1, 1, '#ffd1dc'); }
+    if (hat === 'beanie') { const c = '#e8506c', d = '#b83a50'; r(3, -3, 8, 1, c); r(2, -2, 10, 3, c); r(2, 0, 10, 1, d); for (let i = 3; i < 11; i += 2) r(i, -2, 1, 2, d); r(6, -5, 2, 2, '#fff6e0'); }
+    if (hat === 'bucket') { r(3, -3, 8, 3, '#d9c4a3'); r(3, -3, 8, 1, '#eadbbd'); r(3, -1, 8, 1, '#a8875a'); r(1, 0, 12, 1, '#bfa57e'); r(1, 1, 12, 1, '#a8875a'); }
+    if (hat === 'frog') { const c = '#6cc04a', d = '#4a9a34'; r(3, -3, 8, 2, c); r(2, -1, 10, 2, c); r(2, 0, 10, 1, d); r(2, -6, 4, 4, c); r(8, -6, 4, 4, c); r(3, -5, 2, 2, '#ffffff'); r(9, -5, 2, 2, '#ffffff'); r(4, -4, 1, 1, O); r(10, -4, 1, 1, O); r(5, -1, 4, 1, '#e8506c'); }
+    if (hat === 'party') { const c = '#4fb3e8'; r(6, -8, 2, 1, c); r(5, -7, 4, 2, c); r(4, -5, 6, 2, c); r(3, -3, 8, 3, c); r(5, -6, 1, 1, '#f2c94c'); r(7, -4, 1, 1, '#e8506c'); r(4, -2, 1, 1, '#f2c94c'); r(9, -2, 1, 1, '#f2c94c'); r(6, -1, 1, 1, '#e8506c'); r(6, -10, 2, 2, '#f2c94c'); }
+    if (hat === 'prop') { r(4, -3, 3, 1, '#f2c94c'); r(7, -3, 3, 1, '#e8506c'); r(3, -2, 4, 3, '#f2c94c'); r(7, -2, 4, 3, '#e8506c'); r(2, 1, 10, 1, '#4f7fe0'); r(6, -5, 2, 2, O); r(5, -6, 4, 1, '#4fb3e8'); r(6, -7, 2, 1, '#7cf08a'); }
+    if (!hat) {
+      if (acc === 'straw') { r(4, -3, 6, 1, '#b8913e'); r(3, -2, 8, 2, '#f2d27a'); r(3, 0, 8, 1, '#d6404a'); r(0, 1, 14, 1, '#e8c46a'); r(0, 2, 14, 1, '#c9a24e'); }
+      if (acc === 'cap') { r(4, -3, 6, 1, '#3a5fb0'); r(3, -2, 8, 3, '#4f7fe0'); r(7, -3, 1, 1, '#ffffff'); r(2, 1, 10, 1, '#3a5fb0'); }
+      if (acc === 'bow') { r(7, -2, 2, 3, '#e8506c'); r(10, -2, 2, 3, '#e8506c'); r(9, -1, 1, 1, '#b83a50'); r(7, -2, 1, 1, '#ff9ab0'); }
+      if (acc === 'crown') { r(3, -2, 8, 2, '#f2c94c'); r(3, -4, 1, 2, '#f2c94c'); r(6, -4, 2, 2, '#f2c94c'); r(10, -4, 1, 2, '#f2c94c'); r(3, 0, 8, 1, '#c9962a'); r(5, -2, 1, 1, '#e8506c'); r(8, -2, 1, 1, '#4f7fe0'); r(6, -4, 1, 1, '#fff3b0'); }
+    }
+    return cv;
+  }
+  const line = (cls, t) => { const e = document.createElement('span'); e.className = cls; e.textContent = t; return e; };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   function draw() {
     const q = $('q').value.trim().toLowerCase(), rows = $('rows'); rows.textContent = '';
     const l = list.filter(g => !q || g.name.toLowerCase().includes(q) || g.email.toLowerCase().includes(q)).sort((a, b) => {
       const x = a[sort.k], y = b[sort.k]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.d; });
-    if (!l.length) { const tr = rows.insertRow(), td = tr.insertCell(); td.colSpan = 8; td.className = 'dim'; td.textContent = q ? 'No gardener with that name.' : 'No gardens yet.'; return; }
+    if (!l.length) { const tr = rows.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.className = 'dim'; td.textContent = q ? 'No gardener with that name.' : 'No gardens yet.'; return; }
     for (const g of l) {
       const tr = rows.insertRow();
-      const c = tr.insertCell(); c.textContent = g.name; if (!g.garden) c.className = 'dim';
-      if (hasUsers && g.email) { const sm = document.createElement('div'); sm.className = 'mail showm'; sm.textContent = g.email; c.appendChild(sm); }
-      if (g.city) { const sm = document.createElement('div'); sm.className = 'mail showm'; sm.textContent = g.city; c.appendChild(sm); }
-      const tag = t => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; c.appendChild(s); };
+      // who: the face, the name with its tags, the email below (on the phone also where from and the garden)
+      const c = tr.insertCell(), who = document.createElement('div'), txt = document.createElement('div'); who.className = 'who';
+      who.appendChild(face(g.garden ? g.look : null)); who.appendChild(txt); c.appendChild(who);
+      const nm = document.createElement('span'); nm.textContent = g.name; if (!g.garden) nm.className = 'dim'; txt.appendChild(nm);
+      const tag = t => txt.appendChild(line('tag', t));
       if (g.id === uid) tag('you'); if (g.listed) tag('listed'); if (!g.garden) tag('no avatar yet');
-      if (hasUsers) { const e = tr.insertCell(); e.className = 'hidem mail'; e.textContent = g.email; }
-      let d = tr.insertCell(); d.className = 'n'; d.textContent = g.garden ? g.projects : '–';
-      d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.garden ? g.skills : '–';
-      d = tr.insertCell(); d.className = 'n hidem'; d.textContent = g.projects ? g.prog + '%' : '–';
+      if (hasUsers && g.email) txt.appendChild(line('sub', g.email));
+      if (g.city) txt.appendChild(line('sub showm', g.city));
+      if (g.garden) txt.appendChild(line('sub showm', plural(g.projects, 'project') + ', ' + plural(g.skills, 'skill')));
+      // the garden: how many plants, and how far the projects are on average
+      let d = tr.insertCell(); d.className = 'hidem';
+      if (g.garden) { d.appendChild(document.createTextNode(plural(g.projects, 'project') + ', ' + plural(g.skills, 'skill')));
+        if (g.projects) { const p = document.createElement('span'); p.className = 'sub'; const b = document.createElement('span'), f = document.createElement('i');
+          b.className = 'pbar'; f.style.width = Math.max(0, Math.min(100, g.prog)) + '%'; b.appendChild(f); p.appendChild(b); p.appendChild(document.createTextNode(g.prog + '%')); d.appendChild(p); } }
+      else { d.textContent = '–'; d.classList.add('dim'); }
       d = tr.insertCell(); d.className = 'hidem'; d.textContent = g.city || '–'; if (!g.city) d.classList.add('dim');
-      if (g.now && g.now !== g.city) { const r = document.createElement('span'); r.className = 'rel'; r.textContent = 'lately ' + g.now; d.appendChild(r); }
-      d = tr.insertCell();
+      if (g.now && g.now !== g.city) d.appendChild(line('rel', 'lately ' + g.now));
+      d = tr.insertCell(); d.style.whiteSpace = 'nowrap';
       if (onNow.has(g.id)) { d.className = 'on'; d.textContent = 'Online now'; }
-      else { d.textContent = exact(g.at); if (g.at) { const r = document.createElement('span'); r.className = 'rel'; r.textContent = ago(g.at); d.appendChild(r); } if (!g.at || Date.now() - g.at > 7 * 864e5) d.className = 'dim'; }
-      d = tr.insertCell(); d.className = 'n';
-      if (g.id !== uid && g.garden) { const a = document.createElement('a'); a.href = './?g=' + encodeURIComponent(g.id); a.textContent = 'Visit'; d.appendChild(a); }
+      else { d.textContent = exact(g.at); if (g.at) d.appendChild(line('rel', ago(g.at))); if (!g.at || Date.now() - g.at > 7 * 864e5) d.className = 'dim'; }
+      // visit: a button at the end of the row; on the phone a small link under the time (the row has no room for a column)
+      const vis = g.id !== uid && g.garden ? './?g=' + encodeURIComponent(g.id) : '';
+      if (vis) { const a = document.createElement('a'); a.className = 'sub showm'; a.href = vis; a.textContent = 'Visit'; d.appendChild(a); }
+      d = tr.insertCell(); d.className = 'n hidem';
+      if (vis) { const a = document.createElement('a'); a.className = 'vis'; a.href = vis; a.textContent = 'Visit'; d.appendChild(a); }
     }
   }
   async function load() {
@@ -125,7 +192,7 @@
       // last online: the game notes the time while it is open (every 10 min) and when you leave
       const at = Math.max(Date.parse(r.updated_at || '') || 0, Number(g.seen) || 0, Number(g.saved) || 0);
       const prog = ps.length ? Math.round(ps.reduce((a, p) => a + (Number(p.progress) || 0), 0) / ps.length) : 0;
-      return { garden: true, email: '', id: r.path.slice(8), name: String(g.name || 'Someone').slice(0, 14), projects: ps.length, skills: sk.length, prog, at, listed: !!g.listed || !!g.owner };
+      return { garden: true, email: '', id: r.path.slice(8), name: String(g.name || 'Someone').slice(0, 14), look: g.look, projects: ps.length, skills: sk.length, prog, at, listed: !!g.listed || !!g.owner };
     });
     // sign-ups and emails: only there once the admin_users() database function exists
     try { const u = await sb.rpc('admin_users'); if (!u.error && Array.isArray(u.data)) { hasUsers = true;
@@ -140,7 +207,7 @@
       (geo || []).forEach(r => { const g = by[r.path.split('/').pop()], d = r.data || {}; if (!g) return; g.city = place(d.su) || place(d); g.now = place(d); });
     } catch (e) {}
     list.forEach(g => { g.city = g.city || ''; });
-    $('thMail').hidden = !hasUsers; $('noteAcc').hidden = hasUsers; $('q').placeholder = hasUsers ? 'Search by name or email…' : 'Search by name…';
+    $('noteAcc').hidden = hasUsers; $('q').placeholder = hasUsers ? 'Search by name or email…' : 'Search by name…';
     $('sAllL').textContent = hasUsers ? 'sign-ups, ' + list.filter(g => g.garden).length + ' with a garden' : 'gardens';
     $('sAll').textContent = list.length;
     $('sWeek').textContent = list.filter(g => g.at && now - g.at < 7 * 864e5).length;

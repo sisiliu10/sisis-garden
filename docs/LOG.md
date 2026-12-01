@@ -230,3 +230,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Fix „179“ auf dem Bildschirm: cleanFocus hat run.up nicht behalten. Nach einem Neuladen (z. B. „New version, tap to update“) wurde aus der Stoppuhr wieder der alte 3-h-Countdown, ab 100 min zeigt der Bildschirm nur Minuten. Jetzt behält cleanFocus up (immer 1, alte Countdowns zählen damit auch hoch) und die neue Tab-Kennung run.tab (sessionStorage, übersteht Neuladen im selben Tab).
 - Eine Sitzung, die nach dem Neuladen dieses Tabs (oder aus einer alten Version) noch läuft, ohne dass jemand sitzt, wird beendet. Gezählt bis zur letzten Sekunde im Sitzen (Herzschlag alle 2 s in localStorage garden-fo-hb, nur Zeitstempel). Läuft die Sitzung in einem anderen Tab oder Gerät, bleibt sie unangetastet.
 - Chat: Sisi „stört das nicht, wenn das Chatfenster so in der Mitte ist … ohne dass ein fettes Chatfenster die Sicht einschränkt“. Knopf und Fenster sitzen jetzt klein unten links (max. 330 px breit, Liste max. 210 px hoch), ohne Nachrichten nur Kopf und Eingabe. Platzhalter „Say something (only this visit)…“.
+
+## 2026-12-01 Admin: aufgeräumte Tabelle mit Avatar-Gesichtern
+- Sisi: „structure this a little better“, „add small avatar face next to the name“.
+- Jede Zeile beginnt mit dem Kopf des Avatars (dieselben Pixel wie im Spiel, Vorderansicht mit Frisur, Accessoire und Hut, 18x18 auf 2x, grüner Rahmen). Ohne Avatar ein graues Fragezeichen.
+- Spalten jetzt: Gardener (Gesicht, Name, Tags, E-Mail darunter), Garden („4 projects, 1 skill“ und ein Pixel-Balken mit dem Fortschritt), From (Stadt, „lately …“), Last online, Visit als kleiner Pixel-Knopf. Die eigene E-Mail-Spalte ist weg.
+- Handy: nur Gardener und Last online; Stadt und Garten stehen unter dem Namen, „Visit“ als Link unter der Zeit (vorher ragte die Zeile aus der Karte).
+- Silkscreen nur noch in Vielfachen von 8 px (Überschrift 24, Zahlen 24, Spaltenköpfe und Tags 8), damit die Schrift scharf bleibt.
