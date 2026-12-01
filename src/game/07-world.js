@@ -323,7 +323,10 @@ function renderMap(soft){
   const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}
   const narrow=Wd<420,sx=Wd/2,ringX=Wd*(narrow?.255:.235),ringY=narrow?96:88,top=narrow?92:84;
   const Hd=Math.max(narrow?300:320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=Hd/2;
-  const place=(el,x,y)=>{el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';sea.appendChild(el);};
+  // centred on (x,y) on whole pixels: no -50% transform, so the names stay sharp
+  const place=(el,x,y)=>{sea.appendChild(el);const w=el.offsetWidth,h=el.offsetHeight;
+    if(!w){el.style.transform='translate(-50%,-50%)';el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';return;}   // map not on screen yet: measured next time
+    el.style.left=Math.round(x-w/2)+'px';el.style.top=Math.round(y-h/2)+'px';};
   const mk=(name,sprite,count,cls,onTap,sub)=>{const b=document.createElement('button');b.type='button';b.className='isl '+(cls||'');b.appendChild(sprite);
     const n=document.createElement('span');n.className='in';n.textContent=name;b.appendChild(n);
     if(count>0){const o=document.createElement('span');o.className='io';o.textContent=count;o.title=count+' here now';n.appendChild(o);}

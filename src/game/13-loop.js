@@ -20,8 +20,9 @@ function drawBubbles(){
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
     if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
-    if(!el._w)el._w=el.offsetWidth/2+6;
-    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36));el.style.left=clamp(x,el._w,Math.max(el._w,innerWidth-el._w))+'px';el.style.top=y+'px';});
+    if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
+    // anchored at its bottom centre, on whole pixels (a -50% transform would leave half pixels and blur the text)
+    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36));el.style.left=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px';el.style.top=Math.round(y-el._oh)+'px';});
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){

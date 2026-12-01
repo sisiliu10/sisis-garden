@@ -174,3 +174,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-01 Ziffern nicht mehr zu dick
 - Sisi: „die Zahlen sind so dick, neben den Buchstaben sieht das nicht well aligned aus“. Ursache: PxNum (Jersey 10) hat nur eine Strichstärke; bei font-weight 600/700 hat der Browser eine fette Version dazugerechnet. @font-face hat jetzt font-weight:100 900, damit wird nichts mehr künstlich verdickt. Ziffern haben jetzt dieselbe Strichstärke wie die Buchstaben, überall im Spiel.
+
+## 2026-12-01 Kompost: alte Projekte ansehen, schärfere Schrift
+- Sisi: „i want to be able to click on old projects and see what they were about.“ Im Kompost ist jeder Name jetzt antippbar: Code, Name, Untertitel, das Warum, wie weit es gewachsen ist (Balken), gepflanzt/kompostiert, Notiz, Links und „What you did“ (letzte 8 Log-Einträge). „← All“ zurück, Replant auch dort. Besucher sehen Warum, Fortschritt und Daten (öffentliches compost-Feld hat jetzt why, progress, t), keine Notizen und Logs; gesperrte Einträge bleiben wie bisher unsichtbar.
+- Sisi: „achte darauf, dass die Schrift überall gut zu lesen und nicht verschwommen ist“. Silkscreen liegt auf einem 8er-Raster: alle Silkscreen-Größen kommen jetzt aus --skN, ein kleines Skript im head rastet sie so ein, dass jedes Schriftpixel ganze Bildschirmpixel trifft (dpr 2: 13→12, 10→12; dpr 3: 13→13,33; höchstens 22 % Abweichung, sonst bleibt die Größe). Sprechblasen, Namensschilder, Insel-Namen auf der Karte und das Münz-Popup werden auf ganze Pixel gesetzt statt mit translate(-50%).
+- Offen: auf dpr-1-Bildschirmen bleibt Silkscreen bei 11-13 px weich (8 oder 16 px wären zu weit weg). Pixelify Sans ist eine Kurvenschrift im Pixel-Look ohne festes Raster, sie bleibt leicht geglättet.

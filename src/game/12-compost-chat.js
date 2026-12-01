@@ -63,13 +63,18 @@ document.body.appendChild(compM);
 compM.addEventListener('pointerdown',e=>{if(e.target===compM)compM.classList.remove('show');});
 document.getElementById('cpClose').onclick=()=>compM.classList.remove('show');
 function agoDays(ts){if(!ts)return '';const d=Math.floor((Date.now()-ts)/DAY);return d<1?'today':d===1?'yesterday':d+' days ago';}
+let cpOpen=null;   // id of the composted project shown in detail, or null for the list
+function cpDate(ts){return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(ts).getFullYear()===new Date().getFullYear()?undefined:'numeric'});}
 function renderCompost(){
   const L=compostOf(),own=!visiting&&!!home,box=document.getElementById('cpList');box.innerHTML='';
+  const lead=document.getElementById('cpLead');lead.hidden=false;
+  const c0=cpOpen&&L.find(x=>x.id===cpOpen);if(c0){lead.hidden=true;renderCompostOne(c0,own,box);return;}cpOpen=null;
   document.getElementById('cpLead').textContent=own?(L.length?'Projects you let go. Nothing is lost, they turn into soil for what comes next.':'Nothing here yet. When you compost a plant or bed, it lands here.')
     :(L.length?V().name+' let these go.':V().name+' has not composted anything yet.');
   L.forEach(c=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee6d6';
-    const tx=document.createElement('div');tx.style.cssText='flex:1;min-width:0';
-    const b=document.createElement('b');b.textContent=c.code;b.style.cssText='font-family:Silkscreen,monospace;font-weight:400;letter-spacing:.5px';tx.appendChild(b);
+    // tap the name to see what the project was about
+    const tx=document.createElement('button');tx.type='button';tx.className='cpname';tx.setAttribute('aria-label','Show '+c.code);tx.onclick=()=>{cpOpen=c.id;renderCompost();};
+    const b=document.createElement('b');b.textContent=c.code;b.style.cssText='font-family:Silkscreen,monospace;font-size:var(--sk16,16px);font-weight:400;letter-spacing:.5px';tx.appendChild(b);
     const sub=document.createElement('div');sub.style.cssText='font-size:13px;color:var(--muted)';sub.textContent=(c.name?c.name+', ':'')+'composted '+agoDays(c.ct);tx.appendChild(sub);
     r.appendChild(tx);
     if(own){
@@ -81,7 +86,26 @@ function renderCompost(){
       del.onclick=()=>{if(!del.dataset.armed){del.dataset.armed=1;del.textContent='Delete?';return;}home.compost=home.compost.filter(x=>x.id!==c.id);persist();renderCompost();};r.appendChild(del);}
     box.appendChild(r);});
 }
-function openCompost(){renderCompost();compM.classList.add('show');}
+// one composted project: what it was, how far it got, what you did for it
+function renderCompostOne(c,own,box){
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+  const back=el('button','cpback','← All');back.type='button';back.onclick=()=>{cpOpen=null;renderCompost();};box.appendChild(back);
+  box.appendChild(el('div','cpcode',c.code));
+  const who=[c.name,c.sub].filter(Boolean).join(', ');if(who)box.appendChild(el('div','cpsub',who));
+  if(c.why)box.appendChild(el('p','cpwhy',c.why));
+  const bar=el('div','cpbar');const fill=el('i');fill.style.width=Math.round(c.progress)+'%';bar.appendChild(fill);
+  const pr=el('div','cpprog');pr.appendChild(bar);pr.appendChild(el('span','',Math.round(c.progress)+'% grown'));box.appendChild(pr);
+  box.appendChild(el('div','cpwhen',(c.t&&c.ct&&c.t<c.ct-60000?'Planted '+cpDate(c.t)+', composted ':'Composted ')+agoDays(c.ct)));
+  if(c.note)box.appendChild(el('p','cpnote',c.note));
+  if(c.links&&c.links.length){const lk=el('div','cplinks');c.links.forEach(l=>{const a=el('a','lnk',l.t);a.href=l.u;a.target='_blank';a.rel='noopener noreferrer';lk.appendChild(a);});box.appendChild(lk);}
+  const lg=(c.lg||[]).slice().reverse();
+  if(lg.length){box.appendChild(el('div','cpk','What you did'));const ul=el('div','cplog');
+    lg.slice(0,8).forEach(e=>{const r=el('div','cpl');r.appendChild(el('span','',e.t?cpDate(e.t):''));r.appendChild(el('b','',e.text));ul.appendChild(r);});
+    box.appendChild(ul);if(lg.length>8)box.appendChild(el('div','cpmore','and '+(lg.length-8)+' more'));}
+  if(own){const full=(c.bed?home.skills.length>=BED_SLOTS.length:home.projects.length>=SLOTS.length);
+    const rp=el('button','btn dark cprep','Replant');rp.type='button';rp.disabled=full;if(full)rp.title=c.bed?'All skill beds are taken':'No free spot for a plant';rp.onclick=()=>replant(c.id);box.appendChild(rp);}
+}
+function openCompost(){cpOpen=null;renderCompost();compM.classList.add('show');}
 function replant(id){
   const c=(home.compost||[]).find(x=>x.id===id);if(!c)return;
   const arr=c.bed?home.skills:home.projects,max=(c.bed?BED_SLOTS:SLOTS).length;if(arr.length>=max)return;
