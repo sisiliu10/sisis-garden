@@ -210,9 +210,14 @@
   .dlinks:empty{display:none}
   .lnk{font-size:14px;color:var(--ink);background:#eef7ff;border:2px solid var(--ink);padding:4px 9px;text-decoration:none}
   .lnk:hover{background:#d9eeff}
-  .lrow2{display:grid;grid-template-columns:1fr 1.4fr auto;gap:5px;margin-top:5px}
-  .lrow2 .inp{font-size:13px;padding:5px 7px}
-  .lrow2 .btn{padding:2px 9px}
+  /* plant choice: the grown plants themselves, all in the same box so pots and stems line up; the chosen one in full colour */
+  .kpick{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 4px;margin-top:4px}
+  .kpick button{display:flex;justify-content:center;align-items:flex-end;padding:2px 0 4px;background:none;border:0;cursor:pointer;opacity:.38;filter:grayscale(.6);border-radius:0}
+  .kpick button:hover{opacity:.75;filter:none}
+  .kpick button.on{opacity:1;filter:none}
+  .kpick button[hidden]{display:none}
+  .kpick canvas{display:block;image-rendering:pixelated}
+  .kname{font-family:Silkscreen,monospace;font-size:var(--sk8,8px);letter-spacing:1px;color:var(--muted);text-align:center;margin-top:2px;min-height:10px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;cursor:pointer}
   .chk input{width:16px;height:16px;accent-color:#2a2430}
   .nbrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);padding:8px 10px;background:#fff;margin-top:8px}

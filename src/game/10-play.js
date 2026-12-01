@@ -265,7 +265,8 @@ function wsPush(){if(wsSeat===null)return;const i=wsSeat;
 function wsSim(dt){
   if(scene!=='garden'){if(wsSeat!==null){wsSeat=null;lastPres='';}pendWs=null;return false;}
   if(gardenKey()!==wsKey){wsKey=gardenKey();wsSeen={};if(wsSeat!==null){wsSeat=null;lastPres='';}}
-  if(pendWs!==null){const [gx,gy]=wsStand(pendWs);if(wsRiders()[pendWs])pendWs=null;else if(Math.hypot(av.x-gx,av.y-gy)<7)wsSit(pendWs);else if(!av.target)pendWs=null;}
+  // on the way to a seat; if something on the way stops you close by (the laundry post), just climb on from there
+  if(pendWs!==null){const [gx,gy]=wsStand(pendWs),d=Math.hypot(av.x-gx,av.y-gy);if(wsRiders()[pendWs])pendWs=null;else if(d<7||!av.target&&d<45)wsSit(pendWs);else if(!av.target)pendWs=null;}
   const r=wsRiders();
   if(wsSeat!==null&&!(r[wsSeat]&&r[wsSeat].me))wsStandUp();   // a friend took the same seat a moment earlier
   r.forEach((p,i)=>{if(!p||p.me)return;const n=p.ws[1];

@@ -134,13 +134,32 @@ dProg.addEventListener('change',()=>dProg.blur());
 document.getElementById('dWater').addEventListener('click',()=>{if(active)submitLog();});
 
 /* edit form */
-const fKind=document.getElementById('fKind'); let fKindVal='sunflower', delArmed=false;
-KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=KIND_LABEL[k]||FLOWER_LABEL[k];b.dataset.k=k;b.dataset.bed=FLOWERS.includes(k)?'1':'';b.onclick=()=>{fKindVal=k;[...fKind.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k));};fKind.appendChild(b);});
+const fKind=document.getElementById('fKind'),fKindN=document.getElementById('fKindN'); let fKindVal='sunflower', delArmed=false;
+// each choice is the plant itself, fully grown (flowers: three in bloom on a strip of soil), cut to one common box so they line up
+let kindPics=null;
+function kindPics_(){
+  if(kindPics)return kindPics;
+  const tiles={},bb=[64,56,0,0],bf=[64,56,0,0],grow=(b,c)=>{const d=pctx.getImageData(0,0,64,56).data;
+    for(let y=0;y<56;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x+1);b[3]=Math.max(b[3],y+1);}};
+  const snap=()=>{const c=document.createElement('canvas');c.width=64;c.height=56;c.getContext('2d').drawImage(pcv,0,0);return c;};
+  KINDS.forEach(k=>{drawPlantTile({id:'pick',kind:k,progress:100,w:100,t:Date.now(),slot:0},0);grow(bb);tiles[k]=snap();});
+  FLOWERS.forEach((k,i)=>{X=pctx;pctx.clearRect(0,0,64,56);R(22,46,21,6,'#6a3f27');R(23,46,19,5,'#8f5a38');R(23,46,19,1,'#a8714a');
+    [[26,48],[32,47],[38,48]].forEach(([cx,cy],j)=>drawBloom(k,cx,cy,1,'#4f9e3f','#2f6f2c',0,0,0,j));X=g;grow(bf);tiles[k]=snap();});
+  const cut=(k,b,sc)=>{const w=b[2]-b[0],h=b[3]-b[1],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(tiles[k],b[0],b[1],w,h,0,0,w,h);
+    c.style.width=w*sc+'px';c.style.height=h*sc+'px';return c;};
+  kindPics={};KINDS.forEach(k=>kindPics[k]=cut(k,bb,2));FLOWERS.forEach(k=>kindPics[k]=cut(k,bf,3));
+  return kindPics;
+}
+function pickKind(k){fKindVal=k;[...fKind.children].forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});
+  fKindN.textContent=(KIND_LABEL[k]||FLOWER_LABEL[k]||'').toUpperCase();}
+KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',KIND_LABEL[k]||FLOWER_LABEL[k]);b.title=KIND_LABEL[k]||FLOWER_LABEL[k];
+  b.dataset.k=k;b.dataset.bed=FLOWERS.includes(k)?'1':'';b.onclick=()=>pickKind(k);fKind.appendChild(b);});
+function paintKindPics(){const P=kindPics_();[...fKind.children].forEach(b=>{if(!b.firstChild)b.appendChild(P[b.dataset.k]);});}
 function openEdit(p){
   editing=true; dView.hidden=true; dForm.hidden=false; delArmed=false;
   document.getElementById('fCode').value=p.code; document.getElementById('fWhy').value=p.why;
-  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); renderLinkRows(p.links||[]); document.getElementById('fVis').checked=p.vis!==false;
-  fKindVal=p.kind; [...fKind.children].forEach(x=>{x.classList.toggle('on',x.dataset.k===p.kind);x.hidden=!!x.dataset.bed!==!!p.bed;});
+  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); document.getElementById('fLink').value=(p.links&&p.links[0]&&p.links[0].u)||''; document.getElementById('fVis').checked=p.vis!==false;
+  paintKindPics(); [...fKind.children].forEach(x=>{x.hidden=!!x.dataset.bed!==!!p.bed;}); pickKind(p.kind);
   document.getElementById('fKindL').textContent=p.bed?'FLOWERS':'PLANT';
   document.getElementById('fTitle').textContent=p.bed?'Edit skill bed':'Edit plant';
   document.getElementById('fDel').textContent=p.bed?'Compost bed':'Compost plant';
@@ -180,20 +199,16 @@ dForm.addEventListener('submit',e=>{
   p.why=document.getElementById('fWhy').value.trim().slice(0,160);
   p.name=p.code.charAt(0)+p.code.slice(1).toLowerCase();
   p.sub=document.getElementById('fSub').value.replace(/\s*\n\s*/g,' ').trim().slice(0,200);   // one paragraph; the box just wraps
-  p.links=[...document.querySelectorAll('#fLinks .lrow2')].map(r=>({t:r.children[0].value.trim().slice(0,40)||'Open page',u:r.children[1].value.trim().slice(0,300)})).filter(l=>/^https:\/\//.test(l.u)).slice(0,6);
+  // one link per plant; its label is the old name if the address stayed the same, otherwise the site's name (p99.de)
+  {let u=document.getElementById('fLink').value.trim().slice(0,300);if(u&&!/^[a-z]+:\/\//i.test(u))u='https://'+u;
+   const old=(p.links||[])[0],host=(()=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}})();
+   p.links=/^https:\/\//.test(u)&&host?[{t:old&&old.u===u?old.t:host.slice(0,40),u}]:[];}
   p.url=p.links[0]?p.links[0].u:'';
   p.kind=fKindVal; p.vis=document.getElementById('fVis').checked;
   persist(); rebuildLabels(); updateDialog(true);
 });
 document.getElementById('fCancel').onclick=()=>updateDialog(true);
-function addLinkRow(l){const box=document.getElementById('fLinks');if(box.children.length>=6)return;
-  const r=document.createElement('div');r.className='lrow2';
-  const t=document.createElement('input');t.className='inp';t.maxLength=40;t.placeholder='Name, e.g. Landing page';t.value=l.t||'';
-  const u=document.createElement('input');u.className='inp';u.maxLength=300;u.placeholder='https://…';u.value=l.u||'';
-  const x=document.createElement('button');x.type='button';x.className='btn';x.textContent='×';x.onclick=()=>r.remove();
-  r.appendChild(t);r.appendChild(u);r.appendChild(x);box.appendChild(r);}
-function renderLinkRows(L){document.getElementById('fLinks').innerHTML='';L.forEach(addLinkRow);if(!L.length)addLinkRow({});}
-document.getElementById('fAddLink').onclick=()=>addLinkRow({});
+
 // take the open plant out of the garden (its notes and log too) and close the panel
 function dropActive(){
   home.projects=home.projects.filter(x=>x!==active); home.skills=home.skills.filter(x=>x!==active); delete home.notes[active.id]; if(home.logs)delete home.logs[active.id];

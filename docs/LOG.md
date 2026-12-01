@@ -258,3 +258,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Short description ist jetzt ein mitwachsendes Textfeld (bis 200 Zeichen statt 60, ein Absatz; Enter speichert).
 - „Next step“ ist weg: aus dem Formular, aus der Pflanzenansicht („Next step: …“) und aus dem Dashboard („Next: …“). Gespeicherte alte Einträge bleiben in den privaten Daten (nichts gelöscht), werden aber nicht mehr gezeigt und nicht mehr in die öffentliche Kopie geschrieben (notes:{}). Häkchen heißt jetzt „Visitors can see the work log“.
 - Hinweis an Sisi: Die öffentliche Kopie (gardens/<uid>) gibt die Datenbank ohne Login nicht heraus, nur angemeldete Spieler können sie lesen (geprüft mit dem publishable key).
+
+## 2026-12-01 Ein Link pro Pflanze, Pflanzenwahl als Bilder
+- Sisi: „bei Link bitte nicht 2 Boxen“, „dieses Add link unnötig“, „man sollte nur einen Link einfügen können“, „bei Plant sollen auch nicht die eckigen Boxen hin, sondern ein echtes Bild der Pflanze im Endzustand, gut aligned“.
+- Link: ein einziges Feld (nur die Adresse, „https://“ wird ergänzt, wenn es fehlt; type=text, damit der Browser „kite.example.org“ nicht ablehnt). Beschriftung in der Ansicht: der alte Name, wenn die Adresse gleich blieb, sonst der Name der Seite (z. B. p99.de ↗). Pflanzen mit mehreren alten Links zeigen sie weiter; beim nächsten Speichern bleibt nur der im Feld.
+- Pflanzenwahl: die ausgewachsenen Pflanzen selbst (drawPlantTile mit 100 %, Blumen als drei Blüten auf einem Streifen Erde), alle auf denselben Ausschnitt geschnitten, damit Töpfe und Stiele auf einer Linie stehen; 4 Spalten, Pflanzen 2x, Blumen 3x. Gewählt: volle Farbe, der Rest blass; der Name steht klein darunter. role=radio mit Namen.
+- Wippe: bleibt man auf dem Weg nahe der Wippe hängen (Pfosten der Wäscheleine), setzt man sich trotzdem (unter Last im Test sonst wackelig).
