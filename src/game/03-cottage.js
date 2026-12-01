@@ -572,8 +572,7 @@ function openDash(){
         const a=document.createElement('span');a.textContent=k;const bb=document.createElement('div');bb.className='bar';const i=document.createElement('i');i.style.width=v+'%';i.style.background=c;bb.appendChild(i);
         const vv=document.createElement('span');vv.textContent=Math.round(v)+'%';bars.appendChild(a);bars.appendChild(bb);bars.appendChild(vv);});
       row.appendChild(bars);
-      const src=V(); const note=src&&src.notes&&src.notes[p.id];
-      if(note){const ns=document.createElement('div');ns.className='ns';ns.textContent='Next: '+note;row.appendChild(ns);}
+      const src=V();
       const L=(src&&src.logs&&src.logs[p.id])||[];
       if(L.length){const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent=`Log (${L.length}), last: ${L[L.length-1].text||'watered'}`;d.appendChild(sm);logRows(L.slice().reverse(),d);row.appendChild(d);}
       list.appendChild(row);

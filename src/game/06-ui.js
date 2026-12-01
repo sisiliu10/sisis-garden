@@ -92,7 +92,7 @@ function updateDialog(full){
     if(p.sub){const s=document.createElement('span'); s.textContent=p.sub; dn.appendChild(s);}
     document.getElementById('dWhy').textContent='';
     dNote.hidden=true; dDidForm.hidden=!own;
-    {const nt=V().notes&&V().notes[p.id];document.getElementById('dNoteRO').textContent=nt?'Next step: '+nt:'';}
+    document.getElementById('dNoteRO').textContent='';   // there is no "next step" any more (Sisi); old ones stay saved, just not shown
     dNote.placeholder=p.bed?'Next practice step…':'Next step for this project…';
     const dl=document.getElementById('dLinks'); dl.innerHTML='';
     (p.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';a.href=l.u;a.target='_blank';a.rel='noopener';a.textContent=l.t+' ↗';dl.appendChild(a);});
@@ -115,6 +115,12 @@ function updateDialog(full){
   meta.appendChild(document.createTextNode(`${mood} ${cap(fmtAgo(p.last))}.`));
   if(wd){const bb=document.createElement('b');bb.textContent=` Untouched for ${Math.floor(nd)} days: ${wd} weed${wd>1?'s':''}${fl?', flies':''}.`;meta.appendChild(bb);}
 }
+// the description box wraps over a few lines but stays one paragraph: Enter saves, like the other fields
+const fSubEl=document.getElementById('fSub');
+fSubEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();try{dForm.requestSubmit();}catch(x){}}});
+// it grows with the text, so the whole description is always in view
+function fitSub(){fSubEl.style.height='auto';fSubEl.style.height=(fSubEl.scrollHeight+4)+'px';}
+fSubEl.addEventListener('input',fitSub);
 dNote.addEventListener('input',()=>{if(!active||!home)return;home.notes[active.id]=dNote.value;persist();});
 dProg.addEventListener('input',()=>{
   if(!active||visiting) return;
@@ -133,7 +139,7 @@ KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.typ
 function openEdit(p){
   editing=true; dView.hidden=true; dForm.hidden=false; delArmed=false;
   document.getElementById('fCode').value=p.code; document.getElementById('fWhy').value=p.why;
-  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; document.getElementById('fNote').value=home.notes[p.id]||''; renderLinkRows(p.links||[]); document.getElementById('fVis').checked=p.vis!==false;
+  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); renderLinkRows(p.links||[]); document.getElementById('fVis').checked=p.vis!==false;
   fKindVal=p.kind; [...fKind.children].forEach(x=>{x.classList.toggle('on',x.dataset.k===p.kind);x.hidden=!!x.dataset.bed!==!!p.bed;});
   document.getElementById('fKindL').textContent=p.bed?'FLOWERS':'PLANT';
   document.getElementById('fTitle').textContent=p.bed?'Edit skill bed':'Edit plant';
@@ -173,8 +179,7 @@ dForm.addEventListener('submit',e=>{
   p.code=(document.getElementById('fCode').value.trim()||'PROJECT').toUpperCase().slice(0,24);
   p.why=document.getElementById('fWhy').value.trim().slice(0,160);
   p.name=p.code.charAt(0)+p.code.slice(1).toLowerCase();
-  p.sub=document.getElementById('fSub').value.trim().slice(0,60);
-  {const nv=document.getElementById('fNote').value.trim().slice(0,90);if(nv)home.notes[p.id]=nv;else delete home.notes[p.id];}
+  p.sub=document.getElementById('fSub').value.replace(/\s*\n\s*/g,' ').trim().slice(0,200);   // one paragraph; the box just wraps
   p.links=[...document.querySelectorAll('#fLinks .lrow2')].map(r=>({t:r.children[0].value.trim().slice(0,40)||'Open page',u:r.children[1].value.trim().slice(0,300)})).filter(l=>/^https:\/\//.test(l.u)).slice(0,6);
   p.url=p.links[0]?p.links[0].u:'';
   p.kind=fKindVal; p.vis=document.getElementById('fVis').checked;

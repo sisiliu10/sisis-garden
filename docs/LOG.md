@@ -252,3 +252,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Sync: niemand „besitzt“ das Brett, alle rechnen dieselbe kleine Simulation. Präsenz ws:[Sitz, Zahl der Stöße, welches Ende unten ist]. Ein neuer Stoß eines Mitspielers wird nachgespielt; wer später dazukommt, übernimmt das untere Ende vom Reiter; sitzen zwei auf demselben Platz, behält ihn die kleinere ID.
 - Der Pfeilknopf oben („↓“ auf dem Handy) hat jetzt einen Namen für Screenreader („Down to the skills“ / „Up to the projects“).
 - Test-Hooks: window.__seesawSpot(), window.__ws(). Neue Blind-Journeys „D seesaw“ / „P seesaw“.
+
+## 2026-12-01 Pflanze bearbeiten: längere Beschreibung, kein „Next step“
+- Sisi: „allow more space for text under description“, „next step field remove“.
+- Short description ist jetzt ein mitwachsendes Textfeld (bis 200 Zeichen statt 60, ein Absatz; Enter speichert).
+- „Next step“ ist weg: aus dem Formular, aus der Pflanzenansicht („Next step: …“) und aus dem Dashboard („Next: …“). Gespeicherte alte Einträge bleiben in den privaten Daten (nichts gelöscht), werden aber nicht mehr gezeigt und nicht mehr in die öffentliche Kopie geschrieben (notes:{}). Häkchen heißt jetzt „Visitors can see the work log“.
+- Hinweis an Sisi: Die öffentliche Kopie (gardens/<uid>) gibt die Datenbank ohne Login nicht heraus, nur angemeldete Spieler können sie lesen (geprüft mit dem publishable key).

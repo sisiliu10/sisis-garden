@@ -169,7 +169,8 @@
   .lockb svg{width:14px;height:16px;shape-rendering:crispEdges;display:block}
   .label .lki{display:inline-block;width:calc(var(--gl)*5);height:calc(var(--gl)*7);margin-right:calc(var(--gl)*2);vertical-align:0;shape-rendering:crispEdges}
   .label.lk>div:first-child{opacity:.8}
-  #dName{font-size:15px;margin-top:1px}
+  #dName{font-size:15px;margin-top:1px;overflow-wrap:anywhere}
+  #fSub{display:block;resize:none;overflow:hidden;min-height:68px;line-height:20px}
   #dName b{font-weight:600}
   #dName span{color:var(--muted);display:block}
   .why{font-size:13px;color:#8a6a3c;margin-top:4px;line-height:1.3}

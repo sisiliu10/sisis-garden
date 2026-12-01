@@ -184,7 +184,8 @@
   .lockb svg{width:14px;height:16px;shape-rendering:crispEdges;display:block}
   .label .lki{display:inline-block;width:calc(var(--gl)*5);height:calc(var(--gl)*7);margin-right:calc(var(--gl)*2);vertical-align:0;shape-rendering:crispEdges}
   .label.lk>div:first-child{opacity:.8}
-  #dName{font-size:15px;margin-top:1px}
+  #dName{font-size:15px;margin-top:1px;overflow-wrap:anywhere}
+  #fSub{display:block;resize:none;overflow:hidden;min-height:68px;line-height:20px}
   #dName b{font-weight:600}
   #dName span{color:var(--muted);display:block}
   .why{font-size:13px;color:#8a6a3c;margin-top:4px;line-height:1.3}
@@ -1377,10 +1378,9 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
     <div class="fl">NAME</div><input class="inp" id="fCode" maxlength="24" required placeholder="One word, e.g. RECRUITING">
     <input type="hidden" id="fWhy">
     <input type="hidden" id="fName">
-    <div class="fl">SHORT DESCRIPTION</div><input class="inp" id="fSub" maxlength="60">
-    <div class="fl">NEXT STEP</div><input class="inp" id="fNote" maxlength="90" placeholder="Optional, e.g. new design">
+    <div class="fl">SHORT DESCRIPTION</div><textarea class="inp" id="fSub" maxlength="200" rows="3"></textarea>
     <div class="fl">LINKS</div><div id="fLinks"></div><button class="btn" type="button" id="fAddLink" style="margin-top:6px;font-size:13px;padding:4px 10px">+ Add link</button>
-    <label class="chk"><input type="checkbox" id="fVis"> Visitors can see the next step and work log</label>
+    <label class="chk"><input type="checkbox" id="fVis"> Visitors can see the work log</label>
     <div class="fl" id="fKindL">PLANT</div><div class="sw tx" id="fKind"></div>
     <div class="dbtns"><button class="btn dark" type="submit">Save</button><button class="btn" type="button" id="fCancel">Cancel</button><button class="btn danger" type="button" id="fDel">Compost plant</button></div>
   </form>
@@ -1674,7 +1674,7 @@ function cleanProject(p,i,bed){
   if(!p||typeof p!=='object') return null;
   const now=Date.now();
   return {id:(str(p.id,40)||('p'+i)).replace(/[^\w-]/g,''),slot:clamp(Math.round(num(p.slot,i)),0,SLOTS.length-1),
-    code:str(p.code,24)||'PROJECT',why:nodot(str(p.why,160)),name:nodot(str(p.name,40)),sub:nodot(str(p.sub,60)),
+    code:str(p.code,24)||'PROJECT',why:nodot(str(p.why,160)),name:nodot(str(p.name,40)),sub:nodot(str(p.sub,200)),
     kind:(bed?FLOWERS:KINDS).includes(p.kind)?p.kind:(bed?'tulip':'sunflower'),bed:!!bed,url:/^https:\/\//.test(p.url||'')?str(p.url,300):'',links:cleanLinks(p),vis:p.vis!==false,lk:!!p.lk,pos:(p.pos&&Number.isFinite(p.pos.x)&&Number.isFinite(p.pos.y))?{x:Math.round(clamp(p.pos.x,-60,300)),y:Math.round(clamp(p.pos.y,140,480))}:null,
     progress:clamp(Math.round(num(p.progress,0)),0,100),w:clamp(num(p.w,60),0,100),t:Math.min(num(p.t,now),now),last:num(p.last,0)};
 }
@@ -1787,7 +1787,7 @@ const pubRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId):null;
 const writePriv=makeWriter(privRef,()=>JSON.parse(JSON.stringify(home)));
 const open_=a=>(a||[]).filter(x=>!x.lk);
 function sharedPart(obj){const out={};home.projects.concat(home.skills||[]).forEach(p=>{if(p.vis!==false&&!p.lk&&obj&&obj[p.id])out[p.id]=obj[p.id];});return out;}
-const writePub=makeWriter(pubRef,()=>({v:2,name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects),skills:open_(home.skills),notes:sharedPart(home.notes),logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
+const writePub=makeWriter(pubRef,()=>({v:2,name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects),skills:open_(home.skills),notes:{},logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
 const pubBooksRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId+'/x/books'):null;
 const writePubBooks=makeWriter(pubBooksRef,()=>({saved:Date.now(),list:(home&&home.sb!==false&&books)?books.list.slice(0,400):[]}));
 let pTimer=null;
@@ -2899,8 +2899,7 @@ function openDash(){
         const a=document.createElement('span');a.textContent=k;const bb=document.createElement('div');bb.className='bar';const i=document.createElement('i');i.style.width=v+'%';i.style.background=c;bb.appendChild(i);
         const vv=document.createElement('span');vv.textContent=Math.round(v)+'%';bars.appendChild(a);bars.appendChild(bb);bars.appendChild(vv);});
       row.appendChild(bars);
-      const src=V(); const note=src&&src.notes&&src.notes[p.id];
-      if(note){const ns=document.createElement('div');ns.className='ns';ns.textContent='Next: '+note;row.appendChild(ns);}
+      const src=V();
       const L=(src&&src.logs&&src.logs[p.id])||[];
       if(L.length){const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent=`Log (${L.length}), last: ${L[L.length-1].text||'watered'}`;d.appendChild(sm);logRows(L.slice().reverse(),d);row.appendChild(d);}
       list.appendChild(row);
@@ -4797,7 +4796,7 @@ function updateDialog(full){
     if(p.sub){const s=document.createElement('span'); s.textContent=p.sub; dn.appendChild(s);}
     document.getElementById('dWhy').textContent='';
     dNote.hidden=true; dDidForm.hidden=!own;
-    {const nt=V().notes&&V().notes[p.id];document.getElementById('dNoteRO').textContent=nt?'Next step: '+nt:'';}
+    document.getElementById('dNoteRO').textContent='';   // there is no "next step" any more (Sisi); old ones stay saved, just not shown
     dNote.placeholder=p.bed?'Next practice step…':'Next step for this project…';
     const dl=document.getElementById('dLinks'); dl.innerHTML='';
     (p.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';a.href=l.u;a.target='_blank';a.rel='noopener';a.textContent=l.t+' ↗';dl.appendChild(a);});
@@ -4820,6 +4819,12 @@ function updateDialog(full){
   meta.appendChild(document.createTextNode(`${mood} ${cap(fmtAgo(p.last))}.`));
   if(wd){const bb=document.createElement('b');bb.textContent=` Untouched for ${Math.floor(nd)} days: ${wd} weed${wd>1?'s':''}${fl?', flies':''}.`;meta.appendChild(bb);}
 }
+// the description box wraps over a few lines but stays one paragraph: Enter saves, like the other fields
+const fSubEl=document.getElementById('fSub');
+fSubEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();try{dForm.requestSubmit();}catch(x){}}});
+// it grows with the text, so the whole description is always in view
+function fitSub(){fSubEl.style.height='auto';fSubEl.style.height=(fSubEl.scrollHeight+4)+'px';}
+fSubEl.addEventListener('input',fitSub);
 dNote.addEventListener('input',()=>{if(!active||!home)return;home.notes[active.id]=dNote.value;persist();});
 dProg.addEventListener('input',()=>{
   if(!active||visiting) return;
@@ -4838,7 +4843,7 @@ KINDS.concat(FLOWERS).forEach(k=>{const b=document.createElement('button');b.typ
 function openEdit(p){
   editing=true; dView.hidden=true; dForm.hidden=false; delArmed=false;
   document.getElementById('fCode').value=p.code; document.getElementById('fWhy').value=p.why;
-  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; document.getElementById('fNote').value=home.notes[p.id]||''; renderLinkRows(p.links||[]); document.getElementById('fVis').checked=p.vis!==false;
+  document.getElementById('fName').value=p.name; document.getElementById('fSub').value=p.sub; requestAnimationFrame(fitSub); renderLinkRows(p.links||[]); document.getElementById('fVis').checked=p.vis!==false;
   fKindVal=p.kind; [...fKind.children].forEach(x=>{x.classList.toggle('on',x.dataset.k===p.kind);x.hidden=!!x.dataset.bed!==!!p.bed;});
   document.getElementById('fKindL').textContent=p.bed?'FLOWERS':'PLANT';
   document.getElementById('fTitle').textContent=p.bed?'Edit skill bed':'Edit plant';
@@ -4878,8 +4883,7 @@ dForm.addEventListener('submit',e=>{
   p.code=(document.getElementById('fCode').value.trim()||'PROJECT').toUpperCase().slice(0,24);
   p.why=document.getElementById('fWhy').value.trim().slice(0,160);
   p.name=p.code.charAt(0)+p.code.slice(1).toLowerCase();
-  p.sub=document.getElementById('fSub').value.trim().slice(0,60);
-  {const nv=document.getElementById('fNote').value.trim().slice(0,90);if(nv)home.notes[p.id]=nv;else delete home.notes[p.id];}
+  p.sub=document.getElementById('fSub').value.replace(/\s*\n\s*/g,' ').trim().slice(0,200);   // one paragraph; the box just wraps
   p.links=[...document.querySelectorAll('#fLinks .lrow2')].map(r=>({t:r.children[0].value.trim().slice(0,40)||'Open page',u:r.children[1].value.trim().slice(0,300)})).filter(l=>/^https:\/\//.test(l.u)).slice(0,6);
   p.url=p.links[0]?p.links[0].u:'';
   p.kind=fKindVal; p.vis=document.getElementById('fVis').checked;
@@ -10039,7 +10043,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796137903"></script>
+<script src="config.js?v=1796141392"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -10070,7 +10074,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '01.12. 16:11';
+  const BUILD = '01.12. 17:09';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -10622,7 +10626,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 16:11';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 01.12. 17:09';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

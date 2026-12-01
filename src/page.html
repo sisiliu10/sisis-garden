@@ -70,10 +70,9 @@
     <div class="fl">NAME</div><input class="inp" id="fCode" maxlength="24" required placeholder="One word, e.g. RECRUITING">
     <input type="hidden" id="fWhy">
     <input type="hidden" id="fName">
-    <div class="fl">SHORT DESCRIPTION</div><input class="inp" id="fSub" maxlength="60">
-    <div class="fl">NEXT STEP</div><input class="inp" id="fNote" maxlength="90" placeholder="Optional, e.g. new design">
+    <div class="fl">SHORT DESCRIPTION</div><textarea class="inp" id="fSub" maxlength="200" rows="3"></textarea>
     <div class="fl">LINKS</div><div id="fLinks"></div><button class="btn" type="button" id="fAddLink" style="margin-top:6px;font-size:13px;padding:4px 10px">+ Add link</button>
-    <label class="chk"><input type="checkbox" id="fVis"> Visitors can see the next step and work log</label>
+    <label class="chk"><input type="checkbox" id="fVis"> Visitors can see the work log</label>
     <div class="fl" id="fKindL">PLANT</div><div class="sw tx" id="fKind"></div>
     <div class="dbtns"><button class="btn dark" type="submit">Save</button><button class="btn" type="button" id="fCancel">Cancel</button><button class="btn danger" type="button" id="fDel">Compost plant</button></div>
   </form>
