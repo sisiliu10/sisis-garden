@@ -116,6 +116,7 @@ def edit_and_delete(pw, chk, device):
         c.press(c.btn("Add Project")); pg.wait_for_timeout(800)
         pg.get_by_placeholder(re.compile("One word")).fill("KITE"); c.press(c.btn("Save")); pg.wait_for_timeout(1500)
         c.walk_to_plant("KITE")
+        chk("the plant card has no mood line (the bars say it)", not seen(pg.get_by_text(re.compile("hydrated|Doing okay|Not watered yet"))))
         c.press(c.btn("Edit")); pg.wait_for_timeout(700)
         chk("one link field, no second box and no + Add link", pg.get_by_placeholder(re.compile(r"^https:")).count() == 1 and not seen(c.btn("+ Add link")) and not seen(pg.get_by_placeholder(re.compile("^Name, e.g."))))
         chk("no next step field", not seen(pg.get_by_placeholder(re.compile("new design"))))

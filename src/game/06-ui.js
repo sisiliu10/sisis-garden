@@ -112,10 +112,9 @@ function updateDialog(full){
   document.getElementById('dBarW').classList.toggle('low',w<35);
   document.getElementById('dPct').textContent=Math.round(w)+'%';
   const nd=neglectDays(p), wd=weedsOf(p), fl=fliesOf(p);
-  const meta=document.getElementById('dMeta'); meta.innerHTML='';
-  const mood=w<=0?'Wilted.':w<35?'Thirsty!':w<70?'Doing okay.':'Happy and hydrated.';
-  meta.appendChild(document.createTextNode(`${mood} ${cap(fmtAgo(p.last))}.`));
-  if(wd){const bb=document.createElement('b');bb.textContent=` Untouched for ${Math.floor(nd)} days: ${wd} weed${wd>1?'s':''}${fl?', flies':''}.`;meta.appendChild(bb);}
+  // no mood line any more (Sisi: the bars say it); only weeds get a word, because they need you
+  const meta=document.getElementById('dMeta'); meta.innerHTML=''; meta.hidden=!wd;
+  if(wd){const bb=document.createElement('b');bb.textContent=`Untouched for ${Math.floor(nd)} days: ${wd} weed${wd>1?'s':''}${fl?', flies':''}.`;meta.appendChild(bb);}
 }
 // the description box wraps over a few lines but stays one paragraph: Enter saves, like the other fields
 const fSubEl=document.getElementById('fSub');
