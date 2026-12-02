@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Arcade-Musik
+- Sisi: „Arcade-Musik im Hintergrund, wenn man in dem Raum ist“. Neue Stimmung `arcade` in `Lofi` (09-sound.js): Chiptune in
+  a-Moll (Am F C G), 124 BPM, Rechteck-Arpeggio, hüpfender Dreieck-Bass, Kick/Snare/Hi-Hat aus Rauschen, nach zwei Takten
+  eine kleine Melodie; kein Plattenknistern, kein Swing, Tiefpass offener (4200 Hz). `placeMood()` wählt sie in der Halle.
+- Dabei gefunden: In `placeMood()` stand ein Kommentar vor Code auf derselben Zeile, dadurch liefen Häuschen ('home') und
+  Insel ('sea' mit Wellen) bisher mit der Garten-Stimmung. Zeile aufgeteilt, jetzt haben beide wieder ihre eigene Musik.
+
 ## 2026-12-02 Arcade-Halle: Automaten mit eigener Form statt gerader Reihe
 - Sisi: „die hintere Reihe … zu langweilig, die stehen alle gerade in einer Reihe“. Jetzt hat jedes Gerät eine eigene Form
   und einen eigenen Platz (`AR_M` in `03-arcroom.js`, mit Zeichenfunktion, Standpunkt, Tipp-Feld, Tiefe):
