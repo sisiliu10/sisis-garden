@@ -631,7 +631,7 @@
 @keyframes coinpop{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 #shopM .shp{width:min(460px,100%);max-height:min(88vh,760px);overflow:auto}
 .shtop{display:flex;align-items:center;gap:10px}.shtop .askt{flex:1}
-.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);background:#fff6d8;border:2px solid var(--ink);padding:4px 10px}
+.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);line-height:1;background:#fff6d8;border:2px solid var(--ink);padding:0 10px;height:32px;box-sizing:border-box;box-shadow:2px 2px 0 rgba(42,36,48,.25)}   /* exactly as tall as the × next to it */
 .shg{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin:14px 0 6px}
 .shgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .shi{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);padding:8px 4px 6px;text-align:center}
@@ -1546,7 +1546,6 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div class="modal" id="shopM">
   <div class="askp shp" role="dialog" aria-labelledby="shopT">
     <div class="shtop"><div class="askt" id="shopT">Shop</div><div class="shwal"><i class="ci"></i><span id="shopN">0</span></div></div>
-    <p class="stillsub" id="shopHow"></p>
     <div id="shopList"></div>
     <button class="gclose" id="shopNo" type="button">Close</button>
   </div>
@@ -2621,7 +2620,7 @@ function renderHouse(t){
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#d39b5e');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#d39b5e');
   drawHouseShadows();drawKitchenDoor();
-  R(RW/2-12,RH,24,6,'#e2a35c');R(RW/2-12,RH+5,24,1,'#c98a46');
+  R(RW/2-12,RH,24,4,'#e2a35c');R(RW/2-12,RH+3,24,1,'#c98a46');   // the doorway: a gap in the wall, nothing sticks out
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#e8d6b2');R(0,WALL-5,RW,5,'#d6bb92');R(0,WALL-5,RW,1,'#c4a678');
   // window
@@ -3319,7 +3318,7 @@ function renderKitchen(t){
   g.restore();
 }
 // the doorway as seen from the living room: a gap in the right wall with a peek at the kitchen tiles
-function drawKitchenDoor(){R(RW-1,KDOOR.y0-2,6,KDOOR.y1-KDOOR.y0+4,'#efe1c6');R(RW+1,KDOOR.y0+4,3,6,'#e5d2ae');R(RW+1,KDOOR.y0+16,3,6,'#e5d2ae');
+function drawKitchenDoor(){R(RW-1,KDOOR.y0-2,5,KDOOR.y1-KDOOR.y0+4,'#efe1c6');R(RW+1,KDOOR.y0+4,3,6,'#e5d2ae');R(RW+1,KDOOR.y0+16,3,6,'#e5d2ae');
   R(RW-2,KDOOR.y0-5,6,4,'#8a5a36');R(RW-2,KDOOR.y1+1,6,4,'#8a5a36');R(RW-2,KDOOR.y0-5,6,1,'#b07a4a');R(RW-2,KDOOR.y1+1,6,1,'#b07a4a');
   R(RW-11,KDOOR.y0+1,9,KDOOR.y1-KDOOR.y0-2,'#5f8a6a');R(RW-10,KDOOR.y0+2,7,KDOOR.y1-KDOOR.y0-4,'#7fae88');for(let y=KDOOR.y0+4;y<KDOOR.y1-3;y+=4)R(RW-10,y,7,1,'#5f8a6a');}
 window.__kitchen=()=>scene==='house'?{room:hroom,x:Math.round(av.x),y:Math.round(av.y),seat:kSeat,egg:!!kEgg,plate:kPlate,fridge:kFridge,tea:!!kTea,mug:!!kMug}:null;   // automated checks
@@ -11004,7 +11003,6 @@ function renderShop(){
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='104px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});
   });
-  document.getElementById('shopHow').textContent=w.n?'Coins come from watering, fish, mini game wins, and sometimes they glitter in the grass.':'No coins yet. Water, fish, win mini games, and sometimes they glitter in the grass.';
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;
@@ -13230,7 +13228,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796233017"></script>
+<script src="config.js?v=1796239805"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -13261,7 +13259,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '02.12. 18:36';
+  const BUILD = '02.12. 20:30';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -13868,7 +13866,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 18:36';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 20:30';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

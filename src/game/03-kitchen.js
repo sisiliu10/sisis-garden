@@ -183,7 +183,7 @@ function renderKitchen(t){
   g.restore();
 }
 // the doorway as seen from the living room: a gap in the right wall with a peek at the kitchen tiles
-function drawKitchenDoor(){R(RW-1,KDOOR.y0-2,6,KDOOR.y1-KDOOR.y0+4,'#efe1c6');R(RW+1,KDOOR.y0+4,3,6,'#e5d2ae');R(RW+1,KDOOR.y0+16,3,6,'#e5d2ae');
+function drawKitchenDoor(){R(RW-1,KDOOR.y0-2,5,KDOOR.y1-KDOOR.y0+4,'#efe1c6');R(RW+1,KDOOR.y0+4,3,6,'#e5d2ae');R(RW+1,KDOOR.y0+16,3,6,'#e5d2ae');
   R(RW-2,KDOOR.y0-5,6,4,'#8a5a36');R(RW-2,KDOOR.y1+1,6,4,'#8a5a36');R(RW-2,KDOOR.y0-5,6,1,'#b07a4a');R(RW-2,KDOOR.y1+1,6,1,'#b07a4a');
   R(RW-11,KDOOR.y0+1,9,KDOOR.y1-KDOOR.y0-2,'#5f8a6a');R(RW-10,KDOOR.y0+2,7,KDOOR.y1-KDOOR.y0-4,'#7fae88');for(let y=KDOOR.y0+4;y<KDOOR.y1-3;y+=4)R(RW-10,y,7,1,'#5f8a6a');}
 window.__kitchen=()=>scene==='house'?{room:hroom,x:Math.round(av.x),y:Math.round(av.y),seat:kSeat,egg:!!kEgg,plate:kPlate,fridge:kFridge,tea:!!kTea,mug:!!kMug}:null;   // automated checks

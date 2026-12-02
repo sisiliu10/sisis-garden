@@ -276,7 +276,6 @@ function renderShop(){
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='104px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});
   });
-  document.getElementById('shopHow').textContent=w.n?'Coins come from watering, fish, mini game wins, and sometimes they glitter in the grass.':'No coins yet. Water, fish, win mini games, and sometimes they glitter in the grass.';
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;

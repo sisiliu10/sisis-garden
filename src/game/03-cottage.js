@@ -121,7 +121,7 @@ function renderHouse(t){
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#d39b5e');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#d39b5e');
   drawHouseShadows();drawKitchenDoor();
-  R(RW/2-12,RH,24,6,'#e2a35c');R(RW/2-12,RH+5,24,1,'#c98a46');
+  R(RW/2-12,RH,24,4,'#e2a35c');R(RW/2-12,RH+3,24,1,'#c98a46');   // the doorway: a gap in the wall, nothing sticks out
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#e8d6b2');R(0,WALL-5,RW,5,'#d6bb92');R(0,WALL-5,RW,1,'#c4a678');
   // window

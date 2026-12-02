@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Kleinigkeiten: Shop-Kopf, Türschwelle
+- Shop: Münz-Anzeige war neben dem × verrutscht (mit geladener Silkscreen-Schrift höher als das ×). Jetzt feste Höhe 32px
+  wie das ×, gleicher harter Schatten. Den Satz unter „Shop“ („No coins yet. Water, fish …“) hat Sisi nicht gewollt: weg.
+- Häuschen: Die Türschwelle unten ragte 2px unter die Wand hinaus und wurde nachts nicht abgedunkelt (heller Strich).
+  Jetzt bündig in der Wand, wie die Durchgänge zur Küche (rechter Durchgang auch 1px gekürzt).
+
 ## 2026-12-02 Häuschen: Küche als zweites Zimmer
 - Sisi: „Bau noch eine Küche rein in das Häuschen, also neues Zimmer“ (Vorlage: Pixel-Herd mit Pfannen, Topf, Kessel,
   Gewürzen; eigene Zeichnung). Neue Datei `src/game/03-kitchen.js`, gleiche Größe wie das Wohnzimmer (RW×RH).

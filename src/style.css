@@ -616,7 +616,7 @@
 @keyframes coinpop{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 #shopM .shp{width:min(460px,100%);max-height:min(88vh,760px);overflow:auto}
 .shtop{display:flex;align-items:center;gap:10px}.shtop .askt{flex:1}
-.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);background:#fff6d8;border:2px solid var(--ink);padding:4px 10px}
+.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);line-height:1;background:#fff6d8;border:2px solid var(--ink);padding:0 10px;height:32px;box-sizing:border-box;box-shadow:2px 2px 0 rgba(42,36,48,.25)}   /* exactly as tall as the × next to it */
 .shg{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin:14px 0 6px}
 .shgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .shi{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);padding:8px 4px 6px;text-align:center}
