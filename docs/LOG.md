@@ -2,6 +2,11 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 (doodle-title, for sisi-liu.de)
+- Built: edge function `functions/doodle-title`. It gets a doodle from sisi-liu.de (small JPEG) and answers with a short
+  gallery title (Anthropic, else Gemini). Only origin sisi-liu.de, limits per IP and per day. Game code unchanged.
+- Assumed: Sisi deploys it with `supabase functions deploy doodle-title --no-verify-jwt`. Until then the site makes up a title itself.
+
 ## 2026-11-30
 - Built: thought experiment islands (7 philosophy, 3 economics) with arrow guidance, tap or space for the
   next step; group gardens; cottage Christmas decoration (25 Nov to 6 Jan); bookshelf with wooden shelves,
@@ -415,8 +420,3 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
 - Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.
-
-## 2026-12-02: doodle-title (für sisi-liu.de)
-- Neue Edge Function `functions/doodle-title`: bekommt eine Kritzelei von sisi-liu.de und antwortet mit einem kurzen Galerie-Titel (Anthropic, sonst Gemini). Nur Origin sisi-liu.de, Limits pro IP und Tag.
-- Muss von Sisi deployt werden: `supabase functions deploy doodle-title --no-verify-jwt`. Bis dahin denkt sich die Website selbst einen Titel aus.
-- Spiel-Code unverändert, daher kein Build und keine Blind-Suite nötig.
