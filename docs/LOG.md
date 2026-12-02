@@ -415,3 +415,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
 - Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.
+
+## 2026-12-02: doodle-title (für sisi-liu.de)
+- Neue Edge Function `functions/doodle-title`: bekommt eine Kritzelei von sisi-liu.de und antwortet mit einem kurzen Galerie-Titel (Anthropic, sonst Gemini). Nur Origin sisi-liu.de, Limits pro IP und Tag.
+- Muss von Sisi deployt werden: `supabase functions deploy doodle-title --no-verify-jwt`. Bis dahin denkt sich die Website selbst einen Titel aus.
+- Spiel-Code unverändert, daher kein Build und keine Blind-Suite nötig.
