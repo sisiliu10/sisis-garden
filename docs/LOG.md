@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2. Dez 2026 (Karte)
+- 9 to 5 von der Karte genommen (Baustelle, Weg, Schild). Kino bleibt vorerst als Baustelle.
+- Karte lebendiger: Fluss aus den Bergen in einen kleinen See und weiter zur Nordküste, Blumenwiesen, Schaum an der Wasserlinie, zwei Wolken mit Schatten, Möwen bei Tag.
+- Nacht: die Karte wird abends dunkel wie der Garten; Hüttenfenster, Arcade-Neon, Leuchtturm, Bootslaterne leuchten, Glühwürmchen.
+- Arcade neu gezeichnet: Halle auf gepflastertem Platz, Dachschild „ARC“ mit Lauflichtern, wechselnde Bildschirmfarben in den Fenstern, zwei Laternen. Weg vom Garten endet am Platz.
+- Garten-Schild sitzt jetzt unter dem Zaun (rechts versetzt, damit es auf dem Handy die Arcade nicht verdeckt); `at` in WM_PLACES = Tap-Ziel auf der Karte, wenn das Schild daneben steht.
+
 ## 2026-12-02 Arcade-Musik
 - Sisi: „Arcade-Musik im Hintergrund, wenn man in dem Raum ist“. Neue Stimmung `arcade` in `Lofi` (09-sound.js): Chiptune in
   a-Moll (Am F C G), 124 BPM, Rechteck-Arpeggio, hüpfender Dreieck-Bass, Kick/Snare/Hi-Hat aus Rauschen, nach zwei Takten
