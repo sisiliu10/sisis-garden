@@ -377,3 +377,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Sisi: „make everything a bit less affordable“ und „not lime“: alle Preise etwa mal 1,5 (Bank 60, Laternen 90, Rosenbogen 120, Vogelhaus 55, Flamingo 70, Zwerg 40, Trampolin 180, Auto 7500, Poster 30, Lampe 45, Teppich 40, Schleife 30, Kappe 40, Strohhut 45, Krone 225, Köder 20). Auto heißt „Sports car“.
 - Shop: Das Bild vom Rosenbogen war leer (der Bogen ist größer als die Vorschau). Jetzt ein kleiner Bogen nur für die Vorschau.
 - Blind-Test Chat: falsche Stimmen eingeschleust (eine online, zwei auf dem Gerät); geprüft, dass die Gerätestimme spricht, auf Deutsch die deutsche.
+
+## 2026-12-02 Schilder an der Hecke weg
+- Sisi: „remove the skills and to dos Schild bitte“. Die beiden Holzschilder „SKILLS ↓“ und „TO-DOS ↓“ an der Hecke sind entfernt (06-ui.js). Das Schild „YOUR GARDEN“ für Besucher bleibt.

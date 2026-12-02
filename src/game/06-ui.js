@@ -1,7 +1,5 @@
 /* ================= world UI ================= */
 const labelsEl=document.createElement('div'); worldEl.appendChild(labelsEl);
-const signEl=document.createElement('div'); signEl.className='sign'; signEl.textContent='SKILLS ↓'; worldEl.appendChild(signEl);
-const signEl2=document.createElement('div'); signEl2.className='sign'; signEl2.textContent='TO-DOS ↓'; worldEl.appendChild(signEl2);
 const signMine=document.createElement('div'); signMine.className='sign mine'; signMine.textContent='YOUR GARDEN'; signMine.hidden=true; worldEl.appendChild(signMine);
 signMine.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();hideHomeHint(true);goHome();});
 let labels={};
@@ -22,7 +20,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabel
 function layoutWorldUI(){
   document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
   const sy=snapPx((OY+344)*S);
-  signEl.style.left=snapPx((OX+63)*S); signEl.style.top=sy; signEl2.style.left=snapPx((OX+143)*S); signEl2.style.top=sy;
+
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
   rebuildLabels(); placeDialog();
 }
