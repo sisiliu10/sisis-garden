@@ -77,7 +77,7 @@ function logEditor(p,L,e){
   bs.appendChild(ok);bs.appendChild(no);bs.appendChild(del);f.appendChild(bs);
   const done=()=>{logEdit=null;logSure=false;editing=false;renderLog(p);};
   f.addEventListener('submit',ev=>{ev.preventDefault();const v=inp.value.trim();
-    if(!v){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.focus();return;}
+    if(!v){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.focus();try{Sfx.err();}catch(e){}return;}
     e.text=v.slice(0,140);persist();done();});
   no.onclick=ev=>{ev.stopPropagation();done();};
   del.onclick=ev=>{ev.stopPropagation();if(!logSure){logSure=true;del.classList.add('sure');del.textContent='Really delete?';return;}
@@ -319,7 +319,7 @@ const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
 function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';}creator.classList.add('show');}
 function closeCreator(){
-  if(loadFailed){toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
+  if(loadFailed){try{Sfx.err();}catch(e){}toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
   const m=me(),typed=(nm.value||'').trim().slice(0,14);
   if(!typed&&(!m.name||m.name==='Me'||m.name==='Visitor')){nm.focus();toast('Give your gardener a name first.',2400);return;}
   m.name=typed||m.name||'Me';

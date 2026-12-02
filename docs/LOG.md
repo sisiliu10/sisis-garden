@@ -2,10 +2,385 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Mail an Sisi bei neuen Spielern
+- Sisi: „schick mir Mail, whenever es neuen User gibt“. In functions/agents (kind 'geo'): wenn ein Spieler zum ersten Mal
+  gesehen wird (erster Stadt-Eintrag) und sein Konto jünger als 3 Tage ist, geht eine Mail über die Resend-API an die
+  Hüterin: Name, Handle, Stadt, Anmeldezeit, Link zu admin.html. Alte Spieler, die nach dem 1.12. erstmals wiederkommen,
+  lösen keine Mail aus.
+- Braucht die Secrets RESEND_API_KEY, NOTIFY_EMAIL (an), NOTIFY_FROM (Absender auf der Resend-Domain) und einen Deploy von
+  functions/agents. Keine Adresse im Repo. Fehlt etwas, passiert einfach nichts.
+
+## 2026-12-02 Sauberere Klänge: Cuelume, Fehlerklang wo etwas schiefgeht
+- Sisi schickte cuelume-site.pages.dev/docs („add cleaner sound“, „I esp. want this error sound whenever it fits“).
+- Cuelume 0.2.10 (MIT, github.com/danielwh2/cuelume, npm) als ein Skript src/game/09-cuelume.js gebündelt (ES-Module je in eine
+  Funktion, globales Cue; Lizenztext oben). Synthetisiert live über Web Audio, keine Dateien, kein Netz. Theme „default“ (warm).
+- UiCue in 11-sfx.js: im selben Moment gewinnt der wichtigste Klang (error > open/close/success > tap), also kein Doppelklang.
+  Sfx.click → tap (alle Knöpfe), Sfx.coin → success (subtle, groß: strong), Sfx.join → ready. Jedes Fenster (.modal) spielt
+  open/close (MutationObserver). Alle Textfelder bekommen Tippgeräusche (data-cuelume-type, Cue.bind; Passwörter nie).
+- Neu Sfx.err() → error: falsche Quizantwort oder zu spät, falscher Buchstabe im Hangman, Fisch entwischt, leeres Namensfeld,
+  Ort auf der Karte noch nicht offen, Garten lädt nicht, Sun & Rain: jemand stirbt (stark), Crush: erwischt (stark),
+  Shop: zu teuer (Knopf bleibt grau, ist aber antippbar: Fehlerklang und Wackeln), eigenes Quiz-Thema klappt nicht,
+  Anmeldung: falsche/kurze Code-Eingabe, falsche E-Mail, Google-Anmeldung fehlgeschlagen.
+- Spiel-Klänge (Platschen, Tür, Angeln, Hüpfen, Countdown-Beeps, Karte) bleiben wie sie sind.
+- Blind-Test: im Ei-Test öffnet die Arcade mit „open“, Schließen spielt „close“ (window.__cues).
+- Log jetzt durchgehend neueste oben (die Einträge seit 1.12. standen unten).
+
 ## 2026-12-02 (doodle-title, for sisi-liu.de)
 - Built: edge function `functions/doodle-title`. It gets a doodle from sisi-liu.de (small JPEG) and answers with a short
   gallery title (Anthropic, else Gemini). Only origin sisi-liu.de, limits per IP and per day. Game code unchanged.
 - Assumed: Sisi deploys it with `supabase functions deploy doodle-title --no-verify-jwt`. Until then the site makes up a title itself.
+
+## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
+- Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.
+
+## 2026-12-02 Sportwagen in 3D und fahrbar (Sprite Stacking)
+- Sisi schickte das Sprite-Stacking-Skill-Repo (github.com/danielwh2/sprite-stacking, MIT). Daraus die Methode, nicht der Code: das Auto ist jetzt ein kleines Voxelmodell (Cabrio, 10 Schichten à 18 x 36 px, Nase unten), Quelle tools/car_model.py, als PNG-Streifen (base64) in src/game/10-car.js. Beim Laden in 32 Richtungen gebacken: jede Richtung echtes Pixel-Art (Nearest-Abtastung mit symmetrischem Mittelpunkt, eine Kontur um den ganzen Stapel, Schatten aus dem Grundriss). Kamera-Neigung 0,6, passt zur flachen Garten-Perspektive. Kein Drehen im Spiel, also keine verschmierten Pixel.
+- Fahren: Auto antippen → hinlaufen, einsteigen (Kopf und Schultern im offenen Cockpit, Blick in Fahrtrichtung: vorn, hinten, seitlich). Handy: hintippen, wo es hingehen soll. Laptop: Pfeiltasten/WASD. Auto antippen oder Leertaste/Enter/E: aussteigen, das Auto steht wieder auf seinem Platz (206,262, Mittelpunkt). Lenkt mit Wendekreis, bremst in scharfen Kurven, stoppt an Hindernissen und Wasser, Staubwölkchen.
+- Freunde sehen das Fahren: Präsenz „cr“ (Richtung 1 bis 32); solange jemand fährt, ist das geparkte Auto weg und kann nicht noch einmal genommen werden. Besucher dürfen das Auto des Gastgebers fahren (schreibt nichts).
+- Shop-Vorschau und geparktes Auto zeigen das 3D-Modell. Das alte flache drawCar bleibt nur als Ersatz, bis das Modell gebacken ist.
+- Test: fixture.json gibt Sisis Garten das Auto; neue Blind-Journeys „D drive“ / „P drive“ (einsteigen, Pfeiltaste bzw. Tippen fährt, Leertaste bzw. Antippen steigt aus). Hooks __carSpot, __drive.
+
+## 2026-12-02 Shop: Outfit-Vorschau zeigt den Artikel
+- Sisi (Screenshot: Bow, Cap, Straw hat, Crown zeigten alle ihren Propellerhut): „doesn't make sense“. Die Vorschau zog den aktuellen Look samt Hut; ein Hut wird vor dem Kopfschmuck gezeichnet und verdeckt ihn. Jetzt Vorschau mit hat:'none', man sieht Schleife, Kappe, Strohhut, Krone.
+
+## 2026-12-02 Chat-Stimme über ElevenLabs (vorbereitet)
+- Sisi wollte ElevenLabs statt der Gerätestimme („elevenlabs?“, „how to add key“). Weg: Spiel → Edge Function functions/agents (kind 'tts') → ElevenLabs, Modell eleven_flash_v2_5, MP3 22 kHz 32 kbps, Sprache de/en/zh mitgeschickt. Der Schlüssel liegt nur als Supabase-Secret ELEVENLABS_API_KEY. Stimme: Secret ELEVENLABS_VOICE (sonst die Standardstimme JBFqnCBsd6RMkjVDRZzb aus der ElevenLabs-Doku).
+- Grenzen in Zeichen, gezählt vor dem Aufruf in app/tts-usage/<Monat>: 200 pro Zeile, 3000 pro Spieler und Tag, 20.000 pro Tag für alle, 55.000 im Monat (Starter-Plan; änderbar über Secret ELEVENLABS_MONTHLY_CHARS).
+- Im Spiel: nur angemeldete Spieler; abgespielt über den gemeinsamen AudioContext (beim Enter-Druck geweckt, damit iPhone die Antwort abspielen darf). Kein Schlüssel gesetzt („off“): einmal gefragt, danach in diesem Besuch nur noch Gerätestimme. Limit, Fehler oder nicht angemeldet: Gerätestimme.
+- Wird erst aktiv, wenn Sisi den Schlüssel einträgt und functions/agents neu deployt. Datenschutz: CLAUDE.md um ElevenLabs ergänzt.
+- Blind-Test Chat: die Zeile geht mit Sprache an die Cloud-Stimme; ohne Einrichtung nur einmal gefragt, dann Gerätestimme. Von Hand geprüft: eine MP3-Antwort wird dekodiert und gespielt, die Gerätestimme schweigt dann.
+
+## 2026-12-02 Sun & Rain: fünf neue Level (jetzt 8)
+- Sisi: „bei Sun & Rain gibt's nur 3 Level“, „erstelle mehr Level“.
+- 4 Stepping Stones: zwei Stockwerke voller kleiner Becken; Sunny watet durch Glut, Drip durch Wasser, alles andere wird übersprungen. Keine Technik, nur Springen.
+- 5 Drawbridge: lila Platte senkt eine Zugbrücke über den Schlamm, drüben hält ein Hebel sie unten; dann der türkise Aufzug: einer hält unten die Platte, oben ruft der Hebel den Aufzug für den anderen.
+- 6 Raft Ride: Hebel schickt das erste Floß zur Insel (Hebel direkt neben dem Floß, man läuft beim Umlegen drauf); das zweite Floß fährt nur, solange jemand auf einer türkisen Platte steht (eine auf der Insel, eine am Ufer zum Herholen).
+- 7 Two Towers: zwei getrennte Türme, jede Platte bewegt den Aufzug im Turm des anderen, oben treffen sich beide. Neue Plattenfarben orange (3) und rosa (4).
+- 8 The Long Way Up: Floß, Aufzug und Zugbrücke nacheinander über drei Stockwerke.
+- Geprüft mit einem Werkzeug, das die echte Spielphysik (coMove aus 10-coop.js) in Node laufen lässt: von jedem Startpunkt aus alle Landepunkte per Laufen/Springen in vielen Varianten (Breitensuche), Plattformen jeweils fest unten oder oben. Für jeden Abschnitt: ohne die Hilfe des anderen kommt man nicht weiter, mit ihr erreicht man alle Edelsteine und beide Türen. Dabei gefunden und behoben: Flöße auf Bodenhöhe (sonst über die Lücke springbar), Schlammlücken mindestens 6 Felder, Zugbrücke in Ruhe hoch genug (sonst von unten erreichbar) und Platz darüber (wer mitfährt, wird nicht an die Decke gedrückt).
+- Ein Partner mit älterer Version kann kein Level schicken, das es bei ihm nicht gibt (Index wird begrenzt).
+- Level-Menü am Laptop 4 + 4 statt 6 + 2.
+
+## 2026-12-02 Natürlichere Stimme
+- Sisi: „die Stimme hört sich bisschen Roboter-like an“. Tonhöhe und Tempo jetzt normal (1 statt 1,1 und 1,03). Unter den Stimmen auf dem Gerät wird die beste genommen: „Premium“ vor „Enhanced/Neural/Natural“, die kleinen „compact“-Stimmen zuletzt, Spaßstimmen (Zarvox, Bubbles, Eddy, Flo usw.) nie. Online-Stimmen (Google, Microsoft) klingen besser, schicken den Text aber an deren Server: bleiben aus, Sisi gefragt.
+- Achtung für alle Sessions: test/serve.py liest index.html nur beim Start ein. Nach jedem Build den Server neu starten, sonst testet die Suite den alten Stand.
+
+## 2026-12-02 Schilder an der Hecke weg
+- Sisi: „remove the skills and to dos Schild bitte“. Die beiden Holzschilder „SKILLS ↓“ und „TO-DOS ↓“ an der Hecke sind entfernt (06-ui.js). Das Schild „YOUR GARDEN“ für Besucher bleibt.
+
+## 2026-12-02 Stimme im Chat, Trampolin, Wippe zum Wegschleudern, teurerer Shop
+- Sisi: „wenn ich was tippe, will ich, dass auch eine Stimme das ausspricht, was ich eingetippt habe“. Beim Abschicken liest eine Stimme die Zeile auf dem eigenen Bildschirm vor (Voice in 09-sound.js, Web Speech API). Nur Stimmen, die auf dem Gerät laufen (localService), damit der Text das Gerät nicht verlässt; ohne solche Stimme bleibt es still. Sprache geraten: Chinesisch (Schriftzeichen), Deutsch (Umlaute oder häufige Wörter), sonst Englisch. Andere hören deine Stimme nicht.
+- Sisi: „füge noch ein Trampolin hinzu im Shop-Katalog“. Neu unter Garden: „Trampoline“ (180). Rund, rosa Polsterrand, schwarzes Netz, vier Beine; steht links bei 28,298 (unter dem zweiten Projekt-Platz). Antippen: hinlaufen, draufklettern, hüpfen, jedes Mal etwas höher (bis 22 px), Netz gibt beim Landen nach, Boing-Ton. Nochmal antippen oder Leertaste: ein großer Sprung (bis 34 px). Woanders hintippen oder Pfeiltasten: runter. Freunde sehen das Hüpfen (Höhe steckt schon in der Position) und vor dem Trampolin.
+- Sisi: „Wäscheleine ein bisschen kleiner“: Pfosten 23 statt 28 px hoch, Leine 89 statt 99 px lang (140 bis 229), Korb rückt mit.
+- Sisi: „Wippe ein bisschen größer“: Brett 60 statt 46 px lang, 3 Pixel dick, Drehpunkt 9 statt 7 px hoch, Sitze und Fuß breiter, Griffe angepasst.
+- Sisi: „auf der Wippe dreimal tippen, dann fliegt die andere Person weg und fällt auf den Kopf“. Drei Taps (oder Leertaste) in 0,75 s, während ein Freund auf der anderen Seite sitzt: dein Ende knallt runter, beim Freund kommt die Aktion „fling“ an (wie Push über die Präsenz). Er fliegt rund 70 px weit und 46 px hoch, dreht sich anderthalbmal in Vierteldrehungen (ganze Pixel, keine Zwischenwinkel), landet kopfüber mit Staubwolke und drei kreisenden Sternchen, steht nach knapp 2 s wieder auf. Landet er im Teich, schwimmt er. Präsenz „fl“ (1 bis 3 Drehung, 4 kopfüber), damit alle es sehen. Test-Hooks __fling, __tramp, __trampSpot.
+- Sisi: „make everything a bit less affordable“ und „not lime“: alle Preise etwa mal 1,5 (Bank 60, Laternen 90, Rosenbogen 120, Vogelhaus 55, Flamingo 70, Zwerg 40, Trampolin 180, Auto 7500, Poster 30, Lampe 45, Teppich 40, Schleife 30, Kappe 40, Strohhut 45, Krone 225, Köder 20). Auto heißt „Sports car“.
+- Shop: Das Bild vom Rosenbogen war leer (der Bogen ist größer als die Vorschau). Jetzt ein kleiner Bogen nur für die Vorschau.
+- Blind-Test Chat: falsche Stimmen eingeschleust (eine online, zwei auf dem Gerät); geprüft, dass die Gerätestimme spricht, auf Deutsch die deutsche.
+
+## 2026-12-02 Häuschen wieder so groß wie der Garten
+- Sisi: „i want the size of my room häuschen to be the same as before. you enlarged it yesterday but I don't like it“.
+- Zurückgenommen: der eigene Maßstab fürs Häuschen vom 1.12. (sceneBox 228x218, füllte auf Laptop/iPad das Fenster). sceneBox() gibt jetzt immer den Garten zurück, und auch die Ausnahme „Häuschen nimmt die kleinere ganze Zahl“ ist weg: Häuschen und Garten haben auf jedem Bildschirm denselben Maßstab. Laptop 1440x900: Raum wieder kleiner mit dunklem Rand; Handy unverändert. Das Zimmer selbst (Möbel, Boden) bleibt wie es ist.
+
+## 2026-12-02 Sportwagen jetzt ein Supersportwagen
+- Sisi: „the car doesn't look like a Ferrari yet“.
+- Kein Nachbau eines echten Modells und kein Logo (Designregel: keine 1:1-Kopien, keine Marken). Stattdessen eigene Supersportwagen-Form: 48 statt 40 px lang, flacher, spitze Nase mit schmalem Scheinwerfer, hohe vordere Kotflügel, stark geneigte Scheibe, kurzes Dach, lang abfallendes Heck mit Hüftschwung über dem Hinterrad, großer Lufteinlass hinter der Tür, dunkle Seitenschweller und Frontlippe, schmales Rücklicht, Auspuff. Felgen dunkel mit fünf silbernen Speichen statt grauer Scheiben. Karosserie spaltenweise gezeichnet (Dachlinie als Punktliste), oben Glanzkante, Schulterlinie, unten dunkler.
+- Stand vorher bis x 240, also am Handy rechts abgeschnitten. Jetzt bei 184,262 (bis 232), ganz sichtbar; Sperrfläche angepasst.
+- Shop: Vorschau 52 px breit (104 px angezeigt), die Karte nimmt zwei Plätze im Raster ein.
+
+## 2026-12-02 Das Ei: ein gemeinsames Ei in der Arcade
+- Sisi (Screenshot einer Tamago-App: ein Ei, Zähler 1.000.000): „can you add this tamago egg game idea somewhere“.
+- Neu in der Arcade nach Four in a Row: „The Egg“ („Tap it open, all together“). Ein einziges Ei für alle Spieler. Oben ein Pixel-Zähler, der bei 1.000.000 beginnt; jeder Tap von irgendwem zählt eins runter. Bei 0 schlüpft ein kleiner Drache (rund, mint, rosa Bauch, gelbe Hörner, flatternde Flügel, blinzelt) in den Schalenhälften.
+- Ei: Oval mit Schatten und Sommersprossen, wackelt bei jedem Tap, kleine Schalensplitter fliegen, Klick-Ton, alle 1000 Taps ein Plopp. Risse wachsen mit dem Fortschritt (die ersten schon bei wenigen Prozent sichtbar).
+- Darunter: „N taps from you“ und „N taps in total, you and X others“. Tippen am Handy, Klick oder Leertaste/Enter am Computer. Canvas 100x112 Spielpixel, ganzzahlig skaliert.
+- Speichern: eigene Zeile gardens/<uid>/x/egg {n} (nur die eigene Zahl, öffentlich lesbar wie der Garten). Gespeichert 2,5 s nach dem letzten Tap, beim Schließen und beim Verlassen der Seite; nie kleiner als schon gespeichert. Die Summe der anderen wird beim Öffnen und alle 15 s neu gelesen.
+- Gegen Auto-Klicker: höchstens 15 Taps pro Sekunde zählen, pro Spieler höchstens 250.000. Keine Münzen fürs Tippen (nichts zu farmen).
+- Neue Blind-Journeys „D egg“ / „P egg“: Arcade öffnen, The Egg, ein anderer Spieler hat 1.200 Taps, Zähler stimmt, 5 Taps zählen 5 runter, Schließen speichert.
+
+## 2026-12-02 Sportwagen im Shop
+- Sisi (Bild eines grünen Pixel-Sportwagens): „in the catalogue add this (must be high price so people can't afford it that easily)“.
+- Neu im Shop unter Garden: „Lime sports car“ für 5000 Münzen (das Teuerste bisher war die Krone mit 150). Eigenes Design, kein Markenauto und kein Logo: flacher Keil in Limettengrün, dunkle Scheiben, Heckflügel, große silberne Felgen, Rücklicht; nachts leuchtet der Scheinwerfer leicht. Steht geparkt rechts vom Brunnen (DECO_AT.car 200,262), blockiert das Laufen. Shop-Vorschau 44 px breit (88 px angezeigt).
+
+## 2026-12-02 Angeln mit Kampf: schnell tippen, je seltener der Fisch, desto mehr Taps
+- Sisi: „mach, dass das Angeln bisschen herausfordernder ist“, „grade zu einfach“, „bring mehr Pep rein“, „man muss z. B. ganz oft tappen, um einen Fisch zu fangen“, „je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch“.
+- Anbeißen: das Zeitfenster nach dem ! ist kürzer (win·0,7 + 0,12 s statt win + 0,6 s; Goldfisch 0,79 s, Goldener Koi 0,42 s). Wer noch keine 3 Fische hat, bekommt das alte, lange Fenster.
+- Danach der Kampf (Phase „fight“): in REEL_T = 5 s so oft tippen (Leertaste/E ohne Tastenwiederholung, Klick, Tap irgendwo), bis der Balken voll ist. Taps pro Fisch: Goldfisch 10, Rotfeder 12, Karpfen 14, Barsch 17, Forelle 20, Koi 23, Hecht 25, Wels 26, Goldener Koi 28, Stiefel 6. Der Fisch zieht ständig etwas zurück (0,5 + n/40 Taps pro Sekunde), man muss also dranbleiben: etwa 2,8 Taps/s beim Goldfisch, 6,8/s beim Goldenen Koi.
+- Anzeige unter den Füßen auf dem Steg (keine Sprechblase verdeckt sie): Balkenlänge = Größe des Fisches (10 + n px), Gold füllt sich mit den Taps, darunter die Restzeit (grün, gelb, rot blinkend); bei großen Fischen ein kleines gelbes !. Rute zittert, Schnur straff zum Fisch, dessen Schatten mit jedem Tap näher zum Steg kommt, Ringe im Wasser, Klick-Ton pro Tap (Sfx.tick, höher je näher).
+- Sprüche: „Tap tap tap!“, bei großen „A big one! Tap tap tap!“; verloren: „It got away …“ / „The big one got away …“; zu langsam beim Anbeißen: „Too slow, it got away …“.
+- Belohnung: mehr als 1,5 s übrig = „Perfect!“ und halbe Münzen extra; ab 3 Fängen in Folge „3 in a row“ und +1 bis +5 Münzen (Serie endet, wenn einer entkommt).
+- Freunde sehen den Kampf (Präsenz fi Zustand 4: Schnur straff zum Fisch).
+- Nachtrag (Sisi: „it should be visible … how much I have to tap … in a fun way and easy to understand“): Statt des kleinen Balkens unter den Füßen erscheint beim Kampf eine Karte direkt über dem Kopf (#reelCard, HTML, Pixel-Stil, ganze Pixel, bleibt im Bild): oben die Größe („SMALL FISH“, „A FISH“, „BIG FISH!“ rot, „HUGE FISH!“; Stiefel: „SOMETHING HEAVY …“), groß die Zahl der noch nötigen Taps mit Finger-Symbol (Handy) bzw. Maus (Computer, „clicks“), die mit jedem Tap runterzählt und wieder hochgeht, wenn man aufhört; darunter die Restzeit als Balken (grün, gelb, rot) und „Tap fast before the time runs out“ / „Click fast (or Space) before the time runs out“. Zahl und Symbol hüpfen bei jedem Tap. Keine Sprechblase während des Kampfs.
+- Test-Hook window.__fishPh(); neue Journeys „D fishing“ / „P fishing“ (Teich antippen, Biss abwarten, Karte mit Zahl, zählt runter, schnelles Tippen fängt den Fisch).
+- Nachtrag (Sisi: „should look more subtle“, „this is not really aesthetic“): Die Karte ist weg. Stattdessen ein Schild wie ein Pflanzenname direkt über dem Kopf: „TAP ×21“ (Computer: „CLICK ×21“) in weißen Pixelbuchstaben mit dunklem Rand, gold bei großen Fischen, darunter ein dünner goldener Zeit-Balken wie der Wasserbalken (rot unter 30 %). Liegt in #world (gleiche Pixelgröße wie die Pflanzennamen, bewegt sich mit dem Garten).
+
+## 2026-12-01 Schnee ruhiger
+- Sisi (Screenshot bei echtem Schnee in München): „I don't like this snow, it looks weird“.
+- Vorher: rund W·H/380 Flocken (bei 685x457 etwa 820) als weiße 1x1- und 2x2-Quadrate, alle fast gleich hell, gezittert per sin(t+i). Wirkte wie Bildrauschen.
+- Jetzt (snowFlakes, einmal pro Bildgröße erzeugt): W·H/1100 Flocken in drei Tiefen. Hinten: blasse Einzelpixel, langsam (8–12 px/s). Mitte: hellere Einzelpixel (14–18 px/s). Vorne (etwa 8 %): kleines weiches Plus mit hellem Kern (21–25 px/s). Jede Flocke schwingt sanft auf ihrer eigenen Kurve und treibt leicht mit dem Wind.
+- Blind-Test „snow code 71“: Schwelle für bewegte Pixel 0,0012 statt 0,003 (weniger Flocken gewollt).
+
+## 2026-12-01 Sonnenblume mit echten Blütenblättern
+- Sisi: „die sieht ugly aus“, „das ist einfach ein Kreis“ (Sonnenblume in der Pflanzenwahl).
+- Der Kopf war eine gelbe Scheibe mit braunem Punkt, dazu eine zweite kleine Scheibe. Jetzt ein Kopf (sunHead, R 10): 12 spitze Blütenblätter (Rand R·0,66 + R·0,36·|cos 6a|^1,5), helle Spitzen, orange Ansatz, dunklere Lücken, brauner Samenkreis mit dunklen Körnern. Die zweite Blüte ist weg. Blätter jetzt spitz mit heller Oberkante. TOPS Stufe 4: 38. Varianten nebeneinander verglichen, die mit den klarsten Blättern genommen.
+
+## 2026-12-01 Speichern mit Prüfung in der Datenbank (save_doc_if)
+- Sisi: „ja“ (zur Prüfung direkt in der Datenbank gegen gleichzeitiges Speichern).
+- Spiel: makeWriter ruft für geschützte Dokumente (Garten privat, Bücherregal) zuerst die RPC save_doc_if(p_path, p_data, p_expect) auf: die Datenbank sperrt die Zeile, vergleicht den Stempel und schreibt in einem Schritt. Antwort {ok:false, saved} = jemand anderes war schneller, dann lädt das Spiel dessen Stand. Fehlt die Funktion (noch nicht eingespielt, Mock), nimmt das Spiel den bisherigen Weg (savedAt lesen, dann schreiben).
+- Tests: „D other device (db check)“ mit nachgebauter Funktion im Mock (window.__rpc.save_doc_if).
+- SQL, das Sisi im Supabase SQL Editor einspielt (keine persönlichen Daten; nicht als .sql-Datei im Repo):
+```sql
+create or replace function public.save_doc_if(p_path text, p_data jsonb, p_expect bigint)
+returns jsonb language plpgsql security invoker set search_path = public as $$
+declare cur_saved bigint;
+begin
+  select (data->>'saved')::numeric::bigint into cur_saved from docs where path = p_path for update;
+  if found then
+    if p_expect is not null and cur_saved is distinct from p_expect
+       and cur_saved is distinct from (p_data->>'saved')::numeric::bigint then
+      return jsonb_build_object('ok', false, 'saved', cur_saved);
+    end if;
+    update docs set data = p_data, updated_at = now() where path = p_path;
+  else
+    insert into docs (path, owner, data, updated_at) values (p_path, auth.uid(), p_data, now());
+  end if;
+  return jsonb_build_object('ok', true);
+end $$;
+revoke all on function public.save_doc_if(text, jsonb, bigint) from public, anon;
+grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticated;
+```
+- security invoker: die bestehenden Zeilenregeln gelten weiter (jeder schreibt nur eigene Zeilen).
+- Sisi hat save_doc_if eingespielt („Success. No rows returned“, 1 Dec 2026 18:00).
+- Absicherung: Gibt die Funktion einen Fehler zurück (egal welchen), speichert das Spiel für den Rest des Besuchs auf dem alten Weg weiter, statt gar nicht mehr zu speichern. Journey „D db check broken“.
+
+## 2026-12-01 Fehleranalyse Datenverlust und Absicherung aller Garten-Speicherwege
+- Sisi: „mach Fehleranalyse, finde heraus, woran es lag, geh sicher, dass es nicht nochmal vorkommt“.
+- Grundproblem: Der Garten wird als ganzes Dokument gespeichert, und bisher gewann, wessen `saved`-Zeit größer war (Uhrzeiten zweier Geräte). Drei Wege konnten so Neueres überschreiben:
+  1. Start: Speichern, bevor der Server-Garten gelesen war (heute ausgelöst durch das Stoppuhr-Aufräumen). Behoben mit bootSynced (vorheriger Eintrag).
+  2. Offener alter Tab oder zweites Gerät: speichert er etwas (Gießen, Münzen, „zuletzt online“ alle 10 min, Stoppuhr-Ende), schrieb er seinen alten Garten über den neueren. Der Abgleich lief nur alle 2 min und beim Zurückholen des Tabs.
+  3. Uhren: Geht eine Geräteuhr falsch, kann eine alte Kopie „neuer“ aussehen.
+- Neu: Jede Kopie merkt sich den Server-Stempel, auf dem sie beruht (gBase, pro Tab im Speicher und mit der Kopie in localStorage „garden-base“). Vor jedem Schreiben liest das Spiel nur den Stempel (bridge savedAt, select data->saved). Hat der Server einen anderen Stempel (jemand anderes hat gespeichert), wird nicht geschrieben, sondern dessen Garten geladen („Your garden changed on another device. This is the newest version.“). Was dieser Tab seitdem geändert hat, geht dann verloren, nie das vom anderen Gerät. Stempel werden nur auf Gleichheit verglichen, Uhren spielen keine Rolle mehr.
+- Start: Die Kopie im Browser gewinnt nur, wenn der Server noch ihren Stempel hat und sie Änderungen hat, die der Server nicht kennt (z. B. Seite geschlossen, bevor das Speichern ankam). Sonst gewinnt der Server. Abgleich (refreshFromRemote) nach derselben Regel.
+- Die öffentliche Kopie (gardens/<uid>) wird erst nach der privaten geschrieben.
+- Bücherregal: dieselbe Regel (bBase, „garden-books-base“), schreibt erst, nachdem das Regal vom Server gelesen wurde.
+- Fischeimer und Arcade-Bestwerte: beim Speichern mit dem Server zusammengeführt (höherer Wert gewinnt, Zahlen wachsen nur), damit kein Fang und kein Rekord verloren geht.
+- Neue Blind-Journeys: „D old copy“ (alte Kopie beim Start, langsamer Server) und „D other device“ (Garten anderswo gespeichert, dann hier gegossen). Beide schlagen mit dem alten Stand fehl und bestehen mit dem neuen.
+- Rest-Risiko: Zwischen Stempel-Lesen und Schreiben liegen Millisekunden; wer auf zwei Geräten genau gleichzeitig speichert, kann sich noch überschreiben. Ganz ausschließen ginge nur mit einer Prüfung in der Datenbank (SQL-Funktion), die Sisi einspielen müsste.
+
+## 2026-12-01 Fix: alte Kopie im Browser hat den Garten auf dem Server überschrieben (LAOZI war wieder da)
+- Sisi: „I think you accidentally brought back something from the compost (laozi), I didn't do it“.
+- Ursache (nachgestellt): Beim Start läuft das Spiel sofort mit der Kopie aus localStorage, während der Server-Garten noch lädt. Mein Stoppuhr-Aufräumen von heute (alte Sitzung ohne tab → foFinish → persist) hat in diesen ersten Sekunden gespeichert: saved bekam „jetzt“, und flushSave schrieb die alte Kopie (LAOZI noch als Pflanze) auf den Server. Danach galt die alte Kopie als neuer. Alles, was auf dem anderen Gerät seit dieser Kopie passiert war, wurde damit überschrieben.
+- Fix: bootSynced. Bis der Server-Garten gelesen ist, schreibt flushSave nichts und persist zählt saved nicht hoch; das Stoppuhr-Aufräumen wartet ebenfalls. Gilt für alles, was früh speichert, nicht nur die Stoppuhr.
+- Neue Blind-Journey „D old copy“: alte Kopie mit LAOZI und alter Stoppuhr im Browser, Server liest 1,5 s langsam; die Server-Kopie darf LAOZI nicht zurückbekommen. Schlägt mit dem alten Stand fehl, besteht mit dem neuen.
+- Für Sisi: LAOZI wieder kompostieren; prüfen, ob sonst etwas zurückgesprungen ist (Änderungen auf dem anderen Gerät seit dessen letzter Kopie). Wiederherstellen kann ich es nicht (kein Zugriff, keine Versionsgeschichte im Spiel).
+
+## 2026-12-01 Link mit Schloss, sieben neue verspielte Pflanzen, Pflanzenwahl ordentlicher
+- Sisi: „mach bei den Links so ein Schloss hin, dass man das auf privat stellen kann, sodass die andere Person den Link nicht sieht“. Neben dem Link-Feld ein Schloss (gleicher Stil wie das Pflanzen-Schloss). Zu = links[0].lk: der Link bleibt in der privaten Kopie, die öffentliche bekommt die Pflanze ohne ihn (pubPlant in writePub, auch url geleert). In der eigenen Ansicht hat der Link ein kleines Schloss und einen beigen Hintergrund. Standard: offen (wie bisher).
+- Sisi: „Lantern plant?? wenn ich über eine andere Pflanze hovere, ändert sich der Name nicht“, „arrange a little bit better and more plant options“, „be creative“, „a bit whimsical“.
+- Name unter der Auswahl folgt jetzt Maus/Fokus (grau), beim Verlassen wieder die gewählte (schwarz). Gewählt: volle Farbe und ein Strich darunter; der Rest etwas blasser.
+- Jede Pflanze hat ihren eigenen Ausschnitt, auf den Topf zentriert, Zellen unten bündig (grid auto-fill, min 62 px, 5 pro Reihe im Dialog).
+- Neue Arten (alle mit Stufen 2–4 im Garten, TOPS für die Beschriftung): Fairy toadstool (Fliegenpilz mit Tür und Baby-Pilz), Lollipop tree (Lutscher in Rosa, Mint, Zitrone), Cloud tree (Wolkenkrone, regnet auf sich selbst), Balloon flower (drei Ballons, wippen), Snap trap (Venusfliegenfalle, schnappt ab und zu zu), Crystal sprout (Kristalle mit Funkeln), Star bloom (leuchtender Stern, nachts wie die Laternenpflanze).
+- Nachtrag: Sisi „remove this line“ („Happy and hydrated. Not watered yet.“). Die Stimmungs- und Gieß-Zeile in der Pflanzenkarte ist weg (die Balken zeigen es). Nur bei Unkraut steht noch ein Satz („Untouched for 6 days: 2 weeds, flies.“), sonst ist #dMeta versteckt.
+
+## 2026-12-01 Ein Link pro Pflanze, Pflanzenwahl als Bilder
+- Sisi: „bei Link bitte nicht 2 Boxen“, „dieses Add link unnötig“, „man sollte nur einen Link einfügen können“, „bei Plant sollen auch nicht die eckigen Boxen hin, sondern ein echtes Bild der Pflanze im Endzustand, gut aligned“.
+- Link: ein einziges Feld (nur die Adresse, „https://“ wird ergänzt, wenn es fehlt; type=text, damit der Browser „kite.example.org“ nicht ablehnt). Beschriftung in der Ansicht: der alte Name, wenn die Adresse gleich blieb, sonst der Name der Seite (z. B. p99.de ↗). Pflanzen mit mehreren alten Links zeigen sie weiter; beim nächsten Speichern bleibt nur der im Feld.
+- Pflanzenwahl: die ausgewachsenen Pflanzen selbst (drawPlantTile mit 100 %, Blumen als drei Blüten auf einem Streifen Erde), alle auf denselben Ausschnitt geschnitten, damit Töpfe und Stiele auf einer Linie stehen; 4 Spalten, Pflanzen 2x, Blumen 3x. Gewählt: volle Farbe, der Rest blass; der Name steht klein darunter. role=radio mit Namen.
+- Wippe: bleibt man auf dem Weg nahe der Wippe hängen (Pfosten der Wäscheleine), setzt man sich trotzdem (unter Last im Test sonst wackelig).
+
+## 2026-12-01 Pflanze bearbeiten: längere Beschreibung, kein „Next step“
+- Sisi: „allow more space for text under description“, „next step field remove“.
+- Short description ist jetzt ein mitwachsendes Textfeld (bis 200 Zeichen statt 60, ein Absatz; Enter speichert).
+- „Next step“ ist weg: aus dem Formular, aus der Pflanzenansicht („Next step: …“) und aus dem Dashboard („Next: …“). Gespeicherte alte Einträge bleiben in den privaten Daten (nichts gelöscht), werden aber nicht mehr gezeigt und nicht mehr in die öffentliche Kopie geschrieben (notes:{}). Häkchen heißt jetzt „Visitors can see the work log“.
+- Hinweis an Sisi: Die öffentliche Kopie (gardens/<uid>) gibt die Datenbank ohne Login nicht heraus, nur angemeldete Spieler können sie lesen (geprüft mit dem publishable key).
+
+## 2026-12-01 Wippe für zwei
+- Sisi: „füge noch ne Wippe hinzu, die so funktioniert, dass wenn 2 Avatare drauf sitzen, man interaktiv miteinander wippen kann“.
+- Steht im unteren Garten rechts vom Weg, unter der Wäscheleine (WS x 190, y 466). Gelbes Brett mit roten Sitzen und Griffen auf einem kleinen Metallbock.
+- Antippen: der Avatar läuft zum nächsten freien Sitz und setzt sich (Seitenansicht, Hände am Griff; neue Pose drawAvatarSide o.seat). Wer unten ist, stößt sich ab (Wippe antippen oder Leertaste), dann geht das andere Ende runter; so wechselt man sich ab. Allein hüpft man nur kurz hoch und landet wieder. Aufprall mit Staubwölkchen und dumpfem Ton, beim Schwung lachen die beiden.
+- Gras antippen oder Pfeiltasten: absteigen. „Push“ eines Freundes schubst einen von der Wippe.
+- Sync: niemand „besitzt“ das Brett, alle rechnen dieselbe kleine Simulation. Präsenz ws:[Sitz, Zahl der Stöße, welches Ende unten ist]. Ein neuer Stoß eines Mitspielers wird nachgespielt; wer später dazukommt, übernimmt das untere Ende vom Reiter; sitzen zwei auf demselben Platz, behält ihn die kleinere ID.
+- Der Pfeilknopf oben („↓“ auf dem Handy) hat jetzt einen Namen für Screenreader („Down to the skills“ / „Up to the projects“).
+- Test-Hooks: window.__seesawSpot(), window.__ws(). Neue Blind-Journeys „D seesaw“ / „P seesaw“.
+
+## 2026-12-01 Chat: Feld unten zum Tippen, Fenster nur per CHAT-Knopf
+- Sisi: „Chatfenster sollte nicht automatisch kommen“, „unten kann man einfach tippen und abschicken“, „aber richtiges Chatbox-Fenster sollte man normal öffnen können … ähnlich wie die Karte … aber schon irgendwie visible“.
+- Das Eingabefeld steht wieder unten in der Mitte (Desktop 440 px, Handy volle Breite neben dem Knopf). Tippen und Enter schickt die Sprechblase, das Fenster bleibt zu. Enter im Garten springt ins Feld, Escape verlässt es.
+- Unten links ein lila CHAT-Knopf im Stil des MAP-Knopfs (Sprechblase, rote Zahl für ungelesene Nachrichten als Ecke oben rechts). Er öffnet und schließt das Fenster über sich (gleiche Aufroll-Animation wie die Karte). Handy: nur die Sprechblase, links im Feld-Streifen (unten links liegen dort schon „Only you“ und die Münzen).
+- Leeres Fenster: „Nothing said yet. Only this visit shows up here.“
+
+## 2026-12-01 Admin: aufgeräumte Tabelle mit Avatar-Gesichtern
+- Sisi: „structure this a little better“, „add small avatar face next to the name“.
+- Jede Zeile beginnt mit dem Kopf des Avatars (dieselben Pixel wie im Spiel, Vorderansicht mit Frisur, Accessoire und Hut, 18x18 auf 2x, grüner Rahmen). Ohne Avatar ein graues Fragezeichen.
+- Spalten jetzt: Gardener (Gesicht, Name, Tags, E-Mail darunter), Garden („4 projects, 1 skill“ und ein Pixel-Balken mit dem Fortschritt), From (Stadt, „lately …“), Last online, Visit als kleiner Pixel-Knopf. Die eigene E-Mail-Spalte ist weg.
+- Handy: nur Gardener und Last online; Stadt und Garten stehen unter dem Namen, „Visit“ als Link unter der Zeit (vorher ragte die Zeile aus der Karte).
+- Silkscreen nur noch in Vielfachen von 8 px (Überschrift 24, Zahlen 24, Spaltenköpfe und Tags 8), damit die Schrift scharf bleibt.
+
+## 2026-12-01 Stoppuhr startet nach dem Aufstehen bei 00:00, Chat klein unten links, Fix „179“
+- Sisi: „wenn ich Computer hier verlasse, soll beim nächsten Mal am Desk die Stoppuhr wieder bei 00:00 anfangen“. Aufstehen (weggehen, Häuschen verlassen, Seite schließen) beendet die Sitzung jetzt und trägt die Minuten ein (unter 1 min nichts, ohne Hinweis). Nächstes Hinsetzen: 00:00.
+- Fix „179“ auf dem Bildschirm: cleanFocus hat run.up nicht behalten. Nach einem Neuladen (z. B. „New version, tap to update“) wurde aus der Stoppuhr wieder der alte 3-h-Countdown, ab 100 min zeigt der Bildschirm nur Minuten. Jetzt behält cleanFocus up (immer 1, alte Countdowns zählen damit auch hoch) und die neue Tab-Kennung run.tab (sessionStorage, übersteht Neuladen im selben Tab).
+- Eine Sitzung, die nach dem Neuladen dieses Tabs (oder aus einer alten Version) noch läuft, ohne dass jemand sitzt, wird beendet. Gezählt bis zur letzten Sekunde im Sitzen (Herzschlag alle 2 s in localStorage garden-fo-hb, nur Zeitstempel). Läuft die Sitzung in einem anderen Tab oder Gerät, bleibt sie unangetastet.
+- Chat: Sisi „stört das nicht, wenn das Chatfenster so in der Mitte ist … ohne dass ein fettes Chatfenster die Sicht einschränkt“. Knopf und Fenster sitzen jetzt klein unten links (max. 330 px breit, Liste max. 210 px hoch), ohne Nachrichten nur Kopf und Eingabe. Platzhalter „Say something (only this visit)…“.
+
+## 2026-12-01 Konzentrationsmusik am Schreibtisch
+- Sisi: „da kommt komisches Rauschen, ich will Konzentrationsmusik zum Arbeiten“. Das Rauschen war der Regen (Amb 'rain'), dazu Plattenknistern und die Rausch-Drums (Hi-Hat/Snare aus Rauschen) der Lofi-Musik.
+- Beim Sitzen am Schreibtisch läuft jetzt eigene Fokusmusik: 62 BPM, kein Swing, keine Drums, kein Knistern, kein Regen. Weiche gehaltene Akkorde (je 2 Takte, langsam ein- und ausblendend), ein leises Arpeggio, warmer Bass, selten eine Melodienote. Gemessen: 0 Rausch-Quellen während der Sitzung. Steht man auf, kommt die normale Musik des Ortes zurück. Der Musik-Knopf gilt weiter.
+
+## 2026-12-01 Harte Pixel überall, Computer startet die Stoppuhr
+- „Mehr HD“: zwei Versuche verworfen (nicht live gegangen): feinere Avatar-Details auf halben Pixeln („Avatar sah davor besser aus“, „nicht mehr Feinheiten“) und eine Pixel-Glättung (Scale2x/EPX zweimal) über das ganze Bild („Glättung sieht kacke aus … mit Glättung würdest du den look zerstören“). Regel ab jetzt: keine Glättung, keine Filter, die harten Pixel sind der Look.
+- Was blieb: Auf Bildschirmen ohne Retina (dpr 1, Windows 125/150 %) hat der Browser den Garten weich skaliert (sharp-bilinear, wenn die ganze Zahl darunter mehr als 20 % zu klein gewesen wäre). Jetzt immer ganzzahlig und hart: dann die nächste ganze Zahl, solange die Breite passt (oben/unten scrollt die Welt ohnehin), im Häuschen die kleinere.
+- Sisi: „wenn ich mich an den Laptop setze, kommt das Dashboard raus? ich wollte ja nur diese Stoppuhr“. Tippen auf den Computer setzt dich jetzt hin und startet die Stoppuhr wie der Stuhl; das Dashboard ist ein Link auf der Fokus-Karte.
+
+## 2026-12-01 Wasserballon macht nass
+- Sisi: „wenn ich irgendwem mit nem Ballon Wasser abwerfe, soll sein Avatar kurz nass werden“. Bei Treffer (4 s, wie bisher myWetUntil / ghosts[id].wetUntil): Haare und Kleidung dunkler und leicht blau (wetLook, mix mit #1d3557 zu 30 %, gecacht pro look), glänzende Tropfen auf Kopf und Schultern, eine Pfütze unter den Füßen, die in der letzten Sekunde verblasst; die fallenden Tropfen gab es schon. Gilt für dich und für andere, auf jedem Bildschirm.
+
+## 2026-12-01 Chat als Fenster, nur dieser Besuch
+- Sisi: „pls have a real chatbox somewhere … like a chat fenster I can open and close … I don't want to see old chat from 10 days ago, only current session with someone“.
+- Unten in der Mitte statt der Eingabezeile ein kleiner Knopf „Chat“ (Pixel-Sprechblase, rote Zahl für ungelesene). Er öffnet ein Fenster: Kopf „Chat“ + „with André, …“ / „only you here“ + ×, Nachrichten (eigene rechts blau, andere links mit Namen, Uhrzeit), unten das Eingabefeld. Enter öffnet den Chat, Escape oder × schließt ihn. Nach dem Senden bleibt der Cursor im Feld. Sprechblasen über den Figuren bleiben.
+- Nur dieser Besuch: nichts wird mehr aus der Datenbank geladen oder dort gespeichert (window.__chatlog wird nicht mehr benutzt). Ortswechsel oder Neuladen leert den Chat. Alte Einträge in gardens/<uid>/x/chat bleiben liegen (Löschen nur mit Sisis OK).
+
+## 2026-12-01 Schreibtisch: Stoppuhr auf dem Computer, nur solange man sitzt
+- Sisi: „countdown should be on the computer“, „add seconds“, „I like that green“, „make sure time is well aligned“, „no dedicated project … just a generic timer“, „timer should only laufen as long as avatar sits on that chair“, „es soll von 00:01 starten und hochzählen statt timer“.
+- Jede Sitzung ist jetzt eine Stoppuhr (run.up=1, intern d=180 min als Obergrenze; foShow = vergangene Zeit). Hinsetzen startet sie ohne Projekt („Focus“), Aufstehen (weggehen, Häuschen verlassen, Seite schließen) pausiert, wieder Hinsetzen läuft weiter; nach über 30 min Pause wird die alte geloggt und eine neue startet. Keine Längen mehr auf der Karte, „Again“ nach der Pause entfällt.
+- Der Computer zeigt MM:SS in Grün (#7cf08a), 3x5-Ziffern, Bildschirm auf 21 px verbreitert und auf x 60 zentriert, 2 px Rand links und rechts; darunter ein Punkt, der jede Sekunde weiterwandert. Tasse links vom Monitor. Ab 100 min nur Minuten.
+- Die Zeitleiste oben ist für laufende Sitzungen weg (Titel im Browser-Tab zeigt die Zeit weiter); „fertig“ und Pause bleiben oben.
+- Sitzend Tippen auf Tisch oder Computer öffnet die Karte (Pause, Stop, Projekt wählen), ohne aufzustehen. Stop schließt die Karte und man steht auf.
+- Fix: Der Tipp, der eine Ansicht öffnet, darf keinen Knopf darin auslösen (Handy schickt den click nach dem Tipp hinterher; vorher wurde so ein Projekt-Chip gewählt, „NEW SEED“). Nur der click genau dieser Geste wird verworfen (mxDownT < _shownAt).
+- Arcade: einheitliche Beschreibungen, je ein kurzer Satz, kein „Your record“ mehr auf der Kachel.
+- Präsenz fo hat ein 4. Feld (up), Besucher sehen auch die Stoppuhr.
+
+## 2026-12-01 Admin: Stadt bei der Anmeldung (aus der IP)
+- Sisi: „can I see in admin portal from which city user signed up?“ und wählte „Guess it from the IP“.
+- Edge Function agents, neues kind 'geo' (vor der KI-Grenze, zählt nicht zum KI-Kontingent): IP aus x-forwarded-for, Abfrage bei ipapi.is (Deutschland, EU-Server, HTTPS, kostenlos bis 1000/Tag, kein Schlüssel), gespeichert werden nur Stadt, Region, Land in data/users/<OWNER>/geo/<uid> (owner = Sisi, also nur für sie lesbar). su = erster gesehener Ort (bei neuen Spielern: Anmeldung), wird nie überschrieben; c/cc = zuletzt. Höchstens einmal pro Woche (Server prüft, Gerät merkt es sich in localStorage).
+- Spiel (bridge.js whereFrom): ruft das 4 s nach dem Start auf, nur eingeloggt.
+- Admin: Spalte „City“ (Handy: unter dem Namen), „lately …“ wenn sich der Ort geändert hat.
+- Sisi muss functions/agents neu deployen. Bisherige Spieler bekommen ihre Stadt beim nächsten Besuch (das ist dann nicht der Anmeldeort). Hinweis in einer Datenschutzerklärung nötig, falls es eine gibt (im Repo keine gefunden).
+
+## 2026-12-01 Hinsetzen startet den Timer, × überall, gleich große Spielkacheln
+- Sisi: „ich will mich da erst hinsetzen können und dann soll automatisch ein Timer laufen“. Tippen auf den Schreibtisch: hinsetzen, und sofort läuft eine Fokus-Sitzung mit dem zuletzt benutzten Projekt und der letzten Länge (sonst neuestes Projekt, 25 min). Keine Karte vorher. Pausiert → Hinsetzen setzt fort. Die Karte kommt über Tippen auf die Zeit oben oder E am Tisch; dort lassen sich Projekt und Länge der laufenden Sitzung ändern, ohne neu zu starten (foRetarget, foSetLen).
+- Sisi: „stelle sicher, dass man einfach raus kann aus einer Ansicht … das gilt für jede Ansicht“. Jede .modal bekommt oben rechts ein × (sticky, bleibt beim Scrollen sichtbar), außer Ansichten mit eigenem × oben (Quiz, Vier gewinnt, Party-Spiele, Karten, Freundebuch, Arcade/Sun & Rain mit „Back“). Schließt über die eigene Funktion der Ansicht (MX_CLOSE) oder deren Close/Cancel-Knopf. Escape schließt alles, Tippen neben die Ansicht auch (nicht bei Spielen, damit man nicht aus Versehen rausfliegt). Der allererste Avatar hat kein ×. .askp scrollt jetzt, statt unten abgeschnitten zu sein.
+- Sisi: „jedes Game eine gleich große Kachel … Quiz ist gerade groß“. Quiz hat ein eigenes 48x30-Bild (Bühne, Fragezeichen, Buzzer), alle Kacheln gleich (grid-auto-rows:1fr); Desktop 3 Spalten, Handy eine Zeile pro Spiel.
+
+## 2026-12-01 Admin: genaue Zeit „zuletzt online“
+- Sisi: „i also want the exact time they were online last“. Spalte heißt jetzt „Last online“ und zeigt die genaue Zeit („Today 14:05“, „Yesterday 09:12“, „Sat 28 Nov 20:42“), darunter klein „3 h ago“. Grundlage: das Maximum aus seen (Spiel), updated_at des Gartens, saved und last_sign_in_at.
+- Das Spiel schreibt seen jetzt auch beim Verlassen (Tab versteckt oder geschlossen, höchstens einmal pro Minute), nicht nur alle 10 Minuten. Damit stimmt die Zeit auf die Minute.
+- „Online now“ (grün): die Admin-Seite hört im garden-lobby-Kanal mit, ohne sich selbst einzutragen.
+- Stadt bei der Anmeldung: noch nicht umgesetzt. Supabase kennt nur die IP; aus der IP eine Stadt zu machen bräuchte einen Geo-IP-Dienst (neue externe Stelle bekommt Nutzer-IPs, braucht Sisis OK und einen Hinweis in der Datenschutzerklärung) oder eine selbst gehostete Geo-Datenbank. Alternative ohne Tracking: Spieler geben ihre Stadt freiwillig an.
+
+## 2026-12-01 Kompost: alte Projekte ansehen, schärfere Schrift
+- Sisi: „i want to be able to click on old projects and see what they were about.“ Im Kompost ist jeder Name jetzt antippbar: Code, Name, Untertitel, das Warum, wie weit es gewachsen ist (Balken), gepflanzt/kompostiert, Notiz, Links und „What you did“ (letzte 8 Log-Einträge). „← All“ zurück, Replant auch dort. Besucher sehen Warum, Fortschritt und Daten (öffentliches compost-Feld hat jetzt why, progress, t), keine Notizen und Logs; gesperrte Einträge bleiben wie bisher unsichtbar.
+- Sisi: „achte darauf, dass die Schrift überall gut zu lesen und nicht verschwommen ist“. Silkscreen liegt auf einem 8er-Raster: alle Silkscreen-Größen kommen jetzt aus --skN, ein kleines Skript im head rastet sie so ein, dass jedes Schriftpixel ganze Bildschirmpixel trifft (dpr 2: 13→12, 10→12; dpr 3: 13→13,33; höchstens 22 % Abweichung, sonst bleibt die Größe). Sprechblasen, Namensschilder, Insel-Namen auf der Karte und das Münz-Popup werden auf ganze Pixel gesetzt statt mit translate(-50%).
+- Offen: auf dpr-1-Bildschirmen bleibt Silkscreen bei 11-13 px weich (8 oder 16 px wären zu weit weg). Pixelify Sans ist eine Kurvenschrift im Pixel-Look ohne festes Raster, sie bleibt leicht geglättet.
+
+## 2026-12-01 Ziffern nicht mehr zu dick
+- Sisi: „die Zahlen sind so dick, neben den Buchstaben sieht das nicht well aligned aus“. Ursache: PxNum (Jersey 10) hat nur eine Strichstärke; bei font-weight 600/700 hat der Browser eine fette Version dazugerechnet. @font-face hat jetzt font-weight:100 900, damit wird nichts mehr künstlich verdickt. Ziffern haben jetzt dieselbe Strichstärke wie die Buchstaben, überall im Spiel.
+
+## 2026-12-01 Fokus-Karte entschlackt
+- Sisi: „too much text, not user friendly“. Weg sind der Einleitungssatz, die Überschriften „What are you working on?“ und „How long?“, der Gieß-Hinweis (steht jetzt im Tooltip der Projekt-Chips), „Nothing yet today.“, „This week“ und der Knopf „Get up“.
+- Neu: Chips, darunter 15/25/50/90 min und ein breiter Start-Knopf. Eigene Eingabe nur noch über einen kleinen „+“-Chip. „Today“ erscheint nur, wenn es heute schon Sitzungen gab (höchstens 4). Dashboard als leiser Textlink, Close steht auch vom Tisch auf, solange keine Sitzung läuft.
+
+## 2026-12-01 Das ganze Spiel auf Englisch
+- Sisis Wunsch „make sure everything is in english … the whole game“: alle sichtbaren Texte englisch. Arcade-Menü, Vier gewinnt (Four in a Row), Galgenmännchen (englische Wörter, QWERTY, nur A-Z), Malen und Raten (Doodle Guess, englische Wörter und Bot-Zeichnungen), Stadt Land Fluss (City Country River), Party, Gruppen, Insel, Freundebuch, Münzen, Fische.
+- Quiz: alle 357 Fragen in 10 Kategorien übersetzt (Mixed, Geography, History, Nature & Animals, Science, Food & Drink, Film & Music, Sports & Games, Tech & Internet, Art & Books), Zahlen im englischen Format, Fakten unverändert. Oberfläche englisch.
+- Gedankenexperimente und Ökonomie-Insel: alle Texte, Hinweise, Quintessence/Context-Karten, Epochen (Ancient … Today), „next 1/3“. GX_HINT erkennt jetzt englische Anweisungen (Tap, Follow, Go, Watch, Stay, Swap, Use the sign, Open, Otherwise). next()-Präfixe passen zu den neuen Beschriftungen.
+- Datumsangaben überall en-GB („1 Dec“), auch wenn der Browser deutsch eingestellt ist.
+- Edge Function (functions/agents): Quiz-, Themen- und Buchbeschreibungs-Prompts auf Englisch, Schwierigkeit easy/medium/hard (alte deutsche Werte werden noch angenommen). Muss von Sisi neu deployt werden; bis dahin kommen eigene Quiz-Themen noch auf Deutsch.
+- Bleibt deutsch: Sisis eigene Bücher im Regal (echte Titel), Commit-Nachrichten.
+- Blind-Tests auf die englischen Texte umgestellt.
+
+## 2026-12-01 Sun & Rain (Koop-Plattformer, Idee wie Fireboy & Watergirl, eigene Figuren)
+- Neues Arcade-Spiel (10-coop.js): Sunny (kleine Sonne) und Drip (Regentropfen). Sunny stirbt im Wasser, Drip in Glut, Schlamm stoppt beide. Edelsteine je Figur, lila/türkise Druckplatten, Hebel, Aufzüge, Floß; beide müssen an ihrer Tür stehen. 3 Level (Morning Dew, The Long Pond, Root Cellar), 30x20 Kacheln à 8 px, HUD mit goldener Uhr (Ziffern aus Office Crush), Sterne (fertig, alle Edelsteine, unter Par), Bestzeiten lokal, Münzen über arcCoins.
+- Modi (Sisis Wahl „beides“): online zu zweit an eigenen Geräten, zwei an einer Tastatur (Sunny WAD, Drip Pfeile) bzw. zwei auf einem Tablet (zwei Knopfreihen), allein (Tab/⇄ wechselt). Handy: große ◀ ▶ ▲ Knöpfe unter dem Spiel.
+- Online: Gastgeber setzt Presence co {id,n,ph:'wait'} am Ort, andere sehen „Join Sisi“ (auch in der Arcade-Karte). Das Spiel selbst läuft auf einem eigenen Kanal co:<id> (bridge window.__co), damit schnelle Bewegungen den Ortskanal nicht belasten: jede Figur gehört ihrem Spieler (Zustand bei Tastenwechsel, alle 120 ms in Bewegung, 1 s im Stand), Gegenseite rechnet weiter (Dead Reckoning). Platten folgen beiden Figuren auf jedem Bildschirm, Hebel/Edelsteine als Ereignisse, ein Sturz startet das Level für beide neu, Gastgeber wählt das nächste Level.
+- Physik: 2 Unterschritte pro Frame, Sprung ~24 px (2 Kacheln hoch erreichbar, 3 nicht), kurzer Sprung beim frühen Loslassen, Coyote-Time und Sprungpuffer, 6-px-Stufe (aus Becken heraus), Mitfahren auf Plattformen. Levels per Simulation geprüft (Treppen, Becken überspringen, Aufzug, Hebel, Floß, Türen, Online-Sync mit zwei Tabs). Gehaltene Tasten überleben einen Neustart.
+- Mock: BroadcastChannel auch für co:-Kanäle. Blind-Test: Arcade bietet Sun & Rain, Menü, „Alone“ startet ein Level.
+
+## 2026-12-01 Pixelgenau auf jedem Gerät
+- Hauptbild: S = k/dpr mit ganzzahligem k (jedes Spielpixel exakt k x k Bildschirmpixel, nichts wird umgerechnet: keine Unschärfe, keine ungleich dicken Pixelreihen, kein Flimmern beim Scrollen). k = abgerundet, oder aufgerundet wenn dabei höchstens 3 Spielpixel am Rand fehlen (iPhone 13-15: k=5). Nur wenn das Bild dadurch mehr als 20 % kleiner würde (manche 1080p-/Windows-125-%-Bildschirme), bleibt das alte sharp-bilinear. Vorher wurde auf iPhone, MacBook Pro 14 und 1440p um 1,1-1,23 nächster Nachbar hochgezogen (Pixel 4 oder 5 Bildschirmpixel breit).
+- Häuschen mit eigenem Maßstab (sceneBox 228x218 + 56/112 CSS-px frei): füllt auf Laptop/iPad das Fenster (MacBook 14: 3 statt 2,44 CSS-px pro Pixel), Handy unverändert. Wechsel beim Betreten/Verlassen in frame(). Bildschirmwechsel (dpr) wird per matchMedia erkannt.
+- pxCanvas (01-core): kleine Pixelbilder in Menüs zeichnet der Code weiter klein, angezeigt wird eine Kopie in echter Bildschirmauflösung mit ganzzahligem k (Modi edge/tile/live). Eingesetzt bei Arcade-Karten, Freundebuch-Avataren, Spiegel/Kleiderschrank (war vorher verzerrt 48x74 auf 150x180), Quiz-Bühne und Ente, Aquarium, Fischen, Galgenmännchen-Blume, Malen, Party-Streifen, Shop, Insel-Karten, Porträts, Wimpel/Gras-Streifen. Arcade-Automat zeichnet direkt in Bildschirmauflösung (arcFit). Messung: 0 umgerechnete Canvas auf 2,625x, 1,25x und 2x.
+- Ruhige Kamera im Garten (Totzone 30-62 % der Höhe, camFor): der Titel wird beim Start nicht mehr oben abgeschnitten (iPad, Laptops).
+- Test-Hooks window.__room/__isle (Bildschirmpunkt aus Raum-/Inselkoordinaten), weil Häuschen und Insel ihren Maßstab je Gerät ändern.
+
+## 2026-12-01 Arcade: Office Crush
+- Neues Automatenspiel nach Sisis Wunsch (Idee wie „Office Kissing“, aber eigene Grafik, eigene Figuren, eigener Name): Gedrückt halten (Maus, Finger, Leertaste) = zur Crush rüberlehnen und küssen, loslassen bevor der Chef schaut. Arbeitstag 9:00-17:00 an der Wanduhr (80 s). Love-Level (5 Herzen) füllt sich beim Küssen am Stück und multipliziert die Punkte (alle 0,5 s +Level), sinkt beim Arbeiten. Feierabend = +20.
+- Chef: telefoniert mit Sprechblase abgewandt (sicher), dreht erst den Stuhl (Seitenansicht = Warnung, 0,9 s morgens bis 0,5 s abends), dann schaut er; Telefon klingelt, er dreht sich weg. Später: Fake-Drehungen und kurze Blicke mitten im Anruf. Ab ca. 11:40 läuft eine Praktikantin mit Kaffee vorne vorbei (sieht euch ab der Mitte). Bot-Test: mit 0,3 s Reaktion schafft man den Tag immer, mit 0,4 s meist nicht mehr am Ende.
+- Du sitzt mit deinem eigenen Avatar am Schreibtisch, die Crush ist eine von fünf gezeichneten Kolleginnen/Kollegen. Score-Leiste nach Sisis Vorlage: schwarz, „score“ blau, rosa Pixelherz, goldene Ziffern mit dunkelrotem Rand (alles eigene Pixelbuchstaben).
+- Arcade-Rahmen: arcHold (gedrückt halten), Spiele mit eigener Leiste (ownHud), ohne Platsch-Ton am Ende (quiet). Bestenliste unter Freunden wie bei den anderen (Schlüssel „crush“).
+
+## 2026-12-01 Fokus-Schreibtisch (Idee: Lofumi)
+- Im eigenen Häuschen steht ein Stuhl mit rosa Kissen vor dem Schreibtisch. Tippen auf den Tisch (oder E): man setzt sich (Rücken zum Raum, Kopf und Schultern über der Lehne) und die Karte „Focus“ geht auf: woran (Projekte/Skills als Chips, Read/Write/Study, eigenes Wort), wie lange (15/25/50/90), Start; darunter „Today“ (von–bis, was, Minuten, Summe) und „This week“. Tippen auf den Bildschirm öffnet weiter das Dashboard (man setzt sich dazu). Gäste öffnen am Tisch wie bisher das Dashboard des Gastgebers.
+- Timer oben (Handy unter der Leiste, Desktop in der Mitte der Leiste): große Ziffern, Label, Pause/Stop als Pixel-Icons; Tab-Titel zeigt die Restzeit. Ende: Glöckchen, „25 min done. Time for a little break.“, Pause 5-15 min (d/5), danach „Again“. Läuft über Zeitstempel weiter (anderer Tab, Reload, Handy und Laptop teilen die Sitzung); ein setTimeout ab dem Start-Tipp trifft das Ende auch im Hintergrund-Tab.
+- Eine Sitzung ab 10 Minuten auf einem Projekt gießt es wie Loggen von Hand (Log-Zeile „Focus, 25 min“, +4 %, Münzen des Tages). Früh stoppen loggt die bisherigen Minuten.
+- Musik: eigene ruhige „focus“-Stimmung plus leiser Regen, läuft im Hintergrund-Tab weiter, solange der Timer läuft (Scheduler plant dann 1,4 s voraus). Bildschirm am Schreibtisch zeigt Restminuten + Balken, daneben eine dampfende Tasse.
+- Daten: home.fo (log, run, last) nur im privaten Garten-Dokument, nie in gardens/<uid>. Live-Presence nur dk (sitzt) und fo [Ende, Dauer, Rest], kein Label: Besucher sehen dich sitzen und die Minuten auf dem Bildschirm.
+- Nebenbei: Sonnenstrahl vom Fenster lief rechts aus dem Raum (grauer Keil), jetzt abgeschnitten.
+- Blind-Test: Gast-Tisch = Dashboard, eigener Tisch = Focus, Start zeigt Timer, Stop ohne Minuten loggt nichts.
+
+## 2026-12-01 Handy wieder scharf
+- Safari macht jedes Verkleinern weich, auch mit pixelated. Auf dichten Displays (>= 3,5 Bildschirmpixel pro Spielpixel, also Handys und Retina-Macs) und bei fast ganzzahligem Maßstab: present() vergrößert nur noch ganzzahlig nach unten gerundet (outK=floor), der Browser vergrößert den Rest mit nearest neighbour (image-rendering pixelated), nie verkleinern. Nur bei niedriger Dichte (z. B. 1x-Monitor mit 2,27) bleibt der weiche Zwischenschritt.
+
+## 2026-12-01 Weltkarte, keine Kreisblende
+- MAP-Knopf öffnet jetzt eine gezeichnete Pixel-Weltkarte (07-worldmap.js, 240x150 Spielpixel, ganzzahlig vergrößert): Festland mit Garten (Zaun, Häuschen, Brunnen, Beete), Berge, Wälder, Wege, Steg mit Boot und Bootsroute zur Idea Island (Leuchtturm blinkt), Baustellen „9 to 5“ und „Cinema“ (soon). Namensschilder sind Buttons, beim Hover/Fokus hüpft ein Pfeil; aktueller Ort dunkel mit „you“; Leute-Zähler. Das alte Mini-Menü ist aus. Labels englisch (Sisi will alles auf Englisch, Rest folgt).
+- Schwarze Kreisblende beim Ortswechsel entfernt (irisOpen leer). Die Bootsfahrt-Abblende bleibt.
+- Blind-Test „menu“ auf die Karte umgestellt (Garden, Idea Island).
+
+## 2026-12-01 Runde Sterne, bessere Fiction-Regel
+- Sterne im Stil von Sisis Vorlage (eigene Form, 12x11): dunkelbraune Kontur, Gold, Glanz oben links, warmer Schatten unten; leere blass. Regal 1x (64 px Reihe), Buchansicht 2x.
+- Fiction-Regel umgedreht: Non-fiction nur bei klaren Sachbuch-Subjects (Psychologie, Business ...), sonst Fiction (The Family Experiment, Geschlossene Gesellschaft waren falsch). bk.fv Regelversion: automatisch einsortierte Bücher werden neu eingeordnet, von Hand gesetzte (fm) nie.
+
+## 2026-12-01 Sterne neu
+- Bewertung: fünf 11x11-Pixelsterne (9x9-Stern mit 1-px-Tintenkontur, leere Sterne zart creme), frei mittig unter dem Buch unter dem Regalbrett, kein Etikett mehr. Read-Regale mit mehr Abstand (--gp 46px). Gleicher Stern in der Buchansicht (22 px).
+- Pixelify-Sans-Ligatur „fi“ sah aus wie „A“ (Non-Action): Ligaturen global aus.
+
+## 2026-12-01 Gelesen: Fiction / Non-fiction
+- Read ist in zwei Regale geteilt (Fiction, Non-fiction). bk.fi 1/2 aus Open-Library-Subjects (nur Titel+Autor gesendet, wie bei Covern), nichts gefunden = Fiction; bk.fm = von Hand gesetzt, wird nie überschrieben. Ändern: Buch ins andere Regal ziehen oder in der Buchansicht umschalten. Keine Verbindung: später erneut versuchen.
+
+## 2026-12-01 Bewertung als Regal-Etikett
+- Bewertungs-Schild neu: kleines Walnuss-Etikett (36x9 px) vorne auf dem Regalbrett mittig unter dem Buch, fünf 5x5-Pixelsterne (gefüllt = Bewertung, Rest dunkel), keine Ziffer/Schrift. Ganze Pixel (Buchbreite 72/60, Etikett 36), bleibt beim Anheben des Buchs auf dem Brett.
+- Gezeichnete Cover: Titel in ganzen Pixelgrößen (11/10 px, bis 7), schrumpfen bis kein Wort mehr umbricht (vorher „Almanac k“ auf dem Handy).
+- Blind-Suite mit WORKERS=3 (CLAUDE.md): present() kostet im GPU-losen Testbrowser 2-4 ms pro Frame, mit 4 parallelen Browsern wurden zeitkritische Reisen (Karte -> Insel) wackelig.
+
+## 2026-12-01 Bewertungs-Schilder, Handy-Check
+- Bewertung im Regal: Stern + Ziffer als Pixelgrafik (SVG-Maske, 2x2-px-Blöcke, Klassen .tg.r1-.r5), scharf auf jedem Bildschirm; alle Schilder unten rechts am Buch auf dem Regalbrett, dadurch auf einer Linie.
+- Handy-Check (390x844, 360x740): Garten, Häuschen, Regal, Freundebuch, Ideen-Insel, Gedankenexperiment-Insel, Höhle, Karte. Gedankenexperiment-Insel rx 96 (war 108, rechts abgeschnitten, Handys sind ~240 Spielpixel breit), Orte nachgerückt; Titel-Banner unter 400 px kleiner, damit lange Namen nicht abgeschnitten werden.
+
+## 2026-12-01 Schärfe richtig gemacht, klare Ziffern
+- Ganzzahliges S (vorher heute) hat auf manchen Fenstern das Bild vergrößert und oben/unten abgeschnitten: zurück zu S=min(vw/CW,vh/CH). Stattdessen „sharp bilinear“ wie bei Emulatoren: Spiel wird in cvs (1 px = 1 Spielpixel, unsichtbar, nimmt weiter Klicks an) gezeichnet und jedes Frame per present() in #cOut ganzzahlig vergrößert (outK=ceil(S*dpr)); der Browser verkleinert nur noch minimal weich auf exakte Fenstergröße. Gleich große Pixel, passt genau ins Fenster.
+- Pixelify Sans zeichnet 2 und 5 fast wie S: Ziffern 0-9 kommen jetzt aus fonts/pxnum.woff2 (Jersey 10, OFL, nur Ziffern, 3 KB, selbst gehostet), Familie PxNum vor "Pixelify Sans" in allen font-family, size-adjust 125 % (16 px Text = 20 px Ziffern = pixelgenau).
+- Bewertungs-Badge im Regal: PxNum 8 px + gezeichneter Pixelstern; Sterne in der Buchansicht als Pixelsterne statt ★/☆.
+- Freundessuche: ab 3 Zeichen auch Teiltreffer (Benutzername beginnt so, Gartenname enthält es), serverseitig; Freundebuch-Formular kürzer („Einladen“, „Einstellungen“ in einer Zeile).
+
+## 2026-12-01 Laufen per Dead Reckoning, Räume mit Obergrenze
+- Supabase zählt laut Doku jedes an einen Client gelieferte Event; Fan-out zählt also. Darum: Sender schickt Position + Geschwindigkeit (vx, vy in px/s) nur bei Richtungs-/Tempowechsel (>10° oder >15 %), Start/Stopp und etwa 1x/s auf geradem Weg; Empfänger rechnet weiter (max. 1,25 s) und glättet Korrekturen (150 ms) statt zu springen. 5 s Zickzack-Laufen: 15-17 Nachrichten (vorher 61), Stehen: 0.
+- ROOM_CAP 25 pro Raum-Kanal: ist ein Ort voll, wird 'live:<ort>#2' usw. geöffnet; Freunde und der Gastgeber werden bevorzugt in denselben Raum gelegt (window.__liveFriends). Lobby-Presence trägt dafür r (Raum).
+- Lasttest (test/live/crowd.py): 100 simulierte Mitspieler in einem Raum zeichnen flüssig (60 fps, p95 24 ms). test/live/two_players.py prüft Sichtbarkeit, Flüssigkeit, Chat-Blase, Ortswechsel, Besuch.
+
+## 2026-12-01 Gartenliste skaliert
+- Kein postgres_changes-Listener mehr auf der ganzen docs-Tabelle (jede Speicherung lud bei allen Spielern bis zu 1000 Gärten neu; außerdem war die Liste auf 60 Gärten begrenzt, die Freundessuche fand ab 60 Spielern nicht mehr alle).
+- window.__gardens: relevant(ids) lädt nur eigenen Garten, Freunde, Leute mit mir in fr (Anfragen), Owner, besuchten Garten, Einladung und bis zu 30 gelistete Gärten. find(q) sucht Benutzername/Name serverseitig (ilike Präfix), handleFree(h) prüft Benutzernamen in der Datenbank.
+- Aktualisierung: alle 60 s + beim Zurückkehren in den Tab; ein Host-Save schickt 'doc' in den Raum-Kanal (Besucher laden nur diesen einen Garten neu); eine Freundschaftsanfrage schickt 'ping' über die Lobby an die Person.
+- Ideen in einer Abfrage statt einer pro Garten; Chat lädt nur Chat-Docs mit Nachrichten in diesem Garten (contains), Insel und Vier-gewinnt begrenzt und nach Aktualität sortiert.
+- Tipp für später (Sisi, SQL-Editor): ein GIN-Index auf docs.data beschleunigt die contains-Abfragen, ab ein paar tausend Zeilen sinnvoll.
+
+## 2026-12-01 Live-Sync skaliert (Kanal pro Ort)
+- Statt eines globalen Kanals 'garden-live': Lobby-Kanal 'garden-lobby' (Presence nur {u,s,g,arc}: wer ist online und wo, Update max. alle 2 s und nur bei Ortswechsel/Arcade-Runde) und ein Raum-Kanal pro Ort 'live:<gardenKey>'.
+- Bewegung: partielle Broadcasts (nur FAST-Felder) max. ~8/s und nur während man läuft; Start/Stopp sofort; Stehen sendet nichts. Vollständiger Zustand per Broadcast nur bei langsamen Änderungen (Spielzüge, Chat, Look) und für Neuankömmlinge. Presence-Track max. 1/s, kein Herzschlag mehr.
+- Empfänger: Wiedergabe mindestens 210 ms hinter dem Sender (statt 120), damit 8 Hz ohne Stocken interpolieren. Partielle Updates werden auf den letzten vollständigen Stand gelegt.
+- fi/il/ap werden beim Enden gelöscht statt alt stehen zu bleiben.
+- Test-Mock: Kanäle sprechen über BroadcastChannel wirklich zwischen Tabs; window.__rt zählt Nachrichten. /tmp-Skript mp.py: zwei Spieler, vorher 61 Nachrichten beim 5-s-Laufen + Herzschlag, jetzt 37 und im Stehen 0, keine Stockungen.
+
+## 2026-12-01 Größere Inseln, schnellere Buchcover
+- Gedankenexperiment-Insel größer (rx 108, ry 76), Orte im Ring um einen freien Platz; vom Steg läuft man nicht mehr in Schrödingers Kiste. Ökonomie-Insel ebenfalls größer.
+- Buchcover: im Regal wieder -M (scharf genug auf Retina, viel schneller), Vorladen im Hintergrund sobald die Bücher bekannt sind (eigene beim Start, fremde beim Betreten des Häuschens), schon geladene Cover erscheinen sofort, während des Ladens ein ruhiger leerer Umschlag statt erst des erfundenen Covers.
+
+## 2026-12-01 Kein Häuschen-Banner
+- Beim Betreten des Häuschens erscheint kein Titel-Banner mehr (Sisis Wunsch).
+
+## 2026-12-01 Schärfe und Schrift
+- Canvas skaliert jetzt immer ganzzahlig in echten Bildschirmpixeln (S = k/dpr), dadurch keine ungleich breiten Pixel mehr; auf Retina sind Spielpixel exakt 2x/3x/4x.
+- Buchcover im Regal laden auf Retina die große Version (-L).
+- „+ Freund hinzufügen“ ist jetzt ein Pixel-Button wie die anderen (Pixelify Sans, Tinte-Rahmen, harter Schatten). Global: button/input/select/textarea erben die Spielschrift.
+- Blind-Test: Klick auf den Steg in die Stegmitte verschoben (Geometrie hängt von S ab).
 
 ## 2026-11-30
 - Built: thought experiment islands (7 philosophy, 3 economics) with arrow guidance, tap or space for the
@@ -68,355 +443,3 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
-
-## 2026-12-01 Schärfe und Schrift
-- Canvas skaliert jetzt immer ganzzahlig in echten Bildschirmpixeln (S = k/dpr), dadurch keine ungleich breiten Pixel mehr; auf Retina sind Spielpixel exakt 2x/3x/4x.
-- Buchcover im Regal laden auf Retina die große Version (-L).
-- „+ Freund hinzufügen“ ist jetzt ein Pixel-Button wie die anderen (Pixelify Sans, Tinte-Rahmen, harter Schatten). Global: button/input/select/textarea erben die Spielschrift.
-- Blind-Test: Klick auf den Steg in die Stegmitte verschoben (Geometrie hängt von S ab).
-
-## 2026-12-01 Kein Häuschen-Banner
-- Beim Betreten des Häuschens erscheint kein Titel-Banner mehr (Sisis Wunsch).
-
-## 2026-12-01 Größere Inseln, schnellere Buchcover
-- Gedankenexperiment-Insel größer (rx 108, ry 76), Orte im Ring um einen freien Platz; vom Steg läuft man nicht mehr in Schrödingers Kiste. Ökonomie-Insel ebenfalls größer.
-- Buchcover: im Regal wieder -M (scharf genug auf Retina, viel schneller), Vorladen im Hintergrund sobald die Bücher bekannt sind (eigene beim Start, fremde beim Betreten des Häuschens), schon geladene Cover erscheinen sofort, während des Ladens ein ruhiger leerer Umschlag statt erst des erfundenen Covers.
-
-## 2026-12-01 Live-Sync skaliert (Kanal pro Ort)
-- Statt eines globalen Kanals 'garden-live': Lobby-Kanal 'garden-lobby' (Presence nur {u,s,g,arc}: wer ist online und wo, Update max. alle 2 s und nur bei Ortswechsel/Arcade-Runde) und ein Raum-Kanal pro Ort 'live:<gardenKey>'.
-- Bewegung: partielle Broadcasts (nur FAST-Felder) max. ~8/s und nur während man läuft; Start/Stopp sofort; Stehen sendet nichts. Vollständiger Zustand per Broadcast nur bei langsamen Änderungen (Spielzüge, Chat, Look) und für Neuankömmlinge. Presence-Track max. 1/s, kein Herzschlag mehr.
-- Empfänger: Wiedergabe mindestens 210 ms hinter dem Sender (statt 120), damit 8 Hz ohne Stocken interpolieren. Partielle Updates werden auf den letzten vollständigen Stand gelegt.
-- fi/il/ap werden beim Enden gelöscht statt alt stehen zu bleiben.
-- Test-Mock: Kanäle sprechen über BroadcastChannel wirklich zwischen Tabs; window.__rt zählt Nachrichten. /tmp-Skript mp.py: zwei Spieler, vorher 61 Nachrichten beim 5-s-Laufen + Herzschlag, jetzt 37 und im Stehen 0, keine Stockungen.
-
-## 2026-12-01 Gartenliste skaliert
-- Kein postgres_changes-Listener mehr auf der ganzen docs-Tabelle (jede Speicherung lud bei allen Spielern bis zu 1000 Gärten neu; außerdem war die Liste auf 60 Gärten begrenzt, die Freundessuche fand ab 60 Spielern nicht mehr alle).
-- window.__gardens: relevant(ids) lädt nur eigenen Garten, Freunde, Leute mit mir in fr (Anfragen), Owner, besuchten Garten, Einladung und bis zu 30 gelistete Gärten. find(q) sucht Benutzername/Name serverseitig (ilike Präfix), handleFree(h) prüft Benutzernamen in der Datenbank.
-- Aktualisierung: alle 60 s + beim Zurückkehren in den Tab; ein Host-Save schickt 'doc' in den Raum-Kanal (Besucher laden nur diesen einen Garten neu); eine Freundschaftsanfrage schickt 'ping' über die Lobby an die Person.
-- Ideen in einer Abfrage statt einer pro Garten; Chat lädt nur Chat-Docs mit Nachrichten in diesem Garten (contains), Insel und Vier-gewinnt begrenzt und nach Aktualität sortiert.
-- Tipp für später (Sisi, SQL-Editor): ein GIN-Index auf docs.data beschleunigt die contains-Abfragen, ab ein paar tausend Zeilen sinnvoll.
-
-## 2026-12-01 Laufen per Dead Reckoning, Räume mit Obergrenze
-- Supabase zählt laut Doku jedes an einen Client gelieferte Event; Fan-out zählt also. Darum: Sender schickt Position + Geschwindigkeit (vx, vy in px/s) nur bei Richtungs-/Tempowechsel (>10° oder >15 %), Start/Stopp und etwa 1x/s auf geradem Weg; Empfänger rechnet weiter (max. 1,25 s) und glättet Korrekturen (150 ms) statt zu springen. 5 s Zickzack-Laufen: 15-17 Nachrichten (vorher 61), Stehen: 0.
-- ROOM_CAP 25 pro Raum-Kanal: ist ein Ort voll, wird 'live:<ort>#2' usw. geöffnet; Freunde und der Gastgeber werden bevorzugt in denselben Raum gelegt (window.__liveFriends). Lobby-Presence trägt dafür r (Raum).
-- Lasttest (test/live/crowd.py): 100 simulierte Mitspieler in einem Raum zeichnen flüssig (60 fps, p95 24 ms). test/live/two_players.py prüft Sichtbarkeit, Flüssigkeit, Chat-Blase, Ortswechsel, Besuch.
-
-## 2026-12-01 Schärfe richtig gemacht, klare Ziffern
-- Ganzzahliges S (vorher heute) hat auf manchen Fenstern das Bild vergrößert und oben/unten abgeschnitten: zurück zu S=min(vw/CW,vh/CH). Stattdessen „sharp bilinear“ wie bei Emulatoren: Spiel wird in cvs (1 px = 1 Spielpixel, unsichtbar, nimmt weiter Klicks an) gezeichnet und jedes Frame per present() in #cOut ganzzahlig vergrößert (outK=ceil(S*dpr)); der Browser verkleinert nur noch minimal weich auf exakte Fenstergröße. Gleich große Pixel, passt genau ins Fenster.
-- Pixelify Sans zeichnet 2 und 5 fast wie S: Ziffern 0-9 kommen jetzt aus fonts/pxnum.woff2 (Jersey 10, OFL, nur Ziffern, 3 KB, selbst gehostet), Familie PxNum vor "Pixelify Sans" in allen font-family, size-adjust 125 % (16 px Text = 20 px Ziffern = pixelgenau).
-- Bewertungs-Badge im Regal: PxNum 8 px + gezeichneter Pixelstern; Sterne in der Buchansicht als Pixelsterne statt ★/☆.
-- Freundessuche: ab 3 Zeichen auch Teiltreffer (Benutzername beginnt so, Gartenname enthält es), serverseitig; Freundebuch-Formular kürzer („Einladen“, „Einstellungen“ in einer Zeile).
-
-## 2026-12-01 Bewertungs-Schilder, Handy-Check
-- Bewertung im Regal: Stern + Ziffer als Pixelgrafik (SVG-Maske, 2x2-px-Blöcke, Klassen .tg.r1-.r5), scharf auf jedem Bildschirm; alle Schilder unten rechts am Buch auf dem Regalbrett, dadurch auf einer Linie.
-- Handy-Check (390x844, 360x740): Garten, Häuschen, Regal, Freundebuch, Ideen-Insel, Gedankenexperiment-Insel, Höhle, Karte. Gedankenexperiment-Insel rx 96 (war 108, rechts abgeschnitten, Handys sind ~240 Spielpixel breit), Orte nachgerückt; Titel-Banner unter 400 px kleiner, damit lange Namen nicht abgeschnitten werden.
-
-## 2026-12-01 Bewertung als Regal-Etikett
-- Bewertungs-Schild neu: kleines Walnuss-Etikett (36x9 px) vorne auf dem Regalbrett mittig unter dem Buch, fünf 5x5-Pixelsterne (gefüllt = Bewertung, Rest dunkel), keine Ziffer/Schrift. Ganze Pixel (Buchbreite 72/60, Etikett 36), bleibt beim Anheben des Buchs auf dem Brett.
-- Gezeichnete Cover: Titel in ganzen Pixelgrößen (11/10 px, bis 7), schrumpfen bis kein Wort mehr umbricht (vorher „Almanac k“ auf dem Handy).
-- Blind-Suite mit WORKERS=3 (CLAUDE.md): present() kostet im GPU-losen Testbrowser 2-4 ms pro Frame, mit 4 parallelen Browsern wurden zeitkritische Reisen (Karte -> Insel) wackelig.
-
-## 2026-12-01 Gelesen: Fiction / Non-fiction
-- Read ist in zwei Regale geteilt (Fiction, Non-fiction). bk.fi 1/2 aus Open-Library-Subjects (nur Titel+Autor gesendet, wie bei Covern), nichts gefunden = Fiction; bk.fm = von Hand gesetzt, wird nie überschrieben. Ändern: Buch ins andere Regal ziehen oder in der Buchansicht umschalten. Keine Verbindung: später erneut versuchen.
-
-## 2026-12-01 Sterne neu
-- Bewertung: fünf 11x11-Pixelsterne (9x9-Stern mit 1-px-Tintenkontur, leere Sterne zart creme), frei mittig unter dem Buch unter dem Regalbrett, kein Etikett mehr. Read-Regale mit mehr Abstand (--gp 46px). Gleicher Stern in der Buchansicht (22 px).
-- Pixelify-Sans-Ligatur „fi“ sah aus wie „A“ (Non-Action): Ligaturen global aus.
-
-## 2026-12-01 Runde Sterne, bessere Fiction-Regel
-- Sterne im Stil von Sisis Vorlage (eigene Form, 12x11): dunkelbraune Kontur, Gold, Glanz oben links, warmer Schatten unten; leere blass. Regal 1x (64 px Reihe), Buchansicht 2x.
-- Fiction-Regel umgedreht: Non-fiction nur bei klaren Sachbuch-Subjects (Psychologie, Business ...), sonst Fiction (The Family Experiment, Geschlossene Gesellschaft waren falsch). bk.fv Regelversion: automatisch einsortierte Bücher werden neu eingeordnet, von Hand gesetzte (fm) nie.
-
-## 2026-12-01 Weltkarte, keine Kreisblende
-- MAP-Knopf öffnet jetzt eine gezeichnete Pixel-Weltkarte (07-worldmap.js, 240x150 Spielpixel, ganzzahlig vergrößert): Festland mit Garten (Zaun, Häuschen, Brunnen, Beete), Berge, Wälder, Wege, Steg mit Boot und Bootsroute zur Idea Island (Leuchtturm blinkt), Baustellen „9 to 5“ und „Cinema“ (soon). Namensschilder sind Buttons, beim Hover/Fokus hüpft ein Pfeil; aktueller Ort dunkel mit „you“; Leute-Zähler. Das alte Mini-Menü ist aus. Labels englisch (Sisi will alles auf Englisch, Rest folgt).
-- Schwarze Kreisblende beim Ortswechsel entfernt (irisOpen leer). Die Bootsfahrt-Abblende bleibt.
-- Blind-Test „menu“ auf die Karte umgestellt (Garden, Idea Island).
-
-## 2026-12-01 Handy wieder scharf
-- Safari macht jedes Verkleinern weich, auch mit pixelated. Auf dichten Displays (>= 3,5 Bildschirmpixel pro Spielpixel, also Handys und Retina-Macs) und bei fast ganzzahligem Maßstab: present() vergrößert nur noch ganzzahlig nach unten gerundet (outK=floor), der Browser vergrößert den Rest mit nearest neighbour (image-rendering pixelated), nie verkleinern. Nur bei niedriger Dichte (z. B. 1x-Monitor mit 2,27) bleibt der weiche Zwischenschritt.
-
-## 2026-12-01 Fokus-Schreibtisch (Idee: Lofumi)
-- Im eigenen Häuschen steht ein Stuhl mit rosa Kissen vor dem Schreibtisch. Tippen auf den Tisch (oder E): man setzt sich (Rücken zum Raum, Kopf und Schultern über der Lehne) und die Karte „Focus“ geht auf: woran (Projekte/Skills als Chips, Read/Write/Study, eigenes Wort), wie lange (15/25/50/90), Start; darunter „Today“ (von–bis, was, Minuten, Summe) und „This week“. Tippen auf den Bildschirm öffnet weiter das Dashboard (man setzt sich dazu). Gäste öffnen am Tisch wie bisher das Dashboard des Gastgebers.
-- Timer oben (Handy unter der Leiste, Desktop in der Mitte der Leiste): große Ziffern, Label, Pause/Stop als Pixel-Icons; Tab-Titel zeigt die Restzeit. Ende: Glöckchen, „25 min done. Time for a little break.“, Pause 5-15 min (d/5), danach „Again“. Läuft über Zeitstempel weiter (anderer Tab, Reload, Handy und Laptop teilen die Sitzung); ein setTimeout ab dem Start-Tipp trifft das Ende auch im Hintergrund-Tab.
-- Eine Sitzung ab 10 Minuten auf einem Projekt gießt es wie Loggen von Hand (Log-Zeile „Focus, 25 min“, +4 %, Münzen des Tages). Früh stoppen loggt die bisherigen Minuten.
-- Musik: eigene ruhige „focus“-Stimmung plus leiser Regen, läuft im Hintergrund-Tab weiter, solange der Timer läuft (Scheduler plant dann 1,4 s voraus). Bildschirm am Schreibtisch zeigt Restminuten + Balken, daneben eine dampfende Tasse.
-- Daten: home.fo (log, run, last) nur im privaten Garten-Dokument, nie in gardens/<uid>. Live-Presence nur dk (sitzt) und fo [Ende, Dauer, Rest], kein Label: Besucher sehen dich sitzen und die Minuten auf dem Bildschirm.
-- Nebenbei: Sonnenstrahl vom Fenster lief rechts aus dem Raum (grauer Keil), jetzt abgeschnitten.
-- Blind-Test: Gast-Tisch = Dashboard, eigener Tisch = Focus, Start zeigt Timer, Stop ohne Minuten loggt nichts.
-
-## 2026-12-01 Arcade: Office Crush
-- Neues Automatenspiel nach Sisis Wunsch (Idee wie „Office Kissing“, aber eigene Grafik, eigene Figuren, eigener Name): Gedrückt halten (Maus, Finger, Leertaste) = zur Crush rüberlehnen und küssen, loslassen bevor der Chef schaut. Arbeitstag 9:00-17:00 an der Wanduhr (80 s). Love-Level (5 Herzen) füllt sich beim Küssen am Stück und multipliziert die Punkte (alle 0,5 s +Level), sinkt beim Arbeiten. Feierabend = +20.
-- Chef: telefoniert mit Sprechblase abgewandt (sicher), dreht erst den Stuhl (Seitenansicht = Warnung, 0,9 s morgens bis 0,5 s abends), dann schaut er; Telefon klingelt, er dreht sich weg. Später: Fake-Drehungen und kurze Blicke mitten im Anruf. Ab ca. 11:40 läuft eine Praktikantin mit Kaffee vorne vorbei (sieht euch ab der Mitte). Bot-Test: mit 0,3 s Reaktion schafft man den Tag immer, mit 0,4 s meist nicht mehr am Ende.
-- Du sitzt mit deinem eigenen Avatar am Schreibtisch, die Crush ist eine von fünf gezeichneten Kolleginnen/Kollegen. Score-Leiste nach Sisis Vorlage: schwarz, „score“ blau, rosa Pixelherz, goldene Ziffern mit dunkelrotem Rand (alles eigene Pixelbuchstaben).
-- Arcade-Rahmen: arcHold (gedrückt halten), Spiele mit eigener Leiste (ownHud), ohne Platsch-Ton am Ende (quiet). Bestenliste unter Freunden wie bei den anderen (Schlüssel „crush“).
-
-## 2026-12-01 Pixelgenau auf jedem Gerät
-- Hauptbild: S = k/dpr mit ganzzahligem k (jedes Spielpixel exakt k x k Bildschirmpixel, nichts wird umgerechnet: keine Unschärfe, keine ungleich dicken Pixelreihen, kein Flimmern beim Scrollen). k = abgerundet, oder aufgerundet wenn dabei höchstens 3 Spielpixel am Rand fehlen (iPhone 13-15: k=5). Nur wenn das Bild dadurch mehr als 20 % kleiner würde (manche 1080p-/Windows-125-%-Bildschirme), bleibt das alte sharp-bilinear. Vorher wurde auf iPhone, MacBook Pro 14 und 1440p um 1,1-1,23 nächster Nachbar hochgezogen (Pixel 4 oder 5 Bildschirmpixel breit).
-- Häuschen mit eigenem Maßstab (sceneBox 228x218 + 56/112 CSS-px frei): füllt auf Laptop/iPad das Fenster (MacBook 14: 3 statt 2,44 CSS-px pro Pixel), Handy unverändert. Wechsel beim Betreten/Verlassen in frame(). Bildschirmwechsel (dpr) wird per matchMedia erkannt.
-- pxCanvas (01-core): kleine Pixelbilder in Menüs zeichnet der Code weiter klein, angezeigt wird eine Kopie in echter Bildschirmauflösung mit ganzzahligem k (Modi edge/tile/live). Eingesetzt bei Arcade-Karten, Freundebuch-Avataren, Spiegel/Kleiderschrank (war vorher verzerrt 48x74 auf 150x180), Quiz-Bühne und Ente, Aquarium, Fischen, Galgenmännchen-Blume, Malen, Party-Streifen, Shop, Insel-Karten, Porträts, Wimpel/Gras-Streifen. Arcade-Automat zeichnet direkt in Bildschirmauflösung (arcFit). Messung: 0 umgerechnete Canvas auf 2,625x, 1,25x und 2x.
-- Ruhige Kamera im Garten (Totzone 30-62 % der Höhe, camFor): der Titel wird beim Start nicht mehr oben abgeschnitten (iPad, Laptops).
-- Test-Hooks window.__room/__isle (Bildschirmpunkt aus Raum-/Inselkoordinaten), weil Häuschen und Insel ihren Maßstab je Gerät ändern.
-
-## 2026-12-01 Sun & Rain (Koop-Plattformer, Idee wie Fireboy & Watergirl, eigene Figuren)
-- Neues Arcade-Spiel (10-coop.js): Sunny (kleine Sonne) und Drip (Regentropfen). Sunny stirbt im Wasser, Drip in Glut, Schlamm stoppt beide. Edelsteine je Figur, lila/türkise Druckplatten, Hebel, Aufzüge, Floß; beide müssen an ihrer Tür stehen. 3 Level (Morning Dew, The Long Pond, Root Cellar), 30x20 Kacheln à 8 px, HUD mit goldener Uhr (Ziffern aus Office Crush), Sterne (fertig, alle Edelsteine, unter Par), Bestzeiten lokal, Münzen über arcCoins.
-- Modi (Sisis Wahl „beides“): online zu zweit an eigenen Geräten, zwei an einer Tastatur (Sunny WAD, Drip Pfeile) bzw. zwei auf einem Tablet (zwei Knopfreihen), allein (Tab/⇄ wechselt). Handy: große ◀ ▶ ▲ Knöpfe unter dem Spiel.
-- Online: Gastgeber setzt Presence co {id,n,ph:'wait'} am Ort, andere sehen „Join Sisi“ (auch in der Arcade-Karte). Das Spiel selbst läuft auf einem eigenen Kanal co:<id> (bridge window.__co), damit schnelle Bewegungen den Ortskanal nicht belasten: jede Figur gehört ihrem Spieler (Zustand bei Tastenwechsel, alle 120 ms in Bewegung, 1 s im Stand), Gegenseite rechnet weiter (Dead Reckoning). Platten folgen beiden Figuren auf jedem Bildschirm, Hebel/Edelsteine als Ereignisse, ein Sturz startet das Level für beide neu, Gastgeber wählt das nächste Level.
-- Physik: 2 Unterschritte pro Frame, Sprung ~24 px (2 Kacheln hoch erreichbar, 3 nicht), kurzer Sprung beim frühen Loslassen, Coyote-Time und Sprungpuffer, 6-px-Stufe (aus Becken heraus), Mitfahren auf Plattformen. Levels per Simulation geprüft (Treppen, Becken überspringen, Aufzug, Hebel, Floß, Türen, Online-Sync mit zwei Tabs). Gehaltene Tasten überleben einen Neustart.
-- Mock: BroadcastChannel auch für co:-Kanäle. Blind-Test: Arcade bietet Sun & Rain, Menü, „Alone“ startet ein Level.
-
-## 2026-12-01 Das ganze Spiel auf Englisch
-- Sisis Wunsch „make sure everything is in english … the whole game“: alle sichtbaren Texte englisch. Arcade-Menü, Vier gewinnt (Four in a Row), Galgenmännchen (englische Wörter, QWERTY, nur A-Z), Malen und Raten (Doodle Guess, englische Wörter und Bot-Zeichnungen), Stadt Land Fluss (City Country River), Party, Gruppen, Insel, Freundebuch, Münzen, Fische.
-- Quiz: alle 357 Fragen in 10 Kategorien übersetzt (Mixed, Geography, History, Nature & Animals, Science, Food & Drink, Film & Music, Sports & Games, Tech & Internet, Art & Books), Zahlen im englischen Format, Fakten unverändert. Oberfläche englisch.
-- Gedankenexperimente und Ökonomie-Insel: alle Texte, Hinweise, Quintessence/Context-Karten, Epochen (Ancient … Today), „next 1/3“. GX_HINT erkennt jetzt englische Anweisungen (Tap, Follow, Go, Watch, Stay, Swap, Use the sign, Open, Otherwise). next()-Präfixe passen zu den neuen Beschriftungen.
-- Datumsangaben überall en-GB („1 Dec“), auch wenn der Browser deutsch eingestellt ist.
-- Edge Function (functions/agents): Quiz-, Themen- und Buchbeschreibungs-Prompts auf Englisch, Schwierigkeit easy/medium/hard (alte deutsche Werte werden noch angenommen). Muss von Sisi neu deployt werden; bis dahin kommen eigene Quiz-Themen noch auf Deutsch.
-- Bleibt deutsch: Sisis eigene Bücher im Regal (echte Titel), Commit-Nachrichten.
-- Blind-Tests auf die englischen Texte umgestellt.
-
-## 2026-12-01 Fokus-Karte entschlackt
-- Sisi: „too much text, not user friendly“. Weg sind der Einleitungssatz, die Überschriften „What are you working on?“ und „How long?“, der Gieß-Hinweis (steht jetzt im Tooltip der Projekt-Chips), „Nothing yet today.“, „This week“ und der Knopf „Get up“.
-- Neu: Chips, darunter 15/25/50/90 min und ein breiter Start-Knopf. Eigene Eingabe nur noch über einen kleinen „+“-Chip. „Today“ erscheint nur, wenn es heute schon Sitzungen gab (höchstens 4). Dashboard als leiser Textlink, Close steht auch vom Tisch auf, solange keine Sitzung läuft.
-
-## 2026-12-01 Ziffern nicht mehr zu dick
-- Sisi: „die Zahlen sind so dick, neben den Buchstaben sieht das nicht well aligned aus“. Ursache: PxNum (Jersey 10) hat nur eine Strichstärke; bei font-weight 600/700 hat der Browser eine fette Version dazugerechnet. @font-face hat jetzt font-weight:100 900, damit wird nichts mehr künstlich verdickt. Ziffern haben jetzt dieselbe Strichstärke wie die Buchstaben, überall im Spiel.
-
-## 2026-12-01 Kompost: alte Projekte ansehen, schärfere Schrift
-- Sisi: „i want to be able to click on old projects and see what they were about.“ Im Kompost ist jeder Name jetzt antippbar: Code, Name, Untertitel, das Warum, wie weit es gewachsen ist (Balken), gepflanzt/kompostiert, Notiz, Links und „What you did“ (letzte 8 Log-Einträge). „← All“ zurück, Replant auch dort. Besucher sehen Warum, Fortschritt und Daten (öffentliches compost-Feld hat jetzt why, progress, t), keine Notizen und Logs; gesperrte Einträge bleiben wie bisher unsichtbar.
-- Sisi: „achte darauf, dass die Schrift überall gut zu lesen und nicht verschwommen ist“. Silkscreen liegt auf einem 8er-Raster: alle Silkscreen-Größen kommen jetzt aus --skN, ein kleines Skript im head rastet sie so ein, dass jedes Schriftpixel ganze Bildschirmpixel trifft (dpr 2: 13→12, 10→12; dpr 3: 13→13,33; höchstens 22 % Abweichung, sonst bleibt die Größe). Sprechblasen, Namensschilder, Insel-Namen auf der Karte und das Münz-Popup werden auf ganze Pixel gesetzt statt mit translate(-50%).
-- Offen: auf dpr-1-Bildschirmen bleibt Silkscreen bei 11-13 px weich (8 oder 16 px wären zu weit weg). Pixelify Sans ist eine Kurvenschrift im Pixel-Look ohne festes Raster, sie bleibt leicht geglättet.
-
-## 2026-12-01 Admin: genaue Zeit „zuletzt online“
-- Sisi: „i also want the exact time they were online last“. Spalte heißt jetzt „Last online“ und zeigt die genaue Zeit („Today 14:05“, „Yesterday 09:12“, „Sat 28 Nov 20:42“), darunter klein „3 h ago“. Grundlage: das Maximum aus seen (Spiel), updated_at des Gartens, saved und last_sign_in_at.
-- Das Spiel schreibt seen jetzt auch beim Verlassen (Tab versteckt oder geschlossen, höchstens einmal pro Minute), nicht nur alle 10 Minuten. Damit stimmt die Zeit auf die Minute.
-- „Online now“ (grün): die Admin-Seite hört im garden-lobby-Kanal mit, ohne sich selbst einzutragen.
-- Stadt bei der Anmeldung: noch nicht umgesetzt. Supabase kennt nur die IP; aus der IP eine Stadt zu machen bräuchte einen Geo-IP-Dienst (neue externe Stelle bekommt Nutzer-IPs, braucht Sisis OK und einen Hinweis in der Datenschutzerklärung) oder eine selbst gehostete Geo-Datenbank. Alternative ohne Tracking: Spieler geben ihre Stadt freiwillig an.
-
-## 2026-12-01 Hinsetzen startet den Timer, × überall, gleich große Spielkacheln
-- Sisi: „ich will mich da erst hinsetzen können und dann soll automatisch ein Timer laufen“. Tippen auf den Schreibtisch: hinsetzen, und sofort läuft eine Fokus-Sitzung mit dem zuletzt benutzten Projekt und der letzten Länge (sonst neuestes Projekt, 25 min). Keine Karte vorher. Pausiert → Hinsetzen setzt fort. Die Karte kommt über Tippen auf die Zeit oben oder E am Tisch; dort lassen sich Projekt und Länge der laufenden Sitzung ändern, ohne neu zu starten (foRetarget, foSetLen).
-- Sisi: „stelle sicher, dass man einfach raus kann aus einer Ansicht … das gilt für jede Ansicht“. Jede .modal bekommt oben rechts ein × (sticky, bleibt beim Scrollen sichtbar), außer Ansichten mit eigenem × oben (Quiz, Vier gewinnt, Party-Spiele, Karten, Freundebuch, Arcade/Sun & Rain mit „Back“). Schließt über die eigene Funktion der Ansicht (MX_CLOSE) oder deren Close/Cancel-Knopf. Escape schließt alles, Tippen neben die Ansicht auch (nicht bei Spielen, damit man nicht aus Versehen rausfliegt). Der allererste Avatar hat kein ×. .askp scrollt jetzt, statt unten abgeschnitten zu sein.
-- Sisi: „jedes Game eine gleich große Kachel … Quiz ist gerade groß“. Quiz hat ein eigenes 48x30-Bild (Bühne, Fragezeichen, Buzzer), alle Kacheln gleich (grid-auto-rows:1fr); Desktop 3 Spalten, Handy eine Zeile pro Spiel.
-
-## 2026-12-01 Admin: Stadt bei der Anmeldung (aus der IP)
-- Sisi: „can I see in admin portal from which city user signed up?“ und wählte „Guess it from the IP“.
-- Edge Function agents, neues kind 'geo' (vor der KI-Grenze, zählt nicht zum KI-Kontingent): IP aus x-forwarded-for, Abfrage bei ipapi.is (Deutschland, EU-Server, HTTPS, kostenlos bis 1000/Tag, kein Schlüssel), gespeichert werden nur Stadt, Region, Land in data/users/<OWNER>/geo/<uid> (owner = Sisi, also nur für sie lesbar). su = erster gesehener Ort (bei neuen Spielern: Anmeldung), wird nie überschrieben; c/cc = zuletzt. Höchstens einmal pro Woche (Server prüft, Gerät merkt es sich in localStorage).
-- Spiel (bridge.js whereFrom): ruft das 4 s nach dem Start auf, nur eingeloggt.
-- Admin: Spalte „City“ (Handy: unter dem Namen), „lately …“ wenn sich der Ort geändert hat.
-- Sisi muss functions/agents neu deployen. Bisherige Spieler bekommen ihre Stadt beim nächsten Besuch (das ist dann nicht der Anmeldeort). Hinweis in einer Datenschutzerklärung nötig, falls es eine gibt (im Repo keine gefunden).
-
-## 2026-12-01 Schreibtisch: Stoppuhr auf dem Computer, nur solange man sitzt
-- Sisi: „countdown should be on the computer“, „add seconds“, „I like that green“, „make sure time is well aligned“, „no dedicated project … just a generic timer“, „timer should only laufen as long as avatar sits on that chair“, „es soll von 00:01 starten und hochzählen statt timer“.
-- Jede Sitzung ist jetzt eine Stoppuhr (run.up=1, intern d=180 min als Obergrenze; foShow = vergangene Zeit). Hinsetzen startet sie ohne Projekt („Focus“), Aufstehen (weggehen, Häuschen verlassen, Seite schließen) pausiert, wieder Hinsetzen läuft weiter; nach über 30 min Pause wird die alte geloggt und eine neue startet. Keine Längen mehr auf der Karte, „Again“ nach der Pause entfällt.
-- Der Computer zeigt MM:SS in Grün (#7cf08a), 3x5-Ziffern, Bildschirm auf 21 px verbreitert und auf x 60 zentriert, 2 px Rand links und rechts; darunter ein Punkt, der jede Sekunde weiterwandert. Tasse links vom Monitor. Ab 100 min nur Minuten.
-- Die Zeitleiste oben ist für laufende Sitzungen weg (Titel im Browser-Tab zeigt die Zeit weiter); „fertig“ und Pause bleiben oben.
-- Sitzend Tippen auf Tisch oder Computer öffnet die Karte (Pause, Stop, Projekt wählen), ohne aufzustehen. Stop schließt die Karte und man steht auf.
-- Fix: Der Tipp, der eine Ansicht öffnet, darf keinen Knopf darin auslösen (Handy schickt den click nach dem Tipp hinterher; vorher wurde so ein Projekt-Chip gewählt, „NEW SEED“). Nur der click genau dieser Geste wird verworfen (mxDownT < _shownAt).
-- Arcade: einheitliche Beschreibungen, je ein kurzer Satz, kein „Your record“ mehr auf der Kachel.
-- Präsenz fo hat ein 4. Feld (up), Besucher sehen auch die Stoppuhr.
-
-## 2026-12-01 Chat als Fenster, nur dieser Besuch
-- Sisi: „pls have a real chatbox somewhere … like a chat fenster I can open and close … I don't want to see old chat from 10 days ago, only current session with someone“.
-- Unten in der Mitte statt der Eingabezeile ein kleiner Knopf „Chat“ (Pixel-Sprechblase, rote Zahl für ungelesene). Er öffnet ein Fenster: Kopf „Chat“ + „with André, …“ / „only you here“ + ×, Nachrichten (eigene rechts blau, andere links mit Namen, Uhrzeit), unten das Eingabefeld. Enter öffnet den Chat, Escape oder × schließt ihn. Nach dem Senden bleibt der Cursor im Feld. Sprechblasen über den Figuren bleiben.
-- Nur dieser Besuch: nichts wird mehr aus der Datenbank geladen oder dort gespeichert (window.__chatlog wird nicht mehr benutzt). Ortswechsel oder Neuladen leert den Chat. Alte Einträge in gardens/<uid>/x/chat bleiben liegen (Löschen nur mit Sisis OK).
-
-## 2026-12-01 Wasserballon macht nass
-- Sisi: „wenn ich irgendwem mit nem Ballon Wasser abwerfe, soll sein Avatar kurz nass werden“. Bei Treffer (4 s, wie bisher myWetUntil / ghosts[id].wetUntil): Haare und Kleidung dunkler und leicht blau (wetLook, mix mit #1d3557 zu 30 %, gecacht pro look), glänzende Tropfen auf Kopf und Schultern, eine Pfütze unter den Füßen, die in der letzten Sekunde verblasst; die fallenden Tropfen gab es schon. Gilt für dich und für andere, auf jedem Bildschirm.
-
-## 2026-12-01 Harte Pixel überall, Computer startet die Stoppuhr
-- „Mehr HD“: zwei Versuche verworfen (nicht live gegangen): feinere Avatar-Details auf halben Pixeln („Avatar sah davor besser aus“, „nicht mehr Feinheiten“) und eine Pixel-Glättung (Scale2x/EPX zweimal) über das ganze Bild („Glättung sieht kacke aus … mit Glättung würdest du den look zerstören“). Regel ab jetzt: keine Glättung, keine Filter, die harten Pixel sind der Look.
-- Was blieb: Auf Bildschirmen ohne Retina (dpr 1, Windows 125/150 %) hat der Browser den Garten weich skaliert (sharp-bilinear, wenn die ganze Zahl darunter mehr als 20 % zu klein gewesen wäre). Jetzt immer ganzzahlig und hart: dann die nächste ganze Zahl, solange die Breite passt (oben/unten scrollt die Welt ohnehin), im Häuschen die kleinere.
-- Sisi: „wenn ich mich an den Laptop setze, kommt das Dashboard raus? ich wollte ja nur diese Stoppuhr“. Tippen auf den Computer setzt dich jetzt hin und startet die Stoppuhr wie der Stuhl; das Dashboard ist ein Link auf der Fokus-Karte.
-
-## 2026-12-01 Konzentrationsmusik am Schreibtisch
-- Sisi: „da kommt komisches Rauschen, ich will Konzentrationsmusik zum Arbeiten“. Das Rauschen war der Regen (Amb 'rain'), dazu Plattenknistern und die Rausch-Drums (Hi-Hat/Snare aus Rauschen) der Lofi-Musik.
-- Beim Sitzen am Schreibtisch läuft jetzt eigene Fokusmusik: 62 BPM, kein Swing, keine Drums, kein Knistern, kein Regen. Weiche gehaltene Akkorde (je 2 Takte, langsam ein- und ausblendend), ein leises Arpeggio, warmer Bass, selten eine Melodienote. Gemessen: 0 Rausch-Quellen während der Sitzung. Steht man auf, kommt die normale Musik des Ortes zurück. Der Musik-Knopf gilt weiter.
-
-## 2026-12-01 Stoppuhr startet nach dem Aufstehen bei 00:00, Chat klein unten links, Fix „179“
-- Sisi: „wenn ich Computer hier verlasse, soll beim nächsten Mal am Desk die Stoppuhr wieder bei 00:00 anfangen“. Aufstehen (weggehen, Häuschen verlassen, Seite schließen) beendet die Sitzung jetzt und trägt die Minuten ein (unter 1 min nichts, ohne Hinweis). Nächstes Hinsetzen: 00:00.
-- Fix „179“ auf dem Bildschirm: cleanFocus hat run.up nicht behalten. Nach einem Neuladen (z. B. „New version, tap to update“) wurde aus der Stoppuhr wieder der alte 3-h-Countdown, ab 100 min zeigt der Bildschirm nur Minuten. Jetzt behält cleanFocus up (immer 1, alte Countdowns zählen damit auch hoch) und die neue Tab-Kennung run.tab (sessionStorage, übersteht Neuladen im selben Tab).
-- Eine Sitzung, die nach dem Neuladen dieses Tabs (oder aus einer alten Version) noch läuft, ohne dass jemand sitzt, wird beendet. Gezählt bis zur letzten Sekunde im Sitzen (Herzschlag alle 2 s in localStorage garden-fo-hb, nur Zeitstempel). Läuft die Sitzung in einem anderen Tab oder Gerät, bleibt sie unangetastet.
-- Chat: Sisi „stört das nicht, wenn das Chatfenster so in der Mitte ist … ohne dass ein fettes Chatfenster die Sicht einschränkt“. Knopf und Fenster sitzen jetzt klein unten links (max. 330 px breit, Liste max. 210 px hoch), ohne Nachrichten nur Kopf und Eingabe. Platzhalter „Say something (only this visit)…“.
-
-## 2026-12-01 Admin: aufgeräumte Tabelle mit Avatar-Gesichtern
-- Sisi: „structure this a little better“, „add small avatar face next to the name“.
-- Jede Zeile beginnt mit dem Kopf des Avatars (dieselben Pixel wie im Spiel, Vorderansicht mit Frisur, Accessoire und Hut, 18x18 auf 2x, grüner Rahmen). Ohne Avatar ein graues Fragezeichen.
-- Spalten jetzt: Gardener (Gesicht, Name, Tags, E-Mail darunter), Garden („4 projects, 1 skill“ und ein Pixel-Balken mit dem Fortschritt), From (Stadt, „lately …“), Last online, Visit als kleiner Pixel-Knopf. Die eigene E-Mail-Spalte ist weg.
-- Handy: nur Gardener und Last online; Stadt und Garten stehen unter dem Namen, „Visit“ als Link unter der Zeit (vorher ragte die Zeile aus der Karte).
-- Silkscreen nur noch in Vielfachen von 8 px (Überschrift 24, Zahlen 24, Spaltenköpfe und Tags 8), damit die Schrift scharf bleibt.
-
-## 2026-12-01 Chat: Feld unten zum Tippen, Fenster nur per CHAT-Knopf
-- Sisi: „Chatfenster sollte nicht automatisch kommen“, „unten kann man einfach tippen und abschicken“, „aber richtiges Chatbox-Fenster sollte man normal öffnen können … ähnlich wie die Karte … aber schon irgendwie visible“.
-- Das Eingabefeld steht wieder unten in der Mitte (Desktop 440 px, Handy volle Breite neben dem Knopf). Tippen und Enter schickt die Sprechblase, das Fenster bleibt zu. Enter im Garten springt ins Feld, Escape verlässt es.
-- Unten links ein lila CHAT-Knopf im Stil des MAP-Knopfs (Sprechblase, rote Zahl für ungelesene Nachrichten als Ecke oben rechts). Er öffnet und schließt das Fenster über sich (gleiche Aufroll-Animation wie die Karte). Handy: nur die Sprechblase, links im Feld-Streifen (unten links liegen dort schon „Only you“ und die Münzen).
-- Leeres Fenster: „Nothing said yet. Only this visit shows up here.“
-
-## 2026-12-01 Wippe für zwei
-- Sisi: „füge noch ne Wippe hinzu, die so funktioniert, dass wenn 2 Avatare drauf sitzen, man interaktiv miteinander wippen kann“.
-- Steht im unteren Garten rechts vom Weg, unter der Wäscheleine (WS x 190, y 466). Gelbes Brett mit roten Sitzen und Griffen auf einem kleinen Metallbock.
-- Antippen: der Avatar läuft zum nächsten freien Sitz und setzt sich (Seitenansicht, Hände am Griff; neue Pose drawAvatarSide o.seat). Wer unten ist, stößt sich ab (Wippe antippen oder Leertaste), dann geht das andere Ende runter; so wechselt man sich ab. Allein hüpft man nur kurz hoch und landet wieder. Aufprall mit Staubwölkchen und dumpfem Ton, beim Schwung lachen die beiden.
-- Gras antippen oder Pfeiltasten: absteigen. „Push“ eines Freundes schubst einen von der Wippe.
-- Sync: niemand „besitzt“ das Brett, alle rechnen dieselbe kleine Simulation. Präsenz ws:[Sitz, Zahl der Stöße, welches Ende unten ist]. Ein neuer Stoß eines Mitspielers wird nachgespielt; wer später dazukommt, übernimmt das untere Ende vom Reiter; sitzen zwei auf demselben Platz, behält ihn die kleinere ID.
-- Der Pfeilknopf oben („↓“ auf dem Handy) hat jetzt einen Namen für Screenreader („Down to the skills“ / „Up to the projects“).
-- Test-Hooks: window.__seesawSpot(), window.__ws(). Neue Blind-Journeys „D seesaw“ / „P seesaw“.
-
-## 2026-12-01 Pflanze bearbeiten: längere Beschreibung, kein „Next step“
-- Sisi: „allow more space for text under description“, „next step field remove“.
-- Short description ist jetzt ein mitwachsendes Textfeld (bis 200 Zeichen statt 60, ein Absatz; Enter speichert).
-- „Next step“ ist weg: aus dem Formular, aus der Pflanzenansicht („Next step: …“) und aus dem Dashboard („Next: …“). Gespeicherte alte Einträge bleiben in den privaten Daten (nichts gelöscht), werden aber nicht mehr gezeigt und nicht mehr in die öffentliche Kopie geschrieben (notes:{}). Häkchen heißt jetzt „Visitors can see the work log“.
-- Hinweis an Sisi: Die öffentliche Kopie (gardens/<uid>) gibt die Datenbank ohne Login nicht heraus, nur angemeldete Spieler können sie lesen (geprüft mit dem publishable key).
-
-## 2026-12-01 Ein Link pro Pflanze, Pflanzenwahl als Bilder
-- Sisi: „bei Link bitte nicht 2 Boxen“, „dieses Add link unnötig“, „man sollte nur einen Link einfügen können“, „bei Plant sollen auch nicht die eckigen Boxen hin, sondern ein echtes Bild der Pflanze im Endzustand, gut aligned“.
-- Link: ein einziges Feld (nur die Adresse, „https://“ wird ergänzt, wenn es fehlt; type=text, damit der Browser „kite.example.org“ nicht ablehnt). Beschriftung in der Ansicht: der alte Name, wenn die Adresse gleich blieb, sonst der Name der Seite (z. B. p99.de ↗). Pflanzen mit mehreren alten Links zeigen sie weiter; beim nächsten Speichern bleibt nur der im Feld.
-- Pflanzenwahl: die ausgewachsenen Pflanzen selbst (drawPlantTile mit 100 %, Blumen als drei Blüten auf einem Streifen Erde), alle auf denselben Ausschnitt geschnitten, damit Töpfe und Stiele auf einer Linie stehen; 4 Spalten, Pflanzen 2x, Blumen 3x. Gewählt: volle Farbe, der Rest blass; der Name steht klein darunter. role=radio mit Namen.
-- Wippe: bleibt man auf dem Weg nahe der Wippe hängen (Pfosten der Wäscheleine), setzt man sich trotzdem (unter Last im Test sonst wackelig).
-
-## 2026-12-01 Link mit Schloss, sieben neue verspielte Pflanzen, Pflanzenwahl ordentlicher
-- Sisi: „mach bei den Links so ein Schloss hin, dass man das auf privat stellen kann, sodass die andere Person den Link nicht sieht“. Neben dem Link-Feld ein Schloss (gleicher Stil wie das Pflanzen-Schloss). Zu = links[0].lk: der Link bleibt in der privaten Kopie, die öffentliche bekommt die Pflanze ohne ihn (pubPlant in writePub, auch url geleert). In der eigenen Ansicht hat der Link ein kleines Schloss und einen beigen Hintergrund. Standard: offen (wie bisher).
-- Sisi: „Lantern plant?? wenn ich über eine andere Pflanze hovere, ändert sich der Name nicht“, „arrange a little bit better and more plant options“, „be creative“, „a bit whimsical“.
-- Name unter der Auswahl folgt jetzt Maus/Fokus (grau), beim Verlassen wieder die gewählte (schwarz). Gewählt: volle Farbe und ein Strich darunter; der Rest etwas blasser.
-- Jede Pflanze hat ihren eigenen Ausschnitt, auf den Topf zentriert, Zellen unten bündig (grid auto-fill, min 62 px, 5 pro Reihe im Dialog).
-- Neue Arten (alle mit Stufen 2–4 im Garten, TOPS für die Beschriftung): Fairy toadstool (Fliegenpilz mit Tür und Baby-Pilz), Lollipop tree (Lutscher in Rosa, Mint, Zitrone), Cloud tree (Wolkenkrone, regnet auf sich selbst), Balloon flower (drei Ballons, wippen), Snap trap (Venusfliegenfalle, schnappt ab und zu zu), Crystal sprout (Kristalle mit Funkeln), Star bloom (leuchtender Stern, nachts wie die Laternenpflanze).
-- Nachtrag: Sisi „remove this line“ („Happy and hydrated. Not watered yet.“). Die Stimmungs- und Gieß-Zeile in der Pflanzenkarte ist weg (die Balken zeigen es). Nur bei Unkraut steht noch ein Satz („Untouched for 6 days: 2 weeds, flies.“), sonst ist #dMeta versteckt.
-
-## 2026-12-01 Fix: alte Kopie im Browser hat den Garten auf dem Server überschrieben (LAOZI war wieder da)
-- Sisi: „I think you accidentally brought back something from the compost (laozi), I didn't do it“.
-- Ursache (nachgestellt): Beim Start läuft das Spiel sofort mit der Kopie aus localStorage, während der Server-Garten noch lädt. Mein Stoppuhr-Aufräumen von heute (alte Sitzung ohne tab → foFinish → persist) hat in diesen ersten Sekunden gespeichert: saved bekam „jetzt“, und flushSave schrieb die alte Kopie (LAOZI noch als Pflanze) auf den Server. Danach galt die alte Kopie als neuer. Alles, was auf dem anderen Gerät seit dieser Kopie passiert war, wurde damit überschrieben.
-- Fix: bootSynced. Bis der Server-Garten gelesen ist, schreibt flushSave nichts und persist zählt saved nicht hoch; das Stoppuhr-Aufräumen wartet ebenfalls. Gilt für alles, was früh speichert, nicht nur die Stoppuhr.
-- Neue Blind-Journey „D old copy“: alte Kopie mit LAOZI und alter Stoppuhr im Browser, Server liest 1,5 s langsam; die Server-Kopie darf LAOZI nicht zurückbekommen. Schlägt mit dem alten Stand fehl, besteht mit dem neuen.
-- Für Sisi: LAOZI wieder kompostieren; prüfen, ob sonst etwas zurückgesprungen ist (Änderungen auf dem anderen Gerät seit dessen letzter Kopie). Wiederherstellen kann ich es nicht (kein Zugriff, keine Versionsgeschichte im Spiel).
-
-## 2026-12-01 Fehleranalyse Datenverlust und Absicherung aller Garten-Speicherwege
-- Sisi: „mach Fehleranalyse, finde heraus, woran es lag, geh sicher, dass es nicht nochmal vorkommt“.
-- Grundproblem: Der Garten wird als ganzes Dokument gespeichert, und bisher gewann, wessen `saved`-Zeit größer war (Uhrzeiten zweier Geräte). Drei Wege konnten so Neueres überschreiben:
-  1. Start: Speichern, bevor der Server-Garten gelesen war (heute ausgelöst durch das Stoppuhr-Aufräumen). Behoben mit bootSynced (vorheriger Eintrag).
-  2. Offener alter Tab oder zweites Gerät: speichert er etwas (Gießen, Münzen, „zuletzt online“ alle 10 min, Stoppuhr-Ende), schrieb er seinen alten Garten über den neueren. Der Abgleich lief nur alle 2 min und beim Zurückholen des Tabs.
-  3. Uhren: Geht eine Geräteuhr falsch, kann eine alte Kopie „neuer“ aussehen.
-- Neu: Jede Kopie merkt sich den Server-Stempel, auf dem sie beruht (gBase, pro Tab im Speicher und mit der Kopie in localStorage „garden-base“). Vor jedem Schreiben liest das Spiel nur den Stempel (bridge savedAt, select data->saved). Hat der Server einen anderen Stempel (jemand anderes hat gespeichert), wird nicht geschrieben, sondern dessen Garten geladen („Your garden changed on another device. This is the newest version.“). Was dieser Tab seitdem geändert hat, geht dann verloren, nie das vom anderen Gerät. Stempel werden nur auf Gleichheit verglichen, Uhren spielen keine Rolle mehr.
-- Start: Die Kopie im Browser gewinnt nur, wenn der Server noch ihren Stempel hat und sie Änderungen hat, die der Server nicht kennt (z. B. Seite geschlossen, bevor das Speichern ankam). Sonst gewinnt der Server. Abgleich (refreshFromRemote) nach derselben Regel.
-- Die öffentliche Kopie (gardens/<uid>) wird erst nach der privaten geschrieben.
-- Bücherregal: dieselbe Regel (bBase, „garden-books-base“), schreibt erst, nachdem das Regal vom Server gelesen wurde.
-- Fischeimer und Arcade-Bestwerte: beim Speichern mit dem Server zusammengeführt (höherer Wert gewinnt, Zahlen wachsen nur), damit kein Fang und kein Rekord verloren geht.
-- Neue Blind-Journeys: „D old copy“ (alte Kopie beim Start, langsamer Server) und „D other device“ (Garten anderswo gespeichert, dann hier gegossen). Beide schlagen mit dem alten Stand fehl und bestehen mit dem neuen.
-- Rest-Risiko: Zwischen Stempel-Lesen und Schreiben liegen Millisekunden; wer auf zwei Geräten genau gleichzeitig speichert, kann sich noch überschreiben. Ganz ausschließen ginge nur mit einer Prüfung in der Datenbank (SQL-Funktion), die Sisi einspielen müsste.
-
-## 2026-12-01 Speichern mit Prüfung in der Datenbank (save_doc_if)
-- Sisi: „ja“ (zur Prüfung direkt in der Datenbank gegen gleichzeitiges Speichern).
-- Spiel: makeWriter ruft für geschützte Dokumente (Garten privat, Bücherregal) zuerst die RPC save_doc_if(p_path, p_data, p_expect) auf: die Datenbank sperrt die Zeile, vergleicht den Stempel und schreibt in einem Schritt. Antwort {ok:false, saved} = jemand anderes war schneller, dann lädt das Spiel dessen Stand. Fehlt die Funktion (noch nicht eingespielt, Mock), nimmt das Spiel den bisherigen Weg (savedAt lesen, dann schreiben).
-- Tests: „D other device (db check)“ mit nachgebauter Funktion im Mock (window.__rpc.save_doc_if).
-- SQL, das Sisi im Supabase SQL Editor einspielt (keine persönlichen Daten; nicht als .sql-Datei im Repo):
-```sql
-create or replace function public.save_doc_if(p_path text, p_data jsonb, p_expect bigint)
-returns jsonb language plpgsql security invoker set search_path = public as $$
-declare cur_saved bigint;
-begin
-  select (data->>'saved')::numeric::bigint into cur_saved from docs where path = p_path for update;
-  if found then
-    if p_expect is not null and cur_saved is distinct from p_expect
-       and cur_saved is distinct from (p_data->>'saved')::numeric::bigint then
-      return jsonb_build_object('ok', false, 'saved', cur_saved);
-    end if;
-    update docs set data = p_data, updated_at = now() where path = p_path;
-  else
-    insert into docs (path, owner, data, updated_at) values (p_path, auth.uid(), p_data, now());
-  end if;
-  return jsonb_build_object('ok', true);
-end $$;
-revoke all on function public.save_doc_if(text, jsonb, bigint) from public, anon;
-grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticated;
-```
-- security invoker: die bestehenden Zeilenregeln gelten weiter (jeder schreibt nur eigene Zeilen).
-- Sisi hat save_doc_if eingespielt („Success. No rows returned“, 1 Dec 2026 18:00).
-- Absicherung: Gibt die Funktion einen Fehler zurück (egal welchen), speichert das Spiel für den Rest des Besuchs auf dem alten Weg weiter, statt gar nicht mehr zu speichern. Journey „D db check broken“.
-
-## 2026-12-01 Sonnenblume mit echten Blütenblättern
-- Sisi: „die sieht ugly aus“, „das ist einfach ein Kreis“ (Sonnenblume in der Pflanzenwahl).
-- Der Kopf war eine gelbe Scheibe mit braunem Punkt, dazu eine zweite kleine Scheibe. Jetzt ein Kopf (sunHead, R 10): 12 spitze Blütenblätter (Rand R·0,66 + R·0,36·|cos 6a|^1,5), helle Spitzen, orange Ansatz, dunklere Lücken, brauner Samenkreis mit dunklen Körnern. Die zweite Blüte ist weg. Blätter jetzt spitz mit heller Oberkante. TOPS Stufe 4: 38. Varianten nebeneinander verglichen, die mit den klarsten Blättern genommen.
-
-## 2026-12-01 Schnee ruhiger
-- Sisi (Screenshot bei echtem Schnee in München): „I don't like this snow, it looks weird“.
-- Vorher: rund W·H/380 Flocken (bei 685x457 etwa 820) als weiße 1x1- und 2x2-Quadrate, alle fast gleich hell, gezittert per sin(t+i). Wirkte wie Bildrauschen.
-- Jetzt (snowFlakes, einmal pro Bildgröße erzeugt): W·H/1100 Flocken in drei Tiefen. Hinten: blasse Einzelpixel, langsam (8–12 px/s). Mitte: hellere Einzelpixel (14–18 px/s). Vorne (etwa 8 %): kleines weiches Plus mit hellem Kern (21–25 px/s). Jede Flocke schwingt sanft auf ihrer eigenen Kurve und treibt leicht mit dem Wind.
-- Blind-Test „snow code 71“: Schwelle für bewegte Pixel 0,0012 statt 0,003 (weniger Flocken gewollt).
-
-## 2026-12-02 Angeln mit Kampf: schnell tippen, je seltener der Fisch, desto mehr Taps
-- Sisi: „mach, dass das Angeln bisschen herausfordernder ist“, „grade zu einfach“, „bring mehr Pep rein“, „man muss z. B. ganz oft tappen, um einen Fisch zu fangen“, „je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch“.
-- Anbeißen: das Zeitfenster nach dem ! ist kürzer (win·0,7 + 0,12 s statt win + 0,6 s; Goldfisch 0,79 s, Goldener Koi 0,42 s). Wer noch keine 3 Fische hat, bekommt das alte, lange Fenster.
-- Danach der Kampf (Phase „fight“): in REEL_T = 5 s so oft tippen (Leertaste/E ohne Tastenwiederholung, Klick, Tap irgendwo), bis der Balken voll ist. Taps pro Fisch: Goldfisch 10, Rotfeder 12, Karpfen 14, Barsch 17, Forelle 20, Koi 23, Hecht 25, Wels 26, Goldener Koi 28, Stiefel 6. Der Fisch zieht ständig etwas zurück (0,5 + n/40 Taps pro Sekunde), man muss also dranbleiben: etwa 2,8 Taps/s beim Goldfisch, 6,8/s beim Goldenen Koi.
-- Anzeige unter den Füßen auf dem Steg (keine Sprechblase verdeckt sie): Balkenlänge = Größe des Fisches (10 + n px), Gold füllt sich mit den Taps, darunter die Restzeit (grün, gelb, rot blinkend); bei großen Fischen ein kleines gelbes !. Rute zittert, Schnur straff zum Fisch, dessen Schatten mit jedem Tap näher zum Steg kommt, Ringe im Wasser, Klick-Ton pro Tap (Sfx.tick, höher je näher).
-- Sprüche: „Tap tap tap!“, bei großen „A big one! Tap tap tap!“; verloren: „It got away …“ / „The big one got away …“; zu langsam beim Anbeißen: „Too slow, it got away …“.
-- Belohnung: mehr als 1,5 s übrig = „Perfect!“ und halbe Münzen extra; ab 3 Fängen in Folge „3 in a row“ und +1 bis +5 Münzen (Serie endet, wenn einer entkommt).
-- Freunde sehen den Kampf (Präsenz fi Zustand 4: Schnur straff zum Fisch).
-- Nachtrag (Sisi: „it should be visible … how much I have to tap … in a fun way and easy to understand“): Statt des kleinen Balkens unter den Füßen erscheint beim Kampf eine Karte direkt über dem Kopf (#reelCard, HTML, Pixel-Stil, ganze Pixel, bleibt im Bild): oben die Größe („SMALL FISH“, „A FISH“, „BIG FISH!“ rot, „HUGE FISH!“; Stiefel: „SOMETHING HEAVY …“), groß die Zahl der noch nötigen Taps mit Finger-Symbol (Handy) bzw. Maus (Computer, „clicks“), die mit jedem Tap runterzählt und wieder hochgeht, wenn man aufhört; darunter die Restzeit als Balken (grün, gelb, rot) und „Tap fast before the time runs out“ / „Click fast (or Space) before the time runs out“. Zahl und Symbol hüpfen bei jedem Tap. Keine Sprechblase während des Kampfs.
-- Test-Hook window.__fishPh(); neue Journeys „D fishing“ / „P fishing“ (Teich antippen, Biss abwarten, Karte mit Zahl, zählt runter, schnelles Tippen fängt den Fisch).
-- Nachtrag (Sisi: „should look more subtle“, „this is not really aesthetic“): Die Karte ist weg. Stattdessen ein Schild wie ein Pflanzenname direkt über dem Kopf: „TAP ×21“ (Computer: „CLICK ×21“) in weißen Pixelbuchstaben mit dunklem Rand, gold bei großen Fischen, darunter ein dünner goldener Zeit-Balken wie der Wasserbalken (rot unter 30 %). Liegt in #world (gleiche Pixelgröße wie die Pflanzennamen, bewegt sich mit dem Garten).
-
-## 2026-12-02 Sportwagen im Shop
-- Sisi (Bild eines grünen Pixel-Sportwagens): „in the catalogue add this (must be high price so people can't afford it that easily)“.
-- Neu im Shop unter Garden: „Lime sports car“ für 5000 Münzen (das Teuerste bisher war die Krone mit 150). Eigenes Design, kein Markenauto und kein Logo: flacher Keil in Limettengrün, dunkle Scheiben, Heckflügel, große silberne Felgen, Rücklicht; nachts leuchtet der Scheinwerfer leicht. Steht geparkt rechts vom Brunnen (DECO_AT.car 200,262), blockiert das Laufen. Shop-Vorschau 44 px breit (88 px angezeigt).
-
-## 2026-12-02 Das Ei: ein gemeinsames Ei in der Arcade
-- Sisi (Screenshot einer Tamago-App: ein Ei, Zähler 1.000.000): „can you add this tamago egg game idea somewhere“.
-- Neu in der Arcade nach Four in a Row: „The Egg“ („Tap it open, all together“). Ein einziges Ei für alle Spieler. Oben ein Pixel-Zähler, der bei 1.000.000 beginnt; jeder Tap von irgendwem zählt eins runter. Bei 0 schlüpft ein kleiner Drache (rund, mint, rosa Bauch, gelbe Hörner, flatternde Flügel, blinzelt) in den Schalenhälften.
-- Ei: Oval mit Schatten und Sommersprossen, wackelt bei jedem Tap, kleine Schalensplitter fliegen, Klick-Ton, alle 1000 Taps ein Plopp. Risse wachsen mit dem Fortschritt (die ersten schon bei wenigen Prozent sichtbar).
-- Darunter: „N taps from you“ und „N taps in total, you and X others“. Tippen am Handy, Klick oder Leertaste/Enter am Computer. Canvas 100x112 Spielpixel, ganzzahlig skaliert.
-- Speichern: eigene Zeile gardens/<uid>/x/egg {n} (nur die eigene Zahl, öffentlich lesbar wie der Garten). Gespeichert 2,5 s nach dem letzten Tap, beim Schließen und beim Verlassen der Seite; nie kleiner als schon gespeichert. Die Summe der anderen wird beim Öffnen und alle 15 s neu gelesen.
-- Gegen Auto-Klicker: höchstens 15 Taps pro Sekunde zählen, pro Spieler höchstens 250.000. Keine Münzen fürs Tippen (nichts zu farmen).
-- Neue Blind-Journeys „D egg“ / „P egg“: Arcade öffnen, The Egg, ein anderer Spieler hat 1.200 Taps, Zähler stimmt, 5 Taps zählen 5 runter, Schließen speichert.
-
-## 2026-12-02 Sportwagen jetzt ein Supersportwagen
-- Sisi: „the car doesn't look like a Ferrari yet“.
-- Kein Nachbau eines echten Modells und kein Logo (Designregel: keine 1:1-Kopien, keine Marken). Stattdessen eigene Supersportwagen-Form: 48 statt 40 px lang, flacher, spitze Nase mit schmalem Scheinwerfer, hohe vordere Kotflügel, stark geneigte Scheibe, kurzes Dach, lang abfallendes Heck mit Hüftschwung über dem Hinterrad, großer Lufteinlass hinter der Tür, dunkle Seitenschweller und Frontlippe, schmales Rücklicht, Auspuff. Felgen dunkel mit fünf silbernen Speichen statt grauer Scheiben. Karosserie spaltenweise gezeichnet (Dachlinie als Punktliste), oben Glanzkante, Schulterlinie, unten dunkler.
-- Stand vorher bis x 240, also am Handy rechts abgeschnitten. Jetzt bei 184,262 (bis 232), ganz sichtbar; Sperrfläche angepasst.
-- Shop: Vorschau 52 px breit (104 px angezeigt), die Karte nimmt zwei Plätze im Raster ein.
-
-## 2026-12-02 Häuschen wieder so groß wie der Garten
-- Sisi: „i want the size of my room häuschen to be the same as before. you enlarged it yesterday but I don't like it“.
-- Zurückgenommen: der eigene Maßstab fürs Häuschen vom 1.12. (sceneBox 228x218, füllte auf Laptop/iPad das Fenster). sceneBox() gibt jetzt immer den Garten zurück, und auch die Ausnahme „Häuschen nimmt die kleinere ganze Zahl“ ist weg: Häuschen und Garten haben auf jedem Bildschirm denselben Maßstab. Laptop 1440x900: Raum wieder kleiner mit dunklem Rand; Handy unverändert. Das Zimmer selbst (Möbel, Boden) bleibt wie es ist.
-
-## 2026-12-02 Stimme im Chat, Trampolin, Wippe zum Wegschleudern, teurerer Shop
-- Sisi: „wenn ich was tippe, will ich, dass auch eine Stimme das ausspricht, was ich eingetippt habe“. Beim Abschicken liest eine Stimme die Zeile auf dem eigenen Bildschirm vor (Voice in 09-sound.js, Web Speech API). Nur Stimmen, die auf dem Gerät laufen (localService), damit der Text das Gerät nicht verlässt; ohne solche Stimme bleibt es still. Sprache geraten: Chinesisch (Schriftzeichen), Deutsch (Umlaute oder häufige Wörter), sonst Englisch. Andere hören deine Stimme nicht.
-- Sisi: „füge noch ein Trampolin hinzu im Shop-Katalog“. Neu unter Garden: „Trampoline“ (180). Rund, rosa Polsterrand, schwarzes Netz, vier Beine; steht links bei 28,298 (unter dem zweiten Projekt-Platz). Antippen: hinlaufen, draufklettern, hüpfen, jedes Mal etwas höher (bis 22 px), Netz gibt beim Landen nach, Boing-Ton. Nochmal antippen oder Leertaste: ein großer Sprung (bis 34 px). Woanders hintippen oder Pfeiltasten: runter. Freunde sehen das Hüpfen (Höhe steckt schon in der Position) und vor dem Trampolin.
-- Sisi: „Wäscheleine ein bisschen kleiner“: Pfosten 23 statt 28 px hoch, Leine 89 statt 99 px lang (140 bis 229), Korb rückt mit.
-- Sisi: „Wippe ein bisschen größer“: Brett 60 statt 46 px lang, 3 Pixel dick, Drehpunkt 9 statt 7 px hoch, Sitze und Fuß breiter, Griffe angepasst.
-- Sisi: „auf der Wippe dreimal tippen, dann fliegt die andere Person weg und fällt auf den Kopf“. Drei Taps (oder Leertaste) in 0,75 s, während ein Freund auf der anderen Seite sitzt: dein Ende knallt runter, beim Freund kommt die Aktion „fling“ an (wie Push über die Präsenz). Er fliegt rund 70 px weit und 46 px hoch, dreht sich anderthalbmal in Vierteldrehungen (ganze Pixel, keine Zwischenwinkel), landet kopfüber mit Staubwolke und drei kreisenden Sternchen, steht nach knapp 2 s wieder auf. Landet er im Teich, schwimmt er. Präsenz „fl“ (1 bis 3 Drehung, 4 kopfüber), damit alle es sehen. Test-Hooks __fling, __tramp, __trampSpot.
-- Sisi: „make everything a bit less affordable“ und „not lime“: alle Preise etwa mal 1,5 (Bank 60, Laternen 90, Rosenbogen 120, Vogelhaus 55, Flamingo 70, Zwerg 40, Trampolin 180, Auto 7500, Poster 30, Lampe 45, Teppich 40, Schleife 30, Kappe 40, Strohhut 45, Krone 225, Köder 20). Auto heißt „Sports car“.
-- Shop: Das Bild vom Rosenbogen war leer (der Bogen ist größer als die Vorschau). Jetzt ein kleiner Bogen nur für die Vorschau.
-- Blind-Test Chat: falsche Stimmen eingeschleust (eine online, zwei auf dem Gerät); geprüft, dass die Gerätestimme spricht, auf Deutsch die deutsche.
-
-## 2026-12-02 Schilder an der Hecke weg
-- Sisi: „remove the skills and to dos Schild bitte“. Die beiden Holzschilder „SKILLS ↓“ und „TO-DOS ↓“ an der Hecke sind entfernt (06-ui.js). Das Schild „YOUR GARDEN“ für Besucher bleibt.
-
-## 2026-12-02 Natürlichere Stimme
-- Sisi: „die Stimme hört sich bisschen Roboter-like an“. Tonhöhe und Tempo jetzt normal (1 statt 1,1 und 1,03). Unter den Stimmen auf dem Gerät wird die beste genommen: „Premium“ vor „Enhanced/Neural/Natural“, die kleinen „compact“-Stimmen zuletzt, Spaßstimmen (Zarvox, Bubbles, Eddy, Flo usw.) nie. Online-Stimmen (Google, Microsoft) klingen besser, schicken den Text aber an deren Server: bleiben aus, Sisi gefragt.
-- Achtung für alle Sessions: test/serve.py liest index.html nur beim Start ein. Nach jedem Build den Server neu starten, sonst testet die Suite den alten Stand.
-
-## 2026-12-02 Sun & Rain: fünf neue Level (jetzt 8)
-- Sisi: „bei Sun & Rain gibt's nur 3 Level“, „erstelle mehr Level“.
-- 4 Stepping Stones: zwei Stockwerke voller kleiner Becken; Sunny watet durch Glut, Drip durch Wasser, alles andere wird übersprungen. Keine Technik, nur Springen.
-- 5 Drawbridge: lila Platte senkt eine Zugbrücke über den Schlamm, drüben hält ein Hebel sie unten; dann der türkise Aufzug: einer hält unten die Platte, oben ruft der Hebel den Aufzug für den anderen.
-- 6 Raft Ride: Hebel schickt das erste Floß zur Insel (Hebel direkt neben dem Floß, man läuft beim Umlegen drauf); das zweite Floß fährt nur, solange jemand auf einer türkisen Platte steht (eine auf der Insel, eine am Ufer zum Herholen).
-- 7 Two Towers: zwei getrennte Türme, jede Platte bewegt den Aufzug im Turm des anderen, oben treffen sich beide. Neue Plattenfarben orange (3) und rosa (4).
-- 8 The Long Way Up: Floß, Aufzug und Zugbrücke nacheinander über drei Stockwerke.
-- Geprüft mit einem Werkzeug, das die echte Spielphysik (coMove aus 10-coop.js) in Node laufen lässt: von jedem Startpunkt aus alle Landepunkte per Laufen/Springen in vielen Varianten (Breitensuche), Plattformen jeweils fest unten oder oben. Für jeden Abschnitt: ohne die Hilfe des anderen kommt man nicht weiter, mit ihr erreicht man alle Edelsteine und beide Türen. Dabei gefunden und behoben: Flöße auf Bodenhöhe (sonst über die Lücke springbar), Schlammlücken mindestens 6 Felder, Zugbrücke in Ruhe hoch genug (sonst von unten erreichbar) und Platz darüber (wer mitfährt, wird nicht an die Decke gedrückt).
-- Ein Partner mit älterer Version kann kein Level schicken, das es bei ihm nicht gibt (Index wird begrenzt).
-- Level-Menü am Laptop 4 + 4 statt 6 + 2.
-
-## 2026-12-02 Chat-Stimme über ElevenLabs (vorbereitet)
-- Sisi wollte ElevenLabs statt der Gerätestimme („elevenlabs?“, „how to add key“). Weg: Spiel → Edge Function functions/agents (kind 'tts') → ElevenLabs, Modell eleven_flash_v2_5, MP3 22 kHz 32 kbps, Sprache de/en/zh mitgeschickt. Der Schlüssel liegt nur als Supabase-Secret ELEVENLABS_API_KEY. Stimme: Secret ELEVENLABS_VOICE (sonst die Standardstimme JBFqnCBsd6RMkjVDRZzb aus der ElevenLabs-Doku).
-- Grenzen in Zeichen, gezählt vor dem Aufruf in app/tts-usage/<Monat>: 200 pro Zeile, 3000 pro Spieler und Tag, 20.000 pro Tag für alle, 55.000 im Monat (Starter-Plan; änderbar über Secret ELEVENLABS_MONTHLY_CHARS).
-- Im Spiel: nur angemeldete Spieler; abgespielt über den gemeinsamen AudioContext (beim Enter-Druck geweckt, damit iPhone die Antwort abspielen darf). Kein Schlüssel gesetzt („off“): einmal gefragt, danach in diesem Besuch nur noch Gerätestimme. Limit, Fehler oder nicht angemeldet: Gerätestimme.
-- Wird erst aktiv, wenn Sisi den Schlüssel einträgt und functions/agents neu deployt. Datenschutz: CLAUDE.md um ElevenLabs ergänzt.
-- Blind-Test Chat: die Zeile geht mit Sprache an die Cloud-Stimme; ohne Einrichtung nur einmal gefragt, dann Gerätestimme. Von Hand geprüft: eine MP3-Antwort wird dekodiert und gespielt, die Gerätestimme schweigt dann.
-
-## 2026-12-02 Shop: Outfit-Vorschau zeigt den Artikel
-- Sisi (Screenshot: Bow, Cap, Straw hat, Crown zeigten alle ihren Propellerhut): „doesn't make sense“. Die Vorschau zog den aktuellen Look samt Hut; ein Hut wird vor dem Kopfschmuck gezeichnet und verdeckt ihn. Jetzt Vorschau mit hat:'none', man sieht Schleife, Kappe, Strohhut, Krone.
-
-## 2026-12-02 Sportwagen in 3D und fahrbar (Sprite Stacking)
-- Sisi schickte das Sprite-Stacking-Skill-Repo (github.com/danielwh2/sprite-stacking, MIT). Daraus die Methode, nicht der Code: das Auto ist jetzt ein kleines Voxelmodell (Cabrio, 10 Schichten à 18 x 36 px, Nase unten), Quelle tools/car_model.py, als PNG-Streifen (base64) in src/game/10-car.js. Beim Laden in 32 Richtungen gebacken: jede Richtung echtes Pixel-Art (Nearest-Abtastung mit symmetrischem Mittelpunkt, eine Kontur um den ganzen Stapel, Schatten aus dem Grundriss). Kamera-Neigung 0,6, passt zur flachen Garten-Perspektive. Kein Drehen im Spiel, also keine verschmierten Pixel.
-- Fahren: Auto antippen → hinlaufen, einsteigen (Kopf und Schultern im offenen Cockpit, Blick in Fahrtrichtung: vorn, hinten, seitlich). Handy: hintippen, wo es hingehen soll. Laptop: Pfeiltasten/WASD. Auto antippen oder Leertaste/Enter/E: aussteigen, das Auto steht wieder auf seinem Platz (206,262, Mittelpunkt). Lenkt mit Wendekreis, bremst in scharfen Kurven, stoppt an Hindernissen und Wasser, Staubwölkchen.
-- Freunde sehen das Fahren: Präsenz „cr“ (Richtung 1 bis 32); solange jemand fährt, ist das geparkte Auto weg und kann nicht noch einmal genommen werden. Besucher dürfen das Auto des Gastgebers fahren (schreibt nichts).
-- Shop-Vorschau und geparktes Auto zeigen das 3D-Modell. Das alte flache drawCar bleibt nur als Ersatz, bis das Modell gebacken ist.
-- Test: fixture.json gibt Sisis Garten das Auto; neue Blind-Journeys „D drive“ / „P drive“ (einsteigen, Pfeiltaste bzw. Tippen fährt, Leertaste bzw. Antippen steigt aus). Hooks __carSpot, __drive.
-
-## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
-- Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.

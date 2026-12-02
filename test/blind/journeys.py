@@ -680,6 +680,8 @@ def egg(pw, chk, device):
         chk("Arcade offers The Egg", seen(tile))
         if not seen(tile): return
         c.press(tile); pg.wait_for_timeout(1500)
+        cues = pg.evaluate("()=>window.__cues||[]")
+        chk("opening a window plays the open sound", "open" in cues, str(cues))
         cv = pg.locator("#eggCv")
         chk("The Egg opens with the egg and how to play", seen(cv) and seen(pg.get_by_text("Tap the egg", exact=False)))
         total = wait_text_fn(pg, lambda: pg.locator("#eggAll").inner_text() == "1,200", 4000)
@@ -697,6 +699,7 @@ def egg(pw, chk, device):
         c.press(c.btn("Close")); pg.wait_for_timeout(1200)
         saved = pg.evaluate("()=>{for(const k in window.__store){if(/^gardens\\/[^/]+\\/x\\/egg$/.test(k)&&k.indexOf('friend-egg')<0)return (window.__store[k].data||{}).n;}return null;}")
         chk("closing saves my taps for everyone", saved == 5 and not seen(cv), str(saved))
+        chk("closing a window plays the close sound", (pg.evaluate("()=>window.__cues||[]") or [""])[-1] == "close", str(pg.evaluate("()=>window.__cues")))
     finally:
         c.close()
 

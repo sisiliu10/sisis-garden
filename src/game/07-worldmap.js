@@ -101,7 +101,7 @@ function wmRender(){
     if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}
     else{const c=wmPeople(p.k);if(c>0){const o=document.createElement('span');o.className='wo';o.textContent=c;o.title=c+' here now';b.appendChild(o);}}
     if(here===p.k){const y=document.createElement('span');y.className='wy';y.textContent='you';b.appendChild(y);}
-    b.onclick=()=>{if(p.soon){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return;}closeWorldMap();if(here!==p.k||scene==='house')p.go();};
+    b.onclick=()=>{if(p.soon){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');try{Sfx.err();}catch(e){}return;}closeWorldMap();if(here!==p.k||scene==='house')p.go();};
     wmStage.appendChild(b);});
   wmLayout();}
 // tapping the drawn map near a place counts too

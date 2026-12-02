@@ -174,7 +174,7 @@ function coTouchStep(c,own){
   c.door=c.g&&coHit([c.x+2,c.y,CO_CW-4,CO_CH],dr);
 }
 function coDie(c,t,own){
-  if(c.dead||co.ph!=='play')return;c.dead=true;co.ph='dead';co.deadT=1.5;
+  if(c.dead||co.ph!=='play')return;c.dead=true;co.ph='dead';co.deadT=1.5;try{Sfx.err(true);}catch(e){}
   co.msg=t==='m'?CO_NAME[c.k].toUpperCase()+' GOT STUCK IN THE MUD':c.k==='sun'?'SUNNY FELL INTO THE WATER':'DRIP TOUCHED THE EMBERS';
   for(let i=0;i<14;i++)co.parts.push({x:c.x+4,y:c.y+6,vx:(Math.random()-.5)*70,vy:-30-Math.random()*60,t:0,l:.8,c:c.k==='sun'?'#ffc93a':'#5cb8f2'});
   coSfx('die');if(own)coSend({t:'die',k:c.k,w:t});

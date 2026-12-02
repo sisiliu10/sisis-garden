@@ -695,7 +695,7 @@
     gBtn.disabled = true; gMsg.textContent = 'Sending…';
     const bad = await sendMail(email);
     gBtn.disabled = false;
-    if (bad) { gMsg.textContent = bad; return; }
+    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     setPending(email); askCode(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
@@ -725,13 +725,13 @@
   gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate('Sign in with your email.', true); });
   gCode.addEventListener('submit', async e => {
     e.preventDefault();
-    const token = gTok.value.replace(/\D/g, ''); if (token.length < 6) { gMsg.textContent = 'Type the full code from the email.'; return; }
+    const token = gTok.value.replace(/\D/g, ''); if (token.length < 6) { gMsg.textContent = 'Type the full code from the email.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     gTokBtn.disabled = true; gMsg.textContent = 'Checking…';
     let { data, error } = await sb.auth.verifyOtp({ email: codeEmail, token, type: 'email' });
     // a brand-new account gets the sign-up email, whose code is a signup code
     if (error) { const r2 = await sb.auth.verifyOtp({ email: codeEmail, token, type: 'signup' }); if (!r2.error) { data = r2.data; error = null; } }
     gTokBtn.disabled = false;
-    if (error) { console.warn('[garden] code', error); gMsg.textContent = /rate|too many/i.test(error.message || '') || error.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'That code did not work. Check it, or get a new one below.'; return; }
+    if (error) { console.warn('[garden] code', error); try { window.__uiErr && window.__uiErr(); } catch (e) {} gMsg.textContent = /rate|too many/i.test(error.message || '') || error.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'That code did not work. Check it, or get a new one below.'; return; }
     clearPending();
     if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
   });
@@ -756,7 +756,7 @@
       redirectTo += '?handoff=' + h;
     }
     const { data, error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo, skipBrowserRedirect: true } });
-    if (error || !data || !data.url) { console.warn('[garden] oauth', error); gMsg.textContent = 'That did not work. Please try again.'; return; }
+    if (error || !data || !data.url) { console.warn('[garden] oauth', error); gMsg.textContent = 'That did not work. Please try again.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     if (!app) { location.href = data.url; return; }
     gMsg.textContent = 'Sign in in the window that just opened. Then come back here.';
     if (!window.open(data.url, '_blank')) location.href = data.url;

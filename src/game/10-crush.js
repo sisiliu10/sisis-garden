@@ -23,7 +23,7 @@ function crTone(f1,f2,dur,vol,type,at){const c=crCtx();if(!c)return;const t=c.cu
 const crSfx={
   smack(hi){crTone(hi?820:660,hi?1500:1250,.07,.05,'sine');crTone(2400,1800,.025,.012,'square');},   // a small "mwah"
   ring(){for(let i=0;i<4;i++)crTone(i%2?1320:1580,i%2?1320:1580,.09,.03,'square',i*.11);},
-  caught(){crTone(520,150,.55,.07,'square');crTone(260,90,.6,.06,'triangle',.05);},
+  caught(){try{Sfx.err(true);}catch(e){crTone(520,150,.55,.07,'square');crTone(260,90,.6,.06,'triangle',.05);}},
   tick(){crTone(1900,1700,.02,.01,'square');},
 };
 

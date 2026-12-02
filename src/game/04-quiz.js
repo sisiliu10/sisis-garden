@@ -490,7 +490,7 @@ async function qStartTopic(t){
   if(!qMine||qMine.id!==id)return;
   const ok=x=>x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.o)&&x.o.length===3&&x.o.every(v=>String(v).trim())&&new Set(x.o.map(v=>String(v).trim().toLowerCase())).size===3&&Number.isInteger(x.a)&&x.a>=0&&x.a<3;
   const all=(r&&Array.isArray(r.qs)?r.qs:[]).filter(ok);const fresh=all.filter(x=>{const h=qHash(x.q.trim());return !qSeen.includes(h)&&!qAsked.some(a=>qHash(a)===h);});const qs=(fresh.length>=4?fresh:all).slice(0,Q_N).map(x=>{const o=x.o.map(v=>String(v).trim().slice(0,60)),idx=shuffled([0,1,2]);return [x.q.trim().slice(0,200),idx.map(i=>o[i]),idx.indexOf(x.a)];});
-  if(qs.length<4){qMine=null;qPub();const why=r&&r.error;qErr=why==='limit'?'No more own topics today. Pick a category.':why==='auth'?'Your sign-in has expired. Reload the page and try again.':why==='net'||why==='slow'?'Can’t reach the question server. Try again.':'No questions came back for “'+t+'”. Try again or pick a category.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
+  if(qs.length<4){qMine=null;qPub();try{Sfx.err();}catch(e){}const why=r&&r.error;qErr=why==='limit'?'No more own topics today. Pick a category.':why==='auth'?'Your sign-in has expired. Reload the page and try again.':why==='net'||why==='slow'?'Can’t reach the question server. Try again.':'No questions came back for “'+t+'”. Try again or pick a category.'+(why?' ('+String(why).slice(0,12)+(r.why?': '+String(r.why).slice(0,120):'')+')':'');qRender(true);return;}
   qs.forEach(q=>qAsked.push(q[0]));try{localStorage.setItem('garden-quiz-asked',JSON.stringify(qAsked.slice(-150)));}catch(e){}
   qGenLearn(Date.now()-qMine.at);
   qMine.qs=qs;qMine.ph='play';qMine.t0=Date.now()+Q_LEAD;qPub();qTick();
@@ -528,7 +528,7 @@ function qTick(){
     if(P.ph==='count'){const n=Math.ceil(P.left/1000);if(n<=3&&qBeepK!==g.id+n){qBeepK=g.id+n;try{Sfx.beep(false);}catch(e){}}}
     else if(P.ph==='q'&&P.i===0&&qBeepK!==g.id+'go'&&P.T.S[0]>now-600){qBeepK=g.id+'go';try{Sfx.beep(true);}catch(e){}}
     const sk=g?g.id+P.ph+(P.i??''):'';
-    if(sk!==qSoundK){qSoundK=sk;try{if(P.ph==='rev'&&qMy.id===g.id&&qMy.a[P.i]&&qMy.a[P.i][0]===g.qs[P.i][2])Sfx.yay(.5);else if(P.ph==='end'&&qMy.id===g.id){Sfx.quack(.5);qTalk=performance.now()+500;}}catch(e){}}
+    if(sk!==qSoundK){qSoundK=sk;try{if(P.ph==='rev'&&qMy.id===g.id&&qMy.a[P.i]&&qMy.a[P.i][0]===g.qs[P.i][2])Sfx.yay(.5);else if(P.ph==='rev'&&qMy.id===g.id)Sfx.err();else if(P.ph==='end'&&qMy.id===g.id){Sfx.quack(.5);qTalk=performance.now()+500;}}catch(e){}}
     if(P.ph==='end'&&g.ph==='play'&&qConfId!==g.id&&qMy.id===g.id){qConfId=g.id;const up=g.qs.length-1,ps=qPlayers(g),sc=ps.map(p=>qScore(g,p.a,up)),top=Math.max(0,...sc);
       if(top>0&&ps.some((p,i)=>p.me&&sc[i]===top)){qConfetti();coinsForWin(ps.length>1?10:3);}}
     qRender();}

@@ -1,3 +1,22 @@
+/* ================= interface sounds: Cuelume (09-cuelume.js), warm default theme =================
+   Within one moment the most meaningful cue wins: a tap that opens a window sounds like opening, not like tap plus open,
+   and an error drowns out the tap that caused it. */
+const UiCue=(()=>{
+  let pend=null,timer=null;
+  function cue(name,opt,prio){if(document.hidden||typeof Cue==='undefined')return;try{Cue.unlock();}catch(e){}
+    if(!pend||prio>=pend.prio)pend={name,opt,prio};
+    if(!timer)timer=setTimeout(()=>{const p=pend;pend=null;timer=null;try{Cue.play(p.name,p.opt);}catch(e){}window.__cues=(window.__cues||[]).concat(p.name).slice(-30);},0);}
+  try{Cue.setTheme('default');Cue.setVolume(.8);}catch(e){}
+  // typing sounds in every text field (not passwords), also fields added later
+  const tag=()=>document.querySelectorAll('input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],textarea').forEach(el=>{if(!el.hasAttribute('data-cuelume-type'))el.setAttribute('data-cuelume-type','');});
+  try{tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});Cue.bind();}catch(e){}
+  // every window (.modal) opening or closing
+  try{new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!el.classList||!el.classList.contains('modal'))continue;
+      const was=/(^|\s)show(\s|$)/.test(m.oldValue||''),is=el.classList.contains('show');if(was!==is)cue(is?'open':'close',undefined,2);}})
+    .observe(document.body,{attributes:true,attributeFilter:['class'],attributeOldValue:true,subtree:true});}catch(e){}
+  return {cue};
+})();
+window.__uiErr=()=>UiCue.cue('error',undefined,3);
 /* ================= sound effects (generated live, no samples) ================= */
 const Sfx=(()=>{
   // water splash, built from noise and bubbles (no pitched "thump"):
@@ -116,7 +135,7 @@ const Sfx=(()=>{
      g.gain.setValueAtTime(0,t2);g.gain.linearRampToValueAtTime(.05*v,t2+.2);g.gain.exponentialRampToValueAtTime(.0005,t2+.55);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t2,0,.58);}
   }
   // interface click: a short soft "tock", so every press answers at once (deeper for the main action of a window)
-  function click(main){if(document.hidden)return;const c=Snd.get();if(!c)return;const t=c.currentTime+.005,f=main?520:760;
+  function click(main){if(typeof Cue!=='undefined'){UiCue.cue('tap',main?{emphasis:'strong'}:undefined,1);return;}if(document.hidden)return;const c=Snd.get();if(!c)return;const t=c.currentTime+.005,f=main?520:760;
     const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.045);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(main?.16:.11,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
     o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.09);
@@ -124,7 +143,7 @@ const Sfx=(()=>{
     const n=c.createBufferSource();n.buffer=b;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2200;const ng=c.createGain();ng.gain.value=main?.07:.05;
     n.connect(hp);hp.connect(ng);ng.connect(c.destination);n.start(t);}
   // someone arrives: two soft rising notes, like a little door bell
-  function join(){window.__joins=(window.__joins||0)+1;if(document.hidden)return;const c=Snd.get();if(!c)return;const t=c.currentTime+.01;
+  function join(){window.__joins=(window.__joins||0)+1;if(typeof Cue!=='undefined'){UiCue.cue('ready',undefined,1);return;}if(document.hidden)return;const c=Snd.get();if(!c)return;const t=c.currentTime+.01;
     [[659,0],[988,.11]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,t+d);
       g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(.13,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.42);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.45);});}
   // game-show countdown: a short 8-bit beep for 3, 2, 1 and a higher, longer one for "go"
@@ -149,7 +168,7 @@ const Sfx=(()=>{
     o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(260,t+.09);lp.type='lowpass';lp.frequency.value=1400;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09*v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.12);
     o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13);});}
   // a coin: two quick bright notes (three for a big win)
-  function coin(big){const c=ready();if(!c)return;const t0=c.currentTime+.01;(big?[988,1319,1976]:[988,1319]).forEach((f,i)=>{const t=t0+i*.07,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;
+  function coin(big){if(typeof Cue!=='undefined'){UiCue.cue('success',{emphasis:big?'strong':'subtle'},2);return;}const c=ready();if(!c)return;const t0=c.currentTime+.01;(big?[988,1319,1976]:[988,1319]).forEach((f,i)=>{const t=t0+i*.07,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+(i===(big?2:1)?.28:.08));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3);});}
   // treasure map: parchment rustling open (a swell of dry rustle and crackles, then a soft flap), or a short rustle when it rolls up
   function paper(open){if(document.hidden)return;const c=Snd.get();if(!c)return;if(c.state==='suspended')Snd.unlock();
@@ -169,6 +188,8 @@ const Sfx=(()=>{
     const k=c.createOscillator(),kg=c.createGain(),f=c.createBiquadFilter();k.type='sawtooth';f.type='bandpass';f.frequency.value=900;f.Q.value=6;
     k.frequency.setValueAtTime(70,t+.1);k.frequency.linearRampToValueAtTime(95,t+.3);kg.gain.setValueAtTime(.0001,t+.1);kg.gain.linearRampToValueAtTime(.03,t+.14);kg.gain.exponentialRampToValueAtTime(.0005,t+.32);
     k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
-  return {hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // something did not work: a wrong answer, a fish that got away, a field left empty, a place you cannot go yet
+  function err(strong){UiCue.cue('error',strong?{emphasis:'strong'}:undefined,3);}
+  return {err,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

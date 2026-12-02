@@ -3,6 +3,9 @@
 // stored, only city, region and country, in a row only the garden keeper can read (data/users/<OWNER>/geo/<uid>).
 // Chat voice (only when ELEVENLABS_API_KEY is set): a chat line the player sends is read aloud by ElevenLabs. Only that
 // line goes there, nothing else about the player. Character limits per player, per day and per month keep the bill fixed.
+// New players: the first time a freshly signed-up player is seen (their first city lookup), the garden keeper gets an
+// email through Resend: name, handle, city and a link to the admin page. Needs the secrets RESEND_API_KEY, NOTIFY_EMAIL
+// (to) and NOTIFY_FROM (a sender on the Resend domain). No address lives in this file.
 // Hard limits so the bill stays tiny: 1 agent round and 15 quizzes per person per day, 150 calls a day for everyone,
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -14,6 +17,24 @@ const GMODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
 const URL = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const MODEL = 'claude-haiku-5-5';
+const RKEY = Deno.env.get('RESEND_API_KEY'), NOTIFY_TO = Deno.env.get('NOTIFY_EMAIL'), NOTIFY_FROM = Deno.env.get('NOTIFY_FROM');
+const ADMIN_URL = 'https://sisiliu10.github.io/sisis-garden/admin.html';
+async function tellKeeper(admin: any, user: any, place: any) {
+  if (!RKEY || !NOTIFY_TO || !NOTIFY_FROM) return;
+  let name = '', handle = '';
+  try { const { data: g } = await admin.from('docs').select('data').eq('path', 'gardens/' + user.id).maybeSingle(); name = s(g?.data?.name, 30); handle = s(g?.data?.handle, 30); } catch { /* no garden yet */ }
+  const one = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
+  const who = one(name) || 'A new player', where = [place.c, place.n || place.cc].filter(Boolean).join(', ');
+  const text = who + (handle ? ' (@' + one(handle) + ')' : '') + ' just joined Sisi\'s Garden' + (where ? ' from ' + where : '') + '.\n\n' +
+    'Signed up: ' + new Date(Date.parse(user.created_at || '') || Date.now()).toISOString().slice(0, 16).replace('T', ' ') + ' UTC\n' +
+    'All players: ' + ADMIN_URL + '\n';
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + RKEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: NOTIFY_FROM, to: [NOTIFY_TO], subject: 'New player: ' + who, text }), signal: AbortSignal.timeout(6000),
+    });
+  } catch { /* the mail is a nice-to-have; the game goes on */ }
+}
 const EKEY = Deno.env.get('ELEVENLABS_API_KEY');
 const EVOICE = Deno.env.get('ELEVENLABS_VOICE') || 'JBFqnCBsd6RMkjVDRZzb';   // a premade ElevenLabs voice; set another id as a secret
 const TTS_LINE = 200;                    // characters per line
@@ -157,6 +178,8 @@ Deno.serve(async (req) => {
     // su: where they were first seen (for new players: where they signed up), never overwritten
     const data = { ...place, t: now, su: old?.su || { ...place, t: now } };
     const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data, updated_at: new Date().toISOString() });
+    // first time this player is seen, and the account is new (not an old player coming back): tell the keeper
+    if (!we && !old && Date.now() - (Date.parse(user.created_at || '') || 0) < 3 * 864e5 && user.id !== OWNER) await tellKeeper(admin, user, place);
     return out(we ? { error: 'save' } : { ok: true });
   }
 

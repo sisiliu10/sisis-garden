@@ -26,6 +26,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
   `data/users/<OWNER>/geo/<uid>` (readable by the garden keeper only), never the IP. Sisi chose this (1 Dec 2026).
   ElevenLabs (only when the secret `ELEVENLABS_API_KEY` is set): the chat line a signed-in player sends, to read it
   aloud on their own screen. Nothing else about the player. Limits in characters per player, day and month. Sisi chose this (2 Dec 2026).
+  Resend (only when RESEND_API_KEY, NOTIFY_EMAIL and NOTIFY_FROM are set): one email to the garden keeper when a newly
+  signed-up player is first seen (name, handle, city, link to admin.html). Sisi asked for this (2 Dec 2026).
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
   nothing else) goes to Anthropic or Gemini for a short gallery title. Only sisi-liu.de may call it, deployed with
   `--no-verify-jwt`, small per-IP and daily limits. Sisi asked for this (2 Dec 2026).

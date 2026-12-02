@@ -625,7 +625,7 @@
 .shb{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:600;min-width:64px;padding:4px 8px;background:#ffe27a;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.25);cursor:pointer}
 .shb .ci{width:8px;height:8px;background:linear-gradient(#fff6c8,#fff6c8) 1px 1px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 1px #8a6414}
 .shb:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
-.shb:disabled{background:#f1ede4;color:#9a919e;box-shadow:none;cursor:default}
+.shb:disabled,.shb.poor{background:#f1ede4;color:#9a919e;box-shadow:none;cursor:default}
 .shi.have{background:#f4fbef}.shi.have .shb{background:none;border-color:transparent;color:#4f9e43}
 
 /* friend book */

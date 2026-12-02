@@ -219,7 +219,8 @@ function renderShop(){
       const nm=document.createElement('span');nm.className='n';nm.textContent=it.n;
       const b=document.createElement('button');b.type='button';b.className='shb';
       if(have){b.textContent=it.acc?'In the wardrobe':'Bought';b.disabled=true;}
-      else{b.innerHTML='<i class="ci"></i>'+it.p;b.disabled=w.n<it.p;b.onclick=()=>buy(it);}
+      else{b.innerHTML='<i class="ci"></i>'+it.p;const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
+        b.onclick=()=>{if(wallet().n<it.p){try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}buy(it);};}
       if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='104px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});

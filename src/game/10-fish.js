@@ -151,13 +151,13 @@ function fishUpdate(dt){
       try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(35);}catch(e){}}
     return;}
   // the bite window: short (rare fish bite shortest); the first few catches get more time
-  if(F.ph==='bite'&&F.t>=F.sp.win/1000*(fishNewbie()?1:.7)+(fishNewbie()?.6:.12)){sayFish(F.sp.id==='boot'?'Hm, nothing.':'Too slow, it got away …',1600);fishStreak=0;fish=null;return;}
+  if(F.ph==='bite'&&F.t>=F.sp.win/1000*(fishNewbie()?1:.7)+(fishNewbie()?.6:.12)){try{if(F.sp.id!=='boot')Sfx.err();}catch(e){}sayFish(F.sp.id==='boot'?'Hm, nothing.':'Too slow, it got away …',1600);fishStreak=0;fish=null;return;}
   if(F.ph==='fight'){
     F.tt=(F.tt||0)+dt;F.jerk=Math.max(0,F.jerk-dt);
     // the fish tugs back a little all the time (a bit harder for the big ones), so you have to keep tapping
     if(F.taps>0&&F.t>.35){F.taps=Math.max(0,F.taps-dt*(.5+F.n/40));fishPos(F);}
     if(Math.random()<dt*2.5)spawn({kind:'ring',x:F.fx+(Math.random()*4-2),y:F.fy,r:2,life:.5});
-    if(F.tt>=REEL_T){sayFish(F.n>=23?'The big one got away …':'It got away …',1700);try{Sfx.splash(false,.4);}catch(e){}splash(F.fx,F.fy,6,.25,false);fishStreak=0;fish=null;}
+    if(F.tt>=REEL_T){try{Sfx.err();}catch(e){}sayFish(F.n>=23?'The big one got away …':'It got away …',1700);try{Sfx.splash(false,.4);}catch(e){}splash(F.fx,F.fy,6,.25,false);fishStreak=0;fish=null;}
     return;}
   if(F.ph==='reel'&&F.t>=.5){F.ph='show';F.t=0;landFish(F.sp,F.left);return;}
   if(F.ph==='show'&&F.t>=2.4){fish=null;}

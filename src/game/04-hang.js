@@ -44,7 +44,7 @@ function hGuess(c){
   if(hMy.id!==g.id)hMy={id:g.id,l:{}};
   if(hState(g).set.has(c))return;
   hMy.l[c]=Date.now()-g.at;pjPub({k:'hang',id:g.id,l:hMy.l});
-  try{g.w.includes(c)?Sfx.click():Sfx.beep(false,.6);}catch(e){}
+  try{g.w.includes(c)?Sfx.click():Sfx.err();}catch(e){}
   hTick();
 }
 function hTick(){
