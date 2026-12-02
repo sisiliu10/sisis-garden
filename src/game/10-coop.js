@@ -365,15 +365,19 @@ function coShowOv(k){
   if(k==='menu'){
     {const cv=document.createElement('canvas');cv.className='copair';cv.width=26;cv.height=13;const x=cv.getContext('2d');
       [['sun',1,1],['rain',14,0]].forEach(([kk,ox,oy])=>CO_SPR[kk].forEach((row,j)=>[...row].forEach((ch,i)=>{const c=CO_PAL[kk][ch];if(c){x.fillStyle=c;x.fillRect(ox+(kk==='rain'?10-i:i),oy+j,1,1);}})));coOv.appendChild(pxCanvas(cv));}
-    h('SUN & RAIN');p('Sunny must stay out of the water, Drip out of the embers, and mud stops you both. Collect your gems and meet at your doors.');
+    h('SUN & RAIN');
     const offers=coOffers(),r1=row();
     offers.slice(0,2).forEach(of=>r1.appendChild(coBtn('Join '+of.n,()=>coJoin(of),'dark')));
     if(!offers.length)r1.appendChild(coBtn('Play online',()=>coHost(coPick),'dark'));
     r1.appendChild(coBtn(coTouch()?'Two on this screen':'Two at one keyboard',()=>coLocal('local')));
     r1.appendChild(coBtn('Alone',()=>coLocal('solo')));
-    const r2=row();r2.classList.add('colv');
-    CO_LEVELS.forEach((L,i)=>{const b=coBtn('',()=>{coPick=i;coShowOv('menu');},'lvb'+(coPick===i?' on':''));const best=coBest[i];
-      b.innerHTML='';const a=document.createElement('b');a.textContent=(i+1)+' '+L.n;const s=document.createElement('span');s.textContent=best?'★'.repeat(best.s)+'☆'.repeat(3-best.s)+'  '+coClock(best.t):'not played yet';b.append(a,s);r2.appendChild(b);});
+    // one level at a time: small arrows step through them (the first one you have not finished is picked)
+    const r2=row();r2.classList.add('colv');const N=CO_LEVELS.length,best=coBest[coPick];
+    const step=d=>coBtn(d<0?'‹':'›',()=>{coPick=(coPick+d+N)%N;coShowOv('menu');},'lvs');
+    const a=step(-1),z=step(1);a.setAttribute('aria-label','Previous level');z.setAttribute('aria-label','Next level');
+    const lab=document.createElement('span');lab.className='lvn';lab.textContent=(coPick+1)+' '+CO_LEVELS[coPick].n;
+    const st=document.createElement('span');st.className='lvst';st.textContent=best?'★'.repeat(best.s)+'☆'.repeat(3-best.s):'';
+    r2.append(a,lab,st,z);
   }else if(k==='wait'){h('WAITING FOR A PARTNER');p('Ask a friend at your place (your garden or cottage) to open Arcade, then Sun & Rain, and tap Join. You will be Sunny.');row().appendChild(coBtn('Cancel',()=>{coEndOnline(false);coMenu();}));}
   else if(k==='join'){h('JOINING');p('Saying hello to '+(coPartner||'your friend')+' ...');}
   else if(k==='win'&&co&&co.res){const R3=co.res;h('LEVEL DONE');p(coClock(co.t)+'   gems '+R3.got+'/'+R3.all+'   '+'★'.repeat(R3.stars)+'☆'.repeat(3-R3.stars)+(R3.coins?'   +'+R3.coins+' coins':''));
@@ -386,7 +390,7 @@ let coPick=0;
 function coClock(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function coGo(n){if(!co)return;const mode=co.mode,role=co.role;coLevel(n,mode,role);if(mode==='online')coSend({t:'go',lv:n,n:(me().name||'Me').slice(0,14)});}
 function coLocal(mode){coEndOnline(true);coIn.sun={l:0,r:0,j:0};coIn.rain={l:0,r:0,j:0};coIn.any={l:0,r:0,j:0};coLevel(coPick,mode,'sun');coSay(mode==='solo'?(coTouch()?'Tap the switch button to swap between Sunny and Drip.':'Tab switches between Sunny and Drip.'):coTouch()?'Sunny plays on the left buttons, Drip on the right.':'Sunny: W A D.   Drip: arrow keys.');}
-function coMenu(){co=null;coShowOv('menu');coPaintCtl();coHint.textContent=coTouch()?'':'Arrow keys or WASD to run, up or space to jump.';}
+function coMenu(){co=null;coShowOv('menu');coPaintCtl();coHint.textContent='';}
 
 /* ---------- controls: keys on a laptop, big buttons on a phone ---------- */
 const CO_KEYS={a:['sun','l'],d:['sun','r'],w:['sun','j'],arrowleft:['rain','l'],arrowright:['rain','r'],arrowup:['rain','j'],' ':['any','j']};
@@ -418,7 +422,7 @@ function coPaintCtl(){
 }
 
 /* ---------- the window ---------- */
-function openCoop(){coM.classList.add('show');coMenu();coFit();coLast=performance.now();}
+function openCoop(){coM.classList.add('show');coPick=Math.max(0,CO_LEVELS.findIndex((L,i)=>!coBest[i]));coMenu();coFit();coLast=performance.now();}
 function coClose(){if(co&&co.mode==='online')coEndOnline(true);else coEndOnline(false);co=null;coM.classList.remove('show');}
 document.getElementById('coClose').onclick=()=>coClose();
 (function coFrame(now){requestAnimationFrame(coFrame);if(!coM.classList.contains('show'))return;

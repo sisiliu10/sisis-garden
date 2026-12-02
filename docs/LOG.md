@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Sun & Rain: Startmenü schlicht
+- Sisi: „not beautiful, I don't want to see all levels, too much“ und „text“. Menü zeigt jetzt nur noch die beiden Figuren,
+  den Titel, die drei Knöpfe und darunter ein Level mit kleinen Pfeilen ‹ › (plus Sterne, wenn schon gespielt). Startet beim
+  ersten noch nicht geschafften Level. Erklärsatz und Tastenhinweis im Menü weg (der Hinweis kommt erst im Spiel), kleiner
+  Titel oben links im Menü ausgeblendet (doppelt), Panel im Menü schmal (460px).
+
 ## 2026-12-02 Arcade-Halle statt Automat im Häuschen
 - Sisi: „ich will einen Arcade-Raum statt nur einem Automaten, mit diesem Vibe … erst Map, dann Arcade auswählen“
   (Vorlage: Neon-Spielhalle, eigene Zeichnung). Neue Datei `src/game/03-arcroom.js`.

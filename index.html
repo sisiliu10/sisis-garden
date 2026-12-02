@@ -1302,7 +1302,11 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .coov .corow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .coov .btn{font-size:14px;padding:6px 12px}
 .coov .btn.dark{background:#e8506c;border-color:#fff6e0;color:#fff}
-.coov .colv{gap:6px;max-width:720px;margin-left:auto;margin-right:auto}   /* 8 levels: four in a row */
+.coov .colv{gap:10px;align-items:center;margin-top:2px}   /* one level at a time, arrows step through */
+.coov .lvs{background:none;border:0;box-shadow:none;color:#ffd034;font-size:18px;padding:2px 8px}
+.coov .lvs:hover{color:#fff6e0}
+.coov .lvn{font-size:14px;color:#fff6e0}.coov .lvst{font-size:12px;color:#ffd034;min-width:0}.coov .lvst:empty{display:none}
+#coM.comenu .cop{width:min(460px,100%)}#coM.comenu .arct{visibility:hidden}
 .coov .lvb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;background:#3b2a6e;color:#fff6e0;border-color:#fff6e0;min-width:150px;text-align:left}
 .coov .lvb b{font-size:13px;line-height:16px}.coov .lvb span{font-size:12px;line-height:15px;color:#ffd034}
 .coov .lvb.on{background:#fff6e0;color:#241650}.coov .lvb.on span{color:#b3407a}
@@ -12264,15 +12268,19 @@ function coShowOv(k){
   if(k==='menu'){
     {const cv=document.createElement('canvas');cv.className='copair';cv.width=26;cv.height=13;const x=cv.getContext('2d');
       [['sun',1,1],['rain',14,0]].forEach(([kk,ox,oy])=>CO_SPR[kk].forEach((row,j)=>[...row].forEach((ch,i)=>{const c=CO_PAL[kk][ch];if(c){x.fillStyle=c;x.fillRect(ox+(kk==='rain'?10-i:i),oy+j,1,1);}})));coOv.appendChild(pxCanvas(cv));}
-    h('SUN & RAIN');p('Sunny must stay out of the water, Drip out of the embers, and mud stops you both. Collect your gems and meet at your doors.');
+    h('SUN & RAIN');
     const offers=coOffers(),r1=row();
     offers.slice(0,2).forEach(of=>r1.appendChild(coBtn('Join '+of.n,()=>coJoin(of),'dark')));
     if(!offers.length)r1.appendChild(coBtn('Play online',()=>coHost(coPick),'dark'));
     r1.appendChild(coBtn(coTouch()?'Two on this screen':'Two at one keyboard',()=>coLocal('local')));
     r1.appendChild(coBtn('Alone',()=>coLocal('solo')));
-    const r2=row();r2.classList.add('colv');
-    CO_LEVELS.forEach((L,i)=>{const b=coBtn('',()=>{coPick=i;coShowOv('menu');},'lvb'+(coPick===i?' on':''));const best=coBest[i];
-      b.innerHTML='';const a=document.createElement('b');a.textContent=(i+1)+' '+L.n;const s=document.createElement('span');s.textContent=best?'★'.repeat(best.s)+'☆'.repeat(3-best.s)+'  '+coClock(best.t):'not played yet';b.append(a,s);r2.appendChild(b);});
+    // one level at a time: small arrows step through them (the first one you have not finished is picked)
+    const r2=row();r2.classList.add('colv');const N=CO_LEVELS.length,best=coBest[coPick];
+    const step=d=>coBtn(d<0?'‹':'›',()=>{coPick=(coPick+d+N)%N;coShowOv('menu');},'lvs');
+    const a=step(-1),z=step(1);a.setAttribute('aria-label','Previous level');z.setAttribute('aria-label','Next level');
+    const lab=document.createElement('span');lab.className='lvn';lab.textContent=(coPick+1)+' '+CO_LEVELS[coPick].n;
+    const st=document.createElement('span');st.className='lvst';st.textContent=best?'★'.repeat(best.s)+'☆'.repeat(3-best.s):'';
+    r2.append(a,lab,st,z);
   }else if(k==='wait'){h('WAITING FOR A PARTNER');p('Ask a friend at your place (your garden or cottage) to open Arcade, then Sun & Rain, and tap Join. You will be Sunny.');row().appendChild(coBtn('Cancel',()=>{coEndOnline(false);coMenu();}));}
   else if(k==='join'){h('JOINING');p('Saying hello to '+(coPartner||'your friend')+' ...');}
   else if(k==='win'&&co&&co.res){const R3=co.res;h('LEVEL DONE');p(coClock(co.t)+'   gems '+R3.got+'/'+R3.all+'   '+'★'.repeat(R3.stars)+'☆'.repeat(3-R3.stars)+(R3.coins?'   +'+R3.coins+' coins':''));
@@ -12285,7 +12293,7 @@ let coPick=0;
 function coClock(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function coGo(n){if(!co)return;const mode=co.mode,role=co.role;coLevel(n,mode,role);if(mode==='online')coSend({t:'go',lv:n,n:(me().name||'Me').slice(0,14)});}
 function coLocal(mode){coEndOnline(true);coIn.sun={l:0,r:0,j:0};coIn.rain={l:0,r:0,j:0};coIn.any={l:0,r:0,j:0};coLevel(coPick,mode,'sun');coSay(mode==='solo'?(coTouch()?'Tap the switch button to swap between Sunny and Drip.':'Tab switches between Sunny and Drip.'):coTouch()?'Sunny plays on the left buttons, Drip on the right.':'Sunny: W A D.   Drip: arrow keys.');}
-function coMenu(){co=null;coShowOv('menu');coPaintCtl();coHint.textContent=coTouch()?'':'Arrow keys or WASD to run, up or space to jump.';}
+function coMenu(){co=null;coShowOv('menu');coPaintCtl();coHint.textContent='';}
 
 /* ---------- controls: keys on a laptop, big buttons on a phone ---------- */
 const CO_KEYS={a:['sun','l'],d:['sun','r'],w:['sun','j'],arrowleft:['rain','l'],arrowright:['rain','r'],arrowup:['rain','j'],' ':['any','j']};
@@ -12317,7 +12325,7 @@ function coPaintCtl(){
 }
 
 /* ---------- the window ---------- */
-function openCoop(){coM.classList.add('show');coMenu();coFit();coLast=performance.now();}
+function openCoop(){coM.classList.add('show');coPick=Math.max(0,CO_LEVELS.findIndex((L,i)=>!coBest[i]));coMenu();coFit();coLast=performance.now();}
 function coClose(){if(co&&co.mode==='online')coEndOnline(true);else coEndOnline(false);co=null;coM.classList.remove('show');}
 document.getElementById('coClose').onclick=()=>coClose();
 (function coFrame(now){requestAnimationFrame(coFrame);if(!coM.classList.contains('show'))return;
@@ -13420,7 +13428,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796242947"></script>
+<script src="config.js?v=1796243115"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -13451,7 +13459,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '02.12. 21:22';
+  const BUILD = '02.12. 21:25';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -14058,7 +14066,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 21:22';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 21:25';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
