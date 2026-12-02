@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Arcade-Halle: Automaten mit eigener Form statt gerader Reihe
+- Sisi: „die hintere Reihe … zu langweilig, die stehen alle gerade in einer Reihe“. Jetzt hat jedes Gerät eine eigene Form
+  und einen eigenen Platz (`AR_M` in `03-arcroom.js`, mit Zeichenfunktion, Standpunkt, Tipp-Feld, Tiefe):
+  Bee Flight als Automat mit Haube, leicht zum Raum gedreht (linke Seite sichtbar, Biene auf dem Schild); Sun & Rain als
+  breiter Zweier-Automat mit zwei Sticks und zwei Barhockern davor; Office Crush als hoher Liebestester mit Neon-Herz und
+  zappelnder Anzeige; Rain Catch als weißer, runder Candy-Automat; The Egg als Kapselautomat an der linken Wand mit
+  goldenem Ei obendrauf; Hangman an der rechten Wand von der Seite (grüner Bildschirmschein). In der Mitte der Rückwand
+  ein Wandbildschirm im Demo-Modus unter dem ARCADE-Schild. Staffelei etwas nach rechts, Quiz-Pult nach links.
+
 ## 2026-12-02 Sun & Rain: Startmenü schlicht
 - Sisi: „not beautiful, I don't want to see all levels, too much“ und „text“. Menü zeigt jetzt nur noch die beiden Figuren,
   den Titel, die drei Knöpfe und darunter ein Level mit kleinen Pfeilen ‹ › (plus Sterne, wenn schon gespielt). Startet beim
