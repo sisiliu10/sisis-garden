@@ -28,7 +28,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 ## 2026-12-02 (doodle-title, for sisi-liu.de)
 - Built: edge function `functions/doodle-title`. It gets a doodle from sisi-liu.de (small JPEG) and answers with a short
   gallery title (Gemini free tier only, so it never costs money). Only origin sisi-liu.de, limits per IP and per day. Game code unchanged.
-- Assumed: Sisi deploys it with `supabase functions deploy doodle-title --no-verify-jwt`. Until then the site makes up a title itself.
+- Deployed via the dashboard (JWT check off). Gemini free tier was overloaded (503), so first choice is now Qwen via
+  OpenRouter `:free` (secret OPENROUTER_API_KEY, set by Sisi), Gemini as backup. Site waits max 2 s, else its own title.
 
 ## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
 - Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.

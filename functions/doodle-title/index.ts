@@ -1,8 +1,11 @@
 // sisi-liu.de: gives a doodle drawn on the home page a short, whimsical gallery title.
 // Only the small doodle image is sent to the model (no names, no IPs stored). Only sisi-liu.de may call it.
 // Deploy with JWT verification off (the site has no login): supabase functions deploy doodle-title --no-verify-jwt
-// Free only: uses the Gemini key (secret `gemini` or GEMINI_API_KEY, Google AI Studio free tier), never a paid API.
-// If Gemini is busy or its free quota is used up, it answers 502 and the site makes up a title itself.
+// Free only, and fast: the site waits at most 2 seconds, then keeps its own made-up title.
+// First choice: an open-source Chinese vision model (Qwen) through OpenRouter's free endpoints (secret OPENROUTER_API_KEY,
+// `:free` models cost nothing). Backup: Gemini free tier (secret `gemini`). Never a paid API.
+const ORKEY = Deno.env.get('OPENROUTER_API_KEY');
+const ORMODELS = ['qwen/qwen3.8-27b:free', 'qwen/qwen2.5-vl-72b-instruct:free'];
 const GKEY = Deno.env.get('GEMINI_API_KEY') || Deno.env.get('gemini');
 const GMODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
 const ORIGINS = ['https://sisi-liu.de', 'https://www.sisi-liu.de'];
@@ -28,40 +31,35 @@ function cors(origin: string) {
 const clean = (t: string) => t.replace(/["“”'`*_#]/g, '').replace(/\s+/g, ' ').replace(/[.!]+$/, '').trim().toLowerCase().slice(0, 60);
 
 async function title(mime: string, data: string): Promise<string | null> {
-  if (!GKEY) { console.error('no gemini key'); return null; }
-  // lite models first: fast, and they don't "think" (thinking can eat the whole output budget and leave no answer).
-  // Free Gemini models are often overloaded (503): try the next one, and after a short pause one more round.
-  const think = (m: string) => /lite/.test(m) ? null : /^gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
-  const models = [...new Set(['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-latest', GMODEL])];
-  const until = Date.now() + 12000;
-  for (let round = 0; round < 2; round++) {
-    for (const model of models) {
-      for (const withCfg of [true, false]) {
-        if (Date.now() > until) return null;
-        const cfg = withCfg ? think(model) : null;
-        if (!withCfg && !think(model)) break;
-        try {
-          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-            method: 'POST', signal: AbortSignal.timeout(6000),
-            headers: { 'x-goog-api-key': GKEY, 'content-type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: mime, data } }, { text: PROMPT }] }],
-              generationConfig: { maxOutputTokens: 200, ...(cfg ? { thinkingConfig: cfg } : {}) } }),
-          });
-          if (!r.ok) {
-            const msg = ((await r.text()).match(/"message":\s*"([^"]{0,140})/) || [])[1] || '';
-            console.error('gemini', model, r.status, msg);
-            if (r.status === 400 && cfg) continue;
-            break;
-          }
-          const j: any = await r.json();
-          const t = clean((j?.candidates?.[0]?.content?.parts || []).filter((p: any) => !p?.thought).map((p: any) => p?.text || '').join(''));
-          if (t) return t;
-          console.error('gemini', model, 'empty', j?.candidates?.[0]?.finishReason || '');
-          break;
-        } catch (e) { console.error('gemini', model, String(e)); break; }
-      }
+  const until = Date.now() + 1700;   // the site stops waiting after 2 s
+  const left = () => Math.max(200, until - Date.now());
+  if (ORKEY) {
+    for (const model of ORMODELS) {
+      if (Date.now() > until - 300) break;
+      try {
+        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST', signal: AbortSignal.timeout(left()),
+          headers: { authorization: 'Bearer ' + ORKEY, 'content-type': 'application/json', 'x-title': 'sisi-liu.de doodles' },
+          body: JSON.stringify({ model, max_tokens: 24, temperature: 1, reasoning: { enabled: false },
+            messages: [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'data:' + mime + ';base64,' + data } }, { type: 'text', text: PROMPT }] }] }),
+        });
+        if (!r.ok) { console.error('openrouter', model, r.status, (await r.text()).slice(0, 160)); continue; }
+        const j: any = await r.json();
+        const t = clean(String(j?.choices?.[0]?.message?.content || ''));
+        if (t) return t;
+      } catch (e) { console.error('openrouter', model, String(e)); }
     }
-    await new Promise((res) => setTimeout(res, 1500));
+  }
+  if (GKEY && Date.now() < until - 300) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent', {
+        method: 'POST', signal: AbortSignal.timeout(left()),
+        headers: { 'x-goog-api-key': GKEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: mime, data } }, { text: PROMPT }] }], generationConfig: { maxOutputTokens: 40 } }),
+      });
+      if (r.ok) { const j: any = await r.json(); const t = clean((j?.candidates?.[0]?.content?.parts || []).map((p: any) => p?.text || '').join('')); if (t) return t; }
+      else console.error('gemini', r.status);
+    } catch (e) { console.error('gemini', String(e)); }
   }
   return null;
 }
