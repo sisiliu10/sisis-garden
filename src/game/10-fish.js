@@ -127,10 +127,10 @@ function fishTap(){
     const n=FISH_TAPS[F.sp.id]||12;
     Object.assign(F,{ph:'fight',t:0,tt:0,n,taps:0,fx:F.bx,fy:F.by,jerk:0});
     try{Sfx.reel();}catch(e){}splash(F.bx,F.by,8,.3,false);
-    sayFish(n>=23?'A big one! Tap tap tap!':fishNewbie()?'Tap fast to reel it in!':'Tap tap tap!',1300);
+    fishSay=null;reelCardShow(F);   // the card above the avatar says how many taps (no bubble on top of it)
     return true;}
   if(F.ph==='fight'){   // every tap reels it a little closer
-    F.taps++;F.jerk=.12;fishPos(F);const k=Math.min(1,F.taps/F.n);
+    F.taps++;F.jerk=.12;fishPos(F);const k=Math.min(1,F.taps/F.n);reelCardTap();
     if(Math.round(F.taps)%2===0)spawn({kind:'ring',x:F.fx,y:F.fy,r:3+Math.min(4,F.n/8),life:.4});
     try{Sfx.tick(.4+.6*k);}catch(e){}
     if(F.taps>=F.n){F.ph='reel';F.t=0;F.left=REEL_T-F.tt;F.bx=F.fx;F.by=F.fy;try{Sfx.reel();}catch(e){}splash(F.fx,F.fy,10,.35,false);}
@@ -202,19 +202,35 @@ function drawAngler(x,y,side,bx,by,st,t,spId,k){
 function drawMyFishing(t){
   if(!fish||scene!=='garden')return;const F=fish;
   const st=F.ph==='wait'&&F.dip>0?'dip':F.ph;
-  if(F.ph==='fight'){drawAngler(av.x,av.y,F.side,F.fx,F.fy,'fight',t,F.sp.id,F.jerk);drawReelBar(av.x,av.y,F,t);return;}
+  if(F.ph==='fight'){drawAngler(av.x,av.y,F.side,F.fx,F.fy,'fight',t,F.sp.id,F.jerk);return;}
   drawAngler(av.x,av.y,F.side,F.bx,F.by,st,t,F.sp.id,F.ph==='cast'?F.t/.55:F.ph==='reel'?F.t/.5:0);
 }
-// under your feet on the dock while reeling (a speech bubble never covers it): the longer the bar, the bigger the
-// fish. Gold fills with your taps, the line under it is the time left
-function drawReelBar(x,y,F,t){
-  const w=10+F.n,x0=Math.round(x)-Math.floor(w/2),y0=Math.round(y)+3,k=Math.min(1,F.taps/F.n),f=Math.round((w-2)*k),left=Math.max(0,1-(F.tt||0)/REEL_T);
-  R(x0-1,y0-1,w+2,8,'#2a2430');R(x0,y0,w,4,'#3a4652');
-  if(f>0){R(x0+1,y0+1,f,2,'#f2c94c');R(x0+1,y0+1,f,1,'#fff0a8');}
-  const tl=Math.round(w*left),tc=left>.5?'#7cf08a':left>.25?'#f2c94c':'#e8443a';
-  if(tl>0)R(x0,y0+5,tl,1,(left<.25&&Math.floor(t*8)%2)?'#ffffff':tc);
-  if(F.n>=23){R(x0+w+2,y0,1,3,'#f2c94c');R(x0+w+2,y0+4,1,1,'#f2c94c');}   // a little ! for the big ones
+/* ---------- the reel card: above your avatar while a fish fights ----------
+   The big number is how many more taps (clicks on a computer, or Space) it takes; it counts down with every tap and
+   goes up again when you stop, because the fish pulls back. The bar under it is the time left. The heading tells the
+   size: the more taps, the bigger and rarer the fish (Sisi: "it should be visible … fun and easy to understand"). */
+const rcEl=document.getElementById('reelCard'),rcN=document.getElementById('rcN'),rcT=document.getElementById('rcT'),rcU=document.getElementById('rcU'),
+  rcBar=document.getElementById('rcBar'),rcIc=document.getElementById('rcIc'),rcH=document.getElementById('rcH');
+const touchy=()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}};
+// a pixel finger (phone) or mouse (computer), drawn as a tiny svg
+const RC_ICON={tap:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11' shape-rendering='crispEdges'><path fill='%232a2430' d='M3 0h2v1h1v3h2v1h1v1h1v4h-1v1h-6v-1h-1v-1h-1v-2h1v-1h1v-5h1z'/><path fill='%23fffdf7' d='M4 1h1v4h1v-1h1v1h1v1h1v3h-1v1h-4v-1h-1v-1h-1v-1h1v1h1z'/></svg>",
+  click:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11' shape-rendering='crispEdges'><path fill='%232a2430' d='M2 0h6v1h1v1h1v7h-1v1h-1v1h-6v-1h-1v-1h-1v-7h1v-1h1z'/><path fill='%23fffdf7' d='M2 1h2v4h-3v-3h1zM6 1h2v1h1v3h-3zM1 6h8v2h-1v1h-1v1h-4v-1h-1v-1h-1z'/><path fill='%23e8443a' d='M2 1h2v4h-3v-3h1z'/></svg>"};
+function fishSize(n){return n>=26?'HUGE FISH!':n>=20?'BIG FISH!':n>=14?'A FISH':'SMALL FISH';}
+function reelCardShow(F){const t=touchy();rcT.textContent=F.sp.id==='boot'?'SOMETHING HEAVY …':fishSize(F.n);rcEl.classList.toggle('big',F.n>=20);
+  rcU.textContent=t?'taps':'clicks';rcH.textContent=t?'Tap fast before the time runs out':'Click fast (or Space) before the time runs out';
+  rcIc.style.backgroundImage='url("data:image/svg+xml,'+RC_ICON[t?'tap':'click']+'")';rcEl.hidden=false;reelCardFrame();}
+function reelCardTap(){rcIc.classList.add('tap');rcN.classList.add('tap');clearTimeout(reelCardTap.t);reelCardTap.t=setTimeout(()=>{rcIc.classList.remove('tap');rcN.classList.remove('tap');},90);}
+// every frame while fighting: the numbers, then the place (above the head, whole pixels, kept on screen)
+function reelCardFrame(){
+  const F=fish;if(!F||F.ph!=='fight'||scene!=='garden'){if(!rcEl.hidden)rcEl.hidden=true;return;}
+  const left=Math.max(0,Math.ceil(F.n-F.taps)),tl=Math.max(0,1-(F.tt||0)/REEL_T);
+  if(rcN.textContent!==String(left))rcN.textContent=String(left);
+  rcBar.style.width=Math.round(tl*100)+'%';rcBar.className=tl>.5?'':tl>.25?'mid':'low';
+  const w=rcEl.offsetWidth,h=rcEl.offsetHeight,sx=(av.x+OX)*S,sy=(av.y-camR+OY)*S;
+  rcEl.style.left=Math.round(Math.max(8,Math.min(innerWidth-w-8,sx-w/2)))+'px';
+  rcEl.style.top=Math.round(Math.max(8,sy-32*S-h-6))+'px';   // just above the head
 }
+window.__fishPh=()=>fish?fish.ph:null;   // automated checks only
 function fishPresence(){
   if(!fish||scene!=='garden')return 0;const F=fish;
   if(F.ph==='wait'||F.ph==='cast')return [Math.round(F.bx),Math.round(F.by),1,F.side];

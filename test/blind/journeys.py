@@ -607,6 +607,40 @@ def cas_broken(pw, chk, device):
         c.close()
 
 
+# 17 ----------------------------------------------------------------------------
+# fishing: tap the pond, wait for the bite, tap; then a card says how many taps it takes (and how much time is left);
+# tapping fast lands the fish
+def fishing(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        down = pg.get_by_role("button", name="Down to the skills")
+        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        c.point(*tuple(pg.evaluate("()=>window.__garden(150,532)")))
+        bit = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__fishPh()") == "bite", 20000)
+        chk("walk onto the dock, cast, and a fish bites", bit)
+        if not bit: return
+        vw, vh = pg.evaluate("()=>[innerWidth,innerHeight]")
+        c.point(vw / 2, vh / 2)
+        card = pg.locator("#reelCard")
+        shown = wait_seen(pg, card, 2000)
+        txt = card.inner_text() if shown else ""
+        m = re.search(r"(\d+)\s*\n?\s*(taps|clicks)", txt)
+        chk("a card shows how many " + ("taps" if c.mobile else "clicks") + " it takes and the time left", shown and m is not None and seen(pg.locator("#rcBar")), txt.replace("\n", " | "))
+        if not m: return
+        n0 = int(m.group(1))
+        for _ in range(3): c.point(vw / 2, vh / 2); pg.wait_for_timeout(60)
+        n1 = int(re.search(r"(\d+)", card.inner_text()).group(1))
+        chk("the number counts down with every tap", n1 < n0, f"{n0} -> {n1}")
+        for _ in range(n1 + 6):
+            if not pg.evaluate("()=>window.__fishPh()") == "fight": break
+            c.point(vw / 2, vh / 2); pg.wait_for_timeout(45)
+        pg.wait_for_timeout(900)
+        chk("tapping fast lands the fish (the card goes away)", not seen(card) and pg.evaluate("()=>window.__fishPh()") in ("reel", "show"))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -630,4 +664,6 @@ JOURNEYS = [
     ("D other device", other_device, DESKTOP),
     ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
     ("D db check broken", cas_broken, DESKTOP),
+    ("D fishing", fishing, DESKTOP),
+    ("P fishing", fishing, PHONE),
 ]
