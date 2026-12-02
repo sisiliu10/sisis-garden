@@ -204,10 +204,19 @@ function shopPreview(it){
   return pxCanvas(cv);
 }
 function openShop(){renderShop();shopM.classList.add('show');}
-function closeShop(){shopM.classList.remove('show');}
+function closeShop(){disarmBuy();shopM.classList.remove('show');}
 document.getElementById('shopNo').onclick=closeShop;
 shopM.addEventListener('click',e=>{if(e.target===shopM)closeShop();});
+/* buying takes two taps: the first one asks ("Buy 60?"), the second one buys (Sisi, 2 Dec 2026). A tap anywhere else in the
+   shop, closing it, or four seconds without a second tap and the button is back to its price. */
+let shopArm=null,shopArmT=0;
+function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.removeAttribute('aria-label');}
+function disarmBuy(){if(!shopArm)return;clearTimeout(shopArmT);const {b,it}=shopArm;shopArm=null;if(b.isConnected){b.classList.remove('sure');shopPrice(b,it);}}
+function armBuy(b,it){disarmBuy();shopArm={b,it};b.classList.add('sure');b.innerHTML='Buy <i class="ci"></i>'+it.p+'?';
+  b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins? Tap again to buy');shopArmT=setTimeout(disarmBuy,4000);}
+shopM.addEventListener('pointerdown',e=>{if(shopArm&&!shopArm.b.contains(e.target))disarmBuy();},true);
 function renderShop(){
+  disarmBuy();
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
@@ -220,7 +229,8 @@ function renderShop(){
       const b=document.createElement('button');b.type='button';b.className='shb';
       if(have){b.textContent=it.acc?'In the wardrobe':'Bought';b.disabled=true;}
       else{b.innerHTML='<i class="ci"></i>'+it.p;const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
-        b.onclick=()=>{if(wallet().n<it.p){try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}buy(it);};}
+        b.onclick=()=>{if(wallet().n<it.p){disarmBuy();try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
+          if(shopArm&&shopArm.b===b){disarmBuy();buy(it);}else{armBuy(b,it);try{Sfx.click();}catch(e){}}};}
       if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='104px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});

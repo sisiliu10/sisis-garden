@@ -2,6 +2,11 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Shop: Kauf mit Bestätigung
+- Sisi: „bevor irgendwas gekauft wird, sollte der User bestätigen“ (vorher kaufte ein Tipp sofort). Jetzt zwei Taps: der erste
+  macht aus dem Preisknopf „Buy 60?“ (dunkel), der zweite kauft. Ein Tipp woanders im Shop, Schließen oder 4 Sekunden Warten
+  stellt den Preis wieder her; immer nur ein Knopf fragt. Gilt auch für Köder. Zu teuer: weiter Fehlerklang und Wackeln.
+
 ## 2026-12-02 Mail an Sisi bei neuen Spielern
 - Sisi: „schick mir Mail, whenever es neuen User gibt“. In functions/agents (kind 'geo'): wenn ein Spieler zum ersten Mal
   gesehen wird (erster Stadt-Eintrag) und sein Konto jünger als 3 Tage ist, geht eine Mail über die Resend-API an die
