@@ -70,13 +70,27 @@ function wmBuild(){
     // the paths: garden gate to the jetty, a branch to the building site, and down to the arcade's square
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
     path([[100,86],[124,90],[150,94],[174,98]]);path([[66,101],[60,109],[56,116]]);path([[124,90],[126,104],[128,114]]);
-    // the garden: fence, cottage, fountain, beds
-    R(52,70,50,30,'#86cc66');
-    for(let x=52;x<=102;x+=4){R(x,69,1,4,'#8a5a36');R(x,97,1,4,'#8a5a36');}R(52,70,50,1,'#a8754a');R(52,98,50,1,'#a8754a');
-    for(let y=70;y<=98;y+=4){R(52,y,1,3,'#8a5a36');R(101,y,1,3,'#8a5a36');}R(101,84,1,5,'#86cc66'); // gate
-    R(58,73,16,9,'#f4e6c8');R(58,81,16,1,'#d8c49c');for(let i=0;i<6;i++)R(56+i,73-i,20-2*i,1,i%2?'#c55a3c':'#b04a30');R(64,76,4,6,'#7a5434');R(70,75,3,3,'#9fd0f0');R(71,66,2,3,'#7a6a5a');
-    ell(86,86,6,3,'#9aa6b8');ell(86,85,5,2,'#5ab0e6');R(85,82,2,4,'#c8d4e2');
-    [[60,90],[66,90],[72,90],[78,92]].forEach(([x,y],i)=>{R(x,y,4,3,'#7a5434');R(x,y-1,1,1,['#e8506c','#ffd84a','#c98aff','#ff9a4a'][i]);R(x+2,y-1,1,1,['#ffd84a','#e8506c','#ff9a4a','#c98aff'][i]);});
+    // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
+    // fountain in the middle, flower beds, a little pond with a jetty, a tree and the alpaca
+    for(let y=70;y<99;y++)for(let x=54;x<101;x++)R(x,y,1,1,(x>>1)%2?'#97d670':'#89cb63');
+    const hedge=(x,y,w,h)=>{R(x,y,w,h,'#2f7a3a');for(let i=0;i<w;i++)for(let j=0;j<h;j++)if((x+i+(y+j)*2)%3===0)R(x+i,y+j,1,1,'#3a8a40');R(x,y,w,1,'#4fa84a');};
+    hedge(52,68,51,2);hedge(52,99,13,2);hedge(68,99,35,2);hedge(52,70,2,29);hedge(101,70,2,13);hedge(101,89,2,10);
+    const gravel=(x,y,w,h)=>{R(x,y,w,h,'#ead7a4');for(let i=0;i<w;i++)if((x+i)%3===0)R(x+i,y+h-1,1,1,'#d9bd80');};
+    gravel(65,82,3,19);gravel(66,84,37,3);
+    ell(86,85,8,4,'#ead7a4');ell(86,85,5,3,'#aeb8c6');ell(86,85,4,2,'#5ab0e6');R(84,85,2,1,'#8fd0f4');R(86,82,1,3,'#e8f0f8');
+    // the cottage
+    R(58,73,16,9,'#f4e6c8');R(58,74,16,1,'#dcc8a0');R(58,81,16,1,'#d8c49c');
+    for(let i=0;i<6;i++)R(56+i,73-i,20-2*i,1,i%2?'#c55a3c':'#b04a30');R(61,68,10,1,'#d8704c');
+    R(65,76,3,6,'#7a5434');R(65,76,3,1,'#5e3f26');R(70,75,3,3,'#9fd0f0');R(70,78,3,1,'#b04a30');R(71,66,2,3,'#7a6a5a');
+    // flower beds: rows of flowers on dark soil
+    const bed=(x,y,w,s)=>{R(x,y,w,3,'#3f9a44');R(x,y+2,w,1,'#6a4a2e');for(let i=0;i<w;i++)R(x+i,y+(i%2),1,1,(i+s)%2?'#3f9a44':['#e8506c','#ffd84a','#c98aff','#ff9a4a','#fffdf7'][((i>>1)+s)%5]);};
+    bed(56,89,8,0);bed(56,94,8,2);bed(70,89,9,1);bed(70,94,9,3);
+    // the pond with its jetty
+    ell(92,94,6,3,'#6cc3dc');ell(93,95,4,2,'#4f9bd6');R(88,94,2,1,'#3f9a44');R(97,93,1,1,'#ff9ac0');R(92,88,2,4,'#b98a5a');R(92,89,2,1,'#93673f');
+    // a tree in the corner and the alpaca on the lawn
+    disc(96,74,3,'#2f7a3a');disc(95,73,2,'#3f9a44');R(94,71,2,1,'#7cd05e');R(96,78,1,1,'#7a5434');
+    R(76,75,6,2,'#f6efe2');R(77,74,4,1,'#f6efe2');R(77,74,3,2,'#e8506c');R(80,71,2,4,'#f6efe2');R(80,70,3,2,'#f6efe2');R(80,69,1,1,'#f6efe2');R(82,71,1,1,'#2a2430');
+    R(76,77,1,2,'#cfc3ae');R(78,77,1,2,'#cfc3ae');R(80,77,1,2,'#cfc3ae');R(81,77,1,2,'#cfc3ae');R(76,77,6,1,'#dcd2c0');
     // the jetty and a little boat
     R(172,97,12,3,'#b98a5a');for(let x=173;x<184;x+=3)R(x,97,1,3,'#93673f');R(183,96,1,6,'#7a5434');
     // a building site: the cinema, still covered in scaffolding
@@ -112,7 +126,8 @@ function wmFrame(){
     for(let i=0;i<wmShore.length;i++)if(Math.sin(t*1.6+i*.61+Math.sin(i*.13)*3)>.8){const [x,y]=wmShore[i];R(x,y,1,1,'#d4eef8');}
     // waves drifting by
     for(let i=0;i<26;i++){const x=Math.round((i*37+t*4)%(WM_W+20))-10,y=(i*53)%WM_H;if(!wmLand(x,y,1.2)&&!wmIsle(x,y,1.3)&&!wmLand(x+3,y,1.2))R(x,y,3,1,'#86c4ea');}
-    // the lake glints now and then
+    // the garden fountain splashes, the lake glints now and then
+    {const f=Math.floor(t*4)%2;R(86,81,1,1,'#e8f8ff');R(85-f,82+f,1,1,'#bfe6f6');R(87+f,82+f,1,1,'#bfe6f6');}
     if(Math.floor(t*1.5)%3===0)R(WM_LAKE.x+2,WM_LAKE.y-1,2,1,'#e8f8ff');
     // the boat route, dashes walking towards the island
     for(let k=0;k<1;k+=.07){const p=(k+t*.08)%1,x=Math.round(186+(201-186)*p),y=Math.round(97+(70-97)*p-Math.sin(p*Math.PI)*6);if(Math.floor(p*14)%2===0)R(x,y,1,1,'#fffdf7');}

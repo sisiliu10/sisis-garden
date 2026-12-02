@@ -2,6 +2,9 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2. Dez 2026 (Garten auf der Karte)
+- Garten auf der Karte neu gezeichnet, angelehnt an den echten Garten: Hecke statt Holzzaun (Öffnungen rechts zum Steg und unten zur Arcade), gestreifter Rasen, Kies-Kreuzweg mit Brunnen in der Mitte (spritzt), vier Blumenbeete, Teich mit Steg, Baum, Alpaka mit rotem Sattel. Hütte mit Blumenkasten, Fenster leuchtet nachts.
+
 ## 2. Dez 2026 (Karte)
 - 9 to 5 von der Karte genommen (Baustelle, Weg, Schild). Kino bleibt vorerst als Baustelle.
 - Karte lebendiger: Fluss aus den Bergen in einen kleinen See und weiter zur Nordküste, Blumenwiesen, Schaum an der Wasserlinie, zwei Wolken mit Schatten, Möwen bei Tag.
