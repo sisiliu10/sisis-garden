@@ -91,14 +91,14 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[184,262],tramp:[28,298]};
+const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
   if(hereOwns('bench')&&x>DECO_AT.bench[0]-12&&x<DECO_AT.bench[0]+12&&y>DECO_AT.bench[1]-4&&y<DECO_AT.bench[1]+2)return true;
   if(hereOwns('bird')&&Math.hypot(x-DECO_AT.bird[0],(y-DECO_AT.bird[1])*1.5)<4)return true;
   if(hereOwns('gnome')&&Math.hypot(x-DECO_AT.gnome[0],(y-DECO_AT.gnome[1])*1.5)<4)return true;
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
-  if(hereOwns('car')&&x>DECO_AT.car[0]-2&&x<DECO_AT.car[0]+50&&y>DECO_AT.car[1]-5&&y<DECO_AT.car[1]+2)return true;
+  if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<19&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
   if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
 }
@@ -163,7 +163,7 @@ function decoItems(t){
   if(hereOwns('bird'))L.push({y:DECO_AT.bird[1],d:()=>drawBird(...DECO_AT.bird,t)});
   if(hereOwns('flam'))L.push({y:DECO_AT.flam[1],d:()=>drawFlamingo(...DECO_AT.flam,t)});
   if(hereOwns('gnome'))L.push({y:DECO_AT.gnome[1],d:()=>drawGnome(...DECO_AT.gnome)});
-  if(hereOwns('car'))L.push({y:DECO_AT.car[1],d:()=>drawCar(...DECO_AT.car,night)});
+  if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }
@@ -194,7 +194,7 @@ function shopPreview(it){
     else if(it.id==='bird')drawBird(15,27,0);
     else if(it.id==='flam'){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);drawFlamingo(14,24,0);}
     else if(it.id==='gnome')drawGnome(16,24);
-    else if(it.id==='car')drawCar(2,22,false);
+    else if(it.id==='car'){if(carFrames){const f=carFrames[13],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((52-(x1-x0+1))/2)-x0,Math.round((26-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
     else if(it.id==='tramp')drawTramp(16,24,0);
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}

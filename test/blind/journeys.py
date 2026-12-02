@@ -701,6 +701,35 @@ def egg(pw, chk, device):
         c.close()
 
 
+# --- the sports car (sprite-stacked, fake 3D): get in, drive, get out -------------------------------------
+def drive(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        x, y = pg.evaluate("()=>window.__carSpot()")
+        vh = pg.evaluate("()=>innerHeight")
+        chk("Sisi's sports car stands in her garden", 0 < y < vh, f"{x},{y} of {vh}")
+        c.point(x, y)
+        got = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__drive()") is not None, 12000)
+        chk("tap the car: you walk over and get in", got)
+        if not got: return
+        if c.mobile:
+            c.point(*pg.evaluate("()=>window.__garden(90,290)"))
+            moved = wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__drive()") or {}).get("x", 999) < 130, 7000)
+            chk("tap somewhere: the car drives there", moved, str(pg.evaluate("()=>window.__drive()")))
+        else:
+            pg.keyboard.down("ArrowLeft"); pg.wait_for_timeout(1400); pg.keyboard.up("ArrowLeft"); pg.wait_for_timeout(300)
+            d = pg.evaluate("()=>window.__drive()")
+            chk("the arrow keys drive the car", bool(d) and d["x"] < 175, str(d))
+        d = pg.evaluate("()=>window.__drive()")
+        if c.mobile: c.point(*pg.evaluate("(d)=>window.__garden(d.x,d.y-6)", d))
+        else: pg.keyboard.press("Space")
+        pg.wait_for_timeout(700)
+        chk("get out again (" + ("tap the car" if c.mobile else "space") + ")", pg.evaluate("()=>window.__drive()") is None)
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -728,4 +757,6 @@ JOURNEYS = [
     ("P fishing", fishing, PHONE),
     ("D egg", egg, DESKTOP),
     ("P egg", egg, PHONE),
+    ("D drive", drive, DESKTOP),
+    ("P drive", drive, PHONE),
 ]

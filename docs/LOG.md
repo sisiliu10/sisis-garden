@@ -405,3 +405,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 2026-12-02 Shop: Outfit-Vorschau zeigt den Artikel
 - Sisi (Screenshot: Bow, Cap, Straw hat, Crown zeigten alle ihren Propellerhut): „doesn't make sense“. Die Vorschau zog den aktuellen Look samt Hut; ein Hut wird vor dem Kopfschmuck gezeichnet und verdeckt ihn. Jetzt Vorschau mit hat:'none', man sieht Schleife, Kappe, Strohhut, Krone.
+
+## 2026-12-02 Sportwagen in 3D und fahrbar (Sprite Stacking)
+- Sisi schickte das Sprite-Stacking-Skill-Repo (github.com/danielwh2/sprite-stacking, MIT). Daraus die Methode, nicht der Code: das Auto ist jetzt ein kleines Voxelmodell (Cabrio, 10 Schichten à 18 x 36 px, Nase unten), Quelle tools/car_model.py, als PNG-Streifen (base64) in src/game/10-car.js. Beim Laden in 32 Richtungen gebacken: jede Richtung echtes Pixel-Art (Nearest-Abtastung mit symmetrischem Mittelpunkt, eine Kontur um den ganzen Stapel, Schatten aus dem Grundriss). Kamera-Neigung 0,6, passt zur flachen Garten-Perspektive. Kein Drehen im Spiel, also keine verschmierten Pixel.
+- Fahren: Auto antippen → hinlaufen, einsteigen (Kopf und Schultern im offenen Cockpit, Blick in Fahrtrichtung: vorn, hinten, seitlich). Handy: hintippen, wo es hingehen soll. Laptop: Pfeiltasten/WASD. Auto antippen oder Leertaste/Enter/E: aussteigen, das Auto steht wieder auf seinem Platz (206,262, Mittelpunkt). Lenkt mit Wendekreis, bremst in scharfen Kurven, stoppt an Hindernissen und Wasser, Staubwölkchen.
+- Freunde sehen das Fahren: Präsenz „cr“ (Richtung 1 bis 32); solange jemand fährt, ist das geparkte Auto weg und kann nicht noch einmal genommen werden. Besucher dürfen das Auto des Gastgebers fahren (schreibt nichts).
+- Shop-Vorschau und geparktes Auto zeigen das 3D-Modell. Das alte flache drawCar bleibt nur als Ersatz, bis das Modell gebacken ist.
+- Test: fixture.json gibt Sisis Garten das Auto; neue Blind-Journeys „D drive“ / „P drive“ (einsteigen, Pfeiltaste bzw. Tippen fährt, Leertaste bzw. Antippen steigt aus). Hooks __carSpot, __drive.
