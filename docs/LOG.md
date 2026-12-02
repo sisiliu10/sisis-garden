@@ -2,6 +2,23 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Häuschen: Küche als zweites Zimmer
+- Sisi: „Bau noch eine Küche rein in das Häuschen, also neues Zimmer“ (Vorlage: Pixel-Herd mit Pfannen, Topf, Kessel,
+  Gewürzen; eigene Zeichnung). Neue Datei `src/game/03-kitchen.js`, gleiche Größe wie das Wohnzimmer (RW×RH).
+- Durchgang rechts im Wohnzimmer (y 100–122, grüne Matte, Blick auf die Küchenfliesen), in der Küche links (rote Matte).
+  `hroom` (0 Wohnzimmer, 1 Küche) innerhalb der Szene 'house': renderHouse, houseUpdate, housePointer, houseBlocked
+  verzweigen am Anfang in die Küche. Katze und Shiba bleiben im Wohnzimmer.
+- Küche: Fliesen-Rückwand, salbeigrüne Unterschränke, Schneidebrett mit roter Zwiebel, Gewürzregal, Mehldosen, Flaschen,
+  Dunstabzug; Herd mit 4 Platten: Topf köchelt immer (Flamme, Dampf), Kessel, Pfanne; Spüle unterm Fenster (gleicher
+  Himmel wie im Wohnzimmer, Kräuter auf der Fensterbank), Kühlschrank mit Magnet-Bild, runder Tisch mit 2 Stühlen und
+  Obstschale auf rundem Teppich, Pflanze in der Ecke. Nachts dunkler wie das Wohnzimmer, warmes Licht unter der Haube.
+- Was man tun kann (Prompt + E, oder antippen): Herd „Fry an egg“ (Ei fällt in die Pfanne, brutzelt 4 s, landet auf
+  einem Teller am Tisch), Kessel „Make tea“ (Dampf, Pfeifen, dann dampfende Tasse am Tisch), Kühlschrank auf/zu (voll:
+  Milch, Eier, Käse, Apfel, Kuchen, Gemüse; schließt, wenn man weggeht), Tisch „Sit down“ (freier Stuhl), Spüle „Wash up“
+  (Wasser läuft, Teller und Tasse weg). Neue Klänge `Sfx.sizzle`, `Sfx.kettle`. Einfaches Umlaufen des Tisches (`kGo`).
+- Presence: `hr` (in der Küche), `ks` (Stuhl 1/2). Freunde sehen sich nur im selben Zimmer. Kochen, Tee, Kühlschrank
+  sind nur lokal. Neue Journeys „D kitchen“, „P kitchen“ (32 Journeys).
+
 ## 2026-12-02 Shop: Seifenblasen-Pistole und Lagerfeuer
 - Sisi: „Seifenblasen Maschinen Pistole, auch teurer“ (Vorlage: Pixel-Blasen mit Glanz und Funkeln) und „Lagerfeuer im
   Katalog“ (Vorlage: Marshmallow am Stock). Neue Datei `src/game/10-toys.js`.

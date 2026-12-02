@@ -9,15 +9,18 @@ const HOBJ=[
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
   {x:42,y:180,label:'Arcade',act:()=>askQuiz(),box:[4,140,34,192]},
   // the wardrobe: only in your own cottage, it is where you change your outfit
+  // the doorway on the right: through to the kitchen
+  {x:RW-12,y:111,label:'Kitchen',act:()=>{av.target={x:RW+8,y:111};},box:[RW-16,94,RW+6,128]},
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
 function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S);RY=Math.max(top,Math.floor(top+(H-top-bot-RH)/2));}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
+  if(hroom===1)return kitchenBlocked(x,y);
   if(xmasOn()&&x>180&&x<210&&y>152&&y<174) return true;
   const inDoor=Math.abs(x-RW/2)<12;
-  if(x<8||x>RW-8||y<WALL+10) return true;
+  if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
   for(const [a,b,c,d] of HCOL) if(x>a&&x<c&&y>b&&y<d) return true;
   if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
@@ -26,7 +29,7 @@ function houseBlocked(x,y){
 function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
 
   av.swim=false;av.jump=null;
-  scene='house'; roomOrigin(); try{Sfx.door();}catch(e){}
+  scene='house'; hroom=0; kSeat=null; roomOrigin(); try{Sfx.door();}catch(e){}
   av.x=RW/2; av.y=RH-6; av.back=true; av.target=null; av.water=0; deskSit=false;
   closePanel(); editing=false;
   worldEl.style.visibility='hidden'; bJump.hidden=true; setPrompt(null);
@@ -34,13 +37,14 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
   shiba.x=RW/2-30;shiba.y=RH-14;shiba.mode='walk';shiba.tx=RW/2-8;shiba.ty=RH-20;shiba.dir=1;shiba.run=!shibaSad();shiba.after=null;
 }
 function exitHouse(){
-  scene='garden'; worldEl.style.visibility='';
+  scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
   av.x=HX; av.y=HB+8; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
 function goToDoor(){ if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
 function housePointer(lx,ly){
+  if(hroom===1){kitchenPointer(lx,ly);return;}
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
@@ -52,7 +56,9 @@ function housePointer(lx,ly){
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }
 function houseUpdate(dt,t){
+  if(hroom===1){kitchenUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
+  if(av.x>RW+2){enterKitchen();return;}
   houseNear=null; let bd=1e9;
   for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
   if(houseNear) setPrompt(houseNear.label,'E');
@@ -96,14 +102,15 @@ function setPrompt(txt,key){
   const k=document.createElement('kbd'); k.textContent=key; promptEl.appendChild(k);
 }
 promptEl.onclick=()=>{
-  if(scene==='house'){ if(houseNear) houseNear.act(); else av.target={x:RW/2,y:RH+4}; }
+  if(scene==='house'){ if(houseNear) houseNear.act(); else if(!hroom) av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();
   else if(scene==='thought') gxAct();
   else if(scene==='group') grpAct();
   else goToDoor();
 };
 function renderHouse(t){
-  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house').map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
+  if(hroom===1){renderKitchen(t);return;}
+  setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();
   g.save(); g.translate(RX,RY);
@@ -113,7 +120,7 @@ function renderHouse(t){
   R(0,WALL,RW,RH-WALL,'#dfa868');
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#d39b5e');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#d39b5e');
-  drawHouseShadows();
+  drawHouseShadows();drawKitchenDoor();
   R(RW/2-12,RH,24,6,'#e2a35c');R(RW/2-12,RH+5,24,1,'#c98a46');
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#e8d6b2');R(0,WALL-5,RW,5,'#d6bb92');R(0,WALL-5,RW,1,'#c4a678');
@@ -223,7 +230,7 @@ function renderHouse(t){
     {y:hasCat()?cat.y:-99,d:()=>{if(hasCat())drawCat(t);}},
     ...(!napping&&bedSleepers().length?[{y:94,d:()=>{bedSleepers().forEach(z=>drawAvatar(g,z.x,78,z.look,{frame:0,back:false,blink:true,t:0,shadow:false}));
         g.save();g.translate(HDX,0);R(123,63,32,21,'#8fb6ea');R(123,63,32,3,'#c7defa');for(let y=70;y<82;y+=5)for(let x=127;x<153;x+=6)R(x+(y%10?3:0),y,1,1,'#ffffff');g.restore();}}]:[]),
-    ...livePeers().filter(p=>p.scene==='house'&&!p.nap&&!p.dk).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
+    ...livePeers().filter(p=>p.scene==='house'&&!p.nap&&!p.dk&&!p.hr).map(p=>({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})})),
   ];
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // ceiling fan

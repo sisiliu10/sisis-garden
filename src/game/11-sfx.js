@@ -156,6 +156,15 @@ const Sfx=(()=>{
     const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.38);b.connect(bp);bp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.4);}
   function hop(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.05,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(720,t+.16);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
+  // the egg in the pan: soft filtered noise that fades out
+  function sizzle(dur,vol){const c=ready();if(!c)return;const t=c.currentTime+.01,d=dur||3,v=(vol===undefined?1:vol)*.05;
+    const n=c.createBufferSource();n.buffer=noiseBuf(c,d);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=3200;const g=c.createGain();
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.15);g.gain.setValueAtTime(v,t+d*.6);g.gain.exponentialRampToValueAtTime(.0005,t+d);
+    n.connect(hp);hp.connect(g);g.connect(c.destination);n.start(t);n.stop(t+d+.05);}
+  // the kettle: a soft two-tone whistle that swells and fades
+  function kettle(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.035;[1760,2217].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';
+    o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.4);g.gain.setValueAtTime(v,t+1.2);g.gain.exponentialRampToValueAtTime(.0005,t+1.8);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.85);});}
   // soap bubbles: a soft rising blub
   function bub(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.07;[0,.06,.11].forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';
     o.frequency.setValueAtTime(420+i*140,t+d);o.frequency.exponentialRampToValueAtTime(1100+i*220,t+d+.08);g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(v,t+d+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d+.1);
@@ -194,6 +203,6 @@ const Sfx=(()=>{
     k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
   // something did not work: a wrong answer, a fish that got away, a field left empty, a place you cannot go yet
   function err(strong){UiCue.cue('error',strong?{emphasis:'strong'}:undefined,3);}
-  return {err,bub,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

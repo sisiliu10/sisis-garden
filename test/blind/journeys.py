@@ -775,6 +775,37 @@ def toys(pw, chk, device):
     finally:
         c.close()
 
+
+# --- the kitchen: a second room in the cottage, through the door on the right -------------------------------
+def kitchen(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    K = lambda: pg.evaluate("()=>window.__kitchen()")
+    room = lambda x, y: pg.evaluate("([x,y])=>window.__room(x,y)", [x, y])
+    try:
+        c.enter()
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+        c.point(*room(204, 111))
+        inside = wait_text_fn(pg, lambda: (K() or {}).get("room") == 1, 9000)
+        chk(("tap" if c.mobile else "click") + " the doorway on the right: you walk into the kitchen", inside, str(K()))
+        if not inside: return
+        c.point(*room(76, 60))
+        chk("tap the stove: an egg goes in the pan", wait_text_fn(pg, lambda: K()["egg"], 7000), str(K()))
+        chk("when it is done it lands on a plate on the table", wait_text_fn(pg, lambda: K()["plate"], 7000), str(K()))
+        c.point(*room(100, 40))
+        chk("tap the kettle: tea, a mug appears on the table", wait_text_fn(pg, lambda: K()["mug"], 8000), str(K()))
+        c.point(*room(180, 50))
+        chk("tap the fridge: it opens", wait_text_fn(pg, lambda: K()["fridge"], 7000), str(K()))
+        c.point(*room(106, 140))
+        chk("tap the table: you sit down on a chair", wait_text_fn(pg, lambda: K()["seat"] is not None, 8000), str(K()))
+        c.point(*room(134, 60))
+        washed = wait_text_fn(pg, lambda: not K()["plate"] and not K()["mug"], 8000)
+        chk("tap the sink: you get up and wash up (plate and mug are gone)", washed and K()["seat"] is None, str(K()))
+        c.point(*room(4, 111))
+        chk("the doorway on the left leads back to the living room", wait_text_fn(pg, lambda: (K() or {}).get("room") == 0, 9000), str(K()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -806,4 +837,6 @@ JOURNEYS = [
     ("P drive", drive, PHONE),
     ("D toys", toys, DESKTOP),
     ("P toys", toys, PHONE),
+    ("D kitchen", kitchen, DESKTOP),
+    ("P kitchen", kitchen, PHONE),
 ]
