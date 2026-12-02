@@ -1,5 +1,7 @@
 /* ================= pond + fishing ================= */
 // the pond sits at the end of the path. walk onto the dock, cast, and tap the moment the bobber is pulled under.
+// Then the fish fights: tap again and again to reel it in before time runs out. The rarer the fish, the more taps in
+// the same few seconds (Sisi: "je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch").
 // caught fish go into the aquarium in your cottage (stored per person, visitors can look but not change it)
 const FSPOT={x:120,y:524};
 function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.ry+m*.6);return a*a+b*b<1;}
@@ -34,6 +36,9 @@ const FISH=[
   {id:'gkoi',n:'Golden koi',w:1,win:430,coin:30,t:'s',c:{b:'#f2c94c',d:'#d9a62a',l:'#fff0a0',f:'#ffe27a',o:'#9a6e12',p:'#ffffff'},pat:(x,y,ch)=>(y===2&&x===6)||(y===1&&x===7)?'p':ch},
 ];
 const BOOT={id:'boot',n:'Old boot',w:6,win:1000,coin:0,t:'b',c:{b:'#6a4a30',d:'#3a2a1e',o:'#24180f'}};
+// how many taps it takes to reel each one in, all within REEL_T seconds (about 2 taps a second for a goldfish, 6 for the golden koi)
+const FISH_TAPS={gold:10,rotf:12,karp:14,bars:17,fore:20,koi:23,hech:25,wels:26,gkoi:28,boot:6};
+const REEL_T=5;
 const fishCache={};
 function fishById(id){return FISH.find(f=>f.id===id)||(id==='boot'?BOOT:null);}
 function fishImg(id,sil){
@@ -111,10 +116,25 @@ function castLine(){
 }
 function rodTip(x,y,side){return [Math.round(x)+side*17,Math.round(y)-27];}
 // a tap while fishing: in the bite window it lands the fish, before it is too early
+// where the hooked fish is: from the bobber towards the dock as you reel
+function fishPos(F){const k=Math.min(1,F.taps/F.n),[tx]=rodTip(av.x,av.y,F.side);F.fx=F.bx+(tx-F.bx)*k*.75;F.fy=F.by+(av.y-6-F.by)*k*.6;}
+let fishStreak=0;   // fish landed in a row (this visit); resets when one gets away
+const fishNewbie=()=>Object.values(myFish().c).reduce((a,b)=>a+b,0)<3;
 function fishTap(){
   if(!fish)return false;
   const F=fish;
-  if(F.ph==='bite'){F.ph='reel';F.t=0;try{Sfx.reel();}catch(e){}splash(F.bx,F.by,8,.3,false);return true;}
+  if(F.ph==='bite'){   // hooked: now the fight
+    const n=FISH_TAPS[F.sp.id]||12;
+    Object.assign(F,{ph:'fight',t:0,tt:0,n,taps:0,fx:F.bx,fy:F.by,jerk:0});
+    try{Sfx.reel();}catch(e){}splash(F.bx,F.by,8,.3,false);
+    sayFish(n>=23?'A big one! Tap tap tap!':fishNewbie()?'Tap fast to reel it in!':'Tap tap tap!',1300);
+    return true;}
+  if(F.ph==='fight'){   // every tap reels it a little closer
+    F.taps++;F.jerk=.12;fishPos(F);const k=Math.min(1,F.taps/F.n);
+    if(Math.round(F.taps)%2===0)spawn({kind:'ring',x:F.fx,y:F.fy,r:3+Math.min(4,F.n/8),life:.4});
+    try{Sfx.tick(.4+.6*k);}catch(e){}
+    if(F.taps>=F.n){F.ph='reel';F.t=0;F.left=REEL_T-F.tt;F.bx=F.fx;F.by=F.fy;try{Sfx.reel();}catch(e){}splash(F.fx,F.fy,10,.35,false);}
+    return true;}
   if(F.ph==='wait'){sayFish('Not yet … wait for the !',1400);F.wait=Math.max(F.wait,F.t+1.2);return true;}
   if(F.ph==='show'){fish=null;return true;}
   return true;
@@ -130,17 +150,27 @@ function fishUpdate(dt){
     if(F.t>=F.wait){F.ph='bite';F.t=0;spawn({kind:'ring',x:F.bx,y:F.by,r:9,life:.7});spawn({kind:'ring',x:F.bx,y:F.by,r:5,life:.5});
       try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(35);}catch(e){}}
     return;}
-  if(F.ph==='bite'&&F.t>=F.sp.win/1000+.6){sayFish(F.sp.id==='boot'?'Hm, nothing.':'It got away …',1600);fish=null;return;}
-  if(F.ph==='reel'&&F.t>=.5){F.ph='show';F.t=0;landFish(F.sp);return;}
+  // the bite window: short (rare fish bite shortest); the first few catches get more time
+  if(F.ph==='bite'&&F.t>=F.sp.win/1000*(fishNewbie()?1:.7)+(fishNewbie()?.6:.12)){sayFish(F.sp.id==='boot'?'Hm, nothing.':'Too slow, it got away …',1600);fishStreak=0;fish=null;return;}
+  if(F.ph==='fight'){
+    F.tt=(F.tt||0)+dt;F.jerk=Math.max(0,F.jerk-dt);
+    // the fish tugs back a little all the time (a bit harder for the big ones), so you have to keep tapping
+    if(F.taps>0&&F.t>.35){F.taps=Math.max(0,F.taps-dt*(.5+F.n/40));fishPos(F);}
+    if(Math.random()<dt*2.5)spawn({kind:'ring',x:F.fx+(Math.random()*4-2),y:F.fy,r:2,life:.5});
+    if(F.tt>=REEL_T){sayFish(F.n>=23?'The big one got away …':'It got away …',1700);try{Sfx.splash(false,.4);}catch(e){}splash(F.fx,F.fy,6,.25,false);fishStreak=0;fish=null;}
+    return;}
+  if(F.ph==='reel'&&F.t>=.5){F.ph='show';F.t=0;landFish(F.sp,F.left);return;}
   if(F.ph==='show'&&F.t>=2.4){fish=null;}
 }
-function landFish(sp){
+// landed: quick ones (more than 1.5 s left) count as perfect and give half the coins again; three or more in a row a bonus
+function landFish(sp,left){
   if(sp.id==='boot'){sayFish('Just an old boot',2200);return;}
   const b=myFish(),isNew=!b.c[sp.id];b.c[sp.id]=(b.c[sp.id]||0)+1;saveFish();
-  sayFish((isNew?'New: ':'')+sp.n+'!',2400);
+  fishStreak++;const perfect=(left||0)>1.5,bonus=(perfect?Math.ceil(sp.coin/2):0)+(fishStreak>=3?Math.min(5,fishStreak-2):0);
+  sayFish((isNew?'New: ':'')+sp.n+'!'+(perfect?' Perfect!':'')+(fishStreak>=3?' '+fishStreak+' in a row':''),2600);
   try{Sfx.yay(.5);}catch(e){}
-  for(let i=0;i<8;i++)spawn({kind:'spark',x:av.x+(Math.random()*20-10),y:av.y-44-Math.random()*10,vy:-10,life:.7});
-  if(typeof earnCoins==='function')earnCoins(sp.coin,av.x,av.y-40,'fish');
+  for(let i=0;i<(perfect?16:8);i++)spawn({kind:'spark',x:av.x+(Math.random()*24-12),y:av.y-44-Math.random()*12,vy:-10-Math.random()*8,life:.8});
+  if(typeof earnCoins==='function')earnCoins(sp.coin+bonus,av.x,av.y-40,'fish');
 }
 
 /* ---------- drawing ---------- */
@@ -161,25 +191,42 @@ function drawAngler(x,y,side,bx,by,st,t,spId,k){
   if(st!=='show'&&st!=='reel'){pline(hx,hy,tx,ty,'#7a4a2c');R(hx-1,hy-1,2,3,'#2a2430');}
   if(st==='cast'){const k2=Math.min(1,k),px=tx+(bx-tx)*k2,py=ty+(by-ty)*k2-Math.sin(Math.PI*k2)*16;g.globalAlpha=.75;pline(tx,ty,px,py,'#f6f6f6');g.globalAlpha=1;drawBobber(px,py,'fly',t);return;}
   if(st==='wait'||st==='dip'||st==='bite'){g.globalAlpha=.7;pline(tx,ty,bx,by-(st==='bite'?0:3),'#f6f6f6',st==='bite'?0:3);g.globalAlpha=1;drawBobber(bx,by,st,t);if(st==='bite')drawExcl(x,y-38,t);return;}
+  if(st==='fight'){   // rod bent, line taut to the fish under water, the fish tugging
+    const j=Math.round(Math.sin(t*40)*(k>0?1:0));pline(hx,hy,tx,ty+2+j,'#7a4a2c');R(hx-1,hy-1,2,3,'#2a2430');
+    g.globalAlpha=.8;pline(tx,ty+2+j,bx,by-1,'#f6f6f6');g.globalAlpha=1;
+    if(spId){const im=fishImg(spId,true);g.globalAlpha=.45;g.drawImage(im,Math.round(bx-im.width/2+Math.sin(t*9)),Math.round(by-im.height/2+1));g.globalAlpha=1;}
+    R(Math.round(bx)-2,Math.round(by)+1,5,1,'#8fd0d8');return;}
   if(st==='reel'){const k2=Math.min(1,k),px=bx+(x-bx)*k2,py=by+(y-44-by)*k2-Math.sin(Math.PI*k2)*18;pline(hx,hy,hx+side*10,hy-16,'#7a4a2c');const im=fishImg(spId);g.drawImage(im,Math.round(px-im.width/2),Math.round(py-im.height/2));return;}
   if(st==='show'){const im=fishImg(spId),bob=Math.round(Math.sin(t*5));g.drawImage(im,Math.round(x-im.width/2),Math.round(y-44-im.height/2)+bob);}
 }
 function drawMyFishing(t){
   if(!fish||scene!=='garden')return;const F=fish;
   const st=F.ph==='wait'&&F.dip>0?'dip':F.ph;
+  if(F.ph==='fight'){drawAngler(av.x,av.y,F.side,F.fx,F.fy,'fight',t,F.sp.id,F.jerk);drawReelBar(av.x,av.y,F,t);return;}
   drawAngler(av.x,av.y,F.side,F.bx,F.by,st,t,F.sp.id,F.ph==='cast'?F.t/.55:F.ph==='reel'?F.t/.5:0);
+}
+// under your feet on the dock while reeling (a speech bubble never covers it): the longer the bar, the bigger the
+// fish. Gold fills with your taps, the line under it is the time left
+function drawReelBar(x,y,F,t){
+  const w=10+F.n,x0=Math.round(x)-Math.floor(w/2),y0=Math.round(y)+3,k=Math.min(1,F.taps/F.n),f=Math.round((w-2)*k),left=Math.max(0,1-(F.tt||0)/REEL_T);
+  R(x0-1,y0-1,w+2,8,'#2a2430');R(x0,y0,w,4,'#3a4652');
+  if(f>0){R(x0+1,y0+1,f,2,'#f2c94c');R(x0+1,y0+1,f,1,'#fff0a8');}
+  const tl=Math.round(w*left),tc=left>.5?'#7cf08a':left>.25?'#f2c94c':'#e8443a';
+  if(tl>0)R(x0,y0+5,tl,1,(left<.25&&Math.floor(t*8)%2)?'#ffffff':tc);
+  if(F.n>=23){R(x0+w+2,y0,1,3,'#f2c94c');R(x0+w+2,y0+4,1,1,'#f2c94c');}   // a little ! for the big ones
 }
 function fishPresence(){
   if(!fish||scene!=='garden')return 0;const F=fish;
   if(F.ph==='wait'||F.ph==='cast')return [Math.round(F.bx),Math.round(F.by),1,F.side];
   if(F.ph==='bite')return [Math.round(F.bx),Math.round(F.by),2,F.side];
+  if(F.ph==='fight')return [Math.round(F.fx),Math.round(F.fy),4,F.side];
   if(F.ph==='show'&&F.sp.id!=='boot')return [0,0,3,F.side,FISH.indexOf(F.sp)];
   return 0;
 }
 function drawPeerFishing(p,t){
   const f=p.fi;if(!f)return;const side=f[3]<0?-1:1;
   if(f[2]===3){const sp=FISH[f[4]];if(sp)drawAngler(p.x,p.y,side,0,0,'show',t,sp.id,0);return;}
-  drawAngler(p.x,p.y,side,f[0],f[1],f[2]===2?'bite':'wait',t,null,0);
+  drawAngler(p.x,p.y,side,f[0],f[1],f[2]===2?'bite':f[2]===4?'fight':'wait',t,null,0);
 }
 
 // still parts of the pond, painted once into the background

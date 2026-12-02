@@ -139,6 +139,9 @@ const Sfx=(()=>{
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
   function plop(){const c=ready();if(!c)return;const t=c.currentTime+.01,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(150,t+.14);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.22);}
+  // one short click of the reel; p (0..1) raises the pitch as the fish comes closer
+  function tick(p){const c=ready();if(!c)return;const t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=1400+700*(p||0);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.003);g.gain.exponentialRampToValueAtTime(.0005,t+.03);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.035);}
   function reel(){const c=ready();if(!c)return;const t0=c.currentTime+.01;for(let i=0;i<9;i++){const t=t0+i*.045,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=1800+i*60;
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.03,t+.003);g.gain.exponentialRampToValueAtTime(.0005,t+.025);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.03);}}
   // a small, friendly "wuff"
@@ -166,6 +169,6 @@ const Sfx=(()=>{
     const k=c.createOscillator(),kg=c.createGain(),f=c.createBiquadFilter();k.type='sawtooth';f.type='bandpass';f.frequency.value=900;f.Q.value=6;
     k.frequency.setValueAtTime(70,t+.1);k.frequency.linearRampToValueAtTime(95,t+.3);kg.gain.setValueAtTime(.0001,t+.1);kg.gain.linearRampToValueAtTime(.03,t+.14);kg.gain.exponentialRampToValueAtTime(.0005,t+.32);
     k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
-  return {hop,paper,coin,woof,cast,plop,reel,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

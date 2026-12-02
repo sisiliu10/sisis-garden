@@ -332,3 +332,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Vorher: rund W·H/380 Flocken (bei 685x457 etwa 820) als weiße 1x1- und 2x2-Quadrate, alle fast gleich hell, gezittert per sin(t+i). Wirkte wie Bildrauschen.
 - Jetzt (snowFlakes, einmal pro Bildgröße erzeugt): W·H/1100 Flocken in drei Tiefen. Hinten: blasse Einzelpixel, langsam (8–12 px/s). Mitte: hellere Einzelpixel (14–18 px/s). Vorne (etwa 8 %): kleines weiches Plus mit hellem Kern (21–25 px/s). Jede Flocke schwingt sanft auf ihrer eigenen Kurve und treibt leicht mit dem Wind.
 - Blind-Test „snow code 71“: Schwelle für bewegte Pixel 0,0012 statt 0,003 (weniger Flocken gewollt).
+
+## 2026-12-02 Angeln mit Kampf: schnell tippen, je seltener der Fisch, desto mehr Taps
+- Sisi: „mach, dass das Angeln bisschen herausfordernder ist“, „grade zu einfach“, „bring mehr Pep rein“, „man muss z. B. ganz oft tappen, um einen Fisch zu fangen“, „je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch“.
+- Anbeißen: das Zeitfenster nach dem ! ist kürzer (win·0,7 + 0,12 s statt win + 0,6 s; Goldfisch 0,79 s, Goldener Koi 0,42 s). Wer noch keine 3 Fische hat, bekommt das alte, lange Fenster.
+- Danach der Kampf (Phase „fight“): in REEL_T = 5 s so oft tippen (Leertaste/E ohne Tastenwiederholung, Klick, Tap irgendwo), bis der Balken voll ist. Taps pro Fisch: Goldfisch 10, Rotfeder 12, Karpfen 14, Barsch 17, Forelle 20, Koi 23, Hecht 25, Wels 26, Goldener Koi 28, Stiefel 6. Der Fisch zieht ständig etwas zurück (0,5 + n/40 Taps pro Sekunde), man muss also dranbleiben: etwa 2,8 Taps/s beim Goldfisch, 6,8/s beim Goldenen Koi.
+- Anzeige unter den Füßen auf dem Steg (keine Sprechblase verdeckt sie): Balkenlänge = Größe des Fisches (10 + n px), Gold füllt sich mit den Taps, darunter die Restzeit (grün, gelb, rot blinkend); bei großen Fischen ein kleines gelbes !. Rute zittert, Schnur straff zum Fisch, dessen Schatten mit jedem Tap näher zum Steg kommt, Ringe im Wasser, Klick-Ton pro Tap (Sfx.tick, höher je näher).
+- Sprüche: „Tap tap tap!“, bei großen „A big one! Tap tap tap!“; verloren: „It got away …“ / „The big one got away …“; zu langsam beim Anbeißen: „Too slow, it got away …“.
+- Belohnung: mehr als 1,5 s übrig = „Perfect!“ und halbe Münzen extra; ab 3 Fängen in Folge „3 in a row“ und +1 bis +5 Münzen (Serie endet, wenn einer entkommt).
+- Freunde sehen den Kampf (Präsenz fi Zustand 4: Schnur straff zum Fisch).

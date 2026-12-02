@@ -206,7 +206,7 @@ addEventListener('keydown',e=>{
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(scene==='group'){grpAct();e.preventDefault();}
-    else if(fish){fishTap();e.preventDefault();}
+    else if(fish){if(!e.repeat)fishTap();e.preventDefault();}   // holding the key down does not reel
     else if(atSpot()){castLine();e.preventDefault();}
     else if(active&&!editing){logPlant=active;submitLog();e.preventDefault();}
     else if(promptEl.dataset.on){goToDoor();e.preventDefault();}
@@ -229,7 +229,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(scene==='thought'){gxPointer(e.clientX/S-gxOX,e.clientY/S-gxOY);return;}
   if(scene==='group'){grpPointer(e.clientX/S-grpOX,e.clientY/S-grpOY);return;}
   const lx=e.clientX/S-OX,ly=e.clientY/S+camR-OY;
-  if(fish){if(fish.ph==='bite'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
+  if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
