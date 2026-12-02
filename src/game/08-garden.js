@@ -217,10 +217,12 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 let lastTap={t:0,x:0,y:0};
 cvs.addEventListener('pointerdown',e=>{
   if(voy)return;
-  pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;
+  pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(slide||fling)return;
   if(drive&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
+  if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;
+    if(onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){fireEat();return;}if(!peerAt(lx0,ly0)){fireOff({x:lx0,y:ly0});return;}}
   if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
     if(onSeesaw(lx0,ly0)){wsPush();return;}if(!pp0){wsStandUp({x:lx0,y:ly0});return;}}   // a tap on a friend still opens their menu
   if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
@@ -249,6 +251,9 @@ cvs.addEventListener('pointerdown',e=>{
   if(!moving&&onSeesaw(lx,ly)){goSeesaw(lx);return;}
   if(!moving&&onTramp(lx,ly)){goTramp();return;}
   if(!moving&&onCar(lx,ly)){goCar();return;}
+  if(!moving&&onFire(lx,ly)){goFire();return;}
+  if(!moving&&onGunCrate(lx,ly)){goGun();return;}
+  if(gun&&!moving&&Math.abs(lx-av.x)<8&&ly>av.y-26&&ly<av.y+3){gunBurst();return;}
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};openCompost();return;}
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}

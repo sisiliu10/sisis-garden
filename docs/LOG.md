@@ -2,6 +2,23 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Shop: Seifenblasen-Pistole und Lagerfeuer
+- Sisi: „Seifenblasen Maschinen Pistole, auch teurer“ (Vorlage: Pixel-Blasen mit Glanz und Funkeln) und „Lagerfeuer im
+  Katalog“ (Vorlage: Marshmallow am Stock). Neue Datei `src/game/10-toys.js`.
+- Bubble blaster (600, nach dem Auto das teuerste): liegt auf einer Holzkiste mit Seifenflasche (166,426, untere Wiese).
+  Kiste antippen: hinlaufen, aufheben. In der Hand (Seite = Laufrichtung) kommen laufend Blasen raus; sich selbst antippen
+  oder Leertaste = großer Schwall; Kiste nochmal antippen = zurücklegen. Bei Trampolin, Auto, Schaukel, Wippe, Schwimmen,
+  Angeln, Lagerfeuer oder Szenenwechsel liegt sie automatisch wieder auf der Kiste. Blasen: Pixel-Ring (unten rechts
+  weiß, rechts lila, links türkis), Glanzpunkt, beim Platzen ein kleiner Stern. Höchstens 80 gleichzeitig.
+- Campfire (240): Feuer mit Steinring und 3 Flammenbildern, Glut steigt auf, nachts warmer Schein; zwei Baumstämme links
+  und rechts (74,236, obere Wiese neben Plato). Antippen: auf den freien Stamm setzen, Marshmallow über die Flamme halten:
+  weiß, nach 3,5 s golden, nach 7 s braun, nach 10,5 s verbrannt (kleine Flamme). Feuer, sich selbst oder Leertaste =
+  essen (golden/braun: Herzchen und „yay“, verbrannt: Fehlerklang und Rauch). Woanders tippen oder Pfeiltaste = aufstehen.
+- Presence: `bb` (1–9, hält die Pistole, Zähler für Schwalle), `cf` ([Stamm, Marshmallow-Stufe]). Freunde sehen Pistole,
+  Blasen und wer am Feuer sitzt. Neuer Klang `Sfx.bub`. Fixture: Sisi besitzt jetzt auch gun und fire; neue Journeys
+  „D toys“ und „P toys“ (30 Journeys).
+- Achtung Namenskonflikt: `drawBubbles` gibt es schon (Sprechblasen), die Seifenblasen heißen `drawSoap`.
+
 ## 2026-12-02 Shop: Deko bis zu 3-mal, neuer Gartenzwerg
 - Sisi: Items mehrmals kaufen, „maximal 3-mal“, dezent sichtbar. Bank, Vogelhaus, Flamingo und Zwerg haben `max:3`; alles
   andere bleibt einmalig (Laternen, Bogen, Trampolin, Auto, Häuschen-Sachen, Outfits). Die Karte zeigt klein grau „2/3“ oben

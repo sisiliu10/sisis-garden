@@ -9,6 +9,8 @@ const SHOP=[
   {id:'flam',n:'Flamingo in the pond',p:70,g:'Garden',max:3},
   {id:'gnome',n:'Garden gnome',p:40,g:'Garden',max:3},
   {id:'tramp',n:'Trampoline',p:180,g:'Garden'},
+  {id:'fire',n:'Campfire',p:240,g:'Garden'},
+  {id:'gun',n:'Bubble blaster',p:600,g:'Garden'},
   {id:'car',n:'Sports car',p:7500,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
   {id:'poster',n:'Poster',p:30,g:'Cottage'},
   {id:'lamp',n:'Floor lamp',p:45,g:'Cottage'},
@@ -107,6 +109,8 @@ function decoBlocked(x,y){
   if(decoSpots('gnome').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<5))return true;
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<19&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
+  if(hereOwns('gun')&&Math.abs(x-GUN_AT[0])<8&&y>GUN_AT[1]-4&&y<GUN_AT[1]+1)return true;
+  if(hereOwns('fire')){if(Math.hypot((x-FIRE.x)/10,(y-FIRE.y+1)/4)<1)return true;if(FIRE_SEATS.some(([sx,sy])=>Math.abs(x-sx)<8&&y>sy-5&&y<sy))return true;}
   if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
 }
@@ -230,6 +234,8 @@ function shopPreview(it){
     else if(it.id==='gnome')drawGnome(15,25,0);
     else if(it.id==='car'){if(carFrames){const f=carFrames[13],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((52-(x1-x0+1))/2)-x0,Math.round((26-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
     else if(it.id==='tramp')drawTramp(16,24,0);
+    else if(it.id==='fire')drawCampfire(16,22,.3,false);
+    else if(it.id==='gun'){drawGun(7,20,1);bubAt(23,10,4);bubAt(28,18,2);bubAt(19,4,1);bubAt(28,4,2);}
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}

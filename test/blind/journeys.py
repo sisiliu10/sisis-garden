@@ -733,6 +733,48 @@ def drive(pw, chk, device):
         c.close()
 
 
+
+# --- shop toys: the bubble blaster and the campfire ---------------------------------------------------------
+def toys(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    T = lambda: pg.evaluate("()=>window.__toys()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        # the campfire (upper garden)
+        c.point(*pg.evaluate("()=>window.__fireSpot()"))
+        sat = wait_text_fn(pg, lambda: T()["seat"] is not None, 12000)
+        chk("tap the campfire: you sit down on a log with a marshmallow", sat and T()["mallow"] == 0, str(T()))
+        if not sat: return
+        golden = wait_text_fn(pg, lambda: T()["mallow"] >= 1, 6000)
+        chk("the marshmallow toasts over the fire", golden, str(T()))
+        if c.mobile: c.point(*pg.evaluate("()=>window.__fireSpot()"))
+        else: pg.keyboard.press("Space")
+        pg.wait_for_timeout(200)
+        chk("eat it (" + ("tap the fire" if c.mobile else "space") + ")", T()["mallow"] == -1 and T()["seat"] is not None, str(T()))
+        if c.mobile:
+            x, y = pg.evaluate("()=>window.__fireSpot()"); c.point(x + 120, y + 60)
+        else: pg.keyboard.press("ArrowDown")
+        pg.wait_for_timeout(500)
+        chk("get up again (" + ("tap the grass" if c.mobile else "arrow key") + ")", T()["seat"] is None, str(T()))
+        # the bubble blaster (lower garden)
+        down = pg.get_by_role("button", name="Down to the skills")
+        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__gunSpot()"))
+        got = wait_text_fn(pg, lambda: T()["gun"], 12000)
+        chk("tap the crate: you walk over and pick up the bubble blaster", got)
+        if not got: return
+        pg.wait_for_timeout(600)
+        chk("bubbles float out while you hold it", T()["bubs"] > 0, str(T()))
+        n0 = T()["bubs"]
+        if c.mobile: c.point(*T()["me"])
+        else: pg.keyboard.press("Space")
+        pg.wait_for_timeout(150)
+        chk("a big burst (" + ("tap yourself" if c.mobile else "space") + ")", T()["bubs"] >= n0 + 10, f"{n0} -> {T()['bubs']}")
+        c.point(*pg.evaluate("()=>window.__gunSpot()"))
+        chk("tap the crate again: you put it back", wait_text_fn(pg, lambda: not T()["gun"], 10000))
+    finally:
+        c.close()
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -762,4 +804,6 @@ JOURNEYS = [
     ("P egg", egg, PHONE),
     ("D drive", drive, DESKTOP),
     ("P drive", drive, PHONE),
+    ("D toys", toys, DESKTOP),
+    ("P toys", toys, PHONE),
 ]
