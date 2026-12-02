@@ -357,3 +357,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Speichern: eigene Zeile gardens/<uid>/x/egg {n} (nur die eigene Zahl, öffentlich lesbar wie der Garten). Gespeichert 2,5 s nach dem letzten Tap, beim Schließen und beim Verlassen der Seite; nie kleiner als schon gespeichert. Die Summe der anderen wird beim Öffnen und alle 15 s neu gelesen.
 - Gegen Auto-Klicker: höchstens 15 Taps pro Sekunde zählen, pro Spieler höchstens 250.000. Keine Münzen fürs Tippen (nichts zu farmen).
 - Neue Blind-Journeys „D egg“ / „P egg“: Arcade öffnen, The Egg, ein anderer Spieler hat 1.200 Taps, Zähler stimmt, 5 Taps zählen 5 runter, Schließen speichert.
+
+## 2026-12-02 Sportwagen jetzt ein Supersportwagen
+- Sisi: „the car doesn't look like a Ferrari yet“.
+- Kein Nachbau eines echten Modells und kein Logo (Designregel: keine 1:1-Kopien, keine Marken). Stattdessen eigene Supersportwagen-Form: 48 statt 40 px lang, flacher, spitze Nase mit schmalem Scheinwerfer, hohe vordere Kotflügel, stark geneigte Scheibe, kurzes Dach, lang abfallendes Heck mit Hüftschwung über dem Hinterrad, großer Lufteinlass hinter der Tür, dunkle Seitenschweller und Frontlippe, schmales Rücklicht, Auspuff. Felgen dunkel mit fünf silbernen Speichen statt grauer Scheiben. Karosserie spaltenweise gezeichnet (Dachlinie als Punktliste), oben Glanzkante, Schulterlinie, unten dunkler.
+- Stand vorher bis x 240, also am Handy rechts abgeschnitten. Jetzt bei 184,262 (bis 232), ganz sichtbar; Sperrfläche angepasst.
+- Shop: Vorschau 52 px breit (104 px angezeigt), die Karte nimmt zwei Plätze im Raster ein.
