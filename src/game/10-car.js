@@ -56,9 +56,9 @@ function drawCarDriven(x,y,dir,look,t,night,blinkOn){
   drawCarStack(x,y,dir,night);
   const phi=dir/CAR_DIRS*Math.PI*2,psi=Math.atan2(CAR_SQ*Math.sin(phi),Math.cos(phi));
   const sx=Math.round(x-Math.cos(phi)*1),sy=Math.round(y-Math.sin(phi)*CAR_SQ*1)-5;   // a pixel behind the middle, on the seat
-  const sn=Math.sin(psi),side=Math.abs(sn)<.55,back=sn<-.55;
+  const back=Math.sin(psi)<-.55;   // facing you, or from behind when driving away; never the side profile (Sisi, 2 Dec)
   g.save();g.beginPath();g.rect(sx-14,sy-40,28,40-1);g.clip();
-  drawAvatar(g,sx,sy+(side?7:10),look,{side,back,dir:Math.cos(psi)<0?-1:1,seat:side,blink:blinkOn,shadow:false,t});
+  drawAvatar(g,sx,sy+10,look,{back,blink:blinkOn,shadow:false,t});
   g.restore();
 }
 let drive=null,pendDrive=false,carBusy=false;

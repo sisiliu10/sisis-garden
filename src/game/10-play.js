@@ -248,7 +248,7 @@ function drawSlide(t){
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,'#d6d0c5');R(x+9,y-28,15,1,'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   const mine=slide,L=me().look;
-  if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{side:true,dir:-1,frame:(mine.step||0)%2,happy:true,shadow:false,t});
+  if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
@@ -328,13 +328,12 @@ function drawSeesaw(t){
   for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
     const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
   R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt
-  // the riders: hands on the handles in front of them
+  // the riders sit facing you (Sisi does not like the side profile, 2 Dec 2026); the handles stand beside them
   const r=wsRiders(),blink=(t%4)<.12;
   for(const i of [0,1]){const p=r[i];
     const [hx,hy]=P(wsSide(i)*(WS.seat-6));R(hx,hy-9,1,6,M);R(hx-1,hy-10,3,1,Ml);R(hx+(i?1:-1),hy-9,1,1,Md);
     if(!p)continue;const [sx,sy]=P(wsSide(i)*WS.seat),look=p.me?(myWetUntil>performance.now()?wetLook(me().look):me().look):wetL(p);
-    drawAvatar(g,sx,sy+1,look,{side:true,seat:true,dir:i?-1:1,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs(wsV)<=.6,shadow:false,t});
-    R(hx-1,hy-10,3,1,Ml);}   // the grip stays in front of the hand
+    drawAvatar(g,sx,sy+1,look,{sit:true,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs(wsV)<=.6,shadow:false,t});}
 }
 
 /* ================= trampoline (from the shop) ================= */

@@ -412,3 +412,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Freunde sehen das Fahren: Präsenz „cr“ (Richtung 1 bis 32); solange jemand fährt, ist das geparkte Auto weg und kann nicht noch einmal genommen werden. Besucher dürfen das Auto des Gastgebers fahren (schreibt nichts).
 - Shop-Vorschau und geparktes Auto zeigen das 3D-Modell. Das alte flache drawCar bleibt nur als Ersatz, bis das Modell gebacken ist.
 - Test: fixture.json gibt Sisis Garten das Auto; neue Blind-Journeys „D drive“ / „P drive“ (einsteigen, Pfeiltaste bzw. Tippen fährt, Leertaste bzw. Antippen steigt aus). Hooks __carSpot, __drive.
+
+## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten
+- Sisi: „ich mag die Avatare im Seitenprofil nicht“ (gemeint: im Garten). Auto: Fahrer immer von vorn, beim Wegfahren (nach oben) von hinten. Wippe: Fahrer sitzen frontal (Sitz-Pose wie auf dem Alpaka), Griffe stehen daneben. Rutschenleiter: Klettern von hinten gesehen, auch bei Freunden. drawAvatarSide bleibt nur noch im Arcade-Spiel „Crush“, wo sich zwei Figuren gegenüberstehen.
