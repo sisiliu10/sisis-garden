@@ -363,3 +363,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Kein Nachbau eines echten Modells und kein Logo (Designregel: keine 1:1-Kopien, keine Marken). Stattdessen eigene Supersportwagen-Form: 48 statt 40 px lang, flacher, spitze Nase mit schmalem Scheinwerfer, hohe vordere Kotflügel, stark geneigte Scheibe, kurzes Dach, lang abfallendes Heck mit Hüftschwung über dem Hinterrad, großer Lufteinlass hinter der Tür, dunkle Seitenschweller und Frontlippe, schmales Rücklicht, Auspuff. Felgen dunkel mit fünf silbernen Speichen statt grauer Scheiben. Karosserie spaltenweise gezeichnet (Dachlinie als Punktliste), oben Glanzkante, Schulterlinie, unten dunkler.
 - Stand vorher bis x 240, also am Handy rechts abgeschnitten. Jetzt bei 184,262 (bis 232), ganz sichtbar; Sperrfläche angepasst.
 - Shop: Vorschau 52 px breit (104 px angezeigt), die Karte nimmt zwei Plätze im Raster ein.
+
+## 2026-12-02 Häuschen wieder so groß wie der Garten
+- Sisi: „i want the size of my room häuschen to be the same as before. you enlarged it yesterday but I don't like it“.
+- Zurückgenommen: der eigene Maßstab fürs Häuschen vom 1.12. (sceneBox 228x218, füllte auf Laptop/iPad das Fenster). sceneBox() gibt jetzt immer den Garten zurück, und auch die Ausnahme „Häuschen nimmt die kleinere ganze Zahl“ ist weg: Häuschen und Garten haben auf jedem Bildschirm denselben Maßstab. Laptop 1440x900: Raum wieder kleiner mit dunklem Rand; Handy unverändert. Das Zimmer selbst (Möbel, Boden) bleibt wie es ist.

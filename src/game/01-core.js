@@ -326,8 +326,8 @@ function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Ma
 function camFor(y){return clamp(y+OY-H*.62,0,Math.max(0,TH-H));}
 let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
-// is a single room, so it gets its own, larger scale: on a laptop it fills the window instead of sitting small in the dark.
-function sceneBox(){return scene==='house'?{w:228,h:218,top:56,bot:112}:{w:CW,h:CH,top:0,bot:0};}
+// uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
+function sceneBox(){return {w:CW,h:CH,top:0,bot:0};}
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=devicePixelRatio||1, SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scene==='house'?'house':'world';
@@ -340,8 +340,8 @@ function resize(){
   pxExact=k>=1&&k/f>=.8;
   // never soft (Sisi: no smoothing, the hard pixels are the look): where the whole number below would leave the picture
   // much too small, take the nearest one; the world scrolls, so a few rows cut at the top or bottom are fine, as long as
-  // the width still fits. The cottage keeps the smaller whole number (it is one fixed room).
-  if(!pxExact){const kr2=Math.max(1,Math.round(f));k=(scene!=='house'&&SB.w*kr2<=vw*dpr0+6*kr2)?kr2:Math.max(1,Math.floor(f));pxExact=true;}
+  // the width still fits. The cottage uses the very same scale.
+  if(!pxExact){const kr2=Math.max(1,Math.round(f));k=(SB.w*kr2<=vw*dpr0+6*kr2)?kr2:Math.max(1,Math.floor(f));pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
