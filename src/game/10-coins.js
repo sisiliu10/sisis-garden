@@ -8,6 +8,7 @@ const SHOP=[
   {id:'bird',n:'Birdhouse',p:35,g:'Garden'},
   {id:'flam',n:'Flamingo in the pond',p:45,g:'Garden'},
   {id:'gnome',n:'Garden gnome',p:25,g:'Garden'},
+  {id:'car',n:'Lime sports car',p:5000,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
   {id:'poster',n:'Poster',p:20,g:'Cottage'},
   {id:'lamp',n:'Floor lamp',p:30,g:'Cottage'},
   {id:'rug',n:'Mint green rug',p:25,g:'Cottage'},
@@ -89,12 +90,13 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356]};
+const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[200,262]};
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
   if(hereOwns('bench')&&x>DECO_AT.bench[0]-12&&x<DECO_AT.bench[0]+12&&y>DECO_AT.bench[1]-4&&y<DECO_AT.bench[1]+2)return true;
   if(hereOwns('bird')&&Math.hypot(x-DECO_AT.bird[0],(y-DECO_AT.bird[1])*1.5)<4)return true;
   if(hereOwns('gnome')&&Math.hypot(x-DECO_AT.gnome[0],(y-DECO_AT.gnome[1])*1.5)<4)return true;
+  if(hereOwns('car')&&x>DECO_AT.car[0]-2&&x<DECO_AT.car[0]+42&&y>DECO_AT.car[1]-5&&y<DECO_AT.car[1]+2)return true;
   if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
 }
@@ -110,6 +112,27 @@ function drawArch(x,y,front){ // two posts and a round top covered in roses
 function drawBird(x,y,t){R(x,y-16,2,16,'#7a4a2c');R(x-5,y-25,12,9,'#c0573a');R(x-6,y-26,14,2,'#8a3a28');R(x-4,y-24,10,8,'#e2a35c');disc(x+1,y-20,2,'#3a2418');R(x,y-16,2,1,'#5a3420');
   const hop=Math.floor(t*1.5)%5,bx=x+(hop<3?-3:4),by=y-27-(hop===1||hop===4?1:0);R(bx,by,3,2,'#5a86e8');R(bx+(hop<3?-1:3),by,1,1,'#f2c94c');R(bx+1,by-1,1,1,'#5a86e8');}
 function drawFlamingo(x,y,t){const b=Math.round(Math.sin(t*1.2)*.5);R(x,y-8,1,8,'#e8789a');R(x-4,y-14+b,8,5,'#f48aaa');R(x-3,y-15+b,5,1,'#f9b0c6');R(x+3,y-22+b,1,8,'#f48aaa');R(x+3,y-24+b,3,2,'#f48aaa');R(x+5,y-23+b,2,1,'#2a2430');R(x+4,y-24+b,1,1,'#ffffff');R(x-3,y,7,1,'#86c9c9');}
+// a low lime sports car, parked (our own design, no brand): wedge body, dark glass, rear wing, silver rims; x,y = front wheel's
+// ground on the left end. At night the headlight glows a little
+function drawCar(x,y,night){
+  const B='#b5e61d',BL='#dcff6e',BD='#86ad10',BK='#5d7a08',O='#2a2430',GL='#26303c',GH='#6d8296',T='#1d1a22',RM='#c9ced6';
+  X.globalAlpha=.28;ell(x+20,y+1,21,2,"#1e3a1e");X.globalAlpha=1;
+  // body: low wedge, outline first
+  R(x,y-7,40,5,O);R(x+2,y-9,36,2,O);R(x+5,y-10,31,1,O);
+  R(x+1,y-6,38,3,B);R(x+3,y-8,34,2,B);R(x+6,y-9,29,1,B);
+  R(x+3,y-8,34,1,BL);R(x+1,y-6,20,1,BL);R(x+1,y-4,38,1,BD);R(x+2,y-3,36,1,BK);
+  // cabin with dark glass and a light streak
+  R(x+13,y-13,13,1,O);R(x+11,y-12,17,1,O);R(x+10,y-11,20,1,O);
+  R(x+14,y-12,11,1,GL);R(x+12,y-11,17,1,GL);R(x+11,y-10,20,1,GL);R(x+15,y-12,3,1,GH);R(x+13,y-11,2,1,GH);
+  R(x+21,y-12,1,3,BD);   // door pillar
+  // intake behind the door, line along the side, headlight, tail light
+  R(x+26,y-6,5,2,O);R(x+12,y-5,13,1,BD);R(x+1,y-6,3,1,night?'#ffffff':'#fff3c8');R(x+38,y-6,2,1,'#e8443a');
+  // rear wing
+  R(x+33,y-11,1,2,O);R(x+30,y-12,9,1,O);R(x+31,y-12,7,1,BD);
+  // wheels: dark arch, tyre, silver rim, hub
+  for(const cx of [x+8,x+31]){disc(cx,y-3,4,O);disc(cx,y-3,3,T);disc(cx,y-3,2,RM);R(cx,y-3,1,1,'#7a8290');R(cx-1,y-5,2,1,'#ffffff');}
+  if(night){X.globalAlpha=.16;disc(x-3,y-6,5,"#fff3c8");X.globalAlpha=1;}
+}
 function drawGnome(x,y){R(x-3,y-2,7,2,'#4a3a2c');R(x-3,y-8,7,6,'#4f7fe0');R(x-2,y-11,5,3,'#ffffff');R(x-2,y-13,5,2,'#fde4d0');R(x-1,y-12,1,1,'#2a2430');R(x+1,y-12,1,1,'#2a2430');R(x-3,y-15,7,2,'#e8443a');R(x-2,y-17,5,2,'#e8443a');R(x-1,y-19,3,2,'#e8443a');R(x,y-20,1,1,'#e8443a');}
 // garden decorations as depth-sorted items
 function decoItems(t){
@@ -120,6 +143,7 @@ function decoItems(t){
   if(hereOwns('bird'))L.push({y:DECO_AT.bird[1],d:()=>drawBird(...DECO_AT.bird,t)});
   if(hereOwns('flam'))L.push({y:DECO_AT.flam[1],d:()=>drawFlamingo(...DECO_AT.flam,t)});
   if(hereOwns('gnome'))L.push({y:DECO_AT.gnome[1],d:()=>drawGnome(...DECO_AT.gnome)});
+  if(hereOwns('car'))L.push({y:DECO_AT.car[1],d:()=>drawCar(...DECO_AT.car,night)});
   return L;
 }
 // cottage decorations
@@ -139,7 +163,7 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it){
-  const cv=document.createElement('canvas');cv.width=32;cv.height=26;const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');cv.width=it.id==='car'?44:32;cv.height=26;const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id}),{shadow:false,t:0});}
     else if(it.id==='bench')drawBench(16,23);
@@ -148,6 +172,7 @@ function shopPreview(it){
     else if(it.id==='bird')drawBird(15,27,0);
     else if(it.id==='flam'){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);drawFlamingo(14,24,0);}
     else if(it.id==='gnome')drawGnome(16,24);
+    else if(it.id==='car')drawCar(2,22,false);
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
@@ -173,7 +198,8 @@ function renderShop(){
       if(have){b.textContent=it.acc?'In the wardrobe':'Bought';b.disabled=true;}
       else{b.innerHTML='<i class="ci"></i>'+it.p;b.disabled=w.n<it.p;b.onclick=()=>buy(it);}
       if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
-      d.append(shopPreview(it),nm,b);grid.appendChild(d);});
+      const pv=shopPreview(it);if(it.id==='car')pv.style.width='88px';   // the car is wider (same 2x pixels)
+      d.append(pv,nm,b);grid.appendChild(d);});
   });
   document.getElementById('shopHow').textContent=w.n?'Coins come from watering, fish, mini game wins, and sometimes they glitter in the grass.':'No coins yet. Water, fish, win mini games, and sometimes they glitter in the grass.';
 }
