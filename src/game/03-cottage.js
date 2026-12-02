@@ -7,7 +7,7 @@ const HOBJ=[
   {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
-  {x:42,y:180,label:'Arcade',act:()=>askQuiz(),box:[4,140,34,192]},
+  {x:42,y:180,get label(){return musicWanted?'Stop the music':'Play a record';},act:()=>{try{bMusic.click();}catch(e){}},box:[4,140,34,192]},
   // the wardrobe: only in your own cottage, it is where you change your outfit
   // the doorway on the right: through to the kitchen
   {x:RW-12,y:111,label:'Kitchen',act:()=>{av.target={x:RW+8,y:111};},box:[RW-16,94,RW+6,128]},
@@ -18,6 +18,7 @@ function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
   if(hroom===1)return kitchenBlocked(x,y);
+  if(hroom===2)return arcadeBlocked(x,y);
   if(xmasOn()&&x>180&&x<210&&y>152&&y<174) return true;
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
@@ -45,6 +46,7 @@ function exitHouse(){
 function goToDoor(){ if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
 function housePointer(lx,ly){
   if(hroom===1){kitchenPointer(lx,ly);return;}
+  if(hroom===2){arcadePointer(lx,ly);return;}
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
@@ -57,6 +59,7 @@ function housePointer(lx,ly){
 }
 function houseUpdate(dt,t){
   if(hroom===1){kitchenUpdate(dt,t);return;}
+  if(hroom===2){arcadeUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
   if(av.x>RW+2){enterKitchen();return;}
   houseNear=null; let bd=1e9;
@@ -87,6 +90,8 @@ window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cot
 function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
+  if(k==='arcade'){if(!started||scene==='house'&&hroom===2)return;   // the arcade hall: a room of the cottage machinery, reached from the map
+    if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterArcade();return;}
   if(k===scene||!started)return;
   if(scene==='group'){exitGrp();if(k==='garden')return;}
   if(scene==='thought'){exitGxAll();if(k==='island')return;}
@@ -110,6 +115,7 @@ promptEl.onclick=()=>{
 };
 function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
+  if(hroom===2){renderArcade(t);return;}
   setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();
@@ -195,13 +201,15 @@ function renderHouse(t){
         R(161,22,10,16,'#e2d39a');R(177,22,10,16,'#e2d39a');
       }
     g.restore();}},
-    {y:150+HDY,d:()=>{g.save();g.translate(0,HDY); // arcade cabinet: quiz show
-      R(7,104,24,46,'#2a2430');R(8,105,22,44,'#6a3fa0');R(8,105,22,7,'#e8506c');R(10,107,18,3,'#ffd0dc');
-      R(10,114,18,13,'#1d1924');const qs=quizState(),bl=Math.floor(t*3)%2;
-      R(12,116,14,2,qs&&qs.ph!=='lobby'?'#f2c94c':'#7cf08a');R(12,120,4,3,'#4f9e3f');R(17,120,4,3,'#e8506c');R(22,120,4,3,'#4f7fe0');if(bl)R(12,124,2,1,'#ffffff');
-      R(8,128,22,7,'#53318a');R(12,129,2,4,'#2a2430');R(11,128,4,2,'#e8506c');R(19,130,3,2,'#f2c94c');R(24,130,3,2,'#4fb3e8');
-      R(9,135,20,14,'#5b3690');R(13,138,12,7,'#4a2a78');R(17,140,4,1,'#f2c94c');R(7,149,24,1,'#2a2430');
-      if(arcAnyLive()&&bl)R(27,101,3,3,'#7cf08a');
+    {y:150+HDY,d:()=>{g.save();g.translate(0,HDY); // a record player on a low sideboard (the games moved to the arcade hall)
+      const on=typeof Lofi!=='undefined'&&Lofi.on;
+      g.globalAlpha=.2;ell(19,150,15,3,'#3a2416');g.globalAlpha=1;
+      R(6,128,26,22,'#8a5a36');R(7,129,24,20,'#a8714a');R(6,127,26,3,'#c98a52');R(6,127,26,1,'#e2a870');R(18,131,1,17,'#8a5a36');R(15,138,2,2,'#e8d6b2');R(20,138,2,2,'#e8d6b2');R(7,148,2,2,'#5a3420');R(29,148,2,2,'#5a3420');
+      R(9,120,20,7,'#e8d6b2');R(9,120,20,1,'#fff6e8');R(9,126,20,1,'#c9b89a');ell(17,123,6,2,'#2a2430');ell(17,123,4,1,'#3a3440');R(16,123,2,1,'#e8506c');
+      if(on){const a=t*6;R(Math.round(17+Math.cos(a)*4),Math.round(123+Math.sin(a)*1.5),1,1,'#9aa3a8');}
+      R(25,119,1,5,'#9aa3a8');R(22,123,4,1,'#9aa3a8');R(26,122,1,2,'#5a5462');
+      R(29,116,3,12,'#4f7fe0');R(30,117,1,10,'#f2c94c');R(31,118,2,10,'#e8506c');   // two record sleeves leaning on it
+      if(on)for(let i=0;i<2;i++){const k=(t*.5+i/2)%1;g.globalAlpha=1-k;const nx=Math.round(14+i*8+Math.sin(k*6+i)*2),ny=Math.round(116-k*16);R(nx,ny,1,3,'#2a2430');R(nx-2,ny+2,2,2,'#2a2430');R(nx,ny,2,1,'#2a2430');g.globalAlpha=1;}
     g.restore();}},
     {y:122,d:()=>{ // reading chair with a cushion
       g.globalAlpha=.2;ell(26,122,17,3,'#3a2416');g.globalAlpha=1;

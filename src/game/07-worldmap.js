@@ -12,6 +12,7 @@ let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 const WM_PLACES=[
   {k:'garden',n:'Garden',x:76,y:93,go:()=>goScene('garden')},
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
+  {k:'arcade',n:'Arcade',x:42,y:125,go:()=>goScene('arcade')},
   {k:'office',n:'9 to 5',x:138,y:50,soon:true},
   {k:'cinema',n:'Cinema',x:128,y:126,soon:true},
 ];
@@ -41,12 +42,12 @@ function wmBuild(){
     // forests along the coast and behind the garden
     const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');R(x-1,y-2,2,1,'#7cd05e');};
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
-      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(wmLand(x,y,.92))tree(x,y);}
+      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-42)<15&&Math.abs(y-112)<13)continue;if(wmLand(x,y,.92))tree(x,y);}
     [[30,70],[34,78],[28,86],[108,62],[114,66],[104,108],[150,72],[156,78]].forEach(([x,y])=>tree(x,y));
     // the path from the garden gate to the jetty, and to the building sites
     const path=(pts)=>{for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
       for(let j=0;j<=n;j++){const x=Math.round(x0+(x1-x0)*j/n),y=Math.round(y0+(y1-y0)*j/n);R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');}}};
-    path([[100,86],[124,90],[150,94],[174,98]]);path([[124,90],[134,70],[138,60]]);path([[124,90],[126,104],[128,114]]);
+    path([[100,86],[124,90],[150,94],[174,98]]);path([[66,100],[56,106],[50,108]]);path([[124,90],[134,70],[138,60]]);path([[124,90],[126,104],[128,114]]);
     // the garden: fence, cottage, fountain, beds
     R(52,70,50,30,'#86cc66');
     for(let x=52;x<=102;x+=4){R(x,69,1,4,'#8a5a36');R(x,97,1,4,'#8a5a36');}R(52,70,50,1,'#a8754a');R(52,98,50,1,'#a8754a');
@@ -61,8 +62,10 @@ function wmBuild(){
       for(let i=x-3;i<=x+w+2;i+=3){R(i,y+h-3,1,4,'#e0a830');}R(x-3,y+h-3,w+6,1,'#e0a830');};
     site(132,36,14,18,()=>{R(132,36,14,18,'#8f99a8');for(let yy=39;yy<52;yy+=4)for(let xx=134;xx<144;xx+=4)R(xx,yy,2,2,'#cfe2f4');R(132,36,14,1,'#6e7888');});
     site(120,112,18,11,()=>{R(120,114,18,9,'#b85a5a');R(119,112,20,3,'#2a2430');for(let xx=121;xx<138;xx+=3)R(xx,113,1,1,'#ffd84a');R(127,118,4,5,'#3a2a2a');});
+    // the arcade hall: a dark little building with a neon roof line
+    R(33,103,19,12,'#2a2148');R(33,103,19,2,'#3a2f6e');R(32,102,21,1,'#1a1530');R(40,109,5,6,'#120f24');R(35,107,3,3,'#4fd8ff');R(47,107,3,3,'#ffd23f');R(33,115,19,1,'#1a1530');
     // a compass in the sea
-    const cx=18,cy=132;R(cx,cy-6,1,13,'#fffdf7');R(cx-6,cy,13,1,'#fffdf7');R(cx-1,cy-1,3,3,'#e8506c');R(cx,cy-8,1,1,'#fffdf7');
+    const cx=226,cy=136;R(cx,cy-6,1,13,'#fffdf7');R(cx-6,cy,13,1,'#fffdf7');R(cx-1,cy-1,3,3,'#e8506c');R(cx,cy-8,1,1,'#fffdf7');
   }finally{X=keep;}
   return c;}
 function wmFrame(){
@@ -80,6 +83,8 @@ function wmFrame(){
     R(216,44,4,11,'#fffdf7');R(216,47,4,2,'#e8506c');R(216,51,4,2,'#e8506c');R(215,42,6,2,'#3a2f38');R(217,40,2,2,'#e8506c');
     if(Math.floor(t*1.5)%2===0){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
     R(203,56,1,6,'#8a5a36');R(200,54,7,2,'#3f9a44');R(202,53,3,1,'#5fbf4f');
+    // the arcade's neon sign blinks
+    {const on=Math.floor(t*2)%2;R(34,101,17,1,on?'#ff4fa8':'#ff9fd0');R(34,105,1,1,on?'#4fd8ff':'#2a2148');R(50,105,1,1,on?'#2a2148':'#4fd8ff');}
     // smoke from the cottage chimney
     for(let i=0;i<3;i++){const k=((t*.35+i/3)%1);X.globalAlpha=.7*(1-k);R(Math.round(72+k*4),Math.round(64-k*10),2,2,'#f2f2f6');}X.globalAlpha=1;
   }finally{X=keep;}
@@ -92,10 +97,10 @@ function wmLayout(){
   wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
     const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.y*wmScale-h/2)+'px';});}
-function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;}catch(e){}return 0;}
+function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
-  const here=scene==='island'?'island':scene==='garden'||scene==='house'?'garden':'';
+  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='garden'||scene==='house'?'garden':'';
   WM_PLACES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
     const n=document.createElement('span');n.className='wn';n.textContent=p.n;b.appendChild(n);
     if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}

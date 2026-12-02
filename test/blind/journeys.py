@@ -260,34 +260,37 @@ def menu_and_cottage(pw, chk, device):
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
         focus_desk(c, chk)
-        c.point(*pg.evaluate("()=>window.__room(46,172)"))  # walk to the arcade cabinet
-        prompt = c.btn("Arcade", exact=False)
-        got = wait_seen(pg, prompt, 7000)
-        chk("cottage: 'Arcade' offered at the cabinet", got)
-        pg.wait_for_timeout(600)
-        if got: c.press(prompt)
-        pg.wait_for_timeout(1000)
-        opened = seen(c.btn("Bee Flight", exact=False))
-        chk(("tap" if c.mobile else "click") + " 'Arcade' opens the arcade", opened)
-        if not opened and not c.mobile:
-            pg.keyboard.press("e"); pg.wait_for_timeout(1000); opened = seen(c.btn("Bee Flight", exact=False))
-        chk("Arcade offers Quiz Show and Four in a Row",
-            opened and seen(c.btn("Quiz Show", exact=False)) and seen(c.btn("Four in a Row", exact=False)))
-        chk("Arcade offers Office Crush", opened and seen(c.btn("Office Crush", exact=False)))
-        chk("Arcade offers Sun & Rain", opened and seen(c.btn("Sun & Rain", exact=False)))
+        # the games live in the arcade hall: Map -> Arcade, then walk up to a machine
+        got = goto_arcade(c)
+        chk("map: 'Arcade' leads into the arcade hall", got)
+        cabs = (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", [])
+        chk("Arcade has Quiz Show and Four in a Row", "quiz" in cabs and "c4" in cabs, str(cabs))
+        chk("Arcade has Office Crush", "crush" in cabs)
+        chk("Arcade has Sun & Rain", "coop" in cabs)
+        opened = False
+        if got:
+            c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
+            opened = wait_seen(pg, c.btn("Play online"), 9000)
+        chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
         if opened:
-            c.press(c.btn("Sun & Rain", exact=False)); pg.wait_for_timeout(800)
             chk("Sun & Rain offers online, together and alone", seen(c.btn("Play online")) and seen(c.btn("Alone")))
             c.press(c.btn("Alone")); pg.wait_for_timeout(800)
             chk("Alone starts a level (the menu goes away)", not seen(c.btn("Play online")) and seen(c.btn("Back")))
-            c.press(c.btn("Back")); pg.wait_for_timeout(500)
-            c.pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(800)
-            c.point(*pg.evaluate("()=>window.__room(46,172)")); wait_seen(pg, c.btn("Arcade", exact=False), 7000); pg.wait_for_timeout(500)
-            c.press(c.btn("Arcade", exact=False)); pg.wait_for_timeout(1000)
-        if opened:
+            c.press(c.btn("Back")); pg.wait_for_timeout(800)
+            if seen(c.btn("Play online")): pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+            if not pg.evaluate("()=>window.__arcRoom()"): goto_arcade(c)
+            c.point(*pg.evaluate("()=>window.__arcSpot('c4')"))
+            wait_seen(pg, c.btn("Against the computer", exact=False), 9000)
             connect_four(c, chk)
     finally:
         c.close()
+
+
+def goto_arcade(c):
+    """Map -> Arcade: the hall full of games"""
+    pg = c.pg
+    c.menu(); c.press(pg.locator(".wml", has_text="Arcade"))
+    return wait_text_fn(pg, lambda: pg.evaluate("()=>window.__arcRoom()") is not None, 6000)
 
 
 def wait_text_fn(pg, f, ms):
@@ -392,7 +395,8 @@ def _minimax(board, depth, me):
 
 def connect_four(c, chk):
     pg = c.pg
-    c.press(c.btn("Four in a Row", exact=False)); pg.wait_for_timeout(1000)
+    if not seen(c.btn("Against the computer", exact=False)):
+        c.press(c.btn("Four in a Row", exact=False)); pg.wait_for_timeout(1000)
     if seen(c.btn("Against the computer", exact=False)):
         c.press(c.btn("Against the computer", exact=False)); pg.wait_for_timeout(1000)
     cols = pg.get_by_role("button", name=re.compile(r"^Column \d$"))
@@ -672,14 +676,11 @@ def egg(pw, chk, device):
         c.enter()
         # another player has already tapped 1,200 times
         pg.evaluate("()=>{window.__store['gardens/friend-egg/x/egg']={path:'gardens/friend-egg/x/egg',data:{n:1200}};}")
-        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
-        c.point(*pg.evaluate("()=>window.__room(46,172)"))
-        if wait_seen(pg, c.btn("Arcade", exact=False), 7000):
-            pg.wait_for_timeout(500); c.press(c.btn("Arcade", exact=False)); pg.wait_for_timeout(1000)
-        tile = c.btn("The Egg", exact=False)
-        chk("Arcade offers The Egg", seen(tile))
-        if not seen(tile): return
-        c.press(tile); pg.wait_for_timeout(1500)
+        goto_arcade(c)
+        c.point(*pg.evaluate("()=>window.__arcSpot('egg')"))
+        chk("the arcade has The Egg: walk up to it and it opens", wait_seen(pg, pg.locator("#eggCv"), 9000))
+        if not seen(pg.locator("#eggCv")): return
+        pg.wait_for_timeout(1000)
         cues = pg.evaluate("()=>window.__cues||[]")
         chk("opening a window plays the open sound", "open" in cues, str(cues))
         cv = pg.locator("#eggCv")

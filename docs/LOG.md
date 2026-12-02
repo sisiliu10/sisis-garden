@@ -2,6 +2,22 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Arcade-Halle statt Automat im Häuschen
+- Sisi: „ich will einen Arcade-Raum statt nur einem Automaten, mit diesem Vibe … erst Map, dann Arcade auswählen“
+  (Vorlage: Neon-Spielhalle, eigene Zeichnung). Neue Datei `src/game/03-arcroom.js`.
+- Auf der Karte: dunkles Gebäude mit blinkendem Neon-Dach links unten am Garten, Weg dorthin, Schild „Arcade“ (mit Anzahl
+  Leute drin). Kompass dafür nach rechts unten verschoben. `goScene('arcade')`: als dritter Raum der Häuschen-Maschinerie
+  (`hroom=2`, gleiche Skalierung, Prompt, Chat, Laufen). Eine Halle für alle: `gardenKey()` = 'arc', Presence `hr:2`.
+- Drin: dunkler Boden mit Raster, Lichterkette, Neon-Schild ARCADE plus Neon-Stern, Herz, Blitz, Planet (Halo additiv
+  gezeichnet, Röhren flackern ab und zu). Sechs Automaten an der Rückwand mit laufenden Mini-Bildschirmen und Lichtkegeln:
+  Bee Flight, Rain Catch, Office Crush, Sun & Rain, The Egg, Hangman. Mitte: Four-in-a-Row-Tisch, links Doodle-Staffelei,
+  rechts Quiz-Pult mit Buzzer. Vorne Greifautomat (antippen: Kralle fährt runter, ca. jedes 4. Mal ein Plüschtier im
+  Schacht mit „yay“, sonst rutscht es mit dem Fehlerklang) und Snackautomat. Unten Ausgang (führt in den Garten).
+- Antippen oder E am Gerät: hinlaufen, das Spiel öffnet sich (die bisherigen Spiele, `GAMES[k].open()`); spielt gerade ein
+  Freund, steht das im Prompt und am Automat blinkt ein grüner Punkt. `roomGo` umläuft Hindernisse mit einem Zwischenstopp.
+- Im Häuschen steht statt des Automaten jetzt ein Plattenspieler auf einem Sideboard: „Play a record“ schaltet die Musik
+  (dieselbe wie ♪), die Platte dreht sich, Noten steigen auf. Tests: Arcade über die Karte (menu+cottage+c4, egg).
+
 ## 2026-12-02 Eigene Adresse: garden.sisi-liu.de
 - Sisi wollte eine Domain, Wahl: Subdomain ihrer sisi-liu.de (liegt bei INWX, dort auch schon der GitHub-Pages-Eintrag für
   sisi-liu.de). Auf Sisis Wunsch im Cloud-Browser bei INWX angelegt: CNAME `garden` → `sisiliu10.github.io` (TTL 3600).

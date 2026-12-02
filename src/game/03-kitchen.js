@@ -31,7 +31,7 @@ function kGo(tx,ty,cb){
     if(clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
   av.target={x:tx,y:ty,onArrive:cb};
 }
-function kSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr&&p.ks)s.add(p.ks-1);});return s;}
+function kSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===1&&p.ks)s.add(p.ks-1);});return s;}
 function kSit(){const taken=kSeatsTaken();let s=[0,1].filter(i=>!taken.has(i));if(!s.length){try{Sfx.err();}catch(e){}return;}
   if(s.length>1&&av.x>106)s=[1];const [x,y]=KCHAIR[s[0]];
   kGo(x+(s[0]?14:-14),y+2,()=>{if(kSeatsTaken().has(s[0]))return;kSeat=s[0];av.x=x;av.y=y;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});}
@@ -151,7 +151,7 @@ function drawKChair(i,front){const [x,y]=KCHAIR[i],s=i?1:-1;
   R(x-6,y-8,12,3,'#b07a4a');R(x-6,y-8,12,1,'#c99260');R(x-5,y-5,2,5,'#8a5a36');R(x+3,y-5,2,5,'#8a5a36');
 }
 function renderKitchen(t){
-  const nt=skyState().night,inK=livePeers().filter(p=>p.scene==='house'&&p.hr);
+  const nt=skyState().night,inK=livePeers().filter(p=>p.scene==='house'&&p.hr===1);
   setTimeout(()=>placeTags(inK,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   g.fillStyle='#1d1924';g.fillRect(0,0,W,H);
   roomOrigin();g.save();g.translate(RX,RY);
