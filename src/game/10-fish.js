@@ -205,30 +205,23 @@ function drawMyFishing(t){
   if(F.ph==='fight'){drawAngler(av.x,av.y,F.side,F.fx,F.fy,'fight',t,F.sp.id,F.jerk);return;}
   drawAngler(av.x,av.y,F.side,F.bx,F.by,st,t,F.sp.id,F.ph==='cast'?F.t/.55:F.ph==='reel'?F.t/.5:0);
 }
-/* ---------- the reel card: above your avatar while a fish fights ----------
-   The big number is how many more taps (clicks on a computer, or Space) it takes; it counts down with every tap and
-   goes up again when you stop, because the fish pulls back. The bar under it is the time left. The heading tells the
-   size: the more taps, the bigger and rarer the fish (Sisi: "it should be visible … fun and easy to understand"). */
-const rcEl=document.getElementById('reelCard'),rcN=document.getElementById('rcN'),rcT=document.getElementById('rcT'),rcU=document.getElementById('rcU'),
-  rcBar=document.getElementById('rcBar'),rcIc=document.getElementById('rcIc'),rcH=document.getElementById('rcH');
+/* ---------- the reel tag: above your avatar while a fish fights ----------
+   Looks like a plant's name tag: "TAP ×21" (CLICK on a computer; Space works too) counts down with every tap and goes up
+   again when you stop, because the fish pulls back; the thin bar under it is the time left. Gold letters for a big
+   fish: the more taps, the bigger and rarer it is. Small and in the garden's own style (Sisi: "should look more subtle") */
+const rlEl=document.getElementById('reelLbl');worldEl.appendChild(rlEl);   // in the world layer, like the plant labels (same pixel size, moves with the garden)
+const rlT=document.getElementById('rlT'),rlBar=document.getElementById('rlBar');
 const touchy=()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}};
-// a pixel finger (phone) or mouse (computer), drawn as a tiny svg
-const RC_ICON={tap:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11' shape-rendering='crispEdges'><path fill='%232a2430' d='M3 0h2v1h1v3h2v1h1v1h1v4h-1v1h-6v-1h-1v-1h-1v-2h1v-1h1v-5h1z'/><path fill='%23fffdf7' d='M4 1h1v4h1v-1h1v1h1v1h1v3h-1v1h-4v-1h-1v-1h-1v-1h1v1h1z'/></svg>",
-  click:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11' shape-rendering='crispEdges'><path fill='%232a2430' d='M2 0h6v1h1v1h1v7h-1v1h-1v1h-6v-1h-1v-1h-1v-7h1v-1h1z'/><path fill='%23fffdf7' d='M2 1h2v4h-3v-3h1zM6 1h2v1h1v3h-3zM1 6h8v2h-1v1h-1v1h-4v-1h-1v-1h-1z'/><path fill='%23e8443a' d='M2 1h2v4h-3v-3h1z'/></svg>"};
-function fishSize(n){return n>=26?'HUGE FISH!':n>=20?'BIG FISH!':n>=14?'A FISH':'SMALL FISH';}
-function reelCardShow(F){const t=touchy();rcT.textContent=F.sp.id==='boot'?'SOMETHING HEAVY …':fishSize(F.n);rcEl.classList.toggle('big',F.n>=20);
-  rcU.textContent=t?'taps':'clicks';rcH.textContent=t?'Tap fast before the time runs out':'Click fast (or Space) before the time runs out';
-  rcIc.style.backgroundImage='url("data:image/svg+xml,'+RC_ICON[t?'tap':'click']+'")';rcEl.hidden=false;reelCardFrame();}
-function reelCardTap(){rcIc.classList.add('tap');rcN.classList.add('tap');clearTimeout(reelCardTap.t);reelCardTap.t=setTimeout(()=>{rcIc.classList.remove('tap');rcN.classList.remove('tap');},90);}
-// every frame while fighting: the numbers, then the place (above the head, whole pixels, kept on screen)
+function reelCardShow(F){rlEl.classList.toggle('big',F.n>=20);rlEl.dataset.w=touchy()?'TAP':'CLICK';rlEl.hidden=false;reelCardFrame();}
+function reelCardTap(){}
 function reelCardFrame(){
-  const F=fish;if(!F||F.ph!=='fight'||scene!=='garden'){if(!rcEl.hidden)rcEl.hidden=true;return;}
-  const left=Math.max(0,Math.ceil(F.n-F.taps)),tl=Math.max(0,1-(F.tt||0)/REEL_T);
-  if(rcN.textContent!==String(left))rcN.textContent=String(left);
-  rcBar.style.width=Math.round(tl*100)+'%';rcBar.className=tl>.5?'':tl>.25?'mid':'low';
-  const w=rcEl.offsetWidth,h=rcEl.offsetHeight,sx=(av.x+OX)*S,sy=(av.y-camR+OY)*S;
-  rcEl.style.left=Math.round(Math.max(8,Math.min(innerWidth-w-8,sx-w/2)))+'px';
-  rcEl.style.top=Math.round(Math.max(8,sy-32*S-h-6))+'px';   // just above the head
+  const F=fish;if(!F||F.ph!=='fight'||scene!=='garden'){if(!rlEl.hidden)rlEl.hidden=true;return;}
+  const left=Math.max(0,Math.ceil(F.n-F.taps)),tl=Math.max(0,1-(F.tt||0)/REEL_T),txt=rlEl.dataset.w+' ×'+left;
+  if(rlT.textContent!==txt)rlT.textContent=txt;
+  rlBar.style.width=Math.round(tl*100)+'%';rlEl.classList.toggle('low',tl<.3);
+  const w=rlEl.offsetWidth,h=rlEl.offsetHeight;
+  rlEl.style.left=snapPx((av.x+OX)*S-w/2);
+  rlEl.style.top=snapPx((av.y+OY-31)*S-h-5*S);   // above the head, with room for the bar under the letters
 }
 window.__fishPh=()=>fish?fish.ph:null;   // automated checks only
 function fishPresence(){

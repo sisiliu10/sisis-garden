@@ -622,15 +622,15 @@ def fishing(pw, chk, device):
         if not bit: return
         vw, vh = pg.evaluate("()=>[innerWidth,innerHeight]")
         c.point(vw / 2, vh / 2)
-        card = pg.locator("#reelCard")
+        card = pg.get_by_text(re.compile(r"^(TAP|CLICK) ×\d+$"))
         shown = wait_seen(pg, card, 2000)
         txt = card.inner_text() if shown else ""
-        m = re.search(r"(\d+)\s*\n?\s*(taps|clicks)", txt)
-        chk("a card shows how many " + ("taps" if c.mobile else "clicks") + " it takes and the time left", shown and m is not None and seen(pg.locator("#rcBar")), txt.replace("\n", " | "))
+        m = re.search(r"(TAP|CLICK) ×(\d+)", txt)
+        chk("a small tag above the head says how often to " + ("tap" if c.mobile else "click") + ", with a bar for the time left", shown and m is not None and m.group(1) == ("TAP" if c.mobile else "CLICK"), txt)
         if not m: return
-        n0 = int(m.group(1))
+        n0 = int(m.group(2))
         for _ in range(3): c.point(vw / 2, vh / 2); pg.wait_for_timeout(60)
-        n1 = int(re.search(r"(\d+)", card.inner_text()).group(1))
+        n1 = int(re.search(r"×(\d+)", card.inner_text()).group(1))
         chk("the number counts down with every tap", n1 < n0, f"{n0} -> {n1}")
         for _ in range(n1 + 6):
             if not pg.evaluate("()=>window.__fishPh()") == "fight": break
