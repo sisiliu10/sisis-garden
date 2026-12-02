@@ -27,7 +27,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 2026-12-02 (doodle-title, for sisi-liu.de)
 - Built: edge function `functions/doodle-title`. It gets a doodle from sisi-liu.de (small JPEG) and answers with a short
-  gallery title (Anthropic, else Gemini). Only origin sisi-liu.de, limits per IP and per day. Game code unchanged.
+  gallery title (Gemini free tier only, so it never costs money). Only origin sisi-liu.de, limits per IP and per day. Game code unchanged.
 - Assumed: Sisi deploys it with `supabase functions deploy doodle-title --no-verify-jwt`. Until then the site makes up a title itself.
 
 ## 2026-12-02 Keine Seitenprofil-Avatare mehr im Garten

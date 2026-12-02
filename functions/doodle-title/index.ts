@@ -1,11 +1,10 @@
 // sisi-liu.de: gives a doodle drawn on the home page a short, whimsical gallery title.
 // Only the small doodle image is sent to the model (no names, no IPs stored). Only sisi-liu.de may call it.
 // Deploy with JWT verification off (the site has no login): supabase functions deploy doodle-title --no-verify-jwt
-// Uses the same secrets as functions/agents: ANTHROPIC_API_KEY, or GEMINI_API_KEY as the free fallback.
-const KEY = Deno.env.get('ANTHROPIC_API_KEY');
+// Free only: uses the Gemini key (secret `gemini` or GEMINI_API_KEY, Google AI Studio free tier), never a paid API.
+// If Gemini is busy or its free quota is used up, it answers 502 and the site makes up a title itself.
 const GKEY = Deno.env.get('GEMINI_API_KEY') || Deno.env.get('gemini');
 const GMODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
-const MODEL = 'claude-haiku-5-5';
 const ORIGINS = ['https://sisi-liu.de', 'https://www.sisi-liu.de'];
 const MAX_IMAGE = 400_000;           // characters of base64, about 300 KB
 const PER_IP_PER_HOUR = 20;          // per running instance; keeps a stuck page or a script from burning the quota
@@ -29,33 +28,40 @@ function cors(origin: string) {
 const clean = (t: string) => t.replace(/["“”'`*_#]/g, '').replace(/\s+/g, ' ').replace(/[.!]+$/, '').trim().toLowerCase().slice(0, 60);
 
 async function title(mime: string, data: string): Promise<string | null> {
-  if (KEY) {
-    try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: AbortSignal.timeout(8000),
-        headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 30, temperature: 1, messages: [{ role: 'user', content: [
-          { type: 'image', source: { type: 'base64', media_type: mime, data } }, { type: 'text', text: PROMPT }] }] }),
-      });
-      if (r.ok) { const j: any = await r.json(); const t = clean((j?.content || []).map((c: any) => c?.text || '').join('')); if (t) return t; }
-      else console.error('anthropic', r.status, (await r.text()).slice(0, 200));
-    } catch (e) { console.error('anthropic', String(e)); }
-  }
-  if (GKEY) {
-    for (const model of [GMODEL, 'gemini-flash-lite-latest']) {
-      try {
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-          method: 'POST', signal: AbortSignal.timeout(8000),
-          headers: { 'x-goog-api-key': GKEY, 'content-type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: mime, data } }, { text: PROMPT }] }],
-            generationConfig: { maxOutputTokens: 40 } }),
-        });
-        if (!r.ok) { console.error('gemini', model, r.status); continue; }
-        const j: any = await r.json();
-        const t = clean((j?.candidates?.[0]?.content?.parts || []).map((p: any) => p?.text || '').join(''));
-        if (t) return t;
-      } catch (e) { console.error('gemini', model, String(e)); }
+  if (!GKEY) { console.error('no gemini key'); return null; }
+  // lite models first: fast, and they don't "think" (thinking can eat the whole output budget and leave no answer).
+  // Free Gemini models are often overloaded (503): try the next one, and after a short pause one more round.
+  const think = (m: string) => /lite/.test(m) ? null : /^gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
+  const models = [...new Set(['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-latest', GMODEL])];
+  const until = Date.now() + 12000;
+  for (let round = 0; round < 2; round++) {
+    for (const model of models) {
+      for (const withCfg of [true, false]) {
+        if (Date.now() > until) return null;
+        const cfg = withCfg ? think(model) : null;
+        if (!withCfg && !think(model)) break;
+        try {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+            method: 'POST', signal: AbortSignal.timeout(6000),
+            headers: { 'x-goog-api-key': GKEY, 'content-type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: mime, data } }, { text: PROMPT }] }],
+              generationConfig: { maxOutputTokens: 200, ...(cfg ? { thinkingConfig: cfg } : {}) } }),
+          });
+          if (!r.ok) {
+            const msg = ((await r.text()).match(/"message":\s*"([^"]{0,140})/) || [])[1] || '';
+            console.error('gemini', model, r.status, msg);
+            if (r.status === 400 && cfg) continue;
+            break;
+          }
+          const j: any = await r.json();
+          const t = clean((j?.candidates?.[0]?.content?.parts || []).filter((p: any) => !p?.thought).map((p: any) => p?.text || '').join(''));
+          if (t) return t;
+          console.error('gemini', model, 'empty', j?.candidates?.[0]?.finishReason || '');
+          break;
+        } catch (e) { console.error('gemini', model, String(e)); break; }
+      }
     }
+    await new Promise((res) => setTimeout(res, 1500));
   }
   return null;
 }

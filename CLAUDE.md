@@ -29,7 +29,7 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
   Resend (only when RESEND_API_KEY, NOTIFY_EMAIL and NOTIFY_FROM are set): one email to the garden keeper when a newly
   signed-up player is first seen (name, handle, city, link to admin.html). Sisi asked for this (2 Dec 2026).
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
-  nothing else) goes to Anthropic or Gemini for a short gallery title. Only sisi-liu.de may call it, deployed with
+  nothing else) goes to Gemini (free tier only, never a paid API) for a short gallery title. Only sisi-liu.de may call it, deployed with
   `--no-verify-jwt`, small per-IP and daily limits. Sisi asked for this (2 Dec 2026).
 
 ## Workflow (every change)
