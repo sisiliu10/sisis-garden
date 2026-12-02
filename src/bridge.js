@@ -530,7 +530,7 @@
     async save(o) {
       if (!uid || !o) return false;
       const n = v => (Number.isFinite(+v) && +v > 0 ? Math.min(999999, Math.floor(+v)) : 0);
-      const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 40), bait: Math.min(99, n(o.bait)),
+      const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 60), bait: Math.min(99, n(o.bait)),
         day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30) };
       try { await setDoc('gardens/' + uid + '/x/coins', doc); return true; } catch (e) { return false; }
     },

@@ -2,12 +2,12 @@
 // coins come from: shiny coins in the grass, watering a project (once a day each), fish, and mini game wins.
 // they buy decorations for the garden and cottage, hats for the wardrobe, and bait for the pond.
 const SHOP=[
-  {id:'bench',n:'Bench by the pond',p:60,g:'Garden'},
+  {id:'bench',n:'Bench by the pond',p:60,g:'Garden',max:3},
   {id:'lant',n:'Lanterns along the path',p:90,g:'Garden'},
   {id:'arch',n:'Rose arch at the gate',p:120,g:'Garden'},
-  {id:'bird',n:'Birdhouse',p:55,g:'Garden'},
-  {id:'flam',n:'Flamingo in the pond',p:70,g:'Garden'},
-  {id:'gnome',n:'Garden gnome',p:40,g:'Garden'},
+  {id:'bird',n:'Birdhouse',p:55,g:'Garden',max:3},
+  {id:'flam',n:'Flamingo in the pond',p:70,g:'Garden',max:3},
+  {id:'gnome',n:'Garden gnome',p:40,g:'Garden',max:3},
   {id:'tramp',n:'Trampoline',p:180,g:'Garden'},
   {id:'car',n:'Sports car',p:7500,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
   {id:'poster',n:'Poster',p:30,g:'Cottage'},
@@ -20,10 +20,12 @@ const SHOP=[
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
 ];
 const SHOP_ACC=SHOP.filter(s=>s.acc).map(s=>s.id);
+// most things exist once; garden decorations that fit in more than one spot can be bought up to three times (Sisi, 2 Dec 2026)
+const shopMax=id=>{const s=SHOP.find(x=>x.id===id);return s&&s.max?s.max:1;};
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
-  return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)).slice(0,40):[],bait:Math.min(99,n(o.bait)),
+  return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
     day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[]};
 }
 let wallets={}, visOwn={};
@@ -39,6 +41,7 @@ function wallet(){
 function saveWallet(){const w=wallet();w.v++;try{localStorage.setItem(walletKey(),JSON.stringify(w));}catch(e){}if(window.__coins&&myId)window.__coins.save(w);paintCoins();}
 function dayReset(w){const d=today();if(w.day!==d){w.day=d;w.dg=0;w.dw=[];}}
 function owns(id){return wallet().own.includes(id);}
+function ownCount(id){return wallet().own.filter(x=>x===id).length;}
 // what the garden you are standing in has bought (yours at home, the host's when visiting)
 function hereOwns(id){
   if(!visiting)return owns(id);
@@ -46,6 +49,8 @@ function hereOwns(id){
   if(!visOwn[vid]){visOwn[vid]=[];if(window.__coins&&/^[\w-]{1,64}$/.test(vid))window.__coins.load(vid).then(d=>{if(d)visOwn[vid]=cleanWallet(d).own;}).catch(()=>{});}
   return visOwn[vid].includes(id);
 }
+// how many of a thing the garden you are in has (visitors see the host's)
+function hereCount(id){if(!visiting)return ownCount(id);hereOwns(id);return (visOwn[String(visiting.id||'')]||[]).filter(x=>x===id).length;}
 
 /* ---------- counter ---------- */
 const coinBtn=document.getElementById('coins'),coinNum=document.getElementById('coinN'),coinPop=document.getElementById('coinPop');
@@ -92,11 +97,14 @@ function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return tr
 
 /* ---------- decorations ---------- */
 const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
+// where the 1st, 2nd and 3rd copy stand
+const DECO_SPOTS={bench:[[186,500],[226,526],[62,500]],bird:[[30,488],[230,442],[12,334]],flam:[[176,542],[66,538],[148,548]],gnome:[[100,474],[62,476],[228,492]]};
+const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
-  if(hereOwns('bench')&&x>DECO_AT.bench[0]-12&&x<DECO_AT.bench[0]+12&&y>DECO_AT.bench[1]-4&&y<DECO_AT.bench[1]+2)return true;
-  if(hereOwns('bird')&&Math.hypot(x-DECO_AT.bird[0],(y-DECO_AT.bird[1])*1.5)<4)return true;
-  if(hereOwns('gnome')&&Math.hypot(x-DECO_AT.gnome[0],(y-DECO_AT.gnome[1])*1.5)<4)return true;
+  if(decoSpots('bench').some(([bx,by])=>x>bx-12&&x<bx+12&&y>by-4&&y<by+2))return true;
+  if(decoSpots('bird').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<4))return true;
+  if(decoSpots('gnome').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<5))return true;
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<19&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
   if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
@@ -153,16 +161,42 @@ function drawTramp(x,y,dip){
   ell(x,y-10+dip,12,3,M);R(x-6,y-12+dip,6,1,Ml);
   for(const k of [-9,-3,3,9]){const w=Math.round(3*Math.sqrt(Math.max(0,1-(k*k)/(12.5*12.5))));R(x+k,y-10-w-1,1,1,'#ffffff');R(x+k,y-10+w+1,1,1,Pd);}
 }
-function drawGnome(x,y){R(x-3,y-2,7,2,'#4a3a2c');R(x-3,y-8,7,6,'#4f7fe0');R(x-2,y-11,5,3,'#ffffff');R(x-2,y-13,5,2,'#fde4d0');R(x-1,y-12,1,1,'#2a2430');R(x+1,y-12,1,1,'#2a2430');R(x-3,y-15,7,2,'#e8443a');R(x-2,y-17,5,2,'#e8443a');R(x-1,y-19,3,2,'#e8443a');R(x,y-20,1,1,'#e8443a');}
+// a garden gnome: tall red hat with a bent tip, white beard, pink nose, blue coat with a belt, boots, a small shovel
+function drawGnome(x,y,k){   // k: which copy; the 2nd and 3rd wear other hat colours
+  const O='#2a2430',HC=[['#e0393e','#a82632','#f47a72'],['#3f9a5a','#2a7042','#6cc184'],['#f2b43a','#c98a1e','#fbd77a']][k|0]||[],H=HC[0],Hd=HC[1],Hl=HC[2],S='#f4c7a8',Sd='#e0a888',N='#e8848a',B='#f6f4ee',Bd='#c9ccd4',T='#3f78c8',Td='#2c5a9c',Tl='#6a9be0',L='#6a4426',G='#f2c94c',K='#5a3a22',W='#a8743e',M='#9aa4ae';
+  X.globalAlpha=.25;ell(x,y,7,1,'#1e3a1e');X.globalAlpha=1;
+  // little shovel in his left hand (your right), stuck in the ground
+  R(x+7,y-13,1,11,W);R(x+6,y-14,3,1,W);R(x+6,y-3,3,3,M);R(x+6,y-3,1,3,'#c9d1d8');
+  // boots and the tunic hem
+  R(x-5,y-2,4,2,K);R(x+1,y-2,4,2,K);R(x-5,y-2,4,1,'#7a5234');R(x+1,y-2,4,1,'#7a5234');
+  R(x-5,y-5,11,3,T);R(x+3,y-5,3,3,Td);R(x-5,y-5,1,3,Tl);
+  // coat body behind the beard, arms with hands
+  R(x-5,y-11,11,6,T);R(x+3,y-11,3,6,Td);R(x-5,y-11,1,6,Tl);
+  R(x-6,y-9,1,3,T);R(x+6,y-9,1,3,Td);R(x-6,y-6,2,1,S);R(x+5,y-6,2,1,S);
+  // belt with a gold buckle
+  R(x-5,y-5,11,1,L);R(x-1,y-5,3,1,G);R(x,y-5,1,1,L);
+  // face
+  R(x-3,y-14,7,3,S);R(x+3,y-14,1,3,Sd);R(x-2,y-13,1,1,O);R(x+2,y-13,1,1,O);R(x-2,y-14,2,1,B);R(x+1,y-14,2,1,B);
+  // big white beard and moustache, a round pink nose on top
+  R(x-3,y-12,2,1,B);R(x+2,y-12,2,1,B);R(x-4,y-11,9,2,B);R(x-4,y-9,9,2,B);R(x-3,y-7,7,1,B);R(x-2,y-6,5,1,B);R(x,y-5,1,1,B);
+  R(x+3,y-11,2,4,Bd);R(x+2,y-7,2,1,Bd);R(x+1,y-6,1,1,Bd);R(x-1,y-11,3,1,'#ffffff');
+  R(x-1,y-12,3,2,N);R(x-1,y-12,1,1,'#f6b0b0');
+  // the tall red hat, tip bent over to the right
+  R(x-4,y-15,9,1,H);R(x-4,y-15,9,1,H);R(x+3,y-15,2,1,Hd);
+  R(x-3,y-16,7,1,H);R(x+2,y-16,2,1,Hd);R(x-3,y-17,6,1,H);R(x+2,y-17,1,1,Hd);
+  R(x-2,y-18,5,1,H);R(x+1,y-18,2,1,Hd);R(x-2,y-19,4,1,H);R(x+1,y-19,1,1,Hd);
+  R(x-1,y-20,3,1,H);R(x-1,y-21,3,1,H);R(x,y-22,3,1,H);R(x+1,y-23,3,1,Hd);R(x+3,y-22,1,1,Hd);
+  R(x-3,y-16,1,1,Hl);R(x-2,y-18,1,2,Hl);R(x-1,y-21,1,2,Hl);
+}
 // garden decorations as depth-sorted items
 function decoItems(t){
   const L=[],night=skyState().night>.3;
-  if(hereOwns('bench'))L.push({y:DECO_AT.bench[1],d:()=>drawBench(...DECO_AT.bench)});
+  decoSpots('bench').forEach(([x,y])=>L.push({y,d:()=>drawBench(x,y)}));
   if(hereOwns('lant'))[380,428,476].forEach(ly=>[108,132].forEach(lx=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)})));
   if(hereOwns('arch')){const [x,y]=DECO_AT.arch;L.push({y:y-1,d:()=>drawArch(x,y,false)});L.push({y:y+30,d:()=>drawArch(x,y,true)});}
-  if(hereOwns('bird'))L.push({y:DECO_AT.bird[1],d:()=>drawBird(...DECO_AT.bird,t)});
-  if(hereOwns('flam'))L.push({y:DECO_AT.flam[1],d:()=>drawFlamingo(...DECO_AT.flam,t)});
-  if(hereOwns('gnome'))L.push({y:DECO_AT.gnome[1],d:()=>drawGnome(...DECO_AT.gnome)});
+  decoSpots('bird').forEach(([x,y],k)=>L.push({y,d:()=>drawBird(x,y,t+k*1.7)}));
+  decoSpots('flam').forEach(([x,y],k)=>L.push({y,d:()=>drawFlamingo(x,y,t+k*2.3)}));
+  decoSpots('gnome').forEach(([x,y],k)=>L.push({y,d:()=>drawGnome(x,y,k)}));
   if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
@@ -193,7 +227,7 @@ function shopPreview(it){
       [[.35,'#e8506c'],[1,'#f4a7c4'],[1.57,'#ffffff'],[2.15,'#e8506c'],[2.8,'#f4a7c4']].forEach(([a,c])=>R(Math.round(16+Math.cos(a)*11.5)-1,Math.round(11-Math.sin(a)*8)-1,2,2,c));}
     else if(it.id==='bird')drawBird(15,27,0);
     else if(it.id==='flam'){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);drawFlamingo(14,24,0);}
-    else if(it.id==='gnome')drawGnome(16,24);
+    else if(it.id==='gnome')drawGnome(15,25,0);
     else if(it.id==='car'){if(carFrames){const f=carFrames[13],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((52-(x1-x0+1))/2)-x0,Math.round((26-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
     else if(it.id==='tramp')drawTramp(16,24,0);
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
@@ -224,10 +258,11 @@ function renderShop(){
     const h=document.createElement('div');h.className='shg';h.textContent=grp;box.appendChild(h);
     const grid=document.createElement('div');grid.className='shgrid';box.appendChild(grid);
     SHOP.filter(s=>s.g===grp).forEach(it=>{
-      const have=!it.use&&w.own.includes(it.id),d=document.createElement('div');d.className='shi'+(have?' have':'');
+      const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');d.className='shi'+(have?' have':'');
+      if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+'/'+mx;tg.title=cnt+' of '+mx+' in your garden';d.appendChild(tg);}
       const nm=document.createElement('span');nm.className='n';nm.textContent=it.n;
       const b=document.createElement('button');b.type='button';b.className='shb';
-      if(have){b.textContent=it.acc?'In the wardrobe':'Bought';b.disabled=true;}
+      if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
       else{b.innerHTML='<i class="ci"></i>'+it.p;const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
         b.onclick=()=>{if(wallet().n<it.p){disarmBuy();try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
           if(shopArm&&shopArm.b===b){disarmBuy();buy(it);}else{armBuy(b,it);try{Sfx.click();}catch(e){}}};}
@@ -239,7 +274,7 @@ function renderShop(){
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;
-  if(!it.use&&w.own.includes(it.id))return;
+  if(!it.use&&w.own.filter(x=>x===it.id).length>=(it.max||1))return;
   w.n-=it.p;if(it.use)w.bait+=5;else w.own.push(it.id);
   saveWallet();try{Sfx.yay(.45);}catch(e){}
   renderShop();

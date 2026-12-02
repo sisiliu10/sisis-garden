@@ -627,6 +627,7 @@
 .shb:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
 .shb:disabled,.shb.poor{background:#f1ede4;color:#9a919e;box-shadow:none;cursor:default}
 .shb.sure{background:var(--ink);color:#fffdf7}   /* asking: tap again to buy */
+.shi{position:relative}.shc{position:absolute;top:5px;right:7px;font-size:12px;color:#9a919e;letter-spacing:.5px}   /* how many you have: 2/3 */
 .shi.have{background:#f4fbef}.shi.have .shb{background:none;border-color:transparent;color:#4f9e43}
 
 /* friend book */

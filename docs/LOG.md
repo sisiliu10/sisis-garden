@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Shop: Deko bis zu 3-mal, neuer Gartenzwerg
+- Sisi: Items mehrmals kaufen, „maximal 3-mal“, dezent sichtbar. Bank, Vogelhaus, Flamingo und Zwerg haben `max:3`; alles
+  andere bleibt einmalig (Laternen, Bogen, Trampolin, Auto, Häuschen-Sachen, Outfits). Die Karte zeigt klein grau „2/3“ oben
+  rechts, voll: „All 3 bought“. `own` darf Duplikate bis zum Limit enthalten (cleanWallet zählt mit, höchstens 60 Einträge).
+- Feste Plätze je Kopie in `DECO_SPOTS` (Bank 2 rechts vom Teich, Vogelhaus 2 rechts unter der Wäscheleine), damit nichts
+  Eimer, Sprungbrett oder Wege verdeckt. Besucher sehen die Anzahl des Gastgebers.
+- Zwerg neu gezeichnet (Vorlage von Sisi, eigene Zeichnung): Zipfelmütze mit Knick, weißer Bart, blauer Kittel, Gürtel,
+  Stiefel, Schaufel. Mütze je Kopie rot, grün, gelb.
+
 ## 2026-12-02 Shop: Kauf mit Bestätigung
 - Sisi: „bevor irgendwas gekauft wird, sollte der User bestätigen“ (vorher kaufte ein Tipp sofort). Jetzt zwei Taps: der erste
   macht aus dem Preisknopf „Buy 60?“ (dunkel), der zweite kauft. Ein Tipp woanders im Shop, Schließen oder 4 Sekunden Warten
