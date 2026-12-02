@@ -8,8 +8,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Repo: Datei `CNAME` (garden.sisi-liu.de) setzt die Custom Domain; github.io/sisis-garden und sisi-liu.de/sisis-garden
   leiten weiter. `404.html` leitet jetzt auf `/` (vorher fest `/sisis-garden/`, auf der neuen Adresse wäre das eine Schleife).
 - `functions/agents` ADMIN_URL auf die neue Adresse (gilt erst nach dem nächsten Deploy; der alte Link leitet so lange weiter).
-- Offen: Supabase Auth → URL Configuration (Redirect URL `https://garden.sisi-liu.de/**`, Site URL), sonst landen Login-Links
-  auf der alten Adresse. Spieler müssen sich einmal neu einloggen (neue Adresse = neuer Browser-Speicher).
+- Supabase Auth → URL Configuration erledigt (im Cloud-Browser): Redirect URL `https://garden.sisi-liu.de/**` dazu (die alte
+  bleibt), Site URL `https://garden.sisi-liu.de/`. Spieler müssen sich einmal neu einloggen (neue Adresse = neuer Speicher).
+- GitHub leitet die alte Adresse auf **http**://garden… um, solange „Enforce HTTPS“ in den Pages-Einstellungen aus ist (kein
+  Zugriff von hier). Deshalb springt index.html, admin.html und 404.html selbst von http auf https (nicht bei localhost).
 
 ## 2026-12-02 Kleinigkeiten: Shop-Kopf, Türschwelle
 - Shop: Münz-Anzeige war neben dem × verrutscht (mit geladener Silkscreen-Schrift höher als das ×). Jetzt feste Höhe 32px
