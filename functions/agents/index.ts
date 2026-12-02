@@ -18,7 +18,7 @@ const URL = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const MODEL = 'claude-haiku-5-5';
 const RKEY = Deno.env.get('RESEND_API_KEY'), NOTIFY_TO = Deno.env.get('NOTIFY_EMAIL'), NOTIFY_FROM = Deno.env.get('NOTIFY_FROM');
-const ADMIN_URL = 'https://sisiliu10.github.io/sisis-garden/admin.html';
+const ADMIN_URL = 'https://garden.sisi-liu.de/admin.html';
 async function tellKeeper(admin: any, user: any, place: any) {
   if (!RKEY || !NOTIFY_TO || !NOTIFY_FROM) return;
   let name = '', handle = '';

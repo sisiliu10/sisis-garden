@@ -9,7 +9,7 @@ A pixel garden web game. Projects are plants, skills are flower beds; you water 
 Friends visit each other's gardens and meet live. Around it: a cottage (bookshelf, arcade, wardrobe), the
 Idea Island with boats to small islands (Thought Experiments, Economics), and group gardens.
 
-Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: Supabase. Email: Resend.
+Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS at INWX: CNAME garden → sisiliu10.github.io). Data and login: Supabase. Email: Resend.
 
 ## Architecture
 - `index.html` is built. Never edit it by hand. `python3 build.py` builds `index.html` and `version.txt`.

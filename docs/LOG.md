@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 2026-12-02 Eigene Adresse: garden.sisi-liu.de
+- Sisi wollte eine Domain, Wahl: Subdomain ihrer sisi-liu.de (liegt bei INWX, dort auch schon der GitHub-Pages-Eintrag für
+  sisi-liu.de). Auf Sisis Wunsch im Cloud-Browser bei INWX angelegt: CNAME `garden` → `sisiliu10.github.io` (TTL 3600).
+- Repo: Datei `CNAME` (garden.sisi-liu.de) setzt die Custom Domain; github.io/sisis-garden und sisi-liu.de/sisis-garden
+  leiten weiter. `404.html` leitet jetzt auf `/` (vorher fest `/sisis-garden/`, auf der neuen Adresse wäre das eine Schleife).
+- `functions/agents` ADMIN_URL auf die neue Adresse (gilt erst nach dem nächsten Deploy; der alte Link leitet so lange weiter).
+- Offen: Supabase Auth → URL Configuration (Redirect URL `https://garden.sisi-liu.de/**`, Site URL), sonst landen Login-Links
+  auf der alten Adresse. Spieler müssen sich einmal neu einloggen (neue Adresse = neuer Browser-Speicher).
+
 ## 2026-12-02 Kleinigkeiten: Shop-Kopf, Türschwelle
 - Shop: Münz-Anzeige war neben dem × verrutscht (mit geladener Silkscreen-Schrift höher als das ×). Jetzt feste Höhe 32px
   wie das ×, gleicher harter Schatten. Den Satz unter „Shop“ („No coins yet. Water, fish …“) hat Sisi nicht gewollt: weg.
