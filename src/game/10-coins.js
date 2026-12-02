@@ -2,21 +2,22 @@
 // coins come from: shiny coins in the grass, watering a project (once a day each), fish, and mini game wins.
 // they buy decorations for the garden and cottage, hats for the wardrobe, and bait for the pond.
 const SHOP=[
-  {id:'bench',n:'Bench by the pond',p:40,g:'Garden'},
-  {id:'lant',n:'Lanterns along the path',p:60,g:'Garden'},
-  {id:'arch',n:'Rose arch at the gate',p:80,g:'Garden'},
-  {id:'bird',n:'Birdhouse',p:35,g:'Garden'},
-  {id:'flam',n:'Flamingo in the pond',p:45,g:'Garden'},
-  {id:'gnome',n:'Garden gnome',p:25,g:'Garden'},
-  {id:'car',n:'Lime sports car',p:5000,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
-  {id:'poster',n:'Poster',p:20,g:'Cottage'},
-  {id:'lamp',n:'Floor lamp',p:30,g:'Cottage'},
-  {id:'rug',n:'Mint green rug',p:25,g:'Cottage'},
-  {id:'bow',n:'Bow',p:20,g:'Outfit',acc:1},
-  {id:'cap',n:'Cap',p:25,g:'Outfit',acc:1},
-  {id:'straw',n:'Straw hat',p:30,g:'Outfit',acc:1},
-  {id:'crown',n:'Crown',p:150,g:'Outfit',acc:1},
-  {id:'bait',n:'Bait for 5 casts',p:15,g:'Pond',use:1},
+  {id:'bench',n:'Bench by the pond',p:60,g:'Garden'},
+  {id:'lant',n:'Lanterns along the path',p:90,g:'Garden'},
+  {id:'arch',n:'Rose arch at the gate',p:120,g:'Garden'},
+  {id:'bird',n:'Birdhouse',p:55,g:'Garden'},
+  {id:'flam',n:'Flamingo in the pond',p:70,g:'Garden'},
+  {id:'gnome',n:'Garden gnome',p:40,g:'Garden'},
+  {id:'tramp',n:'Trampoline',p:180,g:'Garden'},
+  {id:'car',n:'Sports car',p:7500,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
+  {id:'poster',n:'Poster',p:30,g:'Cottage'},
+  {id:'lamp',n:'Floor lamp',p:45,g:'Cottage'},
+  {id:'rug',n:'Mint green rug',p:40,g:'Cottage'},
+  {id:'bow',n:'Bow',p:30,g:'Outfit',acc:1},
+  {id:'cap',n:'Cap',p:40,g:'Outfit',acc:1},
+  {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
+  {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
+  {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
 ];
 const SHOP_ACC=SHOP.filter(s=>s.acc).map(s=>s.id);
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -90,12 +91,13 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[184,262]};
+const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[184,262],tramp:[28,298]};
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
   if(hereOwns('bench')&&x>DECO_AT.bench[0]-12&&x<DECO_AT.bench[0]+12&&y>DECO_AT.bench[1]-4&&y<DECO_AT.bench[1]+2)return true;
   if(hereOwns('bird')&&Math.hypot(x-DECO_AT.bird[0],(y-DECO_AT.bird[1])*1.5)<4)return true;
   if(hereOwns('gnome')&&Math.hypot(x-DECO_AT.gnome[0],(y-DECO_AT.gnome[1])*1.5)<4)return true;
+  if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&x>DECO_AT.car[0]-2&&x<DECO_AT.car[0]+50&&y>DECO_AT.car[1]-5&&y<DECO_AT.car[1]+2)return true;
   if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
@@ -141,6 +143,16 @@ function drawCar(x,y,night){
     R(cx,y-4,1,1,'#ffffff');}
   if(night){X.globalAlpha=.16;disc(x-3,y-5,5,"#fff3c8");X.globalAlpha=1;}
 }
+// a round trampoline, seen a little from above: pink padded rim, black mat, grey legs; the mat dips as someone lands
+function drawTramp(x,y,dip){
+  const L='#4a4552',Ll='#8f9aa3',P='#e8506c',Pl='#f8a8b8',Pd='#a83450',M='#24202c',Ml='#3a3446';
+  X.globalAlpha=.25;ell(x,y,17,2,'#1e3a1e');X.globalAlpha=1;
+  for(const lx of [-14,-5,4,13]){R(x+lx,y-8,2,8,L);R(x+lx,y-8,1,8,Ll);}
+  ell(x,y-9,16,5,Pd);ell(x,y-10,16,5,P);
+  for(let i=-12;i<=12;i++){const w=Math.round(5*Math.sqrt(Math.max(0,1-(i*i)/(16.5*16.5))));R(x+i,y-10-w,1,1,Pl);}
+  ell(x,y-10+dip,12,3,M);R(x-6,y-12+dip,6,1,Ml);
+  for(const k of [-9,-3,3,9]){const w=Math.round(3*Math.sqrt(Math.max(0,1-(k*k)/(12.5*12.5))));R(x+k,y-10-w-1,1,1,'#ffffff');R(x+k,y-10+w+1,1,1,Pd);}
+}
 function drawGnome(x,y){R(x-3,y-2,7,2,'#4a3a2c');R(x-3,y-8,7,6,'#4f7fe0');R(x-2,y-11,5,3,'#ffffff');R(x-2,y-13,5,2,'#fde4d0');R(x-1,y-12,1,1,'#2a2430');R(x+1,y-12,1,1,'#2a2430');R(x-3,y-15,7,2,'#e8443a');R(x-2,y-17,5,2,'#e8443a');R(x-1,y-19,3,2,'#e8443a');R(x,y-20,1,1,'#e8443a');}
 // garden decorations as depth-sorted items
 function decoItems(t){
@@ -152,6 +164,7 @@ function decoItems(t){
   if(hereOwns('flam'))L.push({y:DECO_AT.flam[1],d:()=>drawFlamingo(...DECO_AT.flam,t)});
   if(hereOwns('gnome'))L.push({y:DECO_AT.gnome[1],d:()=>drawGnome(...DECO_AT.gnome)});
   if(hereOwns('car'))L.push({y:DECO_AT.car[1],d:()=>drawCar(...DECO_AT.car,night)});
+  if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }
 // cottage decorations
@@ -176,11 +189,13 @@ function shopPreview(it){
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id}),{shadow:false,t:0});}
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant')drawLantern(16,25,0,false);
-    else if(it.id==='arch'){drawArch(16,25,false);drawArch(16,25,true);}
+    else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
+      [[.35,'#e8506c'],[1,'#f4a7c4'],[1.57,'#ffffff'],[2.15,'#e8506c'],[2.8,'#f4a7c4']].forEach(([a,c])=>R(Math.round(16+Math.cos(a)*11.5)-1,Math.round(11-Math.sin(a)*8)-1,2,2,c));}
     else if(it.id==='bird')drawBird(15,27,0);
     else if(it.id==='flam'){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);drawFlamingo(14,24,0);}
     else if(it.id==='gnome')drawGnome(16,24);
     else if(it.id==='car')drawCar(2,22,false);
+    else if(it.id==='tramp')drawTramp(16,24,0);
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}

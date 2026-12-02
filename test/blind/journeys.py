@@ -470,9 +470,18 @@ def weather(pw, chk, device):
 
 
 # 12/13 -----------------------------------------------------------------------
+# the browser's voices, faked: two that run on the device, one online voice that must never be used
+FAKE_VOICES = """(()=>{const said=window.__said=[];const vs=[{lang:'en-GB',localService:false,name:'Online English',default:true},
+  {lang:'en-US',localService:true,name:'Device English'},{lang:'de-DE',localService:true,name:'Device German'}];
+  const fake={getVoices:()=>vs,speak:u=>said.push([u.text,u.voice&&u.voice.name]),cancel:()=>{},addEventListener(){}};
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,get:()=>fake});
+  window.SpeechSynthesisUtterance=function(t){this.text=t;};})()"""
+
+
 def chat_and_panels(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
+        pg.add_init_script(FAKE_VOICES)
         c.enter()
         box = pg.get_by_placeholder(re.compile("^Say something"))
         chk("the field to type sits at the bottom, the chat window is closed", seen(box) and seen(c.btn("Open the chat")) and not seen(pg.locator("#chatList")))
@@ -480,6 +489,11 @@ def chat_and_panels(pw, chk, device):
         c.press(pg.get_by_role("button", name="Send"))
         pg.wait_for_timeout(600)
         chk("sending does not open the chat window", not seen(pg.locator("#chatList")) and seen(box))
+        said = pg.evaluate("()=>window.__said")
+        chk("a voice on the device reads the line aloud", said and said[-1] == ["hello from the blind test", "Device English"], str(said))
+        box.fill("hallo, wie geht es dir"); box.press("Enter"); pg.wait_for_timeout(400)
+        said = pg.evaluate("()=>window.__said")
+        chk("a German line gets a German voice", said and said[-1] == ["hallo, wie geht es dir", "Device German"], str(said))
         c.press(c.btn("Open the chat")); pg.wait_for_timeout(700)
         chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)

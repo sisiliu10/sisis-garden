@@ -28,6 +28,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
+  if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);return;}
   if(k==='hug'){heartBurst((ax+bx)/2,(ay+by)/2,9);if(fromMe||toMe)myHeartUntil=now+1800;}
   else if(k==='kiss'){for(let i=0;i<4;i++)spawn({kind:'heart',x:ax+(bx-ax)*.2,y:ay-20,vx:(bx-ax)*1.6+(Math.random()-.5)*8,vy:-6-Math.random()*6,life:.7+i*.12});setTimeout(()=>heartBurst(bx,by,5),450);if(fromMe||toMe)myHeartUntil=now+1500;}
   else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
@@ -43,13 +44,36 @@ function startKnock(ax,ay){
 function updateKnock(dt){const K=knock;K.t+=dt/K.d;const k=Math.min(1,K.t);av.x=K.fx+(K.tx-K.fx)*k;av.y=K.fy+(K.ty-K.fy)*k;av.kh=Math.sin(Math.PI*k)*16;av.moving=false;
   if(Math.random()<.5)spawn({kind:'puff',x:av.x,y:av.y-av.kh-6,vy:-2,life:.3});
   if(k>=1){knock=null;av.kh=0;if(isWater(av.x,av.y)){av.swim=true;splash(av.x,av.y-6,18);}else{for(let i=0;i<6;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-5,life:.4});}}}
+/* ---------- flung off the seesaw: up high, a turn and a half, head first into the grass, a moment of stars ---------- */
+let fling=null;
+function startFling(ax){
+  if(scene!=='garden')return;slide=null;if(riding)dismount();if(tramp)trampOff();
+  const dir=av.x<ax?-1:1;wsSeat=null;pendWs=null;lastPres='';knock=null;av.target=null;av.swim=false;
+  let dist=72,tx=av.x,ty=av.y+6;for(;dist>10;dist-=6){tx=clamp(av.x+dir*dist,-OX+8,CW+OX-8);ty=clamp(av.y+8,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
+  if(dist<=10){tx=av.x;ty=clamp(av.y+6,146,WORLD_H-6);}
+  fling={fx:av.x,fy:av.y,tx,ty,t:0,d:1.05,dir,ph:'fly',ht:0};try{Sfx.whee();}catch(e){}
+}
+function updateFling(dt){const F=fling;
+  if(F.ph==='fly'){F.t+=dt/F.d;const k=Math.min(1,F.t);av.x=F.fx+(F.tx-F.fx)*k;av.y=F.fy+(F.ty-F.fy)*k;av.kh=Math.sin(Math.PI*k)*46;av.moving=false;av.dir=F.dir;av.back=false;
+    if(Math.random()<.4)spawn({kind:'puff',x:av.x,y:av.y-av.kh-10,vy:-2,life:.3});
+    if(k>=1){av.kh=0;if(isWater(av.x,av.y)){fling=null;av.swim=true;splash(av.x,av.y-6,22);return;}
+      F.ph='head';F.ht=0;try{Sfx.sit(.7);}catch(e){}for(let i=0;i<8;i++)spawn({kind:'puff',x:av.x+(Math.random()*14-7),y:av.y-1,vy:-6,life:.45});}}
+  else{F.ht+=dt;if(F.ht>1.9){fling=null;lastPres='';for(let i=0;i<4;i++)spawn({kind:'puff',x:av.x+(Math.random()*10-5),y:av.y-1,vy:-4,life:.35});}}
+}
+// quarter turns only (whole pixels, no smudged in-between angles): 1, 2, 3 while flying, 4 = standing on your head
+function myFl(){if(!fling)return 0;if(fling.ph==='head')return 4;const q=Math.floor(Math.min(1,fling.t)*6.99)%4;return fling.dir>0?q:(4-q)%4;}
+window.__fling=()=>fling?fling.ph:null;   // automated checks
+function withTurn(q,x,y,fn){q=q===4?2:q|0;if(!q){fn();return;}const cx=Math.round(x),cy=Math.round(y)-11;g.save();g.translate(cx,cy);g.rotate(q*Math.PI/2);g.translate(-cx,-cy);fn();g.restore();}
+// little stars circling the head of whoever just landed on it
+function dizzyStars(x,y,t){for(let i=0;i<3;i++){const a=t*5+i*2.09,sx=Math.round(x+Math.cos(a)*7),sy=Math.round(y-2+Math.sin(a)*2);R(sx,sy,1,1,'#ffe27a');if(Math.sin(a)>0){R(sx-1,sy,3,1,'#ffe27a');R(sx,sy-1,1,3,'#ffe27a');}}}
+
 function processActs(){
   tickPendAct();
   if(!room)return;const ps=roomPeers();
   const mine=myPeer(),now=Date.now();
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
-    if(!['hug','kiss','push','balloon','swing'].includes(a.k))continue;
+    if(!['hug','kiss','push','balloon','swing','fling'].includes(a.k))continue;
     const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
@@ -235,9 +259,9 @@ function drawSlide(t){
 // One seat at each end. Whoever's end is on the ground pushes off (tap the seesaw, or space) and the other end comes
 // down, so two people take turns. Alone you just bounce up and land again. Nobody owns the plank: everyone runs the
 // same little simulation from the riders' pushes, which travel in presence as ws:[seat, pushes, end that is down].
-const WS={x:190,y:466,h:7,L:23,seat:18};        // ground under the pivot, pivot height, half the plank, where the seats are
+const WS={x:190,y:466,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
 const WS_MAX=Math.asin(WS.h/WS.L);              // tilt at which an end touches the grass
-let wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
+let wsTaps=[],wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
 const wsSide=i=>i?1:-1;                          // seat 0 is the left end (down = negative tilt), seat 1 the right
 function wsEnd(i,d){const k=wsSide(i)*d;return [WS.x+k*Math.cos(wsA),WS.y-WS.h+k*Math.sin(wsA)];}   // a point on the plank
 function wsStand(i){return [WS.x+wsSide(i)*(WS.seat+3),WS.y+6];}
@@ -258,7 +282,10 @@ function wsStandUp(walkTo){if(wsSeat===null)return;const [gx,gy]=wsStand(wsSeat)
 // a push from seat i (mine or a friend's): with two on it the other end comes down, alone it is a hop
 function wsKick(i,r){const both=!!(r[0]&&r[1]);if(both)wsDown=1-i;wsV=-wsSide(i)*(both?1.15:1.9);
   try{Sfx.hop(.45);}catch(e){}const [ex,ey]=wsEnd(i,WS.L-1);for(let k=0;k<4;k++)spawn({kind:'puff',x:ex+(Math.random()*6-3),y:WS.y-1,vy:-5,life:.3});}
-function wsPush(){if(wsSeat===null)return;const i=wsSeat;
+function wsPush(){if(wsSeat===null)return;const i=wsSeat,now=performance.now();
+  // three quick taps with a friend on the other end: slam your end down, they fly off (and land on their head)
+  wsTaps=wsTaps.filter(x=>now-x<750);wsTaps.push(now);
+  {const o=wsRiders()[1-i];if(wsTaps.length>=3&&o&&!o.me&&peerById(o.id)){wsTaps=[];wsDown=i;wsV=wsSide(i)*3.2;wsN=(wsN+1)%1000;lastPres='';fireAct('fling',o.id);return;}}
   if(Math.abs(wsA-wsSide(i)*WS_MAX)>.07||wsDown!==i&&wsRiders()[1-i])return;   // only from the ground, when it is your turn
   wsN=(wsN+1)%1000;lastPres='';wsKick(i,wsRiders());}
 // every frame, for everyone in the garden: pushes from friends, then the plank swings and lands
@@ -281,7 +308,7 @@ function wsSim(dt){
   for(const sd of [-1,1])if(sd*wsA>WS_MAX){const hit=Math.abs(wsV);wsA=sd*WS_MAX;wsV=-wsV*.28;if(Math.abs(wsV)<.25)wsV=0;
     if(hit>.7){try{Sfx.sit(Math.min(.55,hit*.3));}catch(e){}const [ex]=wsEnd(sd>0?1:0,WS.L-1);for(let k=0;k<5;k++)spawn({kind:'puff',x:ex+(Math.random()*8-4),y:WS.y,vy:-6,life:.35});}}
   if(wsSeat===null)return false;
-  const [sx,sy]=wsEnd(wsSeat,WS.seat);av.x=sx;av.y=Math.round(sy)+2;av.dir=wsSeat?-1:1;av.moving=false;av.target=null;av.back=false;
+  const [sx,sy]=wsEnd(wsSeat,WS.seat);av.x=sx;av.y=Math.round(sy)+1;av.dir=wsSeat?-1:1;av.moving=false;av.target=null;av.back=false;
   return true;}
 addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
   if(k===' '){e.preventDefault();e.stopImmediatePropagation();wsPush();}
@@ -293,26 +320,53 @@ function drawSeesaw(t){
   const x=WS.x,y=WS.y,py=y-WS.h,M='#8f9aa3',Ml='#c3ccd3',Md='#66717a',Y='#f2c94c',Yd='#c9962a',Yl='#fff0a8',Rd='#e8506c',Rk='#b93a55';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
   // the stand: a little metal A-frame on a wooden foot
-  R(x-6,y-1,13,2,'#7a4a2c');R(x-6,y-1,13,1,'#a8714a');
+  R(x-8,y-1,17,2,'#7a4a2c');R(x-8,y-1,17,1,'#a8714a');
   for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,'#7d8890');}
   const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
-  // the plank, 2 pixels thick with a dark underside, red seats at the ends
-  for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-2,1,1,Yl);R(px,qy-1,1,1,Y);R(px,qy,1,1,Yd);}
-  for(const i of [0,1]){for(let k=WS.seat-3;k<=WS.seat+3;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-3,1,1,Rd);R(px,qy-2,1,1,Rk);}
-    const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-2,2,3,Yd);}
-  R(x-1,py-2,3,3,M);R(x,py-1,1,1,Ml);   // the bolt
+  // the plank, 3 pixels thick with a dark underside, red seats at the ends
+  for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
+  for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
+    const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
+  R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt
   // the riders: hands on the handles in front of them
   const r=wsRiders(),blink=(t%4)<.12;
   for(const i of [0,1]){const p=r[i];
-    const [hx,hy]=P(wsSide(i)*(WS.seat-6));R(hx,hy-8,1,6,M);R(hx-1,hy-9,3,1,Ml);R(hx+(i?1:-1),hy-8,1,1,Md);
+    const [hx,hy]=P(wsSide(i)*(WS.seat-6));R(hx,hy-9,1,6,M);R(hx-1,hy-10,3,1,Ml);R(hx+(i?1:-1),hy-9,1,1,Md);
     if(!p)continue;const [sx,sy]=P(wsSide(i)*WS.seat),look=p.me?(myWetUntil>performance.now()?wetLook(me().look):me().look):wetL(p);
-    drawAvatar(g,sx,sy+2,look,{side:true,seat:true,dir:i?-1:1,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs(wsV)<=.6,shadow:false,t});
-    R(hx-1,hy-9,3,1,Ml);}   // the grip stays in front of the hand
+    drawAvatar(g,sx,sy+1,look,{side:true,seat:true,dir:i?-1:1,happy:Math.abs(wsV)>.6,blink:blink&&Math.abs(wsV)<=.6,shadow:false,t});
+    R(hx-1,hy-10,3,1,Ml);}   // the grip stays in front of the hand
 }
+
+/* ================= trampoline (from the shop) ================= */
+// Tap it: you climb on and bounce, a little higher every time. Tap it again for a big one, tap anywhere else to get off.
+let tramp=null,pendTramp=false;
+function onTramp(lx,ly){if(!hereOwns('tramp'))return false;const [x,y]=DECO_AT.tramp;return Math.abs(lx-x)<18&&ly>y-28&&ly<y+4;}
+function goTramp(){if(tramp){tramp.big=1;return;}if(av.swim||av.jump||knock||fling||slide||passOf||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
+  const [x,y]=DECO_AT.tramp;pendTramp=true;av.run=false;av.target={x,y:y+7};}
+function trampOn(){pendTramp=false;av.target=null;tramp={t:0,n:0,big:0,d:.5,h:6};av.moving=false;av.back=false;lastPres='';try{Sfx.hop(.35);}catch(e){}}
+function trampOff(walkTo){if(!tramp)return;const [x,y]=DECO_AT.tramp;tramp=null;av.kh=0;av.x=x;av.y=y+8;lastPres='';
+  for(let i=0;i<4;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-4,life:.35});
+  if(walkTo)av.target={x:clamp(walkTo.x,-OX+6,CW+OX-6),y:clamp(walkTo.y,145,WORLD_H-6)};}
+function trampSim(dt){
+  if(pendTramp&&!tramp){const [x,y]=DECO_AT.tramp;if(!hereOwns('tramp')||scene!=='garden')pendTramp=false;else if(Math.hypot(av.x-x,av.y-(y+7))<6)trampOn();else if(!av.target)pendTramp=false;}
+  if(!tramp)return false;
+  if(scene!=='garden'||!hereOwns('tramp')){tramp=null;av.kh=0;return false;}
+  const T=tramp,[x,y]=DECO_AT.tramp;T.t+=dt/T.d;
+  if(T.t>=1){T.t=0;T.n++;T.h=T.big?Math.min(34,T.h+12):Math.min(22,8+T.n*4);T.big=0;T.d=.32+T.h/55;try{Sfx.hop(.25+T.h/90);}catch(e){}
+    for(let i=0;i<3;i++)spawn({kind:'puff',x:x+(Math.random()*16-8),y:y-8,vy:-3,life:.3});}
+  av.x=x;av.y=y+1;av.kh=9+T.h*Math.sin(Math.PI*T.t)-(T.t<.08||T.t>.92?1:0);av.moving=false;av.target=null;
+  return true;}
+function trampDip(){return tramp&&(tramp.t<.1||tramp.t>.9)?1:0;}   // the mat gives a little as you land
+// friends bouncing on it are drawn in front of it
+function trSortY(p){if(!hereOwns('tramp'))return p.y;const [x,y]=DECO_AT.tramp;return Math.abs(p.x-x)<3&&p.y<y+2&&p.y>y-50?y+1:p.y;}
+addEventListener('keydown',e=>{if(!tramp||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();e.stopImmediatePropagation();tramp.big=1;}
+  else if(['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k))trampOff();},true);
+window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);window.__tramp=()=>tramp?{n:tramp.n,kh:Math.round(av.kh)}:null;   // automated checks
 
 /* ================= clotheslines = to-do list ================= */
 const GD={"G":[{"r":["...ooooooooo...",".ooaaaxxxaaaoo.","oahaaaaxaaaaaao","oaaaaaaaaaaaaao","oabaaaaaaaaabao",".oooxxxxxxxooo.","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...obbbbbbbo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oxxkxxxkxxo","oahaaaaaaao","oahaabaaabo","oahaaoaaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","owwwo.owwwo","ooooo.ooooo"],"p":[2,8]},{"r":["oooo...oooo..","oxxo...oxxo..","owwo...owwo..","oxxo...oxxo..","oaao...oaao..","ohao...ohao..","oaaoo..oaaoo.","oaaaxo.oaaaxo","obbbxo.obbbxo",".oooo...oooo."],"p":[1,8]},{"r":["...oo...oo...","..oaao.oaao..","..oaaoooaao..","..oaaaaaaao..","..ohaaaaaao..","...oxxxxxo...","..oaaaaaaao..",".oahaaaaaaao.",".oaaaawaaaao.","oahaaaaaaaaao","oaawaaaaawaao","oaaaaaaaaaaao","obbbbbbbbbbbo","ooooooooooooo"],"p":[3,9]},{"r":[".....ooooo.....","....obbbbbo....","..ooobbbbbooo..",".oaaaowbwoaaao.","oaahaawawaaaaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoabbbbbaoaao","oaaoabaaabaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...ooooooooo..."],"p":[6,8]},{"r":["ooooooooooooo","oxxxxxwxxxxxo","oahaaawaaaaao","oaawaaaaawaao","oahaaaoaaaabo","oaawao.oawabo","oahaao.oaaabo","obbbbo.obbbbo","oooooo.oooooo"],"p":[2,10]},{"r":[".ooooooo.","oaaaaaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oaaaobbbo","oxxxowowo","oahao....","oaaao....","oxxxo....","obbbo....","owowo...."],"p":[4]},{"r":["....ooooooo....","..oooxxxxxooo..",".oaaaaaaaaaaao.","oaahaaaaaaaaaao","oaaowxwxwxwoaao","oaaoxwxwxwxoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...oxxxxxxxo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oaaaaaaaaao","oxxxxxxxxxo","oahaaaaaaao","oahaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oxxxxxxxxxo","oaaaaaaaaao","oxxxxxxxxxo","obbbbbbbbbo","owowowowowo"],"p":[2,8]},{"r":["....ooo....","...owwwo...","...owwwo...","..ooooooo..",".oaahaaaao.","oaahaaaaaao","oaaaaaaaaao","oxwxwxwxwxo","oxxxxxxxxxo","oxbxbxbxbxo",".ooooooooo."],"p":[5]}],"COL":[["#f08aa0","#fff3e0"],["#6f9fd8","#f2d16b"],["#f2cf63","#e2603c"],["#7fcf9a","#fff3e0"],["#b99ae6","#5f4a9a"],["#fff3e0","#e8506c"],["#f08a5c","#fff3e0"],["#6fc9cf","#2f6fa8"]],"BASKET":["..oooooooo..",".owwxxwwaao.","oooooooooooo","okbkbkbkbkbo","obkbkbkbkbko","okbkbkbkbkbo",".obkbkbkbko.","..oooooooo.."]};
-const CLN={x0:134,x1:233,rows:[398,436],h:28,per:5,max:10,bx:223,by:406};
+const CLN={x0:140,x1:229,rows:[398,436],h:23,per:5,max:10,bx:220,by:407};
 const tdKind=td=>Number.isInteger(td.k)?td.k%GD.G.length:(hashStr(td.id||td.text)>>>0)%GD.G.length;
 const tdCi=td=>Number.isInteger(td.c)?td.c%GD.COL.length:(hashStr(td.id||td.text)>>>3)%GD.COL.length;
 const todosOf=()=>{const v=V();return v&&Array.isArray(v.todos)?v.todos:[];};

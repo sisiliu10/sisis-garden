@@ -103,6 +103,19 @@ const Lofi=(()=>{
   }
   return {start,stop,mood,get on(){return on;}};
 })();
+/* ---------- what you write in the chat is read aloud on your own screen ----------
+   Only voices that run on the device itself (localService): the text never leaves it (some browsers also offer online
+   voices, which would send it to a server). The language is guessed from the line: German, Chinese, otherwise English. */
+const Voice=(()=>{
+  const ok=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+  const DE=/[äöüß]|\b(ich|und|nicht|ist|das|du|wie|hallo|ja|nein|mit|wir|auch|bin|hast|gut|danke|bitte|was|wer|wo|geht|mir|dir|schon|noch|heute|mal|kannst|willst|sind|habe|ein|eine|der|die|oder|aber|jetzt|hier|komm|lass|super|cool|lol)\b/i,ZH=/[\u3400-\u9fff]/;
+  function voice(lang){const vs=speechSynthesis.getVoices().filter(v=>v.localService);const p=lang.slice(0,2),L=v=>String(v.lang||'').replace('_','-');
+    return vs.find(v=>L(v)===lang&&v.default)||vs.find(v=>L(v)===lang)||vs.find(v=>L(v).slice(0,2)===p)||null;}
+  if(ok())try{speechSynthesis.getVoices();}catch(e){}   // some browsers load the list only when asked
+  function say(t){if(!ok()||document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US';
+    try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1.03;u.pitch=1.1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+  return {say};
+})();
 let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off';}catch(e){}
 const bMusic=document.getElementById('bMusic');
 function paintMusic(){bMusic.classList.toggle('off',!musicWanted);bMusic.title=musicWanted?'Music off':'Music on';bMusic.setAttribute('aria-label',bMusic.title);}
