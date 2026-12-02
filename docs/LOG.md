@@ -348,3 +348,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 2026-12-02 Sportwagen im Shop
 - Sisi (Bild eines grünen Pixel-Sportwagens): „in the catalogue add this (must be high price so people can't afford it that easily)“.
 - Neu im Shop unter Garden: „Lime sports car“ für 5000 Münzen (das Teuerste bisher war die Krone mit 150). Eigenes Design, kein Markenauto und kein Logo: flacher Keil in Limettengrün, dunkle Scheiben, Heckflügel, große silberne Felgen, Rücklicht; nachts leuchtet der Scheinwerfer leicht. Steht geparkt rechts vom Brunnen (DECO_AT.car 200,262), blockiert das Laufen. Shop-Vorschau 44 px breit (88 px angezeigt).
+
+## 2026-12-02 Das Ei: ein gemeinsames Ei in der Arcade
+- Sisi (Screenshot einer Tamago-App: ein Ei, Zähler 1.000.000): „can you add this tamago egg game idea somewhere“.
+- Neu in der Arcade nach Four in a Row: „The Egg“ („Tap it open, all together“). Ein einziges Ei für alle Spieler. Oben ein Pixel-Zähler, der bei 1.000.000 beginnt; jeder Tap von irgendwem zählt eins runter. Bei 0 schlüpft ein kleiner Drache (rund, mint, rosa Bauch, gelbe Hörner, flatternde Flügel, blinzelt) in den Schalenhälften.
+- Ei: Oval mit Schatten und Sommersprossen, wackelt bei jedem Tap, kleine Schalensplitter fliegen, Klick-Ton, alle 1000 Taps ein Plopp. Risse wachsen mit dem Fortschritt (die ersten schon bei wenigen Prozent sichtbar).
+- Darunter: „N taps from you“ und „N taps in total, you and X others“. Tippen am Handy, Klick oder Leertaste/Enter am Computer. Canvas 100x112 Spielpixel, ganzzahlig skaliert.
+- Speichern: eigene Zeile gardens/<uid>/x/egg {n} (nur die eigene Zahl, öffentlich lesbar wie der Garten). Gespeichert 2,5 s nach dem letzten Tap, beim Schließen und beim Verlassen der Seite; nie kleiner als schon gespeichert. Die Summe der anderen wird beim Öffnen und alle 15 s neu gelesen.
+- Gegen Auto-Klicker: höchstens 15 Taps pro Sekunde zählen, pro Spieler höchstens 250.000. Keine Münzen fürs Tippen (nichts zu farmen).
+- Neue Blind-Journeys „D egg“ / „P egg“: Arcade öffnen, The Egg, ein anderer Spieler hat 1.200 Taps, Zähler stimmt, 5 Taps zählen 5 runter, Schließen speichert.

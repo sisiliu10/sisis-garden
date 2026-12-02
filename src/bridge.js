@@ -490,6 +490,20 @@
   };
 
   /* ---------- arcade: your best scores; friends read them for the leaderboards ---------- */
+  // The Egg: everybody's taps, one row each (gardens/<id>/x/egg {n}); a row only ever grows. Capped per player when
+  // added up, so one wrong row cannot hatch it for everybody.
+  window.__egg = {
+    async all() {
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/egg').limit(2000);
+      if (error) throw err(error);
+      return (data || []).map(r => ({ id: String(r.path).split('/')[1], n: Math.max(0, Math.min(250000, Math.floor(+((r.data || {}).n) || 0))) }));
+    },
+    async save(n) {
+      if (!uid) return false; n = Math.max(0, Math.min(250000, Math.floor(+n || 0)));
+      try { const d = await getDoc('gardens/' + uid + '/x/egg'); const s = d.exists ? Math.floor(+((d.data() || {}).n) || 0) : 0; if (s > n) n = s; } catch (e) { return false; }
+      try { await setDoc('gardens/' + uid + '/x/egg', { n }); return true; } catch (e) { return false; }
+    },
+  };
   window.__arcade = {
     async load(id) {
       const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;

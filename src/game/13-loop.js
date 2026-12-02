@@ -392,9 +392,9 @@ function drawMirror(c,t){
 /* ================= every view can be left the same way: a × in its top-right corner, Escape, a tap beside it ================= */
 // each view closes through its own function, so games end cleanly and the desk lets you get up
 const MX_CLOSE={coM:()=>coClose(),arcM:()=>arcClose(),fishM:()=>closeAquarium(),quizM:()=>closeQuiz(),c4M:()=>closeC4(),creator:()=>closeCreator(),
-  wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();}};
+  wmM:()=>closeWorldMap(),focusM:()=>{closeFocus();if(!foRun())standDesk();},eggM:()=>closeEgg()};
 // games: a tap next to the board would end them by accident, so there only the × and Escape close
-const MX_NOTAP=new Set(['arcM','coM','quizM','c4M','creator']);
+const MX_NOTAP=new Set(['arcM','coM','quizM','c4M','creator','eggM']);
 function mxCan(m){return !(m.id==='creator'&&!(home&&home.created));}   // the very first avatar has to be made
 function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
   if(m.classList.contains('pgm')&&m._close)return m._close();

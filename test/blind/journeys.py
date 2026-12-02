@@ -641,6 +641,42 @@ def fishing(pw, chk, device):
         c.close()
 
 
+# --- the egg: one shared egg in the arcade, every tap from anyone counts it down --------
+def egg(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter()
+        # another player has already tapped 1,200 times
+        pg.evaluate("()=>{window.__store['gardens/friend-egg/x/egg']={path:'gardens/friend-egg/x/egg',data:{n:1200}};}")
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+        c.point(*pg.evaluate("()=>window.__room(46,172)"))
+        if wait_seen(pg, c.btn("Arcade", exact=False), 7000):
+            pg.wait_for_timeout(500); c.press(c.btn("Arcade", exact=False)); pg.wait_for_timeout(1000)
+        tile = c.btn("The Egg", exact=False)
+        chk("Arcade offers The Egg", seen(tile))
+        if not seen(tile): return
+        c.press(tile); pg.wait_for_timeout(1500)
+        cv = pg.locator("#eggCv")
+        chk("The Egg opens with the egg and how to play", seen(cv) and seen(pg.get_by_text("Tap the egg", exact=False)))
+        total = wait_text_fn(pg, lambda: pg.locator("#eggAll").inner_text() == "1,200", 4000)
+        chk("other players' taps count too (1,200 in total, 1 other player)",
+            total and "1 other" in pg.locator("#eggWho").inner_text(), pg.locator("#eggAll").inner_text() + " " + pg.locator("#eggWho").inner_text())
+        left0 = pg.evaluate("()=>window.__eggLeft()")
+        chk("the counter starts at 1,000,000 minus everyone's taps", left0 == 1000000 - 1200, str(left0))
+        b = cv.bounding_box()
+        for _ in range(5):
+            c.point(b["x"] + b["width"] / 2, b["y"] + b["height"] * 0.55); pg.wait_for_timeout(150)
+        pg.wait_for_timeout(300)
+        left1 = pg.evaluate("()=>window.__eggLeft()")
+        chk(("tapping" if c.mobile else "clicking") + " the egg 5 times counts it down by 5",
+            left1 == left0 - 5 and pg.locator("#eggMe").inner_text() == "5", f"{left0} -> {left1}, me={pg.locator('#eggMe').inner_text()}")
+        c.press(c.btn("Close")); pg.wait_for_timeout(1200)
+        saved = pg.evaluate("()=>{for(const k in window.__store){if(/^gardens\\/[^/]+\\/x\\/egg$/.test(k)&&k.indexOf('friend-egg')<0)return (window.__store[k].data||{}).n;}return null;}")
+        chk("closing saves my taps for everyone", saved == 5 and not seen(cv), str(saved))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -666,4 +702,6 @@ JOURNEYS = [
     ("D db check broken", cas_broken, DESKTOP),
     ("D fishing", fishing, DESKTOP),
     ("P fishing", fishing, PHONE),
+    ("D egg", egg, DESKTOP),
+    ("P egg", egg, PHONE),
 ]
