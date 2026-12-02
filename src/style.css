@@ -1284,7 +1284,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .coov .corow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .coov .btn{font-size:14px;padding:6px 12px}
 .coov .btn.dark{background:#e8506c;border-color:#fff6e0;color:#fff}
-.coov .colv{gap:6px}
+.coov .colv{gap:6px;max-width:720px;margin-left:auto;margin-right:auto}   /* 8 levels: four in a row */
 .coov .lvb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;background:#3b2a6e;color:#fff6e0;border-color:#fff6e0;min-width:150px;text-align:left}
 .coov .lvb b{font-size:13px;line-height:16px}.coov .lvb span{font-size:12px;line-height:15px;color:#ffd034}
 .coov .lvb.on{background:#fff6e0;color:#241650}.coov .lvb.on span{color:#b3407a}

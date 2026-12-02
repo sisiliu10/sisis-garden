@@ -30,8 +30,40 @@ const CO_LEVELS=[
    gem:[['sun',5,17],['sun',11,13],['sun',9,8],['sun',27,8],['rain',24,17],['rain',18,13],['rain',20,8],['rain',2,8]],
    btn:[[20,17,1],[6,17,2]],lev:[[3,8,2],[26,8,1]],plat:[{c:10,r:17,w:4,h:1,tc:10,tr:9,g:1},{c:16,r:17,w:4,h:1,tc:16,tr:9,g:2}],
    tip:'Each of you works the other one\'s lift. Up top, the levers keep them raised.'},
+  // levels 4 to 8 (2 Dec 2026): each was checked with the game's own physics (every gem and both doors reachable, no
+  // step can be skipped without the other one's help)
+  {n:'Stepping Stones',par:70,
+   fill:[['#',15,10,16,12],['#',1,12,7,12],['w',8,12,9,12],['f',10,12,11,12],['#',12,12,12,12],['m',13,12,14,12],['w',17,12,18,12],['#',19,12,20,12],['f',21,12,22,12],['#',23,12,25,12],['#',27,14,28,18],['#',26,16,26,18],['#',1,18,5,18],['w',6,18,7,18],['#',8,18,9,18],['f',10,18,11,18],['#',12,18,13,18],['m',14,18,15,18],['#',16,18,17,18],['w',18,18,19,18],['f',20,18,21,18],['#',22,18,25,18]],
+   start:{sun:[2,17],rain:[4,17]},door:{sun:[3,11],rain:[5,11]},
+   gem:[['sun',7,15],['rain',11,15],['sun',14,16],['rain',15,16],['rain',18,17],['sun',21,17],['rain',22,9],['sun',18,9],['sun',15,9],['rain',16,9],['sun',9,9],['rain',10,9]],
+   btn:[],lev:[],plat:[],
+   tip:"Sunny may wade through embers, Drip through water. Jump everything else."},
+  {n:'Drawbridge',par:100,
+   fill:[['#',8,9,9,11],['#',1,11,5,11],['m',6,11,7,11],['f',10,11,11,11],['#',12,11,13,11],['w',14,11,15,11],['#',16,11,21,11],['#',1,18,9,18],['m',10,18,17,18],['#',18,18,28,18]],
+   start:{sun:[2,17],rain:[4,17]},door:{sun:[2,10],rain:[4,10]},
+   gem:[['sun',5,15],['rain',3,15],['sun',12,15],['rain',15,15],['sun',25,13],['rain',24,13],['rain',11,8],['sun',15,8],['sun',8,7],['rain',9,7],['rain',6,9]],
+   btn:[[7,17,1],[21,17,2]],lev:[[19,17,1],[18,10,2]],plat:[{c:10,r:15,w:8,h:1,tc:10,tr:18,g:1},{c:23,r:17,w:4,h:1,tc:23,tr:11,g:2}],
+   tip:"The purple plate lowers the bridge. Over there a lever keeps it down."},
+  {n:'Raft Ride',par:110,
+   fill:[['#',26,16,28,18],['#',1,18,3,18],['m',4,18,12,18],['#',13,18,15,18],['m',16,18,23,18],['w',24,18,24,18],['#',25,18,25,18]],
+   start:{sun:[1,17],rain:[2,17]},door:{sun:[26,15],rain:[28,15]},
+   gem:[['sun',1,14],['sun',6,14],['rain',9,14],['rain',14,13],['sun',13,15],['sun',18,14],['rain',21,14],['rain',24,17],['sun',27,13],['rain',3,14]],
+   btn:[[14,17,2],[25,17,2]],lev:[[3,17,1]],plat:[{c:4,r:18,w:3,h:1,tc:10,tr:18,g:1},{c:16,r:18,w:2,h:1,tc:22,tr:18,g:2}],
+   tip:"The lever sends the raft to the island. The second raft goes while someone stands on a teal plate."},
+  {n:'Two Towers',par:120,
+   fill:[['#',12,4,17,4],['#',14,5,15,18],['#',9,6,11,8],['#',18,6,20,8],['#',5,8,8,8],['#',12,8,13,8],['#',16,8,17,8],['#',21,8,24,8],['#',5,13,9,13],['#',20,13,24,13],['#',1,18,4,18],['f',5,18,6,18],['#',7,18,7,18],['m',8,18,9,18],['#',10,18,13,18],['#',16,18,19,18],['m',20,18,21,18],['#',22,18,22,18],['w',23,18,24,18],['#',25,18,28,18]],
+   start:{sun:[2,17],rain:[27,17]},door:{sun:[13,3],rain:[16,3]},
+   gem:[['sun',5,17],['sun',8,15],['sun',6,11],['sun',6,6],['sun',10,4],['sun',2,5],['rain',24,17],['rain',21,15],['rain',23,11],['rain',23,6],['rain',19,4],['rain',27,5]],
+   btn:[[3,17,1],[22,12,2],[7,12,3],[22,7,4]],lev:[],plat:[{c:10,r:17,w:4,h:1,tc:10,tr:13,g:2},{c:1,r:13,w:4,h:1,tc:1,tr:8,g:4},{c:16,r:17,w:4,h:1,tc:16,tr:13,g:1},{c:25,r:13,w:4,h:1,tc:25,tr:8,g:3}],
+   tip:"Every plate moves the other one's lift. Meet at the top."},
+  {n:'The Long Way Up',par:150,
+   fill:[['#',4,5,7,5],['w',8,5,9,5],['#',10,5,11,5],['f',12,5,13,5],['#',14,5,15,5],['m',16,5,17,5],['#',18,5,19,5],['w',20,5,21,5],['f',22,5,23,5],['#',24,5,28,5],['#',1,6,2,12],['#',3,8,3,12],['#',4,10,4,12],['f',5,12,5,12],['w',6,12,6,12],['#',7,12,7,12],['m',8,12,13,12],['#',14,12,14,12],['w',15,12,16,12],['#',17,12,17,12],['f',18,12,19,12],['#',20,12,22,12],['#',1,18,7,18],['m',8,18,19,18],['#',20,18,28,18]],
+   start:{sun:[2,17],rain:[4,17]},door:{sun:[26,4],rain:[28,4]},
+   gem:[['sun',11,15],['rain',14,15],['sun',17,15],['rain',22,16],['sun',26,14],['rain',18,10],['sun',15,10],['sun',9,10],['rain',12,10],['rain',2,4],['sun',6,10],['rain',5,10],['sun',8,3],['rain',12,3],['sun',16,3],['rain',17,3],['sun',22,4],['rain',21,4]],
+   btn:[[21,17,2],[21,11,2],[14,11,3],[7,11,3]],lev:[[7,17,1]],plat:[{c:8,r:18,w:3,h:1,tc:17,tr:18,g:1},{c:24,r:17,w:4,h:1,tc:24,tr:12,g:2},{c:8,r:8,w:6,h:1,tc:8,tr:12,g:3}],
+   tip:"Raft, lift, bridge: every step needs the two of you."},
 ];
-const CO_GCOL={1:'#b35ad6',2:'#2fb5a8'};
+const CO_GCOL={1:'#b35ad6',2:'#2fb5a8',3:'#f08a3c',4:'#e8508a'};
 
 /* ---------- sprites (11 x 12), drawn from little maps ---------- */
 const CO_SPR={
@@ -60,6 +92,7 @@ addEventListener('resize',()=>{if(coM.classList.contains('show'))coFit();});
 function coGrid(n){const g=[...Array(CO_R)].map((_,r)=>[...Array(CO_C)].map((_,c)=>(r===0||r===CO_R-1||c===0||c===CO_C-1)?'#':' '));
   CO_LEVELS[n].fill.forEach(([ch,c0,r0,c1,r1])=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)g[r][c]=ch;});return g;}
 function coLevel(n,mode,role){
+  n=Math.max(0,Math.min(CO_LEVELS.length-1,n|0));   // a partner on an older version may send a level we do not have
   const L=CO_LEVELS[n],g=coGrid(n);
   const ch=k=>({k,x:L.start[k][0]*CO_T,y:(L.start[k][1]+1)*CO_T-CO_CH,vx:0,vy:0,f:k==='sun'?1:-1,g:true,coy:0,buf:0,on:null,door:false,dead:false,rx:0,ry:0,rt:0,anim:0});
   co={n,L,g,mode,role:role||'sun',act:'sun',t:0,ph:'play',msg:'',msgT:0,winT:0,deadT:0,

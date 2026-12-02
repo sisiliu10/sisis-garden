@@ -384,3 +384,14 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 2026-12-02 Natürlichere Stimme
 - Sisi: „die Stimme hört sich bisschen Roboter-like an“. Tonhöhe und Tempo jetzt normal (1 statt 1,1 und 1,03). Unter den Stimmen auf dem Gerät wird die beste genommen: „Premium“ vor „Enhanced/Neural/Natural“, die kleinen „compact“-Stimmen zuletzt, Spaßstimmen (Zarvox, Bubbles, Eddy, Flo usw.) nie. Online-Stimmen (Google, Microsoft) klingen besser, schicken den Text aber an deren Server: bleiben aus, Sisi gefragt.
 - Achtung für alle Sessions: test/serve.py liest index.html nur beim Start ein. Nach jedem Build den Server neu starten, sonst testet die Suite den alten Stand.
+
+## 2026-12-02 Sun & Rain: fünf neue Level (jetzt 8)
+- Sisi: „bei Sun & Rain gibt's nur 3 Level“, „erstelle mehr Level“.
+- 4 Stepping Stones: zwei Stockwerke voller kleiner Becken; Sunny watet durch Glut, Drip durch Wasser, alles andere wird übersprungen. Keine Technik, nur Springen.
+- 5 Drawbridge: lila Platte senkt eine Zugbrücke über den Schlamm, drüben hält ein Hebel sie unten; dann der türkise Aufzug: einer hält unten die Platte, oben ruft der Hebel den Aufzug für den anderen.
+- 6 Raft Ride: Hebel schickt das erste Floß zur Insel (Hebel direkt neben dem Floß, man läuft beim Umlegen drauf); das zweite Floß fährt nur, solange jemand auf einer türkisen Platte steht (eine auf der Insel, eine am Ufer zum Herholen).
+- 7 Two Towers: zwei getrennte Türme, jede Platte bewegt den Aufzug im Turm des anderen, oben treffen sich beide. Neue Plattenfarben orange (3) und rosa (4).
+- 8 The Long Way Up: Floß, Aufzug und Zugbrücke nacheinander über drei Stockwerke.
+- Geprüft mit einem Werkzeug, das die echte Spielphysik (coMove aus 10-coop.js) in Node laufen lässt: von jedem Startpunkt aus alle Landepunkte per Laufen/Springen in vielen Varianten (Breitensuche), Plattformen jeweils fest unten oder oben. Für jeden Abschnitt: ohne die Hilfe des anderen kommt man nicht weiter, mit ihr erreicht man alle Edelsteine und beide Türen. Dabei gefunden und behoben: Flöße auf Bodenhöhe (sonst über die Lücke springbar), Schlammlücken mindestens 6 Felder, Zugbrücke in Ruhe hoch genug (sonst von unten erreichbar) und Platz darüber (wer mitfährt, wird nicht an die Decke gedrückt).
+- Ein Partner mit älterer Version kann kein Level schicken, das es bei ihm nicht gibt (Index wird begrenzt).
+- Level-Menü am Laptop 4 + 4 statt 6 + 2.
