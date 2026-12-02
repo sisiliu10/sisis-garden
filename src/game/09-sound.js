@@ -104,8 +104,9 @@ const Lofi=(()=>{
   return {start,stop,mood,get on(){return on;}};
 })();
 /* ---------- what you write in the chat is read aloud on your own screen ----------
-   Only voices that run on the device itself (localService): the text never leaves it (some browsers also offer online
-   voices, which would send it to a server). The language is guessed from the line: German, Chinese, otherwise English. */
+   Signed in: ElevenLabs reads it (through our edge function, with limits). Otherwise, over the limit, or when that does not
+   answer: a voice that runs on the device itself (localService; online browser voices would send the text elsewhere).
+   The language is guessed from the line: German, Chinese, otherwise English. */
 const Voice=(()=>{
   const ok=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const DE=/[äöüß]|\b(ich|und|nicht|ist|das|du|wie|hallo|ja|nein|mit|wir|auch|bin|hast|gut|danke|bitte|was|wer|wo|geht|mir|dir|schon|noch|heute|mal|kannst|willst|sind|habe|ein|eine|der|die|oder|aber|jetzt|hier|komm|lass|super|cool|lol)\b/i,ZH=/[\u3400-\u9fff]/;
@@ -117,8 +118,18 @@ const Voice=(()=>{
     const best=a=>a.length?a.slice().sort((x,y)=>score(y)-score(x))[0]:null;
     return best(vs.filter(v=>L(v)===lang))||best(vs.filter(v=>L(v).slice(0,2)===p));}
   if(ok())try{speechSynthesis.getVoices();}catch(e){}   // some browsers load the list only when asked
-  function say(t){if(!ok()||document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US';
-    try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+  function device(t,lang){if(!ok())return;try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+  let cloudOff=false,seq=0,playing=null;
+  function play(c,b64){try{const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    return c.decodeAudioData(a.buffer).then(buf=>{try{if(playing)playing.stop();}catch(e){}const src=c.createBufferSource(),gn=c.createGain();gn.gain.value=.9;
+      src.buffer=buf;src.connect(gn);gn.connect(c.destination);src.start();playing=src;return true;}).catch(()=>false);}catch(e){return Promise.resolve(false);}}
+  function say(t){if(document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US',my=++seq;
+    if(!cloudOff&&window.__tts){const c=Snd.unlock();   // still inside the key press: wake the sound so the answer may play a moment later
+      window.__tts.say(t,lang.slice(0,2)).then(r=>{if(my!==seq)return;
+        if(r&&r.error==='off')cloudOff=true;   // no key set: do not ask again this visit
+        if(r&&r.audio&&c)play(c,r.audio).then(okk=>{if(!okk&&my===seq)device(t,lang);});else device(t,lang);});
+      return;}
+    device(t,lang);}
   return {say};
 })();
 let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off';}catch(e){}

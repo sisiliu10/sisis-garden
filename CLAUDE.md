@@ -24,6 +24,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 - Called from the edge function `functions/agents`: Anthropic or Gemini (AI), and ipapi.is (Germany, EU servers):
   the player's IP once a week to look up the city. Only city, region and country are stored, in
   `data/users/<OWNER>/geo/<uid>` (readable by the garden keeper only), never the IP. Sisi chose this (1 Dec 2026).
+  ElevenLabs (only when the secret `ELEVENLABS_API_KEY` is set): the chat line a signed-in player sends, to read it
+  aloud on their own screen. Nothing else about the player. Limits in characters per player, day and month. Sisi chose this (2 Dec 2026).
 
 ## Workflow (every change)
 1. `git fetch origin main:refs/remotes/origin/main` and fast-forward first (another session pushes too).

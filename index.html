@@ -7513,8 +7513,9 @@ const Lofi=(()=>{
   return {start,stop,mood,get on(){return on;}};
 })();
 /* ---------- what you write in the chat is read aloud on your own screen ----------
-   Only voices that run on the device itself (localService): the text never leaves it (some browsers also offer online
-   voices, which would send it to a server). The language is guessed from the line: German, Chinese, otherwise English. */
+   Signed in: ElevenLabs reads it (through our edge function, with limits). Otherwise, over the limit, or when that does not
+   answer: a voice that runs on the device itself (localService; online browser voices would send the text elsewhere).
+   The language is guessed from the line: German, Chinese, otherwise English. */
 const Voice=(()=>{
   const ok=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const DE=/[äöüß]|\b(ich|und|nicht|ist|das|du|wie|hallo|ja|nein|mit|wir|auch|bin|hast|gut|danke|bitte|was|wer|wo|geht|mir|dir|schon|noch|heute|mal|kannst|willst|sind|habe|ein|eine|der|die|oder|aber|jetzt|hier|komm|lass|super|cool|lol)\b/i,ZH=/[\u3400-\u9fff]/;
@@ -7526,8 +7527,18 @@ const Voice=(()=>{
     const best=a=>a.length?a.slice().sort((x,y)=>score(y)-score(x))[0]:null;
     return best(vs.filter(v=>L(v)===lang))||best(vs.filter(v=>L(v).slice(0,2)===p));}
   if(ok())try{speechSynthesis.getVoices();}catch(e){}   // some browsers load the list only when asked
-  function say(t){if(!ok()||document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US';
-    try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+  function device(t,lang){if(!ok())return;try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+  let cloudOff=false,seq=0,playing=null;
+  function play(c,b64){try{const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    return c.decodeAudioData(a.buffer).then(buf=>{try{if(playing)playing.stop();}catch(e){}const src=c.createBufferSource(),gn=c.createGain();gn.gain.value=.9;
+      src.buffer=buf;src.connect(gn);gn.connect(c.destination);src.start();playing=src;return true;}).catch(()=>false);}catch(e){return Promise.resolve(false);}}
+  function say(t){if(document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US',my=++seq;
+    if(!cloudOff&&window.__tts){const c=Snd.unlock();   // still inside the key press: wake the sound so the answer may play a moment later
+      window.__tts.say(t,lang.slice(0,2)).then(r=>{if(my!==seq)return;
+        if(r&&r.error==='off')cloudOff=true;   // no key set: do not ask again this visit
+        if(r&&r.audio&&c)play(c,r.audio).then(okk=>{if(!okk&&my===seq)device(t,lang);});else device(t,lang);});
+      return;}
+    device(t,lang);}
   return {say};
 })();
 let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off';}catch(e){}
@@ -10593,7 +10604,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796211893"></script>
+<script src="config.js?v=1796217854"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -10624,7 +10635,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '02.12. 12:44';
+  const BUILD = '02.12. 14:24';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -11156,6 +11167,15 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- your chat line read aloud by ElevenLabs, through the edge function (limits are enforced on the server) ---------- */
+  window.__tts = {
+    async say(text, lang) {
+      if (!uid) return { error: 'auth' };
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'tts', text: String(text || '').slice(0, 200), lang } }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
+      catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- a short description for a book on the shelf (limits are enforced on the server) ---------- */
   window.__book = {
     async describe(o) {
@@ -11222,7 +11242,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 12:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 02.12. 14:24';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

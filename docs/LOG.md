@@ -395,3 +395,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Geprüft mit einem Werkzeug, das die echte Spielphysik (coMove aus 10-coop.js) in Node laufen lässt: von jedem Startpunkt aus alle Landepunkte per Laufen/Springen in vielen Varianten (Breitensuche), Plattformen jeweils fest unten oder oben. Für jeden Abschnitt: ohne die Hilfe des anderen kommt man nicht weiter, mit ihr erreicht man alle Edelsteine und beide Türen. Dabei gefunden und behoben: Flöße auf Bodenhöhe (sonst über die Lücke springbar), Schlammlücken mindestens 6 Felder, Zugbrücke in Ruhe hoch genug (sonst von unten erreichbar) und Platz darüber (wer mitfährt, wird nicht an die Decke gedrückt).
 - Ein Partner mit älterer Version kann kein Level schicken, das es bei ihm nicht gibt (Index wird begrenzt).
 - Level-Menü am Laptop 4 + 4 statt 6 + 2.
+
+## 2026-12-02 Chat-Stimme über ElevenLabs (vorbereitet)
+- Sisi wollte ElevenLabs statt der Gerätestimme („elevenlabs?“, „how to add key“). Weg: Spiel → Edge Function functions/agents (kind 'tts') → ElevenLabs, Modell eleven_flash_v2_5, MP3 22 kHz 32 kbps, Sprache de/en/zh mitgeschickt. Der Schlüssel liegt nur als Supabase-Secret ELEVENLABS_API_KEY. Stimme: Secret ELEVENLABS_VOICE (sonst die Standardstimme JBFqnCBsd6RMkjVDRZzb aus der ElevenLabs-Doku).
+- Grenzen in Zeichen, gezählt vor dem Aufruf in app/tts-usage/<Monat>: 200 pro Zeile, 3000 pro Spieler und Tag, 20.000 pro Tag für alle, 55.000 im Monat (Starter-Plan; änderbar über Secret ELEVENLABS_MONTHLY_CHARS).
+- Im Spiel: nur angemeldete Spieler; abgespielt über den gemeinsamen AudioContext (beim Enter-Druck geweckt, damit iPhone die Antwort abspielen darf). Kein Schlüssel gesetzt („off“): einmal gefragt, danach in diesem Besuch nur noch Gerätestimme. Limit, Fehler oder nicht angemeldet: Gerätestimme.
+- Wird erst aktiv, wenn Sisi den Schlüssel einträgt und functions/agents neu deployt. Datenschutz: CLAUDE.md um ElevenLabs ergänzt.
+- Blind-Test Chat: die Zeile geht mit Sprache an die Cloud-Stimme; ohne Einrichtung nur einmal gefragt, dann Gerätestimme. Von Hand geprüft: eine MP3-Antwort wird dekodiert und gespielt, die Gerätestimme schweigt dann.

@@ -1,6 +1,8 @@
 // Sisi's Garden: the office agents' daily AI round, quiz questions on any topic, and where a player signs in from.
 // Where from: the city is looked up from the player's IP at ipapi.is (Germany, EU servers). The IP itself is never
 // stored, only city, region and country, in a row only the garden keeper can read (data/users/<OWNER>/geo/<uid>).
+// Chat voice (only when ELEVENLABS_API_KEY is set): a chat line the player sends is read aloud by ElevenLabs. Only that
+// line goes there, nothing else about the player. Character limits per player, per day and per month keep the bill fixed.
 // Hard limits so the bill stays tiny: 1 agent round and 15 quizzes per person per day, 150 calls a day for everyone,
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -12,6 +14,12 @@ const GMODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
 const URL = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const MODEL = 'claude-haiku-5-5';
+const EKEY = Deno.env.get('ELEVENLABS_API_KEY');
+const EVOICE = Deno.env.get('ELEVENLABS_VOICE') || 'JBFqnCBsd6RMkjVDRZzb';   // a premade ElevenLabs voice; set another id as a secret
+const TTS_LINE = 200;                    // characters per line
+const TTS_PER_USER_PER_DAY = 3000;       // about 75 chat lines
+const TTS_PER_DAY = 20000;
+const TTS_PER_MONTH = Number(Deno.env.get('ELEVENLABS_MONTHLY_CHARS')) || 55000;   // Starter plan: 30,000 credits, Flash uses half a credit per character
 const OWNER = 'b813b566-08f0-40c8-b392-6cc38a770940';
 const PER_USER_PER_DAY = 1;
 const QUIZ_PER_USER_PER_DAY = 15;
@@ -150,6 +158,34 @@ Deno.serve(async (req) => {
     const data = { ...place, t: now, su: old?.su || { ...place, t: now } };
     const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data, updated_at: new Date().toISOString() });
     return out(we ? { error: 'save' } : { ok: true });
+  }
+
+  if (body?.kind === 'tts') {
+    if (!EKEY) return out({ error: 'off' });
+    const text = s(body?.text, TTS_LINE).trim(), lang = ['de', 'en', 'zh'].includes(body?.lang) ? body.lang : '';
+    if (!text) return out({ error: 'bad' });
+    // counted before the call, in characters
+    const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7), path = 'app/tts-usage/' + month, n = text.length;
+    const { data: row } = await admin.from('docs').select('data').eq('path', path).maybeSingle();
+    const u: any = row?.data || { total: 0, days: {}, users: {} };
+    const uk = user.id + '|' + day;
+    if ((u.total || 0) + n > TTS_PER_MONTH || ((u.days || {})[day] || 0) + n > TTS_PER_DAY || ((u.users || {})[uk] || 0) + n > TTS_PER_USER_PER_DAY) return out({ error: 'limit' });
+    const users: Record<string, number> = {};
+    for (const k in (u.users || {})) if (k.endsWith('|' + day)) users[k] = u.users[k];
+    users[uk] = (users[uk] || 0) + n;
+    const next = { total: (u.total || 0) + n, days: { ...(u.days || {}), [day]: ((u.days || {})[day] || 0) + n }, users };
+    const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data: next, updated_at: new Date().toISOString() });
+    if (we) return out({ error: 'count' });
+    try {
+      const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(EVOICE) + '?output_format=mp3_22050_32', {
+        method: 'POST', headers: { 'xi-api-key': EKEY, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+        body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5', ...(lang ? { language_code: lang } : {}) }), signal: AbortSignal.timeout(8000),
+      });
+      if (!r.ok) return out({ error: 'tts' });
+      const b = new Uint8Array(await r.arrayBuffer());
+      let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+      return out({ audio: btoa(bin) });
+    } catch { return out({ error: 'tts' }); }
   }
 
   if (!KEY && !GKEY) return out({ error: 'off' });

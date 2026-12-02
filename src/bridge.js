@@ -559,6 +559,15 @@
     },
   };
 
+  /* ---------- your chat line read aloud by ElevenLabs, through the edge function (limits are enforced on the server) ---------- */
+  window.__tts = {
+    async say(text, lang) {
+      if (!uid) return { error: 'auth' };
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'tts', text: String(text || '').slice(0, 200), lang } }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
+      catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- a short description for a book on the shelf (limits are enforced on the server) ---------- */
   window.__book = {
     async describe(o) {
