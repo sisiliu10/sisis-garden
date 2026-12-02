@@ -380,3 +380,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 2026-12-02 Schilder an der Hecke weg
 - Sisi: „remove the skills and to dos Schild bitte“. Die beiden Holzschilder „SKILLS ↓“ und „TO-DOS ↓“ an der Hecke sind entfernt (06-ui.js). Das Schild „YOUR GARDEN“ für Besucher bleibt.
+
+## 2026-12-02 Natürlichere Stimme
+- Sisi: „die Stimme hört sich bisschen Roboter-like an“. Tonhöhe und Tempo jetzt normal (1 statt 1,1 und 1,03). Unter den Stimmen auf dem Gerät wird die beste genommen: „Premium“ vor „Enhanced/Neural/Natural“, die kleinen „compact“-Stimmen zuletzt, Spaßstimmen (Zarvox, Bubbles, Eddy, Flo usw.) nie. Online-Stimmen (Google, Microsoft) klingen besser, schicken den Text aber an deren Server: bleiben aus, Sisi gefragt.
+- Achtung für alle Sessions: test/serve.py liest index.html nur beim Start ein. Nach jedem Build den Server neu starten, sonst testet die Suite den alten Stand.

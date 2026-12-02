@@ -109,11 +109,16 @@ const Lofi=(()=>{
 const Voice=(()=>{
   const ok=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const DE=/[äöüß]|\b(ich|und|nicht|ist|das|du|wie|hallo|ja|nein|mit|wir|auch|bin|hast|gut|danke|bitte|was|wer|wo|geht|mir|dir|schon|noch|heute|mal|kannst|willst|sind|habe|ein|eine|der|die|oder|aber|jetzt|hier|komm|lass|super|cool|lol)\b/i,ZH=/[\u3400-\u9fff]/;
-  function voice(lang){const vs=speechSynthesis.getVoices().filter(v=>v.localService);const p=lang.slice(0,2),L=v=>String(v.lang||'').replace('_','-');
-    return vs.find(v=>L(v)===lang&&v.default)||vs.find(v=>L(v)===lang)||vs.find(v=>L(v).slice(0,2)===p)||null;}
+  // the best sounding one: premium and enhanced voices first, the small "compact" ones last, never the joke voices
+  const ODD=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
+  const score=v=>{const id=String(v.name)+' '+String(v.voiceURI||'');return (/premium/i.test(id)?6:/enhanced|neural|natural/i.test(id)?4:0)-(/compact|espeak/i.test(id)?3:0)+(v.default?1:0);};
+  function voice(lang){const p=lang.slice(0,2),L=v=>String(v.lang||'').replace('_','-');
+    const vs=speechSynthesis.getVoices().filter(v=>v.localService&&!ODD.test(String(v.name)));
+    const best=a=>a.length?a.slice().sort((x,y)=>score(y)-score(x))[0]:null;
+    return best(vs.filter(v=>L(v)===lang))||best(vs.filter(v=>L(v).slice(0,2)===p));}
   if(ok())try{speechSynthesis.getVoices();}catch(e){}   // some browsers load the list only when asked
   function say(t){if(!ok()||document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US';
-    try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1.03;u.pitch=1.1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+    try{const v=voice(lang);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
   return {say};
 })();
 let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off';}catch(e){}

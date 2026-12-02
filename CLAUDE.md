@@ -28,7 +28,8 @@ Live: https://sisiliu10.github.io/sisis-garden/ (GitHub Pages). Data and login: 
 ## Workflow (every change)
 1. `git fetch origin main:refs/remotes/origin/main` and fast-forward first (another session pushes too).
 2. Change `src/`, then `python3 build.py`.
-3. Blind suite: `python3 test/serve.py 8766` in the background, then `WORKERS=3 python3 test/blind/run.py`.
+3. Blind suite: `python3 test/serve.py 8766` in the background (it copies `index.html` when it starts: restart it after every
+   build), then `WORKERS=3 python3 test/blind/run.py`.
    It must print exactly `ALL PASS`. Commit only then. (3 workers: the test browsers render without a GPU, and with
    4 in parallel the frame rate drops so far that timed journeys get flaky.)
 4. Commit `src/`, `index.html` AND `version.txt` together. If `version.txt` is missing from a commit,
