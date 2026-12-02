@@ -402,3 +402,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Im Spiel: nur angemeldete Spieler; abgespielt über den gemeinsamen AudioContext (beim Enter-Druck geweckt, damit iPhone die Antwort abspielen darf). Kein Schlüssel gesetzt („off“): einmal gefragt, danach in diesem Besuch nur noch Gerätestimme. Limit, Fehler oder nicht angemeldet: Gerätestimme.
 - Wird erst aktiv, wenn Sisi den Schlüssel einträgt und functions/agents neu deployt. Datenschutz: CLAUDE.md um ElevenLabs ergänzt.
 - Blind-Test Chat: die Zeile geht mit Sprache an die Cloud-Stimme; ohne Einrichtung nur einmal gefragt, dann Gerätestimme. Von Hand geprüft: eine MP3-Antwort wird dekodiert und gespielt, die Gerätestimme schweigt dann.
+
+## 2026-12-02 Shop: Outfit-Vorschau zeigt den Artikel
+- Sisi (Screenshot: Bow, Cap, Straw hat, Crown zeigten alle ihren Propellerhut): „doesn't make sense“. Die Vorschau zog den aktuellen Look samt Hut; ein Hut wird vor dem Kopfschmuck gezeichnet und verdeckt ihn. Jetzt Vorschau mit hat:'none', man sieht Schleife, Kappe, Strohhut, Krone.

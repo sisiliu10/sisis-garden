@@ -186,7 +186,7 @@ const shopM=document.getElementById('shopM');
 function shopPreview(it){
   const cv=document.createElement('canvas');cv.width=it.id==='car'?52:32;cv.height=26;const c=cv.getContext('2d'),keep=X;X=c;
   try{
-    if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id}),{shadow:false,t:0});}
+    if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant')drawLantern(16,25,0,false);
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
