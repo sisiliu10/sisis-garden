@@ -2,6 +2,11 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Fotobox in der Arcade)
+- Sisi: Fotobox, mit jemandem reingehen, echte Laptop-Kamera, echte Fotos. Sie hat gewählt: beide Kameras auf einem Streifen (live über den Kanal `co:booth`, nie gespeichert), nur Download.
+- `10-booth.js`: Kabine unten rechts (die Tanzmaschine ist dafür in die Mitte gerückt, die rechte Pflanze ist weg). Antippen: hinlaufen, rein (Präsenz `bo`, max. 2), Vorhang zu, unten sieht man die Schuhe. Fenster: Kamera an, Schwarz-weiß, „Take 4 photos“: 3-2-1, vier Fotos im Abstand von 2,4 s, bei zweien gleichzeitig auf beiden Bildschirmen. Streifen: eine Spalte pro Person (gleiche Reihenfolge auf beiden Seiten), Pixel-Herz und -Stern, unten „Sisi's Garden“ und Datum; ohne Kamera steht die Pixelfigur im Bild. Download als PNG.
+- Kamera geht beim Verlassen, beim Schließen des Fensters und beim Verlassen der Halle aus. Testbrowser haben eine Spielkamera (Chromium-Flags in `helpers.py`). Zu zweit nur simuliert getestet (der Testserver hat keinen Live-Kanal).
+
 ## 3. Dez 2026 (Zeigen mit der Maus wie bei Panfu, kurze Spielzeilen)
 - Sisi: Vorschau beim Drüberfahren wie in Panfu. Im Häuschen (alle Räume): Hand-Cursor und eine kleine Karte über dem Ding mit seinem Namen. In der Arcade leuchtet es auf (noch einmal auf eigener Ebene gezeichnet und heller dazugemischt, dazu ein 1-px-Rand um die festen Pixel), und Spiele zeigen Bild, Name, eine Zeile und wer gerade spielt (`hovFrame`, `hovGlow` in `12-polish.js`; `g` und `hl` an den AOBJ-Einträgen). Nur mit Maus/Trackpad; am Handy bleibt der Hinweis unten.
 - Sisi: Untertexte einheitlich, kurz und passend. Alle Spiele haben jetzt eine Anweisung aus 2 bis 3 Wörtern (z. B. „Grab a plush“, „Merge to one“, „Line up four“), gleich im Spielemenü und auf der Karte.

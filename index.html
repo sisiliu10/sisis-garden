@@ -1434,6 +1434,18 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .hovtag.big{padding:6px 12px 6px 6px}
 .hovt{display:flex;flex-direction:column;gap:2px}
 .hovt b{font-size:15px}.hovt span{font-size:13px;color:#6a5f7a}.hovt em{font-style:normal;font-size:13px;color:#2f8a4a}
+/* the photo booth */
+#boothM .arcp{width:min(480px,100%);max-height:100%;overflow:auto;background:#241650;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:12px 14px 14px;color:#fff6e0;position:relative}
+.bowho{font-size:14px;margin:0 0 8px;color:#d8cff0}
+.boview{position:relative;aspect-ratio:4/3;background:#120c26;border:3px solid #fffdf7;overflow:hidden}
+.boview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.boview canvas{position:absolute;inset:0;width:100%;height:100%}
+.bonocam{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a6ab0;font-size:14px}
+.boview video:not([hidden])~.bonocam{display:none}
+.bobtns{display:flex;gap:8px;margin-top:8px}.bobtns .btn{flex:1;margin:0}
+.bobtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.boout{margin-top:10px}.boout[hidden]{display:none}.boout img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0}
+.bonote{font-size:12px;color:#9a8ab8;margin-top:10px}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -1571,6 +1583,18 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
       <button class="gopt" id="stillNo" type="button"><span class="gn">No, let it go</span><span class="gs" id="stillNoS">Goes on the compost and stays visible there</span></button>
     </div>
     <canvas id="stillGrass" width="160" height="12" aria-hidden="true"></canvas>
+  </div>
+</div>
+<div class="modal" id="boothM">
+  <div class="arcp" role="dialog" aria-labelledby="boT">
+    <div class="arctop"><div class="arct" id="boT">Photo Booth</div><button class="gclose arcx" id="boX" type="button">Leave</button></div>
+    <div class="bowho" id="boWho"></div>
+    <div class="boview"><video id="boVid" playsinline muted hidden></video><div class="bonocam">Camera off</div><canvas id="boFx" width="480" height="360"></canvas></div>
+    <div class="bobtns"><button class="btn" id="boCam" type="button">Turn on camera</button><button class="btn" id="boBw" type="button">Black &amp; white</button></div>
+    <button class="btn dark arcgo" id="boGo" type="button">Take 4 photos</button>
+    <div class="arcmsg" id="boMsg" aria-live="polite"></div>
+    <div class="boout" id="boOut" hidden><div class="bobtns"><a class="btn dark" id="boDl" download>Download</a><button class="btn" id="boAgain" type="button">Again</button></div><img id="boImg" alt="Your photo strip"></div>
+    <div class="bonote">Your camera picture only goes to the person in here with you. Nothing is saved.</div>
   </div>
 </div>
 <div class="modal" id="arcM">
@@ -3483,8 +3507,8 @@ const AR_CLAW={x:24,y:202},AR_VEND={x:192,y:202};
 // The lower half: two pinball machines, a sofa corner, a dance machine, plants; the way out at the very bottom.
 const ARH=320;
 const AR_PIN=[{x:22,y:262,c:'#ff5fa8'},{x:46,y:262,c:'#4fd8ff'}],AR_SOFA={x:36,y:304},AR_SEATS=[[20,300],[36,300],[52,300]];
-const AR_DANCE={x:180,y:246},AR_PAD_Y=264,AR_PLANTS=[[74,308],[198,306]];
-ACOL.push([10,236,58,262],[8,284,64,302],[68,298,80,307],[160,214,200,246],[190,292,206,307]);
+const AR_DANCE={x:138,y:246},AR_PAD_Y=264,AR_PLANTS=[[74,308]],BOOTH={x:189,y:302};   // bottom right: the photo booth (10-booth.js)
+ACOL.push([10,236,58,262],[8,284,64,302],[68,298,80,307],[AR_DANCE.x-20,214,AR_DANCE.x+20,246],[168,252,210,300]);
 function arcadeBlocked(x,y){
   if(y>ARH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<84)return true;
@@ -3502,7 +3526,8 @@ const AOBJ=[
   {g:'two',hl:t=>tfScreen(90,17,36,26,t),x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   ...AR_PIN.map((p,i)=>({hl:t=>drawPinball(i,t,false),x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
   {k:'sofa',hl:()=>{drawSofaBack();drawSofaFront();},x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
-  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[158,206,202,272]},
+  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[AR_DANCE.x-22,206,AR_DANCE.x+22,272]},
+  {k:'booth',hl:t=>drawBooth(t,boothPeers().length+(inBooth?1:0)),sub:'Take a photo strip',x:BOOTH.x,y:BOOTH.y+10,get label(){return inBooth?'Open the booth':boothFull()?'The booth is full':'Photo booth';},act:()=>{if(inBooth)openBooth();else enterBooth();},box:[168,248,210,304]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
 ];
 // walk there; when something stands in the way, go round it with one stop in between
@@ -3542,7 +3567,7 @@ function arcadePointer(lx,ly){
 }
 /* ---------- the sofa, the dance machine and the pinball machines ---------- */
 let aSeat=null,aDance=false;
-function aLeave(){if(aSeat!==null)aStand();if(aDance)aDanceStop();}
+function aLeave(){if(aSeat!==null)aStand();if(aDance)aDanceStop();if(inBooth)leaveBooth();}
 function aSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===2&&p.as)s.add(p.as-1);});return s;}
 function aSit(){
   const tk=aSeatsTaken(),free=[0,1,2].filter(i=>!tk.has(i)).sort((a,b)=>Math.abs(AR_SEATS[a][0]-av.x)-Math.abs(AR_SEATS[b][0]-av.x));
@@ -3602,7 +3627,7 @@ function drawVend(t){const {x,y}=AR_VEND;
 }
 function arcadeUpdate(dt,t){
   clawTick(dt);pinTick(dt);
-  if((aSeat!==null||aDance)&&(av.moving||av.target))aLeave();
+  if((aSeat!==null||aDance||inBooth)&&(av.moving||av.target))aLeave();
   if(av.y>ARH+1){aLeave();exitHouse();return;}
   houseNear=null;let bd=1e9;
   for(const o of AOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -3836,7 +3861,7 @@ function drawDanceCab(t,on,live){const {x,y}=AR_DANCE;
   R(x-19,y-4,38,3,'#1a1530');liveDot(x+16,y-30,t,live);}
 function renderArcade(t){
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
-  setTimeout(()=>placeTags(inA.map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   g.fillStyle='#0d0b1a';g.fillRect(0,0,W,H);
   roomOrigin();g.save();g.translate(RX,RY);
   // no frame: wall and floor run on to the screen's edges and get darker in steps, like a lit hall in the dark (Sisi, 3 Dec 2026)
@@ -3852,12 +3877,14 @@ function renderArcade(t){
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
     ...AR_PIN.map((p,i)=>({y:p.y,d:()=>drawPinball(i,t,false)})),{y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
     {y:AR_DANCE.y,d:()=>drawDanceCab(t,danceOn,false)},...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
+    {y:BOOTH.y,d:()=>drawBooth(t,inA.filter(p=>p.bo).length+(inBooth?1:0))},
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
-  if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
+  if(inBooth){}   // in the photo booth: behind the curtain, only the shoes show
+  else if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
   else if(aDance)list.push({y:av.y,d:()=>drawDancer(av.x,av.y,me().look,t,blink)});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});}
-  inA.forEach(p=>{const bl=((t+p.x)%4)<.12;
+  inA.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.bo)return;
     if(p.as&&p.as-1!==aSeat)list.push(sitter(p.as-1,p.look,bl));
     else if(p.dn)list.push({y:p.y,d:()=>drawDancer(p.x,p.y,p.look,t+.13,bl)});
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
@@ -3867,7 +3894,7 @@ function renderArcade(t){
 }
 window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,dance:aDance,pin:pin.map(p=>p.on>0)}:null;   // automated checks
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
-window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,180],two:[108,30],sofa:[36,290],dance:[180,226],pin0:[22,236],pin1:[46,236]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,180],two:[108,30],sofa:[36,290],dance:[AR_DANCE.x,226],pin0:[22,236],pin1:[46,236],booth:[BOOTH.x,BOOTH.y-30],floor:[96,236]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
 /* ================= the treehouse: a little room up in the tree (hroom 3, Sisi, 3 Dec 2026) =================
    Warm planks, a big round window (the real sky at night: tap it for the stars), fairy lights, a mattress to lie down
    on, a shelf with a jar of fireflies (let them out, they come back), a rug, a beanbag. The trapdoor in the floor leads
@@ -5675,7 +5702,7 @@ function myVel(now){const x=av.x,y=av.y-(av.kh||0);if(velPX===null||now-velT>250
 function sendPresence(now){
   myVel(now);
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,dn:scene==='house'&&hroom===2&&aDance?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,dn:scene==='house'&&hroom===2&&aDance?1:0,bo:scene==='house'&&hroom===2&&inBooth?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0};
   {const r=foRun();st.fo=r?[r.end,r.d,r.end?0:Math.round(r.left),r.up?1:0]:null;} // the focus timer: only times, never what you work on
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
@@ -5725,7 +5752,7 @@ function livePeers(){
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({hr:(q.hr===1||q.hr===2||q.hr===3)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l)});
+    out.push({hr:(q.hr===1||q.hr===2||q.hr===3)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l)});
   }
   return out;
 }
@@ -13763,6 +13790,145 @@ GART.claw=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48
 // automated checks
 window.__claw=()=>({open:arcK==='claw',st:arcState,ph:CLAW.ph,cx:Math.round(CLAW.cx||0),win:CLAW.win,coins:wallet().n,mine:plushMine().c,pile:CLAW.pile.map(p=>[p.k,p.x])});
 window.__clawBtn=k=>{const B=CLAW_BTN.find(b=>b.k===k),r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft,q=(r.width-2*cl)/ARC_W;return [r.left+cl+(B.x+B.w/2)*q,r.top+cl+111*q];};
+/* ================= the photo booth in the arcade hall (Sisi, 3 Dec 2026) =================
+   Step in (two people fit), turn on your camera and take four photos. With someone else inside, a 3-2-1 runs on both
+   screens at once and each small photo goes live to the other one over the booth's own channel (Supabase realtime,
+   never stored); both get the same strip with both faces. Without a camera, your pixel figure stands in.
+   The strip is only downloaded as a PNG; nothing is saved anywhere. Sisi chose this (3 Dec 2026). */
+const BOOTH_MAX=2,BOOTH_N=4,BOOTH_PW=240,BOOTH_PH=180,BOOTH_AT=[3000,5400,7800,10200];
+let inBooth=false;
+const bo={stream:null,chan:null,run:null,bw:false,url:null};
+const boothM=document.getElementById('boothM'),boVid=document.getElementById('boVid'),boFx=document.getElementById('boFx'),
+  boWho=document.getElementById('boWho'),boCam=document.getElementById('boCam'),boGo=document.getElementById('boGo'),boBw=document.getElementById('boBw'),
+  boMsg=document.getElementById('boMsg'),boOut=document.getElementById('boOut'),boImg=document.getElementById('boImg'),boDl=document.getElementById('boDl'),boAgain=document.getElementById('boAgain');
+
+function boothPeers(){return livePeers().filter(p=>p.scene==='house'&&p.hr===2&&p.bo&&!isBlocked(peerUid(p)));}
+const boothFull=()=>!inBooth&&boothPeers().length>=BOOTH_MAX;
+function enterBooth(){
+  if(boothFull()){try{Sfx.err();}catch(e){}return;}
+  aGo(BOOTH.x,BOOTH.y+10,()=>{if(boothFull())return;inBooth=true;av.target=null;av.moving=false;av.back=true;lastPres='';try{Sfx.paper();}catch(e){}openBooth();});
+}
+function leaveBooth(){
+  boCamOff();if(bo.chan){bo.chan.close();bo.chan=null;}bo.run=null;
+  boothM.classList.remove('show');if(inBooth){inBooth=false;av.x=BOOTH.x;av.y=BOOTH.y+10;av.back=false;lastPres='';}
+}
+function openBooth(){
+  boothM.classList.add('show');boOut.hidden=true;boMsg.textContent='';boPaint();
+  if(!bo.chan&&window.__co)bo.chan=window.__co.open('booth',boOn,null);
+}
+// who is in here, and what the buttons say
+function boPaint(){
+  const ps=boothPeers();boWho.textContent=ps.length?'In here: you and '+ps.map(p=>p.name).join(' and ')+'.':'Just you in here. A friend can come in too.';
+  boCam.textContent=bo.stream?'Camera off':'Turn on camera';boBw.textContent=bo.bw?'Colour':'Black & white';
+  boGo.disabled=!!bo.run;boGo.textContent=bo.run?'Smile…':'Take 4 photos';
+}
+async function boCamOn(){
+  if(bo.stream)return true;
+  try{
+    bo.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+    boVid.srcObject=bo.stream;boVid.hidden=false;try{await boVid.play();}catch(e){}boMsg.textContent='';
+  }catch(e){bo.stream=null;boMsg.textContent='No camera here, or it was not allowed. Your pixel figure will be in the photos instead.';}
+  boPaint();return !!bo.stream;
+}
+function boCamOff(){if(bo.stream){bo.stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});bo.stream=null;}boVid.srcObject=null;boVid.hidden=true;boPaint();}
+const boSend=m=>{if(bo.chan)bo.chan.send(Object.assign({u:myId,n:(me().name||'').slice(0,14)},m));};
+// a message from the booth's channel: only from someone who is really standing in the booth
+function boOn(m){
+  if(!m||typeof m!=='object'||!inBooth)return;const p=boothPeers().find(q=>peerUid(q)===m.u);if(!p)return;
+  if(m.t==='go'&&typeof m.id==='string'&&/^[a-z0-9]{4,12}$/.test(m.id)&&!bo.run)boStart(m.id);
+  else if(m.t==='shot'&&bo.run&&m.id===bo.run.id&&Number.isInteger(m.k)&&m.k>=0&&m.k<BOOTH_N&&typeof m.img==='string'&&m.img.length<120000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.img)){
+    (bo.run.theirs[m.u]=bo.run.theirs[m.u]||{n:p.name,look:p.look,imgs:[]}).imgs[m.k]=m.img;}
+}
+// four photos: 3-2-1, then one every 2.4 s; with a friend inside the same moment on both screens
+function boStart(id){
+  if(bo.run)return;const mine=!id;id=id||Math.random().toString(36).slice(2,10);
+  bo.run={id,mine:[],theirs:{},partners:boothPeers().map(p=>({u:peerUid(p),n:p.name,look:p.look})),t0:performance.now()};boOut.hidden=true;boPaint();
+  if(mine)boSend({t:'go',id});
+  const run=bo.run;BOOTH_AT.forEach((at,k)=>setTimeout(()=>{if(bo.run===run)boSnap(k);},at));
+  setTimeout(()=>{if(bo.run===run)boCompose(run);},BOOTH_AT[BOOTH_N-1]+2600);
+  boCount(run);
+}
+function boCount(run){   // the big number over the camera picture, and the white flash
+  const X2=boFx.getContext('2d');
+  const step=()=>{if(bo.run!==run){X2.clearRect(0,0,boFx.width,boFx.height);return;}
+    const t=performance.now()-run.t0;X2.clearRect(0,0,boFx.width,boFx.height);
+    const next=BOOTH_AT.find(a=>a>t);if(next!==undefined){const s=Math.ceil((next-t)/1000);
+      if(next===BOOTH_AT[0]||next-t<1500){X2.fillStyle='#fffdf7';X2.strokeStyle='#2a2430';X2.lineWidth=6;X2.font='bold 64px "Pixelify Sans", monospace';X2.textAlign='center';X2.textBaseline='middle';
+        const txt=String(Math.min(3,s));X2.strokeText(txt,boFx.width/2,boFx.height/2);X2.fillText(txt,boFx.width/2,boFx.height/2);}}
+    const last=BOOTH_AT.filter(a=>a<=t).pop();if(last!==undefined&&t-last<220){X2.fillStyle='rgba(255,255,255,'+(1-(t-last)/220)+')';X2.fillRect(0,0,boFx.width,boFx.height);}
+    X2.font='bold 16px "Pixelify Sans", monospace';X2.textAlign='left';X2.textBaseline='top';X2.fillStyle='#fffdf7';
+    X2.fillText(run.mine.length+' / '+BOOTH_N,12,10);
+    requestAnimationFrame(step);};step();
+}
+function boSnap(k){
+  const run=bo.run;if(!run)return;let img=null;
+  if(bo.stream&&boVid.videoWidth){const c=document.createElement('canvas');c.width=BOOTH_PW;c.height=BOOTH_PH;const x=c.getContext('2d');
+    const vw=boVid.videoWidth,vh=boVid.videoHeight,r=BOOTH_PW/BOOTH_PH;let sw=vw,sh=vw/r;if(sh>vh){sh=vh;sw=vh*r;}
+    x.translate(BOOTH_PW,0);x.scale(-1,1);x.drawImage(boVid,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,BOOTH_PW,BOOTH_PH);   // a mirror, like a selfie
+    img=c.toDataURL('image/jpeg',.72);if(img.length>=120000)img=c.toDataURL('image/jpeg',.5);}
+  run.mine[k]=img;if(img)boSend({t:'shot',id:run.id,k,img});
+  try{crTone(1800,600,.05,.05,'square');}catch(e){}
+}
+const boLoad=src=>new Promise(r=>{if(!src){r(null);return;}const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+function boAvatar(look){const c=document.createElement('canvas');c.width=48;c.height=36;const x=c.getContext('2d');x.fillStyle='#cfe3f7';x.fillRect(0,0,48,36);
+  x.fillStyle='#b9d4ee';x.fillRect(0,28,48,8);try{drawAvatar(x,24,33,cleanLook(look),{blink:false,t:0,shadow:false});}catch(e){}return c;}
+// the strip: one column per person (in the same order on both screens), four photos each, a small footer
+async function boCompose(run){
+  const cols=[{u:myId,n:me().name||'You',look:me().look,imgs:run.mine}];
+  const seen=new Set([myId]);Object.keys(run.theirs).forEach(u=>{if(!seen.has(u)){seen.add(u);cols.push(Object.assign({u},run.theirs[u]));}});
+  run.partners.forEach(p=>{if(!seen.has(p.u)){seen.add(p.u);cols.push({u:p.u,n:p.n,look:p.look,imgs:[]});}});
+  cols.splice(BOOTH_MAX);cols.sort((a,b)=>String(a.u).localeCompare(String(b.u)));
+  const PW=BOOTH_PW,PH=BOOTH_PH,pad=16,gap=10,foot=64,C=cols.length,cv=document.createElement('canvas');
+  cv.width=pad*2+C*PW+(C-1)*gap;cv.height=pad*2+BOOTH_N*PH+(BOOTH_N-1)*gap+foot;const x=cv.getContext('2d');
+  x.fillStyle='#fffdf7';x.fillRect(0,0,cv.width,cv.height);
+  for(let ci=0;ci<C;ci++)for(let k=0;k<BOOTH_N;k++){const px=pad+ci*(PW+gap),py=pad+k*(PH+gap),im=await boLoad(cols[ci].imgs[k]);
+    if(im)x.drawImage(im,px,py,PW,PH);else{x.imageSmoothingEnabled=false;x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);x.imageSmoothingEnabled=true;}}
+  if(bo.bw){const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.round(p[i]*.3+p[i+1]*.59+p[i+2]*.11);p[i]=p[i+1]=p[i+2]=v;}x.putImageData(d,0,0);}
+  // little pixel hearts and stars on the corners of the photos, a hard ink line around the strip
+  const heart=['.##.##.','#######','#######','.#####.','..###..','...#...'],star=['...#...','..###..','#######','.#####.','.##.##.','##...##'];
+  const stick=(m,sx,sy,c,s)=>{m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='#'){x.fillStyle='#2a2430';x.fillRect(sx+i*s-1,sy+j*s-1,s+2,s+2);}}));m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='#'){x.fillStyle=c;x.fillRect(sx+i*s,sy+j*s,s,s);}}));};
+  stick(heart,cv.width-pad-30,pad+6,'#ff5fa8',4);stick(star,pad+6,pad+BOOTH_N*PH+(BOOTH_N-1)*gap-30,'#ffd23f',4);
+  // the footer: the garden's name and the date, two lines in the middle
+  const d=new Date(),date=d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear(),fy=cv.height-pad-foot+8;
+  x.fillStyle='#2a2430';x.textBaseline='top';x.textAlign='center';x.font='bold 22px "Pixelify Sans", monospace';x.fillText("Sisi's Garden",cv.width/2,fy);
+  x.font='16px "Pixelify Sans", monospace';x.fillStyle='#6a5f7a';x.fillText(date,cv.width/2,fy+28);
+  x.strokeStyle='#2a2430';x.lineWidth=4;x.strokeRect(2,2,cv.width-4,cv.height-4);
+  if(bo.run!==run)return;bo.run=null;
+  cv.toBlob(b=>{if(!b)return;if(bo.url)URL.revokeObjectURL(bo.url);bo.url=URL.createObjectURL(b);boImg.src=bo.url;boDl.href=bo.url;
+    boDl.download='photo-strip-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.png';boOut.hidden=false;boPaint();try{boOut.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},'image/png');
+  try{Sfx.yay();}catch(e){}
+}
+document.getElementById('boX').onclick=leaveBooth;
+boCam.onclick=()=>{if(bo.stream)boCamOff();else boCamOn();};
+boBw.onclick=()=>{bo.bw=!bo.bw;boPaint();};
+boGo.onclick=()=>boStart();
+boAgain.onclick=()=>{boOut.hidden=true;boStart();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&boothM.classList.contains('show'))leaveBooth();});
+addEventListener('pagehide',boCamOff);
+// the camera never stays on behind your back: not with the booth window shut, not after leaving the hall
+setInterval(()=>{if(bo.stream&&!boothM.classList.contains('show'))boCamOff();if(inBooth&&!(scene==='house'&&hroom===2))leaveBooth();},1000);
+
+/* ---------- the booth in the hall: white with a pink sign; with people inside the curtain is shut and their shoes show ---------- */
+const BOOTH_FONT={P:['111','101','111','100','100'],H:['101','101','111','101','101'],O:['111','101','101','101','111'],T:['111','010','010','010','010']};
+function drawBooth(t,n){const {x,y}=BOOTH;
+  X.globalAlpha=.3;ell(x,y+1,22,3,'#000000');X.globalAlpha=1;
+  R(x-20,y-52,40,52,'#0a0816');R(x-19,y-51,38,50,'#e8e2f0');R(x-19,y-51,38,2,'#ffffff');R(x+17,y-49,2,48,'#c8c0d8');
+  // the sign on top
+  R(x-17,y-49,34,9,'#2a2048');let sx=x-15;['P','H','O','T','O'].forEach((ch,i)=>{const on=n||Math.floor(t*2+i)%5;BOOTH_FONT[ch].forEach((row,j)=>[...row].forEach((c,k)=>{if(c==='1')R(sx+k,y-47+j,1,1,on?'#ff5fa8':'#6a2a4a');}));sx+=6;});
+  // the left panel: a small screen and a photo strip as an example
+  R(x-17,y-38,11,8,'#2a2430');R(x-16,y-37,9,6,'#4fd8ff');R(x-15,y-36,2,2,'#bfefff');
+  R(x-16,y-27,6,16,'#fffdf7');R(x-16,y-27,6,16,'#2a2430');R(x-15,y-26,4,14,'#fffdf7');[0,1,2].forEach(k=>R(x-14,y-25+k*5,2,3,['#ff8fc8','#7cd87a','#ffd23f'][k]));
+  // the opening with the curtain: half open and a stool inside when empty, shut with shoes underneath when someone is in
+  R(x-4,y-38,21,36,'#2a2048');
+  if(n){R(x-4,y-38,21,34,'#c8346c');for(let k=0;k<5;k++)R(x-3+k*4,y-38,1,34,'#9a2050');R(x-4,y-38,21,2,'#ff5fa8');
+    for(let k=0;k<n&&k<2;k++){const fx=x+1+k*9;R(fx,y-4,3,2,'#2a2430');R(fx+4,y-4,3,2,'#2a2430');}}
+  else{R(x+3,y-14,8,2,'#7a6ab0');R(x+5,y-12,1,8,'#5a4a8a');R(x+9,y-12,1,8,'#5a4a8a');
+    R(x-4,y-38,8,34,'#c8346c');for(let k=0;k<2;k++)R(x-3+k*3,y-38,1,34,'#9a2050');R(x-4,y-38,21,2,'#ff5fa8');}
+  R(x-20,y-3,40,3,'#c8c0d8');
+}
+
+// automated checks
+window.__booth=()=>({in:inBooth,open:boothM.classList.contains('show'),cam:!!bo.stream,run:!!bo.run,strip:!boOut.hidden&&!!boImg.src,peers:boothPeers().length});
 /* ================= Sun & Rain: a puzzle platformer for two ================= */
 // Sunny (a little sun) and Drip (a raindrop) cross a root cellar together. Sunny must not touch water, Drip must not touch
 // hot embers, mud stops both. Gems for each, pressure plates, a lever and lifts, and both have to stand at their own door.
@@ -14792,7 +14958,7 @@ function hovFrame(){
   if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
   if(!o){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}
   const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
-  const sub=G?G.s||'':'',key=[name,sub,live].join('|');   // the same short line as in the games menu
+  const sub=G?G.s||'':o.sub||'',key=[name,sub,live].join('|');   // the same short line as in the games menu
   if(key!==hovKey){hovKey=key;hovTag.textContent='';hovTag.classList.toggle('big',!!G);
     if(G&&GART[o.g]){const cv=document.createElement('canvas');cv.width=48;cv.height=30;try{GART[o.g](cv.getContext('2d'));}catch(e){}hovTag.appendChild(pxCanvas(cv));}
     const tx=document.createElement('div');tx.className='hovt';tx.appendChild(pgEl('b','',name));if(sub)tx.appendChild(pgEl('span','',sub));if(live)tx.appendChild(pgEl('em','',live));
@@ -15428,7 +15594,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796321962"></script>
+<script src="config.js?v=1796323457"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15459,7 +15625,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '03.12. 19:19';
+  const BUILD = '03.12. 19:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16156,7 +16322,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 19:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 19:44';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

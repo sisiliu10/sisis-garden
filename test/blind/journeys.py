@@ -883,9 +883,12 @@ def whimsy(pw, chk, device):
         sky = wait_text_fn(pg, lambda: Wh()["sky"], 8000)
         chk("at night it opens the sky over Munich", sky)
         if sky:
-            pg.wait_for_timeout(400); st = pg.evaluate("()=>window.__skyStar()")
-            if st: c.point(*st); pg.wait_for_timeout(300)
-            cap = pg.locator("#skyCap").inner_text()
+            st, cap = None, ""
+            for _ in range(3):   # a busy test machine draws the sky slowly: look for a star again and tap it
+                pg.wait_for_timeout(600); st = pg.evaluate("()=>window.__skyStar()")
+                if st: c.point(*st); pg.wait_for_timeout(400)
+                cap = pg.locator("#skyCap").inner_text()
+                if len(cap) > 10: break
             chk("tap a star: it says which one and its constellation", bool(st) and len(cap) > 10, cap)
             c.press(pg.locator("#skyNo"))
         pg.evaluate("()=>localStorage.removeItem('garden-hour')")
@@ -1014,7 +1017,7 @@ def arcade_hall(pw, chk, device):
             pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
             chk("point at the wall screen: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
-            x, y = spot("dance"); pg.mouse.move(x - 70, y + 90); pg.wait_for_timeout(400)
+            pg.mouse.move(*spot("floor")); pg.wait_for_timeout(400)
             chk("point at the empty floor: the card goes away", not seen(tag))
         c.point(*spot("sofa"))
         chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
@@ -1022,10 +1025,24 @@ def arcade_hall(pw, chk, device):
         chk("the sofa again: you get up", A().get("seat") is None)
         c.point(*spot("dance"))
         chk("the dance machine: you step on the pad and dance", wait_text_fn(pg, lambda: A().get("dance"), 12000), str(A()))
-        x, y = spot("dance"); c.point(x - 60, y + 70); pg.wait_for_timeout(500)
+        c.point(*spot("floor")); pg.wait_for_timeout(500)
         chk("a tap on the floor: you stop dancing and walk", not A().get("dance"))
         c.point(*spot("pin1"))
         chk("a pinball machine: a ball runs", wait_text_fn(pg, lambda: (A().get("pin") or [0, 0])[1], 12000), str(A()))
+        # the photo booth: step in, camera on (the test browser has a pretend camera), four photos, a strip to download
+        B = lambda: pg.evaluate("()=>window.__booth()")
+        c.point(*spot("booth"))
+        inside = wait_text_fn(pg, lambda: B()["in"] and B()["open"], 12000)
+        chk(("tap" if c.mobile else "click") + " the photo booth: you step in and its window opens", inside, str(B()))
+        if inside:
+            chk("it says the picture only goes to the person inside and nothing is saved", "Nothing is saved" in pg.locator("#boothM").inner_text())
+            c.press(pg.locator("#boCam"))
+            chk("Turn on camera: the camera picture shows", wait_text_fn(pg, lambda: B()["cam"], 6000))
+            c.press(pg.locator("#boGo"))
+            chk("Take 4 photos: 3-2-1 and four photos, then a strip", wait_text_fn(pg, lambda: B()["strip"], 20000), str(B()))
+            chk("the strip can be downloaded", seen(pg.locator("#boDl")) and (pg.locator("#boDl").get_attribute("download") or "").startswith("photo-strip-"))
+            c.press(pg.locator("#boX")); pg.wait_for_timeout(400)
+            chk("Leave: out of the booth, the camera is off", not B()["in"] and not B()["cam"] and not B()["open"], str(B()))
         # the claw machine: a coin in, steer, drop, a plush in the chute or not; what you win goes into your collection
         Cl = lambda: pg.evaluate("()=>window.__claw()")
         c.point(*spot("claw"))

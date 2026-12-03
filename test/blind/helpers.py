@@ -28,7 +28,7 @@ def uid(tag):
 class Ctx:
     def __init__(self, pw, device, code=2, temp=4.2, frozen_clock=False):
         self.mobile = device is PHONE
-        self.browser = pw.chromium.launch()
+        self.browser = pw.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])   # a pretend camera for the photo booth
         self.context = self.browser.new_context(**device)
         self.context.set_default_timeout(10000)
         self.pg = self.context.new_page()

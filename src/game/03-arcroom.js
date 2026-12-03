@@ -21,8 +21,8 @@ const AR_CLAW={x:24,y:202},AR_VEND={x:192,y:202};
 // The lower half: two pinball machines, a sofa corner, a dance machine, plants; the way out at the very bottom.
 const ARH=320;
 const AR_PIN=[{x:22,y:262,c:'#ff5fa8'},{x:46,y:262,c:'#4fd8ff'}],AR_SOFA={x:36,y:304},AR_SEATS=[[20,300],[36,300],[52,300]];
-const AR_DANCE={x:180,y:246},AR_PAD_Y=264,AR_PLANTS=[[74,308],[198,306]];
-ACOL.push([10,236,58,262],[8,284,64,302],[68,298,80,307],[160,214,200,246],[190,292,206,307]);
+const AR_DANCE={x:138,y:246},AR_PAD_Y=264,AR_PLANTS=[[74,308]],BOOTH={x:189,y:302};   // bottom right: the photo booth (10-booth.js)
+ACOL.push([10,236,58,262],[8,284,64,302],[68,298,80,307],[AR_DANCE.x-20,214,AR_DANCE.x+20,246],[168,252,210,300]);
 function arcadeBlocked(x,y){
   if(y>ARH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<84)return true;
@@ -40,7 +40,8 @@ const AOBJ=[
   {g:'two',hl:t=>tfScreen(90,17,36,26,t),x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   ...AR_PIN.map((p,i)=>({hl:t=>drawPinball(i,t,false),x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
   {k:'sofa',hl:()=>{drawSofaBack();drawSofaFront();},x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
-  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[158,206,202,272]},
+  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[AR_DANCE.x-22,206,AR_DANCE.x+22,272]},
+  {k:'booth',hl:t=>drawBooth(t,boothPeers().length+(inBooth?1:0)),sub:'Take a photo strip',x:BOOTH.x,y:BOOTH.y+10,get label(){return inBooth?'Open the booth':boothFull()?'The booth is full':'Photo booth';},act:()=>{if(inBooth)openBooth();else enterBooth();},box:[168,248,210,304]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
 ];
 // walk there; when something stands in the way, go round it with one stop in between
@@ -80,7 +81,7 @@ function arcadePointer(lx,ly){
 }
 /* ---------- the sofa, the dance machine and the pinball machines ---------- */
 let aSeat=null,aDance=false;
-function aLeave(){if(aSeat!==null)aStand();if(aDance)aDanceStop();}
+function aLeave(){if(aSeat!==null)aStand();if(aDance)aDanceStop();if(inBooth)leaveBooth();}
 function aSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===2&&p.as)s.add(p.as-1);});return s;}
 function aSit(){
   const tk=aSeatsTaken(),free=[0,1,2].filter(i=>!tk.has(i)).sort((a,b)=>Math.abs(AR_SEATS[a][0]-av.x)-Math.abs(AR_SEATS[b][0]-av.x));
@@ -140,7 +141,7 @@ function drawVend(t){const {x,y}=AR_VEND;
 }
 function arcadeUpdate(dt,t){
   clawTick(dt);pinTick(dt);
-  if((aSeat!==null||aDance)&&(av.moving||av.target))aLeave();
+  if((aSeat!==null||aDance||inBooth)&&(av.moving||av.target))aLeave();
   if(av.y>ARH+1){aLeave();exitHouse();return;}
   houseNear=null;let bd=1e9;
   for(const o of AOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -374,7 +375,7 @@ function drawDanceCab(t,on,live){const {x,y}=AR_DANCE;
   R(x-19,y-4,38,3,'#1a1530');liveDot(x+16,y-30,t,live);}
 function renderArcade(t){
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
-  setTimeout(()=>placeTags(inA.map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   g.fillStyle='#0d0b1a';g.fillRect(0,0,W,H);
   roomOrigin();g.save();g.translate(RX,RY);
   // no frame: wall and floor run on to the screen's edges and get darker in steps, like a lit hall in the dark (Sisi, 3 Dec 2026)
@@ -390,12 +391,14 @@ function renderArcade(t){
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
     ...AR_PIN.map((p,i)=>({y:p.y,d:()=>drawPinball(i,t,false)})),{y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
     {y:AR_DANCE.y,d:()=>drawDanceCab(t,danceOn,false)},...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
+    {y:BOOTH.y,d:()=>drawBooth(t,inA.filter(p=>p.bo).length+(inBooth?1:0))},
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
-  if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
+  if(inBooth){}   // in the photo booth: behind the curtain, only the shoes show
+  else if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
   else if(aDance)list.push({y:av.y,d:()=>drawDancer(av.x,av.y,me().look,t,blink)});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});}
-  inA.forEach(p=>{const bl=((t+p.x)%4)<.12;
+  inA.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.bo)return;
     if(p.as&&p.as-1!==aSeat)list.push(sitter(p.as-1,p.look,bl));
     else if(p.dn)list.push({y:p.y,d:()=>drawDancer(p.x,p.y,p.look,t+.13,bl)});
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
@@ -405,4 +408,4 @@ function renderArcade(t){
 }
 window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,dance:aDance,pin:pin.map(p=>p.on>0)}:null;   // automated checks
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
-window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,180],two:[108,30],sofa:[36,290],dance:[180,226],pin0:[22,236],pin1:[46,236]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,180],two:[108,30],sofa:[36,290],dance:[AR_DANCE.x,226],pin0:[22,236],pin1:[46,236],booth:[BOOTH.x,BOOTH.y-30],floor:[96,236]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};

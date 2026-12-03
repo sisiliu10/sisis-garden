@@ -16,7 +16,7 @@ function hovFrame(){
   if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
   if(!o){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}
   const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
-  const sub=G?G.s||'':'',key=[name,sub,live].join('|');   // the same short line as in the games menu
+  const sub=G?G.s||'':o.sub||'',key=[name,sub,live].join('|');   // the same short line as in the games menu
   if(key!==hovKey){hovKey=key;hovTag.textContent='';hovTag.classList.toggle('big',!!G);
     if(G&&GART[o.g]){const cv=document.createElement('canvas');cv.width=48;cv.height=30;try{GART[o.g](cv.getContext('2d'));}catch(e){}hovTag.appendChild(pxCanvas(cv));}
     const tx=document.createElement('div');tx.className='hovt';tx.appendChild(pgEl('b','',name));if(sub)tx.appendChild(pgEl('span','',sub));if(live)tx.appendChild(pgEl('em','',live));

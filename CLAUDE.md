@@ -34,6 +34,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   `data/users/<OWNER>/reports/...` (readable by the keeper only, shown on admin.html) and mailed to the keeper via Resend:
   reporter and reported name, the reason, the reported chat line and the note. At most 10 a day per player. Sisi asked
   for this (3 Dec 2026, App Store guideline 1.2). Blocks are private: `data/users/<uid>/block`.
+- Photo booth in the arcade (`10-booth.js`): the camera (getUserMedia) only starts when the player taps "Turn on camera" and
+  stops on leaving. With a second person in the booth, each of the four small JPEGs (240 x 180) goes live over the booth's
+  realtime channel `co:booth` (Supabase) to that person only; messages from anyone not standing in the booth are ignored.
+  Nothing is stored anywhere; the strip is only downloaded as a PNG. Sisi chose this (3 Dec 2026). A native app needs a
+  camera usage text.
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
   nothing else) goes to Qwen (open-source, Alibaba) via OpenRouter's free `:free` endpoints, backup Gemini free tier, for a short
   gallery title. Never a paid API; the site waits at most 2 s. Only sisi-liu.de may call it, deployed with

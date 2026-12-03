@@ -1418,3 +1418,15 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .hovtag.big{padding:6px 12px 6px 6px}
 .hovt{display:flex;flex-direction:column;gap:2px}
 .hovt b{font-size:15px}.hovt span{font-size:13px;color:#6a5f7a}.hovt em{font-style:normal;font-size:13px;color:#2f8a4a}
+/* the photo booth */
+#boothM .arcp{width:min(480px,100%);max-height:100%;overflow:auto;background:#241650;border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:12px 14px 14px;color:#fff6e0;position:relative}
+.bowho{font-size:14px;margin:0 0 8px;color:#d8cff0}
+.boview{position:relative;aspect-ratio:4/3;background:#120c26;border:3px solid #fffdf7;overflow:hidden}
+.boview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.boview canvas{position:absolute;inset:0;width:100%;height:100%}
+.bonocam{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a6ab0;font-size:14px}
+.boview video:not([hidden])~.bonocam{display:none}
+.bobtns{display:flex;gap:8px;margin-top:8px}.bobtns .btn{flex:1;margin:0}
+.bobtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.boout{margin-top:10px}.boout[hidden]{display:none}.boout img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0}
+.bonote{font-size:12px;color:#9a8ab8;margin-top:10px}
