@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Greifautomat als echtes Spiel)
+- Sisi: Der Greifarm-Automat soll ein echtes Spiel sein, Münzen einwerfen, Kuscheltier greifen. Neu `10-claw.js` im Arcade-Rahmen (`ARC_GAMES.claw`, auch im Spielemenü).
+- Ein Versuch kostet 5 Münzen (Haken `pay` im Arcade-Rahmen: ohne genug Münzen startet nichts, „You need 5 coins“; bezahlte Spiele starten nur über den Knopf oder die Leertaste, nicht durch Tippen aufs Bild).
+- Steuern: ◀ ▶ (Tippen schubst 6 px, Halten fährt), ins Glas tippen oder ziehen fährt hin, Pfeiltasten; DROP, Leertaste oder Pfeil runter lässt fallen; nach 15 s fällt er von selbst. Greifchance je nach Treffer und Gewicht (gut gezielt etwa 60 %), manchmal rutscht das Tier beim Hochziehen raus.
+- Eigene Kuscheltiere (keine bekannten Figuren): Bunny, Bear, Frog, Cat, Duck, Octopus, Whale und selten ein Lucky Star. Sammlung als Raster neben dem Spiel (nie gewonnene als dunkle Form), gespeichert in `gardens/<uid>/x/plush` (Freunde dürfen lesen).
+- Testkonto hat 80 Münzen im Fixture. Journey „arcade hall“ spielt jetzt auch eine Runde.
+
 ## 3. Dez 2026 (Arcade-Halle ruhiger)
 - Sisi: „zu messy“. Aufgeräumt, sie hat diese ruhige Version gewählt: dunkler Boden mit kaum sichtbaren großen Kacheln (24 px) statt Neon-Teppich; auf der hohen Wand nur noch ein Neon „PLAY“ (nur wo die Wand zu sehen ist). Weg sind Lichttraverse, Spots, Lautsprecher, Joystick, Gamepad, Discokugel samt Lichtpunkten, Neonröhren und das Glitzern auf dem Boden; die Lichterkette läuft wieder nur über den Raum.
 - Laufen in der Halle: echte Wegsuche (4-px-Raster, 2 px Abstand zu allem) statt eines Zwischenstopps, weil man unten am Sofa hängen blieb.

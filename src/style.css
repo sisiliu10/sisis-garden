@@ -1055,6 +1055,9 @@
 .arcboard li b{font-variant-numeric:tabular-nums;color:#f2c94c}
 .arcboard li.me{outline:2px solid #f2c94c;outline-offset:-2px}
 .arcboard li.live{background:#1f5a3a}.arcboard li.live b{color:#7cf08a}
+.arcboard.plushes{grid-template-columns:repeat(4,1fr);gap:4px}
+.arcboard.plushes li{flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:8px 2px 6px;font-size:13px;text-align:center;line-height:1.1}
+.arcboard.plushes li.dim{color:#9a8ab8}.arcboard.plushes li b{min-height:1em;font-size:13px}.plushi{width:36px;height:34px;image-rendering:pixelated;flex:none}
 .arcboard li.hint{background:none;padding:2px 0;opacity:.7;font-size:13px}
 .arclive{margin-top:6px;font-size:13px;color:#7cf08a}.arclive:empty{display:none}
 @media (max-width:480px){#arcM .arcp{padding:10px 10px 12px}.arct{font-size:17px}}

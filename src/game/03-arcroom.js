@@ -35,7 +35,7 @@ function arLabel(k){const g=arGame(k);if(!g)return '';let lv='';try{lv=g.live()|
 const arLive=k=>{try{const g=arGame(k);return !!(g&&g.live());}catch(e){return false;}};
 const AOBJ=[
   ...AR_M.map(m=>({x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
-  {x:48,y:192,get label(){return claw.ph==='idle'?'Claw machine':'…';},act:()=>clawTry(),box:[8,150,40,204]},
+  {x:48,y:192,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,150,40,204]},
   {x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   ...AR_PIN.map((p,i)=>({x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
   {k:'sofa',x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},

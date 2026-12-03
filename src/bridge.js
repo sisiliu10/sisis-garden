@@ -521,6 +521,23 @@
     },
   };
 
+  /* ---------- the claw machine: how many of each plush you won (friends may read it) ---------- */
+  const plushDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const src = o.c && typeof o.c === 'object' ? o.c : {}, c = {};
+    ['bunny', 'bear', 'frog', 'cat', 'duck', 'octo', 'whale', 'star'].forEach(k => { const v = Math.floor(+src[k] || 0); if (v > 0) c[k] = Math.min(9999, v); });
+    return { c, v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))) };
+  };
+  window.__plush = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/plush'); return d.exists ? plushDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/plush', plushDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};

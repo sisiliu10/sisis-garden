@@ -96,12 +96,13 @@ function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now
 function openArcade(k){
   arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
   arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();
-  arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
+  arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';arcBoard.className='arcboard';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
   arcDraw();arcBoardPaint();
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
-function arcStart(){Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
+function arcStart(){if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
+  Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
 function arcOver(){
   if(arcG.finish){arcState='over';arcPres(true);arcG.finish();arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);return;}   // a puzzle with its own result
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
@@ -125,8 +126,9 @@ setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
 // arcHold: pressed right now (mouse, finger or space), for games where you hold instead of tap
 let arcPtr=null,arcHold=false;
 function arcXY(e){const r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft||0,k=(r.width-2*cl)/ARC_W||1;return [(e.clientX-r.left-cl)/k,(e.clientY-r.top-cl)/k];}
+// a tap starts a round, except in games that cost coins: those start with their button only
 arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const [x,y]=arcXY(e);arcPtr=x;
-  if(arcState!=='play'){if(arcState==='idle'||arcState==='over')arcStart();return;}arcG.tap&&arcG.tap(x,y);});
+  if(arcState!=='play'){if((arcState==='idle'||arcState==='over')&&!arcG.pay)arcStart();return;}arcG.tap&&arcG.tap(x,y);});
 ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;if(arcG&&arcG.up&&arcState==='play')arcG.up();}));addEventListener('blur',()=>{arcHold=false;});
 arcCv.addEventListener('contextmenu',e=>e.preventDefault());
 arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const [x,y]=arcXY(e);arcPtr=x;arcG.aim&&arcG.aim(x);arcG.move&&arcG.move(x,y);});

@@ -1013,6 +1013,25 @@ def arcade_hall(pw, chk, device):
         chk("a tap on the floor: you stop dancing and walk", not A().get("dance"))
         c.point(*spot("pin1"))
         chk("a pinball machine: a ball runs", wait_text_fn(pg, lambda: (A().get("pin") or [0, 0])[1], 12000), str(A()))
+        # the claw machine: a coin in, steer, drop, a plush in the chute or not; what you win goes into your collection
+        Cl = lambda: pg.evaluate("()=>window.__claw()")
+        c.point(*spot("claw"))
+        opened = wait_text_fn(pg, lambda: Cl()["open"] and seen(pg.locator("#arcM")), 12000)
+        chk(("tap" if c.mobile else "click") + " the claw machine: it opens with an Insert coin button", opened and "Insert coin" in pg.locator("#arcGo").inner_text())
+        if opened:
+            chk("beside it: your plush collection", pg.locator("#arcBoard.plushes li").count() == 8)
+            c.press(pg.locator("#arcGo")); pg.wait_for_timeout(400)
+            if Cl()["st"] == "play":
+                if c.mobile: c.point(*pg.evaluate("()=>window.__clawBtn('r')")); pg.wait_for_timeout(300)
+                else: pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(700); pg.keyboard.up("ArrowRight")
+                chk("the claw moves", Cl()["cx"] > 21, str(Cl()))
+                if c.mobile: c.point(*pg.evaluate("()=>window.__clawBtn('drop')"))
+                else: pg.keyboard.press("Space")
+                over = wait_text_fn(pg, lambda: Cl()["st"] == "over", 20000)
+                msg = pg.locator("#arcMsg").inner_text()
+                chk("drop: it grabs, and you either win a plush or it slips", over and re.search(r"You won|It slipped", msg) is not None, msg)
+            else:
+                chk("without enough coins it says so", "You need" in pg.locator("#arcMsg").inner_text())
     finally:
         c.close()
 
