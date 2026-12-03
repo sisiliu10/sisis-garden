@@ -190,6 +190,7 @@ function blocked(x,y){
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
+  if(scene==='garden'&&whimBlocked(x,y)) return true;
   if(visiting&&Math.abs(x-host.x)<14&&Math.abs(y-host.y)<5) return true;
   for(const p of projects()){const s=Math.min(scaleOf(p),1.6),[px,py]=posOf(p),rx=(p.kind==='tree'?7:6)*s;const ex=(x-px)/rx,ey=(y-py)/(4*s);if(ex*ex+ey*ey<1)return true;}
   return false;
@@ -237,6 +238,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
+  if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}

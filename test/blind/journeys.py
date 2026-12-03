@@ -841,13 +841,63 @@ def visitors(pw, chk, device):
             c.press(gift); pg.wait_for_timeout(400)
             after = int(pg.locator("#coinN").inner_text() or 0)
             # (other journeys play the same garden at the same time, so the counter may grow a little more)
-            chk("take them: the coins are yours, and the button can't be used twice", after >= before + int(got.group(1)) and gift.is_disabled() and "taken" in gift.inner_text(), f"{before} -> {after}")
+            # (the phone and desktop runs share one account and sync the wallet, so only "it went up" is certain here)
+            chk("take them: the coins are yours, and the button can't be used twice", after > before and gift.is_disabled() and "taken" in gift.inner_text(), f"{before} -> {after}")
         c.press(pg.get_by_role("button", name="Album"))
         cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
         chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
         chk("the hedgehog is in it", seen(pg.locator("#mailM .zc", has_text="Hedgehog")))
         c.press(pg.locator("#mailNo"))
         chk("close: back in the garden", not seen(pg.locator("#mailM .zgrid")))
+    finally:
+        c.close()
+
+
+# --- treehouse, telescope, hammock, ice cream cart -------------------------------------------------------
+def whimsy(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    Wh = lambda: pg.evaluate("()=>window.__whim()")
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__whimSpot('{k}')"))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        # the treehouse: up the ladder into its own little room, lie down, back down
+        c.point(*spot("tree"))
+        up = wait_text_fn(pg, lambda: Wh()["room"] == 3, 12000)
+        chk("tap the treehouse: you climb the ladder into the little room", up, str(Wh()))
+        if up:
+            c.point(*pg.evaluate("()=>window.__treeSpot('mat')"))
+            chk("tap the mattress: you lie down", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__treeLie()"), 8000))
+            c.point(*pg.evaluate("()=>window.__treeSpot('down')"))
+            chk("the trapdoor takes you back down to the garden", wait_text_fn(pg, lambda: Wh()["room"] == -1 and not Wh()["climb"], 12000), str(Wh()))
+        # the telescope: by day it is too bright, at night the real sky opens
+        c.point(*spot("scope")); pg.wait_for_timeout(3000)
+        chk("by day the telescope shows nothing (too bright)", not Wh()["sky"])
+        pg.evaluate("()=>localStorage.setItem('garden-hour','22.5')")
+        c.point(*spot("scope"))
+        sky = wait_text_fn(pg, lambda: Wh()["sky"], 8000)
+        chk("at night it opens the sky over Munich", sky)
+        if sky:
+            pg.wait_for_timeout(400); st = pg.evaluate("()=>window.__skyStar()")
+            if st: c.point(*st); pg.wait_for_timeout(300)
+            cap = pg.locator("#skyCap").inner_text()
+            chk("tap a star: it says which one and its constellation", bool(st) and len(cap) > 10, cap)
+            c.press(pg.locator("#skyNo"))
+        pg.evaluate("()=>localStorage.removeItem('garden-hour')")
+        # the hammock: lie down, any tap elsewhere gets you up
+        c.point(*spot("ham"))
+        chk("tap the hammock: you lie down in it", wait_text_fn(pg, lambda: Wh()["ham"], 12000), str(Wh()))
+        x, y = spot("ice"); c.point(x + 40, y + 50); pg.wait_for_timeout(400)
+        chk("tap the grass: you get up", not Wh()["ham"])
+        # the ice cream cart: a cone with two scoops, three bites and it's gone
+        c.point(*spot("ice"))
+        got = wait_text_fn(pg, lambda: Wh()["ice"] == 2, 12000)
+        chk("tap the cart: you get an ice cream with two scoops", got, str(Wh()))
+        if got:
+            for _ in range(3):
+                if c.mobile: c.point(*Wh()["me"])
+                else: pg.keyboard.press("Space")
+                pg.wait_for_timeout(250)
+            chk("three bites (" + ("tap yourself" if c.mobile else "space") + ") and it's eaten", Wh()["ice"] == -1, str(Wh()))
     finally:
         c.close()
 
@@ -884,6 +934,8 @@ JOURNEYS = [
     ("D toys", toys, DESKTOP),
     ("D visitors", visitors, DESKTOP),
     ("P visitors", visitors, PHONE),
+    ("D whimsy", whimsy, DESKTOP),
+    ("P whimsy", whimsy, PHONE),
     ("P toys", toys, PHONE),
     ("D kitchen", kitchen, DESKTOP),
     ("P kitchen", kitchen, PHONE),

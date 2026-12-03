@@ -3,7 +3,7 @@
    always simmers, the kettle, a frying pan), the sink under a window, and the fridge. In the middle a little table with
    two chairs. Fry an egg at the stove, make tea with the kettle, open the fridge, sit at the table, wash up at the sink.
    Everything here is only on your screen, except where you stand and whether you sit (friends see that). */
-let hroom=0;   // 0 living room, 1 kitchen
+let hroom=0;   // 0 living room, 1 kitchen, 2 arcade hall, 3 treehouse
 const KDOOR={y0:100,y1:122,y:111};   // the doorway between the rooms: right wall of the living room, left wall of the kitchen
 const KCOL=[[0,0,158,84],[158,0,212,88],[86,132,126,149],[70,138,86,151],[126,138,142,151],[182,188,206,204]];
 const KCHAIR=[[78,152],[134,152]];   // where a sitter's feet are

@@ -19,6 +19,7 @@ function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===
 function houseBlocked(x,y){
   if(hroom===1)return kitchenBlocked(x,y);
   if(hroom===2)return arcadeBlocked(x,y);
+  if(hroom===3)return treeBlocked(x,y);
   if(xmasOn()&&x>180&&x<210&&y>152&&y<174) return true;
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
@@ -47,6 +48,7 @@ function goToDoor(){ if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av
 function housePointer(lx,ly){
   if(hroom===1){kitchenPointer(lx,ly);return;}
   if(hroom===2){arcadePointer(lx,ly);return;}
+  if(hroom===3){treePointer(lx,ly);return;}
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
@@ -60,6 +62,7 @@ function housePointer(lx,ly){
 function houseUpdate(dt,t){
   if(hroom===1){kitchenUpdate(dt,t);return;}
   if(hroom===2){arcadeUpdate(dt,t);return;}
+  if(hroom===3){treeUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
   if(av.x>RW+2){enterKitchen();return;}
   houseNear=null; let bd=1e9;
@@ -116,6 +119,7 @@ promptEl.onclick=()=>{
 function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
   if(hroom===2){renderArcade(t);return;}
+  if(hroom===3){renderTree(t);return;}
   setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();

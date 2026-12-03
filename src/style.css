@@ -635,6 +635,18 @@
 .zc.no{background:transparent;border-style:dashed;border-color:#b9b0a4;color:#9a919e}
 @media (max-width:420px){.zc canvas{width:56px;height:52px}}
 
+/* the night sky (telescope, treehouse window): the canvas at a whole-number scale */
+#skyM .skyp{width:min(560px,100%)}
+.skybox{display:flex;justify-content:center;margin-top:10px}
+#skyM .skywrap{position:relative}
+.skylab{position:absolute;left:3px;top:3px;pointer-events:none}
+.skylab span{position:absolute;font-family:Silkscreen,monospace;font-size:10px;line-height:10px;letter-spacing:.5px;color:#8a96c8;white-space:nowrap;text-transform:uppercase}
+#skyCv{display:block;image-rendering:pixelated;border:3px solid var(--ink);touch-action:none;cursor:pointer;background:#0a0f2c}
+.skynav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:15px}
+.skynav .btn{padding:2px 12px;font-size:16px}
+.skynav span{min-width:140px;text-align:center}
+.skycap{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.4;text-align:left}
+
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #8a6414}
 .coinp{align-self:center;display:inline-flex;align-items:center;gap:7px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.25);padding:3px 9px 3px 8px;cursor:pointer;white-space:nowrap}

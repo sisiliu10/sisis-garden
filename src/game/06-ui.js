@@ -190,6 +190,8 @@ function canPlace(p,x,y){
   if(x>POOL.x0-26&&x<BOARD.x1+6&&y>POOL.y0-10&&y<POOL.y1+10) return false;
   if(x>36&&x<96&&y<175) return false;
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+12) return false;   // the mailbox
+  if(hereOwns('ham')&&x>HAM.x0-8&&x<HAM.x1+8&&y>HAM.y-26&&y<HAM.y+8) return false;
+  if(hereOwns('ice')&&Math.abs(x-ICE.x)<20&&y>ICE.y-32&&y<ICE.y+8) return false;
   return !projects().some(q=>q!==p&&Math.hypot(posOf(q)[0]-x,(posOf(q)[1]-y)*1.4)<26);
 }
 function placeAt(lx,ly){

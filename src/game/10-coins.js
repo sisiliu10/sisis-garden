@@ -11,6 +11,10 @@ const SHOP=[
   {id:'tramp',n:'Trampoline',p:180,g:'Garden'},
   {id:'fire',n:'Campfire',p:240,g:'Garden'},
   {id:'gun',n:'Bubble blaster',p:600,g:'Garden'},
+  {id:'ham',n:'Hammock',p:200,g:'Garden'},
+  {id:'scope',n:'Telescope',p:300,g:'Garden'},
+  {id:'ice',n:'Ice cream cart',p:350,g:'Garden'},
+  {id:'tree',n:'Treehouse',p:5000,g:'Garden'},   // the second dream buy
   {id:'car',n:'Sports car',p:7500,g:'Garden'},   // the dream buy: priced so it takes a long while (Sisi)
   {id:'poster',n:'Poster',p:30,g:'Cottage'},
   {id:'lamp',n:'Floor lamp',p:45,g:'Cottage'},
@@ -239,6 +243,10 @@ function shopPreview(it){
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
+    else if(it.id==='ham'){const H={x0:3,x1:29,y:24};for(const x of [H.x0,H.x1]){R(x-1,H.y-16,2,16,'#8a5a36');R(x-1,H.y-16,1,16,'#a8743e');}for(let x=H.x0+3;x<=H.x1-3;x++){const k=(x-16)/10,yb=H.y-8+Math.round(4*(1-k*k));R(x,yb-3,1,1,'#f6efe2');R(x,yb-2,1,1,'#e8506c');R(x,yb-1,1,1,'#f6efe2');R(x,yb,1,1,'#4fb3a8');}}
+    else if(it.id==='scope')drawScope(15,25,0,false);
+    else if(it.id==='ice')drawIceIcon();
+    else if(it.id==='tree')drawTreeIcon();
     else if(it.id==='bait'){R(9,8,14,12,'#8a6a44');R(9,8,14,2,'#a5825a');R(11,11,10,7,'#5a3a22');R(12,12,3,1,'#e88aa0');R(16,14,4,1,'#e88aa0');R(13,16,3,1,'#e88aa0');}
   }finally{X=keep;}
   return pxCanvas(cv);

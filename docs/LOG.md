@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Hängematte, Teleskop, Eiswagen, Baumhaus)
+- Shop: Hammock 200, Telescope 300, Ice cream cart 350, Treehouse 5000 (zweiter Traumkauf). Neue Module `10-whimsy.js` (Garten) und `03-treehouse.js` (Raum, `hroom` 3).
+- Hängematte (links vom Pool): reinlegen, sie schaukelt, nach ~7 s schläft man (Zzz). Antippen woanders oder Pfeiltaste: aufstehen. Freunde sehen dich liegen (Präsenz `hm`).
+- Eiswagen (neben dem Pool): Waffel mit zwei Kugeln, Sorte wechselt; sich selbst antippen oder Leertaste beißt ab, nach drei Bissen weg. Freunde sehen das Eis (`ic`).
+- Teleskop (neben dem Briefkasten): nachts der echte Himmel über München zur aktuellen Uhrzeit (Sternzeit, 19 Sternbilder, Milchstraße, Mond in echter Phase), drehen mit ‹ › / Pfeiltasten / Wischen, Stern antippen zeigt Name und Sternbild. Tagsüber: „Too bright for stars.“ Canvas in ganzzahliger Skalierung, Namen als scharfer Text (ohne translate(-50%)).
+- Baumhaus: großer Baum am oberen Gartenrand mit Leiter. Hochklettern (Animation) in einen eigenen Raum: rundes Fenster (nachts: Sternenhimmel), Lichterkette, Matratze zum Hinlegen (`tn`), Glas mit Glühwürmchen zum Rauslassen, Teppich, Sitzsack, Ast durch die Wand. Falltür führt wieder runter.
+- Laufwege zu den neuen Dingen über eine Rastersuche (`gGo`), damit die Figur nicht an Lagerfeuer-Stämmen oder Pflanzen hängen bleibt.
+- Fixture: Sisi besitzt die vier Dinge; neue Journey „whimsy“ (D/P).
+
 ## 3. Dez 2026 (Sportwagen neu)
 - Sportwagen neu modelliert (Sisi: „sieht noch nicht aus wie ein hochwertiger Ferrari“). Das Voxel-Modell entsteht jetzt im Code (`carModel()` in `10-car.js`) statt aus dem PNG-Streifen: 20 × 44 × 12, roter offener Mittelmotor-Roadster, Taille wie eine Cola-Flasche, abgerundete Schultern, flache Keilnase, Lippe am Heck, Motor unter dunklem Glas, schwarzes Interieur mit roten Nähten, schwarz gerahmte Scheibe, schmale Scheinwerfer, runde Doppelrücklichter, vier Endrohre, Speichenfelgen mit gelbem Bremssattel. Eigenes Design, kein Logo, kein Markenzeichen.
 - Lack schattiert nach Wölbung (heller Kamm, dunkle Flanken, Schulterlinie). Geparkt fast im Profil (Richtung 15). Einsteigen klappt jetzt von jeder Seite, sobald man direkt am Auto steht (der längere Wagen ließ die Figur oben hängen). Shop-Vorschau größer.
