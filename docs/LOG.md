@@ -2,6 +2,10 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Sportwagen neu)
+- Sportwagen neu modelliert (Sisi: „sieht noch nicht aus wie ein hochwertiger Ferrari“). Das Voxel-Modell entsteht jetzt im Code (`carModel()` in `10-car.js`) statt aus dem PNG-Streifen: 20 × 44 × 12, roter offener Mittelmotor-Roadster, Taille wie eine Cola-Flasche, abgerundete Schultern, flache Keilnase, Lippe am Heck, Motor unter dunklem Glas, schwarzes Interieur mit roten Nähten, schwarz gerahmte Scheibe, schmale Scheinwerfer, runde Doppelrücklichter, vier Endrohre, Speichenfelgen mit gelbem Bremssattel. Eigenes Design, kein Logo, kein Markenzeichen.
+- Lack schattiert nach Wölbung (heller Kamm, dunkle Flanken, Schulterlinie). Geparkt fast im Profil (Richtung 15). Einsteigen klappt jetzt von jeder Seite, sobald man direkt am Auto steht (der längere Wagen ließ die Figur oben hängen). Shop-Vorschau größer.
+
 ## 3. Dez 2026 (Besuchertiere, Briefkasten, Album)
 - Neues Modul `10-zoo.js`: 15 Tierarten besuchen den Garten in 2-Stunden-Slots (Spatz, Rotkehlchen im Winter, Ente, Eichhörnchen, Schmetterling Frühling bis Herbst, Hase, Stieglitz, Frosch, Schnecke nur bei echtem Regen, Igel, Eule, Fuchs, Reiher, Reh, Maulwurf). Wer kommt, hängt von Tageszeit, Monat, Münchner Wetter und der Deko ab (Vogelhaus, Laternen, Lagerfeuer, Flamingo, Rosenbogen, Beete, Pflanzen). Deterministisch aus Garten-ID + Slot: kein Server nötig, Freunde sehen dieselben Tiere.
 - Antippen: das Tier hüpft, ein Herz, die Figur sagt „A hedgehog!“ (beim ersten Mal „New in your album.“).
