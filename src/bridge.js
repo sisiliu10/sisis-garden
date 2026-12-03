@@ -521,6 +521,23 @@
     },
   };
 
+  /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
+  const tfDoc = o => {
+    o = o && typeof o === 'object' ? o : {};
+    const day = v => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : ''), int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0);
+    return { d: day(o.d), t: int(o.t, 86400), h: int(o.h, 99), s: int(o.s, 9999), b: int(o.b, 9999), n: int(o.n, 99999) };
+  };
+  window.__twofold = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/twofold'); return d.exists ? tfDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false; const c = tfDoc(o); if (!c.d) return false;
+      try { await setDoc('gardens/' + uid + '/x/twofold', c); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- visitors: the album of animals that came by and the mailbox; friends can read it for the album ---------- */
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};

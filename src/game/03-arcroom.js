@@ -30,6 +30,7 @@ const arLive=k=>{try{const g=arGame(k);return !!(g&&g.live());}catch(e){return f
 const AOBJ=[
   ...AR_M.map(m=>({x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
   {x:48,y:192,get label(){return claw.ph==='idle'?'Claw machine':'…';},act:()=>clawTry(),box:[8,150,40,204]},
+  {x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   {x:RW/2,y:RH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:RH+4};},box:[RW/2-16,RH-18,RW/2+16,RH+6]},
 ];
 // walk there; when something stands in the way, go round it with one stop in between
@@ -111,13 +112,9 @@ function drawArcadeWall(t){
   // the big sign and neon pictures above the cabinets
   let lx=88;'ARCADE'.split('').forEach((ch,i)=>{neonPx(glyphPts(AR_FONT[ch]),lx+i*7,6,'#ff4fa8',t,i*.7);});
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#4fd8ff',t,3.1);neonPx(AR_ICONS.planet,193,62,'#b78bff',t,4.2);
-  // a screen on the wall between the machines, running its attract mode
-  R(89,16,38,28,'#0a0816');R(90,17,36,26,'#141026');
-  for(let i=0;i<16;i++){const x=91+Math.floor((i*13+t*(6+(i%3)*5))%34),y=18+(i*7)%23;R(x,y,1,1,i%4?'#8feaff':'#ffffff');}
-  {const k=(t*.25)%1,sx=Math.round(90+k*44)-6,j=Math.abs(Math.round(Math.sin(t*6)*2));
-    if(sx>90&&sx<123){R(sx,36-j,3,3,'#ffc93a');R(sx+1,35-j,1,1,'#ffe39a');}if(sx-7>90&&sx-7<123){R(sx-7,36,3,3,'#5cb8f2');R(sx-6,35,1,1,'#bfe9ff');}
-    if(sx+8<124&&sx+8>90&&Math.floor(t*4)%2)R(sx+8,33,2,2,'#ff5fa8');}
-  R(90,40,36,3,'#2a2048');X.globalAlpha=.12;for(let y=18;y<43;y+=2)R(90,y,36,1,'#000000');X.globalAlpha=1;
+  // the big screen on the wall: today's Twofold board, the same for everyone (tap it to play)
+  R(89,16,38,28,'#0a0816');tfScreen(90,17,36,26,t);
+  X.globalAlpha=.12;for(let y=18;y<43;y+=2)R(90,y,36,1,'#000000');X.globalAlpha=1;liveDot(123,18,t,arLive('two'));
   X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(89,15,38,1,'#4fd8ff');R(89,44,38,1,'#4fd8ff');R(88,16,1,28,'#4fd8ff');R(127,16,1,28,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
 }
 function arScreen(k,x,y,t){   // 16 x 13 pixels of the game, always running
@@ -261,5 +258,5 @@ function renderArcade(t){
   for(let i=0;i<14;i++){const s=Math.sin(t*1.7+i*2.1);if(s>.7){const x=(i*37+11)%RW,y=WALL+20+(i*61)%(RH-WALL-40);R(x,y,1,1,['#ffffff','#ffd1ea','#bfefff'][i%3]);if(s>.93){R(x-1,y,1,1,'#7fdcff');R(x+1,y,1,1,'#7fdcff');R(x,y-1,1,1,'#7fdcff');R(x,y+1,1,1,'#7fdcff');}}}
   g.restore();
 }
-window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:AR_M.map(m=>m.k)}:null;   // automated checks
-window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:k==='claw'?[24,180]:null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two']}:null;   // automated checks
+window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:k==='claw'?[24,180]:k==='two'?[108,30]:null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};

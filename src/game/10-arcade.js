@@ -17,7 +17,7 @@ function arcFit(){
   arcX.setTransform(k,0,0,k,0,0);arcX.imageSmoothingEnabled=false;
 }
 addEventListener('resize',()=>{if(arcM.classList.contains('show')){arcFit();if(arcK)arcDraw();}});
-const arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
+const arcSub=document.getElementById('arcSub'),arcTitle=document.getElementById('arcT'),arcLive=document.getElementById('arcLive'),arcBoard=document.getElementById('arcBoard'),arcGo=document.getElementById('arcGo'),arcMsg=document.getElementById('arcMsg');
 arcX.imageSmoothingEnabled=false;
 
 /* ---------- my bests ---------- */
@@ -95,19 +95,22 @@ function arcPres(over){if(!room)return;const now=performance.now();if(!over&&now
   const a=arcK&&arcState!=='idle'?{g:arcK,s:arcScore,n:str(me().name||'',14),o:over?1:0}:null;try{const pr=room.presence({arc:a});if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 function openArcade(k){
   arcK=k;arcG=ARC_GAMES[k];arcState='idle';arcScore=0;arcTitle.textContent=ARC[k].n;arcMsg.textContent='';
-  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();arcDraw();arcBoardPaint();
+  arcGo.textContent='Start';arcGo.hidden=false;arcM.classList.add('show');arcFit();arcG.reset();
+  arcSub.textContent=arcG.sub||'Leaderboard among friends';arcBoard.dataset.k='';if(arcG.opened)arcG.opened();   // a game may bring its own list and button
+  arcDraw();arcBoardPaint();
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
 function arcStart(){Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
 function arcOver(){
+  if(arcG.finish){arcState='over';arcPres(true);arcG.finish();arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);return;}   // a puzzle with its own result
   arcState='over';arcPres(true);try{if(!arcG.quiet)Sfx.splash&&Sfx.splash();}catch(e){}
   const rec=arcRecord(arcK,arcScore),c=arcCoins(arcScore);
   arcMsg.textContent=(rec?'New record: '+arcScore+'!':'Score: '+arcScore)+(c?'  +'+c+' coins':'');
   arcGo.textContent='Again';arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);
 }
 function arcBoardPaint(){
-  if(!arcK)return;const L=[{n:'You',s:arcBest(arcK),me:true}];
+  if(!arcK)return;if(arcG&&arcG.board){arcG.board();return;}const L=[{n:'You',s:arcBest(arcK),me:true}];
   for(const id in arcFB){const s=arcFB[id].best[arcK];if(s)L.push({n:arcName(id),s});}
   L.sort((a,b)=>b.s-a.s);arcBoard.innerHTML='';
   const live=arcLivePeers(arcK);
@@ -121,14 +124,16 @@ setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
 /* ---------- input ---------- */
 // arcHold: pressed right now (mouse, finger or space), for games where you hold instead of tap
 let arcPtr=null,arcHold=false;
-arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const r=arcCv.getBoundingClientRect();arcPtr=(e.clientX-r.left)/r.width*ARC_W;
-  if(arcState!=='play'){if(arcState==='idle'||arcState==='over')arcStart();return;}arcG.tap&&arcG.tap(arcPtr);});
-['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;}));addEventListener('blur',()=>{arcHold=false;});
+function arcXY(e){const r=arcCv.getBoundingClientRect(),cl=arcCv.clientLeft||0,k=(r.width-2*cl)/ARC_W||1;return [(e.clientX-r.left-cl)/k,(e.clientY-r.top-cl)/k];}
+arcCv.addEventListener('pointerdown',e=>{e.preventDefault();arcHold=true;const [x,y]=arcXY(e);arcPtr=x;
+  if(arcState!=='play'){if(arcState==='idle'||arcState==='over')arcStart();return;}arcG.tap&&arcG.tap(x,y);});
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{arcHold=false;if(arcG&&arcG.up&&arcState==='play')arcG.up();}));addEventListener('blur',()=>{arcHold=false;});
 arcCv.addEventListener('contextmenu',e=>e.preventDefault());
-arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const r=arcCv.getBoundingClientRect();arcPtr=(e.clientX-r.left)/r.width*ARC_W;arcG.aim&&arcG.aim(arcPtr);});
+arcCv.addEventListener('pointermove',e=>{if(arcState!=='play')return;const [x,y]=arcXY(e);arcPtr=x;arcG.aim&&arcG.aim(x);arcG.move&&arcG.move(x,y);});
 const arcKeys={};
 addEventListener('keydown',e=>{if(!arcM.classList.contains('show'))return;
   if(e.key==='Escape'){arcClose();return;}
+  if(arcState==='play'&&arcG&&arcG.key&&arcG.key(e)){e.preventDefault();return;}   // a game with its own keys (arrows, undo)
   if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();arcHold=true;if(e.repeat&&arcG&&arcG.ownHud)return;if(arcState==='play')arcG.tap&&arcG.tap();else if(document.activeElement!==arcGo)arcStart();}
   arcKeys[e.key]=true;});
 addEventListener('keyup',e=>{arcKeys[e.key]=false;if(e.key===' '||e.key==='ArrowUp'||e.key==='w')arcHold=false;});

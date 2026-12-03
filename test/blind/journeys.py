@@ -933,6 +933,66 @@ def safety(pw, chk, device):
         c.close()
 
 
+# --- Twofold: the daily number puzzle on the arcade wall (drag, tap, keys, undo, hint, solve, today's list) ----------
+def twofold(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    T = lambda: pg.evaluate("()=>window.__tf()")
+    cell = lambda i: tuple(pg.evaluate(f"()=>window.__tfCell({i})"))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        chk("the arcade has a Twofold screen on the wall", goto_arcade(c) and "two" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
+        c.point(*pg.evaluate("()=>window.__arcSpot('two')"))
+        opened = wait_text_fn(pg, lambda: (T() or {}).get("open") and seen(pg.locator("#arcM")), 9000)
+        chk(("tap" if c.mobile else "click") + " the wall screen: you walk over and Twofold opens", opened)
+        if not opened: return
+        chk("the list beside it is today's, among friends", "Today" in pg.locator("#arcSub").inner_text())
+        go = pg.locator("#arcGo"); label = go.inner_text().strip()
+        chk("it starts with a Start button (or Play again when today's board is already solved)", label in ("Start", "Play again", "Go on"), label)
+        c.press(go); pg.wait_for_timeout(500)
+        st = T(); chk("Start shows a full board and the clock runs", st["st"] == "play" and st["left"] == st["cells"] and st["cells"] >= 9, str(st))
+        sol = pg.evaluate("()=>window.__tfSol()") or []
+        chk("today's board can be cleared", len(sol) == st["cells"] - 1, str(len(sol)))
+        if not sol: return
+        # the first move: drag the number onto its twin (mouse) or tap one and then the other (finger)
+        i, j = sol[0]
+        if c.mobile:
+            c.point(*cell(i)); pg.wait_for_timeout(150); c.point(*cell(j))
+        else:
+            x0, y0 = cell(i); x1, y1 = cell(j)
+            pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, steps=4); pg.mouse.move(x1, y1, steps=4); pg.mouse.up()
+        pg.wait_for_timeout(300); st = T()
+        chk(("tap a number, then its twin" if c.mobile else "drag a number onto its twin") + ": they add up into one", st["left"] == st["cells"] - 1 and st["b"][i] == 0, str(st["b"]))
+        c.point(*pg.evaluate("()=>window.__tfBtn('undo')")); pg.wait_for_timeout(300); st = T()
+        chk("Undo puts both numbers back", st["left"] == st["cells"] and st["undos"] == 1, str(st))
+        c.point(*pg.evaluate("()=>window.__tfBtn('hint')")); pg.wait_for_timeout(300)
+        chk("Hint counts as a hint", T()["hints"] == 1)
+        for n, (i, j) in enumerate(sol):
+            if not c.mobile and n == 1:
+                # with the keys: arrows move the frame, space picks the number up, an arrow drops it on its twin
+                C = T()["C"]
+                for _ in range(8):
+                    cur = T()["cur"]
+                    if cur == i: break
+                    k = "ArrowDown" if cur // C < i // C else "ArrowUp" if cur // C > i // C else "ArrowRight" if cur % C < i % C else "ArrowLeft"
+                    pg.keyboard.press(k); pg.wait_for_timeout(40)
+                pg.keyboard.press("Space"); pg.wait_for_timeout(60)
+                pg.keyboard.press("ArrowRight" if j == i + 1 else "ArrowLeft" if j == i - 1 else "ArrowDown" if j > i else "ArrowUp")
+                pg.wait_for_timeout(200)
+                chk("the keys work too (arrows, space, arrow)", T()["left"] == T()["cells"] - 2, str(T()["b"]))
+                continue
+            c.point(*cell(i)); pg.wait_for_timeout(120); c.point(*cell(j)); pg.wait_for_timeout(180)
+        done = wait_text_fn(pg, lambda: T()["st"] == "over", 6000)
+        chk("one number left: solved", done and T()["left"] == 1, str(T()))
+        msg = pg.locator("#arcMsg").inner_text()
+        chk("it says your time (or that it was a practice round)", re.search(r"Solved in \d+:\d\d|Practice round", msg) is not None, msg)
+        mine = T()["mine"]
+        chk("today's result is kept with a streak", bool(mine["d"]) and mine["s"] >= 1 and mine["t"] >= 1, str(mine))
+        chk("you are on today's list with your time", seen(pg.locator("#arcBoard li.me", has_text=re.compile(r"\d:\d\d"))))
+        chk("the button now says Play again", go.inner_text().strip() == "Play again")
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -971,5 +1031,7 @@ JOURNEYS = [
     ("P safety", safety, PHONE),
     ("P toys", toys, PHONE),
     ("D kitchen", kitchen, DESKTOP),
+    ("D twofold", twofold, DESKTOP),
+    ("P twofold", twofold, PHONE),
     ("P kitchen", kitchen, PHONE),
 ]

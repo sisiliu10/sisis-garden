@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Twofold, das tägliche Zahlenrätsel)
+- Sisi wollte „dieses LinkedIn-Game“ (Sumbreak). Eigenes Spiel mit eigenem Namen und Pixel-Look: **Twofold** (`10-twofold.js`), keine Kopie von Grafik oder Texten.
+- Regel: Zahl auf die gleiche Zahl direkt daneben ziehen (oben, unten, links, rechts), sie addieren sich, das neue Feld liegt da, wo man sie abgelegt hat, das alte Feld bleibt für immer leer. Ziel: eine Zahl übrig.
+- Jeden Tag ein Brett, für alle gleich (Seed aus dem lokalen Datum, Nr. 1 = 3.12.2026). Größe nach Wochentag: Mo 3×3, Di 3×4, Mi 3×5, Do 4×4, Fr 3×4, Sa/So 4×4. Das Brett wird rückwärts aus einer Zahl durch Teilen gebaut (immer lösbar), aus 40 Versuchen das mit den meisten verschiedenen Zahlen.
+- Bedienung: ziehen oder antippen (erst Zahl, dann Zwilling), Tastatur: Pfeile, Leertaste, Pfeil; Z = Undo, H = Hint. Hint zeigt den nächsten Zug eines Lösungswegs (Solver mit Abbruch, wenn zwei Gruppen getrennt sind) oder „Undo N moves“, wenn das Brett nicht mehr aufgeht.
+- Zeit läuft weiter, wenn man das Fenster schließt und wiederkommt („Go on“), damit Vorschauen nichts bringt. Gelöst: Zeit, Hints, Serie in `gardens/<uid>/x/twofold` (Freunde lesen es für die Tagesliste), 10 Münzen beim ersten Lösen am Tag, danach „Play again“ als Übung.
+- Ort: der große Bildschirm an der Arcade-Wand zeigt das heutige Brett (gelöst: goldener Haken); auch im Spielemenü. Arcade-Rahmen hat neue Haken: `tap(x,y)`, `move`, `up`, `key`, `finish`, `board`, `opened`, `sub`.
+- Journey „twofold“ (D/P).
+
 ## 3. Dez 2026 (Melden und Blockieren)
 - Für den App Store (Guideline 1.2): neues Modul `12-safety.js`.
 - Melden: Spieler antippen (neue zweite Zeile „Report“, „Block“ im Aktionsmenü), „⋯“ an jeder fremden Chatzeile, „Report“/„Block“ auf der Freundebuch-Seite einer Person. Formular mit Grund (wrote, name, behave, garden, else), optionaler Notiz, „Also block“ (vorausgewählt).
