@@ -3474,7 +3474,7 @@ const AR_CLAW={x:24,y:202},AR_VEND={x:192,y:202};
 const ARH=320;
 const AR_PIN=[{x:22,y:262,c:'#ff5fa8'},{x:46,y:262,c:'#4fd8ff'}],AR_SOFA={x:36,y:304},AR_SEATS=[[20,300],[36,300],[52,300]];
 const AR_DANCE={x:180,y:246},AR_PAD_Y=264,AR_PLANTS=[[74,308],[198,306]];
-ACOL.push([10,236,58,262],[8,284,64,302],[67,296,81,309],[160,214,200,246],[190,292,206,307]);
+ACOL.push([10,236,58,262],[8,284,64,302],[68,298,80,307],[160,214,200,246],[190,292,206,307]);
 function arcadeBlocked(x,y){
   if(y>ARH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<84)return true;
@@ -3490,7 +3490,7 @@ const AOBJ=[
   {x:48,y:192,get label(){return claw.ph==='idle'?'Claw machine':'…';},act:()=>clawTry(),box:[8,150,40,204]},
   {x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   ...AR_PIN.map((p,i)=>({x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
-  {k:'sofa',x:AR_SOFA.x,y:AR_SOFA.y+5,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
+  {k:'sofa',x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
   {k:'dance',x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[158,206,202,272]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
 ];
@@ -3501,8 +3501,27 @@ function roomGo(blocked,stops,tx,ty,cb){
     if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
   av.target={x:tx,y:ty,onArrive:cb};
 }
-const AR_STOPS=[[106,182],[60,182],[152,182],[40,124],[106,96],[150,104],[176,140],[30,130],[106,196],[92,140],[124,150],[106,240],[106,280],[80,276],[140,276],[106,310],[60,224]];
-const aGo=(x,y,cb)=>roomGo(arcadeBlocked,AR_STOPS,x,y,cb);
+const AR_STOPS=[[106,182],[60,182],[152,182],[40,124],[106,96],[150,104],[176,140],[30,130],[106,196],[92,140],[124,150],[106,240],[106,280],[80,276],[140,276],[106,313],[60,224]];
+// in the hall: a real path (search on a 4 px grid, then straightened), keeping a pixel or two from every edge,
+// because the lower half has more things standing close together than one stop in between can get round
+function aGo(tx,ty,cb){
+  const C=4,x0=8,y0=86,nx=Math.ceil((RW-16)/C)+1,ny=Math.ceil((ARH-2-y0)/C)+1,blk=arcadeBlocked;
+  const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
+  const ok=(x,y)=>!blk(x,y)&&!blk(x-2,y)&&!blk(x+2,y)&&!blk(x,y-2)&&!blk(x,y+2);
+  const clear=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!ok(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
+  const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
+  if(clear(av.x,av.y,tx,ty)){done();return;}
+  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false;
+  for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
+    for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
+      if(!(a===ti&&b===tj)&&!ok(...P(a,b)))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
+  if(!found){roomGo(arcadeBlocked,AR_STOPS,tx,ty,cb);return;}
+  const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
+  const pts=[];let fx=av.x,fy=av.y,i=0;
+  while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
+  const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
+  step(0);
+}
 function enterArcade(){hroom=2;kSeat=null;napping=false;deskSit=false;aSeat=null;aDance=false;av.x=RW/2;av.y=ARH-4;av.back=true;av.target={x:RW/2,y:ARH-30};lastPres='';camR=-1;setPrompt(null);try{Sfx.door(.4);}catch(e){}}
 function arcadePointer(lx,ly){
   for(const o of AOBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -3517,9 +3536,9 @@ function aSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='h
 function aSit(){
   const tk=aSeatsTaken(),free=[0,1,2].filter(i=>!tk.has(i)).sort((a,b)=>Math.abs(AR_SEATS[a][0]-av.x)-Math.abs(AR_SEATS[b][0]-av.x));
   if(!free.length){try{Sfx.err();}catch(e){}return;}const i=free[0];
-  aGo(AR_SEATS[i][0],AR_SOFA.y+6,()=>{if(aSeatsTaken().has(i))return;aSeat=i;av.x=AR_SEATS[i][0];av.y=AR_SEATS[i][1];av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});
+  aGo(AR_SEATS[i][0],AR_SOFA.y+9,()=>{if(aSeatsTaken().has(i))return;aSeat=i;av.x=AR_SEATS[i][0];av.y=AR_SEATS[i][1];av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});
 }
-function aStand(){if(aSeat===null)return;av.x=AR_SEATS[aSeat][0];av.y=AR_SOFA.y+6;aSeat=null;lastPres='';}
+function aStand(){if(aSeat===null)return;av.x=AR_SEATS[aSeat][0];av.y=AR_SOFA.y+9;aSeat=null;lastPres='';}
 function aDanceGo(){aGo(AR_DANCE.x,AR_PAD_Y,()=>{aDance=true;av.x=AR_DANCE.x;av.y=AR_PAD_Y;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.hop();}catch(e){}});}
 function aDanceStop(){if(!aDance)return;aDance=false;lastPres='';}
 // a dancer: a little hop on every beat, turning left, front, right, front
@@ -3596,9 +3615,9 @@ const AR_ICONS={
   planet:glyphPts(['....###....','...#...#...','#.#.....#.#','.#########.','..#.....#..','...#...#...','....###....'])};
 function drawArcadeWall(t){
   R(0,0,RW,WALL+30,'#221a42');for(let x=0;x<RW;x+=16)R(x,0,1,WALL+30,'#2a2150');
-  // string lights along the top, across the whole screen
+  // string lights along the top
   const m4=n=>((n%4)+4)%4;
-  for(let x=4-Math.ceil((RX+8)/8)*8;x<W-RX+8;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
   // the big sign and neon pictures above the cabinets
   let lx=88;'ARCADE'.split('').forEach((ch,i)=>{neonPx(glyphPts(AR_FONT[ch]),lx+i*7,6,'#ff4fa8',t,i*.7);});
@@ -3732,71 +3751,30 @@ function drawPodium(t){const {x,y}=AR_POD,bl=Math.floor(t*4);
 // the hall's wall (above y 84) and floor in rings around the room, each ring one step darker; the room itself is ring 0.
 // The rings start right at the room's edge, so there is no border line, and fade into the dark further out.
 const AH_N=10,AH_STEP=12;
-// the carpet: dark, with small neon shapes like in an old arcade; one 32 x 32 tile, laid over the whole floor
-let arCarpetC=null;
-function arCarpet(){
-  if(arCarpetC)return arCarpetC;const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
-  const base='#1b1338',P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);},pts=(a,b,col,L)=>{const cc=mix(col,base,.5);L.forEach(([u,v])=>P(a+u,b+v,1,1,cc));};
-  P(0,0,40,40,base);
-  [[3,13],[15,9],[36,4],[21,17],[11,37],[33,25],[18,29],[1,24]].forEach(([u,v])=>P(u,v,1,1,'#251b4a'));
-  pts(3,4,'#e0428a',[[0,2],[1,1],[2,0],[3,1],[4,2],[5,1],[6,0]]);                               // a pink zigzag
-  pts(24,3,'#3ab8e0',[[1,0],[2,0],[3,0],[0,1],[4,1],[0,2],[4,2],[0,3],[4,3],[1,4],[2,4],[3,4]]);   // a cyan ring
-  pts(10,22,'#e0c040',[[2,0],[1,1],[3,1],[0,2],[1,2],[2,2],[3,2],[4,2]]);                        // a yellow triangle
-  pts(32,15,'#9a6ae8',[[1,0],[0,1],[1,1],[2,1],[1,2]]);                                          // a violet plus
-  pts(27,31,'#58c070',[[0,1],[1,0],[2,1],[3,2],[4,1],[5,0]]);                                    // a green squiggle
-  pts(4,33,'#e07a40',[[0,0],[1,0],[0,1],[1,1]]);                                                 // an orange dot
-  return arCarpetC=c;
-}
+// the floor: dark and calm, large tiles you only just see (Sisi, 3 Dec: the patterned carpet was too busy)
+const AR_FLOOR='#17132e',AR_TILE='#1b1636';
 // wall and carpet run across the whole screen; outside the hall they get darker in many small steps, so no edge shows
 function arcadeHall(){
   const L=-RX-2,T=-RY-2,Rt=W-RX+2,B=H-RY+2,top=WALL+30;
   R(L,T,Rt-L,top-T,'#221a42');for(let x=Math.ceil(L/16)*16;x<Rt;x+=16)R(x,T,1,top-T,'#2a2150');
-  const cp=arCarpet();for(let y=top;y<B;y+=40)for(let x=Math.floor(L/40)*40;x<Rt;x+=40)g.drawImage(cp,x,y);
+  R(L,top,Rt-L,B-top,AR_FLOOR);for(let y=top+24;y<B;y+=24)R(L,y,Rt-L,1,AR_TILE);for(let x=Math.ceil(L/24)*24;x<Rt;x+=24)R(x,top,1,B-top,AR_TILE);
   R(L,top,Rt-L,1,'#120d26');
   g.fillStyle='rgba(8,5,18,.13)';
   for(let k=0;k<AH_N;k++){const e=AH_STEP*k;g.beginPath();g.rect(L,T,Rt-L,B-T);g.rect(-e,-e,RW+2*e,ARH+2*e);g.fill('evenodd');}
 }
-// above the wall: the hall is high. Under the ceiling a lighting truss with spot lamps; on the upper wall a big neon PLAY,
-// a neon joystick and a gamepad, speakers in the corners; lower down a disco ball and two neon tubes hang on wires.
-// How much of it shows depends on the screen (phones see more of the high wall); nothing up there is needed to play.
+// above the wall: the hall is high. How much of the upper wall shows depends on the screen (phones see more); nothing up
+// there is needed to play, so it only carries one neon sign.
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
-const AR_JOY=glyphPts(['...###...','..#####..','...###...','....#....','....#....','....#....','.#######.','#.......#','#..#..#.#','.#######.']);
-const AR_PAD=glyphPts(['..#######..','.#.......#.','#..#....#..#','#.###..#.#.#','#..#....#..#','#.........#','.#..###..#.','..##...##..']);
 function neonBig(pts,x,y,c,t,ph){   // a neon tube twice as thick: each point 2 x 2
   const fl=(Math.sin(t*17+ph)>.985)?.35:1;
   X.globalCompositeOperation='lighter';X.globalAlpha=.2*fl;pts.forEach(([a,b])=>R(x+a*2-1,y+b*2-1,4,4,c));X.globalCompositeOperation='source-over';
   X.globalAlpha=.9*fl;pts.forEach(([a,b])=>R(x+a*2,y+b*2,2,2,c));X.globalAlpha=.6*fl;pts.forEach(([a,b],k)=>{if(k%3===0)R(x+a*2,y+b*2,1,1,'#ffffff');});X.globalAlpha=1;}
 function drawCeiling(t){
-  // the room's y of the top buttons' lower edge: the truss sits just below them, the neon signs halfway down to the tubes
-  const bar=Math.ceil(56/S)-RY,TR=Math.min(-44,bar-2),L=-RX-2,Rt=W-RX+2,big=bar<-64,yP=Math.round((bar-34)/2)-7;
-  // the truss: two rails with a zigzag between, across the whole screen, and spot lamps hanging from it
-  R(L,TR,Rt-L,1,'#4a4070');R(L,TR+5,Rt-L,1,'#4a4070');for(let x=Math.floor(L/6)*6;x<Rt;x+=6){R(x,TR+1,1,1,'#3a3058');R(x+1,TR+2,1,1,'#3a3058');R(x+2,TR+3,1,1,'#3a3058');R(x+3,TR+4,1,1,'#3a3058');}
-  [20,64,148,192].forEach((x,i)=>{const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][(i+Math.floor(t/2.5))%4];R(x,TR+6,1,3,'#5a5a76');R(x-2,TR+9,5,5,'#1a1530');R(x-2,TR+9,5,1,'#3a3058');
-    X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(x-2,TR+14,5,3,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;R(x-1,TR+13,3,1,c);});
-  // speakers hanging in the corners
-  if(big)[[12,yP+22],[RW-12,yP+22]].forEach(([x,y])=>{R(x,TR+6,1,y-14-TR-6,'#3a3058');R(x-6,y-14,13,18,'#0a0816');R(x-5,y-13,11,16,'#1a1530');
-    const pump=Math.floor(t*4)%2;disc(x,y-8,2+pump,'#2a2048');disc(x,y,3,'#2a2048');R(x,y-8,1,1,'#6a6ab0');R(x,y,1,1,'#6a6ab0');});
-  // the big neon PLAY in the middle of the upper wall, a joystick on the left, a gamepad on the right
-  const word='PLAY',cw=12,x0=Math.round(RW/2-(word.length*cw-2)/2);
-  if(big){[...word].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),x0+i*cw,yP,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
-    neonBig(AR_JOY,24,yP-3,'#b78bff',t,2.2);neonBig(AR_PAD,166,yP-1,'#4fd8ff',t,3.7);}
-  // the disco ball and two neon tubes, hanging from the truss
-  const bx=RW/2,by=-26;R(bx,TR+6,1,by-5-TR-6,'#4a4068');
-  X.globalCompositeOperation='lighter';X.globalAlpha=.1;disc(bx,by,11,'#bfefff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
-  disc(bx,by,6,'#2a2430');disc(bx,by,5,'#9aa0b8');
-  for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){if(a*a+b*b>22)continue;const f=(Math.floor((a+t*6)/2)+Math.floor(b/2))%2===0;
-    if(f)R(bx+a,by+b,1,1,(a+b+Math.floor(t*5))%5===0?'#ffffff':'#d0d6e6');}
-  R(bx-2,by-6,5,1,'#5a5a76');R(bx-1,by-7,3,1,'#5a5a76');
-  [[34,-12,'#ff5fa8'],[178,-12,'#4fd8ff']].forEach(([x,y,c],i)=>{R(x-11,TR+6,1,y-TR-6,'#3a3058');R(x+11,TR+6,1,y-TR-6,'#3a3058');R(x-13,y-1,27,3,'#2a2048');
-    const fl=Math.sin(t*19+i*5)>.97?.4:1;X.globalCompositeOperation='lighter';X.globalAlpha=.2*fl;R(x-14,y-3,29,7,c);X.globalCompositeOperation='source-over';X.globalAlpha=fl;R(x-12,y,25,1,c);X.globalAlpha=.7*fl;R(x-12,y,25,1,'#ffffff');X.globalAlpha=1;R(x-12,y,25,1,c);});
-}
-// the disco ball's light: little colored spots wandering over the wall and the carpet
-function drawDiscoSpots(t){
-  X.globalCompositeOperation='lighter';
-  for(let i=0;i<18;i++){const a=i*2.39+t*(.22+(i%3)*.05),rx=70+(i*29)%60,ry=60+(i*17)%70,x=Math.round(RW/2+Math.cos(a)*rx),y=Math.round(150+Math.sin(a*1.3)*ry);
-    X.globalAlpha=.32;R(x,y,2,2,['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a','#b78bff'][i%5]);X.globalAlpha=.12;R(x-1,y-1,4,4,['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a','#b78bff'][i%5]);}
-  X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  // the room's y of the top buttons' lower edge; where the wall above the room shows, one big neon PLAY sits halfway up it
+  const bar=Math.ceil(56/S)-RY;if(bar>-40)return;
+  const word='PLAY',cw=12,x0=Math.round(RW/2-(word.length*cw-2)/2),yP=Math.round(bar/2)-7;
+  [...word].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),x0+i*cw,yP,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
 }
 // pinball: the backbox stands up at the far end, the glass playfield with three bumpers slopes toward you
 function drawPinball(i,t,live){const P=AR_PIN[i],x=P.x,y=P.y,c=P.c,st=pin[i],on=st.on>0;
@@ -3873,8 +3851,6 @@ function renderArcade(t){
     else if(p.dn)list.push({y:p.y,d:()=>drawDancer(p.x,p.y,p.look,t+.13,bl)});
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
-  drawDiscoSpots(t);
-  for(let i=0;i<14;i++){const s=Math.sin(t*1.7+i*2.1);if(s>.7){const x=(i*37+11)%RW,y=WALL+20+(i*61)%(ARH-WALL-40);R(x,y,1,1,['#ffffff','#ffd1ea','#bfefff'][i%3]);if(s>.93){R(x-1,y,1,1,'#7fdcff');R(x+1,y,1,1,'#7fdcff');R(x,y-1,1,1,'#7fdcff');R(x,y+1,1,1,'#7fdcff');}}}
   g.restore();
 }
 window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,dance:aDance,pin:pin.map(p=>p.on>0)}:null;   // automated checks
@@ -15219,7 +15195,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796306903"></script>
+<script src="config.js?v=1796309169"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15250,7 +15226,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '03.12. 15:08';
+  const BUILD = '03.12. 15:46';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -15930,7 +15906,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 15:08';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 15:46';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

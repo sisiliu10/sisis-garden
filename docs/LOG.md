@@ -2,6 +2,10 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Arcade-Halle ruhiger)
+- Sisi: „zu messy“. Aufgeräumt, sie hat diese ruhige Version gewählt: dunkler Boden mit kaum sichtbaren großen Kacheln (24 px) statt Neon-Teppich; auf der hohen Wand nur noch ein Neon „PLAY“ (nur wo die Wand zu sehen ist). Weg sind Lichttraverse, Spots, Lautsprecher, Joystick, Gamepad, Discokugel samt Lichtpunkten, Neonröhren und das Glitzern auf dem Boden; die Lichterkette läuft wieder nur über den Raum.
+- Laufen in der Halle: echte Wegsuche (4-px-Raster, 2 px Abstand zu allem) statt eines Zwischenstopps, weil man unten am Sofa hängen blieb.
+
 ## 3. Dez 2026 (Arcade-Halle als richtiger großer Raum)
 - Sisi: „ähnlich wie Garten, wirklich wie ein Raum, nicht nur die Karo-Dinger verlängern, Fläche oben und unten nutzen“.
 - Die Halle ist jetzt 212 × 320 statt 212 × 212 (`ARH`). Ihre Vorderkante sitzt direkt über den Knöpfen unten, darüber die hohe Wand; wo der Bildschirm zu kurz ist (Desktop, Handy quer), folgt die Ansicht der Figur (`roomOrigin`).
