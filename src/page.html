@@ -154,6 +154,19 @@
     <canvas id="stillGrass" width="160" height="12" aria-hidden="true"></canvas>
   </div>
 </div>
+<div class="modal" id="pinM">
+  <div class="askp pinp" role="dialog" aria-labelledby="pinT">
+    <div class="askt" id="pinT">Pinboard</div>
+    <div class="pinwrite" id="pinWrite" hidden>
+      <textarea id="pinTxt" maxlength="140" rows="3" placeholder="Leave a note…" aria-label="Your note"></textarea>
+      <div class="pinrow"><div class="pincols" id="pinCols"></div><button class="btn" id="pinDel" type="button" hidden>Take back</button><button class="btn dark" id="pinGo" type="button">Pin it</button></div>
+      <div class="pinhint" id="pinHint" aria-live="polite"></div>
+    </div>
+    <div class="pinlist" id="pinList"></div>
+    <div class="pinempty" id="pinEmpty" hidden></div>
+    <button class="gclose" id="pinX" type="button">Close</button>
+  </div>
+</div>
 <div class="modal" id="boothM">
   <div class="arcp" role="dialog" aria-labelledby="boT">
     <div class="arctop"><div class="arct" id="boT">Photo Booth</div><button class="gclose arcx" id="boX" type="button">Leave</button></div>

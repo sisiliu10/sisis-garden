@@ -89,7 +89,10 @@
     }
    ],
    "notes": {},
-   "logs": {}
+   "logs": {},
+   "fr": [
+    "uid-andre"
+   ]
   }
  },
  "data/users/b813b566-08f0-40c8-b392-6cc38a770940/garden": {
@@ -178,7 +181,10 @@
    "notes": {
     "p0": "SECRET NOTE"
    },
-   "logs": {}
+   "logs": {},
+   "fr": [
+    "uid-andre"
+   ]
   }
  },
  "gardens/b813b566-08f0-40c8-b392-6cc38a770940/x/books": {
@@ -233,7 +239,10 @@
    "skills": [],
    "todos": [],
    "notes": {},
-   "logs": {}
+   "logs": {},
+   "fr": [
+    "b813b566-08f0-40c8-b392-6cc38a770940"
+   ]
   }
  },
  "_now": 1795453066773,

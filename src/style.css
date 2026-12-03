@@ -1430,3 +1430,17 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .bobtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .boout{margin-top:10px}.boout[hidden]{display:none}.boout img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0}
 .bonote{font-size:12px;color:#9a8ab8;margin-top:10px}
+/* the pinboard: notes on cork, no rotation so the text stays sharp */
+#pinM .pinp{width:min(480px,100%)}
+.pinwrite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.3;padding:8px 10px;border:2px solid var(--ink);background:#fffdf7;color:var(--ink);resize:none}
+.pinrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.pinrow .btn{margin:0;width:auto;padding:7px 14px}
+.pincols{display:flex;gap:6px;flex:1 0 100%}.pincol{width:24px;height:24px;border:2px solid var(--ink);padding:0;cursor:pointer}.pincol.on{box-shadow:0 0 0 2px #fffdf7,0 0 0 4px var(--ink)}
+.pinhint{font-size:13px;color:#6a5f7a;min-height:1.2em;margin-top:6px}
+.pinlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px;padding:14px;background:#c99a62;border:3px solid #8a5a34}
+.pinlist:empty{display:none}
+.pinnote{position:relative;padding:14px 10px 8px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.5);color:var(--ink);text-align:left}
+.pinnote p{margin:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.pinpin{position:absolute;top:-5px;left:50%;margin-left:-5px;width:10px;height:10px;background:#e8506c;border:2px solid var(--ink)}
+.pinby{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px;opacity:.75}
+.pinacts{display:flex;gap:10px;margin-top:6px}.pinacts button{background:none;border:0;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:var(--ink);cursor:pointer;opacity:.7}
+.pinempty{margin-top:12px;font-size:14px;color:#6a5f7a}

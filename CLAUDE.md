@@ -66,6 +66,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - The sentence „Nichts wächst hier, weil man daran zieht. Es wächst, weil man regelmäßig gießt." stays as is.
 - Visitors are read-only everywhere. Exception (Sisi's wish): signed-in guests may grill fish from the
   host's bucket; they write only their own row `gardens/<guest>/x/fg-<host>`, the host's bucket subtracts it.
+  Second exception (Sisi, 3 Dec 2026): signed-in friends pin one note on the host's pinboard in the cottage; they write only
+  their own row `gardens/<guest>/x/pin-<host>` (public-readable, like a guestbook). Only notes from the host's friends show,
+  never from blocked people; the host takes notes down via `gardens/<host>/x/pinhide` or reports them.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction gets its own small line.
 - Never too much text at once: `gxSay` cuts texts into pages of about 150 characters (at most 2 short
   paragraphs); the player reads on with a tap or space, and timers wait until everything is read. Write

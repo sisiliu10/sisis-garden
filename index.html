@@ -1446,6 +1446,20 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .bobtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .boout{margin-top:10px}.boout[hidden]{display:none}.boout img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0}
 .bonote{font-size:12px;color:#9a8ab8;margin-top:10px}
+/* the pinboard: notes on cork, no rotation so the text stays sharp */
+#pinM .pinp{width:min(480px,100%)}
+.pinwrite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.3;padding:8px 10px;border:2px solid var(--ink);background:#fffdf7;color:var(--ink);resize:none}
+.pinrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.pinrow .btn{margin:0;width:auto;padding:7px 14px}
+.pincols{display:flex;gap:6px;flex:1 0 100%}.pincol{width:24px;height:24px;border:2px solid var(--ink);padding:0;cursor:pointer}.pincol.on{box-shadow:0 0 0 2px #fffdf7,0 0 0 4px var(--ink)}
+.pinhint{font-size:13px;color:#6a5f7a;min-height:1.2em;margin-top:6px}
+.pinlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px;padding:14px;background:#c99a62;border:3px solid #8a5a34}
+.pinlist:empty{display:none}
+.pinnote{position:relative;padding:14px 10px 8px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.5);color:var(--ink);text-align:left}
+.pinnote p{margin:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.pinpin{position:absolute;top:-5px;left:50%;margin-left:-5px;width:10px;height:10px;background:#e8506c;border:2px solid var(--ink)}
+.pinby{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px;opacity:.75}
+.pinacts{display:flex;gap:10px;margin-top:6px}.pinacts button{background:none;border:0;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:var(--ink);cursor:pointer;opacity:.7}
+.pinempty{margin-top:12px;font-size:14px;color:#6a5f7a}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -1583,6 +1597,19 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
       <button class="gopt" id="stillNo" type="button"><span class="gn">No, let it go</span><span class="gs" id="stillNoS">Goes on the compost and stays visible there</span></button>
     </div>
     <canvas id="stillGrass" width="160" height="12" aria-hidden="true"></canvas>
+  </div>
+</div>
+<div class="modal" id="pinM">
+  <div class="askp pinp" role="dialog" aria-labelledby="pinT">
+    <div class="askt" id="pinT">Pinboard</div>
+    <div class="pinwrite" id="pinWrite" hidden>
+      <textarea id="pinTxt" maxlength="140" rows="3" placeholder="Leave a note…" aria-label="Your note"></textarea>
+      <div class="pinrow"><div class="pincols" id="pinCols"></div><button class="btn" id="pinDel" type="button" hidden>Take back</button><button class="btn dark" id="pinGo" type="button">Pin it</button></div>
+      <div class="pinhint" id="pinHint" aria-live="polite"></div>
+    </div>
+    <div class="pinlist" id="pinList"></div>
+    <div class="pinempty" id="pinEmpty" hidden></div>
+    <button class="gclose" id="pinX" type="button">Close</button>
   </div>
 </div>
 <div class="modal" id="boothM">
@@ -2648,6 +2675,8 @@ const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
 const HCOL=[[5,0,35,69],[39,0,99,77],[50,76,70,86],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
 const HOBJ=[
+  // the pinboard above the desk: friends pin a note for you (12-pinboard.js)
+  {x:107,y:68,label:'Pinboard',act:()=>openPins(),box:[78,6,110,30]},
   // the desk: sit down for a focus session (visitors still open the dashboard here; you open yours on the computer screen)
   {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
@@ -2792,8 +2821,7 @@ function renderHouse(t){
   R(119,11,2,24,'#ffffff');R(104,21,32,2,'#ffffff');R(100,37,40,2,'#e2d0ac');
   g.restore();
   if(xmasOn())drawXmasWall(t,nt);
-  // sticky notes + a small frame
-  R(80,16,5,5,'#f6d860');R(86,20,5,5,'#9fc4ef');R(82,24,5,5,'#f4a7b9');
+  drawPinboard(t);
   // rug
   {const k=rugColors(),rx=RW/2,ry=136;ell(rx,ry,36,12,k[0]);ell(rx,ry,33,10,k[1]);ell(rx,ry,22,6,k[2]);ell(rx,ry,20,5,k[3]);}
   if(hereOwns('poster'))drawPoster();
@@ -14940,6 +14968,84 @@ new MutationObserver(()=>{if(document.getElementById('help').classList.contains(
 // automated checks
 window.__blocked=u=>isBlocked(u);
 window.__fakeChat=(u,n,text)=>logChat({t:Date.now(),n:cleanText(n),text:cleanText(text),u});
+/* ================= the pinboard in the cottage (Sisi, 3 Dec 2026) =================
+   A cork board above the desk. Friends who visit (signed in) pin a sticky note with a short message for the garden's
+   keeper. Visitors are read-only elsewhere; here a guest writes only their own row gardens/<guest>/x/pin-<host>
+   (one note each, which they can change or take back), the board reads those rows. Only notes from the keeper's friends
+   show, never from someone you blocked; the keeper can take a note down (gardens/<host>/x/pinhide) or report it. */
+const PIN_MAX=140,PIN_COL=['#f6d860','#f4a7b9','#a6dc8c','#9fc4ef','#d2b8f0'];
+let pins={host:null,list:[],hide:{},at:0,busy:false},pinCol=0;
+const pinM=document.getElementById('pinM'),pinList=document.getElementById('pinList'),pinTxt=document.getElementById('pinTxt'),
+  pinGo=document.getElementById('pinGo'),pinHint=document.getElementById('pinHint'),pinWrite=document.getElementById('pinWrite'),pinCols=document.getElementById('pinCols');
+const pinHost=()=>visiting?visiting.id:myId;
+const pinSeenKey=()=>'garden-pins-seen-'+(myId||'me');
+// whose notes count on this board: the keeper's friends (and the keeper), never someone I blocked
+function pinShown(){const fr=new Set((V()&&V().fr)||[]);return pins.list.filter(n=>(fr.has(n.by)||n.by===pins.host)&&!isBlocked(n.by)&&!(pins.hide[n.by]&&pins.hide[n.by]>=n.at));}
+async function pinLoad(force){
+  const host=pinHost();if(!host||!window.__pins)return;if(!force&&pins.host===host&&Date.now()-pins.at<60000)return;
+  if(pins.busy)return;pins.busy=true;
+  try{const [list,hide]=await Promise.all([window.__pins.list(host),window.__pins.hidden(host)]);if(pinHost()!==host)return;pins={host,list:list||[],hide:hide||{},at:Date.now(),busy:false};}
+  catch(e){}finally{pins.busy=false;}
+  if(pinM.classList.contains('show'))pinPaint();
+}
+const pinUnseen=()=>!visiting&&pins.host===myId&&pinShown().some(n=>n.by!==myId&&n.at>(+localStorage.getItem(pinSeenKey())||0));
+function openPins(){pinM.classList.add('show');pinPaint();pinLoad(true);
+  if(!visiting){try{localStorage.setItem(pinSeenKey(),String(Date.now()));}catch(e){}}}
+function pinDate(at){const d=new Date(at);return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];}
+function pinPaint(){
+  const host=pinHost(),own=!visiting,shown=pinShown().sort((a,b)=>b.at-a.at),mine=pins.list.find(n=>n.by===myId&&host!==myId);
+  document.getElementById('pinT').textContent=own?'Your pinboard':(V().name||'Their')+'’s pinboard';
+  // writing: only as a signed-in friend visiting someone else's cottage
+  const fr=visiting&&myId&&((V().fr||[]).includes(myId));pinWrite.hidden=!visiting;
+  if(visiting){pinTxt.disabled=pinGo.disabled=!fr;
+    pinHint.textContent=!myId?'Sign in to leave a note.':!fr?'Only friends can leave a note here.':mine?'This is your note. Change it or take it back.':'Your note stays until you change it.';
+    if(document.activeElement!==pinTxt&&mine&&!pinTxt.value)pinTxt.value=mine.t;if(mine)pinCol=mine.c;
+    pinGo.textContent=mine?'Update note':'Pin it';document.getElementById('pinDel').hidden=!mine;}
+  pinCols.textContent='';PIN_COL.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='pincol'+(i===pinCol?' on':'');b.style.background=c;b.setAttribute('aria-label','Colour '+(i+1));
+    b.onclick=()=>{pinCol=i;pinPaint();};pinCols.appendChild(b);});
+  pinList.textContent='';
+  shown.forEach(n=>{const card=document.createElement('div');card.className='pinnote';card.style.background=PIN_COL[n.c]||PIN_COL[0];
+    card.appendChild(pgEl('div','pinpin',''));card.appendChild(pgEl('p','',cleanText(n.t)));
+    const foot=pgEl('div','pinby','');foot.appendChild(pgEl('span','',n.n||'A friend'));foot.appendChild(pgEl('span','',pinDate(n.at)));card.appendChild(foot);
+    if(n.by!==myId){const acts=pgEl('div','pinacts','');
+      if(own){const off=pgEl('button','','Take down');off.type='button';off.onclick=()=>pinTakeDown(n);acts.appendChild(off);}
+      const rep=pgEl('button','','Report');rep.type='button';rep.onclick=()=>{pinM.classList.remove('show');openReport({mode:'report',u:n.by,n:n.n||'',text:n.t,g:'pin'});};acts.appendChild(rep);
+      card.appendChild(acts);}
+    pinList.appendChild(card);});
+  const empty=document.getElementById('pinEmpty');empty.hidden=!!shown.length;
+  empty.textContent=pins.host!==host?'Loading…':own?'No notes yet. When friends visit, they can pin one here.':'No notes yet. Be the first.';
+}
+let pinSaving=0;
+async function pinSave(){
+  const t=pinTxt.value.replace(/\s+/g,' ').trim().slice(0,PIN_MAX),host=pinHost();if(!visiting||!myId||!t||!window.__pins)return;
+  if(Date.now()-pinSaving<8000){pinHint.textContent='One moment…';return;}pinSaving=Date.now();
+  const n={t:cleanText(t),c:pinCol,n:(me().name||'').slice(0,14),at:Date.now()};pinGo.disabled=true;
+  const ok=await window.__pins.save(host,n);pinGo.disabled=false;
+  if(ok){pins.list=pins.list.filter(q=>q.by!==myId);pins.list.push(Object.assign({by:myId},n));pinHint.textContent='Pinned. '+(V().name||'They')+' will see it.';try{Sfx.paper();}catch(e){}}
+  else pinHint.textContent='It could not be pinned right now. Please try again.';
+  pinPaint();
+}
+async function pinTakeBack(){const host=pinHost();if(!visiting||!myId||!window.__pins)return;
+  if(await window.__pins.save(host,{t:'',c:0,n:'',at:Date.now()})){pins.list=pins.list.filter(q=>q.by!==myId);pinTxt.value='';pinHint.textContent='Your note is gone.';pinPaint();}}
+async function pinTakeDown(n){if(visiting||!window.__pins)return;pins.hide[n.by]=n.at;pinPaint();await window.__pins.hide(pins.hide);}
+pinGo.onclick=pinSave;document.getElementById('pinDel').onclick=pinTakeBack;
+document.getElementById('pinX').onclick=()=>pinM.classList.remove('show');
+pinTxt.addEventListener('input',()=>{const left=PIN_MAX-pinTxt.value.length;if(left<20)pinHint.textContent=left+' characters left';});
+
+/* ---------- the board on the wall: cork in a wooden frame, a little note for each pinned one (up to six) ---------- */
+function drawPinboard(t){
+  const x0=80,y0=9;R(x0,y0,28,20,'#8a5a34');R(x0+1,y0+1,26,18,'#c99a62');
+  [[3,3],[9,12],[16,6],[22,14],[5,15],[19,3],[12,9]].forEach(([a,b])=>R(x0+a,y0+b,1,1,'#b4854f'));
+  const shown=pins.host===pinHost()?pinShown().sort((a,b)=>b.at-a.at).slice(0,6):[],spots=[[3,3],[11,4],[19,3],[4,11],[12,11],[20,11]];
+  shown.forEach((n,i)=>{const [a,b]=spots[i];R(x0+a,y0+b,6,6,PIN_COL[n.c]||PIN_COL[0]);R(x0+a,y0+b+5,6,1,shade(PIN_COL[n.c]||PIN_COL[0],-.15));R(x0+a+2,y0+b,2,1,['#e8506c','#4a7ac8','#3a9a5a'][i%3]);});
+  if(!shown.length){R(x0+11,y0+7,6,6,'#f6ead2');R(x0+13,y0+7,2,1,'#e8506c');}
+  if(pinUnseen()&&Math.floor(t*2)%2)R(x0+25,y0-1,3,3,'#e8506c');   // something new for you
+}
+// whenever you stand in a cottage, its board is up to date (at most once a minute)
+setInterval(()=>{if(scene==='house'&&hroom===0)pinLoad(false);},5000);
+
+// automated checks
+window.__pins_t=()=>({open:pinM.classList.contains('show'),host:pins.host,n:pinShown().length,mine:!!pins.list.find(n=>n.by===myId&&pinHost()!==myId),write:!pinWrite.hidden,unseen:pinUnseen()});
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -15594,7 +15700,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796323457"></script>
+<script src="config.js?v=1796324357"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15625,7 +15731,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '03.12. 19:44';
+  const BUILD = '03.12. 19:59';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16119,6 +16225,34 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the pinboard in a cottage: each friend's note is their own row gardens/<friend>/x/pin-<host>;
+     the host hides notes with gardens/<host>/x/pinhide ---------- */
+  const pinDoc = o => { o = o && typeof o === 'object' ? o : {}; const c = Math.floor(+o.c || 0);
+    return { t: String(o.t || '').replace(/\s+/g, ' ').trim().slice(0, 140), c: c >= 0 && c <= 4 ? c : 0, n: String(o.n || '').slice(0, 14), at: Math.max(0, Math.floor(+o.at || 0)) }; };
+  window.__pins = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/pin-' + host).limit(120);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/pin-/.exec(r.path); const d = pinDoc(r.data); return m && d.t ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async hidden(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return {};
+      try { const d = await getDoc('gardens/' + host + '/x/pinhide'); const h = (d.exists && d.data() && d.data().h) || {}; const o = {};
+        Object.keys(h).slice(0, 300).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && Number.isFinite(+h[k])) o[k] = +h[k]; }); return o; } catch (e) { return {}; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/pin-' + host, pinDoc(o)); return true; } catch (e) { return false; }
+    },
+    async hide(h) {
+      if (!uid) return false; const o = {}; Object.keys(h || {}).slice(0, 300).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && Number.isFinite(+h[k])) o[k] = +h[k]; });
+      try { await setDoc('gardens/' + uid + '/x/pinhide', { h: o }); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- the claw machine: how many of each plush you won (friends may read it) ---------- */
   const plushDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const src = o.c && typeof o.c === 'object' ? o.c : {}, c = {};
@@ -16322,7 +16456,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 19:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 19:59';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

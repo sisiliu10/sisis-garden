@@ -521,6 +521,34 @@
     },
   };
 
+  /* ---------- the pinboard in a cottage: each friend's note is their own row gardens/<friend>/x/pin-<host>;
+     the host hides notes with gardens/<host>/x/pinhide ---------- */
+  const pinDoc = o => { o = o && typeof o === 'object' ? o : {}; const c = Math.floor(+o.c || 0);
+    return { t: String(o.t || '').replace(/\s+/g, ' ').trim().slice(0, 140), c: c >= 0 && c <= 4 ? c : 0, n: String(o.n || '').slice(0, 14), at: Math.max(0, Math.floor(+o.at || 0)) }; };
+  window.__pins = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/pin-' + host).limit(120);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/pin-/.exec(r.path); const d = pinDoc(r.data); return m && d.t ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async hidden(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return {};
+      try { const d = await getDoc('gardens/' + host + '/x/pinhide'); const h = (d.exists && d.data() && d.data().h) || {}; const o = {};
+        Object.keys(h).slice(0, 300).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && Number.isFinite(+h[k])) o[k] = +h[k]; }); return o; } catch (e) { return {}; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/pin-' + host, pinDoc(o)); return true; } catch (e) { return false; }
+    },
+    async hide(h) {
+      if (!uid) return false; const o = {}; Object.keys(h || {}).slice(0, 300).forEach(k => { if (/^[\w-]{1,64}$/.test(k) && Number.isFinite(+h[k])) o[k] = +h[k]; });
+      try { await setDoc('gardens/' + uid + '/x/pinhide', { h: o }); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- the claw machine: how many of each plush you won (friends may read it) ---------- */
   const plushDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const src = o.c && typeof o.c === 'object' ? o.c : {}, c = {};

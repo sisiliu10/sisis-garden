@@ -3,6 +3,8 @@ const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
 const HCOL=[[5,0,35,69],[39,0,99,77],[50,76,70,86],[116,0,138,65],[136,0,174,94],[172,0,208,69],[5,158,33,192],[182,188,206,204],[9,100,43,122]];
 const HOBJ=[
+  // the pinboard above the desk: friends pin a note for you (12-pinboard.js)
+  {x:107,y:68,label:'Pinboard',act:()=>openPins(),box:[78,6,110,30]},
   // the desk: sit down for a focus session (visitors still open the dashboard here; you open yours on the computer screen)
   {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
@@ -147,8 +149,7 @@ function renderHouse(t){
   R(119,11,2,24,'#ffffff');R(104,21,32,2,'#ffffff');R(100,37,40,2,'#e2d0ac');
   g.restore();
   if(xmasOn())drawXmasWall(t,nt);
-  // sticky notes + a small frame
-  R(80,16,5,5,'#f6d860');R(86,20,5,5,'#9fc4ef');R(82,24,5,5,'#f4a7b9');
+  drawPinboard(t);
   // rug
   {const k=rugColors(),rx=RW/2,ry=136;ell(rx,ry,36,12,k[0]);ell(rx,ry,33,10,k[1]);ell(rx,ry,22,6,k[2]);ell(rx,ry,20,5,k[3]);}
   if(hereOwns('poster'))drawPoster();

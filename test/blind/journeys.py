@@ -1066,6 +1066,40 @@ def arcade_hall(pw, chk, device):
         c.close()
 
 
+# --- the pinboard in the cottage: friends pin a note for the keeper, the keeper can take it down ------------------
+def pinboard(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    P = lambda: pg.evaluate("()=>window.__pins_t()")
+    try:
+        # Sisi at home: a note from her friend André is on the board
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("(s)=>{window.__store['gardens/uid-andre/x/pin-'+s]={path:'gardens/uid-andre/x/pin-'+s,data:{t:'Saw your new flowers. Coffee on Friday?',c:1,n:'André',at:Date.now()-3600e3}};}", SISI)
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+        c.point(*pg.evaluate("()=>window.__room(94,18)"))
+        opened = wait_text_fn(pg, lambda: P()["open"], 10000)
+        chk(("tap" if c.mobile else "click") + " the pinboard above the desk: your pinboard opens", opened and "Your pinboard" in pg.locator("#pinM").inner_text())
+        note = pg.locator(".pinnote", has_text="Coffee on Friday")
+        chk("André's note is on it, with his name", wait_seen(pg, note, 6000) and "André" in note.inner_text())
+        if seen(note):
+            c.press(note.get_by_role("button", name="Take down")); pg.wait_for_timeout(500)
+            chk("Take down: the note is off your board", not seen(note) and P()["n"] == 0)
+        # Sisi visits André (an invite link brings her straight into his garden) and pins a note in his cottage
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
+        c.point(*pg.evaluate("()=>window.__room(94,18)"))
+        opened = wait_text_fn(pg, lambda: P()["open"] and P()["write"], 10000)
+        chk("in a friend's cottage the board lets you write a note", opened and "André" in pg.locator("#pinT").inner_text(), str(P()))
+        if opened:
+            pg.locator("#pinTxt").fill("Your cottage is so cosy!"); c.press(pg.locator("#pinGo")); pg.wait_for_timeout(800)
+            saved = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/pin-uid-andre']||{}).data||{}).t||''", SISI)
+            chk("Pin it: the note is on his board and saved as your own row", saved == "Your cottage is so cosy!" and seen(pg.locator(".pinnote", has_text="so cosy")), saved)
+            c.press(pg.locator("#pinDel")); pg.wait_for_timeout(800)
+            gone = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/pin-uid-andre']||{}).data||{}).t", SISI)
+            chk("Take back: your note is gone again", gone == "" and not seen(pg.locator(".pinnote", has_text="so cosy")))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1108,5 +1142,7 @@ JOURNEYS = [
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
     ("P arcade hall", arcade_hall, PHONE),
+    ("D pinboard", pinboard, DESKTOP),
+    ("P pinboard", pinboard, PHONE),
     ("P kitchen", kitchen, PHONE),
 ]

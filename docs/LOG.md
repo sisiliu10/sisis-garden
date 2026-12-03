@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Pinnwand im Häuschen)
+- Sisi: Pinnwand im Raum, Freunde (z. B. André) hinterlassen ein Post-it mit einer Nachricht. `12-pinboard.js`: Korkbrett über dem Schreibtisch im Wohnzimmer (ersetzt die drei Deko-Zettel), bis zu sechs kleine Zettel in den Farben der echten Notizen; ein blinkender roter Punkt, wenn etwas Neues für dich da ist.
+- Antippen: Fenster mit den Zetteln (Text, Name, Datum; keine Drehung, damit der Text scharf bleibt). Als angemeldeter Freund bei jemand anderem: Text (max. 140), fünf Farben, „Pin it“, später ändern oder „Take back“. Gastgeber: „Take down“ und „Report“.
+- Daten: zweite Ausnahme von „Besucher nur lesen“ (in CLAUDE.md): der Gast schreibt nur seine eigene Zeile `gardens/<gast>/x/pin-<gastgeber>` (öffentlich lesbar wie ein Gästebuch); abgenommene Zettel stehen in `gardens/<gastgeber>/x/pinhide`. Angezeigt werden nur Zettel von Freunden des Gastgebers, nie von Blockierten; Text läuft durch `cleanText`.
+- Fixture: Sisi und André sind jetzt befreundet (für den Test). Journey „pinboard“ (D/P).
+
 ## 3. Dez 2026 (Fotobox in der Arcade)
 - Sisi: Fotobox, mit jemandem reingehen, echte Laptop-Kamera, echte Fotos. Sie hat gewählt: beide Kameras auf einem Streifen (live über den Kanal `co:booth`, nie gespeichert), nur Download.
 - `10-booth.js`: Kabine unten rechts (die Tanzmaschine ist dafür in die Mitte gerückt, die rechte Pflanze ist weg). Antippen: hinlaufen, rein (Präsenz `bo`, max. 2), Vorhang zu, unten sieht man die Schuhe. Fenster: Kamera an, Schwarz-weiß, „Take 4 photos“: 3-2-1, vier Fotos im Abstand von 2,4 s, bei zweien gleichzeitig auf beiden Bildschirmen. Streifen: eine Spalte pro Person (gleiche Reihenfolge auf beiden Seiten), Pixel-Herz und -Stern, unten „Sisi's Garden“ und Datum; ohne Kamera steht die Pixelfigur im Bild. Download als PNG.
