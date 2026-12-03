@@ -2,6 +2,10 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Arcade-Halle ohne Rahmen)
+- Sisi: Arcade mehr wie der Garten, kein Rahmen. Die Halle ist jetzt randlos: Wand und Neon-Boden laufen bis an den Bildschirmrand und werden nach außen in 10 kleinen Stufen dunkler (`arcadeHall()`, Ringe um den Raum, keine Kante sichtbar). Der dunkle Rand und die Neonstreifen an den Seiten sind weg, die Lichterkette läuft über die ganze Breite, der Ausgang ist eine Matte mit kurzer Neon-Schwelle.
+- Laufen geht weiter nur im eigentlichen Raum (Tippen außerhalb führt an den Rand). Häuschen, Küche und Baumhaus behalten ihren Rahmen, bis Sisi etwas anderes sagt.
+
 ## 3. Dez 2026 (Twofold, das tägliche Zahlenrätsel)
 - Sisi wollte „dieses LinkedIn-Game“ (Sumbreak). Eigenes Spiel mit eigenem Namen und Pixel-Look: **Twofold** (`10-twofold.js`), keine Kopie von Grafik oder Texten.
 - Regel: Zahl auf die gleiche Zahl direkt daneben ziehen (oben, unten, links, rechts), sie addieren sich, das neue Feld liegt da, wo man sie abgelegt hat, das alte Feld bleibt für immer leer. Ziel: eine Zahl übrig.

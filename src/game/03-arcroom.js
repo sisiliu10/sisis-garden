@@ -105,10 +105,11 @@ const AR_ICONS={
   bolt:glyphPts(['...##','..##.','.##..','####.','..##.','.##..','##...']),
   planet:glyphPts(['....###....','...#...#...','#.#.....#.#','.#########.','..#.....#..','...#...#...','....###....'])};
 function drawArcadeWall(t){
-  R(0,0,RW,WALL+30,'#221a42');for(let x=0;x<RW;x+=16)R(x,0,1,WALL+30,'#2a2150');R(0,0,RW,2,'#160f2e');
-  // string lights along the top
-  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const on=(Math.floor(t*2.5)+x/8)%4;
-    const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][(x/8)%4];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
+  R(0,0,RW,WALL+30,'#221a42');for(let x=0;x<RW;x+=16)R(x,0,1,WALL+30,'#2a2150');
+  // string lights along the top, across the whole screen
+  const m4=n=>((n%4)+4)%4;
+  for(let x=4-Math.ceil((RX+8)/8)*8;x<W-RX+8;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+    const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
   // the big sign and neon pictures above the cabinets
   let lx=88;'ARCADE'.split('').forEach((ch,i)=>{neonPx(glyphPts(AR_FONT[ch]),lx+i*7,6,'#ff4fa8',t,i*.7);});
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#4fd8ff',t,3.1);neonPx(AR_ICONS.planet,193,62,'#b78bff',t,4.2);
@@ -238,17 +239,31 @@ function drawPodium(t){const {x,y}=AR_POD,bl=Math.floor(t*4);
   R(x-2,y-11,4,1,'#ffffff');R(x+1,y-10,1,2,'#ffffff');R(x-1,y-8,2,1,'#ffffff');R(x-1,y-6,2,1,'#ffffff');   // a question mark
   R(x-4,y-24,8,4,'#ff3a3a');R(x-3,y-25,6,1,'#ff3a3a');R(x-3,y-24,2,1,'#ffb0b0');R(x-5,y-21,10,1,'#5a5a66');
 }
+// the hall's wall (above y 84) and floor in rings around the room, each ring one step darker; the room itself is ring 0.
+// The rings start right at the room's edge, so there is no border line, and fade into the dark further out.
+const AH_N=10,AH_STEP=12,ahFade=(a,b)=>Array.from({length:AH_N},(_,k)=>mix(a,b,k/(AH_N-1)));   // many small steps, so no edge shows
+const AH_WALL=ahFade('#221a42','#100c20'),AH_WLN=ahFade('#2a2150','#120e25'),AH_FLOOR=ahFade('#17132e','#0e0b1c'),AH_FLN=ahFade('#211b42','#100d20');
+function arcadeHall(){
+  const L=-RX-2,T=-RY-2,Rt=W-RX+2,B=H-RY+2,STEP=AH_STEP,top=WALL+30,N=AH_N-1;
+  for(let k=N;k>=0;k--){   // from the outside in: each smaller, lighter rectangle on top of the last
+    let x0=k===N?L:-STEP*k,x1=k===N?Rt:RW+STEP*k,y0=k===N?T:-STEP*k,y1=k===N?B:RH+STEP*k;
+    x0=Math.max(L,x0);x1=Math.min(Rt,x1);y0=Math.max(T,y0);y1=Math.min(B,y1);if(x1<=x0||y1<=y0)continue;
+    if(y0<top){const h=Math.min(top,y1)-y0;R(x0,y0,x1-x0,h,AH_WALL[k]);for(let x=Math.ceil(x0/16)*16;x<x1;x+=16)R(x,y0,1,h,AH_WLN[k]);}
+    if(y1>top){const f0=Math.max(top,y0);R(x0,f0,x1-x0,y1-f0,AH_FLOOR[k]);
+      for(let y=WALL+Math.ceil((f0-WALL)/12)*12;y<y1;y+=12)R(x0,y,x1-x0,1,AH_FLN[k]);for(let x=Math.ceil(x0/12)*12;x<x1;x+=12)R(x,f0,1,y1-f0,AH_FLN[k]);}
+  }
+}
 function renderArcade(t){
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2);
   setTimeout(()=>placeTags(inA,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   g.fillStyle='#0d0b1a';g.fillRect(0,0,W,H);
   roomOrigin();g.save();g.translate(RX,RY);
-  R(-4,-4,RW+8,RH+8,'#120f24');
-  R(0,WALL,RW,RH-WALL,'#17132e');for(let y=WALL;y<RH;y+=12)R(0,y,RW,1,'#211b42');for(let x=0;x<RW;x+=12)R(x,WALL,1,RH-WALL,'#211b42');
+  // no frame: wall and floor run on to the screen's edges and get darker in steps, like a lit hall in the dark (Sisi, 3 Dec 2026)
+  arcadeHall();
   drawArcadeWall(t);
-  // neon strips along the floor's edge and the way out
-  X.globalCompositeOperation='lighter';X.globalAlpha=.2;R(2,RH-6,RW-4,4,'#4fd8ff');R(2,86,3,RH-90,'#ff5fa8');R(RW-5,86,3,RH-90,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=.8;R(2,RH-4,RW-4,1,'#4fd8ff');R(3,86,1,RH-90,'#ff5fa8');R(RW-4,86,1,RH-90,'#ff5fa8');X.globalAlpha=1;
-  R(RW/2-12,RH,24,4,'#2a2350');R(RW/2-12,RH+3,24,1,'#7cf08a');R(RW/2-9,RH-7,18,6,'#2a6a4a');R(RW/2-8,RH-6,16,4,'#3a8a5a');
+  // the way out: a mat in the floor's front edge with a short neon threshold
+  X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(RW/2-18,RH-6,36,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=.8;R(RW/2-18,RH-4,36,1,'#4fd8ff');X.globalAlpha=1;
+  R(RW/2-9,RH-7,18,6,'#2a6a4a');R(RW/2-8,RH-6,16,4,'#3a8a5a');
   const blink=(t%4)<.12,list=[
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
   ];
