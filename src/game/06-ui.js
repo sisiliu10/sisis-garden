@@ -189,6 +189,7 @@ function canPlace(p,x,y){
   if(Math.hypot((x-FOUNT.x)/34,(y-FOUNT.y)/16)<1) return false;
   if(x>POOL.x0-26&&x<BOARD.x1+6&&y>POOL.y0-10&&y<POOL.y1+10) return false;
   if(x>36&&x<96&&y<175) return false;
+  if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+12) return false;   // the mailbox
   return !projects().some(q=>q!==p&&Math.hypot(posOf(q)[0]-x,(posOf(q)[1]-y)*1.4)<26);
 }
 function placeAt(lx,ly){

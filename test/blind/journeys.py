@@ -807,6 +807,51 @@ def kitchen(pw, chk, device):
         c.close()
 
 
+# --- visitors: animals drop by, the mailbox collects their notes and gifts, the album keeps them -------------
+def visitors(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    Z = lambda: pg.evaluate("()=>window.__zooState()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        ok = wait_text_fn(pg, lambda: Z()["t"] > 0, 8000)
+        chk("the mailbox by the cottage starts with a welcome letter", ok and any(m["k"] == "h" for m in Z()["m"]), str(Z())[:200])
+        # an animal turns up: a hedgehog by the compost; seeing it puts it in the album, a tap makes it hop
+        pg.evaluate("()=>{window.__zooForce=['hedgehog'];}")
+        counted = wait_text_fn(pg, lambda: (Z()["a"].get("hedgehog") or {}).get("n", 0) >= 1, 9000)
+        chk("a hedgehog turns up and goes into the album", counted, str(Z()["a"]))
+        sp = pg.evaluate("()=>window.__zooSpot('hedgehog')")
+        if sp: c.point(*sp); pg.wait_for_timeout(300)
+        # time passes: while you are away animals come by, a note with coins lands in the mailbox
+        n = pg.evaluate("()=>{window.__zooForce=null;return window.__zooBack(48)}")
+        chk("after two days away there is new mail", n >= 1, str(n))
+        c.point(*pg.evaluate("()=>window.__mailSpot()"))
+        opened = wait_seen(pg, pg.locator("#mailM .mlt").first, 4000)
+        chk("tap the mailbox: your letters", opened)
+        if not opened: return
+        note = pg.locator("#mailM .mlt", has_text=re.compile(r"came by"))
+        chk("a note says who came by", seen(note.first))
+        c.press(note.first); pg.wait_for_timeout(300)
+        rows = pg.locator("#mailM .mvr").count()
+        chk("the note lists the visitors, one row each", rows >= 1, str(rows))
+        gift = pg.locator("#mailM .mgift")
+        before = int(pg.locator("#coinN").inner_text() or 0)
+        got = seen(gift) and re.search(r"Take (\d+) coins", gift.inner_text())
+        chk("they left coins", bool(got), gift.inner_text() if seen(gift) else "")
+        if got:
+            c.press(gift); pg.wait_for_timeout(400)
+            after = int(pg.locator("#coinN").inner_text() or 0)
+            # (other journeys play the same garden at the same time, so the counter may grow a little more)
+            chk("take them: the coins are yours, and the button can't be used twice", after >= before + int(got.group(1)) and gift.is_disabled() and "taken" in gift.inner_text(), f"{before} -> {after}")
+        c.press(pg.get_by_role("button", name="Album"))
+        cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
+        chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
+        chk("the hedgehog is in it", seen(pg.locator("#mailM .zc", has_text="Hedgehog")))
+        c.press(pg.locator("#mailNo"))
+        chk("close: back in the garden", not seen(pg.locator("#mailM .zgrid")))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -837,6 +882,8 @@ JOURNEYS = [
     ("D drive", drive, DESKTOP),
     ("P drive", drive, PHONE),
     ("D toys", toys, DESKTOP),
+    ("D visitors", visitors, DESKTOP),
+    ("P visitors", visitors, PHONE),
     ("P toys", toys, PHONE),
     ("D kitchen", kitchen, DESKTOP),
     ("P kitchen", kitchen, PHONE),

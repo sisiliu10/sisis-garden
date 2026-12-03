@@ -521,6 +521,42 @@
     },
   };
 
+  /* ---------- visitors: the album of animals that came by and the mailbox; friends can read it for the album ---------- */
+  const zooClean = o => {
+    o = o && typeof o === 'object' ? o : {};
+    const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const kk = e => Array.isArray(e) && /^[a-z]{2,10}$/.test(String(e[0])), a = {};
+    if (o.a && typeof o.a === 'object') Object.keys(o.a).slice(0, 40).forEach(k => { if (!/^[a-z]{2,10}$/.test(k)) return; const e = o.a[k] || {}; a[k] = { n: int(e.n, 99999), s: int(e.s, 1e9), d: str(e.d, 10) }; });
+    const m = (Array.isArray(o.m) ? o.m : []).filter(x => x && typeof x === 'object' && /^[\w-]{1,16}$/.test(String(x.i || '')) && ['v', 'w', 'h'].includes(x.k)).slice(0, 24).map(x => {
+      const L = { i: String(x.i), t: int(x.t, 9e15), k: x.k, r: x.r ? 1 : 0, g: x.g ? 1 : 0, c: int(x.c, 200), l: (Array.isArray(x.l) ? x.l : []).filter(kk).slice(-80).map(e => [String(e[0]), int(e[1], 1e9)]) };
+      if (x.x && typeof x.x === 'object') { const w = x.x; L.x = { d: int(w.d, 7), n: int(w.n, 9999), top: str(w.top, 40), th: str(w.th, 40), v: (Array.isArray(w.v) ? w.v : []).filter(kk).slice(0, 15).map(e => [String(e[0]), int(e[1], 999)]) }; }
+      return L; });
+    return { a, t: int(o.t, 1e9), f: str(o.f, 10), w: str(o.w, 10), m };
+  };
+  // two copies (this tab and the server, or two devices) become one: visits only go up, a letter read or a gift
+  // taken anywhere stays read or taken
+  const zooMerge = (x, y) => {
+    x = zooClean(x); y = zooClean(y); const a = {};
+    new Set(Object.keys(x.a).concat(Object.keys(y.a))).forEach(k => { const p = x.a[k] || { n: 0, s: 0, d: '' }, q = y.a[k] || { n: 0, s: 0, d: '' };
+      a[k] = { n: Math.max(p.n, q.n), s: Math.max(p.s, q.s), d: [p.d, q.d].filter(Boolean).sort()[0] || '' }; });
+    const by = {}; x.m.concat(y.m).forEach(L => { const o = by[L.i]; if (!o) { by[L.i] = L; return; }
+      by[L.i] = Object.assign({}, L.l.length >= o.l.length ? L : o, { r: Math.max(L.r, o.r), g: Math.max(L.g, o.g), c: Math.max(L.c, o.c), t: Math.max(L.t, o.t) }); });
+    return { a, t: Math.max(x.t, y.t), f: [x.f, y.f].filter(Boolean).sort()[0] || '', w: [x.w, y.w].sort().pop() || '', m: Object.values(by).sort((p, q) => q.t - p.t).slice(0, 24) };
+  };
+  window.__zoo = {
+    merge: zooMerge,
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/zoo'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      let s = null; try { const d = await getDoc('gardens/' + uid + '/x/zoo'); s = d.exists ? d.data() : null; } catch (e) { return false; }
+      const doc = zooMerge(o, s);
+      try { await setDoc('gardens/' + uid + '/x/zoo', doc); return doc; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- coins: your own wallet and what you bought; visitors can read it to show your decorations ---------- */
   window.__coins = {
     async load(id) {

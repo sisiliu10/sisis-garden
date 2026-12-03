@@ -46,6 +46,7 @@ function splash(x,y,n,vol,big){Sfx.splash(big===undefined?n>=20:big,vol===undefi
 function update(dt,t){
   if(voy){updateVoyage(dt);if(scene==='island'||scene==='thought')islandSparkTick(dt);return;}
   toysTick(dt);
+  zooTick(dt);
   if(pendSlide&&!slide){const [bx,by]=slBase();if(Math.hypot(av.x-bx,av.y-by)<8){pendSlide=false;av.target=null;slide={ph:'climb',t:0};}else if(!av.target)pendSlide=false;}
   if(slide&&scene==='garden'){updateSlide(dt);updateCat(dt);return updateRest(dt,t);}
   if(scene==='garden'&&updateSwing(dt)){updateCat(dt);return updateRest(dt,t);}
@@ -168,6 +169,7 @@ function render(t){
   drawPool(t);drawPond(t);drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
+  zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});

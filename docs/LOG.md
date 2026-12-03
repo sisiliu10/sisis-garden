@@ -2,6 +2,14 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Besuchertiere, Briefkasten, Album)
+- Neues Modul `10-zoo.js`: 15 Tierarten besuchen den Garten in 2-Stunden-Slots (Spatz, Rotkehlchen im Winter, Ente, Eichhörnchen, Schmetterling Frühling bis Herbst, Hase, Stieglitz, Frosch, Schnecke nur bei echtem Regen, Igel, Eule, Fuchs, Reiher, Reh, Maulwurf). Wer kommt, hängt von Tageszeit, Monat, Münchner Wetter und der Deko ab (Vogelhaus, Laternen, Lagerfeuer, Flamingo, Rosenbogen, Beete, Pflanzen). Deterministisch aus Garten-ID + Slot: kein Server nötig, Freunde sehen dieselben Tiere.
+- Antippen: das Tier hüpft, ein Herz, die Figur sagt „A hedgehog!“ (beim ersten Mal „New in your album.“).
+- Briefkasten rechts neben der Hütte (`MAILBOX`), rote Fahne oben bei Neuem. Briefe: Willkommen, Besuchernotiz für die Zeit, in der man weg war (max. 3 Tage zurück), mit Münzen (1 bis 5 pro Besuch), montags ein Wochenbrief (Gießen, meistgepflegte Pflanze, durstige Pflanze, Besucher). Alles als Zeilen mit kleinen Tierbildern, wenig Text.
+- Album im Briefkasten (Tab): alle 15, fehlende als Silhouette mit Hinweis. Besucher sehen nur das Album des Gastgebers.
+- Speicher: `gardens/<uid>/x/zoo` (öffentlich lesbar wie die Fische), Bridge `window.__zoo` mit Merge (Besuche nur nach oben, gelesen/eingelöst bleibt). Der Wochenbrief nimmt nur geteilte Pflanzen und Logs (`sharedPart`, keine gesperrten), gesperrte Pflanzen zählen auch für die Tiere nicht.
+- Test-Journey „visitors“ (D/P), Hooks `__mailSpot`, `__zooSpot`, `__zooState`, `__zooBack`, `__zooForce`.
+
 ## 2. Dez 2026 (Garten auf der Karte)
 - Garten auf der Karte neu gezeichnet, angelehnt an den echten Garten: Hecke statt Holzzaun (Öffnungen rechts zum Steg und unten zur Arcade), gestreifter Rasen, Kies-Kreuzweg mit Brunnen in der Mitte (spritzt), vier Blumenbeete, Teich mit Steg, Baum, Alpaka mit rotem Sattel. Hütte mit Blumenkasten, Fenster leuchtet nachts.
 
