@@ -175,7 +175,7 @@ function X_txt(s,x,y,c){arcX.font='8px Silkscreen, monospace';arcX.textAlign='ce
 /* ---------- into the arcade ---------- */
 ARC.claw={n:'Claw Machine',s:'Win a plush'};
 ARC_GAMES.claw=CLAW;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:CLAW_COST+' coins a try, win a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:'Grab a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
 GART.claw=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#3a1f5a');r(0,3,48,2,'#5a5a76');r(22,2,6,3,'#8a8aa8');r(24,5,1,8,'#cfd6da');
   r(22,13,5,2,'#cfd6da');r(21,15,1,3,'#cfd6da');r(27,15,1,3,'#cfd6da');r(0,26,48,4,'#2a1640');r(2,14,11,16,'#0a0816');r(3,15,9,2,'#ff5fa8');
   plushDraw(r,'bunny',22,27);plushDraw(r,'frog',37,27);};

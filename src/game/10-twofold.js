@@ -300,7 +300,7 @@ function tfScreen(x0,y0,w,h,t){
 /* ---------- into the arcade ---------- */
 ARC.two={n:'Twofold',s:'One number puzzle a day'};
 ARC_GAMES.two=TWOFOLD;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'A new number puzzle every day',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'Merge to one',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
 // the card in the games menu: four numbered tiles, two of them about to merge
 GART.two=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1d1238');r(5,3,38,25,'#2a2430');r(6,4,36,23,'#130d2e');
   const tile=(x,y,c,d)=>{r(x+1,y+1,10,10,'#0a0716');r(x,y,10,10,'#2a2430');r(x+1,y+1,8,8,c);r(x+1,y+1,8,1,mix(c,'#ffffff',.5));

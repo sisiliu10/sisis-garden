@@ -1411,3 +1411,10 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .mx:hover{background:#ece4f2}
 .mx:active{transform:translate(2px,2px);box-shadow:none}
 .mx[hidden]{display:none}
+/* pointing at something with a mouse: a small card above it (whole-pixel positions, set from the game) */
+.hovtag{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:9px;padding:5px 10px;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;color:#2a2430;font-size:14px;line-height:1.2;white-space:nowrap}
+.hovtag[hidden]{display:none}
+.hovtag canvas{width:96px;height:60px;flex:none;image-rendering:pixelated;border:2px solid #2a2430}
+.hovtag.big{padding:6px 12px 6px 6px}
+.hovt{display:flex;flex-direction:column;gap:2px}
+.hovt b{font-size:15px}.hovt span{font-size:13px;color:#6a5f7a}.hovt em{font-style:normal;font-size:13px;color:#2f8a4a}

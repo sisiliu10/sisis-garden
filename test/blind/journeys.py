@@ -547,6 +547,11 @@ def seesaw(pw, chk, device):
         chk("the arrow button at the top has a name for screen readers", seen(down))
         if seen(down): c.press(down); pg.wait_for_timeout(1500)
         spot = lambda: tuple(pg.evaluate("()=>window.__seesawSpot()"))
+        prev = None   # wait until the view has stopped scrolling (slow when the test machine is busy), then tap
+        for _ in range(30):
+            cur = spot()
+            if prev and abs(cur[0] - prev[0]) < 1 and abs(cur[1] - prev[1]) < 1: break
+            prev = cur; pg.wait_for_timeout(250)
         c.point(*spot())
         sat = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__ws()") is not None, 15000)
         chk(("tap" if c.mobile else "click") + " on the seesaw walks there and sits down", sat)
@@ -869,7 +874,8 @@ def whimsy(pw, chk, device):
             chk("tap the mattress: you lie down", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__treeLie()"), 8000))
             c.point(*pg.evaluate("()=>window.__treeSpot('down')"))
             chk("the trapdoor takes you back down to the garden", wait_text_fn(pg, lambda: Wh()["room"] == -1 and not Wh()["climb"], 12000), str(Wh()))
-        # the telescope: by day it is too bright, at night the real sky opens
+        # the telescope: by day it is too bright, at night the real sky opens (the hour is set, so the check works at any time)
+        pg.evaluate("()=>localStorage.setItem('garden-hour','13')")
         c.point(*spot("scope")); pg.wait_for_timeout(3000)
         chk("by day the telescope shows nothing (too bright)", not Wh()["sky"])
         pg.evaluate("()=>localStorage.setItem('garden-hour','22.5')")
@@ -1003,6 +1009,13 @@ def arcade_hall(pw, chk, device):
         chk("Map -> Arcade", goto_arcade(c))
         v = pg.evaluate("()=>window.__arcView()")
         if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
+        if not c.mobile:
+            # pointing with the mouse: a card says what it is, and it goes away again
+            pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
+            tag = pg.locator(".hovtag")
+            chk("point at the wall screen: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
+            x, y = spot("dance"); pg.mouse.move(x - 70, y + 90); pg.wait_for_timeout(400)
+            chk("point at the empty floor: the card goes away", not seen(tag))
         c.point(*spot("sofa"))
         chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
         c.point(*spot("sofa")); pg.wait_for_timeout(500)

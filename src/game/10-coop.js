@@ -431,7 +431,7 @@ document.getElementById('coClose').onclick=()=>coClose();
 })(performance.now());
 
 /* ---------- into the arcade menu ---------- */
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'coop',n:'Sun & Rain',s:'Jump together to both doors',open:()=>openCoop(),
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'coop',n:'Sun & Rain',s:'Jump together',open:()=>openCoop(),
   live:()=>{const o=coOffers();return o.length?o[0].n+' is waiting for a partner':'';}});
 GART.coop=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
   r(0,0,48,30,'#2c2233');for(let y=0;y<30;y+=6)for(let x=(y/6%2)*7-7;x<48;x+=14)r(x,y,13,5,'#33283c');

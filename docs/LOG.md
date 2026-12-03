@@ -2,6 +2,11 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Zeigen mit der Maus wie bei Panfu, kurze Spielzeilen)
+- Sisi: Vorschau beim Drüberfahren wie in Panfu. Im Häuschen (alle Räume): Hand-Cursor und eine kleine Karte über dem Ding mit seinem Namen. In der Arcade leuchtet es auf (noch einmal auf eigener Ebene gezeichnet und heller dazugemischt, dazu ein 1-px-Rand um die festen Pixel), und Spiele zeigen Bild, Name, eine Zeile und wer gerade spielt (`hovFrame`, `hovGlow` in `12-polish.js`; `g` und `hl` an den AOBJ-Einträgen). Nur mit Maus/Trackpad; am Handy bleibt der Hinweis unten.
+- Sisi: Untertexte einheitlich, kurz und passend. Alle Spiele haben jetzt eine Anweisung aus 2 bis 3 Wörtern (z. B. „Grab a plush“, „Merge to one“, „Line up four“), gleich im Spielemenü und auf der Karte.
+- Tests: Teleskop-Test setzt die Uhrzeit selbst (schlug abends fehl), Wippe-Test wartet, bis die Ansicht stillsteht (unter Last zu früh getippt).
+
 ## 3. Dez 2026 (Greifautomat als echtes Spiel)
 - Sisi: Der Greifarm-Automat soll ein echtes Spiel sein, Münzen einwerfen, Kuscheltier greifen. Neu `10-claw.js` im Arcade-Rahmen (`ARC_GAMES.claw`, auch im Spielemenü).
 - Ein Versuch kostet 5 Münzen (Haken `pay` im Arcade-Rahmen: ohne genug Münzen startet nichts, „You need 5 coins“; bezahlte Spiele starten nur über den Knopf oder die Leertaste, nicht durch Tippen aufs Bild).

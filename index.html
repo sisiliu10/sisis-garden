@@ -1427,6 +1427,13 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .mx:hover{background:#ece4f2}
 .mx:active{transform:translate(2px,2px);box-shadow:none}
 .mx[hidden]{display:none}
+/* pointing at something with a mouse: a small card above it (whole-pixel positions, set from the game) */
+.hovtag{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:flex;align-items:center;gap:9px;padding:5px 10px;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;color:#2a2430;font-size:14px;line-height:1.2;white-space:nowrap}
+.hovtag[hidden]{display:none}
+.hovtag canvas{width:96px;height:60px;flex:none;image-rendering:pixelated;border:2px solid #2a2430}
+.hovtag.big{padding:6px 12px 6px 6px}
+.hovt{display:flex;flex-direction:column;gap:2px}
+.hovt b{font-size:15px}.hovt span{font-size:13px;color:#6a5f7a}.hovt em{font-style:normal;font-size:13px;color:#2f8a4a}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -3489,12 +3496,13 @@ function arPlay(k){const g=arGame(k);if(!g)return;try{Sfx.click();}catch(e){}g.o
 function arLabel(k){const g=arGame(k);if(!g)return '';let lv='';try{lv=g.live()||'';}catch(e){}return lv?g.n+': '+lv:g.n;}
 const arLive=k=>{try{const g=arGame(k);return !!(g&&g.live());}catch(e){return false;}};
 const AOBJ=[
-  ...AR_M.map(m=>({x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
-  {x:48,y:192,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,150,40,204]},
-  {x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
-  ...AR_PIN.map((p,i)=>({x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
-  {k:'sofa',x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
-  {k:'dance',x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[158,206,202,272]},
+  // g: the game it opens (for the card when you point at it); hl: how to draw it once more, lit up
+  ...AR_M.map(m=>({g:m.k,hl:t=>m.draw(t,false),x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
+  {g:'claw',hl:t=>drawClaw(t),x:48,y:192,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,150,40,204]},
+  {g:'two',hl:t=>tfScreen(90,17,36,26,t),x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
+  ...AR_PIN.map((p,i)=>({hl:t=>drawPinball(i,t,false),x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
+  {k:'sofa',hl:()=>{drawSofaBack();drawSofaFront();},x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,280,66,304]},
+  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[158,206,202,272]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
 ];
 // walk there; when something stands in the way, go round it with one stop in between
@@ -3854,6 +3862,7 @@ function renderArcade(t){
     else if(p.dn)list.push({y:p.y,d:()=>drawDancer(p.x,p.y,p.look,t+.13,bl)});
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  if(houseHover&&houseHover.hl&&AOBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();
 }
 window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,dance:aDance,pin:pin.map(p=>p.on>0)}:null;   // automated checks
@@ -5166,12 +5175,12 @@ function pgStrip(W,players,score,mark,win){
 
 /* ================= Mini Games menu: arcade cards with a little pixel scene for each game ================= */
 const GAMES=[
- {k:'quiz',n:'Quiz Show',s:'Answer quick, beat your friends',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
- {k:'draw',n:'Doodle Guess',s:'One draws, the others guess',open:()=>openDraw(),live:()=>pgLive('draw')},
- {k:'hang',n:'Hangman',s:'Guess the word letter by letter',open:()=>openHang(),live:()=>pgLive('hang')},
- {k:'bee',n:'Bee Flight',s:'Fly the bee through the flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
- {k:'rain',n:'Rain Catch',s:'Catch the rain in your barrel',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
- {k:'c4',n:'Four in a Row',s:'Line up four before they do',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
+ {k:'quiz',n:'Quiz Show',s:'Answer the fastest',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
+ {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
+ {k:'hang',n:'Hangman',s:'Guess the word',open:()=>openHang(),live:()=>pgLive('hang')},
+ {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
+ {k:'rain',n:'Rain Catch',s:'Catch the rain',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
+ {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
 const GART={
@@ -13244,7 +13253,7 @@ function crGoldWord(s,x,y){const X=arcX;X.font='16px Silkscreen, monospace';X.te
 /* ---------- into the arcade ---------- */
 ARC.crush={n:'Office Crush',s:'Kiss when nobody looks'};
 ARC_GAMES.crush=CRUSH;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Kiss when the boss looks away',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'crush',n:'Office Crush',s:'Sneak a kiss',open:()=>openArcade('crush'),live:()=>arcLiveLabel('crush'),rec:1});
 // the card in the arcade menu: mint office wall, the desk, two heads leaning in, a heart
 GART.crush=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
   r(0,0,48,30,'#d6e6dc');r(0,0,48,4,'#000000');r(2,1,6,2,'#6f9dff');r(36,1,10,2,'#ffd034');
@@ -13555,7 +13564,7 @@ function tfScreen(x0,y0,w,h,t){
 /* ---------- into the arcade ---------- */
 ARC.two={n:'Twofold',s:'One number puzzle a day'};
 ARC_GAMES.two=TWOFOLD;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'A new number puzzle every day',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'two',n:'Twofold',s:'Merge to one',open:()=>openArcade('two'),live:()=>arcLiveLabel('two'),rec:1});
 // the card in the games menu: four numbered tiles, two of them about to merge
 GART.two=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1d1238');r(5,3,38,25,'#2a2430');r(6,4,36,23,'#130d2e');
   const tile=(x,y,c,d)=>{r(x+1,y+1,10,10,'#0a0716');r(x,y,10,10,'#2a2430');r(x+1,y+1,8,8,c);r(x+1,y+1,8,1,mix(c,'#ffffff',.5));
@@ -13746,7 +13755,7 @@ function X_txt(s,x,y,c){arcX.font='8px Silkscreen, monospace';arcX.textAlign='ce
 /* ---------- into the arcade ---------- */
 ARC.claw={n:'Claw Machine',s:'Win a plush'};
 ARC_GAMES.claw=CLAW;
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:CLAW_COST+' coins a try, win a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'claw',n:'Claw Machine',s:'Grab a plush',open:()=>openArcade('claw'),live:()=>arcLiveLabel('claw'),rec:1});
 GART.claw=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#3a1f5a');r(0,3,48,2,'#5a5a76');r(22,2,6,3,'#8a8aa8');r(24,5,1,8,'#cfd6da');
   r(22,13,5,2,'#cfd6da');r(21,15,1,3,'#cfd6da');r(27,15,1,3,'#cfd6da');r(0,26,48,4,'#2a1640');r(2,14,11,16,'#0a0816');r(3,15,9,2,'#ff5fa8');
   plushDraw(r,'bunny',22,27);plushDraw(r,'frog',37,27);};
@@ -14187,7 +14196,7 @@ document.getElementById('coClose').onclick=()=>coClose();
 })(performance.now());
 
 /* ---------- into the arcade menu ---------- */
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'coop',n:'Sun & Rain',s:'Jump together to both doors',open:()=>openCoop(),
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')),0,{k:'coop',n:'Sun & Rain',s:'Jump together',open:()=>openCoop(),
   live:()=>{const o=coOffers();return o.length?o[0].n+' is waiting for a partner':'';}});
 GART.coop=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
   r(0,0,48,30,'#2c2233');for(let y=0;y<30;y+=6)for(let x=(y/6%2)*7-7;x<48;x+=14)r(x,y,13,5,'#33283c');
@@ -14301,7 +14310,7 @@ addEventListener('pagehide',()=>{if(eggMine!==eggSaved)eggSave();});
 window.__eggLeft=()=>eggLeft();   // automated checks only
 
 /* ---------- into the arcade ---------- */
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')+1),0,{k:'egg',n:'The Egg',s:'Tap it open, all together',open:()=>openEgg(),live:()=>''});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')+1),0,{k:'egg',n:'The Egg',s:'Tap it open',open:()=>openEgg(),live:()=>''});
 // the card in the arcade menu: night blue, the counter, an egg with a crack in its nest
 GART.egg=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1f2a44');r(8,2,32,6,'#121a2e');
   for(let i=0;i<7;i++)r(10+i*4,4,3,2,'#7cf08a');r(14,25,20,4,'#8a5a2c');r(13,24,22,2,'#b07a3e');
@@ -14769,11 +14778,45 @@ window.__fakeChat=(u,n,text)=>logChat({t:Date.now(),n:cleanText(n),text:cleanTex
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
 
-/* ---- pointing at furniture on desktop shows a hand cursor ---- */
-let houseHover=null;
-cvs.addEventListener('pointermove',e=>{if(scene!=='house'){houseHover=null;return;}const lx=e.clientX/S-RX,ly=e.clientY/S-RY;
-  houseHover=HOBJ.find(o=>(!o.own||!visiting)&&lx>o.box[0]&&lx<o.box[2]&&ly>o.box[1]&&ly<o.box[3])||null;cvs.style.cursor=houseHover?'pointer':'';});
-cvs.addEventListener('pointerleave',()=>{houseHover=null;cvs.style.cursor='';});
+/* ---- pointing with a mouse or trackpad (Sisi, 3 Dec 2026, like Panfu): what you can tap shows a hand cursor and a small
+   card saying what it is; in the arcade the thing lights up too, and a game's card shows its picture, a line about it
+   and who is playing. Phones have no hover: there the prompt at the bottom says it once you stand next to something. ---- */
+let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
+cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
+cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
+const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
+function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:[];}
+function hovFrame(){
+  let o=null;
+  if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
+  if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
+  if(!o){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}
+  const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
+  const sub=G?G.s||'':'',key=[name,sub,live].join('|');   // the same short line as in the games menu
+  if(key!==hovKey){hovKey=key;hovTag.textContent='';hovTag.classList.toggle('big',!!G);
+    if(G&&GART[o.g]){const cv=document.createElement('canvas');cv.width=48;cv.height=30;try{GART[o.g](cv.getContext('2d'));}catch(e){}hovTag.appendChild(pxCanvas(cv));}
+    const tx=document.createElement('div');tx.className='hovt';tx.appendChild(pgEl('b','',name));if(sub)tx.appendChild(pgEl('span','',sub));if(live)tx.appendChild(pgEl('em','',live));
+    hovTag.appendChild(tx);hovTag.hidden=false;}
+  // whole pixels, centred over the thing and just above it (below it when the top buttons are in the way)
+  const w=hovTag.offsetWidth,h=hovTag.offsetHeight,cx=(RX+(o.box[0]+o.box[2])/2)*S;
+  let x=Math.round(cx-w/2),y=Math.round((RY+o.box[1])*S-h-8);if(y<64)y=Math.round((RY+o.box[3])*S+8);
+  hovTag.style.left=clamp(x,6,innerWidth-w-6)+'px';hovTag.style.top=clamp(y,6,innerHeight-h-6)+'px';
+}
+// the thing under the pointer lights up: it is drawn once more on its own layer, added on top a little brighter, and
+// gets a light outline one pixel wide around its solid pixels (only near its box, so it stays cheap)
+let hlRing=null;
+function hovGlow(fn,t,box){
+  const W_=cvs.width,H_=cvs.height;if(!hlCv||hlCv.width!==W_||hlCv.height!==H_){hlCv=document.createElement('canvas');hlCv.width=W_;hlCv.height=H_;}
+  const hx=hlCv.getContext('2d',{willReadFrequently:true}),tr=g.getTransform();hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W_,H_);hx.setTransform(tr);hx.imageSmoothingEnabled=false;
+  const keep=X;X=hx;try{fn(t);}catch(e){}X=keep;hx.setTransform(1,0,0,1,0,0);
+  const x0=clamp(Math.floor(tr.e+box[0]-8),0,W_-1),y0=clamp(Math.floor(tr.f+box[1]-8),0,H_-1),w=Math.min(W_-x0,Math.ceil(box[2]-box[0]+16)),h=Math.min(H_-y0,Math.ceil(box[3]-box[1]+16));
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.3+.12*Math.sin(t*4);g.drawImage(hlCv,0,0);
+  if(w>2&&h>2){const d=hx.getImageData(x0,y0,w,h).data,ring=hx.createImageData(w,h),q=ring.data,on=(a,b)=>a>=0&&b>=0&&a<w&&b<h&&d[(b*w+a)*4+3]>200;
+    for(let b=0;b<h;b++)for(let a=0;a<w;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1))){const k=(b*w+a)*4;q[k]=255;q[k+1]=253;q[k+2]=247;q[k+3]=230;}
+    if(!hlRing)hlRing=document.createElement('canvas');hlRing.width=w;hlRing.height=h;hlRing.getContext('2d').putImageData(ring,0,0);
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(hlRing,x0,y0);}
+  g.restore();
+}
 function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
 
 /* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */
@@ -14973,7 +15016,7 @@ function frame(now){
   if(started&&scaledFor!==(scene==='house'?'house':'world'))resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -15385,7 +15428,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796310388"></script>
+<script src="config.js?v=1796321962"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15416,7 +15459,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '03.12. 16:06';
+  const BUILD = '03.12. 19:19';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16113,7 +16156,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 16:06';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 19:19';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

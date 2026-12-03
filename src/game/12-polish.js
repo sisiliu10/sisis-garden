@@ -2,11 +2,45 @@
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
 
-/* ---- pointing at furniture on desktop shows a hand cursor ---- */
-let houseHover=null;
-cvs.addEventListener('pointermove',e=>{if(scene!=='house'){houseHover=null;return;}const lx=e.clientX/S-RX,ly=e.clientY/S-RY;
-  houseHover=HOBJ.find(o=>(!o.own||!visiting)&&lx>o.box[0]&&lx<o.box[2]&&ly>o.box[1]&&ly<o.box[3])||null;cvs.style.cursor=houseHover?'pointer':'';});
-cvs.addEventListener('pointerleave',()=>{houseHover=null;cvs.style.cursor='';});
+/* ---- pointing with a mouse or trackpad (Sisi, 3 Dec 2026, like Panfu): what you can tap shows a hand cursor and a small
+   card saying what it is; in the arcade the thing lights up too, and a game's card shows its picture, a line about it
+   and who is playing. Phones have no hover: there the prompt at the bottom says it once you stand next to something. ---- */
+let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
+cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
+cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
+const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
+function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:[];}
+function hovFrame(){
+  let o=null;
+  if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
+  if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
+  if(!o){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}
+  const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
+  const sub=G?G.s||'':'',key=[name,sub,live].join('|');   // the same short line as in the games menu
+  if(key!==hovKey){hovKey=key;hovTag.textContent='';hovTag.classList.toggle('big',!!G);
+    if(G&&GART[o.g]){const cv=document.createElement('canvas');cv.width=48;cv.height=30;try{GART[o.g](cv.getContext('2d'));}catch(e){}hovTag.appendChild(pxCanvas(cv));}
+    const tx=document.createElement('div');tx.className='hovt';tx.appendChild(pgEl('b','',name));if(sub)tx.appendChild(pgEl('span','',sub));if(live)tx.appendChild(pgEl('em','',live));
+    hovTag.appendChild(tx);hovTag.hidden=false;}
+  // whole pixels, centred over the thing and just above it (below it when the top buttons are in the way)
+  const w=hovTag.offsetWidth,h=hovTag.offsetHeight,cx=(RX+(o.box[0]+o.box[2])/2)*S;
+  let x=Math.round(cx-w/2),y=Math.round((RY+o.box[1])*S-h-8);if(y<64)y=Math.round((RY+o.box[3])*S+8);
+  hovTag.style.left=clamp(x,6,innerWidth-w-6)+'px';hovTag.style.top=clamp(y,6,innerHeight-h-6)+'px';
+}
+// the thing under the pointer lights up: it is drawn once more on its own layer, added on top a little brighter, and
+// gets a light outline one pixel wide around its solid pixels (only near its box, so it stays cheap)
+let hlRing=null;
+function hovGlow(fn,t,box){
+  const W_=cvs.width,H_=cvs.height;if(!hlCv||hlCv.width!==W_||hlCv.height!==H_){hlCv=document.createElement('canvas');hlCv.width=W_;hlCv.height=H_;}
+  const hx=hlCv.getContext('2d',{willReadFrequently:true}),tr=g.getTransform();hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W_,H_);hx.setTransform(tr);hx.imageSmoothingEnabled=false;
+  const keep=X;X=hx;try{fn(t);}catch(e){}X=keep;hx.setTransform(1,0,0,1,0,0);
+  const x0=clamp(Math.floor(tr.e+box[0]-8),0,W_-1),y0=clamp(Math.floor(tr.f+box[1]-8),0,H_-1),w=Math.min(W_-x0,Math.ceil(box[2]-box[0]+16)),h=Math.min(H_-y0,Math.ceil(box[3]-box[1]+16));
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.3+.12*Math.sin(t*4);g.drawImage(hlCv,0,0);
+  if(w>2&&h>2){const d=hx.getImageData(x0,y0,w,h).data,ring=hx.createImageData(w,h),q=ring.data,on=(a,b)=>a>=0&&b>=0&&a<w&&b<h&&d[(b*w+a)*4+3]>200;
+    for(let b=0;b<h;b++)for(let a=0;a<w;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1))){const k=(b*w+a)*4;q[k]=255;q[k+1]=253;q[k+2]=247;q[k+3]=230;}
+    if(!hlRing)hlRing=document.createElement('canvas');hlRing.width=w;hlRing.height=h;hlRing.getContext('2d').putImageData(ring,0,0);
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(hlRing,x0,y0);}
+  g.restore();
+}
 function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
 
 /* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */

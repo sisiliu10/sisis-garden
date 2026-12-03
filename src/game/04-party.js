@@ -68,12 +68,12 @@ function pgStrip(W,players,score,mark,win){
 
 /* ================= Mini Games menu: arcade cards with a little pixel scene for each game ================= */
 const GAMES=[
- {k:'quiz',n:'Quiz Show',s:'Answer quick, beat your friends',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
- {k:'draw',n:'Doodle Guess',s:'One draws, the others guess',open:()=>openDraw(),live:()=>pgLive('draw')},
- {k:'hang',n:'Hangman',s:'Guess the word letter by letter',open:()=>openHang(),live:()=>pgLive('hang')},
- {k:'bee',n:'Bee Flight',s:'Fly the bee through the flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
- {k:'rain',n:'Rain Catch',s:'Catch the rain in your barrel',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
- {k:'c4',n:'Four in a Row',s:'Line up four before they do',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
+ {k:'quiz',n:'Quiz Show',s:'Answer the fastest',open:()=>openQuiz(),live:()=>{const q=quizState();return q&&!q.mine?`Running at ${q.by}`:'';}},
+ {k:'draw',n:'Doodle Guess',s:'Draw and guess',open:()=>openDraw(),live:()=>pgLive('draw')},
+ {k:'hang',n:'Hangman',s:'Guess the word',open:()=>openHang(),live:()=>pgLive('hang')},
+ {k:'bee',n:'Bee Flight',s:'Fly through flowers',open:()=>openArcade('bee'),live:()=>arcLiveLabel('bee'),rec:1},
+ {k:'rain',n:'Rain Catch',s:'Catch the rain',open:()=>openArcade('rain'),live:()=>arcLiveLabel('rain'),rec:1},
+ {k:'c4',n:'Four in a Row',s:'Line up four',open:()=>openC4(),live:()=>{const L=c4Leader(),c=c4State();return !L.self&&c?(c.ph==='wait'?`${c.p1[1]} is looking for someone`:`${c.p1[1]} is playing`):'';}},
 ];
 function pgLive(k){let by='';qFriends().forEach(p=>{const g=p.presence.pg;if(g&&g.k===k&&!by)by=str(g.by,14)||'Friend';});return by?`Running at ${by}`:'';}
 const GART={

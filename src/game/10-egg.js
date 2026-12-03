@@ -104,7 +104,7 @@ addEventListener('pagehide',()=>{if(eggMine!==eggSaved)eggSave();});
 window.__eggLeft=()=>eggLeft();   // automated checks only
 
 /* ---------- into the arcade ---------- */
-GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')+1),0,{k:'egg',n:'The Egg',s:'Tap it open, all together',open:()=>openEgg(),live:()=>''});
+GAMES.splice(Math.max(0,GAMES.findIndex(g=>g.k==='c4')+1),0,{k:'egg',n:'The Egg',s:'Tap it open',open:()=>openEgg(),live:()=>''});
 // the card in the arcade menu: night blue, the counter, an egg with a crack in its nest
 GART.egg=X=>{const r=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};r(0,0,48,30,'#1f2a44');r(8,2,32,6,'#121a2e');
   for(let i=0;i<7;i++)r(10+i*4,4,3,2,'#7cf08a');r(14,25,20,4,'#8a5a2c');r(13,24,22,2,'#b07a3e');
