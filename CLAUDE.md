@@ -17,7 +17,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   `src/game/*.js` concatenated in the order of `src/game/order.json` into one script (shared globals).
 - One canvas, logical pixels, `S` = scale. Helpers: `R`, `disc`, `ell`, `shade`, `mix`, `rng`.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
-  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc'),
+  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 320, the view follows you where it does not fit),
   3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden).
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.

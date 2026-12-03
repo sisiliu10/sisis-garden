@@ -993,6 +993,30 @@ def twofold(pw, chk, device):
         c.close()
 
 
+# --- the arcade hall: a big room that fills the phone, a sofa to sit on, a dance machine, pinball --------------
+def arcade_hall(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    A = lambda: pg.evaluate("()=>window.__arcRoom()") or {}
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__arcSpot('{k}')"))
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        chk("Map -> Arcade", goto_arcade(c))
+        v = pg.evaluate("()=>window.__arcView()")
+        if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
+        c.point(*spot("sofa"))
+        chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
+        c.point(*spot("sofa")); pg.wait_for_timeout(500)
+        chk("the sofa again: you get up", A().get("seat") is None)
+        c.point(*spot("dance"))
+        chk("the dance machine: you step on the pad and dance", wait_text_fn(pg, lambda: A().get("dance"), 12000), str(A()))
+        x, y = spot("dance"); c.point(x - 60, y + 70); pg.wait_for_timeout(500)
+        chk("a tap on the floor: you stop dancing and walk", not A().get("dance"))
+        c.point(*spot("pin1"))
+        chk("a pinball machine: a ball runs", wait_text_fn(pg, lambda: (A().get("pin") or [0, 0])[1], 12000), str(A()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1033,5 +1057,7 @@ JOURNEYS = [
     ("D kitchen", kitchen, DESKTOP),
     ("D twofold", twofold, DESKTOP),
     ("P twofold", twofold, PHONE),
+    ("D arcade hall", arcade_hall, DESKTOP),
+    ("P arcade hall", arcade_hall, PHONE),
     ("P kitchen", kitchen, PHONE),
 ]

@@ -2,6 +2,14 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Arcade-Halle als richtiger großer Raum)
+- Sisi: „ähnlich wie Garten, wirklich wie ein Raum, nicht nur die Karo-Dinger verlängern, Fläche oben und unten nutzen“.
+- Die Halle ist jetzt 212 × 320 statt 212 × 212 (`ARH`). Ihre Vorderkante sitzt direkt über den Knöpfen unten, darüber die hohe Wand; wo der Bildschirm zu kurz ist (Desktop, Handy quer), folgt die Ansicht der Figur (`roomOrigin`).
+- Boden: dunkler Arcade-Teppich mit gedämpften Neon-Formen (eine 40er-Kachel) statt Gitter, außerhalb in kleinen Stufen ins Dunkle.
+- Unten neu: zwei Flipper (antippen: eine Kugel läuft 5 s, Bumper klingeln), lila Sofa mit drei Plätzen (Präsenz `as`), Tanzmaschine (antippen: man tanzt auf dem Pad, Präsenz `dn`, andere sehen es), zwei Pflanzen. Ausgang ganz unten.
+- Oben: Lichttraverse mit Spots unter den Knöpfen, großes Neon „PLAY“, Neon-Joystick und Gamepad, Lautsprecher, Discokugel mit wandernden Lichtpunkten, zwei Neonröhren. Wie viel man von der hohen Wand sieht, hängt vom Bildschirm ab (bei 2×-Handys am meisten); dort oben ist nichts zum Spielen.
+- Journey „arcade hall“ (D/P). Bekannt wackelig unter Last: seesaw, visitors (gleiches Konto auf zwei Geräten), einzeln grün.
+
 ## 3. Dez 2026 (Arcade-Halle ohne Rahmen)
 - Sisi: Arcade mehr wie der Garten, kein Rahmen. Die Halle ist jetzt randlos: Wand und Neon-Boden laufen bis an den Bildschirmrand und werden nach außen in 10 kleinen Stufen dunkler (`arcadeHall()`, Ringe um den Raum, keine Kante sichtbar). Der dunkle Rand und die Neonstreifen an den Seiten sind weg, die Lichterkette läuft über die ganze Breite, der Ausgang ist eine Matte mit kurzer Neon-Schwelle.
 - Laufen geht weiter nur im eigentlichen Raum (Tippen außerhalb führt an den Rand). Häuschen, Küche und Baumhaus behalten ihren Rahmen, bis Sisi etwas anderes sagt.
