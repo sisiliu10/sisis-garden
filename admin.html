@@ -48,6 +48,15 @@
   #msg{color:#fffdf6;font-size:17px;padding:30px 0;text-align:center}
   #msg a{color:#fffdf6}
   .note{font-size:13px;color:#6b6372;margin:12px 0 0}
+  .reps{margin-bottom:14px}
+  .rh{font-family:Silkscreen,monospace;font-size:14px;font-weight:400;margin:0 0 4px}
+  .rep{border-top:1px solid #e6dfcf;padding:10px 0;display:flex;gap:12px;align-items:flex-start}
+  .rep:first-of-type{border-top:0}
+  .rep>div{flex:1;min-width:0}
+  .rep.done{opacity:.5}
+  .rep q{display:block;margin-top:4px;font-style:normal;quotes:none;background:#f4efe2;padding:4px 8px;word-break:break-word}
+  .rep p{margin:4px 0 0;word-break:break-word}
+  .rep button{font:inherit;font-size:14px;padding:4px 10px;border:2px solid #2a2430;background:#fff;cursor:pointer;white-space:nowrap}
   @media (max-width:620px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .hidem{display:none}
@@ -67,6 +76,7 @@
       <div class="stat"><b id="sDay">0</b><span>active in the last 24 hours</span></div>
       <div class="stat"><b id="sProj">0</b><span>projects planted</span></div>
     </div>
+    <div class="card reps" id="reps" hidden><h2 class="rh">Reports</h2><div id="repList"></div><p class="note">Within 24 hours: look at it, then remove what was written and, if needed, delete the account in Supabase (Authentication, Users).</p></div>
     <div class="card">
       <div class="bar"><input id="q" placeholder="Search by name…" maxlength="20"><button id="reload" type="button">Refresh</button></div>
       <table>
@@ -150,6 +160,28 @@
   }
   const line = (cls, t) => { const e = document.createElement('span'); e.className = cls; e.textContent = t; return e; };
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  // reports and messages from players (only the keeper can read these rows; the game sends them through the agents function)
+  let reports = [];
+  const WHY = { chat: 'something they wrote', name: 'their name', act: 'how they behave', garden: 'their garden', other: 'something else' };
+  function drawReports() {
+    const box = $('repList'); box.textContent = ''; $('reps').hidden = !reports.length;
+    reports.forEach(r => {
+      const row = document.createElement('div'); row.className = 'rep' + (r.st === 'done' ? ' done' : ''); const tx = document.createElement('div');
+      const head = document.createElement('b'); head.textContent = r.why === 'keeper' ? (r.byName || 'A player') + ' wrote to you' : (r.byName || 'A player') + ' reported ' + (r.aboutName || 'a player'); tx.appendChild(head);
+      if (r.why !== 'keeper' && WHY[r.why]) tx.appendChild(line('tag', WHY[r.why]));
+      tx.appendChild(line('sub', exact(r.t)));
+      if (r.text) { const q = document.createElement('q'); q.textContent = r.text; tx.appendChild(q); }
+      if (r.note) { const p = document.createElement('p'); p.textContent = r.note; tx.appendChild(p); }
+      if (r.about) { const a = document.createElement('a'); a.className = 'sub'; a.href = './?g=' + encodeURIComponent(r.about); a.textContent = 'Visit their garden'; tx.appendChild(a); }
+      row.appendChild(tx);
+      if (r.st !== 'done') { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Done';
+        b.onclick = async () => { b.disabled = true; const d = Object.assign({}, r); delete d.path; d.st = 'done';
+          const { error } = await sb.from('docs').update({ data: d, updated_at: new Date().toISOString() }).eq('path', r.path);
+          if (!error) { r.st = 'done'; drawReports(); } else b.disabled = false; };
+        row.appendChild(b); }
+      box.appendChild(row);
+    });
+  }
   function draw() {
     const q = $('q').value.trim().toLowerCase(), rows = $('rows'); rows.textContent = '';
     const l = list.filter(g => !q || g.name.toLowerCase().includes(q) || g.email.toLowerCase().includes(q)).sort((a, b) => {
@@ -208,6 +240,9 @@
       (geo || []).forEach(r => { const g = by[r.path.split('/').pop()], d = r.data || {}; if (!g) return; g.city = place(d.su) || place(d); g.now = place(d); });
     } catch (e) {}
     list.forEach(g => { g.city = g.city || ''; });
+    try { const { data: rp } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/reports/%').limit(300);
+      reports = (rp || []).filter(r => r.data).map(r => Object.assign({ path: r.path }, r.data)).sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.t - a.t); } catch (e) { reports = []; }
+    drawReports();
     $('noteAcc').hidden = hasUsers; $('q').placeholder = hasUsers ? 'Search by name or email…' : 'Search by name…';
     $('sAllL').textContent = hasUsers ? 'sign-ups, ' + list.filter(g => g.garden).length + ' with a garden' : 'gardens';
     $('sAll').textContent = list.length;

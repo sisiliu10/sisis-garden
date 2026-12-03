@@ -266,6 +266,19 @@
   </div>
 </div>
 
+<div class="modal" id="repM">
+  <div class="askp repp" role="dialog" aria-labelledby="repT">
+    <div class="askt" id="repT">Report</div>
+    <p class="stillsub" id="repS"></p>
+    <div class="repwhy" id="repWhy" role="group" aria-label="What is wrong"></div>
+    <textarea id="repNote" maxlength="500" rows="3"></textarea>
+    <label class="repblk" id="repBlkL"><input type="checkbox" id="repBlk" checked><span id="repBlkT">Also block them</span></label>
+    <p class="repdone" id="repDone" aria-live="polite" hidden></p>
+    <div class="repbtns"><button class="btn dark" id="repGo" type="button">Send report</button></div>
+    <button class="gclose" id="repNo" type="button">Cancel</button>
+  </div>
+</div>
+
 <div class="modal" id="gardens">
   <div class="panel falb" role="dialog" aria-labelledby="fbTitle">
     <button class="fbx" type="button" id="gClose" aria-label="Close">✕</button>
@@ -315,6 +328,9 @@
     <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
     <p><b>Coins</b> come from watering, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
     <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
+    <p><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <div class="hblk" id="hBlk" hidden></div>
+    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
   </div>

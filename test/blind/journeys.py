@@ -902,6 +902,37 @@ def whimsy(pw, chk, device):
         c.close()
 
 
+# --- safety: report a chat line and block the sender, unblock in Help, write to the keeper -----------------
+def safety(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__fakeChat('troll-x','Troll','you fucking idiot');window.__fakeChat('mia-x','Mia','nice garden!');}")
+        c.press(pg.locator("#chatBtn")); pg.wait_for_timeout(300)
+        lines = pg.locator("#chatList .cm").all_inner_texts()
+        chk("rude words in the chat are masked", any("f******" in t for t in lines) and not any("fucking" in t for t in lines), str(lines))
+        c.press(pg.locator("#chatList .cm", has_text="Troll").locator(".crep"))
+        form = pg.locator("#repM")
+        chk("the ⋯ next to a message opens a report about that player", wait_seen(pg, pg.get_by_text("Report Troll"), 3000))
+        chk("you can block them in the same step", pg.locator("#repBlk").is_checked())
+        c.press(pg.locator("#repGo"))
+        done = wait_seen(pg, pg.locator("#repDone"), 8000)
+        chk("send: you get an answer (sent, or try again later)", done, pg.locator("#repDone").inner_text() if done else "")
+        chk("Troll is blocked and their message is gone", pg.evaluate("()=>window.__blocked('troll-x')") and pg.locator("#chatList .cm", has_text="Troll").count() == 0)
+        c.press(pg.locator("#repNo"))
+        c.press(pg.get_by_role("button", name="?")); pg.wait_for_timeout(400)
+        row = pg.locator("#hBlk .hblkr", has_text="Troll")
+        chk("Help lists the players you blocked", seen(row))
+        if seen(row):
+            c.press(row.get_by_role("button", name="Unblock")); pg.wait_for_timeout(300)
+            chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
+        c.press(pg.locator("#bKeeper"))
+        chk("Help has a way to write to the garden keeper", wait_seen(pg, pg.get_by_text("Write to the garden keeper"), 3000) and seen(pg.locator("#repNote")))
+        c.press(pg.locator("#repNo"))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -936,6 +967,8 @@ JOURNEYS = [
     ("P visitors", visitors, PHONE),
     ("D whimsy", whimsy, DESKTOP),
     ("P whimsy", whimsy, PHONE),
+    ("D safety", safety, DESKTOP),
+    ("P safety", safety, PHONE),
     ("P toys", toys, PHONE),
     ("D kitchen", kitchen, DESKTOP),
     ("P kitchen", kitchen, PHONE),

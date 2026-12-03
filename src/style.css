@@ -586,7 +586,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(380px,calc(100vw - 12px));gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -646,6 +646,34 @@
 .skynav .btn{padding:2px 12px;font-size:16px}
 .skynav span{min-width:140px;text-align:center}
 .skycap{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.4;text-align:left}
+
+/* safety: the report form, report and block buttons, blocked players in Help */
+#repM .repp{width:min(440px,100%)}
+#repS{word-break:break-word}
+.repwhy{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.repwhy.need .repc{border-color:#e8506c}
+.repc{font:inherit;font-size:14px;line-height:1.2;padding:6px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.repc.on{background:var(--ink);color:#fff}
+#repNote{display:block;width:100%;margin-top:12px;font:inherit;font-size:15px;line-height:1.35;padding:8px 10px;border:2px solid var(--ink);background:#fff;resize:vertical;border-radius:0;-webkit-appearance:none;appearance:none}
+#repNote[hidden]{display:none}
+.repblk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;cursor:pointer}
+.repblk[hidden]{display:none}
+.repblk input{width:16px;height:16px;margin:0;accent-color:#2a2430}
+.repdone{margin:12px 0 0;font-size:15px;line-height:1.4}
+.repbtns{display:flex;justify-content:flex-end;margin-top:12px}
+.repbtns .btn{padding:6px 14px}
+#actMenu .abr{flex-basis:100%;height:0}
+#actMenu .btn.quiet{background:#fffdf7;color:#6d6472;border-color:#b9b0a4;font-weight:400}
+#chatWin .cm{position:relative}
+#chatWin .cm:has(.crep){padding-right:24px}
+.crep{position:absolute;top:1px;right:2px;font:inherit;font-size:14px;line-height:14px;padding:2px 4px;background:none;border:0;color:#9a919e;cursor:pointer}
+.crep:hover{color:var(--ink)}
+.asafe{display:flex;gap:14px;margin-top:10px}
+.hblk{margin:6px 0 10px;border:2px solid rgba(42,36,48,.25);padding:8px 10px}
+.hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin-bottom:4px}
+.hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.hblkr .btn{font-size:13px;padding:3px 9px}
+#bKeeper{margin:4px 0 6px;font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #8a6414}

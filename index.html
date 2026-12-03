@@ -602,7 +602,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(380px,calc(100vw - 12px));gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -662,6 +662,34 @@
 .skynav .btn{padding:2px 12px;font-size:16px}
 .skynav span{min-width:140px;text-align:center}
 .skycap{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.4;text-align:left}
+
+/* safety: the report form, report and block buttons, blocked players in Help */
+#repM .repp{width:min(440px,100%)}
+#repS{word-break:break-word}
+.repwhy{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.repwhy.need .repc{border-color:#e8506c}
+.repc{font:inherit;font-size:14px;line-height:1.2;padding:6px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.repc.on{background:var(--ink);color:#fff}
+#repNote{display:block;width:100%;margin-top:12px;font:inherit;font-size:15px;line-height:1.35;padding:8px 10px;border:2px solid var(--ink);background:#fff;resize:vertical;border-radius:0;-webkit-appearance:none;appearance:none}
+#repNote[hidden]{display:none}
+.repblk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;cursor:pointer}
+.repblk[hidden]{display:none}
+.repblk input{width:16px;height:16px;margin:0;accent-color:#2a2430}
+.repdone{margin:12px 0 0;font-size:15px;line-height:1.4}
+.repbtns{display:flex;justify-content:flex-end;margin-top:12px}
+.repbtns .btn{padding:6px 14px}
+#actMenu .abr{flex-basis:100%;height:0}
+#actMenu .btn.quiet{background:#fffdf7;color:#6d6472;border-color:#b9b0a4;font-weight:400}
+#chatWin .cm{position:relative}
+#chatWin .cm:has(.crep){padding-right:24px}
+.crep{position:absolute;top:1px;right:2px;font:inherit;font-size:14px;line-height:14px;padding:2px 4px;background:none;border:0;color:#9a919e;cursor:pointer}
+.crep:hover{color:var(--ink)}
+.asafe{display:flex;gap:14px;margin-top:10px}
+.hblk{margin:6px 0 10px;border:2px solid rgba(42,36,48,.25);padding:8px 10px}
+.hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin-bottom:4px}
+.hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.hblkr .btn{font-size:13px;padding:3px 9px}
+#bKeeper{margin:4px 0 6px;font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #8a6414}
@@ -1647,6 +1675,19 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
   </div>
 </div>
 
+<div class="modal" id="repM">
+  <div class="askp repp" role="dialog" aria-labelledby="repT">
+    <div class="askt" id="repT">Report</div>
+    <p class="stillsub" id="repS"></p>
+    <div class="repwhy" id="repWhy" role="group" aria-label="What is wrong"></div>
+    <textarea id="repNote" maxlength="500" rows="3"></textarea>
+    <label class="repblk" id="repBlkL"><input type="checkbox" id="repBlk" checked><span id="repBlkT">Also block them</span></label>
+    <p class="repdone" id="repDone" aria-live="polite" hidden></p>
+    <div class="repbtns"><button class="btn dark" id="repGo" type="button">Send report</button></div>
+    <button class="gclose" id="repNo" type="button">Cancel</button>
+  </div>
+</div>
+
 <div class="modal" id="gardens">
   <div class="panel falb" role="dialog" aria-labelledby="fbTitle">
     <button class="fbx" type="button" id="gClose" aria-label="Close">✕</button>
@@ -1696,6 +1737,9 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
     <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
     <p><b>Coins</b> come from watering, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
     <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
+    <p><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <div class="hblk" id="hBlk" hidden></div>
+    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
   </div>
@@ -5462,7 +5506,7 @@ function syncRoom(){lastPres='';}
 function roomLive(){ if(!room||roomDead) return false; try{return !!room.connected();}catch(e){return roomUp;} }
 function roomPeers(){
   if(!room) return []; let ps; try{ps=room.peers();}catch(e){return [];}
-  const k=gardenKey(); return ps.filter(p=>(p.isMe&&p.sameTab)||(!!k&&p.presence&&p.presence.g===k));
+  const k=gardenKey(); return ps.filter(p=>(p.isMe&&p.sameTab)||(!!k&&p.presence&&p.presence.g===k&&!isBlocked(peerUid(p))));   // someone you blocked is never here for you
 }
 function isHostPeer(p){ return !p.isMe&&!!visiting&&((!!p.by&&p.by===visiting.id)||(!!p.presence&&p.presence.u===visiting.id)); }
 let velT=0,velX=0,velY=0,velPX=null,velPY=null;
@@ -5520,11 +5564,11 @@ function livePeers(){
     {const inh=q.s==='h'?1:0;if(gh.inh===0&&inh===1)Sfx.door(.4);gh.inh=inh;}
     {const aln=q.al?1:0;if(gh.alp===0&&aln===1&&scene==='garden'&&q.s!=='h')Sfx.sit(.5);if(gh.alp===1&&aln===0&&q.s==='g')alpDrop={x:gh.x,y:gh.y};gh.alp=aln;}
     {const sln=q.sl===1||q.sl===2?q.sl:0;if(scene==='garden'&&q.s!=='h'){if(gh.slp===1&&sln===2)Sfx.whee(.5);if(gh.slp===2&&sln===0)Sfx.yay(.55);}gh.slp=sln;}
-    if(q.say&&typeof q.say.t==='string'&&q.say.n!==gh.sayN){if(gh.sayN!==undefined||now-roomT0>4000)logChat({t:Date.now(),n:str(q.n,14)||'Friend',text:q.say.t.slice(0,80)});gh.sayN=q.say.n;gh.sayT=q.say.t.slice(0,80);gh.sayUntil=now+6000+q.say.t.length*60;}
+    if(q.say&&typeof q.say.t==='string'&&q.say.n!==gh.sayN){if(gh.sayN!==undefined||now-roomT0>4000)logChat({t:Date.now(),n:cleanText(str(q.n,14))||'Friend',text:cleanText(q.say.t.slice(0,80)),u:peerUid(p)});gh.sayN=q.say.n;gh.sayT=cleanText(q.say.t.slice(0,80));gh.sayUntil=now+6000+q.say.t.length*60;}
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({hr:(q.hr===1||q.hr===2||q.hr===3)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:str(q.n,14)||'Friend',look:cleanLook(q.l)});
+    out.push({hr:(q.hr===1||q.hr===2||q.hr===3)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l)});
   }
   return out;
 }
@@ -8082,6 +8126,8 @@ function renderFbPage(){
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
     else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
     pg.appendChild(acts);
+    {const sf=el('div','asafe'),rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
+      rp.onclick=()=>{gardensM.classList.remove('show');openReport({u:gd.id,n:d.name,why:'garden'});};bk.onclick=()=>{gardensM.classList.remove('show');openReport({mode:'block',u:gd.id,n:d.name});};sf.append(rp,bk);pg.appendChild(sf);}
   } else {
     // your own page: fill-in lines like in a real friendship book
     const f=el('form','afill');f.autocomplete='off';
@@ -10390,8 +10436,12 @@ let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
 [['pill','🦙 Ride along'],['swing','🎐 Give a push'],['kiss','💋 Kiss'],['push','💨 Push'],['balloon','💦 Balloon']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+// report or block whoever you tapped (quieter than the play buttons)
+{const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
+[['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
+  b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
-function openActMenu(p,cx,cy){actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actMenu.classList.add('show');
+function openActMenu(p,cx,cy){actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
@@ -13958,11 +14008,107 @@ function renderChat(jump){
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
-    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
+    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);
+    if(!m.me){const rb=document.createElement('button');rb.type='button';rb.className='crep';rb.textContent='⋯';rb.setAttribute('aria-label','Report or block '+m.n);rb.onclick=()=>openReport({u:m.u||'',n:m.n,text:m.text});r.appendChild(rb);}
+    chatList.appendChild(r);});
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
 setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!!chatList.querySelector('.ce')!==!chatMem.length)renderChat();}},1500);
+/* ================= safety: block and report (App Store guideline 1.2, Sisi, 3 Dec 2026) =================
+   Block: a blocked player disappears for you everywhere: their figure, chat lines and bubbles, what they do to you
+   (push, balloon, kiss), their garden in the lists and their friend requests. A friendship ends. The list is private
+   (data/users/<you>/block); Help shows it, with a way to undo.
+   Report: a player, a chat line or a garden goes to the garden keeper through the agents function. It is stored where
+   only the keeper can read it and mailed to her, so it can be handled within a day. The same form writes to the keeper
+   (the in-app contact Apple asks for; no address in the game).
+   Filter: chat lines and names pass a small filter that masks slurs and the worst swearing. */
+let blocks=[],blkSet=new Set(),blkAt=0,blkK='';
+const blkKey=()=>'garden-block-'+(myId||'me');
+function blkLoad(){
+  if(blkK===blkKey())return;blkK=blkKey();blocks=[];blkAt=0;
+  try{const o=JSON.parse(localStorage.getItem(blkK));if(o&&Array.isArray(o.list)){blocks=o.list.filter(b=>b&&typeof b.u==='string');blkAt=+o.at||0;}}catch(e){}
+  blkSet=new Set(blocks.map(b=>b.u));
+  if(window.__safety&&myId){const k=blkK;window.__safety.blocks().then(d=>{
+    if(!d||blkK!==k)return;if((+d.at||0)>blkAt){blocks=(d.list||[]).filter(b=>b&&typeof b.u==='string');blkAt=+d.at||0;blkSet=new Set(blocks.map(b=>b.u));blkKeep();blkApply();}
+    else if(blkAt>(+d.at||0))window.__safety.saveBlocks(blocks,blkAt);}).catch(()=>{});}
+}
+function isBlocked(u){blkLoad();return !!u&&blkSet.has(String(u));}
+const peerUid=p=>p&&(p.by||(p.presence&&typeof p.presence.u==='string'?p.presence.u:''))||'';
+function blkKeep(){try{localStorage.setItem(blkKey(),JSON.stringify({list:blocks,at:blkAt}));}catch(e){}}
+function blkSave(){blkAt=Date.now();blkSet=new Set(blocks.map(b=>b.u));blkKeep();if(window.__safety&&myId)window.__safety.saveBlocks(blocks,blkAt).catch(()=>{});}
+function blockUser(u,n){
+  u=String(u||'');if(!u||u===myId||isBlocked(u))return;
+  blocks.push({u,n:String(n||'').slice(0,30),t:Date.now()});blocks=blocks.slice(-300);blkSave();blkApply(u);
+}
+function unblockUser(u){blkLoad();blocks=blocks.filter(b=>b.u!==u);blkSave();try{refreshGardens();}catch(e){}renderBlocked();}
+// what a block changes right away
+function blkApply(u){
+  gardensList=gardensList.filter(gd=>!isBlocked(gd.id));
+  if(home&&u){home.fr=(home.fr||[]).filter(x=>x!==u);home.fdecl=[...new Set((home.fdecl||[]).concat([u]))].slice(-200);persist();}
+  if(visiting&&isBlocked(String(visiting.id)))goHome();
+  chatMem=chatMem.filter(m=>!m.u||!isBlocked(m.u));if(chatOpen())renderChat();
+  try{updateReqBadge();}catch(e){}
+  renderBlocked();
+}
+
+/* ---------- the filter ---------- */
+// stems are masked with whatever follows them; short words only on their own
+const BAD_STEM=['fuck','motherfuck','cunt','bitch','whore','slut','faggot','nigger','nigga','retard','fotze','hurensohn','schlampe','wichser','arschloch','missgeburt','schwuchtel','kanake'];
+const BAD_WORD=['fag','fags','kys','hure','huren','fick','ficken','ficker','fickt','spast','spasti','neger'];
+const BAD_RE=new RegExp('(^|[^a-zäöüß])((?:'+BAD_STEM.join('|')+')[a-zäöüß]*|(?:'+BAD_WORD.join('|')+')(?=[^a-zäöüß]|$))','gi');
+function cleanText(s){return String(s==null?'':s).replace(BAD_RE,(m,a,w)=>a+w.charAt(0)+'*'.repeat(w.length-1));}
+
+/* ---------- the form: report someone, block someone, or write to the keeper ---------- */
+const repM=document.getElementById('repM');
+const REP_WHY=[['chat','Something they wrote'],['name','Their name'],['act','How they behave'],['garden','Their garden'],['other','Something else']];
+let rep=null;   // {mode:'report'|'block'|'keeper', u, n, text, g, why}
+function openReport(o){
+  rep=Object.assign({mode:'report',u:'',n:'',text:'',g:'',why:o&&o.text?'chat':''},o);closeActMenu();
+  const T=document.getElementById('repT'),Sx=document.getElementById('repS'),W=document.getElementById('repWhy'),N=document.getElementById('repNote'),BL=document.getElementById('repBlkL'),B=document.getElementById('repBlk'),go=document.getElementById('repGo'),done=document.getElementById('repDone');
+  const who=rep.n||'this player';done.hidden=true;go.hidden=false;go.disabled=false;N.value='';N.hidden=rep.mode==='block';W.textContent='';W.hidden=rep.mode!=='report';
+  document.getElementById('repNo').textContent='Cancel';
+  if(rep.mode==='keeper'){T.textContent='Write to the garden keeper';Sx.textContent='A question, an idea, or something that went wrong. The garden keeper reads every message.';N.placeholder='Your message';go.textContent='Send';BL.hidden=true;}
+  else if(rep.mode==='block'){T.textContent='Block '+who+'?';Sx.textContent='You won’t see them, their messages or their garden anymore. You can undo this in Help.';go.textContent='Block';BL.hidden=true;}
+  else{
+    T.textContent='Report '+who;Sx.textContent=rep.text?'“'+rep.text+'”':'What is wrong?';N.placeholder='What happened? (optional)';go.textContent='Send report';
+    REP_WHY.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='repc'+(rep.why===k?' on':'');b.textContent=l;b.setAttribute('aria-pressed',rep.why===k?'true':'false');
+      b.onclick=()=>{rep.why=k;W.querySelectorAll('.repc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});};W.appendChild(b);});
+    BL.hidden=!rep.u||rep.u===myId;B.checked=true;document.getElementById('repBlkT').textContent='Also block '+who;
+  }
+  repM.classList.add('show');
+}
+function closeReport(){repM.classList.remove('show');rep=null;}
+document.getElementById('repNo').onclick=closeReport;
+repM.addEventListener('click',e=>{if(e.target===repM)closeReport();});
+document.getElementById('repGo').onclick=async()=>{
+  if(!rep)return;const go=document.getElementById('repGo'),done=document.getElementById('repDone'),note=document.getElementById('repNote').value.trim().slice(0,500),r=rep;
+  const finish=msg=>{done.textContent=msg;done.hidden=false;go.hidden=true;document.getElementById('repNo').textContent='Close';};
+  if(r.mode==='block'){blockUser(r.u,r.n);finish(r.n?r.n+' is blocked.':'Blocked.');return;}
+  if(r.mode==='keeper'&&!note){document.getElementById('repNote').focus();return;}
+  if(r.mode==='report'&&!r.why){document.getElementById('repWhy').classList.add('need');setTimeout(()=>document.getElementById('repWhy').classList.remove('need'),700);return;}
+  // a block happens at once, also when the report cannot be sent right now
+  if(r.mode==='report'&&r.u&&document.getElementById('repBlk').checked)blockUser(r.u,r.n);
+  go.disabled=true;go.textContent='Sending…';
+  let res=null;try{res=window.__safety?await window.__safety.report({about:r.u,name:r.n,why:r.mode==='keeper'?'keeper':r.why,text:r.text,note,g:r.g||gardenKey()}):null;}catch(e){}
+  if(res&&res.ok)finish(r.mode==='keeper'?'Thank you. Your message is with the garden keeper.':'Thank you. The garden keeper looks at every report within a day.');
+  else{go.disabled=false;go.textContent=r.mode==='keeper'?'Send':'Send report';finish(res&&res.error==='limit'?'That was a lot of reports today. Please try again tomorrow.':'It could not be sent right now. Please try again later.');go.hidden=false;}
+};
+
+/* ---------- in Help: who you blocked, and a way to write to the keeper ---------- */
+function renderBlocked(){
+  const box=document.getElementById('hBlk');if(!box)return;box.textContent='';blkLoad();
+  if(!blocks.length){box.hidden=true;return;}box.hidden=false;
+  const h=document.createElement('div');h.className='hblkh';h.textContent='Blocked';box.appendChild(h);
+  blocks.slice().reverse().forEach(b=>{const r=document.createElement('div');r.className='hblkr';const n=document.createElement('span');n.textContent=b.n||'A player';
+    const u=document.createElement('button');u.type='button';u.className='btn';u.textContent='Unblock';u.onclick=()=>unblockUser(b.u);r.append(n,u);box.appendChild(r);});
+}
+document.getElementById('bKeeper').onclick=()=>{document.getElementById('help').classList.remove('show');openReport({mode:'keeper'});};
+new MutationObserver(()=>{if(document.getElementById('help').classList.contains('show'))renderBlocked();}).observe(document.getElementById('help'),{attributes:true,attributeFilter:['class']});
+
+// automated checks
+window.__blocked=u=>isBlocked(u);
+window.__fakeChat=(u,n,text)=>logChat({t:Date.now(),n:cleanText(n),text:cleanText(text),u});
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -14146,7 +14292,7 @@ let last=performance.now(),uiTick=0;
 let mySay=null, sayN=0;
 const chatIn=document.getElementById('chatIn'), bubBox=document.getElementById('bubbles');let typingAt=0;
 chatIn.addEventListener('input',()=>{typingAt=performance.now();});chatIn.addEventListener('blur',()=>{typingAt=0;});
-document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=chatIn.value.trim().slice(0,80);if(!t)return;
+document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=cleanText(chatIn.value.trim().slice(0,80));if(!t)return;
   sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
   logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
 function drawBubbles(){
@@ -14406,7 +14552,7 @@ let gLoadT=0,gLoading=null,gAgain=false;
 function gardenIds(){return [myId,OWNER_ID!=='__none__'?OWNER_ID:null,visiting&&visiting.id,inviteId].concat((home&&home.fr)||[]);}
 function setGardens(list){
   const m=new Map();list.forEach(g=>m.set(g.id,g));gExtra.forEach((g,id)=>{if(!m.has(id))m.set(id,g);});
-  gardensList=[...m.values()].map(x=>({id:x.id,data:cleanGarden(x.data)})).filter(x=>x.data);
+  gardensList=[...m.values()].map(x=>({id:x.id,data:cleanGarden(x.data)})).filter(x=>x.data&&!isBlocked(x.id));
   if(OWNER_ID!=='__none__')gardensList.forEach(x=>{x.data.owner=x.id===OWNER_ID;});
   handleInvite();updateReqBadge();
   if(visiting){const v=gardensList.find(x=>x.id===visiting.id);if(v){visiting.data=v.data;rebuildLabels();refreshChrome();}}
@@ -14583,7 +14729,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796294757"></script>
+<script src="config.js?v=1796295921"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -14614,7 +14760,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '03.12. 11:45';
+  const BUILD = '03.12. 12:05';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -15144,6 +15290,26 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- safety: the players you blocked (only you can read it); reports go to the garden keeper ---------- */
+  window.__safety = {
+    async blocks() {
+      if (!uid) return null;
+      try { const d = await getDoc('data/users/' + uid + '/block'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
+    },
+    async saveBlocks(list, at) {
+      if (!uid) return false;
+      const L = (Array.isArray(list) ? list : []).filter(b => b && /^[\w-]{1,64}$/.test(String(b.u || ''))).slice(-300).map(b => ({ u: String(b.u), n: String(b.n || '').slice(0, 30), t: Math.floor(+b.t || 0) }));
+      try { await setDoc('data/users/' + uid + '/block', { list: L, at: Math.floor(+at || Date.now()) }); return true; } catch (e) { return false; }
+    },
+    // stored by the agents function where only the keeper can read it, and mailed to her
+    async report(o) {
+      if (!uid || !o) return { error: 'auth' };
+      const body = { kind: 'report', about: /^[\w-]{1,64}$/.test(String(o.about || '')) ? String(o.about) : '', name: String(o.name || '').slice(0, 30), why: String(o.why || '').slice(0, 10),
+        text: String(o.text || '').slice(0, 200), note: String(o.note || '').slice(0, 500), g: String(o.g || '').slice(0, 40) };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; } catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- coins: your own wallet and what you bought; visitors can read it to show your decorations ---------- */
   window.__coins = {
     async load(id) {
@@ -15257,7 +15423,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 11:45';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 03.12. 12:05';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 3. Dez 2026 (Melden und Blockieren)
+- Für den App Store (Guideline 1.2): neues Modul `12-safety.js`.
+- Melden: Spieler antippen (neue zweite Zeile „Report“, „Block“ im Aktionsmenü), „⋯“ an jeder fremden Chatzeile, „Report“/„Block“ auf der Freundebuch-Seite einer Person. Formular mit Grund (wrote, name, behave, garden, else), optionaler Notiz, „Also block“ (vorausgewählt).
+- Meldungen laufen über `functions/agents` (kind 'report'): gespeichert unter `data/users/<OWNER>/reports/...` (nur Sisi), E-Mail an Sisi über Resend, max. 10 pro Tag und Spieler. admin.html zeigt sie oben mit „Done“. **Braucht ein Redeploy von functions/agents**, bis dahin sagt das Formular „try again later“ (die Funktion antwortet auf Unbekanntes nur leer, keine KI).
+- Blockieren: sofort und auch ohne Netz. Blockierte Spieler sind für einen unsichtbar (Figur, Chat, Blasen, Aktionen wie Schubsen über `roomPeers`), ihr Garten und ihre Anfragen verschwinden aus den Listen, eine Freundschaft endet. Liste privat in `data/users/<uid>/block`, in der Hilfe mit „Unblock“.
+- Kontakt ohne Adresse im Spiel: „Write to the garden keeper“ in der Hilfe (gleicher Weg wie Meldungen).
+- Filter: Chatzeilen und Namen maskieren Beleidigungen und harte Schimpfwörter (`cleanText`, Deutsch und Englisch).
+- Journey „safety“ (D/P), Hook `__fakeChat`.
+
 ## 3. Dez 2026 (Hängematte, Teleskop, Eiswagen, Baumhaus)
 - Shop: Hammock 200, Telescope 300, Ice cream cart 350, Treehouse 5000 (zweiter Traumkauf). Neue Module `10-whimsy.js` (Garten) und `03-treehouse.js` (Raum, `hroom` 3).
 - Hängematte (links vom Pool): reinlegen, sie schaukelt, nach ~7 s schläft man (Zzz). Antippen woanders oder Pfeiltaste: aufstehen. Freunde sehen dich liegen (Präsenz `hm`).

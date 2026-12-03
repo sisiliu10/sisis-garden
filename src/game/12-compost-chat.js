@@ -147,7 +147,9 @@ function renderChat(jump){
   chatMem.forEach(m=>{const r=document.createElement('div');r.className='cm'+(m.me?' me':'');
     if(!m.me){const b=document.createElement('b');b.textContent=m.n;r.appendChild(b);}
     const tx=document.createElement('span');tx.textContent=m.text;r.appendChild(tx);
-    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);chatList.appendChild(r);});
+    const ti=document.createElement('i');ti.textContent=fmtT(m.t);r.appendChild(ti);
+    if(!m.me){const rb=document.createElement('button');rb.type='button';rb.className='crep';rb.textContent='⋯';rb.setAttribute('aria-label','Report or block '+m.n);rb.onclick=()=>openReport({u:m.u||'',n:m.n,text:m.text});r.appendChild(rb);}
+    chatList.appendChild(r);});
   if(stick)chatList.scrollTop=chatList.scrollHeight;
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open

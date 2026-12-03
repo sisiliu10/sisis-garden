@@ -8,7 +8,7 @@ let last=performance.now(),uiTick=0;
 let mySay=null, sayN=0;
 const chatIn=document.getElementById('chatIn'), bubBox=document.getElementById('bubbles');let typingAt=0;
 chatIn.addEventListener('input',()=>{typingAt=performance.now();});chatIn.addEventListener('blur',()=>{typingAt=0;});
-document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=chatIn.value.trim().slice(0,80);if(!t)return;
+document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefault();const t=cleanText(chatIn.value.trim().slice(0,80));if(!t)return;
   sayN++;mySay={n:sayN,t,until:performance.now()+6000+t.length*60};chatIn.value='';   // the field keeps focus: you can write on
   logChat({t:Date.now(),n:me().name||'Me',text:t,me:true});Voice.say(t);});
 function drawBubbles(){
@@ -268,7 +268,7 @@ let gLoadT=0,gLoading=null,gAgain=false;
 function gardenIds(){return [myId,OWNER_ID!=='__none__'?OWNER_ID:null,visiting&&visiting.id,inviteId].concat((home&&home.fr)||[]);}
 function setGardens(list){
   const m=new Map();list.forEach(g=>m.set(g.id,g));gExtra.forEach((g,id)=>{if(!m.has(id))m.set(id,g);});
-  gardensList=[...m.values()].map(x=>({id:x.id,data:cleanGarden(x.data)})).filter(x=>x.data);
+  gardensList=[...m.values()].map(x=>({id:x.id,data:cleanGarden(x.data)})).filter(x=>x.data&&!isBlocked(x.id));
   if(OWNER_ID!=='__none__')gardensList.forEach(x=>{x.data.owner=x.id===OWNER_ID;});
   handleInvite();updateReqBadge();
   if(visiting){const v=gardensList.find(x=>x.id===visiting.id);if(v){visiting.data=v.data;rebuildLabels();refreshChrome();}}

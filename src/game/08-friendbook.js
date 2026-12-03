@@ -198,6 +198,8 @@ function renderFbPage(){
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
     else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
     pg.appendChild(acts);
+    {const sf=el('div','asafe'),rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
+      rp.onclick=()=>{gardensM.classList.remove('show');openReport({u:gd.id,n:d.name,why:'garden'});};bk.onclick=()=>{gardensM.classList.remove('show');openReport({mode:'block',u:gd.id,n:d.name});};sf.append(rp,bk);pg.appendChild(sf);}
   } else {
     // your own page: fill-in lines like in a real friendship book
     const f=el('form','afill');f.autocomplete='off';

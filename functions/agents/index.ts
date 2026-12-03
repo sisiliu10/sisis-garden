@@ -8,6 +8,8 @@
 // (to) and NOTIFY_FROM (a sender on the Resend domain). No address lives in this file.
 // Hard limits so the bill stays tiny: 1 agent round and 15 quizzes per person per day, 150 calls a day for everyone,
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
+// Reports (kind 'report'): a player reports another player or writes to the keeper; stored in a row only the keeper can
+// read and mailed to her with the same Resend secrets. At most 10 a day per player.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const KEY = Deno.env.get('ANTHROPIC_API_KEY');
@@ -209,6 +211,44 @@ Deno.serve(async (req) => {
       let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
       return out({ audio: btoa(bin) });
     } catch { return out({ error: 'tts' }); }
+  }
+
+  if (body?.kind === 'report') {
+    // A player reports someone (a chat line, a name, how they behave, their garden) or writes to the keeper. Stored where
+    // only the keeper can read it (data/users/<OWNER>/reports/...), and mailed to her so it is handled within a day.
+    // At most 10 a day per player.
+    const why = ['chat', 'name', 'act', 'garden', 'other', 'keeper'].includes(body?.why) ? body.why : 'other';
+    const about = /^[\w-]{1,64}$/.test(s(body?.about, 64)) ? s(body.about, 64) : '';
+    const note = s(body?.note, 500).trim(), text = s(body?.text, 200).trim();
+    if (why === 'keeper' ? !note : !about && !s(body?.name, 30)) return out({ error: 'bad' });
+    const day = new Date().toISOString().slice(0, 10), upath = 'app/report-usage/' + day;
+    const { data: urow } = await admin.from('docs').select('data').eq('path', upath).maybeSingle();
+    const uu: any = urow?.data || {};
+    if ((uu[user.id] || 0) >= 10) return out({ error: 'limit' });
+    await admin.from('docs').upsert({ path: upath, owner: OWNER, data: { ...uu, [user.id]: (uu[user.id] || 0) + 1 }, updated_at: new Date().toISOString() });
+    const nameOf = async (id: string) => { if (!id) return ''; try { const { data: g } = await admin.from('docs').select('data').eq('path', 'gardens/' + id).maybeSingle(); return s(g?.data?.name, 30); } catch { return ''; } };
+    const byName = await nameOf(user.id), aboutName = (await nameOf(about)) || s(body?.name, 30);
+    const now = Date.now(), path = 'data/users/' + OWNER + '/reports/' + now + '-' + user.id.slice(0, 8);
+    const data = { t: now, by: user.id, byName, about, aboutName, why, text, note, g: s(body?.g, 40), st: 'new' };
+    const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data, updated_at: new Date().toISOString() });
+    if (we) return out({ error: 'save' });
+    if (RKEY && NOTIFY_TO && NOTIFY_FROM) {
+      const one = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
+      const WHY: Record<string, string> = { chat: 'something they wrote', name: 'their name', act: 'how they behave', garden: 'their garden', other: 'something else', keeper: '' };
+      const subject = why === 'keeper' ? 'Message from ' + (one(byName) || 'a player') : 'Report about ' + (one(aboutName) || 'a player');
+      const mail = (why === 'keeper' ? (one(byName) || 'A player') + ' wrote to you:\n\n' + note :
+        (one(byName) || 'A player') + ' reported ' + (one(aboutName) || 'a player') + ' for ' + WHY[why] + '.\n' +
+        (text ? '\nThe message: "' + one(text) + '"\n' : '') + (note ? '\nTheir note: ' + note + '\n' : '') +
+        '\nReported player id: ' + about + '\nWithin 24 hours: look at it, remove the content and, if needed, delete the account (Supabase, Authentication, Users).') +
+        '\n\nAll reports: ' + ADMIN_URL + '\n';
+      try {
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST', headers: { Authorization: 'Bearer ' + RKEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: NOTIFY_FROM, to: [NOTIFY_TO], subject, text: mail }), signal: AbortSignal.timeout(6000),
+        });
+      } catch { /* it is stored; the admin page shows it */ }
+    }
+    return out({ ok: true });
   }
 
   if (!KEY && !GKEY) return out({ error: 'off' });

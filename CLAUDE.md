@@ -17,7 +17,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   `src/game/*.js` concatenated in the order of `src/game/order.json` into one script (shared globals).
 - One canvas, logical pixels, `S` = scale. Helpers: `R`, `disc`, `ell`, `shade`, `mix`, `rng`.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
-  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc').
+  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc'),
+  3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden).
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles
@@ -29,6 +30,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   aloud on their own screen. Nothing else about the player. Limits in characters per player, day and month. Sisi chose this (2 Dec 2026).
   Resend (only when RESEND_API_KEY, NOTIFY_EMAIL and NOTIFY_FROM are set): one email to the garden keeper when a newly
   signed-up player is first seen (name, handle, city, link to admin.html). Sisi asked for this (2 Dec 2026).
+  Reports (kind 'report', only when a player reports someone or writes to the keeper): stored in
+  `data/users/<OWNER>/reports/...` (readable by the keeper only, shown on admin.html) and mailed to the keeper via Resend:
+  reporter and reported name, the reason, the reported chat line and the note. At most 10 a day per player. Sisi asked
+  for this (3 Dec 2026, App Store guideline 1.2). Blocks are private: `data/users/<uid>/block`.
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
   nothing else) goes to Qwen (open-source, Alibaba) via OpenRouter's free `:free` endpoints, backup Gemini free tier, for a short
   gallery title. Never a paid API; the site waits at most 2 s. Only sisi-liu.de may call it, deployed with

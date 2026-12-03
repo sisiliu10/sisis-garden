@@ -557,6 +557,26 @@
     },
   };
 
+  /* ---------- safety: the players you blocked (only you can read it); reports go to the garden keeper ---------- */
+  window.__safety = {
+    async blocks() {
+      if (!uid) return null;
+      try { const d = await getDoc('data/users/' + uid + '/block'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
+    },
+    async saveBlocks(list, at) {
+      if (!uid) return false;
+      const L = (Array.isArray(list) ? list : []).filter(b => b && /^[\w-]{1,64}$/.test(String(b.u || ''))).slice(-300).map(b => ({ u: String(b.u), n: String(b.n || '').slice(0, 30), t: Math.floor(+b.t || 0) }));
+      try { await setDoc('data/users/' + uid + '/block', { list: L, at: Math.floor(+at || Date.now()) }); return true; } catch (e) { return false; }
+    },
+    // stored by the agents function where only the keeper can read it, and mailed to her
+    async report(o) {
+      if (!uid || !o) return { error: 'auth' };
+      const body = { kind: 'report', about: /^[\w-]{1,64}$/.test(String(o.about || '')) ? String(o.about) : '', name: String(o.name || '').slice(0, 30), why: String(o.why || '').slice(0, 10),
+        text: String(o.text || '').slice(0, 200), note: String(o.note || '').slice(0, 500), g: String(o.g || '').slice(0, 40) };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; } catch (e) { return { error: 'net' }; }
+    },
+  };
+
   /* ---------- coins: your own wallet and what you bought; visitors can read it to show your decorations ---------- */
   window.__coins = {
     async load(id) {
