@@ -4378,13 +4378,14 @@ function animalUpdate(a,dt){
       if(!boar){a.zig-=dt;if(a.zig<=0){a.zig=.2+Math.random()*.25;const sp=Math.hypot(a.vx,a.vy)||run,ang=Math.atan2(a.vy,a.vx)+(Math.random()<.5?-1:1)*(.45+Math.random()*.5);a.vx=Math.cos(ang)*sp;a.vy=Math.sin(ang)*sp;}}}   // rabbits zigzag
     else{a.wait-=dt;if(a.wait<=0){a.wait=1.5+Math.random()*2.5;const ang=Math.random()*Math.PI*2;a.vx=Math.cos(ang)*walk;a.vy=Math.sin(ang)*walk*.5;if(Math.random()<.3){a.vx=0;a.vy=0;}}}
   }
-  const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;
+  const mul=boar?1:(a.hop%1)<.6?1.45:.32,nx=a.x+a.vx*dt*mul,ny=a.y+a.vy*dt*mul;   // rabbits cover ground in the air, not while sitting
   if(!wdAnimalFree(nx,ny)){
     if(a.flee>0&&(nx>WD_W-34||ny<110)){a.gone=true;return;}   // ran off into the trees
     a.vy=-a.vy;a.vx=a.flee>0?a.vx:-a.vx;if(!wdAnimalFree(a.x+a.vx*dt,a.y+a.vy*dt))a.vx=-a.vx;}
   else{a.x=nx;a.y=ny;}
   if(a.vx)a.face=a.vx>0?1:-1;
-  a.hop=(a.vx||a.vy)?a.hop+dt*(boar?7:10):0;
+  if(boar)a.hop=(a.vx||a.vy)?a.hop+dt*7:0;
+  else{const rate=a.flee>0?3.2:2.2;a.hop=(a.vx||a.vy)?a.hop+dt*rate:Math.min(Math.ceil(a.hop),a.hop+dt*rate);}   // a hop that has started always lands
 }
 
 /* ---------- the spear ---------- */
@@ -4463,7 +4464,7 @@ const OAK_PALS=[['#24552a','#357a34','#4f9a3e','#7cc05a'],['#21482e','#2f6640','
 const cR=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
 function cDisc(c,cx,cy,r,col){c.fillStyle=col;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));c.fillRect(cx-w,cy+dy,2*w+1,1);}}
 // a sprite canvas; ol: a 1 px outline drawn round everything afterwards
-function wdPaint(w,h,fn,ol){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);
+function wdPaint(w,h,fn,ol){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);c.setTransform(1,0,0,1,0,0);
   if(ol){const d=c.getImageData(0,0,w,h).data,a=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>0;c.fillStyle=ol;
     for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!a(x,y)&&(a(x-1,y)||a(x+1,y)||a(x,y-1)||a(x,y+1)))c.fillRect(x,y,1,1);}
   return cv;}
@@ -4596,12 +4597,12 @@ function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#16214a',nt*.55),picked=
 // Rabbit: a round body, a big hind leg, a round head with two long ears, a white cotton tail. Frames: sitting, stretched.
 // Boar: a heavy body with a bristly mane, a long head with a pink snout and a little tusk, short dark legs. Two steps.
 const wdEll=(c,cx,cy,rx,ry,col)=>{c.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));c.fillRect(cx-w,cy+dy,2*w+1,1);}};
-function rabbitCv(fr){return wdPaint(22,17,c=>{const B='#a8876a',D='#80634c',L='#c9ab8c',W='#f4eee3',WD='#d8cfc2',P='#e8a8a0',E='#1a1418';
+function rabbitCv(fr){return wdPaint(22,19,c=>{c.translate(0,2);const B='#a8876a',D='#80634c',L='#c9ab8c',W='#f4eee3',WD='#d8cfc2',P='#e8a8a0',E='#1a1418';
   if(fr===0){   // sitting up: round body, big hind leg, round head, ears up
     wdEll(c,9,11,5,4,B);wdEll(c,8,9,4,2,L);
     wdEll(c,7,13,3,2,D);wdEll(c,7,12,2,1,B);cR(c,5,15,5,1,D);   // the hind leg
     wdEll(c,14,7,3,3,B);cR(c,13,5,3,1,L);cR(c,15,9,2,1,L);   // the head, a light cheek
-    cR(c,12,0,2,5,D);cR(c,12,1,1,3,B);cR(c,15,0,2,5,B);cR(c,15,1,1,3,P);cR(c,13,0,1,1,'#00000000');   // ears
+    cR(c,12,1,2,4,D);cR(c,12,0,1,1,D);cR(c,12,2,1,2,B);cR(c,15,1,2,4,B);cR(c,16,0,1,1,B);cR(c,15,2,1,2,P);   // ears with rounded tips
     cDisc(c,4,10,2,W);cR(c,3,11,3,1,WD);   // the cotton tail
     cR(c,13,14,2,1,L);cR(c,15,14,1,1,L);   // front paws
     cR(c,15,6,1,2,E);cR(c,17,8,1,1,'#c96a6a');}
@@ -4631,8 +4632,8 @@ function wdAni(k,fr,face,nb){const key=k+fr+face+'|'+nb;if(wdAniC[key])return wd
   return wdAniC[key]=cv;}
 function drawBoar(x,y,f,hop,nb){const fr=Math.floor(hop)%2,cv=wdAni('boar',fr,f,nb||0);
   X.globalAlpha=.25;ell(x,y+1,9,2,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-14,y-cv.height+1);}
-function drawRabbit(x,y,f,hop,nb){const moving=hop>0,ph=hop%2,up=moving?Math.round(Math.sin(ph*Math.PI)*3):0,fr=moving&&up>0?1:0,cv=wdAni('rabbit',fr,f,nb||0);
-  X.globalAlpha=.25;ell(x,y+1,5,1,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-11,y-cv.height+1-up);}
+function drawRabbit(x,y,f,hop,nb){const u=hop%1,air=hop>0&&u<.6,au=u/.6,up=air?Math.round(16*au*(1-au)):0,fr=air&&au>.12&&au<.88?1:0,cv=wdAni('rabbit',fr,f,nb||0);
+  X.globalAlpha=.25;ell(x,y+1,up>2?4:5,1,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-11,y-cv.height+1-up);}
 function drawSpear(s){const x=Math.round(s.x),y=Math.round(s.y),a=Math.atan2(s.uy,s.ux);X.save();X.translate(x,y);X.rotate(Math.round(a/(Math.PI/4))*(Math.PI/4));
   R(-10,0,10,1,'#8a5a36');R(-10,1,10,1,'#5e3f26');R(0,-1,3,3,'#b9b4be');R(3,0,1,1,'#e8e8ee');X.restore();}
 function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='boar';cv.width=big?10:8;cv.height=big?7:6;const c=cv.getContext('2d'),r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h);};
@@ -16548,7 +16549,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796404774"></script>
+<script src="config.js?v=1796405708"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -16579,7 +16580,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 18:19';
+  const BUILD = '04.12. 18:35';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -17321,7 +17322,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 18:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 18:35';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

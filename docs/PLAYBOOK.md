@@ -22,6 +22,8 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
 - Poses: arms framing the head read as bunny ears or a hood; an arm drawn through a profile head reads as a pole.
   One clear gesture (one hand up, the other out) reads best at this size.
+- Leave a pixel or two of empty room round every sprite (ears, tips): what touches the canvas edge gets no outline and looks cut off.
+- Motion: arcs, not jumps between two pictures. A hop is a parabola with a pause on the ground, and the animal moves on only while in the air.
 - HUD and labels belong in the DOM chip style (game font, ink, paper, hard shadow), not as tiny canvas digits.
   Same label style everywhere on a page (small caps label above the value), no emoji in the pixel UI.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.

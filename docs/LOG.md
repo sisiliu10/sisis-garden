@@ -2,6 +2,10 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026, später (Hase: Ohren, Hüpfen)
+- Hase (Sisi: „die Ohren abgeschnitten“, „Hüpf-Bewegung zu abrupt“): Die Ohrspitzen lagen am oberen Bildrand und bekamen keinen Umriss; jetzt Platz darüber, runde Spitzen. Hüpfen: ein weicher Bogen (abheben, gestreckt in der Luft, landen, kurz sitzen), etwa 2 Sprünge pro Sekunde, auf der Flucht 3; vorwärts kommt er nur in der Luft. Ein angefangener Sprung landet immer, auch wenn er stehen bleibt.
+- Fehler beim Bauen gefunden: Der Umriss-Schritt der Sprites lief mit verschobenem Ursprung; jetzt wird er vorher zurückgesetzt.
+
 ## 4. Dez 2026, Abend (Tiere, Tarzan-Pose, Wald-Chip, Freundebuch)
 - Tiere neu (Sisi: „der Hase sieht komisch aus“, „mach die Tiere schöner“): Hase rund mit großem Hinterlauf, langen Ohren und Wattebausch-Schwanz, zwei Bilder (sitzt, gestreckt im Sprung); Wildschwein mit Borstenkamm, Rüssel, kleinem Hauer, zwei Schritte. Gleicher dunkler Umriss wie die Bäume, nachts getönt.
 - Schwingen (Sisi: „Arme sehen weird aus“): Die beidarmige Pose wirkte wie Hasenohren und die Seitenansicht wie eine Stange durch den Kopf. Jetzt eine Hand oben an der Liane, der andere Arm zur Seite gestreckt, Beine baumeln; das Gesicht bleibt frei.
