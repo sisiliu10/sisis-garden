@@ -15,6 +15,11 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Things on the avatar must be easy to see (outfits, the 2x mirror). Clothes should be recognisable by their cut.
 - Games shouldn't always succeed: a bit of challenge (animals dodge, rabbits zigzag).
 - Garden interactions stay subtle: no popups, no toasts, no button boxes.
+- "Make it all look professional" (4 Dec): one consistent sprite language. Every sprite gets the same dark outline;
+  no checkerboard noise on edges (branch tips are even teeth); round shapes get a shaded crescent bottom right and a lit
+  crescent top left that grows with the size, plus small bumps so nothing is a perfect circle; paths have ragged edges
+  and fade out instead of ending in a blob; HUD bits are paper chips with an ink outline and a hard shadow, like the
+  coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## How to find good ideas

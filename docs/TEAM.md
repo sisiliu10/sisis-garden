@@ -80,6 +80,7 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - **Bob:** Same size and detail level as the beanie and bucket hat. **Status:** shipped (4 Dec).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"): go place by place (garden, cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
 - Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.
 - Invite friends (referral) as decided above. Impact 3, effort 3, decided.
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
@@ -88,6 +89,7 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
 
 ### Heute (4. Dez)
+- **Shipped (evening):** forest polish: firs with a clean outline and even branch tips, broadleaf and giant trees with lit and shaded edges, birches with a proper oval crown, smaller fly agarics, paths with ragged edges that fade into the clearing, the forest bar as a paper chip.
 - **Shipped:** the forest rebuilt big and wide (stream, giant trees, liana swing, fly agarics, many tree kinds); hunting harder (animals dodge and flee); Map -> Forest; the game no longer freezes for players with a campfire when the first frame comes too early.
 - **Found while playing:** the speech bubble covers the liana for a moment while you swing.
 - **Question for Sisi:** none today.
