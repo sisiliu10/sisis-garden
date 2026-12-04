@@ -20,6 +20,10 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   crescent top left that grows with the size, plus small bumps so nothing is a perfect circle; paths have ragged edges
   and fade out instead of ending in a blob; HUD bits are paper chips with an ink outline and a hard shadow, like the
   coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
+- Poses: arms framing the head read as bunny ears or a hood; an arm drawn through a profile head reads as a pole.
+  One clear gesture (one hand up, the other out) reads best at this size.
+- HUD and labels belong in the DOM chip style (game font, ink, paper, hard shadow), not as tiny canvas digits.
+  Same label style everywhere on a page (small caps label above the value), no emoji in the pixel UI.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## How to find good ideas
@@ -42,6 +46,8 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   (`__forestNear`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
   as journeys that use the same account.
+- Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
+- A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
 - If a test fails twice for the same reason, find the cause instead of rerunning.
 
 ## Tools to build (next time there's room)

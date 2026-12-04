@@ -1465,6 +1465,33 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .pinby{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px;opacity:.75}
 .pinacts{display:flex;gap:10px;margin-top:6px}.pinacts button{background:none;border:0;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:var(--ink);cursor:pointer;opacity:.7}
 .pinempty{margin-top:12px;font-size:14px;color:#6a5f7a}
+/* the forest bag: a chip like the coins, under them on computers, top left on phones */
+.wdbag{position:fixed;left:12px;top:52px;z-index:5;cursor:default;gap:10px;padding:4px 9px}
+.wdbag .wbi{display:block;image-rendering:pixelated}
+.wdbag .wbs{display:inline-flex;align-items:center;gap:3px}
+.wdbag .wbc{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:560px){.wdbag{top:10px;left:10px;gap:8px;padding:3px 8px}}
+
+/* friend page, one calm layout (Sisi, 4 Dec: "friend book looks a bit weird"): every label in the same small caps,
+   the status with its label above it, no dark photo corners, the shared facts evenly side by side, the quiet links in
+   one row under the button, a pixel fish instead of the emoji */
+#fbPageBox .ahead .fh{font-family:Silkscreen,monospace;font-size:var(--sk9,9px);letter-spacing:.5px;color:var(--cocoa2)}
+#fbPageBox .aphoto::before,#fbPageBox .aphoto::after{display:none}
+#fbPageBox .anote.msg{display:flex;flex-direction:column;gap:5px;margin:16px 0 2px;padding:0;border:0;background:none;box-shadow:none}
+#fbPageBox .anote.msg .sig{display:block;order:-1;text-align:left;margin:0;font-family:Silkscreen,monospace;font-size:var(--sk9,9px);letter-spacing:.5px;text-transform:uppercase;color:var(--cocoa2)}
+#fbPageBox .anote.msg b{font-family:PxNum,"Pixelify Sans",sans-serif;font-size:16px;font-style:normal;font-weight:600;color:var(--ink)}
+#fbPageBox .atix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+#fbPageBox .tix{padding:0;text-align:left;border:0;box-shadow:none;background:none}
+#fbPageBox .tix .small{margin-bottom:4px}
+#fbPageBox .tix b{display:flex;align-items:center;gap:6px;font-size:15px}
+#fbPageBox .fbfish{width:24px;height:16px;image-rendering:pixelated}
+#fbPageBox .afacts,#fbPageBox .afact{justify-self:start;justify-content:flex-start;text-align:left;align-items:flex-start}
+#fbPageBox .tix .small{white-space:nowrap}
+#fbPageBox .apage>.asafe{grid-column:1/-1}
+#fbPageBox .aacts{margin-top:18px;gap:12px}
+#fbPageBox .asafe{gap:16px;margin-top:10px}
+@media (max-width:560px){#fbPageBox .atix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2375,7 +2402,10 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(st==='bun'){r(4,-4,6,4,hc);r(5,-5,4,1,hc);r(4,-4,1,4,hd);r(5,-3,2,1,hl);}
   const legC=legColor(look);
   if(o.hang){const k=o.kick||0;   // hanging on the liana: the legs dangle together and trail the swing
-    r(4+k,20,2,4,legC);r(8+k,20,2,4,legC);ft(3+k,24);ft(8+k,24);r(2,12,2,1,ac);r(10,12,2,1,ac);
+    r(4+k,20,2,4,legC);r(8+k,20,2,3,legC);r(9+k,23,2,1,legC);ft(3+k,24);ft(9+k,24);r(10,12,2,1,ac);
+    // the free arm flung out to the side
+    r(-1,11,3,1,O);r(-3,12,2,1,O);r(-5,13,2,1,O);r(-6,14,1,2,O);r(-5,16,3,1,O);r(-2,15,2,1,O);r(0,14,2,1,O);
+    r(0,12,4,2,ac);r(-2,13,2,2,ac);r(-5,14,3,2,sk);
   }else if(o.sit){
     // sitting on the swing: hands up on the chains, legs kick forward or tuck back with the swing
     const k=o.kick||0;
@@ -2427,10 +2457,9 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(look.acc==='clip'){r(9,1,2,1,'#f49ab0');r(11,1,1,1,'#ffd1dc');}
   if(!back&&sh==='turtle'&&!fur){r(4,11,6,1,shade(tc,-.2));r(5,11,4,1,tc);r(6,11,1,1,shade(tc,-.1));r(8,11,1,1,shade(tc,-.1));}   // the turtleneck reaches up to the chin
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,false);
-  if(o.hang){   // both hands high on the liana, the arms run up past the ears
-    r(-1,5,1,8,O);r(0,5,2,8,ac);r(0,2,1,3,O);r(1,2,2,3,ac);r(1,-1,1,3,O);r(2,-1,2,3,ac);
-    r(14,5,1,8,O);r(12,5,2,8,ac);r(13,2,1,3,O);r(11,2,2,3,ac);r(12,-1,1,3,O);r(10,-1,2,3,ac);
-    r(3,-5,8,1,O);r(3,-4,1,3,O);r(10,-4,1,3,O);r(4,-4,6,3,sk);r(6,-3,2,1,shade(sk,-.12));}
+  if(o.hang){   // one arm up past the ear, the hand closed round the liana above the head
+    r(12,4,2,9,ac);r(14,4,1,9,O);r(11,1,2,3,ac);r(13,1,1,3,O);r(12,4,1,1,shade(ac,-.14));
+    r(9,-5,3,1,O);r(8,-4,1,3,O);r(12,-4,1,3,O);r(9,-4,3,3,sk);r(10,-1,2,2,sk);r(12,-1,1,2,O);r(10,-3,1,1,shade(sk,-.12));}
   if(o.can){r(12,14,4,4,'#6fb0c8');r(12,14,4,1,'#a2d6e6');r(12,17,4,1,'#4f8ea6');r(13,13,2,1,'#4f8ea6');
     if(o.pour){r(16,16,2,1,'#6fb0c8');r(18,17,1,1,'#6fb0c8');}else{r(16,14,1,1,'#6fb0c8');r(17,13,1,1,'#6fb0c8');r(18,12,1,1,'#6fb0c8');}}
 }
@@ -4306,8 +4335,8 @@ function wdGo(tx,ty,cb,walk){
 /* ---------- the liana ---------- */
 // Sisi, 4 Dec 2026: "like Tarzan, hang on and swing". Walk to the bank, the liana swings over to you, you jump up, grab
 // it, swing over the stream and let go on the other bank. On its own it swings back and settles.
-const wdVineEnd=a=>[WD_PV.x+Math.sin(a)*WD_L,WD_PV.y+Math.cos(a)*WD_L];
-const wdHang=a=>WD_VG-(WD_PV.y+Math.cos(a)*WD_L)-30;   // how high your feet are while you hold on (hands 30 px above them)
+const wdVineEnd=a=>[WD_PV.x+Math.sin(a)*WD_L,WD_PV.y+Math.cos(a)*WD_L];   // the hand: 3 px right of your middle, 29 px above your feet
+const wdHang=a=>WD_VG-(WD_PV.y+Math.cos(a)*WD_L)-29;   // how high your feet are while you hold on (hands 30 px above them)
 const wdSideOf=(x,y)=>x<wdStreamX(y)?0:1;
 function wdSwingGo(){if(wdSw)return;const sd=wdSideOf(av.x,av.y);wdGo(WD_VX[sd],WD_VG,()=>wdSwingStart(sd));}
 function wdSwingStart(sd){if(wdSw)return;for(const k in keys)keys[k]=false;
@@ -4321,7 +4350,7 @@ function wdSwingUpdate(dt){
     if(k>=1){s.ph='jump';s.t=0;try{Sfx.hop(.4);}catch(e){}}}
   else if(s.ph==='jump'){const k=Math.min(1,s.t/.16);av.kh=wdHang(A)*(1-(1-k)*(1-k));
     if(k>=1){s.ph='swing';s.t=0;try{Sfx.whee?Sfx.whee(.5):Sfx.hop(.5);}catch(e){}sayFish('Wheee!',1300);}}
-  else if(s.ph==='swing'){const k=Math.min(1,s.t/1.05),a=A*Math.cos(Math.PI*k);wdVine.a=a;av.x=wdVineEnd(a)[0];av.kh=wdHang(a);
+  else if(s.ph==='swing'){const k=Math.min(1,s.t/1.05),a=A*Math.cos(Math.PI*k);wdVine.a=a;av.x=wdVineEnd(a)[0]-3;av.kh=wdHang(a);
     s.kick=Math.round(Math.sin(Math.PI*k)*(s.sd?1:-1));   // the legs trail behind
     if(k>=1){s.ph='drop';s.t=0;s.h0=av.kh;wdVine.a=-A;wdVine.va=0;lastPres='';}}
   else{const k=Math.min(1,s.t/.3);av.x+=(s.sd?-1:1)*24*dt;av.kh=s.h0*(1-k*k);
@@ -4562,17 +4591,48 @@ function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#16214a',nt*.55),picked=
   X.globalAlpha=.2;ell(b.x,b.y+2,13,3,'#1a2a14');X.globalAlpha=1;
   disc(b.x,b.y-6,10,sh(WDC.canD));disc(b.x-6,b.y-3,7,sh(WDC.can));disc(b.x+6,b.y-3,7,sh(WDC.can));disc(b.x,b.y-9,6,sh(WDC.canM));R(b.x-4,b.y-14,3,1,sh(WDC.canL));
   if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#5a6fe0':'#e8443a';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});}
-function drawBoar(x,y,f,hop){const o='#2a2430',b='#6a4a3a',d='#4a3226',l='#8a6a54',sn='#d99a8a',st=Math.floor(hop)%2;
-  const r=(a,c,w,h,col)=>R(f>0?x+a:x-a-w+1,y+c,w,h,col);
-  X.globalAlpha=.25;ell(x,y+1,9,2,'#1a2a14');X.globalAlpha=1;
-  r(-8,-10,15,8,o);r(-7,-9,13,6,b);r(-6,-11,9,2,o);r(-5,-11,7,1,d);r(-6,-9,10,1,l);r(-7,-4,13,1,d);
-  r(5,-8,5,5,o);r(6,-7,3,3,b);r(9,-6,2,2,sn);r(10,-6,1,1,o);r(6,-8,1,1,o);r(7,-6,1,1,o);r(8,-4,1,2,'#fff6e0');
-  r(-6,-2,2,2+st,o);r(-2,-2,2,2+(1-st),o);r(2,-2,2,2+st,o);r(4,-2,2,2+(1-st),o);r(-9,-9,1,2,o);}
-function drawRabbit(x,y,f,hop){const o='#2a2430',b='#b8a089',l='#d8c4ac',up=Math.round(Math.abs(Math.sin(hop*Math.PI/2))*2);
-  const r=(a,c,w,h,col)=>R(f>0?x+a:x-a-w+1,y+c-up,w,h,col);
-  X.globalAlpha=.25;ell(x,y+1,5,1,'#1a2a14');X.globalAlpha=1;
-  r(-4,-6,8,5,o);r(-3,-5,6,3,b);r(-3,-5,5,1,l);r(2,-8,4,4,o);r(3,-7,2,2,b);r(4,-7,1,1,o);r(2,-12,1,4,o);r(4,-12,1,4,o);r(3,-11,1,3,l);
-  r(-5,-5,2,2,'#ffffff');r(-3,-1,2,1,o);r(1,-1,2,1,o);}
+// the animals (Bob, Sisi: "make the animals prettier", the rabbit looked odd): drawn from soft shapes with the same dark
+// outline as the trees, light on the back, a lighter belly, side view facing right (mirrored when they run left).
+// Rabbit: a round body, a big hind leg, a round head with two long ears, a white cotton tail. Frames: sitting, stretched.
+// Boar: a heavy body with a bristly mane, a long head with a pink snout and a little tusk, short dark legs. Two steps.
+const wdEll=(c,cx,cy,rx,ry,col)=>{c.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));c.fillRect(cx-w,cy+dy,2*w+1,1);}};
+function rabbitCv(fr){return wdPaint(22,17,c=>{const B='#a8876a',D='#80634c',L='#c9ab8c',W='#f4eee3',WD='#d8cfc2',P='#e8a8a0',E='#1a1418';
+  if(fr===0){   // sitting up: round body, big hind leg, round head, ears up
+    wdEll(c,9,11,5,4,B);wdEll(c,8,9,4,2,L);
+    wdEll(c,7,13,3,2,D);wdEll(c,7,12,2,1,B);cR(c,5,15,5,1,D);   // the hind leg
+    wdEll(c,14,7,3,3,B);cR(c,13,5,3,1,L);cR(c,15,9,2,1,L);   // the head, a light cheek
+    cR(c,12,0,2,5,D);cR(c,12,1,1,3,B);cR(c,15,0,2,5,B);cR(c,15,1,1,3,P);cR(c,13,0,1,1,'#00000000');   // ears
+    cDisc(c,4,10,2,W);cR(c,3,11,3,1,WD);   // the cotton tail
+    cR(c,13,14,2,1,L);cR(c,15,14,1,1,L);   // front paws
+    cR(c,15,6,1,2,E);cR(c,17,8,1,1,'#c96a6a');}
+  else{   // mid-hop: stretched and arched, hind legs kicked back, front paws reaching, ears laid back
+    wdEll(c,9,9,6,3,B);wdEll(c,8,8,4,1,L);
+    cR(c,1,11,4,2,D);cR(c,0,12,2,1,D);cR(c,3,10,3,2,D);   // hind legs
+    wdEll(c,16,7,3,3,B);cR(c,15,5,3,1,L);
+    cR(c,10,3,4,1,D);cR(c,11,2,3,1,D);cR(c,12,4,5,1,B);cR(c,13,3,3,1,B);cR(c,13,4,3,1,P);   // ears laid back
+    cR(c,16,11,3,1,L);cR(c,18,12,1,1,L);   // front paws reaching
+    cDisc(c,4,8,2,W);cR(c,3,9,3,1,WD);
+    cR(c,17,6,1,2,E);cR(c,19,8,1,1,'#c96a6a');}
+},'#3a2a22');}
+function boarCv(fr){return wdPaint(28,18,c=>{const B='#6a4a3a',D='#4a3226',L='#8a6a54',M='#3a2620',S='#d99a8a';
+  wdEll(c,12,10,9,5,B);wdEll(c,11,8,7,2,L);cR(c,5,14,14,1,D);   // body: light back, dark belly
+  for(let x=6;x<18;x+=2)cR(c,x,4+(x%4?0:1),1,2,M);cR(c,6,5,12,1,M);   // the bristly mane along the back
+  wdEll(c,20,10,4,4,B);cR(c,18,8,3,1,L);cR(c,17,6,2,2,M);cR(c,18,5,1,1,M);   // head and ear
+  cR(c,23,10,3,3,S);cR(c,25,10,1,3,'#b8786a');cR(c,24,11,1,1,'#5a3a30');   // the snout
+  cR(c,22,13,1,1,'#fff6e0');cR(c,23,12,1,1,'#fff6e0');   // a little tusk
+  cR(c,20,8,1,2,'#1a1418');
+  cR(c,2,7,2,1,D);cR(c,2,6,1,1,D);   // the curly tail
+  const st=fr?1:0;[[6,st],[9,1-st],[15,st],[18,1-st]].forEach(([x,u])=>{cR(c,x,14,2,3-u,M);cR(c,x,17-u,2,1,'#2a1c14');});
+},'#24160e');}
+const wdAniC={};
+function wdAni(k,fr,face,nb){const key=k+fr+face+'|'+nb;if(wdAniC[key])return wdAniC[key];
+  let cv=nb?wdTint(wdAni(k,fr,1,0),nb*.1375):k==='boar'?boarCv(fr):rabbitCv(fr);
+  if(face<0){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.translate(cv.width,0);c.scale(-1,1);c.drawImage(cv,0,0);cv=o;}
+  return wdAniC[key]=cv;}
+function drawBoar(x,y,f,hop,nb){const fr=Math.floor(hop)%2,cv=wdAni('boar',fr,f,nb||0);
+  X.globalAlpha=.25;ell(x,y+1,9,2,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-14,y-cv.height+1);}
+function drawRabbit(x,y,f,hop,nb){const moving=hop>0,ph=hop%2,up=moving?Math.round(Math.sin(ph*Math.PI)*3):0,fr=moving&&up>0?1:0,cv=wdAni('rabbit',fr,f,nb||0);
+  X.globalAlpha=.25;ell(x,y+1,5,1,'#1a2a14');X.globalAlpha=1;X.drawImage(cv,x-11,y-cv.height+1-up);}
 function drawSpear(s){const x=Math.round(s.x),y=Math.round(s.y),a=Math.atan2(s.uy,s.ux);X.save();X.translate(x,y);X.rotate(Math.round(a/(Math.PI/4))*(Math.PI/4));
   R(-10,0,10,1,'#8a5a36');R(-10,1,10,1,'#5e3f26');R(0,-1,3,3,'#b9b4be');R(3,0,1,1,'#e8e8ee');X.restore();}
 function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='boar';cv.width=big?10:8;cv.height=big?7:6;const c=cv.getContext('2d'),r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h);};
@@ -4581,18 +4641,23 @@ function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='bo
   else{r(0,1,5,4,'#2a2430');r(1,2,3,2,m);r(1,2,2,1,ml);r(4,2,3,1,'#fff6e0');r(6,1,2,1,'#fff6e0');r(6,3,2,1,'#fff6e0');}
   return cv;}
 const wdMeatCache={};function wdMeat(k,cooked){const key=k+(cooked?'+':'');return wdMeatCache[key]||(wdMeatCache[key]=meatImg(k,cooked));}
-// a small bar at the top: spears left today, berries and meat you carry
-function drawForestHud(){const b=wdBag(),INK='#2a2430';
-  const wid=6+WD_SPEARS*12+2+5+4*String(b.b).length+6+12+4*String(b.m.boar).length+6+10+4*String(b.m.rabbit).length+3;
-  R(2,2,wid,13,INK);R(0,0,wid,13,INK);R(1,1,wid-2,11,'#fffdf7');   // a hard shadow, then the chip
-  let x=5;const y=3;
-  for(let i=0;i<WD_SPEARS;i++){const on=i<wdSpearsLeft();R(x,y+3,8,1,on?'#8a5a36':'#cfc6b8');R(x+8,y+2,2,3,on?'#6f7180':'#cfc6b8');R(x+10,y+3,1,1,on?'#6f7180':'#cfc6b8');x+=12;}
-  x+=2;R(x,y+2,3,3,'#d8322a');R(x+1,y+2,1,1,'#ff8a7a');x+=5;wdNum(b.b,x,y+1,INK);x+=4*String(b.b).length+6;
-  X.drawImage(wdMeat('boar',false),x,y);x+=12;wdNum(b.m.boar,x,y+1,INK);x+=4*String(b.m.boar).length+6;
-  X.drawImage(wdMeat('rabbit',false),x,y+1);x+=10;wdNum(b.m.rabbit,x,y+1,INK);}
-// tiny 3x5 digits so the bar stays in pixels
-const WD_DIG=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
-function wdNum(n,x,y,col){String(n).split('').forEach((ch,i)=>{const p=WD_DIG[+ch]||WD_DIG[0];for(let k=0;k<15;k++)if(p[k]==='1')R(x+i*4+k%3,y+Math.floor(k/3),1,1,col||'#fff6e0');});}
+// what you carry, as a chip like the coin chip (game font, ink outline, hard shadow): spears left today, berries, meat.
+// Only shown in the forest: top left on phones (the chips at the bottom are full), under the coin chip on computers.
+const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='coinp wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
+(()=>{const ic=(fn,w,h,cls)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);cv.className='wbi '+cls;cv.style.width=w*2+'px';cv.style.height=h*2+'px';return cv;};
+  const spear=on=>ic(c=>{cR(c,0,1,8,1,on?'#8a5a36':'#cfc6b8');cR(c,8,0,2,3,on?'#6f7180':'#cfc6b8');cR(c,10,1,1,1,on?'#6f7180':'#cfc6b8');},11,3,'sp');
+  const parts=[];for(let i=0;i<WD_SPEARS;i++){parts.push([spear(true),spear(false)]);}
+  const berry=ic(c=>{cR(c,0,1,3,3,'#d8322a');cR(c,1,0,1,1,'#4f8a34');cR(c,0,1,1,1,'#ff8a7a');},3,4,'be');
+  const num=()=>{const s=document.createElement('span');s.className='wbn';return s;};
+  const sp=document.createElement('span');sp.className='wbs';parts.forEach(([a,b])=>{sp.appendChild(a);sp.appendChild(b);});
+  const nb=num(),nm=num(),nr=num();
+  const cell=(...els)=>{const s=document.createElement('span');s.className='wbc';els.forEach(e=>s.appendChild(e));return s;};
+  wdChip.append(sp,cell(berry,nb),cell(ic(c=>c.drawImage(wdMeat('boar',false),0,0),10,7,'me'),nm),cell(ic(c=>c.drawImage(wdMeat('rabbit',false),0,0),8,6,'me'),nr));
+  document.body.appendChild(wdChip);let last='';
+  setInterval(()=>{const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
+    const b=wdBag(),left=wdSpearsLeft(),key=[left,b.b,b.m.boar,b.m.rabbit].join(',');if(key===last)return;last=key;
+    parts.forEach(([a,o],i)=>{a.hidden=i>=left;o.hidden=i<left;});nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
+    wdChip.setAttribute('aria-label',left+' spears left today, '+b.b+' berries, '+b.m.boar+' boar ham, '+b.m.rabbit+' rabbit legs');},250);})();
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
 function wdBake(){
@@ -4672,24 +4737,24 @@ function renderForest(t){
   g.save();g.translate(RX,RY);
   g.drawImage(L.bg,-WD_M,-WD_M);
   // the stream flows
-  for(let i=0;i<70;i++){const y=Math.round(((i*37+t*14)%(WD_H+40))-20);if(Math.abs(y-WD_FORD)<7)continue;const sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+((i*13)%Math.max(1,2*hw-8)),y,3,1,sh('#8fd4e6'));}
+  for(let i=0;i<64;i++){const y=Math.round(104+((i*37+t*14)%(WD_H-96)));if(Math.abs(y-WD_FORD)<7)continue;const sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+((i*13)%Math.max(1,2*hw-8)),y,3,1,sh('#8fd4e6'));}
   const x0=-RX-70,x1=-RX+W+70,y0=-RY-10,y1=-RY+H+150,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,blink=(t%4)<.12,nt4=nb/4;
   const list=[{y:WD_LOG.y,d:()=>drawWdLog(nt4)},{y:WD_ROCK.y,d:()=>drawRock(nt4)}];
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0])drawVineBranch(nb);}});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
-  wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop)}));
+  wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
   const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');
   if(!held)list.push({y:WD_VG-1,d:()=>{const [ex,ey]=wdVineEnd(wdVine.a+Math.sin(t*1.1)*.03);wdVineLine(WD_PV.x,WD_PV.y,ex,ey,sh);
     R(Math.round(ex)-1,Math.round(ey),3,2,sh('#3f5a22'));R(Math.round(ex),Math.round(ey)+2,1,2,sh('#3f5a22'));}});
   if(av.kh>0||held)list.push({y:WD_VG,d:()=>{X.globalAlpha=.25;ell(Math.round(av.x),Math.round(av.y),5,1,'#13240f');X.globalAlpha=1;
-    if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x,av.y-av.kh-30,sh);
+    if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
     drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});}
   inF.forEach(p=>{
-    if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+3)wdVineLine(WD_PV.x,WD_PV.y,p.x,p.y-30,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
+    if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
     list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(wdSpear)drawSpear(wdSpear);
@@ -4700,7 +4765,6 @@ function renderForest(t){
   g.drawImage(L.fg,-WD_M,-WD_M);
   g.restore();
   if(nt>.2){g.globalAlpha=nt*.3;g.fillStyle='#1d1932';g.fillRect(0,0,W,H);g.globalAlpha=1;}
-  g.save();g.translate(2,Math.max(1,Math.ceil(46/S)));drawForestHud();g.restore();   // spears, berries, meat: fixed on the screen
 }
 
 /* ---------- in the garden: the forest edge along the right side, a gap where the path goes in ---------- */
@@ -8979,7 +9043,7 @@ function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,
   const t=el('button','apol');t.type='button';
   if((fbPage||'')===(mine?'me':gd.id))t.classList.add('sel');
   const ph=el('span','ph');ph.style.backgroundColor=b.c;ph.appendChild(avatarCv(d.look));t.appendChild(ph);
-  t.appendChild(el('b','',mine?'me':d.name));
+  t.appendChild(el('b','',mine?'You':d.name));
   if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','in the garden'));}
   t.onclick=()=>openFb(mine?'me':gd.id);return t;}
 function garland(items){const w=el('div','garland');const tw=el('div','twine');w.appendChild(tw);const row=el('div','gpols');items.forEach(n=>row.appendChild(n));w.appendChild(row);return w;}
@@ -9018,6 +9082,11 @@ function handleBox(){
   return box;}
 
 /* ---------- right page: the selected friend's own scrapbook page ---------- */
+// a little pixel fish instead of the emoji, so the page stays in pixels
+function fbFishIcon(){const G=['......ooo...','....oolllo..','o..ollllllo.','oooblllllwko','obobbbbbbbbo','o..obbbbbbo.','....oobbbo..','......ooo...'],
+    P={o:'#2a2430',l:'#9ad4f0',b:'#5aa8d8',w:'#ffffff',k:'#2a2430'},cv=document.createElement('canvas');cv.width=12;cv.height=8;cv.className='fbfish';const c=cv.getContext('2d');
+  G.forEach((row,y)=>{for(let x=0;x<row.length;x++){const col=P[row[x]];if(col){c.fillStyle=col;c.fillRect(x,y,1,1);}}});
+  cv.setAttribute('aria-hidden','true');return cv;}
 const fbFish={};
 function fishCount(id,cb){if(fbFish[id]!==undefined)return fbFish[id];fbFish[id]=null;if(window.__fish)window.__fish.load(id).then(d=>{let n=0;if(d&&d.c)for(const k in d.c)n+=+d.c[k]||0;fbFish[id]=n;cb&&cb();}).catch(()=>{});return null;}
 function prettyBday(v){const m=String(v||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);if(!m)return v;const mo=['Jan','Feb','March','April','May','June','July','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return mo?(+m[1])+' '+mo:v;}
@@ -9042,20 +9111,20 @@ function renderFbPage(){
     if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
     const tk=el('div','atix');const st=fbStatusDe(gd);
-    const tick=(a,b,c)=>{const t=el('div','tix');t.appendChild(el('span','small',a));t.appendChild(el('b','',b));tk.appendChild(t);};
+    const tick=(a,b,c,ic)=>{const t=el('div','tix');t.appendChild(el('span','small',a));const v=el('b','',b);if(ic)v.appendChild(ic);t.appendChild(v);tk.appendChild(t);};
     if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
     if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
-    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',fc+' 🐟','yellow');
+    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',String(fc),'yellow',fbFishIcon());
     pg.appendChild(tk);
-    const acts=el('div','aacts');const friend=isFriend(gd),pend=isPending(gd);
+    const acts=el('div','aacts'),sf=el('div','asafe');const friend=isFriend(gd),pend=isPending(gd);   // the button, then the quiet links in one row
     const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
     v.onclick=()=>{gardensM.classList.remove('show');fbPage=null;visit(gd);};acts.appendChild(v);
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
-    else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
+    else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};sf.appendChild(u);}
     pg.appendChild(acts);
-    {const sf=el('div','asafe'),rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
+    {const rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
       rp.onclick=()=>{gardensM.classList.remove('show');openReport({u:gd.id,n:d.name,why:'garden'});};bk.onclick=()=>{gardensM.classList.remove('show');openReport({mode:'block',u:gd.id,n:d.name});};sf.append(rp,bk);pg.appendChild(sf);}
   } else {
     // your own page: fill-in lines like in a real friendship book
@@ -13626,7 +13695,8 @@ addEventListener('resize',()=>{if(skyM.classList.contains('show'))skyFit();});
 // automated checks
 window.__whim=()=>({ham:hamOn,ice:ice?ice.s:-1,climb:!!climb,room:scene==='house'?hroom:-1,sky:skyM.classList.contains('show'),pick:skyPick?SKY[skyPick.c].n:null,me:window.__garden(av.x,av.y-12)});
 window.__whimSpot=k=>{const p=k==='ham'?[HAM_MID,HAM.y-12]:k==='ice'?[ICE.x,ICE.y-12]:k==='scope'?[SCOPE.x,SCOPE.y-10]:k==='tree'?[TREE.x,TREE.y-20]:null;return p&&window.__garden(p[0],p[1]);};
-window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q)return null;const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};
+// the real sky moves: when no star of a constellation is in view this way, turn a little (tests look again)
+window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q){skyTurn(45);return null;}const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};
 /* ================= Arcade: score games with friends-only leaderboards ================= */
 // Each cabinet keeps your best score in gardens/<you>/x/arcade (friends can read it).
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
@@ -16478,7 +16548,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796403297"></script>
+<script src="config.js?v=1796404774"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -16509,7 +16579,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 17:54';
+  const BUILD = '04.12. 18:19';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -17251,7 +17321,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 17:54';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 18:19';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

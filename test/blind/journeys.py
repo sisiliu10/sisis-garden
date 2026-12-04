@@ -932,7 +932,7 @@ def whimsy(pw, chk, device):
         chk("at night it opens the sky over Munich", sky)
         if sky:
             st, cap = None, ""
-            for _ in range(3):   # a busy test machine draws the sky slowly: look for a star again and tap it
+            for _ in range(9):   # a busy test machine draws the sky slowly, and at some hours no star is in view this way: the hook turns, look again
                 pg.wait_for_timeout(600); st = pg.evaluate("()=>window.__skyStar()")
                 if st: c.point(*st); pg.wait_for_timeout(400)
                 cap = pg.locator("#skyCap").inner_text()
@@ -1168,6 +1168,8 @@ def forest(pw, chk, device):
         if not inside: return
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]
+        bag = pg.locator("#wdBag")
+        chk("in the forest a chip shows what you carry: 3 spears today", wait_seen(pg, bag, 3000) and "3 spears left" in (bag.get_attribute("aria-label") or ""), bag.get_attribute("aria-label") or "")
         chk("the forest is bigger than the screen and fills it (no box)", view["rx"] <= 0 and view["ry"] <= 0, str(view))
         near = lambda k: (pg.evaluate(f"()=>window.__forestNear('{k}')"), pg.wait_for_timeout(700))
         near("bush0"); c.point(*spot("bush0"))
@@ -1191,6 +1193,7 @@ def forest(pw, chk, device):
         near("exit")
         c.point(*spot("exit"))
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
+        chk("back in the garden the forest chip is gone", wait_text_fn(pg, lambda: not seen(pg.locator("#wdBag")), 2000))
         if a and F()["boar"] + F()["rabbit"] >= 1:
             pg.wait_for_timeout(1200)
             before = int(pg.locator("#coinN").inner_text() or 0)

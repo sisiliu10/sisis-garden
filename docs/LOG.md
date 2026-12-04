@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026, Abend (Tiere, Tarzan-Pose, Wald-Chip, Freundebuch)
+- Tiere neu (Sisi: „der Hase sieht komisch aus“, „mach die Tiere schöner“): Hase rund mit großem Hinterlauf, langen Ohren und Wattebausch-Schwanz, zwei Bilder (sitzt, gestreckt im Sprung); Wildschwein mit Borstenkamm, Rüssel, kleinem Hauer, zwei Schritte. Gleicher dunkler Umriss wie die Bäume, nachts getönt.
+- Schwingen (Sisi: „Arme sehen weird aus“): Die beidarmige Pose wirkte wie Hasenohren und die Seitenansicht wie eine Stange durch den Kopf. Jetzt eine Hand oben an der Liane, der andere Arm zur Seite gestreckt, Beine baumeln; das Gesicht bleibt frei.
+- Wald-Leiste (Sisi: „sieht doof aus“): kein Canvas-Balken mehr, sondern ein Chip wie die Münzanzeige (Spielschrift, Tinte, harter Schatten): Speere, Beeren, Wildschwein, Hase. Handy oben links, Computer unter den Chips. Nur im Wald sichtbar, mit Vorlese-Text.
+- Bach: die wandernden Wellen schienen oben durch die Baumreihen, jetzt nur noch, wo Wasser zu sehen ist.
+- Freundebuch (Sisi: „friend book looks a bit weird“): alle Beschriftungen im selben Stil, „Status“ steht über dem Text statt rechts daneben, Geburtstag direkt neben dem Foto, keine dunklen Fotoecken, Freunde seit / zuletzt da / Fische in einer Reihe, Pixel-Fisch statt Emoji, „End friendship“, „Report“, „Block“ zusammen in einer ruhigen Zeile. „me“ heißt jetzt „You“.
+- Test Teleskop: Der Himmel ist der echte; zu manchen Uhrzeiten steht nach Süden kein Sternbild im Bild. Der Test-Haken dreht jetzt weiter, bis ein Stern da ist.
+- Unter Last schlugen einzelne Tests zufällig fehl (Wippe, Arcade-Karte), allein liefen sie durch. Im Backlog für Anna.
+
 ## 4. Dez 2026 (Wald groß und weit, Liane, schwerere Jagd, Team arbeitet täglich selbst)
 - Wald neu gebaut nach Sisis Feedback („Quadrat Layout passt nicht zum Wald, sollte weit wirken“, „nur dieselben Bäume, wenig Detail“): kein Raum mit Rand mehr, sondern ein 640 x 560 großes Gebiet, das den ganzen Bildschirm füllt; die Ansicht folgt einem (Handy und Computer). Oben verblassen zwei dunstige Baumreihen in die Ferne. Ein Bach fließt von oben nach unten, unten über Trittsteine zu überqueren.
 - Viel mehr Bäume und Details: Tannen in drei Grüntönen, runde Laubbäume aus Blattbüscheln, Birken, Baumstümpfe, zwei riesige alte Bäume (Wurzeln, Moos, Astloch, Lianen), Farne, Blumen, Kiesel, Schilf, Steine mit Schaum im Bach. Fliegenpilze (Sisi: „Fliegenpilze sollten da auch sein“) in vier Größen, als Grüppchen und als Hexenring im Hain. Alles einmal vorgezeichnet, nachts getönte Kopien.

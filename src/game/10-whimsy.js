@@ -352,4 +352,5 @@ addEventListener('resize',()=>{if(skyM.classList.contains('show'))skyFit();});
 // automated checks
 window.__whim=()=>({ham:hamOn,ice:ice?ice.s:-1,climb:!!climb,room:scene==='house'?hroom:-1,sky:skyM.classList.contains('show'),pick:skyPick?SKY[skyPick.c].n:null,me:window.__garden(av.x,av.y-12)});
 window.__whimSpot=k=>{const p=k==='ham'?[HAM_MID,HAM.y-12]:k==='ice'?[ICE.x,ICE.y-12]:k==='scope'?[SCOPE.x,SCOPE.y-10]:k==='tree'?[TREE.x,TREE.y-20]:null;return p&&window.__garden(p[0],p[1]);};
-window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q)return null;const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};
+// the real sky moves: when no star of a constellation is in view this way, turn a little (tests look again)
+window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q){skyTurn(45);return null;}const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};

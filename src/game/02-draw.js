@@ -191,7 +191,10 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(st==='bun'){r(4,-4,6,4,hc);r(5,-5,4,1,hc);r(4,-4,1,4,hd);r(5,-3,2,1,hl);}
   const legC=legColor(look);
   if(o.hang){const k=o.kick||0;   // hanging on the liana: the legs dangle together and trail the swing
-    r(4+k,20,2,4,legC);r(8+k,20,2,4,legC);ft(3+k,24);ft(8+k,24);r(2,12,2,1,ac);r(10,12,2,1,ac);
+    r(4+k,20,2,4,legC);r(8+k,20,2,3,legC);r(9+k,23,2,1,legC);ft(3+k,24);ft(9+k,24);r(10,12,2,1,ac);
+    // the free arm flung out to the side
+    r(-1,11,3,1,O);r(-3,12,2,1,O);r(-5,13,2,1,O);r(-6,14,1,2,O);r(-5,16,3,1,O);r(-2,15,2,1,O);r(0,14,2,1,O);
+    r(0,12,4,2,ac);r(-2,13,2,2,ac);r(-5,14,3,2,sk);
   }else if(o.sit){
     // sitting on the swing: hands up on the chains, legs kick forward or tuck back with the swing
     const k=o.kick||0;
@@ -243,10 +246,9 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(look.acc==='clip'){r(9,1,2,1,'#f49ab0');r(11,1,1,1,'#ffd1dc');}
   if(!back&&sh==='turtle'&&!fur){r(4,11,6,1,shade(tc,-.2));r(5,11,4,1,tc);r(6,11,1,1,shade(tc,-.1));r(8,11,1,1,shade(tc,-.1));}   // the turtleneck reaches up to the chin
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,false);
-  if(o.hang){   // both hands high on the liana, the arms run up past the ears
-    r(-1,5,1,8,O);r(0,5,2,8,ac);r(0,2,1,3,O);r(1,2,2,3,ac);r(1,-1,1,3,O);r(2,-1,2,3,ac);
-    r(14,5,1,8,O);r(12,5,2,8,ac);r(13,2,1,3,O);r(11,2,2,3,ac);r(12,-1,1,3,O);r(10,-1,2,3,ac);
-    r(3,-5,8,1,O);r(3,-4,1,3,O);r(10,-4,1,3,O);r(4,-4,6,3,sk);r(6,-3,2,1,shade(sk,-.12));}
+  if(o.hang){   // one arm up past the ear, the hand closed round the liana above the head
+    r(12,4,2,9,ac);r(14,4,1,9,O);r(11,1,2,3,ac);r(13,1,1,3,O);r(12,4,1,1,shade(ac,-.14));
+    r(9,-5,3,1,O);r(8,-4,1,3,O);r(12,-4,1,3,O);r(9,-4,3,3,sk);r(10,-1,2,2,sk);r(12,-1,1,2,O);r(10,-3,1,1,shade(sk,-.12));}
   if(o.can){r(12,14,4,4,'#6fb0c8');r(12,14,4,1,'#a2d6e6');r(12,17,4,1,'#4f8ea6');r(13,13,2,1,'#4f8ea6');
     if(o.pour){r(16,16,2,1,'#6fb0c8');r(18,17,1,1,'#6fb0c8');}else{r(16,14,1,1,'#6fb0c8');r(17,13,1,1,'#6fb0c8');r(18,12,1,1,'#6fb0c8');}}
 }

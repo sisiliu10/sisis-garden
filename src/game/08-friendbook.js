@@ -122,7 +122,7 @@ function polaroid(gd,i,mine){const d=mine?home:gd.data,id=mine?myId||'me':gd.id,
   const t=el('button','apol');t.type='button';
   if((fbPage||'')===(mine?'me':gd.id))t.classList.add('sel');
   const ph=el('span','ph');ph.style.backgroundColor=b.c;ph.appendChild(avatarCv(d.look));t.appendChild(ph);
-  t.appendChild(el('b','',mine?'me':d.name));
+  t.appendChild(el('b','',mine?'You':d.name));
   if(!mine){const st=fbStatusDe(gd);if(isPending(gd))t.appendChild(el('span','pst','Request sent'));else if(st.on)t.appendChild(el('span','pst on','in the garden'));}
   t.onclick=()=>openFb(mine?'me':gd.id);return t;}
 function garland(items){const w=el('div','garland');const tw=el('div','twine');w.appendChild(tw);const row=el('div','gpols');items.forEach(n=>row.appendChild(n));w.appendChild(row);return w;}
@@ -161,6 +161,11 @@ function handleBox(){
   return box;}
 
 /* ---------- right page: the selected friend's own scrapbook page ---------- */
+// a little pixel fish instead of the emoji, so the page stays in pixels
+function fbFishIcon(){const G=['......ooo...','....oolllo..','o..ollllllo.','oooblllllwko','obobbbbbbbbo','o..obbbbbbo.','....oobbbo..','......ooo...'],
+    P={o:'#2a2430',l:'#9ad4f0',b:'#5aa8d8',w:'#ffffff',k:'#2a2430'},cv=document.createElement('canvas');cv.width=12;cv.height=8;cv.className='fbfish';const c=cv.getContext('2d');
+  G.forEach((row,y)=>{for(let x=0;x<row.length;x++){const col=P[row[x]];if(col){c.fillStyle=col;c.fillRect(x,y,1,1);}}});
+  cv.setAttribute('aria-hidden','true');return cv;}
 const fbFish={};
 function fishCount(id,cb){if(fbFish[id]!==undefined)return fbFish[id];fbFish[id]=null;if(window.__fish)window.__fish.load(id).then(d=>{let n=0;if(d&&d.c)for(const k in d.c)n+=+d.c[k]||0;fbFish[id]=n;cb&&cb();}).catch(()=>{});return null;}
 function prettyBday(v){const m=String(v||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);if(!m)return v;const mo=['Jan','Feb','March','April','May','June','July','Aug','Sep','Oct','Nov','Dec'][+m[2]-1];return mo?(+m[1])+' '+mo:v;}
@@ -185,20 +190,20 @@ function renderFbPage(){
     if(fb.motto){const n=el('div','anote msg');n.appendChild(el('span','sig','Status'));n.appendChild(el('b','',fb.motto));pg.appendChild(n);}
     // shared memories as little tickets
     const tk=el('div','atix');const st=fbStatusDe(gd);
-    const tick=(a,b,c)=>{const t=el('div','tix');t.appendChild(el('span','small',a));t.appendChild(el('b','',b));tk.appendChild(t);};
+    const tick=(a,b,c,ic)=>{const t=el('div','tix');t.appendChild(el('span','small',a));const v=el('b','',b);if(ic)v.appendChild(ic);t.appendChild(v);tk.appendChild(t);};
     if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
     if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
-    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',fc+' 🐟','yellow');
+    const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',String(fc),'yellow',fbFishIcon());
     pg.appendChild(tk);
-    const acts=el('div','aacts');const friend=isFriend(gd),pend=isPending(gd);
+    const acts=el('div','aacts'),sf=el('div','asafe');const friend=isFriend(gd),pend=isPending(gd);   // the button, then the quiet links in one row
     const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
     v.onclick=()=>{gardensM.classList.remove('show');fbPage=null;visit(gd);};acts.appendChild(v);
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
-    else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};acts.appendChild(u);}
+    else if(friend){const u=el('button','blink','End friendship');u.type='button';u.onclick=()=>{if(!u.dataset.a){u.dataset.a=1;u.textContent='tap again to end it';return;}home.fr=myFr().filter(x=>x!==gd.id);persist();renderGardens(true);};sf.appendChild(u);}
     pg.appendChild(acts);
-    {const sf=el('div','asafe'),rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
+    {const rp=el('button','blink','Report'),bk=el('button','blink','Block');rp.type=bk.type='button';
       rp.onclick=()=>{gardensM.classList.remove('show');openReport({u:gd.id,n:d.name,why:'garden'});};bk.onclick=()=>{gardensM.classList.remove('show');openReport({mode:'block',u:gd.id,n:d.name});};sf.append(rp,bk);pg.appendChild(sf);}
   } else {
     // your own page: fill-in lines like in a real friendship book

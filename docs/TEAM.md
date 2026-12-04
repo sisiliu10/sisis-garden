@@ -86,9 +86,11 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
 - Friends see each other swing on the liana and hunt together (shared animals). Impact 2, effort 3, needs Sisi (shared catch?).
 - Pets that ask for meals. Impact 3, effort 3, needs Sisi.
+- Flaky under load: seesaw sit-down and the arcade wall-screen card sometimes fail in the full run, never alone. Find the cause (Anna). Impact 2, effort 1.
 - Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
 
 ### Heute (4. Dez)
+- **Shipped (later):** new rabbit and boar sprites; Tarzan pose (one hand up, one arm out); the forest bag as a chip in the game font; the friend book page tidied (labels, status, facts in a row, pixel fish).
 - **Shipped (evening):** forest polish: firs with a clean outline and even branch tips, broadleaf and giant trees with lit and shaded edges, birches with a proper oval crown, smaller fly agarics, paths with ragged edges that fade into the clearing, the forest bar as a paper chip.
 - **Shipped:** the forest rebuilt big and wide (stream, giant trees, liana swing, fly agarics, many tree kinds); hunting harder (animals dodge and flee); Map -> Forest; the game no longer freezes for players with a campfire when the first frame comes too early.
 - **Found while playing:** the speech bubble covers the liana for a moment while you swing.
