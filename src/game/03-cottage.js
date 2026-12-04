@@ -86,7 +86,7 @@ function houseUpdate(dt,t){
 /* ---- map: one button, bottom right, to switch between the places ---- */
 const mapBtn=document.createElement('button');mapBtn.id='mapBtn';mapBtn.type='button';mapBtn.setAttribute('aria-label','Map');
 const PX=(g,c)=>g.map((r,y)=>[...r].map((ch,x)=>c[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c[ch]+'"/>':'').join('')).join('');
-mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="44" height="32" shape-rendering="crispEdges">'+PX(["ooooooooooo","opppqqqpppo","opgpqqqprpo","oggpqqqppro","opgppqqprpo","opppsqqpppo","oppssqqpppo","ooooooooooo"],{o:'#2a2430',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'})+'</svg><span>Map</span>';
+mapBtn.innerHTML='<svg viewBox="0 0 20 16" width="60" height="48" shape-rendering="crispEdges">'+PX([".oo..............oo.","olmo............olmo","olmoooooooooooooolmo","olmoggpppppppgggolmo","olmogppppbpppppgolmo","olmoppppbbpxpxppolmo","olmopppbbppdxpppolmo","olmoppbbpdpxpxppolmo","olmopbbpdpppppppolmo","olmobbppdppppGppolmo","olmobppppdpGGGppolmo","olmoppppppGGgGGpolmo","olmossssssssssssolmo","olmoooooooooooooolmo","olmo............olmo",".oo..............oo."],{o:'#2a2430',l:'#f7e6bb',m:'#c99a5a',p:'#f3dfae',s:'#e2c283',g:'#7cbf55',G:'#4f8a3a',b:'#4fb3e8',x:'#d8402e',d:'#a8643a'})+'</svg><span>Map</span>';
 const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
   island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
