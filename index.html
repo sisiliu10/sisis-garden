@@ -55,9 +55,9 @@
   .banner{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;bottom:112px;font-size:14px;background:var(--paper);border:2px solid var(--ink);padding:6px 12px;z-index:4;max-width:calc(100vw - 24px);text-align:center}
 
 .movebar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;top:60px;z-index:6;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:6px 6px 6px 12px;font-size:15px;max-width:calc(100vw - 24px)}
-  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer;transition:transform .15s ease}
-  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
-  #mapBtn svg{display:block}
+  #mapBtn{position:fixed;right:12px;bottom:10px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);line-height:1;color:#fff;background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430;transition:transform .15s ease}
+  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translateY(1px)}
+  #mapBtn svg{display:block;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
   /* the place menu is a little treasure map that unrolls */
   #mapMenu{position:fixed;right:12px;bottom:60px;z-index:7;display:flex;flex-direction:column;min-width:160px;padding:6px 6px 8px;background:#efd8a4 radial-gradient(ellipse at 50% 45%,#f7e8c2 35%,#e9cd92 80%,#d9b471 100%);border:2px solid #6b4423;box-shadow:inset 0 0 0 2px #f3e2b4,inset 0 0 0 4px rgba(107,68,35,.18),3px 3px 0 rgba(0,0,0,.22);transform-origin:50% 100%;animation:unroll .42s steps(7) both}
   @keyframes unroll{0%{transform:scaleY(.06);opacity:.6}60%{transform:scaleY(1.04)}100%{transform:none;opacity:1}}
@@ -66,7 +66,7 @@
   #mapMenu button{display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1;text-align:left;padding:9px 10px;background:none;border:0;color:#5a3420;cursor:pointer}
   #mapMenu button:hover{background:rgba(138,90,54,.16)}
   #mapMenu button.here{background:#8a5a36;color:#fff}
-  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
+  @media (max-width:560px){#mapBtn{bottom:58px}#mapMenu{bottom:110px}}
   /* chat: the field to type sits at the bottom (type, send, done); a CHAT button at the bottom left, like the map on the
      right, opens the window with this visit's messages above it. The window never opens by itself. */
   .chatbar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;width:min(440px,calc(100vw - 300px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}
@@ -2785,7 +2785,7 @@ function houseUpdate(dt,t){
 /* ---- map: one button, bottom right, to switch between the places ---- */
 const mapBtn=document.createElement('button');mapBtn.id='mapBtn';mapBtn.type='button';mapBtn.setAttribute('aria-label','Map');
 const PX=(g,c)=>g.map((r,y)=>[...r].map((ch,x)=>c[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c[ch]+'"/>':'').join('')).join('');
-mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="16" height="12" shape-rendering="crispEdges">'+PX(["ooooooooooo","opppqqqpppo","opgpqqqprpo","oggpqqqppro","opgppqqprpo","opppsqqpppo","oppssqqpppo","ooooooooooo"],{o:'#2a2430',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'})+'</svg><span>Map</span>';
+mapBtn.innerHTML='<svg viewBox="0 0 11 8" width="44" height="32" shape-rendering="crispEdges">'+PX(["ooooooooooo","opppqqqpppo","opgpqqqprpo","oggpqqqppro","opgppqqprpo","opppsqqpppo","oppssqqpppo","ooooooooooo"],{o:'#2a2430',p:'#f3dfae',q:'#e2c283',g:'#6aab4c',s:'#4fb3e8',r:'#d8402e'})+'</svg><span>Map</span>';
 const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
   island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
@@ -15729,7 +15729,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796371796"></script>
+<script src="config.js?v=1796373857"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15760,7 +15760,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 09:09';
+  const BUILD = '04.12. 09:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16485,7 +16485,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 09:09';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 09:44';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

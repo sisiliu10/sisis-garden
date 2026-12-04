@@ -39,9 +39,9 @@
   .banner{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;bottom:112px;font-size:14px;background:var(--paper);border:2px solid var(--ink);padding:6px 12px;z-index:4;max-width:calc(100vw - 24px);text-align:center}
 
 .movebar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;top:60px;z-index:6;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:6px 6px 6px 12px;font-size:15px;max-width:calc(100vw - 24px)}
-  #mapBtn{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 rgba(42,36,48,.25);cursor:pointer;transition:transform .15s ease}
-  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
-  #mapBtn svg{display:block}
+  #mapBtn{position:fixed;right:12px;bottom:10px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);line-height:1;color:#fff;background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430;transition:transform .15s ease}
+  #mapBtn:hover{transform:translateY(-2px)}#mapBtn:active{transform:translateY(1px)}
+  #mapBtn svg{display:block;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
   /* the place menu is a little treasure map that unrolls */
   #mapMenu{position:fixed;right:12px;bottom:60px;z-index:7;display:flex;flex-direction:column;min-width:160px;padding:6px 6px 8px;background:#efd8a4 radial-gradient(ellipse at 50% 45%,#f7e8c2 35%,#e9cd92 80%,#d9b471 100%);border:2px solid #6b4423;box-shadow:inset 0 0 0 2px #f3e2b4,inset 0 0 0 4px rgba(107,68,35,.18),3px 3px 0 rgba(0,0,0,.22);transform-origin:50% 100%;animation:unroll .42s steps(7) both}
   @keyframes unroll{0%{transform:scaleY(.06);opacity:.6}60%{transform:scaleY(1.04)}100%{transform:none;opacity:1}}
@@ -50,7 +50,7 @@
   #mapMenu button{display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1;text-align:left;padding:9px 10px;background:none;border:0;color:#5a3420;cursor:pointer}
   #mapMenu button:hover{background:rgba(138,90,54,.16)}
   #mapMenu button.here{background:#8a5a36;color:#fff}
-  @media (max-width:560px){#mapBtn{bottom:62px}#mapMenu{bottom:110px}}
+  @media (max-width:560px){#mapBtn{bottom:58px}#mapMenu{bottom:110px}}
   /* chat: the field to type sits at the bottom (type, send, done); a CHAT button at the bottom left, like the map on the
      right, opens the window with this visit's messages above it. The window never opens by itself. */
   .chatbar{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;bottom:12px;width:min(440px,calc(100vw - 300px));display:flex;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);z-index:5}

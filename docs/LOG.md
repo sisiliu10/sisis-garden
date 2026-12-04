@@ -642,3 +642,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 4 Dec 2026
 - Map button (bottom right) restyled to match the other game buttons: paper background, ink border, Pixelify Sans, hard shadow, "Map" instead of "MAP", smaller map icon with ink outline. Sisi didn't like the old brown button.
+- Map button again (Sisi: "I just don't want this rectangle box"): no box any more, just a bigger pixel map item (44 x 32) with a hard drop shadow and a small "MAP" label in the outlined style of the plant labels.
