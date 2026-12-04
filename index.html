@@ -2236,7 +2236,11 @@ function feetFn(r,kind,O,sk){
 }
 // hats from the wardrobe; they sit on top of the hair like the shop hats
 function drawHat2(r,h,t,O){
-  if(h==='bobble'){pxGrid(r,BOBBLE_HAT,-1,-9,BOBBLE_PAL);return;}
+  // knitted bobble hat (Sisi, 4 Dec 2026): same size and detail as the beanie: cream bobble, red with one cream zigzag
+  // row, ribbed pink cuff
+  if(h==='bobble'){const c='#de5a5f',d='#b5414a',w='#f6e3c3',p='#ee9aa5',pd='#cf7584';r(6,-7,2,2,w);r(7,-6,1,1,'#dcc29a');
+    r(4,-5,6,1,c);r(3,-4,8,1,c);r(2,-3,10,2,c);r(10,-4,1,3,d);for(let x=2;x<12;x++)r(x,-3+(x%2),1,1,w);
+    r(2,-1,10,2,p);for(let x=3;x<12;x+=2)r(x,-1,1,2,pd);return;}
   if(h==='beanie'){const c='#e8506c',d='#b83a50';r(3,-3,8,1,c);r(2,-2,10,3,c);r(2,0,10,1,d);for(let i=3;i<11;i+=2)r(i,-2,1,2,d);r(6,-5,2,2,'#fff6e0');}
   if(h==='bucket'){r(3,-3,8,3,'#d9c4a3');r(3,-3,8,1,'#eadbbd');r(3,-1,8,1,'#a8875a');r(1,0,12,1,'#bfa57e');r(1,1,12,1,'#a8875a');}
   if(h==='frog'){const c='#6cc04a',d='#4a9a34';r(3,-3,8,2,c);r(2,-1,10,2,c);r(2,0,10,1,d);r(2,-6,4,4,c);r(8,-6,4,4,c);r(3,-5,2,2,'#ffffff');r(9,-5,2,2,'#ffffff');r(4,-4,1,1,O);r(10,-4,1,1,O);r(5,-1,4,1,'#e8506c');}
@@ -2338,9 +2342,6 @@ function drawAvatarSide(ctx,fx,fy,look,o){
 const FUR={base:'#c86e2c',mid:'#93491c',light:'#eeb46a',cream:'#f7e1b6',dark:'#5e2c14'};
 const FUR_FRONT=['.ol..........lo.','olcll......llclo','ollclllttlllcllo','oblblllmmlllblbo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllbbmbbbllclo','obssbbbmbbbbssmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllclmlcllcllo','.ololololololol.'];
 const FUR_BACK=['.o............o.','ollllllllllllllo','ollcllllllllcllo','olbblbbbbbblbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllbbbbbbllclo','obssbbbbbbbbssmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllcllcllcllco','.ololololololol.'];
-// knitted bobble hat (Sisi, 4 Dec 2026): cream pompom, red with a cream zigzag, ribbed pink brim (x -1..14, y -9..3)
-const BOBBLE_HAT=['......oooo......','.....owccCo.....','.....occcCo.....','....orrrrrRo....','...orcrrrcrRo...','..orrrrrrrrrRo..','.orrrcrrrcrrrco.','.ocrcrcrcrcrcRo.','.orcrrrcrrrcrRo.','oqqqqqqqqqqqqqqo','opPpPpPpPpPpPpPo','opPpPpPpPpPpPpPo','.oooooooooooooo.'];
-const BOBBLE_PAL={o:'#2a2430',w:'#fffaf0',c:'#f6e3c3',C:'#dcc29a',r:'#de5a5f',R:'#b5414a',p:'#ee9aa5',P:'#cf7584',q:'#f6b9c1'};
 function pxGrid(r,rows,x0,y0,pal,keep){rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;const x=x0+i,y=y0+j;if(keep&&!keep(x,y))continue;r(x,y,1,1,pal[ch]);}});}
 function furPal(sk,top){return {o:'#2a2430',b:FUR.base,l:FUR.light,m:FUR.mid,c:FUR.cream,d:FUR.dark,s:sk,t:top||FUR.cream};}
 function furFill(r,x0,x1,y0,y1){r(x0,y0,x1-x0+1,y1-y0+1,FUR.base);}
@@ -3999,9 +4000,17 @@ window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,18
 /* ================= the treehouse: a little room up in the tree (hroom 3, Sisi, 3 Dec 2026) =================
    Warm planks, a big round window (the real sky at night: tap it for the stars), fairy lights, a mattress to lie down
    on, a shelf with a jar of fireflies (let them out, they come back), a rug, a beanbag. The trapdoor in the floor leads
-   back down the ladder. Friends see where you stand and whether you lie down. */
+   back down the ladder. Friends see where you stand and whether you lie down.
+   The plushie shelf (Sisi, 4 Dec 2026): every plushie won at the claw machine sits on the wall above the mattress, the
+   missing ones as faint shapes, so the claw machine has a goal. Visitors see the host's collection
+   (gardens/<host>/x/plush is public-readable); nothing new is stored. */
 const TH_MAT=[14,62,82,102], TH_BEAN={x:172,y:122}, TH_LIE=[48,66];
 let tLie=false,tLieT=0,thFlies=null,thBirds=[];
+const TH_SHELF=[8,14,86,50];let thPlush=null,thWig=0;
+// whose plushies: yours, or the host's when you visit (loaded once per visit)
+function thPlushes(){if(!visiting)return plushMine().c;const id=visiting.id;
+  if(!thPlush||thPlush.id!==id){thPlush={id,c:{}};if(window.__plush)window.__plush.load(id).then(d=>{if(d&&thPlush&&thPlush.id===id)thPlush.c=plushClean(d).c;}).catch(()=>{});}
+  return thPlush.c;}
 function treeBlocked(x,y){
   if(y>RH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<WALL+8)return true;
@@ -4014,6 +4023,9 @@ const TH_OBJ=[
   {x:90,y:84,get label(){return tLie?'Get up':'Lie down';},act:()=>{if(tLie)thUp();else thLie();},box:[10,58,86,106]},
   {x:RW/2,y:66,get label(){return skyState().night>.5?'Look at the stars':'Look out';},act:()=>thLook(),box:[84,4,128,50]},
   {x:162,y:66,get label(){return thFlies?'The fireflies are out':'Let the fireflies out';},act:()=>thRelease(),box:[150,10,172,38]},
+  // the shelf hangs above the mattress: tap it from anywhere, the plushies wiggle (no walking, no prompt)
+  {x:47,y:32,shelf:true,get label(){const c=thPlushes();return 'Plushies '+PLUSH.filter(p=>c[p.k]).length+' of '+PLUSH.length;},sub:'Won at the claw machine',
+   act:()=>{thWig=1.4;try{Sfx.bub(.4);}catch(e){}},box:TH_SHELF},
 ];
 function enterTree(){
   if(scene!=='house')enterHouse();
@@ -4033,14 +4045,15 @@ function thLook(){
 function thRelease(){if(thFlies)return;thFlies={t:0,L:[...Array(9)].map((_,i)=>({x:161,y:24,vx:(Math.random()-.5)*30,vy:-10-Math.random()*20,ph:i*1.3}))};try{Sfx.bub(.6);}catch(e){}}
 function treePointer(lx,ly){
   if(tLie){const b=TH_OBJ[1].box;if(!(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]))thUp();}
-  for(const o of TH_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(o===TH_OBJ[1]){if(tLie)thUp();else thLie();return;}if(o===TH_OBJ[0]){tLie=false;roomGo(treeBlocked,[[106,170]],RW/2,RH+4);return;}roomGo(treeBlocked,[[106,120],[60,120],[150,120]],o.x,o.y,o.act);return;}}
+  for(const o of TH_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(o.shelf){o.act();return;}if(o===TH_OBJ[1]){if(tLie)thUp();else thLie();return;}if(o===TH_OBJ[0]){tLie=false;roomGo(treeBlocked,[[106,170]],RW/2,RH+4);return;}roomGo(treeBlocked,[[106,120],[60,120],[150,120]],o.x,o.y,o.act);return;}}
   roomGo(treeBlocked,[[106,120],[60,120],[150,120],[106,170]],clamp(lx,9,RW-9),clamp(ly,WALL+9,RH-4));
 }
 function treeUpdate(dt,t){
   if(av.y>RH+1){exitTree();return;}
   if(tLie){if(av.moving||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
   houseNear=null;let bd=1e9;
-  for(const o of TH_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
+  for(const o of TH_OBJ){if(o.shelf)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
+  thWig=Math.max(0,thWig-dt);
   if(houseNear)setPrompt(houseNear.label,houseNear===TH_OBJ[0]?'↓':'E');else setPrompt(null);
   if(thFlies){thFlies.t+=dt;const home=thFlies.t>22;
     thFlies.L.forEach(f=>{if(home){f.vx+=(161-f.x)*dt*2;f.vy+=(24-f.y)*dt*2;f.vx*=.96;f.vy*=.96;}
@@ -4056,7 +4069,7 @@ function drawTreeRoom(t,nt){
   const PL='#b98250',PD='#9a6a3a',PH='#cf9a64',FL='#d4a070',FD='#b8844e';
   // back wall: planks, a pinned drawing of the garden
   R(0,0,RW,WALL,PL);for(let y=6;y<WALL;y+=7)R(0,y,RW,1,PD);for(let r=0,y=0;y<WALL;y+=7,r++)for(let x=(r*23)%38;x<RW;x+=38)R(x,y,1,7,PD);R(0,0,RW,2,'#7a4a2c');R(0,WALL-2,RW,2,'#8a5a36');
-  R(20,14,24,17,'#fffdf7');R(22,16,20,13,'#bfe6f6');R(22,24,20,5,'#86cc66');R(26,21,6,4,'#f4e6c8');R(25,19,8,2,'#c0573a');R(36,25,2,3,'#e8506c');R(31,13,2,2,'#e8443a');
+  drawPlushShelf(t);
   // the round window: the sky right now, leaves around it
   const sky=mix('#8fc8f0','#16214a',nt);
   disc(RW/2,27,20,'#7a4a2c');disc(RW/2,27,18,sky);
@@ -4088,6 +4101,14 @@ function drawTreeRoom(t,nt){
   R(RW/2-12,RH-22,24,22,'#2a1e14');R(RW/2-12,RH-22,24,2,'#4a3424');for(let y=RH-18;y<RH;y+=5)R(RW/2-6,y,12,1,'#a8743e');R(RW/2-7,RH-22,1,22,'#8a5a36');R(RW/2+6,RH-22,1,22,'#8a5a36');
   R(RW/2+12,RH-24,6,24,'#a06a3a');R(RW/2+12,RH-24,1,24,'#c08a54');R(RW/2+13,RH-14,4,1,'#6a4228');
 }
+// two wooden shelves on the back wall, four plushies on each; missing ones are faint shapes
+function drawPlushShelf(t){
+  const c=thPlushes(),P=(a,b,w,h,col)=>R(a,b,w,h,col);
+  R(8,15,2,36,'#7a4a2c');R(84,15,2,36,'#7a4a2c');R(10,15,1,36,'#a8743e');
+  [29,47].forEach(y=>{R(8,y,78,2,'#a8743e');R(8,y,78,1,'#c08a54');R(8,y+2,78,1,'#5e3f26');});
+  PLUSH.forEach((p,i)=>{const x=20+(i%4)*18,y=(i<4?29:47)-1,hop=thWig>0?Math.round(Math.abs(Math.sin(t*14+i*1.3))*2*thWig):0,have=!!c[p.k];
+    if(!have)X.globalAlpha=.28;plushDraw(P,p.k,x,y-hop,!have);X.globalAlpha=1;});
+}
 function drawMattress(){
   const [a,b,c,d]=TH_MAT;
   R(a,b+2,c-a,d-b,'#c8b898');R(a,b,c-a,d-b,'#f2e6d0');for(let x=a+6;x<c;x+=8)R(x,b,1,d-b,'#e2d2b4');
@@ -4113,8 +4134,9 @@ function renderTree(t){
   if(tLie&&tLieT>2){g.globalAlpha=Math.min(.3,(tLieT-2)*.1);R(-RX-4,-RY-4,W+8,H+8,'#1d1932');g.globalAlpha=1;}
   g.restore();
 }
-window.__treeSpot=k=>{const o=k==='mat'?TH_OBJ[1]:k==='window'?TH_OBJ[2]:k==='jar'?TH_OBJ[3]:TH_OBJ[0];const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
+window.__treeSpot=k=>{const o=k==='mat'?TH_OBJ[1]:k==='window'?TH_OBJ[2]:k==='jar'?TH_OBJ[3]:k==='shelf'?TH_OBJ[4]:TH_OBJ[0];const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 window.__treeLie=()=>tLie;
+window.__treeWig=()=>thWig;
 /* ================= focus desk: sit down at your desk, pick one thing, the timer keeps you company ================= */
 // you sit on the chair in front of the computer, back to the room. A session runs on its own clock (timestamps), so it
 // keeps going in another tab, on the phone in your pocket or after a reload, and it is saved in the private garden doc.
@@ -15798,7 +15820,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796378449"></script>
+<script src="config.js?v=1796395738"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15829,7 +15851,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 11:00';
+  const BUILD = '04.12. 15:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16554,7 +16576,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 11:00';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 15:48';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

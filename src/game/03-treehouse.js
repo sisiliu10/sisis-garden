@@ -1,9 +1,17 @@
 /* ================= the treehouse: a little room up in the tree (hroom 3, Sisi, 3 Dec 2026) =================
    Warm planks, a big round window (the real sky at night: tap it for the stars), fairy lights, a mattress to lie down
    on, a shelf with a jar of fireflies (let them out, they come back), a rug, a beanbag. The trapdoor in the floor leads
-   back down the ladder. Friends see where you stand and whether you lie down. */
+   back down the ladder. Friends see where you stand and whether you lie down.
+   The plushie shelf (Sisi, 4 Dec 2026): every plushie won at the claw machine sits on the wall above the mattress, the
+   missing ones as faint shapes, so the claw machine has a goal. Visitors see the host's collection
+   (gardens/<host>/x/plush is public-readable); nothing new is stored. */
 const TH_MAT=[14,62,82,102], TH_BEAN={x:172,y:122}, TH_LIE=[48,66];
 let tLie=false,tLieT=0,thFlies=null,thBirds=[];
+const TH_SHELF=[8,14,86,50];let thPlush=null,thWig=0;
+// whose plushies: yours, or the host's when you visit (loaded once per visit)
+function thPlushes(){if(!visiting)return plushMine().c;const id=visiting.id;
+  if(!thPlush||thPlush.id!==id){thPlush={id,c:{}};if(window.__plush)window.__plush.load(id).then(d=>{if(d&&thPlush&&thPlush.id===id)thPlush.c=plushClean(d).c;}).catch(()=>{});}
+  return thPlush.c;}
 function treeBlocked(x,y){
   if(y>RH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<WALL+8)return true;
@@ -16,6 +24,9 @@ const TH_OBJ=[
   {x:90,y:84,get label(){return tLie?'Get up':'Lie down';},act:()=>{if(tLie)thUp();else thLie();},box:[10,58,86,106]},
   {x:RW/2,y:66,get label(){return skyState().night>.5?'Look at the stars':'Look out';},act:()=>thLook(),box:[84,4,128,50]},
   {x:162,y:66,get label(){return thFlies?'The fireflies are out':'Let the fireflies out';},act:()=>thRelease(),box:[150,10,172,38]},
+  // the shelf hangs above the mattress: tap it from anywhere, the plushies wiggle (no walking, no prompt)
+  {x:47,y:32,shelf:true,get label(){const c=thPlushes();return 'Plushies '+PLUSH.filter(p=>c[p.k]).length+' of '+PLUSH.length;},sub:'Won at the claw machine',
+   act:()=>{thWig=1.4;try{Sfx.bub(.4);}catch(e){}},box:TH_SHELF},
 ];
 function enterTree(){
   if(scene!=='house')enterHouse();
@@ -35,14 +46,15 @@ function thLook(){
 function thRelease(){if(thFlies)return;thFlies={t:0,L:[...Array(9)].map((_,i)=>({x:161,y:24,vx:(Math.random()-.5)*30,vy:-10-Math.random()*20,ph:i*1.3}))};try{Sfx.bub(.6);}catch(e){}}
 function treePointer(lx,ly){
   if(tLie){const b=TH_OBJ[1].box;if(!(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]))thUp();}
-  for(const o of TH_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(o===TH_OBJ[1]){if(tLie)thUp();else thLie();return;}if(o===TH_OBJ[0]){tLie=false;roomGo(treeBlocked,[[106,170]],RW/2,RH+4);return;}roomGo(treeBlocked,[[106,120],[60,120],[150,120]],o.x,o.y,o.act);return;}}
+  for(const o of TH_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(o.shelf){o.act();return;}if(o===TH_OBJ[1]){if(tLie)thUp();else thLie();return;}if(o===TH_OBJ[0]){tLie=false;roomGo(treeBlocked,[[106,170]],RW/2,RH+4);return;}roomGo(treeBlocked,[[106,120],[60,120],[150,120]],o.x,o.y,o.act);return;}}
   roomGo(treeBlocked,[[106,120],[60,120],[150,120],[106,170]],clamp(lx,9,RW-9),clamp(ly,WALL+9,RH-4));
 }
 function treeUpdate(dt,t){
   if(av.y>RH+1){exitTree();return;}
   if(tLie){if(av.moving||av.target&&!av.target.onArrive)thUp();else{av.x=TH_LIE[0];av.y=TH_LIE[1];tLieT+=dt;if(tLieT>6&&Math.random()<dt*1.4)spawn({kind:'z',x:TH_LIE[0]-18+Math.random()*3,y:TH_LIE[1]-14,vy:-9,life:1.6});}}
   houseNear=null;let bd=1e9;
-  for(const o of TH_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
+  for(const o of TH_OBJ){if(o.shelf)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
+  thWig=Math.max(0,thWig-dt);
   if(houseNear)setPrompt(houseNear.label,houseNear===TH_OBJ[0]?'↓':'E');else setPrompt(null);
   if(thFlies){thFlies.t+=dt;const home=thFlies.t>22;
     thFlies.L.forEach(f=>{if(home){f.vx+=(161-f.x)*dt*2;f.vy+=(24-f.y)*dt*2;f.vx*=.96;f.vy*=.96;}
@@ -58,7 +70,7 @@ function drawTreeRoom(t,nt){
   const PL='#b98250',PD='#9a6a3a',PH='#cf9a64',FL='#d4a070',FD='#b8844e';
   // back wall: planks, a pinned drawing of the garden
   R(0,0,RW,WALL,PL);for(let y=6;y<WALL;y+=7)R(0,y,RW,1,PD);for(let r=0,y=0;y<WALL;y+=7,r++)for(let x=(r*23)%38;x<RW;x+=38)R(x,y,1,7,PD);R(0,0,RW,2,'#7a4a2c');R(0,WALL-2,RW,2,'#8a5a36');
-  R(20,14,24,17,'#fffdf7');R(22,16,20,13,'#bfe6f6');R(22,24,20,5,'#86cc66');R(26,21,6,4,'#f4e6c8');R(25,19,8,2,'#c0573a');R(36,25,2,3,'#e8506c');R(31,13,2,2,'#e8443a');
+  drawPlushShelf(t);
   // the round window: the sky right now, leaves around it
   const sky=mix('#8fc8f0','#16214a',nt);
   disc(RW/2,27,20,'#7a4a2c');disc(RW/2,27,18,sky);
@@ -90,6 +102,14 @@ function drawTreeRoom(t,nt){
   R(RW/2-12,RH-22,24,22,'#2a1e14');R(RW/2-12,RH-22,24,2,'#4a3424');for(let y=RH-18;y<RH;y+=5)R(RW/2-6,y,12,1,'#a8743e');R(RW/2-7,RH-22,1,22,'#8a5a36');R(RW/2+6,RH-22,1,22,'#8a5a36');
   R(RW/2+12,RH-24,6,24,'#a06a3a');R(RW/2+12,RH-24,1,24,'#c08a54');R(RW/2+13,RH-14,4,1,'#6a4228');
 }
+// two wooden shelves on the back wall, four plushies on each; missing ones are faint shapes
+function drawPlushShelf(t){
+  const c=thPlushes(),P=(a,b,w,h,col)=>R(a,b,w,h,col);
+  R(8,15,2,36,'#7a4a2c');R(84,15,2,36,'#7a4a2c');R(10,15,1,36,'#a8743e');
+  [29,47].forEach(y=>{R(8,y,78,2,'#a8743e');R(8,y,78,1,'#c08a54');R(8,y+2,78,1,'#5e3f26');});
+  PLUSH.forEach((p,i)=>{const x=20+(i%4)*18,y=(i<4?29:47)-1,hop=thWig>0?Math.round(Math.abs(Math.sin(t*14+i*1.3))*2*thWig):0,have=!!c[p.k];
+    if(!have)X.globalAlpha=.28;plushDraw(P,p.k,x,y-hop,!have);X.globalAlpha=1;});
+}
 function drawMattress(){
   const [a,b,c,d]=TH_MAT;
   R(a,b+2,c-a,d-b,'#c8b898');R(a,b,c-a,d-b,'#f2e6d0');for(let x=a+6;x<c;x+=8)R(x,b,1,d-b,'#e2d2b4');
@@ -115,5 +135,6 @@ function renderTree(t){
   if(tLie&&tLieT>2){g.globalAlpha=Math.min(.3,(tLieT-2)*.1);R(-RX-4,-RY-4,W+8,H+8,'#1d1932');g.globalAlpha=1;}
   g.restore();
 }
-window.__treeSpot=k=>{const o=k==='mat'?TH_OBJ[1]:k==='window'?TH_OBJ[2]:k==='jar'?TH_OBJ[3]:TH_OBJ[0];const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
+window.__treeSpot=k=>{const o=k==='mat'?TH_OBJ[1]:k==='window'?TH_OBJ[2]:k==='jar'?TH_OBJ[3]:k==='shelf'?TH_OBJ[4]:TH_OBJ[0];const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 window.__treeLie=()=>tLie;
+window.__treeWig=()=>thWig;

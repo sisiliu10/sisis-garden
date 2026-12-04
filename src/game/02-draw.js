@@ -57,7 +57,11 @@ function feetFn(r,kind,O,sk){
 }
 // hats from the wardrobe; they sit on top of the hair like the shop hats
 function drawHat2(r,h,t,O){
-  if(h==='bobble'){pxGrid(r,BOBBLE_HAT,-1,-9,BOBBLE_PAL);return;}
+  // knitted bobble hat (Sisi, 4 Dec 2026): same size and detail as the beanie: cream bobble, red with one cream zigzag
+  // row, ribbed pink cuff
+  if(h==='bobble'){const c='#de5a5f',d='#b5414a',w='#f6e3c3',p='#ee9aa5',pd='#cf7584';r(6,-7,2,2,w);r(7,-6,1,1,'#dcc29a');
+    r(4,-5,6,1,c);r(3,-4,8,1,c);r(2,-3,10,2,c);r(10,-4,1,3,d);for(let x=2;x<12;x++)r(x,-3+(x%2),1,1,w);
+    r(2,-1,10,2,p);for(let x=3;x<12;x+=2)r(x,-1,1,2,pd);return;}
   if(h==='beanie'){const c='#e8506c',d='#b83a50';r(3,-3,8,1,c);r(2,-2,10,3,c);r(2,0,10,1,d);for(let i=3;i<11;i+=2)r(i,-2,1,2,d);r(6,-5,2,2,'#fff6e0');}
   if(h==='bucket'){r(3,-3,8,3,'#d9c4a3');r(3,-3,8,1,'#eadbbd');r(3,-1,8,1,'#a8875a');r(1,0,12,1,'#bfa57e');r(1,1,12,1,'#a8875a');}
   if(h==='frog'){const c='#6cc04a',d='#4a9a34';r(3,-3,8,2,c);r(2,-1,10,2,c);r(2,0,10,1,d);r(2,-6,4,4,c);r(8,-6,4,4,c);r(3,-5,2,2,'#ffffff');r(9,-5,2,2,'#ffffff');r(4,-4,1,1,O);r(10,-4,1,1,O);r(5,-1,4,1,'#e8506c');}
@@ -159,9 +163,6 @@ function drawAvatarSide(ctx,fx,fy,look,o){
 const FUR={base:'#c86e2c',mid:'#93491c',light:'#eeb46a',cream:'#f7e1b6',dark:'#5e2c14'};
 const FUR_FRONT=['.ol..........lo.','olcll......llclo','ollclllttlllcllo','oblblllmmlllblbo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllbbmbbbllclo','obssbbbmbbbbssmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllclmlcllcllo','.ololololololol.'];
 const FUR_BACK=['.o............o.','ollllllllllllllo','ollcllllllllcllo','olbblbbbbbblbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllbbbbbbllclo','obssbbbbbbbbssmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllcllcllcllco','.ololololololol.'];
-// knitted bobble hat (Sisi, 4 Dec 2026): cream pompom, red with a cream zigzag, ribbed pink brim (x -1..14, y -9..3)
-const BOBBLE_HAT=['......oooo......','.....owccCo.....','.....occcCo.....','....orrrrrRo....','...orcrrrcrRo...','..orrrrrrrrrRo..','.orrrcrrrcrrrco.','.ocrcrcrcrcrcRo.','.orcrrrcrrrcrRo.','oqqqqqqqqqqqqqqo','opPpPpPpPpPpPpPo','opPpPpPpPpPpPpPo','.oooooooooooooo.'];
-const BOBBLE_PAL={o:'#2a2430',w:'#fffaf0',c:'#f6e3c3',C:'#dcc29a',r:'#de5a5f',R:'#b5414a',p:'#ee9aa5',P:'#cf7584',q:'#f6b9c1'};
 function pxGrid(r,rows,x0,y0,pal,keep){rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;const x=x0+i,y=y0+j;if(keep&&!keep(x,y))continue;r(x,y,1,1,pal[ch]);}});}
 function furPal(sk,top){return {o:'#2a2430',b:FUR.base,l:FUR.light,m:FUR.mid,c:FUR.cream,d:FUR.dark,s:sk,t:top||FUR.cream};}
 function furFill(r,x0,x1,y0,y1){r(x0,y0,x1-x0+1,y1-y0+1,FUR.base);}

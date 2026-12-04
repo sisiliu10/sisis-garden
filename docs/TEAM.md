@@ -1,0 +1,67 @@
+# Team: Kim, Bob, Anna
+
+Sisi is the admin. Three roles (one or more Claude sessions) work from one shared board, not in silos.
+
+## Roles
+- **Kim (game design):** why a feature exists, how it fits the loop (water regularly, visit friends, play), the numbers (coins, prices, timing). Writes the brief.
+- **Bob (pixel art):** sprites and items in the house style (rules in `CLAUDE.md`). Checks every asset in the game on phone and desktop.
+- **Anna (engineering):** builds, tests (`ALL PASS`), ships; keeps player data private and the code clean.
+
+## How we work together
+1. **Kim writes a brief** on the board: the player moment, the goal, numbers, open questions.
+2. **Bob and Anna answer the brief before anyone builds.** Bob: what it looks like, size, where it sits. Anna: how (data, rows, risks, effort). Kim adjusts the brief.
+3. **One question to Sisi, not three.** Open points from all three go to Sisi together.
+4. **Build together.** Anna builds with Bob's art; Bob reviews it in the game (phone and desktop); Kim plays it and checks the numbers.
+5. **Ship only with three OKs:** Kim (fits the loop), Bob (pixel rules, looks right), Anna (`ALL PASS`, privacy rules).
+6. Every handoff is a line on the board; the LOG entry says who did what.
+
+## Coordination: the pattern fits the task
+- **Lead + tickets** for big features (e.g. the forest): Kim's brief is split into small tickets, each with an owner, what goes in, what comes out, and which files it touches.
+- **In parallel** only when files don't overlap. Parallel Claude sessions work in their own git worktree or branch and merge only after `ALL PASS`; never two sessions in the same file at once.
+- **Builder + checker:** whoever built something doesn't approve it alone. Kim plays it and checks the numbers, Bob checks the look (phone and desktop), and for anything touching player data or privacy a fresh reviewer agent reads the change before it ships.
+- **Shared state:** this board and `docs/LOG.md` are the handoff log. Every step gets a line, so nobody redoes work or invents conflicting rules.
+
+## Who edits what
+- **Bob:** drawing code (sprites in `02-draw.js`, the `draw…` functions in scene files), palettes, pixel maps.
+- **Anna:** data and login (`bridge.js`), game logic, tests, build, the architecture part of `CLAUDE.md`.
+- **Kim:** briefs and numbers on this board (prices, limits, timing); Anna turns them into constants.
+- Shared rules for everyone: `CLAUDE.md` (design rules, privacy rules, workflow).
+
+## Quality gate
+- Ship only with: `ALL PASS`, Bob's look check with screenshots, Kim's check of the numbers, and the privacy rules.
+- If a test fails twice for the same reason, stop and find the cause instead of running it again.
+
+## Board
+### Winter season (December) — brief: Kim, answered: Bob, Anna
+- **Kim:** In December the garden gets snow, so coming back feels new. The fur coat and the bobble hat move into the shop for December only (players who already wear them keep them). Price (Kim's suggestion): 30 coins each, about three days of Twofold. From January they are gone from the shop until next winter.
+- **Bob:** Snow as white patches on the grass and on roofs, light snowfall (no fog, rule from Sisi). Shop icons for coat and hat in the shop style.
+- **Anna:** Season from the device date (December = winter). The items stay in `OPT` so old looks keep working; the wardrobe shows them only to owners or in December. Ownership is stored like the shop accessories.
+- **Status:** Sisi said yes (4 Dec). Open: the winter stall (Kim's idea after Sunflower Land's market) as the place to buy. Next: build after the forest.
+
+### Forest: hunting and gathering — brief: Kim, answered: Bob, Anna
+- **Kim:** A path leads out of the garden into a forest. Berry bushes you can pick (they grow back every day) and wild animals to hunt with a spear: wild boar (big, slow, more meat) and rabbit (small, quick). 3 spears a day. You carry the catch home and grill it at the grill in the garden. Berries: a snack friends can take, jam in the cottage kitchen, sell for coins. Hunter-gatherer, but calm and never bloody: a hit animal turns into a piece of meat with a puff.
+- **Bob:** Forest scene in our style (tall trees, ferns, a clearing), boar and rabbit with run and hop frames, a spear, meat, berries and a jam jar.
+- **Anna:** New scene reached by a path at the garden's edge; what you carry is saved like the fish bucket (your own row); the garden grill gets meat; friends may take berries the way they grill fish (only their own row). Phase 1: forest, berries, hunting, grilling. Phase 2: jam, selling, snacks for friends.
+- **Status:** Sisi decided (4 Dec): boar and rabbit, path from the garden, berries daily, 3 spears a day; berries for friends, jam and coins.
+
+### Pets that ask for meals — idea from Kim
+- **Kim:** The alpaca and the cottage cat ask for a meal once a day (grilled boar, rabbit, berry jam). Feeding and petting them builds friendship hearts; if nobody cares for them for a few days they sulk (back turned) until you cheer them up; visiting friends can pet them too. This turns the forest catch into a daily care loop.
+- **Status:** after the forest. Open for Sisi: which meals, what hearts unlock.
+
+### Invite friends (referral) — idea from Kim
+- **Kim:** Your invite link: a friend who joins through it gets a welcome gift (coins and a seed for a special plant), you get coins once they have watered on 3 different days (so fake accounts don't count). Milestones at 1, 3, 5 and 10 friends unlock things you can't buy (a golden watering can, a rare plushie, a gardener's hat). No money, no commission: there are no purchases in the game.
+- **Anna:** The new player saves only their own row `gardens/<new>/x/ref` = who invited them (like the pinboard notes); your game counts those rows and keeps what you already claimed in your own row. Nothing goes to a new service.
+- **Status:** questions for Sisi: the gifts, the milestones, and whether "who invited whom" may be public like friend lists.
+
+### Plushie shelf in the treehouse — brief: Kim, answered: Bob, Anna
+- **Kim:** The claw machine needs a goal: every plushie you win sits on a shelf in your treehouse, visitors see your collection. Empty spots show what is still missing (the rare star too).
+- **Bob:** A wooden shelf on the back wall with 8 spots, plushies drawn with `plushDraw`, missing ones as dark outlines.
+- **Anna:** Data already exists (`gardens/<uid>/x/plush`, public-readable); visitors read the host's row. No new data, no new service.
+- **Status:** built and shipped (4 Dec): two shelves above the mattress, missing ones as faint shapes, tap makes them wiggle, desktop label "Plushies n of 8".
+
+### Bobble hat smaller and simpler — Bob
+- **Bob:** Same size and detail level as the beanie and bucket hat. **Status:** shipped (4 Dec).
+
+### Done
+- **Anna:** Watering, seesaw and island tests no longer fail when the test machine is busy (they wait and retry, the island also counts its own HUD). 4 Dec.
+- **Bob:** Style sheet of all rooms, outfits and plushies. 4 Dec.

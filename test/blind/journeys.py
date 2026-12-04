@@ -83,8 +83,9 @@ def add_and_water(pw, chk, device):
         # let the plant get thirsty (only the browser clock moves), then water again
         c.skip_days(4)
         _, w2, _ = c.card_vals()
-        if w2 is None or w2 >= 100:  # card may need re-opening to refresh
-            c.point(c.pg.viewport_size["width"] // 2, int(c.pg.viewport_size["height"] * .75)); pg.wait_for_timeout(2500)
+        for attempt in range(3):  # the card only refreshes when it opens again; under load the walk back can take a while
+            if w2 is not None and w2 < 100: break
+            c.point(c.pg.viewport_size["width"] // 2, int(c.pg.viewport_size["height"] * .75)); pg.wait_for_timeout(2500 + attempt * 1500)
             c.walk_to_plant("ROCKET"); _, w2, _ = c.card_vals()
         p2 = c.card_vals()[0]
         if c.mobile:
@@ -167,8 +168,11 @@ def map_and_island(pw, chk, device):
         c.press(isl)
         # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
         wait_seen(pg, pg.get_by_text("Idea Island", exact=True), 8000); pg.wait_for_timeout(300)
-        chk("tapping community island goes there", seen(pg.get_by_text("Idea Island", exact=True)) and seen(c.btn("Leave something", exact=False)) or seen(pg.get_by_text("Idea Island", exact=True)),
-            "counter text missing")
+        # the title card shows the name for 2.9 s only; on a busy test machine it can be gone before we look, so the
+        # island's own HUD (shown while you are there) counts too
+        there = seen(pg.get_by_text("Idea Island", exact=True)) or pg.evaluate(
+            "()=>document.getElementById('tcardT').textContent==='Idea Island'&&!document.getElementById('isleHud').hidden")
+        chk("tapping community island goes there", there, "no title and no island HUD")
     finally:
         c.close()
 
@@ -890,6 +894,14 @@ def whimsy(pw, chk, device):
         up = wait_text_fn(pg, lambda: Wh()["room"] == 3, 12000)
         chk("tap the treehouse: you climb the ladder into the little room", up, str(Wh()))
         if up:
+            # the plushie shelf above the mattress: a tap makes them wiggle; on a computer the card says how many you have
+            if not c.mobile:
+                pg.mouse.move(*pg.evaluate("()=>window.__treeSpot('shelf')")); pg.wait_for_timeout(500)
+                tag = pg.locator(".hovtag")
+                chk("point at the shelf: a card says how many plushies you have", seen(tag) and re.search(r"Plushies \d of 8", tag.inner_text()) is not None,
+                    tag.inner_text() if seen(tag) else "")
+            c.point(*pg.evaluate("()=>window.__treeSpot('shelf')")); pg.wait_for_timeout(150)
+            chk(("tap" if c.mobile else "click") + " the plushie shelf: the plushies wiggle", pg.evaluate("()=>window.__treeWig()") > 0)
             c.point(*pg.evaluate("()=>window.__treeSpot('mat')"))
             chk("tap the mattress: you lie down", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__treeLie()"), 8000))
             c.point(*pg.evaluate("()=>window.__treeSpot('down')"))

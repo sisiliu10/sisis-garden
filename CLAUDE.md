@@ -1,6 +1,9 @@
 # Sisi's Garden: project memory for Claude
 
-Read this, `docs/SCOPE.md` and the latest entries of `docs/LOG.md` at the start of every session.
+Read this, `docs/SCOPE.md`, `docs/TEAM.md` and the latest entries of `docs/LOG.md` at the start of every session.
+Sisi works with three roles: Kim (game design), Bob (pixel art), Anna (engineering). They share the board in
+`docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open questions go to Sisi together,
+and nothing ships without all three OKs.
 End every session with a short entry in `docs/LOG.md` (what was built, decisions, new assumptions).
 More than one Claude session pushes to this repo, so this file is how they stay in sync.
 

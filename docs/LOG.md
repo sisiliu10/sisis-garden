@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (Team Kim, Bob, Anna; Plüschregal; Bommelmütze; stabile Tests)
+- Sisi arbeitet jetzt mit drei Rollen: Kim (Game Design), Bob (Pixel Art), Anna (Engineering). Gemeinsames Board `docs/TEAM.md`: Kim schreibt das Brief, Bob und Anna antworten vor dem Bauen, offene Fragen gehen gesammelt an Sisi, Ausliefern nur mit drei OKs. Dazu Regeln aus Sisis Artikel: Muster passend zur Aufgabe, wer welche Dateien bearbeitet, Qualitäts-Tor, parallele Sessions nur in eigenem Worktree.
+- Bob: Stilblatt aller Räume, Outfits und Plüschtiere (nicht im Repo, an Sisi geschickt). Bommelmütze jetzt so groß und schlicht wie die Beanie (ohne Umrandung, eine Zickzack-Reihe).
+- Plüschregal im Baumhaus (Sisi): zwei Bretter über der Matratze statt dem angepinnten Bild, gewonnene Plüschtiere farbig, fehlende als blasse Schatten. Antippen lässt sie wackeln, am Computer zeigt die Karte „Plushies n of 8“. Besucher sehen die Sammlung des Gastgebers (`gardens/<host>/x/plush`, schon öffentlich lesbar, nichts Neues gespeichert).
+- Anna: Gieß-, Wippen- und Insel-Test warten bzw. wiederholen jetzt, statt bei langsamer Testmaschine zu scheitern (Insel: der Titel ist nur 2,9 s zu sehen, das Insel-HUD zählt auch).
+- Entschieden für den Wald (Sisi): Wildschwein und Hase, Weg aus dem Garten, Beeren täglich, 3 Speere am Tag; Beeren für Freunde, Marmelade und Münzen. Ideen auf dem Board: Haustiere, die Mahlzeiten wollen; Freunde einladen mit Meilensteinen.
+
 ## 4. Dez 2026 (Kleiderschrank wieder wie vorher)
 - Kleiderschrank mit einzelnen Pixel-Objekten (Bügel an der Stange, Schuhregal, Hüte im Regal, `08-clothes.js`) gebaut und wieder zurückgenommen: Sisi „fand davor sah's besser aus“. Stand jetzt wie in 5503b8f (Tops am kleinen Bügel, Rest als Ausschnitte der Figur in den Fächern). Die Objekte liegen in Commit 647a32e, falls einzelne Teile davon zurück sollen.
 - Sisi: „fur coat sieht weird aus“. Mantel ruhiger: geschlossen, ein Orange, großer heller Fellkragen mit V (Top sichtbar), feine senkrechte Linien (Ärmelfalten, Verschluss), flauschige Bündchen mit Händen darunter, flauschiger Saum mit Fransen. Kein Flickenmuster mehr (`FUR_FRONT`, `FUR_BACK`).
