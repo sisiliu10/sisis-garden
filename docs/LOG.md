@@ -635,3 +635,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Friend search also by garden name; „Mein Motto“ is now „Status“.
 - Security check: user text goes through `textContent` or `esc()`; no secrets in the repo; only the
   publishable Supabase key in `config.js`. Book titles go to Open Library (asked for by Sisi).
+
+## 4 Dec 2026
+- Map button (bottom right) restyled to match the other game buttons: paper background, ink border, Pixelify Sans, hard shadow, "Map" instead of "MAP", smaller map icon with ink outline. Sisi didn't like the old brown button.
