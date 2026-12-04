@@ -319,15 +319,17 @@ function oakCv(h,seed,p){const P=OAK_PALS[p||0],w=(Math.round(h*.9)|1)+2,cx=(w-1
     for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*Math.PI*2+r()*.4,d=R0*(.42+r()*.18);bl.push([Math.cos(a)*d,Math.sin(a)*d*.82,R0*(.36+r()*.14)]);}
     bl.sort((a,b)=>a[1]-b[1]).forEach(([dx,dy,rr])=>wdClump(c,cx+Math.round(dx),cy+Math.round(dy),Math.max(3,Math.round(rr)),P,r));
   },'#14281a');}
-// a birch: white trunk with black marks, an airy crown
+// a birch: a long white trunk with black marks that runs up into an upright, airy oval crown (it never pokes out on top)
 function birchCv(h,seed){const P=['#3f7a2e','#5c9a3c','#84bc52','#b4dc78'],w=(Math.round(h*.6)|1)+2,cx=(w-1)>>1,r=rng(seed*53+h);
-  return wdPaint(w,h+1,c=>{const top=Math.round(h*.14);
+  return wdPaint(w,h+1,c=>{const ct=1,cb=Math.round(h*.64),ccy=Math.round((ct+cb)/2),crx=(w-2)/2-4,cry=(cb-ct)/2-3,top=Math.round(ccy-cry*.4);
     for(let y=top;y<h;y++){cR(c,cx-1,y,3,1,'#e6e0d4');cR(c,cx-1,y,1,1,'#ffffff');cR(c,cx+1,y,1,1,'#b4ac9e');}
-    for(let y=top+3;y<h-3;y+=3+Math.floor(r()*3))cR(c,cx-(r()<.5?1:0),y,2,1,'#2a2430');
+    for(let y=top+2;y<h-3;y+=3+Math.floor(r()*3))cR(c,cx-(r()<.5?1:0),y,2,1,'#2a2430');
     cR(c,cx-1,h-2,3,2,'#6a5f52');cR(c,cx-2,h-1,5,1,'#6a5f52');
-    for(let i=0;i<4;i++){const y=top+6+Math.floor(r()*h*.36),s=i%2?1:-1;for(let k=1;k<5;k++)cR(c,cx+s*(1+k),y-k,1,1,'#4a4038');}
-    const cl=[],n=8+Math.floor(r()*4);for(let i=0;i<n;i++)cl.push([(r()-.5)*(w-12)*.9,top+3+r()*h*.46,3+Math.floor(r()*3)]);
-    cl.sort((a,b)=>a[1]-b[1]).forEach(([dx,y,rr])=>wdClump(c,cx+Math.round(dx),Math.round(y),rr,P,r));
+    for(let i=0;i<4;i++){const y=ccy+Math.floor(r()*cry*.8),s=i%2?1:-1;for(let k=1;k<5;k++)cR(c,cx+s*(1+k),y-k,1,1,'#4a4038');}   // thin twigs between the clumps
+    // clumps spread evenly round the oval (left and right in turn), one on top of the trunk, one in the middle
+    const cl=[[0,ct+4-ccy,4],[0,0,4]],n=8+Math.floor(r()*3);
+    for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2+(r()-.5)*.5,d=.55+r()*.35;cl.push([Math.cos(a)*crx*d,Math.sin(a)*cry*d,3+Math.floor(r()*2)]);}
+    cl.sort((p,q)=>p[1]-q[1]).forEach(([dx,dy,rr])=>wdClump(c,cx+Math.round(dx),ccy+Math.round(dy),rr,P,r));
   },'#24381a');}
 // a giant old tree: buttress roots, moss, a hollow, a huge crown with lianas hanging from it
 function giantCv(seed){const w=118,h=134,cx=58,r=rng(seed*7+3),P=['#1f4a26','#2c6532','#3f8240','#5ea24c'],bark='#5e4030',bd='#3f2a1c',bl='#7d5a3c';
