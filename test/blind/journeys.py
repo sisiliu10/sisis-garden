@@ -527,6 +527,11 @@ def chat_and_panels(pw, chk, device):
         pg.mouse.click(box["x"] + (rx + 190) * sc, box["y"] + (ry + 40) * sc); pg.wait_for_timeout(3500)
         chk("the wardrobe opens the outfit editor", seen(pg.get_by_role("heading", name=re.compile("wardrobe", re.I))) and
             seen(c.btn("✦ Surprise me")))
+        # the fur coat: under Clothes, one tap and the figure in the mirror wears it
+        c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)
+        coat = pg.locator('button.witem[aria-label="Fur coat"]')
+        if coat.count(): coat.scroll_into_view_if_needed(); c.press(coat); pg.wait_for_timeout(400)
+        chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
         c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
         pg.wait_for_timeout(800)
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
@@ -1081,7 +1086,7 @@ def pinboard(pw, chk, device):
         note = pg.locator(".pinnote", has_text="Coffee on Friday")
         chk("André's note is on it, with his name", wait_seen(pg, note, 6000) and "André" in note.inner_text())
         if seen(note):
-            c.press(note.get_by_role("button", name="Take down")); pg.wait_for_timeout(500)
+            c.press(pg.locator(".pinwrap", has=note).get_by_role("button", name="Take down")); pg.wait_for_timeout(500)
             chk("Take down: the note is off your board", not seen(note) and P()["n"] == 0)
         # Sisi visits André (an invite link brings her straight into his garden) and pins a note in his cottage
         pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)

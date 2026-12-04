@@ -39,8 +39,10 @@ const OPT={
   acc:['none','shades','headband','clip','goggles','nose','stache'],
   hat:['none','beanie','bucket','frog','party','prop'],
   feet:['shoes','duck','boots','flip'],
+  coat:['none','fur'],
 };
-const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes'};
+const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes',coat:'none'};
+const COAT_LABEL={none:'No coat',fur:'Fur coat'};
 const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
 const HAT_LABEL={none:'None',beanie:'Beanie',bucket:'Bucket hat',frog:'Frog hat',party:'Party hat',prop:'Propeller'};
 const FEET_LABEL={shoes:'Shoes',duck:'Duck slippers',boots:'Rain boots',flip:'Flip-flops'};

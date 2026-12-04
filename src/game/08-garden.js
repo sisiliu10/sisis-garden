@@ -316,8 +316,9 @@ function buildCreator(){
   if(wTab==='look')add(wSwatches('skin','SKIN'));
   if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none',hat:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','HAIR COLOUR'));}
   if(wTab==='clothes'){add(wItems('top','TOPS',v=>shirtCv(v),v=>'Top','wrail'));
-    add(wItems('bottom','BOTTOMS',v=>bodyCv({bottom:v},14),v=>BOTTOM_LABEL[v]||cap(v),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));
-    add(wItems('feet','SHOES',v=>bodyCv({feet:v},10,10),v=>FEET_LABEL[v]||cap(v),'wcubby'));}
+    add(wItems('bottom','BOTTOMS',v=>bodyCv({bottom:v,coat:'none'},14),v=>BOTTOM_LABEL[v]||cap(v),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));
+    add(wItems('feet','SHOES',v=>bodyCv({feet:v,coat:'none'},10,10),v=>FEET_LABEL[v]||cap(v),'wcubby'));
+    add(wItems('coat','COATS',v=>bodyCv({coat:v},18,16),v=>COAT_LABEL[v]||cap(v),'wcubby'));}
   if(wTab==='acc'){add(wItems('hat','HATS',v=>hatCv({hat:v,acc:HEAD_ACC.includes(me().look.acc)?'none':me().look.acc}),v=>HAT_LABEL[v]||v,'wcubby'));
     add(wItems('acc','ACCESSORIES',v=>headCv({acc:v,hat:HEAD_ACC.includes(v)?'none':me().look.hat}),v=>ACC_LABEL[v]||v,'wcubby'));}
   if(!nm.dataset.kept)nm.value=me().name||'';

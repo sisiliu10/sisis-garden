@@ -1452,10 +1452,10 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .pinrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}.pinrow .btn{margin:0;width:auto;padding:7px 14px}
 .pincols{display:flex;gap:6px;flex:1 0 100%}.pincol{width:24px;height:24px;border:2px solid var(--ink);padding:0;cursor:pointer}.pincol.on{box-shadow:0 0 0 2px #fffdf7,0 0 0 4px var(--ink)}
 .pinhint{font-size:13px;color:#6a5f7a;min-height:1.2em;margin-top:6px}
-.pinlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px;padding:14px;background:#c99a62;border:3px solid #8a5a34}
+.pinlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-top:12px;padding:14px;background:#c99a62;border:3px solid #8a5a34}
 .pinlist:empty{display:none}
-.pinnote{position:relative;padding:14px 10px 8px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.5);color:var(--ink);text-align:left}
-.pinnote p{margin:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.pinnote{position:relative;aspect-ratio:1/1;box-sizing:border-box;display:flex;flex-direction:column;padding:14px 10px 8px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.5);color:var(--ink);text-align:left}
+.pinnote p{flex:1;min-height:0;overflow:hidden;margin:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.pinnote.long p{font-size:12px;line-height:1.25}.pinnote.xlong p{font-size:11px;line-height:1.2}
 .pinpin{position:absolute;top:-5px;left:50%;margin-left:-5px;width:10px;height:10px;background:#e8506c;border:2px solid var(--ink)}
 .pinby{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px;opacity:.75}
 .pinacts{display:flex;gap:10px;margin-top:6px}.pinacts button{background:none;border:0;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:var(--ink);cursor:pointer;opacity:.7}
@@ -1603,7 +1603,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
   <div class="askp pinp" role="dialog" aria-labelledby="pinT">
     <div class="askt" id="pinT">Pinboard</div>
     <div class="pinwrite" id="pinWrite" hidden>
-      <textarea id="pinTxt" maxlength="140" rows="3" placeholder="Leave a note…" aria-label="Your note"></textarea>
+      <textarea id="pinTxt" maxlength="100" rows="3" placeholder="Leave a note…" aria-label="Your note"></textarea>
       <div class="pinrow"><div class="pincols" id="pinCols"></div><button class="btn" id="pinDel" type="button" hidden>Take back</button><button class="btn dark" id="pinGo" type="button">Pin it</button></div>
       <div class="pinhint" id="pinHint" aria-live="polite"></div>
     </div>
@@ -1849,8 +1849,10 @@ const OPT={
   acc:['none','shades','headband','clip','goggles','nose','stache'],
   hat:['none','beanie','bucket','frog','party','prop'],
   feet:['shoes','duck','boots','flip'],
+  coat:['none','fur'],
 };
-const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes'};
+const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes',coat:'none'};
+const COAT_LABEL={none:'No coat',fur:'Fur coat'};
 const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
 const HAT_LABEL={none:'None',beanie:'Beanie',bucket:'Bucket hat',frog:'Frog hat',party:'Party hat',prop:'Propeller'};
 const FEET_LABEL={shoes:'Shoes',duck:'Duck slippers',boots:'Rain boots',flip:'Flip-flops'};
@@ -2240,7 +2242,7 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25, fl=(o.dir||1)<0;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
   const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
-  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
+  const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
   const st=look.hair,f=o.frame||0,up=f===1,legC=look.bottom==='pants'?bc:sk,seat=!!o.seat;
   // hair that hangs behind the head
   if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
@@ -2256,6 +2258,8 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
+  if(fur){r(3,17,8,5,O);r(4,17,6,4,FUR.base);r(5,17,1,4,FUR.light);r(8,18,1,3,FUR.dark);r(4,20,1,1,FUR.mid);r(9,21,1,1,FUR.base);   // the coat in profile
+    r(4,11,7,2,O);r(5,11,5,2,FUR.cream);r(5,12,2,1,FUR.light);r(5,13,1,4,FUR.light);r(8,13,1,4,FUR.dark);}
   // front leg: knee lifted onto the next rung on alternate steps
   if(seat){r(9,18,3,2,legC);r(11,20,2,2,legC);r(11,22,3,1,ft.c);}   // sitting: thigh forward, shin and foot hanging
   else if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
@@ -2278,13 +2282,35 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
 }
+// the fur coat (Sisi, 4 Dec 2026): red fox colours in vertical stripes, a big shawl collar, wide sleeves with fluffy cuffs,
+// down to mid-thigh; in front it stays open in a V where the top shows. Arms and body are already fur (tc), this adds the rest.
+const FUR={base:'#b8682e',mid:'#9a5424',light:'#e3b06a',cream:'#f2d7a4',dark:'#6e3418'};
+function furCoat(r,back,o,O,top){
+  const sw=!!(o.sit&&!o.ride);   // on the swing the arms are up on the chains
+  // the skirt of the coat over the hips and thighs, a little flared, with a fluffy hem
+  r(2,17,10,5,O);r(3,17,8,4,FUR.base);r(1,20,1,1,O);r(12,20,1,1,O);r(2,20,1,1,FUR.mid);r(11,20,1,1,FUR.mid);
+  r(3,17,1,4,FUR.light);r(5,17,1,3,FUR.mid);r(8,18,1,3,FUR.light);r(10,17,1,2,FUR.dark);r(7,17,1,1,FUR.mid);   // pelts, not stripes
+  r(3,21,1,1,FUR.base);r(6,21,1,1,FUR.mid);r(9,21,1,1,FUR.light);
+  // stripes on the body
+  r(4,12,1,5,FUR.light);r(9,12,1,5,FUR.light);r(6,15,2,2,FUR.mid);
+  if(!sw&&!o.run){
+    // wide sleeves with a pale stripe and a fluffy cuff just above the hand
+    r(0,13,1,4,O);r(13,13,1,4,O);r(1,13,1,4,FUR.mid);r(12,13,1,4,FUR.mid);r(2,13,1,3,FUR.light);r(11,13,1,3,FUR.light);
+    r(1,16,3,1,FUR.cream);r(10,16,3,1,FUR.cream);
+  }
+  if(back){r(3,11,8,2,FUR.cream);r(2,12,1,1,FUR.light);r(11,12,1,1,FUR.light);r(6,13,2,4,FUR.dark);return;}
+  // in front: the open V with the top underneath, then the big collar falling to both sides of it
+  r(5,12,4,1,top);r(6,13,2,1,top);r(6,14,2,1,shade(top,-.12));
+  r(2,11,3,2,FUR.cream);r(9,11,3,2,FUR.cream);r(3,13,2,2,FUR.light);r(9,13,2,2,FUR.light);r(5,13,1,2,FUR.cream);r(8,13,1,2,FUR.cream);
+  r(2,10,2,1,O);r(10,10,2,1,O);r(1,11,1,2,O);r(12,11,1,2,O);
+}
 function drawAvatar(ctx,fx,fy,look,o){
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
   const O='#2a2430',sk=look.skin,hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
   // a dress takes the top's place; a swimsuit leaves the arms bare
-  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16);
+  const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16);
   const ft=feetFn(r,look.feet,O,sk);
   const back=!!o.back,f=o.frame||0,st=look.hair;
   if(o.shadow!==false){ctx.fillStyle='rgba(40,80,40,.28)';ctx.fillRect(ox+3,oy+24,8,1);ctx.fillRect(ox+2,oy+25,10,1);ctx.fillRect(ox+3,oy+26,8,1);}
@@ -2318,6 +2344,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(4,12,6,6,tc);r(4,17,6,1,td);if(!back){if(tc==='#2b3550')r(5,12,4,1,'#f2f2f2');r(6,12,2,1,sk);}
   if(B==='swim'){r(4,12,6,6,bc);r(4,17,6,1,bd);r(5,12,4,1,sk);if(!back)r(6,13,2,1,sk);}
   if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,8,1,bc);r(2,19,10,3,bc);r(2,21,10,1,bd);r(4,19,1,2,bd);r(9,19,1,2,bd);r(2,22,10,1,shade(bc,.3));}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
+  if(fur)furCoat(r,back,o,O,B==='dress'?bc:B==='swim'?sk:look.top);
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){
@@ -8025,8 +8052,9 @@ function buildCreator(){
   if(wTab==='look')add(wSwatches('skin','SKIN'));
   if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none',hat:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','HAIR COLOUR'));}
   if(wTab==='clothes'){add(wItems('top','TOPS',v=>shirtCv(v),v=>'Top','wrail'));
-    add(wItems('bottom','BOTTOMS',v=>bodyCv({bottom:v},14),v=>BOTTOM_LABEL[v]||cap(v),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));
-    add(wItems('feet','SHOES',v=>bodyCv({feet:v},10,10),v=>FEET_LABEL[v]||cap(v),'wcubby'));}
+    add(wItems('bottom','BOTTOMS',v=>bodyCv({bottom:v,coat:'none'},14),v=>BOTTOM_LABEL[v]||cap(v),'wcubby'));add(wSwatches('bottomColor','BOTTOM COLOUR'));
+    add(wItems('feet','SHOES',v=>bodyCv({feet:v,coat:'none'},10,10),v=>FEET_LABEL[v]||cap(v),'wcubby'));
+    add(wItems('coat','COATS',v=>bodyCv({coat:v},18,16),v=>COAT_LABEL[v]||cap(v),'wcubby'));}
   if(wTab==='acc'){add(wItems('hat','HATS',v=>hatCv({hat:v,acc:HEAD_ACC.includes(me().look.acc)?'none':me().look.acc}),v=>HAT_LABEL[v]||v,'wcubby'));
     add(wItems('acc','ACCESSORIES',v=>headCv({acc:v,hat:HEAD_ACC.includes(v)?'none':me().look.hat}),v=>ACC_LABEL[v]||v,'wcubby'));}
   if(!nm.dataset.kept)nm.value=me().name||'';
@@ -14973,7 +15001,7 @@ window.__fakeChat=(u,n,text)=>logChat({t:Date.now(),n:cleanText(n),text:cleanTex
    keeper. Visitors are read-only elsewhere; here a guest writes only their own row gardens/<guest>/x/pin-<host>
    (one note each, which they can change or take back), the board reads those rows. Only notes from the keeper's friends
    show, never from someone you blocked; the keeper can take a note down (gardens/<host>/x/pinhide) or report it. */
-const PIN_MAX=140,PIN_COL=['#f6d860','#f4a7b9','#a6dc8c','#9fc4ef','#d2b8f0'];
+const PIN_MAX=100,PIN_COL=['#f6d860','#f4a7b9','#a6dc8c','#9fc4ef','#d2b8f0'];
 let pins={host:null,list:[],hide:{},at:0,busy:false},pinCol=0;
 const pinM=document.getElementById('pinM'),pinList=document.getElementById('pinList'),pinTxt=document.getElementById('pinTxt'),
   pinGo=document.getElementById('pinGo'),pinHint=document.getElementById('pinHint'),pinWrite=document.getElementById('pinWrite'),pinCols=document.getElementById('pinCols');
@@ -15004,14 +15032,15 @@ function pinPaint(){
   pinCols.textContent='';PIN_COL.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='pincol'+(i===pinCol?' on':'');b.style.background=c;b.setAttribute('aria-label','Colour '+(i+1));
     b.onclick=()=>{pinCol=i;pinPaint();};pinCols.appendChild(b);});
   pinList.textContent='';
-  shown.forEach(n=>{const card=document.createElement('div');card.className='pinnote';card.style.background=PIN_COL[n.c]||PIN_COL[0];
-    card.appendChild(pgEl('div','pinpin',''));card.appendChild(pgEl('p','',cleanText(n.t)));
-    const foot=pgEl('div','pinby','');foot.appendChild(pgEl('span','',n.n||'A friend'));foot.appendChild(pgEl('span','',pinDate(n.at)));card.appendChild(foot);
+  // every note is a square (Sisi, 4 Dec): longer text gets a smaller font, Take down and Report sit under it
+  shown.forEach(n=>{const wrap=pgEl('div','pinwrap',''),card=document.createElement('div'),txt=cleanText(n.t);card.className='pinnote'+(txt.length>70?' xlong':txt.length>36?' long':'');card.style.background=PIN_COL[n.c]||PIN_COL[0];
+    card.appendChild(pgEl('div','pinpin',''));card.appendChild(pgEl('p','',txt));
+    const foot=pgEl('div','pinby','');foot.appendChild(pgEl('span','',n.n||'A friend'));foot.appendChild(pgEl('span','',pinDate(n.at)));card.appendChild(foot);wrap.appendChild(card);
     if(n.by!==myId){const acts=pgEl('div','pinacts','');
       if(own){const off=pgEl('button','','Take down');off.type='button';off.onclick=()=>pinTakeDown(n);acts.appendChild(off);}
       const rep=pgEl('button','','Report');rep.type='button';rep.onclick=()=>{pinM.classList.remove('show');openReport({mode:'report',u:n.by,n:n.n||'',text:n.t,g:'pin'});};acts.appendChild(rep);
-      card.appendChild(acts);}
-    pinList.appendChild(card);});
+      wrap.appendChild(acts);}
+    pinList.appendChild(wrap);});
   const empty=document.getElementById('pinEmpty');empty.hidden=!!shown.length;
   empty.textContent=pins.host!==host?'Loading…':own?'No notes yet. When friends visit, they can pin one here.':'No notes yet. Be the first.';
 }
@@ -15700,7 +15729,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796370792"></script>
+<script src="config.js?v=1796371796"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15731,7 +15760,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 08:53';
+  const BUILD = '04.12. 09:09';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16456,7 +16485,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 08:53';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 09:09';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

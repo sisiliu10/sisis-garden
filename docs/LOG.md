@@ -2,6 +2,10 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (Pelzmantel, quadratische Post-its)
+- Sisi: „Russian Fellmantel“ als Kleidungsstück. Neuer Look-Platz `coat` (`none`, `fur`), im Kleiderschrank unter Clothes als „Coats“, kostenlos. Fuchsfarben in unregelmäßigen Bahnen, großer heller Schalkragen, V-Ausschnitt mit dem Top darunter, weite Ärmel mit flauschigen Bündchen, bis zur Mitte des Oberschenkels; vorne, hinten, seitlich, Laufen, Sitzen (`furCoat` in `02-draw.js`). Andere sehen ihn über die Präsenz (cleanLook kennt `coat`). Die Vorschauen für Hosen und Schuhe zeigen ohne Mantel.
+- Sisi: Post-its immer quadratisch. Zettel sind Quadrate (Spalten 128 px bis gleich breit), Text höchstens 100 Zeichen, längerer Text kleiner; „Take down“ und „Report“ stehen unter dem Zettel.
+
 ## 3. Dez 2026 (Pinnwand im Häuschen)
 - Sisi: Pinnwand im Raum, Freunde (z. B. André) hinterlassen ein Post-it mit einer Nachricht. `12-pinboard.js`: Korkbrett über dem Schreibtisch im Wohnzimmer (ersetzt die drei Deko-Zettel), bis zu sechs kleine Zettel in den Farben der echten Notizen; ein blinkender roter Punkt, wenn etwas Neues für dich da ist.
 - Antippen: Fenster mit den Zetteln (Text, Name, Datum; keine Drehung, damit der Text scharf bleibt). Als angemeldeter Freund bei jemand anderem: Text (max. 140), fünf Farben, „Pin it“, später ändern oder „Take back“. Gastgeber: „Take down“ und „Report“.

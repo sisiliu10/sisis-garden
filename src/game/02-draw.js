@@ -65,7 +65,7 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25, fl=(o.dir||1)<0;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+(fl?14-a-w:a),oy+b,w,h);};
   const O='#2a2430',sk=look.skin,skd=shade(sk,-.12),hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
-  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
+  const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16),ft=feetFn(r,look.feet,O,sk);
   const st=look.hair,f=o.frame||0,up=f===1,legC=look.bottom==='pants'?bc:sk,seat=!!o.seat;
   // hair that hangs behind the head
   if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
@@ -81,6 +81,8 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   // body
   r(4,12,6,6,O);r(5,12,4,6,tc);r(5,17,4,1,td);
   if(B==='swim'){r(5,12,4,6,bc);r(5,17,4,1,bd);r(5,18,4,1,bc);}else if(B==='pants'||B==='shorts'){r(4,18,6,2,O);r(5,18,4,2,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,7,3,bc);r(3,20,7,1,bd);}else{r(3,18,7,2,bc);r(3,19,7,1,bd);}
+  if(fur){r(3,17,8,5,O);r(4,17,6,4,FUR.base);r(5,17,1,4,FUR.light);r(8,18,1,3,FUR.dark);r(4,20,1,1,FUR.mid);r(9,21,1,1,FUR.base);   // the coat in profile
+    r(4,11,7,2,O);r(5,11,5,2,FUR.cream);r(5,12,2,1,FUR.light);r(5,13,1,4,FUR.light);r(8,13,1,4,FUR.dark);}
   // front leg: knee lifted onto the next rung on alternate steps
   if(seat){r(9,18,3,2,legC);r(11,20,2,2,legC);r(11,22,3,1,ft.c);}   // sitting: thigh forward, shin and foot hanging
   else if(up){r(7,19,3,2,legC);r(9,21,2,2,legC);r(9,23,3,1,ft.c);r(8,22,1,1,ft.c);}else{r(7,20,2,3,legC);ft(7,23);}
@@ -103,13 +105,35 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
 }
+// the fur coat (Sisi, 4 Dec 2026): red fox colours in vertical stripes, a big shawl collar, wide sleeves with fluffy cuffs,
+// down to mid-thigh; in front it stays open in a V where the top shows. Arms and body are already fur (tc), this adds the rest.
+const FUR={base:'#b8682e',mid:'#9a5424',light:'#e3b06a',cream:'#f2d7a4',dark:'#6e3418'};
+function furCoat(r,back,o,O,top){
+  const sw=!!(o.sit&&!o.ride);   // on the swing the arms are up on the chains
+  // the skirt of the coat over the hips and thighs, a little flared, with a fluffy hem
+  r(2,17,10,5,O);r(3,17,8,4,FUR.base);r(1,20,1,1,O);r(12,20,1,1,O);r(2,20,1,1,FUR.mid);r(11,20,1,1,FUR.mid);
+  r(3,17,1,4,FUR.light);r(5,17,1,3,FUR.mid);r(8,18,1,3,FUR.light);r(10,17,1,2,FUR.dark);r(7,17,1,1,FUR.mid);   // pelts, not stripes
+  r(3,21,1,1,FUR.base);r(6,21,1,1,FUR.mid);r(9,21,1,1,FUR.light);
+  // stripes on the body
+  r(4,12,1,5,FUR.light);r(9,12,1,5,FUR.light);r(6,15,2,2,FUR.mid);
+  if(!sw&&!o.run){
+    // wide sleeves with a pale stripe and a fluffy cuff just above the hand
+    r(0,13,1,4,O);r(13,13,1,4,O);r(1,13,1,4,FUR.mid);r(12,13,1,4,FUR.mid);r(2,13,1,3,FUR.light);r(11,13,1,3,FUR.light);
+    r(1,16,3,1,FUR.cream);r(10,16,3,1,FUR.cream);
+  }
+  if(back){r(3,11,8,2,FUR.cream);r(2,12,1,1,FUR.light);r(11,12,1,1,FUR.light);r(6,13,2,4,FUR.dark);return;}
+  // in front: the open V with the top underneath, then the big collar falling to both sides of it
+  r(5,12,4,1,top);r(6,13,2,1,top);r(6,14,2,1,shade(top,-.12));
+  r(2,11,3,2,FUR.cream);r(9,11,3,2,FUR.cream);r(3,13,2,2,FUR.light);r(9,13,2,2,FUR.light);r(5,13,1,2,FUR.cream);r(8,13,1,2,FUR.cream);
+  r(2,10,2,1,O);r(10,10,2,1,O);r(1,11,1,2,O);r(12,11,1,2,O);
+}
 function drawAvatar(ctx,fx,fy,look,o){
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
   const O='#2a2430',sk=look.skin,hc=look.hairColor,hd=shade(hc,-.3),hl=shade(hc,.2),bc=look.bottomColor,bd=shade(bc,-.22),B=look.bottom;
   // a dress takes the top's place; a swimsuit leaves the arms bare
-  const tc=B==='dress'?bc:B==='swim'?sk:look.top,td=B==='dress'?bd:shade(tc,-.16);
+  const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16);
   const ft=feetFn(r,look.feet,O,sk);
   const back=!!o.back,f=o.frame||0,st=look.hair;
   if(o.shadow!==false){ctx.fillStyle='rgba(40,80,40,.28)';ctx.fillRect(ox+3,oy+24,8,1);ctx.fillRect(ox+2,oy+25,10,1);ctx.fillRect(ox+3,oy+26,8,1);}
@@ -143,6 +167,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(4,12,6,6,tc);r(4,17,6,1,td);if(!back){if(tc==='#2b3550')r(5,12,4,1,'#f2f2f2');r(6,12,2,1,sk);}
   if(B==='swim'){r(4,12,6,6,bc);r(4,17,6,1,bd);r(5,12,4,1,sk);if(!back)r(6,13,2,1,sk);}
   if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,8,1,bc);r(2,19,10,3,bc);r(2,21,10,1,bd);r(4,19,1,2,bd);r(9,19,1,2,bd);r(2,22,10,1,shade(bc,.3));}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
+  if(fur)furCoat(r,back,o,O,B==='dress'?bc:B==='swim'?sk:look.top);
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){

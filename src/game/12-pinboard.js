@@ -3,7 +3,7 @@
    keeper. Visitors are read-only elsewhere; here a guest writes only their own row gardens/<guest>/x/pin-<host>
    (one note each, which they can change or take back), the board reads those rows. Only notes from the keeper's friends
    show, never from someone you blocked; the keeper can take a note down (gardens/<host>/x/pinhide) or report it. */
-const PIN_MAX=140,PIN_COL=['#f6d860','#f4a7b9','#a6dc8c','#9fc4ef','#d2b8f0'];
+const PIN_MAX=100,PIN_COL=['#f6d860','#f4a7b9','#a6dc8c','#9fc4ef','#d2b8f0'];
 let pins={host:null,list:[],hide:{},at:0,busy:false},pinCol=0;
 const pinM=document.getElementById('pinM'),pinList=document.getElementById('pinList'),pinTxt=document.getElementById('pinTxt'),
   pinGo=document.getElementById('pinGo'),pinHint=document.getElementById('pinHint'),pinWrite=document.getElementById('pinWrite'),pinCols=document.getElementById('pinCols');
@@ -34,14 +34,15 @@ function pinPaint(){
   pinCols.textContent='';PIN_COL.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='pincol'+(i===pinCol?' on':'');b.style.background=c;b.setAttribute('aria-label','Colour '+(i+1));
     b.onclick=()=>{pinCol=i;pinPaint();};pinCols.appendChild(b);});
   pinList.textContent='';
-  shown.forEach(n=>{const card=document.createElement('div');card.className='pinnote';card.style.background=PIN_COL[n.c]||PIN_COL[0];
-    card.appendChild(pgEl('div','pinpin',''));card.appendChild(pgEl('p','',cleanText(n.t)));
-    const foot=pgEl('div','pinby','');foot.appendChild(pgEl('span','',n.n||'A friend'));foot.appendChild(pgEl('span','',pinDate(n.at)));card.appendChild(foot);
+  // every note is a square (Sisi, 4 Dec): longer text gets a smaller font, Take down and Report sit under it
+  shown.forEach(n=>{const wrap=pgEl('div','pinwrap',''),card=document.createElement('div'),txt=cleanText(n.t);card.className='pinnote'+(txt.length>70?' xlong':txt.length>36?' long':'');card.style.background=PIN_COL[n.c]||PIN_COL[0];
+    card.appendChild(pgEl('div','pinpin',''));card.appendChild(pgEl('p','',txt));
+    const foot=pgEl('div','pinby','');foot.appendChild(pgEl('span','',n.n||'A friend'));foot.appendChild(pgEl('span','',pinDate(n.at)));card.appendChild(foot);wrap.appendChild(card);
     if(n.by!==myId){const acts=pgEl('div','pinacts','');
       if(own){const off=pgEl('button','','Take down');off.type='button';off.onclick=()=>pinTakeDown(n);acts.appendChild(off);}
       const rep=pgEl('button','','Report');rep.type='button';rep.onclick=()=>{pinM.classList.remove('show');openReport({mode:'report',u:n.by,n:n.n||'',text:n.t,g:'pin'});};acts.appendChild(rep);
-      card.appendChild(acts);}
-    pinList.appendChild(card);});
+      wrap.appendChild(acts);}
+    pinList.appendChild(wrap);});
   const empty=document.getElementById('pinEmpty');empty.hidden=!!shown.length;
   empty.textContent=pins.host!==host?'Loading…':own?'No notes yet. When friends visit, they can pin one here.':'No notes yet. Be the first.';
 }
