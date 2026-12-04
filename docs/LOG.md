@@ -2,11 +2,8 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
-## 4. Dez 2026 (Kleiderschrank mit echten Kleidungsstücken)
-- Sisi: Kleidung als eigene Pixel-Objekte statt Mini-Figuren; Tops an einer Holzstange auf gleichen Holzbügeln; Hosen, Röcke, Kleider als erkennbare Stücke; Schuhe auf einem Holzregal; jedes Stück durch Umriss, Textur und Details unterscheidbar.
-- Neu `08-clothes.js`: `topObj`, `bottomObj`, `coatObj` (24 x 28, alle am selben Holzbügel `wHanger`: Metallhaken, Holzschultern; Röcke, Hosen, Shorts am Klammerbügel), `shoeObj` (Paare von der Seite, 24 x 14), `hatObj`, `accObj` (Hüte und Accessoires als Gegenstände). Zip-Hoodie statt Kordeln (sah wie ein Walross aus).
-- Anzeige: `.wrail` (jedes Teil trägt sein Stück Stange, so hat jede Reihe ihre eigene Stange), `.wshelf` (Name steht auf der Vorderkante des Bretts, letzte Reihe mit leeren Brettstücken aufgefüllt). Handy 2-fach, ab 561 px 3-fach; dort bleibt der Spiegel beim Scrollen sichtbar. Ausgewählt: grüner Strich unter dem Bügel bzw. grünes Brettschild.
-- Alte Vorschauen aus der Figur (`shirtCv`, `bottomCv`, `bodyCv`, `legsCv`, `hatCv`) entfernt; Frisuren zeigen weiter Köpfe (`headCv`). „Duck slippers“ heißt jetzt „Slippers“ (passt aufs Brett).
+## 4. Dez 2026 (Kleiderschrank wieder wie vorher)
+- Kleiderschrank mit einzelnen Pixel-Objekten (Bügel an der Stange, Schuhregal, Hüte im Regal, `08-clothes.js`) gebaut und wieder zurückgenommen: Sisi „fand davor sah's besser aus“. Stand jetzt wie in 5503b8f (Tops am kleinen Bügel, Rest als Ausschnitte der Figur in den Fächern). Die Objekte liegen in Commit 647a32e, falls einzelne Teile davon zurück sollen.
 
 ## 4. Dez 2026 (besser sichtbar, Schnitte, Y2K, PLAY)
 - Sisi: „überlege wie du die Sachen so designen kannst dass man das alles besser sehen kann“. Regel für Kleidung auf der 14 px breiten Figur: Umriss ändern, große flache Farbflächen statt 1-px-Muster, ein klarer Glanzstrich. Pixelkarten (`pxGrid`, ein Zeichen pro Pixel) für Mantel und Mütze.
