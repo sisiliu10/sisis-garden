@@ -4,6 +4,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 ## 4. Dez 2026 (Kleiderschrank wieder wie vorher)
 - Kleiderschrank mit einzelnen Pixel-Objekten (Bügel an der Stange, Schuhregal, Hüte im Regal, `08-clothes.js`) gebaut und wieder zurückgenommen: Sisi „fand davor sah's besser aus“. Stand jetzt wie in 5503b8f (Tops am kleinen Bügel, Rest als Ausschnitte der Figur in den Fächern). Die Objekte liegen in Commit 647a32e, falls einzelne Teile davon zurück sollen.
+- Sisi: „fur coat sieht weird aus“. Mantel ruhiger: geschlossen, ein Orange, großer heller Fellkragen mit V (Top sichtbar), feine senkrechte Linien (Ärmelfalten, Verschluss), flauschige Bündchen mit Händen darunter, flauschiger Saum mit Fransen. Kein Flickenmuster mehr (`FUR_FRONT`, `FUR_BACK`).
 
 ## 4. Dez 2026 (besser sichtbar, Schnitte, Y2K, PLAY)
 - Sisi: „überlege wie du die Sachen so designen kannst dass man das alles besser sehen kann“. Regel für Kleidung auf der 14 px breiten Figur: Umriss ändern, große flache Farbflächen statt 1-px-Muster, ein klarer Glanzstrich. Pixelkarten (`pxGrid`, ein Zeichen pro Pixel) für Mantel und Mütze.

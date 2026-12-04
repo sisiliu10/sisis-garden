@@ -151,18 +151,19 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(look.acc==='stache'){r(9,9,4,1,'#3b2a22');r(12,8,1,1,'#3b2a22');}
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,true);
 }
-// the fur coat (Sisi, 4 Dec 2026): a Russian fox fur coat (shuba). The figure is only 14 px wide, so it is told by its
-// shape and big flat colours, not by texture: worn open so the clothes show down the middle, wide and long, orange fox,
-// a big fluffy collar that runs down both front edges, pale cuffs, a fringe along the hem. Drawn from pixel maps
-// (one character per pixel, x -1..14, y 10..22): o ink, b fox, l light fox, m dark fox, c cream, s skin, . nothing.
+// the fur coat (Sisi, 4 Dec 2026): a Russian fox fur coat (shuba). Calm on purpose (the patchwork version looked weird):
+// one orange, long and a little wider than the body, a big fluffy collar in light fox with a V where the top shows,
+// fine vertical fur lines (sleeve folds and the closed front), fluffy cuffs with the hands below, a fluffy fringed hem.
+// Drawn from pixel maps (one character per pixel, x -1..14, y 10..22): o ink, b fox, l light fox, m dark fox, c cream,
+// s skin, t the top underneath, . nothing.
 const FUR={base:'#c86e2c',mid:'#93491c',light:'#eeb46a',cream:'#f7e1b6',dark:'#5e2c14'};
-const FUR_FRONT=['.ol..........lo.','olcll......llclo','ollclll..lllcllo','oblllll..lllllmo','obmbmbl..lbmbmmm','bbbbmbl..lbmbbmo','occccbl..lbcccco','obssbc....cbssmo','obblbl....lblbmm','bbbmll....llmbmo','obbbml....lmbbmo','olblbl....llblbo','..m.m.....m.m.m.'];
-const FUR_BACK=['.o............o.','ollllllllllllllo','olcllcllcllcllco','obbbbblbbbbbbbmo','obbbmbmbbbbmbbmm','bbbbmbbbblbmbbmo','occccbbbbmbcccco','obssbbbbbbbbssmo','obblbbblbbbblbmm','bbbmbbbmbblbmbmo','obbbbbbbbbmbbbmo','olblblblblblblbo','..m.m.m.m.m.m.m.'];
+const FUR_FRONT=['.ol..........lo.','olcll......llclo','ollclllttlllcllo','oblblllmmlllblbo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllbbmbbbllclo','obssbbbmbbbbssmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','obbbmbbmbbbmbbmo','olcllclmlcllcllo','.ololololololol.'];
+const FUR_BACK=['.o............o.','ollllllllllllllo','ollcllllllllcllo','olbblbbbbbblbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllbbbbbbllclo','obssbbbbbbbbssmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','obbbmbbbbbbmbbmo','olcllcllcllcllco','.ololololololol.'];
 // knitted bobble hat (Sisi, 4 Dec 2026): cream pompom, red with a cream zigzag, ribbed pink brim (x -1..14, y -9..3)
 const BOBBLE_HAT=['......oooo......','.....owccCo.....','.....occcCo.....','....orrrrrRo....','...orcrrrcrRo...','..orrrrrrrrrRo..','.orrrcrrrcrrrco.','.ocrcrcrcrcrcRo.','.orcrrrcrrrcrRo.','oqqqqqqqqqqqqqqo','opPpPpPpPpPpPpPo','opPpPpPpPpPpPpPo','.oooooooooooooo.'];
 const BOBBLE_PAL={o:'#2a2430',w:'#fffaf0',c:'#f6e3c3',C:'#dcc29a',r:'#de5a5f',R:'#b5414a',p:'#ee9aa5',P:'#cf7584',q:'#f6b9c1'};
 function pxGrid(r,rows,x0,y0,pal,keep){rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;const x=x0+i,y=y0+j;if(keep&&!keep(x,y))continue;r(x,y,1,1,pal[ch]);}});}
-function furPal(sk){return {o:'#2a2430',b:FUR.base,l:FUR.light,m:FUR.mid,c:FUR.cream,d:FUR.dark,s:sk};}
+function furPal(sk,top){return {o:'#2a2430',b:FUR.base,l:FUR.light,m:FUR.mid,c:FUR.cream,d:FUR.dark,s:sk,t:top||FUR.cream};}
 function furFill(r,x0,x1,y0,y1){r(x0,y0,x1-x0+1,y1-y0+1,FUR.base);}
 function furStreak(r,x,y){r(x,y,1,1,FUR.light);r(x,y+1,1,2,FUR.mid);}
 function furHem(r,x0,x1,y){for(let x=x0;x<=x1;x++){r(x,y,1,1,x%2?FUR.base:FUR.light);if(x%2)r(x,y+1,1,1,FUR.mid);}}
@@ -170,7 +171,7 @@ function furCoat(r,back,o,O,top,sk){
   const sw=!!(o.sit&&!o.ride),wide=!sw&&!o.run;
   // arms that swing or hold the swing chains keep their own (fur) sleeves; on the swing the coat ends on the lap
   const keep=(x,y)=>(wide||y<=12||(y>17&&!sw)||(x>3&&x<10)||(sw&&y>17&&x>0&&x<13))&&(!sw||y<20);
-  pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk),keep);
+  pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk,top),keep);
 }
 function drawAvatar(ctx,fx,fy,look,o){
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
