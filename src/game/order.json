@@ -5,6 +5,7 @@
  "03-kitchen.js",
  "03-arcroom.js",
  "03-treehouse.js",
+ "03-forest.js",
  "03-focus.js",
  "04-quiz.js",
  "04-games.js",
@@ -45,6 +46,7 @@
  "12-compost-chat.js",
  "12-safety.js",
  "12-pinboard.js",
+ "12-records.js",
  "12-polish.js",
  "12-juice.js",
  "13-loop.js"

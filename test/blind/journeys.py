@@ -499,7 +499,16 @@ def chat_and_panels(pw, chk, device):
         pg.wait_for_timeout(600)
         chk("sending does not open the chat window", not seen(pg.locator("#chatList")) and seen(box))
         said = pg.evaluate("()=>window.__said")
-        chk("a voice on the device reads the line aloud", said and said[-1] == ["hello from the blind test", "Device English"], str(said))
+        chk("by default nothing is read aloud (Sisi found the voice weird)", not said, str(said))
+        # switch it on with "Voice" in the chat header, then lines are read aloud
+        c.press(c.btn("Open the chat")); pg.wait_for_timeout(300)
+        vb = pg.get_by_role("button", name="Read my messages aloud")
+        if seen(vb): c.press(vb); pg.wait_for_timeout(200)
+        chk("the chat header has a Voice switch", seen(vb) and "Voice on" in vb.inner_text(), vb.inner_text() if seen(vb) else "")
+        c.press(pg.get_by_role("button", name="Close the chat")); pg.wait_for_timeout(300)
+        box.fill("hello from the blind test"); box.press("Enter"); pg.wait_for_timeout(600)
+        said = pg.evaluate("()=>window.__said")
+        chk("switched on, a voice on the device reads the line aloud", said and said[-1] == ["hello from the blind test", "Device English"], str(said))
         box.fill("hallo, wie geht es dir"); box.press("Enter"); pg.wait_for_timeout(400)
         said = pg.evaluate("()=>window.__said")
         chk("a German line gets the best German voice", said and said[-1] == ["hallo, wie geht es dir", "Device German (Enhanced)"], str(said))
@@ -867,11 +876,18 @@ def visitors(pw, chk, device):
         got = seen(gift) and re.search(r"Take (\d+) coins", gift.inner_text())
         chk("they left coins", bool(got), gift.inner_text() if seen(gift) else "")
         if got:
-            c.press(gift); pg.wait_for_timeout(400)
+            c.press(gift)
+            # read the button right away: the phone and desktop runs share this account, and the other run's sync can
+            # redraw the letter a moment later
+            gstate = [(g.inner_text(), g.is_disabled()) for g in gift.all()]
+            if gstate and "Take" in gstate[0][0]:   # the other run's sync redrew the letter under the tap: tap the new button once more
+                c.press(gift.first); gstate = [(g.inner_text(), g.is_disabled()) for g in gift.all()]
+            taken = len(gstate) == 1 and gstate[0][1] and "taken" in gstate[0][0]
+            pg.wait_for_timeout(400)
             after = int(pg.locator("#coinN").inner_text() or 0)
             # (other journeys play the same garden at the same time, so the counter may grow a little more)
             # (the phone and desktop runs share one account and sync the wallet, so only "it went up" is certain here)
-            chk("take them: the coins are yours, and the button can't be used twice", after > before and gift.is_disabled() and "taken" in gift.inner_text(), f"{before} -> {after}")
+            chk("take them: the coins are yours, and the button can't be used twice", after > before and taken, f"{before} -> {after} {gstate}")
         c.press(pg.get_by_role("button", name="Album"))
         cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
         chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
@@ -1132,6 +1148,54 @@ def pinboard(pw, chk, device):
         c.close()
 
 
+# forest: a path out of the garden, berries, a spear, meat for the grill (Sisi, 4 Dec 2026) -----------------
+def forest(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__forestSpot('{k}')"))
+    try:
+        c.enter(); c.home()   # your own garden: the catch is grilled at home
+        down = pg.get_by_role("button", name="Down to the skills")
+        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        prev = None   # wait until the view has stopped scrolling, then tap the path into the forest
+        for _ in range(30):
+            cur = spot("gate")
+            if prev and abs(cur[0] - prev[0]) < 1 and abs(cur[1] - prev[1]) < 1: break
+            prev = cur; pg.wait_for_timeout(250)
+        c.point(*spot("gate"))
+        inside = wait_text_fn(pg, lambda: F()["room"], 20000)
+        chk("tap the path between seesaw and pond: you walk into the forest", inside, str(F()))
+        if not inside: return
+        pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
+        c.point(*spot("bush0"))
+        chk(("tap" if c.mobile else "click") + " a berry bush: you walk over and pick 6 berries", wait_text_fn(pg, lambda: F()["berries"] >= 6, 12000), str(F()))
+        if not c.mobile:
+            pg.mouse.move(*spot("bush0")); pg.wait_for_timeout(500)
+            tag = pg.locator(".hovtag")
+            chk("the picked bush says it grows back tomorrow", seen(tag) and "tomorrow" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
+        a = pg.evaluate("()=>window.__forestSpot('animal')")
+        chk("a wild boar or a rabbit is in the clearing", a is not None, str(F()))
+        if a:
+            c.point(*a)
+            hit = wait_text_fn(pg, lambda: F()["boar"] + F()["rabbit"] >= 1, 8000)
+            chk(("tap" if c.mobile else "click") + " it: a spear flies and the animal turns into meat", hit, str(F()))
+            chk("one of today's 3 spears is used", F()["spears"] == 2, str(F()))
+        c.point(*spot("exit"))
+        chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
+        if a and F()["boar"] + F()["rabbit"] >= 1:
+            pg.wait_for_timeout(1200)
+            before = int(pg.locator("#coinN").inner_text() or 0)
+            c.point(*spot("grill"))
+            meat = pg.get_by_role("button", name=re.compile("Boar ham|Rabbit leg"))
+            chk("at the grill by the dock the meat is there to grill", wait_seen(pg, meat, 12000))
+            if seen(meat):
+                c.press(first_seen(meat))
+                got = wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text() or 0) > before, 8000)
+                chk("grilled and eaten: coins", got, f"{before} -> {pg.locator('#coinN').inner_text()}")
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1177,4 +1241,6 @@ JOURNEYS = [
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     ("P kitchen", kitchen, PHONE),
+    ("D forest", forest, DESKTOP),
+    ("P forest", forest, PHONE),
 ]

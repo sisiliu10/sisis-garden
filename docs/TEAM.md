@@ -1,11 +1,12 @@
-# Team: Kim, Bob, Anna
+# Team: Kim, Bob, Anna, Lea
 
-Sisi is the admin. Three roles (one or more Claude sessions) work from one shared board, not in silos.
+Sisi is the admin. Four roles (one or more Claude sessions) work from one shared board, not in silos.
 
 ## Roles
 - **Kim (game design):** why a feature exists, how it fits the loop (water regularly, visit friends, play), the numbers (coins, prices, timing). Writes the brief.
 - **Bob (pixel art):** sprites and items in the house style (rules in `CLAUDE.md`). Checks every asset in the game on phone and desktop.
 - **Anna (engineering):** builds, tests (`ALL PASS`), ships; keeps player data private and the code clean.
+- **Lea (marketing):** gets the game in front of players: posts and clips Sisi sends as herself (Lea only drafts, never posts), game portals, the Discord, the referral program, and the numbers (sign-ups, who comes back).
 
 ## How we work together
 1. **Kim writes a brief** on the board: the player moment, the goal, numbers, open questions.
@@ -42,7 +43,13 @@ Sisi is the admin. Three roles (one or more Claude sessions) work from one share
 - **Kim:** A path leads out of the garden into a forest. Berry bushes you can pick (they grow back every day) and wild animals to hunt with a spear: wild boar (big, slow, more meat) and rabbit (small, quick). 3 spears a day. You carry the catch home and grill it at the grill in the garden. Berries: a snack friends can take, jam in the cottage kitchen, sell for coins. Hunter-gatherer, but calm and never bloody: a hit animal turns into a piece of meat with a puff.
 - **Bob:** Forest scene in our style (tall trees, ferns, a clearing), boar and rabbit with run and hop frames, a spear, meat, berries and a jam jar.
 - **Anna:** New scene reached by a path at the garden's edge; what you carry is saved like the fish bucket (your own row); the garden grill gets meat; friends may take berries the way they grill fish (only their own row). Phase 1: forest, berries, hunting, grilling. Phase 2: jam, selling, snacks for friends.
-- **Status:** Sisi decided (4 Dec): boar and rabbit, path from the garden, berries daily, 3 spears a day; berries for friends, jam and coins.
+- **Status:** phase 1 shipped (4 Dec): path between the seesaw and the pond, 3 berry bushes (6 berries each, back every day), boar and rabbit, 3 spears a day (tap an animal; if it is too far you walk closer first), a hit turns into meat with a puff, meat on your own grill gives coins (boar 12, rabbit 8). Next, phase 2: jam in the kitchen, selling berries, berries as a snack for friends.
+
+### Promotion plan — Lea, with Anna and Bob
+- **Lea:** Story: a cozy pixel garden where your real projects are plants, built by Sisi with a team of AI agents. Channels: X (build in public, short clips of new features, the weekly lists of AI-built games), TikTok clips, Reddit (cozy and indie game communities, following their self-promotion rules), the Discord. Portals: itch.io first (no hurdles, links to the live game), CrazyGames later.
+- **Anna:** CrazyGames needs its SDK, its own login instead of ours (no email login in that version, progress tied to the CrazyGames account) and no links to other platforms (so no Discord link there). That is a separate build of the game: about 1 to 2 days of work.
+- **Bob:** clips and GIFs of the forest, claw machine and photo booth; covers for itch.io and CrazyGames in pixel style.
+- **Status:** first post drafted for Sisi (4 Dec). Open: itch.io page, then the decision on CrazyGames.
 
 ### Pets that ask for meals — idea from Kim
 - **Kim:** The alpaca and the cottage cat ask for a meal once a day (grilled boar, rabbit, berry jam). Feeding and petting them builds friendship hearts; if nobody cares for them for a few days they sulk (back turned) until you cheer them up; visiting friends can pet them too. This turns the forest catch into a daily care loop.
@@ -51,7 +58,7 @@ Sisi is the admin. Three roles (one or more Claude sessions) work from one share
 ### Invite friends (referral) — idea from Kim
 - **Kim:** Your invite link: a friend who joins through it gets a welcome gift (coins and a seed for a special plant), you get coins once they have watered on 3 different days (so fake accounts don't count). Milestones at 1, 3, 5 and 10 friends unlock things you can't buy (a golden watering can, a rare plushie, a gardener's hat). No money, no commission: there are no purchases in the game.
 - **Anna:** The new player saves only their own row `gardens/<new>/x/ref` = who invited them (like the pinboard notes); your game counts those rows and keeps what you already claimed in your own row. Nothing goes to a new service.
-- **Status:** questions for Sisi: the gifts, the milestones, and whether "who invited whom" may be public like friend lists.
+- **Status:** Sisi decided (4 Dec): the new friend gets 30 coins and a special seed; you get 30 coins once they have watered on 3 days, plus the milestone items at 1, 3, 5, 10; who invited whom is public like friend lists. Next: after the forest.
 
 ### Plushie shelf in the treehouse — brief: Kim, answered: Bob, Anna
 - **Kim:** The claw machine needs a goal: every plushie you win sits on a shelf in your treehouse, visitors see your collection. Empty spots show what is still missing (the rare star too).
@@ -63,5 +70,6 @@ Sisi is the admin. Three roles (one or more Claude sessions) work from one share
 - **Bob:** Same size and detail level as the beanie and bucket hat. **Status:** shipped (4 Dec).
 
 ### Done
+- **Bob + Anna:** record player in the living room: a crate with 8 records, the one you pick plays in the cottage. Chat voice off by default, switch in the chat header. 4 Dec.
 - **Anna:** Watering, seesaw and island tests no longer fail when the test machine is busy (they wait and retry, the island also counts its own HUD). 4 Dec.
 - **Bob:** Style sheet of all rooms, outfits and plushies. 4 Dec.

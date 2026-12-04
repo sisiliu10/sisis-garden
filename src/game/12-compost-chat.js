@@ -154,3 +154,8 @@ function renderChat(jump){
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
 setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!!chatList.querySelector('.ce')!==!chatMem.length)renderChat();}},1500);
+
+// the "Voice" switch in the chat header: read your own messages aloud or not (off by default)
+(function(){const b=document.getElementById('chatVoice');if(!b)return;
+  const paint=()=>{b.textContent=voiceOn?'Voice on':'Voice off';b.setAttribute('aria-pressed',voiceOn?'true':'false');};
+  b.onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem('garden-voice',voiceOn?'on':'off');}catch(_){}paint();};paint();})();

@@ -350,7 +350,7 @@ function drawGrill(t){const x=GRILL.x,y=GRILL.y,hot=!!grilling;
   if(hot){for(let i=0;i<13;i++){const f=(Math.floor(t*8)+i*2)%3;R(x-6+i,y-12,1,1,f===0?'#ffb347':f===1?'#e8443a':'#c2351f');}}
   for(let i=0;i<9;i++)R(x-8+i*2,y-12,1,1,'#b9b4be');
   R(x+8,y-9,2,1,'#6a6570');R(x+9,y-10,1,1,'#6a6570'); // handle
-  if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.k>=.5?grillImg(G.id):fishImg(G.id);
+  if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
     g.drawImage(im,Math.round(x-im.width/2),y-12-im.height+1);
     if(Math.random()<.35)spawn({kind:'smoke',x:x-3+Math.random()*6,y:y-14,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
@@ -362,19 +362,32 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
   if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  av.target={x:GRILL.x-15,y:GRILL.y+1,onArrive:()=>{av.back=false;openGrill();}};
+  gGo(GRILL.x-15,GRILL.y+1,()=>{av.back=false;openGrill();});   // round the bucket and the dock, e.g. coming back from the forest
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
   const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  if(!have.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
+  // meat from the forest can go on your own grill too (not at a friend's)
+  const meat=visiting?[]:Object.keys(WD_MEAT).filter(k=>wdBag().m[k]>0);
+  if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish or go hunting first',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=f.n;const c=document.createElement('span');c.className='c';c.textContent=inBucket(b,f.id)+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+grillCoins(f);const ci=document.createElement('i');ci.className='ci';gc.appendChild(ci);
     bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillFish(f);};grid.appendChild(bt);});
+  meat.forEach(k=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
+    const cv=document.createElement('canvas'),im=wdMeat(k,false);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
+    const nm=document.createElement('span');nm.className='n';nm.textContent=WD_MEAT[k].n;const c=document.createElement('span');c.className='c';c.textContent=wdBag().m[k]+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+WD_MEAT[k].coin;
+    bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillMeat(k);};grid.appendChild(bt);});
   grillM.classList.add('show');
+}
+// boar ham or a rabbit leg from the forest: on the grate, browned, eaten, coins
+function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSave();
+  grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
+  setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
+  setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
+    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-16,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){

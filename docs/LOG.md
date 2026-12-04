@@ -2,6 +2,17 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (Wald: Jagen und Sammeln; Marketing-Rolle Lea)
+- Wald (Sisi: „in ein Wald gehen und jagen mit Speeren … zuhause im Garten grillen … Beeren ernten“, „Jäger & Sammler“). Neuer Raum hroom 4 (`03-forest.js`), erreicht über einen Weg am rechten Gartenrand zwischen Wippe und Teich (unten rechts lag er unter dem Karten-Knopf). Lichtung mit Baumreihen, Farnen, Pilzen, Baumstamm, drei Beerensträuchern (je 6 Beeren, täglich neu), Wildschwein und Hasen, die herumlaufen und fliehen, wenn man nah kommt.
+- Jagen: Tier antippen (am Computer auch E/Leertaste) wirft einen Speer, 3 pro Tag; zu weit weg, dann läuft man erst näher. Treffer wird mit einem Puff zu Fleisch (nie blutig). Kleine Leiste oben: Speere, Beeren, Fleisch. Meldungen als Sprechblase (scharfer DOM-Text).
+- Gespeichert in der eigenen Zeile `gardens/<uid>/x/forest` (nur Zahlen, wie der Fisch-Eimer). Fleisch kommt beim eigenen Grill mit ins Menü (nicht bei Freunden), gibt Münzen (Wildschwein 12, Hase 8). Der Grill läuft jetzt mit Wegsuche hin (vom Wald aus blieb man am Eimer hängen).
+- Freunde sehen einen im Wald laufen (Präsenz `hr` 4), die Tiere sind für jeden eigene. Titel „The Forest“, Garten-Musik mit Vögeln.
+- Test-Reise „forest“ (Handy und Computer): Weg antippen, Beeren pflücken, Speer trifft, zurück, zu Hause grillen, Münzen.
+- Plattenspieler (Sisi: „i want to be able to change music here“): antippen öffnet eine Plattenkiste mit 8 Platten (Cottage, Garden, Seaside, Philosophers, Market, Campfire, Focus, Arcade), jede mit Pixel-Hülle; die gewählte läuft im Häuschen (Wohnzimmer und Küche), ihre Farbe in der Mitte der Platte. „Stop the music“ in der Kiste. Wahl bleibt auf dem Gerät (`garden-record`), nichts auf dem Server (`12-records.js`).
+- Vorlesen der Chat-Zeilen (Sisi: „die Stimme … ist so weird“) jetzt standardmäßig aus; Schalter „Voice off/on“ oben im Chat, auf dem Gerät gemerkt (`garden-voice`).
+- Tests: Wald-Reisen ans Ende der Liste (am Anfang verschoben sie die Reihenfolge, sodass Handy- und Computer-„visitors“ gleichzeitig liefen). Im „visitors“-Test tippt man das Münz-Geschenk ein zweites Mal, wenn der andere Lauf (gleiches Konto) den Brief gerade neu gezeichnet hat.
+- Lea (Marketing) dazu: Plan auf dem Board. CrazyGames verlangt eigenes SDK, deren Login statt unserem und keine Links zu anderen Plattformen: eigener Build, 1 bis 2 Tage. Erst itch.io.
+
 ## 4. Dez 2026 (Team Kim, Bob, Anna; Plüschregal; Bommelmütze; stabile Tests)
 - Sisi arbeitet jetzt mit drei Rollen: Kim (Game Design), Bob (Pixel Art), Anna (Engineering). Gemeinsames Board `docs/TEAM.md`: Kim schreibt das Brief, Bob und Anna antworten vor dem Bauen, offene Fragen gehen gesammelt an Sisi, Ausliefern nur mit drei OKs. Dazu Regeln aus Sisis Artikel: Muster passend zur Aufgabe, wer welche Dateien bearbeitet, Qualitäts-Tor, parallele Sessions nur in eigenem Worktree.
 - Bob: Stilblatt aller Räume, Outfits und Plüschtiere (nicht im Repo, an Sisi geschickt). Bommelmütze jetzt so groß und schlicht wie die Beanie (ohne Umrandung, eine Zickzack-Reihe).

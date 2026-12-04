@@ -86,6 +86,9 @@
   #chatWin .cww{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #chatWin .cwx{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:17px;line-height:17px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
   #chatWin .cwx:hover{background:#ece4f2}
+  #chatWin .cwv{flex:none;height:24px;padding:0 6px;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);color:var(--muted);background:none;border:2px solid transparent;cursor:pointer}
+  #chatWin .cwv:hover{color:var(--ink);border-color:var(--ink)}
+  #chatWin .cwv[aria-pressed="true"]{color:var(--ink)}
   #chatWin .cwl{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
   #chatWin .cm{max-width:88%;display:flex;flex-direction:column;padding:3px 8px 4px;background:#fff;border:2px solid var(--ink);font-size:14px;line-height:18px;overflow-wrap:anywhere}
   #chatWin .cm.me{align-self:flex-end;background:#eef6ff}
@@ -544,6 +547,8 @@
   .ipick button{background:none;border:0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
   .ipick button:hover,.ipick button:focus-visible{background:#efe7d6;outline:none}
   .ipick canvas{width:48px;height:42px;image-rendering:pixelated}
+  .ipick.recs{grid-template-columns:repeat(4,1fr)}.ipick.recs canvas{width:54px;height:48px}
+  .ipick.recs button.on{background:#e8f0e2;box-shadow:inset 0 0 0 2px #7f9a72}.ipick.recs button.on span{color:#4e6345;font-weight:700}
   .ileft{font-size:13px;color:var(--muted);margin-top:6px}
   .mapp{width:min(620px,100%);padding:14px 14px 16px}
   .maph{display:flex;align-items:center;gap:10px}
@@ -1483,7 +1488,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div class="movebar" id="moveBar" hidden><span id="moveTxt"></span><button class="btn" id="moveCancel" type="button">Cancel</button></div>
 <button type="button" class="chatbtn" id="chatBtn" aria-label="Open the chat" aria-expanded="false"><svg viewBox="0 0 9 8" aria-hidden="true"><path d="M1 0h7v1h1v4h-1v1h-4l-2 2v-2h-1v-1h-1v-4h1z"/></svg><span>Chat</span><b id="chatN" hidden></b></button>
 <div id="chatWin" hidden role="dialog" aria-label="Chat">
-  <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
+  <div class="cwh"><span class="cwt">Chat</span><span class="cww" id="chatWho"></span><button type="button" class="cwv" id="chatVoice" aria-pressed="false" aria-label="Read my messages aloud">Voice off</button><button type="button" class="cwx" id="chatX" aria-label="Close the chat">×</button></div>
   <div class="cwl" id="chatList" aria-live="polite"></div>
 </div>
 <form class="chatbar" id="chatbar" autocomplete="off"><input id="chatIn" maxlength="80" placeholder="Say something…" aria-label="Chat message" enterkeyhint="send"><button type="submit" aria-label="Send">▶</button></form>
@@ -2762,7 +2767,7 @@ const HOBJ=[
   {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
   {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
-  {x:42,y:180,get label(){return musicWanted?'Stop the music':'Play a record';},act:()=>{try{bMusic.click();}catch(e){}},box:[4,140,34,192]},
+  {x:42,y:180,get label(){return musicWanted?'Change the record':'Play a record';},sub:'Pick the music',act:()=>openRecords(),box:[4,140,34,192]},
   // the wardrobe: only in your own cottage, it is where you change your outfit
   // the doorway on the right: through to the kitchen
   {x:RW-12,y:111,label:'Kitchen',act:()=>{av.target={x:RW+8,y:111};},box:[RW-16,94,RW+6,128]},
@@ -2779,6 +2784,7 @@ function houseBlocked(x,y){
   if(hroom===1)return kitchenBlocked(x,y);
   if(hroom===2)return arcadeBlocked(x,y);
   if(hroom===3)return treeBlocked(x,y);
+  if(hroom===4)return forestBlocked(x,y);
   if(xmasOn()&&x>180&&x<210&&y>152&&y<174) return true;
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
@@ -2808,6 +2814,7 @@ function housePointer(lx,ly){
   if(hroom===1){kitchenPointer(lx,ly);return;}
   if(hroom===2){arcadePointer(lx,ly);return;}
   if(hroom===3){treePointer(lx,ly);return;}
+  if(hroom===4){forestPointer(lx,ly);return;}
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
@@ -2822,6 +2829,7 @@ function houseUpdate(dt,t){
   if(hroom===1){kitchenUpdate(dt,t);return;}
   if(hroom===2){arcadeUpdate(dt,t);return;}
   if(hroom===3){treeUpdate(dt,t);return;}
+  if(hroom===4){forestUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
   if(av.x>RW+2){enterKitchen();return;}
   houseNear=null; let bd=1e9;
@@ -2869,7 +2877,7 @@ function setPrompt(txt,key){
   const k=document.createElement('kbd'); k.textContent=key; promptEl.appendChild(k);
 }
 promptEl.onclick=()=>{
-  if(scene==='house'){ if(houseNear) houseNear.act(); else if(!hroom) av.target={x:RW/2,y:RH+4}; }
+  if(scene==='house'){ if(hroom===4)forestAct(); else if(houseNear) houseNear.act(); else if(!hroom) av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();
   else if(scene==='thought') gxAct();
   else if(scene==='group') grpAct();
@@ -2879,6 +2887,7 @@ function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
   if(hroom===2){renderArcade(t);return;}
   if(hroom===3){renderTree(t);return;}
+  if(hroom===4){renderForest(t);return;}
   setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();
@@ -2967,10 +2976,10 @@ function renderHouse(t){
       const on=typeof Lofi!=='undefined'&&Lofi.on;
       g.globalAlpha=.2;ell(19,150,15,3,'#3a2416');g.globalAlpha=1;
       R(6,128,26,22,'#8a5a36');R(7,129,24,20,'#a8714a');R(6,127,26,3,'#c98a52');R(6,127,26,1,'#e2a870');R(18,131,1,17,'#8a5a36');R(15,138,2,2,'#e8d6b2');R(20,138,2,2,'#e8d6b2');R(7,148,2,2,'#5a3420');R(29,148,2,2,'#5a3420');
-      R(9,120,20,7,'#e8d6b2');R(9,120,20,1,'#fff6e8');R(9,126,20,1,'#c9b89a');ell(17,123,6,2,'#2a2430');ell(17,123,4,1,'#3a3440');R(16,123,2,1,'#e8506c');
+      R(9,120,20,7,'#e8d6b2');R(9,120,20,1,'#fff6e8');R(9,126,20,1,'#c9b89a');ell(17,123,6,2,'#2a2430');ell(17,123,4,1,'#3a3440');R(16,123,2,1,recCol());
       if(on){const a=t*6;R(Math.round(17+Math.cos(a)*4),Math.round(123+Math.sin(a)*1.5),1,1,'#9aa3a8');}
       R(25,119,1,5,'#9aa3a8');R(22,123,4,1,'#9aa3a8');R(26,122,1,2,'#5a5462');
-      R(29,116,3,12,'#4f7fe0');R(30,117,1,10,'#f2c94c');R(31,118,2,10,'#e8506c');   // two record sleeves leaning on it
+      R(29,116,3,12,'#4f7fe0');R(30,117,1,10,'#f2c94c');R(31,118,2,10,'#e8506c');   // record sleeves leaning on it (tap: the crate of records)
       if(on)for(let i=0;i<2;i++){const k=(t*.5+i/2)%1;g.globalAlpha=1-k;const nx=Math.round(14+i*8+Math.sin(k*6+i)*2),ny=Math.round(116-k*16);R(nx,ny,1,3,'#2a2430');R(nx-2,ny+2,2,2,'#2a2430');R(nx,ny,2,1,'#2a2430');g.globalAlpha=1;}
     g.restore();}},
     {y:122,d:()=>{ // reading chair with a cushion
@@ -4137,6 +4146,240 @@ function renderTree(t){
 window.__treeSpot=k=>{const o=k==='mat'?TH_OBJ[1]:k==='window'?TH_OBJ[2]:k==='jar'?TH_OBJ[3]:k==='shelf'?TH_OBJ[4]:TH_OBJ[0];const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 window.__treeLie=()=>tLie;
 window.__treeWig=()=>thWig;
+/* ================= the forest: hunting and gathering (hroom 4, Sisi, 4 Dec 2026) =================
+   A path at the right edge of the garden, between the seesaw and the pond, leads into a forest clearing. Berry bushes grow back
+   every day; wild boar (big, slow, more meat) and rabbits (small, quick) wander across and run off when you come
+   close. Tap one to throw a spear: 3 spears a day. A hit animal turns into a piece of meat with a puff (never bloody).
+   Carry it home and grill it at the grill by the dock. What you carry is saved in your own row
+   gardens/<you>/x/forest (counts only). Animals are your own, friends see you walking about. Team brief: docs/TEAM.md. */
+const WD_GATE={x:218,y:498};
+const WD_BUSH=[{x:40,y:98},{x:34,y:154},{x:178,y:170}], WD_LOG={x:156,y:92}, WD_SPEARS=3, WD_BERRIES=6;
+const WD_MEAT={boar:{n:'Boar ham',coin:12},rabbit:{n:'Rabbit leg',coin:8}};
+let wdAnimals=[],wdSpear=null,wdParts=[],wdSpawnT=0,wdCalm=false;
+
+/* ---------- what you carry: counts, today's spears and bushes ---------- */
+const wdDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function wdClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));const m=o.m&&typeof o.m==='object'?o.m:{};
+  return {m:{boar:n(m.boar,9999),rabbit:n(m.rabbit,9999)},b:n(o.b,99999),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',
+    sp:n(o.sp,WD_SPEARS),bu:WD_BUSH.map((_,i)=>Array.isArray(o.bu)&&o.bu[i]?1:0),v:n(o.v,1e9)};}
+let wdMe=null;
+const wdKey=()=>'garden-forest-'+(myId||'me');
+function wdBag(){
+  if(!wdMe){try{wdMe=wdClean(JSON.parse(localStorage.getItem(wdKey())));}catch(e){wdMe=wdClean(null);}
+    if(window.__forest&&myId)window.__forest.load().then(d=>{if(!d)return;const s=wdClean(d);
+      if(s.v>wdMe.v){wdMe=s;try{localStorage.setItem(wdKey(),JSON.stringify(s));}catch(e){}}else if(wdMe.v>s.v)window.__forest.save(wdMe);}).catch(()=>{});}
+  if(wdMe.d!==wdDay()){wdMe.d=wdDay();wdMe.sp=0;wdMe.bu=WD_BUSH.map(()=>0);}   // a new day: spears back, berries grown again
+  return wdMe;
+}
+function wdSave(){const b=wdBag();b.v++;try{localStorage.setItem(wdKey(),JSON.stringify(b));}catch(e){}if(window.__forest&&myId)window.__forest.save(b);}
+const wdSpearsLeft=()=>WD_SPEARS-wdBag().sp;
+
+/* ---------- getting there and back ---------- */
+function onForestGate(lx,ly){return lx>WD_GATE.x-12&&lx<WD_GATE.x+22&&ly>WD_GATE.y-34&&ly<WD_GATE.y+10;}
+function forestGateBlocked(x,y){return Math.hypot(x-(WD_GATE.x+14),(y-(WD_GATE.y-14))*2)<5||Math.hypot(x-(WD_GATE.x-6),(y-(WD_GATE.y+10))*2)<4;}
+function goForest(){if(typeof toyBusy==='function'&&toyBusy())return;if(riding)dismount();if(fireSeat!==null)fireOff();if(gun)gunPut();
+  av.run=false;gGo(WD_GATE.x,WD_GATE.y,()=>enterForest());}
+function enterForest(){
+  if(scene!=='house')enterHouse();
+  hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;
+  av.x=RW/2;av.y=RH-6;av.back=true;av.target={x:RW/2,y:RH-30};lastPres='';camR=-1;setPrompt(null);
+  wdBag();wdSpawn('boar');wdSpawn('rabbit');
+}
+function exitForest(){
+  wdSpear=null;wdAnimals=[];exitHouse();
+  av.x=WD_GATE.x-10;av.y=WD_GATE.y;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;lastPres='';
+}
+
+/* ---------- the room ---------- */
+function forestBlocked(x,y){
+  if(y>RH-3&&!(Math.abs(x-RW/2)<12))return true;
+  if(x<16||x>RW-16||y<60)return true;
+  if(y>188&&Math.abs(x-RW/2)>16)return true;   // trees on both sides of the path out
+  for(const b of WD_BUSH)if(Math.hypot((x-b.x)/13,(y-b.y)/7)<1)return true;
+  if(Math.abs(x-WD_LOG.x)<20&&Math.abs(y-WD_LOG.y)<4)return true;
+  return false;
+}
+const WD_OBJ=[
+  {x:RW/2,y:RH-12,label:'Back to the garden',act:()=>{av.target={x:RW/2,y:RH+4};},box:[92,190,120,212]},
+  ...WD_BUSH.map((b,i)=>({x:b.x+(b.x<RW/2?18:-18),y:b.y+2,bush:i,get label(){return wdBag().bu[i]?'Picked today':'Pick berries';},
+    get sub(){return wdBag().bu[i]?'They grow back tomorrow':WD_BERRIES+' berries';},act:()=>wdPick(i),box:[b.x-14,b.y-14,b.x+14,b.y+8]})),
+];
+function wdPick(i){const b=wdBag();if(b.bu[i]){wdSayAt('Picked today. They grow back tomorrow',WD_BUSH[i].x,WD_BUSH[i].y-16);try{Sfx.err();}catch(e){}return;}
+  b.bu[i]=1;b.b+=WD_BERRIES;wdSave();try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}
+  for(let k=0;k<WD_BERRIES;k++)wdParts.push({kind:'berry',x:WD_BUSH[i].x-6+Math.random()*12,y:WD_BUSH[i].y-6,vx:(av.x-WD_BUSH[i].x)*1.4+(Math.random()-.5)*10,vy:-26-Math.random()*10,age:0,life:.7+k*.04});
+  wdSayAt('+'+WD_BERRIES+' berries',WD_BUSH[i].x,WD_BUSH[i].y-16);}
+function wdSayAt(t){sayFish(t,1800);}   // the speech bubble over you (sharp DOM text)
+
+/* ---------- animals ---------- */
+function wdSpawn(k){const left=Math.random()<.5,y=k==='boar'?80+Math.random()*70:76+Math.random()*100;
+  wdAnimals.push({k,x:left?18:RW-18,y,vx:(left?1:-1)*(k==='boar'?14:18),vy:0,face:left?1:-1,hop:0,flee:0,wait:0,r:k==='boar'?9:6});}
+function animalUpdate(a,dt){
+  const d=Math.hypot(a.x-av.x,a.y-av.y),run=a.k==='boar'?44:58,walk=a.k==='boar'?14:18;
+  if(wdCalm){a.vx=0;a.vy=0;return;}
+  if(d<38){const ux=(a.x-av.x)/(d||1),uy=(a.y-av.y)/(d||1);a.vx=ux*run;a.vy=uy*run*.6;a.flee=1.2;}
+  else if(a.flee>0){a.flee-=dt;}
+  else{a.wait-=dt;if(a.wait<=0){a.wait=1.5+Math.random()*2.5;const ang=Math.random()*Math.PI*2;a.vx=Math.cos(ang)*walk;a.vy=Math.sin(ang)*walk*.5;if(Math.random()<.25){a.vx=0;a.vy=0;}}}
+  const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;
+  if(ny<66||ny>184||WD_BUSH.some(b=>Math.hypot((nx-b.x)/15,(ny-b.y)/9)<1)||Math.abs(nx-WD_LOG.x)<22&&Math.abs(ny-WD_LOG.y)<6){a.vy=-a.vy;a.vx=a.flee>0?a.vx:-a.vx;}
+  else{a.x=nx;a.y=ny;}
+  if(a.vx)a.face=a.vx>0?1:-1;
+  a.hop=(a.vx||a.vy)?a.hop+dt*(a.k==='rabbit'?10:7):0;
+  if(a.x<6||a.x>RW-6)a.gone=true;   // ran off into the trees
+}
+
+/* ---------- the spear ---------- */
+function wdThrow(tx,ty){
+  if(wdSpear)return;
+  if(wdSpearsLeft()<=0){wdSayAt('No spears left today',av.x,av.y-30);try{Sfx.err();}catch(e){}return;}
+  const b=wdBag();b.sp++;wdSave();
+  const sx=av.x,sy=av.y-10,d=Math.hypot(tx-sx,ty-sy)||1,rng=Math.min(120,d+10);
+  wdSpear={x:sx,y:sy,ux:(tx-sx)/d,uy:(ty-sy)/d,left:rng,stuck:0};av.target=null;av.moving=false;av.back=ty<av.y;
+  try{Sfx.cast?Sfx.cast(.4):Sfx.hop(.4);}catch(e){}
+}
+function spearUpdate(dt){
+  const s=wdSpear;if(!s)return;
+  if(s.stuck>0){s.stuck-=dt;if(s.stuck<=0)wdSpear=null;return;}
+  const step=190*dt;s.x+=s.ux*step;s.y+=s.uy*step;s.left-=step;
+  const hit=wdAnimals.find(a=>!a.gone&&Math.hypot(s.x-a.x,(s.y-(a.y-4))*1.2)<a.r);
+  if(hit){hit.gone=true;wdSpear=null;const b=wdBag();b.m[hit.k]++;wdSave();
+    for(let k=0;k<10;k++)wdParts.push({kind:'puff',x:hit.x,y:hit.y-4,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*30-6,age:0,life:.5+Math.random()*.3});
+    wdParts.push({kind:'meat',m:hit.k,x:hit.x,y:hit.y-6,age:0,life:1});
+    wdSayAt('+1 '+WD_MEAT[hit.k].n,hit.x,hit.y-18);try{Sfx.yay(.35);}catch(e){}
+    wdSpawnT=4+Math.random()*4;return;}
+  if(s.left<=0||forestBlocked(s.x,s.y+8)&&s.y<64){s.stuck=1.2;try{Sfx.plop(.3);}catch(e){}}
+}
+
+/* ---------- input and update ---------- */
+// too far for a throw: walk up to about 70 px first (not so close that it runs off), then throw where it is now
+function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);if(d<=90){wdThrow(a.x,a.y-4);return;}
+  const k=70/d,tx=clamp(a.x+(av.x-a.x)*k,17,RW-17),ty=clamp(a.y+(av.y-a.y)*k,61,RH-4);
+  roomGo(forestBlocked,[[RW/2,130],[RW/2,170]],tx,ty,()=>{if(!a.gone)wdThrow(a.x,a.y-4);});}
+function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+7);}
+function forestPointer(lx,ly){
+  const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
+  for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
+    if(o===WD_OBJ[0]){roomGo(forestBlocked,[[RW/2,170]],RW/2,RH+4);return;}
+    roomGo(forestBlocked,[[RW/2,130],[RW/2,170]],o.x,o.y,o.act);return;}}
+  roomGo(forestBlocked,[[RW/2,130],[RW/2,170]],clamp(lx,17,RW-17),clamp(ly,61,RH-4));
+}
+// E or space: pick the bush you stand at, otherwise throw at the nearest animal in reach
+function forestAct(){
+  if(houseNear&&houseNear.act){houseNear.act();return;}
+  const a=wdAnimals.filter(q=>!q.gone).sort((p,q)=>Math.hypot(p.x-av.x,p.y-av.y)-Math.hypot(q.x-av.x,q.y-av.y))[0];
+  if(a)wdAim(a);
+}
+function forestUpdate(dt,t){
+  if(av.y>RH+1){exitForest();return;}
+  houseNear=null;let bd=1e9;
+  for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
+  if(houseNear)setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);
+  wdAnimals.forEach(a=>animalUpdate(a,dt));wdAnimals=wdAnimals.filter(a=>!a.gone);
+  if(wdAnimals.length<3){wdSpawnT-=dt;if(wdSpawnT<=0){wdSpawn(wdAnimals.some(a=>a.k==='boar')?'rabbit':Math.random()<.5?'boar':'rabbit');wdSpawnT=5+Math.random()*5;}}
+  spearUpdate(dt);
+  wdParts.forEach(q=>{q.age+=dt;if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
+  wdParts=wdParts.filter(q=>q.age<q.life);
+}
+
+/* ---------- drawing (Bob) ---------- */
+const WDC={floor:'#5d8a3c',floorD:'#4e7a32',floorL:'#6f9c48',clear:'#7cab55',clearL:'#8cba62',trunk:'#5e3f26',trunkD:'#3f2a18',trunkL:'#7a5434',
+  can:'#2f6b34',canD:'#1f4a26',canM:'#3f8a40',canL:'#58a84a',path:'#c9a46a',pathD:'#a8844e',fern:'#4f9e43'};
+function wdTree(x,y,r,nt){const sh=c=>mix(c,'#16214a',nt*.6);R(x-3,y-16,6,16,sh(WDC.trunk));R(x-3,y-16,1,16,sh(WDC.trunkL));R(x+2,y-16,1,16,sh(WDC.trunkD));R(x-5,y-1,10,2,sh(WDC.trunkD));
+  disc(x,y-22,r,sh(WDC.canD));disc(x-2,y-24,r-2,sh(WDC.can));disc(x-4,y-27,r-6,sh(WDC.canM));R(x-6,y-31,3,2,sh(WDC.canL));}
+function drawForestRoom(t,nt){
+  const sh=c=>mix(c,'#16214a',nt*.55);
+  // forest floor with a sunny clearing in the middle
+  R(0,0,RW,RH,sh(WDC.floor));
+  for(let i=0;i<70;i++){const x=(i*53)%RW,y=(i*97)%RH;R(x,y,2,1,sh(i%3?WDC.floorD:WDC.floorL));}
+  ell(RW/2,128,74,46,sh(WDC.clear));ell(RW/2,126,60,36,sh(WDC.clearL));
+  for(let i=0;i<26;i++){const x=40+(i*37)%132,y=96+(i*23)%62;R(x,y,1,2,sh(WDC.floorL));R(x+1,y+1,1,1,sh(WDC.floorL));}
+  // the path back to the garden
+  R(RW/2-10,150,20,RH-150,sh(WDC.path));for(let y=154;y<RH;y+=9)R(RW/2-7+(y%3),y,4,1,sh(WDC.pathD));ell(RW/2,152,12,5,sh(WDC.path));
+  // the tree line at the back and along the sides
+  for(let x=-6;x<RW+10;x+=18)wdTree(x,40+(x%36?4:0),16,nt);
+  for(let x=4;x<RW;x+=22)wdTree(x,58+(x%44?2:6),13,nt);
+  for(let y=86;y<RH;y+=26){wdTree(6,y,11,nt);wdTree(RW-6,y+10,11,nt);}
+  [[30,206],[60,210],[150,208],[182,206]].forEach(([x,y])=>wdTree(x,y,14,nt));
+  // ferns and mushrooms
+  [[70,74],[128,70],[24,120],[190,128],[86,178],[140,186]].forEach(([x,y],i)=>{const c=sh(WDC.fern);R(x,y-5,1,5,c);R(x-3,y-4,3,1,c);R(x+1,y-6,3,1,c);R(x-2,y-2,2,1,c);R(x+1,y-3,3,1,c);});
+  [[58,140],[170,110],[120,180]].forEach(([x,y])=>{R(x-2,y-3,5,2,'#e8443a');R(x-1,y-4,3,1,'#e8443a');R(x-1,y-3,1,1,'#ffffff');R(x+1,y-2,1,1,'#ffffff');R(x,y-1,1,2,'#f2e6d0');});
+}
+function drawFoLog(nt){const {x,y}=WD_LOG,sh=c=>mix(c,'#16214a',nt*.55);R(x-20,y-7,40,7,sh(WDC.trunkD));R(x-19,y-6,38,5,sh(WDC.trunk));R(x-19,y-6,38,1,sh(WDC.trunkL));
+  disc(x+19,y-4,3,sh('#c9a46a'));R(x+18,y-4,2,1,sh(WDC.trunkD));R(x-8,y-8,3,1,sh(WDC.fern));R(x+4,y-8,2,1,sh(WDC.canL));}
+function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#16214a',nt*.55),picked=wdBag().bu[i];
+  X.globalAlpha=.2;ell(b.x,b.y+2,13,3,'#1a2a14');X.globalAlpha=1;
+  disc(b.x,b.y-6,10,sh(WDC.canD));disc(b.x-6,b.y-3,7,sh(WDC.can));disc(b.x+6,b.y-3,7,sh(WDC.can));disc(b.x,b.y-9,6,sh(WDC.canM));R(b.x-4,b.y-14,3,1,sh(WDC.canL));
+  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#5a6fe0':'#e8443a';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});}
+function drawBoar(x,y,f,hop){const o='#2a2430',b='#6a4a3a',d='#4a3226',l='#8a6a54',sn='#d99a8a',st=Math.floor(hop)%2;
+  const r=(a,c,w,h,col)=>R(f>0?x+a:x-a-w+1,y+c,w,h,col);
+  X.globalAlpha=.25;ell(x,y+1,9,2,'#1a2a14');X.globalAlpha=1;
+  r(-8,-10,15,8,o);r(-7,-9,13,6,b);r(-6,-11,9,2,o);r(-5,-11,7,1,d);r(-6,-9,10,1,l);r(-7,-4,13,1,d);
+  r(5,-8,5,5,o);r(6,-7,3,3,b);r(9,-6,2,2,sn);r(10,-6,1,1,o);r(6,-8,1,1,o);r(7,-6,1,1,o);r(8,-4,1,2,'#fff6e0');
+  r(-6,-2,2,2+st,o);r(-2,-2,2,2+(1-st),o);r(2,-2,2,2+st,o);r(4,-2,2,2+(1-st),o);r(-9,-9,1,2,o);}
+function drawRabbit(x,y,f,hop){const o='#2a2430',b='#b8a089',l='#d8c4ac',up=Math.round(Math.abs(Math.sin(hop*Math.PI/2))*2);
+  const r=(a,c,w,h,col)=>R(f>0?x+a:x-a-w+1,y+c-up,w,h,col);
+  X.globalAlpha=.25;ell(x,y+1,5,1,'#1a2a14');X.globalAlpha=1;
+  r(-4,-6,8,5,o);r(-3,-5,6,3,b);r(-3,-5,5,1,l);r(2,-8,4,4,o);r(3,-7,2,2,b);r(4,-7,1,1,o);r(2,-12,1,4,o);r(4,-12,1,4,o);r(3,-11,1,3,l);
+  r(-5,-5,2,2,'#ffffff');r(-3,-1,2,1,o);r(1,-1,2,1,o);}
+function drawSpear(s){const x=Math.round(s.x),y=Math.round(s.y),a=Math.atan2(s.uy,s.ux);X.save();X.translate(x,y);X.rotate(Math.round(a/(Math.PI/4))*(Math.PI/4));
+  R(-10,0,10,1,'#8a5a36');R(-10,1,10,1,'#5e3f26');R(0,-1,3,3,'#b9b4be');R(3,0,1,1,'#e8e8ee');X.restore();}
+function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='boar';cv.width=big?10:8;cv.height=big?7:6;const c=cv.getContext('2d'),r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h);};
+  const m=cooked?'#a8582a':'#e89a8a',md=cooked?'#7a3a18':'#c9726a',ml=cooked?'#d08a4a':'#f6c0b0';
+  if(big){r(0,1,7,5,'#2a2430');r(1,2,5,3,m);r(1,2,3,1,ml);r(1,4,5,1,md);r(6,3,3,1,'#fff6e0');r(8,2,2,1,'#fff6e0');r(8,4,2,1,'#fff6e0');}
+  else{r(0,1,5,4,'#2a2430');r(1,2,3,2,m);r(1,2,2,1,ml);r(4,2,3,1,'#fff6e0');r(6,1,2,1,'#fff6e0');r(6,3,2,1,'#fff6e0');}
+  return cv;}
+const wdMeatCache={};function wdMeat(k,cooked){const key=k+(cooked?'+':'');return wdMeatCache[key]||(wdMeatCache[key]=meatImg(k,cooked));}
+// a small bar at the top: spears left today, berries and meat you carry
+function drawForestHud(){const b=wdBag();let x=6;const y=4;R(2,1,96,12,'rgba(26,18,12,.55)');
+  for(let i=0;i<WD_SPEARS;i++){const on=i<wdSpearsLeft();R(x,y+3,8,1,on?'#a8743e':'#5a4a3a');R(x+8,y+2,2,3,on?'#d8d4de':'#6a6570');x+=12;}
+  x+=2;R(x,y+2,3,3,'#e8443a');R(x+1,y+2,1,1,'#ff9a8a');x+=5;wdNum(b.b,x,y+1);x+=4*String(b.b).length+6;
+  X.drawImage(wdMeat('boar',false),x,y);x+=12;wdNum(b.m.boar,x,y+1);x+=4*String(b.m.boar).length+6;
+  X.drawImage(wdMeat('rabbit',false),x,y+1);x+=10;wdNum(b.m.rabbit,x,y+1);}
+// tiny 3x5 digits so the bar stays in pixels
+const WD_DIG=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+function wdNum(n,x,y){String(n).split('').forEach((ch,i)=>{const p=WD_DIG[+ch]||WD_DIG[0];for(let k=0;k<15;k++)if(p[k]==='1')R(x+i*4+k%3,y+Math.floor(k/3),1,1,'#fff6e0');});}
+function renderForest(t){
+  const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night;
+  setTimeout(()=>placeTags(inF,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  g.fillStyle=mix('#16261a','#0a0f1a',nt);g.fillRect(0,0,W,H);
+  roomOrigin();g.save();g.translate(RX,RY);
+  drawForestRoom(t,nt);
+  const blink=(t%4)<.12,list=[{y:WD_LOG.y,d:()=>drawFoLog(nt)}];
+  WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt)}));
+  wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop)}));
+  const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
+  list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});
+  inF.forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})}));
+  list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  if(wdSpear)drawSpear(wdSpear);
+  wdParts.forEach(q=>{const k=1-q.age/q.life,x=Math.round(q.x),y=Math.round(q.y);
+    if(q.kind==='puff'){g.globalAlpha=k;R(x-1,y-1,3,3,'#ffffff');g.globalAlpha=1;}
+    if(q.kind==='berry')R(x,y,2,2,'#e8443a');
+    if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
+  if(nt>.2){g.globalAlpha=nt*.3;R(-RX,-RY,W,H,'#1d1932');g.globalAlpha=1;}
+  drawForestHud();
+  g.restore();
+}
+
+/* ---------- in the garden: the way into the forest, at the right edge between the seesaw and the pond ---------- */
+function drawForestGate(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#16214a',night*.5);
+  // the dirt path running off to the right, into the trees
+  R(x-10,y-3,40,6,sh(WDC.path));R(x-6,y-1,3,1,sh(WDC.pathD));R(x+8,y+1,4,1,sh(WDC.pathD));R(x+20,y-2,3,1,sh(WDC.pathD));
+  // two trees making a gate, the dark forest behind
+  disc(x+24,y-20,14,sh(WDC.canD));disc(x+30,y-6,12,sh(WDC.canD));
+  R(x+12,y-28,4,16,sh(WDC.trunk));R(x+12,y-28,1,16,sh(WDC.trunkL));disc(x+14,y-34,10,sh(WDC.can));disc(x+12,y-36,7,sh(WDC.canM));R(x+9,y-40,3,1,sh(WDC.canL));
+  R(x-8,y+3,3,9,sh(WDC.trunk));R(x-8,y+3,1,9,sh(WDC.trunkL));disc(x-7,y-2,8,sh(WDC.can));disc(x-8,y-4,5,sh(WDC.canM));
+  // a little wooden sign with a pine tree on it
+  R(x+2,y-16,1,10,sh('#5e3f26'));R(x-3,y-21,11,7,sh('#7a4a2c'));R(x-2,y-20,9,5,sh('#c08a54'));R(x+2,y-20,1,1,sh(WDC.canD));R(x+1,y-19,3,1,sh(WDC.canD));R(x,y-18,5,1,sh(WDC.canD));R(x+2,y-17,1,1,sh(WDC.trunkD));
+}
+
+window.__forest_t=()=>{const b=wdBag();return {room:scene==='house'&&hroom===4,spears:wdSpearsLeft(),berries:b.b,boar:b.m.boar,rabbit:b.m.rabbit,
+  animals:wdAnimals.map(a=>({k:a.k,x:a.x,y:a.y})),picked:b.bu.slice(),spear:!!wdSpear};};
+window.__forestSpot=k=>{
+  if(k==='gate')return window.__garden(WD_GATE.x+4,WD_GATE.y-12);
+  if(k==='grill')return window.__garden(GRILL.x,GRILL.y-6);
+  if(k==='animal'){const a=wdAnimals.find(q=>!q.gone);return a?[(RX+a.x)*S,(RY+a.y-4)*S]:null;}
+  const o=k==='exit'?WD_OBJ[0]:WD_OBJ[1+(+String(k).replace('bush','')||0)],b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
+window.__forestCalm=v=>{wdCalm=!!v;};
 /* ================= focus desk: sit down at your desk, pick one thing, the timer keeps you company ================= */
 // you sit on the chair in front of the computer, back to the room. A session runs on its own clock (timestamps), so it
 // keeps going in another tab, on the phone in your pocket or after a reload, and it is saved in the private garden doc.
@@ -5875,7 +6118,7 @@ function livePeers(){
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({hr:(q.hr===1||q.hr===2||q.hr===3)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l)});
+    out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l)});
   }
   return out;
 }
@@ -7995,6 +8238,7 @@ function blocked(x,y){
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
   if(scene==='garden'&&whimBlocked(x,y)) return true;
+  if(scene==='garden'&&forestGateBlocked(x,y)) return true;
   if(visiting&&Math.abs(x-host.x)<14&&Math.abs(y-host.y)<5) return true;
   for(const p of projects()){const s=Math.min(scaleOf(p),1.6),[px,py]=posOf(p),rx=(p.kind==='tree'?7:6)*s;const ex=(x-px)/rx,ey=(y-py)/(4*s);if(ex*ex+ey*ey<1)return true;}
   return false;
@@ -8008,7 +8252,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=true;av.target=null;av.run=false;fish=null;e.preventDefault();}
   if(k==='e'||k===' '){
-    if(scene==='house'){if(houseNear)houseNear.act();e.preventDefault();}
+    if(scene==='house'){if(hroom===4)forestAct();else if(houseNear)houseNear.act();e.preventDefault();}
     else if(scene==='island'){isleAct();e.preventDefault();}
     else if(scene==='thought'){gxAct();e.preventDefault();}
     else if(scene==='group'){grpAct();e.preventDefault();}
@@ -10711,10 +10955,12 @@ const Lofi=(()=>{
   }
   return {start,stop,mood,get on(){return on;}};
 })();
-/* ---------- what you write in the chat is read aloud on your own screen ----------
+/* ---------- what you write in the chat is read aloud on your own screen (only if you switch it on) ----------
+   Off unless you turn it on with "Voice" in the chat header (Sisi found the voice weird, 4 Dec 2026); remembered on this device.
    Signed in: ElevenLabs reads it (through our edge function, with limits). Otherwise, over the limit, or when that does not
    answer: a voice that runs on the device itself (localService; online browser voices would send the text elsewhere).
    The language is guessed from the line: German, Chinese, otherwise English. */
+let voiceOn=false;try{voiceOn=localStorage.getItem('garden-voice')==='on';}catch(e){}
 const Voice=(()=>{
   const ok=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
   const DE=/[äöüß]|\b(ich|und|nicht|ist|das|du|wie|hallo|ja|nein|mit|wir|auch|bin|hast|gut|danke|bitte|was|wer|wo|geht|mir|dir|schon|noch|heute|mal|kannst|willst|sind|habe|ein|eine|der|die|oder|aber|jetzt|hier|komm|lass|super|cool|lol)\b/i,ZH=/[\u3400-\u9fff]/;
@@ -10731,7 +10977,7 @@ const Voice=(()=>{
   function play(c,b64){try{const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     return c.decodeAudioData(a.buffer).then(buf=>{try{if(playing)playing.stop();}catch(e){}const src=c.createBufferSource(),gn=c.createGain();gn.gain.value=.9;
       src.buffer=buf;src.connect(gn);gn.connect(c.destination);src.start();playing=src;return true;}).catch(()=>false);}catch(e){return Promise.resolve(false);}}
-  function say(t){if(document.hidden)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US',my=++seq;
+  function say(t){if(document.hidden||!voiceOn)return;const lang=ZH.test(t)?'zh-CN':DE.test(t)?'de-DE':'en-US',my=++seq;
     if(!cloudOff&&window.__tts){const c=Snd.unlock();   // still inside the key press: wake the sound so the answer may play a moment later
       window.__tts.say(t,lang.slice(0,2)).then(r=>{if(my!==seq)return;
         if(r&&r.error==='off')cloudOff=true;   // no key set: do not ask again this visit
@@ -11572,7 +11818,7 @@ function drawGrill(t){const x=GRILL.x,y=GRILL.y,hot=!!grilling;
   if(hot){for(let i=0;i<13;i++){const f=(Math.floor(t*8)+i*2)%3;R(x-6+i,y-12,1,1,f===0?'#ffb347':f===1?'#e8443a':'#c2351f');}}
   for(let i=0;i<9;i++)R(x-8+i*2,y-12,1,1,'#b9b4be');
   R(x+8,y-9,2,1,'#6a6570');R(x+9,y-10,1,1,'#6a6570'); // handle
-  if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.k>=.5?grillImg(G.id):fishImg(G.id);
+  if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
     g.drawImage(im,Math.round(x-im.width/2),y-12-im.height+1);
     if(Math.random()<.35)spawn({kind:'smoke',x:x-3+Math.random()*6,y:y-14,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
@@ -11584,19 +11830,32 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
   if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  av.target={x:GRILL.x-15,y:GRILL.y+1,onArrive:()=>{av.back=false;openGrill();}};
+  gGo(GRILL.x-15,GRILL.y+1,()=>{av.back=false;openGrill();});   // round the bucket and the dock, e.g. coming back from the forest
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
   const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  if(!have.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
+  // meat from the forest can go on your own grill too (not at a friend's)
+  const meat=visiting?[]:Object.keys(WD_MEAT).filter(k=>wdBag().m[k]>0);
+  if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish or go hunting first',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
     const nm=document.createElement('span');nm.className='n';nm.textContent=f.n;const c=document.createElement('span');c.className='c';c.textContent=inBucket(b,f.id)+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+grillCoins(f);const ci=document.createElement('i');ci.className='ci';gc.appendChild(ci);
     bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillFish(f);};grid.appendChild(bt);});
+  meat.forEach(k=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
+    const cv=document.createElement('canvas'),im=wdMeat(k,false);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
+    const nm=document.createElement('span');nm.className='n';nm.textContent=WD_MEAT[k].n;const c=document.createElement('span');c.className='c';c.textContent=wdBag().m[k]+'×';const gc=document.createElement('span');gc.className='gc';gc.textContent='+'+WD_MEAT[k].coin;
+    bt.append(cv,nm,c,gc);bt.onclick=()=>{grillM.classList.remove('show');grillMeat(k);};grid.appendChild(bt);});
   grillM.classList.add('show');
+}
+// boar ham or a rabbit leg from the forest: on the grate, browned, eaten, coins
+function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSave();
+  grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
+  setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
+  setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
+    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-16,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
@@ -12848,6 +13107,7 @@ function whimTap(lx,ly){
   if(onIceCart(lx,ly)){goIce();return true;}
   if(onScope(lx,ly)){goScope();return true;}
   if(onTree(lx,ly)){goTree();return true;}
+  if(onForestGate(lx,ly)){goForest();return true;}
   return false;
 }
 function whimBlocked(x,y){
@@ -12860,6 +13120,7 @@ function whimBlocked(x,y){
 function whimItems(t,night){
   const L=[];
   if(hereOwns('tree'))L.push({y:TREE.y,d:()=>drawTreehouse(t,night)});
+  L.push({y:WD_GATE.y,d:()=>drawForestGate(t,night)});
   if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,me().look,{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
   if(hereOwns('scope'))L.push({y:SCOPE.y,d:()=>drawScope(SCOPE.x,SCOPE.y,t,night)});
   if(hereOwns('ice'))L.push({y:ICE.y,d:()=>drawIceCart(ICE.x,ICE.y,t,night)});
@@ -14991,6 +15252,11 @@ function renderChat(jump){
 }
 // who is here changes now and then: keep the line in the header fresh while the window is open
 setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('chatWho'),wt=chatWhoTxt();if(w.textContent!==wt)w.textContent=wt;if(!!chatList.querySelector('.ce')!==!chatMem.length)renderChat();}},1500);
+
+// the "Voice" switch in the chat header: read your own messages aloud or not (off by default)
+(function(){const b=document.getElementById('chatVoice');if(!b)return;
+  const paint=()=>{b.textContent=voiceOn?'Voice on':'Voice off';b.setAttribute('aria-pressed',voiceOn?'true':'false');};
+  b.onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem('garden-voice',voiceOn?'on':'off');}catch(_){}paint();};paint();})();
 /* ================= safety: block and report (App Store guideline 1.2, Sisi, 3 Dec 2026) =================
    Block: a blocked player disappears for you everywhere: their figure, chat lines and bubbles, what they do to you
    (push, balloon, kiss), their garden in the lists and their friend requests. A friendship ends. The list is private
@@ -15164,6 +15430,41 @@ setInterval(()=>{if(scene==='house'&&hroom===0)pinLoad(false);},5000);
 
 // automated checks
 window.__pins_t=()=>({open:pinM.classList.contains('show'),host:pins.host,n:pinShown().length,mine:!!pins.list.find(n=>n.by===myId&&pinHost()!==myId),write:!pinWrite.hidden,unseen:pinUnseen()});
+/* ================= the record player in the living room: pick a record (Sisi, 4 Dec 2026) =================
+   Tap the record player: a crate of records opens, one per tune the game already plays (cottage, garden, seaside,
+   philosophers, market, campfire, focus, arcade). The record you put on plays in the cottage (living room and kitchen),
+   its colour sits in the middle of the turning disc. "Stop the music" is in the crate too. The choice stays on this
+   device (localStorage), nothing is stored anywhere else. */
+const RECORDS=[['home','Cottage','#e8a060'],['garden','Garden','#58a84a'],['sea','Seaside','#4fb3e8'],['phil','Philosophers','#9a7ad0'],
+  ['econ','Market','#f2c94c'],['cave','Campfire','#c0573a'],['focus','Focus','#4fb3a8'],['arcade','Arcade','#ff4fa8']];
+let recPick='home';try{const v=localStorage.getItem('garden-record');if(RECORDS.some(r=>r[0]===v))recPick=v;}catch(e){}
+const recCol=()=>(RECORDS.find(r=>r[0]===recPick)||RECORDS[0])[2];
+// a record sleeve: the colour, a little picture, the black disc peeking out (Bob)
+function recSleeve(k,col){const cv=document.createElement('canvas');cv.width=18;cv.height=16;const x=cv.getContext('2d'),r=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
+  r(12,2,6,12,'#2a2430');r(13,4,4,8,'#3a3440');r(14,7,2,2,col);
+  r(0,0,14,16,'#2a2430');r(1,1,12,14,col);r(1,1,12,1,shade(col,.3));r(1,14,12,1,shade(col,-.25));
+  const w='#fffdf7',d=shade(col,-.45);
+  if(k==='home'){r(4,7,6,5,w);r(3,6,8,1,d);r(4,5,6,1,d);r(5,4,4,1,d);r(6,9,2,3,d);}
+  if(k==='garden'){r(6,6,2,2,w);r(4,6,2,2,'#f2c94c');r(8,6,2,2,'#f2c94c');r(6,4,2,2,'#f2c94c');r(6,8,2,2,'#f2c94c');r(6,10,2,3,d);}
+  if(k==='sea'){r(2,9,10,1,w);r(3,8,2,1,w);r(7,8,2,1,w);r(2,11,10,1,d);r(4,10,2,1,d);r(8,10,2,1,d);r(9,3,2,2,'#f2c94c');}
+  if(k==='phil'){r(4,4,6,1,w);r(5,5,1,6,w);r(8,5,1,6,w);r(4,11,6,1,w);r(3,12,8,1,d);}
+  if(k==='econ'){r(4,5,6,6,'#2a2430');r(5,4,4,8,'#2a2430');r(5,5,4,6,'#fff3b0');r(6,6,2,4,'#c9962a');}
+  if(k==='cave'){r(4,11,6,1,d);r(6,6,2,5,'#f2c94c');r(5,8,1,3,'#ffb347');r(8,7,1,4,'#ffb347');r(6,9,2,2,'#fff6c8');}
+  if(k==='focus'){r(4,10,6,2,w);r(6,6,2,4,w);r(4,4,6,2,'#f2c94c');r(3,12,8,1,d);}
+  if(k==='arcade'){r(4,9,7,4,'#2a2430');r(5,10,5,2,w);r(6,5,1,4,w);r(5,4,3,2,'#e8443a');r(8,10,1,1,'#e8443a');}
+  return pxCanvas(cv);}
+const recM=document.createElement('div');recM.className='modal';recM.id='recM';
+recM.innerHTML='<div class="panel ipanel"><div class="askt">Put on a record</div><div class="ipick recs" id="recPick"></div><button class="gclose" id="recStop" type="button">Stop the music</button></div>';
+document.body.appendChild(recM);
+function openRecords(){const box=document.getElementById('recPick');box.innerHTML='';
+  RECORDS.forEach(([k,n,c])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label',n);
+    if(musicWanted&&k===recPick)b.className='on';b.append(recSleeve(k,c),pgEl('span','',n));
+    b.onclick=()=>{recPick=k;try{localStorage.setItem('garden-record',k);}catch(e){}if(!musicWanted)bMusic.click();try{Sfx.click();}catch(e){}recM.classList.remove('show');lastPres='';};
+    box.appendChild(b);});
+  document.getElementById('recStop').hidden=!musicWanted;recM.classList.add('show');}
+document.getElementById('recStop').onclick=()=>{if(musicWanted)bMusic.click();recM.classList.remove('show');};
+recM.addEventListener('click',e=>{if(e.target===recM)recM.classList.remove('show');});
+window.__record=()=>({pick:recPick,on:!!musicWanted,open:recM.classList.contains('show')});
 /* ================= cosy polish: light and shadow in the cottage =================
    Palette: warm cream, muted lavender, dusty pink, walnut brown. Everything stays pixel art. */
 const PAL={cream:'#fbf1dc',cream2:'#f3e2c2',lav:'#b9a7cf',lavD:'#8f7fae',pink:'#d9a0ae',pinkD:'#b97a8c',wal:'#6b4430',walD:'#4a2e20',ink:'#2a2430'};
@@ -15175,7 +15476,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:[];}
+function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:[];}
 function hovFrame(){
   let o=null;
   if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
@@ -15304,8 +15605,8 @@ const tcard=document.createElement('div');tcard.id='tcard';tcard.hidden=true;tca
 let tcardTimer=0;
 function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidden=false;tcard.classList.remove('go');void tcard.offsetWidth;tcard.classList.add('go');
   clearTimeout(tcardTimer);tcardTimer=setTimeout(()=>{tcard.hidden=true;tcard.classList.remove('go');},2900);}
-function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
-function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';
+function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='house'&&hroom===4?':forest':'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
+function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';if(scene==='house'&&hroom===4)return 'The Forest';
   if(scene==='group')return 'Gruppengarten';return '';}
 let lastPlace=null,pendPlace=null;
 setInterval(()=>{if(!started)return;const k=placeKey();if(k===lastPlace)return;if(voy&&voy.ph!=='in'&&voy.ph!=='land')return;
@@ -15367,7 +15668,8 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
 function placeMood(){
   if(foRunning())return ['focus','none'];   // at the desk: only the focus music, no rain hiss
   if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
-  if(scene==='house')return ['home','none'];if(scene==='island')return ['sea','waves'];
+  if(scene==='house'&&hroom===4)return ['garden','birds'];   // the forest: garden music, birds
+  if(scene==='house')return [hroom===0||hroom===1?recPick:'home','none'];if(scene==='island')return ['sea','waves'];   // the cottage plays the record you put on
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
@@ -15390,7 +15692,7 @@ function drawBubbles(){
   const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
   const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
   if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t});
-  else if(fishSay&&fishSay.until>now&&sc==='garden') items.push({id:'me',x:av.x,y:av.y-(fish&&fish.ph==='show'?22:0),t:fishSay.t});
+  else if(fishSay&&fishSay.until>now&&(sc==='garden'||sc==='house'&&hroom===4)) items.push({id:'me',x:av.x,y:av.y-(fish&&fish.ph==='show'?22:0),t:fishSay.t});
   else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true});
   livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y;if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true});});
   const keep=new Set();
@@ -15820,7 +16122,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796395738"></script>
+<script src="config.js?v=1796398026"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -15851,7 +16153,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '04.12. 15:48';
+  const BUILD = '04.12. 16:27';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16390,6 +16692,23 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the forest: what you carry (berries, meat), today's spears and bushes; counts only, your own row ---------- */
+  const forestDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))); const m = o.m && typeof o.m === 'object' ? o.m : {};
+    return { m: { boar: n(m.boar, 9999), rabbit: n(m.rabbit, 9999) }, b: n(o.b, 99999), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '',
+      sp: n(o.sp, 3), bu: [0, 1, 2].map(i => Array.isArray(o.bu) && o.bu[i] ? 1 : 0), v: n(o.v, 1e9) };
+  };
+  window.__forest = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/forest'); return d.exists ? forestDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/forest', forestDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};
@@ -16576,7 +16895,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 15:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 04.12. 16:27';
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}

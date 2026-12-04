@@ -70,6 +70,9 @@
   #chatWin .cww{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #chatWin .cwx{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:"Pixelify Sans",sans-serif;font-size:17px;line-height:17px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0}
   #chatWin .cwx:hover{background:#ece4f2}
+  #chatWin .cwv{flex:none;height:24px;padding:0 6px;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);color:var(--muted);background:none;border:2px solid transparent;cursor:pointer}
+  #chatWin .cwv:hover{color:var(--ink);border-color:var(--ink)}
+  #chatWin .cwv[aria-pressed="true"]{color:var(--ink)}
   #chatWin .cwl{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
   #chatWin .cm{max-width:88%;display:flex;flex-direction:column;padding:3px 8px 4px;background:#fff;border:2px solid var(--ink);font-size:14px;line-height:18px;overflow-wrap:anywhere}
   #chatWin .cm.me{align-self:flex-end;background:#eef6ff}
@@ -528,6 +531,8 @@
   .ipick button{background:none;border:0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
   .ipick button:hover,.ipick button:focus-visible{background:#efe7d6;outline:none}
   .ipick canvas{width:48px;height:42px;image-rendering:pixelated}
+  .ipick.recs{grid-template-columns:repeat(4,1fr)}.ipick.recs canvas{width:54px;height:48px}
+  .ipick.recs button.on{background:#e8f0e2;box-shadow:inset 0 0 0 2px #7f9a72}.ipick.recs button.on span{color:#4e6345;font-weight:700}
   .ileft{font-size:13px;color:var(--muted);margin-top:6px}
   .mapp{width:min(620px,100%);padding:14px 14px 16px}
   .maph{display:flex;align-items:center;gap:10px}
