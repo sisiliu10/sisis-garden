@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (Kleiderschrank mit echten Kleidungsstücken)
+- Sisi: Kleidung als eigene Pixel-Objekte statt Mini-Figuren; Tops an einer Holzstange auf gleichen Holzbügeln; Hosen, Röcke, Kleider als erkennbare Stücke; Schuhe auf einem Holzregal; jedes Stück durch Umriss, Textur und Details unterscheidbar.
+- Neu `08-clothes.js`: `topObj`, `bottomObj`, `coatObj` (24 x 28, alle am selben Holzbügel `wHanger`: Metallhaken, Holzschultern; Röcke, Hosen, Shorts am Klammerbügel), `shoeObj` (Paare von der Seite, 24 x 14), `hatObj`, `accObj` (Hüte und Accessoires als Gegenstände). Zip-Hoodie statt Kordeln (sah wie ein Walross aus).
+- Anzeige: `.wrail` (jedes Teil trägt sein Stück Stange, so hat jede Reihe ihre eigene Stange), `.wshelf` (Name steht auf der Vorderkante des Bretts, letzte Reihe mit leeren Brettstücken aufgefüllt). Handy 2-fach, ab 561 px 3-fach; dort bleibt der Spiegel beim Scrollen sichtbar. Ausgewählt: grüner Strich unter dem Bügel bzw. grünes Brettschild.
+- Alte Vorschauen aus der Figur (`shirtCv`, `bottomCv`, `bodyCv`, `legsCv`, `hatCv`) entfernt; Frisuren zeigen weiter Köpfe (`headCv`). „Duck slippers“ heißt jetzt „Slippers“ (passt aufs Brett).
+
 ## 4. Dez 2026 (besser sichtbar, Schnitte, Y2K, PLAY)
 - Sisi: „überlege wie du die Sachen so designen kannst dass man das alles besser sehen kann“. Regel für Kleidung auf der 14 px breiten Figur: Umriss ändern, große flache Farbflächen statt 1-px-Muster, ein klarer Glanzstrich. Pixelkarten (`pxGrid`, ein Zeichen pro Pixel) für Mantel und Mütze.
 - Pelzmantel neu: offen getragen (Kleidung sieht man in der Mitte), breit und knielang, flauschiger Kragen läuft an beiden Kanten runter, helle Bündchen, Fransen am Saum. Seitlich und hinten passend.
