@@ -1167,19 +1167,28 @@ def forest(pw, chk, device):
         chk("tap the path between seesaw and pond: you walk into the forest", inside, str(F()))
         if not inside: return
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
-        c.point(*spot("bush0"))
+        view = F()["view"]
+        chk("the forest is bigger than the screen and fills it (no box)", view["rx"] <= 0 and view["ry"] <= 0, str(view))
+        near = lambda k: (pg.evaluate(f"()=>window.__forestNear('{k}')"), pg.wait_for_timeout(700))
+        near("bush0"); c.point(*spot("bush0"))
         chk(("tap" if c.mobile else "click") + " a berry bush: you walk over and pick 6 berries", wait_text_fn(pg, lambda: F()["berries"] >= 6, 12000), str(F()))
         if not c.mobile:
             pg.mouse.move(*spot("bush0")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
             chk("the picked bush says it grows back tomorrow", seen(tag) and "tomorrow" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
-        a = pg.evaluate("()=>window.__forestSpot('animal')")
-        chk("a wild boar or a rabbit is in the clearing", a is not None, str(F()))
+        near("animal"); a = pg.evaluate("()=>window.__forestSpot('animal')")
+        chk("a wild boar or a rabbit is out in the meadow or the clearing", a is not None, str(F()))
         if a:
             c.point(*a)
             hit = wait_text_fn(pg, lambda: F()["boar"] + F()["rabbit"] >= 1, 8000)
             chk(("tap" if c.mobile else "click") + " it: a spear flies and the animal turns into meat", hit, str(F()))
             chk("one of today's 3 spears is used", F()["spears"] == 2, str(F()))
+        near("vine"); c.point(*spot("vine"))
+        chk("tap the liana: you grab it and swing over the stream", wait_text_fn(pg, lambda: F()["swing"] == "swing", 6000), str(F()))
+        chk("and let go on the other bank", wait_text_fn(pg, lambda: F()["swing"] is None and F()["side"] == 0, 6000), str(F()))
+        c.point(*spot("vine"))
+        chk("and swing back", wait_text_fn(pg, lambda: F()["swing"] is None and F()["side"] == 1, 9000), str(F()))
+        near("exit")
         c.point(*spot("exit"))
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
         if a and F()["boar"] + F()["rabbit"] >= 1:
@@ -1192,6 +1201,8 @@ def forest(pw, chk, device):
                 c.press(first_seen(meat))
                 got = wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text() or 0) > before, 8000)
                 chk("grilled and eaten: coins", got, f"{before} -> {pg.locator('#coinN').inner_text()}")
+        c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
+        chk("Map -> Forest takes you straight into the forest", wait_text_fn(pg, lambda: F()["room"], 8000), str(F()))
     finally:
         c.close()
 

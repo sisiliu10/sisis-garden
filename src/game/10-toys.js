@@ -82,7 +82,7 @@ function drawCampfire(x,y,t,night){
   drawFireStones(x,y,false);
   R(x-6,y-3,5,2,'#6a3e24');R(x+1,y-3,5,2,'#7a4a2c');R(x-2,y-4,4,2,'#8a5530');R(x-6,y-3,1,1,'#d8a76a');R(x+5,y-3,1,1,'#d8a76a');
   R(x-3,y-2,6,1,'#ff7a2a');
-  const F=FLAMES[Math.floor(t*8)%3];
+  const F=FLAMES[(Math.floor(t*8)%3+3)%3];
   F.forEach((row,i)=>{for(let j=0;j<row.length;j++){const c=FLAME_C[row[j]];if(c)R(x-5+j,y-15+i,1,1,c);}});
   for(let i=0;i<3;i++){const k=(t*.55+i/3)%1;if(k>.8)continue;R(Math.round(x+Math.sin(i*2.3+t*1.7)*3),Math.round(y-15-k*14),1,1,k<.4?'#ffd25a':'#ff8a3a');}   // embers rising
   drawFireStones(x,y,true);

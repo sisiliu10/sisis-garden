@@ -5,6 +5,9 @@ Sisi works with four roles: Kim (game design), Bob (pixel art), Anna (engineerin
 `docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open questions go to Sisi together,
 and nothing ships without the OKs of Kim, Bob and Anna.
 End every session with a short entry in `docs/LOG.md` (what was built, decisions, new assumptions).
+Every day at 13:13 (Berlin) a scheduled session of the team improves the game on its own: it plays the game, keeps
+the backlog on the board, ships one small finished step and rewrites `docs/PLAYBOOK.md` (its own lessons). At 19:42
+Sisi gets an update from the LOG, the board and the day's commits.
 More than one Claude session pushes to this repo, so this file is how they stay in sync.
 
 ## What it is
@@ -22,8 +25,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
   0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 320, the view follows you where it does not fit),
   3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden),
-  4 forest (`03-forest.js`, the path at the garden's right edge between seesaw and pond: berries, hunting with spears;
-  what you carry is your own row `gardens/<uid>/x/forest`, counts only; meat is grilled on your own grill).
+  4 forest (`03-forest.js`, the path at the garden's right edge between seesaw and pond, or Map -> Forest: a big area
+  (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
+  berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
+  only; meat is grilled on your own grill).
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles

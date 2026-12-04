@@ -15,7 +15,8 @@ const HOBJ=[
   {x:RW-12,y:111,label:'Kitchen',act:()=>{av.target={x:RW+8,y:111};},box:[RW-16,94,RW+6,128]},
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
-function roomOrigin(){RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S),avail=H-top-bot;
+function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   // the forest is bigger than the screen
+  RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S),avail=H-top-bot;
   if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
   // the arcade hall is taller: its front edge sits just above the buttons at the bottom and its ceiling fills what is
   // left above; where the screen is too short for it, the view follows you up and down
@@ -102,6 +103,8 @@ window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cot
 function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
+  if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;   // the forest, also from the map
+    if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}
   if(k==='arcade'){if(!started||scene==='house'&&hroom===2)return;   // the arcade hall: a room of the cottage machinery, reached from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterArcade();return;}
   if(k===scene||!started)return;

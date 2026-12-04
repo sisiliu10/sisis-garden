@@ -16,6 +16,16 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 5. **Ship only with three OKs:** Kim (fits the loop), Bob (pixel rules, looks right), Anna (`ALL PASS`, privacy rules).
 6. Every handoff is a line on the board; the LOG entry says who did what.
 
+## Daily rhythm (Sisi, 4 Dec 2026)
+- **13:13 Berlin, every day:** a scheduled session of the team works on its own. Sisi doesn't hand out tasks: the team
+  plays the live game on phone and desktop, keeps the backlog below, picks the best step (Sisi's decided items and real
+  bugs first), ships it with `ALL PASS`, and rewrites `docs/PLAYBOOK.md` with what it learned.
+- **19:42 Berlin:** Sisi gets her update (new in the game, stuck, one question, next) from the LOG, this board and the
+  day's commits. So every session ends with the "Heute" section below filled in.
+- **Ours to decide:** bugs, polish, performance, phone and desktop feel, onboarding, small content, small features that
+  fit `SCOPE.md` and the design rules. **Sisi's:** new services or sending data anywhere new, money, deleting or
+  migrating player data, removing things players use, big new areas or a new direction, other people's work.
+
 ## Coordination: the pattern fits the task
 - **Lead + tickets** for big features (e.g. the forest): Kim's brief is split into small tickets, each with an owner, what goes in, what comes out, and which files it touches.
 - **In parallel** only when files don't overlap. Parallel Claude sessions work in their own git worktree or branch and merge only after `ALL PASS`; never two sessions in the same file at once.
@@ -43,7 +53,7 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - **Kim:** A path leads out of the garden into a forest. Berry bushes you can pick (they grow back every day) and wild animals to hunt with a spear: wild boar (big, slow, more meat) and rabbit (small, quick). 3 spears a day. You carry the catch home and grill it at the grill in the garden. Berries: a snack friends can take, jam in the cottage kitchen, sell for coins. Hunter-gatherer, but calm and never bloody: a hit animal turns into a piece of meat with a puff.
 - **Bob:** Forest scene in our style (tall trees, ferns, a clearing), boar and rabbit with run and hop frames, a spear, meat, berries and a jam jar.
 - **Anna:** New scene reached by a path at the garden's edge; what you carry is saved like the fish bucket (your own row); the garden grill gets meat; friends may take berries the way they grill fish (only their own row). Phase 1: forest, berries, hunting, grilling. Phase 2: jam, selling, snacks for friends.
-- **Status:** phase 1 shipped (4 Dec): path between the seesaw and the pond, 3 berry bushes (6 berries each, back every day), boar and rabbit, 3 spears a day (tap an animal; if it is too far you walk closer first), a hit turns into meat with a puff, meat on your own grill gives coins (boar 12, rabbit 8). Next, phase 2: jam in the kitchen, selling berries, berries as a snack for friends.
+- **Status:** phase 1 shipped (4 Dec). Rebuilt the same day after Sisi's feedback ("square layout doesn't fit a forest, it should feel wide", "only the same trees, little detail", "like Tarzan", "harder to catch", fly agarics): a 640 x 560 forest the view follows, a stream with stepping stones, hazy rows far back, firs in three greens, broadleaf trees, birches, stumps, two giant trees, fly agarics and a fairy ring, a liana to swing across the stream; animals notice you sooner when you run, rabbits zigzag, the one you aim at may jump aside (rabbits about half the time). Map -> Forest. Next, phase 2: jam in the kitchen, selling berries, berries as a snack for friends.
 
 ### Promotion plan — Lea, with Anna and Bob
 - **Lea:** Story: a cozy pixel garden where your real projects are plants, built by Sisi with a team of AI agents. Channels: X (build in public, short clips of new features, the weekly lists of AI-built games), TikTok clips, Reddit (cozy and indie game communities, following their self-promotion rules), the Discord. Portals: itch.io first (no hurdles, links to the live game), CrazyGames later.
@@ -68,6 +78,19 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 
 ### Bobble hat smaller and simpler — Bob
 - **Bob:** Same size and detail level as the beanie and bucket hat. **Status:** shipped (4 Dec).
+
+### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.
+- Invite friends (referral) as decided above. Impact 3, effort 3, decided.
+- Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
+- Friends see each other swing on the liana and hunt together (shared animals). Impact 2, effort 3, needs Sisi (shared catch?).
+- Pets that ask for meals. Impact 3, effort 3, needs Sisi.
+- Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
+
+### Heute (4. Dez)
+- **Shipped:** the forest rebuilt big and wide (stream, giant trees, liana swing, fly agarics, many tree kinds); hunting harder (animals dodge and flee); Map -> Forest; the game no longer freezes for players with a campfire when the first frame comes too early.
+- **Found while playing:** the speech bubble covers the liana for a moment while you swing.
+- **Question for Sisi:** none today.
 
 ### Done
 - **Bob + Anna:** record player in the living room: a crate with 8 records, the one you pick plays in the cottage. Chat voice off by default, switch in the chat header. 4 Dec.

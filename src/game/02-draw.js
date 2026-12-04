@@ -74,7 +74,7 @@ function drawHat2(r,h,t,O){
 // chest with two strings hanging down. It sits in the coat slot (one layer at a time).
 const SHRUG={c:'#f4eee3',d:'#d9ccb8',k:'#a8987f'};
 function shrugDraw(r,back,o,O){
-  const {c,d,k}=SHRUG,sw=!!(o.sit&&!o.ride),wide=!sw&&!o.run;
+  const {c,d,k}=SHRUG,sw=!!(o.sit&&!o.ride),wide=!sw&&!o.run&&!o.hang;
   if(back){r(2,12,10,3,c);r(2,14,10,1,d);}
   else{   // the bolero runs from the shoulders down to the knot in the middle, two long strings hang from it
     r(2,12,4,1,c);r(8,12,4,1,c);r(2,13,3,1,c);r(9,13,3,1,c);r(2,14,2,1,c);r(10,14,2,1,c);r(5,13,1,1,d);r(8,13,1,1,d);r(4,14,1,1,d);r(9,14,1,1,d);
@@ -169,7 +169,7 @@ function furFill(r,x0,x1,y0,y1){r(x0,y0,x1-x0+1,y1-y0+1,FUR.base);}
 function furStreak(r,x,y){r(x,y,1,1,FUR.light);r(x,y+1,1,2,FUR.mid);}
 function furHem(r,x0,x1,y){for(let x=x0;x<=x1;x++){r(x,y,1,1,x%2?FUR.base:FUR.light);if(x%2)r(x,y+1,1,1,FUR.mid);}}
 function furCoat(r,back,o,O,top,sk){
-  const sw=!!(o.sit&&!o.ride),wide=!sw&&!o.run;
+  const sw=!!(o.sit&&!o.ride),wide=!sw&&!o.run&&!o.hang;
   // arms that swing or hold the swing chains keep their own (fur) sleeves; on the swing the coat ends on the lap
   const keep=(x,y)=>(wide||y<=12||(y>17&&!sw)||(x>3&&x<10)||(sw&&y>17&&x>0&&x<13))&&(!sw||y<20);
   pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk,top),keep);
@@ -190,7 +190,9 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(st==='pony'){r(11,1,3,3,hc);r(12,4,2,8,hc);r(13,4,1,8,hd);r(12,12,1,1,hd);r(11,2,1,1,'#e85a7a');}
   if(st==='bun'){r(4,-4,6,4,hc);r(5,-5,4,1,hc);r(4,-4,1,4,hd);r(5,-3,2,1,hl);}
   const legC=legColor(look);
-  if(o.sit){
+  if(o.hang){const k=o.kick||0;   // hanging on the liana: the legs dangle together and trail the swing
+    r(4+k,20,2,4,legC);r(8+k,20,2,4,legC);ft(3+k,24);ft(8+k,24);r(2,12,2,1,ac);r(10,12,2,1,ac);
+  }else if(o.sit){
     // sitting on the swing: hands up on the chains, legs kick forward or tuck back with the swing
     const k=o.kick||0;
     if(o.ride){r(3,20,2,3,legC);r(9,20,2,3,legC);ft(2,23);ft(9,23);}
@@ -212,7 +214,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(1,12,1,5,O);r(12,12,1,5,O);r(2,12,2,5,ac);r(10,12,2,5,ac);r(2,16,2,1,ad);r(10,16,2,1,ad);r(2,17,2,1,sk);r(10,17,2,1,sk);
   }
   r(4,12,6,6,tc);r(4,17,6,1,td);if(!back&&sh!=='turtle'&&sh!=='hoodie')r(6,12,2,1,sk);
-  if(sh&&!fur)shirtDeco(r,sh,tc,sk,back,!o.sit&&!o.run||!!o.ride);
+  if(sh&&!fur)shirtDeco(r,sh,tc,sk,back,!o.sit&&!o.run&&!o.hang||!!o.ride);
   if(B==='swim'){r(4,12,6,6,bc);r(4,17,6,1,bd);r(5,12,4,1,sk);if(!back)r(6,13,2,1,sk);}
   if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,8,1,bc);r(2,19,10,3,bc);r(2,21,10,1,bd);r(4,19,1,2,bd);r(9,19,1,2,bd);r(2,22,10,1,shade(bc,.3));}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
   if(sh==='star'&&!fur){const d=shade(tc,-.24);r(3,18,8,2,tc);r(3,18,1,2,d);r(10,18,1,2,d);if(!back){r(6,18,1,1,d);r(8,18,1,1,d);r(4,19,1,1,d);}
@@ -241,6 +243,10 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(look.acc==='clip'){r(9,1,2,1,'#f49ab0');r(11,1,1,1,'#ffd1dc');}
   if(!back&&sh==='turtle'&&!fur){r(4,11,6,1,shade(tc,-.2));r(5,11,4,1,tc);r(6,11,1,1,shade(tc,-.1));r(8,11,1,1,shade(tc,-.1));}   // the turtleneck reaches up to the chin
   if(look.hat&&look.hat!=='none')drawHat2(r,look.hat,o.t||0,O);else drawHat(r,look.acc,false);
+  if(o.hang){   // both hands high on the liana, the arms run up past the ears
+    r(-1,5,1,8,O);r(0,5,2,8,ac);r(0,2,1,3,O);r(1,2,2,3,ac);r(1,-1,1,3,O);r(2,-1,2,3,ac);
+    r(14,5,1,8,O);r(12,5,2,8,ac);r(13,2,1,3,O);r(11,2,2,3,ac);r(12,-1,1,3,O);r(10,-1,2,3,ac);
+    r(3,-5,8,1,O);r(3,-4,1,3,O);r(10,-4,1,3,O);r(4,-4,6,3,sk);r(6,-3,2,1,shade(sk,-.12));}
   if(o.can){r(12,14,4,4,'#6fb0c8');r(12,14,4,1,'#a2d6e6');r(12,17,4,1,'#4f8ea6');r(13,13,2,1,'#4f8ea6');
     if(o.pour){r(16,16,2,1,'#6fb0c8');r(18,17,1,1,'#6fb0c8');}else{r(16,14,1,1,'#6fb0c8');r(17,13,1,1,'#6fb0c8');r(18,12,1,1,'#6fb0c8');}}
 }

@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (Wald groß und weit, Liane, schwerere Jagd, Team arbeitet täglich selbst)
+- Wald neu gebaut nach Sisis Feedback („Quadrat Layout passt nicht zum Wald, sollte weit wirken“, „nur dieselben Bäume, wenig Detail“): kein Raum mit Rand mehr, sondern ein 640 x 560 großes Gebiet, das den ganzen Bildschirm füllt; die Ansicht folgt einem (Handy und Computer). Oben verblassen zwei dunstige Baumreihen in die Ferne. Ein Bach fließt von oben nach unten, unten über Trittsteine zu überqueren.
+- Viel mehr Bäume und Details: Tannen in drei Grüntönen, runde Laubbäume aus Blattbüscheln, Birken, Baumstümpfe, zwei riesige alte Bäume (Wurzeln, Moos, Astloch, Lianen), Farne, Blumen, Kiesel, Schilf, Steine mit Schaum im Bach. Fliegenpilze (Sisi: „Fliegenpilze sollten da auch sein“) in vier Größen, als Grüppchen und als Hexenring im Hain. Alles einmal vorgezeichnet, nachts getönte Kopien.
+- Liane (Sisi: „wie Tarzan mich dranhängen und schwingen“): hängt von einem Ast des Riesenbaums über den Bach. Antippen: man läuft ans Ufer, die Liane schwingt herüber, man springt hoch, hält sich mit beiden Händen fest („Wheee!“), schwingt über das Wasser und lässt am anderen Ufer los. Danach pendelt sie allein aus. Neue Pose `hang` (Arme hoch, Beine baumeln). Freunde sehen einen schwingen (Präsenz `vn`).
+- Jagen schwerer (Sisi: „make it harder“, „some animals run away quickly from it“, „shouldn't be always successful“): Tiere bemerken einen früher, beim Rennen noch früher; Hasen schlagen Haken; beim Wurf springt das Ziel oft zur Seite (Hase etwa jedes zweite Mal, Wildschwein jedes dritte), die anderen in der Nähe fliehen; kleinere Trefferzone. Meldung „Missed“ oder „It jumped aside!“. Zum Anpirschen läuft man nie, lange Wege sonst automatisch im Laufschritt.
+- Wald auch über die Karte erreichbar (Map -> Forest, Tannen auf der Karte).
+- Fehler behoben: Kam der erste Frame einen Moment zu früh, war die Zeit negativ und das Lagerfeuer brachte das Spiel zum Stehen (nur bei Spielern mit Lagerfeuer). Zeit jetzt nie negativ, Flammen sicher.
+- Team: Kim, Bob und Anna arbeiten ab jetzt jeden Tag um 13:13 selbstständig (spielen das Spiel, eigener Backlog, ein fertiger Schritt pro Tag, eigenes Playbook `docs/PLAYBOOK.md`, das sie jedes Mal verbessern). Sisi bekommt um 19:42 ein Update. Regeln dafür in `docs/TEAM.md` (Daily rhythm) und in CLAUDE.md.
+- Test-Reise „forest“: Wald füllt den Bildschirm, Beeren, Treffer (Tiere still), Liane hin und zurück, raus, grillen, Map -> Forest.
+
 ## 4. Dez 2026 (Wald: Jagen und Sammeln; Marketing-Rolle Lea)
 - Wald (Sisi: „in ein Wald gehen und jagen mit Speeren … zuhause im Garten grillen … Beeren ernten“, „Jäger & Sammler“). Neuer Raum hroom 4 (`03-forest.js`), erreicht über einen Weg am rechten Gartenrand zwischen Wippe und Teich (unten rechts lag er unter dem Karten-Knopf). Lichtung mit Baumreihen, Farnen, Pilzen, Baumstamm, drei Beerensträuchern (je 6 Beeren, täglich neu), Wildschwein und Hasen, die herumlaufen und fliehen, wenn man nah kommt.
 - Jagen: Tier antippen (am Computer auch E/Leertaste) wirft einen Speer, 3 pro Tag; zu weit weg, dann läuft man erst näher. Treffer wird mit einem Puff zu Fleisch (nie blutig). Kleine Leiste oben: Speere, Beeren, Fleisch. Meldungen als Sprechblase (scharfer DOM-Text).

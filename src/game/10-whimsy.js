@@ -202,7 +202,7 @@ function whimBlocked(x,y){
 function whimItems(t,night){
   const L=[];
   if(hereOwns('tree'))L.push({y:TREE.y,d:()=>drawTreehouse(t,night)});
-  L.push({y:WD_GATE.y,d:()=>drawForestGate(t,night)});
+  L.push(...wdGateList(t,night));   // the forest edge on the right
   if(climb)L.push({y:TREE.y+.5,d:()=>drawAvatar(X,av.x,av.y,me().look,{frame:Math.floor(climb.t*8)%2?1:2,back:true,blink:false,t,shadow:false})});
   if(hereOwns('scope'))L.push({y:SCOPE.y,d:()=>drawScope(SCOPE.x,SCOPE.y,t,night)});
   if(hereOwns('ice'))L.push({y:ICE.y,d:()=>drawIceCart(ICE.x,ICE.y,t,night)});
