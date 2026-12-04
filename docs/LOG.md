@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 4. Dez 2026 (besser sichtbar, Schnitte, Y2K, PLAY)
+- Sisi: „überlege wie du die Sachen so designen kannst dass man das alles besser sehen kann“. Regel für Kleidung auf der 14 px breiten Figur: Umriss ändern, große flache Farbflächen statt 1-px-Muster, ein klarer Glanzstrich. Pixelkarten (`pxGrid`, ein Zeichen pro Pixel) für Mantel und Mütze.
+- Pelzmantel neu: offen getragen (Kleidung sieht man in der Mitte), breit und knielang, flauschiger Kragen läuft an beiden Kanten runter, helle Bündchen, Fransen am Saum. Seitlich und hinten passend.
+- Mütze: Sisi fand Ohrenklappen-/Fellmützen „off“, wollte so etwas wie eine Strickmütze. Neu „Bobble hat“: Bommel, rot mit cremefarbenem Zickzack, gerippter rosa Rand (eigene Version).
+- „Tall boots“: schwarze Overknee-Lackstiefel, Bein in Stiefelschwarz (`legColor`), ein Glanzstrich, breite Plateausohle.
+- Tops: Schnitte statt nur Farben (Sisi: „not just different colors“). Neuer Look-Platz `shirt`: T-shirt, Stripes, Hoodie (Kapuze rahmt das Gesicht, Bänder, Tasche), Turtleneck (bis ans Kinn), Crop top (kurze Ärmel, Bauch frei), Tank top, Jumper (großes Herz), Star cami (Y2K: dünne Träger, Schleife, Stern, Zickzack-Saum über dem Rock). Farbe extra unter „TOP COLOUR“, neue Farbe Blush.
+- Y2K: „Shrug“ im Mantel-Platz: cremefarbenes Bolero, weite Glockenärmel über den Händen, vorne gebunden.
+- Kleiderschrank: Spiegel zeigt dich doppelt so groß (Canvas 52 x 92), Schuhe als Nahaufnahme der Beine, Vorschauen 54 px, Tops mit Namen am Bügel.
+- Arcade: Sisi mochte das bunte Neon-PLAY lieber. Es steht jetzt groß oben an der Wand statt ARCADE (vorher nur auf hohen Bildschirmen über der Wand sichtbar), die Lichterkette macht dort Platz.
+
 ## 4. Dez 2026 (Pelzmantel, quadratische Post-its)
 - Sisi: „Russian Fellmantel“ als Kleidungsstück. Neuer Look-Platz `coat` (`none`, `fur`), im Kleiderschrank unter Clothes als „Coats“, kostenlos. Fuchsfarben in unregelmäßigen Bahnen, großer heller Schalkragen, V-Ausschnitt mit dem Top darunter, weite Ärmel mit flauschigen Bündchen, bis zur Mitte des Oberschenkels; vorne, hinten, seitlich, Laufen, Sitzen (`furCoat` in `02-draw.js`). Andere sehen ihn über die Präsenz (cleanLook kennt `coat`). Die Vorschauen für Hosen und Schuhe zeigen ohne Mantel.
 - Sisi: Post-its immer quadratisch. Zettel sind Quadrate (Spalten 128 px bis gleich breit), Text höchstens 100 Zeichen, längerer Text kleiner; „Take down“ und „Report“ stehen unter dem Zettel.

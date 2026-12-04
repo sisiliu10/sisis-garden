@@ -167,10 +167,10 @@ function drawArcadeWall(t){
   R(0,0,RW,WALL+30,'#221a42');for(let x=0;x<RW;x+=16)R(x,0,1,WALL+30,'#2a2150');
   // string lights along the top
   const m4=n=>((n%4)+4)%4;
-  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+  for(let x=4;x<RW;x+=8){if(x>78&&x<136)continue;const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
-  // the big sign and neon pictures above the cabinets
-  let lx=88;'ARCADE'.split('').forEach((ch,i)=>{neonPx(glyphPts(AR_FONT[ch]),lx+i*7,6,'#ff4fa8',t,i*.7);});
+  // the big neon PLAY at the top of the wall, one colour per letter (Sisi liked it more than ARCADE), and neon pictures
+  [...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,1,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#4fd8ff',t,3.1);neonPx(AR_ICONS.planet,193,62,'#b78bff',t,4.2);
   // the big screen on the wall: today's Twofold board, the same for everyone (tap it to play)
   R(89,16,38,28,'#0a0816');tfScreen(90,17,36,26,t);
@@ -312,20 +312,13 @@ function arcadeHall(){
   g.fillStyle='rgba(8,5,18,.13)';
   for(let k=0;k<AH_N;k++){const e=AH_STEP*k;g.beginPath();g.rect(L,T,Rt-L,B-T);g.rect(-e,-e,RW+2*e,ARH+2*e);g.fill('evenodd');}
 }
-// above the wall: the hall is high. How much of the upper wall shows depends on the screen (phones see more); nothing up
-// there is needed to play, so it only carries one neon sign.
+// big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
 function neonBig(pts,x,y,c,t,ph){   // a neon tube twice as thick: each point 2 x 2
   const fl=(Math.sin(t*17+ph)>.985)?.35:1;
   X.globalCompositeOperation='lighter';X.globalAlpha=.2*fl;pts.forEach(([a,b])=>R(x+a*2-1,y+b*2-1,4,4,c));X.globalCompositeOperation='source-over';
   X.globalAlpha=.9*fl;pts.forEach(([a,b])=>R(x+a*2,y+b*2,2,2,c));X.globalAlpha=.6*fl;pts.forEach(([a,b],k)=>{if(k%3===0)R(x+a*2,y+b*2,1,1,'#ffffff');});X.globalAlpha=1;}
-function drawCeiling(t){
-  // the room's y of the top buttons' lower edge; where the wall above the room shows, one big neon PLAY sits halfway up it
-  const bar=Math.ceil(56/S)-RY;if(bar>-40)return;
-  const word='PLAY',cw=12,x0=Math.round(RW/2-(word.length*cw-2)/2),yP=Math.round(bar/2)-7;
-  [...word].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),x0+i*cw,yP,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
-}
 // pinball: the backbox stands up at the far end, the glass playfield with three bumpers slopes toward you
 function drawPinball(i,t,live){const P=AR_PIN[i],x=P.x,y=P.y,c=P.c,st=pin[i],on=st.on>0;
   glow(x,y+1,12,3,c,.12);
@@ -380,7 +373,7 @@ function renderArcade(t){
   roomOrigin();g.save();g.translate(RX,RY);
   // no frame: wall and floor run on to the screen's edges and get darker in steps, like a lit hall in the dark (Sisi, 3 Dec 2026)
   arcadeHall();
-  drawCeiling(t);
+
   drawArcadeWall(t);
   // the way out: a mat in the floor's front edge with a short neon threshold
   X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(RW/2-18,ARH-6,36,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=.8;R(RW/2-18,ARH-4,36,1,'#4fd8ff');X.globalAlpha=1;

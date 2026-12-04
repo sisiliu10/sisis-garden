@@ -384,26 +384,28 @@ addEventListener('pagehide',markLeft);
 
 // the wardrobe mirror: a wooden standing mirror (48x74), soft reflection, the avatar with a small floor shadow
 function drawMirror(c,t){
+  // the mirror shows you twice as big as in the garden, so a new top or hat is easy to see (52 x 92 canvas)
   const r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a,b,w,h);};
-  c.clearRect(0,0,48,74);
+  c.clearRect(0,0,52,92);
   // legs and foot
-  r(10,66,4,6,'#6a4228');r(34,66,4,6,'#6a4228');r(6,71,12,2,'#5a3420');r(30,71,12,2,'#5a3420');
+  r(11,84,4,6,'#6a4228');r(37,84,4,6,'#6a4228');r(7,89,12,2,'#5a3420');r(33,89,12,2,'#5a3420');
   // frame with a rounded top
-  const W0=6,W1=42;
-  for(let y=2;y<68;y++){const inset=y<8?[5,3,2,1,1,0][y-2]:0;r(W0+inset,y,W1-W0-inset*2,1,'#a8744a');}
-  for(let y=2;y<68;y++){const inset=y<8?[5,3,2,1,1,0][y-2]:0;r(W0+inset,y,1,1,'#c99260');}
-  r(W0,67,W1-W0,1,'#6a4228');r(23,0,2,3,'#c99260');
+  const W0=5,W1=47,top=[5,3,2,1,1,0];
+  for(let y=2;y<86;y++){const inset=y<8?top[y-2]:0;r(W0+inset,y,W1-W0-inset*2,1,'#a8744a');r(W0+inset,y,1,1,'#c99260');}
+  r(W0,85,W1-W0,1,'#6a4228');r(25,0,2,3,'#c99260');
   // glass: soft bands like a reflection
-  const G=[['#dfeef2',0],['#d3e7ee',14],['#c8e0ea',28],['#bcd7e5',42]];
-  for(let y=6;y<64;y++){const inset=y<11?[4,2,1,1,0][y-6]:0;const col=G.filter(g=>y-6>=g[1]).pop()[0];r(10+inset,y,28-inset*2,1,col);}
+  const G=[['#dfeef2',0],['#d3e7ee',18],['#c8e0ea',36],['#bcd7e5',54]];
+  for(let y=6;y<82;y++){const inset=y<11?[4,2,1,1,0][y-6]:0;const col=G.filter(g=>y-6>=g[1]).pop()[0];r(9+inset,y,34-inset*2,1,col);}
   // floor reflection and shadow
-  r(10,56,28,8,'#cfe2e6');r(10,56,28,1,'#b9d2d9');
-  c.globalAlpha=.25;r(17,60,14,2,'#4a5a62');c.globalAlpha=1;
-  drawAvatar(c,24,61,me().look,{blink:(t%3.5)<.12,t,shadow:false});
+  r(9,74,34,8,'#cfe2e6');r(9,74,34,1,'#b9d2d9');
+  c.globalAlpha=.25;r(15,78,22,3,'#4a5a62');c.globalAlpha=1;
+  // you, at twice the size, kept inside the glass
+  c.save();c.beginPath();c.rect(9,6,34,76);c.clip();c.translate(26,80);c.scale(2,2);
+  drawAvatar(c,0,0,me().look,{blink:(t%3.5)<.12,t,shadow:false});c.restore();
   // light sheen across the glass
-  c.globalAlpha=.45;for(let i=0;i<9;i++){r(12+i,30-i*2,2,2,'#ffffff');}for(let i=0;i<5;i++){r(31+i,22-i*2,1,2,'#ffffff');}c.globalAlpha=1;
+  c.globalAlpha=.4;for(let i=0;i<9;i++){r(11+i,34-i*2,2,2,'#ffffff');}for(let i=0;i<5;i++){r(36+i,24-i*2,1,2,'#ffffff');}c.globalAlpha=1;
   // small carved top ornament
-  r(21,3,6,1,'#8a5a36');r(23,2,2,1,'#e8c08a');
+  r(23,3,6,1,'#8a5a36');r(25,2,2,1,'#e8c08a');
 }
 
 /* ================= every view can be left the same way: a × in its top-right corner, Escape, a tap beside it ================= */

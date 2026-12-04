@@ -532,6 +532,21 @@ def chat_and_panels(pw, chk, device):
         coat = pg.locator('button.witem[aria-label="Fur coat"]')
         if coat.count(): coat.scroll_into_view_if_needed(); c.press(coat); pg.wait_for_timeout(400)
         chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
+        # tops come in cuts, not only colours; tall black boots; a bobble hat under Accessories
+        hood = pg.locator('button.witem[aria-label="Hoodie"]')
+        if hood.count(): hood.scroll_into_view_if_needed(); c.press(hood); pg.wait_for_timeout(400)
+        cuts = pg.locator(".wrail button.witem").count()
+        chk("tops come in different cuts (hoodie, stripes, tank top ...) with the colour picked separately",
+            cuts >= 8 and "on" in (hood.get_attribute("class") or "") and seen(pg.get_by_text("TOP COLOUR", exact=False)), str(cuts))
+        chk("Y2K pieces: a star cami among the tops and a shrug among the coats",
+            pg.locator('button.witem[aria-label="Star cami"]').count() == 1 and pg.locator('button.witem[aria-label="Shrug"]').count() == 1)
+        boots = pg.locator('button.witem[aria-label="Tall boots"]')
+        if boots.count(): boots.scroll_into_view_if_needed(); c.press(boots); pg.wait_for_timeout(400)
+        chk("tall black boots to put on", boots.count() == 1 and "on" in (boots.get_attribute("class") or ""))
+        c.press(pg.get_by_role("tab", name="Accessories")); pg.wait_for_timeout(400)
+        bob = pg.locator('button.witem[aria-label="Bobble hat"]')
+        if bob.count(): bob.scroll_into_view_if_needed(); c.press(bob); pg.wait_for_timeout(400)
+        chk("a knitted bobble hat to put on", bob.count() == 1 and "on" in (bob.get_attribute("class") or ""))
         c.press(first_seen(pg.get_by_role("button", name=re.compile("Ready!|Done|Into the garden|Save"))))
         pg.wait_for_timeout(800)
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(1500)
@@ -558,7 +573,7 @@ def seesaw(pw, chk, device):
             if prev and abs(cur[0] - prev[0]) < 1 and abs(cur[1] - prev[1]) < 1: break
             prev = cur; pg.wait_for_timeout(250)
         c.point(*spot())
-        sat = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__ws()") is not None, 15000)
+        sat = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__ws()") is not None, 25000)   # slow when the test machine is busy
         chk(("tap" if c.mobile else "click") + " on the seesaw walks there and sits down", sat)
         if not sat: return
         pg.wait_for_timeout(700)

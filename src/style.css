@@ -886,8 +886,8 @@
 #creator .panel.wardrobe{width:min(620px,100%);background:#fbf4e4;border-color:#5a3e2a;box-shadow:6px 6px 0 rgba(0,0,0,.25),inset 0 0 0 4px #f1e3c6}
 .wardrobe h2{font-size:22px;color:#4a3a32}
 .wardrobe .cwrap{gap:20px;margin-top:12px;align-items:flex-start}
-.wardrobe .pv{width:150px;gap:10px}
-.wardrobe #prev{width:144px;height:222px;border:0;background:none;image-rendering:pixelated}
+.wardrobe .pv{width:156px;gap:10px}
+.wardrobe #prev{width:156px;height:276px;border:0;background:none;image-rendering:pixelated}
 #prev.pop{animation:wpop .4s steps(4)}
 @keyframes wpop{40%{transform:scale(1.04) rotate(-1deg)}}
 .wbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;cursor:pointer;color:#4a3a32;background:#f4e2c4;border:2px solid #8a5a36;box-shadow:2px 2px 0 rgba(90,52,32,.3)}
@@ -917,22 +917,22 @@
 .wrail{position:relative;display:flex;flex-wrap:wrap;gap:4px 6px;padding:10px 8px 6px;background:#efe0c4;border:2px solid #8a5a36}
 .wrail::before{content:"";position:absolute;left:4px;right:4px;top:6px;height:4px;background:#8a5a36;box-shadow:0 2px 0 #6a4228}
 .wrail .witem{position:relative;padding-top:2px}
-.wrail .witem canvas{width:40px;height:43px}
-.wrail .witem span{display:none}
+.wrail .witem canvas{width:40px;height:45px}
+.wrail .witem span{max-width:68px}
 .wrail .witem.on{transform:translateY(-3px) rotate(-4deg)}
 .wrail .witem.on::after{content:"";position:absolute;left:50%;bottom:-4px;width:12px;height:3px;margin-left:-6px;background:#7f9a72}
 /* bottoms and accessories in wardrobe cubbies */
 .wcubby{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:0;border:3px solid #8a5a36;background:#8a5a36}
 .wempty{background:#e9d3ae;border:2px solid #8a5a36;box-shadow:inset 0 4px 0 rgba(90,52,32,.18);min-height:60px}
 .wcubby .witem{padding:6px 2px 5px;background:#f1dfc0;border:2px solid #8a5a36;box-shadow:inset 0 4px 0 rgba(90,52,32,.18)}
-.wcubby .witem canvas{width:44px;height:44px;object-fit:contain}
+.wcubby .witem canvas{width:54px;height:54px;object-fit:contain}
 .wcubby .witem.on{background:#f9efd9;box-shadow:inset 0 0 0 3px #7f9a72}
 .wcubby .witem.on span{color:#4e6345;font-weight:700}
 .wardrobe .wname .inp{margin:0;width:100%;background:#fffdf6;border-color:#c9b9a3}
 @media (max-width:560px){
   .wardrobe .cwrap{flex-direction:column;align-items:center;gap:10px}
   .wardrobe .pv{flex-direction:row;width:auto;align-items:flex-end}
-  .wardrobe #prev{width:96px;height:148px}
+  .wardrobe #prev{width:104px;height:184px}
   .wside{width:100%}
   .wtab{font-size:12px;padding:5px 7px 4px}
 }
