@@ -1218,6 +1218,50 @@ def forest(pw, chk, device):
         c.close()
 
 
+def cafe(pw, chk, device):
+    # Café Moss: Ida answers through the AI function; here a stand-in answers instead and every call is recorded
+    c = Ctx(pw, device); pg = c.pg
+    C = lambda: pg.evaluate("()=>window.__cafe()")
+    spot = lambda k: tuple(pg.evaluate(f"()=>window.__cafeSpot('{k}')"))
+    last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
+    try:
+        c.enter()
+        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:'off'}:b.hello?{reply:'Welcome to Café Moss! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
+          :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
+        c.menu(); c.press(pg.locator(".wml", has_text="Café Moss"))
+        chk("Map -> Café Moss takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
+        pg.wait_for_timeout(1500)
+        c.point(*spot("ida"))
+        chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
+        chk("she greets you first", wait_text_fn(pg, lambda: any(l["who"] == "ida" for l in C()["log"]), 6000), str(C()))
+        b = last() or {}
+        chk("her greeting asks the AI function for Ida with a few facts from your own game, nothing else",
+            b.get("npc") == "ida" and b.get("hello") is True and isinstance(b.get("facts"), dict) and "notes" not in b and set(b.get("facts", {}).keys()) <= {"name","coins","fish","berries","boar","rabbit","friends","time","weather","projects"}, str(b)[:300])
+        chk("what she says is shown as text, never as markup", pg.locator("#idaLog img").count() == 0 and not pg.evaluate("()=>window.__pwned") and "<img" in pg.locator("#idaLog").inner_text())
+        inp = pg.locator("#idaIn")
+        inp.fill("An oat latte please")
+        if c.mobile: c.press(pg.locator("#idaGo"))
+        else: inp.press("Enter")
+        chk("you type a line and send it: Ida answers", wait_text_fn(pg, lambda: "You said: An oat latte please" in pg.locator("#idaLog").inner_text(), 6000), pg.locator("#idaLog").inner_text()[-200:])
+        b = last() or {}
+        chk("your line goes with this visit's talk so far", b.get("line") == "An oat latte please" and b.get("hello") is False and len(b.get("hist") or []) >= 1, str(b)[:300])
+        if not c.mobile:
+            x0 = pg.evaluate("()=>__cafe()")
+            inp.fill(""); inp.type("eee wasd"); pg.wait_for_timeout(400)
+            chk("typing in the field never acts in the game (E, WASD)", C()["open"] and inp.input_value() == "eee wasd")
+            inp.fill("")
+        pg.evaluate("()=>{window.__idaOff=true;}")
+        inp.fill("Are you there?")
+        c.press(pg.locator("#idaGo"))
+        chk("without the AI key on the server she is out on a break", wait_text_fn(pg, lambda: "out on a break" in pg.locator("#idaLog").inner_text(), 6000))
+        c.press(pg.locator("#idaX"))
+        chk("× closes the talk", wait_text_fn(pg, lambda: not C()["open"], 3000))
+        c.point(*spot("exit"))
+        chk("the door at the bottom leads back to the garden", wait_text_fn(pg, lambda: not C()["room"], 12000), str(C()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1265,4 +1309,6 @@ JOURNEYS = [
     ("P kitchen", kitchen, PHONE),
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
+    ("D cafe", cafe, DESKTOP),
+    ("P cafe", cafe, PHONE),
 ]

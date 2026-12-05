@@ -28,7 +28,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   4 forest (`03-forest.js`, the path at the garden's right edge between seesaw and pond, or Map -> Forest: a big area
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
-  only; meat is grilled on your own grill).
+  only; meat is grilled on your own grill),
+  5 Café Moss (`03-cafe.js`, from the map: Ida, an AI host who remembers you; see below).
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles
@@ -50,6 +51,13 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Nothing is stored anywhere; the strip is only downloaded as a PNG, on phones handed to the phone's own share sheet
   (save to Photos, WhatsApp...: the player's choice, the game sends it nowhere). Sisi chose this (3 and 5 Dec 2026). A native app needs a
   camera usage text.
+- Café Moss (`03-cafe.js`, kind 'npc' in `functions/agents`): a player types to Ida (on phones the keyboard's mic key
+  works; the game has no mic of its own). Sent to Anthropic only, never the free Gemini tier: the line, this visit's last
+  8 lines, and facts from the player's own game (name, coins, fish caught, forest bag, friends count, time, weather, up
+  to 4 project names with days since watering). Ida's notes about a player (no sensitive things, max 700 characters)
+  live in `data/users/<uid>/npc/ida`, readable by that player only; "What she remembers" shows them, "Forget me" empties
+  them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month for everyone
+  (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Needs the ANTHROPIC_API_KEY secret and a redeploy.
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
   nothing else) goes to Qwen (open-source, Alibaba) via OpenRouter's free `:free` endpoints, backup Gemini free tier, for a short
   gallery title. Never a paid API; the site waits at most 2 s. Only sisi-liu.de may call it, deployed with

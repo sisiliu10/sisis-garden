@@ -79,6 +79,11 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 ### Bobble hat smaller and simpler — Bob
 - **Bob:** Same size and detail level as the beanie and bucket hat. **Status:** shipped (4 Dec).
 
+### Café Moss: Ida, an AI host who remembers you — shipped 5 Dec (needs Sisi's deploy of `agents`)
+- **Decided by Sisi:** one character first (Ida, café on the map); typing, the phone keyboard's mic works, no mic of our own; Anthropic only with limits; Ida remembers only you, privately.
+- **Next steps (ours, small):** Ida serves what you order (a cup appears on your table, cosmetic); she reacts to what you bring (berries -> tart); idle lines without AI when you just walk in.
+- **Needs Sisi:** more characters (forest hermit, a fisher at the pond); a mic button or voice replies (both send data to new services).
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
 - Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"): go place by place (garden, cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
 - Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.

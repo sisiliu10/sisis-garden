@@ -656,6 +656,30 @@
     },
   };
 
+  /* ---------- Café Moss: talking to Ida (Sisi, 5 Dec 2026) ----------
+     A line goes to the agents function (Anthropic only, with limits). What Ida remembers about you lives in your own
+     private row data/users/<you>/npc/ida: only you can read it here, and "Forget me" empties it. */
+  window.__npc = {
+    async talk(o) {
+      if (!uid || !o) return { error: 'auth' };
+      const f = o.facts || {}, n = v => (Number.isFinite(+v) ? Math.max(0, Math.min(999999, Math.round(+v))) : 0);
+      const body = { kind: 'npc', npc: 'ida', hello: !!o.hello, line: String(o.line || '').slice(0, 280),
+        hist: (Array.isArray(o.hist) ? o.hist : []).slice(-8).map(h => ({ who: h && h.who === 'ida' ? 'ida' : 'you', t: String((h && h.t) || '').slice(0, 280) })),
+        facts: { name: String(f.name || '').slice(0, 30), coins: n(f.coins), fish: n(f.fish), berries: n(f.berries), boar: n(f.boar), rabbit: n(f.rabbit), friends: n(f.friends),
+          time: String(f.time || '').slice(0, 12), weather: String(f.weather || '').slice(0, 20),
+          projects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map(p => ({ name: String((p && p.name) || '').slice(0, 40), days: n(p && p.days) })) } };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; } catch (e) { return { error: 'net' }; }
+    },
+    async memory() {
+      if (!uid) return null;
+      try { const d = await getDoc('data/users/' + uid + '/npc/ida'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
+    },
+    async forget() {
+      if (!uid) return false;
+      try { await setDoc('data/users/' + uid + '/npc/ida', { notes: '', regard: 0, visits: 0, last: 0 }); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- coins: your own wallet and what you bought; visitors can read it to show your decorations ---------- */
   window.__coins = {
     async load(id) {

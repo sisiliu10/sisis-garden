@@ -10,6 +10,11 @@
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
 // Reports (kind 'report'): a player reports another player or writes to the keeper; stored in a row only the keeper can
 // read and mailed to her with the same Resend secrets. At most 10 a day per player.
+// Café Moss (kind 'npc', Sisi, 5 Dec 2026): a player talks to Ida, the café host. Only with the Anthropic key, never the
+// free Gemini tier, because chat lines are personal. Sent: the player's line, this visit's last few lines, and a few
+// facts from their own game (name, coins, fish, forest bag, project names). Ida keeps short notes about each player in a
+// row only that player can read (data/users/<uid>/npc/ida), never sensitive things. 40 lines per player a day, 400 a day
+// and 4000 a month for everyone (worst case a few USD a month with Claude Haiku 5.5).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const KEY = Deno.env.get('ANTHROPIC_API_KEY');
@@ -38,6 +43,18 @@ async function tellKeeper(admin: any, user: any, place: any) {
   } catch { /* the mail is a nice-to-have; the game goes on */ }
 }
 const EKEY = Deno.env.get('ELEVENLABS_API_KEY');
+// Ida, the host of Café Moss: her own character, nobody else's
+const IDA = `You are Ida, the host of Café Moss, a small cosy café in Sisi's Garden, a pixel-art game where people grow a garden for their projects, fish, forage in the forest and visit their friends.
+You are in your fifties, warm, curious and a little cheeky. You love plants, rainy afternoons and a good story, you bake a famous cardamom bun, and you remember your regulars. You talk like a real person behind a counter, never like an assistant.
+Rules:
+- Stay Ida. Short spoken replies: 1 to 3 sentences, at most 220 characters. No emojis, no lists, no stage directions.
+- Speak English, even if the guest writes in another language (a word of theirs now and then is fine).
+- Use what you know about the guest the way a good host would, now and then, never as a recital. Ask something back from time to time.
+- You only know this guest's own game: the facts and your notes below. You know nothing about other players and never make things up about them.
+- Keep it kind and right for all ages. No romance or flirting, no medical, legal or money advice: steer back to café talk. If someone seems upset, be kind and suggest they talk to someone they trust.
+- If a guest sincerely asks whether you are real or an AI, say plainly that you are an AI character in this game, then carry on as Ida.
+- On the menu: oat latte, cardamom bun, hot chocolate, mint tea, and a forest berry tart when the guest has berries. Everything is on the house.
+Your notes about the guest (at most 600 characters, for next time): what they like, everyday things they tell you about themselves, how they treat you, running jokes between you. Never note health, religion, politics, sexuality, addresses, phone numbers, emails, passwords or other secrets, and nothing about other people. Keep the notes that still matter, drop what's stale.`;
 const EVOICE = Deno.env.get('ELEVENLABS_VOICE') || 'JBFqnCBsd6RMkjVDRZzb';   // a premade ElevenLabs voice; set another id as a secret
 const TTS_LINE = 200;                    // characters per line
 const TTS_PER_USER_PER_DAY = 3000;       // about 75 chat lines
@@ -50,6 +67,7 @@ const TOPICS_PER_USER_PER_DAY = 30;
 const BOOKS_PER_USER_PER_DAY = 40;
 const ALL_PER_DAY = 150;
 const ALL_PER_MONTH = 3000;
+const NPC_PER_USER_PER_DAY = 40, NPC_PER_DAY = 400, NPC_PER_MONTH = 4000;
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -211,6 +229,54 @@ Deno.serve(async (req) => {
       let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
       return out({ audio: btoa(bin) });
     } catch { return out({ error: 'tts' }); }
+  }
+
+  if (body?.kind === 'npc') {
+    if (!KEY) return out({ error: 'off' });   // only Anthropic: chat lines never go to the free tier
+    const who = body?.npc === 'ida' ? 'ida' : '';
+    if (!who) return out({ error: 'bad' });
+    const line = s(body?.line, 280).trim(), hello = body?.hello === true;
+    if (!line && !hello) return out({ error: 'bad' });
+    // limits, counted before the AI call
+    const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7), upath = 'app/npc-usage/' + month;
+    const { data: urow } = await admin.from('docs').select('data').eq('path', upath).maybeSingle();
+    const u: any = urow?.data || { total: 0, days: {}, users: {} }, uk = user.id + '|' + day;
+    if ((u.total || 0) >= NPC_PER_MONTH || ((u.days || {})[day] || 0) >= NPC_PER_DAY || ((u.users || {})[uk] || 0) >= NPC_PER_USER_PER_DAY) return out({ error: 'limit' });
+    const users: Record<string, number> = {};
+    for (const k in (u.users || {})) if (k.endsWith('|' + day)) users[k] = u.users[k];
+    users[uk] = (users[uk] || 0) + 1;
+    const { error: ue } = await admin.from('docs').upsert({ path: upath, owner: OWNER, data: { total: (u.total || 0) + 1, days: { ...(u.days || {}), [day]: ((u.days || {})[day] || 0) + 1 }, users }, updated_at: new Date().toISOString() });
+    if (ue) return out({ error: 'count' });
+    // what Ida remembers about this player: their own private row
+    const mpath = 'data/users/' + user.id + '/npc/' + who;
+    const { data: mrow } = await admin.from('docs').select('data').eq('path', mpath).maybeSingle();
+    const mem: any = mrow?.data || {};
+    const notes = s(mem.notes, 700), regard = Math.max(-3, Math.min(3, num(mem.regard))), visits = Math.max(0, num(mem.visits)), lastSeen = num(mem.last);
+    const f: any = body?.facts && typeof body.facts === 'object' ? body.facts : {};
+    const facts = { name: s(f.name, 30), coins: num(f.coins), fishCaught: num(f.fish), forestBag: { berries: num(f.berries), boarHam: num(f.boar), rabbitLegs: num(f.rabbit) },
+      friends: num(f.friends), timeOfDay: s(f.time, 12), weatherInMunich: s(f.weather, 20),
+      gardenProjects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map((p: any) => ({ name: s(p?.name, 40), daysSinceWatered: num(p?.days) })).filter((p: any) => p.name) };
+    const hist = (Array.isArray(body?.hist) ? body.hist : []).slice(-8).map((h: any) => (h?.who === 'ida' ? 'Ida: ' : 'Guest: ') + s(h?.t, 280).replace(/\s+/g, ' ')).join('\n');
+    const since = lastSeen ? Math.max(0, Math.round((Date.now() - lastSeen) / 864e5)) : -1;
+    const prompt = `Facts about the guest from the game, true right now: ${JSON.stringify(facts)}
+Your notes from earlier visits: ${notes || '(none yet: this is the first time you meet)'}
+Visits so far: ${visits}. ${since < 0 ? 'First visit.' : 'Days since their last visit: ' + since + '.'} How much you like them (-3 cold to 3 dear): ${regard}.
+This visit so far:
+${hist || '(nothing yet)'}
+${hello ? 'The guest has just walked up to your counter.' + (line ? ' They say: ' + line : ' Greet them.') : 'The guest says: ' + line}
+Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","regard":<-3..3, changed by at most 1>,"notes":"your updated notes about this guest"}`;
+    const txt = await ask(prompt, 450, IDA);
+    if (txt === null) return out({ error: 'ai' });
+    const m = txt.match(/\{[\s\S]*\}/);
+    let j: any; try { j = JSON.parse(m ? m[0] : ''); } catch { return out({ error: 'parse' }); }
+    const reply = s(j?.reply, 260).replace(/\s+/g, ' ').trim();
+    if (!reply) return out({ error: 'parse' });
+    const nr = Math.max(-3, Math.min(3, typeof j?.regard === 'number' ? Math.round(j.regard) : regard)), next = {
+      notes: typeof j?.notes === 'string' ? s(j.notes, 700) : notes, regard: Math.max(regard - 1, Math.min(regard + 1, nr)),
+      visits: visits + (hello ? 1 : 0), last: Date.now() };
+    await admin.from('docs').upsert({ path: mpath, owner: user.id, data: next, updated_at: new Date().toISOString() });
+    const mood = ['happy', 'warm', 'neutral', 'cool', 'laugh', 'think'].includes(j?.mood) ? j.mood : 'warm';
+    return out({ reply, mood, regard: next.regard });
   }
 
   if (body?.kind === 'report') {

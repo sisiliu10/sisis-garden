@@ -15,6 +15,7 @@ const WM_PLACES=[
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43,y:128,at:[43,108],go:()=>goScene('arcade')},
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
+  {k:'cafe',n:'Café Moss',x:134,y:84,at:[134,72],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
   {k:'cinema',n:'Cinema',x:128,y:126,soon:true},
 ];
 // the river runs from the snow of the mountains into a little lake and on to the north coast
@@ -62,7 +63,7 @@ function wmBuild(){
     // forests along the coast and behind the garden (never in the water)
     const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');R(x-1,y-2,2,1,'#7cd05e');};
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
-      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43)<17&&y>92&&y<128)continue;
+      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43)<17&&y>92&&y<128)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
     [[30,70],[34,78],[28,86],[108,62],[114,66],[104,108],[150,72],[156,78]].forEach(([x,y])=>tree(x,y));
     // the forest on the west coast: a stand of dark firs
@@ -97,6 +98,14 @@ function wmBuild(){
     R(76,77,1,2,'#cfc3ae');R(78,77,1,2,'#cfc3ae');R(80,77,1,2,'#cfc3ae');R(81,77,1,2,'#cfc3ae');R(76,77,6,1,'#dcd2c0');
     // the jetty and a little boat
     R(172,97,12,3,'#b98a5a');for(let x=173;x<184;x+=3)R(x,97,1,3,'#93673f');R(183,96,1,6,'#7a5434');
+    // Café Moss: a cream little house with a striped awning, a steaming cup on the roof, a table outside, a path to the door
+    path([[134,91],[134,79]]);
+    R(125,63,19,1,'#2a2430');R(124,64,21,4,'#2a2430');R(125,64,19,3,'#9a4a3a');R(125,64,19,1,'#c06a50');
+    for(let i=0;i<10;i++)R(124+i*2,68,2,2,i%2?'#fffdf7':'#e05a5a');R(124,70,21,1,'#2a2430');
+    R(125,71,19,8,'#2a2430');R(126,71,17,7,'#f4e6cc');R(126,71,17,1,'#fffdf7');
+    R(128,73,4,3,'#2a2430');R(128,73,3,2,'#9fd4ec');R(137,73,4,3,'#2a2430');R(137,73,3,2,'#9fd4ec');R(133,73,3,5,'#7a4a2a');R(135,75,1,1,'#ffd84a');
+    R(131,59,6,4,'#2a2430');R(132,60,4,2,'#fffdf7');R(136,60,1,1,'#2a2430');R(133,57,1,1,'#ffffff');R(134,56,1,1,'#ffffff');
+    R(146,76,4,1,'#b98a5a');R(147,77,1,2,'#7a5434');R(145,77,1,1,'#e05a5a');R(150,77,1,1,'#e05a5a');
     // a building site: the cinema, still covered in scaffolding
     const site=(x,y,w,h,draw)=>{R(x-3,y+h,w+6,2,'#c9b27a');X.globalAlpha=.6;draw();X.globalAlpha=1;
       for(let i=x-3;i<=x+w+2;i+=3){R(i,y+h-3,1,4,'#e0a830');}R(x-3,y+h-3,w+6,1,'#e0a830');};
@@ -173,10 +182,10 @@ function wmLayout(){
   wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
     const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.y*wmScale-h/2)+'px';});}
-function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;}catch(e){}return 0;}
+function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
-  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='garden'||scene==='house'?'garden':'';
+  const here=scene==='island'?'island':scene==='house'&&hroom===2?'arcade':scene==='house'&&hroom===4?'forest':scene==='house'&&hroom===5?'cafe':scene==='garden'||scene==='house'?'garden':'';
   WM_PLACES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='wml'+(p.soon?' soon':'')+(here===p.k?' here':'');b.dataset.k=p.k;
     const n=document.createElement('span');n.className='wn';n.textContent=p.n;b.appendChild(n);
     if(p.soon){const s=document.createElement('span');s.className='ws';s.textContent='soon';b.appendChild(s);b.setAttribute('aria-disabled','true');}

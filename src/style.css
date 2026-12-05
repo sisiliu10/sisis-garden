@@ -1477,3 +1477,27 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 #fbPageBox .asafe{gap:16px;margin-top:10px}
 @media (max-width:560px){#fbPageBox .atix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Café Moss: talking to Ida, a panel at the bottom so the café stays in view; on a phone it sits above the keyboard */
+.idap{position:fixed;left:0;right:0;bottom:76px;margin:0 auto;width:min(460px,calc(100% - 20px));z-index:40;box-sizing:border-box;
+  background:#fffdf7;border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:10px 12px 9px;color:#2a2430;font-family:"Pixelify Sans",sans-serif}
+.idap[hidden]{display:none}
+.idah{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.idah canvas{width:28px;height:28px;image-rendering:pixelated;border:2px solid #2a2430;background:#efe0c2}
+.idah b{font-size:16px}
+.idas{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#7a6a5a}
+.idah .btn{margin:0 0 0 auto;min-width:0;padding:2px 9px}
+.idalog{max-height:min(30vh,200px);overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin:0 0 9px}
+.idalog:empty{display:none}
+.idalog .il{margin:0;font-size:14px;line-height:19px;text-align:left}
+.idalog .il b{display:block;font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#7a6a5a;line-height:12px;font-weight:400}
+.idalog .il.you span{color:#5a4f68}
+.idalog .il.sys{font-size:12px;line-height:16px;color:#7a6a5a}
+.idap.busy .idalog{display:flex}
+.idap.busy .idalog::after{content:"Ida is thinking";font-size:12px;line-height:16px;color:#7a6a5a}
+.idaf{display:flex;gap:8px}
+.idaf input{flex:1;min-width:0;font:inherit;font-size:16px;padding:7px 9px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0}
+.idaf .btn{margin:0}
+.idan{margin-top:8px;font-size:11px;line-height:15px;color:#7a6a5a;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.idan span{display:inline-flex;gap:12px}
+@media (max-width:560px){.idap{bottom:66px}}
+

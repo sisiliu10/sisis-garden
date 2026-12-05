@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026 (Café Moss: Ida, eine KI-Gastgeberin, die sich an dich erinnert)
+- Idee von Sisi (Tweet: NPCs als Agenten mit eigener Persönlichkeit, Gedächtnis, Ruf). Sisis Entscheidungen: zuerst eine Figur, ein Café auf der Karte; Sprechen per Tippen (auf dem Handy geht die Mikrofon-Taste der Tastatur), kein eigenes Mikrofon; nur über Sisis Anthropic-Schlüssel mit Limits, nie das kostenlose Gemini; Ida merkt sich nur dich, privat.
+- Neuer Ort Café Moss (Karte: kleines Haus mit gestreifter Markise unter dem See, Weg vom Hauptweg). Raum (hroom 5): Holzboden, Fenster mit echtem Himmel und Regen, Regal mit Gläsern und Tassen, Kreidetafel, zwei warme Lampen, Wimpelkette, Theke mit Kuchenglocke und dampfender Espressomaschine, vier Tische mit Stühlen, Pflanzen, moosgrüner Teppich.
+- Ida: eigene Figur (Fünfzigerin, silberner Dutt, moosgrünes Shirt, Schürze), steht hinter der Theke, denkt mit Punkten in einer Blase, zeigt nach der Antwort kurz eine Stimmung (Herz, Lachen, Fragezeichen). Antippen öffnet unten ein Gesprächsfeld (Raum bleibt sichtbar, auf dem Handy über der Tastatur): sie begrüßt dich, du schreibst, sie antwortet kurz und in ihrer Rolle.
+- Gedächtnis: Server-Funktion `agents`, kind 'npc'. Ida führt kurze Notizen über dich (keine sensiblen Dinge) in `data/users/<du>/npc/ida`, nur für dich lesbar; dazu Besuche, letzter Besuch und wie sehr sie dich mag (-3 bis 3, pro Satz höchstens 1 Schritt). „What she remembers“ zeigt die Notizen, „Forget me“ (zweimal tippen) leert sie. Sie kennt Fakten aus deinem eigenen Spiel (Münzen, Fische, Waldbeutel, Freunde, Tageszeit, Wetter, bis zu 4 Projektnamen mit Tagen seit dem Gießen), nichts über andere.
+- Limits: 40 Sätze pro Person und Tag, 400 am Tag und 4000 im Monat für alle (`app/npc-usage/<Monat>`). Ohne Anthropic-Schlüssel ist sie „out on a break“, ebenso solange die Server-Funktion noch nicht neu deployt ist.
+- Hinweis im Feld: „Ida is an AI character: what you type goes to Anthropic so she can answer.“ Alle Texte von ihr und dir nur als Text ins DOM.
+- Test-Reise „cafe“ (Handy und Computer): Karte -> Café, Ida antippen, Begrüßung, nur erlaubte Fakten gesendet, keine Notizen vom Spieler, Markup bleibt Text, Satz senden mit Verlauf, Tippen löst keine Spieltasten aus, „out on a break“, schließen, Tür.
+- Offen: Sisi muss die Funktion `agents` neu deployen (und ANTHROPIC_API_KEY muss gesetzt sein).
+
 ## 5. Dez 2026 (Fotoautomat: teilen und in Fotos sichern)
 - Fotoautomat (Sisi: „auf Mobile direkt in Fotos speichern bzw. über WhatsApp und co. weiterleiten“): Auf dem Handy heißt der Knopf jetzt „Save or share“ und öffnet das Teilen-Menü des Handys (Bild sichern in Fotos, WhatsApp, Nachrichten, AirDrop ...). Keine Safari-Frage „Downloads erlauben?“ mehr. Am Computer bleibt „Download“. Gibt das Handy kein Teilen her, bleibt auch dort „Download“. Übergeben wird nur das Bild (manche Apps verlieren es, wenn Text mitkommt). Das Spiel selbst schickt das Bild nirgendwohin; CLAUDE.md ergänzt.
 - Der gelbe Pixel-Stern unten links auf dem Streifen ist weg (Sisi), das Herz oben rechts bleibt.
