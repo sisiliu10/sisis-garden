@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026, Abend (Ida ohne Guthaben)
+- Ida sagte „didn't catch that“: Logs zeigten Anthropic 400 „credit balance is too low“. Der Key ist gesetzt, aber
+  Sisi hatte noch kein Guthaben gekauft (dachte, es geht auch ohne). Die API braucht vorab gekauftes Guthaben.
+- Fix in `functions/agents`: Bei Anthropic 401, 403 oder „credit balance“ gibt npc jetzt `off` zurück, Ida sagt dann
+  „out on a break“ statt „didn't catch that“. Per Dashboard mit zwei Ersetzungen deployt, Zeichenzahlen geprüft.
+
 ## 5. Dez 2026, Abend (wer welche KI bekommt)
 - Sisi hat den Anthropic-Key eingetragen und 6 $ Guthaben ohne Auto-Reload gekauft (Sicherheitsnetz).
 - Entscheidung (Sisi, auf Empfehlung): Quiz, Quizthemen und Buchtexte zuerst über das kostenlose Gemini, Anthropic nur

@@ -127,7 +127,13 @@ async function askClaude(prompt: string, maxTokens: number, system?: string): Pr
     headers: { 'x-api-key': KEY!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
     body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
   });
-  if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); lastFail.push('anthropic ' + r.status); return null; }
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 300);
+    console.error('anthropic', r.status, t);
+    // no credit left or a wrong key: retrying won't help, so Ida says she's on a break instead of "didn't catch that"
+    lastFail.push('anthropic ' + r.status + (r.status === 401 || r.status === 403 || /credit balance/i.test(t) ? ' billing' : ''));
+    return null;
+  }
   const j: any = await r.json();
   return (j?.content || []).map((c: any) => c?.text || '').join('');
 }
@@ -274,7 +280,7 @@ ${hist || '(nothing yet)'}
 ${hello ? 'The guest has just walked up to your counter.' + (line ? ' They say: ' + line : ' Greet them.') : 'The guest says: ' + line}
 Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","regard":<-3..3, changed by at most 1>,"notes":"your updated notes about this guest"}`;
     const txt = await ask(prompt, 450, IDA);
-    if (txt === null) return out({ error: 'ai' });
+    if (txt === null) return out({ error: lastFail.some((f) => f.endsWith(' billing')) ? 'off' : 'ai' });
     const m = txt.match(/\{[\s\S]*\}/);
     let j: any; try { j = JSON.parse(m ? m[0] : ''); } catch { return out({ error: 'parse' }); }
     const reply = s(j?.reply, 260).replace(/\s+/g, ' ').trim();
