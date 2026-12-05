@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026, Abend (wer welche KI bekommt)
+- Sisi hat den Anthropic-Key eingetragen und 6 $ Guthaben ohne Auto-Reload gekauft (Sicherheitsnetz).
+- Entscheidung (Sisi, auf Empfehlung): Quiz, Quizthemen und Buchtexte zuerst über das kostenlose Gemini, Anthropic nur
+  als Reserve, wenn Gemini ausfällt. Ida und die Büro-Agenten nur Anthropic (persönliche Spieldaten).
+- `ask()` in `functions/agents` hat dafür `free`; über das Dashboard mit fünf Ersetzungen im Editor deployt, Zeichenzahlen
+  gegen den esbuild-Build geprüft (esbuild --format=esm --supported:template-literal=false --minify-whitespace).
+
 ## 5. Dez 2026, Abend (Funktionen live: agents neu, play neu)
 - Sisi: „Übernehme du das für mich“ (Ida im Café war immer „out on a break“).
 - Ursache: Auf Supabase lief noch eine alte Fassung von `functions/agents` (ohne npc, geo, tts, report), und der Secret

@@ -112,18 +112,26 @@ ${avoid.length ? '- These questions came up already, ask different ones: ' + avo
 // fast: for quiz questions people are waiting for. The quickest model goes first, each try has a hard time limit.
 // why the last call failed, short, so the game can show it (no secrets, just provider and status)
 let lastFail: string[] = [];
-async function ask(prompt: string, maxTokens: number, system?: string, fast = false): Promise<string | null> {
+// Which model gets what (Sisi, 5 Dec 2026):
+// - free = true (quiz, quiz topics, book texts: nothing personal in them): the free Gemini tier first, so the paid
+//   credit lasts; Anthropic only steps in when every Gemini model failed.
+// - free = false (Ida, the office agents: personal game data): Anthropic only, never the free Gemini tier.
+async function ask(prompt: string, maxTokens: number, system?: string, fast = false, free = false): Promise<string | null> {
   lastFail = [];
-  if (KEY) {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
-    });
-    if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); lastFail.push('anthropic ' + r.status); return null; }
-    const j: any = await r.json();
-    return (j?.content || []).map((c: any) => c?.text || '').join('');
-  }
+  if (free && GKEY) { const t = await askGemini(prompt, maxTokens, system, fast); if (t !== null) return t; }
+  return KEY ? await askClaude(prompt, maxTokens, system) : null;
+}
+async function askClaude(prompt: string, maxTokens: number, system?: string): Promise<string | null> {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': KEY!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
+  });
+  if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); lastFail.push('anthropic ' + r.status); return null; }
+  const j: any = await r.json();
+  return (j?.content || []).map((c: any) => c?.text || '').join('');
+}
+async function askGemini(prompt: string, maxTokens: number, system?: string, fast = false): Promise<string | null> {
   // Free Gemini models get overloaded (503) or hit their daily quota (429) often, and a model name can disappear (404).
   // So: try a few models in turn, with thinking off (thinking can use up the whole output budget and leave no answer).
   // Gemini 3 and later want thinkingLevel instead of the old thinkingBudget (that one gives a 400 there).
@@ -351,7 +359,7 @@ const isTopics = body?.kind === 'topics';
 - 2 to 3 short sentences, at most 300 characters. What it is about, without giving away the ending.
 - Plain and factual, no marketing language, no rating.
 ${src ? '- Source (blurb): ' + src + '\n- Stick to the source, invent nothing.\n' : '- If you do not know the book for sure, answer only with: EMPTY\n'}Answer only with the text.`;
-    const bt = await ask(bp, 400, undefined, true);
+    const bt = await ask(bp, 400, undefined, true, true);
     if (bt === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     let ds = bt.trim().replace(/^["„]|["“]$/g, '');
     try { const j = JSON.parse(ds); if (typeof j === 'string') ds = j; else if (j && typeof j.text === 'string') ds = j.text; else if (j && typeof j.ds === 'string') ds = j.ds; } catch { /* plain text */ }
@@ -365,7 +373,7 @@ const prompt = `Suggest 6 topics for a quiz show among friends. Language: Englis
 - Concrete and surprising rather than general (so "Inventions from China" rather than "History"), across different areas, at least one from pop culture and one from nature or science.
 - Each topic at most 3 words, no emojis.
 ${avoidT.length ? '- Do not repeat: ' + avoidT.join(', ') + '\n' : ''}Answer only with JSON: ["Topic 1","Topic 2","Topic 3","Topic 4","Topic 5","Topic 6"]`;
-const tt = await ask(prompt, 200);
+const tt = await ask(prompt, 200, undefined, false, true);
 if (tt === null) return out({ error: 'ai' });
 const mt = tt.match(/\[[\s\S]*\]/);
 let ta: any; try { ta = JSON.parse(mt ? mt[0] : ''); } catch { return out({ error: 'parse' }); }
@@ -377,7 +385,7 @@ if (isQuiz) {
     const avoid = (Array.isArray(body?.avoid) ? body.avoid : []).slice(-30).map((x: unknown) => s(x, 140)).filter(Boolean);
     const LV: Record<string, string> = { leicht: 'easy', mittel: 'medium', schwer: 'hard', easy: 'easy', medium: 'medium', hard: 'hard' };
     const level = LV[body?.level] || 'medium';
-    const tq = await ask(QUIZ(s(body?.topic, 80).trim(), level, n, avoid), 1600, undefined, true);
+    const tq = await ask(QUIZ(s(body?.topic, 80).trim(), level, n, avoid), 1600, undefined, true, true);
     if (tq === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     const mq = tq.match(/\[[\s\S]*\]/);
     let arr: any; try { arr = JSON.parse(mq ? mq[0] : ''); } catch {

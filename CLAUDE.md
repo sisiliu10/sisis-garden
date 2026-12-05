@@ -40,7 +40,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles
   and authors are sent), Open-Meteo (weather for Munich, no user data).
-- Called from the edge function `functions/agents`: Anthropic or Gemini (AI), and ipapi.is (Germany, EU servers):
+- Called from the edge function `functions/agents`: Anthropic or Gemini (AI; Sisi, 5 Dec 2026: quiz, quiz topics and book
+  texts go to the free Gemini tier first and to Anthropic only when Gemini fails, so the paid credit lasts; Ida and the
+  office agents get personal game data and go to Anthropic only), and ipapi.is (Germany, EU servers):
   the player's IP once a week to look up the city. Only city, region and country are stored, in
   `data/users/<OWNER>/geo/<uid>` (readable by the garden keeper only), never the IP. Sisi chose this (1 Dec 2026).
   ElevenLabs (only when the secret `ELEVENLABS_API_KEY` is set): the chat line a signed-in player sends, to read it
