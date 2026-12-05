@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Black-box E2E tests for Sisi's Garden. Usage: python3 run.py [journey-substring]"""
+"""Black-box E2E tests for Sisi's Garden. Usage: python3 run.py [journey-substring ...] (a journey runs if its title contains any of them)"""
 import os, sys, time, traceback
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +24,7 @@ def run_one(idx):
 
 def main():
     import journeys
-    sel = [i for i, j in enumerate(journeys.JOURNEYS) if len(sys.argv) < 2 or sys.argv[1].lower() in j[0].lower()]
+    sel = [i for i, j in enumerate(journeys.JOURNEYS) if len(sys.argv) < 2 or any(a.lower() in j[0].lower() for a in sys.argv[1:])]
     t0 = time.time(); fails = 0
     with ProcessPoolExecutor(max_workers=int(os.environ.get("WORKERS", "4"))) as ex:
         for title, results, dt in ex.map(run_one, sel):

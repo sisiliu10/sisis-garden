@@ -1,0 +1,84 @@
+"""Screenshots of the main places on phone (390x844) and desktop (1460x890), for the daily look check.
+usage: python3 test/shots.py [outdir] [place,place,...]    (default outdir: /tmp/garden-shots, all places)
+Uses the built index.html with the mock Supabase (test/mock-supabase.js) and test/fixture.json, real clock.
+Each place: <outdir>/<place>_<width>.png plus <place>_<width>.err.txt when the page threw errors, and one contact sheet per size.
+SEASON=winter|none pins the season (default: the date). Takes about 2.5 min for all 20 shots."""
+import asyncio, json, sys, os
+from playwright.async_api import async_playwright
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '/tmp/garden-shots'); os.makedirs(OUT, exist_ok=True)
+ONLY = sys.argv[2].split(',') if len(sys.argv) > 2 else None
+SEASON = os.environ.get('SEASON')
+TMP = '/tmp/garden-shots-page'; os.makedirs(TMP, exist_ok=True)
+MOCK = open(R + '/test/mock-supabase.js').read()
+CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
+open(TMP + '/config.js', 'w').write(CFG)  # file:// pages can't be routed, so the mock config sits next to the page
+h = open(R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+open(TMP + '/index.html', 'w').write(h.replace(a, "window.__t={ev:(s)=>eval(s)};" + a))
+for f in ('fonts',):
+    if not os.path.exists(TMP + '/' + f): os.symlink(R + '/' + f, TMP + '/' + f)
+FIX = json.load(open(R + '/test/fixture.json'))
+PROJ = ("goHome();[['Novel','tree',1],['Spanish','tea',4],['Guitar','sunflower',9]].forEach(([n,k,d],i)=>home.projects.push("
+        "{id:'sx'+i,slot:i+1,code:n.slice(0,4).toUpperCase(),name:n,kind:k,progress:30+i*20,w:40,t:Date.now()-d*864e5,last:0}));"
+        "persist();rebuildLabels();hideHomeHint(false)")
+PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
+    ('garden', [PROJ], 2.0),
+    ('cottage', ["goScene('house')"], 1.5),
+    ('kitchen', ["goScene('house')", "enterKitchen()"], 1.5),
+    ('arcade', ["goScene('house')", "enterArcade()"], 1.5),
+    ('treehouse', ["enterTree()"], 1.5),
+    ('forest', ["goScene('forest')"], 2.0),
+    ('cafe', ["goScene('cafe')"], 2.0),
+    ('island', ["enterIsland()"], 3.5),
+    ('worldmap', ["openWorldMap()"], 1.0),
+    ('wardrobe', ["openCreator(true)"], 1.0),
+]
+async def shoot(b, vp, touch, name, steps, wait):
+    c = await b.new_context(viewport=vp, has_touch=touch, is_mobile=touch, device_scale_factor=1)
+    pg = await c.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.route('**/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='text/javascript'))
+    await pg.route('**/config.js', lambda r: r.fulfill(body=CFG, content_type='text/javascript'))
+    await pg.route('**/api.open-meteo.com/**', lambda r: r.fulfill(body='{"current":{"temperature_2m":2.4,"weather_code":2}}', content_type='application/json', headers={'access-control-allow-origin': '*'}))
+    await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort()); await pg.route('**/fonts.gstatic.com/**', lambda r: r.abort())
+    await pg.add_init_script(f"window.__session={{user:{{id:'uid-shot',email:'s@x'}}}};window.__store={json.dumps(FIX)};localStorage.setItem('garden-hour','14');"+(f"localStorage.setItem('garden-season','{SEASON}');" if SEASON else ''))
+    await pg.goto('file://' + TMP + '/index.html'); await asyncio.sleep(2.5)
+    try:
+        await pg.fill('#nm', 'Shot', timeout=4000); await pg.click('#done'); await asyncio.sleep(1.2)
+    except Exception as e: errs.append('login: ' + str(e)[:80])
+    for s in steps:
+        try: await pg.evaluate("(c)=>__t.ev(c)", s)
+        except Exception as e: errs.append('step ' + s[:40] + ': ' + str(e)[:120])
+        await asyncio.sleep(.4)
+    await asyncio.sleep(wait)
+    await pg.screenshot(path=f"{OUT}/{name}_{vp['width']}.png")
+    if errs: open(f"{OUT}/{name}_{vp['width']}.err.txt", 'w').write('\n'.join(errs))
+    await c.close()
+    return errs
+def sheets():
+    """One contact sheet per screen size, 5 shots a row, to look at everything at once."""
+    try: from PIL import Image
+    except ImportError: return
+    for w, sc in (('390', .5), ('1460', .33)):
+        fs = sorted(f for f in os.listdir(OUT) if f.endswith('_' + w + '.png'))
+        if not fs: continue
+        ims = [Image.open(os.path.join(OUT, f)) for f in fs]
+        ims = [i.resize((int(i.width * sc), int(i.height * sc))) for i in ims]
+        cw, ch = ims[0].size; cols = min(5, len(ims))
+        sh = Image.new('RGB', (cw * cols, ch * ((len(ims) + cols - 1) // cols)), 'white')
+        for k, i in enumerate(ims): sh.paste(i, ((k % cols) * cw, (k // cols) * ch))
+        sh.save(os.path.join(OUT, 'sheet_' + w + '.png'))
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=['--disable-gpu'])
+        n = 0; bad = []
+        for vp, touch in [({'width': 390, 'height': 844}, True), ({'width': 1460, 'height': 890}, False)]:
+            for name, steps, wait in PLACES:
+                if ONLY and name not in ONLY: continue
+                e = await shoot(b, vp, touch, name, steps, wait); n += 1
+                if e: bad.append(f"{name}_{vp['width']}: {e[0]}")
+        await b.close()
+    sheets()
+    print('shots', n, '->', OUT, '(contact sheets: sheet_390.png, sheet_1460.png)')
+    for x in bad: print('ERR', x)
+asyncio.run(main())

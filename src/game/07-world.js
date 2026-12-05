@@ -56,7 +56,9 @@ function drawAtmosphere(t){
     const wxp=OX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
     g.globalCompositeOperation='source-over';g.globalAlpha=1;
   }
-  wxParticles(t,wx,OY+142-camR);wxOver(t,wx);
+  wxParticles(t,wx,OY+142-camR);
+  if(winterOn()&&!wx.snow&&!wx.rain)drawFlakes(t,2,.7,true);   // December: a light snowfall in the garden, no grey tint, no fog
+  wxOver(t,wx);
 }
 
 /* ================= real weather (shown only as rain, snow and sky, no place or temperature), the real moon ================= */
@@ -107,13 +109,17 @@ function wxParticles(t,wx,groundY){
     // Snow in three depths, far fewer flakes than before (Sisi: "looks weird", it was a screen full of white squares):
     // far flakes are faint single pixels that fall slowly, nearer ones brighter and faster, the nearest few are a
     // small soft plus. Each flake sways on its own gentle curve, so they drift instead of jittering.
-    const f=snowFlakes();
-    for(const s of f){const y=Math.floor((s.y+t*s.sp)%(H+20))-10,x=Math.floor(((s.x+t*s.wind+Math.sin(t*s.fq+s.ph)*s.sw)%(W+20)+(W+20))%(W+20))-10;
-      if(s.l===0){g.globalAlpha=.5;R(x,y,1,1,'#e6edf8');}
-      else if(s.l===1){g.globalAlpha=.85;R(x,y,1,1,'#f5f8ff');}
-      else{g.globalAlpha=.4;R(x-1,y,3,1,'#ffffff');R(x,y-1,1,3,'#ffffff');g.globalAlpha=.9;R(x,y,1,1,'#ffffff');}}
-    g.globalAlpha=1;
+    drawFlakes(t,1,1);
   }
+}
+// every step-th flake, falling at speed k (December's light snowfall uses a few slow ones, near only: the faint far
+// ones vanish against the snow and the pale sky)
+function drawFlakes(t,step,k,near){const f=snowFlakes();
+  for(let i=0;i<f.length;i+=step){const s=f[i];if(near&&s.l===0)continue;const y=Math.floor((s.y+t*s.sp*k)%(H+20))-10,x=Math.floor(((s.x+t*s.wind*k+Math.sin(t*s.fq+s.ph)*s.sw)%(W+20)+(W+20))%(W+20))-10;
+    if(s.l===0){g.globalAlpha=.5;R(x,y,1,1,'#e6edf8');}
+    else if(s.l===1){g.globalAlpha=.85;R(x,y,1,1,'#f5f8ff');}
+    else{g.globalAlpha=.4;R(x-1,y,3,1,'#ffffff');R(x,y-1,1,3,'#ffffff');g.globalAlpha=.9;R(x,y,1,1,'#ffffff');}}
+  g.globalAlpha=1;
 }
 function wxTint(t,wx){
   if(wx.grey>0){g.globalCompositeOperation='multiply';g.globalAlpha=.16;g.fillStyle='#b6bccb';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}

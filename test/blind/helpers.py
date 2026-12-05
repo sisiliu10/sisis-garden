@@ -26,11 +26,13 @@ def uid(tag):
 
 
 class Ctx:
-    def __init__(self, pw, device, code=2, temp=4.2, frozen_clock=False):
+    def __init__(self, pw, device, code=2, temp=4.2, frozen_clock=False, season="none"):
         self.mobile = device is PHONE
         self.browser = pw.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])   # a pretend camera for the photo booth
         self.context = self.browser.new_context(**device)
         self.context.set_default_timeout(10000)
+        # the garden has snow in December; journeys pick the season so they don't depend on the date ('winter', 'none', None = date)
+        if season: self.context.add_init_script("try{localStorage.setItem('garden-season','%s')}catch(e){}" % season)
         self.pg = self.context.new_page()
         self.t0 = datetime.datetime.now()
         if frozen_clock:  # wall clock (Date) fixed from the start so we can later jump days ahead
@@ -163,6 +165,14 @@ def wait_text(pg, pattern, timeout=6000):
         if m: return m
         pg.wait_for_timeout(150)
     return None
+
+
+def snow_white(pg, clip):
+    """Fraction of bluish-white pixels (snow) in the clip."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB")
+    px = list(im.getdata())
+    return sum(1 for r, g, b in px if r > 222 and g > 228 and b > 236 and b >= r) / len(px)
 
 
 def moving_pixels(pg, clip, n=3):

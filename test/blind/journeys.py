@@ -1262,6 +1262,28 @@ def cafe(pw, chk, device):
         c.close()
 
 
+def winter(pw, chk, device):
+    # December: snow drifts on the grass, snow on the hedges and the cottage roof, and a light snowfall (Sisi, 4 Dec 2026)
+    clip = dict(x=20, y=430, width=340, height=260)
+    white, moving = {}, {}
+    for season in ("none", "winter"):
+        c = Ctx(pw, device, season=season); pg = c.pg
+        try:
+            c.enter(); pg.wait_for_timeout(1500)
+            white[season] = snow_white(pg, clip)
+            # the light snowfall is easiest to see against the sky (on the grass, white falls on white)
+            sky = dict(x=10, y=40, width=370, height=75) if c.mobile else dict(x=20, y=80, width=560, height=50)
+            moving[season] = moving_pixels(pg, sky, n=5)
+            if season == "winter":
+                c.menu()
+                chk("the map opens over the snowy garden", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000))
+        finally:
+            c.close()
+    chk("in December there are white snow drifts on the grass", white["winter"] > 0.06 and white["winter"] > white["none"] + 0.05, str(white))
+    chk("the rest of the year the grass stays green", white["none"] < 0.03, str(white))
+    chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1311,4 +1333,6 @@ JOURNEYS = [
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
     ("P cafe", cafe, PHONE),
+    ("D winter", winter, DESKTOP),
+    ("P winter", winter, PHONE),
 ]
