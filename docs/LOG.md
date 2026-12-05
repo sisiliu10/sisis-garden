@@ -2,6 +2,43 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026, später (CrazyGames-Version und die Tipps aus dem Thread)
+- Sisi: „Implement tips. Launch on CrazyGames“ (Thread eines Entwicklers: auf CrazyGames starten, messen wo Spieler
+  aufhören, Spieler das nächste Update wählen lassen, Belohnungs- und Pausen-Werbung).
+- CrazyGames-Version: `build.py` baut zusätzlich `dist/crazygames/` und `dist/crazygames.zip` (ca. 0,6 MB, wird nicht
+  committet). `src/solo.js` ersetzt Supabase: kein Login (CrazyGames verbietet fremde Logins), der Garten liegt im
+  Data-Modul von CrazyGames (mit CrazyGames-Konto auf jedem Gerät, als Gast im Browser). Man spielt allein: ohne Freunde,
+  Chat, Besucher, Café Moss und eigene Quiz-Themen. Der Name kommt vom CrazyGames-Konto (sonst ein Gartenname), ein Tipp
+  führt in den Garten. Schriften im Paket, keine Update-Prüfung, kein Homescreen-App-Teil. Das Spiel meldet dem Portal
+  Laden fertig, Spielen an/aus (jedes Panel ist eine Pause) und hört auf dessen Stummschaltung.
+- Werbung (nur über das CrazyGames-SDK, `GARDEN_ADS` steht auf false, CrazyGames schaltet sie im Basic Launch ohnehin
+  ab): kurze Pausen-Werbung höchstens beim „Again“ nach einer Arcade-Runde oder einem Quiz; im Laden „Free coins for a
+  short video“ (+25, höchstens alle 10 Minuten und 6 am Tag, mit Video-Zeichen, oben im Laden). Ton aus, während sie läuft.
+- Spieler-Signale (beide Versionen), neue Server-Funktion `play` (ohne Konto, ohne Kennung, mit `--no-verify-jwt`
+  zu deployen): jeder neue Spieler meldet jeden Schritt einmal (geöffnet, Avatar, gelaufen, Projekt, gegossen, Häuschen,
+  Karte, ein Ort, Fisch, Münze, 3/10/30 Minuten, am nächsten Tag zurück, später zurück, nach einer Woche). Gezählt pro Tag,
+  Web oder CrazyGames, Handy oder Computer. Abstimmung im Ideen-Panel „What should grow next?“ (Haustier, Kino, mehr
+  Arcade, Kochen). Ideen aus der Portal-Version gehen nur an die Gärtnerin (admin.html). admin.html zeigt den Trichter,
+  den größten Abbruch, die Abstimmung und die Ideen. Das Team liest die Zahlen täglich (`?stats=1`, nur Zählungen) und
+  arbeitet zuerst am Schritt mit dem größten Abbruch (PLAYBOOK, Team-Aufgabe erweitert).
+- Nebenbei: der Avatar-Bildschirm passt in die kleinste CrazyGames-Fläche (821x462, der Knopf bleibt sichtbar); der
+  Gartenname oben wird nie halb abgeschnitten (er wartet, bis man wieder oben ist).
+- Listing-Material: `tools/cg_media.py` rendert aus dem echten Spiel drei Cover (1920x1080, 800x1200, 800x800) und zwei
+  18-Sekunden-Videos (quer und hoch: Garten, Liane im Wald, Arcade-Halle) aus einem Beispielgarten. Text, Steuerung und
+  Schritte in `docs/CRAZYGAMES.md`.
+- Vera (3 Runden, jeweils frisch, nur Screenshots): Gratis-Münzen-Zeile „ship“ (Runde 1 und 3). Abstimmung: Knöpfe mit
+  hartem Schatten statt Eingabefeld-Look, Anteile als 4-px-Balken unten (Schrift auf Papier), Summe immer 100 %, „your vote“
+  als Marke, kürzere Texte, kein zweiter Close-Knopf, passt in 821x462. Avatar-Bildschirm: Knöpfe und Gartenname warten
+  hinter dem Panel, zufälliges Oberteil nie in Hautfarbe, kleine breite Fenster (821x462) zeichnen 2x statt 1x, die Ansicht
+  ruht oben, solange man im oberen Teil steht (Gartenname sichtbar). Cover: Titel in Silkscreen auf ganzen Pixeln auf freiem
+  Himmel, kein Baumhaus dahinter, keine leuchtenden Pflanzen, keine Ballon- und Lolli-Pflanze, nichts am Rand abgeschnitten,
+  das breite Cover näher dran. Nach Runde 3 umgesetzt, aber nicht noch einmal geprüft (höchstens 3 Runden). Ihre Notizen zu
+  älteren Dingen (Konfetti-Punkte im Rasen, „↓“ auf dem Handy, winziges MAP...) stehen im Backlog.
+- Tests: neue Reisen „signals“ und „portal“ (mit Ersatz-SDK). Der Winter-Test legt jetzt die Tageszeit fest (nach 16 Uhr
+  ist der Schnee in der Dämmerung grau und der Test schlug fehl).
+- Offen für Sisi: `supabase functions deploy play --no-verify-jwt`; Entwicklerkonto bei CrazyGames anlegen und die Zip
+  hochladen.
+
 ## 5. Dez 2026, Nachmittag (Fehler: schwarzer Garten mit Schlieren; Winter als Schneedecke; Vera)
 - Fehler (Sisi, iPhone: Garten schwarz, Figuren ziehen Schlieren): iOS wirft unter Speicherdruck die Bilder von Leinwänden weg, ohne Bescheid zu sagen. Der vorgezeichnete Garten war dann leer, und weil das Bild nicht vor jedem Bild neu gelöscht wurde, blieben Spuren stehen. Jetzt: jedes Bild beginnt mit einer grünen Fläche; alle 3 Sekunden, beim Zurückkommen in den Tab und bei `contextrestored` prüft das Spiel, ob der Hintergrund noch da ist, und zeichnet ihn neu (`bgLost`/`bgHeal`). Der Wald heilt sich genauso (`wdHeal`). Ursache des Drucks: der Wald hatte 1554 kleine Leinwände (jede Baum-Variante, jede Nacht-Stufe); jetzt 421 (23 MB), Größen gerundet, alte Nacht-Stufen werden weggeräumt.
 - Winter (Sisi: „Was sind diese Punkte“, „EG THIS DOESNT“): die Schneeflecken lasen sich wie Wolken. Vera hat drei Varianten verglichen (alt, Flecken mit Gras, ganze Schneedecke) und die Schneedecke gewählt: im Dezember liegt die Wiese ganz unter Schnee, wenige Grashalme schauen durch, keine Blumen-Punkte. Die Pflanzennamen sind auf Schnee dunkel (weiße Schrift verschwand).

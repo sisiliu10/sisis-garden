@@ -52,6 +52,15 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Every feature should feed the loop: water regularly, visit friends, play together.
+- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
+  `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers. Read the new players' steps
+  (web and CrazyGames, phone and computer): the step where the most players stop is today's best candidate, ahead of
+  your own ideas. Write the numbers and the biggest drop into "Heute". Fix one drop at a time and compare the next days.
+- The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
+  good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
+  options from the backlog, written for players.
+- The CrazyGames version (`dist/crazygames.zip`) is uploaded by Sisi, not by you: when something worth it shipped, say
+  in "Heute" that a new portal build is ready. Anything new that needs an account or other players: hide it there.
 
 ## Building
 - All game files are concatenated into one script: names are global. Prefix a module's names (`wd`, `WD_` in the

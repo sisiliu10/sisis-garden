@@ -284,6 +284,7 @@ function renderShop(){
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='128px';pv.style.height='72px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});
   });
+  const ad=adCoinsRow();if(ad)box.prepend(ad);   // always in the same place: right under the wallet
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;

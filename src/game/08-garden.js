@@ -350,7 +350,11 @@ function buildCreator(){
 }
 const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
-function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';}creator.classList.add('show');}
+function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
+// portal build: the CrazyGames name of a signed-in player (without its #tag), otherwise a garden name; both can be changed
+const SOLO_NAMES=['Fern','Clover','Juniper','Basil','Willow','Hazel','Maple','Sage','Poppy','Moss','Rowan','Ivy','Olive','Pip','Bramble','Daisy'];
+async function soloName(){let u=null;try{u=PLAT&&await PLAT.user();}catch(e){}const n=u&&String(u.username||'').split('.')[0].replace(/[^\w\- ]/g,'').trim().slice(0,14);
+  return n||SOLO_NAMES[Math.floor(Math.random()*SOLO_NAMES.length)];}
 function closeCreator(){
   if(loadFailed){try{Sfx.err();}catch(e){}toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
   const m=me(),typed=(nm.value||'').trim().slice(0,14);
@@ -371,7 +375,10 @@ function showHomeHint(){const b=document.getElementById('bHome');if(!visiting||!
   const r=b.getBoundingClientRect(),up=r.top>innerHeight/2;homeHint.classList.toggle('up',up);homeHint.style.left=Math.max(6,r.left)+'px';homeHint.style.top=(up?Math.max(6,r.top-10-(homeHint.offsetHeight||60)):(r.bottom+10))+'px';
   homeHint.classList.add('show');b.classList.add('nudge');setTimeout(()=>hideHomeHint(false),12000);}
 addEventListener('resize',()=>hideHomeHint(false));
-document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
+// a random top never in (almost) the skin's colour: a peach top on light skin read as no top at all (Vera, 5 Dec 2026)
+function lookApart(l){const rgb=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),d=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);};
+  for(let k=0;k<12&&d(l.skin,l.top)<90;k++)l.top=pick(OPT.top);}
+document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));lookApart(me().look);buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
 document.getElementById('done').onclick=closeCreator;
 const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};

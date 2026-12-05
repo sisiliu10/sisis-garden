@@ -57,6 +57,16 @@
   .rep q{display:block;margin-top:4px;font-style:normal;quotes:none;background:#f4efe2;padding:4px 8px;word-break:break-word}
   .rep p{margin:4px 0 0;word-break:break-word}
   .rep button{font:inherit;font-size:14px;padding:4px 10px;border:2px solid #2a2430;background:#fff;cursor:pointer;white-space:nowrap}
+  .sig{margin-bottom:14px}
+  .sigh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sigtabs button{font:inherit;font-size:13px;padding:2px 8px;border:2px solid #2a2430;background:#fff;cursor:pointer;margin-left:4px}
+  .sigtabs button.on{background:#2a2430;color:#fffdf6}
+  .fun{display:grid;grid-template-columns:minmax(110px,180px) 1fr 70px;gap:4px 10px;align-items:center;font-size:14px;margin-top:8px}
+  .fun .fb{height:12px;background:#efe9dc;position:relative}.fun .fb i{position:absolute;left:0;top:0;bottom:0;background:#7fb069}
+  .fun .fn{text-align:right;font-family:Silkscreen,monospace;font-size:12px}
+  .fun .fb.drop i{background:#e0875f}
+  .idl{margin-top:6px}.idl div{border-top:1px solid #e6dfcf;padding:7px 0;word-break:break-word}.idl div:first-child{border-top:0}
+  .idl .sub{margin-left:8px}
   @media (max-width:620px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .hidem{display:none}
@@ -75,6 +85,13 @@
       <div class="stat"><b id="sWeek">0</b><span>active in the last 7 days</span></div>
       <div class="stat"><b id="sDay">0</b><span>active in the last 24 hours</span></div>
       <div class="stat"><b id="sProj">0</b><span>projects planted</span></div>
+    </div>
+    <div class="card sig" id="sig" hidden>
+      <div class="sigh"><h2 class="rh">New players, last 14 days</h2><span class="sigtabs" id="sigTabs"></span></div>
+      <div class="fun" id="fun"></div>
+      <p class="note">How many new players reached each step (each player counts once per step, no names or ids). Orange marks the biggest drop.</p>
+      <h2 class="rh" style="margin-top:16px">Vote: what should grow next?</h2><div class="fun" id="votes"></div>
+      <h2 class="rh" style="margin-top:16px">Ideas from players</h2><div class="idl" id="ideas"></div>
     </div>
     <div class="card reps" id="reps" hidden><h2 class="rh">Reports</h2><div id="repList"></div><p class="note">Within 24 hours: look at it, then remove what was written and, if needed, delete the account in Supabase (Authentication, Users).</p></div>
     <div class="card">
@@ -251,6 +268,42 @@
     $('sProj').textContent = list.reduce((a, g) => a + g.projects, 0);
     msg.hidden = true; $('app').hidden = false; draw();
   }
+  // players' signals (the `play` function): new players per step, the vote, ideas (Sisi, 5 Dec 2026)
+  const STEP_N = { open: 'Opened the game', name: 'Made an avatar', move: 'Walked', plant: 'Has a project', water: 'Watered', cottage: 'Went into the cottage', map: 'Opened the map',
+    place: 'Visited a place', fish: 'Caught a fish', coin: 'Got a coin', min3: 'Played 3 minutes', min10: 'Played 10 minutes', min30: 'Played 30 minutes', d1: 'Came back the next day', back: 'Came back another day', d7: 'Back after a week' };
+  const VOTE_N = { pets: 'A pet for your garden', cinema: 'The cinema on the map', arcade: 'More arcade games', cook: 'Cooking what you grow' };
+  let sigTab = 'all', sigData = null;
+  function bars(box, rows, top, mark, pctAll) {
+    box.textContent = '';
+    rows.forEach(([lab, n], i) => {
+      const l = document.createElement('span'); l.textContent = lab;
+      const b = document.createElement('span'); b.className = 'fb' + (i === mark ? ' drop' : ''); const f = document.createElement('i');
+      f.style.width = (top ? Math.min(100, Math.round(n * 100 / top)) : 0) + '%'; b.appendChild(f);
+      const v = document.createElement('span'); v.className = 'fn'; v.textContent = n + (top && (i || pctAll) ? ' ' + Math.round(n * 100 / top) + '%' : '');
+      box.append(l, b, v);
+    });
+  }
+  function drawSig() {
+    if (!sigData) return; $('sig').hidden = false;
+    const tabs = $('sigTabs'); tabs.textContent = '';
+    [['all', 'All'], ['web', 'Web'], ['cg', 'CrazyGames']].forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.className = sigTab === k ? 'on' : ''; b.onclick = () => { sigTab = k; drawSig(); }; tabs.appendChild(b); });
+    const tot = {}; Object.values(sigData.days || {}).forEach(dd => Object.entries(dd).forEach(([p, byD]) => { if (sigTab !== 'all' && p !== sigTab) return;
+      Object.values(byD).forEach(st => Object.entries(st).forEach(([s, n]) => { tot[s] = (tot[s] || 0) + (Number(n) || 0); })); }));
+    const steps = (sigData.steps || Object.keys(STEP_N)).filter(s => s in STEP_N), top = tot.open || 0, rows = steps.map(s => [STEP_N[s], tot[s] || 0]);
+    let mark = -1, worst = 0; rows.forEach((r, i) => { if (i && i < 8) { const d = rows[i - 1][1] - r[1]; if (d > worst) { worst = d; mark = i; } } });
+    bars($('fun'), rows, top, mark);
+    const v = (sigData.votes || {}).r1 || {}, vs = Object.keys(VOTE_N).map(k => [VOTE_N[k], Number(v[k]) || 0]), vt = vs.reduce((a, r) => a + r[1], 0);
+    bars($('votes'), vs, vt, -1, true);
+  }
+  async function loadSig() {
+    try { const r = await fetch(CFG.url + '/functions/v1/play?stats=1'); if (r.ok) { sigData = await r.json(); drawSig(); } } catch (e) {}
+    try { const { data: idr } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/ideas/%').order('path', { ascending: false }).limit(200);
+      const box = $('ideas'); box.textContent = ''; const L = (idr || []).filter(r => r.data && r.data.text);
+      if (!L.length) { box.appendChild(line('dim', 'No ideas yet.')); } else $('sig').hidden = false;
+      L.forEach(r => { const d = document.createElement('div'); d.textContent = r.data.text; d.appendChild(line('sub', (r.data.p === 'cg' ? 'CrazyGames' : 'Web') + ', ' + exact(r.data.t))); box.appendChild(d); });
+    } catch (e) {}
+  }
+  loadSig();
   // who has the game open right now: the lobby every player joins (only listening, this page does not show up there)
   try { const ch = sb.channel('garden-lobby', { config: { presence: { key: 'admin-' + Math.random().toString(36).slice(2) } } });
     const upd = () => { const s = new Set(); Object.values(ch.presenceState() || {}).forEach(ms => (ms || []).forEach(m => { if (m && m.u) s.add(m.u); }));

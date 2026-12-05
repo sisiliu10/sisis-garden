@@ -1,5 +1,7 @@
 /* ================= config ================= */
 const CW=240, CH=352;
+// the portal build (CrazyGames, src/solo.js): you play alone, without an account; window.__plat talks to the portal
+const SOLO=!!window.__solo, PLAT=window.__plat||null;
 const DAY=86400000, DECAY_MS=7*DAY, LOG_MAX=60;
 const STAGE_NAMES=['Seed','Sprout','Sapling','Budding','In bloom'];
 const KINDS=['tree','sunflower','lantern','plum','tea','bamboo','beet','toadstool','lollipop','cloud','balloon','flytrap','crystal','star'];
@@ -355,6 +357,9 @@ function resize(){
   // much too small, take the nearest one; the world scrolls, so a few rows cut at the top or bottom are fine, as long as
   // the width still fits. The cottage uses the very same scale.
   if(!pxExact){const kr2=Math.max(1,Math.round(f));k=(SB.w*kr2<=vw*dpr0+6*kr2)?kr2:Math.max(1,Math.floor(f));pxExact=true;}
+  // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
+  // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
+  if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;

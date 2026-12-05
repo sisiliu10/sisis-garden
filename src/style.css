@@ -750,7 +750,7 @@
 /* ideas */
 .ideab{margin:4px 0 10px}
 #ideasM .ideap{max-height:min(88vh,760px);overflow:auto}
-.ideaf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ideaf textarea{margin:0;width:100%;resize:vertical;font:inherit;font-size:16px}
+.ideaf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ideaf textarea{margin:0;width:100%;resize:none;font:inherit;font-size:16px}
 .ideaf .btn{align-self:flex-start}
 .idealist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .idea{background:#fff;border:2px solid var(--ink);padding:9px 11px}
@@ -1504,3 +1504,43 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 /* on the winter snow the plant names are dark letters with a light edge (white letters vanished on white) */
 .snow .label{color:#2f5f2a;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}
 
+/* the portal build (CrazyGames, src/solo.js): no account, so nothing that needs other players */
+.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin,.solo #bKeeper,.solo .hsafe{display:none!important}
+/* the shop's free coins for a video (portal only, when ads are on) */
+.shad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;background:#fff6d8;border:2px solid var(--ink);padding:8px 10px}
+.shad .n{font-size:14px;line-height:1.2}
+.shadb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.shadb svg{width:14px;height:11px;fill:currentColor}
+/* the vote on what the gardeners build next (Ideas panel) */
+.votebox{margin:2px 0 14px}.votebox[hidden]{display:none}
+.votebox .vq{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.votebox .vo{display:flex;flex-direction:column;gap:6px}
+.vopt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.2;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:9px 11px;cursor:pointer;overflow:hidden}
+.vopt:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
+.vopt:disabled{cursor:default;box-shadow:none;background:#fff}
+.vopt i{position:absolute;left:0;bottom:0;height:4px;background:#7f9a72;z-index:0}   /* the share: a bar along the bottom, the label stays on plain paper */
+.vopt span,.vopt b{position:relative;z-index:1}.vopt b{font-weight:400;font-family:PxNum,"Pixelify Sans",sans-serif}
+.vopt .vme{font-style:normal;font-size:12px;margin-left:8px;padding:1px 5px;background:var(--ink);color:#fffdf7;white-space:nowrap}
+.votebox .vnote{font-size:13px;line-height:1.35;opacity:.7;margin-top:7px}
+/* short screens (landscape phone, the smallest CrazyGames frame 821x462): the way into the garden stays in view */
+@media (max-height:560px){
+  #creator .pfoot{position:sticky;bottom:-18px;margin:10px -18px -18px;padding:8px 18px 12px;background:#fbf4e4;border-top:2px solid #ead9b8;z-index:2;box-shadow:inset 4px 0 0 #f1e3c6,inset -4px 0 0 #f1e3c6,inset 0 -4px 0 #f1e3c6}
+  .wardrobe #prev{width:104px;height:184px}
+  .wardrobe .pv{width:112px}
+}
+#title.cut{visibility:hidden}
+@media (max-height:560px){.wardrobe .pv{width:auto}#rnd{white-space:nowrap}}
+/* while the avatar is made, the buttons and the garden's name wait (they peeked out around the panel on short screens) */
+body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
+/* the Ideas panel: the × closes it, no second Close button */
+#ideasM .pfoot{display:none}
+/* in a short window (821x462) everything fits without scrolling */
+@media (max-height:560px){
+  body:has(.modal.show) .hud{visibility:hidden}
+  #ideasM .ideap{padding-top:12px;padding-bottom:12px}
+  .ideaf{flex-direction:row;align-items:stretch;margin-top:6px}
+  .ideaf textarea{height:46px;min-height:0;flex:1}
+  .ideaf .btn{align-self:stretch}
+  .vopt{padding:5px 10px}
+  .votebox{margin-bottom:6px}.votebox .vo{gap:5px}.votebox .vq{margin-bottom:6px}
+}

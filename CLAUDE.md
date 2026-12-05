@@ -19,7 +19,12 @@ Idea Island with boats to small islands (Thought Experiments, Economics), and gr
 Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS at INWX: CNAME garden → sisiliu10.github.io). Data and login: Supabase. Email: Resend.
 
 ## Architecture
-- `index.html` is built. Never edit it by hand. `python3 build.py` builds `index.html` and `version.txt`.
+- `index.html` is built. Never edit it by hand. `python3 build.py` builds `index.html` and `version.txt`, and the
+  CrazyGames version in `dist/crazygames/` + `dist/crazygames.zip` (not committed; see `docs/CRAZYGAMES.md`).
+- CrazyGames version (Sisi, 5 Dec 2026): `src/solo.js` stands in for Supabase (no login, the garden saved in the
+  CrazyGames Data module or the browser), `SOLO` and `PLAT` in the game. Anything that needs an account or other
+  players is hidden there (`.solo` CSS, `if(!SOLO)`), or must work alone. Ads only through `PLAT`, off until
+  `GARDEN_ADS` is true in `build.py` (CrazyGames' full launch). New portal builds are uploaded by Sisi.
 - `src/page.html` markup, `src/style.css`, `src/bridge.js` (login, saving, live sync, update check),
   `src/game/*.js` concatenated in the order of `src/game/order.json` into one script (shared globals).
 - One canvas, logical pixels, `S` = scale. Helpers: `R`, `disc`, `ell`, `shade`, `mix`, `rng`.
@@ -59,6 +64,12 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   live in `data/users/<uid>/npc/ida`, readable by that player only; "What she remembers" shows them, "Forget me" empties
   them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month for everyone
   (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Needs the ANTHROPIC_API_KEY secret and a redeploy.
+- `functions/play` (deployed with `--no-verify-jwt`, Sisi asked for it 5 Dec 2026, CrazyGames tips): players' signals
+  without an account and without any id: the steps each new player reached (counted per day, web or CrazyGames,
+  phone or computer), the vote "What should grow next?", and ideas from portal players (stored in
+  `data/users/<OWNER>/ideas/...`, keeper only, on admin.html). No IP or name is stored. `?stats=1` gives the totals
+  (counts only) to anyone, so the team can read them every day. The CrazyGames build loads the CrazyGames SDK
+  (sdk.crazygames.com); nothing else about the player goes anywhere new.
 - `functions/doodle-title` is not part of the game: it serves Sisi's site sisi-liu.de. A doodle drawn there (small JPEG,
   nothing else) goes to Qwen (open-source, Alibaba) via OpenRouter's free `:free` endpoints, backup Gemini free tier, for a short
   gallery title. Never a paid API; the site waits at most 2 s. Only sisi-liu.de may call it, deployed with

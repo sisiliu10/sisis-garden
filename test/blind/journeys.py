@@ -1269,6 +1269,8 @@ def winter(pw, chk, device):
     white, moving = {}, {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
+        # daylight: at dusk the whole garden is tinted and the snow is no longer white (the test failed after 4 pm in December)
+        c.context.add_init_script("try{localStorage.setItem('garden-hour','13')}catch(e){}")
         try:
             c.enter(); pg.wait_for_timeout(1500)
             white[season] = snow_white(pg, clip)
@@ -1338,4 +1340,93 @@ JOURNEYS = [
     ("P cafe", cafe, PHONE),
     ("D winter", winter, DESKTOP),
     ("P winter", winter, PHONE),
+]
+
+
+def signals(pw, chk, device):
+    # players' signals (CrazyGames tips, Sisi 5 Dec 2026): a new player sends each step once (no id), and the Ideas panel
+    # has a vote on what the gardeners build next; the totals come from the `play` function
+    c = Ctx(pw, device); pg = c.pg
+    fn = lambda: pg.evaluate("()=>window.__fn||[]")
+    try:
+        c.enter()
+        chk("a new player counts 'opened' and 'made an avatar', each once",
+            wait_text_fn(pg, lambda: {"open", "name"} <= set(fn()), 8000) and fn().count("open") == 1, str(fn()))
+        c.point(*( (200, 600) if c.mobile else (700, 600) ))
+        chk("walking counts 'walked'", wait_text_fn(pg, lambda: "move" in fn(), 8000), str(fn()))
+        pg.evaluate("()=>{window.__playStats={votes:{r1:{pets:3,cinema:1}}}}")
+        c.press(c.btn("?")); c.press(c.btn("Suggest a feature"))
+        opts = pg.locator(".vopt")
+        chk("the Ideas panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
+        c.press(opts.nth(1))
+        chk("one tap is your vote: it goes out with the round and the choice", pg.evaluate("()=>window.__votes||[]") == [["r1", "cinema"]], str(pg.evaluate("()=>window.__votes||[]")))
+        t = pg.locator("#voteBox").inner_text()
+        chk("after voting everyone's share shows (and you can't vote twice)", "%" in t and opts.nth(0).is_disabled(), t)
+        sent = set(fn())
+        chk("only known step names are sent, nothing else", sent <= {"open","name","move","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
+    finally:
+        c.close()
+
+
+CG_STUB = r"""window.__cg={calls:[],store:{}};const L=n=>()=>{window.__cg.calls.push(n)};
+window.CrazyGames={SDK:{environment:'crazygames',init:async()=>{window.__cg.calls.push('init')},
+ game:{loadingStart:L('loadingStart'),loadingStop:L('loadingStop'),gameplayStart:L('gameplayStart'),gameplayStop:L('gameplayStop'),happytime:L('happytime'),settings:{muteAudio:false,disableChat:false},addSettingsChangeListener(f){window.__cg.set=f}},
+ data:{getItem:k=>localStorage.getItem('cgstub-'+k),setItem:(k,v)=>{localStorage.setItem('cgstub-'+k,v);window.__cg.calls.push('setItem')},removeItem(){},clear(){}},
+ ad:{requestAd:(t,cb)=>{window.__cg.calls.push('ad:'+t);setTimeout(()=>{cb.adStarted&&cb.adStarted();setTimeout(()=>cb.adFinished&&cb.adFinished(),300)},100)},hasAdblock:async()=>false},
+ user:{getUser:async()=>({username:'MossyFrog.AB12',profilePictureUrl:''}),systemInfo:{device:{type:'desktop'}},addAuthListener(){}}}};"""
+
+
+def portal(pw, chk, device):
+    # the CrazyGames build (dist/crazygames, src/solo.js): no login, the garden saved through the portal, nothing that needs
+    # other players; the portal hears when play starts and stops; ads only when switched on (here: on, with a stand-in SDK)
+    c = Ctx(pw, device); pg = c.pg
+    sent = []
+    pg.route("**/sdk.crazygames.com/**", lambda r: r.fulfill(status=200, body=CG_STUB, headers={"content-type": "text/javascript"}))
+    pg.route("**/functions/v1/play**", lambda r: (sent.append(r.request.post_data or ""), r.fulfill(status=200, body='{"ok":true}', headers={"content-type": "application/json", "access-control-allow-origin": "*"})))
+    def ads_on(r):
+        resp = r.fetch(); r.fulfill(response=resp, body=resp.text().replace("window.GARDEN_ADS=false", "window.GARDEN_ADS=true"))
+    pg.route("**/cg/", ads_on)
+    calls = lambda: pg.evaluate("()=>window.__cg?window.__cg.calls:[]")
+    try:
+        pg.goto(BASE.split("?")[0].rstrip("/") + "/cg/")
+        box = pg.get_by_placeholder("Your name")
+        chk("no login screen: straight to the avatar", wait_seen(pg, box, 10000) and not seen(pg.locator("#gate:not([hidden])")))
+        chk("the name is already there (the CrazyGames name without its tag), so one tap leads in", wait_text_fn(pg, lambda: box.input_value() == "MossyFrog", 5000), box.input_value())
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
+        chk("one tap and you are in your own garden", not seen(box) and "MossyFrog" in c.text() and not seen(pg.get_by_text("you are visiting")))
+        cl = calls()
+        chk("the portal hears: loading done, play started", "loadingStop" in cl and "gameplayStart" in cl, str(cl))
+        chk("nothing that needs other players: no Friends, no chat, no who-is-here", not seen(c.btn("Friends")) and not seen(pg.locator("#chatbar")) and not seen(pg.locator("#chatBtn")) and not seen(pg.locator("#live")))
+        c.press(c.btn("?"))
+        chk("a panel is a break: the portal hears play stopped", wait_text_fn(pg, lambda: calls()[-1] == "gameplayStop", 4000), str(calls()[-4:]))
+        chk("no sign-out and no writing to the keeper in the portal", not seen(c.btn("Sign out")) and not seen(c.btn("Write to the garden keeper")))
+        pg.keyboard.press("Escape"); c.press(c.btn("Got it")) if seen(c.btn("Got it")) else None
+        chk("closing it: play goes on", wait_text_fn(pg, lambda: calls()[-1] == "gameplayStart", 4000), str(calls()[-4:]))
+        c.menu()
+        chk("the map has no Café (Ida needs the AI server and an account)", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000) and pg.locator(".wml", has_text="Café").count() == 0)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+        if seen(pg.locator("#wmM.show")): c.press(pg.locator("#wmM .gclose, #wmM button:has-text('Close')").first)
+        c.press(pg.locator("#coins"))
+        row = pg.locator(".shad")
+        chk("the shop offers free coins for a video, marked with a video icon", wait_seen(pg, row, 4000) and row.locator("svg").count() == 1, row.inner_text() if row.count() else "")
+        n0 = int(pg.locator("#coinN").inner_text())
+        c.press(row.locator("button"))
+        chk("the video plays (a rewarded ad) and then the coins come", wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text()) == n0 + 25, 5000) and "ad:rewarded" in calls(), pg.locator("#coinN").inner_text())
+        chk("right after, the button waits (not again and again)", wait_text_fn(pg, lambda: row.locator("button").is_disabled(), 3000))
+        pg.wait_for_timeout(1200)
+        chk("the garden is saved through the portal", "setItem" in calls())
+        pg.reload(); pg.wait_for_timeout(5000)
+        chk("after reloading: the same garden, no avatar to make again", not seen(pg.get_by_placeholder("Your name")) and "MossyFrog" in c.text())
+        pg.wait_for_timeout(3000)
+        body = " ".join(sent)
+        chk("the play counter got steps from the portal, and no name or id", '"p":"cg"' in body and '"open"' in body and "MossyFrog" not in body and "solo-" not in body, body[:200])
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D signals", signals, DESKTOP),
+    ("P signals", signals, PHONE),
+    ("D portal", portal, DESKTOP),
+    ("P portal", portal, PHONE),
 ]

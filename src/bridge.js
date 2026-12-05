@@ -5,6 +5,8 @@
   const $ = id => document.getElementById(id);
   const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
+  // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
+  const SOLO = !!window.__solo;
   const showGate = (msg, form) => { gate.hidden = false; gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
@@ -24,7 +26,7 @@
   // an invite link (?g=<garden id>) must survive the login round trip through the email
   try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-]{6,64}$/.test(gi)) localStorage.setItem('garden-invite', gi); } catch (e) {}
   // installable on the phone's home screen
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
   const BUILD = '__BUILD__';
@@ -44,9 +46,11 @@
       updChip.onclick = () => goNew(v);
     } catch (e) {}
   }
-  if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
-  setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
+  if (!SOLO) {
+    if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
+    setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
+  }
 
   if (!window.supabase || !CFG.url || !CFG.key || /YOUR_/.test(CFG.url + CFG.key)) {
     showGate('Setup missing: add the Supabase URL and key in config.js.', false); return;
@@ -794,6 +798,7 @@
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
     const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version __BUILD__';
+    if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
@@ -882,6 +887,27 @@
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
   gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate('Sign in with your email.', true); });
+  /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
+     the steps a new player reached (counted per day), a vote on what to build next, and an idea for the garden
+     (stored where only the keeper can read it). The test page brings its own stand-in. ---------- */
+  if (!window.__play) {
+    const PLAY_URL = CFG.url + '/functions/v1/play';
+    const dev = () => { try { const d = window.__plat && window.__plat.device(); if (d) return d === 'desktop' ? 'desk' : 'phone'; return matchMedia('(pointer: coarse)').matches ? 'phone' : 'desk'; } catch (e) { return 'desk'; } };
+    const play = async (body, keep) => {
+      try {
+        const r = await fetch(PLAY_URL, { method: 'POST', keepalive: !!keep, headers: { 'Content-Type': 'application/json', apikey: CFG.key },
+          body: JSON.stringify(Object.assign({ p: SOLO ? 'cg' : 'web', d: dev() }, body)) });
+        return r.ok ? await r.json() : { error: r.status === 429 ? 'limit' : 'net' };
+      } catch (e) { return { error: 'net' }; }
+    };
+    window.__play = {
+      ev: steps => play({ kind: 'ev', s: (steps || []).slice(0, 20) }, true),
+      vote: (id, o) => play({ kind: 'vote', id: String(id || '').slice(0, 12), o: String(o || '').slice(0, 12) }),
+      idea: text => play({ kind: 'idea', text: String(text || '').slice(0, 300) }),
+      async stats() { try { const r = await fetch(PLAY_URL + '?stats=1'); return r.ok ? await r.json() : null; } catch (e) { return null; } },
+    };
+  }
+
   gCode.addEventListener('submit', async e => {
     e.preventDefault();
     const token = gTok.value.replace(/\D/g, ''); if (token.length < 6) { gMsg.textContent = 'Type the full code from the email.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
@@ -902,7 +928,7 @@
   const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   const getTicket = () => { try { const p = JSON.parse(localStorage.getItem(HKEY) || 'null'); return p && p.h && Date.now() - p.t < 600000 ? p.h : ''; } catch (e) { return ''; } };
   const dropTicket = () => { try { localStorage.removeItem(HKEY); } catch (e) {} };
-  fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
+  if (!SOLO) fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
     const ex = (s && s.external) || {};
     $('gGoogle').hidden = !ex.google; $('gApple').hidden = !ex.apple; altOn = !!(ex.google || ex.apple);
     if (altOn && !gForm.hidden) $('gAlt').hidden = false;

@@ -102,7 +102,8 @@ function updateRest(dt,t){
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
   // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
   // so it does not drift with every step and the garden's name stays in view at the top
-  const sy=av.y+OY-camY,zt=H*.3,zb=H*.62;let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
+  // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
   camT=clamp(camT,0,Math.max(0,TH-H));
   camY+=(camT-camY)*Math.min(1,dt*5);
   active=moving?null:best;
@@ -158,7 +159,9 @@ function render(t){
   if(scene==='island'){renderIsland(t);return;}
   if(scene==='thought'){renderGx(t);return;}
   if(scene==='group'){renderGrp(t);return;}
-  const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();}
+  const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();
+    // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
+    const tt=document.getElementById('title');tt.classList.toggle('cut',camR*S>(parseFloat(tt.style.top)||0)+2);}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,0,-camR);
   clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
@@ -253,6 +256,7 @@ function start(){
   if(home) localSave();
   resize(); refreshChrome();
   if(home&&!home.created) openCreator();
+  fnStart(); if(PLAT)PLAT.start();
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);
 }
 addEventListener('resize',()=>{if(started)resize();});

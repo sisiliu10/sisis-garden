@@ -36,6 +36,9 @@ function channel(name,opts){const key=opts&&opts.config&&opts.config.presence&&o
   presenceState(){const s={};if(own)s[key]=[own];for(const k in st)s[k]=st[k];for(const k in window.__remote)s[k]=[window.__remote[k]];return s;},
   _close(){if(net){try{if(own)net.postMessage({t:'untrack',k:key});net.close();}catch(e){}net=null;}c.state='closed';},
   _sync(){fire('sync');}};return c;}
+// players' signals (the `play` function): recorded here instead of sent (funnel steps, votes, ideas)
+window.__play={ev:async s=>{(window.__fn=window.__fn||[]).push(...s);return{ok:true};},vote:async(id,o)=>{(window.__votes=window.__votes||[]).push([id,o]);return{ok:true};},
+ idea:async t=>{(window.__ideasSent=window.__ideasSent||[]).push(t);return{ok:true};},stats:async()=>window.__playStats||null};
 window.supabase={createClient(){return{
  functions:{invoke:async(name,o)=>{(window.__ai=window.__ai||[]).push(o&&o.body);if(window.__aiReply)return{data:window.__aiReply(o.body),error:null};return{data:null,error:{message:'no function'}};}},auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange(cb){window.__authCb=cb;return{data:{subscription:{unsubscribe(){}}}};},
    signInWithOAuth:async(o)=>{window.__oauth=o;return{data:{url:'https://accounts.example/'+o.provider+'?to='+encodeURIComponent(o.options.redirectTo)},error:null};},

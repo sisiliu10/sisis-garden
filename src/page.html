@@ -336,7 +336,8 @@
 <div class="modal" id="ideasM">
   <div class="panel ideap" role="dialog" aria-labelledby="ideasT">
     <h2 id="ideasT">Ideas</h2>
-    <div class="lead">What would make the garden better? Everyone can read the ideas and give a ♥ to the ones they want too.</div>
+    <div id="voteBox" class="votebox"></div>
+    <div class="lead" id="ideasLead">What would make the garden better? Everyone can read the ideas and give a ♥ to the ones they want too.</div>
     <form id="ideaF" autocomplete="off" class="ideaf"><textarea class="inp" id="ideaIn" maxlength="200" rows="3" placeholder="My idea …"></textarea><button class="btn dark" type="submit">Send idea</button></form>
     <div id="ideaList" class="idealist"></div>
     <div class="pfoot"><span></span><button class="btn" type="button" id="ideasNo">Close</button></div>
@@ -353,7 +354,7 @@
     <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
     <p><b>Coins</b> come from watering, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
     <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
-    <p><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <p class="hsafe"><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
     <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>

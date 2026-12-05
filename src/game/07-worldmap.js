@@ -17,7 +17,7 @@ const WM_PLACES=[
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Moss',x:134,y:84,at:[134,72],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
   {k:'cinema',n:'Cinema',x:128,y:126,soon:true},
-];
+].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,57]],[[148,55],[155,49],[164,41]]],WM_LAKE={x:138,y:56,rx:11,ry:5};
 let wmShore=[];

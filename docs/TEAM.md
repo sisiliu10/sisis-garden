@@ -105,8 +105,19 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - Pets that ask for meals. Impact 3, effort 3, needs Sisi.
 - Flaky under load: seesaw sit-down, the arcade wall-screen card and (5 Dec) the Sun & Rain machine in "D menu+cottage+c4" sometimes fail in the full run, never alone. Find the cause (Anna). Impact 2, effort 1.
 - Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
+- Vera's notes from the CrazyGames review (5 Dec), all long-standing looks, not changed yet: the single-pixel flower dots on
+  the lawn read as confetti on big screens and covers (needs Sisi: it is the garden's look); the plant name tag's water bar
+  reads like a health bar to a newcomer; on the phone "Skills ↓" shrinks to a bare "↓" (reads as download); the "MAP" label
+  under the map scroll is tiny on desktop; bubble-blaster bubbles vanish on the white shop card; the Ideas panel has pink
+  corner squares the other panels don't; the in-game garden title (Pixelify) is not on the whole-pixel grid. Impact 1-2,
+  effort 1 each, one per session.
+- At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
+  view that cuts nothing (Vera). Impact 1, effort 1.
 
 ### Heute (5. Dez)
+- **Shipped (later, Sisi's session):** the CrazyGames version (no login, plays alone, saved in the CrazyGames account),
+  players' signals (where new players stop, the vote "What should grow next?", ideas from the portal), ads ready but off.
+  See `docs/CRAZYGAMES.md`. Waiting for Sisi: deploy `play`, create the CrazyGames developer account, upload the zip.
 - **Shipped (afternoon, Sisi's session):** the black garden with trails on iPhone is fixed (the picture heals itself, the forest uses far fewer images); winter is now a full snow blanket with dark plant names (Vera's pick, the patches read as clouds); Vera joined as Chief of Taste.
 - **Shipped:** Winter in the garden: in December snow drifts on the grass, snowy hedges, hills, gate posts and cottage roof with icicles, and a light snowfall.
 - **Shipped (team tools):** `test/shots.py` takes screenshots of 10 places on phone and desktop with contact sheets; blind suite journeys pin the season, a new "winter" journey checks snow in December and green grass the rest of the year.

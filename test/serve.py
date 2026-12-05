@@ -13,6 +13,11 @@ boot = ("<script>(function(){var u=new URLSearchParams(location.search).get('u')
 open(OUT + '/index.html', 'w').write(page.replace('<head>', '<head>' + boot, 1))
 open(OUT + '/supabase.js', 'w').write(open(T + '/mock-supabase.js').read())
 open(OUT + '/config.js', 'w').write("window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};")
+# the CrazyGames build (python3 build.py writes dist/crazygames/) at /cg/; journeys put a stand-in portal SDK in front of it
+import shutil
+if os.path.isdir(R + '/dist/crazygames'):
+    shutil.rmtree(OUT + '/cg', ignore_errors=True); shutil.copytree(R + '/dist/crazygames', OUT + '/cg')
+    open(OUT + '/cg/config.js', 'w').write("window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};")
 port = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8766)
 if '--write-only' in sys.argv: sys.exit(print('written', OUT))
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)

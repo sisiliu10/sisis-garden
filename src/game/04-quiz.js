@@ -589,10 +589,11 @@ function qRender(force){
         const bar=el('div','qgen'),fill=el('i');fill.id='qGenBar';bar.appendChild(fill);lobby.appendChild(bar);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();
         if(g.mine){const c=el('button','qlink','Cancel');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
       if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'You':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
-      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>qStartCat(again);lobby.appendChild(go);
+      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>ended?adBreak(()=>qStartCat(again)):qStartCat(again);lobby.appendChild(go);
       const C=el('div','qchips');
       Q_CATS.forEach(([k,n])=>{if(k==='mix')return;const b=el('button','qt');b.type='button';b.style.setProperty('--bg',QCOL[k][0]);b.style.setProperty('--fg',QCOL[k][1]);const im=el('img');im.src=qIcon(k);im.alt='';b.appendChild(im);b.appendChild(el('span','',n));b.onclick=()=>qStartCat(k);C.appendChild(b);});
-      const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);
+      // own topics are written by the AI server, which needs an account (not in the portal build)
+      if(!SOLO){const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);}
       lobby.appendChild(C);
       if(qOwn){const row=el('div','row'),inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Type a topic';inp.value=v;inp.setAttribute('aria-label','Your own topic');
         const b=el('button','btn dark','Los');b.type='button';b.onclick=()=>qStartTopic(inp.value);inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});

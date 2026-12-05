@@ -101,7 +101,8 @@ function openArcade(k){
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
-function arcStart(){if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
+function arcStart(){if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
+  if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
   Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
 function arcOver(){
   if(arcG.finish){arcState='over';arcPres(true);arcG.finish();arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);return;}   // a puzzle with its own result
@@ -117,7 +118,7 @@ function arcBoardPaint(){
   const live=arcLivePeers(arcK);
   live.forEach(p=>{const li=pgEl('li','live');li.appendChild(pgEl('span','',p.n+(p.over?' (done)':' playing')));li.appendChild(pgEl('b','',String(p.s)));arcBoard.appendChild(li);});
   L.slice(0,8).forEach((r,i)=>{const li=pgEl('li',r.me?'me':'');li.appendChild(pgEl('span','',(i+1)+'. '+r.n));li.appendChild(pgEl('b','',r.s?String(r.s):'–'));arcBoard.appendChild(li);});
-  if(L.length===1&&!live.length)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
+  if(L.length===1&&!live.length&&!SOLO)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
   arcLive.textContent=live.length?'Live: '+live.map(p=>p.n+' '+p.s).join(', '):'';
 }
 setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);

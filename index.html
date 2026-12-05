@@ -766,7 +766,7 @@
 /* ideas */
 .ideab{margin:4px 0 10px}
 #ideasM .ideap{max-height:min(88vh,760px);overflow:auto}
-.ideaf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ideaf textarea{margin:0;width:100%;resize:vertical;font:inherit;font-size:16px}
+.ideaf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ideaf textarea{margin:0;width:100%;resize:none;font:inherit;font-size:16px}
 .ideaf .btn{align-self:flex-start}
 .idealist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .idea{background:#fff;border:2px solid var(--ink);padding:9px 11px}
@@ -1520,6 +1520,46 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 /* on the winter snow the plant names are dark letters with a light edge (white letters vanished on white) */
 .snow .label{color:#2f5f2a;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}
 
+/* the portal build (CrazyGames, src/solo.js): no account, so nothing that needs other players */
+.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin,.solo #bKeeper,.solo .hsafe{display:none!important}
+/* the shop's free coins for a video (portal only, when ads are on) */
+.shad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;background:#fff6d8;border:2px solid var(--ink);padding:8px 10px}
+.shad .n{font-size:14px;line-height:1.2}
+.shadb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.shadb svg{width:14px;height:11px;fill:currentColor}
+/* the vote on what the gardeners build next (Ideas panel) */
+.votebox{margin:2px 0 14px}.votebox[hidden]{display:none}
+.votebox .vq{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.votebox .vo{display:flex;flex-direction:column;gap:6px}
+.vopt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.2;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:9px 11px;cursor:pointer;overflow:hidden}
+.vopt:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
+.vopt:disabled{cursor:default;box-shadow:none;background:#fff}
+.vopt i{position:absolute;left:0;bottom:0;height:4px;background:#7f9a72;z-index:0}   /* the share: a bar along the bottom, the label stays on plain paper */
+.vopt span,.vopt b{position:relative;z-index:1}.vopt b{font-weight:400;font-family:PxNum,"Pixelify Sans",sans-serif}
+.vopt .vme{font-style:normal;font-size:12px;margin-left:8px;padding:1px 5px;background:var(--ink);color:#fffdf7;white-space:nowrap}
+.votebox .vnote{font-size:13px;line-height:1.35;opacity:.7;margin-top:7px}
+/* short screens (landscape phone, the smallest CrazyGames frame 821x462): the way into the garden stays in view */
+@media (max-height:560px){
+  #creator .pfoot{position:sticky;bottom:-18px;margin:10px -18px -18px;padding:8px 18px 12px;background:#fbf4e4;border-top:2px solid #ead9b8;z-index:2;box-shadow:inset 4px 0 0 #f1e3c6,inset -4px 0 0 #f1e3c6,inset 0 -4px 0 #f1e3c6}
+  .wardrobe #prev{width:104px;height:184px}
+  .wardrobe .pv{width:112px}
+}
+#title.cut{visibility:hidden}
+@media (max-height:560px){.wardrobe .pv{width:auto}#rnd{white-space:nowrap}}
+/* while the avatar is made, the buttons and the garden's name wait (they peeked out around the panel on short screens) */
+body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
+/* the Ideas panel: the × closes it, no second Close button */
+#ideasM .pfoot{display:none}
+/* in a short window (821x462) everything fits without scrolling */
+@media (max-height:560px){
+  body:has(.modal.show) .hud{visibility:hidden}
+  #ideasM .ideap{padding-top:12px;padding-bottom:12px}
+  .ideaf{flex-direction:row;align-items:stretch;margin-top:6px}
+  .ideaf textarea{height:46px;min-height:0;flex:1}
+  .ideaf .btn{align-self:stretch}
+  .vopt{padding:5px 10px}
+  .votebox{margin-bottom:6px}.votebox .vo{gap:5px}.votebox .vq{margin-bottom:6px}
+}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -1841,7 +1881,8 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 <div class="modal" id="ideasM">
   <div class="panel ideap" role="dialog" aria-labelledby="ideasT">
     <h2 id="ideasT">Ideas</h2>
-    <div class="lead">What would make the garden better? Everyone can read the ideas and give a ♥ to the ones they want too.</div>
+    <div id="voteBox" class="votebox"></div>
+    <div class="lead" id="ideasLead">What would make the garden better? Everyone can read the ideas and give a ♥ to the ones they want too.</div>
     <form id="ideaF" autocomplete="off" class="ideaf"><textarea class="inp" id="ideaIn" maxlength="200" rows="3" placeholder="My idea …"></textarea><button class="btn dark" type="submit">Send idea</button></form>
     <div id="ideaList" class="idealist"></div>
     <div class="pfoot"><span></span><button class="btn" type="button" id="ideasNo">Close</button></div>
@@ -1858,7 +1899,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
     <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
     <p><b>Coins</b> come from watering, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
     <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
-    <p><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <p class="hsafe"><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
     <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
@@ -1870,6 +1911,8 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 (()=>{
 /* ================= config ================= */
 const CW=240, CH=352;
+// the portal build (CrazyGames, src/solo.js): you play alone, without an account; window.__plat talks to the portal
+const SOLO=!!window.__solo, PLAT=window.__plat||null;
 const DAY=86400000, DECAY_MS=7*DAY, LOG_MAX=60;
 const STAGE_NAMES=['Seed','Sprout','Sapling','Budding','In bloom'];
 const KINDS=['tree','sunflower','lantern','plum','tea','bamboo','beet','toadstool','lollipop','cloud','balloon','flytrap','crystal','star'];
@@ -2225,6 +2268,9 @@ function resize(){
   // much too small, take the nearest one; the world scrolls, so a few rows cut at the top or bottom are fine, as long as
   // the width still fits. The cottage uses the very same scale.
   if(!pxExact){const kr2=Math.max(1,Math.round(f));k=(SB.w*kr2<=vw*dpr0+6*kr2)?kr2:Math.max(1,Math.floor(f));pxExact=true;}
+  // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
+  // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
+  if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
@@ -5957,10 +6003,11 @@ function qRender(force){
         const bar=el('div','qgen'),fill=el('i');fill.id='qGenBar';bar.appendChild(fill);lobby.appendChild(bar);const tt=el('div','qgent');tt.id='qGenT';lobby.appendChild(tt);qGenPaint();
         if(g.mine){const c=el('button','qlink','Cancel');c.type='button';c.onclick=()=>{qMine=null;qPub();qRender(true);};lobby.appendChild(c);}return;}
       if(ended&&rank.length){const R=el('ol','qrank');rank.forEach((r,i)=>{const li=el('li',i===0&&!tie&&r.s>0?'win':'');li.appendChild(el('span','',(r.p.me?'You':r.p.n)));li.appendChild(el('b','',String(r.s)));R.appendChild(li);});lobby.appendChild(R);}
-      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>qStartCat(again);lobby.appendChild(go);
+      const again=ended&&g.ck?g.ck:'mix',go=el('button','qgo',ended?'Again':'Let’s go');go.type='button';go.onclick=()=>ended?adBreak(()=>qStartCat(again)):qStartCat(again);lobby.appendChild(go);
       const C=el('div','qchips');
       Q_CATS.forEach(([k,n])=>{if(k==='mix')return;const b=el('button','qt');b.type='button';b.style.setProperty('--bg',QCOL[k][0]);b.style.setProperty('--fg',QCOL[k][1]);const im=el('img');im.src=qIcon(k);im.alt='';b.appendChild(im);b.appendChild(el('span','',n));b.onclick=()=>qStartCat(k);C.appendChild(b);});
-      const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);
+      // own topics are written by the AI server, which needs an account (not in the portal build)
+      if(!SOLO){const own=el('button','own',qOwn?'×':'Your own topic …');own.type='button';own.onclick=()=>{qOwn=!qOwn;qRender(true);};C.appendChild(own);}
       lobby.appendChild(C);
       if(qOwn){const row=el('div','row'),inp=el('input','inp');inp.maxLength=60;inp.autocomplete='off';inp.placeholder='Type a topic';inp.value=v;inp.setAttribute('aria-label','Your own topic');
         const b=el('button','btn dark','Los');b.type='button';b.onclick=()=>qStartTopic(inp.value);inp.addEventListener('keydown',e=>{if(e.key==='Enter')b.click();});
@@ -7508,7 +7555,7 @@ const WM_PLACES=[
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Moss',x:134,y:84,at:[134,72],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
   {k:'cinema',n:'Cinema',x:128,y:126,soon:true},
-];
+].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,57]],[[148,55],[155,49],[164,41]]],WM_LAKE={x:138,y:56,rx:11,ry:5};
 let wmShore=[];
@@ -9133,7 +9180,11 @@ function buildCreator(){
 }
 const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
-function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';}creator.classList.add('show');}
+function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
+// portal build: the CrazyGames name of a signed-in player (without its #tag), otherwise a garden name; both can be changed
+const SOLO_NAMES=['Fern','Clover','Juniper','Basil','Willow','Hazel','Maple','Sage','Poppy','Moss','Rowan','Ivy','Olive','Pip','Bramble','Daisy'];
+async function soloName(){let u=null;try{u=PLAT&&await PLAT.user();}catch(e){}const n=u&&String(u.username||'').split('.')[0].replace(/[^\w\- ]/g,'').trim().slice(0,14);
+  return n||SOLO_NAMES[Math.floor(Math.random()*SOLO_NAMES.length)];}
 function closeCreator(){
   if(loadFailed){try{Sfx.err();}catch(e){}toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
   const m=me(),typed=(nm.value||'').trim().slice(0,14);
@@ -9154,7 +9205,10 @@ function showHomeHint(){const b=document.getElementById('bHome');if(!visiting||!
   const r=b.getBoundingClientRect(),up=r.top>innerHeight/2;homeHint.classList.toggle('up',up);homeHint.style.left=Math.max(6,r.left)+'px';homeHint.style.top=(up?Math.max(6,r.top-10-(homeHint.offsetHeight||60)):(r.bottom+10))+'px';
   homeHint.classList.add('show');b.classList.add('nudge');setTimeout(()=>hideHomeHint(false),12000);}
 addEventListener('resize',()=>hideHomeHint(false));
-document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
+// a random top never in (almost) the skin's colour: a peach top on light skin read as no top at all (Vera, 5 Dec 2026)
+function lookApart(l){const rgb=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),d=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);};
+  for(let k=0;k<12&&d(l.skin,l.top)<90;k++)l.top=pick(OPT.top);}
+document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));lookApart(me().look);buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
 document.getElementById('done').onclick=closeCreator;
 const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};
@@ -9488,6 +9542,8 @@ function allIdeas(){
 }
 function renderIdeas(){
   const box=document.getElementById('ideaList');if(!box)return;box.innerHTML='';
+  // portal build: ideas go to the gardeners only (nobody else reads them), so there is no list to show
+  if(SOLO){box.hidden=true;document.getElementById('ideasLead').textContent='Your idea for the garden? The gardeners read every one.';return;}
   if(!window.__ideas||!myId){box.appendChild(el('div','empty','Ideas sync once you are signed in.'));return;}
   const owner=myId===OWNER_ID,my=mine();
   let L=allIdeas().filter(x=>x.st!=='hidden'||owner);
@@ -9508,9 +9564,37 @@ function renderIdeas(){
     c.appendChild(row);box.appendChild(c);});
 }
 document.getElementById('ideaF').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ideaIn'),t=nodot(i.value.trim()).slice(0,200);if(!t)return;
+  if(SOLO){if(Date.now()-(ideaSent||0)<20000){toast('Thanks! Give the gardeners a moment before the next one.',2400);return;}ideaSent=Date.now();i.value='';
+    toast('Thanks! The gardeners read every idea.',2600);if(window.__play)window.__play.idea(t);return;}
   if(!myId||!window.__ideas){toast('Sign in to send ideas.',2400);return;}
   const m=mine();m.list=(m.list||[]).concat([{id:Date.now().toString(36),text:t,t:Date.now()}]).slice(-30);saveIdeas();i.value='';toast('Thanks! Your idea is in the list.',2400);renderIdeas();});
-function openIdeas(){help.classList.remove('show');ideasM.classList.add('show');renderIdeas();loadIdeas(true);
+let ideaSent=0;
+/* ---------- players pick what grows next (a tip from a CrazyGames developer, Sisi 5 Dec 2026) ----------
+   The team puts 3 or 4 options here; one tap is your vote, once per round. The totals come from the `play` function (no
+   ids, just counts). When a round is decided the team builds the winner and starts a new round with a new id. */
+const VOTE={id:'r1',q:'What should grow next?',o:[['pets','A pet for your garden'],['cinema','The cinema on the map'],['arcade','More arcade games'],['cook','Cooking what you grow']]};
+let voteTot=null,voteAt=0;
+function myVote(){try{return localStorage.getItem('garden-vote-'+VOTE.id)||'';}catch(e){return '';}}
+async function loadVotes(){if(!window.__play||Date.now()-voteAt<30000)return;voteAt=Date.now();const s=await window.__play.stats();const v=s&&s.votes&&s.votes[VOTE.id];if(v&&typeof v==='object'){voteTot=v;renderVote();}}
+function renderVote(){
+  const box=document.getElementById('voteBox');if(!box)return;box.innerHTML='';
+  if(!VOTE||!VOTE.o.length){box.hidden=true;return;}box.hidden=false;
+  const mine=myVote(),tot=voteTot||{},sum=VOTE.o.reduce((a,[k])=>a+(+tot[k]||0),0);
+  // shares in whole percent that add up to exactly 100 (largest remainder)
+  const pcs={};if(sum){const raw=VOTE.o.map(([k])=>[k,(+tot[k]||0)*100/sum]);let left=100;raw.forEach(([k,v])=>{pcs[k]=Math.floor(v);left-=pcs[k];});
+    raw.sort((a,b)=>(b[1]%1)-(a[1]%1)).slice(0,left).forEach(([k])=>pcs[k]++);}
+  box.appendChild(el('div','vq',VOTE.q));const L=el('div','vo');
+  VOTE.o.forEach(([k,lab])=>{const b=el('button','vopt'+(mine===k?' mine':''));b.type='button';
+    if(mine){const pc=pcs[k]||0,bar=el('i','');bar.style.width=pc+'%';const sp=el('span','',lab);if(mine===k)sp.appendChild(el('em','vme','your vote'));b.append(bar,sp,el('b','',sum?pc+'%':''));b.disabled=true;}
+    else{b.appendChild(el('span','',lab));b.onclick=()=>castVote(k);}
+    L.appendChild(b);});
+  box.appendChild(L);
+  box.appendChild(el('div','vnote',mine?'Thanks for your vote! The gardeners build what most players pick.':'One tap is your vote. The gardeners build what most players pick.'));
+}
+function castVote(k){if(myVote())return;try{localStorage.setItem('garden-vote-'+VOTE.id,k);}catch(e){}
+  voteTot=Object.assign({},voteTot||{});voteTot[k]=(+voteTot[k]||0)+1;try{Sfx.yay(.35);}catch(e){}renderVote();
+  if(window.__play)window.__play.vote(VOTE.id,k).then(()=>{voteAt=0;setTimeout(loadVotes,1500);});}
+function openIdeas(){help.classList.remove('show');ideasM.classList.add('show');renderVote();loadVotes();renderIdeas();loadIdeas(true);
   if(myId===OWNER_ID){try{localStorage.setItem('ideas-seen',String(Date.now()));}catch(e){}ideaBadge();}}
 document.getElementById('bIdeas').onclick=openIdeas;
 document.getElementById('ideasNo').onclick=()=>ideasM.classList.remove('show');
@@ -12958,6 +13042,7 @@ function renderShop(){
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='128px';pv.style.height='72px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});
   });
+  const ad=adCoinsRow();if(ad)box.prepend(ad);   // always in the same place: right under the wallet
 }
 function buy(it){
   const w=wallet();if(w.n<it.p)return;
@@ -14116,7 +14201,8 @@ function openArcade(k){
   arcLoadFriends().then(arcBoardPaint);setTimeout(()=>arcGo.focus(),30);
 }
 function arcClose(){arcM.classList.remove('show');arcState='idle';arcPres(true);arcK=null;}
-function arcStart(){if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
+function arcStart(){if(arcState==='over'&&!arcStart.ok){adBreak(()=>{arcStart.ok=1;arcStart();});return;}arcStart.ok=0;
+  if(arcG.pay&&!arcG.pay())return;   // a game that costs coins takes them here
   Sfx.click();arcG.reset();arcScore=0;arcState='play';arcGo.hidden=true;arcMsg.textContent='';arcLast=performance.now();arcCv.focus();}
 function arcOver(){
   if(arcG.finish){arcState='over';arcPres(true);arcG.finish();arcGo.hidden=false;arcBoardPaint();setTimeout(()=>arcGo.focus(),50);return;}   // a puzzle with its own result
@@ -14132,7 +14218,7 @@ function arcBoardPaint(){
   const live=arcLivePeers(arcK);
   live.forEach(p=>{const li=pgEl('li','live');li.appendChild(pgEl('span','',p.n+(p.over?' (done)':' playing')));li.appendChild(pgEl('b','',String(p.s)));arcBoard.appendChild(li);});
   L.slice(0,8).forEach((r,i)=>{const li=pgEl('li',r.me?'me':'');li.appendChild(pgEl('span','',(i+1)+'. '+r.n));li.appendChild(pgEl('b','',r.s?String(r.s):'–'));arcBoard.appendChild(li);});
-  if(L.length===1&&!live.length)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
+  if(L.length===1&&!live.length&&!SOLO)arcBoard.appendChild(pgEl('li','hint','No friends here yet. Their records show up once they play.'));
   arcLive.textContent=live.length?'Live: '+live.map(p=>p.n+' '+p.s).join(', '):'';
 }
 setInterval(()=>{if(arcM.classList.contains('show'))arcBoardPaint();},1000);
@@ -16424,6 +16510,70 @@ function placeMood(){
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
+/* ================= players' signals and the portal (CrazyGames tips, Sisi 5 Dec 2026) =================
+   1. Where new players stop: each new player sends every step of the way once (opened, named, walked, planted...,
+      3/10/30 minutes, came back the next day). Only the step, web or portal, phone or computer: no id, no name, nothing
+      else. The server function `play` adds them up per day; the team reads the totals every day and fixes the step
+      where most players stop. Players who started before this existed send nothing.
+   2. The portal (window.__plat, src/solo.js): when play starts, when a panel is a break, a short ad at a natural break
+      (after a round, before "Again"), a video for coins in the shop. Ads only when the portal switched them on. */
+const FN_STEPS=['open','name','move','plant','water','cottage','map','place','fish','coin','min3','min10','min30','d1','back','d7'];
+const fnKey='garden-fn';
+function fnRead(){try{const o=JSON.parse(localStorage.getItem(fnKey)||'null');if(o&&typeof o==='object'&&o.first)return o;}catch(e){}return null;}
+function fnWrite(o){try{localStorage.setItem(fnKey,JSON.stringify(o));}catch(e){}}
+const fnDay=t=>{const d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+let fn=fnRead(),fnQ=[],fnT=0;
+function fnSend(){fnT=0;const s=fnQ.splice(0);if(s.length&&window.__play)window.__play.ev(s);}
+function fnStep(k){if(!fn||!FN_STEPS.includes(k)||fn.done[k])return;fn.done[k]=1;fnWrite(fn);fnQ.push(k);if(!fnT)fnT=setTimeout(fnSend,2500);}
+addEventListener('pagehide',fnSend);
+// at start: a brand-new player (no garden made yet) begins the record; a player coming back on another day counts as back
+function fnStart(){
+  if(!fn&&home&&!home.created){fn={first:Date.now(),day:fnDay(),done:{},act:0};fnWrite(fn);}
+  if(!fn)return;
+  fnStep('open');
+  const days=Math.round((new Date(fnDay()+'T12:00')-new Date(fn.day+'T12:00'))/DAY);
+  if(days===1)fnStep('d1');if(days>=1)fnStep('back');if(days>=7)fnStep('d7');
+}
+// what the player has done so far, looked at once a second (cheap, and needs no hooks all over the game)
+setInterval(()=>{
+  if(!started||document.hidden)return;
+  if(fn&&fn.day===fnDay()&&!fn.done.min30){fn.act=(fn.act||0)+1;if(fn.act%15===0)fnWrite(fn);if(fn.act>=180)fnStep('min3');if(fn.act>=600)fnStep('min10');if(fn.act>=1800)fnStep('min30');}
+  if(fn){
+    if(home&&home.created)fnStep('name');
+    if(av&&av.moving)fnStep('move');
+    if(home&&home.projects&&home.projects.length)fnStep('plant');
+    if(home&&home.projects&&home.projects.some(p=>p.last>0))fnStep('water');
+    if(scene==='house'&&hroom!==4&&hroom!==2&&hroom!==5)fnStep('cottage');
+    if(wmM.classList.contains('show'))fnStep('map');
+    if(scene==='island'||scene==='thought'||(scene==='house'&&(hroom===2||hroom===4||hroom===5)))fnStep('place');
+    try{if(wallet().n>0||wallet().v>0)fnStep('coin');}catch(e){}
+    try{if(Object.values((myFish()||{}).c||{}).some(v=>v>0))fnStep('fish');}catch(e){}
+  }
+  portalTick();
+},1000);
+
+/* ---------- the portal ---------- */
+// panels that are a break from playing (the portal counts play time and shows ads only outside play)
+const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','ideasM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
+function portalTick(){if(!PLAT)return;const brk=BREAK_PANELS.some(id=>{const m=document.getElementById(id);return m&&m.classList.contains('show');})||!!document.querySelector('#wmM.show');PLAT.play(!brk);}
+// a natural break (a round is over and the player asked for the next one): maybe a short ad, then go on
+function adBreak(go){if(!PLAT||!PLAT.ads){go();return;}PLAT.play(false);PLAT.breakTime(()=>{go();});}
+// the shop's free coins: a video the player chose to watch, at most every 10 minutes and 6 times a day
+const AD_COINS=25,AD_GAP=600000,AD_DAY=6;
+function adCoinsState(){let o={};try{o=JSON.parse(localStorage.getItem('garden-adc')||'{}')||{};}catch(e){}if(o.day!==fnDay())o={day:fnDay(),n:0,t:0};return o;}
+function adCoinsReady(){const o=adCoinsState();return !!(PLAT&&PLAT.ads)&&o.n<AD_DAY&&Date.now()-o.t>=AD_GAP;}
+function adCoinsRow(){
+  if(!PLAT||!PLAT.ads)return null;
+  const o=adCoinsState(),row=document.createElement('div');row.className='shad';
+  const t=document.createElement('span');t.className='n';
+  const b=document.createElement('button');b.type='button';b.className='btn shadb';
+  const vid='<svg viewBox="0 0 9 7" aria-hidden="true"><path d="M0 0h6v2l3-2v7l-3-2v2h-6z"/></svg>';
+  if(adCoinsReady()){t.textContent='Free coins for a short video';b.innerHTML=vid+'Watch <i class="ci"></i>+'+AD_COINS;b.setAttribute('aria-label','Watch a short video ad for '+AD_COINS+' coins');
+    b.onclick=()=>{b.disabled=true;PLAT.play(false);PLAT.rewarded(()=>{const s=adCoinsState();s.n++;s.t=Date.now();try{localStorage.setItem('garden-adc',JSON.stringify(s));}catch(e){}earnCoins(AD_COINS);toast('+'+AD_COINS+' coins. Thanks for watching!',2400);renderShop();},
+      ()=>{toast('No video right now. Try again later.',2400);renderShop();});};}
+  else{t.textContent=o.n>=AD_DAY?'Free coins are back tomorrow':'More free coins in '+Math.max(1,Math.ceil((AD_GAP-(Date.now()-o.t))/60000))+' min';b.innerHTML=vid+'Watch';b.disabled=true;}
+  row.append(t,b);return row;
+}
 /* ================= loop ================= */
 // hit by a water balloon: clothes and hair turn darker and a little blue, like soaked fabric
 const wetCache=new WeakMap();
@@ -16528,7 +16678,8 @@ function updateRest(dt,t){
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
   // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
   // so it does not drift with every step and the garden's name stays in view at the top
-  const sy=av.y+OY-camY,zt=H*.3,zb=H*.62;let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
+  // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
   camT=clamp(camT,0,Math.max(0,TH-H));
   camY+=(camT-camY)*Math.min(1,dt*5);
   active=moving?null:best;
@@ -16584,7 +16735,9 @@ function render(t){
   if(scene==='island'){renderIsland(t);return;}
   if(scene==='thought'){renderGx(t);return;}
   if(scene==='group'){renderGrp(t);return;}
-  const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();}
+  const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();
+    // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
+    const tt=document.getElementById('title');tt.classList.toggle('cut',camR*S>(parseFloat(tt.style.top)||0)+2);}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,0,-camR);
   clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
@@ -16679,6 +16832,7 @@ function start(){
   if(home) localSave();
   resize(); refreshChrome();
   if(home&&!home.created) openCreator();
+  fnStart(); if(PLAT)PLAT.start();
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);
 }
 addEventListener('resize',()=>{if(started)resize();});
@@ -16874,7 +17028,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796477577"></script>
+<script src="config.js?v=1796482426"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -16883,6 +17037,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const $ = id => document.getElementById(id);
   const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
+  // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
+  const SOLO = !!window.__solo;
   const showGate = (msg, form) => { gate.hidden = false; gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
@@ -16902,10 +17058,10 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   // an invite link (?g=<garden id>) must survive the login round trip through the email
   try { const gi = new URLSearchParams(location.search).get('g'); if (gi && /^[\w-]{6,64}$/.test(gi)) localStorage.setItem('garden-invite', gi); } catch (e) {}
   // installable on the phone's home screen
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '05.12. 14:32';
+  const BUILD = '05.12. 15:53';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -16922,9 +17078,11 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       updChip.onclick = () => goNew(v);
     } catch (e) {}
   }
-  if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
-  setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
+  if (!SOLO) {
+    if (!/access_token|error_description/.test(location.hash)) checkVersion(true);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(false); });
+    setInterval(() => { if (!document.hidden) checkVersion(false); }, 180000);
+  }
 
   if (!window.supabase || !CFG.url || !CFG.key || /YOUR_/.test(CFG.url + CFG.key)) {
     showGate('Setup missing: add the Supabase URL and key in config.js.', false); return;
@@ -17671,7 +17829,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 05.12. 14:32';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 05.12. 15:53';
+    if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
     out.onclick = async () => { await sb.auth.signOut(); try { DEVICE_KEYS.concat('garden-uid', 'garden-pending').forEach(k => localStorage.removeItem(k)); } catch (e) {}
@@ -17760,6 +17919,27 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
   gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate('Sign in with your email.', true); });
+  /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
+     the steps a new player reached (counted per day), a vote on what to build next, and an idea for the garden
+     (stored where only the keeper can read it). The test page brings its own stand-in. ---------- */
+  if (!window.__play) {
+    const PLAY_URL = CFG.url + '/functions/v1/play';
+    const dev = () => { try { const d = window.__plat && window.__plat.device(); if (d) return d === 'desktop' ? 'desk' : 'phone'; return matchMedia('(pointer: coarse)').matches ? 'phone' : 'desk'; } catch (e) { return 'desk'; } };
+    const play = async (body, keep) => {
+      try {
+        const r = await fetch(PLAY_URL, { method: 'POST', keepalive: !!keep, headers: { 'Content-Type': 'application/json', apikey: CFG.key },
+          body: JSON.stringify(Object.assign({ p: SOLO ? 'cg' : 'web', d: dev() }, body)) });
+        return r.ok ? await r.json() : { error: r.status === 429 ? 'limit' : 'net' };
+      } catch (e) { return { error: 'net' }; }
+    };
+    window.__play = {
+      ev: steps => play({ kind: 'ev', s: (steps || []).slice(0, 20) }, true),
+      vote: (id, o) => play({ kind: 'vote', id: String(id || '').slice(0, 12), o: String(o || '').slice(0, 12) }),
+      idea: text => play({ kind: 'idea', text: String(text || '').slice(0, 300) }),
+      async stats() { try { const r = await fetch(PLAY_URL + '?stats=1'); return r.ok ? await r.json() : null; } catch (e) { return null; } },
+    };
+  }
+
   gCode.addEventListener('submit', async e => {
     e.preventDefault();
     const token = gTok.value.replace(/\D/g, ''); if (token.length < 6) { gMsg.textContent = 'Type the full code from the email.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
@@ -17780,7 +17960,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   const getTicket = () => { try { const p = JSON.parse(localStorage.getItem(HKEY) || 'null'); return p && p.h && Date.now() - p.t < 600000 ? p.h : ''; } catch (e) { return ''; } };
   const dropTicket = () => { try { localStorage.removeItem(HKEY); } catch (e) {} };
-  fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
+  if (!SOLO) fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
     const ex = (s && s.external) || {};
     $('gGoogle').hidden = !ex.google; $('gApple').hidden = !ex.apple; altOn = !!(ex.google || ex.apple);
     if (altOn && !gForm.hidden) $('gAlt').hidden = false;
