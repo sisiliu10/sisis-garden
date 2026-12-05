@@ -1433,6 +1433,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .boview video:not([hidden])~.bonocam{display:none}
 .bobtns{display:flex;gap:8px;margin-top:8px}.bobtns .btn{flex:1;margin:0}
 .bobtns a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.bobtns [hidden]{display:none}
 .boout{margin-top:10px}.boout[hidden]{display:none}.boout img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0}
 .bonote{font-size:12px;color:#9a8ab8;margin-top:10px}
 /* the pinboard: notes on cork, no rotation so the text stays sharp */

@@ -1084,11 +1084,19 @@ def arcade_hall(pw, chk, device):
         chk(("tap" if c.mobile else "click") + " the photo booth: you step in and its window opens", inside, str(B()))
         if inside:
             chk("it says the picture only goes to the person inside and nothing is saved", "Nothing is saved" in pg.locator("#boothM").inner_text())
+            if c.mobile:   # the test browser has no share sheet: a stand-in that counts the files it is handed
+                pg.evaluate("""()=>{Object.defineProperty(navigator,'canShare',{value:d=>!!(d&&d.files&&d.files.length),configurable:true});
+                  Object.defineProperty(navigator,'share',{value:async d=>{window.__shared=(d.files||[]).filter(f=>f.type==='image/png').length;},configurable:true});}""")
             c.press(pg.locator("#boCam"))
             chk("Turn on camera: the camera picture shows", wait_text_fn(pg, lambda: B()["cam"], 6000))
             c.press(pg.locator("#boGo"))
             chk("Take 4 photos: 3-2-1 and four photos, then a strip", wait_text_fn(pg, lambda: B()["strip"], 20000), str(B()))
-            chk("the strip can be downloaded", seen(pg.locator("#boDl")) and (pg.locator("#boDl").get_attribute("download") or "").startswith("photo-strip-"))
+            if c.mobile:
+                chk("on a phone the strip opens the share sheet (save to Photos, WhatsApp) instead of a download", seen(pg.locator("#boShare")) and not seen(pg.locator("#boDl")))
+                c.press(pg.locator("#boShare"))
+                chk("and hands over exactly the picture", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__shared||0") == 1, 3000), str(pg.evaluate("()=>window.__shared")))
+            else:
+                chk("the strip can be downloaded", seen(pg.locator("#boDl")) and (pg.locator("#boDl").get_attribute("download") or "").startswith("photo-strip-"))
             c.press(pg.locator("#boX")); pg.wait_for_timeout(400)
             chk("Leave: out of the booth, the camera is off", not B()["in"] and not B()["cam"] and not B()["open"], str(B()))
         # the claw machine: a coin in, steer, drop, a plush in the chute or not; what you win goes into your collection

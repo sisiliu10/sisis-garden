@@ -2,6 +2,11 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026 (Fotoautomat: teilen und in Fotos sichern)
+- Fotoautomat (Sisi: „auf Mobile direkt in Fotos speichern bzw. über WhatsApp und co. weiterleiten“): Auf dem Handy heißt der Knopf jetzt „Save or share“ und öffnet das Teilen-Menü des Handys (Bild sichern in Fotos, WhatsApp, Nachrichten, AirDrop ...). Keine Safari-Frage „Downloads erlauben?“ mehr. Am Computer bleibt „Download“. Gibt das Handy kein Teilen her, bleibt auch dort „Download“. Übergeben wird nur das Bild (manche Apps verlieren es, wenn Text mitkommt). Das Spiel selbst schickt das Bild nirgendwohin; CLAUDE.md ergänzt.
+- Der gelbe Pixel-Stern unten links auf dem Streifen ist weg (Sisi), das Herz oben rechts bleibt.
+- Test: Auf dem Handy-Lauf ein Ersatz-Teilen-Menü, das zählt, dass genau ein PNG übergeben wird.
+
 ## 4. Dez 2026, später (Hase: Ohren, Hüpfen)
 - Hase (Sisi: „die Ohren abgeschnitten“, „Hüpf-Bewegung zu abrupt“): Die Ohrspitzen lagen am oberen Bildrand und bekamen keinen Umriss; jetzt Platz darüber, runde Spitzen. Hüpfen: ein weicher Bogen (abheben, gestreckt in der Luft, landen, kurz sitzen), etwa 2 Sprünge pro Sekunde, auf der Flucht 3; vorwärts kommt er nur in der Luft. Ein angefangener Sprung landet immer, auch wenn er stehen bleibt.
 - Fehler beim Bauen gefunden: Der Umriss-Schritt der Sprites lief mit verschobenem Ursprung; jetzt wird er vorher zurückgesetzt.

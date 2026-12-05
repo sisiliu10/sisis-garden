@@ -2,13 +2,14 @@
    Step in (two people fit), turn on your camera and take four photos. With someone else inside, a 3-2-1 runs on both
    screens at once and each small photo goes live to the other one over the booth's own channel (Supabase realtime,
    never stored); both get the same strip with both faces. Without a camera, your pixel figure stands in.
-   The strip is only downloaded as a PNG; nothing is saved anywhere. Sisi chose this (3 Dec 2026). */
+   The strip is only downloaded as a PNG (on phones: handed to the phone's share sheet, to save it to Photos or send it
+   where the player chooses); the game saves and sends it nowhere. Sisi chose this (3 and 5 Dec 2026). */
 const BOOTH_MAX=2,BOOTH_N=4,BOOTH_PW=240,BOOTH_PH=180,BOOTH_AT=[3000,5400,7800,10200];
 let inBooth=false;
 const bo={stream:null,chan:null,run:null,bw:false,url:null};
 const boothM=document.getElementById('boothM'),boVid=document.getElementById('boVid'),boFx=document.getElementById('boFx'),
   boWho=document.getElementById('boWho'),boCam=document.getElementById('boCam'),boGo=document.getElementById('boGo'),boBw=document.getElementById('boBw'),
-  boMsg=document.getElementById('boMsg'),boOut=document.getElementById('boOut'),boImg=document.getElementById('boImg'),boDl=document.getElementById('boDl'),boAgain=document.getElementById('boAgain');
+  boMsg=document.getElementById('boMsg'),boOut=document.getElementById('boOut'),boImg=document.getElementById('boImg'),boDl=document.getElementById('boDl'),boShare=document.getElementById('boShare'),boAgain=document.getElementById('boAgain');
 
 function boothPeers(){return livePeers().filter(p=>p.scene==='house'&&p.hr===2&&p.bo&&!isBlocked(peerUid(p)));}
 const boothFull=()=>!inBooth&&boothPeers().length>=BOOTH_MAX;
@@ -92,10 +93,10 @@ async function boCompose(run){
   for(let ci=0;ci<C;ci++)for(let k=0;k<BOOTH_N;k++){const px=pad+ci*(PW+gap),py=pad+k*(PH+gap),im=await boLoad(cols[ci].imgs[k]);
     if(im)x.drawImage(im,px,py,PW,PH);else{x.imageSmoothingEnabled=false;x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);x.imageSmoothingEnabled=true;}}
   if(bo.bw){const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.round(p[i]*.3+p[i+1]*.59+p[i+2]*.11);p[i]=p[i+1]=p[i+2]=v;}x.putImageData(d,0,0);}
-  // little pixel hearts and stars on the corners of the photos, a hard ink line around the strip
-  const heart=['.##.##.','#######','#######','.#####.','..###..','...#...'],star=['...#...','..###..','#######','.#####.','.##.##.','##...##'];
+  // a little pixel heart on the first photo (Sisi took the yellow star away, 5 Dec 2026), a hard ink line around the strip
+  const heart=['.##.##.','#######','#######','.#####.','..###..','...#...'];
   const stick=(m,sx,sy,c,s)=>{m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='#'){x.fillStyle='#2a2430';x.fillRect(sx+i*s-1,sy+j*s-1,s+2,s+2);}}));m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='#'){x.fillStyle=c;x.fillRect(sx+i*s,sy+j*s,s,s);}}));};
-  stick(heart,cv.width-pad-30,pad+6,'#ff5fa8',4);stick(star,pad+6,pad+BOOTH_N*PH+(BOOTH_N-1)*gap-30,'#ffd23f',4);
+  stick(heart,cv.width-pad-30,pad+6,'#ff5fa8',4);
   // the footer: the garden's name and the date, two lines in the middle
   const d=new Date(),date=d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear(),fy=cv.height-pad-foot+8;
   x.fillStyle='#2a2430';x.textBaseline='top';x.textAlign='center';x.font='bold 22px "Pixelify Sans", monospace';x.fillText("Sisi's Garden",cv.width/2,fy);
@@ -103,7 +104,12 @@ async function boCompose(run){
   x.strokeStyle='#2a2430';x.lineWidth=4;x.strokeRect(2,2,cv.width-4,cv.height-4);
   if(bo.run!==run)return;bo.run=null;
   cv.toBlob(b=>{if(!b)return;if(bo.url)URL.revokeObjectURL(bo.url);bo.url=URL.createObjectURL(b);boImg.src=bo.url;boDl.href=bo.url;
-    boDl.download='photo-strip-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.png';boOut.hidden=false;boPaint();try{boOut.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},'image/png');
+    const name='photo-strip-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.png';boDl.download=name;
+    // on a phone the strip goes to the phone's own share sheet (save to Photos, WhatsApp, Messages...), no download prompt;
+    // on a computer it stays a download. The game itself sends it nowhere (Sisi, 5 Dec 2026).
+    try{bo.file=new File([b],name,{type:'image/png'});}catch(e){bo.file=null;}
+    const phone=matchMedia('(pointer:coarse)').matches,share=phone&&boCanShare(bo.file);boShare.hidden=!share;boDl.hidden=share;
+    boOut.hidden=false;boPaint();try{boOut.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},'image/png');
   try{Sfx.yay();}catch(e){}
 }
 document.getElementById('boX').onclick=leaveBooth;
@@ -111,6 +117,8 @@ boCam.onclick=()=>{if(bo.stream)boCamOff();else boCamOn();};
 boBw.onclick=()=>{bo.bw=!bo.bw;boPaint();};
 boGo.onclick=()=>boStart();
 boAgain.onclick=()=>{boOut.hidden=true;boStart();};
+function boCanShare(f){try{return !!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){return false;}}
+boShare.onclick=async()=>{if(!bo.file)return;try{await navigator.share({files:[bo.file]});}catch(e){if(e&&e.name==='AbortError')return;boDl.click();}};   // only the picture: some apps drop it when text comes along
 addEventListener('keydown',e=>{if(e.key==='Escape'&&boothM.classList.contains('show'))leaveBooth();});
 addEventListener('pagehide',boCamOff);
 // the camera never stays on behind your back: not with the booth window shut, not after leaving the hall
