@@ -26,10 +26,17 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Motion: arcs, not jumps between two pictures. A hop is a parabola with a pause on the ground, and the animal moves on only while in the air.
 - HUD and labels belong in the DOM chip style (game font, ink, paper, hard shadow), not as tiny canvas digits.
   Same label style everywhere on a page (small caps label above the value), no emoji in the pixel UI.
+- Snow lying on grass must look flat: a thin shaded rim at the bottom only and a small highlight. An all-round shadow
+  plus a big highlight turns drifts into cotton balls. Fewer drifts in mixed sizes (a few big, many small) beat an even
+  scatter of same-sized ones.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## How to find good ideas
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
+  `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
+  `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
+  with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
+- Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Every feature should feed the loop: water regularly, visit friends, play together.
 
@@ -38,19 +45,24 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   forest) and grep before naming (`foKey` already existed in 03-focus.js).
 - Time in the frame loop can start slightly negative on the first frame; anything that indexes arrays by time must
   be safe for that (a campfire froze the game on 4 Dec).
+- Seasonal or optional layers on a pre-drawn background get their own `rng(seed)`, so the normal layout doesn't shift.
 - Big static scenes: draw the still parts once into a canvas (and tinted night copies), draw only moving things per
   frame.
 
 ## Testing
 - Restart `test/serve.py` after every build (it copies `index.html` at start). Full suite: `WORKERS=3`, about 5 min.
-  A subset: `python3 test/blind/run.py <name>`.
+  A subset: `python3 test/blind/run.py <name> [<name> ...]` (title contains any of them).
 - In scenes that scroll, targets can be off screen: give tests a hook to stand next to the thing first
   (`__forestNear`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
   as journeys that use the same account.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
+  Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
+  journey (default: no winter), so December doesn't change other journeys' pixel counts.
+- Pixel checks for falling things: measure against a clean patch of sky (white flakes on snow are invisible; clouds
+  move too, so pick a cloud-free clip), and average several frame pairs.
 - A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
 - If a test fails twice for the same reason, find the cause instead of rerunning.
 
 ## Tools to build (next time there's room)
-- `test/shots.py`: screenshots of the main places on phone and desktop in one command, for the look check.
+- `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).

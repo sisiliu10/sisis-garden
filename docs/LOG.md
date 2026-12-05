@@ -2,6 +2,15 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026, Team-Session 13:13 (Winter im Garten)
+- Rückblick: Live-Spiel und alle Orte auf Handy und Computer angeschaut (neues Werkzeug `test/shots.py`, 20 Bilder plus Übersichtsblatt). Gefunden: Am Computer ist der Gartentitel beim Start oben abgeschnitten; das „Café Moss“-Banner deckt Ida kurz zu; Ida ist bis zum Deploy „out on a break“. Ins Backlog.
+- Gebaut (Kim: Winter-Brief, von Sisi am 4. Dez entschieden; Bob: Schnee; Anna: Saison und Tests): Im Dezember liegt im Garten Schnee. Flache Schneeflecken auf der Wiese (wenige große, viele kleine, nur ein schmaler Schattenrand unten, Grashalme schauen durch), Schneehauben auf den Hecken und Büschen, verschneite Hügel hinten (mehr Schnee auf den hohen Kuppen), Schnee am Fuß der Hecke, Kappen auf den Torpfosten, eine Schneedecke auf dem Dach des Häuschens mit Eiszapfen an der Regenrinne und Schnee auf dem Schornstein. Dazu leichter Schneefall (wenige nahe Flocken, langsam, ohne grauen Schleier, kein Nebel). Echtes Schneewetter bleibt wie bisher. Gilt im eigenen und in Freundes-Gärten, nichts wird gespeichert.
+- Entscheidungen: Winter = Dezember nach Gerätedatum. Der Schnee hat eigenen Zufall, der Sommer-Garten bleibt Pixel für Pixel gleich. `garden-season` im localStorage (`winter`/`none`) überschreibt das Datum für Tests und Screenshots.
+- Tests: Alle Reisen legen die Saison fest (Standard: kein Winter), damit sie nicht vom Datum abhängen. Neue Reise „winter“ (Handy und Computer): Schneeflecken im Dezember, grüne Wiese sonst, Schneefall vor dem Himmel, Karte geht.
+- Werkzeuge: `test/shots.py` (10 Orte, Handy und Computer, Übersichtsblätter, `SEASON=winter`); `run.py` nimmt jetzt mehrere Namen.
+- Testlauf: Im ersten vollen Lauf scheiterte einmal der Sun-&-Rain-Automat in „D menu+cottage+c4“ (allein grün, bekannte Last-Wackelei, im Backlog); zweiter voller Lauf ALL PASS. OKs: Kim (Brief erfüllt, keine Zahlen geändert), Bob (Handy, Computer, Nacht angeschaut), Anna (ALL PASS, keine Daten, kein neuer Dienst).
+- Offen für Sisi: Wo gibt es Mantel und Bommelmütze im Dezember (Laden, Winterstand oder weiter gratis)?
+
 ## 5. Dez 2026 (Café Moss: Ida, eine KI-Gastgeberin, die sich an dich erinnert)
 - Idee von Sisi (Tweet: NPCs als Agenten mit eigener Persönlichkeit, Gedächtnis, Ruf). Sisis Entscheidungen: zuerst eine Figur, ein Café auf der Karte; Sprechen per Tippen (auf dem Handy geht die Mikrofon-Taste der Tastatur), kein eigenes Mikrofon; nur über Sisis Anthropic-Schlüssel mit Limits, nie das kostenlose Gemini; Ida merkt sich nur dich, privat.
 - Neuer Ort Café Moss (Karte: kleines Haus mit gestreifter Markise unter dem See, Weg vom Hauptweg). Raum (hroom 5): Holzboden, Fenster mit echtem Himmel und Regen, Regal mit Gläsern und Tassen, Kreidetafel, zwei warme Lampen, Wimpelkette, Theke mit Kuchenglocke und dampfender Espressomaschine, vier Tische mit Stühlen, Pflanzen, moosgrüner Teppich.

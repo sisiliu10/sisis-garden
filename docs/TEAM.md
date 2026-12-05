@@ -47,7 +47,7 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - **Kim:** In December the garden gets snow, so coming back feels new. The fur coat and the bobble hat move into the shop for December only (players who already wear them keep them). Price (Kim's suggestion): 30 coins each, about three days of Twofold. From January they are gone from the shop until next winter.
 - **Bob:** Snow as white patches on the grass and on roofs, light snowfall (no fog, rule from Sisi). Shop icons for coat and hat in the shop style.
 - **Anna:** Season from the device date (December = winter). The items stay in `OPT` so old looks keep working; the wardrobe shows them only to owners or in December. Ownership is stored like the shop accessories.
-- **Status:** Sisi said yes (4 Dec). Open: the winter stall (Kim's idea after Sunflower Land's market) as the place to buy. Next: build after the forest.
+- **Status:** Sisi said yes (4 Dec). **Part 1 shipped (5 Dec):** in December the garden has snow drifts on the grass, snow on the hedges, hills, gate posts and the cottage roof (icicles, chimney cap) and a light snowfall (no grey tint, no fog); real snow weather still works as before. Your own and friends' gardens alike, nothing saved. **Part 2 open (question to Sisi):** where coat and hat are sold in December (shop or winter stall).
 
 ### Forest: hunting and gathering — brief: Kim, answered: Bob, Anna
 - **Kim:** A path leads out of the garden into a forest. Berry bushes you can pick (they grow back every day) and wild animals to hunt with a spear: wild boar (big, slow, more meat) and rabbit (small, quick). 3 spears a day. You carry the catch home and grill it at the grill in the garden. Berries: a snack friends can take, jam in the cottage kitchen, sell for coins. Hunter-gatherer, but calm and never bloody: a hit animal turns into a piece of meat with a puff.
@@ -85,14 +85,27 @@ Sisi is the admin. Four roles (one or more Claude sessions) work from one shared
 - **Needs Sisi:** more characters (forest hermit, a fisher at the pond); a mic button or voice replies (both send data to new services).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
+- Winter in the forest and on the map: snow on the firs and the clearing in December. Impact 2, effort 2, no.
+- Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.
+- Desktop garden: at the start the view follows the avatar and the title "<name>'s Garden" is cut off at the top. Impact 2, effort 1, no.
+- Café Moss: the "Café Moss" banner covers Ida for the first seconds; idle lines from Ida without AI when you walk in (also while the function isn't deployed). Impact 2, effort 1, no.
 - Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"): go place by place (garden, cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
 - Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.
 - Invite friends (referral) as decided above. Impact 3, effort 3, decided.
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
 - Friends see each other swing on the liana and hunt together (shared animals). Impact 2, effort 3, needs Sisi (shared catch?).
 - Pets that ask for meals. Impact 3, effort 3, needs Sisi.
-- Flaky under load: seesaw sit-down and the arcade wall-screen card sometimes fail in the full run, never alone. Find the cause (Anna). Impact 2, effort 1.
+- Flaky under load: seesaw sit-down, the arcade wall-screen card and (5 Dec) the Sun & Rain machine in "D menu+cottage+c4" sometimes fail in the full run, never alone. Find the cause (Anna). Impact 2, effort 1.
 - Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
+
+### Heute (5. Dez)
+- **Shipped:** Winter in the garden: in December snow drifts on the grass, snowy hedges, hills, gate posts and cottage roof with icicles, and a light snowfall.
+- **Shipped (team tools):** `test/shots.py` takes screenshots of 10 places on phone and desktop with contact sheets; blind suite journeys pin the season, a new "winter" journey checks snow in December and green grass the rest of the year.
+- **Found while playing:** on desktop the garden title is cut off at the top at the start; the café banner covers Ida for a moment; Ida stays "out on a break" until `agents` is redeployed.
+- **In progress:** nothing half-built.
+- **Blocked:** Café Moss needs Sisi's redeploy of `agents` (and ANTHROPIC_API_KEY).
+- **Question for Sisi:** Winter part 2, where do the fur coat and bobble hat go in December? (a) into the normal shop for 30 coins each, December only, owners keep them; (b) a small winter stall in the garden as a new place to buy (one more session); (c) leave them free in the wardrobe, snow is enough.
 
 ### Heute (4. Dez)
 - **Shipped (later):** new rabbit and boar sprites; Tarzan pose (one hand up, one arm out); the forest bag as a chip in the game font; the friend book page tidied (labels, status, facts in a row, pixel fish).
