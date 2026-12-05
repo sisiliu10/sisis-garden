@@ -2,6 +2,17 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 5. Dez 2026, Abend (Funktionen live: agents neu, play neu)
+- Sisi: „Übernehme du das für mich“ (Ida im Café war immer „out on a break“).
+- Ursache: Auf Supabase lief noch eine alte Fassung von `functions/agents` (ohne npc, geo, tts, report), und der Secret
+  `ANTHROPIC_API_KEY` fehlt (nur `gemini` und `OPENROUTER_API_KEY` sind gesetzt).
+- Ohne CLI über das Dashboard deployt: `functions/agents/index.ts` und `functions/play/index.ts` mit esbuild zu je einer
+  Zeile JavaScript gebaut (der Editor rückt getippte Zeilen sonst ein), eingetippt, Zeichenzahlen im Editor geprüft,
+  deployt. Quelle bleibt der Code im Repo; der Kopf im Dashboard sagt das.
+- `play` neu angelegt, „Verify JWT“ aus (wie geplant). `?stats=1` antwortet live (noch leer).
+- Offen, nur Sisi: `ANTHROPIC_API_KEY` unter Edge Functions, Secrets eintragen. Bis dahin sagt Ida „out on a break“,
+  danach begrüßt sie (kein neues Deploy nötig).
+
 ## 5. Dez 2026, später (CrazyGames-Version und die Tipps aus dem Thread)
 - Sisi: „Implement tips. Launch on CrazyGames“ (Thread eines Entwicklers: auf CrazyGames starten, messen wo Spieler
   aufhören, Spieler das nächste Update wählen lassen, Belohnungs- und Pausen-Werbung).

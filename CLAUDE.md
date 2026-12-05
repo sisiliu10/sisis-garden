@@ -63,7 +63,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   to 4 project names with days since watering). Ida's notes about a player (no sensitive things, max 700 characters)
   live in `data/users/<uid>/npc/ida`, readable by that player only; "What she remembers" shows them, "Forget me" empties
   them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month for everyone
-  (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Needs the ANTHROPIC_API_KEY secret and a redeploy.
+  (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Redeployed 5 Dec; needs the ANTHROPIC_API_KEY secret (set by Sisi).
+- Deploying edge functions without the Supabase CLI: build `functions/<f>/index.ts` with esbuild into one line of
+  JavaScript (the dashboard editor indents typed lines), type it into Edge Functions, Code, then "Deploy updates".
+  The repo stays the source. `play` keeps "Verify JWT" off.
 - `functions/play` (deployed with `--no-verify-jwt`, Sisi asked for it 5 Dec 2026, CrazyGames tips): players' signals
   without an account and without any id: the steps each new player reached (counted per day, web or CrazyGames,
   phone or computer), the vote "What should grow next?", and ideas from portal players (stored in
