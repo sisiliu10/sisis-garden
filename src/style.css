@@ -1501,3 +1501,6 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .idan span{display:inline-flex;gap:12px}
 @media (max-width:560px){.idap{bottom:66px}}
 
+/* on the winter snow the plant names are dark letters with a light edge (white letters vanished on white) */
+.snow .label{color:#2f5f2a;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}
+

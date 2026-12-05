@@ -79,7 +79,7 @@ function wdOpen(x,y,pad){
   return false;}
 let WDW=null;
 function wdWorld(){if(WDW)return WDW;
-  const r=rng(4021),T=[],add=(k,x,y,h,p)=>T.push({k,x:Math.round(x),y:Math.round(y),h:h||0,s:T.length*7+13,p:p||0});
+  const r=rng(4021),T=[],add=(k,x,y,h,p)=>T.push({k,x:Math.round(x),y:Math.round(y),h:wdH(h||0),s:(T.length%6)*7+13,p:p||0});   // 6 looks per kind and size, shared
   add('giant',86,236);add('giant',58,420);   // the liana hangs from the first one
   const far=(x,y,d)=>T.every(t=>Math.hypot(t.x-x,(t.y-y)*1.25)>=(t.k==='giant'?46:d))&&WD_BUSH.every(b=>Math.hypot(b.x-x,b.y-y)>22)
     &&Math.hypot(WD_LOG.x-x,(WD_LOG.y-y)*2)>30&&Math.hypot(WD_ROCK.x-x,WD_ROCK.y-y)>24;
@@ -94,11 +94,11 @@ function wdWorld(){if(WDW)return WDW;
     else{k=q<.5?'fir':q<.82?'oak':'birch';p=Math.floor(r()*3);}
     add(k,x,y,k==='fir'?34+Math.floor(r()*22):k==='oak'?40+Math.floor(r()*18):k==='birch'?40+Math.floor(r()*16):0,p);}
   // fly agarics: clusters here and there, more by the giant roots, a fairy ring in the grove
-  const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length+3});};
+  const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length%5+3});};
   for(let i=0;i<30;i++){const x=40+r()*(WD_W-80),y=116+r()*(WD_H-150);
     if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+6||y>400&&Math.abs(x-wdPathX(y))<12||wdInEll(x,y,WD_CLEAR,-24)||wdInEll(x,y,WD_MEAD,-10))continue;mush(x,y,1+Math.floor(r()*3));}
   mush(114,242,3);mush(66,248,2);mush(86,432,3);mush(30+12,330,2);
-  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(70+Math.cos(a)*15),y:Math.round(318+Math.sin(a)*8),v:3,s:90+i});}
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(70+Math.cos(a)*15),y:Math.round(318+Math.sin(a)*8),v:3,s:3+i%5});}
   // the ground you can't walk through (2 px cells): trunks, bushes, the log, the rock
   const GW=WD_W>>1,G=new Uint8Array(GW*(WD_H>>1)),mark=(cx,cy,rx,ry)=>{
     for(let y=Math.floor((cy-ry)/2);y<=Math.ceil((cy+ry)/2);y++)for(let x=Math.floor((cx-rx)/2);x<=Math.ceil((cx+rx)/2);x++){
@@ -368,14 +368,22 @@ function flyCv(v,seed){const [a,b,sl]=WD_FLY[v]||WD_FLY[1],sw=a>=5?4:a>=4?3:2,w=
     for(let i=0;i<a+1;i++){const y=y0+1+Math.floor(r()*Math.max(1,b-1)),k=(b-(y-y0))/(b+.5),hw=Math.round(a*Math.sqrt(Math.max(0,1-k*k)))-1;if(hw<1)continue;
       const x=cx-hw+Math.floor(r()*(2*hw));if(a>=5&&i%2===0){cR(c,x,y,2,2,'#fff6ea');cR(c,x+1,y+1,1,1,'#e6d2c0');}else cR(c,x,y,a>=4?2:1,1,'#fff6ea');}
   },'#4a1e18');}
-const wdSprC={};
-function wdSpr(k,h,s,p,nb){const key=k+'|'+h+'|'+s+'|'+p+'|'+nb;if(wdSprC[key])return wdSprC[key];
+// sprite caches by tint level: the day pictures stay, of the night tints only the one in use (iPhones drop pictures
+// when there are too many, Sisi saw the garden turn black, 5 Dec 2026)
+const wdH=h=>h>8?Math.round(h/4)*4:h;   // sizes in steps of 4, so trees share pictures
+let wdSprC={0:{}},wdNbNow=0;
+function wdNbUse(nb){if(nb!==wdNbNow){for(const k in wdSprC)if(+k!==0&&+k!==nb)delete wdSprC[k];for(const k in wdAniC)if(!k.endsWith('|0')&&!k.endsWith('|'+nb))delete wdAniC[k];
+  for(const k in wdLay)if(+k!==0&&+k!==nb)delete wdLay[k];wdNbNow=nb;}}
+function wdSpr(k,h,s,p,nb){const key=k+'|'+h+'|'+s+'|'+p,C=wdSprC[nb]||(wdSprC[nb]={});if(C[key])return C[key];
   const cv=nb?wdTint(wdSpr(k,h,s,p,0),nb*.1375):k==='fir'?firCv(h,s,p):k==='oak'?oakCv(h,s,p):k==='birch'?birchCv(h,s):k==='giant'?giantCv(s):k==='stump'?stumpCv(s):flyCv(p,s);
-  return wdSprC[key]=cv;}
+  return C[key]=cv;}
+// iOS may also throw these away: when the baked forest is empty, bake it again and forget the sprites
+function wdHeal(){if(!wdBase)return;let lost=false;try{lost=wdBase.bg.getContext('2d').getImageData(WD_M,WD_M,1,1).data[3]===0;}catch(e){lost=true;}
+  if(lost){wdBase=null;for(const k in wdLay)delete wdLay[k];wdSprC={0:{}};for(const k in wdAniC)delete wdAniC[k];}}
 function drawWdTree(t,nb){const cv=wdSpr(t.k,t.h,t.s,t.p,nb);
   if(t.k!=='fly'){X.globalAlpha=.22;ell(t.x,t.y,Math.max(3,Math.round(cv.width*.3)),2,'#13240f');X.globalAlpha=1;}
   X.drawImage(cv,t.x-((cv.width-1)>>1),t.y-cv.height+1);}
-function drawFir(x,y,h,seed,nb){drawWdTree({k:'fir',x,y,h,s:seed,p:(seed>>2)%3},nb);}
+function drawFir(x,y,h,seed,nb){drawWdTree({k:'fir',x,y,h:wdH(h),s:13+(seed%6)*7,p:(seed>>2)%3},nb);}
 // the giant branch over the stream, and the liana
 function drawVineBranch(nb){const sh=c=>nb?mix(c,'#16214a',nb*.1375):c,x0=118,x1=WD_PV.x+28,by=x=>Math.round(WD_PV.y-1+Math.sin((x-x0)/11)*1.5-(x-WD_PV.x)*.04);
   for(let x=x0;x<=x1;x++){const y=by(x),th=x<x0+20?5:x>x1-10?2:4;R(x,y-1,1,th+2,sh('#2a1c14'));R(x,y,1,th,sh('#6a4a30'));R(x,y,1,1,sh('#8a6a44'));if((x*7)%11<4)R(x,y-1,1,1,sh('#5e9a40'));}
@@ -531,12 +539,12 @@ function wdBake(){
     for(let y=110;y<WD_H;y+=11+Math.floor(r()*5)){
       for(let x=-M+4;x<=10;x+=13+Math.floor(r()*4))rows.push({k:r()<.85?'fir':'birch',x,y:y+Math.floor(r()*6),h:38+Math.floor(r()*18),p:Math.floor(r()*3)});
       for(let x=WD_W-10;x<WD_W+M;x+=13+Math.floor(r()*4))rows.push({k:r()<.85?'fir':'birch',x,y:y+Math.floor(r()*6),h:38+Math.floor(r()*18),p:Math.floor(r()*3)});}
-    rows.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=500+i;drawWdTree(t,0);});
+    rows.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%6)*7;t.h=wdH(t.h);drawWdTree(t,0);});
     // in front of everything: the trees along the bottom, with a gap where the path leads out
     X=fg.getContext('2d');X.translate(M,M);const fr=[];
     for(let y=WD_H-14;y<WD_H+M;y+=12+Math.floor(r()*4))for(let x=-M+(Math.floor(y/12)%2)*6;x<WD_W+M;x+=12+Math.floor(r()*5)){
       if(Math.abs(x-wdPathX(y))<24)continue;fr.push({k:r()<.7?'fir':r()<.5?'birch':'oak',x,y:y+Math.floor(r()*4),h:40+Math.floor(r()*16),p:Math.floor(r()*3)});}
-    fr.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=900+i;drawWdTree(t,0);});
+    fr.sort((a,b)=>a.y-b.y).forEach((t,i)=>{t.s=13+(i%6)*7;t.h=wdH(t.h);drawWdTree(t,0);});
   }finally{X=old;}
   return {bg,fg};}
 let wdBase=null;const wdLay={};
@@ -547,7 +555,7 @@ function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#16214a',nb*.1375):c,w=wdWorld();
   roomOrigin();
   setTimeout(()=>placeTags(inF,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
-  const L=wdLayers(nb);
+  wdNbUse(nb);const L=wdLayers(nb);
   g.fillStyle=sh('#2c5a3a');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
   g.drawImage(L.bg,-WD_M,-WD_M);

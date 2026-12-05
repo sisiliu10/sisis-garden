@@ -1,9 +1,10 @@
 # Sisi's Garden: project memory for Claude
 
 Read this, `docs/SCOPE.md`, `docs/TEAM.md` and the latest entries of `docs/LOG.md` at the start of every session.
-Sisi works with four roles: Kim (game design), Bob (pixel art), Anna (engineering), Lea (marketing). They share the board in
-`docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open questions go to Sisi together,
-and nothing ships without the OKs of Kim, Bob and Anna.
+Sisi works with five roles: Kim (game design), Bob (pixel art), Anna (engineering), Lea (marketing), Vera (Chief of
+Taste). They share the board in `docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open
+questions go to Sisi together, and nothing ships without the OKs of Kim, Bob and Anna; anything you can see also needs
+Vera's "ship" (a fresh agent judging only screenshots against the taste checklist in `docs/PLAYBOOK.md`).
 End every session with a short entry in `docs/LOG.md` (what was built, decisions, new assumptions).
 Every day at 13:13 (Berlin) a scheduled session of the team improves the game on its own: it plays the game, keeps
 the backlog on the board, ships one small finished step and rewrites `docs/PLAYBOOK.md` (its own lessons). At 19:42

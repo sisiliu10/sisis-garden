@@ -159,6 +159,7 @@ function render(t){
   if(scene==='thought'){renderGx(t);return;}
   if(scene==='group'){renderGrp(t);return;}
   const cr=Math.round(camY); if(cr!==camR){camR=cr;worldEl.style.transform=`translateY(${snapPx(-camR*S)})`;updateJump();}
+  g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,0,-camR);
   clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
   drawRainbow(t,skyState().night);

@@ -1263,7 +1263,8 @@ def cafe(pw, chk, device):
 
 
 def winter(pw, chk, device):
-    # December: snow drifts on the grass, snow on the hedges and the cottage roof, and a light snowfall (Sisi, 4 Dec 2026)
+    # December: a blanket of snow on the lawn (no loose patches: they read as clouds, Sisi 5 Dec), snow on the hedges and
+    # the cottage roof, a light snowfall, and plant names in dark letters so they stay readable on the white
     clip = dict(x=20, y=430, width=340, height=260)
     white, moving = {}, {}
     for season in ("none", "winter"):
@@ -1275,11 +1276,13 @@ def winter(pw, chk, device):
             sky = dict(x=10, y=40, width=370, height=75) if c.mobile else dict(x=20, y=80, width=560, height=50)
             moving[season] = moving_pixels(pg, sky, n=5)
             if season == "winter":
+                col = pg.evaluate("()=>{const l=document.querySelector('.label');return l?getComputedStyle(l).color:''}")
+                chk("on the snow the plant names are dark letters (white ones vanished)", col == "rgb(47, 95, 42)", col)
                 c.menu()
                 chk("the map opens over the snowy garden", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000))
         finally:
             c.close()
-    chk("in December there are white snow drifts on the grass", white["winter"] > 0.06 and white["winter"] > white["none"] + 0.05, str(white))
+    chk("in December the lawn lies under snow", white["winter"] > 0.5 and white["winter"] > white["none"] + 0.05, str(white))
     chk("the rest of the year the grass stays green", white["none"] < 0.03, str(white))
     chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
 

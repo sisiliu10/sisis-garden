@@ -31,6 +31,19 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   scatter of same-sized ones.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
+## Taste (Vera's checklist: every point must hold, or it doesn't ship)
+- At a glance, on a phone: can you tell what it is? Nothing may read as something else (Sisi, 5 Dec: snow patches on
+  the grass read as clouds lying around).
+- No noise: no scattered single pixels, specks or dots that look like crumbs or dust; every pixel has a job.
+- One language: same dark outline, light from the top left, shading crescents, the game's palette. Nothing flat next to
+  something shaded, nothing smooth next to hard pixels.
+- Calm: a clear focal point, empty space allowed, details where the eye goes, not spread evenly everywhere.
+- Contrast: text and icons stay readable on every background they can land on (white names vanished on snow).
+- Sizes fit the avatar (props bigger than her head look toy-like); whole pixels, sharp text.
+- Season and mood fit together (no flowers blooming in snow, no summer pool details in a winter scene without a reason).
+- Not generic: nothing that looks like a template or an AI default. If unsure, compare with the best place in the game.
+- Verdict in one line: ship / fix: <what> / revert. Sisi's past verdicts in LOG.md and this file count as precedent.
+
 ## How to find good ideas
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and

@@ -9,20 +9,10 @@ function snowCap(cx,cy,r){const cap=r>=5?3:2;
   for(let j=0;j<cap;j++){const dy=-r+j,w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));
     if(j<cap-1)R(cx-w,cy+dy,2*w+1,1,j===0?SNW.hi:SNW.b);
     else for(let k=-w;k<=w;k++){if(((cx+k)*7+r)%5<3)R(cx+k,cy+dy,1,1,k>0?SNW.sh:SNW.b);}}}
-// a drift of snow on the grass: a few overlapping flat ovals (never one perfect oval), shaded bottom right, lit top left,
-// a few blades of grass poking through and loose flakes round the edge
-function snowDrift(x,y,rx,ry,r){
-  const b=[[0,0,rx,ry]],k=1+Math.floor(r()*3);
-  for(let i=0;i<k;i++)b.push([Math.round((r()-.5)*rx*1.3),Math.round((r()-.5)*ry),Math.max(3,Math.round(rx*(.35+r()*.35))),Math.max(1,ry-1-Math.floor(r()*2))]);
-  b.forEach(([a,c,u,v])=>ell(x+a,y+c+1,u,v,SNW.lo));   // snow lies flat: only a thin shaded rim at the bottom
-  b.forEach(([a,c,u,v])=>ell(x+a,y+c,u,v,SNW.b));
-  b.forEach(([a,c,u,v])=>{if(u>6&&v>2)ell(x+a-2,y+c-1,Math.round(u*.45),Math.max(0,v-3),SNW.hi);});
-  for(let i=0;i<Math.floor(rx/7);i++){const gx=x+Math.round((r()-.5)*rx*1.2),gy=y+Math.round((r()-.2)*ry);R(gx,gy,1,2,'#6bb35c');R(gx+1,gy-1,1,2,'#8fd17c');}
-  for(let i=0;i<3;i++){const a=r()*6.283;R(Math.round(x+Math.cos(a)*(rx+2)),Math.round(y+Math.sin(a)*(ry+1)),1,1,SNW.b);}
-}
 /* ================= background ================= */
 function drawBG(){
   X=bgc; const r=rng(7), hz=OY+104, win=winterOn();
+  worldEl.classList.toggle('snow',win);   // the plant names turn dark on the snow
   // sky: one smooth gradient row by row (no hard colour bands)
   {const a=[0x6f,0xa6,0xe3],b=[0x9c,0xc8,0xf1];R(0,0,W,H,'#6fa6e3');
    for(let y=0;y<hz;y++){const k=Math.pow(Math.max(0,(y-(hz-90))/90),1.5);X.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';X.fillRect(0,y,W,1);}}
@@ -39,17 +29,17 @@ function drawBG(){
   for(let x=-4;x<W+8;x+=7+Math.floor(r()*7)){const y=OY+134+Math.floor(r()*6),rr=3+Math.floor(r()*3);disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#58a84a');if(win)snowCap(x,y,rr);}
   for(let i=0;i<W/6;i++){const x=Math.floor(r()*W),y=OY+120+Math.floor(r()*20),c=r()<.7?'#e2483c':'#f3a73a';R(x-1,y,3,1,c);R(x,y-1,1,3,c);R(x,y,1,1,'#ffd9a0');}
   const gt=OY+140;
-  R(0,gt,W,TH-gt,'#7dc46c');
-  for(let x=0;x<W;x++){if(Math.sin(x*.7)+Math.sin(x*.23)>.3)R(x,gt,1,1,'#6bb35c');}
-  R(0,gt+1,W,1,'#74bd64');
+  // in December the lawn lies under a blanket of snow, a few tufts of grass poke through (Sisi, 5 Dec 2026: the snow
+  // patches the team first drew read as clouds lying on the grass)
+  const L=win?['#e9f0f7','#d6e2ee','#f6f9fc','#9cc49a','#b8d8b0']:['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
+  R(0,gt,W,TH-gt,L[0]);
+  for(let x=0;x<W;x++){if(Math.sin(x*.7)+Math.sin(x*.23)>.3)R(x,gt,1,1,L[1]);}
+  R(0,gt+1,W,1,L[2]);
   const n=Math.floor(W*(TH-gt)/90);
-  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?'#6bb35c':'#8fd17c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
-  for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}
+  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];if(win&&r()<.7)continue;R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
+  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in the snow
   if(win){   // snow along the foot of the hedge and drifts across the meadow (own random, so the summer garden stays the same)
     const ws=rng(91);for(let x=0;x<W;x++){const d=Math.max(1,Math.round(2+1.6*Math.sin(x*.07+2)+Math.sin(x*.23)+((x*7)%9<2?1:0)));R(x,gt,1,d,SNW.b);R(x,gt+d,1,1,SNW.lo);if((x*5)%6===0)R(x,gt,1,1,SNW.hi);}
-    const nd=Math.round(W*(TH-gt)/1500);   // fewer, more varied drifts: a few big ones, many small
-    for(let i=0;i<nd;i++){const x=Math.floor(ws()*W),y=gt+8+Math.floor(ws()*(TH-gt-8)),big=ws()<.18,rx=big?16+Math.floor(ws()*10):4+Math.floor(ws()*9);snowDrift(x,y,rx,Math.max(1,Math.round(rx/4.5+ws()*1.5)),ws);}
-    for(let i=0;i<n/3;i++){const x=Math.floor(ws()*W),y=gt+4+Math.floor(ws()*(TH-gt-4));R(x,y,1,1,ws()<.5?SNW.b:SNW.hi);}
   }
   // skills area: path, hedge with a gate
   const fy=OY+356, px0=OX+113, pe=OY+DOCK.y0+2;

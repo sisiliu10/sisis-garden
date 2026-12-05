@@ -269,6 +269,15 @@ const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
 function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);out.style.transform=cvs.style.transform;}
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
+// iPhones throw canvas pictures away under memory pressure (often while Safari is in the background) without an error:
+// the garden then turned black and everything left trails (Sisi, 5 Dec 2026). Check now and then and when you come
+// back, and redraw what's gone. bgLost: the top left pixel of the sky is never transparent.
+function bgLost(){if(!bg.width||!bg.height)return false;try{return bgc.getImageData(0,0,1,1).data[3]===0;}catch(e){return true;}}
+function bgHeal(){if(!bg.width||typeof drawBG!=='function')return;if(bgLost())drawBG();if(typeof wdHeal==='function')wdHeal();}
+setInterval(()=>{if(!document.hidden)bgHeal();},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(bgHeal,60);});
+addEventListener('pageshow',()=>setTimeout(bgHeal,60));
+bg.addEventListener('contextrestored',()=>{if(typeof drawBG==='function')drawBG();});
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
