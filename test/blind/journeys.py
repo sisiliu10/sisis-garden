@@ -1407,18 +1407,19 @@ def password_login(pw, chk, device):
         chk("the form closes after saving, the button now says Change password", not seen(new) and seen(c.btn("Change password")))
         # the login screen
         pg.goto(BASE + "?u=out")
-        em = pg.get_by_placeholder("your@email.com"); pw_ = pg.get_by_placeholder("Password, if you set one")
-        chk("the login screen has email and an optional password", wait_seen(pg, em, 8000) and seen(pw_) and pw_.get_attribute("type") == "password")
-        chk("it says what to do without a password", seen(pg.get_by_text("No password? We email you a code.")))
+        em = pg.get_by_placeholder("your@email.com"); pw_ = pg.get_by_placeholder("Password", exact=True)
+        chk("the login screen has email and password", wait_seen(pg, em, 8000) and seen(pw_) and pw_.get_attribute("type") == "password")
+        chk("two clear ways in: sign in with password, or email me a code", seen(c.btn("Sign in with password")) and seen(c.btn("Email me a code")))
+        chk("no 'if you set one' and no extra hint line", "if you set one" not in pg.locator("#gForm").inner_text() and pg.locator("#gPwHint").count() == 0)
         banner = pg.locator("#gCount")
-        chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "alpaca" in banner.inner_text().lower() and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
-        chk("empty password: the button sends a login email", seen(c.btn("Send login email")))
+        chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "kettle" in banner.inner_text().lower() and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
+        em.fill("mia@x"); c.press(c.btn("Sign in with password"))
+        chk("password button without a password: it asks for one and sends no email", wait_text(pg, "Type your password", 3000) and not pg.evaluate("()=>!!window.__otp"))
         pg.evaluate("()=>{window.__pw={'mia@x':'gardenpass1'}}")
-        em.fill("mia@x"); pw_.fill("wrong-pass")
-        chk("typing a password turns the button into Sign in", wait_seen(pg, c.btn("Sign in"), 2000))
-        c.press(c.btn("Sign in"))
+        pw_.fill("wrong-pass")
+        c.press(c.btn("Sign in with password"))
         chk("a wrong password says so, and how to get a code instead", wait_text(pg, "Wrong email or password", 4000) and not pg.evaluate("()=>!!window.__otp"))
-        pw_.fill("gardenpass1"); c.press(c.btn("Sign in"))
+        pw_.fill("gardenpass1"); c.press(c.btn("Sign in with password"))
         gone = False
         for _ in range(40):
             if pg.locator("#gate[hidden]").count() == 1: gone = True; break
@@ -1426,7 +1427,7 @@ def password_login(pw, chk, device):
         chk("the right password goes straight in, no email sent", gone and not pg.evaluate("()=>!!window.__otp"))
         # without a password: the code email, the address on its own line, room for a 6-digit code
         pg.goto(BASE + "?u=out"); em = pg.get_by_placeholder("your@email.com"); em.wait_for(state="visible")
-        em.fill("lia@x"); c.press(c.btn("Send login email"))
+        em.fill("lia@x"); c.press(c.btn("Email me a code"))
         tok = pg.get_by_placeholder("123456")
         chk("the code step asks for a 6-digit code", wait_seen(pg, tok, 4000))
         addr = pg.locator("#gMsg .gmail")

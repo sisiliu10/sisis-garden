@@ -2,6 +2,14 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nachmittag (Login: zwei klare Wege)
+- Sisi (Handy-Screenshot): „Password, if you set one“ weg; entweder mit Passwort oder mit Code per Mail.
+- Login-Seite: E-Mail, „Password“, dann zwei Knöpfe: „Sign in with password“ (dunkel) und „Email me a code“ (hell).
+  Ohne Passwort sagt der Passwort-Knopf „Type your password, or tap "Email me a code".“ Enter im Formular: mit Passwort
+  anmelden, ohne Code schicken. Der Hinweis „No password? We email you a code.“ ist weg.
+- Banner: „Be one of the first gardeners. Ida has the kettle on.“ statt „The alpaca is already waiting.“ (Sisi wollte
+  etwas anderes); ab 20 Gärten „Join N gardeners. Ida has the kettle on.“
+
 ## 6. Dez 2026, Nachmittag (Ida wie ein Besuch, kein Chatbot)
 - Sisi (Brief + Mock-up): Gespräch mit Ida soll sich wie ein Cozy Game anfühlen, nicht wie ein Chatbot.
 - Neues Fenster: Papier im dünnen Holzrahmen, Porträt (24x24, Launen happy/warm/laugh/think/cool) mit Klebestreifen,

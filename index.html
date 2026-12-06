@@ -17705,16 +17705,16 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 })();
 </script>
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
-<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><input id="gPw" type="password" autocomplete="current-password" placeholder="Password, if you set one" aria-label="Password, if you set one"><button id="gBtn" class="btn dark" type="submit">Send login email</button><small id="gPwHint">No password? We email you a code.</small></form>
+<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><input id="gPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button id="gBtn" class="btn dark" type="submit">Sign in with password</button><button id="gCodeBtn" class="btn" type="button">Email me a code</button></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
 <form id="gCode" hidden autocomplete="off"><input id="gTok" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><a id="gResend" href="#">Send a new email</a><a id="gBack" href="#">Use another email</a></form></div></div>
 <style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#2b3a7a;padding:16px}
 #gate[hidden]{display:none}.gcard{background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:22px;width:min(360px,100%);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;color:#2a2430}
 .gt{font-family:Silkscreen,monospace;font-size:var(--sk28,28px);line-height:1.05;margin-bottom:12px}#gMsg{font-size:16px;line-height:1.4;margin:0 0 14px}#gCount{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1.5;letter-spacing:.5px;color:#fff;background:#4a8fd4;border:2px solid #2a2430;padding:6px 8px;margin:0 0 14px}#gCount b{color:#fff3b0;font-weight:400}
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gPw,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gPw:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
-#gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gPwHint{font-size:13px;line-height:1.35;opacity:.7;text-align:left}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
+#gBtn,#gTokBtn,#gCodeBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gCodeBtn{background:#fffdf7;color:#2a2430}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796566839"></script>
+<script src="config.js?v=1796568235"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -17735,8 +17735,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. The alpaca is already waiting.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. The alpaca says hi.');
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. Ida has the kettle on.'); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. Ida has the kettle on.');
       el.hidden = false;
     } catch (e) {}
   }
@@ -17747,7 +17747,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '06.12. 15:20';
+  const BUILD = '06.12. 15:43';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -18515,7 +18515,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 15:20';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 15:43';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -18596,33 +18596,47 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
     setSent(email); return '';
   }
-  /* ---------- password (Sisi, 6 Dec 2026): anyone who set a password in the help panel signs in with email and password,
-     no email to open. Supabase Auth checks it; the game never stores or sees it after sending. Empty password: the code email. ---------- */
-  const pwLabel = () => { gBtn.textContent = gPw.value ? 'Sign in' : 'Send login email'; };
-  gPw.addEventListener('input', pwLabel);
+  /* ---------- two ways in (Sisi, 6 Dec 2026): "Sign in with password" for anyone who set one in the help panel, or
+     "Email me a code" (new players too). Supabase Auth checks the password; the game never stores or sees it after
+     sending. Enter in the form: with a password it signs in, without one it emails a code. ---------- */
+  const gCodeBtn = $('gCodeBtn');
+  let gWant = '';
+  gBtn.addEventListener('click', () => { gWant = 'pw'; });
+  const gBusy = v => { gBtn.disabled = v; gCodeBtn.disabled = v; };
   async function pwSignIn(email, password) {
-    gBtn.disabled = true; gMsg.textContent = 'Checking…';
+    gBusy(true); gMsg.textContent = 'Checking…';
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    gBtn.disabled = false;
+    gBusy(false);
     if (error || !data || !data.session) {
       console.warn('[garden] password', error && error.message);
       try { window.__uiErr && window.__uiErr(); } catch (e) {}
       gMsg.textContent = error && (/rate|too many/i.test(error.message || '') || error.status === 429) ? 'Too many tries. Wait a minute and try again.'
-        : 'Wrong email or password. No password yet? Empty the password field and we email you a code.';
+        : 'Wrong email or password. No password yet? Tap "Email me a code".';
       return;
     }
-    gPw.value = ''; pwLabel(); clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
+    gPw.value = ''; clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
+  }
+  async function codeFlow(email) {
+    if (waitLeft(email)) { setPending(email); askCode(email); return; }
+    gBusy(true); gMsg.textContent = 'Sending…';
+    const bad = await sendMail(email);
+    gBusy(false);
+    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    setPending(email); askCode(email);
   }
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
+    const want = gWant; gWant = '';
     const email = gEmail.value.trim(); if (!email) return;
     if (gPw.value) { await pwSignIn(email, gPw.value); return; }
-    if (waitLeft(email)) { setPending(email); askCode(email); return; }
-    gBtn.disabled = true; gMsg.textContent = 'Sending…';
-    const bad = await sendMail(email);
-    gBtn.disabled = false;
-    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
-    setPending(email); askCode(email);
+    if (want === 'pw') { gMsg.textContent = 'Type your password, or tap "Email me a code".'; gPw.focus(); return; }
+    await codeFlow(email);
+  });
+  gCodeBtn.addEventListener('click', async e => {
+    e.preventDefault();
+    if (!gEmail.checkValidity()) { gEmail.reportValidity(); return; }
+    const email = gEmail.value.trim(); if (!email) return;
+    gPw.value = ''; await codeFlow(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');

@@ -17,8 +17,8 @@
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. The alpaca is already waiting.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. The alpaca says hi.');
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. Ida has the kettle on.'); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. Ida has the kettle on.');
       el.hidden = false;
     } catch (e) {}
   }
@@ -878,33 +878,47 @@
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
     setSent(email); return '';
   }
-  /* ---------- password (Sisi, 6 Dec 2026): anyone who set a password in the help panel signs in with email and password,
-     no email to open. Supabase Auth checks it; the game never stores or sees it after sending. Empty password: the code email. ---------- */
-  const pwLabel = () => { gBtn.textContent = gPw.value ? 'Sign in' : 'Send login email'; };
-  gPw.addEventListener('input', pwLabel);
+  /* ---------- two ways in (Sisi, 6 Dec 2026): "Sign in with password" for anyone who set one in the help panel, or
+     "Email me a code" (new players too). Supabase Auth checks the password; the game never stores or sees it after
+     sending. Enter in the form: with a password it signs in, without one it emails a code. ---------- */
+  const gCodeBtn = $('gCodeBtn');
+  let gWant = '';
+  gBtn.addEventListener('click', () => { gWant = 'pw'; });
+  const gBusy = v => { gBtn.disabled = v; gCodeBtn.disabled = v; };
   async function pwSignIn(email, password) {
-    gBtn.disabled = true; gMsg.textContent = 'Checking…';
+    gBusy(true); gMsg.textContent = 'Checking…';
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    gBtn.disabled = false;
+    gBusy(false);
     if (error || !data || !data.session) {
       console.warn('[garden] password', error && error.message);
       try { window.__uiErr && window.__uiErr(); } catch (e) {}
       gMsg.textContent = error && (/rate|too many/i.test(error.message || '') || error.status === 429) ? 'Too many tries. Wait a minute and try again.'
-        : 'Wrong email or password. No password yet? Empty the password field and we email you a code.';
+        : 'Wrong email or password. No password yet? Tap "Email me a code".';
       return;
     }
-    gPw.value = ''; pwLabel(); clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
+    gPw.value = ''; clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
+  }
+  async function codeFlow(email) {
+    if (waitLeft(email)) { setPending(email); askCode(email); return; }
+    gBusy(true); gMsg.textContent = 'Sending…';
+    const bad = await sendMail(email);
+    gBusy(false);
+    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    setPending(email); askCode(email);
   }
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
+    const want = gWant; gWant = '';
     const email = gEmail.value.trim(); if (!email) return;
     if (gPw.value) { await pwSignIn(email, gPw.value); return; }
-    if (waitLeft(email)) { setPending(email); askCode(email); return; }
-    gBtn.disabled = true; gMsg.textContent = 'Sending…';
-    const bad = await sendMail(email);
-    gBtn.disabled = false;
-    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
-    setPending(email); askCode(email);
+    if (want === 'pw') { gMsg.textContent = 'Type your password, or tap "Email me a code".'; gPw.focus(); return; }
+    await codeFlow(email);
+  });
+  gCodeBtn.addEventListener('click', async e => {
+    e.preventDefault();
+    if (!gEmail.checkValidity()) { gEmail.reportValidity(); return; }
+    const email = gEmail.value.trim(); if (!email) return;
+    gPw.value = ''; await codeFlow(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
