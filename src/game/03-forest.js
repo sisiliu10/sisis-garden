@@ -575,10 +575,10 @@ function renderForest(t){
     if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
     drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});}
+    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inF.forEach(p=>{
     if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
-    list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})});});
+    list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(wdSpear)drawSpear(wdSpear);
   wdParts.forEach(q=>{const k=1-q.age/q.life,x=Math.round(q.x),y=Math.round(q.y);

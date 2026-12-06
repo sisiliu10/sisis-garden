@@ -16,24 +16,25 @@ function drawBubbles(){
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
   const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(OX+x)*S,(OY+y-camR)*S];
   const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
-  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t});
+  const myLift=deskSit?0:potLift(myPot());
+  if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t,lift:myLift});
   else if(fishSay&&fishSay.until>now&&(sc==='garden'||sc==='house'&&hroom===4)) items.push({id:'me',x:av.x,y:av.y-(av.kh||0)-(fish&&fish.ph==='show'?22:0),t:fishSay.t});
-  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true});
-  livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y;if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true});});
+  else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true,lift:myLift});
+  livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y,lift=p.dk?0:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
   const keep=new Set();
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
     if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     // anchored at its bottom centre, on whole pixels (a -50% transform would leave half pixels and blur the text)
-    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36));el.style.left=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px';el.style.top=Math.round(y-el._oh)+'px';});
+    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));el.style.left=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px';el.style.top=Math.round(y-el._oh)+'px';});
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
   if(started&&scaledFor!==(scene==='house'?'house':'world'))resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  update(dt,t);updateAlpaca(dt);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  update(dt,t);updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -74,7 +75,7 @@ function update(dt,t){
   // standing still: face the viewer (the back view is only for walking away, watering or throwing upwards)
   if(len===0&&av.water<=0&&performance.now()>(av.backHold||0)&&!slide)av.back=false;
   if(len>0){
-    dx/=len;dy/=len;if(Math.abs(dx)>.2)av.dir=dx>0?1:-1;const sp=(av.swim?38:riding?(av.run?185:112):av.run?150:70)*dt,nx=av.x+dx*sp,ny=av.y+dy*sp;let mx=false,my=false;
+    dx/=len;dy/=len;if(Math.abs(dx)>.2)av.dir=dx>0?1:-1;const sp=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run))*dt,nx=av.x+dx*sp,ny=av.y+dy*sp;let mx=false,my=false;
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){startJump(nx+dx*10,ny+dy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
@@ -204,10 +205,10 @@ function render(t){
   else if(mySeat===null) list.push({y:av.y,d:()=>withTurn(myFl(),av.x,av.y-(av.kh||0),()=>{const kn=knock||fling,up=tramp&&tramp.t>.12&&tramp.t<.88,rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):up?1:0;
     // squash a little on landing after a leap
     const sq=av.land>0?av.land/.14:0;if(sq){g.save();g.translate(av.x,av.y);g.scale(1+sq*.22,1-sq*.22);g.translate(-av.x,-av.y);}
-    drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-(av.kh||0),myWetUntil>performance.now()&&!av.swim?wetLook(myLook):myLook,{run:rn||!!kn,frame:kn?1:fr,back:av.back,blink:blink||!!kn,can:!gun&&!rn&&!kn&&!tramp&&!visiting&&!!active&&av.water<=0,pour:false,happy:av.water>0&&av.water<.7||!!tramp,heart:myHeartUntil>performance.now()?'#e8506c':(visiting?null:moodColor(gardenAvg(home))),t,shadow:!kn&&!tramp});if(sq)g.restore();})});
+    drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0)-(av.kh||0),myWetUntil>performance.now()&&!av.swim?wetLook(myLook):myLook,{pk:'me',pot:kn?'':myPot(),run:rn||!!kn,frame:kn?1:fr,back:av.back,blink:blink||!!kn,can:!gun&&!rn&&!kn&&!tramp&&!visiting&&!!active&&av.water<=0,pour:false,happy:av.water>0&&av.water<.7||!!tramp,heart:myHeartUntil>performance.now()?'#e8506c':(visiting?null:moodColor(gardenAvg(home))),t,shadow:!kn&&!tramp});if(sq)g.restore();})});
   if(fling&&fling.ph==='head')list.push({y:av.y+.2,d:()=>dizzyStars(av.x,av.y,t)});
   if(hasCat()) list.push({y:cat.y,d:()=>drawCat(t)});
-  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id)):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t}))}));
+  livePeers().filter(p=>p.scene==='garden'&&!p.sg&&!p.ws&&!p.cf&&!p.hm&&!(p.pl&&(p.pl===myPeer()?riding:(peerById(p.pl)||{}).ride))).forEach(p=>list.push({y:p.sl?SL.y+1:trSortY(p),d:()=>p.sl?drawAvatar(g,p.x,p.y,wetL(p),p.sl===1?{back:true,frame:Math.floor((SL.y-1-p.y)/4.9)%2,shadow:false,t}:{sit:true,kick:1,shadow:false,t}):p.ride&&p.swim?drawRiderSwim(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,null,passengerOf(p.id)):p.ride&&!p.swim?drawRider(p.x,p.y,(ghosts[p.id]&&ghosts[p.id].dir)||1,wetL(p),p.moving,t,(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,passengerOf(p.id)):p.swim?drawSwimmer(p.x,p.y,wetL(p),{t,moving:p.moving,back:p.back}):p.cr?drawCarDriven(p.x,p.y,p.cr-1,wetL(p),t,skyState().night>.3,false):withTurn(p.fl,p.x,p.y,()=>drawAvatar(g,p.x,p.y,wetL(p),{pk:p.id,pot:p.fl?'':p.pt,shadow:!p.fl,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,can:p.water,pour:p.water,heart:(ghosts[p.id]&&ghosts[p.id].heartUntil>performance.now())?'#e8506c':null,t}))}));
   livePeers().forEach(p=>{if(p.scene==='garden'&&p.fl===4)list.push({y:p.y+.2,d:()=>dizzyStars(p.x,p.y,t)});});
   {const nowp=performance.now(),drip=(x,y)=>{if(Math.random()<.6)spawn({kind:'drop',x:x+Math.round(Math.random()*10-5),y:y-20+Math.random()*10,vy:10,floor:y,life:1});};
    // soaked by a water balloon: darker wet clothes and hair (wetLook), shiny drops on the head, a puddle at the feet

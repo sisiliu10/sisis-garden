@@ -1294,6 +1294,68 @@ def winter(pw, chk, device):
     chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
 
 
+# --- magic potions: bought in the shop, drunk at once, two minutes as a giant, strongman, lightning, rider or with wings -----
+def potions(pw, chk, device):
+    c = Ctx(pw, device, frozen_clock=True); pg = c.pg
+    P = lambda: pg.evaluate("()=>window.__pot()")
+    me = uid("pot")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:200,v:1}))}catch(e){}" % me)
+    def strip():
+        x0, y0, x1, y1 = P()["box"]
+        from PIL import Image
+        return Image.open(io.BytesIO(pg.screenshot(clip=dict(x=x0, y=y0, width=max(4, x1 - x0), height=max(4, y1 - y0))))).convert("RGB")
+    def coins():
+        t = pg.locator("#coinN").inner_text().strip()
+        return int(t) if t.isdigit() else -1
+    def buy(name):
+        c.press(pg.get_by_role("button", name="Coins and shop"))
+        if not wait_text_fn(pg, lambda: pg.locator("#shopM.show").count() == 1, 4000): return False, {}
+        pg.wait_for_timeout(300)
+        b = pg.locator("#shopList .shi", has_text=name).locator(".shb")
+        c.press(b); pg.wait_for_timeout(250)
+        asked = "?" in b.inner_text()
+        c.press(b); pg.wait_for_timeout(150)
+        return asked, P()
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        wait_text_fn(pg, lambda: coins() > 0, 6000)
+        coins0 = coins()
+        chk("some coins to spend", coins0 >= 100, str(coins0))
+        c.press(pg.get_by_role("button", name="Coins and shop"))
+        chk("the shop has a Potions shelf", wait_seen(pg, pg.locator("#shopM .shi").first, 4000) and pg.locator("#shopList .shg", has_text="Potions").count() == 1)
+        names = ["Giant potion", "Strong potion", "Lightning potion", "Horse potion", "Wing potion"]
+        chk("five potions: giant, strong, lightning, horse, wings", all(pg.locator("#shopList .shi", has_text=n).count() == 1 for n in names))
+        chk("it says how long one lasts", "2 minutes" in pg.locator("#shopList").inner_text())
+        c.press(pg.locator("#shopNo")); pg.wait_for_timeout(300)
+        # the strip above your head, once the view has settled (two pictures in a row look the same)
+        from PIL import ImageChops
+        diff = lambda a, b: (lambda d: d.histogram()[255] / (d.width * d.height))(ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0))
+        before = strip()
+        for _ in range(10):
+            pg.wait_for_timeout(500); nxt = strip()
+            if diff(before, nxt) < 0.05: break
+            before = nxt
+        asked, st = buy("Giant potion")
+        chk("buying asks once (Buy 20?), the second tap buys", asked)
+        chk("the shop closes and you drink it at once", st.get("drink") and pg.locator("#shopM.show").count() == 0, str(st))
+        pg.wait_for_timeout(1600)
+        chk("then you are a giant", P()["k"] == "g", str(P()))
+        chip = pg.locator("#potC")
+        chk("a timer next to the coins says 2:00", seen(chip) and pg.locator("#potCT").inner_text().strip() in ("2:00", "1:59"), pg.locator("#potCT").inner_text() if chip.count() else "")
+        chk("it cost 20 coins", coins() == coins0 - 20, f"{coins0} -> {coins()}")
+        frac = diff(before, strip())
+        chk("you tower over the garden (the space above your head is filled)", frac > 0.25, f"{frac:.2f}")
+        chk("friends see it: your live presence carries the potion", P()["pres"], str(P()))
+        buy("Lightning potion"); pg.wait_for_timeout(1600)
+        chk("a new potion takes over from the old one", P()["k"] == "f" and coins() == coins0 - 35, str(P()))
+        pg.clock.set_fixed_time(c.t0 + datetime.timedelta(seconds=150)); pg.wait_for_timeout(1200)
+        chk("after two minutes it wears off and the timer goes", P()["k"] == "" and not seen(chip), str(P()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1434,4 +1496,8 @@ JOURNEYS += [
     ("P signals", signals, PHONE),
     ("D portal", portal, DESKTOP),
     ("P portal", portal, PHONE),
+]
+JOURNEYS += [
+    ("D potions", potions, DESKTOP),
+    ("P potions", potions, PHONE),
 ]

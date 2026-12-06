@@ -174,9 +174,9 @@ function renderKitchen(t){
   ];
   const sitter=(i,look,bl)=>({y:KCHAIR[i][1],d:()=>drawAvatar(g,KCHAIR[i][0],KCHAIR[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
   if(kSeat!==null)list.push(sitter(kSeat,myLook,blink));
-  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),myLook,{frame:fr,back:av.back,blink,t,run:rn})});}
+  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),myLook,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inK.forEach(p=>{if(p.ks&&p.ks-1!==kSeat)list.push(sitter(p.ks-1,p.look,false));
-    else if(!p.ks)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})});});
+    else if(!p.ks)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   parts.forEach(q=>{if(q.kind==='ksteam'){const k=q.age/q.life,r=k<.3?1:2;g.globalAlpha=.5*(1-k);R(Math.round(q.x),Math.round(q.y),r,r,'#ffffff');g.globalAlpha=1;}});
   if(nt>0){g.globalCompositeOperation='multiply';g.globalAlpha=nt*.45;R(-4,-4,RW+8,RH+8,'#4a5296');g.globalCompositeOperation='lighter';g.globalAlpha=nt*.2;disc(90,24,12,'#3a2a08');g.globalCompositeOperation='source-over';g.globalAlpha=1;}

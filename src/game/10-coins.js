@@ -24,6 +24,12 @@ const SHOP=[
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
   {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
+  // magic potions (10-potion.js): drunk right away, two minutes each; cheap on purpose, they are for playing with friends
+  {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
+  {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
+  {id:'potf',n:'Lightning potion',p:15,g:'Potions',use:1,pot:'f'},
+  {id:'poth',n:'Horse potion',p:25,g:'Potions',use:1,pot:'h'},
+  {id:'potw',n:'Wing potion',p:25,g:'Potions',use:1,pot:'w'},
 ];
 const SHOP_ACC=SHOP.filter(s=>s.acc).map(s=>s.id);
 // most things exist once; garden decorations that fit in more than one spot can be bought up to three times (Sisi, 2 Dec 2026)
@@ -229,6 +235,7 @@ function shopPreview(it){
   const cv=document.createElement('canvas');cv.width=it.id==='car'?64:32;cv.height=it.id==='car'?36:26;const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
+    else if(it.pot)potBottle(8,2,it.pot);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant')drawLantern(16,25,0,false);
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -268,8 +275,9 @@ function renderShop(){
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
-  ['Garden','Cottage','Outfit','Pond'].forEach(grp=>{
+  ['Garden','Potions','Cottage','Outfit','Pond'].forEach(grp=>{
     const h=document.createElement('div');h.className='shg';h.textContent=grp;box.appendChild(h);
+    if(grp==='Potions'){const n=document.createElement('div');n.className='shnote';n.textContent='You drink it at once. It lasts 2 minutes.';box.appendChild(n);}
     const grid=document.createElement('div');grid.className='shgrid';box.appendChild(grid);
     SHOP.filter(s=>s.g===grp).forEach(it=>{
       const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');d.className='shi'+(have?' have':'');
@@ -280,7 +288,7 @@ function renderShop(){
       else{b.innerHTML='<i class="ci"></i>'+it.p;const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
         b.onclick=()=>{if(wallet().n<it.p){disarmBuy();try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
           if(shopArm&&shopArm.b===b){disarmBuy();buy(it);}else{armBuy(b,it);try{Sfx.click();}catch(e){}}};}
-      if(it.use&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
+      if(it.id==='bait'&&w.bait){nm.textContent=it.n+' ('+w.bait+' left)';}
       const pv=shopPreview(it);if(it.id==='car'){pv.style.width='128px';pv.style.height='72px';d.style.gridColumn='span 2';}   // the car is wider (same 2x pixels), its tile takes two places
       d.append(pv,nm,b);grid.appendChild(d);});
   });
@@ -289,7 +297,9 @@ function renderShop(){
 function buy(it){
   const w=wallet();if(w.n<it.p)return;
   if(!it.use&&w.own.filter(x=>x===it.id).length>=(it.max||1))return;
-  w.n-=it.p;if(it.use)w.bait+=5;else w.own.push(it.id);
-  saveWallet();try{Sfx.yay(.45);}catch(e){}
+  w.n-=it.p;if(it.pot){}else if(it.use)w.bait+=5;else w.own.push(it.id);
+  saveWallet();
+  if(it.pot){closeShop();drinkPotion(it.pot);return;}   // straight to your lips
+  try{Sfx.yay(.45);}catch(e){}
   renderShop();
 }

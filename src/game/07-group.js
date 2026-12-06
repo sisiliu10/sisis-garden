@@ -100,9 +100,9 @@ function renderGrp(t){
   grpMembers.slice(0,12).forEach((p,i)=>{const b=grpBed(i);list.push({y:b.y,d:()=>drawGrpBed(p,i,t)});});
   list.push({y:GR_BOARD.y,d:()=>{const x=GR_BOARD.x,y=GR_BOARD.y;R(x-1,y-6,2,8,'#7a4a2c');R(x-11,y-20,22,15,'#a8714a');R(x-10,y-19,20,13,'#e8d4a8');
     const n=Math.min(4,grpFeed().length);for(let i=0;i<n;i++)R(x-8+(i%2)*9,y-17+Math.floor(i/2)*6,7,4,['#fff6b0','#ffd1dc','#d6f3ff','#e2ffd0'][i]);}});
-  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{pk:'me',pot:myPot(),run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
   const peers=livePeers().filter(p=>p.scene==='group');
-  peers.forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
+  peers.forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(av.target){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   g.restore();

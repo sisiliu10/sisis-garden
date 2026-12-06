@@ -36,6 +36,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill),
   5 Café Moss (`03-cafe.js`, from the map: Ida, an AI host who remembers you; see below).
+- Magic potions (`10-potion.js`, Sisi 6 Dec 2026): bought in the shop (group 'Potions', `pot:` in `SHOP`), drunk at once,
+  2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`
+  with `pk` (who) and `pot` (which potion) and are drawn by `potAvatar`; the presence carries one letter `pt`. Stored only
+  in the browser.
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles

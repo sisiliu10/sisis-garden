@@ -126,8 +126,8 @@ function renderTree(t){
   drawTreeRoom(t,nt);
   const blink=(t%4)<.12,list=[{y:TH_MAT[3],d:drawMattress},{y:TH_BEAN.y,d:drawBeanbag}];
   if(tLie)list.push({y:TH_MAT[3]+.2,d:()=>drawLying(g,TH_LIE[0],TH_LIE[1],me().look,tLieT>6||blink,t)});
-  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{frame:fr,back:av.back,blink,t,run:rn})});}
-  inT.forEach(p=>list.push(p.tn?{y:TH_MAT[3]+.1,d:()=>drawLying(g,TH_LIE[0]+(tLie?10:0),TH_LIE[1]+(tLie?8:0),p.look,true,t)}:{y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
+  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+  inT.forEach(p=>list.push(p.tn?{y:TH_MAT[3]+.1,d:()=>drawLying(g,TH_LIE[0]+(tLie?10:0),TH_LIE[1]+(tLie?8:0),p.look,true,t)}:{y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(thFlies)thFlies.L.forEach(f=>{const on=Math.sin(t*6+f.ph)>-.3;if(!on)return;const x=Math.round(f.x),y=Math.round(f.y);R(x,y,1,1,'#f4ff7a');X.globalAlpha=.3;R(x-1,y,3,1,'#f4ff7a');R(x,y-1,1,3,'#f4ff7a');X.globalAlpha=1;});
   parts.forEach(q=>{if(q.kind==='z'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=Math.max(0,1-q.age/q.life);R(x,y,3,1,'#ffffff');R(x+1,y+1,1,1,'#ffffff');R(x,y+2,3,1,'#ffffff');g.globalAlpha=1;}});

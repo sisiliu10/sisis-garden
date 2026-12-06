@@ -2,6 +2,23 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Mittag (Zaubertränke)
+- Sisi: Figuren trinken einen „Zaubertrank“ und sind 2 Minuten größer, muskulöser, schneller, reiten ein starkes Pferd oder haben Flügel; auf Proportionen, Komposition und Perspektive achten.
+- Neu `src/game/10-potion.js`. Im Shop ein Regal „Potions“ mit fünf eigenen Flaschen: Giant 20, Strong 15, Lightning 15, Horse 25, Wing 25 Münzen.
+  Kaufen wie immer mit zwei Taps, dann schließt der Shop und sie trinkt sofort: Arm hoch, Flasche an den Mund, drei Schlucke, dann ein Puff in der Farbe des Tranks.
+- Wirkung, je 2 Minuten, ein Trank zur Zeit (ein neuer ersetzt den alten):
+  - Riese: ganze Figur doppelt so groß (jeder Pixel verdoppelt, bleibt scharf).
+  - Stark: breite Brust, beide Arme im Bizeps-Pose.
+  - Blitz: doppelt so schnell, gelbe Nachbilder, Speed-Linien, kleine Blitze.
+  - Pferd: ein kräftiges braunes Pferd mit schwarzer Mähne, von der Seite wie das Alpaka, galoppiert beim Laufen.
+  - Flügel: schwebt über dem eigenen Schatten mit flatternden Flügeln.
+- Freunde sehen es live: die Presence trägt einen Buchstaben `pt`. Namensschild und Sprechblase rutschen mit nach oben.
+- Drinnen in den Häuschen-Räumen warten Riese und Pferd draußen, Flügel, Muskeln und Tempo kommen mit.
+- Neben den Münzen zeigt ein Chip die Flasche und die Restzeit. Gespeichert nur im Browser (`garden-potion-<uid>`), nichts Neues auf dem Server.
+- Vera: zwei Runden. Runde 1 „fix“: Blitz unlesbar, Trink-Moment wie eine Karotte, Flügelflasche auf Weiß unsichtbar, Puff matschig. Runde 2 „ship“; danach noch Puff um die Figur herum statt drauf und deckende Nachbilder.
+- Blind-Test `potions` (Handy und Computer): Regal, zwei Taps, sofort trinken, Riese füllt den Platz über dem Kopf, Presence, neuer Trank ersetzt den alten, nach 2 Minuten vorbei.
+- Später: Shop-× liegt beim Scrollen auf der ersten Karte, Pferd im Stand etwas lebendiger, drinnen ein Hinweis, dass Riese und Pferd draußen warten, eigene Flaschenform im Chip.
+
 ## 6. Dez 2026, Vormittag (Winter: Wiese bleibt grün)
 - Sisi: Die Schneedecke auf der Wiese „doesn't look that good“, Schnee nur auf den Hecken im Hintergrund, die Wiese bleibt grün.
 - `drawBG`: Im Dezember bleiben Schneekappen auf den Hecken, Schnee auf den Bergen und dem Dach und der leichte Schneefall.

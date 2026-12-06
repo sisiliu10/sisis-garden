@@ -191,6 +191,7 @@ function furCoat(r,back,o,O,top,sk){
   pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk,top),keep);
 }
 function drawAvatar(ctx,fx,fy,look,o){
+  if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);   // a walking avatar that may be under a magic potion (10-potion.js)
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
   const ox=Math.round(fx)-7, oy=Math.round(fy)-25;
   const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(ox+a,oy+b,w,h);};
@@ -198,7 +199,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   // a dress takes the top's place; a swimsuit leaves the arms bare
   const fur=look.coat==='fur',tc=fur?FUR.base:B==='dress'?bc:B==='swim'?sk:look.top,td=fur?FUR.mid:B==='dress'?bd:shade(tc,-.16);
   const shrug=look.coat==='shrug',ft=feetFn(r,look.feet,O,sk),sh=shirtOf(look),bare=bareArms(look),ac=shrug?SHRUG.c:bare?sk:tc,ad=shrug?SHRUG.d:bare?shade(sk,-.08):td;
-  const back=!!o.back,f=o.frame||0,st=look.hair;
+  const back=!!o.back,f=o.frame||0,st=look.hair,mus=o.pot==='m'&&!o.sit&&!o.hang;   // mus: the strong potion
   if(o.shadow!==false){ctx.fillStyle='rgba(40,80,40,.28)';ctx.fillRect(ox+3,oy+24,8,1);ctx.fillRect(ox+2,oy+25,10,1);ctx.fillRect(ox+3,oy+26,8,1);}
   if(o.heart){const hy=-10+(Math.sin(o.t*3)>0?0:-1);[[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>r(5+a,hy+b,1,1,o.heart));r(6,hy+1,1,1,'rgba(255,255,255,.7)');}
   if(st==='long'){r(1,3,12,15,hc);r(1,3,1,15,hd);r(12,3,1,15,hd);r(2,17,10,1,hd);}
@@ -225,15 +226,19 @@ function drawAvatar(ctx,fx,fy,look,o){
     const A=f!==2, up=A?4:8, dn=A?8:4, so=A?-1:1;
     r(up,20,2,1,legC);r(up+(A?-1:1),21,2,1,legC);ft(up+(A?-2:1),21);
     r(dn,20,2,4,legC);ft(dn+so*-1,23);
-    r(1,12+(A?-1:2),1,4,O);r(2,12+(A?-1:2),2,4,ac);r(2,15+(A?-1:2),2,1,sk);
-    r(12,12+(A?2:-1),1,4,O);r(10,12+(A?2:-1),2,4,ac);r(10,15+(A?2:-1),2,1,sk);
+    if(mus)potArms(r,sk,O,ac,ad,A?1:0);
+    else{r(1,12+(A?-1:2),1,4,O);r(2,12+(A?-1:2),2,4,ac);r(2,15+(A?-1:2),2,1,sk);
+    r(12,12+(A?2:-1),1,4,O);r(10,12+(A?2:-1),2,4,ac);r(10,15+(A?2:-1),2,1,sk);}
   }else{
   const lu=f===1?1:0,ru=f===2?1:0;
   r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
-  r(1,12,1,5,O);r(12,12,1,5,O);r(2,12,2,5,ac);r(10,12,2,5,ac);r(2,16,2,1,ad);r(10,16,2,1,ad);r(2,17,2,1,sk);r(10,17,2,1,sk);
+  if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
+  else{r(1,12,1,5,O);r(2,12,2,5,ac);r(2,16,2,1,ad);r(2,17,2,1,sk);if(!o.sip){r(12,12,1,5,O);r(10,12,2,5,ac);r(10,16,2,1,ad);r(10,17,2,1,sk);}}   // o.sip: the right arm is up, drinking a potion
   }
-  r(4,12,6,6,tc);r(4,17,6,1,td);if(!back&&sh!=='turtle'&&sh!=='hoodie')r(6,12,2,1,sk);
-  if(sh&&!fur)shirtDeco(r,sh,tc,sk,back,!o.sit&&!o.run&&!o.hang||!!o.ride);
+  if(mus){r(3,12,8,6,tc);r(3,17,8,1,td);r(2,15,1,3,O);r(11,15,1,3,O);}   // a broad chest
+  else{r(4,12,6,6,tc);r(4,17,6,1,td);}if(!back&&sh!=='turtle'&&sh!=='hoodie')r(6,12,2,1,sk);
+  if(sh&&!fur)shirtDeco(r,sh,tc,sk,back,!mus&&(!o.sit&&!o.run&&!o.hang||!!o.ride));
+  if(mus&&!back&&!fur&&(sh==='tee'||sh==='tank'||sh==='turtle'||sh==='crop')){r(4,14,2,1,td);r(8,14,2,1,td);r(6,15,2,1,td);}   // pecs (not over a print)
   if(B==='swim'){r(4,12,6,6,bc);r(4,17,6,1,bd);r(5,12,4,1,sk);if(!back)r(6,13,2,1,sk);}
   if(B==='pants'||B==='shorts'){r(4,18,6,2,bc);r(4,19,6,1,bd);}else if(B==='swim'){r(4,18,6,1,bc);r(5,19,4,1,bd);}else if(B==='dress'){r(3,18,8,1,bc);r(2,19,10,3,bc);r(2,21,10,1,bd);r(4,19,1,2,bd);r(9,19,1,2,bd);r(2,22,10,1,shade(bc,.3));}else{r(3,18,8,1,bc);r(2,19,10,2,bc);r(2,20,10,1,bd);}
   if(sh==='star'&&!fur){const d=shade(tc,-.24);r(3,18,8,2,tc);r(3,18,1,2,d);r(10,18,1,2,d);if(!back){r(6,18,1,1,d);r(8,18,1,1,d);r(4,19,1,1,d);}

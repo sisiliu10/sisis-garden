@@ -337,8 +337,8 @@ function gxPointer(lx,ly){
 function gxPeers(){return livePeers().filter(p=>p.scene==='thought'&&(p.gr||'in')===gxR);}
 let gxHideMe=false;
 function gxPeople(t,list){
-  if(!gxHideMe&&!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
-  gxPeers().forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
+  if(!gxHideMe&&!voy)list.push({y:av.y,d:()=>{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;drawAvatar(g,av.x,av.y,me().look,{pk:'me',pot:myPot(),run:rn,frame:fr,back:av.back,blink:(t%4)<.12,t});}});
+  gxPeers().forEach(p=>list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?[1,0,2,0][Math.floor(t*8+p.x)%4]:0,back:p.back,blink:((t+p.x)%4)<.12,t})}));
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
 }
 const GX_PRIS=[{x:50,l:{skin:'#eab892',hair:'short',hairColor:'#3b2a22',top:'#9a8a7a',bottom:'pants',bottomColor:'#6a5a4a',acc:'none'}},{x:74,l:{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#a89580',bottom:'skirt',bottomColor:'#6a5a4a',acc:'none'}},{x:122,l:{skin:'#cf9670',hair:'bun',hairColor:'#1d1a22',top:'#9a8a7a',bottom:'pants',bottomColor:'#5a4a3a',acc:'none'}},{x:146,l:{skin:'#fde4d0',hair:'bob',hairColor:'#6b4430',top:'#a89580',bottom:'skirt',bottomColor:'#5a4a3a',acc:'none'}}];

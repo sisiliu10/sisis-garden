@@ -203,6 +203,17 @@ const Sfx=(()=>{
     k.connect(f);f.connect(kg);kg.connect(c.destination);k.start(t+.1);k.stop(t+.34);}
   // something did not work: a wrong answer, a fish that got away, a field left empty, a place you cannot go yet
   function err(strong){UiCue.cue('error',strong?{emphasis:'strong'}:undefined,3);}
-  return {err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  // a potion: three quick gulps (low bubbles that drop in pitch), then the magic: a rising shimmer of soft bells
+  function gulp(vol){const c=ready();if(!c)return;const t0=c.currentTime+.05,v=(vol===undefined?1:vol)*.22;
+    [0,.27,.54].forEach((dt,i)=>{const t=t0+dt,f=230-i*18,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;
+      o.type='sine';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+.11);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+.15);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.17);});}
+  function magic(vol){const c=ready();if(!c)return;const t0=c.currentTime+.01,v=(vol===undefined?1:vol)*.07;
+    const out=c.createGain();out.gain.value=1;const echo=c.createDelay();echo.delayTime.value=.12;const fb=c.createGain();fb.gain.value=.3;out.connect(c.destination);out.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(c.destination);
+    [784,988,1175,1568,1976,2349].forEach((f,i)=>{const t=t0+i*.055,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.5);o.connect(g);g.connect(out);o.start(t);o.stop(t+.55);});
+    const n=c.createBufferSource();n.buffer=noiseBuf(c,.5);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const ng=c.createGain();
+    ng.gain.setValueAtTime(.0001,t0);ng.gain.linearRampToValueAtTime(v*.5,t0+.1);ng.gain.exponentialRampToValueAtTime(.0003,t0+.5);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t0);n.stop(t0+.5);}
+  return {gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
