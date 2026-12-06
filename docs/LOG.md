@@ -2,6 +2,31 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Abend (Gemüsebeet, Café Ida auf der Karte, Idas Speisekarte)
+- Sisi: „Gemüse anbauen im Garten und bei so nem Marktstand an andere Player verkaufen“. Ihre Antworten: wachsen wie bei
+  Sunflower Land, Tagespreise, verkaufen nur live wenn beide da sind, Käufer kochen damit oder sammeln. Drei Schritte, der
+  erste ist da: das Gemüsebeet.
+- Gemüsebeet (`10-veg.js`): sechs Beete unten links zwischen Skill-Beeten und Teich, daneben eine Gemüsekiste. Tippen auf
+  ein leeres Beet: hinlaufen, Samen wählen (kostet Münzen), wächst in Echtzeit (Radieschen 1 min, Kartoffel 5 min,
+  Karotte 1 h, Kohl 2 h, Rote Bete 4 h, Kürbis 8 h). Reif: funkelt, Tippen erntet in die Kiste. Besucher sehen Beet und
+  Kiste, ernten oder säen nicht. Eigene Zeile `gardens/<uid>/x/veg` (öffentlich wie der Waldbeutel, nur Sorte, Saatzeit
+  und Zahlen), in `bridge.js` geprüft; im Portal nur im Browser. Neuer Test `veg` (Handy und Computer).
+- Platz gemacht: Vogeltränke steht zuerst an ihrem zweiten Platz (230,442), dritte Bank und zweiter Zwerg haben neue
+  Plätze; Skill-Beete lassen sich nicht mehr unter y 440 ziehen (und werden höchstens dort gezeigt).
+- Sisi (mit Bild): „Coffee Shop in der Karte sollte eher so aussehen“. Café Moss auf der Karte neu gezeichnet als kleiner
+  Laden: Schild „CAFE“, rot-rosa gestreifte Markise mit Fransen, Fenster mit Blumenkästen, Tür, großes Fenster, Tisch mit
+  zwei Stühlen und Tasse auf dem Gehweg, eine Tasse hängt an der Ecke. Eigene Zeichnung im Stil der Karte, keine Kopie
+  des Bildes. Nachts leuchten die Fenster.
+- Sisi: Speisekarte von Ida (Cappuccino, Flat White, Matcha Latte, Americano, Espresso, Acai Bowl, Pain au Chocolat,
+  Banana Bread). Die Tafel an der Café-Wand ist neu gezeichnet; antippen öffnet eine Tafel-Karte mit acht eigenen
+  Pixel-Stickern, ein Tipp tippt „A flat white, please.“ für Ida vor. Idas Prompt kennt nur diese Karte (alles gratis),
+  Edge Function `agents` neu deployed (Sisi hat zugestimmt).
+- Sisi: „Café Moss umbenennen in Café Ida“: überall (Karte, Raumtitel, Speisekarte, Idas Text: das Café trägt ihren
+  Namen). Kartenschild steht jetzt über dem Laden, damit es auf dem Handy nichts verdeckt (`above` in WM_PLACES).
+- Vera: Karte nach Runde 1 „ship“; Beet und Karte mit Korrekturen (Kohl mit Blättern statt „+“, Kartoffel als zwei
+  Knollen, Kürbis und Rote Bete schattiert, Figur bleibt beim Ernten auf dem Gras vor dem Beet, Flat White in
+  Milchkaffee-Braun, Münzpreise in einer Spalte).
+- Annahmen: Samenpreise und Zeiten (oben) sind ein erster Wurf; Verkaufspreise kommen mit dem Marktstand (Schritt 2).
 ## 6. Dez 2026, Abend (Musik war zu leise)
 - Sisi: „ich höre immer noch keine Musik“. Gemessen (Analyser am Ausgang, Chromium und WebKit): die Musik lief, aber ihre
   lautesten Stellen erreichten nur 3 % der Vollaussteuerung (RMS um -40 dBFS), und Handy-Lautsprecher spielen den Bass

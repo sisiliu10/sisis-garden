@@ -1502,7 +1502,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 #fbPageBox .asafe{gap:16px;margin-top:10px}
 @media (max-width:560px){#fbPageBox .atix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Café Moss: talking to Ida like a visit, not a chat window (Sisi, 6 Dec 2026). Warm paper in a thin frame of the café's
+/* Café Ida: talking to Ida like a visit, not a chat window (Sisi, 6 Dec 2026). Warm paper in a thin frame of the café's
    own wood, her portrait taped on at the top left, her words as speech; the room's chat bar hides while she talks. */
 .idap{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0 auto;width:min(480px,calc(100% - 20px));z-index:40;box-sizing:border-box;
   background:#b47e50 repeating-linear-gradient(180deg,transparent 0 4px,#9a6a40 4px 5px,transparent 5px 9px,#c99a6a 9px 10px);border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:5px;color:#2a2430;font-family:"Pixelify Sans",sans-serif}
@@ -1606,3 +1606,28 @@ body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
   .vopt{padding:5px 10px}
   .votebox{margin-bottom:6px}.votebox .vo{gap:5px}.votebox .vq{margin-bottom:6px}
 }
+/* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
+.vegp{width:min(330px,100%)}
+.vegl{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
+.vegs{display:grid;grid-template-columns:39px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
+button.vegs{cursor:pointer}
+button.vegs:hover,button.vegs:focus-visible{background:#efe7d6;outline:none}
+button.vegs:disabled{opacity:.45;cursor:default;background:none}
+.vegs canvas{width:39px;height:33px;image-rendering:pixelated}
+.vegt{display:flex;flex-direction:column;line-height:18px}
+.vegt b{font-size:15px}
+.vegt span{font-size:13px;color:var(--muted)}
+.vegc{display:inline-flex;align-items:center;gap:7px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;font-weight:600}
+.vegc .vn{display:inline-block;width:18px;text-align:right}
+.vegn{font-size:13px;color:var(--muted);margin:10px 8px 0;text-align:left;line-height:18px}
+/* Ida's menu in Café Ida: a little chalkboard in a wooden frame (03-cafe.js) */
+#cfmM .panel.cfmp{width:min(330px,100%);background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
+#cfmM h2.cfmh{display:block;margin:2px 0 2px;font-size:24px;font-weight:700;color:#efe9dc;letter-spacing:.5px}
+.cfmt{margin:10px 0 2px;font-size:14px;font-weight:600;color:#f4a7b9}
+.cfmt.eat{color:#e8b06a}
+.cfml{display:flex;flex-direction:column}
+.cfmi{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px;width:100%;background:none;border:0;padding:3px 6px;font:inherit;font-size:16px;color:#efe9dc;text-align:left;cursor:pointer}
+.cfmi:hover,.cfmi:focus-visible{background:#3c4a40;outline:none}
+.cfmp2{display:flex;justify-content:center;align-items:center;min-height:36px}
+.cfmn{margin:12px 0 0;font-size:14px;color:#efe9dc;line-height:18px}
+.cfmn.sm{margin-top:2px;font-size:12px;color:#b9c3b5}

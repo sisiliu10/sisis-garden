@@ -1518,7 +1518,7 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 #fbPageBox .asafe{gap:16px;margin-top:10px}
 @media (max-width:560px){#fbPageBox .atix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Café Moss: talking to Ida like a visit, not a chat window (Sisi, 6 Dec 2026). Warm paper in a thin frame of the café's
+/* Café Ida: talking to Ida like a visit, not a chat window (Sisi, 6 Dec 2026). Warm paper in a thin frame of the café's
    own wood, her portrait taped on at the top left, her words as speech; the room's chat bar hides while she talks. */
 .idap{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0 auto;width:min(480px,calc(100% - 20px));z-index:40;box-sizing:border-box;
   background:#b47e50 repeating-linear-gradient(180deg,transparent 0 4px,#9a6a40 4px 5px,transparent 5px 9px,#c99a6a 9px 10px);border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:5px;color:#2a2430;font-family:"Pixelify Sans",sans-serif}
@@ -1622,6 +1622,31 @@ body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
   .vopt{padding:5px 10px}
   .votebox{margin-bottom:6px}.votebox .vo{gap:5px}.votebox .vq{margin-bottom:6px}
 }
+/* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
+.vegp{width:min(330px,100%)}
+.vegl{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
+.vegs{display:grid;grid-template-columns:39px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
+button.vegs{cursor:pointer}
+button.vegs:hover,button.vegs:focus-visible{background:#efe7d6;outline:none}
+button.vegs:disabled{opacity:.45;cursor:default;background:none}
+.vegs canvas{width:39px;height:33px;image-rendering:pixelated}
+.vegt{display:flex;flex-direction:column;line-height:18px}
+.vegt b{font-size:15px}
+.vegt span{font-size:13px;color:var(--muted)}
+.vegc{display:inline-flex;align-items:center;gap:7px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;font-weight:600}
+.vegc .vn{display:inline-block;width:18px;text-align:right}
+.vegn{font-size:13px;color:var(--muted);margin:10px 8px 0;text-align:left;line-height:18px}
+/* Ida's menu in Café Ida: a little chalkboard in a wooden frame (03-cafe.js) */
+#cfmM .panel.cfmp{width:min(330px,100%);background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
+#cfmM h2.cfmh{display:block;margin:2px 0 2px;font-size:24px;font-weight:700;color:#efe9dc;letter-spacing:.5px}
+.cfmt{margin:10px 0 2px;font-size:14px;font-weight:600;color:#f4a7b9}
+.cfmt.eat{color:#e8b06a}
+.cfml{display:flex;flex-direction:column}
+.cfmi{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px;width:100%;background:none;border:0;padding:3px 6px;font:inherit;font-size:16px;color:#efe9dc;text-align:left;cursor:pointer}
+.cfmi:hover,.cfmi:focus-visible{background:#3c4a40;outline:none}
+.cfmp2{display:flex;justify-content:center;align-items:center;min-height:36px}
+.cfmn{margin:12px 0 0;font-size:14px;color:#efe9dc;line-height:18px}
+.cfmn.sm{margin-top:2px;font-size:12px;color:#b9c3b5}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2140,7 +2165,7 @@ const slotOf=p=>(p.bed?BED_SLOTS:SLOTS)[p.slot]||SLOTS[0];
 const posOf=p=>{
   if(!p.pos) return slotOf(p);
   const m=p.bed?BED_W/2+4:30, lo=-OX+m, hi=p.bed?88:CW+OX-m, cx=clamp(p.pos.x,lo,hi);
-  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.pos.y];
+  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,440):p.pos.y];   // beds stay above the vegetable patch
   // placed on a wider screen, out of view here: fall back to its own spot when that is free
   const sl=slotOf(p), free=!(p.bed?skills():projects()).some(q=>{if(q===p)return false;
     const qp=q.pos&&q.pos.x>=lo&&q.pos.x<=hi?[q.pos.x,q.pos.y]:slotOf(q);
@@ -3081,7 +3106,7 @@ function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');
   if(k==='groups'){openGroups();return;}
   if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;   // the forest, also from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}
-  if(k==='cafe'){if(!started||scene==='house'&&hroom===5)return;   // Café Moss, from the map
+  if(k==='cafe'){if(!started||scene==='house'&&hroom===5)return;   // Café Ida, from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterCafe();return;}
   if(k==='arcade'){if(!started||scene==='house'&&hroom===2)return;   // the arcade hall: a room of the cottage machinery, reached from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterArcade();return;}
@@ -4991,7 +5016,7 @@ window.__forestNear=k=>{let p=null;
   else{const b=WD_BUSH[+String(k).replace('bush','')||0];p=[b.x+(b.x<WD_CLEAR.x?-18:18),b.y+2];}
   if(!p)return false;av.x=p[0];av.y=p[1];av.target=null;wdCam=null;return true;};
 window.__forestCalm=v=>{wdCalm=!!v;};
-/* ================= Café Moss: Ida, a host who remembers you (hroom 5, Sisi, 5 Dec 2026) =================
+/* ================= Café Ida: Ida, a host who remembers you (hroom 5, Sisi, 5 Dec 2026) =================
    A small café on the map. Behind the counter stands Ida: her own character (warm, curious, a little cheeky, famous
    for her cardamom buns). You talk to her by typing; on a phone the keyboard's microphone key works too. She answers
    in character and remembers you between visits: short notes about what you told her and how you treat her, kept in
@@ -5007,7 +5032,7 @@ const CF_PLANTS=[[13,108],[199,108]];
 const CF_OBJ=[
   {k:'exit',x:RW/2,y:RH-8,label:'Back to the garden',act:()=>{av.target={x:RW/2,y:RH+4};},box:[RW/2-16,RH-16,RW/2+16,RH]},
   {k:'ida',x:CF_IDA.x,y:114,label:'Talk to Ida',sub:'She remembers you',act:()=>openIda(),box:[86,60,126,100],hl:[90,64,122,98]},
-  {k:'menu',x:174,y:106,label:'The menu',sub:'Oat latte, cardamom bun, hot chocolate, mint tea',act:()=>openIda("What's good today?"),box:[150,8,198,36]},
+  {k:'menu',x:174,y:106,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[150,8,198,36]},
 ];
 let cfEmote=null,cfSteam=0;
 function enterCafe(){
@@ -5067,7 +5092,13 @@ function drawCafeWall(t,nt){
   [[78,'#fffdf7'],[88,'#e9b9a9'],[98,'#fffdf7'],[110,'#9fc4ef'],[122,'#fffdf7'],[132,'#f2d16b']].forEach(([x,c])=>{R(x,21,6,5,sh('#2a2430'));R(x+1,22,4,3,sh(c));R(x+5,22,2,2,sh('#2a2430'));});
   // the chalkboard menu
   R(150,6,48,30,sh('#7a4a2a'));R(152,8,44,26,sh('#2f3a32'));
-  const ch=sh('#efe9dc');R(162,11,24,2,ch);R(158,17,4,3,sh('#f4a7b9'));R(164,18,20,1,ch);R(158,23,4,3,sh('#d8a066'));R(164,24,16,1,ch);R(158,29,4,3,sh('#7a4a2a'));R(164,30,18,1,ch);R(186,30,4,1,ch);
+  // Ida's menu (Sisi, 6 Dec 2026): five drinks under a little cup on the left, the acai bowl, pain au chocolat and banana bread on the right
+  const ch=sh('#efe9dc');R(162,10,24,2,ch);
+  R(156,15,4,3,sh('#efe9dc'));R(160,16,1,1,sh('#efe9dc'));R(157,15,2,1,sh('#a8744a'));R(155,18,6,1,sh('#d8a066'));
+  [13,10,12,9,7].forEach((w,i)=>R(155,21+i*2,w,1,ch));
+  R(177,14,7,1,sh('#8e3f8e'));R(178,13,2,1,sh('#ffd84a'));R(181,13,1,1,sh('#e8506c'));R(178,15,5,1,sh('#efe9dc'));R(176,17,14,1,ch);
+  R(177,20,7,2,sh('#d8a066'));R(177,20,1,2,sh('#4a2e20'));R(183,20,1,2,sh('#4a2e20'));R(176,23,16,1,ch);
+  R(177,26,7,2,sh('#9a6438'));R(179,25,3,1,sh('#ffe27a'));R(176,29,12,1,ch);
   // a garland of little flags along the top of the wall
   for(let x=2;x<RW-2;x++){const y=2+Math.round(Math.sin((x-2)/(RW-4)*Math.PI*3)**2*3);R(x,y,1,1,sh('#5a3420'));
     if(x%9===4){const c=['#e05a5a','#f4e6cc','#6f8f4a','#e8b84a'][(x/9|0)%4];R(x-2,y+1,5,2,sh(c));R(x-1,y+3,3,1,sh(c));R(x,y+4,1,1,sh(c));}}
@@ -5362,6 +5393,32 @@ idaFor.onclick=async()=>{if(!window.__npc)return;
   const box=idaP.querySelector('#idaNotes');
   if(ok){box.textContent='Ida tears out your page. Next time she meets you, it is like the first time.';idaMem={visits:0,regard:0};idaFriend();idaHello=false;}
   else box.textContent=IDA_LOST;};
+/* ---- Ida's menu (Sisi, 6 Dec 2026): a chalkboard card with her eight things, each with its own little picture (Bob);
+   tap one and you ask Ida for it. Everything is on the house. ---- */
+const CF_MENU_PAL={k:'#2a2430',w:'#fffdf7',W:'#e5d2ae',f:'#f3e2c2',h:'#8a5a36',c:'#4a2e20',C:'#a8744a',v:'#9cb88a',g:'#5f9a44',G:'#a8d08d',
+  a:'#5a2a5e',A:'#8e3f8e',y:'#ffe27a',n:'#9a6438',N:'#6b4430',Y:'#c98a4a',T:'#c8a27a',r:'#e8506c',O:'#d98a5a',b:'#d8a066',B:'#f0c890',d:'#4a2e20',S:'#d9c4a3',s:'#c9d3dd'};
+const CF_MENU=[
+  {k:'cappuccino',n:'Cappuccino',g:0,art:['...s..s.....','.kkkkkkkkk..','.kffhfhffk..','.kfffhfffkkk','.kwwwwwwwk.k','.kwwwwwwWkkk','..kwwwwWk...','kkkkkkkkkkk.','.kSSSSSSSk..','..kkkkkkk...']},
+  {k:'flat white',n:'Flat white',g:0,art:['..s..s....','.kkkkkkk..','.kfffffk..','.kTTwTTkkk','.kwwwwwk.k','.kwwwwWkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...']},
+  {k:'matcha latte',n:'Matcha latte',g:0,art:['.kkkkkk.','.kwfffk.','.kwGGGk.','.kwGGGk.','.kwgggk.','.kwgggk.','.kwgggk.','.kwgggk.','..kkkk..']},
+  {k:'americano',n:'Americano',g:0,art:['..s..s....','.kkkkkkk..','.kcccCck..','.kwwwwwkkk','.kwwwwwk.k','.kwwwwwk.k','.kwwwwwkkk','.kwwwwWk..','..kkkkk...']},
+  {k:'espresso',n:'Espresso',g:0,art:['..s.s....','.........','..kkkkk..','..kCcCk..','..kwwwkkk','..kwwWk.k','...kwkkkk','kkkkkkkk.','.kSSSSk..','..kkkk...']},
+  {k:'acai bowl',n:'Acai bowl',g:1,art:['...kkkkkk...','.kkyyAArrkk.','kAAyyAArrAAk','kAaAAAAaAAak','kkkkkkkkkkkk','.kOOOOOOOOk.','..kOOOOOOk..','...kkkkkk...']},
+  {k:'pain au chocolat',n:'Pain au chocolat',g:1,art:['.kkkkkkkkkk.','kdBBBBBBBBdk','kdbBbbBbbbdk','kdbbbbbbbbdk','.kkkkkkkkkk.']},
+  {k:'banana bread',n:'Banana bread',g:1,art:['..kkkkkkkk..','.kNNNNNNNNk.','kNNYYYYYYNNk','knnnnnnnnnnk','knnnnnnnnnnk','.kkkkkkkkkk.']},
+];
+const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
+cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="Ida\'s menu"><h2 class="cfmh">Café Ida</h2>'+
+  '<h3 class="cfmt">Drinks</h3><div class="cfml" id="cfmD"></div><h3 class="cfmt eat">To eat</h3><div class="cfml" id="cfmE"></div>'+
+  '<p class="cfmn">All on the house.</p><p class="cfmn sm">Tap one to ask Ida for it.</p></div>';
+document.body.appendChild(cfmM);
+CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='cfmi';b.dataset.k=it.k;
+  const pic=document.createElement('span');pic.className='cfmp2';pic.appendChild(pxArt(it.art,CF_MENU_PAL,true));
+  b.append(pic,pgEl('span','',it.n));b.onclick=()=>{closeCafeMenu();openIda((/^[aeiou]/i.test(it.n)?'An ':'A ')+it.k+', please.');};
+  cfmM.querySelector(it.g?'#cfmE':'#cfmD').appendChild(b);});
+function openCafeMenu(){cfmM.classList.add('show');}
+function closeCafeMenu(){cfmM.classList.remove('show');}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
 window.__cafe=()=>({room:scene==='house'&&hroom===5,open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
@@ -7308,7 +7365,7 @@ document.getElementById('moveCancel').onclick=()=>endMove();
 function endMove(){moving=null;moveHover=null;moveBar.hidden=true;lastActive=undefined;}
 function canPlace(p,x,y){
   if(p.bed){
-    if(y<376||y>470||x<-OX+BED_W/2+2||x>88) return false;
+    if(y<376||y>440||x<-OX+BED_W/2+2||x>88) return false;   // below 440 is the vegetable patch
     if(Math.abs(x-120)<BED_W/2+9) return false;
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }
@@ -7774,18 +7831,22 @@ wmM.innerHTML='<div class="panel wmp" role="dialog" aria-label="Map"><div class=
 document.body.appendChild(wmM);
 const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage'),wmBox=wmM.querySelector('#wmBox');
 let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
-// x,y: where the name sign sits; at: the drawn place a tap on the map goes to (when the sign sits beside it)
+// x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
 const WM_PLACES=[
   {k:'garden',n:'Garden',x:86,y:107,at:[77,86],go:()=>goScene('garden')},
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43,y:128,at:[43,108],go:()=>goScene('arcade')},
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
-  {k:'cafe',n:'Café Moss',x:134,y:84,at:[134,72],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
-  {k:'cinema',n:'Cinema',x:128,y:126,soon:true},
+  {k:'cafe',n:'Café Ida',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
+  {k:'cinema',n:'Cinema',x:128,y:127,soon:true},
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
-const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,57]],[[148,55],[155,49],[164,41]]],WM_LAKE={x:138,y:56,rx:11,ry:5};
+const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
 let wmShore=[];
+// Café Ida on the map, one letter per map pixel (drawn by Bob), placed with its top left corner at 116,60
+const WM_CAFE=['.....kkkkkkkkkkkkkkkkkkkkkkkkkkk...','.....kwwpppppppppppppppppppppwwk...','.....kwpppptttpptpptttptttppppwk...','.....kwpptptppptttpttppttpptppwk...','.....kwpppptttptptptppptttppppwk...','.....kwwpppppppppppppppppppppwwk...','....QQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..','....QrrrcccrrrcccrrrcccrrrcccrrrQ..','....QrrrcccrrrcccrrrcccrrrcccrrrQ..','.....rrrdcdrrrdcdrrrdcdrrrdcdrrr...','.....ddddddddddddddddddddddddddd...','.kkkkPLwfffffweeeeewfffffffffwLP...','.k...PLwfgghfweghgewfghgghggfwLP...','fUf..PLwfghgfwehggewfggghgggfwLP...','ffff.PLwlmlmlwegggewlmllmllmlwLP...','fff..PLwoooooweeeyewoooofoooowLP...','uuuu.PLwwwwwwweEEEewwTwuuuwTwwLP...','.....PLdddddddeeeeeddTTdTdTTddLP...','..vvvvvvvvvvvvvvvvvvvTvvTvvTvvvvvvv','..VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'];
+const WM_CAFE_PAL={k:'#4a2e20',w:'#b98a5a',P:'#8a5a36',L:'#d4a878',p:'#f1d9b0',t:'#3a2430',Q:'#9a2f2a',r:'#e0483e',c:'#ffd9d0',d:'#7a5434',
+  f:'#fffdf7',g:'#8fc8ec',h:'#e8f8ff',e:'#e9c9a0',E:'#cfa877',y:'#ffd84a',l:'#5fbf4f',m:'#b04ac0',o:'#f0a64a',T:'#4a2e20',u:'#7a4a2a',U:'#a8744a',v:'#e6dac0',V:'#cbbd9e'};
 function closeWorldMap(){wmM.classList.remove('show');clearInterval(wmTimer);wmTimer=null;try{Sfx.paper(0);}catch(e){}}
 wmM.querySelector('#wmClose').onclick=closeWorldMap;
 wmM.addEventListener('click',e=>{if(e.target===wmM)closeWorldMap();});
@@ -7830,7 +7891,7 @@ function wmBuild(){
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
       if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43)<17&&y>92&&y<128)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
-    [[30,70],[34,78],[28,86],[108,62],[114,66],[104,108],[150,72],[156,78]].forEach(([x,y])=>tree(x,y));
+    [[30,70],[34,78],[28,86],[108,62],[114,66],[104,108],[154,69],[156,78]].forEach(([x,y])=>tree(x,y));
     // the forest on the west coast: a stand of dark firs
     const fir=(x,y)=>{R(x,y-6,1,1,'#2f7a3a');R(x-1,y-5,3,2,'#2f7a3a');R(x-2,y-3,5,2,'#245f30');R(x-1,y-4,1,1,'#58a84a');R(x-2,y-2,1,1,'#58a84a');R(x,y-1,1,2,'#6a4228');};
     [[22,72],[27,68],[33,73],[38,69],[25,80],[31,84],[37,80],[21,88],[28,92],[35,89],[41,86]].forEach(([x,y])=>{if(wmLand(x,y,.94))fir(x,y);});
@@ -7863,14 +7924,10 @@ function wmBuild(){
     R(76,77,1,2,'#cfc3ae');R(78,77,1,2,'#cfc3ae');R(80,77,1,2,'#cfc3ae');R(81,77,1,2,'#cfc3ae');R(76,77,6,1,'#dcd2c0');
     // the jetty and a little boat
     R(172,97,12,3,'#b98a5a');for(let x=173;x<184;x+=3)R(x,97,1,3,'#93673f');R(183,96,1,6,'#7a5434');
-    // Café Moss: a cream little house with a striped awning, a steaming cup on the roof, a table outside, a path to the door
-    path([[134,91],[134,79]]);
-    R(125,63,19,1,'#2a2430');R(124,64,21,4,'#2a2430');R(125,64,19,3,'#9a4a3a');R(125,64,19,1,'#c06a50');
-    for(let i=0;i<10;i++)R(124+i*2,68,2,2,i%2?'#fffdf7':'#e05a5a');R(124,70,21,1,'#2a2430');
-    R(125,71,19,8,'#2a2430');R(126,71,17,7,'#f4e6cc');R(126,71,17,1,'#fffdf7');
-    R(128,73,4,3,'#2a2430');R(128,73,3,2,'#9fd4ec');R(137,73,4,3,'#2a2430');R(137,73,3,2,'#9fd4ec');R(133,73,3,5,'#7a4a2a');R(135,75,1,1,'#ffd84a');
-    R(131,59,6,4,'#2a2430');R(132,60,4,2,'#fffdf7');R(136,60,1,1,'#2a2430');R(133,57,1,1,'#ffffff');R(134,56,1,1,'#ffffff');
-    R(146,76,4,1,'#b98a5a');R(147,77,1,2,'#7a5434');R(145,77,1,1,'#e05a5a');R(150,77,1,1,'#e05a5a');
+    // Café Ida: a little shopfront (Sisi, 6 Dec 2026): a sign saying CAFE, a striped awning, a window with flower boxes,
+    // the door, a big window, a table with a cup outside on the pavement and a cup hanging from the corner
+    path([[132,91],[132,80]]);
+    WM_CAFE.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=WM_CAFE_PAL[r[x]];if(c)R(116+x,60+y,1,1,c);}});
     // a building site: the cinema, still covered in scaffolding
     const site=(x,y,w,h,draw)=>{R(x-3,y+h,w+6,2,'#c9b27a');X.globalAlpha=.6;draw();X.globalAlpha=1;
       for(let i=x-3;i<=x+w+2;i+=3){R(i,y+h-3,1,4,'#e0a830');}R(x-3,y+h-3,w+6,1,'#e0a830');};
@@ -7934,7 +7991,8 @@ function wmFrame(){
     if(blink){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
     if(n>.02){X.globalAlpha=n;R(70,75,3,3,'#ffd27a');R(189,93+b,1,1,'#ffd84a');X.globalAlpha=1;
       wmGlow(71,76,5,'#ffb347',.3*n);wmGlow(42,98,10,'#ff4fa8',.28*n);wmGlow(43,111,6,'#4fd8ff',.22*n);wmGlow(29,111,4,'#ffd84a',.3*n);wmGlow(56,111,4,'#ffd84a',.3*n);
-      wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);wmGlow(189,93+b,3,'#ffd84a',.3*n);
+      wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);
+      X.globalAlpha=n;R(125,72,3,2,'#ffd27a');R(131,72,3,3,'#ffd27a');R(137,72,7,2,'#ffd27a');X.globalAlpha=1;wmGlow(134,73,9,'#ffb347',.26*n);   // Café Ida lit upwmGlow(189,93+b,3,'#ffd84a',.3*n);
       // fireflies over the meadows
       WM_FLIES.forEach(([fx,fy],i)=>{if(Math.sin(t*1.3+i*2.1)<.2)return;const x=Math.round(fx+Math.sin(t*.5+i)*3),y=Math.round(fy+Math.cos(t*.4+i*1.7)*2);X.globalAlpha=n;R(x,y,1,1,'#eaff8a');X.globalAlpha=1;});}
   }finally{X=keep;}
@@ -7946,7 +8004,7 @@ function wmLayout(){
   wmStage.style.width=(WM_W*wmScale)+'px';wmStage.style.height=(WM_H*wmScale)+'px';
   wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
-    const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.y*wmScale-h/2)+'px';});}
+    const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.above!==undefined?p.above*wmScale-h:p.y*wmScale-h/2)+'px';});}
 function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
@@ -9243,7 +9301,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
   if(scene==='garden'&&Math.abs(x-WS.x)<WS.L+1&&Math.abs(y-(WS.y-1))<3) return true;   // the seesaw
   if(scene==='garden'&&lineBlocked(x,y)) return true;
-  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y))) return true;
+  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y))) return true;
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
@@ -9298,6 +9356,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(passOf){hopOff();return;}
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
+  if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
   if(onPondTap(lx,ly)){goFish();return;}
@@ -12085,7 +12144,7 @@ const Lofi=(()=>{
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]],
     // the arcade hall: quick chiptune in A minor (Am F C G), square waves, no record crackle
     arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]],
-    // Café Moss (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
+    // Café Ida (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
     cafe:[[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,48,52,55,59]],[38,31,36,33],[72,74,76,79,81,83]],
     // the kitchen: a bright breakfast tune in F (F Dm Bb C), plucked strings, a soft clap
     kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
@@ -12163,7 +12222,7 @@ const Lofi=(()=>{
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.18);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
     o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  // Café Moss: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
+  // Café Ida: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
   function playCafe(i,t){const c=bar%4,ch=CH[c];
     if(i===0)ch.forEach((m,k)=>tone(mtof(m),t+k*.014,S16*7,.032,'sine'));
     if(i===(bar%2?10:6))ch.slice(1).forEach((m,k)=>tone(mtof(m),t+k*.012,S16*3,.024,'sine'));
@@ -13318,9 +13377,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[186,500],bird:[230,442],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[186,500],[226,526],[62,500]],bird:[[30,488],[230,442],[12,334]],flam:[[176,542],[66,538],[148,548]],gnome:[[100,474],[62,476],[228,492]]};
+const DECO_SPOTS={bench:[[186,500],[226,526],[30,556]],bird:[[230,442],[12,334],[226,560]],flam:[[176,542],[66,538],[148,548]],gnome:[[100,474],[84,470],[228,492]]};   // the lower left is the vegetable patch (10-veg.js)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
@@ -14832,6 +14891,150 @@ window.__whim=()=>({ham:hamOn,ice:ice?ice.s:-1,climb:!!climb,room:scene==='house
 window.__whimSpot=k=>{const p=k==='ham'?[HAM_MID,HAM.y-12]:k==='ice'?[ICE.x,ICE.y-12]:k==='scope'?[SCOPE.x,SCOPE.y-10]:k==='tree'?[TREE.x,TREE.y-20]:null;return p&&window.__garden(p[0],p[1]);};
 // the real sky moves: when no star of a constellation is in view this way, turn a little (tests look again)
 window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q){skyTurn(45);return null;}const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};
+/* ================= the vegetable patch (Sisi, 6 Dec 2026) =================
+   Six little plots in the lower garden, left of the path. Tap an empty plot: pick a seed (it costs a few coins) and it
+   grows in real time, from a minute for a radish to hours for a pumpkin (stepped like Sunflower Land, Sisi's wish).
+   Tap it when it's ripe: it goes into your vegetable crate next to the patch. Visitors see your patch, but only you plant
+   and harvest. Step 2 sells the crate's vegetables at a market stall, step 3 cooks them in the kitchen.
+   Saved in your own row gardens/<uid>/x/veg (plots and crate, counts only), public like the forest bag, so a visitor's
+   game can draw your patch. In the portal build it stays in the browser. */
+const VEG=[
+  {k:'radish',n:'Radish',seed:2,ms:60e3},
+  {k:'potato',n:'Potato',seed:4,ms:5*60e3},
+  {k:'carrot',n:'Carrot',seed:8,ms:3600e3},
+  {k:'cabbage',n:'Cabbage',seed:12,ms:2*3600e3},
+  {k:'beet',n:'Beetroot',seed:18,ms:4*3600e3},
+  {k:'pumpkin',n:'Pumpkin',seed:30,ms:8*3600e3},
+];
+const vegBy=k=>VEG.find(v=>v.k===k);
+// the ripe vegetables, drawn by Bob: each row from the top, anchored at the middle of its bottom row
+const VEG_ART={
+  radish:[['..g.g..','.gGgGg.','..gGg..','...G...','..rrr..','.rRrrr.','.rrrrr.','..rrr..'],{g:'#8fd17c',G:'#4f9e43',r:'#e8506c',R:'#ff9aa8'}],
+  potato:[['...g.g...','..gGGGg..','...GGG...','....G....','.Lbb.Lbb.','.bEd.bEd.','..dd..dd.'],{g:'#8fd17c',G:'#4f9e43',L:'#e8c792',b:'#c99b5c',d:'#a8744a',E:'#7a4a2c'}],
+  carrot:[['.g...g.','..g.g..','.gGgGg.','..gGg..','...G...','..ooo..','..oOo..','...o...'],{g:'#8fd17c',G:'#4f9e43',o:'#f39a1e',O:'#ffd06a'}],
+  cabbage:[['..LLlgg..','.LLlggGg.','LllgGggGG','llgggGgGD','lggggGGgD','.ggggggD.','..GGDDD..'],{L:'#dff2cf',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#3d7a34'}],
+  beet:[['.g...g.','.gG.Gg.','..gRg..','...R...','..Rrr..','.RRrrr.','.rrrrD.','..rDD..'],{g:'#8fd17c',G:'#4f9e43',r:'#8e2f4f',R:'#c04a6e',D:'#64203a'}],
+  pumpkin:[['.....G.....','....GG.....','..yoOooOo..','.yOooOooOo.','yoOooOooOoD','ooOooOooOoD','.oOooOooDD.','..oDDDDDD..'],{G:'#4f9e43',o:'#f39a1e',O:'#c46a0c',y:'#ffc766',D:'#a8560a'}],
+};
+function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,h=rows.length,w=rows[0].length;
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])put(bx-Math.floor(w/2)+x,by-h+1+y,pal[ch]);}));}
+// a small picture of a vegetable for the cards: at the panel's pixel size (3 screen px per pixel, like Ida's panel)
+function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=13;c.height=11;const x=c.getContext('2d');
+  vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,6,9);c.style.width='39px';c.style.height='33px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+
+// the patch: two rows of three plots, the crate at its right end
+const VPLOTS=[[18,467],[34,467],[50,467],[18,484],[34,484],[50,484]],VPATCH={x0:9,y0:459,x1:59,y1:492},VCRATE={x:71,y:490};   // the crate leaves room to stand at the bed's corner
+const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
+function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
+  const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)?o.p[i]:null;return q&&vegBy(q.c)&&Number.isFinite(+q.t)?{c:q.c,t:Math.floor(+q.t)}:null;});
+  const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
+  return {p,b,v:n(o.v,1e9)};}
+let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
+const vgKey=()=>'garden-veg-'+(myId||'me');
+function vgMine(){
+  if(!vgMe){try{vgMe=vgClean(JSON.parse(localStorage.getItem(vgKey())));}catch(e){vgMe=vgClean(null);}
+    if(window.__veg&&myId)window.__veg.load().then(d=>{if(!d)return;const s=vgClean(d);
+      if(s.v>vgMe.v){vgMe=s;try{localStorage.setItem(vgKey(),JSON.stringify(s));}catch(e){}}else if(vgMe.v>s.v)window.__veg.save(vgMe);}).catch(()=>{});}
+  return vgMe;}
+function vgSave(){const m=vgMine();m.v++;try{localStorage.setItem(vgKey(),JSON.stringify(m));}catch(e){}if(window.__veg&&myId)window.__veg.save(m);}
+// whose patch is on screen: yours at home, the host's when visiting (read again every half minute)
+function vgHere(){
+  if(!visiting)return vgMine();
+  const id=String(visiting.id||'');if(!id||!window.__veg)return vgClean(null);
+  if(id!==vgHostId||performance.now()-vgHostAt>30000){vgHostAt=performance.now();if(id!==vgHostId){vgHostId=id;vgHost=null;}
+    window.__veg.load(id).then(d=>{if(vgHostId===id)vgHost=d?vgClean(d):vgClean(null);}).catch(()=>{});}
+  return vgHost||vgClean(null);}
+const vgProg=q=>q?clamp((vgNow()-q.t)/vegBy(q.c).ms,0,1):0;
+function vgLeft(q){const s=Math.max(0,Math.ceil((q.t+vegBy(q.c).ms-vgNow())/1000));
+  if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
+function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(m/60)+' h';}
+
+/* ---- drawing: the soil lies flat on the grass (drawn under everything), each plot's crop stands up and is sorted by depth ---- */
+function drawVegSoil(){
+  const P=VPATCH;
+  R(P.x0-1,P.y0+2,P.x1-P.x0+2,P.y1-P.y0,'#5f9a50');   // its shadow on the grass
+  R(P.x0,P.y0,P.x1-P.x0,P.y1-P.y0,'#6a3f27');R(P.x0+1,P.y0+1,P.x1-P.x0-2,1,'#a8714a');
+  if(winterOn()){R(P.x0,P.y0,P.x1-P.x0,1,SNW.b);R(P.x0+1,P.y0,P.x1-P.x0-2,1,SNW.hi);}   // December: a line of snow on the frame, like on the hedges
+  VPLOTS.forEach(([cx,cy])=>{const x0=cx-7,y0=cy-6;R(x0,y0,14,11,'#8f5a38');R(x0,y0+3,14,1,'#76482d');R(x0,y0+7,14,1,'#76482d');});
+}
+function drawVegCrop(i,q,t){
+  const [cx,cy]=VPLOTS[i],p=vgProg(q);
+  if(p<.15){R(cx-3,cy,6,1,'#76482d');R(cx-2,cy-1,4,1,'#b07a50');return;}   // just sown: a little mound, lit on top
+  if(p<.5){R(cx,cy-3,1,3,'#4f9e43');R(cx-1,cy-4,1,1,'#8fd17c');R(cx+1,cy-3,1,1,'#8fd17c');return;}   // a sprout
+  if(p<1){['.g.g.','gGgGg','.GgG.','..G..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(cx-2+x,cy-4+y,1,1,ch==='g'?'#8fd17c':'#4f9e43');}));return;}   // a leafy little plant
+  vegArt((x,y,c)=>R(x,y,1,1,c),q.c,cx,cy+1);   // ripe
+  if(!visiting&&Math.floor(t*1.5+i)%4===0){R(cx+4,cy-8,1,1,'#fff6c8');R(cx+3,cy-7,3,1,'#fff6c8');R(cx+4,cy-6,1,1,'#fff6c8');}   // a little twinkle: ready
+}
+// a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
+const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
+function vgTagTick(){
+  if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
+  const [cx,cy]=vgLabel.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[vgLabel.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
+  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((vgLabel.i==='crate'?cy-12:VPATCH.y0-9)+OY-camR)*S-h)+'px';
+  requestAnimationFrame(vgTagTick);}
+function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
+  R(x-6,y-1,13,2,'#5f9a50');   // shadow
+  // what's inside sits in the top of the crate: up to three, the ones you have most of
+  VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,3).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-4+i*3;
+    R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
+  R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,winterOn()?SNW.b:'#a8714a');R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
+}
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate()}];
+  here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+4,d:()=>drawVegCrop(i,q,t)});});return L;}
+
+/* ---- tapping ---- */
+// the whole patch is tappable: each plot owns its cell, and the top row also the space where its crops stand up
+const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-8||y>VPATCH.y1+2)return -1;
+  return clamp(Math.round((x-VPLOTS[0][0])/16),0,2)+(y<476?0:3);};
+const vegBlocked=(x,y)=>Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2;   // the crate stands in the way
+const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
+function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
+function vegTap(x,y){
+  if(scene!=='garden')return false;
+  if(vgCrateAt(x,y)){gGo(VCRATE.x+9,VCRATE.y+1,()=>{av.back=false;openVegCrate();});return true;}
+  const i=vgPlotAt(x,y);if(i<0)return false;
+  const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
+  if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
+  gGo(cx+(i%3===2?-10:10),VPATCH.y1+5,()=>{av.back=true;   // on the grass in front of the bed, beside the plot's column (away from the crate), never on a plot
+    const m=vgMine(),q2=m.p[i];
+    if(!q2){openVegSeeds(i);return;}
+    if(vgProg(q2)<1){vgSay(i,vegBy(q2.c).n+', ready in '+vgLeft(q2));return;}
+    vgHarvest(i);});
+  return true;}
+function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
+  m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
+  const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*10-5),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.plop();}catch(e){}}
+function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine();if(!v||m.p[i]||w.n<v.seed)return false;
+  w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*10-5),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
+
+/* ---- the cards: pick a seed, look into the crate ---- */
+const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
+vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div><div class="vegl" id="vegL"></div><p class="vegn" id="vegN"></p><button class="gclose" id="vegX" type="button">Close</button></div>';
+document.body.appendChild(vgM);
+const vgClose=()=>vgM.classList.remove('show');
+vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
+function openVegSeeds(i){
+  const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds';
+  VEG.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='vegs';b.disabled=coins<v.seed;b.dataset.k=v.k;
+    b.setAttribute('aria-label',v.n+', '+v.seed+' coins, grows in '+vgTime(v.ms));
+    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n),pgEl('span','','Grows in '+vgTime(v.ms)));
+    const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(v.seed)));pr.firstChild.className='ci';
+    b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
+  vgM.querySelector('#vegN').textContent=coins<VEG[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It keeps growing while you are away.';
+  vgM.classList.add('show');}
+function openVegCrate(){
+  const here=vgHere(),box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
+  const have=VEG.filter(v=>here.b[v.k]);
+  have.forEach(v=>{const d=document.createElement('div');d.className='vegs';d.append(vegIcon(v.k),pgEl('span','vegt',''),pgEl('span','vegc n',''));
+    d.querySelector('.vegt').appendChild(pgEl('b','',v.n));d.querySelector('.vegc').textContent='×'+here.b[v.k];box.appendChild(d);});
+  vgM.querySelector('#vegN').textContent=have.length?'Soon you can sell them at a market stall and cook with them.':'Nothing in here yet. Plant something in the patch next to it.';
+  vgM.classList.add('show');}
+
+// for the automated checks
+window.__veg_state=()=>{const m=vgHere();return {plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1}:null),crate:Object.assign({},m.b),coins:wallet().n,open:vgM.classList.contains('show')};};
+window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
+window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
 /* ================= Arcade: score games with friends-only leaderboards ================= */
 // Each cabinet keeps your best score in gardens/<you>/x/arcade (friends can read it).
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
@@ -17196,7 +17399,7 @@ let tcardTimer=0;
 function showTitle(t){document.getElementById('tcardT').textContent=t;tcard.hidden=false;tcard.classList.remove('go');void tcard.offsetWidth;tcard.classList.add('go');
   clearTimeout(tcardTimer);tcardTimer=setTimeout(()=>{tcard.hidden=true;tcard.classList.remove('go');},2900);}
 function placeKey(){return scene+(scene==='thought'?':'+gxK:'')+(scene==='house'||scene==='garden'?':'+(visiting?visiting.id:'me'):'')+(scene==='house'&&hroom===4?':forest':scene==='house'&&hroom===5?':cafe':'')+(scene==='group'?':'+(typeof grpId!=='undefined'?grpId:''):'');}
-function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';if(scene==='house'&&hroom===4)return 'The Forest';if(scene==='house'&&hroom===5)return 'Café Moss';
+function placeName(){if(scene==='thought'&&gxK&&GX[gxK])return GX[gxK].t;if(scene==='island')return 'Idea Island';if(scene==='house'&&hroom===4)return 'The Forest';if(scene==='house'&&hroom===5)return 'Café Ida';
   if(scene==='group')return 'Gruppengarten';return '';}
 let lastPlace=null,pendPlace=null;
 setInterval(()=>{if(!started)return;const k=placeKey();if(k===lastPlace)return;if(voy&&voy.ph!=='in'&&voy.ph!=='land')return;
@@ -17260,7 +17463,7 @@ function placeMood(){
   if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
   // every room its own tune (Sisi, 6 Dec 2026); the living room plays the record you put on
   if(scene==='house'&&hroom===4)return ['forest','birds'];   // the forest: a kalimba, birds
-  if(scene==='house'&&hroom===5)return ['cafe','none'];   // Café Moss: chill coffee-house jazz
+  if(scene==='house'&&hroom===5)return ['cafe','none'];   // Café Ida: chill coffee-house jazz
   if(scene==='house'&&hroom===1)return ['kitchen','none'];   // the kitchen: a breakfast tune
   if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
   if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];
@@ -17505,7 +17708,7 @@ function render(t){
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8f5a38':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}
   if(av.target&&!av.target.plant){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=projects().map(p=>({y:posOf(p)[1],d:()=>withBounce(p,posOf(p)[1],()=>drawPlant(p,t))})).concat(skills().map(b=>({y:posOf(b)[1]+BED_H/2-2,d:()=>withBounce(b,posOf(b)[1]+BED_H/2,()=>drawBed(b,t))})));
-  drawPool(t);drawPond(t);drawGroundCoins(t);
+  drawPool(t);drawPond(t);drawVegSoil();drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
@@ -17513,6 +17716,7 @@ function render(t){
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
+  vegItems(t).forEach(o=>list.push(o));
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
   list.push({y:SL.y,d:()=>drawSlide(t)});
   list.push({y:WS.y,d:()=>drawSeesaw(t)});
@@ -17786,7 +17990,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gPw,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gPw:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn,#gCodeBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gCodeBtn{background:#fffdf7;color:#2a2430}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796577809"></script>
+<script src="config.js?v=1796580405"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -17819,7 +18023,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '06.12. 18:23';
+  const BUILD = '06.12. 19:06';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -18377,6 +18581,27 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the vegetable patch: six plots (crop and when it was sown) and the crate (counts only); your own row, public so
+     visitors see your patch ---------- */
+  const VEG_KINDS = ['radish', 'potato', 'carrot', 'cabbage', 'beet', 'pumpkin'];
+  const vegDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
+    const p = [0, 1, 2, 3, 4, 5].map(i => { const q = Array.isArray(o.p) ? o.p[i] : null;
+      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && +q.t > 1.7e12 && +q.t < 4e12 ? { c: q.c, t: Math.floor(+q.t) } : null; });
+    const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
+    return { p, b, v: n(o.v, 1e9) };
+  };
+  window.__veg = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/veg'); return d.exists ? vegDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/veg', vegDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};
@@ -18450,7 +18675,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
-  /* ---------- Café Moss: talking to Ida (Sisi, 5 Dec 2026) ----------
+  /* ---------- Café Ida: talking to Ida (Sisi, 5 Dec 2026) ----------
      A line goes to the agents function (Anthropic only, with limits). What Ida remembers about you lives in your own
      private row data/users/<you>/npc/ida: only you can read it here, and "Forget me" empties it. */
   window.__npc = {
@@ -18587,7 +18812,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 18:23';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 19:06';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

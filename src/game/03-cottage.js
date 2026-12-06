@@ -108,7 +108,7 @@ function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');
   if(k==='groups'){openGroups();return;}
   if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;   // the forest, also from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();enterForest();return;}
-  if(k==='cafe'){if(!started||scene==='house'&&hroom===5)return;   // Café Moss, from the map
+  if(k==='cafe'){if(!started||scene==='house'&&hroom===5)return;   // Café Ida, from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterCafe();return;}
   if(k==='arcade'){if(!started||scene==='house'&&hroom===2)return;   // the arcade hall: a room of the cottage machinery, reached from the map
     if(scene==='group')exitGrp();if(scene==='thought')exitGxAll();if(scene==='island')exitIsland();if(scene!=='house')enterHouse();enterArcade();return;}

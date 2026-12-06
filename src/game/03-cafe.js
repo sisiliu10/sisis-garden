@@ -1,4 +1,4 @@
-/* ================= Café Moss: Ida, a host who remembers you (hroom 5, Sisi, 5 Dec 2026) =================
+/* ================= Café Ida: Ida, a host who remembers you (hroom 5, Sisi, 5 Dec 2026) =================
    A small café on the map. Behind the counter stands Ida: her own character (warm, curious, a little cheeky, famous
    for her cardamom buns). You talk to her by typing; on a phone the keyboard's microphone key works too. She answers
    in character and remembers you between visits: short notes about what you told her and how you treat her, kept in
@@ -14,7 +14,7 @@ const CF_PLANTS=[[13,108],[199,108]];
 const CF_OBJ=[
   {k:'exit',x:RW/2,y:RH-8,label:'Back to the garden',act:()=>{av.target={x:RW/2,y:RH+4};},box:[RW/2-16,RH-16,RW/2+16,RH]},
   {k:'ida',x:CF_IDA.x,y:114,label:'Talk to Ida',sub:'She remembers you',act:()=>openIda(),box:[86,60,126,100],hl:[90,64,122,98]},
-  {k:'menu',x:174,y:106,label:'The menu',sub:'Oat latte, cardamom bun, hot chocolate, mint tea',act:()=>openIda("What's good today?"),box:[150,8,198,36]},
+  {k:'menu',x:174,y:106,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[150,8,198,36]},
 ];
 let cfEmote=null,cfSteam=0;
 function enterCafe(){
@@ -74,7 +74,13 @@ function drawCafeWall(t,nt){
   [[78,'#fffdf7'],[88,'#e9b9a9'],[98,'#fffdf7'],[110,'#9fc4ef'],[122,'#fffdf7'],[132,'#f2d16b']].forEach(([x,c])=>{R(x,21,6,5,sh('#2a2430'));R(x+1,22,4,3,sh(c));R(x+5,22,2,2,sh('#2a2430'));});
   // the chalkboard menu
   R(150,6,48,30,sh('#7a4a2a'));R(152,8,44,26,sh('#2f3a32'));
-  const ch=sh('#efe9dc');R(162,11,24,2,ch);R(158,17,4,3,sh('#f4a7b9'));R(164,18,20,1,ch);R(158,23,4,3,sh('#d8a066'));R(164,24,16,1,ch);R(158,29,4,3,sh('#7a4a2a'));R(164,30,18,1,ch);R(186,30,4,1,ch);
+  // Ida's menu (Sisi, 6 Dec 2026): five drinks under a little cup on the left, the acai bowl, pain au chocolat and banana bread on the right
+  const ch=sh('#efe9dc');R(162,10,24,2,ch);
+  R(156,15,4,3,sh('#efe9dc'));R(160,16,1,1,sh('#efe9dc'));R(157,15,2,1,sh('#a8744a'));R(155,18,6,1,sh('#d8a066'));
+  [13,10,12,9,7].forEach((w,i)=>R(155,21+i*2,w,1,ch));
+  R(177,14,7,1,sh('#8e3f8e'));R(178,13,2,1,sh('#ffd84a'));R(181,13,1,1,sh('#e8506c'));R(178,15,5,1,sh('#efe9dc'));R(176,17,14,1,ch);
+  R(177,20,7,2,sh('#d8a066'));R(177,20,1,2,sh('#4a2e20'));R(183,20,1,2,sh('#4a2e20'));R(176,23,16,1,ch);
+  R(177,26,7,2,sh('#9a6438'));R(179,25,3,1,sh('#ffe27a'));R(176,29,12,1,ch);
   // a garland of little flags along the top of the wall
   for(let x=2;x<RW-2;x++){const y=2+Math.round(Math.sin((x-2)/(RW-4)*Math.PI*3)**2*3);R(x,y,1,1,sh('#5a3420'));
     if(x%9===4){const c=['#e05a5a','#f4e6cc','#6f8f4a','#e8b84a'][(x/9|0)%4];R(x-2,y+1,5,2,sh(c));R(x-1,y+3,3,1,sh(c));R(x,y+4,1,1,sh(c));}}
@@ -369,6 +375,32 @@ idaFor.onclick=async()=>{if(!window.__npc)return;
   const box=idaP.querySelector('#idaNotes');
   if(ok){box.textContent='Ida tears out your page. Next time she meets you, it is like the first time.';idaMem={visits:0,regard:0};idaFriend();idaHello=false;}
   else box.textContent=IDA_LOST;};
+/* ---- Ida's menu (Sisi, 6 Dec 2026): a chalkboard card with her eight things, each with its own little picture (Bob);
+   tap one and you ask Ida for it. Everything is on the house. ---- */
+const CF_MENU_PAL={k:'#2a2430',w:'#fffdf7',W:'#e5d2ae',f:'#f3e2c2',h:'#8a5a36',c:'#4a2e20',C:'#a8744a',v:'#9cb88a',g:'#5f9a44',G:'#a8d08d',
+  a:'#5a2a5e',A:'#8e3f8e',y:'#ffe27a',n:'#9a6438',N:'#6b4430',Y:'#c98a4a',T:'#c8a27a',r:'#e8506c',O:'#d98a5a',b:'#d8a066',B:'#f0c890',d:'#4a2e20',S:'#d9c4a3',s:'#c9d3dd'};
+const CF_MENU=[
+  {k:'cappuccino',n:'Cappuccino',g:0,art:['...s..s.....','.kkkkkkkkk..','.kffhfhffk..','.kfffhfffkkk','.kwwwwwwwk.k','.kwwwwwwWkkk','..kwwwwWk...','kkkkkkkkkkk.','.kSSSSSSSk..','..kkkkkkk...']},
+  {k:'flat white',n:'Flat white',g:0,art:['..s..s....','.kkkkkkk..','.kfffffk..','.kTTwTTkkk','.kwwwwwk.k','.kwwwwWkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...']},
+  {k:'matcha latte',n:'Matcha latte',g:0,art:['.kkkkkk.','.kwfffk.','.kwGGGk.','.kwGGGk.','.kwgggk.','.kwgggk.','.kwgggk.','.kwgggk.','..kkkk..']},
+  {k:'americano',n:'Americano',g:0,art:['..s..s....','.kkkkkkk..','.kcccCck..','.kwwwwwkkk','.kwwwwwk.k','.kwwwwwk.k','.kwwwwwkkk','.kwwwwWk..','..kkkkk...']},
+  {k:'espresso',n:'Espresso',g:0,art:['..s.s....','.........','..kkkkk..','..kCcCk..','..kwwwkkk','..kwwWk.k','...kwkkkk','kkkkkkkk.','.kSSSSk..','..kkkk...']},
+  {k:'acai bowl',n:'Acai bowl',g:1,art:['...kkkkkk...','.kkyyAArrkk.','kAAyyAArrAAk','kAaAAAAaAAak','kkkkkkkkkkkk','.kOOOOOOOOk.','..kOOOOOOk..','...kkkkkk...']},
+  {k:'pain au chocolat',n:'Pain au chocolat',g:1,art:['.kkkkkkkkkk.','kdBBBBBBBBdk','kdbBbbBbbbdk','kdbbbbbbbbdk','.kkkkkkkkkk.']},
+  {k:'banana bread',n:'Banana bread',g:1,art:['..kkkkkkkk..','.kNNNNNNNNk.','kNNYYYYYYNNk','knnnnnnnnnnk','knnnnnnnnnnk','.kkkkkkkkkk.']},
+];
+const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
+cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="Ida\'s menu"><h2 class="cfmh">Café Ida</h2>'+
+  '<h3 class="cfmt">Drinks</h3><div class="cfml" id="cfmD"></div><h3 class="cfmt eat">To eat</h3><div class="cfml" id="cfmE"></div>'+
+  '<p class="cfmn">All on the house.</p><p class="cfmn sm">Tap one to ask Ida for it.</p></div>';
+document.body.appendChild(cfmM);
+CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='cfmi';b.dataset.k=it.k;
+  const pic=document.createElement('span');pic.className='cfmp2';pic.appendChild(pxArt(it.art,CF_MENU_PAL,true));
+  b.append(pic,pgEl('span','',it.n));b.onclick=()=>{closeCafeMenu();openIda((/^[aeiou]/i.test(it.n)?'An ':'A ')+it.k+', please.');};
+  cfmM.querySelector(it.g?'#cfmE':'#cfmD').appendChild(b);});
+function openCafeMenu(){cfmM.classList.add('show');}
+function closeCafeMenu(){cfmM.classList.remove('show');}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
 window.__cafe=()=>({room:scene==='house'&&hroom===5,open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh

@@ -35,10 +35,15 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill),
-  5 Café Moss (`03-cafe.js`, from the map: Ida, an AI host who remembers you; see below).
+  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; see below).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
+- Vegetable patch (`10-veg.js`, Sisi 6 Dec 2026): six plots in the lower-left garden (VPLOTS, below the skill beds, which
+  can't go below y 440 any more) and a crate. Seeds cost coins, crops grow in real time (VEG: radish 1 min to pumpkin 8 h),
+  ripe ones are tapped into the crate. Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
+  public so visitors' games draw the patch; visitors only look. Portal: browser only. Next: a market stall (sell live to
+  a visitor, daily prices from the date), then kitchen recipes.
 - Magic potions (`10-potion.js`, Sisi 6 Dec 2026): bought in the shop (group 'Potions', `pot:` in `SHOP`), drunk at once,
   2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`
   with `pk` (who) and `pot` (which potion) and are drawn by `potAvatar`; the presence carries one letter `pt`. Stored only
@@ -68,7 +73,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Nothing is stored anywhere; the strip is only downloaded as a PNG, on phones handed to the phone's own share sheet
   (save to Photos, WhatsApp...: the player's choice, the game sends it nowhere). Sisi chose this (3 and 5 Dec 2026). A native app needs a
   camera usage text.
-- Café Moss (`03-cafe.js`, kind 'npc' in `functions/agents`): a player types to Ida (on phones the keyboard's mic key
+- Café Ida (`03-cafe.js`, kind 'npc' in `functions/agents`): a player types to Ida (on phones the keyboard's mic key
   works; the game has no mic of its own). Sent to Anthropic only, never the free Gemini tier: the line, this visit's last
   8 lines, and facts from the player's own game (name, coins, fish caught, forest bag, friends count, time, weather, up
   to 4 project names with days since watering). Ida's notes about a player (no sensitive things, max 700 characters)

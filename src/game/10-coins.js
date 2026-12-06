@@ -108,9 +108,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[30,488],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[186,500],bird:[230,442],flam:[176,542],gnome:[100,474],arch:[120,356],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[186,500],[226,526],[62,500]],bird:[[30,488],[230,442],[12,334]],flam:[[176,542],[66,538],[148,548]],gnome:[[100,474],[62,476],[228,492]]};
+const DECO_SPOTS={bench:[[186,500],[226,526],[30,556]],bird:[[230,442],[12,334],[226,560]],flam:[[176,542],[66,538],[148,548]],gnome:[[100,474],[84,470],[228,492]]};   // the lower left is the vegetable patch (10-veg.js)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;

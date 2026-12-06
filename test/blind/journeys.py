@@ -1229,17 +1229,17 @@ def forest(pw, chk, device):
 
 
 def cafe(pw, chk, device):
-    # Café Moss: Ida answers through the AI function; here a stand-in answers instead and every call is recorded
+    # Café Ida: Ida answers through the AI function; here a stand-in answers instead and every call is recorded
     c = Ctx(pw, device); pg = c.pg
     C = lambda: pg.evaluate("()=>window.__cafe()")
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__cafeSpot('{k}')"))
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
     try:
         c.enter()
-        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Moss! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
+        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Ida! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
-        c.menu(); c.press(pg.locator(".wml", has_text="Café Moss"))
-        chk("Map -> Café Moss takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
+        c.menu(); c.press(pg.locator(".wml", has_text="Café Ida"))
+        chk("Map -> Café Ida takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
         pg.wait_for_timeout(1500)
         c.point(*spot("ida"))
         chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
@@ -1454,8 +1454,8 @@ def music(pw, chk, device):
         chk("after the first tap the music plays in the garden", tune("garden"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("and keeps playing (new notes all the time)", pg.evaluate("()=>window.__osc") > n0 + 5)
-        go("Café Moss")
-        chk("Café Moss has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
+        go("Café Ida")
+        chk("Café Ida has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
@@ -1623,4 +1623,91 @@ JOURNEYS += [
 JOURNEYS += [
     ("D password login", password_login, DESKTOP),
     ("P password login", password_login, PHONE),
+]
+
+
+# --- the vegetable patch: a visitor only looks; at home you sow a seed for coins, it grows in real time, you harvest it ----
+def veg(pw, chk, device):
+    import json
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("veg"); now = int(time.time() * 1000)
+    host = {"p": [{"c": "pumpkin", "t": now - 9 * 3600 * 1000}, None, {"c": "carrot", "t": now}, None, None, None], "b": {"carrot": 3}, "v": 1}
+    # the host's patch goes into the fake database as the page sets it up (test/serve.py starts every page from the fixture)
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};"
+                              "Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/veg']={path:'gardens/%s/x/veg',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (me, SISI, SISI, json.dumps(host)))
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    vegw = lambda: pg.evaluate("()=>(window.__wpaths||[]).filter(p=>/\\/x\\/veg$/.test(p))")
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 5000)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
+        p0 = lambda: (V()["plots"][0] or {})
+        chk("a visitor sees the host's patch: a ripe pumpkin and a carrot still growing",
+            wait_text_fn(pg, lambda: p0().get("c") == "pumpkin" and p0().get("ripe") and (V()["plots"][2] or {}).get("c") == "carrot" and not V()["plots"][2]["ripe"], 8000), str(V()))
+        c.point(*spot(0))
+        chk("tapping the host's pumpkin only says what it is", tag("Pumpkin, ripe") and p0().get("c") == "pumpkin")
+        c.point(*spot(1)); pg.wait_for_timeout(1200)
+        chk("an empty plot of the host's offers no seeds", not V()["open"] and tag("An empty plot"))
+        c.point(*spot("crate"))
+        chk("the host's crate shows what they harvested", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Their vegetables"))
+            and "×3" in pg.locator("#vegL").inner_text() and "Carrot" in pg.locator("#vegL").inner_text())
+        c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
+        chk("a visitor writes nothing to anyone's patch", vegw() == [], str(vegw()))
+
+        c.home(); pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)
+        chk("at home: an empty patch and an empty crate", V()["plots"] == [None] * 6 and V()["crate"] == {}, str(V()))
+        c.point(*spot(0))
+        chk("tapping an empty plot: you walk over and pick a seed", wait_text_fn(pg, lambda: V()["open"], 6000) and seen(pg.get_by_text("Plant a seed")))
+        btn = lambda k: pg.locator("#vegL button[data-k=%s]" % k)
+        chk("seeds you can afford can be picked, the pumpkin (30) too with 50 coins", btn("pumpkin").is_enabled() and btn("radish").is_enabled())
+        c.press(btn("radish")); pg.wait_for_timeout(600)
+        chk("the radish costs 2 coins and is sown", p0().get("c") == "radish" and not p0().get("ripe") and V()["coins"] == 48 and not V()["open"], str(V()))
+        chk("it says when it will be ready", tag("Radish, ready in"))
+        chk("saved only in the player's own row", wait_text_fn(pg, lambda: any(p != "gardens/%s/x/veg" % SISI for p in vegw()) and all(SISI not in p for p in vegw()), 4000), str(vegw()))
+        pg.wait_for_timeout(2800); c.point(*spot(0)); pg.wait_for_timeout(1500)
+        chk("tapping it before it's ripe doesn't pick it", p0().get("c") == "radish" and V()["crate"] == {})
+        pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(500)
+        chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
+        pg.wait_for_timeout(2800); c.point(*spot(0))
+        chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
+        c.point(*spot("crate"))
+        chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
+        c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
+        saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
+        chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 6, str(saved))
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D veg", veg, DESKTOP),
+    ("P veg", veg, PHONE),
+]
+
+
+# --- Ida's menu in Café Ida: the chalkboard opens her eight things; tapping one asks her for it ----------------------
+def cafe_menu(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
+        chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
+        names = [t.strip() for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
+        chk("her eight things, exactly", names == ["Cappuccino", "Flat white", "Matcha latte", "Americano", "Espresso", "Acai bowl", "Pain au chocolat", "Banana bread"], str(names))
+        chk("every one has its own little picture", pg.locator("#cfmM .cfmi canvas").count() == 8)
+        pg.wait_for_timeout(1100)
+        c.press(pg.locator("#cfmM .cfmi", has_text="Espresso"))
+        chk("tapping one asks Ida for it", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().open") and pg.locator("#idaIn").input_value() == "An espresso, please.", 4000)
+            and pg.locator("#cfmM.show").count() == 0, pg.locator("#idaIn").input_value())
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D cafe menu", cafe_menu, DESKTOP),
+    ("P cafe menu", cafe_menu, PHONE),
 ]

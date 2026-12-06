@@ -133,6 +133,35 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   and perks up when you tap it; steam from your cup draws a tiny shape now and then; the bell on the counter rings and Ida
   looks up; rain on the window when it rains in Munich (already there) gets a cat watching it.
 
+### Vegetables and a market stall — brief: Kim, answered: Bob, Anna (6 Dec, Sisi asked)
+- **Sisi:** grow vegetables in the garden and sell them at a market stall to other players. Her answers: growing like
+  Sunflower Land (real time, fast and slow crops), daily prices, selling only live when both are there, buyers cook them
+  in the kitchen or just collect them.
+- **Kim:** three steps, each shipped on its own. (1) A vegetable patch: six plots in the empty lower-left garden between
+  the skill beds and the pond. Tap a plot, pick a seed (costs coins), it grows in real time (radish 1 min, potato 5 min,
+  carrot 1 h, cabbage 2 h, beetroot 4 h, pumpkin 8 h), tap when ripe, it goes into a vegetable crate next to the patch.
+  Visitors see the patch and crate but only look. (2) A market stall next to the patch: today's prices are the same for
+  everyone (from the date), a visitor asks to buy while you're both there, you say yes, coins and vegetables move.
+  (3) Kitchen recipes with vegetables. Impact 3, effort 2 per step, decided (Sisi asked).
+- **Bob:** plots are small dark soil squares in one wooden frame (no button boxes), four stages: mound, sprout, leaves,
+  the ripe vegetable (own pixel art, 7 to 11 px wide), a 3 px twinkle when ripe. The crate is a little wooden box with
+  what's inside peeking out. Cards use the vegetable art at 3 screen px per pixel, like Ida's panel. The bird bath's first
+  spot moves to its second spot (230,442) and the third bench and second gnome spots move, so nothing stands on the patch.
+- **Anna:** new `src/game/10-veg.js`; your own row `gardens/<uid>/x/veg` (plots: crop and planting time; crate: counts
+  only), public like the forest bag so visitors' games can draw it; checked and clamped in `bridge.js`; the portal
+  version keeps it in the browser. Skill beds can no longer be dragged below y 440 (and are shown at 440 at most).
+  Step 2 uses the live channel the garden already has; no new service, no new personal data. Risk: low.
+
+- **Status (6 Dec evening):** step 1 built with Vera's round-1 fixes; Café Ida map shopfront and Ida's menu ride along.
+
+### Lawn mower — idea from Sisi (6 Dec), next after the vegetable patch
+- **Sisi:** "Mach, dass man Rasen mähen muss, wenn man länger nicht in seinem Garten war. Mit einem Rasenmäher. Je länger
+  man nicht da war, desto mehr Unkraut wächst und desto höher ist das Gras, irgendwann so hoch, dass der Avatar zur
+  Hälfte bedeckt ist."
+- **Kim (first thoughts):** grass height and weeds from the days since your last visit to your own garden (not from
+  watering), a mower in the shed or the shop, mowing leaves stripes in the lawn; visitors see the tall grass too.
+  Brief with Bob and Anna before building.
+
 ### Garden behind the sign-in card — brief: Kim, answered: Bob, Anna (6 Dec)
 - **Kim:** A new visitor on the website sees only a blue screen with a sign-in box: nothing says "cozy pixel garden". The
   first screen should show what you sign up for. Smallest version: the real garden as a still picture behind the card,

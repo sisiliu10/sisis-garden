@@ -35,7 +35,7 @@ const Lofi=(()=>{
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]],
     // the arcade hall: quick chiptune in A minor (Am F C G), square waves, no record crackle
     arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]],
-    // Café Moss (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
+    // Café Ida (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
     cafe:[[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,48,52,55,59]],[38,31,36,33],[72,74,76,79,81,83]],
     // the kitchen: a bright breakfast tune in F (F Dm Bb C), plucked strings, a soft clap
     kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
@@ -113,7 +113,7 @@ const Lofi=(()=>{
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.18);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
     o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  // Café Moss: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
+  // Café Ida: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
   function playCafe(i,t){const c=bar%4,ch=CH[c];
     if(i===0)ch.forEach((m,k)=>tone(mtof(m),t+k*.014,S16*7,.032,'sine'));
     if(i===(bar%2?10:6))ch.slice(1).forEach((m,k)=>tone(mtof(m),t+k*.012,S16*3,.024,'sine'));

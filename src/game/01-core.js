@@ -167,7 +167,7 @@ const slotOf=p=>(p.bed?BED_SLOTS:SLOTS)[p.slot]||SLOTS[0];
 const posOf=p=>{
   if(!p.pos) return slotOf(p);
   const m=p.bed?BED_W/2+4:30, lo=-OX+m, hi=p.bed?88:CW+OX-m, cx=clamp(p.pos.x,lo,hi);
-  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.pos.y];
+  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,440):p.pos.y];   // beds stay above the vegetable patch
   // placed on a wider screen, out of view here: fall back to its own spot when that is free
   const sl=slotOf(p), free=!(p.bed?skills():projects()).some(q=>{if(q===p)return false;
     const qp=q.pos&&q.pos.x>=lo&&q.pos.x<=hi?[q.pos.x,q.pos.y]:slotOf(q);

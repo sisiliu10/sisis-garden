@@ -587,6 +587,27 @@
     },
   };
 
+  /* ---------- the vegetable patch: six plots (crop and when it was sown) and the crate (counts only); your own row, public so
+     visitors see your patch ---------- */
+  const VEG_KINDS = ['radish', 'potato', 'carrot', 'cabbage', 'beet', 'pumpkin'];
+  const vegDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
+    const p = [0, 1, 2, 3, 4, 5].map(i => { const q = Array.isArray(o.p) ? o.p[i] : null;
+      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && +q.t > 1.7e12 && +q.t < 4e12 ? { c: q.c, t: Math.floor(+q.t) } : null; });
+    const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
+    return { p, b, v: n(o.v, 1e9) };
+  };
+  window.__veg = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/veg'); return d.exists ? vegDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/veg', vegDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};
@@ -660,7 +681,7 @@
     },
   };
 
-  /* ---------- Café Moss: talking to Ida (Sisi, 5 Dec 2026) ----------
+  /* ---------- Café Ida: talking to Ida (Sisi, 5 Dec 2026) ----------
      A line goes to the agents function (Anthropic only, with limits). What Ida remembers about you lives in your own
      private row data/users/<you>/npc/ida: only you can read it here, and "Forget me" empties it. */
   window.__npc = {
