@@ -1331,6 +1331,7 @@ def potions(pw, chk, device):
     P = lambda: pg.evaluate("()=>window.__pot()")
     me = uid("pot")
     c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:200,v:1}))}catch(e){}" % me)
+    c.context.add_init_script("try{localStorage.setItem('garden-hour','14')}catch(e){}")   # by day: at night the dark garden hides how much a giant covers
     def strip():
         x0, y0, x1, y1 = P()["box"]
         from PIL import Image

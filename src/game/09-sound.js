@@ -19,6 +19,7 @@ const Snd=(()=>{
   return {get,unlock,started:()=>!!ctx,state:()=>ctx?ctx.state:'none'};
 })();
 /* ================= lofi music (generated live, no samples) ================= */
+const MUSIC_LIFT=3;   // with the compressor about +15 dB over the old level
 const Lofi=(()=>{
   let ctx=null,out=null,on=false,timer=null,step=0,nextT=0,bar=0,noiseBuf=null,vinyl=null,vg=null,lp=null;
   let S16=60/72/4;   // one sixteenth note; the focus music is slower
@@ -54,7 +55,11 @@ const Lofi=(()=>{
   function init(){
     ctx=Snd.get();if(!ctx)return;
     lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=moodK==='arcade'?4200:2200;lp.Q.value=.4;
-    out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(ctx.destination);
+    // louder through a soft compressor (Sisi, 6 Dec 2026: "I still hear no music"): the music peaked at only 3 % of full scale,
+    // too quiet for a phone speaker, which also drops the bass; now it sits clearly under the splashes and clicks
+    const mg=ctx.createGain();mg.gain.value=MUSIC_LIFT;const cp=ctx.createDynamicsCompressor();
+    cp.threshold.value=-18;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.01;cp.release.value=.3;
+    out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(mg);mg.connect(cp);cp.connect(ctx.destination);
     noiseBuf=noise();
     // vinyl hiss + crackle
     const vb=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),vd=vb.getChannelData(0);

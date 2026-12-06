@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Abend (Musik war zu leise)
+- Sisi: „ich höre immer noch keine Musik“. Gemessen (Analyser am Ausgang, Chromium und WebKit): die Musik lief, aber ihre
+  lautesten Stellen erreichten nur 3 % der Vollaussteuerung (RMS um -40 dBFS), und Handy-Lautsprecher spielen den Bass
+  kaum, auf dem sie aufbaut. Schon am 5. Dez gleich leise, also nicht durch die neuen Lieder.
+- Jetzt: Musik-Bus mit `MUSIC_LIFT` 3 und weichem Kompressor (`09-sound.js`), etwa +15 dB, Spitzen unter Vollaussteuerung,
+  bleibt unter Platschern und Klicks.
+- Test `potions` lief abends rot (der dunkle Garten verdeckt, wie viel der Riese abdeckt): er spielt jetzt tagsüber
+  (`garden-hour` 14).
+- Lehre: „Oszillatoren laufen“ heißt nicht „man hört was“. Lautstärke am Ausgang messen.
+
 ## 6. Dez 2026, Nachmittag (Musik: jeder Raum sein eigenes Lied)
 - Sisi: „kannst du nochmal triple checken, ob die Musik noch da ist“ und „in jedem Raum ein anderes Lied, im Café
   chillige Kaffeemusik“.
