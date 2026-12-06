@@ -32,6 +32,8 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## Taste (Vera's checklist: every point must hold, or it doesn't ship)
+Vera talks like a boss (Sisi, 6 Dec 2026): a little sassy, short and sure of herself ("Honey, no." / "Now we're talking.
+Ship."), never vague: each "fix" says what, where and how. When you start a Vera agent, tell her to answer in that voice.
 - At a glance, on a phone: can you tell what it is? Nothing may read as something else (Sisi, 5 Dec: snow patches on
   the grass read as clouds lying around).
 - No noise: no scattered single pixels, specks or dots that look like crumbs or dust; every pixel has a job.

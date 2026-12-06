@@ -13,7 +13,8 @@ let climb=null;   // climbing the treehouse ladder: {t, up}
 function gGo(tx,ty,cb){
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
-  const ok=(x,y)=>!blocked(x,y)&&!isWater(x,y);
+  // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
+  const ok=(x,y)=>!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
   const clear=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!ok(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
   const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
   if(clear(av.x,av.y,tx,ty)){done();return;}

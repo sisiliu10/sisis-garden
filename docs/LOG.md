@@ -2,6 +2,35 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nacht (Café Ida, Schritt 1: gemütlicher, Ecken statt Halle)
+- Sisi: „wirkt eher wie eine große, leere Spielhalle … cozy, lived-in, slightly whimsical (Stardew, Ghibli, Pariser
+  Nachbarschaftscafé)“, weniger symmetrisch, rund 30 % weniger Lauffläche, eigene Bereiche. Gebaut:
+  Fensterbank mit drei Kissen unter einem großen Fenster (Rosenvorhänge, Efeu, Blick auf die Straße gegenüber: zwei
+  Häuser, Markise, Laterne; Regen läuft über die Scheibe, abends brennt Licht gegenüber), Kaffeebar (lange Theke,
+  Kuchenvitrine, Croissantkorb, Espressomaschine, Trinkgeldglas, zwei Barhocker; Ida steht jetzt rechts), Gemeinschafts-
+  tisch mit Bank, Leseecke (Teppich, Regal, grüner Sessel, Stehlampe, Beistelltisch mit Tee, schlafende Katze im Korb),
+  Tisch für zwei (Rose, Kerze), Plattenspieler auf einer Kommode (antippen: Platte wählen, das Café spielt sie für dich,
+  `garden-cafe-record`, nur im Browser). Dampf über den Tassen. Sitzen (von der anderen Session) geht jetzt auf der
+  Fensterbank (3), am Gemeinschaftstisch (4), am Tisch für zwei (2) und im Sessel (1); Präsenz `cs` bis 12.
+- Wege im Café über ein 4-px-Raster (`cGo`, wie in der Spielhalle), weil der Raum jetzt Ecken hat.
+- Fund: die Café-Theke hieß `drawCounter` wie die Küchentheke; weil das Café später geladen wird, zeichnete die Küche
+  die Café-Funktion. Jetzt `drawCafeCounter`. Ebenso hieß die neue Stehlampe erst wie die im Häuschen.
+- Neben dem Raum: unter den Seitenfenstern Bänke mit Kissen statt Sessel-Ecken (die Leseecke ist jetzt drinnen).
+- Vera Runde 1 „fix“: Espressomaschine las sich wie ein Robotergesicht (jetzt halb so groß, ein Brühkopf mit Griff,
+  Dampflanze, eine Tasse), Kissen wie Kisten (jetzt bauschig mit Delle), Lampenschnüre durch Schild und Bild (jetzt
+  hängen die Lampen mit grünen Schirmen frei über der Bar). Dazu ein Läufer von der Tür zur Bar, Dampf als Kringel an
+  der Tasse, Kerzenschein nur abends.
+- Vera Runde 2 „fix“ (rechte Lampenschnur lief auf dem Handy durchs Bogenfenster), Runde 3 „ship“. Ab jetzt spricht
+  Vera sassy mit Boss-Energie (Sisi), Urteile bleiben genau. LATER: Funkel-Pünktchen rechts der Theke, graues „I“ auf dem
+  Teppich (Wollknäuel draus machen?), Sesselschatten über der Katze, untere Bodenfläche am Handy noch leer.
+- Musik: Sisi hörte in Safari auf dem iPhone nichts, weil der Stumm-Modus an war; aus, und die Musik lief.
+- Garten: Wege per `gGo` halten jetzt einen Pixel Abstand zu allem; vorher blieb man an der Zaunecke des Gemüsebeets
+  hängen, auf dem Weg zur Kiste (je nach Bildschirmbreite).
+- Nächste Schritte: Schritt 2 (Ida wischt, liest, macht Kaffee; die Katze wechselt den Platz; NPC-Gäste kommen, bestellen,
+  sitzen und gehen; Stammgäste zu ähnlichen Zeiten), Schritt 3 (mit Gästen reden über die KI, Ida merkt sich deine
+  Lieblingsbestellung, Zettel der Stammgäste an einer Pinnwand). Sisi hat entschieden: Zettel von den Stammgästen,
+  Gäste antippen = mit ihnen reden (KI, Anthropic).
+
 ## 6. Dez 2026, später Abend (Gemüsebeet mit Zaun, neuer Rasenmäher)
 - Sisi (Bild: eingezäuntes Karottenbeet, weißer Holzzaun, Schild mit Karotte): „will dass man Gemüse usw anbauen kann“.
   Das Beet gab es schon, war aber klein und unscheinbar. Jetzt: weißer Zaun mit Pfosten und Holzkappen an drei Seiten,

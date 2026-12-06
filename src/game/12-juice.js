@@ -143,7 +143,7 @@ function placeMood(){
   if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
   // every room its own tune (Sisi, 6 Dec 2026); the living room plays the record you put on
   if(scene==='house'&&hroom===4)return ['forest','birds'];   // the forest: a kalimba, birds
-  if(scene==='house'&&hroom===5)return ['cafe','none'];   // Café Ida: chill coffee-house jazz
+  if(scene==='house'&&hroom===5)return [cfRec,'none'];   // Café Ida: chill coffee-house jazz, or the record you put on there
   if(scene==='house'&&hroom===1)return ['kitchen','none'];   // the kitchen: a breakfast tune
   if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
   if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];

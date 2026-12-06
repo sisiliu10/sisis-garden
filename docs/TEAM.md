@@ -12,6 +12,9 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   fresh agent that did not build the thing (in the daily session: a subagent that only gets the screenshots and the
   checklist), so the work never grades itself. Once a day she also walks one existing place and puts what looks off
   on the backlog.
+  Her voice (Sisi, 6 Dec 2026): a little sassy, total boss energy. Short, confident, a raised eyebrow, no hedging
+  ("Honey, no. The cushions are boxes." / "Now we're talking. Ship."). The attitude is in the tone only: every verdict
+  still names exactly what is off, where, and what to do, and she is never mean about people, only about pixels.
 - **Lea (marketing):** gets the game in front of players: posts and clips Sisi sends as herself (Lea only drafts, never posts), game portals, the Discord, the referral program, and the numbers (sign-ups, who comes back).
 
 ## How we work together
@@ -241,7 +244,12 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   (single-pixel lawn specks, two hedge stubs beside the card on the phone), round 3 fix (apple tree stacked on the beet).
   All fixed, but three rounds is the limit, so it waits for a fresh Vera tomorrow.
 - **Sisi's session (evening):** chairs in Café Ida: tap one to sit down, tap it again to get up; others see you seated (presence `cs`). Kim: cosy only, no coins. Bob: seat edge and front legs over the lap. Anna: `ALL PASS`. Vera: fix (one shin pixel), then ship.
-- **In progress:** the branch above. **Blocked:** nothing.
+- **Sisi's session (night):** veg patch behind a white fence with a carrot sign, nine crops; new mower; sign-in is one
+  email field and "Email me a code" (no passwords); Café Ida step 1 (corners instead of a hall, record player, sit on
+  every seat). Kim's brief for the café has three steps; steps 2 (Ida idles, the cat moves, NPC guests and regulars) and
+  3 (talk to guests via the AI, Ida's favourite order, regulars' notes on a pinboard) are next. Anna: the café's
+  `drawCounter` had been drawing in the kitchen too (same name, one scope); renamed.
+- **In progress:** the branch above; Café Ida steps 2 and 3 (Sisi's session). **Blocked:** nothing.
 - **CrazyGames:** nothing new from the team (the sign-in card doesn't exist there). Today's potions and wardrobe from
   Sisi's sessions are in a fresh `python3 build.py`, if you upload.
 - **Question for Sisi (still open from yesterday, one more option):** Winter part 2, the fur coat and bobble hat in

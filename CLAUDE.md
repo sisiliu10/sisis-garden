@@ -35,8 +35,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill),
-  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; the room fills the whole screen, never a framed box, and the
-  scenery beyond the walkable part stays calm: a reading nook under each window (Sisi, 6 Dec 2026); see below).
+  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; the room fills the whole screen, never a framed box;
+  since 6 Dec night it has corners, not a hall: window seats, the coffee bar (Ida on the right), a community table, a reading
+  corner with the cat, a table for two, a record player (the café plays the record you pick); you can sit on every seat
+  (`CF_SEATS`); beyond the room benches under side windows; see below). Game files share one scope: give every
+  function a room-specific name (the café's `drawCounter` once replaced the kitchen's).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.

@@ -532,7 +532,7 @@
   .ipick button:hover,.ipick button:focus-visible{background:#efe7d6;outline:none}
   .ipick canvas{width:48px;height:42px;image-rendering:pixelated}
   .ipick.recs{grid-template-columns:repeat(4,1fr)}.ipick.recs canvas{width:54px;height:48px}
-  .ipick.recs button.on{background:#e8f0e2;box-shadow:inset 0 0 0 2px #7f9a72}.ipick.recs button.on span{color:#4e6345;font-weight:700}
+  .ipick.recs button{padding-left:4px;padding-right:4px}.ipick.recs button.on{background:#e8f0e2;box-shadow:inset 0 0 0 2px #7f9a72}.ipick.recs button.on span{color:#4e6345;font-weight:700}
   .ileft{font-size:13px;color:var(--muted);margin-top:6px}
   .mapp{width:min(620px,100%);padding:14px 14px 16px}
   .maph{display:flex;align-items:center;gap:10px}
