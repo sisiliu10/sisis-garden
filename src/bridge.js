@@ -7,7 +7,42 @@
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
   const SOLO = !!window.__solo;
-  const showGate = (msg, form) => { gate.hidden = false; gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
+  // the garden behind the sign-in card (Team, 6 Dec 2026): a new visitor sees what they sign up for, not a blue box.
+  // gate-*.png are rendered from the real game (tools/gate_bg.py), one image pixel per game pixel; here every image
+  // pixel becomes exactly k x k screen pixels (k whole, the smallest that covers the screen). Phones: the tall picture,
+  // centred. Wider screens: the wide one, and where there is room the card moves to the left and the whole garden
+  // (GATE_GX: its left edge in the picture, 240 game pixels wide) sits to its right, so the card hides nothing (Vera).
+  const GATE_GX = 247, GATE_GW = 240;
+  let gArt = null;
+  function gateArt() {
+    if (SOLO) return;
+    if (!gArt) {
+      const cv = document.createElement('canvas'); cv.id = 'gBg'; cv.setAttribute('aria-hidden', 'true'); gate.prepend(cv);
+      gArt = { cv, img: {}, k: '' };
+      addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
+    }
+    const vw = innerWidth, vh = innerHeight, wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
+    let im = gArt.img[src];
+    if (!im) { im = gArt.img[src] = new Image(); im.onload = () => { gArt.k = ''; if (!gate.hidden) gateArt(); }; im.src = src; }
+    if (!im.complete || !im.naturalWidth) return;
+    const dpr = devicePixelRatio || 1, Wd = Math.round(vw * dpr), Hd = Math.round(vh * dpr), iw = im.naturalWidth, ih = im.naturalHeight;
+    const k = Math.max(1, Math.ceil(Math.max(Wd / iw, Hd / ih))), dw = iw * k, dh = ih * k;
+    let x0 = Math.floor((Wd - dw) / 2), side = false;
+    if (wide) {
+      const pad = Math.round(Math.max(16, vw * .08)), card = gate.querySelector('.gcard');
+      const gl = Math.round((pad + (card ? card.offsetWidth : 360) + 24) * dpr), sx = gl - GATE_GX * k;
+      if (sx <= 0 && sx + dw >= Wd && gl + GATE_GW * k <= Wd) { x0 = sx; side = true; gate.style.setProperty('--gpad', pad + 'px'); }
+    }
+    gate.classList.toggle('side', side);
+    const key = src + Wd + 'x' + Hd + ':' + x0;
+    if (gArt.k === key) return; gArt.k = key;
+    const cv = gArt.cv;
+    cv.width = Wd; cv.height = Hd; cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
+    const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+    x.drawImage(im, x0, Math.floor((Hd - dh) / 2), dw, dh);
+    cv.classList.add('on');
+  }
+  const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
@@ -881,7 +916,7 @@
     gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
   });
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gForm.hidden = true; gCode.hidden = false;
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false;
     gMsg.textContent = note || ('We sent an email to ' + email + '. It can take a minute. Type the code from it here, or tap its button.');
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
