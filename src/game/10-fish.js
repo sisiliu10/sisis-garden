@@ -276,7 +276,8 @@ function drawPond(t){
   if(Math.random()<.008){const x=POND.x+(Math.random()*2-1)*POND.rx*.7,y=POND.y+4+(Math.random()*2-1)*POND.ry*.5;if(inPond(x,y,-6)&&!onDock(x,y))spawn({kind:'ring',x,y,r:5,life:1.1});}
 }
 // reeds stand in the scene (depth-sorted), so you can walk behind them
-const REEDS=[[POND.x-POND.rx+4,POND.y-6,0],[POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
+const REEDS=[[POND.x-POND.rx+3,POND.y-1,0],   // the left ones stay clear of the vegetable patch above
+  [POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
 function drawReeds(x,y,i,t){
   const n=[5,3,4,3][i];
   for(let k=0;k<n;k++){const rx=x+k*2-n,h=9+((k*5+i*3)%7),sw=Math.round(Math.sin(t*1.3+k+i)*.6);

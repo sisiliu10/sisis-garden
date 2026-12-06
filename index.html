@@ -2165,7 +2165,7 @@ const slotOf=p=>(p.bed?BED_SLOTS:SLOTS)[p.slot]||SLOTS[0];
 const posOf=p=>{
   if(!p.pos) return slotOf(p);
   const m=p.bed?BED_W/2+4:30, lo=-OX+m, hi=p.bed?88:CW+OX-m, cx=clamp(p.pos.x,lo,hi);
-  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,440):p.pos.y];   // beds stay above the vegetable patch
+  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,436):p.pos.y];   // beds stay above the vegetable patch (and its fence)
   // placed on a wider screen, out of view here: fall back to its own spot when that is free
   const sl=slotOf(p), free=!(p.bed?skills():projects()).some(q=>{if(q===p)return false;
     const qp=q.pos&&q.pos.x>=lo&&q.pos.x<=hi?[q.pos.x,q.pos.y]:slotOf(q);
@@ -7477,7 +7477,7 @@ document.getElementById('moveCancel').onclick=()=>endMove();
 function endMove(){moving=null;moveHover=null;moveBar.hidden=true;lastActive=undefined;}
 function canPlace(p,x,y){
   if(p.bed){
-    if(y<376||y>440||x<-OX+BED_W/2+2||x>88) return false;   // below 440 is the vegetable patch
+    if(y<376||y>436||x<-OX+BED_W/2+2||x>88) return false;   // below 436 is the vegetable patch (its fence and sign)
     if(Math.abs(x-120)<BED_W/2+9) return false;
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }
@@ -13193,7 +13193,8 @@ function drawPond(t){
   if(Math.random()<.008){const x=POND.x+(Math.random()*2-1)*POND.rx*.7,y=POND.y+4+(Math.random()*2-1)*POND.ry*.5;if(inPond(x,y,-6)&&!onDock(x,y))spawn({kind:'ring',x,y,r:5,life:1.1});}
 }
 // reeds stand in the scene (depth-sorted), so you can walk behind them
-const REEDS=[[POND.x-POND.rx+4,POND.y-6,0],[POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
+const REEDS=[[POND.x-POND.rx+3,POND.y-1,0],   // the left ones stay clear of the vegetable patch above
+  [POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
 function drawReeds(x,y,i,t){
   const n=[5,3,4,3][i];
   for(let k=0;k<n;k++){const rx=x+k*2-n,h=9+((k*5+i*3)%7),sw=Math.round(Math.sin(t*1.3+k+i)*.6);
@@ -15005,7 +15006,8 @@ window.__whimSpot=k=>{const p=k==='ham'?[HAM_MID,HAM.y-12]:k==='ice'?[ICE.x,ICE.
 // the real sky moves: when no star of a constellation is in view this way, turn a little (tests look again)
 window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<SKY_HOR-6);if(!q){skyTurn(45);return null;}const r=skyCv.getBoundingClientRect();return [r.left+q.x*r.width/SKY_W,r.top+q.y*r.height/SKY_H];};
 /* ================= the vegetable patch (Sisi, 6 Dec 2026) =================
-   Six little plots in the lower garden, left of the path. Tap an empty plot: pick a seed (it costs a few coins) and it
+   Six plots in the lower garden, left of the path, behind a white wooden fence with a carrot sign (Sisi, 6 Dec 2026,
+   from her picture: a fenced bed full of carrots), each plot full of its crop, two rows of it. Tap an empty plot: pick a seed (it costs a few coins) and it
    grows in real time, from a minute for a radish to hours for a pumpkin (stepped like Sunflower Land, Sisi's wish).
    Tap it when it's ripe: it goes into your vegetable crate next to the patch. Visitors see your patch, but only you plant
    and harvest. Step 2 sells the crate's vegetables at a market stall, step 3 cooks them in the kitchen.
@@ -15013,9 +15015,12 @@ window.__skyStar=()=>{const q=skyPts.find(q=>q.x>10&&q.x<SKY_W-10&&q.y>10&&q.y<S
    game can draw your patch. In the portal build it stays in the browser. */
 const VEG=[
   {k:'radish',n:'Radish',seed:2,ms:60e3},
+  {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3},
   {k:'potato',n:'Potato',seed:4,ms:5*60e3},
+  {k:'tomato',n:'Tomato',seed:6,ms:30*60e3},
   {k:'carrot',n:'Carrot',seed:8,ms:3600e3},
   {k:'cabbage',n:'Cabbage',seed:12,ms:2*3600e3},
+  {k:'straw',n:'Strawberry',seed:15,ms:3*3600e3},
   {k:'beet',n:'Beetroot',seed:18,ms:4*3600e3},
   {k:'pumpkin',n:'Pumpkin',seed:30,ms:8*3600e3},
 ];
@@ -15027,6 +15032,9 @@ const VEG_ART={
   carrot:[['.g...g.','..g.g..','.gGgGg.','..gGg..','...G...','..ooo..','..oOo..','...o...'],{g:'#8fd17c',G:'#4f9e43',o:'#f39a1e',O:'#ffd06a'}],
   cabbage:[['..LLlgg..','.LLlggGg.','LllgGggGG','llgggGgGD','lggggGGgD','.ggggggD.','..GGDDD..'],{L:'#dff2cf',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#3d7a34'}],
   beet:[['.g...g.','.gG.Gg.','..gRg..','...R...','..Rrr..','.RRrrr.','.rrrrD.','..rDD..'],{g:'#8fd17c',G:'#4f9e43',r:'#8e2f4f',R:'#c04a6e',D:'#64203a'}],
+  lettuce:[['..lLl..','.lLgLl.','lLgLgLl','lggLggl','.lgGgl.','..GGG..'],{L:'#eaf8c4',l:'#c3e88a',g:'#9ad06a',G:'#5aa03a'}],
+  tomato:[['...s...','.gGsGg.','gGrsGgg','.gRsrr.','gGgsGRg','.rrsGg.','.Rrsgg.','..GsG..','...s...','...s...'],{s:'#a8744a',g:'#8fd17c',G:'#4f9e43',r:'#e0402e',R:'#ff8a6a'}],
+  straw:[['..gGg..','.gGgGg.','gGgGgGg','.Rr.Rr.','.rr.rr.','..r..r.'],{g:'#8fd17c',G:'#4f9e43',r:'#e0402e',R:'#ff8a8a'}],   // low round leaves, big berries hanging below
   pumpkin:[['.....G.....','....GG.....','..yoOooOo..','.yOooOooOo.','yoOooOooOoD','ooOooOooOoD','.oOooOooDD.','..oDDDDDD..'],{G:'#4f9e43',o:'#f39a1e',O:'#c46a0c',y:'#ffc766',D:'#a8560a'}],
 };
 function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,h=rows.length,w=rows[0].length;
@@ -15035,8 +15043,12 @@ function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,
 function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=13;c.height=11;const x=c.getContext('2d');
   vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,6,9);c.style.width='39px';c.style.height='33px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 
-// the patch: two rows of three plots, the crate at its right end
-const VPLOTS=[[18,467],[34,467],[50,467],[18,484],[34,484],[50,484]],VPATCH={x0:9,y0:459,x1:59,y1:492},VCRATE={x:71,y:490};   // the crate leaves room to stand at the bed's corner
+// the patch: a white fence on three sides (open at the front, where you stand), two rows of three plots, the carrot sign
+// hung on the back fence, the crate outside the fence on the right (above the grill)
+const VPLOTS=[[20,479],[44,479],[68,479],[20,495],[44,495],[68,495]],VPATCH={x0:6,y0:469,x1:81,y1:503},VCRATE={x:98,y:474};   // a way stays open between the fence and the grill
+// where the copies of a crop stand in its plot (dx, dy of their feet): small crops two rows of three, big ones three
+const VLAY={big:[[-6,-1],[6,-1],[0,5]],row:[[-7,4],[0,4],[7,4]],small:[[-7,-2],[0,-2],[7,-2],[-7,5],[0,5],[7,5]]};
+const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':k==='tomato'?'row':'small'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)?o.p[i]:null;return q&&vegBy(q.c)&&Number.isFinite(+q.t)?{c:q.c,t:Math.floor(+q.t)}:null;});
@@ -15064,26 +15076,45 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 
 /* ---- drawing: the soil lies flat on the grass (drawn under everything), each plot's crop stands up and is sorted by depth ---- */
 function drawVegSoil(){
-  const P=VPATCH;
-  R(P.x0-1,P.y0+2,P.x1-P.x0+2,P.y1-P.y0,'#5f9a50');   // its shadow on the grass
-  R(P.x0,P.y0,P.x1-P.x0,P.y1-P.y0,'#6a3f27');R(P.x0+1,P.y0+1,P.x1-P.x0-2,1,'#a8714a');
-  if(winterOn()){R(P.x0,P.y0,P.x1-P.x0,1,SNW.b);R(P.x0+1,P.y0,P.x1-P.x0-2,1,SNW.hi);}   // December: a line of snow on the frame, like on the hedges
-  VPLOTS.forEach(([cx,cy])=>{const x0=cx-7,y0=cy-6;R(x0,y0,14,11,'#8f5a38');R(x0,y0+3,14,1,'#76482d');R(x0,y0+7,14,1,'#76482d');});
+  const P=VPATCH,x0=P.x0+2,y0=P.y0+1,w=P.x1-P.x0-4,h=P.y1-P.y0-1;
+  R(x0-1,y0+2,w+2,h,'#5f9a50');   // its shadow on the grass
+  R(x0,y0,w,h,'#6a3f27');R(x0+1,y0+h,w-2,1,'#6a3f27');
+  [[8,0],[28,1],[52,0],[64,1]].forEach(([dx,k])=>{R(x0+dx,y0+h+1,5+k*2,1,'#7a4a2f');});   // a little soil spills onto the grass at the front
+  VPLOTS.forEach(([cx,cy])=>{const a=cx-11,b=cy-6;R(a,b,22,13,'#8f5a38');R(a,b,22,1,'#a8714a');R(a,cy-2,22,1,'#76482d');R(a,cy+5,22,1,'#76482d');});   // tilled, a furrow under each row
+  if(winterOn())VPLOTS.forEach(([cx,cy])=>{R(cx-11,cy-6,22,1,SNW.b);});
 }
+function vgPlant1(k,p,px,py){
+  if(p<.15){R(px-2,py,5,1,'#76482d');R(px-1,py-1,3,1,'#b07a50');return;}   // just sown: a little mound, lit on top
+  if(p<.5){R(px,py-3,1,3,'#4f9e43');R(px-1,py-4,1,1,'#8fd17c');R(px+1,py-3,1,1,'#8fd17c');return;}   // a sprout
+  if(p<1){['.g.g.','gGgGg','.GgG.','..G..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(px-2+x,py-4+y,1,1,ch==='g'?'#8fd17c':'#4f9e43');}));return;}   // a leafy little plant
+  vegArt((x,y,c)=>R(x,y,1,1,c),k,px,py);}   // ripe
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
-  if(p<.15){R(cx-3,cy,6,1,'#76482d');R(cx-2,cy-1,4,1,'#b07a50');return;}   // just sown: a little mound, lit on top
-  if(p<.5){R(cx,cy-3,1,3,'#4f9e43');R(cx-1,cy-4,1,1,'#8fd17c');R(cx+1,cy-3,1,1,'#8fd17c');return;}   // a sprout
-  if(p<1){['.g.g.','gGgGg','.GgG.','..G..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(cx-2+x,cy-4+y,1,1,ch==='g'?'#8fd17c':'#4f9e43');}));return;}   // a leafy little plant
-  vegArt((x,y,c)=>R(x,y,1,1,c),q.c,cx,cy+1);   // ripe
-  if(!visiting&&Math.floor(t*1.5+i)%4===0){R(cx+4,cy-8,1,1,'#fff6c8');R(cx+3,cy-7,3,1,'#fff6c8');R(cx+4,cy-6,1,1,'#fff6c8');}   // a little twinkle: ready
+  vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
+  const tx=i===0?cx-8:cx+9;   // (not over the sign on the fence)
+  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-10,1,1,'#fff6c8');R(tx-1,cy-9,3,1,'#fff6c8');R(tx,cy-8,1,1,'#fff6c8');}   // a little twinkle: ready
 }
+// the fence: white-washed posts with a cut wooden top, two rails between them (Bob, from Sisi's picture)
+function vgPost(x,y){const sn=winterOn();
+  R(x-2,y,6,1,'#5f9a50');R(x-2,y-11,5,11,'#2a2430');R(x-1,y-10,3,9,'#eeecf3');R(x+1,y-9,1,8,'#c9c4d6');R(x-1,y-10,3,1,sn?SNW.hi:'#d8b878');R(x-1,y-9,2,1,'#b8925a');
+  R(x-1,y-5,1,1,'#d4d0de');R(x-1,y-2,3,1,'#b8a890');}
+function vgRail(xa,xb,y){[8,4].forEach(hh=>{R(xa,y-hh-1,xb-xa,1,'#2a2430');R(xa,y-hh,xb-xa,2,'#eeecf3');R(xa,y-hh+1,xb-xa,1,'#c9c4d6');R(xa,y-hh+2,xb-xa,1,'#2a2430');});
+  if(winterOn())R(xa,y-9,xb-xa,1,SNW.hi);}
+function drawVegBack(){const P=VPATCH,xs=[P.x0,P.x0+19,P.x0+38,P.x0+56,P.x1];
+  for(let k=0;k<xs.length-1;k++)vgRail(xs[k]+2,xs[k+1]-2,P.y0);xs.forEach(x=>vgPost(x,P.y0));drawVegSign(P.x0+10,P.y0-10);}
+function drawVegSide(x){const P=VPATCH,ys=[P.y0,P.y0+17,P.y1];
+  R(x-2,P.y0-9,5,P.y1-P.y0-4,'#2a2430');R(x-1,P.y0-9,3,P.y1-P.y0-4,'#eeecf3');R(x+1,P.y0-9,1,P.y1-P.y0-4,'#c9c4d6');   // the rails going back, seen from above
+  ys.slice(1).forEach(y=>vgPost(x,y));}
+// the sign: a little white board with a carrot painted on it, hung on the back fence (x, y: its top left corner)
+function drawVegSign(x,y){R(x+4,y-2,1,2,'#2a2430');R(x+10,y-2,1,2,'#2a2430');R(x+4,y-3,7,1,'#2a2430');   // the string over the rail
+  R(x,y,15,12,'#2a2430');R(x+1,y+1,13,10,'#eeecf3');R(x+2,y+2,11,8,'#e9dcc0');R(x+13,y+1,1,10,'#c9c4d6');R(x+1,y+1,13,1,winterOn()?SNW.hi:'#ffffff');
+  vegArt((a,b,c)=>R(a,b,1,1,c),'carrot',x+7,y+9);}
 // a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
   if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
   const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
-  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-9:cy-18)+OY-camR)*S-h)+'px';
+  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-13:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
 function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   R(x-6,y-1,13,2,'#5f9a50');   // shadow
@@ -15092,14 +15123,15 @@ function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
     R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
   R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,winterOn()?SNW.b:'#a8714a');R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
 }
-function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate()}];
-  here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+4,d:()=>drawVegCrop(i,q,t)});});return L;}
+function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate()},{y:P.y0,d:drawVegBack},{y:P.y1,d:()=>drawVegSide(P.x0)},{y:P.y1,d:()=>drawVegSide(P.x1)}];
+  here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
 
 /* ---- tapping ---- */
 // the whole patch is tappable: each plot owns its cell, and the top row also the space where its crops stand up
-const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-8||y>VPATCH.y1+2)return -1;
-  return clamp(Math.round((x-VPLOTS[0][0])/16),0,2)+(y<476?0:3);};
-const vegBlocked=(x,y)=>Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2;   // the crate stands in the way
+const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-10||y>VPATCH.y1+2)return -1;
+  return clamp(Math.round((x-VPLOTS[0][0])/24),0,2)+(y<487?0:3);};
+// the fenced bed and the crate stand in the way (you plant from the open front)
+const vegBlocked=(x,y)=>(Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2)||(x>VPATCH.x0-1&&x<VPATCH.x1+1&&y>VPATCH.y0-2&&y<VPATCH.y1+1);
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
@@ -15109,7 +15141,7 @@ function vegTap(x,y){
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
-  gGo(cx+(i%3===2?-10:10),VPATCH.y1+5,()=>{av.back=true;   // on the grass in front of the bed, beside the plot's column (away from the crate), never on a plot
+  gGo(cx,VPATCH.y1+5,()=>{av.back=true;   // on the grass at the open front of the bed, below the plot's column
     const m=vgMine(),q2=m.p[i];
     if(!q2){openVegSeeds(i);return;}
     if(vgProg(q2)<1){vgSay(i,vegBy(q2.c).n+', ready in '+vgLeft(q2));return;}
@@ -15117,10 +15149,10 @@ function vegTap(x,y){
   return true;}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*10-5),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.plop();}catch(e){}}
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine();if(!v||m.p[i]||w.n<v.seed)return false;
-  w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*10-5),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
+  w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
 /* ---- the cards: pick a seed, look into the crate ---- */
 const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
@@ -15288,16 +15320,21 @@ let mowing=false,mwPark=null,mwLast=null,mwSnd=null,mwCut=0;
 const mwKey=()=>'garden-mower-'+(myId||'me');
 function mwParked(){if(visiting)return MOWER0;if(!mwPark){try{const p=JSON.parse(localStorage.getItem(mwKey()));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))mwPark=p;}catch(e){}mwPark=mwPark||{...MOWER0};}return mwPark;}
 function mwPos(){return mowing?{x:Math.round(av.x+(av.dir||1)*11),y:Math.round(av.y+1),d:av.dir||1}:{...mwParked(),d:mwParked().d||1};}
+// the mower (Bob, 6 Dec 2026, Sisi: "too simple"): a red deck with a white stripe, the engine on top with its yellow cap and
+// pull cord, a grass bag at the back, a small front wheel and a big back wheel with silver hubs, a loop handle with a grip
+const MOWER_ART=['.......kkkkk.......','......kEEEyEk......','kkkkk.keeeeek......','kBBBk.kesseek......','kBbbkkkkkkkkkkkk...',
+  'kbbbkRRRRRRRRRRRk..','kbbbkrrwwwwwwrrrRk.','kbbbkrrrrrrrrrrrrrk','kkkkkDDDDDDDDDDDDDk','.kttttk.....kttk...','.kthhtk.....kthk...','..kkkk.......kk....'];
+const MOWER_PAL={k:'#2a2430',E:'#6a6476',e:'#3a3440',y:'#f2c94c',s:'#c9ccd6',B:'#8d9b7c',b:'#65735a',R:'#f07a6a',r:'#d9483b',w:'#f3e4c6',D:'#8a2a22',t:'#3a3440',h:'#c9ccd6'};
 function drawMower(x,y,d){
-  // the handle: up and back to her hands when she pushes, leaning back on its own when it stands
-  const hx=mowing?Math.round(av.x+d*3):x-d*9,hy=mowing?Math.round(av.y-11):y-15;
-  for(let s=0;s<=10;s++){const px=Math.round(x-d*4+(hx-(x-d*4))*s/10),py=Math.round(y-6+(hy-(y-6))*s/10);R(px,py,1,1,'#3a3440');}
-  R(hx-1,hy,3,1,'#2a2430');
-  R(x-6,y-7,12,6,'#2a2430');R(x-5,y-6,10,3,'#d9483b');R(x-5,y-6,10,1,'#f07a6a');R(x-2,y-8,4,2,'#3a3440');R(x-1,y-8,2,1,'#5a5466');
-  R(x-5,y-3,10,1,'#8a2a22');
-  [[-4,0],[4,0]].forEach(([dx])=>{R(x+dx-1,y-2,3,3,'#2a2430');R(x+dx,y-1,1,1,'#9a94a6');});}
+  X.globalAlpha=.25;ell(x,y+1,10,2,'#2a4a20');X.globalAlpha=1;
+  // the handle: two silver bars from the back of the deck up to her hands when she pushes, leaning back when it stands
+  const bx=x-d*6,by=y-8,hx=mowing?Math.round(av.x+d*3):x-d*12,hy=mowing?Math.round(av.y-11):y-19,n=Math.max(Math.abs(hx-bx),Math.abs(hy-by));
+  for(let s=0;s<=n;s++){const px=Math.round(bx+(hx-bx)*s/n),py=Math.round(by+(hy-by)*s/n);R(px,py,1,2,'#2a2430');R(px+d,py,1,1,'#9a94a6');}
+  R(hx-2,hy-1,5,3,'#2a2430');R(hx-1,hy,3,1,'#5a5466');
+  MOWER_ART.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')R(x+d*(i-9),y-11+j,1,1,MOWER_PAL[c]);}));
+  if(mowing&&Math.floor(performance.now()/90)%2)R(x+d*(-9),y-9,1,1,'#2a2430');}   // the engine shakes a little
 function mowerItems(){if(scene!=='garden')return [];const p=mwPos();return [{y:p.y+(mowing?.1:0),d:()=>drawMower(p.x,p.y,p.d)}];}
-const mwAt=(x,y)=>{const p=mwPos();return Math.abs(x-p.x)<10&&y>p.y-16&&y<p.y+4;};
+const mwAt=(x,y)=>{const p=mwPos();return Math.abs(x-p.x)<12&&y>p.y-20&&y<p.y+4;};
 function mowTap(x,y){
   if(scene!=='garden')return false;
   if(mowing){if(mwAt(x,y)||Math.hypot(x-av.x,y-(av.y-10))<10){mowStop();return true;}return false;}
@@ -18287,23 +18324,24 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 })();
 </script>
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
-<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><input id="gPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button id="gBtn" class="btn dark" type="submit">Sign in with password</button><button id="gCodeBtn" class="btn" type="button">Email me a code</button></form>
+<form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
 <form id="gCode" hidden autocomplete="off"><input id="gTok" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><a id="gResend" href="#">Send a new email</a><a id="gBack" href="#">Use another email</a></form></div></div>
 <style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#2b3a7a;padding:16px}
 #gate[hidden]{display:none}.gcard{background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:22px;width:min(360px,100%);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;color:#2a2430}
 .gt{font-family:Silkscreen,monospace;font-size:var(--sk28,28px);line-height:1.05;margin-bottom:12px}#gMsg{font-size:16px;line-height:1.4;margin:0 0 14px}#gCount{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1.5;letter-spacing:.5px;color:#fff;background:#4a8fd4;border:2px solid #2a2430;padding:6px 8px;margin:0 0 14px}#gCount b{color:#fff3b0;font-weight:400}
-#gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gPw,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gPw:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
-#gBtn,#gTokBtn,#gCodeBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gCodeBtn{background:#fffdf7;color:#2a2430}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
+#gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
+#gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796589441"></script>
+<script src="config.js?v=1796591551"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn'), gPw = $('gPw');
+  const GATE_HI = 'Type your email and we send you a code. No password needed.';
+  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
   const SOLO = !!window.__solo;
@@ -18317,8 +18355,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. Ida has the kettle on.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. Ida has the kettle on.');
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I can't wait to meet you."); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I can't wait to meet you.");
       el.hidden = false;
     } catch (e) {}
   }
@@ -18329,7 +18367,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '06.12. 21:37';
+  const BUILD = '06.12. 22:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -18889,7 +18927,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 
   /* ---------- the vegetable patch: six plots (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'potato', 'carrot', 'cabbage', 'beet', 'pumpkin'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = [0, 1, 2, 3, 4, 5].map(i => { const q = Array.isArray(o.p) ? o.p[i] : null;
@@ -19137,7 +19175,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 21:37';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 22:12';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -19146,33 +19184,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
-    // set or change a password, so next time email and password are enough (no email to open)
-    const pwb = document.createElement('button'); pwb.type = 'button'; pwb.className = 'btn'; pwb.textContent = 'Set password';
-    const pf = document.createElement('form'); pf.className = 'pwset'; pf.hidden = true; pf.autocomplete = 'on'; pf.noValidate = true;
-    const pu = document.createElement('input'); pu.type = 'email'; pu.autocomplete = 'username'; pu.value = sbUserEmail || ''; pu.hidden = true; pu.tabIndex = -1; pu.setAttribute('aria-hidden', 'true');
-    const pi = document.createElement('input'); pi.type = 'password'; pi.autocomplete = 'new-password'; pi.minLength = 8; pi.placeholder = 'At least 8 characters'; pi.setAttribute('aria-label', 'New password');
-    const ps = document.createElement('button'); ps.type = 'submit'; ps.className = 'btn'; ps.textContent = 'Save';
-    const pm = document.createElement('div'); pm.className = 'pwmsg'; pm.setAttribute('aria-live', 'polite');
-    const done = document.createElement('div'); done.className = 'pwmsg'; done.hidden = true; done.setAttribute('role', 'status'); done.textContent = 'Saved. Next time sign in with your email and this password.';
-    const row = document.createElement('div'); row.className = 'pwrow'; row.append(pi, ps);
-    pf.append(pu, row, pm);
-    pwb.onclick = () => { pf.hidden = !pf.hidden; pm.textContent = ''; done.hidden = true; if (!pf.hidden) setTimeout(() => { try { pi.focus(); } catch (e) {} }, 30); };
-    pf.onsubmit = async ev => {
-      ev.preventDefault();
-      if (pi.value.length < 8) { pm.textContent = 'At least 8 characters, please.'; return; }
-      ps.disabled = true; pm.textContent = 'Saving…';
-      const { error } = await sb.auth.updateUser({ password: pi.value });
-      ps.disabled = false;
-      if (error) { console.warn('[garden] set password', error.message);
-        pm.textContent = /reauth/i.test((error.code || '') + ' ' + (error.message || '')) ? 'For safety: sign out, sign in again with the email code, then set it right away.'
-          : /weak|short|characters/i.test(error.message || '') ? 'That password is too weak. Try a longer one.'
-          : /different|same/i.test(error.message || '') ? 'That is already your password.' : 'That did not work. Please try again.';
-        return; }
-      pi.value = ''; pf.hidden = true; done.hidden = false; pwb.textContent = 'Change password';
-    };
-    box.appendChild(pwb);
     if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
-    info.appendChild(pf); info.appendChild(done);
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 
@@ -19218,26 +19230,9 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
     setSent(email); return '';
   }
-  /* ---------- two ways in (Sisi, 6 Dec 2026): "Sign in with password" for anyone who set one in the help panel, or
-     "Email me a code" (new players too). Supabase Auth checks the password; the game never stores or sees it after
-     sending. Enter in the form: with a password it signs in, without one it emails a code. ---------- */
-  const gCodeBtn = $('gCodeBtn');
-  let gWant = '';
-  gBtn.addEventListener('click', () => { gWant = 'pw'; });
-  const gBusy = v => { gBtn.disabled = v; gCodeBtn.disabled = v; };
-  async function pwSignIn(email, password) {
-    gBusy(true); gMsg.textContent = 'Checking…';
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    gBusy(false);
-    if (error || !data || !data.session) {
-      console.warn('[garden] password', error && error.message);
-      try { window.__uiErr && window.__uiErr(); } catch (e) {}
-      gMsg.textContent = error && (/rate|too many/i.test(error.message || '') || error.status === 429) ? 'Too many tries. Wait a minute and try again.'
-        : 'Wrong email or password. No password yet? Tap "Email me a code".';
-      return;
-    }
-    gPw.value = ''; clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
-  }
+  /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
+     New players and old ones alike; Enter in the field does the same as the button. ---------- */
+  const gBusy = v => { gBtn.disabled = v; };
   async function codeFlow(email) {
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
     gBusy(true); gMsg.textContent = 'Sending…';
@@ -19248,17 +19243,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   }
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const want = gWant; gWant = '';
     const email = gEmail.value.trim(); if (!email) return;
-    if (gPw.value) { await pwSignIn(email, gPw.value); return; }
-    if (want === 'pw') { gMsg.textContent = 'Type your password, or tap "Email me a code".'; gPw.focus(); return; }
     await codeFlow(email);
-  });
-  gCodeBtn.addEventListener('click', async e => {
-    e.preventDefault();
-    if (!gEmail.checkValidity()) { gEmail.reportValidity(); return; }
-    const email = gEmail.value.trim(); if (!email) return;
-    gPw.value = ''; await codeFlow(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
@@ -19286,7 +19272,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
-  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate('Sign in with your email.', true); });
+  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate(GATE_HI, true); });
   /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
      the steps a new player reached (counted per day), a vote on what to build next, and an idea for the garden
      (stored where only the keeper can read it). The test page brings its own stand-in. ---------- */
@@ -19380,7 +19366,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     if (s && forApp(s)) handOver(s);
     else if (s) { clearPending(); sbUserEmail = s.user.email || ''; launch(s); }
     else if (getTicket()) { showGate('Sign in in the window that opened. Then come back here.', true); watchTicket(); pickUp(); }
-    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate('Sign in with your email.', true); }
+    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate(GATE_HI, true); }
     else if (/error_description/.test(location.hash)) { const pe = getPending(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (pe) askCode(pe, 'That button no longer works, because a newer email replaced it or it was already used. Type the code from your newest email.'); else showGate('That login link no longer works. Only the newest email does. Ask for a new one.', true); }
   });
 })();

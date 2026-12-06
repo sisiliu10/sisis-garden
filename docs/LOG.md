@@ -2,6 +2,21 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, später Abend (Gemüsebeet mit Zaun, neuer Rasenmäher)
+- Sisi (Bild: eingezäuntes Karottenbeet, weißer Holzzaun, Schild mit Karotte): „will dass man Gemüse usw anbauen kann“.
+  Das Beet gab es schon, war aber klein und unscheinbar. Jetzt: weißer Zaun mit Pfosten und Holzkappen an drei Seiten,
+  vorne offen (dort steht man zum Pflanzen), ein Schild mit Karotte hängt am hinteren Zaun, jede Parzelle voll mit ihrer
+  Sorte (kleine Sorten zwei Reihen à drei, große drei). Neue Sorten: Salat (3 min), Tomate (30 min), Erdbeere (3 h);
+  jetzt neun. Kiste rechts außerhalb des Zauns über dem Grill. Zwischen Zaun und Grill bleibt ein Durchgang.
+- Skill-Beete gehen jetzt höchstens bis y 436 (vorher 440), damit ihr Name nicht hinter dem Zaun verschwindet.
+- Rasenmäher neu gezeichnet (Sisi: „zu simpel und ugly“): rotes Gehäuse mit cremefarbenem Streifen, Motor mit gelbem
+  Tankdeckel und Seilzug, Grasfangsack, Räder mit silbernen Naben, zweifarbiger Griff.
+- Banner auf der Anmeldeseite (Sisi): „Be one of the first gardeners. I can't wait to meet you.“ statt „Ida has the
+  kettle on.“ (ab 20 Gärten: „Join N gardeners. I can't wait to meet you.“).
+- Anmelden einfacher (Sisi: „sign up easier, Passwort bitte weg“): nur noch ein E-Mail-Feld und ein Knopf „Email me a code“,
+  darüber „Type your email and we send you a code. No password needed.“ Enter schickt den Code auch. Passwort-Anmeldung
+  und „Set password“ in der Hilfe sind wieder weg (gesetzte Passwörter bleiben bei Supabase, werden aber nicht mehr
+  gebraucht). Test „sign in“ statt „password login“.
 ## 6. Dez 2026, später Abend (im Café Ida hinsetzen)
 - Sisi: „you should be able to sit down on a chair as well!!!“. Jeder der acht Stühle an den vier Tischen im Café Ida
   ist jetzt ein Sitzplatz: antippen (oder E daneben) setzt dich hin, derselbe Stuhl noch mal oder ein Schritt mit den

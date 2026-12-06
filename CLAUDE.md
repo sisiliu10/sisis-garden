@@ -41,7 +41,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
 - Vegetable patch (`10-veg.js`, Sisi 6 Dec 2026): six plots in the lower-left garden (VPLOTS, below the skill beds, which
-  can't go below y 440 any more) and a crate. Seeds cost coins, crops grow in real time (VEG: radish 1 min to pumpkin 8 h),
+  can't go below y 436 any more) behind a white fence open at the front (you plant from there; keep a way open between the
+  fence and the grill), a carrot sign on the back fence, each plot full of its crop, and a crate. Seeds cost coins, crops grow in real time (VEG, nine kinds: radish 1 min to pumpkin 8 h; new kinds also go into VEG_KINDS in `bridge.js`),
   ripe ones are tapped into the crate. Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
   public so visitors' games draw the patch; visitors only look. Portal: browser only. Next: a market stall (sell live to
   a visitor, daily prices from the date), then kitchen recipes.
@@ -53,8 +54,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`
   with `pk` (who) and `pot` (which potion) and are drawn by `potAvatar`; the presence carries one letter `pt`. Stored only
   in the browser.
-- Login (`src/bridge.js`): email code (Supabase OTP), Google/Apple when switched on, and since 6 Dec 2026 email + password for
-  anyone who set one in Help ("Set password", Supabase `updateUser`). Supabase Auth keeps the password; the game never stores it.
+- Login (`src/bridge.js`): one email field and one button, "Email me a code" (Supabase OTP), Google/Apple when switched on.
+  No passwords (Sisi, 6 Dec 2026 evening: "make sign up easier, password away"; the password sign-in and "Set password" in
+  Help from earlier that day are gone again).
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles

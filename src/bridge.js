@@ -3,7 +3,8 @@
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn'), gPw = $('gPw');
+  const GATE_HI = 'Type your email and we send you a code. No password needed.';
+  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
   const SOLO = !!window.__solo;
@@ -17,8 +18,8 @@
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. Ida has the kettle on.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. Ida has the kettle on.');
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I can't wait to meet you."); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I can't wait to meet you.");
       el.hidden = false;
     } catch (e) {}
   }
@@ -589,7 +590,7 @@
 
   /* ---------- the vegetable patch: six plots (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'potato', 'carrot', 'cabbage', 'beet', 'pumpkin'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = [0, 1, 2, 3, 4, 5].map(i => { const q = Array.isArray(o.p) ? o.p[i] : null;
@@ -846,33 +847,7 @@
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
-    // set or change a password, so next time email and password are enough (no email to open)
-    const pwb = document.createElement('button'); pwb.type = 'button'; pwb.className = 'btn'; pwb.textContent = 'Set password';
-    const pf = document.createElement('form'); pf.className = 'pwset'; pf.hidden = true; pf.autocomplete = 'on'; pf.noValidate = true;
-    const pu = document.createElement('input'); pu.type = 'email'; pu.autocomplete = 'username'; pu.value = sbUserEmail || ''; pu.hidden = true; pu.tabIndex = -1; pu.setAttribute('aria-hidden', 'true');
-    const pi = document.createElement('input'); pi.type = 'password'; pi.autocomplete = 'new-password'; pi.minLength = 8; pi.placeholder = 'At least 8 characters'; pi.setAttribute('aria-label', 'New password');
-    const ps = document.createElement('button'); ps.type = 'submit'; ps.className = 'btn'; ps.textContent = 'Save';
-    const pm = document.createElement('div'); pm.className = 'pwmsg'; pm.setAttribute('aria-live', 'polite');
-    const done = document.createElement('div'); done.className = 'pwmsg'; done.hidden = true; done.setAttribute('role', 'status'); done.textContent = 'Saved. Next time sign in with your email and this password.';
-    const row = document.createElement('div'); row.className = 'pwrow'; row.append(pi, ps);
-    pf.append(pu, row, pm);
-    pwb.onclick = () => { pf.hidden = !pf.hidden; pm.textContent = ''; done.hidden = true; if (!pf.hidden) setTimeout(() => { try { pi.focus(); } catch (e) {} }, 30); };
-    pf.onsubmit = async ev => {
-      ev.preventDefault();
-      if (pi.value.length < 8) { pm.textContent = 'At least 8 characters, please.'; return; }
-      ps.disabled = true; pm.textContent = 'Saving…';
-      const { error } = await sb.auth.updateUser({ password: pi.value });
-      ps.disabled = false;
-      if (error) { console.warn('[garden] set password', error.message);
-        pm.textContent = /reauth/i.test((error.code || '') + ' ' + (error.message || '')) ? 'For safety: sign out, sign in again with the email code, then set it right away.'
-          : /weak|short|characters/i.test(error.message || '') ? 'That password is too weak. Try a longer one.'
-          : /different|same/i.test(error.message || '') ? 'That is already your password.' : 'That did not work. Please try again.';
-        return; }
-      pi.value = ''; pf.hidden = true; done.hidden = false; pwb.textContent = 'Change password';
-    };
-    box.appendChild(pwb);
     if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
-    info.appendChild(pf); info.appendChild(done);
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 
@@ -918,26 +893,9 @@
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
     setSent(email); return '';
   }
-  /* ---------- two ways in (Sisi, 6 Dec 2026): "Sign in with password" for anyone who set one in the help panel, or
-     "Email me a code" (new players too). Supabase Auth checks the password; the game never stores or sees it after
-     sending. Enter in the form: with a password it signs in, without one it emails a code. ---------- */
-  const gCodeBtn = $('gCodeBtn');
-  let gWant = '';
-  gBtn.addEventListener('click', () => { gWant = 'pw'; });
-  const gBusy = v => { gBtn.disabled = v; gCodeBtn.disabled = v; };
-  async function pwSignIn(email, password) {
-    gBusy(true); gMsg.textContent = 'Checking…';
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    gBusy(false);
-    if (error || !data || !data.session) {
-      console.warn('[garden] password', error && error.message);
-      try { window.__uiErr && window.__uiErr(); } catch (e) {}
-      gMsg.textContent = error && (/rate|too many/i.test(error.message || '') || error.status === 429) ? 'Too many tries. Wait a minute and try again.'
-        : 'Wrong email or password. No password yet? Tap "Email me a code".';
-      return;
-    }
-    gPw.value = ''; clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
-  }
+  /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
+     New players and old ones alike; Enter in the field does the same as the button. ---------- */
+  const gBusy = v => { gBtn.disabled = v; };
   async function codeFlow(email) {
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
     gBusy(true); gMsg.textContent = 'Sending…';
@@ -948,17 +906,8 @@
   }
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const want = gWant; gWant = '';
     const email = gEmail.value.trim(); if (!email) return;
-    if (gPw.value) { await pwSignIn(email, gPw.value); return; }
-    if (want === 'pw') { gMsg.textContent = 'Type your password, or tap "Email me a code".'; gPw.focus(); return; }
     await codeFlow(email);
-  });
-  gCodeBtn.addEventListener('click', async e => {
-    e.preventDefault();
-    if (!gEmail.checkValidity()) { gEmail.reportValidity(); return; }
-    const email = gEmail.value.trim(); if (!email) return;
-    gPw.value = ''; await codeFlow(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
   const gCode = $('gCode'), gTok = $('gTok'), gTokBtn = $('gTokBtn'), gBack = $('gBack');
@@ -986,7 +935,7 @@
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
-  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate('Sign in with your email.', true); });
+  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate(GATE_HI, true); });
   /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
      the steps a new player reached (counted per day), a vote on what to build next, and an idea for the garden
      (stored where only the keeper can read it). The test page brings its own stand-in. ---------- */
@@ -1080,7 +1029,7 @@
     if (s && forApp(s)) handOver(s);
     else if (s) { clearPending(); sbUserEmail = s.user.email || ''; launch(s); }
     else if (getTicket()) { showGate('Sign in in the window that opened. Then come back here.', true); watchTicket(); pickUp(); }
-    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate('Sign in with your email.', true); }
+    else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate(GATE_HI, true); }
     else if (/error_description/.test(location.hash)) { const pe = getPending(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (pe) askCode(pe, 'That button no longer works, because a newer email replaced it or it was already used. Type the code from your newest email.'); else showGate('That login link no longer works. Only the newest email does. Ask for a new one.', true); }
   });
 })();

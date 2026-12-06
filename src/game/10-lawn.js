@@ -137,16 +137,21 @@ let mowing=false,mwPark=null,mwLast=null,mwSnd=null,mwCut=0;
 const mwKey=()=>'garden-mower-'+(myId||'me');
 function mwParked(){if(visiting)return MOWER0;if(!mwPark){try{const p=JSON.parse(localStorage.getItem(mwKey()));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))mwPark=p;}catch(e){}mwPark=mwPark||{...MOWER0};}return mwPark;}
 function mwPos(){return mowing?{x:Math.round(av.x+(av.dir||1)*11),y:Math.round(av.y+1),d:av.dir||1}:{...mwParked(),d:mwParked().d||1};}
+// the mower (Bob, 6 Dec 2026, Sisi: "too simple"): a red deck with a white stripe, the engine on top with its yellow cap and
+// pull cord, a grass bag at the back, a small front wheel and a big back wheel with silver hubs, a loop handle with a grip
+const MOWER_ART=['.......kkkkk.......','......kEEEyEk......','kkkkk.keeeeek......','kBBBk.kesseek......','kBbbkkkkkkkkkkkk...',
+  'kbbbkRRRRRRRRRRRk..','kbbbkrrwwwwwwrrrRk.','kbbbkrrrrrrrrrrrrrk','kkkkkDDDDDDDDDDDDDk','.kttttk.....kttk...','.kthhtk.....kthk...','..kkkk.......kk....'];
+const MOWER_PAL={k:'#2a2430',E:'#6a6476',e:'#3a3440',y:'#f2c94c',s:'#c9ccd6',B:'#8d9b7c',b:'#65735a',R:'#f07a6a',r:'#d9483b',w:'#f3e4c6',D:'#8a2a22',t:'#3a3440',h:'#c9ccd6'};
 function drawMower(x,y,d){
-  // the handle: up and back to her hands when she pushes, leaning back on its own when it stands
-  const hx=mowing?Math.round(av.x+d*3):x-d*9,hy=mowing?Math.round(av.y-11):y-15;
-  for(let s=0;s<=10;s++){const px=Math.round(x-d*4+(hx-(x-d*4))*s/10),py=Math.round(y-6+(hy-(y-6))*s/10);R(px,py,1,1,'#3a3440');}
-  R(hx-1,hy,3,1,'#2a2430');
-  R(x-6,y-7,12,6,'#2a2430');R(x-5,y-6,10,3,'#d9483b');R(x-5,y-6,10,1,'#f07a6a');R(x-2,y-8,4,2,'#3a3440');R(x-1,y-8,2,1,'#5a5466');
-  R(x-5,y-3,10,1,'#8a2a22');
-  [[-4,0],[4,0]].forEach(([dx])=>{R(x+dx-1,y-2,3,3,'#2a2430');R(x+dx,y-1,1,1,'#9a94a6');});}
+  X.globalAlpha=.25;ell(x,y+1,10,2,'#2a4a20');X.globalAlpha=1;
+  // the handle: two silver bars from the back of the deck up to her hands when she pushes, leaning back when it stands
+  const bx=x-d*6,by=y-8,hx=mowing?Math.round(av.x+d*3):x-d*12,hy=mowing?Math.round(av.y-11):y-19,n=Math.max(Math.abs(hx-bx),Math.abs(hy-by));
+  for(let s=0;s<=n;s++){const px=Math.round(bx+(hx-bx)*s/n),py=Math.round(by+(hy-by)*s/n);R(px,py,1,2,'#2a2430');R(px+d,py,1,1,'#9a94a6');}
+  R(hx-2,hy-1,5,3,'#2a2430');R(hx-1,hy,3,1,'#5a5466');
+  MOWER_ART.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')R(x+d*(i-9),y-11+j,1,1,MOWER_PAL[c]);}));
+  if(mowing&&Math.floor(performance.now()/90)%2)R(x+d*(-9),y-9,1,1,'#2a2430');}   // the engine shakes a little
 function mowerItems(){if(scene!=='garden')return [];const p=mwPos();return [{y:p.y+(mowing?.1:0),d:()=>drawMower(p.x,p.y,p.d)}];}
-const mwAt=(x,y)=>{const p=mwPos();return Math.abs(x-p.x)<10&&y>p.y-16&&y<p.y+4;};
+const mwAt=(x,y)=>{const p=mwPos();return Math.abs(x-p.x)<12&&y>p.y-20&&y<p.y+4;};
 function mowTap(x,y){
   if(scene!=='garden')return false;
   if(mowing){if(mwAt(x,y)||Math.hypot(x-av.x,y-(av.y-10))<10){mowStop();return true;}return false;}
