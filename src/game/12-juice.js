@@ -141,9 +141,12 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
 function placeMood(){
   if(foRunning())return ['focus','none'];   // at the desk: only the focus music, no rain hiss
   if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
-  if(scene==='house'&&hroom===4)return ['garden','birds'];   // the forest: garden music, birds
-  if(scene==='house'&&hroom===5)return ['home','none'];   // the café: the cosy cottage tune
-  if(scene==='house')return [hroom===0||hroom===1?recPick:'home','none'];if(scene==='island')return ['sea','waves'];   // the cottage plays the record you put on
+  // every room its own tune (Sisi, 6 Dec 2026); the living room plays the record you put on
+  if(scene==='house'&&hroom===4)return ['forest','birds'];   // the forest: a kalimba, birds
+  if(scene==='house'&&hroom===5)return ['cafe','none'];   // Café Moss: chill coffee-house jazz
+  if(scene==='house'&&hroom===1)return ['kitchen','none'];   // the kitchen: a breakfast tune
+  if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
+  if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);

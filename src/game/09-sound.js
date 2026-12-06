@@ -33,12 +33,23 @@ const Lofi=(()=>{
     // the focus desk: slow, warm major sevenths, a melody that mostly stays out of the way
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]],
     // the arcade hall: quick chiptune in A minor (Am F C G), square waves, no record crackle
-    arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]]};
+    arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]],
+    // Café Moss (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
+    cafe:[[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,48,52,55,59]],[38,31,36,33],[72,74,76,79,81,83]],
+    // the kitchen: a bright breakfast tune in F (F Dm Bb C), plucked strings, a soft clap
+    kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
+    // the treehouse: airy and slow, wind chimes high up (Fmaj7 G6 Em7 Am7)
+    tree:[[[53,60,64,69],[55,62,64,71],[52,59,62,67],[57,64,67,72]],[41,43,40,45],[84,86,88,91,93,95]],
+    // the forest: a kalimba in D dorian (Dm C Bb C), wooden knocks, now and then a flute
+    forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]]};
+  // the café's walking bass: one note a beat, the last one leads into the next chord
+  const WALK=[[38,41,45,44],[43,47,50,37],[36,40,43,44],[45,48,52,39]];
+  const BPM={focus:62,arcade:124,cafe:74,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
-  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(k==='focus'?62:k==='arcade'?124:72)/4;
-    if(vg&&ctx)vg.gain.setTargetAtTime(k==='focus'||k==='arcade'?0:.25,ctx.currentTime,.5);
-    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?4200:2200,ctx.currentTime,.3);}
+  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
+    if(vg&&ctx)vg.gain.setTargetAtTime(NOVINYL[k]?0:k==='tree'?.12:.25,ctx.currentTime,.5);
+    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?4200:k==='kitchen'?3200:2200,ctx.currentTime,.3);}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
@@ -88,9 +99,52 @@ const Lofi=(()=>{
     if(i===4||i===12)hit(t,2200,'bandpass',.16,.12);
     if(i%2===1)hit(t,9000,'highpass',.025,.03);
   }
+  // a softer kick (brushes, a wooden room)
+  function kickSoft(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(44,t+.16);
+    g.gain.setValueAtTime(.28,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+.34);}
+  // a breathy flute: slow to swell, a little vibrato
+  function flute(f,t,dur,vol){const o=ctx.createOscillator(),v=ctx.createOscillator(),vg2=ctx.createGain(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+    v.frequency.value=5;vg2.gain.value=f*.006;v.connect(vg2);vg2.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.18);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);}
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  // Café Moss: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
+  function playCafe(i,t){const c=bar%4,ch=CH[c];
+    if(i===0)ch.forEach((m,k)=>tone(mtof(m),t+k*.014,S16*7,.032,'sine'));
+    if(i===(bar%2?10:6))ch.slice(1).forEach((m,k)=>tone(mtof(m),t+k*.012,S16*3,.024,'sine'));
+    if(i%4===0)tone(mtof(WALK[c][i/4]),t,S16*3.6,.15,'sine');
+    if(i%2===0)hit(t,5200,'bandpass',i%4?.03:.045,.09);
+    if(i===4||i===12)hit(t,2600,'bandpass',.09,.05);
+    if(i===0)kickSoft(t);
+    if((i===2||i===9)&&Math.random()<.3)tone(mtof(pick(PENTA)),t,S16*5,.028,'sine');}
+  // the kitchen: plucked arpeggio, bouncy bass, a soft clap, a shaker, a whistle now and then
+  function playKitchen(i,t){const c=bar%4,ch=CH[c];
+    if(i%2===0)tone(mtof(ch[[0,1,2,3,2,1,2,3][(i/2)%8]%ch.length]+12),t,S16*1.6,.028,'triangle');
+    if(i===0||i===8)tone(mtof(BASS[c]),t,S16*3,.15,'sine');
+    if(i===6||i===14)tone(mtof(BASS[c]+7),t,S16*1.8,.09,'sine');
+    if(i===4||i===12)hit(t,1500,'bandpass',.13,.1);
+    if(i%2===1)hit(t,8000,'highpass',.016,.03);
+    if(i===0)kickSoft(t);
+    if((i===2||i===10)&&bar%8>=4&&Math.random()<.35)tone(mtof(pick(PENTA)),t,S16*3,.026,'sine');}
+  // the treehouse: long soft chords, a low hum, wind chimes in the breeze; no drums
+  function playTree(i,t){const c=Math.floor(bar/2)%4,ch=CH[c];
+    if(i===0&&bar%2===0){ch.forEach(m=>pad(mtof(m),t,S16*32,.017));tone(mtof(BASS[c]),t,S16*24,.09,'sine');}
+    if(Math.random()<.1)tone(mtof(pick(PENTA)),t,S16*10,.015,'sine');
+    if(i===8&&Math.random()<.3)tone(mtof(pick(ch)+12),t,S16*8,.018,'triangle');}
+  // the forest: a kalimba going round, a low drum, wooden knocks, a flute calling from somewhere
+  function playForest(i,t){const c=bar%4,ch=CH[c],K=[0,1,2,3,2,1,3,2];
+    if(i%2===0)tone(mtof(ch[K[(i/2)%8]%ch.length]+12),t,S16*2.2,.03,'sine');
+    if(i===0)tone(mtof(BASS[c]),t,S16*12,.13,'sine');
+    if(i===0||i===10&&bar%2)kickSoft(t);
+    if(i===4||i===12)hit(t,900,'bandpass',.11,.07);
+    if(i===8&&bar%4>=2&&Math.random()<.4)flute(mtof(pick(PENTA)),t,S16*6,.03);}
   function play(i,t){
     if(moodK==='focus')return playFocus(i,t);
     if(moodK==='arcade')return playChip(i,t);
+    if(moodK==='cafe')return playCafe(i,t);
+    if(moodK==='kitchen')return playKitchen(i,t);
+    if(moodK==='tree')return playTree(i,t);
+    if(moodK==='forest')return playForest(i,t);
     const c=bar%4;
     if(i===0){CH[c].forEach((m,k)=>tone(mtof(m),t+k*.018+Math.random()*.01,S16*15,.05,'triangle'));}
     if(i===0||i===10)tone(mtof(BASS[c]),t,S16*(i?5:8),.16,'sine');
@@ -103,7 +157,7 @@ const Lofi=(()=>{
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
     const ahead=document.hidden?1.4:.15;
     while(nextT<ctx.currentTime+ahead){
-      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade')?S16*.18:0;   // a little swing, but not in the calm focus music or the chiptune
+      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade'&&moodK!=='tree')?S16*(moodK==='cafe'?.3:.18):0;   // a little swing (jazzier in the café), none in the focus music, the chiptune or the treehouse
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
     }
@@ -120,7 +174,7 @@ const Lofi=(()=>{
     out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setTargetAtTime(0,ctx.currentTime,.2);
     setTimeout(()=>{if(!on){clearInterval(timer);timer=null;}},900);
   }
-  return {start,stop,mood,get on(){return on;}};
+  return {start,stop,mood,get on(){return on;},get k(){return moodK;}};
 })();
 /* ---------- what you write in the chat is read aloud on your own screen (only if you switch it on) ----------
    Off unless you turn it on with "Voice" in the chat header (Sisi found the voice weird, 4 Dec 2026); remembered on this device.
@@ -157,6 +211,7 @@ let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off
 const bMusic=document.getElementById('bMusic');
 function paintMusic(){bMusic.classList.toggle('off',!musicWanted);bMusic.title=musicWanted?'Music off':'Music on';bMusic.setAttribute('aria-label',bMusic.title);}
 paintMusic();
+window.__music=()=>({wanted:musicWanted,on:Lofi.on,tune:Lofi.k,sound:Snd.state()});
 bMusic.addEventListener('click',e=>{e.stopPropagation();Snd.unlock();musicWanted=!musicWanted;try{localStorage.setItem('garden-music',musicWanted?'on':'off');}catch(_){}
   paintMusic();musicWanted?Lofi.start():Lofi.stop();
   setTimeout(()=>{const st=Snd.state();toast(!musicWanted?'Music off. Splashes and other sounds stay on.':st==='running'?'Music on.':'Music on. If you hear nothing, tap the garden once more.',3500);},350);});

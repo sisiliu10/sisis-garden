@@ -12083,12 +12083,23 @@ const Lofi=(()=>{
     // the focus desk: slow, warm major sevenths, a melody that mostly stays out of the way
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]],
     // the arcade hall: quick chiptune in A minor (Am F C G), square waves, no record crackle
-    arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]]};
+    arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]],
+    // Café Moss (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
+    cafe:[[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,48,52,55,59]],[38,31,36,33],[72,74,76,79,81,83]],
+    // the kitchen: a bright breakfast tune in F (F Dm Bb C), plucked strings, a soft clap
+    kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
+    // the treehouse: airy and slow, wind chimes high up (Fmaj7 G6 Em7 Am7)
+    tree:[[[53,60,64,69],[55,62,64,71],[52,59,62,67],[57,64,67,72]],[41,43,40,45],[84,86,88,91,93,95]],
+    // the forest: a kalimba in D dorian (Dm C Bb C), wooden knocks, now and then a flute
+    forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]]};
+  // the café's walking bass: one note a beat, the last one leads into the next chord
+  const WALK=[[38,41,45,44],[43,47,50,37],[36,40,43,44],[45,48,52,39]];
+  const BPM={focus:62,arcade:124,cafe:74,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
-  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(k==='focus'?62:k==='arcade'?124:72)/4;
-    if(vg&&ctx)vg.gain.setTargetAtTime(k==='focus'||k==='arcade'?0:.25,ctx.currentTime,.5);
-    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?4200:2200,ctx.currentTime,.3);}
+  function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
+    if(vg&&ctx)vg.gain.setTargetAtTime(NOVINYL[k]?0:k==='tree'?.12:.25,ctx.currentTime,.5);
+    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?4200:k==='kitchen'?3200:2200,ctx.currentTime,.3);}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
@@ -12138,9 +12149,52 @@ const Lofi=(()=>{
     if(i===4||i===12)hit(t,2200,'bandpass',.16,.12);
     if(i%2===1)hit(t,9000,'highpass',.025,.03);
   }
+  // a softer kick (brushes, a wooden room)
+  function kickSoft(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(44,t+.16);
+    g.gain.setValueAtTime(.28,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+.34);}
+  // a breathy flute: slow to swell, a little vibrato
+  function flute(f,t,dur,vol){const o=ctx.createOscillator(),v=ctx.createOscillator(),vg2=ctx.createGain(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+    v.frequency.value=5;vg2.gain.value=f*.006;v.connect(vg2);vg2.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.18);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);}
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  // Café Moss: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
+  function playCafe(i,t){const c=bar%4,ch=CH[c];
+    if(i===0)ch.forEach((m,k)=>tone(mtof(m),t+k*.014,S16*7,.032,'sine'));
+    if(i===(bar%2?10:6))ch.slice(1).forEach((m,k)=>tone(mtof(m),t+k*.012,S16*3,.024,'sine'));
+    if(i%4===0)tone(mtof(WALK[c][i/4]),t,S16*3.6,.15,'sine');
+    if(i%2===0)hit(t,5200,'bandpass',i%4?.03:.045,.09);
+    if(i===4||i===12)hit(t,2600,'bandpass',.09,.05);
+    if(i===0)kickSoft(t);
+    if((i===2||i===9)&&Math.random()<.3)tone(mtof(pick(PENTA)),t,S16*5,.028,'sine');}
+  // the kitchen: plucked arpeggio, bouncy bass, a soft clap, a shaker, a whistle now and then
+  function playKitchen(i,t){const c=bar%4,ch=CH[c];
+    if(i%2===0)tone(mtof(ch[[0,1,2,3,2,1,2,3][(i/2)%8]%ch.length]+12),t,S16*1.6,.028,'triangle');
+    if(i===0||i===8)tone(mtof(BASS[c]),t,S16*3,.15,'sine');
+    if(i===6||i===14)tone(mtof(BASS[c]+7),t,S16*1.8,.09,'sine');
+    if(i===4||i===12)hit(t,1500,'bandpass',.13,.1);
+    if(i%2===1)hit(t,8000,'highpass',.016,.03);
+    if(i===0)kickSoft(t);
+    if((i===2||i===10)&&bar%8>=4&&Math.random()<.35)tone(mtof(pick(PENTA)),t,S16*3,.026,'sine');}
+  // the treehouse: long soft chords, a low hum, wind chimes in the breeze; no drums
+  function playTree(i,t){const c=Math.floor(bar/2)%4,ch=CH[c];
+    if(i===0&&bar%2===0){ch.forEach(m=>pad(mtof(m),t,S16*32,.017));tone(mtof(BASS[c]),t,S16*24,.09,'sine');}
+    if(Math.random()<.1)tone(mtof(pick(PENTA)),t,S16*10,.015,'sine');
+    if(i===8&&Math.random()<.3)tone(mtof(pick(ch)+12),t,S16*8,.018,'triangle');}
+  // the forest: a kalimba going round, a low drum, wooden knocks, a flute calling from somewhere
+  function playForest(i,t){const c=bar%4,ch=CH[c],K=[0,1,2,3,2,1,3,2];
+    if(i%2===0)tone(mtof(ch[K[(i/2)%8]%ch.length]+12),t,S16*2.2,.03,'sine');
+    if(i===0)tone(mtof(BASS[c]),t,S16*12,.13,'sine');
+    if(i===0||i===10&&bar%2)kickSoft(t);
+    if(i===4||i===12)hit(t,900,'bandpass',.11,.07);
+    if(i===8&&bar%4>=2&&Math.random()<.4)flute(mtof(pick(PENTA)),t,S16*6,.03);}
   function play(i,t){
     if(moodK==='focus')return playFocus(i,t);
     if(moodK==='arcade')return playChip(i,t);
+    if(moodK==='cafe')return playCafe(i,t);
+    if(moodK==='kitchen')return playKitchen(i,t);
+    if(moodK==='tree')return playTree(i,t);
+    if(moodK==='forest')return playForest(i,t);
     const c=bar%4;
     if(i===0){CH[c].forEach((m,k)=>tone(mtof(m),t+k*.018+Math.random()*.01,S16*15,.05,'triangle'));}
     if(i===0||i===10)tone(mtof(BASS[c]),t,S16*(i?5:8),.16,'sine');
@@ -12153,7 +12207,7 @@ const Lofi=(()=>{
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
     const ahead=document.hidden?1.4:.15;
     while(nextT<ctx.currentTime+ahead){
-      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade')?S16*.18:0;   // a little swing, but not in the calm focus music or the chiptune
+      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade'&&moodK!=='tree')?S16*(moodK==='cafe'?.3:.18):0;   // a little swing (jazzier in the café), none in the focus music, the chiptune or the treehouse
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
     }
@@ -12170,7 +12224,7 @@ const Lofi=(()=>{
     out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setTargetAtTime(0,ctx.currentTime,.2);
     setTimeout(()=>{if(!on){clearInterval(timer);timer=null;}},900);
   }
-  return {start,stop,mood,get on(){return on;}};
+  return {start,stop,mood,get on(){return on;},get k(){return moodK;}};
 })();
 /* ---------- what you write in the chat is read aloud on your own screen (only if you switch it on) ----------
    Off unless you turn it on with "Voice" in the chat header (Sisi found the voice weird, 4 Dec 2026); remembered on this device.
@@ -12207,6 +12261,7 @@ let musicWanted=true;try{musicWanted=localStorage.getItem('garden-music')!=='off
 const bMusic=document.getElementById('bMusic');
 function paintMusic(){bMusic.classList.toggle('off',!musicWanted);bMusic.title=musicWanted?'Music off':'Music on';bMusic.setAttribute('aria-label',bMusic.title);}
 paintMusic();
+window.__music=()=>({wanted:musicWanted,on:Lofi.on,tune:Lofi.k,sound:Snd.state()});
 bMusic.addEventListener('click',e=>{e.stopPropagation();Snd.unlock();musicWanted=!musicWanted;try{localStorage.setItem('garden-music',musicWanted?'on':'off');}catch(_){}
   paintMusic();musicWanted?Lofi.start():Lofi.stop();
   setTimeout(()=>{const st=Snd.state();toast(!musicWanted?'Music off. Splashes and other sounds stay on.':st==='running'?'Music on.':'Music on. If you hear nothing, tap the garden once more.',3500);},350);});
@@ -16953,11 +17008,14 @@ setInterval(()=>{if(scene==='house'&&hroom===0)pinLoad(false);},5000);
 window.__pins_t=()=>({open:pinM.classList.contains('show'),host:pins.host,n:pinShown().length,mine:!!pins.list.find(n=>n.by===myId&&pinHost()!==myId),write:!pinWrite.hidden,unseen:pinUnseen()});
 /* ================= the record player in the living room: pick a record (Sisi, 4 Dec 2026) =================
    Tap the record player: a crate of records opens, one per tune the game already plays (cottage, garden, seaside,
-   philosophers, market, campfire, focus, arcade). The record you put on plays in the cottage (living room and kitchen),
+   philosophers, market, campfire, focus, arcade). The record you put on plays in the living room (since 6 Dec every
+   other room has its own tune, the kitchen too),
    its colour sits in the middle of the turning disc. "Stop the music" is in the crate too. The choice stays on this
    device (localStorage), nothing is stored anywhere else. */
 const RECORDS=[['home','Cottage','#e8a060'],['garden','Garden','#58a84a'],['sea','Seaside','#4fb3e8'],['phil','Philosophers','#9a7ad0'],
   ['econ','Market','#f2c94c'],['cave','Campfire','#c0573a'],['focus','Focus','#4fb3a8'],['arcade','Arcade','#ff4fa8']];
+// records of the four new room tunes (café, breakfast, treehouse, forest): sleeves drawn below, they join the crate once
+// Vera says ship (6 Dec: three rounds on the steam and the treehouse; see the board)
 let recPick='home';try{const v=localStorage.getItem('garden-record');if(RECORDS.some(r=>r[0]===v))recPick=v;}catch(e){}
 const recCol=()=>(RECORDS.find(r=>r[0]===recPick)||RECORDS[0])[2];
 // a record sleeve: the colour, a little picture, the black disc peeking out (Bob)
@@ -16973,6 +17031,12 @@ function recSleeve(k,col){const cv=document.createElement('canvas');cv.width=18;
   if(k==='cave'){r(4,11,6,1,d);r(6,6,2,5,'#f2c94c');r(5,8,1,3,'#ffb347');r(8,7,1,4,'#ffb347');r(6,9,2,2,'#fff6c8');}
   if(k==='focus'){r(4,10,6,2,w);r(6,6,2,4,w);r(4,4,6,2,'#f2c94c');r(3,12,8,1,d);}
   if(k==='arcade'){r(4,9,7,4,'#2a2430');r(5,10,5,2,w);r(6,5,1,4,w);r(5,4,3,2,'#e8443a');r(8,10,1,1,'#e8443a');}
+  if(k==='cafe'){r(3,8,7,4,w);r(4,9,5,1,'#c98a4a');r(10,8,1,1,w);r(11,9,1,2,w);r(10,11,1,1,w);r(2,12,9,1,d);r(6,3,2,2,w);r(5,5,2,2,w);r(6,7,1,1,w);}   // a cup of coffee, one wisp of steam
+  if(k==='kitchen'){r(4,6,6,6,w);r(3,7,8,4,w);r(6,8,2,2,'#f2c94c');}   // a fried egg
+  if(k==='tree'){const B='#7a4a2a';r(4,2,6,1,d);r(3,3,8,6,d);r(4,9,6,1,d);   // a round leafy crown, the sleeve showing all round
+    r(6,3,2,1,B);r(5,4,4,1,B);r(4,5,6,1,B);r(5,6,4,3,w);r(6,7,2,2,B);   // a little house in it: peaked roof, a door in the middle
+    r(6,10,2,3,B);}   // the trunk
+  if(k==='forest'){const L='#b8e0a8';r(6,3,2,2,L);r(5,5,4,2,L);r(4,7,6,2,L);r(3,9,8,2,L);r(6,11,2,2,'#7a4a2a');}   // a fir tree
   return pxCanvas(cv);}
 const recM=document.createElement('div');recM.className='modal';recM.id='recM';
 recM.innerHTML='<div class="panel ipanel"><div class="askt">Put on a record</div><div class="ipick recs" id="recPick"></div><button class="gclose" id="recStop" type="button">Stop the music</button></div>';
@@ -17189,9 +17253,12 @@ const Amb=(()=>{let ctx=null,out=null,kind='none',src=null,nb=null,timer=null,on
 function placeMood(){
   if(foRunning())return ['focus','none'];   // at the desk: only the focus music, no rain hiss
   if(scene==='house'&&hroom===2)return ['arcade','none'];   // the arcade hall: chiptune
-  if(scene==='house'&&hroom===4)return ['garden','birds'];   // the forest: garden music, birds
-  if(scene==='house'&&hroom===5)return ['home','none'];   // the café: the cosy cottage tune
-  if(scene==='house')return [hroom===0||hroom===1?recPick:'home','none'];if(scene==='island')return ['sea','waves'];   // the cottage plays the record you put on
+  // every room its own tune (Sisi, 6 Dec 2026); the living room plays the record you put on
+  if(scene==='house'&&hroom===4)return ['forest','birds'];   // the forest: a kalimba, birds
+  if(scene==='house'&&hroom===5)return ['cafe','none'];   // Café Moss: chill coffee-house jazz
+  if(scene==='house'&&hroom===1)return ['kitchen','none'];   // the kitchen: a breakfast tune
+  if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
+  if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
@@ -17714,7 +17781,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gPw,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gPw:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn,#gCodeBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gCodeBtn{background:#fffdf7;color:#2a2430}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796568235"></script>
+<script src="config.js?v=1796569054"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -17747,7 +17814,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '06.12. 15:43';
+  const BUILD = '06.12. 15:57';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -18515,7 +18582,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 15:43';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 15:57';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -2,6 +2,19 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nachmittag (Musik: jeder Raum sein eigenes Lied)
+- Sisi: „kannst du nochmal triple checken, ob die Musik noch da ist“ und „in jedem Raum ein anderes Lied, im Café
+  chillige Kaffeemusik“.
+- Geprüft: Musik läuft live-gleich (dieselbe Version) in Chromium und WebKit (Safari-Engine), Handy und Computer, nach dem
+  ersten Tipp; Ton-Code war heute nicht verändert. Neuer Test `music` (Handy und Computer): spielt nach dem ersten Tipp,
+  spielt weiter, jede Station ihr Lied, ♪ aus und wieder an. Hook `window.__music()`.
+- Neue Lieder (live erzeugt, keine Samples): Café Moss jazzig (Dm9 G13 Cmaj9 Am9, Walking Bass, Besen, 74 bpm, mehr
+  Swing), Küche Frühstück (F, gezupft, Klatschen, 92 bpm), Baumhaus luftig (Windspiel, keine Drums, 60 bpm), Wald
+  (Kalimba in D-Dorisch, Holzklopfen, ab und zu eine Flöte, 68 bpm). Wohnzimmer spielt weiter die aufgelegte Platte,
+  Küche jetzt ihr eigenes Lied.
+- Plattenkiste: vier neue Platten gezeichnet (Café, Breakfast, Treehouse, Forest), Vera nach drei Runden ohne „ship“
+  (Baumhaus las als Pilz/Gesicht, Dampf mal zu dünn, mal zu dick): noch nicht in der Kiste, steht auf dem Board.
+
 ## 6. Dez 2026, Nachmittag (Login: zwei klare Wege)
 - Sisi (Handy-Screenshot): „Password, if you set one“ weg; entweder mit Passwort oder mit Code per Mail.
 - Login-Seite: E-Mail, „Password“, dann zwei Knöpfe: „Sign in with password“ (dunkel) und „Email me a code“ (hell).

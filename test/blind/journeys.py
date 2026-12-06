@@ -920,6 +920,7 @@ def whimsy(pw, chk, device):
         up = wait_text_fn(pg, lambda: Wh()["room"] == 3, 12000)
         chk("tap the treehouse: you climb the ladder into the little room", up, str(Wh()))
         if up:
+            chk("the treehouse has its own tune (wind chimes)", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__music().tune") == "tree", 6000), str(pg.evaluate("()=>window.__music()")))
             # the plushie shelf above the mattress: a tap makes them wiggle; on a computer the card says how many you have
             if not c.mobile:
                 pg.mouse.move(*pg.evaluate("()=>window.__treeSpot('shelf')")); pg.wait_for_timeout(500)
@@ -1437,6 +1438,40 @@ def password_login(pw, chk, device):
         c.close()
 
 
+# --- music: it plays, and every room has its own tune (Sisi, 6 Dec 2026; the café: chill coffee-house jazz) ---------
+def music(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    c.context.add_init_script("""(()=>{window.__osc=0;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const p=AC.prototype.createOscillator;AC.prototype.createOscillator=function(){window.__osc++;return p.apply(this,arguments);};})();""")
+    M = lambda: pg.evaluate("()=>window.__music()")
+    room = lambda x, y: pg.evaluate("([x,y])=>window.__room(x,y)", [x, y])
+    tune = lambda k, ms=6000: wait_text_fn(pg, lambda: M()["tune"] == k and M()["on"], ms)
+    def go(name):
+        c.menu(); c.press(pg.locator(".wml", has_text=name)); pg.wait_for_timeout(1500)
+    try:
+        c.enter()
+        vw, vh = pg.evaluate("()=>[innerWidth,innerHeight]"); c.point(vw / 2, vh * .6)
+        chk("after the first tap the music plays in the garden", tune("garden"), str(M()))
+        n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
+        chk("and keeps playing (new notes all the time)", pg.evaluate("()=>window.__osc") > n0 + 5)
+        go("Café Moss")
+        chk("Café Moss has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
+        n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
+        chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
+        go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
+        go("Arcade"); chk("the arcade plays its chiptune", tune("arcade"), str(M()))
+        go("Idea Island"); chk("the island has the seaside tune", tune("sea"), str(M()))
+        go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
+        c.point(*room(204, 111))
+        chk("the kitchen has its own breakfast tune", tune("kitchen", 10000), str(M()))
+        b = pg.locator("#bMusic"); c.press(b); pg.wait_for_timeout(800)
+        chk("♪ turns the music off", not M()["on"] and not M()["wanted"], str(M()))
+        c.press(b)
+        chk("and on again", wait_text_fn(pg, lambda: M()["on"] and M()["wanted"], 4000), str(M()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1474,6 +1509,8 @@ JOURNEYS = [
     ("D safety", safety, DESKTOP),
     ("P safety", safety, PHONE),
     ("P toys", toys, PHONE),
+    ("D music", music, DESKTOP),
+    ("P music", music, PHONE),
     ("D kitchen", kitchen, DESKTOP),
     ("D twofold", twofold, DESKTOP),
     ("P twofold", twofold, PHONE),

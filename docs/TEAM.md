@@ -117,6 +117,11 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Later (Vera):** Ida's room sprite and portrait wear different clothes (mustard apron vs green cardigan); desktop text
   a bit small; table tops peek above the panel on desktop; stickers small in the wide desktop panel.
 
+### Four new records for the crate — Bob, waits for Vera
+- Sleeves are drawn in `12-records.js` (café, kitchen, tree, forest) but not in `RECORDS` yet. Vera's last notes: café
+  steam a thin 1 px S-shaped wisp in soft cream/tan with a 1 px gap above the rim; treehouse a 1 px plank platform under
+  the house so it doesn't read as a mushroom/birdhouse. One fresh Vera round, then add them to `RECORDS`.
+
 ### Café Moss with a life of its own — idea from Sisi (6 Dec), next after the Ida panel
 - **Sisi:** "a bit like a mix of Studio Ghibli, Animal Crossing and a small enchanted neighbourhood café. Not simply more
   decoration, but small, partly hidden interactions that give the place a life of its own."
