@@ -76,8 +76,8 @@ function drawVegCrop(i,q,t){
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
   if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
-  const [cx,cy]=vgLabel.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[vgLabel.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
-  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((vgLabel.i==='crate'?cy-12:VPATCH.y0-9)+OY-camR)*S-h)+'px';
+  const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
+  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-9:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
 function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   R(x-6,y-1,13,2,'#5f9a50');   // shadow
@@ -95,6 +95,7 @@ const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-8||y>VPATCH.
   return clamp(Math.round((x-VPLOTS[0][0])/16),0,2)+(y<476?0:3);};
 const vegBlocked=(x,y)=>Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2;   // the crate stands in the way
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
+function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
 function vegTap(x,y){
   if(scene!=='garden')return false;

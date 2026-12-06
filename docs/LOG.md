@@ -2,6 +2,21 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Abend (Rasen und Rasenmäher)
+- Sisi: „Rasen mähen, wenn man länger nicht in seinem Garten war … irgendwann so hoch, dass der Avatar zur Hälfte bedeckt
+  ist.“ Gebaut (`10-lawn.js`): der Rasen wächst nur, solange man weg ist (Pausen unter 6 Stunden zählen nicht), 1 Tag
+  kurze Büschel, 2 Tage länger und erste Unkraut-Rosetten, 4 Tage kniehoch mit Löwenzahn und Disteln in Grüppchen,
+  7 Tage halb so hoch wie die Figur. Es summiert sich, bis man mäht. Roter Mäher neben dem Teleskop: antippen nimmt ihn,
+  laufen mäht (helle und dunkle Streifen), nochmal antippen stellt ihn ab. Nicht vom Alpaka, Auto, Rutsche oder Sitz aus.
+  Besucher sehen den Rasen (wächst weiter, solange der Gastgeber weg ist), mähen nicht. Ein leises Motorbrummen.
+- Speicher: eigene öffentliche Zeile `gardens/<uid>/x/lawn` (Tage gewachsen, zuletzt hier, ein 2-Bit-Code pro 8-px-Feld,
+  gepackt, ~2 KB), in `bridge.js` geprüft; Portal nur im Browser. Eine gecachte Ebene, neu gezeichnet nur bei Änderung.
+- Platz: Gras klettert nicht über die Hecke, die Torpfosten, das Sprungbrett und die Vorderkante des Gemüsebeets.
+- Vera: Mäher und Streifen „ship“ ab Runde 1; das Gras nach 3 Runden noch „fix“ (zwei Pixel-Kleinigkeiten, danach
+  behoben). Sisi hat entschieden: jetzt live stellen. Veras LATER-Notizen (Kanten am Weg südlich des Teichs, Mäher
+  überlappt Wäschepfosten) stehen auf dem Board.
+- Annahme: „zuletzt hier“ steht in der öffentlichen Zeile (wie bei anderen Gartenzeilen), sonst nichts Persönliches.
+
 ## 6. Dez 2026, Abend (Gemüsebeet, Café Ida auf der Karte, Idas Speisekarte)
 - Sisi: „Gemüse anbauen im Garten und bei so nem Marktstand an andere Player verkaufen“. Ihre Antworten: wachsen wie bei
   Sunflower Land, Tagespreise, verkaufen nur live wenn beide da sind, Käufer kochen damit oder sammeln. Drei Schritte, der

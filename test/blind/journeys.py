@@ -1711,3 +1711,51 @@ JOURNEYS += [
     ("D cafe menu", cafe_menu, DESKTOP),
     ("P cafe menu", cafe_menu, PHONE),
 ]
+
+
+# --- the lawn: it grows while you're away (half your height after 7 days), the mower cuts it, visitors only look -------
+def lawn(pw, chk, device):
+    import json
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("lawn"); now = int(time.time() * 1000)
+    host = {"g": 8, "r": 0, "s": now, "c": "", "v": 1}
+    c.context.add_init_script("try{localStorage.setItem('garden-hour','13');localStorage.setItem('garden-lawn-%s',JSON.stringify({g:0,r:0,s:%d,v:1}))}catch(e){};"
+                              "Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/lawn']={path:'gardens/%s/x/lawn',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (me, now - 3 * 864e5, SISI, SISI, json.dumps(host)))
+    L = lambda: pg.evaluate("()=>window.__lawn_state()")
+    G = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y])
+    lawnw = lambda: pg.evaluate("()=>(window.__wpaths||[]).filter(p=>/\\/x\\/lawn$/.test(p))")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Lou")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(2000)
+        chk("a visitor sees the host's overgrown lawn (7 days and more: half your height)", wait_text_fn(pg, lambda: (L() or {}).get("level") == 4 and L()["drawn"], 8000), str(L()))
+        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')")); pg.wait_for_timeout(1500)
+        chk("a visitor can't take the host's mower", not L()["mowing"] and lawnw() == [], str(L()))
+
+        c.home(); pg.wait_for_timeout(1500)
+        st = L()
+        chk("at home: three days away made the grass grow (level 2)", st and st["level"] == 2 and 2.9 < st["g"] < 3.2 and st["drawn"], str(st))
+        chk("the time away is saved in your own row only", wait_text_fn(pg, lambda: any(SISI not in p for p in lawnw()) and all(SISI not in p for p in lawnw()), 4000), str(lawnw()))
+        pg.evaluate("()=>window.__scrollTo&&window.__scrollTo(0)")
+        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')"))
+        chk("tapping the mower: you walk over and take it", wait_text_fn(pg, lambda: L()["mowing"], 8000), str(L()))
+        for x, y in [(30, 214), (30, 224), (100, 224)]:
+            c.point(*G(x, y)); pg.wait_for_timeout(2600)
+        st = L()
+        chk("walking with it cuts the grass (stripes)", st["cut"] > 10 and st["mown"] > 10, str(st))
+        p0 = st["mower"]
+        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')")); pg.wait_for_timeout(1200)
+        st = L()
+        chk("tapping it again lets it go where you are", not st["mowing"] and abs(st["mower"]["x"] - p0["x"]) < 20, str(st))
+        pg.wait_for_timeout(500)
+        saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-lawn-[^/]+\\/x\\/lawn$/.test(k));return k?window.__store[k].data:null}")
+        chk("the mown stripes are saved (counts and a short code, nothing else)", bool(saved) and sorted(saved.keys()) == ["c", "g", "r", "s", "v"] and len(saved["c"]) > 100, str(saved)[:200])
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D lawn", lawn, DESKTOP),
+    ("P lawn", lawn, PHONE),
+]

@@ -154,13 +154,26 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 
 - **Status (6 Dec evening):** step 1 built with Vera's round-1 fixes; Café Ida map shopfront and Ida's menu ride along.
 
-### Lawn mower — idea from Sisi (6 Dec), next after the vegetable patch
+### Lawn mower — brief: Kim, answered: Bob, Anna (6 Dec, Sisi asked)
 - **Sisi:** "Mach, dass man Rasen mähen muss, wenn man länger nicht in seinem Garten war. Mit einem Rasenmäher. Je länger
   man nicht da war, desto mehr Unkraut wächst und desto höher ist das Gras, irgendwann so hoch, dass der Avatar zur
   Hälfte bedeckt ist."
-- **Kim (first thoughts):** grass height and weeds from the days since your last visit to your own garden (not from
-  watering), a mower in the shed or the shop, mowing leaves stripes in the lawn; visitors see the tall grass too.
-  Brief with Bob and Anna before building.
+- **Kim:** the lawn grows only while you are away from the game (not while you play): 1 day away short tufts, 2 days
+  longer grass and the first weeds, 4 days knee-high, 7 days so high it hides half of you. It adds up over visits until
+  you mow. A push mower stands by the cottage: tap it to take it, walk to mow (every cut leaves a light or dark stripe,
+  like a real lawn), tap it again to let go. Visitors see your lawn as it is, and it keeps growing while you're away;
+  they can't mow it. Impact 3, effort 2, decided (Sisi asked).
+- **Bob:** blades in three greens (dark root, mid, light tip), placed per 8 px cell with a seeded jitter so there's no
+  grid; dandelions and a purple thistle as weeds; mown cells get a light or dark stripe in the lawn's own greens. The
+  mower: red body, dark cap, two wheels, a handle to her hands. Tall grass in front of her feet is drawn over her, so
+  she really stands in it.
+- **Anna:** new `src/game/10-lawn.js`; your own public row `gardens/<uid>/x/lawn`: days of growth, when you were last
+  here, and one small code per 8 px cell (grown, regrowing, mown light, mown dark), packed into a short string; checked
+  in `bridge.js`. Drawn into one cached layer, redrawn only when something changes. The portal version keeps it in the
+  browser. No new service, no personal data beyond a "last here" time on a row that is already public. Risk: low.
+- **Status (6 Dec):** built; Vera: mower and stripes ship, grass still "fix" after 3 rounds (two pixel nits, fixed
+  afterwards); Sisi decided to ship it. LATER: ragged edges where tall grass meets the short lane south of the pond, the
+  pushed mower overlaps the clothesline post's cap, soften the plain pads around fountain, pool and patch.
 
 ### Garden behind the sign-in card — brief: Kim, answered: Bob, Anna (6 Dec)
 - **Kim:** A new visitor on the website sees only a blue screen with a sign-in box: nothing says "cozy pixel garden". The

@@ -608,6 +608,25 @@
     },
   };
 
+  /* ---------- the lawn: how long it has grown, when you were last here, one small code per 8 px cell (packed); your own
+     row, public so visitors see how tall your grass is ---------- */
+  const lawnDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const d = v => Math.round(Math.max(0, Math.min(365, +v || 0)) * 100) / 100;
+    const c = typeof o.c === 'string' && o.c.length <= 4000 && /^[A-Za-z0-9+/=]*$/.test(o.c) ? o.c : '';
+    const t = +o.s > 1.7e12 && +o.s < 4e12 ? Math.floor(+o.s) : Date.now();
+    return { g: d(o.g), r: d(o.r), s: t, c, v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))) };
+  };
+  window.__lawn = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/lawn'); return d.exists ? lawnDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/lawn', lawnDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};

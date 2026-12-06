@@ -90,6 +90,7 @@ function update(dt,t){
   return updateRest(dt,t);
 }
 function updateRest(dt,t){
+  lawnUpdate();   // the mower cuts what's under it (10-lawn.js)
   if(scene==='house'){houseUpdate(dt,t);shibaUpdate(dt);return;}
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
@@ -134,6 +135,7 @@ function updateRest(dt,t){
     if(q.kind==='drop'){q.vy+=200*dt;q.y+=q.vy*dt;if(q.vx)q.x+=q.vx*dt;if(q.y>=q.floor){q.age=q.life;for(let i=0;i<2;i++)spawn({kind:'splash',x:q.x,y:q.floor,vx:(Math.random()-.5)*30,vy:-20,floor:q.floor+1,life:.3});}}
     else if(q.kind==='spray'||q.kind==='splash'){q.vy+=70*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>=q.floor)q.age=q.life;}
     else if(q.kind==='spark'||q.kind==='puff'||q.kind==='pop'){q.y+=q.vy*dt;}
+    else if(q.kind==='clip'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=70*dt;}
     else if(q.kind==='heart'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.97;}
     else if(q.kind==='cloth'){q.vy+=170*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}
     else if(q.kind==='balloon'){const k=Math.min(1,q.age/q.life);q.x=q.sx+(q.tx-q.sx)*k;q.y=q.sy+(q.ty-q.sy)*k-Math.sin(Math.PI*k)*22;if(k>=1&&!q.done){q.done=1;q.age=q.life;q.onHit&&q.onHit();}}
@@ -172,7 +174,7 @@ function render(t){
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8f5a38':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}
   if(av.target&&!av.target.plant){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=projects().map(p=>({y:posOf(p)[1],d:()=>withBounce(p,posOf(p)[1],()=>drawPlant(p,t))})).concat(skills().map(b=>({y:posOf(b)[1]+BED_H/2-2,d:()=>withBounce(b,posOf(b)[1]+BED_H/2,()=>drawBed(b,t))})));
-  drawPool(t);drawPond(t);drawVegSoil();drawGroundCoins(t);
+  drawPool(t);drawPond(t);drawVegSoil();drawLawn();drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
@@ -181,6 +183,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
+  mowerItems().forEach(o=>list.push(o));
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
   list.push({y:SL.y,d:()=>drawSlide(t)});
   list.push({y:WS.y,d:()=>drawSeesaw(t)});
@@ -220,6 +223,9 @@ function render(t){
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  // tall grass rooted in front of her feet covers her (10-lawn.js)
+  if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);
+  livePeers().forEach(p=>{if(p.scene==='garden'&&!p.swim&&!p.sg&&!p.ws)lawnFront(p.x,p.y);});
   drawMyFishing(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
   items().forEach(p=>{const s=scaleOf(p);drawFlies(p,fliesOf(p),t,s);drawThirst(p,t);});
   drawCan();
@@ -230,6 +236,7 @@ function render(t){
     else if(q.kind==='spark'){g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');R(x,y,1,1,'#ffffff');g.globalAlpha=1;}
     else if(q.kind==='puff'){g.globalAlpha=1-q.age/q.life;R(x,y,2,2,'#e9e2d4');g.globalAlpha=1;}
     else if(q.kind==='petal')R(x,y,2,1,'#f9b8cc');
+    else if(q.kind==='clip'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));R(x,y,1,2,'#6bb35c');R(x,y,1,1,'#a6dc8f');g.globalAlpha=1;}
     else if(q.kind==='coin'){g.globalAlpha=Math.min(1,3*(1-q.age/q.life));const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#c9962a');if(rx>1)ell(x,y,rx-1,1,'#f2c94c');R(x-1,y-1,1,1,'#fff6c8');g.globalAlpha=1;}
     else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);g.globalAlpha=.85*(1-k);for(let a=0;a<6.283;a+=.3)R(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#bfe9ff');g.globalAlpha=1;}
     else if(q.kind==='pop'){g.globalAlpha=Math.min(1,2.4*(1-q.age/q.life));R(x,y,1,1,'#4fb3e8');R(x-1,y+1,3,2,'#4fb3e8');R(x,y+3,1,1,'#2f78b8');R(x-1,y+1,1,1,'#bfe9ff');g.globalAlpha=1;}

@@ -9356,6 +9356,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(passOf){hopOff();return;}
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
+  if(mowTap(lx,ly))return;   // take the lawn mower, or let it go
   if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
@@ -14969,8 +14970,8 @@ function drawVegCrop(i,q,t){
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
   if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
-  const [cx,cy]=vgLabel.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[vgLabel.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
-  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((vgLabel.i==='crate'?cy-12:VPATCH.y0-9)+OY-camR)*S-h)+'px';
+  const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
+  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-9:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
 function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   R(x-6,y-1,13,2,'#5f9a50');   // shadow
@@ -14988,6 +14989,7 @@ const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-8||y>VPATCH.
   return clamp(Math.round((x-VPLOTS[0][0])/16),0,2)+(y<476?0:3);};
 const vegBlocked=(x,y)=>Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2;   // the crate stands in the way
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
+function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
 function vegTap(x,y){
   if(scene!=='garden')return false;
@@ -15035,6 +15037,191 @@ function openVegCrate(){
 window.__veg_state=()=>{const m=vgHere();return {plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1}:null),crate:Object.assign({},m.b),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
+/* ================= the lawn and the mower (Sisi, 6 Dec 2026) =================
+   "The longer you stay away from your garden, the taller the grass and the more weeds, until it hides half of you."
+   The lawn grows only while you're away from the game: 1 day short tufts, 2 days longer grass and the first weeds,
+   4 days knee-high, 7 days half your height. It adds up over visits until you mow. A push mower stands by the cottage:
+   tap it to take it, walk to mow (each cut leaves a light or dark stripe), tap it again to let go.
+   The lawn is a grid of 8 px cells; each cell is grown (g days), regrowing (r days, mown before your last time away) or
+   freshly mown (a light or a dark stripe). Saved in your own row gardens/<uid>/x/lawn (public, so visitors see it), in
+   the portal version only in the browser. Drawn into one cached layer that is redrawn only when something changes. */
+const LAWN={x0:-320,y0:144,c:8,nx:110,ny:62,top:16};   // x -320..560 (wide screens), y 144..640 (past the bottom edge); top: room for tall blades
+const LAWN_H=[0,3,5,8,14];                               // blade height per level (14: half of her)
+const lwLevel=d=>d>=7?4:d>=4?3:d>=2?2:d>=1?1:0;
+const LAWN_AWAY=.25;                                     // shorter breaks (under 6 hours) don't count as time away
+const lwHash=(i,j,k)=>{let h=(i*73856093)^(j*19349663)^(k*83492791);h=(h^(h>>>13))*1274126177;return ((h^(h>>>16))>>>0)%1000;};
+
+/* ---- the saved state ---- */
+function lwBlank(){return {g:0,r:0,s:Date.now(),c:new Uint8Array(LAWN.nx*LAWN.ny),v:0};}
+function lwEncode(c){let s='';for(let k=0;k<c.length;k+=4)s+=String.fromCharCode((c[k]&3)|((c[k+1]&3)<<2)|((c[k+2]&3)<<4)|((c[k+3]&3)<<6));return btoa(s);}
+function lwDecode(str){const c=new Uint8Array(LAWN.nx*LAWN.ny);try{const b=atob(String(str||''));for(let k=0;k<b.length&&k*4<c.length;k++){const v=b.charCodeAt(k);for(let q=0;q<4;q++)if(k*4+q<c.length)c[k*4+q]=(v>>(q*2))&3;}}catch(e){}return c;}
+function lwClean(o){o=o&&typeof o==='object'?o:{};const d=v=>Math.max(0,Math.min(365,+v||0));
+  return {g:d(o.g),r:d(o.r),s:Number.isFinite(+o.s)&&+o.s>1.7e12?+o.s:Date.now(),c:o.c instanceof Uint8Array?o.c:lwDecode(o.c),v:Math.max(0,Math.floor(+o.v||0))};}
+const lwPack=m=>({g:Math.round(m.g*100)/100,r:Math.round(m.r*100)/100,s:Math.round(m.s),c:lwEncode(m.c),v:m.v});
+let lwMe=null,lwGrew=false,lwHost=null,lwHostId='',lwHostAt=0,lwSaveT=0,lwSeenAt=0;
+const lwKey=()=>'garden-lawn-'+(myId||'me');
+// time away: added to the grass once per visit; freshly mown stripes start regrowing
+function lwGrow(m,now){const dd=(now-m.s)/864e5;m.s=now;if(dd<LAWN_AWAY)return false;
+  let reg=false;for(let k=0;k<m.c.length;k++)if(m.c[k]===1){reg=true;break;}
+  m.g+=dd;m.r=reg?m.r+dd:dd;for(let k=0;k<m.c.length;k++)if(m.c[k]>=2)m.c[k]=1;
+  lwSettle(m);return true;}
+// when nothing of the old grass is left, the regrowing grass becomes the lawn
+function lwSettle(m){let full=0,reg=0;for(const v of m.c){if(v===0)full++;else if(v===1)reg++;}
+  if(!full){m.g=reg?m.r:0;m.r=0;for(let k=0;k<m.c.length;k++)if(m.c[k]===1)m.c[k]=0;}}
+function lwMine(){
+  if(!lwMe){try{lwMe=lwClean(JSON.parse(localStorage.getItem(lwKey())));}catch(e){lwMe=lwClean(null);}
+    if(window.__lawn&&myId)window.__lawn.load().then(d=>{if(!d)return;const s=lwClean(d);
+      if(s.v>lwMe.v){lwMe=s;lwGrew=false;lwDirty=true;}else if(lwMe.v>s.v)lwSave(true);}).catch(()=>{});}
+  if(!lwGrew&&home&&!visiting){lwGrew=true;if(lwGrow(lwMe,Date.now())){lwDirty=true;lwSave(true);}}
+  return lwMe;}
+function lwSave(now){const m=lwMe;if(!m)return;clearTimeout(lwSaveT);
+  const go=()=>{m.v++;const p=lwPack(m);try{localStorage.setItem(lwKey(),JSON.stringify(p));}catch(e){}if(window.__lawn&&myId)window.__lawn.save(p);};
+  if(now)go();else lwSaveT=setTimeout(go,4000);}
+// while you're here the lawn doesn't grow: "last here" moves along every few minutes and when you leave
+setInterval(()=>{if(lwMe&&lwGrew&&!document.hidden&&!visiting){lwMe.s=Date.now();if(Date.now()-lwSeenAt>300000){lwSeenAt=Date.now();lwSave(true);}}},20000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&lwMe&&lwGrew&&!visiting){lwMe.s=Date.now();lwSave(true);}});
+// whose lawn is on screen: yours at home, the host's when visiting (it keeps growing while they're away)
+function lwHere(){
+  if(!visiting)return lwMine();
+  const id=String(visiting.id||'');if(!id||!window.__lawn)return null;
+  if(id!==lwHostId||performance.now()-lwHostAt>60000){lwHostAt=performance.now();if(id!==lwHostId){lwHostId=id;lwHost=null;lwDirty=true;}
+    window.__lawn.load(id).then(d=>{if(lwHostId!==id)return;if(!d){lwHost=null;return;}const m=lwClean(d);
+      if(!(typeof hostLive==='function'&&hostLive()))lwGrow(m,Date.now());   // away right now: what has grown since
+      lwHost=m;lwDirty=true;}).catch(()=>{});}
+  return lwHost;}
+
+/* ---- where grass grows: the open lawn, not paths, water, the pool deck, beds, the patch or things that stand there ---- */
+function lwGrows(x,y){
+  if(x>111&&x<129&&y>350)return false;                                       // the path down to the dock
+  if(x>POOL.x0-9&&x<POOL.x1+9&&y>POOL.y0-9&&y<POOL.y1+9)return false;        // the pool and its deck
+  if(x>=VPATCH.x0-2&&x<=VPATCH.x1+2&&y>=VPATCH.y0-2&&y<=VPATCH.y1+3)return false;   // the vegetable patch
+  if(Math.hypot((x-POND.x)/(POND.rx+4),(y-POND.y)/(POND.ry+4))<1)return false;
+  if(x>BOARD.x0-3&&x<BOARD.x1+6&&y>BOARD.y-8&&y<BOARD.y+10)return false;    // the diving board
+  const ex=Math.max(-OX+10,Math.min(CW+OX-10,x)),ey=Math.min(y,WORLD_H-8);   // right up to the screen's edges, no frame
+  return !blocked(ex,ey)&&!isWater(x,y);}
+// how high grass rooted at (x,by) may reach: it never climbs over the hedge or over the front of the vegetable patch
+function lwCap(x,by){
+  if(by>=362&&by<384)return by-362;
+  if(by>=346&&by<354&&(Math.abs(x-101)<5||Math.abs(x-138)<5))return 0;      // the gate posts
+  if(x>BOARD.x0-4&&x<BOARD.x1+7&&by>BOARD.y&&by<BOARD.y+18)return by-BOARD.y-2;   // under the diving board
+  if(x>=VPATCH.x0-4&&x<=VPATCH.x1+4&&by>VPATCH.y1&&by<VPATCH.y1+18)return by-VPATCH.y1-1;
+  return 99;}
+
+/* ---- drawing: one cached layer ---- */
+const lwCv=document.createElement('canvas');lwCv.width=LAWN.nx*LAWN.c;lwCv.height=LAWN.ny*LAWN.c+LAWN.top;
+const lwX=lwCv.getContext('2d');
+let lwDirty=true,lwDrawnAt=0,lwEmpty=true,lwMask=null,lwMaskKey='';
+const LW_COL={d:'#4f9e43',m:'#6bb35c',t:'#8fd17c',hi:'#a6dc8f'};
+function lwCellH(m,k){const v=m.c[k];return v>=2?0:LAWN_H[lwLevel(v===1?m.r:m.g)];}
+// one cell: one or two tufts of blades fanning out from a root, and now and then a weed
+function lwBlades(put,m,i,j,from){
+  const k=i+j*LAWN.nx,v=m.c[k],h=lwCellH(m,k);if(!h)return;
+  const x0=LAWN.x0+i*LAWN.c,y0=LAWN.y0+j*LAWN.c,lv=lwLevel(v===1?m.r:m.g);
+  const tuft=(bx,by,hh,q)=>{const n=lv>=3?5:3;hh=Math.min(hh,lwCap(bx,by));if(hh<2)return;
+    for(let b=0;b<n;b++){const o=b-(n>>1),bh=Math.max(2,hh-Math.abs(o)*(lv>=3?2:1)-lwHash(i,j,q+b)%2),lean=o?Math.sign(o)*(bh>=7?1:0):0,half=bh>>1;
+      put(bx+o-lean,by-half,1,half,LW_COL.d);put(bx+o,by-bh,1,bh-half,LW_COL.m);put(bx+o,by-bh,1,1,lv>=3&&b===n>>1?LW_COL.hi:LW_COL.t);}};
+  const n=lv>=2?2:1;
+  for(let q=0;q<n;q++){const bx=x0+2+lwHash(i,j,q*7)%4+(q?2:0),by=y0+3+lwHash(i,j,q*7+3)%5;if(from!==undefined&&by<from)continue;tuft(bx,by,h+(q?-1:0),q*11);}
+  // weeds from 2 days: a flat rosette of leaves around a centre, lit top left, darkest on the bottom rim
+  const wd=lv>=4?100:lv>=3?80:lv>=2?60:0,hh=lwHash(i,j,77);
+  if(hh<wd){const wx=x0+3+lwHash(i,j,78)%3,wy=y0+4+lwHash(i,j,79)%3;
+    if(from===undefined||wy>=from){const C={l:'#7cc464',m:'#5aa14b',c:'#4a8f3f',d:'#3a7a33'};
+      ['..l.l..','.lmlmm.','lmmcmmm','.dd.dd.'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(C[ch])put(wx-3+x,wy-3+y,1,1,C[ch]);}));}}
+  // flowers from 4 days, in loose patches with plain grass between: buds, heads and now and then an open head
+  if(lv>=3){const pv=lwHash(i>>2,(j/3)|0,501),fh=lwHash(i,j,91);
+    if(pv<(lv>=4?190:120)&&fh<420){const fx=x0+2+lwHash(i,j,92)%4,fy=y0+4+lwHash(i,j,93)%3;if(from!==undefined&&fy<from)return;
+      const sh=Math.min(h+2,lwCap(fx,fy)),sz=fh%10<1?5:fh%10<5?3:2,purple=fh%4===0;if(sh<3)return;
+      const A=purple?'#a868c8':'#f2c94c',L=purple?'#c9a6e8':'#fff3b0',top=fy-sh;
+      put(fx,top+1,1,sh-1,'#4f9e43');
+      if(sz===2){put(fx,top-1,1,2,A);put(fx,top-1,1,1,L);}
+      else if(sz===3){put(fx-1,top-1,3,1,A);put(fx,top-2,1,3,A);put(fx,top-2,1,1,L);put(fx-1,top-1,1,1,L);}
+      else{put(fx-1,top-3,3,1,A);put(fx-2,top-2,5,2,A);put(fx-1,top,3,1,A);put(fx-1,top-3,1,1,L);put(fx-2,top-2,1,1,L);put(fx,top-2,1,1,L);}}}}
+function lwRedraw(m){
+  lwX.clearRect(0,0,lwCv.width,lwCv.height);lwEmpty=true;if(!m)return;
+  // only what can be on screen: the world plus the sides a wide screen shows
+  const i0=Math.max(0,Math.floor((-OX-LAWN.x0)/LAWN.c)-1),i1=Math.min(LAWN.nx-1,Math.ceil((CW+OX-LAWN.x0)/LAWN.c)+1);
+  const mk=OX+'|'+skills().map(b=>posOf(b).join()).join()+'|'+projects().map(p=>posOf(p).join()).join()+'|'+(visiting?visiting.id:'');
+  if(!lwMask||mk!==lwMaskKey){lwMaskKey=mk;lwMask=new Uint8Array(LAWN.nx*LAWN.ny);
+    for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++)lwMask[i+j*LAWN.nx]=lwGrows(LAWN.x0+i*LAWN.c+4,LAWN.y0+j*LAWN.c+4)?1:2;}
+  const put=(x,y,w,h,c)=>{lwX.fillStyle=c;lwX.fillRect(x-LAWN.x0,y-LAWN.y0+LAWN.top,w,h);};
+  for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++){const k=i+j*LAWN.nx;if(lwMask[k]!==1)continue;const v=m.c[k];
+    if(v>=2){lwX.globalAlpha=1;put(LAWN.x0+i*LAWN.c,LAWN.y0+j*LAWN.c,LAWN.c,LAWN.c,v===2?'#8fd17c':'#6fb85f');lwX.globalAlpha=1;lwEmpty=false;}}   // a mown stripe
+  // the grown grass: a darker meadow floor first, then the tufts row by row (lower rows in front)
+  for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++){const k=i+j*LAWN.nx;if(lwMask[k]!==1||m.c[k]>=2)continue;const h=lwCellH(m,k);if(!h)continue;
+    lwX.globalAlpha=Math.min(.55,.15+h*.04);put(LAWN.x0+i*LAWN.c,LAWN.y0+j*LAWN.c,LAWN.c,LAWN.c,'#4f9a42');lwX.globalAlpha=1;}
+  for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++){const k=i+j*LAWN.nx;if(lwMask[k]===1&&m.c[k]<2&&lwCellH(m,k)){lwBlades(put,m,i,j);lwEmpty=false;}}}
+function drawLawn(){
+  if(scene!=='garden')return;const m=lwHere();
+  if(lwDirty&&performance.now()-lwDrawnAt>180){lwDirty=false;lwDrawnAt=performance.now();lwRedraw(m);}
+  if(!lwEmpty)g.drawImage(lwCv,LAWN.x0,LAWN.y0-LAWN.top);}
+// standing in tall grass: blades in the field's own mottled greens in front of her feet, rooted at different heights,
+// tips leaning both ways, a few sticking out past her sides; at 7 days they hide half of her
+function lawnFront(x,y){
+  if(scene!=='garden'||lwEmpty||!lwMask)return;const m=lwHere();if(!m)return;
+  const i=Math.floor((x-LAWN.x0)/LAWN.c),j=Math.floor((y-LAWN.y0)/LAWN.c);if(i<0||j<0||i>=LAWN.nx||j>=LAWN.ny)return;
+  const k=i+j*LAWN.nx;if(lwMask[k]!==1||m.c[k]>=2)return;const h=lwCellH(m,k);if(h<5)return;
+  const X0=Math.round(x),Y=Math.round(y)+2,hs=(a,b)=>lwHash(i*31+a,j*17+b,333);
+  const mot=(px,py)=>{const q=lwHash(px,py,444)%20;return q<11?LW_COL.m:q<16?'#5ea94f':q<19?LW_COL.d:LW_COL.t;};   // the field's speckle
+  for(let dx=-8;dx<=8;dx++){const ad=Math.abs(dx),r=hs(dx+20,0);
+    if(ad>=6&&r%3)continue;                                   // the sides fray: only some blades out there
+    // over her the blades start at her feet and their tips change height smoothly, so no lone pixel of her shows;
+    // only out at the sides do they start higher and lean
+    const root=ad>=6?Y-r%4:Y,bh=ad>=6?Math.max(2,h-3-r%3-(Y-root)):h-1+Math.round(1.4*Math.sin(dx*1.1+(r%7))),lean=ad>=6?(r>>4)%3-1:0,px=X0+dx;
+    for(let yy=root-bh+2;yy<root;yy++)R(px,yy,1,1,mot(px,yy));
+    R(px+lean,root-bh,1,2,LW_COL.m);R(px+lean,root-bh,1,1,(r>>8)%3?LW_COL.t:LW_COL.hi);}}
+
+/* ---- the mower ---- */
+const MOWER0={x:150,y:168};   // its spot by the cottage
+let mowing=false,mwPark=null,mwLast=null,mwSnd=null,mwCut=0;
+const mwKey=()=>'garden-mower-'+(myId||'me');
+function mwParked(){if(visiting)return MOWER0;if(!mwPark){try{const p=JSON.parse(localStorage.getItem(mwKey()));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))mwPark=p;}catch(e){}mwPark=mwPark||{...MOWER0};}return mwPark;}
+function mwPos(){return mowing?{x:Math.round(av.x+(av.dir||1)*11),y:Math.round(av.y+1),d:av.dir||1}:{...mwParked(),d:mwParked().d||1};}
+function drawMower(x,y,d){
+  // the handle: up and back to her hands when she pushes, leaning back on its own when it stands
+  const hx=mowing?Math.round(av.x+d*3):x-d*9,hy=mowing?Math.round(av.y-11):y-15;
+  for(let s=0;s<=10;s++){const px=Math.round(x-d*4+(hx-(x-d*4))*s/10),py=Math.round(y-6+(hy-(y-6))*s/10);R(px,py,1,1,'#3a3440');}
+  R(hx-1,hy,3,1,'#2a2430');
+  R(x-6,y-7,12,6,'#2a2430');R(x-5,y-6,10,3,'#d9483b');R(x-5,y-6,10,1,'#f07a6a');R(x-2,y-8,4,2,'#3a3440');R(x-1,y-8,2,1,'#5a5466');
+  R(x-5,y-3,10,1,'#8a2a22');
+  [[-4,0],[4,0]].forEach(([dx])=>{R(x+dx-1,y-2,3,3,'#2a2430');R(x+dx,y-1,1,1,'#9a94a6');});}
+function mowerItems(){if(scene!=='garden')return [];const p=mwPos();return [{y:p.y+(mowing?.1:0),d:()=>drawMower(p.x,p.y,p.d)}];}
+const mwAt=(x,y)=>{const p=mwPos();return Math.abs(x-p.x)<10&&y>p.y-16&&y<p.y+4;};
+function mowTap(x,y){
+  if(scene!=='garden')return false;
+  if(mowing){if(mwAt(x,y)||Math.hypot(x-av.x,y-(av.y-10))<10){mowStop();return true;}return false;}
+  if(!mwAt(x,y)||riding||drive)return false;
+  if(visiting){vgSayAt(mwParked().x,mwParked().y,'Their lawn mower');return true;}
+  const p=mwParked(),side=av.x<p.x?-1:1;
+  gGo(p.x+side*11,p.y-1,()=>{av.dir=-side;mowing=true;mwLast={x:av.x,y:av.y};mwSound(true);try{Sfx.click(true);}catch(e){}});
+  return true;}
+function mowStop(){if(!mowing)return;const p=mwPos();mowing=false;mwPark={x:p.x,y:p.y,d:p.d};try{localStorage.setItem(mwKey(),JSON.stringify(mwPark));}catch(e){}mwSound(false);lwSave(true);}
+// a soft motor hum while you push it
+function mwSound(on){try{
+  if(!on){if(mwSnd){const s=mwSnd;mwSnd=null;s.g.gain.setTargetAtTime(0,s.c.currentTime,.08);setTimeout(()=>{try{s.o.stop();s.o2.stop();}catch(e){}},500);}return;}
+  const c=Snd.unlock();if(!c||mwSnd)return;
+  const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g2=c.createGain();
+  o.type='sawtooth';o.frequency.value=58;o2.type='square';o2.frequency.value=29.5;f.type='lowpass';f.frequency.value=380;g2.gain.value=0;
+  o.connect(f);o2.connect(f);f.connect(g2);g2.connect(c.destination);o.start();o2.start();mwSnd={c,o,o2,g:g2};}catch(e){}}
+// every frame: what's under the blades gets cut
+function lawnUpdate(){
+  if(!mowing)return;
+  if(scene!=='garden'||av.swim||visiting||riding||drive||slide||av.jump||mySeat!==null||wsSeat!==null){mowStop();return;}   // you can't mow from the alpaca, the car, the slide or a seat
+  const m=lwMine(),moved=mwLast&&Math.hypot(av.x-mwLast.x,av.y-mwLast.y)>.4;
+  if(mwSnd)mwSnd.g.gain.setTargetAtTime(moved?.05:.025,mwSnd.c.currentTime,.1);
+  if(!moved)return;
+  const dx=av.x-mwLast.x,dy=av.y-mwLast.y;mwLast={x:av.x,y:av.y};
+  const shade=Math.abs(dy)>Math.abs(dx)?(dy<0?2:3):(dx>0?2:3),p=mwPos();let cut=0;
+  for(let yy=p.y-3;yy<=p.y+1;yy+=2)for(let xx=p.x-5;xx<=p.x+5;xx+=2){
+    const i=Math.floor((xx-LAWN.x0)/LAWN.c),j=Math.floor((yy-LAWN.y0)/LAWN.c);if(i<0||j<0||i>=LAWN.nx||j>=LAWN.ny)continue;
+    const k=i+j*LAWN.nx;if(lwMask&&lwMask[k]!==1)continue;
+    if(m.c[k]<2){if(lwCellH(m,k)>=5&&Math.random()<.5)spawn({kind:'clip',x:LAWN.x0+i*LAWN.c+4,y:LAWN.y0+j*LAWN.c+4,vx:(Math.random()-.5)*30,vy:-18-Math.random()*14,life:.5});
+      m.c[k]=shade;cut++;}}
+  if(cut){mwCut+=cut;lwSettle(m);lwDirty=true;lwSave(false);}}
+
+// for the automated checks
+window.__lawn_state=()=>{const m=lwHere();if(!m)return null;let full=0,reg=0,mown=0;for(const v of m.c){if(v===0)full++;else if(v===1)reg++;else mown++;}
+  return {g:m.g,r:m.r,level:lwLevel(m.g),mown,mowing,cut:mwCut,mower:mwPos(),drawn:!lwEmpty};};
+window.__lawnSpot=k=>{const p=k==='mower'?mwPos():{x:av.x,y:av.y-10};return window.__garden(p.x,p.y-6);};
 /* ================= Arcade: score games with friends-only leaderboards ================= */
 // Each cabinet keeps your best score in gardens/<you>/x/arcade (friends can read it).
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
@@ -17626,6 +17813,7 @@ function update(dt,t){
   return updateRest(dt,t);
 }
 function updateRest(dt,t){
+  lawnUpdate();   // the mower cuts what's under it (10-lawn.js)
   if(scene==='house'){houseUpdate(dt,t);shibaUpdate(dt);return;}
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
@@ -17670,6 +17858,7 @@ function updateRest(dt,t){
     if(q.kind==='drop'){q.vy+=200*dt;q.y+=q.vy*dt;if(q.vx)q.x+=q.vx*dt;if(q.y>=q.floor){q.age=q.life;for(let i=0;i<2;i++)spawn({kind:'splash',x:q.x,y:q.floor,vx:(Math.random()-.5)*30,vy:-20,floor:q.floor+1,life:.3});}}
     else if(q.kind==='spray'||q.kind==='splash'){q.vy+=70*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>=q.floor)q.age=q.life;}
     else if(q.kind==='spark'||q.kind==='puff'||q.kind==='pop'){q.y+=q.vy*dt;}
+    else if(q.kind==='clip'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=70*dt;}
     else if(q.kind==='heart'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.97;}
     else if(q.kind==='cloth'){q.vy+=170*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}
     else if(q.kind==='balloon'){const k=Math.min(1,q.age/q.life);q.x=q.sx+(q.tx-q.sx)*k;q.y=q.sy+(q.ty-q.sy)*k-Math.sin(Math.PI*k)*22;if(k>=1&&!q.done){q.done=1;q.age=q.life;q.onHit&&q.onHit();}}
@@ -17708,7 +17897,7 @@ function render(t){
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8f5a38':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}
   if(av.target&&!av.target.plant){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=projects().map(p=>({y:posOf(p)[1],d:()=>withBounce(p,posOf(p)[1],()=>drawPlant(p,t))})).concat(skills().map(b=>({y:posOf(b)[1]+BED_H/2-2,d:()=>withBounce(b,posOf(b)[1]+BED_H/2,()=>drawBed(b,t))})));
-  drawPool(t);drawPond(t);drawVegSoil();drawGroundCoins(t);
+  drawPool(t);drawPond(t);drawVegSoil();drawLawn();drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
@@ -17717,6 +17906,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
+  mowerItems().forEach(o=>list.push(o));
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
   list.push({y:SL.y,d:()=>drawSlide(t)});
   list.push({y:WS.y,d:()=>drawSeesaw(t)});
@@ -17756,6 +17946,9 @@ function render(t){
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  // tall grass rooted in front of her feet covers her (10-lawn.js)
+  if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);
+  livePeers().forEach(p=>{if(p.scene==='garden'&&!p.swim&&!p.sg&&!p.ws)lawnFront(p.x,p.y);});
   drawMyFishing(t);livePeers().forEach(p=>{if(p.scene==='garden'&&p.fi)drawPeerFishing(p,t);});
   items().forEach(p=>{const s=scaleOf(p);drawFlies(p,fliesOf(p),t,s);drawThirst(p,t);});
   drawCan();
@@ -17766,6 +17959,7 @@ function render(t){
     else if(q.kind==='spark'){g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');R(x,y,1,1,'#ffffff');g.globalAlpha=1;}
     else if(q.kind==='puff'){g.globalAlpha=1-q.age/q.life;R(x,y,2,2,'#e9e2d4');g.globalAlpha=1;}
     else if(q.kind==='petal')R(x,y,2,1,'#f9b8cc');
+    else if(q.kind==='clip'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));R(x,y,1,2,'#6bb35c');R(x,y,1,1,'#a6dc8f');g.globalAlpha=1;}
     else if(q.kind==='coin'){g.globalAlpha=Math.min(1,3*(1-q.age/q.life));const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#c9962a');if(rx>1)ell(x,y,rx-1,1,'#f2c94c');R(x-1,y-1,1,1,'#fff6c8');g.globalAlpha=1;}
     else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);g.globalAlpha=.85*(1-k);for(let a=0;a<6.283;a+=.3)R(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#bfe9ff');g.globalAlpha=1;}
     else if(q.kind==='pop'){g.globalAlpha=Math.min(1,2.4*(1-q.age/q.life));R(x,y,1,1,'#4fb3e8');R(x-1,y+1,3,2,'#4fb3e8');R(x,y+3,1,1,'#2f78b8');R(x-1,y+1,1,1,'#bfe9ff');g.globalAlpha=1;}
@@ -17990,7 +18184,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gPw,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gPw:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn,#gCodeBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gCodeBtn{background:#fffdf7;color:#2a2430}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}#gPw,.pwset input[type=password]{font-family:system-ui,sans-serif;letter-spacing:2px;color:#2a2430;-webkit-text-security:square}#gPw::placeholder,.pwset input[type=password]::placeholder{font-family:PxNum,"Pixelify Sans",sans-serif;letter-spacing:0}.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwset{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pwset[hidden]{display:none}.pwset input[type=password]{font:inherit;font-size:16px;padding:8px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}.pwset input[type=password]:focus{outline:none;background:#fff8e6}.pwmsg:empty{display:none}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796580405"></script>
+<script src="config.js?v=1796585704"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18023,7 +18217,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '06.12. 19:06';
+  const BUILD = '06.12. 20:35';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -18602,6 +18796,25 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the lawn: how long it has grown, when you were last here, one small code per 8 px cell (packed); your own
+     row, public so visitors see how tall your grass is ---------- */
+  const lawnDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const d = v => Math.round(Math.max(0, Math.min(365, +v || 0)) * 100) / 100;
+    const c = typeof o.c === 'string' && o.c.length <= 4000 && /^[A-Za-z0-9+/=]*$/.test(o.c) ? o.c : '';
+    const t = +o.s > 1.7e12 && +o.s < 4e12 ? Math.floor(+o.s) : Date.now();
+    return { g: d(o.g), r: d(o.r), s: t, c, v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))) };
+  };
+  window.__lawn = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/lawn'); return d.exists ? lawnDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/lawn', lawnDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- Twofold, the daily number puzzle: today's time, hints and the streak (friends read it for today's list) ---------- */
   const tfDoc = o => {
     o = o && typeof o === 'object' ? o : {};
@@ -18812,7 +19025,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 19:06';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 06.12. 20:35';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
