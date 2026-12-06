@@ -69,9 +69,14 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   works; the game has no mic of its own). Sent to Anthropic only, never the free Gemini tier: the line, this visit's last
   8 lines, and facts from the player's own game (name, coins, fish caught, forest bag, friends count, time, weather, up
   to 4 project names with days since watering). Ida's notes about a player (no sensitive things, max 700 characters)
-  live in `data/users/<uid>/npc/ida`, readable by that player only; "What she remembers" shows them, "Forget me" empties
-  them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month for everyone
-  (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Redeployed 5 Dec; needs the ANTHROPIC_API_KEY secret (set by Sisi).
+  live in `data/users/<uid>/npc/ida`, readable by that player only; "Ida's little notebook" (notepad sticker) shows them,
+  "Ask her to forget me" empties them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month
+  for everyone (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Redeployed 6 Dec (forgiving reader
+  `idaRead`, her character); needs the ANTHROPIC_API_KEY secret (set by Sisi).
+  Since 6 Dec (Sisi): a visit, not a chatbot. Wood-framed paper, taped portrait (24x24, moods), speech letter by letter,
+  in-character lines instead of error messages, the room's chat bar hidden. Her story is a scrapbook page (green book
+  sticker or tap her photo); the honest note ("A note on conversations": she is an AI, what goes to Anthropic) is one
+  tap deeper and must stay there and stay accurate. All panel art at one size: 3 CSS px per art pixel (`IDA_PX`).
 - Deploying edge functions without the Supabase CLI: build `functions/<f>/index.ts` with esbuild into one line of
   JavaScript (the dashboard editor indents typed lines), type it into Edge Functions, Code, then "Deploy updates".
   The repo stays the source. `play` keeps "Verify JWT" off.

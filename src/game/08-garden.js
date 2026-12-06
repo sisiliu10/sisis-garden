@@ -603,7 +603,10 @@ function visit(gd){visiting={id:gd.id,data:gd.data};visBooksFor=null;enterGarden
 let stayHome=false;
 function goHome(){if(!home)return;stayHome=true;if(home.created&&!home.hs){home.hs=true;persist();}visiting=null;enterGarden();}
 const bJump=document.getElementById('bJump');
-function updateJump(){const need=TH-H>8;bJump.hidden=!need;if(need){const up=camR>(TH-H)/2,narrow=innerWidth<560;bJump.textContent=narrow?(up?'↑':'↓'):(up?'Projects ↑':'Skills ↓');bJump.setAttribute('aria-label',up?'Up to the projects':'Down to the skills');}}
+// the "Skills ↓" button is gone (Sisi, 6 Dec 2026: the game is no longer mainly a habit tracker); you walk down instead.
+// The jump itself stays for the tests: window.__toLower().
+function updateJump(){bJump.hidden=true;}
+window.__toLower=()=>bJump.onclick();
 bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;

@@ -1502,29 +1502,66 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 #fbPageBox .asafe{gap:16px;margin-top:10px}
 @media (max-width:560px){#fbPageBox .atix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Café Moss: talking to Ida, a panel at the bottom so the café stays in view; on a phone it sits above the keyboard */
-.idap{position:fixed;left:0;right:0;bottom:76px;margin:0 auto;width:min(460px,calc(100% - 20px));z-index:40;box-sizing:border-box;
-  background:#fffdf7;border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:10px 12px 9px;color:#2a2430;font-family:"Pixelify Sans",sans-serif}
+/* Café Moss: talking to Ida like a visit, not a chat window (Sisi, 6 Dec 2026). Warm paper in a thin frame of the café's
+   own wood, her portrait taped on at the top left, her words as speech; the room's chat bar hides while she talks. */
+.idap{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0 auto;width:min(480px,calc(100% - 20px));z-index:40;box-sizing:border-box;
+  background:#b47e50 repeating-linear-gradient(180deg,transparent 0 4px,#9a6a40 4px 5px,transparent 5px 9px,#c99a6a 9px 10px);border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:5px;color:#2a2430;font-family:"Pixelify Sans",sans-serif}
 .idap[hidden]{display:none}
-.idah{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.idah canvas{width:28px;height:28px;image-rendering:pixelated;border:2px solid #2a2430;background:#efe0c2}
-.idah b{font-size:16px}
-.idas{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#7a6a5a}
-.idah .btn{margin:0 0 0 auto;min-width:0;padding:2px 9px}
-.idalog{max-height:min(30vh,200px);overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin:0 0 9px}
+.idain{position:relative;background:#f6ead2;padding:10px 12px 12px}
+.idaph{position:absolute;left:8px;top:-36px;background:#fffdf7;border:2px solid #2a2430;padding:3px;line-height:0;z-index:1;cursor:pointer}
+.idaph canvas{width:72px;height:72px;display:block}
+.idaph::before{content:"";position:absolute;left:24px;top:-8px;width:34px;height:12px;background:#f4a7b9;opacity:.85}
+.idah{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding-left:92px}
+.idah .idanm{padding-top:6px}
+.idanm{display:flex;flex-direction:column;align-items:flex-start;padding-top:1px;min-width:0}
+.idanm b{font-size:20px;line-height:22px;font-weight:700}
+.idas{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#8a6a50;line-height:12px}
+.idafr{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:14px;color:#a0505e;margin-top:4px}
+.idafr[hidden]{display:none}
+
+.idatools{margin-left:auto;display:flex;align-items:center;flex:none}
+.idab{background:none;border:0;padding:0;margin:0;cursor:pointer;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:#2a2430;box-shadow:none;min-width:0}
+.idab canvas{display:block}
+.idab:hover,.idab:focus-visible{background:#ead9b8;outline:none}
+
+.idalog{max-height:min(30vh,220px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0 12px}
 .idalog:empty{display:none}
-.idalog .il{margin:0;font-size:14px;line-height:19px;text-align:left}
-.idalog .il b{display:block;font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#7a6a5a;line-height:12px;font-weight:400}
-.idalog .il.you span{color:#5a4f68}
-.idalog .il.sys{font-size:12px;line-height:16px;color:#7a6a5a}
-.idap.busy .idalog{display:flex}
-.idap.busy .idalog::after{content:"Ida is thinking";font-size:12px;line-height:16px;color:#7a6a5a}
-.idaf{display:flex;gap:8px}
-.idaf input{flex:1;min-width:0;font:inherit;font-size:16px;padding:7px 9px;border:2px solid #2a2430;background:#fff;color:#2a2430;border-radius:0}
-.idaf .btn{margin:0}
-.idan{margin-top:8px;font-size:11px;line-height:15px;color:#7a6a5a;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.idan span{display:inline-flex;gap:12px}
-@media (max-width:560px){.idap{bottom:66px}}
+.idalog .il{margin:0;text-align:left;font-size:15px;line-height:21px;text-wrap:pretty}
+.idalog .il.you{font-size:13px;line-height:18px;color:#765640;padding-left:14px}
+.idalog .il.act{font-size:12px;line-height:16px;color:#7f6249}
+.idalog .hid{visibility:hidden}
+.idaf{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.idalog:not(:empty)+.idaf{margin-top:0}
+.idaf input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 4px;border:0;border-bottom:2px solid #2a2430;background:transparent;color:#2a2430;border-radius:0;outline:none;-webkit-appearance:none;appearance:none}
+.idaf input:focus{background:#fbf3e4}
+.idaf input::placeholder{color:#a08a70;opacity:1}
+.idago{flex:none;width:40px;min-width:40px;background:#6f8f4a;border:2px solid #2a2430;box-shadow:2px 2px 0 #2a2430;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.idago canvas{display:block}
+.idago:hover{background:#7fa058}
+.idago:active{transform:translate(2px,2px);box-shadow:none}
+.idav[hidden]{display:none}
+.idav h3{margin:12px 0 8px;font-size:16px;line-height:20px;text-align:left}
+.idanb{background:#fffdf7 repeating-linear-gradient(180deg,transparent 0 19px,#e6d4b2 19px 20px);border:0;border-left:2px solid #f4a7b9;padding:0 10px 0 12px;min-height:80px;max-height:min(26vh,180px);overflow-y:auto;font-size:14px;line-height:20px;text-align:left;white-space:pre-wrap;color:#3a3046}
+.idasm{font-size:12px;line-height:16px;color:#8a6a50;margin:6px 0 0;text-align:left}
+.idarow{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.idaabout h3{margin-bottom:0}
+.idasub{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#8a6a50;line-height:12px;margin:2px 0 10px;text-align:left}
+.idaabout{position:relative}
+.idapress{position:absolute;right:6px;top:-2px;line-height:0}
+.idapress::before{content:"";position:absolute;left:9px;top:-3px;width:24px;height:9px;background:#b8e0a8;opacity:.8}
+.idascr{display:flex;flex-direction:column;gap:8px;margin:2px 0 0}
+.isc{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;text-align:left}
+.iss{display:flex;justify-content:center;line-height:0}
+.isc canvas{flex:none;display:block}
+.isc p{margin:0;font-size:14px;line-height:19px}
+.idaisl{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#8a6a50}
+.idavis{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#a0505e;margin:10px 0 0;text-align:left}
+.idavis[hidden]{display:none}
+.idahow{list-style:none;margin:0;padding:0;text-align:left}
+.idahow li{position:relative;padding-left:14px;margin:0 0 7px;font-size:13px;line-height:18px}
+.idahow li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;background:#6f8f4a}
+body.idaon #chatbar,body.idaon #chatBtn,body.idaon #chatWin{display:none!important}
+
 
 /* on the winter snow the plant names are dark letters with a light edge (white letters vanished on white) */
 .snow .label{color:#2f5f2a;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}

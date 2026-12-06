@@ -588,10 +588,9 @@ def seesaw(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter()
-        # down to the lower garden with the arrow button at the top (on the phone it is just "↓")
-        down = pg.get_by_role("button", name="Down to the skills")
-        chk("the arrow button at the top has a name for screen readers", seen(down))
-        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        # down to the lower garden (players walk there; the "Skills" button at the top is gone since 6 Dec)
+        chk("there is no 'Skills' button at the top any more", pg.locator("#bJump").is_hidden())
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)
         spot = lambda: tuple(pg.evaluate("()=>window.__seesawSpot()"))
         prev = None   # wait until the view has stopped scrolling (slow when the test machine is busy), then tap
         for _ in range(30):
@@ -693,8 +692,7 @@ def fishing(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        down = pg.get_by_role("button", name="Down to the skills")
-        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
         c.point(*tuple(pg.evaluate("()=>window.__garden(150,532)")))
         bit = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__fishPh()") == "bite", 20000)
         chk("walk onto the dock, cast, and a fish bites", bit)
@@ -809,8 +807,7 @@ def toys(pw, chk, device):
         pg.wait_for_timeout(500)
         chk("get up again (" + ("tap the grass" if c.mobile else "arrow key") + ")", T()["seat"] is None, str(T()))
         # the bubble blaster (lower garden)
-        down = pg.get_by_role("button", name="Down to the skills")
-        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
         c.point(*pg.evaluate("()=>window.__gunSpot()"))
         got = wait_text_fn(pg, lambda: T()["gun"], 12000)
         chk("tap the crate: you walk over and pick up the bubble blaster", got)
@@ -1176,8 +1173,7 @@ def forest(pw, chk, device):
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__forestSpot('{k}')"))
     try:
         c.enter(); c.home()   # your own garden: the catch is grilled at home
-        down = pg.get_by_role("button", name="Down to the skills")
-        if seen(down): c.press(down); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
         prev = None   # wait until the view has stopped scrolling, then tap the path into the forest
         for _ in range(30):
             cur = spot("gate")
@@ -1239,7 +1235,7 @@ def cafe(pw, chk, device):
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
     try:
         c.enter()
-        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:'off'}:b.hello?{reply:'Welcome to Café Moss! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
+        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Moss! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
         c.menu(); c.press(pg.locator(".wml", has_text="Café Moss"))
         chk("Map -> Café Moss takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
@@ -1250,7 +1246,7 @@ def cafe(pw, chk, device):
         b = last() or {}
         chk("her greeting asks the AI function for Ida with a few facts from your own game, nothing else",
             b.get("npc") == "ida" and b.get("hello") is True and isinstance(b.get("facts"), dict) and "notes" not in b and set(b.get("facts", {}).keys()) <= {"name","coins","fish","berries","boar","rabbit","friends","time","weather","projects"}, str(b)[:300])
-        chk("what she says is shown as text, never as markup", pg.locator("#idaLog img").count() == 0 and not pg.evaluate("()=>window.__pwned") and "<img" in pg.locator("#idaLog").inner_text())
+        chk("what she says is shown as text, never as markup", pg.locator("#idaLog img").count() == 0 and not pg.evaluate("()=>window.__pwned") and "<img" in pg.evaluate("()=>document.querySelector('#idaLog').textContent"))
         inp = pg.locator("#idaIn")
         inp.fill("An oat latte please")
         if c.mobile: c.press(pg.locator("#idaGo"))
@@ -1263,12 +1259,33 @@ def cafe(pw, chk, device):
             inp.fill(""); inp.type("eee wasd"); pg.wait_for_timeout(400)
             chk("typing in the field never acts in the game (E, WASD)", C()["open"] and inp.input_value() == "eee wasd")
             inp.fill("")
-        pg.evaluate("()=>{window.__idaOff=true;}")
+        chk("while she talks the room's chat bar is hidden", not pg.locator("#chatbar").is_visible() and not pg.locator("#chatBtn").is_visible())
+        chk("the field says 'Tell Ida something…' and there is no 'Send' text button", inp.get_attribute("placeholder") == "Tell Ida something…" and "Send" not in pg.locator("#idaGo").inner_text())
+        chk("no AI or Anthropic words in the talk itself", "Anthropic" not in pg.locator("#idaTalk").inner_text() and " AI " not in pg.locator("#idaTalk").inner_text())
+        # her notebook and the info sign
+        c.press(pg.locator("#idaBook"))
+        chk("the notebook sign opens 'Ida's little notebook' with 'Ask her to forget me' inside", wait_text_fn(pg, lambda: C()["view"] == "note" and pg.locator("#idaFor").is_visible(), 4000) and "little notebook" in pg.locator("#idaNote").inner_text(), str(C()))
+        c.press(pg.locator("#idaBack1"))
+        c.press(pg.locator("#idaInfo"))
+        chk("the little green book tells Ida's own story (no tech words there)", wait_text_fn(pg, lambda: C()["view"] == "about", 4000) and "Herbert" in pg.locator("#idaAbout").inner_text() and "Anthropic" not in pg.locator("#idaAbout").inner_text())
+        c.press(pg.locator("#idaHow"))
+        chk("one tap deeper, 'A note on conversations' says plainly that she is an AI and what goes to Anthropic", wait_text_fn(pg, lambda: C()["view"] == "how", 4000) and "AI" in pg.locator("#idaHowV").inner_text() and "Anthropic" in pg.locator("#idaHowV").inner_text())
+        c.press(pg.locator("#idaBack3"))
+        chk("'Back' goes to her story again", wait_text_fn(pg, lambda: C()["view"] == "about", 3000))
+        c.press(pg.locator("#idaBack2"))
+        chk("'Back to Ida' returns to the talk", wait_text_fn(pg, lambda: C()["view"] == "talk" and pg.locator("#idaIn").is_visible(), 4000))
+        # when something goes wrong she says it in her own words, never an error message
+        pg.evaluate("()=>{window.__idaOff='parse';}")
+        inp.fill("Hello again")
+        c.press(pg.locator("#idaGo"))
+        chk("if her answer gets lost she has lost her train of thought (no error message)", wait_text_fn(pg, lambda: "lost my train of thought" in pg.locator("#idaLog").inner_text(), 6000) and "didn't catch" not in pg.locator("#idaLog").inner_text())
+        pg.evaluate("()=>{window.__idaOff='off';}")
         inp.fill("Are you there?")
         c.press(pg.locator("#idaGo"))
-        chk("without the AI key on the server she is out on a break", wait_text_fn(pg, lambda: "out on a break" in pg.locator("#idaLog").inner_text(), 6000))
+        chk("without the AI key on the server she is busy with a big order", wait_text_fn(pg, lambda: "big order" in pg.locator("#idaLog").inner_text(), 6000))
         c.press(pg.locator("#idaX"))
         chk("× closes the talk", wait_text_fn(pg, lambda: not C()["open"], 3000))
+        chk("and the chat bar is back", wait_seen(pg, pg.locator("#chatbar"), 3000))
         c.point(*spot("exit"))
         chk("the door at the bottom leads back to the garden", wait_text_fn(pg, lambda: not C()["room"], 12000), str(C()))
     finally:

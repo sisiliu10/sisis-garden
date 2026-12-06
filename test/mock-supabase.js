@@ -40,7 +40,7 @@ function channel(name,opts){const key=opts&&opts.config&&opts.config.presence&&o
 window.__play={ev:async s=>{(window.__fn=window.__fn||[]).push(...s);return{ok:true};},vote:async(id,o)=>{(window.__votes=window.__votes||[]).push([id,o]);return{ok:true};},
  idea:async t=>{(window.__ideasSent=window.__ideasSent||[]).push(t);return{ok:true};},stats:async()=>window.__playStats||null};
 window.supabase={createClient(){return{
- functions:{invoke:async(name,o)=>{(window.__ai=window.__ai||[]).push(o&&o.body);if(window.__aiReply)return{data:window.__aiReply(o.body),error:null};return{data:null,error:{message:'no function'}};}},auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange(cb){window.__authCb=cb;return{data:{subscription:{unsubscribe(){}}}};},
+ functions:{invoke:async(name,o)=>{(window.__ai=window.__ai||[]).push(o&&o.body);if(window.__aiDelay)await new Promise(r=>setTimeout(r,window.__aiDelay));if(window.__aiReply)return{data:window.__aiReply(o.body),error:null};return{data:null,error:{message:'no function'}};}},auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange(cb){window.__authCb=cb;return{data:{subscription:{unsubscribe(){}}}};},
    signInWithOAuth:async(o)=>{window.__oauth=o;return{data:{url:'https://accounts.example/'+o.provider+'?to='+encodeURIComponent(o.options.redirectTo)},error:null};},
    refreshSession:async(o)=>{window.__refresh=o;const se={user:{id:'uid-oauth',email:'o@x'},refresh_token:'rt2'};window.__session=se;setTimeout(()=>window.__authCb&&window.__authCb('SIGNED_IN',se),0);return{data:{session:se},error:null};},
    stopAutoRefresh(){window.__stopped=true;},

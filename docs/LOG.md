@@ -2,6 +2,26 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nachmittag (Ida wie ein Besuch, kein Chatbot)
+- Sisi (Brief + Mock-up): Gespräch mit Ida soll sich wie ein Cozy Game anfühlen, nicht wie ein Chatbot.
+- Neues Fenster: Papier im dünnen Holzrahmen, Porträt (24x24, Launen happy/warm/laugh/think/cool) mit Klebestreifen,
+  spricht Buchstabe für Buchstabe (Mund bewegt sich), keine „Ida:/You:“-Labels, „Tell Ida something…“, grüner
+  Pixelpfeil statt „Send“. Beim Warten kleine Handlungen („Ida pours herself a cup of tea…“), im Raum hält sie ihren
+  Minztee. Chatleiste des Raums ist ausgeblendet, solange das Fenster offen ist.
+- Keine Fehlermeldungen mehr: ohne KI begrüßt sie dich selbst (erster Besuch / Wiedersehen), sonst „Oh dear, I lost my
+  train of thought…“, „busy with a big order“, „That's enough chatter for one day, dear“.
+- Notizblock „Ida's little notebook“ (ihre Notizen, „Ask her to forget me“ mit zwei Taps). Grünes Buch „Ida's story“
+  als Scrapbook mit Pixel-Stickern (Boot, Kardamom-Schnecke, Minztee, Farn Herbert, Biene, gepresste Blume);
+  „Won't talk about the bees.“ Kleines Herz für Stammgäste (Regular / Good friends / Dear friend, wächst mit Besuchen).
+  „A note on conversations“ einen Tipp tiefer: ehrlich, dass sie eine KI ist und was an Anthropic geht.
+- Sisis Runden: „About Ida“ wirkte wie Datenschutzerklärung im Kostüm -> Geschichte statt Datenliste; eine Pixelgröße
+  für alles (3 CSS-Pixel pro Kunstpixel); keine Emojis/Standard-Icons; keine Zählerei („Your story with Ida has just
+  begun.“); „How Ida works“ -> „A note on conversations“.
+- Desktop: das Fenster wählt seine Breite so, dass seine Kanten keinen Tisch oder Stuhl anschneiden.
+- „Skills ↓“-Knopf oben entfernt (Sisi: kein Habit-Tracker mehr); Tests springen per `__toLower()`.
+- Vera: fix, fix, ship. Später: Idas Kleidung im Raum passt nicht zum Porträt; Desktop-Text etwas klein.
+- Café-Katze und versteckte Kleinigkeiten (Sisi: Ghibli x Animal Crossing) stehen als Nächstes auf dem Board.
+
 ## 6. Dez 2026, Nachmittag (Ida sagte „didn't catch that“)
 - Sisi: Ida antwortet live nur „Ida didn't catch that. Try again?“. Logs: Anthropic antwortete (knapp 4 s, kein Fehler im
   Log), aber ihre JSON-Antwort ließ sich nicht lesen (Fehler „parse“).

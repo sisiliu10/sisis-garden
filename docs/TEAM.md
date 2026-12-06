@@ -91,6 +91,43 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Next steps (ours, small):** Ida serves what you order (a cup appears on your table, cosmetic); she reacts to what you bring (berries -> tart); idle lines without AI when you just walk in.
 - **Needs Sisi:** more characters (forest hermit, a fisher at the pond); a mic button or voice replies (both send data to new services).
 
+### Talking to Ida like a cozy game, not a chatbot — brief: Kim, answered: Bob, Anna (6 Dec)
+- **Kim (from Sisi's brief and mock-up):** Ida should feel like the owner of a café you visit regularly, not an AI
+  assistant. Warm paper in a thin wood frame, a bigger portrait that changes with her mood, her words as speech (no
+  bubbles, no "Ida:"/"You:" labels), "Tell Ida something…", a small arrow instead of "Send", little things she does
+  while she thinks instead of "Ida is thinking", her own greetings for a first and a later visit, an in-character line
+  when the connection fails. "What she remembers" and "Forget me" move into "Ida's little notebook"; the AI note moves
+  behind a small info sign (still accurate: what goes to Anthropic and why). The global chat bar hides while you talk
+  to her. Her personality on the server: habits, opinions, her own way of talking, memories only now and then.
+- **Bob:** Pixel art stays: hard corners, ink outline, hard shadow, Pixelify Sans. Frame in the café's own wood
+  (#b47e50, #8f5f38 grain, #5a3420), paper #f6ead2 like the café wall. Portrait 24x24 game pixels, enlarged by whole
+  numbers (3x, 2x on small phones): head and shoulders, bun, apron strap; moods happy, warm, laugh, think, neutral.
+  Notebook and info sign drawn as small pixel stickers, not stock icons. In the room: while she thinks she lifts a
+  teacup with a wisp of steam instead of the three-dot bubble.
+- **Anna:** Client only, except the prompt in `functions/agents` (redeploy via the dashboard). No new data and no new
+  service: visits and regard already live in her private row `data/users/<uid>/npc/ida`. The notebook shows that row;
+  "Ask her to forget me" empties it as before (two taps). Text only via `textContent`. The typewriter keeps the full
+  line in the DOM (unrevealed letters invisible) so nothing jumps and screen readers read it once. Risk: a broken
+  deploy would stop quiz, books and reports too, so the build is checked by character count before deploying.
+- **Status:** shipped 6 Dec. Server part (character, forgiving reader) deployed first because Ida was broken live. Sisi's
+  rounds on the way: "About Ida" felt like a privacy policy in costume -> her story as a scrapbook with stickers, the AI
+  note one tap deeper as "A note on conversations"; one pixel size for all art; no counting ("Your story with Ida has
+  just begun."). Vera: fix (book icon, small caps, ragged text, three stickers, floating cup, chair sliver), fix (fern,
+  bun, cup), ship.
+- **Later (Vera):** Ida's room sprite and portrait wear different clothes (mustard apron vs green cardigan); desktop text
+  a bit small; table tops peek above the panel on desktop; stickers small in the wide desktop panel.
+
+### Café Moss with a life of its own — idea from Sisi (6 Dec), next after the Ida panel
+- **Sisi:** "a bit like a mix of Studio Ghibli, Animal Crossing and a small enchanted neighbourhood café. Not simply more
+  decoration, but small, partly hidden interactions that give the place a life of its own."
+- **First: a café cat.** It sleeps in a different spot every day (same spot for everyone that day: chosen from the date),
+  you can pet it (purr, a heart, it stretches), and now and then it comes over and sits with you at your table uninvited.
+  No new data, nothing sent anywhere, works in the portal version too. Bob: own pixel cat (no known character), sleeping,
+  stretching, sitting and walking frames. Impact 3, effort 2, decided (Sisi asked).
+- **More small hidden things (Kim's list, pick one at a time):** Herbert the fern on the windowsill grows a leaf each week
+  and perks up when you tap it; steam from your cup draws a tiny shape now and then; the bell on the counter rings and Ida
+  looks up; rain on the window when it rains in Munich (already there) gets a cat watching it.
+
 ### Garden behind the sign-in card — brief: Kim, answered: Bob, Anna (6 Dec)
 - **Kim:** A new visitor on the website sees only a blue screen with a sign-in box: nothing says "cozy pixel garden". The
   first screen should show what you sign up for. Smallest version: the real garden as a still picture behind the card,
