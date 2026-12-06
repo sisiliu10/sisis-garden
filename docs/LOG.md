@@ -2,6 +2,23 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, später Abend (Café Ida ohne Box, gemähter Rasen wie normal)
+- Sisi: „cafe sieht nicht gut aus“ und dann „will nicht dass in so einer box haben“. Das Café füllt jetzt den ganzen
+  Bildschirm, ohne Rahmen und ohne dunkle Stufen: cremefarbene Wand mit salbeigrüner Täfelung, warmer Holzboden,
+  Tresen mit „CAFE IDA“-Schild, Teppich, Bücherregal, Radio, Pflanzen. Außerhalb des begehbaren Teils geht das Café als
+  Kulisse weiter: weitere Fenster, unter jedem eine Leseecke (Teppich, Sessel, Tischchen, Stehlampe, große Pflanze).
+  Auf hohen Handy-Bildschirmen: kurze Holzdecke, kleine Bogenfenster, großes Schild „CAFE IDA“, zwei Bilder. Abends
+  leuchten die Lampen, tagsüber fast nicht. Kleiderständer entfernt, Radio höher, Wimpelkette 4 px höher.
+- Begehbarer Bereich unverändert, nur Kulisse. Nichts wird vom Bildschirmrand oder den Knöpfen angeschnitten
+  (was nicht passt, wird nicht gezeichnet).
+- Rasen (Sisi: „es sollte nicht zu diesem glatt werden, der Ist-Zustand ist schon perfekt“): gemähte Felder zeigen jetzt
+  einfach wieder den normalen Rasen, keine hellen und dunklen Streifen mehr.
+- Vera: Runde 1 „fix“ (Desktop zu verstreut, Requisiten am Rand angeschnitten), Runde 2 „ship“. LATER: grüne Fußmatte
+  an der Tür mit Kontur und Fransen, „CAFE IDA“ steht zweimal, Tasse auf dem Tischchen sitzt nicht ganz auf,
+  1920 px breit prüfen.
+- Offen: Eiswagen. Ein Eiswagen (Stand) ist schon im Shop (350 Münzen, Garten); Sisis Antwort steht aus, ob sie
+  einen fahrbaren Eiswagen meint.
+
 ## 6. Dez 2026, Abend (Rasen und Rasenmäher)
 - Sisi: „Rasen mähen, wenn man länger nicht in seinem Garten war … irgendwann so hoch, dass der Avatar zur Hälfte bedeckt
   ist.“ Gebaut (`10-lawn.js`): der Rasen wächst nur, solange man weg ist (Pausen unter 6 Stunden zählen nicht), 1 Tag

@@ -35,7 +35,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill),
-  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; see below).
+  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; the room fills the whole screen, never a framed box, and the
+  scenery beyond the walkable part stays calm: a reading nook under each window (Sisi, 6 Dec 2026); see below).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
@@ -46,7 +47,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   a visitor, daily prices from the date), then kitchen recipes.
 - Lawn and mower (`10-lawn.js`, Sisi 6 Dec 2026): the lawn grows only while you're away (1/2/4/7 days: tufts, weeds,
   knee-high with flowers, half your height), summed until you mow. A grid of 8 px cells (LAWN), each grown, regrowing or
-  mown (light/dark stripe); your own public row `gardens/<uid>/x/lawn`. One cached layer (`lwRedraw`), grass in front of
+  mown (looks like the normal lawn again, no stripes: Sisi, 6 Dec); your own public row `gardens/<uid>/x/lawn`. One cached layer (`lwRedraw`), grass in front of
   feet drawn over avatars (`lawnFront`). Mower at MOWER0 by the cottage: tap to take, walk to mow, tap to let go.
 - Magic potions (`10-potion.js`, Sisi 6 Dec 2026): bought in the shop (group 'Potions', `pot:` in `SHOP`), drunk at once,
   2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`

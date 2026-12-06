@@ -106,7 +106,7 @@ function lwRedraw(m){
     for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++)lwMask[i+j*LAWN.nx]=lwGrows(LAWN.x0+i*LAWN.c+4,LAWN.y0+j*LAWN.c+4)?1:2;}
   const put=(x,y,w,h,c)=>{lwX.fillStyle=c;lwX.fillRect(x-LAWN.x0,y-LAWN.y0+LAWN.top,w,h);};
   for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++){const k=i+j*LAWN.nx;if(lwMask[k]!==1)continue;const v=m.c[k];
-    if(v>=2){lwX.globalAlpha=1;put(LAWN.x0+i*LAWN.c,LAWN.y0+j*LAWN.c,LAWN.c,LAWN.c,v===2?'#8fd17c':'#6fb85f');lwX.globalAlpha=1;lwEmpty=false;}}   // a mown stripe
+    }   // mown cells simply show the normal lawn again (Sisi, 6 Dec 2026: no flat stripes, the plain lawn is perfect)
   // the grown grass: a darker meadow floor first, then the tufts row by row (lower rows in front)
   for(let j=0;j<LAWN.ny;j++)for(let i=i0;i<=i1;i++){const k=i+j*LAWN.nx;if(lwMask[k]!==1||m.c[k]>=2)continue;const h=lwCellH(m,k);if(!h)continue;
     lwX.globalAlpha=Math.min(.55,.15+h*.04);put(LAWN.x0+i*LAWN.c,LAWN.y0+j*LAWN.c,LAWN.c,LAWN.c,'#4f9a42');lwX.globalAlpha=1;}
