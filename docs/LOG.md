@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nacht (Hochbeet statt Zaun, Idas alter Ton)
+- Sisi: „Beet zu nah am Teich und sieht nicht schön aus mit dem Zaun“. Sie wählte: kein Zaun. Jetzt ein Hochbeet mit
+  Holzrand (dunkle Kontur, helle hintere Planke, vordere Planke), sechs Parzellen voller Pflanzen, ein kleines Schild mit
+  Karotte am Pflock links daneben, mehr Gras bis zum Teich (Beet y 462 bis 497, vorher bis 503). Schnee liegt im Winter in
+  Klumpen auf den Planken und der Kiste. Vera Runde 1 „fix“ (Schild klebte am Beet, Schnee als weiße Linie), Runde 2 „ship“. LATER: Schneebuckel auf der
+  dunklen Oberkante, ein Schneepixel an der Kiste, frostige Blätter im Winter.
+- Sisi: „mach Idas Charakter so wie vorher“ (gemeint: wie sie redet). Die strenge Menü-Regel („Your menu, and nothing
+  else … if they ask for something that is not on it, say so kindly …“) ist raus, das Extra-Brötchen für Müde wieder ein
+  „bun“. Speisekarte und Name bleiben. Edge Function `agents` per Suchen/Ersetzen im Dashboard neu deployt.
+
 ## 6. Dez 2026, Nacht (Café Ida, Schritt 1: gemütlicher, Ecken statt Halle)
 - Sisi: „wirkt eher wie eine große, leere Spielhalle … cozy, lived-in, slightly whimsical (Stardew, Ghibli, Pariser
   Nachbarschaftscafé)“, weniger symmetrisch, rund 30 % weniger Lauffläche, eigene Bereiche. Gebaut:

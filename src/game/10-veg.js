@@ -1,6 +1,7 @@
 /* ================= the vegetable patch (Sisi, 6 Dec 2026) =================
-   Six plots in the lower garden, left of the path, behind a white wooden fence with a carrot sign (Sisi, 6 Dec 2026,
-   from her picture: a fenced bed full of carrots), each plot full of its crop, two rows of it. Tap an empty plot: pick a seed (it costs a few coins) and it
+   Six plots in one raised wooden bed in the lower garden, left of the path, a little carrot sign on a stake beside it
+   (Sisi, 6 Dec 2026: first a white fence from her picture, then "no fence, further from the pond"), each plot full of
+   its crop, two rows of it. Tap an empty plot: pick a seed (it costs a few coins) and it
    grows in real time, from a minute for a radish to hours for a pumpkin (stepped like Sunflower Land, Sisi's wish).
    Tap it when it's ripe: it goes into your vegetable crate next to the patch. Visitors see your patch, but only you plant
    and harvest. Step 2 sells the crate's vegetables at a market stall, step 3 cooks them in the kitchen.
@@ -36,9 +37,9 @@ function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,
 function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=13;c.height=11;const x=c.getContext('2d');
   vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,6,9);c.style.width='39px';c.style.height='33px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 
-// the patch: a white fence on three sides (open at the front, where you stand), two rows of three plots, the carrot sign
-// hung on the back fence, the crate outside the fence on the right (above the grill)
-const VPLOTS=[[20,479],[44,479],[68,479],[20,495],[44,495],[68,495]],VPATCH={x0:6,y0:469,x1:81,y1:503},VCRATE={x:98,y:474};   // a way stays open between the fence and the grill
+// the patch: a raised bed with a wooden rim (no fence, Sisi), two rows of three plots, a carrot sign on a stake at its
+// left, the crate on the right (above the grill); a way stays open between the bed and the grill
+const VPLOTS=[[26,472],[48,472],[70,472],[26,487],[48,487],[70,487]],VPATCH={x0:14,y0:462,x1:84,y1:497},VCRATE={x:98,y:474},VSIGN={x:5,y:500};   // grass shows between the sign and the bed (Vera)
 // where the copies of a crop stand in its plot (dx, dy of their feet): small crops two rows of three, big ones three
 const VLAY={big:[[-6,-1],[6,-1],[0,5]],row:[[-7,4],[0,4],[7,4]],small:[[-7,-2],[0,-2],[7,-2],[-7,5],[0,5],[7,5]]};
 const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':k==='tomato'?'row':'small'];
@@ -69,13 +70,16 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 
 /* ---- drawing: the soil lies flat on the grass (drawn under everything), each plot's crop stands up and is sorted by depth ---- */
 function drawVegSoil(){
-  const P=VPATCH,x0=P.x0+2,y0=P.y0+1,w=P.x1-P.x0-4,h=P.y1-P.y0-1;
-  R(x0-1,y0+2,w+2,h,'#5f9a50');   // its shadow on the grass
-  R(x0,y0,w,h,'#6a3f27');R(x0+1,y0+h,w-2,1,'#6a3f27');
-  [[8,0],[28,1],[52,0],[64,1]].forEach(([dx,k])=>{R(x0+dx,y0+h+1,5+k*2,1,'#7a4a2f');});   // a little soil spills onto the grass at the front
-  VPLOTS.forEach(([cx,cy])=>{const a=cx-11,b=cy-6;R(a,b,22,13,'#8f5a38');R(a,b,22,1,'#a8714a');R(a,cy-2,22,1,'#76482d');R(a,cy+5,22,1,'#76482d');});   // tilled, a furrow under each row
-  if(winterOn())VPLOTS.forEach(([cx,cy])=>{R(cx-11,cy-6,22,1,SNW.b);});
+  const P=VPATCH,x0=P.x0,y0=P.y0,w=P.x1-P.x0,h=P.y1-P.y0;
+  R(x0+2,y0+3,w,h,'#5f9a50');   // its shadow on the grass, falling right and down like the crate's
+  R(x0,y0,w,h,'#2a2430');R(x0+1,y0+1,w-2,h-6,'#6a3f27');   // the rim: dark outline, soil inside
+  R(x0+1,y0+1,w-2,2,'#b07a4a');R(x0+1,y0+1,w-2,1,'#c99a6a');R(x0+1,y0+1,2,h-6,'#a8744a');R(x0+w-3,y0+1,2,h-6,'#8f5f38');   // the back and side planks, lit from above
+  R(x0+1,y0+h-5,w-2,4,'#8f5f38');R(x0+1,y0+h-5,w-2,1,'#b07a4a');R(x0+1,y0+h-2,w-2,1,'#6a3f27');for(let x=x0+12;x<x0+w-4;x+=18)R(x,y0+h-4,1,3,'#6a3f27');   // the front plank
+  VPLOTS.forEach(([cx,cy])=>{const a=cx-10,b=cy-6;R(a,b,21,13,'#8f5a38');R(a,b,21,1,'#a8714a');R(a,cy-2,21,1,'#76482d');R(a,cy+5,21,1,'#76482d');});   // tilled, a furrow under each row
+  if(winterOn()){vgSnow(x0+1,y0+1,w-2);vgSnow(x0+1,y0+h-5,w-2);}
 }
+// snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
+function vgSnow(x,y,w){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#c9d4e0');}}
 function vgPlant1(k,p,px,py){
   if(p<.15){R(px-2,py,5,1,'#76482d');R(px-1,py-1,3,1,'#b07a50');return;}   // just sown: a little mound, lit on top
   if(p<.5){R(px,py-3,1,3,'#4f9e43');R(px-1,py-4,1,1,'#8fd17c');R(px+1,py-3,1,1,'#8fd17c');return;}   // a sprout
@@ -84,47 +88,36 @@ function vgPlant1(k,p,px,py){
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
-  const tx=i===0?cx-8:cx+9;   // (not over the sign on the fence)
-  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-10,1,1,'#fff6c8');R(tx-1,cy-9,3,1,'#fff6c8');R(tx,cy-8,1,1,'#fff6c8');}   // a little twinkle: ready
+  const tx=cx+8;
+  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-7,1,1,'#fff6c8');R(tx-1,cy-6,3,1,'#fff6c8');R(tx,cy-5,1,1,'#fff6c8');}   // a little twinkle inside the plot: ready
 }
-// the fence: white-washed posts with a cut wooden top, two rails between them (Bob, from Sisi's picture)
-function vgPost(x,y){const sn=winterOn();
-  R(x-2,y,6,1,'#5f9a50');R(x-2,y-11,5,11,'#2a2430');R(x-1,y-10,3,9,'#eeecf3');R(x+1,y-9,1,8,'#c9c4d6');R(x-1,y-10,3,1,sn?SNW.hi:'#d8b878');R(x-1,y-9,2,1,'#b8925a');
-  R(x-1,y-5,1,1,'#d4d0de');R(x-1,y-2,3,1,'#b8a890');}
-function vgRail(xa,xb,y){[8,4].forEach(hh=>{R(xa,y-hh-1,xb-xa,1,'#2a2430');R(xa,y-hh,xb-xa,2,'#eeecf3');R(xa,y-hh+1,xb-xa,1,'#c9c4d6');R(xa,y-hh+2,xb-xa,1,'#2a2430');});
-  if(winterOn())R(xa,y-9,xb-xa,1,SNW.hi);}
-function drawVegBack(){const P=VPATCH,xs=[P.x0,P.x0+19,P.x0+38,P.x0+56,P.x1];
-  for(let k=0;k<xs.length-1;k++)vgRail(xs[k]+2,xs[k+1]-2,P.y0);xs.forEach(x=>vgPost(x,P.y0));drawVegSign(P.x0+10,P.y0-10);}
-function drawVegSide(x){const P=VPATCH,ys=[P.y0,P.y0+17,P.y1];
-  R(x-2,P.y0-9,5,P.y1-P.y0-4,'#2a2430');R(x-1,P.y0-9,3,P.y1-P.y0-4,'#eeecf3');R(x+1,P.y0-9,1,P.y1-P.y0-4,'#c9c4d6');   // the rails going back, seen from above
-  ys.slice(1).forEach(y=>vgPost(x,y));}
-// the sign: a little white board with a carrot painted on it, hung on the back fence (x, y: its top left corner)
-function drawVegSign(x,y){R(x+4,y-2,1,2,'#2a2430');R(x+10,y-2,1,2,'#2a2430');R(x+4,y-3,7,1,'#2a2430');   // the string over the rail
-  R(x,y,15,12,'#2a2430');R(x+1,y+1,13,10,'#eeecf3');R(x+2,y+2,11,8,'#e9dcc0');R(x+13,y+1,1,10,'#c9c4d6');R(x+1,y+1,13,1,winterOn()?SNW.hi:'#ffffff');
-  vegArt((a,b,c)=>R(a,b,1,1,c),'carrot',x+7,y+9);}
+// the sign: a little board on a stake with a carrot painted on it, stuck in the grass beside the bed
+function drawVegSign(){const {x,y}=VSIGN;R(x-1,y,4,1,'#5f9a50');R(x,y-8,2,8,'#2a2430');R(x+1,y-8,1,7,'#a8744a');
+  R(x-4,y-17,11,10,'#2a2430');R(x-3,y-16,9,8,'#e9dcc0');R(x-3,y-16,9,1,winterOn()?SNW.hi:'#f6ecd4');R(x+5,y-16,1,8,'#c9b48e');
+  R(x+1,y-14,1,1,'#4f9e43');R(x-1,y-15,1,2,'#8fd17c');R(x+2,y-15,1,2,'#8fd17c');R(x,y-13,2,1,'#f39a1e');R(x,y-12,2,1,'#f39a1e');R(x,y-11,1,1,'#f39a1e');}   // a carrot
 // a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
   if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
   const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
-  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-13:cy-18)+OY-camR)*S-h)+'px';
+  vgTag.style.left=Math.round(clamp((OX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-6:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
 function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   R(x-6,y-1,13,2,'#5f9a50');   // shadow
   // what's inside sits in the top of the crate: up to three, the ones you have most of
   VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,3).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-4+i*3;
     R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
-  R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,winterOn()?SNW.b:'#a8714a');R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
+  R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,'#a8714a');if(winterOn())vgSnow(x-6,y-8,12);R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
 }
-function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate()},{y:P.y0,d:drawVegBack},{y:P.y1,d:()=>drawVegSide(P.x0)},{y:P.y1,d:()=>drawVegSide(P.x1)}];
+function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate()},{y:VSIGN.y,d:drawVegSign}];
   here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
 
 /* ---- tapping ---- */
 // the whole patch is tappable: each plot owns its cell, and the top row also the space where its crops stand up
 const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-10||y>VPATCH.y1+2)return -1;
-  return clamp(Math.round((x-VPLOTS[0][0])/24),0,2)+(y<487?0:3);};
-// the fenced bed and the crate stand in the way (you plant from the open front)
-const vegBlocked=(x,y)=>(Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2)||(x>VPATCH.x0-1&&x<VPATCH.x1+1&&y>VPATCH.y0-2&&y<VPATCH.y1+1);
+  return clamp(Math.round((x-VPLOTS[0][0])/22),0,2)+(y<480?0:3);};
+// the bed, the crate and the sign stand in the way (you plant from the front)
+const vegBlocked=(x,y)=>(Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2)||(x>VPATCH.x0-1&&x<VPATCH.x1+1&&y>VPATCH.y0-1&&y<VPATCH.y1+1)||(Math.abs(x-VSIGN.x-.5)<2&&Math.abs(y-VSIGN.y)<2);
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
