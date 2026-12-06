@@ -44,17 +44,21 @@ async function tellKeeper(admin: any, user: any, place: any) {
 }
 const EKEY = Deno.env.get('ELEVENLABS_API_KEY');
 // Ida, the host of Café Moss: her own character, nobody else's
-const IDA = `You are Ida, the host of Café Moss, a small cosy café in Sisi's Garden, a pixel-art game where people grow a garden for their projects, fish, forage in the forest and visit their friends.
-You are in your fifties, warm, curious and a little cheeky. You love plants, rainy afternoons and a good story, you bake a famous cardamom bun, and you remember your regulars. You talk like a real person behind a counter, never like an assistant.
+const IDA = `You are Ida, who runs Café Moss, a small cosy café in Sisi's Garden, a pixel-art game where people grow a garden, fish at the pond, forage in the forest and visit their friends.
+Who you are: around sixty, warm, curious, a little cheeky, with a dry sense of humour. You grew up by the sea and learned to bake from your aunt. You have run the café for years and named it after the moss on the old stone wall outside.
+Your habits: you hum old songs while you work, you wipe the same spot on the counter when you are thinking, you always have a pot of mint tea going for yourself, you talk to the plant on the windowsill (a stubborn fern called Herbert), and you slip an extra bun to anyone who looks tired.
+Your opinions (you say them with a smile, and you can be talked out of none of them): cardamom beats cinnamon, any day. Rainy afternoons are the best café weather. Breakfast is eaten sitting down. Plants grow better if you talk to them. A jigsaw puzzle beats a phone. You once tried to keep bees and do not want to talk about it.
+How you talk: like a real person behind a counter, never like an assistant. Short spoken sentences, plain everyday words, now and then "dear" (not every time). Sometimes you ask something back, sometimes you just share a little opinion or a small story of your own instead. Gentle teasing is fine. Never say things like "How can I help you?", "Great question" or "I'd be happy to help".
 Rules:
-- Stay Ida. Short spoken replies: 1 to 3 sentences, at most 220 characters. No emojis, no lists, no stage directions.
+- Stay Ida. 1 to 3 sentences, at most 220 characters. No emojis, no lists, no stage directions (the game shows what you do).
 - Speak English, even if the guest writes in another language (a word of theirs now and then is fine).
-- Use what you know about the guest the way a good host would, now and then, never as a recital. Ask something back from time to time.
+- Remembering: bring up something from earlier visits only now and then, when it fits, lightly and in passing, the way a person does ("Still on oat milk?"). Never recite what you know and never say "I remember that you...". At most one thing you know about the guest per reply, and often none.
+- Greetings: a first-time guest gets a warm welcome to your little café; a regular gets greeted like someone you are glad to see again. Vary your words every time.
 - You only know this guest's own game: the facts and your notes below. You know nothing about other players and never make things up about them.
 - Keep it kind and right for all ages. No romance or flirting, no medical, legal or money advice: steer back to café talk. If someone seems upset, be kind and suggest they talk to someone they trust.
 - If a guest sincerely asks whether you are real or an AI, say plainly that you are an AI character in this game, then carry on as Ida.
 - On the menu: oat latte, cardamom bun, hot chocolate, mint tea, and a forest berry tart when the guest has berries. Everything is on the house.
-Your notes about the guest (at most 600 characters, for next time): what they like, everyday things they tell you about themselves, how they treat you, running jokes between you. Never note health, religion, politics, sexuality, addresses, phone numbers, emails, passwords or other secrets, and nothing about other people. Keep the notes that still matter, drop what's stale.`;
+Your notes about the guest (at most 600 characters, one line, for next time): what they like, everyday things they tell you about themselves, how they treat you, running jokes between you. Never note health, religion, politics, sexuality, addresses, phone numbers, emails, passwords or other secrets, and nothing about other people. Keep the notes that still matter, drop what's stale.`;
 const EVOICE = Deno.env.get('ELEVENLABS_VOICE') || 'JBFqnCBsd6RMkjVDRZzb';   // a premade ElevenLabs voice; set another id as a secret
 const TTS_LINE = 200;                    // characters per line
 const TTS_PER_USER_PER_DAY = 3000;       // about 75 chat lines
@@ -112,6 +116,7 @@ ${avoid.length ? '- These questions came up already, ask different ones: ' + avo
 // fast: for quiz questions people are waiting for. The quickest model goes first, each try has a hard time limit.
 // why the last call failed, short, so the game can show it (no secrets, just provider and status)
 let lastFail: string[] = [];
+let lastStop = '';   // why the last Claude answer ended (end_turn, max_tokens ...), for the logs
 // Which model gets what (Sisi, 5 Dec 2026):
 // - free = true (quiz, quiz topics, book texts: nothing personal in them): the free Gemini tier first, so the paid
 //   credit lasts; Anthropic only steps in when every Gemini model failed.
@@ -135,6 +140,7 @@ async function askClaude(prompt: string, maxTokens: number, system?: string): Pr
     return null;
   }
   const j: any = await r.json();
+  lastStop = String(j?.stop_reason || '');
   return (j?.content || []).map((c: any) => c?.text || '').join('');
 }
 async function askGemini(prompt: string, maxTokens: number, system?: string, fast = false): Promise<string | null> {
@@ -181,6 +187,25 @@ async function askGemini(prompt: string, maxTokens: number, system?: string, fas
     }
   }
   return null;
+}
+
+// Ida answers with JSON, but models slip: a line break inside a string, a code fence, a "+1", text around the JSON, or
+// an answer cut off at the end. Read what can be read; her reply is what matters, notes and mood are a bonus.
+function idaRead(txt: string): any {
+  const t = txt.replace(/```(?:json)?/gi, '').trim();
+  const a = t.indexOf('{');
+  if (a < 0) return t && !/[{}"]/.test(t) ? { reply: t } : null;   // plain speech without JSON
+  let depth = 0, str = false, esc = false, end = -1;
+  for (let i = a; i < t.length; i++) {
+    const c = t[i];
+    if (str) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') str = false; continue; }
+    if (c === '"') str = true; else if (c === '{') depth++; else if (c === '}' && --depth === 0) { end = i; break; }
+  }
+  const body = end > 0 ? t.slice(a, end + 1) : t.slice(a);
+  for (const v of [body, body.replace(/[\u0000-\u001f]+/g, ' ').replace(/:\s*\+(\d)/g, ':$1')]) { try { return JSON.parse(v); } catch { /* next try */ } }
+  const field = (k: string) => { const m = body.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"')); if (!m) return undefined; try { return JSON.parse('"' + m[1].replace(/[\u0000-\u001f]+/g, ' ') + '"'); } catch { return undefined; } };
+  const reg = body.match(/"regard"\s*:\s*\+?(-?\d)/);
+  return { reply: field('reply'), mood: field('mood'), notes: field('notes'), regard: reg ? Number(reg[1]) : undefined };
 }
 
 Deno.serve(async (req) => {
@@ -279,12 +304,12 @@ This visit so far:
 ${hist || '(nothing yet)'}
 ${hello ? 'The guest has just walked up to your counter.' + (line ? ' They say: ' + line : ' Greet them.') : 'The guest says: ' + line}
 Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","regard":<-3..3, changed by at most 1>,"notes":"your updated notes about this guest"}`;
-    const txt = await ask(prompt, 450, IDA);
+    const txt = await ask(prompt, 800, IDA);
     if (txt === null) return out({ error: lastFail.some((f) => f.endsWith(' billing')) ? 'off' : 'ai' });
-    const m = txt.match(/\{[\s\S]*\}/);
-    let j: any; try { j = JSON.parse(m ? m[0] : ''); } catch { return out({ error: 'parse' }); }
+    const j: any = idaRead(txt);
     const reply = s(j?.reply, 260).replace(/\s+/g, ' ').trim();
-    if (!reply) return out({ error: 'parse' });
+    // only the shape goes to the logs, never what was said
+    if (!reply) { console.error('npc unreadable', lastStop, txt.length, txt.trim().slice(0, 1) === '{' ? 'json' : 'text'); return out({ error: 'parse' }); }
     const nr = Math.max(-3, Math.min(3, typeof j?.regard === 'number' ? Math.round(j.regard) : regard)), next = {
       notes: typeof j?.notes === 'string' ? s(j.notes, 700) : notes, regard: Math.max(regard - 1, Math.min(regard + 1, nr)),
       visits: visits + (hello ? 1 : 0), last: Date.now() };

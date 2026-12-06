@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Nachmittag (Ida sagte „didn't catch that“)
+- Sisi: Ida antwortet live nur „Ida didn't catch that. Try again?“. Logs: Anthropic antwortete (knapp 4 s, kein Fehler im
+  Log), aber ihre JSON-Antwort ließ sich nicht lesen (Fehler „parse“).
+- Fix in `functions/agents`: `idaRead` liest ihre Antwort nachsichtig (Codeblöcke, Zeilenumbrüche in Texten, „+1“, Text
+  um das JSON, abgeschnittene Antworten; die Antwort zählt, Notizen und Stimmung sind Bonus). 800 statt 450 Tokens.
+  Bleibt es unlesbar, steht nur die Form im Log („npc unreadable“, Stop-Grund, Länge), nie der Inhalt.
+- Ida hat mehr eigenen Charakter (Sisis Wunsch): Gewohnheiten (summt, Pfefferminztee, Farn Herbert), Meinungen
+  (Kardamom statt Zimt, Regennachmittage), eigene Art zu reden, Erinnerungen nur ab und zu und beiläufig.
+- Per Dashboard deployt (ganzer esbuild-Build, eine Zeile); im Editor Zahl der `}`, `)` und `"` gegen den Build geprüft.
+
 ## 6. Dez 2026, Mittag (Passwort-Login)
 - Sisi: „can u also do it so that everyone can set up a password, so I don't have to go through my email in order to be able to log in?“
 - Login-Seite: unter der E-Mail ein Passwortfeld („Password, if you set one“). Leer: wie bisher der Code per E-Mail („Send login email“);
