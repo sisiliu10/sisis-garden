@@ -540,22 +540,35 @@ def chat_and_panels(pw, chk, device):
         pg.mouse.click(box["x"] + (rx + 190) * sc, box["y"] + (ry + 40) * sc); pg.wait_for_timeout(3500)
         chk("the wardrobe opens the outfit editor", seen(pg.get_by_role("heading", name=re.compile("wardrobe", re.I))) and
             seen(c.btn("✦ Surprise me")))
-        # the fur coat: under Clothes, one tap and the figure in the mirror wears it
+        # Clothes has four drawers (tops, bottoms, shoes, coats), one tap each, no scrolling through everything
         c.press(pg.get_by_role("tab", name="Clothes")); pg.wait_for_timeout(400)
-        coat = pg.locator('button.witem[aria-label="Fur coat"]')
-        if coat.count(): coat.scroll_into_view_if_needed(); c.press(coat); pg.wait_for_timeout(400)
-        chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
-        # tops come in cuts, not only colours; tall black boots; a bobble hat under Accessories
+        drawers = [t for t in ("Tops", "Bottoms", "Shoes", "Coats") if seen(pg.get_by_role("tab", name=t, exact=True))]
+        chk("Clothes opens four drawers: tops, bottoms, shoes and coats", len(drawers) == 4, str(drawers))
+        # tops come in cuts, not only colours, hanging on a rail, with the colour right under them
         hood = pg.locator('button.witem[aria-label="Hoodie"]')
-        if hood.count(): hood.scroll_into_view_if_needed(); c.press(hood); pg.wait_for_timeout(400)
+        if hood.count(): c.press(hood); pg.wait_for_timeout(400)
         cuts = pg.locator(".wrail button.witem").count()
         chk("tops come in different cuts (hoodie, stripes, tank top ...) with the colour picked separately",
-            cuts >= 8 and "on" in (hood.get_attribute("class") or "") and seen(pg.get_by_text("TOP COLOUR", exact=False)), str(cuts))
-        chk("Y2K pieces: a star cami among the tops and a shrug among the coats",
-            pg.locator('button.witem[aria-label="Star cami"]').count() == 1 and pg.locator('button.witem[aria-label="Shrug"]').count() == 1)
-        boots = pg.locator('button.witem[aria-label="Tall boots"]')
-        if boots.count(): boots.scroll_into_view_if_needed(); c.press(boots); pg.wait_for_timeout(400)
-        chk("tall black boots to put on", boots.count() == 1 and "on" in (boots.get_attribute("class") or ""))
+            cuts >= 8 and "on" in (hood.get_attribute("class") or "") and seen(pg.locator(".wcol").get_by_text("Colour", exact=True)), str(cuts))
+        chk("Y2K top: a star cami on the rail", pg.locator('button.witem[aria-label="Star cami"]').count() == 1)
+        # bottoms hang as garments now (not cut-outs of the figure): pick the dress
+        c.press(pg.get_by_role("tab", name="Bottoms", exact=True)); pg.wait_for_timeout(400)
+        dress = pg.locator('.wrail button.witem[aria-label="Dress"]')
+        if dress.count(): c.press(dress); pg.wait_for_timeout(400)
+        chk("the dress hangs on the rail and goes on with one tap", dress.count() == 1 and "on" in (dress.get_attribute("class") or ""))
+        # the fur coat: under Coats, one tap and the figure in the mirror wears it
+        c.press(pg.get_by_role("tab", name="Coats", exact=True)); pg.wait_for_timeout(400)
+        coat = pg.locator('button.witem[aria-label="Fur coat"]')
+        if coat.count(): c.press(coat); pg.wait_for_timeout(400)
+        chk("the wardrobe has a fur coat to put on", coat.count() == 1 and "on" in (coat.get_attribute("class") or ""))
+        chk("Y2K coat: a shrug next to it", pg.locator('button.witem[aria-label="Shrug"]').count() == 1)
+        # shoes stand in pairs on a shelf
+        c.press(pg.get_by_role("tab", name="Shoes", exact=True)); pg.wait_for_timeout(400)
+        boots = pg.locator('.wshelf button.witem[aria-label="Tall boots"]')
+        if boots.count(): c.press(boots); pg.wait_for_timeout(400)
+        chk("tall black boots to put on, from the shoe shelf", boots.count() == 1 and "on" in (boots.get_attribute("class") or ""))
+        chk("the panel needs no scrolling on this screen: Ready is in view", pg.evaluate(
+            "()=>{const b=document.getElementById('done').getBoundingClientRect();return b.bottom<=innerHeight&&b.top>=0}"))
         c.press(pg.get_by_role("tab", name="Accessories")); pg.wait_for_timeout(400)
         bob = pg.locator('button.witem[aria-label="Bobble hat"]')
         if bob.count(): bob.scroll_into_view_if_needed(); c.press(bob); pg.wait_for_timeout(400)

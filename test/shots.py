@@ -14,6 +14,10 @@ MOCK = open(R + '/test/mock-supabase.js').read()
 CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
 open(TMP + '/config.js', 'w').write(CFG)  # file:// pages can't be routed, so the mock config sits next to the page
 h = open(R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+# Google Fonts can't be reached here: the game's own font files (the CrazyGames build bundles them) stand in, so text looks real
+FF = ''.join('@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-%d-normal.woff2) format("woff2");font-weight:%d}' % (w, w) for w in (400, 500, 600, 700))
+FF += '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2")}'
+h = h.replace('</head>', '<style>' + FF + '</style></head>', 1)
 open(TMP + '/index.html', 'w').write(h.replace(a, "window.__t={ev:(s)=>eval(s)};" + a))
 for f in ('fonts',):
     if not os.path.exists(TMP + '/' + f): os.symlink(R + '/' + f, TMP + '/' + f)
@@ -32,6 +36,8 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('island', ["enterIsland()"], 3.5),
     ('worldmap', ["openWorldMap()"], 1.0),
     ('wardrobe', ["openCreator(true)"], 1.0),
+    ('clothes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='tops';buildCreator()"], 1.0),
+    ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 async def shoot(b, vp, touch, name, steps, wait):
     c = await b.new_context(viewport=vp, has_touch=touch, is_mobile=touch, device_scale_factor=1)

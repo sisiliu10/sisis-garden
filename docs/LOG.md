@@ -19,6 +19,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Blind-Test `potions` (Handy und Computer): Regal, zwei Taps, sofort trinken, Riese füllt den Platz über dem Kopf, Presence, neuer Trank ersetzt den alten, nach 2 Minuten vorbei.
 - Später: Shop-× liegt beim Scrollen auf der ersten Karte, Pferd im Stand etwas lebendiger, drinnen ein Hinweis, dass Riese und Pferd draußen warten, eigene Flaschenform im Chip.
 
+## 6. Dez 2026, Vormittag (Garderobe neu)
+- Sisi: „überlege wie du das ansprechender gestalten kannst“ (Screenshot der Kleidung-Seite), dann „jo“.
+- Kleidung hat vier Schubladen-Tabs (Tops, Bottoms, Shoes, Coats) mit kleinen Pixel-Icons; Oberteile, Hosen und Mäntel
+  hängen auf Bügeln an Kleiderstangen, Schuhe stehen auf einem Brett. Eigene Bilder 16 x 18 (3-fach), Schuhe 16 x 11.
+- Der Kasten ist in jeder Schublade gleich hoch, das Panel springt nicht mehr. Auswahl: Teil hebt sich 3 px, grünes Namensschild.
+- „Duck slippers“ heißen jetzt „Slippers“ (eine Zeile). Accessoires-Fächer: Namen 12 px in einer Zeile, damit „Ready“ auf dem Handy sichtbar bleibt.
+- Vera: drei Runden, dann „ship“. Für später: Shrug kontrastreicher, Flip-Flops, Pelzmantel weniger kastig.
+- `test/shots.py` lädt die eigenen Schriftdateien (Google Fonts ist im Test nicht erreichbar); neue Orte `clothes`, `shoes`.
+
 ## 6. Dez 2026, Vormittag (Winter: Wiese bleibt grün)
 - Sisi: Die Schneedecke auf der Wiese „doesn't look that good“, Schnee nur auf den Hecken im Hintergrund, die Wiese bleibt grün.
 - `drawBG`: Im Dezember bleiben Schneekappen auf den Hecken, Schnee auf den Bergen und dem Dach und der leichte Schneefall.
