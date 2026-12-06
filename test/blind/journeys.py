@@ -1263,10 +1263,10 @@ def cafe(pw, chk, device):
 
 
 def winter(pw, chk, device):
-    # December: a blanket of snow on the lawn (no loose patches: they read as clouds, Sisi 5 Dec), snow on the hedges and
-    # the cottage roof, a light snowfall, and plant names in dark letters so they stay readable on the white
+    # December: snow only on the hedges along the back of the garden, on the mountains and the cottage roof, and a light
+    # snowfall; the lawn stays green and the plant names keep their colour (Sisi, 6 Dec 2026: the white lawn didn't look good)
     clip = dict(x=20, y=430, width=340, height=260)
-    white, moving = {}, {}
+    white, hedge, moving = {}, {}, {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
         # daylight: at dusk the whole garden is tinted and the snow is no longer white (the test failed after 4 pm in December)
@@ -1274,18 +1274,23 @@ def winter(pw, chk, device):
         try:
             c.enter(); pg.wait_for_timeout(1500)
             white[season] = snow_white(pg, clip)
-            # the light snowfall is easiest to see against the sky (on the grass, white falls on white)
+            # the hedge row behind the lawn, in screen pixels
+            y0 = pg.evaluate("()=>window.__garden(0,114)[1]"); y1 = pg.evaluate("()=>window.__garden(0,140)[1]")
+            w = pg.evaluate("()=>innerWidth")
+            hedge[season] = snow_white(pg, dict(x=0, y=max(0, int(y0)), width=int(w), height=max(4, int(y1 - y0))))
+            # the light snowfall is easiest to see against the sky
             sky = dict(x=10, y=40, width=370, height=75) if c.mobile else dict(x=20, y=80, width=560, height=50)
             moving[season] = moving_pixels(pg, sky, n=5)
             if season == "winter":
                 col = pg.evaluate("()=>{const l=document.querySelector('.label');return l?getComputedStyle(l).color:''}")
-                chk("on the snow the plant names are dark letters (white ones vanished)", col == "rgb(47, 95, 42)", col)
+                chk("in December the plant names keep their usual colour (the lawn is green)", col != "rgb(47, 95, 42)", col)
                 c.menu()
-                chk("the map opens over the snowy garden", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000))
+                chk("the map opens over the winter garden", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000))
         finally:
             c.close()
-    chk("in December the lawn lies under snow", white["winter"] > 0.5 and white["winter"] > white["none"] + 0.05, str(white))
-    chk("the rest of the year the grass stays green", white["none"] < 0.03, str(white))
+    chk("in December the lawn stays green", white["winter"] < 0.03, str(white))
+    chk("the rest of the year the grass is green too", white["none"] < 0.03, str(white))
+    chk("in December the hedges behind the lawn carry snow", hedge["winter"] > hedge["none"] + 0.04, str(hedge))
     chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
 
 

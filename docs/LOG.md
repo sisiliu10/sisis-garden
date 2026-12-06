@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Vormittag (Winter: Wiese bleibt grün)
+- Sisi: Die Schneedecke auf der Wiese „doesn't look that good“, Schnee nur auf den Hecken im Hintergrund, die Wiese bleibt grün.
+- `drawBG`: Im Dezember bleiben Schneekappen auf den Hecken, Schnee auf den Bergen und dem Dach und der leichte Schneefall.
+  Die Wiese ist grün wie sonst (ohne Blümchen), keine Schneeverwehung am Heckenfuß, Pflanzennamen in ihrer normalen Farbe.
+- Blind-Test `winter` angepasst: Wiese grün, Schnee auf der Heckenreihe, Schneefall.
+
 ## 5. Dez 2026, Abend (Ida ohne Guthaben)
 - Ida sagte „didn't catch that“: Logs zeigten Anthropic 400 „credit balance is too low“. Der Key ist gesetzt, aber
   Sisi hatte noch kein Guthaben gekauft (dachte, es geht auch ohne). Die API braucht vorab gekauftes Guthaben.
