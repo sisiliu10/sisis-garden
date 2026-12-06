@@ -2,6 +2,27 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, spät (Café Ida: wärmer, Licht, keine Pflanzen)
+- Sisi: „mag die Farben nicht so, wirkt nicht wie ein gemütliches Café“, dann „bitte keine Pflanzen“. Gebaut (Schritt 1:
+  Farben und Licht): Boden Nussholz mit Dielen in leicht verschiedenen Tönen, Fugen und Astlöchern statt flachem Orange;
+  Wand warmes Creme, Täfelung dunkelgrün; abends wird alles warm statt grau abgedunkelt. Keine Topf-, Hänge- oder
+  Kletterpflanzen mehr (Monstera, Hängetöpfe, Efeu, Kräutertopf, Pflanze auf dem Regal); auf Fensterbänken Kerzengläser,
+  auf dem großen Fenster eine Teekanne, auf dem Regal Bücher. Schnittblumen (Rose, Blumenglas) bleiben.
+- Licht: gestufte warme Lichtinseln (drei Ringe) unter den Barlampen, auf dem Teppich unter der Leselampe, um die Kerze
+  am Tisch für zwei und zwei neue Kerzen im Bernsteinglas auf dem Gemeinschaftstisch; kleine warme Birnen zwischen den
+  Wimpeln. Tagsüber kaum sichtbar. Zum Bildschirmrand hin wird es weich dunkler (ein Verlauf), damit der Blick im Café bleibt.
+- Danach (Sisis Briefing „intimate, lived-in, whimsical neighborhood café“, Kamera bleibt wie sie ist, keine Pflanzen):
+  kein Café-Banner beim Betreten mehr (das Schild an der Wand reicht), keine Lichtringe mehr, nur weiches Licht an
+  Lampen und Kerzen; abends deutlich dunkler und wärmer. Statt der Reihe kleiner Fenster am Computer je ein großes
+  Bogenfenster pro Seite (Vorhänge bewegen sich leicht, Kerzenglas), darunter Bank und ein Tischchen auf einem
+  Terrakotta-Teppich; ein Holzpfosten markiert das Ende des Cafés, dahinter liegt die Ecke im Schatten. Der Boden vorne
+  wird zum Bildschirmrand hin dunkler. Idas Sachen an der Wand (zwei Fotos, ein handgeschriebener Zettel mit Herz),
+  ihre Lieblingstassen an Haken unter dem Regal, Kokos-Fußmatte statt grünem Streifen.
+- Vera: „fix“ (Wandschild, leerer Boden unten, Fenster in drei Stilen). Sisi wollte den Zwischenstand trotzdem live;
+  das Wandschild bleibt (Sisi: das echte Schild reicht). Nächstes: kompletter Neuaufbau in drei Schritten (Raum mit
+  Wänden und Fliesen/Dielen; Erker, eingebaute Theke, Kaminecke, Tisch für zwei; Idas Sachen, zwei Stammgäste,
+  Animationen), Konzept mit Sisi besprochen.
+
 ## 6. Dez 2026, Nacht (Hochbeet statt Zaun, Idas alter Ton)
 - Sisi: „Beet zu nah am Teich und sieht nicht schön aus mit dem Zaun“. Sie wählte: kein Zaun. Jetzt ein Hochbeet mit
   Holzrand (dunkle Kontur, helle hintere Planke, vordere Planke), sechs Parzellen voller Pflanzen, ein kleines Schild mit
