@@ -63,9 +63,12 @@ def add_and_water(pw, chk, device):
     c = Ctx(pw, device, frozen_clock=True); pg = c.pg
     try:
         c.enter(); c.home()
-        c.press(c.btn("+ Add")); pg.wait_for_timeout(500)
-        c.press(c.btn("Add Project")); pg.wait_for_timeout(800)
         name = pg.get_by_placeholder(re.compile("One word"))
+        for _ in range(3):   # under load (3 workers) a tap can land before the menu is ready: try again (7 Dec 2026)
+            c.press(c.btn("+ Add")); wait_seen(pg, c.btn("Add Project"), 4000)
+            c.press(c.btn("Add Project"))
+            if wait_seen(pg, name, 5000): break
+            pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
         name.fill("ROCKET"); c.press(c.btn("Save")); pg.wait_for_timeout(1500)
         chk("+ Add: project appears as plant with name label", c.label_bb("ROCKET") is not None)
         tries = c.walk_to_plant("ROCKET")
@@ -1644,6 +1647,7 @@ def veg(pw, chk, device):
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
         pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
+        pg.evaluate("()=>window.__noGroundCoins()")   # a coin picked up on the way would spoil the count
         p0 = lambda: (V()["plots"][0] or {})
         chk("a visitor sees the host's patch: a ripe pumpkin and a carrot still growing",
             wait_text_fn(pg, lambda: p0().get("c") == "pumpkin" and p0().get("ripe") and (V()["plots"][2] or {}).get("c") == "carrot" and not V()["plots"][2]["ripe"], 8000), str(V()))
@@ -1798,4 +1802,68 @@ def zoom(pw, chk, device):
 JOURNEYS += [
     ("D zoom", zoom, DESKTOP),
     ("P zoom", zoom, PHONE),
+]
+
+
+# --- the sign-in card: the garden behind it ------------------------------------------------------------------------
+GATE_PX = """()=>{const c=document.getElementById('gBg');if(!c||!c.classList.contains('on'))return null;
+ const x=c.getContext('2d'),px=(fx,fy)=>Array.from(x.getImageData(Math.floor(c.width*fx),Math.floor(c.height*fy),1,1).data);
+ const imgs=performance.getEntriesByType('resource').map(e=>e.name.split('/').pop()).filter(n=>n.startsWith('gate-'));
+ return {w:c.width,h:c.height,dpr:devicePixelRatio,vw:innerWidth,vh:innerHeight,top:px(.5,.02),low:px(.06,.9),imgs}}"""
+
+
+def gate(pw, chk, device):
+    # the sign-in card (Team, 6 Dec 2026): a new visitor sees the garden behind it (a picture rendered from the real game,
+    # whole pixels, the tall one on phones, the wide one on computers with the card on the left), not an empty blue box
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=out")
+        mail = pg.get_by_placeholder("your@email.com")
+        chk("signed out: the sign-in card with its email field", wait_seen(pg, mail, 10000))
+        if c.mobile and not pg.evaluate("()=>window.__gateTall"):
+            # phones keep the plain background until the tall picture has Vera's "ship" (7 Dec 2026)
+            pg.wait_for_timeout(1500)
+            n = pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            chk("phones: no picture yet (waits for Vera), nothing loaded", pg.evaluate(GATE_PX) is None and n == 0, str(n))
+            bb = pg.locator(".gcard").bounding_box(); vw = pg.viewport_size["width"]
+            chk("on the phone the card stays in the middle and can be used", abs(bb["x"] + bb["width"] / 2 - vw / 2) < 4 and seen(c.btn("Email me a code")), str(bb))
+            return
+        g = None
+        for _ in range(30):
+            g = pg.evaluate(GATE_PX)
+            if g: break
+            pg.wait_for_timeout(200)
+        chk("behind the card: the garden picture, filling the whole screen at the screen's own resolution",
+            bool(g) and g["w"] == round(g["vw"] * g["dpr"]) and g["h"] == round(g["vh"] * g["dpr"]), str(g))
+        if g:
+            t, l = g["top"], g["low"]
+            chk("sky at the top, green garden at the bottom", t[2] > t[0] + 40 and l[1] > l[0] + 30 and l[1] > l[2] and l[3] == 255, str(g))
+            want = "gate-tall.png" if c.mobile else "gate-wide.png"
+            chk("the right picture for the screen (tall on phones, wide on computers)", g["imgs"] == [want], str(g["imgs"]))
+        chk("the card stays on top: its field and button can be used", seen(mail) and seen(c.btn("Email me a code")))
+        mail.fill("new@x"); pg.wait_for_timeout(200)
+        chk("typing into the field works over the picture", mail.input_value() == "new@x")
+        bb = pg.locator(".gcard").bounding_box(); vw = pg.viewport_size["width"]
+        if c.mobile:
+            chk("on the phone the card stays in the middle", abs(bb["x"] + bb["width"] / 2 - vw / 2) < 4, str(bb))
+        else:
+            chk("on a computer the card moves left, so the whole garden shows to its right", bb["x"] + bb["width"] < vw * .45, str(bb))
+            pg.set_viewport_size({"width": 1024, "height": 768}); pg.wait_for_timeout(600)
+            bb = pg.locator(".gcard").bounding_box(); g = pg.evaluate(GATE_PX)
+            chk("where the garden doesn't fit beside it, the card goes back to the middle and the picture still fills the screen",
+                abs(bb["x"] + bb["width"] / 2 - 512) < 4 and bool(g) and g["w"] == round(1024 * g["dpr"]), str(bb))
+        c2 = Ctx(pw, device)
+        try:
+            c2.open(); c2.pg.wait_for_timeout(1500)
+            n = c2.pg.evaluate("()=>performance.getEntriesByType('resource').filter(e=>/gate-/.test(e.name)).length")
+            chk("signed-in players never load the picture", n == 0, str(n))
+        finally:
+            c2.close()
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D gate", gate, DESKTOP),
+    ("P gate", gate, PHONE),
 ]

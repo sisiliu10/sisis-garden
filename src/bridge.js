@@ -8,7 +8,50 @@
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
   const SOLO = !!window.__solo;
-  const showGate = (msg, form) => { gate.hidden = false; gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
+  // the garden behind the sign-in card (Team, 6 Dec 2026): a new visitor sees what they sign up for, not a blue box.
+  // gate-*.png are rendered from the real game (tools/gate_bg.py), one image pixel per game pixel; here every image
+  // pixel becomes exactly k x k screen pixels (k whole, the smallest that covers the screen). Phones: the tall picture,
+  // centred. Wider screens: the wide one, and where there is room the card moves to the left and the whole garden
+  // (GATE_GX: its left edge in the picture, 240 game pixels wide) sits to its right, so the card hides nothing (Vera).
+  const GATE_GX = 247, GATE_GW = 240, GATE_TC = 124;
+  // phones (the tall picture): off until Vera says "ship" (7 Dec 2026: three rounds of "fix" about props near the screen
+  // edges; computers got her "ship"). Branch team/2026-12-07 switches it on.
+  const GATE_TALL = false; window.__gateTall = GATE_TALL;
+  let gArt = null;
+  function gateArt() {
+    if (SOLO) return;
+    if (!gArt) {
+      const cv = document.createElement('canvas'); cv.id = 'gBg'; cv.setAttribute('aria-hidden', 'true'); gate.prepend(cv);
+      gArt = { cv, img: {}, k: '' };
+      addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
+    }
+    const vw = innerWidth, vh = innerHeight, wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
+    if (!wide && !GATE_TALL) { if (gArt.cv.classList.contains('on')) { gArt.cv.classList.remove('on'); gArt.k = ''; } gate.classList.remove('side'); return; }
+    let im = gArt.img[src];
+    if (!im) { im = gArt.img[src] = new Image(); im.onload = () => { gArt.k = ''; if (!gate.hidden) gateArt(); }; im.src = src; }
+    if (!im.complete || !im.naturalWidth) return;
+    const dpr = devicePixelRatio || 1, Wd = Math.round(vw * dpr), Hd = Math.round(vh * dpr), iw = im.naturalWidth, ih = im.naturalHeight;
+    const k = Math.max(1, Math.ceil(Math.max(Wd / iw, Hd / ih))), dw = iw * k, dh = ih * k;
+    // phones: the garden's things span x 15..233 of the tall picture: centre on them, not on the picture, so the carrot sign
+    // and the slide stay whole; and show its bottom, so the pond is whole and the sunflower sits above the card (Vera)
+    const fit = (v, lo) => Math.max(lo, Math.min(0, v));
+    let x0 = wide ? Math.floor((Wd - dw) / 2) : fit(Math.round(Wd / 2 - GATE_TC * k), Wd - dw), side = false;
+    const y0 = wide ? Math.floor((Hd - dh) / 2) : Hd - dh;
+    if (wide) {
+      const pad = Math.round(Math.max(16, vw * .08)), card = gate.querySelector('.gcard');
+      const gl = Math.round((pad + (card ? card.offsetWidth : 360) + 24) * dpr), sx = gl - GATE_GX * k;
+      if (sx <= 0 && sx + dw >= Wd && gl + GATE_GW * k <= Wd) { x0 = sx; side = true; gate.style.setProperty('--gpad', pad + 'px'); }
+    }
+    gate.classList.toggle('side', side);
+    const key = src + Wd + 'x' + Hd + ':' + x0 + ':' + y0;
+    if (gArt.k === key) return; gArt.k = key;
+    const cv = gArt.cv;
+    cv.width = Wd; cv.height = Hd; cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
+    const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+    x.drawImage(im, x0, y0, dw, dh);
+    cv.classList.add('on');
+  }
+  const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
@@ -929,7 +972,7 @@
     gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
   });
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gForm.hidden = true; gCode.hidden = false;
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false;
     if (note) gMsg.textContent = note;
     else { gMsg.textContent = ''; gMsg.append('We sent a code to', Object.assign(document.createElement('b'), { className: 'gmail', textContent: email }),
       'Type it below, or tap the button in the email.', Object.assign(document.createElement('small'), { textContent: 'It can take a minute.' })); }

@@ -1,7 +1,7 @@
 """Serve the built game against a fake Supabase, logged in automatically, for the browser tests.
 usage: python3 test/serve.py [port]   (default 8766)  ->  http://127.0.0.1:8766/?u=<any user id>
 Every page load starts from test/fixture.json (Sisi's sample garden, André's garden), with times moved to 'now'."""
-import json, os, sys, http.server, socketserver, functools
+import json, os, sys, shutil, http.server, socketserver, functools
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = R + '/test'; OUT = '/tmp/garden-test'
 os.makedirs(OUT, exist_ok=True)
 fixture = json.load(open(T + '/fixture.json'))
@@ -14,6 +14,8 @@ open(OUT + '/index.html', 'w').write(page.replace('<head>', '<head>' + boot, 1))
 open(OUT + '/supabase.js', 'w').write(open(T + '/mock-supabase.js').read())
 open(OUT + '/config.js', 'w').write("window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};")
 import shutil as _sh; _sh.rmtree(OUT + '/fonts', ignore_errors=True); _sh.copytree(R + '/fonts', OUT + '/fonts')   # the game loads its pixel fonts from its own site
+for f in os.listdir(R):   # the garden behind the sign-in card
+    if f.startswith('gate-') and f.endswith('.png'): shutil.copy(R + '/' + f, OUT + '/' + f)
 # the CrazyGames build (python3 build.py writes dist/crazygames/) at /cg/; journeys put a stand-in portal SDK in front of it
 import shutil
 if os.path.isdir(R + '/dist/crazygames'):

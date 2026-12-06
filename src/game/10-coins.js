@@ -303,3 +303,5 @@ function buy(it){
   try{Sfx.yay(.45);}catch(e){}
   renderShop();
 }
+// tests that count coins exactly: no coin appears on the lawn to be picked up on the way (a walk to the patch found one, 7 Dec)
+window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
