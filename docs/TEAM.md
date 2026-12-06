@@ -107,11 +107,19 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
 - Sign-in card with the garden behind it: on branch `team/2026-12-06`, needs one more Vera round, then merge. Impact 3, effort 1, no.
+  Note: main now has the password login (password field, new banner, left-aligned code step in `src/bridge.js`,
+  `src/page.html`, `test/serve.py`): rebase the branch onto main and take the Vera shots from the merged card.
 - December in the real garden: red and orange flowers bloom on the hedges between the snow caps (Vera: "no flowers in
   snow"). Leave the hedge flowers out in December like the lawn flowers already are. Impact 2, effort 1, no.
 - The brown ovals in the back hedge read as mud pancakes or logs lying in the bushes (Vera, twice). Give them a shape that
   reads (a stump? a hedgehog's den?) or remove them. Impact 1, effort 1, no (it is garden art: show Sisi before/after).
 - The yellow gardener number on the blue box of the sign-in card is only just readable (Vera). Impact 1, effort 1, no.
+- New direction (Sisi, 6 Dec 2026): "I don't want it to be a habit tracker anymore." The login banner is already playful
+  ("The alpaca is already waiting."). Still project/watering language: the Help text ("Projects are plants you water",
+  skills, to-dos), the first steps for new players, the garden's plant labels. Kim writes the brief, open question to Sisi:
+  what do plants stand for now? Impact 3, effort 2, needs Sisi.
+- Own palette "Garden 64" (Sisi, 6 Dec): 64 colours in 13 ramps, from the game's own colours; preview page made. Applying
+  it needs Sisi's OK. Impact 2, effort 3, needs Sisi.
 - Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
 - Winter in the forest and on the map: snow on the firs and the clearing in December. Impact 2, effort 2, no.
 - Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.

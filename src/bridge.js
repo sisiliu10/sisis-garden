@@ -3,7 +3,7 @@
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
+  const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn'), gPw = $('gPw');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
   const SOLO = !!window.__solo;
@@ -16,9 +16,9 @@
       const { data, error } = await sbRef().rpc('garden_count'); const n = Number(data);
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ' and grow your projects.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') }),
-        n === 1 ? ' gardener keeping their projects watered.' : ' gardeners keeping their projects watered.');
+      // Sisi (6 Dec 2026): playful, not a habit tracker any more
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '. The alpaca is already waiting.'); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '. The alpaca says hi.');
       el.hidden = false;
     } catch (e) {}
   }
@@ -806,7 +806,33 @@
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
+    // set or change a password, so next time email and password are enough (no email to open)
+    const pwb = document.createElement('button'); pwb.type = 'button'; pwb.className = 'btn'; pwb.textContent = 'Set password';
+    const pf = document.createElement('form'); pf.className = 'pwset'; pf.hidden = true; pf.autocomplete = 'on'; pf.noValidate = true;
+    const pu = document.createElement('input'); pu.type = 'email'; pu.autocomplete = 'username'; pu.value = sbUserEmail || ''; pu.hidden = true; pu.tabIndex = -1; pu.setAttribute('aria-hidden', 'true');
+    const pi = document.createElement('input'); pi.type = 'password'; pi.autocomplete = 'new-password'; pi.minLength = 8; pi.placeholder = 'At least 8 characters'; pi.setAttribute('aria-label', 'New password');
+    const ps = document.createElement('button'); ps.type = 'submit'; ps.className = 'btn'; ps.textContent = 'Save';
+    const pm = document.createElement('div'); pm.className = 'pwmsg'; pm.setAttribute('aria-live', 'polite');
+    const done = document.createElement('div'); done.className = 'pwmsg'; done.hidden = true; done.setAttribute('role', 'status'); done.textContent = 'Saved. Next time sign in with your email and this password.';
+    const row = document.createElement('div'); row.className = 'pwrow'; row.append(pi, ps);
+    pf.append(pu, row, pm);
+    pwb.onclick = () => { pf.hidden = !pf.hidden; pm.textContent = ''; done.hidden = true; if (!pf.hidden) setTimeout(() => { try { pi.focus(); } catch (e) {} }, 30); };
+    pf.onsubmit = async ev => {
+      ev.preventDefault();
+      if (pi.value.length < 8) { pm.textContent = 'At least 8 characters, please.'; return; }
+      ps.disabled = true; pm.textContent = 'Saving…';
+      const { error } = await sb.auth.updateUser({ password: pi.value });
+      ps.disabled = false;
+      if (error) { console.warn('[garden] set password', error.message);
+        pm.textContent = /reauth/i.test((error.code || '') + ' ' + (error.message || '')) ? 'For safety: sign out, sign in again with the email code, then set it right away.'
+          : /weak|short|characters/i.test(error.message || '') ? 'That password is too weak. Try a longer one.'
+          : /different|same/i.test(error.message || '') ? 'That is already your password.' : 'That did not work. Please try again.';
+        return; }
+      pi.value = ''; pf.hidden = true; done.hidden = false; pwb.textContent = 'Change password';
+    };
+    box.appendChild(pwb);
     if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
+    info.appendChild(pf); info.appendChild(done);
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 
@@ -852,9 +878,27 @@
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
     setSent(email); return '';
   }
+  /* ---------- password (Sisi, 6 Dec 2026): anyone who set a password in the help panel signs in with email and password,
+     no email to open. Supabase Auth checks it; the game never stores or sees it after sending. Empty password: the code email. ---------- */
+  const pwLabel = () => { gBtn.textContent = gPw.value ? 'Sign in' : 'Send login email'; };
+  gPw.addEventListener('input', pwLabel);
+  async function pwSignIn(email, password) {
+    gBtn.disabled = true; gMsg.textContent = 'Checking…';
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    gBtn.disabled = false;
+    if (error || !data || !data.session) {
+      console.warn('[garden] password', error && error.message);
+      try { window.__uiErr && window.__uiErr(); } catch (e) {}
+      gMsg.textContent = error && (/rate|too many/i.test(error.message || '') || error.status === 429) ? 'Too many tries. Wait a minute and try again.'
+        : 'Wrong email or password. No password yet? Empty the password field and we email you a code.';
+      return;
+    }
+    gPw.value = ''; pwLabel(); clearPending(); sbUserEmail = data.session.user.email || ''; launch(data.session);
+  }
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
     const email = gEmail.value.trim(); if (!email) return;
+    if (gPw.value) { await pwSignIn(email, gPw.value); return; }
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
     gBtn.disabled = true; gMsg.textContent = 'Sending…';
     const bad = await sendMail(email);
@@ -882,7 +926,9 @@
   });
   function askCode(email, note) {
     codeEmail = email; gate.hidden = false; gForm.hidden = true; gCode.hidden = false;
-    gMsg.textContent = note || ('We sent an email to ' + email + '. It can take a minute. Type the code from it here, or tap its button.');
+    if (note) gMsg.textContent = note;
+    else { gMsg.textContent = ''; gMsg.append('We sent a code to', Object.assign(document.createElement('b'), { className: 'gmail', textContent: email }),
+      'Type it below, or tap the button in the email.', Object.assign(document.createElement('small'), { textContent: 'It can take a minute.' })); }
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }

@@ -40,6 +40,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`
   with `pk` (who) and `pot` (which potion) and are drawn by `potAvatar`; the presence carries one letter `pt`. Stored only
   in the browser.
+- Login (`src/bridge.js`): email code (Supabase OTP), Google/Apple when switched on, and since 6 Dec 2026 email + password for
+  anyone who set one in Help ("Set password", Supabase `updateUser`). Supabase Auth keeps the password; the game never stores it.
 - Saving: Supabase docs, `gardens/<uid>/...` is public-readable, `data/users/<uid>/...` is private.
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles

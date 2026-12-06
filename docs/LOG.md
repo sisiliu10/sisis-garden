@@ -2,6 +2,25 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Mittag (Passwort-Login)
+- Sisi: „can u also do it so that everyone can set up a password, so I don't have to go through my email in order to be able to log in?“
+- Login-Seite: unter der E-Mail ein Passwortfeld („Password, if you set one“). Leer: wie bisher der Code per E-Mail („Send login email“);
+  mit Passwort heißt der Knopf „Sign in“ und es geht direkt rein (`signInWithPassword`). Darunter klein: „No password? We email you a code.“
+- Hilfe-Panel: neben „Sign out“ der Knopf „Set password“ (danach „Change password“), mindestens 8 Zeichen, `updateUser({password})`.
+  Supabase Auth prüft und speichert das Passwort (gehasht), das Spiel speichert es nirgends. Passwortmanager füllen beide Felder aus.
+- Falls in Supabase „Secure password change“ an ist, bittet das Spiel um eine frische Anmeldung per Code, bevor man ein Passwort setzt.
+- Tests: Mock kann `signInWithPassword` und `updateUser`; `serve.py` zeigt mit `?u=out` die Login-Seite. Blind-Test `password login` (Handy und Computer).
+- Sisi (Screenshot der Code-Seite): Text besser ausrichten, kein 8-stelliger Code, „grow your projects“ raus, verspielter,
+  „I don't want it to be a habit tracker anymore.“ Jetzt: Banner „Be one of the first gardeners. The alpaca is already waiting.“
+  („Be one of the first gardeners“ bleibt, Sisi)
+  (ab 20 Gärten: „Join N gardeners. The alpaca says hi.“). Code-Seite linksbündig, Adresse in eigener Zeile, kleine Zeile
+  „It can take a minute.“, Platzhalter 123456. Die Code-Länge selbst stellt Sisi in Supabase um (Email OTP length 8 -> 6;
+  der Cloud-Browser darf dieses Feld nicht ausfüllen).
+- Neue Richtung (Sisi): kein Habit-Tracker mehr. Hilfe-Texte („Projects are plants you water“ …) und der Rest der Projekt-Sprache
+  sind noch alt, das kommt aufs Board.
+- Vera Runde 1 „fix“: Formular blieb nach dem Speichern offen. Jetzt schließt es, „Save“ ist ein normaler Knopf, Punkte im Passwortfeld größer.
+- Vera Runde 2: kein Browser-Fokusrahmen, keine runden Ecken, Platzhalter „At least 8 characters“ passt aufs Handy, Feld und Save in einer Reihe.
+
 ## 6. Dez 2026, Team-Session 13:13 (Garten hinter der Anmeldung, wartet auf Vera)
 - Spieler-Signale: `play?stats=1` antwortet, aber noch ohne Zahlen (keine Tage, keine Stimmen, keine Ideen). Kein Abbruch zum Beheben.
 - Rückblick: alle Orte auf Handy und Computer per `test/shots.py` angeschaut, alles lädt und sieht aus wie gestern. Live gefunden:

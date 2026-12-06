@@ -1369,6 +1369,56 @@ def potions(pw, chk, device):
         c.close()
 
 
+# --- password: set one in Help, then sign in with email and password, no email to open (Sisi, 6 Dec 2026) -------------
+def password_login(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        # signed in (with the email code earlier): Help offers a password
+        pg.goto(BASE + "?u=" + uid("pw")); box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
+        c.press(pg.get_by_role("button", name="?")); pg.wait_for_timeout(600)
+        chk("Help has Set password next to Sign out", wait_seen(pg, c.btn("Set password"), 3000) and seen(c.btn("Sign out")))
+        c.press(c.btn("Set password"))
+        new = pg.get_by_placeholder("At least 8 characters")
+        chk("it asks for a new password (hidden as you type)", wait_seen(pg, new, 2000) and new.get_attribute("type") == "password")
+        save = pg.locator(".pwset button[type=submit]")
+        new.fill("short"); c.press(save)
+        chk("too short: it says so and saves nothing", wait_text(pg, "At least 8 characters", 3000) and pg.evaluate("()=>!window.__upd"))
+        new.fill("gardenpass1"); c.press(save)
+        chk("saved: next time email and password are enough", wait_text(pg, "Next time sign in with your email and this password", 4000)
+            and pg.evaluate("()=>window.__upd&&window.__upd.password") == "gardenpass1")
+        chk("the form closes after saving, the button now says Change password", not seen(new) and seen(c.btn("Change password")))
+        # the login screen
+        pg.goto(BASE + "?u=out")
+        em = pg.get_by_placeholder("your@email.com"); pw_ = pg.get_by_placeholder("Password, if you set one")
+        chk("the login screen has email and an optional password", wait_seen(pg, em, 8000) and seen(pw_) and pw_.get_attribute("type") == "password")
+        chk("it says what to do without a password", seen(pg.get_by_text("No password? We email you a code.")))
+        banner = pg.locator("#gCount")
+        chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "alpaca" in banner.inner_text().lower() and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
+        chk("empty password: the button sends a login email", seen(c.btn("Send login email")))
+        pg.evaluate("()=>{window.__pw={'mia@x':'gardenpass1'}}")
+        em.fill("mia@x"); pw_.fill("wrong-pass")
+        chk("typing a password turns the button into Sign in", wait_seen(pg, c.btn("Sign in"), 2000))
+        c.press(c.btn("Sign in"))
+        chk("a wrong password says so, and how to get a code instead", wait_text(pg, "Wrong email or password", 4000) and not pg.evaluate("()=>!!window.__otp"))
+        pw_.fill("gardenpass1"); c.press(c.btn("Sign in"))
+        gone = False
+        for _ in range(40):
+            if pg.locator("#gate[hidden]").count() == 1: gone = True; break
+            pg.wait_for_timeout(150)
+        chk("the right password goes straight in, no email sent", gone and not pg.evaluate("()=>!!window.__otp"))
+        # without a password: the code email, the address on its own line, room for a 6-digit code
+        pg.goto(BASE + "?u=out"); em = pg.get_by_placeholder("your@email.com"); em.wait_for(state="visible")
+        em.fill("lia@x"); c.press(c.btn("Send login email"))
+        tok = pg.get_by_placeholder("123456")
+        chk("the code step asks for a 6-digit code", wait_seen(pg, tok, 4000))
+        addr = pg.locator("#gMsg .gmail")
+        chk("the email address stands on its own line", seen(addr) and addr.inner_text().strip() == "lia@x")
+        chk("the text is left-aligned", pg.evaluate("()=>getComputedStyle(document.getElementById('gMsg')).textAlign") in ("left", "start"))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1513,4 +1563,8 @@ JOURNEYS += [
 JOURNEYS += [
     ("D potions", potions, DESKTOP),
     ("P potions", potions, PHONE),
+]
+JOURNEYS += [
+    ("D password login", password_login, DESKTOP),
+    ("P password login", password_login, PHONE),
 ]

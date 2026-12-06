@@ -7,7 +7,7 @@ os.makedirs(OUT, exist_ok=True)
 fixture = json.load(open(T + '/fixture.json'))
 page = open(R + '/index.html').read().replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js', 'supabase.js')
 boot = ("<script>(function(){var u=new URLSearchParams(location.search).get('u')||'uid-x';"
-        "window.__session={user:{id:u,email:u+'@x'}};var s=" + json.dumps(fixture) + ",d=Date.now()-s._now;delete s._now;"
+        "window.__session=u==='out'?null:{user:{id:u,email:u+'@x'}};var s=" + json.dumps(fixture) + ",d=Date.now()-s._now;delete s._now;"
         "(function fix(o){if(o&&typeof o==='object')for(var k in o){if((k==='t'||k==='saved')&&typeof o[k]==='number'&&o[k]>1e12)o[k]+=d;else fix(o[k]);}})(s);"
         "window.__store=s;})();</script>")
 open(OUT + '/index.html', 'w').write(page.replace('<head>', '<head>' + boot, 1))
