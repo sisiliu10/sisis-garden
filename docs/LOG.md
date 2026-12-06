@@ -2,6 +2,25 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, Team-Session 13:13 (Garten hinter der Anmeldung, wartet auf Vera)
+- Spieler-Signale: `play?stats=1` antwortet, aber noch ohne Zahlen (keine Tage, keine Stimmen, keine Ideen). Kein Abbruch zum Beheben.
+- Rückblick: alle Orte auf Handy und Computer per `test/shots.py` angeschaut, alles lädt und sieht aus wie gestern. Live gefunden:
+  Wer die Seite zum ersten Mal öffnet, sieht nur einen blauen Bildschirm mit Anmeldefeld, nichts vom Garten.
+- Gebaut (Kim: Brief; Bob: Bild; Anna: Code und Test): Hinter der Anmeldekarte liegt jetzt der Garten als Standbild aus dem
+  echten Spiel (Beispielgarten, keine Spielerdaten), ganzzahlig vergrößert, scharf. Handy: hohes Bild (Häuschen und
+  Sonnenblume über der Karte, Mädchen, Alpaka und Teich darunter). Computer: breites Bild, die Karte rückt nach links,
+  der ganze Garten daneben; wo kein Platz ist, bleibt sie mittig. Angemeldete Spieler laden das Bild nie. Nichts Neues
+  wird gespeichert oder gesendet; die CrazyGames-Version hat keine Anmeldung und bleibt gleich.
+- Werkzeuge: `tools/gate_bg.py` rendert `gate-wide.png` und `gate-tall.png`; `test/serve.py ?out=1` zeigt die
+  abgemeldete Seite; neue Reise `gate` (Handy und Computer) grün.
+- Vera: Runde 1 „fix“ (Karte verdeckte Häuschen und Sonnenblume; Schnee neben blühenden Blumen im Dezember-Bild),
+  Runde 2 „fix“ (Einzelpixel-Punkte im Rasen, zwei Heckenstummel neben der Karte am Handy), Runde 3 „fix“ (Apfelbaum steht
+  auf der Rübe). Alles behoben, das Winterbild ist gestrichen. Nach drei Runden ohne „ship“ nicht auf main, sondern auf
+  dem Zweig `team/2026-12-06`; morgen eine frische Vera-Runde, dann zusammenführen.
+- Für später (Vera): Im Dezember blühen die Hecken zwischen den Schneekappen; braune Ovale in der hinteren Hecke wirken
+  wie Matsch; die gelbe Zahl auf dem blauen Kasten ist knapp lesbar. Im Backlog.
+- Playbook: wie man Vera in weniger Runden zum „ship“ bringt (eigener Durchgang vorher, alle Breiten, echte Schriften).
+
 ## 6. Dez 2026, Mittag (Zaubertränke)
 - Sisi: Figuren trinken einen „Zaubertrank“ und sind 2 Minuten größer, muskulöser, schneller, reiten ein starkes Pferd oder haben Flügel; auf Proportionen, Komposition und Perspektive achten.
 - Neu `src/game/10-potion.js`. Im Shop ein Regal „Potions“ mit fünf eigenen Flaschen: Giant 20, Strong 15, Lightning 15, Horse 25, Wing 25 Münzen.

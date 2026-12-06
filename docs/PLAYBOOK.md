@@ -42,9 +42,23 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Sizes fit the avatar (props bigger than her head look toy-like); whole pixels, sharp text.
 - Season and mood fit together (no flowers blooming in snow, no summer pool details in a winter scene without a reason).
 - Not generic: nothing that looks like a template or an AI default. If unsure, compare with the best place in the game.
+- Still pictures (covers, the sign-in backdrop): nothing worth seeing hides behind UI or touches the edge; props don't
+  stack into one odd shape (an apple tree's soil on a beet's leaves); no single-pixel specks (the game's lawn flowers are
+  left out); no stubs of something the UI otherwise hides (a hedge row peeking out either side of a card).
 - Verdict in one line: ship / fix: <what> / revert. Sisi's past verdicts in LOG.md and this file count as precedent.
 
+## Getting Vera's "ship" in fewer rounds (6 Dec: three rounds of "fix", so the work missed main)
+- Before round 1, do your own pass over every Taste point on the after shots, and look for the things she found last
+  time: specks, something hidden behind the UI, props touching, season clashes, stubs at the edges.
+- Show her every width up front: phone 390x844 plus desktop 1280x800, 1460x890 and 1920x1080. A layout that works at one
+  width often cuts a prop at another.
+- Screenshots need the real fonts: route fonts.googleapis.com and fonts.gstatic.com to `fonts/` (as `test/shots.py`
+  does), or the text renders in a fallback font and Vera judges the wrong thing.
+- One rule per round: fix exactly what she named and nothing else, so the next round doesn't open new questions.
+
 ## How to find good ideas
+- Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
+  browser). On 6 Dec it was an empty blue screen: the first step of the funnel had never been looked at.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
@@ -56,6 +70,7 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers. Read the new players' steps
   (web and CrazyGames, phone and computer): the step where the most players stop is today's best candidate, ahead of
   your own ideas. Write the numbers and the biggest drop into "Heute". Fix one drop at a time and compare the next days.
+  While the counter is still empty (6 Dec: no days yet), say so and pick by impact and effort.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -85,6 +100,14 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   move too, so pick a cloud-free clip), and average several frame pairs.
 - A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
 - If a test fails twice for the same reason, find the cause instead of rerunning.
+- `test/serve.py` signs everyone in; `?out=1` gives the signed-out page with the sign-in card (journey `gate`).
+
+- `tools/gate_bg.py` renders the sign-in backdrop from the portal build; `GATE_GX` in `src/bridge.js` must match the OX
+  it prints. Rerun it when the garden's look changes (the backdrop is a still copy, it won't follow by itself).
+- A rendered still can be tidied without touching the game: wrap `bgc.fillRect` while calling `drawBG()` to skip
+  details, mutate `POOL`/`BOARD` to move props out, keep the camera at 0 (the avatar's feet above 80% of the view
+  height, or it scrolls), and fix single rows with PIL afterwards.
 
 ## Tools to build (next time there's room)
+- `test/shots.py` could shoot the signed-out sign-in screen too (it always signs in now).
 - `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).

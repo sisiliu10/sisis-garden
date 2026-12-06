@@ -91,7 +91,27 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Next steps (ours, small):** Ida serves what you order (a cup appears on your table, cosmetic); she reacts to what you bring (berries -> tart); idle lines without AI when you just walk in.
 - **Needs Sisi:** more characters (forest hermit, a fisher at the pond); a mic button or voice replies (both send data to new services).
 
+### Garden behind the sign-in card — brief: Kim, answered: Bob, Anna (6 Dec)
+- **Kim:** A new visitor on the website sees only a blue screen with a sign-in box: nothing says "cozy pixel garden". The
+  first screen should show what you sign up for. Smallest version: the real garden as a still picture behind the card,
+  phone and computer. No new data, nothing sent anywhere, the portal version has no sign-in and stays as it is.
+- **Bob:** A still frame rendered from the real game (a made-up sample garden, no player data), one image pixel per game
+  pixel, enlarged by whole numbers only. Tall picture for phones (cottage and sunflower above the card, girl, alpaca and
+  pond below), wide one for computers. Nothing may hide behind the card: on wide screens the card moves left.
+- **Anna:** `tools/gate_bg.py` renders `gate-wide.png` and `gate-tall.png` (about 45 and 22 KB) from the portal build;
+  `src/bridge.js` draws them on a canvas behind the card only while the card shows (signed-in players never load them).
+  `test/serve.py ?out=1` serves the signed-out page; new journey "gate". Risk: none for data; the card stays the same.
+- **Status:** built, `gate` journey green, Vera three rounds "fix" (last: tree and beet stacked, fixed after the round
+  limit). **Not on main**: on branch `team/2026-12-06`. Next session: one fresh Vera round on the branch's screenshots,
+  then merge if "ship".
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Sign-in card with the garden behind it: on branch `team/2026-12-06`, needs one more Vera round, then merge. Impact 3, effort 1, no.
+- December in the real garden: red and orange flowers bloom on the hedges between the snow caps (Vera: "no flowers in
+  snow"). Leave the hedge flowers out in December like the lawn flowers already are. Impact 2, effort 1, no.
+- The brown ovals in the back hedge read as mud pancakes or logs lying in the bushes (Vera, twice). Give them a shape that
+  reads (a stump? a hedgehog's den?) or remove them. Impact 1, effort 1, no (it is garden art: show Sisi before/after).
+- The yellow gardener number on the blue box of the sign-in card is only just readable (Vera). Impact 1, effort 1, no.
 - Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
 - Winter in the forest and on the map: snow on the firs and the clearing in December. Impact 2, effort 2, no.
 - Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.
@@ -113,6 +133,27 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (6. Dez)
+- **Players' signals:** the `play` counter answers, but has no numbers yet (no days, no votes, no ideas): no new player
+  has been counted since it went live, so there is no drop to fix yet. The vote has no votes.
+- **Shipped to main:** nothing player-facing from the team session (Sisi's own sessions today shipped the potions, the new
+  wardrobe and the green winter lawn). Docs, board and playbook updated.
+- **Built, waiting (branch `team/2026-12-06`):** the sign-in screen shows the garden: on the phone the cottage and
+  sunflower above the card, the girl, alpaca and pond below; on computers the card sits on the left and the whole garden
+  beside it. A new journey "gate" checks it (phone and computer, picture fills the screen, whole pixels, card usable,
+  signed-in players never load it).
+- **Found while playing:** the first thing a new web visitor sees is an empty blue screen with a form; all places on the
+  map load and look right on phone and desktop; in December the hedges bloom between their snow caps.
+- **Vera's verdicts:** round 1 fix (card covered cottage and sunflower; snow next to blooming flowers), round 2 fix
+  (single-pixel lawn specks, two hedge stubs beside the card on the phone), round 3 fix (apple tree stacked on the beet).
+  All fixed, but three rounds is the limit, so it waits for a fresh Vera tomorrow.
+- **In progress:** the branch above. **Blocked:** nothing.
+- **CrazyGames:** nothing new from the team (the sign-in card doesn't exist there). Today's potions and wardrobe from
+  Sisi's sessions are in a fresh `python3 build.py`, if you upload.
+- **Question for Sisi (still open from yesterday, one more option):** Winter part 2, the fur coat and bobble hat in
+  December: (a) in the normal shop for 30 coins each, December only, owners keep them; (b) a small winter stall in the
+  garden (one more session); (c) leave them free in the wardrobe, the snow on the hedges is enough.
 
 ### Heute (5. Dez)
 - **Shipped (later, Sisi's session):** the CrazyGames version (no login, plays alone, saved in the CrazyGames account),
