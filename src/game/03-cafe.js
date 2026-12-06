@@ -11,20 +11,34 @@ const CF_IDA={x:106,y:93};   // where Ida stands behind the counter: it hides he
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
 const CF_TABLES=[[44,142],[168,142],[50,188],[162,188]];
 const CF_PLANTS=[[13,108],[199,108]];
+// the chairs (Sisi, 6 Dec 2026: "you should be able to sit down on a chair"): two per table, a sitter's feet one pixel
+// below the table line so the seat sits under them like the kitchen chairs; you face the room
+const CF_SEATS=CF_TABLES.flatMap(([x,y])=>[[x-15,y+1],[x+15,y+1]]);
+let cSeat=null;
 const CF_OBJ=[
   {k:'exit',x:RW/2,y:RH-8,label:'Back to the garden',act:()=>{av.target={x:RW/2,y:RH+4};},box:[RW/2-16,RH-16,RW/2+16,RH]},
   {k:'ida',x:CF_IDA.x,y:114,label:'Talk to Ida',sub:'She remembers you',act:()=>openIda(),box:[86,60,126,100],hl:[90,64,122,98]},
   {k:'menu',x:174,y:106,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[150,8,198,36]},
+  ...CF_SEATS.map(([x,y],i)=>({k:'seat'+i,seat:i,x,y:y+7,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:[x-5,y-17,x+5,y-1]})),
 ];
+function cSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)s.add(p.cs-1);});return s;}
+function cafeSit(i){
+  if(cSeat===i){cafeStand();return;}
+  if(cSeatsTaken().has(i)){try{Sfx.err();}catch(e){}return;}
+  const [x,y]=CF_SEATS[i];cSeat=i;av.x=x;av.y=y;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}
+}
+// getting up: you step down in front of the chair, onto the floor between the tables
+function cafeStand(){if(cSeat===null)return;const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y+7;cSeat=null;lastPres='';}
 let cfEmote=null,cfSteam=0;
 function enterCafe(){
   if(scene!=='house')enterHouse();
-  hroom=5;kSeat=null;napping=false;deskSit=false;tLie=false;
+  hroom=5;kSeat=null;cSeat=null;napping=false;deskSit=false;tLie=false;
   av.x=RW/2;av.y=RH-4;av.back=true;av.target={x:RW/2,y:RH-30};lastPres='';camR=-1;setPrompt(null);
   idaReset();try{Sfx.door(.4);}catch(e){}
 }
-function exitCafe(){closeIda();idaReset();exitHouse();}
+function exitCafe(){cSeat=null;closeIda();idaReset();exitHouse();}
 function cafeBlocked(x,y){
+  if(cSeat!==null)return false;   // seated: the first step (keys or stick) gets you up, see cafeUpdate
   if(y>RH-2)return Math.abs(x-RW/2)>14;   // the door
   if(x<9||x>RW-9||y<102)return true;   // behind the counter is Ida's
   if(CF_TABLES.some(([tx,ty])=>((x-tx)/21)**2+((y-ty)/6)**2<1))return true;
@@ -34,16 +48,19 @@ function cafeBlocked(x,y){
 }
 const CF_STOPS=[[106,118],[106,164],[60,166],[150,166],[106,200],[30,124],[182,124]];
 function cafePointer(lx,ly){
+  if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){cafeStand();return;}cafeStand();}
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.k==='exit'){roomGo(cafeBlocked,CF_STOPS,RW/2,RH-6,()=>{av.target={x:RW/2,y:RH+4};});return;}
+    if(o.seat!==undefined){if(cSeatsTaken().has(o.seat)){try{Sfx.err();}catch(e){}return;}roomGo(cafeBlocked,CF_STOPS,o.x,o.y,()=>o.act());return;}
     roomGo(cafeBlocked,CF_STOPS,o.x,o.y,()=>{av.back=true;o.act();});return;}}
   roomGo(cafeBlocked,CF_STOPS,clamp(lx,10,RW-10),clamp(ly,104,RH-4));
 }
 function cafeUpdate(dt,t){
   if(av.y>RH+1){exitCafe();return;}
   cfSteam+=dt;if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
+  if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
-  for(const o of CF_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<26&&d<bd){bd=d;houseNear=o;}}
+  for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
   if(!idaP.hidden)setPrompt(null);
   else if(houseNear)setPrompt(houseNear.label,houseNear.k==='exit'?'↓':'E');else setPrompt(null);
 }
@@ -202,13 +219,20 @@ function drawCafeMonstera(x,y){X.globalAlpha=.2;ell(x,y+1,9,2,'#2a1a10');X.globa
   [[-8,-16,5],[0,-24,6],[7,-15,5],[-4,-30,4],[5,-28,4]].forEach(([dx,dy,r],i)=>{disc(x+dx,y+dy,r+1,'#2a2430');disc(x+dx,y+dy,r,i%2?'#3f8a40':'#4f9a44');R(x+dx-1,y+dy-r+1,2,1,'#7cc05a');R(x+dx,y+dy,1,r,'#2f6a30');});
   R(x,y-20,1,13,'#2f6a30');}
 const CF_DECO=[{k:'shelf',x:12,y:178,d:drawCafeShelf},{k:'radio',x:200,y:168,d:drawCafeRadio},{k:'mon',x:196,y:206,d:drawCafeMonstera}];
-function drawCafeTable(x,y){
+function drawCafeChairs(x,y){
   X.globalAlpha=.2;ell(x,y+2,18,3,'#2a1a10');X.globalAlpha=1;
   // two little wooden chairs, back rest towards the wall side, seen from the front
   [-1,1].forEach(sd=>{const cx=x+sd*15;
     R(cx-3,y-15,7,9,'#2a2430');R(cx-2,y-14,5,7,'#a8744a');R(cx-2,y-14,5,1,'#c99a6a');R(cx-1,y-12,3,1,'#8f5f38');R(cx-1,y-10,3,1,'#8f5f38');   // the back
     R(cx-4,y-7,9,4,'#2a2430');R(cx-3,y-6,7,2,'#c48a58');R(cx-3,y-6,7,1,'#dca878');   // the seat
     R(cx-3,y-3,1,3,'#2a2430');R(cx+3,y-3,1,3,'#2a2430');});
+}
+// someone on a chair: the seat's front edge and the two front legs go over their lap, so you see them sitting on it
+function drawSeatFront(cx,y){   // y: the table line, the same seat and legs as an empty chair (Vera: one language)
+  R(cx-4,y-7,9,4,'#2a2430');R(cx-3,y-6,7,2,'#c48a58');R(cx-3,y-6,7,1,'#dca878');
+  R(cx-3,y-3,1,3,'#2a2430');R(cx+3,y-3,1,3,'#2a2430');
+}
+function drawCafeTable(x,y){
   // the round table with a cup and a slice of tart
   R(x-1,y-6,3,6,'#2a2430');R(x-3,y-1,7,1,'#2a2430');
   ell(x,y-9,11,4,'#2a2430');ell(x,y-10,10,3,'#e8d6b8');R(x-7,y-12,9,1,'#f6ead4');
@@ -229,10 +253,16 @@ function renderCafe(t){
    for(let x=x0;x<x0+w;x+=3){R(x,y0-1,1,1,'#e6cfa4');R(x,y0+h,1,1,'#e6cfa4');}}   // little fringes
   R(RW/2-16,RH-6,32,5,'#5a7a3a');R(RW/2-15,RH-5,30,3,'#6f8f4a');   // the doormat
   drawIda(t,(t%5)<.12);drawCounter(t);
-  const list=[...CF_TABLES.map(([x,y])=>({y,d:()=>drawCafeTable(x,y)})),...CF_PLANTS.map(([x,y])=>({y,d:()=>drawCafePlant(x,y)})),...CF_DECO.map(o=>({y:o.y,d:()=>o.d(o.x,o.y,t)})),...cafeSides().map(([x,y,k,d])=>({y,d:()=>(k==='plant'?drawCafeMonstera(x,y):drawCafeNook(x,y,d,nt))}))];
-  const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-  list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});
-  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
+  const list=[...CF_TABLES.map(([x,y])=>({y,d:()=>drawCafeChairs(x,y)})),...CF_TABLES.map(([x,y])=>({y:y+1.5,d:()=>drawCafeTable(x,y)})),...CF_PLANTS.map(([x,y])=>({y,d:()=>drawCafePlant(x,y)})),...CF_DECO.map(o=>({y:o.y,d:()=>o.d(o.x,o.y,t)})),...cafeSides().map(([x,y,k,d])=>({y,d:()=>(k==='plant'?drawCafeMonstera(x,y):drawCafeNook(x,y,d,nt))}))];
+  const sitter=(i,look,bl)=>({y:CF_SEATS[i][1],d:()=>{const [x,y]=CF_SEATS[i];
+    // the sitter is cut off at the seat's lower edge, so only the chair's own legs stand below it (Vera)
+    g.save();g.beginPath();g.rect(x-24,y-48,48,39);g.rect(x-4,y-48,9,43);g.clip();   // above the seat everything, beside it nothing (a hand would peek out)
+    drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink:bl});g.restore();drawSeatFront(x,y-1);}});
+  if(cSeat!==null)list.push(sitter(cSeat,me().look,blink));
+  else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
+    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
+    list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();
@@ -483,7 +513,7 @@ CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.
 function openCafeMenu(){cfmM.classList.add('show');}
 function closeCafeMenu(){cfmM.classList.remove('show');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
-window.__cafe=()=>({room:scene==='house'&&hroom===5,open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
+window.__cafe=()=>({room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
 let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();}cfWas=on;},300);

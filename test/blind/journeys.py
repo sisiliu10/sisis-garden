@@ -1287,6 +1287,13 @@ def cafe(pw, chk, device):
         c.press(pg.locator("#idaX"))
         chk("× closes the talk", wait_text_fn(pg, lambda: not C()["open"], 3000))
         chk("and the chat bar is back", wait_seen(pg, pg.locator("#chatbar"), 3000))
+        # the chairs at the little tables: tap one and you sit down, tap it again and you get up
+        c.point(*spot("seat2"))
+        chk(("tap" if c.mobile else "click") + " a chair: you walk over and sit down on it", wait_text_fn(pg, lambda: C()["seat"] == 2, 10000), str(C()))
+        c.point(*spot("seat2"))
+        chk("the same chair again: you get up and stand in front of it", wait_text_fn(pg, lambda: C()["seat"] is None and C()["y"] >= 149, 4000), str(C()))
+        c.point(*spot("seat1"))
+        chk("sit on another chair", wait_text_fn(pg, lambda: C()["seat"] == 1, 10000), str(C()))
         c.point(*spot("exit"))
         chk("the door at the bottom leads back to the garden", wait_text_fn(pg, lambda: not C()["room"], 12000), str(C()))
     finally:

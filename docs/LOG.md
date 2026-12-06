@@ -2,6 +2,18 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 6. Dez 2026, später Abend (im Café Ida hinsetzen)
+- Sisi: „you should be able to sit down on a chair as well!!!“. Jeder der acht Stühle an den vier Tischen im Café Ida
+  ist jetzt ein Sitzplatz: antippen (oder E daneben) setzt dich hin, derselbe Stuhl noch mal oder ein Schritt mit den
+  Tasten steht dich wieder auf, du stehst dann vor dem Stuhl. Man sitzt mit Blick in den Raum; Sitzkante und
+  Vorderbeine des Stuhls liegen über dem Schoß, der Tisch über dem inneren Arm (Bob/Vera: liest sich sofort als Sitzen).
+- Live: die Präsenz trägt `cs` (1 bis 8), andere im Café sehen dich auf dem Stuhl; ein besetzter Stuhl ist besetzt
+  (Fehlerton). Nichts wird gespeichert.
+- Vera: drei Runden „fix“ (Schienbein-Pixel unter dem Sitz; Schuhe neben den Stuhlbeinen; besetzter Stuhl breiter als
+  sein leerer Zwilling). Jetzt: die Figur endet an der Sitzkante, Sitz und Beine sind genau die des leeren Stuhls.
+  Test `cafe` um Hinsetzen, Aufstehen und Stuhlwechsel erweitert.
+- Annahme: Sitzen ist erst mal nur Gemütlichkeit; mit Ida reden geht weiter an der Theke (Tippen auf Ida steht dich auf).
+
 ## 6. Dez 2026, später Abend (Café Ida ohne Box, gemähter Rasen wie normal)
 - Sisi: „cafe sieht nicht gut aus“ und dann „will nicht dass in so einer box haben“. Das Café füllt jetzt den ganzen
   Bildschirm, ohne Rahmen und ohne dunkle Stufen: cremefarbene Wand mit salbeigrüner Täfelung, warmer Holzboden,

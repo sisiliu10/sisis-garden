@@ -240,6 +240,7 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Vera's verdicts:** round 1 fix (card covered cottage and sunflower; snow next to blooming flowers), round 2 fix
   (single-pixel lawn specks, two hedge stubs beside the card on the phone), round 3 fix (apple tree stacked on the beet).
   All fixed, but three rounds is the limit, so it waits for a fresh Vera tomorrow.
+- **Sisi's session (evening):** chairs in Café Ida: tap one to sit down, tap it again to get up; others see you seated (presence `cs`). Kim: cosy only, no coins. Bob: seat edge and front legs over the lap. Anna: `ALL PASS`. Vera: fix (one shin pixel), then ship.
 - **In progress:** the branch above. **Blocked:** nothing.
 - **CrazyGames:** nothing new from the team (the sign-in card doesn't exist there). Today's potions and wardrobe from
   Sisi's sessions are in a fresh `python3 build.py`, if you upload.
