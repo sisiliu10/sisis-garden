@@ -59,17 +59,25 @@ function drawHouseLight(t,nt){
   if(xmasOn()){g.globalAlpha=(.015+nt*.05)*pulse;disc(179+HDX,110+HDY,13,'#ffe08a');}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';}
 
-/* ---------- zoom in the garden (Sisi, 7 Dec 2026): mouse wheel on a computer, two fingers on a phone, + and - keys.
-   Whole-number steps (ZOOMS), so the pixels stay hard; the view follows you. Only in the garden. ---------- */
-{let zLast=0;const zStep=d=>{const now=performance.now();if(now-zLast<260||scene!=='garden')return;zLast=now;setZoom(zoomN+d);};
- cvs.addEventListener('wheel',e=>{if(scene!=='garden')return;e.preventDefault();if(Math.abs(e.deltaY)>3)zStep(e.deltaY<0?1:-1);},{passive:false});
- const pts=new Map();let d0=0;
+/* ---------- zoom in the garden (Sisi, 7 Dec 2026): two fingers on a touch screen, smooth, not in jumps. While the
+   fingers move, the finished picture is simply stretched around you (hard pixels, no smoothing); when they let go, the
+   game redraws at the nearest whole-number scale and glides the small rest. On a computer nothing zooms (Sisi: "as before"). ---------- */
+{const pts=new Map();let d0=0,f=1,ax=0,ay=0,live=false,S0=1;
+ const els=()=>[out,worldEl,typeof tagBox!=='undefined'?tagBox:null].filter(Boolean);
+ const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
- cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();if(scene==='garden')av.target=null;}},true);
+ const dpr=()=>devicePixelRatio||1;
+ function zoomEnd(){if(!live)return;live=false;
+   const want=S0*f,n=Math.round(want*dpr())-baseK;setZoom(n);
+   const cr=Math.round(clamp(camY,0,Math.max(0,TH-H))),cx=W<CW?Math.round(camXf):0,ax1=(OX-cx+av.x)*S,ay1=(OY+av.y-cr)*S,r=want/S;
+   worldEl.dataset.cam='translate('+snapPx(-cx*S)+','+snapPx(-cr*S)+')';
+   put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));}
+ cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2&&scene==='garden'){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
  cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(pts.size===2&&d0>0){const k=dist()/d0;if(k>1.25){zStep(1);d0=dist();}else if(k<.8){zStep(-1);d0=dist();}}},true);
- const up=e=>{pts.delete(e.pointerId);d0=0;};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
+   if(live&&pts.size===2){f=clamp(dist()/d0,baseK/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(scene==='garden')e.preventDefault();},{passive:false}));
- addEventListener('keydown',e=>{if(scene!=='garden'||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable))return;
-   if(e.key==='+'||e.key==='=')zStep(1);else if(e.key==='-')zStep(-1);});
- window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr};};}
+ window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
+ window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;zoomEnd();return window.__zoom();};}

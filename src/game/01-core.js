@@ -271,9 +271,9 @@ const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 const HD=2;
 // what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
-const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1;
+const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false;
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
-function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);out.style.transform=cvs.style.transform;}
+function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 // iPhones throw canvas pictures away under memory pressure (often while Safari is in the background) without an error:
 // the garden then turned black and everything left trails (Sisi, 5 Dec 2026). Check now and then and when you come
@@ -287,14 +287,13 @@ bg.addEventListener('contextrestored',()=>{if(typeof drawBG==='function')drawBG(
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
-// Zoom in the garden (Sisi, 7 Dec 2026: in and out like in Clash of Clans, the pixels stay hard): zoomN picks a bigger
-// whole-number scale, so less of the garden fits the screen and the view follows you sideways too. OX stays the garden's
+// Zoom in the garden (Sisi, 7 Dec 2026: in and out like in Clash of Clans, smooth, the pixels stay hard): zoomN is how
+// many whole screen pixels each game pixel gets on top of the normal size (baseK), up to three times the normal size, so less of the garden fits the screen and the view follows you sideways too. OX stays the garden's
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
-let zoomN=0,camXf=0,camXr=0,VX=0,BW=CW;
-const ZOOMS=[1,1.5,2,3];
+let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
 function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
-function setZoom(n){n=clamp(n,0,ZOOMS.length-1);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
+function setZoom(n){n=clamp(Math.round(n),0,2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
   camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
@@ -373,7 +372,7 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  if(scene==='garden'&&zoomN){k=Math.max(k+1,Math.round(k*ZOOMS[zoomN]));pxExact=true;}
+  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=Math.min(zoomN,2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;

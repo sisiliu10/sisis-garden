@@ -2269,9 +2269,9 @@ const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 const HD=2;
 // what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
-const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1;
+const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false;
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
-function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);out.style.transform=cvs.style.transform;}
+function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 // iPhones throw canvas pictures away under memory pressure (often while Safari is in the background) without an error:
 // the garden then turned black and everything left trails (Sisi, 5 Dec 2026). Check now and then and when you come
@@ -2285,14 +2285,13 @@ bg.addEventListener('contextrestored',()=>{if(typeof drawBG==='function')drawBG(
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
-// Zoom in the garden (Sisi, 7 Dec 2026: in and out like in Clash of Clans, the pixels stay hard): zoomN picks a bigger
-// whole-number scale, so less of the garden fits the screen and the view follows you sideways too. OX stays the garden's
+// Zoom in the garden (Sisi, 7 Dec 2026: in and out like in Clash of Clans, smooth, the pixels stay hard): zoomN is how
+// many whole screen pixels each game pixel gets on top of the normal size (baseK), up to three times the normal size, so less of the garden fits the screen and the view follows you sideways too. OX stays the garden's
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
-let zoomN=0,camXf=0,camXr=0,VX=0,BW=CW;
-const ZOOMS=[1,1.5,2,3];
+let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
 function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
-function setZoom(n){n=clamp(n,0,ZOOMS.length-1);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
+function setZoom(n){n=clamp(Math.round(n),0,2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
   camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
@@ -2371,7 +2370,7 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  if(scene==='garden'&&zoomN){k=Math.max(k+1,Math.round(k*ZOOMS[zoomN]));pxExact=true;}
+  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=Math.min(zoomN,2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
@@ -17856,20 +17855,28 @@ function drawHouseLight(t,nt){
   if(xmasOn()){g.globalAlpha=(.015+nt*.05)*pulse;disc(179+HDX,110+HDY,13,'#ffe08a');}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';}
 
-/* ---------- zoom in the garden (Sisi, 7 Dec 2026): mouse wheel on a computer, two fingers on a phone, + and - keys.
-   Whole-number steps (ZOOMS), so the pixels stay hard; the view follows you. Only in the garden. ---------- */
-{let zLast=0;const zStep=d=>{const now=performance.now();if(now-zLast<260||scene!=='garden')return;zLast=now;setZoom(zoomN+d);};
- cvs.addEventListener('wheel',e=>{if(scene!=='garden')return;e.preventDefault();if(Math.abs(e.deltaY)>3)zStep(e.deltaY<0?1:-1);},{passive:false});
- const pts=new Map();let d0=0;
+/* ---------- zoom in the garden (Sisi, 7 Dec 2026): two fingers on a touch screen, smooth, not in jumps. While the
+   fingers move, the finished picture is simply stretched around you (hard pixels, no smoothing); when they let go, the
+   game redraws at the nearest whole-number scale and glides the small rest. On a computer nothing zooms (Sisi: "as before"). ---------- */
+{const pts=new Map();let d0=0,f=1,ax=0,ay=0,live=false,S0=1;
+ const els=()=>[out,worldEl,typeof tagBox!=='undefined'?tagBox:null].filter(Boolean);
+ const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
- cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();if(scene==='garden')av.target=null;}},true);
+ const dpr=()=>devicePixelRatio||1;
+ function zoomEnd(){if(!live)return;live=false;
+   const want=S0*f,n=Math.round(want*dpr())-baseK;setZoom(n);
+   const cr=Math.round(clamp(camY,0,Math.max(0,TH-H))),cx=W<CW?Math.round(camXf):0,ax1=(OX-cx+av.x)*S,ay1=(OY+av.y-cr)*S,r=want/S;
+   worldEl.dataset.cam='translate('+snapPx(-cx*S)+','+snapPx(-cr*S)+')';
+   put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));}
+ cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2&&scene==='garden'){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
  cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(pts.size===2&&d0>0){const k=dist()/d0;if(k>1.25){zStep(1);d0=dist();}else if(k<.8){zStep(-1);d0=dist();}}},true);
- const up=e=>{pts.delete(e.pointerId);d0=0;};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
+   if(live&&pts.size===2){f=clamp(dist()/d0,baseK/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(scene==='garden')e.preventDefault();},{passive:false}));
- addEventListener('keydown',e=>{if(scene!=='garden'||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable))return;
-   if(e.key==='+'||e.key==='=')zStep(1);else if(e.key==='-')zStep(-1);});
- window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr};};}
+ window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
+ window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;zoomEnd();return window.__zoom();};}
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -18252,7 +18259,7 @@ function render(t){
   if(scene==='island'){renderIsland(t);return;}
   if(scene==='thought'){renderGx(t);return;}
   if(scene==='group'){renderGrp(t);return;}
-  const cr=Math.round(camY),cxr=W<CW?Math.round(camXf):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.style.transform=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;updateJump();
+  const cr=Math.round(camY),cxr=W<CW?Math.round(camXf):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
     // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
@@ -18551,7 +18558,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796623003"></script>
+<script src="config.js?v=1796634098"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18585,7 +18592,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '07.12. 06:56';
+  const BUILD = '07.12. 10:01';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -19394,7 +19401,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 06:56';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 10:01';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

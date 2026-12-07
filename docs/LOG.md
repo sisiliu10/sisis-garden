@@ -12,6 +12,10 @@ Newest on top. A few lines per session: built, decided, assumed.
   dort keinen). Der Gartenname ist beim Zoomen ausgeblendet. Test „zoom“.
 - Vera: „fix“ nur wegen zwei offener Fenster (Pflanzen-Fenster und Briefkasten zugleich): das ist altes Verhalten in der
   Nähe einer Pflanze, kommt auf die Liste. Titel beim Zoomen behoben.
+- 09:58, Sisi: „am Computer soll es bitte so sein wie vorher“: Mausrad und + / - zoomen nicht mehr, nur zwei Finger am Handy.
+- 09:59, Sisi: „soll so ein smoothes Ran- und Reinzoomen sein, nicht abgehackt“: beim Ziehen wird das fertige Bild
+  stufenlos gestreckt (harte Pixel, CSS), beim Loslassen zeichnet das Spiel in der nächsten ganzen Vergrößerung neu
+  und gleitet den Rest (0,18 s). Statt vier Stufen jede ganze Vergrößerung bis zum Dreifachen (`zoomN`, `baseK`).
 - Rauszoomen über die normale Ansicht hinaus gibt es nicht: die zeigt schon die ganze Gartenbreite.
 
 ## 7. Dez 2026, früh (HD-Raster: Grundlage für schärfere Pixel)

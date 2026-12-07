@@ -1768,10 +1768,14 @@ def zoom(pw, chk, device):
         c.enter()
         z0 = pg.evaluate("()=>window.__zoom()")
         dpr = pg.evaluate("()=>devicePixelRatio")
-        if c.mobile: z1 = pg.evaluate("()=>window.__zoom(1)")
-        else:
-            box = pg.locator("canvas#c").bounding_box(); pg.mouse.move(box["width"] / 2, box["height"] / 2); pg.mouse.wheel(0, -120); pg.wait_for_timeout(500)
-            z1 = pg.evaluate("()=>window.__zoom()")
+        if not c.mobile:   # on a computer nothing zooms (Sisi, 7 Dec: "as before"): not the wheel, not the + key
+            box = pg.locator("canvas#c").bounding_box(); pg.mouse.move(box["width"] / 2, box["height"] / 2); pg.mouse.wheel(0, -120); pg.keyboard.press("+"); pg.wait_for_timeout(500)
+            chk("on a computer the mouse wheel and + leave the garden as it is", pg.evaluate("()=>window.__zoom().n") == 0 and pg.evaluate("()=>window.__zoom().S") == z0["S"], str(z0))
+            return
+        z1 = pg.evaluate("()=>window.__zoom(1)")
+        zp = pg.evaluate("()=>window.__pinch(1.4)"); pg.wait_for_timeout(700)   # two fingers apart: the picture stretches, then settles
+        chk("pinching settles on a whole-number scale near where the fingers stopped", zp["n"] > 1 and abs(zp["S"] / z1["S"] - 1.4) < .25
+            and pg.evaluate("()=>document.getElementById('cOut').style.transform") == "" and not pg.evaluate("()=>window.__zoom().busy"), str(zp))
         chk("zooming in makes everything bigger", z1["n"] == 1 and z1["S"] > z0["S"] and z1["W"] < z0["W"], str((z0, z1)))
         chk("every game pixel is still a whole number of screen pixels", abs(z1["S"] * dpr - round(z1["S"] * dpr)) < 1e-6, str(z1))
         z2 = pg.evaluate("()=>window.__zoom(2)"); pg.wait_for_timeout(1500)
@@ -1781,7 +1785,7 @@ def zoom(pw, chk, device):
         chk("and a tap on it still opens the mailbox", wait_text_fn(pg, lambda: pg.locator("#mailM.show").count() == 1, 9000))
         pg.keyboard.press("Escape"); pg.evaluate("()=>window.__zoom(0)"); pg.wait_for_timeout(600)
         zb = pg.evaluate("()=>window.__zoom()")
-        chk("zooming out again shows the garden as before", zb["n"] == 0 and zb["S"] == z0["S"] and zb["W"] == z0["W"] and zb["camX"] == 0, str(zb))
+        chk("zooming out again shows the garden as before", all(zb[k] == z0[k] for k in ("n", "S", "W")) and zb["camX"] == 0, str(zb))
         pg.evaluate("()=>window.__zoom(2)"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the cottage is never zoomed", pg.evaluate("()=>window.__zoom().n") == 0)
     finally:
