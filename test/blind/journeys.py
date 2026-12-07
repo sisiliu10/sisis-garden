@@ -1786,6 +1786,9 @@ def zoom(pw, chk, device):
         pg.keyboard.press("Escape"); pg.evaluate("()=>window.__zoom(0)"); pg.wait_for_timeout(600)
         zb = pg.evaluate("()=>window.__zoom()")
         chk("zooming out again shows the garden as before", all(zb[k] == z0[k] for k in ("n", "S", "W")) and zb["camX"] == 0, str(zb))
+        zo = pg.evaluate("()=>window.__zoom(-9)"); pg.wait_for_timeout(500)   # out: only as far as the whole garden fits (this tall phone shows it all already)
+        chk("zooming out never goes past the whole garden", zo["n"] <= 0 and zo["W"] >= z0["W"] and zo["S"] * dpr >= 1 and abs(zo["S"] * dpr - round(zo["S"] * dpr)) < 1e-6, str(zo))
+        pg.evaluate("()=>window.__zoom(0)")
         pg.evaluate("()=>window.__zoom(2)"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the cottage is never zoomed", pg.evaluate("()=>window.__zoom().n") == 0)
     finally:

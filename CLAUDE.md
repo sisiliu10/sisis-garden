@@ -33,7 +33,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   would use half steps, but Sisi saw a fine avatar sketch and did not like the finer look (7 Dec): avatars and the world
   stay on the game-pixel grid, nothing is drawn finer until she says so. Never two pixel sizes in one picture. Don't reset `g`'s transform to
   identity (use `g.setTransform(HD,0,0,HD,0,0)`); `cvs.width` is `W*HD`.
-- Zoom (Sisi, 7 Dec 2026, garden only): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
+- Zoom (Sisi, 7 Dec 2026, garden only): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x; negative = zoomed out, down to `zoomMin()`: the whole garden on screen), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
   view then follows you sideways too. `OX` is the world's side margin (bounds), `VX` = `OX` minus the view's scroll: use
   `VX` for anything drawn or tapped on screen in the garden, `OX` for where things may be in the world.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:

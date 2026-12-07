@@ -293,8 +293,11 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
 function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
-function setZoom(n){n=clamp(Math.round(n),0,2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
-  camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
+// out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
+// sky; a screen that already shows all of it has nothing further out
+function zoomMin(){const kMin=Math.max(1,Math.ceil(innerHeight*(devicePixelRatio||1)/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
+function setZoom(n){n=clamp(Math.round(n),zoomMin(),2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
+  av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
 // Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
@@ -372,7 +375,7 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=Math.min(zoomN,2*baseK);k=baseK+zoomN;pxExact=true;}
+  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;

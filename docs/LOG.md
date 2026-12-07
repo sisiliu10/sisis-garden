@@ -16,6 +16,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 - 09:59, Sisi: „soll so ein smoothes Ran- und Reinzoomen sein, nicht abgehackt“: beim Ziehen wird das fertige Bild
   stufenlos gestreckt (harte Pixel, CSS), beim Loslassen zeichnet das Spiel in der nächsten ganzen Vergrößerung neu
   und gleitet den Rest (0,18 s). Statt vier Stufen jede ganze Vergrößerung bis zum Dreifachen (`zoomN`, `baseK`).
+- 10:19, Sisi: „man soll noch weiter rauszoomen können“ für einen weiteren Blick über den Garten: `zoomN` darf negativ
+  werden, bis der ganze Garten von oben bis unten auf den Bildschirm passt (`zoomMin()`); auf einem hohen Handy, das
+  schon alles zeigt, geht es nicht weiter raus. Die Zeile darunter ist damit überholt.
 - Rauszoomen über die normale Ansicht hinaus gibt es nicht: die zeigt schon die ganze Gartenbreite.
 
 ## 7. Dez 2026, früh (HD-Raster: Grundlage für schärfere Pixel)
