@@ -507,6 +507,8 @@
   .qrank div{display:flex;justify-content:space-between;background:rgba(255,255,255,.08);padding:6px 10px;font-size:16px}
   .btn.qjoin{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;top:60px;z-index:6;font-size:15px;background:#e8506c;color:#fff}
   .ptag{position:fixed;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);color:#fff;background:rgba(42,36,48,.72);padding:2px 5px;white-space:nowrap;pointer-events:none;z-index:3}
+  /* the town's residents (Vera: their names must read): ink on paper, the bubbles' size, a hard shadow */
+  .ptag.rtag{font-family:'Pixelify Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:var(--paper,#fffdf7);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:0 5px;line-height:16px}
   .online{color:#3d9a35;font-weight:600}
   .logs{margin-top:10px;border-top:2px dashed #d9d2c4;padding-top:8px}
   .logs:empty{display:none}
@@ -4660,6 +4662,7 @@ function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){
   const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4);},true);}
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+8);}
 function forestPointer(lx,ly){
+  if(townTap('forest',lx,ly))return;   // a resident: they say something
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -4979,7 +4982,7 @@ function wdLayers(nb){if(wdLay[nb])return wdLay[nb];if(!wdBase)wdBase=wdBake();
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#16214a',nb*.1375):c,w=wdWorld();
   roomOrigin();
-  setTimeout(()=>placeTags(inF,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  setTimeout(()=>placeTags(inF.concat(townTags('forest')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   wdNbUse(nb);const L=wdLayers(nb);
   g.fillStyle=sh('#2c5a3a');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
@@ -4991,6 +4994,7 @@ function renderForest(t){
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0])drawVineBranch(nb);}});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
+  townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
   const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');
@@ -5095,7 +5099,7 @@ const CF_OBJ=[
   ...CF_SEATS.map(([x,y,k,ux,uy],i)=>({k:'seat'+i,seat:i,x:ux,y:uy,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
   {k:'sign',x:44,y:264,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[36,260,52,280]},
 ];
-function cSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)s.add(p.cs-1);});return s;}
+function cSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)s.add(p.cs-1);});townSeats().forEach(i=>s.add(i));return s;}   // the residents' seats too
 function cafeSit(i){
   if(cSeat===i){cafeStand();return;}
   if(cSeatsTaken().has(i)){try{Sfx.err();}catch(e){}return;}
@@ -5156,6 +5160,7 @@ function cGo(tx,ty,cb){
   step(0);
 }
 function cafePointer(lx,ly){
+  if(townTap('cafe',lx,ly))return;   // a resident: they say something
   if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){cafeStand();return;}cafeStand();}
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.k==='exit'){cGo(CF_DX,CF_TB-4,()=>{av.target={x:CF_DX,y:CF_TB+6};});return;}
@@ -5560,7 +5565,8 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.0
   X.restore();}
 function renderCafe(t){
   const inC=livePeers().filter(p=>p.scene==='house'&&p.hr===5),nt=skyState().night,blink=(t%4)<.12,wx=WX&&typeof wxKind==='function'?wxKind(WX.c):'';
-  setTimeout(()=>placeTags(inC,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  const town=townIn('cafe'),townSeat=new Set(town.filter(r=>r.seat!==undefined).map(r=>r.seat));
+  setTimeout(()=>placeTags(inC.concat(townTags('cafe')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   roomOrigin();g.save();g.translate(RX,RY);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
   cafeOutside(L,T,Rt,B);
@@ -5577,7 +5583,7 @@ function renderCafe(t){
     {y:215,d:()=>drawBayTree(10,215)},{y:276,d:()=>drawSign(44,276)},
     ...CF_PLANTS.map(([x,y])=>({y,d:()=>drawCafePlant(x,y)})),
     {y:CF_T3[1]+1.5,d:()=>drawBistroTable(CF_T3[0],CF_T3[1],t)},{y:CF_T3[1]+2,d:()=>drawParasol(CF_T3[0],CF_T3[1])},
-    ...CF_CHAIRS.map(([cx,ty,i,b])=>({y:ty+.5,d:()=>{const sat=cSeat===i||inC.some(p=>p.cs===i+1);if(b){drawBistroBack(cx,ty+1);if(!sat)drawBistroFront(cx,ty+1);return;}
+    ...CF_CHAIRS.map(([cx,ty,i,b])=>({y:ty+.5,d:()=>{const sat=cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i);if(b){drawBistroBack(cx,ty+1);if(!sat)drawBistroFront(cx,ty+1);return;}
       if(!sat)drawCafeChair(cx,ty+1);else drawCafeChairBack(cx,ty+1);}})),
     {y:CF_LOVE[1]+1.5,d:()=>drawLoveTable(CF_LOVE[0],CF_LOVE[1],t)},{y:CF_T2[1]+1.5,d:()=>drawRoundTable(CF_T2[0],CF_T2[1],t)},
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
@@ -5599,6 +5605,7 @@ function renderCafe(t){
     list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
     list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
+  town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();cafeRoof(t);
@@ -7637,7 +7644,7 @@ function livePeers(){
 function placeTags(list,toScreen){
   const keep=new Set();
   list.forEach(p=>{keep.add(p.id);let el=tagBox.querySelector(`[data-p="${p.id}"]`);
-    if(!el){el=document.createElement('div');el.className='ptag';el.dataset.p=p.id;tagBox.appendChild(el);}
+    if(!el){el=document.createElement('div');el.className=String(p.id).startsWith('res-')?'ptag rtag':'ptag';el.dataset.p=p.id;tagBox.appendChild(el);}
     if(el.textContent!==p.name){el.textContent=p.name;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+4;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     const [sx,sy]=toScreen(p.x,p.y-29-potLift(p.pt)); el.style.left=Math.round(clamp(sx,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px'; el.style.top=Math.round(sy-el._oh)+'px';});
@@ -15728,6 +15735,94 @@ function lawnUpdate(){
 window.__lawn_state=()=>{const m=lwHere();if(!m)return null;let full=0,reg=0,mown=0;for(const v of m.c){if(v===0)full++;else if(v===1)reg++;else mown++;}
   return {g:m.g,r:m.r,level:lwLevel(m.g),mown,mowing,cut:mwCut,mower:mwPos(),drawn:!lwEmpty};};
 window.__lawnSpot=k=>{const p=k==='mower'?mwPos():{x:av.x,y:av.y-10};return window.__garden(p.x,p.y-6);};
+/* ---------- the town's residents (Sisi, 7 Dec 2026: "like SimCity, multiplayer, NPCs with their own personalities and
+   developments", and not hollow). Step 1 of "Living Town: Design": four neighbours live by fixed routines, no AI yet.
+   Everything comes from the clock, so everyone online sees them in the same place doing the same thing.
+   A town day is 4 real hours (24 town hours of 10 minutes each). Each visit: [from, to, place, spot, lines].
+   spot: a café seat (or two, alternating by day), 'stage' (Leon plays in the café), or a forest activity.
+   Their lines only say what they are doing now: no numbers yet (step 2), no AI yet (step 3). ---------- */
+const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
+const TOWN=[
+  {k:'marta',n:'Marta',look:{skin:'#f2cfae',hair:'bun',hairColor:'#7a4a2a',top:'#f4a7b9',shirt:'tee',bottom:'dress',bottomColor:'#c9714f',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[5,8,'cafe',[0,2],["First coffee after the morning bake.","The buns came out well today.","Ida still takes my rolls, bless her."]],
+        [15,17,'cafe',[9,10],["A slice of my own cake, for once.","Pumpkins are scarce this week.","One day I'll have my own stall."]]]},
+  {k:'otto',n:'Otto',look:{skin:'#d9a27a',hair:'short',hairColor:'#a8a8b0',top:'#3f6a8a',shirt:'tee',bottom:'pants',bottomColor:'#4a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[4,10,'forest','fish',["Quiet. You'll scare the fish.","The old pike is in there. I've seen her.","Thirty years at this stream."]],
+        [10,12,'cafe',[6,3],["Black coffee. Nothing fancy.","Prices these days, honestly.","Don't sit there, that's Marta's side."]],
+        [12,17,'forest','fish',["Second shift. The pike bites after noon.","Hm.","Not a word about the fish I lost."]],
+        [17,19,'cafe',[12,11],["The terrace is the best seat in town.","Evening light on the stream, that's all I need."]]]},
+  {k:'pia',n:'Pia',look:{skin:'#8a5a3c',hair:'pony',hairColor:'#1d1a22',top:'#f2c94c',shirt:'tee',bottom:'shorts',bottomColor:'#4f8fd8',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[7,9,'cafe',[2,1],["Hot chocolate! With the foam!","Marta says I can help her later.","Did you know Otto talks to the fish?"]],
+        [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
+        [13,15,'cafe',[11,12],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
+        [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
+  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
+        [12,14,'cafe',[4,5],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
+        [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
+        [19,22,'cafe','stage',["This one's new. Be kind.","Thank you, thank you.","Is anyone listening? Ah, there you are."]]]},
+];
+let townOff=0;   // the tests move the town clock with this
+const townNow=()=>Date.now()/1000+townOff;
+// the way in: over the terrace and through the door, then round the long table to the seat
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,214],[CF_DX,176]];
+  if(spot==='stage')return P.concat([[112,176],[112,124],[88,112]]);
+  const [,,,sx,sy]=CF_SEATS[spot];
+  if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,262],[sx,sy]];   // the terrace: no need to go in
+  if(spot<=6)return P.concat([[112,176],[112,124],[sx,124],[sx,sy]]);
+  if(spot<=8)return P.concat([[112,176],[112,200],[sx,sy]]);
+  return P.concat([[sx,176],[sx,sy]]);}
+const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
+function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
+  return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}
+function tLen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l;}
+// where a resident is right now, and what they are doing (null: away, at home or at work off screen)
+function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now-day*TOWN_DAY;
+  for(const v of R.day){const t0=v[0]*TOWN_H,t1=v[1]*TOWN_H;if(s<t0||s>=t1)continue;
+    let spot=Array.isArray(v[3])?v[3][day%v[3].length]:v[3];
+    if(typeof spot==='number'&&taken&&taken.has(spot)&&Array.isArray(v[3]))spot=v[3].find(q=>!taken.has(q))??spot;   // someone sits there: the other seat
+    const P=v[2]==='cafe'?tCafePath(spot):tForestPath(spot),len=tLen(P),tw=len/TOWN_SP,e=s-t0,base={place:v[2],spot,v,R};
+    if(e<tw){const p=idaAlong(P,e*TOWN_SP);return Object.assign(base,{x:Math.round(p.x),y:Math.round(p.y),walk:true,back:p.dy<-.5});}
+    if(s>t1-tw){const p=idaAlong(P,len-(s-(t1-tw))*TOWN_SP);return Object.assign(base,{x:Math.round(p.x),y:Math.round(p.y),walk:true,back:p.dy>.5});}
+    if(typeof spot==='number')return Object.assign(base,{seat:spot,x:CF_SEATS[spot][0],y:CF_SEATS[spot][1]});
+    if(spot==='berries'){   // from bush to bush: 30 s picking, 10 s walking to the next
+      const c=(s-t0-tw)%120,k=Math.floor(c/40),ph=c-k*40,a=TF_BUSH[k],b=TF_BUSH[(k+1)%3];
+      if(ph<30)return Object.assign(base,{x:a[0],y:a[1],act:'pick'});
+      const u=(ph-30)/10;return Object.assign(base,{x:Math.round(a[0]+(b[0]-a[0])*u),y:Math.round(a[1]+(b[1]-a[1])*u),walk:true,back:b[1]<a[1]});}
+    if(spot==='play'){const a=(s-t0)*.9;return Object.assign(base,{x:Math.round(TF_PLAY[0]+Math.cos(a)*26),y:Math.round(TF_PLAY[1]+Math.sin(a*1.3)*12),walk:true,back:Math.sin(a*1.3)<0});}
+    const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
+  return null;}
+// everyone in one place: the café seats go to whoever came first, so two residents never share a chair
+function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);}
+  const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
+function townSeats(){return new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));}
+// what they carry: Leon his guitar, Otto his rod, Pia her basket
+function townProps(st,t){const {x,y}=st,k=st.R.k;
+  if(k==='leon'&&(st.act==='guitar'||st.spot==='stage')&&!st.walk){ell(x+1,y-12,4,3,CF_INK);ell(x+1,y-12,3,2,'#c98a4a');R(x,y-13,2,1,'#5a3a20');
+    for(let i=0;i<7;i++)R(x+3+i,y-15-i,1,1,CF_INK);R(x+9,y-23,2,2,CF_INK);
+    const p=(t*.7)%1;X.globalAlpha=1-p;const nx=x+8+Math.round(Math.sin(t*2)*2),ny=y-30-Math.round(p*12);R(nx,ny,1,4,CF_INK);R(nx-2,ny+3,2,2,CF_INK);X.globalAlpha=1;}
+  if(k==='otto'&&st.act==='fish'){for(let i=0;i<14;i++)R(x-4-i,y-16-Math.round(i*.8),1,1,'#6a4228');X.globalAlpha=.7;for(let i=0;i<12;i++)R(x-18,y-27+i*2,1,1,'#e8f6fc');X.globalAlpha=1;
+    const b=Math.sin(t*3)>.9?1:0;R(x-19,y-3+b,3,2,'#e8483c');}
+  if(k==='pia'&&st.spot==='berries'){R(x+4,y-14,7,5,CF_INK);R(x+5,y-13,5,3,'#c9a466');R(x+5,y-14,1,1,'#d9483b');R(x+7,y-14,1,1,'#5a3a9a');R(x+9,y-14,1,1,'#d9483b');R(x+6,y-17,3,1,CF_INK);}}
+function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=((t+st.x)%4)<.12;
+  drawAvatar(g,st.x,st.y,st.R.look,{frame:fr,back:st.back,blink:bl,t,pk:'res-'+st.R.k});townProps(st,t);}
+// they speak: when you tap them, and now and then by themselves (the same line at the same moment for everyone)
+let townSays={};
+function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}
+function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
+function townTap(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;
+    if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2){const n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}}
+  return false;}
+function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
+  list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
+    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
+    if(t)items.push({id:'res-'+st.R.k,x:st.x,y:st.seat!==undefined?st.y-6:st.y,t,lift:9});});}   // above their name tag
+function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
+window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
+window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
+window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;
+  return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
+window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));
 /* ================= Arcade: score games with friends-only leaderboards ================= */
 // Each cabinet keeps your best score in gardens/<you>/x/arcade (friends can read it).
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
@@ -18277,6 +18372,7 @@ function drawBubbles(){
   else if(fishSay&&fishSay.until>now&&(sc==='garden'||sc==='house'&&hroom===4)) items.push({id:'me',x:av.x,y:av.y-(av.kh||0)-(fish&&fish.ph==='show'?22:0),t:fishSay.t});
   else if(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000) items.push({id:'me~ty',x:av.x,y:myY,ty:true,lift:myLift});
   livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y,lift=p.dk?0:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
+  if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');   // the residents speak
   const keep=new Set();
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
@@ -18720,7 +18816,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796672955"></script>
+<script src="config.js?v=1796675692"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18797,7 +18893,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '07.12. 20:49';
+  const BUILD = '07.12. 21:34';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -19606,7 +19702,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 20:49';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 21:34';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

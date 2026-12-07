@@ -235,6 +235,7 @@ function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){
   const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4);},true);}
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+8);}
 function forestPointer(lx,ly){
+  if(townTap('forest',lx,ly))return;   // a resident: they say something
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -554,7 +555,7 @@ function wdLayers(nb){if(wdLay[nb])return wdLay[nb];if(!wdBase)wdBase=wdBake();
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#16214a',nb*.1375):c,w=wdWorld();
   roomOrigin();
-  setTimeout(()=>placeTags(inF,(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  setTimeout(()=>placeTags(inF.concat(townTags('forest')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   wdNbUse(nb);const L=wdLayers(nb);
   g.fillStyle=sh('#2c5a3a');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
@@ -566,6 +567,7 @@ function renderForest(t){
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0])drawVineBranch(nb);}});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
+  townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
   const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');

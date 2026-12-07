@@ -57,6 +57,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
   seat (`CF_SEATS`); see below). Game files share one scope: give every
   function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
+- The town's residents (`10-town.js`, Sisi 7 Dec 2026, design doc "Living Town: Design"): Marta, Otto, Pia, Leon live by
+  routines from the clock (a town day = 4 real hours), the same for everyone; they sit in the café (their seats count as taken),
+  fish, pick berries and play in the forest, and say a line when tapped. Systems first, AI only as their voice later; the
+  AI may never invent numbers or facts. Sisi allowed residents to name other players (7 Dec 2026).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.

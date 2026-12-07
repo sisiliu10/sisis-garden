@@ -1693,6 +1693,26 @@ JOURNEYS += [
 ]
 
 
+# --- the town's residents (step 1 of "Living Town"): routines by the clock, the same for everyone, they speak when tapped
+def town(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2000)
+        st = {r["k"]: r for r in pg.evaluate("()=>window.__townAt(7.5)")}
+        chk("at half past seven (town time) Marta and Pia sit on the window seat", st["marta"]["place"] == "cafe" and st["pia"]["place"] == "cafe" and st["marta"]["seat"] is not None and st["pia"]["seat"] is not None, str(st))
+        chk("Otto is fishing in the forest, Leon is not up yet", st["otto"]["place"] == "forest" and st["leon"]["place"] is None, str(st))
+        pg.wait_for_timeout(800)
+        c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
+        chk(("tap" if c.mobile else "click") + " Marta: she says something", wait_text_fn(pg, lambda: "marta" in pg.evaluate("()=>window.__townSays()"), 3000) and pg.locator('#bubbles [data-b="res-marta"]').count() == 1)
+        chk("her name hangs over her", pg.locator('[data-p="res-marta"]').inner_text().strip() == "Marta")
+        st = {r["k"]: r for r in pg.evaluate("()=>window.__townAt(20.2)")}
+        chk("in the evening Leon plays in the caf\u00e9", st["leon"]["place"] == "cafe" and st["leon"]["seat"] is None, str(st))
+        st = {r["k"]: r for r in pg.evaluate("()=>window.__townAt(2)")}
+        chk("at night everyone is at home", all(r["place"] is None for r in st.values()), str(st))
+    finally:
+        c.close()
+
+
 # --- Ida's menu in Café Ida: the chalkboard opens her eight things; tapping one asks her for it ----------------------
 def cafe_menu(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1712,6 +1732,8 @@ def cafe_menu(pw, chk, device):
 
 
 JOURNEYS += [
+    ("D town", town, DESKTOP),
+    ("P town", town, PHONE),
     ("D cafe menu", cafe_menu, DESKTOP),
     ("P cafe menu", cafe_menu, PHONE),
 ]

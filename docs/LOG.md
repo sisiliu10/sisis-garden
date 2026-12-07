@@ -22,6 +22,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, später Abend (Lebendige Stadt, Schritt 1: die Bewohner)
+- Sisi: Ja zum Plan, und Bewohner dürfen andere Spieler beim Namen nennen. Schritt 1 aus „Living Town: Design“:
+  `src/game/10-town.js`. Vier Bewohner (Marta, Otto, Pia, Leon) leben nach festen Tagesabläufen, ohne KI. Ein Stadttag
+  dauert 4 echte Stunden (24 Stadtstunden zu je 10 Minuten), alles kommt aus der Uhr, also sehen alle Spieler dasselbe.
+  Im Café kommen sie über die Terrasse, setzen sich auf Plätze (die dann für Spieler belegt sind; sitzt dort schon jemand,
+  nehmen sie den anderen Platz des Tages), Leon spielt abends neben dem Fenster Gitarre. Im Wald angelt Otto, Pia pflückt
+  Beeren (Korb), Leon übt. Antippen: ein Satz aus ihren Zeilen; ab und zu sagen sie von selbst etwas (für alle gleich).
+  Namensschilder für Bewohner in Tinte auf Papier (`.rtag`, Vera). Noch keine Zahlen (Schritt 2), noch keine KI (Schritt 3).
+  Tests: `town` (Desktop und Handy). Hooks: `window.__town`, `__townAt(h)`, `__townSpot(k)`, `__townSays`.
+
 ## 7. Dez 2026, Nacht (Café: Licht, Theke, Spuren von Gästen; Plan für die lebendige Stadt)
 - Sisi: „listen to your own recs“ (Crew aus anderen Fächern). Café-Inhaber: Trinkgeldglas und gestapelte Tassen an der
   Theke. Innenarchitektin: die frei stehende Pflanze steht jetzt an der Wand neben der Tür. Kamerafrau: Tageslicht fällt

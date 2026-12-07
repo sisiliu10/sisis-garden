@@ -1,0 +1,88 @@
+/* ---------- the town's residents (Sisi, 7 Dec 2026: "like SimCity, multiplayer, NPCs with their own personalities and
+   developments", and not hollow). Step 1 of "Living Town: Design": four neighbours live by fixed routines, no AI yet.
+   Everything comes from the clock, so everyone online sees them in the same place doing the same thing.
+   A town day is 4 real hours (24 town hours of 10 minutes each). Each visit: [from, to, place, spot, lines].
+   spot: a café seat (or two, alternating by day), 'stage' (Leon plays in the café), or a forest activity.
+   Their lines only say what they are doing now: no numbers yet (step 2), no AI yet (step 3). ---------- */
+const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
+const TOWN=[
+  {k:'marta',n:'Marta',look:{skin:'#f2cfae',hair:'bun',hairColor:'#7a4a2a',top:'#f4a7b9',shirt:'tee',bottom:'dress',bottomColor:'#c9714f',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[5,8,'cafe',[0,2],["First coffee after the morning bake.","The buns came out well today.","Ida still takes my rolls, bless her."]],
+        [15,17,'cafe',[9,10],["A slice of my own cake, for once.","Pumpkins are scarce this week.","One day I'll have my own stall."]]]},
+  {k:'otto',n:'Otto',look:{skin:'#d9a27a',hair:'short',hairColor:'#a8a8b0',top:'#3f6a8a',shirt:'tee',bottom:'pants',bottomColor:'#4a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[4,10,'forest','fish',["Quiet. You'll scare the fish.","The old pike is in there. I've seen her.","Thirty years at this stream."]],
+        [10,12,'cafe',[6,3],["Black coffee. Nothing fancy.","Prices these days, honestly.","Don't sit there, that's Marta's side."]],
+        [12,17,'forest','fish',["Second shift. The pike bites after noon.","Hm.","Not a word about the fish I lost."]],
+        [17,19,'cafe',[12,11],["The terrace is the best seat in town.","Evening light on the stream, that's all I need."]]]},
+  {k:'pia',n:'Pia',look:{skin:'#8a5a3c',hair:'pony',hairColor:'#1d1a22',top:'#f2c94c',shirt:'tee',bottom:'shorts',bottomColor:'#4f8fd8',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[7,9,'cafe',[2,1],["Hot chocolate! With the foam!","Marta says I can help her later.","Did you know Otto talks to the fish?"]],
+        [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
+        [13,15,'cafe',[11,12],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
+        [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
+  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+   day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
+        [12,14,'cafe',[4,5],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
+        [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
+        [19,22,'cafe','stage',["This one's new. Be kind.","Thank you, thank you.","Is anyone listening? Ah, there you are."]]]},
+];
+let townOff=0;   // the tests move the town clock with this
+const townNow=()=>Date.now()/1000+townOff;
+// the way in: over the terrace and through the door, then round the long table to the seat
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,214],[CF_DX,176]];
+  if(spot==='stage')return P.concat([[112,176],[112,124],[88,112]]);
+  const [,,,sx,sy]=CF_SEATS[spot];
+  if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,262],[sx,sy]];   // the terrace: no need to go in
+  if(spot<=6)return P.concat([[112,176],[112,124],[sx,124],[sx,sy]]);
+  if(spot<=8)return P.concat([[112,176],[112,200],[sx,sy]]);
+  return P.concat([[sx,176],[sx,sy]]);}
+const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
+function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
+  return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}
+function tLen(P){let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l;}
+// where a resident is right now, and what they are doing (null: away, at home or at work off screen)
+function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now-day*TOWN_DAY;
+  for(const v of R.day){const t0=v[0]*TOWN_H,t1=v[1]*TOWN_H;if(s<t0||s>=t1)continue;
+    let spot=Array.isArray(v[3])?v[3][day%v[3].length]:v[3];
+    if(typeof spot==='number'&&taken&&taken.has(spot)&&Array.isArray(v[3]))spot=v[3].find(q=>!taken.has(q))??spot;   // someone sits there: the other seat
+    const P=v[2]==='cafe'?tCafePath(spot):tForestPath(spot),len=tLen(P),tw=len/TOWN_SP,e=s-t0,base={place:v[2],spot,v,R};
+    if(e<tw){const p=idaAlong(P,e*TOWN_SP);return Object.assign(base,{x:Math.round(p.x),y:Math.round(p.y),walk:true,back:p.dy<-.5});}
+    if(s>t1-tw){const p=idaAlong(P,len-(s-(t1-tw))*TOWN_SP);return Object.assign(base,{x:Math.round(p.x),y:Math.round(p.y),walk:true,back:p.dy>.5});}
+    if(typeof spot==='number')return Object.assign(base,{seat:spot,x:CF_SEATS[spot][0],y:CF_SEATS[spot][1]});
+    if(spot==='berries'){   // from bush to bush: 30 s picking, 10 s walking to the next
+      const c=(s-t0-tw)%120,k=Math.floor(c/40),ph=c-k*40,a=TF_BUSH[k],b=TF_BUSH[(k+1)%3];
+      if(ph<30)return Object.assign(base,{x:a[0],y:a[1],act:'pick'});
+      const u=(ph-30)/10;return Object.assign(base,{x:Math.round(a[0]+(b[0]-a[0])*u),y:Math.round(a[1]+(b[1]-a[1])*u),walk:true,back:b[1]<a[1]});}
+    if(spot==='play'){const a=(s-t0)*.9;return Object.assign(base,{x:Math.round(TF_PLAY[0]+Math.cos(a)*26),y:Math.round(TF_PLAY[1]+Math.sin(a*1.3)*12),walk:true,back:Math.sin(a*1.3)<0});}
+    const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
+  return null;}
+// everyone in one place: the café seats go to whoever came first, so two residents never share a chair
+function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);}
+  const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
+function townSeats(){return new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));}
+// what they carry: Leon his guitar, Otto his rod, Pia her basket
+function townProps(st,t){const {x,y}=st,k=st.R.k;
+  if(k==='leon'&&(st.act==='guitar'||st.spot==='stage')&&!st.walk){ell(x+1,y-12,4,3,CF_INK);ell(x+1,y-12,3,2,'#c98a4a');R(x,y-13,2,1,'#5a3a20');
+    for(let i=0;i<7;i++)R(x+3+i,y-15-i,1,1,CF_INK);R(x+9,y-23,2,2,CF_INK);
+    const p=(t*.7)%1;X.globalAlpha=1-p;const nx=x+8+Math.round(Math.sin(t*2)*2),ny=y-30-Math.round(p*12);R(nx,ny,1,4,CF_INK);R(nx-2,ny+3,2,2,CF_INK);X.globalAlpha=1;}
+  if(k==='otto'&&st.act==='fish'){for(let i=0;i<14;i++)R(x-4-i,y-16-Math.round(i*.8),1,1,'#6a4228');X.globalAlpha=.7;for(let i=0;i<12;i++)R(x-18,y-27+i*2,1,1,'#e8f6fc');X.globalAlpha=1;
+    const b=Math.sin(t*3)>.9?1:0;R(x-19,y-3+b,3,2,'#e8483c');}
+  if(k==='pia'&&st.spot==='berries'){R(x+4,y-14,7,5,CF_INK);R(x+5,y-13,5,3,'#c9a466');R(x+5,y-14,1,1,'#d9483b');R(x+7,y-14,1,1,'#5a3a9a');R(x+9,y-14,1,1,'#d9483b');R(x+6,y-17,3,1,CF_INK);}}
+function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=((t+st.x)%4)<.12;
+  drawAvatar(g,st.x,st.y,st.R.look,{frame:fr,back:st.back,blink:bl,t,pk:'res-'+st.R.k});townProps(st,t);}
+// they speak: when you tap them, and now and then by themselves (the same line at the same moment for everyone)
+let townSays={};
+function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}
+function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
+function townTap(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;
+    if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2){const n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}}
+  return false;}
+function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
+  list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
+    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
+    if(t)items.push({id:'res-'+st.R.k,x:st.x,y:st.seat!==undefined?st.y-6:st.y,t,lift:9});});}   // above their name tag
+function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
+window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
+window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
+window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;
+  return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
+window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));
