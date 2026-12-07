@@ -35,11 +35,16 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill),
-  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you; the room fills the whole screen, never a framed box;
-  since 6 Dec night it has corners, not a hall: window seats, the coffee bar (Ida on the right), a community table, a reading
-  corner with the cat, a table for two, a record player (the café plays the record you pick); you can sit on every seat
-  (`CF_SEATS`); beyond the room benches under side windows; see below). Game files share one scope: give every
-  function a room-specific name (the café's `drawCounter` once replaced the kitchen's).
+  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you.
+  Since 7 Dec (Sisi: no huge walls, no empty foreground, no small furniture, no zoom, the vibe of her garden, real walls,
+  only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its
+  front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Cream wall tops, a door
+  in the front wall, lawn, hedge, trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
+  window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the record player
+  (the café plays the record you pick), the café cat. No bookshelf, armchair or other non-café things. Ida walks out to wipe
+  a table now and then (`idaState()`, by the clock, the same for everyone). You can sit on every
+  seat (`CF_SEATS`); see below). Game files share one scope: give every
+  function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
@@ -71,6 +76,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   `data/users/<OWNER>/geo/<uid>` (readable by the garden keeper only), never the IP. Sisi chose this (1 Dec 2026).
   ElevenLabs (only when the secret `ELEVENLABS_API_KEY` is set): the chat line a signed-in player sends, to read it
   aloud on their own screen. Nothing else about the player. Limits in characters per player, day and month. Sisi chose this (2 Dec 2026).
+  Since 7 Dec (Sisi) also Ida's own answers, read in her voice (`voice:'ida'`, secret `IDA_VOICE`, default Matilda), on
+  by default, the speaker sticker in her panel turns it off; same limits (shared with the chat voice).
   Resend (only when RESEND_API_KEY, NOTIFY_EMAIL and NOTIFY_FROM are set): one email to the garden keeper when a newly
   signed-up player is first seen (name, handle, city, link to admin.html). Sisi asked for this (2 Dec 2026).
   Reports (kind 'report', only when a player reports someone or writes to the keeper): stored in
@@ -87,8 +94,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   works; the game has no mic of its own). Sent to Anthropic only, never the free Gemini tier: the line, this visit's last
   8 lines, and facts from the player's own game (name, coins, fish caught, forest bag, friends count, time, weather, up
   to 4 project names with days since watering). Ida's notes about a player (no sensitive things, max 700 characters)
-  live in `data/users/<uid>/npc/ida`, readable by that player only; "Ida's little notebook" (notepad sticker) shows them,
-  "Ask her to forget me" empties them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month
+  live in `data/users/<uid>/npc/ida`, readable by that player only; no notebook any more (Sisi, 7 Dec 2026), "Ask her
+  to forget me" in "A note on conversations" empties them. Nothing about other players. 40 lines per player a day, 400 a day and 4000 a month
   for everyone (`app/npc-usage/<month>`). Sisi chose all of this (5 Dec 2026). Redeployed 6 Dec (forgiving reader
   `idaRead`, her character); needs the ANTHROPIC_API_KEY secret (set by Sisi).
   Since 6 Dec (Sisi): a visit, not a chatbot. Wood-framed paper, taped portrait (24x24, moods), speech letter by letter,

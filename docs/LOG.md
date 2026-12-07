@@ -2,6 +2,41 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, Nacht (Café Ida: ein Häuschen im Garten, Ida putzt Tische)
+- Sisi: „die riesigen Wände, der leere Vordergrund und die kleinen Möbel machen den Raum so unnatürlich“, keine Deko mehr
+  dazu, kein Zoom, „vom Vibe her an meinen Garten halten“. Dann: der Avatar kam an der Seite nicht weiter (sie wählte
+  echte Wände), „Bücherregal und Sessel passen da nicht hin, bitte nur Sachen, die typisch sind für ein Café“, und
+  „Ida soll sich manchmal bewegen und z. B. Tisch putzen“. Diese Session baut das Café (Sisi).
+- Gebaut: das Café ist ein Häuschen im Garten, 224 x 288 (CFW, CFH), so breit wie ein Handy, die Vorderwand knapp über
+  den Knöpfen (am Handy über dem Hinweis „Back to the garden“, damit die Tür antippbar bleibt); auf kurzen Bildschirmen
+  läuft das Bild hoch und runter mit wie in der Spielhalle. Cremefarbene Mauerkronen, Tür mit Steinschwelle und
+  Sandweg, rundherum der Rasen des Gartens, Hecke, runde Bäume und hinten der Horizont des Gartens (Hügel, Wolken, Himmel).
+  Alles, was man als Boden sieht, ist begehbar.
+- Innen nur Café-Sachen, größer: Fensterbank mit Kissen unter dem großen Fenster (Garten draußen, weißer Rahmen, rosa
+  Vorhänge), Theke mit Kuchenvitrine, Ida und Espressomaschine, Tafel und Regal dahinter, zwei Barhocker,
+  Gemeinschaftstisch, Tisch für zwei mit Rose, runder Tisch mit Teekanne, Plattenspieler, Café-Katze. Weg sind
+  Leseecke (Regal, Sessel, Stehlampe, Beistelltisch, Teppich), Läufer, Wimpelkette, Fotos, Tassenhaken, Seitenfenster.
+  11 Sitzplätze. Farben wie im Garten: Honigdielen, Creme, Mintgrün, dunkle Ränder; abends warm und gedämpft.
+- Ersetzt die Diorama-Version im Café-Dukatz-Stil, die eine andere Session um 01:30 live gestellt hat (Sisi:
+  „Meins, so wie es ist“). Dass „All on the house.“ nicht mehr auf der Karte steht, bleibt.
+- Idas Panel (Sisi): „Idas Little Notebook bitte weg“: kein Notizbuch mehr, an seiner Stelle ein Lautsprecher-Sticker
+  für ihre Stimme. „Ask her to forget me“ steht jetzt unter „A note on conversations“, damit man sie weiter vergessen
+  lassen kann. „Da bitte andere Facts hin“: ihre Geschichte erzählt jetzt, was man im Café sieht (um fünf backen,
+  Mochi die Café-Katze, kennt jede Bestellung, frische Rose auf dem Tisch für zwei, alte Jazzplatten). Ihr Charakter im
+  `agents`-Prompt dazu passend (Farn Herbert und „Pflanzen wachsen besser“ raus), deployt per Dashboard.
+- Idas Stimme (Sisi: „das Eingetippte soll per Voice ausgesprochen werden“, gewählt: Idas Antworten): ElevenLabs,
+  Stimme Matilda (warm, mittleres Alter), über `agents` kind 'tts' mit `voice:'ida'` (bis 260 Zeichen), gleiche
+  Limits wie die Chat-Stimme (pro Spieler 3000 Zeichen am Tag, gesamt 55.000 im Monat: grob 350 Antworten). Ihr Mund
+  bewegt sich, solange sie spricht. Nur ihre Worte gehen dorthin; „A note on conversations“ sagt das.
+- Ida: alle 90 Sekunden nach der Uhr (alle sehen dasselbe) wischt sie einmal die Theke und geht einmal raus zu einem
+  Tisch (jedes Mal ein anderer), wischt ihn mit einem blauen Tuch und geht zurück. Spricht man mit ihr, bleibt sie an
+  der Bar; tippt man sie draußen an, öffnet sich das Gespräch gleich.
+- Fix: `drawChairBack` gab es schon im Fokus-Schreibtisch (gleicher Name, ein Scope), jetzt `drawCafeChairBack`.
+  Die Katze ist Pixel-Art auf ganzen Pixeln (halbe Pixel bei `ell` machten sie verschwommen).
+- Vera: Runde 1 „fix“ (Katze sah aus wie ein Braten), Runde 2 „ship“. Später: Ida am langen Tisch von vorn wischen
+  lassen, Tuch in der Hand; von hinten ein paar Haarsträhnen und eine Schürzenschleife; das kleine gelbe Plus am rechten
+  Thekenende prüfen.
+
 ## 7. Dez 2026, früh (Café Ida wie ein Diorama: niedrige Wände, kein leerer Vordergrund)
 - Sisi: Perspektive wie die Räume in Animal Crossing (zwei Bilder), „die riesigen Wände, der leere Vordergrund und die
   kleinen Möbel machen den Raum so unnatürlich“, keine neue Deko. Kamera näher geht nicht: der Raum muss in ganzen

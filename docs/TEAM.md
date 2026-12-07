@@ -157,6 +157,25 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 
 - **Status (6 Dec evening):** step 1 built with Vera's round-1 fixes; Café Ida map shopfront and Ida's menu ride along.
 
+### Café Ida as a little house in the garden — brief: Kim, answered: Bob, Anna (7 Dec, Sisi asked)
+- **Sisi:** "Gerade die riesigen Wände, der leere Vordergrund und die kleinen Möbel machen den Raum so unnatürlich", no
+  more decor, no zoom ("Kamera bleibt"), "halte dich vom Vibe her an meinen Garten"; then "grad ist weird, weil der Avatar
+  an der Seite nicht weiterlaufen kann" (she chose real walls, the garden around the house on a computer); then
+  "Bücherregal und Sessel passt da nicht hin, bitte nur Sachen, die typisch sind für ein Café".
+- **Kim:** one room the size of a phone screen, with its front just above the buttons; every bit of floor you see is
+  walkable; fewer, bigger things, only café things: window seat, bar with cake case and espresso machine, community
+  table, table for two, a round table, the record player and the café cat (both from Sisi's own brief).
+- **Bob:** the garden's palette: honey planks like the cottage, cream wall, mint wainscot, white window frame with the
+  garden outside, pink curtains, ink outlines; cream wall tops seen from above, a door gap with a stone threshold; around
+  it the garden's own lawn tile, hedge, round trees and horizon (hills, clouds, sky).
+- **Anna:** `CFW`/`CFH` instead of the cottage's `RW`/`RH`, `cafeOrigin` places it like the arcade hall (bottom margin
+  higher on phones, so the door stays above the "Back to the garden" hint); 11 seats (presence `cs` up to 12). Names stay
+  café-specific (`drawCafeChairBack`: `drawChairBack` belonged to the focus desk). No new data, no new service.
+- **Then (Sisi):** "Ida soll sich manchmal bewegen und z. B. Tisch putzen". By the clock (the same for everyone): every
+  90 s she wipes the counter once and once walks out to one table (a different one each time), wipes it, walks back;
+  she stays at the bar while you talk to her. `idaState()` gives where she is.
+- **Owner:** this session builds the café (Sisi, 7 Dec). Other sessions leave `03-cafe.js` alone unless Sisi says otherwise.
+
 ### Lawn mower — brief: Kim, answered: Bob, Anna (6 Dec, Sisi asked)
 - **Sisi:** "Mach, dass man Rasen mähen muss, wenn man länger nicht in seinem Garten war. Mit einem Rasenmäher. Je länger
   man nicht da war, desto mehr Unkraut wächst und desto höher ist das Gras, irgendwann so hoch, dass der Avatar zur
@@ -236,6 +255,9 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   the menu. Kim: same seats and paths. Bob: wall lines two rows thick so the shear doesn't bead them. Anna: `ALL PASS`.
   Vera: fix (wall wedges past the edge, blank near wall), fix (beaded window frame), then ship.
 - **Next (Kim):** furniture in clear zones and in scale with the player, phone framing; no extra decoration.
+- **Replaced (Sisi, 7 Dec, 01:40):** of the two café versions she chose the little house in the garden from the other
+  session ("Meins, so wie es ist"): see "Café Ida as a little house in the garden" below. The menu keeps "All on the
+  house." out.
 
 ### Heute (6. Dez)
 - **Players' signals:** the `play` counter answers, but has no numbers yet (no days, no votes, no ideas): no new player

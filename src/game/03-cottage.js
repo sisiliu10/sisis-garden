@@ -16,9 +16,9 @@ const HOBJ=[
   {x:190,y:78,own:true,label:'Open wardrobe',act:()=>{if(!visiting)openCreator(true);},box:[172,12,208,68]},
 ];
 function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   // the forest is bigger than the screen
-  RX=Math.floor((W-RW)/2);const top=Math.ceil(56/S),bot=Math.ceil(112/S),avail=H-top-bot;
-  // the café is a diorama from its wall tops (y -4) to the front edge of its floor (y 218): centre all of that (Vera)
-  if(scene==='house'&&hroom===5&&avail>=222){RY=Math.floor(top+(avail-222)/2)+4;return;}
+  const top=Math.ceil(56/S),bot=Math.ceil(112/S),avail=H-top-bot;
+  if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
+  RX=Math.floor((W-RW)/2);
   if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
   // the arcade hall is taller: its front edge sits just above the buttons at the bottom and its ceiling fills what is
   // left above; where the screen is too short for it, the view follows you up and down

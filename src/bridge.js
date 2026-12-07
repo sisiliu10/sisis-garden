@@ -763,11 +763,12 @@
     },
   };
 
-  /* ---------- your chat line read aloud by ElevenLabs, through the edge function (limits are enforced on the server) ---------- */
+  /* ---------- your chat line (or Ida's words, in her own voice) read aloud by ElevenLabs, through the edge function (limits are enforced on the server) ---------- */
   window.__tts = {
-    async say(text, lang) {
+    async say(text, lang, voice) {
       if (!uid) return { error: 'auth' };
-      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'tts', text: String(text || '').slice(0, 200), lang } }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
+      const ida = voice === 'ida';
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'tts', text: String(text || '').slice(0, ida ? 260 : 200), lang, ...(ida ? { voice: 'ida' } : {}) } }); if (error) return { error: 'net' }; return data || { error: 'net' }; }
       catch (e) { return { error: 'net' }; }
     },
   };

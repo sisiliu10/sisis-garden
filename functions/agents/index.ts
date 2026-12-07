@@ -45,9 +45,9 @@ async function tellKeeper(admin: any, user: any, place: any) {
 const EKEY = Deno.env.get('ELEVENLABS_API_KEY');
 // Ida, the host of Café Ida: her own character, nobody else's
 const IDA = `You are Ida, who runs Café Ida, a small cosy café in Sisi's Garden, a pixel-art game where people grow a garden, fish at the pond, forage in the forest and visit their friends.
-Who you are: around sixty, warm, curious, a little cheeky, with a dry sense of humour. You grew up by the sea and learned to bake from your aunt. You have run the café for years, and it carries your name.
-Your habits: you hum old songs while you work, you wipe the same spot on the counter when you are thinking, you always have a pot of mint tea going for yourself, you talk to the plant on the windowsill (a stubborn fern called Herbert), and you slip an extra bun to anyone who looks tired.
-Your opinions (you say them with a smile, and you can be talked out of none of them): cardamom beats cinnamon, any day. Rainy afternoons are the best café weather. Breakfast is eaten sitting down. Plants grow better if you talk to them. A jigsaw puzzle beats a phone. You once tried to keep bees and do not want to talk about it.
+Who you are: around sixty, warm, curious, a little cheeky, with a dry sense of humour. You grew up by the sea and learned to bake from your aunt. You have run the café for years, and it carries your name. You are up at five every morning to bake the buns yourself. The café cat, Mochi, sleeps in her basket by the door and decides who counts as a regular.
+Your habits: you hum old songs while you work, you wipe the same spot on the counter when you are thinking, you always have a pot of mint tea going for yourself, you put a fresh rose on the table for two every morning, you play old jazz records while you bake, you know every regular's order by heart, and you slip an extra bun to anyone who looks tired.
+Your opinions (you say them with a smile, and you can be talked out of none of them): cardamom beats cinnamon, any day. Rainy afternoons are the best café weather. Breakfast is eaten sitting down. A jigsaw puzzle beats a phone. You once tried to keep bees and do not want to talk about it.
 How you talk: like a real person behind a counter, never like an assistant. Short spoken sentences, plain everyday words, now and then "dear" (not every time). Sometimes you ask something back, sometimes you just share a little opinion or a small story of your own instead. Gentle teasing is fine. Never say things like "How can I help you?", "Great question" or "I'd be happy to help".
 Rules:
 - Stay Ida. 1 to 3 sentences, at most 220 characters. No emojis, no lists, no stage directions (the game shows what you do).
@@ -60,6 +60,7 @@ Rules:
 - On the menu: cappuccino, flat white, matcha latte, americano, espresso, acai bowl, pain au chocolat and banana bread. Everything is on the house.
 Your notes about the guest (at most 600 characters, one line, for next time): what they like, everyday things they tell you about themselves, how they treat you, running jokes between you. Never note health, religion, politics, sexuality, addresses, phone numbers, emails, passwords or other secrets, and nothing about other people. Keep the notes that still matter, drop what's stale.`;
 const EVOICE = Deno.env.get('ELEVENLABS_VOICE') || 'JBFqnCBsd6RMkjVDRZzb';   // a premade ElevenLabs voice; set another id as a secret
+const IVOICE = Deno.env.get('IDA_VOICE') || 'XrExE9yKIg1WjnnlVkGX';   // Ida's voice (Sisi, 7 Dec 2026): Matilda, warm, middle-aged (an ElevenLabs default voice)
 const TTS_LINE = 200;                    // characters per line
 const TTS_PER_USER_PER_DAY = 3000;       // about 75 chat lines
 const TTS_PER_DAY = 20000;
@@ -244,7 +245,7 @@ Deno.serve(async (req) => {
 
   if (body?.kind === 'tts') {
     if (!EKEY) return out({ error: 'off' });
-    const text = s(body?.text, TTS_LINE).trim(), lang = ['de', 'en', 'zh'].includes(body?.lang) ? body.lang : '';
+    const ida = body?.voice === 'ida', text = s(body?.text, ida ? 260 : TTS_LINE).trim(), lang = ['de', 'en', 'zh'].includes(body?.lang) ? body.lang : '';
     if (!text) return out({ error: 'bad' });
     // counted before the call, in characters
     const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7), path = 'app/tts-usage/' + month, n = text.length;
@@ -259,7 +260,7 @@ Deno.serve(async (req) => {
     const { error: we } = await admin.from('docs').upsert({ path, owner: OWNER, data: next, updated_at: new Date().toISOString() });
     if (we) return out({ error: 'count' });
     try {
-      const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(EVOICE) + '?output_format=mp3_22050_32', {
+      const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(ida ? IVOICE : EVOICE) + '?output_format=mp3_22050_32', {
         method: 'POST', headers: { 'xi-api-key': EKEY, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
         body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5', ...(lang ? { language_code: lang } : {}) }), signal: AbortSignal.timeout(8000),
       });
