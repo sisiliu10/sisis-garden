@@ -52,8 +52,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   evening (Sisi: still "a rectangle") the outline breaks out: a bay window on the left, the wing steps back on the right,
   a taller gable with the COFFEE sign and a chimney on the roof, the patio spills round into the lawn; on phones the view slides. Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
-  window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the record player
-  (the café plays the record you pick), the café cat. No bookshelf, armchair or other non-café things. Ida walks out to wipe
+  window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
+  the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe
   a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
   seat (`CF_SEATS`); see below). Game files share one scope: give every
   function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).

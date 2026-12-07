@@ -1276,3 +1276,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Map button (bottom right) restyled to match the other game buttons: paper background, ink border, Pixelify Sans, hard shadow, "Map" instead of "MAP", smaller map icon with ink outline. Sisi didn't like the old brown button.
 - Map button again (Sisi: "I just don't want this rectangle box"): no box any more, just a bigger pixel map item (44 x 32) with a hard drop shadow and a small "MAP" label in the outlined style of the plant labels.
 - Map item redrawn as a pixel scroll (Sisi: "should look more like a map", inspo: pixel scroll maps): two rolled ends, parchment with grass, river, dotted path to a red X. 20 x 16 grid at 3x (60 x 48). Own drawing, not a copy of the inspo.
+
+## 8 Dec 2026: café polish, chairs, kissa jazz
+- Built: darker floor and clearer resident silhouettes; motion (residents sip, the door opens with a sound, the cat flicks its tail); bentwood chairs with cane seats instead of the old chairs (Sisi: "mag die stühle da nicht"); record player removed (Sisi).
+- Music: the café tune is now a generated Japanese kissa-jazz piano trio (Sisi: "richtige Japanese jazz music", chose generated over recordings): eight bars on the royal-road progression, piano comping in a Charleston rhythm, a composed melody then soft improvising, walking bass, ride and brushes, 86 BPM swing.
+- Next: real verbs in the café (order and pay, gift, help) with Living Town step 2.

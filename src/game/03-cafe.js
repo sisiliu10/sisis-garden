@@ -45,7 +45,6 @@ const CF_OBJ=[
     get box(){const s=idaState();return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[142,60,174,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[145,62,171,98];}},
   {k:'menu',x:136,y:120,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[106,4,148,38]},
   {k:'cakes',x:128,y:120,label:'The cake case',sub:'Tarts, rolls and slices',act:()=>openCafeMenu(),box:[106,58,142,92]},
-  {k:'rec',x:CF_REC.x-24,y:CF_REC.y-6,label:'The record player',sub:'Put on a record',act:()=>openCafeRecords(),box:[CF_REC.x-17,CF_REC.y-36,CF_REC.x+17,CF_REC.y+2]},
   ...CF_SEATS.map(([x,y,k,ux,uy],i)=>({k:'seat'+i,seat:i,x:ux,y:uy,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
   {k:'sign',x:44,y:264,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[36,260,52,280]},
 ];
@@ -83,7 +82,6 @@ function cafeBlocked(x,y){
   if(CF_STOOLS.some(([sx,sy])=>Math.abs(x-sx)<6&&Math.abs(y-sy)<3))return true;
   if(x>CF_LONG.x0-3&&x<CF_LONG.x1+3&&y>134&&y<CF_LONG.y+13)return true;   // the community table and its bench
   if(Math.abs(x-CF_CAT[0])<15&&y>253&&y<263)return true;   // the cat's basket
-  if(x>CF_REC.x-20&&y>230&&y<252||Math.abs(x-CF_REC.x)<10&&y>256)return true;   // the record cabinet and the crate of records
   if(CF_PLANTS.some(([px,py])=>Math.abs(x-px)<7&&Math.abs(y-py)<4))return true;   // the big plants
   if([CF_LOVE,CF_T2].some(([tx,ty])=>((x-tx)/17)**2+((y-ty)/6)**2<1))return true;   // the round tables
   if(CF_CHAIRS.some(([cx,ty])=>Math.abs(x-cx)<8&&y>ty-6&&y<ty+4))return true;   // and their chairs
@@ -188,6 +186,8 @@ function cafeFloor(){
     for(let x=-96+off;x<CFW;x+=96){const v=Math.abs(x*7+row*13)%4,x0=Math.max(0,x+1),x1=Math.min(CFW,x+96);
       if(v===1)R(x0,y+1,x1-x0,7,'#e6b074');else if(v===2)R(x0,y+1,x1-x0,7,'#dba264');
       if(x>=0)R(x,y+1,1,7,'#cf955a');if(v===3&&x+40<CFW&&x+40>0)R(x+40,y+4,4,1,'#d49a5e');}}
+  X.globalAlpha=.16;R(0,CFWALL,CFW,CFH-CFWALL,'#4a2e22');X.globalAlpha=1;   // the floor a shade darker than the furniture: they stand out (Sisi: contrast)
+  for(let y=94;y<=138;y++){}
   // at the bar: cream and sage tiles, set in a brass strip (where coffee gets spilt, a café has tiles)
   const tx=104,ty=CFWALL,tw=CFW-tx,th=140-CFWALL;
   for(let j=0;j*8<th;j++)for(let i=0;i*8<tw;i++){const x=tx+i*8,y=ty+j*8,a=(i+j)%2;R(x,y,8,Math.min(8,ty+th-y),a?'#cfe0c2':'#f4ecdc');R(x,y,8,1,a?'#dcead2':'#fbf5ea');R(x+7,y,1,Math.min(8,ty+th-y),a?'#b9cfab':'#e2d8c4');}
@@ -234,8 +234,11 @@ function cfLowWall(x0,x1,yb,gaps){const C='#efe0c0',hi='#fff6e2';
     R(a+1,yb-5,b-a-2,4,'#b8735a');for(let x=a+2;x<b-1;x+=5)R(x,yb-3,1,2,'#9a5a46');R(a+1,yb-3,b-a-2,1,'#9a5a46');R(a+1,yb-5,b-a-2,1,'#c98a6a');   // a brick plinth
     R(a,yb-16,b-a,6,CF_INK);R(a+1,yb-15,b-a-2,4,C);R(a+1,yb-15,b-a-2,1,hi);R(a+1,yb-12,b-a-2,1,'#c9b08a');};
   let a=x0;(gaps||[]).forEach(([g0,g1])=>{seg(a,g0);a=g1;});seg(a,x1);}
+let cfDoorOpen=false,cfDoorWas=false;
 function cafeWallA(){cfLowWall(-7,CF_FX+1,CF_FA,[[CF_DX-8,CF_DX+8]]);
   R(CF_DX-8,CF_FA-6,16,6,'#cfc5b4');R(CF_DX-8,CF_FA-6,16,1,'#e4dccd');R(CF_DX-8,CF_FA-1,16,1,'#a89e8e');   // a stone threshold in the doorway
+  const d0=CF_DX-8;if(!cfDoorOpen){R(d0,CF_FA-16,16,16,CF_INK);R(d0+1,CF_FA-15,14,14,'#4f8a5a');R(d0+1,CF_FA-15,14,1,'#6fae7c');R(d0+3,CF_FA-13,10,5,'#cfe8f0');R(d0+3,CF_FA-13,10,1,'#ffffff');R(d0+12,CF_FA-7,2,2,'#e8c44a');}   // the green café door, shut
+  else{R(d0,CF_FA-20,4,20,CF_INK);R(d0+1,CF_FA-19,2,18,'#4f8a5a');R(d0+1,CF_FA-19,1,18,'#6fae7c');}   // swung open
   cfFlowers(36,84,CF_FA-15,11);}
 function cafeWallB(){cfLowWall(CF_FX,CF_WR+8,CFH);cfFlowers(126,168,CFH-15,23);}
 // the side walls and the back wall, seen from above: thick, cream like the garden cottage, a dark outline
@@ -281,7 +284,7 @@ function drawBistroTable(x,y,t){X.globalAlpha=.2;ell(x,y+1,11,2,'#5a4a3a');X.glo
   R(x+2,y-17,4,5,CF_INK);R(x+3,y-16,2,3,'#f2c94c');const f=Math.floor(t*6)%3;R(x+3,y-18-(f===1?1:0),2,2,'#fff3b0');   // a little lantern
   cfCup(x-6,y-12);cfSteamAt(x-6,y-15,t,9);}
 // the parasol over it: cream and mint panels, a scalloped rim, seen a little from above; it stands above everyone's heads
-function drawParasol(x,y){const cy=y-44,rx=25,ry=9;
+function drawParasol(x,y,t){const cy=y-44,rx=25,ry=9;
   R(x,cy,1,30,'#d8d2c4');R(x+1,cy,1,30,'#a8a296');
   ell(x,cy+1,rx+1,ry+1,CF_INK);
   for(let k=0;k<8;k++){const a0=k/8*Math.PI*2,a1=(k+1)/8*Math.PI*2,c=k%2?'#fff6e2':'#7fbf8f';X.beginPath();X.moveTo(x+.5,cy-3);
@@ -429,6 +432,7 @@ function drawCatBed(x,y,t){X.globalAlpha=.2;ell(x,y+1,14,2,'#7a4a2a');X.globalAl
   ell(x,y-3,14,5,CF_INK);ell(x,y-3,13,4,'#7a4a2a');ell(x,y-4,11,3,'#f6e7c8');for(let k=-11;k<=11;k+=3)R(x+k,y,1,1,'#5a3420');   // a walnut basket with a cream cushion
   CF_CAT_ART.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(CF_CAT_PAL[ch])R(x-9+xx,y-12+yy,1,1,CF_CAT_PAL[ch]);}));
   if(Math.sin(t*1.6)>0)R(x+1,y-10,4,1,CF_CAT_PAL.L);   // she breathes: now and then a soft light along her back
+  if((t%5)<.5){R(x+8,y-12,3,3,CF_INK);R(x+9,y-11,1,2,CF_CAT_PAL.O);R(x+9,y-12,1,1,CF_CAT_PAL.o);}   // and flicks her tail
   const z=(t*.5)%2;if(z<1){X.globalAlpha=1-z;const a=x-14,c=y-18-Math.round(z*5);R(a,c,4,1,'#6a6476');R(a+2,c+1,1,1,'#6a6476');R(a+1,c+2,1,1,'#6a6476');R(a,c+3,4,1,'#6a6476');X.globalAlpha=1;}}   // a sleepy Z, drifting up
 function drawRoundTable(x,y,t){
   X.globalAlpha=.2;ell(x,y+1,12,2,'#7a4a2a');X.globalAlpha=1;
@@ -443,12 +447,17 @@ function drawLoveTable(x,y,t){
   R(x-2,y-21,3,7,CF_INK);R(x-1,y-20,1,6,'#cfe8f0');R(x-1,y-25,1,4,'#4f9e43');R(x,y-23,2,1,'#4f9e43');R(x-2,y-28,3,3,'#d9483b');R(x-1,y-28,1,1,'#ff8a8a');
   R(x+4,y-20,3,6,CF_INK);R(x+5,y-19,1,5,'#fffdf7');const f=Math.floor(t*7)%3;R(x+5,y-22-(f===1?1:0),1,2,'#ffb347');R(x+5,y-21,1,1,'#fff3b0');
   cfCup(x-8,y-12);cfCup(x+10,y-11);cfSteamAt(x-8,y-15,t,5);cfSteamAt(x+10,y-14,t,6);}
-function drawCafeChairBack(cx,y){X.globalAlpha=.2;ell(cx,y+1,7,1,'#7a4a2a');X.globalAlpha=1;
-  R(cx-6,y-25,13,16,CF_INK);R(cx-5,y-24,11,14,'#c99a6a');R(cx-5,y-24,11,1,'#e0b888');R(cx-3,y-21,7,1,'#a8744a');R(cx-3,y-17,7,1,'#a8744a');R(cx-3,y-13,7,1,'#a8744a');
-  if(cx===CF_LOVE[0]-23){R(cx-7,y-26,15,5,CF_INK);R(cx-6,y-25,13,3,'#c98a4a');R(cx-6,y-25,13,1,'#e0aa6a');R(cx-7,y-22,5,11,CF_INK);R(cx-6,y-22,3,10,'#b87a3e');R(cx+3,y-22,5,8,CF_INK);R(cx+4,y-22,3,7,'#b87a3e');R(cx-5,y-18,1,1,'#3a2418');}}   // someone's coat over the back
+// the café chairs (Sisi: the big wooden boxes had to go): classic bentwood chairs, dark wood, a round back with a little
+// ring in it, a woven cane seat, thin legs with a ring between them
+const CF_CH_BACK=['...kkkkk...','..kwwwwwk..','.kwkkkkkwk.','.kwk...kwk.','.kwk.k.kwk.','.kwkkwkkwk.','.kwk.k.kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.','.kwk...kwk.'];
+const CF_CH_PAL={k:'#2a2430',w:'#7a4a2a'};
+function drawCafeChairBack(cx,y){X.globalAlpha=.2;ell(cx,y+1,6,1,'#5a3a2a');X.globalAlpha=1;
+  CF_CH_BACK.forEach((r,j)=>[...r].forEach((c,i)=>{if(CF_CH_PAL[c])R(cx-5+i,y-25+j,1,1,CF_CH_PAL[c]);}));R(cx-3,y-24,3,1,'#9a6a40');
+  if(cx===CF_LOVE[0]-23){R(cx-5,y-26,11,4,CF_INK);R(cx-4,y-25,9,2,'#c98a4a');R(cx-4,y-25,9,1,'#e0aa6a');R(cx-5,y-22,4,10,CF_INK);R(cx-4,y-22,2,9,'#b87a3e');R(cx+2,y-22,4,7,CF_INK);R(cx+3,y-22,2,6,'#b87a3e');}}   // someone's coat over the back
 function drawCafeChair(cx,y){drawCafeChairBack(cx,y);drawSeatFront(cx,y);}   // y: the sitter's feet; the back, the seat and the legs, seen from the front
 // someone on a chair: the seat's front edge and the two front legs go over their lap, so you see them sitting on it
-function drawSeatFront(cx,y){R(cx-7,y-10,15,5,CF_INK);R(cx-6,y-9,13,3,'#d8a874');R(cx-6,y-9,13,1,'#ecc898');R(cx-6,y-5,1,5,CF_INK);R(cx+6,y-5,1,5,CF_INK);R(cx-5,y-5,1,4,'#8f5f38');R(cx+5,y-5,1,4,'#8f5f38');}
+function drawSeatFront(cx,y){R(cx-6,y-10,13,4,CF_INK);for(let k=-5;k<=5;k++){R(cx+k,y-9,1,2,(k+cx)%2?'#d8b46a':'#c49a50');}R(cx-5,y-9,11,1,'#e8c884');   // the cane seat
+  R(cx-5,y-6,1,6,CF_INK);R(cx+5,y-6,1,6,CF_INK);R(cx-3,y-6,1,5,'#4a2e1a');R(cx+3,y-6,1,5,'#4a2e1a');R(cx-5,y-3,11,1,'#4a2e1a');}
 // the record player on a low cabinet against the right wall, two little speakers, a crate of records; it turns while music plays
 function cfRecCol(){return (CF_RECS.find(r=>r[0]===cfRec)||CF_RECS[0])[2];}
 function drawRecord(t){const x=CF_REC.x,y=CF_REC.y,on=typeof Lofi!=='undefined'&&Lofi.on;
@@ -539,6 +548,9 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.0
 function renderCafe(t){
   const inC=livePeers().filter(p=>p.scene==='house'&&p.hr===5),nt=skyState().night,blink=(t%4)<.12,wx=WX&&typeof wxKind==='function'?wxKind(WX.c):'';
   const town=townIn('cafe'),townSeat=new Set(town.filter(r=>r.seat!==undefined).map(r=>r.seat));
+  {const near=(x,y)=>Math.abs(x-CF_DX)<10&&y>170&&y<216,is=idaState();   // the door opens for whoever comes through (and rings)
+   cfDoorOpen=near(av.x,av.y)||inC.some(p=>near(p.x,p.y))||town.some(r=>near(r.x,r.y))||near(is.x,is.y);
+   if(cfDoorOpen&&!cfDoorWas){try{Sfx.paper(.25);}catch(e){}}cfDoorWas=cfDoorOpen;}
   setTimeout(()=>placeTags(inC.concat(townTags('cafe')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   roomOrigin();g.save();g.translate(RX,RY);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
@@ -551,24 +563,24 @@ function renderCafe(t){
   const list=[{y:62,d:drawWinBench},
     {y:CF_LONG.y-14,d:drawLongBench},{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>drawStool(x,y)})),
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},
-    {y:CF_REC.y,d:()=>drawRecord(t)},{y:265,d:drawRecCrate},
     {y:CF_FA,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_FA,d:cafeWallC},{y:CFH,d:cafeWallB},{y:CF_TB,d:drawFootPots},{y:128,d:()=>drawBayNook(t)},
     {y:215,d:()=>drawBayTree(10,215)},{y:276,d:()=>drawSign(44,276)},
     ...CF_PLANTS.map(([x,y])=>({y,d:()=>drawCafePlant(x,y)})),
-    {y:CF_T3[1]+1.5,d:()=>drawBistroTable(CF_T3[0],CF_T3[1],t)},{y:CF_T3[1]+2,d:()=>drawParasol(CF_T3[0],CF_T3[1])},
+    {y:CF_T3[1]+1.5,d:()=>drawBistroTable(CF_T3[0],CF_T3[1],t)},{y:CF_T3[1]+2,d:()=>drawParasol(CF_T3[0],CF_T3[1],t)},
     ...CF_CHAIRS.map(([cx,ty,i,b])=>({y:ty+.5,d:()=>{const sat=cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i);if(b){drawBistroBack(cx,ty+1);if(!sat)drawBistroFront(cx,ty+1);return;}
       if(!sat)drawCafeChair(cx,ty+1);else drawCafeChairBack(cx,ty+1);}})),
     {y:CF_LOVE[1]+1.5,d:()=>drawLoveTable(CF_LOVE[0],CF_LOVE[1],t)},{y:CF_T2[1]+1.5,d:()=>drawRoundTable(CF_T2[0],CF_T2[1],t)},
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
-  const sitter=(i,look,bl)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
+  const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
+  const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
-      g.save();g.beginPath();g.rect(x-24,y-52,48,41);g.clip();drawAvatar(g,x,y-4,look,{shadow:false,t,blink:bl});g.restore();return;}
+      g.save();g.beginPath();g.rect(x-24,y-52,48,41);g.clip();drawAvatar(g,x,y-4,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,y-4,i);return;}
     // really sitting (Sisi, 7 Dec 2026: "doesn't look realistic"): the hips rest on the seat, so the body sits lower than
     // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
     // feet stand on the floor in front of the chair
     const top=k==='chair'||k==='bistro'?y-10:61,lapC=look.bottom==='swim'?look.skin:look.bottomColor;
-    g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();   // hips on the seat
+    g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,top+6,i);   // hips on the seat
     if(k==='chair')drawSeatFront(x,y);else if(k==='bistro')drawBistroFront(x,y);else drawBenchFront(x);
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
@@ -578,7 +590,7 @@ function renderCafe(t){
     list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
     list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
-  town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
+  town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12,true));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();cafeRoof(t);
@@ -851,7 +863,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('sho
 /* ---------- the café's record player (Sisi, 6 Dec 2026: "an interactive record player"): tap it, pick a record, and the
    café plays that tune for you (café jazz unless you choose another). The choice stays on this device. ---------- */
 const CF_RECS=[['cafe','Café jazz','#c98a4a'],['kitchen','Breakfast','#f2c94c'],['tree','Treehouse','#58a84a'],['home','Cottage','#e8a060'],['sea','Seaside','#4fb3e8'],['forest','Forest','#3d7a34']];
-let cfRec='cafe';try{const v=localStorage.getItem('garden-cafe-record');if(CF_RECS.some(r=>r[0]===v))cfRec=v;}catch(e){}
+let cfRec='cafe';   // no record player in the café any more (Sisi, 8 Dec 2026): it always plays its own jazz
 const cfrM=document.createElement('div');cfrM.className='modal';cfrM.id='cfrM';
 cfrM.innerHTML='<div class="panel ipanel"><div class="askt">Put on a record</div><div class="ipick recs" id="cfrPick"></div><button class="gclose" id="cfrX" type="button">Close</button></div>';
 document.body.appendChild(cfrM);

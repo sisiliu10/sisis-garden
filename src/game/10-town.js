@@ -9,17 +9,17 @@ const TOWN=[
   {k:'marta',n:'Marta',look:{skin:'#f2cfae',hair:'bun',hairColor:'#7a4a2a',top:'#f4a7b9',shirt:'tee',bottom:'dress',bottomColor:'#c9714f',acc:'none',hat:'none',feet:'shoes',coat:'none'},
    day:[[5,8,'cafe',[0,2],["First coffee after the morning bake.","The buns came out well today.","Ida still takes my rolls, bless her."]],
         [15,17,'cafe',[9,10],["A slice of my own cake, for once.","Pumpkins are scarce this week.","One day I'll have my own stall."]]]},
-  {k:'otto',n:'Otto',look:{skin:'#d9a27a',hair:'short',hairColor:'#a8a8b0',top:'#3f6a8a',shirt:'tee',bottom:'pants',bottomColor:'#4a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+  {k:'otto',n:'Otto',look:{skin:'#d9a27a',hair:'short',hairColor:'#a8a8b0',top:'#3f6a8a',shirt:'tee',bottom:'pants',bottomColor:'#4a4a3a',acc:'stache',hat:'bucket',feet:'shoes',coat:'none'},
    day:[[4,10,'forest','fish',["Quiet. You'll scare the fish.","The old pike is in there. I've seen her.","Thirty years at this stream."]],
         [10,12,'cafe',[6,3],["Black coffee. Nothing fancy.","Prices these days, honestly.","Don't sit there, that's Marta's side."]],
         [12,17,'forest','fish',["Second shift. The pike bites after noon.","Hm.","Not a word about the fish I lost."]],
         [17,19,'cafe',[12,11],["The terrace is the best seat in town.","Evening light on the stream, that's all I need."]]]},
-  {k:'pia',n:'Pia',look:{skin:'#8a5a3c',hair:'pony',hairColor:'#1d1a22',top:'#f2c94c',shirt:'tee',bottom:'shorts',bottomColor:'#4f8fd8',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+  {k:'pia',n:'Pia',look:{skin:'#8a5a3c',hair:'pony',hairColor:'#1d1a22',top:'#f2c94c',shirt:'tee',bottom:'shorts',bottomColor:'#4f8fd8',acc:'none',hat:'bobble',feet:'shoes',coat:'none'},
    day:[[7,9,'cafe',[2,1],["Hot chocolate! With the foam!","Marta says I can help her later.","Did you know Otto talks to the fish?"]],
         [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
         [13,15,'cafe',[11,12],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
         [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
-  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'none',feet:'shoes',coat:'none'},
+  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
    day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
         [12,14,'cafe',[4,5],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
         [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
@@ -67,8 +67,13 @@ function townProps(st,t){const {x,y}=st,k=st.R.k;
   if(k==='otto'&&st.act==='fish'){for(let i=0;i<14;i++)R(x-4-i,y-16-Math.round(i*.8),1,1,'#6a4228');X.globalAlpha=.7;for(let i=0;i<12;i++)R(x-18,y-27+i*2,1,1,'#e8f6fc');X.globalAlpha=1;
     const b=Math.sin(t*3)>.9?1:0;R(x-19,y-3+b,3,2,'#e8483c');}
   if(k==='pia'&&st.spot==='berries'){R(x+4,y-14,7,5,CF_INK);R(x+5,y-13,5,3,'#c9a466');R(x+5,y-14,1,1,'#d9483b');R(x+7,y-14,1,1,'#5a3a9a');R(x+9,y-14,1,1,'#d9483b');R(x+6,y-17,3,1,CF_INK);}}
-function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=((t+st.x)%4)<.12;
-  drawAvatar(g,st.x,st.y,st.R.look,{frame:fr,back:st.back,blink:bl,t,pk:'res-'+st.R.k});townProps(st,t);}
+function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=((t+st.x)%4)<.12,o={frame:fr,back:st.back,blink:bl,t,raw:true},{x,y}=st;
+  if(st.R.k==='pia'){   // a kid: the same figure with shorter legs, so she stands a head lower than the grown-ups
+    g.save();g.beginPath();g.rect(x-12,y-5,24,8);g.clip();drawAvatar(g,x,y,st.R.look,o);g.restore();
+    g.save();g.beginPath();g.rect(x-12,y-44,24,39);g.clip();drawAvatar(g,x,y+4,st.R.look,Object.assign({},o,{shadow:false}));g.restore();}
+  else drawAvatar(g,x,y,st.R.look,o);
+  if(st.R.k==='marta'&&!st.back){R(x-3,y-13,7,8,'#fffdf7');R(x-3,y-13,7,1,'#e8e0d0');R(x-1,y-10,3,2,'#e8e0d0');R(x-4,y-14,1,2,'#e8e0d0');R(x+3,y-14,1,2,'#e8e0d0');R(x+2,y-8,1,1,'#f2e6c8');}   // her apron, a dusting of flour
+  townProps(Object.assign({},st,{y:st.R.k==='pia'?y+4:y}),t);}
 // they speak: when you tap them, and now and then by themselves (the same line at the same moment for everyone)
 let townSays={};
 function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}

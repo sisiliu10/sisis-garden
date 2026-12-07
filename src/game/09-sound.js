@@ -35,17 +35,22 @@ const Lofi=(()=>{
     focus:[[[51,58,62,65,70],[50,57,60,65,69],[48,55,58,62,67],[46,53,57,60,65]],[39,38,36,34],[70,72,75,77,79]],
     // the arcade hall: quick chiptune in A minor (Am F C G), square waves, no record crackle
     arcade:[[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],[45,41,48,43],[69,72,74,76,79,81,84]],
-    // Café Ida (Sisi, 6 Dec 2026: "chillige Kaffeemusik"): jazzy lofi, Dm9 G13 Cmaj9 Am9, a walking bass, brushes
-    cafe:[[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,48,52,55,59]],[38,31,36,33],[72,74,76,79,81,83]],
+    // Café Ida (Sisi, 8 Dec 2026: "real Japanese jazz"): a kissa jazz piano trio. Eight bars on the "royal road" (the
+    // Japanese pop and jazz progression): Fmaj9 G13 Em9 Am9, then Dm9 G7b9 Cmaj9 A7alt; rootless piano voicings
+    cafe:[[[57,60,64,67],[53,57,59,64],[55,59,62,66],[52,55,59,60],[53,57,60,64],[53,56,59,62],[52,55,59,62],[55,61,65,72]],[41,43,40,45,38,43,36,45],[72,74,76,79,81,84]],
     // the kitchen: a bright breakfast tune in F (F Dm Bb C), plucked strings, a soft clap
     kitchen:[[[53,57,60,65],[50,53,57,62],[46,50,53,58],[48,52,55,60]],[41,38,34,36],[77,79,81,84,86]],
     // the treehouse: airy and slow, wind chimes high up (Fmaj7 G6 Em7 Am7)
     tree:[[[53,60,64,69],[55,62,64,71],[52,59,62,67],[57,64,67,72]],[41,43,40,45],[84,86,88,91,93,95]],
     // the forest: a kalimba in D dorian (Dm C Bb C), wooden knocks, now and then a flute
     forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]]};
-  // the café's walking bass: one note a beat, the last one leads into the next chord
-  const WALK=[[38,41,45,44],[43,47,50,37],[36,40,43,44],[45,48,52,39]];
-  const BPM={focus:62,arcade:124,cafe:74,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
+  // the café's walking bass: one note a beat, the last one steps into the next chord's root
+  const WALK=[[41,45,48,42],[43,47,50,41],[40,43,47,44],[45,48,52,39],[38,41,45,42],[43,44,47,37],[36,40,43,44],[45,49,52,40]];
+  // the café's tune: eight composed bars [step, note, length in 16ths]; on the second time round the piano improvises softly
+  const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
+    [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
+    [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
+  const BPM={focus:62,arcade:124,cafe:86,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
@@ -113,15 +118,22 @@ const Lofi=(()=>{
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.18);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
     o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  // Café Ida: e-piano chords on one and a push on the "and", a walking bass, brushes, someone humming along
-  function playCafe(i,t){const c=bar%4,ch=CH[c];
-    if(i===0)ch.forEach((m,k)=>tone(mtof(m),t+k*.014,S16*7,.032,'sine'));
-    if(i===(bar%2?10:6))ch.slice(1).forEach((m,k)=>tone(mtof(m),t+k*.012,S16*3,.024,'sine'));
-    if(i%4===0)tone(mtof(WALK[c][i/4]),t,S16*3.6,.15,'sine');
-    if(i%2===0)hit(t,5200,'bandpass',i%4?.03:.045,.09);
-    if(i===4||i===12)hit(t,2600,'bandpass',.09,.05);
-    if(i===0)kickSoft(t);
-    if((i===2||i===9)&&Math.random()<.3)tone(mtof(pick(PENTA)),t,S16*5,.028,'sine');}
+  // a piano note: a bright strike that fades, a soft octave above it
+  function pno(f,t,dur,vol){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();o.type='triangle';o2.type='sine';
+    o.frequency.value=f;o2.frequency.value=f*2.002;g2.gain.value=.22;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0006,t+dur);
+    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);}
+  // Café Ida: piano comping in the Charleston rhythm, the composed tune (then soft improvising), walking bass, ride and brushes.
+  // Steps 2, 6, 10, 14 are the swung "ands": they land two thirds into the beat.
+  function playCafe(i,t){const c=bar%8,ch=CH[c],sw=i%4===2?S16*.67:0,tt=t+sw,second=Math.floor(bar/8)%2;
+    if(i===0)ch.forEach((m,k)=>pno(mtof(m),t+k*.011,S16*3.2,.03));                          // the comp: on one...
+    if(i===6&&bar%2===0||i===14&&bar%2)ch.forEach((m,k)=>pno(mtof(m),tt+k*.011,S16*5,.026));   // ...and the push on an "and"
+    if(i%4===0)tone(mtof(WALK[c][i/4]),t,S16*3.4,.16,'sine');                                 // the walking bass
+    if(!second){const n=CAFE_TUNE[c].find(q=>q[0]===i);if(n)pno(mtof(n[1]),tt,S16*(n[2]+2),.05);}
+    else if(i%2===0&&Math.random()<.22)pno(mtof(pick(ch)+12+(Math.random()<.3?12:0)),tt,S16*3,.032);
+    if(i%4===0||i===6||i===14)hit(tt,9500,'highpass',i%8===0?.026:.02,.22);                   // the ride: ding, ding-a ding
+    if(i===4||i===12){hit(t,2800,'bandpass',.05,.2);hit(t,7000,'highpass',.016,.04);}         // brushes on two and four
+    if(i===0&&bar%2===0)kickSoft(t);}
   // the kitchen: plucked arpeggio, bouncy bass, a soft clap, a shaker, a whistle now and then
   function playKitchen(i,t){const c=bar%4,ch=CH[c];
     if(i%2===0)tone(mtof(ch[[0,1,2,3,2,1,2,3][(i/2)%8]%ch.length]+12),t,S16*1.6,.028,'triangle');
