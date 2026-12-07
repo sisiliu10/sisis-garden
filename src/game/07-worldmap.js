@@ -70,24 +70,21 @@ function wmBuild(){
       if(y<50&&x<90)continue;if(x<51&&y>60&&y<120)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43-WM_AX)<19&&y>90)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
     [[108,62],[114,66],[100,110],[154,69],[156,78],[160,108],[166,112]].forEach(([x,y])=>tree(x,y));
-    // the forest on the west coast (Sisi, 7 Dec 2026: it was hard to make out): its own dark forest floor, tall firs standing
-    // close in rows, the front ones drawn over the ones behind, and a path from the garden's gate to a little clearing
-    const wood=(x,y)=>((x-31)/19)**2+((y-91)/26)**2-.14*Math.sin(x*.5+y*.33)-.1*Math.sin(y*.21-x*.13),inWood=(x,y)=>x<51&&wmLand(x,y,.95)&&wood(x,y)<1;
-    // the floor fades out in a dithered rim instead of ending in a hard line
-    for(let y=58;y<122;y++)for(let x=6;x<51;x++)if(inWood(x,y)){const d=wood(x,y);if(d>.86&&(x+y)%2)continue;if(d>.7&&(x+y*3)%4===0)continue;
-      R(x,y,1,1,(x*5+y*3)%7===0?'#2f7a3a':(x+y*2)%5===0?'#3f8f40':'#378438');}
-    const fir=(x,y,b)=>{R(x,y+1,1,2,'#6a4228');const n=b?4:3;for(let i=0;i<n;i++){const w=1+i,yy=y-(n-i)*2;R(x-w,yy,w+1,2,'#3f9a44');R(x+1,yy,w,2,'#256a32');R(x-w,yy,1,1,'#7cd05e');R(x-w+1,yy+1,2*w,1,'#1f5a2c');}
-      R(x,y-n*2-2,1,2,'#3f9a44');R(x,y-n*2-2,1,1,'#7cd05e');};
-    const firs=[];for(let row=0,y=69;y<118;y+=6,row++)for(let x=12+(row%2)*4;x<50;x+=8){const xx=x+Math.round(Math.sin(row*2.3+x)*1.6),yy=y+Math.round(Math.cos(row*1.7+x*.8)*1.6);
-      if(inWood(xx,yy)&&wood(xx,yy-5)<1.05&&!(xx>36&&Math.abs(yy-104)<6))firs.push([xx,yy,wood(xx,yy)<.62||(row+x)%3===0]);}
-    // a few young firs outside the edge, so the forest thins out instead of ending in a wall
-    [[49,72],[47,90],[50,113],[13,66],[24,121],[40,120]].forEach(([x,y])=>{if(wmLand(x,y,.93)&&!wmNearWater(x,y,4))firs.push([x,y,false]);});
-    firs.sort((a,b)=>a[1]-b[1]).forEach(([x,y,b])=>fir(x,y,b));
+    // the forest on the west coast (Sisi, 7 Dec 2026: clear to see, calm, not messy): one fir drawn by hand, light from the
+    // left, repeated in tidy staggered rows inside a soft oval, back rows first, on a plain dark floor
+    const inWood=(x,y)=>x<50&&wmLand(x,y,.93)&&((x-31)/18)**2+((y-91)/25)**2<1;
+    const FIR=['....l....','...lmd...','..lmmdd..','...eee...','..lmmdd..','.lmmmddd.','..eeeee..','.lmmmddd.','lmmmmdddd','..eeeee..','....t....'],
+      OAK=['...lll...','.llmmmd..','.lmmmmdd.','lmmmmmddd','lmmmmdddd','.mmmddde.','..eeeee..','....t....','....t....'],
+      FIRC={l:'#78c85e',m:'#2f7a3a',d:'#225f2e',e:'#1a4a26',t:'#6a4228'},OAKC={l:'#a6e070',m:'#5fb04a',d:'#3f9a44',e:'#2f7a3a',t:'#7a5434'};
+    const sprite=(art,pal,x,y)=>{R(x-3,y+1,7,1,'#4f9a44');art.forEach((row,j)=>{for(let i=0;i<9;i++){const c=pal[row[i]];if(c)R(x-4+i,y-art.length+1+j,1,1,c);}});};
+    // a mixed wood (Sisi: not only conifers): firs and leafy trees in the same calm rows, picked by a fixed pattern
+    for(let row=0,y=74;y<118;y+=7,row++)for(let k=0,x=16+(row%2)*4;x<48;x+=8,k++)if(inWood(x,y)&&inWood(x,y-8)&&!(x>37&&Math.abs(y-104)<5)){
+      const oak=(row*2+k*3)%5<2;sprite(oak?OAK:FIR,oak?OAKC:FIRC,x,y);}
     // little flower meadows
     [[112,76],[150,108],[96,118],[166,86],[118,40],[44,60]].forEach(([cx,cy],k)=>{for(let i=0;i<7;i++){const x=cx+Math.round((r()-.5)*10),y=cy+Math.round((r()-.5)*6);
       if(wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
-    path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);path([[66,101],[60,106],[50,104],[44,102]]);   // garden gate to the jetty, and a branch down to the arcade's square
+    path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);path([[66,101],[60,106],[50,104],[41,102]]);   // garden gate to the jetty, and a branch down to the arcade's square
     // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
     // fountain in the middle, flower beds, a little pond with a jetty, a tree and the alpaca
     for(let y=70;y<99;y++)for(let x=54;x<101;x++)R(x,y,1,1,(x>>1)%2?'#97d670':'#89cb63');

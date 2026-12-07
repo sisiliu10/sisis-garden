@@ -12,6 +12,9 @@ Newest on top. A few lines per session: built, decided, assumed.
   vom Gartentor zum Waldrand. Sisi: „es soll ästhetisch aussehen, achte auf tasteful design“: der Waldboden läuft am Rand
   gerastert aus (`wood`), der Wald lichtet sich mit ein paar jungen Tannen davor, das Schild „Garden“ sitzt tiefer und
   lässt Weg und Arcade-Schild frei. Vera: ship.
+- Sisi: „der Wald sieht mir zu messy und ugly aus“. Neu: eine von Hand gezeichnete Tanne (`FIR`, Licht von links, drei
+  Etagen), in ruhigen versetzten Reihen wiederholt, ohne unruhigen Waldboden und ohne verstreute Einzeltannen.
+  Sisi danach: „bitte nicht nur Nadelbäume“: Mischwald, dazu ein Laubbaum (`OAK`) in denselben Reihen, etwa 2 von 5.
 
 ## 7. Dez 2026, Morgen (Zoom im Garten)
 - Sisi: „wie bei Clash of Clans, dass man raus- und reinzoomen kann“, später „Yes“ zu Zoom in festen Stufen und zu
