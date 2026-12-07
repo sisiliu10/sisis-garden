@@ -30,11 +30,11 @@ function hovFrame(){
 // gets a light outline one pixel wide around its solid pixels (only near its box, so it stays cheap)
 let hlRing=null;
 function hovGlow(fn,t,box){
-  const W_=cvs.width,H_=cvs.height;if(!hlCv||hlCv.width!==W_||hlCv.height!==H_){hlCv=document.createElement('canvas');hlCv.width=W_;hlCv.height=H_;}
-  const hx=hlCv.getContext('2d',{willReadFrequently:true}),tr=g.getTransform();hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W_,H_);hx.setTransform(tr);hx.imageSmoothingEnabled=false;
+  const W_=W,H_=H;if(!hlCv||hlCv.width!==W_||hlCv.height!==H_){hlCv=document.createElement('canvas');hlCv.width=W_;hlCv.height=H_;}
+  const hx=hlCv.getContext('2d',{willReadFrequently:true}),t0=g.getTransform(),tr={a:t0.a/HD,b:t0.b/HD,c:t0.c/HD,d:t0.d/HD,e:t0.e/HD,f:t0.f/HD};hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W_,H_);hx.setTransform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);hx.imageSmoothingEnabled=false;
   const keep=X;X=hx;try{fn(t);}catch(e){}X=keep;hx.setTransform(1,0,0,1,0,0);
   const x0=clamp(Math.floor(tr.e+box[0]-8),0,W_-1),y0=clamp(Math.floor(tr.f+box[1]-8),0,H_-1),w=Math.min(W_-x0,Math.ceil(box[2]-box[0]+16)),h=Math.min(H_-y0,Math.ceil(box[3]-box[1]+16));
-  g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.3+.12*Math.sin(t*4);g.drawImage(hlCv,0,0);
+  g.save();g.setTransform(HD,0,0,HD,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.3+.12*Math.sin(t*4);g.drawImage(hlCv,0,0);
   if(w>2&&h>2){const d=hx.getImageData(x0,y0,w,h).data,ring=hx.createImageData(w,h),q=ring.data,on=(a,b)=>a>=0&&b>=0&&a<w&&b<h&&d[(b*w+a)*4+3]>200;
     for(let b=0;b<h;b++)for(let a=0;a<w;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1))){const k=(b*w+a)*4;q[k]=255;q[k+1]=253;q[k+2]=247;q[k+3]=230;}
     if(!hlRing)hlRing=document.createElement('canvas');hlRing.width=w;hlRing.height=h;hlRing.getContext('2d').putImageData(ring,0,0);

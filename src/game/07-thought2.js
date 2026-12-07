@@ -80,7 +80,7 @@ function drawTankIn(t){
   if(!flick)list.push({y:98,d:()=>{bmp('tree',60,92,5,'#3f8f3a');R(58,72,5,24,'#7a4a2c');}});
   list.push({y:174,d:()=>drawBoat(40,180,'#c98aff',t,'leaf')});
   gxPeople(t,list);
-  if(gxStep>=1&&Math.sin(t*2.3)>.93){const y0=96+Math.floor((t*40)%80);g.drawImage(g.canvas,gxOX,gxOY+y0,GX_W,5,5,y0,GX_W,5);}
+  if(gxStep>=1&&Math.sin(t*2.3)>.93){const y0=96+Math.floor((t*40)%80);g.drawImage(g.canvas,gxOX*HD,(gxOY+y0)*HD,GX_W*HD,5*HD,5,y0,GX_W,5);}
   if(gxStep>=2){for(let y=0;y<4;y++)for(let x=0;x<4;x++)R(140+x*4,10+y*4,4,4,(x+y)%2?'#ff00cc':'#111111');}
   if(gxStep>=3){const gl=.6+.4*Math.sin(t*5);for(let y=108;y<156;y+=2){const x=212+Math.round(Math.sin(y*.7)*2);R(x,y,3,2,'#0a0a10');g.globalAlpha=gl;R(x-1,y,1,2,'#7cf0ff');R(x+3,y,1,2,'#7cf0ff');g.globalAlpha=1;}}
 }

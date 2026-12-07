@@ -533,8 +533,8 @@ def chat_and_panels(pw, chk, device):
         c.home()  # new people start as visitors; the wardrobe is in their own cottage
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         # tap the wardrobe on the right wall of the cottage, like a person would
-        box = pg.locator("canvas#c").bounding_box(); W = pg.evaluate("()=>document.getElementById('c').width")
-        sc = box["width"] / W; rw, rh = 212, 212; H = pg.evaluate("()=>document.getElementById('c').height")
+        box = pg.locator("canvas#c").bounding_box(); W = pg.evaluate("()=>document.getElementById('c').width") // 2   # the canvas holds 2 x 2 fine pixels per game pixel (HD)
+        sc = box["width"] / W; rw, rh = 212, 212; H = pg.evaluate("()=>document.getElementById('c').height") // 2
         import math; top = math.ceil(56 / sc); bot = math.ceil(112 / sc)  # same as roomOrigin() in the game
         rx = (W - rw) // 2; ry = max(top, math.floor(top + (H - top - bot - rh) / 2))
         pg.mouse.click(box["x"] + (rx + 190) * sc, box["y"] + (ry + 40) * sc); pg.wait_for_timeout(3500)

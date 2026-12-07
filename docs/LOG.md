@@ -2,6 +2,19 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, früh (HD-Raster: Grundlage für schärfere Pixel)
+- Sisi: Clash of Clans sei „von der Auflösung viel besser“, dann „Pixel-Look behalten, aber schärfere Auflösung“, „du
+  bist Senior Dev, überlege die beste Lösung, der Stil soll bleiben“. Vorschau geschickt (jetzt / feinere Pixel / gemalt).
+- Entscheidung (Anna): ein doppelt so feines Raster für das ganze Spiel, gleicher Stil (harte Pixel, Tintenrand).
+  Nie zwei Pixelgrößen in einem Bild (Sisi fand das früher „zerstört den Look“): ein Ort wechselt als Ganzes.
+- Schritt 1 gebaut, unsichtbar: `HD=2` in `01-core.js`. Die Leinwand hat 2 x 2 feine Pixel pro Spielpixel, `g` trägt
+  die Grundskalierung, alle Koordinaten bleiben Spielpixel; alte Zeichnungen sehen aus wie vorher. Neue Zeichnungen
+  nutzen halbe Schritte. Angepasst: `hovGlow` (arbeitet in Spielpixeln), der Bildfehler-Effekt in `07-thought2.js`,
+  ein Test, der die Leinwandbreite las.
+- Nächste Schritte: Avatar im feinen Raster (größter Brocken: Frisuren, Kleider, Hüte, Tränke), dann das Café als
+  Pilot; bei ungerader Vergrößerung auf eine gerade wechseln, sobald ein Ort feine Zeichnungen hat. Danach Zoom
+  (Sisi: rein und raus wie bei Clash) in ganzen Stufen.
+
 ## 7. Dez 2026, Nacht (Café Ida: ein Häuschen im Garten, Ida putzt Tische)
 - Sisi: „die riesigen Wände, der leere Vordergrund und die kleinen Möbel machen den Raum so unnatürlich“, keine Deko mehr
   dazu, kein Zoom, „vom Vibe her an meinen Garten halten“. Dann: der Avatar kam an der Seite nicht weiter (sie wählte

@@ -28,6 +28,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - `src/page.html` markup, `src/style.css`, `src/bridge.js` (login, saving, live sync, update check),
   `src/game/*.js` concatenated in the order of `src/game/order.json` into one script (shared globals).
 - One canvas, logical pixels, `S` = scale. Helpers: `R`, `disc`, `ell`, `shade`, `mix`, `rng`.
+  HD grid (Sisi, 7 Dec 2026: keep the pixel look, sharper): the canvas holds `HD` (2) x 2 fine pixels per game pixel,
+  `g` carries the base scale, so coordinates stay game pixels and old art looks as before. Art redrawn on the fine grid
+  uses half steps. A place switches as a whole: never two pixel sizes in one picture. Don't reset `g`'s transform to
+  identity (use `g.setTransform(HD,0,0,HD,0,0)`); `cvs.width` is `W*HD`.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
   0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 320, the view follows you where it does not fit),
   3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden),

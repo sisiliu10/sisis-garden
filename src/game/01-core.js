@@ -265,6 +265,10 @@ let lastRemoteCheck=Date.now();
 
 /* ================= canvas ================= */
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
+// HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
+// coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the
+// fine grid uses half steps (R(x+.5,y,.5,.5,c)). One place switches as a whole, never two pixel sizes in one picture.
+const HD=2;
 // what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
 const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1;
@@ -363,7 +367,7 @@ function resize(){
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
-  cvs.width=W; cvs.height=H; cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
+  cvs.width=W*HD; cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
