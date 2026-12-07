@@ -22,6 +22,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, später Abend (Café: kein Rechteck mehr)
+- Sisi: „ich mag es nicht, dass es so in diesem Rechteck-Format ist, das Café“. Der Umriss bricht jetzt überall aus: ein
+  Erker mit Glasfront und Sitznische ragt aus der linken Wand (`cfBayX`), der Flügel springt rechts zurück (`CF_WR`), über
+  der Theke ist das Haus höher (Giebel mit eigenem Ziegelrand), auf dem Dach stehen das Schild COFFEE und ein Schornstein
+  mit Rauch (`cafeRoof`), die Terrasse läuft rund in den Rasen hinaus (`cfTerr`, `CF_TB`), runde Büsche wachsen an den Wänden.
+  Am Handy gleitet die Ansicht seitlich mit (`cafeOrigin`), oben bleibt Platz fürs Dach. Man kommt an der Terrassentür an.
+  Behoben: Ein Kommentar hatte in `enterCafe` den Rest der Zeile verschluckt (`lastPres`, `camR`, `setPrompt`).
+
 ## 7. Dez 2026, Abend (Café Ida neu: L-Form mit Terrasse)
 - Sisi: „make this not a rectangle … like an indie game dev built it … only coffee shop elements, right now it looks like an MVP“.
   Neu: ein L-förmiges Haus. Die Halle liegt hinten, rechts kommt ein Flügel nach vorne, in der Ecke links liegt die Terrasse

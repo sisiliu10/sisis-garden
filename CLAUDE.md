@@ -48,7 +48,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its
   front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Since the evening of 7 Dec
   (Sisi: "not a rectangle") an L: the hall across the back, a wing forward on the right, the terrace with the door in the
-  corner on the left (bistro table with a parasol, seats 11-12); walls facing you are cut low with flower boxes. Lawn, hedge,
+  corner on the left (bistro table with a parasol, seats 11-12); walls facing you are cut low with flower boxes. Later that
+  evening (Sisi: still "a rectangle") the outline breaks out: a bay window on the left, the wing steps back on the right,
+  a taller gable with the COFFEE sign and a chimney on the roof, the patio spills round into the lawn; on phones the view slides. Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the record player
   (the café plays the record you pick), the café cat. No bookshelf, armchair or other non-café things. Ida walks out to wipe
