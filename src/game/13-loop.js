@@ -31,9 +31,10 @@ function drawBubbles(){
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
-  if(zoomN&&scene!=='garden')zoomN=0;   // zoom is the garden's
+  if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
+  frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
   update(dt,t);updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}

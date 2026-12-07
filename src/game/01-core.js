@@ -271,7 +271,7 @@ const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 const HD=2;
 // what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
-const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false;
+const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false, frameT=0;
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
 function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
@@ -292,12 +292,16 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
-function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
+// zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
+let zoomFor='';
+function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'&&hroom===4?'f':'';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?'house':'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
-function zoomMin(){const kMin=Math.max(1,Math.ceil(innerHeight*(devicePixelRatio||1)/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
-function setZoom(n){n=clamp(Math.round(n),zoomMin(),2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
-  av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
+function zoomMin(){const d=devicePixelRatio||1,kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
+  Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
+function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
+  if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
 // Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
@@ -375,17 +379,17 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
+  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
-  cvs.width=W*HD; cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
+  if(cvs.width!==W*HD)cvs.width=W*HD; if(cvs.height!==H*HD)cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
   {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
-    out.width=W*outK; out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
+    if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
@@ -395,5 +399,8 @@ function resize(){
   bg.width=BW; bg.height=TH; drawBG();
   g.imageSmoothingEnabled=false;
   layoutWorldUI(); initClouds();
+  // a new canvas size empties the picture you see until the next frame; on phones (the address bar sliding in and out,
+  // rotating, zooming) that empty moment showed as a flicker (Sisi, 7 Dec 2026). Draw the new picture straight away.
+  if(typeof started!=='undefined'&&started&&frameT>0&&!bkDragged){   /* only once the game runs (not the very first layout) */ try{render(frameT);drawVoyFade();juiceFrame(frameT);present();}catch(e){}}
 }
 

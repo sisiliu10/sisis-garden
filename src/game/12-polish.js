@@ -67,17 +67,21 @@ function drawHouseLight(t,nt){
  const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
  const dpr=()=>devicePixelRatio||1;
+ const zoomAt=()=>zoomWhere()==='f'?[(RX+av.x)*S,(RY+av.y)*S]:[(VX+av.x)*S,(OY+av.y-camR)*S];   // where you stand on the screen
  function zoomEnd(){if(!live)return;live=false;
    const want=S0*f,n=Math.round(want*dpr())-baseK;setZoom(n);
+   if(zoomWhere()==='f'){roomOrigin();const ax1=(RX+av.x)*S,ay1=(RY+av.y)*S,r=want/S;   // the forest: its own view
+     put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));return;}
    const cr=Math.round(clamp(camY,0,Math.max(0,TH-H))),cx=W<CW?Math.round(camXf):0,ax1=(OX-cx+av.x)*S,ay1=(OY+av.y-cr)*S,r=want/S;
    worldEl.dataset.cam='translate('+snapPx(-cx*S)+','+snapPx(-cr*S)+')';
    put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
    requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));}
  cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(pts.size===2&&scene==='garden'){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
+   if(pts.size===2&&zoomWhere()){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;[ax,ay]=zoomAt();out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
  cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    if(live&&pts.size===2){f=clamp(dist()/d0,(baseK+zoomMin())/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
- ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(scene==='garden')e.preventDefault();},{passive:false}));
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(zoomWhere())e.preventDefault();},{passive:false}));
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
- window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;zoomEnd();return window.__zoom();};}
+ window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}

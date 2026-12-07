@@ -2271,7 +2271,7 @@ const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 const HD=2;
 // what you see: the game is drawn into cvs (one canvas pixel = one game pixel; it stays in place, invisible, for taps
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
-const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false;
+const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false, frameT=0;
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
 function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
@@ -2292,12 +2292,16 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
-function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
+// zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
+let zoomFor='';
+function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'&&hroom===4?'f':'';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?'house':'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
-function zoomMin(){const kMin=Math.max(1,Math.ceil(innerHeight*(devicePixelRatio||1)/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
-function setZoom(n){n=clamp(Math.round(n),zoomMin(),2*baseK);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
-  av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
+function zoomMin(){const d=devicePixelRatio||1,kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
+  Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
+function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
+  if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
 // Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
@@ -2375,17 +2379,17 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  baseK=Math.max(1,k);if(scene==='garden'&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
+  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
-  cvs.width=W*HD; cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
+  if(cvs.width!==W*HD)cvs.width=W*HD; if(cvs.height!==H*HD)cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
   {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
-    out.width=W*outK; out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
+    if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
@@ -2395,6 +2399,9 @@ function resize(){
   bg.width=BW; bg.height=TH; drawBG();
   g.imageSmoothingEnabled=false;
   layoutWorldUI(); initClouds();
+  // a new canvas size empties the picture you see until the next frame; on phones (the address bar sliding in and out,
+  // rotating, zooming) that empty moment showed as a flicker (Sisi, 7 Dec 2026). Draw the new picture straight away.
+  if(typeof started!=='undefined'&&started&&frameT>0&&!bkDragged){   /* only once the game runs (not the very first layout) */ try{render(frameT);drawVoyFade();juiceFrame(frameT);present();}catch(e){}}
 }
 
 /* ================= winter: snow in December (Sisi, 4 Dec 2026), only on the hedges, mountains and the roof; the lawn
@@ -4431,7 +4438,7 @@ window.__treeWig=()=>thWig;
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
 const WD_GATE={get x(){return Math.round(CW+OX-16);},y:498};
-const WD_W=640,WD_H=560,WD_M=96;   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
+const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
 const wdPathX=y=>Math.round(318+8*Math.sin(y/50));
@@ -4908,7 +4915,7 @@ function wdBake(){
     // the forest floor: needles, moss, light specks
     R(-M,-M,BW,BH,'#4a7a32');
     const spk=['#43702c','#548a38','#3f6a28','#5a8f3a','#4e7f34'];
-    for(let i=0;i<7000;i++)R(Math.floor(r()*BW)-M,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
+    for(let i=0;i<Math.round(7000*BW*BH/(832*752));i++)R(Math.floor(r()*BW)-M,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
     for(let i=0;i<70;i++){X.globalAlpha=.35;ell(Math.floor(r()*WD_W),110+Math.floor(r()*(WD_H-110)),8+Math.floor(r()*14),3+Math.floor(r()*4),r()<.5?'#3f6a28':'#5b8f3c');X.globalAlpha=1;}
     // the clearing and the meadow, lighter, with ragged edges
     const blob=(e,col,j)=>{ell(e.x,e.y,e.rx,e.ry,col);for(let i=0;i<e.rx*1.4;i++){const a=r()*Math.PI*2;R(Math.round(e.x+Math.cos(a)*(e.rx+1))-Math.floor(r()*j),Math.round(e.y+Math.sin(a)*(e.ry+1)),1+Math.floor(r()*j),1,col);}};
@@ -17880,20 +17887,24 @@ function drawHouseLight(t,nt){
  const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
  const dpr=()=>devicePixelRatio||1;
+ const zoomAt=()=>zoomWhere()==='f'?[(RX+av.x)*S,(RY+av.y)*S]:[(VX+av.x)*S,(OY+av.y-camR)*S];   // where you stand on the screen
  function zoomEnd(){if(!live)return;live=false;
    const want=S0*f,n=Math.round(want*dpr())-baseK;setZoom(n);
+   if(zoomWhere()==='f'){roomOrigin();const ax1=(RX+av.x)*S,ay1=(RY+av.y)*S,r=want/S;   // the forest: its own view
+     put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));return;}
    const cr=Math.round(clamp(camY,0,Math.max(0,TH-H))),cx=W<CW?Math.round(camXf):0,ax1=(OX-cx+av.x)*S,ay1=(OY+av.y-cr)*S,r=want/S;
    worldEl.dataset.cam='translate('+snapPx(-cx*S)+','+snapPx(-cr*S)+')';
    put(ax1+'px '+ay1+'px','translate('+(ax-ax1).toFixed(1)+'px,'+(ay-ay1).toFixed(1)+'px) scale('+r.toFixed(4)+')');
    requestAnimationFrame(()=>requestAnimationFrame(()=>{put(ax1+'px '+ay1+'px','','transform .18s ease-out');setTimeout(()=>{if(!live){put('','');zoomBusy=false;}},220);}));}
  cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(pts.size===2&&scene==='garden'){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
+   if(pts.size===2&&zoomWhere()){d0=dist();f=1;S0=S;live=d0>10;zoomBusy=live;av.target=null;[ax,ay]=zoomAt();out.style.imageRendering='pixelated';}},true);   // hard pixels while it stretches; resize() sets it again afterwards
  cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    if(live&&pts.size===2){f=clamp(dist()/d0,(baseK+zoomMin())/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
- ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(scene==='garden')e.preventDefault();},{passive:false}));
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(zoomWhere())e.preventDefault();},{passive:false}));
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
- window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;ax=(VX+av.x)*S;ay=(OY+av.y-camR)*S;zoomEnd();return window.__zoom();};}
+ window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -18143,9 +18154,10 @@ function drawBubbles(){
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
-  if(zoomN&&scene!=='garden')zoomN=0;   // zoom is the garden's
+  if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
+  frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
   update(dt,t);updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
@@ -18575,7 +18587,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796648008"></script>
+<script src="config.js?v=1796651162"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18652,7 +18664,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '07.12. 13:53';
+  const BUILD = '07.12. 14:46';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -19461,7 +19473,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 13:53';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 14:46';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

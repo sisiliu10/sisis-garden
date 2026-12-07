@@ -22,6 +22,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, Nachmittag (Flackern am Handy, Zoom im Wald)
+- Sisi: „manchmal flackert das Bild auf dem Handy“. Jede Größenänderung (Adressleiste in Safari, Drehen, Zoom) leerte das
+  sichtbare Bild bis zum nächsten Frame. `resize()` setzt Canvas-Größen nur noch, wenn sie sich ändern, und zeichnet danach
+  sofort neu (nicht beim allerersten Layout: sonst wächst der eigene Rasen schon, bevor man als Besucher gilt). Nicht auf
+  einem echten iPhone geprüft.
+- Sisi: Zoom auch im Wald (`zoomWhere()`: Garten 'g', Wald 'f', jeder Ort startet ungezoomt). Der dichte Wald rund um den
+  Rand ist breiter (`WD_M` 160), damit man beim Rauszoomen nie ins Leere schaut. Vera: ship; LATER: das blasse Band ganz
+  oben beim maximalen Rauszoomen wirkt wie Nebel.
+
 ## 7. Dez 2026, Mittag (Schrift wieder Pixel)
 - Sisi (Handy-Screenshot): „Die Schrift auf Handy ist nicht mehr so wie davor“: alle Texte in der Systemschrift, weil
   Google Fonts bei ihr nicht ankam. Die Web-Version lädt Pixelify Sans und Silkscreen jetzt aus `fonts/` der eigenen

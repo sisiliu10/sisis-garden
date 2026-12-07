@@ -13,7 +13,7 @@
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
 const WD_GATE={get x(){return Math.round(CW+OX-16);},y:498};
-const WD_W=640,WD_H=560,WD_M=96;   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
+const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
 const wdPathX=y=>Math.round(318+8*Math.sin(y/50));
@@ -490,7 +490,7 @@ function wdBake(){
     // the forest floor: needles, moss, light specks
     R(-M,-M,BW,BH,'#4a7a32');
     const spk=['#43702c','#548a38','#3f6a28','#5a8f3a','#4e7f34'];
-    for(let i=0;i<7000;i++)R(Math.floor(r()*BW)-M,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
+    for(let i=0;i<Math.round(7000*BW*BH/(832*752));i++)R(Math.floor(r()*BW)-M,Math.floor(r()*BH)-M,r()<.4?2:1,1,spk[i%5]);
     for(let i=0;i<70;i++){X.globalAlpha=.35;ell(Math.floor(r()*WD_W),110+Math.floor(r()*(WD_H-110)),8+Math.floor(r()*14),3+Math.floor(r()*4),r()<.5?'#3f6a28':'#5b8f3c');X.globalAlpha=1;}
     // the clearing and the meadow, lighter, with ragged edges
     const blob=(e,col,j)=>{ell(e.x,e.y,e.rx,e.ry,col);for(let i=0;i<e.rx*1.4;i++){const a=r()*Math.PI*2;R(Math.round(e.x+Math.cos(a)*(e.rx+1))-Math.floor(r()*j),Math.round(e.y+Math.sin(a)*(e.ry+1)),1+Math.floor(r()*j),1,col);}};
