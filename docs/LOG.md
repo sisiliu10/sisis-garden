@@ -2,6 +2,17 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, früh (Café Ida wie ein Diorama: niedrige Wände, kein leerer Vordergrund)
+- Sisi: Perspektive wie die Räume in Animal Crossing (zwei Bilder), „die riesigen Wände, der leere Vordergrund und die
+  kleinen Möbel machen den Raum so unnatürlich“, keine neue Deko. Kamera näher geht nicht: der Raum muss in ganzen
+  Pixeln skaliert bleiben und passt sonst nicht mehr unter die Leisten. Darum als Diorama:
+  Rückwand niedriger (endet knapp über Regal und Tafel), steile Seitenwände in Schrägansicht (jede Spalte 2 px tiefer)
+  mit je einem schlichten hohen Fenster, der Boden endet vorne an einer Holzkante, darunter und daneben dunkel.
+  Die Seitenwände enden an der Kante. Auf dem Handy sind sie fast ganz außerhalb des Bildes (ehrliche Grenze).
+- Auf der Karte steht „All on the house.“ nicht mehr (Sisi).
+- Anna: Raum bleibt 212 x 212, Wege, Sitzplätze und Kollisionen unverändert. Nächster Schritt (Kim): Möbel in klare
+  Zonen umstellen und im Verhältnis zur Figur größer, ohne zusätzliche Deko. Vera: zweimal fix, dann ship.
+
 ## 7. Dez 2026 (Gemüse schärfer, Beet weiter weg vom Teich)
 - Sisi: „nicht so verpixelt … schärfer“, gewählt „Mehr Details, gleiche Pixel“, dann „weiter weg vom Teich“.
   Jedes Gemüse ist neu gezeichnet, mit Tintenrand wie Avatare und Zaun (VEG_ART: Radieschen, Rote Bete, Salat,
@@ -11,6 +22,18 @@ Newest on top. A few lines per session: built, decided, assumed.
   auf den Brettern statt als Linie. Beet und Kiste ein Stück nach oben, links das Schilf am Teich etwas nach unten.
 - Vera: dreimal „fix“ (Erdbeeren sahen aus wie ein Ring, Tomatenstab stieß an die Karotte), dann „ship“.
   Später: der Salat auf der Samenkarte soll lockere, krause Blätter bekommen.
+## 7. Dez 2026, nach Mitternacht (Café Ida nach Café Dukatz)
+- Sisi: „nimm dir ein Vorbild an Café Dukatz in München Lehel“ (drei Fotos). Umgebaut, Positionen und Sitzplätze bleiben:
+  cremefarbene Wände mit schokobraunem Band, warmgrauer Steinboden in großen Platten (Läufer weg); großes Fenster mit
+  tiefer weißer Laibung, gestreifter Markise mit Bogenkante, Fahrrädern, Treibholz an Fäden; davor ein dunkles
+  Fensterbrett mit Heizkörper, Weidenkorb und drei Bugholz-Barhockern (die drei Fensterplätze); Theke mit glänzender
+  Schokofront, Messingleiste, heller Steinplatte, beleuchteter Vitrine, Weidenkörben (Croissants, Baguettes); weiße
+  Regale weiter oben; zwei große plissierte Stoff-Hängelampen mit Lichtkegel auf die Theke; „CAFE IDA“ in Braun über
+  der Fensterbar; Barhocker an der Theke in Bugholz; Gemeinschaftstisch mit Travertinplatte. Am Computer seitlich je
+  ein großes schlichtes Fenster, links Garderobenhaken (roter Schal, Stoffbeutel), rechts Regal mit Gläsern und Wein,
+  davor je ein Travertintischchen mit zwei Stühlen. Keine Pflanzen (Sisi). Die Wimpelkette ist weg.
+- Vera Runde 1 „fix“ (Lampen wie Brotkästen, Kabel durchs Schild, Treibholz wie Sprung im Glas, grüne Tasse, Flecken
+  am Boden), alles umgesetzt.
 
 ## 6. Dez 2026, spät (Café Ida: wärmer, Licht, keine Pflanzen)
 - Sisi: „mag die Farben nicht so, wirkt nicht wie ein gemütliches Café“, dann „bitte keine Pflanzen“. Gebaut (Schritt 1:

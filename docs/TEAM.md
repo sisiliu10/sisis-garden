@@ -229,6 +229,14 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
 
+### Heute (7. Dez)
+- **Sisi's session (early morning):** Café Ida as a diorama (Sisi: the huge walls, the empty foreground and the small
+  furniture felt unnatural; Animal Crossing rooms as the reference; no new decoration). Lower back wall, steep side walls
+  with one clean window each, the floor ends in a wooden front edge with dark around it; "All on the house." is gone from
+  the menu. Kim: same seats and paths. Bob: wall lines two rows thick so the shear doesn't bead them. Anna: `ALL PASS`.
+  Vera: fix (wall wedges past the edge, blank near wall), fix (beaded window frame), then ship.
+- **Next (Kim):** furniture in clear zones and in scale with the player, phone framing; no extra decoration.
+
 ### Heute (6. Dez)
 - **Players' signals:** the `play` counter answers, but has no numbers yet (no days, no votes, no ideas): no new player
   has been counted since it went live, so there is no drop to fix yet. The vote has no votes.
