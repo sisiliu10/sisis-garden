@@ -10,10 +10,11 @@ document.body.appendChild(wmM);
 const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage'),wmBox=wmM.querySelector('#wmBox');
 let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
+const WM_AX=88,WM_AY=2;   // how far the arcade moved from its old spot on the west coast (its art is still written for the old spot)
 const WM_PLACES=[
-  {k:'garden',n:'Garden',x:86,y:107,at:[77,86],go:()=>goScene('garden')},
+  {k:'garden',n:'Garden',x:72,y:107,at:[77,86],go:()=>goScene('garden')},
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
-  {k:'arcade',n:'Arcade',x:43,y:128,at:[43,108],go:()=>goScene('arcade')},
+  {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Ida',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
@@ -66,18 +67,17 @@ function wmBuild(){
     // forests along the coast and behind the garden (never in the water)
     const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');R(x-1,y-2,2,1,'#7cd05e');};
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
-      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43)<17&&y>92&&y<128)continue;
+      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43-WM_AX)<19&&y>90)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
-    [[30,70],[34,78],[28,86],[108,62],[114,66],[104,108],[154,69],[156,78]].forEach(([x,y])=>tree(x,y));
+    [[30,70],[34,78],[28,86],[108,62],[114,66],[100,110],[154,69],[156,78],[160,108],[166,112]].forEach(([x,y])=>tree(x,y));
     // the forest on the west coast: a stand of dark firs
     const fir=(x,y)=>{R(x,y-6,1,1,'#2f7a3a');R(x-1,y-5,3,2,'#2f7a3a');R(x-2,y-3,5,2,'#245f30');R(x-1,y-4,1,1,'#58a84a');R(x-2,y-2,1,1,'#58a84a');R(x,y-1,1,2,'#6a4228');};
-    [[22,72],[27,68],[33,73],[38,69],[25,80],[31,84],[37,80],[21,88],[28,92],[35,89],[41,86]].forEach(([x,y])=>{if(wmLand(x,y,.94))fir(x,y);});
+    [[22,72],[27,68],[33,73],[38,69],[25,80],[31,84],[37,80],[21,88],[28,92],[35,89],[41,86],[26,100],[34,97],[42,95],[31,106],[40,104],[47,109],[37,113]].forEach(([x,y])=>{if(wmLand(x,y,.94))fir(x,y);});
     // little flower meadows
     [[112,76],[150,108],[96,118],[166,86],[118,40],[44,60]].forEach(([cx,cy],k)=>{for(let i=0;i<7;i++){const x=cx+Math.round((r()-.5)*10),y=cy+Math.round((r()-.5)*6);
       if(wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});
-    // the paths: garden gate to the jetty, a branch to the building site, and down to the arcade's square
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
-    path([[100,86],[124,90],[150,94],[174,98]]);path([[66,101],[60,109],[56,116]]);path([[124,90],[126,104],[128,114]]);
+    path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);   // garden gate to the jetty, and a branch down to the arcade's square
     // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
     // fountain in the middle, flower beds, a little pond with a jetty, a tree and the alpaca
     for(let y=70;y<99;y++)for(let x=54;x<101;x++)R(x,y,1,1,(x>>1)%2?'#97d670':'#89cb63');
@@ -107,11 +107,13 @@ function wmBuild(){
     WM_CAFE.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=WM_CAFE_PAL[r[x]];if(c)R(116+x,60+y,1,1,c);}});
     // (the cinema's building site is off the map for now: Sisi, 7 Dec 2026)
     // the arcade: a dark little hall on a paved square, a sign on the roof, two lamps (its lights are drawn in wmFrame)
+    X.save();X.translate(WM_AX,WM_AY);
     R(28,117,30,3,'#cdc3da');R(28,119,30,1,'#a99dbd');for(let x=30;x<58;x+=4)R(x,118,1,1,'#b9aecb');
     R(31,103,24,14,'#2a2148');R(51,103,4,14,'#211a3a');R(30,102,26,1,'#1a1530');R(31,116,24,1,'#1a1530');
     R(36,95,13,7,'#1a1530');R(37,96,11,5,'#241238');R(38,102,1,1,'#3a2f38');R(46,102,1,1,'#3a2f38');
     R(33,108,4,3,'#120f24');R(49,108,4,3,'#120f24');R(40,109,6,7,'#120f24');
     R(29,112,1,5,'#3a2f38');R(56,112,1,5,'#3a2f38');
+    X.restore();
     // a compass in the sea
     const cx=226,cy=136;R(cx,cy-6,1,13,'#fffdf7');R(cx-6,cy,13,1,'#fffdf7');R(cx-1,cy-1,3,3,'#e8506c');R(cx,cy-8,1,1,'#fffdf7');
   }finally{X=keep;}
@@ -157,14 +159,15 @@ function wmFrame(){
     if(n>.02){X.globalAlpha=.55*n;R(0,0,WM_W,WM_H,'#0e1330');X.globalAlpha=1;}
     // the lights, drawn after the dark so they stay bright
     const k=Math.floor(t*6),blink=Math.floor(t*1.5)%2===0;
+    X.save();X.translate(WM_AX,WM_AY);
     WM_BULBS.forEach(([x,y],i)=>R(x,y,1,1,(i+k)%3?'#5a3a48':'#ffd84a'));
     WM_ARC.forEach((g,li)=>{if(Math.floor(t*4)%29===li*9+4)return;g.forEach((row,y)=>{for(let x=0;x<3;x++)if(row[x]==='#')R(37+li*4+x,96+y,1,1,'#ff4fa8');});});
     R(31,103,24,1,'#ff4fa8');R(39,108,8,1,'#ff4fa8');R(41,110,4,1,'#4fd8ff');
-    const cw=['#4fd8ff','#9b6bff','#ff4fa8','#ffd84a'];R(33,108,4,3,cw[(k>>3)%4]);R(49,108,4,3,cw[((k>>3)+2)%4]);
+    const cw=['#4fd8ff','#9b6bff','#ff4fa8','#ffd84a'];R(33,108,4,3,cw[(k>>3)%4]);R(49,108,4,3,cw[((k>>3)+2)%4]);X.restore();
     R(29,111,1,1,'#ffd84a');R(56,111,1,1,'#ffd84a');
     if(blink){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
     if(n>.02){X.globalAlpha=n;R(70,75,3,3,'#ffd27a');R(189,93+b,1,1,'#ffd84a');X.globalAlpha=1;
-      wmGlow(71,76,5,'#ffb347',.3*n);wmGlow(42,98,10,'#ff4fa8',.28*n);wmGlow(43,111,6,'#4fd8ff',.22*n);wmGlow(29,111,4,'#ffd84a',.3*n);wmGlow(56,111,4,'#ffd84a',.3*n);
+      wmGlow(71,76,5,'#ffb347',.3*n);wmGlow(42+WM_AX,98+WM_AY,10,'#ff4fa8',.28*n);wmGlow(43+WM_AX,111+WM_AY,6,'#4fd8ff',.22*n);wmGlow(29+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);wmGlow(56+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);
       wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);
       X.globalAlpha=n;R(125,72,3,2,'#ffd27a');R(131,72,3,3,'#ffd27a');R(137,72,7,2,'#ffd27a');X.globalAlpha=1;wmGlow(134,73,9,'#ffb347',.26*n);   // Café Ida lit upwmGlow(189,93+b,3,'#ffd84a',.3*n);
       // fireflies over the meadows

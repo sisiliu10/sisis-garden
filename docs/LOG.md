@@ -2,6 +2,12 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, Vormittag (Karte gleichmäßiger)
+- Sisi: „kannst du auf der Karte die Orte besser gleichmäßig verteilen“ (Wald, Garten und Spielhalle lagen alle im
+  Westen). Die Spielhalle steht jetzt im Süden (`WM_AX`, `WM_AY` verschieben ihre alte Zeichnung), mit einem Weg von der
+  Straße zum Steg; an ihrem alten Platz wachsen Tannen. Das Schild „Garden“ sitzt etwas weiter links, damit es am Handy
+  die Spielhalle nicht verdeckt.
+
 ## 7. Dez 2026, Morgen (Zoom im Garten)
 - Sisi: „wie bei Clash of Clans, dass man raus- und reinzoomen kann“, später „Yes“ zu Zoom in festen Stufen und zu
   „mehr Details bei gleicher Pixelgröße“ für Sachen, die ihr zu simpel aussehen (Stück für Stück, auf Zuruf).
