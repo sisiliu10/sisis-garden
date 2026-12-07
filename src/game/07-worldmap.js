@@ -12,7 +12,7 @@ let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
 const WM_AX=88,WM_AY=2;   // how far the arcade moved from its old spot on the west coast (its art is still written for the old spot)
 const WM_PLACES=[
-  {k:'garden',n:'Garden',x:72,y:107,at:[77,86],go:()=>goScene('garden')},
+  {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>goScene('garden')},
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
@@ -67,17 +67,27 @@ function wmBuild(){
     // forests along the coast and behind the garden (never in the water)
     const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');R(x-1,y-2,2,1,'#7cd05e');};
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
-      if(y<50&&x<90)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43-WM_AX)<19&&y>90)continue;
+      if(y<50&&x<90)continue;if(x<51&&y>60&&y<120)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43-WM_AX)<19&&y>90)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
-    [[30,70],[34,78],[28,86],[108,62],[114,66],[100,110],[154,69],[156,78],[160,108],[166,112]].forEach(([x,y])=>tree(x,y));
-    // the forest on the west coast: a stand of dark firs
-    const fir=(x,y)=>{R(x,y-6,1,1,'#2f7a3a');R(x-1,y-5,3,2,'#2f7a3a');R(x-2,y-3,5,2,'#245f30');R(x-1,y-4,1,1,'#58a84a');R(x-2,y-2,1,1,'#58a84a');R(x,y-1,1,2,'#6a4228');};
-    [[22,72],[27,68],[33,73],[38,69],[25,80],[31,84],[37,80],[21,88],[28,92],[35,89],[41,86],[26,100],[34,97],[42,95],[31,106],[40,104],[47,109],[37,113]].forEach(([x,y])=>{if(wmLand(x,y,.94))fir(x,y);});
+    [[108,62],[114,66],[100,110],[154,69],[156,78],[160,108],[166,112]].forEach(([x,y])=>tree(x,y));
+    // the forest on the west coast (Sisi, 7 Dec 2026: it was hard to make out): its own dark forest floor, tall firs standing
+    // close in rows, the front ones drawn over the ones behind, and a path from the garden's gate to a little clearing
+    const wood=(x,y)=>((x-31)/19)**2+((y-91)/26)**2-.14*Math.sin(x*.5+y*.33)-.1*Math.sin(y*.21-x*.13),inWood=(x,y)=>x<51&&wmLand(x,y,.95)&&wood(x,y)<1;
+    // the floor fades out in a dithered rim instead of ending in a hard line
+    for(let y=58;y<122;y++)for(let x=6;x<51;x++)if(inWood(x,y)){const d=wood(x,y);if(d>.86&&(x+y)%2)continue;if(d>.7&&(x+y*3)%4===0)continue;
+      R(x,y,1,1,(x*5+y*3)%7===0?'#2f7a3a':(x+y*2)%5===0?'#3f8f40':'#378438');}
+    const fir=(x,y,b)=>{R(x,y+1,1,2,'#6a4228');const n=b?4:3;for(let i=0;i<n;i++){const w=1+i,yy=y-(n-i)*2;R(x-w,yy,w+1,2,'#3f9a44');R(x+1,yy,w,2,'#256a32');R(x-w,yy,1,1,'#7cd05e');R(x-w+1,yy+1,2*w,1,'#1f5a2c');}
+      R(x,y-n*2-2,1,2,'#3f9a44');R(x,y-n*2-2,1,1,'#7cd05e');};
+    const firs=[];for(let row=0,y=69;y<118;y+=6,row++)for(let x=12+(row%2)*4;x<50;x+=8){const xx=x+Math.round(Math.sin(row*2.3+x)*1.6),yy=y+Math.round(Math.cos(row*1.7+x*.8)*1.6);
+      if(inWood(xx,yy)&&wood(xx,yy-5)<1.05&&!(xx>36&&Math.abs(yy-104)<6))firs.push([xx,yy,wood(xx,yy)<.62||(row+x)%3===0]);}
+    // a few young firs outside the edge, so the forest thins out instead of ending in a wall
+    [[49,72],[47,90],[50,113],[13,66],[24,121],[40,120]].forEach(([x,y])=>{if(wmLand(x,y,.93)&&!wmNearWater(x,y,4))firs.push([x,y,false]);});
+    firs.sort((a,b)=>a[1]-b[1]).forEach(([x,y,b])=>fir(x,y,b));
     // little flower meadows
     [[112,76],[150,108],[96,118],[166,86],[118,40],[44,60]].forEach(([cx,cy],k)=>{for(let i=0;i<7;i++){const x=cx+Math.round((r()-.5)*10),y=cy+Math.round((r()-.5)*6);
       if(wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
-    path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);   // garden gate to the jetty, and a branch down to the arcade's square
+    path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);path([[66,101],[60,106],[50,104],[44,102]]);   // garden gate to the jetty, and a branch down to the arcade's square
     // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
     // fountain in the middle, flower beds, a little pond with a jetty, a tree and the alpaca
     for(let y=70;y<99;y++)for(let x=54;x<101;x++)R(x,y,1,1,(x>>1)%2?'#97d670':'#89cb63');

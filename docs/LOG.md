@@ -7,6 +7,11 @@ Newest on top. A few lines per session: built, decided, assumed.
   Westen). Die Spielhalle steht jetzt im Süden (`WM_AX`, `WM_AY` verschieben ihre alte Zeichnung), mit einem Weg von der
   Straße zum Steg; an ihrem alten Platz wachsen Tannen. Das Schild „Garden“ sitzt etwas weiter links, damit es am Handy
   die Spielhalle nicht verdeckt.
+- Sisi danach: „forest in der karte ist nicht so gut ersichtlich“. Der Wald hat jetzt einen eigenen dunklen Waldboden
+  (`inWood`), hohe Tannen in dichten Reihen (links hell, rechts dunkel), keine runden Bäume mehr dazwischen und einen Weg
+  vom Gartentor zum Waldrand. Sisi: „es soll ästhetisch aussehen, achte auf tasteful design“: der Waldboden läuft am Rand
+  gerastert aus (`wood`), der Wald lichtet sich mit ein paar jungen Tannen davor, das Schild „Garden“ sitzt tiefer und
+  lässt Weg und Arcade-Schild frei. Vera: ship.
 
 ## 7. Dez 2026, Morgen (Zoom im Garten)
 - Sisi: „wie bei Clash of Clans, dass man raus- und reinzoomen kann“, später „Yes“ zu Zoom in festen Stufen und zu
