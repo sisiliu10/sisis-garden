@@ -22,6 +22,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, Abend (Café Ida neu: L-Form mit Terrasse)
+- Sisi: „make this not a rectangle … like an indie game dev built it … only coffee shop elements, right now it looks like an MVP“.
+  Neu: ein L-förmiges Haus. Die Halle liegt hinten, rechts kommt ein Flügel nach vorne, in der Ecke links liegt die Terrasse
+  mit der Tür (`CF_FA`, `CF_FX`, `CF_DX`). Die Wände zu dir hin sind niedrig, mit Blumenkästen darauf. Fliesen an der Theke,
+  ein runder Teppich im Flügel, zwei große Pflanzen. Auf der Terrasse unregelmäßige Steinplatten, die in den Rasen auslaufen,
+  ein Bistrotisch mit grünen Metallstühlen (Plätze 11 und 12) unter einem Sonnenschirm, eine Kreidetafel (öffnet die Karte),
+  ein Lorbeerbäumchen an der Tür. Ida macht ihre Runden auch zum Terrassentisch und geht auf demselben Weg zurück.
+  Vera: ship (nach 2 Korrekturen: Pflanze von der Wandlinie weg, Sonnenschirm freigestellt).
+
 ## 7. Dez 2026, Nachmittag (Flackern am Handy, Zoom im Wald)
 - Sisi: „manchmal flackert das Bild auf dem Handy“. Jede Größenänderung (Adressleiste in Safari, Drehen, Zoom) leerte das
   sichtbare Bild bis zum nächsten Frame. `resize()` setzt Canvas-Größen nur noch, wenn sie sich ändern, und zeichnet danach

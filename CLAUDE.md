@@ -46,8 +46,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you.
   Since 7 Dec (Sisi: no huge walls, no empty foreground, no small furniture, no zoom, the vibe of her garden, real walls,
   only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its
-  front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Cream wall tops, a door
-  in the front wall, lawn, hedge, trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
+  front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Since the evening of 7 Dec
+  (Sisi: "not a rectangle") an L: the hall across the back, a wing forward on the right, the terrace with the door in the
+  corner on the left (bistro table with a parasol, seats 11-12); walls facing you are cut low with flower boxes. Lawn, hedge,
+  trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the record player
   (the café plays the record you pick), the café cat. No bookshelf, armchair or other non-café things. Ida walks out to wipe
   a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
