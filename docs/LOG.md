@@ -22,6 +22,19 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, Nacht (Café: Licht, Theke, Spuren von Gästen; Plan für die lebendige Stadt)
+- Sisi: „listen to your own recs“ (Crew aus anderen Fächern). Café-Inhaber: Trinkgeldglas und gestapelte Tassen an der
+  Theke. Innenarchitektin: die frei stehende Pflanze steht jetzt an der Wand neben der Tür. Kamerafrau: Tageslicht fällt
+  durchs große Fenster und den Erker als weiche Flecken auf den Boden, Schatten an den Wandkanten (`cafeDaylight`), nachts
+  fällt warmes Licht aus Tür, Flügel und Erker, die Laterne auf der Terrasse leuchtet weiter. Requisite: ein vergessener
+  rot gestreifter Schal auf einem Terrassenstuhl. Schmalere Mauerkronen, saubere Ecken, saubere Giebelstufe.
+  Behoben: Der Rasen um die Terrasse blieb nachts taghell; der Café-Boden wird jetzt nur im Haus gezeichnet, die
+  Terrassensteine haben eine eigene, wärmere Nacht. Vera: ship (nach der Terrassen-Nacht).
+- Sisi will die Stadt „wie SimCity, mit Multiplayer und NPCs mit eigener Persönlichkeit und Entwicklung“, aber nicht
+  „hohl“: Entwurf als Doc „Living Town: Design“ (https://claude.ai/artifact/3Rh14N4No8UxpDxd9VH99d). Systeme zuerst, KI nur
+  als Stimme; Kreislauf 1 Gemüse -> Bäckerei -> Café -> Münzen; vier Bewohner (Marta, Otto, Pia, Leon); eine gemeinsame
+  Stadt für alle (Sisi). Offene Frage an Sisi: dürfen Bewohner andere Spieler beim Namen nennen?
+
 ## 7. Dez 2026, später Abend (Café: kein Rechteck mehr)
 - Sisi: „ich mag es nicht, dass es so in diesem Rechteck-Format ist, das Café“. Der Umriss bricht jetzt überall aus: ein
   Erker mit Glasfront und Sitznische ragt aus der linken Wand (`cfBayX`), der Flügel springt rechts zurück (`CF_WR`), über
