@@ -235,13 +235,13 @@ function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){
   const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4);},true);}
 function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+8);}
 function forestPointer(lx,ly){
-  if(townTap('forest',lx,ly))return;   // a resident: they say something
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
+  if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
 }
 // E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach

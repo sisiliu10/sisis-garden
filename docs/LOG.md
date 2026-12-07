@@ -22,6 +22,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, spät (Café: Licht-Durchgang)
+- Sisi schickte eine Liste („Lighting & Atmosphere, Props, Polish“), Reihenfolge nach Wirkung. Nachts: Erkerglas dunkel
+  mit Stern, zwei Messing-Wandlampen (`CF_SCONCE`), Lichtkegel der Theken-Lampen, CAFE IDA und das COFFEE-Schild leuchten,
+  der Garten draußen dunkler und kühler, drinnen ein warmer Schimmer, Lichterketten auf kurzen Pfosten um den Rand der
+  Terrasse (`CF_POSTS`), warme Lichtinseln von Laterne und Tür auf den Steinen. Vera: zweimal fix (Terrasse, Lichterkette),
+  dann umgesetzt.
+- Bewohner und Tests: Ein Tipp auf Busch oder Liane im Wald geht jetzt vor einem Bewohner davor. Die Café-, Menü- und
+  Waldtests stellen die Stadtuhr auf 2 Uhr nachts (`__townAt(2)`), sonst hängt ihr Ergebnis von der echten Uhrzeit ab.
+
 ## 7. Dez 2026, später Abend (Lebendige Stadt, Schritt 1: die Bewohner)
 - Sisi: Ja zum Plan, und Bewohner dürfen andere Spieler beim Namen nennen. Schritt 1 aus „Living Town: Design“:
   `src/game/10-town.js`. Vier Bewohner (Marta, Otto, Pia, Leon) leben nach festen Tagesabläufen, ohne KI. Ein Stadttag

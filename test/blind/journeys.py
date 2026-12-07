@@ -1176,7 +1176,7 @@ def forest(pw, chk, device):
     F = lambda: pg.evaluate("()=>window.__forest_t()")
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__forestSpot('{k}')"))
     try:
-        c.enter(); c.home()   # your own garden: the catch is grilled at home
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)"); c.home()   # your own garden: the catch is grilled at home
         pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
         prev = None   # wait until the view has stopped scrolling, then tap the path into the forest
         for _ in range(30):
@@ -1238,7 +1238,7 @@ def cafe(pw, chk, device):
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__cafeSpot('{k}')"))
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
     try:
-        c.enter()
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)")
         pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Ida! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
         c.menu(); c.press(pg.locator(".wml", has_text="Café Ida"))
@@ -1717,7 +1717,7 @@ def town(pw, chk, device):
 def cafe_menu(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
-        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
         chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
         names = [t.strip() for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
