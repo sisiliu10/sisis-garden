@@ -1,8 +1,47 @@
 #!/usr/bin/env python3
-"""Black-box E2E tests for Sisi's Garden. Usage: python3 run.py [journey-substring ...] (a journey runs if its title contains any of them)"""
-import os, sys, time, traceback
+"""Black-box E2E tests for Sisi's Garden.
+
+Usage:
+  python3 run.py                      every journey (the full suite, ~7 min)
+  python3 run.py cafe forest          journeys whose title contains any of the words
+  python3 run.py --quick              before a ship (Sisi, 7 Dec 2026: "I don't want to wait 15 minutes every time"):
+                                      the core journeys plus those that touch the files changed since origin/main
+A failed journey runs once more by itself; only a second failure counts (a few journeys are timing-sensitive)."""
+import os, sys, time, subprocess
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# always in --quick: the core of the game, on a computer and a phone
+CORE = ["first visit", "add+water", "visitor read-only", "sign in", "map+island"]
+# which journeys a changed file can break (file name part -> journey title words)
+TOUCHES = {
+    "03-cafe": ["cafe", "town"], "03-forest": ["forest", "town", "zoom"], "10-town": ["town", "cafe", "forest"],
+    "03-cottage": ["menu+cottage", "cafe", "kitchen", "pinboard"], "03-kitchen": ["kitchen"], "03-arcroom": ["arcade hall"],
+    "03-treehouse": ["menu+cottage"], "10-veg": ["veg"], "10-lawn": ["lawn"], "10-potion": ["potions"],
+    "10-fish": ["fishing"], "10-egg": ["egg"], "10-car": ["drive"], "10-toys": ["toys"], "10-whimsy": ["whimsy"],
+    "10-play": ["seesaw", "toys"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall"], "10-twofold": ["twofold"],
+    "07-worldmap": ["map+island"], "07-world": ["map+island", "island"], "07-thought": ["island"], "07-group": ["island"],
+    "08-garden": ["add+water", "edit+delete", "visitors"], "08-friendbook": ["visitors", "chat+panels"],
+    "09-sound": ["music"], "12-juice": ["music"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
+    "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
+    "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather"], "13-loop": ["zoom", "chat+panels", "town"],
+    "solo.js": ["portal", "gate"], "bridge.js": ["old copy", "other device", "db check", "signals", "sign in"],
+    "page.html": ["chat+panels", "safety"], "style.css": ["chat+panels"], "journeys.py": [],
+}
+
+
+def changed_words():
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    try:
+        out = subprocess.run(["git", "diff", "--name-only", "origin/main"], cwd=root, capture_output=True, text=True).stdout
+    except Exception:
+        out = ""
+    words = set()
+    for f in out.split():
+        for k, v in TOUCHES.items():
+            if k in f:
+                words.update(v)
+    return words
 
 
 def run_one(idx):
@@ -24,14 +63,27 @@ def run_one(idx):
 
 def main():
     import journeys
-    sel = [i for i, j in enumerate(journeys.JOURNEYS) if len(sys.argv) < 2 or any(a.lower() in j[0].lower() for a in sys.argv[1:])]
-    t0 = time.time(); fails = 0
-    with ProcessPoolExecutor(max_workers=int(os.environ.get("WORKERS", "4"))) as ex:
-        for title, results, dt in ex.map(run_one, sel):
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--quick" in sys.argv:
+        args = CORE + sorted(changed_words()) + args
+        print("# quick: " + ", ".join(args))
+    sel = [i for i, j in enumerate(journeys.JOURNEYS) if not args or any(a.lower() in j[0].lower() for a in args)]
+    t0 = time.time(); fails = 0; again = []
+    workers = int(os.environ.get("WORKERS", "3"))
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for idx, (title, results, dt) in zip(sel, ex.map(run_one, sel)):
+            if any(not ok for _, ok, _ in results):
+                again.append(idx); continue
             for name, ok, detail in results:
-                print(("PASS " if ok else "FAIL ") + name + (f"  -- {detail}" if detail else ""))
-                fails += 0 if ok else 1
+                print("PASS " + name)
             sys.stdout.flush()
+    for idx in again:   # one more try, alone (timing-sensitive journeys)
+        title, results, dt = run_one(idx)
+        for name, ok, detail in results:
+            print(("PASS " if ok else "FAIL ") + name + (f"  -- {detail}" if detail else ""))
+            fails += 0 if ok else 1
+        if all(ok for _, ok, _ in results):
+            print(f"# {title}: passed on the second try")
     print(f"# {len(sel)} journeys in {time.time()-t0:.0f}s")
     print("ALL PASS" if fails == 0 else f"FAILS: {fails}")
     return 0 if fails == 0 else 1

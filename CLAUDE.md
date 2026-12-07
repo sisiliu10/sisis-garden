@@ -136,10 +136,14 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 ## Workflow (every change)
 1. `git fetch origin main:refs/remotes/origin/main` and fast-forward first (another session pushes too).
 2. Change `src/`, then `python3 build.py`.
-3. Blind suite: `python3 test/serve.py 8766` in the background (it copies `index.html` when it starts: restart it after every
-   build), then `WORKERS=3 python3 test/blind/run.py`.
-   It must print exactly `ALL PASS`. Commit only then. (3 workers: the test browsers render without a GPU, and with
-   4 in parallel the frame rate drops so far that timed journeys get flaky.)
+3. Tests (Sisi, 7 Dec 2026: "I don't want to wait 15 minutes every time"): `python3 test/serve.py 8766` in the background
+   (it copies `index.html` when it starts: restart it after every build). Before a ship: `python3 test/blind/run.py --quick`
+   (~1 min: the core journeys plus those touched by the files changed since origin/main, see `TOUCHES` in `run.py`; add a
+   file there when you create one). It must print `ALL PASS`; then commit and push. Then run the full suite
+   `python3 test/blind/run.py` (~7 min) in the background and fix forward at once if anything fails. A failed journey runs
+   once more by itself; only a second failure counts. While iterating, run just the journeys you touch
+   (`run.py cafe town`). 3 workers (no GPU in the test browsers: more makes timed journeys flaky). Batch small visual
+   fixes into one ship; ask Vera for bigger visible changes, not for every pixel.
 4. Commit `src/`, `index.html` AND `version.txt` together. If `version.txt` is missing from a commit,
    the live page shows "New version, tap to update" forever.
 5. Commit messages in German, describing what changed for the player.

@@ -22,6 +22,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 - Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
   Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
 
+## 7. Dez 2026, kurz vor Mitternacht (schnellere Tests)
+- Sisi: „will nicht immer 15 min warten“. `run.py --quick`: Kern-Journeys (Erstbesuch, Gießen, Besucher, Anmeldung,
+  Karte, je Computer und Handy) plus die von den geänderten Dateien betroffenen (`TOUCHES`), ~35 s statt ~7 min. Die volle
+  Reihe läuft nach dem Push im Hintergrund, Fehler werden sofort behoben. Fehlgeschlagene Journeys laufen einmal allein
+  nach. Kleine optische Fixes werden gebündelt, Vera nur bei größeren sichtbaren Änderungen.
+- Pixelfehler behoben: Gäste am langen Tisch werden jetzt sauber an der Tischkante abgeschnitten.
+
 ## 7. Dez 2026, spät (Café: Licht-Durchgang)
 - Sisi schickte eine Liste („Lighting & Atmosphere, Props, Polish“), Reihenfolge nach Wirkung. Nachts: Erkerglas dunkel
   mit Stern, zwei Messing-Wandlampen (`CF_SCONCE`), Lichtkegel der Theken-Lampen, CAFE IDA und das COFFEE-Schild leuchten,
