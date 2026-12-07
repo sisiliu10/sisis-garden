@@ -30,7 +30,7 @@ function weather(t){
 }
 function drawRainbow(t,night){
   const wx=weather(t); if(wx.rainbow<=0||night>.5) return;
-  const cx=OX+CW*.72, cy=OY+122-camR, cols=['#ff6a6a','#ffaa4a','#ffe45a','#6fd86a','#5aa8ff','#9a7aff'];
+  const cx=VX+CW*.72, cy=OY+122-camR, cols=['#ff6a6a','#ffaa4a','#ffe45a','#6fd86a','#5aa8ff','#9a7aff'];
   g.globalAlpha=wx.rainbow*.5*(1-night*2);
   for(let b=0;b<6;b++){const r=74-b*2;for(let a=Math.PI;a<=2*Math.PI;a+=.8/r)R(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.7),1,2,cols[b]);}
   g.globalAlpha=1;
@@ -53,7 +53,7 @@ function drawAtmosphere(t){
     }
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
-    const wxp=OX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
+    const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
     g.globalCompositeOperation='source-over';g.globalAlpha=1;
   }
   wxParticles(t,wx,OY+142-camR);

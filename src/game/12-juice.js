@@ -89,7 +89,7 @@ setInterval(()=>{if(!started)return;const k=placeKey();if(k===lastPlace)return;i
 let irisT=1;
 function irisOpen(){} // no black circle between places (Sisi didn't like it); drawIris stays idle
 function avScreen(){if(scene==='house')return [RX+av.x,RY+av.y-10];if(scene==='island')return [IX+av.x,IY+av.y-10];if(scene==='thought')return [gxOX+av.x,gxOY+av.y-10];
-  if(scene==='group'&&typeof grpOX!=='undefined')return [grpOX+av.x,grpOY+av.y-10];return [av.x+OX,av.y-camR+OY-10];}
+  if(scene==='group'&&typeof grpOX!=='undefined')return [grpOX+av.x,grpOY+av.y-10];return [av.x+VX,av.y-camR+OY-10];}
 function drawIris(dt){if(irisT>=1)return;irisT=Math.min(1,irisT+dt/.6);const [cx,cy]=avScreen(),max=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+4;
   const e=irisT<.12?0:1-Math.pow(1-(irisT-.12)/.88,3),r=Math.floor(e*max/3)*3;
   g.fillStyle='#07060b';g.beginPath();g.rect(0,0,W,H);if(r>0)g.arc(Math.round(cx),Math.round(cy),r,0,Math.PI*2,true);g.fill('evenodd');}

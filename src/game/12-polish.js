@@ -58,3 +58,18 @@ function drawHouseLight(t,nt){
   g.globalAlpha=.02+nt*.04;disc(60,42,9,'#7cf08a');
   if(xmasOn()){g.globalAlpha=(.015+nt*.05)*pulse;disc(179+HDX,110+HDY,13,'#ffe08a');}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';}
+
+/* ---------- zoom in the garden (Sisi, 7 Dec 2026): mouse wheel on a computer, two fingers on a phone, + and - keys.
+   Whole-number steps (ZOOMS), so the pixels stay hard; the view follows you. Only in the garden. ---------- */
+{let zLast=0;const zStep=d=>{const now=performance.now();if(now-zLast<260||scene!=='garden')return;zLast=now;setZoom(zoomN+d);};
+ cvs.addEventListener('wheel',e=>{if(scene!=='garden')return;e.preventDefault();if(Math.abs(e.deltaY)>3)zStep(e.deltaY<0?1:-1);},{passive:false});
+ const pts=new Map();let d0=0;
+ const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
+ cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){d0=dist();if(scene==='garden')av.target=null;}},true);
+ cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2&&d0>0){const k=dist()/d0;if(k>1.25){zStep(1);d0=dist();}else if(k<.8){zStep(-1);d0=dist();}}},true);
+ const up=e=>{pts.delete(e.pointerId);d0=0;};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(scene==='garden')e.preventDefault();},{passive:false}));
+ addEventListener('keydown',e=>{if(scene!=='garden'||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable))return;
+   if(e.key==='+'||e.key==='=')zStep(1);else if(e.key==='-')zStep(-1);});
+ window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr};};}

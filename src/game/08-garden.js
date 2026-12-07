@@ -222,20 +222,20 @@ cvs.addEventListener('pointerdown',e=>{
   if(voy)return;
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(slide||fling)return;
-  if(drive&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
-  if(tramp&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
-  if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;
+  if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
+  if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
+  if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
     if(onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){fireEat();return;}if(!peerAt(lx0,ly0)){fireOff({x:lx0,y:ly0});return;}}
-  if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
+  if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
     if(onSeesaw(lx0,ly0)){wsPush();return;}if(!pp0){wsStandUp({x:lx0,y:ly0});return;}}   // a tap on a friend still opens their menu
-  if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-OX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
+  if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
   {const now=performance.now(),dbl=now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=dbl;}
   if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();
   if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
   if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
   if(scene==='thought'){gxPointer(e.clientX/S-gxOX,e.clientY/S-gxOY);return;}
   if(scene==='group'){grpPointer(e.clientX/S-grpOX,e.clientY/S-grpOY);return;}
-  const lx=e.clientX/S-OX,ly=e.clientY/S+camR-OY;
+  const lx=e.clientX/S-VX,ly=e.clientY/S+camR-OY;
   if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}

@@ -1759,3 +1759,36 @@ JOURNEYS += [
     ("D lawn", lawn, DESKTOP),
     ("P lawn", lawn, PHONE),
 ]
+
+
+# --- zoom in the garden (Sisi, 7 Dec 2026): whole-number steps, the view follows you, taps still land ----------------
+def zoom(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter()
+        z0 = pg.evaluate("()=>window.__zoom()")
+        dpr = pg.evaluate("()=>devicePixelRatio")
+        if c.mobile: z1 = pg.evaluate("()=>window.__zoom(1)")
+        else:
+            box = pg.locator("canvas#c").bounding_box(); pg.mouse.move(box["width"] / 2, box["height"] / 2); pg.mouse.wheel(0, -120); pg.wait_for_timeout(500)
+            z1 = pg.evaluate("()=>window.__zoom()")
+        chk("zooming in makes everything bigger", z1["n"] == 1 and z1["S"] > z0["S"] and z1["W"] < z0["W"], str((z0, z1)))
+        chk("every game pixel is still a whole number of screen pixels", abs(z1["S"] * dpr - round(z1["S"] * dpr)) < 1e-6, str(z1))
+        z2 = pg.evaluate("()=>window.__zoom(2)"); pg.wait_for_timeout(1500)
+        sp = pg.evaluate("()=>window.__mailSpot()"); vw = pg.evaluate("()=>innerWidth")
+        chk("zoomed all the way in, the view follows you: the mailbox near you is on screen", 0 < sp[0] < vw, str((sp, z2)))
+        c.point(sp[0], sp[1])
+        chk("and a tap on it still opens the mailbox", wait_text_fn(pg, lambda: pg.locator("#mailM.show").count() == 1, 9000))
+        pg.keyboard.press("Escape"); pg.evaluate("()=>window.__zoom(0)"); pg.wait_for_timeout(600)
+        zb = pg.evaluate("()=>window.__zoom()")
+        chk("zooming out again shows the garden as before", zb["n"] == 0 and zb["S"] == z0["S"] and zb["W"] == z0["W"] and zb["camX"] == 0, str(zb))
+        pg.evaluate("()=>window.__zoom(2)"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        chk("the cottage is never zoomed", pg.evaluate("()=>window.__zoom().n") == 0)
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D zoom", zoom, DESKTOP),
+    ("P zoom", zoom, PHONE),
+]

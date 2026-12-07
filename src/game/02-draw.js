@@ -11,7 +11,8 @@ function snowCap(cx,cy,r){const cap=r>=5?3:2;
     if(j<cap-1)R(cx-w,cy+dy,2*w+1,1,j===0?SNW.hi:SNW.b);
     else for(let k=-w;k<=w;k++){if(((cx+k)*7+r)%5<3)R(cx+k,cy+dy,1,1,k>0?SNW.sh:SNW.b);}}}
 /* ================= background ================= */
-function drawBG(){
+function drawBG(){const W0=W;W=BW;try{drawBGIn();}finally{W=W0;}}   // the whole garden's width, also when zoomed in
+function drawBGIn(){
   X=bgc; const r=rng(7), hz=OY+104, win=winterOn();
   worldEl.classList.remove('snow');   // the lawn is green all year, so the plant names keep their usual colours
   // sky: one smooth gradient row by row (no hard colour bands)

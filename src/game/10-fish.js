@@ -220,7 +220,7 @@ function reelCardFrame(){
   if(rlT.textContent!==txt)rlT.textContent=txt;
   rlBar.style.width=Math.round(tl*100)+'%';rlEl.classList.toggle('low',tl<.3);
   const w=rlEl.offsetWidth,h=rlEl.offsetHeight;
-  rlEl.style.left=snapPx((av.x+OX)*S-w/2);
+  rlEl.style.left=snapPx((av.x+VX)*S-w/2);
   rlEl.style.top=snapPx((av.y+OY-31)*S-h-5*S);   // above the head, with room for the bar under the letters
 }
 window.__fishPh=()=>fish?fish.ph:null;   // automated checks only

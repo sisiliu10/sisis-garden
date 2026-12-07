@@ -33,6 +33,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   would use half steps, but Sisi saw a fine avatar sketch and did not like the finer look (7 Dec): avatars and the world
   stay on the game-pixel grid, nothing is drawn finer until she says so. Never two pixel sizes in one picture. Don't reset `g`'s transform to
   identity (use `g.setTransform(HD,0,0,HD,0,0)`); `cvs.width` is `W*HD`.
+- Zoom (Sisi, 7 Dec 2026, garden only): `zoomN` picks a bigger whole-number scale (`ZOOMS`), pinch, wheel or + and -. The
+  view then follows you sideways too. `OX` is the world's side margin (bounds), `VX` = `OX` minus the view's scroll: use
+  `VX` for anything drawn or tapped on screen in the garden, `OX` for where things may be in the world.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
   0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 320, the view follows you where it does not fit),
   3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden),

@@ -366,7 +366,7 @@ function renderMail(){
 }
 
 // test hooks: screen spots of the mailbox and of an animal, the album, and letting time pass
-window.__mailSpot=()=>[(OX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
-window.__zooSpot=k=>{zooRefresh();const o=zooNow.find(o=>o.a.k===k);if(!o)return null;return [(OX+(o.sx??o.x))*S,(OY+(o.sy??o.y)-4-camR)*S];};
+window.__mailSpot=()=>[(VX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
+window.__zooSpot=k=>{zooRefresh();const o=zooNow.find(o=>o.a.k===k);if(!o)return null;return [(VX+(o.sx??o.x))*S,(OY+(o.sy??o.y)-4-camR)*S];};
 window.__zooState=()=>JSON.parse(JSON.stringify(zooClean(zooState())));
 window.__zooBack=h=>{const Z=zooState();if(Z.t)Z.t=Math.max(1,Z.t-Math.round(h/2));zooTally();return zooUnread();};

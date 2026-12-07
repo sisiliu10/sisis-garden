@@ -318,7 +318,7 @@ addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&documen
   if(k===' '){e.preventDefault();e.stopImmediatePropagation();wsPush();}
   else if(['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k)){wsStandUp();}},true);
 // automated checks: a spot of the garden on the screen, and where you sit on the seesaw
-window.__garden=(x,y)=>[(OX+x)*S,(y+OY-camR)*S];window.__seesawSpot=()=>window.__garden(WS.x-12,WS.y-6);
+window.__garden=(x,y)=>[(VX+x)*S,(y+OY-camR)*S];window.__seesawSpot=()=>window.__garden(WS.x-12,WS.y-6);
 window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
 function drawSeesaw(t){
   const x=WS.x,y=WS.y,py=y-WS.h,M='#8f9aa3',Ml='#c3ccd3',Md='#66717a',Y='#f2c94c',Yd='#c9962a',Yl='#fff0a8',Rd='#e8506c',Rk='#b93a55';

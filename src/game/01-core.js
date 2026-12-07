@@ -287,6 +287,15 @@ bg.addEventListener('contextrestored',()=>{if(typeof drawBG==='function')drawBG(
 const pcv=document.createElement('canvas'); pcv.width=64; pcv.height=56; const pctx=pcv.getContext('2d');
 const worldEl=document.getElementById('world');
 let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
+// Zoom in the garden (Sisi, 7 Dec 2026: in and out like in Clash of Clans, the pixels stay hard): zoomN picks a bigger
+// whole-number scale, so less of the garden fits the screen and the view follows you sideways too. OX stays the garden's
+// margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
+// view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
+let zoomN=0,camXf=0,camXr=0,VX=0,BW=CW;
+const ZOOMS=[1,1.5,2,3];
+function scaleKey(){return scene==='house'?'house':scene==='garden'&&zoomN?'zoom'+zoomN:'world';}
+function setZoom(n){n=clamp(n,0,ZOOMS.length-1);if(scene!=='garden')n=0;if(n===zoomN)return;zoomN=n;resize();
+  camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
 // Small pixel pictures in the menus (arcade cards, avatars in the friend book, fish, portraits, the mirror, the quiz stage)
@@ -349,7 +358,7 @@ let pxExact=false,scaledFor='';
 function sceneBox(){return {w:CW,h:CH,top:0,bot:0};}
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=devicePixelRatio||1, SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
-  scaledFor=scene==='house'?'house':'world';
+  scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
   // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
   // k is the whole number just below the ideal size, or just above it when that only trims a few game pixels at the very
@@ -364,9 +373,10 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
+  if(scene==='garden'&&zoomN){k=Math.max(k+1,Math.round(k*ZOOMS[zoomN]));pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
-  OX=Math.floor((W-CW)/2); OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
+  OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
   cvs.width=W*HD; cvs.height=H*HD; g.setTransform(HD,0,0,HD,0,0); cvs.style.width=(W*S)+'px'; cvs.style.height=(H*S)+'px';
   // sharp scaling (as pixel-art emulators do): the picture is first enlarged by a whole number (every game pixel becomes
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
@@ -375,12 +385,12 @@ function resize(){
   {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
     out.width=W*outK; out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
-  worldEl.style.width=(W*S)+'px'; worldEl.style.height=(TH*S)+'px';
+  worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
   const dpr=devicePixelRatio||1, fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
   ws.setProperty('--s',S); ws.setProperty('--b',Math.max(1,Math.round(S*dpr))/dpr+'px');
   ws.setProperty('--gl',fp(vw<=560?6.2:5.5)); ws.setProperty('--gt',fp(5.5)); ws.setProperty('--gs',fp(5)); ws.setProperty('--gh',fp(4.5));
-  bg.width=W; bg.height=TH; drawBG();
+  bg.width=BW; bg.height=TH; drawBG();
   g.imageSmoothingEnabled=false;
   layoutWorldUI(); initClouds();
 }

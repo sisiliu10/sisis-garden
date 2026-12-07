@@ -65,7 +65,7 @@ const dNote=document.getElementById('dNote'),dProg=document.getElementById('dPro
 let active=null,lastActive=undefined,editing=false,pendingEdit=null,banShown=false;
 function closePanel(){active=null;lastActive=undefined;dlg.classList.remove('show');}
 function placeDialog(){
-  const titleTop=(OY*.42+10)*S, ax=(OX+av.x)*S, ay=(OY+av.y-camR)*S, gw=CW*S, side=(innerWidth-gw)/2;
+  const titleTop=(OY*.42+10)*S, ax=(VX+av.x)*S, ay=(OY+av.y-camR)*S, gw=CW*S, side=(innerWidth-gw)/2;
   const dock=innerWidth>=820&&side>=170;   // enough empty grass next to the garden for a side panel
   dlg.classList.toggle('dock',dock);dlg.classList.toggle('dl',dock&&ax>innerWidth/2);dlg.classList.toggle('dr',dock&&ax<=innerWidth/2);
   const low=!dock&&ay<innerHeight*.5;
@@ -201,7 +201,7 @@ function placeAt(lx,ly){
   for(let i=0;i<10;i++)spawn({kind:'puff',x:x+(Math.random()*20-10),y:y+(Math.random()*4-2),vy:-6,life:.5});
   av.target=besideTarget(p);endMove();
 }
-cvs.addEventListener('pointermove',e=>{if(!moving||scene!=='garden')return;moveHover={x:e.clientX/S-OX,y:e.clientY/S+camR-OY};});
+cvs.addEventListener('pointermove',e=>{if(!moving||scene!=='garden')return;moveHover={x:e.clientX/S-VX,y:e.clientY/S+camR-OY};});
 dForm.addEventListener('submit',e=>{
   e.preventDefault(); if(!active||visiting) return;
   const p=active;

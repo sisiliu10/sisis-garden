@@ -2,6 +2,18 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, Morgen (Zoom im Garten)
+- Sisi: „wie bei Clash of Clans, dass man raus- und reinzoomen kann“, später „Yes“ zu Zoom in festen Stufen und zu
+  „mehr Details bei gleicher Pixelgröße“ für Sachen, die ihr zu simpel aussehen (Stück für Stück, auf Zuruf).
+- Gebaut: Zoom nur im Garten, Stufen 1 / 1,5 / 2 / 3 (`ZOOMS`, immer ganze Bildschirmpixel pro Spielpixel). Handy: zwei
+  Finger, Computer: Mausrad oder + und -. Das Bild folgt dir jetzt auch seitwärts (`camXf`, `camXr`); `OX` bleibt der
+  Rand der Welt auf breiten Bildschirmen, `VX` ist die Bildschirmposition (alles Gezeichnete und Getippte nutzt `VX`).
+  Der Hintergrund wird in voller Gartenbreite gezeichnet (`BW`). Andere Orte setzen den Zoom zurück (Café: Sisi wollte
+  dort keinen). Der Gartenname ist beim Zoomen ausgeblendet. Test „zoom“.
+- Vera: „fix“ nur wegen zwei offener Fenster (Pflanzen-Fenster und Briefkasten zugleich): das ist altes Verhalten in der
+  Nähe einer Pflanze, kommt auf die Liste. Titel beim Zoomen behoben.
+- Rauszoomen über die normale Ansicht hinaus gibt es nicht: die zeigt schon die ganze Gartenbreite.
+
 ## 7. Dez 2026, früh (HD-Raster: Grundlage für schärfere Pixel)
 - Sisi: Clash of Clans sei „von der Auflösung viel besser“, dann „Pixel-Look behalten, aber schärfere Auflösung“, „du
   bist Senior Dev, überlege die beste Lösung, der Stil soll bleiben“. Vorschau geschickt (jetzt / feinere Pixel / gemalt).
