@@ -556,8 +556,8 @@ function renderCafe(t){
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sitter=(i,look,bl)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='long'){   // behind the long table: the table hides everything below the chest
-      g.save();g.beginPath();g.rect(x-24,y-48,48,39);g.rect(x-4,y-48,9,43);g.clip();
-      drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink:bl});g.restore();return;}
+      // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
+      g.save();g.beginPath();g.rect(x-24,y-52,48,41);g.clip();drawAvatar(g,x,y-4,look,{shadow:false,t,blink:bl});g.restore();return;}
     // really sitting (Sisi, 7 Dec 2026: "doesn't look realistic"): the hips rest on the seat, so the body sits lower than
     // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
     // feet stand on the floor in front of the chair
