@@ -16,7 +16,6 @@ const WM_PLACES=[
   {k:'arcade',n:'Arcade',x:43,y:128,at:[43,108],go:()=>goScene('arcade')},
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Ida',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
-  {k:'cinema',n:'Cinema',x:128,y:127,soon:true},
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
@@ -106,10 +105,7 @@ function wmBuild(){
     // the door, a big window, a table with a cup outside on the pavement and a cup hanging from the corner
     path([[132,91],[132,80]]);
     WM_CAFE.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=WM_CAFE_PAL[r[x]];if(c)R(116+x,60+y,1,1,c);}});
-    // a building site: the cinema, still covered in scaffolding
-    const site=(x,y,w,h,draw)=>{R(x-3,y+h,w+6,2,'#c9b27a');X.globalAlpha=.6;draw();X.globalAlpha=1;
-      for(let i=x-3;i<=x+w+2;i+=3){R(i,y+h-3,1,4,'#e0a830');}R(x-3,y+h-3,w+6,1,'#e0a830');};
-    site(120,112,18,11,()=>{R(120,114,18,9,'#b85a5a');R(119,112,20,3,'#2a2430');for(let xx=121;xx<138;xx+=3)R(xx,113,1,1,'#ffd84a');R(127,118,4,5,'#3a2a2a');});
+    // (the cinema's building site is off the map for now: Sisi, 7 Dec 2026)
     // the arcade: a dark little hall on a paved square, a sign on the roof, two lamps (its lights are drawn in wmFrame)
     R(28,117,30,3,'#cdc3da');R(28,119,30,1,'#a99dbd');for(let x=30;x<58;x+=4)R(x,118,1,1,'#b9aecb');
     R(31,103,24,14,'#2a2148');R(51,103,4,14,'#211a3a');R(30,102,26,1,'#1a1530');R(31,116,24,1,'#1a1530');

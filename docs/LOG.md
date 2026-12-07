@@ -29,8 +29,10 @@ Newest on top. A few lines per session: built, decided, assumed.
   Limits wie die Chat-Stimme (pro Spieler 3000 Zeichen am Tag, gesamt 55.000 im Monat: grob 350 Antworten). Ihr Mund
   bewegt sich, solange sie spricht. Nur ihre Worte gehen dorthin; „A note on conversations“ sagt das.
 - Ida: alle 90 Sekunden nach der Uhr (alle sehen dasselbe) wischt sie einmal die Theke und geht einmal raus zu einem
-  Tisch (jedes Mal ein anderer), wischt ihn mit einem blauen Tuch und geht zurück. Spricht man mit ihr, bleibt sie an
-  der Bar; tippt man sie draußen an, öffnet sich das Gespräch gleich.
+  Tisch (jedes Mal ein anderer), wischt ihn mit einem blauen Tuch und geht zurück. Tippt man sie draußen an, öffnet sich das Gespräch gleich und sie
+  bleibt stehen, wo sie ist (Sisi: kein Zurückhüpfen zur Theke); danach geht sie selbst zurück. Sitzen sieht echter aus
+  (Sisi): Hüfte auf dem Sitz, Schoß über der Sitzkante, Unterschenkel hängen vor dem Stuhl, Füße am Boden.
+- Karte: „Cinema, soon“ samt Baustelle ist erstmal von der Karte (Sisi).
 - Fix: `drawChairBack` gab es schon im Fokus-Schreibtisch (gleicher Name, ein Scope), jetzt `drawCafeChairBack`.
   Die Katze ist Pixel-Art auf ganzen Pixeln (halbe Pixel bei `ell` machten sie verschwommen).
 - Vera: Runde 1 „fix“ (Katze sah aus wie ein Braten), Runde 2 „ship“. Später: Ida am langen Tisch von vorn wischen

@@ -90,7 +90,7 @@ function cafePointer(lx,ly){
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.k==='exit'){cGo(CFW/2,CFH-6,()=>{av.target={x:CFW/2,y:CFH+4};});return;}
     if(o.seat!==undefined){if(cSeatsTaken().has(o.seat)){try{Sfx.err();}catch(e){}return;}cGo(o.x,o.y,()=>o.act());return;}
-    if(o.k==='ida'&&idaState().out){openIda();return;}   // she's out at a table: she hears you and comes back to the bar
+    if(o.k==='ida'&&idaState().out){openIda();return;}   // she's out at a table: you talk to her right there
     cGo(o.x,o.y,()=>{av.back=true;o.act();});return;}}
   let tx=clamp(lx,7,CFW-7),ty=clamp(ly,82,CFH-4);
   if(cafeBlocked(tx,ty)){let best=null,bd=1e9;for(let dy=-26;dy<=26;dy+=2)for(let dx=-26;dx<=26;dx+=2){const x=tx+dx,y=ty+dy,d=dx*dx+dy*dy;if(d<bd&&!cafeBlocked(x,y)&&y<CFH-1){bd=d;best=[x,y];}}if(best)[tx,ty]=best;}
@@ -320,16 +320,28 @@ function drawRecCrate(){const x=174,y=246;R(x-8,y-13,17,13,CF_INK);
   R(x-7,y-12,15,11,'#b07a4a');R(x-7,y-12,15,1,'#d29c68');R(x-7,y-7,15,1,'#8a5a36');}
 // Ida's day (Sisi, 7 Dec 2026: "Ida should move now and then, e.g. clean a table"): by the clock, so everyone in the café
 // sees the same: every 90 s she wipes the counter once, and once she comes out from behind it, walks to one of the
-// tables (a different one each time), wipes it and goes back. While you talk to her she stays at the bar.
+// tables (a different one each time), wipes it and goes back.
 const IDA_TRIPS=[{to:[61,129],via:[],cloth:[61,146]},{to:[176,158],via:[[114,146]],cloth:[176,165]},{to:[56,216],via:[[114,146],[114,192]],cloth:[56,223]}];
 const IDA_CYC=90,IDA_SP=24,IDA_WIPE=7;
 function idaPath(k){return [[CF_IDA.x,CF_IDA.y],[96,CF_IDA.y],[96,122],...IDA_TRIPS[k].via,IDA_TRIPS[k].to];}
 function idaAlong(P,d){for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);
   if(d<=l||i===P.length-1){const u=l?clamp(d/l,0,1):1;return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dx:bx-ax,dy:by-ay};}d-=l;}return {x:P[0][0],y:P[0][1],dx:0,dy:0};}
+// While you talk to her she stays right where she is (Sisi, 7 Dec: no hopping back to the bar); afterwards she walks back
+// to the bar herself and takes up her rounds again with the next one.
+let idaHold=null,idaRet=null,idaSkip=false;
+function idaRetState(){const P=idaRet.P;let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  const d=(Date.now()/1000-idaRet.t0)*IDA_SP;if(d>=len)return null;const p=idaAlong(P,d),x=Math.round(p.x),y=Math.round(p.y);
+  return {x,y,out:x<104||y>CF_IDA.y,walk:true,back:p.dy<-.5};}
 function idaState(){
+  if(!idaP.hidden||idaBusy){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null};idaRet=null;}return idaHold;}
+  if(idaHold){if(idaHold.out){const {x,y}=idaHold;idaRet={t0:Date.now()/1000,P:[[x,y],...(y>135?[[114,Math.max(y,146)],[114,146]]:[]),[96,122],[96,CF_IDA.y],[CF_IDA.x,CF_IDA.y]]};idaSkip=true;}idaHold=null;}
+  if(idaRet){const r=idaRetState();if(r)return r;idaRet=null;}
+  const c=idaClock();if(idaSkip){if(!c.out&&!c.walk)idaSkip=false;else return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:null};}
+  return c;}
+function idaClock(){
   const now=Date.now()/1000,ph=now%IDA_CYC,k=Math.floor(now/IDA_CYC)%IDA_TRIPS.length;
   const home={x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:ph>20&&ph<26?'bar':null};
-  if(!idaP.hidden||idaBusy||ph<55)return home;
+  if(ph<55)return home;
   const P=idaPath(k);let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
   const tw=len/IDA_SP,e=ph-55,at=(p,back)=>{const x=Math.round(p.x),y=Math.round(p.y);return {x,y,out:x<104||y>CF_IDA.y,walk:true,back};};
   if(e<tw){const p=idaAlong(P,e*IDA_SP);return at(p,p.dy<-.5);}
@@ -391,10 +403,18 @@ function renderCafe(t){
     {y:CF_LOVE[1]+1.5,d:()=>drawLoveTable(CF_LOVE[0],CF_LOVE[1],t)},{y:CF_T2[1]+1.5,d:()=>drawRoundTable(CF_T2[0],CF_T2[1],t)},
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sitter=(i,look,bl)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
-    // the sitter is cut off at the seat's lower edge, so only the seat's own front shows below it (Vera)
-    g.save();g.beginPath();g.rect(x-24,y-48,48,39);g.rect(x-4,y-48,9,43);g.clip();   // above the seat everything, beside it nothing (a hand would peek out)
-    drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink:bl});g.restore();
-    if(k==='chair')drawSeatFront(x,y);else if(k==='bench')drawBenchFront(x);}});
+    if(k==='long'){   // behind the long table: the table hides everything below the chest
+      g.save();g.beginPath();g.rect(x-24,y-48,48,39);g.rect(x-4,y-48,9,43);g.clip();
+      drawAvatar(g,x,y,look,{sit:true,ride:true,shadow:false,t,blink:bl});g.restore();return;}
+    // really sitting (Sisi, 7 Dec 2026: "doesn't look realistic"): the hips rest on the seat, so the body sits lower than
+    // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
+    // feet stand on the floor in front of the chair
+    const top=k==='chair'?y-10:61,lapC=look.bottom==='swim'?look.skin:look.bottomColor;
+    g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();   // hips on the seat
+    if(k==='chair')drawSeatFront(x,y);else drawBenchFront(x);
+    g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
+    {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
+    R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
   if(cSeat!==null)list.push(sitter(cSeat,me().look,blink));
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}

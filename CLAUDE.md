@@ -42,7 +42,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   in the front wall, lawn, hedge, trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the record player
   (the café plays the record you pick), the café cat. No bookshelf, armchair or other non-café things. Ida walks out to wipe
-  a table now and then (`idaState()`, by the clock, the same for everyone). You can sit on every
+  a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
   seat (`CF_SEATS`); see below). Game files share one scope: give every
   function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
