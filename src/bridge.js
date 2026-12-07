@@ -16,7 +16,7 @@
   const GATE_GX = 247, GATE_GW = 240, GATE_TC = 124;
   // phones (the tall picture): off until Vera says "ship" (7 Dec 2026: three rounds of "fix" about props near the screen
   // edges; computers got her "ship"). Branch team/2026-12-07 switches it on.
-  const GATE_TALL = false; window.__gateTall = GATE_TALL;
+  const GATE_TALL = true; window.__gateTall = GATE_TALL;
   let gArt = null;
   function gateArt() {
     if (SOLO) return;
