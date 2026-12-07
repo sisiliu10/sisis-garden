@@ -57,6 +57,11 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Screenshots need the real fonts: route fonts.googleapis.com and fonts.gstatic.com to `fonts/` (as `test/shots.py`
   does), or the text renders in a fallback font and Vera judges the wrong thing.
 - One rule per round: fix exactly what she named and nothing else, so the next round doesn't open new questions.
+- A still under UI (the sign-in backdrop): before round 1, work out where the card lands in picture pixels and measure
+  the props' x range with a script (non-green columns): every prop fully above or below the card, at least 12 CSS px
+  from every screen edge, no prop cut by the bottom. These were all three of her rounds on 7 Dec.
+- When she ships one size but not the other (7 Dec: computers yes, phones no), ship the shipped half behind a flag
+  (`GATE_TALL`) and leave the other on a branch, instead of holding all of it back another day.
 
 ## How to find good ideas
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
@@ -101,9 +106,15 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Pixel checks for falling things: measure against a clean patch of sky (white flakes on snow are invisible; clouds
   move too, so pick a cloud-free clip), and average several frame pairs.
 - A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
-- If a test fails twice for the same reason, find the cause instead of rerunning.
+- If a test fails twice for the same reason, find the cause instead of rerunning. Under 3 workers a tap with a fixed
+  wait after it is the usual cause: wait until the next thing is seen (`wait_seen`) and tap again if it isn't.
 - `test/serve.py` signs everyone in; `?out=1` gives the signed-out page with the sign-in card (journey `gate`).
 
+- `python3 test/gate_shots.py <dir> [url]` shoots the signed-out sign-in page at 390, 1280, 1460 and 1920 wide (own build via
+  `test/serve.py`, or the live page for "before").
+- The canvas is `HD` x the game pixels (7 Dec): a `toDataURL` copy has 2 x 2 image pixels per game pixel; scale it
+  down (NEAREST) before using it as a one-pixel-per-game-pixel still.
+- Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
 - `tools/gate_bg.py` renders the sign-in backdrop from the portal build; `GATE_GX` in `src/bridge.js` must match the OX
   it prints. Rerun it when the garden's look changes (the backdrop is a still copy, it won't follow by itself).
 - A rendered still can be tidied without touching the game: wrap `bgc.fillRect` while calling `drawBG()` to skip
@@ -111,5 +122,4 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   height, or it scrolls), and fix single rows with PIL afterwards.
 
 ## Tools to build (next time there's room)
-- `test/shots.py` could shoot the signed-out sign-in screen too (it always signs in now).
 - `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).

@@ -210,11 +210,19 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Status:** built, `gate` journey green, Vera three rounds "fix" (last: tree and beet stacked, fixed after the round
   limit). **Not on main**: on branch `team/2026-12-06`. Next session: one fresh Vera round on the branch's screenshots,
   then merge if "ship".
+- **Status (7 Dec):** rebased onto main, re-rendered. Vera three rounds again: computers "ship as is", phones "fix"
+  (slide ladder and carrot sign at the screen edges). **On main for computers**; phones keep the blue background
+  (`GATE_TALL = false`). The fixed phone picture is on branch `team/2026-12-07` (`GATE_TALL = true` there): next
+  session one fresh Vera round on `python3 test/gate_shots.py <dir>`, then merge if "ship".
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
-- Sign-in card with the garden behind it: on branch `team/2026-12-06`, needs one more Vera round, then merge. Impact 3, effort 1, no.
-  Note: main now has the password login (password field, new banner, left-aligned code step in `src/bridge.js`,
-  `src/page.html`, `test/serve.py`): rebase the branch onto main and take the Vera shots from the merged card.
+- Sign-in card with the garden behind it **on phones**: branch `team/2026-12-07`, one fresh Vera round, then merge
+  (computers shipped 7 Dec). Impact 3, effort 1, no.
+- Kitchen (Vera's walk, 7 Dec): on the phone it is a postage stamp (214 px wide, more dark void than room): draw it at
+  the café's phone scale and let the view follow you. Also: calmer two-cream floor and a job for the empty lower half;
+  cabinets and fridge without ink outline; the door reads as a radiator. Impact 2, effort 2, no.
+- The sign-in backdrop shows the green garden in December too (the game has snow): a winter still once the hedge
+  flowers are gone in December. Impact 1, effort 1, no.
 - December in the real garden: red and orange flowers bloom on the hedges between the snow caps (Vera: "no flowers in
   snow"). Leave the hedge flowers out in December like the lawn flowers already are. Impact 2, effort 1, no.
 - The brown ovals in the back hedge read as mud pancakes or logs lying in the bushes (Vera, twice). Give them a shape that
@@ -247,6 +255,30 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (7. Dez, Team-Session 13:13)
+- **Players' signals:** the `play` counter answers (a test POST without steps is turned away cleanly), but still no
+  days, no votes, no ideas: no brand-new web player has made a garden since 5 Dec, and the portal isn't uploaded yet.
+  So the biggest drop is the very first step: a visitor opens the page and leaves. That is what today's work is for.
+- **Shipped (computers):** the sign-in page shows the real garden behind the card: cottage, sunflower, the girl, the
+  alpaca, slide and fountain, the card on the empty lawn at the left. Whole pixels, sharp text. Signed-in players never
+  load the picture.
+- **Shipped (behind the scenes):** the vegetable test no longer fails when the girl picks up a coin on the way, and
+  "P add+water" (failed twice under load: the "+ Add" tap came before the menu was ready) retries the tap;
+  `test/gate_shots.py` shoots the sign-in page at four widths (own build or live).
+- **Found while playing:** all places load on phone and desktop; the desktop garden title is no longer cut off; the
+  kitchen on the phone is tiny in a lot of dark (Vera's walk, on the backlog).
+- **Vera's verdicts:** sign-in page round 1 fix (tree on the compost, card cutting sunflower and slide), round 2 fix
+  (path out of nowhere below the card, pond cut at the bottom), round 3: computers "ship as is", phones fix (slide and
+  carrot sign touch the screen edges). Phones keep the blue background until a fresh "ship". Kitchen walk: fix (4 notes).
+- **In progress:** the phone picture, fixed after round 3, on branch `team/2026-12-07` (one Vera round, then merge;
+  `team/2026-12-06` is superseded by it).
+- **Blocked:** nothing.
+- **CrazyGames:** nothing new from the team (the sign-in page doesn't exist there). Today's zoom, map and café from
+  Sisi's sessions are in a fresh `python3 build.py`, if you upload.
+- **Question for Sisi (one, still open since 5 Dec):** the fur coat and bobble hat in December: (a) in the normal shop
+  for 30 coins each, December only, owners keep them; (b) a small winter stall in the garden (one more session);
+  (c) leave them free in the wardrobe.
 
 ### Heute (7. Dez)
 - **Sisi's session (early morning):** Café Ida as a diorama (Sisi: the huge walls, the empty foreground and the small

@@ -2,6 +2,26 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, 13:13 (Team-Session: Anmeldung zeigt den Garten, am Computer)
+- Spielersignale: `play?stats=1` antwortet, aber weiter keine Tage, keine Stimmen, keine Ideen. Ein leerer POST wird
+  sauber abgelehnt (Funktion lebt). Annahme: seit dem 5. Dez hat kein brandneuer Web-Spieler einen Garten angelegt;
+  das Portal ist noch nicht hochgeladen. Damit ist der erste Schritt (die Seite öffnen, sich anmelden) die Stelle.
+- Gebaut: der Branch `team/2026-12-06` (Garten hinter der Anmeldekarte) auf den heutigen main gebracht (Login mit Code,
+  HD-Raster, Gemüsebeet, Mäher). `tools/gate_bg.py` rechnet das HD-Bild auf ein Bildpixel pro Spielpixel zurück, zeigt
+  das Gemüsebeet voll und reif, keine Münze im Gras, keine braunen Ovale in der Hecke, am Computer ohne Komposthaufen
+  (stand unter dem Apfelbaum). Neu `test/gate_shots.py`: die Anmeldeseite in 4 Breiten (eigener Build oder live).
+- Vera: Runde 1 „fix“ (Baum frisst Kompost; Karte schneidet Sonnenblume und Rutsche; Schild am Rand), Runde 2 „fix“
+  (Weg kommt aus dem Nichts unter der Karte, Teich unten abgeschnitten), Runde 3 „fix“, aber Computer „Ship as is“;
+  am Handy stoßen Rutschenleiter und Karottenschild an den Rand. Darum: **am Computer live, am Handy bleibt vorerst
+  der blaue Hintergrund** (`GATE_TALL = false` in `src/bridge.js`). Das Handy-Bild mit Veras Runde-3-Korrektur
+  (Rutsche und Schild nach innen, 13 CSS px Rand) liegt auf `team/2026-12-07`: dort eine frische Vera-Runde, dann
+  `GATE_TALL = true`.
+- Test-Fix: die Gemüse-Reise schlug fehl, wenn die Figur auf dem Weg zum Beet eine Münze aufhob (49 statt 48
+  Münzen). Neuer Haken `__noGroundCoins()`. „P add+water“ fiel unter Last zweimal aus (der Tipp auf „+ Add“ kam,
+  bevor das Menü bereit war): die Reise wartet jetzt darauf und tippt notfalls nochmal.
+- Veras Rundgang: die Küche. Am Handy eine Briefmarke (214 px breit, mehr dunkle Leere als Raum), lauter Schachbrett-
+  Boden mit wenig darauf, Schränke und Kühlschrank ohne Tintenrand, die Tür sieht aus wie ein Heizkörper. Auf der Liste.
+
 ## 7. Dez 2026, Mittag (Schrift wieder Pixel)
 - Sisi (Handy-Screenshot): „Die Schrift auf Handy ist nicht mehr so wie davor“: alle Texte in der Systemschrift, weil
   Google Fonts bei ihr nicht ankam. Die Web-Version lädt Pixelify Sans und Silkscreen jetzt aus `fonts/` der eigenen
