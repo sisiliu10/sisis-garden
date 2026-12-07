@@ -11,6 +11,10 @@ Newest on top. A few lines per session: built, decided, assumed.
   die Grundskalierung, alle Koordinaten bleiben Spielpixel; alte Zeichnungen sehen aus wie vorher. Neue Zeichnungen
   nutzen halbe Schritte. Angepasst: `hovGlow` (arbeitet in Spielpixeln), der Bildfehler-Effekt in `07-thought2.js`,
   ein Test, der die Leinwandbreite las.
+- 06:35, Sisi zur feinen Avatar-Skizze: „Nee, I don't like“, gewählt „Feiner Look generell“: die Avatare bleiben im
+  jetzigen groben Raster. Weil nie zwei Pixelgrößen in ein Bild sollen, bleibt damit auch die Welt im jetzigen Raster.
+  `HD` bleibt als unsichtbare Grundlage drin, wird aber nicht für feinere Zeichnungen genutzt, bis Sisi es anders sagt.
+  „Schärfer“ heißt bis dahin: gleiche Pixel, mehr Details und Tintenrand (wie beim Gemüsebeet). Die Zeile darunter ist überholt.
 - Nächste Schritte: Avatar im feinen Raster (größter Brocken: Frisuren, Kleider, Hüte, Tränke), dann das Café als
   Pilot; bei ungerader Vergrößerung auf eine gerade wechseln, sobald ein Ort feine Zeichnungen hat. Danach Zoom
   (Sisi: rein und raus wie bei Clash) in ganzen Stufen.
