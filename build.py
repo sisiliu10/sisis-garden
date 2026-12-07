@@ -18,13 +18,11 @@ print('built', len(page), 'chars, version', stamp)
 # (CrazyGames switches them on only after the full launch). dist/ is not committed.
 import shutil, zipfile, re
 SUPA = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>'
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">')
+FONTS = '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}</style>'   # the last line of the self-hosted fonts in page.html
 assert SUPA in page and FONTS in page, 'build.py: page.html changed, update the CrazyGames build'
-ff = ''.join('@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-%d-normal.woff2) format("woff2");font-weight:%d;font-display:swap}' % (w, w) for w in (400, 500, 600, 700))
-ff += '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}'
+ff = ''
 ff += 'body{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}'
-cg = page.replace(FONTS, '<style>' + ff + '</style>\n<script>window.GARDEN_ADS=false;</script>\n<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>', 1)
+cg = page.replace(FONTS, FONTS + '\n<style>' + ff + '</style>\n<script>window.GARDEN_ADS=false;</script>\n<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>', 1)
 cg = re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>\n', '', cg)
 cg = cg.replace(SUPA, '<script>\n' + read(S + '/solo.js') + '\n</script>', 1)
 D = R + '/dist/crazygames'

@@ -13,6 +13,7 @@ boot = ("<script>(function(){var u=new URLSearchParams(location.search).get('u')
 open(OUT + '/index.html', 'w').write(page.replace('<head>', '<head>' + boot, 1))
 open(OUT + '/supabase.js', 'w').write(open(T + '/mock-supabase.js').read())
 open(OUT + '/config.js', 'w').write("window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};")
+import shutil as _sh; _sh.rmtree(OUT + '/fonts', ignore_errors=True); _sh.copytree(R + '/fonts', OUT + '/fonts')   # the game loads its pixel fonts from its own site
 # the CrazyGames build (python3 build.py writes dist/crazygames/) at /cg/; journeys put a stand-in portal SDK in front of it
 import shutil
 if os.path.isdir(R + '/dist/crazygames'):

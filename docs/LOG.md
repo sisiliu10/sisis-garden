@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026, Mittag (Schrift wieder Pixel)
+- Sisi (Handy-Screenshot): „Die Schrift auf Handy ist nicht mehr so wie davor“: alle Texte in der Systemschrift, weil
+  Google Fonts bei ihr nicht ankam. Die Web-Version lädt Pixelify Sans und Silkscreen jetzt aus `fonts/` der eigenen
+  Seite (`@font-face` in `src/page.html`, 400 und 600 vorgeladen), kein Google Fonts mehr (auch datenschutzfreundlicher).
+  `build.py` und beide Test-Server angepasst (die Test-Server kopieren `fonts/` mit, vorher fehlten dort sogar die Ziffern).
+  Volle Suite: nur die bekannt wackelige Wippe fiel aus, lief allein grün.
+
 ## 7. Dez 2026, Vormittag (Karte gleichmäßiger)
 - Sisi: „kannst du auf der Karte die Orte besser gleichmäßig verteilen“ (Wald, Garten und Spielhalle lagen alle im
   Westen). Die Spielhalle steht jetzt im Süden (`WM_AX`, `WM_AY` verschieben ihre alte Zeichnung), mit einem Weg von der

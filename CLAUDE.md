@@ -77,6 +77,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Row level security allows writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties called from the browser: Supabase, Open Library (book search and covers; only book titles
   and authors are sent), Open-Meteo (weather for Munich, no user data).
+  The pixel fonts are not loaded from Google Fonts any more: they come from `fonts/` on the game's own site (Sisi, 7 Dec 2026).
 - Called from the edge function `functions/agents`: Anthropic or Gemini (AI; Sisi, 5 Dec 2026: quiz, quiz topics and book
   texts go to the free Gemini tier first and to Anthropic only when Gemini fails, so the paid credit lasts; Ida and the
   office agents get personal game data and go to Anthropic only), and ipapi.is (Germany, EU servers):
