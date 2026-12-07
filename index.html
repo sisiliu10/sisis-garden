@@ -1625,11 +1625,11 @@ body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
 /* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
 .vegp{width:min(330px,100%)}
 .vegl{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
-.vegs{display:grid;grid-template-columns:39px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
+.vegs{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
 button.vegs{cursor:pointer}
 button.vegs:hover,button.vegs:focus-visible{background:#efe7d6;outline:none}
 button.vegs:disabled{opacity:.45;cursor:default;background:none}
-.vegs canvas{width:39px;height:33px;image-rendering:pixelated}
+.vegs canvas{width:45px;height:42px;image-rendering:pixelated}
 .vegt{display:flex;flex-direction:column;line-height:18px}
 .vegt b{font-size:15px}
 .vegt span{font-size:13px;color:var(--muted)}
@@ -15215,29 +15215,32 @@ const VEG=[
 ];
 const vegBy=k=>VEG.find(v=>v.k===k);
 // the ripe vegetables, drawn by Bob: each row from the top, anchored at the middle of its bottom row
+// Bob, 6 Dec 2026 (Sisi: "sharper, not so pixelated"): bigger plants with an ink outline, two per plot (one big cabbage
+// or pumpkin), the same pixel size as everything else in the game
+const VEG_K='#2a2430',VEG_LEAF={g:'#8fd17c',G:'#4f9e43',D:'#2f6f2c',k:VEG_K};
 const VEG_ART={
-  radish:[['..g.g..','.gGgGg.','..gGg..','...G...','..rrr..','.rRrrr.','.rrrrr.','..rrr..'],{g:'#8fd17c',G:'#4f9e43',r:'#e8506c',R:'#ff9aa8'}],
-  potato:[['...g.g...','..gGGGg..','...GGG...','....G....','.Lbb.Lbb.','.bEd.bEd.','..dd..dd.'],{g:'#8fd17c',G:'#4f9e43',L:'#e8c792',b:'#c99b5c',d:'#a8744a',E:'#7a4a2c'}],
-  carrot:[['.g...g.','..g.g..','.gGgGg.','..gGg..','...G...','..ooo..','..oOo..','...o...'],{g:'#8fd17c',G:'#4f9e43',o:'#f39a1e',O:'#ffd06a'}],
-  cabbage:[['..LLlgg..','.LLlggGg.','LllgGggGG','llgggGgGD','lggggGGgD','.ggggggD.','..GGDDD..'],{L:'#dff2cf',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#3d7a34'}],
-  beet:[['.g...g.','.gG.Gg.','..gRg..','...R...','..Rrr..','.RRrrr.','.rrrrD.','..rDD..'],{g:'#8fd17c',G:'#4f9e43',r:'#8e2f4f',R:'#c04a6e',D:'#64203a'}],
-  lettuce:[['..lLl..','.lLgLl.','lLgLgLl','lggLggl','.lgGgl.','..GGG..'],{L:'#eaf8c4',l:'#c3e88a',g:'#9ad06a',G:'#5aa03a'}],
-  tomato:[['...s...','.gGsGg.','gGrsGgg','.gRsrr.','gGgsGRg','.rrsGg.','.Rrsgg.','..GsG..','...s...','...s...'],{s:'#a8744a',g:'#8fd17c',G:'#4f9e43',r:'#e0402e',R:'#ff8a6a'}],
-  straw:[['..gGg..','.gGgGg.','gGgGgGg','.Rr.Rr.','.rr.rr.','..r..r.'],{g:'#8fd17c',G:'#4f9e43',r:'#e0402e',R:'#ff8a8a'}],   // low round leaves, big berries hanging below
-  pumpkin:[['.....G.....','....GG.....','..yoOooOo..','.yOooOooOo.','yoOooOooOoD','ooOooOooOoD','.oOooOooDD.','..oDDDDDD..'],{G:'#4f9e43',o:'#f39a1e',O:'#c46a0c',y:'#ffc766',D:'#a8560a'}],
+  radish:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGgGk..','...kGk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,R:'#ff9aa8',r:'#e8506c'}],
+  lettuce:[['..kkkkk..','.kLlLlLk.','kLlgLglLk','klgGlGglk','kLgGGGgLk','.klgGglk.','..kkkkk..'],{k:VEG_K,L:'#eaf8c4',l:'#c3e88a',g:'#9ad06a',G:'#5aa03a'}],
+  potato:[['...k.k...','..kwkgk..','.kgGgGgk.','kgGgDgGgk','kGgGgGgDk','.kGDGDGk.','.kbbkbbk.','kbLbkbLbk','.kkk.kkk.'],{...VEG_LEAF,w:'#fffdf7',b:'#c99b5c',L:'#e8c792'}],
+  tomato:[['..kkskk..','.kgGsGgk.','kRrkskgGk','krrkskGgk','.kkGskRrk','.kgGskrrk','..kgskkk.','..kGsgk..','...ksk...'],{...VEG_LEAF,s:'#a8744a',R:'#ff8a6a',r:'#e0402e'}],
+  carrot:[['..k.k.k..','.kgkgkgk.','.kgGgGgk.','..kGgGk..','.kgGDGgk.','..kkDkk..','..kOOok..','.kOooodk.','.koooodk.','..kkkkk..'],{...VEG_LEAF,O:'#ffc06a',o:'#f39a1e',d:'#c8700e'}],
+  cabbage:[['...kkkkkkk...','..kLLlgglgk..','.kLlgGGGgGGk.','kLlgGgggGgGDk','klgGgGgGgGGDk','klgGgGGGgGGDk','kLlgGgggGgGDk','.klggGGGgGDk.','..kDDDDDDDk..','...kkkkkkk...'],{k:VEG_K,L:'#dff2cf',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#3d7a34'}],
+  straw:[['.k.k.k.','kgkgkgk','kgGgGgk','.kGDGk.','kkGGGkk','kRrrrrk','kryrrrk','krrryrk','.kryrk.','..krk..','...k...'],{...VEG_LEAF,R:'#ff8a8a',r:'#e0402e',y:'#ffe08a'}],   // a leaf clump over one fat berry with seeds (Vera)
+  beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#c04a6e',R:'#c04a6e',r:'#8e2f4f'}],
+  pumpkin:[['......kk.....','.....kGk.....','..kkkkGkkkk..','.kyoOooOooOk.','kyoOoooOoooOk','koOoooOoooOok','koOoooOoooODk','koOoooOooODDk','.koOooOooDDk.','..kkkkkkkkk..'],{k:VEG_K,G:'#4f9e43',o:'#f39a1e',O:'#d9780e',y:'#ffc766',D:'#a8560a'}],
 };
 function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,h=rows.length,w=rows[0].length;
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])put(bx-Math.floor(w/2)+x,by-h+1+y,pal[ch]);}));}
 // a small picture of a vegetable for the cards: at the panel's pixel size (3 screen px per pixel, like Ida's panel)
-function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=13;c.height=11;const x=c.getContext('2d');
-  vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,6,9);c.style.width='39px';c.style.height='33px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=15;c.height=14;const x=c.getContext('2d');
+  vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,7,13);c.style.width='45px';c.style.height='42px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 
 // the patch: a raised bed with a wooden rim (no fence, Sisi), two rows of three plots, a carrot sign on a stake at its
 // left, the crate on the right (above the grill); a way stays open between the bed and the grill
-const VPLOTS=[[26,472],[48,472],[70,472],[26,487],[48,487],[70,487]],VPATCH={x0:14,y0:462,x1:84,y1:497},VCRATE={x:98,y:474},VSIGN={x:5,y:500};   // grass shows between the sign and the bed (Vera)
+const VPLOTS=[[26,468],[48,468],[70,468],[26,480],[48,480],[70,480]],VPATCH={x0:14,y0:460,x1:84,y1:491},VCRATE={x:98,y:474},VSIGN={x:5,y:494};   // grass shows between the sign and the bed (Vera)
 // where the copies of a crop stand in its plot (dx, dy of their feet): small crops two rows of three, big ones three
-const VLAY={big:[[-6,-1],[6,-1],[0,5]],row:[[-7,4],[0,4],[7,4]],small:[[-7,-2],[0,-2],[7,-2],[-7,5],[0,5],[7,5]]};
-const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':k==='tomato'?'row':'small'];
+const VLAY={big:[[0,4]],two:[[-5,4],[5,4]]};
+const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':'two'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)?o.p[i]:null;return q&&vegBy(q.c)&&Number.isFinite(+q.t)?{c:q.c,t:Math.floor(+q.t)}:null;});
@@ -15270,21 +15273,21 @@ function drawVegSoil(){
   R(x0,y0,w,h,'#2a2430');R(x0+1,y0+1,w-2,h-6,'#6a3f27');   // the rim: dark outline, soil inside
   R(x0+1,y0+1,w-2,2,'#b07a4a');R(x0+1,y0+1,w-2,1,'#c99a6a');R(x0+1,y0+1,2,h-6,'#a8744a');R(x0+w-3,y0+1,2,h-6,'#8f5f38');   // the back and side planks, lit from above
   R(x0+1,y0+h-5,w-2,4,'#8f5f38');R(x0+1,y0+h-5,w-2,1,'#b07a4a');R(x0+1,y0+h-2,w-2,1,'#6a3f27');for(let x=x0+12;x<x0+w-4;x+=18)R(x,y0+h-4,1,3,'#6a3f27');   // the front plank
-  VPLOTS.forEach(([cx,cy])=>{const a=cx-10,b=cy-6;R(a,b,21,13,'#8f5a38');R(a,b,21,1,'#a8714a');R(a,cy-2,21,1,'#76482d');R(a,cy+5,21,1,'#76482d');});   // tilled, a furrow under each row
-  if(winterOn()){vgSnow(x0+1,y0+1,w-2);vgSnow(x0+1,y0+h-5,w-2);}
+  VPLOTS.forEach(([cx,cy])=>{const a=cx-10,b=cy-5;R(a,b,21,11,'#8f5a38');R(a,b,21,1,'#a8714a');R(a,cy+4,21,1,'#76482d');});   // tilled, a furrow where the plants stand
+  if(winterOn()){vgSnow(x0+1,y0+1,w-2,true);vgSnow(x0+1,y0+h-5,w-2);}
 }
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
-function vgSnow(x,y,w){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#c9d4e0');}}
+function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#c9d4e0');}}   // flat: no bumps over an outline
 function vgPlant1(k,p,px,py){
   if(p<.15){R(px-2,py,5,1,'#76482d');R(px-1,py-1,3,1,'#b07a50');return;}   // just sown: a little mound, lit on top
   if(p<.5){R(px,py-3,1,3,'#4f9e43');R(px-1,py-4,1,1,'#8fd17c');R(px+1,py-3,1,1,'#8fd17c');return;}   // a sprout
-  if(p<1){['.g.g.','gGgGg','.GgG.','..G..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(px-2+x,py-4+y,1,1,ch==='g'?'#8fd17c':'#4f9e43');}));return;}   // a leafy little plant
+  if(p<1){['..k.k..','.kgkgk.','kgGgGgk','.kGgGk.','..kGk..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(px-3+x,py-4+y,1,1,VEG_LEAF[ch]);}));return;}   // a leafy little plant
   vegArt((x,y,c)=>R(x,y,1,1,c),k,px,py);}   // ripe
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
   const tx=cx+8;
-  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-7,1,1,'#fff6c8');R(tx-1,cy-6,3,1,'#fff6c8');R(tx,cy-5,1,1,'#fff6c8');}   // a little twinkle inside the plot: ready
+  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-4,1,1,'#fff6c8');R(tx-1,cy-3,3,1,'#fff6c8');R(tx,cy-2,1,1,'#fff6c8');}   // a little twinkle inside the plot: ready
 }
 // the sign: a little board on a stake with a carrot painted on it, stuck in the grass beside the bed
 function drawVegSign(){const {x,y}=VSIGN;R(x-1,y,4,1,'#5f9a50');R(x,y-8,2,8,'#2a2430');R(x+1,y-8,1,7,'#a8744a');
@@ -15302,7 +15305,7 @@ function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   // what's inside sits in the top of the crate: up to three, the ones you have most of
   VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,3).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-4+i*3;
     R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
-  R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,'#a8714a');if(winterOn())vgSnow(x-6,y-8,12);R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
+  R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,'#a8714a');if(winterOn())vgSnow(x-6,y-8,12,true);R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
 }
 function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate()},{y:VSIGN.y,d:drawVegSign}];
   here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
@@ -15310,7 +15313,7 @@ function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCr
 /* ---- tapping ---- */
 // the whole patch is tappable: each plot owns its cell, and the top row also the space where its crops stand up
 const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-10||y>VPATCH.y1+2)return -1;
-  return clamp(Math.round((x-VPLOTS[0][0])/22),0,2)+(y<480?0:3);};
+  return clamp(Math.round((x-VPLOTS[0][0])/22),0,2)+(y<474?0:3);};
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>(Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2)||(x>VPATCH.x0-1&&x<VPATCH.x1+1&&y>VPATCH.y0-1&&y<VPATCH.y1+1)||(Math.abs(x-VSIGN.x-.5)<2&&Math.abs(y-VSIGN.y)<2);
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
@@ -18514,7 +18517,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796598505"></script>
+<script src="config.js?v=1796601106"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18548,7 +18551,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '07.12. 00:08';
+  const BUILD = '07.12. 00:51';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -19356,7 +19359,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 00:08';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 07.12. 00:51';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

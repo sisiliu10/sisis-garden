@@ -2,6 +2,16 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 7. Dez 2026 (Gemüse schärfer, Beet weiter weg vom Teich)
+- Sisi: „nicht so verpixelt … schärfer“, gewählt „Mehr Details, gleiche Pixel“, dann „weiter weg vom Teich“.
+  Jedes Gemüse ist neu gezeichnet, mit Tintenrand wie Avatare und Zaun (VEG_ART: Radieschen, Rote Bete, Salat,
+  Kartoffel mit Blüten, Tomate am Stab, Karotte, Kohl, Erdbeere, Kürbis), Kohl und Kürbis allein im Feld, sonst zwei.
+  Gleiche Pixelgröße wie der Garten, kein Hochskalieren. Samenkarten zeigen dieselben Bilder (3 Bildschirmpixel pro Pixel).
+- Hochbeet: dunkler Rand, helle Bretter, 4 px hohe Vorderkante, Furche in jedem Feld; Schnee im Winter in Klumpen
+  auf den Brettern statt als Linie. Beet und Kiste ein Stück nach oben, links das Schilf am Teich etwas nach unten.
+- Vera: dreimal „fix“ (Erdbeeren sahen aus wie ein Ring, Tomatenstab stieß an die Karotte), dann „ship“.
+  Später: der Salat auf der Samenkarte soll lockere, krause Blätter bekommen.
+
 ## 6. Dez 2026, spät (Café Ida: wärmer, Licht, keine Pflanzen)
 - Sisi: „mag die Farben nicht so, wirkt nicht wie ein gemütliches Café“, dann „bitte keine Pflanzen“. Gebaut (Schritt 1:
   Farben und Licht): Boden Nussholz mit Dielen in leicht verschiedenen Tönen, Fugen und Astlöchern statt flachem Orange;
