@@ -121,7 +121,7 @@ function cafePointer(lx,ly){
 }
 function cafeUpdate(dt,t){
   if(av.y>CF_TB+3){exitCafe();return;}
-  cfSteam+=dt;if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
+  cfSteam+=dt;cafeOrderTick();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
@@ -414,6 +414,7 @@ function drawCafeCounter(t){
   const ex=184,ey=64;R(ex,ey,21,22,CF_INK);R(ex+1,ey+1,19,20,'#c9ccd6');R(ex+1,ey+1,19,2,'#eceef4');R(ex+18,ey+3,2,17,'#9a9eac');R(ex+3,ey+5,4,3,'#fffdf7');
   R(ex+7,ey+9,6,3,CF_INK);R(ex+12,ey+10,8,2,CF_INK);R(ex+18,ey+9,2,1,'#5a4a3a');R(ex+8,ey+15,5,5,CF_INK);R(ex+9,ey+16,3,3,'#fffdf7');R(ex+9,ey+16,3,1,'#a8744a');R(ex+2,ey+19,17,1,'#7a7e8c');
   R(ex-2,ey+6,1,10,'#c9ccd6');R(ex-3,ey+15,2,1,'#c9ccd6');R(ex+4,ey-4,5,4,CF_INK);R(ex+5,ey-3,3,2,'#fffdf7');R(ex+13,ey-3,4,3,'#d8a84a');R(ex+13,ey-3,4,1,CF_INK);
+  if(cfOrd)for(let k=0;k<3;k++){const q=(t*1.6+k*.33)%1;X.globalAlpha=.75*(1-q);R(ex+9+Math.round(Math.sin(q*6+k)*2),ey+12-Math.round(q*14),2,2,'#ffffff');}X.globalAlpha=1;   // making your order
   const p=cfSteam%3.2;if(p<1.4){X.globalAlpha=Math.max(0,.7-p*.5);R(ex-4,ey+10-Math.round(p*8),2,2,'#ffffff');R(ex-4+Math.round(Math.sin(p*5)),ey+7-Math.round(p*9),2,2,'#ffffff');X.globalAlpha=1;}
   R(208,78,6,7,CF_INK);R(209,79,4,6,'#fffdf7');R(209,79,4,1,'#cfe8f0');   // a milk jug
   R(216,81,6,4,CF_INK);R(217,81,4,3,'#e8b84a');R(218,80,2,1,CF_INK);   // the bell
@@ -585,9 +586,9 @@ function renderCafe(t){
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
     R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
-  if(cSeat!==null)list.push(sitter(cSeat,me().look,blink));
+  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+    list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
   inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
     list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
   town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12,true));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
@@ -838,6 +839,7 @@ idaFor.onclick=async()=>{if(!window.__npc)return;
    tap one and you ask Ida for it. ---- */
 const CF_MENU_PAL={k:'#2a2430',w:'#fffdf7',W:'#e5d2ae',f:'#f3e2c2',h:'#8a5a36',c:'#4a2e20',C:'#a8744a',v:'#9cb88a',g:'#5f9a44',G:'#a8d08d',
   a:'#5a2a5e',A:'#8e3f8e',y:'#ffe27a',n:'#9a6438',N:'#6b4430',Y:'#c98a4a',T:'#c8a27a',r:'#e8506c',O:'#d98a5a',b:'#d8a066',B:'#f0c890',d:'#4a2e20',S:'#d9c4a3',s:'#c9d3dd'};
+const CF_PRICE={espresso:2,americano:3,cappuccino:4,'flat white':4,'matcha latte':5,'acai bowl':6,'pain au chocolat':3,'banana bread':3};
 const CF_MENU=[
   {k:'cappuccino',n:'Cappuccino',g:0,art:['...s..s.....','.kkkkkkkkk..','.kffhfhffk..','.kfffhfffkkk','.kwwwwwwwk.k','.kwwwwwwWkkk','..kwwwwWk...','kkkkkkkkkkk.','.kSSSSSSSk..','..kkkkkkk...']},
   {k:'flat white',n:'Flat white',g:0,art:['..s..s....','.kkkkkkk..','.kfffffk..','.kTTwTTkkk','.kwwwwwk.k','.kwwwwWkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...']},
@@ -851,13 +853,46 @@ const CF_MENU=[
 const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
 cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="Ida\'s menu"><h2 class="cfmh">Café Ida</h2>'+
   '<h3 class="cfmt">Drinks</h3><div class="cfml" id="cfmD"></div><h3 class="cfmt eat">To eat</h3><div class="cfml" id="cfmE"></div>'+
-  '<p class="cfmn sm">Tap one to ask Ida for it.</p></div>';
+  '<p class="cfmn sm" id="cfmN">Tap one to order. Ida makes it fresh.</p></div>';
 document.body.appendChild(cfmM);
 CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='cfmi';b.dataset.k=it.k;
   const pic=document.createElement('span');pic.className='cfmp2';pic.appendChild(pxArt(it.art,CF_MENU_PAL,true));
-  b.append(pic,pgEl('span','',it.n));b.onclick=()=>{closeCafeMenu();openIda((/^[aeiou]/i.test(it.n)?'An ':'A ')+it.k+', please.');};
+  b.append(pic,pgEl('span','',it.n),pgEl('span','cfmc',String(CF_PRICE[it.k])));b.setAttribute('aria-label',it.n+', '+CF_PRICE[it.k]+' coins');
+  b.onclick=()=>{closeCafeMenu();cafeOrder(it.k);};
   cfmM.querySelector(it.g?'#cfmE':'#cfmD').appendChild(b);});
-function openCafeMenu(){cfmM.classList.add('show');}
+function openCafeMenu(){cfmM.querySelector('#cfmN').textContent='Tap one to order. You have '+wallet().n+' coins.';cfmM.classList.add('show');}
+/* ---- ordering (Sisi, 8 Dec 2026: "real verbs", a café like SimCity's): everything on the menu has a price in coins. You
+   pay, Ida makes it (the machine hisses and steams), and a few seconds later it is in your hands. Sit down and you sip
+   it, now and then. It lasts a while, then it's finished; it stays in the café when you leave. Nothing is stored. ---- */
+const CF_MAKE=4500,CF_KEEP=180000;
+let cfOrd=null,cfHeld=null,cfIdaSay=null;
+function cfIda(t,ms){cfIdaSay={t,until:performance.now()+(ms||4500)};}
+function cfName(k){const it=CF_MENU.find(q=>q.k===k);return it?it.n.toLowerCase():k;}
+function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
+  if(cfOrd){cfIda('One thing at a time, dear. Yours is nearly ready.');return false;}
+  const w=wallet();if(w.n<p){try{Sfx.err();}catch(e){}cfIda("That's "+p+" coins, dear. The garden grass always has a few.",5500);return false;}
+  w.n-=p;saveWallet();try{Sfx.coin(false);}catch(e){}cfHeld=null;cfOrd={k,at:performance.now()+CF_MAKE};
+  const n=cfName(k),a=/^[aeiou]/.test(n)?'An ':'A ';
+  cfIda([a+n+', coming right up.','One '+n+'. Give me a moment.',a+n+'. Good choice.'][Math.floor(Math.random()*3)]);
+  setTimeout(()=>{try{Sfx.pour();}catch(e){}},500);return true;}
+function cafeOrderTick(){if(!cfOrd||performance.now()<cfOrd.at)return;
+  cfHeld={k:cfOrd.k,until:performance.now()+CF_KEEP};cfOrd=null;try{Sfx.paper(.3);}catch(e){}
+  const nm=(me().name||'').trim().split(/\s+/)[0];cfIda('Here you go'+(nm?', '+nm:'')+'. Enjoy.');}
+// what you hold, small: a cup, a glass, a bowl or a pastry on a plate
+const CF_ITEM={cappuccino:['c','#e5d2ae'],'flat white':['c','#d9b98a'],americano:['c','#4a2e20'],espresso:['e','#6a3a22'],'matcha latte':['g','#8bbf6a'],
+  'acai bowl':['b','#5a2a5e'],'pain au chocolat':['p','#e8a84a'],'banana bread':['p','#9a6438']};
+function cfItem(k,x,y){const [f,c]=CF_ITEM[k]||['c','#e5d2ae'];
+  if(f==='c'){R(x,y,6,6,CF_INK);R(x+1,y+1,4,4,'#fffdf7');R(x+1,y+1,4,1,c);R(x+6,y+2,2,1,CF_INK);R(x+7,y+2,1,2,CF_INK);R(x+6,y+3,1,1,CF_INK);return;}
+  if(f==='e'){R(x+1,y+1,5,5,CF_INK);R(x+2,y+2,3,3,'#fffdf7');R(x+2,y+2,3,1,c);R(x+6,y+3,1,1,CF_INK);return;}
+  if(f==='g'){R(x,y-1,5,7,CF_INK);R(x+1,y,3,5,c);R(x+1,y,3,1,'#cfe8a8');R(x+1,y+4,3,1,shade(c,-.15));return;}
+  if(f==='b'){R(x-1,y+2,8,4,CF_INK);R(x,y+3,6,2,'#d98a5a');R(x,y+2,6,1,c);R(x+1,y+2,1,1,'#ffe27a');R(x+4,y+2,1,1,'#e8506c');return;}
+  R(x-1,y+4,9,2,CF_INK);R(x,y+4,7,1,'#e6eef2');R(x,y+1,6,3,CF_INK);R(x+1,y+2,4,1,c);R(x+1,y+1,4,1,shade(c,.2));}
+function cfHeldK(){if(cfHeld&&performance.now()>cfHeld.until)cfHeld=null;return cfHeld&&cfHeld.k;}
+// in your hand at the side while you stand; seated it rests at your chest and comes up to your mouth now and then
+function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(!k)return;
+  if(!seated){cfItem(k,x+5,fy-15);return;}
+  const up=(t%6)<1.2&&CF_ITEM[k][0]!=='b';cfItem(k,x+3,up?fy-19:fy-12);}
+function cafeBubbles(items){if(!cfIdaSay||cfIdaSay.until<performance.now())return;const st=idaState();items.push({id:'ida',x:st.x,y:st.y,t:cfIdaSay.t});}
 function closeCafeMenu(){cfmM.classList.remove('show');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
 /* ---------- the café's record player (Sisi, 6 Dec 2026: "an interactive record player"): tap it, pick a record, and the
@@ -875,10 +910,11 @@ function openCafeRecords(){const box=cfrM.querySelector('#cfrPick');box.textCont
 cfrM.querySelector('#cfrX').onclick=()=>cfrM.classList.remove('show');
 cfrM.addEventListener('click',e=>{if(e.target===cfrM)cfrM.classList.remove('show');});
 window.__cafeSeats=()=>CF_SEATS.map(q=>[q[0],q[1]]);
-window.__cafe=()=>({room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
+window.__cafeCoins=n=>{const w=wallet();w.n=n;saveWallet();return w.n;};
+window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.until>performance.now()?cfIdaSay.t:null,coins:wallet().n,room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
-let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();}cfWas=on;},300);
+let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;}cfWas=on;},300);
 // on a phone the keyboard covers the bottom of the screen: the panel moves up above it
 if(window.visualViewport){const vv=window.visualViewport,fit=()=>{const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);idaP.style.bottom=kb>60?(kb+8)+'px':'';};
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}

@@ -1281,3 +1281,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Built: darker floor and clearer resident silhouettes; motion (residents sip, the door opens with a sound, the cat flicks its tail); bentwood chairs with cane seats instead of the old chairs (Sisi: "mag die stühle da nicht"); record player removed (Sisi).
 - Music: the café tune is now a generated Japanese kissa-jazz piano trio (Sisi: "richtige Japanese jazz music", chose generated over recordings): eight bars on the royal-road progression, piano comping in a Charleston rhythm, a composed melody then soft improvising, walking bass, ride and brushes, 86 BPM swing.
 - Next: real verbs in the café (order and pay, gift, help) with Living Town step 2.
+
+## 8 Dec 2026 (night): ordering in the café
+- Built: the first real verb in the café. Every menu item has a price in coins (espresso 2 to acai bowl 6). Tap it: you pay, Ida says a line in a bubble (no AI, so free and instant), the machine steams, and after about 4.5 s the item is in your hand. Seated, you hold it at your chest and sip now and then. It lasts 3 minutes and stays in the café. Not enough coins: Ida names the price and nothing is charged. Talking to Ida (AI) stays separate, by tapping her.
+- Assumption: prices are small so that a day of watering buys a coffee; nothing is stored about orders.

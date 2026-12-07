@@ -1720,13 +1720,21 @@ def cafe_menu(pw, chk, device):
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
         chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
-        names = [t.strip() for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
+        names = [t.strip().split("\n")[0] for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
         chk("her eight things, exactly", names == ["Cappuccino", "Flat white", "Matcha latte", "Americano", "Espresso", "Acai bowl", "Pain au chocolat", "Banana bread"], str(names))
         chk("every one has its own little picture", pg.locator("#cfmM .cfmi canvas").count() == 8)
         pg.wait_for_timeout(1100)
+        chk("every one has its price", [t.strip() for t in pg.locator("#cfmM .cfmc").all_inner_texts()] == ["4", "4", "5", "3", "2", "6", "3", "3"])
+        pg.evaluate("()=>window.__cafeCoins(1)")
         c.press(pg.locator("#cfmM .cfmi", has_text="Espresso"))
-        chk("tapping one asks Ida for it", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().open") and pg.locator("#idaIn").input_value() == "An espresso, please.", 4000)
-            and pg.locator("#cfmM.show").count() == 0, pg.locator("#idaIn").input_value())
+        chk("without enough coins Ida tells you the price, nothing is made", wait_text_fn(pg, lambda: "2 coins" in (pg.evaluate("()=>window.__cafe().say") or ""), 3000)
+            and pg.evaluate("()=>window.__cafe().order") is None and pg.evaluate("()=>window.__cafe().coins") == 1, str(pg.evaluate("()=>window.__cafe()")))
+        pg.evaluate("()=>window.__cafeCoins(10)")
+        c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); pg.wait_for_timeout(1100)
+        c.press(pg.locator("#cfmM .cfmi", has_text="Espresso"))
+        chk("ordering pays and Ida starts making it", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().order") == "espresso", 3000)
+            and pg.evaluate("()=>window.__cafe().coins") == 8 and pg.locator("#cfmM.show").count() == 0, str(pg.evaluate("()=>window.__cafe()")))
+        chk("a few seconds later it is in your hands", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") == "espresso", 9000), str(pg.evaluate("()=>window.__cafe()")))
     finally:
         c.close()
 
