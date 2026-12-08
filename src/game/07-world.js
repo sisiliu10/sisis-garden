@@ -337,7 +337,7 @@ function islandSprite(gd,big){
 function renderMap(soft){
   const sea=document.getElementById('mapSea');if(!sea)return;
   const gs=mapGardens(),on=globalOnline();
-  document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'Only you online':'';
+  document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'1 online':'';
   const sig=gs.map(gd=>gd.id+':'+peopleAt(keyOf(gd.id)).length+':'+Math.round(gardenAvg(gd.data)/10)).join('|')+'#'+peopleAt('isle').length+':'+isleItems.length+':'+(visiting?visiting.id:'')+scene+':'+sea.clientWidth;
   if(soft&&sea.dataset.sig===sig)return;sea.dataset.sig=sig;sea.innerHTML='';
   const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}

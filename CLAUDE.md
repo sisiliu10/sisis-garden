@@ -74,7 +74,12 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   out than filling the screen (`resize`, coarse pointer only), pinch zooms in and out (out until the whole room fits, then it
   sits in the middle), the view follows you softly with a calm middle zone (`cfCam`, `cafeCamTick`), a double tap on yourself
   brings it back to you (`cafeRecenter`; a tap on a seat or table next to you still wins). Around the room a deep green with a
-  quiet pixel pattern instead of black; inside, `body.incafe` turns the HUD into dark walnut signs with cream text. One light logic (`cafeAmbient`): soft corners, the bar always warmer,
+  quiet pixel pattern instead of black; inside, `body.incafe` turns the HUD into dark walnut signs with cream text.
+  Later on 8 Dec (Sisi: "a small living world, not a game board with controls around it"): around the room the garden runs out
+  naturally (`cf3Nature` in `03-cafe-art.js`, drawn once into a cached layer: lawn, bushes in clumps, a sand path from the door
+  into the trees, single trees, a ragged canopy that darkens outward); the camera always follows you inside `CF_VIEW` (room plus
+  the garden around it), also zoomed out. The prompt in the café is a speech bubble on the object (`promptPin`); key hints are
+  hidden on touch screens everywhere. One light logic (`cafeAmbient`): soft corners, the bar always warmer,
   only soft glows at night. Tests reach spots off screen through `cafeFocus` (`__cafeSpot`, `__cafeFind`, `__townSpot` put
   the avatar next to them first). Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
@@ -179,6 +184,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 
 ## Design rules (from Sisi, keep them)
 - All game text is in English (UI, quiz bank, thought experiments, AI prompts). Commit messages stay German.
+- HUD (Sisi, 8 Dec 2026): Friends and Add are one small icon chip (`.frw`, `#bGardens` people icon, `#bAdd` "+"); the
+  online chip never says "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn` shows the
+  field), one row of buttons at the bottom, the map smaller (2 px per map pixel, no label).
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
   Exception: book covers on the bookshelf are real photos from Open Library.
 - Optimise every change for phone and desktop equally. Tap on phone, keyboard on desktop.

@@ -197,11 +197,11 @@ function cafeUpdate(dt,t){
 // the middle of the view. It only moves once you walk out of a calm middle zone, and then glides after you; a double tap
 // on yourself brings you back to the middle (cfCamHome). null: it starts right on you (arriving, tests putting you somewhere).
 let cfCam=null,cfCamHome=false,cfMeTap=null;
-function cafeView(top,bot){if(innerWidth<=480)bot=Math.ceil(146/S);   // on a phone the hint ("Back to the garden") sits higher: the door stays above it
-  const avail=H-top-bot,L0=-12,R0=CFW+12,HH=CF_TB+16,UP=CF_INSIDE?10:32;   // inside: the room's own walls; UP: the roof stands above the walls
-  // where the middle of the view can be without showing past the walls (a screen wider or taller than the room: fixed)
-  const fx=W>=R0-L0,fy=HH+UP<=avail,cy=top+avail*.55;
-  return {avail,top,bot,L0,R0,HH,UP,cy,fx,fy,x0:W/2-(-L0),x1:W/2-(W-R0),y0:cy-(top+UP),y1:cy-(H-bot-HH)};}
+const CF_VIEW={x0:-96,x1:CFW+96,y0:-84,y1:CF_TB+116};   // how far the view may show past the walls: into the garden around, never past its trees
+function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+28,fy=H>=CF_TB+40;   // the whole room fits: it sits in the middle (Vera: all four walls on screen)
+  // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
+  return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+cy,y1:V.y1-(H-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
@@ -216,9 +216,8 @@ function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=ca
   if(cfCamHome&&Math.hypot(goal.x-cfCam.x,goal.y-cfCam.y)<.6)cfCamHome=false;}   // home, as far as the walls allow
 function cafeRecenter(){cfCamHome=true;}
 function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
-  // a narrow screen (a phone) can't show the whole room at once: the view slides with you
-  RX=V.fx?Math.floor((W-CFW)/2):clamp(Math.round(W/2-cfCam.x),W-V.R0,-V.L0);
-  RY=V.fy?V.top+V.UP+Math.floor((V.avail-V.HH-V.UP)/2):clamp(Math.round(V.cy-cfCam.y),H-V.bot-V.HH,V.top+V.UP);}
+  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2-cfCam.x);
+  RY=V.fy?Math.round(V.cy-(CF_TB-16)/2):Math.round(V.cy-cfCam.y);}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
 const CF_INK='#2a2430';
@@ -234,13 +233,6 @@ function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement
    outside its walls is a calm dark backdrop: no roof, no lawn, no street. The patio's stones lie on the dark too.
    cafeOutside / cafeTown / cafeRoof stay for a view from outside. */
 const CF_INSIDE=true;
-// Around the room (Sisi, 8 Dec 2026: "the black areas don't fit the café"): the booth's deep green with a quiet pixel
-// pattern, like the café's own wallpaper; it moves with the room
-function cafeInsideBackdrop(L,T,Rt,B){R(L,T,Rt-L,B-T,'#2e4838');
-  const x0=Math.floor(L/12)*12,y0=Math.floor(T/12)*12;
-  for(let y=y0;y<B;y+=12)for(let x=x0+((y/12)&1?6:0);x<Rt;x+=12){R(x,y-1,1,3,'#324d3d');R(x-1,y,3,1,'#324d3d');R(x,y,1,1,'#375341');}
-  const px=CF_DX-9;R(px,CF_TB,18,14,'#d8c08f');R(px,CF_TB,1,14,'#c4a978');R(px+17,CF_TB,1,14,'#c4a978');   // the path out, into the garden
-  X.globalAlpha=.5;R(px,CF_TB+10,18,4,'#2e4838');X.globalAlpha=1;}
 function cafeOutside(L,T,Rt,B){const win=winterOn();
   X.save();X.fillStyle=X.createPattern(cfLawn(),'repeat');X.fillRect(L,T,Rt-L,B-T);X.restore();
   // a sandy path from the door down into the garden
@@ -716,8 +708,10 @@ function renderCafe(t){
    if(cfDoorOpen&&!cfDoorWas){try{Sfx.paper(.25);}catch(e){}}cfDoorWas=cfDoorOpen;}
   setTimeout(()=>placeTags(inC.concat(townTags('cafe')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   roomOrigin();g.save();g.translate(RX,RY);
+  if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
+    promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  if(CF_INSIDE)cafeInsideBackdrop(L,T,Rt,B);else cafeOutside(L,T,Rt,B);
+  if(CF_INSIDE)cf3Nature(L,T,Rt,B);else cafeOutside(L,T,Rt,B);   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
   if(nt>.05){X.globalAlpha=nt*.6;R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;}   // the garden at night: cool and dark, so the café glows
   cafeTerrace(nt);   // after the night: its stones have their own, warmer night
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();cafeLamps(nt);

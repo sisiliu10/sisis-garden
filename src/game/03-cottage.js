@@ -128,6 +128,13 @@ function setPrompt(txt,key){
   promptEl.dataset.on=v; promptEl.hidden=false; promptEl.textContent=txt;
   const k=document.createElement('kbd'); k.textContent=key; promptEl.appendChild(k);
 }
+// the prompt as a little speech bubble right above the thing it is about (Sisi, 8 Dec 2026: "a small bubble at the object
+// instead of the bar at the bottom"); sx, sy: the screen point it points at. null: back to the bar at the bottom.
+function promptPin(sx,sy){
+  if(sx==null){if(promptEl.classList.contains('pin')){promptEl.classList.remove('pin');promptEl.style.left=promptEl.style.top='';}return;}
+  if(!promptEl.classList.contains('pin'))promptEl.classList.add('pin');
+  const w=promptEl.offsetWidth,h=promptEl.offsetHeight;
+  promptEl.style.left=Math.round(clamp(sx-w/2,6,Math.max(6,innerWidth-w-6)))+'px';promptEl.style.top=Math.round(clamp(sy-h-8,48,Math.max(48,innerHeight-h-70)))+'px';}
 promptEl.onclick=()=>{
   if(scene==='house'){ if(hroom===4)forestAct(); else if(houseNear) houseNear.act(); else if(!hroom) av.target={x:RW/2,y:RH+4}; }
   else if(scene==='island') isleAct();

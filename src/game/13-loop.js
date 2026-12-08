@@ -29,13 +29,19 @@ function drawBubbles(){
     if(!it.ty&&el.textContent!==it.t){el.textContent=it.t;el._w=0;}
     if(!el._w){el._w=el.offsetWidth/2+6;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     // anchored at its bottom centre, on whole pixels (a -50% transform would leave half pixels and blur the text)
-    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));el.style.left=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px';el.style.top=Math.round(y-el._oh)+'px';});
+    const [x,y]=toS(it.x,it.y-(it.id==='me'?30:36)-(it.lift||0));const lx=Math.round(clamp(x,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2);let ty=Math.round(y-el._oh);
+    // the box is kept on screen, the tail stays above whoever speaks (Vera, 8 Dec 2026: it pointed at a plant)
+    el.style.setProperty('--tx',Math.round(clamp(x-lx,12,el._ow-12))+'px');
+    // never on top of the little prompt bubble: a speech bubble moves up above it (at least 4 game pixels apart)
+    if(promptEl.classList.contains('pin')&&!promptEl.hidden){const pl=parseFloat(promptEl.style.left)||0,pt=parseFloat(promptEl.style.top)||0,pw=promptEl.offsetWidth,gap=Math.round(4*S);
+      if(lx<pl+pw+gap&&lx+el._ow>pl-gap&&ty<pt+promptEl.offsetHeight+gap&&ty+el._oh+20>pt-gap)ty=Math.round(pt-gap-20-el._oh);}
+    el.style.left=lx+'px';el.style.top=ty+'px';});
   [...bubBox.children].forEach(el=>{if(!keep.has(el.dataset.b))el.remove();});
 }
 function frame(now){
   if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
-  {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);}   // the café dresses the buttons in its own wood
+  {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly

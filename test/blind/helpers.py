@@ -127,7 +127,7 @@ class Ctx:
         self.pg.wait_for_timeout(1200)
 
     def open_map_via_chip(self):
-        self.press(self.pg.get_by_text("Only you", exact=True))
+        self.press(self.pg.locator("#live"))
         return wait_seen(self.pg, self.pg.get_by_role("heading", name="Map"), 5000)
 
     def menu(self):

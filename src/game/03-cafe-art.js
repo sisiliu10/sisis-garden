@@ -196,3 +196,61 @@ function cf3GBenchBack(){const [x,y]=CF_GBENCH;R(x-14,y-22,29,4,CF_INK);R(x-13,y
   [x-14,x+13].forEach(px=>{R(px,y-22,2,22,CF_INK);R(px,y-13,1,2,'#5a5a64');});}
 function cf3GBenchFront(x,y){const [bx]=CF_GBENCH;R(bx-15,y-11,31,4,CF_INK);R(bx-14,y-10,29,2,'#b89a78');R(bx-14,y-10,29,1,'#d4b890');R(bx-14,y-7,2,7,CF_INK);R(bx+13,y-7,2,7,CF_INK);}
 function cf3GBench(){const [x,y]=CF_GBENCH;X.globalAlpha=.3;ell(x+3,y+1,17,3,'#1f3a1c');X.globalAlpha=1;cf3GBenchBack();cf3GBenchFront(x,y);}
+
+/* ---------- around the café (Sisi, 8 Dec 2026: "instead of the endless green, let the surroundings run out naturally:
+   trees, little paths, grass, the odd flower"; "a small living world, not a game board with controls around it").
+   The garden's own lawn, a hedge hugging the walls, a sand path from the door that wanders off into the trees, a few
+   single trees, and further out a canopy that grows denser and darker: the world fades out instead of stopping.
+   Static, so it is drawn once into a layer (cf3NatCv) and only copied each frame; rebuilt when the season changes. ---------- */
+const CF3_NAT={x0:-280,y0:-330,x1:CFW+280,y1:CF_TB+330};   // the layer's extent in room pixels (past it: the deep canopy colour)
+const CF3_DEEP='#1c3324';
+let cf3NatCv=null,cf3NatKey='';
+function cf3NatDist(x,y){const dx=x<-12?-12-x:x>CFW+12?x-CFW-12:0,dy=y<-14?-14-y:y>CF_TB+8?y-CF_TB-8:0;return Math.hypot(dx,dy);}   // from the house's outer edge
+function cf3PathPts(){return [[CF_DX,CF_TB+4],[CF_DX,CF_TB+30],[CF_DX-6,CF_TB+52],[CF_DX-24,CF_TB+70],[CF_DX-56,CF_TB+80],[CF_DX-100,CF_TB+86],[CF_DX-150,CF_TB+98],[CF_DX-200,CF_TB+120]];}
+function cf3Crown(x,y,r,t,win){   // one tree top seen from above; t 0 = garden green, 1 = deep in the forest
+  const c0=mix('#2f6e2e',CF3_DEEP,t),c1=mix('#3c8a3a',CF3_DEEP,t*.92),c2=mix('#4f9e43',CF3_DEEP,t*.85),c3=mix('#6cbc58',CF3_DEEP,t*.8);
+  X.globalAlpha=.25*(1-t*.6);ell(x+2,y+r-1,r,3,'#16281c');X.globalAlpha=1;
+  disc(x,y,r,c0);disc(x-1,y-1,r-1,c1);disc(x-2,y-2,Math.max(2,r-3),c2);disc(x-Math.round(r*.4),y-Math.round(r*.45),Math.max(1,Math.round(r*.35)),c3);
+  if(win&&t<.7)snowCap(x,y,r);}
+function cf3NearPath(x,y,m){const P=cf3PathPts();for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],dx=bx-ax,dy=by-ay,k=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1);if(Math.hypot(x-ax-dx*k,y-ay-dy*k)<m)return true;}return false;}
+function cf3NatDraw(win){const r=rng(808),{x0,y0,x1,y1}=CF3_NAT;
+  // lawn
+  {const t=document.createElement('canvas');t.width=t.height=96;const tx=t.getContext('2d'),rr=rng(77),L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];   // the garden's lawn, without its coloured specks (Vera: they read as confetti)
+   const P=(a,b,w,h,col)=>{tx.fillStyle=col;tx.fillRect(a,b,w,h);};P(0,0,96,96,L[0]);
+   for(let i=0;i<100;i++){const a=Math.floor(rr()*91),b=2+Math.floor(rr()*92),col=rr()<.5?L[3]:L[4];P(a,b,1,2,col);P(a+2,b,1,2,col);P(a+1,b+1,1,1,col);}
+   X.save();X.fillStyle=X.createPattern(t,'repeat');X.fillRect(x0,y0,x1-x0,y1-y0);X.restore();}
+  // the house's soft shadow on the grass, right and below
+  X.globalAlpha=.18;R(CFW+12,-6,5,CF_TB+10,'#1f4a1c');R(-6,CF_TB+8,CFW+23,4,'#1f4a1c');X.globalAlpha=1;
+  // the sand path from the door, wandering left into the trees; a few stepping stones from the little garden to the right
+  const P=cf3PathPts();
+  for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],n=Math.ceil(Math.hypot(bx-ax,by-ay));
+    for(let k=0;k<=n;k++){const x=Math.round(ax+(bx-ax)*k/n),y=Math.round(ay+(by-ay)*k/n);R(x-9,y-1,18,3,'#c4a978');}
+    for(let k=0;k<=n;k++){const x=Math.round(ax+(bx-ax)*k/n),y=Math.round(ay+(by-ay)*k/n);R(x-8,y-1,16,3,'#d8c08f');if(k%5===2)R(x-5+((x*7+y)%9),y,2,1,'#bfa577');}}
+  for(let i=0;i<7;i++){const x=CFW+22+i*16+((i*7)%5),y=CF_TB-18+i*9+((i*5)%4);R(x-1,y-1,10,6,'#8f9a86');R(x,y,8,4,'#c9ccbc');R(x,y,8,1,'#e0e2d6');}
+  // a few flowers, only in clusters by the path and at the bushes: snowdrops in winter, otherwise the garden's colours
+  const bloom=(cx,cy)=>{for(let k=0;k<3+Math.floor(r()*3);k++){const fx=Math.round(cx+r()*10-5),fy=Math.round(cy+r()*6-3);
+    R(fx,fy+1,1,2,'#3c8a3a');if(win){R(fx,fy,1,1,'#ffffff');R(fx+1,fy+1,1,1,'#e6ecef');}else R(fx,fy,1,1,['#f2c94c','#ffffff','#f4a7b9'][Math.floor(r()*3)]);}};
+  cf3PathPts().forEach(([x,y],i)=>{if(i%2===0)bloom(x+(i%4?14:-14),y+2);});
+  // everything that stands up: hedge bushes along the walls, single trees, and the canopy further out; drawn top to bottom
+  const items=[];
+  const hedge=(x,y,rr)=>items.push({y,d:()=>{X.globalAlpha=.2;ell(x+2,y+2,rr,2,'#1f4a1c');X.globalAlpha=1;disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-2,y-rr+1,2,1,'#6cbc58');
+    if(win)snowCap(x,y,rr);else if(((x*13+y*7)%9)===0)R(x+1,y-1,1,1,'#e2483c');}});
+  // bushes in loose clumps against the walls, with gaps (a closed hedge all round read like a frame: Sisi wants a world)
+  const clump=(x,y,n)=>{if(n>1)bloom(x+n*7,y+5);for(let k=0;k<n;k++)hedge(x+k*7-((k*5)%3),y+((k*7)%4)-2,4+((x+k*3)%3));};
+  [[-22,-20,4],[60,-19,3],[150,-21,5],[262,-20,3],[CFW-10,-19,3],[-20,40,1],[-24,110,2],[-19,200,1],[-21,262,2],
+   [CFW+16,30,1],[CFW+20,140,2],[CFW+17,250,1],[8,CF_TB+12,2],[100,CF_TB+13,3],[196,CF_TB+11,2],[CFW-30,CF_TB+12,3]].forEach(([x,y,n])=>clump(x,y,n));
+  for(let i=0;i<26;i++){const x=Math.round(x0+r()*(x1-x0)),y=Math.round(y0+r()*(y1-y0)),d=cf3NatDist(x,y);if(d<22||d>90)continue;if(cf3NearPath(x,y,14))continue;hedge(x,y,3+Math.floor(r()*3));}   // a few on their own in the grass
+  [[-58,30,11],[-70,150,10],[-50,250,9],[CFW+60,60,11],[CFW+54,190,10],[CFW+70,300,11],[150,CF_TB+62,10],[236,CF_TB+80,11],[-40,-52,10],[CFW+40,-52,11],[110,-58,10],[200,-48,9],[-96,280,10],[CFW+96,-10,10],[20,CF_TB+90,9]]
+    .forEach(([x,y,rr])=>items.push({y:y+rr,d:()=>{R(x-2,y+rr-6,4,7,'#7a4f33');R(x-2,y+rr-6,1,7,'#9a6a46');cf3Crown(x,y,rr,0,win);}}));
+  // the canopy: a grid of crowns, more and darker the further from the house
+  for(let gy=y0-8;gy<y1+12;gy+=13)for(let gx=x0-8;gx<x1+12;gx+=13){const jx=gx+Math.floor(r()*9)-4,jy=gy+Math.floor(r()*9)-4,d=cf3NatDist(jx,jy),edge=80+28*Math.sin(jx/41+jy/67)+18*Math.sin(jy/29-jx/53)+r()*14;   // a ragged edge, like a real wood
+    if(d<edge)continue;if(cf3NearPath(jx,jy,16)&&d<edge+40)continue;   // the path goes in among the trees
+    const t=clamp((d-edge)/120,0,1),rr=9+Math.floor(r()*5);items.push({y:jy+rr,d:()=>cf3Crown(jx,jy,rr,.15+t*.85,win)});}
+  items.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+  // the far edge melts into the deep colour
+  for(let i=0;i<6;i++){X.globalAlpha=.12+i*.1;const m=i*6;R(x0,y0+m,x1-x0,6,CF3_DEEP);R(x0,y1-m-6,x1-x0,6,CF3_DEEP);R(x0+m,y0,6,y1-y0,CF3_DEEP);R(x1-m-6,y0,6,y1-y0,CF3_DEEP);}
+  X.globalAlpha=1;}
+function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
+  if(!cf3NatCv||cf3NatKey!==key){const {x0,y0,x1,y1}=CF3_NAT;cf3NatCv=document.createElement('canvas');cf3NatCv.width=x1-x0;cf3NatCv.height=y1-y0;
+    const cx=cf3NatCv.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;cx.translate(-x0,-y0);try{X=cx;cf3NatDraw(win);}catch(e){}finally{X=keep;}cf3NatKey=key;}
+  R(L,T,Rt-L,B-T,CF3_DEEP);const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}

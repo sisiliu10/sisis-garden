@@ -123,7 +123,8 @@ let chatMem=[],chatG=null,chatUnread=0;
 const chatWin=document.getElementById('chatWin'),chatBtn=document.getElementById('chatBtn'),chatList=document.getElementById('chatList');
 function chatOpen(){return !chatWin.hidden;}
 // the window only opens with the button (never by itself, also not when a message comes in or when you write)
-function openChat(){chatWin.hidden=false;chatBtn.setAttribute('aria-expanded','true');chatBtn.setAttribute('aria-label','Hide the chat');document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);}
+function openChat(){if(matchMedia('(max-width:560px)').matches)setTimeout(()=>{try{document.getElementById('chatIn').focus();}catch(e){}},30);   // a phone: the field to type opens with the chat (Sisi, 8 Dec 2026)
+  chatWin.hidden=false;chatBtn.setAttribute('aria-expanded','true');chatBtn.setAttribute('aria-label','Hide the chat');document.body.classList.add('chatOn');chatUnread=0;paintChatN();renderChat(true);}
 function closeChat(){chatWin.hidden=true;chatBtn.setAttribute('aria-expanded','false');chatBtn.setAttribute('aria-label','Open the chat');document.body.classList.remove('chatOn');}
 // Enter in the garden: straight into the field at the bottom
 function focusChatIn(){try{document.getElementById('chatIn').focus();}catch(e){}}
