@@ -4557,8 +4557,8 @@ function exitForest(){
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-10};
-  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2-wdCam.x),W-WD_W,0);
-  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5-wdCam.y),H-bot-WD_H,0);}
+  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-Math.round(av.x)-Math.round(wdCam.x-av.x),W-WD_W,0);   // in step with you (no shaking by a pixel)
+  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-Math.round(av.y)-Math.round(wdCam.y-av.y),H-bot-WD_H,0);}
 
 /* ---------- the land: where trees grow, what you can walk on ---------- */
 const wdInEll=(x,y,e,pad)=>((x-e.x)/(e.rx+pad))**2+((y-e.y)/(e.ry+pad))**2<1;
@@ -5313,31 +5313,28 @@ function cafeUpdate(dt,t){
   else if(houseNear)setPrompt(houseNear.label,houseNear.k==='exit'?'↓':'E');else setPrompt(null);
 }
 // where the room sits on the screen: in the middle, its front just above the buttons; on a short screen the view follows you
-// The view (Sisi, 8 Dec 2026: "follow the character gently instead of always centring it"): cfCam is the room point in
-// the middle of the view. It only moves once you walk out of a calm middle zone, and then glides after you; a double tap
-// on yourself brings you back to the middle (cfCamHome). null: it starts right on you (arriving, tests putting you somewhere).
+// The view (Sisi, 8 Dec 2026, on her phone: the gliding view with a calm middle zone felt bumpy, "do what is most user
+// friendly"): the view keeps you in the middle and glides after you; it moves in step with you (cfCamDraw), so you never
+// shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
+// null: it starts right on you (arriving, tests putting you somewhere).
 let cfCam=null,cfCamHome=false,cfMeTap=null;
-const CF_VIEW={x0:-96,x1:CFW+96,y0:-84,y1:CF_TB+116};   // how far the view may show past the walls: into the garden around, never past its trees
+const CF_VIEW={x0:-40,x1:CFW+40,y0:-36,y1:CF_TB+44};   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
-  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+28,fy=H>=CF_TB+40;   // the whole room fits: it sits in the middle (Vera: all four walls on screen)
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=V.x1-V.x0,fy=avail>=V.y1-V.y0;   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
-  return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+cy,y1:V.y1-(H-cy)};}
+  return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
   if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:a.y});cfCamHome=false;return;}
-  let gx=cfCam.x,gy=cfCam.y;
-  if(cfCamHome){gx=a.x;gy=a.y;}
-  else{const zx=Math.max(8,W*.16),zy=Math.max(8,V.avail*.14);   // the calm zone: about a third of the view wide
-    if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
-    if(a.y>gy+zy)gy=a.y-zy;else if(a.y<gy-zy)gy=a.y+zy;}
-  const goal=cafeCamClamp(V,{x:gx,y:gy}),k=Math.min(1,dt*(cfCamHome?7:4.5));   // never aim past the walls (no lag coming back)
-  cfCam.x+=(goal.x-cfCam.x)*k;cfCam.y+=(goal.y-cfCam.y)*k;
-  if(cfCamHome&&Math.hypot(goal.x-cfCam.x,goal.y-cfCam.y)<.6)cfCamHome=false;}   // home, as far as the walls allow
+  const goal=cafeCamClamp(V,{x:a.x,y:a.y}),k=Math.min(1,dt*6);
+  cfCam.x+=(goal.x-cfCam.x)*k;cfCam.y+=(goal.y-cfCam.y)*k;cfCamHome=false;}
 function cafeRecenter(){cfCamHome=true;}
 function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
-  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2-cfCam.x);
-  RY=V.fy?Math.round(V.cy-(CF_TB-16)/2):Math.round(V.cy-cfCam.y);}
+  // in step with you: the view's offset from you is rounded on its own, so you and the room move by the same whole pixels
+  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2)-Math.round(av.x)-Math.round(cfCam.x-av.x);
+  RY=V.fy?Math.round(V.cy-(CF_TB-16)/2):Math.round(V.cy)-Math.round(av.y)-Math.round(cfCam.y-av.y);
+  if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
 const CF_INK='#2a2430';
@@ -6211,8 +6208,8 @@ window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.u
 function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30&&sy>70&&sy<innerHeight-150)return;
   let best=null,bd=1e9;for(let dy=-40;dy<=120;dy+=4)for(let dx=-40;dx<=40;dx+=4){const ax=x+dx,ay=y+dy;if(cafeBlocked(ax,ay)||ay>CF_TB-8)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=[ax,ay];}}
   if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;cfCam=null;roomOrigin();}}
-window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
-window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S]});
+window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
+window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
 let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;}cfWas=on;},300);
@@ -6461,20 +6458,15 @@ function cf3NatDraw(win){const r=rng(808),{x0,y0,x1,y1}=CF3_NAT;
   [[-22,-20,4],[60,-19,3],[150,-21,5],[262,-20,3],[CFW-10,-19,3],[-20,40,1],[-24,110,2],[-19,200,1],[-21,262,2],
    [CFW+16,30,1],[CFW+20,140,2],[CFW+17,250,1],[8,CF_TB+12,2],[100,CF_TB+13,3],[196,CF_TB+11,2],[CFW-30,CF_TB+12,3]].forEach(([x,y,n])=>clump(x,y,n));
   for(let i=0;i<26;i++){const x=Math.round(x0+r()*(x1-x0)),y=Math.round(y0+r()*(y1-y0)),d=cf3NatDist(x,y);if(d<22||d>90)continue;if(cf3NearPath(x,y,14))continue;hedge(x,y,3+Math.floor(r()*3));}   // a few on their own in the grass
-  [[-58,30,11],[-70,150,10],[-50,250,9],[CFW+60,60,11],[CFW+54,190,10],[CFW+70,300,11],[150,CF_TB+62,10],[236,CF_TB+80,11],[-40,-52,10],[CFW+40,-52,11],[110,-58,10],[200,-48,9],[-96,280,10],[CFW+96,-10,10],[20,CF_TB+90,9]]
+  [[-64,40,11],[CFW+66,120,10],[236,CF_TB+86,11],[-46,-60,10],[CFW+60,-70,9],[-110,300,10],[40,CF_TB+150,10],[CFW+120,CF_TB+60,11]]   /* a few single trees, far apart */
     .forEach(([x,y,rr])=>items.push({y:y+rr,d:()=>{R(x-2,y+rr-6,4,7,'#7a4f33');R(x-2,y+rr-6,1,7,'#9a6a46');cf3Crown(x,y,rr,0,win);}}));
-  // the canopy: a grid of crowns, more and darker the further from the house
-  for(let gy=y0-8;gy<y1+12;gy+=13)for(let gx=x0-8;gx<x1+12;gx+=13){const jx=gx+Math.floor(r()*9)-4,jy=gy+Math.floor(r()*9)-4,d=cf3NatDist(jx,jy),edge=80+28*Math.sin(jx/41+jy/67)+18*Math.sin(jy/29-jx/53)+r()*14;   // a ragged edge, like a real wood
-    if(d<edge)continue;if(cf3NearPath(jx,jy,16)&&d<edge+40)continue;   // the path goes in among the trees
-    const t=clamp((d-edge)/120,0,1),rr=9+Math.floor(r()*5);items.push({y:jy+rr,d:()=>cf3Crown(jx,jy,rr,.15+t*.85,win)});}
+  // no wood all round any more (Sisi, 8 Dec 2026: "not forest everywhere when I zoom out, only rarely"): the lawn runs on
   items.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
-  // the far edge melts into the deep colour
-  for(let i=0;i<6;i++){X.globalAlpha=.12+i*.1;const m=i*6;R(x0,y0+m,x1-x0,6,CF3_DEEP);R(x0,y1-m-6,x1-x0,6,CF3_DEEP);R(x0+m,y0,6,y1-y0,CF3_DEEP);R(x1-m-6,y0,6,y1-y0,CF3_DEEP);}
   X.globalAlpha=1;}
 function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
   if(!cf3NatCv||cf3NatKey!==key){const {x0,y0,x1,y1}=CF3_NAT;cf3NatCv=document.createElement('canvas');cf3NatCv.width=x1-x0;cf3NatCv.height=y1-y0;
     const cx=cf3NatCv.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;cx.translate(-x0,-y0);try{X=cx;cf3NatDraw(win);}catch(e){}finally{X=keep;}cf3NatKey=key;}
-  R(L,T,Rt-L,B-T,CF3_DEEP);const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}
+  R(L,T,Rt-L,B-T,'#7dc46c');const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}
 /* ================= focus desk: sit down at your desk, pick one thing, the timer keeps you company ================= */
 // you sit on the chair in front of the computer, back to the room. A session runs on its own clock (timestamps), so it
 // keeps going in another tab, on the phone in your pocket or after a reload, and it is saved in the private garden doc.
@@ -19213,7 +19205,9 @@ function render(t){
   if(scene==='island'){renderIsland(t);return;}
   if(scene==='thought'){renderGx(t);return;}
   if(scene==='group'){renderGrp(t);return;}
-  const cr=Math.round(camY),cxr=W<CW?Math.round(camXf):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
+  // the view moves in step with you (Sisi, 8 Dec 2026: "it flickers", "bumpy"): rounding the view and you each on their own let
+  // you shake by a pixel against the world while walking; rounding the view's offset from you keeps you both on the same pixels
+  const cr=clamp(Math.round(av.y)+Math.round(camY-av.y),0,Math.max(0,TH-H)),cxr=W<CW?clamp(Math.round(av.x)+Math.round(camXf-av.x),0,CW-W):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
     // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
@@ -19512,7 +19506,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796738917"></script>
+<script src="config.js?v=1796740345"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19588,7 +19582,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 15:08';
+  const BUILD = '08.12. 15:32';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20397,7 +20391,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 15:08';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 15:32';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

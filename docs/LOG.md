@@ -1352,3 +1352,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (afternoon): the café's HUD like everywhere else
 - Sisi: the dark brown boxes don't fit the rest of the game; bubbles still too big. The walnut HUD in the café is gone (the buttons look as in the garden), the prompt on an object is smaller (11 px), the café's speech bubbles smaller again (11 px, 10 px on phones). Flicker and "layout komisch": asked Sisi where exactly.
+
+## 8 Dec 2026 (afternoon): calmer view, no wood around the café
+- Sisi: it flickers everywhere, the view following you is bumpy, zoomed out the café shows forest everywhere, "do what is most user friendly". The view and you were rounded to whole pixels separately, so you shook by a pixel against the world while walking (garden, forest, café): now the view's offset from you is rounded on its own and both move on the same pixels. In the café the view keeps you in the middle and glides after you (no calm middle zone), and stops at a strip of lawn round the house (`CF_VIEW` ±40). The wood around the café is gone: lawn, bushes, a few single trees.

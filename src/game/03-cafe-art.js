@@ -240,17 +240,12 @@ function cf3NatDraw(win){const r=rng(808),{x0,y0,x1,y1}=CF3_NAT;
   [[-22,-20,4],[60,-19,3],[150,-21,5],[262,-20,3],[CFW-10,-19,3],[-20,40,1],[-24,110,2],[-19,200,1],[-21,262,2],
    [CFW+16,30,1],[CFW+20,140,2],[CFW+17,250,1],[8,CF_TB+12,2],[100,CF_TB+13,3],[196,CF_TB+11,2],[CFW-30,CF_TB+12,3]].forEach(([x,y,n])=>clump(x,y,n));
   for(let i=0;i<26;i++){const x=Math.round(x0+r()*(x1-x0)),y=Math.round(y0+r()*(y1-y0)),d=cf3NatDist(x,y);if(d<22||d>90)continue;if(cf3NearPath(x,y,14))continue;hedge(x,y,3+Math.floor(r()*3));}   // a few on their own in the grass
-  [[-58,30,11],[-70,150,10],[-50,250,9],[CFW+60,60,11],[CFW+54,190,10],[CFW+70,300,11],[150,CF_TB+62,10],[236,CF_TB+80,11],[-40,-52,10],[CFW+40,-52,11],[110,-58,10],[200,-48,9],[-96,280,10],[CFW+96,-10,10],[20,CF_TB+90,9]]
+  [[-64,40,11],[CFW+66,120,10],[236,CF_TB+86,11],[-46,-60,10],[CFW+60,-70,9],[-110,300,10],[40,CF_TB+150,10],[CFW+120,CF_TB+60,11]]   /* a few single trees, far apart */
     .forEach(([x,y,rr])=>items.push({y:y+rr,d:()=>{R(x-2,y+rr-6,4,7,'#7a4f33');R(x-2,y+rr-6,1,7,'#9a6a46');cf3Crown(x,y,rr,0,win);}}));
-  // the canopy: a grid of crowns, more and darker the further from the house
-  for(let gy=y0-8;gy<y1+12;gy+=13)for(let gx=x0-8;gx<x1+12;gx+=13){const jx=gx+Math.floor(r()*9)-4,jy=gy+Math.floor(r()*9)-4,d=cf3NatDist(jx,jy),edge=80+28*Math.sin(jx/41+jy/67)+18*Math.sin(jy/29-jx/53)+r()*14;   // a ragged edge, like a real wood
-    if(d<edge)continue;if(cf3NearPath(jx,jy,16)&&d<edge+40)continue;   // the path goes in among the trees
-    const t=clamp((d-edge)/120,0,1),rr=9+Math.floor(r()*5);items.push({y:jy+rr,d:()=>cf3Crown(jx,jy,rr,.15+t*.85,win)});}
+  // no wood all round any more (Sisi, 8 Dec 2026: "not forest everywhere when I zoom out, only rarely"): the lawn runs on
   items.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
-  // the far edge melts into the deep colour
-  for(let i=0;i<6;i++){X.globalAlpha=.12+i*.1;const m=i*6;R(x0,y0+m,x1-x0,6,CF3_DEEP);R(x0,y1-m-6,x1-x0,6,CF3_DEEP);R(x0+m,y0,6,y1-y0,CF3_DEEP);R(x1-m-6,y0,6,y1-y0,CF3_DEEP);}
   X.globalAlpha=1;}
 function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
   if(!cf3NatCv||cf3NatKey!==key){const {x0,y0,x1,y1}=CF3_NAT;cf3NatCv=document.createElement('canvas');cf3NatCv.width=x1-x0;cf3NatCv.height=y1-y0;
     const cx=cf3NatCv.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;cx.translate(-x0,-y0);try{X=cx;cf3NatDraw(win);}catch(e){}finally{X=keep;}cf3NatKey=key;}
-  R(L,T,Rt-L,B-T,CF3_DEEP);const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}
+  R(L,T,Rt-L,B-T,'#7dc46c');const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}

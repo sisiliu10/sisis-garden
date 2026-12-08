@@ -60,8 +60,8 @@ function exitForest(){
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-10};
-  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2-wdCam.x),W-WD_W,0);
-  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5-wdCam.y),H-bot-WD_H,0);}
+  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-Math.round(av.x)-Math.round(wdCam.x-av.x),W-WD_W,0);   // in step with you (no shaking by a pixel)
+  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-Math.round(av.y)-Math.round(wdCam.y-av.y),H-bot-WD_H,0);}
 
 /* ---------- the land: where trees grow, what you can walk on ---------- */
 const wdInEll=(x,y,e,pad)=>((x-e.x)/(e.rx+pad))**2+((y-e.y)/(e.ry+pad))**2<1;
