@@ -61,6 +61,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   labels, tap and a line appears: Herr Krümel the mouse, the lost-and-found jar (a new odd thing every day, often a resident's),
   Fritz the cuckoo (full hours), Mochi, Gerald the plant, a coin under the table once a day, the machine's steam heart.
   Found ones are counted on the device ("3 of 7 little things found"). New finds: add to `CF_FINDS`, keep them wordless until tapped.
+  PORTRAIT since the evening of 8 Dec (Sisi: "not as user friendly as the garden on a phone"): CFW 232 x CFH 350, as narrow as
+  the garden; from the top: the bar across the back (CF_BAR [30,CFW], the window behind it on the right, the clock and the mouse's door
+  left of it, the way behind the bar at CF_BARGAP), stools, the booth (left) and a round table (right), the long table on its rug,
+  the table for two, the door at CF_DX 26; below, the terrace (left of CF_TR 120) and the little garden (right). Positions below
+  that describe the wide room are history; the constants at the top of `03-cafe.js` are the truth.
   Rebuilt on 8 Dec (Sisi: "a designed interior, not a collection of assets"): ONE room, CFW 320 x CFH 232, covering the
   screen (`sceneBox` cover: desktop k=4, phones slide; the view follows you). Furniture and surfaces are drawn new in
   `03-cafe-art.js` (cf3*): a calm herringbone parquet, cream tiles behind the bar, a faded vintage rug, a tufted green booth

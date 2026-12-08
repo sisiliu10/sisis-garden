@@ -1361,3 +1361,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (16:45): café closer on phones, darker night outside
 - Sisi agreed to two of my suggestions. On phones the café starts one step closer when at most a tenth of its width is then off screen (dpr-3 iPhones); the view starts on the room's middle and only slides once you walk into the outer tenth. At night the garden around the café is much darker (it had stars in the window but a bright lawn). The loose stepping stones on the lawn right of the café are gone.
+
+## 8 Dec 2026 (evening): Café Ida in portrait, like the garden
+- Sisi: the café was still not as easy to use on a phone as the garden, because of its layout. Rebuilt it portrait, as narrow as the garden (232 x 350): bar with Ida across the back (window behind it on the right, the shelves of tins gave way), stools, booth and a round table, the long table on its rug, the table for two, the door bottom left; terrace and the little rose garden below. It fills a phone's width at whole pixels and scrolls like the garden; on a laptop it stands in the middle with lawn around. All seats, finds, Ida's rounds and the residents' paths moved with it. The test for the menu now waits until you have walked there.

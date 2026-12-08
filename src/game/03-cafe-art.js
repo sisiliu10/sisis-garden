@@ -35,7 +35,7 @@ function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
   X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
   for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#ece0c6');R(x1,y,2,1,'#ece0c6');}}   // fringes at the short ends
 // ---- the booth under the window: a tufted green velvet backrest on a wooden frame, a deep seat ----
-function cf3Booth(x0,x1){const yb=44,ys=70;
+function cf3Booth(x0,x1){const yb=CF_BTAB.y-48,ys=CF_BTAB.y-22;
   X.globalAlpha=.2;R(x0+2,ys+12,x1-x0,3,'#3a2418');X.globalAlpha=1;
   R(x0,yb,x1-x0,ys-yb+2,CF_INK);R(x0+1,yb+1,x1-x0-2,3,'#8a5a36');R(x0+1,yb+1,x1-x0-2,1,'#b07a4a');   // the wooden top rail
   R(x0+1,yb+4,x1-x0-2,ys-yb-3,'#4f7a5a');
@@ -44,7 +44,7 @@ function cf3Booth(x0,x1){const yb=44,ys=70;
   R(x0+1,yb+4,x1-x0-2,1,'#6f9e7a');R(x0+1,ys-1,x1-x0-2,1,'#3d6248');
   R(x0,ys,x1-x0,10,CF_INK);R(x0+1,ys+1,x1-x0-2,6,'#5f8a6a');R(x0+1,ys+1,x1-x0-2,1,'#7fae8a');R(x0+1,ys+6,x1-x0-2,1,'#3d6248');   // the seat cushion
   R(x0+1,ys+7,x1-x0-2,2,'#8a5a36');R(x0+1,ys+8,x1-x0-2,1,'#6a4228');}   // its wooden base
-function cf3BoothFront(x){g.save();g.beginPath();g.rect(x-9,70,19,10);g.clip();cf3Booth(CF_BOOTH[0],CF_BOOTH[1]);g.restore();}
+function cf3BoothFront(x){g.save();g.beginPath();g.rect(x-9,CF_BTAB.y-22,19,10);g.clip();cf3Booth(CF_BOOTH[0],CF_BOOTH[1]);g.restore();}
 // ---- the booth's table: a cream marble top with a brass edge on a dark pedestal frame ----
 function cf3BoothTable(t){const {x0,x1,y}=CF_BTAB,w=x1-x0;
   X.globalAlpha=.22;R(x0+4,y+8,w,3,'#3a2418');X.globalAlpha=1;
@@ -79,11 +79,7 @@ function cf3RoundTop(x,y){X.globalAlpha=.22;ell(x+3,y+1,13,2,'#3a2418');X.global
   ell(x,y-12,18,6,CF_INK);ell(x,y-13,17,5,'#f6f1e8');ell(x+2,y-12,15,3,'#ece4d4');ell(x-4,y-15,8,1,'#ffffff');R(x-16,y-12,33,1,'#d9d2c4');}
 // ---- the bar (the heart of the café): the back wall's shelves, the back counter with the machine, grinder and sink ----
 function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1];
-  // right of the machine: two shelves, cups and saucers above, coffee tins with labels below; jars on the worktop left of it
-  [14,25].forEach(y=>{R(x1-70,y,66,3,CF_INK);R(x1-69,y,64,2,'#8a5a36');R(x1-69,y,64,1,'#b07a4a');R(x1-60,y+3,2,3,CF_INK);R(x1-16,y+3,2,3,CF_INK);});
-  ['#fffdf7','#f4a7b9','#fffdf7','#9fc4ef','#fffdf7','#f2d16b','#b8e0a8'].forEach((c,i)=>{const x=x1-68+i*9;R(x,8,7,6,CF_INK);R(x+1,9,5,4,c);R(x+1,9,1,4,mix(c,'#ffffff',.5));R(x+7,9,2,3,CF_INK);});
-  [['#c9714f','#efe0c0'],['#3f6a46','#f2c94c'],['#2c3550','#efe0c0'],['#a8443a','#f2c94c'],['#4a2e20','#e8c870'],['#5f8a6a','#fffdf7']].forEach(([c,l],i)=>{const x=x1-68+i*10;   // tins
-    R(x,16,8,9,CF_INK);R(x+1,17,6,8,c);R(x+1,17,1,8,mix(c,'#ffffff',.3));R(x+2,19,4,3,l);R(x,15,8,2,CF_INK);});
+  // (the shelves of cups and tins gave way to the window on the right: the café is portrait since 8 Dec 2026)
   [[x0+48,'#e8b86a'],[x0+58,'#6a3a22'],[x0+68,'#8bbf6a']].forEach(([x,c])=>{R(x,26,8,11,CF_INK);R(x+1,27,6,10,'#d8eef4');R(x+1,30,6,7,c);R(x+1,27,1,10,'#ffffff');R(x+1,25,6,2,'#a8744a');});   // jars: beans, more beans, matcha
   // the back counter: a worktop on cupboards, all along the wall
   R(x0,36,x1-x0,5,CF_INK);R(x0+1,37,x1-x0-2,3,'#e8d8b8');R(x0+1,37,x1-x0-2,1,'#fff6e2');
@@ -155,7 +151,7 @@ function cf3FlowerBox(x0,x1,y,seed,kind){const r=rng(seed),w=x1-x0;
 /* ---- the little garden beside the terrace (Sisi, 8 Dec 2026: "an enchanted little garden: a rose arch, lavender, a bird
    bath, irregular stepping stones, a small hidden bench, flowers growing over the edge"). Grass with clover and
    wildflowers, stones that wander from the terrace through the arch to the bench, everything a little overgrown. ---- */
-const CF_STONES=[[175,270,8,5],[187,265,11,6],[201,271,7,4],[211,266,9,6],[226,270,12,6],[241,273,7,4],[256,267,10,5],[269,262,8,6],[281,257,7,4],[290,263,5,3],[234,262,4,3],[262,276,4,3]];   // a wandering path, big and small, some pebbles beside it
+const CF_STONES=[[124,CFH+38,8,5],[136,CFH+33,10,6],[150,CFH+39,7,4],[162,CFH+34,9,6],[176,CFH+38,10,6],[190,CFH+34,7,4],[200,CFH+29,9,5],[210,CFH+33,6,4],[170,CFH+46,4,3],[198,CFH+44,4,3]];   // a wandering path, big and small, some pebbles beside it
 function cf3GardenGround(nt){const n=c=>nt>.05?mix(c,'#0e1832',nt*.45):c,x0=CF_TR,x1=CFW+6,y0=CFH-1,y1=CF_TB+4,r=rng(57);
   X.save();X.fillStyle=X.createPattern(cfLawn(),'repeat');X.fillRect(x0,y0,x1-x0,y1-y0);if(nt>.05){X.globalAlpha=nt*.45;X.fillStyle='#0e1832';X.fillRect(x0,y0,x1-x0,y1-y0);}X.restore();
   for(let k=0;k<14;k++){const x=x0+4+Math.floor(r()*(x1-x0-8)),y=y0+6+Math.floor(r()*(y1-y0-12));R(x,y,3,2,n('#5f9a50'));R(x+1,y-1,1,1,n('#8fd17c'));}   // clover, darker tufts
@@ -173,7 +169,7 @@ function cf3GardenFront(t){const x0=CF_TR,x1=CFW+6,y=CF_TB-2,r=rng(63);
   for(let k=0;k<16;k++){const x=x0+3+Math.floor(r()*(x1-x0-6)),h=4+Math.floor(r()*5),sw=Math.round(Math.sin(t*1.2+k)*.6);
     R(x,y-h,1,h+2,'#5f8f4a');R(x+sw,y-h-2,1,3,k%3?'#9a82d8':'#b7a6ef');if(k%2){R(x+1,y-h+3,2,1,'#6cbc58');R(x+2+sw,y+1,1,3,'#5f8f4a');R(x+2+sw,y+3,1,1,'#b7a6ef');}}}   // spilling over
 // the rose arch: two slim white posts, an iron hoop, climbing roses all over it
-function cf3RoseArch(t){const [a,b]=CF_ARCH,yb=262,top=yb-40,r=rng(71);
+function cf3RoseArch(t){const [a,b]=CF_ARCH,yb=CF_ARCHY,top=yb-40,r=rng(71);
   [a,b].forEach(x=>{R(x-2,top+8,5,yb-top-8,CF_INK);R(x-1,top+8,3,yb-top-8,'#f6f1e8');R(x+1,top+8,1,yb-top-8,'#d8d0c4');for(let y=top+12;y<yb;y+=6)R(x-1,y,3,1,'#c8c0b4');X.globalAlpha=.25;R(x+1,yb,4,1,'#1f3a1c');X.globalAlpha=1;});
   const cx=(a+b)/2,rx=(b-a)/2;for(let i=0;i<=rx*2;i++){const x=a+i,u=(x-cx)/rx,yy=Math.round(top+8-Math.sqrt(Math.max(0,1-u*u))*8);R(x,yy-1,1,4,CF_INK);R(x,yy,1,2,'#f6f1e8');}
   for(let k=0;k<70;k++){const side=k%3,u=r();let x,y;if(side===0){x=a+Math.round((r()-.5)*4);y=top+8+Math.round(u*(yb-top-12));}else if(side===1){x=b+Math.round((r()-.5)*4);y=top+8+Math.round(u*(yb-top-12));}

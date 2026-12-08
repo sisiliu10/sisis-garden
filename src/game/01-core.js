@@ -395,9 +395,7 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  // the café on a phone (Sisi, 8 Dec 2026: half the screen was empty lawn): one step closer, as long as at most a tenth of the
-  // room's width is off screen; the view then slides a little when you walk to the side
-  if(SB.cafe&&matchMedia('(pointer:coarse)').matches&&vw<vh&&(k+1)*(SB.w-16)<=vw*dpr0*1.12)k+=1;
+  // (the café is portrait now, as narrow as the garden: it fills a phone's width by itself)
   if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
