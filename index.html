@@ -2442,7 +2442,9 @@ let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
 // the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW+16,h:CF_TB+16,top:56,bot:innerWidth<=560?64:112,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+// a phone held upright: the café covers the whole screen, edge to edge
+function cafeCover(){return matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;}
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeCover()?{w:CFW+16,h:CF_TB+24,top:0,bot:0,cafe:true,cover:true}:{w:CFW+16,h:CF_TB+16,top:56,bot:innerWidth<=560?64:112,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -2461,7 +2463,8 @@ function resize(){
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
   // (the café is portrait now, as narrow as the garden: it fills a phone's width by itself)
-  if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
+  if(SB.cover&&SB.cafe){k=Math.max(1,Math.ceil(f-.05));pxExact=true;}   // the café fills a phone's whole screen (Sisi, 8 Dec 2026 evening: "the whole area filled"), the view slides a little
+  else if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
@@ -5340,15 +5343,15 @@ function cafeUpdate(dt,t){
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
 let cfCam=null,cfCamHome=false,cfMeTap=null;
-const CF_VIEW={x0:-6,x1:CFW+6,y0:-30,y1:CF_TB+10};   // how far the view may show past the walls: a strip of lawn, no wood
-function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
+const CF_VIEW={x0:-8,x1:CFW+8,y0:-24,y1:CF_TB+46};   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
+function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
   const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+4,fy=avail>=CF_TB+6;   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
-  if(!cfCam){cfCam=cafeCamClamp(V,{x:CFW/2,y:a.y});cfCamHome=false;return;}   // the room's middle first
+  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:a.y});cfCamHome=false;return;}   // starts on you
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
   if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
@@ -5852,7 +5855,7 @@ function renderCafe(t){
   if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
     promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  R(L,T,Rt-L,B-T,CF_BACK);   // only the café (Sisi, 8 Dec 2026 evening): around it a calm, warm dark, no lawn   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
+  cf3Nature(L,T,Rt,B);if(nt>.05){X.globalAlpha=Math.min(.74,nt*.9);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;}   // a phone sees only the café; a wide screen sees lawn beside it, never a brown backdrop (Sisi)   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
    // (Sisi, 8 Dec 2026: stars in the window but a bright lawn outside: darker now)   // the garden at night: cool and dark, so the café glows
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();cafeLamps(nt);
@@ -19562,7 +19565,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796753723"></script>
+<script src="config.js?v=1796754506"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19638,7 +19641,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 19:15';
+  const BUILD = '08.12. 19:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20447,7 +20450,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 19:15';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 19:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

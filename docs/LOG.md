@@ -1373,3 +1373,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (19:30): only the café
 - Sisi: "only show the café". The terrace, the little rose garden and the lawn are no longer drawn; around the room a calm warm dark (`CF_BACK`), the door opens onto a doorstep and leads back to the garden. Seats 11-13 are out of use (Otto and Pia sit inside instead), Ida no longer wipes the terrace table. Style pass continued: the rug's medallion and motifs and the booth's buttons are simpler, cups have a light outline so small things step back.
+
+## 8 Dec 2026 (19:40): the café fills the phone
+- Sisi: "the whole area should be filled, no brown background". On a phone held upright the café now covers the screen edge to edge (`cafeCover()`, whole-number scale rounded up); the view starts on you and slides when you walk into the outer part of the screen, never past the walls (a strip below the door, so the bottom buttons never cover it). On wide screens the café stands in the middle with lawn beside it, never brown.

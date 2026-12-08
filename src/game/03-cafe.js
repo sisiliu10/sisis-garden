@@ -198,15 +198,15 @@ function cafeUpdate(dt,t){
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
 let cfCam=null,cfCamHome=false,cfMeTap=null;
-const CF_VIEW={x0:-6,x1:CFW+6,y0:-30,y1:CF_TB+10};   // how far the view may show past the walls: a strip of lawn, no wood
-function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
+const CF_VIEW={x0:-8,x1:CFW+8,y0:-24,y1:CF_TB+46};   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
+function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
   const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+4,fy=avail>=CF_TB+6;   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
-  if(!cfCam){cfCam=cafeCamClamp(V,{x:CFW/2,y:a.y});cfCamHome=false;return;}   // the room's middle first
+  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:a.y});cfCamHome=false;return;}   // starts on you
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
   if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
@@ -710,7 +710,7 @@ function renderCafe(t){
   if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
     promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  R(L,T,Rt-L,B-T,CF_BACK);   // only the café (Sisi, 8 Dec 2026 evening): around it a calm, warm dark, no lawn   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
+  cf3Nature(L,T,Rt,B);if(nt>.05){X.globalAlpha=Math.min(.74,nt*.9);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;}   // a phone sees only the café; a wide screen sees lawn beside it, never a brown backdrop (Sisi)   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
    // (Sisi, 8 Dec 2026: stars in the window but a bright lawn outside: darker now)   // the garden at night: cool and dark, so the café glows
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();cafeLamps(nt);

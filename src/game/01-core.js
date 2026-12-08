@@ -379,7 +379,9 @@ let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
 // the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW+16,h:CF_TB+16,top:56,bot:innerWidth<=560?64:112,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+// a phone held upright: the café covers the whole screen, edge to edge
+function cafeCover(){return matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;}
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeCover()?{w:CFW+16,h:CF_TB+24,top:0,bot:0,cafe:true,cover:true}:{w:CFW+16,h:CF_TB+16,top:56,bot:innerWidth<=560?64:112,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -398,7 +400,8 @@ function resize(){
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
   // (the café is portrait now, as narrow as the garden: it fills a phone's width by itself)
-  if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
+  if(SB.cover&&SB.cafe){k=Math.max(1,Math.ceil(f-.05));pxExact=true;}   // the café fills a phone's whole screen (Sisi, 8 Dec 2026 evening: "the whole area filled"), the view slides a little
+  else if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
