@@ -138,7 +138,7 @@ function cafeOrigin(top,bot){if(innerWidth<=480)bot=Math.ceil(146/S);   // on a 
   const avail=H-top-bot,L0=-44,R0=CFW+20;   // the house with its bay, patio and bushes
   // a narrow screen (a phone) can't show the bay and the patio and the right wall at once: the view slides with you
   RX=W>=R0-L0?Math.floor((W-CFW)/2):clamp(Math.round(W/2-av.x),W-R0,-L0);
-  const HH=CF_TB+4,UP=32;   // UP: the roof, its sign and the chimney's smoke stand above the walls
+  const HH=CF_TB+16,UP=CF_INSIDE?10:32;   // UP: the roof, its sign and the chimney's smoke stand above the walls
   RY=HH+UP<=avail?H-bot-HH:clamp(Math.round(top+avail*.55-av.y),H-bot-HH,top+UP);}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
@@ -150,6 +150,14 @@ function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement
   for(let i=0;i<100;i++){const a=Math.floor(r()*91),b=2+Math.floor(r()*92),col=r()<.5?L[3]:L[4];P(a,b,1,2,col);P(a+2,b,1,2,col);P(a+1,b+1,1,1,col);}
   for(let i=0;i<20;i++){const a=Math.floor(r()*94),b=Math.floor(r()*94),col=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];P(a,b,1,1,col);}
   cfLawnTile=c;return c;}
+/* Sisi, 8 Dec 2026: "too cramped, squeezed into the rectangle: when you're in the café you should only see the café".
+   Inside, the room fills the screen (scaled to its height, the view follows you sideways on a phone) and everything
+   outside its walls is a calm dark backdrop: no roof, no lawn, no street. The patio's stones lie on the dark too.
+   cafeOutside / cafeTown / cafeRoof stay for a view from outside. */
+const CF_INSIDE=true;
+function cafeInsideBackdrop(L,T,Rt,B){R(L,T,Rt-L,B-T,'#1e1a22');
+  const px=CF_DX-9;R(px,CF_TB,18,14,'#d8c08f');R(px,CF_TB,1,14,'#c4a978');R(px+17,CF_TB,1,14,'#c4a978');   // the path out, into the garden
+  X.globalAlpha=.5;R(px,CF_TB+10,18,4,'#1e1a22');X.globalAlpha=1;}
 function cafeOutside(L,T,Rt,B){const win=winterOn();
   X.save();X.fillStyle=X.createPattern(cfLawn(),'repeat');X.fillRect(L,T,Rt-L,B-T);X.restore();
   // a sandy path from the door down into the garden
@@ -265,7 +273,7 @@ function drawBayNook(t){for(let y=100;y<=132;y++){R(-12,y,8,1,CF_INK);R(-11,y,6,
 function cafeTerrace(nt){const x1=CF_FX,y0=CF_FA-2,n=c=>nt>.05?mix(c,'#0e1832',nt*.6):c;
   for(let row=0,y=y0;y<CF_TB+2;y+=10,row++)for(let x=-40-(row%2)*7;x<x1;x+=14){const v=((x*7+row*5)%3+3)%3,h=((x*31+row*17)%7+7)%7;
     if(!cfTerr(x+6,y+4))continue;const edge=!cfTerr(x-6,y+4)||!cfTerr(x+6,y+14)||!cfTerr(x-4,y+12);
-    if(edge&&h<3)continue;   // a stone missing here and there at the rim, the lawn grows in between
+    if(edge&&h<3&&!CF_INSIDE)continue;   // a stone missing here and there at the rim, the lawn grows in between (not on the dark inside view)
     const a=x,b=Math.min(x+13,x1);if(b<=a)continue;
     R(a-1,y-1,b-a+2,11,n('#b3a68a'));R(a,y,b-a,9,n(v===0?'#e4dac4':v===1?'#dcd0b6':'#d4c7ab'));R(a,y,b-a,1,n('#eee6d4'));if(h===4)R(a+2,y+9,2,1,n('#7fae5e'));}
   R(CF_DX-9,CF_FA+1,19,7,CF_INK);R(CF_DX-8,CF_FA+2,17,5,n('#c9a466'));for(let x=CF_DX-6;x<CF_DX+8;x+=3)R(x,CF_FA+3,1,3,'#a8844a');R(CF_DX-8,CF_FA+2,17,1,'#dcbc80');}
@@ -598,8 +606,8 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.0
   cfGlow(CF_T3[0]+4,CF_T3[1]-10,40,18,lamp*1.6+fl);   // the lantern on the terrace table: out there, no walls
   cfGlow(CF_DX,CF_FA+14,30,14,lamp*1.6);cfGlow((CF_FX+CF_WR)/2,CFH+8,52,9,lamp);   // light falling out of the door, over the wing's front, out of the bay
   // the town at night: the street lamps burn, the bakery's window glows (its bulbs drawn bright again over the dark)
-  CF_LAMPS.forEach(x=>{const y=CF_STREET[0]-2;R(x-2,y-31,5,5,'#fff3b0');cfGlow(x,y-28,16,16,lamp*1.8);cfGlow(x,y+2,22,8,lamp*1.2);});
-  {const b=CF_BAKERY,fy=b.y1-24;R(b.x0+7,fy+6,32,9,mix('#ffd88a','#cfe8f0',.2));[[10,'#d8a066'],[17,'#c98a4a'],[24,'#e8b878'],[31,'#d8a066']].forEach(([o,c])=>R(b.x0+o,fy+12,5,3,c));
+  if(!CF_INSIDE)CF_LAMPS.forEach(x=>{const y=CF_STREET[0]-2;R(x-2,y-31,5,5,'#fff3b0');cfGlow(x,y-28,16,16,lamp*1.8);cfGlow(x,y+2,22,8,lamp*1.2);});
+  if(!CF_INSIDE){const b=CF_BAKERY,fy=b.y1-24;R(b.x0+7,fy+6,32,9,mix('#ffd88a','#cfe8f0',.2));[[10,'#d8a066'],[17,'#c98a4a'],[24,'#e8b878'],[31,'#d8a066']].forEach(([o,c])=>R(b.x0+o,fy+12,5,3,c));
    cfGlow(b.x0+23,fy+14,26,12,lamp*1.4);cfGlow(b.x0+23,b.y1+6,22,6,lamp);}
   X.save();X.beginPath();X.rect(-14,0,CFW+14,CF_FA-10);X.rect(CF_FX+7,CF_FA-10,CF_WR-CF_FX-7,CFH-CF_FA);X.clip();   // the light stays inside the walls (Vera)
   CF_LAMPX.forEach(x=>{cfGlow(x,88,20,7,lamp*1.2);X.save();X.globalCompositeOperation='lighter';X.globalAlpha=lamp*.35;X.fillStyle='#ffc37a';
@@ -619,7 +627,7 @@ function renderCafe(t){
   setTimeout(()=>placeTags(inC.concat(townTags('cafe')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   roomOrigin();g.save();g.translate(RX,RY);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  cafeOutside(L,T,Rt,B);
+  if(CF_INSIDE)cafeInsideBackdrop(L,T,Rt,B);else cafeOutside(L,T,Rt,B);
   if(nt>.05){X.globalAlpha=nt*.6;R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;}   // the garden at night: cool and dark, so the café glows
   cafeTerrace(nt);   // after the night: its stones have their own, warmer night
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindow(t,nt,wx);cafeBarWall();cafeSconces(nt);cafeClock();cafeLamps(nt);
@@ -661,7 +669,7 @@ function renderCafe(t){
       if(h){const d=sv.d;sv.d=()=>{d();const [x,y,kk]=CF_SEATS[st.seat];cfHand(h,x,kk==='bench'?67:y-4,t+st.x,true);};}list.push(sv);}else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
-  cafeWallTops();cafeRoof(t);
+  cafeWallTops();if(!CF_INSIDE)cafeRoof(t);
   if(nt>.05){X.globalAlpha=nt*.12;R(-7,-7,CFW+14,CF_FA-7,'#3a1e10');R(CF_FX,CF_FA-14,CF_WR-CF_FX+8,CFH-CF_FA+22,'#3a1e10');X.globalAlpha=1;}   // the evening inside: warm and dim
   cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);

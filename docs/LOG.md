@@ -1303,3 +1303,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 8 Dec 2026 (morning): the café in a town
 - Sisi's list: contrast (darker, cooler floor; light oak table, honey chairs; floor overlay gone), sizes (cups on saucers, bigger), the empty middle (a coffee stand with kraft bags in the wing), the bay (removed: it read like a fault), surroundings (`cafeTown`: a cobbled street with lamps, Marta's bakery with an awning and BAKERY sign, two market stalls with MARKET; lamps and the bakery window glow at night).
 - Still open from the list: heads over the tables (seated figures), light from the top left everywhere.
+
+## 8 Dec 2026 (morning): inside the café you see only the café
+- Sisi: "too cramped, squeezed into the rectangle; in the café you should only see the café". The café now has its own scale (`sceneBox` with `hfit`: the room fills the screen's height, the view slides sideways on phones; `scaleKey` 'cafe'), and outside its walls there is a calm dark backdrop (`CF_INSIDE`): no roof, lawn, street or town. The town (`cafeTown`) stays in the code for a view from outside.

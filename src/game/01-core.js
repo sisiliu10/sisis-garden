@@ -306,7 +306,7 @@ let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
 // zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
 let zoomFor='';
 function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'&&hroom===4?'f':'';}
-function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?'house':'world';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':'house'):'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
@@ -372,9 +372,10 @@ function camFor(y){return clamp(y+OY-H*.62,0,Math.max(0,TH-H));}
 let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
-function sceneBox(){return {w:CW,h:CH,top:0,bot:0};}
+// the café (Sisi, 8 Dec 2026): scaled to fill the screen's height with the room alone (the view slides sideways where it is wider)
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW,h:CF_TB+26,top:56,bot:112,hfit:true};return {w:CW,h:CH,top:0,bot:0};}
 function resize(){
-  const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
+  const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.hfit?vh2/SB.h:Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
   // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
