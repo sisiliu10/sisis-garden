@@ -1694,3 +1694,5 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #live .all{color:#e8e2d6}
 #coins.coinp .ci{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 @media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}
+.title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
+.title.cftitle[hidden]{display:none}

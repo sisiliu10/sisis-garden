@@ -1376,3 +1376,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (19:40): the café fills the phone
 - Sisi: "the whole area should be filled, no brown background". On a phone held upright the café now covers the screen edge to edge (`cafeCover()`, whole-number scale rounded up); the view starts on you and slides when you walk into the outer part of the screen, never past the walls (a strip below the door, so the bottom buttons never cover it). On wide screens the café stands in the middle with lawn beside it, never brown.
+
+## 8 Dec 2026 (19:50): the café laid out like the garden
+- Sisi: "lay the café out like the garden". The café uses the garden's very scale (`sceneBox` = the garden's), shows whole on a phone, stands low like the garden's world with the sky above and its name "Café Ida" set like "Sisi's Garden" (`cfTitle`, a DOM title placed from RX/RY), stars at night, lawn beside and below. The cover mode of 19:28 is off (`cafeCover()` false).
