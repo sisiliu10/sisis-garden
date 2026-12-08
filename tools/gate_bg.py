@@ -1,11 +1,11 @@
 """The garden behind the sign-in card (gate-*.png in the repo root), rendered from the real game (the portal build).
-usage: python3 build.py && python3 tools/gate_bg.py      ->  gate-wide.png, gate-tall.png
+usage: python3 build.py && python3 tools/gate_bg.py [wide|tall]   ->  gate-wide.png, gate-tall.png
 A made-up sample garden (no real player's data), one image pixel per game pixel: the page enlarges it by whole numbers only.
 wide: computers and landscape screens (extra wide: the card sits on the left, the whole garden to its right; GATE_GX in
 src/bridge.js must be the garden's left edge in this picture, printed as OX below); tall: phones (GATE_TC in src/bridge.js:
 the middle of the things in it, x 15..233 on 7 Dec 2026; check it when the garden's props move).
 No winter version (Vera, 6 Dec 2026): snow caps next to blooming hedge flowers and the sunflower read as a season clash."""
-import asyncio, json, os, time, base64, http.server, socketserver, threading, functools
+import asyncio, sys, json, os, time, base64, http.server, socketserver, threading, functools
 from playwright.async_api import async_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = R + '/dist/crazygames'
@@ -22,7 +22,7 @@ VEG = {"p": [{"c": k, "t": NOW - 2 * 864e5} for k in ('pumpkin', 'carrot', 'cabb
 STORE = {"v": 1, "uid": UID, "docs": {"gardens/" + UID: GARDEN, "data/users/" + UID + "/garden": GARDEN, "gardens/" + UID + "/x/veg": VEG}}
 # name, viewport (the tall one at the game's 3x phone scale: the garden fills it, not the sky), where she and the alpaca stand:
 # never behind the sign-in card: on the wide one the card sits left of the garden (as on the covers), on the tall one by the path
-SIZES = [('wide', 2200, 890, (104, 206), (172, 200)), ('tall', 780, 1740, (100, 452), (148, 457))]   # feet above 80% of the height, or the camera scrolls
+SIZES = [('wide', 2200, 890, (104, 206), (172, 200)), ('tall', 780, 1740, (117, 466), (145, 471))]   # 14 px below the card's edge (Vera, 8 Dec)   # feet above 80% of the height, or the camera scrolls
 
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
@@ -42,6 +42,8 @@ async def shot(b, url, name, w, h, a, al, season):
     await pg.route('**/api.open-meteo.com/**', lambda r: r.fulfill(body='{"current":{"temperature_2m":12,"weather_code":1}}', content_type='application/json', headers={'access-control-allow-origin': '*'}))
     async def hook(r):
         resp = await r.fetch(); t = await resp.text(); a = 'function flushSave(){'; assert t.count(a) == 1
+        # the camera stays at the top even when she stands low (8 Dec: 14 px below the card, past the dead zone)
+        c0 = 'camY+=(camT-camY)*Math.min(1,dt*5);'; assert t.count(c0) == 1; t = t.replace(c0, 'if(!window.__camLock)' + c0)
         await r.fulfill(response=resp, body=t.replace(a, 'window.__t={ev:(s)=>eval(s)};' + a))
     await pg.route(url, hook)
     await pg.clock.install(time=NOW / 1000)
@@ -49,7 +51,7 @@ async def shot(b, url, name, w, h, a, al, season):
     ev = lambda js: pg.evaluate('(c)=>__t.ev(c)', js)
     # she stands by the sunflower, the alpaca grazes; the forest path sign and its half-cut firs at the edge are left out
     # and no snowfall: flakes frozen mid-air read as specks in a still picture; no coin lying on the lawn
-    await ev("drawLineRow=()=>{};drawBasket=()=>{};wdGateList=()=>[];drawFlakes=()=>{};moodColor=()=>null;gcoins.length=0;gcoinNext=1e15;av.x=%d;av.y=%d;av.back=false;av.target=null;"
+    await ev("window.__camLock=true;drawLineRow=()=>{};drawBasket=()=>{};wdGateList=()=>[];drawFlakes=()=>{};moodColor=()=>null;gcoins.length=0;gcoinNext=1e15;av.x=%d;av.y=%d;av.back=false;av.target=null;"
              "Object.assign(alp,{x:%d,y:%d,tx:%d,ty:%d,hx:%d,hy:%d,moving:false,next:performance.now()+1e9});camY=0" % (a + al * 3))
     await pg.clock.run_for(2500)
     # wide: the pool would be cut by the bottom edge; tall: the card hides it except the diving board's tip at its edge (Vera)
@@ -58,8 +60,8 @@ async def shot(b, url, name, w, h, a, al, season):
         await ev("drawCompost=()=>{}")
     if name == 'tall':   # on phones the card hides the plants but the sunflower; their tips peeked out as stubs (Vera): out;
         # the compost and its toadstool 6 px in from the left edge (Vera)
-        # and the slide 6 px in from the right, the carrot sign 4 px in from the left (Vera: 12 CSS px of lawn to every edge)
-        await ev("home.projects=home.projects.filter(p=>p.kind==='sunflower');COMP.x+=6;SL.x-=6;VSIGN.x+=4")
+        # and the slide 14 px in from the right (its ladder hugged the edge: Vera, 8 Dec), the carrot sign 4 px in from the left (Vera: 12 CSS px of lawn to every edge)
+        await ev("home.projects=home.projects.filter(p=>p.kind==='sunflower');COMP.x+=6;SL.x-=14;VSIGN.x+=4")
     # a calm lawn (Vera, 6 Dec 2026): the game's single-pixel flowers in the grass read as crumbs on a still first screen
     # on phones the sand path came out of the card's bottom edge from nowhere (Vera, 7 Dec): no path in the tall picture
     # and no brown ovals in the back hedge: they read as mud pancakes lying in the bushes (Vera, 6 Dec, twice)
@@ -89,6 +91,8 @@ async def main():
     url = serve()
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for name, w, h, a, al in SIZES: await shot(b, url, name, w, h, a, al, 'none')
+        only = sys.argv[1:]   # e.g. 'tall': render just that one
+        for name, w, h, a, al in SIZES:
+            if not only or name in only: await shot(b, url, name, w, h, a, al, 'none')
         await b.close()
 asyncio.run(main())

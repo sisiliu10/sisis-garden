@@ -26,7 +26,7 @@ TOUCHES = {
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
     "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather"], "13-loop": ["zoom", "chat+panels", "town"],
     "solo.js": ["portal", "gate"], "bridge.js": ["old copy", "other device", "db check", "signals", "sign in"],
-    "page.html": ["chat+panels", "safety"], "style.css": ["chat+panels"], "journeys.py": [],
+    "page.html": ["chat+panels", "safety"], "gate-": ["gate"], "gate_bg": ["gate"], "style.css": ["chat+panels"], "journeys.py": [],
 }
 
 

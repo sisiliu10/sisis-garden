@@ -175,6 +175,15 @@ def snow_white(pg, clip):
     return sum(1 for r, g, b in px if r > 222 and g > 228 and b > 236 and b >= r) / len(px)
 
 
+def hedge_flowers(pg, clip):
+    """Fraction of pixels in the hedge flowers' red and orange (#e2483c, #f3a73a) in the clip."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB")
+    px = list(im.getdata())
+    near = lambda p, q: all(abs(a - b) <= 8 for a, b in zip(p, q))
+    return sum(1 for p in px if near(p, (226, 72, 60)) or near(p, (243, 167, 58))) / len(px)
+
+
 def moving_pixels(pg, clip, n=3):
     """Fraction of pixels that change between two frames 250 ms apart (precipitation check)."""
     from PIL import Image, ImageChops

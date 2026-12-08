@@ -2,7 +2,9 @@
 usage: python3 test/shots.py [outdir] [place,place,...]    (default outdir: /tmp/garden-shots, all places)
 Uses the built index.html with the mock Supabase (test/mock-supabase.js) and test/fixture.json, real clock.
 Each place: <outdir>/<place>_<width>.png plus <place>_<width>.err.txt when the page threw errors, and one contact sheet per size.
-SEASON=winter|none pins the season (default: the date). Takes about 2.5 min for all 20 shots."""
+SEASON=winter|none pins the season (default: the date). Takes about 2.5 min for all 20 shots.
+The phone is shot at device pixel ratio 3, like a real iPhone (8 Dec 2026: at ratio 1 the game falls back to its smallest
+whole scale, so rooms looked like postage stamps that no real phone shows); its PNGs are 1170 px wide."""
 import asyncio, json, sys, os
 from playwright.async_api import async_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +42,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 async def shoot(b, vp, touch, name, steps, wait):
-    c = await b.new_context(viewport=vp, has_touch=touch, is_mobile=touch, device_scale_factor=1)
+    c = await b.new_context(viewport=vp, has_touch=touch, is_mobile=touch, device_scale_factor=3 if touch else 1)
     pg = await c.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.route('**/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='text/javascript'))
@@ -69,7 +71,8 @@ def sheets():
         fs = sorted(f for f in os.listdir(OUT) if f.endswith('_' + w + '.png'))
         if not fs: continue
         ims = [Image.open(os.path.join(OUT, f)) for f in fs]
-        ims = [i.resize((int(i.width * sc), int(i.height * sc))) for i in ims]
+        k = sc * int(w) / ims[0].width   # phone shots are 3x: the sheet shows every size at the same CSS scale
+        ims = [i.resize((int(i.width * k), int(i.height * k))) for i in ims]
         cw, ch = ims[0].size; cols = min(5, len(ims))
         sh = Image.new('RGB', (cw * cols, ch * ((len(ims) + cols - 1) // cols)), 'white')
         for k, i in enumerate(ims): sh.paste(i, ((k % cols) * cw, (k // cols) * ch))

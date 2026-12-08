@@ -1320,7 +1320,7 @@ def winter(pw, chk, device):
     # December: snow only on the hedges along the back of the garden, on the mountains and the cottage roof, and a light
     # snowfall; the lawn stays green and the plant names keep their colour (Sisi, 6 Dec 2026: the white lawn didn't look good)
     clip = dict(x=20, y=430, width=340, height=260)
-    white, hedge, moving = {}, {}, {}
+    white, hedge, moving, flowers = {}, {}, {}, {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
         # daylight: at dusk the whole garden is tinted and the snow is no longer white (the test failed after 4 pm in December)
@@ -1332,6 +1332,7 @@ def winter(pw, chk, device):
             y0 = pg.evaluate("()=>window.__garden(0,114)[1]"); y1 = pg.evaluate("()=>window.__garden(0,140)[1]")
             w = pg.evaluate("()=>innerWidth")
             hedge[season] = snow_white(pg, dict(x=0, y=max(0, int(y0)), width=int(w), height=max(4, int(y1 - y0))))
+            flowers[season] = hedge_flowers(pg, dict(x=0, y=max(0, int(y0)), width=int(w), height=max(4, int(y1 - y0))))
             # the light snowfall is easiest to see against the sky
             sky = dict(x=10, y=40, width=370, height=75) if c.mobile else dict(x=20, y=80, width=560, height=50)
             moving[season] = moving_pixels(pg, sky, n=5)
@@ -1345,6 +1346,8 @@ def winter(pw, chk, device):
     chk("in December the lawn stays green", white["winter"] < 0.03, str(white))
     chk("the rest of the year the grass is green too", white["none"] < 0.03, str(white))
     chk("in December the hedges behind the lawn carry snow", hedge["winter"] > hedge["none"] + 0.04, str(hedge))
+    chk("the rest of the year red and orange flowers bloom in the hedges", flowers["none"] > 0.004, str(flowers))
+    chk("in December the hedges carry no flowers between the snow (Vera: no flowers in snow)", flowers["winter"] < flowers["none"] * 0.15, str(flowers))
     chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
 
 
