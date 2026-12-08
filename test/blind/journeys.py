@@ -536,7 +536,7 @@ def chat_and_panels(pw, chk, device):
         chk("the CHAT button opens the window with the message", wait_seen(pg, pg.locator("#chatList").get_by_text("hello from the blind test"), 4000) and seen(pg.get_by_text("Chat", exact=True)))
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
-        c.press(c.btn("?")); pg.wait_for_timeout(800)
+        c.press(c.btn("Help")); pg.wait_for_timeout(800)
         chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("How it works|Help", re.I))))
         for n in ["Got it", "Close", "×"]:
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
@@ -999,7 +999,7 @@ def safety(pw, chk, device):
         chk("send: you get an answer (sent, or try again later)", done, pg.locator("#repDone").inner_text() if done else "")
         chk("Troll is blocked and their message is gone", pg.evaluate("()=>window.__blocked('troll-x')") and pg.locator("#chatList .cm", has_text="Troll").count() == 0)
         c.press(pg.locator("#repNo"))
-        c.press(pg.get_by_role("button", name="?")); pg.wait_for_timeout(400)
+        c.press(pg.get_by_role("button", name="Help")); pg.wait_for_timeout(400)
         row = pg.locator("#hBlk .hblkr", has_text="Troll")
         chk("Help lists the players you blocked", seen(row))
         if seen(row):
@@ -1428,7 +1428,7 @@ def password_login(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + uid("pw")); box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
-        c.press(pg.get_by_role("button", name="?")); pg.wait_for_timeout(600)
+        c.press(pg.get_by_role("button", name="Help")); pg.wait_for_timeout(600)
         chk("Help has Sign out and nothing about passwords", wait_seen(pg, c.btn("Sign out"), 3000) and c.btn("Set password").count() == 0
             and "password" not in pg.locator("#help").inner_text().lower())
         pg.goto(BASE + "?u=out")
@@ -1554,7 +1554,7 @@ def signals(pw, chk, device):
         c.point(*( (200, 600) if c.mobile else (700, 600) ))
         chk("walking counts 'walked'", wait_text_fn(pg, lambda: "move" in fn(), 8000), str(fn()))
         pg.evaluate("()=>{window.__playStats={votes:{r1:{pets:3,cinema:1}}}}")
-        c.press(c.btn("?")); c.press(c.btn("Suggest a feature"))
+        c.press(c.btn("Help")); c.press(c.btn("Suggest a feature"))
         opts = pg.locator(".vopt")
         chk("the Ideas panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
         c.press(opts.nth(1))
@@ -1596,7 +1596,7 @@ def portal(pw, chk, device):
         cl = calls()
         chk("the portal hears: loading done, play started", "loadingStop" in cl and "gameplayStart" in cl, str(cl))
         chk("nothing that needs other players: no Friends, no chat, no who-is-here", not seen(c.btn("Friends")) and not seen(pg.locator("#chatbar")) and not seen(pg.locator("#chatBtn")) and not seen(pg.locator("#live")))
-        c.press(c.btn("?"))
+        c.press(c.btn("Help"))
         chk("a panel is a break: the portal hears play stopped", wait_text_fn(pg, lambda: calls()[-1] == "gameplayStop", 4000), str(calls()[-4:]))
         chk("no sign-out and no writing to the keeper in the portal", not seen(c.btn("Sign out")) and not seen(c.btn("Write to the garden keeper")))
         pg.keyboard.press("Escape"); c.press(c.btn("Got it")) if seen(c.btn("Got it")) else None

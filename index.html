@@ -1693,6 +1693,13 @@ body.incafe .bub::after{background-image:url('data:image/svg+xml;base64,PHN2ZyB4
 /* in the café the bubbles are quieter (Sisi, 8 Dec 2026): smaller type, a thinner frame, narrower */
 body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-width:7px;line-height:1.15;padding:0 2px}
 @media (max-width:560px){body.incafe .bub{font-size:10px;max-width:108px}}
+/* the top-right buttons are little drawn stickers (Sisi, 8 Dec 2026: no grey boxes), like the map */
+.hud .btn.hst,.hud .btn.hst.ico{width:36px;height:36px;min-height:0;padding:0;margin:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;background-position:center;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));color:transparent;transition:transform .12s}
+.hud .btn.hst:hover{transform:translateY(-2px)}.hud .btn.hst:active{transform:translateY(1px)}
+.hud .btn.hst[hidden]{display:none}
+.frw{gap:6px}.hud.r{gap:6px;align-items:center}
+#bMusic.hst.off{opacity:1;filter:grayscale(1) opacity(.55) drop-shadow(2px 2px 0 rgba(42,36,48,.28));text-decoration:none}
+@media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:32px;height:32px;background-size:36px 36px}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -1708,7 +1715,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 
 <div class="hud l"><div class="chip" id="mood" hidden><span class="h">♥</span> <span id="moodTxt"></span></div><button class="btn dark" id="bHome" hidden>← Home</button><button type="button" id="live" class="live" aria-label="Who is here">···</button><button type="button" id="coins" class="coinp" aria-label="Coins and shop"><i class="ci"></i><span id="coinN">0</span></button><div class="potc" id="potC" role="timer" hidden><canvas id="potCI" width="7" height="10"></canvas><span id="potCT"></span></div></div>
 <div class="coinpop" id="coinPop" aria-hidden="true"></div>
-<div class="hud r"><span class="frw"><button class="btn ico" id="bGardens" aria-label="Friends" title="Friends"><svg viewBox="0 0 13 11" width="26" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" opacity=".55"/><rect x="9" y="0" width="1" height="1" opacity=".55"/><rect x="10" y="0" width="1" height="1" opacity=".55"/><rect x="7" y="1" width="1" height="1" opacity=".55"/><rect x="8" y="1" width="1" height="1" opacity=".55"/><rect x="9" y="1" width="1" height="1" opacity=".55"/><rect x="10" y="1" width="1" height="1" opacity=".55"/><rect x="11" y="1" width="1" height="1" opacity=".55"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1" opacity=".55"/><rect x="8" y="2" width="1" height="1" opacity=".55"/><rect x="9" y="2" width="1" height="1" opacity=".55"/><rect x="10" y="2" width="1" height="1" opacity=".55"/><rect x="11" y="2" width="1" height="1" opacity=".55"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1" opacity=".55"/><rect x="9" y="3" width="1" height="1" opacity=".55"/><rect x="10" y="3" width="1" height="1" opacity=".55"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1" opacity=".55"/><rect x="9" y="5" width="1" height="1" opacity=".55"/><rect x="10" y="5" width="1" height="1" opacity=".55"/><rect x="11" y="5" width="1" height="1" opacity=".55"/><rect x="12" y="5" width="1" height="1" opacity=".55"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1" opacity=".55"/><rect x="8" y="6" width="1" height="1" opacity=".55"/><rect x="9" y="6" width="1" height="1" opacity=".55"/><rect x="10" y="6" width="1" height="1" opacity=".55"/><rect x="11" y="6" width="1" height="1" opacity=".55"/><rect x="12" y="6" width="1" height="1" opacity=".55"/><rect x="6" y="7" width="1" height="1" opacity=".55"/><rect x="7" y="7" width="1" height="1" opacity=".55"/><rect x="8" y="7" width="1" height="1" opacity=".55"/><rect x="9" y="7" width="1" height="1" opacity=".55"/><rect x="10" y="7" width="1" height="1" opacity=".55"/><rect x="11" y="7" width="1" height="1" opacity=".55"/><rect x="12" y="7" width="1" height="1" opacity=".55"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1" opacity=".55"/><rect x="10" y="8" width="1" height="1" opacity=".55"/><rect x="11" y="8" width="1" height="1" opacity=".55"/><rect x="12" y="8" width="1" height="1" opacity=".55"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1" opacity=".55"/><rect x="11" y="9" width="1" height="1" opacity=".55"/><rect x="12" y="9" width="1" height="1" opacity=".55"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1" opacity=".55"/><rect x="11" y="10" width="1" height="1" opacity=".55"/><rect x="12" y="10" width="1" height="1" opacity=".55"/></svg></button><button class="btn ico" id="bAdd" aria-label="Add" title="Add a project or skill">+</button></span><button class="btn" id="bJump" hidden>Skills ↓</button><button class="btn" id="bMusic" type="button">♪</button><button class="btn" id="bHelp">?</button></div>
+<div class="hud r"><span class="frw"><button class="btn ico" id="bGardens" aria-label="Friends" title="Friends"><svg viewBox="0 0 13 11" width="26" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" opacity=".55"/><rect x="9" y="0" width="1" height="1" opacity=".55"/><rect x="10" y="0" width="1" height="1" opacity=".55"/><rect x="7" y="1" width="1" height="1" opacity=".55"/><rect x="8" y="1" width="1" height="1" opacity=".55"/><rect x="9" y="1" width="1" height="1" opacity=".55"/><rect x="10" y="1" width="1" height="1" opacity=".55"/><rect x="11" y="1" width="1" height="1" opacity=".55"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1" opacity=".55"/><rect x="8" y="2" width="1" height="1" opacity=".55"/><rect x="9" y="2" width="1" height="1" opacity=".55"/><rect x="10" y="2" width="1" height="1" opacity=".55"/><rect x="11" y="2" width="1" height="1" opacity=".55"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1" opacity=".55"/><rect x="9" y="3" width="1" height="1" opacity=".55"/><rect x="10" y="3" width="1" height="1" opacity=".55"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1" opacity=".55"/><rect x="9" y="5" width="1" height="1" opacity=".55"/><rect x="10" y="5" width="1" height="1" opacity=".55"/><rect x="11" y="5" width="1" height="1" opacity=".55"/><rect x="12" y="5" width="1" height="1" opacity=".55"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1" opacity=".55"/><rect x="8" y="6" width="1" height="1" opacity=".55"/><rect x="9" y="6" width="1" height="1" opacity=".55"/><rect x="10" y="6" width="1" height="1" opacity=".55"/><rect x="11" y="6" width="1" height="1" opacity=".55"/><rect x="12" y="6" width="1" height="1" opacity=".55"/><rect x="6" y="7" width="1" height="1" opacity=".55"/><rect x="7" y="7" width="1" height="1" opacity=".55"/><rect x="8" y="7" width="1" height="1" opacity=".55"/><rect x="9" y="7" width="1" height="1" opacity=".55"/><rect x="10" y="7" width="1" height="1" opacity=".55"/><rect x="11" y="7" width="1" height="1" opacity=".55"/><rect x="12" y="7" width="1" height="1" opacity=".55"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1" opacity=".55"/><rect x="10" y="8" width="1" height="1" opacity=".55"/><rect x="11" y="8" width="1" height="1" opacity=".55"/><rect x="12" y="8" width="1" height="1" opacity=".55"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1" opacity=".55"/><rect x="11" y="9" width="1" height="1" opacity=".55"/><rect x="12" y="9" width="1" height="1" opacity=".55"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1" opacity=".55"/><rect x="11" y="10" width="1" height="1" opacity=".55"/><rect x="12" y="10" width="1" height="1" opacity=".55"/></svg></button><button class="btn ico" id="bAdd" aria-label="Add" title="Add a project or skill">+</button></span><button class="btn" id="bJump" hidden>Skills ↓</button><button class="btn" id="bMusic" type="button">♪</button><button class="btn" id="bHelp" aria-label="Help" title="Help">?</button></div>
 <div class="banner" id="banner" hidden></div>
 <div class="toast" id="toast" hidden></div>
 <div id="foHud" hidden role="timer"><div class="fot" id="foT"><b id="foTime"></b><span id="foLbl"></span></div><div class="fom" id="foMsg"></div><div class="fob" id="foBtns"></div></div>
@@ -2421,7 +2428,7 @@ let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
 // the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW+26,h:CF_TB+26,top:56,bot:112,cover:true};return {w:CW,h:CH,top:0,bot:0};}
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW+16,h:CF_TB+16,top:56,bot:innerWidth<=560?64:112};return {w:CW,h:CH,top:0,bot:0};}   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -5320,7 +5327,7 @@ function cafeUpdate(dt,t){
 let cfCam=null,cfCamHome=false,cfMeTap=null;
 const CF_VIEW={x0:-40,x1:CFW+40,y0:-36,y1:CF_TB+44};   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
-  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=V.x1-V.x0,fy=avail>=V.y1-V.y0;   // more than fits: the café sits in the middle
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+4,fy=avail>=CF_TB-8;   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
@@ -6327,10 +6334,7 @@ function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#3f6a46');R(x0+2,90,x1-x0-4,1,'#4f8a5a');
   for(let x=x0+6;x<x1-8;x+=22){R(x,93,18,14,'#4f7a5a');R(x,93,18,1,'#6f9e7a');R(x+17,93,1,14,'#2f5238');R(x,106,18,1,'#2f5238');}   // raised panels
   R(x0+2,108,x1-x0-4,2,'#2f5238');R(x0+2,110,x1-x0-4,1,'#c8a050');   // a brass foot rail
-  // CAFE IDA on a cream board in the middle
-  const bx=Math.round((x0+x1)/2)-22;R(bx,95,44,9,CF_INK);R(bx+1,96,42,7,'#efe0c0');
-  {const F={C:['###','#..','#..','#..','###'],A:['.#.','#.#','###','#.#','#.#'],F:['###','#..','##.','#..','#..'],E:['###','#..','##.','#..','###'],I:['#','#','#','#','#'],D:['##.','#.#','#.#','#.#','##.']};
-   let cx=bx+4;for(const ch of 'CAFE IDA'){if(ch===' '){cx+=3;continue;}const f=F[ch];f.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')R(cx+x,97+y,1,1,'#3f6a46');}));cx+=f[0].length+1;}}
+  // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine: a curved glass case with three shelves of cakes
   const vx=x0+4,vy=56;R(vx,vy,40,30,CF_INK);R(vx+1,vy+1,38,22,'#e6f4f8');R(vx+1,vy+1,38,2,'#ffffff');R(vx+1,vy+11,38,1,'#c9d4dc');
   R(vx+3,vy+5,10,5,'#fffdf7');R(vx+3,vy+5,10,1,'#f3efe6');R(vx+5,vy+7,2,2,'#e8a0b0');R(vx+9,vy+7,2,2,'#e8a0b0');   // a roll cake
@@ -18813,6 +18817,34 @@ function drawHouseLight(t,nt){
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(zoomWhere())e.preventDefault();},{passive:false}));
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
  window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}
+
+/* ================= the top-right buttons as little pixel stickers ================= */
+// Sisi, 8 Dec 2026: the grey boxes ("ugly, doesn't fit the rest of the game"): each button is a small drawn sticker like the
+// map at the bottom right, no box, an ink outline traced around the drawing and a hard shadow. 2 CSS px per art pixel.
+function hudSticker(draw){const n=18,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
+  const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,w,h);};draw(P);
+  const d=x.getImageData(0,0,n,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&a[(j*n+i)*4+3]>0,ink=[];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
+  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));return c.toDataURL();}
+const HUD_ART={
+  bGardens:P=>{   // two friends, one a little behind the other
+    P(9,0,4,1,'#3a2a26');P(8,1,6,4,'#3a2a26');P(9,3,4,4,'#e9b48a');P(8,3,1,2,'#3a2a26');P(13,3,1,2,'#3a2a26');P(10,4,1,1,'#2a2430');P(12,4,1,1,'#2a2430');
+    P(10,7,2,1,'#e9b48a');P(8,8,6,6,'#e8768c');P(9,8,1,1,'#f4a7b9');
+    P(1,4,7,3,'#c9803a');P(1,6,1,3,'#c9803a');P(7,6,1,3,'#c9803a');P(2,6,5,4,'#f5cfa8');P(2,5,2,1,'#e0a060');P(3,7,1,1,'#2a2430');P(5,7,1,1,'#2a2430');P(2,8,1,1,'#f4a7b9');P(6,8,1,1,'#f4a7b9');
+    P(4,10,1,1,'#f5cfa8');P(1,11,7,4,'#6bb35c');P(2,11,1,1,'#8fd17c');},
+  bAdd:P=>{   // a sprout in its pot, with a sparkle
+    P(3,10,10,2,'#d97f48');P(5,10,6,1,'#6b4a2e');P(4,12,8,3,'#c66a3a');P(5,12,1,2,'#d98a5a');
+    P(7,5,1,5,'#3c8a3a');P(4,5,3,2,'#6bb35c');P(4,5,1,1,'#8fd17c');P(8,3,3,2,'#6bb35c');P(10,3,1,1,'#8fd17c');
+    P(13,0,1,3,'#f2c94c');P(12,1,3,1,'#f2c94c');},
+  bMusic:P=>{   // two notes
+    P(1,10,4,3,'#e8506c');P(8,8,4,3,'#e8506c');P(2,10,1,1,'#ffb3c4');P(9,8,1,1,'#ffb3c4');
+    P(4,3,1,8,'#e8506c');P(11,1,1,8,'#e8506c');P(4,3,4,2,'#e8506c');P(8,2,4,2,'#e8506c');P(5,3,2,1,'#ff8fa6');},
+  bHelp:P=>{   // a little wooden sign with a question mark
+    P(0,1,14,8,'#b07a4a');P(0,1,14,1,'#c9925e');P(2,7,3,1,'#9a6a3e');P(9,3,3,1,'#9a6a3e');P(6,9,2,5,'#7a4f33');P(4,14,6,1,'#6bb35c');
+    const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
+(function(){const css=document.createElement('style');let t='';
+  for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');b.textContent='';t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  css.textContent=t;document.head.appendChild(css);})();
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -19506,7 +19538,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796740345"></script>
+<script src="config.js?v=1796742360"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19582,7 +19614,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 15:32';
+  const BUILD = '08.12. 16:06';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20391,7 +20423,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 15:32';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 16:06';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

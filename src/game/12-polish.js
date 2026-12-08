@@ -86,3 +86,31 @@ function drawHouseLight(t,nt){
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(zoomWhere())e.preventDefault();},{passive:false}));
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
  window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}
+
+/* ================= the top-right buttons as little pixel stickers ================= */
+// Sisi, 8 Dec 2026: the grey boxes ("ugly, doesn't fit the rest of the game"): each button is a small drawn sticker like the
+// map at the bottom right, no box, an ink outline traced around the drawing and a hard shadow. 2 CSS px per art pixel.
+function hudSticker(draw){const n=18,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
+  const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,w,h);};draw(P);
+  const d=x.getImageData(0,0,n,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&a[(j*n+i)*4+3]>0,ink=[];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
+  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));return c.toDataURL();}
+const HUD_ART={
+  bGardens:P=>{   // two friends, one a little behind the other
+    P(9,0,4,1,'#3a2a26');P(8,1,6,4,'#3a2a26');P(9,3,4,4,'#e9b48a');P(8,3,1,2,'#3a2a26');P(13,3,1,2,'#3a2a26');P(10,4,1,1,'#2a2430');P(12,4,1,1,'#2a2430');
+    P(10,7,2,1,'#e9b48a');P(8,8,6,6,'#e8768c');P(9,8,1,1,'#f4a7b9');
+    P(1,4,7,3,'#c9803a');P(1,6,1,3,'#c9803a');P(7,6,1,3,'#c9803a');P(2,6,5,4,'#f5cfa8');P(2,5,2,1,'#e0a060');P(3,7,1,1,'#2a2430');P(5,7,1,1,'#2a2430');P(2,8,1,1,'#f4a7b9');P(6,8,1,1,'#f4a7b9');
+    P(4,10,1,1,'#f5cfa8');P(1,11,7,4,'#6bb35c');P(2,11,1,1,'#8fd17c');},
+  bAdd:P=>{   // a sprout in its pot, with a sparkle
+    P(3,10,10,2,'#d97f48');P(5,10,6,1,'#6b4a2e');P(4,12,8,3,'#c66a3a');P(5,12,1,2,'#d98a5a');
+    P(7,5,1,5,'#3c8a3a');P(4,5,3,2,'#6bb35c');P(4,5,1,1,'#8fd17c');P(8,3,3,2,'#6bb35c');P(10,3,1,1,'#8fd17c');
+    P(13,0,1,3,'#f2c94c');P(12,1,3,1,'#f2c94c');},
+  bMusic:P=>{   // two notes
+    P(1,10,4,3,'#e8506c');P(8,8,4,3,'#e8506c');P(2,10,1,1,'#ffb3c4');P(9,8,1,1,'#ffb3c4');
+    P(4,3,1,8,'#e8506c');P(11,1,1,8,'#e8506c');P(4,3,4,2,'#e8506c');P(8,2,4,2,'#e8506c');P(5,3,2,1,'#ff8fa6');},
+  bHelp:P=>{   // a little wooden sign with a question mark
+    P(0,1,14,8,'#b07a4a');P(0,1,14,1,'#c9925e');P(2,7,3,1,'#9a6a3e');P(9,3,3,1,'#9a6a3e');P(6,9,2,5,'#7a4f33');P(4,14,6,1,'#6bb35c');
+    const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
+(function(){const css=document.createElement('style');let t='';
+  for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');b.textContent='';t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  css.textContent=t;document.head.appendChild(css);})();

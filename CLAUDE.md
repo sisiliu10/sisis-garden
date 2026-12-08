@@ -70,9 +70,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   bentwood chairs at the two round tables (7-10), three different plants (Gerald is the fig), uneven flower boxes. Outside the
   door (`CF_DX`=60) the terrace (11-12) and beside it a little overgrown garden: rose arch, stepping stones, bird bath, rose
   bushes, a hidden bench you can sit on (seat 13, kind 'gbench'). The bay, the wing, the window seat bench and the town
-  (`cafeTown`, kept in the code) are gone from view. Camera and look on phones (Sisi, 8 Dec 2026): it starts one whole step further
-  out than filling the screen (`resize`, coarse pointer only), pinch zooms in and out (out until the whole room fits, then it
-  sits in the middle), the view keeps you in the middle and glides after you, in step with you (`cfCam`, `cafeCamTick`,
+  (`cafeTown`, kept in the code) are gone from view. Camera (Sisi, 8 Dec 2026 afternoon: "make the view like the main garden"): the whole room shows, still, on laptop and phone
+  (`sceneBox` fits, no cover); pinch zooms in (then it follows you), the view keeps you in the middle and glides after you, in step with you (`cfCam`, `cafeCamTick`,
   `cafeOrigin`: the offset from you is rounded on its own, so you never shake by a pixel; same in garden and forest). Around the room a deep green with a
   quiet pixel pattern instead of black; inside, `body.incafe` turns the HUD into dark walnut signs with cream text.
   Later on 8 Dec (Sisi: "a small living world, not a game board with controls around it"): around the room the garden runs out
@@ -184,7 +183,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 
 ## Design rules (from Sisi, keep them)
 - All game text is in English (UI, quiz bank, thought experiments, AI prompts). Commit messages stay German.
-- HUD (Sisi, 8 Dec 2026): Friends and Add are one small icon chip (`.frw`, `#bGardens` people icon, `#bAdd` "+"); the
+- HUD (Sisi, 8 Dec 2026): the top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers like the map, no boxes
+  (`HUD_ART` in `12-polish.js`, class `.hst`; tests find them by their aria-label, e.g. "Help"); the
   online chip never says "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn` shows the
   field), one row of buttons at the bottom, the map smaller (2 px per map pixel, no label).
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).

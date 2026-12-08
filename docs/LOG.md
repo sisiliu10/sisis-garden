@@ -1355,3 +1355,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (afternoon): calmer view, no wood around the café
 - Sisi: it flickers everywhere, the view following you is bumpy, zoomed out the café shows forest everywhere, "do what is most user friendly". The view and you were rounded to whole pixels separately, so you shook by a pixel against the world while walking (garden, forest, café): now the view's offset from you is rounded on its own and both move on the same pixels. In the café the view keeps you in the middle and glides after you (no calm middle zone), and stops at a strip of lawn round the house (`CF_VIEW` ±40). The wood around the café is gone: lawn, bushes, a few single trees.
+
+## 8 Dec 2026 (16:00): café view like the garden, sticker buttons
+- Sisi: on the laptop the café was far too close, she doesn't want the view following her: "make the view like the main garden"; the top-right buttons look ugly; the CAFE IDA board on the counter goes. Now the whole café shows, still, on laptop and phone (pinch in: it follows you). Friends, Add, Music and Help are drawn pixel stickers (two friends, a sprout in a pot, two notes, a wooden sign) with an ink outline and shadow like the map; tests use the aria-label "Help". The counter's name board is gone.

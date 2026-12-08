@@ -200,7 +200,7 @@ function cafeUpdate(dt,t){
 let cfCam=null,cfCamHome=false,cfMeTap=null;
 const CF_VIEW={x0:-40,x1:CFW+40,y0:-36,y1:CF_TB+44};   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);   // on a phone only one low row of buttons at the bottom
-  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=V.x1-V.x0,fy=avail>=V.y1-V.y0;   // more than fits: the café sits in the middle
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW+4,fy=avail>=CF_TB-8;   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}

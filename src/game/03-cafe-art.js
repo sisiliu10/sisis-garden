@@ -109,10 +109,7 @@ function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#3f6a46');R(x0+2,90,x1-x0-4,1,'#4f8a5a');
   for(let x=x0+6;x<x1-8;x+=22){R(x,93,18,14,'#4f7a5a');R(x,93,18,1,'#6f9e7a');R(x+17,93,1,14,'#2f5238');R(x,106,18,1,'#2f5238');}   // raised panels
   R(x0+2,108,x1-x0-4,2,'#2f5238');R(x0+2,110,x1-x0-4,1,'#c8a050');   // a brass foot rail
-  // CAFE IDA on a cream board in the middle
-  const bx=Math.round((x0+x1)/2)-22;R(bx,95,44,9,CF_INK);R(bx+1,96,42,7,'#efe0c0');
-  {const F={C:['###','#..','#..','#..','###'],A:['.#.','#.#','###','#.#','#.#'],F:['###','#..','##.','#..','#..'],E:['###','#..','##.','#..','###'],I:['#','#','#','#','#'],D:['##.','#.#','#.#','#.#','##.']};
-   let cx=bx+4;for(const ch of 'CAFE IDA'){if(ch===' '){cx+=3;continue;}const f=F[ch];f.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')R(cx+x,97+y,1,1,'#3f6a46');}));cx+=f[0].length+1;}}
+  // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine: a curved glass case with three shelves of cakes
   const vx=x0+4,vy=56;R(vx,vy,40,30,CF_INK);R(vx+1,vy+1,38,22,'#e6f4f8');R(vx+1,vy+1,38,2,'#ffffff');R(vx+1,vy+11,38,1,'#c9d4dc');
   R(vx+3,vy+5,10,5,'#fffdf7');R(vx+3,vy+5,10,1,'#f3efe6');R(vx+5,vy+7,2,2,'#e8a0b0');R(vx+9,vy+7,2,2,'#e8a0b0');   // a roll cake
