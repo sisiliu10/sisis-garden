@@ -114,7 +114,9 @@ function townBubbles(items,place){const now=performance.now(),slot=Math.floor(to
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
     if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
     if(t)items.push({id:'res-'+st.R.k,x:st.x,y:st.seat!==undefined?st.y-6:st.y,t,lift:9});});}   // above their name tag
-function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
+// names only when you come near, or while they speak (Sisi, 8 Dec 2026: labels quieter, NPC names on approach)
+function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
+  .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
 window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
