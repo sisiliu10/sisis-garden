@@ -1288,3 +1288,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (morning): sharp on zoomed iPhones
 - Sisi's iPhone screenshot looked soft: the game pixels were about 0.9x the expected size while HTML stayed crisp, so Safari's page zoom ("aA", 85-90%) was on. iOS Safari keeps devicePixelRatio at 3 under page zoom, so the canvas was resampled. `realDpr()` in `01-core.js` takes the true zoom from the screen width on iPhones (portrait) and every size uses it: one canvas pixel = one screen pixel again.
+
+## 8 Dec 2026 (morning): treats, Ida's wiping
+- Built: hold something from Ida's menu and tap a resident in the café: they get it and hold it. Each has a favourite (Marta pain au chocolat, Otto americano, Pia banana bread, Leon espresso) and a line for it. They remember on this device (count, last thing, day: `garden-town-<uid>`) and thank you again the next day; after three treats they greet you as a regular. Players can treat each other too: presence carries what you hold (`cu`) and a gift for a few seconds (`gf`: to whom, what, which time); the other game puts it in their hands, and Ida says who it's from. Nothing is stored on the server.
+- Ida's wiping (Sisi: "a rectangle moving to and fro"): she stands right behind the table, the top hides her legs, her right arm reaches to the cloth and goes round in small circles, with a wet shine behind it.
+- The iPhone zoom fix only changes on a real Safari zoom step (no rescaling from a sliding toolbar). Sisi says the flicker was there before: still open, waiting for when and where it happens.

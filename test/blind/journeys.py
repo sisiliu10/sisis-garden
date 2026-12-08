@@ -1739,7 +1739,27 @@ def cafe_menu(pw, chk, device):
         c.close()
 
 
+def cafe_gift(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(16)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        chk("Marta sits in the café in the afternoon", any(r["k"] == "marta" and r["place"] == "cafe" for r in pg.evaluate("()=>window.__town()")))
+        pg.evaluate("()=>window.__cafeCoins(10)")
+        c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); pg.wait_for_timeout(1100)
+        c.press(pg.locator("#cfmM .cfmi", has_text="Pain au chocolat"))
+        chk("the treat is in your hands", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") == "pain au chocolat", 9000))
+        c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
+        chk("tapping Marta gives it to her, her favourite", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") is None and "pastry" in (pg.evaluate("()=>window.__townSays()").get("marta") or "").lower(), 4000),
+            str(pg.evaluate("()=>window.__townSays()")))
+        g = pg.evaluate("()=>window.__townGifts()").get("marta") or {}
+        chk("she remembers it", g.get("n") == 1 and g.get("i") == "pain au chocolat", str(g))
+    finally:
+        c.close()
+
+
 JOURNEYS += [
+    ("D cafe gift", cafe_gift, DESKTOP),
+    ("P cafe gift", cafe_gift, PHONE),
     ("D town", town, DESKTOP),
     ("P town", town, PHONE),
     ("D cafe menu", cafe_menu, DESKTOP),

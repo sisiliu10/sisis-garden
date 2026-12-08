@@ -268,8 +268,13 @@ let lastRemoteCheck=Date.now();
 // (85%, 90%, 115% ...): the page is then laid out wider or narrower than the screen and the canvas got resampled, soft
 // (Sisi, 8 Dec 2026: "unscharf"). The screen's own width tells the true zoom.
 const IOS_DEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// Only Safari's own zoom steps count, and the value only changes on a real step: a toolbar sliding in or out, or a stray
+// pixel of width, must never make the picture rescale (Sisi, 8 Dec 2026: "flackert").
+const IOS_ZOOMS=[.5,.75,.85,.9,1.15,1.25,1.5,1.75,2];let iosZ=1,iosZW=0;
 function realDpr(){const d=devicePixelRatio||1;if(!IOS_DEV||!screen.width||innerHeight<innerWidth)return d;
-  const z=Math.min(screen.width,screen.height)/innerWidth;return Math.abs(z-1)>.02&&z>.4&&z<2.5?d*z:d;}
+  const w=Math.round(innerWidth);if(w!==iosZW){iosZW=w;const z=Math.min(screen.width,screen.height)/innerWidth;
+    const near=IOS_ZOOMS.find(q=>Math.abs(z-q)<.015);if(near)iosZ=near;else if(Math.abs(z-1)<.03)iosZ=1;}
+  return d*iosZ;}
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 // HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
 // coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the

@@ -78,9 +78,37 @@ function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=
 let townSays={};
 function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}
 function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
-function townTap(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;
-    if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2){const n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}}
-  return false;}
+function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
+function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
+  const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
+  // the first tap of a visit after you gave them something: they remember it
+  if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}
+  else townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));
+  townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}
+/* ---- treats (Sisi, 8 Dec 2026: real verbs): hold something from Ida's menu and tap a resident in the café, and they get it.
+   Each has a favourite; they remember what you gave them (on this device only: counts, the last thing and the day), and
+   say so the next time you meet. Nothing goes anywhere. ---- */
+const TOWN_FAV={marta:'pain au chocolat',otto:'americano',pia:'banana bread',leon:'espresso'};
+const TOWN_THANKS={
+  marta:{fav:["Someone else's pastry! Oh, you know me.","A pain au chocolat. Ida's are almost as good as mine."],any:["For me? You're a dear.","How kind. I'll have it with my cake."]},
+  otto:{fav:["Black. No fuss. You understand me.","An americano. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
+  pia:{fav:["Banana bread!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
+  leon:{fav:["An espresso. Number five. You get me.","You're my first fan, you know that?"],any:["Thanks! Coffee is coffee.","For me? I'll write you a song."]}};
+let townMemo=null;const townHolds={};
+function townDayKey(){return new Date().toISOString().slice(0,10);}
+function townMemAll(){if(!townMemo){try{townMemo=JSON.parse(localStorage.getItem('garden-town-'+(myId||'me')))||{};}catch(e){townMemo={};}if(typeof townMemo!=='object'||!townMemo)townMemo={};}return townMemo;}
+function townMem(k){const a=townMemAll();const m=a[k];return m&&typeof m==='object'?m:(a[k]={n:0});}
+function townMemSave(){try{localStorage.setItem('garden-town-'+(myId||'me'),JSON.stringify(townMemAll()));}catch(e){}}
+function townNm(){return ((me().name||'').trim().split(/\s+/)[0]||'').slice(0,14);}
+function townThanksAgain(k,m){const nm=townNm(),it=cfName(m.i||'');
+  if(m.n>=3)return {marta:'There you are'+(nm?', '+nm:'')+'. My favourite customer.',otto:'Hm. '+(nm||'You')+'. Sit, if you like.',pia:(nm||'Hey')+'! You came back! Gustav says hi!',leon:'My number one fan'+(nm?', '+nm:'')+'!'}[k];
+  return 'Thanks again for the '+it+(nm?', '+nm:'')+'.';}
+function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k][fav?'fav':'any'],m=townMem(k);
+  m.n=(m.n||0)+1;m.i=item;m.d=townDayKey();m.said=0;townMemSave();
+  townHolds[k]={i:item,until:performance.now()+CF_KEEP};
+  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}return fav;}
+function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
+window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
     if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
@@ -88,6 +116,7 @@ function townBubbles(items,place){const now=performance.now(),slot=Math.floor(to
 function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
+window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
 window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;
   return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
 window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));

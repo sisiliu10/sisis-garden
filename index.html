@@ -2272,8 +2272,13 @@ let lastRemoteCheck=Date.now();
 // (85%, 90%, 115% ...): the page is then laid out wider or narrower than the screen and the canvas got resampled, soft
 // (Sisi, 8 Dec 2026: "unscharf"). The screen's own width tells the true zoom.
 const IOS_DEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// Only Safari's own zoom steps count, and the value only changes on a real step: a toolbar sliding in or out, or a stray
+// pixel of width, must never make the picture rescale (Sisi, 8 Dec 2026: "flackert").
+const IOS_ZOOMS=[.5,.75,.85,.9,1.15,1.25,1.5,1.75,2];let iosZ=1,iosZW=0;
 function realDpr(){const d=devicePixelRatio||1;if(!IOS_DEV||!screen.width||innerHeight<innerWidth)return d;
-  const z=Math.min(screen.width,screen.height)/innerWidth;return Math.abs(z-1)>.02&&z>.4&&z<2.5?d*z:d;}
+  const w=Math.round(innerWidth);if(w!==iosZW){iosZW=w;const z=Math.min(screen.width,screen.height)/innerWidth;
+    const near=IOS_ZOOMS.find(q=>Math.abs(z-q)<.015);if(near)iosZ=near;else if(Math.abs(z-1)<.03)iosZ=1;}
+  return d*iosZ;}
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 // HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
 // coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the
@@ -5166,6 +5171,10 @@ function cGo(tx,ty,cb){
   step(0);
 }
 function cafePointer(lx,ly){
+  if(cfHeldK()){   // holding a treat: tap someone to give it to them
+    const st=townAt('cafe',lx,ly);if(st){townGive(st,cfHeld.k);cfHeld=null;cfIdaSay=null;return;}
+    const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&lx>=q.x-8&&lx<=q.x+8&&ly>=(q.cs?q.y-40:q.y-30)&&ly<=q.y+2);
+    if(p){cafeGiftTo(p);return;}}
   if(townTap('cafe',lx,ly))return;   // a resident: they say something
   if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){cafeStand();return;}cafeStand();}
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -5179,7 +5188,7 @@ function cafePointer(lx,ly){
 }
 function cafeUpdate(dt,t){
   if(av.y>CF_TB+3){exitCafe();return;}
-  cfSteam+=dt;cafeOrderTick();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
+  cfSteam+=dt;cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
@@ -5533,8 +5542,10 @@ function drawRecCrate(){const x=205,y=265;R(x-8,y-13,17,13,CF_INK);
 // Ida's day (Sisi, 7 Dec 2026: "Ida should move now and then, e.g. clean a table"): by the clock, so everyone in the café
 // sees the same: every 90 s she wipes the counter once, and once she comes out from behind it, walks to one of the
 // tables (a different one each time), wipes it and goes back.
-const IDA_TRIPS=[{to:[61,129],via:[],cloth:[61,146]},{to:[CF_LOVE[0],CF_LOVE[1]-18],via:[[110,140],[112,200]],cloth:[CF_LOVE[0],CF_LOVE[1]-11]},
-  {to:[CF_T2[0],CF_T2[1]-18],via:[[120,140]],cloth:[CF_T2[0],CF_T2[1]-11]},{to:[CF_T3[0],CF_T3[1]-18],via:[[110,140],[110,176],[CF_DX,176],[CF_DX,214]],cloth:[CF_T3[0],CF_T3[1]-11]}];
+// She stands right behind the table, the top hides her legs, and her right hand on the cloth goes round in small circles
+// (Sisi, 8 Dec 2026: a lone rectangle sliding to and fro looked odd).
+const IDA_TRIPS=[{to:[61,150],via:[]},{to:[CF_LOVE[0]+10,CF_LOVE[1]-6],via:[[110,140],[112,200]]},
+  {to:[CF_T2[0]+4,CF_T2[1]-6],via:[[120,140]]},{to:[CF_T3[0]+9,CF_T3[1]-6],via:[[110,140],[110,176],[CF_DX,176],[CF_DX,214]]}];
 const IDA_CYC=90,IDA_SP=24,IDA_WIPE=7;
 function idaPath(k){return [[CF_IDA.x,CF_IDA.y],[96,CF_IDA.y],[96,122],...IDA_TRIPS[k].via,IDA_TRIPS[k].to];}
 function idaAlong(P,d){for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);
@@ -5563,13 +5574,19 @@ function idaClock(){
   if(e<2*tw+IDA_WIPE){const p=idaAlong(P,len-(e-tw-IDA_WIPE)*IDA_SP);return at(p,p.dy>.5);}
   return home;}
 // her cloth: a little blue rag going to and fro on the counter or the table
-function idaCloth(st,t){const [cx,cy]=st.wipe==='bar'?[CF_IDA.x,87]:IDA_TRIPS[st.wipe].cloth,x=cx+Math.round(Math.sin(t*5)*5);
-  R(x-3,cy-1,7,3,CF_INK);R(x-2,cy,5,1,'#9fd4e8');R(x-2,cy-1,2,1,'#c4e6f2');}
+function idaCloth(st,t){const x=st.x,y=st.y,top=CF_LOOK.top,skin=CF_LOOK.skin;
+  const hx=x+4+Math.round(Math.sin(t*3.2)*3),hy=y-9+Math.round(Math.sin(t*6.4)*.8);
+  X.globalAlpha=.55;R(hx-4+Math.round(Math.sin(t*3.2+2.2)*2),hy+2,3,1,'#ffffff');X.globalAlpha=1;   // a wet shine behind the cloth
+  R(hx-3,hy,8,4,CF_INK);R(hx-2,hy+1,6,2,'#9fd4e8');R(hx-2,hy+1,3,1,'#c4e6f2');R(hx+3,hy+2,1,1,'#7ab8d0');   // the cloth
+  // her arm: from the shoulder down to the hand, a sleeve two pixels wide with an ink outline
+  const sx=x+3,sy=y-13,n=Math.max(Math.abs(hx-sx),Math.abs(hy-1-sy),1),P=[];
+  for(let i=0;i<=n;i++)P.push([Math.round(sx+(hx-sx)*i/n),Math.round(sy+(hy-1-sy)*i/n)]);
+  P.forEach(([a,b])=>R(a-1,b-1,4,4,CF_INK));P.forEach(([a,b],i)=>R(a,b,2,2,i<n-1?top:skin));}
 function drawIda(t,blink,st){
   st=st||idaState();const x=st.x,y=st.y,bob=st.walk?0:Math.round(Math.sin(t*1.3)*.4);
   if(st.walk||st.back){drawAvatar(g,x,y,CF_LOOK,{blink,t,shadow:st.out,frame:st.walk?[1,0,2,0][Math.floor(t*8)%4]:0,back:st.back});
     if(!st.back){R(x-3,y-12,6,7,'#f4ead8');R(x-3,y-12,6,1,'#e2d4bc');R(x-1,y-9,3,2,'#e2d4bc');}return;}
-  drawAvatar(g,x,y+bob,CF_LOOK,{blink,t,shadow:st.out,sip:idaBusy});
+  drawAvatar(g,x,y+bob,CF_LOOK,{blink,t,shadow:st.out&&st.wipe===null,sip:idaBusy||st.wipe!==null&&st.wipe!==undefined});   // wiping: idaCloth draws that arm
   // her apron, cream with a pocket
   R(x-3,y-12+bob,6,7,'#f4ead8');R(x-3,y-12+bob,6,1,'#e2d4bc');R(x-1,y-9+bob,3,2,'#e2d4bc');R(x-4,y-13+bob,1,2,'#e2d4bc');R(x+3,y-13+bob,1,2,'#e2d4bc');
   const hy=y-34+bob;
@@ -5647,9 +5664,12 @@ function renderCafe(t){
   if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
-  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
-    list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
-  town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12,true));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
+  const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null;
+  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){const sv=sitter(p.cs-1,p.look,bl),d=sv.d,k=cuK(p);
+      if(k)sv.d=()=>{d();const [x,y,kk]=CF_SEATS[p.cs-1];cfHand(k,x,kk==='bench'?67:y-4,t+p.x,true);};list.push(sv);return;}if(p.cs)return;
+    list.push({y:p.y,d:()=>{drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t});const k=cuK(p);if(k&&!p.back)cfHand(k,Math.round(p.x),Math.round(p.y),t,false);}});});
+  town.forEach(st=>{if(st.seat!==undefined){const h=townHeld(st.R.k),sv=sitter(st.seat,st.R.look,((t+st.x)%4)<.12,!h);
+      if(h){const d=sv.d;sv.d=()=>{d();const [x,y,kk]=CF_SEATS[st.seat];cfHand(h,x,kk==='bench'?67:y-4,t+st.x,true);};}list.push(sv);}else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();cafeRoof(t);
@@ -5935,7 +5955,8 @@ function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
   setTimeout(()=>{try{Sfx.pour();}catch(e){}},500);return true;}
 function cafeOrderTick(){if(!cfOrd||performance.now()<cfOrd.at)return;
   cfHeld={k:cfOrd.k,until:performance.now()+CF_KEEP};cfOrd=null;try{Sfx.paper(.3);}catch(e){}
-  const nm=(me().name||'').trim().split(/\s+/)[0];cfIda('Here you go'+(nm?', '+nm:'')+'. Enjoy.');}
+  const nm=(me().name||'').trim().split(/\s+/)[0];let tip=0;try{tip=localStorage.getItem('garden-cafe-gifttip')?0:1;localStorage.setItem('garden-cafe-gifttip','1');}catch(e){}
+  cfIda(tip?'Here you go'+(nm?', '+nm:'')+'. Or treat someone: just tap them.':'Here you go'+(nm?', '+nm:'')+'. Enjoy.',tip?6500:4500);}
 // what you hold, small: a cup, a glass, a bowl or a pastry on a plate
 const CF_ITEM={cappuccino:['c','#e5d2ae'],'flat white':['c','#d9b98a'],americano:['c','#4a2e20'],espresso:['e','#6a3a22'],'matcha latte':['g','#8bbf6a'],
   'acai bowl':['b','#5a2a5e'],'pain au chocolat':['p','#e8a84a'],'banana bread':['p','#9a6438']};
@@ -5947,9 +5968,18 @@ function cfItem(k,x,y){const [f,c]=CF_ITEM[k]||['c','#e5d2ae'];
   R(x-1,y+4,9,2,CF_INK);R(x,y+4,7,1,'#e6eef2');R(x,y+1,6,3,CF_INK);R(x+1,y+2,4,1,c);R(x+1,y+1,4,1,shade(c,.2));}
 function cfHeldK(){if(cfHeld&&performance.now()>cfHeld.until)cfHeld=null;return cfHeld&&cfHeld.k;}
 // in your hand at the side while you stand; seated it rests at your chest and comes up to your mouth now and then
-function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(!k)return;
-  if(!seated){cfItem(k,x+5,fy-15);return;}
+function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(k)cfHand(k,x,fy,t,seated);}
+function cfHand(k,x,fy,t,seated){if(!seated){cfItem(k,x+5,fy-15);return;}
   const up=(t%6)<1.2&&CF_ITEM[k][0]!=='b';cfItem(k,x+3,up?fy-19:fy-12);}
+// giving a treat to another player: your presence says "to whom, what, which time" for a few seconds; their game takes it
+// into their hands (once per gift) and Ida tells them who it's from
+let cfGift=null,cfGiftN=0;const cfGiftSeen={};
+function cfHeldIdx(){const k=cfHeldK();return k?CF_MENU.findIndex(q=>q.k===k)+1:0;}
+function cfGiftOut(){return cfGift&&cfGift.until>performance.now()?[cfGift.to,cfGift.i,cfGift.n]:null;}
+function cafeGiftTo(p){const i=cfHeldIdx();if(!i)return;cfGift={to:p.id,i,n:++cfGiftN,until:performance.now()+8000};cfHeld=null;lastPres='';
+  try{Sfx.yay();}catch(e){}cfIda('That was kind of you.',3500);}
+function cafeGiftsIn(){const mine=myPeer();livePeers().forEach(p=>{if(p.scene!=='house'||p.hr!==5||!p.gf||p.gf[0]!==mine)return;const key=p.id+':'+p.gf[2];if(cfGiftSeen[key])return;cfGiftSeen[key]=1;
+  const it=CF_MENU[p.gf[1]-1];if(!it)return;cfHeld={k:it.k,until:performance.now()+CF_KEEP};try{Sfx.paper(.3);}catch(e){}cfIda('From '+p.name+'. Enjoy.',5000);});}
 function cafeBubbles(items){if(!cfIdaSay||cfIdaSay.until<performance.now())return;const st=idaState();items.push({id:'ida',x:st.x,y:st.y,t:cfIdaSay.t});}
 function closeCafeMenu(){cfmM.classList.remove('show');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
@@ -5968,6 +5998,9 @@ function openCafeRecords(){const box=cfrM.querySelector('#cfrPick');box.textCont
 cfrM.querySelector('#cfrX').onclick=()=>cfrM.classList.remove('show');
 cfrM.addEventListener('click',e=>{if(e.target===cfrM)cfrM.classList.remove('show');});
 window.__cafeSeats=()=>CF_SEATS.map(q=>[q[0],q[1]]);
+window.__idaWipe=k=>{const T=Math.floor(Date.now()/1000/IDA_CYC);for(let c=T;c<T+40;c++){const P=idaPath(c%IDA_TRIPS.length);if(k!=='bar'&&c%IDA_TRIPS.length!==k)continue;
+  let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const at=c*IDA_CYC+(k==='bar'?23:55+len/IDA_SP+3);
+  const off=at*1000-Date.now();const n0=Date.now;Date.now=()=>n0()+off;return off;}};   // tests and screenshots: jump the clock to a wipe
 window.__cafeCoins=n=>{const w=wallet();w.n=n;saveWallet();return w.n;};
 window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.until>performance.now()?cfIdaSay.t:null,coins:wallet().n,room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
@@ -7669,7 +7702,8 @@ function sendPresence(now){
   {const r=foRun();st.fo=r?[r.end,r.d,r.end?0:Math.round(r.left),r.up?1:0]:null;} // the focus timer: only times, never what you work on
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
-  st.pt=potK()||null;   // a magic potion: one letter, friends draw it (10-potion.js)
+  st.pt=potK()||null;
+  if(scene==='house'&&hroom===5){st.cu=cfHeldIdx()||null;st.gf=cfGiftOut();}   // the café: what you hold, and a treat you just gave someone (03-cafe.js)   // a magic potion: one letter, friends draw it (10-potion.js)
   st.ap=scene==='garden'&&alpIdle()&&alpLeader().me?[Math.round(alp.x),Math.round(alp.y),alp.dir>0?1:-1,alp.moving?1:0]:null;
   const k=JSON.stringify(st); if(k===lastPres&&now-lastPresT<2500) return;
   lastPres=k; lastPresT=now; try{const pr=room.presence(st);if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
@@ -7716,7 +7750,7 @@ function livePeers(){
     const sgq=q.sg&&(q.sg.s===0||q.sg.s===1)?{s:q.sg.s,a:clamp(num(q.sg.a,0),-1.2,1.2)}:null;
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
-    out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4||q.hr===5)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,vn:q.vn===1&&q.hr===4&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,cs:Number.isInteger(q.cs)&&q.cs>=1&&q.cs<=12&&q.hr===5&&q.s==='h'?q.cs:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l),pt:typeof q.pt==='string'&&/^[gmfhw]$/.test(q.pt)?q.pt:''});
+    out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4||q.hr===5)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,vn:q.vn===1&&q.hr===4&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,cs:Number.isInteger(q.cs)&&q.cs>=1&&q.cs<=12&&q.hr===5&&q.s==='h'?q.cs:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l),pt:typeof q.pt==='string'&&/^[gmfhw]$/.test(q.pt)?q.pt:'',cu:Number.isInteger(q.cu)&&q.cu>=1&&q.cu<=CF_MENU.length&&q.hr===5&&q.s==='h'?q.cu:0,gf:Array.isArray(q.gf)&&q.gf.length===3&&typeof q.gf[0]==='string'&&q.gf[0].length<=64&&Number.isInteger(q.gf[1])&&q.gf[1]>=1&&q.gf[1]<=CF_MENU.length&&Number.isInteger(q.gf[2])&&q.hr===5&&q.s==='h'?q.gf.slice():null});
   }
   return out;
 }
@@ -15906,9 +15940,37 @@ function townDraw(st,t){const fr=st.walk?[1,0,2,0][Math.floor(t*8+st.x)%4]:0,bl=
 let townSays={};
 function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)};}
 function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
-function townTap(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;
-    if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2){const n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}}
-  return false;}
+function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
+function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
+  const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
+  // the first tap of a visit after you gave them something: they remember it
+  if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}
+  else townSay(st.R.k,townLine(st,n+Math.floor(townNow()/97)));
+  townSays[st.R.k].n=n;try{Sfx.paper(.3);}catch(e){}return true;}
+/* ---- treats (Sisi, 8 Dec 2026: real verbs): hold something from Ida's menu and tap a resident in the café, and they get it.
+   Each has a favourite; they remember what you gave them (on this device only: counts, the last thing and the day), and
+   say so the next time you meet. Nothing goes anywhere. ---- */
+const TOWN_FAV={marta:'pain au chocolat',otto:'americano',pia:'banana bread',leon:'espresso'};
+const TOWN_THANKS={
+  marta:{fav:["Someone else's pastry! Oh, you know me.","A pain au chocolat. Ida's are almost as good as mine."],any:["For me? You're a dear.","How kind. I'll have it with my cake."]},
+  otto:{fav:["Black. No fuss. You understand me.","An americano. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
+  pia:{fav:["Banana bread!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
+  leon:{fav:["An espresso. Number five. You get me.","You're my first fan, you know that?"],any:["Thanks! Coffee is coffee.","For me? I'll write you a song."]}};
+let townMemo=null;const townHolds={};
+function townDayKey(){return new Date().toISOString().slice(0,10);}
+function townMemAll(){if(!townMemo){try{townMemo=JSON.parse(localStorage.getItem('garden-town-'+(myId||'me')))||{};}catch(e){townMemo={};}if(typeof townMemo!=='object'||!townMemo)townMemo={};}return townMemo;}
+function townMem(k){const a=townMemAll();const m=a[k];return m&&typeof m==='object'?m:(a[k]={n:0});}
+function townMemSave(){try{localStorage.setItem('garden-town-'+(myId||'me'),JSON.stringify(townMemAll()));}catch(e){}}
+function townNm(){return ((me().name||'').trim().split(/\s+/)[0]||'').slice(0,14);}
+function townThanksAgain(k,m){const nm=townNm(),it=cfName(m.i||'');
+  if(m.n>=3)return {marta:'There you are'+(nm?', '+nm:'')+'. My favourite customer.',otto:'Hm. '+(nm||'You')+'. Sit, if you like.',pia:(nm||'Hey')+'! You came back! Gustav says hi!',leon:'My number one fan'+(nm?', '+nm:'')+'!'}[k];
+  return 'Thanks again for the '+it+(nm?', '+nm:'')+'.';}
+function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k][fav?'fav':'any'],m=townMem(k);
+  m.n=(m.n||0)+1;m.i=item;m.d=townDayKey();m.said=0;townMemSave();
+  townHolds[k]={i:item,until:performance.now()+CF_KEEP};
+  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}return fav;}
+function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
+window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
     if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
@@ -15916,6 +15978,7 @@ function townBubbles(items,place){const now=performance.now(),slot=Math.floor(to
 function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:st.seat!==undefined?st.y-6:st.y}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
+window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
 window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;
   return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
 window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));
@@ -18913,7 +18976,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796712027"></script>
+<script src="config.js?v=1796712520"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -18990,7 +19053,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 07:40';
+  const BUILD = '08.12. 07:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -19799,7 +19862,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 07:40';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 07:48';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -108,6 +108,10 @@ function cGo(tx,ty,cb){
   step(0);
 }
 function cafePointer(lx,ly){
+  if(cfHeldK()){   // holding a treat: tap someone to give it to them
+    const st=townAt('cafe',lx,ly);if(st){townGive(st,cfHeld.k);cfHeld=null;cfIdaSay=null;return;}
+    const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&lx>=q.x-8&&lx<=q.x+8&&ly>=(q.cs?q.y-40:q.y-30)&&ly<=q.y+2);
+    if(p){cafeGiftTo(p);return;}}
   if(townTap('cafe',lx,ly))return;   // a resident: they say something
   if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){cafeStand();return;}cafeStand();}
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
@@ -121,7 +125,7 @@ function cafePointer(lx,ly){
 }
 function cafeUpdate(dt,t){
   if(av.y>CF_TB+3){exitCafe();return;}
-  cfSteam+=dt;cafeOrderTick();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
+  cfSteam+=dt;cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
@@ -475,8 +479,10 @@ function drawRecCrate(){const x=205,y=265;R(x-8,y-13,17,13,CF_INK);
 // Ida's day (Sisi, 7 Dec 2026: "Ida should move now and then, e.g. clean a table"): by the clock, so everyone in the café
 // sees the same: every 90 s she wipes the counter once, and once she comes out from behind it, walks to one of the
 // tables (a different one each time), wipes it and goes back.
-const IDA_TRIPS=[{to:[61,129],via:[],cloth:[61,146]},{to:[CF_LOVE[0],CF_LOVE[1]-18],via:[[110,140],[112,200]],cloth:[CF_LOVE[0],CF_LOVE[1]-11]},
-  {to:[CF_T2[0],CF_T2[1]-18],via:[[120,140]],cloth:[CF_T2[0],CF_T2[1]-11]},{to:[CF_T3[0],CF_T3[1]-18],via:[[110,140],[110,176],[CF_DX,176],[CF_DX,214]],cloth:[CF_T3[0],CF_T3[1]-11]}];
+// She stands right behind the table, the top hides her legs, and her right hand on the cloth goes round in small circles
+// (Sisi, 8 Dec 2026: a lone rectangle sliding to and fro looked odd).
+const IDA_TRIPS=[{to:[61,150],via:[]},{to:[CF_LOVE[0]+10,CF_LOVE[1]-6],via:[[110,140],[112,200]]},
+  {to:[CF_T2[0]+4,CF_T2[1]-6],via:[[120,140]]},{to:[CF_T3[0]+9,CF_T3[1]-6],via:[[110,140],[110,176],[CF_DX,176],[CF_DX,214]]}];
 const IDA_CYC=90,IDA_SP=24,IDA_WIPE=7;
 function idaPath(k){return [[CF_IDA.x,CF_IDA.y],[96,CF_IDA.y],[96,122],...IDA_TRIPS[k].via,IDA_TRIPS[k].to];}
 function idaAlong(P,d){for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);
@@ -505,13 +511,19 @@ function idaClock(){
   if(e<2*tw+IDA_WIPE){const p=idaAlong(P,len-(e-tw-IDA_WIPE)*IDA_SP);return at(p,p.dy>.5);}
   return home;}
 // her cloth: a little blue rag going to and fro on the counter or the table
-function idaCloth(st,t){const [cx,cy]=st.wipe==='bar'?[CF_IDA.x,87]:IDA_TRIPS[st.wipe].cloth,x=cx+Math.round(Math.sin(t*5)*5);
-  R(x-3,cy-1,7,3,CF_INK);R(x-2,cy,5,1,'#9fd4e8');R(x-2,cy-1,2,1,'#c4e6f2');}
+function idaCloth(st,t){const x=st.x,y=st.y,top=CF_LOOK.top,skin=CF_LOOK.skin;
+  const hx=x+4+Math.round(Math.sin(t*3.2)*3),hy=y-9+Math.round(Math.sin(t*6.4)*.8);
+  X.globalAlpha=.55;R(hx-4+Math.round(Math.sin(t*3.2+2.2)*2),hy+2,3,1,'#ffffff');X.globalAlpha=1;   // a wet shine behind the cloth
+  R(hx-3,hy,8,4,CF_INK);R(hx-2,hy+1,6,2,'#9fd4e8');R(hx-2,hy+1,3,1,'#c4e6f2');R(hx+3,hy+2,1,1,'#7ab8d0');   // the cloth
+  // her arm: from the shoulder down to the hand, a sleeve two pixels wide with an ink outline
+  const sx=x+3,sy=y-13,n=Math.max(Math.abs(hx-sx),Math.abs(hy-1-sy),1),P=[];
+  for(let i=0;i<=n;i++)P.push([Math.round(sx+(hx-sx)*i/n),Math.round(sy+(hy-1-sy)*i/n)]);
+  P.forEach(([a,b])=>R(a-1,b-1,4,4,CF_INK));P.forEach(([a,b],i)=>R(a,b,2,2,i<n-1?top:skin));}
 function drawIda(t,blink,st){
   st=st||idaState();const x=st.x,y=st.y,bob=st.walk?0:Math.round(Math.sin(t*1.3)*.4);
   if(st.walk||st.back){drawAvatar(g,x,y,CF_LOOK,{blink,t,shadow:st.out,frame:st.walk?[1,0,2,0][Math.floor(t*8)%4]:0,back:st.back});
     if(!st.back){R(x-3,y-12,6,7,'#f4ead8');R(x-3,y-12,6,1,'#e2d4bc');R(x-1,y-9,3,2,'#e2d4bc');}return;}
-  drawAvatar(g,x,y+bob,CF_LOOK,{blink,t,shadow:st.out,sip:idaBusy});
+  drawAvatar(g,x,y+bob,CF_LOOK,{blink,t,shadow:st.out&&st.wipe===null,sip:idaBusy||st.wipe!==null&&st.wipe!==undefined});   // wiping: idaCloth draws that arm
   // her apron, cream with a pocket
   R(x-3,y-12+bob,6,7,'#f4ead8');R(x-3,y-12+bob,6,1,'#e2d4bc');R(x-1,y-9+bob,3,2,'#e2d4bc');R(x-4,y-13+bob,1,2,'#e2d4bc');R(x+3,y-13+bob,1,2,'#e2d4bc');
   const hy=y-34+bob;
@@ -589,9 +601,12 @@ function renderCafe(t){
   if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
-  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){list.push(sitter(p.cs-1,p.look,bl));return;}if(p.cs)return;
-    list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
-  town.forEach(st=>{if(st.seat!==undefined)list.push(sitter(st.seat,st.R.look,((t+st.x)%4)<.12,true));else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
+  const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null;
+  inC.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.cs&&p.cs-1!==cSeat){const sv=sitter(p.cs-1,p.look,bl),d=sv.d,k=cuK(p);
+      if(k)sv.d=()=>{d();const [x,y,kk]=CF_SEATS[p.cs-1];cfHand(k,x,kk==='bench'?67:y-4,t+p.x,true);};list.push(sv);return;}if(p.cs)return;
+    list.push({y:p.y,d:()=>{drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t});const k=cuK(p);if(k&&!p.back)cfHand(k,Math.round(p.x),Math.round(p.y),t,false);}});});
+  town.forEach(st=>{if(st.seat!==undefined){const h=townHeld(st.R.k),sv=sitter(st.seat,st.R.look,((t+st.x)%4)<.12,!h);
+      if(h){const d=sv.d;sv.d=()=>{d();const [x,y,kk]=CF_SEATS[st.seat];cfHand(h,x,kk==='bench'?67:y-4,t+st.x,true);};}list.push(sv);}else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();cafeRoof(t);
@@ -877,7 +892,8 @@ function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
   setTimeout(()=>{try{Sfx.pour();}catch(e){}},500);return true;}
 function cafeOrderTick(){if(!cfOrd||performance.now()<cfOrd.at)return;
   cfHeld={k:cfOrd.k,until:performance.now()+CF_KEEP};cfOrd=null;try{Sfx.paper(.3);}catch(e){}
-  const nm=(me().name||'').trim().split(/\s+/)[0];cfIda('Here you go'+(nm?', '+nm:'')+'. Enjoy.');}
+  const nm=(me().name||'').trim().split(/\s+/)[0];let tip=0;try{tip=localStorage.getItem('garden-cafe-gifttip')?0:1;localStorage.setItem('garden-cafe-gifttip','1');}catch(e){}
+  cfIda(tip?'Here you go'+(nm?', '+nm:'')+'. Or treat someone: just tap them.':'Here you go'+(nm?', '+nm:'')+'. Enjoy.',tip?6500:4500);}
 // what you hold, small: a cup, a glass, a bowl or a pastry on a plate
 const CF_ITEM={cappuccino:['c','#e5d2ae'],'flat white':['c','#d9b98a'],americano:['c','#4a2e20'],espresso:['e','#6a3a22'],'matcha latte':['g','#8bbf6a'],
   'acai bowl':['b','#5a2a5e'],'pain au chocolat':['p','#e8a84a'],'banana bread':['p','#9a6438']};
@@ -889,9 +905,18 @@ function cfItem(k,x,y){const [f,c]=CF_ITEM[k]||['c','#e5d2ae'];
   R(x-1,y+4,9,2,CF_INK);R(x,y+4,7,1,'#e6eef2');R(x,y+1,6,3,CF_INK);R(x+1,y+2,4,1,c);R(x+1,y+1,4,1,shade(c,.2));}
 function cfHeldK(){if(cfHeld&&performance.now()>cfHeld.until)cfHeld=null;return cfHeld&&cfHeld.k;}
 // in your hand at the side while you stand; seated it rests at your chest and comes up to your mouth now and then
-function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(!k)return;
-  if(!seated){cfItem(k,x+5,fy-15);return;}
+function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(k)cfHand(k,x,fy,t,seated);}
+function cfHand(k,x,fy,t,seated){if(!seated){cfItem(k,x+5,fy-15);return;}
   const up=(t%6)<1.2&&CF_ITEM[k][0]!=='b';cfItem(k,x+3,up?fy-19:fy-12);}
+// giving a treat to another player: your presence says "to whom, what, which time" for a few seconds; their game takes it
+// into their hands (once per gift) and Ida tells them who it's from
+let cfGift=null,cfGiftN=0;const cfGiftSeen={};
+function cfHeldIdx(){const k=cfHeldK();return k?CF_MENU.findIndex(q=>q.k===k)+1:0;}
+function cfGiftOut(){return cfGift&&cfGift.until>performance.now()?[cfGift.to,cfGift.i,cfGift.n]:null;}
+function cafeGiftTo(p){const i=cfHeldIdx();if(!i)return;cfGift={to:p.id,i,n:++cfGiftN,until:performance.now()+8000};cfHeld=null;lastPres='';
+  try{Sfx.yay();}catch(e){}cfIda('That was kind of you.',3500);}
+function cafeGiftsIn(){const mine=myPeer();livePeers().forEach(p=>{if(p.scene!=='house'||p.hr!==5||!p.gf||p.gf[0]!==mine)return;const key=p.id+':'+p.gf[2];if(cfGiftSeen[key])return;cfGiftSeen[key]=1;
+  const it=CF_MENU[p.gf[1]-1];if(!it)return;cfHeld={k:it.k,until:performance.now()+CF_KEEP};try{Sfx.paper(.3);}catch(e){}cfIda('From '+p.name+'. Enjoy.',5000);});}
 function cafeBubbles(items){if(!cfIdaSay||cfIdaSay.until<performance.now())return;const st=idaState();items.push({id:'ida',x:st.x,y:st.y,t:cfIdaSay.t});}
 function closeCafeMenu(){cfmM.classList.remove('show');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
@@ -910,6 +935,9 @@ function openCafeRecords(){const box=cfrM.querySelector('#cfrPick');box.textCont
 cfrM.querySelector('#cfrX').onclick=()=>cfrM.classList.remove('show');
 cfrM.addEventListener('click',e=>{if(e.target===cfrM)cfrM.classList.remove('show');});
 window.__cafeSeats=()=>CF_SEATS.map(q=>[q[0],q[1]]);
+window.__idaWipe=k=>{const T=Math.floor(Date.now()/1000/IDA_CYC);for(let c=T;c<T+40;c++){const P=idaPath(c%IDA_TRIPS.length);if(k!=='bar'&&c%IDA_TRIPS.length!==k)continue;
+  let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const at=c*IDA_CYC+(k==='bar'?23:55+len/IDA_SP+3);
+  const off=at*1000-Date.now();const n0=Date.now;Date.now=()=>n0()+off;return off;}};   // tests and screenshots: jump the clock to a wipe
 window.__cafeCoins=n=>{const w=wallet();w.n=n;saveWallet();return w.n;};
 window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.until>performance.now()?cfIdaSay.t:null,coins:wallet().n,room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
