@@ -66,7 +66,7 @@ function drawHouseLight(t,nt){
  const els=()=>[out,worldEl,typeof tagBox!=='undefined'?tagBox:null].filter(Boolean);
  const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
- const dpr=()=>devicePixelRatio||1;
+ const dpr=()=>realDpr();
  const zoomAt=()=>zoomWhere()==='f'?[(RX+av.x)*S,(RY+av.y)*S]:[(VX+av.x)*S,(OY+av.y-camR)*S];   // where you stand on the screen
  function zoomEnd(){if(!live)return;live=false;
    const want=S0*f,n=Math.round(want*dpr())-baseK;setZoom(n);

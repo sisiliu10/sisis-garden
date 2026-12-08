@@ -1285,3 +1285,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 8 Dec 2026 (night): ordering in the café
 - Built: the first real verb in the café. Every menu item has a price in coins (espresso 2 to acai bowl 6). Tap it: you pay, Ida says a line in a bubble (no AI, so free and instant), the machine steams, and after about 4.5 s the item is in your hand. Seated, you hold it at your chest and sip now and then. It lasts 3 minutes and stays in the café. Not enough coins: Ida names the price and nothing is charged. Talking to Ida (AI) stays separate, by tapping her.
 - Assumption: prices are small so that a day of watering buys a coffee; nothing is stored about orders.
+
+## 8 Dec 2026 (morning): sharp on zoomed iPhones
+- Sisi's iPhone screenshot looked soft: the game pixels were about 0.9x the expected size while HTML stayed crisp, so Safari's page zoom ("aA", 85-90%) was on. iOS Safari keeps devicePixelRatio at 3 under page zoom, so the canvas was resampled. `realDpr()` in `01-core.js` takes the true zoom from the screen width on iPhones (portrait) and every size uses it: one canvas pixel = one screen pixel again.

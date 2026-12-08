@@ -264,6 +264,12 @@ setInterval(()=>{ if(!document.hidden&&(loadFailed||Date.now()-lastRemoteCheck>1
 let lastRemoteCheck=Date.now();
 
 /* ================= canvas ================= */
+// screen pixels per CSS pixel, for real. Safari on iPhone keeps devicePixelRatio at 3 when the page is zoomed with "aA"
+// (85%, 90%, 115% ...): the page is then laid out wider or narrower than the screen and the canvas got resampled, soft
+// (Sisi, 8 Dec 2026: "unscharf"). The screen's own width tells the true zoom.
+const IOS_DEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function realDpr(){const d=devicePixelRatio||1;if(!IOS_DEV||!screen.width||innerHeight<innerWidth)return d;
+  const z=Math.min(screen.width,screen.height)/innerWidth;return Math.abs(z-1)>.02&&z>.4&&z<2.5?d*z:d;}
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
 // HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
 // coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the
@@ -298,7 +304,7 @@ function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=
 function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?'house':'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
-function zoomMin(){const d=devicePixelRatio||1,kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
+function zoomMin(){const d=realDpr(),kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
   Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
 function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
   if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
@@ -325,7 +331,7 @@ function pxCanvas(cv,o){
 function pxMeasure(cv){
   if(!cv.isConnected){cv._g=null;return;}
   const cs=getComputedStyle(cv);if(cs.display==='none'||!cv.getClientRects().length){cv._g=null;return;}
-  const dpr=devicePixelRatio||1,n=v=>parseFloat(v)||0,bb=cs.boxSizing==='border-box';
+  const dpr=realDpr(),n=v=>parseFloat(v)||0,bb=cs.boxSizing==='border-box';
   const w=n(cs.width)-(bb?n(cs.borderLeftWidth)+n(cs.borderRightWidth)+n(cs.paddingLeft)+n(cs.paddingRight):0);
   const h=n(cs.height)-(bb?n(cs.borderTopWidth)+n(cs.borderBottomWidth)+n(cs.paddingTop)+n(cs.paddingBottom):0);
   const W=Math.max(1,Math.round(w*dpr)),H=Math.max(1,Math.round(h*dpr)),s=cv._src;
@@ -351,7 +357,7 @@ addEventListener('resize',pxSoon);
 // a menu opens or a page inside it changes: lay the pictures out again
 new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='childList'?[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='CANVAS'||n.querySelector&&n.querySelector('canvas[data-px]'))):(t.classList&&(t.classList.contains('modal')||t.classList.contains('show'))||m.attributeName==='hidden')){pxSoon();return;}}})
   .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
-const snapPx=v=>{const d=devicePixelRatio||1;return Math.round(v*d)/d+'px';};
+const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
 function disc(cx,cy,r,c){X.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
@@ -363,7 +369,7 @@ let pxExact=false,scaledFor='';
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
 function sceneBox(){return {w:CW,h:CH,top:0,bot:0};}
 function resize(){
-  const vw=innerWidth, vh=innerHeight, dpr0=devicePixelRatio||1, SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
+  const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
   // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
@@ -388,12 +394,12 @@ function resize(){
   // exactly k×k screen pixels, all the same size), then the browser only shrinks it a little to fit the window exactly
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
-  {const dpr=devicePixelRatio||1,f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
+  {const dpr=realDpr(),f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
     if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';}
   worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
-  const dpr=devicePixelRatio||1, fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
+  const dpr=realDpr(), fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
   ws.setProperty('--s',S); ws.setProperty('--b',Math.max(1,Math.round(S*dpr))/dpr+'px');
   ws.setProperty('--gl',fp(vw<=560?6.2:5.5)); ws.setProperty('--gt',fp(5.5)); ws.setProperty('--gs',fp(5)); ws.setProperty('--gh',fp(4.5));
   bg.width=BW; bg.height=TH; drawBG();
