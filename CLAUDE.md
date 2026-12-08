@@ -54,7 +54,13 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   8 Dec (Sisi's list): the bay is gone again (it read like a fault in the wall), the floor is a darker, cooler walnut and the
   furniture lighter (light oak long table, honey bentwood chairs), cups on saucers big enough to read, a coffee stand fills the
   wing's middle, and the café lies in a town: a cobbled street below the terrace with lamps, Marta's bakery on the left,
-  two market stalls on the right (`cafeTown`, glowing at night). Lawn, hedge,
+  two market stalls on the right (`cafeTown`, glowing at night).
+  Later on 8 Dec (Sisi: "inside you should only see the café"): `CF_INSIDE`, the room fills the screen's height (`sceneBox` hfit,
+  scale key 'cafe'), a dark backdrop outside the walls; the town is not drawn for now. The bar's tiles have a rounded corner,
+  an oval rug lies in front of the long table. Little things to discover (`CF_FINDS`, Sisi: "whimsical worldbuilding"): no
+  labels, tap and a line appears: Herr Krümel the mouse, the lost-and-found jar (a new odd thing every day, often a resident's),
+  Fritz the cuckoo (full hours), Mochi, Gerald the plant, a coin under the table once a day, the machine's steam heart.
+  Found ones are counted on the device ("3 of 7 little things found"). New finds: add to `CF_FINDS`, keep them wordless until tapped. Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
   the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe

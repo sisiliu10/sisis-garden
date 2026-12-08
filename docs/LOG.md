@@ -1306,3 +1306,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (morning): inside the café you see only the café
 - Sisi: "too cramped, squeezed into the rectangle; in the café you should only see the café". The café now has its own scale (`sceneBox` with `hfit`: the room fills the screen's height, the view slides sideways on phones; `scaleKey` 'cafe'), and outside its walls there is a calm dark backdrop (`CF_INSIDE`): no roof, lawn, street or town. The town (`cafeTown`) stays in the code for a view from outside.
+
+## 8 Dec 2026 (morning): little things to find
+- Sisi: "more whimsical worldbuilding: a place with its own personality where you keep discovering small things". Seven unlabelled finds in the café (`CF_FINDS`): a mouse door (Herr Krümel peeks out now and then), a lost-and-found jar with a new thing every day (Leon's pick, Otto's fly, Pia's frog drawing...), Fritz the cuckoo at full hours, Mochi's moods, Gerald the plant, a coin under the long table once a day, a heart of steam from the machine. The first find of each says "n of 7 little things found".
+- Less rectangular: the bar's tiles end in a rounded corner with the brass strip following it; an oval sage rug in front of the long table.
+- Next ideas for finds: residents leave traces (Pia's chalk drawing on the terrace, Leon's setlist on the stage wall), seasonal ones, finds in the garden and the forest.

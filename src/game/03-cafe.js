@@ -108,7 +108,50 @@ function cGo(tx,ty,cb){
   const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
   step(0);
 }
+/* ---- little things to find (Sisi, 8 Dec 2026: "whimsical worldbuilding: not just a pretty pixel world, a place with its
+   own personality where you keep discovering small things"). They have no label and no hover: you find them by looking.
+   Tap one and a short line appears above it; the first time, it also says how many of them you have found. Some change
+   with the day or the hour, the same for everyone. What you found stays on this device. ---- */
+const CF_LOST=[['a guitar pick','Probably Leon\'s. Again.'],['a fishing fly','Otto says it isn\'t his. It is his.'],['a drawing of a frog','Signed "Pia + Gustav".'],
+  ['one red mitten','The other one turned up last winter. In the flour.'],['a library card','Due back in 1987.'],['a rubber duck','Nobody knows. Ida keeps it anyway.'],['a tiny brass key','It fits nothing in the café. Yet.']];
+const CF_FINDS=[
+  {k:'mouse',box:[90,44,102,57],x:96,y:56,say:()=>cfMouseOut()?'A mouse peeks out. Ida calls him Herr Krümel and pretends not to know.':'A tiny door in the wall. Someone has put a crumb in front of it.'},
+  {k:'lost',box:[78,49,88,61],x:83,y:58,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
+  {k:'clock',box:[91,1,105,15],x:98,y:34,say:()=>{cfCuckoo=performance.now();try{Sfx.beep&&Sfx.beep();}catch(e){}return 'Out pops Fritz the cuckoo. He is always two minutes early.';}},
+  {k:'cat',box:[104,248,128,262],x:116,y:246,say:()=>['Mochi opens one eye. That is all you get.','Mochi purrs. You have been approved.','Mochi is dreaming of the fish Otto lost.','Mochi rolls over. Not for you. For the sun.'][cfTap.cat++%4]},
+  {k:'gerald',box:[205,145,220,174],x:212,y:160,say:()=>'This is Gerald. Ida talks to him every morning. He has grown '+(2+cfDayN()%5)+' new leaves this month.'},
+  {k:'coin',box:[30,156,44,166],x:37,y:156,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
+  {k:'machine',box:[184,62,206,86],x:195,y:88,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
+];
+let cfCuckoo=0,cfHeart=0,cfThing=null;const cfTap={cat:0};
+function cfDayN(){return Math.floor((Date.now()/864e5));}
+function cfMouseOut(){return (Date.now()/1000)%41<4;}
+function cfFound(){try{return JSON.parse(localStorage.getItem('garden-cafe-found'))||[];}catch(e){return [];}}
+function cfCoinKey(){return 'garden-cafe-coin-'+(myId||'me');}
+function cfCoinHere(){try{return localStorage.getItem(cfCoinKey())!==String(cfDayN());}catch(e){return false;}}
+function cfCoinTake(){try{localStorage.setItem(cfCoinKey(),String(cfDayN()));}catch(e){}earnCoins(1);}
+function cafeFindAt(lx,ly){const f=CF_FINDS.find(q=>lx>=q.box[0]&&lx<=q.box[2]&&ly>=q.box[1]&&ly<=q.box[3]);if(!f)return false;
+  let t=f.say();const got=cfFound();if(!got.includes(f.k)){got.push(f.k);try{localStorage.setItem('garden-cafe-found',JSON.stringify(got));}catch(e){}t+=' ('+got.length+' of '+CF_FINDS.length+' little things found)';}
+  cfThing={t,x:f.x,y:f.y,until:performance.now()+5200+t.length*30};try{Sfx.paper(.3);}catch(e){}return true;}
+function drawCafeFinds(t,part){if(part==='jar'){cfJar();return;}if(part==='coin'){if(cfCoinHere()&&Math.floor(t*1.2)%3===0){R(37,161,2,2,'#f2c94c');R(38,160,1,1,'#fff6c8');}return;}
+  // the mouse's door in the skirting: an arch, a crumb in front, now and then a grey head with a pink ear
+  {const x=96,y=56;R(x-3,y-6,7,6,CF_INK);R(x-2,y-7,5,1,CF_INK);R(x-2,y-6,5,6,'#3a2a2a');R(x-1,y-7,3,1,'#3a2a2a');R(x-2,y-1,5,1,'#5a4040');R(x+4,y-1,1,1,'#f3e4c6');
+   if(cfMouseOut()){R(x-1,y-4,4,3,'#9a96a4');R(x-1,y-5,2,1,'#9a96a4');R(x-1,y-5,1,1,'#f4a7b9');R(x,y-3,1,1,CF_INK);R(x+2,y-2,1,1,'#f4a7b9');R(x+3,y-2,2,1,'#c9c4d0');}}
+}
+// the lost-and-found jar on the end of the window seat, with today's odd thing inside
+function cfJar(){{const x=83,y=59;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#d8eef4');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#c9714f');
+   const c=['#e8b84a','#4f9e43','#8fd17c','#d9483b','#f4a7b9','#f2c94c','#c8a050'][cfDayN()%CF_LOST.length];R(x-1,y-4,3,3,c);R(x-1,y-4,1,1,'#ffffff');}}
+function cfFindsTop(t){
+  // Fritz the cuckoo: at the full hour, and when someone taps the clock
+  if(new Date().getMinutes()===0||performance.now()-cfCuckoo<2500){const x=98,y=-1;R(x-2,y-4,5,4,CF_INK);R(x-1,y-3,3,2,'#c9714f');R(x+2,y-2,2,1,'#f2c94c');R(x,y-3,1,1,CF_INK);}
+  // a heart of steam from the machine
+  if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=184,y=56-Math.round(p*14);X.globalAlpha=.9*(1-p);
+    [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(x+a,y+b,1,1,'#ffffff'));X.globalAlpha=1;}
+  // Gerald's name on a little stake in his pot
+  {const x=216,y=164;R(x,y-6,1,6,'#7a4a2a');R(x-3,y-10,7,5,CF_INK);R(x-2,y-9,5,3,'#fffdf7');R(x-1,y-8,3,1,'#8a8478');}
+}
 function cafePointer(lx,ly){
+  if(cafeFindAt(lx,ly))return;   // a little thing to discover
   if(cfHeldK()){   // holding a treat: tap someone to give it to them
     const st=townAt('cafe',lx,ly);if(st){townGive(st,cfHeld.k);cfHeld=null;cfIdaSay=null;return;}
     const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&lx>=q.x-8&&lx<=q.x+8&&ly>=(q.cs?q.y-40:q.y-30)&&ly<=q.y+2);
@@ -135,7 +178,7 @@ function cafeUpdate(dt,t){
 }
 // where the room sits on the screen: in the middle, its front just above the buttons; on a short screen the view follows you
 function cafeOrigin(top,bot){if(innerWidth<=480)bot=Math.ceil(146/S);   // on a phone the hint ("Back to the garden") sits higher: the door stays above it
-  const avail=H-top-bot,L0=-44,R0=CFW+20;   // the house with its bay, patio and bushes
+  const avail=H-top-bot,L0=CF_INSIDE?-18:-44,R0=CFW+(CF_INSIDE?8:20);   // inside: the room's own walls (the patio's outer stones may be cut)
   // a narrow screen (a phone) can't show the bay and the patio and the right wall at once: the view slides with you
   RX=W>=R0-L0?Math.floor((W-CFW)/2):clamp(Math.round(W/2-av.x),W-R0,-L0);
   const HH=CF_TB+16,UP=CF_INSIDE?10:32;   // UP: the roof, its sign and the chimney's smoke stand above the walls
@@ -250,7 +293,14 @@ function cafeFloor(){
   // at the bar: cream and sage tiles, set in a brass strip (where coffee gets spilt, a café has tiles)
   const tx=104,ty=CFWALL,tw=CFW-tx,th=140-CFWALL;
   for(let j=0;j*8<th;j++)for(let i=0;i*8<tw;i++){const x=tx+i*8,y=ty+j*8,a=(i+j)%2;R(x,y,8,Math.min(8,ty+th-y),a?'#cfe0c2':'#f4ecdc');R(x,y,8,1,a?'#dcead2':'#fbf5ea');R(x+7,y,1,Math.min(8,ty+th-y),a?'#b9cfab':'#e2d8c4');}
-  R(tx-1,ty,1,th+1,'#b8904a');R(tx-1,ty+th,tw+1,1,'#b8904a');R(tx,ty+th+1,tw,1,'#7e5c46');
+  // the tiles' front corner is rounded (Sisi: "too rectangular"), set in a brass strip that follows the curve
+  {const r=16,cx=tx+r,cy=ty+th-r;for(let y=cy;y<=ty+th+1;y++){const dy=y-cy,w=Math.round(r-Math.sqrt(Math.max(0,r*r-dy*dy)));
+     const fc=(y-CFWALL)%9===8?'#7e5c46':(y-CFWALL)%9===0?'#ab8366':'#9c7458';if(w>0)R(tx-1,y,w+1,1,fc);if(y<=ty+th)R(tx+w-1,y,1,1,'#b8904a');}
+   R(tx-1,ty,1,th-r+1,'#b8904a');for(let x=tx;x<tx+r;x++){const dx=cx-x,h=Math.round(Math.sqrt(Math.max(0,r*r-dx*dx)));R(x,cy+h,1,1,'#b8904a');}
+   R(tx+r,ty+th,tw-r+1,1,'#b8904a');R(tx+r,ty+th+1,tw-r,1,'#7e5c46');}
+  // the hall: a long oval rug under the long table, sage with a cream border and a little fringe
+  {const rx=59,ry=162;ell(rx,ry,50,9,CF_INK);ell(rx,ry,49,8,'#efe4c8');ell(rx,ry,45,6,'#8fae7a');ell(rx,ry,41,4,'#9fbe88');
+   for(let a=0;a<24;a++){const u=a/24*Math.PI*2;R(Math.round(rx+Math.cos(u)*43),Math.round(ry+Math.sin(u)*5),1,1,'#efe4c8');}}
   // the wing: a round rug under the table for two, terracotta with a cream border
   const [rx,ry]=CF_LOVE;ell(rx,ry-4,34,13,CF_INK);ell(rx,ry-4,33,12,'#f1e2c4');ell(rx,ry-4,30,10,'#c9714f');ell(rx,ry-4,26,8,'#d8845e');
   for(let a=0;a<16;a++){const u=a/16*Math.PI*2;R(Math.round(rx+Math.cos(u)*28),Math.round(ry-4+Math.sin(u)*9),1,1,'#f1e2c4');}
@@ -635,7 +685,7 @@ function renderCafe(t){
   if(!ist.out){drawIda(t,iblink,ist);drawCafeCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else drawCafeCounter(t);
   const list=[{y:62,d:drawWinBench},
     {y:CF_LONG.y-14,d:drawLongBench},{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>drawStool(x,y)})),
-    {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:CF_SHOP.y,d:drawCoffeeStand},
+    {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:CF_SHOP.y,d:drawCoffeeStand},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:63,d:()=>drawCafeFinds(t,'jar')},{y:168,d:()=>drawCafeFinds(t,'coin')},
     {y:CF_FA,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_FA,d:cafeWallC},{y:CFH,d:cafeWallB},{y:CF_TB,d:drawFootPots},
     {y:215,d:()=>drawBayTree(10,215)},{y:276,d:()=>drawSign(44,276)},
     ...CF_PLANTS.map(([x,y])=>({y,d:()=>drawCafePlant(x,y)})),
@@ -977,7 +1027,7 @@ function cafeGiftTo(p){const i=cfHeldIdx();if(!i)return;cfGift={to:p.id,i,n:++cf
   try{Sfx.yay();}catch(e){}cfIda('That was kind of you.',3500);}
 function cafeGiftsIn(){const mine=myPeer();livePeers().forEach(p=>{if(p.scene!=='house'||p.hr!==5||!p.gf||p.gf[0]!==mine)return;const key=p.id+':'+p.gf[2];if(cfGiftSeen[key])return;cfGiftSeen[key]=1;
   const it=CF_MENU[p.gf[1]-1];if(!it)return;cfHeld={k:it.k,until:performance.now()+CF_KEEP};try{Sfx.paper(.3);}catch(e){}cfIda('From '+p.name+'. Enjoy.',5000);});}
-function cafeBubbles(items){if(!cfIdaSay||cfIdaSay.until<performance.now())return;const st=idaState();items.push({id:'ida',x:st.x,y:st.y,t:cfIdaSay.t});}
+function cafeBubbles(items){if(cfThing&&cfThing.until>performance.now())items.push({id:'cfthing',x:cfThing.x,y:cfThing.y,t:cfThing.t});if(!cfIdaSay||cfIdaSay.until<performance.now())return;const st=idaState();items.push({id:'ida',x:st.x,y:st.y,t:cfIdaSay.t});}
 function closeCafeMenu(){cfmM.classList.remove('show');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cfmM.classList.contains('show'))closeCafeMenu();});
 /* ---------- the café's record player (Sisi, 6 Dec 2026: "an interactive record player"): tap it, pick a record, and the
@@ -998,6 +1048,8 @@ window.__cafeSeats=()=>CF_SEATS.map(q=>[q[0],q[1]]);
 window.__idaWipe=k=>{const T=Math.floor(Date.now()/1000/IDA_CYC);for(let c=T;c<T+40;c++){const P=idaPath(c%IDA_TRIPS.length);if(k!=='bar'&&c%IDA_TRIPS.length!==k)continue;
   let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const at=c*IDA_CYC+(k==='bar'?23:55+len/IDA_SP+3);
   const off=at*1000-Date.now();const n0=Date.now;Date.now=()=>n0()+off;return off;}};   // tests and screenshots: jump the clock to a wipe
+window.__cafeFind=k=>{const f=CF_FINDS.find(q=>q.k===k);return f?[(RX+(f.box[0]+f.box[2])/2)*S,(RY+(f.box[1]+f.box[3])/2)*S]:null;};
+window.__cafeThing=()=>cfThing&&cfThing.until>performance.now()?cfThing.t:null;
 window.__cafeCoins=n=>{const w=wallet();w.n=n;saveWallet();return w.n;};
 window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.until>performance.now()?cfIdaSay.t:null,coins:wallet().n,room:scene==='house'&&hroom===5,seat:cSeat,x:Math.round(av.x),y:Math.round(av.y),open:!idaP.hidden,busy:idaBusy,log:idaLog.slice(),near:houseNear&&houseNear.k||null,view:idaP.dataset.view||'talk',mood:idaMood});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
