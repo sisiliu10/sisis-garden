@@ -66,7 +66,7 @@ let cfEmote=null,cfSteam=0;
 function enterCafe(){
   if(scene!=='house')enterHouse();
   hroom=5;kSeat=null;cSeat=null;napping=false;deskSit=false;tLie=false;
-  av.x=CF_DX;av.y=CFH+22;av.back=true;av.target={x:CF_DX,y:CFH-14};lastPres='';camR=-1;setPrompt(null);   // you come in over the terrace
+  av.x=CF_DX;av.y=CFH+22;av.back=true;av.target={x:CF_DX,y:CFH-14};lastPres='';camR=-1;cfCam=null;setPrompt(null);   // you come in over the terrace
   idaReset();try{Sfx.door(.4);}catch(e){}
 }
 function exitCafe(){cSeat=null;closeIda();idaReset();exitHouse();}
@@ -175,12 +175,16 @@ function cafePointer(lx,ly){
     if(o.seat!==undefined){if(cSeatsTaken().has(o.seat)){try{Sfx.err();}catch(e){}return;}cGo(o.x,o.y,()=>o.act());return;}
     if(o.k==='ida'&&idaState().out){openIda();return;}   // she's out at a table: you talk to her right there
     cGo(o.x,o.y,()=>{av.back=true;o.act();});return;}}
+  if(Math.abs(lx-av.x)<=9&&ly>=av.y-30&&ly<=av.y+3){   // yourself (not on a seat, a table, Ida...): a double tap brings the view back to you; one tap does nothing
+    const now=performance.now();if(cfMeTap&&now-cfMeTap.t<350){cfMeTap=null;cafeRecenter();return;}
+    cfMeTap={t:now,id:0};return;}
   let tx=clamp(lx,4,CFW-4),ty=clamp(ly,82,CF_TB-4);
   if(cafeBlocked(tx,ty)){let best=null,bd=1e9;for(let dy=-26;dy<=26;dy+=2)for(let dx=-26;dx<=26;dx+=2){const x=tx+dx,y=ty+dy,d=dx*dx+dy*dy;if(d<bd&&!cafeBlocked(x,y)&&y<CF_TB-4){bd=d;best=[x,y];}}if(best)[tx,ty]=best;}
   cGo(tx,ty);
 }
 function cafeUpdate(dt,t){
   if(av.y>CF_TB+3){exitCafe();return;}
+  cafeCamTick(dt);
   cfSteam+=dt;cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
@@ -189,12 +193,32 @@ function cafeUpdate(dt,t){
   else if(houseNear)setPrompt(houseNear.label,houseNear.k==='exit'?'↓':'E');else setPrompt(null);
 }
 // where the room sits on the screen: in the middle, its front just above the buttons; on a short screen the view follows you
-function cafeOrigin(top,bot){if(innerWidth<=480)bot=Math.ceil(146/S);   // on a phone the hint ("Back to the garden") sits higher: the door stays above it
-  const avail=H-top-bot,L0=-12,R0=CFW+12;   // inside: the room's own walls (the patio's outer stones may be cut)
-  // a narrow screen (a phone) can't show the bay and the patio and the right wall at once: the view slides with you
-  RX=W>=R0-L0?Math.floor((W-CFW)/2):clamp(Math.round(W/2-av.x),W-R0,-L0);
-  const HH=CF_TB+16,UP=CF_INSIDE?10:32;   // UP: the roof, its sign and the chimney's smoke stand above the walls
-  RY=HH+UP<=avail?H-bot-HH:clamp(Math.round(top+avail*.55-av.y),H-bot-HH,top+UP);}
+// The view (Sisi, 8 Dec 2026: "follow the character gently instead of always centring it"): cfCam is the room point in
+// the middle of the view. It only moves once you walk out of a calm middle zone, and then glides after you; a double tap
+// on yourself brings you back to the middle (cfCamHome). null: it starts right on you (arriving, tests putting you somewhere).
+let cfCam=null,cfCamHome=false,cfMeTap=null;
+function cafeView(top,bot){if(innerWidth<=480)bot=Math.ceil(146/S);   // on a phone the hint ("Back to the garden") sits higher: the door stays above it
+  const avail=H-top-bot,L0=-12,R0=CFW+12,HH=CF_TB+16,UP=CF_INSIDE?10:32;   // inside: the room's own walls; UP: the roof stands above the walls
+  // where the middle of the view can be without showing past the walls (a screen wider or taller than the room: fixed)
+  const fx=W>=R0-L0,fy=HH+UP<=avail,cy=top+avail*.55;
+  return {avail,top,bot,L0,R0,HH,UP,cy,fx,fy,x0:W/2-(-L0),x1:W/2-(W-R0),y0:cy-(top+UP),y1:cy-(H-bot-HH)};}
+function cafeCamAim(V){return {x:av.x,y:av.y-12};}
+function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
+function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
+  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:a.y});cfCamHome=false;return;}
+  let gx=cfCam.x,gy=cfCam.y;
+  if(cfCamHome){gx=a.x;gy=a.y;}
+  else{const zx=Math.max(8,W*.16),zy=Math.max(8,V.avail*.14);   // the calm zone: about a third of the view wide
+    if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
+    if(a.y>gy+zy)gy=a.y-zy;else if(a.y<gy-zy)gy=a.y+zy;}
+  const goal=cafeCamClamp(V,{x:gx,y:gy}),k=Math.min(1,dt*(cfCamHome?7:4.5));   // never aim past the walls (no lag coming back)
+  cfCam.x+=(goal.x-cfCam.x)*k;cfCam.y+=(goal.y-cfCam.y)*k;
+  if(cfCamHome&&Math.hypot(goal.x-cfCam.x,goal.y-cfCam.y)<.6)cfCamHome=false;}   // home, as far as the walls allow
+function cafeRecenter(){cfCamHome=true;}
+function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
+  // a narrow screen (a phone) can't show the whole room at once: the view slides with you
+  RX=V.fx?Math.floor((W-CFW)/2):clamp(Math.round(W/2-cfCam.x),W-V.R0,-V.L0);
+  RY=V.fy?V.top+V.UP+Math.floor((V.avail-V.HH-V.UP)/2):clamp(Math.round(V.cy-cfCam.y),H-V.bot-V.HH,V.top+V.UP);}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
 const CF_INK='#2a2430';
@@ -210,9 +234,13 @@ function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement
    outside its walls is a calm dark backdrop: no roof, no lawn, no street. The patio's stones lie on the dark too.
    cafeOutside / cafeTown / cafeRoof stay for a view from outside. */
 const CF_INSIDE=true;
-function cafeInsideBackdrop(L,T,Rt,B){R(L,T,Rt-L,B-T,'#2a2026');
+// Around the room (Sisi, 8 Dec 2026: "the black areas don't fit the café"): the booth's deep green with a quiet pixel
+// pattern, like the café's own wallpaper; it moves with the room
+function cafeInsideBackdrop(L,T,Rt,B){R(L,T,Rt-L,B-T,'#2e4838');
+  const x0=Math.floor(L/12)*12,y0=Math.floor(T/12)*12;
+  for(let y=y0;y<B;y+=12)for(let x=x0+((y/12)&1?6:0);x<Rt;x+=12){R(x,y-1,1,3,'#324d3d');R(x-1,y,3,1,'#324d3d');R(x,y,1,1,'#375341');}
   const px=CF_DX-9;R(px,CF_TB,18,14,'#d8c08f');R(px,CF_TB,1,14,'#c4a978');R(px+17,CF_TB,1,14,'#c4a978');   // the path out, into the garden
-  X.globalAlpha=.5;R(px,CF_TB+10,18,4,'#2a2026');X.globalAlpha=1;}
+  X.globalAlpha=.5;R(px,CF_TB+10,18,4,'#2e4838');X.globalAlpha=1;}
 function cafeOutside(L,T,Rt,B){const win=winterOn();
   X.save();X.fillStyle=X.createPattern(cfLawn(),'repeat');X.fillRect(L,T,Rt-L,B-T);X.restore();
   // a sandy path from the door down into the garden
@@ -1068,8 +1096,9 @@ window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),say:cfIdaSay&&cfIdaSay.u
 // the floor next to it, as if they had walked there
 function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30&&sy>70&&sy<innerHeight-150)return;
   let best=null,bd=1e9;for(let dy=-40;dy<=120;dy+=4)for(let dx=-40;dx<=40;dx+=4){const ax=x+dx,ay=y+dy;if(cafeBlocked(ax,ay)||ay>CF_TB-8)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=[ax,ay];}}
-  if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;roomOrigin();}}
-window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;roomOrigin();};
+  if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;cfCam=null;roomOrigin();}}
+window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
+window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S]});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
 let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;}cfWas=on;},300);

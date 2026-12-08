@@ -33,7 +33,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   would use half steps, but Sisi saw a fine avatar sketch and did not like the finer look (7 Dec): avatars and the world
   stay on the game-pixel grid, nothing is drawn finer until she says so. Never two pixel sizes in one picture. Don't reset `g`'s transform to
   identity (use `g.setTransform(HD,0,0,HD,0,0)`); `cvs.width` is `W*HD`.
-- Zoom (Sisi, 7 Dec 2026, garden and forest, `zoomWhere()`): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x; negative = zoomed out, down to `zoomMin()`: the whole garden on screen), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
+- Zoom (Sisi, 7 Dec 2026, garden and forest; café since 8 Dec, `zoomWhere()` 'c'): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x; negative = zoomed out, down to `zoomMin()`: the whole garden on screen), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
   view then follows you sideways too. `OX` is the world's side margin (bounds), `VX` = `OX` minus the view's scroll: use
   `VX` for anything drawn or tapped on screen in the garden, `OX` for where things may be in the world.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
@@ -70,7 +70,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   bentwood chairs at the two round tables (7-10), three different plants (Gerald is the fig), uneven flower boxes. Outside the
   door (`CF_DX`=60) the terrace (11-12) and beside it a little overgrown garden: rose arch, stepping stones, bird bath, rose
   bushes, a hidden bench you can sit on (seat 13, kind 'gbench'). The bay, the wing, the window seat bench and the town
-  (`cafeTown`, kept in the code) are gone from view. One light logic (`cafeAmbient`): soft corners, the bar always warmer,
+  (`cafeTown`, kept in the code) are gone from view. Camera and look on phones (Sisi, 8 Dec 2026): it starts one whole step further
+  out than filling the screen (`resize`, coarse pointer only), pinch zooms in and out (out until the whole room fits, then it
+  sits in the middle), the view follows you softly with a calm middle zone (`cfCam`, `cafeCamTick`), a double tap on yourself
+  brings it back to you (`cafeRecenter`; a tap on a seat or table next to you still wins). Around the room a deep green with a
+  quiet pixel pattern instead of black; inside, `body.incafe` turns the HUD into dark walnut signs with cream text. One light logic (`cafeAmbient`): soft corners, the bar always warmer,
   only soft glows at night. Tests reach spots off screen through `cafeFocus` (`__cafeSpot`, `__cafeFind`, `__townSpot` put
   the avatar next to them first). Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:

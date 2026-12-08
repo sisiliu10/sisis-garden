@@ -305,11 +305,15 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
 // zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
 let zoomFor='';
-function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'&&hroom===4?'f':'';}
+// and in the café (Sisi, 8 Dec 2026, on her phone: "I only ever see part of the café", pinch to zoom)
+function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'?(hroom===4?'f':hroom===5?'c':''):'';}
 function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':'house'):'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
-function zoomMin(){const d=realDpr(),kMin=zoomWhere()==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
+function zoomMin(){const d=realDpr(),zw=zoomWhere();
+  if(zw==='c'){   // the café: out until the whole room is on the screen once, not further
+    const SB=sceneBox(),vh2=Math.max(120,innerHeight-SB.top-(innerWidth<=480?146:SB.bot));return Math.min(0,Math.max(1,Math.floor(Math.min(innerWidth*d/(CFW+16),vh2*d/(CF_TB+26))))-baseK);}
+  const kMin=zw==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
   Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
 function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
   if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
@@ -391,7 +395,10 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
-  if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;}   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
+  if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
+    // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
+    // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
+    if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
