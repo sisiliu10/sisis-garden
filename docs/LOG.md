@@ -1364,3 +1364,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (evening): Café Ida in portrait, like the garden
 - Sisi: the café was still not as easy to use on a phone as the garden, because of its layout. Rebuilt it portrait, as narrow as the garden (232 x 350): bar with Ida across the back (window behind it on the right, the shelves of tins gave way), stools, booth and a round table, the long table on its rug, the table for two, the door bottom left; terrace and the little rose garden below. It fills a phone's width at whole pixels and scrolls like the garden; on a laptop it stands in the middle with lawn around. All seats, finds, Ida's rounds and the residents' paths moved with it. The test for the menu now waits until you have walked there.
+
+## 8 Dec 2026 (18:20): café tighter, the bottom row as stickers
+- Sisi: furniture stood too isolated; the bottom navigation looked apart from the game ("no more rectangles, like the top in the garden"). The café is shorter (CFH 322), the tables closer together, a leafy plant between the booth and the long table, a coat stand (hat, scarf, tote) by the door. Home is a little pixel house, the chat a lilac speech bubble, "1 online" and the coins are small outlined text without boxes, like the map's label. Tests use the button name "Home".

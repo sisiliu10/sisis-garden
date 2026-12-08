@@ -1682,3 +1682,15 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .frw{gap:6px}.hud.r{gap:6px;align-items:center}
 #bMusic.hst.off{opacity:1;filter:grayscale(1) opacity(.55) drop-shadow(2px 2px 0 rgba(42,36,48,.28));text-decoration:none}
 @media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:32px;height:32px;background-size:36px 36px}}
+/* the bottom row as stickers too (Sisi, 8 Dec 2026: "no more rectangles, like the top in the garden"): a little house for
+   Home, a speech bubble for the chat, who is online and the coins as small outlined text without boxes */
+#bHome.hst{width:36px;height:36px;min-height:0;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));color:transparent}
+#bHome.hst[hidden]{display:none}
+.chatbtn.hst,.chatbtn.hst[aria-expanded="true"]{width:40px;height:40px;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;background-position:center;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28))}
+.chatbtn.hst[aria-expanded="true"]{transform:translateY(1px)}
+#live,#coins.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#fff;
+  text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
+#live::before{width:6px;height:6px;box-shadow:0 0 0 1px #2a2430}
+#live .all{color:#e8e2d6}
+#coins.coinp .ci{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
+@media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}

@@ -28,7 +28,7 @@ def first_visit(pw, chk, device):
         chk("new player first sees Sisi's garden as visitor",
             seen(pg.get_by_text("you are visiting")) and "Sisi's" in c.text())
         chk("hint says own garden is waiting", seen(pg.get_by_text(re.compile("own garden is waiting"))))
-        chk("Home button visible", seen(c.btn("← Home")))
+        chk("Home button visible", seen(c.btn("Home")))
         c.home()
         t = c.text()
         chk("Home leads to own garden", "Tessa's" in t and not seen(pg.get_by_text("you are visiting")),
@@ -319,7 +319,7 @@ def focus_desk(c, chk):
     dash = wait_seen(pg, pg.get_by_role("heading", name="Dashboard", exact=True), 8000)
     chk("as a guest the desk opens the host's dashboard", dash)
     if dash: c.press(c.btn("Close")); pg.wait_for_timeout(500)
-    c.press(c.btn("← Home", exact=False)); pg.wait_for_timeout(1500)
+    c.press(c.btn("Home")); pg.wait_for_timeout(1500)
     pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
     c.point(*pg.evaluate("()=>window.__room(84,64)"))
     # sitting down starts a stopwatch at once (counts up from 00:00), no card first; the computer and the tab title show it

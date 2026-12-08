@@ -108,9 +108,16 @@ const HUD_ART={
   bMusic:P=>{   // two notes
     P(1,10,4,3,'#e8506c');P(8,8,4,3,'#e8506c');P(2,10,1,1,'#ffb3c4');P(9,8,1,1,'#ffb3c4');
     P(4,3,1,8,'#e8506c');P(11,1,1,8,'#e8506c');P(4,3,4,2,'#e8506c');P(8,2,4,2,'#e8506c');P(5,3,2,1,'#ff8fa6');},
+  bHome:P=>{   // a little cottage with a red roof (Sisi, 8 Dec 2026: the Home button as a pixel house)
+    P(2,7,12,8,'#f6e7c8');P(2,7,12,1,'#fffdf7');P(11,8,3,7,'#e6d0a8');
+    for(let i=0;i<7;i++)P(1+i,6-i,14-2*i,1,i%2?'#d9644a':'#c9503a');P(7,0,2,1,'#e88a6a');P(11,1,2,4,'#9a5a46');
+    P(6,10,4,5,'#4f8a5a');P(6,10,4,1,'#6fae7c');P(9,12,1,1,'#f2c94c');P(3,9,2,2,'#9fd4e8');P(11,9,2,2,'#9fd4e8');P(0,15,16,1,'#6bb35c');},
+  chatBtn:P=>{   // a speech bubble with three dots
+    P(1,2,14,9,'#b7a6ef');P(2,1,12,1,'#b7a6ef');P(2,11,12,1,'#b7a6ef');P(3,12,3,2,'#b7a6ef');P(3,14,1,1,'#b7a6ef');
+    P(2,2,10,1,'#d8ceff');P(4,6,2,2,'#fffdf7');P(7,6,2,2,'#fffdf7');P(10,6,2,2,'#fffdf7');P(13,4,1,6,'#9a82d8');},
   bHelp:P=>{   // a little wooden sign with a question mark
     P(0,1,14,8,'#b07a4a');P(0,1,14,1,'#c9925e');P(2,7,3,1,'#9a6a3e');P(9,3,3,1,'#9a6a3e');P(6,9,2,5,'#7a4f33');P(4,14,6,1,'#6bb35c');
     const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
 (function(){const css=document.createElement('style');let t='';
-  for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');b.textContent='';t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   css.textContent=t;document.head.appendChild(css);})();

@@ -32,10 +32,10 @@ function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14]
   if(spot==='stage')return P.concat([CF_STAGE]);   // Leon plays between the booth and the long table
   const [,,,sx,sy]=CF_SEATS[spot];
   if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];   // the terrace: no need to go in
-  if(spot<=2)return P.concat([[44,226],[sx,sy]]);   // the booth
+  if(spot<=2)return P.concat([[40,212],[sx,sy]]);   // the booth
   if(spot<=6)return P.concat([[CF_LONG.x0-20,CF_LONG.y-28],[sx,sy]]);   // behind the long table
   if(spot<=8)return P.concat([[sx,sy]]);   // the table for two, by the door
-  return P.concat([[44,226],[130,214],[sx,sy]]);}   // the round table under the bar
+  return P.concat([[40,212],[126,204],[sx,sy]]);}   // the round table under the bar
 const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
 function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
   return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}

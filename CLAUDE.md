@@ -61,7 +61,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   labels, tap and a line appears: Herr Krümel the mouse, the lost-and-found jar (a new odd thing every day, often a resident's),
   Fritz the cuckoo (full hours), Mochi, Gerald the plant, a coin under the table once a day, the machine's steam heart.
   Found ones are counted on the device ("3 of 7 little things found"). New finds: add to `CF_FINDS`, keep them wordless until tapped.
-  PORTRAIT since the evening of 8 Dec (Sisi: "not as user friendly as the garden on a phone"): CFW 232 x CFH 350, as narrow as
+  PORTRAIT since the evening of 8 Dec (Sisi: "not as user friendly as the garden on a phone"): CFW 232 x CFH 322, as narrow as
   the garden; from the top: the bar across the back (CF_BAR [30,CFW], the window behind it on the right, the clock and the mouse's door
   left of it, the way behind the bar at CF_BARGAP), stools, the booth (left) and a round table (right), the long table on its rug,
   the table for two, the door at CF_DX 26; below, the terrace (left of CF_TR 120) and the little garden (right). Positions below
@@ -189,7 +189,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 ## Design rules (from Sisi, keep them)
 - All game text is in English (UI, quiz bank, thought experiments, AI prompts). Commit messages stay German.
 - HUD (Sisi, 8 Dec 2026): the top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers like the map, no boxes
-  (`HUD_ART` in `12-polish.js`, class `.hst`; tests find them by their aria-label, e.g. "Help"); the
+  (`HUD_ART` in `12-polish.js`, class `.hst`; tests find them by their aria-label, e.g. "Help"); the bottom row too: Home is a
+  little house, the chat a speech bubble, online and coins outlined text without boxes; the
   online chip never says "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn` shows the
   field), one row of buttons at the bottom, the map smaller (2 px per map pixel, no label).
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).

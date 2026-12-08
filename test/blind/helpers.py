@@ -79,7 +79,7 @@ class Ctx:
         self.pg.wait_for_timeout(1200)
 
     def home(self):
-        self.press(self.btn("← Home"))
+        self.press(self.btn("Home"))
         # back home the "you are visiting" line under the title goes away
         self.pg.get_by_text("you are visiting").wait_for(state="hidden", timeout=6000)
         self.pg.wait_for_timeout(800)

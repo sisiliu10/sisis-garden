@@ -14,13 +14,13 @@
 // the coffee bar (top right), the community table (left), the table for two (right), a little round table (bottom left,
 // Sisi: "only things typical for a café", no bookshelf or armchair), the record player and the cat's basket, the door in
 // the front wall. Around the house: lawn, a hedge, a few trees and, far behind, the garden's own horizon.
-const CFW=232,CFH=350,CFWALL=56;   // portrait since the evening of 8 Dec 2026 (Sisi: "not as user friendly as the garden on a phone"): as narrow as the garden, rows from the bar down to the door   // 8 Dec 2026 (Sisi: one room that fills the screen, zones instead of furniture on the walls)   // inside the walls, and where the back wall meets the floor
+const CFW=232,CFH=322,CFWALL=56;   // portrait since the evening of 8 Dec 2026 (Sisi: "not as user friendly as the garden on a phone"): as narrow as the garden, rows from the bar down to the door   // 8 Dec 2026 (Sisi: one room that fills the screen, zones instead of furniture on the walls)   // inside the walls, and where the back wall meets the floor
 const CF_BX=56;   // the bar's art was drawn for x 104-224; it now stands at 160-280 (everything of the bar is shifted by this)
 const CF_IDA={x:134,y:93};
 const CF_GBENCH=[214,CFH+20],CF_BATH=[178,CFH+26],CF_ARCH=[130,160],CF_ARCHY=CFH+30,CF_ROSES=[[226,CFH+36],[194,CFH+42],[148,CFH+50]];   // the garden: bench, bird bath, rose arch (x of its posts), rose bushes
-const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:196},CF_STAGE=[128,214],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
+const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:188},CF_STAGE=[126,206],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
-const CF_LONG={x0:64,x1:168,y:262},CF_LOVE=[182,322],CF_T2=[184,180],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,128],[138,128],[176,128]];
+const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,128],[138,128],[176,128]];
 // not a box any more (Sisi, 7 Dec 2026 evening: "not a rectangle, like an indie dev built it"): an L-shaped house. The hall
 // runs across the back; on the right a wing comes forward; in the corner on the left lies the terrace, where the door is.
 // The walls facing you are cut low, so you see in, with flower boxes on top.
@@ -30,7 +30,7 @@ const CF_FA=CFH,CF_FX=CFW+8,CF_DX=26,CF_WR=CFW;   // (the L-shaped house is gone
 const CF_TB=CFH+52;   // the terrace in front of the café, the whole width of it   // the terrace's foot: below the house
 function cfBayX(y){return 0;}   // the bay is gone (Sisi, 8 Dec 2026: it read like a fault in the wall): the left wall runs straight   // the inner face of the left wall
 function cfTerr(x,y){return y>=CFH&&y<=CF_TB&&x>=-6&&x<=CFW+6;}   // the terrace: in front of the café, as wide as it   // the house's corner, and a round patio spilling out of it
-const CF_PLANTS=[[214,236],[14,300]];   // a fiddle-leaf fig by the bar's end (Gerald), a monstera by the door
+const CF_PLANTS=[[216,222],[14,286]],CF_PLANT3=[16,222],CF_COAT=[52,306];   // a leafy plant between the booth and the long table, a coat stand by the door (Sisi: fewer lonely pieces)   // a fiddle-leaf fig by the bar's end (Gerald), a monstera by the door
 // the seats (Sisi: "you should be able to sit down"): x, y of the sitter's feet, the kind of seat, and where you stand
 // when you get up. Everyone sits facing the room. Window seat 0-2, community table 3-6, table for two 7-8, round table 9-10,
 // the bistro table on the terrace 11-12.
@@ -95,13 +95,13 @@ function cafeBlocked(x,y){
   if(CF_STOOLS.some(([sx,sy])=>Math.abs(x-sx)<6&&Math.abs(y-sy)<3))return true;
   if(x>CF_LONG.x0-3&&x<CF_LONG.x1+3&&y>CF_LONG.y-20&&y<CF_LONG.y+21)return true;   // the community table and its two benches
   if(Math.abs(x-CF_CAT[0])<15&&y>CF_CAT[1]-6&&y<CF_CAT[1]+4)return true;   // the cat's basket
-  if(CF_PLANTS.some(([px,py])=>Math.abs(x-px)<7&&Math.abs(y-py)<4))return true;   // the big plants
+  if(CF_PLANTS.concat([CF_PLANT3,CF_COAT]).some(([px,py])=>Math.abs(x-px)<7&&Math.abs(y-py)<4))return true;   // the big plants, the coat stand
   if([CF_LOVE,CF_T2].some(([tx,ty])=>((x-tx)/19)**2+((y-ty)/6)**2<1))return true;   // the round tables
   if(CF_CHAIRS.some(([cx,ty])=>Math.abs(x-cx)<8&&y>ty-6&&y<ty+4))return true;   // and their chairs
   return false;
 }
 // a real path on a 4 px grid (the room has corners), straightened, like in the arcade hall
-const CF_STOPS=[[CF_BARGAP,124],[100,140],[100,216],[44,226],[CF_DX,CFH+14],[214,300],[214,216],[130,214],[CF_DX,CF_TB-6],[10,CFH+14],[100,CFH+14],[40,300]];
+const CF_STOPS=[[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH+14],[214,284],[214,208],[126,206],[CF_DX,CF_TB-6],[10,CFH+14],[100,CFH+14],[40,280]];
 function cGo(tx,ty,cb){
   const C=4,x0=-18,y0=82,nx=Math.ceil((CFW+12)/C)+1,ny=Math.ceil((CF_TB-y0)/C)+1,blk=cafeBlocked;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
@@ -612,9 +612,9 @@ function drawRecCrate(){const x=205,y=265;R(x-8,y-13,17,13,CF_INK);
 // tables (a different one each time), wipes it and goes back.
 // She stands right behind the table, the top hides her legs, and her right hand on the cloth goes round in small circles
 // (Sisi, 8 Dec 2026: a lone rectangle sliding to and fro looked odd).
-const IDA_TRIPS=[{to:[CF_LONG.x0-9,CF_LONG.y-2],via:[[100,138],[100,216],[54,230]]},   // the long table: she wipes it from its end, not standing on it (Sisi)
-  {to:[CF_LOVE[0]+10,CF_LOVE[1]-6],via:[[150,138],[150,215],[214,215],[214,300]]},
-  {to:[CF_T2[0]+4,CF_T2[1]-6],via:[[150,138]]},{to:[CF_T3[0]+9,CF_T3[1]-6],via:[[100,138],[100,216],[40,230],[CF_DX,CFH-10],[CF_DX,CFH+14]]}];
+const IDA_TRIPS=[{to:[CF_LONG.x0-9,CF_LONG.y-2],via:[[100,136],[100,208],[46,214]]},   // the long table: she wipes it from its end, not standing on it (Sisi)
+  {to:[CF_LOVE[0]+10,CF_LOVE[1]-6],via:[[150,136],[150,206],[214,206],[214,282]]},
+  {to:[CF_T2[0]+4,CF_T2[1]-6],via:[[150,138]]},{to:[CF_T3[0]+9,CF_T3[1]-6],via:[[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14]]}];
 const IDA_CYC=90,IDA_SP=24,IDA_WIPE=7;
 function idaPath(k){return [[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],...IDA_TRIPS[k].via,IDA_TRIPS[k].to];}
 function idaAlong(P,d){for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);
@@ -723,7 +723,7 @@ function renderCafe(t){
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
-    ...CF_PLANTS.map(([x,y],i)=>({y,d:()=>i?cf3Monstera(x,y):cf3Fig(x,y)})),
+    ...CF_PLANTS.map(([x,y],i)=>({y,d:()=>i?cf3Monstera(x,y):cf3Fig(x,y)})),{y:CF_PLANT3[1],d:()=>drawCafePlant(CF_PLANT3[0],CF_PLANT3[1])},{y:CF_COAT[1],d:()=>cfCoatStand(CF_COAT[0],CF_COAT[1])},
     {y:CF_T3[1]+1.5,d:()=>drawBistroTable(CF_T3[0],CF_T3[1],t)},{y:CF_T3[1]+2,d:()=>drawParasol(CF_T3[0],CF_T3[1],t)},
     ...CF_CHAIRS.map(([cx,ty,i,b])=>({y:ty+.5,d:()=>{const sat=cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i);if(b){drawBistroBack(cx,ty+1);if(!sat)drawBistroFront(cx,ty+1);return;}
       if(!sat)cf3Chair(cx,ty+1);else cf3ChairBack(cx,ty+1);}})),
@@ -1100,3 +1100,11 @@ let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!
 // on a phone the keyboard covers the bottom of the screen: the panel moves up above it
 if(window.visualViewport){const vv=window.visualViewport,fit=()=>{const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);idaP.style.bottom=kb>60?(kb+8)+'px':'';};
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}
+
+// a coat stand by the door: a dark wooden pole on three feet, a hat, a scarf and somebody's tote bag on its hooks
+function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAlpha=1;
+  R(x-6,y-1,13,2,CF_INK);R(x-5,y-1,11,1,'#6a4228');R(x-1,y-34,3,34,CF_INK);R(x,y-34,1,33,'#8a5a36');
+  R(x-5,y-33,11,2,CF_INK);R(x-4,y-33,9,1,'#a8744a');
+  R(x-8,y-37,8,4,CF_INK);R(x-7,y-36,6,2,'#c9714f');R(x-9,y-33,10,1,CF_INK);   // a hat
+  R(x+2,y-32,5,14,CF_INK);R(x+3,y-31,3,12,'#4f8a5a');for(let k=0;k<4;k++)R(x+3,y-29+k*3,3,1,'#f2c94c');   // a striped scarf
+  R(x-8,y-30,6,10,CF_INK);R(x-7,y-29,4,8,'#e8dcc0');R(x-6,y-26,2,2,'#c9714f');}   // a tote bag
