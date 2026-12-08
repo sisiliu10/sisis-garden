@@ -67,7 +67,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Vegetable patch (`10-veg.js`, Sisi 6 Dec 2026): six plots in the lower-left garden (VPLOTS, below the skill beds, which
   can't go below y 436 any more) in one raised wooden bed (no fence, Sisi; keep a way open between the bed and the
   grill), a carrot sign on a stake at its left, each plot full of its crop, and a crate. Seeds cost coins, crops grow in real time (VEG, nine kinds: radish 1 min to pumpkin 8 h; new kinds also go into VEG_KINDS in `bridge.js`),
-  ripe ones are tapped into the crate. Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
+  ripe ones are tapped into the crate. Since 8 Dec (Sisi): the crate sells (each kind has `sell`; today's price from the date, and
+  each one of a kind sold today fetches 8% less, down to half; what you sold today stays in the browser), a growing plot can be
+  fertilized once (a third of the seed price, halves the time left, `f` in the plot), and a berry bush above the bed gives
+  3 berries once a day (`d` = the day picked). Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
   public so visitors' games draw the patch; visitors only look. Portal: browser only. Next: a market stall (sell live to
   a visitor, daily prices from the date), then kitchen recipes.
 - Lawn and mower (`10-lawn.js`, Sisi 6 Dec 2026): the lawn grows only while you're away (1/2/4/7 days: tufts, weeds,

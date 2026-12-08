@@ -1673,7 +1673,8 @@ def veg(pw, chk, device):
         chk("it says when it will be ready", tag("Radish, ready in"))
         chk("saved only in the player's own row", wait_text_fn(pg, lambda: any(p != "gardens/%s/x/veg" % SISI for p in vegw()) and all(SISI not in p for p in vegw()), 4000), str(vegw()))
         pg.wait_for_timeout(2800); c.point(*spot(0)); pg.wait_for_timeout(1500)
-        chk("tapping it before it's ripe doesn't pick it", p0().get("c") == "radish" and V()["crate"] == {})
+        chk("tapping it before it's ripe doesn't pick it: it shows how long and the fertilizer", p0().get("c") == "radish" and V()["crate"] == {} and V()["open"] and seen(pg.get_by_text("Ready in")))
+        c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
         pg.evaluate("()=>{window.__vgSkip=61e3}"); pg.wait_for_timeout(500)
         chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
         pg.wait_for_timeout(2800); c.point(*spot(0))
@@ -1683,6 +1684,21 @@ def veg(pw, chk, device):
         c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
         saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
         chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 6, str(saved))
+        c.point(*spot("bush"))
+        chk("the berry bush gives three berries a day", wait_text_fn(pg, lambda: V()["crate"].get("berry") == 3 and V()["bush"] != "", 6000), str(V()))
+        pg.wait_for_timeout(600); c.point(*spot("bush")); pg.wait_for_timeout(2500)
+        chk("only once a day", V()["crate"].get("berry") == 3 and tag("Fresh berries tomorrow"), str(V()))
+        c.point(*spot(1)); wait_text_fn(pg, lambda: V()["open"], 6000)
+        c.press(btn("carrot")); pg.wait_for_timeout(700)
+        coins = V()["coins"]
+        c.point(*spot(1))
+        chk("tapping a growing plot offers fertilizer", wait_text_fn(pg, lambda: V()["open"], 6000) and pg.locator("#vegL button[data-k=fert]").count() == 1)
+        c.press(pg.locator("#vegL button[data-k=fert]")); pg.wait_for_timeout(600)
+        chk("fertilizing costs coins, once", (V()["plots"][1] or {}).get("f") is True and V()["coins"] == coins - 3, str(V()))
+        c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
+        before = V()["coins"]
+        c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(700)
+        chk("selling the berries empties them from the crate and pays coins", "berry" not in V()["crate"] and V()["coins"] > before, str(V()))
     finally:
         c.close()
 

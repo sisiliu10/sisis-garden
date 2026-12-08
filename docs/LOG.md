@@ -1293,3 +1293,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Built: hold something from Ida's menu and tap a resident in the café: they get it and hold it. Each has a favourite (Marta pain au chocolat, Otto americano, Pia banana bread, Leon espresso) and a line for it. They remember on this device (count, last thing, day: `garden-town-<uid>`) and thank you again the next day; after three treats they greet you as a regular. Players can treat each other too: presence carries what you hold (`cu`) and a gift for a few seconds (`gf`: to whom, what, which time); the other game puts it in their hands, and Ida says who it's from. Nothing is stored on the server.
 - Ida's wiping (Sisi: "a rectangle moving to and fro"): she stands right behind the table, the top hides her legs, her right arm reaches to the cloth and goes round in small circles, with a wet shine behind it.
 - The iPhone zoom fix only changes on a real Safari zoom step (no rescaling from a sliding toolbar). Sisi says the flicker was there before: still open, waiting for when and where it happens.
+
+## 8 Dec 2026 (morning): the patch pays
+- Sisi asked whether the waiting made sense: the times were fine (Hay Day style: minutes while you play, hours for later, 8 h overnight) but nothing paid back. Now the crate sells: each kind has a price above its seed (radish 3 for 2, pumpkin 64 for 30), prices move a little every day (from the date, the same for everyone) and fall 8% for each one of a kind sold that day (down to half), so farming radishes in a loop stops paying.
+- Fertilizer: tap a growing plot of yours, pay a third of the seed price, the time it still needs is halved. Once per crop.
+- A berry bush above the bed ripens every day: tap it for 3 berries (sell 4 each).
+- Ida's bun has its own outline (Sisi: a gap in her hair).
