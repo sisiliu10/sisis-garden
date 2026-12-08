@@ -223,7 +223,6 @@ function cf3NatDraw(win){const r=rng(808),{x0,y0,x1,y1}=CF3_NAT;
   for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],n=Math.ceil(Math.hypot(bx-ax,by-ay));
     for(let k=0;k<=n;k++){const x=Math.round(ax+(bx-ax)*k/n),y=Math.round(ay+(by-ay)*k/n);R(x-9,y-1,18,3,'#c4a978');}
     for(let k=0;k<=n;k++){const x=Math.round(ax+(bx-ax)*k/n),y=Math.round(ay+(by-ay)*k/n);R(x-8,y-1,16,3,'#d8c08f');if(k%5===2)R(x-5+((x*7+y)%9),y,2,1,'#bfa577');}}
-  for(let i=0;i<7;i++){const x=CFW+22+i*16+((i*7)%5),y=CF_TB-18+i*9+((i*5)%4);R(x-1,y-1,10,6,'#8f9a86');R(x,y,8,4,'#c9ccbc');R(x,y,8,1,'#e0e2d6');}
   // a few flowers, only in clusters by the path and at the bushes: snowdrops in winter, otherwise the garden's colours
   const bloom=(cx,cy)=>{for(let k=0;k<3+Math.floor(r()*3);k++){const fx=Math.round(cx+r()*10-5),fy=Math.round(cy+r()*6-3);
     R(fx,fy+1,1,2,'#3c8a3a');if(win){R(fx,fy,1,1,'#ffffff');R(fx+1,fy+1,1,1,'#e6ecef');}else R(fx,fy,1,1,['#f2c94c','#ffffff','#f4a7b9'][Math.floor(r()*3)]);}};

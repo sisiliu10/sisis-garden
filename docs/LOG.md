@@ -1358,3 +1358,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (16:00): café view like the garden, sticker buttons
 - Sisi: on the laptop the café was far too close, she doesn't want the view following her: "make the view like the main garden"; the top-right buttons look ugly; the CAFE IDA board on the counter goes. Now the whole café shows, still, on laptop and phone (pinch in: it follows you). Friends, Add, Music and Help are drawn pixel stickers (two friends, a sprout in a pot, two notes, a wooden sign) with an ink outline and shadow like the map; tests use the aria-label "Help". The counter's name board is gone.
+
+## 8 Dec 2026 (16:45): café closer on phones, darker night outside
+- Sisi agreed to two of my suggestions. On phones the café starts one step closer when at most a tenth of its width is then off screen (dpr-3 iPhones); the view starts on the room's middle and only slides once you walk into the outer tenth. At night the garden around the café is much darker (it had stars in the window but a bright lawn). The loose stepping stones on the lawn right of the café are gone.
