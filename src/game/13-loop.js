@@ -14,7 +14,7 @@ document.getElementById('chatbar').addEventListener('submit',e=>{e.preventDefaul
 function drawBubbles(){
   const now=performance.now(), items=[];
   const sc=scene==='house'?'house':scene==='island'?'island':scene==='thought'?'thought':scene==='group'?'group':'garden';
-  const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?[(RX+x)*S,(RY+y)*S]:[(VX+x)*S,(OY+y-camR)*S];
+  const toS=(x,y)=>sc==='group'?[(grpOX+x)*S,(grpOY+y)*S]:sc==='thought'?[(gxOX+x)*S,(gxOY+y)*S]:sc==='island'?[(IX+x)*S,(IY+y)*S]:sc==='house'?(hroom===5&&typeof ciS==='function'?(([a,b])=>[(RX+a)*S,(RY+b)*S])(ciS(x,y)):[(RX+x)*S,(RY+y)*S]):[(VX+x)*S,(OY+y-camR)*S];
   const myY=deskSit&&sc==='house'?av.y-34:av.y; // sitting at the desk: the bubble goes above the computer, not over the chair
   const myLift=deskSit?0:potLift(myPot());
   if(mySay&&mySay.until>now) items.push({id:'me',x:av.x,y:myY,t:mySay.t,lift:myLift});
@@ -80,6 +80,7 @@ function update(dt,t){
     updateCat(dt);return updateRest(dt,t);}
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
+  const cfIso=scene==='house'&&hroom===5&&typeof cfIsoKeys==='function';if(cfIso&&(dx||dy))[dx,dy]=cfIsoKeys(dx,dy);   // the café lies on a diamond grid: keys still walk along the screen
   if(av.water>0){dx=dy=0;}
   else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();}else{dx=tx/dd;dy=ty/dd;}}
   const len=Math.hypot(dx,dy); av.moving=false;
@@ -93,7 +94,7 @@ function update(dt,t){
     const stuck=blocked(av.x,av.y);
     if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;} if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}
     if(!mx&&!my&&av.target){const sx=av.x+dy*sp,sy=av.y-dx*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}else av.target=null;}
-    av.moving=mx||my; if(Math.abs(dy)>.3)av.back=dy<0;
+    av.moving=mx||my; if(cfIso){const sxd=dx-dy,syd=(dx+dy)/2;if(Math.abs(sxd)>.2)av.dir=sxd>0?1:-1;if(Math.abs(syd)>.15)av.back=syd<0;}else if(Math.abs(dy)>.3)av.back=dy<0;
     if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-dx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
   }
   if(av.swim&&av.moving&&Math.random()<dt*10)spawn({kind:'splash',x:av.x+(Math.random()*12-6),y:av.y-8,vx:(Math.random()-.5)*16,vy:-14,floor:av.y-7,life:.4});

@@ -90,7 +90,14 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
   the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe
   a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
-  seat (`CF_SEATS`); see below). Game files share one scope: give every
+  seat (`CF_SEATS`); see below).
+  ISOMETRIC since the evening of 8 Dec (Sisi chose it from previews: "a house with a roof, Sims-like"): `10-cafe-iso.js`
+  (after `10-town.js`) overrides the café's drawing, walking, tapping and seats. The café is a little iso house on the lawn at
+  garden scale; outside you see the roof and facade, inside the roof fades (`ciRoofA`) and the front walls are knee-high.
+  In the café `av.x/av.y` are FLOOR units u/v (16 per tile, room 0..CI_N 112), not screen pixels: `ciS(u,v,z)` projects,
+  `ciFloor(sx,sy)` goes back, arrow keys turn through `cfIsoKeys`. Polygons only via `ciPoly`/`ciLine` (whole pixels, no
+  canvas paths: they anti-alias). Its constants (CI_*) and `CI_SEATS` are the truth; older positions above are history.
+  Game files share one scope: give every
   function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
 - The town's residents (`10-town.js`, Sisi 7 Dec 2026, design doc "Living Town: Design"): Marta, Otto, Pia, Leon live by
   routines from the clock (a town day = 4 real hours), the same for everyone; they sit in the café (their seats count as taken),
