@@ -94,7 +94,10 @@ function hudSticker(draw){const n=18,c=document.createElement('canvas');c.width=
   const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,w,h);};draw(P);
   const d=x.getImageData(0,0,n,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&a[(j*n+i)*4+3]>0,ink=[];
   for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
-  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));return c.toDataURL();}
+  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));
+  // centred in its square, so every sticker has the same footprint and the gaps look even (Sisi, 8 Dec 2026)
+  const e=x.getImageData(0,0,n,n).data;let x0=n,y0=n,x1=-1,y1=-1;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(e[(j*n+i)*4+3]>0){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}
+  if(x1<0)return c.toDataURL();const o=document.createElement('canvas');o.width=o.height=n;o.getContext('2d').drawImage(c,Math.floor((n-(x1-x0+1))/2)-x0,Math.floor((n-(y1-y0+1))/2)-y0);return o.toDataURL();}
 const HUD_ART={
   bGardens:P=>{   // two friends, one a little behind the other
     P(9,0,4,1,'#3a2a26');P(8,1,6,4,'#3a2a26');P(9,3,4,4,'#e9b48a');P(8,3,1,2,'#3a2a26');P(13,3,1,2,'#3a2a26');P(10,4,1,1,'#2a2430');P(12,4,1,1,'#2a2430');

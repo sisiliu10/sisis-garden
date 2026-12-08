@@ -508,7 +508,7 @@
   .btn.qjoin{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;top:60px;z-index:6;font-size:15px;background:#e8506c;color:#fff}
   .ptag{position:fixed;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);color:#fff;background:rgba(42,36,48,.72);padding:2px 5px;white-space:nowrap;pointer-events:none;z-index:3}
   /* the town's residents (Vera: their names must read): ink on paper, the bubbles' size, a hard shadow */
-  .ptag.rtag{font-family:'Pixelify Sans',sans-serif;font-size:11px;font-weight:600;color:var(--ink);background:var(--paper,#fffdf7);border:1px solid var(--ink);box-shadow:1px 1px 0 var(--ink);padding:0 3px;line-height:13px;opacity:.94}
+  .ptag.rtag{font-family:'Pixelify Sans',sans-serif;font-size:10px;font-weight:600;color:#6a4a36;background:rgba(246,231,200,.88);border:0;box-shadow:0 1px 0 rgba(106,74,54,.35);padding:0 4px;line-height:12px}   /* residents' names: a small soft cream tag, not a white box (Sisi, 8 Dec 2026) */
   .online{color:#3d9a35;font-weight:600}
   .logs{margin-top:10px;border-top:2px dashed #d9d2c4;padding-top:8px}
   .logs:empty{display:none}
@@ -1714,6 +1714,13 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 @media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
+
+/* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
+.title.cftitle{line-height:1;white-space:nowrap;color:#f6e7c8;text-shadow:1px 0 0 #8a5a36,-1px 0 0 #8a5a36,0 1px 0 #8a5a36,0 -1px 0 #8a5a36,0 calc(2px*var(--s)) 0 #8a5a36}   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle .t1,.title.cftitle .t2{display:inline;font-size:calc(15px*var(--s));padding:0}
+.title.cftitle .t2{margin-left:.4em}
+/* the top-right stickers: one size, one gap */
+.hud.r{gap:10px}.frw{gap:10px}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -18854,7 +18861,10 @@ function hudSticker(draw){const n=18,c=document.createElement('canvas');c.width=
   const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,w,h);};draw(P);
   const d=x.getImageData(0,0,n,n),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&a[(j*n+i)*4+3]>0,ink=[];
   for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))ink.push([i,j]);
-  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));return c.toDataURL();}
+  x.fillStyle='#2a2430';ink.forEach(([i,j])=>x.fillRect(i,j,1,1));
+  // centred in its square, so every sticker has the same footprint and the gaps look even (Sisi, 8 Dec 2026)
+  const e=x.getImageData(0,0,n,n).data;let x0=n,y0=n,x1=-1,y1=-1;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(e[(j*n+i)*4+3]>0){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}
+  if(x1<0)return c.toDataURL();const o=document.createElement('canvas');o.width=o.height=n;o.getContext('2d').drawImage(c,Math.floor((n-(x1-x0+1))/2)-x0,Math.floor((n-(y1-y0+1))/2)-y0);return o.toDataURL();}
 const HUD_ART={
   bGardens:P=>{   // two friends, one a little behind the other
     P(9,0,4,1,'#3a2a26');P(8,1,6,4,'#3a2a26');P(9,3,4,4,'#e9b48a');P(8,3,1,2,'#3a2a26');P(13,3,1,2,'#3a2a26');P(10,4,1,1,'#2a2430');P(12,4,1,1,'#2a2430');
@@ -19574,7 +19584,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796755061"></script>
+<script src="config.js?v=1796755476"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19650,7 +19660,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 19:37';
+  const BUILD = '08.12. 19:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20459,7 +20469,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 19:37';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 19:44';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

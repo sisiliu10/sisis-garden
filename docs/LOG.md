@@ -1379,3 +1379,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (19:50): the café laid out like the garden
 - Sisi: "lay the café out like the garden". The café uses the garden's very scale (`sceneBox` = the garden's), shows whole on a phone, stands low like the garden's world with the sky above and its name "Café Ida" set like "Sisi's Garden" (`cfTitle`, a DOM title placed from RX/RY), stars at night, lawn beside and below. The cover mode of 19:28 is off (`cafeCover()` false).
+
+## 8 Dec 2026 (20:00): UI hierarchy in the café
+- Sisi: "Café Ida" too large and oddly broken, Marta's white label looked like debug, the top-right icons uneven. The café's name is one line, smaller, warm cream with a brown rim; residents' names are small soft cream tags without a border; the top-right stickers are centred in equal squares with even 10 px gaps.

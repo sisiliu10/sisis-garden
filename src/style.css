@@ -490,7 +490,7 @@
   .btn.qjoin{position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;top:60px;z-index:6;font-size:15px;background:#e8506c;color:#fff}
   .ptag{position:fixed;font-family:Silkscreen,monospace;font-size:var(--sk10,10px);color:#fff;background:rgba(42,36,48,.72);padding:2px 5px;white-space:nowrap;pointer-events:none;z-index:3}
   /* the town's residents (Vera: their names must read): ink on paper, the bubbles' size, a hard shadow */
-  .ptag.rtag{font-family:'Pixelify Sans',sans-serif;font-size:11px;font-weight:600;color:var(--ink);background:var(--paper,#fffdf7);border:1px solid var(--ink);box-shadow:1px 1px 0 var(--ink);padding:0 3px;line-height:13px;opacity:.94}
+  .ptag.rtag{font-family:'Pixelify Sans',sans-serif;font-size:10px;font-weight:600;color:#6a4a36;background:rgba(246,231,200,.88);border:0;box-shadow:0 1px 0 rgba(106,74,54,.35);padding:0 4px;line-height:12px}   /* residents' names: a small soft cream tag, not a white box (Sisi, 8 Dec 2026) */
   .online{color:#3d9a35;font-weight:600}
   .logs{margin-top:10px;border-top:2px dashed #d9d2c4;padding-top:8px}
   .logs:empty{display:none}
@@ -1696,3 +1696,10 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 @media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
+
+/* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
+.title.cftitle{line-height:1;white-space:nowrap;color:#f6e7c8;text-shadow:1px 0 0 #8a5a36,-1px 0 0 #8a5a36,0 1px 0 #8a5a36,0 -1px 0 #8a5a36,0 calc(2px*var(--s)) 0 #8a5a36}   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle .t1,.title.cftitle .t2{display:inline;font-size:calc(15px*var(--s));padding:0}
+.title.cftitle .t2{margin-left:.4em}
+/* the top-right stickers: one size, one gap */
+.hud.r{gap:10px}.frw{gap:10px}
