@@ -1383,10 +1383,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 8 Dec 2026 (20:00): UI hierarchy in the café
 - Sisi: "Café Ida" too large and oddly broken, Marta's white label looked like debug, the top-right icons uneven. The café's name is one line, smaller, warm cream with a brown rim; residents' names are small soft cream tags without a border; the top-right stickers are centred in equal squares with even 10 px gaps.
 
-## 8 Dec 2026, evening: Café Ida isometric
-- Built: Sisi chose the isometric look from the previews ("Ja"). `src/game/10-cafe-iso.js` replaces how the café is drawn,
-  walked and tapped: a little iso house on the lawn, roof and facade outside, the roof fades when you enter, front walls
-  knee-high. Booth, bar with stools, two round tables, terrace with a bistro table, plants, coat stand, finds kept.
-- Decisions: café coordinates are floor units u/v now; arrow keys are turned to the iso axes; seat stand spots and find
-  boxes checked so taps never land on the wrong thing (the jar's box sat over the booth seat).
-- Assumptions: the same 12 seats and 7 finds as before; Ida walks two trips along the bar.
+## 8 Dec 2026, 20:40: back to the old perspective
+- Sisi: "Nee bitte wie davor machen das Spiel perspektivisch". The isometric café is reverted; the café is the front view
+  from cf8d9c4 again (same perspective as the rest of the game). The iso code is in the history (470d014) if wanted later.
