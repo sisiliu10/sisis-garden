@@ -60,12 +60,18 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - A still under UI (the sign-in backdrop): before round 1, work out where the card lands in picture pixels and measure
   the props' x range with a script (non-green columns): every prop fully above or below the card, at least 12 CSS px
   from every screen edge, no prop cut by the bottom. These were all three of her rounds on 7 Dec.
+- Ask her for an extra "Later:" line for things outside the change: her walk and her verdict come from one agent, and
+  the verdict stays about the change.
+- Moving a prop in a still: check what it lands on (8 Dec: the girl moved down onto the crate). Crop the area and look
+  before you ask her.
 - When she ships one size but not the other (7 Dec: computers yes, phones no), ship the shipped half behind a flag
   (`GATE_TALL`) and leave the other on a branch, instead of holding all of it back another day.
 
 ## How to find good ideas
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
   browser). On 6 Dec it was an empty blue screen: the first step of the funnel had never been looked at.
+- Shoot phones at device pixel ratio 3 (a real iPhone). At ratio 1 the game falls back to its smallest whole scale and
+  rooms look like postage stamps no player sees (7 Dec: a whole backlog item came from that). `test/shots.py` does it.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
@@ -77,7 +83,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers. Read the new players' steps
   (web and CrazyGames, phone and computer): the step where the most players stop is today's best candidate, ahead of
   your own ideas. Write the numbers and the biggest drop into "Heute". Fix one drop at a time and compare the next days.
-  While the counter is still empty (6 Dec: no days yet), say so and pick by impact and effort.
+  While the counter is still empty (6 Dec: no days yet), say so and pick by impact and effort. If the fetch waits on a
+  permission prompt (8 Dec, unattended run), don't work around it: write "not read" in "Heute" and go on.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -106,6 +113,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Pixel checks for falling things: measure against a clean patch of sky (white flakes on snow are invisible; clouds
   move too, so pick a cloud-free clip), and average several frame pairs.
 - A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
+- Another session may push while you test: fetch before pushing; on a conflict take theirs for `index.html` and
+  `version.txt`, rebuild, rerun `--quick`, then push.
 - If a test fails twice for the same reason, find the cause instead of rerunning. Under 3 workers a tap with a fixed
   wait after it is the usual cause: wait until the next thing is seen (`wait_seen`) and tap again if it isn't.
 - `test/serve.py` signs everyone in; `?out=1` gives the signed-out page with the sign-in card (journey `gate`).
@@ -117,6 +126,7 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
 - `tools/gate_bg.py` renders the sign-in backdrop from the portal build; `GATE_GX` in `src/bridge.js` must match the OX
   it prints. Rerun it when the garden's look changes (the backdrop is a still copy, it won't follow by itself).
+- `tools/gate_bg.py tall|wide` renders one picture; it locks the camera (`__camLock`), so props may stand low.
 - A rendered still can be tidied without touching the game: wrap `bgc.fillRect` while calling `drawBG()` to skip
   details, mutate `POOL`/`BOARD` to move props out, keep the camera at 0 (the avatar's feet above 80% of the view
   height, or it scrolls), and fix single rows with PIL afterwards.

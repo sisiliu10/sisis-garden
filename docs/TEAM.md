@@ -214,17 +214,20 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   (slide ladder and carrot sign at the screen edges). **On main for computers**; phones keep the blue background
   (`GATE_TALL = false`). The fixed phone picture is on branch `team/2026-12-07` (`GATE_TALL = true` there): next
   session one fresh Vera round on `python3 test/gate_shots.py <dir>`, then merge if "ship".
+- **Status (8 Dec):** Vera round 1 fix (the girl's hair right under the card's edge, the slide ladder at the right edge),
+  round 2 **ship**. On main for phones too (`GATE_TALL = true`); `team/2026-12-07` is superseded.
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
-- Sign-in card with the garden behind it **on phones**: branch `team/2026-12-07`, one fresh Vera round, then merge
-  (computers shipped 7 Dec). Impact 3, effort 1, no.
-- Kitchen (Vera's walk, 7 Dec): on the phone it is a postage stamp (214 px wide, more dark void than room): draw it at
-  the café's phone scale and let the view follow you. Also: calmer two-cream floor and a job for the empty lower half;
-  cabinets and fridge without ink outline; the door reads as a radiator. Impact 2, effort 2, no.
+- Kitchen (Vera's walk, 7 Dec): calmer two-cream floor and a job for the empty lower half; cabinets and fridge without
+  ink outline; the door reads as a radiator. Impact 2, effort 2, no. (The "postage stamp on the phone" part was the
+  screenshot tool at pixel ratio 1; on a real phone the rooms fill the width. Fixed in `test/shots.py`, 8 Dec.)
+- Winter garden (Vera's walk, 8 Dec): under the snowy hedges the pool is open with a swim ring and a duck, the lawn is
+  summer green, the sunflower blooms. Freeze or cover the pool in December (see "Frozen pond" below). The lawn colour is
+  Sisi's call (she chose the green lawn on 6 Dec). Impact 2, effort 2, no (lawn: needs Sisi).
+- Sign-in backdrop on phones: the lone crate next to the girl reads like a dropped box (Vera, 8 Dec, not a blocker).
+  Impact 1, effort 1, no.
 - The sign-in backdrop shows the green garden in December too (the game has snow): a winter still once the hedge
   flowers are gone in December. Impact 1, effort 1, no.
-- December in the real garden: red and orange flowers bloom on the hedges between the snow caps (Vera: "no flowers in
-  snow"). Leave the hedge flowers out in December like the lawn flowers already are. Impact 2, effort 1, no.
 - The brown ovals in the back hedge read as mud pancakes or logs lying in the bushes (Vera, twice). Give them a shape that
   reads (a stump? a hedgehog's den?) or remove them. Impact 1, effort 1, no (it is garden art: show Sisi before/after).
 - The yellow gardener number on the blue box of the sign-in card is only just readable (Vera). Impact 1, effort 1, no.
@@ -255,6 +258,28 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (8. Dez, Team-Session 13:13)
+- **Players' signals:** not read today: the fetch of `play?stats=1` waited for a permission prompt nobody could answer
+  (the session runs unattended). Yesterday's state: no days, no votes, no ideas yet. So no measured drop; the first
+  screen (open the page, sign in) stays the step we work on.
+- **Shipped:** on phones the sign-in page now shows the garden behind the card too (cottage and sunflower above it, the
+  girl, the alpaca, the vegetable bed and the pond below), not the plain blue. In December the snowy hedges no longer
+  have red and orange flowers between the snow caps.
+- **Shipped (behind the scenes):** `test/shots.py` shoots the phone at pixel ratio 3 like a real iPhone (at ratio 1 the
+  rooms looked like postage stamps, which no player sees); the winter journey checks the hedges have no flowers in
+  December; `tools/gate_bg.py tall` renders just one picture.
+- **Found while playing:** all places load on phone and desktop; on a real phone the cottage, kitchen and treehouse fill
+  the width (the "tiny kitchen" from yesterday was the screenshot tool); Sisi's café rebuild from this morning loads fine.
+- **Vera's verdicts:** sign-in on phones fix (girl under the card's edge, slide at the edge), then ship. Winter hedges:
+  ship. Her walk (winter garden): the open pool with a swim ring, the summer-green lawn and the blooming sunflower argue
+  with the snow (on the backlog).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** nothing new from the team for the portal (the sign-in page doesn't exist there; the hedges are a small
+  touch). Today's café rebuild from Sisi's sessions is in a fresh `python3 build.py`, if you upload.
+- **Question for Sisi (one):** the garden in December: (a) freeze the pool (ice, no duck or swim ring) and leave the
+  lawn green as you chose; (b) also give the lawn a cooler winter green in December; (c) leave the garden as it is.
+  (Still open since 5 Dec: where the fur coat and bobble hat are sold in December; shop for 30 coins is our default.)
 
 ### Heute (7. Dez, Team-Session 13:13)
 - **Players' signals:** the `play` counter answers (a test POST without steps is turned away cleanly), but still no

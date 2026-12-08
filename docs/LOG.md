@@ -2,6 +2,26 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 8. Dez 2026, 13:13 (Team-Session: Anmeldung am Handy mit Garten, Hecken im Winter ohne Blumen)
+- Spielersignale: heute nicht gelesen. Der Abruf von `play?stats=1` wartete auf eine Erlaubnis, die in der
+  unbeaufsichtigten Sitzung niemand geben konnte. Stand gestern: keine Tage, keine Stimmen, keine Ideen.
+- Gebaut und live: Die Anmeldeseite zeigt jetzt auch am Handy den Garten hinter der Karte (`GATE_TALL = true`).
+  Das hohe Bild neu gerechnet: Mädchen und Alpaka 14 px tiefer, damit Rasen zwischen Karte und Kopf liegt, das Mädchen
+  rechts neben der Kiste statt darauf, die Rutsche 14 px vom Rand. `tools/gate_bg.py` hält die Kamera dafür fest
+  (`__camLock`) und rechnet mit `tall` oder `wide` nur ein Bild. Das neue Beerenbüschlein über dem Beet ist mit drauf.
+- Gebaut und live: Im Dezember keine roten und orangen Blüten mehr in den verschneiten Hecken (auch die einzelnen
+  roten Punkte in der Hecke vor den Beeten). Der Zufallsgenerator wird weiter gezogen, damit sonst nichts verrutscht.
+  Die Winter-Reise prüft es jetzt (`hedge_flowers` in `helpers.py`).
+- Vera: Anmeldung am Handy Runde 1 „fix“ (Haare direkt unter der Kartenkante, Rutschenleiter am Rand), Runde 2 „ship“.
+  Hecken: „ship“. Ihr Rundgang (Garten im Winter): offener Pool mit Schwimmring und Ente, sommergrüner Rasen und
+  blühende Sonnenblume beißen sich mit dem Schnee. Auf der Liste; der Rasen ist Sisis Entscheidung.
+- Werkzeug-Fehler gefunden: `test/shots.py` fotografierte das Handy mit Pixelverhältnis 1. Dann fällt das Spiel auf
+  seine kleinste ganze Vergrößerung zurück und die Räume sehen aus wie Briefmarken; echte Handys (Verhältnis 3) zeigen
+  sie fast bildschirmbreit. Jetzt Verhältnis 3. Die „Briefmarken-Küche“ von gestern war dieser Fehler.
+- Volle Reihe nach dem Push: ALL PASS (78 Reisen, „D veg“ erst im zweiten Anlauf).
+- Ein anderer Lauf (Café am Handy) hat während der Sitzung gepusht: rebased, `index.html`/`version.txt` neu gebaut,
+  Schnelltests nochmal grün, dann gepusht.
+
 ## 7. Dez 2026, 13:13 (Team-Session: Anmeldung zeigt den Garten, am Computer)
 - Spielersignale: `play?stats=1` antwortet, aber weiter keine Tage, keine Stimmen, keine Ideen. Ein leerer POST wird
   sauber abgelehnt (Funktion lebt). Annahme: seit dem 5. Dez hat kein brandneuer Web-Spieler einen Garten angelegt;
