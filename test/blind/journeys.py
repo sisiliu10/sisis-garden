@@ -1788,7 +1788,22 @@ def cafe_finds(pw, chk, device):
         c.close()
 
 
+def cafe_seats(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        for i, where in ((13, "the little bench in the garden"), (0, "the booth under the window"), (11, "the terrace, through the door"), (4, "the long table")):
+            c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i))
+            chk("you walk to %s and sit down" % where, wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().seat") == i, 9000), str(pg.evaluate("()=>window.__cafe()")))
+            c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
+            chk("and get up again", pg.evaluate("()=>window.__cafe().seat") is None)
+    finally:
+        c.close()
+
+
 JOURNEYS += [
+    ("D cafe seats", cafe_seats, DESKTOP),
+    ("P cafe seats", cafe_seats, PHONE),
     ("D cafe finds", cafe_finds, DESKTOP),
     ("P cafe finds", cafe_finds, PHONE),
     ("D cafe gift", cafe_gift, DESKTOP),

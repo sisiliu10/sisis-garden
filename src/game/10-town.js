@@ -28,13 +28,14 @@ const TOWN=[
 let townOff=0;   // the tests move the town clock with this
 const townNow=()=>Date.now()/1000+townOff;
 // the way in: over the terrace and through the door, then round the long table to the seat
-function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,214],[CF_DX,176]];
-  if(spot==='stage')return P.concat([[112,176],[112,124],[88,112]]);
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14]];   // up the terrace, through the door
+  if(spot==='stage')return P.concat([CF_STAGE]);   // Leon plays between the booth and the long table
   const [,,,sx,sy]=CF_SEATS[spot];
-  if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,262],[sx,sy]];   // the terrace: no need to go in
-  if(spot<=6)return P.concat([[112,176],[112,124],[sx,124],[sx,sy]]);
-  if(spot<=8)return P.concat([[112,176],[112,200],[sx,sy]]);
-  return P.concat([[sx,176],[sx,sy]]);}
+  if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];   // the terrace: no need to go in
+  if(spot<=2)return P.concat([[sx,sy]]);   // the booth
+  if(spot<=6)return P.concat([[84,CF_LONG.y-28],[sx,sy]]);   // behind the long table
+  if(spot<=8)return P.concat([[236,224],[sx,sy]]);   // the table for two
+  return P.concat([[236,224],[236,172],[sx,sy]]);}   // the round table by the bar
 const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
 function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
   return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}
@@ -117,6 +118,6 @@ function townTags(place){return townIn(place).map(st=>({id:'res-'+st.R.k,name:st
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
 window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
-window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;
+window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;if(st.place==='cafe'&&typeof cafeFocus==='function')cafeFocus(st.x,y);
   return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
 window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));

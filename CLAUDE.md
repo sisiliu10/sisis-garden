@@ -60,7 +60,19 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   an oval rug lies in front of the long table. Little things to discover (`CF_FINDS`, Sisi: "whimsical worldbuilding"): no
   labels, tap and a line appears: Herr Krümel the mouse, the lost-and-found jar (a new odd thing every day, often a resident's),
   Fritz the cuckoo (full hours), Mochi, Gerald the plant, a coin under the table once a day, the machine's steam heart.
-  Found ones are counted on the device ("3 of 7 little things found"). New finds: add to `CF_FINDS`, keep them wordless until tapped. Lawn, hedge,
+  Found ones are counted on the device ("3 of 7 little things found"). New finds: add to `CF_FINDS`, keep them wordless until tapped.
+  Rebuilt on 8 Dec (Sisi: "a designed interior, not a collection of assets"): ONE room, CFW 320 x CFH 232, covering the
+  screen (`sceneBox` cover: desktop k=4, phones slide; the view follows you). Furniture and surfaces are drawn new in
+  `03-cafe-art.js` (cf3*): a calm herringbone parquet, cream tiles behind the bar, a faded vintage rug, a tufted green booth
+  under the only window (seats 0-2, behind a marble table), the bar as the heart along the back right (`CF_BAR`: back counter
+  with a two-group machine, grinder, sink, shelves of cups and tins; front counter with panels, the cake vitrine, till; three
+  stools), a farmhouse long table with a linen runner (3-6) and three mismatched chairs pushed in from the front, wider
+  bentwood chairs at the two round tables (7-10), three different plants (Gerald is the fig), uneven flower boxes. Outside the
+  door (`CF_DX`=60) the terrace (11-12) and beside it a little overgrown garden: rose arch, stepping stones, bird bath, rose
+  bushes, a hidden bench you can sit on (seat 13, kind 'gbench'). The bay, the wing, the window seat bench and the town
+  (`cafeTown`, kept in the code) are gone from view. One light logic (`cafeAmbient`): soft corners, the bar always warmer,
+  only soft glows at night. Tests reach spots off screen through `cafeFocus` (`__cafeSpot`, `__cafeFind`, `__townSpot` put
+  the avatar next to them first). Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
   the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe

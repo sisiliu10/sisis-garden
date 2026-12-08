@@ -372,10 +372,10 @@ function camFor(y){return clamp(y+OY-H*.62,0,Math.max(0,TH-H));}
 let pxExact=false,scaledFor='';
 // what a scene needs to show in full (game pixels) and the screen space kept free above and below it (CSS px). The cottage
 // uses the same scale as the garden (Sisi, 2 Dec: the larger cottage of 1 Dec was not her thing).
-// the café (Sisi, 8 Dec 2026): scaled to fill the screen's height with the room alone (the view slides sideways where it is wider)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW,h:CF_TB+26,top:56,bot:112,hfit:true};return {w:CW,h:CH,top:0,bot:0};}
+// the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CFW+26,h:CF_TB+26,top:56,bot:112,cover:true};return {w:CW,h:CH,top:0,bot:0};}
 function resize(){
-  const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.hfit?vh2/SB.h:Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
+  const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
   // pixel-perfect, like a console game on a TV: every game pixel becomes exactly k x k screen pixels, so nothing is
   // resampled (no blur, no rows that are a pixel thicker than their neighbours, no shimmer while the view scrolls).
@@ -391,6 +391,7 @@ function resize(){
   // a small, wide window (the 821x462 frame of a game portal): twice the size, with the view following you, instead of a
   // tiny picture at 1x where the names can't be read (Vera, 5 Dec 2026). Needs at least 60% of the scene's height in view.
   if(k<2&&vw*dpr0>=SB.w*2&&vh2*dpr0>=SB.h*1.2){k=2;pxExact=true;}
+  if(SB.cover){k=Math.max(1,Math.round(f));pxExact=true;}   // the café fills the screen (Sisi, 8 Dec 2026: no black around it); the view follows you
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
