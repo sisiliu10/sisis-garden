@@ -216,8 +216,8 @@ function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=ca
 function cafeRecenter(){cfCamHome=true;}
 function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
   // in step with you: the view's offset from you is rounded on its own, so you and the room move by the same whole pixels
-  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2)-Math.round(av.x)-Math.round(cfCam.x-av.x);
-  RY=V.fy?Math.round(H-V.bot-CF_TB-4):Math.round(V.cy)-Math.round(av.y)-Math.round(cfCam.y-av.y);
+  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2)-camRound(cfCam.x,av.x,'cx');
+  RY=V.fy?Math.round(H-V.bot-CF_TB-4):Math.round(V.cy)-camRound(cfCam.y,av.y,'cy');
   if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */

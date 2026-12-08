@@ -176,7 +176,7 @@ function render(t){
   if(scene==='group'){renderGrp(t);return;}
   // the view moves in step with you (Sisi, 8 Dec 2026: "it flickers", "bumpy"): rounding the view and you each on their own let
   // you shake by a pixel against the world while walking; rounding the view's offset from you keeps you both on the same pixels
-  const cr=clamp(Math.round(av.y)+Math.round(camY-av.y),0,Math.max(0,TH-H)),cxr=W<CW?clamp(Math.round(av.x)+Math.round(camXf-av.x),0,CW-W):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
+  const cr=clamp(camRound(camY,av.y,'gy'),0,Math.max(0,TH-H)),cxr=W<CW?clamp(camRound(camXf,av.x,'gx'),0,CW-W):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
     // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails

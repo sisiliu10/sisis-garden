@@ -2375,6 +2375,13 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
+// rounds a camera that follows you (c) around you (a). While it moves: in step with you (you and the world never shake by a
+// pixel against each other). While it rests and you walk: plain rounding, or the whole world hopped by a pixel back and
+// forth with every step (Sisi, 8 Dec 2026: "Bild flackert", in the garden too). Same c and a again: the same answer.
+const camRoundM={};
+function camRound(c,a,key){const m=camRoundM[key];let r;
+  if(m&&m.c===c&&m.a===a)r=m.r;else if(m&&Math.abs(m.c-c)<1e-3)r=Math.round(c);else r=Math.round(a)+Math.round(c-a);
+  camRoundM[key]={c,a,r};return r;}
 // zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
 let zoomFor='';
 // and in the café (Sisi, 8 Dec 2026, on her phone: "I only ever see part of the café", pinch to zoom)
@@ -4591,8 +4598,8 @@ function exitForest(){
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-10};
-  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-Math.round(av.x)-Math.round(wdCam.x-av.x),W-WD_W,0);   // in step with you (no shaking by a pixel)
-  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-Math.round(av.y)-Math.round(wdCam.y-av.y),H-bot-WD_H,0);}
+  RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
+  RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 
 /* ---------- the land: where trees grow, what you can walk on ---------- */
 const wdInEll=(x,y,e,pad)=>((x-e.x)/(e.rx+pad))**2+((y-e.y)/(e.ry+pad))**2<1;
@@ -5370,8 +5377,8 @@ function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=ca
 function cafeRecenter(){cfCamHome=true;}
 function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
   // in step with you: the view's offset from you is rounded on its own, so you and the room move by the same whole pixels
-  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2)-Math.round(av.x)-Math.round(cfCam.x-av.x);
-  RY=V.fy?Math.round(H-V.bot-CF_TB-4):Math.round(V.cy)-Math.round(av.y)-Math.round(cfCam.y-av.y);
+  RX=V.fx?Math.round(W/2-CFW/2):Math.round(W/2)-camRound(cfCam.x,av.x,'cx');
+  RY=V.fy?Math.round(H-V.bot-CF_TB-4):Math.round(V.cy)-camRound(cfCam.y,av.y,'cy');
   if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
@@ -19286,7 +19293,7 @@ function render(t){
   if(scene==='group'){renderGrp(t);return;}
   // the view moves in step with you (Sisi, 8 Dec 2026: "it flickers", "bumpy"): rounding the view and you each on their own let
   // you shake by a pixel against the world while walking; rounding the view's offset from you keeps you both on the same pixels
-  const cr=clamp(Math.round(av.y)+Math.round(camY-av.y),0,Math.max(0,TH-H)),cxr=W<CW?clamp(Math.round(av.x)+Math.round(camXf-av.x),0,CW-W):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
+  const cr=clamp(camRound(camY,av.y,'gy'),0,Math.max(0,TH-H)),cxr=W<CW?clamp(camRound(camXf,av.x,'gx'),0,CW-W):0; if(cr!==camR||cxr!==camXr){camR=cr;camXr=cxr;VX=OX-camXr;worldEl.dataset.cam=`translate(${snapPx(-camXr*S)},${snapPx(-camR*S)})`;if(!zoomBusy)worldEl.style.transform=worldEl.dataset.cam;updateJump();
     // the garden's name never shows cut in half: once the view has scrolled into it, it waits above until you are back at the top
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
@@ -19585,7 +19592,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796758924"></script>
+<script src="config.js?v=1796760059"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19661,7 +19668,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 20:42';
+  const BUILD = '08.12. 21:00';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20470,7 +20477,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 20:42';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 21:00';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

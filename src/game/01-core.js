@@ -303,6 +303,13 @@ let W=CW,H=CH,S=1,OX=0,OY=0,TH=CH,camY=0,camR=-1, X=g;
 // margin on wide screens (the world's bounds use it); VX is where the garden's x=0 is on screen right now (OX minus the
 // view's sideways scroll camXr): everything drawn or tapped on screen uses VX.
 let zoomN=0,baseK=1,camXf=0,camXr=0,VX=0,BW=CW;
+// rounds a camera that follows you (c) around you (a). While it moves: in step with you (you and the world never shake by a
+// pixel against each other). While it rests and you walk: plain rounding, or the whole world hopped by a pixel back and
+// forth with every step (Sisi, 8 Dec 2026: "Bild flackert", in the garden too). Same c and a again: the same answer.
+const camRoundM={};
+function camRound(c,a,key){const m=camRoundM[key];let r;
+  if(m&&m.c===c&&m.a===a)r=m.r;else if(m&&Math.abs(m.c-c)<1e-3)r=Math.round(c);else r=Math.round(a)+Math.round(c-a);
+  camRoundM[key]={c,a,r};return r;}
 // zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
 let zoomFor='';
 // and in the café (Sisi, 8 Dec 2026, on her phone: "I only ever see part of the café", pinch to zoom)

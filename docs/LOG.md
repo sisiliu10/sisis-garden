@@ -1388,3 +1388,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   from cf8d9c4 again (same perspective as the rest of the game). The iso code is in the history (470d014) if wanted later.
 - 20:45 Sisi: "Bild flackert". The candle glows wobbled a little every frame; with the stepped light rings that made whole
   rings pop on and off. The candles now glow steady (`fl=0` in `cafeLight`). Stars, steam and the cat's tail still move.
+- 21:05 Sisi: "Flackern tats auch im Garten". Found it: while the view rested (dead zone) and you walked, the 15:36 rounding
+  "in step with you" made the whole world hop by a pixel back and forth with every step (measured: 8 hops, 7 reversals in
+  5 s of walking on a phone; now 0). `camRound(c,a,key)` in `01-core.js`: in step with you while the camera moves, plain
+  rounding while it rests. Used in garden, café and forest.
