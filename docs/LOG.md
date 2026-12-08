@@ -1386,3 +1386,5 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 8 Dec 2026, 20:40: back to the old perspective
 - Sisi: "Nee bitte wie davor machen das Spiel perspektivisch". The isometric café is reverted; the café is the front view
   from cf8d9c4 again (same perspective as the rest of the game). The iso code is in the history (470d014) if wanted later.
+- 20:45 Sisi: "Bild flackert". The candle glows wobbled a little every frame; with the stepped light rings that made whole
+  rings pop on and off. The candles now glow steady (`fl=0` in `cafeLight`). Stars, steam and the cat's tail still move.

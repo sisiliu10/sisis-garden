@@ -685,7 +685,8 @@ function cafeAmbient(nt){X.save();X.beginPath();X.rect(0,0,CFW,CFH);X.clip();
    // (no vignette any more: smooth gradients were a style of their own)
   cfGlow((CF_BAR[0]+CFW)/2+8,88,95,34,.07+nt*.1);   // the bar: always a little warmer
   X.restore();}
-function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.008;if(lamp<=0)return;
+function cafeLight(t,nt){const lamp=nt*.28,fl=0;   // no candle flicker: with stepped light it popped (Sisi: "Bild flackert")
+ if(lamp<=0)return;
      // light falling out of the door, over the wing's front, out of the bay
   // the town at night: the street lamps burn, the bakery's window glows (its bulbs drawn bright again over the dark)
   if(!CF_INSIDE)CF_LAMPS.forEach(x=>{const y=CF_STREET[0]-2;R(x-2,y-31,5,5,'#fff3b0');cfGlow(x,y-28,16,16,lamp*1.8);cfGlow(x,y+2,22,8,lamp*1.2);});
