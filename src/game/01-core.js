@@ -315,7 +315,9 @@ function zoomMin(){const d=realDpr(),zw=zoomWhere();
     const SB=sceneBox(),vh2=Math.max(120,innerHeight-SB.top-(innerWidth<=480?146:SB.bot));return Math.min(0,Math.max(1,Math.floor(Math.min(innerWidth*d/(CFW+16),vh2*d/(CF_TB+26))))-baseK);}
   const kMin=zw==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
   Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
-function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
+// the café only one step closer (Sisi, 8 Dec 2026: close up it felt cramped and showed every seam)
+function zoomMax(){return zoomWhere()==='c'?1:2*baseK;}
+function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),zoomMax());if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
   if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
@@ -400,7 +402,7 @@ function resize(){
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
-  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
+  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;

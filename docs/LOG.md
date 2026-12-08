@@ -1367,3 +1367,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (18:20): café tighter, the bottom row as stickers
 - Sisi: furniture stood too isolated; the bottom navigation looked apart from the game ("no more rectangles, like the top in the garden"). The café is shorter (CFH 322), the tables closer together, a leafy plant between the booth and the long table, a coat stand (hat, scarf, tote) by the door. Home is a little pixel house, the chat a lilac speech bubble, "1 online" and the coins are small outlined text without boxes, like the map's label. Tests use the button name "Home".
+
+## 8 Dec 2026 (19:00): the café as one style
+- Sisi: the assets didn't feel like one world (pixel density, perspective, equal visual weight, muddy brown, the close zoom), lights looked blurry and digital, the old man seemed to sit on the backrest. Now: plain oak boards instead of the blurred herringbone (lighter, crisp seams), light in three flat pixel rings instead of smooth gradients, no vignette and no orange wash (the evening is a touch cooler, so the lamps' pools stand out), the furniture outlined in a warm dark brown a step softer than the people's ink, no bench behind the long table (people there sit low, right down to the table top), the café zooms in at most one step.

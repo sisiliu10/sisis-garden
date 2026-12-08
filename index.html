@@ -2378,7 +2378,9 @@ function zoomMin(){const d=realDpr(),zw=zoomWhere();
     const SB=sceneBox(),vh2=Math.max(120,innerHeight-SB.top-(innerWidth<=480?146:SB.bot));return Math.min(0,Math.max(1,Math.floor(Math.min(innerWidth*d/(CFW+16),vh2*d/(CF_TB+26))))-baseK);}
   const kMin=zw==='f'?Math.max(1,Math.ceil(innerWidth*d/(WD_W+2*WD_M-8)),Math.ceil(innerHeight*d/(WD_H+2*WD_M-8))):   /* the forest: never past its thick edge */
   Math.max(1,Math.ceil(innerHeight*d/((WORLD_H+60)*1.3)));return Math.min(0,kMin-baseK);}
-function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),2*baseK);if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
+// the café only one step closer (Sisi, 8 Dec 2026: close up it felt cramped and showed every seam)
+function zoomMax(){return zoomWhere()==='c'?1:2*baseK;}
+function setZoom(n){const zw=zoomWhere();n=clamp(Math.round(n),zoomMin(),zoomMax());if(!zw)n=0;if(n===zoomN)return;zoomN=n;zoomFor=zw;resize();
   if(zw==='g'){av.x=clamp(av.x,-OX+6,CW+OX-6);camXf=W<CW?clamp(av.x-W/2,0,CW-W):0;camY=camFor(av.y);}camR=-1;try{Sfx.paper(.5);}catch(e){}}
 
 /* ================= sharp pixel pictures outside the game canvas ================= */
@@ -2463,7 +2465,7 @@ function resize(){
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
-  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),2*baseK);k=baseK+zoomN;pxExact=true;}
+  baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
   OX=Math.max(0,Math.floor((W-CW)/2)); BW=Math.max(W,CW); if(W>=CW){camXf=0;camXr=0;} VX=OX-camXr; OY=Math.max(0,H-WORLD_H); TH=OY+WORLD_H+Math.ceil((vw<=560?64:56)/S); // room below the pond so the chat bar never hides it camR=-1;
@@ -5361,7 +5363,7 @@ function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
   if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
-const CF_INK='#2a2430';
+const CF_INK='#4a3830';   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
 // the lawn around the house: the garden's own greens, tufts and tiny flowers, as one repeating tile
 let cfLawnTile=null;
 function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),r=rng(77),L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
@@ -5815,20 +5817,19 @@ function drawIda(t,blink,st){
     X.globalAlpha=1;}
 }
 // warm light where the lamps and candles are: one soft fade each, only in the evening
-function cfGlow(x,y,rx,ry,a){if(a<=0)return;X.save();X.translate(x,y);X.scale(1,ry/rx);
-  const gr=X.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(255,190,110,'+a.toFixed(3)+')');gr.addColorStop(.6,'rgba(255,175,95,'+(a*.35).toFixed(3)+')');gr.addColorStop(1,'rgba(255,175,95,0)');
-  X.globalCompositeOperation='lighter';X.fillStyle=gr;X.fillRect(-rx,-rx,rx*2,rx*2);X.restore();}
+// light in pixel steps, not smooth gradients (Sisi, 8 Dec 2026: the gradients were another style): three flat rings
+function cfGlow(x,y,rx,ry,a){if(a<=0)return;X.save();X.globalCompositeOperation='lighter';x=Math.round(x);y=Math.round(y);
+  [[1,.28],[.66,.3],[.36,.34]].forEach(([f,k])=>{X.globalAlpha=Math.min(1,a*k);ell(x,y,Math.max(1,Math.round(rx*f)),Math.max(1,Math.round(ry*f)),'#ffb86e');});X.restore();}
 // one light logic (Sisi, 8 Dec 2026: "the same everywhere, no hard islands, corners a touch darker, the bar warmer"):
 // by day the window at the top left lights the room and the far corners fall off softly; the bar always has a warm glow
 // from its lamps; at night the lamps and candles carry it, every pool of light soft-edged
 function cafeAmbient(nt){X.save();X.beginPath();X.rect(0,0,CFW,CFH);X.clip();
-  const gr=X.createRadialGradient(CFW*.32,CFH*.36,40,CFW*.45,CFH*.5,CFW*.78);gr.addColorStop(0,'rgba(40,22,12,0)');gr.addColorStop(.6,'rgba(40,22,12,.05)');gr.addColorStop(1,'rgba(40,22,12,.22)');
-  X.fillStyle=gr;X.fillRect(0,0,CFW,CFH);   // the corners fall off, least near the window
+   // (no vignette any more: smooth gradients were a style of their own)
   cfGlow((CF_BAR[0]+CFW)/2+8,88,95,34,.07+nt*.1);   // the bar: always a little warmer
   X.restore();}
 function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.008;if(lamp<=0)return;
   cfGlow(CF_T3[0]+4,CF_T3[1]-10,40,18,lamp*1.6+fl);   // the lantern on the terrace table: out there, no walls
-  cfGlow(CF_DX,CFH+14,30,14,lamp*1.6);cfGlow(CFW/2,CFH+8,150,10,lamp*.8);   // light falling out of the door, over the wing's front, out of the bay
+  cfGlow(CF_DX,CFH+12,18,8,lamp*1.4);   // light falling out of the door, over the wing's front, out of the bay
   // the town at night: the street lamps burn, the bakery's window glows (its bulbs drawn bright again over the dark)
   if(!CF_INSIDE)CF_LAMPS.forEach(x=>{const y=CF_STREET[0]-2;R(x-2,y-31,5,5,'#fff3b0');cfGlow(x,y-28,16,16,lamp*1.8);cfGlow(x,y+2,22,8,lamp*1.2);});
   if(!CF_INSIDE){const b=CF_BAKERY,fy=b.y1-24;R(b.x0+7,fy+6,32,9,mix('#ffd88a','#cfe8f0',.2));[[10,'#d8a066'],[17,'#c98a4a'],[24,'#e8b878'],[31,'#d8a066']].forEach(([o,c])=>R(b.x0+o,fy+12,5,3,c));
@@ -5837,7 +5838,7 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.0
   CF_LAMPX.forEach(x=>{cfGlow(x,62,14,10,lamp*1.1);cfGlow(x,86,26,9,lamp*1.1);});   // the bar lamps: soft pools on the shade and on the counter
   CF_SCONCE.forEach(([x,y])=>cfGlow(x,y-2,13,13,lamp*1.1));   // the wall lamps
   cfGlow(CF_IDA.x,99,40,8,lamp*.7);   // the counter's front catches the light
-  X.save();X.globalCompositeOperation='lighter';X.globalAlpha=nt*.1;X.fillStyle='#ffa860';X.fillRect(-8,0,CFW+16,CFH);X.restore();   // warm inside
+     // (no orange wash over everything: it made the colours muddy)
   cfGlow(CF_LOVE[0]+5,CF_LOVE[1]-14,10,4,lamp+fl);   // the candle on the table for two
   cfGlow(CF_LONG.x0+28,CF_LONG.y-10,12,4,lamp*.9+fl);cfGlow(CF_BTAB.x0+38,CF_BTAB.y-10,14,5,lamp*.9+fl);cfGlow((CF_LONG.x0+CF_LONG.x1)/2,CF_LONG.y-8,60,10,lamp*.5);cfGlow(CF_T2[0],CF_T2[1]-12,14,5,lamp*.6);   // the candles
   X.restore();}
@@ -5859,7 +5860,7 @@ function renderCafe(t){
   const ist=idaState(),iblink=(t%5)<.12;
   if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else cf3FrontCounter(t);
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>cf3ChairFromBehind(x,CF_LONG.y+18,k)})),
-    {y:CF_LONG.y-14,d:drawLongBench},{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
+{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
@@ -5873,7 +5874,8 @@ function renderCafe(t){
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
-      g.save();g.beginPath();g.rect(x-24,y-52,48,41);g.clip();drawAvatar(g,x,y-4,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,y-4,i);return;}
+      const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
+      g.save();g.beginPath();g.rect(x-24,tt-44,48,44);g.clip();drawAvatar(g,x,y+1,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,y+1,i);return;}
     // really sitting (Sisi, 7 Dec 2026: "doesn't look realistic"): the hips rest on the seat, so the body sits lower than
     // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
     // feet stand on the floor in front of the chair
@@ -5895,7 +5897,7 @@ function renderCafe(t){
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();if(!CF_INSIDE)cafeRoof(t);
-  if(nt>.05){X.globalAlpha=nt*.12;R(-8,-7,CFW+16,CFH+7,'#3a1e10');X.globalAlpha=1;}   // the evening inside: warm and dim
+  if(nt>.05){X.globalAlpha=nt*.1;R(-8,-7,CFW+16,CFH+7,'#1e2440');X.globalAlpha=1;}   // the evening inside: a touch cooler and dimmer, so the lamps' warm pools stand out   // the evening inside: warm and dim
   cafeAmbient(nt);cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();
@@ -6258,14 +6260,15 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // ---- the floor: a herringbone parquet in warm honey and walnut, cached as one 16 x 16 tile ----
 let cf3Floor=null;
-function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');
-  const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(((a%16)+16)%16,((b%16)+16)%16,w,h);};
-  const tones=['#9f7758','#9c7456','#a17959','#9d7557'];   // calm (Sisi: the floor was too busy): the planks barely differ
-  // planks 8 x 4 along a staircase, every other one standing; the lattice repeats every 16 px both ways
-  for(let m=-2;m<=2;m++)for(let n=-6;n<=6;n++){const ox=8*m,oy=-8*m;
-    const hx=4*n+ox,hy=4*n+oy,vx=4*n+ox,vy=4*n+4+oy,th=tones[((n+m*3)%4+4)%4],tv=tones[((n+m*3+2)%4+4)%4];
-    for(let i=0;i<8;i++)for(let j=0;j<4;j++)P(hx+i,hy+j,1,1,j===3?'#906a4f':th);
-    for(let i=0;i<4;i++)for(let j=0;j<8;j++)P(vx+i,vy+j,1,1,i===3?'#906a4f':tv);}
+function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createElement('canvas');c.width=32;c.height=16;const x=c.getContext('2d');
+  const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%32)+32)%32;x.fillRect(ax,b,w,h);x.fillRect(ax-32,b,w,h);};   // wraps round the tile
+  // plain oak boards like the cottage's (Sisi, 8 Dec 2026: the herringbone read as a blur next to the sharp furniture):
+  // long boards in rows 4 px high, a crisp seam under each, the ends staggered, a knot here and there
+  const tones=['#d2ad80','#caa476','#d6b388','#c69f72'];
+  for(let r=0;r<4;r++){const y=r*4,off=[0,19,9,27][r];
+    P(off,y,32,3,tones[r]);P(off,y,32,1,'#dab78c');P(off,y,1,3,'#b89068');   // one long board per row, its end somewhere else in each row
+    P(0,y+3,32,1,'#bc966c');}
+  P(6,6,2,1,'#b89068');P(24,13,2,1,'#b89068');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
 function cf3BarTiles(x0,y0,x1,y1){for(let y=y0;y<y1;y+=6)for(let x=x0+((y-y0)/6%2?3:0)-3;x<x1;x+=6){const a=Math.max(x0,x),b=Math.min(x1,x+6);if(b<=a)continue;
@@ -19565,7 +19568,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796749507"></script>
+<script src="config.js?v=1796752962"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19641,7 +19644,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '08.12. 18:05';
+  const BUILD = '08.12. 19:02';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20450,7 +20453,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 18:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 08.12. 19:02';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

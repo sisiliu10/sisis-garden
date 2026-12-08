@@ -221,7 +221,7 @@ function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
   if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
-const CF_INK='#2a2430';
+const CF_INK='#4a3830';   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
 // the lawn around the house: the garden's own greens, tufts and tiny flowers, as one repeating tile
 let cfLawnTile=null;
 function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),r=rng(77),L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
@@ -675,20 +675,19 @@ function drawIda(t,blink,st){
     X.globalAlpha=1;}
 }
 // warm light where the lamps and candles are: one soft fade each, only in the evening
-function cfGlow(x,y,rx,ry,a){if(a<=0)return;X.save();X.translate(x,y);X.scale(1,ry/rx);
-  const gr=X.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(255,190,110,'+a.toFixed(3)+')');gr.addColorStop(.6,'rgba(255,175,95,'+(a*.35).toFixed(3)+')');gr.addColorStop(1,'rgba(255,175,95,0)');
-  X.globalCompositeOperation='lighter';X.fillStyle=gr;X.fillRect(-rx,-rx,rx*2,rx*2);X.restore();}
+// light in pixel steps, not smooth gradients (Sisi, 8 Dec 2026: the gradients were another style): three flat rings
+function cfGlow(x,y,rx,ry,a){if(a<=0)return;X.save();X.globalCompositeOperation='lighter';x=Math.round(x);y=Math.round(y);
+  [[1,.28],[.66,.3],[.36,.34]].forEach(([f,k])=>{X.globalAlpha=Math.min(1,a*k);ell(x,y,Math.max(1,Math.round(rx*f)),Math.max(1,Math.round(ry*f)),'#ffb86e');});X.restore();}
 // one light logic (Sisi, 8 Dec 2026: "the same everywhere, no hard islands, corners a touch darker, the bar warmer"):
 // by day the window at the top left lights the room and the far corners fall off softly; the bar always has a warm glow
 // from its lamps; at night the lamps and candles carry it, every pool of light soft-edged
 function cafeAmbient(nt){X.save();X.beginPath();X.rect(0,0,CFW,CFH);X.clip();
-  const gr=X.createRadialGradient(CFW*.32,CFH*.36,40,CFW*.45,CFH*.5,CFW*.78);gr.addColorStop(0,'rgba(40,22,12,0)');gr.addColorStop(.6,'rgba(40,22,12,.05)');gr.addColorStop(1,'rgba(40,22,12,.22)');
-  X.fillStyle=gr;X.fillRect(0,0,CFW,CFH);   // the corners fall off, least near the window
+   // (no vignette any more: smooth gradients were a style of their own)
   cfGlow((CF_BAR[0]+CFW)/2+8,88,95,34,.07+nt*.1);   // the bar: always a little warmer
   X.restore();}
 function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.008;if(lamp<=0)return;
   cfGlow(CF_T3[0]+4,CF_T3[1]-10,40,18,lamp*1.6+fl);   // the lantern on the terrace table: out there, no walls
-  cfGlow(CF_DX,CFH+14,30,14,lamp*1.6);cfGlow(CFW/2,CFH+8,150,10,lamp*.8);   // light falling out of the door, over the wing's front, out of the bay
+  cfGlow(CF_DX,CFH+12,18,8,lamp*1.4);   // light falling out of the door, over the wing's front, out of the bay
   // the town at night: the street lamps burn, the bakery's window glows (its bulbs drawn bright again over the dark)
   if(!CF_INSIDE)CF_LAMPS.forEach(x=>{const y=CF_STREET[0]-2;R(x-2,y-31,5,5,'#fff3b0');cfGlow(x,y-28,16,16,lamp*1.8);cfGlow(x,y+2,22,8,lamp*1.2);});
   if(!CF_INSIDE){const b=CF_BAKERY,fy=b.y1-24;R(b.x0+7,fy+6,32,9,mix('#ffd88a','#cfe8f0',.2));[[10,'#d8a066'],[17,'#c98a4a'],[24,'#e8b878'],[31,'#d8a066']].forEach(([o,c])=>R(b.x0+o,fy+12,5,3,c));
@@ -697,7 +696,7 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=(Math.sin(t*9)+Math.sin(t*3.7))*.0
   CF_LAMPX.forEach(x=>{cfGlow(x,62,14,10,lamp*1.1);cfGlow(x,86,26,9,lamp*1.1);});   // the bar lamps: soft pools on the shade and on the counter
   CF_SCONCE.forEach(([x,y])=>cfGlow(x,y-2,13,13,lamp*1.1));   // the wall lamps
   cfGlow(CF_IDA.x,99,40,8,lamp*.7);   // the counter's front catches the light
-  X.save();X.globalCompositeOperation='lighter';X.globalAlpha=nt*.1;X.fillStyle='#ffa860';X.fillRect(-8,0,CFW+16,CFH);X.restore();   // warm inside
+     // (no orange wash over everything: it made the colours muddy)
   cfGlow(CF_LOVE[0]+5,CF_LOVE[1]-14,10,4,lamp+fl);   // the candle on the table for two
   cfGlow(CF_LONG.x0+28,CF_LONG.y-10,12,4,lamp*.9+fl);cfGlow(CF_BTAB.x0+38,CF_BTAB.y-10,14,5,lamp*.9+fl);cfGlow((CF_LONG.x0+CF_LONG.x1)/2,CF_LONG.y-8,60,10,lamp*.5);cfGlow(CF_T2[0],CF_T2[1]-12,14,5,lamp*.6);   // the candles
   X.restore();}
@@ -719,7 +718,7 @@ function renderCafe(t){
   const ist=idaState(),iblink=(t%5)<.12;
   if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else cf3FrontCounter(t);
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>cf3ChairFromBehind(x,CF_LONG.y+18,k)})),
-    {y:CF_LONG.y-14,d:drawLongBench},{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
+{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
@@ -733,7 +732,8 @@ function renderCafe(t){
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
-      g.save();g.beginPath();g.rect(x-24,y-52,48,41);g.clip();drawAvatar(g,x,y-4,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,y-4,i);return;}
+      const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
+      g.save();g.beginPath();g.rect(x-24,tt-44,48,44);g.clip();drawAvatar(g,x,y+1,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,y+1,i);return;}
     // really sitting (Sisi, 7 Dec 2026: "doesn't look realistic"): the hips rest on the seat, so the body sits lower than
     // standing; the thighs come forward over the seat as the lap, the shins hang down in front of the seat's edge and the
     // feet stand on the floor in front of the chair
@@ -755,7 +755,7 @@ function renderCafe(t){
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();if(!CF_INSIDE)cafeRoof(t);
-  if(nt>.05){X.globalAlpha=nt*.12;R(-8,-7,CFW+16,CFH+7,'#3a1e10');X.globalAlpha=1;}   // the evening inside: warm and dim
+  if(nt>.05){X.globalAlpha=nt*.1;R(-8,-7,CFW+16,CFH+7,'#1e2440');X.globalAlpha=1;}   // the evening inside: a touch cooler and dimmer, so the lamps' warm pools stand out   // the evening inside: warm and dim
   cafeAmbient(nt);cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();

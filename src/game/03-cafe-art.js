@@ -8,14 +8,15 @@
 
 // ---- the floor: a herringbone parquet in warm honey and walnut, cached as one 16 x 16 tile ----
 let cf3Floor=null;
-function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');
-  const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(((a%16)+16)%16,((b%16)+16)%16,w,h);};
-  const tones=['#9f7758','#9c7456','#a17959','#9d7557'];   // calm (Sisi: the floor was too busy): the planks barely differ
-  // planks 8 x 4 along a staircase, every other one standing; the lattice repeats every 16 px both ways
-  for(let m=-2;m<=2;m++)for(let n=-6;n<=6;n++){const ox=8*m,oy=-8*m;
-    const hx=4*n+ox,hy=4*n+oy,vx=4*n+ox,vy=4*n+4+oy,th=tones[((n+m*3)%4+4)%4],tv=tones[((n+m*3+2)%4+4)%4];
-    for(let i=0;i<8;i++)for(let j=0;j<4;j++)P(hx+i,hy+j,1,1,j===3?'#906a4f':th);
-    for(let i=0;i<4;i++)for(let j=0;j<8;j++)P(vx+i,vy+j,1,1,i===3?'#906a4f':tv);}
+function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createElement('canvas');c.width=32;c.height=16;const x=c.getContext('2d');
+  const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%32)+32)%32;x.fillRect(ax,b,w,h);x.fillRect(ax-32,b,w,h);};   // wraps round the tile
+  // plain oak boards like the cottage's (Sisi, 8 Dec 2026: the herringbone read as a blur next to the sharp furniture):
+  // long boards in rows 4 px high, a crisp seam under each, the ends staggered, a knot here and there
+  const tones=['#d2ad80','#caa476','#d6b388','#c69f72'];
+  for(let r=0;r<4;r++){const y=r*4,off=[0,19,9,27][r];
+    P(off,y,32,3,tones[r]);P(off,y,32,1,'#dab78c');P(off,y,1,3,'#b89068');   // one long board per row, its end somewhere else in each row
+    P(0,y+3,32,1,'#bc966c');}
+  P(6,6,2,1,'#b89068');P(24,13,2,1,'#b89068');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
 function cf3BarTiles(x0,y0,x1,y1){for(let y=y0;y<y1;y+=6)for(let x=x0+((y-y0)/6%2?3:0)-3;x<x1;x+=6){const a=Math.max(x0,x),b=Math.min(x1,x+6);if(b<=a)continue;
