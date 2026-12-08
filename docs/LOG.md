@@ -1299,3 +1299,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Fertilizer: tap a growing plot of yours, pay a third of the seed price, the time it still needs is halved. Once per crop.
 - A berry bush above the bed ripens every day: tap it for 3 berries (sell 4 each).
 - Ida's bun has its own outline (Sisi: a gap in her hair).
+
+## 8 Dec 2026 (morning): the café in a town
+- Sisi's list: contrast (darker, cooler floor; light oak table, honey chairs; floor overlay gone), sizes (cups on saucers, bigger), the empty middle (a coffee stand with kraft bags in the wing), the bay (removed: it read like a fault), surroundings (`cafeTown`: a cobbled street with lamps, Marta's bakery with an awning and BAKERY sign, two market stalls with MARKET; lamps and the bakery window glow at night).
+- Still open from the list: heads over the tables (seated figures), light from the top left everywhere.

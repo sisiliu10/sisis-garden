@@ -50,7 +50,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (Sisi: "not a rectangle") an L: the hall across the back, a wing forward on the right, the terrace with the door in the
   corner on the left (bistro table with a parasol, seats 11-12); walls facing you are cut low with flower boxes. Later that
   evening (Sisi: still "a rectangle") the outline breaks out: a bay window on the left, the wing steps back on the right,
-  a taller gable with the COFFEE sign and a chimney on the roof, the patio spills round into the lawn; on phones the view slides. Lawn, hedge,
+  a taller gable with the COFFEE sign and a chimney on the roof, the patio spills round into the lawn; on phones the view slides.
+  8 Dec (Sisi's list): the bay is gone again (it read like a fault in the wall), the floor is a darker, cooler walnut and the
+  furniture lighter (light oak long table, honey bentwood chairs), cups on saucers big enough to read, a coffee stand fills the
+  wing's middle, and the café lies in a town: a cobbled street below the terrace with lamps, Marta's bakery on the left,
+  two market stalls on the right (`cafeTown`, glowing at night). Lawn, hedge,
   trees and the garden's horizon around it. Every bit of floor you see is walkable. Inside:
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
   the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe
