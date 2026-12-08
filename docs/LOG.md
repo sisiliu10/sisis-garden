@@ -1349,3 +1349,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (afternoon): quieter labels
 - Sisi: "Otto" and "The menu" were too big for the world and covered details; smaller labels, less padding, NPC names only on approach. Hover labels are smaller (12 px, thin padding; on phones only the name), residents' name tags are smaller and show only within ~50 px of you or while they speak, and the café's speech bubbles are smaller with a thinner frame.
+
+## 8 Dec 2026 (afternoon): the café's HUD like everywhere else
+- Sisi: the dark brown boxes don't fit the rest of the game; bubbles still too big. The walnut HUD in the café is gone (the buttons look as in the garden), the prompt on an object is smaller (11 px), the café's speech bubbles smaller again (11 px, 10 px on phones). Flicker and "layout komisch": asked Sisi where exactly.
