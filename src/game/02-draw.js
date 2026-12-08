@@ -136,7 +136,7 @@ function drawAvatarSide(ctx,fx,fy,look,o){
   if(st==='long'){r(1,4,5,13,hc);r(1,4,1,13,hd);r(2,16,4,1,hd);r(1,3,1,1,O);r(0,4,1,13,O);r(1,17,5,1,O);}
   if(st==='bob'){r(1,4,5,8,hc);r(1,4,1,8,hd);r(0,4,1,8,O);r(1,12,5,1,O);}
   if(st==='pony'){r(1,3,2,2,hc);r(0,5,2,7,hc);r(0,5,1,7,hd);r(2,3,1,1,'#e85a7a');}
-  if(st==='bun'){r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
+  if(st==='bun'){r(2,-4,2,1,O);r(1,-3,1,1,O);r(4,-3,1,1,O);r(0,-2,1,3,O);r(5,-2,1,3,O);r(1,-2,4,4,hc);r(2,-3,2,1,hc);r(1,-1,1,2,hd);r(2,-2,1,1,hl);}
   // back leg, then back arm (reaching up the ladder)
   const bl=up?0:2;
   if(seat){const dk=shade(legC,-.18);r(8,19,3,1,dk);r(9,20,2,2,dk);r(9,22,3,1,shade(ft.c,-.18));}   // sitting: the far leg hangs down beside the near one
@@ -206,7 +206,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   if(st==='long'){r(1,3,12,15,hc);r(1,3,1,15,hd);r(12,3,1,15,hd);r(2,17,10,1,hd);}
   if(st==='bob'){r(1,3,12,9,hc);r(1,3,1,9,hd);r(12,3,1,9,hd);}
   if(st==='pony'){r(11,1,3,3,hc);r(12,4,2,8,hc);r(13,4,1,8,hd);r(12,12,1,1,hd);r(11,2,1,1,'#e85a7a');}
-  if(st==='bun'){r(4,-4,6,4,hc);r(5,-5,4,1,hc);r(4,-4,1,4,hd);r(5,-3,2,1,hl);}
+  if(st==='bun'){r(5,-6,4,1,O);r(4,-5,1,1,O);r(9,-5,1,1,O);r(3,-4,1,4,O);r(10,-4,1,4,O);r(4,-4,6,4,hc);r(5,-5,4,1,hc);r(4,-3,1,3,hd);r(9,-2,1,2,hd);r(5,-4,2,1,hl);}   // a bun with its own outline, sitting on the head (Sisi: no gaps)
   const legC=legColor(look);
   if(o.hang){const k=o.kick||0;   // hanging on the liana: the legs dangle together and trail the swing
     r(4+k,20,2,4,legC);r(8+k,20,2,3,legC);r(9+k,23,2,1,legC);ft(3+k,24);ft(9+k,24);r(10,12,2,1,ac);
