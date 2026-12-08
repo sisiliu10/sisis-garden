@@ -73,7 +73,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   with a two-group machine, grinder, sink, shelves of cups and tins; front counter with panels, the cake vitrine, till; three
   stools), a farmhouse long table with a linen runner (3-6) and three mismatched chairs pushed in from the front, wider
   bentwood chairs at the two round tables (7-10), three different plants (Gerald is the fig), uneven flower boxes. Outside the
-  door (`CF_DX`=60) the terrace (11-12) and beside it a little overgrown garden: rose arch, stepping stones, bird bath, rose
+  door (`CF_DX`=60; since the evening of 8 Dec NOT drawn: only the café shows, on a warm dark `CF_BACK`, seats 11-13 out of use) the terrace (11-12) and beside it a little overgrown garden: rose arch, stepping stones, bird bath, rose
   bushes, a hidden bench you can sit on (seat 13, kind 'gbench'). The bay, the wing, the window seat bench and the town
   (`cafeTown`, kept in the code) are gone from view. Camera (Sisi, 8 Dec 2026 afternoon: "make the view like the main garden"): the whole room shows, still, on laptop and phone
   (`sceneBox` fits, no cover); pinch zooms in (then it follows you), the view keeps you in the middle and glides after you, in step with you (`cfCam`, `cafeCamTick`,

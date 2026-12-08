@@ -29,10 +29,8 @@ function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
   for(let x=x0+3;x<x1-3;x+=4){R(x,y0+1,2,1,'#d8b4a0');R(x+2,y0+2,2,1,'#d8b4a0');R(x,y1-2,2,1,'#d8b4a0');R(x+2,y1-3,2,1,'#d8b4a0');}   // a zigzag in the border
   for(let y=y0+3;y<y1-3;y+=4){R(x0+1,y,1,2,'#d8b4a0');R(x1-2,y,1,2,'#d8b4a0');}
   const cx=Math.round((x0+x1)/2),cy=Math.round((y0+y1)/2);   // the medallion: a stepped diamond
-  for(let k=0;k<12;k++){const ww=(12-k)*2;R(cx-ww,cy-k,ww*2,1,k%3===0?'#ece0c6':k%3===1?'#7f9a92':'#d4a690');R(cx-ww,cy+k,ww*2,1,k%3===0?'#ece0c6':k%3===1?'#7f9a92':'#d4a690');}
-  R(cx-3,cy-1,6,3,'#e8c87a');
+  for(let k=0;k<5;k++){const ww=(5-k)*2;R(cx-ww,cy-k,ww*2,1,'#d4a690');R(cx-ww,cy+k,ww*2,1,'#d4a690');}   // a quiet diamond (Sisi: fewer small details than the people have)
   [[x0+16,y0+12],[x1-17,y0+12],[x0+16,y1-13],[x1-17,y1-13]].forEach(([mx,my])=>{R(mx-2,my,5,1,'#ece0c6');R(mx,my-2,1,5,'#ece0c6');R(mx,my,1,1,'#7f9a92');});   // little stars in the corners
-  for(let k=0;k<6;k++){const mx=x0+10+k*Math.floor((w-20)/5),my=k%2?y0+9:y1-10;R(mx,my,2,2,'#b07a68');}
   X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
   for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#ece0c6');R(x1,y,2,1,'#ece0c6');}}   // fringes at the short ends
 // ---- the booth under the window: a tufted green velvet backrest on a wooden frame, a deep seat ----
@@ -41,7 +39,6 @@ function cf3Booth(x0,x1){const yb=CF_BTAB.y-48,ys=CF_BTAB.y-22;
   R(x0,yb,x1-x0,ys-yb+2,CF_INK);R(x0+1,yb+1,x1-x0-2,3,'#8a5a36');R(x0+1,yb+1,x1-x0-2,1,'#b07a4a');   // the wooden top rail
   R(x0+1,yb+4,x1-x0-2,ys-yb-3,'#4f7a5a');
   for(let x=x0+2;x<x1-1;x+=12){R(x+11>x1-2?x1-2:x+11,yb+4,1,ys-yb-3,'#3d6248');}   // the channels between the pads
-  for(let y=yb+8;y<ys-2;y+=7)for(let x=x0+7+((y-yb)/7%2?6:0);x<x1-3;x+=12){R(x,y,1,1,'#2f4c38');R(x-1,y-1,1,1,'#6f9e7a');}   // buttons
   R(x0+1,yb+4,x1-x0-2,1,'#6f9e7a');R(x0+1,ys-1,x1-x0-2,1,'#3d6248');
   R(x0,ys,x1-x0,10,CF_INK);R(x0+1,ys+1,x1-x0-2,6,'#5f8a6a');R(x0+1,ys+1,x1-x0-2,1,'#7fae8a');R(x0+1,ys+6,x1-x0-2,1,'#3d6248');   // the seat cushion
   R(x0+1,ys+7,x1-x0-2,2,'#8a5a36');R(x0+1,ys+8,x1-x0-2,1,'#6a4228');}   // its wooden base

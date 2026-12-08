@@ -1370,3 +1370,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 
 ## 8 Dec 2026 (19:00): the café as one style
 - Sisi: the assets didn't feel like one world (pixel density, perspective, equal visual weight, muddy brown, the close zoom), lights looked blurry and digital, the old man seemed to sit on the backrest. Now: plain oak boards instead of the blurred herringbone (lighter, crisp seams), light in three flat pixel rings instead of smooth gradients, no vignette and no orange wash (the evening is a touch cooler, so the lamps' pools stand out), the furniture outlined in a warm dark brown a step softer than the people's ink, no bench behind the long table (people there sit low, right down to the table top), the café zooms in at most one step.
+
+## 8 Dec 2026 (19:30): only the café
+- Sisi: "only show the café". The terrace, the little rose garden and the lawn are no longer drawn; around the room a calm warm dark (`CF_BACK`), the door opens onto a doorstep and leads back to the garden. Seats 11-13 are out of use (Otto and Pia sit inside instead), Ida no longer wipes the terrace table. Style pass continued: the rug's medallion and motifs and the booth's buttons are simpler, cups have a light outline so small things step back.
