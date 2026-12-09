@@ -29,6 +29,9 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Snow lying on grass must look flat: a thin shaded rim at the bottom only and a small highlight. An all-round shadow
   plus a big highlight turns drifts into cotton balls. Fewer drifts in mixed sizes (a few big, many small) beat an even
   scatter of same-sized ones.
+- Snow on round crowns goes only along the top edge of the whole crown. Caps on every leaf clump read as white dashes all
+  over the tree (9 Dec, Bob cut it before Vera saw it). Firs: a line on top of every tier, the tips stay green. Snow stays
+  inside the ink outline, never on top of it.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## Taste (Vera's checklist: every point must hold, or it doesn't ship)
@@ -77,9 +80,12 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
 - Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
+  Walk from one place into the next: a season or mood that stops at a doorway (snowy garden, green forest, 9 Dec) shows
+  up only on the way, never on a single screenshot.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Every feature should feed the loop: water regularly, visit friends, play together.
-- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
+- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). In the unattended run the fetch waits on a
+  permission nobody answers (8 and 9 Dec): Sisi can read `play?stats=1` herself or allow the URL once; don't work around it. Every session, WebFetch
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers. Read the new players' steps
   (web and CrazyGames, phone and computer): the step where the most players stop is today's best candidate, ahead of
   your own ideas. Write the numbers and the biggest drop into "Heute". Fix one drop at a time and compare the next days.
@@ -107,6 +113,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   (`__forestNear`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
   as journeys that use the same account.
+- Checking falling snow where other things move (a stream, residents): count pixels that turn white or stop being white
+  (`moving_white`), not all moving pixels; the floor must fit the smallest screen (desktop flakes: ~3e-5 of the clip).
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
   Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
   journey (default: no winter), so December doesn't change other journeys' pixel counts.
@@ -115,6 +123,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
 - Another session may push while you test: fetch before pushing; on a conflict take theirs for `index.html` and
   `version.txt`, rebuild, rerun `--quick`, then push.
+- `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
+  that shows up there twice is flaky and needs a cause.
 - If a test fails twice for the same reason, find the cause instead of rerunning. Under 3 workers a tap with a fixed
   wait after it is the usual cause: wait until the next thing is seen (`wait_seen`) and tap again if it isn't.
 - `test/serve.py` signs everyone in; `?out=1` gives the signed-out page with the sign-in card (journey `gate`).
@@ -130,6 +140,9 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - A rendered still can be tidied without touching the game: wrap `bgc.fillRect` while calling `drawBG()` to skip
   details, mutate `POOL`/`BOARD` to move props out, keep the camera at 0 (the avatar's feet above 80% of the view
   height, or it scrolls), and fix single rows with PIL afterwards.
+
+- `python3 test/shots.py <dir> forest-top,forest-east` shoots two more forest views (not in the default set). Add a named
+  view to `EXTRA` when a place is bigger than one screen. A "before" of a new view needs the old build: stash, build, shoot.
 
 ## Tools to build (next time there's room)
 - `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).

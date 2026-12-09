@@ -73,6 +73,8 @@ def main():
     with ProcessPoolExecutor(max_workers=workers) as ex:
         for idx, (title, results, dt) in zip(sel, ex.map(run_one, sel)):
             if any(not ok for _, ok, _ in results):
+                for name, ok, detail in results:   # say what failed the first time, so flaky checks can be found
+                    if not ok: print("# first try: FAIL " + name + (f"  -- {detail}" if detail else ""))
                 again.append(idx); continue
             for name, ok, detail in results:
                 print("PASS " + name)

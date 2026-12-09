@@ -45,7 +45,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   4 forest (`03-forest.js`, the path at the garden's right edge between seesaw and pond, or Map -> Forest: a big area
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
-  only; meat is grilled on your own grill),
+  only; meat is grilled on your own grill; in December snow on the trees and props, painted into the sprites when they are
+  made (`wdSnowNow`, cached per season), the floor stays green like the lawn),
   5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you.
   Since 7 Dec (Sisi: no huge walls, no empty foreground, no small furniture, no zoom, the vibe of her garden, real walls,
   only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its

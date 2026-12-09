@@ -217,7 +217,30 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Status (8 Dec):** Vera round 1 fix (the girl's hair right under the card's edge, the slide ladder at the right edge),
   round 2 **ship**. On main for phones too (`GATE_TALL = true`); `team/2026-12-07` is superseded.
 
+### Winter in the forest — brief: Kim, answered: Bob, Anna (9 Dec)
+- **Kim:** In December the garden has snow, the forest didn't: walking down the path felt like leaving the season. The
+  player gets a snowy forest: snow on the firs and tree tops, a light snowfall, no flowers on the floor. The floor stays
+  green (Sisi chose the green lawn for the garden). Smallest version: only looks, nothing saved, same game.
+- **Bob:** Firs: a white line along the top of every tier (two rows near the trunk, one on the slopes, the tips stay
+  green), lit white left, blue-grey right. Round crowns: snow only along the crown's top edge, never on the inner clumps
+  (a first try put caps on every clump: white dashes all over, Bob cut it). Stump, log, rock, berry bushes and toadstools
+  get a small cap inside their outline. The hazy rows far back get pale tips. All in the garden's snow colours (`SNW`).
+- **Anna:** Snow is painted when the sprites are made (`wdSnowNow`), cached per season (`|w` in the key); the baked
+  layers rebuild when the season changes; no `r()` in the snow code, so summer and winter trees keep their shapes. Same
+  flakes as the garden (`drawFlakes`). Risk: the garden's edge firs use the same sprites, so they get snow too (fits the
+  snowy hedges). Test: the winter journey walks into the forest by the map and checks snow and falling white flakes.
+- **Status:** shipped 9 Dec. Vera: ship (first round).
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Treehouse (Vera's walk, 9 Dec): the empty plushie slots read as burnt blobs (draw them as faint outlines in light
+  wood); the bed is flat without outline or shading (outline, headboard, a crescent on the blanket); the notches on the
+  right wall look like a broken frame; nothing says "tree" (bark on the walls, a branch through a corner). Best: the
+  round window with leaves and the fairy lights. Impact 2, effort 2, no.
+- Café on computers (seen while playing, 9 Dec): at 1460x890 the café is a small house in a wide lawn under 40% sky; the
+  room itself is about a sixth of the screen wide. Sisi is reworking the café herself right now: ask before touching.
+  Impact 2, effort 1, needs Sisi.
+- Winter garden, also from Vera (9 Dec): small purple and yellow flowers still bloom by the sunflower in December.
+  Goes with the pool question below. Impact 1, effort 1, no.
 - Kitchen (Vera's walk, 7 Dec): calmer two-cream floor and a job for the empty lower half; cabinets and fridge without
   ink outline; the door reads as a radiator. Impact 2, effort 2, no. (The "postage stamp on the phone" part was the
   screenshot tool at pixel ratio 1; on a real phone the rooms fill the width. Fixed in `test/shots.py`, 8 Dec.)
@@ -238,7 +261,7 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - Own palette "Garden 64" (Sisi, 6 Dec): 64 colours in 13 ramps, from the game's own colours; preview page made. Applying
   it needs Sisi's OK. Impact 2, effort 3, needs Sisi.
 - Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
-- Winter in the forest and on the map: snow on the firs and the clearing in December. Impact 2, effort 2, no.
+- Winter on the map (the forest itself has snow since 9 Dec): snow on the map's firs and roofs in December. Impact 1, effort 1, no.
 - Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.
 - Desktop garden: at the start the view follows the avatar and the title "<name>'s Garden" is cut off at the top. Impact 2, effort 1, no.
 - Café Moss: the "Café Moss" banner covers Ida for the first seconds; idle lines from Ida without AI when you walk in (also while the function isn't deployed). Impact 2, effort 1, no.
@@ -258,6 +281,31 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (9. Dez, Team-Session 13:13)
+- **Players' signals:** not read again: the fetch of `play?stats=1` waits for a permission nobody can give in the
+  unattended run. So no numbers, no drop, no vote today. (If you allow that URL once, or open it yourself, the team
+  can read it every day.)
+- **Shipped:** Winter in the forest. In December the firs carry snow on every tier, the round trees and birches a snow
+  edge on top, the stump, log, rock, berry bushes and toadstools little caps; no flowers on the forest floor; the same
+  light snowfall as in the garden. The floor stays green, like your lawn. The firs at the garden's right edge are snowy
+  too, so the walk from the garden into the forest stays in one season.
+- **Shipped (behind the scenes):** the winter journey now walks into the forest by the map and checks the snow and the
+  falling flakes there; `test/shots.py` can shoot two more forest views (`forest-top`, `forest-east`); the test runner
+  now says what failed on a first try (P winter needed a second try once and we couldn't see why).
+- **Found while playing:** all places load on phone and desktop, no errors. On the computer (1460x890) the café is a
+  small house in a wide lawn under a lot of sky (on the backlog, yours to decide since you're working on the café).
+- **Vera's verdicts:** winter forest: ship, first round ("Now we're talking"). Her walk (treehouse): the empty plushie
+  slots read as burnt blobs, the bed is flat, the right wall's notches look broken, nothing says "tree"; the round
+  window with leaves and the fairy lights are the best part. On the backlog. She also noticed again: the open pool and
+  the small flowers by the sunflower in the December garden.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** a new build is worth uploading if you do one anyway: the snowy forest is in it (December only), plus
+  your café work from the last two days (`python3 build.py`, then `dist/crazygames.zip`).
+- **Question for Sisi (one):** the garden in December, now that garden and forest are snowy: (a) freeze the pool (ice,
+  no duck or swim ring) and let the small flowers by the sunflower rest, lawn stays green; (b) the same plus a cooler
+  winter green for the lawn; (c) leave the garden as it is. (Still open: fur coat and bobble hat in December, shop for
+  30 coins is our default.)
 
 ### Heute (8. Dez, Team-Session 13:13)
 - **Players' signals:** not read today: the fetch of `play?stats=1` waited for a permission prompt nobody could answer

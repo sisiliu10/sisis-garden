@@ -2,6 +2,26 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 9. Dez 2026, 13:13 (Team-Session: Winter im Wald)
+- Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
+  niemand gibt). Keine Zahlen, kein Abbruchpunkt, keine Stimmen.
+- Gespielt: alle Orte laden auf Handy und Computer ohne Fehler. Aufgefallen: Im Dezember ist der Garten verschneit,
+  der Wald nicht; man verlässt beim Reingehen die Jahreszeit. Am Computer ist das Café klein in viel Wiese und Himmel
+  (Backlog, Sisi arbeitet gerade selbst am Café).
+- Gebaut und live: Winter im Wald (`03-forest.js`). Tannen mit Schneelinie auf jeder Etage (Spitzen bleiben grün),
+  Laubbäume, Birken und Riesenbäume nur an der Oberkante der Krone (ein erster Versuch mit Häubchen auf jedem
+  Blätterbüschel sah gesprenkelt aus, Bob hat ihn verworfen), Schnee auf Stumpf, Baumstamm, Fels, Beerensträuchern und
+  Fliegenpilzen, blasse Spitzen in den dunstigen hinteren Reihen, keine Blümchen im Gras, leichter Schneefall wie im
+  Garten. Der Waldboden bleibt grün wie Sisis Rasen. Schnee entsteht beim Zeichnen der Bilder (`wdSnowNow`), Cache nach
+  Jahreszeit, keine Zufallszüge im Schnee-Code. Die Tannen am Gartenrand haben dadurch auch Schnee.
+- Vera: Wald im Winter „ship“ in Runde 1. Rundgang Baumhaus: leere Plüschtier-Plätze wie verbrannte Kleckse, flaches
+  Bett, kaputt wirkende rechte Wand, nichts sagt „Baum“ (Backlog). Später-Zeile: offener Pool und Blümchen im
+  Dezember-Garten (Frage an Sisi).
+- Tests: Winter-Reise geht über die Karte in den Wald und prüft Schnee und fallende weiße Flocken (`moving_white`: Bach
+  und Bewohner bewegen sich auch ohne Schnee). Volle Reihe nach dem Push: ALL PASS (78 Reisen; P add+water, P winter,
+  D veg im zweiten Anlauf). `run.py` schreibt jetzt den Grund eines Fehlschlags im ersten Versuch mit.
+- Werkzeug: `test/shots.py <dir> forest-top,forest-east` für zwei weitere Waldansichten.
+
 ## 8. Dez 2026, 13:13 (Team-Session: Anmeldung am Handy mit Garten, Hecken im Winter ohne Blumen)
 - Spielersignale: heute nicht gelesen. Der Abruf von `play?stats=1` wartete auf eine Erlaubnis, die in der
   unbeaufsichtigten Sitzung niemand geben konnte. Stand gestern: keine Tage, keine Stimmen, keine Ideen.
