@@ -1826,6 +1826,10 @@ def cafe_seats(pw, chk, device):
             if i <= 2:   # the settee: tapping your place again lays you down on it, once more gets you up
                 chk("on the settee, tap again: you lie down", pg.evaluate("()=>window.__cafe().seat") == 17, str(pg.evaluate("()=>window.__cafe()")))
                 c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
+            else:   # any other seat: tapping your place again opens the menu to order from where you sit; a tap elsewhere gets you up
+                chk("tapping your own seat opens the menu", pg.evaluate("()=>!!document.querySelector('.show#cfmM, #cfmM.show')"), "menu not open")
+                pg.keyboard.press("Escape"); pg.evaluate("()=>{const m=document.getElementById('cfmM');m&&m.classList.remove('show');}")
+                c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); pg.wait_for_timeout(700)
             chk("and get up again", pg.evaluate("()=>window.__cafe().seat") is None)
     finally:
         c.close()

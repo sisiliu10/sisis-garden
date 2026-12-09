@@ -48,7 +48,7 @@ const CF_CHAIRS=[[CF_LOVE[0]-23,CF_LOVE[1],7],[CF_LOVE[0]+23,CF_LOVE[1],8],[CF_T
 let cSeat=null;
 const CF_SIGN=[110,CFH+46],CF_BAYS=[[CF_DX+20,CFH+18]];   // the chalkboard on the terrace, two bay trees flanking the door
 const CF_OBJ=[
-  {k:'exit',x:CF_DX,y:CF_TB-6,label:'Back to the garden',act:()=>{av.target={x:CF_DX,y:CF_TB+4};},box:[CF_DX-15,CF_TB-14,CF_DX+15,CF_TB+6]},
+  {k:'exit',x:CF_DX,y:CF_TB-6,label:'Back to the garden',act:()=>exitCafe(),box:[CF_DX-14,CFH-30,CF_DX+14,CFH+16]},   // the door itself and the mat in front of it
   {k:'ida',x:CF_IDA.x,y:122,label:'Talk to Ida',sub:'She remembers you',act:()=>openIda(),   // her box follows her when she's out at a table
     get box(){const s=idaState();return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
   {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[34,4,76,37]},
@@ -178,10 +178,11 @@ function cafePointer(lx,ly){
     if(p){cafeGiftTo(p);return;}}
   if(townTap('cafe',lx,ly))return;   // a resident: they say something
   if(cSeat===17){cafeStand();if(lx>=CF_BOOTH[0]&&lx<=CF_BOOTH[1]&&ly>=CF_BTAB.y-44&&ly<=CF_BTAB.y-11)return;}   // lying: a tap on the settee gets you up; anywhere else you get up and go there
-  else if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(cSeat<=2)cafeLie();else cafeStand();return;}cafeStand();}
-  for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
+  else if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){if(cSeat<=2)cafeLie();else{openCafeMenu();cfSeatAsked=true;}return;}cafeStand();}   // your own seat: order from where you sit (Sisi, 9 Dec 2026: easier to use)
+  let hit=null,hd=1e9;for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){const d=Math.hypot(lx-(b[0]+b[2])/2,ly-(b[1]+b[3])/2)-(o.k==='ida'?6:0);if(d<hd){hd=d;hit=o;}}}   // the nearest thing under the finger wins (Ida a little more)
+  for(const o of hit?[hit]:[]){const b=o.box;{
     if(!(o.seat!==undefined&&cSeatsTaken().has(o.seat)))cfSparkOn(o);   // it sparkles: yes, this does something
-    if(o.k==='exit'){cGo(CF_DX,CF_TB-4,()=>{av.target={x:CF_DX,y:CF_TB+6};});return;}
+    if(o.k==='exit'){try{Sfx.paper(.25);}catch(e){}exitCafe();return;}   // the door (and its mat): straight back to the garden
     if(o.seat!==undefined){if(cSeatsTaken().has(o.seat)){try{Sfx.err();}catch(e){}return;}cGo(o.x,o.y,()=>o.act());return;}
     if(o.k==='ida'&&idaState().out){openIda();return;}   // she's out at a table: you talk to her right there
     cGo(o.x,o.y,()=>{av.back=true;o.act();});return;}}
@@ -197,6 +198,7 @@ function cafeUpdate(dt,t){
   cafeCamTick(dt);
   cfSteam+=dt;cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat===17)cfLieT+=dt;
+  if(cSeat!==null&&cSeat!==17&&!cfSeatAsked&&!cfHeld&&!cfOrd){cfSitT+=dt;if(cfSitT>4){cfSeatAsked=true;cfIda('Comfy? Tap your seat and I\'ll bring you something.',5500);}}else if(cSeat===null)cfSitT=0;
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
@@ -397,6 +399,8 @@ function cafeWallA(){cfLowWall(-7,CFW+7,CFH,[[CF_DX-8,CF_DX+8]]);
 // the house (Sisi, 9 Dec 2026: "the house looks like a box"): one roofline with deep terracotta eaves along the back (no
 // step any more), a chimney, timber posts at the corners, windows in both side walls with light falling in, ivy outside
 const CF_SIDEWIN=[[-1,148,30],[CFW,104,26],[CFW,226,26]];   // x of the wall, top, height
+function cfDoorMat(){const x=CF_DX-9,y=CFH+2;R(x,y,19,8,CF_INK);R(x+1,y+1,17,6,'#b88a50');for(let k=x+2;k<x+17;k+=2)R(k,y+1,1,6,'#a07440');
+  R(x+7,y+2,5,1,'#5f8f74');R(x+6,y+3,7,1,'#5f8f74');R(x+7,y+4,5,2,'#f4ead2');R(x+9,y+5,1,1,'#7a4a2c');}   // the way out: a coir mat with a little house
 function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32';
   const cap=(x,y,w,h)=>{R(x,y,w,h,CF_INK);R(x+1,y+1,w-2,h-2,C);};
   R(-2,-10,CFW+4,10,'#f8edd3');R(-2,-10,CFW+4,1,'#fff6e2');   // the top of the back wall under the eaves
@@ -756,7 +760,7 @@ function renderCafe(t){
   const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
     if(nt>.5){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
   cf3YardLights(nt,ywin);
-  cafeTerrace(nt);   // after the night: its stones have their own, warmer night   // stars, like the garden's night
+  cafeTerrace(nt);cfDoorMat();   // after the night: its stones have their own, warmer night   // stars, like the garden's night
   cafeTitlePlace();   // a phone sees only the café; a wide screen sees lawn beside it, never a brown backdrop (Sisi)   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
    // (Sisi, 8 Dec 2026: stars in the window but a bright lawn outside: darker now)   // the garden at night: cool and dark, so the café glows
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
@@ -933,6 +937,7 @@ document.body.appendChild(idaP);
   (side==='l'?a:b).appendChild(idaArt(k,true));const p=document.createElement('p');p.textContent=t;row.append(a,p,b);idaP.querySelector('#idaScr').appendChild(row);});
 idaP.querySelector('#idaPress').appendChild(idaArt('flower',true));
 const idaLogEl=idaP.querySelector('#idaLog'),idaIn=idaP.querySelector('#idaIn'),idaFor=idaP.querySelector('#idaFor'),idaFr=idaP.querySelector('#idaFr');
+idaIn.addEventListener('focus',()=>document.body.classList.add('idaKb'));idaIn.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==idaIn)document.body.classList.remove('idaKb');},150));
 idaP.querySelector('#idaInfo').appendChild(idaArt('story'));idaP.querySelector('#idaGo').appendChild(idaArt('go'));idaP.querySelector('#idaX').appendChild(idaArt('x'));
 const idaFaceCv=pxCanvas(idaP.querySelector('#idaFace'),{live:true});
 let idaLog=[],idaBusy=false,idaHello=false,idaForArm=0,idaMem=null,idaMood='warm',idaType=null,idaWait=null,idaLastAct=-1;
@@ -1086,7 +1091,7 @@ function openCafeMenu(){cfmM.querySelector('#cfmN').textContent='Tap one to orde
    pay, Ida makes it (the machine hisses and steams), and a few seconds later it is in your hands. Sit down and you sip
    it, now and then. It lasts a while, then it's finished; it stays in the café when you leave. Nothing is stored. ---- */
 const CF_MAKE=4500,CF_KEEP=180000;
-let cfOrd=null,cfHeld=null,cfIdaSay=null;
+let cfOrd=null,cfHeld=null,cfIdaSay=null,cfSitT=0,cfSeatAsked=false;
 function cfIda(t,ms){cfIdaSay={t,until:performance.now()+(ms||4500)};}
 function cfName(k){const it=CF_MENU.find(q=>q.k===k);return it?it.n.toLowerCase():k;}
 function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
@@ -1158,7 +1163,7 @@ window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);windo
 window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
-let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;}cfWas=on;},300);
+let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;cfSeatAsked=false;cfSitT=0;}cfWas=on;},300);
 // on a phone the keyboard covers the bottom of the screen: the panel moves up above it
 if(window.visualViewport){const vv=window.visualViewport,fit=()=>{const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);idaP.style.bottom=kb>60?(kb+8)+'px':'';};
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}

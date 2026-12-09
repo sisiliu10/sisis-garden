@@ -1538,3 +1538,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   Lying takes places 0 and 1 (for players and residents); it isn't possible while someone sits there. Others see you lying
   (live `cs` 18). Fixed on the way: other players' seats above 15 (the stools) were thrown away by the live check; it now
   allows every seat in `CF_SEATS`.
+- 21:10 Sisi asked for better handling ("Bedienung"), then "Alles" of five proposals:
+  1. The seat prompts were already gone (another session, only Ida keeps her bubble); getting up is a tap anywhere else.
+  2. Ordering from your seat: tap your own seat (not the settee, which lies you down) and Ida's menu opens; after 4 s seated
+     with nothing in hand Ida says once per visit "Comfy? Tap your seat and I'll bring you something."
+  3. The door: one tap on the door or its new coir mat with a little house (`cfDoorMat`) takes you straight to the garden.
+  4. A tap picks the nearest thing under the finger (by distance to its centre, Ida slightly preferred), not the first.
+  5. Typing to Ida on a phone (`body.idaKb`, coarse pointers): the panel moves to the top, without the portrait, the log
+     shorter, so the keyboard covers nothing of it.
+  The seats journey now checks that tapping your own seat opens the menu and that a tap elsewhere gets you up.
