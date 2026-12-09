@@ -145,7 +145,11 @@ function vegTap(x,y){
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
   const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
-  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.plop();}catch(e){}}
+  // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
+  const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
+  for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
+  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine();if(!v||m.p[i]||w.n<v.seed)return false;
   w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 

@@ -2465,7 +2465,11 @@ let pxExact=false,scaledFor='';
 // the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
 // a phone held upright: the café covers the whole screen, edge to edge
 function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the café out like the garden": same scale as the garden, sky and title above)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+// on a computer the café gets its own scale (Sisi, 9 Dec 2026: at the garden's scale the room was cut at the top, the title
+// sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
+// garden's scale (the room is as narrow as the garden, it fits there).
+function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_TB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -2489,6 +2493,7 @@ function resize(){
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
+  if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}   // the café on a computer: never bigger than fits
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
@@ -6279,7 +6284,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Ida</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const y=Math.max((RY-112)*S,56);cfTitle.hidden=false;cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
+function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-42)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=false;cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
 /* ================= Café Ida, the furniture and the room's surfaces, drawn new (Sisi, 8 Dec 2026) =================
    "Focus on environmental art quality rather than rearranging existing assets": a herringbone parquet, cream tiles behind
@@ -16158,7 +16163,11 @@ function vegTap(x,y){
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
   const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
-  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.plop();}catch(e){}}
+  // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
+  const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
+  for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
+  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine();if(!v||m.p[i]||w.n<v.seed)return false;
   w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
@@ -18251,6 +18260,30 @@ const Sfx=(()=>{
     // a few sparkly high blips
     [2637,3136,2349].forEach((f,i)=>{const t=t0+.3+i*.06,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.35,t+.005);g.gain.exponentialRampToValueAtTime(.0003,t+.12);o.connect(g);g.connect(out);o.start(t);o.stop(t+.14);});}
+  // harvest (Sisi, 9 Dec 2026: "more satisfying, a little happy dopamine"): the crop comes out of the soil with a soft
+  // thump and a leafy rustle, pops free, and a bright bell arpeggio rings up. Harvesting again within a few seconds climbs
+  // one step higher each time (step 0..6), so clearing the whole bed plays a rising little tune.
+  function harvest(step){const c=ready();if(!c)return;const t0=c.currentTime+.01,s=Math.max(0,Math.min(6,step|0)),v=.12;
+    const out=c.createGain();out.gain.value=1;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;out.connect(lp);lp.connect(c.destination);
+    const echo=c.createDelay();echo.delayTime.value=.11;const fb=c.createGain();fb.gain.value=.22;out.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(lp);
+    // the pull: a low soft thump and a short rustle of leaves
+    {const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(190,t0);o.frequency.exponentialRampToValueAtTime(70,t0+.1);
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.32,t0+.006);g.gain.exponentialRampToValueAtTime(.001,t0+.14);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.16);}
+    {const b=c.createBufferSource();b.buffer=noiseBuf(c,.16);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.9;const g=c.createGain();
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.09,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+.15);b.connect(bp);bp.connect(g);g.connect(lp);b.start(t0);b.stop(t0+.16);}
+    // the pop as it comes free
+    {const t=t0+.06,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1250,t+.05);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g);g.connect(out);o.start(t);o.stop(t+.1);}
+    // the reward: three bell notes up the major pentatonic, starting a step higher with every harvest in a row
+    const note=k=>523.25*Math.pow(2,(12*Math.floor(k/5)+[0,2,4,7,9][k%5])/12);
+    [[s,.11,.07],[s+2,.17,.07],[s+4,.24,.38]].forEach(([k,dt,d],i)=>{const t=t0+dt,f=note(k),last=i===2;
+      [['triangle',1,1],['sine',.35,2.76]].forEach(([ty,m,h])=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f*h,t);
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*m*(last?1.1:.9),t+.005);g.gain.exponentialRampToValueAtTime(.0004,t+d+(h>1?.0:.12));
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.16);});});
+    // a few sparkles on top
+    [0,1,2].forEach(i=>{const t=t0+.3+i*.05,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=note(s+7+i)*.999;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.28,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+.1);o.connect(g);g.connect(out);o.start(t);o.stop(t+.12);});
+    try{window.__harvestSnd=(window.__harvestSnd||0)+1;}catch(e){}}
   // watering: a soft trickle from the can's rose (filtered noise that flutters), with little droplet plinks
   function pour(delay,vol){const c=ready();if(!c)return;const t=c.currentTime+(delay||0)+.01,dur=1.6,v=(vol===undefined?1:vol)*.3;
     const out=c.createGain();out.gain.value=v;out.connect(c.destination);
@@ -18398,7 +18431,7 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.5);o.connect(g);g.connect(out);o.start(t);o.stop(t+.55);});
     const n=c.createBufferSource();n.buffer=noiseBuf(c,.5);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const ng=c.createGain();
     ng.gain.setValueAtTime(.0001,t0);ng.gain.linearRampToValueAtTime(v*.5,t0+.1);ng.gain.exponentialRampToValueAtTime(.0003,t0+.5);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t0);n.stop(t0+.5);}
-  return {gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
 /* ================= compost heap: projects you let go ================= */
@@ -19599,7 +19632,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796802460"></script>
+<script src="config.js?v=1796811964"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -19675,7 +19708,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '09.12. 08:47';
+  const BUILD = '09.12. 11:26';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20484,7 +20517,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 08:47';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 11:26';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

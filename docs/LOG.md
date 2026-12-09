@@ -1402,3 +1402,13 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Fix: the game canvas is now shown directly and enlarged by the browser with `image-rendering: pixelated` (`direct` in
   `01-core.js`), like the stickers. No full-screen copy every frame any more (also less work for the phone).
 - Assumption to check on Sisi's phone: sharp now. If not, the next suspect is Safari's own layer scaling.
+
+## 9 Dec 2026, late morning: café view on a computer, harvest sound
+- Sisi (desktop screenshot): the café opened cut off at the top, the title on the bar, half the screen lawn. At the garden's
+  scale the portrait room is taller than a laptop window. Now on a computer (not on touch screens) the café has its own
+  scale (`cafeDesk()`, `sceneBox` with `desk`): the whole room, "Café Ida" just above the roof, buttons round it, the largest
+  whole-number scale that fits (never rounded up past the fit). Phones keep the garden's scale.
+- Sisi: harvesting should feel more satisfying ("glückliche Dopamin-Ausschüttung"). `Sfx.harvest(step)`: a soft thump and
+  leaf rustle as the crop comes out, a pop, then a rising bell arpeggio and sparkles. Harvests within 4 s of each other climb
+  one pentatonic step each (up to 6), so clearing the bed plays a little rising tune; more sparks with each step, and a
+  12 ms buzz on phones that support it (not iPhones).

@@ -67,6 +67,30 @@ const Sfx=(()=>{
     // a few sparkly high blips
     [2637,3136,2349].forEach((f,i)=>{const t=t0+.3+i*.06,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.35,t+.005);g.gain.exponentialRampToValueAtTime(.0003,t+.12);o.connect(g);g.connect(out);o.start(t);o.stop(t+.14);});}
+  // harvest (Sisi, 9 Dec 2026: "more satisfying, a little happy dopamine"): the crop comes out of the soil with a soft
+  // thump and a leafy rustle, pops free, and a bright bell arpeggio rings up. Harvesting again within a few seconds climbs
+  // one step higher each time (step 0..6), so clearing the whole bed plays a rising little tune.
+  function harvest(step){const c=ready();if(!c)return;const t0=c.currentTime+.01,s=Math.max(0,Math.min(6,step|0)),v=.12;
+    const out=c.createGain();out.gain.value=1;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;out.connect(lp);lp.connect(c.destination);
+    const echo=c.createDelay();echo.delayTime.value=.11;const fb=c.createGain();fb.gain.value=.22;out.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(lp);
+    // the pull: a low soft thump and a short rustle of leaves
+    {const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(190,t0);o.frequency.exponentialRampToValueAtTime(70,t0+.1);
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.32,t0+.006);g.gain.exponentialRampToValueAtTime(.001,t0+.14);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.16);}
+    {const b=c.createBufferSource();b.buffer=noiseBuf(c,.16);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.9;const g=c.createGain();
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.09,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+.15);b.connect(bp);bp.connect(g);g.connect(lp);b.start(t0);b.stop(t0+.16);}
+    // the pop as it comes free
+    {const t=t0+.06,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1250,t+.05);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g);g.connect(out);o.start(t);o.stop(t+.1);}
+    // the reward: three bell notes up the major pentatonic, starting a step higher with every harvest in a row
+    const note=k=>523.25*Math.pow(2,(12*Math.floor(k/5)+[0,2,4,7,9][k%5])/12);
+    [[s,.11,.07],[s+2,.17,.07],[s+4,.24,.38]].forEach(([k,dt,d],i)=>{const t=t0+dt,f=note(k),last=i===2;
+      [['triangle',1,1],['sine',.35,2.76]].forEach(([ty,m,h])=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f*h,t);
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*m*(last?1.1:.9),t+.005);g.gain.exponentialRampToValueAtTime(.0004,t+d+(h>1?.0:.12));
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.16);});});
+    // a few sparkles on top
+    [0,1,2].forEach(i=>{const t=t0+.3+i*.05,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=note(s+7+i)*.999;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.28,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+.1);o.connect(g);g.connect(out);o.start(t);o.stop(t+.12);});
+    try{window.__harvestSnd=(window.__harvestSnd||0)+1;}catch(e){}}
   // watering: a soft trickle from the can's rose (filtered noise that flutters), with little droplet plinks
   function pour(delay,vol){const c=ready();if(!c)return;const t=c.currentTime+(delay||0)+.01,dur=1.6,v=(vol===undefined?1:vol)*.3;
     const out=c.createGain();out.gain.value=v;out.connect(c.destination);
@@ -214,6 +238,6 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.5);o.connect(g);g.connect(out);o.start(t);o.stop(t+.55);});
     const n=c.createBufferSource();n.buffer=noiseBuf(c,.5);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const ng=c.createGain();
     ng.gain.setValueAtTime(.0001,t0);ng.gain.linearRampToValueAtTime(v*.5,t0+.1);ng.gain.exponentialRampToValueAtTime(.0003,t0+.5);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t0);n.stop(t0+.5);}
-  return {gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 

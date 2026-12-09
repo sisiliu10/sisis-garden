@@ -393,7 +393,11 @@ let pxExact=false,scaledFor='';
 // the café (Sisi, 8 Dec 2026): the room alone covers the screen (bigger pixels on a wide screen, the view follows you both ways)
 // a phone held upright: the café covers the whole screen, edge to edge
 function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the café out like the garden": same scale as the garden, sky and title above)
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return {w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+// on a computer the café gets its own scale (Sisi, 9 Dec 2026: at the garden's scale the room was cut at the top, the title
+// sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
+// garden's scale (the room is as narrow as the garden, it fits there).
+function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_TB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -417,6 +421,7 @@ function resize(){
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
+  if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}   // the café on a computer: never bigger than fits
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
