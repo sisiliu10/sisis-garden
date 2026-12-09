@@ -40,7 +40,7 @@ const CF_SEATS=[...[26,50,74].map(x=>[x,CF_BTAB.y-1,'long',x,CF_BTAB.y+15]),   /
   [CF_T2[0]-23,CF_T2[1]+1,'chair',CF_T2[0]-23,CF_T2[1]+11],[CF_T2[0]+23,CF_T2[1]+1,'chair',CF_T2[0]+23,CF_T2[1]+11],
   [CF_T3[0]-21,CF_T3[1]+1,'bistro',CF_T3[0]-21,CF_T3[1]+11],[CF_T3[0]+21,CF_T3[1]+1,'bistro',CF_T3[0]+21,CF_T3[1]+11],
   [CF_GBENCH[0],CF_GBENCH[1],'gbench',CF_GBENCH[0]-14,CF_GBENCH[1]+10],
-  ...CF_STOOLS.map(([x,y])=>[x+1,y,'stool',x+1,y+11])];   // 14-16: the bar stools (Sisi, 9 Dec 2026): you sit with your back to the room, facing Ida   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
+  ...CF_STOOLS.map(([x,y])=>[x+1,y,'stool',x+1,y+11])];   // 14-16: the bar stools (Sisi, 9 Dec 2026), sitting facing the room like on every seat   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
 // the chairs at the two round tables: x, the seat's index
 const CF_CHAIRS=[[CF_LOVE[0]-23,CF_LOVE[1],7],[CF_LOVE[0]+23,CF_LOVE[1],8],[CF_T2[0]-23,CF_T2[1],9],[CF_T2[0]+23,CF_T2[1],10],[CF_T3[0]-21,CF_T3[1],11,1],[CF_T3[0]+21,CF_T3[1],12,1]];
 let cSeat=null;
@@ -754,9 +754,13 @@ function renderCafe(t){
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
-    if(k==='stool'){   // on a bar stool, seen from behind: the legs hang down to the footrest, the hips rest on the cushion
-      const lc=legColor(look);[[-4,0],[2,1]].forEach(([dx,o])=>{R(x+dx,y-13,3,8,CF_INK);R(x+dx+1,y-13,1,7,lc);R(x+dx,y-6+o,3,2,CF_INK);});
-      cf3Stool(x-1,y);g.save();g.beginPath();g.rect(x-24,y-64,48,49);g.clip();drawAvatar(g,x,y-3,look,{shadow:false,t,blink:bl,back:true});g.restore();return;}
+    if(k==='stool'){   // on a bar stool (Sisi, 9 Dec 2026: seen from behind it looked unnatural): sitting like on a chair, facing
+      // the room with the back to the bar, the hips on the cushion, the lap over it, the shins down to the foot ring
+      const top=y-16,lapC=look.bottom==='swim'?look.skin:look.bottomColor,fr=y-5;cf3Stool(x-1,y);
+      g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,top+6,i);
+      {const lc=legColor(look),h=fr-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}
+      g.save();g.beginPath();g.rect(x-7,fr-3,15,4);g.clip();drawAvatar(g,x,fr+1,look,{shadow:false,t,blink:bl});g.restore();   // the feet on the ring
+      R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));return;}
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
       const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
@@ -770,7 +774,7 @@ function renderCafe(t){
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
     R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
-  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];if(k!=='stool')cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
+  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
   const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null;

@@ -1472,3 +1472,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   same cream.
 - 18:18 Sisi: "Zimmerpflanzen entfernen". The fig, the monstera and the leafy plant are gone from the room (`CF_PLANTS` is
   empty). Gerald, the find, is now the little bay tree by the door, with his name stake.
+- 18:25 Sisi (screenshot of her on a bar stool, seen from behind as a dark block): "sieht nicht natürlich aus". Stool
+  sitters now sit like on every other seat: facing the room with the back to the bar, hips on the cushion, the lap over it,
+  shins down to the foot ring, shoes on the ring; the cup in hand shows too.
