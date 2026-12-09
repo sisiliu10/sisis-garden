@@ -1455,3 +1455,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 14:55 Sisi: you should be able to sit on the bar stools. Seats 14-16 (kind 'stool', appended so the residents' seat
   numbers stay): you sit with your back to the room facing Ida, legs down to the footrest; a taken stool is drawn with its
   sitter. The seats journey now also sits on a stool.
+- 15:10 Sisi: a seated resident's speech bubble floated far above them (it looked like the player's). Bubbles and name tags
+  of seated residents now start where the figure is drawn (`townHeadY` in `10-town.js`: long table and booth a pixel lower,
+  chair and stool a little lower), with less lift; the bubble sits right on the name tag above the head.
