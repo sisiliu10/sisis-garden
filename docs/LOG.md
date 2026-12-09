@@ -1458,3 +1458,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 15:10 Sisi: a seated resident's speech bubble floated far above them (it looked like the player's). Bubbles and name tags
   of seated residents now start where the figure is drawn (`townHeadY` in `10-town.js`: long table and booth a pixel lower,
   chair and stool a little lower), with less lift; the bubble sits right on the name tag above the head.
+- 17:20 Sisi: the café's layout still looks ugly; she ticked all four reasons I offered (house like a box, everything the
+  same size and straight, the bar too heavy, furniture lost in the room). Changes: one calm roofline with deep terracotta
+  eaves and a ridge (no step), a brick chimney (smoke in winter or late), timber posts at the corners, windows in both side
+  walls with daylight on the floor (`CF_SIDEWIN`), ivy outside. The bar: open oak shelves with a few calm groups (cups,
+  tins, glasses, plates) instead of green cupboards; the front counter warm oak boards instead of the green block. Corners
+  with their own character: a round braided rug and a linen floor lamp (`CF_LAMP2`) make the settee a lounge, a small round
+  rug under the round table, a water station with a carafe on the right wall (`CF_WATER`, blocked for walking). The title
+  sits above the ridge now.
