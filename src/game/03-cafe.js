@@ -174,6 +174,7 @@ function cafePointer(lx,ly){
   if(townTap('cafe',lx,ly))return;   // a resident: they say something
   if(cSeat!==null){const b=CF_OBJ.find(o=>o.seat===cSeat).box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){cafeStand();return;}cafeStand();}
   for(const o of CF_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
+    if(!(o.seat!==undefined&&cSeatsTaken().has(o.seat)))cfSparkOn(o);   // it sparkles: yes, this does something
     if(o.k==='exit'){cGo(CF_DX,CF_TB-4,()=>{av.target={x:CF_DX,y:CF_TB+6};});return;}
     if(o.seat!==undefined){if(cSeatsTaken().has(o.seat)){try{Sfx.err();}catch(e){}return;}cGo(o.x,o.y,()=>o.act());return;}
     if(o.k==='ida'&&idaState().out){openIda();return;}   // she's out at a table: you talk to her right there
@@ -192,6 +193,7 @@ function cafeUpdate(dt,t){
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
+  {const nk=houseNear&&cSeat===null&&idaP.hidden&&houseNear.k!=='exit'&&houseNear.k!=='ida'?houseNear.k:null;if(nk&&nk!==cfNearWas)cfSparkOn(houseNear,true);cfNearWas=nk;}   // walking up to something: one small twinkle
   if(!idaP.hidden)setPrompt(null);
   // only Ida gets a bubble (Sisi, 9 Dec 2026: the "Sit down" boxes and the rest popping up as you walk by were annoying);
   // seats, the menu and the door still work with a tap or E, they just don't announce themselves
@@ -203,6 +205,16 @@ function cafeUpdate(dt,t){
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
 let cfCam=null,cfCamHome=false,cfMeTap=null;
+// what you can tap, without boxes (Sisi, 9 Dec 2026): a tiny pixel sparkle on the thing you tapped, and a smaller twinkle
+// once when you walk up to something you can use (a seat, the menu, the cake case). Whole game pixels, gone in half a second.
+let cfSparks=[],cfNearWas=null;
+function cfSparkOn(o,small){const b=o.box;cfSparks.push({x:Math.round((b[0]+b[2])/2),y:Math.round(b[1]+(b[3]-b[1])*.35),t0:performance.now(),small:!!small});if(cfSparks.length>6)cfSparks.shift();}
+function drawCfSparks(){const now=performance.now(),W0='#fffdf7',G0='#f2c94c',G1='#d8962e';cfSparks=cfSparks.filter(s=>now-s.t0<(s.small?420:560));
+  cfSparks.forEach(s=>{const a=(now-s.t0)/(s.small?420:560),f=Math.min(3,Math.floor(a*4)),x=s.x,y=s.y,dot=(dx,dy,c)=>R(x+dx,y+dy,1,1,c);
+    if(s.small){if(f<2){dot(0,-1,G0);dot(0,1,G0);dot(-1,0,G0);dot(1,0,G0);dot(0,0,W0);}else dot(0,0,G0);return;}   // a little twinkle
+    if(f===0){[[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>dot(dx,dy,G1));dot(0,0,W0);return;}   // a spark...
+    const d=f+1;[[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>{dot(dx*d,dy*d,f===3?G1:W0);if(f<3)dot(dx*(d-1),dy*(d-1),G0);});   // ...that opens into four rays
+    if(f===1)dot(0,0,W0);if(f===2)[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>dot(dx*2,dy*2,G0));});}
 const CF_VIEW={x0:-160,x1:CFW+160,y0:-200,y1:CF_TB+70};   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeFoot(){return cafeDesk()?CF_HB:CF_TB;}   // where the house sits on a computer: as before the terrace came back
 function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
@@ -798,6 +810,7 @@ function renderCafe(t){
   if(nt>.05){X.globalAlpha=nt*.1;R(-8,-7,CFW+16,CFH+7,'#1e2440');X.globalAlpha=1;}   // the evening inside: a touch cooler and dimmer, so the lamps' warm pools stand out   // the evening inside: warm and dim
   cafeAmbient(nt);cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
+  drawCfSparks();
   g.restore();
 }
 
@@ -962,14 +975,14 @@ function idaFacts(){const f={};
   return f;}
 async function idaSend(line,hello){
   if(idaBusy)return;line=String(line||'').replace(/\s+/g,' ').trim().slice(0,200);if(!line&&!hello)return;
-  idaTypeEnd();idaHush();try{Snd.unlock();}catch(e){}const hist=idaLog.slice(-8);if(line)idaLine('you',line);
+  idaTypeEnd();idaHush();try{Snd.unlock();}catch(e){}const hist=idaLog.slice(-14);if(line)idaLine('you',line);
   idaBusy=true;idaP.classList.add('busy');idaWait=hello?idaLine('act','Ida looks up from the counter…'):idaActLine(IDA_ACTS);
   let r;try{r=await window.__npc.talk({line,hello:!!hello,hist,facts:idaFacts()});}catch(e){r={error:'net'};}
   idaBusy=false;idaP.classList.remove('busy');if(idaWait){idaWait.remove();idaWait=null;}
   if(r&&Array.isArray(r.agents))r={error:'off'};   // the server function hasn't been updated yet
   if(r&&typeof r.reply==='string'&&r.reply){
     idaMood=['happy','warm','neutral','cool','laugh','think'].includes(r.mood)?r.mood:'warm';
-    idaLine('ida',r.reply.slice(0,260));cfEmote={m:r.mood,t:0};try{Sfx.bub(.35);}catch(e){}
+    idaLine('ida',r.reply.slice(0,360));cfEmote={m:r.mood,t:0};try{Sfx.bub(.35);}catch(e){}
     if(idaMem){if(hello)idaMem.visits=(idaMem.visits|0)+1;if(typeof r.regard==='number')idaMem.regard=r.regard;idaFriend();}
     return;}
   const e=r&&r.error;idaMood='warm';
@@ -1119,6 +1132,7 @@ function openCafeRecords(){const box=cfrM.querySelector('#cfrPick');box.textCont
   cfrM.classList.add('show');}
 cfrM.querySelector('#cfrX').onclick=()=>cfrM.classList.remove('show');
 cfrM.addEventListener('click',e=>{if(e.target===cfrM)cfrM.classList.remove('show');});
+window.__cafeSparks=()=>cfSparks.filter(q=>!q.small).length;
 window.__cafeSeats=()=>CF_SEATS.map(q=>[q[0],q[1]]);
 window.__idaWipe=k=>{const T=Math.floor(Date.now()/1000/IDA_CYC);for(let c=T;c<T+40;c++){const P=idaPath(c%IDA_TRIPS.length);if(k!=='bar'&&c%IDA_TRIPS.length!==k)continue;
   let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const at=c*IDA_CYC+(k==='bar'?23:55+len/IDA_SP+3);

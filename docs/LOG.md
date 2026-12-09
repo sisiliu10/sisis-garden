@@ -1509,3 +1509,18 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   the far side facing you (`cf3ChairFar`, their round backs above the table top), opposite the three pushed in at the front.
   Seats 3-5 sit on them (x0+18/52/86); seat 6 is now the near middle chair (kind 'back': seen from behind, the chair's
   back in front of the sitter, no cup drawn). Seat numbers are unchanged for the residents.
+
+## 9 Dec 2026, 21:00: tap sparkles; Ida follows a conversation (function needs deploying)
+- Sisi: show what you can tap, without boxes. Tapping a seat, the menu, the cake case or the sign gives a tiny pixel
+  sparkle (gold rays, white tips, ~0.5 s, whole pixels; `cfSparkOn`/`drawCfSparks`); walking up to one gives one small
+  twinkle. The café journey checks the sparkle (`__cafeSparks`). Could be a pixel bigger if Sisi finds it too subtle.
+- Sisi (iPhone screenshot): "Why is Ida not intelligent and follow a conversation". Causes: her rules capped her at 220
+  characters and told her to steer back to café talk (so "have a bun" instead of an answer, and the canned "talk to someone
+  you trust"); "I lost my train of thought" is the client's line for ANY failed call (AI error, timeout, unreadable JSON);
+  she ran on Haiku while also rewriting her notes as JSON every turn.
+- Sisi said yes to all three: `functions/agents` now: new rules (answer the actual question first with her own view,
+  follow the thread, short follow-ups refer to the last topic, no repeats; everyday life talked about properly; the
+  "someone you trust" line only for real distress), up to 340 characters, 14 lines of history, Ida on `claude-sonnet-5-5`
+  (`IDA_MODEL` secret overrides), a 30 s timeout and one retry before the client shows "lost my train of thought".
+  Client: sends 14 lines, shows up to 360 characters.
+- NOT LIVE until the function is deployed: Sisi pastes the one-line esbuild build into Supabase, Edge Functions, agents.

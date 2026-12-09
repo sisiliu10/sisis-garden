@@ -1312,6 +1312,7 @@ def cafe(pw, chk, device):
         chk("and the chat is back", wait_seen(pg, pg.locator("#chatbar" if not c.mobile else "#chatBtn"), 3000))
         # the chairs at the little tables: tap one and you sit down, tap it again and you get up
         c.point(*spot("seat2"))
+        chk("the tapped seat gives a tiny sparkle (no box)", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafeSparks()") > 0, 600))
         chk(("tap" if c.mobile else "click") + " a seat on the window bench: you walk over and sit down on it", wait_text_fn(pg, lambda: C()["seat"] == 2, 10000), str(C()))
         c.point(*spot("seat2"))
         seat2 = pg.evaluate("()=>window.__cafeSeats()[2]")

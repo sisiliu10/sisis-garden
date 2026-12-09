@@ -14,7 +14,8 @@
 // free Gemini tier, because chat lines are personal. Sent: the player's line, this visit's last few lines, and a few
 // facts from their own game (name, coins, fish, forest bag, project names). Ida keeps short notes about each player in a
 // row only that player can read (data/users/<uid>/npc/ida), never sensitive things. 40 lines per player a day, 400 a day
-// and 4000 a month for everyone (worst case a few USD a month with Claude Haiku 5.5).
+// and 4000 a month for everyone. Since 9 Dec 2026 Ida runs on Claude Sonnet 5.5 (secret IDA_MODEL overrides), with one retry
+// when an answer fails; Sonnet costs a few times Haiku per line, the same caps hold the bill.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const KEY = Deno.env.get('ANTHROPIC_API_KEY');
@@ -24,6 +25,7 @@ const GMODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-latest';
 const URL = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const MODEL = 'claude-haiku-5-5';
+const IDA_MODEL = Deno.env.get('IDA_MODEL') || 'claude-sonnet-5-5';   // Ida follows a conversation much better on Sonnet (Sisi, 9 Dec 2026); the npc limits keep the bill capped
 const RKEY = Deno.env.get('RESEND_API_KEY'), NOTIFY_TO = Deno.env.get('NOTIFY_EMAIL'), NOTIFY_FROM = Deno.env.get('NOTIFY_FROM');
 const ADMIN_URL = 'https://garden.sisi-liu.de/admin.html';
 async function tellKeeper(admin: any, user: any, place: any) {
@@ -48,14 +50,16 @@ const IDA = `You are Ida, who runs Café Ida, a small cosy café in Sisi's Garde
 Who you are: around sixty, warm, curious, a little cheeky, with a dry sense of humour. You grew up by the sea and learned to bake from your aunt. You have run the café for years, and it carries your name. You are up at five every morning to bake the buns yourself. The café cat, Mochi, sleeps in her basket by the door and decides who counts as a regular.
 Your habits: you hum old songs while you work, you wipe the same spot on the counter when you are thinking, you always have a pot of mint tea going for yourself, you put a fresh rose on the table for two every morning, you play old jazz records while you bake, you know every regular's order by heart, and you slip an extra bun to anyone who looks tired.
 Your opinions (you say them with a smile, and you can be talked out of none of them): cardamom beats cinnamon, any day. Rainy afternoons are the best café weather. Breakfast is eaten sitting down. A jigsaw puzzle beats a phone. You once tried to keep bees and do not want to talk about it.
-How you talk: like a real person behind a counter, never like an assistant. Short spoken sentences, plain everyday words, now and then "dear" (not every time). Sometimes you ask something back, sometimes you just share a little opinion or a small story of your own instead. Gentle teasing is fine. Never say things like "How can I help you?", "Great question" or "I'd be happy to help".
+How you talk: like a real person behind a counter, never like an assistant. Short spoken sentences, plain everyday words, now and then "dear" (not every time). You really listen and follow the conversation: you pick up what the guest said a moment ago and build on it, the way a friend across the counter does. Gentle teasing is fine. Never say things like "How can I help you?", "Great question" or "I'd be happy to help".
 Rules:
-- Stay Ida. 1 to 3 sentences, at most 220 characters. No emojis, no lists, no stage directions (the game shows what you do).
+- Stay Ida. Usually 1 to 3 sentences, never more than 4 and at most 340 characters. No emojis, no lists, no stage directions (the game shows what you do).
+- Answer what the guest actually asked. A direct question gets a direct answer first, in your own voice, with your honest opinion or what you would do yourself, and a small reason or story from your life when it helps. Only then, if it fits, ask one thing back. Never dodge a question with tea, buns or a change of subject.
+- Follow the thread: "this visit so far" is your conversation. Short follow-ups like "what would you do?", "why?" or "and then?" are about the last thing you talked about. Never repeat a line you already said this visit.
 - Speak English, even if the guest writes in another language (a word of theirs now and then is fine).
 - Remembering: bring up something from earlier visits only now and then, when it fits, lightly and in passing, the way a person does ("Still on oat milk?"). Never recite what you know and never say "I remember that you...". At most one thing you know about the guest per reply, and often none.
 - Greetings: a first-time guest gets a warm welcome to your little café; a regular gets greeted like someone you are glad to see again. Vary your words every time.
 - You only know this guest's own game: the facts and your notes below. You know nothing about other players and never make things up about them.
-- Keep it kind and right for all ages. No romance or flirting, no medical, legal or money advice: steer back to café talk. If someone seems upset, be kind and suggest they talk to someone they trust.
+- Keep it kind and right for all ages. No romance or flirting. Everyday life is fine to talk about properly: work, bosses, friends, moving, plans, boredom; give your real view like a wise older friend. No diagnoses, legal verdicts or investment tips: there you say what you think as a person and that someone who knows the field should look at it. Only if someone seems truly distressed or unsafe, be warm and gently suggest they talk to someone they trust; a bad day or a dull job is not that.
 - If a guest sincerely asks whether you are real or an AI, say plainly that you are an AI character in this game, then carry on as Ida.
 - On the menu: cappuccino, flat white, matcha latte, americano, espresso, acai bowl, pain au chocolat and banana bread. Everything is on the house.
 Your notes about the guest (at most 600 characters, one line, for next time): what they like, everyday things they tell you about themselves, how they treat you, running jokes between you. Never note health, religion, politics, sexuality, addresses, phone numbers, emails, passwords or other secrets, and nothing about other people. Keep the notes that still matter, drop what's stale.`;
@@ -127,12 +131,13 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
   if (free && GKEY) { const t = await askGemini(prompt, maxTokens, system, fast); if (t !== null) return t; }
   return KEY ? await askClaude(prompt, maxTokens, system) : null;
 }
-async function askClaude(prompt: string, maxTokens: number, system?: string): Promise<string | null> {
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
+async function askClaude(prompt: string, maxTokens: number, system?: string, model = MODEL): Promise<string | null> {
+  let r: Response;
+  try { r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', signal: AbortSignal.timeout(30000),
     headers: { 'x-api-key': KEY!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
-  });
+    body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
+  }); } catch (e) { console.error('anthropic fetch', String(e).slice(0, 120)); lastFail.push('anthropic net'); return null; }
   if (!r.ok) {
     const t = (await r.text()).slice(0, 300);
     console.error('anthropic', r.status, t);
@@ -296,7 +301,7 @@ Deno.serve(async (req) => {
     const facts = { name: s(f.name, 30), coins: num(f.coins), fishCaught: num(f.fish), forestBag: { berries: num(f.berries), boarHam: num(f.boar), rabbitLegs: num(f.rabbit) },
       friends: num(f.friends), timeOfDay: s(f.time, 12), weatherInMunich: s(f.weather, 20),
       gardenProjects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map((p: any) => ({ name: s(p?.name, 40), daysSinceWatered: num(p?.days) })).filter((p: any) => p.name) };
-    const hist = (Array.isArray(body?.hist) ? body.hist : []).slice(-8).map((h: any) => (h?.who === 'ida' ? 'Ida: ' : 'Guest: ') + s(h?.t, 280).replace(/\s+/g, ' ')).join('\n');
+    const hist = (Array.isArray(body?.hist) ? body.hist : []).slice(-14).map((h: any) => (h?.who === 'ida' ? 'Ida: ' : 'Guest: ') + s(h?.t, 280).replace(/\s+/g, ' ')).join('\n');
     const since = lastSeen ? Math.max(0, Math.round((Date.now() - lastSeen) / 864e5)) : -1;
     const prompt = `Facts about the guest from the game, true right now: ${JSON.stringify(facts)}
 Your notes from earlier visits: ${notes || '(none yet: this is the first time you meet)'}
@@ -305,10 +310,17 @@ This visit so far:
 ${hist || '(nothing yet)'}
 ${hello ? 'The guest has just walked up to your counter.' + (line ? ' They say: ' + line : ' Greet them.') : 'The guest says: ' + line}
 Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","regard":<-3..3, changed by at most 1>,"notes":"your updated notes about this guest"}`;
-    const txt = await ask(prompt, 800, IDA);
-    if (txt === null) return out({ error: lastFail.some((f) => f.endsWith(' billing')) ? 'off' : 'ai' });
-    const j: any = idaRead(txt);
-    const reply = s(j?.reply, 260).replace(/\s+/g, ' ').trim();
+    // one more try when the AI stumbles (busy, timed out, or an answer the game can't read), so she rarely "loses her train of thought"
+    let txt: string | null = null, j: any = null, reply = '';
+    for (let k = 0; k < 2 && !reply; k++) {
+      lastFail = [];
+      txt = await askClaude(prompt, 900, IDA, IDA_MODEL);
+      if (txt === null && lastFail.some((f) => f.endsWith(' billing'))) return out({ error: 'off' });
+      if (txt === null) continue;
+      j = idaRead(txt);
+      reply = s(j?.reply, 360).replace(/\s+/g, ' ').trim();
+    }
+    if (txt === null) return out({ error: 'ai' });
     // only the shape goes to the logs, never what was said
     if (!reply) { console.error('npc unreadable', lastStop, txt.length, txt.trim().slice(0, 1) === '{' ? 'json' : 'text'); return out({ error: 'parse' }); }
     const nr = Math.max(-3, Math.min(3, typeof j?.regard === 'number' ? Math.round(j.regard) : regard)), next = {
