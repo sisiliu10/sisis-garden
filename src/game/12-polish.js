@@ -63,7 +63,7 @@ function drawHouseLight(t,nt){
    fingers move, the finished picture is simply stretched around you (hard pixels, no smoothing); when they let go, the
    game redraws at the nearest whole-number scale and glides the small rest. On a computer nothing zooms (Sisi: "as before"). ---------- */
 {const pts=new Map();let d0=0,f=1,ax=0,ay=0,live=false,S0=1;
- const els=()=>[out,worldEl,typeof tagBox!=='undefined'?tagBox:null].filter(Boolean);
+ const els=()=>[direct?cvs:out,worldEl,typeof tagBox!=='undefined'?tagBox:null].filter(Boolean);
  const put=(o,tr,tn)=>els().forEach(el=>{el.style.transformOrigin=o;el.style.transition=tn||'none';el.style.transform=el===worldEl&&!tr?worldEl.dataset.cam||'':el===worldEl?tr+' '+(worldEl.dataset.cam||''):tr;});
  const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
  const dpr=()=>realDpr();

@@ -1392,3 +1392,13 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   "in step with you" made the whole world hop by a pixel back and forth with every step (measured: 8 hops, 7 reversals in
   5 s of walking on a phone; now 0). `camRound(c,a,key)` in `01-core.js`: in step with you while the camera moves, plain
   rounding while it rests. Used in garden, café and forest.
+
+## 9 Dec 2026, morning: soft picture on the iPhone
+- Sisi's screenshot (iPhone, 1320 px wide, Safari at 100%): the HUD stickers (CSS-enlarged with pixelated) are sharp, the
+  game picture is soft everywhere (edges ramp over ~3 screen pixels, one blur step of the size of the 2.5x copy from the
+  game canvas into #cOut). The scale itself was right (5 screen px per game px, same as in WebKit here). So Safari smoothed
+  the canvas-to-canvas enlargement in `present()` although `imageSmoothingEnabled` was off (not reproducible in the Linux
+  WebKit here, which renders it sharp).
+- Fix: the game canvas is now shown directly and enlarged by the browser with `image-rendering: pixelated` (`direct` in
+  `01-core.js`), like the stickers. No full-screen copy every frame any more (also less work for the phone).
+- Assumption to check on Sisi's phone: sharp now. If not, the next suspect is Safari's own layer scaling.

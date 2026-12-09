@@ -284,7 +284,12 @@ const HD=2;
 // and clicks) and copied into out, enlarged by a whole number, every frame (see present())
 const out=document.createElement('canvas'), outX=out.getContext('2d'); let outK=1; let zoomBusy=false, frameT=0;
 out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
-function present(){outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
+// direct (Sisi, 9 Dec 2026: "unscharf", "flackert" on her iPhone): with a whole-number scale the game canvas itself is shown,
+// enlarged by the browser with hard pixels (image-rendering: pixelated, the same way the sharp HUD stickers are). The copy
+// into #cOut came out soft on her iPhone (Safari smoothed the canvas-to-canvas enlargement although smoothing was off)
+// and cost a full-screen copy every frame. #cOut is only used for a scale that is not whole (not the case any more).
+let direct=false;
+function present(){if(direct)return;outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
 // iPhones throw canvas pictures away under memory pressure (often while Safari is in the background) without an error:
 // the garden then turned black and everything left trails (Sisi, 5 Dec 2026). Check now and then and when you come
@@ -422,8 +427,10 @@ function resize(){
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
   {const dpr=realDpr(),f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
-    if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK; out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
-    out.style.imageRendering=hard?'pixelated':'auto';}
+    if(!pxExact){if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK;} out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
+    out.style.imageRendering=hard?'pixelated':'auto';
+    direct=pxExact;out.style.display=direct?'none':'';cvs.style.opacity=direct?'1':'';cvs.style.imageRendering=direct?'pixelated':'';
+    if(direct&&out.width>1){out.width=1;out.height=1;}}   // (frees the big copy's memory)
   worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
   const dpr=realDpr(), fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
