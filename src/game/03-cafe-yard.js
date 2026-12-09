@@ -246,7 +246,7 @@ function cf3YardLife(t,win,nt){const day=nt<.5;
     R(x-1,y-3-hop,4,3,'#8a6a4a');R(x+(f>0?1:-1),y-2-hop,2,2,'#e06040');R(x+(f>0?2:-1),y-4-hop,2,2,'#8a6a4a');R(x+(f>0?3:-1),y-4-hop,1,1,'#1a1a1a');R(x+(f>0?4:-2),y-3-hop,1,1,'#f2a03a');R(x-(f>0?2:-3),y-3-hop,1,1,'#6a4a32');R(x,y,1,1,'#3a2a20');}}
 /* --- the lights at night (after the night shade): string lights, lamp posts, the shed window; steady, no flicker --- */
 function cf3YardLights(nt,win){if(nt<.2)return;const a=Math.min(1,(nt-.2)*1.6);
-  const glow=(x,y,r1,r2,c)=>{X.globalAlpha=.1*a;disc(x,y,r2,c);X.globalAlpha=.16*a;disc(x,y,r1,c);X.globalAlpha=1;};
+  const glow=(x,y,r1,r2,c)=>{c='#fff1d6';X.globalAlpha=.08*a;disc(x,y,r2,c);X.globalAlpha=.1*a;disc(x,y,r1,c);X.globalAlpha=1;};   // the same quiet cream as inside, no yellow blooms (Sisi, 9 Dec)
   CY.lamp.forEach(([x,y])=>{glow(x+1,y-32,6,12,'#ffd98a');R(x-1,y-34,4,4,'#fff2c0');X.globalAlpha=.12*a;ell(x+1,y+1,10,3,'#ffd98a');X.globalAlpha=1;});
   const [sx,sy]=CY.shed;glow(sx+28,sy-15,5,9,'#ffc870');R(sx+23,sy-19,4,7,'#ffd890');R(sx+28,sy-19,4,7,'#ffd890');
   if(!win)for(let i=0;i<6;i++){const p=i*1.9,v=.5+.5*Math.sin(t2()*.9+p);if(v<.4)continue;const x=Math.round([330,360,300,-300,-280,440][i]+Math.sin(t2()*.3+p)*10),y=Math.round([262,276,250,290,310,230][i]+Math.sin(t2()*.4+p*2)*6);

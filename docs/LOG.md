@@ -1466,3 +1466,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   with their own character: a round braided rug and a linen floor lamp (`CF_LAMP2`) make the settee a lounge, a small round
   rug under the round table, a water station with a carafe on the right wall (`CF_WATER`, blocked for walking). The title
   sits above the ridge now.
+- 18:15 Sisi: the yellow light looked unnatural and didn't fit the design. `cfGlow` no longer adds orange blooms
+  ('lighter'); it lays a pale warm cream over the colours in two quiet, hard-edged steps, small and close to the lamp. The
+  big glows on the counter and the long table and the halos round each string-light bulb are gone; the yard's lamps use the
+  same cream.
+- 18:18 Sisi: "Zimmerpflanzen entfernen". The fig, the monstera and the leafy plant are gone from the room (`CF_PLANTS` is
+  empty). Gerald, the find, is now the little bay tree by the door, with his name stake.
