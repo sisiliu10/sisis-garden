@@ -14,7 +14,7 @@ function hovFrame(){
   let o=null;
   if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
   if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
-  if(!o){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}
+  if(!o||o.quiet){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}   // quiet things (the café's seats) get the hand cursor, no card
   const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
   const sub=G?G.s||'':o.sub||'',key=[name,sub,live].join('|');   // the same short line as in the games menu
   if(key!==hovKey){hovKey=key;hovTag.textContent='';hovTag.classList.toggle('big',!!G);

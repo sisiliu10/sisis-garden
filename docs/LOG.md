@@ -1482,3 +1482,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   legs in front of the stool, not behind it. Stool sitters are drawn from behind again (`back:true`): hips on the cushion,
   the shoulders with both arms resting forward, the calves hanging down over the stool's column to the foot ring, heels on
   it. The floor lamp moved down beside the settee's table so it no longer stands in front of the first stool.
+
+## 9 Dec 2026, 20:05: quiet café, real bar stools
+- Sisi (iPhone): "the sit down boxes etc are annoying". In the café only Ida gets a prompt bubble now; seats, menu, cake
+  case, sign and door still work with a tap or E but no longer pop up a bubble as you walk past. On a computer the seats
+  keep the hand cursor without the hover card (`quiet:true`, honoured in `hovFrame`).
+- Sisi: "avatar looks weird on this bar stool" (back view from 18:55 read like a figure standing in front of the counter,
+  head below the bar top). The stools are pushed up to the bar (`CF_STOOLS` y 128 -> 114), the sitter's hips rest on the
+  cushion, head and shoulders rise above the counter, the calves hang behind the column to the foot ring; the lap block and
+  the extra arms are gone. `townHeadY` for stools moved with the head (-15). Small fix, no Vera round.

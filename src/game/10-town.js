@@ -116,7 +116,7 @@ function townBubbles(items,place){const now=performance.now(),slot=Math.floor(to
     if(t)items.push({id:'res-'+st.R.k,x:st.x,y:townHeadY(st),t,lift:7});});}   // just above their name tag (Sisi, 9 Dec 2026: the bubble was far above a seated resident)
 // where a resident's figure stands for bubbles and names: seated ones are drawn where they sit (at the long table and the booth
 // a pixel lower, on a chair or a stool a little lower still), never higher than standing
-function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='long'?1:k==='stool'?-3:-4);}
+function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.seat]&&CF_SEATS[st.seat][2];return st.y+(k==='long'?1:k==='stool'?-15:-4);}
 // names only when you come near, or while they speak (Sisi, 8 Dec 2026: labels quieter, NPC names on approach)
 function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
   .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:townHeadY(st)}));}

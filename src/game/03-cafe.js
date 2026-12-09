@@ -20,7 +20,7 @@ const CF_IDA={x:134,y:93};
 const CF_GBENCH=[214,CFH+20],CF_BATH=[178,CFH+26],CF_ARCH=[130,160],CF_ARCHY=CFH+30,CF_ROSES=[[226,CFH+36],[194,CFH+42],[148,CFH+50]];   // the garden: bench, bird bath, rose arch (x of its posts), rose bushes
 const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:188},CF_STAGE=[126,206],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
-const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,128],[138,128],[176,128]];
+const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,114],[138,114],[176,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter)
 // not a box any more (Sisi, 7 Dec 2026 evening: "not a rectangle, like an indie dev built it"): an L-shaped house. The hall
 // runs across the back; on the right a wing comes forward; in the corner on the left lies the terrace, where the door is.
 // The walls facing you are cut low, so you see in, with flower boxes on top.
@@ -51,7 +51,7 @@ const CF_OBJ=[
     get box(){const s=idaState();return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
   {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[34,4,76,37]},
   {k:'cakes',x:64,y:122,label:'The cake case',sub:'Tarts, rolls and slices',act:()=>openCafeMenu(),box:[44,56,84,86]},
-  ...CF_SEATS.map(([x,y,k,ux,uy],i)=>({k:'seat'+i,seat:i,x:ux,y:uy,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
+  ...CF_SEATS.map(([x,y,k,ux,uy],i)=>({k:'seat'+i,seat:i,x:ux,y:uy,quiet:true,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
   ...[0].map(()=>({k:'sign',x:CF_SIGN[0],y:CF_SIGN[1]-6,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[CF_SIGN[0]-8,CF_SIGN[1]-17,CF_SIGN[0]+8,CF_SIGN[1]+1]})),
 ];
 function cfBenchSat(){return cSeat===13||livePeers().some(p=>p.scene==='house'&&p.hr===5&&p.cs===14);}
@@ -192,7 +192,9 @@ function cafeUpdate(dt,t){
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
   if(!idaP.hidden)setPrompt(null);
-  else if(houseNear)setPrompt(houseNear.label,houseNear.k==='exit'?'↓':'E');else setPrompt(null);
+  // only Ida gets a bubble (Sisi, 9 Dec 2026: the "Sit down" boxes and the rest popping up as you walk by were annoying);
+  // seats, the menu and the door still work with a tap or E, they just don't announce themselves
+  else if(houseNear&&houseNear.k==='ida')setPrompt(houseNear.label,'E');else setPrompt(null);
 }
 // where the room sits on the screen: in the middle, its front just above the buttons; on a short screen the view follows you
 // The view (Sisi, 8 Dec 2026, on her phone: the gliding view with a calm middle zone felt bumpy, "do what is most user
@@ -754,13 +756,15 @@ function renderCafe(t){
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
-    if(k==='stool'){   // on a bar stool, turned to Ida (Sisi, 9 Dec 2026): we see the back and the back of the head; the hips sit on the
-      // cushion, the calves hang down over the stool's column (in front of it, as seen from behind) to the foot ring
-      const st=y-20,lapC=look.bottom==='swim'?look.skin:look.bottomColor,lc=legColor(look),fr=y-6;cf3Stool(x-1,y);
-      [[-4],[1]].forEach(([dx])=>{R(x+dx,st+1,4,fr-st,CF_INK);R(x+dx+1,st+1,2,fr-st-1,lc);R(x+dx,fr-1,4,3,CF_INK);R(x+dx+1,fr-1,2,1,'#4a3a36');});   // calves and heels
-      g.save();g.beginPath();g.rect(x-24,st-46,48,46);g.clip();drawAvatar(g,x,st+10,look,{shadow:false,t,blink:bl,back:true});g.restore();
-      {const tc=look.top||'#8fc4e8';[[-7,-1],[5,1]].forEach(([dx,o])=>{R(x+dx,st-14,3,7,CF_INK);R(x+dx+1,st-13,2,5,tc);R(x+dx+1,st-13,1,5,shade(tc,o<0?.12:-.12));});}   // the arms, resting forward on the bar
-      R(x-6,st-1,13,4,CF_INK);R(x-5,st,11,2,lapC);R(x-5,st,11,1,shade(lapC,.15));return;}
+    if(k==='stool'){   // on a bar stool, turned to Ida (Sisi, 9 Dec 2026 evening: the old one "looks weird"): the stool stands right at the
+      // bar, so a sitter's head and shoulders rise above the counter like an adult's. Seen from behind: the calves hang down in
+      // front of the stool (further away, so the column covers them) to the foot ring; the hips rest on the cushion, whose round
+      // rim shows on both sides and below; no lap (it is in front of the body, out of sight)
+      const lc=legColor(look),fr=y-6,hip=y-19;
+      [[-4],[3]].forEach(([dx])=>{R(x+dx,y-15,3,fr-y+15,CF_INK);R(x+dx+1,y-15,1,fr-y+14,shade(lc,-.18));R(x+dx,fr-1,3,2,CF_INK);});   // calves and heels on the ring
+      cf3Stool(x-1,y);
+      g.save();g.beginPath();g.rect(x-24,hip-46,48,46);g.clip();drawAvatar(g,x,hip+5,look,{shadow:false,t,blink:bl,back:true});g.restore();
+      return;}
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
       const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
