@@ -1475,3 +1475,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 18:25 Sisi (screenshot of her on a bar stool, seen from behind as a dark block): "sieht nicht natürlich aus". Stool
   sitters now sit like on every other seat: facing the room with the back to the bar, hips on the cushion, the lap over it,
   shins down to the foot ring, shoes on the ring; the cup in hand shows too.
+- 18:35 Sisi: "double check if this looks realistic". Checked without the prompt bubble: the sitter's head stayed well
+  below the counter top, which read like a child. The bar stools are taller now (seat 4 px higher, longer column, the foot
+  ring higher) and the sitter sits on it: head level with the counter top, shins down to the ring, shoes on it.

@@ -756,7 +756,7 @@ function renderCafe(t){
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='stool'){   // on a bar stool (Sisi, 9 Dec 2026: seen from behind it looked unnatural): sitting like on a chair, facing
       // the room with the back to the bar, the hips on the cushion, the lap over it, the shins down to the foot ring
-      const top=y-16,lapC=look.bottom==='swim'?look.skin:look.bottomColor,fr=y-5;cf3Stool(x-1,y);
+      const top=y-20,lapC=look.bottom==='swim'?look.skin:look.bottomColor,fr=y-6;cf3Stool(x-1,y);
       g.save();g.beginPath();g.rect(x-24,top-44,48,45);g.clip();drawAvatar(g,x,top+6,look,{shadow:false,t,blink:bl});g.restore();if(sp)sip(x,top+6,i);
       {const lc=legColor(look),h=fr-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}
       g.save();g.beginPath();g.rect(x-7,fr-3,15,4);g.clip();drawAvatar(g,x,fr+1,look,{shadow:false,t,blink:bl});g.restore();   // the feet on the ring

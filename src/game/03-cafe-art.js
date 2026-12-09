@@ -141,7 +141,7 @@ function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   R(vx+58,80,4,6,CF_INK);R(vx+59,81,2,4,'#cfe8f0');R(vx+59,77,1,4,'#4f9e43');R(vx+58,75,3,3,'#f4a7b9');}
 // a bar stool: a round seat in cognac leather on a dark iron column with a foot ring
 function cf3Stool(x,y){X.globalAlpha=.22;ell(x+2,y+1,6,1,'#3a2418');X.globalAlpha=1;
-  R(x,y-12,2,12,'#3a3440');R(x-4,y-5,10,2,CF_INK);R(x-3,y-5,8,1,'#6a6476');R(x-4,y-1,10,1,CF_INK);ell(x+1,y-13,7,3,CF_INK);ell(x+1,y-14,6,2,'#a8642e');R(x-3,y-16,6,1,'#d08a50');}
+  R(x,y-16,2,16,'#3a3440');R(x-4,y-6,10,2,CF_INK);R(x-3,y-6,8,1,'#6a6476');R(x-4,y-1,10,1,CF_INK);ell(x+1,y-17,7,3,CF_INK);ell(x+1,y-18,6,2,'#a8642e');R(x-3,y-20,6,1,'#d08a50');}   // a tall bar stool (9 Dec: a seated adult sits higher)
 // ---- three different plants ----
 // a monstera: big split leaves in a terracotta pot
 function cf3Monstera(x,y){X.globalAlpha=.22;ell(x+3,y+1,8,1,'#3a2418');X.globalAlpha=1;
