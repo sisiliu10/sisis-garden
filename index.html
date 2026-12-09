@@ -5248,7 +5248,8 @@ const CF_SEATS=[...[26,50,74].map(x=>[x,CF_BTAB.y-1,'long',x,CF_BTAB.y+15]),   /
   [CF_LOVE[0]-23,CF_LOVE[1]+1,'chair',CF_LOVE[0]-23,CF_LOVE[1]+11],[CF_LOVE[0]+23,CF_LOVE[1]+1,'chair',CF_LOVE[0]+23,CF_LOVE[1]+11],
   [CF_T2[0]-23,CF_T2[1]+1,'chair',CF_T2[0]-23,CF_T2[1]+11],[CF_T2[0]+23,CF_T2[1]+1,'chair',CF_T2[0]+23,CF_T2[1]+11],
   [CF_T3[0]-21,CF_T3[1]+1,'bistro',CF_T3[0]-21,CF_T3[1]+11],[CF_T3[0]+21,CF_T3[1]+1,'bistro',CF_T3[0]+21,CF_T3[1]+11],
-  [CF_GBENCH[0],CF_GBENCH[1],'gbench',CF_GBENCH[0]-14,CF_GBENCH[1]+10]];   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
+  [CF_GBENCH[0],CF_GBENCH[1],'gbench',CF_GBENCH[0]-14,CF_GBENCH[1]+10],
+  ...CF_STOOLS.map(([x,y])=>[x+1,y,'stool',x+1,y+11])];   // 14-16: the bar stools (Sisi, 9 Dec 2026): you sit with your back to the room, facing Ida   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
 // the chairs at the two round tables: x, the seat's index
 const CF_CHAIRS=[[CF_LOVE[0]-23,CF_LOVE[1],7],[CF_LOVE[0]+23,CF_LOVE[1],8],[CF_T2[0]-23,CF_T2[1],9],[CF_T2[0]+23,CF_T2[1],10],[CF_T3[0]-21,CF_T3[1],11,1],[CF_T3[0]+21,CF_T3[1],12,1]];
 let cSeat=null;
@@ -5933,7 +5934,7 @@ function renderCafe(t){
   const ist=idaState(),iblink=(t%5)<.12;
   if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else cf3FrontCounter(t);
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>cf3ChairFromBehind(x,CF_LONG.y+18,k)})),
-{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
+{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y],j)=>({y,d:()=>{const i=14+j;if(cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i))return;cf3Stool(x,y);}})),   // a taken stool is drawn with its sitter
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
@@ -5945,6 +5946,9 @@ function renderCafe(t){
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
+    if(k==='stool'){   // on a bar stool, seen from behind: the legs hang down to the footrest, the hips rest on the cushion
+      const lc=legColor(look);[[-4,0],[2,1]].forEach(([dx,o])=>{R(x+dx,y-13,3,8,CF_INK);R(x+dx+1,y-13,1,7,lc);R(x+dx,y-6+o,3,2,CF_INK);});
+      cf3Stool(x-1,y);g.save();g.beginPath();g.rect(x-24,y-64,48,49);g.clip();drawAvatar(g,x,y-3,look,{shadow:false,t,blink:bl,back:true});g.restore();return;}
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
       const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
@@ -5958,7 +5962,7 @@ function renderCafe(t){
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
     R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
-  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
+  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];if(k!=='stool')cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
   const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null;
@@ -6326,7 +6330,8 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Ida</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-42)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=false;cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
+function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-42)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-14)*S;   // no room above the roof (a phone with the terrace): no title on top of the bar
+  cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
 /* ================= Café Ida, the furniture and the room's surfaces, drawn new (Sisi, 8 Dec 2026) =================
    "Focus on environmental art quality rather than rearranging existing assets": a herringbone parquet, cream tiles behind
@@ -6364,14 +6369,17 @@ function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
   X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
   for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#ece0c6');R(x1,y,2,1,'#ece0c6');}}   // fringes at the short ends
 // ---- the booth under the window: a tufted green velvet backrest on a wooden frame, a deep seat ----
-function cf3Booth(x0,x1){const yb=CF_BTAB.y-48,ys=CF_BTAB.y-22;
-  X.globalAlpha=.2;R(x0+2,ys+12,x1-x0,3,'#3a2418');X.globalAlpha=1;
-  R(x0,yb,x1-x0,ys-yb+2,CF_INK);R(x0+1,yb+1,x1-x0-2,3,'#8a5a36');R(x0+1,yb+1,x1-x0-2,1,'#b07a4a');   // the wooden top rail
-  R(x0+1,yb+4,x1-x0-2,ys-yb-3,'#4f7a5a');
-  for(let x=x0+2;x<x1-1;x+=12){R(x+11>x1-2?x1-2:x+11,yb+4,1,ys-yb-3,'#3d6248');}   // the channels between the pads
-  R(x0+1,yb+4,x1-x0-2,1,'#6f9e7a');R(x0+1,ys-1,x1-x0-2,1,'#3d6248');
-  R(x0,ys,x1-x0,10,CF_INK);R(x0+1,ys+1,x1-x0-2,6,'#5f8a6a');R(x0+1,ys+1,x1-x0-2,1,'#7fae8a');R(x0+1,ys+6,x1-x0-2,1,'#3d6248');   // the seat cushion
-  R(x0+1,ys+7,x1-x0-2,2,'#8a5a36');R(x0+1,ys+8,x1-x0-2,1,'#6a4228');}   // its wooden base
+// a soft old settee instead of the box (Sisi, 9 Dec 2026: "too bulky, unnatural"): a low back of three plump cushions,
+// rolled arms, a seat cushion in two halves with a soft front, short turned legs; a calmer, greyer sage
+function cf3Booth(x0,x1){const ys=CF_BTAB.y-22,yb=ys-15,C=['#56785c','#6f9474','#86ab8a','#a2c4a2'],ink=CF_INK;
+  X.globalAlpha=.2;R(x0+4,ys+11,x1-x0-4,3,'#3a2418');X.globalAlpha=1;
+  const soft=(x,y,w,h,c)=>{R(x+1,y,w-2,h,ink);R(x,y+1,w,h-2,ink);R(x+1,y+1,w-2,h-2,c[1]);R(x+2,y+1,w-4,1,c[2]);R(x+1,y+2,1,h-4,c[2]);R(x+2,y+2,2,1,c[3]);R(x+2,y+h-2,w-4,1,c[0]);R(x+w-2,y+2,1,h-4,c[0]);};
+  const iw=x1-x0-14,n=3,cw=Math.floor(iw/n);
+  R(x0+6,yb+3,x1-x0-12,ys-yb-2,'#6a4a32');   // the frame behind the cushions
+  for(let i=0;i<n;i++){const x=x0+7+i*cw,w=i===n-1?iw-cw*(n-1):cw;soft(x,yb+(i===1?0:1),w+1,ys-yb+3-(i===1?0:1),C);}
+  [x0,x1-8].forEach(x=>{soft(x,yb+6,9,ys-yb+5,C);R(x+2,yb+7,5,1,C[3]);});   // rolled arms
+  soft(x0+6,ys,Math.floor((x1-x0-12)/2)+1,9,C);soft(x0+6+Math.floor((x1-x0-12)/2),ys,x1-x0-12-Math.floor((x1-x0-12)/2),9,C);   // the seat
+  [x0+3,x0+22,x1-24,x1-5].forEach(x=>{R(x,ys+8,2,3,'#6a4228');R(x,ys+8,1,3,'#8a5a36');});}
 function cf3BoothFront(x){g.save();g.beginPath();g.rect(x-9,CF_BTAB.y-22,19,10);g.clip();cf3Booth(CF_BOOTH[0],CF_BOOTH[1]);g.restore();}
 // ---- the booth's table: a cream marble top with a brass edge on a dark pedestal frame ----
 function cf3BoothTable(t){const {x0,x1,y}=CF_BTAB,w=x1-x0;
@@ -19960,7 +19968,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796822927"></script>
+<script src="config.js?v=1796824106"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20036,7 +20044,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '09.12. 14:28';
+  const BUILD = '09.12. 14:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20845,7 +20853,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 14:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 14:48';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

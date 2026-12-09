@@ -39,7 +39,8 @@ const CF_SEATS=[...[26,50,74].map(x=>[x,CF_BTAB.y-1,'long',x,CF_BTAB.y+15]),   /
   [CF_LOVE[0]-23,CF_LOVE[1]+1,'chair',CF_LOVE[0]-23,CF_LOVE[1]+11],[CF_LOVE[0]+23,CF_LOVE[1]+1,'chair',CF_LOVE[0]+23,CF_LOVE[1]+11],
   [CF_T2[0]-23,CF_T2[1]+1,'chair',CF_T2[0]-23,CF_T2[1]+11],[CF_T2[0]+23,CF_T2[1]+1,'chair',CF_T2[0]+23,CF_T2[1]+11],
   [CF_T3[0]-21,CF_T3[1]+1,'bistro',CF_T3[0]-21,CF_T3[1]+11],[CF_T3[0]+21,CF_T3[1]+1,'bistro',CF_T3[0]+21,CF_T3[1]+11],
-  [CF_GBENCH[0],CF_GBENCH[1],'gbench',CF_GBENCH[0]-14,CF_GBENCH[1]+10]];   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
+  [CF_GBENCH[0],CF_GBENCH[1],'gbench',CF_GBENCH[0]-14,CF_GBENCH[1]+10],
+  ...CF_STOOLS.map(([x,y])=>[x+1,y,'stool',x+1,y+11])];   // 14-16: the bar stools (Sisi, 9 Dec 2026): you sit with your back to the room, facing Ida   // 13: the little bench hidden in the garden   // 13-15: the snug's window seat (8 Dec 2026)
 // the chairs at the two round tables: x, the seat's index
 const CF_CHAIRS=[[CF_LOVE[0]-23,CF_LOVE[1],7],[CF_LOVE[0]+23,CF_LOVE[1],8],[CF_T2[0]-23,CF_T2[1],9],[CF_T2[0]+23,CF_T2[1],10],[CF_T3[0]-21,CF_T3[1],11,1],[CF_T3[0]+21,CF_T3[1],12,1]];
 let cSeat=null;
@@ -724,7 +725,7 @@ function renderCafe(t){
   const ist=idaState(),iblink=(t%5)<.12;
   if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else cf3FrontCounter(t);
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>cf3ChairFromBehind(x,CF_LONG.y+18,k)})),
-{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y])=>({y,d:()=>cf3Stool(x,y)})),
+{y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y],j)=>({y,d:()=>{const i=14+j;if(cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i))return;cf3Stool(x,y);}})),   // a taken stool is drawn with its sitter
     {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
@@ -736,6 +737,9 @@ function renderCafe(t){
     ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
+    if(k==='stool'){   // on a bar stool, seen from behind: the legs hang down to the footrest, the hips rest on the cushion
+      const lc=legColor(look);[[-4,0],[2,1]].forEach(([dx,o])=>{R(x+dx,y-13,3,8,CF_INK);R(x+dx+1,y-13,1,7,lc);R(x+dx,y-6+o,3,2,CF_INK);});
+      cf3Stool(x-1,y);g.save();g.beginPath();g.rect(x-24,y-64,48,49);g.clip();drawAvatar(g,x,y-3,look,{shadow:false,t,blink:bl,back:true});g.restore();return;}
     if(k==='long'){   // behind the long table: the table hides everything below the chest
       // the whole upper body, cut cleanly at the table's top edge (a narrow strip below it left broken outlines: Sisi)
       const tt=i<=2?y-10:y-9;   // the table's top edge: the body goes right down to it, sitting low (Sisi, 8 Dec 2026: he looked like he sat on the backrest)
@@ -749,7 +753,7 @@ function renderCafe(t){
     g.save();g.beginPath();g.rect(x-7,top+4,15,y-top-2);g.clip();drawAvatar(g,x,y,look,{shadow:false,t,blink:bl});g.restore();   // shins and feet
     {const lc=legColor(look),h=y-2-(top+4);if(h>0){R(x-4,top+4,4,h,CF_INK);R(x+1,top+4,4,h,CF_INK);R(x-3,top+4,2,h,lc);R(x+2,top+4,2,h,lc);}}   // the shins
     R(x-5,top-1,11,6,CF_INK);R(x-4,top,9,4,lapC);R(x-4,top,9,1,shade(lapC,.18));R(x,top+1,1,3,shade(lapC,-.25));}});   // the lap
-  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
+  if(cSeat!==null){const st=sitter(cSeat,me().look,blink),d=st.d;st.d=()=>{d();const [x,y,k]=CF_SEATS[cSeat];if(k!=='stool')cfHeldDraw(x,k==='long'?y-4:k==='bench'?67:y-4,t,true);};list.push(st);}
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
     list.push({y:av.y,d:()=>{drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn});if(!av.back)cfHeldDraw(Math.round(av.x),Math.round(av.y),t,false);}});}
   const cuK=p=>p.cu&&CF_MENU[p.cu-1]?CF_MENU[p.cu-1].k:null;
@@ -1117,5 +1121,6 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Ida</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-42)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=false;cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
+function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-42)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-14)*S;   // no room above the roof (a phone with the terrace): no title on top of the bar
+  cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);

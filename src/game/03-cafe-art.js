@@ -34,14 +34,17 @@ function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
   X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
   for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#ece0c6');R(x1,y,2,1,'#ece0c6');}}   // fringes at the short ends
 // ---- the booth under the window: a tufted green velvet backrest on a wooden frame, a deep seat ----
-function cf3Booth(x0,x1){const yb=CF_BTAB.y-48,ys=CF_BTAB.y-22;
-  X.globalAlpha=.2;R(x0+2,ys+12,x1-x0,3,'#3a2418');X.globalAlpha=1;
-  R(x0,yb,x1-x0,ys-yb+2,CF_INK);R(x0+1,yb+1,x1-x0-2,3,'#8a5a36');R(x0+1,yb+1,x1-x0-2,1,'#b07a4a');   // the wooden top rail
-  R(x0+1,yb+4,x1-x0-2,ys-yb-3,'#4f7a5a');
-  for(let x=x0+2;x<x1-1;x+=12){R(x+11>x1-2?x1-2:x+11,yb+4,1,ys-yb-3,'#3d6248');}   // the channels between the pads
-  R(x0+1,yb+4,x1-x0-2,1,'#6f9e7a');R(x0+1,ys-1,x1-x0-2,1,'#3d6248');
-  R(x0,ys,x1-x0,10,CF_INK);R(x0+1,ys+1,x1-x0-2,6,'#5f8a6a');R(x0+1,ys+1,x1-x0-2,1,'#7fae8a');R(x0+1,ys+6,x1-x0-2,1,'#3d6248');   // the seat cushion
-  R(x0+1,ys+7,x1-x0-2,2,'#8a5a36');R(x0+1,ys+8,x1-x0-2,1,'#6a4228');}   // its wooden base
+// a soft old settee instead of the box (Sisi, 9 Dec 2026: "too bulky, unnatural"): a low back of three plump cushions,
+// rolled arms, a seat cushion in two halves with a soft front, short turned legs; a calmer, greyer sage
+function cf3Booth(x0,x1){const ys=CF_BTAB.y-22,yb=ys-15,C=['#56785c','#6f9474','#86ab8a','#a2c4a2'],ink=CF_INK;
+  X.globalAlpha=.2;R(x0+4,ys+11,x1-x0-4,3,'#3a2418');X.globalAlpha=1;
+  const soft=(x,y,w,h,c)=>{R(x+1,y,w-2,h,ink);R(x,y+1,w,h-2,ink);R(x+1,y+1,w-2,h-2,c[1]);R(x+2,y+1,w-4,1,c[2]);R(x+1,y+2,1,h-4,c[2]);R(x+2,y+2,2,1,c[3]);R(x+2,y+h-2,w-4,1,c[0]);R(x+w-2,y+2,1,h-4,c[0]);};
+  const iw=x1-x0-14,n=3,cw=Math.floor(iw/n);
+  R(x0+6,yb+3,x1-x0-12,ys-yb-2,'#6a4a32');   // the frame behind the cushions
+  for(let i=0;i<n;i++){const x=x0+7+i*cw,w=i===n-1?iw-cw*(n-1):cw;soft(x,yb+(i===1?0:1),w+1,ys-yb+3-(i===1?0:1),C);}
+  [x0,x1-8].forEach(x=>{soft(x,yb+6,9,ys-yb+5,C);R(x+2,yb+7,5,1,C[3]);});   // rolled arms
+  soft(x0+6,ys,Math.floor((x1-x0-12)/2)+1,9,C);soft(x0+6+Math.floor((x1-x0-12)/2),ys,x1-x0-12-Math.floor((x1-x0-12)/2),9,C);   // the seat
+  [x0+3,x0+22,x1-24,x1-5].forEach(x=>{R(x,ys+8,2,3,'#6a4228');R(x,ys+8,1,3,'#8a5a36');});}
 function cf3BoothFront(x){g.save();g.beginPath();g.rect(x-9,CF_BTAB.y-22,19,10);g.clip();cf3Booth(CF_BOOTH[0],CF_BOOTH[1]);g.restore();}
 // ---- the booth's table: a cream marble top with a brass edge on a dark pedestal frame ----
 function cf3BoothTable(t){const {x0,x1,y}=CF_BTAB,w=x1-x0;

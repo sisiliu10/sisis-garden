@@ -1448,3 +1448,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   zooming out left a huge empty sky. "So einfach wie möglich, wenn nötig Zoom raus": zoom is off everywhere
   (`zoomWhere()` returns ''), a pinch changes nothing, and Safari's own page zoom is blocked. Every place shows its one
   fixed view. The zoom journey now checks that pinching in the garden and the café leaves the view as it is.
+- 14:50 Sisi: the green booth looked "zu sperrig und unnatürlich". `cf3Booth` is now a soft old settee: a low back of three
+  plump cushions, rolled arms, a two-part seat cushion, short wooden legs, a calmer sage. Same footprint, seats 0-2 unchanged.
+  On a phone where the café (with its terrace) leaves no room above the roof, the "Café Ida" title is hidden instead of
+  lying on the bar.
+- 14:55 Sisi: you should be able to sit on the bar stools. Seats 14-16 (kind 'stool', appended so the residents' seat
+  numbers stay): you sit with your back to the room facing Ida, legs down to the footrest; a taken stool is drawn with its
+  sitter. The seats journey now also sits on a stool.
