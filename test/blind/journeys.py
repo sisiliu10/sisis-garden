@@ -1806,10 +1806,10 @@ def cafe_finds(pw, chk, device):
         c.enter(); pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeFind('lost')"))
         chk("the lost-and-found jar says what is in it today", wait_text_fn(pg, lambda: "Lost and found today" in (pg.evaluate("()=>window.__cafeThing()") or ""), 3000)
-            and "1 of 7" in pg.evaluate("()=>window.__cafeThing()"))
+            and "1 of 6" in pg.evaluate("()=>window.__cafeThing()"))
         pg.wait_for_timeout(500); c.point(*pg.evaluate("()=>window.__cafeFind('clock')"))
         chk("the clock has a cuckoo, and it counts as the second find", wait_text_fn(pg, lambda: "Fritz" in (pg.evaluate("()=>window.__cafeThing()") or ""), 3000)
-            and "2 of 7" in pg.evaluate("()=>window.__cafeThing()"))
+            and "2 of 6" in pg.evaluate("()=>window.__cafeThing()"))
         chk("nothing opens: no panel, no menu", pg.locator(".modal.show").count() == 0 and not pg.evaluate("()=>window.__cafe().open"))
     finally:
         c.close()

@@ -102,7 +102,6 @@ function cafeBlocked(x,y){
   if(x>CF_BARGAP&&y<114)return true;   // the coffee bar: behind it is Ida's
   if(CF_STOOLS.some(([sx,sy])=>Math.abs(x-sx)<6&&Math.abs(y-sy)<3))return true;
   if(x>CF_LONG.x0-3&&x<CF_LONG.x1+3&&y>CF_LONG.y-20&&y<CF_LONG.y+21)return true;   // the community table and its two benches
-  if(Math.abs(x-CF_CAT[0])<15&&y>CF_CAT[1]-6&&y<CF_CAT[1]+4)return true;   // the cat's basket
   if(x>CF_WATER[0]-6&&y>CF_WATER[1]-20&&y<CF_WATER[1]+3)return true;   // the water station
   if([CF_LAMP2].some(([px,py])=>Math.abs(x-px)<7&&Math.abs(y-py)<4))return true;   // the big plants, the coat stand
   if([CF_LOVE,CF_T2].some(([tx,ty])=>((x-tx)/19)**2+((y-ty)/6)**2<1))return true;   // the round tables
@@ -139,7 +138,6 @@ const CF_FINDS=[
   {k:'mouse',box:[10,44,22,57],x:16,y:56,say:()=>cfMouseOut()?'A mouse peeks out. Ida calls him Herr Krümel and pretends not to know.':'A tiny door in the wall. Someone has put a crumb in front of it.'},
   {k:'lost',box:[CF_BTAB.x1-14,CF_BTAB.y-22,CF_BTAB.x1-4,CF_BTAB.y-8],x:CF_BTAB.x1-9,y:CF_BTAB.y-12,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
   {k:'clock',box:[9,5,23,19],x:16,y:36,say:()=>{cfCuckoo=performance.now();try{Sfx.beep&&Sfx.beep();}catch(e){}return 'Out pops Fritz the cuckoo. He is always two minutes early.';}},
-  {k:'cat',box:[CF_CAT[0]-12,CF_CAT[1]-11,CF_CAT[0]+12,CF_CAT[1]+3],x:CF_CAT[0],y:CF_CAT[1]-12,say:()=>['Mochi opens one eye. That is all you get.','Mochi purrs. You have been approved.','Mochi is dreaming of the fish Otto lost.','Mochi rolls over. Not for you. For the sun.'][cfTap.cat++%4]},
   {k:'gerald',box:[CF_BAYS[0][0]-8,CF_BAYS[0][1]-26,CF_BAYS[0][0]+8,CF_BAYS[0][1]+1],x:CF_BAYS[0][0],y:CF_BAYS[0][1]-10,say:()=>'This is Gerald. Ida talks to him every morning. He has grown '+(2+cfDayN()%5)+' new leaves this month.'},
   {k:'coin',box:[CF_LONG.x0+29,CF_LONG.y+2,CF_LONG.x0+43,CF_LONG.y+12],x:CF_LONG.x0+36,y:CF_LONG.y+2,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
   {k:'machine',box:[CF_MACH-2,8,CF_MACH+44,38],x:CF_MACH+20,y:60,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
@@ -152,7 +150,7 @@ function cfCoinKey(){return 'garden-cafe-coin-'+(myId||'me');}
 function cfCoinHere(){try{return localStorage.getItem(cfCoinKey())!==String(cfDayN());}catch(e){return false;}}
 function cfCoinTake(){try{localStorage.setItem(cfCoinKey(),String(cfDayN()));}catch(e){}earnCoins(1);}
 function cafeFindAt(lx,ly){const f=CF_FINDS.find(q=>lx>=q.box[0]&&lx<=q.box[2]&&ly>=q.box[1]&&ly<=q.box[3]);if(!f)return false;
-  let t=f.say();const got=cfFound();if(!got.includes(f.k)){got.push(f.k);try{localStorage.setItem('garden-cafe-found',JSON.stringify(got));}catch(e){}t+=' ('+got.length+' of '+CF_FINDS.length+' little things found)';}
+  let t=f.say();const got=cfFound();if(!got.includes(f.k)){got.push(f.k);try{localStorage.setItem('garden-cafe-found',JSON.stringify(got));}catch(e){}t+=' ('+got.filter(k=>CF_FINDS.some(q=>q.k===k)).length+' of '+CF_FINDS.length+' little things found)';}
   cfThing={t,x:f.x,y:f.y,until:performance.now()+5200+t.length*30};try{Sfx.paper(.3);}catch(e){}return true;}
 function drawCafeFinds(t,part){if(part==='jar'){cfJar();return;}if(part==='coin'){if(cfCoinHere()&&Math.floor(t*1.2)%3===0){const cx=CF_LONG.x0+36,cy=CF_LONG.y+8;R(cx,cy,2,2,'#f2c94c');R(cx+1,cy-1,1,1,'#fff6c8');}return;}
   // the mouse's door in the skirting: an arch, a crumb in front, now and then a grey head with a pink ear
@@ -770,7 +768,7 @@ function renderCafe(t){
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>{{const si=[18,6,19][k];if(cSeat===si||inC.some(p=>p.cs===si+1)||townSeat.has(si))return;}cf3ChairFromBehind(x,CF_LONG.y+18,k);}})),
     ...[18,52,86].map((d,k)=>({y:CF_LONG.y-14,d:()=>cf3ChairFar(CF_LONG.x0+d,CF_LONG.y-12,k)})),   // the far side's chairs: their round backs show above the table
 {y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y],j)=>({y,d:()=>{const i=14+j;if(cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i))return;cf3Stool(x,y);}})),   // a taken stool is drawn with its sitter
-    {y:CF_CAT[1],d:()=>drawCatBed(CF_CAT[0],CF_CAT[1],t)},{y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
+    {y:57,d:()=>{drawCafeFinds(t);cfFindsTop(t);}},{y:CF_BTAB.y+1.5,d:()=>drawCafeFinds(t,'jar')},{y:CF_LONG.y-16,d:()=>drawCafeFinds(t,'coin')},
     {y:CFH,d:cafeWallA},{y:CF_TB+2,d:()=>drawStringLights(t,nt)},{y:CF_ARCHY+.5,d:()=>cf3RoseArch(t)},{y:CF_BATH[1],d:()=>cf3BirdBath(t)},{y:CF_GBENCH[1]-.5,d:()=>{if(!cfBenchSat())cf3GBench();else cf3GBenchBack();}},...CF_ROSES.map(([x,y],i)=>({y,d:()=>cf3RoseBush(x,y,i)})),{y:CF_TB-1,d:()=>cf3GardenFront(t)},{y:CF_TB,d:drawFootPots},
     ...CF_BAYS.map(([x,y])=>({y,d:()=>drawBayTree(x,y)})),{y:CF_SIGN[1],d:()=>drawSign(CF_SIGN[0],CF_SIGN[1])},
     {y:CF_T3[1]+1.5,d:()=>drawBistroTable(CF_T3[0],CF_T3[1],t)},{y:CF_T3[1]+2,d:()=>drawParasol(CF_T3[0],CF_T3[1],t)},
@@ -930,7 +928,7 @@ idaP.innerHTML='<div class="idain"><div class="idaph" id="idaPh" title="Ida\'s s
 document.body.appendChild(idaP);
 // the scrapbook: little stickers of the things that are her, set a bit off the line like a real page (no tilting: hard pixels)
 // her story (Sisi, 7 Dec 2026: other facts): things you can see in her café
-[['bun','Up at five every morning to bake the buns herself.','l'],['cat','Mochi, the café cat, decides who counts as a regular.','r'],['cup',"Knows every regular's order by heart.",'l'],
+[['bun','Up at five every morning to bake the buns herself.','l'],['cat','Mochi, her cat, stays at home now and still decides who counts as a regular.','r'],['cup',"Knows every regular's order by heart.",'l'],
  ['flower','A fresh rose on the table for two, every morning.','r'],['record','Plays old jazz records while she bakes.','l']].forEach(([k,t,side])=>{
   // three columns: a sticker on the left or the right, the words always on the same left edge in the middle
   const row=document.createElement('div');row.className='isc';const a=document.createElement('span'),b=document.createElement('span');a.className=b.className='iss';

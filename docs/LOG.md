@@ -1555,3 +1555,5 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   two chairs so its tap box no longer covers seat 18. Gone: the two pendant lamps over the bar (cords and green shades sitting
   on the back counter), the tea towel hanging under the sink, the coat stand by the door, the ivy dashes on the side walls,
   and in the yard the deckchairs with their table and the pond bench (seats nobody can reach).
+- 23:31 Sisi: "Katze weg". Mochi and her basket are gone from the café (drawing, blocking, the find). Six little things to
+  find now; the count only counts finds that still exist. In Ida's story Mochi "stays at home now".
