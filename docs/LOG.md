@@ -1491,3 +1491,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   head below the bar top). The stools are pushed up to the bar (`CF_STOOLS` y 128 -> 114), the sitter's hips rest on the
   cushion, head and shoulders rise above the counter, the calves hang behind the column to the foot ring; the lap block and
   the extra arms are gone. `townHeadY` for stools moved with the head (-15). Small fix, no Vera round.
+- Note for the team: the café journey's "sit on another seat" failed a few times around 20:20 with Ida's panel open (both
+  devices), then passed again on this build and on the one before. Looks like Ida's walk to the booth table (by the clock)
+  putting her tap box over seat 1; worth pinning `idaClock` in that journey.
