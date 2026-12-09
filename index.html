@@ -1699,7 +1699,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .hud .btn.hst[hidden]{display:none}
 .frw{gap:6px}.hud.r{gap:6px;align-items:center}
 #bMusic.hst.off{opacity:1;filter:grayscale(1) opacity(.55) drop-shadow(2px 2px 0 rgba(42,36,48,.28));text-decoration:none}
-@media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:32px;height:32px;background-size:36px 36px}}
+@media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:var(--hstz,32px);height:var(--hstz,32px);background-size:var(--hstz,36px) var(--hstz,36px)}}   /* whole pixels per sticker pixel, set by hstSize() */
 /* the bottom row as stickers too (Sisi, 8 Dec 2026: "no more rectangles, like the top in the garden"): a little house for
    Home, a speech bubble for the chat, who is online and the coins as small outlined text without boxes */
 #bHome.hst{width:36px;height:36px;min-height:0;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));color:transparent}
@@ -1721,6 +1721,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle .t2{margin-left:.4em}
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
+@media (max-width:560px){.hud.r{gap:16px}.frw{gap:16px}.hud.r{right:12px}}   /* more air between the stickers on a phone (Sisi, 9 Dec 2026) */
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -19345,6 +19346,12 @@ const HUD_ART={
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   css.textContent=t;document.head.appendChild(css);})();
+// the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with
+// more room between them. The size is a whole number of screen pixels per sticker pixel (18 of them), so they never blur:
+// 30 CSS px on a 3x iPhone (5 screen pixels each), 27 on a 2x screen (3 each).
+function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
+  document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
+hstSize();addEventListener('resize',hstSize);
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -20038,7 +20045,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796845695"></script>
+<script src="config.js?v=1796846012"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20114,7 +20121,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '09.12. 20:48';
+  const BUILD = '09.12. 20:53';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20923,7 +20930,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 20:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 20:53';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

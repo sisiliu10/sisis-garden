@@ -1681,7 +1681,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .hud .btn.hst[hidden]{display:none}
 .frw{gap:6px}.hud.r{gap:6px;align-items:center}
 #bMusic.hst.off{opacity:1;filter:grayscale(1) opacity(.55) drop-shadow(2px 2px 0 rgba(42,36,48,.28));text-decoration:none}
-@media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:32px;height:32px;background-size:36px 36px}}
+@media (max-width:560px){.hud .btn.hst,.hud .btn.hst.ico{width:var(--hstz,32px);height:var(--hstz,32px);background-size:var(--hstz,36px) var(--hstz,36px)}}   /* whole pixels per sticker pixel, set by hstSize() */
 /* the bottom row as stickers too (Sisi, 8 Dec 2026: "no more rectangles, like the top in the garden"): a little house for
    Home, a speech bubble for the chat, who is online and the coins as small outlined text without boxes */
 #bHome.hst{width:36px;height:36px;min-height:0;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));color:transparent}
@@ -1703,3 +1703,4 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle .t2{margin-left:.4em}
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
+@media (max-width:560px){.hud.r{gap:16px}.frw{gap:16px}.hud.r{right:12px}}   /* more air between the stickers on a phone (Sisi, 9 Dec 2026) */

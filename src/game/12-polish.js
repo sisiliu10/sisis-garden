@@ -124,3 +124,9 @@ const HUD_ART={
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   css.textContent=t;document.head.appendChild(css);})();
+// the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with
+// more room between them. The size is a whole number of screen pixels per sticker pixel (18 of them), so they never blur:
+// 30 CSS px on a 3x iPhone (5 screen pixels each), 27 on a 2x screen (3 each).
+function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
+  document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
+hstSize();addEventListener('resize',hstSize);

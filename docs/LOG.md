@@ -1524,3 +1524,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   (`IDA_MODEL` secret overrides), a 30 s timeout and one retry before the client shows "lost my train of thought".
   Client: sends 14 lines, shows up to 360 characters.
 - NOT LIVE until the function is deployed: Sisi pastes the one-line esbuild build into Supabase, Edge Functions, agents.
+
+## 9 Dec 2026, 21:05: calmer stickers at the top on phones
+- Sisi: the four top-right stickers sat too close. On phones (≤560 px) they are now a little smaller and 16 px apart
+  (was 10). Found on the way: their 18-pixel art was drawn at 36 px inside a 32 px box (edges cut off). Now box and art
+  share one size from `hstSize()` (`--hstz`): a whole number of screen pixels per sticker pixel (30 CSS px on a 3x iPhone,
+  27 on 2x), so they stay sharp. Desktop unchanged.
