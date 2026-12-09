@@ -119,7 +119,6 @@ function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1];
   const gx=mx+48;R(gx,20,9,17,CF_INK);R(gx+1,21,7,15,'#3a3440');R(gx+1,21,1,15,'#5a5466');R(gx-1,12,11,9,CF_INK);R(gx,13,9,7,'#d8eef4');R(gx,16,9,4,'#6a3a22');R(gx+1,17,1,1,'#8a5a36');
   // the sink with its tap, a tea towel over the edge
   const sx=gx+14;R(sx,34,20,3,CF_INK);R(sx+1,35,18,1,'#a8aebc');R(sx+8,26,2,9,CF_INK);R(sx+8,26,7,2,CF_INK);R(sx+13,28,2,2,'#a8aebc');
-  R(sx+3,37,6,8,CF_INK);R(sx+4,37,4,7,'#e8f0f6');R(sx+4,40,4,1,'#9fc4ef');
   // a stack of saucers and the milk jugs
   [0,2,4].forEach(k=>{R(x1-24,34-k,10,2,CF_INK);R(x1-23,34-k,8,1,'#fffdf7');});R(x1-12,28,6,8,CF_INK);R(x1-11,29,4,7,'#c8ccd6');R(x1-11,29,1,7,'#f4f6fa');}
 // ---- the front counter: a thick oak top, a paneled front with the name board, the cake vitrine on its left end ----

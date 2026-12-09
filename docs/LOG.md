@@ -1550,3 +1550,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 21:30 Sisi (iPhone screenshot): typing to Ida, the panel sat at the top with its wooden frame stretched down to the
   keyboard. The bridge already lifts the panel above the keyboard (`visualViewport` fit sets an inline `bottom`), which
   fought my `top`. The panel stays above the keyboard again; while typing it is only compact (no portrait, shorter log).
+- 22:45 Sisi: every chair you see should be a seat; everything should look sweet and intentional, off-looking pixels go.
+  Seats 18-19: the near side's outer chairs at the long table (back to the room, like seat 6); the coin find moved between
+  two chairs so its tap box no longer covers seat 18. Gone: the two pendant lamps over the bar (cords and green shades sitting
+  on the back counter), the tea towel hanging under the sink, the coat stand by the door, the ivy dashes on the side walls,
+  and in the yard the deckchairs with their table and the pond bench (seats nobody can reach).
