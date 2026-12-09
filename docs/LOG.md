@@ -1412,3 +1412,13 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   leaf rustle as the crop comes out, a pop, then a rising bell arpeggio and sparkles. Harvests within 4 s of each other climb
   one pentatonic step each (up to 6), so clearing the bed plays a little rising tune; more sparks with each step, and a
   12 ms buzz on phones that support it (not iPhones).
+- 12:10 Sisi: the café sat alone in a big, repetitive lawn on a computer; design the surroundings (distinct areas, organic
+  paths, bigger trees, seating, storytelling, asymmetric clusters, deeper horizon, subtle life) without touching camera,
+  scale or figure size. New `03-cafe-yard.js`: herb garden with hedges, a reading corner with two deckchairs, the old oak
+  with a swing and a picnic (a snowman in winter), birches, a fence with an open gate and Marta's bicycle; an orchard with
+  ladder, crate and beehives, a pond with reeds, lilies, a duck and a willow, a bench with a forgotten book, Ida's washing
+  on the line, a shed with a lit window at night, hay bales far out. Horizon: Alps in the haze with snow, hills with a
+  village and a turning windmill, drifting clouds, birds, poplars in the treeline. Moving: duck, glints, swing, washing,
+  butterflies and bees (summer), a robin (winter), fireflies at night (summer). Lights at night are steady.
+- 11:46 Sisi: "the terrace was cute". The café's own terrace and little garden (bistro table, parasol, string lights,
+  rose arch, bird bath, hidden bench; seats 11-13) are back. `CF_HB` keeps the computer's scale as it was.

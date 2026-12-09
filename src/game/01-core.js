@@ -397,7 +397,7 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_TB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_HB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();

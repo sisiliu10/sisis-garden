@@ -93,7 +93,14 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   window seat, the bar (cake case, Ida, espresso machine), community table, table for two, a round table, the café cat (no record player any more: Sisi, 8 Dec 2026;
   the café plays its own Japanese kissa-jazz trio, generated live). Bentwood chairs with cane seats. No bookshelf, armchair or other non-café things. Ida walks out to wipe
   a table now and then (`idaState()`, by the clock, the same for everyone); you can talk to her wherever she stands. You can sit on every
-  seat (`CF_SEATS`); see below). Game files share one scope: give every
+  seat (`CF_SEATS`); see below).
+  9 Dec (Sisi): the terrace and the little garden are back in front of the café (`CF_TB`=CFH+52, seats 11-13 usable again);
+  `CF_HB` (the doorstep's foot) still sets the computer's scale and the house's place (`cafeFoot()`), so nothing got smaller.
+  Around it the yard (`03-cafe-yard.js`, layout in `CY`, all in room pixels): herb garden, deckchairs, old oak with a swing,
+  birches, fence with a gate and a bicycle on the left; orchard with beehives, pond with a duck, willow and bench, washing
+  line, shed on the right; a deeper horizon (Alps, a village, a windmill, drifting clouds, birds). Static parts are cached
+  (`cf3NatDraw`), moving ones in `cf3YardLife`, night lights in `cf3YardLights`. Winter variants for everything. The camera,
+  the scale and the figures' size never change for the yard (Sisi). Game files share one scope: give every
   function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
 - The town's residents (`10-town.js`, Sisi 7 Dec 2026, design doc "Living Town: Design"): Marta, Otto, Pia, Leon live by
   routines from the clock (a town day = 4 real hours), the same for everyone; they sit in the café (their seats count as taken),
