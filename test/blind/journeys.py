@@ -1315,8 +1315,10 @@ def cafe(pw, chk, device):
         chk("the tapped seat gives a tiny sparkle (no box)", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafeSparks()") > 0, 600))
         chk(("tap" if c.mobile else "click") + " a seat on the window bench: you walk over and sit down on it", wait_text_fn(pg, lambda: C()["seat"] == 2, 10000), str(C()))
         c.point(*spot("seat2"))
+        chk("the same place on the settee again: you stretch out and lie on it", wait_text_fn(pg, lambda: C()["seat"] == 17, 4000), str(C()))
+        c.point(*spot("seat2"))
         seat2 = pg.evaluate("()=>window.__cafeSeats()[2]")
-        chk("the same seat again: you get up and stand in front of it", wait_text_fn(pg, lambda: C()["seat"] is None and C()["y"] > seat2[1] + 4, 4000), str(C()))
+        chk("tap the settee once more: you get up and stand in front of it", wait_text_fn(pg, lambda: C()["seat"] is None and C()["y"] > seat2[1] + 4, 4000), str(C()))
         c.point(*spot("seat1"))
         chk("sit on another seat", wait_text_fn(pg, lambda: C()["seat"] == 1, 10000), str(C()))
         c.point(*spot("exit"))
@@ -1821,6 +1823,9 @@ def cafe_seats(pw, chk, device):
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i))
             chk("you walk to %s and sit down" % where, wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().seat") == i, 9000), str(pg.evaluate("()=>window.__cafe()")))
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
+            if i <= 2:   # the settee: tapping your place again lays you down on it, once more gets you up
+                chk("on the settee, tap again: you lie down", pg.evaluate("()=>window.__cafe().seat") == 17, str(pg.evaluate("()=>window.__cafe()")))
+                c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
             chk("and get up again", pg.evaluate("()=>window.__cafe().seat") is None)
     finally:
         c.close()

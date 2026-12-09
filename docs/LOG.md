@@ -1530,3 +1530,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   (was 10). Found on the way: their 18-pixel art was drawn at 36 px inside a 32 px box (edges cut off). Now box and art
   share one size from `hstSize()` (`--hstz`): a whole number of screen pixels per sticker pixel (30 CSS px on a 3x iPhone,
   27 on 2x), so they stay sharp. Desktop unchanged.
+
+## 9 Dec 2026, 21:15: lie down on the café settee
+- Sisi: "Ich will, dass man sich auf die Couch legen kann im Café". Sit on the settee (seats 0-2), tap your place again
+  and you stretch out on it (seat 17, kind 'couch', `drawLying` from the treehouse: head on the left arm, eyes close after
+  5 s); tap the settee again to get up, tap elsewhere to get up and walk there, a step with the keys also gets you up.
+  Lying takes places 0 and 1 (for players and residents); it isn't possible while someone sits there. Others see you lying
+  (live `cs` 18). Fixed on the way: other players' seats above 15 (the stools) were thrown away by the live check; it now
+  allows every seat in `CF_SEATS`.

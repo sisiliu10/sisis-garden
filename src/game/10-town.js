@@ -57,7 +57,7 @@ function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now
     const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
   return null;}
 // everyone in one place: the café seats go to whoever came first, so two residents never share a chair
-function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);}
+function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
   const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
 function townSeats(){return new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));}
 // what they carry: Leon his guitar, Otto his rod, Pia her basket
