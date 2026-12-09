@@ -184,6 +184,20 @@ def hedge_flowers(pg, clip):
     return sum(1 for p in px if near(p, (226, 72, 60)) or near(p, (243, 167, 58))) / len(px)
 
 
+def moving_white(pg, clip, n=3):
+    """Fraction of pixels that turn snow-white or stop being snow-white between two frames 250 ms apart (falling flakes,
+    not a flowing stream or walking people)."""
+    from PIL import Image
+    wh = lambda p: p[0] > 222 and p[1] > 228 and p[2] > 236 and p[2] >= p[0]
+    res = []
+    for _ in range(n):
+        a = list(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB").getdata())
+        pg.wait_for_timeout(250)
+        b = list(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB").getdata())
+        res.append(sum(1 for p, q in zip(a, b) if wh(p) != wh(q)) / len(a))
+    return sum(res) / len(res)
+
+
 def moving_pixels(pg, clip, n=3):
     """Fraction of pixels that change between two frames 250 ms apart (precipitation check)."""
     from PIL import Image, ImageChops

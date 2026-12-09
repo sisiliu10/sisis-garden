@@ -1328,7 +1328,7 @@ def winter(pw, chk, device):
     # December: snow only on the hedges along the back of the garden, on the mountains and the cottage roof, and a light
     # snowfall; the lawn stays green and the plant names keep their colour (Sisi, 6 Dec 2026: the white lawn didn't look good)
     clip = dict(x=20, y=430, width=340, height=260)
-    white, hedge, moving, flowers = {}, {}, {}, {}
+    white, hedge, moving, flowers, fsnow, fmove = {}, {}, {}, {}, {}, {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
         # daylight: at dusk the whole garden is tinted and the snow is no longer white (the test failed after 4 pm in December)
@@ -1349,6 +1349,17 @@ def winter(pw, chk, device):
                 chk("in December the plant names keep their usual colour (the lawn is green)", col != "rgb(47, 95, 42)", col)
                 c.menu()
                 chk("the map opens over the winter garden", wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000))
+            else:
+                c.menu(); wait_seen(pg, pg.locator(".wml", has_text="Forest"), 5000)
+            # the forest in December (9 Dec 2026): snow on the firs and the tree tops, no flowers, the same light snowfall
+            c.press(pg.locator(".wml", has_text="Forest"))
+            inf = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__forest_t().room"), 8000)
+            if season == "winter": chk("the map leads into the forest", inf)
+            pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(2500)   # the name banner fades
+            w, h = pg.evaluate("()=>[innerWidth,innerHeight]")
+            fclip = dict(x=0, y=int(h * .2), width=int(w), height=int(h * .6))
+            fsnow[season] = snow_white(pg, fclip)
+            fmove[season] = moving_white(pg, fclip, n=4)
         finally:
             c.close()
     chk("in December the lawn stays green", white["winter"] < 0.03, str(white))
@@ -1357,6 +1368,8 @@ def winter(pw, chk, device):
     chk("the rest of the year red and orange flowers bloom in the hedges", flowers["none"] > 0.004, str(flowers))
     chk("in December the hedges carry no flowers between the snow (Vera: no flowers in snow)", flowers["winter"] < flowers["none"] * 0.15, str(flowers))
     chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
+    chk("in December the forest's trees carry snow too", fsnow.get("winter", 0) > fsnow.get("none", 1) + 0.01, str(fsnow))
+    chk("and the light snow falls in the forest as well", fmove.get("winter", 0) > max(0.000015, 3 * fmove.get("none", 1)), str(fmove))
 
 
 # --- magic potions: bought in the shop, drunk at once, two minutes as a giant, strongman, lightning, rider or with wings -----

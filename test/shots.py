@@ -41,6 +41,10 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('clothes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='tops';buildCreator()"], 1.0),
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
+EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
+    ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
+]
 async def shoot(b, vp, touch, name, steps, wait):
     c = await b.new_context(viewport=vp, has_touch=touch, is_mobile=touch, device_scale_factor=3 if touch else 1)
     pg = await c.new_page(); errs = []
@@ -82,8 +86,8 @@ async def main():
         b = await p.chromium.launch(args=['--disable-gpu'])
         n = 0; bad = []
         for vp, touch in [({'width': 390, 'height': 844}, True), ({'width': 1460, 'height': 890}, False)]:
-            for name, steps, wait in PLACES:
-                if ONLY and name not in ONLY: continue
+            for name, steps, wait in PLACES + EXTRA:
+                if (ONLY and name not in ONLY) or (not ONLY and (name, steps, wait) in EXTRA): continue
                 e = await shoot(b, vp, touch, name, steps, wait); n += 1
                 if e: bad.append(f"{name}_{vp['width']}: {e[0]}")
         await b.close()
