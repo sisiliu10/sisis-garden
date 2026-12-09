@@ -87,6 +87,10 @@ function cf3ChairFromBehind(cx,y,k){const w=['#b07440','#8a5a36','#c08850'][k%3]
   R(cx-7,y-11,15,3,CF_INK);R(cx-6,y-11,13,1,hi);R(cx-6,y-10,13,1,w);   // the seat's rim
   CF3_CH.slice(0,9).forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='k')R(cx-7+i,y-20+j,1,1,CF_INK);else if(c==='w')R(cx-7+i,y-20+j,1,1,j<3&&i<8?hi:w);}));}   // the round back, towards you
 function cf3Chair(cx,y){cf3ChairBack(cx,y);cf3SeatFront(cx,y);}
+// a chair on the far side of the long table, facing you: only its round back shows above the table top (ty: the table's far
+// edge); three of them, matching the three pushed in from the front (Sisi, 9 Dec 2026: "looks half-finished")
+function cf3ChairFar(cx,ty,k){const w=['#c08850','#b07440','#8a5a36'][k%3],hi=['#dcaa6a','#d09858','#a8744a'][k%3];
+  CF3_CH.slice(0,11).forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='k')R(cx-7+i,ty-10+j,1,1,CF_INK);else if(c==='w')R(cx-7+i,ty-10+j,1,1,j<3&&i<8?hi:w);}));}
 // ---- a round café table, bigger: a white marble top with a soft shadow on its far side, a cast-iron foot ----
 function cf3RoundTop(x,y){X.globalAlpha=.22;ell(x+3,y+1,13,2,'#3a2418');X.globalAlpha=1;
   R(x-1,y-8,3,8,CF_INK);R(x,y-8,1,7,'#4a4a56');R(x-6,y-1,13,1,CF_INK);R(x-5,y-2,11,1,'#4a4a56');

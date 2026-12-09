@@ -1503,3 +1503,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Sharpness measured on phone-sized screens (402 px wide at 2x and 3x, garden and café, standing and walking): every game
   pixel is a whole block of screen pixels, no blended edges; the canvas is shown 1:1 with `pixelated`. Nothing to fix.
   New art must stay on whole game pixels.
+
+## 9 Dec 2026, 20:55: the long table has two sides
+- Sisi: the long table looked half-finished (three chairs on one side, backs to you). Three bentwood chairs now stand on
+  the far side facing you (`cf3ChairFar`, their round backs above the table top), opposite the three pushed in at the front.
+  Seats 3-5 sit on them (x0+18/52/86); seat 6 is now the near middle chair (kind 'back': seen from behind, the chair's
+  back in front of the sitter, no cup drawn). Seat numbers are unchanged for the residents.
