@@ -5229,7 +5229,7 @@ const CF_IDA={x:134,y:93};
 const CF_GBENCH=[214,CFH+20],CF_BATH=[178,CFH+26],CF_ARCH=[130,160],CF_ARCHY=CFH+30,CF_ROSES=[[226,CFH+36],[194,CFH+42],[148,CFH+50]];   // the garden: bench, bird bath, rose arch (x of its posts), rose bushes
 const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:188},CF_STAGE=[126,206],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
-const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,114],[138,114],[176,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter)
+const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,114],[166,114],[198,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter); none right in front of Ida, so a sitter never hides her face
 // not a box any more (Sisi, 7 Dec 2026 evening: "not a rectangle, like an indie dev built it"): an L-shaped house. The hall
 // runs across the back; on the right a wing comes forward; in the corner on the left lies the terrace, where the door is.
 // The walls facing you are cut low, so you see in, with flower boxes on top.
@@ -5942,7 +5942,7 @@ function renderCafe(t){
   if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
     promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.74,nt*.9);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
+  const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
     if(nt>.5){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
   cf3YardLights(nt,ywin);
   cafeTerrace(nt);   // after the night: its stones have their own, warmer night   // stars, like the garden's night
@@ -20015,7 +20015,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796843136"></script>
+<script src="config.js?v=1796844785"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20091,7 +20091,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '09.12. 20:05';
+  const BUILD = '09.12. 20:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20900,7 +20900,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 20:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 20:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

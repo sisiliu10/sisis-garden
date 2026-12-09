@@ -20,7 +20,7 @@ const CF_IDA={x:134,y:93};
 const CF_GBENCH=[214,CFH+20],CF_BATH=[178,CFH+26],CF_ARCH=[130,160],CF_ARCHY=CFH+30,CF_ROSES=[[226,CFH+36],[194,CFH+42],[148,CFH+50]];   // the garden: bench, bird bath, rose arch (x of its posts), rose bushes
 const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:188},CF_STAGE=[126,206],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
-const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,114],[138,114],[176,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter)
+const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_STOOLS=[[100,114],[166,114],[198,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter); none right in front of Ida, so a sitter never hides her face
 // not a box any more (Sisi, 7 Dec 2026 evening: "not a rectangle, like an indie dev built it"): an L-shaped house. The hall
 // runs across the back; on the right a wing comes forward; in the corner on the left lies the terrace, where the door is.
 // The walls facing you are cut low, so you see in, with flower boxes on top.
@@ -733,7 +733,7 @@ function renderCafe(t){
   if(houseNear&&!promptEl.hidden){const b=houseNear.box||[houseNear.x-8,houseNear.y-24,houseNear.x+8,houseNear.y];   // the bubble sits on what you can use
     promptPin((RX+(b[0]+b[2])/2)*S,(RY+Math.max(b[1],houseNear.k==='exit'?b[1]:b[1]))*S);}else promptPin(null);
   const L=-RX-1,T=-RY-1,Rt=W-RX+1,B=H-RY+1;
-  const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.74,nt*.9);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
+  const ywin=winterOn();cf3Nature(L,T,Rt,B);cf3YardLife(t,ywin,nt);cafeHorizon(L,T,Rt);if(nt>.05){X.globalAlpha=Math.min(.5,nt*.55);R(L,T,Rt-L,B-T,'#0e1832');X.globalAlpha=1;
     if(nt>.5){const r=rng(31);for(let i=0;i<90;i++){const x=Math.round(L+r()*(Rt-L)),y=Math.round(T+r()*(-90-T));if(y<-84){X.globalAlpha=.5+.5*Math.abs(Math.sin(t*.7+i));R(x,y,1,1,'#ffffff');}}X.globalAlpha=1;}}
   cf3YardLights(nt,ywin);
   cafeTerrace(nt);   // after the night: its stones have their own, warmer night   // stars, like the garden's night

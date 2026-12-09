@@ -1494,3 +1494,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Note for the team: the café journey's "sit on another seat" failed a few times around 20:20 with Ida's panel open (both
   devices), then passed again on this build and on the one before. Looks like Ida's walk to the booth table (by the clock)
   putting her tap box over seat 1; worth pinning `idaClock` in that journey.
+
+## 9 Dec 2026, 20:45: café on the phone, stools beside Ida, sharp pixels checked
+- Sisi said yes to filling the phone screen and keeping Ida visible from the stools, and asked that the pixels never be blurry.
+- Stools at x 100, 166, 198 (`CF_STOOLS`): none stands right in front of Ida (x 134), so a sitter no longer hides her face.
+- At night the yard around the café was darkened to 74% and read as a dark frame round a lit box. Now at most 50% (like the
+  terrace's 45%): a moonlit lawn, trees and horizon all round, and the bottom buttons sit on the lawn, not on a void.
+- Sharpness measured on phone-sized screens (402 px wide at 2x and 3x, garden and café, standing and walking): every game
+  pixel is a whole block of screen pixels, no blended edges; the canvas is shown 1:1 with `pixelated`. Nothing to fix.
+  New art must stay on whole game pixels.
