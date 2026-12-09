@@ -1898,25 +1898,14 @@ def zoom(pw, chk, device):
             box = pg.locator("canvas#c").bounding_box(); pg.mouse.move(box["width"] / 2, box["height"] / 2); pg.mouse.wheel(0, -120); pg.keyboard.press("+"); pg.wait_for_timeout(500)
             chk("on a computer the mouse wheel and + leave the garden as it is", pg.evaluate("()=>window.__zoom().n") == 0 and pg.evaluate("()=>window.__zoom().S") == z0["S"], str(z0))
             return
-        z1 = pg.evaluate("()=>window.__zoom(1)")
-        zp = pg.evaluate("()=>window.__pinch(1.4)"); pg.wait_for_timeout(700)   # two fingers apart: the picture stretches, then settles
-        chk("pinching settles on a whole-number scale near where the fingers stopped", zp["n"] > 1 and abs(zp["S"] / z1["S"] - 1.4) < .25
-            and pg.evaluate("()=>document.getElementById('cOut').style.transform") == "" and not pg.evaluate("()=>window.__zoom().busy"), str(zp))
-        chk("zooming in makes everything bigger", z1["n"] == 1 and z1["S"] > z0["S"] and z1["W"] < z0["W"], str((z0, z1)))
-        chk("every game pixel is still a whole number of screen pixels", abs(z1["S"] * dpr - round(z1["S"] * dpr)) < 1e-6, str(z1))
-        z2 = pg.evaluate("()=>window.__zoom(2)"); pg.wait_for_timeout(1500)
-        sp = pg.evaluate("()=>window.__mailSpot()"); vw = pg.evaluate("()=>innerWidth")
-        chk("zoomed all the way in, the view follows you: the mailbox near you is on screen", 0 < sp[0] < vw, str((sp, z2)))
-        c.point(sp[0], sp[1])
-        chk("and a tap on it still opens the mailbox", wait_text_fn(pg, lambda: pg.locator("#mailM.show").count() == 1, 9000))
-        pg.keyboard.press("Escape"); pg.evaluate("()=>window.__zoom(0)"); pg.wait_for_timeout(600)
-        zb = pg.evaluate("()=>window.__zoom()")
-        chk("zooming out again shows the garden as before", all(zb[k] == z0[k] for k in ("n", "S", "W")) and zb["camX"] == 0, str(zb))
-        zo = pg.evaluate("()=>window.__zoom(-9)"); pg.wait_for_timeout(500)   # out: only as far as the whole garden fits (this tall phone shows it all already)
-        chk("zooming out never goes past the whole garden", zo["n"] <= 0 and zo["W"] >= z0["W"] and zo["S"] * dpr >= 1 and abs(zo["S"] * dpr - round(zo["S"] * dpr)) < 1e-6, str(zo))
-        pg.evaluate("()=>window.__zoom(0)")
-        pg.evaluate("()=>window.__zoom(2)"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
-        chk("the cottage is never zoomed", pg.evaluate("()=>window.__zoom().n") == 0)
+        # no zoom on phones either (Sisi, 9 Dec 2026): two fingers change nothing, in the garden and in the café
+        zp = pg.evaluate("()=>window.__pinch(1.4)"); pg.wait_for_timeout(700)
+        za = pg.evaluate("()=>window.__zoom()")
+        chk("pinching in the garden leaves the view as it is", za["n"] == 0 and za["S"] == z0["S"] and za["W"] == z0["W"], str((z0, za)))
+        pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
+        c0 = pg.evaluate("()=>window.__zoom()"); pg.evaluate("()=>window.__pinch(1.6)"); pg.wait_for_timeout(700)
+        c1 = pg.evaluate("()=>window.__zoom()")
+        chk("pinching in the café leaves the view as it is", c1["n"] == 0 and c1["S"] == c0["S"], str((c0, c1)))
     finally:
         c.close()
 

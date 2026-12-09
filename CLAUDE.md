@@ -36,7 +36,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Shown directly (Sisi, 9 Dec 2026, iPhone "unscharf"/"flackert"): with a whole-number scale (always now) the canvas `#c`
   itself is visible, enlarged by CSS `image-rendering: pixelated`; `#cOut`/`present()` only for a scale that is not whole.
   Never enlarge one canvas into another with drawImage for the final picture: Safari on iPhone smoothed that copy.
-- Zoom (Sisi, 7 Dec 2026, garden and forest; café since 8 Dec, `zoomWhere()` 'c'): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x; negative = zoomed out, down to `zoomMin()`: the whole garden on screen), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
+- NO ZOOM since 9 Dec 2026 (Sisi: zooming on the phone made no sense in the café and zoomed the garden out to an empty sky;
+  "as simple as possible"): `zoomWhere()` returns '' everywhere, a pinch does nothing and Safari may not zoom the page. The
+  zoom code below stays, switched off. History:
+  Zoom (Sisi, 7 Dec 2026, garden and forest; café since 8 Dec, `zoomWhere()` 'c'): `zoomN` = extra whole screen pixels per game pixel over the normal `baseK` (up to 3x; negative = zoomed out, down to `zoomMin()`: the whole garden on screen), by pinching on a touch screen only (on a computer nothing zooms: Sisi). Smooth: while the fingers move the finished picture is stretched by CSS (`zoomBusy`), on release the game redraws at the nearest whole scale. The
   view then follows you sideways too. `OX` is the world's side margin (bounds), `VX` = `OX` minus the view's scroll: use
   `VX` for anything drawn or tapped on screen in the garden, `OX` for where things may be in the world.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:

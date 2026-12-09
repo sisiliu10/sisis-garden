@@ -1442,3 +1442,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   butterflies and bees (summer), a robin (winter), fireflies at night (summer). Lights at night are steady.
 - 11:46 Sisi: "the terrace was cute". The café's own terrace and little garden (bistro table, parasol, string lights,
   rose arch, bird bath, hidden bench; seats 11-13) are back. `CF_HB` keeps the computer's scale as it was.
+
+## 9 Dec 2026, afternoon: no zoom
+- Sisi (iPhone): zoomed into the café the view made no sense (title over the room, half the screen lawn); in the garden
+  zooming out left a huge empty sky. "So einfach wie möglich, wenn nötig Zoom raus": zoom is off everywhere
+  (`zoomWhere()` returns ''), a pinch changes nothing, and Safari's own page zoom is blocked. Every place shows its one
+  fixed view. The zoom journey now checks that pinching in the garden and the café leaves the view as it is.

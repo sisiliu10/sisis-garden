@@ -318,7 +318,9 @@ function camRound(c,a,key){const m=camRoundM[key];let r;
 // zoom works in the garden and in the forest (Sisi, 7 Dec 2026: "in the forest too"), each with its own zoom
 let zoomFor='';
 // and in the café (Sisi, 8 Dec 2026, on her phone: "I only ever see part of the café", pinch to zoom)
-function zoomWhere(){return scene==='garden'?'g':scene==='house'&&typeof hroom!=='undefined'?(hroom===4?'f':hroom===5?'c':''):'';}
+// no zoom anywhere any more (Sisi, 9 Dec 2026: on the phone zooming in the café made no sense and the garden zoomed out to an
+// empty sky; "as simple as possible, take zoom out if needed"). Every place shows its one fixed view; a pinch does nothing.
+function zoomWhere(){return '';}
 function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':'house'):'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
