@@ -1547,3 +1547,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   5. Typing to Ida on a phone (`body.idaKb`, coarse pointers): the panel moves to the top, without the portrait, the log
      shorter, so the keyboard covers nothing of it.
   The seats journey now checks that tapping your own seat opens the menu and that a tap elsewhere gets you up.
+- 21:30 Sisi (iPhone screenshot): typing to Ida, the panel sat at the top with its wooden frame stretched down to the
+  keyboard. The bridge already lifts the panel above the keyboard (`visualViewport` fit sets an inline `bottom`), which
+  fought my `top`. The panel stays above the keyboard again; while typing it is only compact (no portrait, shorter log).

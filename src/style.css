@@ -1705,10 +1705,9 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .hud.r{gap:10px}.frw{gap:10px}
 @media (max-width:560px){.hud.r{gap:16px}.frw{gap:16px}.hud.r{right:12px}}   /* more air between the stickers on a phone (Sisi, 9 Dec 2026) */
 
-/* typing to Ida on a phone (Sisi, 9 Dec 2026): the panel goes to the top and gets compact, her answer on top, the keyboard
-   below it covers nothing of the conversation */
+/* typing to Ida on a phone (Sisi, 9 Dec 2026): the panel stays right above the keyboard (bridge's visualViewport fit) and gets
+   compact: no portrait, a shorter log. (Moving it to the top stretched the frame down to the keyboard on her iPhone.) */
 @media (pointer:coarse){
-  body.idaKb .idap{top:calc(8px + env(safe-area-inset-top));bottom:auto}
   body.idaKb .idaph{display:none}
   body.idaKb .idah{padding-left:0;min-height:36px}
   body.idaKb .idalog{max-height:28vh;overflow:auto}
