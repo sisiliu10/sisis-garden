@@ -1478,3 +1478,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 18:35 Sisi: "double check if this looks realistic". Checked without the prompt bubble: the sitter's head stayed well
   below the counter top, which read like a child. The bar stools are taller now (seat 4 px higher, longer column, the foot
   ring higher) and the sitter sits on it: head level with the counter top, shins down to the ring, shoes on it.
+- 18:55 Sisi: on a bar stool the avatar should look at Ida, realistically: the back and the back of the head visible, the
+  legs in front of the stool, not behind it. Stool sitters are drawn from behind again (`back:true`): hips on the cushion,
+  the shoulders with both arms resting forward, the calves hanging down over the stool's column to the foot ring, heels on
+  it. The floor lamp moved down beside the settee's table so it no longer stands in front of the first stool.
