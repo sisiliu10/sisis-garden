@@ -5,26 +5,7 @@
    spot: a café seat (or two, alternating by day), 'stage' (Leon plays in the café), or a forest activity.
    Their lines only say what they are doing now: no numbers yet (step 2), no AI yet (step 3). ---------- */
 const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
-const TOWN=[
-  {k:'marta',n:'Marta',look:{skin:'#f2cfae',hair:'bun',hairColor:'#7a4a2a',top:'#f4a7b9',shirt:'tee',bottom:'dress',bottomColor:'#c9714f',acc:'none',hat:'none',feet:'shoes',coat:'none'},
-   day:[[5,8,'cafe',[0,2],["First coffee after the morning bake.","The buns came out well today.","Ida still takes my rolls, bless her."]],
-        [15,17,'cafe',[9,10],["A slice of my own cake, for once.","Pumpkins are scarce this week.","One day I'll have my own stall."]]]},
-  {k:'otto',n:'Otto',look:{skin:'#d9a27a',hair:'short',hairColor:'#a8a8b0',top:'#3f6a8a',shirt:'tee',bottom:'pants',bottomColor:'#4a4a3a',acc:'stache',hat:'bucket',feet:'shoes',coat:'none'},
-   day:[[4,10,'forest','fish',["Quiet. You'll scare the fish.","The old pike is in there. I've seen her.","Thirty years at this stream."]],
-        [10,12,'cafe',[6,3],["Black coffee. Nothing fancy.","Prices these days, honestly.","Don't sit there, that's Marta's side."]],
-        [12,17,'forest','fish',["Second shift. The pike bites after noon.","Hm.","Not a word about the fish I lost."]],
-        [17,19,'cafe',[8,7],["The table by the door is the best seat in town.","Evening light on the stream, that's all I need."]]]},
-  {k:'pia',n:'Pia',look:{skin:'#8a5a3c',hair:'pony',hairColor:'#1d1a22',top:'#f2c94c',shirt:'tee',bottom:'shorts',bottomColor:'#4f8fd8',acc:'none',hat:'bobble',feet:'shoes',coat:'none'},
-   day:[[7,9,'cafe',[2,1],["Hot chocolate! With the foam!","Marta says I can help her later.","Did you know Otto talks to the fish?"]],
-        [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
-        [13,15,'cafe',[1,0],["Counting my coins. Almost there!","Leon promised to teach me a song."]],
-        [15,18,'forest','play',["Tag! You're it!","I found a frog. His name is Gustav."]]]},
-  {k:'leon',n:'Leon',look:{skin:'#f0c8a0',hair:'long',hairColor:'#c98a4a',top:'#58a84a',shirt:'tee',bottom:'pants',bottomColor:'#3a3440',acc:'none',hat:'beanie',feet:'shoes',coat:'none'},
-   day:[[9,12,'forest','guitar',["The trees don't mind a wrong note.","Working on a new song.","Five listeners. That's all I want."]],
-        [12,14,'cafe',[4,5],["My fourth coffee. Don't judge.","Tonight I'm playing here. Come by?"]],
-        [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
-        [19,22,'cafe','stage',["This one's new. Be kind.","Thank you, thank you.","Is anyone listening? Ah, there you are."]]]},
-];
+const TOWN=FOLK.filter(f=>f.k!=='ida');   // who they are lives in 10-folk.js
 let townOff=0;   // the tests move the town clock with this
 const townNow=()=>Date.now()/1000+townOff;
 // the way in: over the terrace and through the door, then round the long table to the seat
@@ -57,9 +38,10 @@ function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now
     const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
   return null;}
 // everyone in one place: the café seats go to whoever came first, so two residents never share a chair
-function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
+function townIn(place){const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}   // Ida's break chair
+  livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
   const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
-function townSeats(){return new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));}
+function townSeats(){const t=new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));try{const s0=idaState();if(s0.sit!==undefined)t.add(s0.sit);}catch(e){}return t;}   // Ida's break chair is taken too
 // what they carry: Leon his guitar, Otto his rod, Pia her basket
 function townProps(st,t){const {x,y}=st,k=st.R.k;
   if(k==='leon'&&(st.act==='guitar'||st.spot==='stage')&&!st.walk){ell(x+1,y-12,4,3,CF_INK);ell(x+1,y-12,3,2,'#c98a4a');R(x,y-13,2,1,'#5a3a20');
@@ -121,6 +103,7 @@ function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.se
 function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
   .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:townHeadY(st)}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
+window.__cafeTaken=()=>[...townSeats()];   // tests: which café seats count as taken (residents, Ida's break chair)
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
 window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
 window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;if(st.place==='cafe'&&typeof cafeFocus==='function')cafeFocus(st.x,y);

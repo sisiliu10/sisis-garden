@@ -15,9 +15,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = ["first visit", "add+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
-    "03-cafe": ["cafe", "town"], "03-cafe-art": ["cafe", "town"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "town", "zoom", "winter"], "10-town": ["town", "cafe", "forest"],
+    "03-cafe": ["ida day", "cafe", "town"], "03-cafe-art": ["cafe", "town"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "town", "zoom", "winter"], "10-town": ["town", "cafe", "forest"],
     "03-cottage": ["menu+cottage", "cafe", "kitchen", "pinboard"], "03-kitchen": ["kitchen"], "03-arcroom": ["arcade hall"],
-    "03-treehouse": ["menu+cottage"], "10-veg": ["veg", "first round"], "12-first": ["first round"], "10-lawn": ["lawn", "lawn fresh"], "10-potion": ["potions"],
+    "03-treehouse": ["menu+cottage"], "10-veg": ["veg", "first round"], "12-first": ["first round"], "10-folk": ["cafe", "town", "ida day"], "npc-mem": ["npc rules"], "10-lawn": ["lawn", "lawn fresh"], "10-potion": ["potions"],
     "10-fish": ["fishing"], "10-egg": ["egg"], "10-car": ["drive"], "10-toys": ["toys"], "10-whimsy": ["whimsy"],
     "10-play": ["seesaw", "toys"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall"], "10-twofold": ["twofold"],
     "07-worldmap": ["map+island"], "07-world": ["map+island", "island"], "07-thought": ["island"], "07-group": ["island"],

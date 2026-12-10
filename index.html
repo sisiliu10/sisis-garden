@@ -5286,8 +5286,8 @@ let cSeat=null;
 const CF_SIGN=[110,CFH+46],CF_BAYS=[[CF_DX+20,CFH+18]];   // the chalkboard on the terrace, two bay trees flanking the door
 const CF_OBJ=[
   {k:'exit',x:CF_DX,y:CF_TB-6,label:'Back to the garden',act:()=>exitCafe(),box:[CF_DX-14,CFH-30,CF_DX+14,CFH+16]},   // the door itself and the mat in front of it
-  {k:'ida',x:CF_IDA.x,y:122,label:'Talk to Ida',sub:'She remembers you',act:()=>openIda(),   // her box follows her when she's out at a table
-    get box(){const s=idaState();return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
+  {k:'ida',x:CF_IDA.x,y:122,get label(){return idaState().away?'Read the note':'Talk to Ida';},sub:'She remembers you',act:()=>openIda(),   // her box follows her when she's out at a table; while she's away, the note on the counter
+    get box(){const s=idaState();if(s.away)return [CF_IDA.x-10,84,CF_IDA.x+10,102];return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
   {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[34,4,76,37]},
   {k:'cakes',x:64,y:122,label:'The cake case',sub:'Tarts, rolls and slices',act:()=>openCafeMenu(),box:[44,56,84,86]},
   ...CF_SEATS.map(([x,y,k,ux,uy],i)=>k==='couch'?{k:'seat'+i,seat:i,quiet:true,x:-999,y:-999,act:()=>{},box:[-99,-99,-98,-98]}:({k:'seat'+i,seat:i,x:ux,y:uy,quiet:true,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
@@ -5896,13 +5896,39 @@ function idaRetState(){const P=idaRet.P;let len=0;for(let i=1;i<P.length;i++)len
   const d=(Date.now()/1000-idaRet.t0)*IDA_SP;if(d>=len)return null;const p=idaAlong(P,d),x=Math.round(p.x),y=Math.round(p.y);
   return {x,y,out:x<CF_BARGAP||y>CF_IDA.y,walk:true,back:p.dy<-.5};}
 function idaState(){
-  if(!idaP.hidden||idaBusy){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null};idaRet=null;}return idaHold;}
-  if(idaHold){if(idaHold.out){const {x,y}=idaHold;let k=0,bd=1e9;IDA_TRIPS.forEach((T,i)=>{const d=Math.hypot(T.to[0]-x,T.to[1]-y);if(d<bd){bd=d;k=i;}});   // back the way she came
+  if(!idaP.hidden||idaBusy){if(!idaHold){const c=(idaRet&&idaRetState())||idaClock();idaHold={x:c.x,y:c.y,out:c.out,walk:false,back:false,wipe:null,sit:c.sit,away:c.away};idaRet=null;}return idaHold;}
+  if(idaHold){if(idaHold.out&&idaHold.sit===undefined&&!idaHold.away&&idaNow().a.act==='serve'){const {x,y}=idaHold;let k=0,bd=1e9;IDA_TRIPS.forEach((T,i)=>{const d=Math.hypot(T.to[0]-x,T.to[1]-y);if(d<bd){bd=d;k=i;}});   // back the way she came
     idaRet={t0:Date.now()/1000,P:[[x,y],...IDA_TRIPS[k].via.slice().reverse(),[CF_BARGAP,124],[CF_BARGAP,CF_IDA.y],[CF_IDA.x,CF_IDA.y]]};idaSkip=true;}idaHold=null;}
   if(idaRet){const r=idaRetState();if(r)return r;idaRet=null;}
-  const c=idaClock();if(idaSkip){if(!c.out&&!c.walk)idaSkip=false;else return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:null};}
+  const c=idaClock();if(idaSkip&&idaNow().a.act!=='serve')idaSkip=false;if(idaSkip){if(!c.out&&!c.walk)idaSkip=false;else return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:null};}
   return c;}
+/* ---- Ida's day (Sisi, 10 Dec 2026, "Living NPCs" phase 1): on the town clock like the neighbours (10-folk.js), the same
+   for everyone. She bakes at the back first thing, serves (her rounds below), takes a tea break at a table, goes for a
+   walk in the afternoon and sleeps upstairs at night; then a note lies on the counter. ---- */
+function idaNow(){const now=townNow(),s=((now%TOWN_DAY)+TOWN_DAY)%TOWN_DAY,h=s/TOWN_H;
+  for(const a of FOLK_IDA.day){const h0=a.from,h1=a.to,hh=h1>24&&h<h0?h+24:h;if(hh>=h0&&hh<h1)return {a,e:(hh-h0)*TOWN_H,len:(h1-h0)*TOWN_H};}
+  return {a:FOLK_IDA.day[1],e:0,len:TOWN_DAY};}
+function idaTalkNow(){const st=idaState();if(st.away)return 'none';if(st.walk&&st.trip)return 'brief';return idaNow().a.talk;}
+const idaAwayNow=()=>!!idaState().away;
+function idaBreakSeat(){const A=idaNow().a,taken=new Set();if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);
+  try{livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});}catch(e){}
+  const L=A.seats||[8];return L.find(q=>!taken.has(q))??L[0];}
+// the ways she walks: to her break seat, and out of the door (to her walk, to bed)
+function idaWayTo(seat){const [sx,sy]=CF_SEATS[seat],head=[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124]];
+  return seat===8?head.concat([[150,136],[150,206],[214,206],[214,282],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
+const IDA_OUT=()=>[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14],[CF_DX,CF_TB+12],[CF_DX,CF_TB+40]];
+function idaTrip(P,e,len,end){const L=tLen(P),tw=L/IDA_SP;
+  if(e<tw){const p=idaAlong(P,e*IDA_SP);return {x:Math.round(p.x),y:Math.round(p.y),out:true,walk:true,back:p.dy<-.5,wipe:null,trip:1};}
+  if(e>len-tw){const p=idaAlong(P,L-(e-(len-tw))*IDA_SP);return {x:Math.round(p.x),y:Math.round(p.y),out:true,walk:true,back:p.dy>.5,wipe:null,trip:1};}
+  return end;}
+// while she is away: a folded note on the counter (tap it to read it)
+function idaNote(t){const x=CF_IDA.x-4,y=92;R(x-1,y-1,10,8,CF_INK);R(x,y,8,6,'#fffdf7');R(x,y,8,1,'#efe6d2');R(x+1,y+2,5,1,'#b5aa93');R(x+1,y+4,4,1,'#b5aa93');R(x+6,y+4,1,1,'#e8506c');}
+function idaNoteSay(){const A=idaNow().a;cfThing={t:'A note on the counter: "'+(A.note||'Back soon. Ida')+'"',x:CF_IDA.x,y:88,until:performance.now()+6500};try{Sfx.paper(.3);}catch(e){}}
 function idaClock(){
+  const D=idaNow(),A=D.a;
+  if(A.act==='bake')return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:true,wipe:null,bake:true};   // at the back counter, her back to you
+  if(A.act==='break'){const seat=idaBreakSeat(),[sx,sy]=CF_SEATS[seat];return idaTrip(idaWayTo(seat),D.e,D.len,{x:sx,y:sy,out:true,walk:false,back:false,wipe:null,sit:seat});}
+  if(A.act==='walk'||A.act==='night')return idaTrip(IDA_OUT(),D.e,D.len,{x:-999,y:-999,out:true,walk:false,back:false,wipe:null,away:A.act});
   const now=Date.now()/1000,ph=now%IDA_CYC,k=Math.floor(now/IDA_CYC)%IDA_TRIPS.length;
   const home={x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:ph>20&&ph<26?'bar':null};
   if(ph<55)return home;
@@ -5974,6 +6000,7 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=0;   // no candle flicker: with st
 function renderCafe(t){
   const inC=livePeers().filter(p=>p.scene==='house'&&p.hr===5),nt=skyState().night,blink=(t%4)<.12,wx=WX&&typeof wxKind==='function'?wxKind(WX.c):'';
   const town=townIn('cafe'),townSeat=new Set(town.filter(r=>r.seat!==undefined).map(r=>r.seat));
+  {const s0=idaState();if(s0.sit!==undefined)townSeat.add(s0.sit);}   // her break chair is taken
   {const near=(x,y)=>Math.abs(x-CF_DX)<10&&y>CFH-30&&y<CFH+16,is=idaState();   // the door opens for whoever comes through (and rings)
    cfDoorOpen=near(av.x,av.y)||inC.some(p=>near(p.x,p.y))||town.some(r=>near(r.x,r.y))||near(is.x,is.y);
    if(cfDoorOpen&&!cfDoorWas){try{Sfx.paper(.25);}catch(e){}}cfDoorWas=cfDoorOpen;}
@@ -5991,7 +6018,7 @@ function renderCafe(t){
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();
   const ist=idaState(),iblink=(t%5)<.12;
-  if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else cf3FrontCounter(t);
+  if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else{cf3FrontCounter(t);if(ist.away)idaNote(t);}
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>{{const si=[18,6,19][k];if(cSeat===si||inC.some(p=>p.cs===si+1)||townSeat.has(si))return;}cf3ChairFromBehind(x,CF_LONG.y+18,k);}})),
     ...[18,52,86].map((d,k)=>({y:CF_LONG.y-14,d:()=>cf3ChairFar(CF_LONG.x0+d,CF_LONG.y-12,k)})),   // the far side's chairs: their round backs show above the table
 {y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y],j)=>({y,d:()=>{const i=14+j;if(cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i))return;cf3Stool(x,y);}})),   // a taken stool is drawn with its sitter
@@ -6003,7 +6030,7 @@ function renderCafe(t){
     ...CF_CHAIRS.map(([cx,ty,i,b])=>({y:ty+.5,d:()=>{const sat=cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i);if(b){drawBistroBack(cx,ty+1);if(!sat)drawBistroFront(cx,ty+1);return;}
       if(!sat)cf3Chair(cx,ty+1);else cf3ChairBack(cx,ty+1);}})),
     {y:CF_LOVE[1]+1.5,d:()=>drawLoveTable(CF_LOVE[0],CF_LOVE[1],t)},{y:CF_T2[1]+1.5,d:()=>drawRoundTable(CF_T2[0],CF_T2[1],t)},
-    ...(ist.out?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
+    ...(ist.out&&!ist.away&&ist.sit===undefined?[{y:ist.y,d:()=>drawIda(t,iblink,ist)}]:[])];
   const sip=(x,by,i)=>{if(((t+i*1.7)%7)>1.3)return;const cy=by-17;R(x+2,cy,6,5,CF_INK);R(x+3,cy+1,4,3,'#fffdf7');R(x+3,cy+1,4,1,'#a8744a');R(x+7,cy+1,2,2,CF_INK);};   // a sip, now and then
   const sitter=(i,look,bl,sp)=>({y:CF_SEATS[i][1],d:()=>{const [x,y,k]=CF_SEATS[i];
     if(k==='stool'){   // on a bar stool, turned to Ida (Sisi, 9 Dec 2026 evening: the old one "looks weird"): the stool stands right at the
@@ -6041,6 +6068,7 @@ function renderCafe(t){
     list.push({y:p.y,d:()=>{drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t});const k=cuK(p);if(k&&!p.back)cfHand(k,Math.round(p.x),Math.round(p.y),t,false);}});});
   town.forEach(st=>{if(st.seat!==undefined){const h=townHeld(st.R.k),sv=sitter(st.seat,st.R.look,((t+st.x)%4)<.12,!h);
       if(h){const d=sv.d;sv.d=()=>{d();const [x,y,kk]=CF_SEATS[st.seat];if(kk!=='back'&&kk!=='stool'&&kk!=='couch')cfHand(h,x,kk==='bench'?67:y-4,t+st.x,true);};}list.push(sv);}else list.push({y:st.y,d:()=>townDraw(st,t)});});   // the residents
+  if(ist.sit!==undefined){const sv=sitter(ist.sit,CF_LOOK,iblink),d=sv.d;sv.d=()=>{d();const [x,y]=CF_SEATS[ist.sit];cfHand('flat white',x,y-4,t,true);};list.push(sv);}   // Ida on her break, a cup in her hands
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
   cafeWallTops();if(!CF_INSIDE)cafeRoof(t);
@@ -6239,6 +6267,9 @@ function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');   // 
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
   if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}   // the first round: she takes the radish first (12-first.js)
+  // her day decides: away, a note; busy (baking, on her way), a short line; otherwise a real conversation
+  {const tk=idaTalkNow();if(tk==='none'){idaNoteSay();return;}
+   if(tk==='brief'){const L=idaNow().a.say||['Back in a moment, dear!'];cfIda(L[Math.floor(townNow()/37)%L.length],4500);return;}}
   idaP.hidden=false;idaOpenAt=performance.now();document.body.classList.add('idaon');setPrompt(null);idaFit();
   if(pre&&!idaIn.value)idaIn.value=pre;
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}
@@ -6317,13 +6348,14 @@ CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.
   b.append(pic,pgEl('span','',it.n),pgEl('span','cfmc',String(CF_PRICE[it.k])));b.setAttribute('aria-label',it.n+', '+CF_PRICE[it.k]+' coins');
   b.onclick=()=>{closeCafeMenu();cafeOrder(it.k);};
   cfmM.querySelector(it.g?'#cfmE':'#cfmD').appendChild(b);});
-function openCafeMenu(){cfmM.querySelector('#cfmN').textContent='Tap one to order. You have '+wallet().n+' coins.';cfmM.classList.add('show');}
+function openCafeMenu(){if(idaAwayNow()){idaNoteSay();return;}   /* nobody behind the bar */cfmM.querySelector('#cfmN').textContent='Tap one to order. You have '+wallet().n+' coins.';cfmM.classList.add('show');}
 /* ---- ordering (Sisi, 8 Dec 2026: "real verbs", a café like SimCity's): everything on the menu has a price in coins. You
    pay, Ida makes it (the machine hisses and steams), and a few seconds later it is in your hands. Sit down and you sip
    it, now and then. It lasts a while, then it's finished; it stays in the café when you leave. Nothing is stored. ---- */
 const CF_MAKE=4500,CF_KEEP=180000;
 let cfOrd=null,cfHeld=null,cfIdaSay=null,cfSitT=0,cfSeatAsked=false;
-function cfIda(t,ms){cfIdaSay={t,until:performance.now()+(ms||4500)};}
+function cfIda(t,ms){if(idaAwayNow())return;   // she isn't here to say it
+  cfIdaSay={t,until:performance.now()+(ms||4500)};}
 function cfName(k){const it=CF_MENU.find(q=>q.k===k);return it?it.n.toLowerCase():k;}
 function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
   if(cfOrd){cfIda('One thing at a time, dear. Yours is nearly ready.');return false;}
@@ -6413,6 +6445,7 @@ const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cf
 function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-60)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-36)*S;   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
+window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk};};
 /* ================= Café Ida, the furniture and the room's surfaces, drawn new (Sisi, 8 Dec 2026) =================
    "Focus on environmental art quality rather than rearranging existing assets": a herringbone parquet, cream tiles behind
    the bar, a patterned vintage rug, an upholstered booth under the window, a real bar (the heart of the café: a back
@@ -16806,14 +16839,22 @@ window.__lawn_state=()=>{const m=lwHere();if(!m)return null;return {g:m.g,n:m.w.
 window.__lawnNear=i=>{const m=lwHere(),p=m&&m.w[i];if(!p)return false;av.x=p[0]+14;av.y=p[1]+2;av.target=null;return true;};   // tests: stand near it so it is on screen
 window.__lawnSpot=i=>{const m=lwHere();const p=m&&m.w[i];return p?window.__garden(p[0],p[1]-8):null;};
 window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=false;try{localStorage.removeItem(lwKey());}catch(e){}};   // tests: a gardener from before, last around d days ago
-/* ---------- the town's residents (Sisi, 7 Dec 2026: "like SimCity, multiplayer, NPCs with their own personalities and
-   developments", and not hollow). Step 1 of "Living Town: Design": four neighbours live by fixed routines, no AI yet.
-   Everything comes from the clock, so everyone online sees them in the same place doing the same thing.
-   A town day is 4 real hours (24 town hours of 10 minutes each). Each visit: [from, to, place, spot, lines].
-   spot: a café seat (or two, alternating by day), 'stage' (Leon plays in the café), or a forest activity.
-   Their lines only say what they are doing now: no numbers yet (step 2), no AI yet (step 3). ---------- */
-const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
-const TOWN=[
+/* ---------- the people of Garden, as data (Sisi, 10 Dec 2026, "Living NPCs", phase 1) ----------
+   Who they are (stable traits, likes, home, who they know) is kept apart from what they are doing now (that follows from
+   the town clock in 10-town.js and, for Ida, 03-cafe.js) and from what each player shares with them (a private row on
+   the server, functions/agents). A new inhabitant is a new entry here: look, traits, a day, a few lines; no new code.
+   A day entry for the neighbours: [from, to, place, spot, lines] in town hours (a town day = 4 real hours).
+   Ida's day is a list of activities: {from, to, act, talk, ...}; talk = 'open' (a real conversation), 'brief' (a short
+   line, no AI) or 'none' (she is away; a note on the counter says so). ---------- */
+const FOLK=[
+  {k:'ida',n:'Ida',home:'the flat above the café',traits:['warm','curious','a little cheeky','dry humour','stubborn about cardamom'],
+   likes:['mint tea','old jazz records','rainy afternoons','a fresh rose on the table for two'],knows:{marta:'old friend, buys her rolls',otto:'regular, black coffee',pia:'calls her "Auntie Ida"',leon:'lets him play in the evening'},
+   day:[{from:5,to:7,act:'bake',talk:'brief',say:["Buns first, dear. Give me a minute.","Flour everywhere! I'll be with you in a bit.","The first tray is nearly done. Patience!"]},
+        {from:7,to:14,act:'serve',talk:'open'},
+        {from:14,to:15,act:'break',talk:'open',seats:[8,9]},
+        {from:15,to:16,act:'walk',talk:'none',note:'Out for a little walk. Back soon. Ida'},
+        {from:16,to:21,act:'serve',talk:'open'},
+        {from:21,to:29,act:'night',talk:'none',note:'Upstairs, fast asleep. Back at dawn. Ida'}]},
   {k:'marta',n:'Marta',look:{skin:'#f2cfae',hair:'bun',hairColor:'#7a4a2a',top:'#f4a7b9',shirt:'tee',bottom:'dress',bottomColor:'#c9714f',acc:'none',hat:'none',feet:'shoes',coat:'none'},
    day:[[5,8,'cafe',[0,2],["First coffee after the morning bake.","The buns came out well today.","Ida still takes my rolls, bless her."]],
         [15,17,'cafe',[9,10],["A slice of my own cake, for once.","Pumpkins are scarce this week.","One day I'll have my own stall."]]]},
@@ -16833,6 +16874,20 @@ const TOWN=[
         [14,18,'forest','guitar',["Again, from the top.","The birds keep stealing my melody."]],
         [19,22,'cafe','stage',["This one's new. Be kind.","Thank you, thank you.","Is anyone listening? Ah, there you are."]]]},
 ];
+// the neighbours who live by the town clock in 10-town.js (Ida keeps her own place behind the bar, 03-cafe.js)
+const FOLK_IDA=FOLK.find(f=>f.k==='ida');
+// what happened between a player and an inhabitant, told to the server (functions/agents, kind 'npc-event'): it becomes
+// a shared memory they can bring up, and it moves the relationship by fixed rules. Only events the game itself knows;
+// signed-in players only; nothing is sent in the portal build.
+function npcEvent(k,ev,data){if(SOLO||!myId)return;try{window.__npc&&window.__npc.event&&window.__npc.event(Object.assign({npc:k,ev},data||{}));}catch(e){}}
+/* ---------- the town's residents (Sisi, 7 Dec 2026: "like SimCity, multiplayer, NPCs with their own personalities and
+   developments", and not hollow). Step 1 of "Living Town: Design": four neighbours live by fixed routines, no AI yet.
+   Everything comes from the clock, so everyone online sees them in the same place doing the same thing.
+   A town day is 4 real hours (24 town hours of 10 minutes each). Each visit: [from, to, place, spot, lines].
+   spot: a café seat (or two, alternating by day), 'stage' (Leon plays in the café), or a forest activity.
+   Their lines only say what they are doing now: no numbers yet (step 2), no AI yet (step 3). ---------- */
+const TOWN_DAY=14400,TOWN_H=600,TOWN_SP=22;
+const TOWN=FOLK.filter(f=>f.k!=='ida');   // who they are lives in 10-folk.js
 let townOff=0;   // the tests move the town clock with this
 const townNow=()=>Date.now()/1000+townOff;
 // the way in: over the terrace and through the door, then round the long table to the seat
@@ -16865,9 +16920,10 @@ function townRes(R,taken){const now=townNow(),day=Math.floor(now/TOWN_DAY),s=now
     const [x,y]=P[P.length-1];return Object.assign(base,{x,y,act:spot});}
   return null;}
 // everyone in one place: the café seats go to whoever came first, so two residents never share a chair
-function townIn(place){const taken=new Set();if(place==='cafe'){livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
+function townIn(place){const taken=new Set();if(place==='cafe'){try{const s0=idaState();if(s0.sit!==undefined)taken.add(s0.sit);}catch(e){}   // Ida's break chair
+  livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){taken.add(p.cs-1);if(p.cs===18){taken.add(0);taken.add(1);}}});if(typeof cSeat==='number'&&cSeat!==null){taken.add(cSeat);if(cSeat===17){taken.add(0);taken.add(1);}}}
   const out=[];TOWN.forEach(R=>{const st=townRes(R,taken);if(st&&st.place===place){out.push(st);if(st.seat!==undefined)taken.add(st.seat);}});return out;}
-function townSeats(){return new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));}
+function townSeats(){const t=new Set(townIn('cafe').filter(r=>r.seat!==undefined).map(r=>r.seat));try{const s0=idaState();if(s0.sit!==undefined)t.add(s0.sit);}catch(e){}return t;}   // Ida's break chair is taken too
 // what they carry: Leon his guitar, Otto his rod, Pia her basket
 function townProps(st,t){const {x,y}=st,k=st.R.k;
   if(k==='leon'&&(st.act==='guitar'||st.spot==='stage')&&!st.walk){ell(x+1,y-12,4,3,CF_INK);ell(x+1,y-12,3,2,'#c98a4a');R(x,y-13,2,1,'#5a3a20');
@@ -16929,6 +16985,7 @@ function townHeadY(st){if(st.seat===undefined)return st.y;const k=CF_SEATS[st.se
 function townTags(place){const now=performance.now();return townIn(place).filter(st=>Math.hypot(st.x-av.x,st.y-av.y)<52||(townSays[st.R.k]&&townSays[st.R.k].until>now))
   .map(st=>({id:'res-'+st.R.k,name:st.R.n,x:st.x,y:townHeadY(st)}));}
 window.__town=()=>TOWN.map(R=>{const st=townRes(R);return {k:R.k,place:st&&st.place,seat:st?st.seat:undefined,x:st&&st.x,y:st&&st.y,walk:!!(st&&st.walk)};});
+window.__cafeTaken=()=>[...townSeats()];   // tests: which café seats count as taken (residents, Ida's break chair)
 window.__townAt=h=>{const now=Date.now()/1000,day=Math.floor(now/TOWN_DAY);townOff=day*TOWN_DAY+h*TOWN_H-now;return window.__town();};
 window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return st?townGive(st,item):null;};
 window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;if(st.place==='cafe'&&typeof cafeFocus==='function')cafeFocus(st.x,y);
@@ -19648,7 +19705,7 @@ function frTick(){
 }
 // in the café: Ida calls you over once, then takes the radish when you stand next to her
 function frCafe(){
-  if(!frCafeCalled){frCafeCalled=true;cfIda('Is that a radish? Come over here, dear!',6000);}
+  if(!frCafeCalled){frCafeCalled=true;if(idaAwayNow())cfThing={t:'Ida is out. There is a basket on the counter for deliveries.',x:CF_IDA.x,y:88,until:performance.now()+6000};else cfIda('Is that a radish? Come over here, dear!',6000);}
   const near=houseNear&&houseNear.k==='ida';
   if(near&&cSeat===null)frDeliver();}
 function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
@@ -19656,6 +19713,11 @@ function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
   m.b.radish--;if(!m.b.radish)delete m.b.radish;vgSave();
   const nm=(me().name||'').trim().split(/\s+/)[0]||'dear';
   try{localStorage.setItem('garden-ida-met',nm);}catch(e){}
+  if(idaAwayNow()){   // she is out: the radish goes into her basket, and she left an envelope for whoever brings one
+    earnCoins(FR_GIFT);try{Sfx.yay();}catch(e){}
+    cfThing={t:'You leave the radish in Ida\u2019s basket. An envelope says: "For the first radish. Thank you! Ida". Inside: '+FR_GIFT+' coins.',x:CF_IDA.x,y:88,until:performance.now()+9000};
+    npcEvent('ida','deliver',{item:'radish'});fnStep('deliver');frSet(FR_DONE);return;}
+  npcEvent('ida','deliver',{item:'radish'});
   earnCoins(FR_GIFT);cfHeld={k:'cappuccino',until:performance.now()+CF_KEEP};try{Sfx.yay();}catch(e){}
   cfIda('A radish from your own garden, '+nm+'? I’ll remember you. Coffee’s on the house, and here are '+FR_GIFT+' coins for seeds.',9000);
   setTimeout(()=>{if(scene==='house'&&hroom===5)cfIda('Grow, bring, come back. That’s how it goes around here.',6000);},9500);
@@ -20163,7 +20225,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796912483"></script>
+<script src="config.js?v=1796914763"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20328,7 +20390,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 15:21';
+  const BUILD = '10.12. 15:59';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21139,7 +21201,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:59';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -1246,7 +1246,7 @@ def cafe(pw, chk, device):
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__cafeSpot('{k}')"))
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
     try:
-        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)")
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)")
         pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Ida! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
         c.menu(); c.press(pg.locator(".wml", has_text="Café Ida"))
@@ -1701,6 +1701,7 @@ def first_round(pw, chk, device):
         c.point(*spot(0))
         chk("harvested: the radish is in the crate and the tip sends you to Ida", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1, 6000) and tip("Bring her one"), str(V()) + str(F()))
         pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)   # you come in over the terrace first
+        pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.wait_for_timeout(300)   # she is behind the bar
         ida = pg.evaluate("()=>window.__cafeSpot('ida')"); pg.wait_for_timeout(300); ida = pg.evaluate("()=>window.__cafeSpot('ida')"); c.point(*ida)
         cf = lambda: pg.evaluate("()=>window.__cafe()")
         chk("walking up to Ida: she takes the radish, says your name, gives a coffee and 10 coins",
@@ -1823,7 +1824,7 @@ def town(pw, chk, device):
 def cafe_menu(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
-        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
         chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
         names = [t.strip().split("\n")[0] for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
@@ -1866,7 +1867,7 @@ def cafe_gift(pw, chk, device):
 def cafe_finds(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
-        c.enter(); pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.enter(); pg.evaluate("()=>window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeFind('lost')"))
         chk("the lost-and-found jar says what is in it today", wait_text_fn(pg, lambda: "Lost and found today" in (pg.evaluate("()=>window.__cafeThing()") or ""), 3000)
             and "1 of 6" in pg.evaluate("()=>window.__cafeThing()"))
@@ -1881,7 +1882,7 @@ def cafe_finds(pw, chk, device):
 def cafe_seats(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
-        c.enter(); pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.enter(); pg.evaluate("()=>window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         for i, where in ((0, "the booth"), (9, "the round table"), (7, "the table for two"), (4, "the long table"), (15, "a bar stool")):
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i))
             chk("you walk to %s and sit down" % where, wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().seat") == i, 9000), str(pg.evaluate("()=>window.__cafe()")))
@@ -2001,7 +2002,7 @@ def zoom(pw, chk, device):
         zp = pg.evaluate("()=>window.__pinch(1.4)"); pg.wait_for_timeout(700)
         za = pg.evaluate("()=>window.__zoom()")
         chk("pinching in the garden leaves the view as it is", za["n"] == 0 and za["S"] == z0["S"] and za["W"] == z0["W"], str((z0, za)))
-        pg.evaluate("()=>window.__townAt(2)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
         c0 = pg.evaluate("()=>window.__zoom()"); pg.evaluate("()=>window.__pinch(1.6)"); pg.wait_for_timeout(700)
         c1 = pg.evaluate("()=>window.__zoom()")
         chk("pinching in the café leaves the view as it is", c1["n"] == 0 and c1["S"] == c0["S"], str((c0, c1)))
@@ -2080,4 +2081,57 @@ def gate(pw, chk, device):
 JOURNEYS += [
     ("D gate", gate, DESKTOP),
     ("P gate", gate, PHONE),
+]
+
+
+def npc_rules(pw, chk, device):
+    # the memory and relationship rules of the inhabitants (functions/agents/npc-mem.ts, Sisi 10 Dec 2026), on their own:
+    # bundled with esbuild, run by node, each case one check
+    import subprocess, os
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    out = "/tmp/npc-mem-%d.mjs" % os.getpid()
+    b = subprocess.run(["npx", "-y", "esbuild@0.24.0", root + "/functions/agents/npc-mem.ts", "--format=esm", "--log-level=error", "--outfile=" + out], capture_output=True, text=True)
+    chk("the rules module builds", b.returncode == 0, b.stderr[:200])
+    if b.returncode: return
+    r = subprocess.run(["node", root + "/test/npc-mem.test.mjs", out], capture_output=True, text=True, timeout=60)
+    lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS [npc] ", "FAIL [npc] "))]
+    chk("the rule cases ran", len(lines) >= 16, r.stderr[:200])
+    for l in lines:
+        name = l[11:].split("  -- ")[0]
+        chk(name, l.startswith("PASS"), l[11:])
+
+
+JOURNEYS += [
+    ("D npc rules", npc_rules, DESKTOP),
+]
+
+
+def ida_day(pw, chk, device):
+    # Ida's day (Living NPCs phase 1, Sisi 10 Dec 2026): she bakes at dawn, serves, takes a break at a table, goes for a walk,
+    # sleeps upstairs. The same for everyone, from the town clock. When she is away a note lies on the counter.
+    c = Ctx(pw, device); pg = c.pg
+    I = lambda h: (pg.evaluate("(h)=>window.__townAt(h)", h), pg.wait_for_timeout(700), pg.evaluate("()=>window.__idaNow()"))[2]
+    C = lambda: pg.evaluate("()=>window.__cafe()")
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2000)
+        a = I(6); chk("at six (town time) she bakes behind the bar and only has a word or two", a["act"] == "bake" and a["talk"] == "brief" and not a["away"], str(a))
+        a = I(10); chk("at ten she serves and you can talk properly", a["act"] == "serve" and a["talk"] == "open", str(a))
+        a = I(14.5); chk("after two she takes her break at a table, a cup in hand", a["act"] == "break" and a["sit"] in (8, 9), str(a))
+        taken = pg.evaluate("()=>window.__cafeTaken()")
+        chk("her chair counts as taken", a["sit"] in taken, str(taken))
+        a = I(15.5); chk("at half past three she is out for a walk: nobody behind the bar", a["away"] == "walk" and a["talk"] == "none", str(a))
+        n0 = len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"])
+        c.point(*pg.evaluate("()=>window.__cafeSpot('ida')"))
+        chk(("tap" if c.mobile else "click") + " the counter: her note says she is out walking, and no AI is asked",
+            wait_text_fn(pg, lambda: "little walk" in (pg.evaluate("()=>document.body.innerText") or ""), 8000)
+            and len([b for b in (pg.evaluate("()=>window.__ai||[]") or []) if b and b.get("kind") == "npc"]) == n0, str(C())[:200])
+        a = I(23); chk("at night she sleeps upstairs", a["away"] == "night", str(a))
+        a = I(20); chk("in the evening she is back behind the bar", a["act"] == "serve" and not a["away"], str(a))
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D ida day", ida_day, DESKTOP),
+    ("P ida day", ida_day, PHONE),
 ]
