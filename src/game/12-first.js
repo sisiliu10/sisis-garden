@@ -15,10 +15,19 @@
 const FR_DONE=9,FR_GIFT=10;
 let frTipK='',frCafeCalled=false,frDoneT=0;
 const frTip=document.createElement('div');frTip.className='frtip';frTip.hidden=true;
-frTip.innerHTML='<span class="frt"></span><button type="button" class="frx" aria-label="Skip the first steps">×</button>';
+frTip.innerHTML='<span class="frc"><span class="frt"></span><span class="frg"></span></span><button type="button" class="frx" aria-label="Skip the first steps">×</button>';
 document.body.appendChild(frTip);
 const frTxt=frTip.querySelector('.frt');
+frTip.querySelector('.frg').textContent=(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' here to walk there.';   // Vera: a mouse clicks
 frTip.querySelector('.frx').onclick=e=>{e.stopPropagation();frSet(FR_DONE);};
+// A spot in the garden that is off screen (the bed lies below the first view on a computer or in Safari on a phone, 10 Dec
+// 2026): the tip waits at the screen's edge above the buttons, its arrow towards the spot, and a tap on it walks you there.
+let frGo=null;
+frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;vegTap(x,y);};
+// the lowest screen y a tip may point at: the top of the buttons along the bottom (CSS px)
+function frFloor(){let f=innerHeight;for(const el of [mapBtn,chatBtn,document.getElementById('chatbar'),document.getElementById('bHome'),document.getElementById('live'),document.getElementById('coins')]){
+    if(!el)continue;const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&r.top>innerHeight*.5)f=Math.min(f,r.top);}
+  return f;}
 function frStep(){return home&&home.created?(home.fr1|0):0;}
 function frSet(n){if(!home)return;home.fr1=n;persist();frTipK='';
   if(n===3)fnStep('sow');if(n===5)fnStep('harvest');}
@@ -30,17 +39,23 @@ function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radis
 function frEmptyPlot(){const m=vgMine();return m.p.findIndex(q=>!q);}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
 function frShow(text,at){
+  let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
+  if(!at.el){cx=(VX+at.x)*S;cy=(at.y+OY-camR)*S;const fl=frFloor();off=cy>fl-8?1:cy<8?-1:0;}
+  frGo=off&&at.go?at.go:null;frTip.classList.toggle('go',!!frGo);
+  if(off>0&&frGo&&at.far)text=at.far;   // "here" would point at nothing
   if(frTxt.textContent!==text)frTxt.textContent=text;
-  frTip.hidden=false;frTip.dataset.at=at.el?'el':'world';
+  frTip.hidden=false;frTip.dataset.at=at.el?'el':off?'edge':'world';
   const w=frTip.offsetWidth,h=frTip.offsetHeight;let x,y,down=true,ax;
   if(at.el){const r=at.el.getBoundingClientRect();if(!r.width){frTip.hidden=true;return;}
-    const cx=r.left+r.width/2;down=r.top>innerHeight/2;   // a button low on the screen: the tip sits above it
-    x=clamp(cx-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=cx-x;}
-  else{const cx=(VX+at.x)*S,cy=(at.y+OY-camR)*S;x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
+    const ex=r.left+r.width/2;down=r.top>innerHeight/2;   // a button low on the screen: the tip sits above it
+    x=clamp(ex-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=ex-x;}
+  else if(off){x=clamp(cx-w/2,6,innerWidth-w-6);ax=cx-x;down=off>0;
+    y=down?frFloor()-h-20:Math.max(6,(document.getElementById('title')?.getBoundingClientRect().bottom||0)+8);}
+  else{x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
     if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
   frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
   frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
-function frHide(){frTip.hidden=true;}
+function frHide(){frTip.hidden=true;frGo=null;}
 function frTick(){
   requestAnimationFrame(frTick);
   const s=frStep();if(!s||s>=FR_DONE||!started){frHide();return;}
@@ -57,17 +72,17 @@ function frTick(){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
     const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6});return;}
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable bed is down below. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
     if(scene!=='garden'){frHide();return;}
-    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10});return;}
+    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the bed below.':null});return;}
   if(s===5){
     if(SOLO){   // no café in the portal build: the crate buys it
       if((m.b.radish|0)<1){frFinish();return;}
       if(scene!=='garden'){frHide();return;}
-      frShow('Sell your radish in the crate.',{x:VCRATE.x,y:VCRATE.y-12});return;}
+      frShow('Sell your radish in the crate.',{x:VCRATE.x,y:VCRATE.y-12,go:[VCRATE.x,VCRATE.y-4]});return;}
     if((m.b.radish|0)<1){if(ri>=0||frEmptyPlot()>=0){frSet(2);return;}frHide();return;}   // sold it after all: grow another
     if(scene==='garden'){frShow('Ida at the café loves fresh radishes. Bring her one.',{el:mapBtn});return;}
     if(scene==='house'&&hroom===5){frHide();frCafe();return;}
@@ -94,5 +109,5 @@ function frIdaName(){try{return localStorage.getItem('garden-ida-met')||'';}catc
 setInterval(()=>{if(!(scene==='house'&&hroom===5))frCafeCalled=false;},500);
 requestAnimationFrame(frTick);
 // for the automated checks
-window.__first=()=>({step:frStep(),tip:frTip.hidden?'':frTxt.textContent});
+window.__first=()=>({step:frStep(),tip:frTip.hidden?'':frTxt.textContent,edge:!frTip.hidden&&!!frGo});
 window.__firstSet=n=>frSet(n);

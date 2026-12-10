@@ -1678,10 +1678,17 @@ def first_round(pw, chk, device):
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
         pg.evaluate("()=>window.__noGroundCoins()")
         chk("a new gardener starts the first round: the tip points at the way home", tip("Your own garden is waiting"), str(F()))
-        c.home(); pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1200)
-        chk("at home the tip sits over an empty plot: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2, str(F()))
+        c.home(); pg.wait_for_timeout(1200)
         coins = V()["coins"]
-        c.point(*spot(0))
+        if not c.mobile:
+            # on a computer the bed lies below the first view (10 Dec 2026: the tip sat off screen, a new player saw nothing)
+            chk("the bed is off screen: the tip waits on screen above the buttons and says the bed is below",
+                tip("down below") and F()["edge"] and F()["step"] == 2, str(F()))
+            c.press(pg.locator(".frtip .frt"))
+            chk("a tap on the tip walks you to the bed and opens the seed card", wait_text_fn(pg, lambda: V()["open"], 9000), str(V()))
+        else:
+            chk("at home the tip sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2 and not F()["edge"], str(F()))
+            c.point(*spot(0))
         chk("the seed card offers the radish for free", wait_text_fn(pg, lambda: V()["open"], 6000) and "Free" in pg.locator("#vegL button[data-k=radish]").inner_text()
             and pg.locator("#vegL button[data-k=radish]").is_enabled())
         c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(600)
