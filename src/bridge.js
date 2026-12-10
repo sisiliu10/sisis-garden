@@ -132,7 +132,7 @@
   const gLine = (...parts) => { const d = document.createElement('span'); d.className = 'gl'; d.append(...parts); return d; };
   function countFit() {
     const el = $('gCount'); if (!el || el.hidden) return;
-    const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 12);
+    const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 16);
     for (const [ls, fs] of [['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
   }
   // the line above the email field: one line (Sisi, 10 Dec 2026); on a narrow card the type gets a whole pixel smaller
@@ -1063,10 +1063,11 @@
     gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
   });
   function askCode(email, note) {
-    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false;
+    codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     if (note) gMsg.textContent = note;
     else { gMsg.textContent = ''; gMsg.append('We sent a code to', Object.assign(document.createElement('b'), { className: 'gmail', textContent: email }),
-      'Type it below, or tap the button in the email.', Object.assign(document.createElement('small'), { textContent: /@(web|gmx|freenet|t-online)\./i.test(email) ? 'It can take a minute. Look in Spam (Unbekannt) too: ' + email.split('@')[1] + ' often puts it there.' : 'It can take a minute. Not there? Look in your spam folder.' })); }
+      'Type it below, or tap the button in the email.', (() => { const sm = document.createElement('small'), line = t => Object.assign(document.createElement('span'), { className: 'gsl', textContent: t });   // one sentence per line, centred
+        sm.append(line('It can take a minute.'), line(/@(web|gmx|freenet|t-online)\./i.test(email) ? 'Look in Spam (Unbekannt) too: ' + email.split('@')[1] + ' often puts it there.' : 'Not there? Look in your spam folder.')); return sm; })()); }
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
