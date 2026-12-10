@@ -52,6 +52,14 @@
     const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
     x.drawImage(im, x0, y0, dw, dh);
     cv.classList.add('on');
+    // the strip under the status bar and around Safari's toolbar takes the picture's colour at its top and bottom edge,
+    // as in the game (Sisi, 10 Dec 2026: "oben ist ein hellblauer Streifen": it was the game's sky colour)
+    try {
+      const hex = d => '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      const top = hex(x.getImageData(0, 0, 1, 1).data), bot = hex(x.getImageData(0, Math.min(Hd, Math.round(innerHeight * dpr)) - 1, 1, 1).data);
+      const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.setAttribute('content', top);
+      document.documentElement.style.background = 'linear-gradient(' + top + ' 50%,' + bot + ' 50%)'; document.body.style.background = 'transparent';
+    } catch (e) {}
     gArt.alp = alpPrep(im, src); gArt.at = { x: x0, y: y0, k };
     alpStart();
   }

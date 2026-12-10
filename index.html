@@ -20149,7 +20149,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:left}#gBack{text-align:right}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796906587"></script>
+<script src="config.js?v=1796907419"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20205,6 +20205,14 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
     x.drawImage(im, x0, y0, dw, dh);
     cv.classList.add('on');
+    // the strip under the status bar and around Safari's toolbar takes the picture's colour at its top and bottom edge,
+    // as in the game (Sisi, 10 Dec 2026: "oben ist ein hellblauer Streifen": it was the game's sky colour)
+    try {
+      const hex = d => '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      const top = hex(x.getImageData(0, 0, 1, 1).data), bot = hex(x.getImageData(0, Math.min(Hd, Math.round(innerHeight * dpr)) - 1, 1, 1).data);
+      const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.setAttribute('content', top);
+      document.documentElement.style.background = 'linear-gradient(' + top + ' 50%,' + bot + ' 50%)'; document.body.style.background = 'transparent';
+    } catch (e) {}
     gArt.alp = alpPrep(im, src); gArt.at = { x: x0, y: y0, k };
     alpStart();
   }
@@ -20292,7 +20300,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 13:43';
+  const BUILD = '10.12. 13:56';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21103,7 +21111,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 13:43';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 13:56';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
