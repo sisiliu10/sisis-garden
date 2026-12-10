@@ -278,6 +278,8 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
 - Friends see each other swing on the liana and hunt together (shared animals). Impact 2, effort 3, needs Sisi (shared catch?).
 - Pets that ask for meals. Impact 3, effort 3, needs Sisi.
+- Flaky (10 Dec): "add+water" sometimes still shows 100% water after 4 skipped days because the plant card only
+  refreshes when it opens again; let the open card update its water bar live (Anna). Impact 1, effort 1.
 - Flaky under load: seesaw sit-down, the arcade wall-screen card and (5 Dec) the Sun & Rain machine in "D menu+cottage+c4" sometimes fail in the full run, never alone. Find the cause (Anna). Impact 2, effort 1.
 - Sounds for the forest: stream, leaves, a whoosh on the liana. Impact 1, effort 1.
 - Vera's notes from the CrazyGames review (5 Dec), all long-standing looks, not changed yet: the single-pixel flower dots on
