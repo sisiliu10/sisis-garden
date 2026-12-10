@@ -1568,3 +1568,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   New: every player sends each place once a day after 5 s there (only the place name, web/portal, phone/computer, no id),
   kind 'pl' in `functions/play`, shown as "Places, last 14 days" on admin.html. The keeper's start garden counts as
   'garden', a friend's as 'visit'. Needs Sisi's redeploy of `play`; until then the game's sends are refused (harmless).
+- 10 Dec 10:14 Sisi redeployed `play` from the dashboard; the place counts arrive (?stats=1 has `places`). One test count of 'garden' (web, desk) on 10 Dec came from the check.
