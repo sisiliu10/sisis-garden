@@ -124,7 +124,7 @@
     step();
   }
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
-  const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
+  const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gMsg.classList.toggle('one', msg === GATE_HI); msgFit(); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
@@ -135,7 +135,12 @@
     const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 12);
     for (const [ls, fs] of [['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
   }
-  addEventListener('resize', () => { try { countFit(); } catch (e) {} });
+  // the line above the email field: one line (Sisi, 10 Dec 2026); on a narrow card the type gets a whole pixel smaller
+  function msgFit() {
+    gMsg.style.fontSize = ''; if (!gMsg.classList.contains('one') || gate.hidden) return;
+    for (let fs = 16; fs >= 11; fs--) { gMsg.style.fontSize = fs + 'px'; if (gMsg.scrollWidth <= gMsg.clientWidth) break; }
+  }
+  addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
     if (counted || !sbRef()) return; counted = true;
