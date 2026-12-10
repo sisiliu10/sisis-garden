@@ -292,8 +292,8 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   ("The alpaca is already waiting."). Still project/watering language: the Help text ("Projects are plants you water",
   skills, to-dos), the first steps for new players, the garden's plant labels. Kim writes the brief, open question to Sisi:
   what do plants stand for now? Impact 3, effort 2, needs Sisi.
-- Own palette "Garden 64" (Sisi, 6 Dec): 64 colours in 13 ramps, from the game's own colours; preview page made. Applying
-  it needs Sisi's OK. Impact 2, effort 3, needs Sisi.
+- Own palette: done 10 Dec as Garden 72 (Sisi: "ja"), see docs/LOOK.md. Next, place by place: redraw what still
+  breaks the six rules (grey or black shadows, flat next to shaded). Impact 2, effort 2 per place, decided.
 - Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
 - Winter on the map (the forest itself has snow since 9 Dec): snow on the map's firs and roofs in December. Impact 1, effort 1, no.
 - Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.

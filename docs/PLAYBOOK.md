@@ -40,8 +40,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - At a glance, on a phone: can you tell what it is? Nothing may read as something else (Sisi, 5 Dec: snow patches on
   the grass read as clouds lying around).
 - No noise: no scattered single pixels, specks or dots that look like crumbs or dust; every pixel has a job.
-- One language: same dark outline, light from the top left, shading crescents, the game's palette. Nothing flat next to
-  something shaded, nothing smooth next to hard pixels.
+- One language: same dark outline, light from the top left, shading crescents, the game's palette (Garden 72 and its six
+  rules in `docs/LOOK.md`). Nothing flat next to something shaded, nothing smooth next to hard pixels.
 - Calm: a clear focal point, empty space allowed, details where the eye goes, not spread evenly everywhere.
 - Contrast: text and icons stay readable on every background they can land on (white names vanished on snow).
 - Sizes fit the avatar (props bigger than her head look toy-like); whole pixels, sharp text.

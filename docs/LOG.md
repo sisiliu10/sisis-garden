@@ -1652,3 +1652,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   shows whole rows and a gold arrow when there is more. Otto's favourite is now a cup of coffee, Pia's a macaron.
   Vera: no ship (half row at the edge, the doppio looked like a face, pastries and baguettes alike), fixed, then ship.
   The Garden 64 palette (point 5) is paused for this; it continues next.
+- 10 Dec 18:25 Point 5, "a unified look instead of single decisions" (Sisi: "Ja"). The 64-colour palette of 6 Dec no longer
+  fitted the grown game (café floor turned orange, black hair pink, night skin blue). Refitted from a tour of all places:
+  Garden 72 (`tools/garden-palette.json`, `docs/LOOK.md` with the ramps and six rules). The build now moves every colour
+  written in the game's code, CSS and page to its palette colour (`GARDEN_PALETTE` in build.py); night, winter, shading and
+  gradients are still computed in code, so they stay smooth (snapping drawn colours at runtime made bands and blue night skin,
+  dropped). States (.on, :hover...) are kept apart from their base colour. Avatar choices stay exact. Journey "palette":
+  the built page holds no other colour. Vera: no ship (forest clearing rings, flat pond, pale parquet), fixed by fixing
+  those surfaces in the palette and never moving a colour onto grey; then ship. Her "later" notes (chalkboard warm black,
+  darkest pines) done by hand (`manual`). Result: the game looks nearly as before, on purpose; new things now take these colours.

@@ -2152,3 +2152,29 @@ JOURNEYS += [
     ("D ida day", ida_day, DESKTOP),
     ("P ida day", ida_day, PHONE),
 ]
+
+
+def palette(pw, chk, device):
+    # Garden 72 (Sisi, 10 Dec 2026): the built page holds no colour outside the palette, avatar choices are kept exactly
+    import os, json as _j, re as _re
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    d = _j.load(open(root + "/tools/garden-palette.json")); pal = [h for r in d["ramps"] for h in r[2]]
+    html = open(root + "/index.html", encoding="utf-8").read()
+    lits = set(m.lower() for m in _re.findall(r"#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])", html))
+    chk("the palette has 72 colours, no doubles", len(pal) == 72 and len(set(pal)) == 72, str(len(pal)))
+    chk("every colour in the built page is a palette colour", lits <= set(pal), str(sorted(lits - set(pal))[:12]))
+    chk("colours set by hand point at palette colours", set(d.get("manual", {}).values()) <= set(pal), str(d.get("manual")))
+    opt = _re.search(r"const OPT=\{(.*?)\n\};", open(root + "/src/game/01-core.js", encoding="utf-8").read(), _re.S).group(1)
+    av = set(m.lower() for m in _re.findall(r"#([0-9a-fA-F]{6})", opt))
+    chk("every skin, hair and clothes colour to choose from is in the palette exactly", av <= set(pal), str(sorted(av - set(pal))))
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter()
+        chk("the game knows its palette", pg.evaluate("()=>Array.isArray(window.__pal)&&window.__pal.length") == 72)
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D palette", palette, DESKTOP),
+]

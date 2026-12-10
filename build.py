@@ -17,7 +17,87 @@ _dup = {k: v for k, v in _seen.items() if len(v) > 1}
 if _dup:
     sys.exit('Same name declared twice in src/game (one would replace the other): ' + '; '.join(k + ' ' + ', '.join(v) for k, v in _dup.items()) + '\nGive the newer one a room-specific name.')
 game = ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1]
-page = read(S + '/page.html').replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', read(S + '/bridge.js'), 1)
+# Garden 72 (Sisi, 10 Dec 2026): one palette for everything drawn, see src/palette.js and docs/LOOK.md. The game's CSS
+# colours are mapped here, at build time, the canvas colours in the browser. False switches it off (the old colours).
+GARDEN_PALETTE = True
+if GARDEN_PALETTE:
+    _g64 = json.load(open(R + '/tools/garden-palette.json'))
+    _pal = [h for _r in _g64['ramps'] for h in _r[2]]
+    game = 'window.__pal=' + json.dumps(_pal) + ';   /* Garden 72, for the checks */\n' + game
+    def _lab(h):
+        r, g, b = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        f = lambda c: ((c + .055) / 1.055) ** 2.4 if c > .04045 else c / 12.92
+        r, g, b = f(r), f(g), f(b)
+        x = (r * .4124 + g * .3576 + b * .1805) / .95047; y = r * .2126 + g * .7152 + b * .0722; z = (r * .0193 + g * .1192 + b * .9505) / 1.08883
+        t = lambda v: v ** (1 / 3) if v > .008856 else 7.787 * v + 16 / 116
+        x, y, z = t(x), t(y), t(z); return (116 * y - 16, 500 * (x - y), 200 * (y - z))
+    _PL = [(h, _lab(h)) for h in _pal]
+    import functools
+    @functools.lru_cache(None)
+    def _near(h):
+        h = h.lower()
+        if h in _pal: return h
+        if h in _g64.get('manual', {}): return _g64['manual'][h]
+        if h in _g64['over']: return _g64['over'][h]
+        L = _lab(h); return min(_PL, key=lambda p: sum((a - b) ** 2 for a, b in zip(p[1], L)))[0]
+    _off = set()
+    def _css(m):
+        h = m.group(1) or ''.join(c * 2 for c in m.group(2))
+        n = _near(h)
+        if n != h.lower(): _off.add(h.lower())
+        return '#' + n
+    _hex = re.compile(r'#([0-9a-fA-F]{6})\b|#([0-9a-fA-F]{3})\b(?![0-9a-fA-F])')
+    # states stay visible: where a state rule (.on, :hover, [aria-pressed]...) would get the same palette colour for a
+    # property as its base rule, the state takes the next palette colour on its own side (lighter stays lighter)
+    _ST = re.compile(r'\.on\b|\.sel\b|\.active\b|\.picked\b|:hover|:focus-visible|:focus|:active|\[aria-(?:pressed|selected|checked)="?true"?\]')
+    _rules = re.findall(r'([^{}]+)\{([^{}]*)\}', css)
+    _base = {}
+    for _sel, _body in _rules:
+        for _sk in re.sub(r'/\*.*?\*/', '', _sel, flags=re.S).split(','):
+            _sk = _sk.strip()
+            for _p, _v in re.findall(r'([a-zA-Z-]+)\s*:\s*([^;]*)', _body):
+                _h = _hex.search(_v)
+                if _h: _base.setdefault((_sk, _p), (_h.group(1) or ''.join(c * 2 for c in _h.group(2))).lower())
+    _force = {}
+    for _sel, _body in _rules:
+        for _sk in re.sub(r'/\*.*?\*/', '', _sel, flags=re.S).split(','):
+            _sk = _sk.strip(); _b = _ST.sub('', _sk).strip()
+            if _b == _sk: continue
+            for _p, _v in re.findall(r'([a-zA-Z-]+)\s*:\s*([^;]*)', _body):
+                _h = _hex.search(_v); _o = _base.get((_b, _p)) or _base.get((_b, 'background' if _p == 'background-color' else 'background-color'))
+                if not _h or not _o: continue
+                _x = (_h.group(1) or ''.join(c * 2 for c in _h.group(2))).lower()
+                if _x == _o or _near(_x) != _near(_o): continue
+                _lx, _lo = _lab(_x)[0], _lab(_o)[0]; _nb = _lab(_near(_o))
+                _alt = sorted((p for p in _PL if p[0] != _near(_o) and ((p[1][0] > _nb[0]) == (_lx > _lo))), key=lambda p: sum((a - b) ** 2 for a, b in zip(p[1], _lab(_x))))
+                if _alt: _force[(_sk, _p, _x)] = _alt[0][0]
+    def _rule(m):
+        _sel, _body = m.group(1), m.group(2)
+        _ks = [k.strip() for k in re.sub(r'/\*.*?\*/', '', _sel, flags=re.S).split(',')]
+        def _decl(d):
+            _p = d.group(1).rstrip(': ').strip()
+            def _one(h):
+                _x = (h.group(1) or ''.join(c * 2 for c in h.group(2))).lower()
+                for k in _ks:
+                    if (k, _p, _x) in _force: return '#' + _force[(k, _p, _x)]
+                return _css(h)
+            return d.group(1) + _hex.sub(_one, d.group(2))
+        return _sel + '{' + re.sub(r'([a-zA-Z0-9-]+\s*:)([^;{}]*)(?=[;}]|$)', _decl, _body) + '}'
+    css = re.sub(r'([^{}]+)\{([^{}]*)\}', _rule, css)
+    print('Garden 72:', len(_force), 'state colours kept apart from their base')
+    # only inside declaration values (prop: value; or }), never in selectors such as #add
+    css = re.sub(r'([a-zA-Z0-9-]+\s*:)([^;{}]*)(?=[;}])', lambda d: d.group(1) + _hex.sub(_css, d.group(2)), css)
+    # the game's code: every colour written as #rrggbb or '#rgb' becomes its palette colour (night, shading and gradients
+    # are computed from these, so they stay smooth)
+    _n0 = len(_off)
+    game = re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), game)
+    game = re.sub(r"(['\"])#([0-9a-fA-F]{3})\1", lambda m: m.group(1) + '#' + _near(''.join(c * 2 for c in m.group(2))) + m.group(1), game)
+    _bridge = re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), read(S + '/bridge.js'))
+    print('Garden 72:', len(_off), 'CSS colours mapped to the palette')
+_tpl = read(S + '/page.html')
+if GARDEN_PALETTE:   # the page's own style blocks and inline styles too
+    _tpl = re.sub(r'([a-zA-Z0-9-]+\s*:)([^;{}<>"]*)(?=[;}"])', lambda d: d.group(1) + _hex.sub(_css, d.group(2)), _tpl)
+page = _tpl.replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', _bridge if GARDEN_PALETTE else read(S + '/bridge.js'), 1)
 stamp = os.environ.get('BUILD_STAMP') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).strftime('%d.%m. %H:%M')
 page = page.replace('__V__', os.environ.get('BUILD_V') or str(int(time.time()))).replace('__BUILD__', stamp)
 open(R + '/index.html', 'w', encoding='utf-8').write(page)
