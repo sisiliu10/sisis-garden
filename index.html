@@ -20141,7 +20141,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><div class="genv" aria-hidden="true"></div><div class="gh">Check your email</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
 <form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
-<form id="gCode" hidden autocomplete="off"><div class="gboxes" id="gBoxes"><input id="gTok" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="The 6-digit code from the email" required><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span></div><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><p class="gnote"><span id="gNoteT">Nothing yet? Check spam, or </span><a id="gResend" href="#">send a new one</a></p><a id="gBack" href="#">Wrong email?</a></form></div></div>
+<form id="gCode" hidden autocomplete="off"><div class="gboxes" id="gBoxes"><input id="gTok" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="The 6-digit code from the email" required><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span></div><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><p class="gnote"><span class="gn1">Nothing yet?</span><span id="gNoteT">Check your spam folder</span><span class="gn3">or <a id="gResend" href="#">send a new one</a></span></p><a id="gBack" href="#">Wrong email?</a></form></div></div>
 <style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#81c26b;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
 #gate[hidden]{display:none}#gBg{position:absolute;left:0;top:0;opacity:0;transition:opacity .4s;pointer-events:none}#gBg.on{opacity:1}#gate.side{justify-content:flex-start;padding-left:var(--gpad,16px)}.gcard{position:relative;background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:22px;width:min(360px,100%);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;color:#2a2430}
 .gt{font-family:Silkscreen,monospace;font-size:var(--sk28,28px);line-height:1.05;margin-bottom:12px}#gMsg{font-size:16px;line-height:1.4;margin:0 0 14px}#gCount{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1.5;letter-spacing:.5px;color:#fff;background:#4a8fd4;border:2px solid #2a2430;padding:6px 8px;margin:0 0 14px}#gCount b{color:#fff3b0;font-weight:400}
@@ -20159,11 +20159,11 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gbx.on{background:#fff8e6;box-shadow:inset 0 -4px 0 #4a8fd4}
 #gate #gBoxes #gTok{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:16px;letter-spacing:0;color:transparent;caret-color:transparent;background:none}
 .gnote{margin:8px 0 0;font-size:13px;line-height:1.4;color:#6b5f70;text-wrap:balance}.gnote #gResend{font-size:13px;color:#2a2430;margin:0}#gResend.off{color:#8b8490;text-decoration:none}
-#gCode #gBack{font-size:13px;margin-top:0}#gCount .gl{display:block;white-space:nowrap}#gMsg.one{white-space:nowrap}
+#gCode #gBack{font-size:13px;margin-top:0}#gMsg .gat{width:14px;height:16px;image-rendering:pixelated;vertical-align:-3px;margin:0 2px}.gnote .gn1,.gnote #gNoteT,.gnote .gn3{display:block}#gCount .gl{display:block;white-space:nowrap}#gMsg.one{white-space:nowrap}
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796911886"></script>
+<script src="config.js?v=1796912428"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20328,7 +20328,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 15:11';
+  const BUILD = '10.12. 15:20';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21139,7 +21139,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:11';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:20';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -21229,13 +21229,27 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     gMsg.textContent = 'Sending…'; const bad = await sendMail(codeEmail);
     gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
   });
+  // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
+  // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
+  function gAt() {
+    const M = ['.kkkkk.', 'k.....k', 'k..kk.k', 'k.k.k.k', 'k.k.k.k', 'k..kkk.', 'k......', '.kkkk..'], c = document.createElement('canvas');
+    c.width = 7; c.height = 8; const x = c.getContext('2d'); x.fillStyle = '#2a2430';
+    M.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'k') x.fillRect(i, j, 1, 1); }));
+    c.className = 'gat'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '@'); return c;
+  }
+  function gChip(email) {
+    const c = Object.assign(document.createElement('span'), { className: 'gmail gchip' }), i = email.lastIndexOf('@');
+    if (i < 0) { c.textContent = email; return c; }
+    c.append(email.slice(0, i), gAt(), email.slice(i + 1));
+    return c;
+  }
   function askCode(email, note) {
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
     const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Nothing yet? ' + email.split('@')[1] + ' often files it in Spam (Unbekannt), or ' : 'Nothing yet? Check your spam folder, or ';
+    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt)' : 'Check your spam folder';   // "Nothing yet?" stands on its own line above
     if (note) gMsg.textContent = note;
-    else { gMsg.textContent = ''; gMsg.append('We sent a 6-digit code to', document.createElement('br'), Object.assign(document.createElement('span'), { className: 'gmail gchip', textContent: email })); }
+    else { gMsg.textContent = ''; gMsg.append('We sent a 6-digit code to', document.createElement('br'), gChip(email)); }
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }

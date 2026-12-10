@@ -1062,13 +1062,27 @@
     gMsg.textContent = 'Sending…'; const bad = await sendMail(codeEmail);
     gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
   });
+  // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
+  // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
+  function gAt() {
+    const M = ['.kkkkk.', 'k.....k', 'k..kk.k', 'k.k.k.k', 'k.k.k.k', 'k..kkk.', 'k......', '.kkkk..'], c = document.createElement('canvas');
+    c.width = 7; c.height = 8; const x = c.getContext('2d'); x.fillStyle = '#2a2430';
+    M.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'k') x.fillRect(i, j, 1, 1); }));
+    c.className = 'gat'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '@'); return c;
+  }
+  function gChip(email) {
+    const c = Object.assign(document.createElement('span'), { className: 'gmail gchip' }), i = email.lastIndexOf('@');
+    if (i < 0) { c.textContent = email; return c; }
+    c.append(email.slice(0, i), gAt(), email.slice(i + 1));
+    return c;
+  }
   function askCode(email, note) {
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
     const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Nothing yet? ' + email.split('@')[1] + ' often files it in Spam (Unbekannt), or ' : 'Nothing yet? Check your spam folder, or ';
+    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt)' : 'Check your spam folder';   // "Nothing yet?" stands on its own line above
     if (note) gMsg.textContent = note;
-    else { gMsg.textContent = ''; gMsg.append('We sent a 6-digit code to', document.createElement('br'), Object.assign(document.createElement('span'), { className: 'gmail gchip', textContent: email })); }
+    else { gMsg.textContent = ''; gMsg.append('We sent a 6-digit code to', document.createElement('br'), gChip(email)); }
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
