@@ -74,7 +74,9 @@ let cfEmote=null,cfSteam=0;
 function enterCafe(){
   if(scene!=='house')enterHouse();
   hroom=5;kSeat=null;cSeat=null;napping=false;deskSit=false;tLie=false;
-  av.x=CF_DX;av.y=CFH+22;av.back=true;av.target={x:CF_DX,y:CFH-14};lastPres='';camR=-1;cfCam=null;setPrompt(null);   // you come in over the terrace
+  // like the garden (Sisi, 10 Dec 2026): you start up by the bar's end, the view begins with the sky and the café's name over
+  // the roof, and walking down it glides after you to the terrace (the door out stays down there)
+  av.x=60;av.y=124;av.back=false;av.target=null;lastPres='';camR=-1;cfCam=null;cfCamTop=true;setPrompt(null);
   idaReset();try{Sfx.door(.4);}catch(e){}
 }
 function exitCafe(){cSeat=null;closeIda();idaReset();exitHouse();}
@@ -233,8 +235,9 @@ function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
+let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
-  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:a.y});cfCamHome=false;return;}   // starts on you
+  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
   if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
@@ -1337,4 +1340,5 @@ const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cf
 function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-60)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-36)*S;   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
+window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
 window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};

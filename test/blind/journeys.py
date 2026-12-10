@@ -2180,3 +2180,25 @@ def palette(pw, chk, device):
 JOURNEYS += [
     ("D palette", palette, DESKTOP),
 ]
+
+
+def cafe_top(pw, chk, device):
+    # like the garden (Sisi, 10 Dec 2026): on a short phone screen the café opens at the top, sky and its name over the
+    # roof showing; walking down to the door, the view glides after you
+    dev = dict(device, viewport={"width": 393, "height": 660})
+    c = Ctx(pw, dev); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1800)
+        t = pg.evaluate("()=>{const e=document.querySelector('.cftitle');const r=e.getBoundingClientRect();return {hidden:e.hidden,top:r.top}}")
+        chk("you come in up by the bar, and the café's name shows over the roof", not t["hidden"] and t["top"] < 200, str(t))
+        y0 = pg.evaluate("()=>document.querySelector('.cftitle').getBoundingClientRect().top")
+        pg.evaluate("()=>window.__cafeSpot('exit')"); pg.wait_for_timeout(2500)
+        y1 = pg.evaluate("()=>document.querySelector('.cftitle').hidden?-9999:document.querySelector('.cftitle').getBoundingClientRect().top")
+        chk("walking down to the door, the view follows you (the name slides away)", y1 < y0 - 50, f"{y0} -> {y1}")
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("P cafe top", cafe_top, PHONE),
+]

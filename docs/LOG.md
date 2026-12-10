@@ -1664,3 +1664,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 10 Dec 23:40 Sisi: "Ida läuft grad auf dem Tresen". Her new walks (break, walk, night; phase 1) counted her as out in the
   room from the first step, so she was drawn over the front counter while still behind it. Now every walk uses one rule
   (`idaOutAt`: in the room only left of the bar's end or in front of it). Journey "ida day" checks it.
+- 10 Dec 23:50 Sisi (iPhone): "like the garden, Café Mukatz on top and the avatar walks down". You now come in up by the
+  bar's left end (60,124) and the view starts with the room's y -118 at the top (sky and the name over the roof);
+  walking down it glides after you to the terrace and the door (`cfCamTop`, `CF_TOPY`). Screens where everything fits
+  (computer, tall phones) look as before. Journey "cafe top" (393 x 660, Safari with its bars).
