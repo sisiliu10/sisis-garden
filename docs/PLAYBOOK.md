@@ -63,6 +63,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - A still under UI (the sign-in backdrop): before round 1, work out where the card lands in picture pixels and measure
   the props' x range with a script (non-green columns): every prop fully above or below the card, at least 12 CSS px
   from every screen edge, no prop cut by the bottom. These were all three of her rounds on 7 Dec.
+- A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
+  centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - Ask her for an extra "Later:" line for things outside the change: her walk and her verdict come from one agent, and
   the verdict stays about the change.
 - Moving a prop in a still: check what it lands on (8 Dec: the girl moved down onto the crate). Crop the area and look
@@ -73,6 +75,9 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 ## How to find good ideas
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
   browser). On 6 Dec it was an empty blue screen: the first step of the funnel had never been looked at.
+- Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
+  and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
+  first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
 - Shoot phones at device pixel ratio 3 (a real iPhone). At ratio 1 the game falls back to its smallest whole scale and
   rooms look like postage stamps no player sees (7 Dec: a whole backlog item came from that). `test/shots.py` does it.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
@@ -84,13 +89,11 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   up only on the way, never on a single screenshot.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Every feature should feed the loop: water regularly, visit friends, play together.
-- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). In the unattended run the fetch waits on a
-  permission nobody answers (8 and 9 Dec): Sisi can read `play?stats=1` herself or allow the URL once; don't work around it. Every session, WebFetch
-  `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers. Read the new players' steps
-  (web and CrazyGames, phone and computer): the step where the most players stop is today's best candidate, ahead of
-  your own ideas. Write the numbers and the biggest drop into "Heute". Fix one drop at a time and compare the next days.
-  While the counter is still empty (6 Dec: no days yet), say so and pick by impact and effort. If the fetch waits on a
-  permission prompt (8 Dec, unattended run), don't work around it: write "not read" in "Heute" and go on.
+- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
+  `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers: the step where the most new
+  players stop (web and CrazyGames, phone and computer) is today's best candidate, ahead of your own ideas. Write the
+  numbers and the biggest drop into "Heute"; fix one drop at a time. In the unattended run the fetch waits on a permission
+  nobody answers (8, 9, 10 Dec): write "not read", don't work around it, and find the drop by playing as a new player.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -109,6 +112,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 ## Testing
 - Restart `test/serve.py` after every build (it copies `index.html` at start). Full suite: `WORKERS=3`, about 5 min.
   A subset: `python3 test/blind/run.py <name> [<name> ...]` (title contains any of them).
+- A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
+  `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
 - In scenes that scroll, targets can be off screen: give tests a hook to stand next to the thing first
   (`__forestNear`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time

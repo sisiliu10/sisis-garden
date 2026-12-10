@@ -1950,15 +1950,23 @@ def lawn(pw, chk, device):
         chk("at home: two days away, 6 to 8 wild patches (never the whole lawn)", st and 6 <= st["n"] <= 8, str(st))
         chk("they are saved in your own row only", wait_text_fn(pg, lambda: any(SISI not in p for p in lawnw()) and all(SISI not in p for p in lawnw()), 4000), str(lawnw()))
         n0 = st["n"]; coins0 = pg.evaluate("()=>window.__veg_state().coins")
-        pg.evaluate("()=>window.__lawnNear(0)"); pg.wait_for_timeout(900)
-        sp = pg.evaluate("()=>window.__lawnSpot(0)"); c.point(*sp)
-        chk("tap one: you walk over and pull it", wait_text_fn(pg, lambda: L()["n"] == n0 - 1, 9000), str(L()))
+        def pull_one():
+            # under load the view still glides after __lawnNear: tap only once the spot stands still, tap again if nothing happened
+            n1 = L()["n"]
+            for _ in range(3):
+                pg.evaluate("()=>window.__lawnNear(0)"); sp, prev = None, None
+                for _ in range(20):
+                    pg.wait_for_timeout(150); sp = pg.evaluate("()=>window.__lawnSpot(0)")
+                    if sp and prev and abs(sp[0] - prev[0]) < .5 and abs(sp[1] - prev[1]) < .5: break
+                    prev = sp
+                if sp: c.point(*sp)
+                if wait_text_fn(pg, lambda: L()["n"] < n1, 6000): return True
+            return False
+        pull_one()
+        chk("tap one: you walk over and pull it", L()["n"] == n0 - 1, str(L()))
         for _ in range(12):
             if L()["n"] == 0: break
-            n1 = L()["n"]; pg.evaluate("()=>window.__lawnNear(0)"); pg.wait_for_timeout(900)
-            sp = pg.evaluate("()=>window.__lawnSpot(0)")
-            if sp: c.point(*sp)
-            wait_text_fn(pg, lambda: L()["n"] < n1, 5000)
+            pull_one()
         chk("pulling them all takes well under a minute and the garden is tidy", L()["n"] == 0, str(L()))
         chk("they come up with nothing taken from you (coins only ever go up)", pg.evaluate("()=>window.__veg_state().coins") >= coins0)
         pg.reload(); pg.wait_for_timeout(3000)

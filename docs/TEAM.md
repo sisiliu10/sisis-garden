@@ -231,7 +231,34 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   snowy hedges). Test: the winter journey walks into the forest by the map and checks snow and falling white flakes.
 - **Status:** shipped 9 Dec. Vera: ship (first round).
 
+### The first round's tip always on screen — brief: Kim, answered: Bob, Anna (10 Dec, team session)
+- **Kim:** Today's first round sends a brand-new gardener to sow a free radish, but the bed lies below the first view on a
+  computer (1280x800 and 1460x890) and in Safari on a phone (390x664): the tip sat below the screen, so the new player saw
+  no tip at all at the step that starts the whole loop. The player gets: the tip always on screen; when the bed is off
+  screen it waits above the buttons, says the bed is down below, and one tap on it walks you there (the seed card opens).
+  Smallest version: only the tip, the same steps and texts otherwise. No new data, nothing sent anywhere.
+- **Bob:** the same dark note; off screen no side tail (it would point at the chat button), a small pixel arrow flush
+  under the card's middle; a trailing small line "Tap here to walk there." ("Click" with a mouse).
+- **Anna:** `frShow` in `12-first.js` measures the target against the top of the bottom buttons (`frFloor`); off screen the
+  tip takes pointer events and calls `vegTap` on the target. Works for sow, grow, harvest and the portal's crate. Risk:
+  low. The journey "first round" now starts from the real first view (it used to jump the view down first, which is why
+  nobody saw it); `test/newplayer_shots.py` shoots the moment on three sizes.
+- **Status:** shipped 10 Dec. Vera: fix, fix, ship.
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Phone 390x844 (Vera, 10 Dec): the chat bubble and the "1 online"/coins chips sit on the lower row of the vegetable bed, so
+  the buttons cover what the first round sends you to. Let the start view rest a little lower when the first round is on,
+  or lift the bed's tip target. Impact 2, effort 1, no.
+- Forest (Vera's walk, 10 Dec): (1) the "The Forest" banner on entering sits over the avatar and fades slowly as a ghost
+  (partly the screenshot set-up, which puts the avatar under it; check in play first); (2) grey, lilac and white single
+  specks on the clearing read as crumbs (same family as the garden's lawn dots: needs Sisi); (3) oaks and birches in full
+  green leaf under their snow caps (bare or thinned crowns in December; yesterday's snow shipped with Vera's ship, so show
+  Sisi before/after); (4) a zigzag dirt path in the east clearing starts and ends in the grass: connect it or remove it.
+  Best: the layered snowy firs and the stream with its stepping stones. Impact 2, effort 1 each, (2) and (3) needs Sisi.
+- Flaky under load (10 Dec full run): "D veg" berry bush (the bush tag never showed on the first try) and "D cafe menu"
+  chalkboard tap. "D/P lawn" was a fixed 900 ms wait while the view still glided: fixed (taps once the spot stands still). Anna. Impact 1, effort 1.
+- "NEW SEED" label (Vera, twice on 10 Dec): the pink sparkle of the new seed lands in the gap between the two words and
+  reads like a typo or a crumb. Move it above the label. Impact 1, effort 1, no.
 - Load places when entered (Sisi approved, 10 Dec 2026, Anna): today all 60 files load at once (1.9 MB, 630 KB packed,
   playable after about 2 s). Plan in steps, one place per ship, starting with the biggest side places (arcade games,
   thought islands, cuelume): each becomes its own file loaded on first entry, with its own scope and an explicit list of
@@ -290,6 +317,31 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (10. Dez, Team-Session 13:13)
+- **Players' signals:** not read: the fetch of `play?stats=1` again waited for a permission nobody can give in the
+  unattended run. No numbers, no drop, no vote from the counter today.
+- **Biggest drop (found by playing instead):** your first round from this morning sends a new gardener to sow a radish,
+  but on a computer and in Safari on a phone the bed lies below the first view, and the tip sat below the screen: a new
+  player saw no tip at all at the very step that starts the loop.
+- **Shipped:** the first round's tip is always on screen. When the bed is out of view it waits above the buttons with a
+  small arrow down, says "Your vegetable bed is down below…", and one tap (click) on it walks you there and opens the seed
+  card. The same for growing, harvesting and the portal's crate. On a tall phone nothing changes (the bed is in view).
+- **Shipped (behind the scenes):** the "first round" journey now starts from the real first view (it used to jump the
+  view down first, which hid the problem); `test/newplayer_shots.py` shoots a new player's first moment at home on a
+  computer, a phone and a short Safari phone; the lawn journey no longer taps while the view still glides.
+- **Found while playing:** all places load on phone and desktop without errors. On a tall phone the chat bubble and coin
+  chip sit on the bed's lower row (backlog).
+- **Vera's verdicts:** tip: fix (the tail pointed at the chat button; "Click" with a mouse), fix (arrow floated loose;
+  a doubled "there"), ship. Her walk (forest): the entry banner over the avatar, specks on the clearing, green oaks and
+  birches under snow, a path stub in the east clearing; best: the snowy firs and the stream. On the backlog.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading if you upload anyway: on a computer the portal's first round now shows its tip too
+  (before, a new portal player on a laptop saw none). `python3 build.py`, then `dist/crazygames.zip`.
+- **Question for Sisi (one):** the forest in December (Vera): (a) bare or thinned crowns for the oaks and birches, the
+  snowy firs carry the winter; (b) keep the green crowns with snow caps as shipped yesterday; (c) (a) and also remove the
+  single-pixel specks on the forest clearing. (Still open: the frozen pool and the small flowers in the December garden;
+  fur coat and bobble hat in December, shop for 30 coins is our default.)
 
 ### Heute (9. Dez, Team-Session 13:13)
 - **Players' signals:** not read again: the fetch of `play?stats=1` waits for a permission nobody can give in the

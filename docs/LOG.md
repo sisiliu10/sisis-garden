@@ -2,6 +2,32 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 10. Dez 2026, 13:13 (Team-Session: der Tipp der ersten Runde bleibt im Bild)
+- Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
+  niemand gibt). Keine Zahlen, keine Stimmen.
+- Gespielt als brandneuer Spieler: Die erste Runde von heute Vormittag schickt einen zum Beet, aber am Computer
+  (1280x800 und 1460x890) und in Safari am Handy (390x664) liegt das Beet unter dem ersten Bild, und der Tipp saß
+  unsichtbar unter dem Bildschirmrand. Neue Spieler sahen also genau beim Schritt, der den Kreislauf startet, gar keinen
+  Tipp. Die Test-Reise hatte es nicht gemerkt, weil sie die Ansicht vorher nach unten springen ließ (`__toLower`).
+- Gebaut und live (`12-first.js`, `style.css`): Liegt das Ziel außerhalb des Bildes, wartet der Tipp über den Knöpfen
+  unten (`frFloor`: die Oberkante von Karte, Chat, Home, online, Münzen), mit einem kleinen Pixelpfeil nach unten unter
+  der Mitte, sagt „Your vegetable bed is down below. Sow a radish there: the first seeds are free.“ und darunter klein
+  „Tap/Click here to walk there.“; ein Tipp darauf läuft hin und öffnet die Samenkarte (`vegTap`). Gilt auch für Wachsen,
+  Ernten und die Kiste im Portal. Am Handy 390x844 ändert sich nichts (das Beet ist im Bild).
+- Vera: Runde 1 „fix“ (der Zipfel zeigte auf den Chat-Knopf; „Click“ am Computer), Runde 2 „fix“ (Pfeil schwebte lose;
+  das doppelte „there“), Runde 3 „ship“. Später-Zeilen: am Handy 390x844 liegen Chat und Münzen auf der unteren Beetreihe;
+  der rosa Funke bei „NEW SEED“ sitzt zwischen den Wörtern (beides Backlog).
+- Tests: „first round“ startet jetzt aus dem echten ersten Bild; am Computer prüft sie den Tipp am Rand und den Weg per
+  Tipp, am Handy, dass der Tipp über dem Beet im Bild steht. Neu `test/newplayer_shots.py` (der erste Moment zu Hause in
+  drei Größen, mit Safari-Handy). Schnelltests ALL PASS vor dem Push (ein anderer Lauf hatte dazwischen die Anmeldekarte
+  gepusht: rebased, neu gebaut, nochmal grün). Volle Reihe nach dem Push: ALL PASS (81 Reisen; D veg, D/P lawn erst im
+  zweiten Anlauf). Ursache bei „lawn“: feste 900 ms Wartezeit, während die Ansicht noch glitt; jetzt wird erst getippt,
+  wenn die Stelle stillsteht, und notfalls nochmal. „D veg“ (Beerenbusch) und „D cafe menu“ (Kreidetafel) stehen als
+  wackelig auf dem Board.
+- Veras Rundgang (Wald): das Banner „The Forest“ liegt beim Betreten über der Figur, einzelne graue/lila/weiße Pünktchen
+  auf der Lichtung, grüne Laubkronen unter Schnee, ein Wegstück im Osten, das im Gras anfängt und endet. Bestes: die
+  verschneiten Tannenreihen und der Bach mit den Trittsteinen. Backlog; die Kronen gehen als Frage an Sisi.
+
 ## 9. Dez 2026, 13:13 (Team-Session: Winter im Wald)
 - Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
   niemand gibt). Keine Zahlen, kein Abbruchpunkt, keine Stimmen.
