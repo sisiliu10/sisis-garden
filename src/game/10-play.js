@@ -32,7 +32,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
-  if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);return;}
+  if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);else if(toId&&fromMe&&scene==='garden'){const P=flingPath(bx,by,ax);P.n=-1;ghFlStart(toId,P,true);}return;}
   if(k==='hug'){heartBurst((ax+bx)/2,(ay+by)/2,9);if(fromMe||toMe)myHeartUntil=now+1800;}
   else if(k==='kiss'){for(let i=0;i<4;i++)spawn({kind:'heart',x:ax+(bx-ax)*.2,y:ay-20,vx:(bx-ax)*1.6+(Math.random()-.5)*8,vy:-6-Math.random()*6,life:.7+i*.12});setTimeout(()=>heartBurst(bx,by,5),450);if(fromMe||toMe)myHeartUntil=now+1500;}
   else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
@@ -52,11 +52,34 @@ function updateKnock(dt){const K=knock;K.t+=dt/K.d;const k=Math.min(1,K.t);av.x=
 let fling=null;
 function startFling(ax){
   if(scene!=='garden')return;slide=null;if(riding)dismount();if(tramp)trampOff();
-  const dir=av.x<ax?-1:1;wsSeat=null;pendWs=null;lastPres='';knock=null;av.target=null;av.swim=false;
-  let dist=72,tx=av.x,ty=av.y+6;for(;dist>10;dist-=6){tx=clamp(av.x+dir*dist,-OX+8,CW+OX-8);ty=clamp(av.y+8,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
-  if(dist<=10){tx=av.x;ty=clamp(av.y+6,146,WORLD_H-6);}
-  fling={fx:av.x,fy:av.y,tx,ty,t:0,d:1.05,dir,ph:'fly',ht:0};try{Sfx.whee();}catch(e){}
+  wsSeat=null;pendWs=null;lastPres='';knock=null;av.target=null;av.swim=false;
+  const P=flingPath(av.x,av.y,ax);flN=(flN+1)%1000;
+  fling={fx:av.x,fy:av.y,tx:P.tx,ty:P.ty,t:0,d:FL_D,dir:P.dir,ph:'fly',ht:0,n:flN};try{Sfx.whee();}catch(e){}
 }
+// where a fling from (x,y), pushed from ax, lands: the same sum on every screen in the garden
+const FL_D=1.05,FL_HEAD=1.9;let flN=0;
+function flingPath(x,y,ax){const dir=x<ax?-1:1;
+  let dist=72,tx=x,ty=y+6;for(;dist>10;dist-=6){tx=clamp(x+dir*dist,-OX+8,CW+OX-8);ty=clamp(y+8,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
+  if(dist<=10){tx=x;ty=clamp(y+6,146,WORLD_H-6);}
+  return {fx:x,fy:y,tx,ty,dir};}
+/* a friend flung off the seesaw (Sisi, 10 Dec 2026: "not in sync"): every screen plays the flight itself, the same arc,
+   turns and landing on the head with stars, from the start and end the flung player sends once (presence 'fg'); the
+   one who threw starts it the moment they throw, and the real numbers replace the guess when they come in */
+const ghFl={};
+function ghFlStart(id,P,pred){const e=ghFl[id],now=performance.now();
+  ghFl[id]={n:P.n,fx:P.fx,fy:P.fy,tx:P.tx,ty:P.ty,dir:P.dir,pred:!!pred,t0:e&&e.pred&&!pred&&now-e.t0<800?e.t0:now,landed:false};}
+function ghFlApply(o,id,fg){const now=performance.now();
+  if(fg&&(!ghFl[id]||ghFl[id].n!==fg[0]))ghFlStart(id,{n:fg[0],fx:fg[1],fy:fg[2],tx:fg[3],ty:fg[4],dir:fg[5]},false);
+  const F=ghFl[id];if(!F)return;const e=(now-F.t0)/1000;
+  if(e>FL_D+FL_HEAD){delete ghFl[id];return;}
+  o.ws=0;o.sg=null;o.sl=0;o.moving=false;o.run=false;
+  if(e<FL_D){const k=e/FL_D,q=Math.floor(k*6.99)%4;o.x=F.fx+(F.tx-F.fx)*k;o.y=F.fy+(F.ty-F.fy)*k-Math.sin(Math.PI*k)*46;o.fl=F.dir>0?q:(4-q)%4;o.dir=F.dir;
+    if(Math.random()<.3)spawn({kind:'puff',x:o.x,y:o.y-10,vy:-2,life:.3});return;}
+  o.x=F.tx;o.y=F.ty;
+  if(!F.landed){F.landed=true;if(isWater(F.tx,F.ty)){splash(F.tx,F.ty-6,22);delete ghFl[id];return;}try{Sfx.sit(.5);}catch(err){}for(let i=0;i<8;i++)spawn({kind:'puff',x:F.tx+(Math.random()*14-7),y:F.ty-1,vy:-6,life:.45});}
+  o.fl=4;}
+window.__flingMe=ax=>startFling(ax);   // tests: fly off as if thrown from ax
+window.__ghFl=id=>{id=id||Object.keys(ghFl)[0];const F=ghFl[id];return F?{pred:F.pred,landed:F.landed,t:(performance.now()-F.t0)/1000,tx:F.tx,ty:F.ty}:null;};
 function updateFling(dt){const F=fling;
   if(F.ph==='fly'){F.t+=dt/F.d;const k=Math.min(1,F.t);av.x=F.fx+(F.tx-F.fx)*k;av.y=F.fy+(F.ty-F.fy)*k;av.kh=Math.sin(Math.PI*k)*46;av.moving=false;av.dir=F.dir;av.back=false;
     if(Math.random()<.4)spawn({kind:'puff',x:av.x,y:av.y-av.kh-10,vy:-2,life:.3});

@@ -2249,3 +2249,29 @@ def invite(pw, chk, device):
 JOURNEYS += [
     ("D invite", invite, DESKTOP),
 ]
+
+
+def seesaw_two(pw, chk, device):
+    # Sisi (10 Dec 2026): flung off the seesaw, the flight and the head landing weren't in sync on the other screen.
+    # Now every screen plays it from the start and end the flung player sends once.
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre&g=" + SISI); b.wait_for_timeout(4500)
+        seen = wait_text_fn(a, lambda: a.evaluate("()=>document.querySelector('#live').innerText").find("2 here") >= 0, 8000)
+        chk("André is in Sisi's garden with her", seen, a.evaluate("()=>document.querySelector('#live').innerText"))
+        b.evaluate("()=>window.__flingMe(160)")
+        fly = wait_text_fn(a, lambda: a.evaluate("()=>window.__ghFl()") is not None, 3000)
+        chk("on Sisi's screen André flies off right away", fly, str(a.evaluate("()=>window.__ghFl()")))
+        a.wait_for_timeout(1400)
+        f = a.evaluate("()=>window.__ghFl()") or {}
+        chk("he lands on his head at the same spot as on his own screen", f.get("landed") is True and b.evaluate("()=>window.__fling()") == "head", f"{f} / {b.evaluate('()=>window.__fling()')}")
+        a.wait_for_timeout(2200)
+        chk("then he stands up again, on both screens", a.evaluate("()=>window.__ghFl()") is None and b.evaluate("()=>window.__fling()") is None)
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D seesaw two", seesaw_two, DESKTOP),
+]

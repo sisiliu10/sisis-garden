@@ -8811,7 +8811,7 @@ function myVel(now){const x=av.x,y=av.y-(av.kh||0);if(velPX===null||now-velT>250
 function sendPresence(now){
   myVel(now);
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,cs:scene==='house'&&hroom===5&&cSeat!==null?cSeat+1:0,dn:scene==='house'&&hroom===2&&aDance?1:0,bo:scene==='house'&&hroom===2&&inBooth?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0,vn:scene==='house'&&hroom===4&&wdSw&&wdSw.ph!=='reach'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,fg:scene==='garden'&&fling?[fling.n,Math.round(fling.fx),Math.round(fling.fy),Math.round(fling.tx),Math.round(fling.ty),fling.dir]:0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,cs:scene==='house'&&hroom===5&&cSeat!==null?cSeat+1:0,dn:scene==='house'&&hroom===2&&aDance?1:0,bo:scene==='house'&&hroom===2&&inBooth?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0,vn:scene==='house'&&hroom===4&&wdSw&&wdSw.ph!=='reach'?1:0};
   {const r=foRun();st.fo=r?[r.end,r.d,r.end?0:Math.round(r.left),r.up?1:0]:null;} // the focus timer: only times, never what you work on
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
@@ -8864,6 +8864,8 @@ function livePeers(){
     if(gh.pxx!==undefined&&Math.abs(gh.x-gh.pxx)>.02)gh.dir=gh.x>gh.pxx?1:-1;else if(gh.pxx===undefined&&Math.abs(tx-gh.x)>.6)gh.dir=tx>gh.x?1:-1;gh.pxx=gh.x;
     const apq=Array.isArray(q.ap)&&q.ap.length===4&&q.ap.slice(0,2).every(v=>typeof v==='number')?[clamp(q.ap[0],-OX+14,CW+OX-14),clamp(q.ap[1],0,600),q.ap[2],q.ap[3]]:null;
     out.push({hr:(q.hr===1||q.hr===2||q.hr===3||q.hr===4||q.hr===5)&&q.s==='h'?q.hr:0,hm:q.hm===1&&q.s==='g'?1:0,ic:Array.isArray(q.ic)&&q.ic.length===2&&Number.isInteger(q.ic[0])&&q.ic[0]>=0&&q.ic[0]<=4&&Number.isInteger(q.ic[1])&&q.ic[1]>=0&&q.ic[1]<=2&&q.s==='g'?q.ic.slice():null,tn:q.tn===1&&q.hr===3&&q.s==='h'?1:0,vn:q.vn===1&&q.hr===4&&q.s==='h'?1:0,ks:(q.ks===1||q.ks===2)&&q.hr===1&&q.s==='h'?q.ks:0,as:(q.as===1||q.as===2||q.as===3)&&q.hr===2&&q.s==='h'?q.as:0,cs:Number.isInteger(q.cs)&&q.cs>=1&&q.cs<=(typeof CF_SEATS!=='undefined'?CF_SEATS.length:18)&&q.hr===5&&q.s==='h'?q.cs:0,dn:q.dn===1&&q.hr===2&&q.s==='h'?1:0,bo:q.bo===1&&q.hr===2&&q.s==='h'?1:0,bb:Number.isInteger(q.bb)&&q.bb>=1&&q.bb<=9&&q.s==='g'?q.bb:0,cf:Array.isArray(q.cf)&&q.cf.length===2&&(q.cf[0]===0||q.cf[0]===1)&&Number.isInteger(q.cf[1])&&q.cf[1]>=0&&q.cf[1]<=4&&q.s==='g'?q.cf.slice():null,fi:Array.isArray(q.fi)&&q.fi.length>=4&&q.fi.length<=5&&q.fi.every(v=>Number.isFinite(v))?q.fi.slice(0,5):null,pl:typeof q.pl==='string'&&q.pl?q.pl.slice(0,64):null,ap:apq,nap:q.nap===1&&q.s==='h'?1:0,dk:q.dk===1&&q.s==='h'?1:0,fo:Array.isArray(q.fo)&&q.fo.length>=3&&q.fo.length<=4&&q.fo.every(v=>typeof v==='number'&&isFinite(v))?q.fo:null,sl:q.sl===1||q.sl===2?q.sl:0,fl:Number.isInteger(q.fl)&&q.fl>=1&&q.fl<=4&&q.s==='g'?q.fl:0,cr:Number.isInteger(q.cr)&&q.cr>=1&&q.cr<=32&&q.s==='g'?q.cr:0,ride:!!q.al,sg:sgq,ws:Array.isArray(q.ws)&&q.ws.length===3&&(q.ws[0]===0||q.ws[0]===1)&&Number.isInteger(q.ws[1])&&(q.ws[2]===0||q.ws[2]===1)&&q.s==='g'?q.ws.slice():null,say:gh.sayUntil>now?gh.sayT:'',typing:!!q.ty&&!(gh.sayUntil>now),id:p.peer,by:p.by,u:peerUid(p),x:gh.x,y:gh.y,scene:q.s==='h'?'house':q.s==='i'?'island':q.s==='t'?'thought':q.s==='r'?'group':'garden',gr:q.gr===1?'out':'in',back:!!q.b,moving:!!q.m||now-(gh.mvT||0)<150,run:!!q.r,swim:!!q.sw,water:!!q.w,name:cleanText(str(q.n,14))||'Friend',look:cleanLook(q.l),pt:typeof q.pt==='string'&&/^[gmfhw]$/.test(q.pt)?q.pt:'',cu:Number.isInteger(q.cu)&&q.cu>=1&&q.cu<=CF_MENU.length&&q.hr===5&&q.s==='h'?q.cu:0,gf:Array.isArray(q.gf)&&q.gf.length===3&&typeof q.gf[0]==='string'&&q.gf[0].length<=64&&Number.isInteger(q.gf[1])&&q.gf[1]>=1&&q.gf[1]<=CF_MENU.length&&Number.isInteger(q.gf[2])&&q.hr===5&&q.s==='h'?q.gf.slice():null});
+    {const fg=q.s==='g'&&Array.isArray(q.fg)&&q.fg.length===6&&q.fg.every(v=>typeof v==='number'&&Number.isFinite(v))?[q.fg[0],clamp(q.fg[1],-OX,CW+OX),clamp(q.fg[2],0,600),clamp(q.fg[3],-OX,CW+OX),clamp(q.fg[4],0,600),q.fg[5]>0?1:-1]:null;
+      if(scene==='garden'&&q.s==='g')ghFlApply(out[out.length-1],p.peer,fg);}   // flung off the seesaw: played here, in step
   }
   return out;
 }
@@ -14137,7 +14139,7 @@ function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
-  if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);return;}
+  if(k==='fling'){for(let i=0;i<10;i++)spawn({kind:'spark',x:bx+(Math.random()*14-7),y:by-12-Math.random()*10,vy:-16,life:.6});try{Sfx.hop(.6);}catch(e){}if(toMe)startFling(ax);else if(toId&&fromMe&&scene==='garden'){const P=flingPath(bx,by,ax);P.n=-1;ghFlStart(toId,P,true);}return;}
   if(k==='hug'){heartBurst((ax+bx)/2,(ay+by)/2,9);if(fromMe||toMe)myHeartUntil=now+1800;}
   else if(k==='kiss'){for(let i=0;i<4;i++)spawn({kind:'heart',x:ax+(bx-ax)*.2,y:ay-20,vx:(bx-ax)*1.6+(Math.random()-.5)*8,vy:-6-Math.random()*6,life:.7+i*.12});setTimeout(()=>heartBurst(bx,by,5),450);if(fromMe||toMe)myHeartUntil=now+1500;}
   else if(k==='push'){for(let i=0;i<8;i++)spawn({kind:'puff',x:bx+(Math.random()*10-5),y:by-4-Math.random()*10,vy:-6,life:.45});
@@ -14157,11 +14159,34 @@ function updateKnock(dt){const K=knock;K.t+=dt/K.d;const k=Math.min(1,K.t);av.x=
 let fling=null;
 function startFling(ax){
   if(scene!=='garden')return;slide=null;if(riding)dismount();if(tramp)trampOff();
-  const dir=av.x<ax?-1:1;wsSeat=null;pendWs=null;lastPres='';knock=null;av.target=null;av.swim=false;
-  let dist=72,tx=av.x,ty=av.y+6;for(;dist>10;dist-=6){tx=clamp(av.x+dir*dist,-OX+8,CW+OX-8);ty=clamp(av.y+8,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
-  if(dist<=10){tx=av.x;ty=clamp(av.y+6,146,WORLD_H-6);}
-  fling={fx:av.x,fy:av.y,tx,ty,t:0,d:1.05,dir,ph:'fly',ht:0};try{Sfx.whee();}catch(e){}
+  wsSeat=null;pendWs=null;lastPres='';knock=null;av.target=null;av.swim=false;
+  const P=flingPath(av.x,av.y,ax);flN=(flN+1)%1000;
+  fling={fx:av.x,fy:av.y,tx:P.tx,ty:P.ty,t:0,d:FL_D,dir:P.dir,ph:'fly',ht:0,n:flN};try{Sfx.whee();}catch(e){}
 }
+// where a fling from (x,y), pushed from ax, lands: the same sum on every screen in the garden
+const FL_D=1.05,FL_HEAD=1.9;let flN=0;
+function flingPath(x,y,ax){const dir=x<ax?-1:1;
+  let dist=72,tx=x,ty=y+6;for(;dist>10;dist-=6){tx=clamp(x+dir*dist,-OX+8,CW+OX-8);ty=clamp(y+8,146,WORLD_H-6);if(isWater(tx,ty)||!blocked(tx,ty))break;}
+  if(dist<=10){tx=x;ty=clamp(y+6,146,WORLD_H-6);}
+  return {fx:x,fy:y,tx,ty,dir};}
+/* a friend flung off the seesaw (Sisi, 10 Dec 2026: "not in sync"): every screen plays the flight itself, the same arc,
+   turns and landing on the head with stars, from the start and end the flung player sends once (presence 'fg'); the
+   one who threw starts it the moment they throw, and the real numbers replace the guess when they come in */
+const ghFl={};
+function ghFlStart(id,P,pred){const e=ghFl[id],now=performance.now();
+  ghFl[id]={n:P.n,fx:P.fx,fy:P.fy,tx:P.tx,ty:P.ty,dir:P.dir,pred:!!pred,t0:e&&e.pred&&!pred&&now-e.t0<800?e.t0:now,landed:false};}
+function ghFlApply(o,id,fg){const now=performance.now();
+  if(fg&&(!ghFl[id]||ghFl[id].n!==fg[0]))ghFlStart(id,{n:fg[0],fx:fg[1],fy:fg[2],tx:fg[3],ty:fg[4],dir:fg[5]},false);
+  const F=ghFl[id];if(!F)return;const e=(now-F.t0)/1000;
+  if(e>FL_D+FL_HEAD){delete ghFl[id];return;}
+  o.ws=0;o.sg=null;o.sl=0;o.moving=false;o.run=false;
+  if(e<FL_D){const k=e/FL_D,q=Math.floor(k*6.99)%4;o.x=F.fx+(F.tx-F.fx)*k;o.y=F.fy+(F.ty-F.fy)*k-Math.sin(Math.PI*k)*46;o.fl=F.dir>0?q:(4-q)%4;o.dir=F.dir;
+    if(Math.random()<.3)spawn({kind:'puff',x:o.x,y:o.y-10,vy:-2,life:.3});return;}
+  o.x=F.tx;o.y=F.ty;
+  if(!F.landed){F.landed=true;if(isWater(F.tx,F.ty)){splash(F.tx,F.ty-6,22);delete ghFl[id];return;}try{Sfx.sit(.5);}catch(err){}for(let i=0;i<8;i++)spawn({kind:'puff',x:F.tx+(Math.random()*14-7),y:F.ty-1,vy:-6,life:.45});}
+  o.fl=4;}
+window.__flingMe=ax=>startFling(ax);   // tests: fly off as if thrown from ax
+window.__ghFl=id=>{id=id||Object.keys(ghFl)[0];const F=ghFl[id];return F?{pred:F.pred,landed:F.landed,t:(performance.now()-F.t0)/1000,tx:F.tx,ty:F.ty}:null;};
 function updateFling(dt){const F=fling;
   if(F.ph==='fly'){F.t+=dt/F.d;const k=Math.min(1,F.t);av.x=F.fx+(F.tx-F.fx)*k;av.y=F.fy+(F.ty-F.fy)*k;av.kh=Math.sin(Math.PI*k)*46;av.moving=false;av.dir=F.dir;av.back=false;
     if(Math.random()<.4)spawn({kind:'puff',x:av.x,y:av.y-av.kh-10,vy:-2,life:.3});
@@ -20426,7 +20451,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796943336"></script>
+<script src="config.js?v=1796943615"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20591,7 +20616,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 23:55';
+  const BUILD = '11.12. 00:00';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21413,7 +21438,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 23:55';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 00:00';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

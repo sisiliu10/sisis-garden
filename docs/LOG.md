@@ -1677,3 +1677,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   blocked people never. Vera: no ship twice (button not in the picture, card plain, "Not now" too small, then the button's
   web blue), fixed with an avatar sticker and paper buttons; ship. Offline friends get nothing (no push or email: that
   would be a new service, Sisi's call).
+- 11 Dec 00:10 Sisi: flung off the seesaw, the flight and the head landing weren't in sync on the other screen (others only
+  saw the flung player's 10-per-second position, with the height folded into y). Now the flung player sends start, end and
+  direction once (presence 'fg'), every screen in the garden plays the same arc, turns, head landing with stars and
+  getting up (`ghFlApply` in 10-play.js, `flingPath` shared); the thrower starts it the moment they throw. Journey
+  "seesaw two" (two tabs).
