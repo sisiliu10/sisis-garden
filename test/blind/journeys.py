@@ -1455,7 +1455,7 @@ def password_login(pw, chk, device):
         em = pg.get_by_placeholder("your@email.com")
         chk("the login screen is one email field and one button", wait_seen(pg, em, 8000) and pg.locator("#gate input[type=password]").count() == 0
             and seen(c.btn("Email me a code")) and pg.locator("#gForm button").count() == 1)
-        chk("it says plainly: a code, no password needed", "no password needed" in pg.locator("#gMsg").inner_text().lower())
+        chk("it says plainly: your email, a code (no password line: Sisi, 10 Dec)", "send you a code" in pg.locator("#gMsg").inner_text().lower() and "password" not in pg.locator("#gMsg").inner_text().lower())
         banner = pg.locator("#gCount")
         chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "can't wait to meet you" in banner.inner_text().lower().replace("\u2019", "'").replace("\u00a0", " ") and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
         em.fill("lia@x"); c.press(c.btn("Email me a code"))
@@ -1465,7 +1465,7 @@ def password_login(pw, chk, device):
         chk("the email address stands on its own line", seen(addr) and addr.inner_text().strip() == "lia@x")
         chk("the text is left-aligned", pg.evaluate("()=>getComputedStyle(document.getElementById('gMsg')).textAlign") in ("left", "start"))
         c.press(pg.locator("#gBack"))
-        chk("'Use another email' goes back to the one field", wait_seen(pg, em, 3000) and "no password needed" in pg.locator("#gMsg").inner_text().lower())
+        chk("'Use another email' goes back to the one field", wait_seen(pg, em, 3000) and "send you a code" in pg.locator("#gMsg").inner_text().lower())
         em.fill("noa@x"); em.press("Enter")
         chk("Enter in the email field sends the code too", wait_seen(pg, tok, 4000))
     finally:

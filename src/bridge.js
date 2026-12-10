@@ -3,7 +3,7 @@
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const GATE_HI = 'Type your email and we send you a code. No password needed.';
+  const GATE_HI = 'Type your email and we send you a code.';
   const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
