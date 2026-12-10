@@ -1463,7 +1463,7 @@ def password_login(pw, chk, device):
         chk("the code step asks for a 6-digit code", wait_seen(pg, tok, 4000) and pg.evaluate("()=>!!window.__otp"))
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own line", seen(addr) and addr.inner_text().strip() == "lia@x")
-        chk("the text is left-aligned", pg.evaluate("()=>getComputedStyle(document.getElementById('gMsg')).textAlign") in ("left", "start"))
+        chk("the text is centred (Sisi, 10 Dec 2026)", pg.evaluate("()=>getComputedStyle(document.getElementById('gMsg')).textAlign") == "center")
         c.press(pg.locator("#gBack"))
         chk("'Use another email' goes back to the one field", wait_seen(pg, em, 3000) and "send you a code" in pg.locator("#gMsg").inner_text().lower())
         em.fill("noa@x"); em.press("Enter")
