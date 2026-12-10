@@ -1577,6 +1577,10 @@ def signals(pw, chk, device):
         chk("one tap is your vote: it goes out with the round and the choice", pg.evaluate("()=>window.__votes||[]") == [["r1", "cinema"]], str(pg.evaluate("()=>window.__votes||[]")))
         t = pg.locator("#voteBox").inner_text()
         chk("after voting everyone's share shows (and you can't vote twice)", "%" in t and opts.nth(0).is_disabled(), t)
+        pl = lambda: pg.evaluate("()=>window.__plSent||[]")
+        chk("after 5 seconds in the garden the place 'garden' is counted once for today", wait_text_fn(pg, lambda: "garden" in pl(), 15000) and pl().count("garden") == 1, str(pl()))
+        pg.evaluate("()=>window.__scene('cafe')")
+        chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group"}, str(pl()))
         sent = set(fn())
         chk("only known step names are sent, nothing else", sent <= {"open","name","move","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
     finally:

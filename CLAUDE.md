@@ -201,6 +201,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 5. Commit messages in German, describing what changed for the player.
 
 ## Design rules (from Sisi, keep them)
+- NO NEW PLACES (Sisi, 10 Dec 2026). Three core places get finished first: the garden, Café Ida and the forest. No new room,
+  island, scene or area, and no new big feature in a side place (arcade, booth, treehouse, kitchen, islands, group gardens),
+  until Sisi lifts this. Side places only get fixes. What hardly anyone uses moves behind the map or out, decided by Sisi
+  from the place counts (`plTick` in `12-portal.js`, kind 'pl' in `functions/play`, "Places" on admin.html). Direction: the
+  loop in the concept doc "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships, shape).
 - All game text is in English (UI, quiz bank, thought experiments, AI prompts). Commit messages stay German.
 - HUD (Sisi, 8 Dec 2026): the top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers like the map, no boxes
   (`HUD_ART` in `12-polish.js`, class `.hst`; tests find them by their aria-label, e.g. "Help"); the bottom row too: Home is a

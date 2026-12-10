@@ -19560,8 +19560,33 @@ setInterval(()=>{
     try{if(wallet().n>0||wallet().v>0)fnStep('coin');}catch(e){}
     try{if(Object.values((myFish()||{}).c||{}).some(v=>v>0))fnStep('fish');}catch(e){}
   }
+  plTick();
   portalTick();
 },1000);
+
+/* ---------- which places get used (Sisi, 10 Dec 2026: "keine neuen Orte mehr", three core places; what hardly anyone
+   uses goes behind the map or out, and for that we need the numbers). Every player, new or not, sends each place once a
+   day when they first spend 5 seconds there: only the place's name, web or portal, phone or computer. No id, no name.
+   The `play` function counts players per place per day; admin.html and ?stats=1 show it. ---------- */
+const PL_KEYS=['garden','visit','home','kitchen','arcade','booth','treehouse','forest','cafe','desk','island','thought','group'];
+function plWhere(){
+  if(scene==='garden')return visiting&&visiting.id!==OWNER_ID?'visit':'garden';   // new players start in the keeper's garden: that counts as the garden
+  if(scene==='island'||scene==='thought'||scene==='group')return scene;
+  if(scene!=='house')return '';
+  if(hroom===2)return typeof inBooth!=='undefined'&&inBooth?'booth':'arcade';
+  if(hroom===0&&typeof deskSit!=='undefined'&&deskSit)return 'desk';
+  return ['home','kitchen','arcade','treehouse','forest','cafe'][hroom]||'';
+}
+let plSt=null,plQ=[],plT=0,plAt='',plN=0;
+function plRead(){if(plSt&&plSt.day===fnDay())return plSt;try{const o=JSON.parse(localStorage.getItem('garden-pl')||'null');if(o&&o.day===fnDay()&&o.done)return plSt=o;}catch(e){}return plSt={day:fnDay(),done:{}};}
+function plSend(){plT=0;const s=plQ.splice(0);if(s.length&&window.__play&&window.__play.pl)window.__play.pl(s);}
+function plTick(){
+  const k=plWhere();if(k!==plAt){plAt=k;plN=0;}if(!k||!PL_KEYS.includes(k))return;
+  if(++plN<5)return;
+  const o=plRead();if(o.done[k])return;o.done[k]=1;try{localStorage.setItem('garden-pl',JSON.stringify(o));}catch(e){}
+  plQ.push(k);if(!plT)plT=setTimeout(plSend,4000);
+}
+addEventListener('pagehide',plSend);
 
 /* ---------- the portal ---------- */
 // panels that are a break from playing (the portal counts play time and shows ads only outside play)
@@ -20062,7 +20087,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796855529"></script>
+<script src="config.js?v=1796891063"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20138,7 +20163,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '09.12. 23:32';
+  const BUILD = '10.12. 09:24';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20947,7 +20972,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 09.12. 23:32';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 09:24';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -21060,6 +21085,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     };
     window.__play = {
       ev: steps => play({ kind: 'ev', s: (steps || []).slice(0, 20) }, true),
+      pl: places => play({ kind: 'pl', s: (places || []).slice(0, 20) }, true),
       vote: (id, o) => play({ kind: 'vote', id: String(id || '').slice(0, 12), o: String(o || '').slice(0, 12) }),
       idea: text => play({ kind: 'idea', text: String(text || '').slice(0, 300) }),
       async stats() { try { const r = await fetch(PLAY_URL + '?stats=1'); return r.ok ? await r.json() : null; } catch (e) { return null; } },

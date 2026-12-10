@@ -232,6 +232,9 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Status:** shipped 9 Dec. Vera: ship (first round).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- RULE (Sisi, 10 Dec 2026): no new places. Work goes to the three core places first: garden, Café Ida, forest. Items
+  for side places (kitchen, treehouse, arcade, islands) are fixes only and come after the core. Around 24 Dec: read the
+  "Places" counts on admin.html and propose to Sisi what moves behind the map or goes.
 - Treehouse (Vera's walk, 9 Dec): the empty plushie slots read as burnt blobs (draw them as faint outlines in light
   wood); the bed is flat without outline or shading (outline, headboard, a crescent on the blanket); the notches on the
   right wall look like a broken frame; nothing says "tree" (bark on the walls, a branch through a corner). Best: the
@@ -265,7 +268,7 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - Frozen pond in December: slide across the ice (friends see it). Impact 2, effort 2, no.
 - Desktop garden: at the start the view follows the avatar and the title "<name>'s Garden" is cut off at the top. Impact 2, effort 1, no.
 - Café Moss: the "Café Moss" banner covers Ida for the first seconds; idle lines from Ida without AI when you walk in (also while the function isn't deployed). Impact 2, effort 1, no.
-- Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"): go place by place (garden, cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
+- Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"; since 10 Dec garden, café and forest first): go place by place (garden, café, forest, then cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
 - Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.
 - Invite friends (referral) as decided above. Impact 3, effort 3, decided.
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).

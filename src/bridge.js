@@ -994,6 +994,7 @@
     };
     window.__play = {
       ev: steps => play({ kind: 'ev', s: (steps || []).slice(0, 20) }, true),
+      pl: places => play({ kind: 'pl', s: (places || []).slice(0, 20) }, true),
       vote: (id, o) => play({ kind: 'vote', id: String(id || '').slice(0, 12), o: String(o || '').slice(0, 12) }),
       idea: text => play({ kind: 'idea', text: String(text || '').slice(0, 300) }),
       async stats() { try { const r = await fetch(PLAY_URL + '?stats=1'); return r.ok ? await r.json() : null; } catch (e) { return null; } },

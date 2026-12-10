@@ -37,8 +37,33 @@ setInterval(()=>{
     try{if(wallet().n>0||wallet().v>0)fnStep('coin');}catch(e){}
     try{if(Object.values((myFish()||{}).c||{}).some(v=>v>0))fnStep('fish');}catch(e){}
   }
+  plTick();
   portalTick();
 },1000);
+
+/* ---------- which places get used (Sisi, 10 Dec 2026: "keine neuen Orte mehr", three core places; what hardly anyone
+   uses goes behind the map or out, and for that we need the numbers). Every player, new or not, sends each place once a
+   day when they first spend 5 seconds there: only the place's name, web or portal, phone or computer. No id, no name.
+   The `play` function counts players per place per day; admin.html and ?stats=1 show it. ---------- */
+const PL_KEYS=['garden','visit','home','kitchen','arcade','booth','treehouse','forest','cafe','desk','island','thought','group'];
+function plWhere(){
+  if(scene==='garden')return visiting&&visiting.id!==OWNER_ID?'visit':'garden';   // new players start in the keeper's garden: that counts as the garden
+  if(scene==='island'||scene==='thought'||scene==='group')return scene;
+  if(scene!=='house')return '';
+  if(hroom===2)return typeof inBooth!=='undefined'&&inBooth?'booth':'arcade';
+  if(hroom===0&&typeof deskSit!=='undefined'&&deskSit)return 'desk';
+  return ['home','kitchen','arcade','treehouse','forest','cafe'][hroom]||'';
+}
+let plSt=null,plQ=[],plT=0,plAt='',plN=0;
+function plRead(){if(plSt&&plSt.day===fnDay())return plSt;try{const o=JSON.parse(localStorage.getItem('garden-pl')||'null');if(o&&o.day===fnDay()&&o.done)return plSt=o;}catch(e){}return plSt={day:fnDay(),done:{}};}
+function plSend(){plT=0;const s=plQ.splice(0);if(s.length&&window.__play&&window.__play.pl)window.__play.pl(s);}
+function plTick(){
+  const k=plWhere();if(k!==plAt){plAt=k;plN=0;}if(!k||!PL_KEYS.includes(k))return;
+  if(++plN<5)return;
+  const o=plRead();if(o.done[k])return;o.done[k]=1;try{localStorage.setItem('garden-pl',JSON.stringify(o));}catch(e){}
+  plQ.push(k);if(!plT)plT=setTimeout(plSend,4000);
+}
+addEventListener('pagehide',plSend);
 
 /* ---------- the portal ---------- */
 // panels that are a break from playing (the portal counts play time and shows ads only outside play)

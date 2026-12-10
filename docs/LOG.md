@@ -1563,3 +1563,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   round for new players; three new play steps (first harvest, first delivery, first friendship); order of work and four open
   questions for Sisi. Nothing built yet: waiting for her answers. Not approved yet: metrics on admin.html, fewer places,
   friends in the café, look rules, tech.
+- 10 Dec Sisi approved point 2: no new places, three core places (garden, Café Ida, forest), side places only get fixes,
+  rarely used places go behind the map or out once we have numbers. Written into CLAUDE.md, SCOPE.md and the board.
+  New: every player sends each place once a day after 5 s there (only the place name, web/portal, phone/computer, no id),
+  kind 'pl' in `functions/play`, shown as "Places, last 14 days" on admin.html. The keeper's start garden counts as
+  'garden', a friend's as 'visit'. Needs Sisi's redeploy of `play`; until then the game's sends are refused (harmless).

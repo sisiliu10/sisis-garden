@@ -37,7 +37,7 @@ function channel(name,opts){const key=opts&&opts.config&&opts.config.presence&&o
   _close(){if(net){try{if(own)net.postMessage({t:'untrack',k:key});net.close();}catch(e){}net=null;}c.state='closed';},
   _sync(){fire('sync');}};return c;}
 // players' signals (the `play` function): recorded here instead of sent (funnel steps, votes, ideas)
-window.__play={ev:async s=>{(window.__fn=window.__fn||[]).push(...s);return{ok:true};},vote:async(id,o)=>{(window.__votes=window.__votes||[]).push([id,o]);return{ok:true};},
+window.__play={ev:async s=>{(window.__fn=window.__fn||[]).push(...s);return{ok:true};},pl:async s=>{(window.__plSent=window.__plSent||[]).push(...s);return{ok:true};},vote:async(id,o)=>{(window.__votes=window.__votes||[]).push([id,o]);return{ok:true};},
  idea:async t=>{(window.__ideasSent=window.__ideasSent||[]).push(t);return{ok:true};},stats:async()=>window.__playStats||null};
 window.supabase={createClient(){return{
  functions:{invoke:async(name,o)=>{(window.__ai=window.__ai||[]).push(o&&o.body);if(window.__aiDelay)await new Promise(r=>setTimeout(r,window.__aiDelay));if(window.__aiReply)return{data:window.__aiReply(o.body),error:null};return{data:null,error:{message:'no function'}};}},auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange(cb){window.__authCb=cb;return{data:{subscription:{unsubscribe(){}}}};},

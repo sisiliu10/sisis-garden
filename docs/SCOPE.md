@@ -12,10 +12,19 @@ alongside friends. Progress comes from showing up, not from pulling.
 3. Plants dry out when neglected; the garden shows what needs care.
 4. Visit friends' gardens (read-only) and meet live.
 
-## Around the core (exists, keep simple)
+## Three core places (Sisi, 10 Dec 2026)
+The garden, Café Ida and the forest. They get finished before anything else. No new places until Sisi says so.
+The loop that connects them is in the concept doc "Sisi's Garden: der Kreislauf" (grow and gather, bring to the café
+and the residents, relationships, shape garden and house; friends in every step). The project-watering loop above is
+the old core; it stays in the game until Sisi decides what plants mean now.
+
+## Around the core (exists, keep simple; only fixes, no new features)
 - Cottage: bookshelf, arcade, wardrobe, friend book, focus desk (timer; a session on a project waters it).
 - Idea Island with small islands: Thought Experiments, Economics.
 - Group gardens (only via invite link right now).
+- Kitchen, treehouse, arcade with photo booth, potions.
+- Which of these stay in front, move behind the map or go: Sisi decides from the "Places" counts on admin.html
+  (counted since 10 Dec 2026; give it about two weeks).
 
 ## Deliberately not (proposed, to confirm)
 - No lottery or gacha mechanics, no streak pressure that punishes.
@@ -24,7 +33,7 @@ alongside friends. Progress comes from showing up, not from pulling.
 
 ## When a new feature is worth adding
 - Someone other than Sisi asked for it, or used the nearest existing thing and hit a limit.
-- It strengthens the core loop (coming back to water) rather than adding a new place to visit.
+- It strengthens the core loop in one of the three core places rather than adding a new place to visit.
 
 ## Open questions
 - Where do group gardens get an entry point?

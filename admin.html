@@ -90,6 +90,8 @@
       <div class="sigh"><h2 class="rh">New players, last 14 days</h2><span class="sigtabs" id="sigTabs"></span></div>
       <div class="fun" id="fun"></div>
       <p class="note">How many new players reached each step (each player counts once per step, no names or ids). Orange marks the biggest drop.</p>
+      <h2 class="rh" style="margin-top:16px">Places, last 14 days</h2><div class="fun" id="places"></div>
+      <p class="note">Player-days per place: each player counts once a day in each place they spent at least 5 seconds in (counted since 10 Dec 2026). Percent of the garden.</p>
       <h2 class="rh" style="margin-top:16px">Vote: what should grow next?</h2><div class="fun" id="votes"></div>
       <h2 class="rh" style="margin-top:16px">Ideas from players</h2><div class="idl" id="ideas"></div>
     </div>
@@ -271,6 +273,8 @@
   // players' signals (the `play` function): new players per step, the vote, ideas (Sisi, 5 Dec 2026)
   const STEP_N = { open: 'Opened the game', name: 'Made an avatar', move: 'Walked', plant: 'Has a project', water: 'Watered', cottage: 'Went into the cottage', map: 'Opened the map',
     place: 'Visited a place', fish: 'Caught a fish', coin: 'Got a coin', min3: 'Played 3 minutes', min10: 'Played 10 minutes', min30: 'Played 30 minutes', d1: 'Came back the next day', back: 'Came back another day', d7: 'Back after a week' };
+  const PLACE_N = { garden: 'Own garden', visit: "A friend's garden", cafe: 'Café Ida', forest: 'Forest', home: 'Cottage', kitchen: 'Kitchen', treehouse: 'Treehouse',
+    arcade: 'Arcade', booth: 'Photo booth', desk: 'Focus desk', island: 'Idea Island', thought: 'Thought islands', group: 'Group gardens' };
   const VOTE_N = { pets: 'A pet for your garden', cinema: 'The cinema on the map', arcade: 'More arcade games', cook: 'Cooking what you grow' };
   let sigTab = 'all', sigData = null;
   function bars(box, rows, top, mark, pctAll) {
@@ -292,6 +296,10 @@
     const steps = (sigData.steps || Object.keys(STEP_N)).filter(s => s in STEP_N), top = tot.open || 0, rows = steps.map(s => [STEP_N[s], tot[s] || 0]);
     let mark = -1, worst = 0; rows.forEach((r, i) => { if (i && i < 8) { const d = rows[i - 1][1] - r[1]; if (d > worst) { worst = d; mark = i; } } });
     bars($('fun'), rows, top, mark);
+    const pt = {}; Object.values(sigData.places || {}).forEach(dd => Object.entries(dd).forEach(([p, byD]) => { if (sigTab !== 'all' && p !== sigTab) return;
+      Object.values(byD).forEach(st => Object.entries(st).forEach(([s, n]) => { pt[s] = (pt[s] || 0) + (Number(n) || 0); })); }));
+    const pr = Object.keys(PLACE_N).map(k => [PLACE_N[k], pt[k] || 0]).sort((a, b) => b[1] - a[1]);
+    bars($('places'), pr, pt.garden || Math.max(1, ...pr.map(r => r[1])), -1, true);
     const v = (sigData.votes || {}).r1 || {}, vs = Object.keys(VOTE_N).map(k => [VOTE_N[k], Number(v[k]) || 0]), vt = vs.reduce((a, r) => a + r[1], 0);
     bars($('votes'), vs, vt, -1, true);
   }
