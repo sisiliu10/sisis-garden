@@ -1068,7 +1068,8 @@
     const M = ['.kkkkk.', 'k.....k', 'k..kk.k', 'k.k.k.k', 'k.k.k.k', 'k..kkk.', 'k......', '.kkkk..'], c = document.createElement('canvas');
     c.width = 7; c.height = 8; const x = c.getContext('2d'); x.fillStyle = '#2a2430';
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'k') x.fillRect(i, j, 1, 1); }));
-    c.className = 'gat'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '@'); return c;
+    c.className = 'gat'; c.setAttribute('aria-hidden', 'true');
+    const f = document.createDocumentFragment(); f.append(c, Object.assign(document.createElement('span'), { className: 'gatt', textContent: '@' })); return f;   // the real @ stays in the text (copying, screen readers)
   }
   function gChip(email) {
     const c = Object.assign(document.createElement('span'), { className: 'gmail gchip' }), i = email.lastIndexOf('@');

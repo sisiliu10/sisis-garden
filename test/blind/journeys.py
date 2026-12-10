@@ -1463,7 +1463,7 @@ def password_login(pw, chk, device):
         chk("the code step: 'Check your email' and six boxes for the code", wait_seen(pg, tok, 4000) and pg.evaluate("()=>!!window.__otp")
             and pg.locator("#gBoxes .gbx").count() == 6 and seen(pg.get_by_text("Check your email")))
         addr = pg.locator("#gMsg .gmail")
-        chk("the email address stands on its own paper chip", seen(addr) and addr.inner_text().strip() == "lia@x")
+        chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
         pg.keyboard.type("12")
         chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""))
         chk("the text is centred (Sisi, 10 Dec 2026)", pg.evaluate("()=>getComputedStyle(document.getElementById('gMsg')).textAlign") == "center")

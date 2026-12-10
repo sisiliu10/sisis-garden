@@ -20159,11 +20159,11 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gbx.on{background:#fff8e6;box-shadow:inset 0 -4px 0 #4a8fd4}
 #gate #gBoxes #gTok{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:16px;letter-spacing:0;color:transparent;caret-color:transparent;background:none}
 .gnote{margin:8px 0 0;font-size:13px;line-height:1.4;color:#6b5f70;text-wrap:balance}.gnote #gResend{font-size:13px;color:#2a2430;margin:0}#gResend.off{color:#8b8490;text-decoration:none}
-#gCode #gBack{font-size:13px;margin-top:0}#gMsg .gat{width:14px;height:16px;image-rendering:pixelated;vertical-align:-3px;margin:0 2px}.gnote .gn1,.gnote #gNoteT,.gnote .gn3{display:block}#gCount .gl{display:block;white-space:nowrap}#gMsg.one{white-space:nowrap}
+#gCode #gBack{font-size:13px;margin-top:0}#gMsg .gat{width:14px;height:16px;image-rendering:pixelated;vertical-align:-3px;margin:0 2px}#gMsg .gatt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gnote .gn1,.gnote #gNoteT,.gnote .gn3{display:block}#gCount .gl{display:block;white-space:nowrap}#gMsg.one{white-space:nowrap}
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796912428"></script>
+<script src="config.js?v=1796912483"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20328,7 +20328,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 15:20';
+  const BUILD = '10.12. 15:21';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21139,7 +21139,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:20';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:21';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -21235,7 +21235,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const M = ['.kkkkk.', 'k.....k', 'k..kk.k', 'k.k.k.k', 'k.k.k.k', 'k..kkk.', 'k......', '.kkkk..'], c = document.createElement('canvas');
     c.width = 7; c.height = 8; const x = c.getContext('2d'); x.fillStyle = '#2a2430';
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'k') x.fillRect(i, j, 1, 1); }));
-    c.className = 'gat'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '@'); return c;
+    c.className = 'gat'; c.setAttribute('aria-hidden', 'true');
+    const f = document.createDocumentFragment(); f.append(c, Object.assign(document.createElement('span'), { className: 'gatt', textContent: '@' })); return f;   // the real @ stays in the text (copying, screen readers)
   }
   function gChip(email) {
     const c = Object.assign(document.createElement('span'), { className: 'gmail gchip' }), i = email.lastIndexOf('@');
