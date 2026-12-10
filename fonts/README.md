@@ -4,3 +4,7 @@ The game's pixel font (Pixelify Sans) draws 2 and 5 almost like an S, so every n
 pixelify-sans-latin-*.woff2 and silkscreen-latin-400-normal.woff2: Pixelify Sans (Stefie Justprince) and Silkscreen
 (Jason Kottke), both SIL Open Font License 1.1 (OFL-*.txt), from the @fontsource npm packages. Both the web version and
 the CrazyGames build load these files from the game's own site (since 7 Dec 2026), no font server.
+
+Changed on 11 Dec 2026 (allowed by the OFL, no Reserved Font Name is declared): in all four Pixelify Sans weights the
+capital C is opened further on its right side (the gap was 34-80 of 1000 units, now about a quarter of the letter's
+height), because "Café" read as "Oafé" (Vera). Nothing else in the files changed.

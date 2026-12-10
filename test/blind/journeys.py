@@ -1838,16 +1838,19 @@ def cafe_menu(pw, chk, device):
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
         chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
-        vis = lambda: [t.strip().split("\n")[0] for t in pg.locator("#cfmM .cfmi:visible").all_inner_texts()]
-        chk("it opens on the coffee tab: espresso first, a large cappuccino, a flat white", vis()[:2] == ["Espresso", "Espresso doppio"] and "Flat white" in vis() and "Cappuccino, large" in vis(), str(vis()))
-        tabs = [t.strip() for t in pg.locator("#cfmM .cfmtab").all_inner_texts()]
-        chk("six tabs: coffee, tea and milk, cold, pâtisserie, breakfast, sandwiches", tabs == ["Coffee", "Tea and milk", "Cold", "Pâtisserie", "Breakfast", "Sandwiches"], str(tabs))
-        chk("the whole card: over fifty things, each with its own little picture and a price", pg.locator("#cfmM .cfmi").count() >= 50 and pg.locator("#cfmM .cfmi canvas").count() == pg.locator("#cfmM .cfmi").count()
+        vis = lambda: pg.evaluate("()=>[...document.querySelectorAll('#cfmM .cfmi')].filter(b=>b.offsetParent).map(b=>b.dataset.k)")
+        chk("it opens on the first page: Café, espresso first, then a doppio; a large cappuccino and a flat white", vis()[:2] == ["espresso", "espresso doppio"] and "flat white" in vis() and "large cappuccino" in vis(), str(vis()))
+        chk("a printed card: the name on the left, the price on the right, no pictures or boxes", pg.locator("#cfmM .cfmi").count() >= 50 and pg.locator("#cfmM .cfmi canvas").count() == 0
             and all(t.strip().isdigit() for t in pg.locator("#cfmM .cfmc").all_inner_texts()))
-        c.press(pg.locator("#cfmM .cfmtab", has_text="Pâtisserie"))
-        chk("the pâtisserie tab shows the pastries and the house cake", wait_text_fn(pg, lambda: "Croissant" in vis() and "Mukatz au chocolat" in vis() and "Espresso" not in vis(), 3000), str(vis()))
-        chk("the menu fits the screen (the list scrolls, nothing cut off sideways)", pg.evaluate("()=>{const p=document.querySelector('#cfmM .cfmp').getBoundingClientRect();return p.right<=innerWidth+1&&p.bottom<=innerHeight+1&&p.left>=-1}"))
-        c.press(pg.locator("#cfmM .cfmtab", has_text="Coffee"))
+        chk("sections with headings: Café, Tea and milk on the first page", pg.evaluate("()=>[...document.querySelectorAll('#cfmM .cfmsec h3')].filter(h=>h.offsetParent).map(h=>h.textContent).slice(0,2).join('|')") == "Café|Tea and milk")
+        wide = pg.evaluate("()=>innerWidth>=720")
+        if not wide:
+            c.press(pg.locator("#cfmM .cfmnext"))
+        chk(("on a computer the card lies open: the pastries are on the right" if wide else "leaf on: the pâtisserie page with the house cake"), wait_text_fn(pg, lambda: "croissant" in vis() and "mukatz au chocolat" in vis(), 3000), str(vis()))
+        chk("the page number says where you are", pg.locator("#cfmPn").inner_text() == ("1 / 2" if wide else "2 / 4"), pg.locator("#cfmPn").inner_text())
+        chk("the menu fits the screen", pg.evaluate("()=>{const p=document.querySelector('#cfmM .cfmp').getBoundingClientRect();return p.right<=innerWidth+1&&p.bottom<=innerHeight+1&&p.left>=-1}"))
+        if not wide:
+            c.press(pg.locator("#cfmM .cfmprev"))
         pg.evaluate("()=>window.__cafeCoins(1)")
         c.press(pg.locator("#cfmM .cfmi[data-k='espresso']"))
         chk("without enough coins Ida tells you the price, nothing is made", wait_text_fn(pg, lambda: "2 coins" in (pg.evaluate("()=>window.__cafe().say") or ""), 3000)
@@ -1869,7 +1872,7 @@ def cafe_gift(pw, chk, device):
         chk("Marta sits in the café in the afternoon", any(r["k"] == "marta" and r["place"] == "cafe" for r in pg.evaluate("()=>window.__town()")))
         pg.evaluate("()=>window.__cafeCoins(10)")
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); wait_seen(pg, pg.locator('#cfmM .cfmi').first, 9000)
-        c.press(pg.locator("#cfmM .cfmtab", has_text="Pâtisserie"))
+        if not pg.evaluate("()=>!!document.querySelector(\"#cfmM .cfmi[data-k='pain au chocolat']\").offsetParent"): c.press(pg.locator("#cfmM .cfmnext"))
         c.press(pg.locator("#cfmM .cfmi[data-k='pain au chocolat']"))
         chk("the treat is in your hands", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") == "pain au chocolat", 9000))
         c.point(*pg.evaluate("()=>window.__townSpot('marta')"))

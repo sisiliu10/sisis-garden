@@ -141,6 +141,7 @@ function migrate(s){
 /* ================= state ================= */
 const LKEY='sisis-garden-v2', LKEY1='sisis-garden-v1', MEKEY='garden-me';
 let loadFailed=false;
+let titleS=0;   // the garden title's scale (the café's name copies it)
 // false until the start has asked the server for the saved garden. Before that the game runs on this device's copy,
 // which can be older (something done on the phone meanwhile): changes then must not count as newer than the server's,
 // or the old copy would win and undo what happened elsewhere (that brought a composted plant back, Dec 2026)
@@ -444,6 +445,7 @@ function resize(){
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
   const dpr=realDpr(), fp=f=>Math.max(1,Math.round(f/8*S*dpr))/dpr+'px', ws=worldEl.style;
   ws.setProperty('--s',S); ws.setProperty('--b',Math.max(1,Math.round(S*dpr))/dpr+'px');
+  if(scene==='garden')titleS=S;   // the garden's title size, which the café's name copies (Sisi, 11 Dec 2026: the same size)
   ws.setProperty('--gl',fp(vw<=560?6.2:5.5)); ws.setProperty('--gt',fp(5.5)); ws.setProperty('--gs',fp(5)); ws.setProperty('--gh',fp(4.5));
   bg.width=BW; bg.height=TH; drawBG();
   g.imageSmoothingEnabled=false;

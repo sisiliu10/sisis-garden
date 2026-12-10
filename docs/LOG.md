@@ -1682,3 +1682,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   direction once (presence 'fg'), every screen in the garden plays the same arc, turns, head landing with stars and
   getting up (`ghFlApply` in 10-play.js, `flingPath` shared); the thrower starts it the moment they throw. Journey
   "seesaw two" (two tabs).
+- 11 Dec 00:30 Sisi: (1) the menu like the printed Dukatz card, leaf through it instead of boxes: done, a paper card with
+  sections and rules, name left, price right; phone 4 pages, computer open with 2 spreads. (2) "Sisi's Garden" and "Café
+  Mukatz" the same font size: the café's name now takes the garden title's size (`titleS`) and build, placed in the sky
+  above the roof. (3) chairs completely redesigned: Paris bistro rattan (honey frame with knots, horseshoe back, basket
+  weave in three colours inside, green on the terrace), stools unchanged. Vera: chairs no ship (deck-chair stripes, square
+  backs), title no ship ("Oafé": the font's C was nearly closed), fixed (round backs, basket weave, the C opened in all
+  four Pixelify files); all ship. Her later note: on phones "Mukatz" touches the hedge line.

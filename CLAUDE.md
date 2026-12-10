@@ -171,9 +171,12 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (arcade, island, a garden, its café or forest). Sent only over the live lobby (`garden-lobby`, broadcast 'inv', checked
   against `INV_PLACE` in bridge.js); the friend sees a card with your avatar, Go and Not now (`08-friendbook.js`). Only from
   mutual friends, never from blocked people, nothing stored, nothing sent outside the game. Journey "invite".
-- The menu (Sisi, 10 Dec 2026, a real pâtisserie-café card she photographed): `CF_MENU` in `03-cafe.js`, 58 things in six tabs
-  (`CF_TABS`), each with a shape from `CF_ART` and its own colours, a price in coins (the card's euros rounded), what you
-  hold (`h`). Brand names become plain names. Ida's prompt lists the menu (functions/agents). Keys are plain letters.
+- The menu (Sisi, 10 Dec 2026, a real pâtisserie-café card she photographed): `CF_MENU` in `03-cafe.js`, 58 things, a price in
+  coins (the card's euros rounded), what you hold (`h`). Since 11 Dec a printed card you leaf through (no pictures, no
+  boxes): sections (`CF_SECT`) with a rule, name left, price right; phone 4 pages (`CF_PAGES`, arrows, swipe, arrow keys),
+  a computer shows it open, two spreads. Chairs are Paris bistro rattan (`cf3RattanBack`, `CF3_WEAVE`), stools unchanged.
+  The café's name over the roof is as big as the garden's title (`titleS`). The capital C of Pixelify Sans is opened in
+  `fonts/` (see fonts/README.md). Brand names become plain names. Ida's prompt lists the menu (functions/agents). Keys are plain letters.
 - Living NPCs (Sisi, 10 Dec 2026, phase 1; plan doc "Living NPCs: Architektur und Phase 1"): `10-folk.js` holds Ida and the
   residents (FOLK); Ida has a day from the town clock (bake, serve, break at a table, walk, night: away = a note on the counter).
   What an inhabitant knows about a player lives in that player's private row `data/users/<uid>/npc/<who>` (v 2: mems, rel);

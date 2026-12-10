@@ -1626,31 +1626,6 @@ button.vegs:disabled{opacity:.45;cursor:default;background:none}
 .vegc .vsell{font-family:'Pixelify Sans',sans-serif;font-weight:600;margin-right:4px;padding:1px 6px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fffdf7}
 .vegc .vn{min-width:18px;width:auto}
 .vegn{font-size:13px;color:var(--muted);margin:10px 8px 0;text-align:left;line-height:18px}
-/* Ida's menu in Café Ida: a little chalkboard in a wooden frame (03-cafe.js) */
-#cfmM .panel.cfmp{width:min(440px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
-#cfmM h2.cfmh{display:block;margin:2px 0 2px;font-size:24px;font-weight:700;color:#efe9dc;letter-spacing:.5px}
-.cfmt{margin:10px 0 2px;font-size:14px;font-weight:600;color:#f4a7b9}
-.cfmt.eat{color:#e8b06a}
-.cfml{display:flex;flex-direction:column;overflow-y:auto;min-height:0;flex:0 0 auto;scrollbar-width:thin;scrollbar-color:#5a6a5e transparent}
-.cfms{margin:0 0 8px;font-size:13px;color:#b9c3b5}
-.cfmtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
-.cfmtab{font:inherit;font-size:14px;line-height:18px;padding:3px 7px;background:none;border:2px solid #5a6a5e;color:#efe9dc;cursor:pointer}
-.cfmtab.on{background:#efe9dc;border-color:#efe9dc;color:#2f3a32}
-.cfmtab:focus-visible{outline:2px solid #f4a7b9;outline-offset:1px}
-.cfmi[hidden]{display:none}
-.cfmnm{display:flex;flex-direction:column;line-height:18px}
-.cfmnm small{font-size:12px;line-height:15px;color:#b9c3b5}
-.cfmo{margin-top:0}
-.cfmmore{height:10px;margin:2px 0 4px;display:flex;justify-content:center;visibility:hidden}
-.cfmmore.on{visibility:visible}
-.cfmmore::before{content:'';width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #f2c94c}
-.cfmi{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;width:100%;background:none;border:0;padding:3px 6px;font:inherit;font-size:16px;color:#efe9dc;text-align:left;cursor:pointer}
-.cfmc{display:inline-flex;align-items:center;gap:5px;color:#f2c94c;font-size:15px;padding-right:2px}
-.cfmc::before{content:'';width:8px;height:8px;background:#f2c94c;box-shadow:inset -2px -2px 0 #a8781c}
-.cfmi:hover,.cfmi:focus-visible{background:#3c4a40;outline:none}
-.cfmp2{display:flex;justify-content:center;align-items:center;min-height:36px}
-.cfmn{margin:12px 0 0;font-size:14px;color:#efe9dc;line-height:18px}
-.cfmn.sm{margin-top:2px;font-size:12px;color:#b9c3b5}
 
 /* Café Ida: the HUD looks the same as everywhere else in the game (Sisi, 8 Dec 2026: the dark brown boxes didn't fit the rest) */
 
@@ -1710,9 +1685,8 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
-.title.cftitle{line-height:1;white-space:nowrap;color:#f6e7c8;text-shadow:1px 0 0 #8a5a36,-1px 0 0 #8a5a36,0 1px 0 #8a5a36,0 -1px 0 #8a5a36,0 calc(2px*var(--s)) 0 #8a5a36}   /* a warm brown rim: it reads on clouds and on the night sky */
-.title.cftitle .t1,.title.cftitle .t2{display:inline;font-size:calc(15px*var(--s));padding:0}
-.title.cftitle .t2{margin-left:.4em}
+.title.cftitle{white-space:nowrap;color:#f6e7c8;text-shadow:0 calc(2px*var(--s)) 0 #8a5a36}   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
+/* the same size and build as the garden's "Sisi's / Garden" (Sisi, 11 Dec 2026): it takes .title .t1/.t2 as they are */
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
 @media (max-width:560px){.hud.r{gap:16px}.frw{gap:16px}.hud.r{right:12px}}   /* more air between the stickers on a phone (Sisi, 9 Dec 2026) */
@@ -1751,3 +1725,34 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .invcard .invt{margin:0 0 10px;font-size:16px;line-height:20px;text-align:left}
 .invcard .inva{display:flex;gap:10px;align-items:center}
 .fbtn.fpaper{background:#fffdf7;color:#2a2430}   /* the quiet paper button: Invite, Not now (Vera) */
+
+/* the menu card of Café Mukatz (Sisi, 11 Dec 2026: like the printed card of a real pâtisserie-café, leaf through it) */
+#cfmM .panel.cfmp{width:min(380px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#f6ead2;color:#2a2430;border:3px solid #2a2430;box-shadow:6px 6px 0 #2a2430;padding:14px 16px 12px;box-sizing:border-box}
+#cfmM .panel.cfmp:has(.cfmpg.wide){width:min(720px,100%)}
+.cfmhd{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:0 0 10px}
+.cfmk{font-size:13px;letter-spacing:1px;text-transform:uppercase}
+#cfmM h2.cfmh{margin:0;font-size:30px;line-height:30px;font-weight:700;color:#2a2430}
+.cfmpg{overflow-y:auto;min-height:0;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#b5aa93 transparent}
+.cfmpg.wide{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cfmpage[hidden]{display:none}
+.cfmsec{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #2a2430;margin:12px 0 4px;padding-bottom:2px}
+.cfmpage .cfmsec:first-child{margin-top:0}
+.cfmsec h3{margin:0;font-size:15px;line-height:20px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.cfmcoin{font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.cfmi{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:3px 4px;margin:0 -4px;box-sizing:content-box;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cfmi:hover,.cfmi:focus-visible{background:#efe1c6;outline:none}
+.cfmnm{display:flex;flex-direction:column;font-size:14px;line-height:18px;text-transform:uppercase;letter-spacing:.3px}
+.cfmnm small{font-size:12px;line-height:15px;text-transform:none;letter-spacing:0;color:#6b5f70}
+.cfmc{font-size:14px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfmnav{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 2px}
+.cfmnav button{width:36px;height:30px;background:#fffdf7;border:2px solid #2a2430;box-shadow:2px 2px 0 #2a2430;cursor:pointer;position:relative}
+.cfmnav button::before{content:'';position:absolute;left:50%;top:50%;margin:-6px 0 0 -4px;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cfmnav .cfmprev::before{border-right:8px solid #2a2430}
+.cfmnav .cfmnext::before{border-left:8px solid #2a2430}
+.cfmnav button:disabled{opacity:.35;cursor:default}
+.cfmpn{font-size:14px;min-width:44px;text-align:center}
+.cfmn{margin:8px 0 0;font-size:13px;line-height:17px;text-align:center}
+.cfmn.sm{margin-top:2px;font-size:12px;color:#6b5f70}
+@media (prefers-reduced-motion:no-preference){.cfmpg.flipR{animation:cfmInR .16s steps(3)}.cfmpg.flipL{animation:cfmInL .16s steps(3)}}
+@keyframes cfmInR{from{transform:translateX(12px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes cfmInL{from{transform:translateX(-12px);opacity:.4}to{transform:none;opacity:1}}

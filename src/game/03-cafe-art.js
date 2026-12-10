@@ -72,25 +72,48 @@ function cf3FrontBench(){const {x0,x1,y}=CF_LONG,yb=y+12;
   X.globalAlpha=.2;R(x0+8,yb+7,x1-x0-10,2,'#3a2418');X.globalAlpha=1;
   [x0+8,x1-12].forEach(x=>{R(x,yb+1,4,7,CF_INK);R(x+1,yb+1,2,6,'#c0915e');});
   R(x0+4,yb-4,x1-x0-8,6,CF_INK);R(x0+5,yb-3,x1-x0-10,4,'#d8ae78');R(x0+5,yb-3,x1-x0-10,1,'#f0d0a0');R(x0+5,yb,x1-x0-10,1,'#b8885a');}
-// ---- a bentwood chair, wider (Sisi: "the chairs are extremely narrow"): a round steam-bent back with a ring, a cane seat ----
-const CF3_CH=['....kkkkkkk....','..kkwwwwwwwkk..','.kwwkkkkkkkwwk.','.kwk.......kwk.','.kwk..kkk..kwk.','.kwk.kwwwk.kwk.','.kwk.kw.wk.kwk.','.kwk.kwwwk.kwk.',
-  '.kwk..kkk..kwk.','.kwk.......kwk.','.kwk.......kwk.','.kwk.......kwk.','.kwk.......kwk.','.kwk.......kwk.','.kwk.......kwk.'];
+// ---- the chairs (Sisi, 11 Dec 2026: "redesign the chairs completely", Paris bistro rattan): a honey rattan frame with dark
+// nodes like bamboo, a horseshoe back, seat and back woven in two colours on the diagonal. Three weaves, mixed as in a
+// Paris café; the terrace has its own. One drawing for every view: facing you, from behind, the far side of the table.
+const CF3_RT={f:'#c99b5c',n:'#5a3420',h:'#dfa868'};
+const CF3_WEAVE=[['#f6ead2','#2f7590'],['#f6ead2','#c96f6f'],['#f6ead2','#3c8a3a']],CF3_WEAVE_OUT=['#f6ead2','#5f9a50'];
+// a woven panel: small two-pixel strands, every row shifted by one, like a real bistro weave (Vera: not deck-chair stripes)
+function cf3Weave(x,y,w,h,W){for(let j=0;j<h;j++)for(let i=0;i<w;i++)R(x+i,y+j,1,1,((i+j)>>1)%2&&(i+2*j)%4<3?W[1]:W[0]);}
+// a rattan post, one honey pixel wide, a dark node every few pixels
+function cf3Post(x,y,h,hi){for(let j=0;j<h;j++)R(x,y+j,1,1,(j%4===2)?CF3_RT.n:hi?CF3_RT.h:CF3_RT.f);}
+// the back: the horseshoe rail, the woven panel, the two posts down to the seat (rows: how many rows show)
+function cf3RattanBack(cx,y0,W,rows){const P=7,n=Math.min(rows,16);
+  // the horseshoe: a bent rail, round at the top, nodes where it bends
+  R(cx-3,y0,7,1,CF_INK);
+  R(cx-5,y0+1,2,1,CF_INK);R(cx-3,y0+1,7,1,CF3_RT.h);R(cx+4,y0+1,2,1,CF_INK);
+  R(cx-6,y0+2,1,1,CF_INK);R(cx-5,y0+2,2,1,CF3_RT.h);R(cx-3,y0+2,7,1,CF_INK);R(cx+4,y0+2,2,1,CF3_RT.f);R(cx+6,y0+2,1,1,CF_INK);
+  R(cx-7,y0+3,1,1,CF_INK);R(cx-6,y0+3,1,1,CF3_RT.n);R(cx-5,y0+3,2,1,CF_INK);R(cx+4,y0+3,2,1,CF_INK);R(cx+6,y0+3,1,1,CF3_RT.n);R(cx+7,y0+3,1,1,CF_INK);
+  cf3Weave(cx-3,y0+3,7,1,W);
+  for(let j=4;j<n;j++){R(cx-7,y0+j,1,1,CF_INK);R(cx+7,y0+j,1,1,CF_INK);
+    if(j<4+P-1){R(cx-5,y0+j,1,1,CF_INK);R(cx+5,y0+j,1,1,CF_INK);}
+    else if(j===4+P-1){R(cx-5,y0+j,11,1,CF_INK);}
+    else{R(cx-5,y0+j,1,1,CF_INK);R(cx+5,y0+j,1,1,CF_INK);}}
+  if(n>4){cf3Post(cx-6,y0+4,n-4,true);cf3Post(cx+6,y0+4,n-4,false);}
+  cf3Weave(cx-4,y0+4,9,Math.min(P-1,n-4),W);}
+function cf3WeaveOf(cx){return CF3_WEAVE[(((cx*7)>>3)%3+3)%3];}
 function cf3ChairBack(cx,y){X.globalAlpha=.2;R(cx-5,y,13,2,'#3a2418');X.globalAlpha=1;
-  CF3_CH.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='k')R(cx-7+i,y-25+j,1,1,CF_INK);else if(c==='w')R(cx-7+i,y-25+j,1,1,j<3&&i<8?'#d09858':'#b07440');}));
+  cf3RattanBack(cx,y-25,cf3WeaveOf(cx),15);
   if(cx===CF_LOVE[0]-23){R(cx-6,y-24,5,9,CF_INK);R(cx-5,y-23,3,8,'#c95a4a');R(cx-5,y-23,1,8,'#e07a68');R(cx-5,y-16,3,1,'#a8443a');}}   // a coat over this one
-function cf3SeatFront(cx,y){R(cx-8,y-11,17,5,CF_INK);for(let k=-7;k<=7;k++)R(cx+k,y-10,1,3,(k+cx)%2?'#e0be76':'#c8a05a');R(cx-7,y-10,15,1,'#f0d494');
-  R(cx-7,y-6,1,6,CF_INK);R(cx+7,y-6,1,6,CF_INK);R(cx-6,y-6,1,5,'#a8743e');R(cx+6,y-6,1,5,'#a8743e');R(cx-6,y-3,13,1,CF_INK);R(cx-5,y-3,11,1,'#a8743e');}
-// a chair pulled up to the long table, seen from behind: its back towards you; three of them, not quite matching
-function cf3ChairFromBehind(cx,y,k){const w=['#b07440','#8a5a36','#c08850'][k%3],hi=['#d09858','#a8744a','#dcaa6a'][k%3];
+// the seat facing you: woven top, a honey front rail with nodes, thin legs with a stretcher
+function cf3SeatFrontW(cx,y,W){R(cx-8,y-11,17,5,CF_INK);cf3Weave(cx-7,y-10,15,2,W);
+  R(cx-7,y-8,15,1,CF3_RT.f);R(cx-7,y-8,15,1,CF3_RT.h);R(cx-4,y-8,1,1,CF3_RT.n);R(cx+4,y-8,1,1,CF3_RT.n);
+  [cx-7,cx+6].forEach((x,i)=>{R(x,y-6,2,6,CF_INK);cf3Post(x+(i?0:1),y-6,5,!i);R(x+(i?0:1),y-6,1,1,CF3_RT.n);});R(cx-7,y-8,1,1,CF3_RT.n);R(cx+7,y-8,1,1,CF3_RT.n);   // knots where the legs meet the seat
+  R(cx-5,y-3,11,1,CF_INK);R(cx-5,y-3,11,1,CF3_RT.n);}
+function cf3SeatFront(cx,y){cf3SeatFrontW(cx,y,cf3WeaveOf(cx));}
+// a chair pulled up to the long table, seen from behind: its woven back towards you, the back legs, the seat's rim
+function cf3ChairFromBehind(cx,y,k){const W=CF3_WEAVE[k%3];
   X.globalAlpha=.2;R(cx-5,y,13,2,'#3a2418');X.globalAlpha=1;
-  [-6,5].forEach(d=>{R(cx+d,y-9,2,9,CF_INK);R(cx+d+(d<0?1:0),y-9,1,8,w);});   // the back legs
-  R(cx-7,y-11,15,3,CF_INK);R(cx-6,y-11,13,1,hi);R(cx-6,y-10,13,1,w);   // the seat's rim
-  CF3_CH.slice(0,9).forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='k')R(cx-7+i,y-20+j,1,1,CF_INK);else if(c==='w')R(cx-7+i,y-20+j,1,1,j<3&&i<8?hi:w);}));}   // the round back, towards you
+  [-6,5].forEach(d=>{R(cx+d,y-9,2,9,CF_INK);cf3Post(cx+d+(d<0?1:0),y-9,8,d<0);});   // the back legs
+  R(cx-7,y-11,15,3,CF_INK);R(cx-6,y-11,13,1,CF3_RT.h);R(cx-6,y-10,13,1,CF3_RT.f);   // the seat's rim
+  cf3RattanBack(cx,y-20,W,9);}
 function cf3Chair(cx,y){cf3ChairBack(cx,y);cf3SeatFront(cx,y);}
-// a chair on the far side of the long table, facing you: only its round back shows above the table top (ty: the table's far
-// edge); three of them, matching the three pushed in from the front (Sisi, 9 Dec 2026: "looks half-finished")
-function cf3ChairFar(cx,ty,k){const w=['#c08850','#b07440','#8a5a36'][k%3],hi=['#dcaa6a','#d09858','#a8744a'][k%3];
-  CF3_CH.slice(0,11).forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='k')R(cx-7+i,ty-10+j,1,1,CF_INK);else if(c==='w')R(cx-7+i,ty-10+j,1,1,j<3&&i<8?hi:w);}));}
+// a chair on the far side of the long table, facing you: only its back shows above the table top (ty: the table's far edge)
+function cf3ChairFar(cx,ty,k){cf3RattanBack(cx,ty-10,CF3_WEAVE[(k+1)%3],11);}
 // ---- a round café table, bigger: a white marble top with a soft shadow on its far side, a cast-iron foot ----
 function cf3RoundTop(x,y){X.globalAlpha=.22;ell(x+3,y+1,13,2,'#3a2418');X.globalAlpha=1;
   R(x-1,y-8,3,8,CF_INK);R(x,y-8,1,7,'#4a4a56');R(x-6,y-1,13,1,CF_INK);R(x-5,y-2,11,1,'#4a4a56');
