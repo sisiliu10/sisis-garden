@@ -1557,3 +1557,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   and in the yard the deckchairs with their table and the pond bench (seats nobody can reach).
 - 23:31 Sisi: "Katze weg". Mochi and her basket are gone from the café (drawing, blocking, the find). Six little things to
   find now; the count only counts finds that still exist. In Ida's story Mochi "stays at home now".
+- 10 Dec Sisi: "Denk von Grund auf darüber nach was optimiert werden kann", then approved point 1 (one loop that connects
+  everything). Concept doc "Sisi's Garden: der Kreislauf" (Claude Doc, https://claude.ai/artifact/CJY4RF692ACmYSsT9f3kA2):
+  grow and gather -> bring to café and residents -> relationships -> shape garden and house, friends in every step; a first
+  round for new players; three new play steps (first harvest, first delivery, first friendship); order of work and four open
+  questions for Sisi. Nothing built yet: waiting for her answers. Not approved yet: metrics on admin.html, fewer places,
+  friends in the café, look rules, tech.
