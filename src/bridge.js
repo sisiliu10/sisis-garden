@@ -124,7 +124,7 @@
     step();
   }
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
-  const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gMsg.classList.toggle('one', msg === GATE_HI); msgFit(); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
+  const showGate = (msg, form) => { gate.hidden = false; gateArt(); if (form) gate.querySelector('.gcard').classList.remove('code'); gMsg.textContent = msg || ''; gMsg.classList.toggle('one', msg === GATE_HI); msgFit(); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
@@ -1054,7 +1054,7 @@
   const gResend = $('gResend'); let resendT = 0;
   function tickResend() {
     clearTimeout(resendT); const left = waitLeft(codeEmail);
-    gResend.textContent = left ? 'New email in ' + left + 's' : 'Send a new email';
+    gResend.textContent = left ? 'a new one in ' + left + 's' : 'send a new one';
     gResend.classList.toggle('off', !!left); if (left) resendT = setTimeout(tickResend, 1000);
   }
   gResend.addEventListener('click', async e => {
@@ -1064,14 +1064,37 @@
   });
   function askCode(email, note) {
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
+    gate.querySelector('.gcard').classList.add('code'); envDraw();
+    const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
+    $('gNoteT').textContent = spamy ? 'Nothing yet? ' + email.split('@')[1] + ' often files it in Spam (Unbekannt), or ' : 'Nothing yet? Check your spam folder, or ';
     if (note) gMsg.textContent = note;
-    else { gMsg.textContent = ''; gMsg.append('We sent a code to', Object.assign(document.createElement('b'), { className: 'gmail', textContent: email }),
-      'Type it below, or tap the button in the email.', (() => { const sm = document.createElement('small'), line = t => Object.assign(document.createElement('span'), { className: 'gsl', textContent: t });   // one sentence per line, centred
-        sm.append(line('It can take a minute.'), line(/@(web|gmx|freenet|t-online)\./i.test(email) ? 'Look in Spam (Unbekannt) too: ' + email.split('@')[1] + ' often puts it there.' : 'Not there? Look in your spam folder.')); return sm; })()); }
+    else { gMsg.textContent = ''; gMsg.append('We sent a 6-digit code to', document.createElement('br'), Object.assign(document.createElement('span'), { className: 'gmail gchip', textContent: email })); }
     tickResend();
-    gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
+    gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
-  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; showGate(GATE_HI, true); });
+  gBack.addEventListener('click', e => { e.preventDefault(); clearPending(); gCode.hidden = true; gate.querySelector('.gcard').classList.remove('code'); showGate(GATE_HI, true); });
+  // six boxes over one real input (so the phone's "code from Mail" suggestion and pasting still work); the box you are on
+  // glows, six digits go in by themselves
+  const gBoxes = $('gBoxes'), gBx = [...gBoxes.querySelectorAll('.gbx')];
+  function boxPaint() {
+    const v = gTok.value.replace(/\D/g, '').slice(0, 6); if (gTok.value !== v) gTok.value = v;
+    const f = document.activeElement === gTok;
+    gBx.forEach((b, i) => { b.textContent = v[i] || ''; b.classList.toggle('on', f && i === Math.min(v.length, 5)); });
+    return v; }
+  gTok.addEventListener('input', () => { const v = boxPaint(); if (v.length === 6 && !gTokBtn.disabled) { try { gCode.requestSubmit(); } catch (e) { gTokBtn.click(); } } });
+  gTok.addEventListener('focus', boxPaint); gTok.addEventListener('blur', boxPaint);
+  gBoxes.addEventListener('pointerdown', () => setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 0));
+  // the envelope sticker: drawn in pixels, with a white sticker edge like the game's stickers
+  let envDone = false;
+  function envDraw() {
+    if (envDone) return; envDone = true;
+    const M = ['.WWWWWWWWWWWWWWWWWW.', 'WkkkkkkkkkkkkkkkkkkW', 'WkkppppppppppppppkkW', 'WkskppppppppppppkskW', 'WksskppppppppppksskW', 'WkssskppppppppkssskW', 'WksssskppppppksssskW', 'WkssssskppppkssssskW', 'WkssssssrRRrsssssskW', 'WkssssssrrrrsssssskW', 'WksssssssssssssssskW', 'WkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWW.'];
+    const C = { W: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf6', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
+    c.width = M[0].length; c.height = M.length; const x = c.getContext('2d');
+    M.forEach((r, j) => [...r].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i, j, 1, 1); } }));
+    c.style.width = M[0].length * 4 + 'px'; c.style.height = M.length * 4 + 'px'; c.style.imageRendering = 'pixelated'; c.style.display = 'block';
+    c.style.filter = 'drop-shadow(2px 2px 0 rgba(42,36,48,.25))'; gate.querySelector('.genv').appendChild(c);
+  }
   /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
      the steps a new player reached (counted per day), a vote on what to build next, and an idea for the garden
      (stored where only the keeper can read it). The test page brings its own stand-in. ---------- */
@@ -1102,7 +1125,7 @@
     // a brand-new account gets the sign-up email, whose code is a signup code
     if (error) { const r2 = await sb.auth.verifyOtp({ email: codeEmail, token, type: 'signup' }); if (!r2.error) { data = r2.data; error = null; } }
     gTokBtn.disabled = false;
-    if (error) { console.warn('[garden] code', error); try { window.__uiErr && window.__uiErr(); } catch (e) {} gMsg.textContent = /rate|too many/i.test(error.message || '') || error.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'That code did not work. Check it, or get a new one below.'; return; }
+    if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gMsg.textContent = /rate|too many/i.test(error.message || '') || error.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'That code did not work. Check it, or get a new one below.'; return; }
     clearPending();
     if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
   });
