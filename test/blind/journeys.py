@@ -1896,7 +1896,21 @@ JOURNEYS += [
 ]
 
 
-# --- the lawn: it grows while you're away (half your height after 7 days), the mower cuts it, visitors only look -------
+# --- the lawn: it grows while you're away (knee-high after 2 days, half your height after 4), the mower cuts it, visitors only look -------
+def lawn_fresh(pw, chk, device):
+    # a gardener from before the lawn (no lawn saved anywhere) who was last around two days ago: the grass has grown since
+    # then, not since now (Sisi, 10 Dec 2026: André's garden)
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter()
+        pg.evaluate("()=>window.__lawnFresh(2.1)")
+        c.home()
+        chk("two days away with no lawn record: knee-high grass that needs mowing",
+            wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__lawn_state()") or {}).get("level") == 3, 10000), str(pg.evaluate("()=>window.__lawn_state()")))
+    finally:
+        c.close()
+
+
 def lawn(pw, chk, device):
     import json
     c = Ctx(pw, device); pg = c.pg
@@ -1912,13 +1926,13 @@ def lawn(pw, chk, device):
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Lou")
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(2000)
-        chk("a visitor sees the host's overgrown lawn (7 days and more: half your height)", wait_text_fn(pg, lambda: (L() or {}).get("level") == 4 and L()["drawn"], 8000), str(L()))
+        chk("a visitor sees the host's overgrown lawn (4 days and more: half your height)", wait_text_fn(pg, lambda: (L() or {}).get("level") == 4 and L()["drawn"], 8000), str(L()))
         c.point(*pg.evaluate("()=>window.__lawnSpot('mower')")); pg.wait_for_timeout(1500)
         chk("a visitor can't take the host's mower", not L()["mowing"] and lawnw() == [], str(L()))
 
         c.home(); pg.wait_for_timeout(1500)
         st = L()
-        chk("at home: three days away made the grass grow (level 2)", st and st["level"] == 2 and 2.9 < st["g"] < 3.2 and st["drawn"], str(st))
+        chk("at home: three days away made the grass knee-high (level 3: two days and it needs mowing)", st and st["level"] == 3 and 2.9 < st["g"] < 3.2 and st["drawn"], str(st))
         chk("the time away is saved in your own row only", wait_text_fn(pg, lambda: any(SISI not in p for p in lawnw()) and all(SISI not in p for p in lawnw()), 4000), str(lawnw()))
         pg.evaluate("()=>window.__scrollTo&&window.__scrollTo(0)")
         c.point(*pg.evaluate("()=>window.__lawnSpot('mower')"))
@@ -1941,6 +1955,7 @@ def lawn(pw, chk, device):
 JOURNEYS += [
     ("D lawn", lawn, DESKTOP),
     ("P lawn", lawn, PHONE),
+    ("P lawn fresh", lawn_fresh, PHONE),
 ]
 
 

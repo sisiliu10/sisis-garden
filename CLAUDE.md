@@ -122,8 +122,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   3 berries once a day (`d` = the day picked). Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
   public so visitors' games draw the patch; visitors only look. Portal: browser only. Next: a market stall (sell live to
   a visitor, daily prices from the date), then kitchen recipes.
-- Lawn and mower (`10-lawn.js`, Sisi 6 Dec 2026): the lawn grows only while you're away (1/2/4/7 days: tufts, weeds,
-  knee-high with flowers, half your height), summed until you mow. A grid of 8 px cells (LAWN), each grown, regrowing or
+- Lawn and mower (`10-lawn.js`, Sisi 6 Dec 2026): the lawn grows only while you're away (half a day/1/2/4 days: tufts, weeds,
+  knee-high with flowers, half your height; Sisi 10 Dec: after two days it needs mowing). A lawn with no record yet grows
+  from the garden's last `seen` (`SEEN0`, `lwStart`; for visitors the host's `seen`), not from now, summed until you mow. A grid of 8 px cells (LAWN), each grown, regrowing or
   mown (looks like the normal lawn again, no stripes: Sisi, 6 Dec); your own public row `gardens/<uid>/x/lawn`. One cached layer (`lwRedraw`), grass in front of
   feet drawn over avatars (`lawnFront`). Mower at MOWER0 by the cottage: tap to take, walk to mow, tap to let go.
 - Magic potions (`10-potion.js`, Sisi 6 Dec 2026): bought in the shop (group 'Potions', `pot:` in `SHOP`), drunk at once,

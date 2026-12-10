@@ -1575,3 +1575,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   New first steps sow, harvest, deliver in `play` (needs Sisi's redeploy again) and on admin.html. Screenshots checked on
   phone and desktop (the tip hides while a plot's own tag shows; delivery stops the walk so her panel doesn't open over it).
   Not shown to Vera: a small tip in the home hint's existing look.
+- 10 Dec Sisi: "wenn ein user 2 tage nicht gespielt hat, muss sein garten gemäht werden; bei André war das nicht so".
+  Cause: a lawn with no saved record (a gardener from before 6 Dec, or a new device) started counting from now, and a
+  visitor saw no grass at all for a host without a lawn row. Now it grows from the garden's last `seen` (own: `SEEN0`;
+  visitor: the host's `seen`). Levels faster: half a day tufts, 1 day weeds, 2 days knee-high (needs mowing), 4 days half
+  your height. New journey "lawn fresh".

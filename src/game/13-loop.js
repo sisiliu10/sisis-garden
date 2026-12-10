@@ -402,7 +402,10 @@ function edgeTint(){
 }
 
 // "last around": while the game is open and visible, note the time in your garden about every 10 minutes
+// the last time you were around before this visit (the lawn grows from there when it has no record of its own)
+const SESSION_T0=Date.now();let SEEN0=0;
 function markSeen(){if(!started||loadFailed||!home||!home.created||!db||!myId||document.hidden)return;
+  if(home.seen&&home.seen<SESSION_T0&&home.seen>SEEN0)SEEN0=home.seen;
   if(Date.now()-(home.seen||0)>10*60e3){home.seen=Date.now();persist();}}
 // and once more when you leave (tab hidden or closed), so "last online" is the real time, not up to 10 minutes old
 function markLeft(){if(!started||loadFailed||!home||!home.created||!db||!myId)return;

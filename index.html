@@ -16685,15 +16685,15 @@ window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[V
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
 /* ================= the lawn and the mower (Sisi, 6 Dec 2026) =================
    "The longer you stay away from your garden, the taller the grass and the more weeds, until it hides half of you."
-   The lawn grows only while you're away from the game: 1 day short tufts, 2 days longer grass and the first weeds,
-   4 days knee-high, 7 days half your height. It adds up over visits until you mow. A push mower stands by the cottage:
+   The lawn grows only while you're away from the game: half a day short tufts, 1 day longer grass and the first weeds,
+   2 days knee-high with flowers (it needs mowing: Sisi, 10 Dec 2026), 4 days half your height. It adds up over visits until you mow. A push mower stands by the cottage:
    tap it to take it, walk to mow (each cut leaves a light or dark stripe), tap it again to let go.
    The lawn is a grid of 8 px cells; each cell is grown (g days), regrowing (r days, mown before your last time away) or
    freshly mown (a light or a dark stripe). Saved in your own row gardens/<uid>/x/lawn (public, so visitors see it), in
    the portal version only in the browser. Drawn into one cached layer that is redrawn only when something changes. */
 const LAWN={x0:-320,y0:144,c:8,nx:110,ny:62,top:16};   // x -320..560 (wide screens), y 144..640 (past the bottom edge); top: room for tall blades
 const LAWN_H=[0,3,5,8,14];                               // blade height per level (14: half of her)
-const lwLevel=d=>d>=7?4:d>=4?3:d>=2?2:d>=1?1:0;
+const lwLevel=d=>d>=4?4:d>=2?3:d>=1?2:d>=.5?1:0;   // Sisi, 10 Dec 2026: two days away and it needs mowing (was 1/2/4/7 days)
 const LAWN_AWAY=.25;                                     // shorter breaks (under 6 hours) don't count as time away
 const lwHash=(i,j,k)=>{let h=(i*73856093)^(j*19349663)^(k*83492791);h=(h^(h>>>13))*1274126177;return ((h^(h>>>16))>>>0)%1000;};
 
@@ -16714,11 +16714,21 @@ function lwGrow(m,now){const dd=(now-m.s)/864e5;m.s=now;if(dd<LAWN_AWAY)return f
 // when nothing of the old grass is left, the regrowing grass becomes the lawn
 function lwSettle(m){let full=0,reg=0;for(const v of m.c){if(v===0)full++;else if(v===1)reg++;}
   if(!full){m.g=reg?m.r:0;m.r=0;for(let k=0;k<m.c.length;k++)if(m.c[k]===1)m.c[k]=0;}}
+// A lawn with no record yet (a new device, or a gardener from before the lawn existed) grows from the last time you were
+// around (SEEN0, from your garden), not from now (Sisi, 10 Dec 2026: André was away two days and his grass was short).
+// On a device without its own copy the lawn waits for the saved one (at most 6 s) before it grows.
+let lwWait=false;
+const lwStart=()=>SEEN0>1.7e12&&SEEN0<Date.now()?SEEN0:Date.now();
 function lwMine(){
-  if(!lwMe){try{lwMe=lwClean(JSON.parse(localStorage.getItem(lwKey())));}catch(e){lwMe=lwClean(null);}
-    if(window.__lawn&&myId)window.__lawn.load().then(d=>{if(!d)return;const s=lwClean(d);
-      if(s.v>lwMe.v){lwMe=s;lwGrew=false;lwDirty=true;}else if(lwMe.v>s.v)lwSave(true);}).catch(()=>{});}
-  if(!lwGrew&&home&&!visiting){lwGrew=true;if(lwGrow(lwMe,Date.now())){lwDirty=true;lwSave(true);}}
+  if(!lwMe){let loc=null;try{loc=JSON.parse(localStorage.getItem(lwKey()));}catch(e){}
+    lwMe=lwClean(loc);const fresh=!loc;
+    if(window.__lawn&&myId){lwWait=fresh;setTimeout(()=>{if(lwWait){lwWait=false;if(fresh&&!lwGrew)lwMe.s=lwStart();}},6000);
+      window.__lawn.load().then(d=>{
+        if(!d){if(fresh&&!lwGrew)lwMe.s=lwStart();lwWait=false;return;}
+        const s=lwClean(d);lwWait=false;
+        if(s.v>lwMe.v){lwMe=s;lwGrew=false;lwDirty=true;}else if(lwMe.v>s.v)lwSave(true);}).catch(()=>{lwWait=false;});}
+    else if(fresh)lwMe.s=lwStart();}
+  if(!lwGrew&&!lwWait&&home&&!visiting){lwGrew=true;if(lwGrow(lwMe,Date.now())){lwDirty=true;lwSave(true);}}
   return lwMe;}
 function lwSave(now){const m=lwMe;if(!m)return;clearTimeout(lwSaveT);
   const go=()=>{m.v++;const p=lwPack(m);try{localStorage.setItem(lwKey(),JSON.stringify(p));}catch(e){}if(window.__lawn&&myId)window.__lawn.save(p);};
@@ -16731,7 +16741,9 @@ function lwHere(){
   if(!visiting)return lwMine();
   const id=String(visiting.id||'');if(!id||!window.__lawn)return null;
   if(id!==lwHostId||performance.now()-lwHostAt>60000){lwHostAt=performance.now();if(id!==lwHostId){lwHostId=id;lwHost=null;lwDirty=true;}
-    window.__lawn.load(id).then(d=>{if(lwHostId!==id)return;if(!d){lwHost=null;return;}const m=lwClean(d);
+    window.__lawn.load(id).then(d=>{if(lwHostId!==id)return;
+      let m;if(d)m=lwClean(d);else{   // no lawn of theirs saved yet: it has grown since they were last around (their garden says when)
+        const sn=+(visiting&&visiting.data&&visiting.data.seen)||0;if(!(sn>1.7e12)){lwHost=null;lwDirty=true;return;}m=lwBlank();m.s=sn;}
       if(!(typeof hostLive==='function'&&hostLive()))lwGrow(m,Date.now());   // away right now: what has grown since
       lwHost=m;lwDirty=true;}).catch(()=>{});}
   return lwHost;}
@@ -16873,6 +16885,7 @@ function lawnUpdate(){
 window.__lawn_state=()=>{const m=lwHere();if(!m)return null;let full=0,reg=0,mown=0;for(const v of m.c){if(v===0)full++;else if(v===1)reg++;else mown++;}
   return {g:m.g,r:m.r,level:lwLevel(m.g),mown,mowing,cut:mwCut,mower:mwPos(),drawn:!lwEmpty};};
 window.__lawnSpot=k=>{const p=k==='mower'?mwPos():{x:av.x,y:av.y-10};return window.__garden(p.x,p.y-6);};
+window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=false;try{localStorage.removeItem(lwKey());}catch(e){}};   // tests: a gardener from before the lawn, last around d days ago
 /* ---------- the town's residents (Sisi, 7 Dec 2026: "like SimCity, multiplayer, NPCs with their own personalities and
    developments", and not hollow). Step 1 of "Living Town: Design": four neighbours live by fixed routines, no AI yet.
    Everything comes from the clock, so everyone online sees them in the same place doing the same thing.
@@ -20124,7 +20137,10 @@ function edgeTint(){
 }
 
 // "last around": while the game is open and visible, note the time in your garden about every 10 minutes
+// the last time you were around before this visit (the lawn grows from there when it has no record of its own)
+const SESSION_T0=Date.now();let SEEN0=0;
 function markSeen(){if(!started||loadFailed||!home||!home.created||!db||!myId||document.hidden)return;
+  if(home.seen&&home.seen<SESSION_T0&&home.seen>SEEN0)SEEN0=home.seen;
   if(Date.now()-(home.seen||0)>10*60e3){home.seen=Date.now();persist();}}
 // and once more when you leave (tab hidden or closed), so "last online" is the real time, not up to 10 minutes old
 function markLeft(){if(!started||loadFailed||!home||!home.created||!db||!myId)return;
@@ -20197,7 +20213,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796894663"></script>
+<script src="config.js?v=1796895464"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20273,7 +20289,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 10:24';
+  const BUILD = '10.12. 10:37';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21082,7 +21098,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 10:24';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 10:37';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
