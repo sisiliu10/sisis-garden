@@ -167,6 +167,12 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Nothing is stored anywhere; the strip is only downloaded as a PNG, on phones handed to the phone's own share sheet
   (save to Photos, WhatsApp...: the player's choice, the game sends it nowhere). Sisi chose this (3 and 5 Dec 2026). A native app needs a
   camera usage text.
+- Living NPCs (Sisi, 10 Dec 2026, phase 1; plan doc "Living NPCs: Architektur und Phase 1"): `10-folk.js` holds Ida and the
+  residents (FOLK); Ida has a day from the town clock (bake, serve, break at a table, walk, night: away = a note on the counter).
+  What an inhabitant knows about a player lives in that player's private row `data/users/<uid>/npc/<who>` (v 2: mems, rel);
+  the rules are in `functions/agents/npc-mem.ts` (pure, tested by journey "npc rules"). Only checked game events ('npc-event':
+  visit, deliver, gift, order) make shared memories; the AI may only propose what the player said, never sensitive things,
+  and never changes the relationship directly. Her greeting needs no AI.
 - Café Ida (`03-cafe.js`, kind 'npc' in `functions/agents`): a player types to Ida (on phones the keyboard's mic key
   works; the game has no mic of its own). Sent to Anthropic only, never the free Gemini tier: the line, this visit's last
   8 lines, and facts from the player's own game (name, coins, fish caught, forest bag, friends count, time, weather, up

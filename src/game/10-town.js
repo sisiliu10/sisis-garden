@@ -89,7 +89,9 @@ function townThanksAgain(k,m){const nm=townNm(),it=cfName(m.i||'');
 function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k][fav?'fav':'any'],m=townMem(k);
   m.n=(m.n||0)+1;m.i=item;m.d=townDayKey();m.said=0;townMemSave();
   townHolds[k]={i:item,until:performance.now()+CF_KEEP};
-  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}return fav;}
+  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}
+  npcEvent(k,'gift',{item:cfName(item),fav});   // remembered on the server too, in your own row
+  return fav;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);

@@ -9,7 +9,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida
+function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida or a line is being read (Vera, 10 Dec)
 function hovFrame(){
   let o=null;
   if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}

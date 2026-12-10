@@ -5286,8 +5286,8 @@ let cSeat=null;
 const CF_SIGN=[110,CFH+46],CF_BAYS=[[CF_DX+20,CFH+18]];   // the chalkboard on the terrace, two bay trees flanking the door
 const CF_OBJ=[
   {k:'exit',x:CF_DX,y:CF_TB-6,label:'Back to the garden',act:()=>exitCafe(),box:[CF_DX-14,CFH-30,CF_DX+14,CFH+16]},   // the door itself and the mat in front of it
-  {k:'ida',x:CF_IDA.x,y:122,get label(){return idaState().away?'Read the note':'Talk to Ida';},sub:'She remembers you',act:()=>openIda(),   // her box follows her when she's out at a table; while she's away, the note on the counter
-    get box(){const s=idaState();if(s.away)return [CF_IDA.x-10,84,CF_IDA.x+10,102];return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
+  {k:'ida',x:CF_IDA.x,y:122,get label(){return idaState().away?'Read the note':'Talk to Ida';},get sub(){return idaState().away?'She is out':'She remembers you';},act:()=>openIda(),   // her box follows her when she's out at a table; while she's away, the note on the counter
+    get box(){const s=idaState();if(s.away)return [IDA_NOTE.x-6,76,IDA_NOTE.x+16,100];return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
   {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[34,4,76,37]},
   {k:'cakes',x:64,y:122,label:'The cake case',sub:'Tarts, rolls and slices',act:()=>openCafeMenu(),box:[44,56,84,86]},
   ...CF_SEATS.map(([x,y,k,ux,uy],i)=>k==='couch'?{k:'seat'+i,seat:i,quiet:true,x:-999,y:-999,act:()=>{},box:[-99,-99,-98,-98]}:({k:'seat'+i,seat:i,x:ux,y:uy,quiet:true,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
@@ -5378,7 +5378,9 @@ const CF_FINDS=[
   {k:'coin',box:[CF_LONG.x0+29,CF_LONG.y+2,CF_LONG.x0+43,CF_LONG.y+12],x:CF_LONG.x0+36,y:CF_LONG.y+2,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
   {k:'machine',box:[CF_MACH-2,8,CF_MACH+44,38],x:CF_MACH+20,y:60,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
 ];
-let cfCuckoo=0,cfHeart=0,cfThing=null;const cfTap={cat:0};
+let cfCuckoo=0,cfHeart=0,cfThing=null;
+function cfLineOn(){const n=performance.now();return !!((cfThing&&cfThing.until>n)||(cfIdaSay&&cfIdaSay.until>n));}   // a speech bubble is up: prompts and labels wait
+const cfTap={cat:0};
 function cfDayN(){return Math.floor((Date.now()/864e5));}
 function cfMouseOut(){return (Date.now()/1000)%41<4;}
 function cfFound(){try{return JSON.parse(localStorage.getItem('garden-cafe-found'))||[];}catch(e){return [];}}
@@ -5438,7 +5440,7 @@ function cafeUpdate(dt,t){
   houseNear=null;let bd=1e9;
   for(const o of CF_OBJ){if(cSeat!==null&&o.seat!==undefined&&o.seat!==cSeat)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<(o.seat!==undefined?12:26)&&d<bd){bd=d;houseNear=o;}}
   {const nk=houseNear&&cSeat===null&&idaP.hidden&&houseNear.k!=='exit'&&houseNear.k!=='ida'?houseNear.k:null;if(nk&&nk!==cfNearWas)cfSparkOn(houseNear,true);cfNearWas=nk;}   // walking up to something: one small twinkle
-  if(!idaP.hidden)setPrompt(null);
+  if(!idaP.hidden||cfLineOn())setPrompt(null);   // a line is being read: the prompt waits (Vera, 10 Dec)
   // only Ida gets a bubble (Sisi, 9 Dec 2026: the "Sit down" boxes and the rest popping up as you walk by were annoying);
   // seats, the menu and the door still work with a tap or E, they just don't announce themselves
   else if(houseNear&&houseNear.k==='ida')setPrompt(houseNear.label,'E');else setPrompt(null);
@@ -5922,11 +5924,15 @@ function idaTrip(P,e,len,end){const L=tLen(P),tw=L/IDA_SP;
   if(e>len-tw){const p=idaAlong(P,L-(e-(len-tw))*IDA_SP);return {x:Math.round(p.x),y:Math.round(p.y),out:true,walk:true,back:p.dy>.5,wipe:null,trip:1};}
   return end;}
 // while she is away: a folded note on the counter (tap it to read it)
-function idaNote(t){const x=CF_IDA.x-4,y=92;R(x-1,y-1,10,8,CF_INK);R(x,y,8,6,'#fffdf7');R(x,y,8,1,'#efe6d2');R(x+1,y+2,5,1,'#b5aa93');R(x+1,y+4,4,1,'#b5aa93');R(x+6,y+4,1,1,'#e8506c');}
-function idaNoteSay(){const A=idaNow().a;cfThing={t:'A note on the counter: "'+(A.note||'Back soon. Ida')+'"',x:CF_IDA.x,y:88,until:performance.now()+6500};try{Sfx.paper(.3);}catch(e){}}
+const IDA_NOTE={x:CF_IDA.x-5,y:83};   // lying flat on the counter top (Vera, 10 Dec: not stuck to the front panel)
+function idaNote(t){const x=IDA_NOTE.x,y=IDA_NOTE.y;X.globalAlpha=.25;R(x,y+5,11,1,'#3a2418');X.globalAlpha=1;R(x-1,y,12,5,CF_INK);R(x,y+1,10,3,'#fffdf7');R(x,y+1,10,1,'#efe6d2');R(x+1,y+2,6,1,'#b5aa93');R(x+8,y+2,1,1,'#e8506c');R(x+3,y-1,3,2,'#8a8478');R(x+4,y-1,1,1,'#b5aea0');}   // a pebble holds it down
+// her baking tray on the counter top: golden rolls (no steam: at phone size it read as dust, Vera)
+function idaTray(t){const x=CF_IDA.x+10,y=81;R(x-1,y+3,20,3,CF_INK);R(x,y+3,18,2,'#9aa0a8');R(x,y+3,18,1,'#c8ccd2');
+  for(let i=0;i<4;i++){const rx=x+1+i*4;R(rx,y,4,4,CF_INK);R(rx+1,y+1,2,2,'#d8963e');R(rx+1,y+1,2,1,'#f0c070');}}
+function idaNoteSay(){const A=idaNow().a;cfThing={t:'A note on the counter: "'+(A.note||'Back soon. Ida')+'"',x:IDA_NOTE.x+5,y:IDA_NOTE.y-2,until:performance.now()+6500};try{Sfx.paper(.3);}catch(e){}}
 function idaClock(){
   const D=idaNow(),A=D.a;
-  if(A.act==='bake')return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:true,wipe:null,bake:true};   // at the back counter, her back to you
+  if(A.act==='bake')return {x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:null,bake:true};   // behind the bar, facing you, a tray of fresh rolls beside her (Vera, 10 Dec: her back read as a kettle)
   if(A.act==='break'){const seat=idaBreakSeat(),[sx,sy]=CF_SEATS[seat];return idaTrip(idaWayTo(seat),D.e,D.len,{x:sx,y:sy,out:true,walk:false,back:false,wipe:null,sit:seat});}
   if(A.act==='walk'||A.act==='night')return idaTrip(IDA_OUT(),D.e,D.len,{x:-999,y:-999,out:true,walk:false,back:false,wipe:null,away:A.act});
   const now=Date.now()/1000,ph=now%IDA_CYC,k=Math.floor(now/IDA_CYC)%IDA_TRIPS.length;
@@ -5954,6 +5960,7 @@ function drawIda(t,blink,st){
   drawAvatar(g,x,y+bob,CF_LOOK,{blink,t,shadow:st.out&&st.wipe===null,sip:idaBusy||st.wipe!==null&&st.wipe!==undefined});   // wiping: idaCloth draws that arm
   // her apron, cream with a pocket
   R(x-3,y-12+bob,6,7,'#f4ead8');R(x-3,y-12+bob,6,1,'#e2d4bc');R(x-1,y-9+bob,3,2,'#e2d4bc');R(x-4,y-13+bob,1,2,'#e2d4bc');R(x+3,y-13+bob,1,2,'#e2d4bc');
+  if(st.bake){R(x-2,y-11+bob,1,1,'#ffffff');R(x+1,y-8+bob,1,1,'#ffffff');R(x-1,y-6+bob,1,1,'#ffffff');}   // flour on the apron
   const hy=y-34+bob;
   if(idaBusy){   // thinking: she holds her mint tea up beside her chin (right hand, drawAvatar leaves that arm out), steam rising
     const ox=x-7,oy=y-25+bob,px=(a,b2,c)=>R(ox+a,oy+b2,1,1,c);
@@ -6018,7 +6025,7 @@ function renderCafe(t){
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
   cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();
   const ist=idaState(),iblink=(t%5)<.12;
-  if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.wipe==='bar')idaCloth(ist,t);}else{cf3FrontCounter(t);if(ist.away)idaNote(t);}
+  if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.bake)idaTray(t);if(ist.wipe==='bar')idaCloth(ist,t);}else{cf3FrontCounter(t);if(ist.away)idaNote(t);}
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>{{const si=[18,6,19][k];if(cSeat===si||inC.some(p=>p.cs===si+1)||townSeat.has(si))return;}cf3ChairFromBehind(x,CF_LONG.y+18,k);}})),
     ...[18,52,86].map((d,k)=>({y:CF_LONG.y-14,d:()=>cf3ChairFar(CF_LONG.x0+d,CF_LONG.y-12,k)})),   // the far side's chairs: their round backs show above the table
 {y:CF_LONG.y+13,d:()=>drawLongTable(t)},...CF_STOOLS.map(([x,y],j)=>({y,d:()=>{const i=14+j;if(cSeat===i||inC.some(p=>p.cs===i+1)||townSeat.has(i))return;cf3Stool(x,y);}})),   // a taken stool is drawn with its sitter
@@ -6200,9 +6207,22 @@ const IDA_LOST="Oh dear, I lost my train of thought. What were you saying?";
 const IDA_BUSY="She's busy with a big order right now. Come back a little later.";
 const IDA_TIRED="That's enough chatter for one day, dear. Come back tomorrow?";
 const IDA_SIGNIN='Sign in, and Ida will remember you next time.';
-function idaGreet(){const v=idaMem?(idaMem.visits|0):-1;
-  const fn1=frIdaName();if(fn1&&v<=0)return "There's my radish gardener! Hello, "+fn1+".";
-  return v===0?"A new face! Welcome to my little café.":v>0?["There you are! I was wondering when you'd stop by.","Oh, you're back! Come, sit for a while."][v%2]:"Oh, hello there! Come in, come in.";}
+// her greeting comes from the game, not the AI (Living NPCs phase 1, Sisi 10 Dec 2026): how well she knows you, and the
+// newest thing that happened between you (from the server: your first radish, your usual order). The AI only joins when
+// you say something.
+const IDA_HI={stranger:["A new face! Welcome to my little café.","Oh, hello there! Come in, come in."],
+  guest:["Oh, you're back! Come, sit for a while.","There you are. Nice to see you again."],
+  regular:["There you are! I was wondering when you'd stop by.","Ah, my regular. Your corner is free."],
+  friend:["There you are, dear. The day just got better.","Ah! I saved you the good cup."]};
+function idaStageOf(m){if(!m)return 'stranger';if(m.stage)return m.stage;
+  const r=m.rel||{},f=r.fam!==undefined?r.fam|0:m.visits|0,a=r.aff!==undefined?r.aff|0:m.regard|0;   // the private row as it is (new or old shape)
+  return f>=6&&a>=3?'friend':f>=3?'regular':f>=1?'guest':'stranger';}
+function idaGreet(){const st=idaStageOf(idaMem),nm=townNm(),L=IDA_HI[st]||IDA_HI.stranger,d=Math.floor(Date.now()/864e5);
+  const fn1=frIdaName();if(fn1&&st==='stranger')return "There's my radish gardener! Hello, "+fn1+".";
+  const rc=idaMem&&idaMem.recent,fresh=rc&&Date.now()-(rc.at||0)<3*864e5;
+  if(fresh&&rc.key==='deliver-radish')return 'My radish gardener'+(nm?', '+nm:'')+"! How's the patch doing?";
+  if(rc&&/^order-/.test(rc.key||'')&&st!=='stranger'&&d%2===0){const it=cfName(rc.key.slice(6));return (nm?nm+'! ':'')+'The usual '+it+'?';}
+  const h=L[d%L.length];return nm&&st!=='stranger'?h.replace(/^(There you are|Ah|Oh)([,!.]?)/,(x,a,b)=>a+', '+nm+(b||'!')):h;}
 function idaReset(){idaLog=[];idaHello=false;idaBusy=false;cfEmote=null;idaType=null;idaWait=null;idaMood='warm';idaLogEl.textContent='';idaView('talk');}
 // one line in the talk: hers (letter by letter), yours, or a small line about what happens
 function idaLine(who,text,local){
@@ -6226,8 +6246,8 @@ function idaActLine(list){let i;do{i=Math.floor(Math.random()*list.length);}whil
 setInterval(()=>{if(idaP.hidden)return;const t=performance.now()/1000;
   try{idaPortrait(idaFaceCv.getContext('2d'),idaBusy?'think':idaMood,!!(idaType||idaSrc)&&Math.floor(t*7)%2===0,(t%4.3)<.15);}catch(e){}},70);
 // a little heart for regulars: it grows with your visits and how she feels about you
-function idaFriend(){const m=idaMem||{},v=m.visits|0,r=m.regard|0;
-  const t=r>=3&&v>=6?'Dear friend':r>=2&&v>=3?'Good friends':r>=0&&v>=3?'Regular':'';
+function idaFriend(){const st=idaStageOf(idaMem);
+  const t=st==='friend'?'Dear friend':st==='regular'?'Regular':'';
   idaFr.textContent='';idaFr.hidden=!t;if(t){idaFr.appendChild(idaArt('heart'));idaFr.appendChild(document.createTextNode(t));}}
 // a few facts from your own game, so she can talk about it: never anything about other players
 function idaFacts(){const f={};
@@ -6250,7 +6270,7 @@ async function idaSend(line,hello){
   if(r&&typeof r.reply==='string'&&r.reply){
     idaMood=['happy','warm','neutral','cool','laugh','think'].includes(r.mood)?r.mood:'warm';
     idaLine('ida',r.reply.slice(0,360));cfEmote={m:r.mood,t:0};try{Sfx.bub(.35);}catch(e){}
-    if(idaMem){if(hello)idaMem.visits=(idaMem.visits|0)+1;if(typeof r.regard==='number')idaMem.regard=r.regard;idaFriend();}
+    if(r.stage){idaMem=Object.assign(idaMem||{},{stage:r.stage},r.days!==undefined?{visits:r.days|0}:{},r.recent!==undefined?{recent:r.recent}:{});idaFriend();}
     return;}
   const e=r&&r.error;idaMood='warm';
   // no error messages: she greets you anyway, and says in her own words what's up
@@ -6275,9 +6295,14 @@ async function openIda(pre){
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}
   if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>idaIn.focus(),30);
   if(!idaHello){idaHello=true;
-    // what she remembers decides her greeting if the AI can't be reached, and the little heart
-    try{idaMem=await Promise.race([window.__npc.memory(),new Promise(r=>setTimeout(()=>r(null),1500))])||idaMem||{visits:0,regard:0};}catch(e){idaMem=idaMem||{visits:0,regard:0};}
-    idaFriend();idaSend('',true);}   // she greets you, and remembers you if you've been here before
+    // the visit is told to the server (it counts once a day) and comes back with how well she knows you; no AI for a hello
+    const w0=idaLine('act','Ida looks up from the counter…');
+    let v=null;try{v=await Promise.race([window.__npc.event({npc:'ida',ev:'visit'}),new Promise(r=>setTimeout(()=>r(null),1500))]);}catch(e){}
+    if(v&&v.stage)idaMem={stage:v.stage,visits:v.days|0,recent:v.recent||null};
+    else{try{const m=await Promise.race([window.__npc.memory(),new Promise(r=>setTimeout(()=>r(null),1200))]);if(m)idaMem={stage:idaStageOf(m),visits:(m.rel?m.rel.fam:m.visits)|0,recent:null};}catch(e){}}
+    idaMem=idaMem||{stage:'stranger',visits:0};
+    try{w0.remove();}catch(e){}if(idaP.hidden)return;
+    idaFriend();idaMood=idaStageOf(idaMem)==='stranger'?'happy':'warm';idaLine('ida',idaGreet());}
 }
 function idaFit(){
   if(innerWidth<700||!(scene==='house'&&hroom===5)){idaP.style.width='';return;}
@@ -6321,7 +6346,7 @@ idaFor.onclick=async()=>{if(!window.__npc)return;
   if(Date.now()-idaForArm>4000){idaForArm=Date.now();idaFor.textContent='Sure? Tap again';setTimeout(()=>{idaFor.textContent='Ask her to forget me';},4000);return;}
   idaForArm=0;idaFor.textContent='Ask her to forget me';const ok=await window.__npc.forget();
   const box=idaP.querySelector('#idaForMsg');box.hidden=false;
-  if(ok){box.textContent='Ida tears out your page. Next time she meets you, it is like the first time.';idaMem={visits:0,regard:0};idaFriend();idaHello=false;}
+  if(ok){box.textContent='Ida tears out your page. Next time she meets you, it is like the first time.';idaMem={stage:'stranger',visits:0};idaFriend();idaHello=false;}
   else box.textContent=IDA_LOST;};
 /* ---- Ida's menu (Sisi, 6 Dec 2026): a chalkboard card with her eight things, each with its own little picture (Bob);
    tap one and you ask Ida for it. ---- */
@@ -6361,6 +6386,7 @@ function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
   if(cfOrd){cfIda('One thing at a time, dear. Yours is nearly ready.');return false;}
   const w=wallet();if(w.n<p){try{Sfx.err();}catch(e){}cfIda("That's "+p+" coins, dear. The garden grass always has a few.",5500);return false;}
   w.n-=p;saveWallet();try{Sfx.coin(false);}catch(e){}cfHeld=null;cfOrd={k,at:performance.now()+CF_MAKE};
+  npcEvent('ida','order',{item:cfName(k)});   // after two of the same it is "your usual" (on the server, in your own row)
   const n=cfName(k),a=/^[aeiou]/.test(n)?'An ':'A ';
   cfIda([a+n+', coming right up.','One '+n+'. Give me a moment.',a+n+'. Good choice.'][Math.floor(Math.random()*3)]);
   setTimeout(()=>{try{Sfx.pour();}catch(e){}},500);return true;}
@@ -16971,7 +16997,9 @@ function townThanksAgain(k,m){const nm=townNm(),it=cfName(m.i||'');
 function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k][fav?'fav':'any'],m=townMem(k);
   m.n=(m.n||0)+1;m.i=item;m.d=townDayKey();m.said=0;townMemSave();
   townHolds[k]={i:item,until:performance.now()+CF_KEEP};
-  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}return fav;}
+  townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}
+  npcEvent(k,'gift',{item:cfName(item),fav});   // remembered on the server too, in your own row
+  return fav;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
@@ -19250,7 +19278,7 @@ let houseHover=null,hovMX=-1,hovMY=-1,hovMouse=false,hovKey='',hlCv=null;
 cvs.addEventListener('pointermove',e=>{hovMouse=e.pointerType==='mouse';hovMX=e.clientX;hovMY=e.clientY;});
 cvs.addEventListener('pointerleave',()=>{hovMX=-1;});
 const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidden=true;document.body.appendChild(hovTag);
-function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida
+function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida or a line is being read (Vera, 10 Dec)
 function hovFrame(){
   let o=null;
   if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
@@ -20225,7 +20253,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796914763"></script>
+<script src="config.js?v=1796916122"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20390,7 +20418,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 15:59';
+  const BUILD = '10.12. 16:22';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21077,13 +21105,19 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
           projects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map(p => ({ name: String((p && p.name) || '').slice(0, 40), days: n(p && p.days) })) } };
       try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; } catch (e) { return { error: 'net' }; }
     },
+    // something that happened in the game (a visit, the first radish, a gift, an order): the server checks and remembers it
+    async event(o) {
+      if (!uid || !o) return null;
+      const body = { kind: 'npc-event', npc: String(o.npc || '').slice(0, 10), ev: String(o.ev || '').slice(0, 12), item: String(o.item || '').slice(0, 30), fav: o.fav === true };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); return error ? null : (data || null); } catch (e) { return null; }
+    },
     async memory() {
       if (!uid) return null;
       try { const d = await getDoc('data/users/' + uid + '/npc/ida'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
     },
     async forget() {
       if (!uid) return false;
-      try { await setDoc('data/users/' + uid + '/npc/ida', { notes: '', regard: 0, visits: 0, last: 0 }); return true; } catch (e) { return false; }
+      try { await setDoc('data/users/' + uid + '/npc/ida', { v: 2, mems: [], rel: {}, visits: 0, last: 0, firstAt: 0 }); return true; } catch (e) { return false; }
     },
   };
 
@@ -21201,7 +21235,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 15:59';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 16:22';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

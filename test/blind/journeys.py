@@ -1247,19 +1247,30 @@ def cafe(pw, chk, device):
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
     try:
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)")
-        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:b.hello?{reply:'Welcome to Café Ida! I am Ida. <img src=x onerror=window.__pwned=1>',mood:'happy',regard:0}
-          :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',regard:1}):null;}""")
+        pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc-event'?{stage:'regular',days:4,recent:{key:'order-flat white',at:Date.now()}}
+          :b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:/markup/.test(b.line)?{reply:'Look! <img src=x onerror=window.__pwned=1>',mood:'happy',stage:'regular'}
+          :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',stage:'regular'}):null;}""")
         c.menu(); c.press(pg.locator(".wml", has_text="Café Ida"))
         chk("Map -> Café Ida takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
         pg.wait_for_timeout(1500)
         c.point(*spot("ida"))
         chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
         chk("she greets you first", wait_text_fn(pg, lambda: any(l["who"] == "ida" for l in C()["log"]), 6000), str(C()))
-        b = last() or {}
-        chk("her greeting asks the AI function for Ida with a few facts from your own game, nothing else",
-            b.get("npc") == "ida" and b.get("hello") is True and isinstance(b.get("facts"), dict) and "notes" not in b and set(b.get("facts", {}).keys()) <= {"name","coins","fish","berries","boar","rabbit","friends","time","weather","projects"}, str(b)[:300])
-        chk("what she says is shown as text, never as markup", pg.locator("#idaLog img").count() == 0 and not pg.evaluate("()=>window.__pwned") and "<img" in pg.evaluate("()=>document.querySelector('#idaLog').textContent"))
+        evs = pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc-event')")
+        chk("your visit is told to the server as a game event, and her hello needs no AI",
+            any(e.get("npc") == "ida" and e.get("ev") == "visit" for e in evs) and last() is None, str(evs)[:200])
+        greet = lambda: pg.evaluate("()=>(window.__cafe().log.find(l=>l.who==='ida')||{}).t||''")
+        chk("she greets a regular as one, by name (from the server, in your own row)", wait_text_fn(pg, lambda: "Tessa" in greet() and any(w in greet().lower() for w in ("usual flat white", "regular", "wondering")), 4000), greet())
+        chk("the little heart says Regular", "Regular" in pg.locator("#idaFr").inner_text(), pg.locator("#idaFr").inner_text())
         inp = pg.locator("#idaIn")
+        inp.fill("show me markup")
+        if c.mobile: c.press(pg.locator("#idaGo"))
+        else: inp.press("Enter")
+        wait_text_fn(pg, lambda: "Look!" in pg.locator("#idaLog").inner_text(), 6000)
+        b = last() or {}
+        chk("a line to her goes to the AI function for Ida with a few facts from your own game, nothing else",
+            b.get("npc") == "ida" and b.get("hello") is False and isinstance(b.get("facts"), dict) and "notes" not in b and set(b.get("facts", {}).keys()) <= {"name","coins","fish","berries","boar","rabbit","friends","time","weather","projects"}, str(b)[:300])
+        chk("what she says is shown as text, never as markup", pg.locator("#idaLog img").count() == 0 and not pg.evaluate("()=>window.__pwned") and "<img" in pg.evaluate("()=>document.querySelector('#idaLog').textContent"))
         inp.fill("An oat latte please")
         if c.mobile: c.press(pg.locator("#idaGo"))
         else: inp.press("Enter")

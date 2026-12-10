@@ -17,6 +17,7 @@
 // and 4000 a month for everyone. Since 9 Dec 2026 Ida runs on Claude Sonnet 5.5 (secret IDA_MODEL overrides), with one retry
 // when an answer fails; Sonnet costs a few times Haiku per line, the same caps hold the bill.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import * as NM from './npc-mem.ts';
 
 const KEY = Deno.env.get('ANTHROPIC_API_KEY');
 // free alternative: a Google AI Studio key (Gemini free tier). Used when no Anthropic key is set.
@@ -58,7 +59,7 @@ Rules:
 - Speak English, even if the guest writes in another language (a word of theirs now and then is fine).
 - Remembering: bring up something from earlier visits only now and then, when it fits, lightly and in passing, the way a person does ("Still on oat milk?"). Never recite what you know and never say "I remember that you...". At most one thing you know about the guest per reply, and often none.
 - Greetings: a first-time guest gets a warm welcome to your little café; a regular gets greeted like someone you are glad to see again. Vary your words every time.
-- You only know this guest's own game: the facts and your notes below. You know nothing about other players and never make things up about them.
+- You only know this guest's own game: the facts and what you know about them below. You know nothing about other players and never make things up about them. Never claim you did something together unless it is marked "happened in the game".
 - Keep it kind and right for all ages. No romance or flirting. Everyday life is fine to talk about properly: work, bosses, friends, moving, plans, boredom; give your real view like a wise older friend. No diagnoses, legal verdicts or investment tips: there you say what you think as a person and that someone who knows the field should look at it. Only if someone seems truly distressed or unsafe, be warm and gently suggest they talk to someone they trust; a bad day or a dull job is not that.
 - If a guest sincerely asks whether you are real or an AI, say plainly that you are an AI character in this game, then carry on as Ida.
 - On the menu: cappuccino, flat white, matcha latte, americano, espresso, acai bowl, pain au chocolat and banana bread. Everything is on the house.
@@ -131,12 +132,16 @@ async function ask(prompt: string, maxTokens: number, system?: string, fast = fa
   if (free && GKEY) { const t = await askGemini(prompt, maxTokens, system, fast); if (t !== null) return t; }
   return KEY ? await askClaude(prompt, maxTokens, system) : null;
 }
-async function askClaude(prompt: string, maxTokens: number, system?: string, model = MODEL): Promise<string | null> {
+let lastUsage: { in: number; out: number; cached: number } = { in: 0, out: 0, cached: 0 };
+async function askClaude(prompt: string, maxTokens: number, system?: string, model = MODEL, opt: { cache?: boolean; ms?: number } = {}): Promise<string | null> {
   let r: Response;
+  lastUsage = { in: 0, out: 0, cached: 0 };
+  // a long fixed system prompt (Ida's character) is cached by Anthropic, so each line pays for it only once in a while
+  const sys = system ? (opt.cache ? [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }] : system) : undefined;
   try { r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST', signal: AbortSignal.timeout(30000),
+    method: 'POST', signal: AbortSignal.timeout(opt.ms || 30000),
     headers: { 'x-api-key': KEY!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 1, ...(system ? { system } : {}), messages: [{ role: 'user', content: prompt }] }),
+    body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 1, ...(sys ? { system: sys } : {}), messages: [{ role: 'user', content: prompt }] }),
   }); } catch (e) { console.error('anthropic fetch', String(e).slice(0, 120)); lastFail.push('anthropic net'); return null; }
   if (!r.ok) {
     const t = (await r.text()).slice(0, 300);
@@ -147,6 +152,8 @@ async function askClaude(prompt: string, maxTokens: number, system?: string, mod
   }
   const j: any = await r.json();
   lastStop = String(j?.stop_reason || '');
+  const us = j?.usage || {};
+  lastUsage = { in: num(us.input_tokens) + num(us.cache_creation_input_tokens), out: num(us.output_tokens), cached: num(us.cache_read_input_tokens) };
   return (j?.content || []).map((c: any) => c?.text || '').join('');
 }
 async function askGemini(prompt: string, maxTokens: number, system?: string, fast = false): Promise<string | null> {
@@ -193,6 +200,49 @@ async function askGemini(prompt: string, maxTokens: number, system?: string, fas
     }
   }
   return null;
+}
+
+// --- Living NPCs: who may be remembered by, and the private row helpers
+const NPCS = ['ida', 'marta', 'otto', 'pia', 'leon'];
+const STAGE_WORDS: Record<string, string> = {
+  stranger: 'You have never met them before.',
+  guest: 'You have met them once or twice.',
+  regular: 'They are one of your regulars.',
+  friend: 'They are a dear regular, almost a friend; you are glad every time they come in.',
+};
+const npcPath = (uid: string, who: string) => 'data/users/' + uid + '/npc/' + who;
+// read, change, write back only if nobody wrote in between (updated_at as the check); three tries, then give up
+async function npcSave(admin: any, uid: string, who: string, change: (r: NM.Row) => boolean): Promise<NM.Row | null> {
+  const path = npcPath(uid, who);
+  for (let k = 0; k < 3; k++) {
+    const { data: had } = await admin.from('docs').select('data,updated_at').eq('path', path).maybeSingle();
+    const now = Date.now(), row = NM.upgrade(had?.data, now);
+    if (!change(row)) return null;
+    const stamp = new Date(Math.max(now, (Date.parse(had?.updated_at || '') || 0) + 1)).toISOString();
+    if (had) {
+      const { data: w, error } = await admin.from('docs').update({ data: row, updated_at: stamp }).eq('path', path).eq('updated_at', had.updated_at).select('path');
+      if (!error && w && w.length === 1) return row;
+    } else {
+      const { error } = await admin.from('docs').insert({ path, owner: uid, data: row, updated_at: stamp });
+      if (!error) return row;
+    }
+  }
+  return null;
+}
+// what the player's game gets back: how well they know each other, and the newest thing that happened (for a greeting
+// without AI). Their own row only.
+function npcView(r: NM.Row) {
+  const g = r.mems.filter((m) => m.src === 'game').sort((a, b) => b.at - a.at)[0];
+  return { stage: NM.stageOf(r.rel), days: r.rel.fam, recent: g ? { key: g.key || '', at: g.at } : null };
+}
+async function npcTokens(admin: any, month: string, t: { in: number; out: number; cached: number }) {
+  if (!t.in && !t.out) return;
+  try {
+    const path = 'app/npc-tokens/' + month;
+    const { data: r } = await admin.from('docs').select('data').eq('path', path).maybeSingle();
+    const d: any = r?.data || {};
+    await admin.from('docs').upsert({ path, owner: OWNER, data: { in: num(d.in) + t.in, out: num(d.out) + t.out, cached: num(d.cached) + t.cached, calls: num(d.calls) + 1 }, updated_at: new Date().toISOString() });
+  } catch { /* a count, nothing more */ }
 }
 
 // Ida answers with JSON, but models slip: a line break inside a string, a code fence, a "+1", text around the JSON, or
@@ -276,6 +326,20 @@ Deno.serve(async (req) => {
     } catch { return out({ error: 'tts' }); }
   }
 
+  // Living NPCs (Sisi, 10 Dec 2026, phase 1): what an inhabitant remembers about a player, and how well they know each
+  // other, live in the player's own private row data/users/<uid>/npc/<who>. The rules are in npc-mem.ts. Two kinds:
+  // 'npc-event' (something happened in the game: a visit, the first radish, a gift, an order; no AI at all) and
+  // 'npc' (a line said to Ida: the AI answers and may PROPOSE memories, which npc-mem checks before anything is kept).
+  if (body?.kind === 'npc-event') {
+    const who = NPCS.includes(body?.npc) ? body.npc : '', ev = s(body?.ev, 12);
+    if (!who || !['visit', 'deliver', 'gift', 'order'].includes(ev)) return out({ error: 'bad' });
+    const data = { item: s(body?.item, 30).toLowerCase(), fav: body?.fav === true };
+    let ok = false;
+    const row = await npcSave(admin, user.id, who, (r) => { ok = NM.gameEvent(r, ev, data, Date.now(), who); return ok; });
+    if (!row) return out({ error: ok ? 'save' : 'cap' });
+    return out(npcView(row));
+  }
+
   if (body?.kind === 'npc') {
     if (!KEY) return out({ error: 'off' });   // only Anthropic: chat lines never go to the free tier
     const who = body?.npc === 'ida' ? 'ida' : '';
@@ -290,45 +354,49 @@ Deno.serve(async (req) => {
     const users: Record<string, number> = {};
     for (const k in (u.users || {})) if (k.endsWith('|' + day)) users[k] = u.users[k];
     users[uk] = (users[uk] || 0) + 1;
-    const { error: ue } = await admin.from('docs').upsert({ path: upath, owner: OWNER, data: { total: (u.total || 0) + 1, days: { ...(u.days || {}), [day]: ((u.days || {})[day] || 0) + 1 }, users }, updated_at: new Date().toISOString() });
+    const { error: ue } = await admin.from('docs').upsert({ path: upath, owner: OWNER, data: { ...u, total: (u.total || 0) + 1, days: { ...(u.days || {}), [day]: ((u.days || {})[day] || 0) + 1 }, users }, updated_at: new Date().toISOString() });
     if (ue) return out({ error: 'count' });
-    // what Ida remembers about this player: their own private row
-    const mpath = 'data/users/' + user.id + '/npc/' + who;
-    const { data: mrow } = await admin.from('docs').select('data').eq('path', mpath).maybeSingle();
-    const mem: any = mrow?.data || {};
-    const notes = s(mem.notes, 700), regard = Math.max(-3, Math.min(3, num(mem.regard))), visits = Math.max(0, num(mem.visits)), lastSeen = num(mem.last);
+    // what Ida knows about this player: their own private row, nobody else's
+    const now = Date.now();
+    const { data: mrow } = await admin.from('docs').select('data').eq('path', npcPath(user.id, who)).maybeSingle();
+    const mem = NM.upgrade(mrow?.data, now);
     const f: any = body?.facts && typeof body.facts === 'object' ? body.facts : {};
     const facts = { name: s(f.name, 30), coins: num(f.coins), fishCaught: num(f.fish), forestBag: { berries: num(f.berries), boarHam: num(f.boar), rabbitLegs: num(f.rabbit) },
       friends: num(f.friends), timeOfDay: s(f.time, 12), weatherInMunich: s(f.weather, 20),
       gardenProjects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map((p: any) => ({ name: s(p?.name, 40), daysSinceWatered: num(p?.days) })).filter((p: any) => p.name) };
     const hist = (Array.isArray(body?.hist) ? body.hist : []).slice(-14).map((h: any) => (h?.who === 'ida' ? 'Ida: ' : 'Guest: ') + s(h?.t, 280).replace(/\s+/g, ' ')).join('\n');
-    const since = lastSeen ? Math.max(0, Math.round((Date.now() - lastSeen) / 864e5)) : -1;
+    const since = mem.last ? Math.max(0, Math.round((now - mem.last) / 864e5)) : -1;
+    const stage = NM.stageOf(mem.rel), mood = NM.moodNow(mem.rel, now);
     const prompt = `Facts about the guest from the game, true right now: ${JSON.stringify(facts)}
-Your notes from earlier visits: ${notes || '(none yet: this is the first time you meet)'}
-Visits so far: ${visits}. ${since < 0 ? 'First visit.' : 'Days since their last visit: ' + since + '.'} How much you like them (-3 cold to 3 dear): ${regard}.
+How well you know them: ${STAGE_WORDS[stage]} Days they came by: ${mem.rel.fam}. ${since < 0 ? 'First visit.' : 'Days since their last visit: ' + since + '.'}${mood > 0.3 ? ' You are in a good mood with them today.' : mood < -0.3 ? ' Something they said last time stung a little.' : ''}
+What you know about them (only these; "happened in the game" is true, "they told you" is their word, "not sure" you may have misheard):
+${NM.memLines(NM.recall(mem, line + ' ' + hist.slice(-300), now))}
 This visit so far:
 ${hist || '(nothing yet)'}
 ${hello ? 'The guest has just walked up to your counter.' + (line ? ' They say: ' + line : ' Greet them.') : 'The guest says: ' + line}
-Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","regard":<-3..3, changed by at most 1>,"notes":"your updated notes about this guest"}`;
+Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|laugh|think","mood_delta":<-1, 0 or 1: how this line made you feel about them>,"remember":[<at most 2 new things worth keeping that the guest told you in this line, each {"kind":"fact|pref|promise|impression","text":"one short sentence about them, at most 120 characters","certain":true|false}; usually none>],"forget":[<if the guest asks you to forget something: a few words of it>]}`;
     // one more try when the AI stumbles (busy, timed out, or an answer the game can't read), so she rarely "loses her train of thought"
     let txt: string | null = null, j: any = null, reply = '';
+    const tok = { in: 0, out: 0, cached: 0 };
     for (let k = 0; k < 2 && !reply; k++) {
       lastFail = [];
-      txt = await askClaude(prompt, 900, IDA, IDA_MODEL);
+      txt = await askClaude(prompt, 700, IDA, IDA_MODEL, { cache: true, ms: 12000 });
+      tok.in += lastUsage.in; tok.out += lastUsage.out; tok.cached += lastUsage.cached;
       if (txt === null && lastFail.some((f) => f.endsWith(' billing'))) return out({ error: 'off' });
       if (txt === null) continue;
       j = idaRead(txt);
       reply = s(j?.reply, 360).replace(/\s+/g, ' ').trim();
     }
+    npcTokens(admin, month, tok);   // counted for the month (no await: the answer must not wait for it)
     if (txt === null) return out({ error: 'ai' });
     // only the shape goes to the logs, never what was said
     if (!reply) { console.error('npc unreadable', lastStop, txt.length, txt.trim().slice(0, 1) === '{' ? 'json' : 'text'); return out({ error: 'parse' }); }
-    const nr = Math.max(-3, Math.min(3, typeof j?.regard === 'number' ? Math.round(j.regard) : regard)), next = {
-      notes: typeof j?.notes === 'string' ? s(j.notes, 700) : notes, regard: Math.max(regard - 1, Math.min(regard + 1, nr)),
-      visits: visits + (hello ? 1 : 0), last: Date.now() };
-    await admin.from('docs').upsert({ path: mpath, owner: user.id, data: next, updated_at: new Date().toISOString() });
-    const mood = ['happy', 'warm', 'neutral', 'cool', 'laugh', 'think'].includes(j?.mood) ? j.mood : 'warm';
-    return out({ reply, mood, regard: next.regard });
+    // her proposals are checked and applied to the row as it is NOW (another tab may have written meanwhile)
+    let kept = { added: 0, forgot: 0, mood: false };
+    const row = await npcSave(admin, user.id, who, (r) => { if (hello) NM.visit(r, Date.now()); kept = NM.applyProposals(r, j, Date.now(), r.last || 0); return true; });
+    if (kept.added || kept.forgot) console.log('npc kept', kept.added, kept.forgot);
+    const face = ['happy', 'warm', 'neutral', 'cool', 'laugh', 'think'].includes(j?.mood) ? j.mood : 'warm';
+    return out({ reply, mood: face, ...(row ? npcView(row) : { stage }) });
   }
 
   if (body?.kind === 'report') {

@@ -848,13 +848,19 @@
           projects: (Array.isArray(f.projects) ? f.projects : []).slice(0, 4).map(p => ({ name: String((p && p.name) || '').slice(0, 40), days: n(p && p.days) })) } };
       try { const { data, error } = await sb.functions.invoke('agents', { body }); if (error) return { error: 'net' }; return data || { error: 'net' }; } catch (e) { return { error: 'net' }; }
     },
+    // something that happened in the game (a visit, the first radish, a gift, an order): the server checks and remembers it
+    async event(o) {
+      if (!uid || !o) return null;
+      const body = { kind: 'npc-event', npc: String(o.npc || '').slice(0, 10), ev: String(o.ev || '').slice(0, 12), item: String(o.item || '').slice(0, 30), fav: o.fav === true };
+      try { const { data, error } = await sb.functions.invoke('agents', { body }); return error ? null : (data || null); } catch (e) { return null; }
+    },
     async memory() {
       if (!uid) return null;
       try { const d = await getDoc('data/users/' + uid + '/npc/ida'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
     },
     async forget() {
       if (!uid) return false;
-      try { await setDoc('data/users/' + uid + '/npc/ida', { notes: '', regard: 0, visits: 0, last: 0 }); return true; } catch (e) { return false; }
+      try { await setDoc('data/users/' + uid + '/npc/ida', { v: 2, mems: [], rel: {}, visits: 0, last: 0, firstAt: 0 }); return true; } catch (e) { return false; }
     },
   };
 

@@ -1627,3 +1627,20 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 10 Dec 15:08 Sisi asked how to design the code step better, then "ja pls". Now: a hand-drawn envelope sticker and "Check your email" instead of the title (.gcard.code), "We sent a 6-digit code to" with the address on a paper chip, six boxes over one real input (phone code suggestions and pasting still work; the current box glows; six digits submit by themselves; a wrong code clears them), one quiet line "Nothing yet? Check your spam folder, or send a new one" (web.de/GMX get their own wording) and "Wrong email?". "Tap the button in the email" is gone (it opened another browser). Sisi asked for a 4-digit code: Supabase's email code is 6 to 10 digits, so it stays 6.
   Then (Sisi): the @ in the address chip is a hand-set pixel @ the height of the capitals (gAt; the pixel font's was tiny), and the bottom note stands in three centred lines: "Nothing yet?", "Check your spam folder", "or send a new one".
 - 10 Dec 15:45 Sisi sent the brief "Garden: Living NPCs & Emergent Social World" (plan first, no code before review). Plan doc "Living NPCs: Architektur und Phase 1" (https://claude.ai/artifact/2vrpZRxLBmXZksghgihbXb): Ida joins the residents on the town clock (10-folk.js character data, one planner), memory as validated entries instead of free notes (npc-mem.ts), relationship by server rules, greeting without AI. Waiting for Sisi's answers; nothing built.
+- 10 Dec 16:30 Living NPCs phase 1 (Sisi answered the plan's questions: Ida may be away, greeting without AI, heart stays,
+  gifts and first round to the server). Shipped:
+  - Ida's day (`10-folk.js`, one list for Ida and the residents): bakes at dawn facing you with a tray of rolls (only a short
+    line), serves, a break at the table for two (14-15, her chair counts as taken), a walk (15-16) and night (21-5): then a
+    note lies on the counter and tapping it reads it, no AI. Journey "ida day". Café tests now run at town hour 9.5 (at 2 she sleeps).
+  - Memory and relationship rules on the server (`functions/agents/npc-mem.ts`, pure, 16 node cases in journey "npc rules"):
+    memories with kind and source ('game' only from checked events, the AI can only propose 'said'/'unsure', max 2 a line,
+    no sensitive things, max 40), stage stranger/guest/regular/friend from visit days and warmth with daily caps, mood -1..1
+    once a visit, fading. Old rows (notes, regard) are upgraded once.
+  - `functions/agents`: kind 'npc-event' (visit, deliver, gift, order; no AI), the talk prompt uses recall (top 8) and the
+    stage, JSON with remember/forget/mood_delta, writes with an updated_at check, system prompt cached, tokens counted in
+    `app/npc-tokens/<month>`, 12 s per try. NEEDS SISI TO REDEPLOY `agents` (bundle sent). Until then the game falls back:
+    the visit event fails quietly, the greeting comes from the private row.
+  - Client: her hello is local (stage plus the newest game memory: "My radish gardener", "The usual flat white?"), the heart
+    from the stage, orders and resident gifts send events.
+  - Vera: no ship (bake read as a kettle, label over the note's bubble, note on the panel), fixed, then ship.
+  Known flake: first tries of D cafe / D cafe menu under load (pass on retry).
