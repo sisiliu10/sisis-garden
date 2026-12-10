@@ -1591,3 +1591,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   the row keeps g and s and now holds the patches (w) and free seeds (fs). Patches drawn bigger than the lawn's own tufts
   after the first try read as lawn pattern.
   Also fixed: the tap that opened Ida's panel on a phone sometimes landed on it too and opened her story (the last flaky café check).
+- 10 Dec 13:18 Sisi: André (web.de) stuck on the code screen ("meine Kürbisse sind reif und ich komme nicht rein"). Auth is up (health ok). Shipped: the code screen says to look in Spam, naming web.de/GMX/freenet/t-online, which often file the login mail there. Open: is Supabase Auth sending through Resend (custom SMTP) or Supabase's own mailer (few mails an hour, often filtered by web.de)? Asked Sisi.

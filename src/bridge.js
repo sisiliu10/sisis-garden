@@ -976,7 +976,7 @@
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false;
     if (note) gMsg.textContent = note;
     else { gMsg.textContent = ''; gMsg.append('We sent a code to', Object.assign(document.createElement('b'), { className: 'gmail', textContent: email }),
-      'Type it below, or tap the button in the email.', Object.assign(document.createElement('small'), { textContent: 'It can take a minute.' })); }
+      'Type it below, or tap the button in the email.', Object.assign(document.createElement('small'), { textContent: /@(web|gmx|freenet|t-online)\./i.test(email) ? 'It can take a minute. Look in Spam (Unbekannt) too: ' + email.split('@')[1] + ' often puts it there.' : 'It can take a minute. Not there? Look in your spam folder.' })); }
     tickResend();
     gTok.value = ''; setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
