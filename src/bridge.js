@@ -17,8 +17,17 @@
   // phones (the tall picture): on since 8 Dec 2026 (Vera: "ship" once the girl got room below the card)
   const GATE_TALL = true; window.__gateTall = GATE_TALL;
   let gArt = null;
+  // one picture from the very top: while the sign-in card shows, the page reaches under the status bar (viewport-fit=cover),
+  // so the garden runs on behind it with no strip of another colour (Sisi, 10 Dec 2026: "gar kein Streifen,
+  // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
+  function gateCover(on) {
+    const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
+    if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+  }
   function gateArt() {
     if (SOLO) return;
+    gateCover(true);
     if (!gArt) {
       const cv = document.createElement('canvas'); cv.id = 'gBg'; cv.setAttribute('aria-hidden', 'true'); gate.prepend(cv);
       gArt = { cv, img: {}, k: '' };
@@ -933,7 +942,7 @@
     uid = session.user.id;
     // what the browser remembers belongs to one account: a different login starts clean, never with the previous person's garden
     try { if (localStorage.getItem('garden-uid') !== uid) { DEVICE_KEYS.forEach(k => localStorage.removeItem(k)); localStorage.setItem('garden-uid', uid); } } catch (e) {}
-    gate.hidden = true;
+    gate.hidden = true; gateCover(false);
     // claim or read who owns this app (the database only lets Sisi's own login claim it)
     try { await setDoc('app/owner', { id: uid }); isOwner = true; ownerId = uid; }
     catch (e) { try { const o = await getDoc('app/owner'); if (o.exists && o.data() && o.data().id) ownerId = o.data().id; } catch (e2) {} }
