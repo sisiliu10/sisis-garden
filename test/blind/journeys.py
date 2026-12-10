@@ -1762,6 +1762,7 @@ def veg(pw, chk, device):
         chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
         pg.wait_for_timeout(2800); c.point(*spot(0))
         chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
+        chk("until you have sold once, the line says where the money is", tag("Sell it at the crate"))
         c.point(*spot("crate"))
         chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
         c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)

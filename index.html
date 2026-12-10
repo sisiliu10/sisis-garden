@@ -16536,14 +16536,17 @@ function vgTagTick(){
   const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
   vgTag.style.left=Math.round(clamp((VX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-6:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
-function drawVegCrate(){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
+function vgSoldOnce(){try{return !!localStorage.getItem('garden-sold-once');}catch(e){return true;}}
+function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
+  // something to sell in your own crate: a little coin bobs over it (it pays when you tap it)
+  if(!visiting&&VEG.some(v=>b[v.k])&&t!==undefined){const cy=y-17-(Math.floor(t*2.2)%2);R(x-2,cy,4,4,'#2a2430');R(x-1,cy-1,2,6,'#2a2430');R(x-1,cy,2,4,'#f2c94c');R(x-1,cy,1,1,'#fff3b0');}
   R(x-6,y-1,13,2,'#5f9a50');   // shadow
   // what's inside sits in the top of the crate: up to three, the ones you have most of
   VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,3).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-4+i*3;
     R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
   R(x-6,y-8,12,8,'#8f5a38');R(x-6,y-8,12,1,'#a8714a');if(winterOn())vgSnow(x-6,y-8,12,true);R(x-6,y-4,12,1,'#6a3f27');R(x-6,y-8,1,8,'#6a3f27');R(x+5,y-8,1,8,'#6a3f27');
 }
-function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate()},{y:VSIGN.y,d:drawVegSign},{y:VBUSH.y,d:()=>drawVegBush(t)}];
+function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VSIGN.y,d:drawVegSign},{y:VBUSH.y,d:()=>drawVegBush(t)}];
   here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
 
 /* ---- tapping ---- */
@@ -16574,7 +16577,8 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
-  vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+  // until you have sold once, the line says where the money is (Sisi, 10 Dec 2026: André didn't know what to do with his pumpkins)
+  vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||w.n<cost)return false;
   if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
@@ -16608,7 +16612,7 @@ function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)retur
 function vgDayF(k){let h=0;const s=vgToday()+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return .85+(h%31)/100;}   // .85 to 1.15
 function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegsold-'+(myId||'me')));}catch(e){}if(!o||o.d!==vgToday()||typeof o.c!=='object')o={d:vgToday(),c:{}};return o;}
 function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.5,Math.pow(.92,nth))));}
-function vgSellAll(k){const m=vgMine(),n=m.b[k]||0;if(!n||visiting)return 0;const so=vgSold();let sum=0;
+function vgSellAll(k){const m=vgMine(),n=m.b[k]||0;if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}
   delete m.b[k];vgSave();earnCoins(sum,undefined,undefined,'veg');return sum;}
@@ -20149,7 +20153,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:left}#gBack{text-align:right}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796907830"></script>
+<script src="config.js?v=1796910923"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20314,7 +20318,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 14:03';
+  const BUILD = '10.12. 14:55';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21125,7 +21129,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 14:03';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 14:55';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
