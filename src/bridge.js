@@ -109,6 +109,16 @@
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
   const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
+  // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
+  // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
+  // smaller (whole pixels: the pixel font stays sharp).
+  const gLine = (...parts) => { const d = document.createElement('span'); d.className = 'gl'; d.append(...parts); return d; };
+  function countFit() {
+    const el = $('gCount'); if (!el || el.hidden) return;
+    const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 12);
+    for (const [ls, fs] of [['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
+  }
+  addEventListener('resize', () => { try { countFit(); } catch (e) {} });
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
     if (counted || !sbRef()) return; counted = true;
@@ -117,9 +127,9 @@
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '.', document.createElement('br'), 'Your alpaca is already\u00a0waiting.'); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '.', document.createElement('br'), 'Your alpaca is already\u00a0waiting.');
-      el.hidden = false;
+      if (n < 20) { el.append(gLine('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), '.'), gLine('Your alpaca is already waiting.')); el.hidden = false; countFit(); return; }
+      el.append(gLine('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), '.'), gLine('Your alpaca is already waiting.'));
+      el.hidden = false; countFit();
     } catch (e) {}
   }
 
