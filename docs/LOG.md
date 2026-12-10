@@ -1644,3 +1644,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
     from the stage, orders and resident gifts send events.
   - Vera: no ship (bake read as a kettle, label over the note's bubble, note on the panel), fixed, then ship.
   Known flake: first tries of D cafe / D cafe menu under load (pass on retry).
+- 10 Dec 17:40 Sisi sent a photo of a real pâtisserie-café card: "das soll die Speisekarte sein", and "Nenn das Café Café Mukatz".
+  Shipped: the café is Café Mukatz (title over the roof, map, card, admin, Ida's prompt; Ida still runs it, code names stay).
+  The card has 58 things in six tabs (Coffee, Tea and milk, Cold, Pâtisserie, Breakfast, Sandwiches), prices in coins (euros
+  rounded), brand names made plain (cola, orange soda, iced tea, elderflower soda, bitter soda), the house cake is the
+  "Mukatz au chocolat". Shapes per kind in `CF_ART` with their own colours, new held sprites (bottle, sandwich). The list
+  shows whole rows and a gold arrow when there is more. Otto's favourite is now a cup of coffee, Pia's a macaron.
+  Vera: no ship (half row at the edge, the doppio looked like a face, pastries and baguettes alike), fixed, then ship.
+  The Garden 64 palette (point 5) is paused for this; it continues next.

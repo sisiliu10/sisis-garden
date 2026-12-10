@@ -71,11 +71,11 @@ function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
 /* ---- treats (Sisi, 8 Dec 2026: real verbs): hold something from Ida's menu and tap a resident in the café, and they get it.
    Each has a favourite; they remember what you gave them (on this device only: counts, the last thing and the day), and
    say so the next time you meet. Nothing goes anywhere. ---- */
-const TOWN_FAV={marta:'pain au chocolat',otto:'americano',pia:'banana bread',leon:'espresso'};
+const TOWN_FAV={marta:'pain au chocolat',otto:'filter coffee',pia:'macaron',leon:'espresso'};
 const TOWN_THANKS={
   marta:{fav:["Someone else's pastry! Oh, you know me.","A pain au chocolat. Ida's are almost as good as mine."],any:["For me? You're a dear.","How kind. I'll have it with my cake."]},
-  otto:{fav:["Black. No fuss. You understand me.","An americano. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
-  pia:{fav:["Banana bread!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
+  otto:{fav:["Black. No fuss. You understand me.","A cup of coffee. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
+  pia:{fav:["A macaron!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
   leon:{fav:["An espresso. Number five. You get me.","You're my first fan, you know that?"],any:["Thanks! Coffee is coffee.","For me? I'll write you a song."]}};
 let townMemo=null;const townHolds={};
 function townDayKey(){return new Date().toISOString().slice(0,10);}

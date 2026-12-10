@@ -16,7 +16,7 @@ const WM_PLACES=[
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
-  {k:'cafe',n:'Café Ida',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
+  {k:'cafe',n:'Café Mukatz',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};

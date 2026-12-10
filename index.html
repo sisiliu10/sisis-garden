@@ -1645,11 +1645,23 @@ button.vegs:disabled{opacity:.45;cursor:default;background:none}
 .vegc .vn{min-width:18px;width:auto}
 .vegn{font-size:13px;color:var(--muted);margin:10px 8px 0;text-align:left;line-height:18px}
 /* Ida's menu in Café Ida: a little chalkboard in a wooden frame (03-cafe.js) */
-#cfmM .panel.cfmp{width:min(330px,100%);background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
+#cfmM .panel.cfmp{width:min(440px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
 #cfmM h2.cfmh{display:block;margin:2px 0 2px;font-size:24px;font-weight:700;color:#efe9dc;letter-spacing:.5px}
 .cfmt{margin:10px 0 2px;font-size:14px;font-weight:600;color:#f4a7b9}
 .cfmt.eat{color:#e8b06a}
-.cfml{display:flex;flex-direction:column}
+.cfml{display:flex;flex-direction:column;overflow-y:auto;min-height:0;flex:0 0 auto;scrollbar-width:thin;scrollbar-color:#5a6a5e transparent}
+.cfms{margin:0 0 8px;font-size:13px;color:#b9c3b5}
+.cfmtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.cfmtab{font:inherit;font-size:14px;line-height:18px;padding:3px 7px;background:none;border:2px solid #5a6a5e;color:#efe9dc;cursor:pointer}
+.cfmtab.on{background:#efe9dc;border-color:#efe9dc;color:#2f3a32}
+.cfmtab:focus-visible{outline:2px solid #f4a7b9;outline-offset:1px}
+.cfmi[hidden]{display:none}
+.cfmnm{display:flex;flex-direction:column;line-height:18px}
+.cfmnm small{font-size:12px;line-height:15px;color:#b9c3b5}
+.cfmo{margin-top:0}
+.cfmmore{height:10px;margin:2px 0 4px;display:flex;justify-content:center;visibility:hidden}
+.cfmmore.on{visibility:visible}
+.cfmmore::before{content:'';width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #f2c94c}
 .cfmi{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;width:100%;background:none;border:0;padding:3px 6px;font:inherit;font-size:16px;color:#efe9dc;text-align:left;cursor:pointer}
 .cfmc{display:inline-flex;align-items:center;gap:5px;color:#f2c94c;font-size:15px;padding-right:2px}
 .cfmc::before{content:'';width:8px;height:8px;background:#f2c94c;box-shadow:inset -2px -2px 0 #a8781c}
@@ -5288,10 +5300,10 @@ const CF_OBJ=[
   {k:'exit',x:CF_DX,y:CF_TB-6,label:'Back to the garden',act:()=>exitCafe(),box:[CF_DX-14,CFH-30,CF_DX+14,CFH+16]},   // the door itself and the mat in front of it
   {k:'ida',x:CF_IDA.x,y:122,get label(){return idaState().away?'Read the note':'Talk to Ida';},get sub(){return idaState().away?'She is out':'She remembers you';},act:()=>openIda(),   // her box follows her when she's out at a table; while she's away, the note on the counter
     get box(){const s=idaState();if(s.away)return [IDA_NOTE.x-6,76,IDA_NOTE.x+16,100];return s.out?[s.x-9,s.y-31,s.x+9,s.y]:[CF_IDA.x-16,60,CF_IDA.x+16,100];},get hl(){const s=idaState();return s.out?[s.x-8,s.y-30,s.x+8,s.y-1]:[CF_IDA.x-13,62,CF_IDA.x+13,98];}},
-  {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[34,4,76,37]},
+  {k:'menu',x:55,y:122,label:'The menu',sub:'Coffee, tea, pastries, sandwiches',act:()=>openCafeMenu(),box:[34,4,76,37]},
   {k:'cakes',x:64,y:122,label:'The cake case',sub:'Tarts, rolls and slices',act:()=>openCafeMenu(),box:[44,56,84,86]},
   ...CF_SEATS.map(([x,y,k,ux,uy],i)=>k==='couch'?{k:'seat'+i,seat:i,quiet:true,x:-999,y:-999,act:()=>{},box:[-99,-99,-98,-98]}:({k:'seat'+i,seat:i,x:ux,y:uy,quiet:true,get label(){return cSeat===i?'Get up':'Sit down';},act:()=>cafeSit(i),box:k==='long'?[x-8,y-24,x+8,y-6]:[x-7,y-20,x+7,y-1]})),
-  ...[0].map(()=>({k:'sign',x:CF_SIGN[0],y:CF_SIGN[1]-6,label:'The menu',sub:'Coffee, matcha, acai bowl, banana bread',act:()=>openCafeMenu(),box:[CF_SIGN[0]-8,CF_SIGN[1]-17,CF_SIGN[0]+8,CF_SIGN[1]+1]})),
+  ...[0].map(()=>({k:'sign',x:CF_SIGN[0],y:CF_SIGN[1]-6,label:'The menu',sub:'Coffee, tea, pastries, sandwiches',act:()=>openCafeMenu(),box:[CF_SIGN[0]-8,CF_SIGN[1]-17,CF_SIGN[0]+8,CF_SIGN[1]+1]})),
 ];
 function cfBenchSat(){return cSeat===13||livePeers().some(p=>p.scene==='house'&&p.hr===5&&p.cs===14);}
 function cSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs){s.add(p.cs-1);if(p.cs===18){s.add(0);s.add(1);}}});townSeats().forEach(i=>s.add(i));return s;}   // someone lying on the settee takes its first two places
@@ -6348,32 +6360,130 @@ idaFor.onclick=async()=>{if(!window.__npc)return;
   const box=idaP.querySelector('#idaForMsg');box.hidden=false;
   if(ok){box.textContent='Ida tears out your page. Next time she meets you, it is like the first time.';idaMem={stage:'stranger',visits:0};idaFriend();idaHello=false;}
   else box.textContent=IDA_LOST;};
-/* ---- Ida's menu (Sisi, 6 Dec 2026): a chalkboard card with her eight things, each with its own little picture (Bob);
-   tap one and you ask Ida for it. ---- */
+/* ---- the menu (Sisi, 10 Dec 2026: "this should be the menu", a real Pâtisserie-Café card; before: eight things, 6 Dec):
+   six tabs on the chalkboard, each thing with its own little picture (one shape per kind, its own colours) and a price
+   in coins (the card's euros, rounded). Tap one and Ida makes it. Brand names are plain names here. ---- */
 const CF_MENU_PAL={k:'#2a2430',w:'#fffdf7',W:'#e5d2ae',f:'#f3e2c2',h:'#8a5a36',c:'#4a2e20',C:'#a8744a',v:'#9cb88a',g:'#5f9a44',G:'#a8d08d',
-  a:'#5a2a5e',A:'#8e3f8e',y:'#ffe27a',n:'#9a6438',N:'#6b4430',Y:'#c98a4a',T:'#c8a27a',r:'#e8506c',O:'#d98a5a',b:'#d8a066',B:'#f0c890',d:'#4a2e20',S:'#d9c4a3',s:'#c9d3dd'};
-const CF_PRICE={espresso:2,americano:3,cappuccino:4,'flat white':4,'matcha latte':5,'acai bowl':6,'pain au chocolat':3,'banana bread':3};
+  a:'#5a2a5e',A:'#8e3f8e',y:'#ffe27a',n:'#9a6438',N:'#6b4430',Y:'#c98a4a',T:'#c8a27a',r:'#e8506c',O:'#d98a5a',b:'#d8a066',B:'#f0c890',d:'#4a2e20',S:'#d9c4a3',s:'#c9d3dd',
+  x:'#e5d2ae',X:'#f3e2c2',z:'#e8506c',Z:'#5f9a44'};
+// the shapes: x and X are each thing's own colours, z and Z its toppings
+const CF_ART={
+  cup:['...s..s.....','.kkkkkkkkk..','.kffhfhffk..','.kfffhfffkkk','.kwwwwwwwk.k','.kwwwwwwWkkk','..kwwwwWk...','kkkkkkkkkkk.','.kSSSSSSSk..','..kkkkkkk...'],
+  flat:['..s..s....','.kkkkkkk..','.kXXXXXk..','.kTTwTTkkk','.kwwwwwk.k','.kwwwwWkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...'],
+  mug:['..s..s....','.kkkkkkk..','.kxxxxxk..','.kwwwwwkkk','.kwwwwwk.k','.kwwwwwk.k','.kwwwwwkkk','.kwwwwWk..','..kkkkk...'],
+  esp:['..s.s....','.........','..kkkkk..','..kCcCk..','..kwwwkkk','..kwwWk.k','...kwkkkk','kkkkkkkk.','.kSSSSk..','..kkkk...'],
+  esp2:['..s..s....','.kkkkkkk..','.kCcCcCkkk','.kcCcCck.k','.kwwwwwkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...'],   // one wider cup, a double crema
+  glass:['.kkkkkk.','.kXXXXk.','.kXXXXk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','..kkkk..'],
+  ice:['.kkkkkk.','.kXXXXk.','.kxwxxk.','.kxxxwk.','.kwxxxk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','..kkkk..'],
+  tea:['.s..s....','.........','kkkkkk...','kZZxxkkk.','kxxxxk.k.','kxxxxk.k.','kxxxxkkk.','.kxxk....','..kk.....'],
+  bottle:['...kk...','...kk...','..kxxk..','.kxxxxk.','.kxxxxk.','.kXXXXk.','.kXXXXk.','.kxxxxk.','.kxxxxk.','..kkkk..'],
+  juice:['.....kz.','....kz..','.kkkkkk.','.kXxxxk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','.kxxxxk.','..kkkk..'],
+  croissant:['...kkkkkk...','.kkBbBbBbkk.','kBbBbBbBbBbk','kbBbkkkkbBbk','kbBk....kBbk','.kk......kk.'],   // a crescent, its horns bent down (Vera)
+  brioche:['....kkk....','...kBBBk...','..kkbbbkk..','.kBBBBBBBk.','kBBbBBBbBBk','kbbbbbbbbbk','.kYkYkYkYk.','..kkkkkkk..'],   // domed, a top knot, a fluted case
+  pain:['.kkkkkkkkkk.','kdBBBBBBBBdk','kdbBbbBbbbdk','kdbbbbbbbbdk','.kkkkkkkkkk.'],
+  swirl:['..kkkkkk..','.kBBBBBBk.','kBbkkkkbBk','kBkBBBBkBk','kBkBkkzkBk','kBkBzkBkBk','kBbkkkBbBk','.kBBBBBBk.','..kkkkkk..'],   // a spiral from above
+  tart:['k.........','kkk.......','kXXkk.....','kXzXXkk...','kXXXXzXkk.','kbbbbbbbbk','kkkkkkkkkk'],
+  cake:['..kkkkkkk.','.kzXXXXXk.','kkkkkkkkk.','kXXXXXXXk.','kxxxxxxxk.','kXXXXXXXk.','kxxxxxxxk.','kkkkkkkkk.'],
+  eclair:['.kkkkkkkkk.','kXXXXXXXXXk','kbbbbbbbbbk','.kkkkkkkkk.'],
+  macaron:['.kkkkk.','kXXXXXk','kwwwwwk','kXXXXXk','.kkkkk.'],
+  small:['.kkkkkk.','kzXXXXXk','kxxxxxxk','kxxxxxxk','.kkkkkk.'],
+  bowl:['...kkkkkk...','.kkXXzzXXkk.','kXXzXXZXXzXk','kxxxxxxxxxxk','kkkkkkkkkkkk','.kSSSSSSSSk.','..kSSSSSSk..','...kkkkkk...'],
+  baguette:['..kkkkkkkkkk..','.kBBBBBBBBBBk.','kZZZZZZZZZZZZk','kXXXXXXXXXXXXk','kXzXXzXXzXXzXk','.kbbbbbbbbbbk.','..kkkkkkkkkk..'],   // ham folded under lettuce
+  bagsal:['..kkkkkkkkkk..','.kBBBBBBBBBBk.','kXzXXzXXzXXzXk','kXXXXXXXXXXXXk','kyyyyyyyyyyyyk','.kbbbbbbbbbbk.','..kkkkkkkkkk..'],   // salami slices over parmesan
+  baggoat:['..kkkkkkkkkk..','.kBzBBzBBzBBk.','kwwwwwwwwwwwwk','kwZwwwZwwwZwwk','.kbbbbbbbbbbk.','..kkkkkkkkkk..'],   // goat cheese, honey on the crust
+  bread:['.kkkkkkkk.','kNNNNNNNNk','kZzZzZzZzk','kXXXXXXXXk','kNNNNNNNNk','.kkkkkkkk.'],
+  bruschetta:['kkkkkkkkkk','kzZzXzZzXk','kbbbbbbbbk','kkkkkkkkkk'],
+  piadina:['....kkkkk.','..kkBBBBk.','.kBzZXXBk.','kBBBBBBk..','kkkkkkk...'],
+  toast:['.kkkkkkkk.','kBbBbBbBBk','kyyyyyyyyk','kBBBBBBBBk','.kkkkkkkk.'],
+};
+const CF_TABS=[['coffee','Coffee'],['tea','Tea and milk'],['cold','Cold'],['pastry','Pâtisserie'],['breakfast','Breakfast'],['sandwich','Sandwiches']];
+// k: the name inside the game (plain letters), n: on the card, t: tab, a: shape, p: coins, c: its colours, h: what you hold
 const CF_MENU=[
-  {k:'cappuccino',n:'Cappuccino',g:0,art:['...s..s.....','.kkkkkkkkk..','.kffhfhffk..','.kfffhfffkkk','.kwwwwwwwk.k','.kwwwwwwWkkk','..kwwwwWk...','kkkkkkkkkkk.','.kSSSSSSSk..','..kkkkkkk...']},
-  {k:'flat white',n:'Flat white',g:0,art:['..s..s....','.kkkkkkk..','.kfffffk..','.kTTwTTkkk','.kwwwwwk.k','.kwwwwWkkk','..kwwwk...','kkkkkkkkk.','.kSSSSSk..','..kkkkk...']},
-  {k:'matcha latte',n:'Matcha latte',g:0,art:['.kkkkkk.','.kwfffk.','.kwGGGk.','.kwGGGk.','.kwgggk.','.kwgggk.','.kwgggk.','.kwgggk.','..kkkk..']},
-  {k:'americano',n:'Americano',g:0,art:['..s..s....','.kkkkkkk..','.kcccCck..','.kwwwwwkkk','.kwwwwwk.k','.kwwwwwk.k','.kwwwwwkkk','.kwwwwWk..','..kkkkk...']},
-  {k:'espresso',n:'Espresso',g:0,art:['..s.s....','.........','..kkkkk..','..kCcCk..','..kwwwkkk','..kwwWk.k','...kwkkkk','kkkkkkkk.','.kSSSSk..','..kkkk...']},
-  {k:'acai bowl',n:'Acai bowl',g:1,art:['...kkkkkk...','.kkyyAArrkk.','kAAyyAArrAAk','kAaAAAAaAAak','kkkkkkkkkkkk','.kOOOOOOOOk.','..kOOOOOOk..','...kkkkkk...']},
-  {k:'pain au chocolat',n:'Pain au chocolat',g:1,art:['.kkkkkkkkkk.','kdBBBBBBBBdk','kdbBbbBbbbdk','kdbbbbbbbbdk','.kkkkkkkkkk.']},
-  {k:'banana bread',n:'Banana bread',g:1,art:['..kkkkkkkk..','.kNNNNNNNNk.','kNNYYYYYYNNk','knnnnnnnnnnk','knnnnnnnnnnk','.kkkkkkkkkk.']},
+  {k:'espresso',n:'Espresso',t:'coffee',a:'esp',p:2,h:['e','#6a3a22']},
+  {k:'espresso doppio',n:'Espresso doppio',t:'coffee',a:'esp2',p:4,h:['e','#6a3a22']},
+  {k:'cappuccino',n:'Cappuccino, small',t:'coffee',a:'cup',p:4,h:['c','#e5d2ae']},
+  {k:'large cappuccino',n:'Cappuccino, large',t:'coffee',a:'cup',p:5,h:['c','#e5d2ae']},
+  {k:'flat white',n:'Flat white',t:'coffee',a:'flat',p:5,h:['c','#d9b98a']},
+  {k:'latte macchiato',n:'Latte macchiato',t:'coffee',a:'glass',p:4,c:{X:'#fffdf7',x:'#d9b98a'},h:['g','#d9b98a']},
+  {k:'cafe au lait',n:'Café au lait',t:'coffee',a:'mug',p:4,c:{x:'#c8a27a'},h:['c','#c8a27a']},
+  {k:'filter coffee',n:'Cup of coffee',t:'coffee',a:'mug',p:3,c:{x:'#4a2e20'},h:['c','#4a2e20']},
+  {k:'iced latte',n:'Iced latte',t:'coffee',a:'ice',p:5,c:{X:'#fffdf7',x:'#c8a27a'},h:['g','#c8a27a']},
+  {k:'frappe',n:'Frappé',t:'coffee',a:'glass',p:5,c:{X:'#fffdf7',x:'#a8744a'},h:['g','#a8744a']},
+  {k:'tea',n:'Tea',s:'Verbena, chamomile, rooibos, green, peppermint, fruit or black',t:'tea',a:'tea',p:4,c:{x:'#c98a4a',Z:'#c98a4a'},h:['g','#c98a4a']},
+  {k:'mint tea',n:'Fresh mint tea',t:'tea',a:'tea',p:4,c:{x:'#c8d88a',Z:'#5f9a44'},h:['g','#c8d88a']},
+  {k:'ginger tea',n:'Ginger tea with lemon',t:'tea',a:'tea',p:4,c:{x:'#e8c060',Z:'#ffe27a'},h:['g','#e8c060']},
+  {k:'milk',n:'Milk, hot or cold',t:'tea',a:'glass',p:3,c:{X:'#ffffff',x:'#fffdf7'},h:['g','#fffdf7']},
+  {k:'almond milk',n:'Hot milk with almond syrup',t:'tea',a:'mug',p:4,c:{x:'#f3e2c2'},h:['c','#f3e2c2']},
+  {k:'cola',n:'Cola',t:'cold',a:'bottle',p:4,c:{x:'#3a2418',X:'#e8506c'},h:['o','#3a2418']},
+  {k:'orange soda',n:'Orange soda',t:'cold',a:'bottle',p:4,c:{x:'#f2a03a',X:'#3a5f96'},h:['o','#f2a03a']},
+  {k:'lemonade',n:'Lemonade',t:'cold',a:'bottle',p:5,c:{x:'#f2e27a',X:'#fffdf7'},h:['o','#f2e27a']},
+  {k:'iced tea',n:'Iced tea',t:'cold',a:'bottle',p:5,c:{x:'#c97a3a',X:'#8fd17c'},h:['o','#c97a3a']},
+  {k:'herbal soda',n:'Elderflower soda',t:'cold',a:'bottle',p:5,c:{x:'#e8e0b0',X:'#9a6ad6'},h:['o','#e8e0b0']},
+  {k:'water',n:'Mineral water, still or sparkling',t:'cold',a:'bottle',p:4,c:{x:'#cfe8f0',X:'#4b9bd6'},h:['o','#cfe8f0']},
+  {k:'nectar',n:'Nectar',s:'Cloudy apple, rhubarb, blackcurrant or orange',t:'cold',a:'juice',p:4,c:{x:'#e8b84a',X:'#f6dc8a'},h:['g','#e8b84a']},
+  {k:'spritzer',n:'Nectar spritzer',t:'cold',a:'juice',p:4,c:{x:'#f0d070',X:'#fffdf7'},h:['g','#f0d070']},
+  {k:'fresh juice',n:'Fresh juice',s:'Orange, apple, carrot, ginger, any mix',t:'cold',a:'juice',p:5,c:{x:'#f2a03a',X:'#f6c46a'},h:['g','#f2a03a']},
+  {k:'hot lemon',n:'Lemon, hot or cold',t:'cold',a:'juice',p:4,c:{x:'#f6e9a0',X:'#fffdf7',z:'#ffe27a'},h:['g','#f6e9a0']},
+  {k:'bitter soda',n:'Bitter soda (no alcohol)',t:'cold',a:'bottle',p:4,c:{x:'#d9483b',X:'#fffdf7'},h:['o','#d9483b']},
+  {k:'brioche',n:'Brioche',t:'pastry',a:'brioche',p:3,h:['p','#e8b86a']},
+  {k:'croissant',n:'Croissant',t:'pastry',a:'croissant',p:3,h:['p','#e8a84a']},
+  {k:'pain au chocolat',n:'Pain au chocolat',t:'pastry',a:'pain',p:3,h:['p','#e8a84a']},
+  {k:'raisin swirl',n:'Raisin swirl',t:'pastry',a:'swirl',p:4,c:{z:'#5a2a5e'},h:['p','#d8a066']},
+  {k:'apple tart',n:'Apple tart',t:'pastry',a:'tart',p:4,c:{X:'#f2d16b',z:'#e8506c'},h:['p','#f2d16b']},
+  {k:'pear tart',n:'Pear tart',t:'pastry',a:'tart',p:5,c:{X:'#e8e0a0',z:'#8fb04a'},h:['p','#e8e0a0']},
+  {k:'cake',n:'Chocolate or lemon cake',t:'pastry',a:'cake',p:4,c:{X:'#6a3a24',x:'#f2d16b',z:'#ffe27a'},h:['p','#6a3a24']},
+  {k:'mukatz au chocolat',n:'Mukatz au chocolat',s:'The house cake',t:'pastry',a:'cake',p:5,c:{X:'#4a2e20',x:'#8a5a36',z:'#e8506c'},h:['p','#4a2e20']},
+  {k:'eclair',n:'Éclair',t:'pastry',a:'eclair',p:4,c:{X:'#5a3420'},h:['p','#5a3420']},
+  {k:'gateau au chocolat',n:'Gâteau au chocolat',t:'pastry',a:'cake',p:4,c:{X:'#5a3420',x:'#6a3a24',z:'#fffdf7'},h:['p','#5a3420']},
+  {k:'cheesecake',n:'Cheesecake',t:'pastry',a:'cake',p:4,c:{X:'#fff6dc',x:'#fff0c8',z:'#e8506c'},h:['p','#fff0c8']},
+  {k:'petit four',n:'Petit four',t:'pastry',a:'small',p:3,c:{X:'#f4a7b9',x:'#fffdf7',z:'#e8506c'},h:['p','#f4a7b9']},
+  {k:'tarte au citron',n:'Tarte au citron',t:'pastry',a:'tart',p:6,c:{X:'#ffe27a',z:'#fffdf7'},h:['p','#ffe27a']},
+  {k:'macaron',n:'Macaron',t:'pastry',a:'macaron',p:2,c:{X:'#c9a6e8'},h:['p','#c9a6e8']},
+  {k:'florentine',n:'Florentine',t:'pastry',a:'small',p:2,c:{X:'#c99b5c',x:'#4a2e20',z:'#e8b86a'},h:['p','#c99b5c']},
+  {k:'financier',n:'Financier',t:'pastry',a:'small',p:4,c:{X:'#e8b86a',x:'#d8a066',z:'#f0c890'},h:['p','#e8b86a']},
+  {k:'fruit crumble',n:'Fruit crumble (vegan)',t:'pastry',a:'bowl',p:4,c:{X:'#d8a066',x:'#c96f6f',z:'#f0c890',Z:'#e8506c'},h:['b','#c96f6f']},
+  {k:'fruit salad',n:'Fresh fruit salad',t:'breakfast',a:'bowl',p:5,c:{X:'#f2a03a',x:'#ffe27a',z:'#e8506c',Z:'#8fd17c'},h:['b','#f2a03a']},
+  {k:'fruit salad with yogurt',n:'Fruit salad with yogurt',t:'breakfast',a:'bowl',p:6,c:{X:'#fffdf7',x:'#f2a03a',z:'#e8506c',Z:'#8fd17c'},h:['b','#fffdf7']},
+  {k:'fruit salad with muesli',n:'Fruit salad with muesli and yogurt',t:'breakfast',a:'bowl',p:6,c:{X:'#c99b5c',x:'#fffdf7',z:'#e8506c',Z:'#f2a03a'},h:['b','#c99b5c']},
+  {k:'bircher muesli',n:'Bircher muesli',s:'Homemade, also with fruit',t:'breakfast',a:'bowl',p:6,c:{X:'#e5d2ae',x:'#d8c090',z:'#e8506c',Z:'#c99b5c'},h:['b','#e5d2ae']},
+  {k:'yogurt with honey',n:'Natural yogurt with honey',t:'breakfast',a:'bowl',p:4,c:{X:'#fffdf7',x:'#fff6e2',z:'#f2c94c',Z:'#f2c94c'},h:['b','#fffdf7']},
+  {k:'ham baguette',n:'Baguette, rosemary ham and gruyère',t:'sandwich',a:'baguette',p:4,c:{X:'#e8a0a0',z:'#c97a7a',Z:'#8fd17c'},h:['s','#e8a0a0']},
+  {k:'salami baguette',n:'Baguette, salami, parmesan and Dijon',t:'sandwich',a:'bagsal',p:4,c:{X:'#c96f6f',z:'#7a2a2a'},h:['s','#c96f6f']},
+  {k:'goat cheese baguette',n:'Baguette, goat cheese, truffle cream and honey',t:'sandwich',a:'baggoat',p:4,c:{z:'#f2c94c',Z:'#6a7a4a'},h:['s','#fffdf7']},
+  {k:'ham mozzarella sandwich',n:'Wholegrain, ham and mozzarella',t:'sandwich',a:'bread',p:5,c:{X:'#e8a0a0',z:'#fffdf7',Z:'#fffdf7'},h:['s','#e8a0a0']},
+  {k:'brie sandwich',n:'Wholegrain, brie, fig mustard and rocket',t:'sandwich',a:'bread',p:5,c:{X:'#f6ead2',z:'#8a4a6a',Z:'#5f9a44'},h:['s','#f6ead2']},
+  {k:'herb cheese sandwich',n:'Wholegrain, herb cream cheese and paprika',t:'sandwich',a:'bread',p:5,c:{X:'#f6ead2',z:'#d9483b',Z:'#8fd17c'},h:['s','#f6ead2']},
+  {k:'bruschetta',n:'Bruschetta, mozzarella, tomato and pesto',t:'sandwich',a:'bruschetta',p:5,c:{X:'#fffdf7',z:'#d9483b',Z:'#5f9a44'},h:['s','#d9483b']},
+  {k:'chorizo bruschetta',n:'Bruschetta, chorizo, fennel salami and mozzarella',t:'sandwich',a:'bruschetta',p:5,c:{X:'#fffdf7',z:'#b5552a',Z:'#c96f6f'},h:['s','#b5552a']},
+  {k:'piadina',n:'Piadina',t:'sandwich',a:'piadina',p:4,c:{X:'#e8a0a0',z:'#fffdf7',Z:'#8fd17c'},h:['s','#f0c890']},
+  {k:'toast',n:'Toast with gruyère and ham',t:'sandwich',a:'toast',p:4,h:['s','#f0c890']},
 ];
+const CF_PRICE={};CF_MENU.forEach(it=>CF_PRICE[it.k]=it.p);
 const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
-cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="Ida\'s menu"><h2 class="cfmh">Café Ida</h2>'+
-  '<h3 class="cfmt">Drinks</h3><div class="cfml" id="cfmD"></div><h3 class="cfmt eat">To eat</h3><div class="cfml" id="cfmE"></div>'+
-  '<p class="cfmn sm" id="cfmN">Tap one to order. Ida makes it fresh.</p></div>';
+cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="Ida\'s menu"><h2 class="cfmh">Café Mukatz</h2><p class="cfms">Pâtisserie and café</p>'+
+  '<div class="cfmtabs" role="tablist" id="cfmT"></div><div class="cfml" id="cfmL"></div><div class="cfmmore" id="cfmMore" aria-hidden="true"></div>'+
+  '<p class="cfmn sm" id="cfmN">Tap one to order. Ida makes it fresh.</p><p class="cfmn sm cfmo">Oat or soy milk? Just ask Ida.</p></div>';
 document.body.appendChild(cfmM);
-CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='cfmi';b.dataset.k=it.k;
-  const pic=document.createElement('span');pic.className='cfmp2';pic.appendChild(pxArt(it.art,CF_MENU_PAL,true));
-  b.append(pic,pgEl('span','',it.n),pgEl('span','cfmc',String(CF_PRICE[it.k])));b.setAttribute('aria-label',it.n+', '+CF_PRICE[it.k]+' coins');
+let cfmTab='coffee';
+CF_TABS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='cfmtab';b.dataset.t=k;b.setAttribute('role','tab');b.textContent=n;
+  b.onclick=()=>cfmShow(k);cfmM.querySelector('#cfmT').appendChild(b);});
+CF_MENU.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='cfmi';b.dataset.k=it.k;b.dataset.t=it.t;
+  const pic=document.createElement('span');pic.className='cfmp2';pic.appendChild(pxArt(CF_ART[it.a],Object.assign({},CF_MENU_PAL,it.c||{}),true));
+  const nm=pgEl('span','cfmnm',it.n);if(it.s)nm.appendChild(pgEl('small','',it.s));
+  b.append(pic,nm,pgEl('span','cfmc',String(it.p)));b.setAttribute('aria-label',it.n+', '+it.p+' coins');
   b.onclick=()=>{closeCafeMenu();cafeOrder(it.k);};
-  cfmM.querySelector(it.g?'#cfmE':'#cfmD').appendChild(b);});
-function openCafeMenu(){if(idaAwayNow()){idaNoteSay();return;}   /* nobody behind the bar */cfmM.querySelector('#cfmN').textContent='Tap one to order. You have '+wallet().n+' coins.';cfmM.classList.add('show');}
+  cfmM.querySelector('#cfmL').appendChild(b);});
+function cfmShow(k){cfmTab=k;cfmM.querySelectorAll('.cfmtab').forEach(b=>{const on=b.dataset.t===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  cfmM.querySelectorAll('.cfmi').forEach(b=>{b.hidden=b.dataset.t!==k;});cfmM.querySelector('#cfmL').scrollTop=0;cfmFit();}
+// the list shows whole rows only (Vera: no half rows at the edge), and a small arrow says there is more below
+function cfmFit(){const L=cfmM.querySelector('#cfmL');if(!cfmM.classList.contains('show'))return;L.style.maxHeight='none';
+  const P=cfmM.querySelector('.cfmp'),room=Math.min(440,innerHeight-24-(P.offsetHeight-L.offsetHeight));let h=0,n=0;
+  for(const r of L.querySelectorAll('.cfmi:not([hidden])')){if(h+r.offsetHeight>room&&n>=3)break;h+=r.offsetHeight;n++;}
+  L.style.maxHeight=h+'px';cfmMoreTick();}
+function cfmMoreTick(){const L=cfmM.querySelector('#cfmL');cfmM.querySelector('#cfmMore').classList.toggle('on',L.scrollTop+L.clientHeight<L.scrollHeight-2);}
+cfmM.querySelector('#cfmL').addEventListener('scroll',cfmMoreTick,{passive:true});addEventListener('resize',()=>cfmFit());
+cfmShow('coffee');
+function openCafeMenu(){if(idaAwayNow()){idaNoteSay();return;}   /* nobody behind the bar */cfmM.querySelector('#cfmN').textContent='Tap one to order. You have '+wallet().n+' coins.';cfmM.classList.add('show');cfmFit();}
 /* ---- ordering (Sisi, 8 Dec 2026: "real verbs", a café like SimCity's): everything on the menu has a price in coins. You
    pay, Ida makes it (the machine hisses and steams), and a few seconds later it is in your hands. Sit down and you sip
    it, now and then. It lasts a while, then it's finished; it stays in the café when you leave. Nothing is stored. ---- */
@@ -6381,12 +6491,13 @@ const CF_MAKE=4500,CF_KEEP=180000;
 let cfOrd=null,cfHeld=null,cfIdaSay=null,cfSitT=0,cfSeatAsked=false;
 function cfIda(t,ms){if(idaAwayNow())return;   // she isn't here to say it
   cfIdaSay={t,until:performance.now()+(ms||4500)};}
-function cfName(k){const it=CF_MENU.find(q=>q.k===k);return it?it.n.toLowerCase():k;}
+const CF_SAY={'cafe au lait':'café au lait',eclair:'éclair',frappe:'frappé','gateau au chocolat':'gâteau au chocolat','filter coffee':'cup of coffee',cake:'slice of cake',water:'water','hot lemon':'lemon'};
+function cfName(k){return CF_SAY[k]||k;}   // how Ida says it
 function cafeOrder(k){const p=CF_PRICE[k];if(!p)return false;
   if(cfOrd){cfIda('One thing at a time, dear. Yours is nearly ready.');return false;}
   const w=wallet();if(w.n<p){try{Sfx.err();}catch(e){}cfIda("That's "+p+" coins, dear. The garden grass always has a few.",5500);return false;}
   w.n-=p;saveWallet();try{Sfx.coin(false);}catch(e){}cfHeld=null;cfOrd={k,at:performance.now()+CF_MAKE};
-  npcEvent('ida','order',{item:cfName(k)});   // after two of the same it is "your usual" (on the server, in your own row)
+  npcEvent('ida','order',{item:k});   // after two of the same it is "your usual" (on the server, in your own row)
   const n=cfName(k),a=/^[aeiou]/.test(n)?'An ':'A ';
   cfIda([a+n+', coming right up.','One '+n+'. Give me a moment.',a+n+'. Good choice.'][Math.floor(Math.random()*3)]);
   setTimeout(()=>{try{Sfx.pour();}catch(e){}},500);return true;}
@@ -6395,19 +6506,20 @@ function cafeOrderTick(){if(!cfOrd||performance.now()<cfOrd.at)return;
   const nm=(me().name||'').trim().split(/\s+/)[0];let tip=0;try{tip=localStorage.getItem('garden-cafe-gifttip')?0:1;localStorage.setItem('garden-cafe-gifttip','1');}catch(e){}
   cfIda(tip?'Here you go'+(nm?', '+nm:'')+'. Or treat someone: just tap them.':'Here you go'+(nm?', '+nm:'')+'. Enjoy.',tip?6500:4500);}
 // what you hold, small: a cup, a glass, a bowl or a pastry on a plate
-const CF_ITEM={cappuccino:['c','#e5d2ae'],'flat white':['c','#d9b98a'],americano:['c','#4a2e20'],espresso:['e','#6a3a22'],'matcha latte':['g','#8bbf6a'],
-  'acai bowl':['b','#5a2a5e'],'pain au chocolat':['p','#e8a84a'],'banana bread':['p','#9a6438']};
+const CF_ITEM={};CF_MENU.forEach(it=>CF_ITEM[it.k]=it.h);
 function cfItem(k,x,y){const [f,c]=CF_ITEM[k]||['c','#e5d2ae'];
   if(f==='c'){R(x,y,6,6,CF_INK);R(x+1,y+1,4,4,'#fffdf7');R(x+1,y+1,4,1,c);R(x+6,y+2,2,1,CF_INK);R(x+7,y+2,1,2,CF_INK);R(x+6,y+3,1,1,CF_INK);return;}
   if(f==='e'){R(x+1,y+1,5,5,CF_INK);R(x+2,y+2,3,3,'#fffdf7');R(x+2,y+2,3,1,c);R(x+6,y+3,1,1,CF_INK);return;}
   if(f==='g'){R(x,y-1,5,7,CF_INK);R(x+1,y,3,5,c);R(x+1,y,3,1,'#cfe8a8');R(x+1,y+4,3,1,shade(c,-.15));return;}
+  if(f==='o'){R(x+1,y-3,3,2,CF_INK);R(x,y-1,5,8,CF_INK);R(x+1,y,3,6,c);R(x+1,y+2,3,2,'#fffdf7');R(x+1,y,1,6,shade(c,.25));return;}   // a bottle
+  if(f==='s'){R(x-1,y+1,10,5,CF_INK);R(x,y+2,8,1,'#f0c890');R(x,y+3,8,1,c);R(x,y+4,8,1,'#d8a066');return;}   // a sandwich
   if(f==='b'){R(x-1,y+2,8,4,CF_INK);R(x,y+3,6,2,'#d98a5a');R(x,y+2,6,1,c);R(x+1,y+2,1,1,'#ffe27a');R(x+4,y+2,1,1,'#e8506c');return;}
   R(x-1,y+4,9,2,CF_INK);R(x,y+4,7,1,'#e6eef2');R(x,y+1,6,3,CF_INK);R(x+1,y+2,4,1,c);R(x+1,y+1,4,1,shade(c,.2));}
 function cfHeldK(){if(cfHeld&&performance.now()>cfHeld.until)cfHeld=null;return cfHeld&&cfHeld.k;}
 // in your hand at the side while you stand; seated it rests at your chest and comes up to your mouth now and then
 function cfHeldDraw(x,fy,t,seated){const k=cfHeldK();if(k)cfHand(k,x,fy,t,seated);}
 function cfHand(k,x,fy,t,seated){if(!seated){cfItem(k,x+5,fy-15);return;}
-  const up=(t%6)<1.2&&CF_ITEM[k][0]!=='b';cfItem(k,x+3,up?fy-19:fy-12);}
+  const up=(t%6)<1.2&&(CF_ITEM[k]||'c')[0]!=='b';cfItem(k,x+3,up?fy-19:fy-12);}
 // giving a treat to another player: your presence says "to whom, what, which time" for a few seconds; their game takes it
 // into their hands (once per gift) and Ida tells them who it's from
 let cfGift=null,cfGiftN=0;const cfGiftSeen={};
@@ -6467,7 +6579,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
   R(x-8,y-30,6,10,CF_INK);R(x-7,y-29,4,8,'#e8dcc0');R(x-6,y-26,2,2,'#c9714f');}   // a tote bag
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
-const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Ida</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
+const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Mukatz</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
 function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-60)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-36)*S;   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
@@ -9407,7 +9519,7 @@ const WM_PLACES=[
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
-  {k:'cafe',n:'Café Ida',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
+  {k:'cafe',n:'Café Mukatz',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
@@ -16979,11 +17091,11 @@ function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
 /* ---- treats (Sisi, 8 Dec 2026: real verbs): hold something from Ida's menu and tap a resident in the café, and they get it.
    Each has a favourite; they remember what you gave them (on this device only: counts, the last thing and the day), and
    say so the next time you meet. Nothing goes anywhere. ---- */
-const TOWN_FAV={marta:'pain au chocolat',otto:'americano',pia:'banana bread',leon:'espresso'};
+const TOWN_FAV={marta:'pain au chocolat',otto:'filter coffee',pia:'macaron',leon:'espresso'};
 const TOWN_THANKS={
   marta:{fav:["Someone else's pastry! Oh, you know me.","A pain au chocolat. Ida's are almost as good as mine."],any:["For me? You're a dear.","How kind. I'll have it with my cake."]},
-  otto:{fav:["Black. No fuss. You understand me.","An americano. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
-  pia:{fav:["Banana bread!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
+  otto:{fav:["Black. No fuss. You understand me.","A cup of coffee. Hm. Thank you."],any:["Hm. Not what I'd order. Thank you anyway.","For me? Well. Thanks."]},
+  pia:{fav:["A macaron!! You're the best!","My favourite! Can I save half for Gustav?"],any:["Coffee? I'm nine! I'll give it to Marta.","Thank you! Is this grown-up stuff?"]},
   leon:{fav:["An espresso. Number five. You get me.","You're my first fan, you know that?"],any:["Thanks! Coffee is coffee.","For me? I'll write you a song."]}};
 let townMemo=null;const townHolds={};
 function townDayKey(){return new Date().toISOString().slice(0,10);}
@@ -20253,7 +20365,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796916122"></script>
+<script src="config.js?v=1796920249"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20418,7 +20530,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 16:22';
+  const BUILD = '10.12. 17:30';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21235,7 +21347,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 16:22';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 17:30';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -1627,11 +1627,23 @@ button.vegs:disabled{opacity:.45;cursor:default;background:none}
 .vegc .vn{min-width:18px;width:auto}
 .vegn{font-size:13px;color:var(--muted);margin:10px 8px 0;text-align:left;line-height:18px}
 /* Ida's menu in Café Ida: a little chalkboard in a wooden frame (03-cafe.js) */
-#cfmM .panel.cfmp{width:min(330px,100%);background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
+#cfmM .panel.cfmp{width:min(440px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#2f3a32;border:6px solid #7a4a2a;box-shadow:inset 0 0 0 2px #5a3420,6px 6px 0 rgba(0,0,0,.3);color:#efe9dc;padding:12px 14px 14px}
 #cfmM h2.cfmh{display:block;margin:2px 0 2px;font-size:24px;font-weight:700;color:#efe9dc;letter-spacing:.5px}
 .cfmt{margin:10px 0 2px;font-size:14px;font-weight:600;color:#f4a7b9}
 .cfmt.eat{color:#e8b06a}
-.cfml{display:flex;flex-direction:column}
+.cfml{display:flex;flex-direction:column;overflow-y:auto;min-height:0;flex:0 0 auto;scrollbar-width:thin;scrollbar-color:#5a6a5e transparent}
+.cfms{margin:0 0 8px;font-size:13px;color:#b9c3b5}
+.cfmtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.cfmtab{font:inherit;font-size:14px;line-height:18px;padding:3px 7px;background:none;border:2px solid #5a6a5e;color:#efe9dc;cursor:pointer}
+.cfmtab.on{background:#efe9dc;border-color:#efe9dc;color:#2f3a32}
+.cfmtab:focus-visible{outline:2px solid #f4a7b9;outline-offset:1px}
+.cfmi[hidden]{display:none}
+.cfmnm{display:flex;flex-direction:column;line-height:18px}
+.cfmnm small{font-size:12px;line-height:15px;color:#b9c3b5}
+.cfmo{margin-top:0}
+.cfmmore{height:10px;margin:2px 0 4px;display:flex;justify-content:center;visibility:hidden}
+.cfmmore.on{visibility:visible}
+.cfmmore::before{content:'';width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #f2c94c}
 .cfmi{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;width:100%;background:none;border:0;padding:3px 6px;font:inherit;font-size:16px;color:#efe9dc;text-align:left;cursor:pointer}
 .cfmc{display:inline-flex;align-items:center;gap:5px;color:#f2c94c;font-size:15px;padding-right:2px}
 .cfmc::before{content:'';width:8px;height:8px;background:#f2c94c;box-shadow:inset -2px -2px 0 #a8781c}

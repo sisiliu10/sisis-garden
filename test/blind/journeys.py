@@ -1250,8 +1250,8 @@ def cafe(pw, chk, device):
         pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc-event'?{stage:'regular',days:4,recent:{key:'order-flat white',at:Date.now()}}
           :b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:/markup/.test(b.line)?{reply:'Look! <img src=x onerror=window.__pwned=1>',mood:'happy',stage:'regular'}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',stage:'regular'}):null;}""")
-        c.menu(); c.press(pg.locator(".wml", has_text="Café Ida"))
-        chk("Map -> Café Ida takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
+        c.menu(); c.press(pg.locator(".wml", has_text="Café Mukatz"))
+        chk("Map -> Café Mukatz takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
         pg.wait_for_timeout(1500)
         c.point(*spot("ida"))
         chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
@@ -1501,8 +1501,8 @@ def music(pw, chk, device):
         chk("after the first tap the music plays in the garden", tune("garden"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("and keeps playing (new notes all the time)", pg.evaluate("()=>window.__osc") > n0 + 5)
-        go("Café Ida")
-        chk("Café Ida has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
+        go("Café Mukatz")
+        chk("Café Mukatz has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
@@ -1831,25 +1831,30 @@ def town(pw, chk, device):
         c.close()
 
 
-# --- Ida's menu in Café Ida: the chalkboard opens her eight things; tapping one asks her for it ----------------------
+# --- the menu in Café Mukatz: the chalkboard opens the card (six tabs); tapping one asks Ida for it ----------------------
 def cafe_menu(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')"))
         chk("tapping the chalkboard opens Ida's menu", wait_text_fn(pg, lambda: pg.locator("#cfmM.show").count() == 1, 5000))
-        names = [t.strip().split("\n")[0] for t in pg.locator("#cfmM .cfmi").all_inner_texts()]
-        chk("her eight things, exactly", names == ["Cappuccino", "Flat white", "Matcha latte", "Americano", "Espresso", "Acai bowl", "Pain au chocolat", "Banana bread"], str(names))
-        chk("every one has its own little picture", pg.locator("#cfmM .cfmi canvas").count() == 8)
-        pg.wait_for_timeout(1100)
-        chk("every one has its price", [t.strip() for t in pg.locator("#cfmM .cfmc").all_inner_texts()] == ["4", "4", "5", "3", "2", "6", "3", "3"])
+        vis = lambda: [t.strip().split("\n")[0] for t in pg.locator("#cfmM .cfmi:visible").all_inner_texts()]
+        chk("it opens on the coffee tab: espresso first, a large cappuccino, a flat white", vis()[:2] == ["Espresso", "Espresso doppio"] and "Flat white" in vis() and "Cappuccino, large" in vis(), str(vis()))
+        tabs = [t.strip() for t in pg.locator("#cfmM .cfmtab").all_inner_texts()]
+        chk("six tabs: coffee, tea and milk, cold, pâtisserie, breakfast, sandwiches", tabs == ["Coffee", "Tea and milk", "Cold", "Pâtisserie", "Breakfast", "Sandwiches"], str(tabs))
+        chk("the whole card: over fifty things, each with its own little picture and a price", pg.locator("#cfmM .cfmi").count() >= 50 and pg.locator("#cfmM .cfmi canvas").count() == pg.locator("#cfmM .cfmi").count()
+            and all(t.strip().isdigit() for t in pg.locator("#cfmM .cfmc").all_inner_texts()))
+        c.press(pg.locator("#cfmM .cfmtab", has_text="Pâtisserie"))
+        chk("the pâtisserie tab shows the pastries and the house cake", wait_text_fn(pg, lambda: "Croissant" in vis() and "Mukatz au chocolat" in vis() and "Espresso" not in vis(), 3000), str(vis()))
+        chk("the menu fits the screen (the list scrolls, nothing cut off sideways)", pg.evaluate("()=>{const p=document.querySelector('#cfmM .cfmp').getBoundingClientRect();return p.right<=innerWidth+1&&p.bottom<=innerHeight+1&&p.left>=-1}"))
+        c.press(pg.locator("#cfmM .cfmtab", has_text="Coffee"))
         pg.evaluate("()=>window.__cafeCoins(1)")
-        c.press(pg.locator("#cfmM .cfmi", has_text="Espresso"))
+        c.press(pg.locator("#cfmM .cfmi[data-k='espresso']"))
         chk("without enough coins Ida tells you the price, nothing is made", wait_text_fn(pg, lambda: "2 coins" in (pg.evaluate("()=>window.__cafe().say") or ""), 3000)
             and pg.evaluate("()=>window.__cafe().order") is None and pg.evaluate("()=>window.__cafe().coins") == 1, str(pg.evaluate("()=>window.__cafe()")))
         pg.evaluate("()=>window.__cafeCoins(10)")
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); wait_seen(pg, pg.locator('#cfmM .cfmi').first, 9000)
-        c.press(pg.locator("#cfmM .cfmi", has_text="Espresso"))
+        c.press(pg.locator("#cfmM .cfmi[data-k='espresso']"))
         chk("ordering pays and Ida starts making it", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().order") == "espresso", 3000)
             and pg.evaluate("()=>window.__cafe().coins") == 8 and pg.locator("#cfmM.show").count() == 0, str(pg.evaluate("()=>window.__cafe()")))
         chk("a few seconds later it is in your hands", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") == "espresso", 9000), str(pg.evaluate("()=>window.__cafe()")))
@@ -1864,7 +1869,8 @@ def cafe_gift(pw, chk, device):
         chk("Marta sits in the café in the afternoon", any(r["k"] == "marta" and r["place"] == "cafe" for r in pg.evaluate("()=>window.__town()")))
         pg.evaluate("()=>window.__cafeCoins(10)")
         c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); wait_seen(pg, pg.locator('#cfmM .cfmi').first, 9000)
-        c.press(pg.locator("#cfmM .cfmi", has_text="Pain au chocolat"))
+        c.press(pg.locator("#cfmM .cfmtab", has_text="Pâtisserie"))
+        c.press(pg.locator("#cfmM .cfmi[data-k='pain au chocolat']"))
         chk("the treat is in your hands", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") == "pain au chocolat", 9000))
         c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
         chk("tapping Marta gives it to her, her favourite", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().held") is None and "pastry" in (pg.evaluate("()=>window.__townSays()").get("marta") or "").lower(), 4000),

@@ -50,7 +50,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill; in December snow on the trees and props, painted into the sprites when they are
   made (`wdSnowNow`, cached per season), the floor stays green like the lawn),
-  5 Café Ida (`03-cafe.js`, called Café Moss until 6 Dec 2026, Sisi renamed it; from the map: Ida, an AI host who remembers you.
+  5 Café Mukatz (Sisi renamed it on 10 Dec 2026; Ida still runs it; the code keeps the cf/ida names) (`03-cafe.js`, called Café Moss until 6 Dec 2026, then Café Ida; from the map: Ida, an AI host who remembers you.
   Since 7 Dec (Sisi: no huge walls, no empty foreground, no small furniture, no zoom, the vibe of her garden, real walls,
   only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its
   front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Since the evening of 7 Dec
@@ -167,6 +167,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Nothing is stored anywhere; the strip is only downloaded as a PNG, on phones handed to the phone's own share sheet
   (save to Photos, WhatsApp...: the player's choice, the game sends it nowhere). Sisi chose this (3 and 5 Dec 2026). A native app needs a
   camera usage text.
+- The menu (Sisi, 10 Dec 2026, a real pâtisserie-café card she photographed): `CF_MENU` in `03-cafe.js`, 58 things in six tabs
+  (`CF_TABS`), each with a shape from `CF_ART` and its own colours, a price in coins (the card's euros rounded), what you
+  hold (`h`). Brand names become plain names. Ida's prompt lists the menu (functions/agents). Keys are plain letters.
 - Living NPCs (Sisi, 10 Dec 2026, phase 1; plan doc "Living NPCs: Architektur und Phase 1"): `10-folk.js` holds Ida and the
   residents (FOLK); Ida has a day from the town clock (bake, serve, break at a table, walk, night: away = a note on the counter).
   What an inhabitant knows about a player lives in that player's private row `data/users/<uid>/npc/<who>` (v 2: mems, rel);
