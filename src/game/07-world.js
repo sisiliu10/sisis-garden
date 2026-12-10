@@ -114,13 +114,15 @@ function wxParticles(t,wx,groundY){
 }
 // every step-th flake, falling at speed k (December's light snowfall uses a few slow ones, near only: the faint far
 // ones vanish against the snow and the pale sky)
-function drawFlakes(t,step,k,near){const f=snowFlakes();
-  for(let i=0;i<f.length;i+=step){const s=f[i];if(near&&s.l===0)continue;const y=Math.floor((s.y+t*s.sp*k)%(H+20))-10,x=Math.floor(((s.x+t*s.wind*k+Math.sin(t*s.fq+s.ph)*s.sw)%(W+20)+(W+20))%(W+20))-10;
+let flakesSeen={n:0,at:0,where:''};   // for the checks: how many flakes the last frame drew, and where (counting is exact, pixels are not)
+function drawFlakes(t,step,k,near){const f=snowFlakes();let n=0;
+  for(let i=0;i<f.length;i+=step){n++;const s=f[i];if(near&&s.l===0)continue;const y=Math.floor((s.y+t*s.sp*k)%(H+20))-10,x=Math.floor(((s.x+t*s.wind*k+Math.sin(t*s.fq+s.ph)*s.sw)%(W+20)+(W+20))%(W+20))-10;
     if(s.l===0){g.globalAlpha=.5;R(x,y,1,1,'#e6edf8');}
     else if(s.l===1){g.globalAlpha=.85;R(x,y,1,1,'#f5f8ff');}
     else{g.globalAlpha=.4;R(x-1,y,3,1,'#ffffff');R(x,y-1,1,3,'#ffffff');g.globalAlpha=.9;R(x,y,1,1,'#ffffff');}}
-  g.globalAlpha=1;
+  g.globalAlpha=1;flakesSeen={n,at:performance.now(),where:scene==='house'?'h'+hroom:scene};
 }
+window.__flakes=()=>({n:flakesSeen.n,ago:Math.round(performance.now()-flakesSeen.at),where:flakesSeen.where});
 function wxTint(t,wx){
   if(wx.grey>0){g.globalCompositeOperation='multiply';g.globalAlpha=.16;g.fillStyle='#b6bccb';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
   if(wx.snow>0){g.globalCompositeOperation='multiply';g.globalAlpha=.12;g.fillStyle='#c6cfe0';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}

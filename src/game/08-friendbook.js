@@ -66,7 +66,6 @@ function stkUrl(k,s){s=s||2;const key=k+s;if(stkCache[key])return stkCache[key];
   return stkCache[key]=c.toDataURL();}
 function stk(k,s,cls,style){const i=el('img','fstk '+(cls||''));i.src=stkUrl(k,s);i.alt='';i.draggable=false;if(style)i.style.cssText+=style;return i;}
 const STK_POOL=['strawberry','mushroom','bee','sakura','ladybug','clover','tulip'];
-function hashStr(t){let h=7;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h;}
 // every friend gets their own photo background: colour + pattern from their id
 const FBG=[['#e9dccb','n'],['#dfe4d6','n'],['#e2e0e6','n'],['#ece2cf','n'],['#dde3e0','n'],['#e8dad6','n']];
 function photoBg(id){const [c,p]=FBG[hashStr(id)%FBG.length];return {c,p};}

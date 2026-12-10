@@ -1580,3 +1580,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   visitor saw no grass at all for a host without a lawn row. Now it grows from the garden's last `seen` (own: `SEEN0`;
   visitor: the host's `seen`). Levels faster: half a day tufts, 1 day weeds, 2 days knee-high (needs mowing), 4 days half
   your height. New journey "lawn fresh".
+- 10 Dec Sisi approved point 6 (tech). Done: `build.py` stops on a name declared twice at the top of two game files
+  (found and fixed: `hashStr` twice, the friend book's won everywhere, so that one stays in core; the café's old
+  `cafeHorizon` and `cf3NatDraw`, replaced by the yard's). Flaky checks fixed at the cause: snowfall is counted
+  (`__flakes`) instead of guessed from moving pixels; the berry tag was looked for after it was gone; `__cafeSpot` read a
+  spot while the view still glided in; Ida's panel changed shape 150 ms after you left the input (now at once when her story
+  opens). Not done yet: loading places only when entered (see the board).

@@ -330,15 +330,6 @@ function drawCoffeeStand(){const {x,y}=CF_SHOP;X.globalAlpha=.2;ell(x+2,y+1,13,2
   R(x+11,y-17,6,6,CF_INK);R(x+12,y-16,4,4,'#fffdf7');R(x+13,y-15,2,1,'#8a8478');R(x+13,y-13,1,1,'#8a8478');R(x+13,y-11,1,2,CF_INK);}   // the price card on a stick
 // beside the house a few round trees, like the garden's (you only see them on a wide screen)
 const CF_TREES=[[-46,40,10],[-190,70,11],[-196,236,10],[-150,372,11],[CFW+52,90,11],[CFW+130,172,12],[CFW+190,40,10],[CFW+214,262,11],[CFW+120,380,10]];
-// far behind the house the garden's own horizon: trees with red and orange fruit, soft green hills, clouds, the blue sky
-function cafeHorizon(L,T,Rt){const hz=-58;if(T>hz)return;const win=winterOn();
-  R(L,T,Rt-L,hz-24-T,'#6fa6e3');R(L,hz-48,Rt-L,24,'#79aee6');R(L,hz-36,Rt-L,12,'#83b5e9');
-  for(let x=Math.floor(L/14)*14;x<Rt+14;x+=14){const rr=5+((x*7)%5);disc(x,hz-30,rr,'#dcefff');disc(x-1,hz-31,rr-1,'#ffffff');}
-  R(L,hz-28,Rt-L,8,'#dcefff');
-  for(let x=L;x<Rt;x++){const h=12+5*Math.sin(x*.032+1)+3*Math.sin(x*.09+2);R(x,Math.round(hz-h-2),1,Math.round(h+4),'#a8e0da');R(x,Math.round(hz-h-2),1,1,'#c4ece6');}
-  for(let x=L;x<Rt;x++){const h=7+4*Math.sin(x*.047+3)+2*Math.sin(x*.13+1);R(x,Math.round(hz-h+2),1,Math.round(h+2),'#86d0c4');R(x,Math.round(hz-h+2),1,1,'#a3ddd2');}
-  for(let x=Math.floor(L/5)*5-5;x<Rt+8;x+=5){const y=hz+2+((x*3)%4),rr=3+((x*11)%4);disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-1,y-rr+1,2,1,'#6cbc58');if(win)snowCap(x,y,rr);
-    else if(((x*17)%5)===0)R(x+1,y,1,1,((x*7)%3)?'#e2483c':'#f3a73a');}}
 // the floor: light honey planks like the cottage's, each a touch lighter or darker, staggered ends
 function cafeFloor(){
   X.save();X.beginPath();X.rect(0,CFWALL,CFW,CFH-CFWALL);X.clip();   // only inside the house
@@ -1006,7 +997,8 @@ async function idaSend(line,hello){
   else if(!hello)idaLine('ida',IDA_LOST,true);
 }
 // the views of the panel: talking, her story, and one tap deeper the note on conversations
-function idaView(k){idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.querySelector('#idaAbout').hidden=k!=='about';idaP.querySelector('#idaHowV').hidden=k!=='how';
+function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');   // her story: the panel takes its full shape at once, not 150 ms later under your finger
+  idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.querySelector('#idaAbout').hidden=k!=='about';idaP.querySelector('#idaHowV').hidden=k!=='how';
   idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
@@ -1161,7 +1153,8 @@ function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30
   if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;cfCam=null;roomOrigin();}}
 window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
 window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
-window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
+window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;if(av.target&&!av.target.onArrive&&cSeat===null){av.x=av.target.x;av.y=av.target.y;av.target=null;av.moving=false;}cfCam=null;roomOrigin();   // tests: the view rests before a spot is read (it glided on while you still walked in)
+  const b=o.box;cafeFocus((b[0]+b[2])/2,(b[1]+b[3])/2);return [(RX+(b[0]+b[2])/2)*S,(RY+(b[1]+b[3])/2)*S];};
 // leaving the café any way (the door, the map, another place): the panel closes and the visit's talk starts fresh
 let cfWas=false;setInterval(()=>{const on=scene==='house'&&hroom===5;if(cfWas&&!on){closeIda();idaReset();cfHeld=null;cfOrd=null;cfIdaSay=null;cfSeatAsked=false;cfSitT=0;}cfWas=on;},300);
 // on a phone the keyboard covers the bottom of the screen: the panel moves up above it

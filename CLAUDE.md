@@ -105,7 +105,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   line, shed on the right; a deeper horizon (Alps, a village, a windmill, drifting clouds, birds). Static parts are cached
   (`cf3NatDraw`), moving ones in `cf3YardLife`, night lights in `cf3YardLights`. Winter variants for everything. The camera,
   the scale and the figures' size never change for the yard (Sisi). Game files share one scope: give every
-  function a room-specific name (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
+  function a room-specific name (since 10 Dec 2026 `build.py` stops when a top-level name is declared twice) (the café's `drawCounter` once replaced the kitchen's, its `drawChairBack` the focus desk's).
 - The town's residents (`10-town.js`, Sisi 7 Dec 2026, design doc "Living Town: Design"): Marta, Otto, Pia, Leon live by
   routines from the clock (a town day = 4 real hours), the same for everyone; they sit in the café (their seats count as taken),
   fish, pick berries and play in the forest, and say a line when tapped. Systems first, AI only as their voice later; the

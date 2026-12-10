@@ -4,6 +4,18 @@ import json, os, time, datetime
 R = os.path.dirname(os.path.abspath(__file__)); S = R + '/src'
 read = lambda p: open(p, encoding='utf-8').read()
 css = read(S + '/style.css')[:-1]
+# All game files share one scope: a name declared at the top of two files silently replaces the first (the café's
+# drawCounter once replaced the kitchen's). The build stops on that (Sisi, 10 Dec 2026). Cuelume is a bundle in its own scope.
+import re, collections, sys
+_seen = collections.defaultdict(list)
+for _f in json.load(open(S + '/game/order.json')):
+    if _f == '09-cuelume.js': continue
+    for _n, _l in enumerate(read(f'{S}/game/{_f}').split('\n'), 1):
+        _m = re.match(r'(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(|(?:const|let|var|class)\s+([A-Za-z_$][\w$]*)', _l)
+        if _m: _seen[_m.group(1) or _m.group(2)].append(f'{_f}:{_n}')
+_dup = {k: v for k, v in _seen.items() if len(v) > 1}
+if _dup:
+    sys.exit('Same name declared twice in src/game (one would replace the other): ' + '; '.join(k + ' ' + ', '.join(v) for k, v in _dup.items()) + '\nGive the newer one a room-specific name.')
 game = ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1]
 page = read(S + '/page.html').replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', read(S + '/bridge.js'), 1)
 stamp = os.environ.get('BUILD_STAMP') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).strftime('%d.%m. %H:%M')

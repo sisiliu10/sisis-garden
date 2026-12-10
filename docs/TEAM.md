@@ -232,6 +232,10 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - **Status:** shipped 9 Dec. Vera: ship (first round).
 
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Load places when entered (Sisi approved, 10 Dec 2026, Anna): today all 60 files load at once (1.9 MB, 630 KB packed,
+  playable after about 2 s). Plan in steps, one place per ship, starting with the biggest side places (arcade games,
+  thought islands, cuelume): each becomes its own file loaded on first entry, with its own scope and an explicit list of
+  what it takes from the game. Measure the start time before and after. Impact 2, effort 3, decided.
 - RULE (Sisi, 10 Dec 2026): no new places. Work goes to the three core places first: garden, Café Ida, forest. Items
   for side places (kitchen, treehouse, arcade, islands) are fixes only and come after the core. Around 24 Dec: read the
   "Places" counts on admin.html and propose to Sisi what moves behind the map or goes.

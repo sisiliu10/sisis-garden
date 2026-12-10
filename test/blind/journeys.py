@@ -1331,7 +1331,7 @@ def winter(pw, chk, device):
     # December: snow only on the hedges along the back of the garden, on the mountains and the cottage roof, and a light
     # snowfall; the lawn stays green and the plant names keep their colour (Sisi, 6 Dec 2026: the white lawn didn't look good)
     clip = dict(x=20, y=430, width=340, height=260)
-    white, hedge, moving, flowers, fsnow, fmove = {}, {}, {}, {}, {}, {}
+    white, hedge, moving, flowers, fsnow, fmove, flakes, fflakes = {}, {}, {}, {}, {}, {}, {}, {}
     for season in ("none", "winter"):
         c = Ctx(pw, device, season=season); pg = c.pg
         # daylight: at dusk the whole garden is tinted and the snow is no longer white (the test failed after 4 pm in December)
@@ -1347,6 +1347,9 @@ def winter(pw, chk, device):
             # the light snowfall is easiest to see against the sky
             sky = dict(x=10, y=40, width=370, height=75) if c.mobile else dict(x=20, y=80, width=560, height=50)
             moving[season] = moving_pixels(pg, sky, n=5)
+            # the flakes the game draws, counted (exact; the pixel measure above shook with walking animals and clouds)
+            fl = lambda: pg.evaluate("()=>window.__flakes()")
+            flakes[season] = wait_text_fn(pg, lambda: fl()["ago"] < 500 and fl()["n"] > 0 and fl()["where"] == "garden", 3000)
             if season == "winter":
                 col = pg.evaluate("()=>{const l=document.querySelector('.label');return l?getComputedStyle(l).color:''}")
                 chk("in December the plant names keep their usual colour (the lawn is green)", col != "rgb(47, 95, 42)", col)
@@ -1363,6 +1366,7 @@ def winter(pw, chk, device):
             fclip = dict(x=0, y=int(h * .2), width=int(w), height=int(h * .6))
             fsnow[season] = snow_white(pg, fclip)
             fmove[season] = moving_white(pg, fclip, n=4)
+            fflakes[season] = wait_text_fn(pg, lambda: fl()["ago"] < 500 and fl()["n"] > 0 and fl()["where"] == "h4", 3000)
         finally:
             c.close()
     chk("in December the lawn stays green", white["winter"] < 0.03, str(white))
@@ -1370,9 +1374,9 @@ def winter(pw, chk, device):
     chk("in December the hedges behind the lawn carry snow", hedge["winter"] > hedge["none"] + 0.04, str(hedge))
     chk("the rest of the year red and orange flowers bloom in the hedges", flowers["none"] > 0.004, str(flowers))
     chk("in December the hedges carry no flowers between the snow (Vera: no flowers in snow)", flowers["winter"] < flowers["none"] * 0.15, str(flowers))
-    chk("in December a light snow falls (more moving pixels than without)", moving["winter"] > max(0.00012, 3 * moving["none"]), str(moving))
+    chk("in December a light snow falls in the garden, and only then", flakes["winter"] and not flakes["none"], str(flakes) + str(moving))
     chk("in December the forest's trees carry snow too", fsnow.get("winter", 0) > fsnow.get("none", 1) + 0.01, str(fsnow))
-    chk("and the light snow falls in the forest as well", fmove.get("winter", 0) > max(0.000015, 3 * fmove.get("none", 1)), str(fmove))
+    chk("and the light snow falls in the forest as well", fflakes.get("winter") and not fflakes.get("none"), str(fflakes) + str(fmove))
 
 
 # --- magic potions: bought in the shop, drunk at once, two minutes as a giant, strongman, lightning, rider or with wings -----
@@ -1758,8 +1762,9 @@ def veg(pw, chk, device):
         chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 6, str(saved))
         c.point(*spot("bush"))
         chk("the berry bush gives three berries a day", wait_text_fn(pg, lambda: V()["crate"].get("berry") == 3 and V()["bush"] != "", 6000), str(V()))
-        pg.wait_for_timeout(600); c.point(*spot("bush")); pg.wait_for_timeout(2500)
-        chk("only once a day", V()["crate"].get("berry") == 3 and tag("Fresh berries tomorrow"), str(V()))
+        pg.wait_for_timeout(600); c.point(*spot("bush"))
+        # the tag shows for 2.6 s: look for it right away (waiting first sometimes missed it)
+        chk("only once a day", tag("Fresh berries tomorrow") and V()["crate"].get("berry") == 3, str(V()))
         c.point(*spot(1)); wait_text_fn(pg, lambda: V()["open"], 6000)
         c.press(btn("carrot")); pg.wait_for_timeout(700)
         coins = V()["coins"]
