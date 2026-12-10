@@ -1668,3 +1668,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   bar's left end (60,124) and the view starts with the room's y -118 at the top (sky and the name over the roof);
   walking down it glides after you to the terrace and the door (`cfCamTop`, `CF_TOPY`). Screens where everything fits
   (computer, tall phones) look as before. Journey "cafe top" (393 x 660, Safari with its bars).
+- 10 Dec 23:55 Sisi's iPhone (395 x 738 with Safari's bars) still showed no name: the café just fitted, so the view stood
+  still and the name had no room. On phones the café now only counts as fitting when the name and a strip of sky fit
+  too (`cafeView`, -CF_TOPY); otherwise the view starts on top and follows you down. Journey "cafe top" checks 738.

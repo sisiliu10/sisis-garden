@@ -230,7 +230,7 @@ function drawCfSparks(){const now=performance.now(),W0='#fffdf7',G0='#f2c94c',G1
 const CF_VIEW={x0:-160,x1:CFW+160,y0:-200,y1:CF_TB+70};   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeFoot(){return cafeDesk()?CF_HB:CF_TB;}   // where the house sits on a computer: as before the terrace came back
 function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
-  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW-6,fy=avail>=cafeFoot()+6;   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW-6,fy=avail>=cafeFoot()+6+(cafeDesk()?0:-CF_TOPY);   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}

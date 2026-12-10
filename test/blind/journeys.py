@@ -2197,6 +2197,14 @@ def cafe_top(pw, chk, device):
         chk("walking down to the door, the view follows you (the name slides away)", y1 < y0 - 50, f"{y0} -> {y1}")
     finally:
         c.close()
+    # Sisi's iPhone (10 Dec, Safari with its bars): the café would just fit, the name over it not; the name still shows
+    c = Ctx(pw, dict(device, viewport={"width": 395, "height": 738})); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1800)
+        t = pg.evaluate("()=>{const e=document.querySelector('.cftitle');return {hidden:e.hidden,top:e.getBoundingClientRect().top}}")
+        chk("on a phone where only the café would fit, its name still shows on top", not t["hidden"] and t["top"] < 200, str(t))
+    finally:
+        c.close()
 
 
 JOURNEYS += [
