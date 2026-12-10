@@ -651,13 +651,15 @@
     },
   };
 
-  /* ---------- the lawn: how long it has grown, when you were last here, one small code per 8 px cell (packed); your own
-     row, public so visitors see how tall your grass is ---------- */
+  /* ---------- the lawn: how long you were away in all, when you were last here, the wild patches and the seeds found in
+     them; your own row, public so visitors see your patches ---------- */
   const lawnDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const d = v => Math.round(Math.max(0, Math.min(365, +v || 0)) * 100) / 100;
-    const c = typeof o.c === 'string' && o.c.length <= 4000 && /^[A-Za-z0-9+/=]*$/.test(o.c) ? o.c : '';
     const t = +o.s > 1.7e12 && +o.s < 4e12 ? Math.floor(+o.s) : Date.now();
-    return { g: d(o.g), r: d(o.r), s: t, c, v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))) };
+    // the wild patches (10 Dec 2026): at most 8, each [x, y, kind, age], and the free seeds found in them
+    const w = (Array.isArray(o.w) ? o.w : []).filter(p => Array.isArray(p) && p.length === 4 && p.every(Number.isFinite)).slice(0, 8)
+      .map(p => [Math.round(p[0]), Math.round(p[1]), Math.max(0, Math.min(2, Math.round(p[2]))), Math.round(Math.max(0, Math.min(365, p[3])) * 100) / 100]);
+    return { g: Math.round(Math.max(0, Math.min(3650, +o.g || 0)) * 100) / 100, s: t, w, fs: Math.max(0, Math.min(20, Math.floor(+o.fs || 0))), v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))) };
   };
   window.__lawn = {
     async load(id) {

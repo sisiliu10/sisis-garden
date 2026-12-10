@@ -1586,3 +1586,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   (`__flakes`) instead of guessed from moving pixels; the berry tag was looked for after it was gone; `__cafeSpot` read a
   spot while the view still glided in; Ida's panel changed shape 150 ms after you left the input (now at once when her story
   opens). Not done yet: loading places only when entered (see the board).
+- 10 Dec Sisi: mowing the whole lawn is no fun. Chosen: wild patches instead (tall grass, thistle, dandelion), 6-8 after two
+  days away, each pulled with one tap, sometimes a coin, a clover (5) or a free seed. The mower and the grass grid are gone;
+  the row keeps g and s and now holds the patches (w) and free seeds (fs). Patches drawn bigger than the lawn's own tufts
+  after the first try read as lawn pattern.
+  Also fixed: the tap that opened Ida's panel on a phone sometimes landed on it too and opened her story (the last flaky café check).

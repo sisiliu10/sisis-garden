@@ -1903,56 +1903,59 @@ JOURNEYS += [
 
 # --- the lawn: it grows while you're away (knee-high after 2 days, half your height after 4), the mower cuts it, visitors only look -------
 def lawn_fresh(pw, chk, device):
-    # a gardener from before the lawn (no lawn saved anywhere) who was last around two days ago: the grass has grown since
+    # a gardener from before the lawn (no lawn saved anywhere) who was last around two days ago: wild patches came up since
     # then, not since now (Sisi, 10 Dec 2026: André's garden)
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter()
         pg.evaluate("()=>window.__lawnFresh(2.1)")
         c.home()
-        chk("two days away with no lawn record: knee-high grass that needs mowing",
-            wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__lawn_state()") or {}).get("level") == 3, 10000), str(pg.evaluate("()=>window.__lawn_state()")))
+        chk("two days away with no lawn record: 6 to 8 wild patches came up",
+            wait_text_fn(pg, lambda: 6 <= ((pg.evaluate("()=>window.__lawn_state()") or {}).get("n") or 0) <= 8, 10000), str(pg.evaluate("()=>window.__lawn_state()")))
     finally:
         c.close()
 
 
 def lawn(pw, chk, device):
+    # wild patches instead of mowing the whole lawn (Sisi, 10 Dec 2026): a few come up while you're away; tap one, you pull
+    # it with a plop, and now and then there is something in it; visitors only look
     import json
     c = Ctx(pw, device); pg = c.pg
     me = uid("lawn"); now = int(time.time() * 1000)
-    host = {"g": 8, "r": 0, "s": now, "c": "", "v": 1}
-    c.context.add_init_script("try{localStorage.setItem('garden-hour','13');localStorage.setItem('garden-lawn-%s',JSON.stringify({g:0,r:0,s:%d,v:1}))}catch(e){};"
+    host = {"g": 3, "s": now, "w": [[60, 300, 0, 3], [180, 330, 2, 3]], "fs": 0, "v": 1}
+    c.context.add_init_script("try{localStorage.setItem('garden-hour','13');if(!localStorage.getItem('garden-lawn-%s'))localStorage.setItem('garden-lawn-%s',JSON.stringify({g:0,s:%d,w:[],fs:0,v:1}))}catch(e){};"
                               "Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/lawn']={path:'gardens/%s/x/lawn',data:%s};"
-                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (me, now - 3 * 864e5, SISI, SISI, json.dumps(host)))
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (me, me, now - int(2.2 * 864e5), SISI, SISI, json.dumps(host)))
     L = lambda: pg.evaluate("()=>window.__lawn_state()")
-    G = lambda x, y: pg.evaluate("([x,y])=>window.__garden(x,y)", [x, y])
     lawnw = lambda: pg.evaluate("()=>(window.__wpaths||[]).filter(p=>/\\/x\\/lawn$/.test(p))")
     try:
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Lou")
-        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(2000)
-        chk("a visitor sees the host's overgrown lawn (4 days and more: half your height)", wait_text_fn(pg, lambda: (L() or {}).get("level") == 4 and L()["drawn"], 8000), str(L()))
-        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')")); pg.wait_for_timeout(1500)
-        chk("a visitor can't take the host's mower", not L()["mowing"] and lawnw() == [], str(L()))
+        c.press(c.btn("Into the garden →")); pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)"); pg.wait_for_timeout(2000)
+        chk("a visitor sees the host's two wild patches, tall after 3 days (a puffball among them)", wait_text_fn(pg, lambda: (L() or {}).get("n") == 2, 8000)
+            and all(p["lv"] == 3 for p in L()["w"]) and L()["w"][1]["k"] == "dandelion", str(L()))
+        pg.evaluate("()=>window.__lawnNear(0)"); pg.wait_for_timeout(900)
+        c.point(*pg.evaluate("()=>window.__lawnSpot(0)")); pg.wait_for_timeout(1200)
+        chk("a visitor's tap only says what it is, nothing is pulled or written", L()["n"] == 2 and lawnw() == [], str(L()))
 
         c.home(); pg.wait_for_timeout(1500)
         st = L()
-        chk("at home: three days away made the grass knee-high (level 3: two days and it needs mowing)", st and st["level"] == 3 and 2.9 < st["g"] < 3.2 and st["drawn"], str(st))
-        chk("the time away is saved in your own row only", wait_text_fn(pg, lambda: any(SISI not in p for p in lawnw()) and all(SISI not in p for p in lawnw()), 4000), str(lawnw()))
-        pg.evaluate("()=>window.__scrollTo&&window.__scrollTo(0)")
-        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')"))
-        chk("tapping the mower: you walk over and take it", wait_text_fn(pg, lambda: L()["mowing"], 8000), str(L()))
-        for x, y in [(30, 214), (30, 224), (100, 224)]:
-            c.point(*G(x, y)); pg.wait_for_timeout(2600)
-        st = L()
-        chk("walking with it cuts the grass (stripes)", st["cut"] > 10 and st["mown"] > 10, str(st))
-        p0 = st["mower"]
-        c.point(*pg.evaluate("()=>window.__lawnSpot('mower')")); pg.wait_for_timeout(1200)
-        st = L()
-        chk("tapping it again lets it go where you are", not st["mowing"] and abs(st["mower"]["x"] - p0["x"]) < 20, str(st))
-        pg.wait_for_timeout(500)
-        saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-lawn-[^/]+\\/x\\/lawn$/.test(k));return k?window.__store[k].data:null}")
-        chk("the mown stripes are saved (counts and a short code, nothing else)", bool(saved) and sorted(saved.keys()) == ["c", "g", "r", "s", "v"] and len(saved["c"]) > 100, str(saved)[:200])
+        chk("at home: two days away, 6 to 8 wild patches (never the whole lawn)", st and 6 <= st["n"] <= 8, str(st))
+        chk("they are saved in your own row only", wait_text_fn(pg, lambda: any(SISI not in p for p in lawnw()) and all(SISI not in p for p in lawnw()), 4000), str(lawnw()))
+        n0 = st["n"]; coins0 = pg.evaluate("()=>window.__veg_state().coins")
+        pg.evaluate("()=>window.__lawnNear(0)"); pg.wait_for_timeout(900)
+        sp = pg.evaluate("()=>window.__lawnSpot(0)"); c.point(*sp)
+        chk("tap one: you walk over and pull it", wait_text_fn(pg, lambda: L()["n"] == n0 - 1, 9000), str(L()))
+        for _ in range(12):
+            if L()["n"] == 0: break
+            n1 = L()["n"]; pg.evaluate("()=>window.__lawnNear(0)"); pg.wait_for_timeout(900)
+            sp = pg.evaluate("()=>window.__lawnSpot(0)")
+            if sp: c.point(*sp)
+            wait_text_fn(pg, lambda: L()["n"] < n1, 5000)
+        chk("pulling them all takes well under a minute and the garden is tidy", L()["n"] == 0, str(L()))
+        chk("they come up with nothing taken from you (coins only ever go up)", pg.evaluate("()=>window.__veg_state().coins") >= coins0)
+        pg.reload(); pg.wait_for_timeout(3000)
+        chk("pulled stays pulled after a reload", (L() or {}).get("n") == 0, str(L()))
     finally:
         c.close()
 

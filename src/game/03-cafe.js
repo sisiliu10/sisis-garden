@@ -1003,7 +1003,7 @@ function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');   // 
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
   if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}   // the first round: she takes the radish first (12-first.js)
-  idaP.hidden=false;document.body.classList.add('idaon');setPrompt(null);idaFit();
+  idaP.hidden=false;idaOpenAt=performance.now();document.body.classList.add('idaon');setPrompt(null);idaFit();
   if(pre&&!idaIn.value)idaIn.value=pre;
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}
   if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>idaIn.focus(),30);
@@ -1019,6 +1019,9 @@ function idaFit(){
   let best=want;if(bad(want)){for(let d=4;d<240;d+=2){if(want+d<=Math.min(600,innerWidth-20)&&!bad(want+d)){best=want+d;break;}if(want-d>=340&&!bad(want-d)){best=want-d;break;}}}
   idaP.style.width=Math.round(best)+'px';}
 addEventListener('resize',()=>{if(!idaP.hidden)idaFit();});
+// the tap that opened her panel must not land on it too (on phones the click came after the panel appeared under the finger
+// and opened her story)
+let idaOpenAt=0;idaP.addEventListener('click',e=>{if(performance.now()-idaOpenAt<400){e.stopPropagation();e.preventDefault();}},true);
 function closeIda(){idaHush();idaP.hidden=true;document.body.classList.remove('idaon');idaTypeEnd();if(document.activeElement===idaIn)idaIn.blur();idaView('talk');}
 idaP.querySelector('#idaX').onclick=closeIda;
 idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();const v=idaIn.value;idaIn.value='';idaSend(v,false);};

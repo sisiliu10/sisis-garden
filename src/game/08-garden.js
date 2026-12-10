@@ -241,7 +241,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(passOf){hopOff();return;}
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
-  if(mowTap(lx,ly))return;   // take the lawn mower, or let it go
+  if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
   if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
