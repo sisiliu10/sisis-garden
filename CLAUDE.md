@@ -167,6 +167,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   Nothing is stored anywhere; the strip is only downloaded as a PNG, on phones handed to the phone's own share sheet
   (save to Photos, WhatsApp...: the player's choice, the game sends it nowhere). Sisi chose this (3 and 5 Dec 2026). A native app needs a
   camera usage text.
+- Invites (Sisi, 10 Dec 2026: "invite André to the arcade"): on an online friend's page "Invite to <where you are>"
+  (arcade, island, a garden, its café or forest). Sent only over the live lobby (`garden-lobby`, broadcast 'inv', checked
+  against `INV_PLACE` in bridge.js); the friend sees a card with your avatar, Go and Not now (`08-friendbook.js`). Only from
+  mutual friends, never from blocked people, nothing stored, nothing sent outside the game. Journey "invite".
 - The menu (Sisi, 10 Dec 2026, a real pâtisserie-café card she photographed): `CF_MENU` in `03-cafe.js`, 58 things in six tabs
   (`CF_TABS`), each with a shape from `CF_ART` and its own colours, a price in coins (the card's euros rounded), what you
   hold (`h`). Brand names become plain names. Ida's prompt lists the menu (functions/agents). Keys are plain letters.

@@ -1671,3 +1671,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - 10 Dec 23:55 Sisi's iPhone (395 x 738 with Safari's bars) still showed no name: the café just fitted, so the view stood
   still and the name had no room. On phones the café now only counts as fitting when the name and a strip of sky fit
   too (`cafeView`, -CF_TOPY); otherwise the view starts on top and follows you down. Journey "cafe top" checks 738.
+- 11 Dec 00:10 Sisi: "when I'm in the arcade, invite André to come too". Built: "Invite to <where you are>" on an online
+  friend's page; the friend gets a card (your avatar, "Sisi invites you to the arcade.", Go / Not now, gone after 30 s)
+  and Go takes them there (arcade, island, your garden, its café or forest). Live lobby broadcast only, friends only,
+  blocked people never. Vera: no ship twice (button not in the picture, card plain, "Not now" too small, then the button's
+  web blue), fixed with an avatar sticker and paper buttons; ship. Offline friends get nothing (no push or email: that
+  would be a new service, Sisi's call).

@@ -258,7 +258,8 @@
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
-  const pingFns = [], docFns = [];
+  const pingFns = [], docFns = [], invFns = [];
+  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest)
   let docTimer = null;
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -324,6 +325,8 @@
     const c = sb.channel('garden-lobby', { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); lob = c;
     c.on('presence', { event: 'sync' }, () => { if (lob === c) rebuild(); })
      .on('broadcast', { event: 'ping' }, ({ payload: q }) => { if (lob === c && q && q.to === uid && q.from && q.from !== uid) pingFns.forEach(f => { try { f(q.from); } catch (e) {} }); })
+     // an invite from a friend to come where they are (Sisi, 10 Dec 2026); the game checks they are a friend and not blocked
+     .on('broadcast', { event: 'inv' }, ({ payload: q }) => { if (lob === c && q && q.to === uid && okId(q.from) && q.from !== uid && INV_PLACE.test(String(q.place || ''))) invFns.forEach(f => { try { f(q.from, q.place); } catch (e) {} }); })
      .subscribe(status => {
        if (lob !== c) return;
        if (status === 'SUBSCRIBED') { lobOk = true; setConn(); lobbySoon(true); rebuild(); }
@@ -493,6 +496,8 @@
     },
     ping(to) { if (!okId(to) || !lob || !lobOk) return; try { lob.send({ type: 'broadcast', event: 'ping', payload: { to, from: uid } }); } catch (e) {} },
     onPing(fn) { pingFns.push(fn); },
+    invite(to, place) { if (!okId(to) || !lob || !lobOk || !INV_PLACE.test(String(place || ''))) return false; try { lob.send({ type: 'broadcast', event: 'inv', payload: { to, from: uid, place } }); return true; } catch (e) { return false; } },
+    onInvite(fn) { invFns.push(fn); },
     onDoc(fn) { docFns.push(fn); },
   };
 

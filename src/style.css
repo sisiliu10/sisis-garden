@@ -1740,3 +1740,14 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
     box-shadow:4px 0px var(--ink,#2a2430),6px 0px var(--ink,#2a2430),8px 0px var(--ink,#2a2430),4px 2px var(--ink,#2a2430),6px 2px var(--ink,#2a2430),8px 2px var(--ink,#2a2430),4px 4px var(--ink,#2a2430),6px 4px var(--ink,#2a2430),8px 4px var(--ink,#2a2430),0px 6px var(--ink,#2a2430),2px 6px var(--ink,#2a2430),4px 6px var(--ink,#2a2430),6px 6px var(--ink,#2a2430),8px 6px var(--ink,#2a2430),10px 6px var(--ink,#2a2430),12px 6px var(--ink,#2a2430),2px 8px var(--ink,#2a2430),4px 8px var(--ink,#2a2430),6px 8px var(--ink,#2a2430),8px 8px var(--ink,#2a2430),10px 8px var(--ink,#2a2430),4px 10px var(--ink,#2a2430),6px 10px var(--ink,#2a2430),8px 10px var(--ink,#2a2430),6px 12px var(--ink,#2a2430)}
   @keyframes frbob{50%{translate:0 -2px}}
   @media (prefers-reduced-motion:reduce){.frtip{animation:none}}
+/* a friend's invite (Sisi, 10 Dec 2026): a small paper card at the top, Go and Not now */
+.invcard{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 64px);left:0;right:0;margin:0 auto;width:min(320px,calc(100vw - 24px));box-sizing:border-box;
+  background:#fffdf7;color:#2a2430;border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:12px 14px 12px;font-family:'Pixelify Sans',sans-serif}
+.invcard[hidden]{display:none!important}
+.invcard{display:flex;gap:12px;align-items:center}
+.invcard .invav{flex:0 0 auto;width:48px;display:flex;justify-content:center}
+.invcard .invav canvas{display:block;image-rendering:pixelated}
+.invcard .invb{flex:1 1 auto;min-width:0}
+.invcard .invt{margin:0 0 10px;font-size:16px;line-height:20px;text-align:left}
+.invcard .inva{display:flex;gap:10px;align-items:center}
+.fbtn.fpaper{background:#fffdf7;color:#2a2430}   /* the quiet paper button: Invite, Not now (Vera) */

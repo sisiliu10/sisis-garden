@@ -1758,6 +1758,17 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
     box-shadow:4px 0px var(--ink,#2a2430),6px 0px var(--ink,#2a2430),8px 0px var(--ink,#2a2430),4px 2px var(--ink,#2a2430),6px 2px var(--ink,#2a2430),8px 2px var(--ink,#2a2430),4px 4px var(--ink,#2a2430),6px 4px var(--ink,#2a2430),8px 4px var(--ink,#2a2430),0px 6px var(--ink,#2a2430),2px 6px var(--ink,#2a2430),4px 6px var(--ink,#2a2430),6px 6px var(--ink,#2a2430),8px 6px var(--ink,#2a2430),10px 6px var(--ink,#2a2430),12px 6px var(--ink,#2a2430),2px 8px var(--ink,#2a2430),4px 8px var(--ink,#2a2430),6px 8px var(--ink,#2a2430),8px 8px var(--ink,#2a2430),10px 8px var(--ink,#2a2430),4px 10px var(--ink,#2a2430),6px 10px var(--ink,#2a2430),8px 10px var(--ink,#2a2430),6px 12px var(--ink,#2a2430)}
   @keyframes frbob{50%{translate:0 -2px}}
   @media (prefers-reduced-motion:reduce){.frtip{animation:none}}
+/* a friend's invite (Sisi, 10 Dec 2026): a small paper card at the top, Go and Not now */
+.invcard{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 64px);left:0;right:0;margin:0 auto;width:min(320px,calc(100vw - 24px));box-sizing:border-box;
+  background:#fffdf7;color:#2a2430;border:3px solid #2a2430;box-shadow:4px 4px 0 #2a2430;padding:12px 14px 12px;font-family:'Pixelify Sans',sans-serif}
+.invcard[hidden]{display:none!important}
+.invcard{display:flex;gap:12px;align-items:center}
+.invcard .invav{flex:0 0 auto;width:48px;display:flex;justify-content:center}
+.invcard .invav canvas{display:block;image-rendering:pixelated}
+.invcard .invb{flex:1 1 auto;min-width:0}
+.invcard .invt{margin:0 0 10px;font-size:16px;line-height:20px;text-align:left}
+.invcard .inva{display:flex;gap:10px;align-items:center}
+.fbtn.fpaper{background:#fffdf7;color:#2a2430}   /* the quiet paper button: Invite, Not now (Vera) */
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -11635,6 +11646,12 @@ function renderFbPage(){
     const acts=el('div','aacts'),sf=el('div','asafe');const friend=isFriend(gd),pend=isPending(gd);   // the button, then the quiet links in one row
     const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
     v.onclick=()=>{gardensM.classList.remove('show');fbPage=null;visit(gd);};acts.appendChild(v);
+    // invite them to where you are (Sisi, 10 Dec 2026: "when I'm in the arcade, invite André to come too"): friends who are
+    // online right now, not when they already stand with you
+    if(friend&&!SOLO&&onlineIds().has(gd.id)&&invPlaceNow()){const pl=invPlaceNow(),iv=el('button','fbtn fpaper',invSent[gd.id]&&Date.now()-invSent[gd.id]<60000?'Invite sent':'Invite to '+invPlaceTxt(pl,myId));iv.type='button';
+      iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
+      iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
+      acts.appendChild(iv);}
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
@@ -11661,6 +11678,43 @@ function renderFbPage(){
   if(fbTurn){pg.classList.add('turn');fbTurn=false;}
 
 }
+
+/* ---------- invites (Sisi, 10 Dec 2026): bring an online friend to where you are. Only over the live lobby, only while both
+   are in the game; nothing is stored or sent anywhere else. A friend's invite shows as a small card with Go and Not now. ---- */
+const invSent={};
+// where you are, as a place an invite can lead to
+function invPlaceNow(){if(scene==='house'&&hroom===2)return 'arc';if(scene==='island')return 'isle';
+  if(scene==='garden'||scene==='house'){const g=visiting?visiting.id:myId;if(!g)return '';return 'g:'+g+(scene==='house'&&hroom===5?':cafe':scene==='house'&&hroom===4?':forest':'');}
+  return '';}
+function invPlaceTxt(pl,me){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+  const [,g,r]=pl.split(':'),gd=(gardensList||[]).find(x=>x.id===g);
+  if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  return g===me?(me===myId?'my garden':'your garden'):(gd?gd.data.name+'’s garden':'a garden');}
+// a friend's invite: a card, one at a time, gone after half a minute
+const invCard=document.createElement('div');invCard.className='invcard';invCard.hidden=true;invCard.setAttribute('role','alert');
+invCard.innerHTML='<div class="invav"></div><div class="invb"><p class="invt"></p><div class="inva"><button type="button" class="fbtn red invgo">Go</button><button type="button" class="fbtn fpaper invno">Not now</button></div></div>';
+document.body.appendChild(invCard);let invTimer=null,invNow=null;
+function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
+  if(!gd||!isFriend(gd)||isBlocked(from)||SOLO)return;   // only friends, never someone you blocked
+  if(invPlaceNow()===pl)return;   // already there
+  const avb=invCard.querySelector('.invav');avb.textContent='';try{avb.appendChild(avatarCv(gd.data.look,'fbav'));}catch(e){}   // who is inviting, at a glance (Vera)
+  invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+' invites you to '+invWhere(pl,from)+'.';
+  invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
+// the place, as the invited friend reads it
+function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
+function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
+function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
+  try{gardensM.classList.remove('show');}catch(e){}
+  if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){goScene('island');return;}
+  const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
+  if(g===myId){goHome();then();return;}
+  const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
+invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n)invGo(n.pl);};
+invCard.querySelector('.invno').onclick=invHide;
+if(window.__gardens&&window.__gardens.onInvite)window.__gardens.onInvite(invShow);
+window.__invite={befriend:id=>{if(home){home.fr=[...new Set(myFr().concat([id]))];}},why:f=>{const g=(gardensList||[]).find(x=>x.id===f);return {list:(gardensList||[]).length,found:!!g,friend:!!(g&&isFriend(g)),blocked:isBlocked(f),me:myId,mine:myFr()};},place:()=>invPlaceNow(),show:(f,p)=>invShow(f,p),card:()=>invCard.hidden?null:invCard.querySelector('.invt').textContent,go:p=>invGo(p)};
 /* ================= ideas (feature requests) ================= */
 // Players send ideas for the game; everyone can read them and give a heart. Sisi (the owner) can mark one
 // as planned, done or hide it. Each player's ideas and hearts live in their own doc (gardens/<id>/x/ideas).
@@ -20372,7 +20426,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796942666"></script>
+<script src="config.js?v=1796943336"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20537,7 +20591,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 23:44';
+  const BUILD = '10.12. 23:55';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20634,7 +20688,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   let lob = null, lobOk = false, lobRetry = null, lobSent = '', lobT = 0, lobTimer = null;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
-  const pingFns = [], docFns = [];
+  const pingFns = [], docFns = [], invFns = [];
+  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest)
   let docTimer = null;
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -20700,6 +20755,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const c = sb.channel('garden-lobby', { config: { presence: { key: peerKey }, broadcast: { self: false, ack: false } } }); lob = c;
     c.on('presence', { event: 'sync' }, () => { if (lob === c) rebuild(); })
      .on('broadcast', { event: 'ping' }, ({ payload: q }) => { if (lob === c && q && q.to === uid && q.from && q.from !== uid) pingFns.forEach(f => { try { f(q.from); } catch (e) {} }); })
+     // an invite from a friend to come where they are (Sisi, 10 Dec 2026); the game checks they are a friend and not blocked
+     .on('broadcast', { event: 'inv' }, ({ payload: q }) => { if (lob === c && q && q.to === uid && okId(q.from) && q.from !== uid && INV_PLACE.test(String(q.place || ''))) invFns.forEach(f => { try { f(q.from, q.place); } catch (e) {} }); })
      .subscribe(status => {
        if (lob !== c) return;
        if (status === 'SUBSCRIBED') { lobOk = true; setConn(); lobbySoon(true); rebuild(); }
@@ -20869,6 +20926,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
     ping(to) { if (!okId(to) || !lob || !lobOk) return; try { lob.send({ type: 'broadcast', event: 'ping', payload: { to, from: uid } }); } catch (e) {} },
     onPing(fn) { pingFns.push(fn); },
+    invite(to, place) { if (!okId(to) || !lob || !lobOk || !INV_PLACE.test(String(place || ''))) return false; try { lob.send({ type: 'broadcast', event: 'inv', payload: { to, from: uid, place } }); return true; } catch (e) { return false; } },
+    onInvite(fn) { invFns.push(fn); },
     onDoc(fn) { docFns.push(fn); },
   };
 
@@ -21354,7 +21413,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 23:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 23:55';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -197,6 +197,12 @@ function renderFbPage(){
     const acts=el('div','aacts'),sf=el('div','asafe');const friend=isFriend(gd),pend=isPending(gd);   // the button, then the quiet links in one row
     const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
     v.onclick=()=>{gardensM.classList.remove('show');fbPage=null;visit(gd);};acts.appendChild(v);
+    // invite them to where you are (Sisi, 10 Dec 2026: "when I'm in the arcade, invite André to come too"): friends who are
+    // online right now, not when they already stand with you
+    if(friend&&!SOLO&&onlineIds().has(gd.id)&&invPlaceNow()){const pl=invPlaceNow(),iv=el('button','fbtn fpaper',invSent[gd.id]&&Date.now()-invSent[gd.id]<60000?'Invite sent':'Invite to '+invPlaceTxt(pl,myId));iv.type='button';
+      iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
+      iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
+      acts.appendChild(iv);}
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
@@ -223,3 +229,40 @@ function renderFbPage(){
   if(fbTurn){pg.classList.add('turn');fbTurn=false;}
 
 }
+
+/* ---------- invites (Sisi, 10 Dec 2026): bring an online friend to where you are. Only over the live lobby, only while both
+   are in the game; nothing is stored or sent anywhere else. A friend's invite shows as a small card with Go and Not now. ---- */
+const invSent={};
+// where you are, as a place an invite can lead to
+function invPlaceNow(){if(scene==='house'&&hroom===2)return 'arc';if(scene==='island')return 'isle';
+  if(scene==='garden'||scene==='house'){const g=visiting?visiting.id:myId;if(!g)return '';return 'g:'+g+(scene==='house'&&hroom===5?':cafe':scene==='house'&&hroom===4?':forest':'');}
+  return '';}
+function invPlaceTxt(pl,me){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+  const [,g,r]=pl.split(':'),gd=(gardensList||[]).find(x=>x.id===g);
+  if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  return g===me?(me===myId?'my garden':'your garden'):(gd?gd.data.name+'’s garden':'a garden');}
+// a friend's invite: a card, one at a time, gone after half a minute
+const invCard=document.createElement('div');invCard.className='invcard';invCard.hidden=true;invCard.setAttribute('role','alert');
+invCard.innerHTML='<div class="invav"></div><div class="invb"><p class="invt"></p><div class="inva"><button type="button" class="fbtn red invgo">Go</button><button type="button" class="fbtn fpaper invno">Not now</button></div></div>';
+document.body.appendChild(invCard);let invTimer=null,invNow=null;
+function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
+  if(!gd||!isFriend(gd)||isBlocked(from)||SOLO)return;   // only friends, never someone you blocked
+  if(invPlaceNow()===pl)return;   // already there
+  const avb=invCard.querySelector('.invav');avb.textContent='';try{avb.appendChild(avatarCv(gd.data.look,'fbav'));}catch(e){}   // who is inviting, at a glance (Vera)
+  invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+' invites you to '+invWhere(pl,from)+'.';
+  invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
+// the place, as the invited friend reads it
+function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
+  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
+function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
+function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
+  try{gardensM.classList.remove('show');}catch(e){}
+  if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){goScene('island');return;}
+  const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
+  if(g===myId){goHome();then();return;}
+  const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
+invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n)invGo(n.pl);};
+invCard.querySelector('.invno').onclick=invHide;
+if(window.__gardens&&window.__gardens.onInvite)window.__gardens.onInvite(invShow);
+window.__invite={befriend:id=>{if(home){home.fr=[...new Set(myFr().concat([id]))];}},why:f=>{const g=(gardensList||[]).find(x=>x.id===f);return {list:(gardensList||[]).length,found:!!g,friend:!!(g&&isFriend(g)),blocked:isBlocked(f),me:myId,mine:myFr()};},place:()=>invPlaceNow(),show:(f,p)=>invShow(f,p),card:()=>invCard.hidden?null:invCard.querySelector('.invt').textContent,go:p=>invGo(p)};

@@ -2210,3 +2210,42 @@ def cafe_top(pw, chk, device):
 JOURNEYS += [
     ("P cafe top", cafe_top, PHONE),
 ]
+
+
+def invite(pw, chk, device):
+    # Sisi (10 Dec 2026): "when I'm in the arcade, invite André to come too". Two tabs of one browser talk live in the test.
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI)   # André's own list (his private row isn't in the test data)
+        a.evaluate("()=>window.__scene('arcade')"); a.wait_for_timeout(1500)
+        chk("in the arcade, the place to invite to is the arcade", a.evaluate("()=>window.__invite.place()") == "arc")
+        sent = a.evaluate("()=>window.__gardens.invite('uid-andre','arc')")
+        chk("Sisi sends André an invite", sent is True, str(sent))
+        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "").startswith("Sisi invites you to the arcade"), 6000)
+        chk("André sees a card: Sisi invites you to the arcade", got, str(b.evaluate("()=>window.__invite.card()")))
+        if got:
+            b.locator(".invcard .invgo").click(); b.wait_for_timeout(1500)
+            chk("he taps Go and is in the arcade", b.evaluate("()=>window.__invite.place()") == "arc")
+            chk("the card is gone", b.evaluate("()=>window.__invite.card()") is None)
+        # someone who isn't a friend can't invite: the card stays away
+        b.evaluate("()=>window.__invite.show('uid-stranger','arc')"); b.wait_for_timeout(300)
+        chk("an invite from someone who isn't a friend shows nothing", b.evaluate("()=>window.__invite.card()") is None)
+        # Sisi invites him to her garden's café
+        a.evaluate("()=>window.__scene('cafe')"); a.wait_for_timeout(1200)
+        pl = a.evaluate("()=>window.__invite.place()")
+        chk("in her café, the place is her garden's café", pl == "g:" + SISI + ":cafe", str(pl))
+        a.evaluate("p=>window.__gardens.invite('uid-andre',p)", pl)
+        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "") == "Sisi invites you to Café Mukatz.", 6000)
+        chk("André: Sisi invites you to Café Mukatz.", got, str(b.evaluate("()=>window.__invite.card()")))
+        if got:
+            b.locator(".invcard .invgo").click(); b.wait_for_timeout(2500)
+            chk("Go takes him to her café", b.evaluate("()=>window.__invite.place()") == pl, str(b.evaluate("()=>window.__invite.place()")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D invite", invite, DESKTOP),
+]
