@@ -63,8 +63,8 @@
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I\u00a0can\u2019t wait to meet\u00a0you."); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I\u00a0can\u2019t wait to meet\u00a0you.");
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". Your alpaca is already\u00a0waiting."); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". Your alpaca is already\u00a0waiting.");
       el.hidden = false;
     } catch (e) {}
   }

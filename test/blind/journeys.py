@@ -1457,7 +1457,7 @@ def password_login(pw, chk, device):
             and seen(c.btn("Email me a code")) and pg.locator("#gForm button").count() == 1)
         chk("it says plainly: your email, a code (no password line: Sisi, 10 Dec)", "send you a code" in pg.locator("#gMsg").inner_text().lower() and "password" not in pg.locator("#gMsg").inner_text().lower())
         banner = pg.locator("#gCount")
-        chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "can't wait to meet you" in banner.inner_text().lower().replace("\u2019", "'").replace("\u00a0", " ") and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
+        chk("the banner is playful, no habit tracker words", wait_seen(pg, banner, 4000) and "your alpaca is already waiting" in banner.inner_text().lower().replace("\u00a0", " ") and "project" not in banner.inner_text().lower(), banner.inner_text() if banner.count() else "")
         em.fill("lia@x"); c.press(c.btn("Email me a code"))
         tok = pg.get_by_placeholder("123456")
         chk("the code step asks for a 6-digit code", wait_seen(pg, tok, 4000) and pg.evaluate("()=>!!window.__otp"))
