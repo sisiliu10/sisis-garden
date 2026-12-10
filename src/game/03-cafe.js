@@ -683,9 +683,11 @@ function idaBreakSeat(){const A=idaNow().a,taken=new Set();if(typeof cSeat==='nu
 function idaWayTo(seat){const [sx,sy]=CF_SEATS[seat],head=[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124]];
   return seat===8?head.concat([[150,136],[150,206],[214,206],[214,282],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
 const IDA_OUT=()=>[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14],[CF_DX,CF_TB+12],[CF_DX,CF_TB+40]];
+// behind the bar she is drawn behind the front counter, out in the room among the guests (Sisi, 10 Dec: she walked on the counter)
+const idaOutAt=(x,y)=>x<CF_BARGAP||y>CF_IDA.y;
 function idaTrip(P,e,len,end){const L=tLen(P),tw=L/IDA_SP;
-  if(e<tw){const p=idaAlong(P,e*IDA_SP);return {x:Math.round(p.x),y:Math.round(p.y),out:true,walk:true,back:p.dy<-.5,wipe:null,trip:1};}
-  if(e>len-tw){const p=idaAlong(P,L-(e-(len-tw))*IDA_SP);return {x:Math.round(p.x),y:Math.round(p.y),out:true,walk:true,back:p.dy>.5,wipe:null,trip:1};}
+  if(e<tw){const p=idaAlong(P,e*IDA_SP),x=Math.round(p.x),y=Math.round(p.y);return {x,y,out:idaOutAt(x,y),walk:true,back:p.dy<-.5,wipe:null,trip:1};}
+  if(e>len-tw){const p=idaAlong(P,L-(e-(len-tw))*IDA_SP),x=Math.round(p.x),y=Math.round(p.y);return {x,y,out:idaOutAt(x,y),walk:true,back:p.dy>.5,wipe:null,trip:1};}
   return end;}
 // while she is away: a folded note on the counter (tap it to read it)
 const IDA_NOTE={x:CF_IDA.x-5,y:83};   // lying flat on the counter top (Vera, 10 Dec: not stuck to the front panel)
@@ -703,7 +705,7 @@ function idaClock(){
   const home={x:CF_IDA.x,y:CF_IDA.y,out:false,walk:false,back:false,wipe:ph>20&&ph<26?'bar':null};
   if(ph<55)return home;
   const P=idaPath(k);let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
-  const tw=len/IDA_SP,e=ph-55,at=(p,back)=>{const x=Math.round(p.x),y=Math.round(p.y);return {x,y,out:x<CF_BARGAP||y>CF_IDA.y,walk:true,back};};
+  const tw=len/IDA_SP,e=ph-55,at=(p,back)=>{const x=Math.round(p.x),y=Math.round(p.y);return {x,y,out:idaOutAt(x,y),walk:true,back};};
   if(e<tw){const p=idaAlong(P,e*IDA_SP);return at(p,p.dy<-.5);}
   if(e<tw+IDA_WIPE){const T=IDA_TRIPS[k];return {x:T.to[0],y:T.to[1],out:true,walk:false,back:false,wipe:k};}
   if(e<2*tw+IDA_WIPE){const p=idaAlong(P,len-(e-tw-IDA_WIPE)*IDA_SP);return at(p,p.dy>.5);}
@@ -1335,4 +1337,4 @@ const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cf
 function cafeTitlePlace(){const y=cafeDesk()?Math.max((RY-60)*S,8):Math.max((RY-112)*S,56);cfTitle.hidden=y+18*S>(RY-36)*S;   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
-window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk};};
+window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};

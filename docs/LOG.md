@@ -1661,3 +1661,6 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   the built page holds no other colour. Vera: no ship (forest clearing rings, flat pond, pale parquet), fixed by fixing
   those surfaces in the palette and never moving a colour onto grey; then ship. Her "later" notes (chalkboard warm black,
   darkest pines) done by hand (`manual`). Result: the game looks nearly as before, on purpose; new things now take these colours.
+- 10 Dec 23:40 Sisi: "Ida läuft grad auf dem Tresen". Her new walks (break, walk, night; phase 1) counted her as out in the
+  room from the first step, so she was drawn over the front counter while still behind it. Now every walk uses one rule
+  (`idaOutAt`: in the room only left of the bar's end or in front of it). Journey "ida day" checks it.
