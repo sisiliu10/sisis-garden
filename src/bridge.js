@@ -23,8 +23,11 @@
       const cv = document.createElement('canvas'); cv.id = 'gBg'; cv.setAttribute('aria-hidden', 'true'); gate.prepend(cv);
       gArt = { cv, img: {}, k: '' };
       addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
+      if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
     }
-    const vw = innerWidth, vh = innerHeight, wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
+    // the picture covers the tallest the screen gets: drawn while the keyboard was up (the code field takes focus) it stopped
+    // halfway and the card's dark backdrop showed under it on iPhones (Sisi, 10 Dec 2026: André's screenshot)
+    const vw = innerWidth, vh = Math.max(innerHeight, document.documentElement.clientHeight || 0, matchMedia('(pointer: coarse)').matches && screen.height > screen.width ? screen.height : 0), wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
     if (!wide && !GATE_TALL) { if (gArt.cv.classList.contains('on')) { gArt.cv.classList.remove('on'); gArt.k = ''; } gate.classList.remove('side'); return; }
     let im = gArt.img[src];
     if (!im) { im = gArt.img[src] = new Image(); im.onload = () => { gArt.k = ''; if (!gate.hidden) gateArt(); }; im.src = src; }
@@ -60,8 +63,8 @@
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I can't wait to meet you."); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I can't wait to meet you.");
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I\u00a0can\u2019t wait to meet\u00a0you."); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I\u00a0can\u2019t wait to meet\u00a0you.");
       el.hidden = false;
     } catch (e) {}
   }

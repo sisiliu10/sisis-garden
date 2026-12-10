@@ -20115,14 +20115,19 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 <div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
 <form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
-<form id="gCode" hidden autocomplete="off"><input id="gTok" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><a id="gResend" href="#">Send a new email</a><a id="gBack" href="#">Use another email</a></form></div></div>
-<style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#2b3a7a;padding:16px}
+<form id="gCode" hidden autocomplete="off"><input id="gTok" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><div class="glinks"><a id="gResend" href="#">Send a new email</a><a id="gBack" href="#">Use another email</a></div></form></div></div>
+<style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#81c26b;padding:16px}
 #gate[hidden]{display:none}#gBg{position:absolute;left:0;top:0;opacity:0;transition:opacity .4s;pointer-events:none}#gBg.on{opacity:1}#gate.side{justify-content:flex-start;padding-left:var(--gpad,16px)}.gcard{position:relative;background:#fffdf6;border:3px solid #2a2430;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:22px;width:min(360px,100%);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;color:#2a2430}
 .gt{font-family:Silkscreen,monospace;font-size:var(--sk28,28px);line-height:1.05;margin-bottom:12px}#gMsg{font-size:16px;line-height:1.4;margin:0 0 14px}#gCount{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);line-height:1.5;letter-spacing:.5px;color:#fff;background:#4a8fd4;border:2px solid #2a2430;padding:6px 8px;margin:0 0 14px}#gCount b{color:#fff3b0;font-weight:400}
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
-#gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
+#gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}
+/* one left edge for everything (Sisi, 10 Dec 2026: "Text layout ugly"): title, line, message, field, button, links */
+.gcard{text-align:left;padding:22px 22px 18px}.gt{text-align:left}
+#gCount{text-wrap:pretty;font-family:"Pixelify Sans",sans-serif;font-size:15px;line-height:1.35;letter-spacing:0;color:#6b5f70;background:none;border:0;padding:0;margin:-4px 0 16px}#gCount b{color:#2a2430;font-weight:600}
+#gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
+.glinks{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:left}#gBack{text-align:right}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796905130"></script>
+<script src="config.js?v=1796905366"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20149,8 +20154,11 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       const cv = document.createElement('canvas'); cv.id = 'gBg'; cv.setAttribute('aria-hidden', 'true'); gate.prepend(cv);
       gArt = { cv, img: {}, k: '' };
       addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
+      if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!gate.hidden) gateArt(); });
     }
-    const vw = innerWidth, vh = innerHeight, wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
+    // the picture covers the tallest the screen gets: drawn while the keyboard was up (the code field takes focus) it stopped
+    // halfway and the card's dark backdrop showed under it on iPhones (Sisi, 10 Dec 2026: André's screenshot)
+    const vw = innerWidth, vh = Math.max(innerHeight, document.documentElement.clientHeight || 0, matchMedia('(pointer: coarse)').matches && screen.height > screen.width ? screen.height : 0), wide = vw > vh, src = 'gate-' + (wide ? 'wide' : 'tall') + '.png';
     if (!wide && !GATE_TALL) { if (gArt.cv.classList.contains('on')) { gArt.cv.classList.remove('on'); gArt.k = ''; } gate.classList.remove('side'); return; }
     let im = gArt.img[src];
     if (!im) { im = gArt.img[src] = new Image(); im.onload = () => { gArt.k = ''; if (!gate.hidden) gateArt(); }; im.src = src; }
@@ -20186,8 +20194,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       if (error || !Number.isFinite(n)) return;
       const el = $('gCount'); el.textContent = '';
       // Sisi (6 Dec 2026): playful, not a habit tracker any more
-      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I can't wait to meet you."); el.hidden = false; return; }
-      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I can't wait to meet you.");
+      if (n < 20) { el.append('Be one of the ', Object.assign(document.createElement('b'), { textContent: 'first gardeners' }), ". I\u00a0can\u2019t wait to meet\u00a0you."); el.hidden = false; return; }
+      el.append('Join ', Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') + (n === 1 ? ' gardener' : ' gardeners') }), ". I\u00a0can\u2019t wait to meet\u00a0you.");
       el.hidden = false;
     } catch (e) {}
   }
@@ -20198,7 +20206,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 13:18';
+  const BUILD = '10.12. 13:22';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21009,7 +21017,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 13:18';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 13:22';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
