@@ -22,7 +22,8 @@ VEG = {"p": [{"c": k, "t": NOW - 2 * 864e5} for k in ('pumpkin', 'carrot', 'cabb
 STORE = {"v": 1, "uid": UID, "docs": {"gardens/" + UID: GARDEN, "data/users/" + UID + "/garden": GARDEN, "gardens/" + UID + "/x/veg": VEG}}
 # name, viewport (the tall one at the game's 3x phone scale: the garden fills it, not the sky), where she and the alpaca stand:
 # never behind the sign-in card: on the wide one the card sits left of the garden (as on the covers), on the tall one by the path
-SIZES = [('wide', 2200, 890, (104, 206), (172, 200)), ('tall', 780, 1740, (117, 466), (145, 471))]   # 14 px below the card's edge (Vera, 8 Dec)   # feet above 80% of the height, or the camera scrolls
+SIZES = [('wide', 2200, 890, (104, 206), (168, 214))   # the alpaca on open lawn, clear of the slide: it hops on the sign-in screen (ALP_BOX in src/bridge.js)
+        , ('tall', 780, 1740, (117, 466), (145, 471))]   # 14 px below the card's edge (Vera, 8 Dec)   # feet above 80% of the height, or the camera scrolls
 
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):

@@ -2033,6 +2033,10 @@ def gate(pw, chk, device):
             pg.wait_for_timeout(200)
         chk("behind the card: the garden picture, filling the whole screen at the screen's own resolution",
             bool(g) and g["w"] == round(g["vw"] * g["dpr"]) and g["h"] == round(g["vh"] * g["dpr"]), str(g))
+        # the alpaca hops for joy now and then (Sisi, 10 Dec 2026): held at the top of a hop the picture changes, back down it is as before
+        px = "()=>{const c=document.getElementById('gBg');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=97)h=(h*31+d[i])>>>0;return h}"
+        h0 = pg.evaluate(px); ok = pg.evaluate("()=>window.__alpHop(6)"); h1 = pg.evaluate(px); pg.evaluate("()=>window.__alpHop(0)"); h2 = pg.evaluate(px)
+        chk("the alpaca in the picture can hop and lands where it stood", ok and h1 != h0 and h2 == h0, str((h0, h1, h2)))
         if g:
             t, l = g["top"], g["low"]
             chk("sky at the top, green garden at the bottom", t[2] > t[0] + 40 and l[1] > l[0] + 30 and l[1] > l[2] and l[3] == 255, str(g))

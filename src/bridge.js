@@ -52,7 +52,61 @@
     const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
     x.drawImage(im, x0, y0, dw, dh);
     cv.classList.add('on');
+    gArt.alp = alpPrep(im, src); gArt.at = { x: x0, y: y0, k };
+    alpStart();
   }
+  /* ---------- the alpaca hops for joy now and then: someone came to visit (Sisi, 10 Dec 2026) ----------
+     Cut out of the picture once: a copy without it (its pixels become the lawn's colour; its shadow is lawn-green and
+     stays on the ground) and the alpaca alone. A hop redraws only its little box: the ground, then the alpaca a few
+     picture pixels higher. Whole picture pixels only, so it stays as sharp as the rest. */
+  const ALP_BOX = { 'gate-tall.png': [142, 450, 24, 31], 'gate-wide.png': [402, 183, 25, 32] };   // x, y, w, h in the picture (tools/gate_bg.py puts it on open lawn: check after a new render)
+  const ALP_UP = 9;   // room above it for the highest hop
+  function alpPrep(im, src) {
+    const b = ALP_BOX[src]; if (!b) return null;
+    gArt.alpC = gArt.alpC || {}; if (gArt.alpC[src]) return gArt.alpC[src];
+    const [bx, by, bw, bh] = b, H = bh + ALP_UP;
+    const mk = () => { const c = document.createElement('canvas'); c.width = bw; c.height = H; return c; };
+    const base = mk(), spr = mk(), bc = base.getContext('2d'), sc = spr.getContext('2d');
+    bc.drawImage(im, bx, by - ALP_UP, bw, H, 0, 0, bw, H);
+    let d; try { d = bc.getImageData(0, 0, bw, H); } catch (e) { return null; }
+    const sd = sc.createImageData(bw, H), seen = {};
+    // behind it: the lawn's own plain colour (the most common green around it), so no tuft gets smeared sideways
+    for (let o = 0; o < d.data.length; o += 4) { const r = d.data[o], g = d.data[o + 1], bl = d.data[o + 2]; if (g > r + 15 && g > bl + 15) { const c = r + ',' + g + ',' + bl; seen[c] = (seen[c] || 0) + 1; } }
+    const lawn = (Object.entries(seen).sort((p, q) => q[1] - p[1])[0] || ['129,194,107'])[0].split(',').map(Number);
+    for (let j = ALP_UP; j < H; j++) for (let i = 0; i < bw; i++) {
+      const o = (j * bw + i) * 4, r = d.data[o], g = d.data[o + 1], bl = d.data[o + 2];
+      if (g > r + 15 && g > bl + 15) continue;   // lawn and its shadow stay on the ground
+      sd.data.set([r, g, bl, 255], o); d.data.set([...lawn, 255], o);
+    }
+    bc.putImageData(d, 0, 0); sc.putImageData(sd, 0, 0);
+    return gArt.alpC[src] = { base, spr, bx, by: by - ALP_UP, bw, H };
+  }
+  function alpDraw(up) {
+    const a = gArt && gArt.alp, at = gArt && gArt.at; if (!a || !at) return;
+    const x = gArt.cv.getContext('2d'); x.imageSmoothingEnabled = false;
+    const dx = at.x + a.bx * at.k, dy = at.y + a.by * at.k, w = a.bw * at.k, h = a.H * at.k;
+    x.drawImage(a.base, dx, dy, w, h); x.drawImage(a.spr, dx, dy - up * at.k, w, h);
+  }
+  const ALP_HOP = [1, 3, 5, 6, 6, 5, 3, 1, 0];   // picture pixels up, one step every 45 ms
+  let alpT = 0;
+  function alpStart() {
+    clearTimeout(alpT);
+    if (gate.hidden || !gArt.alp || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    alpT = setTimeout(() => alpHop(Math.random() < .35 ? 2 : 1), 1400 + Math.random() * 3200);
+  }
+  function alpHop(n) {
+    if (gate.hidden || !gArt.alp) return;
+    let i = 0;
+    const step = () => {
+      if (gate.hidden) return;
+      alpDraw(ALP_HOP[i]); i++;
+      if (i < ALP_HOP.length) alpT = setTimeout(step, 45);
+      else if (n > 1) alpT = setTimeout(() => alpHop(n - 1), 90);
+      else alpStart();
+    };
+    step();
+  }
+  window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
   const showGate = (msg, form) => { gate.hidden = false; gateArt(); gMsg.textContent = msg || ''; gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
@@ -955,6 +1009,7 @@
   gForm.addEventListener('submit', async e => {
     e.preventDefault();
     const email = gEmail.value.trim(); if (!email) return;
+    try { clearTimeout(alpT); alpHop(2); } catch (e) {}   // the alpaca is happy someone is coming
     await codeFlow(email);
   });
   /* ---------- code login: type the code where you play, so this device stays signed in ---------- */
