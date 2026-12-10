@@ -526,7 +526,8 @@ function closeCreator(){
   m.name=typed||m.name||'Me';
   const wasCreated=!!(home&&home.created);
   if(home) home.created=true;
-  const first=!!home&&!wasCreated&&!homeHintSeen();
+  if(home&&!wasCreated&&!home.fr1)home.fr1=1;   // a brand-new gardener: the first round starts (12-first.js)
+  const first=!!home&&!wasCreated&&!homeHintSeen()&&!home.fr1;
   creator.classList.remove('show'); persist(); refreshLabels(); refreshChrome();
   if(first)setTimeout(showHomeHint,900);
 }

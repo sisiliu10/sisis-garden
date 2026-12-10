@@ -1569,3 +1569,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   kind 'pl' in `functions/play`, shown as "Places, last 14 days" on admin.html. The keeper's start garden counts as
   'garden', a friend's as 'visit'. Needs Sisi's redeploy of `play`; until then the game's sends are refused (harmless).
 - 10 Dec 10:14 Sisi redeployed `play` from the dashboard; the place counts arrive (?stats=1 has `places`). One test count of 'garden' (web, desk) on 10 Dec came from the check.
+- 10 Dec Sisi approved point 3: the guided first round (`12-first.js`). New gardeners: tip to the little house, sow a free
+  radish, a minute's countdown, harvest, "Bring her one" at the map sticker, Ida calls you over in the café and takes it when
+  you walk up (name, a coffee, 10 coins; later her greeting knows you as the radish gardener). Portal: sell it in the crate.
+  New first steps sow, harvest, deliver in `play` (needs Sisi's redeploy again) and on admin.html. Screenshots checked on
+  phone and desktop (the tip hides while a plot's own tag shows; delivery stops the walk so her panel doesn't open over it).
+  Not shown to Vera: a small tip in the home hint's existing look.

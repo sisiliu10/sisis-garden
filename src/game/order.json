@@ -7,7 +7,8 @@
  "03-treehouse.js",
  "03-forest.js",
  "03-cafe.js",
- "03-cafe-art.js", "03-cafe-yard.js",
+ "03-cafe-art.js",
+ "03-cafe-yard.js",
  "03-focus.js",
  "04-quiz.js",
  "04-games.js",
@@ -56,5 +57,6 @@
  "12-polish.js",
  "12-juice.js",
  "12-portal.js",
+ "12-first.js",
  "13-loop.js"
 ]

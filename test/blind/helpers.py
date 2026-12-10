@@ -72,10 +72,13 @@ class Ctx:
         name_box.wait_for(state="visible")
         return name_box
 
-    def enter(self, name="Tessa"):
+    def enter(self, name="Tessa", first_round=False):
         box = self.open(name)
         box.fill(name)
         self.press(self.btn("Into the garden →"))
+        # the first round's tips (12-first.js) have their own journey; elsewhere they would only move pixels and cover things
+        if not first_round:
+            self.pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
         self.pg.wait_for_timeout(1200)
 
     def home(self):

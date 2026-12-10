@@ -5,7 +5,7 @@
       where most players stop. Players who started before this existed send nothing.
    2. The portal (window.__plat, src/solo.js): when play starts, when a panel is a break, a short ad at a natural break
       (after a round, before "Again"), a video for coins in the shop. Ads only when the portal switched them on. */
-const FN_STEPS=['open','name','move','plant','water','cottage','map','place','fish','coin','min3','min10','min30','d1','back','d7'];
+const FN_STEPS=['open','name','move','sow','harvest','deliver','plant','water','cottage','map','place','fish','coin','min3','min10','min30','d1','back','d7'];
 const fnKey='garden-fn';
 function fnRead(){try{const o=JSON.parse(localStorage.getItem(fnKey)||'null');if(o&&typeof o==='object'&&o.first)return o;}catch(e){}return null;}
 function fnWrite(o){try{localStorage.setItem(fnKey,JSON.stringify(o));}catch(e){}}

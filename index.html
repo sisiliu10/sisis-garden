@@ -1730,6 +1730,15 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
   body.idaKb .idah{padding-left:0;min-height:36px}
   body.idaKb .idalog{max-height:28vh;overflow:auto}
 }
+  /* the first round's tip (12-first.js): the same dark pixel note as the home hint, with a little × to skip */
+  .frtip{position:fixed;z-index:60;pointer-events:none;display:flex;align-items:flex-start;gap:6px;max-width:230px;background:var(--ink,#2a2430);color:#fffdf6;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:14px;line-height:18px;padding:8px 6px 8px 11px;box-shadow:3px 3px 0 rgba(0,0,0,.25);animation:frbob 1.6s steps(2) infinite}
+  .frtip[hidden]{display:none}
+  .frtip:after{content:"";position:absolute;left:var(--ax,18px);top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink,#2a2430)}
+  .frtip.dn:after{top:auto;bottom:-6px;border-bottom:0;border-top:6px solid var(--ink,#2a2430)}
+  .frtip .frx{pointer-events:auto;flex:none;width:18px;height:18px;margin:0;padding:0;border:0;background:none;color:#a9a3b4;font:inherit;font-size:16px;line-height:18px;cursor:pointer}
+  .frtip .frx:hover{color:#fffdf6}
+  @keyframes frbob{50%{translate:0 -2px}}
+  @media (prefers-reduced-motion:reduce){.frtip{animation:none}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2178,7 +2187,7 @@ function cleanGarden(g){
   rawS.slice(0,BED_SLOTS.length).forEach((p,i)=>{const c=cleanProject(p,i,true);if(!c)return;
     if(used2.has(c.slot)){for(let s=0;s<BED_SLOTS.length;s++)if(!used2.has(s)){c.slot=s;break;}}
     used2.add(c.slot);skills.push(c);});
-  return {v:2,name:str(g.name,14)||'Someone',look:cleanLook(g.look),projects,skills,saved:num(g.saved,0),owner:!!g.owner,cat:!!g.cat,sb:g.sb!==false,listed:g.listed===undefined?!!g.owner:!!g.listed,friends:Array.isArray(g.friends)?g.friends.filter(x=>typeof x==='string'&&x.length<64).slice(0,100):[],nb:Array.isArray(g.nb)?g.nb.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,10).map(x=>({n:str(x.n,30)||'Friend',u:str(x.u,300)})):[],created:g.created!==false,hs:!!g.hs,since:num(g.since,0),inv:/^[\w-]{1,64}$/.test(String(g.inv||''))?String(g.inv):'',seen:num(g.seen,0),handle:/^[a-z0-9_]{3,15}$/.test(String(g.handle||''))?String(g.handle):'',fr:(Array.isArray(g.fr)?g.fr:Array.isArray(g.friends)?g.friends:[]).filter(x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)).slice(0,200),frT:(g.frT&&typeof g.frT==='object')?Object.fromEntries(Object.entries(g.frT).filter(([k,v])=>/^[\w-]{1,64}$/.test(k)&&Number.isFinite(+v)).slice(0,200).map(([k,v])=>[k,+v])):{},fdecl:Array.isArray(g.fdecl)?g.fdecl.filter(x=>typeof x==='string'&&x.length<64).slice(0,200):[],fb:(g.fb&&typeof g.fb==='object')?Object.fromEntries(['food','hobby','like','dream','motto','flower','season','drink','pet','bday'].filter(k=>typeof g.fb[k]==='string'&&g.fb[k].trim()).map(k=>[k,nodot(str(g.fb[k],40))])):{},ask:(g.ask&&typeof g.ask==='object')?Object.fromEntries(Object.entries(g.ask).slice(0,40).map(([k,v])=>[str(k,24),num(v,0)])):{},askDay:str(g.askDay,12),ai:!!g.ai,aiDay:str(g.aiDay,12),
+  return {v:2,name:str(g.name,14)||'Someone',look:cleanLook(g.look),projects,skills,saved:num(g.saved,0),owner:!!g.owner,cat:!!g.cat,sb:g.sb!==false,listed:g.listed===undefined?!!g.owner:!!g.listed,friends:Array.isArray(g.friends)?g.friends.filter(x=>typeof x==='string'&&x.length<64).slice(0,100):[],nb:Array.isArray(g.nb)?g.nb.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,10).map(x=>({n:str(x.n,30)||'Friend',u:str(x.u,300)})):[],created:g.created!==false,hs:!!g.hs,fr1:Math.max(0,Math.min(9,Math.floor(num(g.fr1,0)))),since:num(g.since,0),inv:/^[\w-]{1,64}$/.test(String(g.inv||''))?String(g.inv):'',seen:num(g.seen,0),handle:/^[a-z0-9_]{3,15}$/.test(String(g.handle||''))?String(g.handle):'',fr:(Array.isArray(g.fr)?g.fr:Array.isArray(g.friends)?g.friends:[]).filter(x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)).slice(0,200),frT:(g.frT&&typeof g.frT==='object')?Object.fromEntries(Object.entries(g.frT).filter(([k,v])=>/^[\w-]{1,64}$/.test(k)&&Number.isFinite(+v)).slice(0,200).map(([k,v])=>[k,+v])):{},fdecl:Array.isArray(g.fdecl)?g.fdecl.filter(x=>typeof x==='string'&&x.length<64).slice(0,200):[],fb:(g.fb&&typeof g.fb==='object')?Object.fromEntries(['food','hobby','like','dream','motto','flower','season','drink','pet','bday'].filter(k=>typeof g.fb[k]==='string'&&g.fb[k].trim()).map(k=>[k,nodot(str(g.fb[k],40))])):{},ask:(g.ask&&typeof g.ask==='object')?Object.fromEntries(Object.entries(g.ask).slice(0,40).map(([k,v])=>[str(k,24),num(v,0)])):{},askDay:str(g.askDay,12),ai:!!g.ai,aiDay:str(g.aiDay,12),
     aiRep:(g.aiRep&&typeof g.aiRep==='object'&&g.aiRep.lines&&typeof g.aiRep.lines==='object')?{d:str(g.aiRep.d,12),lines:Object.fromEntries(Object.entries(g.aiRep.lines).slice(0,8).map(([k,v])=>[str(k,24),str(v,140)]))}:null,
     od:(g.od&&typeof g.od==='object')?Object.fromEntries(Object.entries(g.od).slice(0,20).map(([k,v])=>[str(k,24),str(v,12)])):{},
     on:Array.isArray(g.on)?g.on.filter(x=>x&&typeof x.text==='string').slice(-8).map(x=>Object.assign({id:str(x.id,24),pid:str(x.pid,24),code:str(x.code,14),d:str(x.d,12),st:['new','done','gone'].includes(x.st)?x.st:'gone',text:str(x.text,60)},x.ai?{ai:true}:{})):[],
@@ -6164,6 +6173,7 @@ const IDA_BUSY="She's busy with a big order right now. Come back a little later.
 const IDA_TIRED="That's enough chatter for one day, dear. Come back tomorrow?";
 const IDA_SIGNIN='Sign in, and Ida will remember you next time.';
 function idaGreet(){const v=idaMem?(idaMem.visits|0):-1;
+  const fn1=frIdaName();if(fn1&&v<=0)return "There's my radish gardener! Hello, "+fn1+".";
   return v===0?"A new face! Welcome to my little café.":v>0?["There you are! I was wondering when you'd stop by.","Oh, you're back! Come, sit for a while."][v%2]:"Oh, hello there! Come in, come in.";}
 function idaReset(){idaLog=[];idaHello=false;idaBusy=false;cfEmote=null;idaType=null;idaWait=null;idaMood='warm';idaLogEl.textContent='';idaView('talk');}
 // one line in the talk: hers (letter by letter), yours, or a small line about what happens
@@ -6227,6 +6237,7 @@ function idaView(k){idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.queryS
   idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
+  if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}   // the first round: she takes the radish first (12-first.js)
   idaP.hidden=false;document.body.classList.add('idaon');setPrompt(null);idaFit();
   if(pre&&!idaIn.value)idaIn.value=pre;
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}
@@ -11170,7 +11181,8 @@ function closeCreator(){
   m.name=typed||m.name||'Me';
   const wasCreated=!!(home&&home.created);
   if(home) home.created=true;
-  const first=!!home&&!wasCreated&&!homeHintSeen();
+  if(home&&!wasCreated&&!home.fr1)home.fr1=1;   // a brand-new gardener: the first round starts (12-first.js)
+  const first=!!home&&!wasCreated&&!homeHintSeen()&&!home.fr1;
   creator.classList.remove('show'); persist(); refreshLabels(); refreshChrome();
   if(first)setTimeout(showHomeHint,900);
 }
@@ -16589,8 +16601,8 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
   vgSay(i,'+1 '+vegBy(q.c).n);try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 let vgRun=0,vgRunT=0;
-function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine();if(!v||m.p[i]||w.n<v.seed)return false;
-  w.n-=v.seed;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
+function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),cost=frFreeSeed(k)?0:v.seed;if(!v||m.p[i]||w.n<cost)return false;
+  w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -16633,12 +16645,12 @@ const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds';
-  VSEEDS.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='vegs';b.disabled=coins<v.seed;b.dataset.k=v.k;
-    b.setAttribute('aria-label',v.n+', '+v.seed+' coins, grows in '+vgTime(v.ms));
+  VSEEDS.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='vegs';const free=frFreeSeed(v.k);b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
+    b.setAttribute('aria-label',v.n+', '+(free?'free':v.seed+' coins')+', grows in '+vgTime(v.ms));
     const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n),pgEl('span','','Grows in '+vgTime(v.ms)+', sells for '+v.sell));
-    const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(v.seed)));pr.firstChild.className='ci';
+    const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(v.seed)));pr.firstChild.className='ci';}
     b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent=coins<VEG[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It keeps growing while you are away.';
+  vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':coins<VEG[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
 function openVegCrate(){
   const here=vgHere(),box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
@@ -19528,7 +19540,7 @@ setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}ca
       where most players stop. Players who started before this existed send nothing.
    2. The portal (window.__plat, src/solo.js): when play starts, when a panel is a break, a short ad at a natural break
       (after a round, before "Again"), a video for coins in the shop. Ads only when the portal switched them on. */
-const FN_STEPS=['open','name','move','plant','water','cottage','map','place','fish','coin','min3','min10','min30','d1','back','d7'];
+const FN_STEPS=['open','name','move','sow','harvest','deliver','plant','water','cottage','map','place','fish','coin','min3','min10','min30','d1','back','d7'];
 const fnKey='garden-fn';
 function fnRead(){try{const o=JSON.parse(localStorage.getItem(fnKey)||'null');if(o&&typeof o==='object'&&o.first)return o;}catch(e){}return null;}
 function fnWrite(o){try{localStorage.setItem(fnKey,JSON.stringify(o));}catch(e){}}
@@ -19610,6 +19622,104 @@ function adCoinsRow(){
   else{t.textContent=o.n>=AD_DAY?'Free coins are back tomorrow':'More free coins in '+Math.max(1,Math.ceil((AD_GAP-(Date.now()-o.t))/60000))+' min';b.innerHTML=vid+'Watch';b.disabled=true;}
   row.append(t,b);return row;
 }
+/* ================= the first round (Sisi, 10 Dec 2026: "die ersten 5 Minuten") =================
+   A new player goes once round the loop (concept doc "Sisi's Garden: der Kreislauf"), with no text tutorial: one small
+   dark tip at a time, pointing at the next thing.
+     1 home     you landed in someone else's garden: the tip points at the little house (Home)
+     2 sow      the tip sits over an empty plot: sow a radish, the first seeds are free
+     3 grow     it counts down the minute
+     4 harvest  ripe: tap it
+     5 bring    a radish in the crate: take it to Ida (the tip points at the map; in the café Ida calls you over and
+                takes it when you walk up to her: she says your name, gives you a coffee and 10 coins, and remembers you)
+                In the portal build there is no café (Ida needs an account): you sell the radish from the crate instead.
+     9 done
+   Only players who make their avatar after this shipped get it (home.fr1 is set in closeCreator). The step lives in your
+   garden (fr1), so it carries to another device. The × on the tip ends the round. The steps sow, harvest and deliver are
+   counted like the other first steps (fnStep, no id). */
+const FR_DONE=9,FR_GIFT=10;
+let frTipK='',frCafeCalled=false,frDoneT=0;
+const frTip=document.createElement('div');frTip.className='frtip';frTip.hidden=true;
+frTip.innerHTML='<span class="frt"></span><button type="button" class="frx" aria-label="Skip the first steps">×</button>';
+document.body.appendChild(frTip);
+const frTxt=frTip.querySelector('.frt');
+frTip.querySelector('.frx').onclick=e=>{e.stopPropagation();frSet(FR_DONE);};
+function frStep(){return home&&home.created?(home.fr1|0):0;}
+function frSet(n){if(!home)return;home.fr1=n;persist();frTipK='';
+  if(n===3)fnStep('sow');if(n===5)fnStep('harvest');}
+function frOn(){const s=frStep();return s>0&&s<FR_DONE;}
+// the first radish is free (vgPlant and the seed card ask)
+function frFreeSeed(k){return k==='radish'&&frStep()===2;}
+// what the round needs from the patch
+function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radish');}
+function frEmptyPlot(){const m=vgMine();return m.p.findIndex(q=>!q);}
+// the tip: over a spot in the garden (x,y in game pixels) or beside a button
+function frShow(text,at){
+  if(frTxt.textContent!==text)frTxt.textContent=text;
+  frTip.hidden=false;frTip.dataset.at=at.el?'el':'world';
+  const w=frTip.offsetWidth,h=frTip.offsetHeight;let x,y,down=true,ax;
+  if(at.el){const r=at.el.getBoundingClientRect();if(!r.width){frTip.hidden=true;return;}
+    const cx=r.left+r.width/2;down=r.top>innerHeight/2;   // a button low on the screen: the tip sits above it
+    x=clamp(cx-w/2,6,innerWidth-w-6);y=down?r.top-h-12:r.bottom+12;ax=cx-x;}
+  else{const cx=(VX+at.x)*S,cy=(at.y+OY-camR)*S;x=clamp(cx-w/2,6,innerWidth-w-6);y=cy-h-12;ax=cx-x;
+    if(y<6){y=cy+12+(at.below||0)*S;down=false;}}
+  frTip.classList.toggle('dn',down);frTip.style.left=Math.round(x)+'px';frTip.style.top=Math.round(y)+'px';
+  frTip.style.setProperty('--ax',Math.round(clamp(ax,12,w-12)-6)+'px');}
+function frHide(){frTip.hidden=true;}
+function frTick(){
+  requestAnimationFrame(frTick);
+  const s=frStep();if(!s||s>=FR_DONE||!started){frHide();return;}
+  if(document.querySelector('.modal.show')||(typeof creator!=='undefined'&&creator.classList.contains('show'))){frHide();return;}
+  if(s===1){if(!visiting){frSet(2);return;}const b=document.getElementById('bHome');if(scene==='garden'&&b&&!b.hidden)frShow('Your own garden is waiting. Tap the little house.',{el:b});else frHide();return;}
+  if(visiting){frHide();return;}   // in someone else's garden the round waits
+  const m=vgMine(),ri=frRadishPlot(),crate=m.b.radish|0;
+  // where the round stands follows the patch, whatever order things happened in (sown and harvested between two looks)
+  if(s===2&&ri>=0){frSet(3);return;}
+  if(s>=2&&s<=4&&ri<0&&crate>0){frSet(5);return;}
+  if((s===3||s===4)&&ri<0&&crate<1){frSet(2);return;}
+  if(typeof vgLabel!=='undefined'&&vgLabel&&scene==='garden'){frHide();return;}   // a plot's own little tag is talking: don't cover it
+  if(s===2){
+    if(ri>=0){frSet(3);return;}
+    if(scene!=='garden'){frHide();return;}
+    const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6});return;}
+  if(s===3||s===4){
+    if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
+    const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
+    if(scene!=='garden'){frHide();return;}
+    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10});return;}
+  if(s===5){
+    if(SOLO){   // no café in the portal build: the crate buys it
+      if((m.b.radish|0)<1){frFinish();return;}
+      if(scene!=='garden'){frHide();return;}
+      frShow('Sell your radish in the crate.',{x:VCRATE.x,y:VCRATE.y-12});return;}
+    if((m.b.radish|0)<1){if(ri>=0||frEmptyPlot()>=0){frSet(2);return;}frHide();return;}   // sold it after all: grow another
+    if(scene==='garden'){frShow('Ida at the café loves fresh radishes. Bring her one.',{el:mapBtn});return;}
+    if(scene==='house'&&hroom===5){frHide();frCafe();return;}
+    frHide();return;}
+  frHide();
+}
+// in the café: Ida calls you over once, then takes the radish when you stand next to her
+function frCafe(){
+  if(!frCafeCalled){frCafeCalled=true;cfIda('Is that a radish? Come over here, dear!',6000);}
+  const near=houseNear&&houseNear.k==='ida';
+  if(near&&cSeat===null)frDeliver();}
+function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
+  av.target=null;av.moving=false;   // you stop where you are: the moment is hers, no panel opening over it
+  m.b.radish--;if(!m.b.radish)delete m.b.radish;vgSave();
+  const nm=(me().name||'').trim().split(/\s+/)[0]||'dear';
+  try{localStorage.setItem('garden-ida-met',nm);}catch(e){}
+  earnCoins(FR_GIFT);cfHeld={k:'cappuccino',until:performance.now()+CF_KEEP};try{Sfx.yay();}catch(e){}
+  cfIda('A radish from your own garden, '+nm+'? I’ll remember you. Coffee’s on the house, and here are '+FR_GIFT+' coins for seeds.',9000);
+  setTimeout(()=>{if(scene==='house'&&hroom===5)cfIda('Grow, bring, come back. That’s how it goes around here.',6000);},9500);
+  fnStep('deliver');frSet(FR_DONE);}
+function frFinish(){fnStep('deliver');frSet(FR_DONE);try{vgSayAt(VCRATE.x,VCRATE.y,'Coins buy more seeds. Grow, sell, repeat.');}catch(e){}}
+// Ida's first words for someone she met over a radish (when the AI can't be reached)
+function frIdaName(){try{return localStorage.getItem('garden-ida-met')||'';}catch(e){return '';}}
+setInterval(()=>{if(!(scene==='house'&&hroom===5))frCafeCalled=false;},500);
+requestAnimationFrame(frTick);
+// for the automated checks
+window.__first=()=>({step:frStep(),tip:frTip.hidden?'':frTxt.textContent});
+window.__firstSet=n=>frSet(n);
 /* ================= loop ================= */
 // hit by a water balloon: clothes and hair turn darker and a little blue, like soaked fabric
 const wetCache=new WeakMap();
@@ -20087,7 +20197,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gForm,#gCode{display:flex;flex-direction:column;gap:10px}#gResend.off{opacity:.45;pointer-events:none;text-decoration:none}#gForm[hidden],#gCode[hidden]{display:none}#gAlt{display:flex;flex-direction:column;gap:10px;margin-top:4px}#gAlt[hidden],.galt[hidden]{display:none}.gor{margin:6px 0 0;font-size:14px;opacity:.6}.galt{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;color:#2a2430;cursor:pointer}.galt:active{transform:translate(2px,2px)}#gEmail,#gTok{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#fff;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}#gEmail:focus,#gTok:focus{outline:none;background:#fff8e6}#gTok{font-size:22px;letter-spacing:6px;text-align:center}#gTok::placeholder{color:#cfc8b8}#gBack,#gResend{font-size:13px;color:#8b8490;text-align:center;margin-top:2px}#gResend{color:#2a2430}
 #gBtn,#gTokBtn{font:inherit;font-size:17px;padding:10px;border:2px solid #2a2430;background:#2a2430;color:#fff;cursor:pointer}#gMsg{text-align:left}#gEmail{font-family:"Pixelify Sans",sans-serif}#gMsg{text-wrap:pretty}#gMsg .gmail{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:600;word-break:break-all;margin:0 0 8px}#gCode{text-align:left}#gCode #gTokBtn{text-align:center}#gResend.off{opacity:.62}#gMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796891063"></script>
+<script src="config.js?v=1796894663"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20163,7 +20273,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '10.12. 09:24';
+  const BUILD = '10.12. 10:24';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -20972,7 +21082,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 09:24';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 10.12. 10:24';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

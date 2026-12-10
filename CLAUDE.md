@@ -130,6 +130,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   2 minutes as a giant, strongman, lightning runner, horse rider or with wings. Walking avatars go through `drawAvatar`
   with `pk` (who) and `pot` (which potion) and are drawn by `potAvatar`; the presence carries one letter `pt`. Stored only
   in the browser.
+- First round (`12-first.js`, Sisi 10 Dec 2026, "die ersten 5 Minuten"): a brand-new gardener (`home.fr1`, set in
+  `closeCreator`) goes once round the loop: home, sow a free radish (`frFreeSeed`), harvest it a minute later, bring it to
+  Ida (walk up to her or tap her: `frDeliver` gives a cappuccino and 10 coins, she says the name and greets "my radish
+  gardener" later, `garden-ida-met`). Portal build: sell it from the crate instead. One dark tip at a time (`.frtip`), the ×
+  ends the round. Counted as the first steps sow, harvest, deliver. Players from before 10 Dec never see it.
 - Login (`src/bridge.js`): one email field and one button, "Email me a code" (Supabase OTP), Google/Apple when switched on.
   No passwords (Sisi, 6 Dec 2026 evening: "make sign up easier, password away"; the password sign-in and "Set password" in
   Help from earlier that day are gone again).

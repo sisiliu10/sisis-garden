@@ -1582,7 +1582,7 @@ def signals(pw, chk, device):
         pg.evaluate("()=>window.__scene('cafe')")
         chk("going into the café counts 'cafe' once, only known place names", wait_text_fn(pg, lambda: "cafe" in pl(), 15000) and set(pl()) <= {"garden","visit","home","kitchen","arcade","booth","treehouse","forest","cafe","desk","island","thought","group"}, str(pl()))
         sent = set(fn())
-        chk("only known step names are sent, nothing else", sent <= {"open","name","move","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
+        chk("only known step names are sent, nothing else", sent <= {"open","name","move","sow","harvest","deliver","plant","water","cottage","map","place","fish","coin","min3","min10","min30","d1","back","d7"}, str(sent))
     finally:
         c.close()
 
@@ -1660,6 +1660,46 @@ JOURNEYS += [
 
 
 # --- the vegetable patch: a visitor only looks; at home you sow a seed for coins, it grows in real time, you harvest it ----
+def first_round(pw, chk, device):
+    # the first round for new players (Sisi, 10 Dec 2026): home, sow a free radish, harvest it a minute later, bring it to Ida
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("first")
+    F = lambda: pg.evaluate("()=>window.__first()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    tip = lambda t, ms=8000: wait_text_fn(pg, lambda: t in F()["tip"] and seen(pg.locator(".frtip")), ms)
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__noGroundCoins()")
+        chk("a new gardener starts the first round: the tip points at the way home", tip("Your own garden is waiting"), str(F()))
+        c.home(); pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1200)
+        chk("at home the tip sits over an empty plot: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2, str(F()))
+        coins = V()["coins"]
+        c.point(*spot(0))
+        chk("the seed card offers the radish for free", wait_text_fn(pg, lambda: V()["open"], 6000) and "Free" in pg.locator("#vegL button[data-k=radish]").inner_text()
+            and pg.locator("#vegL button[data-k=radish]").is_enabled())
+        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(600)
+        chk("the radish is sown and cost nothing; the tip counts the minute", (V()["plots"][0] or {}).get("c") == "radish" and V()["coins"] == coins and tip("Ripe in"), str(V()) + str(F()))
+        pg.evaluate("()=>{window.__vgSkip=61e3}")
+        chk("a minute later the tip says it's ripe", tip("ripe"), str(F()))
+        c.point(*spot(0))
+        chk("harvested: the radish is in the crate and the tip sends you to Ida", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1, 6000) and tip("Bring her one"), str(V()) + str(F()))
+        pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)   # you come in over the terrace first
+        ida = pg.evaluate("()=>window.__cafeSpot('ida')"); pg.wait_for_timeout(300); ida = pg.evaluate("()=>window.__cafeSpot('ida')"); c.point(*ida)
+        cf = lambda: pg.evaluate("()=>window.__cafe()")
+        chk("walking up to Ida: she takes the radish, says your name, gives a coffee and 10 coins",
+            wait_text_fn(pg, lambda: F()["step"] == 9, 15000) and V()["crate"].get("radish") is None and cf()["held"] == "cappuccino"
+            and V()["coins"] == coins + 10 and "Ola" in (cf()["say"] or ""), str(cf()) + str(V()))
+        wait_text_fn(pg, lambda: "deliver" in pg.evaluate("()=>window.__fn||[]"), 6000)
+        fn = pg.evaluate("()=>window.__fn||[]")
+        chk("the steps sow, harvest and deliver are counted once each", all(fn.count(k) == 1 for k in ("sow", "harvest", "deliver")), str(fn))
+        chk("after the round no tip shows any more", not seen(pg.locator(".frtip")))
+    finally:
+        c.close()
+
+
 def veg(pw, chk, device):
     import json
     c = Ctx(pw, device); pg = c.pg
@@ -1692,6 +1732,7 @@ def veg(pw, chk, device):
         c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
         chk("a visitor writes nothing to anyone's patch", vegw() == [], str(vegw()))
 
+        pg.evaluate("()=>window.__firstSet(9)")   # this journey is about the patch, not the first round
         c.home(); pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)
         chk("at home: an empty patch and an empty crate", V()["plots"] == [None] * 6 and V()["crate"] == {}, str(V()))
         c.point(*spot(0))
@@ -1735,6 +1776,8 @@ def veg(pw, chk, device):
 
 
 JOURNEYS += [
+    ("D first round", first_round, DESKTOP),
+    ("P first round", first_round, PHONE),
     ("D veg", veg, DESKTOP),
     ("P veg", veg, PHONE),
 ]

@@ -946,6 +946,7 @@ const IDA_BUSY="She's busy with a big order right now. Come back a little later.
 const IDA_TIRED="That's enough chatter for one day, dear. Come back tomorrow?";
 const IDA_SIGNIN='Sign in, and Ida will remember you next time.';
 function idaGreet(){const v=idaMem?(idaMem.visits|0):-1;
+  const fn1=frIdaName();if(fn1&&v<=0)return "There's my radish gardener! Hello, "+fn1+".";
   return v===0?"A new face! Welcome to my little café.":v>0?["There you are! I was wondering when you'd stop by.","Oh, you're back! Come, sit for a while."][v%2]:"Oh, hello there! Come in, come in.";}
 function idaReset(){idaLog=[];idaHello=false;idaBusy=false;cfEmote=null;idaType=null;idaWait=null;idaMood='warm';idaLogEl.textContent='';idaView('talk');}
 // one line in the talk: hers (letter by letter), yours, or a small line about what happens
@@ -1009,6 +1010,7 @@ function idaView(k){idaP.querySelector('#idaTalk').hidden=k!=='talk';idaP.queryS
   idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
+  if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}   // the first round: she takes the radish first (12-first.js)
   idaP.hidden=false;document.body.classList.add('idaon');setPrompt(null);idaFit();
   if(pre&&!idaIn.value)idaIn.value=pre;
   if(!myId||!window.__npc){if(!idaLogEl.children.length)idaLine('act',IDA_SIGNIN);return;}

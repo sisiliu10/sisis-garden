@@ -16,7 +16,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const OWNER = 'b813b566-08f0-40c8-b392-6cc38a770940';
-const STEPS = ['open', 'name', 'move', 'plant', 'water', 'cottage', 'map', 'place', 'fish', 'coin', 'min3', 'min10', 'min30', 'd1', 'back', 'd7'];
+const STEPS = ['open', 'name', 'move', 'sow', 'harvest', 'deliver', 'plant', 'water', 'cottage', 'map', 'place', 'fish', 'coin', 'min3', 'min10', 'min30', 'd1', 'back', 'd7'];
 const PLACES = ['garden', 'visit', 'home', 'kitchen', 'arcade', 'booth', 'treehouse', 'forest', 'cafe', 'desk', 'island', 'thought', 'group'];
 const SHARDS = 8, EV_PER_DAY = 200000, VOTE_PER_DAY = 20000, IDEA_PER_DAY = 300;
 const cors = {
