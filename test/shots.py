@@ -35,6 +35,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('treehouse', ["enterTree()"], 1.5),
     ('forest', ["goScene('forest')"], 2.0),
     ('cafe', ["goScene('cafe')"], 2.0),
+    ('cafeterr', ["goScene('cafe')", "av.x=80;av.y=CFH+30;cfCam=null;roomOrigin()"], 2.0),   # the terrace and the little garden in front
     ('island', ["enterIsland()"], 3.5),
     ('worldmap', ["openWorldMap()"], 1.0),
     ('wardrobe', ["openCreator(true)"], 1.0),

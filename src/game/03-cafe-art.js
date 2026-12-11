@@ -287,39 +287,15 @@ function cf3FlowerBox(x0,x1,y,seed,kind){const r=rng(seed),w=x1-x0;
 /* ---- the little garden beside the terrace (Sisi, 8 Dec 2026: "an enchanted little garden: a rose arch, lavender, a bird
    bath, irregular stepping stones, a small hidden bench, flowers growing over the edge"). Grass with clover and
    wildflowers, stones that wander from the terrace through the arch to the bench, everything a little overgrown. ---- */
-const CF_STONES=[[124,CFH+38,8,5],[136,CFH+33,10,6],[150,CFH+39,7,4],[162,CFH+34,9,6],[176,CFH+38,10,6],[190,CFH+34,7,4],[200,CFH+29,9,5],[210,CFH+33,6,4],[170,CFH+46,4,3],[198,CFH+44,4,3]];   // a wandering path, big and small, some pebbles beside it
 function cf3GardenGround(nt){const n=c=>nt>.05?mix(c,'#0e1832',nt*.45):c,x0=CF_TR,x1=CFW+6,y0=CFH-1,y1=CF_TB+4,r=rng(57);
   X.save();X.fillStyle=X.createPattern(cfLawn(),'repeat');X.fillRect(x0,y0,x1-x0,y1-y0);if(nt>.05){X.globalAlpha=nt*.45;X.fillStyle='#0e1832';X.fillRect(x0,y0,x1-x0,y1-y0);}X.restore();
-  for(let k=0;k<14;k++){const x=x0+4+Math.floor(r()*(x1-x0-8)),y=y0+6+Math.floor(r()*(y1-y0-12));R(x,y,3,2,n('#5f9a50'));R(x+1,y-1,1,1,n('#8fd17c'));}   // clover, darker tufts
-  // the stepping stones: each its own size, a rim of shade, moss in a corner
-  CF_STONES.forEach(([x,y,w,h],i)=>{R(x-1,y-1,w+2,h+2,n('#7a8a6a'));R(x,y,w,h,n(i%3?'#d8d0bc':'#cfc6b0'));R(x,y,w,1,n('#ece6d6'));R(x+w-1,y+1,1,h-1,n('#b8ae98'));if(i%2)R(x+1,y+h-2,2,1,n('#7fae5e'));});
-  // a ragged edge where the terrace's stones meet the grass, with daisies creeping onto them
-  for(let y=y0+2;y<y1-2;y+=5){const d=Math.floor(r()*4);R(x0-d,y,d+1,3,n('#6bb35c'));if(r()<.5){R(x0-d-1,y+1,2,2,n('#fffdf7'));R(x0-d,y+1,1,1,n('#f2c94c'));}}
-  // wildflowers and lavender, low ones drawn flat on the grass
-  for(let k=0;k<26;k++){const x=x0+6+Math.floor(r()*(x1-x0-12)),y=y0+10+Math.floor(r()*(y1-y0-18));if(CF_STONES.some(([sx,sy,w,h])=>x>sx-2&&x<sx+w+2&&y>sy-2&&y<sy+h+2))continue;
-    if(k%3===0){R(x,y-4,1,5,n('#5f8f4a'));R(x+2,y-3,1,4,n('#5f8f4a'));R(x,y-6,1,3,n('#9a82d8'));R(x+2,y-5,1,3,n('#b7a6ef'));R(x+1,y-5,1,2,n('#8a72c8'));}   // lavender
-    else{const c=['#fffdf7','#f4a7b9','#f2c94c','#9fc4ef'][k%4];R(x,y-2,1,3,n('#5f8f4a'));R(x-1,y-3,3,1,n(c));R(x,y-4,1,3,n(c));R(x,y-3,1,1,n('#f2c94c'));}}}
+}   // a plain lawn (11 Dec: no clover, stones, daisies or wildflower specks)
 // the front edge: a low stone border, lavender and catmint spilling over it onto the path
-function cf3GardenFront(t){const x0=CF_TR,x1=CFW+6,y=CF_TB-2,r=rng(63);
-  R(x0,y-2,x1-x0,5,'#7a6e5a');for(let x=x0;x<x1;x+=7){const w=5+Math.floor(r()*3);R(x,y-2,w,4,CF_INK);R(x+1,y-1,w-2,2,'#c4b89e');R(x+1,y-1,w-2,1,'#ddd2b8');}
-  for(let k=0;k<16;k++){const x=x0+3+Math.floor(r()*(x1-x0-6)),h=4+Math.floor(r()*5),sw=Math.round(Math.sin(t*1.2+k)*.6);
-    R(x,y-h,1,h+2,'#5f8f4a');R(x+sw,y-h-2,1,3,k%3?'#9a82d8':'#b7a6ef');if(k%2){R(x+1,y-h+3,2,1,'#6cbc58');R(x+2+sw,y+1,1,3,'#5f8f4a');R(x+2+sw,y+3,1,1,'#b7a6ef');}}}   // spilling over
-// the rose arch: two slim white posts, an iron hoop, climbing roses all over it
-function cf3RoseArch(t){const [a,b]=CF_ARCH,yb=CF_ARCHY,top=yb-40,r=rng(71);
-  [a,b].forEach(x=>{R(x-2,top+8,5,yb-top-8,CF_INK);R(x-1,top+8,3,yb-top-8,'#f6f1e8');R(x+1,top+8,1,yb-top-8,'#d8d0c4');for(let y=top+12;y<yb;y+=6)R(x-1,y,3,1,'#c8c0b4');X.globalAlpha=.25;R(x+1,yb,4,1,'#1f3a1c');X.globalAlpha=1;});
-  const cx=(a+b)/2,rx=(b-a)/2;for(let i=0;i<=rx*2;i++){const x=a+i,u=(x-cx)/rx,yy=Math.round(top+8-Math.sqrt(Math.max(0,1-u*u))*8);R(x,yy-1,1,4,CF_INK);R(x,yy,1,2,'#f6f1e8');}
-  for(let k=0;k<70;k++){const side=k%3,u=r();let x,y;if(side===0){x=a+Math.round((r()-.5)*4);y=top+8+Math.round(u*(yb-top-12));}else if(side===1){x=b+Math.round((r()-.5)*4);y=top+8+Math.round(u*(yb-top-12));}
-    else{const v=(r()*2-1);x=Math.round(cx+v*rx);y=Math.round(top+8-Math.sqrt(1-v*v)*8)+Math.round((r()-.5)*3);}
-    R(x-1,y-1,3,3,'#3c7a34');R(x,y,1,1,'#4f9e43');if(k%2){R(x-1,y-2,3,2,CF_INK);R(x,y-2,1,1,k%4===1?'#f4a7b9':'#fffdf7');R(x-1,y-1,1,1,k%4===1?'#e86a8a':'#f6e7c8');}}}
-// the bird bath: a stone bowl on a column, water that catches the sky, now and then a little bird
-function cf3BirdBath(t){const [x,y]=CF_BATH;ell(x,y,10,3,'#c4bcaa');ell(x,y,9,2,'#d8d0bc');X.globalAlpha=.3;ell(x+3,y+1,8,2,'#1f3a1c');X.globalAlpha=1;
-  R(x-4,y-2,9,3,CF_INK);R(x-3,y-2,7,2,'#c4bcaa');R(x-2,y-12,5,11,CF_INK);R(x-1,y-12,3,10,'#d8d0bc');R(x-1,y-12,1,10,'#ece6d6');
-  ell(x,y-14,9,3,CF_INK);ell(x,y-15,8,2,'#d8d0bc');ell(x,y-15,6,1,'#9fd4e8');R(x-3,y-16,2,1,'#e8f6fc');
-  const b=(Date.now()/1000)%23<7;if(b){const hop=Math.floor(t*3)%4===0?1:0;R(x+3,y-20-hop,4,3,CF_INK);R(x+4,y-20-hop,2,2,'#8a6a4a');R(x+7,y-19-hop,1,1,'#f2c94c');R(x+4,y-21-hop,2,1,CF_INK);R(x+3,y-20-hop,1,1,'#c9714f');}}
+function cf3GardenFront(t){R(CF_TR,CF_TB+1,CFW+6-CF_TR,3,'#9a8e76');R(CF_TR,CF_TB+1,CFW+6-CF_TR,1,'#c4b89e');}   // the terrace's kerb runs on (11 Dec: no stones and lavender spilling over)
 // a rose bush, each a little different
 function cf3RoseBush(x,y,i){const r=rng(80+i),rr=[8,6,7][i%3];X.globalAlpha=.25;ell(x+3,y+1,rr,2,'#1f3a1c');X.globalAlpha=1;
   disc(x,y-rr,rr+1,CF_INK);disc(x,y-rr,rr,'#3c7a34');disc(x-2,y-rr-2,rr-3,'#4f9e43');R(x-3,y-rr*2+2,2,1,'#6cbc58');
-  const c=['#e86a8a','#f4a7b9','#fffdf7'][i%3];for(let k=0;k<5;k++){const px=x-rr+2+Math.floor(r()*(rr*2-3)),py=y-rr*2+3+Math.floor(r()*(rr*2-4));R(px-1,py-1,3,3,CF_INK);R(px,py,1,1,c);R(px-1,py-1,1,1,c);}}
+  const c=['#e86a8a','#f4a7b9','#fffdf7'][i%3];for(let k=0;k<4;k++){const px=x-rr+3+Math.floor(r()*(rr*2-5)),py=y-rr*2+4+Math.floor(r()*(rr*2-6));R(px,py,2,2,c);R(px,py,1,1,shade(c,.25));}}
 // the hidden bench: weathered wood, curled iron ends, half behind the lavender and a rose
 function cf3GBenchBack(){const [x,y]=CF_GBENCH;R(x-14,y-22,29,4,CF_INK);R(x-13,y-21,27,2,'#a89070');R(x-13,y-21,27,1,'#c8b090');R(x-14,y-17,29,3,CF_INK);R(x-13,y-16,27,1,'#a89070');
   [x-14,x+13].forEach(px=>{R(px,y-22,2,22,CF_INK);R(px,y-13,1,2,'#5a5a64');});}

@@ -1763,3 +1763,14 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Vera: fix (pileup at the bottom fence, props floating outside, twinkle like dust), then ship. Tests: veg (18 plots, beds 1),
   first round ("behind the hedge").
 - Next (agreed with Sisi, not built): Ida orders vegetables from you each day.
+
+## 11 Dec 2026, 13:00: a calmer terrace
+- Sisi (phone screenshot): the terrace in front of the café looks busy. Simplified: big plain slabs in one pale stone (no three
+  shades, no moss; the joints stop at the kerb); gone are the string lights and their posts (`drawStringLights`, `CF_POSTS`),
+  the two foot pots (`drawFootPots`), the rose arch, the bird bath, the stepping stones (`CF_STONES`) and the scattered
+  wildflowers, lavender, clover and daisies of the little garden; its front edge is the terrace's plain kerb; two rose bushes
+  framing the bench (`CF_ROSES`); the café's lawn tile has no single-pixel flowers any more (Vera: crumbs). Parasol table,
+  chalkboard (the menu), Gerald the bay tree and the bench stay: things you use or find.
+- `test/shots.py` has a new place `cafeterr` (the avatar on the terrace, the view down there).
+- Vera: fix (lawn specks, joints poking below the kerb, a lone rose), then ship. Later: a slightly darker green strip under the
+  kerb (the house's shadow plus the yard) reads like a second ledge.
