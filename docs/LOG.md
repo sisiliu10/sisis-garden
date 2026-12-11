@@ -1721,3 +1721,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Vera: fix (coffee-table veins read as crumbs, runner dashes, plain white round tops, teapot like a tablet, sideboard lost on
   the floor), fix (table for two: big mugs), then ship. Her later notes: the upper shelf is bare in its middle and right
   sections; saucers of the small cups could sit closer.
+
+## 11 Dec 2026, 08:45: no wall clock in the café
+- Sisi: "Uhr im Hintergrund weg". The clock on the back wall is gone, and with it Fritz the cuckoo (5 little finds now).
+  Open with Sisi: desktop café layout (my suggestion: one step bigger on desktop, view glides up and down like on phones).

@@ -139,7 +139,6 @@ const CF_LOST=[['a guitar pick','Probably Leon\'s. Again.'],['a fishing fly','Ot
 const CF_FINDS=[
   {k:'mouse',box:[10,44,22,57],x:16,y:56,say:()=>cfMouseOut()?'A mouse peeks out. Ida calls him Herr Krümel and pretends not to know.':'A tiny door in the wall. Someone has put a crumb in front of it.'},
   {k:'lost',box:[CF_BTAB.x1-14,CF_BTAB.y-22,CF_BTAB.x1-4,CF_BTAB.y-8],x:CF_BTAB.x1-9,y:CF_BTAB.y-12,say:()=>{const L=CF_LOST[cfDayN()%CF_LOST.length];return 'Lost and found today: '+L[0]+'. '+L[1];}},
-  {k:'clock',box:[9,5,23,19],x:16,y:36,say:()=>{cfCuckoo=performance.now();try{Sfx.beep&&Sfx.beep();}catch(e){}return 'Out pops Fritz the cuckoo. He is always two minutes early.';}},
   {k:'gerald',box:[CF_BAYS[0][0]-8,CF_BAYS[0][1]-26,CF_BAYS[0][0]+8,CF_BAYS[0][1]+1],x:CF_BAYS[0][0],y:CF_BAYS[0][1]-10,say:()=>'This is Gerald. Ida talks to him every morning. He has grown '+(2+cfDayN()%5)+' new leaves this month.'},
   {k:'coin',box:[CF_LONG.x0+29,CF_LONG.y+2,CF_LONG.x0+43,CF_LONG.y+12],x:CF_LONG.x0+36,y:CF_LONG.y+2,say:()=>cfCoinHere()?(cfCoinTake(),'A coin under the table! Finders keepers, says Ida.'):'Crumbs. And a button. No coin today.'},
   {k:'machine',box:[CF_MACH-2,8,CF_MACH+44,38],x:CF_MACH+20,y:60,say:()=>{cfHeart=performance.now();try{Sfx.pour();}catch(e){}return 'The machine sighs a little heart of steam. Ida swears it only does that for regulars.';}},
@@ -165,8 +164,6 @@ function drawCafeFinds(t,part){if(part==='jar'){cfJar();return;}if(part==='coin'
 function cfJar(){{const x=CF_BTAB.x1-9,y=CF_BTAB.y-11;R(x-3,y-8,7,9,CF_INK);R(x-2,y-7,5,7,'#d8eef4');R(x-2,y-7,5,1,'#ffffff');R(x-3,y-9,7,2,CF_INK);R(x-2,y-9,5,1,'#c9714f');
    const c=['#e8b84a','#4f9e43','#8fd17c','#d9483b','#f4a7b9','#f2c94c','#c8a050'][cfDayN()%CF_LOST.length];R(x-1,y-4,3,3,c);R(x-1,y-4,1,1,'#ffffff');}}
 function cfFindsTop(t){
-  // Fritz the cuckoo: at the full hour, and when someone taps the clock
-  if(new Date().getMinutes()===0||performance.now()-cfCuckoo<2500){const x=16,y=3;R(x-2,y-4,5,4,CF_INK);R(x-1,y-3,3,2,'#c9714f');R(x+2,y-2,2,1,'#f2c94c');R(x,y-3,1,1,CF_INK);}
   // a heart of steam from the machine
   if(performance.now()-cfHeart<2200){const p=(performance.now()-cfHeart)/2200,x=CF_MACH-6,y=56-Math.round(p*14);X.globalAlpha=.9*(1-p);
     [[1,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]].forEach(([a,b])=>R(x+a,y+b,1,1,'#ffffff'));X.globalAlpha=1;}
@@ -796,7 +793,8 @@ function renderCafe(t){
   cafeTitlePlace();   // a phone sees only the café; a wide screen sees lawn beside it, never a brown backdrop (Sisi)   // around the room: lawn, hedge, the path, trees (03-cafe-art.js)
    // (Sisi, 8 Dec 2026: stars in the window but a bright lawn outside: darker now)   // the garden at night: cool and dark, so the café glows
   {const n=nt>.05?mix('#cfc5b4','#5a5060',nt*.4):'#cfc5b4';R(CF_DX-9,CFH,19,10,n);R(CF_DX-9,CFH,19,1,'#e4dccd');}   // the doorstep
-  cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();cafeClock();
+  cafeBackWall();cafeFloor();cafeDaylight(nt);cafeWindows(t,nt,wx);cf3BackBar(t,nt);cafeBarWall();   // no wall clock any more (Sisi, 11 Dec 2026: "Uhr im Hintergrund weg"), so no Fritz either
+
   const ist=idaState(),iblink=(t%5)<.12;
   if(!ist.out){drawIda(t,iblink,ist);cf3FrontCounter(t);if(ist.bake)idaTray(t);if(ist.wipe==='bar')idaCloth(ist,t);}else{cf3FrontCounter(t);if(ist.away)idaNote(t);}
   const list=[{y:CF_BTAB.y-30,d:()=>cf3Booth(CF_BOOTH[0],CF_BOOTH[1])},{y:CF_BTAB.y+1,d:()=>cf3BoothTable(t)},...[[CF_LONG.x0+18,0],[CF_LONG.x0+52,1],[CF_LONG.x0+86,2]].map(([x,k])=>({y:CF_LONG.y+20,d:()=>{{const si=[18,6,19][k];if(cSeat===si||inC.some(p=>p.cs===si+1)||townSeat.has(si))return;}cf3ChairFromBehind(x,CF_LONG.y+18,k);}})),
