@@ -186,7 +186,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
   if(scene==='garden'&&Math.abs(x-WS.x)<WS.L+1&&Math.abs(y-(WS.y-1))<3) return true;   // the seesaw
   if(scene==='garden'&&lineBlocked(x,y)) return true;
-  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y))) return true;
+  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y)||floraBlocked(x,y))) return true;
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
@@ -242,6 +242,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
+  if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
@@ -262,7 +263,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(!moving&&onFire(lx,ly)){goFire();return;}
   if(!moving&&onGunCrate(lx,ly)){goGun();return;}
   if(gun&&!moving&&Math.abs(lx-av.x)<8&&ly>av.y-26&&ly<av.y+3){gunBurst();return;}
-  if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};openCompost();return;}
+  if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
@@ -610,6 +611,8 @@ const bJump=document.getElementById('bJump');
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
 window.__toLower=()=>bJump.onclick();
+// for the tests since the projects left the screen (11 Dec 2026): what the saved garden here holds, and a save like any change makes
+window.__homeCodes=()=>(home&&home.projects||[]).map(p=>p.code).join();window.__saveNow=()=>{if(home){home.saved=Date.now();persist();}};
 bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?464:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;

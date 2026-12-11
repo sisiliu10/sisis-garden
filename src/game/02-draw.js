@@ -283,8 +283,10 @@ function drawPlantTile(p,t){
   const c={L:mix('#4f9e3f','#a3954a',d),LL:mix('#78c65e','#c2b26a',d),LD:mix('#2f6f2c','#76662f',d),
     fl:col=>mix(col,'#a8937c',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};
   const x=32,y=52;
-  ell(x,y,7,2,'#6c4229');ell(x,y-1,6,1,'#8a5a3a');
-  if(st===0){R(x,y-4,1,3,c.LD);R(x-2,y-5,2,1,c.L);R(x+1,y-6,2,1,c.LL);}
+  if(st===0){ell(x,y,4,1,'#6c4229');ell(x,y-1,3,1,'#8a5a3a');   // just sown (Vera, 11 Dec 2026: the old crumb read as litter): a small mound, two clear leaves
+    R(x,y-5,1,5,c.LD);R(x-3,y-7,3,2,c.L);R(x-3,y-7,1,1,c.LL);R(x+1,y-8,3,2,c.LL);R(x+3,y-8,1,1,c.L);}
+  else ell(x,y,7,2,'#6c4229'),ell(x,y-1,6,1,'#8a5a3a');
+  if(st===0){}
   else if(st===1){R(x,y-8,1,7,c.LD);R(x-3,y-8,3,2,c.L);R(x-4,y-7,1,1,c.L);R(x+1,y-10,3,2,c.LL);R(x+4,y-10,1,1,c.LL);}
   else ({sunflower:pSun,lantern:pLantern,plum:pPlum,tea:pTea,tree:pTree,bamboo:pBamboo,beet:pBeet,
     toadstool:pToad,lollipop:pLolly,cloud:pCloud,balloon:pBalloon,flytrap:pTrap,crystal:pCrystal,star:pStar})[p.kind](x,y,st,c);

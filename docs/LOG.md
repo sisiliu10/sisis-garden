@@ -1832,3 +1832,19 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   washing-line note was skipped: in Sisi's garden her flower bed stands there. Later: the first-round tip covers the gate.
 - Tests: fishing taps the pond at its new place, the seesaw's "tap the grass" spot moved. A pool further left blocked the
   first round's walk to the bed (the straight way down passes x 140): keep the pool's left edge at 150.
+
+## 11 Dec 2026, 16:40: no more project tracking, plants you sow
+- Sisi: "the project tracking idea should go everywhere; I still want to sow single plants and watch them grow; skills and
+  project tracking logic out". Her choices: plants grow on their own after sowing (watering only speeds them up), the old
+  project plants and the Mandarin bed disappear from the garden (data kept, nothing deleted), skill beds go entirely, the
+  washing line with to-dos stays.
+- New `10-flora.js`: seed card (14 kinds from the old plant art, sorted by price), sown at the free meadow spot nearest to
+  you, real-time growth, watering takes a third off the time left (every 30 min), two taps pull a grown one up, max 10. Own
+  row `gardens/<uid>/x/flora` (bridge `__flora`), public; visitors only look.
+- `projects()`/`skills()` return []: labels, water bubbles, flies, edit cards and beds are gone with them. + Add offers "Sow a
+  plant" and "Add To-Do"; Help text and coins line rewritten; Ida no longer gets project names; the compost bin only says
+  "Good soil in the making". Fresh sprouts got two clear leaves on a smaller mound (Vera).
+- Tests: "add+water" -> "sow+water" (core), "edit+delete" removed, "visitor read-only" rewritten for sown plants; the device
+  sync journeys read the saved data through `__homeCodes` and save through `__saveNow` instead of watering a project.
+- Vera: fix (card footer cut, crumb-like seedlings), then ship. Open: grown plants bloom in December next to snowy trees
+  (a winter look for them, later); the white Cloud tree icon is faint on the cream card.

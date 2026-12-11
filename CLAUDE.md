@@ -12,7 +12,9 @@ Sisi gets an update from the LOG, the board and the day's commits.
 More than one Claude session pushes to this repo, so this file is how they stay in sync.
 
 ## What it is
-A pixel garden web game. Projects are plants, skills are flower beds; you water them when you work on them.
+A pixel garden web game. Since 11 Dec 2026 (Sisi) no project or skill tracking: you sow plants that grow on their own
+(`10-flora.js`), grow vegetables, fish, visit friends. The old projects and skill beds stay in the data but are not drawn
+(`projects()` and `skills()` return []); the compost bin is only decoration. The to-dos on the washing line stay.
 Friends visit each other's gardens and meet live. Around it: a cottage (bookshelf, arcade, wardrobe), the
 Idea Island with boats to small islands (Thought Experiments, Economics), and group gardens.
 
@@ -118,6 +120,10 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   the play lawn (pool `POOL` right at y 354, seesaw `WS` left), the hedge with the gate (y 446), then flower beds and the
   washing line left and the vegetable garden right, the pond with jetty, grill and bucket at the bottom. Everything from
   the hedge down moved 90 px, the pond group 130. Beds placed before keep their old y in the data: `bedY()` reads y<=440 90 px lower.
+- Plants you sow (`10-flora.js`, Sisi 11 Dec 2026): + Add -> "Sow a plant" -> a seed (FLORA: the old plant kinds, 10 min to
+  24 h, 2-40 coins); it goes into the free spot of the meadow round the fountain nearest to you (`FL_ZONE`) and grows on its
+  own; watering (tap it) takes a third off the time left, once per half hour; grown ones stay, two taps pull one up. At most
+  10. Own row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look. Journeys "sow+water", "visitor read-only".
 - Vegetable garden (since 11 Dec 2026, Sisi: "to the front"): fenced, right of the hedge gate (`VZONE`), up to 3 beds of 6 plots
   (`VBEDS`, `n` beds built, the next costs 60 then 150), open on the lawn (no hedge or fence: Sisi, 11 Dec "too squeezed"), scarecrow, crate and berry bush on the right, "3 ripe" beside the coins (`#ripe`). The
   washing line and the seesaw moved down left. History of the first patch below.

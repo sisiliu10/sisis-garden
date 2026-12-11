@@ -1017,7 +1017,6 @@ function idaFacts(){const f={};
   try{f.friends=myFr().length;}catch(e){}
   try{const h=hourNow();f.time=h<5?'night':h<11?'morning':h<14?'midday':h<18?'afternoon':h<22?'evening':'night';}catch(e){}
   try{f.weather=wxKind(WX.c)||'';}catch(e){}
-  try{f.projects=(me().projects||[]).filter(p=>p&&p.name).slice(0,4).map(p=>({name:p.name,days:p.last?Math.floor((Date.now()-p.last)/864e5):99}));}catch(e){}
   return f;}
 async function idaSend(line,hello){
   if(idaBusy)return;line=String(line||'').replace(/\s+/g,' ').trim().slice(0,200);if(!line&&!hello)return;

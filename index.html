@@ -1631,6 +1631,7 @@ body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
 /* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
 .vegp{width:min(330px,100%)}
 .vegl{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
+.vegl.seeds{max-height:min(52vh,470px);overflow-y:auto;overscroll-behavior:contain}   /* a long seed list scrolls inside the card, the note and Close stay in view (Vera, 11 Dec 2026) */
 .vegs{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
 button.vegs{cursor:pointer}
 button.vegs:hover,button.vegs:focus-visible{background:#f6ead2;outline:none}
@@ -1882,8 +1883,8 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 <div class="modal" id="addM">
   <div class="panel" style="width:min(380px,100%)">
     <h2>Add to your garden</h2>
-    <div class="lead">Projects grow as plants, skills as flower beds, to-dos hang on the line.</div>
-    <div class="dbtns" style="margin-top:14px"><button class="btn dark" id="aPlant">Add Project</button><button class="btn dark" id="aBed">Add Skill</button><button class="btn dark" id="aTodo">Add To-Do</button><button class="btn" id="aCancel">Cancel</button></div>
+    <div class="lead">Plants grow on their own, to-dos hang on the line.</div>
+    <div class="dbtns" style="margin-top:14px"><button class="btn dark" id="aPlant">Sow a plant</button><button class="btn dark" id="aTodo">Add To-Do</button><button class="btn" id="aCancel">Cancel</button></div>
   </div>
 </div>
 
@@ -2131,11 +2132,11 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
   <div class="panel help">
     <h2>How it works</h2>
     <button class="btn dark ideab" type="button" id="bIdeas">Suggest a feature</button>
-    <p><b>Projects</b> are plants you water.</p>
-    <p><b>Skills</b> are flower beds.</p>
+    <p><b>Plants</b> you sow grow on their own. Water them to speed them up.</p>
+    <p><b>Vegetables</b> grow behind the hedge. Harvest them into the crate and sell them.</p>
     <p><b>To-dos</b> hang on the clothesline.</p>
     <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
-    <p><b>Coins</b> come from watering, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
+    <p><b>Coins</b> come from vegetables, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
     <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
     <p class="hsafe"><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
@@ -2303,8 +2304,10 @@ if(!home){ try{ home=migrate(JSON.parse(localStorage.getItem(LKEY1))); }catch(e)
 try{ const m=JSON.parse(localStorage.getItem(MEKEY)); if(m) localMe={name:str(m.name,14)||'Me',look:cleanLook(m.look)}; }catch(e){}
 const me=()=>home||localMe;
 const V=()=>visiting?visiting.data:home;
-const projects=()=>(V()?V().projects:[]);
-const skills=()=>(V()&&V().skills?V().skills:[]);
+// no project or skill tracking any more (Sisi, 11 Dec 2026): the old plants and beds are not drawn, their data stays saved;
+// the plants you sow now live in 10-flora.js
+const projects=()=>[];
+const skills=()=>[];
 const items=()=>projects().concat(skills());
 
 const waterOf=p=>clamp(p.w-(Date.now()-p.t)/DECAY_MS*100,0,100);
@@ -2893,8 +2896,10 @@ function drawPlantTile(p,t){
   const c={L:mix('#4f9e43','#c99b5c',d),LL:mix('#84bc52','#c99b5c',d),LD:mix('#2f7a3a','#8a5a36',d),
     fl:col=>mix(col,'#b5aa93',d*.75),dr:w<35?1:0,sw:Math.sin(t*1.3+p.slot*2)>.75?1:0,t,w,d};
   const x=32,y=52;
-  ell(x,y,7,2,'#6b4430');ell(x,y-1,6,1,'#8a5a36');
-  if(st===0){R(x,y-4,1,3,c.LD);R(x-2,y-5,2,1,c.L);R(x+1,y-6,2,1,c.LL);}
+  if(st===0){ell(x,y,4,1,'#6b4430');ell(x,y-1,3,1,'#8a5a36');   // just sown (Vera, 11 Dec 2026: the old crumb read as litter): a small mound, two clear leaves
+    R(x,y-5,1,5,c.LD);R(x-3,y-7,3,2,c.L);R(x-3,y-7,1,1,c.LL);R(x+1,y-8,3,2,c.LL);R(x+3,y-8,1,1,c.L);}
+  else ell(x,y,7,2,'#6b4430'),ell(x,y-1,6,1,'#8a5a36');
+  if(st===0){}
   else if(st===1){R(x,y-8,1,7,c.LD);R(x-3,y-8,3,2,c.L);R(x-4,y-7,1,1,c.L);R(x+1,y-10,3,2,c.LL);R(x+4,y-10,1,1,c.LL);}
   else ({sunflower:pSun,lantern:pLantern,plum:pPlum,tea:pTea,tree:pTree,bamboo:pBamboo,beet:pBeet,
     toadstool:pToad,lollipop:pLolly,cloud:pCloud,balloon:pBalloon,flytrap:pTrap,crystal:pCrystal,star:pStar})[p.kind](x,y,st,c);
@@ -6312,7 +6317,6 @@ function idaFacts(){const f={};
   try{f.friends=myFr().length;}catch(e){}
   try{const h=hourNow();f.time=h<5?'night':h<11?'morning':h<14?'midday':h<18?'afternoon':h<22?'evening':'night';}catch(e){}
   try{f.weather=wxKind(WX.c)||'';}catch(e){}
-  try{f.projects=(me().projects||[]).filter(p=>p&&p.name).slice(0,4).map(p=>({name:p.name,days:p.last?Math.floor((Date.now()-p.last)/864e5):99}));}catch(e){}
   return f;}
 async function idaSend(line,hello){
   if(idaBusy)return;line=String(line||'').replace(/\s+/g,' ').trim().slice(0,200);if(!line&&!hello)return;
@@ -9098,7 +9102,7 @@ function refreshChrome(){
   document.getElementById('tSub').textContent=visiting?'you are visiting':'';
   document.title=(gd?gd.name:'My')+"'s Garden";
   document.getElementById('bHome').hidden=!(visiting&&home); signMine.hidden=!(visiting&&home);
-  document.getElementById('bAdd').hidden=!!visiting||!home||(home.projects.length>=SLOTS.length&&home.skills.length>=BED_SLOTS.length);
+  document.getElementById('bAdd').hidden=!!visiting||!home;
   const ban=document.getElementById('banner');
   if(!home&&!visiting){ban.hidden=true;}
   else if(!home){if(!banShown){banShown=true;ban.hidden=false;ban.textContent='You are visiting. Look around as much as you like; nothing here can be changed.';setTimeout(()=>{ban.hidden=true;},7000);}}
@@ -9308,14 +9312,11 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
-  document.getElementById('aPlant').disabled=home.projects.length>=SLOTS.length;
-  document.getElementById('aBed').disabled=home.skills.length>=BED_SLOTS.length;
   document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;
   addM.classList.add('show');
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
-document.getElementById('aPlant').onclick=()=>addItem(false);
-document.getElementById('aBed').onclick=()=>addItem(true);
+document.getElementById('aPlant').onclick=()=>{addM.classList.remove('show');openFloraSeeds();};   // a plant that grows on its own (10-flora.js)
 document.getElementById('aTodo').onclick=()=>{addM.classList.remove('show');openLine();setTimeout(()=>{const i=document.getElementById('lnIn');if(i)i.focus();},60);};
 function addItem(bed){
   addM.classList.remove('show');
@@ -11183,7 +11184,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
   if(scene==='garden'&&Math.abs(x-WS.x)<WS.L+1&&Math.abs(y-(WS.y-1))<3) return true;   // the seesaw
   if(scene==='garden'&&lineBlocked(x,y)) return true;
-  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y))) return true;
+  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y)||floraBlocked(x,y))) return true;
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
@@ -11239,6 +11240,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
+  if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
@@ -11259,7 +11261,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(!moving&&onFire(lx,ly)){goFire();return;}
   if(!moving&&onGunCrate(lx,ly)){goGun();return;}
   if(gun&&!moving&&Math.abs(lx-av.x)<8&&ly>av.y-26&&ly<av.y+3){gunBurst();return;}
-  if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};openCompost();return;}
+  if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
@@ -11607,6 +11609,8 @@ const bJump=document.getElementById('bJump');
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
 window.__toLower=()=>bJump.onclick();
+// for the tests since the projects left the screen (11 Dec 2026): what the saved garden here holds, and a save like any change makes
+window.__homeCodes=()=>(home&&home.projects||[]).map(p=>p.code).join();window.__saveNow=()=>{if(home){home.saved=Date.now();persist();}};
 bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?464:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;
@@ -17190,6 +17194,106 @@ window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.
 window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
+/* ================= plants you sow (Sisi, 11 Dec 2026) =================
+   "The project tracking idea should go everywhere, but I still want to sow single plants and watch them grow." No names,
+   no progress you set, no notes, no skills: you pick a seed, it goes into the lawn where you stand (the free spot nearest to
+   you in the plant meadow round the fountain) and grows on its own in real time. Watering speeds it up: each watering takes
+   a third off the time left, once every half hour per plant. Grown plants stay; tap one twice to pull it up.
+   The old projects and skill beds are no longer drawn (projects() and skills() are empty); their data stays saved.
+   Saved in your own row gardens/<uid>/x/flora, public like the vegetable garden, so visitors see your plants (only look).
+   The portal build keeps it in the browser. */
+const FLORA=[   // ms: time to grow on its own, seed: coins
+  {k:'toadstool',ms:10*60e3,seed:2},{k:'sunflower',ms:30*60e3,seed:3},{k:'beet',ms:45*60e3,seed:4},{k:'tea',ms:3600e3,seed:5},
+  {k:'lantern',ms:2*3600e3,seed:8},{k:'balloon',ms:2*3600e3,seed:10},{k:'lollipop',ms:3*3600e3,seed:12},{k:'bamboo',ms:4*3600e3,seed:10},
+  {k:'flytrap',ms:5*3600e3,seed:14},{k:'plum',ms:6*3600e3,seed:15},{k:'cloud',ms:8*3600e3,seed:20},{k:'tree',ms:24*3600e3,seed:25},
+  {k:'crystal',ms:12*3600e3,seed:30},{k:'star',ms:24*3600e3,seed:40},
+];
+const floraBy=k=>FLORA.find(f=>f.k===k);
+const FL_MAX=10,FL_WATER_GAP=30*60e3,FL_GAP=22;   // plants at most, how often one can be watered, how far apart they stand
+const FL_ZONE={x0:30,x1:210,y0:184,y1:336};   // the plant meadow round the fountain
+const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clock on
+function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
+  const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
+    .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
+  return {p,v:n(o.v,1e9)};}
+let flMe=null,flHost=null,flHostId='',flHostAt=0,flPull=null;
+const flKey=()=>'garden-flora-'+(myId||'me');
+function flMine(){
+  if(!flMe){try{flMe=flClean(JSON.parse(localStorage.getItem(flKey())));}catch(e){flMe=flClean(null);}
+    if(window.__flora&&myId)window.__flora.load().then(d=>{if(!d)return;const s=flClean(d);
+      if(s.v>flMe.v){flMe=s;try{localStorage.setItem(flKey(),JSON.stringify(s));}catch(e){}}else if(flMe.v>s.v)window.__flora.save(flMe);}).catch(()=>{});}
+  return flMe;}
+function flSave(){const m=flMine();m.v++;try{localStorage.setItem(flKey(),JSON.stringify(m));}catch(e){}if(window.__flora&&myId)window.__flora.save(m);}
+function flHere(){
+  if(!visiting)return flMine();
+  const id=String(visiting.id||'');if(!id||!window.__flora)return flClean(null);
+  if(id!==flHostId||performance.now()-flHostAt>30000){flHostAt=performance.now();if(id!==flHostId){flHostId=id;flHost=null;}
+    window.__flora.load(id).then(d=>{if(flHostId===id)flHost=d?flClean(d):flClean(null);}).catch(()=>{});}
+  return flHost||flClean(null);}
+const flProg=q=>clamp((flNow()-q.t+q.b)/floraBy(q.k).ms,0,1);
+function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.b))/1000));
+  if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
+// the old plant art draws each one: as a plant object with a made-up progress (a grown one as big as a well-kept project was)
+const flObj=(q,i)=>{const p=flProg(q);return {id:'fl'+i,slot:i,kind:q.k,progress:p>=1?80:Math.round(p*64),pos:{x:q.x,y:q.y},w:100,t:Date.now()};};
+const flName=k=>KIND_LABEL[k]||k;
+
+/* ---- where a new plant goes: the free spot in the meadow nearest to you ---- */
+function flFree(x,y,m){
+  if(x<FL_ZONE.x0||x>FL_ZONE.x1||y<FL_ZONE.y0||y>FL_ZONE.y1)return false;
+  if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
+  if(x>36&&x<96&&y<178)return false;   // the cottage's front
+  if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
+  if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;
+  return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<FL_GAP);}
+function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x1),ay=clamp(av.y,FL_ZONE.y0,FL_ZONE.y1);
+  for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=4)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=4){if(!flFree(x,y,m))continue;const d=Math.hypot(x-ax,y-ay);if(d<bd){bd=d;best=[x,y];}}
+  return best;}
+function flSow(k){const f=floraBy(k),w=wallet(),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||w.n<f.seed)return false;
+  const s=flSpot(m);if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
+  w.n-=f.seed;saveWallet();
+  gGo(s[0],s[1]+5,()=>{av.back=true;const q={k,x:s[0],y:s[1],t:flNow(),b:0,w:0};m.p.push(q);flSave();
+    for(let n=0;n<6;n++)spawn({kind:'puff',x:s[0]+(Math.random()*12-6),y:s[1]+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
+    vgSayAt(s[0],s[1]-8,flName(k)+', grown in '+vgTime(f.ms));});
+  return true;}
+function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
+  if(flProg(q)>=1){vgSayAt(q.x,q.y-24,flName(q.k));return;}
+  if(flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
+  const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();flSave();
+  for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
+  try{Sfx.pour(.3);}catch(e){}
+  vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
+function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSave();flPull=null;
+  for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
+
+/* ---- drawing and tapping ---- */
+function floraItems(t){return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>drawPlant(o,t)};});}
+function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
+function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
+function floraTap(x,y){
+  if(scene!=='garden')return false;const i=floraAt(x,y);if(i<0)return false;const q=flHere().p[i];
+  if(visiting){vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
+  if(flProg(q)>=1){   // grown: the first tap says what it is, a second one soon after pulls it up
+    if(flPull&&flPull.i===i&&performance.now()-flPull.at<3000){gGo(q.x,q.y+5,()=>{av.back=true;flPullUp(i);});return true;}
+    flPull={i,at:performance.now()};vgSayAt(q.x,q.y-24,flName(q.k)+'. Tap again to pull it up');return true;}
+  gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);});return true;}
+
+/* ---- the seed card ---- */
+function flIcon(k){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
+  drawPlantTile({id:'ic',slot:0,kind:k,progress:80,w:100,t:Date.now()},0);x.drawImage(pcv,12,12,40,40,0,0,40,40);
+  c.style.width='40px';c.style.height='40px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+function openFloraSeeds(){
+  if(visiting||!home)return;const m=flMine(),coins=wallet().n,box=vgM.querySelector('#vegL'),full=m.p.length>=FL_MAX;
+  vgM.querySelector('#vegT').textContent='Sow a plant';box.textContent='';box.className='vegl seeds';
+  [...FLORA].sort((a,c)=>a.seed-c.seed||a.ms-c.ms).forEach(f=>{const b=document.createElement('button');b.type='button';b.className='vegs';b.disabled=full||coins<f.seed;b.dataset.k=f.k;
+    b.setAttribute('aria-label',flName(f.k)+', '+f.seed+' coins, grows in '+vgTime(f.ms));
+    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',flName(f.k)),pgEl('span','','Grows in '+vgTime(f.ms)));
+    const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(f.seed)));pr.firstChild.className='ci';
+    b.append(flIcon(f.k),tx,pr);b.onclick=()=>{vgClose();flSow(f.k);};box.appendChild(b);});
+  vgM.querySelector('#vegN').textContent=full?'The meadow is full. Tap a grown plant twice to pull it up.':coins<FLORA[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It grows where you stand. Water it to speed it up.';
+  vgM.classList.add('show');}
+// for the tests
+window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
+window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
 /* ================= wild patches in the lawn (Sisi, 10 Dec 2026) =================
    First the whole lawn grew and you mowed all of it (6 Dec). Sisi: "no fun to mow the whole lawn". Now, while you're away,
    a few wild patches come up instead: tall grass, a thistle, a dandelion. Half a day away: 2, a day: 4, two days: 6 to 8
@@ -20428,6 +20532,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
+  floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));   // the wild patches (10-lawn.js)
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
   list.push({y:SL.y,d:()=>drawSlide(t)});
@@ -20724,7 +20829,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797000649"></script>
+<script src="config.js?v=1797002510"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20889,7 +20994,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 15:50';
+  const BUILD = '11.12. 16:21';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21474,6 +21579,26 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the plants you sow (11 Dec 2026): kind, place, when sown, the time watering saved, when last watered; your own row,
+     public so visitors see your plants ---------- */
+  const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star'];
+  const floraDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 10)
+      .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(800, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
+    return { p, v: n(o.v, 1e9) };
+  };
+  window.__flora = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/flora'); return d.exists ? floraDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/flora', floraDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
   /* ---------- the lawn: how long you were away in all, when you were last here, the wild patches and the seeds found in
      them; your own row, public so visitors see your patches ---------- */
   const lawnDoc = o => {
@@ -21712,7 +21837,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 15:50';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 16:21';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

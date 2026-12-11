@@ -1613,6 +1613,7 @@ body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
 /* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
 .vegp{width:min(330px,100%)}
 .vegl{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
+.vegl.seeds{max-height:min(52vh,470px);overflow-y:auto;overscroll-behavior:contain}   /* a long seed list scrolls inside the card, the note and Close stay in view (Vera, 11 Dec 2026) */
 .vegs{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:12px;background:none;border:0;font:inherit;color:var(--ink);padding:5px 8px;text-align:left;width:100%}
 button.vegs{cursor:pointer}
 button.vegs:hover,button.vegs:focus-visible{background:#efe7d6;outline:none}

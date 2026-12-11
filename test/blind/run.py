@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # always in --quick: the core of the game, on a computer and a phone
-CORE = ["first visit", "add+water", "visitor read-only", "sign in", "map+island"]
+CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
     "03-cafe": ["ida day", "cafe top", "cafe", "town"], "03-cafe-art": ["cafe", "town"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "town", "zoom", "winter", "veg"], "10-town": ["town", "cafe", "forest"],
@@ -21,7 +21,7 @@ TOUCHES = {
     "10-fish": ["fishing"], "10-egg": ["egg"], "10-car": ["drive"], "10-toys": ["toys"], "10-whimsy": ["whimsy"],
     "10-play": ["seesaw", "toys"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall"], "10-twofold": ["twofold"],
     "07-worldmap": ["map+island"], "07-world": ["map+island", "island"], "07-thought": ["island"], "07-group": ["island"],
-    "08-garden": ["add+water", "edit+delete", "visitors"], "08-friendbook": ["visitors", "chat+panels"],
+    "08-garden": ["sow+water", "visitors"], "10-flora": ["sow+water", "visitor read-only"], "08-friendbook": ["visitors", "chat+panels"],
     "09-sound": ["music"], "12-juice": ["music"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
     "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather"], "13-loop": ["zoom", "chat+panels", "town"],

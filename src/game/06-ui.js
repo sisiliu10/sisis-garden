@@ -40,7 +40,7 @@ function refreshChrome(){
   document.getElementById('tSub').textContent=visiting?'you are visiting':'';
   document.title=(gd?gd.name:'My')+"'s Garden";
   document.getElementById('bHome').hidden=!(visiting&&home); signMine.hidden=!(visiting&&home);
-  document.getElementById('bAdd').hidden=!!visiting||!home||(home.projects.length>=SLOTS.length&&home.skills.length>=BED_SLOTS.length);
+  document.getElementById('bAdd').hidden=!!visiting||!home;
   const ban=document.getElementById('banner');
   if(!home&&!visiting){ban.hidden=true;}
   else if(!home){if(!banShown){banShown=true;ban.hidden=false;ban.textContent='You are visiting. Look around as much as you like; nothing here can be changed.';setTimeout(()=>{ban.hidden=true;},7000);}}
@@ -250,14 +250,11 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
-  document.getElementById('aPlant').disabled=home.projects.length>=SLOTS.length;
-  document.getElementById('aBed').disabled=home.skills.length>=BED_SLOTS.length;
   document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;
   addM.classList.add('show');
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
-document.getElementById('aPlant').onclick=()=>addItem(false);
-document.getElementById('aBed').onclick=()=>addItem(true);
+document.getElementById('aPlant').onclick=()=>{addM.classList.remove('show');openFloraSeeds();};   // a plant that grows on its own (10-flora.js)
 document.getElementById('aTodo').onclick=()=>{addM.classList.remove('show');openLine();setTimeout(()=>{const i=document.getElementById('lnIn');if(i)i.focus();},60);};
 function addItem(bed){
   addM.classList.remove('show');

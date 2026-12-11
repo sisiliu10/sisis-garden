@@ -39,119 +39,77 @@ def first_visit(pw, chk, device):
 
 # 2 ---------------------------------------------------------------------------
 def visitor_read_only(pw, chk, device):
+    # a visitor sees the host's plants and can tap them for their name, but nothing changes (no watering, no pulling up)
+    import json
     c = Ctx(pw, device); pg = c.pg
+    now = int(time.time() * 1000)
+    host = {"p": [{"k": "sunflower", "x": 70, "y": 236, "t": now - 9000000, "b": 0, "w": 0}, {"k": "tree", "x": 170, "y": 236, "t": now - 600000, "b": 0, "w": 0}], "v": 1}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/flora']={path:'gardens/%s/x/flora',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (SISI, SISI, json.dumps(host)))
+    F = lambda: pg.evaluate("()=>window.__flora_state()")
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 6000)
     try:
         c.enter()
-        tries = c.walk_to_plant("PLATO")
-        chk("visitor: walking next to a plant opens its card", tries > 0, f"tries={tries}")
-        p0, w0, t = c.card_vals()
-        chk("visitor: card shows info (Progress/Water)", p0 is not None and w0 is not None, t[:80])
-        offending = [n for n in ["Water", "Edit", "Move", "Delete", "Compost plant"] if seen(c.btn(n, exact=False))]
-        chk("visitor: no water/edit/move/delete controls", not offending, f"visible: {offending}")
-        sliders = [s for s in pg.get_by_role("slider").all() if s.evaluate(JS_SEEN) and s.is_enabled()]
-        chk("visitor: progress not editable", not sliders)
-        if not c.mobile:
-            pg.keyboard.press("e"); pg.wait_for_timeout(2500)
-            p1, w1, t1 = c.card_vals()
-            chk("visitor: key E does not water", p1 == p0 and "Watered just now" not in t1, f"{p0}->{p1}")
+        chk("visitor: the host's plants are there", wait_text_fn(pg, lambda: F()["n"] == 2, 8000), str(F()))
+        chk("visitor: no Add button", not seen(c.btn("Add")))
+        pg.evaluate("()=>window.__camTo&&window.__camTo(236)")
+        c.point(*pg.evaluate("()=>window.__floraSpot(1)"))
+        chk("visitor: a tap on a growing plant only says its name and time", tag("Tree, grown in"))
+        p1 = F()["plants"][1]["prog"]; pg.wait_for_timeout(1500)
+        chk("visitor: nothing was watered", abs(F()["plants"][1]["prog"] - p1) < .01, str(F()))
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(400)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(2500)
+        chk("visitor: two taps on a grown plant don't pull it up", F()["n"] == 2, str(F()))
     finally:
         c.close()
 
 
-# 3/4 -------------------------------------------------------------------------
-def add_and_water(pw, chk, device):
-    c = Ctx(pw, device, frozen_clock=True); pg = c.pg
+def sow_and_water(pw, chk, device):
+    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): Add -> Sow a plant -> a seed; it goes into the lawn where
+    # you stand and grows on its own; watering takes a third off the time left; a grown one is pulled up with two taps
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("sow")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};" % me)
+    F = lambda: pg.evaluate("()=>window.__flora_state()")
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 6000)
     try:
-        c.enter(); c.home()
-        name = pg.get_by_placeholder(re.compile("One word"))
-        for _ in range(3):   # under load (3 workers) a tap can land before the menu is ready: try again (7 Dec 2026)
-            c.press(c.btn("Add")); wait_seen(pg, c.btn("Add Project"), 4000)
-            c.press(c.btn("Add Project"))
-            if wait_seen(pg, name, 5000): break
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        c.home(); pg.wait_for_timeout(1200)   # a new gardener lands in Sisi's garden first
+        pg.evaluate("()=>window.__noGroundCoins()")
+        chk("no project labels or skill beds in a new garden", pg.locator(".plabel, .lbl").filter(has_text=re.compile("NEW SEED")).count() == 0 and F()["n"] == 0, str(F()))
+        for _ in range(3):
+            c.press(c.btn("Add")); wait_seen(pg, c.btn("Sow a plant"), 4000)
+            chk_add = seen(c.btn("Sow a plant")) and not seen(pg.get_by_role("button", name="Add Project")) and not seen(pg.get_by_role("button", name="Add Skill"))
+            c.press(c.btn("Sow a plant"))
+            if wait_text_fn(pg, lambda: F()["open"], 4000): break
             pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
-        name.fill("ROCKET"); c.press(c.btn("Save")); pg.wait_for_timeout(1500)
-        chk("+ Add: project appears as plant with name label", c.label_bb("ROCKET") is not None)
-        tries = c.walk_to_plant("ROCKET")
-        chk("own garden: walking next to plant opens card with Progress and Water", tries > 0, f"tries={tries}")
-        p0, w0, _ = c.card_vals()
-        note = first_seen(pg.get_by_placeholder(re.compile("Optional")))
-        chk("note field is optional and empty", seen(note) and note.input_value() == "")
-        c.press(c.btn("Water", exact=False))  # one tap, nothing typed
-        pg.wait_for_timeout(3500)
-        p1, w1, t1 = c.card_vals()
-        chk("watering grows plant a few percent", p0 is not None and p1 is not None and 1 <= p1 - p0 <= 10,
-            f"progress {p0}->{p1}")
-        log = t1.split("LOG ENTR")[-1] if "LOG ENTR" in t1 else ""
-        chk("log shows entry 'Watered' (no note)", re.search(r"\bWatered\b", log) is not None, log[:60].replace("\n", " "))
-        # let the plant get thirsty (only the browser clock moves), then water again
-        c.skip_days(4)
-        _, w2, _ = c.card_vals()
-        for attempt in range(3):  # the card only refreshes when it opens again; under load the walk back can take a while
-            if w2 is not None and w2 < 100: break
-            c.point(c.pg.viewport_size["width"] // 2, int(c.pg.viewport_size["height"] * .75)); pg.wait_for_timeout(2500 + attempt * 1500)
-            c.walk_to_plant("ROCKET"); _, w2, _ = c.card_vals()
-        p2 = c.card_vals()[0]
-        if c.mobile:
-            c.press(c.btn("Water", exact=False))
-        else:
-            pg.keyboard.press("e")
-        pg.wait_for_timeout(3500)
-        p3, w3, t3 = c.card_vals()
-        chk("water bar drops over days, then one " + ("tap" if c.mobile else "E key") + " fills it to full",
-            w2 is not None and w2 < 100 and w3 == 100, f"water after 4 days {w2} -> {w3}")
-        chk(("tap" if c.mobile else "E key") + " waters again (progress up, 2 log entries)",
-            p3 is not None and p2 is not None and p3 > p2 and "2 LOG ENTRIES" in t3, f"{p2}->{p3}")
-        note = first_seen(pg.get_by_placeholder(re.compile("Optional")))
-        note.fill("sent the pitch deck"); note.press("Enter"); pg.wait_for_timeout(3500)
-        _, _, t4 = c.card_vals()
-        chk("typed note (Enter) is saved as log entry text", "sent the pitch deck" in t4.split("LOG ENTR")[-1])
+        chk("+ Add offers Sow a plant (no Add Project, no Add Skill)", chk_add)
+        coins = F()["coins"]
+        c.press(pg.locator("#vegL button[data-k=toadstool]"))
+        ok = wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
+        chk("a seed goes into the lawn and costs its price", ok and F()["coins"] == coins - 2 and F()["plants"][0]["k"] == "toadstool", str(F()))
+        if not ok: return
+        chk("it says when it will be grown", tag("grown in"))
+        p0 = F()["plants"][0]["prog"]
+        pg.wait_for_timeout(3000)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
+        chk("tapping it waters it: a third of the time left goes", tag("Watered") and F()["plants"][0]["prog"] >= p0 + .3, str(F()))
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
+        chk("right after, it is still freshly watered", tag("Freshly watered"))
+        pg.evaluate("()=>{window.__flSkip=11*60e3}")
+        chk("after its time it is grown", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] >= 1, 3000), str(F()))
+        pg.wait_for_timeout(3200)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
+        chk("a grown plant: the first tap says its name", tag("Tap again"))
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
+        chk("the second tap pulls it up", wait_text_fn(pg, lambda: F()["n"] == 0, 8000), str(F()))
     finally:
         c.close()
 
 
 # 5 ---------------------------------------------------------------------------
-def edit_and_delete(pw, chk, device):
-    c = Ctx(pw, device); pg = c.pg
-    dialogs = []
-    pg.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
-    try:
-        c.enter(); c.home()
-        c.press(c.btn("Add")); pg.wait_for_timeout(500)
-        c.press(c.btn("Add Project")); pg.wait_for_timeout(800)
-        pg.get_by_placeholder(re.compile("One word")).fill("KITE"); c.press(c.btn("Save")); pg.wait_for_timeout(1500)
-        c.walk_to_plant("KITE")
-        chk("the plant card has no mood line (the bars say it)", not seen(pg.get_by_text(re.compile("hydrated|Doing okay|Not watered yet"))))
-        c.press(c.btn("Edit")); pg.wait_for_timeout(700)
-        chk("one link field, no second box and no + Add link", pg.get_by_placeholder(re.compile(r"^https:")).count() == 1 and not seen(c.btn("+ Add link")) and not seen(pg.get_by_placeholder(re.compile("^Name, e.g."))))
-        chk("no next step field", not seen(pg.get_by_placeholder(re.compile("new design"))))
-        tea = pg.get_by_role("radio", name="Tea bush")
-        picked = pg.locator("#dForm [role=radio][aria-checked=true]")
-        chk("the plant choice shows the grown plants as pictures, one picked", seen(tea) and tea.locator("canvas").count() == 1 and picked.count() == 1, picked.count())
-        if seen(tea): c.press(tea); pg.wait_for_timeout(200)
-        pg.get_by_placeholder(re.compile(r"^https:")).fill("kite.example.org/flyer")
-        lk = pg.get_by_role("button", name=re.compile("Visitors can see this link"))
-        chk("next to the link a lock, open by default", seen(lk))
-        if seen(lk): c.press(lk); pg.wait_for_timeout(200)
-        chk("the lock closes: only you see the link", seen(pg.get_by_role("button", name=re.compile("Only you can see this link"))))
-        pg.get_by_placeholder(re.compile("One word")).fill("BAKERY"); c.press(c.btn("Save")); pg.wait_for_timeout(1500)
-        chk("Edit renames the project", c.label_bb("BAKERY") is not None and not pg.evaluate(JS_LABELS, "KITE"))
-        chk("the link shows with the site's name", seen(pg.get_by_role("link", name=re.compile("kite.example.org"))))
-        pub = pg.evaluate("()=>{const s=window.__store||{};for(const k in s){if(/^gardens\\/[^/]+$/.test(k)){const d=s[k].data||s[k];const p=(d.projects||[]).find(x=>x.code==='BAKERY');if(p)return JSON.stringify(p.links||[])+'|'+(p.url||'');}}return 'none';}")
-        chk("the locked link is not in the copy visitors read", pub != "none" and "kite.example.org" not in pub, pub)
-        c.walk_to_plant("BAKERY")
-        c.press(pg.get_by_role("button", name="Compost")); pg.wait_for_timeout(1000)
-        still = c.label_bb("BAKERY") is not None
-        asked = bool(dialogs) or seen(c.btn("Keep")) or bool(re.search(r"compost\?|sure|really", c.text(), re.I))
-        chk("trash asks for confirmation first (plant still there)", still and asked)
-        if seen(c.btn("Compost", exact=True)):
-            c.press(c.btn("Compost", exact=True)); pg.wait_for_timeout(1500)
-        chk("confirmed trash removes the plant", not pg.evaluate(JS_LABELS, "BAKERY"))
-        heap = pg.evaluate("()=>{for(const k of Object.keys(localStorage)){try{const o=JSON.parse(localStorage.getItem(k));if(o&&Array.isArray(o.compost))return o.compost.map(c=>c.code).join(',');}catch(e){}}return ''}")
-        chk("and it lands on the compost heap", "BAKERY" in heap)
-    finally:
-        c.close()
-
-
 # 6/7 -------------------------------------------------------------------------
 def map_and_island(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -647,7 +605,7 @@ def stale_copy(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(4500)
         codes = pg.evaluate("(id)=>{const d=(window.__store['data/users/'+id+'/garden']||{}).data||{};return (d.projects||[]).map(p=>p.code).join()}", SISI)
         chk("an old copy in this browser does not overwrite the newer garden on the server", "LAOZI" not in codes and "PLATO" in codes, codes)
-        chk("and the composted plant does not come back on screen", not pg.evaluate(JS_LABELS, "LAOZI"))
+        chk("and the composted plant does not come back here", "LAOZI" not in (pg.evaluate("()=>window.__homeCodes()") or ""))
     finally:
         c.close()
 
@@ -664,16 +622,14 @@ def other_device(pw, chk, device, cas=False):
     try:
         if cas: c.context.add_init_script(CAS_MOCK)   # the database function save_doc_if is installed
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
-        chk("own garden with PLATO to start with", bool(pg.evaluate(JS_LABELS, "PLATO")))
+        chk("own garden with PLATO to start with", "PLATO" in (pg.evaluate("()=>window.__homeCodes()") or ""))
         pg.evaluate("""(id)=>{const r=window.__store['data/users/'+id+'/garden'];const d=JSON.parse(JSON.stringify(r.data));
           d.projects=d.projects.filter(p=>p.code!=='PLATO');d.saved=Date.now()+1000;r.data=d;}""", SISI)
-        c.walk_to_plant("HIPPOCRATES")   # water a plant here: that saves
-        c.press(c.btn("Water", exact=False)); pg.wait_for_timeout(600)
-        if seen(c.btn("Water it")): c.press(c.btn("Water it"))
+        pg.evaluate("()=>window.__saveNow()")   # a change here saves (the plants that used to be watered are gone from the screen)
         pg.wait_for_timeout(3500)
         codes = pg.evaluate("(id)=>((window.__store['data/users/'+id+'/garden']||{}).data.projects||[]).map(p=>p.code).join()", SISI)
         chk("the older garden here is not written over the other device's", "PLATO" not in codes, codes)
-        chk("the other device's version shows here, with a short note", not pg.evaluate(JS_LABELS, "PLATO") and seen(pg.get_by_text(re.compile("changed on another device"))))
+        chk("the other device's version shows here, with a short note", "PLATO" not in (pg.evaluate("()=>window.__homeCodes()") or "") and seen(pg.get_by_text(re.compile("changed on another device"))))
         if cas: chk("the check ran inside the database", (pg.evaluate("()=>window.__casCalls||0") or 0) > 0)
     finally:
         c.close()
@@ -686,10 +642,7 @@ def cas_broken(pw, chk, device):
         c.context.add_init_script("window.__rpc=Object.assign(window.__rpc||{},{save_doc_if:()=>({data:null,error:{message:'boom'}})});")
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
         before = pg.evaluate("(id)=>(window.__store['data/users/'+id+'/garden']||{}).data.saved", SISI)
-        c.walk_to_plant("HIPPOCRATES")
-        c.press(c.btn("Water", exact=False)); pg.wait_for_timeout(600)
-        if seen(c.btn("Water it")): c.press(c.btn("Water it"))
-        pg.wait_for_timeout(3500)
+        pg.evaluate("()=>window.__saveNow()"); pg.wait_for_timeout(3500)
         after = pg.evaluate("(id)=>(window.__store['data/users/'+id+'/garden']||{}).data.saved", SISI)
         chk("with a broken database check the garden still saves", after and before and after > before, f"{before} -> {after}")
     finally:
@@ -1525,9 +1478,8 @@ JOURNEYS = [
     ("P first visit", first_visit, PHONE),
     ("D visitor read-only", visitor_read_only, DESKTOP),
     ("P visitor read-only", visitor_read_only, PHONE),
-    ("D add+water", add_and_water, DESKTOP),
-    ("P add+water", add_and_water, PHONE),
-    ("D edit+delete", edit_and_delete, DESKTOP),
+    ("D sow+water", sow_and_water, DESKTOP),
+    ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),
     ("P map+island", map_and_island, PHONE),
     ("D island", island_contribute, DESKTOP),

@@ -153,8 +153,10 @@ if(!home){ try{ home=migrate(JSON.parse(localStorage.getItem(LKEY1))); }catch(e)
 try{ const m=JSON.parse(localStorage.getItem(MEKEY)); if(m) localMe={name:str(m.name,14)||'Me',look:cleanLook(m.look)}; }catch(e){}
 const me=()=>home||localMe;
 const V=()=>visiting?visiting.data:home;
-const projects=()=>(V()?V().projects:[]);
-const skills=()=>(V()&&V().skills?V().skills:[]);
+// no project or skill tracking any more (Sisi, 11 Dec 2026): the old plants and beds are not drawn, their data stays saved;
+// the plants you sow now live in 10-flora.js
+const projects=()=>[];
+const skills=()=>[];
 const items=()=>projects().concat(skills());
 
 const waterOf=p=>clamp(p.w-(Date.now()-p.t)/DECAY_MS*100,0,100);
