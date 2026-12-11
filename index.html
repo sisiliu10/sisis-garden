@@ -16931,7 +16931,7 @@ const VBW=64,VBH=31,VBEDS=[{x0:140,y0:368},{x0:140,y0:407},{x0:140,y0:446}],VBED
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
 const VZONE={x0:136,y0:364,x1:228,y1:488},VLANES=[[397,409],[436,448],[475,487]];   // the fence on the path side opens at each lane
 const VGATE={y0:397,y1:409};
-const VCRATE={x:216,y:405},VSIGN={x:131,y:424},VCAN={x:216,y:429},VSCARE={x:216,y:386};
+const VCRATE={x:216,y:405},VSCARE={x:216,y:386};
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -17000,10 +17000,6 @@ function drawVegCrop(i,q,t){
     const st=(x,y)=>{R(x,y-1,1,3,'#ffd23f');R(x-1,y,3,1,'#ffd23f');R(x,y,1,1,'#f6ead2');};   // Vera: one sun-yellow star on the plant, then the other
     if(Math.floor(t*1.6+i)%2===0)st(cx+5,cy-7);else st(cx-5,cy-9);}
 }
-// the sign: a little board on a stake with a carrot painted on it, stuck in the grass beside the bed
-function drawVegSign(){const {x,y}=VSIGN;R(x-1,y,4,1,'#5f9a50');R(x,y-8,2,8,'#2a2430');R(x+1,y-8,1,7,'#8a5a36');
-  R(x-4,y-17,11,10,'#2a2430');R(x-3,y-16,9,8,'#f6ead2');R(x-3,y-16,9,1,winterOn()?SNW.hi:'#f6ead2');R(x+5,y-16,1,8,'#d9c4a3');
-  R(x+1,y-14,1,1,'#4f9e43');R(x-1,y-15,1,2,'#8fd17c');R(x+2,y-15,1,2,'#8fd17c');R(x,y-13,2,1,'#f2a03a');R(x,y-12,2,1,'#f2a03a');R(x,y-11,1,1,'#f2a03a');}   // a carrot
 // a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
@@ -17030,26 +17026,8 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   if(winterOn())vgSnow(x-7,y-11,14,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VBUSH.y,d:()=>drawVegBush(t)},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
-  if(!window.__vgOpen){L.push({y:VZONE.y1,d:vgFenceBottom});vgHedgeRuns().forEach(([x,ya,yb])=>L.push({y:yb,d:()=>vgHedgeSide(x,ya,yb)}));}
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
-// a low clipped box hedge round the vegetable garden (Sisi, 11 Dec 2026: the picket fence "looks ugly"): the same green as
-// the big hedge, lower; open on the path side at each lane
-function vgHedgeRuns(){const R2=[];let ya=VZONE.y0+1;
-  VLANES.forEach(([a,b])=>{if(a>ya)R2.push([VZONE.x0,ya,a+1]);ya=b;});if(VZONE.y1-4>ya)R2.push([VZONE.x0,ya,VZONE.y1-4]);
-  R2.push([VZONE.x1,VZONE.y0+1,VZONE.y1-4]);return R2;}
-function vgHedgeLeaves(x,y,w,h,seed){const g=rng(seed);for(let i=0;i<w*h/7;i++){const r=g(),q=g();R(x+Math.floor(r*w),y+Math.floor(q*h),1,1,g()>.5?'#7dc46c':'#4a7a32');}}
-function vgHedgeSide(x,ya,yb){   // seen from above: a strip 5 wide, its end towards you shows a darker face
-  R(x-2,ya,5,yb-ya,'#5c9a3c');R(x-2,ya,1,yb-ya,'#7dc46c');R(x+2,ya,1,yb-ya,'#4a7a32');vgHedgeLeaves(x-1,ya+1,3,yb-ya-2,x+ya);
-  R(x-2,yb,5,3,'#3c8a3a');R(x-2,yb+3,5,1,'#2f7a3a');
-  if(winterOn()){for(let y=ya;y<yb;y+=3)R(x-1+(y%2),y,2,1,'#ffffff');}}
-function vgFenceBottom(){const y=VZONE.y1,x0=VZONE.x0-2,w=VZONE.x1-VZONE.x0+5;   // the hedge's long side: a top and a darker front
-  R(x0,y-7,w,4,'#5c9a3c');R(x0,y-7,w,1,'#7dc46c');vgHedgeLeaves(x0+1,y-6,w-2,3,y);
-  R(x0,y-3,w,3,'#3c8a3a');for(let x=x0+2;x<x0+w;x+=4)R(x,y-2,1,1,'#2f7a3a');R(x0,y,w,1,'#2f7a3a');
-  if(winterOn())vgSnow(x0,y-8,w,true);}
-// the watering can: tin, a spout towards the beds
-function vgDrawCan(){const x=VCAN.x,y=VCAN.y;R(x-6,y-1,14,2,'#5f9a50');
-  ['......kkkk.....','.....k....k....','kk...k....k....','kbk.kkkkkkkk...','.kbkkbbbbbbbk..','..kbkbBbbbbbk..','...kkbBbbbbbk..','....kbbbbbbbk..','....kbbbbbbbk..','....kkkkkkkkk..'].forEach((r,j)=>[...r].forEach((c,i)=>{const col=c==='k'?VEG_K:c==='b'?'#7fb2e8':c==='B'?'#9fc4ef':null;if(col)R(x-8+i,y-10+j,1,1,col);}));}
 // the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
 function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
   R(x,y-12,1,12,'#6b4430');   // the pole
@@ -17075,9 +17053,7 @@ const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vg
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
-  if(!window.__vgOpen){if(Math.abs(x-VZONE.x0)<2&&y>VZONE.y0&&y<VZONE.y1+1&&!vgInLane(y))return true;   // the fence on the path side, open at each lane
-  if(Math.abs(x-VZONE.x1)<2&&y>VZONE.y0&&y<VZONE.y1+1)return true;   // and on the forest side
-  if(Math.abs(y-(VZONE.y1-1))<2&&x>VZONE.x0-2&&x<VZONE.x1+2)return true;}   // the hedge below
+  // no hedge round it any more (Sisi, 11 Dec 2026: "too squeezed"): the beds stand free on the lawn like the flower beds
   for(let b=0;b<vgBeds();b++){const P=vgBedRect(b);if(x>P.x0-1&&x<P.x1+1&&y>P.y0-1&&y<P.y1+1)return true;}
   return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<9&&Math.abs(y-VCRATE.y+1)<2)||
     (Math.abs(x-VSCARE.x)<3&&Math.abs(y-VSCARE.y)<2);};
@@ -20745,7 +20721,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796997731"></script>
+<script src="config.js?v=1796998511"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20910,7 +20886,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 15:02';
+  const BUILD = '11.12. 15:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21733,7 +21709,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 15:02';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 15:15';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

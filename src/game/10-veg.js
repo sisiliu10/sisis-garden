@@ -141,6 +141,7 @@ function drawVegCrop(i,q,t){
   if(p>=1&&!visiting){   // ripe: two little stars take turns over the plot (Sisi, 11 Dec 2026: ripe ones should stand out)
     const st=(x,y)=>{R(x,y-1,1,3,'#ffd23f');R(x-1,y,3,1,'#ffd23f');R(x,y,1,1,'#fff6c8');};   // Vera: one sun-yellow star on the plant, then the other
     if(Math.floor(t*1.6+i)%2===0)st(cx+5,cy-7);else st(cx-5,cy-9);}
+}
 // a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
 const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=true;document.body.appendChild(vgTag);
 function vgTagTick(){
@@ -164,6 +165,11 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,slots.length).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x+slots[i];
     R(cx,y-13,3,3,body);R(cx,y-13,1,1,mix(body,'#ffffff',.35));R(cx+1,y-14,1,1,col.G||col.g);});
   R(x-8,y-11,16,11,'#2a2430');R(x-7,y-10,14,9,'#8f5a38');R(x-7,y-10,14,1,'#a8714a');R(x-7,y-6,14,1,'#6a3f27');R(x-7,y-3,14,1,'#6a3f27');R(x-3,y-10,1,9,'#6a3f27');R(x+2,y-10,1,9,'#6a3f27');
+  if(winterOn())vgSnow(x-7,y-11,14,true);
+}
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VBUSH.y,d:()=>drawVegBush(t)},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
+  if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
+  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
 // the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
 function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
   R(x,y-12,1,12,'#6b4430');   // the pole
