@@ -1854,3 +1854,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   `createPattern` nearest (a canvas forgets `imageSmoothingEnabled` when resized); photos opt in with `ctx.__photo=true`
   (the booth camera and its strip). CSS: every `canvas` is `image-rendering: pixelated`; `img.photo`, `.photo` smooth
   (book covers are plain <img>, smooth by default). No mipmaps in a 2D canvas; integer scaling stays as before.
+
+## 11 Dec 2026, evening: Neanderthals in the forest
+- Sisi: "Im Wald sollen so Neandertaler rumlaufen". `10-cave.js`: a family camps in the open upper meadow (fire ringed
+  with stones, smoke, a lean-to of a hide over crossed poles, three logs). Arn (tall, black beard, club), Bela (rose hide,
+  long red-brown hair, a basket of berries), Kiko (a child, green). They walk between stops by the town clock (the same
+  for everyone), sit at the fire, sleep there under furs at night (one Z at a time). Tap: a gesture and a few words
+  (friendly, never mocking). Not darkened at dusk, like the avatars. Nothing stored, nothing sent.
+- Vera: three rounds (three brown bears, sleepers like logs, the Z), then ship. Journey "cave".
+- Ideas for later: trade berries for a flint spear tip, Kiko follows you around, they join the residents' lines.

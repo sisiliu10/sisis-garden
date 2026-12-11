@@ -112,6 +112,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   routines from the clock (a town day = 4 real hours), the same for everyone; they sit in the café (their seats count as taken),
   fish, pick berries and play in the forest, and say a line when tapped. Systems first, AI only as their voice later; the
   AI may never invent numbers or facts. Sisi allowed residents to name other players (7 Dec 2026).
+- Neanderthals in the forest (`10-cave.js`, Sisi 11 Dec 2026): Arn, Bela and little Kiko camp in the upper meadow (`CV_FIRE`,
+  `CV_HUT`, `CV_LOGS`), walk their stops by the town clock, sleep by the fire at night, say a line when tapped (`caveTap`,
+  one bubble at a time). Friendly, never mocking. Journey "cave".
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.

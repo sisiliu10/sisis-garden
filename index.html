@@ -4763,6 +4763,7 @@ function forestBlocked(x,y){
   if(x<30||x>WD_W-30||y<108)return true;
   if(y>WD_H-24&&Math.abs(x-wdPathX(y))>13)return true;   // the trees along the bottom edge
   if(wdWater(x,y))return true;
+  if(caveBlocked(x,y))return true;
   const w=wdWorld();return !!w.G[(y>>1)*w.GW+(x>>1)];
 }
 const WD_OBJ=[
@@ -4893,6 +4894,7 @@ function forestPointer(lx,ly){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
+  if(caveTap(lx,ly))return;   // a Neanderthal
   if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
 }
@@ -5240,7 +5242,7 @@ function wdLayers(nb){const wn=winterOn();if(wdBase&&wdBase.win!==wn){wdBase=nul
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#221a42',nb*.1375):c,w=wdWorld();
   roomOrigin();
-  setTimeout(()=>placeTags(inF.concat(townTags('forest')),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
+  setTimeout(()=>placeTags(inF.concat(townTags('forest'),caveTags()),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   wdNbUse(nb);const L=wdLayers(nb);
   g.fillStyle=sh('#1f5a2e');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
@@ -5253,6 +5255,7 @@ function renderForest(t){
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
   townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
+  caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
   const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');
@@ -17604,6 +17607,144 @@ window.__townGive=(k,item)=>{const st=townIn('cafe').find(q=>q.R.k===k);return s
 window.__townSpot=k=>{const st=[...townIn('cafe'),...townIn('forest')].find(s=>s.R.k===k);if(!st)return null;const y=st.seat!==undefined?st.y-20:st.y-16;if(st.place==='cafe'&&typeof cafeFocus==='function')cafeFocus(st.x,y);
   return st.place==='cafe'?[(RX+st.x)*S,(RY+y)*S]:[(RX+st.x)*S,(RY+y)*S];};
 window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])=>v.until>performance.now()).map(([k,v])=>[k,v.t]));
+/* ---------- the Neanderthals in the forest (Sisi, 11 Dec 2026: "Im Wald sollen so Neandertaler rumlaufen").
+   A small family camps on the meadow's east side: a fire ringed with stones, a lean-to of poles and hides, logs to sit on.
+   Arn (the big one, a club), Bela (a basket, she gathers) and little Kiko. Like the town's residents everything comes from
+   the clock, so everyone online sees them in the same place doing the same thing; at night they sleep by the fire.
+   Tap one: a gesture and a few words (never mocking: they are clever people with a different life). Nothing is stored. ---------- */
+const CV_FIRE={x:420,y:160},CV_HUT={x:456,y:140},CV_SP=13;   // in the open upper meadow, clear of the trees
+const CV_LOGS=[[400,168],[440,170],[420,180]];
+const CV_FAM=[
+  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#6b4430','#a06c48','#3b2a22'],sleep:[384,178],
+   way:[[400,166,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
+   lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
+  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c96f6f','#e9b9a9','#6b4430'],sleep:[456,180],
+   way:[[440,168,34,'sit'],[250,122,26,'pick'],[270,180,26,'pick'],[360,192,10,'stand']],
+   lines:['Bela holds up a berry. "Red one. Good."','Bela hums something very old.','"You. Garden. Grow things?" Bela looks impressed.','Bela shows you a flint, sharp as glass.','Bela smells the air. "Snow soon."']},
+  {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[420,192],
+   way:[[420,178,26,'sit','back'],[480,150,14,'play'],[380,196,14,'play'],[452,190,10,'stand']],
+   lines:['Kiko giggles and hides behind Bela.','Kiko draws a boar in the dirt with a stick.','"Again! Again!" Kiko spins round the fire.','Kiko gives you a smooth pebble, then wants it back.','Kiko copies the way you walk, very seriously.']}];
+// asleep by the fire at night (town hours 21 to 5)
+function caveNight(){const h=((townNow()%TOWN_DAY)/TOWN_H);return h>=21||h<5;}
+function caveLen(W){let l=0;for(let i=0;i<W.length;i++){const a=W[i],b=W[(i+1)%W.length];l+=Math.hypot(b[0]-a[0],b[1]-a[1])/CV_SP+a[2];}return l;}
+// where one of them is now: stay at a stop for its time, then walk to the next
+function caveAt(F){
+  if(caveNight())return {F,x:F.sleep[0],y:F.sleep[1],act:'sleep',face:F.sleep[0]<CV_FIRE.x?1:-1};
+  const W=F.way,P=caveLen(W);let e=(townNow()+F.k.length*37)%P;
+  for(let i=0;i<W.length;i++){const a=W[i],b=W[(i+1)%W.length];
+    if(e<a[2])return {F,x:a[0],y:a[1],act:a[3],back:a[4]==='back',face:a[3]==='sit'?(a[0]<CV_FIRE.x?1:-1):b[0]<a[0]?-1:1};e-=a[2];
+    const tw=Math.hypot(b[0]-a[0],b[1]-a[1])/CV_SP;
+    if(e<tw){const u=e/tw;return {F,x:Math.round(a[0]+(b[0]-a[0])*u),y:Math.round(a[1]+(b[1]-a[1])*u),walk:true,back:b[1]<a[1]-4,face:b[0]<a[0]?-1:1};}
+    e-=tw;}
+  return {F,x:W[0][0],y:W[0][1],act:W[0][3]};}
+function caveAll(){return CV_FAM.map(caveAt);}
+
+/* the figure: 16 wide, a heavy brow, a beard on Arn, fur tunics; drawn on the game's pixel grid */
+const CV_MAP=[
+'......kkkk......',
+'....kkhhhhkk....',
+'...khhhHHhhhk...',
+'..khhhhhhhhhhk..',
+'..khSSSSSSSShk..',
+'..khskssssskhk..',
+'..khsssSSssshk..',
+'..khbbssssbbhk..',
+'..khbbbbbbbbhk..',
+'...kbbbbbbbbk...',
+'..kffFffffFffk..',
+'.ksfffdffffdfsk.',
+'.ksffffffffffsk.',
+'.ksffdffffdffsk.',
+'.kSffffffffffSk.',
+'..kffffffffffk..',
+'..kfFffffffFfk..',
+'..kdfffdfffdfk..',
+'...kkkkkkkkkk...'];
+function cavePal(F,nb){const sh=c=>c;   // like the avatars, the figures are not darkened at dusk
+  return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),b:sh(F.beard?'#1d1a22':'#cf9670'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2])};}
+function caveRows(F){if(F.kid)return CV_MAP.slice(0,10).concat([CV_MAP[10],CV_MAP[12],CV_MAP[15],CV_MAP[18]]);   // about two thirds of a grown-up
+  if(F.big)return CV_MAP.slice(0,14).concat([CV_MAP[12],CV_MAP[13],CV_MAP[14]],CV_MAP.slice(14));return CV_MAP;}   // Arn: a head taller
+function caveFig(st,t,nb){const F=st.F,P=cavePal(F,nb),kid=!!F.kid,sit=st.act==='sit',x=st.x,y=st.y;
+  if(st.act==='sleep'){caveLying(st,t,P);return;}
+  const rows=caveRows(F),legs=sit?0:(kid?3:F.big?6:5),H=rows.length+legs,top=y-H+(sit?2:0),left=x-8,face=st.face||1;
+  const fr=st.walk?Math.floor(t*7+x)%2:0,bob=st.act==='play'?Math.round(Math.abs(Math.sin(t*6+x))*2):0;
+  X.globalAlpha=.25;ell(x,y,7,2,'#10241a');X.globalAlpha=1;
+  rows.forEach((r,j)=>{for(let i=0;i<16;i++){let c=r[i];if(c==='.')continue;
+    if(st.back&&j>=4&&j<=9&&'sSbk'.includes(c)&&i>2&&i<13)c='h';   // seen from behind: hair
+    if(F.long&&j>=4&&j<=14&&(i===2||i===3||i===12||i===13))c=j===4?'H':'h';   // Bela's long hair frames her face and falls past her shoulders
+    if(F.long&&j===10&&i>4&&i<11)c='k';   // the neckline
+    if(st.act==='sleep'&&j===5&&c==='k'&&i>3&&i<12)c='S';   // eyes closed
+    const xi=face<0?15-i:i;R(left+xi,top-bob+j,1,1,P[c]);}});
+  if(legs){const ly=top-bob+rows.length;   // two short legs with bare feet, one lifted while walking
+    [[4,fr===1?-1:0],[10,fr===0&&st.walk?-1:0]].forEach(([lx,up])=>{const X0=left+lx;R(X0,ly+up,4,legs-1,P.k);R(X0+1,ly+up,2,Math.max(1,legs-2),P.s);R(X0-1,ly+up+legs-2,5,1,P.k);R(X0,ly+up+legs-3,3,1,P.S);});}
+  else{R(left+3,top+rows.length-1,10,2,P.d);R(left+2,top+rows.length,12,1,P.k);}   // folded legs under the tunic
+  // what they hold
+  const hx=face>0?left+15:left,hy=top-bob+12;
+  if(F.k==='arn'){const cx=face>0?left+15:left-3,cy=top-bob+13;   // the club in his hand: a handle and a big knotted head
+    R(cx,cy-9,3,13,P.k);R(cx+1,cy-8,1,11,'#8a5a36');R(cx-1,cy-15,5,7,P.k);R(cx,cy-14,3,5,'#a06c48');R(cx,cy-14,1,1,'#dfa868');R(cx+2,cy-11,1,1,'#5a3420');R(cx-1,cy+1,2,3,P.s);}
+  if(F.k==='bela'){const bx=face>0?left+12:left-4,by=top-bob+13;   // a woven basket full of red berries
+    R(bx+1,by-3,6,1,P.k);R(bx,by-2,1,2,P.k);R(bx+7,by-2,1,2,P.k);R(bx,by,8,6,P.k);R(bx+1,by+1,6,4,'#dfa868');R(bx+1,by+2,6,1,'#c69f72');R(bx+1,by+4,6,1,'#c69f72');
+    R(bx+1,by-1,2,2,'#e8506c');R(bx+3,by-1,2,1,'#d9483b');R(bx+5,by-1,2,2,'#e8506c');R(bx+2,by-1,1,1,'#f4a7b9');}
+}
+// asleep: lying on the ground under a fur, head towards the fire, eyes shut, a little z rising
+function caveLying(st,t,P){const F=st.F,len=F.kid?14:F.big?22:19,x=st.x,y=st.y,toR=st.face>0,x0=x-(len>>1),x1=x0+len;
+  X.globalAlpha=.25;ell(x,y+1,(len>>1)+2,2,'#10241a');X.globalAlpha=1;
+  const hw=8,hx=toR?x1-hw:x0,bx0=toR?x0:x0+hw-2,bx1=toR?x1-hw+2:x1;   // the head at the fire's end, the body under a fur
+  const fx=toR?bx0-2:bx1;R(fx,y-2,3,2,P.k);R(fx+(toR?1:0),y-2,2,1,P.s);   // feet peek out
+  for(let i=bx0;i<bx1;i++){const u=(i-bx0)/(bx1-bx0),h=Math.round(3+Math.sin(u*Math.PI)*3);R(i,y-h-1,1,h+1,P.k);if(i>bx0&&i<bx1-1){R(i,y-h,1,h,P.f);R(i,y-h,1,1,P.F);if((i-bx0)%4===2)R(i,y-h+2,1,1,P.d);}}
+  // the head on its side: round, hair on the back of it, the face towards the fire with a shut eye
+  const fs=toR?hx+3:hx+1;   // where the face sits
+  R(hx+1,y-8,hw-2,1,P.k);R(hx,y-7,hw,7,P.k);R(hx+1,y,hw-2,1,P.k);R(hx+1,y-7,hw-2,7,P.h);R(hx+(toR?1:hw-3),y-7,2,1,P.H);
+  R(fs,y-5,4,5,P.s);R(fs,y-5,4,1,P.S);R(fs+(toR?2:0),y-3,2,1,P.k);   // brow, shut eye
+  if(F.beard){R(fs-(toR?1:0),y-1,5,2,P.b);R(fs,y,4,1,P.b);}   // Arn's black beard
+  if(F.long){const sx=toR?hx-5:hx+hw;R(sx,y-6,5,2,P.k);R(sx,y-5,5,4,P.k);R(sx+(toR?1:0),y-5,4,3,P.h);R(sx+(toR?1:0),y-5,4,1,P.H);}   // Bela's hair spilling on the ground
+  if(F.kid){R(hx+3,y-10,2,3,P.k);R(hx+3,y-9,1,2,P.h);R(hx+4,y-10,2,2,P.k);}   // Kiko's tuft
+  // one z at a time, paper-white, rising above whoever's turn it is
+  const turn=Math.floor(t/1.6)%3,me=CV_FAM.indexOf(F);if(turn===me){const zz=(t/1.6)%1,zx=(toR?hx+hw+1:hx-6)+Math.round(zz*3)*(toR?1:-1),zy=y-14-Math.round(zz*8);
+    X.globalAlpha=zz<.75?1:(1-zz)*4;caveZ(zx,zy,P.k);X.globalAlpha=1;}}   // a real Z beside and above the head, drifting up (Vera)
+const CV_Z=['#####','...#.','..#..','.#...','#####'];
+function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i-1,y+j-1,3,3,k);}));CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i,y+j,1,1,'#fffdf7');}));}
+// the camp: a ring of stones, a fire that moves, smoke; the lean-to; logs to sit on
+function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#221a42',nb*.1375):c;
+  if(nb){X.globalAlpha=.05*nb;ell(x,y-3,18,8,'#ffd23f');X.globalAlpha=.04*nb;ell(x,y-3,30,13,'#f2a03a');X.globalAlpha=1;}
+  for(let a=0;a<10;a++){const an=a/10*Math.PI*2,sx=Math.round(x+Math.cos(an)*8),sy=Math.round(y+Math.sin(an)*3.5);R(sx-1,sy-1,3,2,sh('#2a2430'));R(sx-1,sy-1,2,1,sh('#9f9ca2'));R(sx,sy,1,1,sh('#cfd6da'));}
+  R(x-6,y-2,12,2,'#2a2430');R(x-5,y-2,10,1,sh('#6b4430'));R(x-3,y-4,2,3,'#2a2430');R(x+2,y-4,2,3,'#2a2430');   // the wood
+  const f=Math.floor(t*8)%3,fl=[[0,-12],[-3,-8],[3,-9]];
+  fl.forEach(([dx,dy],i)=>{const h=-dy+((f+i)%3)-1,fx=x+dx-1;R(fx,y-3-h,3,h,'#e8506c');R(fx,y-3-h+2,3,h-2,'#f2a03a');R(fx+1,y-3-h+3,1,Math.max(1,h-4),'#ffd23f');});
+  for(let i=0;i<3;i++){const u=((t*.35+i/3)%1),sx=Math.round(x+Math.sin(t*1.1+i*2)*2+u*6),sy=Math.round(y-16-u*26),r=2+Math.floor(u*3);X.globalAlpha=.7*(1-u);R(sx-r,sy-1,r*2,2,'#cfd6da');R(sx-r+1,sy-2,r*2-2,4,'#cfd6da');R(sx-r+1,sy-2,r,1,'#eef3f2');X.globalAlpha=1;}   // grey puffs drifting up (Vera)
+  if(Math.floor(t*5)%7===0)R(x+((Math.floor(t*13))%7)-3,y-18-((Math.floor(t*11))%6),1,1,'#ffd23f');}   // a spark
+function caveHutDraw(nb){const {x,y}=CV_HUT,sh=c=>nb?mix(c,'#221a42',nb*.1375):c,K='#2a2430';
+  // a lean-to: two crossed poles in front, a ridge pole back to the ground, a light hide stretched over it, open towards the fire
+  R(x-16,y,32,2,'#5f9a50');
+  for(let j=0;j<17;j++){const a=x-12+Math.round(j*.25),w=Math.round(5+j*1.25);R(a,y-17+j,w+1,1,K);R(a+1,y-17+j,w-1,1,sh(j%4===3?'#c69f72':'#dab78c'));}   // the hide
+  for(let j=1;j<17;j+=3)R(x-12+Math.round(j*.25)+1,y-17+j,1,1,sh('#f6ead2'));   // stitches along its edge
+  for(let j=0;j<19;j++){R(x-13+Math.round(j*.3),y-19+j,2,1,K);R(x-10-Math.round(j*.3),y-19+j,2,1,K);}R(x-13,y-19,1,1,sh('#8a5a36'));R(x-9,y-19,1,1,sh('#8a5a36'));   // the crossed poles, tips out at the top
+  for(let j=0;j<18;j++)R(x-11+Math.round(j*1.3),y-18+j,1,1,sh('#6b4430'));   // the ridge pole
+  [[-8,0],[-5,-1],[-2,0],[1,-1],[4,0],[7,-1]].forEach(([dx,dy])=>R(x+dx,y+dy,2,1,sh('#f2d16b')));   // straw at its foot
+  R(x-6,y-3,9,3,K);R(x-5,y-3,7,2,sh('#8a5a36'));R(x-5,y-3,7,1,sh('#c99b5c'));}   // a fur to sleep on
+function caveLogDraw(i,nb){const [x,y]=CV_LOGS[i],sh=c=>nb?mix(c,'#221a42',nb*.1375):c;R(x-6,y-3,13,4,'#2a2430');R(x-5,y-3,11,2,sh('#8a5a36'));R(x-5,y-1,11,1,sh('#5a3420'));R(x+5,y-3,2,3,sh('#c99b5c'));}
+function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t,nb)},{y:CV_HUT.y,d:()=>caveHutDraw(nb)}];
+  CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveLogDraw(i,nb)}));
+  caveAll().forEach(st=>L.push({y:st.y+(st.act==='sit'||st.act==='sleep'?1:0),d:()=>caveFig(st,t,nb)}));return L;}
+function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<11||(x>CV_HUT.x-12&&x<CV_HUT.x+14&&y>CV_HUT.y-4&&y<CV_HUT.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<7&&Math.abs(y-ly+1)<2);}
+// speaking: tap one, or now and then one says something by itself
+let caveSays={};
+function caveFigAt(lx,ly){return caveAll().find(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?20:st.F.big?34:30)&&ly<=st.y+3);}
+function caveTap(lx,ly){const st=caveFigAt(lx,ly);if(!st)return false;const F=st.F,n=((caveSays[F.k]&&caveSays[F.k].n)||0)+1;
+  const txt=st.act==='sleep'?F.n+' is asleep. The fire crackles.':F.lines[(n+Math.floor(townNow()/97))%F.lines.length];
+  caveSays[F.k]={t:txt,until:performance.now()+4600,n,at:performance.now()};try{Sfx.paper(.3);}catch(e){}return true;}
+function caveBubbles(items){const now=performance.now(),slot=Math.floor(townNow()/50),all=caveAll();   // one bubble at a time: the one you tapped last, else now and then one by itself
+  let best=null;all.forEach(st=>{const s=caveSays[st.F.k];if(s&&s.until>now&&(!best||s.at>best.s.at))best={st,s};});
+  let st=best&&best.st,t=best&&best.s.t;if(!st){const q=all[slot%3];if(q.act!=='sleep'&&townNow()%50<4){st=q;t=q.F.lines[slot%q.F.lines.length];}}
+  if(st&&t)items.push({id:'cave-'+st.F.k,x:st.x,y:st.y-(st.F.kid?8:st.F.big?-3:0),t,lift:7});}
+function caveTags(){const now=performance.now();return caveAll().filter(st=>st.act!=='sleep'&&Math.hypot(st.x-av.x,st.y-av.y)<52||(caveSays[st.F.k]&&caveSays[st.F.k].until>now))
+  .map(st=>({id:'cave-'+st.F.k,name:st.F.n,x:st.x,y:st.y-(st.F.kid?6:0)}));}
+window.__cave=()=>caveAll().map(st=>({k:st.F.k,x:st.x,y:st.y,act:st.act||'walk',walk:!!st.walk}));
+window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)*S,(RY+st.y-14)*S]:null;};
+window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
+window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
+window.__caveVisit=()=>{if(!(scene==='house'&&hroom===4))enterForest();av.x=392;av.y=200;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
+window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r='';for(let x=20;x<WD_W-20;x+=st){let c=forestBlocked(x,y)?'#':'.';const tr=w.T.some(t=>Math.abs(t.x-x)<st/2+6&&t.y-y>-4&&t.y-y<30);if(c==='.'&&tr)c='t';r+=c;}out.push(r);}return out.join('\n');};
 /* ================= Arcade: score games with friends-only leaderboards ================= */
 // Each cabinet keeps your best score in gardens/<you>/x/arcade (friends can read it).
 // While you play, your score goes out live, so friends see you at the same cabinet and can race you.
@@ -20368,6 +20509,7 @@ function drawBubbles(){
   livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y,lift=p.dk?0:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
   if(sc==='house'&&hroom===5)cafeBubbles(items);   // Ida, when she takes your order
   if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');   // the residents speak
+  if(sc==='house'&&hroom===4)caveBubbles(items);   // and the Neanderthals
   const keep=new Set();
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}
@@ -20839,7 +20981,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797003677"></script>
+<script src="config.js?v=1797004430"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21004,7 +21146,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 16:41';
+  const BUILD = '11.12. 16:53';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21847,7 +21989,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 16:41';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 16:53';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

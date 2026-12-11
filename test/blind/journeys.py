@@ -2251,3 +2251,24 @@ def seesaw_two(pw, chk, device):
 JOURNEYS += [
     ("D seesaw two", seesaw_two, DESKTOP),
 ]
+
+
+def cave(pw, chk, device):
+    """The Neanderthals in the forest (Sisi, 11 Dec 2026): a family by a fire on the meadow, the same for everyone by the clock."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(10)"); pg.evaluate("()=>window.__caveVisit()"); pg.wait_for_timeout(1500)
+        fam = pg.evaluate("()=>window.__cave()")
+        chk("three of them live in the forest", sorted(f["k"] for f in fam) == ["arn", "bela", "kiko"], str(fam))
+        bad = [b for b in pg.evaluate("()=>window.__caveOpen()") if b[1:] not in ([400, 166], [440, 168], [420, 178])]   # the seats on the logs (sleeping spots are checked too)
+        chk("their stops are on open ground, not in trees or the stream", bad == [], str(bad))
+        k = fam[2]["k"]
+        c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
+        chk("tap one: they say something", wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 3000))
+        pg.evaluate("()=>window.__townAt(23)"); pg.wait_for_timeout(300)
+        chk("at night all three sleep by the fire", all(f["act"] == "sleep" for f in pg.evaluate("()=>window.__cave()")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D cave", cave, DESKTOP), ("P cave", cave, PHONE)]
