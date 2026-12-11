@@ -1705,3 +1705,19 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   Her later note: print the tip options on the sheet (outline only, no fill).
 - Tests: "cafe menu" checks the stickers, the tip screen (fits, tip paid, Ida thanks), sip, emptying, gone
   (`__cafeEatSkip`, `__cafeTips`); "cafe gift" picks No tip.
+
+## 11 Dec 2026, morning: café furniture finished
+- Sisi: "many pieces in the café don't look finished, the pixels are rough". Redrawn in `03-cafe-art.js` (and the tables in
+  `03-cafe.js`) with new helpers: `cf3Oval` (one clean outline round an oval, light top left, shade bottom right; no more two
+  ellipses laid over each other, which made lumpy rims), `cf3Spr` (small sprites from letter rows), `cf3Box`.
+  Espresso machine (chrome, brass band and rail, gauge, two group heads with walnut handles, drip tray), grinder with a bean
+  hopper, gooseneck tap, jars, shelves with lit boards, outlined cups, tea tins, glasses and plates; the cake vitrine with a
+  walnut base and every cake its own outlined sprite (layer cake, chocolate cake, berry tart, macarons, cupcakes, croissant);
+  bar stools (round foot, iron column, brass ring, cognac cushion with its side); coffee table (warm cream top, walnut frame,
+  tapered legs, stretcher); round marble tables (vein, rim, iron column), teapot with spout and lid, cakes on closed plates,
+  small cups on the table for two; long table in three oak planks with seams, a solid runner with a red border, turned legs;
+  floor lamp with a pleated shade; darker walnut water sideboard; round rugs as a calm field with one cream band (no dotted
+  ring); the long rug's medallion is gone (it peeked out between the chairs).
+- Vera: fix (coffee-table veins read as crumbs, runner dashes, plain white round tops, teapot like a tablet, sideboard lost on
+  the floor), fix (table for two: big mugs), then ship. Her later notes: the upper shelf is bare in its middle and right
+  sections; saucers of the small cups could sit closer.

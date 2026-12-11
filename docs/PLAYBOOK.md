@@ -106,6 +106,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Time in the frame loop can start slightly negative on the first frame; anything that indexes arrays by time must
   be safe for that (a campfire froze the game on 4 Dec).
 - Seasonal or optional layers on a pre-drawn background get their own `rng(seed)`, so the normal layout doesn't shift.
+- Round things: `cf3Oval` (03-cafe-art.js), never two `ell` calls offset by a pixel (lumpy, uneven outline). Small props:
+  `cf3Spr` letter rows, outline every piece, own material's darker step for shade. Sisi calls flat filled rectangles "not finished".
 - Big static scenes: draw the still parts once into a canvas (and tinted night copies), draw only moving things per
   frame.
 
