@@ -1871,3 +1871,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   hood in green, teal or rose, pointy ears, a soft mint halo, a trail of mint sparkles) drift round the clearing and meadow;
   shy (vanish in a puff within 30 px, back 7 s later); tap from afar: a gesture, once a day three coins (`garden-elf-day`).
   Same for everyone by the clock. Vera: halo, bubble tail, sparkles fixed, then ship. Journey "elves".
+
+## 11 Dec 2026, 17:40: a prettier campfire
+- Sisi: "Lagerfeuer schöner gestalten". Round stones lit from the fire, an ember bed under two crossed logs, flames from three
+  flickering tongues (white-yellow heart, orange, red edge, 10 fps), orange sparks, smoke; a warm amber pool of light only
+  at dusk and night. Vera: ship after the light fix.
