@@ -1744,3 +1744,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   mountains. Village, windmill, hills, treeline and drifting clouds stay.
 - Vera: fix (cloud band's straight edge, title on white cloud), then ship. Later: one puff can still sit behind the "C" of
   "Café" as the clouds drift.
+
+## 11 Dec 2026, 10:20: gnomes off the vegetable crate
+- Sisi: in André's garden a gnome hid the crate with his harvest. The first two gnome spots stood on the crate and the bed's
+  edge; now left of the pond and right of the path ([24,522],[140,458]); the third stays. Hooks `__decoOwn`, `__avAt` for screenshots.
