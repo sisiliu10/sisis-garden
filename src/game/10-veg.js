@@ -115,20 +115,16 @@ function drawVegSoil(){
   for(let k=0;k<nb;k++)vgDrawBed(k);
   if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
 }
-function vgDrawBed(k){   // Sisi, 11 Dec 2026 (her reference): a deep wooden raised bed seen from the front, dark tilled soil in ridges
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-7;
+function vgDrawBed(k){   // Sisi, 11 Dec 2026: her reference's raised bed, chosen light and low (B of three) so it sits with the flower beds
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-4;
   R(x0+2,y0+3,w,h,'#5f9a50');   // its shadow on the grass
-  R(x0,y0,w,h,'#3b2a22');   // the outline, the wood's darkest step
-  R(x0+1,y0+1,w-2,3,'#c99b5c');R(x0+1,y0+1,w-2,1,'#dab78c');R(x0+1,y0+3,w-2,1,'#8a5a36');   // the back plank, lit on top
-  R(x0+1,y0+4,3,h-11,'#bc966c');R(x0+1,y0+4,1,h-11,'#dab78c');R(x0+3,y0+4,1,h-11,'#8a5a36');   // the side planks
-  R(x0+w-4,y0+4,3,h-11,'#a06c48');R(x0+w-4,y0+4,1,h-11,'#bc966c');R(x0+w-2,y0+4,1,h-11,'#6b4430');
-  R(x0+4,y0+4,w-8,h-11,'#6b4430');R(x0+4,y0+4,w-8,1,'#3b2a22');   // the soil, in the back plank's shade at the top
-  for(let row=0;row<2;row++)[y0+8+row*12,y0+12+row*12].forEach((yy,q)=>{for(let x=x0+5;x<x0+w-5;x++){R(x,yy,1,1,(x*3+q)%7?'#8a5a36':'#a06c48');R(x,yy+1,1,1,'#5a3420');}});   // two tilled ridges per row of plots
-  R(x0,fy,w,7,'#3b2a22');R(x0+1,fy,w-2,1,'#f6ead2');R(x0+1,fy+1,w-2,5,'#c99b5c');R(x0+1,fy+1,w-2,1,'#dab78c');R(x0+1,fy+5,w-2,1,'#8a5a36');   // the front plank's tall face
-  for(let x=x0+3;x<x0+w-3;x++){if((x*5)%11<3)R(x,fy+3,1,1,'#bc966c');if((x*7)%13<2)R(x,fy+2,1,1,'#caa476');}   // its grain
-  [x0+21,x0+42].forEach(x=>R(x,fy+1,1,5,'#8a5a36'));   // board joints
-  [x0+1,x0+w-4].forEach(x=>{R(x,fy-1,3,7,'#a06c48');R(x,fy-1,3,1,'#dab78c');});   // corner posts
-  if(winterOn())vgSnow(x0+1,fy,w-2,true);   // snow only on the front rim, inside the outline (Vera: no specks between the leaves)
+  R(x0,y0,w,h,'#6a3f27');   // the outline, the flower beds' brown
+  R(x0+1,y0+1,w-2,2,'#dab78c');R(x0+1,y0+1,w-2,1,'#f6ead2');   // the back rim, lit
+  R(x0+1,y0+3,2,h-7,'#caa476');R(x0+w-3,y0+3,2,h-7,'#bc966c');   // the sides
+  R(x0+3,y0+3,w-6,h-7,'#8f5a38');R(x0+3,y0+3,w-6,1,'#76482d');   // the soil, in the rim's shade at the top
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{for(let q=0;q<2;q++){const yy=cy-1+q*3;R(cx-7,yy,15,1,'#a8714a');R(cx-7,yy+1,15,1,'#76482d');}});   // two short furrows per plot, gaps between the plots
+  R(x0+1,fy,w-2,1,'#f6ead2');R(x0+1,fy+1,w-2,2,'#dab78c');R(x0+1,fy+2,w-2,1,'#c99b5c');[x0+21,x0+42].forEach(x=>R(x,fy+1,1,2,'#bc966c'));   // a low front board
+  if(winterOn())vgSnow(x0+1,fy,w-2,true);
 }
 // a bed still to build: four stakes and a string round a darker patch of lawn
 function vgDrawLot(k){const P=vgBedRect(k);

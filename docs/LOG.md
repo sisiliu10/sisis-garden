@@ -1812,3 +1812,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   ramp (deep green leaves, dark brown roots and fruit). A deliberate exception to LOOK rule 1, only for the crops in the beds.
   Cards and crate keep `VEG_ART`. Snow only on the front rim in winter.
 - Vera: fix (radish and carrot tops ran into one hedge, snow specks between leaves, pumpkin leaves too pale, a stub), then ship.
+- Later (14:55): Sisi on her phone, "irgendwas an der Ansicht stört mich bei den Beeten". The empty bed read as a dark box
+  next to the flat flower beds: near-black outline, a 7 px front wall, full-width stripes. Three versions side by side; Sisi
+  chose B: the flower beds' brown outline and soil (#6a3f27, #8f5a38), a light back rim, a low 3 px front board, two short
+  furrows per plot with gaps between the plots. The plants are unchanged.
