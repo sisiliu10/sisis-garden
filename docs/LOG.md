@@ -1689,3 +1689,19 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   weave in three colours inside, green on the terrace), stools unchanged. Vera: chairs no ship (deck-chair stripes, square
   backs), title no ship ("Oafé": the font's C was nearly closed), fixed (round backs, basket weave, the C opened in all
   four Pixelify files); all ship. Her later note: on phones "Mukatz" touches the hedge line.
+
+## 11 Dec 2026, morning: menu stickers, eating, a cleaner café, tips
+- Sisi: (1) "I liked the stickers on the menu": each line of the printed card has its little pixel sticker again
+  (`CF_ART`, `.cfmst`, one fixed column so the names line up). (2) "when you get your food your character should eat or
+  drink it": every 7 s a bite or a sip, the item against the mouth, food bitten from the right with a 1-px notch, a drink
+  going down in the cup; after 5 the empty cup or plate for a moment, then gone (`cfEat`, `cfHand`, `cfItemLeft`; `cfHeld.at`).
+  Others see it from when their game saw the treat; residents loop. (3) "muddy, better colour code": floor a calm middle
+  walnut (two wide boards per tile, seams one step darker), the front counter cream panels with a marble top and brass
+  rail (not green, Sisi's earlier no), the rug clear rose with a sage band and cream border. All Garden 72.
+  (4) "tip like in the 21st century": tapping a line opens the card reader: No tip, +1, +2, +3 (no tip a button like the
+  others, never smaller). The tip goes to Ida, she thanks you; the total stays in the browser (`garden-ida-tips`) for her
+  later lines. Not sent to the server yet (npc-mem would need an `order` field for tips and a redeploy).
+- Vera: floor too dark/stripy, bite at chest height, tip card a stock pop-up with a double frame and the auto ×: all fixed, ship.
+  Her later note: print the tip options on the sheet (outline only, no fill).
+- Tests: "cafe menu" checks the stickers, the tip screen (fits, tip paid, Ida thanks), sip, emptying, gone
+  (`__cafeEatSkip`, `__cafeTips`); "cafe gift" picks No tip.

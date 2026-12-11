@@ -12,11 +12,13 @@ function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createEleme
   const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%32)+32)%32;x.fillRect(ax,b,w,h);x.fillRect(ax-32,b,w,h);};   // wraps round the tile
   // plain oak boards like the cottage's (Sisi, 8 Dec 2026: the herringbone read as a blur next to the sharp furniture):
   // long boards in rows 4 px high, a crisp seam under each, the ends staggered, a knot here and there
-  const tones=['#d2ad80','#caa476','#d6b388','#c69f72'];
-  for(let r=0;r<4;r++){const y=r*4,off=[0,19,9,27][r];
-    P(off,y,32,3,tones[r]);P(off,y,32,1,'#dab78c');P(off,y,1,3,'#b89068');   // one long board per row, its end somewhere else in each row
-    P(0,y+3,32,1,'#bc966c');}
-  P(6,6,2,1,'#b89068');P(24,13,2,1,'#b89068');
+  // 11 Dec (Sisi: "a bit muddy, a better colour code"): a darker warm walnut, so the light tables, the rattan, the sofa and
+  // the people stand out against it instead of tan on tan
+  const tones=['#a06c48','#a06c48'];   // Vera: a middle walnut, calm; two wide boards per tile
+  for(let r=0;r<2;r++){const y=r*8,off=[0,19][r];
+    P(off,y,32,7,tones[r]);P(off,y,1,7,'#8a5a36');   // one long board per row, its end somewhere else in each row
+    P(0,y+7,32,1,'#8a5a36');}
+  P(8,3,2,1,'#8a5a36');P(25,11,2,1,'#8a5a36');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
 function cf3BarTiles(x0,y0,x1,y1){for(let y=y0;y<y1;y+=6)for(let x=x0+((y-y0)/6%2?3:0)-3;x<x1;x+=6){const a=Math.max(x0,x),b=Math.min(x1,x+6);if(b<=a)continue;
@@ -25,14 +27,14 @@ function cf3BarTiles(x0,y0,x1,y1){for(let y=y0;y<y1;y+=6)for(let x=x0+((y-y0)/6%
 // ---- a vintage rug: a deep red field, an ink-blue border with a cream zigzag, a medallion, small motifs, fringes ----
 function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
   X.globalAlpha=.25;R(x0+2,y0+2,w,h,'#3a2418');X.globalAlpha=1;
-  R(x0,y0,w,h,'#6f8a86');R(x0+2,y0+2,w-4,h-4,'#ece0c6');R(x0+4,y0+4,w-8,h-8,'#7f9a92');R(x0+6,y0+6,w-12,h-12,'#c49480');   // faded: dusty rose, sage, cream
-  for(let x=x0+3;x<x1-3;x+=4){R(x,y0+1,2,1,'#d8b4a0');R(x+2,y0+2,2,1,'#d8b4a0');R(x,y1-2,2,1,'#d8b4a0');R(x+2,y1-3,2,1,'#d8b4a0');}   // a zigzag in the border
-  for(let y=y0+3;y<y1-3;y+=4){R(x0+1,y,1,2,'#d8b4a0');R(x1-2,y,1,2,'#d8b4a0');}
+  R(x0,y0,w,h,'#b97a8c');R(x0+2,y0+2,w-4,h-4,'#f6ead2');R(x0+4,y0+4,w-8,h-8,'#6f9474');R(x0+6,y0+6,w-12,h-12,'#c96f6f');   // clear rose, a sage band, a cream border (11 Dec: not faded grey any more)
+  for(let x=x0+3;x<x1-3;x+=4){R(x,y0+1,2,1,'#e9b9a9');R(x+2,y0+2,2,1,'#e9b9a9');R(x,y1-2,2,1,'#e9b9a9');R(x+2,y1-3,2,1,'#e9b9a9');}   // a zigzag in the border
+  for(let y=y0+3;y<y1-3;y+=4){R(x0+1,y,1,2,'#e9b9a9');R(x1-2,y,1,2,'#e9b9a9');}
   const cx=Math.round((x0+x1)/2),cy=Math.round((y0+y1)/2);   // the medallion: a stepped diamond
-  for(let k=0;k<5;k++){const ww=(5-k)*2;R(cx-ww,cy-k,ww*2,1,'#d4a690');R(cx-ww,cy+k,ww*2,1,'#d4a690');}   // a quiet diamond (Sisi: fewer small details than the people have)
-  [[x0+16,y0+12],[x1-17,y0+12],[x0+16,y1-13],[x1-17,y1-13]].forEach(([mx,my])=>{R(mx-2,my,5,1,'#ece0c6');R(mx,my-2,1,5,'#ece0c6');R(mx,my,1,1,'#7f9a92');});   // little stars in the corners
+  for(let k=0;k<5;k++){const ww=(5-k)*2;R(cx-ww,cy-k,ww*2,1,'#e9b9a9');R(cx-ww,cy+k,ww*2,1,'#e9b9a9');}   // a quiet diamond (Sisi: fewer small details than the people have)
+  [[x0+16,y0+12],[x1-17,y0+12],[x0+16,y1-13],[x1-17,y1-13]].forEach(([mx,my])=>{R(mx-2,my,5,1,'#f6ead2');R(mx,my-2,1,5,'#f6ead2');R(mx,my,1,1,'#6f9474');});   // little stars in the corners
   X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
-  for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#ece0c6');R(x1,y,2,1,'#ece0c6');}}   // fringes at the short ends
+  for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#f6ead2');R(x1,y,2,1,'#f6ead2');}}   // fringes at the short ends
 // a round braided rug in rings (two colourways)
 function cf3RoundRug(cx,cy,rx,ry,k){const C=k?['#8a9a7a','#c8b48a','#a8b890','#e0d0a8']:['#9a6a5a','#d8c0a0','#b88a70','#ecdcbc'];
   X.globalAlpha=.22;ell(cx+2,cy+2,rx,ry,'#3a2418');X.globalAlpha=1;
@@ -147,10 +149,10 @@ function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1];
 // ---- the front counter: a thick oak top, a paneled front with the name board, the cake vitrine on its left end ----
 function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   X.globalAlpha=.25;R(x0+4,111,x1-x0,3,'#3a2418');X.globalAlpha=1;
-  R(x0,84,x1-x0,6,CF_INK);R(x0+1,85,x1-x0-2,4,'#ecca94');R(x0+1,85,x1-x0-2,1,'#fbe4b8');R(x0+1,88,x1-x0-2,1,'#d4ab76');
-  R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#b07a4a');R(x0+2,90,x1-x0-4,1,'#d29c68');   // a warm oak front of narrow boards (Sisi: the green block was too heavy)
-  for(let x=x0+5;x<x1-4;x+=5){R(x,91,1,17,'#946238');R(x+1,91,1,17,'#c08a56');}
-  R(x0+2,107,x1-x0-4,3,'#7a4a2c');R(x0+2,110,x1-x0-4,1,'#c8a050');   // the kick and a brass foot rail
+  R(x0,84,x1-x0,6,CF_INK);R(x0+1,85,x1-x0-2,4,'#eef3f2');R(x0+1,85,x1-x0-2,1,'#ffffff');R(x0+1,88,x1-x0-2,1,'#cfd6da');   // a marble top (11 Dec)
+  R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#f6ead2');R(x0+2,90,x1-x0-4,1,'#fffdf7');   // cream painted panels (11 Dec, against the walnut floor; Sisi found green too heavy)
+  for(let x=x0+2;x<x1-12;x+=24){R(x+3,93,18,12,'#d9c4a3');R(x+4,94,16,10,'#f6ead2');R(x+4,94,16,1,'#fffdf7');}   // framed panels
+  R(x0+2,107,x1-x0-4,3,'#4a3830');R(x0+2,110,x1-x0-4,1,'#f2d16b');   // a dark kick and a brass foot rail
   // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine: a curved glass case with three shelves of cakes
   const vx=x0+4,vy=56;R(vx,vy,40,30,CF_INK);R(vx+1,vy+1,38,22,'#e6f4f8');R(vx+1,vy+1,38,2,'#ffffff');R(vx+1,vy+11,38,1,'#c9d4dc');

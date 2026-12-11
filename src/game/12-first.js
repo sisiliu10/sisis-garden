@@ -104,7 +104,7 @@ function frDeliver(){const m=vgMine();if((m.b.radish|0)<1)return;
     cfThing={t:'You leave the radish in Ida\u2019s basket. An envelope says: "For the first radish. Thank you! Ida". Inside: '+FR_GIFT+' coins.',x:CF_IDA.x,y:88,until:performance.now()+9000};
     npcEvent('ida','deliver',{item:'radish'});fnStep('deliver');frSet(FR_DONE);return;}
   npcEvent('ida','deliver',{item:'radish'});
-  earnCoins(FR_GIFT);cfHeld={k:'cappuccino',until:performance.now()+CF_KEEP};try{Sfx.yay();}catch(e){}
+  earnCoins(FR_GIFT);cfHeld={k:'cappuccino',at:performance.now(),until:performance.now()+CF_KEEP};try{Sfx.yay();}catch(e){}
   cfIda('A radish from your own garden, '+nm+'? I’ll remember you. Coffee’s on the house, and here are '+FR_GIFT+' coins for seeds.',9000);
   setTimeout(()=>{if(scene==='house'&&hroom===5)cfIda('Grow, bring, come back. That’s how it goes around here.',6000);},9500);
   fnStep('deliver');frSet(FR_DONE);}

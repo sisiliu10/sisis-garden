@@ -175,6 +175,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   coins (the card's euros rounded), what you hold (`h`). Since 11 Dec a printed card you leaf through (no pictures, no
   boxes): sections (`CF_SECT`) with a rule, name left, price right; phone 4 pages (`CF_PAGES`, arrows, swipe, arrow keys),
   a computer shows it open, two spreads. Chairs are Paris bistro rattan (`cf3RattanBack`, `CF3_WEAVE`), stools unchanged.
+  Each line has its pixel sticker (`CF_ART`, Sisi 11 Dec). Tapping a line opens the card reader with a tip (No tip, +1..+3,
+  `cafePay`; tips in `garden-ida-tips`). What you get you eat or drink bite by bite (`cfEat`, about 40 s), then it's gone.
   The café's name over the roof is as big as the garden's title (`titleS`). The capital C of Pixelify Sans is opened in
   `fonts/` (see fonts/README.md). Brand names become plain names. Ida's prompt lists the menu (functions/agents). Keys are plain letters.
 - Living NPCs (Sisi, 10 Dec 2026, phase 1; plan doc "Living NPCs: Architektur und Phase 1"): `10-folk.js` holds Ida and the
