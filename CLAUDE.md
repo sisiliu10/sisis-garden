@@ -274,6 +274,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, “Quintessence” (one
   strong sentence) and “Context” (thinker, year, era on a small timeline, short context). A new
   experiment needs its entry in `GX_ESS`.
+- Texture filtering on purpose (Sisi, 11 Dec 2026): pixel art nearest, photos linear. `drawImage`/`createPattern` are forced
+  nearest in `01-core.js` unless the context has `__photo=true` (booth camera); every `canvas` is `image-rendering: pixelated`
+  in CSS, `.photo`/`img.photo` and book-cover <img> stay smooth. New photo canvases: set `__photo` and class `photo`.
 - No smoothing or upscaling filters on the game picture (Sisi tried EPX and finer half-pixel detail: "destroys the look").
   The hard pixels are the look; every screen shows whole-number pixel scaling.
 - Text must stay sharp: no `translate(-50%)` centring on text boxes (half pixels blur), whole-pixel

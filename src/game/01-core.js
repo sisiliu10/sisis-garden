@@ -1,3 +1,11 @@
+/* ================= texture filtering (Sisi, 11 Dec 2026) =================
+   Pixel art is drawn with nearest filtering, everywhere and always: a canvas forgets imageSmoothingEnabled whenever it is
+   resized, so every drawImage switches it off again. Photos (the booth's camera) opt in to linear filtering with
+   ctx.__photo=true. There are no mipmaps in a 2D canvas; a smaller copy of pixel art is nearest too. On screen every canvas
+   is enlarged with CSS image-rendering: pixelated, photos (<img> book covers, .photo) with the browser's smooth default. */
+(()=>{const P=CanvasRenderingContext2D.prototype,di=P.drawImage,cp=P.createPattern;
+  P.drawImage=function(){if(!this.__photo&&this.imageSmoothingEnabled)this.imageSmoothingEnabled=false;return di.apply(this,arguments);};
+  P.createPattern=function(){if(!this.__photo&&this.imageSmoothingEnabled)this.imageSmoothingEnabled=false;return cp.apply(this,arguments);};})();
 /* ================= config ================= */
 const CW=240, CH=352;
 // the portal build (CrazyGames, src/solo.js): you play alone, without an account; window.__plat talks to the portal

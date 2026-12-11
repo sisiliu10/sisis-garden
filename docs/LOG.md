@@ -1848,3 +1848,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   sync journeys read the saved data through `__homeCodes` and save through `__saveNow` instead of watering a project.
 - Vera: fix (card footer cut, crumb-like seedlings), then ship. Open: grown plants bloom in December next to snowy trees
   (a winter look for them, later); the white Cloud tree icon is faint on the cream card.
+
+## 11 Dec 2026, 16:45: texture filtering on purpose
+- Sisi (gamedev-cheatsheet "texture filtering"): pixel art nearest, photos linear. `01-core.js` makes every `drawImage` and
+  `createPattern` nearest (a canvas forgets `imageSmoothingEnabled` when resized); photos opt in with `ctx.__photo=true`
+  (the booth camera and its strip). CSS: every `canvas` is `image-rendering: pixelated`; `img.photo`, `.photo` smooth
+  (book covers are plain <img>, smooth by default). No mipmaps in a 2D canvas; integer scaling stays as before.

@@ -73,7 +73,7 @@ function boSnap(k){
   const run=bo.run;if(!run)return;let img=null;
   if(bo.stream&&boVid.videoWidth){const c=document.createElement('canvas');c.width=BOOTH_PW;c.height=BOOTH_PH;const x=c.getContext('2d');
     const vw=boVid.videoWidth,vh=boVid.videoHeight,r=BOOTH_PW/BOOTH_PH;let sw=vw,sh=vw/r;if(sh>vh){sh=vh;sw=vh*r;}
-    x.translate(BOOTH_PW,0);x.scale(-1,1);x.drawImage(boVid,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,BOOTH_PW,BOOTH_PH);   // a mirror, like a selfie
+    x.__photo=true;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(BOOTH_PW,0);x.scale(-1,1);x.drawImage(boVid,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,BOOTH_PW,BOOTH_PH);   // a mirror, like a selfie
     img=c.toDataURL('image/jpeg',.72);if(img.length>=120000)img=c.toDataURL('image/jpeg',.5);}
   run.mine[k]=img;if(img)boSend({t:'shot',id:run.id,k,img});
   try{crTone(1800,600,.05,.05,'square');}catch(e){}
@@ -91,7 +91,7 @@ async function boCompose(run){
   cv.width=pad*2+C*PW+(C-1)*gap;cv.height=pad*2+BOOTH_N*PH+(BOOTH_N-1)*gap+foot;const x=cv.getContext('2d');
   x.fillStyle='#fffdf7';x.fillRect(0,0,cv.width,cv.height);
   for(let ci=0;ci<C;ci++)for(let k=0;k<BOOTH_N;k++){const px=pad+ci*(PW+gap),py=pad+k*(PH+gap),im=await boLoad(cols[ci].imgs[k]);
-    if(im)x.drawImage(im,px,py,PW,PH);else{x.imageSmoothingEnabled=false;x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);x.imageSmoothingEnabled=true;}}
+    if(im){x.__photo=true;x.imageSmoothingEnabled=true;x.drawImage(im,px,py,PW,PH);x.__photo=false;}else x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);}   // the camera's photo: linear; an avatar: nearest
   if(bo.bw){const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.round(p[i]*.3+p[i+1]*.59+p[i+2]*.11);p[i]=p[i+1]=p[i+2]=v;}x.putImageData(d,0,0);}
   // a little pixel heart on the first photo (Sisi took the yellow star away, 5 Dec 2026), a hard ink line around the strip
   const heart=['.##.##.','#######','#######','.#####.','..###..','...#...'];

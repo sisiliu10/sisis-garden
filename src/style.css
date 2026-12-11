@@ -9,6 +9,8 @@
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
+  canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
+  img.photo,canvas.photo,.photo img{image-rendering:auto}
   #c{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
   #c{opacity:0}#cOut{position:fixed;left:0;top:0;pointer-events:none;image-rendering:auto}
   #world{position:fixed;left:0;top:0;pointer-events:none}

@@ -27,6 +27,8 @@
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
+  canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
+  img.photo,canvas.photo,.photo img{image-rendering:auto}
   #c{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
   #c{opacity:0}#cOut{position:fixed;left:0;top:0;pointer-events:none;image-rendering:auto}
   #world{position:fixed;left:0;top:0;pointer-events:none}
@@ -2149,6 +2151,14 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 <script type="text/plain" id="gameSrc">
 (()=>{
 window.__pal=["2d2d35", "2a2430", "1d1a22", "1d1924", "ffffff", "fffdf7", "eef3f2", "cfd6da", "9f9ca2", "fde4d0", "f7d3b5", "eab892", "cf9670", "a06c48", "6e4632", "e9b9a9", "f2a03a", "cf7652", "d9483b", "8a5a36", "6b4430", "5a3420", "4a3830", "3b2a22", "f6ead2", "ffd23f", "f2d16b", "d9c4a3", "dab78c", "dfa868", "b5aa93", "caa476", "c69f72", "c99b5c", "bc966c", "b8e0a8", "8fd17c", "7dc46c", "84bc52", "82b05a", "79a852", "6f9f4a", "4f9e43", "5f9a50", "6f9474", "5c9a3c", "3c8a3a", "4a7a32", "2f7a3a", "1f5a2e", "10241a", "a8e0da", "9fc4ef", "7fb2e8", "6fa6e3", "8fa0d6", "52a3b4", "4b9bd6", "7a90c2", "4796a8", "2f7590", "c9a6e8", "6a3aa0", "1f3fa8", "221a42", "17132e", "f4a7b9", "eba3bb", "ff5fa8", "b97a8c", "c96f6f", "e8506c"];   /* Garden 72, for the checks */
+/* ================= texture filtering (Sisi, 11 Dec 2026) =================
+   Pixel art is drawn with nearest filtering, everywhere and always: a canvas forgets imageSmoothingEnabled whenever it is
+   resized, so every drawImage switches it off again. Photos (the booth's camera) opt in to linear filtering with
+   ctx.__photo=true. There are no mipmaps in a 2D canvas; a smaller copy of pixel art is nearest too. On screen every canvas
+   is enlarged with CSS image-rendering: pixelated, photos (<img> book covers, .photo) with the browser's smooth default. */
+(()=>{const P=CanvasRenderingContext2D.prototype,di=P.drawImage,cp=P.createPattern;
+  P.drawImage=function(){if(!this.__photo&&this.imageSmoothingEnabled)this.imageSmoothingEnabled=false;return di.apply(this,arguments);};
+  P.createPattern=function(){if(!this.__photo&&this.imageSmoothingEnabled)this.imageSmoothingEnabled=false;return cp.apply(this,arguments);};})();
 /* ================= config ================= */
 const CW=240, CH=352;
 // the portal build (CrazyGames, src/solo.js): you play alone, without an account; window.__plat talks to the portal
@@ -18595,7 +18605,7 @@ function boSnap(k){
   const run=bo.run;if(!run)return;let img=null;
   if(bo.stream&&boVid.videoWidth){const c=document.createElement('canvas');c.width=BOOTH_PW;c.height=BOOTH_PH;const x=c.getContext('2d');
     const vw=boVid.videoWidth,vh=boVid.videoHeight,r=BOOTH_PW/BOOTH_PH;let sw=vw,sh=vw/r;if(sh>vh){sh=vh;sw=vh*r;}
-    x.translate(BOOTH_PW,0);x.scale(-1,1);x.drawImage(boVid,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,BOOTH_PW,BOOTH_PH);   // a mirror, like a selfie
+    x.__photo=true;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(BOOTH_PW,0);x.scale(-1,1);x.drawImage(boVid,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,BOOTH_PW,BOOTH_PH);   // a mirror, like a selfie
     img=c.toDataURL('image/jpeg',.72);if(img.length>=120000)img=c.toDataURL('image/jpeg',.5);}
   run.mine[k]=img;if(img)boSend({t:'shot',id:run.id,k,img});
   try{crTone(1800,600,.05,.05,'square');}catch(e){}
@@ -18613,7 +18623,7 @@ async function boCompose(run){
   cv.width=pad*2+C*PW+(C-1)*gap;cv.height=pad*2+BOOTH_N*PH+(BOOTH_N-1)*gap+foot;const x=cv.getContext('2d');
   x.fillStyle='#fffdf7';x.fillRect(0,0,cv.width,cv.height);
   for(let ci=0;ci<C;ci++)for(let k=0;k<BOOTH_N;k++){const px=pad+ci*(PW+gap),py=pad+k*(PH+gap),im=await boLoad(cols[ci].imgs[k]);
-    if(im)x.drawImage(im,px,py,PW,PH);else{x.imageSmoothingEnabled=false;x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);x.imageSmoothingEnabled=true;}}
+    if(im){x.__photo=true;x.imageSmoothingEnabled=true;x.drawImage(im,px,py,PW,PH);x.__photo=false;}else x.drawImage(boAvatar(cols[ci].look),px,py,PW,PH);}   // the camera's photo: linear; an avatar: nearest
   if(bo.bw){const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.round(p[i]*.3+p[i+1]*.59+p[i+2]*.11);p[i]=p[i+1]=p[i+2]=v;}x.putImageData(d,0,0);}
   // a little pixel heart on the first photo (Sisi took the yellow star away, 5 Dec 2026), a hard ink line around the strip
   const heart=['.##.##.','#######','#######','.#####.','..###..','...#...'];
@@ -20829,7 +20839,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797002510"></script>
+<script src="config.js?v=1797003677"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20994,7 +21004,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 16:21';
+  const BUILD = '11.12. 16:41';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21837,7 +21847,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 16:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 16:41';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
