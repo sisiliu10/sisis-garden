@@ -55,7 +55,7 @@ function livePeers(){
   for(const p of ps){
     if(p.isMe||p.kind!=='viewer') continue;
     const q=p.presence||{}; if(typeof q.x!=='number'||typeof q.y!=='number') continue;
-    const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,600);
+    const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,WORLD_H+30);
     let gh=ghosts[p.peer]; if(!gh){ gh=ghosts[p.peer]={x:tx,y:ty,sc:q.s}; if(now-roomT0>4000){try{Sfx.join();}catch(e){}} }
     let fresh=false;if(gh.sc!==q.s){gh.sc=q.s;gh.dr=null;gh.lt0=undefined;gh.x=tx;gh.y=ty;gh.pxx=undefined;fresh=true;}
     if(typeof q._t==='number'){

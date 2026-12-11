@@ -2161,11 +2161,11 @@ const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
 const FOUNT={x:120,y:258};
-const WORLD_H=570, BED_W=46, BED_H=28;
+const WORLD_H=700, BED_W=46, BED_H=28;
 // the pond at the end of the path, with a little wooden dock to fish from
-const POND={x:120,y:530,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:496,y1:527};
-const POOL={x0:150,x1:208,y0:298,y1:334}, BOARD={x0:204,x1:230,y:316};
-const BED_SLOTS=[[30,390],[84,390],[30,436],[84,436]];
+const POND={x:120,y:660,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:626,y1:657};
+const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
+const BED_SLOTS=[[30,480],[84,480],[30,526],[84,526]];
 const FLOWERS=['peony','tulip','daisy','lavender','cornflower','marigold'];
 const FLOWER_LABEL={peony:'Peony',tulip:'Tulip',daisy:'Daisy',lavender:'Lavender',cornflower:'Cornflower',marigold:'Marigold'};
 const FLOWER_COL={peony:['#e8506c','#f4a7b9','#e8506c'],tulip:['#e8506c','#f4a7b9','#e8506c'],daisy:['#ffffff','#ffd23f','#cfd6da'],lavender:['#c9a6e8','#c9a6e8','#6a3aa0'],cornflower:['#6fa6e3','#9fc4ef','#1f3fa8'],marigold:['#f2a03a','#f2d16b','#f2a03a']};
@@ -2317,10 +2317,13 @@ const weedsOf=p=>{const d=neglectDays(p);return d<5?0:Math.min(9,2+Math.floor((d
 const fliesOf=p=>{const d=neglectDays(p);return d<9?0:Math.min(6,2+Math.floor((d-9)/2));};
 const plantTop=p=>p.bed?12:TOPS[p.kind][stageOf(p)]*scaleOf(p);
 const slotOf=p=>(p.bed?BED_SLOTS:SLOTS)[p.slot]||SLOTS[0];
+// the garden grew 130 px taller (Sisi, 11 Dec 2026: "the whole garden looks crowded"): from the hedge down everything moved
+// 90 px, the pond 130. Beds placed before that kept their old y (376..436): read them 90 px lower.
+const bedY=y=>y<=440?y+90:y;
 const posOf=p=>{
   if(!p.pos) return slotOf(p);
   const m=p.bed?BED_W/2+4:30, lo=-OX+m, hi=p.bed?88:CW+OX-m, cx=clamp(p.pos.x,lo,hi);
-  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,436):p.pos.y];   // beds stay above the vegetable patch (and its fence)
+  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(bedY(p.pos.y),526):p.pos.y];   // beds stay above the vegetable patch
   // placed on a wider screen, out of view here: fall back to its own spot when that is free
   const sl=slotOf(p), free=!(p.bed?skills():projects()).some(q=>{if(q===p)return false;
     const qp=q.pos&&q.pos.x>=lo&&q.pos.x<=hi?[q.pos.x,q.pos.y]:slotOf(q);
@@ -2647,7 +2650,7 @@ function drawBGIn(){
   for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
   if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#d9483b','#6fa6e3','#ffffff','#ffffff','#ffd23f'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
-  const fy=OY+356, px0=OX+113, pe=OY+DOCK.y0+2;
+  const fy=OY+446, px0=OX+113, pe=OY+DOCK.y0+2;
   R(px0,fy,14,pe-fy,'#dab78c');R(px0,fy,1,pe-fy,'#caa476');R(px0+13,fy,1,pe-fy,'#caa476');
   for(let i=0;i<(pe-fy)/5;i++){R(px0+2+Math.floor(r()*10),fy+Math.floor(r()*(pe-fy-2)),2,1,'#c69f72');}
   drawPondBG(r);
@@ -4646,7 +4649,7 @@ window.__treeWig=()=>thWig;
    friends see you walking and swinging. Team brief: docs/TEAM.md. */
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
-const WD_GATE={get x(){return Math.round(CW+OX-16);},y:508};   // below the vegetable garden's fence (11 Dec 2026)
+const WD_GATE={get x(){return Math.round(CW+OX-16);},y:612};   // below the vegetable garden (11 Dec 2026), moved down with it when the garden grew
 const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
@@ -5261,7 +5264,7 @@ function renderForest(t){
 }
 
 /* ---------- in the garden: the forest edge along the right side, a gap where the path goes in ---------- */
-const WD_EDGE=[[15,428,11],[19,446,12],[14,464,11],[18,478,9],[16,520,12],[12,536,10],[18,552,12],[14,568,10]];   // mostly past the edge: the forest goes on beyond it
+const WD_EDGE=[[15,518,11],[19,536,12],[14,554,11],[18,572,9],[16,596,12],[14,632,11],[16,650,12],[12,666,10],[18,682,12],[14,698,10]];   // mostly past the edge: the forest goes on beyond it
 function wdEdgeTree(tx,ty,r,night){drawFir(tx,ty,r*3+4,tx*7+ty,Math.round(night*4));}
 // the drawings for the garden's y-sorted list: each tree on its own, plus the path and the sign
 function wdGateList(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#221a42',night*.5),L=[];
@@ -9008,7 +9011,7 @@ function livePeers(){
   for(const p of ps){
     if(p.isMe||p.kind!=='viewer') continue;
     const q=p.presence||{}; if(typeof q.x!=='number'||typeof q.y!=='number') continue;
-    const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,600);
+    const inside=q.s==='h'||q.s==='i'||q.s==='t'||q.s==='r', cx=x=>inside?clamp(x,-200,400):clamp(x,-OX+14,CW+OX-14), tx=cx(q.x), ty=clamp(q.y,0,WORLD_H+30);
     let gh=ghosts[p.peer]; if(!gh){ gh=ghosts[p.peer]={x:tx,y:ty,sc:q.s}; if(now-roomT0>4000){try{Sfx.join();}catch(e){}} }
     let fresh=false;if(gh.sc!==q.s){gh.sc=q.s;gh.dr=null;gh.lt0=undefined;gh.x=tx;gh.y=ty;gh.pxx=undefined;fresh=true;}
     if(typeof q._t==='number'){
@@ -9074,7 +9077,7 @@ function placeLabels(){Object.values(labels).forEach(el=>{el.style.left=snapPx(e
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabels());
 function layoutWorldUI(){
   document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
-  const sy=snapPx((OY+344)*S);
+  const sy=snapPx((OY+434)*S);
 
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
   rebuildLabels(); placeDialog();
@@ -9236,7 +9239,7 @@ document.getElementById('moveCancel').onclick=()=>endMove();
 function endMove(){moving=null;moveHover=null;moveBar.hidden=true;lastActive=undefined;}
 function canPlace(p,x,y){
   if(p.bed){
-    if(y<376||y>436||x<-OX+BED_W/2+2||x>88) return false;   // below 436 is the vegetable patch (its fence and sign)
+    if(y<466||y>526||x<-OX+BED_W/2+2||x>88) return false;   // below 526 is the washing line
     if(Math.abs(x-120)<BED_W/2+9) return false;
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }
@@ -11174,7 +11177,7 @@ function blocked(x,y){
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>46&&x<86&&y<159&&!(x>55&&x<65)) return true;
-  if(y>349&&y<362&&(x<105||x>135)) return true;
+  if(y>439&&y<452&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
@@ -11604,7 +11607,7 @@ const bJump=document.getElementById('bJump');
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
 window.__toLower=()=>bJump.onclick();
-bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?374:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
+bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?464:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
 function enterGarden(){
   slide=null;pendSlide=false;
   riding=false;pendRide=false;
@@ -14565,7 +14568,7 @@ function drawSlide(t){
 // One seat at each end. Whoever's end is on the ground pushes off (tap the seesaw, or space) and the other end comes
 // down, so two people take turns. Alone you just bounce up and land again. Nobody owns the plank: everyone runs the
 // same little simulation from the riders' pushes, which travel in presence as ws:[seat, pushes, end that is down].
-const WS={x:56,y:502,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
+const WS={x:56,y:388,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
 const WS_MAX=Math.asin(WS.h/WS.L);              // tilt at which an end touches the grass
 let wsTaps=[],wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
 const wsSide=i=>i?1:-1;                          // seat 0 is the left end (down = negative tilt), seat 1 the right
@@ -14671,7 +14674,7 @@ window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);win
 
 /* ================= clotheslines = to-do list ================= */
 const GD={"G":[{"r":["...ooooooooo...",".ooaaaxxxaaaoo.","oahaaaaxaaaaaao","oaaaaaaaaaaaaao","oabaaaaaaaaabao",".oooxxxxxxxooo.","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...obbbbbbbo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oxxkxxxkxxo","oahaaaaaaao","oahaabaaabo","oahaaoaaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","owwwo.owwwo","ooooo.ooooo"],"p":[2,8]},{"r":["oooo...oooo..","oxxo...oxxo..","owwo...owwo..","oxxo...oxxo..","oaao...oaao..","ohao...ohao..","oaaoo..oaaoo.","oaaaxo.oaaaxo","obbbxo.obbbxo",".oooo...oooo."],"p":[1,8]},{"r":["...oo...oo...","..oaao.oaao..","..oaaoooaao..","..oaaaaaaao..","..ohaaaaaao..","...oxxxxxo...","..oaaaaaaao..",".oahaaaaaaao.",".oaaaawaaaao.","oahaaaaaaaaao","oaawaaaaawaao","oaaaaaaaaaaao","obbbbbbbbbbbo","ooooooooooooo"],"p":[3,9]},{"r":[".....ooooo.....","....obbbbbo....","..ooobbbbbooo..",".oaaaowbwoaaao.","oaahaawawaaaaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoabbbbbaoaao","oaaoabaaabaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...ooooooooo..."],"p":[6,8]},{"r":["ooooooooooooo","oxxxxxwxxxxxo","oahaaawaaaaao","oaawaaaaawaao","oahaaaoaaaabo","oaawao.oawabo","oahaao.oaaabo","obbbbo.obbbbo","oooooo.oooooo"],"p":[2,10]},{"r":[".ooooooo.","oaaaaaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oaaaobbbo","oxxxowowo","oahao....","oaaao....","oxxxo....","obbbo....","owowo...."],"p":[4]},{"r":["....ooooooo....","..oooxxxxxooo..",".oaaaaaaaaaaao.","oaahaaaaaaaaaao","oaaowxwxwxwoaao","oaaoxwxwxwxoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...oxxxxxxxo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oaaaaaaaaao","oxxxxxxxxxo","oahaaaaaaao","oahaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oxxxxxxxxxo","oaaaaaaaaao","oxxxxxxxxxo","obbbbbbbbbo","owowowowowo"],"p":[2,8]},{"r":["....ooo....","...owwwo...","...owwwo...","..ooooooo..",".oaahaaaao.","oaahaaaaaao","oaaaaaaaaao","oxwxwxwxwxo","oxxxxxxxxxo","oxbxbxbxbxo",".ooooooooo."],"p":[5]}],"COL":[["#f4a7b9","#f6ead2"],["#6fa6e3","#f2d16b"],["#f2d16b","#d9483b"],["#b8e0a8","#f6ead2"],["#c9a6e8","#6a3aa0"],["#f6ead2","#e8506c"],["#cf7652","#f6ead2"],["#a8e0da","#4b9bd6"]],"BASKET":["..oooooooo..",".owwxxwwaao.","oooooooooooo","okbkbkbkbkbo","obkbkbkbkbko","okbkbkbkbkbo",".obkbkbkbko.","..oooooooo.."]};
-const CLN={x0:14,x1:90,rows:[474,372],h:23,per:5,max:10,bx:100,by:462};   // down left since 11 Dec 2026 (the vegetable garden took its place); the second line hangs in front of the hedge
+const CLN={x0:14,x1:90,rows:[564,462],h:23,per:5,max:10,bx:100,by:552};   // down left since 11 Dec 2026 (the vegetable garden took its place); the second line hangs in front of the hedge
 const tdKind=td=>Number.isInteger(td.k)?td.k%GD.G.length:(hashStr(td.id||td.text)>>>0)%GD.G.length;
 const tdCi=td=>Number.isInteger(td.c)?td.c%GD.COL.length:(hashStr(td.id||td.text)>>>3)%GD.COL.length;
 const todosOf=()=>{const v=V();return v&&Array.isArray(v.todos)?v.todos:[];};
@@ -14765,13 +14768,13 @@ const duckImg={'1':[duckSprite(false,1),duckSprite(true,1)],'-1':[duckSprite(fal
 // Then the fish fights: tap again and again to reel it in before time runs out. The rarer the fish, the more taps in
 // the same few seconds (Sisi: "je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch").
 // caught fish go into the aquarium in your cottage (stored per person, visitors can look but not change it)
-const FSPOT={x:120,y:524};
+const FSPOT={x:120,y:654};
 function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.ry+m*.6);return a*a+b*b<1;}
 function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
 function onPondTap(x,y){return inPond(x,y,4)||onDock(x,y);}
 // your catch lives in a little wooden bucket next to the dock: tap it to see all your fish
-const BUCKET={x:146,y:506};
+const BUCKET={x:146,y:636};
 function bucketAt(x,y){return Math.abs(x-BUCKET.x)<7&&y>BUCKET.y-12&&y<BUCKET.y+3;}
 function bucketBlocked(x,y){return Math.abs(x-BUCKET.x)<5&&Math.abs(y-BUCKET.y)<3;}
 function drawBucket(t){const x=BUCKET.x,y=BUCKET.y,n=FISH.filter(f=>inBucket(tankFish(),f.id)).length;
@@ -15099,7 +15102,7 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:100,y:498};
+const GRILL={x:100,y:628};
 function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
 let grilling=null;
@@ -15336,9 +15339,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[218,552],bird:[12,334],flam:[176,542],gnome:[64,562],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[218,682],bird:[12,334],flam:[176,672],gnome:[64,692],arch:[120,446],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[218,552],[30,556],[218,526]],bird:[[12,334],[104,566],[232,566]],flam:[[176,542],[66,538],[148,548]],gnome:[[64,562],[8,548],[236,540]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
+const DECO_SPOTS={bench:[[218,682],[30,686],[218,656]],bird:[[12,334],[104,694],[232,694]],flam:[[176,672],[66,668],[148,678]],gnome:[[64,692],[8,678],[236,670]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
@@ -15349,7 +15352,7 @@ function decoBlocked(x,y){
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<22&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
   if(hereOwns('gun')&&Math.abs(x-GUN_AT[0])<8&&y>GUN_AT[1]-4&&y<GUN_AT[1]+1)return true;
   if(hereOwns('fire')){if(Math.hypot((x-FIRE.x)/10,(y-FIRE.y+1)/4)<1)return true;if(FIRE_SEATS.some(([sx,sy])=>Math.abs(x-sx)<8&&y>sy-5&&y<sy))return true;}
-  if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
+  if(hereOwns('lant')){for(const ly of [470,518,566])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
 }
 function drawBench(x,y){R(x-10,y-9,20,3,'#8a5a36');R(x-10,y-9,20,1,'#cf9670');R(x-11,y-5,22,3,'#a06c48');R(x-11,y-5,22,1,'#dfa868');R(x-9,y-2,2,3,'#6b4430');R(x+7,y-2,2,3,'#6b4430');R(x-9,y-6,1,1,'#6b4430');R(x+8,y-6,1,1,'#6b4430');R(x-10,y-10,1,4,'#6b4430');R(x+9,y-10,1,4,'#6b4430');}
@@ -15434,7 +15437,7 @@ function drawGnome(x,y,k){   // k: which copy; the 2nd and 3rd wear other hat co
 function decoItems(t){
   const L=[],night=skyState().night>.3;
   decoSpots('bench').forEach(([x,y])=>L.push({y,d:()=>drawBench(x,y)}));
-  if(hereOwns('lant'))[380,428,476].forEach(ly=>[108,132].forEach(lx=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)})));
+  if(hereOwns('lant'))[470,518,566].forEach(ly=>[108,132].forEach(lx=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)})));
   if(hereOwns('arch')){const [x,y]=DECO_AT.arch;L.push({y:y-1,d:()=>drawArch(x,y,false)});L.push({y:y+30,d:()=>drawArch(x,y,true)});}
   decoSpots('bird').forEach(([x,y],k)=>L.push({y,d:()=>drawBird(x,y,t+k*1.7)}));
   decoSpots('flam').forEach(([x,y],k)=>L.push({y,d:()=>drawFlamingo(x,y,t+k*2.3)}));
@@ -15954,7 +15957,7 @@ window.__carSpot=()=>window.__garden(DECO_AT.car[0],DECO_AT.car[1]-6);window.__d
 // to put it back. Friends see you holding it and see the bubbles too.
 // Campfire: two logs to sit on. Tap the fire: you sit down and hold a marshmallow over the flames. It turns golden,
 // then brown, then burns. Tap the fire, yourself or space to eat it; tap anywhere else to get up.
-const GUN_AT=[14,526], FIRE={x:74,y:236};
+const GUN_AT=[14,656], FIRE={x:74,y:236};
 let gun=null,pendGun=false,gunKey='',gunBursts=0,bubs=[];
 let fireSeat=null,pendFire=null,mallow={t:0};
 
@@ -16239,21 +16242,21 @@ function zooPick(list,r){const n=list.length,o=Math.floor(r*n);for(let i=0;i<n;i
 function zooNear(list,r,offs){const n=list.length;for(let i=0;i<n;i++){const [px,py]=posOf(list[(Math.floor(r*n)+i)%n]);for(const [dx,dy] of offs)if(zooFree(px+dx,py+dy))return [px+dx,py+dy];}return null;}
 // where each animal turns up (x,y = where its feet are)
 const ZOO_SPOT={
-  sparrow:r=>zooPick([[150,206],[34,214],[100,364],[214,240],[62,300]],r),
-  robin:r=>zooPick([[154,264],[96,374],[222,352],[30,250]],r),
-  duck:r=>[80+Math.round(r*16),532],
+  sparrow:r=>zooPick([[150,206],[34,214],[100,454],[214,240],[62,300]],r),
+  robin:r=>zooPick([[154,264],[96,464],[222,442],[30,250]],r),
+  duck:r=>[80+Math.round(r*16),662],
   squirrel:r=>zooPick([[146,151],[228,155],[8,157],[112,150]],r),
   butterfly:r=>{const S=skills();if(!S.length)return null;const [bx,by]=posOf(S[Math.floor(r*S.length)]);return [bx,by];},
   rabbit:r=>zooNear(projects(),r,[[18,-5],[-18,-5],[20,2]])||zooPick([[200,300],[40,320]],r),
   finch:()=>{const s=DECO_SPOTS.bird[0];return [s[0]+9,s[1]+2];},
-  frog:r=>r<.5?[60,512]:[184,512],
-  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[60,566]],r),
+  frog:r=>r<.5?[60,642]:[184,642],
+  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[60,690]],r),
   hedgehog:()=>[COMP.x+25,COMP.y+9],
-  owl:r=>[[108,428],[132,380],[132,476]][Math.floor(r*3)],   // on top of a lantern
+  owl:r=>[[108,518],[132,470],[132,566]][Math.floor(r*3)],   // on top of a lantern
   fox:()=>[FIRE.x+2,FIRE.y+13],
-  heron:()=>[158,516],
-  deer:()=>[94,372],
-  mole:r=>zooPick([[66,302],[24,330],[58,448],[96,318],[150,452]],r),
+  heron:()=>[158,646],
+  deer:()=>[94,462],
+  mole:r=>zooPick([[66,302],[24,330],[58,538],[96,318],[150,542]],r),
 };
 function zooPresent(now){
   if(window.__zooForce)return window.__zooForce.map(zooA).filter(Boolean);
@@ -16927,11 +16930,11 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a)return;const h=a.length,w=a[
    (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
-const VBW=64,VBH=31,VBEDS=[{x0:140,y0:368},{x0:140,y0:407},{x0:140,y0:446}],VBED_COST=[0,60,150];
+const VBW=64,VBH=31,VBEDS=[{x0:140,y0:458},{x0:140,y0:497},{x0:140,y0:536}],VBED_COST=[0,60,150];
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
-const VZONE={x0:136,y0:364,x1:228,y1:488},VLANES=[[397,409],[436,448],[475,487]];   // the fence on the path side opens at each lane
-const VGATE={y0:397,y1:409};
-const VCRATE={x:216,y:405},VSCARE={x:216,y:386};
+const VZONE={x0:136,y0:454,x1:228,y1:578},VLANES=[[487,499],[526,538],[565,577]];   // the fence on the path side opens at each lane
+const VGATE={y0:487,y1:499};
+const VCRATE={x:216,y:495},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -17088,7 +17091,7 @@ function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
-const VBUSH={x:216,y:447};   // in the vegetable garden's corner since 11 Dec 2026
+const VBUSH={x:216,y:537};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
 const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;
@@ -17265,7 +17268,7 @@ function lwHere(){
 
 /* ---- where grass grows: the open lawn, not paths, water, the pool deck, beds, the patch or things that stand there ---- */
 function lwGrows(x,y){
-  if(x>111&&x<129&&y>350)return false;                                       // the path down to the dock
+  if(x>111&&x<129&&y>440)return false;                                       // the path down to the dock
   if(x>POOL.x0-9&&x<POOL.x1+9&&y>POOL.y0-9&&y<POOL.y1+9)return false;        // the pool and its deck
   if(x>=VPATCH.x0-2&&x<=VPATCH.x1+2&&y>=VPATCH.y0-2&&y<=VPATCH.y1+3)return false;   // the vegetable patch
   if(Math.hypot((x-POND.x)/(POND.rx+4),(y-POND.y)/(POND.ry+4))<1)return false;
@@ -20721,7 +20724,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796998511"></script>
+<script src="config.js?v=1797000649"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20886,7 +20889,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 15:15';
+  const BUILD = '11.12. 15:50';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21709,7 +21712,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 15:15';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 15:50';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

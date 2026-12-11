@@ -1820,3 +1820,15 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   the lawn like the flower beds now: no low hedge round it (Sisi chose "ganz offen" over "mit Hecke" from a side-by-side),
   the watering can and the carrot sign are gone, the next bed's lot is only four short pegs and its price sign (no dotted
   string). Scarecrow, crate and berry bush stay. VZONE still keeps wild patches out; VLANES/VGATE are unused now.
+
+## 11 Dec 2026, 16:00: a taller garden with zones
+- Sisi: "the whole garden looks pretty crowded"; nothing goes, arrange it better; yes to a taller garden. WORLD_H 570 -> 700.
+  Zones top to bottom: home, her plants round the fountain (the pool left them), a play lawn (pool right, seesaw left),
+  the hedge (356 -> 446), flower beds and washing line left, vegetable garden right (+90), pond, jetty, grill, bucket,
+  bench, flamingo, gnome, reeds, the forest gate and its edge trees (+130). Zoo spots, lanterns, deco spots, peers' y
+  clamp, the skills jump, the "My skills" sign moved with them. Old bed positions are read 90 px lower (`bedY`).
+- Vera: fix (a dead lawn band under the fountain, the scarecrow's hat on the hedge, the board near the edge), then ship;
+  the play lawn went up 18-36 px, the scarecrow to the veg garden's lower right corner, the board is 6 px shorter. Her
+  washing-line note was skipped: in Sisi's garden her flower bed stands there. Later: the first-round tip covers the gate.
+- Tests: fishing taps the pond at its new place, the seesaw's "tap the grass" spot moved. A pool further left blocked the
+  first round's walk to the bed (the straight way down passes x 140): keep the pool's left edge at 150.

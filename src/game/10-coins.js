@@ -108,9 +108,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[218,552],bird:[12,334],flam:[176,542],gnome:[64,562],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[218,682],bird:[12,334],flam:[176,672],gnome:[64,692],arch:[120,446],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[218,552],[30,556],[218,526]],bird:[[12,334],[104,566],[232,566]],flam:[[176,542],[66,538],[148,548]],gnome:[[64,562],[8,548],[236,540]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
+const DECO_SPOTS={bench:[[218,682],[30,686],[218,656]],bird:[[12,334],[104,694],[232,694]],flam:[[176,672],[66,668],[148,678]],gnome:[[64,692],[8,678],[236,670]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
@@ -121,7 +121,7 @@ function decoBlocked(x,y){
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<22&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
   if(hereOwns('gun')&&Math.abs(x-GUN_AT[0])<8&&y>GUN_AT[1]-4&&y<GUN_AT[1]+1)return true;
   if(hereOwns('fire')){if(Math.hypot((x-FIRE.x)/10,(y-FIRE.y+1)/4)<1)return true;if(FIRE_SEATS.some(([sx,sy])=>Math.abs(x-sx)<8&&y>sy-5&&y<sy))return true;}
-  if(hereOwns('lant')){for(const ly of [380,428,476])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
+  if(hereOwns('lant')){for(const ly of [470,518,566])for(const lx of [108,132])if(Math.abs(x-lx)<3&&Math.abs(y-ly)<3)return true;}
   return false;
 }
 function drawBench(x,y){R(x-10,y-9,20,3,'#a8714a');R(x-10,y-9,20,1,'#c99260');R(x-11,y-5,22,3,'#b07a4a');R(x-11,y-5,22,1,'#d39a5e');R(x-9,y-2,2,3,'#6a4228');R(x+7,y-2,2,3,'#6a4228');R(x-9,y-6,1,1,'#6a4228');R(x+8,y-6,1,1,'#6a4228');R(x-10,y-10,1,4,'#6a4228');R(x+9,y-10,1,4,'#6a4228');}
@@ -206,7 +206,7 @@ function drawGnome(x,y,k){   // k: which copy; the 2nd and 3rd wear other hat co
 function decoItems(t){
   const L=[],night=skyState().night>.3;
   decoSpots('bench').forEach(([x,y])=>L.push({y,d:()=>drawBench(x,y)}));
-  if(hereOwns('lant'))[380,428,476].forEach(ly=>[108,132].forEach(lx=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)})));
+  if(hereOwns('lant'))[470,518,566].forEach(ly=>[108,132].forEach(lx=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)})));
   if(hereOwns('arch')){const [x,y]=DECO_AT.arch;L.push({y:y-1,d:()=>drawArch(x,y,false)});L.push({y:y+30,d:()=>drawArch(x,y,true)});}
   decoSpots('bird').forEach(([x,y],k)=>L.push({y,d:()=>drawBird(x,y,t+k*1.7)}));
   decoSpots('flam').forEach(([x,y],k)=>L.push({y,d:()=>drawFlamingo(x,y,t+k*2.3)}));

@@ -3,13 +3,13 @@
 // Then the fish fights: tap again and again to reel it in before time runs out. The rarer the fish, the more taps in
 // the same few seconds (Sisi: "je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch").
 // caught fish go into the aquarium in your cottage (stored per person, visitors can look but not change it)
-const FSPOT={x:120,y:524};
+const FSPOT={x:120,y:654};
 function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.ry+m*.6);return a*a+b*b<1;}
 function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
 function onPondTap(x,y){return inPond(x,y,4)||onDock(x,y);}
 // your catch lives in a little wooden bucket next to the dock: tap it to see all your fish
-const BUCKET={x:146,y:506};
+const BUCKET={x:146,y:636};
 function bucketAt(x,y){return Math.abs(x-BUCKET.x)<7&&y>BUCKET.y-12&&y<BUCKET.y+3;}
 function bucketBlocked(x,y){return Math.abs(x-BUCKET.x)<5&&Math.abs(y-BUCKET.y)<3;}
 function drawBucket(t){const x=BUCKET.x,y=BUCKET.y,n=FISH.filter(f=>inBucket(tankFish(),f.id)).length;
@@ -337,7 +337,7 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:100,y:498};
+const GRILL={x:100,y:628};
 function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
 let grilling=null;

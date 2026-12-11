@@ -4,7 +4,7 @@
 // to put it back. Friends see you holding it and see the bubbles too.
 // Campfire: two logs to sit on. Tap the fire: you sit down and hold a marshmallow over the flames. It turns golden,
 // then brown, then burns. Tap the fire, yourself or space to eat it; tap anywhere else to get up.
-const GUN_AT=[14,526], FIRE={x:74,y:236};
+const GUN_AT=[14,656], FIRE={x:74,y:236};
 let gun=null,pendGun=false,gunKey='',gunBursts=0,bubs=[];
 let fireSeat=null,pendFire=null,mallow={t:0};
 

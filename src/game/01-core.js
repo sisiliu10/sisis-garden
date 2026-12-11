@@ -11,11 +11,11 @@ const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
 const FOUNT={x:120,y:258};
-const WORLD_H=570, BED_W=46, BED_H=28;
+const WORLD_H=700, BED_W=46, BED_H=28;
 // the pond at the end of the path, with a little wooden dock to fish from
-const POND={x:120,y:530,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:496,y1:527};
-const POOL={x0:150,x1:208,y0:298,y1:334}, BOARD={x0:204,x1:230,y:316};
-const BED_SLOTS=[[30,390],[84,390],[30,436],[84,436]];
+const POND={x:120,y:660,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:626,y1:657};
+const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
+const BED_SLOTS=[[30,480],[84,480],[30,526],[84,526]];
 const FLOWERS=['peony','tulip','daisy','lavender','cornflower','marigold'];
 const FLOWER_LABEL={peony:'Peony',tulip:'Tulip',daisy:'Daisy',lavender:'Lavender',cornflower:'Cornflower',marigold:'Marigold'};
 const FLOWER_COL={peony:['#f2779a','#ffd0dc','#c94a6e'],tulip:['#e8435a','#ff9aa8','#b02a3e'],daisy:['#ffffff','#f2c94c','#d9d9d9'],lavender:['#9b7bd6','#c7b1f0','#6f52a8'],cornflower:['#4f7fe0','#a9c3ff','#2f56a8'],marigold:['#f39a1e','#ffd06a','#c46a0c']};
@@ -167,10 +167,13 @@ const weedsOf=p=>{const d=neglectDays(p);return d<5?0:Math.min(9,2+Math.floor((d
 const fliesOf=p=>{const d=neglectDays(p);return d<9?0:Math.min(6,2+Math.floor((d-9)/2));};
 const plantTop=p=>p.bed?12:TOPS[p.kind][stageOf(p)]*scaleOf(p);
 const slotOf=p=>(p.bed?BED_SLOTS:SLOTS)[p.slot]||SLOTS[0];
+// the garden grew 130 px taller (Sisi, 11 Dec 2026: "the whole garden looks crowded"): from the hedge down everything moved
+// 90 px, the pond 130. Beds placed before that kept their old y (376..436): read them 90 px lower.
+const bedY=y=>y<=440?y+90:y;
 const posOf=p=>{
   if(!p.pos) return slotOf(p);
   const m=p.bed?BED_W/2+4:30, lo=-OX+m, hi=p.bed?88:CW+OX-m, cx=clamp(p.pos.x,lo,hi);
-  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(p.pos.y,436):p.pos.y];   // beds stay above the vegetable patch (and its fence)
+  if(Math.abs(cx-p.pos.x)<=16) return [cx,p.bed?Math.min(bedY(p.pos.y),526):p.pos.y];   // beds stay above the vegetable patch
   // placed on a wider screen, out of view here: fall back to its own spot when that is free
   const sl=slotOf(p), free=!(p.bed?skills():projects()).some(q=>{if(q===p)return false;
     const qp=q.pos&&q.pos.x>=lo&&q.pos.x<=hi?[q.pos.x,q.pos.y]:slotOf(q);

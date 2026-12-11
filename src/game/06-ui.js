@@ -19,7 +19,7 @@ function placeLabels(){Object.values(labels).forEach(el=>{el.style.left=snapPx(e
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabels());
 function layoutWorldUI(){
   document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
-  const sy=snapPx((OY+344)*S);
+  const sy=snapPx((OY+434)*S);
 
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
   rebuildLabels(); placeDialog();
@@ -181,7 +181,7 @@ document.getElementById('moveCancel').onclick=()=>endMove();
 function endMove(){moving=null;moveHover=null;moveBar.hidden=true;lastActive=undefined;}
 function canPlace(p,x,y){
   if(p.bed){
-    if(y<376||y>436||x<-OX+BED_W/2+2||x>88) return false;   // below 436 is the vegetable patch (its fence and sign)
+    if(y<466||y>526||x<-OX+BED_W/2+2||x>88) return false;   // below 526 is the washing line
     if(Math.abs(x-120)<BED_W/2+9) return false;
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }

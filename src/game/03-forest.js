@@ -12,7 +12,7 @@
    friends see you walking and swinging. Team brief: docs/TEAM.md. */
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
-const WD_GATE={get x(){return Math.round(CW+OX-16);},y:508};   // below the vegetable garden's fence (11 Dec 2026)
+const WD_GATE={get x(){return Math.round(CW+OX-16);},y:612};   // below the vegetable garden (11 Dec 2026), moved down with it when the garden grew
 const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
@@ -627,7 +627,7 @@ function renderForest(t){
 }
 
 /* ---------- in the garden: the forest edge along the right side, a gap where the path goes in ---------- */
-const WD_EDGE=[[15,428,11],[19,446,12],[14,464,11],[18,478,9],[16,520,12],[12,536,10],[18,552,12],[14,568,10]];   // mostly past the edge: the forest goes on beyond it
+const WD_EDGE=[[15,518,11],[19,536,12],[14,554,11],[18,572,9],[16,596,12],[14,632,11],[16,650,12],[12,666,10],[18,682,12],[14,698,10]];   // mostly past the edge: the forest goes on beyond it
 function wdEdgeTree(tx,ty,r,night){drawFir(tx,ty,r*3+4,tx*7+ty,Math.round(night*4));}
 // the drawings for the garden's y-sorted list: each tree on its own, plus the path and the sign
 function wdGateList(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#16214a',night*.5),L=[];

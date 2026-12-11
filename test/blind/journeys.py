@@ -619,7 +619,7 @@ def seesaw(pw, chk, device):
         chk("a tap on the seesaw pushes off: the end goes up", a0 is not None and a1 is not None and abs(a1 - a0) > .1, f"{a0} -> {a1}")
         pg.wait_for_timeout(1500)
         chk("alone, the end comes down again", abs(pg.evaluate("()=>window.__ws().a") - a0) < .05)
-        c.point(*tuple(pg.evaluate("()=>window.__garden(40,470)"))); pg.wait_for_timeout(800)
+        c.point(*tuple(pg.evaluate("()=>window.__garden(112,378)"))); pg.wait_for_timeout(800)
         chk("a tap on the grass gets you off", pg.evaluate("()=>window.__ws()") is None)
     finally:
         c.close()
@@ -704,7 +704,7 @@ def fishing(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
-        c.point(*tuple(pg.evaluate("()=>window.__garden(150,532)")))
+        c.point(*tuple(pg.evaluate("()=>window.__garden(150,662)")))
         bit = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__fishPh()") == "bite", 20000)
         chk("walk onto the dock, cast, and a fish bites", bit)
         if not bit: return

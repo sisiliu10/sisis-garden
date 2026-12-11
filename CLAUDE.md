@@ -113,6 +113,11 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
+- Garden layout (Sisi, 11 Dec 2026: "the whole garden looks crowded", nothing removed, arrange better): WORLD_H 700 (was 570),
+  zones top to bottom: home (cottage, mailbox, compost, slide), the project plants round the fountain (no pool there any more),
+  the play lawn (pool `POOL` right at y 354, seesaw `WS` left), the hedge with the gate (y 446), then flower beds and the
+  washing line left and the vegetable garden right, the pond with jetty, grill and bucket at the bottom. Everything from
+  the hedge down moved 90 px, the pond group 130. Beds placed before keep their old y in the data: `bedY()` reads y<=440 90 px lower.
 - Vegetable garden (since 11 Dec 2026, Sisi: "to the front"): fenced, right of the hedge gate (`VZONE`), up to 3 beds of 6 plots
   (`VBEDS`, `n` beds built, the next costs 60 then 150), open on the lawn (no hedge or fence: Sisi, 11 Dec "too squeezed"), scarecrow, crate and berry bush on the right, "3 ripe" beside the coins (`#ripe`). The
   washing line and the seesaw moved down left. History of the first patch below.

@@ -69,11 +69,11 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a)return;const h=a.length,w=a[
    (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
-const VBW=64,VBH=31,VBEDS=[{x0:140,y0:368},{x0:140,y0:407},{x0:140,y0:446}],VBED_COST=[0,60,150];
+const VBW=64,VBH=31,VBEDS=[{x0:140,y0:458},{x0:140,y0:497},{x0:140,y0:536}],VBED_COST=[0,60,150];
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
-const VZONE={x0:136,y0:364,x1:228,y1:488},VLANES=[[397,409],[436,448],[475,487]];   // the fence on the path side opens at each lane
-const VGATE={y0:397,y1:409};
-const VCRATE={x:216,y:405},VSCARE={x:216,y:386};
+const VZONE={x0:136,y0:454,x1:228,y1:578},VLANES=[[487,499],[526,538],[565,577]];   // the fence on the path side opens at each lane
+const VGATE={y0:487,y1:499};
+const VCRATE={x:216,y:495},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -230,7 +230,7 @@ function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
-const VBUSH={x:216,y:447};   // in the vegetable garden's corner since 11 Dec 2026
+const VBUSH={x:216,y:537};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
 const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;

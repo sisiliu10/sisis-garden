@@ -76,7 +76,7 @@ function lwHere(){
 
 /* ---- where grass grows: the open lawn, not paths, water, the pool deck, beds, the patch or things that stand there ---- */
 function lwGrows(x,y){
-  if(x>111&&x<129&&y>350)return false;                                       // the path down to the dock
+  if(x>111&&x<129&&y>440)return false;                                       // the path down to the dock
   if(x>POOL.x0-9&&x<POOL.x1+9&&y>POOL.y0-9&&y<POOL.y1+9)return false;        // the pool and its deck
   if(x>=VPATCH.x0-2&&x<=VPATCH.x1+2&&y>=VPATCH.y0-2&&y<=VPATCH.y1+3)return false;   // the vegetable patch
   if(Math.hypot((x-POND.x)/(POND.rx+4),(y-POND.y)/(POND.ry+4))<1)return false;
