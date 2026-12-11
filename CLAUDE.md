@@ -114,7 +114,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.
 - Vegetable garden (since 11 Dec 2026, Sisi: "to the front"): fenced, right of the hedge gate (`VZONE`), up to 3 beds of 6 plots
-  (`VBEDS`, `n` beds built, the next costs 60 then 150), props inside on the right, "3 ripe" beside the coins (`#ripe`). The
+  (`VBEDS`, `n` beds built, the next costs 60 then 150), edged by a low box hedge (no picket fence: Sisi), props inside on the right, "3 ripe" beside the coins (`#ripe`). The
   washing line and the seesaw moved down left. History of the first patch below.
 - Vegetable patch (`10-veg.js`, Sisi 6 Dec 2026): six plots in the lower-left garden (VPLOTS, below the skill beds, which
   can't go below y 436 any more) in one raised wooden bed (no fence, Sisi; keep a way open between the bed and the

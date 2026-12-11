@@ -1798,3 +1798,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - `test/shots.py` has a new place `cafeterr` (the avatar on the terrace, the view down there).
 - Vera: fix (lawn specks, joints poking below the kerb, a lone rose), then ship. Later: a slightly darker green strip under the
   kerb (the house's shadow plus the yard) reads like a second ledge.
+
+## 11 Dec 2026, 14:30: a low hedge instead of the picket fence
+- Sisi: "Zaun sieht hässlich aus". The vegetable garden is now edged by a low clipped box hedge in the big hedge's greens
+  (`vgHedgeSide`, `vgFenceBottom`), open on the path side at each lane; snow on top in winter. Walking rules unchanged.

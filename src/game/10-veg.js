@@ -156,15 +156,23 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VSIGN.y,d:drawVegSign},{y:VBUSH.y,d:()=>drawVegBush(t)},
     {y:VCAN.y,d:vgDrawCan},{y:VSCARE.y,d:()=>vgDrawScare(t)},{y:VZONE.y1,d:vgFenceBottom}];
-  for(let y=VZONE.y0+6;y<=VZONE.y1;y+=6){if(!vgInLane(y))L.push({y,d:()=>vgFencePost(VZONE.x0,y)});L.push({y,d:()=>vgFencePost(VZONE.x1,y)});}
+  vgHedgeRuns().forEach(([x,ya,yb])=>L.push({y:yb,d:()=>vgHedgeSide(x,ya,yb)}));
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
-// the low fence: pickets with an ink outline, a rail; on the path side one post every 6 px, open at the gate
-function vgPicket(x,y){R(x-1,y-8,3,8,'#2a2430');R(x,y-7,1,7,'#dfa868');R(x,y-8,1,1,'#2a2430');}
-function vgFencePost(x,y){if(y-6>=VZONE.y0&&(x!==VZONE.x0||!vgInLane(y-6))){R(x,y-10,1,6,'#c99b5c');R(x+1,y-10,1,6,'#8a5a36');}vgPicket(x,y);   // a rail to the post behind, seen from the side
-  if(winterOn())R(x-1,y-9,3,1,'#ffffff');}
-function vgFenceBottom(){const y=VZONE.y1;R(VZONE.x0,y-6,VZONE.x1-VZONE.x0,1,'#2a2430');R(VZONE.x0,y-4,VZONE.x1-VZONE.x0,1,'#c99b5c');R(VZONE.x0,y-3,VZONE.x1-VZONE.x0,1,'#2a2430');
-  for(let x=VZONE.x0;x<=VZONE.x1;x+=6)vgPicket(x,y);if(winterOn())vgSnow(VZONE.x0,y-9,VZONE.x1-VZONE.x0,true);}
+// a low clipped box hedge round the vegetable garden (Sisi, 11 Dec 2026: the picket fence "looks ugly"): the same green as
+// the big hedge, lower; open on the path side at each lane
+function vgHedgeRuns(){const R2=[];let ya=VZONE.y0+1;
+  VLANES.forEach(([a,b])=>{if(a>ya)R2.push([VZONE.x0,ya,a+1]);ya=b;});if(VZONE.y1-4>ya)R2.push([VZONE.x0,ya,VZONE.y1-4]);
+  R2.push([VZONE.x1,VZONE.y0+1,VZONE.y1-4]);return R2;}
+function vgHedgeLeaves(x,y,w,h,seed){const g=rng(seed);for(let i=0;i<w*h/7;i++){const r=g(),q=g();R(x+Math.floor(r*w),y+Math.floor(q*h),1,1,g()>.5?'#7dc46c':'#4a7a32');}}
+function vgHedgeSide(x,ya,yb){   // seen from above: a strip 5 wide, its end towards you shows a darker face
+  R(x-2,ya,5,yb-ya,'#5c9a3c');R(x-2,ya,1,yb-ya,'#7dc46c');R(x+2,ya,1,yb-ya,'#4a7a32');vgHedgeLeaves(x-1,ya+1,3,yb-ya-2,x+ya);
+  R(x-2,yb,5,3,'#3c8a3a');R(x-2,yb+3,5,1,'#2f7a3a');
+  if(winterOn()){for(let y=ya;y<yb;y+=3)R(x-1+(y%2),y,2,1,'#ffffff');}}
+function vgFenceBottom(){const y=VZONE.y1,x0=VZONE.x0-2,w=VZONE.x1-VZONE.x0+5;   // the hedge's long side: a top and a darker front
+  R(x0,y-7,w,4,'#5c9a3c');R(x0,y-7,w,1,'#7dc46c');vgHedgeLeaves(x0+1,y-6,w-2,3,y);
+  R(x0,y-3,w,3,'#3c8a3a');for(let x=x0+2;x<x0+w;x+=4)R(x,y-2,1,1,'#2f7a3a');R(x0,y,w,1,'#2f7a3a');
+  if(winterOn())vgSnow(x0,y-8,w,true);}
 // the watering can: tin, a spout towards the beds
 function vgDrawCan(){const x=VCAN.x,y=VCAN.y;R(x-6,y-1,14,2,'#5f9a50');
   ['......kkkk.....','.....k....k....','kk...k....k....','kbk.kkkkkkkk...','.kbkkbbbbbbbk..','..kbkbBbbbbbk..','...kkbBbbbbbk..','....kbbbbbbbk..','....kbbbbbbbk..','....kkkkkkkkk..'].forEach((r,j)=>[...r].forEach((c,i)=>{const col=c==='k'?VEG_K:c==='b'?'#7fb2e8':c==='B'?'#9fc4ef':null;if(col)R(x-8+i,y-10+j,1,1,col);}));}
