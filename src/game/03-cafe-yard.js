@@ -255,16 +255,18 @@ function t2(){return performance.now()/1000;}
 /* --- the horizon: a far range of mountains in the haze (snow on the peaks), rolling hills with a village and a windmill,
    then the garden's own treeline, uneven, with poplars; clouds drift slowly, birds cross now and then --- */
 function cafeHorizon(L,T,Rt){const hz=-58;if(T>hz)return;const win=winterOn(),t=t2();
-  R(L,T,Rt-L,hz-40-T,'#6fa6e3');R(L,hz-60,Rt-L,20,'#79aee6');R(L,hz-44,Rt-L,14,'#89b9ea');R(L,hz-32,Rt-L,14,'#9cc6ee');
+  // 11 Dec (Sisi: "no horizontal bars stacked on each other"): the garden's sky: one smooth gradient row by row, a soft
+  // cloud bank where the sky meets the hills; no stepped bands, no grey mountain range
+  {const a=[0x6f,0xa6,0xe3],b=[0x9c,0xc8,0xf1],y0=hz-14;R(L,T,Rt-L,Math.max(0,y0-90-T),'#6fa6e3');
+   for(let y=Math.max(T,y0-90);y<y0+8;y++){const k=Math.pow(Math.min(1,Math.max(0,(y-(y0-90))/90)),1.5);X.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';X.fillRect(L,y,Rt-L,1);}}
   // clouds: a few puffy groups at different heights, drifting right at a walking pace of a pixel a second or so
   const span=Rt-L+160,drift=Math.floor(t*1.2);
   [[0,-34,5],[150,-48,4],[260,-30,6],[420,-52,3],[540,-38,5],[700,-46,4],[860,-32,5],[1010,-50,3]].forEach(([ox,oy,n],i)=>{
     const x=L-80+(((ox+drift*(i%2?1:.7)|0)%span)+span)%span,y=hz+oy;
     for(let k=0;k<n;k++){const rr=3+((k*7+i)%4);disc(x+k*6,y-((k*5)%3),rr,'#e6f2ff');}for(let k=0;k<n;k++){const rr=2+((k*7+i)%4);disc(x+k*6-1,y-1-((k*5)%3),rr,'#ffffff');}R(x-2,y+2,n*6+2,1,'#cfe2f6');});
-  // the far mountains: pale and bluish, snow on the high peaks
-  for(let x=L;x<Rt;x++){const h=8+9*Math.abs(Math.sin(x*.019+1.3))+5*Math.abs(Math.sin(x*.047+.4))+2*Math.sin(x*.13);const top=Math.round(hz-10-h);
-    R(x,top,1,hz-top,'#aebfd6');const ridge=Math.sin(x*.019+1.3)*Math.cos(x*.019+1.3)>0;if(ridge)R(x,top+1,1,Math.max(1,Math.round(h*.4)),'#c2d0e2');
-    if(h>15)R(x,top,1,Math.min(4,Math.round(h-14)),'#f3f7fb');else R(x,top,1,1,'#c8d4e4');}
+  // the cloud bank behind the hills, like the garden's
+  for(let x=Math.floor(L/10)*10-12;x<Rt+12;){const k=Math.abs(Math.floor(x/7)),rr=4+((k*13)%6),y=hz-12-((k*5)%7);disc(x,y,rr,'#dcefff');disc(x-1,y-1,rr-1,'#ffffff');x+=8+((k*7)%6);}
+  // (no flat band under it: Vera, its straight edge read as one more bar; the hills hide the clouds' feet)
   // rolling hills in the haze
   for(let x=L;x<Rt;x++){const h=12+5*Math.sin(x*.032+1)+3*Math.sin(x*.09+2);R(x,Math.round(hz-h-2),1,Math.round(h+4),'#a8d8cc');R(x,Math.round(hz-h-2),1,1,'#c4ece2');}
   const hillY=x=>Math.round(hz-2-(12+5*Math.sin(x*.032+1)+3*Math.sin(x*.09+2)));

@@ -1736,3 +1736,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Sisi chose this version from a side-by-side. Vera: fix, then ship. Later: a slightly darker band at the far right of the
   sand strip; check that beige avatars stand out on the sand.
 - Direction for the café from now on: simple like the garden. Fewer patterns, flat fields, few clear objects.
+
+## 11 Dec 2026, 10:00: the café's sky like the garden's
+- Sisi (phone screenshot): "the sky looks odd, I don't want horizontal bars slapped on top of each other". `cafeHorizon`
+  (03-cafe-yard.js) drew four flat blue steps and a pale grey mountain range. Now the garden's sky: one smooth gradient row
+  by row (same colours and curve as `drawBGIn`), a small cloud bank whose tops peek over the hills; no flat haze band, no
+  mountains. Village, windmill, hills, treeline and drifting clouds stay.
+- Vera: fix (cloud band's straight edge, title on white cloud), then ship. Later: one puff can still sit behind the "C" of
+  "Café" as the clouds drift.
