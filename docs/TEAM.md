@@ -245,7 +245,38 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   nobody saw it); `test/newplayer_shots.py` shoots the moment on three sizes.
 - **Status:** shipped 10 Dec. Vera: fix, fix, ship.
 
+### Forest berries go into the crate — brief: Kim, answered: Bob, Anna (11 Dec, team session)
+- **Kim:** Forest phase 2 (Sisi decided 4 Dec: sell berries). Berries picked in the forest were a dead end: counted in the
+  bag, used by nothing. The player gets: what you pick in the forest lies in your vegetable crate at home and sells there
+  with the bush's berries ("Berries ×15"), and the pick line says so ("+6 berries / for your crate"). Numbers: the berry's
+  price as it is (4, today's factor, 8% less per berry sold today, down to half): three forest bushes a day are about
+  35-40 coins, less than one 60-coin bed; a reason to walk into the forest every day. Smallest version: no new data, no
+  jam, no snacks for friends yet.
+- **Bob:** no new art; one berry on top of the crate with the rest; the bubble in two lines. While the coin bobs, the
+  produce on the crate sits left and right of it with grass between (Vera round 2).
+- **Anna:** `vgCrateB()` in `10-veg.js` adds the forest bag's berries (own garden only, visitors see the host's crate as
+  before); selling takes them out of the forest row too (`wdSave`). Bubbles may now break lines (`white-space:pre-line`,
+  one global CSS line; no bubble text had a `\n` before). Journey "veg" checks crate, card, sale and the saved forest row.
+- **Status:** shipped 11 Dec. Vera: fix (lopsided bubble), fix (produce stacked with the coin), ship.
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
+- Vegetable garden (Vera's walk, 11 Dec, the new lower garden): (1) crops hug the top of each plot and leave the lower half
+  bare, beds read top-heavy; a growing plot should show a sprout (partly the screenshot's set-up: check in play first);
+  (2) the pond in December: open blue water, pink lilies in bloom, green cattails (winter variant: ice rim, no blossoms,
+  brown cattails with snow); (3) the hedge the tip calls "behind the hedge" is a flat 1-tile stripe that reads as tape:
+  give it height and shading; (4) the cream pickets, each fully outlined, read as brackets and an "HHHH" comb, and the bed
+  rims' snow as broken teeth on both edges: one-colour posts with two rails, snow on the top rim only; (5) one sparkle per
+  plant is confetti: one per ripe bed. Best: the pond with the dock. Garden art from Sisi's own session this morning:
+  show her before/after. Impact 2, effort 1-2 each, needs Sisi (her design from today).
+- The coin over the crate touches the scarecrow's pole foot (Vera, twice on 11 Dec): bob it 2 px lower or move the
+  scarecrow up 2 px. Impact 1, effort 1, no.
+- The berry sticker on the crate card reads as a strawberry or tomato (Vera, 11 Dec): a cluster of three round berries.
+  Impact 1, effort 1, no.
+- Produce on top of the crate has no ink outline (Vera, 11 Dec). Impact 1, effort 1, no.
+- Forest phase 2, next small steps: berries as a gift for Ida or a resident (café: wait until Sisi's café work settles),
+  jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
+- Desktop tip text "Your vegetable garden is behind the hedge" while no hedge is in view (it is below the first screen):
+  "down below, behind the hedge"? Sisi's wording from this morning: ask, don't change. Impact 1, effort 1, needs Sisi.
 - Phone 390x844 (Vera, 10 Dec): the chat bubble and the "1 online"/coins chips sit on the lower row of the vegetable bed, so
   the buttons cover what the first round sends you to. Let the start view rest a little lower when the first round is on,
   or lift the bed's tip target. Impact 2, effort 1, no.
@@ -300,7 +331,7 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
 - Desktop garden: at the start the view follows the avatar and the title "<name>'s Garden" is cut off at the top. Impact 2, effort 1, no.
 - Café Moss: the "Café Moss" banner covers Ida for the first seconds; idle lines from Ida without AI when you walk in (also while the function isn't deployed). Impact 2, effort 1, no.
 - Professional polish across the whole game (Sisi, 4 Dec: "make it all look professional"; since 10 Dec garden, café and forest first): go place by place (garden, café, forest, then cottage rooms, arcade, island, treehouse) and bring every sprite and UI bit to the forest standard in `PLAYBOOK.md` (same outline, crescent shading, no noise, paper chips). Impact 3, effort 2 per place, decided. Do one place per day, with before/after screenshots in the LOG.
-- Forest phase 2: jam in the kitchen, sell berries, berries as a snack friends can take. Impact 3, effort 2, decided.
+- Forest phase 2: jam in the kitchen, berries as a snack friends can take (selling berries shipped 11 Dec: they go into the crate). Impact 3, effort 2, decided.
 - Invite friends (referral) as decided above. Impact 3, effort 3, decided.
 - Winter season: snow in December, fur coat and bobble hat in the shop only then. Impact 2, effort 2, decided (winter stall still open).
 - Friends see each other swing on the liana and hunt together (shared animals). Impact 2, effort 3, needs Sisi (shared catch?).
@@ -317,6 +348,28 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (11. Dez, Team-Session 13:13)
+- **Players' signals:** not read again: the fetch of `play?stats=1` waited for a permission nobody answers in the
+  unattended run (5th day). No numbers, no drop, no vote. If you want them in this run, allow the URL once for the scheduled task.
+- **Shipped:** berries you pick in the forest now go into your vegetable crate at home and sell there with the bush's
+  berries; the pick line says "+6 berries / for your crate". Until today forest berries were collected and never used.
+- **Shipped (behind the scenes):** `build.py` stops on a syntax error in the game files (node --check); today a comment
+  swallowed a closing brace and the build said nothing. `test/shots.py` can shoot another build (`INDEX=`) and has new
+  views: the vegetable garden with three beds, the crate, its card and the forest pick.
+- **Found while playing:** your morning's vegetable garden works on phone and desktop; all places load. The full suite on
+  today's main was green except a flaky café check under load (passes alone). On a phone the "1 online" and coin chips sit
+  on the seesaw at the start view.
+- **Vera's verdicts:** berries: fix (lopsided two-line bubble), fix (produce on the crate stacked with the coin into one
+  shape), ship. Her walk (the new lower garden): crops hug the top of the plots, the pond blooms in December, the hedge
+  reads as tape, pickets and rim snow are noisy, too many sparkles. Best: the pond with the dock. On the backlog, for you.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading together with your vegetable garden from this morning: portal players can sell their
+  forest berries now too. `python3 build.py`, then `dist/crazygames.zip`.
+- **Question for Sisi (one):** Vera walked your new vegetable garden: (a) we polish it tomorrow as she says (crops centred
+  in the plots, a taller shaded hedge, plain posts with two rails, one sparkle per ripe bed), before/after to you;
+  (b) only the winter pond (ice rim, no lilies) and the sparkles, the rest stays your design; (c) leave it, you are still
+  on it. (Still open: the summer pool in December; fur coat and bobble hat, shop for 30 coins is our default.)
 
 ### Heute (10. Dez, Team-Session 13:13)
 - **Players' signals:** not read: the fetch of `play?stats=1` again waited for a permission nobody can give in the

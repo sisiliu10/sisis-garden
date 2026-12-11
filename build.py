@@ -17,6 +17,13 @@ _dup = {k: v for k, v in _seen.items() if len(v) > 1}
 if _dup:
     sys.exit('Same name declared twice in src/game (one would replace the other): ' + '; '.join(k + ' ' + ', '.join(v) for k, v in _dup.items()) + '\nGive the newer one a room-specific name.')
 game = ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1]
+# A syntax error in one game file used to build without a word and left a blank page (11 Dec 2026: a comment swallowed a
+# closing brace). With node on the machine, the joined script is checked first.
+import shutil, subprocess, tempfile
+if shutil.which('node'):
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as _t: _t.write(game)
+    _r = subprocess.run(['node', '--check', _t.name], capture_output=True, text=True); os.unlink(_t.name)
+    if _r.returncode: sys.exit('Syntax error in src/game (joined in order.json order):\n' + _r.stderr[-1500:])
 # Garden 72 (Sisi, 10 Dec 2026): one palette for everything drawn, see src/palette.js and docs/LOOK.md. The game's CSS
 # colours are mapped here, at build time, the canvas colours in the browser. False switches it off (the old colours).
 GARDEN_PALETTE = True

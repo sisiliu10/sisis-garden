@@ -60,15 +60,15 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Screenshots need the real fonts: route fonts.googleapis.com and fonts.gstatic.com to `fonts/` (as `test/shots.py`
   does), or the text renders in a fallback font and Vera judges the wrong thing.
 - One rule per round: fix exactly what she named and nothing else, so the next round doesn't open new questions.
-- A still under UI (the sign-in backdrop): before round 1, work out where the card lands in picture pixels and measure
-  the props' x range with a script (non-green columns): every prop fully above or below the card, at least 12 CSS px
-  from every screen edge, no prop cut by the bottom. These were all three of her rounds on 7 Dec.
+- A wrapping bubble or chip is as wide as its max-width, not its text (11 Dec: "lopsided"). Break lines yourself with
+  `\n` (`.bub` keeps them) so the box hugs the longest line. When something new shows next to an existing marker (coin,
+  star), check every pixel of both in a crop: they stack into one shape.
+- A still under UI (sign-in backdrop): measure where the card lands and the props' x range by script; every prop fully
+  above or below the card, 12 CSS px from every edge, none cut. Moving a prop: crop and check what it lands on.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - Ask her for an extra "Later:" line for things outside the change: her walk and her verdict come from one agent, and
   the verdict stays about the change.
-- Moving a prop in a still: check what it lands on (8 Dec: the girl moved down onto the crate). Crop the area and look
-  before you ask her.
 - When she ships one size but not the other (7 Dec: computers yes, phones no), ship the shipped half behind a flag
   (`GATE_TALL`) and leave the other on a branch, instead of holding all of it back another day.
 
@@ -88,6 +88,10 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   Walk from one place into the next: a season or mood that stops at a doorway (snowy garden, green forest, 9 Dec) shows
   up only on the way, never on a single screenshot.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
+- Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
+  counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
+- Sisi often works in her own session at the same time (11 Dec: on the café at 13:16). Before picking, read today's
+  commits; pick work in files she isn't touching today, and leave "next" items she agreed in her session to her.
 - Every feature should feed the loop: water regularly, visit friends, play together.
 - Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers: the step where the most new
@@ -112,6 +116,7 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   frame.
 
 ## Testing
+- `build.py` runs `node --check` on the joined game script: a syntax error stops the build (11 Dec).
 - Restart `test/serve.py` after every build (it copies `index.html` at start). Full suite: `WORKERS=3`, about 5 min.
   A subset: `python3 test/blind/run.py <name> [<name> ...]` (title contains any of them).
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
@@ -141,13 +146,12 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - The canvas is `HD` x the game pixels (7 Dec): a `toDataURL` copy has 2 x 2 image pixels per game pixel; scale it
   down (NEAREST) before using it as a one-pixel-per-game-pixel still.
 - Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
-- `tools/gate_bg.py` renders the sign-in backdrop from the portal build; `GATE_GX` in `src/bridge.js` must match the OX
-  it prints. Rerun it when the garden's look changes (the backdrop is a still copy, it won't follow by itself).
-- `tools/gate_bg.py tall|wide` renders one picture; it locks the camera (`__camLock`), so props may stand low.
-- A rendered still can be tidied without touching the game: wrap `bgc.fillRect` while calling `drawBG()` to skip
-  details, mutate `POOL`/`BOARD` to move props out, keep the camera at 0 (the avatar's feet above 80% of the view
-  height, or it scrolls), and fix single rows with PIL afterwards.
+- `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
+  rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
 
+- `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
+  gives the live "before" without stashing. Views added 11 Dec: garden-veg, crate, crate-card, forest-pick. `page.evaluate`
+  runs outside the game's scope (`wdBag` is undefined there): tests need a `window.__…` hook; shots.py steps run inside.
 - `python3 test/shots.py <dir> forest-top,forest-east` shoots two more forest views (not in the default set). Add a named
   view to `EXTRA` when a place is bigger than one screen. A "before" of a new view needs the old build: stash, build, shoot.
 

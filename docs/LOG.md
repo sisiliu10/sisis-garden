@@ -2,6 +2,30 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 11. Dez 2026, 13:13 (Team-Session: Waldbeeren in die Kiste)
+- Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
+  niemand gibt; 5. Tag). Keine Zahlen, keine Stimmen.
+- Gespielt: Sisis Gemüsegarten von heute Vormittag funktioniert auf Handy und Computer, alle Orte laden. Volle Reihe auf
+  dem heutigen main grün bis auf „P cafe“ unter Last (allein grün). Aufgefallen: Im Wald gepflückte Beeren landen im
+  Beutel und nichts nimmt sie je ab, eine Sackgasse im Kreislauf.
+- Gebaut und live (Forest Phase 2, „sell berries“, Sisi am 4. Dez entschieden): die Waldbeeren liegen zu Hause in der
+  Gemüsekiste und werden dort mit den Beeren vom Busch verkauft („Berries ×15“); Verkaufen leert sie auch im Waldbeutel
+  (`vgCrateB`, `vgForestB` in `10-veg.js`). Beim Pflücken sagt die Blase „+6 berries / for your crate“. Sprechblasen
+  dürfen jetzt Zeilenumbrüche haben und sind dann so breit wie die längere Zeile (`white-space:pre-line`). Solange die
+  Münze über der Kiste wippt, liegt das Gemüse links und rechts von ihr. Keine neuen Daten, nichts geht nach außen.
+- Vera: Runde 1 „fix“ (Blase schief: Box breiter als der Text), Runde 2 „fix“ (Beere, Karotte und Münze stapelten sich
+  zu einer Kerzenform), Runde 3 „ship“. Später-Zeilen: Münze berührt den Fuß der Vogelscheuche, Beeren-Sticker sieht
+  aus wie Erdbeere/Tomate, Gemüse auf der Kiste ohne Tintenrand (Backlog).
+- Veras Rundgang (der neue untere Garten): Pflanzen kleben oben in den Feldern, der Teich blüht im Dezember, die Hecke
+  wirkt wie ein Klebeband, Zaun und Schneeränder unruhig, zu viele Funkel. Bestes: der Teich mit dem Steg. Als Frage an
+  Sisi (ihr Entwurf von heute).
+- Werkzeug: `build.py` bricht bei einem Syntaxfehler in den Spieldateien ab (`node --check`); heute hatte ein Kommentar
+  eine schließende Klammer geschluckt und der Build sagte nichts. `test/shots.py` nimmt mit `INDEX=` einen anderen Build
+  (das „Vorher“ ohne stash) und hat neue Ansichten: garden-veg, crate, crate-card, forest-pick.
+- Tests: Reise „veg“ prüft Waldbeeren in der Kiste, die Karte, den Verkauf und die gespeicherte Waldzeile
+  (`__forestBerries`). Schnelltests ALL PASS vor dem Push („D add+water“ erst im zweiten Anlauf, bekannt). Volle
+  Reihe nach dem Push: ALL PASS (88 Reisen; „D seesaw two“ erst im zweiten Anlauf).
+
 ## 10. Dez 2026, 13:13 (Team-Session: der Tipp der ersten Runde bleibt im Bild)
 - Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
   niemand gibt). Keine Zahlen, keine Stimmen.
