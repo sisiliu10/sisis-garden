@@ -1725,3 +1725,14 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 11 Dec 2026, 08:45: no wall clock in the café
 - Sisi: "Uhr im Hintergrund weg". The clock on the back wall is gone, and with it Fritz the cuckoo (5 little finds now).
   Open with Sisi: desktop café layout (my suggestion: one step bigger on desktop, view glides up and down like on phones).
+
+## 11 Dec 2026, mid-morning: a simpler café
+- Sisi: "the chairs look too complex, maybe the whole café too refined". The garden is big calm fields with a few clear
+  things; the café had a pattern on almost every surface. Simplified: every chair is a plain honey frame with one sage seat
+  and back like the settee (no rattan weave, no nodes, no three colourways; `CF3_WEAVE` keeps its shape, all one colour);
+  the wall behind the bar is one flat sand step (no tile grid; Vera: cream melted into the cream counter); the long rug is a
+  rose field with one cream border (no zigzag, stars, fringes); both round rugs are gone (`cf3RoundRug` removed); the shelves
+  under the bar keep only cups and tins; the daylight patches (`cafeDaylight`) are off (Vera: the pale wedges read as glitches).
+- Sisi chose this version from a side-by-side. Vera: fix, then ship. Later: a slightly darker band at the far right of the
+  sand strip; check that beige avatars stand out on the sand.
+- Direction for the café from now on: simple like the garden. Fewer patterns, flat fields, few clear objects.

@@ -338,14 +338,14 @@ function cafeFloor(){
   X.fillStyle=X.createPattern(cf3FloorTile(),'repeat');X.fillRect(0,CFWALL,CFW,CFH-CFWALL);   // herringbone parquet
   cf3BarTiles(CF_BAR[0]+4,CFWALL,CFW,124);   // cream tiles where Ida works and where the queue stands
   cf3Rug(CF_LONG.x0-6,CF_LONG.y-28,CF_LONG.x1+14,CF_LONG.y+32);   // a faded vintage rug under the long table, a little off-centre
-  cf3RoundRug(CF_BTAB.x0+40,CF_BTAB.y-6,50,18);   // a round braided rug: the settee's corner is its own little place
-  cf3RoundRug(CF_T2[0],CF_T2[1]-4,26,11,1);
+  // (no round rugs since 11 Dec: Sisi wanted the café simpler; one rug, under the long table)
   X.globalAlpha=.16;R(0,CFWALL,CFW,4,'#2a1a10');R(0,CFWALL,3,CFH-CFWALL,'#2a1a10');R(CFW-5,CFWALL,5,CFH-CFWALL,'#2a1a10');   // shade along the walls
   X.globalAlpha=.07;R(0,CFWALL+4,CFW,4,'#2a1a10');R(CFW-12,CFWALL,7,CFH-CFWALL,'#2a1a10');X.globalAlpha=1;
   X.restore();
 }
 // daylight falling in through the big window and the bay, a soft warm patch on the floor (gone at night)
-function cafeDaylight(nt){const a=.13*(1-nt);if(a<=.01)return;X.save();X.globalAlpha=a;X.fillStyle='#fff6d8';
+function cafeDaylight(nt){return;   // off since 11 Dec (Sisi: simpler; Vera: the pale wedges read as glitches)
+  const a=.13*(1-nt);if(a<=.01)return;X.save();X.globalAlpha=a;X.fillStyle='#fff6d8';
   X.beginPath();X.moveTo(150,CFWALL);X.lineTo(218,CFWALL);X.lineTo(196,118);X.lineTo(128,118);X.closePath();X.fill();   // from the window behind the bar
   CF_SIDEWIN.forEach(([x,y,h])=>{X.beginPath();if(x<0){X.moveTo(0,y);X.lineTo(0,y+h);X.lineTo(26,y+h+10);X.lineTo(26,y+10);}else{X.moveTo(CFW,y);X.lineTo(CFW,y+h);X.lineTo(CFW-26,y+h+10);X.lineTo(CFW-26,y+10);}X.closePath();X.fill();});   // and from the side windows
   X.restore();}

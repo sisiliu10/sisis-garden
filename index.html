@@ -5624,14 +5624,14 @@ function cafeFloor(){
   X.fillStyle=X.createPattern(cf3FloorTile(),'repeat');X.fillRect(0,CFWALL,CFW,CFH-CFWALL);   // herringbone parquet
   cf3BarTiles(CF_BAR[0]+4,CFWALL,CFW,124);   // cream tiles where Ida works and where the queue stands
   cf3Rug(CF_LONG.x0-6,CF_LONG.y-28,CF_LONG.x1+14,CF_LONG.y+32);   // a faded vintage rug under the long table, a little off-centre
-  cf3RoundRug(CF_BTAB.x0+40,CF_BTAB.y-6,50,18);   // a round braided rug: the settee's corner is its own little place
-  cf3RoundRug(CF_T2[0],CF_T2[1]-4,26,11,1);
+  // (no round rugs since 11 Dec: Sisi wanted the café simpler; one rug, under the long table)
   X.globalAlpha=.16;R(0,CFWALL,CFW,4,'#3b2a22');R(0,CFWALL,3,CFH-CFWALL,'#3b2a22');R(CFW-5,CFWALL,5,CFH-CFWALL,'#3b2a22');   // shade along the walls
   X.globalAlpha=.07;R(0,CFWALL+4,CFW,4,'#3b2a22');R(CFW-12,CFWALL,7,CFH-CFWALL,'#3b2a22');X.globalAlpha=1;
   X.restore();
 }
 // daylight falling in through the big window and the bay, a soft warm patch on the floor (gone at night)
-function cafeDaylight(nt){const a=.13*(1-nt);if(a<=.01)return;X.save();X.globalAlpha=a;X.fillStyle='#f6ead2';
+function cafeDaylight(nt){return;   // off since 11 Dec (Sisi: simpler; Vera: the pale wedges read as glitches)
+  const a=.13*(1-nt);if(a<=.01)return;X.save();X.globalAlpha=a;X.fillStyle='#f6ead2';
   X.beginPath();X.moveTo(150,CFWALL);X.lineTo(218,CFWALL);X.lineTo(196,118);X.lineTo(128,118);X.closePath();X.fill();   // from the window behind the bar
   CF_SIDEWIN.forEach(([x,y,h])=>{X.beginPath();if(x<0){X.moveTo(0,y);X.lineTo(0,y+h);X.lineTo(26,y+h+10);X.lineTo(26,y+10);}else{X.moveTo(CFW,y);X.lineTo(CFW,y+h);X.lineTo(CFW-26,y+h+10);X.lineTo(CFW-26,y+10);}X.closePath();X.fill();});   // and from the side windows
   X.restore();}
@@ -6729,26 +6729,12 @@ function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createEleme
   P(8,3,2,1,'#8a5a36');P(25,11,2,1,'#8a5a36');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
-function cf3BarTiles(x0,y0,x1,y1){for(let y=y0;y<y1;y+=6)for(let x=x0+((y-y0)/6%2?3:0)-3;x<x1;x+=6){const a=Math.max(x0,x),b=Math.min(x1,x+6);if(b<=a)continue;
-    R(a,y,b-a,Math.min(6,y1-y),'#f6ead2');R(a,y,b-a,1,'#fffdf7');R(Math.min(x1-1,x+5),y,1,Math.min(6,y1-y),'#d9c4a3');R(a,Math.min(y1-1,y+5),b-a,1,'#d9c4a3');}
-  R(x0,y1,x1-x0,2,'#6f9474');R(x0,y1,x1-x0,1,'#5f9a50');}
+function cf3BarTiles(x0,y0,x1,y1){R(x0,y0,x1-x0,y1-y0,'#d9c4a3');   // 11 Dec, later: one flat sand step (Vera: cream melted into the cream counter), no grout grid (Sisi: simpler)
+  R(x0,y1,x1-x0,2,'#5f9a50');R(x0,y1,x1-x0,1,'#82b05a');}
 // ---- a vintage rug: a deep red field, an ink-blue border with a cream zigzag, a medallion, small motifs, fringes ----
-function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;
+function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;   // 11 Dec, later (Sisi: simpler): a rose field, one cream border; no zigzag, stars or fringes
   X.globalAlpha=.25;R(x0+2,y0+2,w,h,'#3b2a22');X.globalAlpha=1;
-  R(x0,y0,w,h,'#b97a8c');R(x0+2,y0+2,w-4,h-4,'#f6ead2');R(x0+4,y0+4,w-8,h-8,'#6f9474');R(x0+6,y0+6,w-12,h-12,'#c96f6f');   // clear rose, a sage band, a cream border (11 Dec: not faded grey any more)
-  for(let x=x0+3;x<x1-3;x+=4){R(x,y0+1,2,1,'#e9b9a9');R(x+2,y0+2,2,1,'#e9b9a9');R(x,y1-2,2,1,'#e9b9a9');R(x+2,y1-3,2,1,'#e9b9a9');}   // a zigzag in the border
-  for(let y=y0+3;y<y1-3;y+=4){R(x0+1,y,1,2,'#e9b9a9');R(x1-2,y,1,2,'#e9b9a9');}
-  const cx=Math.round((x0+x1)/2),cy=Math.round((y0+y1)/2);   // the medallion: a stepped diamond
-  // (no medallion any more: the long table hides it and its tips peeked out between the chairs as stray pink, Vera 11 Dec)
-  [[x0+16,y0+12],[x1-17,y0+12],[x0+16,y1-13],[x1-17,y1-13]].forEach(([mx,my])=>{R(mx-2,my,5,1,'#f6ead2');R(mx,my-2,1,5,'#f6ead2');R(mx,my,1,1,'#6f9474');});   // little stars in the corners
-  X.globalAlpha=.08;R(x0+6,y0+6,w-12,3,'#ffffff');X.globalAlpha=1;   // the pile catches the window's light
-  for(let y=y0+1;y<y1-1;y+=2){R(x0-2,y,2,1,'#f6ead2');R(x1,y,2,1,'#f6ead2');}}   // fringes at the short ends
-// a round braided rug in rings (two colourways)
-// 11 Dec: clean rings of even width (no dotted ring round it, which read as crumbs), a darker edge so it lies on the floor
-function cf3RoundRug(cx,cy,rx,ry,k){const C=k?['#6f9474','#f6ead2','#5f9a50','#d9c4a3']:['#c69f72','#f6ead2','#caa476','#dab78c'],edge=k?'#5f9a50':'#bc966c';
-  X.globalAlpha=.22;ell(cx+2,cy+2,rx,ry,'#3b2a22');X.globalAlpha=1;
-  cf3Oval(cx,cy,rx,ry,C[0],null,null,edge);
-  cf3Oval(cx,cy,rx-2,ry-1,C[1],null,null,null);cf3Oval(cx,cy,rx-4,ry-2,C[k?0:2],null,null,null);}   // one cream band, a calm field (rings under a table read as clutter)
+  R(x0,y0,w,h,'#b97a8c');R(x0+2,y0+2,w-4,h-4,'#f6ead2');R(x0+4,y0+4,w-8,h-8,'#c96f6f');}
 // a floor lamp: a brass stem and a pleated linen shade
 // 11 Dec: a tapered pleated shade with a hem, a brass stem with an outline on both sides, a round weighted foot
 function cf3FloorLamp(x,y){X.globalAlpha=.22;ell(x+2,y+1,6,1,'#3b2a22');X.globalAlpha=1;
@@ -6816,18 +6802,20 @@ function cf3FrontBench(){const {x0,x1,y}=CF_LONG,yb=y+12;
 // nodes like bamboo, a horseshoe back, seat and back woven in two colours on the diagonal. Three weaves, mixed as in a
 // Paris café; the terrace has its own. One drawing for every view: facing you, from behind, the far side of the table.
 const CF3_RT={f:'#c99b5c',n:'#5a3420',h:'#dfa868'};
-const CF3_WEAVE=[['#f6ead2','#2f7590'],['#f6ead2','#c96f6f'],['#f6ead2','#3c8a3a']],CF3_WEAVE_OUT=['#f6ead2','#5f9a50'];
+// 11 Dec, later (Sisi: "the chairs look too complex, the café too refined"): one plain sage panel for every chair, like the
+// settee, a plain honey frame; no weave pattern, no nodes, no three colourways
+const CF3_WEAVE=[['#6f9474','#b5aa93'],['#6f9474','#b5aa93'],['#6f9474','#b5aa93']],CF3_WEAVE_OUT=['#6f9474','#b5aa93'];
 // a woven panel: small two-pixel strands, every row shifted by one, like a real bistro weave (Vera: not deck-chair stripes)
-function cf3Weave(x,y,w,h,W){for(let j=0;j<h;j++)for(let i=0;i<w;i++)R(x+i,y+j,1,1,((i+j)>>1)%2&&(i+2*j)%4<3?W[1]:W[0]);}
+function cf3Weave(x,y,w,h,W){R(x,y,w,h,W[0]);if(h>2)R(x,y,w,1,W[1]);}   // a plain panel, lit along its top
 // a rattan post, one honey pixel wide, a dark node every few pixels
-function cf3Post(x,y,h,hi){for(let j=0;j<h;j++)R(x,y+j,1,1,(j%4===2)?CF3_RT.n:hi?CF3_RT.h:CF3_RT.f);}
+function cf3Post(x,y,h,hi){R(x,y,1,h,hi?CF3_RT.h:CF3_RT.f);}
 // the back: the horseshoe rail, the woven panel, the two posts down to the seat (rows: how many rows show)
 function cf3RattanBack(cx,y0,W,rows){const P=7,n=Math.min(rows,16);
   // the horseshoe: a bent rail, round at the top, nodes where it bends
   R(cx-3,y0,7,1,CF_INK);
   R(cx-5,y0+1,2,1,CF_INK);R(cx-3,y0+1,7,1,CF3_RT.h);R(cx+4,y0+1,2,1,CF_INK);
   R(cx-6,y0+2,1,1,CF_INK);R(cx-5,y0+2,2,1,CF3_RT.h);R(cx-3,y0+2,7,1,CF_INK);R(cx+4,y0+2,2,1,CF3_RT.f);R(cx+6,y0+2,1,1,CF_INK);
-  R(cx-7,y0+3,1,1,CF_INK);R(cx-6,y0+3,1,1,CF3_RT.n);R(cx-5,y0+3,2,1,CF_INK);R(cx+4,y0+3,2,1,CF_INK);R(cx+6,y0+3,1,1,CF3_RT.n);R(cx+7,y0+3,1,1,CF_INK);
+  R(cx-7,y0+3,1,1,CF_INK);R(cx-6,y0+3,1,1,CF3_RT.f);R(cx-5,y0+3,2,1,CF_INK);R(cx+4,y0+3,2,1,CF_INK);R(cx+6,y0+3,1,1,CF3_RT.f);R(cx+7,y0+3,1,1,CF_INK);
   cf3Weave(cx-3,y0+3,7,1,W);
   for(let j=4;j<n;j++){R(cx-7,y0+j,1,1,CF_INK);R(cx+7,y0+j,1,1,CF_INK);
     if(j<4+P-1){R(cx-5,y0+j,1,1,CF_INK);R(cx+5,y0+j,1,1,CF_INK);}
@@ -6841,8 +6829,8 @@ function cf3ChairBack(cx,y){X.globalAlpha=.2;R(cx-5,y,13,2,'#3b2a22');X.globalAl
   if(cx===CF_LOVE[0]-23){R(cx-6,y-24,5,9,CF_INK);R(cx-5,y-23,3,8,'#cf7652');R(cx-5,y-23,1,8,'#cf9670');R(cx-5,y-16,3,1,'#c96f6f');}}   // a coat over this one
 // the seat facing you: woven top, a honey front rail with nodes, thin legs with a stretcher
 function cf3SeatFrontW(cx,y,W){R(cx-8,y-11,17,5,CF_INK);cf3Weave(cx-7,y-10,15,2,W);
-  R(cx-7,y-8,15,1,CF3_RT.f);R(cx-7,y-8,15,1,CF3_RT.h);R(cx-4,y-8,1,1,CF3_RT.n);R(cx+4,y-8,1,1,CF3_RT.n);
-  [cx-7,cx+6].forEach((x,i)=>{R(x,y-6,2,6,CF_INK);cf3Post(x+(i?0:1),y-6,5,!i);R(x+(i?0:1),y-6,1,1,CF3_RT.n);});R(cx-7,y-8,1,1,CF3_RT.n);R(cx+7,y-8,1,1,CF3_RT.n);   // knots where the legs meet the seat
+  R(cx-7,y-8,15,1,CF3_RT.h);
+  [cx-7,cx+6].forEach((x,i)=>{R(x,y-6,2,6,CF_INK);cf3Post(x+(i?0:1),y-6,5,!i);});
   R(cx-5,y-3,11,1,CF_INK);R(cx-5,y-3,11,1,CF3_RT.n);}
 function cf3SeatFront(cx,y){cf3SeatFrontW(cx,y,cf3WeaveOf(cx));}
 // a chair pulled up to the long table, seen from behind: its woven back towards you, the back legs, the seat's rim
@@ -6873,12 +6861,9 @@ function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1],K=CF_INK;
   cf3Box(x0,36,x1-x0,5,'#f6ead2','#fffdf7','#d9c4a3');
   R(x0,41,x1-x0,16,K);R(x0+1,41,x1-x0-2,15,'#6b4430');   // the open shelves' dark back
   [48,55].forEach(y=>{R(x0+1,y,x1-x0-2,1,'#a06c48');R(x0+1,y+1,x1-x0-2,1,'#5a3420');});   // two boards, lit on top
-  for(let x=x0+60;x<x1-4;x+=58){R(x,41,3,15,K);R(x+1,41,1,14,'#8a5a36');}   // uprights
   const cup=(x,y)=>cf3Spr(x,y,['kkkkk.','kwwgkk','kwwgk.','.kkk..'],{k:K,w:'#fffdf7',g:'#eef3f2'});   // a cup, handle right
-  [x0+6,x0+13,x0+20].forEach(x=>{cup(x,44);cup(x,51);});
+  [x0+6,x0+13,x0+20].forEach(x=>{cup(x,44);cup(x,51);});   // (11 Dec, later: only cups and tins on the shelves; Sisi wanted it simpler)
   [['#c96f6f','#d9483b'],['#6f9474','#3c8a3a'],['#f2d16b','#c99b5c']].forEach(([c,d],i)=>cf3Spr(x0+38+i*7,42,['kkkkkk','kLLLLk','kccddk','kppppk','kccddk','kkkkkk'],{k:K,L:shade(c,.3),c,d,p:'#f6ead2'}));   // three tea tins with labels
-  for(let i=0;i<4;i++)cf3Spr(x0+96+i*5,50,['kkkk','kwak','kwak','kwak','kkkk'],{k:K,w:'#ffffff',a:'#a8e0da'});   // glasses
-  for(let i=0;i<3;i++)cf3Spr(x0+150+i*4,42,['.kk.','kwbk','kwbk','kwbk','kwbk','.kk.'],{k:K,w:'#eef3f2',b:'#7fb2e8'});   // blue plates, standing
   // the espresso machine: chrome with an outline, a brass rail and warm cups on top, a gauge, two group heads with
   // walnut handles, a drip tray, little feet
   const mx=CF_MACH;
@@ -20666,7 +20651,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796975057"></script>
+<script src="config.js?v=1796978142"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20831,7 +20816,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 08:44';
+  const BUILD = '11.12. 09:35';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21653,7 +21638,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 08:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 09:35';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
