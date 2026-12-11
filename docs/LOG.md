@@ -1816,3 +1816,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   next to the flat flower beds: near-black outline, a 7 px front wall, full-width stripes. Three versions side by side; Sisi
   chose B: the flower beds' brown outline and soil (#6a3f27, #8f5a38), a light back rim, a low 3 px front board, two short
   furrows per plot with gaps between the plots. The plants are unchanged.
+- Later (15:10): Sisi: "sieht immer noch amateurhaft aus, bisschen too squeezed alles". The vegetable garden stands open on
+  the lawn like the flower beds now: no low hedge round it (Sisi chose "ganz offen" over "mit Hecke" from a side-by-side),
+  the watering can and the carrot sign are gone, the next bed's lot is only four short pegs and its price sign (no dotted
+  string). Scarecrow, crate and berry bush stay. VZONE still keeps wild patches out; VLANES/VGATE are unused now.
