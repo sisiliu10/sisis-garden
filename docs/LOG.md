@@ -1802,3 +1802,13 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 11 Dec 2026, 14:30: a low hedge instead of the picket fence
 - Sisi: "Zaun sieht hässlich aus". The vegetable garden is now edged by a low clipped box hedge in the big hedge's greens
   (`vgHedgeSide`, `vgFenceBottom`), open on the path side at each lane; snow on top in winter. Walking rules unchanged.
+
+## 11 Dec 2026, 15:00: the beds like Sisi's reference
+- Sisi sent two pictures of a lush pixel kitchen garden ("Sollte eher so aussehen"). The beds are redrawn after them: a deep
+  wooden raised bed seen from the front (lit back plank, side planks, a tall front board with grain, joints and corner posts),
+  warm tilled soil in two ridges per row of plots; the crops in the beds are new, fuller sprites (`VEG_BED`, `vgBedArt`):
+  a row of three small plants per plot, two cabbages or two staked tomatoes, one pumpkin with vines; a sprout and a young
+  leafy plant while growing. Like the reference, the plants have no ink line: their outline is the darkest step of their own
+  ramp (deep green leaves, dark brown roots and fruit). A deliberate exception to LOOK rule 1, only for the crops in the beds.
+  Cards and crate keep `VEG_ART`. Snow only on the front rim in winter.
+- Vera: fix (radish and carrot tops ran into one hedge, snow specks between leaves, pumpkin leaves too pale, a stub), then ship.

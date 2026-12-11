@@ -16902,6 +16902,25 @@ function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,
 // a small picture of a vegetable for the cards: at the panel's pixel size (3 screen px per pixel, like Ida's panel)
 function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=15;c.height=14;const x=c.getContext('2d');
   vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,7,13);c.style.width='45px';c.style.height='42px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+/* the plants in the beds (Sisi, 11 Dec 2026, her reference pictures of a lush pixel kitchen garden: "should look more like this"):
+   fuller plants in rows, three small ones or two big ones per plot, no ink line round them but the darkest step of their own
+   ramp (deep green leaves, dark brown roots and fruit), like the reference. The cards and the crate keep VEG_ART. */
+const VEG_BPAL={o:'#1f5a2e',D:'#2f7a3a',M:'#3c8a3a',m:'#5c9a3c',L:'#82b05a',H:'#b8e0a8',l:'#8fd17c',w:'#fffdf7',p:'#f4a7b9',r:'#e8506c',R:'#d9483b',q:'#c96f6f',x:'#5a3420',X:'#3b2a22',O:'#f2a03a',c:'#cf7652',y:'#ffd23f',Y:'#f2d16b',u:'#6a3aa0',v:'#b97a8c',a:'#a8e0da',A:'#6f9474',e:'#5f9a50',t:'#dfa868',T:'#c99b5c',s:'#dab78c',S:'#8a5a36'};
+const VEG_BED={
+  radish:['.oo...oo.','oLLo.oLLo','oLmLoLmLo','oMmMoMmMo','.oDMoMDo.','..ooMoo..','..oppro..','.opwrRRx.','.xprrRRx.','..xrRRx..','...xxx...'],
+  carrot:['.l.H.l.','lLlHlLl','.lLHLl.','l.LlL.l','.L.L.L.','..LmL..','...m...','..OOO..','..OOc..','..Oc...','..c....'],
+  lettuce:['...ooooo...','.ooHlLHloo.','oHlLHlLHlLo','olHlLHlLHmo','oLlHlLlHlmo','oHlmHlHlLMo','oLlmLHlmLMo','.oMmLlLlmo.','..oMMmMMo..','...ooooo...'],
+  beet:['...o...o...','..oLo.oLo..','.oLmvooLmo.','oLmMLvLmMLo','oMLmMvMvmMo','oMmMDvvMmDo','.oDDovoDDo.','..oDovvDo..','...xqvqx...','..xqrqqux..','..xqqquux..','...xquux...','....xxx....'],
+  cabbage:['....ooooo....','..ooLHHHLoo..','.oLmHLLLHmLo.','oLmHLHHHLHmLo','oLHLHHHHHLHmo','omHLHHHHHLHMo','oMLHLHHHLHLMo','oMmLHLLLHLmMo','oDMmLHHHLmMDo','.oDMmLLLmMDo.','..ooDMMMDoo..','....ooooo....'],
+  straw:['...oo.oo...','..oLmoLmo..','.oLmMoMmLo.','oLmMLmLMmLo','oMmLmMmLmMo','oDMmDMDmMDo','xRoDDoDDoRx','RrRoooooxRr','xRyx...xRyx','.xRx...xRx.','..x.....x..'],
+  potato:['..w.....w..','.wyw.w.wyw.','.owoLwyowo.','oLmLmwLmLmo','oMmMLmMLmMo','oMmDMmMmMDo','oDMmMDMmMDo','.oDMDoDMDo.','.xtxoxoxtx.','xtTTxtxtTTx','.xxx.x.xxx.'],
+  tomato:['....s....','..oos....','.oLmsoo..','oLmMsLmo.','oMRrsMmo.','.oRRsRro.','..oxsRRo.','.oLmsxxo.','oLmMsLmo.','oMmDsRro.','.oRrsRRo.','.oRRsxx..','..xxsLo..','..oLsmo..','...oso...','....S....'],
+  pumpkin:['.......oo........','..oo..oMo..ooo...','.oMMo.oMo.oMDMo..','oMDDMoxSxoMDMDo..','oDMDoxOOOxoDDo...','.oDoxOyOcOOxo....','..xOyOOcOOOcx....','.xOyOOOcOOOOcx...','.xOOOOOcOOOOcx...','oxOOOOcOOOOOcxm.m','oxcOOOcOOOOccx.mm','.oxccOcOOOcccxm..','..oxxccccccxxm...','....xxxxxxxx.....'],
+  sprout:['.o.o.','oLoLo','.oMo.','..m..'],
+  young:['...o...o...','..oLo.oLo..','.oLmLoLmLo.','oLmMLoLMmLo','oMmMoMoMmMo','.oDMoMoMDo.','..ooDMDoo..','....oDo....']
+};
+function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a)return;const h=a.length,w=a[0].length;
+  a.forEach((r,y)=>{for(let x=0;x<w;x++){const c=VEG_BPAL[r[x]];if(c)R(bx-Math.floor(w/2)+x,by-h+1+y,1,1,c);}});}
 
 /* the vegetable garden (Sisi, 11 Dec 2026: "growing vegetables should come to the front"): right behind the hedge, right of
    the gate, where the washing line was (it moved down left). A low fence on the path side and below, open at the gate
@@ -16916,9 +16935,10 @@ const VCRATE={x:216,y:405},VSIGN={x:131,y:424},VCAN={x:216,y:429},VSCARE={x:216,
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
-// where the copies of a crop stand in its plot (dx, dy of their feet): small crops two rows of three, big ones three
-const VLAY={big:[[0,4]],two:[[-5,4],[5,4]]};
-const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':'two'];
+// where the copies of a crop stand in its plot (dx, dy of their feet): a row of three small ones (the middle one drawn last,
+// in front), two cabbages or tomatoes, one pumpkin with its vines
+const VLAY={one:[[0,4]],two:[[-5,4],[5,4]],three:[[-5,4],[5,4],[0,4]]};
+const vgLay=k=>VLAY[k==='pumpkin'?'one':k==='cabbage'||k==='tomato'?'two':'three'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
@@ -16953,14 +16973,20 @@ function drawVegSoil(){
   for(let k=0;k<nb;k++)vgDrawBed(k);
   if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
 }
-function vgDrawBed(k){
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH;
-  R(x0+2,y0+3,w,h,'#5f9a50');   // its shadow on the grass, falling right and down like the crate's
-  R(x0,y0,w,h,'#2a2430');R(x0+1,y0+1,w-2,h-6,'#6b4430');   // the rim: dark outline, soil inside
-  R(x0+1,y0+1,w-2,2,'#a06c48');R(x0+1,y0+1,w-2,1,'#c69f72');R(x0+1,y0+1,2,h-6,'#8a5a36');R(x0+w-3,y0+1,2,h-6,'#a06c48');   // the back and side planks, lit from above
-  R(x0+1,y0+h-5,w-2,4,'#a06c48');R(x0+1,y0+h-5,w-2,1,'#a06c48');R(x0+1,y0+h-2,w-2,1,'#6b4430');for(let x=x0+12;x<x0+w-4;x+=18)R(x,y0+h-4,1,3,'#6b4430');   // the front plank
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{const a=cx-9,b=cy-5;R(a,b,19,11,'#8a5a36');R(a,b,19,1,'#8a5a36');R(a,cy+4,19,1,'#6e4632');});   // tilled, a furrow where the plants stand
-  if(winterOn()){vgSnow(x0+1,y0+1,w-2,true);vgSnow(x0+1,y0+h-5,w-2);}
+function vgDrawBed(k){   // Sisi, 11 Dec 2026 (her reference): a deep wooden raised bed seen from the front, dark tilled soil in ridges
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-7;
+  R(x0+2,y0+3,w,h,'#5f9a50');   // its shadow on the grass
+  R(x0,y0,w,h,'#3b2a22');   // the outline, the wood's darkest step
+  R(x0+1,y0+1,w-2,3,'#c99b5c');R(x0+1,y0+1,w-2,1,'#dab78c');R(x0+1,y0+3,w-2,1,'#8a5a36');   // the back plank, lit on top
+  R(x0+1,y0+4,3,h-11,'#bc966c');R(x0+1,y0+4,1,h-11,'#dab78c');R(x0+3,y0+4,1,h-11,'#8a5a36');   // the side planks
+  R(x0+w-4,y0+4,3,h-11,'#a06c48');R(x0+w-4,y0+4,1,h-11,'#bc966c');R(x0+w-2,y0+4,1,h-11,'#6b4430');
+  R(x0+4,y0+4,w-8,h-11,'#6b4430');R(x0+4,y0+4,w-8,1,'#3b2a22');   // the soil, in the back plank's shade at the top
+  for(let row=0;row<2;row++)[y0+8+row*12,y0+12+row*12].forEach((yy,q)=>{for(let x=x0+5;x<x0+w-5;x++){R(x,yy,1,1,(x*3+q)%7?'#8a5a36':'#a06c48');R(x,yy+1,1,1,'#5a3420');}});   // two tilled ridges per row of plots
+  R(x0,fy,w,7,'#3b2a22');R(x0+1,fy,w-2,1,'#f6ead2');R(x0+1,fy+1,w-2,5,'#c99b5c');R(x0+1,fy+1,w-2,1,'#dab78c');R(x0+1,fy+5,w-2,1,'#8a5a36');   // the front plank's tall face
+  for(let x=x0+3;x<x0+w-3;x++){if((x*5)%11<3)R(x,fy+3,1,1,'#bc966c');if((x*7)%13<2)R(x,fy+2,1,1,'#caa476');}   // its grain
+  [x0+21,x0+42].forEach(x=>R(x,fy+1,1,5,'#8a5a36'));   // board joints
+  [x0+1,x0+w-4].forEach(x=>{R(x,fy-1,3,7,'#a06c48');R(x,fy-1,3,1,'#dab78c');});   // corner posts
+  if(winterOn())vgSnow(x0+1,fy,w-2,true);   // snow only on the front rim, inside the outline (Vera: no specks between the leaves)
 }
 // a bed still to build: four stakes and a string round a darker patch of lawn
 function vgDrawLot(k){const P=vgBedRect(k);
@@ -16971,10 +16997,8 @@ function vgDrawLot(k){const P=vgBedRect(k);
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 function vgPlant1(k,p,px,py){
-  if(p<.15){R(px-2,py,5,1,'#6e4632');R(px-1,py-1,3,1,'#a06c48');return;}   // just sown: a little mound, lit on top
-  if(p<.5){R(px,py-3,1,3,'#4f9e43');R(px-1,py-4,1,1,'#8fd17c');R(px+1,py-3,1,1,'#8fd17c');return;}   // a sprout
-  if(p<1){['..k.k..','.kgkgk.','kgGgGgk','.kGgGk.','..kGk..'].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')R(px-3+x,py-4+y,1,1,VEG_LEAF[ch]);}));return;}   // a leafy little plant
-  vegArt((x,y,c)=>R(x,y,1,1,c),k,px,py);}   // ripe
+  if(p<.15){R(px-2,py,5,1,'#5a3420');R(px-1,py-1,3,1,'#8a5a36');return;}   // just sown: a little mound, lit on top
+  vgBedArt(p<.5?'sprout':p<1?'young':k,px,py);}   // a sprout, a young leafy plant, then the ripe crop
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
@@ -20729,7 +20753,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796995634"></script>
+<script src="config.js?v=1796996724"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20894,7 +20918,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 14:27';
+  const BUILD = '11.12. 14:45';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21717,7 +21741,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 14:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 14:45';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
