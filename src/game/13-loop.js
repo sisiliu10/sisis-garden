@@ -23,7 +23,7 @@ function drawBubbles(){
   livePeers().forEach(p=>{if(p.scene!==sc)return;const py=p.dk?p.y-34:p.y,lift=p.dk?0:potLift(p.pt);if(p.say)items.push({id:p.id,x:p.x,y:py,t:p.say,lift});else if(p.typing)items.push({id:p.id+'~ty',x:p.x,y:py,ty:true,lift});});
   if(sc==='house'&&hroom===5)cafeBubbles(items);   // Ida, when she takes your order
   if(sc==='house'&&(hroom===5||hroom===4))townBubbles(items,hroom===5?'cafe':'forest');   // the residents speak
-  if(sc==='house'&&hroom===4)caveBubbles(items);   // and the Neanderthals
+  if(sc==='house'&&hroom===4){caveBubbles(items);elfBubbles(items);}   // and the Neanderthals, and an elf
   const keep=new Set();
   items.forEach(it=>{keep.add(it.id);let el=bubBox.querySelector(`[data-b="${it.id}"]`);
     if(!el){el=document.createElement('div');el.className=it.ty?'bub bty':'bub';el.dataset.b=it.id;if(it.ty){el.innerHTML=PENCIL+'<i></i><i></i><i></i>';el.setAttribute('aria-label','is typing');}bubBox.appendChild(el);}

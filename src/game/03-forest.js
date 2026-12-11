@@ -242,6 +242,7 @@ function forestPointer(lx,ly){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
+  if(elfTap(lx,ly))return;   // an elf, if one is out
   if(caveTap(lx,ly))return;   // a Neanderthal
   if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
@@ -255,7 +256,7 @@ function forestAct(){
 }
 function forestUpdate(dt,t){
   if(av.y>WD_H+1){exitForest();return;}
-  wdSwingUpdate(dt);
+  wdSwingUpdate(dt);elfTick();   // shy elves vanish when you come near
   houseNear=null;
   if(wdSw)setPrompt(null);
   else{let bd=1e9;for(const o of WD_OBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -604,6 +605,7 @@ function renderForest(t){
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
   townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
+  elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
   const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');

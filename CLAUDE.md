@@ -115,6 +115,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Neanderthals in the forest (`10-cave.js`, Sisi 11 Dec 2026): Arn, Bela and little Kiko camp in the upper meadow (`CV_FIRE`,
   `CV_HUT`, `CV_LOGS`), walk their stops by the town clock, sleep by the fire at night, say a line when tapped (`caveTap`,
   one bubble at a time). Friendly, never mocking. Journey "cave".
+  Forest elves in the same file (`ELF_*`, Sisi 11 Dec 2026): sometimes out (one town hour in three, every dusk), shy, tap from
+  afar for a gesture, once a day three coins. Journey "elves".
 - Music (`09-sound.js`, Lofi, generated live): every place has its own tune (Sisi, 6 Dec 2026), chosen in `placeMood()`
   (`12-juice.js`): garden, living room (the record you put on), kitchen, arcade, treehouse, forest, café (jazzy), island,
   thought islands, focus desk. `window.__music()` tells the tests whether it plays and which tune.

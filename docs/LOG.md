@@ -1863,3 +1863,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   (friendly, never mocking). Not darkened at dusk, like the avatars. Nothing stored, nothing sent.
 - Vera: three rounds (three brown bears, sleepers like logs, the Z), then ship. Journey "cave".
 - Ideas for later: trade berries for a flint spear tip, Kiko follows you around, they join the residents' lines.
+
+## 11 Dec 2026, 17:15: sleepers as people, and forest elves
+- Sisi: the sleeping Neanderthals "look weird": they are now their day sprite laid on the back (a quarter turn, on the grid),
+  head to the fire, fur to the chin; Arn sleeps clear of the log.
+- Sisi: "sometimes forest elves". `10-cave.js` (ELF_*): in about one town hour in three and every dusk, 2-3 tiny elves (leaf
+  hood in green, teal or rose, pointy ears, a soft mint halo, a trail of mint sparkles) drift round the clearing and meadow;
+  shy (vanish in a puff within 30 px, back 7 s later); tap from afar: a gesture, once a day three coins (`garden-elf-day`).
+  Same for everyone by the clock. Vera: halo, bubble tail, sparkles fixed, then ship. Journey "elves".

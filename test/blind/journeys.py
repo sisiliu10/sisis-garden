@@ -2272,3 +2272,27 @@ def cave(pw, chk, device):
 
 
 JOURNEYS += [("D cave", cave, DESKTOP), ("P cave", cave, PHONE)]
+
+
+def elves(pw, chk, device):
+    """Forest elves (Sisi, 11 Dec 2026): sometimes out, shy when you come near, a wave and once a day three coins."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__caveVisit()")
+        chk("not always: in some town hours there are none", pg.evaluate("()=>window.__elvesOut(false)") and pg.evaluate("()=>window.__elves().length") == 0)
+        chk("in others two or three are out", pg.evaluate("()=>window.__elvesOut(true)") and 2 <= pg.evaluate("()=>window.__elves().length") <= 3)
+        e = pg.evaluate("()=>window.__elves()")[0]
+        pg.evaluate(f"()=>window.__caveVisit({e['x'] - 50},{e['y'] + 20})"); pg.wait_for_timeout(600)
+        coins = int(pg.locator("#coinN").inner_text() or 0)
+        c.point(*pg.evaluate(f"()=>window.__elfSpot('{e['k']}')"))
+        chk("tap one from a distance: it does something", wait_text_fn(pg, lambda: bool(pg.evaluate("()=>window.__elfSaid()")), 3000))
+        chk("the first time today it leaves three coins", wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text() or 0) == coins + 3, 3000), pg.evaluate("()=>window.__elfSaid()"))
+        k = e["k"]; ex = pg.evaluate(f"()=>window.__elves().find(q=>q.k==='{k}')")
+        if ex:
+            pg.evaluate(f"()=>window.__caveVisit({ex['x']},{ex['y'] + 6})"); pg.wait_for_timeout(500)
+            chk("come close and it vanishes", not any(q["k"] == k for q in pg.evaluate("()=>window.__elves()")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D elves", elves, DESKTOP), ("P elves", elves, PHONE)]

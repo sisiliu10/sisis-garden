@@ -6,7 +6,7 @@
 const CV_FIRE={x:420,y:160},CV_HUT={x:456,y:140},CV_SP=13;   // in the open upper meadow, clear of the trees
 const CV_LOGS=[[400,168],[440,170],[420,180]];
 const CV_FAM=[
-  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#6b4430','#a06c48','#3b2a22'],sleep:[384,178],
+  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#6b4430','#a06c48','#3b2a22'],sleep:[374,188],
    way:[[400,166,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
    lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
   {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c96f6f','#e9b9a9','#6b4430'],sleep:[456,180],
@@ -138,5 +138,44 @@ window.__cave=()=>caveAll().map(st=>({k:st.F.k,x:st.x,y:st.y,act:st.act||'walk',
 window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)*S,(RY+st.y-14)*S]:null;};
 window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
 window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
-window.__caveVisit=()=>{if(!(scene==='house'&&hroom===4))enterForest();av.x=392;av.y=200;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
+window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||392;av.y=y||200;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
 window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r='';for(let x=20;x<WD_W-20;x+=st){let c=forestBlocked(x,y)?'#':'.';const tr=w.T.some(t=>Math.abs(t.x-x)<st/2+6&&t.y-y>-4&&t.y-y<30);if(c==='.'&&tr)c='t';r+=c;}out.push(r);}return out.join('\n');};
+
+/* ---------- forest elves (Sisi, 11 Dec 2026: "Da sollen auch so Waldelfen sein manchmal").
+   Sometimes, not always: in about one town hour in three, and every evening at dusk, two or three little elves in leaf hoods
+   drift between the trees round the clearing and the meadow, a faint glow about them. Shy: come close and they vanish in a puff
+   of sparkles, to turn up a little way off. Tap one from a distance: it waves; once a day one leaves you a few coins.
+   When and where comes from the clock, so friends in the forest see them together. Nothing is sent anywhere. ---------- */
+const ELF_SPOTS=[[262,318],[318,392],[372,330],[430,388],[470,318],[220,170],[300,140],[520,140],[120,330],[80,250]];
+const ELF_MAP=['....k....','...kgk...','..kgGgk..','.kgggggk.','kgkssskgk','sksesesks','.ksssssk.','..kkkkk..','.ktttttk.','kstttttsk','.ktttttk.','..kbkbk..','..kk.kk..'];
+const ELF_LINES=['The elf giggles and waves.','A tiny bow, then a wink.','It whispers something to a leaf.','It holds a finger to its lips: shh.','It points at the tallest tree and smiles.'];
+const elfGone={};   // on this device: an elf that fled stays away a few seconds
+let elfSay=null;
+function elfOut(){const now=townNow(),slot=Math.floor(now/TOWN_H),h=(now%TOWN_DAY)/TOWN_H;
+  const r=rng(slot*7919+13)();return (h>=18&&h<21)||r<.34;}   // dusk every day, otherwise one hour in three
+function elfAll(){if(!elfOut())return [];const now=townNow(),slot=Math.floor(now/TOWN_H),g=rng(slot*104729+7),n=2+Math.floor(g()*2),out=[];
+  for(let i=0;i<n;i++){const sp=ELF_SPOTS[Math.floor(g()*ELF_SPOTS.length)],ph=g()*6.28,sp2=.35+g()*.3,k='e'+i;
+    const t=now*sp2+ph,x=Math.round(sp[0]+Math.sin(t)*26+Math.sin(t*2.3)*6),y=Math.round(sp[1]+Math.cos(t*.7)*14);
+    if(elfGone[k]&&elfGone[k].until>performance.now())continue;
+    out.push({k,x,y,face:Math.cos(t)>0?1:-1,hue:i});}
+  return out;}
+function elfDraw(e,t,nb){const hoods=[['#5c9a3c','#8fd17c'],['#4796a8','#a8e0da'],['#b97a8c','#f4a7b9']][e.hue%3],bob=Math.round(Math.sin(t*3+e.x)*2),top=e.y-16+bob;
+  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#13240f');X.globalAlpha=.07+nb*.02;ell(e.x,e.y-8+bob,10,10,'#a8e0da');X.globalAlpha=.12+nb*.03;ell(e.x,e.y-8+bob,6,7,'#a8e0da');X.globalAlpha=1;   // a soft two-step halo round the body
+  const P={k:'#2a2430',g:hoods[0],G:hoods[1],s:'#fde4d0',e:'#2a2430',t:'#4f9e43',b:'#6b4430'};
+  ELF_MAP.forEach((r,j)=>{for(let i=0;i<9;i++){const c=r[i];if(c==='.')continue;R(e.x-4+(e.face<0?8-i:i),top+j,1,1,P[c]);}});
+  for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);X.globalAlpha=1-u;R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');X.globalAlpha=1;}}   // a trail of little mint sparkles behind it
+function elfItems(t,nb){return elfAll().map(e=>({y:e.y,d:()=>elfDraw(e,t,nb)}));}
+// shy: you come within reach, it vanishes in a puff and comes back a little later somewhere along its path
+function elfTick(){elfAll().forEach(e=>{if(Math.hypot(e.x-av.x,e.y-av.y)<30){elfGone[e.k]={until:performance.now()+7000};
+  for(let n=0;n<10;n++)wdParts.push({kind:'puff',x:e.x+(Math.random()-.5)*8,y:e.y-8+(Math.random()-.5)*8,vx:(Math.random()-.5)*20,vy:-10-Math.random()*10,age:0,life:.6});
+  try{Sfx.paper(.2);}catch(ex){}}});}
+function elfTap(lx,ly){const e=elfAll().find(q=>Math.abs(lx-q.x)<9&&ly>q.y-22&&ly<q.y+3);if(!e)return false;
+  let txt=ELF_LINES[Math.floor(townNow()/7+e.hue)%ELF_LINES.length];const day=new Date().toISOString().slice(0,10);
+  let got='';try{got=localStorage.getItem('garden-elf-day')||'';}catch(ex){}
+  if(got!==day){try{localStorage.setItem('garden-elf-day',day);}catch(ex){}const w=wallet();w.n+=3;saveWallet();txt='The elf leaves three shiny coins at your feet, then hides.';try{Sfx.coin(true);}catch(ex){}}
+  elfSay={k:e.k,t:txt,until:performance.now()+4200};return true;}
+function elfBubbles(items){if(!elfSay||elfSay.until<performance.now())return;const e=elfAll().find(q=>q.k===elfSay.k);if(e)items.push({id:'elf',x:e.x,y:e.y+14,t:elfSay.t,lift:0});}   // an elf is half a person high: the tail right above its hood
+window.__elves=()=>elfAll().map(e=>({k:e.k,x:e.x,y:e.y}));
+window.__elvesOut=on=>{townOff=0;if(on===undefined)return elfOut();for(let k=0;k<400;k++){if(elfOut()===on)return true;townOff+=TOWN_H;}return false;};
+window.__elfSpot=k=>{const e=elfAll().find(q=>q.k===k);return e?[(RX+e.x)*S,(RY+e.y-8)*S]:null;};
+window.__elfSaid=()=>elfSay&&elfSay.until>performance.now()?elfSay.t:null;
