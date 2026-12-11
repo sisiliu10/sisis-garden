@@ -122,7 +122,7 @@ const WD_OBJ=[
 function wdPick(i){const b=wdBag();if(b.bu[i]){wdSayAt('Picked today. They grow back tomorrow');try{Sfx.err();}catch(e){}return;}
   b.bu[i]=1;b.b+=WD_BERRIES;wdSave();try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}
   for(let k=0;k<WD_BERRIES;k++)wdParts.push({kind:'berry',x:WD_BUSH[i].x-6+Math.random()*12,y:WD_BUSH[i].y-6,vx:(av.x-WD_BUSH[i].x)*1.4+(Math.random()-.5)*10,vy:-26-Math.random()*10,age:0,life:.7+k*.04});
-  wdSayAt('+'+WD_BERRIES+' berries');}
+  wdSayAt('+'+WD_BERRIES+' berries\nfor your crate');}   // two lines, the bubble as wide as the longer one (Vera)
 function wdSayAt(t){sayFish(t,1800);}   // the speech bubble over you (sharp DOM text)
 
 /* ---------- walking: a real path on a 4 px grid (round trees, along the stream, over the stones) ---------- */
@@ -638,6 +638,7 @@ function wdGateList(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#16214a'
   return L;}
 function forestGateBlocked(x,y){const gx=WD_GATE.x;return WD_EDGE.some(([dx,ty])=>Math.hypot(x-(gx+dx),(y-ty)*2)<5)||Math.hypot(x-(gx-6),(y-(WD_GATE.y-4))*2)<2;}
 
+window.__forestBerries=n=>{const b=wdBag();b.b=n;wdSave();};   // the tests fill the bag (selling them at the crate)
 window.__forest_t=()=>{const b=wdBag();return {room:scene==='house'&&hroom===4,spears:wdSpearsLeft(),berries:b.b,boar:b.m.boar,rabbit:b.m.rabbit,
   animals:wdAnimals.map(a=>({k:a.k,x:a.x,y:a.y})),picked:b.bu.slice(),spear:!!wdSpear,x:av.x,y:av.y,side:wdSideOf(av.x,av.y),swing:wdSw?wdSw.ph:null,
   view:{rx:RX,ry:RY,w:W,h:H}};};

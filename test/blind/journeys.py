@@ -1799,6 +1799,17 @@ def veg(pw, chk, device):
         before = V()["coins"]
         c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(700)
         chk("selling the berries empties them from the crate and pays coins", "berry" not in V()["crate"] and V()["coins"] > before, str(V()))
+        # berries picked in the forest go into the crate at home and sell there (Sisi decided: forest phase 2, sell berries)
+        c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
+        pg.evaluate("()=>window.__forestBerries(12)")
+        chk("the forest's berries show in your crate", V()["shown"].get("berry") == 12, str(V()))
+        c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
+        chk("the crate card lists them as Berries ×12", "Berries ×12" in pg.locator("#vegL").inner_text(), pg.locator("#vegL").inner_text())
+        before = V()["coins"]
+        c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(700)
+        fb = pg.evaluate("()=>window.__forest_t().berries")
+        chk("selling them pays coins and empties the forest bag's berries", fb == 0 and V()["coins"] > before and "berry" not in V()["shown"], str(V()) + " forest " + str(fb))
+        chk("the forest row is saved with the berries gone", wait_text_fn(pg, lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/forest$/.test(k));return k?window.__store[k].data.b:null}") == 0, 4000))
     finally:
         c.close()
 

@@ -2,7 +2,7 @@
 usage: python3 test/shots.py [outdir] [place,place,...]    (default outdir: /tmp/garden-shots, all places)
 Uses the built index.html with the mock Supabase (test/mock-supabase.js) and test/fixture.json, real clock.
 Each place: <outdir>/<place>_<width>.png plus <place>_<width>.err.txt when the page threw errors, and one contact sheet per size.
-SEASON=winter|none pins the season (default: the date). Takes about 2.5 min for all 20 shots.
+SEASON=winter|none pins the season (default: the date). INDEX=<file> shoots another build (a "before": git show origin/main:index.html > /tmp/before.html). Takes about 2.5 min for all 20 shots.
 The phone is shot at device pixel ratio 3, like a real iPhone (8 Dec 2026: at ratio 1 the game falls back to its smallest
 whole scale, so rooms looked like postage stamps that no real phone shows); its PNGs are 1170 px wide."""
 import asyncio, json, sys, os
@@ -15,7 +15,7 @@ TMP = '/tmp/garden-shots-page'; os.makedirs(TMP, exist_ok=True)
 MOCK = open(R + '/test/mock-supabase.js').read()
 CFG = "window.GARDEN_CONFIG={url:'https://x.supabase.co',key:'k'};"
 open(TMP + '/config.js', 'w').write(CFG)  # file:// pages can't be routed, so the mock config sits next to the page
-h = open(R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
+h = open(os.environ.get('INDEX') or R + '/index.html').read(); a = "function flushSave(){"; assert h.count(a) == 1
 # Google Fonts can't be reached here: the game's own font files (the CrazyGames build bundles them) stand in, so text looks real
 FF = ''.join('@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-%d-normal.woff2) format("woff2");font-weight:%d}' % (w, w) for w in (400, 500, 600, 700))
 FF += '@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2")}'
@@ -43,6 +43,10 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('crate', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2};m.d='';vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=124;av.y=436;av.target=null;camY=camFor(av.y)"], 1.5),   # forest berries in the crate (the crate's coin)
+    ('crate-card', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2,berry:3};vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=200;av.y=412;av.target=null;camY=camFor(av.y)", "openVegCrate()"], 1.0),
+    ('forest-pick', ["goScene('forest')", "new Promise(r=>setTimeout(r,4500))", "__forestNear('bush0')", "wdPick(0)"], 0.6),   # the line you get when you pick berries
+    ('garden-veg', [PROJ, "(()=>{const m=vgMine();m.n=3;const t=Date.now();m.p=m.p.map((q,i)=>i<15?{c:['radish','carrot','lettuce','beet','cabbage','pumpkin'][i%6],t:t-(i%3?36e5*20:6e4)}:null);m.b={carrot:2};vgSave();})()", "av.x=170;av.y=470;av.target=null;camY=camFor(av.y)"], 2.0),   # the vegetable garden with all three beds, ripe and growing
     ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]
