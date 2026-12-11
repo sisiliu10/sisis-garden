@@ -1748,3 +1748,18 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 11 Dec 2026, 10:20: gnomes off the vegetable crate
 - Sisi: in André's garden a gnome hid the crate with his harvest. The first two gnome spots stood on the crate and the bed's
   edge; now left of the pond and right of the path ([24,522],[140,458]); the third stays. Hooks `__decoOwn`, `__avAt` for screenshots.
+
+## 11 Dec 2026, late morning: the vegetable garden comes to the front
+- Sisi (yes to my plan 1-3; place: right of the gate): the bed left the bottom-left corner. Behind the hedge, right of the
+  gate, a fenced vegetable garden (`VZONE`): up to three raised beds of six plots (`VBEDS`, 18 plots in the row, `n` = beds
+  built). You start with one; the next is a roped-off lot with a price sign (60, then 150 coins, `VBED_COST`, `openVegBuild`).
+  Fence on the path side open at each lane, on the forest side and below; the hedge is its top. Inside on the right:
+  scarecrow, a bigger crate, watering can, berry bush. Ripe plots: one sun-yellow star on the plant, then the other.
+  "3 ripe" with a carrot sticker beside the coins (`#ripe`, `vgRipeN`); a tap walks you to the first ripe plot.
+- Moved for it: the washing line (to-dos) down left (row 2 in front of the hedge, left of the gate), the seesaw below it
+  (you walk round the plank now, `gGo`), grill and bucket, the forest path and sign 10 px lower, gnome, bench, bird,
+  bubble-blaster crate, zoo spots. Grill opened from the path side.
+- bridge.js `vegDoc` keeps 18 plots and `n`. Old rows: their six plots are bed 1.
+- Vera: fix (pileup at the bottom fence, props floating outside, twinkle like dust), then ship. Tests: veg (18 plots, beds 1),
+  first round ("behind the hedge").
+- Next (agreed with Sisi, not built): Ida orders vegetables from you each day.

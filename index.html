@@ -1693,12 +1693,13 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #bHome.hst[hidden]{display:none}
 .chatbtn.hst,.chatbtn.hst[aria-expanded="true"]{width:40px;height:40px;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;background-position:center;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28))}
 .chatbtn.hst[aria-expanded="true"]{transform:translateY(1px)}
-#live,#coins.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#ffffff;
+#live,#coins.coinp,#ripe.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#ffffff;
   text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
 #live::before{width:6px;height:6px;box-shadow:0 0 0 1px #2a2430}
 #live .all{color:#f6ead2}
 #coins.coinp .ci{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
-@media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}
+@media (max-width:560px){#live,#coins.coinp,#ripe.coinp{font-size:11px;padding:2px}}
+#ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
 
@@ -1793,6 +1794,10 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .cfpt{margin:12px 0 0;font-size:12px;line-height:14px;color:#4a3830}
 .cfpx{display:block;margin:10px auto 0;background:none;border:0;color:#2a2430;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 #cfpM .mx{display:none}   /* Cancel below is the way out */
+/* "3 ripe" next to the coins (Sisi, 11 Dec 2026) */
+.ripep{cursor:pointer;gap:5px}
+.ripep[hidden]{display:none}
+#ripeI canvas{width:18px!important;height:17px!important;display:block}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -1806,7 +1811,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 <canvas id="c"></canvas>
 <div id="world"><div class="title" id="title"><div class="t1" id="tName">Sisi's</div><div class="t2">Garden</div><div class="sub" id="tSub"></div></div></div>
 
-<div class="hud l"><div class="chip" id="mood" hidden><span class="h">♥</span> <span id="moodTxt"></span></div><button class="btn dark" id="bHome" aria-label="Home" title="Home" hidden>← Home</button><button type="button" id="live" class="live" aria-label="Who is here">···</button><button type="button" id="coins" class="coinp" aria-label="Coins and shop"><i class="ci"></i><span id="coinN">0</span></button><div class="potc" id="potC" role="timer" hidden><canvas id="potCI" width="7" height="10"></canvas><span id="potCT"></span></div></div>
+<div class="hud l"><div class="chip" id="mood" hidden><span class="h">♥</span> <span id="moodTxt"></span></div><button class="btn dark" id="bHome" aria-label="Home" title="Home" hidden>← Home</button><button type="button" id="live" class="live" aria-label="Who is here">···</button><button type="button" id="coins" class="coinp" aria-label="Coins and shop"><i class="ci"></i><span id="coinN">0</span></button><button type="button" id="ripe" class="coinp ripep" aria-label="Ripe vegetables" hidden><span id="ripeI"></span><span id="ripeN"></span></button><div class="potc" id="potC" role="timer" hidden><canvas id="potCI" width="7" height="10"></canvas><span id="potCT"></span></div></div>
 <div class="coinpop" id="coinPop" aria-hidden="true"></div>
 <div class="hud r"><span class="frw"><button class="btn ico" id="bGardens" aria-label="Friends" title="Friends"><svg viewBox="0 0 13 11" width="26" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" opacity=".55"/><rect x="9" y="0" width="1" height="1" opacity=".55"/><rect x="10" y="0" width="1" height="1" opacity=".55"/><rect x="7" y="1" width="1" height="1" opacity=".55"/><rect x="8" y="1" width="1" height="1" opacity=".55"/><rect x="9" y="1" width="1" height="1" opacity=".55"/><rect x="10" y="1" width="1" height="1" opacity=".55"/><rect x="11" y="1" width="1" height="1" opacity=".55"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1" opacity=".55"/><rect x="8" y="2" width="1" height="1" opacity=".55"/><rect x="9" y="2" width="1" height="1" opacity=".55"/><rect x="10" y="2" width="1" height="1" opacity=".55"/><rect x="11" y="2" width="1" height="1" opacity=".55"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1" opacity=".55"/><rect x="9" y="3" width="1" height="1" opacity=".55"/><rect x="10" y="3" width="1" height="1" opacity=".55"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1" opacity=".55"/><rect x="9" y="5" width="1" height="1" opacity=".55"/><rect x="10" y="5" width="1" height="1" opacity=".55"/><rect x="11" y="5" width="1" height="1" opacity=".55"/><rect x="12" y="5" width="1" height="1" opacity=".55"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1" opacity=".55"/><rect x="8" y="6" width="1" height="1" opacity=".55"/><rect x="9" y="6" width="1" height="1" opacity=".55"/><rect x="10" y="6" width="1" height="1" opacity=".55"/><rect x="11" y="6" width="1" height="1" opacity=".55"/><rect x="12" y="6" width="1" height="1" opacity=".55"/><rect x="6" y="7" width="1" height="1" opacity=".55"/><rect x="7" y="7" width="1" height="1" opacity=".55"/><rect x="8" y="7" width="1" height="1" opacity=".55"/><rect x="9" y="7" width="1" height="1" opacity=".55"/><rect x="10" y="7" width="1" height="1" opacity=".55"/><rect x="11" y="7" width="1" height="1" opacity=".55"/><rect x="12" y="7" width="1" height="1" opacity=".55"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1" opacity=".55"/><rect x="10" y="8" width="1" height="1" opacity=".55"/><rect x="11" y="8" width="1" height="1" opacity=".55"/><rect x="12" y="8" width="1" height="1" opacity=".55"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1" opacity=".55"/><rect x="11" y="9" width="1" height="1" opacity=".55"/><rect x="12" y="9" width="1" height="1" opacity=".55"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1" opacity=".55"/><rect x="11" y="10" width="1" height="1" opacity=".55"/><rect x="12" y="10" width="1" height="1" opacity=".55"/></svg></button><button class="btn ico" id="bAdd" aria-label="Add" title="Add a project or skill">+</button></span><button class="btn" id="bJump" hidden>Skills ↓</button><button class="btn" id="bMusic" type="button">♪</button><button class="btn" id="bHelp" aria-label="Help" title="Help">?</button></div>
 <div class="banner" id="banner" hidden></div>
@@ -4641,7 +4646,7 @@ window.__treeWig=()=>thWig;
    friends see you walking and swinging. Team brief: docs/TEAM.md. */
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
-const WD_GATE={get x(){return Math.round(CW+OX-16);},y:498};
+const WD_GATE={get x(){return Math.round(CW+OX-16);},y:508};   // below the vegetable garden's fence (11 Dec 2026)
 const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));
@@ -14595,7 +14600,7 @@ function drawSlide(t){
 // One seat at each end. Whoever's end is on the ground pushes off (tap the seesaw, or space) and the other end comes
 // down, so two people take turns. Alone you just bounce up and land again. Nobody owns the plank: everyone runs the
 // same little simulation from the riders' pushes, which travel in presence as ws:[seat, pushes, end that is down].
-const WS={x:190,y:466,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
+const WS={x:56,y:502,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
 const WS_MAX=Math.asin(WS.h/WS.L);              // tilt at which an end touches the grass
 let wsTaps=[],wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
 const wsSide=i=>i?1:-1;                          // seat 0 is the left end (down = negative tilt), seat 1 the right
@@ -14610,7 +14615,7 @@ function wsRiders(){const r=[null,null];
 function goSeesaw(lx){
   if(av.swim||av.jump||knock||slide||passOf)return;if(riding)dismount();
   const r=wsRiders();let i=lx<WS.x?0:1;if(r[i])i=1-i;if(r[i]){const [gx,gy]=wsStand(lx<WS.x?0:1);av.target={x:gx,y:gy+4};return;}
-  pendWs=i;av.run=false;const [gx,gy]=wsStand(i);av.target={x:gx,y:gy};}
+  pendWs=i;av.run=false;const [gx,gy]=wsStand(i);gGo(gx,gy);}   // round the plank if you come from above (11 Dec 2026: the seesaw lies below the washing line now)
 function wsSit(i){pendWs=null;wsSeat=i;av.target=null;av.moving=false;av.swim=false;wsN=0;lastPres='';Sfx.sit(.6);
   const r=wsRiders();if(!r[1-i])wsDown=i;}       // alone: your end goes down
 function wsStandUp(walkTo){if(wsSeat===null)return;const [gx,gy]=wsStand(wsSeat);wsSeat=null;av.x=gx;av.y=gy;av.dir=gx<WS.x?-1:1;lastPres='';
@@ -14701,7 +14706,7 @@ window.__trampSpot=()=>window.__garden(DECO_AT.tramp[0],DECO_AT.tramp[1]-10);win
 
 /* ================= clotheslines = to-do list ================= */
 const GD={"G":[{"r":["...ooooooooo...",".ooaaaxxxaaaoo.","oahaaaaxaaaaaao","oaaaaaaaaaaaaao","oabaaaaaaaaabao",".oooxxxxxxxooo.","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...oxxxxxxxo...","...oaaaaaaao...","...obbbbbbbo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oxxkxxxkxxo","oahaaaaaaao","oahaabaaabo","oahaaoaaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","oahao.oaabo","owwwo.owwwo","ooooo.ooooo"],"p":[2,8]},{"r":["oooo...oooo..","oxxo...oxxo..","owwo...owwo..","oxxo...oxxo..","oaao...oaao..","ohao...ohao..","oaaoo..oaaoo.","oaaaxo.oaaaxo","obbbxo.obbbxo",".oooo...oooo."],"p":[1,8]},{"r":["...oo...oo...","..oaao.oaao..","..oaaoooaao..","..oaaaaaaao..","..ohaaaaaao..","...oxxxxxo...","..oaaaaaaao..",".oahaaaaaaao.",".oaaaawaaaao.","oahaaaaaaaaao","oaawaaaaawaao","oaaaaaaaaaaao","obbbbbbbbbbbo","ooooooooooooo"],"p":[3,9]},{"r":[".....ooooo.....","....obbbbbo....","..ooobbbbbooo..",".oaaaowbwoaaao.","oaahaawawaaaaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoabbbbbaoaao","oaaoabaaabaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...ooooooooo..."],"p":[6,8]},{"r":["ooooooooooooo","oxxxxxwxxxxxo","oahaaawaaaaao","oaawaaaaawaao","oahaaaoaaaabo","oaawao.oawabo","oahaao.oaaabo","obbbbo.obbbbo","oooooo.oooooo"],"p":[2,10]},{"r":[".ooooooo.","oaaaaaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oahaoaaao","oxxxoxxxo","oaaaoaaao","oaaaobbbo","oxxxowowo","oahao....","oaaao....","oxxxo....","obbbo....","owowo...."],"p":[4]},{"r":["....ooooooo....","..oooxxxxxooo..",".oaaaaaaaaaaao.","oaahaaaaaaaaaao","oaaowxwxwxwoaao","oaaoxwxwxwxoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oaaoaaaaaaaoaao","oxxoaaaaaaaoxxo","oooobbbbbbboooo","...oxxxxxxxo...","...ooooooooo..."],"p":[4,10]},{"r":["ooooooooooo","oaaaaaaaaao","oxxxxxxxxxo","oahaaaaaaao","oahaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oaaaaaaaaao","oxxxxxxxxxo","oaaaaaaaaao","oxxxxxxxxxo","obbbbbbbbbo","owowowowowo"],"p":[2,8]},{"r":["....ooo....","...owwwo...","...owwwo...","..ooooooo..",".oaahaaaao.","oaahaaaaaao","oaaaaaaaaao","oxwxwxwxwxo","oxxxxxxxxxo","oxbxbxbxbxo",".ooooooooo."],"p":[5]}],"COL":[["#f4a7b9","#f6ead2"],["#6fa6e3","#f2d16b"],["#f2d16b","#d9483b"],["#b8e0a8","#f6ead2"],["#c9a6e8","#6a3aa0"],["#f6ead2","#e8506c"],["#cf7652","#f6ead2"],["#a8e0da","#4b9bd6"]],"BASKET":["..oooooooo..",".owwxxwwaao.","oooooooooooo","okbkbkbkbkbo","obkbkbkbkbko","okbkbkbkbkbo",".obkbkbkbko.","..oooooooo.."]};
-const CLN={x0:140,x1:229,rows:[398,436],h:23,per:5,max:10,bx:220,by:407};
+const CLN={x0:14,x1:90,rows:[474,372],h:23,per:5,max:10,bx:100,by:462};   // down left since 11 Dec 2026 (the vegetable garden took its place); the second line hangs in front of the hedge
 const tdKind=td=>Number.isInteger(td.k)?td.k%GD.G.length:(hashStr(td.id||td.text)>>>0)%GD.G.length;
 const tdCi=td=>Number.isInteger(td.c)?td.c%GD.COL.length:(hashStr(td.id||td.text)>>>3)%GD.COL.length;
 const todosOf=()=>{const v=V();return v&&Array.isArray(v.todos)?v.todos:[];};
@@ -14801,7 +14806,7 @@ function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
 function onPondTap(x,y){return inPond(x,y,4)||onDock(x,y);}
 // your catch lives in a little wooden bucket next to the dock: tap it to see all your fish
-const BUCKET={x:138,y:500};
+const BUCKET={x:146,y:506};
 function bucketAt(x,y){return Math.abs(x-BUCKET.x)<7&&y>BUCKET.y-12&&y<BUCKET.y+3;}
 function bucketBlocked(x,y){return Math.abs(x-BUCKET.x)<5&&Math.abs(y-BUCKET.y)<3;}
 function drawBucket(t){const x=BUCKET.x,y=BUCKET.y,n=FISH.filter(f=>inBucket(tankFish(),f.id)).length;
@@ -15129,7 +15134,7 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:99,y:498};
+const GRILL={x:100,y:498};
 function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
 let grilling=null;
@@ -15155,7 +15160,7 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
   if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  gGo(GRILL.x-15,GRILL.y+1,()=>{av.back=false;openGrill();});   // round the bucket and the dock, e.g. coming back from the forest
+  gGo(GRILL.x+13,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
@@ -15366,9 +15371,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[230,442],flam:[176,542],gnome:[24,522],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[218,552],bird:[12,334],flam:[176,542],gnome:[64,562],arch:[120,356],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[186,500],[226,526],[30,556]],bird:[[230,442],[12,334],[226,560]],flam:[[176,542],[66,538],[148,548]],gnome:[[24,522],[140,458],[228,492]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
+const DECO_SPOTS={bench:[[218,552],[30,556],[218,526]],bird:[[12,334],[104,566],[232,566]],flam:[[176,542],[66,538],[148,548]],gnome:[[64,562],[8,548],[236,540]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;
@@ -15984,7 +15989,7 @@ window.__carSpot=()=>window.__garden(DECO_AT.car[0],DECO_AT.car[1]-6);window.__d
 // to put it back. Friends see you holding it and see the bubbles too.
 // Campfire: two logs to sit on. Tap the fire: you sit down and hold a marshmallow over the flames. It turns golden,
 // then brown, then burns. Tap the fire, yourself or space to eat it; tap anywhere else to get up.
-const GUN_AT=[166,426], FIRE={x:74,y:236};
+const GUN_AT=[14,526], FIRE={x:74,y:236};
 let gun=null,pendGun=false,gunKey='',gunBursts=0,bubs=[];
 let fireSeat=null,pendFire=null,mallow={t:0};
 
@@ -16041,7 +16046,7 @@ function drawGunCrate(x,y,withGun){
 }
 function onGunCrate(lx,ly){if(!hereOwns('gun'))return false;const [x,y]=GUN_AT;return Math.abs(lx-x)<10&&ly>y-15&&ly<y+3;}
 function goGun(){if(toyBusy())return;if(riding)dismount();if(fireSeat!==null)fireOff();
-  const [x,y]=GUN_AT;pendGun=true;av.run=false;av.target={x:x+(av.x<x?-11:11),y:y+2};}
+  const [x,y]=GUN_AT;pendGun=true;av.run=false;gGo(x+(av.x<x&&x>20?-11:11),y+2);}
 function gunPick(){pendGun=false;av.target=null;gun={e:0};gunKey=gardenKey();lastPres='';try{Sfx.click();}catch(e){}
   for(let i=0;i<6;i++){const [mx,my]=gunMuzzle(av.x,av.y,av.dir||1);addBubble(mx,my,av.dir||1,true);}}
 function gunPut(){if(!gun)return;gun=null;pendGun=false;lastPres='';try{Sfx.click();}catch(e){}}
@@ -16269,15 +16274,15 @@ function zooPick(list,r){const n=list.length,o=Math.floor(r*n);for(let i=0;i<n;i
 function zooNear(list,r,offs){const n=list.length;for(let i=0;i<n;i++){const [px,py]=posOf(list[(Math.floor(r*n)+i)%n]);for(const [dx,dy] of offs)if(zooFree(px+dx,py+dy))return [px+dx,py+dy];}return null;}
 // where each animal turns up (x,y = where its feet are)
 const ZOO_SPOT={
-  sparrow:r=>zooPick([[150,206],[34,214],[176,372],[214,240],[62,300]],r),
-  robin:r=>zooPick([[154,264],[96,374],[206,366],[30,250]],r),
+  sparrow:r=>zooPick([[150,206],[34,214],[100,364],[214,240],[62,300]],r),
+  robin:r=>zooPick([[154,264],[96,374],[222,352],[30,250]],r),
   duck:r=>[80+Math.round(r*16),532],
   squirrel:r=>zooPick([[146,151],[228,155],[8,157],[112,150]],r),
   butterfly:r=>{const S=skills();if(!S.length)return null;const [bx,by]=posOf(S[Math.floor(r*S.length)]);return [bx,by];},
   rabbit:r=>zooNear(projects(),r,[[18,-5],[-18,-5],[20,2]])||zooPick([[200,300],[40,320]],r),
   finch:()=>{const s=DECO_SPOTS.bird[0];return [s[0]+9,s[1]+2];},
   frog:r=>r<.5?[60,512]:[184,512],
-  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[200,420]],r),
+  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[60,566]],r),
   hedgehog:()=>[COMP.x+25,COMP.y+9],
   owl:r=>[[108,428],[132,380],[132,476]][Math.floor(r*3)],   // on top of a lantern
   fox:()=>[FIRE.x+2,FIRE.y+13],
@@ -16933,17 +16938,30 @@ function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,
 function vegIcon(k,cut){const a=VEG_ART[k],c=document.createElement('canvas');c.width=15;c.height=14;const x=c.getContext('2d');
   vegArt((px,py,col)=>{x.fillStyle=col;x.fillRect(px,py,1,1);},k,7,13);c.style.width='45px';c.style.height='42px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 
-// the patch: a raised bed with a wooden rim (no fence, Sisi), two rows of three plots, a carrot sign on a stake at its
-// left, the crate on the right (above the grill); a way stays open between the bed and the grill
-const VPLOTS=[[26,468],[48,468],[70,468],[26,480],[48,480],[70,480]],VPATCH={x0:14,y0:460,x1:84,y1:491},VCRATE={x:98,y:474},VSIGN={x:5,y:494};   // grass shows between the sign and the bed (Vera)
+/* the vegetable garden (Sisi, 11 Dec 2026: "growing vegetables should come to the front"): right behind the hedge, right of
+   the gate, where the washing line was (it moved down left). A low fence on the path side and below, open at the gate
+   (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
+   coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
+   beds are where you stand to plant (you plant from the front). */
+const VBW=64,VBH=31,VBEDS=[{x0:140,y0:368},{x0:140,y0:407},{x0:140,y0:446}],VBED_COST=[0,60,150];
+const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
+const VZONE={x0:136,y0:364,x1:228,y1:488},VLANES=[[397,409],[436,448],[475,487]];   // the fence on the path side opens at each lane
+const VGATE={y0:397,y1:409};
+const VCRATE={x:216,y:405},VSIGN={x:131,y:424},VCAN={x:216,y:429},VSCARE={x:216,y:386};
+const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
+const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
+const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
 // where the copies of a crop stand in its plot (dx, dy of their feet): small crops two rows of three, big ones three
 const VLAY={big:[[0,4]],two:[[-5,4],[5,4]]};
 const vgLay=k=>VLAY[k==='cabbage'||k==='pumpkin'?'big':'two'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
-  const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
+  const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
+  const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
-  return {p,b,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:''};}
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:''};}
+const vgBeds=()=>vgHere().n||1;
+const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
 const vgKey=()=>'garden-veg-'+(myId||'me');
 function vgMine(){
@@ -16966,14 +16984,25 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 
 /* ---- drawing: the soil lies flat on the grass (drawn under everything), each plot's crop stands up and is sorted by depth ---- */
 function drawVegSoil(){
-  const P=VPATCH,x0=P.x0,y0=P.y0,w=P.x1-P.x0,h=P.y1-P.y0;
+  const nb=vgBeds();
+  for(let k=0;k<nb;k++)vgDrawBed(k);
+  if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
+}
+function vgDrawBed(k){
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH;
   R(x0+2,y0+3,w,h,'#5f9a50');   // its shadow on the grass, falling right and down like the crate's
   R(x0,y0,w,h,'#2a2430');R(x0+1,y0+1,w-2,h-6,'#6b4430');   // the rim: dark outline, soil inside
   R(x0+1,y0+1,w-2,2,'#a06c48');R(x0+1,y0+1,w-2,1,'#c69f72');R(x0+1,y0+1,2,h-6,'#8a5a36');R(x0+w-3,y0+1,2,h-6,'#a06c48');   // the back and side planks, lit from above
   R(x0+1,y0+h-5,w-2,4,'#a06c48');R(x0+1,y0+h-5,w-2,1,'#a06c48');R(x0+1,y0+h-2,w-2,1,'#6b4430');for(let x=x0+12;x<x0+w-4;x+=18)R(x,y0+h-4,1,3,'#6b4430');   // the front plank
-  VPLOTS.forEach(([cx,cy])=>{const a=cx-10,b=cy-5;R(a,b,21,11,'#8a5a36');R(a,b,21,1,'#8a5a36');R(a,cy+4,21,1,'#6e4632');});   // tilled, a furrow where the plants stand
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{const a=cx-9,b=cy-5;R(a,b,19,11,'#8a5a36');R(a,b,19,1,'#8a5a36');R(a,cy+4,19,1,'#6e4632');});   // tilled, a furrow where the plants stand
   if(winterOn()){vgSnow(x0+1,y0+1,w-2,true);vgSnow(x0+1,y0+h-5,w-2);}
 }
+// a bed still to build: four stakes and a string round a darker patch of lawn
+function vgDrawLot(k){const P=vgBedRect(k);
+  X.globalAlpha=.35;R(P.x0+2,P.y0+2,VBW-4,VBH-4,'#4f9e43');X.globalAlpha=1;
+  for(let x=P.x0+2;x<P.x1-2;x+=2){R(x,P.y0+1,1,1,'#f6ead2');R(x,P.y1-2,1,1,'#f6ead2');}
+  for(let y=P.y0+1;y<P.y1-1;y+=2){R(P.x0+1,y,1,1,'#f6ead2');R(P.x1-2,y,1,1,'#f6ead2');}
+  [[P.x0+1,P.y0+1],[P.x1-2,P.y0+1],[P.x0+1,P.y1-2],[P.x1-2,P.y1-2]].forEach(([x,y])=>{R(x-1,y-4,3,5,'#2a2430');R(x,y-3,1,4,'#c99b5c');});}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 function vgPlant1(k,p,px,py){
@@ -16985,7 +17014,9 @@ function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
   const tx=cx+8;
-  if(p>=1&&!visiting&&Math.floor(t*1.5+i)%4===0){R(tx,cy-4,1,1,'#f6ead2');R(tx-1,cy-3,3,1,'#f6ead2');R(tx,cy-2,1,1,'#f6ead2');}   // a little twinkle inside the plot: ready
+  if(p>=1&&!visiting){   // ripe: two little stars take turns over the plot (Sisi, 11 Dec 2026: ripe ones should stand out)
+    const st=(x,y)=>{R(x,y-1,1,3,'#ffd23f');R(x-1,y,3,1,'#ffd23f');R(x,y,1,1,'#f6ead2');};   // Vera: one sun-yellow star on the plant, then the other
+    if(Math.floor(t*1.6+i)%2===0)st(cx+5,cy-7);else st(cx-5,cy-9);}
 }
 // the sign: a little board on a stake with a carrot painted on it, stuck in the grass beside the bed
 function drawVegSign(){const {x,y}=VSIGN;R(x-1,y,4,1,'#5f9a50');R(x,y-8,2,8,'#2a2430');R(x+1,y-8,1,7,'#8a5a36');
@@ -16996,38 +17027,76 @@ const vgTag=document.createElement('div');vgTag.className='ptag';vgTag.hidden=tr
 function vgTagTick(){
   if(!vgLabel||performance.now()>vgLabel.until||scene!=='garden'){vgTag.hidden=true;vgLabel=null;return;}
   const L=vgLabel,[cx,cy]=L.i==='at'?[L.x,L.y]:L.i==='crate'?[VCRATE.x,VCRATE.y-6]:VPLOTS[L.i],w=vgTag.offsetWidth,h=vgTag.offsetHeight;
-  vgTag.style.left=Math.round(clamp((VX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((L.i==='plot'||typeof L.i==='number'?VPATCH.y0-6:cy-18)+OY-camR)*S-h)+'px';
+  vgTag.style.left=Math.round(clamp((VX+cx)*S-w/2,4,innerWidth-w-4))+'px';vgTag.style.top=Math.round(((typeof L.i==='number'?vgBedRect(vgBedOf(L.i)).y0-6:cy-18)+OY-camR)*S-h)+'px';
   requestAnimationFrame(vgTagTick);}
 function vgSoldOnce(){try{return !!localStorage.getItem('garden-sold-once');}catch(e){return true;}}
 function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgHere().b;
   // something to sell in your own crate: a little coin bobs over it (it pays when you tap it)
   if(!visiting&&VEG.some(v=>b[v.k])&&t!==undefined){const cy=y-17-(Math.floor(t*2.2)%2);R(x-2,cy,4,4,'#2a2430');R(x-1,cy-1,2,6,'#2a2430');R(x-1,cy,2,4,'#ffd23f');R(x-1,cy,1,1,'#f6ead2');}
-  R(x-6,y-1,13,2,'#5f9a50');   // shadow
-  // what's inside sits in the top of the crate: up to three, the ones you have most of
-  VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,3).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-4+i*3;
-    R(cx,y-10,3,2,body);R(cx,y-10,1,1,mix(body,'#ffffff',.35));R(cx+1,y-11,1,1,col.G||col.g);});
-  R(x-6,y-8,12,8,'#8a5a36');R(x-6,y-8,12,1,'#8a5a36');if(winterOn())vgSnow(x-6,y-8,12,true);R(x-6,y-4,12,1,'#6b4430');R(x-6,y-8,1,8,'#6b4430');R(x+5,y-8,1,8,'#6b4430');
+  R(x-8,y-1,17,2,'#5f9a50');   // shadow
+  // what's inside sits in the top of the crate: up to four, the ones you have most of
+  VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,4).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x-6+i*3;
+    R(cx,y-13,3,3,body);R(cx,y-13,1,1,mix(body,'#ffffff',.35));R(cx+1,y-14,1,1,col.G||col.g);});
+  R(x-8,y-11,16,11,'#2a2430');R(x-7,y-10,14,9,'#8a5a36');R(x-7,y-10,14,1,'#8a5a36');R(x-7,y-6,14,1,'#6b4430');R(x-7,y-3,14,1,'#6b4430');R(x-3,y-10,1,9,'#6b4430');R(x+2,y-10,1,9,'#6b4430');
+  if(winterOn())vgSnow(x-7,y-11,14,true);
 }
-function vegItems(t){const here=vgHere(),P=VPATCH,L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VSIGN.y,d:drawVegSign},{y:VBUSH.y,d:()=>drawVegBush(t)}];
-  here.p.forEach((q,i)=>{if(q)L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VSIGN.y,d:drawVegSign},{y:VBUSH.y,d:()=>drawVegBush(t)},
+    {y:VCAN.y,d:vgDrawCan},{y:VSCARE.y,d:()=>vgDrawScare(t)},{y:VZONE.y1,d:vgFenceBottom}];
+  for(let y=VZONE.y0+6;y<=VZONE.y1;y+=6){if(!vgInLane(y))L.push({y,d:()=>vgFencePost(VZONE.x0,y)});L.push({y,d:()=>vgFencePost(VZONE.x1,y)});}
+  if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
+  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
+// the low fence: pickets with an ink outline, a rail; on the path side one post every 6 px, open at the gate
+function vgPicket(x,y){R(x-1,y-8,3,8,'#2a2430');R(x,y-7,1,7,'#dfa868');R(x,y-8,1,1,'#2a2430');}
+function vgFencePost(x,y){if(y-6>=VZONE.y0&&(x!==VZONE.x0||!vgInLane(y-6))){R(x,y-10,1,6,'#c99b5c');R(x+1,y-10,1,6,'#8a5a36');}vgPicket(x,y);   // a rail to the post behind, seen from the side
+  if(winterOn())R(x-1,y-9,3,1,'#ffffff');}
+function vgFenceBottom(){const y=VZONE.y1;R(VZONE.x0,y-6,VZONE.x1-VZONE.x0,1,'#2a2430');R(VZONE.x0,y-4,VZONE.x1-VZONE.x0,1,'#c99b5c');R(VZONE.x0,y-3,VZONE.x1-VZONE.x0,1,'#2a2430');
+  for(let x=VZONE.x0;x<=VZONE.x1;x+=6)vgPicket(x,y);if(winterOn())vgSnow(VZONE.x0,y-9,VZONE.x1-VZONE.x0,true);}
+// the watering can: tin, a spout towards the beds
+function vgDrawCan(){const x=VCAN.x,y=VCAN.y;R(x-6,y-1,14,2,'#5f9a50');
+  ['......kkkk.....','.....k....k....','kk...k....k....','kbk.kkkkkkkk...','.kbkkbbbbbbbk..','..kbkbBbbbbbk..','...kkbBbbbbbk..','....kbbbbbbbk..','....kbbbbbbbk..','....kkkkkkkkk..'].forEach((r,j)=>[...r].forEach((c,i)=>{const col=c==='k'?VEG_K:c==='b'?'#7fb2e8':c==='B'?'#9fc4ef':null;if(col)R(x-8+i,y-10+j,1,1,col);}));}
+// the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
+function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
+  R(x,y-12,1,12,'#6b4430');   // the pole
+  R(x-7,y-17+sw,15,4,VEG_K);R(x-6,y-16+sw,13,2,'#c96f6f');R(x-1,y-16+sw,3,2,'#f2d16b');   // the shirt's arms
+  R(x-3,y-16,7,8,VEG_K);R(x-2,y-15,5,6,'#c96f6f');R(x,y-13,1,1,'#f6ead2');R(x-1,y-11,2,1,'#f2d16b');   // the shirt, a patch, a button
+  R(x-3,y-23,7,7,VEG_K);R(x-2,y-22,5,5,'#f2d16b');R(x-1,y-20,1,1,VEG_K);R(x+1,y-20,1,1,VEG_K);   // a sack head with button eyes
+  R(x-5,y-24,11,2,VEG_K);R(x-4,y-24,9,1,'#dfa868');R(x-2,y-27,5,3,VEG_K);R(x-1,y-26,3,2,'#dfa868');R(x-1,y-25,3,1,'#c96f6f');   // the straw hat with a band
+  if(winterOn()){R(x-4,y-25,9,1,'#ffffff');R(x-1,y-28,3,1,'#ffffff');}}
+// the next bed's little sign: a price to build it
+function vgLotSign(P){const x=P.x0+VBW/2,y=P.y1-3,c=VBED_COST[vgBeds()];R(x,y-6,1,6,VEG_K);R(x-9,y-14,19,9,VEG_K);R(x-8,y-13,17,7,'#f6ead2');
+  R(x-6,y-11,3,3,'#ffd23f');R(x-6,y-11,1,1,'#f6ead2');pxDigits(x-1,y-11,String(c));}
+function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
+  [...str].forEach((ch,k)=>{const f=F[ch];if(!f)return;for(let i=0;i<15;i++)if(f[i]==='1')R(x+k*4+i%3,y+Math.floor(i/3)-1,1,1,VEG_K);});}
 
 /* ---- tapping ---- */
 // the whole patch is tappable: each plot owns its cell, and the top row also the space where its crops stand up
-const vgPlotAt=(x,y)=>{if(x<VPATCH.x0-1||x>VPATCH.x1+1||y<VPATCH.y0-10||y>VPATCH.y1+2)return -1;
-  return clamp(Math.round((x-VPLOTS[0][0])/22),0,2)+(y<474?0:3);};
+const vgPlotAt=(x,y)=>{const nb=vgBeds();
+  for(const pass of [0,1])for(let b=0;b<nb;b++){const P=vgBedRect(b);if(x<P.x0-1||x>P.x1+1)continue;
+    if(pass===0?(y<P.y0||y>P.y1+1):(y<P.y0-10||y>=P.y0))continue;   // first the bed itself, then the crops standing up over its back row
+    return b*6+clamp(Math.round((x-(P.x0+11))/20),0,2)+(y<P.y0+15?0:3);}
+  return -1;};
+const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vgBedRect(nb);return x>=P.x0-1&&x<=P.x1+1&&y>=P.y0-4&&y<=P.y1+2?nb:-1;};
 // the bed, the crate and the sign stand in the way (you plant from the front)
-const vegBlocked=(x,y)=>(Math.abs(x-VBUSH.x)<6&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<7&&Math.abs(y-VCRATE.y+1)<2)||(x>VPATCH.x0-1&&x<VPATCH.x1+1&&y>VPATCH.y0-1&&y<VPATCH.y1+1)||(Math.abs(x-VSIGN.x-.5)<2&&Math.abs(y-VSIGN.y)<2);
-const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<8&&y>VCRATE.y-13&&y<VCRATE.y+3;
+const vegBlocked=(x,y)=>{
+  if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
+  if(Math.abs(x-VZONE.x0)<2&&y>VZONE.y0&&y<VZONE.y1+1&&!vgInLane(y))return true;   // the fence on the path side, open at each lane
+  if(Math.abs(x-VZONE.x1)<2&&y>VZONE.y0&&y<VZONE.y1+1)return true;   // and on the forest side
+  if(Math.abs(y-(VZONE.y1-1))<2&&x>VZONE.x0-2&&x<VZONE.x1+2)return true;   // the fence below
+  for(let b=0;b<vgBeds();b++){const P=vgBedRect(b);if(x>P.x0-1&&x<P.x1+1&&y>P.y0-1&&y<P.y1+1)return true;}
+  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<9&&Math.abs(y-VCRATE.y+1)<2)||(Math.abs(x-VCAN.x)<7&&Math.abs(y-VCAN.y+1)<2)||
+    (Math.abs(x-VSCARE.x)<3&&Math.abs(y-VSCARE.y)<2)||(Math.abs(x-VSIGN.x-.5)<2&&Math.abs(y-VSIGN.y)<2);};
+const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<10&&y>VCRATE.y-16&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
 function vegTap(x,y){
   if(scene!=='garden')return false;
-  if(vgCrateAt(x,y)){gGo(VCRATE.x+9,VCRATE.y+1,()=>{av.back=false;openVegCrate();});return true;}
-  if(vgBushAt(x,y)){if(visiting){vgSayAt(VBUSH.x,VBUSH.y,vgBushRipe()?'Ripe berries':'Picked today');return true;}gGo(VBUSH.x,VBUSH.y+5,()=>{av.back=true;vgPickBush();});return true;}
+  if(vgCrateAt(x,y)){gGo(VCRATE.x-13,VCRATE.y-2,()=>{av.back=false;av.dir=1;openVegCrate();});return true;}
+  {const lot=vgLotAt(x,y);if(lot>=0&&vgPlotAt(x,y)<0){if(visiting)return false;const P=vgBedRect(lot);gGo(P.x0+VBW/2,P.y0-3,()=>{av.back=false;openVegBuild(lot);});return true;}}
+  if(vgBushAt(x,y)){if(visiting){vgSayAt(VBUSH.x,VBUSH.y,vgBushRipe()?'Ripe berries':'Picked today');return true;}gGo(VBUSH.x-13,VBUSH.y-5,()=>{av.back=false;av.dir=1;vgPickBush();});return true;}
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
-  gGo(cx,VPATCH.y1+5,()=>{av.back=true;   // on the grass at the open front of the bed, below the plot's column
+  gGo(cx,vgBedRect(vgBedOf(i)).y1+3,()=>{av.back=true;   // in the lane at the open front of the bed, below the plot's column
     const m=vgMine(),q2=m.p[i];
     if(!q2){openVegSeeds(i);return;}
     if(vgProg(q2)<1){openVegPlot(i);return;}
@@ -17042,12 +17111,12 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   // until you have sold once, the line says where the money is (Sisi, 10 Dec 2026: André didn't know what to do with his pumpkins)
   vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 let vgRun=0,vgRunT=0;
-function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||w.n<cost)return false;
+function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
   if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
-const VBUSH={x:34,y:444};
+const VBUSH={x:216,y:447};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
 const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;
@@ -17105,6 +17174,27 @@ function openVegCrate(){
     b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{vgSellAll(v.k);openVegCrate();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. The more of one kind you sell today, the less it fetches.'):'Nothing in here yet. Plant something in the patch next to it.';
   vgM.classList.add('show');}
+// building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
+function openVegBuild(k){if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
+  vgM.querySelector('#vegT').textContent=k===1?'A second bed':'A third bed';box.textContent='';box.className='vegl seeds';
+  const b=document.createElement('button');b.type='button';b.className='vegs';b.dataset.k='build';b.disabled=wallet().n<c;
+  const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','','Build it'),pgEl('span','','Six more plots, yours for good'));
+  const pr=document.createElement('span');pr.className='vegc';pr.append(document.createElement('i'),pgEl('span','vn',String(c)));pr.firstChild.className='ci';
+  b.append(vegIcon('lettuce'),tx,pr);b.onclick=()=>{if(vgBuild(k))vgClose();};box.appendChild(b);
+  vgM.querySelector('#vegN').textContent=wallet().n<c?'You need '+(c-wallet().n)+' more coins. Sell from the crate to save up.':'More beds, more harvest.';
+  vgM.classList.add('show');}
+function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
+  w.n-=c;saveWallet();m.n=k+1;vgSave();const P=vgBedRect(k);
+  for(let n=0;n<14;n++)spawn({kind:'puff',x:P.x0+Math.random()*VBW,y:P.y0+Math.random()*VBH,vy:-6,life:.5});try{Sfx.grow();}catch(e){}
+  vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');return true;}
+// what is ripe in your own beds (the little note at the bottom of the screen)
+function vgRipeN(){if(visiting)return 0;const m=vgMine();return m.p.reduce((n,q,i)=>n+(q&&vgOwnedPlot(i)&&vgProg(q)>=1?1:0),0);}
+// "3 ripe" at the bottom of the screen (Sisi, 11 Dec 2026): you see at once there is something to harvest. Tap: you walk to it.
+const vgRipeB=document.getElementById('ripe'),vgRipeT=document.getElementById('ripeN');
+if(vgRipeB){document.getElementById('ripeI').appendChild(vegIcon('carrot'));
+  vgRipeB.onclick=()=>{if(scene!=='garden'){try{goScene('garden');}catch(e){}return;}
+    const m=vgMine(),i=m.p.findIndex((q,k)=>q&&vgOwnedPlot(k)&&vgProg(q)>=1);if(i>=0){const [cx,cy]=VPLOTS[i];vegTap(cx,cy);}};
+  setInterval(()=>{const n=(scene==='garden'||scene==='house'&&hroom===4)&&!visiting?vgRipeN():0;vgRipeB.hidden=!n;if(n)vgRipeT.textContent=n+' ripe';},700);}
 // a growing plot of yours: how long still, and the fertilizer
 function openVegPlot(i){const m=vgMine(),q=m.p[i];if(!q)return;const v=vegBy(q.c),box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent=v.n;box.textContent='';box.className='vegl seeds';
@@ -17121,7 +17211,8 @@ function openVegPlot(i){const m=vgMine(),q=m.p[i];if(!q)return;const v=vegBy(q.c
   vgM.classList.add('show');}
 
 // for the automated checks
-window.__veg_state=()=>{const m=vgHere();return {bush:m.d,plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1,f:!!q.f}:null),crate:Object.assign({},m.b),coins:wallet().n,open:vgM.classList.contains('show')};};
+window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.d,plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1,f:!!q.f}:null),crate:Object.assign({},m.b),coins:wallet().n,open:vgM.classList.contains('show')};};
+window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
 /* ================= wild patches in the lawn (Sisi, 10 Dec 2026) =================
@@ -17161,7 +17252,9 @@ function lwGrow(m,now){const dd=(now-m.s)/864e5,from=m.s;m.s=now;if(dd<LAWN_AWAY
 // not on a plant, a bed, the patch, the crate or the path you walk
 function lwNearThing(x,y){
   try{if(projects().concat(skills()).some(p=>{const [px,py]=posOf(p);return Math.hypot(px-x,py-y)<20;}))return true;}catch(e){}
-  if(x>VPATCH.x0-12&&x<VCRATE.x+12&&y>VBUSH.y-18&&y<VPATCH.y1+12)return true;
+  if(x>VZONE.x0-10&&x<VZONE.x1+4&&y>VZONE.y0-10&&y<VZONE.y1+10)return true;   // the vegetable garden
+  if(x>CLN.x0-12&&x<CLN.x1+10&&CLN.rows.some(r=>y>r-CLN.h-6&&y<r+8))return true;   // the washing line
+  if(Math.abs(x-WS.x)<WS.L+10&&y>WS.y-24&&y<WS.y+8)return true;   // the seesaw
   return false;}
 function lwSave(now){const m=lwMe;if(!m)return;clearTimeout(lwSaveT);
   const go=()=>{m.v++;const p=lwPack(m);try{localStorage.setItem(lwKey(),JSON.stringify(p));}catch(e){}if(window.__lawn&&myId)window.__lawn.save(p);};
@@ -20081,7 +20174,7 @@ function frOn(){const s=frStep();return s>0&&s<FR_DONE;}
 function frFreeSeed(k){return k==='radish'&&frStep()===2;}
 // what the round needs from the patch
 function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radish');}
-function frEmptyPlot(){const m=vgMine();return m.p.findIndex(q=>!q);}
+function frEmptyPlot(){const m=vgMine();return m.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
 function frShow(text,at){
   let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
@@ -20117,12 +20210,12 @@ function frTick(){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
     const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable bed is down below. Sow a radish there: the first seeds are free.'});return;}
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable garden is behind the hedge. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
     if(scene!=='garden'){frHide();return;}
-    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the bed below.':null});return;}
+    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the vegetable garden.':null});return;}
   if(s===5){
     if(SOLO){   // no café in the portal build: the crate buys it
       if((m.b.radish|0)<1){frFinish();return;}
@@ -20656,7 +20749,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796980743"></script>
+<script src="config.js?v=1796983591"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -20821,7 +20914,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '11.12. 10:19';
+  const BUILD = '11.12. 11:06';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -21384,15 +21477,16 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
-  /* ---------- the vegetable patch: six plots (crop and when it was sown) and the crate (counts only); your own row, public so
+  /* ---------- the vegetable garden: up to three beds of six plots (n = beds built) (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
   const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'berry'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
-    const p = [0, 1, 2, 3, 4, 5].map(i => { const q = Array.isArray(o.p) ? o.p[i] : null;
+    const nb = Math.max(1, Math.min(3, Math.floor(+o.n || 1)));
+    const p = Array.from({ length: 18 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
       return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
-    return { p, b, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '' };
+    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '' };
   };
   window.__veg = {
     async load(id) {
@@ -21643,7 +21737,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 10:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 11.12. 11:06';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -108,9 +108,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[186,500],bird:[230,442],flam:[176,542],gnome:[24,522],arch:[120,356],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[218,552],bird:[12,334],flam:[176,542],gnome:[64,562],arch:[120,356],car:[206,262],tramp:[28,298]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[186,500],[226,526],[30,556]],bird:[[230,442],[12,334],[226,560]],flam:[[176,542],[66,538],[148,548]],gnome:[[24,522],[140,458],[228,492]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
+const DECO_SPOTS={bench:[[218,552],[30,556],[218,526]],bird:[[12,334],[104,566],[232,566]],flam:[[176,542],[66,538],[148,548]],gnome:[[64,562],[8,548],[236,540]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
 const decoSpots=id=>DECO_SPOTS[id].slice(0,hereCount(id));
 function decoBlocked(x,y){
   if(scene!=='garden')return false;

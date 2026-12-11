@@ -4,7 +4,7 @@
 // to put it back. Friends see you holding it and see the bubbles too.
 // Campfire: two logs to sit on. Tap the fire: you sit down and hold a marshmallow over the flames. It turns golden,
 // then brown, then burns. Tap the fire, yourself or space to eat it; tap anywhere else to get up.
-const GUN_AT=[166,426], FIRE={x:74,y:236};
+const GUN_AT=[14,526], FIRE={x:74,y:236};
 let gun=null,pendGun=false,gunKey='',gunBursts=0,bubs=[];
 let fireSeat=null,pendFire=null,mallow={t:0};
 
@@ -61,7 +61,7 @@ function drawGunCrate(x,y,withGun){
 }
 function onGunCrate(lx,ly){if(!hereOwns('gun'))return false;const [x,y]=GUN_AT;return Math.abs(lx-x)<10&&ly>y-15&&ly<y+3;}
 function goGun(){if(toyBusy())return;if(riding)dismount();if(fireSeat!==null)fireOff();
-  const [x,y]=GUN_AT;pendGun=true;av.run=false;av.target={x:x+(av.x<x?-11:11),y:y+2};}
+  const [x,y]=GUN_AT;pendGun=true;av.run=false;gGo(x+(av.x<x&&x>20?-11:11),y+2);}
 function gunPick(){pendGun=false;av.target=null;gun={e:0};gunKey=gardenKey();lastPres='';try{Sfx.click();}catch(e){}
   for(let i=0;i<6;i++){const [mx,my]=gunMuzzle(av.x,av.y,av.dir||1);addBubble(mx,my,av.dir||1,true);}}
 function gunPut(){if(!gun)return;gun=null;pendGun=false;lastPres='';try{Sfx.click();}catch(e){}}

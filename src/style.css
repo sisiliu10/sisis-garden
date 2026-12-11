@@ -1675,12 +1675,13 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #bHome.hst[hidden]{display:none}
 .chatbtn.hst,.chatbtn.hst[aria-expanded="true"]{width:40px;height:40px;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:36px 36px;background-position:center;image-rendering:pixelated;border:0;box-shadow:none;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28))}
 .chatbtn.hst[aria-expanded="true"]{transform:translateY(1px)}
-#live,#coins.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#fff;
+#live,#coins.coinp,#ripe.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#fff;
   text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
 #live::before{width:6px;height:6px;box-shadow:0 0 0 1px #2a2430}
 #live .all{color:#e8e2d6}
 #coins.coinp .ci{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
-@media (max-width:560px){#live,#coins.coinp{font-size:11px;padding:2px}}
+@media (max-width:560px){#live,#coins.coinp,#ripe.coinp{font-size:11px;padding:2px}}
+#ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
 
@@ -1775,3 +1776,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .cfpt{margin:12px 0 0;font-size:12px;line-height:14px;color:#6b5f70}
 .cfpx{display:block;margin:10px auto 0;background:none;border:0;color:#2a2430;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 #cfpM .mx{display:none}   /* Cancel below is the way out */
+/* "3 ripe" next to the coins (Sisi, 11 Dec 2026) */
+.ripep{cursor:pointer;gap:5px}
+.ripep[hidden]{display:none}
+#ripeI canvas{width:18px!important;height:17px!important;display:block}

@@ -35,7 +35,9 @@ function lwGrow(m,now){const dd=(now-m.s)/864e5,from=m.s;m.s=now;if(dd<LAWN_AWAY
 // not on a plant, a bed, the patch, the crate or the path you walk
 function lwNearThing(x,y){
   try{if(projects().concat(skills()).some(p=>{const [px,py]=posOf(p);return Math.hypot(px-x,py-y)<20;}))return true;}catch(e){}
-  if(x>VPATCH.x0-12&&x<VCRATE.x+12&&y>VBUSH.y-18&&y<VPATCH.y1+12)return true;
+  if(x>VZONE.x0-10&&x<VZONE.x1+4&&y>VZONE.y0-10&&y<VZONE.y1+10)return true;   // the vegetable garden
+  if(x>CLN.x0-12&&x<CLN.x1+10&&CLN.rows.some(r=>y>r-CLN.h-6&&y<r+8))return true;   // the washing line
+  if(Math.abs(x-WS.x)<WS.L+10&&y>WS.y-24&&y<WS.y+8)return true;   // the seesaw
   return false;}
 function lwSave(now){const m=lwMe;if(!m)return;clearTimeout(lwSaveT);
   const go=()=>{m.v++;const p=lwPack(m);try{localStorage.setItem(lwKey(),JSON.stringify(p));}catch(e){}if(window.__lawn&&myId)window.__lawn.save(p);};

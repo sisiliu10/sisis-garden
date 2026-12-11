@@ -36,7 +36,7 @@ function frOn(){const s=frStep();return s>0&&s<FR_DONE;}
 function frFreeSeed(k){return k==='radish'&&frStep()===2;}
 // what the round needs from the patch
 function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radish');}
-function frEmptyPlot(){const m=vgMine();return m.p.findIndex(q=>!q);}
+function frEmptyPlot(){const m=vgMine();return m.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
 function frShow(text,at){
   let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
@@ -72,12 +72,12 @@ function frTick(){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
     const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable bed is down below. Sow a radish there: the first seeds are free.'});return;}
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable garden is behind the hedge. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
     if(scene!=='garden'){frHide();return;}
-    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the bed below.':null});return;}
+    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the vegetable garden.':null});return;}
   if(s===5){
     if(SOLO){   // no café in the portal build: the crate buys it
       if((m.b.radish|0)<1){frFinish();return;}

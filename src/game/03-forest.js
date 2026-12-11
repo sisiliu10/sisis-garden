@@ -12,7 +12,7 @@
    friends see you walking and swinging. Team brief: docs/TEAM.md. */
 // the way in sits at the right edge of the garden you can see (wider screens show more garden), so the forest really
 // starts where the garden ends
-const WD_GATE={get x(){return Math.round(CW+OX-16);},y:498};
+const WD_GATE={get x(){return Math.round(CW+OX-16);},y:508};   // below the vegetable garden's fence (11 Dec 2026)
 const WD_W=640,WD_H=560,WD_M=160;   /* 160 since 7 Dec 2026: room to zoom out */   // the forest; WD_M: thick forest drawn all around it, for screens wider than it
 const wdStreamX=y=>Math.round(176+16*Math.sin(y/58)+6*Math.sin(y/23));
 const wdStreamHW=y=>13+Math.round(3*Math.sin(y/41));

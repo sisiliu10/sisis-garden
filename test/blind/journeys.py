@@ -1697,7 +1697,7 @@ def first_round(pw, chk, device):
         if not c.mobile:
             # on a computer the bed lies below the first view (10 Dec 2026: the tip sat off screen, a new player saw nothing)
             chk("the bed is off screen: the tip waits on screen above the buttons and says the bed is below",
-                tip("down below") and F()["edge"] and F()["step"] == 2, str(F()))
+                tip("behind the hedge") and F()["edge"] and F()["step"] == 2, str(F()))
             c.press(pg.locator(".frtip .frt"))
             chk("a tap on the tip walks you to the bed and opens the seed card", wait_text_fn(pg, lambda: V()["open"], 9000), str(V()))
         else:
@@ -1760,7 +1760,7 @@ def veg(pw, chk, device):
 
         pg.evaluate("()=>window.__firstSet(9)")   # this journey is about the patch, not the first round
         c.home(); pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)
-        chk("at home: an empty patch and an empty crate", V()["plots"] == [None] * 6 and V()["crate"] == {}, str(V()))
+        chk("at home: an empty patch and an empty crate", V()["plots"] == [None] * 18 and V()["beds"] == 1 and V()["crate"] == {}, str(V()))
         c.point(*spot(0))
         chk("tapping an empty plot: you walk over and pick a seed", wait_text_fn(pg, lambda: V()["open"], 6000) and seen(pg.get_by_text("Plant a seed")))
         btn = lambda k: pg.locator("#vegL button[data-k=%s]" % k)
@@ -1782,7 +1782,7 @@ def veg(pw, chk, device):
         chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
         c.press(pg.locator("#vegX")); pg.wait_for_timeout(400)
         saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
-        chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 6, str(saved))
+        chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 18 and saved.get("n") == 1, str(saved))
         c.point(*spot("bush"))
         chk("the berry bush gives three berries a day", wait_text_fn(pg, lambda: V()["crate"].get("berry") == 3 and V()["bush"] != "", 6000), str(V()))
         pg.wait_for_timeout(600); c.point(*spot("bush"))
