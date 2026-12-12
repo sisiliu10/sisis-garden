@@ -67,6 +67,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   above or below the card, 12 CSS px from every edge, none cut. Moving a prop: crop and check what it lands on.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
+- A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
+  different lengths with a few irregular gaps (12 Dec, caught before Vera saw it).
 - Ask her for an extra "Later:" line for things outside the change: her walk and her verdict come from one agent, and
   the verdict stays about the change.
 - When she ships one size but not the other (7 Dec: computers yes, phones no), ship the shipped half behind a flag
@@ -86,7 +88,9 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
 - Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
   Walk from one place into the next: a season or mood that stops at a doorway (snowy garden, green forest, 9 Dec) shows
-  up only on the way, never on a single screenshot.
+  up only on the way, never on a single screenshot. In a season month, Vera's walks keep finding summer leftovers (open
+  pool 8/9 Dec, fountain jet and the cottage's summer window 12 Dec): fixing one a day is a cheap, sure pick. A winter
+  version should also play differently where it can (the frozen pool glides), not only look different.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
@@ -96,8 +100,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers: the step where the most new
   players stop (web and CrazyGames, phone and computer) is today's best candidate, ahead of your own ideas. Write the
-  numbers and the biggest drop into "Heute"; fix one drop at a time. In the unattended run the fetch waits on a permission
-  nobody answers (8, 9, 10 Dec): write "not read", don't work around it, and find the drop by playing as a new player.
+  numbers and the biggest drop into "Heute". Unattended, the fetch waits on a permission nobody answers (8-12 Dec): write
+  "not read", don't work around it, find the drop by playing as a new player.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -139,8 +143,6 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   that shows up there twice is flaky and needs a cause.
 - If a test fails twice for the same reason, find the cause instead of rerunning. Under 3 workers a tap with a fixed
   wait after it is the usual cause: wait until the next thing is seen (`wait_seen`) and tap again if it isn't.
-- `test/serve.py` signs everyone in; `?out=1` gives the signed-out page with the sign-in card (journey `gate`).
-
 - `python3 test/gate_shots.py <dir> [url]` shoots the signed-out sign-in page at 390, 1280, 1460 and 1920 wide (own build via
   `test/serve.py`, or the live page for "before").
 - The canvas is `HD` x the game pixels (7 Dec): a `toDataURL` copy has 2 x 2 image pixels per game pixel; scale it
@@ -148,12 +150,11 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
 - `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
-
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
-  gives the live "before" without stashing. Views added 11 Dec: garden-veg, crate, crate-card, forest-pick. `page.evaluate`
-  runs outside the game's scope (`wdBag` is undefined there): tests need a `window.__…` hook; shots.py steps run inside.
-- `python3 test/shots.py <dir> forest-top,forest-east` shoots two more forest views (not in the default set). Add a named
-  view to `EXTRA` when a place is bigger than one screen. A "before" of a new view needs the old build: stash, build, shoot.
+  gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
+  garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice; add one when a place is
+  bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
+  `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
 
 ## Tools to build (next time there's room)
 - `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).

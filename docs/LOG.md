@@ -2,6 +2,26 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 12. Dez 2026, 13:13 (Team-Session: der Pool friert zu)
+- Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
+  niemand gibt; 6. Tag). Keine Zahlen, keine Stimmen.
+- Gespielt: alle Orte laden auf Handy und Computer ohne Fehler. Volle Reihe auf dem heutigen main (Sisis Neandertaler,
+  Café Puck, Spielhalle, Laufen mit Schwung): ALL PASS (91 Reisen, „D seesaw two“ erst im zweiten Anlauf).
+- Gebaut und live: im Dezember ist der Pool zugefroren (`drawPoolIce`, `poolIce`, `onIce` in `02-draw.js`). Eis statt
+  Wasser, kein Schwimmring, die Ente steht auf dem Eis und gleitet langsam hin und her (dreht vor einem um), Wehen in den
+  unteren Ecken, Schnee auf Beckenrand und Sprungbrett. Man läuft hinein statt zu springen und rutscht nach dem Loslassen
+  weiter (Beschleunigung x0,35, Reibung x0,16 auf Sisis neuer Schwung-Bewegung von heute Vormittag); ohne Taste gleitet man
+  stehend. Sprungbrett und Doppeltipp-Sprung sind im Dezember aus. Nichts gespeichert, Portal gleich.
+- Vera: Runde 1 „fix“ (Wehen wie Aufkleber, nackter Beckenrand, flaches Eis, Ente unter den Füßen), Runde 2 „ship“.
+  Später-Zeilen: der Springbrunnen sprudelt offenes Wasser über dem gefrorenen Pool, Schnee auf dem weißen Sprungbrett
+  unsichtbar, ein Glitzer neben dem Entenschwanz (Backlog).
+- Veras Rundgang (Wohnzimmer): Weihnachtsbaum steht auf der Topfpflanze, Sommerwiese im Fenster, weiche Lichthöfe, Schrank
+  verschwindet in der Wand, am Handy ein kleiner Raum im Dunkeln. Backlog.
+- Tests: neue Reise „pool ice“ (Sommer: Tipp in den Pool, man schwimmt; Dezember: man läuft aufs Eis, kein Sprung, und
+  rutscht mehr als 2,5-mal so weit wie auf dem Rasen). `test/shots.py` hat die Ansichten garden-pool und garden-ice.
+  Schnelltests ALL PASS vor dem Push. Volle Reihe danach (93 Reisen): alles grün außer „D/P elves“ (zweimal um ca. 13:50,
+  allein um 14:05 grün; hängt an der echten Uhr, der Pool berührt den Wald nicht). Auf dem Board mit vermuteter Ursache.
+
 ## 11. Dez 2026, 13:13 (Team-Session: Waldbeeren in die Kiste)
 - Spielersignale: wieder nicht gelesen (der Abruf von `play?stats=1` wartet auf eine Erlaubnis, die unbeaufsichtigt
   niemand gibt; 5. Tag). Keine Zahlen, keine Stimmen.
