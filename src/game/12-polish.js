@@ -50,14 +50,9 @@ function drawHouseShadows(){g.globalAlpha=.16;
 
 /* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
 function drawHouseLight(t,nt){
-  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const x=138+HDX+20-1-i,w=Math.min(36+i*2,RW-x);R(x,37+i*2,w,2,'#fff3c8');}g.globalAlpha=1;}
-  const pulse=.85+.15*Math.sin(t*2.1);
-  g.globalCompositeOperation='lighter';
-  g.globalAlpha=(.02+nt*.06)*pulse;disc(111+HDX,40,16,'#ffd28a');
-  g.globalAlpha=(.02+nt*.06)*(.8+.2*Math.sin(t*9));disc(93,46,6,'#ffb347');
-  g.globalAlpha=.02+nt*.04;disc(60,42,9,'#7cf08a');
-  if(xmasOn()){g.globalAlpha=(.015+nt*.05)*pulse;disc(179+HDX,110+HDY,13,'#ffe08a');}
-  g.globalAlpha=1;g.globalCompositeOperation='source-over';}
+  // palette colours only (13 Dec 2026): no see-through glows any more; the lamp, candle, screen and fairy lights are lit in their
+  // own drawings (painted light, the right choice for a cosy room)
+}
 
 /* ---------- zoom in the garden (Sisi, 7 Dec 2026): two fingers on a touch screen, smooth, not in jumps. While the
    fingers move, the finished picture is simply stretched around you (hard pixels, no smoothing); when they let go, the

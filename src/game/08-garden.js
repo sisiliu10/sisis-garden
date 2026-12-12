@@ -167,7 +167,7 @@ function drawSleeper(t){
   g.fillStyle='rgba(40,80,40,.28)';g.fillRect(hx-13,hy+5,27,2);
   g.save();g.translate(hx,hy);g.rotate(-Math.PI/2);drawAvatar(g,0,12,L,{shadow:false,blink:true,t:0});g.restore();
   const ph=(t*.5)%1;[0,1,2].forEach(i=>{const k=(ph+i/3)%1,n=i===2?4:3,zx=Math.round(hx-12-k*5),zy=Math.round(hy-8-k*16);
-    g.globalAlpha=k<.15?k/.15:Math.max(0,1-(k-.15)/.85);R(zx,zy,n,1,'#ffffff');for(let d=1;d<n-1;d++)R(zx+n-1-d,zy+d,1,1,'#ffffff');R(zx,zy+n-1,n,1,'#ffffff');g.globalAlpha=1;});
+    const f=k<.15?1-k/.15:(k-.15)/.85;RD(zx,zy,n,1,'#ffffff',f);for(let d=1;d<n-1;d++)RD(zx+n-1-d,zy+d,1,1,'#ffffff',f);RD(zx,zy+n-1,n,1,'#ffffff',f);});
 }
 const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;

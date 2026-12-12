@@ -283,6 +283,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   experiment needs its entry in `GX_ESS`.
 - Squash and stretch (Sisi, 13 Dec 2026): `sqHit(key,a)` + `sqDraw(key,ax,ay,w,h,fn)` in `12-juice.js`, pixel-true, under half a
   second. Taps while busy (slide, fling, liana) are buffered (`tapBuf`, `gardenDown` in `08-garden.js`).
+- Light and fading from palette colours (Sisi, 13 Dec 2026): no see-through glows. Lights call `nightLight(x,y,r)` (garden) or are
+  pools in `wdLightPools` (forest); fades use `RD`/`rdOn` (world-anchored checker) or colour steps. Shadows and the night tint
+  still use alpha.
 - Texture filtering on purpose (Sisi, 11 Dec 2026): pixel art nearest, photos linear. `drawImage`/`createPattern` are forced
   nearest in `01-core.js` unless the context has `__photo=true` (booth camera); every `canvas` is `image-rendering: pixelated`
   in CSS, `.photo`/`img.photo` and book-cover <img> stay smooth. New photo canvases: set `__photo` and class `photo`.

@@ -1975,3 +1975,17 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   into the crate (`vgFly`) and the crate squashes when it lands. `__sq()` lists recent hits for tests.
 - Input buffering: a tap while you can't act (sliding, flung off the seesaw, on the liana) is kept (`tapBuf` in
   `08-garden.js`, the canvas tap handler is now `gardenDown`) and carried out when you can, same place, up to 6 s.
+
+## 13 Dec 2026: light and particles from palette colours only
+- From Sisi's article on real pixel art ("一套固定的调色板", "光要按几级台阶衰减"): no see-through glows for lights any more.
+  `nightLight(x,y,r)` (01-core.js) registers a light each frame; `nightLayer` draws the night with the light cut out in two
+  hard pixel ellipses: the night's blue is swapped for a muted lilac step outside and a dark olive-gold step inside (Vera:
+  lifting the dark alone made a lime-green rug). Used by the garden
+  campfire, the treehouse lamp, the lantern and star plants. In the forest, `wdLightPools` shows the
+  less-dark ground layers round the cave fire and under elves at night. The cottage's lamp glows are gone (painted light).
+- Sparks at the cave fire: at most two, 2 px, yellow, orange, red; smoke three solid drifting puffs (3x3, 4x4, 5x4). Animals keep
+  clear of the cave fire. Vera: ship.
+- Particles: sparks shrink and cool yellow, orange, red; smoke is stepped solid puffs; small things thin out in a checker tied
+  to the world (`RD`, `rdOn`) instead of fading with alpha. Shadows and the night tint itself still use alpha (next step).
+- The smoother camera from the same article was not done: drawing the world smoothly while you move in whole pixels makes you
+  shake against the screen, which is the flicker Sisi had on 8–9 Dec. The view keeps moving with you on whole pixels.

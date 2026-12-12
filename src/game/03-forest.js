@@ -180,7 +180,7 @@ function wdSwingUpdate(dt){
 
 /* ---------- animals ---------- */
 // they live on the east side (meadow and clearing) and come out of the trees at the edges
-const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&x>wdStreamX(y)+20&&y<444;
+const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&x>wdStreamX(y)+20&&y<444&&Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*1.6)>36;   // animals keep clear of the camp fire
 function wdSpawn(k,inside){for(let n=0;n<30;n++){let x,y;
     if(inside){const e=Math.random()<.6?WD_MEAD:WD_CLEAR,a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8;x=e.x+Math.cos(a)*e.rx*d;y=e.y+Math.sin(a)*e.ry*d;}
     else if(Math.random()<.6){x=WD_W-38;y=120+Math.random()*300;}else{x=250+Math.random()*(WD_W-300);y=112;}
@@ -446,7 +446,7 @@ function flyCv(v,seed){const [a,b,sl]=WD_FLY[v]||WD_FLY[1],sw=a>=5?4:a>=4?3:2,w=
 const wdH=h=>h>8?Math.round(h/4)*4:h;   // sizes in steps of 4, so trees share pictures
 let wdSprC={0:{}},wdNbNow=0;
 function wdNbUse(nb){if(nb!==wdNbNow){for(const k in wdSprC)if(+k!==0&&+k!==nb)delete wdSprC[k];for(const k in wdAniC)if(!k.endsWith('|0')&&!k.endsWith('|'+nb))delete wdAniC[k];
-  for(const k in wdLay)if(+k!==0&&+k!==nb)delete wdLay[k];wdNbNow=nb;}}
+  for(const k in wdLay)if(+k!==0&&+k!==nb&&+k!==nb-1&&+k!==nb-2)delete wdLay[k];   /* nb-1, nb-2: the light pools' two steps */wdNbNow=nb;}}
 function wdSpr(k,h,s,p,nb){const wn=winterOn(),key=k+'|'+h+'|'+s+'|'+p+(wn?'|w':''),C=wdSprC[nb]||(wdSprC[nb]={});if(C[key])return C[key];
   if(nb)return C[key]=wdTint(wdSpr(k,h,s,p,0),nb*.1375);
   const was=wdSnowNow;wdSnowNow=wn;
@@ -649,6 +649,11 @@ function wdLayers(nb){const wn=winterOn();if(wdBase&&wdBase.win!==wn){wdBase=nul
   if(wdLay[nb])return wdLay[nb];if(!wdBase){wdBase=wdBake();wdBase.win=wn;}
   return wdLay[nb]=nb?{bg:wdTint(wdBase.bg,nb*.1375),fg:wdTint(wdBase.fg,nb*.1375)}:wdBase;}
 
+function wdLightPools(t){const nb=wdNbNow,half=wdLayers(Math.max(0,nb-1)).bg,day=wdLayers(Math.max(0,nb-2)).bg,L=[[CV_FIRE.x,CV_FIRE.y+2,30+(Math.sin(t*7)>.8?1:0),16]];
+  if(elfOut())elfAll().forEach(e=>L.push([Math.round(e.x),Math.round(e.y)+1,9,4]));
+  L.forEach(([x,y,rx,ry])=>{g.save();pxEllPath(g,x,y,rx,ry);g.clip();g.drawImage(half,-WD_M,-WD_M);g.restore();
+    g.save();pxEllPath(g,x,y,Math.round(rx*.58),Math.round(ry*.58));g.clip();g.drawImage(day,-WD_M,-WD_M);if(rx>12){g.globalCompositeOperation='multiply';g.globalAlpha=.6;g.fillStyle='#f2d16b';g.fillRect(x-rx,y-ry,rx*2,ry*2);}g.restore();
+    if(rx>12){g.save();pxEllPath(g,x,y,rx,ry);g.clip();g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle='#dab78c';g.fillRect(x-rx,y-ry,rx*2,ry*2);g.restore();}});}   /* the fire's inner step warm gold (Vera) */
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#16214a',nb*.1375):c,w=wdWorld();
   roomOrigin();
@@ -657,6 +662,7 @@ function renderForest(t){
   g.fillStyle=sh('#2c5a3a');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
   g.drawImage(L.bg,-WD_M,-WD_M);
+  if(nb>=2)wdLightPools(t);   // the fire and the elves light the ground: the day's colours show through in two steps
   // the stream flows
   for(let i=0;i<64;i++){const y=Math.round(104+((i*37+t*14)%(WD_H-96)));if(Math.abs(y-WD_FORD)<7)continue;const sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+((i*13)%Math.max(1,2*hw-8)),y,3,1,sh('#8fd4e6'));}
   const x0=-RX-70,x1=-RX+W+70,y0=-RY-10,y1=-RY+H+150,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,blink=(t%4)<.12,nt4=nb/4;
@@ -685,7 +691,7 @@ function renderForest(t){
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(wdSpear)drawSpear(wdSpear);
   wdParts.forEach(q=>{const k=1-q.age/q.life,x=Math.round(q.x),y=Math.round(q.y);
-    if(q.kind==='puff'){g.globalAlpha=k;R(x-1,y-1,3,3,'#ffffff');g.globalAlpha=1;}
+    if(q.kind==='puff')RD(x-1,y-1,3,3,'#ffffff',1-k);
     if(q.kind==='berry')R(x,y,2,2,'#e8443a');
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
   g.drawImage(L.fg,-WD_M,-WD_M);

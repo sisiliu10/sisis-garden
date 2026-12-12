@@ -2567,6 +2567,33 @@ new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='child
   .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
+/* fading and light from palette colours only (Sisi, 13 Dec 2026, "how to make real pixel art with AI"): no see-through colour,
+   which would mix colours outside Garden 72. Something fades by thinning out in a checker pattern tied to the world (not the
+   screen), and light is two or three dithered rings of one warm palette colour. k: 0 solid, then half, a quarter, gone. */
+function rdOn(px,py,k){if(k<.45)return true;if(k<.72)return ((px+py)&1)===0;if(k<.92)return (px&1)===0&&(py&1)===0;return false;}
+function RD(x,y,w,h,c,k){if(k<.45){R(x,y,w,h,c);return;}if(k>=.92)return;X.fillStyle=c;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(rdOn(x+i,y+j,k))X.fillRect(x+i,y+j,1,1);}
+// a dithered ellipse: lvl .5 every other pixel, .8 one in four
+function glowD(cx,cy,rx,ry,c,lvl){cx=Math.round(cx);cy=Math.round(cy);rx=Math.max(1,Math.round(rx));ry=Math.max(1,Math.round(ry));X.fillStyle=c;
+  for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));for(let dx=-w;dx<=w;dx++)if(rdOn(cx+dx,cy+dy,lvl))X.fillRect(cx+dx,cy+dy,1,1);}}
+// a light: rings from the outside in, each a step denser (Vera: never a yellow disc)
+function glowRings(cx,cy,rx,ry,c,n){n=n||2;for(let i=0;i<n;i++){const f=1-i/n;glowD(cx,cy,rx*f,ry*f,c,i===0?.8:.5);}}
+/* light at night (13 Dec 2026): a light doesn't paint a yellow disc, it lets the world's own colours through the dark, in two
+   hard steps (a third of the dark lifted in the outer ring, more in the middle). Lights register each frame with nightLight(x,y,r) in
+   world pixels; the night layer cuts them out. */
+let NL=[],nlCv=null;
+function nightLight(x,y,r,soft){NL.push([Math.round(x),Math.round(y),r,soft]);}
+function pxEll(c,cx,cy,rx,ry){for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));c.fillRect(cx-w,cy+dy,2*w+1,1);}}
+function pxEllPath(c,cx,cy,rx,ry){c.beginPath();for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));c.rect(cx-w,cy+dy,2*w+1,1);}}
+function nightLayer(alpha,col,op,toScr){
+  if(!nlCv)nlCv=document.createElement('canvas');if(nlCv.width!==W||nlCv.height!==H){nlCv.width=W;nlCv.height=H;}
+  const c=nlCv.getContext('2d');c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,W,H);c.fillStyle=col;c.fillRect(0,0,W,H);
+  // Vera: lifting the dark alone made a lime-green rug; the dark is swapped for light colours instead: the outer step a
+  // greyish straw (half the night; a faint lamp only a lighter blue), the inner step warm gold, so the lawn turns olive-gold under a fire
+  if(toScr&&NL.length)NL.forEach(([x,y,r,soft])=>{const [sx,sy]=toScr(x,y),ry=Math.max(2,Math.round(r*.6));
+    c.fillStyle='#6a3aa0';pxEll(c,sx,sy,r,ry);if(!soft){c.fillStyle='#8a5a36';pxEll(c,sx,sy,Math.round(r*.55),Math.max(1,Math.round(ry*.55)));}});
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;NL=[];
+  g.save();g.globalCompositeOperation=op||'source-over';g.globalAlpha=alpha;g.drawImage(nlCv,0,0);g.restore();}
 function disc(cx,cy,r,c){X.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 
@@ -2958,7 +2985,7 @@ function pLantern(x,y,st,c){
   const h=st===2?11:st===3?16:20, lit=st===4;
   const pod=lit?[c.fl('#f2a03a'),c.fl('#dfa868'),c.fl('#d9483b')]:[c.L,c.LL,c.LD];
   const lan=(cx,cy)=>{
-    if(lit&&c.w>=35){X.globalAlpha=.16+.08*Math.sin(c.t*2+cx);disc(cx,cy+2,5,'#f2d16b');X.globalAlpha=1;}
+    if(lit&&c.w>=35&&X===g)nightLight(cx,cy+2,8);   // its light lets the day's colours through the dark
     R(cx,cy-1,1,1,c.LD);R(cx-1,cy,3,1,pod[0]);R(cx-2,cy+1,5,2,pod[0]);R(cx-1,cy+3,3,1,pod[0]);R(cx,cy+4,1,1,pod[2]);R(cx,cy+1,1,2,pod[2]);R(cx-1,cy+1,1,1,pod[1]);
   };
   R(x,y-h,1,h,c.LD);disc(x-3,y-6,2,c.L);R(x-3,y-7,1,1,c.LL);disc(x+3,y-8,2,c.L);R(x+3,y-9,1,1,c.LL);
@@ -3092,7 +3119,7 @@ function pStar(x,y,st,c){
   const Y=c.fl('#ffd23f'),Yl=c.fl('#f2d16b'),Yd=c.fl('#f2a03a');
   const STAR=['....#....','...###...','#########','.#######.','..#####..','..##.##..','.##...##.'];
   const star=(cx,cy,big)=>{
-    if(big&&c.w>=35){X.globalAlpha=.12+.06*Math.sin(c.t*2);disc(cx,cy,8,'#f2d16b');X.globalAlpha=1;}
+    if(big&&c.w>=35&&X===g)nightLight(cx,cy+4,12);
     if(big){STAR.forEach((row,j)=>{for(let i=0;i<9;i++)if(row[i]==='#')R(cx-4+i,cy-3+j,1,1,j<=1||j===2&&i>2&&i<6?Yl:j>=5?Yd:Y);});}
     else{R(cx,cy-1,1,3,Y);R(cx-1,cy,3,1,Y);R(cx,cy,1,1,Yl);}};
   const stem=(x0,h,lean)=>{for(let i=0;i<h;i++)R(x0+Math.round(lean*i/h),y-i,1,1,c.LD);};
@@ -4918,7 +4945,7 @@ function wdSwingUpdate(dt){
 
 /* ---------- animals ---------- */
 // they live on the east side (meadow and clearing) and come out of the trees at the edges
-const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&x>wdStreamX(y)+20&&y<444;
+const wdAnimalFree=(x,y)=>!forestBlocked(x,y)&&x>wdStreamX(y)+20&&y<444&&Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*1.6)>36;   // animals keep clear of the camp fire
 function wdSpawn(k,inside){for(let n=0;n<30;n++){let x,y;
     if(inside){const e=Math.random()<.6?WD_MEAD:WD_CLEAR,a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8;x=e.x+Math.cos(a)*e.rx*d;y=e.y+Math.sin(a)*e.ry*d;}
     else if(Math.random()<.6){x=WD_W-38;y=120+Math.random()*300;}else{x=250+Math.random()*(WD_W-300);y=112;}
@@ -5184,7 +5211,7 @@ function flyCv(v,seed){const [a,b,sl]=WD_FLY[v]||WD_FLY[1],sw=a>=5?4:a>=4?3:2,w=
 const wdH=h=>h>8?Math.round(h/4)*4:h;   // sizes in steps of 4, so trees share pictures
 let wdSprC={0:{}},wdNbNow=0;
 function wdNbUse(nb){if(nb!==wdNbNow){for(const k in wdSprC)if(+k!==0&&+k!==nb)delete wdSprC[k];for(const k in wdAniC)if(!k.endsWith('|0')&&!k.endsWith('|'+nb))delete wdAniC[k];
-  for(const k in wdLay)if(+k!==0&&+k!==nb)delete wdLay[k];wdNbNow=nb;}}
+  for(const k in wdLay)if(+k!==0&&+k!==nb&&+k!==nb-1&&+k!==nb-2)delete wdLay[k];   /* nb-1, nb-2: the light pools' two steps */wdNbNow=nb;}}
 function wdSpr(k,h,s,p,nb){const wn=winterOn(),key=k+'|'+h+'|'+s+'|'+p+(wn?'|w':''),C=wdSprC[nb]||(wdSprC[nb]={});if(C[key])return C[key];
   if(nb)return C[key]=wdTint(wdSpr(k,h,s,p,0),nb*.1375);
   const was=wdSnowNow;wdSnowNow=wn;
@@ -5387,6 +5414,11 @@ function wdLayers(nb){const wn=winterOn();if(wdBase&&wdBase.win!==wn){wdBase=nul
   if(wdLay[nb])return wdLay[nb];if(!wdBase){wdBase=wdBake();wdBase.win=wn;}
   return wdLay[nb]=nb?{bg:wdTint(wdBase.bg,nb*.1375),fg:wdTint(wdBase.fg,nb*.1375)}:wdBase;}
 
+function wdLightPools(t){const nb=wdNbNow,half=wdLayers(Math.max(0,nb-1)).bg,day=wdLayers(Math.max(0,nb-2)).bg,L=[[CV_FIRE.x,CV_FIRE.y+2,30+(Math.sin(t*7)>.8?1:0),16]];
+  if(elfOut())elfAll().forEach(e=>L.push([Math.round(e.x),Math.round(e.y)+1,9,4]));
+  L.forEach(([x,y,rx,ry])=>{g.save();pxEllPath(g,x,y,rx,ry);g.clip();g.drawImage(half,-WD_M,-WD_M);g.restore();
+    g.save();pxEllPath(g,x,y,Math.round(rx*.58),Math.round(ry*.58));g.clip();g.drawImage(day,-WD_M,-WD_M);if(rx>12){g.globalCompositeOperation='multiply';g.globalAlpha=.6;g.fillStyle='#f2d16b';g.fillRect(x-rx,y-ry,rx*2,ry*2);}g.restore();
+    if(rx>12){g.save();pxEllPath(g,x,y,rx,ry);g.clip();g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle='#dab78c';g.fillRect(x-rx,y-ry,rx*2,ry*2);g.restore();}});}   /* the fire's inner step warm gold (Vera) */
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=Math.round(nt*4),sh=c=>nb?mix(c,'#221a42',nb*.1375):c,w=wdWorld();
   roomOrigin();
@@ -5395,6 +5427,7 @@ function renderForest(t){
   g.fillStyle=sh('#1f5a2e');g.fillRect(0,0,W,H);
   g.save();g.translate(RX,RY);
   g.drawImage(L.bg,-WD_M,-WD_M);
+  if(nb>=2)wdLightPools(t);   // the fire and the elves light the ground: the day's colours show through in two steps
   // the stream flows
   for(let i=0;i<64;i++){const y=Math.round(104+((i*37+t*14)%(WD_H-96)));if(Math.abs(y-WD_FORD)<7)continue;const sx=wdStreamX(y),hw=wdStreamHW(y);R(sx-hw+3+((i*13)%Math.max(1,2*hw-8)),y,3,1,sh('#a8e0da'));}
   const x0=-RX-70,x1=-RX+W+70,y0=-RY-10,y1=-RY+H+150,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,blink=(t%4)<.12,nt4=nb/4;
@@ -5423,7 +5456,7 @@ function renderForest(t){
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(wdSpear)drawSpear(wdSpear);
   wdParts.forEach(q=>{const k=1-q.age/q.life,x=Math.round(q.x),y=Math.round(q.y);
-    if(q.kind==='puff'){g.globalAlpha=k;R(x-1,y-1,3,3,'#ffffff');g.globalAlpha=1;}
+    if(q.kind==='puff')RD(x-1,y-1,3,3,'#ffffff',1-k);
     if(q.kind==='berry')R(x,y,2,2,'#d9483b');
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
   g.drawImage(L.fg,-WD_M,-WD_M);
@@ -9537,8 +9570,8 @@ function drawAtmosphere(t){
   const {night,warm}=skyState(), wx=weather(t);
   wxTint(t,wx);
   if(wx.rain>0){g.globalCompositeOperation='multiply';g.globalAlpha=wx.rain*.32;g.fillStyle='#7a90c2';g.fillRect(0,0,W,H);}
-  if(night>0){g.globalCompositeOperation='multiply';g.globalAlpha=night*.78;g.fillStyle='#1f3fa8';g.fillRect(0,0,W,H);}
-  g.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  if(night>0)nightLayer(night*.78,'#1f3fa8','multiply',scene==='garden'?(x,y)=>[VX+x,OY+y-camR]:null);else NL=[];   // lights let the day through (13 Dec 2026)
   if(warm>0){g.globalAlpha=warm*.06;g.fillStyle='#cf7652';g.fillRect(0,0,W,H);}
   g.globalAlpha=1;
   if(night>.15){
@@ -11333,7 +11366,7 @@ function drawSleeper(t){
   g.fillStyle='rgba(40,80,40,.28)';g.fillRect(hx-13,hy+5,27,2);
   g.save();g.translate(hx,hy);g.rotate(-Math.PI/2);drawAvatar(g,0,12,L,{shadow:false,blink:true,t:0});g.restore();
   const ph=(t*.5)%1;[0,1,2].forEach(i=>{const k=(ph+i/3)%1,n=i===2?4:3,zx=Math.round(hx-12-k*5),zy=Math.round(hy-8-k*16);
-    g.globalAlpha=k<.15?k/.15:Math.max(0,1-(k-.15)/.85);R(zx,zy,n,1,'#ffffff');for(let d=1;d<n-1;d++)R(zx+n-1-d,zy+d,1,1,'#ffffff');R(zx,zy+n-1,n,1,'#ffffff');g.globalAlpha=1;});
+    const f=k<.15?1-k/.15:(k-.15)/.85;RD(zx,zy,n,1,'#ffffff',f);for(let d=1;d<n-1;d++)RD(zx+n-1-d,zy+d,1,1,'#ffffff',f);RD(zx,zy+n-1,n,1,'#ffffff',f);});
 }
 const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;
@@ -16211,7 +16244,7 @@ const FLAME_C={r:'#d9483b',o:'#f2a03a',y:'#ffd23f',w:'#f6ead2'};
 function drawFireStones(x,y,front){for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
   const px=Math.round(x+Math.cos(a)*8),py=Math.round(y-1+s*3);R(px-1,py-1,3,2,'#9f9ca2');R(px-1,py-1,2,1,'#cfd6da');R(px-1,py+1,3,1,'#2d2d35');}}
 function drawCampfire(x,y,t,night){
-  if(night){X.globalAlpha=.16+.04*Math.sin(t*7)+.03*Math.sin(t*13);ell(x,y-2,22,9,'#f2a03a');X.globalAlpha=.12;disc(x,y-9,12,'#f2d16b');X.globalAlpha=1;}
+  if(night&&X===g)nightLight(x,y-1,24+(Math.sin(t*7)>.85?1:0));   // its light lifts the dark round it in two steps (13 Dec 2026)
   drawFireStones(x,y,false);
   R(x-6,y-3,5,2,'#6b4430');R(x+1,y-3,5,2,'#6e4632');R(x-2,y-4,4,2,'#8a5a36');R(x-6,y-3,1,1,'#dfa868');R(x+5,y-3,1,1,'#dfa868');
   R(x-3,y-2,6,1,'#f2a03a');
@@ -16794,7 +16827,6 @@ function drawIceCart(x,y,t,night){
   // a painted cone on the front
   R(x-3,y-16,4,3,'#f4a7b9');R(x-2,y-13,2,3,'#dfa868');R(x-1,y-11,1,1,'#c99b5c');
   for(const wx of [x-7,x+7]){disc(wx,y-3,3,'#2d2d35');disc(wx,y-3,1,'#cfd6da');}
-  if(night){X.globalAlpha=.18;disc(x,y-30,9,'#f6ead2');X.globalAlpha=1;}
 }
 
 // small pictures for the shop (32 x 26)
@@ -16860,7 +16892,7 @@ function drawTreehouse(t,night){
   R(x-24,y-64,48,1,'#6e4632');R(x,y-82,1,6,'#6e4632');R(x+1,y-82,4,2,'#ffd23f');R(x+1,y-80,2,1,'#f2a03a');
   // the ladder down to the grass
   R(x-4,y-41,1,41,'#a06c48');R(x+3,y-41,1,41,'#a06c48');for(let py=y-38;py<y;py+=4)R(x-3,py,6,1,'#cf9670');
-  if(night){X.globalAlpha=.2;disc(x-9,y-53,8,'#f2d16b');X.globalAlpha=1;
+  if(night){if(X===g)nightLight(x-9,y-50,14);
     for(let i=0;i<9;i++){const px=x-22+i*5+(i%2),on=Math.floor(t*1.5+i)%3;R(px,y-64+Math.round(Math.abs(i-4)*.5)-1,1,1,['#ffd23f','#c96f6f','#9fc4ef'][(i+on)%3]);}}
 }
 
@@ -16894,7 +16926,7 @@ function whimItems(t,night){
   if(hereOwns('ham')){
     L.push({y:HAM.y-.5,d:()=>{drawHamPosts();drawHamFabric(t,false);}});
     const lie=(look,blink)=>L.push({y:HAM.y,d:()=>{drawLying(X,HAM_MID,hamY(HAM_MID,t)-14,look,blink,t);drawHamFabric(t,true);
-      hamZ.forEach(z=>{X.globalAlpha=Math.max(0,1-z.a/1.7);const zx=Math.round(z.x),zy=Math.round(z.y);R(zx,zy,3,1,'#ffffff');R(zx+1,zy+1,1,1,'#ffffff');R(zx,zy+2,3,1,'#ffffff');X.globalAlpha=1;});}});
+      hamZ.forEach(z=>{const k=Math.min(1,z.a/1.7),zx=Math.round(z.x),zy=Math.round(z.y);RD(zx,zy,3,1,'#ffffff',k);RD(zx+1,zy+1,1,1,'#ffffff',k);RD(zx,zy+2,3,1,'#ffffff',k);});}});
     if(hamOn)lie(me().look,hamT>6||(t%4)<.12);
     else{const p=livePeers().find(p=>p.scene==='garden'&&p.hm);if(p)lie(p.look,true);}
   }
@@ -17868,7 +17900,7 @@ function caveLying(st,t,P){P=Object.assign({},P,{f:'#c69f72',F:'#d9c4a3',d:'#8a5
      // the fur's turned-down edge under the chin
   // one Z at a time, beside and above the head, drifting up (Vera)
   const hx=toR?x+(len>>1)-5:x-(len>>1)+5,turn=Math.floor(t/1.6)%3,me=CV_FAM.indexOf(F);
-  if(turn===me){const zz=(t/1.6)%1,zx=hx+(toR?3:-8)+Math.round(zz*3)*(toR?1:-1),zy=y-23-Math.round(zz*8);X.globalAlpha=zz<.75?1:(1-zz)*4;caveZ(zx,zy,P.k);X.globalAlpha=1;}}
+  if(turn===me){const zz=(t/1.6)%1,zx=hx+(toR?3:-8)+Math.round(zz*3)*(toR?1:-1),zy=y-23-Math.round(zz*8);if(zz<.75||Math.floor(t*10)%2)caveZ(zx,zy,P.k);}}
 const CV_Z=['#####','...#.','..#..','.#...','#####'];
 function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i-1,y+j-1,3,3,k);}));CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i,y+j,1,1,'#fffdf7');}));}
 // the camp: a ring of stones, a fire that moves, smoke; the lean-to; logs to sit on
@@ -17878,7 +17910,7 @@ function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+
 function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#221a42',nb*.1375):c,K='#2a2430',f=Math.floor(t*10);
   // the light on the grass: a checker of warm pixels, denser near the fire, stronger at night
   const fl=(f%5===0)?1:0;   // the light on the grass: three soft bands, a little flicker
-  if(nb){[[18,8,'#f2a03a',.04],[11,5,'#ffd23f',.1]].forEach(([rx,ry,c,a])=>{X.globalAlpha=a*nb;ell(x,y-1,rx+fl,ry,c);});X.globalAlpha=1;}   // only at dusk and night, warm amber (Vera)
+     // its light at night is a pool of the day's ground (wdLightPools in 03-forest.js), no glow drawn here (13 Dec 2026)
   // the stones, back half first (the front half is drawn after the flames so they sit inside the ring)
   const stones=[[-11,0,0],[-8,-4,1],[-2,-5,2],[4,-5,0],[9,-3,1],[11,1,2],[7,4,0],[0,5,1],[-7,4,2]],SC=[['#9f9ca2','#cfd6da'],['#9f9ca2','#b5aa93'],['#9f9ca2','#9f9ca2']];
   const sh2=c=>nb?mix(c,'#221a42',nb*.08):c,stone=([dx,dy,v])=>{const sx=x+dx,sy=y+dy;R(sx-1,sy-2,4,1,K);R(sx-2,sy-1,6,2,K);R(sx-1,sy+1,4,1,K);R(sx-1,sy-1,4,2,sh2(SC[v][0]));R(sx-1,sy-1,2,1,sh2(SC[v][1]));R(sx+2,sy,1,1,sh2('#4a3830'));if(dy<=0)R(sx-1,sy-1,1,1,'#f2d16b');};   // round, lit from the fire
@@ -17898,8 +17930,12 @@ function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#221a42',nb*.137
       if(!heat)continue;R(x+dx,py,1,1,heat>.95?'#f6ead2':heat>.72?'#ffd23f':heat>.45?'#f2a03a':'#d9483b');}}
   stones.filter(s=>s[1]>0).forEach(stone);
   // sparks drifting up and fading, smoke above
-  for(let i=0;i<4;i++){const u=((t*.45+i*.27)%1),sx=Math.round(x+Math.sin(t*2+i*1.9)*3+(i-1.5)*2),sy=Math.round(y-12-u*30);if(u<.7){X.globalAlpha=1-u/.7;R(sx,sy,1,1,'#f2a03a');if(u<.3)R(sx,sy-1,1,1,'#ffd23f');X.globalAlpha=1;}}   // orange sparks that fade
-  for(let i=0;i<3;i++){const u=((t*.35+i/3)%1),sx=Math.round(x+Math.sin(t*1.1+i*2)*2+u*6),sy=Math.round(y-24-u*24),r=2+Math.floor(u*3);X.globalAlpha=.5*Math.min(1,u*4)*(1-u);R(sx-r,sy-1,r*2,2,'#cfd6da');R(sx-r+1,sy-2,r*2-2,4,'#cfd6da');R(sx-r+1,sy-2,r,1,'#eef3f2');X.globalAlpha=1;}}
+  // sparks: at most two, born 2 px, shrinking from yellow to orange to red inside the light (Vera)
+  for(let i=0;i<2;i++){const u=((t*.6+i*.5)%1),sx=Math.round(x+Math.sin(t*2+i*2.3)*3+(i?2:-2)),sy=Math.round(y-12-u*16);
+    if(u<.3){R(sx,sy,2,2,'#ffd23f');R(sx,sy,1,1,'#b8e0a8');}else if(u<.6)R(sx,sy,1,1,'#f2a03a');else if(u<.85)R(sx,sy,1,1,'#d9483b');}
+  // smoke: three puffs that grow as they rise, pale grey then grey-lilac, at least 3x3
+  for(let i=0;i<3;i++){const u=((t*.3+i/3)%1),sx=Math.round(x+u*6+(i%2?1:-1)+(Math.floor(u*6)%2)),sy=Math.round(y-24-u*26);   // each puff drifts a pixel sideways in turn (Vera)
+    if(u>.05&&u<.9){const [w,h]=u<.35?[3,3]:u<.65?[4,4]:[5,4],x0=sx-(w>>1),y0=sy-(h>>1);R(x0,y0,w,h,u<.35?'#cfd6da':'#9f9ca2');R(x0,y0+h-1,w,1,'#9f9ca2');R(x0+w-1,y0,1,h,'#9f9ca2');if(w>3){R(x0,y0,1,1,'#9f9ca2');}}}}   // solid puffs 3x3, 4x4, 5x4, their lower-right edge grey-lilac
 function caveHutDraw(nb){const {x,y}=CV_HUT,sh=c=>nb?mix(c,'#221a42',nb*.1375):c,K='#2a2430';
   // a lean-to: two crossed poles in front, a ridge pole back to the ground, a light hide stretched over it, open towards the fire
   R(x-16,y,32,2,'#5f9a50');
@@ -17952,10 +17988,10 @@ function elfAll(){if(!elfOut())return [];const now=townNow(),slot=Math.floor(now
     out.push({k,x,y,face:Math.cos(t)>0?1:-1,hue:i});}
   return out;}
 function elfDraw(e,t,nb){const hoods=[['#5c9a3c','#8fd17c'],['#4796a8','#a8e0da'],['#b97a8c','#f4a7b9']][e.hue%3],bob=Math.round(Math.sin(t*3+e.x)*2),top=e.y-16+bob;
-  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#10241a');X.globalAlpha=.07+nb*.02;ell(e.x,e.y-8+bob,10,10,'#a8e0da');X.globalAlpha=.12+nb*.03;ell(e.x,e.y-8+bob,6,7,'#a8e0da');X.globalAlpha=1;   // a soft two-step halo round the body
+  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#10241a');X.globalAlpha=1;   // its glow at night: a small pool of light on the ground (wdLightPools)
   const P={k:'#2a2430',g:hoods[0],G:hoods[1],s:'#fde4d0',e:'#2a2430',t:'#4f9e43',b:'#6b4430'};
   ELF_MAP.forEach((r,j)=>{for(let i=0;i<9;i++){const c=r[i];if(c==='.')continue;R(e.x-4+(e.face<0?8-i:i),top+j,1,1,P[c]);}});
-  for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);X.globalAlpha=1-u;R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');X.globalAlpha=1;}}   // a trail of little mint sparkles behind it
+  for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);if(u<.4){R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');}else if(u<.8)R(sx,sy,1,1,'#a8e0da');}}   // sparkles shrink instead of fading   // a trail of little mint sparkles behind it
 function elfItems(t,nb){return elfAll().map(e=>({y:e.y,d:()=>elfDraw(e,t,nb)}));}
 // shy: you come within reach, it vanishes in a puff and comes back a little later somewhere along its path
 function elfTick(){elfAll().forEach(e=>{if(Math.hypot(e.x-av.x,e.y-av.y)<30){elfGone[e.k]={until:performance.now()+7000};
@@ -20274,14 +20310,9 @@ function drawHouseShadows(){g.globalAlpha=.16;
 
 /* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
 function drawHouseLight(t,nt){
-  if(nt<.5){g.globalAlpha=.1*(1-nt*2);for(let i=0;i<14;i++){const x=138+HDX+20-1-i,w=Math.min(36+i*2,RW-x);R(x,37+i*2,w,2,'#f6ead2');}g.globalAlpha=1;}
-  const pulse=.85+.15*Math.sin(t*2.1);
-  g.globalCompositeOperation='lighter';
-  g.globalAlpha=(.02+nt*.06)*pulse;disc(111+HDX,40,16,'#f2d16b');
-  g.globalAlpha=(.02+nt*.06)*(.8+.2*Math.sin(t*9));disc(93,46,6,'#f2a03a');
-  g.globalAlpha=.02+nt*.04;disc(60,42,9,'#8fd17c');
-  if(xmasOn()){g.globalAlpha=(.015+nt*.05)*pulse;disc(179+HDX,110+HDY,13,'#f2d16b');}
-  g.globalAlpha=1;g.globalCompositeOperation='source-over';}
+  // palette colours only (13 Dec 2026): no see-through glows any more; the lamp, candle, screen and fairy lights are lit in their
+  // own drawings (painted light, the right choice for a cosy room)
+}
 
 /* ---------- zoom in the garden (Sisi, 7 Dec 2026): two fingers on a touch screen, smooth, not in jumps. While the
    fingers move, the finished picture is simply stretched around you (hard pixels, no smoothing); when they let go, the
@@ -21008,17 +21039,17 @@ function render(t){
     const x=Math.round(q.x),y=Math.round(q.y);
     if(q.kind==='drop'){R(x,y,1,2,'#7fb2e8');R(x,y,1,1,'#cfd6da');}
     else if(q.kind==='spray'||q.kind==='splash')R(x,y,1,1,'#cfd6da');
-    else if(q.kind==='spark'){g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#b8e0a8');R(x-1,y,3,1,'#b8e0a8');R(x,y,1,1,'#ffffff');g.globalAlpha=1;}
-    else if(q.kind==='puff'){g.globalAlpha=1-q.age/q.life;R(x,y,2,2,'#f6ead2');g.globalAlpha=1;}
+    else if(q.kind==='spark'){const k=q.age/q.life;if(k<.45){R(x,y-1,1,3,'#b8e0a8');R(x-1,y,3,1,'#b8e0a8');R(x,y,1,1,'#ffffff');}else if(k<.75)R(x,y,1,1,'#b8e0a8');else if(k<.92)R(x,y,1,1,'#ffd23f');}   // shrinks and cools in palette steps
+    else if(q.kind==='puff')RD(x,y,2,2,'#f6ead2',q.age/q.life);
     else if(q.kind==='petal')R(x,y,2,1,'#f4a7b9');
-    else if(q.kind==='clip'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));R(x,y,1,2,'#7dc46c');R(x,y,1,1,'#8fd17c');g.globalAlpha=1;}
-    else if(q.kind==='coin'){g.globalAlpha=Math.min(1,3*(1-q.age/q.life));const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#f2a03a');if(rx>1)ell(x,y,rx-1,1,'#ffd23f');R(x-1,y-1,1,1,'#f6ead2');g.globalAlpha=1;}
-    else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);g.globalAlpha=.85*(1-k);for(let a=0;a<6.283;a+=.3)R(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#cfd6da');g.globalAlpha=1;}
-    else if(q.kind==='pop'){g.globalAlpha=Math.min(1,2.4*(1-q.age/q.life));R(x,y,1,1,'#7fb2e8');R(x-1,y+1,3,2,'#7fb2e8');R(x,y+3,1,1,'#4b9bd6');R(x-1,y+1,1,1,'#cfd6da');g.globalAlpha=1;}
-    else if(q.kind==='cloth'){g.globalAlpha=Math.max(0,Math.min(1,2.2*(1-q.age/q.life)));g.drawImage(q.img,x,y);g.globalAlpha=1;}
+    else if(q.kind==='clip'){const k=Math.max(0,2*(q.age/q.life)-1);RD(x,y,1,2,'#7dc46c',k);RD(x,y,1,1,'#8fd17c',k);}
+    else if(q.kind==='coin'&&(q.age/q.life<.7||Math.floor(q.age*20)%2)){const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#f2a03a');if(rx>1)ell(x,y,rx-1,1,'#ffd23f');R(x-1,y-1,1,1,'#f6ead2');g.globalAlpha=1;}
+    else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);for(let a=0;a<6.283;a+=.3)RD(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#cfd6da',k);}
+    else if(q.kind==='pop'){const k=Math.max(0,1.6*(q.age/q.life)-.6);RD(x,y,1,1,'#7fb2e8',k);RD(x-1,y+1,3,2,'#7fb2e8',k);RD(x,y+3,1,1,'#4b9bd6',k);RD(x-1,y+1,1,1,'#cfd6da',k);}
+    else if(q.kind==='cloth'){const k=q.age/q.life;if(k<.6||(k<.9&&Math.floor(q.age*16)%2))g.drawImage(q.img,x,y);}   // blinks out instead of fading
     else if(q.kind==='balloon'){R(x-2,y-2,4,4,'#7fb2e8');R(x-1,y-3,2,1,'#7fb2e8');R(x-3,y-1,1,2,'#7fb2e8');R(x+2,y-1,1,2,'#7a90c2');R(x-1,y+2,2,1,'#7a90c2');R(x-1,y-2,1,1,'#cfd6da');R(x,y+3,1,1,'#2a2430');}
-    else if(q.kind==='heart'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>R(x+a-1,y+b,1,1,'#e8506c'));R(x-1,y+1,1,1,'#f4a7b9');g.globalAlpha=1;}
-    else if(q.kind==='smoke'){g.globalAlpha=.55*(1-q.age/q.life);const r=1+Math.floor(q.age*1.5);R(x-r+1,y-r+1,r*2,r*2,'#eef3f2');g.globalAlpha=1;}
+    else if(q.kind==='heart'){const k=Math.max(0,2*(q.age/q.life)-1);[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#f4a7b9',k);}
+    else if(q.kind==='smoke'){const k=q.age/q.life;if(k<.85){const r=k<.35?2:k<.6?1:0;R(x-r,y-r,r*2+1,r*2+1,k<.35?'#eef3f2':'#cfd6da');}}   // puffs shrink and grey out in steps, never see-through
   });
   drawSoap();
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3b2a22');});
@@ -21254,7 +21285,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797117376"></script>
+<script src="config.js?v=1797119601"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21419,7 +21450,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 00:16';
+  const BUILD = '13.12. 00:53';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22262,7 +22293,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 00:16';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 00:53';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

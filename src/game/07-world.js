@@ -39,8 +39,8 @@ function drawAtmosphere(t){
   const {night,warm}=skyState(), wx=weather(t);
   wxTint(t,wx);
   if(wx.rain>0){g.globalCompositeOperation='multiply';g.globalAlpha=wx.rain*.32;g.fillStyle='#8f9cbc';g.fillRect(0,0,W,H);}
-  if(night>0){g.globalCompositeOperation='multiply';g.globalAlpha=night*.78;g.fillStyle='#3a4590';g.fillRect(0,0,W,H);}
-  g.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  if(night>0)nightLayer(night*.78,'#3a4590','multiply',scene==='garden'?(x,y)=>[VX+x,OY+y-camR]:null);else NL=[];   // lights let the day through (13 Dec 2026)
   if(warm>0){g.globalAlpha=warm*.06;g.fillStyle='#ff9466';g.fillRect(0,0,W,H);}
   g.globalAlpha=1;
   if(night>.15){

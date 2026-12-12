@@ -321,7 +321,7 @@ function pLantern(x,y,st,c){
   const h=st===2?11:st===3?16:20, lit=st===4;
   const pod=lit?[c.fl('#f0862a'),c.fl('#ffc06a'),c.fl('#c4561c')]:[c.L,c.LL,c.LD];
   const lan=(cx,cy)=>{
-    if(lit&&c.w>=35){X.globalAlpha=.16+.08*Math.sin(c.t*2+cx);disc(cx,cy+2,5,'#ffd27a');X.globalAlpha=1;}
+    if(lit&&c.w>=35&&X===g)nightLight(cx,cy+2,8);   // its light lets the day's colours through the dark
     R(cx,cy-1,1,1,c.LD);R(cx-1,cy,3,1,pod[0]);R(cx-2,cy+1,5,2,pod[0]);R(cx-1,cy+3,3,1,pod[0]);R(cx,cy+4,1,1,pod[2]);R(cx,cy+1,1,2,pod[2]);R(cx-1,cy+1,1,1,pod[1]);
   };
   R(x,y-h,1,h,c.LD);disc(x-3,y-6,2,c.L);R(x-3,y-7,1,1,c.LL);disc(x+3,y-8,2,c.L);R(x+3,y-9,1,1,c.LL);
@@ -455,7 +455,7 @@ function pStar(x,y,st,c){
   const Y=c.fl('#f8d13a'),Yl=c.fl('#fff3a0'),Yd=c.fl('#d99a1c');
   const STAR=['....#....','...###...','#########','.#######.','..#####..','..##.##..','.##...##.'];
   const star=(cx,cy,big)=>{
-    if(big&&c.w>=35){X.globalAlpha=.12+.06*Math.sin(c.t*2);disc(cx,cy,8,'#ffe9a0');X.globalAlpha=1;}
+    if(big&&c.w>=35&&X===g)nightLight(cx,cy+4,12);
     if(big){STAR.forEach((row,j)=>{for(let i=0;i<9;i++)if(row[i]==='#')R(cx-4+i,cy-3+j,1,1,j<=1||j===2&&i>2&&i<6?Yl:j>=5?Yd:Y);});}
     else{R(cx,cy-1,1,3,Y);R(cx-1,cy,3,1,Y);R(cx,cy,1,1,Yl);}};
   const stem=(x0,h,lean)=>{for(let i=0;i<h;i++)R(x0+Math.round(lean*i/h),y-i,1,1,c.LD);};

@@ -270,17 +270,17 @@ function render(t){
     const x=Math.round(q.x),y=Math.round(q.y);
     if(q.kind==='drop'){R(x,y,1,2,'#4fb3e8');R(x,y,1,1,'#bfe9ff');}
     else if(q.kind==='spray'||q.kind==='splash')R(x,y,1,1,'#bfe9ff');
-    else if(q.kind==='spark'){g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');R(x,y,1,1,'#ffffff');g.globalAlpha=1;}
-    else if(q.kind==='puff'){g.globalAlpha=1-q.age/q.life;R(x,y,2,2,'#e9e2d4');g.globalAlpha=1;}
+    else if(q.kind==='spark'){const k=q.age/q.life;if(k<.45){R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');R(x,y,1,1,'#ffffff');}else if(k<.75)R(x,y,1,1,'#fff6b0');else if(k<.92)R(x,y,1,1,'#f2c94c');}   // shrinks and cools in palette steps
+    else if(q.kind==='puff')RD(x,y,2,2,'#e9e2d4',q.age/q.life);
     else if(q.kind==='petal')R(x,y,2,1,'#f9b8cc');
-    else if(q.kind==='clip'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));R(x,y,1,2,'#6bb35c');R(x,y,1,1,'#a6dc8f');g.globalAlpha=1;}
-    else if(q.kind==='coin'){g.globalAlpha=Math.min(1,3*(1-q.age/q.life));const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#c9962a');if(rx>1)ell(x,y,rx-1,1,'#f2c94c');R(x-1,y-1,1,1,'#fff6c8');g.globalAlpha=1;}
-    else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);g.globalAlpha=.85*(1-k);for(let a=0;a<6.283;a+=.3)R(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#bfe9ff');g.globalAlpha=1;}
-    else if(q.kind==='pop'){g.globalAlpha=Math.min(1,2.4*(1-q.age/q.life));R(x,y,1,1,'#4fb3e8');R(x-1,y+1,3,2,'#4fb3e8');R(x,y+3,1,1,'#2f78b8');R(x-1,y+1,1,1,'#bfe9ff');g.globalAlpha=1;}
-    else if(q.kind==='cloth'){g.globalAlpha=Math.max(0,Math.min(1,2.2*(1-q.age/q.life)));g.drawImage(q.img,x,y);g.globalAlpha=1;}
+    else if(q.kind==='clip'){const k=Math.max(0,2*(q.age/q.life)-1);RD(x,y,1,2,'#6bb35c',k);RD(x,y,1,1,'#a6dc8f',k);}
+    else if(q.kind==='coin'&&(q.age/q.life<.7||Math.floor(q.age*20)%2)){const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#c9962a');if(rx>1)ell(x,y,rx-1,1,'#f2c94c');R(x-1,y-1,1,1,'#fff6c8');g.globalAlpha=1;}
+    else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);for(let a=0;a<6.283;a+=.3)RD(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#bfe9ff',k);}
+    else if(q.kind==='pop'){const k=Math.max(0,1.6*(q.age/q.life)-.6);RD(x,y,1,1,'#4fb3e8',k);RD(x-1,y+1,3,2,'#4fb3e8',k);RD(x,y+3,1,1,'#2f78b8',k);RD(x-1,y+1,1,1,'#bfe9ff',k);}
+    else if(q.kind==='cloth'){const k=q.age/q.life;if(k<.6||(k<.9&&Math.floor(q.age*16)%2))g.drawImage(q.img,x,y);}   // blinks out instead of fading
     else if(q.kind==='balloon'){R(x-2,y-2,4,4,'#4fb3e8');R(x-1,y-3,2,1,'#4fb3e8');R(x-3,y-1,1,2,'#4fb3e8');R(x+2,y-1,1,2,'#2f7fc0');R(x-1,y+2,2,1,'#2f7fc0');R(x-1,y-2,1,1,'#bfe9ff');R(x,y+3,1,1,'#2a2430');}
-    else if(q.kind==='heart'){g.globalAlpha=Math.min(1,2*(1-q.age/q.life));[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>R(x+a-1,y+b,1,1,'#e8506c'));R(x-1,y+1,1,1,'#ffb3c4');g.globalAlpha=1;}
-    else if(q.kind==='smoke'){g.globalAlpha=.55*(1-q.age/q.life);const r=1+Math.floor(q.age*1.5);R(x-r+1,y-r+1,r*2,r*2,'#eef2f6');g.globalAlpha=1;}
+    else if(q.kind==='heart'){const k=Math.max(0,2*(q.age/q.life)-1);[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#ffb3c4',k);}
+    else if(q.kind==='smoke'){const k=q.age/q.life;if(k<.85){const r=k<.35?2:k<.6?1:0;R(x-r,y-r,r*2+1,r*2+1,k<.35?'#eef2f6':'#cfd6da');}}   // puffs shrink and grey out in steps, never see-through
   });
   drawSoap();
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3a2a2a');});

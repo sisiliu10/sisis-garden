@@ -400,6 +400,33 @@ new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.type==='child
   .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 const snapPx=v=>{const d=realDpr();return Math.round(v*d)/d+'px';};
 const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h);};
+/* fading and light from palette colours only (Sisi, 13 Dec 2026, "how to make real pixel art with AI"): no see-through colour,
+   which would mix colours outside Garden 72. Something fades by thinning out in a checker pattern tied to the world (not the
+   screen), and light is two or three dithered rings of one warm palette colour. k: 0 solid, then half, a quarter, gone. */
+function rdOn(px,py,k){if(k<.45)return true;if(k<.72)return ((px+py)&1)===0;if(k<.92)return (px&1)===0&&(py&1)===0;return false;}
+function RD(x,y,w,h,c,k){if(k<.45){R(x,y,w,h,c);return;}if(k>=.92)return;X.fillStyle=c;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(rdOn(x+i,y+j,k))X.fillRect(x+i,y+j,1,1);}
+// a dithered ellipse: lvl .5 every other pixel, .8 one in four
+function glowD(cx,cy,rx,ry,c,lvl){cx=Math.round(cx);cy=Math.round(cy);rx=Math.max(1,Math.round(rx));ry=Math.max(1,Math.round(ry));X.fillStyle=c;
+  for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));for(let dx=-w;dx<=w;dx++)if(rdOn(cx+dx,cy+dy,lvl))X.fillRect(cx+dx,cy+dy,1,1);}}
+// a light: rings from the outside in, each a step denser (Vera: never a yellow disc)
+function glowRings(cx,cy,rx,ry,c,n){n=n||2;for(let i=0;i<n;i++){const f=1-i/n;glowD(cx,cy,rx*f,ry*f,c,i===0?.8:.5);}}
+/* light at night (13 Dec 2026): a light doesn't paint a yellow disc, it lets the world's own colours through the dark, in two
+   hard steps (a third of the dark lifted in the outer ring, more in the middle). Lights register each frame with nightLight(x,y,r) in
+   world pixels; the night layer cuts them out. */
+let NL=[],nlCv=null;
+function nightLight(x,y,r,soft){NL.push([Math.round(x),Math.round(y),r,soft]);}
+function pxEll(c,cx,cy,rx,ry){for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));c.fillRect(cx-w,cy+dy,2*w+1,1);}}
+function pxEllPath(c,cx,cy,rx,ry){c.beginPath();for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));c.rect(cx-w,cy+dy,2*w+1,1);}}
+function nightLayer(alpha,col,op,toScr){
+  if(!nlCv)nlCv=document.createElement('canvas');if(nlCv.width!==W||nlCv.height!==H){nlCv.width=W;nlCv.height=H;}
+  const c=nlCv.getContext('2d');c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,W,H);c.fillStyle=col;c.fillRect(0,0,W,H);
+  // Vera: lifting the dark alone made a lime-green rug; the dark is swapped for light colours instead: the outer step a
+  // greyish straw (half the night; a faint lamp only a lighter blue), the inner step warm gold, so the lawn turns olive-gold under a fire
+  if(toScr&&NL.length)NL.forEach(([x,y,r,soft])=>{const [sx,sy]=toScr(x,y),ry=Math.max(2,Math.round(r*.6));
+    c.fillStyle='#6a3aa0';pxEll(c,sx,sy,r,ry);if(!soft){c.fillStyle='#8a5a36';pxEll(c,sx,sy,Math.round(r*.55),Math.max(1,Math.round(ry*.55)));}});
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;NL=[];
+  g.save();g.globalCompositeOperation=op||'source-over';g.globalAlpha=alpha;g.drawImage(nlCv,0,0);g.restore();}
 function disc(cx,cy,r,c){X.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 function ell(cx,cy,rx,ry,c){X.fillStyle=c;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));X.fillRect(cx-w,cy+dy,2*w+1,1);}}
 

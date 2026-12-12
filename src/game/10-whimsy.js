@@ -110,7 +110,6 @@ function drawIceCart(x,y,t,night){
   // a painted cone on the front
   R(x-3,y-16,4,3,'#f4a0b8');R(x-2,y-13,2,3,'#e0a860');R(x-1,y-11,1,1,'#b8803a');
   for(const wx of [x-7,x+7]){disc(wx,y-3,3,'#3a3440');disc(wx,y-3,1,'#c9ced6');}
-  if(night){X.globalAlpha=.18;disc(x,y-30,9,'#fff3c8');X.globalAlpha=1;}
 }
 
 // small pictures for the shop (32 x 26)
@@ -176,7 +175,7 @@ function drawTreehouse(t,night){
   R(x-24,y-64,48,1,'#8a3424');R(x,y-82,1,6,'#6a4426');R(x+1,y-82,4,2,'#f2c94c');R(x+1,y-80,2,1,'#e0a830');
   // the ladder down to the grass
   R(x-4,y-41,1,41,'#a8743e');R(x+3,y-41,1,41,'#a8743e');for(let py=y-38;py<y;py+=4)R(x-3,py,6,1,'#c99260');
-  if(night){X.globalAlpha=.2;disc(x-9,y-53,8,'#ffd27a');X.globalAlpha=1;
+  if(night){if(X===g)nightLight(x-9,y-50,14);
     for(let i=0;i<9;i++){const px=x-22+i*5+(i%2),on=Math.floor(t*1.5+i)%3;R(px,y-64+Math.round(Math.abs(i-4)*.5)-1,1,1,['#ffd84a','#ff8a8a','#8ad8ff'][(i+on)%3]);}}
 }
 
@@ -210,7 +209,7 @@ function whimItems(t,night){
   if(hereOwns('ham')){
     L.push({y:HAM.y-.5,d:()=>{drawHamPosts();drawHamFabric(t,false);}});
     const lie=(look,blink)=>L.push({y:HAM.y,d:()=>{drawLying(X,HAM_MID,hamY(HAM_MID,t)-14,look,blink,t);drawHamFabric(t,true);
-      hamZ.forEach(z=>{X.globalAlpha=Math.max(0,1-z.a/1.7);const zx=Math.round(z.x),zy=Math.round(z.y);R(zx,zy,3,1,'#ffffff');R(zx+1,zy+1,1,1,'#ffffff');R(zx,zy+2,3,1,'#ffffff');X.globalAlpha=1;});}});
+      hamZ.forEach(z=>{const k=Math.min(1,z.a/1.7),zx=Math.round(z.x),zy=Math.round(z.y);RD(zx,zy,3,1,'#ffffff',k);RD(zx+1,zy+1,1,1,'#ffffff',k);RD(zx,zy+2,3,1,'#ffffff',k);});}});
     if(hamOn)lie(me().look,hamT>6||(t%4)<.12);
     else{const p=livePeers().find(p=>p.scene==='garden'&&p.hm);if(p)lie(p.look,true);}
   }

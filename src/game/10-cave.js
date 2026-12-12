@@ -86,7 +86,7 @@ function caveLying(st,t,P){P=Object.assign({},P,{f:'#c69f72',F:'#d9c4a3',d:'#8a5
      // the fur's turned-down edge under the chin
   // one Z at a time, beside and above the head, drifting up (Vera)
   const hx=toR?x+(len>>1)-5:x-(len>>1)+5,turn=Math.floor(t/1.6)%3,me=CV_FAM.indexOf(F);
-  if(turn===me){const zz=(t/1.6)%1,zx=hx+(toR?3:-8)+Math.round(zz*3)*(toR?1:-1),zy=y-23-Math.round(zz*8);X.globalAlpha=zz<.75?1:(1-zz)*4;caveZ(zx,zy,P.k);X.globalAlpha=1;}}
+  if(turn===me){const zz=(t/1.6)%1,zx=hx+(toR?3:-8)+Math.round(zz*3)*(toR?1:-1),zy=y-23-Math.round(zz*8);if(zz<.75||Math.floor(t*10)%2)caveZ(zx,zy,P.k);}}
 const CV_Z=['#####','...#.','..#..','.#...','#####'];
 function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i-1,y+j-1,3,3,k);}));CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+i,y+j,1,1,'#fffdf7');}));}
 // the camp: a ring of stones, a fire that moves, smoke; the lean-to; logs to sit on
@@ -96,7 +96,7 @@ function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+
 function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#16214a',nb*.1375):c,K='#2a2430',f=Math.floor(t*10);
   // the light on the grass: a checker of warm pixels, denser near the fire, stronger at night
   const fl=(f%5===0)?1:0;   // the light on the grass: three soft bands, a little flicker
-  if(nb){[[18,8,'#f2a03a',.04],[11,5,'#ffd23f',.1]].forEach(([rx,ry,c,a])=>{X.globalAlpha=a*nb;ell(x,y-1,rx+fl,ry,c);});X.globalAlpha=1;}   // only at dusk and night, warm amber (Vera)
+     // its light at night is a pool of the day's ground (wdLightPools in 03-forest.js), no glow drawn here (13 Dec 2026)
   // the stones, back half first (the front half is drawn after the flames so they sit inside the ring)
   const stones=[[-11,0,0],[-8,-4,1],[-2,-5,2],[4,-5,0],[9,-3,1],[11,1,2],[7,4,0],[0,5,1],[-7,4,2]],SC=[['#9f9ca2','#cfd6da'],['#8f8a96','#b5aa93'],['#7a7480','#9f9ca2']];
   const sh2=c=>nb?mix(c,'#16214a',nb*.08):c,stone=([dx,dy,v])=>{const sx=x+dx,sy=y+dy;R(sx-1,sy-2,4,1,K);R(sx-2,sy-1,6,2,K);R(sx-1,sy+1,4,1,K);R(sx-1,sy-1,4,2,sh2(SC[v][0]));R(sx-1,sy-1,2,1,sh2(SC[v][1]));R(sx+2,sy,1,1,sh2('#5a5560'));if(dy<=0)R(sx-1,sy-1,1,1,'#f2d16b');};   // round, lit from the fire
@@ -116,8 +116,12 @@ function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#16214a',nb*.137
       if(!heat)continue;R(x+dx,py,1,1,heat>.95?'#fff6c8':heat>.72?'#ffd23f':heat>.45?'#f2a03a':'#d9483b');}}
   stones.filter(s=>s[1]>0).forEach(stone);
   // sparks drifting up and fading, smoke above
-  for(let i=0;i<4;i++){const u=((t*.45+i*.27)%1),sx=Math.round(x+Math.sin(t*2+i*1.9)*3+(i-1.5)*2),sy=Math.round(y-12-u*30);if(u<.7){X.globalAlpha=1-u/.7;R(sx,sy,1,1,'#f2a03a');if(u<.3)R(sx,sy-1,1,1,'#ffd23f');X.globalAlpha=1;}}   // orange sparks that fade
-  for(let i=0;i<3;i++){const u=((t*.35+i/3)%1),sx=Math.round(x+Math.sin(t*1.1+i*2)*2+u*6),sy=Math.round(y-24-u*24),r=2+Math.floor(u*3);X.globalAlpha=.5*Math.min(1,u*4)*(1-u);R(sx-r,sy-1,r*2,2,'#cfd6da');R(sx-r+1,sy-2,r*2-2,4,'#cfd6da');R(sx-r+1,sy-2,r,1,'#eef3f2');X.globalAlpha=1;}}
+  // sparks: at most two, born 2 px, shrinking from yellow to orange to red inside the light (Vera)
+  for(let i=0;i<2;i++){const u=((t*.6+i*.5)%1),sx=Math.round(x+Math.sin(t*2+i*2.3)*3+(i?2:-2)),sy=Math.round(y-12-u*16);
+    if(u<.3){R(sx,sy,2,2,'#ffd23f');R(sx,sy,1,1,'#fff6b0');}else if(u<.6)R(sx,sy,1,1,'#f2a03a');else if(u<.85)R(sx,sy,1,1,'#d9483b');}
+  // smoke: three puffs that grow as they rise, pale grey then grey-lilac, at least 3x3
+  for(let i=0;i<3;i++){const u=((t*.3+i/3)%1),sx=Math.round(x+u*6+(i%2?1:-1)+(Math.floor(u*6)%2)),sy=Math.round(y-24-u*26);   // each puff drifts a pixel sideways in turn (Vera)
+    if(u>.05&&u<.9){const [w,h]=u<.35?[3,3]:u<.65?[4,4]:[5,4],x0=sx-(w>>1),y0=sy-(h>>1);R(x0,y0,w,h,u<.35?'#cfd6da':'#9f9ca2');R(x0,y0+h-1,w,1,'#9f9ca2');R(x0+w-1,y0,1,h,'#9f9ca2');if(w>3){R(x0,y0,1,1,'#9f9ca2');}}}}   // solid puffs 3x3, 4x4, 5x4, their lower-right edge grey-lilac
 function caveHutDraw(nb){const {x,y}=CV_HUT,sh=c=>nb?mix(c,'#16214a',nb*.1375):c,K='#2a2430';
   // a lean-to: two crossed poles in front, a ridge pole back to the ground, a light hide stretched over it, open towards the fire
   R(x-16,y,32,2,'#5f9a50');
@@ -170,10 +174,10 @@ function elfAll(){if(!elfOut())return [];const now=townNow(),slot=Math.floor(now
     out.push({k,x,y,face:Math.cos(t)>0?1:-1,hue:i});}
   return out;}
 function elfDraw(e,t,nb){const hoods=[['#5c9a3c','#8fd17c'],['#4796a8','#a8e0da'],['#b97a8c','#f4a7b9']][e.hue%3],bob=Math.round(Math.sin(t*3+e.x)*2),top=e.y-16+bob;
-  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#13240f');X.globalAlpha=.07+nb*.02;ell(e.x,e.y-8+bob,10,10,'#a8e0da');X.globalAlpha=.12+nb*.03;ell(e.x,e.y-8+bob,6,7,'#a8e0da');X.globalAlpha=1;   // a soft two-step halo round the body
+  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#13240f');X.globalAlpha=1;   // its glow at night: a small pool of light on the ground (wdLightPools)
   const P={k:'#2a2430',g:hoods[0],G:hoods[1],s:'#fde4d0',e:'#2a2430',t:'#4f9e43',b:'#6b4430'};
   ELF_MAP.forEach((r,j)=>{for(let i=0;i<9;i++){const c=r[i];if(c==='.')continue;R(e.x-4+(e.face<0?8-i:i),top+j,1,1,P[c]);}});
-  for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);X.globalAlpha=1-u;R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');X.globalAlpha=1;}}   // a trail of little mint sparkles behind it
+  for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);if(u<.4){R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');}else if(u<.8)R(sx,sy,1,1,'#a8e0da');}}   // sparkles shrink instead of fading   // a trail of little mint sparkles behind it
 function elfItems(t,nb){return elfAll().map(e=>({y:e.y,d:()=>elfDraw(e,t,nb)}));}
 // shy: you come within reach, it vanishes in a puff and comes back a little later somewhere along its path
 function elfTick(){elfAll().forEach(e=>{if(Math.hypot(e.x-av.x,e.y-av.y)<30){elfGone[e.k]={until:performance.now()+7000};
