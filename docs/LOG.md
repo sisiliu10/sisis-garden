@@ -1933,3 +1933,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   - Two wordless signposts (`WD_SIGNS`): campfire with an arrow up to the meadow, waves with an arrow left to the stream.
 - Vera: three rounds (dot, drifts, two different meats, snow inside the signboards, air before the numbers), then ship.
 - Tests: map+island checks "1" on phones. "seesaw two" failed twice inside the quick run under load, passes alone (flaky).
+
+## 12 Dec 2026: Neanderthals drawn like everyone else
+- Sisi: "Die Höhlenmenschen sehen komisch aus" (chunky 20 px sprites beside slim residents). Arn, Bela and Kiko now use the
+  game's own avatar figure (`CV_LOOK` in `10-cave.js`, `drawAvatar`): spotted fur hide, bare feet (new feet kind 'bare' in
+  `02-draw.js`), wild hair tufts, Arn's beard and club, Bela's beads and basket, Kiko child-sized like Pia.
+- Sleeping: the furs are body-length with a fold and spots on the hem (Vera: no "cookies", no accidental faces), same hide colour.
+- Sit stops moved in front of the logs, Kiko's play stop clear of the lean-to, Arn a little further from the fire. Vera: ship.

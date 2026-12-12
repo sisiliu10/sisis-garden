@@ -70,6 +70,7 @@ function feetFn(r,kind,O,sk){
     if(kind==='duck'){r(x,y,3,2,'#f2c94c');r(x,y+1,3,1,'#d9a92a');r(x,y-1,3,1,'#f2c94c');r(x,y-1,1,1,O);r(x+2,y-1,1,1,O);r(x+1,y,1,1,'#f08a24');}
     else if(kind==='boots'){r(x,y-2,3,4,'#4f9e3f');r(x,y-2,3,1,'#78c65e');r(x,y+1,3,1,'#2f6f2a');}
     else if(kind==='flip'){r(x,y,3,1,sk);r(x,y+1,3,1,'#4fb3e8');r(x+1,y,1,1,'#e8506c');}
+    else if(kind==='bare'){r(x,y,3,2,sk);r(x,y+1,3,1,shade(sk,-.18));r(x-1,y,1,2,O);r(x+3,y,1,2,O);}   // bare feet (the cave people)
     else r(x,y,3,2,O);};
   f.c=kind==='duck'?'#f2c94c':kind==='boots'?'#4f9e3f':kind==='flip'?'#4fb3e8':kind==='tall'?TBOOT.k:O;return f;
 }
