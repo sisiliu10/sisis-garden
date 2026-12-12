@@ -1892,3 +1892,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   carpet; the sofa is a padded waiting bench with a neon edge; the way out is a doormat under a lit EXIT board (no boxed
   Exit prompt). Machines kept their places. Vera: two rounds, then ship.
 - 08:55 Sisi: "die Punkte auf dem Boden sehen komisch aus": the carpet shapes are gone, the calm tiled floor stays.
+- 09:15 Sisi: "Automaten zu eng". The hall is 40 px taller (ARH 360), the white candy cabinet moved from the crowded back wall to the right wall (`arShift` draws a machine somewhere else), the love tester stands a little further right, and everything below the middle row moved down with gaps between. On short screens the view follows you (hook `__arcAt` for tests).

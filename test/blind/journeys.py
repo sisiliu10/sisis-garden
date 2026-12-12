@@ -1037,6 +1037,7 @@ def arcade_hall(pw, chk, device):
         if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
+            pg.evaluate("()=>window.__arcAt(106,100)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
             pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
             chk("point at the wall screen: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
