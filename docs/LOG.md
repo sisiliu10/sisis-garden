@@ -1876,3 +1876,9 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Sisi: "Lagerfeuer schöner gestalten". Round stones lit from the fire, an ember bed under two crossed logs, flames from three
   flickering tongues (white-yellow heart, orange, red edge, 10 fps), orange sparks, smoke; a warm amber pool of light only
   at dusk and night. Vera: ship after the light fix.
+
+## 12 Dec 2026, 01:10: shaggier cavefolk
+- Sisi sent pixel-caveman inspiration (a big shaggy mane, chunky, hunched, a club). New sprites (`CV_ART`, 20 wide, drawn
+  new, no copy): a mane of hair and beard round a small face with a heavy brow, bare arms, a spotted hide wrap, bent legs,
+  bare feet; Arn a leopard-spotted hide and a bigger club, Bela long hair and a rose hide, Kiko small and green. Walking bobs
+  the body and lifts a foot. Asleep: the same sprite on its back under a rounded fur mound.
