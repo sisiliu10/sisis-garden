@@ -1893,3 +1893,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   Exit prompt). Machines kept their places. Vera: two rounds, then ship.
 - 08:55 Sisi: "die Punkte auf dem Boden sehen komisch aus": the carpet shapes are gone, the calm tiled floor stays.
 - 09:15 Sisi: "Automaten zu eng". The hall is 40 px taller (ARH 360), the white candy cabinet moved from the crowded back wall to the right wall (`arShift` draws a machine somewhere else), the love tester stands a little further right, and everything below the middle row moved down with gaps between. On short screens the view follows you (hook `__arcAt` for tests).
+
+## 12 Dec 2026, 10:30: acceleration and friction
+- Sisi (gamedev-cheatsheet "acceleration and friction"): walking has a velocity now (`av.vx/vy`, `13-loop.js`). With the
+  keys: it moves toward input x top speed, full speed in ~0.15 s, a stop in ~0.1 s when nothing is held, braking twice
+  as hard when the input turns against the way you go, both rates halved when swimming (no air control here: hops, jumps
+  and flings follow their own curves). Tap-to-walk: only the speed ramps, the heading follows the planned path (the paths
+  are made for sharp turns); it brakes in time for its target and stands still at the end; blocked right in front of the
+  target counts as arrived. Anything that puts the avatar more than 3 px elsewhere in one frame stops it dead.
+- Tests: hooks `__avPos`, `__arcAt`; arcade tests walk up first (the taller hall makes the view follow you).

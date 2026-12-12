@@ -234,8 +234,9 @@ def menu_and_cottage(pw, chk, device):
         chk("Arcade has Sun & Rain", "coop" in cabs)
         opened = False
         if got:
+            pg.evaluate("()=>window.__arcAt(106,150)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
             c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
-            opened = wait_seen(pg, c.btn("Play online"), 9000)
+            opened = wait_seen(pg, c.btn("Play online"), 15000)   # the hall is taller since 12 Dec: a longer walk
         chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
         if opened:
             chk("Sun & Rain offers online, together and alone", seen(c.btn("Play online")) and seen(c.btn("Alone")))

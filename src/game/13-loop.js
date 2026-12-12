@@ -82,21 +82,40 @@ function update(dt,t){
   let dx=0,dy=0;
   if(keys.arrowleft||keys.a)dx-=1;if(keys.arrowright||keys.d)dx+=1;if(keys.arrowup||keys.w)dy-=1;if(keys.arrowdown||keys.s)dy+=1;
   if(av.water>0){dx=dy=0;}
-  else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();}else{dx=tx/dd;dy=ty/dd;}}
+  else if(!dx&&!dy&&av.target){const tx=av.target.x-av.x,ty=av.target.y-av.y,dd=Math.hypot(tx,ty);if(dd<1.2){const cb=av.target.onArrive;av.target=null;av.run=false;if(cb)cb();if(!av.target){av.vx=av.vy=0;}}/* at the end of the way: stand still (waypoints keep the pace) */else{dx=tx/dd;dy=ty/dd;}}
   const len=Math.hypot(dx,dy); av.moving=false;
   // standing still: face the viewer (the back view is only for walking away, watering or throwing upwards)
   if(len===0&&av.water<=0&&performance.now()>(av.backHold||0)&&!slide)av.back=false;
-  if(len>0){
-    dx/=len;dy/=len;if(Math.abs(dx)>.2)av.dir=dx>0?1:-1;const sp=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run))*dt,nx=av.x+dx*sp,ny=av.y+dy*sp;let mx=false,my=false;
-    if(scene==='garden'&&!av.swim&&isWater(nx,ny)){startJump(nx+dx*10,ny+dy*10,false);return updateRest(dt,t);}
+  /* acceleration and friction (Sisi, 12 Dec 2026, gamedev-cheatsheet "acceleration and friction"): the velocity moves toward
+     input x top speed: full speed in about 0.15 s, to a stop in about 0.1 s when nothing is held, braking twice as hard when
+     the input turns against the way you are going, and both rates halved where you have no ground under your feet (here:
+     swimming; hops, jumps and flings are steered by their own curves). Tap-to-walk brakes in time to stop on its target.
+     Anything that puts the avatar somewhere else (sitting down, a door, a seesaw) also stops it dead. */
+  if(av.vx===undefined||Math.abs(av.x-(av.lx??av.x))>3||Math.abs(av.y-(av.ly??av.y))>3){av.vx=0;av.vy=0;}   // a jump of more than 3 px between frames: put somewhere else
+  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,acc=top/.15*air,fric=top/.10*air;
+  const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
+  let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
+    if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
+  if(!held&&av.target&&len>0){   // walking to a tapped spot: the path is planned for sharp turns, so only the speed ramps,
+    const cur=Math.hypot(av.vx,av.vy),ns=want>cur?Math.min(want,cur+acc*dt):Math.max(want,cur-fric*dt);av.vx=ux*ns;av.vy=uy*ns;}   // the heading follows the path
+  else{const wx=ux*want,wy=uy*want,ddx=wx-av.vx,ddy=wy-av.vy,dl=Math.hypot(ddx,ddy),against=len>0&&(av.vx*ux+av.vy*uy)<0;
+    const step=(len===0?fric:against?acc*2:acc)*dt;if(dl<=step){av.vx=wx;av.vy=wy;}else{av.vx+=ddx/dl*step;av.vy+=ddy/dl*step;}}
+  const spd=Math.hypot(av.vx,av.vy);
+  if(spd>.5){
+    const mx0=av.vx/spd,my0=av.vy/spd,fx=len>0?ux:mx0,fy=len>0?uy:my0;if(Math.abs(fx)>.2)av.dir=fx>0?1:-1;
+    const nx=av.x+av.vx*dt,ny=av.y+av.vy*dt;let mx=false,my=false;
+    if(scene==='garden'&&!av.swim&&isWater(nx,ny)){av.vx=av.vy=0;startJump(nx+fx*10,ny+fy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
     const stuck=blocked(av.x,av.y);
-    if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;} if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}
-    if(!mx&&!my&&av.target){const sx=av.x+dy*sp,sy=av.y-dx*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}else av.target=null;}
-    av.moving=mx||my; if(Math.abs(dy)>.3)av.back=dy<0;
-    if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-dx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
-  }
+    if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
+    if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
+      else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
+    av.moving=(mx||my)&&spd>4; if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
+    if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-fx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
+  }else{av.vx=0;av.vy=0;}
+  av.lx=av.x;av.ly=av.y;
+  window.__avPos=()=>[Math.round(av.x*10)/10,Math.round(av.y*10)/10,Math.round(av.vx||0),Math.round(av.vy||0),av.target?[Math.round(av.target.x),Math.round(av.target.y)]:null,scene];   // tests: where you are and how fast
   if(av.swim&&av.moving&&Math.random()<dt*10)spawn({kind:'splash',x:av.x+(Math.random()*12-6),y:av.y-8,vx:(Math.random()-.5)*16,vy:-14,floor:av.y-7,life:.4});
   updateCat(dt);
   return updateRest(dt,t);
