@@ -545,6 +545,7 @@ function drawPlant(p,t){
 /* ================= fountain ================= */
 function drawPool(t){
   const {x0,x1,y0,y1}=POOL;
+  if(poolIce()){drawPoolIce(t);return;}
   R(x0,y0,x1-x0,y1-y0,'#3f9ad8');R(x0,y0,x1-x0,3,'#2f7fc0');
   for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,'#4fb3e8');
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,'#9fdcfa');}
@@ -555,6 +556,46 @@ function drawPool(t){
   R(dx,dy-b,6,3,'#f2c94c');R(dx+5,dy-2-b,3,3,'#f2c94c');R(dx+8,dy-1-b,2,1,'#f0862a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
   R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');
+}
+/* the pool frozen in December (team, 12 Dec 2026): ice instead of water, you walk on it and glide (13-loop.js), no swim
+   ring; the duck stands on the ice and slides slowly to and fro; two flat drifts at the foot, snow on the diving board */
+function poolIce(){return winterOn();}
+function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
+window.__pool=()=>({frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
+window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
+let pdk=null;   // the duck on the ice: where it is, which way it slides
+function drawPoolIce(t){
+  const {x0,x1,y0,y1}=POOL,w=x1-x0,h=y1-y0;
+  R(x0,y0,w,h,'#9fc4ef');R(x0,y0,w,3,'#6fa6e3');R(x0,y0+3,w,1,'#7fb2e8');   // the far wall's shadow
+  R(x0,y0+3,1,h-3,'#6fa6e3');R(x0+1,y0+4,2,h-4,'#7fb2e8');   // and the left wall's: the light comes from the top left
+  R(x0+3,y0+6,w-6,h-9,'#a9cbf0');   // a little lighter where the light falls in
+  // sheen: pairs of short diagonal streaks
+  [[9,16,5],[13,15,3],[31,25,5],[35,24,3],[44,12,4],[47,11,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x0+a+i,y0+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});
+  // drifts pushed into the bottom corners: low mounds, tallest against the wall, lit top left, shaded bottom right
+  const mound=(xa,hs)=>hs.forEach((hh,i)=>{const x=xa+i,last=i===hs.length-1,first=i===0;
+    for(let k=0;k<hh;k++){const y=y1-1-k,top=k===hh-1;R(x,y,1,1,top?(xa<x0+w/2&&!last?SNW.hi:SNW.b):k===0?SNW.sh:SNW.b);}
+    if(last||(xa>x0+w/2&&first))R(x,y1-1,1,1,SNW.dk);});
+  mound(x0+1,[4,4,4,3,3,3,2,2,2,1,1]);mound(x1-8,[1,1,2,2,3,3,3]);
+  // snow on the rim: a broken lip along the top edge of the deck, caps on its two top corners (the ladder stays clear)
+  const dy=y0-7;
+  const lip=(o)=>o>=12&&o<=21?0:(o>=27&&o<=28)||(o>=46&&o<=48)?0:(o<8||(o>=33&&o<=41)||o>=60)?2:1;   // depth per column, from the deck's left edge
+  for(let x=x0-7;x<x1+7;x++){const hh=lip(x-x0+7);if(!hh)continue;R(x,dy,1,hh,SNW.b);if(x<x0+20)R(x,dy,1,1,SNW.hi);R(x,dy+hh,1,1,SNW.lo);}
+  [[x0-7,1],[x1+4,-1]].forEach(([cx,d])=>{R(cx,dy-1,3,1,SNW.b);R(cx,dy,3,2,SNW.b);R(d>0?cx:cx+2,dy-1,1,1,SNW.hi);R(d>0?cx+2:cx,dy+1,1,1,SNW.sh);});
+  // one glint at a time on a streak
+  const gk=Math.floor(t/2.6)%3,gp=[[13,12],[35,21],[47,9]][gk],ga=(t%2.6)/2.6;
+  if(ga<.35){const gx=x0+gp[0],gy=y0+gp[1];R(gx,gy,1,1,'#ffffff');if(ga>.08&&ga<.27){R(gx-1,gy,1,1,'#ffffff');R(gx+1,gy,1,1,'#ffffff');R(gx,gy-1,1,1,'#ffffff');R(gx,gy+1,1,1,'#ffffff');}}
+  // the duck stands on the ice and slides slowly to and fro, feet still; it turns back before it reaches you
+  const dy2=y1-14;if(!pdk)pdk={x:x0+20,dir:1,t};const ddt=Math.min(.1,Math.max(0,t-pdk.t));pdk.t=t;
+  const me=scene==='garden'&&Math.abs(av.y-(dy2+4))<10?av.x:null;
+  if(pdk.x<x0+12)pdk.dir=1;else if(pdk.x>x1-20)pdk.dir=-1;else if(me!==null&&Math.abs(me-(pdk.x+3+pdk.dir*4))<10&&(me-pdk.x)*pdk.dir>0)pdk.dir=-pdk.dir;
+  pdk.x+=pdk.dir*ddt*4;const dir=pdk.dir,dx=Math.round(pdk.x),dk=dy2;
+  R(dx-1,dk+4,8,1,'#7fb2e8');
+  const q=(a,b,c,d,col)=>R(dir>0?dx+a:dx+6-a-c,dk+b,c,d,col);
+  q(0,0,6,3,'#f2c94c');q(0,2,6,1,'#dfa868');q(5,-2,3,3,'#f2c94c');q(8,-1,2,1,'#f0862a');q(6,-2,1,1,'#2a2430');q(-1,0,1,1,'#f2c94c');
+  q(1,3,1,1,'#f0862a');q(4,3,1,1,'#f0862a');
+  // diving board under snow
+  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');
+  R(BOARD.x0+1,BOARD.y-3,BOARD.x1-BOARD.x0-2,1,SNW.b);R(BOARD.x0+3,BOARD.y-3,8,1,SNW.hi);R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,SNW.lo);
 }
 function drawSwimmer(x,y,look,o){
   const wl=Math.round(y-9+Math.sin(o.t*3)*0.6);

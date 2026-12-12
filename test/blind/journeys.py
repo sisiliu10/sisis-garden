@@ -2299,3 +2299,32 @@ def elves(pw, chk, device):
 
 
 JOURNEYS += [("D elves", elves, DESKTOP), ("P elves", elves, PHONE)]
+
+
+def pool_ice(pw, chk, device):
+    """The pool freezes in December (team, 12 Dec 2026): you walk onto the ice instead of jumping in, and you glide on it."""
+    res = {}
+    for season in ("none", "winter"):
+        c = Ctx(pw, device, season=season); pg = c.pg
+        P = lambda: pg.evaluate("()=>window.__pool()")
+        try:
+            c.enter(); pg.wait_for_timeout(800)
+            pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
+            c.point(*pg.evaluate("()=>window.__garden(176,374)"))
+            if season == "none":
+                chk("the rest of the year a tap into the pool jumps in and you swim", wait_text_fn(pg, lambda: P()["swim"], 6000), str(P()))
+                continue
+            chk("in December the pool is frozen", P()["frozen"])
+            ok = wait_text_fn(pg, lambda: P()["ice"] and not P()["mv"], 6000)
+            chk("a tap on the ice walks you onto it, no jump, no swimming", ok and not P()["swim"] and not P()["jump"], str(P()))
+            def glide(x, y):
+                pg.evaluate(f"()=>window.__poolPut({x},{y})"); pg.wait_for_timeout(400)
+                pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(450); pg.keyboard.up("ArrowRight")
+                x0 = P()["x"]; pg.wait_for_timeout(900); return P()["x"] - x0
+            res["grass"] = glide(60, 372); res["ice"] = glide(158, 374)
+            chk("on the ice you glide on after letting go, much further than on the grass", res["ice"] > max(6, res["grass"] * 2.5), str(res))
+        finally:
+            c.close()
+
+
+JOURNEYS += [("D pool ice", pool_ice, DESKTOP), ("P pool ice", pool_ice, PHONE)]

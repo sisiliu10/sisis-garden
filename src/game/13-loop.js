@@ -51,7 +51,7 @@ function frame(now){
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
-function isWater(x,y){if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
+function isWater(x,y){if(poolIce())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
 function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
   av.hop={t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
   for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
@@ -93,7 +93,7 @@ function update(dt,t){
      swimming; hops, jumps and flings are steered by their own curves). Tap-to-walk brakes in time to stop on its target.
      Anything that puts the avatar somewhere else (sitting down, a door, a seesaw) also stops it dead. */
   if(av.vx===undefined||Math.abs(av.x-(av.lx??av.x))>3||Math.abs(av.y-(av.ly??av.y))>3){av.vx=0;av.vy=0;}   // a jump of more than 3 px between frames: put somewhere else
-  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,acc=top/.15*air,fric=top/.10*air;
+  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
   const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
   let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
     if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
@@ -112,7 +112,8 @@ function update(dt,t){
     if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
     if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
-    av.moving=(mx||my)&&spd>4; if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
+    av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together
+    if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
     if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-fx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
   }else{av.vx=0;av.vy=0;}
   av.lx=av.x;av.ly=av.y;

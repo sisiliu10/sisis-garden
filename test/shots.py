@@ -51,6 +51,8 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('ida-wipe1', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(1)"], 1.5),   # Ida wiping table 1 (the cloth must lie on the table top)
     ('ida-wipe2', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(2)"], 1.5),   # Ida wiping table 2 (the cloth must lie on the table top)
     ('ida-wipe3', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(3)"], 1.5),   # Ida wiping table 3 (the cloth must lie on the table top)
+    ('garden-pool', ["goHome()", "av.x=120;av.y=372;av.target=null;camY=camFor(av.y)"], 2.0),   # the pool (frozen in December) and the play lawn
+    ('garden-ice', ["goHome()", "av.x=176;av.y=376;av.target=null;camY=camFor(av.y)"], 2.0),   # standing on the frozen pool
     ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]

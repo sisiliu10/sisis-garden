@@ -3182,6 +3182,7 @@ function drawPlant(p,t){
 /* ================= fountain ================= */
 function drawPool(t){
   const {x0,x1,y0,y1}=POOL;
+  if(poolIce()){drawPoolIce(t);return;}
   R(x0,y0,x1-x0,y1-y0,'#4b9bd6');R(x0,y0,x1-x0,3,'#7a90c2');
   for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,'#7fb2e8');
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,'#9fc4ef');}
@@ -3192,6 +3193,46 @@ function drawPool(t){
   R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
   R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fc4ef');R(BOARD.x1-5,BOARD.y+2,3,6,'#6f9474');
+}
+/* the pool frozen in December (team, 12 Dec 2026): ice instead of water, you walk on it and glide (13-loop.js), no swim
+   ring; the duck stands on the ice and slides slowly to and fro; two flat drifts at the foot, snow on the diving board */
+function poolIce(){return winterOn();}
+function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
+window.__pool=()=>({frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
+window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
+let pdk=null;   // the duck on the ice: where it is, which way it slides
+function drawPoolIce(t){
+  const {x0,x1,y0,y1}=POOL,w=x1-x0,h=y1-y0;
+  R(x0,y0,w,h,'#9fc4ef');R(x0,y0,w,3,'#6fa6e3');R(x0,y0+3,w,1,'#7fb2e8');   // the far wall's shadow
+  R(x0,y0+3,1,h-3,'#6fa6e3');R(x0+1,y0+4,2,h-4,'#7fb2e8');   // and the left wall's: the light comes from the top left
+  R(x0+3,y0+6,w-6,h-9,'#9fc4ef');   // a little lighter where the light falls in
+  // sheen: pairs of short diagonal streaks
+  [[9,16,5],[13,15,3],[31,25,5],[35,24,3],[44,12,4],[47,11,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x0+a+i,y0+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});
+  // drifts pushed into the bottom corners: low mounds, tallest against the wall, lit top left, shaded bottom right
+  const mound=(xa,hs)=>hs.forEach((hh,i)=>{const x=xa+i,last=i===hs.length-1,first=i===0;
+    for(let k=0;k<hh;k++){const y=y1-1-k,top=k===hh-1;R(x,y,1,1,top?(xa<x0+w/2&&!last?SNW.hi:SNW.b):k===0?SNW.sh:SNW.b);}
+    if(last||(xa>x0+w/2&&first))R(x,y1-1,1,1,SNW.dk);});
+  mound(x0+1,[4,4,4,3,3,3,2,2,2,1,1]);mound(x1-8,[1,1,2,2,3,3,3]);
+  // snow on the rim: a broken lip along the top edge of the deck, caps on its two top corners (the ladder stays clear)
+  const dy=y0-7;
+  const lip=(o)=>o>=12&&o<=21?0:(o>=27&&o<=28)||(o>=46&&o<=48)?0:(o<8||(o>=33&&o<=41)||o>=60)?2:1;   // depth per column, from the deck's left edge
+  for(let x=x0-7;x<x1+7;x++){const hh=lip(x-x0+7);if(!hh)continue;R(x,dy,1,hh,SNW.b);if(x<x0+20)R(x,dy,1,1,SNW.hi);R(x,dy+hh,1,1,SNW.lo);}
+  [[x0-7,1],[x1+4,-1]].forEach(([cx,d])=>{R(cx,dy-1,3,1,SNW.b);R(cx,dy,3,2,SNW.b);R(d>0?cx:cx+2,dy-1,1,1,SNW.hi);R(d>0?cx+2:cx,dy+1,1,1,SNW.sh);});
+  // one glint at a time on a streak
+  const gk=Math.floor(t/2.6)%3,gp=[[13,12],[35,21],[47,9]][gk],ga=(t%2.6)/2.6;
+  if(ga<.35){const gx=x0+gp[0],gy=y0+gp[1];R(gx,gy,1,1,'#ffffff');if(ga>.08&&ga<.27){R(gx-1,gy,1,1,'#ffffff');R(gx+1,gy,1,1,'#ffffff');R(gx,gy-1,1,1,'#ffffff');R(gx,gy+1,1,1,'#ffffff');}}
+  // the duck stands on the ice and slides slowly to and fro, feet still; it turns back before it reaches you
+  const dy2=y1-14;if(!pdk)pdk={x:x0+20,dir:1,t};const ddt=Math.min(.1,Math.max(0,t-pdk.t));pdk.t=t;
+  const me=scene==='garden'&&Math.abs(av.y-(dy2+4))<10?av.x:null;
+  if(pdk.x<x0+12)pdk.dir=1;else if(pdk.x>x1-20)pdk.dir=-1;else if(me!==null&&Math.abs(me-(pdk.x+3+pdk.dir*4))<10&&(me-pdk.x)*pdk.dir>0)pdk.dir=-pdk.dir;
+  pdk.x+=pdk.dir*ddt*4;const dir=pdk.dir,dx=Math.round(pdk.x),dk=dy2;
+  R(dx-1,dk+4,8,1,'#7fb2e8');
+  const q=(a,b,c,d,col)=>R(dir>0?dx+a:dx+6-a-c,dk+b,c,d,col);
+  q(0,0,6,3,'#ffd23f');q(0,2,6,1,'#dfa868');q(5,-2,3,3,'#ffd23f');q(8,-1,2,1,'#f2a03a');q(6,-2,1,1,'#2a2430');q(-1,0,1,1,'#ffd23f');
+  q(1,3,1,1,'#f2a03a');q(4,3,1,1,'#f2a03a');
+  // diving board under snow
+  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fc4ef');R(BOARD.x1-5,BOARD.y+2,3,6,'#6f9474');
+  R(BOARD.x0+1,BOARD.y-3,BOARD.x1-BOARD.x0-2,1,SNW.b);R(BOARD.x0+3,BOARD.y-3,8,1,SNW.hi);R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,SNW.lo);
 }
 function drawSwimmer(x,y,look,o){
   const wl=Math.round(y-9+Math.sin(o.t*3)*0.6);
@@ -11372,7 +11413,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
   if(onPondTap(lx,ly)){goFish();return;}
-  if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
+  if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
   if(!moving&&mailboxAt(lx,ly)){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};openMail();return;}
   if(lx>40&&lx<92&&ly>HB-46&&ly<HB+2){goToDoor();return;}
   let hit=null;
@@ -11395,7 +11436,7 @@ cvs.addEventListener('pointerdown',e=>{
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
-      if(tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
+      if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
       if(!blocked(tx,ty)){startHop(tx,ty);return;}}
     av.target={x:tx,y:ty};}
 });
@@ -20707,7 +20748,7 @@ function frame(now){
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
-function isWater(x,y){if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
+function isWater(x,y){if(poolIce())return false;if(!av.swim&&x>BOARD.x0-2&&Math.abs(y-BOARD.y)<4)return false;return x>POOL.x0+3&&x<POOL.x1-3&&y>POOL.y0+5&&y<POOL.y1-2;}
 function startHop(tx,ty){const d=Math.hypot(tx-av.x,ty-av.y);if(d<4)return;
   av.hop={t:0,fx:av.x,fy:av.y,tx,ty,h:Math.min(34,9+d*.13),d:Math.min(.85,.32+d/420)};av.target=null;av.run=false;av.moving=false;av.back=ty<av.y-Math.abs(tx-av.x);if(Math.abs(tx-av.x)>2)av.dir=tx>av.x?1:-1;
   for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});try{Sfx.hop();}catch(e){}}
@@ -20749,7 +20790,7 @@ function update(dt,t){
      swimming; hops, jumps and flings are steered by their own curves). Tap-to-walk brakes in time to stop on its target.
      Anything that puts the avatar somewhere else (sitting down, a door, a seesaw) also stops it dead. */
   if(av.vx===undefined||Math.abs(av.x-(av.lx??av.x))>3||Math.abs(av.y-(av.ly??av.y))>3){av.vx=0;av.vy=0;}   // a jump of more than 3 px between frames: put somewhere else
-  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,acc=top/.15*air,fric=top/.10*air;
+  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
   const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
   let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
     if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
@@ -20768,7 +20809,8 @@ function update(dt,t){
     if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
     if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
-    av.moving=(mx||my)&&spd>4; if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
+    av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together
+    if(Math.abs(fy)>.3&&len>0)av.back=fy<0;
     if(av.run&&av.moving&&Math.random()<dt*14&&scene==='garden')spawn({kind:'puff',x:av.x-fx*4+(Math.random()*4-2),y:av.y-1,vy:-4,life:.35});
   }else{av.vx=0;av.vy=0;}
   av.lx=av.x;av.ly=av.y;
@@ -21171,7 +21213,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797073079"></script>
+<script src="config.js?v=1797078484"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21336,7 +21378,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '12.12. 11:57';
+  const BUILD = '12.12. 13:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22179,7 +22221,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 11:57';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 13:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
