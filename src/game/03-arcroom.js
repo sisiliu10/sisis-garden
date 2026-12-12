@@ -319,9 +319,7 @@ function arcadeHall(){
   [[L,0],[RW,Rt]].forEach(([a,b])=>{if(b-a<1)return;R(a,top-20,b-a,B-top+20,'#251d4a');const ed=a===L?-1:RW;R(ed,top-20,1,B-top+20,'#14102a');
     for(let y=top+16;y<B;y+=32)R(a===L?b-10:a+4,y,6,10,'#2e2456');   // panels
     X.globalCompositeOperation='lighter';X.globalAlpha=.3;R(a===L?-3:RW+2,top-20,1,B-top+20,'#b78bff');X.globalCompositeOperation='source-over';X.globalAlpha=1;});
-  // the carpet: a dark arcade carpet with sparse little neon shapes, very quiet (Sisi found a busy one too much on 3 Dec)
-  for(let y=top+14;y<ARH-6;y+=44)for(let x=((y-top)/44%2?22:0)+6;x<RW-10;x+=44){X.globalAlpha=.3;   // only inside the walls   // a cluster: a star, a ring and a bar
-    R(x,y,3,1,'#ff5fa8');R(x+1,y-1,1,3,'#ff5fa8');R(x+7,y+3,3,1,'#4fd8ff');R(x+7,y+5,3,1,'#4fd8ff');R(x+7,y+4,1,1,'#4fd8ff');R(x+9,y+4,1,1,'#4fd8ff');R(x+2,y+7,4,1,'#ffd23f');X.globalAlpha=1;}
+  // no carpet shapes: Sisi, 12 Dec 2026 ("the dots on the floor look odd"); the calm tiled floor stays
   g.fillStyle='rgba(8,5,18,.13)';
   for(let k=0;k<AH_N;k++){const e=AH_STEP*k;g.beginPath();g.rect(L,T,Rt-L,B-T);g.rect(-e,-e,RW+2*e,ARH+2*e);g.fill('evenodd');}
   // above the room the back wall goes on up to the top of the screen (no dark void), darker towards the ceiling, with a row

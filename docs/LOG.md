@@ -1891,3 +1891,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   pictures hang on dark boards; a quiet carpet of small neon clusters inside the walls only; stronger screen light on the
   carpet; the sofa is a padded waiting bench with a neon edge; the way out is a doormat under a lit EXIT board (no boxed
   Exit prompt). Machines kept their places. Vera: two rounds, then ship.
+- 08:55 Sisi: "die Punkte auf dem Boden sehen komisch aus": the carpet shapes are gone, the calm tiled floor stays.
