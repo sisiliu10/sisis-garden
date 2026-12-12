@@ -1909,3 +1909,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   the house cake is "Puck au chocolat" (key stays 'mukatz au chocolat', orders and memories keep working).
 - The title over the roof: cream with a dark brown rim one art pixel all round plus a drop below, so it reads on sky, clouds,
   hills and hedge; both lines centred on one axis (no stagger like the garden's). The C stays open (font change of 11 Dec).
+
+## 12 Dec 2026, 11:05: Ida's cloth on the table
+- Sisi (iPhone screenshot): "Ida putzt da nicht richtig auf dem Tisch sondern Lappen ist in der Luft". At the long table the
+  cloth went round beside the table's end, at the round tables it sat on the far rim. Each trip in `IDA_TRIPS` now has `w`
+  (the middle of the spot on the table top) and `a` (how far it goes to and fro); `idaCloth` circles there and her arm
+  reaches it. She stands 3 px closer to the long table's end. The bar wipe is as before.
+- `test/shots.py` has `ida-wipe0..3` (extra shots: Ida mid-wipe at each table) to check this by eye.

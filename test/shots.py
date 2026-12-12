@@ -47,6 +47,10 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('crate-card', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2,berry:3};vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=200;av.y=412;av.target=null;camY=camFor(av.y)", "openVegCrate()"], 1.0),
     ('forest-pick', ["goScene('forest')", "new Promise(r=>setTimeout(r,4500))", "__forestNear('bush0')", "wdPick(0)"], 0.6),   # the line you get when you pick berries
     ('garden-veg', [PROJ, "(()=>{const m=vgMine();m.n=3;const t=Date.now();m.p=m.p.map((q,i)=>i<15?{c:['radish','carrot','lettuce','beet','cabbage','pumpkin'][i%6],t:t-(i%3?36e5*20:6e4)}:null);m.b={carrot:2};vgSave();})()", "av.x=170;av.y=470;av.target=null;camY=camFor(av.y)"], 2.0),   # the vegetable garden with all three beds, ripe and growing
+    ('ida-wipe0', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(0)"], 1.5),   # Ida wiping table 0 (the cloth must lie on the table top)
+    ('ida-wipe1', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(1)"], 1.5),   # Ida wiping table 1 (the cloth must lie on the table top)
+    ('ida-wipe2', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(2)"], 1.5),   # Ida wiping table 2 (the cloth must lie on the table top)
+    ('ida-wipe3', ["goScene('cafe')", "window.__townAt&&window.__townAt(9.5)", "__idaWipe(3)"], 1.5),   # Ida wiping table 3 (the cloth must lie on the table top)
     ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]

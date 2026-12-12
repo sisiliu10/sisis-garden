@@ -640,9 +640,12 @@ function drawRecCrate(){const x=205,y=265;R(x-8,y-13,17,13,CF_INK);
 // tables (a different one each time), wipes it and goes back.
 // She stands right behind the table, the top hides her legs, and her right hand on the cloth goes round in small circles
 // (Sisi, 8 Dec 2026: a lone rectangle sliding to and fro looked odd).
-const IDA_TRIPS=[{to:[CF_LONG.x0-9,CF_LONG.y-2],via:[[100,136],[100,208],[46,214]]},   // the long table: she wipes it from its end, not standing on it (Sisi)
-  {to:[CF_LOVE[0]+10,CF_LOVE[1]-6],via:[[150,136],[150,206],[214,206],[214,282]]},
-  {to:[CF_T2[0]+4,CF_T2[1]-6],via:[[150,138]]},{to:[CF_T3[0]+9,CF_T3[1]-6],via:[[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14]]}];
+// `w` is the middle of the spot her cloth goes round on, on the table's top, `a` how far it goes to and fro (Sisi, 12 Dec 2026:
+// at the long table the cloth hung in the air beside the table: the cloth now always lies on a table top, her arm reaches it).
+const IDA_TRIPS=[{to:[CF_LONG.x0-6,CF_LONG.y-2],w:[CF_LONG.x0+5,CF_LONG.y-6],a:3,via:[[100,136],[100,208],[46,214]]},   // the long table: she wipes it from its end, not standing on it (Sisi)
+  {to:[CF_LOVE[0]+10,CF_LOVE[1]-6],w:[CF_LOVE[0]+6,CF_LOVE[1]-11],a:3,via:[[150,136],[150,206],[214,206],[214,282]]},
+  {to:[CF_T2[0]+4,CF_T2[1]-6],w:[CF_T2[0]+3,CF_T2[1]-11],a:3,via:[[150,138]]},
+  {to:[CF_T3[0]+5,CF_T3[1]-6],w:[CF_T3[0]+3,CF_T3[1]-10],a:2,via:[[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14]]}];
 const IDA_CYC=90,IDA_SP=24,IDA_WIPE=7;
 function idaPath(k){return [[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],...IDA_TRIPS[k].via,IDA_TRIPS[k].to];}
 function idaAlong(P,d){for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);
@@ -702,9 +705,10 @@ function idaClock(){
   if(e<tw+IDA_WIPE){const T=IDA_TRIPS[k];return {x:T.to[0],y:T.to[1],out:true,walk:false,back:false,wipe:k};}
   if(e<2*tw+IDA_WIPE){const p=idaAlong(P,len-(e-tw-IDA_WIPE)*IDA_SP);return at(p,p.dy>.5);}
   return home;}
-// her cloth: a little blue rag going to and fro on the counter or the table
-function idaCloth(st,t){const x=st.x,y=st.y,top=CF_LOOK.top,skin=CF_LOOK.skin;
-  const hx=x+4+Math.round(Math.sin(t*3.2)*3),hy=y-9+Math.round(Math.sin(t*6.4)*.8);
+// her cloth: a little blue rag going to and fro on the counter or on the table's top
+function idaCloth(st,t){const x=st.x,y=st.y,top=CF_LOOK.top,skin=CF_LOOK.skin,T=typeof st.wipe==='number'?IDA_TRIPS[st.wipe]:null;
+  const [wx,wy]=T&&T.w?[T.w[0]-1,T.w[1]-2]:[x+4,y-9],amp=T&&T.a||3;   // on a table: round its spot on the top; at the bar as before
+  const hx=wx+Math.round(Math.sin(t*3.2)*amp),hy=wy+Math.round(Math.sin(t*6.4)*.8);
   X.globalAlpha=.55;R(hx-4+Math.round(Math.sin(t*3.2+2.2)*2),hy+2,3,1,'#ffffff');X.globalAlpha=1;   // a wet shine behind the cloth
   R(hx-3,hy,8,4,CF_INK);R(hx-2,hy+1,6,2,'#9fd4e8');R(hx-2,hy+1,3,1,'#c4e6f2');R(hx+3,hy+2,1,1,'#7ab8d0');   // the cloth
   // her arm: from the shoulder down to the hand, a sleeve two pixels wide with an ink outline
