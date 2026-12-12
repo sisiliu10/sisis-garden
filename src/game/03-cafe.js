@@ -1143,7 +1143,7 @@ const CF_MENU=[
   {k:'apple tart',n:'Apple tart',t:'pastry',a:'tart',p:4,c:{X:'#f2d16b',z:'#e8506c'},h:['p','#f2d16b']},
   {k:'pear tart',n:'Pear tart',t:'pastry',a:'tart',p:5,c:{X:'#e8e0a0',z:'#8fb04a'},h:['p','#e8e0a0']},
   {k:'cake',n:'Chocolate or lemon cake',t:'pastry',a:'cake',p:4,c:{X:'#6a3a24',x:'#f2d16b',z:'#ffe27a'},h:['p','#6a3a24']},
-  {k:'mukatz au chocolat',n:'Mukatz au chocolat',s:'The house cake',t:'pastry',a:'cake',p:5,c:{X:'#4a2e20',x:'#8a5a36',z:'#e8506c'},h:['p','#4a2e20']},
+  {k:'mukatz au chocolat',n:'Puck au chocolat',s:'The house cake',t:'pastry',a:'cake',p:5,c:{X:'#4a2e20',x:'#8a5a36',z:'#e8506c'},h:['p','#4a2e20']},
   {k:'eclair',n:'Éclair',t:'pastry',a:'eclair',p:4,c:{X:'#5a3420'},h:['p','#5a3420']},
   {k:'gateau au chocolat',n:'Gâteau au chocolat',t:'pastry',a:'cake',p:4,c:{X:'#5a3420',x:'#6a3a24',z:'#fffdf7'},h:['p','#5a3420']},
   {k:'cheesecake',n:'Cheesecake',t:'pastry',a:'cake',p:4,c:{X:'#fff6dc',x:'#fff0c8',z:'#e8506c'},h:['p','#fff0c8']},
@@ -1210,7 +1210,7 @@ const CF_ART={
 const CF_SECT={coffee:'Café',tea:'Tea and milk',cold:'Cold drinks',pastry:'Pâtisserie, baked here',breakfast:'Petits déjeuners',sandwich:'Sandwiches'};
 const CF_PAGES=[['coffee','tea'],['pastry'],['cold'],['breakfast','sandwich']];   // a computer shows 0+1, then 2+3
 const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
-cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="The menu of Café Mukatz"><div class="cfmhd"><span class="cfmk">Pâtisserie | Café</span><h2 class="cfmh">Mukatz</h2></div>'+
+cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="The menu of Café Puck"><div class="cfmhd"><span class="cfmk">Pâtisserie | Café</span><h2 class="cfmh">Puck</h2></div>'+
   '<div class="cfmpg" id="cfmPg"></div>'+
   '<div class="cfmnav"><button type="button" class="cfmprev" aria-label="Previous page"></button><span class="cfmpn" id="cfmPn"></span><button type="button" class="cfmnext" aria-label="Next page"></button></div>'+
   '<p class="cfmn" id="cfmN">Tap a line to order.</p><p class="cfmn sm">Oat or soy milk? Just ask Ida.</p></div>';
@@ -1384,7 +1384,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
   R(x-8,y-30,6,10,CF_INK);R(x-7,y-29,4,8,'#e8dcc0');R(x-6,y-26,2,2,'#c9714f');}   // a tote bag
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
-const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Mukatz</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
+const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
 function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-36)*S,y=Math.round(roof-h-10*(titleS||S));cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);

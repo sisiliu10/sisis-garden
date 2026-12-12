@@ -1707,7 +1707,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
-.title.cftitle{white-space:nowrap;color:#f6ead2;text-shadow:0 calc(2px*var(--s)) 0 #8a5a36}   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle{white-space:nowrap;color:#f6ead2;text-shadow:calc(1px*var(--s)) 0 0 #5a3420,calc(-1px*var(--s)) 0 0 #5a3420,0 calc(1px*var(--s)) 0 #5a3420,0 calc(-1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(1px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(3px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #5a3420,0 calc(3px*var(--s)) 0 #5a3420}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
 /* the same size and build as the garden's "Sisi's / Garden" (Sisi, 11 Dec 2026): it takes .title .t1/.t2 as they are */
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
@@ -1748,7 +1748,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .invcard .inva{display:flex;gap:10px;align-items:center}
 .fbtn.fpaper{background:#fffdf7;color:#2a2430}   /* the quiet paper button: Invite, Not now (Vera) */
 
-/* the menu card of Café Mukatz (Sisi, 11 Dec 2026: like the printed card of a real pâtisserie-café, leaf through it) */
+/* the menu card of Café Puck (Sisi, 11 Dec 2026: like the printed card of a real pâtisserie-café, leaf through it) */
 #cfmM .panel.cfmp{width:min(380px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#f6ead2;color:#2a2430;border:3px solid #2a2430;box-shadow:6px 6px 0 #2a2430;padding:14px 16px 12px;box-sizing:border-box}
 #cfmM .panel.cfmp:has(.cfmpg.wide){width:min(720px,100%)}
 .cfmhd{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:0 0 10px}
@@ -1801,6 +1801,8 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .ripep{cursor:pointer;gap:5px}
 .ripep[hidden]{display:none}
 #ripeI canvas{width:18px!important;height:17px!important;display:block}
+/* the café's name centred, both lines on one axis (Sisi, 12 Dec 2026: "zentral"; no stagger like the garden's title) */
+.title.cftitle .t2{padding-left:0}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -6488,7 +6490,7 @@ const CF_MENU=[
   {k:'apple tart',n:'Apple tart',t:'pastry',a:'tart',p:4,c:{X:'#f2d16b',z:'#e8506c'},h:['p','#f2d16b']},
   {k:'pear tart',n:'Pear tart',t:'pastry',a:'tart',p:5,c:{X:'#d9c4a3',z:'#82b05a'},h:['p','#d9c4a3']},
   {k:'cake',n:'Chocolate or lemon cake',t:'pastry',a:'cake',p:4,c:{X:'#5a3420',x:'#f2d16b',z:'#f2d16b'},h:['p','#5a3420']},
-  {k:'mukatz au chocolat',n:'Mukatz au chocolat',s:'The house cake',t:'pastry',a:'cake',p:5,c:{X:'#5a3420',x:'#8a5a36',z:'#e8506c'},h:['p','#5a3420']},
+  {k:'mukatz au chocolat',n:'Puck au chocolat',s:'The house cake',t:'pastry',a:'cake',p:5,c:{X:'#5a3420',x:'#8a5a36',z:'#e8506c'},h:['p','#5a3420']},
   {k:'eclair',n:'Éclair',t:'pastry',a:'eclair',p:4,c:{X:'#5a3420'},h:['p','#5a3420']},
   {k:'gateau au chocolat',n:'Gâteau au chocolat',t:'pastry',a:'cake',p:4,c:{X:'#5a3420',x:'#5a3420',z:'#fffdf7'},h:['p','#5a3420']},
   {k:'cheesecake',n:'Cheesecake',t:'pastry',a:'cake',p:4,c:{X:'#f6ead2',x:'#f6ead2',z:'#e8506c'},h:['p','#f6ead2']},
@@ -6555,7 +6557,7 @@ const CF_ART={
 const CF_SECT={coffee:'Café',tea:'Tea and milk',cold:'Cold drinks',pastry:'Pâtisserie, baked here',breakfast:'Petits déjeuners',sandwich:'Sandwiches'};
 const CF_PAGES=[['coffee','tea'],['pastry'],['cold'],['breakfast','sandwich']];   // a computer shows 0+1, then 2+3
 const cfmM=document.createElement('div');cfmM.className='modal';cfmM.id='cfmM';
-cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="The menu of Café Mukatz"><div class="cfmhd"><span class="cfmk">Pâtisserie | Café</span><h2 class="cfmh">Mukatz</h2></div>'+
+cfmM.innerHTML='<div class="panel cfmp" role="dialog" aria-label="The menu of Café Puck"><div class="cfmhd"><span class="cfmk">Pâtisserie | Café</span><h2 class="cfmh">Puck</h2></div>'+
   '<div class="cfmpg" id="cfmPg"></div>'+
   '<div class="cfmnav"><button type="button" class="cfmprev" aria-label="Previous page"></button><span class="cfmpn" id="cfmPn"></span><button type="button" class="cfmnext" aria-label="Next page"></button></div>'+
   '<p class="cfmn" id="cfmN">Tap a line to order.</p><p class="cfmn sm">Oat or soy milk? Just ask Ida.</p></div>';
@@ -6729,7 +6731,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3b2a22');X.globalAl
   R(x-8,y-30,6,10,CF_INK);R(x-7,y-29,4,8,'#f6ead2');R(x-6,y-26,2,2,'#cf7652');}   // a tote bag
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
-const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Mukatz</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
+const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
 function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-36)*S,y=Math.round(roof-h-10*(titleS||S));cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
@@ -9760,7 +9762,7 @@ const WM_PLACES=[
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
-  {k:'cafe',n:'Café Mukatz',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
+  {k:'cafe',n:'Café Puck',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
@@ -11914,7 +11916,7 @@ function invPlaceNow(){if(scene==='house'&&hroom===2)return 'arc';if(scene==='is
   return '';}
 function invPlaceTxt(pl,me){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
   const [,g,r]=pl.split(':'),gd=(gardensList||[]).find(x=>x.id===g);
-  if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
   return g===me?(me===myId?'my garden':'your garden'):(gd?gd.data.name+'’s garden':'a garden');}
 // a friend's invite: a card, one at a time, gone after half a minute
 const invCard=document.createElement('div');invCard.className='invcard';invCard.hidden=true;invCard.setAttribute('role','alert');
@@ -11928,7 +11930,7 @@ function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
   invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 // the place, as the invited friend reads it
 function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
-  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Mukatz';if(r==='forest')return 'the forest';
+  const [,g,r]=pl.split(':');if(r==='cafe')return 'Café Puck';if(r==='forest')return 'the forest';
   if(g===myId)return 'your garden';if(g===from)return 'their garden';const o=(gardensList||[]).find(x=>x.id===g);return o?o.data.name+'’s garden':'a garden';}
 function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
 function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
@@ -21077,7 +21079,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797067315"></script>
+<script src="config.js?v=1797067735"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21242,7 +21244,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '12.12. 10:21';
+  const BUILD = '12.12. 10:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22085,7 +22087,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 10:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 10:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

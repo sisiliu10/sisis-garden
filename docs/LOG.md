@@ -1902,3 +1902,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   are made for sharp turns); it brakes in time for its target and stands still at the end; blocked right in front of the
   target counts as arrived. Anything that puts the avatar more than 3 px elsewhere in one frame stops it dead.
 - Tests: hooks `__avPos`, `__arcAt`; arcade tests walk up first (the taller hall makes the view follow you).
+
+## 12 Dec 2026, 10:30: Café Puck, a name you can always read
+- Sisi (iPhone screenshot): "Nenn es Café Puck", the name should always be easy to read, and "zentral". The café is Café Puck
+  everywhere (title, map, menu card, friend pages, invites, admin, Ida's prompt in functions/agents: needs a redeploy);
+  the house cake is "Puck au chocolat" (key stays 'mukatz au chocolat', orders and memories keep working).
+- The title over the roof: cream with a dark brown rim one art pixel all round plus a drop below, so it reads on sky, clouds,
+  hills and hedge; both lines centred on one axis (no stagger like the garden's). The C stays open (font change of 11 Dec).

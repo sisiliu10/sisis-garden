@@ -1205,8 +1205,8 @@ def cafe(pw, chk, device):
         pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc-event'?{stage:'regular',days:4,recent:{key:'order-flat white',at:Date.now()}}
           :b&&b.kind==='npc'?(window.__idaOff?{error:window.__idaOff}:/markup/.test(b.line)?{reply:'Look! <img src=x onerror=window.__pwned=1>',mood:'happy',stage:'regular'}
           :{reply:'Oat latte coming up. You said: '+b.line,mood:'warm',stage:'regular'}):null;}""")
-        c.menu(); c.press(pg.locator(".wml", has_text="Café Mukatz"))
-        chk("Map -> Café Mukatz takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
+        c.menu(); c.press(pg.locator(".wml", has_text="Café Puck"))
+        chk("Map -> Café Puck takes you into the café", wait_text_fn(pg, lambda: C()["room"], 8000), str(C()))
         pg.wait_for_timeout(1500)
         c.point(*spot("ida"))
         chk(("tap" if c.mobile else "click") + " Ida: you walk to the counter and a talk with her opens", wait_text_fn(pg, lambda: C()["open"], 10000), str(C()))
@@ -1456,8 +1456,8 @@ def music(pw, chk, device):
         chk("after the first tap the music plays in the garden", tune("garden"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("and keeps playing (new notes all the time)", pg.evaluate("()=>window.__osc") > n0 + 5)
-        go("Café Mukatz")
-        chk("Café Mukatz has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
+        go("Café Puck")
+        chk("Café Puck has its own tune: chill coffee-house jazz", tune("cafe"), str(M()))
         n0 = pg.evaluate("()=>window.__osc"); pg.wait_for_timeout(2500)
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
@@ -1796,7 +1796,7 @@ def town(pw, chk, device):
         c.close()
 
 
-# --- the menu in Café Mukatz: the chalkboard opens the card (six tabs); tapping one asks Ida for it ----------------------
+# --- the menu in Café Puck: the chalkboard opens the card (six tabs); tapping one asks Ida for it ----------------------
 def cafe_menu(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -2215,8 +2215,8 @@ def invite(pw, chk, device):
         pl = a.evaluate("()=>window.__invite.place()")
         chk("in her café, the place is her garden's café", pl == "g:" + SISI + ":cafe", str(pl))
         a.evaluate("p=>window.__gardens.invite('uid-andre',p)", pl)
-        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "") == "Sisi invites you to Café Mukatz.", 6000)
-        chk("André: Sisi invites you to Café Mukatz.", got, str(b.evaluate("()=>window.__invite.card()")))
+        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "") == "Sisi invites you to Café Puck.", 6000)
+        chk("André: Sisi invites you to Café Puck.", got, str(b.evaluate("()=>window.__invite.card()")))
         if got:
             b.locator(".invcard .invgo").click(); b.wait_for_timeout(2500)
             chk("Go takes him to her café", b.evaluate("()=>window.__invite.place()") == pl, str(b.evaluate("()=>window.__invite.place()")))

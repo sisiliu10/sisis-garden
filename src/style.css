@@ -1689,7 +1689,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
-.title.cftitle{white-space:nowrap;color:#f6e7c8;text-shadow:0 calc(2px*var(--s)) 0 #8a5a36}   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle{white-space:nowrap;color:#f6e7c8;text-shadow:calc(1px*var(--s)) 0 0 #4a2e20,calc(-1px*var(--s)) 0 0 #4a2e20,0 calc(1px*var(--s)) 0 #4a2e20,0 calc(-1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(1px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(3px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #4a2e20,0 calc(3px*var(--s)) 0 #4a2e20}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
 /* the same size and build as the garden's "Sisi's / Garden" (Sisi, 11 Dec 2026): it takes .title .t1/.t2 as they are */
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
@@ -1730,7 +1730,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .invcard .inva{display:flex;gap:10px;align-items:center}
 .fbtn.fpaper{background:#fffdf7;color:#2a2430}   /* the quiet paper button: Invite, Not now (Vera) */
 
-/* the menu card of Café Mukatz (Sisi, 11 Dec 2026: like the printed card of a real pâtisserie-café, leaf through it) */
+/* the menu card of Café Puck (Sisi, 11 Dec 2026: like the printed card of a real pâtisserie-café, leaf through it) */
 #cfmM .panel.cfmp{width:min(380px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#f6ead2;color:#2a2430;border:3px solid #2a2430;box-shadow:6px 6px 0 #2a2430;padding:14px 16px 12px;box-sizing:border-box}
 #cfmM .panel.cfmp:has(.cfmpg.wide){width:min(720px,100%)}
 .cfmhd{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:0 0 10px}
@@ -1783,3 +1783,5 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .ripep{cursor:pointer;gap:5px}
 .ripep[hidden]{display:none}
 #ripeI canvas{width:18px!important;height:17px!important;display:block}
+/* the café's name centred, both lines on one axis (Sisi, 12 Dec 2026: "zentral"; no stagger like the garden's title) */
+.title.cftitle .t2{padding-left:0}

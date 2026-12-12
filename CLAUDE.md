@@ -52,7 +52,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   berries, hunting with spears (animals can dodge); what you carry is your own row `gardens/<uid>/x/forest`, counts
   only; meat is grilled on your own grill; in December snow on the trees and props, painted into the sprites when they are
   made (`wdSnowNow`, cached per season), the floor stays green like the lawn),
-  5 Café Mukatz (Sisi renamed it on 10 Dec 2026; Ida still runs it; the code keeps the cf/ida names) (`03-cafe.js`, called Café Moss until 6 Dec 2026, then Café Ida; from the map: Ida, an AI host who remembers you.
+  5 Café Puck (Sisi renamed it on 12 Dec 2026, Café Mukatz since 10 Dec; Ida still runs it; the code keeps the cf/ida names, the house cake keeps its key "mukatz au chocolat") (`03-cafe.js`, called Café Moss until 6 Dec 2026, then Café Ida; from the map: Ida, an AI host who remembers you.
   Since 7 Dec (Sisi: no huge walls, no empty foreground, no small furniture, no zoom, the vibe of her garden, real walls,
   only things typical for a café) it is a little house in the garden: CFW 224 x CFH 288, as wide as a phone screen, its
   front just above the buttons (`cafeOrigin`; on short screens the view follows you up and down). Since the evening of 7 Dec
