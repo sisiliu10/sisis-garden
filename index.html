@@ -1500,11 +1500,16 @@ body.foOn #title{opacity:0} /* the timer takes the garden name's place at the to
 .pinacts{display:flex;gap:10px;margin-top:6px}.pinacts button{background:none;border:0;padding:0;font:inherit;font-size:12px;text-decoration:underline;color:var(--ink);cursor:pointer;opacity:.7}
 .pinempty{margin-top:12px;font-size:14px;color:#7a90c2}
 /* the forest bag: a chip like the coins, under them on computers, top left on phones */
-.wdbag{position:fixed;left:12px;top:52px;z-index:5;cursor:default;gap:10px;padding:4px 9px}
+.wdbag{align-self:center;display:inline-flex;align-items:center;gap:10px;padding:2px;margin-left:4px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;font-weight:600;color:#ffffff;cursor:default;white-space:nowrap;
+  text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
+.wdbag[hidden]{display:none}
 .wdbag .wbi{display:block;image-rendering:pixelated}
-.wdbag .wbs{display:inline-flex;align-items:center;gap:3px}
-.wdbag .wbc{display:inline-flex;align-items:center;gap:5px}
-@media (max-width:560px){.wdbag{top:10px;left:10px;gap:8px;padding:3px 8px}}
+.wdbag .wbi.be,.wdbag .wbi.me,.wdbag .wbi.sp{filter:drop-shadow(1px 0 0 #2a2430) drop-shadow(-1px 0 0 #2a2430) drop-shadow(0 1px 0 #2a2430) drop-shadow(0 -1px 0 #2a2430) drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
+.wdbag .wbc{display:inline-flex;align-items:center;gap:4px}
+.wdbag .wbi.me{margin-right:2px}   /* the bone ends need air before the number (Vera) */
+.wdbag .wbc.out .wbi{filter:grayscale(1) opacity(.6)}
+@media (max-width:560px){.wdbag{font-size:11px;gap:8px;margin-left:2px}}
+body.inforest #ripe,body.inforest #bAdd{display:none}   /* garden things: not in the forest (Sisi, 12 Dec 2026) */
 
 /* friend page, one calm layout (Sisi, 4 Dec: "friend book looks a bit weird"): every label in the same small caps,
    the status with its label above it, no dark photo corners, the shared facts evenly side by side, the quiet links in
@@ -1702,6 +1707,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #live .all{color:#f6ead2}
 #coins.coinp .ci{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 @media (max-width:560px){#live,#coins.coinp,#ripe.coinp{font-size:11px;padding:2px}}
+@media (max-width:560px){#live .olw{display:none}#live{gap:5px}}   /* a green dot and the number: "1online" was squeezed and hard to read (Sisi, 12 Dec 2026) */
 #ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
@@ -1803,6 +1809,12 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #ripeI canvas{width:18px!important;height:17px!important;display:block}
 /* the café's name centred, both lines on one axis (Sisi, 12 Dec 2026: "zentral"; no stagger like the garden's title) */
 .title.cftitle .t2{padding-left:0}
+
+/* who is online: a round pixel dot (Vera, 12 Dec 2026: the square lawn-green fill read like an empty checkbox) */
+#live::before,#live.on::before{width:8px;height:8px;box-shadow:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23cfd6da%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3C/svg%3E") center/100% 100% no-repeat;image-rendering:pixelated;animation:none}
+#live.on::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8e0a8%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8e0a8%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b8e0a8%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238fd17c%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233c8a3a%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22/%3E%3C/svg%3E");animation:liveDot 2.4s steps(2) infinite}
+@keyframes liveDot{50%{filter:brightness(1.18)}}
+@media (prefers-reduced-motion:reduce){#live.on::before{animation:none}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -4736,14 +4748,15 @@ function enterForest(){
   if(scene!=='house')enterHouse();
   hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;wdSw=null;av.kh=0;
   av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;setPrompt(null);
-  wdBag();wdWorld();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
+  wdBag();wdWorld();wdBirdsInit();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
 }
 function exitForest(){
   wdSpear=null;wdAnimals=[];wdSw=null;av.kh=0;exitHouse();
   av.x=WD_GATE.x-10;av.y=WD_GATE.y;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;lastPres='';
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
-function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-10};
+const wdLead=()=>10+Math.round(Math.max(0,H-160)*.12);   // you sit a little below the middle: more clearing and meadow ahead, less dense wood behind (Sisi, 12 Dec 2026)
+function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
   RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
   RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 
@@ -4777,12 +4790,16 @@ function wdWorld(){if(WDW)return WDW;
     else if(y<290){k=q<.4?'birch':q<.75?'fir':'oak';p=k==='oak'?2:Math.floor(r()*3);}
     else{k=q<.5?'fir':q<.82?'oak':'birch';p=Math.floor(r()*3);}
     add(k,x,y,k==='fir'?34+Math.floor(r()*22):k==='oak'?40+Math.floor(r()*18):k==='birch'?40+Math.floor(r()*16):0,p);}
+  // no tree right behind or in front of the fallen log (a birch grew through it, Sisi 12 Dec 2026); taken out afterwards, so the rest stays put
+  for(let i=T.length-1;i>=0;i--){const t=T[i];if(t.k!=='giant'&&Math.abs(t.x-WD_LOG.x)<34&&t.y>WD_LOG.y-24&&t.y<WD_LOG.y+t.h*.75)T.splice(i,1);}
   // fly agarics: clusters here and there, more by the giant roots, a fairy ring in the grove
   const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length%5+3});};
   for(let i=0;i<30;i++){const x=40+r()*(WD_W-80),y=116+r()*(WD_H-150);
     if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+6||y>400&&Math.abs(x-wdPathX(y))<12||wdInEll(x,y,WD_CLEAR,-24)||wdInEll(x,y,WD_MEAD,-10))continue;mush(x,y,1+Math.floor(r()*3));}
   mush(114,242,3);mush(66,248,2);mush(86,432,3);mush(30+12,330,2);
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(70+Math.cos(a)*15),y:Math.round(318+Math.sin(a)*8),v:3,s:3+i%5});}
+  // no toadstool half hidden in a trunk or under a crown (Sisi, 12 Dec 2026)
+  for(let i=M.length-1;i>=0;i--){const m=M[i];if(T.some(t=>{const hw=t.k==='giant'?34:t.k==='stump'?9:Math.max(6,t.h*.46);return m.y<t.y+2&&m.y>t.y-(t.k==='giant'?90:t.h*.85)&&Math.abs(m.x-t.x)<hw;}))M.splice(i,1);}
   // the ground you can't walk through (2 px cells): trunks, bushes, the log, the rock
   const GW=WD_W>>1,G=new Uint8Array(GW*(WD_H>>1)),mark=(cx,cy,rx,ry)=>{
     for(let y=Math.floor((cy-ry)/2);y<=Math.ceil((cy+ry)/2);y++)for(let x=Math.floor((cx-rx)/2);x<=Math.ceil((cx+rx)/2);x++){
@@ -4947,13 +4964,51 @@ function forestUpdate(dt,t){
     if(houseNear)setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);}
   wdAnimals.forEach(a=>animalUpdate(a,dt));wdAnimals=wdAnimals.filter(a=>!a.gone);
   if(wdAnimals.length<3){wdSpawnT-=dt;if(wdSpawnT<=0){wdSpawn(wdAnimals.some(a=>a.k==='boar')?'rabbit':Math.random()<.5?'boar':'rabbit');wdSpawnT=5+Math.random()*5;}}
-  spearUpdate(dt);
+  spearUpdate(dt);wdBirdsUpdate(dt);
   wdParts.forEach(q=>{q.age+=dt;if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
   wdParts=wdParts.filter(q=>q.age<q.life);
   // the view follows you, a little behind
-  const tx=av.x,ty=av.y-(av.kh||0)-10;if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
+  const tx=av.x,ty=av.y-(av.kh||0)-wdLead();if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
 }
 
+/* ---------- where the trails go (Sisi, 12 Dec 2026: "the paths lead nowhere"): little wooden signs, a picture and an arrow, no words ---------- */
+const WD_SIGNS=[{x:406,y:312,ic:'fire',ar:'u'},{x:300,y:464,ic:'wave',ar:'l'}];   // the camp up in the meadow, the stream and the grove to the west (the path down is the way you came)
+function drawWdSign(o,nt){const sh=c=>mix(c,'#221a42',nt*.55),{x,y}=o,bx=x-8,by=y-19;
+  X.globalAlpha=.22;ell(x,y+1,4,1,'#10241a');X.globalAlpha=1;
+  R(x-1,y-11,3,11,sh('#2a2430'));R(x,y-11,1,11,sh('#8a5a36'));   // the post
+  R(bx,by,17,10,sh('#2a2430'));R(bx+1,by+1,15,8,sh('#caa476'));R(bx+1,by+1,15,1,sh('#dab78c'));R(bx+1,by+8,15,1,sh('#bc966c'));R(bx+2,by+4,1,1,sh('#bc966c'));R(bx+14,by+6,1,1,sh('#bc966c'));
+  if(winterOn()){R(bx+1,by+1,15,1,sh(SNW.b));R(bx+2,by+1,7,1,sh(SNW.hi));}   // a line of snow along the board's top, inside the outline (Vera)
+  const ix=bx+2,iy=by+2,P=(a,b2,w,h,c)=>R(ix+a,iy+b2,w,h,sh(c));
+  if(o.ic==='fire'){P(1,4,5,1,'#6b4430');P(2,1,3,3,'#f2a03a');P(3,0,1,1,'#f2a03a');P(3,2,1,2,'#ffd23f');}
+  else if(o.ic==='home'){P(0,2,7,1,'#d9483b');P(1,1,5,1,'#d9483b');P(2,0,3,1,'#d9483b');P(1,3,5,3,'#f6ead2');P(3,4,1,2,'#6b4430');}
+  else{P(0,1,2,1,'#4796a8');P(2,0,2,1,'#4796a8');P(4,1,2,1,'#4796a8');P(0,4,2,1,'#2f7590');P(2,3,2,1,'#2f7590');P(4,4,2,1,'#2f7590');}
+  const ax=bx+11,ay=by+2,A=(a,b2)=>R(ax+a,ay+b2,1,1,sh('#2a2430'));
+  if(o.ar==='u'){A(1,0);A(0,1);A(1,1);A(2,1);for(let k=2;k<6;k++)A(1,k);}
+  else if(o.ar==='d'){for(let k=0;k<4;k++)A(1,k);A(0,4);A(1,4);A(2,4);A(1,5);}
+  else{A(0,2);A(1,1);A(1,2);A(1,3);for(let k=2;k<4;k++)A(k,2);A(2,0);A(2,4);}}
+/* ---------- robins in the clearing (Sisi, 12 Dec 2026: "the clearing is empty"): they hop and peck, fly up when you come close, land elsewhere ---------- */
+let wdBirds=[];
+function wdBirdSpot(fx,fy){for(let n=0;n<20;n++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8,x=Math.round(WD_CLEAR.x+Math.cos(a)*WD_CLEAR.rx*d),y=Math.round(WD_CLEAR.y+Math.sin(a)*WD_CLEAR.ry*d);
+  if(!forestBlocked(x,y)&&Math.hypot(x-fx,y-fy)>60)return {x,y};}return {x:WD_CLEAR.x,y:WD_CLEAR.y-30};}
+function wdBirdsInit(){wdBirds=[0,1,2].map(i=>{const p=wdBirdSpot(-999,-999);return {x:p.x,y:p.y,z:0,ph:'g',t:Math.random()*2,face:Math.random()<.5?1:-1,peck:0,hop:0,tx:0,ty:0,fl:0};});}
+function wdBirdsUpdate(dt){if(wdCalm)return;
+  const near=(b,x,y,r)=>Math.hypot(b.x-x,b.y-y)<r;
+  wdBirds.forEach((b,i)=>{
+    if(b.ph==='g'){b.t-=dt;b.peck=Math.max(0,b.peck-dt);if(b.hop>0){b.hop=Math.max(0,b.hop-dt);b.x+=b.face*18*dt;}
+      if(b.t<=0){const q=Math.random();if(q<.55)b.peck=.25;else if(q<.85){b.hop=.18;if(Math.random()<.3)b.face=-b.face;if(forestBlocked(Math.round(b.x+b.face*6),Math.round(b.y)))b.face=-b.face;}else b.face=-b.face;b.t=.4+Math.random()*1.4;}
+      const scare=near(b,av.x,av.y,34)||wdAnimals.some(a=>!a.gone&&near(b,a.x,a.y,22))||(wdSpear&&near(b,wdSpear.x,wdSpear.y,30));
+      if(scare){const p=wdBirdSpot(av.x,av.y);b.ph='f';b.sx=b.x;b.sy=b.y;b.tx=p.x+(i-1)*6;b.ty=p.y+(i%2)*4;b.fl=0;b.face=b.tx>b.x?1:-1;b.dur=Math.max(.9,Math.hypot(b.tx-b.x,b.ty-b.y)/80);try{if(i===0)Sfx.flap&&Sfx.flap();}catch(e){}}}
+    else{b.fl+=dt;const k=Math.min(1,b.fl/b.dur);b.x=b.sx+(b.tx-b.sx)*k;b.y=b.sy+(b.ty-b.sy)*k;b.z=Math.round(Math.sin(k*Math.PI)*22);if(k>=1){b.ph='g';b.z=0;b.t=.6+Math.random();}}});}
+function drawWdBird(b,nt){const sh=c=>mix(c,'#221a42',nt*.55),x=Math.round(b.x),y=Math.round(b.y),f=b.face,px=(a,yy,w,h,c)=>R(f>0?x+a:x-a-w+1,yy,w,h,sh(c));
+  X.globalAlpha=b.z?.14:.22;ell(x,y+1,b.z?2:3,1,'#10241a');X.globalAlpha=1;
+  const yy=y-b.z,fl=b.ph==='f',wing=fl&&Math.floor(b.fl*14)%2===0,pk=b.peck>0?1:0;
+  // a round brown body, an orange-red breast, a little dark head with a white eye-ring dot, legs
+  if(!fl){R(x-1,y-1,1,1,sh('#6b4430'));R(x+1,y-1,1,1,sh('#6b4430'));}
+  px(-3,yy-5,6,4,'#2a2430');px(-2,yy-6,4,1,'#2a2430');px(1+pk,yy-8+pk*2,4,4,'#2a2430');
+  px(-2,yy-5,4,3,'#8a5a36');px(-2,yy-5,4,1,'#a06c48');px(0,yy-4,2,2,'#cf7652');px(1,yy-3,1,1,'#f2a03a');
+  px(2+pk,yy-7+pk*2,2,2,'#6e4632');px(3+pk,yy-7+pk*2,1,1,'#1d1a22');px(4+pk,yy-6+pk*2,1,1,'#f2a03a');
+  px(-4,yy-4,1,1,'#6b4430');
+  if(fl){if(wing){px(-2,yy-9,3,3,'#2a2430');px(-1,yy-8,2,2,'#8a5a36');}else{px(-2,yy-3,3,2,'#2a2430');px(-1,yy-3,2,1,'#8a5a36');}}}
 /* ---------- drawing (Bob) ---------- */
 // Sisi, 4 Dec 2026: lush like a cosy pixel forest, not the same tree over and over. Firs in three greens, round
 // broadleaf trees made of leaf clumps (light from the top left), birches, stumps, two giant old trees with lianas,
@@ -5133,7 +5188,9 @@ function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#221a42',nt*.55),picked=
   X.globalAlpha=.2;ell(b.x,b.y+2,13,3,'#10241a');X.globalAlpha=1;
   disc(b.x,b.y-6,10,sh(WDC.canD));disc(b.x-6,b.y-3,7,sh(WDC.can));disc(b.x+6,b.y-3,7,sh(WDC.can));disc(b.x,b.y-9,6,sh(WDC.canM));R(b.x-4,b.y-14,3,1,sh(WDC.canL));
   if(winterOn()){snowCap(b.x,b.y-6,10);snowCap(b.x-6,b.y-3,7);snowCap(b.x+6,b.y-3,7);}
-  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#1f3fa8':'#d9483b';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});}
+  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#1f3fa8':'#d9483b';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});
+  if(!picked&&nt<.5){const tt=performance.now()/1000+i*1.7,ph=tt%3.4;if(ph<.4){const k=Math.floor(tt/3.4)%6,[dx,dy]=[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]][k],a=ph<.2?1:0;   // a glint: ripe, come and pick
+    R(b.x+dx+1,b.y+dy-1-a,1,1,'#ffffff');R(b.x+dx,b.y+dy-a,1,1,'#ffffff');R(b.x+dx+2,b.y+dy-a,1,1,'#ffffff');if(a){R(b.x+dx+1,b.y+dy-3,1,1,'#ffffff');R(b.x+dx-2,b.y+dy,1,1,'#f6ead2');R(b.x+dx+4,b.y+dy,1,1,'#f6ead2');}}}}
 // the animals (Bob, Sisi: "make the animals prettier", the rabbit looked odd): drawn from soft shapes with the same dark
 // outline as the trees, light on the back, a lighter belly, side view facing right (mirrored when they run left).
 // Rabbit: a round body, a big hind leg, a round head with two long ears, a white cotton tail. Frames: sitting, stretched.
@@ -5184,22 +5241,31 @@ function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='bo
   else{r(0,1,5,4,'#2a2430');r(1,2,3,2,m);r(1,2,2,1,ml);r(4,2,3,1,'#f6ead2');r(6,1,2,1,'#f6ead2');r(6,3,2,1,'#f6ead2');}
   return cv;}
 const wdMeatCache={};function wdMeat(k,cooked){const key=k+(cooked?'+':'');return wdMeatCache[key]||(wdMeatCache[key]=meatImg(k,cooked));}
-// what you carry, as a chip like the coin chip (game font, ink outline, hard shadow): spears left today, berries, meat.
-// Only shown in the forest: top left on phones (the chips at the bottom are full), under the coin chip on computers.
-const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='coinp wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
+// what you carry (Sisi, 12 Dec 2026: "resources in one place", the box and the three thin spears read like sliders): outlined
+// text without a box like the coins, in the same row right after them (bottom left on phones, top left on computers).
+// One spear with how many are left today, berries, boar ham, rabbit legs. Only in the forest.
+const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
 (()=>{const ic=(fn,w,h,cls)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);cv.className='wbi '+cls;cv.style.width=w*2+'px';cv.style.height=h*2+'px';return cv;};
-  const spear=on=>ic(c=>{cR(c,0,1,8,1,on?'#8a5a36':'#d9c4a3');cR(c,8,0,2,3,on?'#9f9ca2':'#d9c4a3');cR(c,10,1,1,1,on?'#9f9ca2':'#d9c4a3');},11,3,'sp');
-  const parts=[];for(let i=0;i<WD_SPEARS;i++){parts.push([spear(true),spear(false)]);}
-  const berry=ic(c=>{cR(c,0,1,3,3,'#d9483b');cR(c,1,0,1,1,'#3c8a3a');cR(c,0,1,1,1,'#cf7652');},3,4,'be');
+  // a spear on the slant: a stone tip top right, a wooden shaft, a binding (ink rim one pixel round it)
+  const spear=ic(c=>{[[0,9],[1,8],[2,7],[3,6],[4,5]].forEach(([x,y])=>cR(c,x,y,1,1,'#a06c48'));cR(c,5,4,1,1,'#dab78c');   // shaft and binding
+    cR(c,9,0,1,1,'#cfd6da');cR(c,7,1,3,1,'#cfd6da');cR(c,8,1,1,1,'#cfd6da');cR(c,6,2,3,1,'#9f9ca2');cR(c,6,3,2,1,'#9f9ca2');},10,10,'sp');   // a flint tip, pointed
+  const berry=ic(c=>{const ink='#2a2430';[[1,2],[4,2],[2,5]].forEach(([x,y])=>{cR(c,x-1,y-1,4,4,ink);});[[1,2],[4,2],[2,5]].forEach(([x,y])=>{cR(c,x,y,2,2,'#d9483b');cR(c,x,y,1,1,'#cf7652');});cR(c,3,0,1,2,'#3c8a3a');},7,8,'be');
   const num=()=>{const s=document.createElement('span');s.className='wbn';return s;};
-  const sp=document.createElement('span');sp.className='wbs';parts.forEach(([a,b])=>{sp.appendChild(a);sp.appendChild(b);});
-  const nb=num(),nm=num(),nr=num();
+  const ns=num(),nb=num(),nm=num(),nr=num();
   const cell=(...els)=>{const s=document.createElement('span');s.className='wbc';els.forEach(e=>s.appendChild(e));return s;};
-  wdChip.append(sp,cell(berry,nb),cell(ic(c=>c.drawImage(wdMeat('boar',false),0,0),10,7,'me'),nm),cell(ic(c=>c.drawImage(wdMeat('rabbit',false),0,0),8,6,'me'),nr));
-  document.body.appendChild(wdChip);let last='';
-  setInterval(()=>{const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
+  const cs=cell(spear,ns);
+  // the bag's own pictures (Vera, 12 Dec 2026: the two drumsticks looked the same): the ham a big round haunch with a dark rind and a bone knob,
+  // the rabbit leg thin, small and pale
+  const ham=ic(c=>{cR(c,1,1,6,6,'#8a5a36');cR(c,0,2,8,4,'#8a5a36');cR(c,2,0,4,8,'#8a5a36');cR(c,1,2,6,4,'#c96f6f');cR(c,2,1,4,6,'#c96f6f');cR(c,2,2,3,2,'#e9b9a9');cR(c,5,5,2,1,'#cf7652');
+    cR(c,8,3,2,2,'#f6ead2');cR(c,9,2,1,1,'#f6ead2');cR(c,9,5,1,1,'#f6ead2');},10,8,'me');
+  const leg=ic(c=>{cR(c,0,1,4,3,'#e9b9a9');cR(c,1,0,2,1,'#e9b9a9');cR(c,1,1,2,1,'#fde4d0');cR(c,4,2,3,1,'#f6ead2');cR(c,6,1,1,1,'#f6ead2');cR(c,6,3,1,1,'#f6ead2');},7,4,'me');
+  wdChip.append(cs,cell(berry,nb),cell(ham,nm),cell(leg,nr));
+  const put=()=>{const row=document.querySelector('.hud.l'),at=document.getElementById('ripe');if(!row||wdChip.parentNode===row)return;
+    if(at&&at.parentNode===row)at.after(wdChip);else row.appendChild(wdChip);};
+  put();if(!wdChip.parentNode)document.body.appendChild(wdChip);let last='';
+  setInterval(()=>{put();const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
     const b=wdBag(),left=wdSpearsLeft(),key=[left,b.b,b.m.boar,b.m.rabbit].join(',');if(key===last)return;last=key;
-    parts.forEach(([a,o],i)=>{a.hidden=i>=left;o.hidden=i<left;});nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
+    ns.textContent=left;cs.classList.toggle('out',left<=0);nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
     wdChip.setAttribute('aria-label',left+' spears left today, '+b.b+' berries, '+b.m.boar+' boar ham, '+b.m.rabbit+' rabbit legs');},250);})();
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
@@ -5218,6 +5284,13 @@ function wdBake(){
     blob(WD_CLEAR,'#6f9f4a',6);blob(sub(WD_CLEAR,14,10),'#79a852',4);blob(sub(WD_CLEAR,42,28),'#82b05a',3);
     blob(WD_MEAD,'#6f9f4a',6);blob(sub(WD_MEAD,16,10),'#79a852',4);blob(sub(WD_MEAD,60,26),'#82b05a',3);
     for(let i=0;i<14;i++){const e=i<6?WD_CLEAR:WD_MEAD,a=r()*Math.PI*2,d=r()*.7;X.globalAlpha=.45;ell(Math.round(e.x+Math.cos(a)*e.rx*d),Math.round(e.y+Math.sin(a)*e.ry*d),6+Math.floor(r()*8),2+Math.floor(r()*2),'#82b05a');X.globalAlpha=1;}
+    // December: small patches of snow on the floor too (snow on the trees over a fully green floor looked wrong, Sisi 12 Dec 2026);
+    // own random, so the rest of the forest stays as it is; paths and the stream are drawn over them
+    if(win){const q=rng(919),done=[];for(let i=0;i<110;i++){const x=24+Math.floor(q()*(WD_W-48)),y=104+Math.floor(q()*(WD_H-100)),open=wdInEll(x,y,WD_CLEAR,0)||wdInEll(x,y,WD_MEAD,0),sz=q();
+      if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+8||open&&q()<.6||done.some(([dx,dy])=>Math.abs(dx-x)<26&&Math.abs(dy-y)<10))continue;done.push([x,y]);   // fewer on the open grass, never two side by side
+      // a flat ragged oval, 2-3 px tall, a grey-blue rim along the bottom only (Vera)
+      const w=sz<.5?2+Math.floor(q()*2):sz<.85?4+Math.floor(q()*2):6+Math.floor(q()*3),tall=w>=5,j=Math.floor(q()*3)-1;
+      if(tall)R(x-w+2+j,y-1,2*w-4,1,SNW.hi);R(x-w,y,2*w,1,SNW.b);R(x-w+1+(j>0?1:0),y+1,2*w-2-(j>0?1:0),1,SNW.lo);}}
     // the path from the garden (ragged edges, it fades out into the clearing), the trails
     const dirt=(x,y,wv,wl,wr)=>{R(x-wv-wl,y,2*wv+wl+wr,1,'#a06c48');R(x-wv-wl+1,y,2*wv+wl+wr-2,1,'#c99b5c');if(r()<.3)R(x-wv+Math.floor(r()*2*wv),y,2,1,r()<.5?'#bc966c':'#caa476');};
     for(let y=410;y<WD_H+M;y++){const k=clamp((y-410)/20,0,1),x=wdPathX(y),wv=Math.max(2,Math.round((9+Math.sin(y/7)*1.2)*(.3+.7*k)));
@@ -5287,6 +5360,8 @@ function renderForest(t){
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0])drawVineBranch(nb);}});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
+  WD_SIGNS.forEach(o=>list.push({y:o.y,d:()=>drawWdSign(o,nt4)}));
+  if(nt<.6)wdBirds.forEach(b=>list.push({y:b.y,d:()=>drawWdBird(b,nt4)}));   // robins sleep at night
   townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
@@ -14457,7 +14532,7 @@ function tickLive(now){
   if(now-liveT<500) return; liveT=now;
   const i=liveInfo(),all=i.on?Math.max(i.n,globalOnline()):0,k=i.on+':'+i.n+':'+all;
   if(k!==liveKey){liveKey=k;liveEl.classList.toggle('on',i.on);
-    liveEl.innerHTML=!i.on?'Connecting':all<=1?'1 online':i.n>1&&all>i.n?'<span>'+i.n+' here</span><span class="all">'+all+' online</span>':i.n>1?i.n+' here':all+' online';
+    liveEl.innerHTML=!i.on?'Connecting':all<=1?'1<span class="olw"> online</span>':i.n>1&&all>i.n?'<span>'+i.n+' here</span><span class="all">'+all+' online</span>':i.n>1?i.n+' here':all+'<span class="olw"> online</span>';   // on phones only the dot and the number (Sisi, 12 Dec 2026)
     liveEl.title=i.on?(i.n+' here, '+all+' online'):'Connecting';}
   if(!i.on&&roomInit&&now-roomT0>7000&&!liveHinted){liveHinted=true;try{console.info('[garden] live status'+liveDiag());}catch(e){}}
 }
@@ -20611,6 +20686,7 @@ function drawBubbles(){
 function frame(now){
   if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
+  {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
   {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
@@ -21083,7 +21159,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797069846"></script>
+<script src="config.js?v=1797071577"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21248,7 +21324,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '12.12. 11:04';
+  const BUILD = '12.12. 11:32';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22091,7 +22167,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 11:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 11:32';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

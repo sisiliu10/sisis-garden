@@ -120,7 +120,7 @@ function tickLive(now){
   if(now-liveT<500) return; liveT=now;
   const i=liveInfo(),all=i.on?Math.max(i.n,globalOnline()):0,k=i.on+':'+i.n+':'+all;
   if(k!==liveKey){liveKey=k;liveEl.classList.toggle('on',i.on);
-    liveEl.innerHTML=!i.on?'Connecting':all<=1?'1 online':i.n>1&&all>i.n?'<span>'+i.n+' here</span><span class="all">'+all+' online</span>':i.n>1?i.n+' here':all+' online';
+    liveEl.innerHTML=!i.on?'Connecting':all<=1?'1<span class="olw"> online</span>':i.n>1&&all>i.n?'<span>'+i.n+' here</span><span class="all">'+all+' online</span>':i.n>1?i.n+' here':all+'<span class="olw"> online</span>';   // on phones only the dot and the number (Sisi, 12 Dec 2026)
     liveEl.title=i.on?(i.n+' here, '+all+' online'):'Connecting';}
   if(!i.on&&roomInit&&now-roomT0>7000&&!liveHinted){liveHinted=true;try{console.info('[garden] live status'+liveDiag());}catch(e){}}
 }

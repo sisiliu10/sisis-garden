@@ -115,7 +115,8 @@ def map_and_island(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); c.home()
-        chk("online chip shows a small count when alone (not 'Only you')", seen(pg.get_by_text("1 online", exact=True)) and not seen(pg.get_by_text("Only you", exact=True)))
+        lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
+        chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and " ".join(lv.inner_text().split()) == ("1" if c.mobile else "1 online") and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
         chk("tapping the chip opens the Map", c.open_map_via_chip())
         isl = c.btn("Idea Island", exact=False)
         chk("map shows community island 'Idea Island'", seen(isl))

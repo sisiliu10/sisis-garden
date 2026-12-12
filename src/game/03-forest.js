@@ -52,14 +52,15 @@ function enterForest(){
   if(scene!=='house')enterHouse();
   hroom=4;kSeat=null;napping=false;deskSit=false;tLie=false;wdSpear=null;wdParts=[];wdAnimals=[];wdSpawnT=0;wdSw=null;av.kh=0;
   av.x=wdPathX(WD_H-6);av.y=WD_H-6;av.back=true;av.target={x:wdPathX(WD_H-40),y:WD_H-40};lastPres='';camR=-1;wdCam=null;setPrompt(null);
-  wdBag();wdWorld();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
+  wdBag();wdWorld();wdBirdsInit();wdSpawn('boar',true);wdSpawn('rabbit',true);wdSpawn('rabbit',true);
 }
 function exitForest(){
   wdSpear=null;wdAnimals=[];wdSw=null;av.kh=0;exitHouse();
   av.x=WD_GATE.x-10;av.y=WD_GATE.y;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;lastPres='';
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
-function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-10};
+const wdLead=()=>10+Math.round(Math.max(0,H-160)*.12);   // you sit a little below the middle: more clearing and meadow ahead, less dense wood behind (Sisi, 12 Dec 2026)
+function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
   RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
   RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 
@@ -93,12 +94,16 @@ function wdWorld(){if(WDW)return WDW;
     else if(y<290){k=q<.4?'birch':q<.75?'fir':'oak';p=k==='oak'?2:Math.floor(r()*3);}
     else{k=q<.5?'fir':q<.82?'oak':'birch';p=Math.floor(r()*3);}
     add(k,x,y,k==='fir'?34+Math.floor(r()*22):k==='oak'?40+Math.floor(r()*18):k==='birch'?40+Math.floor(r()*16):0,p);}
+  // no tree right behind or in front of the fallen log (a birch grew through it, Sisi 12 Dec 2026); taken out afterwards, so the rest stays put
+  for(let i=T.length-1;i>=0;i--){const t=T[i];if(t.k!=='giant'&&Math.abs(t.x-WD_LOG.x)<34&&t.y>WD_LOG.y-24&&t.y<WD_LOG.y+t.h*.75)T.splice(i,1);}
   // fly agarics: clusters here and there, more by the giant roots, a fairy ring in the grove
   const M=[],mush=(x,y,n)=>{for(let i=0;i<n;i++)M.push({x:Math.round(x+(r()-.5)*14),y:Math.round(y+(r()-.5)*6),v:Math.floor(r()*4),s:M.length%5+3});};
   for(let i=0;i<30;i++){const x=40+r()*(WD_W-80),y=116+r()*(WD_H-150);
     if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+6||y>400&&Math.abs(x-wdPathX(y))<12||wdInEll(x,y,WD_CLEAR,-24)||wdInEll(x,y,WD_MEAD,-10))continue;mush(x,y,1+Math.floor(r()*3));}
   mush(114,242,3);mush(66,248,2);mush(86,432,3);mush(30+12,330,2);
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;M.push({x:Math.round(70+Math.cos(a)*15),y:Math.round(318+Math.sin(a)*8),v:3,s:3+i%5});}
+  // no toadstool half hidden in a trunk or under a crown (Sisi, 12 Dec 2026)
+  for(let i=M.length-1;i>=0;i--){const m=M[i];if(T.some(t=>{const hw=t.k==='giant'?34:t.k==='stump'?9:Math.max(6,t.h*.46);return m.y<t.y+2&&m.y>t.y-(t.k==='giant'?90:t.h*.85)&&Math.abs(m.x-t.x)<hw;}))M.splice(i,1);}
   // the ground you can't walk through (2 px cells): trunks, bushes, the log, the rock
   const GW=WD_W>>1,G=new Uint8Array(GW*(WD_H>>1)),mark=(cx,cy,rx,ry)=>{
     for(let y=Math.floor((cy-ry)/2);y<=Math.ceil((cy+ry)/2);y++)for(let x=Math.floor((cx-rx)/2);x<=Math.ceil((cx+rx)/2);x++){
@@ -263,13 +268,51 @@ function forestUpdate(dt,t){
     if(houseNear)setPrompt(houseNear.label,houseNear===WD_OBJ[0]?'↓':'E');else setPrompt(null);}
   wdAnimals.forEach(a=>animalUpdate(a,dt));wdAnimals=wdAnimals.filter(a=>!a.gone);
   if(wdAnimals.length<3){wdSpawnT-=dt;if(wdSpawnT<=0){wdSpawn(wdAnimals.some(a=>a.k==='boar')?'rabbit':Math.random()<.5?'boar':'rabbit');wdSpawnT=5+Math.random()*5;}}
-  spearUpdate(dt);
+  spearUpdate(dt);wdBirdsUpdate(dt);
   wdParts.forEach(q=>{q.age+=dt;if(q.kind==='puff'||q.kind==='berry'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.kind==='berry'?90*dt:-8*dt;}if(q.kind==='meat'){q.x+=(av.x-q.x)*Math.min(1,dt*4);q.y+=(av.y-14-q.y)*Math.min(1,dt*4);}});
   wdParts=wdParts.filter(q=>q.age<q.life);
   // the view follows you, a little behind
-  const tx=av.x,ty=av.y-(av.kh||0)-10;if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
+  const tx=av.x,ty=av.y-(av.kh||0)-wdLead();if(!wdCam)wdCam={x:tx,y:ty};else{const k=Math.min(1,dt*5);wdCam.x+=(tx-wdCam.x)*k;wdCam.y+=(ty-wdCam.y)*k;}
 }
 
+/* ---------- where the trails go (Sisi, 12 Dec 2026: "the paths lead nowhere"): little wooden signs, a picture and an arrow, no words ---------- */
+const WD_SIGNS=[{x:406,y:312,ic:'fire',ar:'u'},{x:300,y:464,ic:'wave',ar:'l'}];   // the camp up in the meadow, the stream and the grove to the west (the path down is the way you came)
+function drawWdSign(o,nt){const sh=c=>mix(c,'#16214a',nt*.55),{x,y}=o,bx=x-8,by=y-19;
+  X.globalAlpha=.22;ell(x,y+1,4,1,'#13240f');X.globalAlpha=1;
+  R(x-1,y-11,3,11,sh('#2a2430'));R(x,y-11,1,11,sh('#7a5434'));   // the post
+  R(bx,by,17,10,sh('#2a2430'));R(bx+1,by+1,15,8,sh('#c9a46a'));R(bx+1,by+1,15,1,sh('#e0c288'));R(bx+1,by+8,15,1,sh('#a8844e'));R(bx+2,by+4,1,1,sh('#a8844e'));R(bx+14,by+6,1,1,sh('#a8844e'));
+  if(winterOn()){R(bx+1,by+1,15,1,sh(SNW.b));R(bx+2,by+1,7,1,sh(SNW.hi));}   // a line of snow along the board's top, inside the outline (Vera)
+  const ix=bx+2,iy=by+2,P=(a,b2,w,h,c)=>R(ix+a,iy+b2,w,h,sh(c));
+  if(o.ic==='fire'){P(1,4,5,1,'#5e3f26');P(2,1,3,3,'#e87a2a');P(3,0,1,1,'#e87a2a');P(3,2,1,2,'#f6c84a');}
+  else if(o.ic==='home'){P(0,2,7,1,'#b8443a');P(1,1,5,1,'#b8443a');P(2,0,3,1,'#b8443a');P(1,3,5,3,'#fff6e0');P(3,4,1,2,'#5e3f26');}
+  else{P(0,1,2,1,'#3a86a2');P(2,0,2,1,'#3a86a2');P(4,1,2,1,'#3a86a2');P(0,4,2,1,'#2f7590');P(2,3,2,1,'#2f7590');P(4,4,2,1,'#2f7590');}
+  const ax=bx+11,ay=by+2,A=(a,b2)=>R(ax+a,ay+b2,1,1,sh('#2a2430'));
+  if(o.ar==='u'){A(1,0);A(0,1);A(1,1);A(2,1);for(let k=2;k<6;k++)A(1,k);}
+  else if(o.ar==='d'){for(let k=0;k<4;k++)A(1,k);A(0,4);A(1,4);A(2,4);A(1,5);}
+  else{A(0,2);A(1,1);A(1,2);A(1,3);for(let k=2;k<4;k++)A(k,2);A(2,0);A(2,4);}}
+/* ---------- robins in the clearing (Sisi, 12 Dec 2026: "the clearing is empty"): they hop and peck, fly up when you come close, land elsewhere ---------- */
+let wdBirds=[];
+function wdBirdSpot(fx,fy){for(let n=0;n<20;n++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*.8,x=Math.round(WD_CLEAR.x+Math.cos(a)*WD_CLEAR.rx*d),y=Math.round(WD_CLEAR.y+Math.sin(a)*WD_CLEAR.ry*d);
+  if(!forestBlocked(x,y)&&Math.hypot(x-fx,y-fy)>60)return {x,y};}return {x:WD_CLEAR.x,y:WD_CLEAR.y-30};}
+function wdBirdsInit(){wdBirds=[0,1,2].map(i=>{const p=wdBirdSpot(-999,-999);return {x:p.x,y:p.y,z:0,ph:'g',t:Math.random()*2,face:Math.random()<.5?1:-1,peck:0,hop:0,tx:0,ty:0,fl:0};});}
+function wdBirdsUpdate(dt){if(wdCalm)return;
+  const near=(b,x,y,r)=>Math.hypot(b.x-x,b.y-y)<r;
+  wdBirds.forEach((b,i)=>{
+    if(b.ph==='g'){b.t-=dt;b.peck=Math.max(0,b.peck-dt);if(b.hop>0){b.hop=Math.max(0,b.hop-dt);b.x+=b.face*18*dt;}
+      if(b.t<=0){const q=Math.random();if(q<.55)b.peck=.25;else if(q<.85){b.hop=.18;if(Math.random()<.3)b.face=-b.face;if(forestBlocked(Math.round(b.x+b.face*6),Math.round(b.y)))b.face=-b.face;}else b.face=-b.face;b.t=.4+Math.random()*1.4;}
+      const scare=near(b,av.x,av.y,34)||wdAnimals.some(a=>!a.gone&&near(b,a.x,a.y,22))||(wdSpear&&near(b,wdSpear.x,wdSpear.y,30));
+      if(scare){const p=wdBirdSpot(av.x,av.y);b.ph='f';b.sx=b.x;b.sy=b.y;b.tx=p.x+(i-1)*6;b.ty=p.y+(i%2)*4;b.fl=0;b.face=b.tx>b.x?1:-1;b.dur=Math.max(.9,Math.hypot(b.tx-b.x,b.ty-b.y)/80);try{if(i===0)Sfx.flap&&Sfx.flap();}catch(e){}}}
+    else{b.fl+=dt;const k=Math.min(1,b.fl/b.dur);b.x=b.sx+(b.tx-b.sx)*k;b.y=b.sy+(b.ty-b.sy)*k;b.z=Math.round(Math.sin(k*Math.PI)*22);if(k>=1){b.ph='g';b.z=0;b.t=.6+Math.random();}}});}
+function drawWdBird(b,nt){const sh=c=>mix(c,'#16214a',nt*.55),x=Math.round(b.x),y=Math.round(b.y),f=b.face,px=(a,yy,w,h,c)=>R(f>0?x+a:x-a-w+1,yy,w,h,sh(c));
+  X.globalAlpha=b.z?.14:.22;ell(x,y+1,b.z?2:3,1,'#13240f');X.globalAlpha=1;
+  const yy=y-b.z,fl=b.ph==='f',wing=fl&&Math.floor(b.fl*14)%2===0,pk=b.peck>0?1:0;
+  // a round brown body, an orange-red breast, a little dark head with a white eye-ring dot, legs
+  if(!fl){R(x-1,y-1,1,1,sh('#5e3f26'));R(x+1,y-1,1,1,sh('#5e3f26'));}
+  px(-3,yy-5,6,4,'#2a2430');px(-2,yy-6,4,1,'#2a2430');px(1+pk,yy-8+pk*2,4,4,'#2a2430');
+  px(-2,yy-5,4,3,'#8a6444');px(-2,yy-5,4,1,'#a07a50');px(0,yy-4,2,2,'#e0703a');px(1,yy-3,1,1,'#f09050');
+  px(2+pk,yy-7+pk*2,2,2,'#6a4a30');px(3+pk,yy-7+pk*2,1,1,'#1a1418');px(4+pk,yy-6+pk*2,1,1,'#e8b04a');
+  px(-4,yy-4,1,1,'#5e3f26');
+  if(fl){if(wing){px(-2,yy-9,3,3,'#2a2430');px(-1,yy-8,2,2,'#7a5a3c');}else{px(-2,yy-3,3,2,'#2a2430');px(-1,yy-3,2,1,'#7a5a3c');}}}
 /* ---------- drawing (Bob) ---------- */
 // Sisi, 4 Dec 2026: lush like a cosy pixel forest, not the same tree over and over. Firs in three greens, round
 // broadleaf trees made of leaf clumps (light from the top left), birches, stumps, two giant old trees with lianas,
@@ -449,7 +492,9 @@ function drawBush(i,nt){const b=WD_BUSH[i],sh=c=>mix(c,'#16214a',nt*.55),picked=
   X.globalAlpha=.2;ell(b.x,b.y+2,13,3,'#1a2a14');X.globalAlpha=1;
   disc(b.x,b.y-6,10,sh(WDC.canD));disc(b.x-6,b.y-3,7,sh(WDC.can));disc(b.x+6,b.y-3,7,sh(WDC.can));disc(b.x,b.y-9,6,sh(WDC.canM));R(b.x-4,b.y-14,3,1,sh(WDC.canL));
   if(winterOn()){snowCap(b.x,b.y-6,10);snowCap(b.x-6,b.y-3,7);snowCap(b.x+6,b.y-3,7);}
-  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#5a6fe0':'#e8443a';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});}
+  if(!picked)[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]].forEach(([dx,dy],k)=>{const c=i===2?'#5a6fe0':'#e8443a';R(b.x+dx,b.y+dy,2,2,sh(c));R(b.x+dx,b.y+dy,1,1,sh(shade(c,.45)));});
+  if(!picked&&nt<.5){const tt=performance.now()/1000+i*1.7,ph=tt%3.4;if(ph<.4){const k=Math.floor(tt/3.4)%6,[dx,dy]=[[-6,-6],[-1,-11],[4,-7],[7,-2],[-3,-2],[1,-5]][k],a=ph<.2?1:0;   // a glint: ripe, come and pick
+    R(b.x+dx+1,b.y+dy-1-a,1,1,'#ffffff');R(b.x+dx,b.y+dy-a,1,1,'#ffffff');R(b.x+dx+2,b.y+dy-a,1,1,'#ffffff');if(a){R(b.x+dx+1,b.y+dy-3,1,1,'#ffffff');R(b.x+dx-2,b.y+dy,1,1,'#fff6c8');R(b.x+dx+4,b.y+dy,1,1,'#fff6c8');}}}}
 // the animals (Bob, Sisi: "make the animals prettier", the rabbit looked odd): drawn from soft shapes with the same dark
 // outline as the trees, light on the back, a lighter belly, side view facing right (mirrored when they run left).
 // Rabbit: a round body, a big hind leg, a round head with two long ears, a white cotton tail. Frames: sitting, stretched.
@@ -500,22 +545,31 @@ function meatImg(k,cooked){const cv=document.createElement('canvas'),big=k==='bo
   else{r(0,1,5,4,'#2a2430');r(1,2,3,2,m);r(1,2,2,1,ml);r(4,2,3,1,'#fff6e0');r(6,1,2,1,'#fff6e0');r(6,3,2,1,'#fff6e0');}
   return cv;}
 const wdMeatCache={};function wdMeat(k,cooked){const key=k+(cooked?'+':'');return wdMeatCache[key]||(wdMeatCache[key]=meatImg(k,cooked));}
-// what you carry, as a chip like the coin chip (game font, ink outline, hard shadow): spears left today, berries, meat.
-// Only shown in the forest: top left on phones (the chips at the bottom are full), under the coin chip on computers.
-const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='coinp wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
+// what you carry (Sisi, 12 Dec 2026: "resources in one place", the box and the three thin spears read like sliders): outlined
+// text without a box like the coins, in the same row right after them (bottom left on phones, top left on computers).
+// One spear with how many are left today, berries, boar ham, rabbit legs. Only in the forest.
+const wdChip=document.createElement('div');wdChip.id='wdBag';wdChip.className='wdbag';wdChip.hidden=true;wdChip.setAttribute('role','status');
 (()=>{const ic=(fn,w,h,cls)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');fn(c);cv.className='wbi '+cls;cv.style.width=w*2+'px';cv.style.height=h*2+'px';return cv;};
-  const spear=on=>ic(c=>{cR(c,0,1,8,1,on?'#8a5a36':'#cfc6b8');cR(c,8,0,2,3,on?'#6f7180':'#cfc6b8');cR(c,10,1,1,1,on?'#6f7180':'#cfc6b8');},11,3,'sp');
-  const parts=[];for(let i=0;i<WD_SPEARS;i++){parts.push([spear(true),spear(false)]);}
-  const berry=ic(c=>{cR(c,0,1,3,3,'#d8322a');cR(c,1,0,1,1,'#4f8a34');cR(c,0,1,1,1,'#ff8a7a');},3,4,'be');
+  // a spear on the slant: a stone tip top right, a wooden shaft, a binding (ink rim one pixel round it)
+  const spear=ic(c=>{[[0,9],[1,8],[2,7],[3,6],[4,5]].forEach(([x,y])=>cR(c,x,y,1,1,'#b07a46'));cR(c,5,4,1,1,'#e0c288');   // shaft and binding
+    cR(c,9,0,1,1,'#c4c6d0');cR(c,7,1,3,1,'#a4a6b2');cR(c,8,1,1,1,'#c4c6d0');cR(c,6,2,3,1,'#8f919e');cR(c,6,3,2,1,'#6f7180');},10,10,'sp');   // a flint tip, pointed
+  const berry=ic(c=>{const ink='#2a2430';[[1,2],[4,2],[2,5]].forEach(([x,y])=>{cR(c,x-1,y-1,4,4,ink);});[[1,2],[4,2],[2,5]].forEach(([x,y])=>{cR(c,x,y,2,2,'#d8322a');cR(c,x,y,1,1,'#ff8a7a');});cR(c,3,0,1,2,'#4f8a34');},7,8,'be');
   const num=()=>{const s=document.createElement('span');s.className='wbn';return s;};
-  const sp=document.createElement('span');sp.className='wbs';parts.forEach(([a,b])=>{sp.appendChild(a);sp.appendChild(b);});
-  const nb=num(),nm=num(),nr=num();
+  const ns=num(),nb=num(),nm=num(),nr=num();
   const cell=(...els)=>{const s=document.createElement('span');s.className='wbc';els.forEach(e=>s.appendChild(e));return s;};
-  wdChip.append(sp,cell(berry,nb),cell(ic(c=>c.drawImage(wdMeat('boar',false),0,0),10,7,'me'),nm),cell(ic(c=>c.drawImage(wdMeat('rabbit',false),0,0),8,6,'me'),nr));
-  document.body.appendChild(wdChip);let last='';
-  setInterval(()=>{const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
+  const cs=cell(spear,ns);
+  // the bag's own pictures (Vera, 12 Dec 2026: the two drumsticks looked the same): the ham a big round haunch with a dark rind and a bone knob,
+  // the rabbit leg thin, small and pale
+  const ham=ic(c=>{cR(c,1,1,6,6,'#7a3a18');cR(c,0,2,8,4,'#7a3a18');cR(c,2,0,4,8,'#7a3a18');cR(c,1,2,6,4,'#c96f6f');cR(c,2,1,4,6,'#c96f6f');cR(c,2,2,3,2,'#e9b9a9');cR(c,5,5,2,1,'#a8582a');
+    cR(c,8,3,2,2,'#fff6e0');cR(c,9,2,1,1,'#fff6e0');cR(c,9,5,1,1,'#fff6e0');},10,8,'me');
+  const leg=ic(c=>{cR(c,0,1,4,3,'#e9b9a9');cR(c,1,0,2,1,'#e9b9a9');cR(c,1,1,2,1,'#fde4d0');cR(c,4,2,3,1,'#fff6e0');cR(c,6,1,1,1,'#fff6e0');cR(c,6,3,1,1,'#fff6e0');},7,4,'me');
+  wdChip.append(cs,cell(berry,nb),cell(ham,nm),cell(leg,nr));
+  const put=()=>{const row=document.querySelector('.hud.l'),at=document.getElementById('ripe');if(!row||wdChip.parentNode===row)return;
+    if(at&&at.parentNode===row)at.after(wdChip);else row.appendChild(wdChip);};
+  put();if(!wdChip.parentNode)document.body.appendChild(wdChip);let last='';
+  setInterval(()=>{put();const on=started&&scene==='house'&&hroom===4;if(wdChip.hidden===on)wdChip.hidden=!on;if(!on)return;
     const b=wdBag(),left=wdSpearsLeft(),key=[left,b.b,b.m.boar,b.m.rabbit].join(',');if(key===last)return;last=key;
-    parts.forEach(([a,o],i)=>{a.hidden=i>=left;o.hidden=i<left;});nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
+    ns.textContent=left;cs.classList.toggle('out',left<=0);nb.textContent=b.b;nm.textContent=b.m.boar;nr.textContent=b.m.rabbit;
     wdChip.setAttribute('aria-label',left+' spears left today, '+b.b+' berries, '+b.m.boar+' boar ham, '+b.m.rabbit+' rabbit legs');},250);})();
 /* ---------- the still parts, drawn once: ground, stream, paths, the hazy rows far back, the trees round the edge ---------- */
 // bg lies under everything, fg (the trees along the bottom) over everything; both in day colours, night copies tinted
@@ -534,6 +588,13 @@ function wdBake(){
     blob(WD_CLEAR,'#6f9f4a',6);blob(sub(WD_CLEAR,14,10),'#79a852',4);blob(sub(WD_CLEAR,42,28),'#82b05a',3);
     blob(WD_MEAD,'#6c9c48',6);blob(sub(WD_MEAD,16,10),'#76a650',4);blob(sub(WD_MEAD,60,26),'#7eae56',3);
     for(let i=0;i<14;i++){const e=i<6?WD_CLEAR:WD_MEAD,a=r()*Math.PI*2,d=r()*.7;X.globalAlpha=.45;ell(Math.round(e.x+Math.cos(a)*e.rx*d),Math.round(e.y+Math.sin(a)*e.ry*d),6+Math.floor(r()*8),2+Math.floor(r()*2),'#93c06a');X.globalAlpha=1;}
+    // December: small patches of snow on the floor too (snow on the trees over a fully green floor looked wrong, Sisi 12 Dec 2026);
+    // own random, so the rest of the forest stays as it is; paths and the stream are drawn over them
+    if(win){const q=rng(919),done=[];for(let i=0;i<110;i++){const x=24+Math.floor(q()*(WD_W-48)),y=104+Math.floor(q()*(WD_H-100)),open=wdInEll(x,y,WD_CLEAR,0)||wdInEll(x,y,WD_MEAD,0),sz=q();
+      if(Math.abs(x-wdStreamX(y))<wdStreamHW(y)+8||open&&q()<.6||done.some(([dx,dy])=>Math.abs(dx-x)<26&&Math.abs(dy-y)<10))continue;done.push([x,y]);   // fewer on the open grass, never two side by side
+      // a flat ragged oval, 2-3 px tall, a grey-blue rim along the bottom only (Vera)
+      const w=sz<.5?2+Math.floor(q()*2):sz<.85?4+Math.floor(q()*2):6+Math.floor(q()*3),tall=w>=5,j=Math.floor(q()*3)-1;
+      if(tall)R(x-w+2+j,y-1,2*w-4,1,SNW.hi);R(x-w,y,2*w,1,SNW.b);R(x-w+1+(j>0?1:0),y+1,2*w-2-(j>0?1:0),1,SNW.lo);}}
     // the path from the garden (ragged edges, it fades out into the clearing), the trails
     const dirt=(x,y,wv,wl,wr)=>{R(x-wv-wl,y,2*wv+wl+wr,1,'#9a7648');R(x-wv-wl+1,y,2*wv+wl+wr-2,1,'#b8935c');if(r()<.3)R(x-wv+Math.floor(r()*2*wv),y,2,1,r()<.5?'#a8844e':'#cfae78');};
     for(let y=410;y<WD_H+M;y++){const k=clamp((y-410)/20,0,1),x=wdPathX(y),wv=Math.max(2,Math.round((9+Math.sin(y/7)*1.2)*(.3+.7*k)));
@@ -603,6 +664,8 @@ function renderForest(t){
   w.T.forEach(tr=>{if(vis(tr.x,tr.y))list.push({y:tr.y,d:()=>{drawWdTree(tr,nb);if(tr===w.T[0])drawVineBranch(nb);}});});
   w.M.forEach(m=>{if(vis(m.x,m.y))list.push({y:m.y,d:()=>drawWdTree({k:'fly',x:m.x,y:m.y,h:0,s:m.s,p:m.v},nb)});});
   WD_BUSH.forEach((b,i)=>list.push({y:b.y,d:()=>drawBush(i,nt4)}));
+  WD_SIGNS.forEach(o=>list.push({y:o.y,d:()=>drawWdSign(o,nt4)}));
+  if(nt<.6)wdBirds.forEach(b=>list.push({y:b.y,d:()=>drawWdBird(b,nt4)}));   // robins sleep at night
   townIn('forest').forEach(st=>list.push({y:st.y,d:()=>townDraw(st,t)}));   // the residents
   caveItems(t,nb).forEach(o=>list.push(o));   // the Neanderthals' camp (10-cave.js)
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves

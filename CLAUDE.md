@@ -257,6 +257,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   little house, the chat a speech bubble, online and coins outlined text without boxes; the
   online chip never says "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn` shows the
   field), one row of buttons at the bottom, the map smaller (2 px per map pixel, no label).
+  On phones the online chip is a round pixel dot and the number only (12 Dec 2026). In the forest the bag (spears, berries,
+  meat) sits in the same row right after the coins, as outlined text; Add and the ripe chip are hidden there.
 - One palette, Garden 72 (Sisi, 10 Dec 2026, "a unified look"): `docs/LOOK.md` (72 colours in ramps, six rules),
   `tools/garden-palette.json`. `build.py` moves every colour in the code, CSS and page to its palette colour; new art picks
   palette colours directly. A new colour only with Sisi's OK.

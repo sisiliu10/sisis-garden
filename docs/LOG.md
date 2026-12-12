@@ -1916,3 +1916,20 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   (the middle of the spot on the table top) and `a` (how far it goes to and fro); `idaCloth` circles there and her arm
   reaches it. She stands 3 px closer to the long table's end. The bar wipe is as before.
 - `test/shots.py` has `ida-wipe0..3` (extra shots: Ida mid-wipe at each table) to check this by eye.
+
+## 12 Dec 2026, 11:50: the forest on the phone, tidied
+- Sisi (iPhone screenshot of the forest, "Was hier besser machen", then "Alles fixen"):
+  - The bag is no white box with three thin spears any more (they read like sliders): outlined text without a box in the coins'
+    row, right after them (`.hud.l`: bottom row on phones, top-left row on computers): one spear and the number left today,
+    berries, a round ham with a rind, a small pale rabbit leg. Add and the ripe chip are hidden in the forest (`body.inforest`).
+  - Online: on phones only a round pixel dot and the number ("1online" was squeezed); computers keep "1 online". The dot is a
+    small pixel sprite now (Vera: the square looked like a checkbox).
+  - The camera keeps you a little below the middle (`wdLead`): more clearing and meadow ahead, less dense wood behind.
+  - Life in the clearing: three robins hop and peck, fly up when you, an animal or a spear come close, land elsewhere
+    (`wdBirds`, asleep at night); berries on unpicked bushes glint now and then.
+  - Winter: small flat snow drifts on the floor too (own random, so the forest's layout stays).
+  - No tree in or right behind the fallen log, no toadstool half inside a trunk or under a crown (filtered after placing,
+    the rest of the forest stays where it was).
+  - Two wordless signposts (`WD_SIGNS`): campfire with an arrow up to the meadow, waves with an arrow left to the stream.
+- Vera: three rounds (dot, drifts, two different meats, snow inside the signboards, air before the numbers), then ship.
+- Tests: map+island checks "1" on phones. "seesaw two" failed twice inside the quick run under load, passes alone (flaky).
