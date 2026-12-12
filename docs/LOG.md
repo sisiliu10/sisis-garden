@@ -1883,3 +1883,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   bare feet; Arn a leopard-spotted hide and a bigger club, Bela long hair and a rose hide, Kiko small and green. Walking bobs
   the body and lifts a foot. Asleep: the same sprite on its back under a rounded fur mound.
 - 01:15 Sisi: "Frau sieht weird aus": Bela redrawn: a soft face without ink lines round it, long wavy hair, a bead necklace, slimmer.
+
+## 12 Dec 2026, morning: the arcade hall gets a room
+- Sisi asked what to improve ("looks like a storage room in the dark"), then "jo". Visual only (side place: fixes only):
+  the back wall runs up to a beam with lights on wires and a dark ceiling with more beams and vents above; panels, a
+  wainscot, a pink neon trim and a cyan neon skirting; side walls out to the screen edges with a violet neon line; the neon
+  pictures hang on dark boards; a quiet carpet of small neon clusters inside the walls only; stronger screen light on the
+  carpet; the sofa is a padded waiting bench with a neon edge; the way out is a doormat under a lit EXIT board (no boxed
+  Exit prompt). Machines kept their places. Vera: two rounds, then ship.

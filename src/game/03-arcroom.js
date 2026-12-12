@@ -119,7 +119,7 @@ function clawTick(dt){const c=claw;c.t+=dt;if(c.gone>=0&&(c.goneT-=dt)<=0)c.gone
   else if(c.ph==='back'&&c.t>.5){c.ph='idle';c.t=0;c.k=-1;c.slip=0;}
 }
 function drawClaw(t){const {x,y}=AR_CLAW,c=claw;
-  X.globalCompositeOperation='lighter';X.globalAlpha=.12;ell(x,y+2,16,4,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  X.globalCompositeOperation='lighter';X.globalAlpha=.22;ell(x,y+2,16,4,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=1;
   R(x-13,y-44,26,45,'#0a0816');R(x-12,y-43,24,6,'#ff5fa8');R(x-12,y-43,24,1,'#ffd1ea');R(x-8,y-41,16,2,'#c8346c');
   R(x-12,y-37,24,24,'#1c2a4a');X.globalAlpha=.25;R(x-11,y-36,3,22,'#bfefff');X.globalAlpha=1;R(x-12,y-37,1,24,'#ff8fc0');R(x+11,y-37,1,24,'#ff8fc0');
   CLAW_PL.forEach(([dx,col],i)=>{if(i===c.gone||(i===c.k&&(c.ph==='lift'&&c.win||c.ph==='carry')))return;R(x+dx-2,y-18,4,4,col);R(x+dx-2,y-20,1,2,col);R(x+dx+1,y-20,1,2,col);R(x+dx-1,y-17,1,1,'#2a2430');R(x+dx+1,y-17,1,1,'#2a2430');});
@@ -132,7 +132,7 @@ function drawClaw(t){const {x,y}=AR_CLAW,c=claw;
   if(c.gone>=0&&c.goneT>4.5){const col=CLAW_PL[c.gone][1];R(x-9,y-8,4,4,col);}
 }
 function drawVend(t){const {x,y}=AR_VEND;
-  X.globalCompositeOperation='lighter';X.globalAlpha=.12;ell(x,y+2,16,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  X.globalCompositeOperation='lighter';X.globalAlpha=.22;ell(x,y+2,16,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
   R(x-14,y-46,28,47,'#0a0816');R(x-13,y-45,26,45,'#24365e');R(x-13,y-45,26,5,'#4fd8ff');R(x-13,y-45,26,1,'#bfefff');
   R(x-11,y-38,16,28,'#101a30');const cols=['#e8506c','#ffd23f','#7cf08a','#ff9a3c','#b78bff','#4fd8ff'];
   for(let r=0;r<4;r++)for(let q=0;q<3;q++){R(x-10+q*5,y-36+r*7,4,5,cols[(r*3+q)%6]);R(x-10+q*5,y-36+r*7,4,1,'#ffffff');R(x-10+q*5,y-31+r*7,4,1,'#5a5a66');}
@@ -145,7 +145,7 @@ function arcadeUpdate(dt,t){
   if(av.y>ARH+1){aLeave();exitHouse();return;}
   houseNear=null;let bd=1e9;
   for(const o of AOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
-  if(houseNear)setPrompt(houseNear.label,houseNear===AOBJ[AOBJ.length-1]?'↓':'E');else setPrompt(null);
+  if(houseNear&&houseNear!==AOBJ[AOBJ.length-1])setPrompt(houseNear.label,'E');else setPrompt(null);   // the way out has its mat and neon EXIT, no box (Vera)
 }
 
 /* ---------- drawing ---------- */
@@ -164,13 +164,14 @@ const AR_ICONS={
   bolt:glyphPts(['...##','..##.','.##..','####.','..##.','.##..','##...']),
   planet:glyphPts(['....###....','...#...#...','#.#.....#.#','.#########.','..#.....#..','...#...#...','....###....'])};
 function drawArcadeWall(t){
-  R(0,0,RW,WALL+30,'#221a42');for(let x=0;x<RW;x+=16)R(x,0,1,WALL+30,'#2a2150');
   // string lights along the top
   const m4=n=>((n%4)+4)%4;
   for(let x=4;x<RW;x+=8){if(x>78&&x<136)continue;const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
   // the big neon PLAY at the top of the wall, one colour per letter (Sisi liked it more than ARCADE), and neon pictures
   [...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,1,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
+  const board=(x,y,w,h)=>{R(x-3,y-3,w+6,h+6,'#0a0816');R(x-2,y-2,w+4,h+4,'#1a1238');R(x-2,y-2,1,1,'#5a5a76');R(x+w+1,y-2,1,1,'#5a5a76');R(x-2,y+h+1,1,1,'#5a5a76');R(x+w+1,y+h+1,1,1,'#5a5a76');};   // each neon picture hangs on a dark board
+  board(37,30,7,7);board(155,36,5,7);board(193,62,11,7);
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#4fd8ff',t,3.1);neonPx(AR_ICONS.planet,193,62,'#b78bff',t,4.2);
   // the big screen on the wall: today's Twofold board, the same for everyone (tap it to play)
   R(89,16,38,28,'#0a0816');tfScreen(90,17,36,26,t);
@@ -190,7 +191,7 @@ function arScreen(k,x,y,t){   // 16 x 13 pixels of the game, always running
   else if(k==='hang'){P(0,0,16,13,'#2f5a3a');P(3,1,1,9,'#e8f0e0');P(3,1,6,1,'#e8f0e0');P(8,1,1,2,'#e8f0e0');if(Math.floor(t)%3)P(7,3,3,2,'#e8f0e0');[2,5,8,11].forEach(a=>P(a,11,2,1,'#e8f0e0'));}
   X.globalAlpha=.12;for(let i=1;i<13;i+=2)P(0,i,16,1,'#000000');X.globalAlpha=1;   // scanlines
 }
-const glow=(x,y,rx,ry,c,a=.14)=>{X.globalCompositeOperation='lighter';X.globalAlpha=a;ell(x,y,rx,ry,c);X.globalAlpha=a/2;ell(x,y+1,rx+8,ry+3,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;};
+const glow=(x,y,rx,ry,c,a=.22)=>{X.globalCompositeOperation='lighter';X.globalAlpha=a;ell(x,y,rx,ry,c);X.globalAlpha=a/2;ell(x,y+1,rx+8,ry+3,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;};
 const liveDot=(x,y,t,live)=>{if(live&&Math.floor(t*3)%2)R(x,y,2,2,'#7cf08a');};
 // Bee Flight: a classic upright with a hood, turned a little toward the room (its left side shows)
 function drawBeeCab(t,live){const x0=14,col='#ffd23f',b='#3a2f6e',sd='#2a2150';
@@ -309,9 +310,32 @@ function arcadeHall(){
   R(L,T,Rt-L,top-T,'#221a42');for(let x=Math.ceil(L/16)*16;x<Rt;x+=16)R(x,T,1,top-T,'#2a2150');
   R(L,top,Rt-L,B-top,AR_FLOOR);for(let y=top+24;y<B;y+=24)R(L,y,Rt-L,1,AR_TILE);for(let x=Math.ceil(L/24)*24;x<Rt;x+=24)R(x,top,1,B-top,AR_TILE);
   R(L,top,Rt-L,1,'#120d26');
+  // the room itself (Sisi, 12 Dec 2026: "like a storage room"): a lit back wall with panels and a wainscot, a neon trim,
+  // neon skirting where it meets the carpet, and side walls down both edges, so the machines stand against walls
+  R(0,0,RW,top,'#2e2456');for(let x=8;x<RW;x+=24)R(x,0,1,top-18,'#3a2f6e');
+  R(0,top-18,RW,16,'#3a2f6e');for(let x=4;x<RW;x+=12)R(x,top-16,8,12,'#43377e');R(0,top-19,RW,1,'#ff5fa8');X.globalAlpha=.25;R(0,top-21,RW,2,'#ff5fa8');X.globalAlpha=1;
+  R(0,top-2,RW,2,'#14102a');X.globalCompositeOperation='lighter';X.globalAlpha=.35;R(0,top,RW,1,'#4fd8ff');X.globalAlpha=.12;R(0,top+1,RW,3,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  // side walls out to the screen's edges (Vera: no box in the dark on a wide screen), a little dimmer, a neon line along each
+  [[L,0],[RW,Rt]].forEach(([a,b])=>{if(b-a<1)return;R(a,top-20,b-a,B-top+20,'#251d4a');const ed=a===L?-1:RW;R(ed,top-20,1,B-top+20,'#14102a');
+    for(let y=top+16;y<B;y+=32)R(a===L?b-10:a+4,y,6,10,'#2e2456');   // panels
+    X.globalCompositeOperation='lighter';X.globalAlpha=.3;R(a===L?-3:RW+2,top-20,1,B-top+20,'#b78bff');X.globalCompositeOperation='source-over';X.globalAlpha=1;});
+  // the carpet: a dark arcade carpet with sparse little neon shapes, very quiet (Sisi found a busy one too much on 3 Dec)
+  for(let y=top+14;y<ARH-6;y+=44)for(let x=((y-top)/44%2?22:0)+6;x<RW-10;x+=44){X.globalAlpha=.3;   // only inside the walls   // a cluster: a star, a ring and a bar
+    R(x,y,3,1,'#ff5fa8');R(x+1,y-1,1,3,'#ff5fa8');R(x+7,y+3,3,1,'#4fd8ff');R(x+7,y+5,3,1,'#4fd8ff');R(x+7,y+4,1,1,'#4fd8ff');R(x+9,y+4,1,1,'#4fd8ff');R(x+2,y+7,4,1,'#ffd23f');X.globalAlpha=1;}
   g.fillStyle='rgba(8,5,18,.13)';
   for(let k=0;k<AH_N;k++){const e=AH_STEP*k;g.beginPath();g.rect(L,T,Rt-L,B-T);g.rect(-e,-e,RW+2*e,ARH+2*e);g.fill('evenodd');}
+  // above the room the back wall goes on up to the top of the screen (no dark void), darker towards the ceiling, with a row
+  // of hanging lights and two more neon signs
+  if(T<0){const cy=Math.max(T+6,-40);   // the wall goes up 40 px, then a beam and the dark ceiling
+    R(L,T,Rt-L,cy-T,'#14102a');R(L,cy,Rt-L,-cy,'#2e2456');for(let x=Math.ceil(L/24)*24+8;x<Rt;x+=24)R(x,cy+4,1,-cy-4,'#3a2f6e');
+    R(L,cy,Rt-L,4,'#0a0816');R(L,cy+1,Rt-L,2,'#3a2f5a');R(L,cy+1,Rt-L,1,'#5a4a7a');   // the beam
+    for(let by=cy-34;by>T+4;by-=34){R(L,by,Rt-L,3,'#0a0816');R(L,by+1,Rt-L,1,'#251d4a');   // more beams up in the dark, and a vent now and then
+      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){R(vx,by+8,20,10,'#0a0816');R(vx+1,by+9,18,8,'#1d1838');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#2e2456');}}
+    for(let x=6;x<RW;x+=14){const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][(x/14|0)%4],on=(Math.floor(arT*2)+(x/14|0))%4<3,ly=cy+8+((x/14|0)%2)*3;
+      R(x,cy+4,1,ly-cy-4,'#0a0816');R(x-1,ly,3,3,'#0a0816');R(x,ly+1,1,1,on?c:'#3a2f5a');   // a wire and a bulb
+      if(on){X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(x-2,ly-1,5,5,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;}}}
 }
+let arT=0;
 // big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
@@ -339,11 +363,12 @@ function drawPinball(i,t,live){const P=AR_PIN[i],x=P.x,y=P.y,c=P.c,st=pin[i],on=
 // the sofa: purple velvet, three places, facing the room; drawn in two parts so people sit in it
 function drawSofaBack(){const {x,y}=AR_SOFA;
   X.globalAlpha=.3;ell(x,y+1,30,3,'#000000');X.globalAlpha=1;
-  R(x-28,y-25,56,15,'#0a0816');R(x-27,y-24,54,14,'#6a3aa0');R(x-27,y-24,54,2,'#8a5ac8');R(x-10,y-22,1,11,'#4f2a80');R(x+9,y-22,1,11,'#4f2a80');
-  R(x-27,y-11,54,8,'#7a48b8');R(x-27,y-11,54,1,'#9a6ad8');R(x-10,y-10,1,7,'#5a3090');R(x+9,y-10,1,7,'#5a3090');}
+  R(x-28,y-21,56,11,'#0a0816');R(x-27,y-20,54,10,'#2a2048');for(let i=0;i<3;i++){R(x-26+i*18,y-19,16,8,'#3a3170');R(x-26+i*18,y-19,16,1,'#5a5a9a');}   // a padded bench, three seats
+  R(x-27,y-21,54,1,'#4fd8ff');X.globalAlpha=.3;R(x-27,y-23,54,2,'#4fd8ff');X.globalAlpha=1;
+  R(x-27,y-11,54,8,'#3a3170');R(x-27,y-11,54,1,'#6a6ab0');R(x-9,y-10,1,7,'#22204a');R(x+9,y-10,1,7,'#22204a');}
 function drawSofaFront(){const {x,y}=AR_SOFA;
-  R(x-27,y-3,54,3,'#4f2a80');R(x-26,y,2,1,'#2a1a3a');R(x+24,y,2,1,'#2a1a3a');
-  [-1,1].forEach(sd=>{const ax=sd<0?x-31:x+26;R(ax,y-18,5,18,'#0a0816');R(ax+1,y-17,3,16,'#5a3090');R(ax+1,y-17,3,2,'#8a5ac8');});}
+  R(x-27,y-3,54,3,'#22204a');X.globalCompositeOperation='lighter';X.globalAlpha=.4;R(x-27,y-1,54,1,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  [-1,1].forEach(sd=>{const ax=sd<0?x-30:x+26;R(ax,y-14,4,14,'#0a0816');R(ax+1,y-13,2,12,'#2a2048');R(ax+1,y-13,2,1,'#5a5a9a');});}
 function drawArcPlant(x,y,t){
   X.globalAlpha=.3;ell(x,y+1,7,2,'#000000');X.globalAlpha=1;R(x-5,y-8,10,8,'#2a2048');R(x-5,y-8,10,2,'#4a3a7a');
   const sw=Math.round(Math.sin(t*.8+x)*.6);[[-5,-17,'#2f7a4a'],[1,-20,'#3a9a5a'],[-2,-24,'#4ab06a'],[3,-14,'#2f7a4a'],[-7,-12,'#3a9a5a']].forEach(([a,b,c])=>{R(x+a+sw,y+b,6,4,c);R(x+a+1+sw,y+b+1,4,1,mix(c,'#ffffff',.25));});
@@ -366,7 +391,7 @@ function drawDanceCab(t,on,live){const {x,y}=AR_DANCE;
   R(x-10,y-24,20,1,'#5a5a9a');X.globalAlpha=.12;for(let yy=y-25;yy<y-8;yy+=2)R(x-11,yy,22,1,'#000000');X.globalAlpha=1;
   R(x-14,y-38,28,7,'#0a0816');for(let k=0;k<6;k++)R(x-12+k*4,y-36,3,3,(Math.floor(t*(on?8:3))+k)%3?['#ff5fa8','#ffd23f','#4fd8ff'][k%3]:'#3a2a5a');
   R(x-19,y-4,38,3,'#1a1530');liveDot(x+16,y-30,t,live);}
-function renderArcade(t){
+function renderArcade(t){arT=t;
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
   setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
   g.fillStyle='#0d0b1a';g.fillRect(0,0,W,H);
@@ -377,7 +402,11 @@ function renderArcade(t){
   drawArcadeWall(t);
   // the way out: a mat in the floor's front edge with a short neon threshold
   X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(RW/2-18,ARH-6,36,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=.8;R(RW/2-18,ARH-4,36,1,'#4fd8ff');X.globalAlpha=1;
-  R(RW/2-9,ARH-7,18,6,'#2a6a4a');R(RW/2-8,ARH-6,16,4,'#3a8a5a');
+  R(RW/2-13,ARH-8,26,7,'#0a0816');R(RW/2-12,ARH-7,24,5,'#1f5a2e');for(let i=0;i<6;i++)R(RW/2-11+i*4,ARH-6,2,3,'#3c8a3a');   // a doormat
+  {const ex=RW/2-9,ey=ARH-18;R(ex-1,ey-1,21,9,'#0a0816');R(ex,ey,19,7,'#14301e');   // a small dark board with EXIT in clear block letters (Vera)
+    const EXT=['###.#.#.###.###','#...#.#..#...#.','##...#...#...#.','#...#.#..#...#.','###.#.#.###..#.'];
+    EXT.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(ex+2+i,ey+1+j,1,1,'#7cf08a');}));
+    X.globalCompositeOperation='lighter';X.globalAlpha=.18;R(ex-1,ey-1,21,9,'#7cf08a');X.globalCompositeOperation='source-over';X.globalAlpha=1;}
   const danceOn=aDance||inA.some(p=>p.dn);
   drawDancePad(t,danceOn);
   const blink=(t%4)<.12,list=[
