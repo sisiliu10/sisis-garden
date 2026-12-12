@@ -17646,10 +17646,10 @@ function caveAll(){return CV_FAM.map(caveAt);}
    small face, a heavy brow, bare arms, a spotted hide wrap, bent legs and bare feet. 20 wide. Per person: the rows of the
    face (seen from behind they turn to hair), the eye row (shut when asleep) and the first leg row (lifted while walking). */
 const CV_ART={arn:{m:['.......k.kk..k......','.....kkhkhhkkhkk....','....khhhhHHhhhhhk...','...khhHhhhhhhhhhhk..','..khhhhhhhhhhhhhhhk.','..khhkSSSSSSSSkhhhk.','..khhsskssssksshhhk.','..khhsssssSssssshhk.','..khhhssSSSSsshhhhk.','.khhhhhhkkkkhhhhhhhk','.khhhhhhhhhhhhhhhhhk','kshhhhhhhhhhhhhhhhsk','ksshhhhhhhhhhhhhhssk','kSsskhhhhhhhhhhksssk','kSsskfFffdfffFfksssk','.kssfFfdffffdffkSsk.','.kSskffffffdfffkssk.','..kskfdffffffdfkkk..','..kkkffffdffffffk...','....kffffffffffk....','....kdffkkkkfffk....','....kSsk....kSsk....','...kSssk....kssSk...','...kSsk......kssk...','..kSSsk......ksSSk..','..kkkkk......kkkkk..'],face:[5,8],eye:6,leg:21},
-  bela:{m:['......kkkkkk........','....kkhhhhhhkk......','...khhHHhhhhhhk.....','..khhhhhhhhhhhhk....','..khhkSSSSSSkhhhk...','..khhsskssksshhhk...','..khhsssSSssshhhk...','..khhsssssssshhhhk..','..khhhsssSsssshhhhk.','..khhhhssssshhhhhk..','.khhhkkkSSkkkhhhhhk.','kshhhksssssskhhhhhsk','ksshhkfFFfffkhhhhssk','kSsshkfdffdfkhhhsssk','kSsskffffffffkhksssk','.kssfFfdffffdffkSsk.','.kSskffffffdfffkssk.','..kskfdffffffdfkkk..','...kkffffdfffffk....','....kffffffffffk....','....kdffkkkkfffk....','....kSsk....kSsk....','...kSssk....kssSk...','..kSSsk......ksSSk..','..kkkkk......kkkkk..'],face:[4,9],eye:5,leg:21},
+  bela:{m:['.......kkkkk........','.....kkhhHhhkk......','....khhHhhhhhhk.....','...khhhhhhhhhhhk....','...khhhSSSSShhhk....','...khhSsssssShhk....','...khhsksssksshhk...','...khhsssssssShhk...','...khhssSSSsshhhk...','...khhhSsssShhhhk...','..khhhhhSssShhhhhk..','..khhhsrFrFrshhhhk..','.kshhhssssssshhhsk..','.kssskfFfffffkksssk.','.kSsskffdfffdfkkSsk.','..kskffffffffffkksk.','..kkkffdffffdfffkk..','....kfffffffffffk...','....kffdfffffdffk...','....kkfffffffffkk...','.....kSsk...kSsk....','.....kssk...kssk....','....kSssk...kssSk...','....kkkkk...kkkkk...'],face:[4,11],eye:6,leg:20},   // Sisi, 12 Dec: "looks weird": a soft face, long hair, a bead necklace
   kiko:{m:['.......k.kk.........','.....kkhkhhkk.......','....khhhHHhhhk......','...khhhhhhhhhhk.....','...khkSSSSSSkhk.....','...khsskssksshk.....','...khssssssssk......','....kssSSSssk.......','...kskkfFffkksk.....','...kssfffdfffsk.....','....kkffffffkk......','....kffdfffffk......','....kSsk..kSsk......','...kSSsk..ksSSk.....','...kkkkk..kkkkk.....'],face:[4,7],eye:5,leg:12}};
 function cavePal(F,nb){const sh=c=>c;   // like the avatars, the figures are not darkened at dusk
-  return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2])};}
+  return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2]),r:sh('#d9483b')};}
 function caveFig(st,t,nb){const F=st.F,P=cavePal(F,nb),A=CV_ART[F.k],sit=st.act==='sit',x=st.x,y=st.y;
   if(st.act==='sleep'){caveLying(st,t,P);return;}
   const rows=sit?A.m.slice(0,A.leg):A.m,top=y-rows.length+(sit?3:0),left=x-10,face=st.face||1;
@@ -21028,7 +21028,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797034246"></script>
+<script src="config.js?v=1797034388"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21193,7 +21193,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '12.12. 01:10';
+  const BUILD = '12.12. 01:13';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22036,7 +22036,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 01:10';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 01:13';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

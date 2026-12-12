@@ -1882,3 +1882,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   new, no copy): a mane of hair and beard round a small face with a heavy brow, bare arms, a spotted hide wrap, bent legs,
   bare feet; Arn a leopard-spotted hide and a bigger club, Bela long hair and a rose hide, Kiko small and green. Walking bobs
   the body and lifts a foot. Asleep: the same sprite on its back under a rounded fur mound.
+- 01:15 Sisi: "Frau sieht weird aus": Bela redrawn: a soft face without ink lines round it, long wavy hair, a bead necklace, slimmer.
