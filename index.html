@@ -11384,10 +11384,18 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 let lastTap={t:0,x:0,y:0};
-cvs.addEventListener('pointerdown',e=>{
+/* input buffering (Sisi, 13 Dec 2026, gamedev-cheatsheet): a tap while you can't act (sliding down, flung off the seesaw,
+   swinging on the liana) is kept for a moment and carried out as soon as you can, instead of getting lost. Only the last tap
+   counts, in the same place, and for a few seconds at most. */
+let tapBuf=null;
+const tapBusy=()=>!!(slide||fling||(scene==='house'&&hroom===4&&typeof wdSw!=='undefined'&&wdSw));
+function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
+window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
+cvs.addEventListener('pointerdown',e=>gardenDown(e));
+function gardenDown(e){
   if(voy)return;
+  if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
-  if(slide||fling)return;
   if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -11395,7 +11403,7 @@ cvs.addEventListener('pointerdown',e=>{
   if(wsSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);
     if(onSeesaw(lx0,ly0)){wsPush();return;}if(!pp0){wsStandUp({x:lx0,y:ly0});return;}}   // a tap on a friend still opens their menu
   if(mySeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;const pp0=peerAt(lx0,ly0);if(!pp0){if(onSwing(lx0,ly0)){pump(.9);return;}leaveSwing({x:lx0,y:ly0});return;}}
-  {const now=performance.now(),dbl=now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=dbl;}
+  {const now=performance.now(),dbl=!e.buffered&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap={t:dbl?0:now,x:e.clientX,y:e.clientY};av.run=dbl;}
   if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();
   if(scene==='house'){housePointer(e.clientX/S-RX,e.clientY/S-RY);return;}
   if(scene==='island'){islePointer(e.clientX/S-IX,e.clientY/S-IY);return;}
@@ -11439,7 +11447,7 @@ cvs.addEventListener('pointerdown',e=>{
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
       if(!blocked(tx,ty)){startHop(tx,ty);return;}}
     av.target={x:tx,y:ty};}
-});
+}
 
 function besideTarget(p){if(p.bed){const [bx,by]=posOf(p);return {x:bx,y:by+BED_H/2+7,plant:p};}const [px,py]=posOf(p),s=Math.min(scaleOf(p),1.6),side=px<120?1:-1;return {x:px+side*(10+6*s),y:py+3,plant:p};}
 
@@ -17200,9 +17208,16 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   R(x-8,y-11,16,11,'#2a2430');R(x-7,y-10,14,9,'#8a5a36');R(x-7,y-10,14,1,'#8a5a36');R(x-7,y-6,14,1,'#6b4430');R(x-7,y-3,14,1,'#6b4430');R(x-3,y-10,1,9,'#6b4430');R(x+2,y-10,1,9,'#6b4430');
   if(winterOn())vgSnow(x-7,y-11,14,true);
 }
-function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VBUSH.y,d:()=>drawVegBush(t)},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
-  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
+  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
+  vgFlyItems().forEach(o=>L.push(o));return L;}
+/* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
+let vgFly=[];
+function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
+  return vgFly.map(f=>{const k=(now-f.t)/f.d,x=Math.round(f.x+(VCRATE.x-f.x)*k),y=Math.round(f.y+(VCRATE.y-6-f.y)*k-Math.sin(Math.PI*k)*f.h);
+    return {y:999,d:()=>sqDrawK(-.9*(1-k),x,y,20,20,()=>vegArt((a,b,c)=>R(a,b,1,1,c),f.c,x,y))};});}   // stretched in flight, less as it comes down
+
 // the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
 function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
   R(x,y-12,1,12,'#6b4430');   // the pole
@@ -17251,7 +17266,7 @@ function vegTap(x,y){
   return true;}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const [cx,cy]=VPLOTS[i];vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
@@ -17259,7 +17274,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -17275,14 +17290,14 @@ function drawVegBush(t){const {x,y}=VBUSH,ripe=vgBushRipe(),sn=winterOn();
   if(ripe)[[-3,-6],[1,-7],[4,-5],[-1,-4],[2,-3],[-4,-3],[5,-2]].forEach(([a,b],i)=>{R(x+a,y+b,2,2,i%3===2?'#6a3aa0':'#d9483b');R(x+a,y+b,1,1,i%3===2?'#c9a6e8':'#c96f6f');});
   if(ripe&&!visiting&&Math.floor(t*1.5)%4===0){R(x+7,y-10,1,1,'#f6ead2');R(x+6,y-9,3,1,'#f6ead2');R(x+7,y-8,1,1,'#f6ead2');}}
 function vgPickBush(){const m=vgMine();if(m.d===vgToday()){vgSayAt(VBUSH.x,VBUSH.y,'Fresh berries tomorrow');return;}
-  m.d=vgToday();m.b.berry=(m.b.berry||0)+3;vgSave();
+  m.d=vgToday();m.b.berry=(m.b.berry||0)+3;vgSave();sqHit('vgbush',.9);
   for(let k=0;k<5;k++)spawn({kind:'spark',x:VBUSH.x+(Math.random()*14-7),y:VBUSH.y-8-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   try{Sfx.plop();}catch(e){}vgSayAt(VBUSH.x,VBUSH.y,'+3 Berries');}
 /* ---- fertilizer (Sisi, 8 Dec 2026: "with fertilizer, for extra coins, plants should grow faster"): once per crop, for about
    a third of its seed price, the time it still needs is halved ---- */
 const vgFertCost=v=>Math.max(1,Math.ceil(v.seed/3));
 function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)return false;const v=vegBy(q.c),c=vgFertCost(v),w=wallet();if(w.n<c)return false;
-  const left=q.t+v.ms-vgNow();w.n-=c;saveWallet();q.t=Math.floor(q.t-left/2);q.f=1;vgSave();
+  const left=q.t+v.ms-vgNow();w.n-=c;saveWallet();q.t=Math.floor(q.t-left/2);q.f=1;vgSave();sqHit('vg'+i,.7);
   const [cx,cy]=VPLOTS[i];for(let n=0;n<8;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*4-2),vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSay(i,v.n+', ready in '+vgLeft(q));return true;}
 /* ---- selling from the crate: today's price of each kind comes from the date (the same for everyone), and every one of a
@@ -17362,6 +17377,9 @@ window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.
 window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
+window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;cv.height=60;const keep=X;X=cv.getContext('2d');
+  try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
+    X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
    "The project tracking idea should go everywhere, but I still want to sow single plants and watch them grow." No names,
    no progress you set, no notes, no skills: you pick a seed, it goes into the lawn where you stand (the free spot nearest to
@@ -17419,14 +17437,14 @@ function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x
 function flSow(k){const f=floraBy(k),w=wallet(),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||w.n<f.seed)return false;
   const s=flSpot(m);if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
   w.n-=f.seed;saveWallet();
-  gGo(s[0],s[1]+5,()=>{av.back=true;const q={k,x:s[0],y:s[1],t:flNow(),b:0,w:0};m.p.push(q);flSave();
+  gGo(s[0],s[1]+5,()=>{av.back=true;const q={k,x:s[0],y:s[1],t:flNow(),b:0,w:0};m.p.push(q);flSave();sqHit('fl'+q.x+','+q.y,-1.2);   // the sprout pops up
     for(let n=0;n<6;n++)spawn({kind:'puff',x:s[0]+(Math.random()*12-6),y:s[1]+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
     vgSayAt(s[0],s[1]-8,flName(k)+', grown in '+vgTime(f.ms));});
   return true;}
 function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   if(flProg(q)>=1){vgSayAt(q.x,q.y-24,flName(q.k));return;}
   if(flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
-  const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();flSave();
+  const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();flSave();sqHit('fl'+q.x+','+q.y,.7);
   for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
   try{Sfx.pour(.3);}catch(e){}
   vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
@@ -17434,7 +17452,7 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>drawPlant(o,t)};});}
+function floraItems(t){return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t))};});}
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
@@ -20488,6 +20506,29 @@ function placeMood(){
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
+
+/* squash and stretch (Sisi, 13 Dec 2026, gamedev-cheatsheet): a short springy pop when something lands, sprouts or is hit.
+   Done on the game-pixel grid: the picture is drawn once, then its rows and columns are doubled or dropped (nearest), so no
+   pixel ever gets a second size and nothing is smoothed. sqHit(key,a): a>0 starts squashed (wide and low), a<0 stretched
+   (thin and tall); it rings out in under half a second. sqDraw(key,ax,ay,w,h,fn): fn draws as usual, anchored at its
+   bottom centre (ax,ay); w,h is a box big enough for it. */
+const SQ=new Map(),SQ_LEN=.45;
+const SQ_LOG=[];
+function sqHit(key,a){SQ.set(key,{t:performance.now(),a:a||1});SQ_LOG.push(key);if(SQ_LOG.length>20)SQ_LOG.shift();}
+function sqK(key){const s=SQ.get(key);if(!s)return 0;const e=(performance.now()-s.t)/1000;if(e>SQ_LEN){SQ.delete(key);return 0;}
+  return s.a*Math.exp(-e*7)*Math.cos(e*20);}
+let sqA=null,sqB=null;
+function sqDraw(key,ax,ay,w,h,fn){sqDrawK(sqK(key),ax,ay,w,h,fn);}
+function sqDrawK(k,ax,ay,w,h,fn){if(Math.abs(k)<.04){fn();return;}
+  if(!sqA){sqA=document.createElement('canvas');sqB=document.createElement('canvas');}
+  if(sqA.width<w||sqA.height<h){sqA.width=Math.max(sqA.width,w);sqA.height=Math.max(sqA.height,h);}
+  const a=sqA.getContext('2d'),keep=X,ox=Math.floor(w/2)-ax,oy=h-ay;a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,sqA.width,sqA.height);
+  a.setTransform(1,0,0,1,ox,oy);X=a;try{fn();}finally{X=keep;}
+  const w2=Math.max(1,Math.round(w*(1+.22*k))),h2=Math.max(1,Math.round(h*(1-.22*k)));   // squash: wider and lower; stretch: the other way
+  if(sqB.width<w2||sqB.height<h2){sqB.width=Math.max(sqB.width,w2);sqB.height=Math.max(sqB.height,h2);}
+  const b=sqB.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,sqB.width,sqB.height);b.imageSmoothingEnabled=false;b.drawImage(sqA,0,0,w,h,0,0,w2,h2);
+  X.drawImage(sqB,0,0,w2,h2,ax-Math.floor(w2/2),ay-h2,w2,h2);}
+window.__sq=()=>SQ_LOG.slice();window.__sqHit=(k,a)=>sqHit(k,a);
 /* ================= players' signals and the portal (CrazyGames tips, Sisi 5 Dec 2026) =================
    1. Where new players stop: each new player sends every step of the way once (opened, named, walked, planted...,
       3/10/30 minutes, came back the next day). Only the step, web or portal, phone or computer: no id, no name, nothing
@@ -20741,7 +20782,7 @@ function frame(now){
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
   {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
   {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
-  const dt=Math.min(.05,(now-last)/1000);last=now;const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
+  const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
   update(dt,t);updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
@@ -21213,7 +21254,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797078484"></script>
+<script src="config.js?v=1797117376"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21378,7 +21419,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '12.12. 13:28';
+  const BUILD = '13.12. 00:16';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22221,7 +22262,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 12.12. 13:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 00:16';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

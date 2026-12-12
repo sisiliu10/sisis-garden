@@ -167,9 +167,16 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   R(x-8,y-11,16,11,'#2a2430');R(x-7,y-10,14,9,'#8f5a38');R(x-7,y-10,14,1,'#a8714a');R(x-7,y-6,14,1,'#6a3f27');R(x-7,y-3,14,1,'#6a3f27');R(x-3,y-10,1,9,'#6a3f27');R(x+2,y-10,1,9,'#6a3f27');
   if(winterOn())vgSnow(x-7,y-11,14,true);
 }
-function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>drawVegCrate(t)},{y:VBUSH.y,d:()=>drawVegBush(t)},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
-  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>drawVegCrop(i,q,t)});});return L;}
+  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
+  vgFlyItems().forEach(o=>L.push(o));return L;}
+/* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
+let vgFly=[];
+function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
+  return vgFly.map(f=>{const k=(now-f.t)/f.d,x=Math.round(f.x+(VCRATE.x-f.x)*k),y=Math.round(f.y+(VCRATE.y-6-f.y)*k-Math.sin(Math.PI*k)*f.h);
+    return {y:999,d:()=>sqDrawK(-.9*(1-k),x,y,20,20,()=>vegArt((a,b,c)=>R(a,b,1,1,c),f.c,x,y))};});}   // stretched in flight, less as it comes down
+
 // the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
 function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
   R(x,y-12,1,12,'#6b4430');   // the pole
@@ -218,7 +225,7 @@ function vegTap(x,y){
   return true;}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const [cx,cy]=VPLOTS[i];vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
@@ -226,7 +233,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -242,14 +249,14 @@ function drawVegBush(t){const {x,y}=VBUSH,ripe=vgBushRipe(),sn=winterOn();
   if(ripe)[[-3,-6],[1,-7],[4,-5],[-1,-4],[2,-3],[-4,-3],[5,-2]].forEach(([a,b],i)=>{R(x+a,y+b,2,2,i%3===2?'#5a3a9a':'#d9483b');R(x+a,y+b,1,1,i%3===2?'#8a6ad0':'#ff8a8a');});
   if(ripe&&!visiting&&Math.floor(t*1.5)%4===0){R(x+7,y-10,1,1,'#fff6c8');R(x+6,y-9,3,1,'#fff6c8');R(x+7,y-8,1,1,'#fff6c8');}}
 function vgPickBush(){const m=vgMine();if(m.d===vgToday()){vgSayAt(VBUSH.x,VBUSH.y,'Fresh berries tomorrow');return;}
-  m.d=vgToday();m.b.berry=(m.b.berry||0)+3;vgSave();
+  m.d=vgToday();m.b.berry=(m.b.berry||0)+3;vgSave();sqHit('vgbush',.9);
   for(let k=0;k<5;k++)spawn({kind:'spark',x:VBUSH.x+(Math.random()*14-7),y:VBUSH.y-8-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   try{Sfx.plop();}catch(e){}vgSayAt(VBUSH.x,VBUSH.y,'+3 Berries');}
 /* ---- fertilizer (Sisi, 8 Dec 2026: "with fertilizer, for extra coins, plants should grow faster"): once per crop, for about
    a third of its seed price, the time it still needs is halved ---- */
 const vgFertCost=v=>Math.max(1,Math.ceil(v.seed/3));
 function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)return false;const v=vegBy(q.c),c=vgFertCost(v),w=wallet();if(w.n<c)return false;
-  const left=q.t+v.ms-vgNow();w.n-=c;saveWallet();q.t=Math.floor(q.t-left/2);q.f=1;vgSave();
+  const left=q.t+v.ms-vgNow();w.n-=c;saveWallet();q.t=Math.floor(q.t-left/2);q.f=1;vgSave();sqHit('vg'+i,.7);
   const [cx,cy]=VPLOTS[i];for(let n=0;n<8;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*4-2),vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSay(i,v.n+', ready in '+vgLeft(q));return true;}
 /* ---- selling from the crate: today's price of each kind comes from the date (the same for everyone), and every one of a
@@ -329,3 +336,6 @@ window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.
 window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
+window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;cv.height=60;const keep=X;X=cv.getContext('2d');
+  try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
+    X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};

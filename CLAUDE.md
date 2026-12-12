@@ -281,6 +281,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - Every thought experiment ends with `gxSayEnd(key, text)`: two highlighted cards, “Quintessence” (one
   strong sentence) and “Context” (thinker, year, era on a small timeline, short context). A new
   experiment needs its entry in `GX_ESS`.
+- Squash and stretch (Sisi, 13 Dec 2026): `sqHit(key,a)` + `sqDraw(key,ax,ay,w,h,fn)` in `12-juice.js`, pixel-true, under half a
+  second. Taps while busy (slide, fling, liana) are buffered (`tapBuf`, `gardenDown` in `08-garden.js`).
 - Texture filtering on purpose (Sisi, 11 Dec 2026): pixel art nearest, photos linear. `drawImage`/`createPattern` are forced
   nearest in `01-core.js` unless the context has `__photo=true` (booth camera); every `canvas` is `image-rendering: pixelated`
   in CSS, `.photo`/`img.photo` and book-cover <img> stay smooth. New photo canvases: set `__photo` and class `photo`.

@@ -1967,3 +1967,11 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   top left; Arn a leopard hide with spots in a regular grid, beard with a mouth, club; Bela a fawn hide with a stitched hem
   and beads; Kiko a leaf skirt. Palette chars w, p, m, y in `cavePal`.
 - Asleep under one fawn hide with a tufted edge and stitching at the foot. Name tags only while one of them speaks. Vera: ship.
+
+## 13 Dec 2026: squash and stretch, taps are remembered
+- Sisi picked two ideas from gamedev-cheatsheet. Squash and stretch: `sqHit`/`sqDraw`/`sqDrawK` in `12-juice.js`, pixel-true
+  (the picture is drawn once, rows and columns doubled or dropped, nearest; never a smooth scale). A sown plant or vegetable
+  pops up, watering and fertilizer give a small squash, the berry bush bounces when picked, a harvested crop hops in an arc
+  into the crate (`vgFly`) and the crate squashes when it lands. `__sq()` lists recent hits for tests.
+- Input buffering: a tap while you can't act (sliding, flung off the seesaw, on the liana) is kept (`tapBuf` in
+  `08-garden.js`, the canvas tap handler is now `gardenDown`) and carried out when you can, same place, up to 6 s.

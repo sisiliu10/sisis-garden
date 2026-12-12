@@ -150,3 +150,26 @@ function placeMood(){
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
   if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
+
+/* squash and stretch (Sisi, 13 Dec 2026, gamedev-cheatsheet): a short springy pop when something lands, sprouts or is hit.
+   Done on the game-pixel grid: the picture is drawn once, then its rows and columns are doubled or dropped (nearest), so no
+   pixel ever gets a second size and nothing is smoothed. sqHit(key,a): a>0 starts squashed (wide and low), a<0 stretched
+   (thin and tall); it rings out in under half a second. sqDraw(key,ax,ay,w,h,fn): fn draws as usual, anchored at its
+   bottom centre (ax,ay); w,h is a box big enough for it. */
+const SQ=new Map(),SQ_LEN=.45;
+const SQ_LOG=[];
+function sqHit(key,a){SQ.set(key,{t:performance.now(),a:a||1});SQ_LOG.push(key);if(SQ_LOG.length>20)SQ_LOG.shift();}
+function sqK(key){const s=SQ.get(key);if(!s)return 0;const e=(performance.now()-s.t)/1000;if(e>SQ_LEN){SQ.delete(key);return 0;}
+  return s.a*Math.exp(-e*7)*Math.cos(e*20);}
+let sqA=null,sqB=null;
+function sqDraw(key,ax,ay,w,h,fn){sqDrawK(sqK(key),ax,ay,w,h,fn);}
+function sqDrawK(k,ax,ay,w,h,fn){if(Math.abs(k)<.04){fn();return;}
+  if(!sqA){sqA=document.createElement('canvas');sqB=document.createElement('canvas');}
+  if(sqA.width<w||sqA.height<h){sqA.width=Math.max(sqA.width,w);sqA.height=Math.max(sqA.height,h);}
+  const a=sqA.getContext('2d'),keep=X,ox=Math.floor(w/2)-ax,oy=h-ay;a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,sqA.width,sqA.height);
+  a.setTransform(1,0,0,1,ox,oy);X=a;try{fn();}finally{X=keep;}
+  const w2=Math.max(1,Math.round(w*(1+.22*k))),h2=Math.max(1,Math.round(h*(1-.22*k)));   // squash: wider and lower; stretch: the other way
+  if(sqB.width<w2||sqB.height<h2){sqB.width=Math.max(sqB.width,w2);sqB.height=Math.max(sqB.height,h2);}
+  const b=sqB.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,sqB.width,sqB.height);b.imageSmoothingEnabled=false;b.drawImage(sqA,0,0,w,h,0,0,w2,h2);
+  X.drawImage(sqB,0,0,w2,h2,ax-Math.floor(w2/2),ay-h2,w2,h2);}
+window.__sq=()=>SQ_LOG.slice();window.__sqHit=(k,a)=>sqHit(k,a);

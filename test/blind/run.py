@@ -22,7 +22,7 @@ TOUCHES = {
     "10-play": ["seesaw", "toys"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall"], "10-twofold": ["twofold"],
     "07-worldmap": ["map+island"], "07-world": ["map+island", "island"], "07-thought": ["island"], "07-group": ["island"],
     "08-garden": ["sow+water", "visitors"], "10-flora": ["sow+water", "visitor read-only"], "08-friendbook": ["visitors", "chat+panels"],
-    "09-sound": ["music"], "12-juice": ["music"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
+    "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
     "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather", "pool ice"], "13-loop": ["zoom", "chat+panels", "town", "pool ice"],
     "solo.js": ["portal", "gate"], "bridge.js": ["old copy", "other device", "db check", "signals", "sign in"],
