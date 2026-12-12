@@ -1940,3 +1940,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   `02-draw.js`), wild hair tufts, Arn's beard and club, Bela's beads and basket, Kiko child-sized like Pia.
 - Sleeping: the furs are body-length with a fold and spots on the hem (Vera: no "cookies", no accidental faces), same hide colour.
 - Sit stops moved in front of the logs, Kiko's play stop clear of the lean-to, Arn a little further from the fire. Vera: ship.
+
+## 12 Dec 2026 (later): Neanderthals back to the shaggy style, drawn on purpose
+- Sisi: "Der Stil davor war schon besser, nur nochmal etwas mehr intentional". The avatar-based version is gone again; the
+  shaggy sprites (`CV_ART`) are redrawn: the game's eyes (2x2, white glint), blush and mouth like the residents, light from the
+  top left; Arn a leopard hide with spots in a regular grid, beard with a mouth, club; Bela a fawn hide with a stitched hem
+  and beads; Kiko a leaf skirt. Palette chars w, p, m, y in `cavePal`.
+- Asleep under one fawn hide with a tufted edge and stitching at the foot. Name tags only while one of them speaks. Vera: ship.

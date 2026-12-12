@@ -6,10 +6,10 @@
 const CV_FIRE={x:420,y:160},CV_HUT={x:456,y:140},CV_SP=13;   // in the open upper meadow, clear of the trees
 const CV_LOGS=[[400,168],[440,170],[420,180]];
 const CV_FAM=[
-  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#6b4430','#a06c48','#3b2a22'],sleep:[374,188],
+  {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#eeb46a','#6b4430'],sleep:[374,188],
    way:[[396,176,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
    lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
-  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c96f6f','#e9b9a9','#6b4430'],sleep:[456,180],
+  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[456,180],
    way:[[440,177,34,'sit'],[250,122,26,'pick'],[270,180,26,'pick'],[360,192,10,'stand']],
    lines:['Bela holds up a berry. "Red one. Good."','Bela hums something very old.','"You. Garden. Grow things?" Bela looks impressed.','Bela shows you a flint, sharp as glass.','Bela smells the air. "Snow soon."']},
   {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[420,192],
@@ -34,50 +34,45 @@ function caveAll(){return CV_FAM.map(caveAt);}
 /* the cavefolk (Sisi, 12 Dec 2026, inspiration: pixel cavemen with a big shaggy mane): a mane of hair and beard round a
    small face, a heavy brow, bare arms, a spotted hide wrap, bent legs and bare feet. 20 wide. Per person: the rows of the
    face (seen from behind they turn to hair), the eye row (shut when asleep) and the first leg row (lifted while walking). */
-const CV_ART={arn:{m:['.......k.kk..k......','.....kkhkhhkkhkk....','....khhhhHHhhhhhk...','...khhHhhhhhhhhhhk..','..khhhhhhhhhhhhhhhk.','..khhkSSSSSSSSkhhhk.','..khhsskssssksshhhk.','..khhsssssSssssshhk.','..khhhssSSSSsshhhhk.','.khhhhhhkkkkhhhhhhhk','.khhhhhhhhhhhhhhhhhk','kshhhhhhhhhhhhhhhhsk','ksshhhhhhhhhhhhhhssk','kSsskhhhhhhhhhhksssk','kSsskfFffdfffFfksssk','.kssfFfdffffdffkSsk.','.kSskffffffdfffkssk.','..kskfdffffffdfkkk..','..kkkffffdffffffk...','....kffffffffffk....','....kdffkkkkfffk....','....kSsk....kSsk....','...kSssk....kssSk...','...kSsk......kssk...','..kSSsk......ksSSk..','..kkkkk......kkkkk..'],face:[5,8],eye:6,leg:21},
-  bela:{m:['.......kkkkk........','.....kkhhHhhkk......','....khhHhhhhhhk.....','...khhhhhhhhhhhk....','...khhhSSSSShhhk....','...khhSsssssShhk....','...khhsksssksshhk...','...khhsssssssShhk...','...khhssSSSsshhhk...','...khhhSsssShhhhk...','..khhhhhSssShhhhhk..','..khhhsrFrFrshhhhk..','.kshhhssssssshhhsk..','.kssskfFfffffkksssk.','.kSsskffdfffdfkkSsk.','..kskffffffffffkksk.','..kkkffdffffdfffkk..','....kfffffffffffk...','....kffdfffffdffk...','....kkfffffffffkk...','.....kSsk...kSsk....','.....kssk...kssk....','....kSssk...kssSk...','....kkkkk...kkkkk...'],face:[4,11],eye:6,leg:20},   // Sisi, 12 Dec: "looks weird": a soft face, long hair, a bead necklace
-  kiko:{m:['.......k.kk.........','.....kkhkhhkk.......','....khhhHHhhhk......','...khhhhhhhhhhk.....','...khkSSSSSSkhk.....','...khsskssksshk.....','...khssssssssk......','....kssSSSssk.......','...kskkfFffkksk.....','...kssfffdfffsk.....','....kkffffffkk......','....kffdfffffk......','....kSsk..kSsk......','...kSSsk..ksSSk.....','...kkkkk..kkkkk.....'],face:[4,7],eye:5,leg:12}};
+// Sisi, 12 Dec 2026: the shaggy style stays, drawn more on purpose: the game's own eyes (white glint) and blush, a mouth,
+// light from the top left, a leopard hide with spots in a regular pattern for Arn, a fawn hide with a stitched hem and a bead
+// necklace for Bela, a leaf skirt for Kiko. w white, p blush, m mouth, y stitching.
+const CV_ART={arn:{m:['......kk.kk.kk......','....kkHHkHHkHHkk....','...kHHhhHhhhHhhhk...','..khHhhhhhhhhhhhhk..','.khHhhhhhhhhhhhhhhk.','.khhhsssssssssshhhk.','.khhhswksssswkshhhk.','.khhhskksSSskkshhhk.','.khhhppsssssspphhhk.','.khhhhhhsmmshhhhhhk.','.khhhhhhHhhhhHhhhhk.','ksskhhhhhhhhhhhhkssk','kssskhhhhhhhhhhksssk','kssskFFkhhhhkffksssk','kssskFfFkkkkffdkSssk','kssskFdfffdfffdkSssk','.kSskFfffffffffkSsk.','..kkkFffdfffdfdkkk..','....kFfffffffffk....','....kFdfffdfffdk....','.....kfk.kfk.kfk....','.....kssk..kssk.....','.....kSsk..kSsk.....','....kSssk..kssSk....','....kkkkk..kkkkk....'],face:[5,9],eye:6,leg:21},
+  bela:{m:['.......kkkkkk.......','.....kkHHhhhhkk.....','....kHHhhhhhhhhk....','...kHhhhhhhhhhhhk...','...khhhhhhhhhhhhk...','...khhhsssssssshk...','...khswksssswkshk...','...khskksssskkshk...','...khppsssssspphk...','..khhssssmmsssshhk..','..khhhsssssssshhhk..','..khhhkksssskkhhhk..','.kshhkryryryrykhhsk.','.kshhkFFffffffkhhsk.','ksskhkFfffffddkhkssk','ksskkfffffffddfkkssk','.ksskfffffffffdkssk.','..kkkfffffffffdkkk..','....kffffffffddk....','...kfffffffffdddk...','...kyfyfyfyfyfyfk...','...kkkkkkkkkkkkkk...','.....kssk..kssk.....','....kSssk..kssSk....','....kkkkk..kkkkk....'],face:[5,10],eye:6,leg:22},
+  kiko:{m:['.......k.kk.k.......','.....kkHkHHkHkk.....','....kHhhhhhhhhhk....','....khhhhhhhhhhk....','....khsssssssshk....','....khswksswkshk....','....khskksskkshk....','.....kpssmmsspk.....','.....kksssssskk.....','...ksskssSSsskssk...','...ksskFfFfFfkssk...','...kkkfFfdfFfdkkk...','....kfkfkfkfkfk.....','.....kssk..kssk.....','....kSssk..kssSk....','....kkkkk..kkkkk....'],face:[4,7],eye:5,leg:13}};
 function cavePal(F,nb){const sh=c=>c;   // like the avatars, the figures are not darkened at dusk
-  return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2]),r:sh('#d9483b')};}
-/* the cavefolk drawn like everyone else (Sisi, 12 Dec 2026: "the cave people look odd"): the game's own avatar figure, so they
-   have the same head, proportions and walk as the residents and the players, dressed for the stone age: a fur, bare feet,
-   wild long hair; Arn with a full beard and a club, Bela with a bead necklace and a basket, Kiko a child (clipped legs, like Pia). */
-const CV_LOOK={arn:{skin:'#cf9670',hair:'long',hairColor:'#3b2a22',coat:'fur',top:'#8a5a36',shirt:'',bottom:'shorts',bottomColor:'#8a5a36',feet:'bare'},
-  bela:{skin:'#eab892',hair:'long',hairColor:'#a06c48',coat:'fur',top:'#8a5a36',shirt:'',bottom:'shorts',bottomColor:'#8a5a36',feet:'bare'},
-  kiko:{skin:'#cf9670',hair:'short',hairColor:'#3b2a22',coat:'fur',top:'#8a5a36',shirt:'',bottom:'shorts',bottomColor:'#8a5a36',feet:'bare'}};
-function caveFig(st,t,nb){const F=st.F,look=CV_LOOK[F.k],x=st.x,y=st.y,c=X,sit=st.act==='sit';
-  if(st.act==='sleep'){caveLying(st,t,cavePal(F,nb));return;}
-  const fr=st.walk?[1,0,2,0][Math.floor(t*8+x)%4]:0,bob=st.act==='play'?Math.round(Math.abs(Math.sin(t*6+x))*2):0,bl=st.act==='doze'||((t+x)%4)<.12;
-  const o={frame:fr,back:!!st.back,blink:bl,t,raw:true,sit,shadow:!st.noShadow},yy=y-bob;
-  if(F.kid){c.save();c.beginPath();c.rect(x-12,yy-5,24,8);c.clip();drawAvatar(c,x,yy,look,o);c.restore();
-    c.save();c.beginPath();c.rect(x-12,yy-44,24,39);c.clip();drawAvatar(c,x,yy+4,look,Object.assign({},o,{shadow:false}));c.restore();}
-  else drawAvatar(c,x,yy,look,o);
-  const ox=x-7,oy=(F.kid?yy+4:yy)-25,hc=look.hairColor,K='#2a2430',r=(a,b,w,h,col)=>R(ox+a,oy+b,w,h,col);
-  // wild hair: tufts sticking out over the ears and on top
-  r(4,-1,2,1,K);r(8,-1,2,1,K);r(4,0,2,1,hc);r(8,0,2,1,hc);r(6,-1,1,1,hc);
-  if(!F.kid&&!sit)[[4,17],[9,18],[6,20],[10,21],[3,21]].forEach(([a,b])=>r(a,b,1,1,'#5e2c14'));   // spots on the hide
-  if(!st.back){
-    if(F.beard){r(2,9,10,5,K);r(3,9,8,4,hc);r(4,13,6,1,hc);r(5,14,4,1,K);r(6,10,2,1,'#a06c48');}   // a full beard round the mouth
-    if(F.k==='bela'){[3,5,7,9].forEach((bx,i)=>r(bx+1,13,1,1,i%2?'#f6ead2':'#d9483b'));}   // a bead necklace
-  }
+  return {k:sh('#2a2430'),h:sh(F.hair),H:sh(F.hairL),s:sh('#cf9670'),S:sh('#a06c48'),f:sh(F.fur[0]),F:sh(F.fur[1]),d:sh(F.fur[2]),r:sh('#d9483b'),w:'#fffdf7',p:'#f5a0ac',m:'#c75b6c',y:'#f6ead2'};}
+function caveFig(st,t,nb){const F=st.F,P=cavePal(F,nb),A=CV_ART[F.k],sit=st.act==='sit',x=st.x,y=st.y;
+  if(st.act==='sleep'){caveLying(st,t,P);return;}
+  const rows=sit?A.m.slice(0,A.leg):A.m,top=y-rows.length+(sit?3:0),left=x-10,face=st.face||1;
+  const fr=st.walk?Math.floor(t*7+x)%2:0,bob=st.act==='play'?Math.round(Math.abs(Math.sin(t*6+x))*2):(st.walk&&fr?1:0);
+  if(!st.noShadow){X.globalAlpha=.25;ell(x,y,8,2,'#13240f');X.globalAlpha=1;}
+  rows.forEach((r,j)=>{for(let i=0;i<20;i++){let c=r[i];if(c==='.')continue;
+    if(st.back&&j>=A.face[0]&&j<=A.face[1]&&'sSkwpm'.includes(c)&&i>3&&i<16)c='h';   // seen from behind: all mane
+    if(st.act==='doze'&&j===A.eye&&'kw'.includes(c)&&i>3&&i<16)c='s';   // eyes shut: only the lower line stays   // eyes shut
+    const xi=face<0?19-i:i;let yy=top+j;
+    if(j<A.leg)yy-=bob;else if(st.walk&&((fr===1&&xi<10)||(fr===0&&xi>=10)))yy-=1;   // the body bobs, one foot lifts
+    R(left+xi,yy,1,1,P[c]);}});
+  if(sit){const ly=top+rows.length;R(left+4,ly-1,12,2,P.k);R(left+5,ly-1,4,1,P.s);R(left+11,ly-1,4,1,P.s);}   // folded legs, knees forward
   if(st.noProps)return;
-  if(F.k==='arn'){const cx=ox+15,cy=oy+14;   // the club in his hand: a handle and a knotted head
-    R(cx,cy-6,3,11,K);R(cx+1,cy-5,1,9,'#8a5a36');R(cx-1,cy-13,5,8,K);R(cx,cy-12,3,6,'#a06c48');R(cx,cy-12,1,1,'#dfa868');R(cx+2,cy-9,1,1,'#5a3420');}
-  if(F.k==='bela'&&!sit){const bx=ox+12,by=oy+15;   // a woven basket with red berries
-    R(bx,by,7,5,K);R(bx+1,by+1,5,3,'#dfa868');R(bx+1,by+2,5,1,'#c69f72');R(bx+1,by,2,1,'#e8506c');R(bx+4,by,2,1,'#d9483b');}
+  // what they hold
+  const hx=face>0?left+15:left,hy=top-bob+12;
+  if(F.k==='arn'){const cx=face>0?left+19:left-2,cy=top-bob+15;   // the club in his hand: a handle and a big knotted head
+    R(cx,cy-9,3,13,P.k);R(cx+1,cy-8,1,11,'#8a5a36');R(cx-2,cy-17,7,9,P.k);R(cx-1,cy-16,5,7,'#a06c48');R(cx-1,cy-16,2,1,'#dfa868');R(cx+2,cy-12,1,1,'#5a3420');R(cx,cy-14,1,1,'#5a3420');}
+  if(F.k==='bela'){const bx=face>0?left+17:left-5,by=top-bob+15;   // a woven basket full of red berries
+    R(bx+1,by-3,6,1,P.k);R(bx,by-2,1,2,P.k);R(bx+7,by-2,1,2,P.k);R(bx,by,8,6,P.k);R(bx+1,by+1,6,4,'#dfa868');R(bx+1,by+2,6,1,'#c69f72');R(bx+1,by+4,6,1,'#c69f72');
+    R(bx+1,by-1,2,2,'#e8506c');R(bx+3,by-1,2,1,'#d9483b');R(bx+5,by-1,2,2,'#e8506c');R(bx+2,by-1,1,1,'#f4a7b9');}
 }
-window.__cavePreview=()=>{const cv=document.createElement('canvas');cv.width=90;cv.height=36;const keep=X;X=cv.getContext('2d');
-  try{CV_FAM.forEach((F,i)=>caveFig({F,x:14+i*30,y:33,act:'stand'},0,0));}finally{X=keep;}return cv.toDataURL();};
 // asleep: lying on the ground under a fur, head towards the fire, eyes shut, a little z rising
 // asleep (Sisi, 11 Dec 2026: "why do they look so weird lying down"): the same figure as by day, laid on its back with the
 // head towards the fire, eyes shut, a fur pulled up to the chin. The standing figure is painted once into a little canvas and
 // turned by a quarter, so every pixel stays on the grid.
 const caveSleepC={};
-function caveSleepCv(F,P){if(caveSleepC[F.k])return caveSleepC[F.k];const h=F.kid?24:30,cv=document.createElement('canvas');
+function caveSleepCv(F,P){if(caveSleepC[F.k])return caveSleepC[F.k];const h=CV_ART[F.k].m.length+1,cv=document.createElement('canvas');
   cv.width=24;cv.height=h;const cx=cv.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;
-  try{X=cx;caveFig({F,x:12,y:h-2,act:'doze',face:1,noShadow:true,noProps:true},0,0);}finally{X=keep;}
+  try{X=cx;caveFig({F,x:12,y:h-1,act:'doze',face:1,noShadow:true,noProps:true},0,0);}finally{X=keep;}
   return caveSleepC[F.k]={cv,h};}
-function caveLying(st,t,P){P=Object.assign({},P,{f:FUR.base,F:FUR.mid,d:FUR.dark});   // the fur is the same hide they wear by day
+function caveLying(st,t,P){P=Object.assign({},P,{f:'#c69f72',F:'#d9c4a3',d:'#8a5a36'});   // one soft fawn hide to sleep under
   const F=st.F,{cv,h}=caveSleepCv(F,P),x=st.x,y=st.y,toR=st.face>0,len=h;
   X.globalAlpha=.25;ell(x,y+1,(len>>1)+2,3,'#13240f');X.globalAlpha=1;
   X.save();X.translate(x,y-5);X.rotate(toR?Math.PI/2:-Math.PI/2);X.drawImage(cv,-12,-(h>>1));X.restore();   // head towards the fire
@@ -85,8 +80,9 @@ function caveLying(st,t,P){P=Object.assign({},P,{f:FUR.base,F:FUR.mid,d:FUR.dark
   const head=F.kid?10:11,bx0=toR?x-(len>>1)-1:x-(len>>1)+head,bx1=toR?x+(len>>1)-head+1:x+(len>>1)+1;
   const half=F.kid?5:6,n=bx1-bx0;for(let i=bx0;i<bx1;i++){const e=Math.min(i-bx0,bx1-1-i),cut=e===0?2:e===1?1:0,tp=y-5-half+cut,bt=y-5+half-cut;   // a straight-sided fur, as long as the body, corners rounded
     R(i,tp,1,bt-tp+1,P.k);if(e>0){R(i,tp+1,1,bt-tp-1,P.f);R(i,tp+1,1,1,P.F);}}
-  // a fold across the middle and two spots, all from the hide's own ramp (Vera: not cookie chips)
-  const mid=bx0+(n>>1);for(let j=-2;j<=2;j++)R(mid+(Math.abs(j)>1?1:0),y-5+j,1,1,P.F);R(bx0+3,y-5+half-1,2,1,P.d);R(bx1-5,y-5+half-1,2,1,P.d);   // spots low on the hem, never a face   // the fur covers the whole body, arms too
+  // a shaggy fringe along the long edge and the stitched hem at the foot, like Bela's dress (Vera: not a loaf)
+  for(let i=bx0+2;i<bx1-2;i+=2){R(i,y-5+half,1,1,P.d);R(i,y-4+half,1,1,P.k);}   // tufts hang over the edge
+  const ft=toR?bx0+2:bx1-3;for(let j=-half+3;j<=half-3;j+=2)R(ft,y-5+j,1,1,'#f6ead2');
      // the fur's turned-down edge under the chin
   // one Z at a time, beside and above the head, drifting up (Vera)
   const hx=toR?x+(len>>1)-5:x-(len>>1)+5,turn=Math.floor(t/1.6)%3,me=CV_FAM.indexOf(F);
@@ -146,7 +142,7 @@ function caveBubbles(items){const now=performance.now(),slot=Math.floor(townNow(
   let best=null;all.forEach(st=>{const s=caveSays[st.F.k];if(s&&s.until>now&&(!best||s.at>best.s.at))best={st,s};});
   let st=best&&best.st,t=best&&best.s.t;if(!st){const q=all[slot%3];if(q.act!=='sleep'&&townNow()%50<4){st=q;t=q.F.lines[slot%q.F.lines.length];}}
   if(st&&t)items.push({id:'cave-'+st.F.k,x:st.x,y:st.y-(st.F.kid?-10:0),t,lift:7});}
-function caveTags(){const now=performance.now();return caveAll().filter(st=>st.act!=='sleep'&&Math.hypot(st.x-av.x,st.y-av.y)<52||(caveSays[st.F.k]&&caveSays[st.F.k].until>now))
+function caveTags(){const now=performance.now();return caveAll().filter(st=>caveSays[st.F.k]&&caveSays[st.F.k].until>now)   // only whoever is speaking (Vera: tags hid the others)
   .map(st=>({id:'cave-'+st.F.k,name:st.F.n,x:st.x,y:st.y-(st.F.kid?-10:0)}));}
 window.__cave=()=>caveAll().map(st=>({k:st.F.k,x:st.x,y:st.y,act:st.act||'walk',walk:!!st.walk}));
 window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)*S,(RY+st.y-14)*S]:null;};
@@ -193,3 +189,6 @@ window.__elves=()=>elfAll().map(e=>({k:e.k,x:e.x,y:e.y}));
 window.__elvesOut=on=>{townOff=0;if(on===undefined)return elfOut();for(let k=0;k<400;k++){if(elfOut()===on)return true;townOff+=TOWN_H;}return false;};
 window.__elfSpot=k=>{const e=elfAll().find(q=>q.k===k);return e?[(RX+e.x)*S,(RY+e.y-8)*S]:null;};
 window.__elfSaid=()=>elfSay&&elfSay.until>performance.now()?elfSay.t:null;
+window.__cavePreview=()=>{const cv=document.createElement('canvas');cv.width=120;cv.height=36;const keep=X;X=cv.getContext('2d');
+  try{CV_FAM.forEach((F,i)=>caveFig({F,x:14+i*26,y:33,act:'stand',face:1},0,0));const r=FOLK.find(f=>f.k==='marta');
+    if(r)drawAvatar(X,100,33,r.look,{raw:true});}finally{X=keep;}return cv.toDataURL();};
