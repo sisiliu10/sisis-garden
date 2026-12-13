@@ -2064,5 +2064,5 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   THANK YOU. No grey buttons; the bonus line is a paper tag. Vera: ship.
 
 ## 13 Dec 2026 (afternoon): login card
-- The envelope on "Check your email" is now plain: one fold, a small heart as the seal (Sisi wanted it minimal; the open envelope with a rising heart was too busy).
+- The envelope on "Check your email" is Sisi's own design (13 Dec, after a sheet of 100 options): cream, maroon edge, a heart as the seal at the fold, little flower sprigs, redrawn on the game grid at 3 px.
 - Fix: a message after the first line (e.g. "the login email did not go out") kept the one-line rule and ran past the card; `codeFlow` drops it now.

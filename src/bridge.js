@@ -1137,11 +1137,11 @@
   let envDone = false;
   function envDraw() {
     if (envDone) return; envDone = true;
-    const M = ['.WWWWWWWWWWWWWWWWWWWW.', 'WkkkkkkkkkkkkkkkkkkkkW', 'WkkksssssssssssssskkkW', 'WksskksssssssssskksskW', 'WksssskksssssskksssskW', 'WksssssskksskksssssskW', 'WkssssssrrkkrrsssssskW', 'WksssssrRrrrrrrssssskW', 'WksssssrrrrrrrrssssskW', 'WkssssssrrrrrrsssssskW', 'WksssssssrrrrssssssskW', 'WkssssssssrrsssssssskW', 'WksssssssssssssssssskW', 'WkkkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWWWW.'];   // a plain envelope, one fold, a heart as the seal (Sisi, 13 Dec 2026: minimal)
-    const C = { W: '#ffffff', H: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf6', g: '#eec27a', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
+    const M = ['..oooooooooooooooooooooooooooo..', '.occcccccccccccccccccccccccccco.', 'oocchhhhllccccccccccccccccccccoo', 'oscllhhcccccccccccccccccccccccso', 'oooccccccccccccccccccccccccccooo', 'ospooccccccccccccccccccccccoopso', 'oscppooccccccccccccccccccooppcso', 'oscccppooccccccccccccccooppcccso', 'oscccccppoocoooccooocooppcccccso', 'oscccccccpporrroorrroppcccccccso', 'oscggcccccorwwrrorrrrrcccccggcso', 'osgggcccccorwrrrrrrrdocccccgggso', 'oscgGcccccorrrrrrrrrdocccccGgcso', 'osccGccccccorrrrrrrdoccccccGccso', 'osccGcccccccorrrrrdocccccccGccso', 'osccffccccsscorrrdocssccccffccso', 'oscfyyfcssccccorroccccsscfyyfcso', 'oscfyyFsccgccccooccccgccsFyyfcso', 'osccfFcGGgggccppppccgggGGcFfccso', 'ossscccccGggccccccccggGcccccssso', 'oossssssssssssssssssssssssssssoo', '.oppppppppppppppppppppppppppppo.', '..oooooooooooooooooooooooooooo..'];   // Sisi's envelope (13 Dec 2026): cream, a heart as the seal, little flowers
+    const C = {'o':  '#7f3a40',  'c':  '#fdf1dc',  'p':  '#f3d2ab',  's':  '#f8e2c4',  'h':  '#ffffff',  'l':  '#fff8ec',  'r':  '#e8656d',  'd':  '#c94f5a',  'w':  '#fbc3c6',  'g':  '#8fb35a',  'G':  '#6e9440',  'F':  '#e07a80',  'f':  '#f6a9a6',  'y':  '#f7d774'}, c = document.createElement('canvas');
     c.width = M[0].length; c.height = M.length; const x = c.getContext('2d');
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i, j, 1, 1); } }));
-    c.style.width = M[0].length * 4 + 'px'; c.style.height = M.length * 4 + 'px'; c.style.imageRendering = 'pixelated'; c.style.display = 'block';
+    c.style.width = M[0].length * 3 + 'px'; c.style.height = M.length * 3 + 'px'; c.style.imageRendering = 'pixelated'; c.style.display = 'block';
     c.style.filter = 'drop-shadow(2px 2px 0 rgba(42,36,48,.25))'; gate.querySelector('.genv').appendChild(c);
   }
   /* ---------- players' signals (Sisi, 5 Dec 2026): through the `play` function, without an account and without any id:
