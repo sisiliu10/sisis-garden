@@ -1137,7 +1137,7 @@
   let envDone = false;
   function envDraw() {
     if (envDone) return; envDone = true;
-    const M = ['........WWW..WWW........', '.......WkkkWWkkkW.......', '......WkHRrkkrrrkW......', '.WWWWWWkRrrrrrrrkWWWWWW.', 'WkkkkkkkrrrrrrrrkkkkkkkW', 'WkkpppppkrrrrrrkpppppkkW', 'WkgkkppppkrrrrkppppkkgkW', 'WkgggkkpppkrrkpppkkgggkW', 'WkgggggkkppkkppkkgggggkW', 'WkgggggggkkppkkgggggggkW', 'WkgggggggggkkgggggggggkW', 'WkgggggkkkkkkkkkkgggggkW', 'WkgggkksssssssssskkgggkW', 'WkgkksssssssssssssskkgkW', 'WkksssssssssssssssssskkW', 'WkkkkkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWWWWWW.'];   // an open envelope with a heart rising out of it (Sisi, 13 Dec 2026)
+    const M = ['.WWWWWWWWWWWWWWWWWWWW.', 'WkkkkkkkkkkkkkkkkkkkkW', 'WkkksssssssssssssskkkW', 'WksskksssssssssskksskW', 'WksssskksssssskksssskW', 'WksssssskksskksssssskW', 'WkssssssrrkkrrsssssskW', 'WksssssrRrrrrrrssssskW', 'WksssssrrrrrrrrssssskW', 'WkssssssrrrrrrsssssskW', 'WksssssssrrrrssssssskW', 'WkssssssssrrsssssssskW', 'WksssssssssssssssssskW', 'WkkkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWWWW.'];   // a plain envelope, one fold, a heart as the seal (Sisi, 13 Dec 2026: minimal)
     const C = { W: '#ffffff', H: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf6', g: '#eec27a', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
     c.width = M[0].length; c.height = M.length; const x = c.getContext('2d');
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i, j, 1, 1); } }));
