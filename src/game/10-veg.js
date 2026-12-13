@@ -249,11 +249,11 @@ function vgFireflies(t){[[150,520],[205,500],[182,560],[230,585],[120,600],[95,5
   const x=Math.round(fx+Math.sin(t*.4+i*1.7)*9),y=Math.round(fy+Math.sin(t*.55+i*2.3)*6),on=(Math.sin(t*1.3+i*2.1)+1)/2;if(on<.35)return;
   if(on>.7){R(x-1,y,3,1,'#ffd23f');R(x,y-1,1,3,'#ffd23f');}R(x,y,1,1,'#fff6c8');if(X===g)nightLight(x,y,on>.7?4:3);});}
 function vgLotSign(P){   /* a small wooden sign on a stake (Sisi, 14 Dec 2026: the paper sign was too big and cut the number) */
-  const c=String(VBED_COST[vgBeds()]),w=c.length*4+7,x=P.x0+(VBW>>1),y=P.y1+2,L=x-(w>>1),OL='#3b2a22';
+  const c=String(VBED_COST[vgBeds()]),w=c.length*4+10,x=P.x0+(VBW>>1),y=P.y1+2,L=x-(w>>1),OL='#3b2a22';   /* two pixels of wood on each side, so the number never touches the frame */
   R(x,y-5,1,6,OL);R(x+1,y-4,1,4,'#6e4632');   /* the stake */
   R(L,y-13,w,9,OL);R(L+1,y-12,w-2,7,'#a06c48');R(L+1,y-12,w-2,1,'#cf9670');R(L+1,y-6,w-2,1,'#8a5a36');
-  R(L+2,y-10,3,3,OL);R(L+3,y-10,1,1,'#ffd23f');R(L+2,y-9,3,1,'#ffd23f');R(L+3,y-8,1,1,'#f2a03a');   /* a coin */
-  pxDigits(L+6,y-9,c);
+  R(L+4,y-10,2,1,OL);R(L+3,y-9,4,3,OL);R(L+4,y-6,2,1,OL);R(L+4,y-9,2,3,'#ffd23f');R(L+4,y-9,1,1,'#f6ead2');R(L+5,y-7,1,1,'#f2a03a');   /* a round coin, not a plus */
+  pxDigits(L+8,y-9,c);
   if(winterOn()){R(L,y-14,w,1,'#ffffff');R(L+1,y-15,w-3,1,'#ffffff');}}
 function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
   [...str].forEach((ch,k)=>{const f=F[ch];if(!f)return;for(let i=0;i<15;i++)if(f[i]==='1')R(x+k*4+i%3,y+Math.floor(i/3)-1,1,1,VEG_K);});}

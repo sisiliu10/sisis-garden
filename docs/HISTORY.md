@@ -313,3 +313,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - User text goes into the DOM with `textContent` or `esc()`, never raw `innerHTML`.
 - Don't send user data to a new external service without asking Sisi first.
 - Permanent deletions of data need Sisi's explicit OK.
+
+## 13-14 Dec 2026: garden scale on phones
+- 13 Dec: the garden on a phone went one whole scale step further out (see more, walk less), only where a game pixel
+  stayed at least 1.25 CSS px. 14 Dec: Sisi found everything too small ("a bit closer to everything"), back to the plain fit.
