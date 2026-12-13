@@ -80,11 +80,11 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_
    (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
-const VBW=64,VBH=31,VBEDS=[{x0:140,y0:458},{x0:140,y0:497},{x0:140,y0:536}],VBED_COST=[0,60,150];
+const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED_COST=[0,60,150];
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
-const VZONE={x0:136,y0:454,x1:228,y1:578},VLANES=[[487,499],[526,538],[565,577]];   // the fence on the path side opens at each lane
-const VGATE={y0:487,y1:499};
-const VCRATE={x:216,y:495},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
+const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
+const VGATE={y0:495,y1:507};
+const VCRATE={x:216,y:500},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now

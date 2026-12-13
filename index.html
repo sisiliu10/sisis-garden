@@ -17300,11 +17300,11 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_
    (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
-const VBW=64,VBH=31,VBEDS=[{x0:140,y0:458},{x0:140,y0:497},{x0:140,y0:536}],VBED_COST=[0,60,150];
+const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED_COST=[0,60,150];
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
-const VZONE={x0:136,y0:454,x1:228,y1:578},VLANES=[[487,499],[526,538],[565,577]];   // the fence on the path side opens at each lane
-const VGATE={y0:487,y1:499};
-const VCRATE={x:216,y:495},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
+const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
+const VGATE={y0:495,y1:507};
+const VCRATE={x:216,y:500},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -17667,7 +17667,7 @@ window.__vgCoins=n=>{const w=wallet();w.n=n;saveWallet();paintCoins();};   // te
    for everyone (from the date): a quick one, a middle one and a big one. Bring what they ask for from your crate and they pay
    more than the crate does; all three in a day pay a bonus. Which of today's you delivered lives in your veg row (o: {d, f}),
    so visitors see the board too, read-only. */
-const ORD_AT={x:96,y:482};
+const ORD_AT={x:78,y:505};   /* clear of the hedge and the path, above the washing line (Sisi, 13 Dec 2026: "arrange it") */
 const ORD_WHO=[
   {k:'marta',n:'Marta',c:'#d9483b',why:['for the bakery','for tomorrow\'s bread','for a soup']},
   {k:'otto',n:'Otto',c:'#4b9bd6',why:['for his stall','for the market','for his neighbours']},
@@ -21736,7 +21736,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797185384"></script>
+<script src="config.js?v=1797185725"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21904,7 +21904,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 19:09';
+  const BUILD = '13.12. 19:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22748,7 +22748,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 19:09';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 19:15';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

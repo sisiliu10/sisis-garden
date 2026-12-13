@@ -90,7 +90,7 @@ login: Supabase. Email: Resend.
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
 - Garden layout (WORLD_H 700): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
-  vegetable garden right, the order board by the path below the hedge, the pond with jetty, grill and bucket at the bottom.
+  vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
 - Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;

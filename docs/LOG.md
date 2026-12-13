@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:30: board and beds arranged
+- Sisi: board and beds "look thrown there". The board (ORD_AT 78, 505) stands free of the hedge and 12 px left of the path,
+  above the washing line. The beds moved 8 px down (y 466 / 505 / 544, lanes and gate with them) so they don't hug the
+  hedge; the crate sits level with the first bed (y 500), bush and scarecrow beside beds two and three.
+
 ## 13 Dec 2026, 19:20: seed packets instead of a list
 - Sisi: the seed menu "looks like a long list, not whimsical, cozy pixel art". Now a shelf of seed packets (3 across on
   phones, 4 on wider screens): paper packet with a flap and dotted tear line, a window in the vegetable's colour with its

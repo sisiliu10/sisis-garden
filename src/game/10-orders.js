@@ -3,7 +3,7 @@
    for everyone (from the date): a quick one, a middle one and a big one. Bring what they ask for from your crate and they pay
    more than the crate does; all three in a day pay a bonus. Which of today's you delivered lives in your veg row (o: {d, f}),
    so visitors see the board too, read-only. */
-const ORD_AT={x:96,y:482};
+const ORD_AT={x:78,y:505};   /* clear of the hedge and the path, above the washing line (Sisi, 13 Dec 2026: "arrange it") */
 const ORD_WHO=[
   {k:'marta',n:'Marta',c:'#d9483b',why:['for the bakery','for tomorrow\'s bread','for a soup']},
   {k:'otto',n:'Otto',c:'#2f78b8',why:['for his stall','for the market','for his neighbours']},
