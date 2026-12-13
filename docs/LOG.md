@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:50: the vegetable beds redrawn
+- Sisi (phone, night): the bottom right "nicht gut durchdacht", the beds "zu ugly" (flat pale frame, long furrow stripes
+  that read like a vent). Now a low raised bed from three quarters: dark wood outline, lit back and side rims, a front
+  plank with grain and two joints, corner posts a pixel above the rim; crumbly soil (seeded crumbs) and one small mound per
+  plot with three seed dimples, so each plot reads on its own. Snow in winter as five lumps on the front plank, not a
+  dashed line. The next bed's lot is a worn patch of grass in its shape with four pegs and the price sign. The crate is a
+  slatted harvest crate (two light slats, corner posts). Positions, hit boxes and plots unchanged. `--quick` ALL PASS.
+
 ## 13 Dec 2026, 19:30: board and beds arranged
 - Sisi: board and beds "look thrown there". The board (ORD_AT 78, 505) stands free of the hedge and 12 px left of the path,
   above the washing line. The beds moved 8 px down (y 466 / 505 / 544, lanes and gate with them) so they don't hug the
