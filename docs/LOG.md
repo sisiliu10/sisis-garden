@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 11:45: order board removed (live)
+- Sisi ("Das mit den ordern bitte komplett raus"): the notice board below the hedge, its card, the daily orders and the
+  +25 bonus are gone (`10-orders.js` deleted, journey "orders" deleted). With it: the "For Otto" seed tags, the crate
+  keeping pieces back ("kept for", "Sell the rest") and the harvest line "for Otto (2 / 3)". The crate sells everything
+  again. Old saves load: the `o` field in veg rows is ignored and dropped on the next save. Garden level only from
+  harvests (the level card shows only "Harvest"); the path branch to the board is gone. `--quick` ALL PASS.
+
 ## 14 Dec 2026, 11:40: closer again on the phone
 - Sisi (night screenshot, iPhone): "a bit closer to everything". The garden's extra step out on phones is gone; it uses the
   same fit as café and forest (iPhone Pro Max: 5 instead of 4 screen pixels per game pixel, ~25% bigger). With whole pixels

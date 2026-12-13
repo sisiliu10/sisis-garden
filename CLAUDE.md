@@ -91,7 +91,7 @@ login: Supabase. Email: Resend.
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
 - Garden layout (WORLD_H 700): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
-  vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
+  vegetable garden right, the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
   Ground (Sisi 14 Dec 2026, "one living world, not objects on green"): `gdGround` in `02-draw.js` paints a cobbled
   square round the fountain, winding paths `GD_PATHS` with branches to every area, a sandpit under the seesaw, one worn
@@ -105,15 +105,15 @@ login: Supabase. Email: Resend.
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
-  from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
-  crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
+  from harvests (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots, crate, `x`),
+  public; visitors only look. Portal: browser only. Vegetables are sold at the crate only.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
-  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
+  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`).
   Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
-- Order board (`10-orders.js`): three orders a day from Marta, Otto, Pia, Leon, same for everyone (from the date), paid
-  more than the crate, all three give a bonus; a cork board card with notes. Not tied to Ida.
+- No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
+  on load. Don't bring daily orders back without Sisi.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them

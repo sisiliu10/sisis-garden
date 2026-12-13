@@ -66,7 +66,6 @@ const GD_PATHS=[
   {w:8,p:[[146,252],[168,240],[186,216],[190,190]]},               /* the square up to the slide */
   {w:8,p:[[120,374],[132,374],[138,374],[145,374]]},               /* across to the pool deck */
   {w:8,p:[[120,374],[106,374],[98,378],[90,386]]},                 /* across to the sandpit */
-  {w:8,p:[[120,514],[96,514]]},                                    /* to the order board */
   {w:8,p:[[120,570],[94,570]]},                                    /* to the washing line */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
