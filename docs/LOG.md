@@ -11,7 +11,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Only `vgDrawBed` and `vgPlant1` in 10-veg.js; bed positions and hit boxes unchanged.
 - Crate (Sisi: "man checkt nicht, dass darin das Gemüse lagert"): wider (26 px, `VCRATE.x` 220), same dark planks, a heap of
   round pieces in the colours of what's inside (one per vegetable, up to ten) over the rim, the count tag on the front.
-  `--quick` ALL PASS. Not pushed: waiting for Sisi's OK.
+- Then Sisi's third picture ("so aussehen lassen", "größer", "schärfer", different vegetables in one bed): one big
+  fenced bed (98 x 67, log posts and two rails back and front, soil in six columns with furrows), one plant per plot
+  (the big `VEG_BED` art), each old bed is now a row of six (plot numbers unchanged, saves keep their crops). Unbuilt rows
+  are worn grass inside the fence with the price sign. Crate (154, 556) and bush (214, 555) moved in front. You tend a
+  plot from in front of the fence. `--quick` ALL PASS. Not pushed: waiting for Sisi's OK.
 
 ## 13 Dec 2026, 23:15: move or put away what you bought
 - Sisi: bought things (André's lanterns, flamingos) can be moved or put away. "+ Add" -> "Move things": white arrows mark

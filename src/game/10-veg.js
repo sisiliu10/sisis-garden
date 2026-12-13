@@ -80,18 +80,22 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_
    (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
-const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED_COST=[0,60,150];
-const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
-const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
+/* 13 Dec 2026, night (Sisi's reference picture: "so aussehen lassen", "größer", "unterschiedliche Arten in einem Beet"): ONE
+   big fenced vegetable bed, six columns across, one plant per plot; each "bed" you own or build is now one row of six (same
+   plot numbers as before, so saved gardens keep their crops). The crate and the berry bush stand in front of it. */
+const VGX=132,VBW=98,VBH=20,VBEDS=[{x0:VGX,y0:468},{x0:VGX,y0:488},{x0:VGX,y0:508}],VBED_COST=[0,60,150],VG_TOP=461,VG_FRONT=528;
+const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+9+j*16,b.y0+12]);});
+const VZONE={x0:130,y0:456,x1:232,y1:566},VLANES=[[536,542]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
 const VGATE={y0:495,y1:507};
-const VCRATE={x:220,y:500};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
+const VCRATE={x:154,y:556};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
+const vgFrontY=()=>VG_FRONT+10;   /* where you stand to tend a plot: in front of the fence, below its column */
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
 // where the copies of a crop stand in its plot (dx, dy of their feet): a row of three small ones (the middle one drawn last,
 // in front), two cabbages or tomatoes, one pumpkin with its vines
 const VLAY={one:[[0,4]],two:[[-5,4],[5,4]],three:[[-5,4],[5,4],[0,4]]};
-const vgLay=k=>VLAY[k==='pumpkin'||k==='melon'?'one':k==='cabbage'||k==='tomato'||k==='corn'||k==='aubergine'||k==='sunflower'?'two':'three'];
+const vgLay=k=>VLAY.one;   /* one plant per plot since the big bed (Sisi, 13 Dec 2026) */
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
@@ -124,42 +128,43 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 /* ---- drawing: the soil lies flat on the grass (drawn under everything), each plot's crop stands up and is sorted by depth ---- */
 function drawVegSoil(){
   const nb=vgBeds();
-  for(let k=0;k<nb;k++)vgDrawBed(k);
-  if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
+  for(let k=0;k<VBEDS.length;k++)if(k<nb)vgDrawBed(k);else vgDrawLot(k);   /* the rows not built yet lie as worn grass inside the fence */
+  vgDrawFences();
 }
-function vgDrawBed(k){   /* 13 Dec 2026, night (Sisi's two reference pictures: "eher in die Richtung"): a rustic raised bed of dark weathered
-   planks with sandy post caps, warm light-brown tilled soil, a soft furrow per plot, grass tufts growing up against the wood */
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-6,OL='#3b2a22';
-  R(x0+2,y0+h,w-1,2,'#5f9a50');R(x0+w,y0+3,1,h-1,'#5f9a50');R(x0+w+1,y0+5,1,h-3,'#6f9f4a');   /* its shadow on the grass, down and to the right */
-  R(x0,y0,w,h,OL);   /* the outline */
-  R(x0+1,y0+1,w-2,1,'#a06c48');R(x0+1,y0+2,w-2,1,'#6e4632');   /* the back plank: lit top, its face */
-  R(x0+1,y0+1,1,fy-y0-1,'#a06c48');R(x0+2,y0+2,1,fy-y0-2,'#6e4632');R(x0+w-3,y0+2,1,fy-y0-2,'#6b4430');R(x0+w-2,y0+1,1,fy-y0-1,'#5a3420');   /* the side planks */
-  R(x0+3,y0+3,w-6,fy-y0-3,'#a06c48');R(x0+3,y0+3,w-6,1,'#5a3420');R(x0+3,y0+4,w-6,1,'#8a5a36');   /* the soil, in the back plank's shade at the top */
-  for(let yy=y0+5;yy<fy;yy++)for(let xx=x0+3;xx<x0+w-3;xx++){const n=(xx*73+yy*151+k*37)%23;if(n===0||n===13)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#8a5a36');}   /* crumbly tilled soil */
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{   /* each plot a short ridge: a lit crest, the furrow beside it in shade */
-    R(cx-4,cy+1,9,1,'#eab892');R(cx-6,cy+2,13,1,'#cf9670');R(cx-7,cy+3,15,1,'#cf9670');R(cx-7,cy+4,15,1,'#a06c48');R(cx-6,cy+5,13,1,'#8a5a36');
-    [-4,0,4].forEach(d=>R(cx+d,cy+3,1,1,'#8a5a36'));});   /* three dimples where the seeds go */
-  R(x0+1,fy-1,w-2,1,'#3b2a22');R(x0+1,fy,w-2,1,'#a06c48');R(x0+1,fy+1,w-2,1,'#6e4632');R(x0+1,fy+2,w-2,1,'#4a3830');R(x0+1,fy+3,w-2,1,'#6e4632');R(x0+1,fy+4,w-2,1,'#5a3420');   /* the front: two weathered planks */
-  [[6,1],[15,3],[27,1],[35,4],[47,1],[56,3]].forEach(([a,b])=>R(x0+a,fy+b,3,1,b===1||b===3?'#8a5a36':'#6b4430'));   /* grain */
-  [[11,1],[44,3],[24,3],[52,1]].forEach(([a,b])=>R(x0+a,fy+b,1,1,'#3b2a22'));   /* nail heads */
-  [x0+21,x0+42].forEach(x=>{R(x,fy,1,5,'#3b2a22');R(x+1,fy,1,5,'#8a5a36');});   /* where the planks meet */
-  [x0,x0+w-3].forEach(x=>{R(x,fy-2,3,h-(fy-y0)+2,OL);R(x+1,fy-1,1,h-(fy-y0)-1,'#6e4632');R(x+1,fy-2,1,1,'#dab78c');R(x+1,fy-1,1,1,'#c99b5c');});   /* front corner posts with sandy caps */
-  [x0,x0+w-3].forEach(x=>{R(x,y0-2,3,4,OL);R(x+1,y0-1,1,1,'#dab78c');R(x+1,y0,1,1,'#c99b5c');});   /* the back posts' tops */
-  const tuft=(x,y,c)=>{R(x,y-1,1,2,c);R(x+1,y-3,1,4,'#3c8a3a');R(x+2,y-2,1,3,c);R(x+3,y,1,1,'#3c8a3a');};   /* grass growing up against the wood */
-  [[2,'#4f9e43'],[9,'#5c9a3c'],[17,'#4f9e43'],[30,'#5c9a3c'],[37,'#4f9e43'],[48,'#5c9a3c'],[57,'#4f9e43']].forEach(([a,c])=>{if(((a+k*5)%3)!==1)tuft(x0+a+(k*3)%4,y0+h,c);});
-  tuft(x0-2,y0+h-4,'#4f9e43');tuft(x0+w-2,y0+h-6,'#5c9a3c');
-  if(winterOn())[[2,5],[12,3],[24,6],[38,4],[50,7]].forEach(([a,n])=>{R(x0+a,fy-1,n,1,'#ffffff');R(x0+a-1,fy,n+2,1,'#ffffff');R(x0+a-1,fy+1,n+2,1,'#c9d4e0');});   /* a few lumps of snow on the front plank */
+function vgDrawBed(k){   /* one row of the big bed: tilled soil, each column lighter in the middle, a darker furrow between the columns
+   (the furrows run on through every row, like the reference), crumbs, a seed mark in each plot */
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,h=VBH,w=VBW;
+  R(x0+1,y0,w-2,h,'#8a5a36');
+  for(let j=0;j<6;j++){const cx=x0+9+j*16;R(cx-5,y0,10,h,'#a06c48');if(j)R(cx-8,y0,1,h,'#6e4632');}
+  R(x0+1,y0,1,h,'#6e4632');R(x0+w-2,y0,1,h,'#6e4632');
+  if(k===0)R(x0+1,y0,w-2,1,'#6e4632');
+  for(let yy=y0;yy<y0+h;yy++)for(let xx=x0+1;xx<x0+w-1;xx++){const n=(xx*73+yy*151)%23;if(n===0)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#6e4632');}
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{R(cx-3,cy+4,7,1,'#6e4632');R(cx-2,cy+3,5,1,'#cf9670');});
+  [[-1,6,k],[w-1,12,k+1]].forEach(([a,b,s2])=>{if(s2%2){R(x0+a,y0+b,1,2,'#8a5a36');}});   /* ragged soil at the sides */
 }
-// a bed still to build: a patch of worn grass in its shape with four pegs at the corners, the price sign in front
-function vgDrawLot(k){const P=vgBedRect(k);   /* Sisi, 11 Dec 2026 ("too squeezed"): no string; 13 Dec: the worn patch shows where it will stand */
-  R(P.x0+2,P.y0+1,VBW-4,VBH-2,'#79a852');R(P.x0+1,P.y0+2,VBW-2,VBH-4,'#79a852');
-  [[P.x0+3,P.y0+3],[P.x1-4,P.y0+3],[P.x0+3,P.y1-4],[P.x1-4,P.y1-4]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
+function vgDrawLot(k){const P=vgBedRect(k);   /* a row still to build: worn grass with a few tufts, the price sign stands in it */
+  R(P.x0+1,P.y0,VBW-2,VBH,'#79a852');
+  for(let j=0;j<7;j++){const x=P.x0+6+j*14+(k*5)%7,y=P.y0+5+((j*7+k*3)%11);R(x,y-1,1,2,'#5f9a50');R(x+1,y-2,1,3,'#4f9e43');R(x+2,y-1,1,2,'#5f9a50');}}
+/* the fence round the big bed: round log posts with a cut top and two rails, along the back and the front, a post at each
+   corner and the sides open like the reference; grass grows up at its foot */
+function vgDrawFences(){const x0=VGX,w=VBW,OL='#3b2a22',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
+  const tuft=(x,y,c)=>{R(x,y-1,1,2,c);R(x+1,y-3,1,4,'#3c8a3a');R(x+2,y-2,1,3,c);};
+  const fence=(y)=>{R(x0,y+1,w,2,OL);R(x0,y+4,w,2,OL);R(x0,y+1,w,1,'#8a5a36');R(x0,y+4,w,1,'#8a5a36');R(x0+6,y+1,5,1,'#a06c48');R(x0+52,y+4,6,1,'#a06c48');R(x0+29,y+1,3,1,'#6e4632');R(x0+75,y+4,4,1,'#6e4632');
+    [0,16,32,48,64,80,95].forEach(d=>{const px=x0+d;R(px-1,y-2,5,9,OL);R(px,y-1,3,7,'#8a5a36');R(px,y,1,6,'#a06c48');R(px+2,y,1,6,'#6e4632');R(px,y-1,3,1,'#c99b5c');R(px+1,y-1,1,1,'#dab78c');
+      if(winterOn()){R(px-1,y-3,5,1,'#ffffff');R(px,y-2,3,1,'#ffffff');}});
+    if(winterOn())[[4,5],[20,6],[37,4],[53,6],[69,5],[84,6]].forEach(([a,n])=>{R(x0+a,y,n,1,'#ffffff');R(x0+a,y+1,n,1,'#c9d4e0');});};
+  fence(VG_TOP);
+  R(x0+1,VG_FRONT+7,w,2,'#5f9a50');   /* the front fence's shadow on the grass */
+  fence(VG_FRONT);
+  [[3,'#4f9e43'],[13,'#5c9a3c'],[27,'#4f9e43'],[41,'#5c9a3c'],[58,'#4f9e43'],[70,'#5c9a3c'],[86,'#4f9e43']].forEach(([a,c])=>tuft(x0+a,VG_FRONT+8,c));
+  [[-2,478],[-2,500],[w-1,474],[w-1,512]].forEach(([a,y])=>tuft(x0+a,y,'#4f9e43'));
+}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#c9d4e0');}}   // flat: no bumps over an outline
 function vgPlant1(k,p,px,py){
-  if(p<.15){R(px-2,py,5,1,'#8a5a36');R(px-1,py-1,3,1,'#eab892');return;}   // just sown: a little mound, lit on top
-  R(px-4,py,9,1,'#8a5a36');R(px-3,py+1,7,1,'#6b4430');   /* its own shadow on the soil */
-  vgBedArt(p<.5?'sprout':p<1?'young':k,px,py);}   // a sprout, a young leafy plant, then the ripe crop
+  if(p<.15){R(px-2,py,5,1,'#6e4632');R(px-1,py-1,3,1,'#eab892');return;}   // just sown: a little mound, lit on top
+  R(px-4,py,9,1,'#6e4632');R(px-3,py+1,7,1,'#6b4430');   /* its own shadow on the soil */
+  vgBedArt(p<.5?'sprout':p<1?'young':k,px,py);}   /* ripe: the big bed picture, one per plot (Sisi: "größer") */   // a sprout, a young leafy plant, then the ripe crop
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgLay(q.c).forEach(([dx,dy])=>vgPlant1(q.c,p,cx+dx,cy+dy));
@@ -236,14 +241,14 @@ function pxDigits(x,y,str){const F={0:'111101101101111',1:'010110010010111',2:'1
 const vgPlotAt=(x,y)=>{const nb=vgBeds();
   for(const pass of [0,1])for(let b=0;b<nb;b++){const P=vgBedRect(b);if(x<P.x0-1||x>P.x1+1)continue;
     if(pass===0?(y<P.y0||y>P.y1+1):(y<P.y0-10||y>=P.y0))continue;   // first the bed itself, then the crops standing up over its back row
-    return b*6+clamp(Math.round((x-(P.x0+11))/20),0,2)+(y<P.y0+15?0:3);}
+    return b*6+clamp(Math.round((x-(P.x0+9))/16),0,5);}
   return -1;};
 const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vgBedRect(nb);return x>=P.x0-1&&x<=P.x1+1&&y>=P.y0-4&&y<=P.y1+2?nb:-1;};
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   // no hedge round it any more (Sisi, 11 Dec 2026: "too squeezed"): the beds stand free on the lawn like the flower beds
-  for(let b=0;b<vgBeds();b++){const P=vgBedRect(b);if(x>P.x0-1&&x<P.x1+1&&y>P.y0-1&&y<P.y1+1)return true;}
+  if(x>VGX-2&&x<VGX+VBW+2&&y>VG_TOP-1&&y<VG_FRONT+7)return true;   /* the big bed with its fence */
   return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<14&&y>VCRATE.y-20&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
@@ -251,13 +256,13 @@ function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()
 function vegTap(x,y){
   if(scene!=='garden')return false;
   if(vgCrateAt(x,y)){gGo(VCRATE.x-17,VCRATE.y-2,()=>{av.back=false;av.dir=1;openVegCrate();});return true;}
-  {const lot=vgLotAt(x,y);if(lot>=0&&vgPlotAt(x,y)<0){if(visiting)return false;const P=vgBedRect(lot);gGo(P.x0+VBW/2,P.y0-3,()=>{av.back=false;openVegBuild(lot);});return true;}}
+  {const lot=vgLotAt(x,y);if(lot>=0&&vgPlotAt(x,y)<0){if(visiting)return false;const P=vgBedRect(lot);gGo(P.x0+VBW/2,vgFrontY(),()=>{av.back=true;openVegBuild(lot);});return true;}}
   if(vgBushAt(x,y)){if(visiting){vgSayAt(VBUSH.x,VBUSH.y,vgBushRipe()?'Ripe berries':'Picked today');return true;}gGo(VBUSH.x-13,VBUSH.y-5,()=>{av.back=false;av.dir=1;vgPickBush();});return true;}
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
-  gGo(cx,vgBedRect(vgBedOf(i)).y1+3,()=>{av.back=true;   // in the lane at the open front of the bed, below the plot's column
+  gGo(cx,vgFrontY(),()=>{av.back=true;   // in front of the fence, below the plot's column
     const m=vgMine(),q2=m.p[i];
     if(!q2){openVegSeeds(i);return;}
     if(vgProg(q2)<1){openVegPlot(i);return;}
@@ -327,7 +332,7 @@ function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
-const VBUSH={x:216,y:537};   // in the vegetable garden's corner since 11 Dec 2026
+const VBUSH={x:214,y:555};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
 const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;

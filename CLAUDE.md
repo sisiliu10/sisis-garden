@@ -97,8 +97,9 @@ login: Supabase. Email: Resend.
 - Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
-- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), up to 3 beds of 6 plots (`VBEDS`, `n` built, next costs
-  60 then 150), open on the lawn, crate, berry bush (no scarecrow since 13 Dec 2026) (3 berries a day). Seeds cost coins, crops grow in real
+- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
+  13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
+  costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
