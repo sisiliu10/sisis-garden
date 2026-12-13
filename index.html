@@ -17296,11 +17296,11 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_
 
 /* the vegetable garden (Sisi, 11 Dec 2026: "growing vegetables should come to the front"): right behind the hedge, right of
    the gate, where the washing line was (it moved down left). A low fence on the path side and below, open at the gate
-   (VGATE). Up to three raised beds of six plots, one above the other; the first is yours, the second and third are built for
+   (VGATE). Up to three in-ground beds of six plots, one above the other; the first is yours, the second and third are built for
    coins (VBED_COST). Beside them on the right: the scarecrow, the crate, the watering can, the berry bush. Lanes between the
    beds are where you stand to plant (you plant from the front). */
 const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED_COST=[0,60,150];
-const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
+const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+7+Math.floor(j/3)*16]);});
 const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
 const VGATE={y0:495,y1:507};
 const VCRATE={x:216,y:500};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
@@ -17308,9 +17308,9 @@ const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
 // where the copies of a crop stand in its plot (dx, dy of their feet): a row of three small ones (the middle one drawn last,
-// in front), two cabbages or tomatoes, one pumpkin with its vines
-const VLAY={one:[[0,4]],two:[[-5,4],[5,4]],three:[[-5,4],[5,4],[0,4]]};
-const vgLay=k=>VLAY[k==='pumpkin'||k==='melon'?'one':k==='cabbage'||k==='tomato'||k==='corn'||k==='aubergine'||k==='sunflower'?'two':'three'];
+// in front), two tomatoes, or one large crop such as a cabbage or pumpkin
+const VLAY={one:[[0,4]],two:[[-5,4],[5,4]],three:[[-4,3],[4,3],[0,4]]};
+const vgLay=k=>VLAY[k==='pumpkin'||k==='melon'||k==='cabbage'||k==='lettuce'?'one':k==='tomato'||k==='corn'||k==='aubergine'||k==='sunflower'?'two':'three'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
@@ -17349,54 +17349,37 @@ function drawVegSoil(){
 function vgDrawBed(k){
   const {x0,y0}=vgBedRect(k);
   const fill=(x,y,w,h,c)=>R(x0+x,y0+y,w,h,c);
-  let seed=381+k*97;
-  const pick=n=>((seed=(seed*1664525+1013904223)>>>0)>>>8)%n;
-  // A shallow oval cut into the turf, with two broad ridges of tilled earth.
-  fill(4,4,57,28,'#598743');fill(1,7,63,21,'#598743');
-  fill(4,1,56,29,'#53382e');fill(1,5,62,21,'#53382e');
-  fill(3,5,58,21,'#75412e');
-  for(const y of [5,17]){
-    fill(5,y+2,54,8,'#8e4e32');fill(4,y+3,56,5,'#995536');
-    for(let i=0;i<3;i++){
-      const x=5+i*20;
-      fill(x,y+1,14,7,'#ad633b');fill(x+2,y,10,1,'#c27b48');
-      fill(x+1,y+1,6,1,'#d58a50');fill(x-1,y+3,2,4,'#a85e38');
-      fill(x+1,y+8,11,1,'#83452e');
-      for(const dx of [1,6,11]){
-        const v=y+4+pick(2);
-        fill(x+dx,v,3,1,'#733928');fill(x+dx+1,v+1,2,1,'#d48850');
-      }
-    }
-    for(let i=0;i<26;i++)fill(5+pick(53),y+pick(9),1+pick(2),1,pick(2)?'#ba7243':'#935035');
+  // Six patches of turned earth. Keep the edges stable between frames.
+  fill(5,4,53,23,'#83482f');
+  fill(1,10+k,3,7,'#83482f');fill(60,14-k,3,7,'#83482f');
+  fill(17,2,10,3,'#83482f');fill(35,25,11,4,'#83482f');
+  fill(2,8,59,15,'#83482f');
+  for(let i=0;i<6;i++){
+    const [cx,cy]=VPLOTS[k*6+i],x=cx-x0,y=cy-y0;
+    const a=(i*5+k*7)%3,b=(i+k)%2;
+    const soil='#a65f3b',shade='#77412f',sun='#c9804b';
+    fill(x-7,y-6,14+b,13,shade);
+    fill(x-9,y-4,18,9,shade);
+    fill(x-6+a,y-7,8+a,1,shade);
+    fill(x-6+a,y+7,8+b,1,shade);
+    fill(x-9,y-3,18,6+b,soil);
+    fill(x-7,y-5,14,11,soil);
+    fill(x-6+a,y-6,8+a,1,soil);
+    fill(x-6+b,y+6,10+a,1,sun);
+    fill(x-8,y+4,3,1,sun);
+    fill(x+5,y+5,2,1,sun);
+    fill(x-5+a,y-3,4,1,sun);
+    fill(x+5,y-2+b,1,1,shade);
+    fill(x-2,y+1,5,1,shade);
+    fill(x-1,y,3,1,shade);
+    fill(x-1,y+2,3,1,sun);
   }
-  // Rounded fieldstones, with warm lit faces and cool shaded bases.
-  const stone=(x,y,w,h)=>{
-    const shade=['#b29378','#a38b79','#b59c83'][pick(3)],line='#604c44';
-    fill(x+1,y,w-2,h,line);fill(x,y+1,w,h-2,line);
-    fill(x+1,y+1,w-2,h-2,shade);fill(x+1,y+1,w-2,2,'#d9b891');
-    fill(x+1,y+1,Math.ceil(w/2),1,'#f3d599');
-    if(w>5)fill(x+w-3,y+h-2,2,1,'#876d60');
-  };
-  for(const y of [0,26]){
-    let x=2;
-    while(x<62){
-      const w=62-x<=12?62-x:6+pick(3);
-      stone(x,y+((x===2||x+w===62)?(y?-1:1):0)-pick(2),w,y?6:5);x+=w;
-    }
+  for(const [x,y] of [[2,5],[20+k,29],[41,3],[61,25]]){
+    fill(x-1,y,3,1,'#558837');fill(x,y-2,1,2,'#65963a');
+    fill(x-1,y-1,1,1,'#c1d865');fill(x+1,y-1,1,1,'#85b647');
   }
-  for(const x of [0,59])for(const y of [3,9,15,21])stone(x,y,5,7);
-  // Moss and tiny gold flowers grow in the joints.
-  for(const x of [5,36+k*3,59]){
-    fill(x-1,2,3,2,'#537537');fill(x,1,1,2,'#91b549');fill(x+1,0,1,2,'#689335');
-  }
-  for(const x of [2,16+k*3,45-k*4,61]){
-    const y=x===2||x===61?29:31;
-    fill(x-2,y-1,5,2,'#416535');fill(x-1,y-3,1,3,'#548339');
-    fill(x,y-1,2,1,'#85af41');fill(x-2,y-2,2,1,'#a1c953');
-    if(x===2||x===45-k*4){
-      fill(x+1,y-4,1,3,'#4c8035');fill(x,y-5,3,2,'#dc852e');
-      fill(x,y-5,2,1,'#ffde57');fill(x+1,y-6,1,1,'#ffef89');
-    }
+  for(const [x,y] of [[4,28],[58,1]]){
+    fill(x,y,3,2,'#89775c');fill(x,y,2,1,'#dbc291');
   }
 }
 // a bed still to build: a patch of worn grass in its shape with four pegs at the corners, the price sign in front
