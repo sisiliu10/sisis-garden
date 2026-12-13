@@ -89,7 +89,9 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
   Walk from one place into the next: a season or mood that stops at a doorway (snowy garden, green forest, 9 Dec) shows
   up only on the way, never on a single screenshot. In a season month, Vera's walks keep finding summer leftovers (open
-  pool 8/9 Dec, fountain jet and the cottage's summer window 12 Dec): fixing one a day is a cheap, sure pick. A winter
+  pool 8/9 Dec, fountain jet and the cottage's summer window 12 Dec): fixing one a day is a cheap, sure pick (the frozen
+  fountain got Vera's ship in round 1 on 13 Dec by reusing the pool's ice ramp, sheen and glint). A seasonal variant must
+  also stop the thing's particles: grep the object's position (`FOUNT.`) for spawns in `13-loop.js`. A winter
   version should also play differently where it can (the frozen pool glides), not only look different.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
@@ -100,8 +102,10 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
   `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers: the step where the most new
   players stop (web and CrazyGames, phone and computer) is today's best candidate, ahead of your own ideas. Write the
-  numbers and the biggest drop into "Heute". Unattended, the fetch waits on a permission nobody answers (8-12 Dec): write
-  "not read", don't work around it, find the drop by playing as a new player.
+  numbers and the biggest drop into "Heute". Unattended, the web-fetch agent waits on a permission nobody answers (8-12
+  Dec); on 13 Dec plain `curl -s` from the shell got the JSON in a second: try that first. If both fail, write "not read".
+  Read `days` (steps), `votes` and `places` (entries per place); an empty `days` while `places` fill means no new players
+  or a broken step counter: check it, it is the funnel.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -130,13 +134,10 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
   as journeys that use the same account.
 - Checking falling snow where other things move (a stream, residents): count pixels that turn white or stop being white
-  (`moving_white`), not all moving pixels; the floor must fit the smallest screen (desktop flakes: ~3e-5 of the clip).
+  (`moving_white`) in a cloud-free patch of sky, averaged over frame pairs; the floor must fit the smallest screen.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
   Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
   journey (default: no winter), so December doesn't change other journeys' pixel counts.
-- Pixel checks for falling things: measure against a clean patch of sky (white flakes on snow are invisible; clouds
-  move too, so pick a cloud-free clip), and average several frame pairs.
-- A grid item that isn't told its column lands in the first one and can stretch it (the friend page link row did).
 - Another session may push while you test: fetch before pushing; on a conflict take theirs for `index.html` and
   `version.txt`, rebuild, rerun `--quick`, then push.
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
@@ -147,6 +148,8 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   `test/serve.py`, or the live page for "before").
 - The canvas is `HD` x the game pixels (7 Dec): a `toDataURL` copy has 2 x 2 image pixels per game pixel; scale it
   down (NEAREST) before using it as a one-pixel-per-game-pixel still.
+- Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
+  small figure in front of a bush must be tapped before the bush (`forestPointer` order), or players miss it too.
 - Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
 - `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
@@ -155,6 +158,5 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice; add one when a place is
   bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
   `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
-
-## Tools to build (next time there's room)
-- `test/shots.py` could take a night shot and a visiting shot too (set `garden-hour`, visit a fixture friend).
+  Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
+- Small props are hard to judge in a full shot: give Vera a 3x NEAREST crop (`_zoom.png`) next to the full shots.

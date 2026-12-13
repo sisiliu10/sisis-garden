@@ -275,6 +275,18 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   swims; winter walks on, glides 2.5x further than on grass). Risk: low; nothing stored.
 - **Status:** shipped 12 Dec. Vera: fix (drifts like stickers, bare rim, flat ice, duck under the feet), ship.
 
+### The fountain freezes in December — brief: Kim, answered: Bob, Anna (13 Dec, team session)
+- **Kim:** Since yesterday the pool is ice, but right above it the fountain still splashed open water with spray (Vera,
+  12 Dec). The player gets one winter scene that agrees with itself at the garden's centre. Smallest version: no jet, no
+  spray, ice in the basin and bowl, snow on top, icicles. No data, portal too.
+- **Bob:** the pool's ice ramp (shadow of the far rim on top, lighter where the light falls), two pairs of sheen streaks
+  and one glint at a time like the pool; a snow cap on the bowl lit top left, shaded bottom right, inside its outline; a
+  broken snow lip along the far half of the rim that follows the ellipse; icicles of 2-3 px with irregular gaps (1 px ones
+  read as a dashed comb).
+- **Anna:** `drawFountainIce` in `02-draw.js`, the spray spawn in `13-loop.js` skips winter; `__fountain()` for the
+  journey "pool ice". Risk: none, nothing stored.
+- **Status:** shipped 13 Dec. Vera: ship (round 1).
+
 ### Backlog — Kim keeps it (impact 1-3, effort 1-3, needs Sisi?)
 - Vegetable garden (Vera's walk, 11 Dec, the new lower garden): (1) crops hug the top of each plot and leave the lower half
   bare, beds read top-heavy; a growing plot should show a sprout (partly the screenshot's set-up: check in play first);
@@ -284,8 +296,7 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   rims' snow as broken teeth on both edges: one-colour posts with two rails, snow on the top rim only; (5) one sparkle per
   plant is confetti: one per ripe bed. Best: the pond with the dock. Garden art from Sisi's own session this morning:
   show her before/after. Impact 2, effort 1-2 each, needs Sisi (her design from today).
-- December leftovers (Vera, 12 Dec, after the pool): the fountain still splashes open water above the frozen pool (stop
-  the jet or freeze the basin in December); a glint on the ice can sit against the duck's tail (keep the streak at
+- December leftovers (Vera, 12 Dec, after the pool; the fountain is frozen since 13 Dec): a glint on the ice can sit against the duck's tail (keep the streak at
   31,25 off the duck's path); snow on the white diving board doesn't show (light grey top edge or no snow); a light-blue
   shirt vanishes on the ice (avatar side outline: bigger question, all places). Impact 1-2, effort 1 each, no.
 - Cottage living room (Vera's walk, 12 Dec): (1) the Christmas tree and its gifts stand on the potted plant, one odd tower:
@@ -295,7 +306,19 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   wardrobe dissolves into the wall, rug and armchair flat without outline; (5) on phones a small room in a dark void.
   Best: the cream wall with garland and wreath over the plank floor. Side place: fixes only. (1) and (2) are December
   fixes, do them first. Impact 2, effort 1 each, no.
-- Flaky by the clock (12 Dec): "D/P elves" failed twice in the full run at about 13:50 ("tap one from a distance" got no
+- Players' signals (13 Dec, first read since 7 Dec): the funnel (`days`) has no count at all for 14 days, while place
+  counts come in every day. Either no brand-new player since about 29 Nov, or the step counter (`__play.ev`, kind 'ev' in
+  `functions/play`) is broken. Play a brand-new account on the live site and see if a step lands (Anna). Impact 3, effort 1, no.
+- Café terrace in December (Vera's walk, 13 Dec): (1) tulips, daisies and roses bloom in the flower boxes and the little
+  garden in snow season: evergreen sprigs and bare bushes with red hips; (2) the parasol stands open: closed, or a snow cap;
+  (3) the little garden on the right (phone) is a flat green box with a bench and two bushes: show its stepping stones and
+  a frozen bird bath; (4) terrace tiles and lawn end in one ruler-straight line, the path on the left runs into the fence;
+  (5) on a computer small bushes and stones spread evenly over the yard: clumps and real empty lawn. Best: the bistro table
+  with the striped parasol and the chalk board. The café is Sisi's design: (1) and (2) are December fixes, show her
+  before/after. Impact 2, effort 1 each, needs Sisi for (3)-(5).
+- Fountain: the snow lip on the rim is heavier on the left than on the right (Vera, 13 Dec, nit). Impact 1, effort 1, no.
+- Flaky by the clock (12 Dec), fixed 13 Dec (elves are tapped before the bush behind them, the journey re-reads the spot
+  and taps up to three times); watch for it in the next full runs. "D/P elves" failed twice in the full run at about 13:50 ("tap one from a distance" got no
   line), passed before (13:25) and alone after (14:05); the pool change doesn't touch the forest. Elf spots come from the
   real clock: the tapped spot probably lands on a bush, liana or resident whose tap goes first, or the elf vanishes
   (`elfGone`) on the way. Pin the time in the journey (`townOff` and a fixed `Date.now` slot) and tap the elf's body
@@ -381,6 +404,29 @@ Sisi is the admin. Five roles (one or more Claude sessions) work from one shared
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (13. Dez, Team-Session 13:13)
+- **Players' signals:** read for the first time since 7 Dec. New players' steps: **none counted in 14 days** (the funnel is
+  empty); no votes, no ideas. Places (entries a day, web): 12 Dec on phones forest 8, café 7, garden 6, arcade 5, visit 2,
+  island, thoughts, booth, cottage 1 each; on computers 1 each in garden, arcade, forest, café. The forest and the café are
+  the most visited places after the garden. Biggest drop: can't tell without step counts (no new players, or the counter
+  is broken: on the board for us).
+- **Shipped:** in December the fountain is frozen too: no jet and no spray, ice in the basin and the bowl, a snow cap,
+  icicles under the bowl, snow on the rim. The rest of the year it splashes as before. In the forest an elf standing in
+  front of a bush or the liana can now be tapped.
+- **Found while playing:** all places load on phone and desktop; your order board and garden level from this morning work.
+  The fountain splashing above the frozen pool was the last December leftover in the garden's middle.
+- **Vera's verdicts:** frozen fountain: ship (round 1). Her walk (the café terrace in December): tulips and roses bloom in
+  the snow, the parasol stands open, the little garden on the right is a flat green box, a ruler-straight edge between
+  terrace and lawn, small bushes spread evenly on computers. Best: the bistro table with the striped parasol.
+- **Tests:** quick run ALL PASS before the push, full suite after it ALL PASS (97 journeys, none needed a second try).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading: frozen pool and fountain, your order board, garden level, Neanderthals, elves and the
+  arcade hall since the last build. `python3 build.py`, then `dist/crazygames.zip`.
+- **Question for Sisi (one):** the café terrace in December (your design): (a) we make it winter tomorrow: evergreens and
+  rose hips instead of tulips and roses, the parasol closed with snow, a frozen bird bath; before/after to you; (b) only the
+  flowers and the parasol, the rest stays; (c) leave the café to you and we do the cottage's December bits (tree off the
+  plant, snowy window) instead.
 
 ### Heute (12. Dez, Team-Session 13:13)
 - **Players' signals:** not read again (6th day): the fetch of `play?stats=1` waits for a permission nobody answers in the
