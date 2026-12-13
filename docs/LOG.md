@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 00:30: bed details and warm lights at night
+- Sisi's four points from a live night screenshot. Price sign: a small wooden sign on a stake with a coin, sized to the
+  number (the "150" was cut). The front fence stands after the last row you own (`vgFenceY`), so no grass strip inside the
+  fence; the next row is a worn patch with four pegs in front of it. Empty plots: two seeds in the hole, now and then a
+  tiny weed, a few pebbles, a seed packet on a stick by the first empty plot. Night: a lantern on the bed's right corner
+  post (`nightLight`), seven fireflies drifting over the lower garden all year (cozy beats realistic). `--quick` ALL PASS.
+
 ## 14 Dec 2026, 00:05: one big vegetable bed after Sisi's pictures
 - Sisi sent two pictures ("eher in die Richtung"): dark weathered plank frame with sandy post caps, warm light-brown
   tilled soil (base #a06c48, crumbs), one soft ridge per plot, a shadow under every plant, grass tufts against the wood.
