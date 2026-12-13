@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 23:50: gentler rain
+- Sisi: rain too heavy and too dark. Rain no longer adds its own dark layer (garden and island): it darkens only as much
+  as a cloudy day (`wxTint` grey). A third of the drops, a bit fainter, fewer splashes. Journey "weather" passes.
+
 ## 13 Dec 2026, 23:45: tap a decoration to move it
 - Sisi: tapping the flamingo should let you move it. In your own garden a tap on a flamingo, gnome, bench, birdhouse or
   lantern picks it up (no menu); the bar says "Tap where the ... should go.", the next tap sets it down and moving ends.
