@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 21:45: friends on the jetty stop jumping
+- Sisi saw André jump back and forth while fishing. Between live messages a friend's y was capped at 600 (from before the
+  garden grew to 700), so on the jetty (y ~640) every message pulled him down and the next frame up again. Now the same
+  bound as a fresh message (`WORLD_H+30`); the alpaca and a guest's grilled fish had the same old 600.
+
 ## 13 Dec 2026, 21:30: no more Vera
 - Sisi: "vera weg". No taste agent any more: Bob checks phone and desktop screenshots against the taste checklist himself;
   ship needs the OKs of Kim, Bob and Anna. Changed in CLAUDE.md, TEAM.md, PLAYBOOK.md and the 13:13 team task. Older "Vera" notes are history.
