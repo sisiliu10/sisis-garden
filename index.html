@@ -17489,8 +17489,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   [L,L+W-3].forEach(c=>{R(c,y-11,3,11,OL);R(c+1,y-10,1,9,'#6e4632');R(c+1,y-11,1,1,'#dab78c');R(c+1,y-10,1,1,'#c99b5c');R(c+1,y-6,1,1,OL);R(c+1,y-3,1,1,OL);});   /* front posts with sandy caps, two nails */
   R(L-1,y-8,1,3,'#caa476');R(L-2,y-7,1,1,'#caa476');R(L+W,y-8,1,3,'#caa476');R(L+W+1,y-7,1,1,'#caa476');   /* rope handles */
   R(L-2,y-1,1,2,'#4f9e43');R(L-1,y-3,1,4,'#3c8a3a');R(L+7,y-1,1,2,'#5c9a3c');R(L+8,y-2,1,3,'#3c8a3a');R(L+19,y,1,1,'#3c8a3a');R(L+20,y-1,1,2,'#4f9e43');   /* grass tufts */
-  {const n=VEG.reduce((a,v)=>a+(b[v.k]||0),0)-(visiting?0:vgFly.reduce((a,f)=>a+(f.n||1),0));   /* still in the air: counted when it lands */if(n>0){const str=String(Math.min(99,n)),w=str.length*4+3,tx=x-(w>>1);   /* how many are inside: a paper tag nailed to the front */
-    R(tx-1,y-9,w+2,9,'#2a2430');R(tx,y-8,w,7,'#fffdf7');R(x,y-9,1,1,'#caa476');pxDigits(tx+2,y-5,str);}}
+  /* no number on it (Sisi, 13 Dec 2026: "sieht nicht schön aus"): the heap shows what's inside, the crate's card counts */
   if(winterOn())vgSnow(x-12,y-10,24,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
@@ -21829,7 +21828,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797202004"></script>
+<script src="config.js?v=1797202565"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21997,7 +21996,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 23:46';
+  const BUILD = '13.12. 23:56';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22845,7 +22844,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 23:46';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 23:56';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
