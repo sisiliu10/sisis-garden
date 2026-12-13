@@ -111,9 +111,10 @@ login: Supabase. Email: Resend.
 - First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida
   (`frDeliver`: a cappuccino and 10 coins); portal: sells it from the crate. One dark tip at a time (`.frtip`).
 - Login (`src/bridge.js`): one email field, "Email me a code" (Supabase OTP), Google/Apple when on. No passwords. The code
-  step: Sisi's own envelope picture (a WebP inside `envDraw`, shown like a photo, only on the login card), "You've got
-  mail!", "I sent a login code to". The code is 6 to 10 digits (a Supabase dashboard setting; 4 is not possible): the
-  boxes grow with it, a whole code (phone suggestion, paste) goes in at once, typed digits after a short pause.
+  step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,
+  3 CSS px per pixel), "You've got mail!", "I sent a login code to". The code length is `CODE_LEN` in `bridge.js` (6) and
+  must equal Supabase, Authentication, Email, "Email OTP Length" (6 to 10; 6 is the shortest): change both together. One
+  box per digit (3 + 3), the code goes in as soon as it is complete, a shorter one gets "The code has 6 digits".
 - Saving: Supabase docs, `gardens/<uid>/...` public-readable, `data/users/<uid>/...` private; row level security allows
   writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties from the browser: Supabase, Open Library (book titles and authors only), Open-Meteo (Munich weather).
@@ -171,7 +172,7 @@ login: Supabase. Email: Resend.
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
-  Exceptions shown like photos: book covers (Open Library) and Sisi's login envelope.
+  Exception shown like a photo: book covers (Open Library).
 - Phone and desktop equally. Tap on phone, keyboard on desktop.
 - Garden interactions stay subtle: no button boxes, no popups, no banners or toasts in the garden.
 - Minimalist. Never the "numbered columns with hairlines" layout. No "·" separators in UI text. Fountain stays centred.

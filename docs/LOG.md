@@ -5,6 +5,18 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 17:45: login code 6 digits, envelope in the game's colours
+- Checked: Supabase sent 8-digit codes, but the card started with 6 boxes and sent 6 typed digits on its own after 0.9 s,
+  so a short pause meant a wrong code. Sisi wants fewer digits: 6 (the shortest Supabase allows). `CODE_LEN` in
+  `bridge.js` drives the boxes, the input limit, the auto-send (as soon as the code is complete) and the check ("The code
+  has 6 digits."). The verifyOtp/signInWithOtp calls are unchanged. Supabase's "Email OTP Length" must be 6 too.
+- Envelope: Sisi's picture with every pixel kept, colours moved onto Garden 72 (ink outline, paper and skin creams, rose
+  heart, lawn greens), 99 x 72 instead of 132 x 96, drawn as pixel art (no more WebP photo).
+- Code step calmer: even 20 px gaps, warm shadows on boxes and button, the help text in two lines. Vera: fixes applied
+  (readable countdown, even gaps). Later: on phones the card's top edge cuts the roof, sunflower and slide behind it.
+- Tests: sign-in journey checks 6 boxes, no auto-send before 6 digits, the "6 digits" message and auto-send at 6;
+  the mock's code is 123456.
+
 ## 13 Dec 2026, 17:30: faster sessions
 - Sisi: prompting felt slow. `CLAUDE.md` cut from 34 KB to 20 KB: only the rules that hold today; the full old file is
   `docs/HISTORY.md`. `docs/LOG.md` keeps 11 Dec onwards (259 KB -> 38 KB), the rest is `docs/LOG-archive.md`.
