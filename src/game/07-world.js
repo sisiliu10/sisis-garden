@@ -38,7 +38,7 @@ function drawRainbow(t,night){
 function drawAtmosphere(t){
   const {night,warm}=skyState(), wx=weather(t);
   wxTint(t,wx);
-  if(wx.rain>0){g.globalCompositeOperation='multiply';g.globalAlpha=wx.rain*.32;g.fillStyle='#8f9cbc';g.fillRect(0,0,W,H);}
+  /* rain darkens no more than a cloudy day (wxTint's grey): Sisi, 13 Dec 2026, "not so dark" */
   g.globalCompositeOperation='source-over';g.globalAlpha=1;
   if(night>0)nightLayer(night*.78,'#3a4590','multiply',scene==='garden'?(x,y)=>[VX+x,OY+y-camR]:null);else NL=[];   // lights let the day through (13 Dec 2026)
   if(warm>0){g.globalAlpha=warm*.06;g.fillStyle='#ff9466';g.fillRect(0,0,W,H);}
@@ -100,9 +100,9 @@ function snowFlakes(){
 // falling rain or snow over the whole screen (garden and island share it)
 function wxParticles(t,wx,groundY){
   if(wx.rain>0){
-    g.globalAlpha=wx.rain*.65;const n=Math.floor(W*H/300*Math.max(.5,wx.rain));
+    g.globalAlpha=wx.rain*.5;const n=Math.floor(W*H/1000*Math.max(.5,wx.rain));   /* a gentle rain, a third of the drops (Sisi, 13 Dec 2026) */
     for(let i=0;i<n;i++){const y=Math.floor((i*97.3+t*230+i*i*.37)%(H+12))-6,x=Math.floor((i*53.7+t*20+y*.25)%(W+20))-10;R(x,y,1,3,'#dcefff');}
-    for(let k=0;k<10;k++){const x=Math.floor(Math.random()*W),y=Math.floor(groundY+Math.random()*(H-groundY));if(y>0)R(x,y,2,1,'#e6f4ff');}
+    for(let k=0;k<4;k++){const x=Math.floor(Math.random()*W),y=Math.floor(groundY+Math.random()*(H-groundY));if(y>0)R(x,y,2,1,'#e6f4ff');}
     g.globalAlpha=1;
   }
   if(wx.snow>0){
@@ -276,7 +276,6 @@ function renderIsland(t){
   parts.forEach(q=>{if(q.kind==='spark'){const x=Math.round(q.x),y=Math.round(q.y);g.globalAlpha=1-q.age/q.life;R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');g.globalAlpha=1;}});
   g.restore();
   wxTint(t,wx);
-  if(wx.rain>0){g.globalCompositeOperation='multiply';g.globalAlpha=wx.rain*.28;g.fillStyle='#8f9cbc';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
   if(night>0){g.globalCompositeOperation='multiply';g.globalAlpha=night*.72;g.fillStyle='#3a4590';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;
     if(night>.15){g.globalCompositeOperation='lighter';
       isleItems.forEach(it=>{if(it.k==='lantern'){g.globalAlpha=night*.5;disc(IX+it.x,IY+it.y-9,6,'#3a2a08');disc(IX+it.x,IY+it.y-9,3,'#7a5a14');}});

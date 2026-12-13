@@ -5,7 +5,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 13 Dec 2026, 23:40: vegetable beds after Sisi's reference pictures (draft, not pushed)
+## 14 Dec 2026, 00:05: one big vegetable bed after Sisi's pictures
 - Sisi sent two pictures ("eher in die Richtung"): dark weathered plank frame with sandy post caps, warm light-brown
   tilled soil (base #a06c48, crumbs), one soft ridge per plot, a shadow under every plant, grass tufts against the wood.
   Only `vgDrawBed` and `vgPlant1` in 10-veg.js; bed positions and hit boxes unchanged.
@@ -15,7 +15,23 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   fenced bed (98 x 67, log posts and two rails back and front, soil in six columns with furrows), one plant per plot
   (the big `VEG_BED` art), each old bed is now a row of six (plot numbers unchanged, saves keep their crops). Unbuilt rows
   are worn grass inside the fence with the price sign. Crate (154, 556) and bush (214, 555) moved in front. You tend a
-  plot from in front of the fence. `--quick` ALL PASS. Not pushed: waiting for Sisi's OK.
+  plot from in front of the fence. No number on the crate any more (Sisi). `--quick` ALL PASS; full run: only the
+  café Ida-AI journey fails (two checks, unrelated to the garden).
+
+## 13 Dec 2026, 23:50: gentler rain
+- Sisi: rain too heavy and too dark. Rain no longer adds its own dark layer (garden and island): it darkens only as much
+  as a cloudy day (`wxTint` grey). A third of the drops, a bit fainter, fewer splashes. Journey "weather" passes.
+
+## 13 Dec 2026, 23:45: tap a decoration to move it
+- Sisi: tapping the flamingo should let you move it. In your own garden a tap on a flamingo, gnome, bench, birdhouse or
+  lantern picks it up (no menu); the bar says "Tap where the ... should go.", the next tap sets it down and moving ends.
+  Cancel or Put away end it too. Checked before hammock, animals, wild patches, plants, veg and pond, so a flamingo in the
+  pond is picked up instead of starting to fish; a friend standing on it still opens their menu. Visitors: nothing changes.
+- Note: journey "sign in" fails here on main too (two code-box checks), unrelated.
+
+## 13 Dec 2026, 23:30: no team roles
+- Sisi: Kim, Bob, Anna and Lea go too (after Vera). One session does the whole job; `docs/TEAM.md` stays as the board
+  (backlog, "Heute"). Changed in CLAUDE.md, TEAM.md, PLAYBOOK.md and the 13:13 and 19:42 tasks.
 
 ## 13 Dec 2026, 23:15: move or put away what you bought
 - Sisi: bought things (André's lanterns, flamingos) can be moved or put away. "+ Add" -> "Move things": white arrows mark

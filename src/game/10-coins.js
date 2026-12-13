@@ -335,27 +335,32 @@ function arrPaint(){if(!arr){arrBar.hidden=true;return;}arrBar.hidden=false;arrB
   line.textContent=h?(h.fixed?arrShort[h.id]+' stays where it is.':'Tap where the '+arrShort[h.id].toLowerCase()+' should go.'):'Tap a thing to pick it up.';arrBar.appendChild(line);
   const row=document.createElement('div');row.className='arrb';
   const btn=(t,f,dark)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(dark?' dark':'');b.textContent=t;b.onclick=e=>{e.stopPropagation();f();};row.appendChild(b);return b;};
-  if(h){btn('Put away',()=>arrPutAway(h.id,h.i));btn('Cancel',()=>{arr.hold=null;arrPaint();});}
+  if(h){btn('Put away',()=>arrPutAway(h.id,h.i));btn('Cancel',()=>{if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();});}
   else{Object.keys(w.off||{}).forEach(id=>btn('Put back: '+arrShort[id],()=>arrPutBack(id)));btn('Done',arrStop,true);}
   arrBar.appendChild(row);}
 function arrPutAway(id,i){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;
   if(id!=='lant'&&w.pl&&w.pl[id]){w.pl[id].splice(i,1);}   /* the others keep their spots */
-  saveWallet();arr.hold=null;try{Sfx.pop();}catch(e){}arrPaint();}
+  saveWallet();try{Sfx.pop();}catch(e){}if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
 function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();
   if(DECO_MOVE.includes(id)){const n=id==='lant'?0:hereCount(id)-1;arr.hold={id,i:n};}   /* back at its usual spot, in your hand: tap where it goes */
   arrPaint();}
 function arrPlace(x,y){const h=arr.hold,w=wallet();w.pl=w.pl||{};const L=w.pl[h.id]=(w.pl[h.id]||[]).slice();
   const n=h.id==='lant'?6:hereCount(h.id);while(L.length<n)L.push(null);
   L[h.i]=[Math.round(clamp(x,-OX+8,CW+OX-8)),Math.round(clamp(y,170,WORLD_H-6))];w.pl[h.id]=L.slice(0,6);saveWallet();
-  sqHit('arr',1);for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y,vy:-5,life:.4});arr.hold=null;arrPaint();}
+  sqHit('arr',1);for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y,vy:-5,life:.4});if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
+function arrDecoAt(x,y){let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id).forEach(([dx,dy],i)=>{const d=Math.abs(x-dx)+Math.abs(y-(dy-8))*.7;
+    if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));return best;}
+/* a tap straight on a small decoration in your own garden picks it up (Sisi, 13 Dec 2026: tap the flamingo to move it);
+   the next tap sets it down and the move ends by itself ('quick'), Cancel or Put away end it too */
+function arrQuickTap(x,y){if(arr||!arrCanStart())return false;const h=arrDecoAt(x,y);if(!h)return false;
+  arr={hold:h,quick:true};document.body.classList.add('arranging');av.target=null;buzz('tap');arrPaint();return true;}
 function arrTap(e){const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;
   if(arr.hold&&!arr.hold.fixed){arrPlace(x,y);return;}
-  let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id).forEach(([dx,dy],i)=>{const d=Math.abs(x-dx)+Math.abs(y-(dy-8))*.7;
-    if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));
+  let best=arrDecoAt(x,y);
   if(!best){const f=ARR_FIXED.find(([id,hit])=>hereOwns(id)&&hit(x,y));if(f)best={id:f[0],i:0,fixed:true};}
   arr.hold=best;if(best)buzz('tap');arrPaint();}
 function arrMarks(t){if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;
     const ty=y-(id==='bird'?34:id==='lant'?26:id==='flam'?30:id==='gnome'?28:16)-bob;L.push({y:998,d:()=>{R(x-2,ty,5,1,'#2a2430');R(x-1,ty+1,3,1,'#2a2430');R(x,ty+2,1,1,'#2a2430');R(x-1,ty,3,1,on?'#ffd23f':'#fffdf7');R(x,ty+1,1,1,on?'#ffd23f':'#fffdf7');}});}));
   return L;}
-window.__arr={start:arrStart,stop:arrStop,state:()=>arr?{hold:arr.hold}:null,spots:id=>decoSpots(id),off:()=>Object.assign({},wallet().off||{})};
+window.__arr={start:arrStart,stop:arrStop,state:()=>arr?{hold:arr.hold,quick:!!arr.quick}:null,spots:id=>decoSpots(id),off:()=>Object.assign({},wallet().off||{})};

@@ -2466,6 +2466,20 @@ def move_things(pw, chk, device):
         chk("it comes back where you tap", pg.evaluate("()=>window.__arr.spots('flam')") == [[spot0[0] + 10, spot0[1]]], str(pg.evaluate("()=>window.__arr.spots('flam')")))
         c.press(c.btn("Done"))
         chk("Done ends moving", pg.evaluate("()=>window.__arr.state()") is None)
+        # Sisi, 13 Dec 2026: tapping the flamingo straight in the garden picks it up, without the menu
+        here = pg.evaluate("()=>window.__arr.spots('flam')[0]")
+        pg.evaluate("()=>window.__avAt(%d,%d)" % (here[0], here[1] - 30)); pg.wait_for_timeout(500)
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", here); c.point(sx, sy); pg.wait_for_timeout(300)
+        st = pg.evaluate("()=>window.__arr.state()") or {}
+        chk("a tap on the flamingo in the garden picks it up", (st.get("hold") or {}).get("id") == "flam", str(st))
+        chk("the bar says where to tap", wait_seen(pg, pg.get_by_text("Tap where the flamingo should go."), 2000))
+        tx, ty = pg.evaluate("([x,y])=>window.__garden(x-20,y-10)", here); c.point(tx, ty); pg.wait_for_timeout(300)
+        chk("the next tap sets it down", pg.evaluate("()=>window.__arr.spots('flam')[0]") == [here[0] - 20, here[1] - 10], str(pg.evaluate("()=>window.__arr.spots('flam')")))
+        chk("and moving ends by itself", pg.evaluate("()=>window.__arr.state()") is None)
+        here = [here[0] - 20, here[1] - 10]
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", here); c.point(sx, sy); pg.wait_for_timeout(300)
+        c.press(c.btn("Cancel")); pg.wait_for_timeout(200)
+        chk("Cancel leaves it where it was", pg.evaluate("()=>window.__arr.state()") is None and pg.evaluate("()=>window.__arr.spots('flam')[0]") == here)
     finally:
         c.close()
 
