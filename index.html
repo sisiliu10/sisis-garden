@@ -21489,7 +21489,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
-<div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><div class="genv" aria-hidden="true"></div><div class="gh">Check your email</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
+<div id="gate" hidden><div class="gcard"><div class="gt">Sisi's<br>Garden</div><div class="genv" aria-hidden="true"></div><div class="gh">You’ve got mail!</div><p id="gCount" hidden></p><p id="gMsg">Loading…</p>
 <form id="gForm" hidden autocomplete="on"><input id="gEmail" type="email" inputmode="email" autocomplete="username" placeholder="your@email.com" required><button id="gBtn" class="btn dark" type="submit">Email me a code</button></form>
 <div id="gAlt" hidden><p class="gor">or</p><button id="gGoogle" class="galt" type="button" hidden>Continue with Google</button><button id="gApple" class="galt" type="button" hidden>Continue with Apple</button></div>
 <form id="gCode" hidden autocomplete="off"><div class="gboxes" id="gBoxes"><input id="gTok" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="The 6-digit code from the email" required><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span><span class="gbx"></span></div><button id="gTokBtn" class="btn dark" type="submit">Enter the garden</button><p class="gnote"><span class="gn1">Nothing yet?</span><span id="gNoteT">Check your spam folder</span><span class="gn3">or <a id="gResend" href="#">send a new one</a></span></p><a id="gBack" href="#">Wrong email?</a></form></div></div>
@@ -21521,7 +21521,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797177635"></script>
+<script src="config.js?v=1797177769"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21686,7 +21686,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 17:00';
+  const BUILD = '13.12. 17:02';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22530,7 +22530,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 17:00';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 17:02';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
