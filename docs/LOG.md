@@ -2071,3 +2071,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - The login envelope again, traced from Sisi's picture on its own 33 x 24 grid and cleaned by hand, in her colours: `/*palette:off*/` keeps a line out of Garden 72 (build.py and the palette test skip it; Sisi: "color code Regel erstmal rauslassen").
 - Login envelope is now Sisi's own ChatGPT picture as it is (WebP inline, 396 px shrunk smoothly to 132 x 96 CSS px, class photo): only on the login card, never in the game, which stays true pixel art.
 - Login code: Supabase sends 8 digits (its length is a dashboard setting, 6 to 10; 4 is not possible). The card now takes 6 to 10 digits, the boxes grow with the code and split in two halves; a whole code (phone suggestion, paste) goes in at once, typed digits after a 0.9 s pause. Text: "We sent a login code to". Sisi may set Email OTP Length to 6 in Supabase.
+- Code step line: "I sent a login code to" (Sisi: I, not we).

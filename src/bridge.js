@@ -1117,7 +1117,7 @@
     const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
     $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt)' : 'Check your spam folder';   // "Nothing yet?" stands on its own line above
     if (note) gMsg.textContent = note;
-    else { gMsg.textContent = ''; gMsg.append('We sent a login code to', document.createElement('br'), gChip(email)); }
+    else { gMsg.textContent = ''; gMsg.append('I sent a login code to', document.createElement('br'), gChip(email)); }
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
