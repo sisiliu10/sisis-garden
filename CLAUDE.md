@@ -43,7 +43,7 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck.
-- Forest (`03-forest.js`): the path at the garden's right edge or Map -> Forest; 640 x 560, the view follows; stream with
+- Forest (`03-forest.js`): only Map -> Forest (the path stub and sign at the garden's right edge went on 13 Dec 2026; the fir edge stays); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); meat is grilled on your own grill; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
@@ -96,7 +96,7 @@ login: Supabase. Email: Resend.
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
 - Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), up to 3 beds of 6 plots (`VBEDS`, `n` built, next costs
-  60 then 150), open on the lawn, scarecrow, crate, berry bush (3 berries a day). Seeds cost coins, crops grow in real
+  60 then 150), open on the lawn, crate, berry bush (no scarecrow since 13 Dec 2026) (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level

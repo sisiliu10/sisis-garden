@@ -1172,14 +1172,9 @@ def forest(pw, chk, device):
     try:
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(2)"); c.home()   # your own garden: the catch is grilled at home
         pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
-        prev = None   # wait until the view has stopped scrolling, then tap the path into the forest
-        for _ in range(30):
-            cur = spot("gate")
-            if prev and abs(cur[0] - prev[0]) < 1 and abs(cur[1] - prev[1]) < 1: break
-            prev = cur; pg.wait_for_timeout(250)
-        c.point(*spot("gate"))
+        c.menu(); c.press(pg.locator(".wml", has_text="Forest"))   # no path from the garden since 13 Dec 2026: the map takes you
         inside = wait_text_fn(pg, lambda: F()["room"], 20000)
-        chk("tap the path between seesaw and pond: you walk into the forest", inside, str(F()))
+        chk("Map -> Forest: you are in the forest", inside, str(F()))
         if not inside: return
         pg.evaluate("()=>window.__forestCalm(true)")   # the animals stand still, so the test can aim
         view = F()["view"]

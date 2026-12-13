@@ -189,7 +189,7 @@ function whimTap(lx,ly){
   if(onIceCart(lx,ly)){goIce();return true;}
   if(onScope(lx,ly)){goScope();return true;}
   if(onTree(lx,ly)){goTree();return true;}
-  if(onForestGate(lx,ly)){goForest();return true;}
+  /* no path into the forest from the garden any more (Sisi, 13 Dec 2026: "Wald preview weg"): Map -> Forest */
   return false;
 }
 function whimBlocked(x,y){

@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 20:10: scarecrow and forest path gone
+- Sisi: "Vogelscheuche weg", "Wald preview weg". The scarecrow is removed (drawing, VSCARE, its block). The path stub with
+  the pine sign at the garden's right edge is gone and the garden no longer opens the forest: only Map -> Forest (the fir
+  edge stays; coming back you still arrive at the right edge). Forest journey enters via the map. `--quick` ALL PASS.
+
 ## 13 Dec 2026, 19:50: the vegetable beds redrawn
 - Sisi (phone, night): the bottom right "nicht gut durchdacht", the beds "zu ugly" (flat pale frame, long furrow stripes
   that read like a vent). Now a low raised bed from three quarters: dark wood outline, lit back and side rims, a front

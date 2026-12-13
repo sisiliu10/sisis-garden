@@ -705,12 +705,10 @@ const WD_EDGE=[[15,518,11],[19,536,12],[14,554,11],[18,572,9],[16,596,12],[14,63
 function wdEdgeTree(tx,ty,r,night){drawFir(tx,ty,r*3+4,tx*7+ty,Math.round(night*4));}
 // the drawings for the garden's y-sorted list: each tree on its own, plus the path and the sign
 function wdGateList(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#16214a',night*.5),L=[];
-  L.push({y:y-4,d:()=>{R(x-14,y-3,60,6,sh(WDC.path));R(x-10,y-1,3,1,sh(WDC.pathD));R(x+4,y+1,4,1,sh(WDC.pathD));R(x+18,y-2,3,1,sh(WDC.pathD));
-    // a little wooden sign with a pine tree on it
-    R(x-6,y-14,1,10,sh('#5e3f26'));R(x-11,y-19,11,7,sh('#7a4a2c'));R(x-10,y-18,9,5,sh('#c08a54'));R(x-6,y-18,1,1,sh(WDC.canD));R(x-7,y-17,3,1,sh(WDC.canD));R(x-8,y-16,5,1,sh(WDC.canD));R(x-6,y-15,1,1,sh(WDC.trunkD));}});
+  /* the path stub and its pine sign are gone (Sisi, 13 Dec 2026): the forest is reached from the map */
   WD_EDGE.forEach(([dx,ty,r])=>L.push({y:ty,d:()=>wdEdgeTree(x+dx,ty,r,night)}));
   return L;}
-function forestGateBlocked(x,y){const gx=WD_GATE.x;return WD_EDGE.some(([dx,ty])=>Math.hypot(x-(gx+dx),(y-ty)*2)<5)||Math.hypot(x-(gx-6),(y-(WD_GATE.y-4))*2)<2;}
+function forestGateBlocked(x,y){const gx=WD_GATE.x;return WD_EDGE.some(([dx,ty])=>Math.hypot(x-(gx+dx),(y-ty)*2)<5);}
 
 window.__forestBerries=n=>{const b=wdBag();b.b=n;wdSave();};   // the tests fill the bag (selling them at the crate)
 window.__forest_t=()=>{const b=wdBag();return {room:scene==='house'&&hroom===4,spears:wdSpearsLeft(),berries:b.b,boar:b.m.boar,rabbit:b.m.rabbit,

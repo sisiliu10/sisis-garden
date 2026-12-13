@@ -84,7 +84,7 @@ const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
 const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
 const VGATE={y0:495,y1:507};
-const VCRATE={x:216,y:500},VSCARE={x:216,y:572};   // low in the corner, its hat clear of the hedge (Vera)
+const VCRATE={x:216,y:500};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -191,7 +191,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   [x-9,x+6].forEach(c=>{R(c,y-12,3,12,'#4a3830');R(c+1,y-11,1,10,'#bc966c');R(c+1,y-11,1,1,'#dab78c');});   /* corner posts */
   if(winterOn())vgSnow(x-8,y-11,16,true);
 }
-function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
+function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
   vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
@@ -201,14 +201,6 @@ function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-
   return vgFly.map(f=>{const k=(now-f.t)/f.d,x=Math.round(f.x+(VCRATE.x-f.x)*k),y=Math.round(f.y+(VCRATE.y-6-f.y)*k-Math.sin(Math.PI*k)*f.h);
     return {y:999,d:()=>sqDrawK(-.9*(1-k),x,y,20,20,()=>vegArt((a,b,c)=>R(a,b,1,1,c),f.c,x,y))};});}   // stretched in flight, less as it comes down
 
-// the scarecrow: a straw hat, a patched shirt on a cross of sticks, button eyes; its sleeves sway a little in the wind
-function vgDrawScare(t){const x=VSCARE.x,y=VSCARE.y,sw=Math.floor(t*1.3)%4===0?1:0;R(x-4,y-1,9,2,'#5f9a50');
-  R(x,y-12,1,12,'#6b4430');   // the pole
-  R(x-7,y-17+sw,15,4,VEG_K);R(x-6,y-16+sw,13,2,'#c96f6f');R(x-1,y-16+sw,3,2,'#f2d16b');   // the shirt's arms
-  R(x-3,y-16,7,8,VEG_K);R(x-2,y-15,5,6,'#c96f6f');R(x,y-13,1,1,'#f6ead2');R(x-1,y-11,2,1,'#f2d16b');   // the shirt, a patch, a button
-  R(x-3,y-23,7,7,VEG_K);R(x-2,y-22,5,5,'#f2d16b');R(x-1,y-20,1,1,VEG_K);R(x+1,y-20,1,1,VEG_K);   // a sack head with button eyes
-  R(x-5,y-24,11,2,VEG_K);R(x-4,y-24,9,1,'#dfa868');R(x-2,y-27,5,3,VEG_K);R(x-1,y-26,3,2,'#dfa868');R(x-1,y-25,3,1,'#c96f6f');   // the straw hat with a band
-  if(winterOn()){R(x-4,y-25,9,1,'#ffffff');R(x-1,y-28,3,1,'#ffffff');}}
 // the next bed's little sign: a price to build it
 function vgLotSign(P){const x=P.x0+VBW/2,y=P.y1-3,c=VBED_COST[vgBeds()];R(x,y-6,1,6,VEG_K);R(x-9,y-14,19,9,VEG_K);R(x-8,y-13,17,7,'#f6ead2');
   R(x-6,y-11,3,3,'#f2c94c');R(x-6,y-11,1,1,'#fff6c8');pxDigits(x-1,y-11,String(c));}
@@ -228,8 +220,7 @@ const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   // no hedge round it any more (Sisi, 11 Dec 2026: "too squeezed"): the beds stand free on the lawn like the flower beds
   for(let b=0;b<vgBeds();b++){const P=vgBedRect(b);if(x>P.x0-1&&x<P.x1+1&&y>P.y0-1&&y<P.y1+1)return true;}
-  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<9&&Math.abs(y-VCRATE.y+1)<2)||
-    (Math.abs(x-VSCARE.x)<3&&Math.abs(y-VSCARE.y)<2);};
+  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<9&&Math.abs(y-VCRATE.y+1)<2);};
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<10&&y>VCRATE.y-16&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
