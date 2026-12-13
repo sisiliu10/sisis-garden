@@ -1027,7 +1027,7 @@ def twofold(pw, chk, device):
         c.close()
 
 
-# --- the arcade hall: a big room that fills the phone, a sofa to sit on, pinball --------------
+# --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     A = lambda: pg.evaluate("()=>window.__arcRoom()") or {}
@@ -1049,8 +1049,6 @@ def arcade_hall(pw, chk, device):
         chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
         c.point(*spot("sofa")); pg.wait_for_timeout(500)
         chk("the sofa again: you get up", A().get("seat") is None)
-        c.point(*spot("pin1"))
-        chk("a pinball machine: a ball runs", wait_text_fn(pg, lambda: (A().get("pin") or [0, 0])[1], 12000), str(A()))
         # the photo booth: step in, camera on (the test browser has a pretend camera), four photos, a strip to download
         B = lambda: pg.evaluate("()=>window.__booth()")
         c.point(*spot("booth"))

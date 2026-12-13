@@ -9,25 +9,25 @@ const AR_M=[
   {k:'coop',d:86,spot:[66,50],stand:[66,108],box:[44,10,88,104],draw:drawCoopCab},
   {k:'crush',d:84,spot:[156,50],stand:[156,92],box:[142,0,170,86],draw:(t,l)=>arShift(16,0,()=>drawLoveTester(t,l))},
   {k:'rain',d:86,spot:[188,50],stand:[188,98],box:[172,24,204,88],draw:(t,l)=>arShift(10,0,()=>drawCandyCab(t,l))},   // back on the back wall, right of the love tester (Vera: the wall was lopsided)
-  {k:'egg',d:142,spot:[20,114],stand:[38,144],box:[6,92,34,144],draw:(t,l)=>arShift(4,8,()=>drawGacha(t,l))},
+  {k:'egg',d:146,spot:[20,118],stand:[38,148],box:[6,96,34,148],draw:(t,l)=>arShift(4,12,()=>drawGacha(t,l))},
   {k:'hang',d:140,spot:[198,116],stand:[174,130],box:[182,96,210,142],draw:(t,l)=>arShift(0,12,()=>drawSideCab(t,l))},
   {k:'c4',d:164,spot:[101,144],stand:[101,174],box:[81,124,131,168],draw:t=>arShift(-5,34,()=>drawC4Table(t))},
-  {k:'draw',d:186,spot:[24,168],stand:[24,195],box:[10,150,40,190],draw:t=>drawEasel(t)},
+  {k:'draw',d:210,spot:[24,192],stand:[24,220],box:[10,174,40,214],draw:t=>drawEasel(t)},
   {k:'quiz',d:200,spot:[192,184],stand:[170,196],box:[178,166,208,204],draw:t=>drawPodium(t)}];
 // draw a machine somewhere else than it was first drawn: shift the whole picture
 function arShift(dx,dy,f){X.save();X.translate(dx,dy);try{f();}finally{X.restore();}}
-const AR_EASEL={x:24,y:184},AR_POD={x:192,y:198};
-const ACOL=[[46,84,86,88],[54,93,62,101],[70,93,78,101],[8,118,32,143],[184,102,210,141],[73,140,129,164],[12,170,36,188],[180,184,204,202],[10,212,38,247],[178,228,209,267],[172,72,204,88]];
-const AR_CLAW={x:24,y:246},AR_VEND={x:194,y:266};
+const AR_EASEL={x:24,y:208},AR_POD={x:192,y:198};
+const ACOL=[[46,84,86,88],[54,93,62,101],[70,93,78,101],[8,122,32,147],[184,102,210,141],[73,140,129,164],[12,194,36,212],[180,184,204,202],[10,258,38,293],[178,228,209,267],[172,72,204,88]];
+const AR_CLAW={x:24,y:292},AR_VEND={x:194,y:266};
 // the hall is taller than the cottage's rooms, so it fills a phone from the top buttons to the bottom ones (Sisi, 3 Dec 2026).
-// The lower half: two pinball machines, a sofa corner, a plant; the way out at the very bottom.
+// The lower half: a sofa corner and a plant; the way out at the very bottom.
 const ARH=360;   // 60 px taller since 12 Dec 2026, so the machines have room between them (Sisi: "too tight")
-const AR_PIN=[{x:22,y:310,c:'#ff5fa8'},{x:50,y:310,c:'#4fd8ff'}],AR_SOFA={x:36,y:346},AR_SEATS=[[20,342],[36,342],[52,342]];
+const AR_SOFA={x:36,y:346},AR_SEATS=[[20,342],[36,342],[52,342]];
 const AR_PLANTS=[[76,350]],BOOTH={x:189,y:346};   // bottom right: the photo booth (10-booth.js)
 /* Order (Sisi, 13 Dec 2026: "two clear rows, an aisle in the middle", dance floor gone): the big cabinets stay on the back wall
-   under PLAY with Four in a Row in front of them; the left row is capsules, easel, claw, the two pinballs and the sofa, the
+   under PLAY with Four in a Row in front of them; the left row is capsules, easel, claw and the sofa (no pinballs since 13 Dec), the
    right row the side cabinet, quiz podium, snacks, candy cabinet and photo booth; the middle is free down to the exit. */
-ACOL.push([10,284,62,310],[8,326,64,344],[70,340,82,349],[168,296,210,344]);
+ACOL.push([8,326,64,344],[70,340,82,349],[168,296,210,344]);
 function arcadeBlocked(x,y){
   if(y>ARH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<84)return true;
@@ -41,9 +41,8 @@ const arLive=k=>{try{const g=arGame(k);return !!(g&&g.live());}catch(e){return f
 const AOBJ=[
   // g: the game it opens (for the card when you point at it); hl: how to draw it once more, lit up
   ...AR_M.map(m=>({g:m.k,hl:t=>m.draw(t,false),x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
-  {g:'claw',hl:t=>drawClaw(t),x:48,y:236,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,194,40,248]},
+  {g:'claw',hl:t=>drawClaw(t),x:48,y:282,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,240,40,294]},
   {g:'two',hl:t=>tfScreen(90,17,36,26,t),x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
-  ...AR_PIN.map((p,i)=>({hl:t=>drawPinball(i,t,false),x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
   {k:'sofa',hl:()=>{drawSofaBack();drawSofaFront();},x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,322,66,346]},
   {k:'booth',hl:t=>drawBooth(t,boothPeers().length+(inBooth?1:0)),sub:'Take a photo strip',x:BOOTH.x,y:BOOTH.y+10,get label(){return inBooth?'Open the booth':boothFull()?'The booth is full':'Photo booth';},act:()=>{if(inBooth)openBooth();else enterBooth();},box:[168,292,210,348]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
@@ -83,7 +82,7 @@ function arcadePointer(lx,ly){
     aLeave();aGo(o.x,o.y,o.act);return;}}
   aLeave();aGo(clamp(lx,9,RW-9),clamp(ly,86,ARH-4));
 }
-/* ---------- the sofa and the pinball machines ---------- */
+/* ---------- the sofa ---------- */
 let aSeat=null;
 function aLeave(){if(aSeat!==null)aStand();if(inBooth)leaveBooth();}
 function aSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===2&&p.as)s.add(p.as-1);});return s;}
@@ -93,16 +92,6 @@ function aSit(){
   aGo(AR_SEATS[i][0],AR_SOFA.y+9,()=>{if(aSeatsTaken().has(i))return;aSeat=i;av.x=AR_SEATS[i][0];av.y=AR_SEATS[i][1];av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});
 }
 function aStand(){if(aSeat===null)return;av.x=AR_SEATS[aSeat][0];av.y=AR_SOFA.y+9;aSeat=null;lastPres='';}
-// pinball: tap it and a ball runs for a few seconds, the bumpers light up and ring
-const pin=AR_PIN.map(()=>({on:0,x:0,y:0,vx:0,vy:0,hit:[0,0,0],sc:0}));
-const PIN_B=[[-4,-27],[3,-25],[-1,-21]];
-function pinPlay(i){const P=pin[i];if(P.on>0)return;Object.assign(P,{on:5,x:6,y:-16,vx:-14-Math.random()*8,vy:-70,sc:0});try{Sfx.click();}catch(e){}}
-function pinTick(dt){pin.forEach(P=>{if(P.on<=0)return;P.on-=dt;P.hit=P.hit.map(h=>Math.max(0,h-dt));
-  P.vy+=60*dt;P.x+=P.vx*dt;P.y+=P.vy*dt;
-  if(P.x<-7){P.x=-7;P.vx=Math.abs(P.vx);}if(P.x>7){P.x=7;P.vx=-Math.abs(P.vx);}if(P.y<-31){P.y=-31;P.vy=Math.abs(P.vy);}
-  if(P.y>-16){P.y=-16;P.vy=-60-Math.random()*25;P.vx=(Math.random()-.5)*50;}   // the flippers send it back up
-  PIN_B.forEach(([bx,by],k)=>{const dx=P.x-bx,dy=P.y-by,d=Math.hypot(dx,dy);if(d<2.6&&P.hit[k]<.15){const sp=Math.max(40,Math.hypot(P.vx,P.vy));P.vx=dx/d*sp;P.vy=dy/d*sp;P.hit[k]=.3;P.sc+=100;
-    try{crTone(1180+k*160,1700+k*160,.06,.03,'square');}catch(e){}}});});}
 // the claw machine: about one try in four brings a plush to the chute, the others slip (and the error sound fits)
 let claw={ph:'idle',t:0,x:0,k:-1,win:false,gone:-1,goneT:0};
 const CLAW_PL=[[-7,'#ffd23f'],[-2,'#ff8fc0'],[3,'#7fc8ff'],[8,'#c9f26a']];
@@ -117,7 +106,7 @@ function clawTick(dt){const c=claw;c.t+=dt;if(c.gone>=0&&(c.goneT-=dt)<=0)c.gone
   else if(c.ph==='back'&&c.t>.5){c.ph='idle';c.t=0;c.k=-1;c.slip=0;}
 }
 function drawClaw(t){const {x,y}=AR_CLAW,c=claw;
-  X.globalCompositeOperation='lighter';X.globalAlpha=.22;ell(x,y+2,16,4,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  ell(x,y+2,15,2,AR_SHADE);
   R(x-13,y-44,26,45,'#0a0816');R(x-12,y-43,24,6,'#ff5fa8');R(x-12,y-43,24,1,'#ffd1ea');R(x-8,y-41,16,2,'#c8346c');
   R(x-12,y-37,24,24,'#1c2a4a');X.globalAlpha=.25;R(x-11,y-36,3,22,'#bfefff');X.globalAlpha=1;R(x-12,y-37,1,24,'#ff8fc0');R(x+11,y-37,1,24,'#ff8fc0');
   CLAW_PL.forEach(([dx,col],i)=>{if(i===c.gone||(i===c.k&&(c.ph==='lift'&&c.win||c.ph==='carry')))return;R(x+dx-2,y-18,4,4,col);R(x+dx-2,y-20,1,2,col);R(x+dx+1,y-20,1,2,col);R(x+dx-1,y-17,1,1,'#2a2430');R(x+dx+1,y-17,1,1,'#2a2430');});
@@ -130,7 +119,7 @@ function drawClaw(t){const {x,y}=AR_CLAW,c=claw;
   if(c.gone>=0&&c.goneT>4.5){const col=CLAW_PL[c.gone][1];R(x-9,y-8,4,4,col);}
 }
 function drawVend(t){const {x,y}=AR_VEND;
-  X.globalCompositeOperation='lighter';X.globalAlpha=.22;ell(x,y+2,16,4,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  ell(x,y+2,15,2,AR_SHADE);
   R(x-14,y-46,28,47,'#0a0816');R(x-13,y-45,26,45,'#24365e');R(x-13,y-45,26,5,'#4fd8ff');R(x-13,y-45,26,1,'#bfefff');
   R(x-11,y-38,16,28,'#101a30');const cols=['#e8506c','#ffd23f','#7cf08a','#ff9a3c','#b78bff','#4fd8ff'];
   for(let r=0;r<4;r++)for(let q=0;q<3;q++){R(x-10+q*5,y-36+r*7,4,5,cols[(r*3+q)%6]);R(x-10+q*5,y-36+r*7,4,1,'#ffffff');R(x-10+q*5,y-31+r*7,4,1,'#5a5a66');}
@@ -138,7 +127,7 @@ function drawVend(t){const {x,y}=AR_VEND;
   R(x+7,y-38,4,10,'#1a1530');R(x+8,y-36,2,1,'#7cf08a');R(x+8,y-33,2,2,(Math.floor(t*2)%2)?'#ff5fa8':'#5a2a4a');R(x-11,y-8,16,5,'#120f24');R(x+7,y-24,4,3,'#cfd6da');
 }
 function arcadeUpdate(dt,t){
-  clawTick(dt);pinTick(dt);
+  clawTick(dt);
   if((aSeat!==null||inBooth)&&(av.moving||av.target))aLeave();
   if(av.y>ARH+1){aLeave();exitHouse();return;}
   houseNear=null;let bd=1e9;
@@ -153,6 +142,14 @@ function neonPx(pts,x,y,c,t,ph){
   X.globalCompositeOperation='lighter';X.globalAlpha=.22*fl;pts.forEach(([a,b])=>R(x+a-1,y+b-1,3,3,c));X.globalCompositeOperation='source-over';X.globalAlpha=.9*fl;pts.forEach(([a,b])=>R(x+a,y+b,1,1,c));
   X.globalAlpha=.55*fl;pts.forEach(([a,b],i)=>{if(i%3===0)R(x+a,y+b,1,1,'#ffffff');});X.globalAlpha=1;
 }
+/* small neon name signs over the machines on the floor (Sisi, 13 Dec 2026: "you can't tell what is what"): a 3x5 pixel font,
+   letters in the machine's own neon colour on a dark board, no see-through glow */
+const AR_F3={A:'.#.#.#####.##.#',C:'####..#..#..###',D:'##.#.##.##.###.',E:'####..##.#..###',G:'####..#.##.####',H:'#.##.#####.##.#',I:'###.#..#..#.###',K:'#.##.###.#.##.#',L:'#..#..#..#..###',M:'#.########.##.#',N:'##.#.##.##.##.#',O:'####.##.##.####',Q:'####.##.####..#',R:'##.#.###.#.##.#',S:'####..###..####',U:'#.##.##.##.####',W:'#.##.########.#',Z:'###..#.#.#..###','4':'#.##.####..#..#',' ':'...............'};
+const AR_SIGNS={egg:['EGG','#c9f26a'],draw:['DOODLE','#ff8fc0'],claw:['CLAW','#ff5fa8'],hang:['HANGMAN','#b78bff'],quiz:['QUIZ','#ffd23f'],snack:['SNACKS','#4fd8ff'],c4:['4 IN A ROW','#4fd8ff']};
+const AR_SIGN_AT=[['egg',20,86,146],['draw',25,166,210],['claw',24,240,292],['hang',196,86,140],['quiz',193,162,200],['snack',194,214,266],['c4',106,112,164]];   // key, centre, top, depth
+function arSign(k,cx,y){const [w,c]=AR_SIGNS[k],n=w.length,W2=n*4+3,x0=Math.round(cx-W2/2);
+  R(x0,y,W2,9,'#0a0816');R(x0+1,y+1,W2-2,7,'#1a1238');R(x0+1,y+8,W2-2,1,c);   // a dark board with a neon edge at its foot
+  [...w].forEach((ch,i)=>{const gl=AR_F3[ch]||AR_F3[' '];for(let j=0;j<15;j++)if(gl[j]==='#')R(x0+2+i*4+j%3,y+2+(j/3|0),1,1,c);});}
 const glyphPts=rows=>{const L=[];rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')L.push([i,j]);});return L;};
 const AR_FONT={A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],R:['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],
   C:['.####','#....','#....','#....','#....','#....','.####'],D:['####.','#...#','#...#','#...#','#...#','#...#','####.'],E:['#####','#....','#....','####.','#....','#....','#####']};
@@ -189,7 +186,9 @@ function arScreen(k,x,y,t){   // 16 x 13 pixels of the game, always running
   else if(k==='hang'){P(0,0,16,13,'#2f5a3a');P(3,1,1,9,'#e8f0e0');P(3,1,6,1,'#e8f0e0');P(8,1,1,2,'#e8f0e0');if(Math.floor(t)%3)P(7,3,3,2,'#e8f0e0');[2,5,8,11].forEach(a=>P(a,11,2,1,'#e8f0e0'));}
   X.globalAlpha=.12;for(let i=1;i<13;i+=2)P(0,i,16,1,'#000000');X.globalAlpha=1;   // scanlines
 }
-const glow=(x,y,rx,ry,c,a=.22)=>{X.globalCompositeOperation='lighter';X.globalAlpha=a;ell(x,y,rx,ry,c);X.globalAlpha=a/2;ell(x,y+1,rx+8,ry+3,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;};
+// under every machine a hard shadow in one dark palette colour (Sisi, 13 Dec 2026: no muddy see-through blots); c is unused now
+const AR_SHADE='#0d0a1e';
+const glow=(x,y,rx,ry)=>ell(x,y,rx,Math.max(1,ry-1),AR_SHADE);
 const liveDot=(x,y,t,live)=>{if(live&&Math.floor(t*3)%2)R(x,y,2,2,'#7cf08a');};
 // Bee Flight: a classic upright with a hood, turned a little toward the room (its left side shows)
 function drawBeeCab(t,live){const x0=14,col='#ffd23f',b='#3a2f6e',sd='#2a2150';
@@ -222,7 +221,7 @@ function drawCoopCab(t,live){const b='#3a2a52',col='#ff9a3c';
   R(47,59,38,27,shade(b,.12));R(52,64,8,10,'#1a1530');R(54,67,1,3,'#ff6f6f');R(57,67,1,3,'#ff6f6f');R(72,64,8,10,'#1a1530');R(74,67,1,3,'#ff6f6f');R(77,67,1,3,'#ff6f6f');R(47,82,38,4,'#1a1530');
   X.globalAlpha=.85;R(47,21,1,65,col);R(84,21,1,65,col);X.globalAlpha=1;liveDot(81,23,t,live);
 }
-function drawStools(){[[58,100],[74,100]].forEach(([x,y])=>{X.globalAlpha=.25;ell(x,y,4,1,'#000000');X.globalAlpha=1;R(x,y-6,1,6,'#5a5a66');R(x-2,y-1,5,1,'#3a3a46');ell(x,y-7,4,2,'#c8344c');ell(x,y-8,4,1,'#ff5f7a');});}
+function drawStools(){[[58,100],[74,100]].forEach(([x,y])=>{ell(x,y,4,1,AR_SHADE);R(x,y-6,1,6,'#5a5a66');R(x-2,y-1,5,1,'#3a3a46');ell(x,y-7,4,2,'#c8344c');ell(x,y-8,4,1,'#ff5f7a');});}
 // Office Crush: a tall love tester with a heart on top and a meter that never sits still
 function drawLoveTester(t,live){const b='#4a2456',col='#ff5fa8';
   glow(140,88,14,4,col);
@@ -262,7 +261,7 @@ function drawGacha(t,live){const col='#c9f26a';X.save();X.translate(0,14);
 }
 // Hangman: an upright against the right wall, seen from the side, its screen glowing green toward the room
 function drawSideCab(t,live){const y0=86,y1=128,col='#b78bff',sd='#33285e';
-  X.globalCompositeOperation='lighter';X.globalAlpha=.12;ell(180,104,10,6,'#7cf08a');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  
   glow(196,130,14,3,col);
   for(let y=y0;y<y1;y++){const f=y<y0+8?185:y<y0+22?186+Math.floor((y-y0-8)*4/14):y<y0+26?184:187;
     R(f-1,y,1,1,'#0a0816');R(f,y,208-f,1,sd);R(208,y,1,1,'#0a0816');
@@ -275,7 +274,7 @@ function drawSideCab(t,live){const y0=86,y1=128,col='#b78bff',sd='#33285e';
   liveDot(190,y0+2,t,live);
 }
 function drawC4Table(t){
-  X.globalCompositeOperation='lighter';X.globalAlpha=.12;ell(106,130,34,8,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  ell(106,131,28,2,AR_SHADE);
   R(84,124,3,7,'#1a1530');R(125,124,3,7,'#1a1530');R(80,116,52,9,'#2a2350');R(80,116,52,1,'#4fd8ff');R(80,124,52,1,'#4fd8ff');
   R(87,94,38,23,'#1f3fa8');R(87,94,38,1,'#5f8fff');R(86,116,40,2,'#16307e');
   const fall=(t*1.2)%7,col=Math.floor(t*1.2/7*7)%7;
@@ -284,14 +283,14 @@ function drawC4Table(t){
   const dy=Math.min(4,Math.floor(fall*1.4));if(fall<4)R(89+((col*3)%7)*5,96+dy*4-(dy>1?0:0),4,3,'#ffd23f');
 }
 function drawEasel(t){const {x,y}=AR_EASEL;
-  X.globalCompositeOperation='lighter';X.globalAlpha=.1;ell(x,y+4,16,5,'#ffd23f');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  ell(x,y+4,13,2,AR_SHADE);
   R(x-9,y-26,2,30,'#8a5a36');R(x+7,y-26,2,30,'#8a5a36');R(x-1,y-30,2,32,'#6a3f27');R(x-11,y-12,22,2,'#a8714a');
   R(x-12,y-30,24,18,'#fffdf7');R(x-12,y-30,24,1,'#ffffff');X.globalAlpha=.6;R(x-13,y-31,26,1,'#ff5fa8');R(x-13,y-12,26,1,'#ff5fa8');R(x-13,y-31,1,20,'#ff5fa8');R(x+12,y-31,1,20,'#ff5fa8');X.globalAlpha=1;
   disc(x-5,y-24,3,'#ffd23f');[[0,-1],[1,0],[0,1],[-1,0]].forEach(([a,b])=>R(x-5+a*5,y-24+b*5,1,1,'#ffb33c'));   // a doodled sun
   R(x+1,y-18,9,1,'#4f9e43');R(x+4,y-23,1,5,'#3c8a3a');R(x+3,y-25,3,2,'#ff6fae');R(x+4,y-26,1,1,'#ffd23f');
 }
 function drawPodium(t){const {x,y}=AR_POD,bl=Math.floor(t*4);
-  X.globalCompositeOperation='lighter';X.globalAlpha=.12;ell(x,y+4,18,5,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=1;
+  ell(x,y+3,15,2,AR_SHADE);
   R(x-11,y-18,22,20,'#c8344c');R(x-11,y-18,22,2,'#ffd23f');R(x-11,y,22,2,'#8e2236');R(x-13,y-20,26,3,'#ffd23f');R(x-13,y-20,26,1,'#fff0a6');
   for(let i=0;i<5;i++){R(x-9+i*4,y-15,2,2,(bl+i)%2?'#fff0a6':'#a8742a');}
   R(x-2,y-11,4,1,'#ffffff');R(x+1,y-10,1,2,'#ffffff');R(x-1,y-8,2,1,'#ffffff');R(x-1,y-6,2,1,'#ffffff');   // a question mark
@@ -322,15 +321,23 @@ function arcadeHall(){
   for(let k=0;k<AH_N;k++){const e=AH_STEP*k;g.beginPath();g.rect(L,T,Rt-L,B-T);g.rect(-e,-e,RW+2*e,ARH+2*e);g.fill('evenodd');}
   // above the room the back wall goes on up to the top of the screen (no dark void), darker towards the ceiling, with a row
   // of hanging lights and two more neon signs
-  if(T<0){const cy=Math.max(T+6,-40);   // the wall goes up 40 px, then a beam and the dark ceiling
+  if(T<0){const cy=Math.max(T+6,-84);   // the wall goes up 84 px (Sisi, 13 Dec 2026: less empty ceiling on phones), then a beam and the dark ceiling
     R(L,T,Rt-L,cy-T,'#14102a');R(L,cy,Rt-L,-cy,'#2e2456');for(let x=Math.ceil(L/24)*24+8;x<Rt;x+=24)R(x,cy+4,1,-cy-4,'#3a2f6e');
     R(L,cy,Rt-L,4,'#0a0816');R(L,cy+1,Rt-L,2,'#3a2f5a');R(L,cy+1,Rt-L,1,'#5a4a7a');   // the beam
     for(let by=cy-34;by>T+4;by-=34){R(L,by,Rt-L,3,'#0a0816');R(L,by+1,Rt-L,1,'#251d4a');   // more beams up in the dark, and a vent now and then
       for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){R(vx,by+8,20,10,'#0a0816');R(vx+1,by+9,18,8,'#1d1838');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#2e2456');}}
+    if(cy<=-70)arHiScore(cy);
     for(let x=6;x<RW;x+=14){const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][(x/14|0)%4],on=(Math.floor(arT*2)+(x/14|0))%4<3,ly=cy+8+((x/14|0)%2)*3;
       R(x,cy+4,1,ly-cy-4,'#0a0816');R(x-1,ly,3,3,'#0a0816');R(x,ly+1,1,1,on?c:'#3a2f5a');   // a wire and a bulb
       if(on){X.globalCompositeOperation='lighter';X.globalAlpha=.25;R(x-2,ly-1,5,5,c);X.globalCompositeOperation='source-over';X.globalAlpha=1;}}}
 }
+// the high-score board high on the back wall: the town's best, as neon initials with bars (no digits needed)
+function arHiScore(cy){const x0=58,w=96,y0=cy+14,h=36;
+  R(x0-2,y0-2,w+4,h+4,'#0a0816');R(x0-1,y0-1,w+2,h+2,'#1a1238');R(x0,y0,w,h,'#120d26');R(x0-1,y0-1,w+2,1,'#ff5fa8');R(x0-1,y0+h,w+2,1,'#ff5fa8');
+  const word=(wd,x,y,c)=>[...wd].forEach((ch,i)=>{const gl=AR_F3[ch]||AR_F3[' '];for(let j=0;j<15;j++)if(gl[j]==='#')R(x+i*4+j%3,y+(j/3|0),1,1,c);});
+  word('HI SCORE',x0+(w-31)/2|0,y0+3,'#ffd23f');
+  [['IDA',62,'#ff8fc0'],['ARN',54,'#4fd8ff'],['KIKO',41,'#7cf08a']].forEach(([n,len,c],i)=>{const y=y0+12+i*8;word(n,x0+6,y,c);
+    for(let k=0;k<len;k+=3)R(x0+26+k,y+1,2,3,c);});}
 let arT=0;
 // big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
@@ -339,26 +346,9 @@ function neonBig(pts,x,y,c,t,ph){   // a neon tube twice as thick: each point 2 
   const fl=(Math.sin(t*17+ph)>.985)?.35:1;
   X.globalCompositeOperation='lighter';X.globalAlpha=.2*fl;pts.forEach(([a,b])=>R(x+a*2-1,y+b*2-1,4,4,c));X.globalCompositeOperation='source-over';
   X.globalAlpha=.9*fl;pts.forEach(([a,b])=>R(x+a*2,y+b*2,2,2,c));X.globalAlpha=.6*fl;pts.forEach(([a,b],k)=>{if(k%3===0)R(x+a*2,y+b*2,1,1,'#ffffff');});X.globalAlpha=1;}
-// pinball: the backbox stands up at the far end, the glass playfield with three bumpers slopes toward you
-function drawPinball(i,t,live){const P=AR_PIN[i],x=P.x,y=P.y,c=P.c,st=pin[i],on=st.on>0;
-  glow(x,y+1,12,3,c,.12);
-  R(x-9,y-9,2,9,'#14102a');R(x+7,y-9,2,9,'#14102a');R(x-9,y-1,3,1,'#5a5a76');R(x+6,y-1,3,1,'#5a5a76');
-  R(x-10,y-34,20,26,'#0a0816');R(x-9,y-33,18,24,'#3a2a6e');R(x-9,y-33,1,24,c);R(x+8,y-33,1,24,c);
-  R(x-8,y-32,16,20,'#13213f');X.globalAlpha=.25;R(x-7,y-31,2,18,'#bfefff');X.globalAlpha=1;
-  [-4,0,4].forEach(lx=>R(x+lx,y-31,1,3,'#5a6a9a'));                                  // the lanes at the top
-  PIN_B.forEach(([bx,by],k)=>{const lit=on&&st.hit[k]>0||!on&&Math.floor(t*2+k)%3===0,cc=lit?'#ffffff':c;   // small round bumpers
-    R(x+bx-1,y+by,3,1,cc);R(x+bx,y+by-1,1,3,cc);});
-  [[-7,-20],[-6,-19],[-5,-18]].forEach(([a,b])=>{R(x+a,y+b,1,1,'#7a6ab0');R(x-a-1,y+b,1,1,'#7a6ab0');});   // slingshots
-  R(x-6,y-15,4,1,'#ffd23f');R(x+3,y-15,4,1,'#ffd23f');
-  if(on)R(x+Math.round(st.x),y+Math.round(st.y)-0,1,1,'#ffffff');
-  R(x-9,y-12,18,4,'#2a2048');R(x-9,y-12,18,1,'#5a4a9a');R(x-9,y-11,2,2,'#ffd23f');R(x+7,y-11,2,2,'#ffd23f');
-  R(x-10,y-47,20,14,'#0a0816');R(x-9,y-46,18,12,c);R(x-8,y-45,16,7,'#1d1238');
-  const bl=Math.floor(t*(on?10:3));for(let k=0;k<5;k++)R(x-7+k*3,y-42,2,2,(bl+k)%2?'#ffffff':on?'#ffd23f':c);   // chasing lights, fast while a ball runs
-  R(x-8,y-37,16,2,mix(c,'#ffffff',.4));liveDot(x+7,y-46,t,live);
-}
 // the sofa: purple velvet, three places, facing the room; drawn in two parts so people sit in it
 function drawSofaBack(){const {x,y}=AR_SOFA;
-  X.globalAlpha=.3;ell(x,y+1,30,3,'#000000');X.globalAlpha=1;
+  ell(x,y+1,30,2,AR_SHADE);
   R(x-28,y-21,56,11,'#0a0816');R(x-27,y-20,54,10,'#2a2048');for(let i=0;i<3;i++){R(x-26+i*18,y-19,16,8,'#3a3170');R(x-26+i*18,y-19,16,1,'#5a5a9a');}   // a padded bench, three seats
   R(x-27,y-21,54,1,'#4fd8ff');X.globalAlpha=.3;R(x-27,y-23,54,2,'#4fd8ff');X.globalAlpha=1;
   R(x-27,y-11,54,8,'#3a3170');R(x-27,y-11,54,1,'#6a6ab0');R(x-9,y-10,1,7,'#22204a');R(x+9,y-10,1,7,'#22204a');}
@@ -366,7 +356,7 @@ function drawSofaFront(){const {x,y}=AR_SOFA;
   R(x-27,y-3,54,3,'#22204a');X.globalCompositeOperation='lighter';X.globalAlpha=.4;R(x-27,y-1,54,1,'#4fd8ff');X.globalCompositeOperation='source-over';X.globalAlpha=1;
   [-1,1].forEach(sd=>{const ax=sd<0?x-30:x+26;R(ax,y-14,4,14,'#0a0816');R(ax+1,y-13,2,12,'#2a2048');R(ax+1,y-13,2,1,'#5a5a9a');});}
 function drawArcPlant(x,y,t){
-  X.globalAlpha=.3;ell(x,y+1,7,2,'#000000');X.globalAlpha=1;R(x-5,y-8,10,8,'#2a2048');R(x-5,y-8,10,2,'#4a3a7a');
+  ell(x,y+1,7,1,AR_SHADE);R(x-5,y-8,10,8,'#2a2048');R(x-5,y-8,10,2,'#4a3a7a');
   const sw=Math.round(Math.sin(t*.8+x)*.6);[[-5,-17,'#2f7a4a'],[1,-20,'#3a9a5a'],[-2,-24,'#4ab06a'],[3,-14,'#2f7a4a'],[-7,-12,'#3a9a5a']].forEach(([a,b,c])=>{R(x+a+sw,y+b,6,4,c);R(x+a+1+sw,y+b+1,4,1,mix(c,'#ffffff',.25));});
   R(x,y-14,1,6,'#2f6a3a');}
 function renderArcade(t){arT=t;
@@ -387,8 +377,9 @@ function renderArcade(t){arT=t;
     X.globalCompositeOperation='lighter';X.globalAlpha=.18;R(ex-1,ey-1,21,9,'#7cf08a');X.globalCompositeOperation='source-over';X.globalAlpha=1;}
   const blink=(t%4)<.12,list=[
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
-    ...AR_PIN.map((p,i)=>({y:p.y,d:()=>drawPinball(i,t,false)})),{y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
+    {y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
     ...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
+    ...AR_SIGN_AT.map(([k,cx,y,d])=>({y:d+.5,d:()=>arSign(k,cx,y)})),
     {y:BOOTH.y,d:()=>drawBooth(t,inA.filter(p=>p.bo).length+(inBooth?1:0))},
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
@@ -402,7 +393,7 @@ function renderArcade(t){arT=t;
   if(houseHover&&houseHover.hl&&AOBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();
 }
-window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,pin:pin.map(p=>p.on>0)}:null;   // automated checks
+window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat}:null;   // automated checks
 window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};   // tests: stand somewhere in the hall (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
-window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,224],two:[108,30],sofa:[36,332],pin0:[22,284],pin1:[50,284],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,270],two:[108,30],sofa:[36,332],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};

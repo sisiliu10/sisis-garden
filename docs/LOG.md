@@ -1998,3 +1998,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - On a computer the arcade frames from the PLAY sign down (`roomOrigin`, smaller top/bottom margins). Vera: ship.
 - Still open from the same list (Sisi hasn't chosen): less empty ceiling on phones, palette shadows instead of dark
   see-through blots, small neon name signs over the machines.
+- Later the same morning (Sisi: "ja + pinballs weg"): the pinballs are gone; every see-through floor blot is now one hard
+  shadow in `AR_SHADE`; small neon name signs over the floor machines (`AR_SIGNS`, `AR_SIGN_AT`, 3x5 font `AR_F3`); on phones
+  the lit back wall goes up to -84 and carries a HI SCORE board (`arHiScore`) instead of empty ceiling; the left row is spread
+  evenly; on a computer PLAY keeps headroom (smaller bottom margin). Vera: ship.
