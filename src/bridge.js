@@ -3,7 +3,7 @@
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const GATE_HI = 'Enter your email and we\u2019ll send you a code.';
+  const GATE_HI = ['Enter your email.', 'I\u2019ll send you a code.'];   // every login message: short phrases, one per line (Sisi, 13 Dec 2026)
   const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
@@ -124,7 +124,7 @@
     step();
   }
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
-  const showGate = (msg, form) => { gate.hidden = false; gateArt(); if (form) gate.querySelector('.gcard').classList.remove('code'); gMsg.textContent = msg || ''; gMsg.classList.toggle('one', msg === GATE_HI); msgFit(); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
+  const showGate = (msg, form) => { gate.hidden = false; gateArt(); if (form) gate.querySelector('.gcard').classList.remove('code'); gSay(...(Array.isArray(msg) ? msg : [msg || ''])); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
@@ -135,11 +135,14 @@
     const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 16);
     for (const [ls, fs] of [['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
   }
-  // the line above the email field: one line (Sisi, 10 Dec 2026); on a narrow card the type gets a whole pixel smaller
-  function msgFit() {
-    gMsg.style.fontSize = ''; if (!gMsg.classList.contains('one') || gate.hidden) return;
-    for (let fs = 16; fs >= 11; fs--) { gMsg.style.fontSize = fs + 'px'; if (gMsg.scrollWidth <= gMsg.clientWidth) break; }
+  // the card's messages (Sisi, 13 Dec 2026): short standalone phrases, each on its own line and never wrapped; when one
+  // doesn't fit a narrow card the type gets a whole pixel smaller (the pixel font stays sharp), never cut off
+  function gSay(...lines) { gMsg.classList.remove('one'); gMsg.textContent = ''; gMsg.append(...lines.map(l => typeof l === 'string' ? gLine(l) : l)); msgFit(); }
+  function fitLines(box, max, min) {
+    box.style.fontSize = ''; const ls = [...box.querySelectorAll('.gl')]; if (!ls.length || gate.hidden || !box.offsetWidth) return;
+    for (let fs = max; fs >= min; fs--) { box.style.fontSize = fs + 'px'; if (ls.every(l => l.scrollWidth <= l.clientWidth)) break; }
   }
+  function msgFit() { fitLines(gMsg, 16, 12); const n = document.querySelector('#gCode .gnote'); if (n) fitLines(n, 13, 11); }
   addEventListener('resize', () => { try { countFit(); msgFit(); } catch (e) {} });
   // "Join 12 gardeners …" on the sign-up screen, with the real number of gardens
   async function showCount() {
@@ -185,7 +188,7 @@
   }
 
   if (!window.supabase || !CFG.url || !CFG.key || /YOUR_/.test(CFG.url + CFG.key)) {
-    showGate('Setup missing: add the Supabase URL and key in config.js.', false); return;
+    showGate(['Setup missing.', 'Add the keys in config.js.'], false); return;
   }
   const sb = window.supabase.createClient(CFG.url, CFG.key, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' },
@@ -1055,9 +1058,9 @@
     const inv = inviteCode() || KEEPER;
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
     if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
-      console.warn('[garden] invite only', error); return 'That did not work. Please try again in a minute.'; }
+      console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
     if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return ''; }
-    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? 'The garden has sent all its login emails for this hour. Please try again a little later.' : 'Hmm, the login email did not go out. Check the address and try again.'; }
+    if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
     setSent(email); return '';
   }
   /* ---------- one way in (Sisi, 6 Dec 2026, evening: "make sign up easier, no password"): your email, a code, the garden.
@@ -1066,10 +1069,10 @@
   async function codeFlow(email) {
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
     gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // a message after the first line may wrap (it ran past the card)
-    gBusy(true); gMsg.textContent = 'Sending…';
+    gBusy(true); gSay('Sending…');
     const bad = await sendMail(email);
     gBusy(false);
-    if (bad) { gMsg.textContent = bad; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    if (bad) { gSay(...bad); try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     setPending(email); askCode(email);
   }
   gForm.addEventListener('submit', async e => {
@@ -1088,13 +1091,13 @@
   const gResend = $('gResend'); let resendT = 0;
   function tickResend() {
     clearTimeout(resendT); const left = waitLeft(codeEmail);
-    gResend.textContent = left ? 'a new one in ' + left + 's' : 'send a new one';
+    gResend.textContent = left ? 'Resend code in ' + left + 's' : 'Resend code';
     gResend.classList.toggle('off', !!left); if (left) resendT = setTimeout(tickResend, 1000);
   }
   gResend.addEventListener('click', async e => {
     e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
-    gMsg.textContent = 'Sending…'; const bad = await sendMail(codeEmail);
-    gMsg.textContent = bad || 'New email sent. Only the newest one works.'; tickResend();
+    gSay('Sending…'); const bad = await sendMail(codeEmail);
+    gSay(...(bad || ['New code sent!', 'Use the latest code.'])); tickResend();
   });
   // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
   // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
@@ -1115,9 +1118,9 @@
     codeEmail = email; gate.hidden = false; gateArt(); gForm.hidden = true; gCode.hidden = false; gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // the one-line rule is for the first screen only (it pushed this text past the card)
     gate.querySelector('.gcard').classList.add('code'); envDraw();
     const spamy = /@(web|gmx|freenet|t-online)\./i.test(email);
-    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt)' : 'Check your spam folder';   // "Nothing yet?" stands on its own line above
-    if (note) gMsg.textContent = note;
-    else { gMsg.textContent = ''; gMsg.append('I sent a login code to', document.createElement('br'), gChip(email)); }
+    $('gNoteT').textContent = spamy ? 'Check Spam (Unbekannt).' : 'Check your spam folder.';
+    if (note) gSay(...note);
+    else gSay('I sent a login code to', gChip(email));
     tickResend();
     gTok.value = ''; boxPaint(); setTimeout(() => { try { gTok.focus(); } catch (e) {} }, 50);
   }
@@ -1205,13 +1208,13 @@
 
   gCode.addEventListener('submit', async e => {
     e.preventDefault();
-    const token = gTok.value.replace(/\D/g, ''); if (token.length !== CODE_LEN) { gMsg.textContent = 'The code has ' + CODE_LEN + ' digits. Type all of them.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
-    gTokBtn.disabled = true; gMsg.textContent = 'Checking…';
+    const token = gTok.value.replace(/\D/g, ''); if (token.length !== CODE_LEN) { gSay('Enter all ' + CODE_LEN + ' digits.'); try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    gTokBtn.disabled = true; gSay('Checking…');
     let { data, error } = await sb.auth.verifyOtp({ email: codeEmail, token, type: 'email' });
     // a brand-new account gets the sign-up email, whose code is a signup code
     if (error) { const r2 = await sb.auth.verifyOtp({ email: codeEmail, token, type: 'signup' }); if (!r2.error) { data = r2.data; error = null; } }
     gTokBtn.disabled = false;
-    if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gMsg.textContent = /rate|too many/i.test(error.message || '') || error.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'That code did not work. Check it, or get a new one below.'; return; }
+    if (error) { console.warn('[garden] code', error); gTok.value = ''; boxPaint(); try { window.__uiErr && window.__uiErr(); } catch (e) {} gSay(...(/rate|too many/i.test(error.message || '') || error.status === 429 ? ['Too many tries.', 'Wait a minute.'] : ['That code didn\u2019t work.', 'Check it or resend.'])); return; }
     clearPending();
     if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
   });
@@ -1236,9 +1239,9 @@
       redirectTo += '?handoff=' + h;
     }
     const { data, error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo, skipBrowserRedirect: true } });
-    if (error || !data || !data.url) { console.warn('[garden] oauth', error); gMsg.textContent = 'That did not work. Please try again.'; try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    if (error || !data || !data.url) { console.warn('[garden] oauth', error); gSay('That didn\u2019t work.', 'Please try again.'); try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     if (!app) { location.href = data.url; return; }
-    gMsg.textContent = 'Sign in in the window that just opened. Then come back here.';
+    gSay('Finish in the new window.', 'Then come back here.');
     if (!window.open(data.url, '_blank')) location.href = data.url;
     watchTicket();
   }
@@ -1249,7 +1252,7 @@
     const h = getTicket(); if (!h || launched) { clearInterval(watching); watching = 0; return; }
     try {
       const { data: rt } = await sb.rpc('take_handoff', { h });
-      if (typeof rt === 'string' && rt) { dropTicket(); clearInterval(watching); watching = 0; const { error } = await sb.auth.refreshSession({ refresh_token: rt }); if (error) showGate('That sign-in did not come through. Please try again.', true); }
+      if (typeof rt === 'string' && rt) { dropTicket(); clearInterval(watching); watching = 0; const { error } = await sb.auth.refreshSession({ refresh_token: rt }); if (error) showGate(['That sign-in didn\u2019t work.', 'Please try again.'], true); }
     } catch (e) {}
   }
   function watchTicket() { if (!watching) watching = setInterval(pickUp, 2000); }
@@ -1262,7 +1265,7 @@
     const { error } = await sb.rpc('put_handoff', { h: handoffIn, rt: session.refresh_token });
     sb.auth.stopAutoRefresh();
     try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    showGate(error ? 'Hmm, that did not work. Open the app and try again.' : "You're signed in. Go back to Sisi's Garden on your home screen.", false);
+    showGate(error ? ['That didn\u2019t work.', 'Open the app and try again.'] : ['You\u2019re signed in.', 'Go back to the app.'], false);
   }
   // signed in through a ticket: hand it over, unless this already is the app that made the ticket
   const ownTicket = !!handoffIn && standalone() && getTicket() === handoffIn;
@@ -1274,8 +1277,8 @@
     const s = data && data.session;
     if (s && forApp(s)) handOver(s);
     else if (s) { clearPending(); sbUserEmail = s.user.email || ''; launch(s); }
-    else if (getTicket()) { showGate('Sign in in the window that opened. Then come back here.', true); watchTicket(); pickUp(); }
+    else if (getTicket()) { showGate(['Finish in the new window.', 'Then come back here.'], true); watchTicket(); pickUp(); }
     else if (!/access_token|error_description/.test(location.hash)) { const pe = getPending(); if (pe) askCode(pe); else showGate(GATE_HI, true); }
-    else if (/error_description/.test(location.hash)) { const pe = getPending(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (pe) askCode(pe, 'That button no longer works, because a newer email replaced it or it was already used. Type the code from your newest email.'); else showGate('That login link no longer works. Only the newest email does. Ask for a new one.', true); }
+    else if (/error_description/.test(location.hash)) { const pe = getPending(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (pe) askCode(pe, ['That link has expired.', 'Use the latest code.']); else showGate(['That link has expired.', 'Ask for a new code.'], true); }
   });
 })();

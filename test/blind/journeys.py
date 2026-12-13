@@ -1472,7 +1472,12 @@ def password_login(pw, chk, device):
         chk("'Use another email' goes back to the one field", wait_seen(pg, em, 3000) and "send you a code" in pg.locator("#gMsg").inner_text().lower())
         em.fill("noa@x"); em.press("Enter")
         chk("Enter in the email field sends the code too", wait_seen(pg, tok, 4000))
-        pg.wait_for_timeout(300); pg.keyboard.type("123456"); pg.wait_for_timeout(1500)
+        pg.wait_for_timeout(300)
+        fits = "()=>[...document.querySelectorAll('#gMsg .gl,#gCode .gnote .gl')].every(l=>l.offsetWidth&&l.scrollWidth<=l.clientWidth)"
+        chk("the code step: short lines, one phrase each, none cut off (Sisi, 13 Dec 2026)", pg.evaluate(fits)
+            and pg.locator("#gNoteT").inner_text().strip() == "Check your spam folder." and pg.locator("#gBack").inner_text().strip() == "Change email"
+            and pg.locator("#gResend").inner_text().strip().startswith("Resend code"))
+        pg.keyboard.type("123456"); pg.wait_for_timeout(1500)
         chk("all six typed digits go in by themselves", pg.evaluate("()=>(window.__vo||[]).some(o=>o.token==='123456')"))
     finally:
         c.close()

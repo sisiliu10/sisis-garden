@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 18:10: login copy in short lines
+- Sisi: every sentence on one line at phone widths, short standalone phrases. All login messages go through `gSay(...)`:
+  one `.gl` line each, nowrap, a whole pixel smaller only if a line doesn't fit (none needs it at 320 px). New copy:
+  "Enter your email." / "I'll send you a code."; after resend "New code sent!" / "Use the latest code."; under the button
+  "Check your spam folder." / "Resend code in 58s" (ready: "Resend code"); footer "Change email"; errors e.g.
+  "That code didn't work." / "Check it or resend.", "Enter all 6 digits.". Phones up to 360 px get less side padding.
+- Test: the sign-in journey checks that every line fits and the new footer and help texts.
+
 ## 13 Dec 2026, 17:45: login code 6 digits, envelope in the game's colours
 - Checked: Supabase sent 8-digit codes, but the card started with 6 boxes and sent 6 typed digits on its own after 0.9 s,
   so a short pause meant a wrong code. Sisi wants fewer digits: 6 (the shortest Supabase allows). `CODE_LEN` in

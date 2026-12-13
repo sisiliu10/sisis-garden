@@ -114,7 +114,9 @@ login: Supabase. Email: Resend.
   step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,
   3 CSS px per pixel), "You've got mail!", "I sent a login code to". The code length is `CODE_LEN` in `bridge.js` (6) and
   must equal Supabase, Authentication, Email, "Email OTP Length" (6 to 10; 6 is the shortest): change both together. One
-  box per digit (3 + 3), the code goes in as soon as it is complete, a shorter one gets "The code has 6 digits".
+  box per digit (3 + 3), the code goes in as soon as it is complete. Every message on the login card is short standalone
+  phrases, one per line, never wrapped (`gSay(...lines)`; `fitLines` shrinks a whole pixel only if needed, 320 px fits):
+  "New code sent!" / "Use the latest code.", "Check your spam folder." / "Resend code in 58s", footer "Change email".
 - Saving: Supabase docs, `gardens/<uid>/...` public-readable, `data/users/<uid>/...` private; row level security allows
   writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties from the browser: Supabase, Open Library (book titles and authors only), Open-Meteo (Munich weather).
