@@ -918,6 +918,7 @@ const IDA_ART={
   voice:[['....k.....','...kk..k..','..kpk...k.','kkkpk.k.k.','kppppk.k.k','kppppk.k.k','kkkpk.k.k.','..kpk...k.','...kk..k..','....k.....'],{k:'#2a2430',p:'#fffdf7'}],
   mute:[['....k.....','...kk.....','..kpk.....','kkkpk.k..k','kppppk.kk.','kppppk.kk.','kkkpk.k..k','..kpk.....','...kk.....','....k.....'],{k:'#2a2430',p:'#fffdf7'}],
   story:[['.kkkkkkkk.','kGkgggggkk','kGkgggggkp','kGkgYYYgkp','kGkgggggkp','kGkgggggkp','kGkgggggkp','kGkgggggkp','kkkkkkrkkp','..kppprpkk'],{k:'#2a2430',g:'#6f8f4a',G:'#4f6a36',Y:'#f2d16b',p:'#fffdf7',r:'#e05a5a'}],
+  mic:[['..ppp..','.ppppp.','.ppppp.','.ppppp.','p.ppp.p','p.....p','.ppppp.','...p...','.ppppp.'],{p:'#fffdf7'}],
   go:[['...p...','...pp..','pppppp.','ppppppp','pppppp.','...pp..','...p...'],{p:'#fffdf7'}],
   x:[['k...k','.k.k.','..k..','.k.k.','k...k'],{k:'#2a2430'}],
   heart:[['.k.k.','krkrk','krrrk','.krk.','..k..'],{k:'#2a2430',r:'#e8506c'}],
@@ -939,7 +940,7 @@ idaP.innerHTML='<div class="idain"><div class="idaph" id="idaPh" title="Ida\'s s
   '<button class="idab" id="idaInfo" type="button" aria-label="Ida\'s story" title="Ida\'s story"></button>'+
   '<button class="idab idax" id="idaX" type="button" aria-label="Close"></button></div></div>'+
   '<div class="idav" id="idaTalk"><div class="idalog" id="idaLog" aria-live="polite"></div>'+
-  '<form class="idaf" id="idaF"><input id="idaIn" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Tell Ida something…" aria-label="Tell Ida something"><button class="idago" id="idaGo" type="submit" aria-label="Say it"></button></form></div>'+
+  '<form class="idaf" id="idaF"><input id="idaIn" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Tell Ida something…" aria-label="Tell Ida something"><button class="idamic" id="idaMic" type="button" aria-label="Talk to Ida" aria-pressed="false" hidden></button><button class="idago" id="idaGo" type="submit" aria-label="Say it"></button></form></div>'+
   '<div class="idav idaabout" id="idaAbout" hidden><div class="idapress" id="idaPress"></div><h3>Ida\'s story</h3><div class="idascr" id="idaScr"></div>'+
   '<p class="idavis" id="idaVis" hidden></p>'+
   '<div class="idarow"><button class="blink" id="idaHow" type="button">A note on conversations</button><button class="blink" id="idaBack2" type="button">Back to Ida</button></div></div>'+
@@ -947,6 +948,7 @@ idaP.innerHTML='<div class="idain"><div class="idaph" id="idaPh" title="Ida\'s s
   '<li>Her words are written live by an AI (Claude, by Anthropic).</li>'+
   '<li>To answer, she gets your message, this visit\'s talk and a few things from your garden, like your name, coins and plant names.</li>'+
   '<li>Her voice is made from her words by ElevenLabs. Nothing else goes there.</li>'+
+  '<li>If you talk instead of typing, your browser turns your voice into text (Safari through Apple, Chrome through Google). Only the text reaches Ida.</li>'+
   '<li>She keeps a few notes about you, for you alone. She can forget them any time.</li>'+
   '<li>She knows nothing about other players.</li></ul><p class="idasm" id="idaForMsg" hidden></p>'+
   '<div class="idarow"><button class="blink" id="idaFor" type="button">Ask her to forget me</button><button class="blink" id="idaBack3" type="button">Back to her story</button></div></div></div>';
@@ -1076,8 +1078,22 @@ addEventListener('resize',()=>{if(!idaP.hidden)idaFit();});
 // the tap that opened her panel must not land on it too (on phones the click came after the panel appeared under the finger
 // and opened her story)
 let idaOpenAt=0;idaP.addEventListener('click',e=>{if(performance.now()-idaOpenAt<400){e.stopPropagation();e.preventDefault();}},true);
-function closeIda(){idaHush();idaP.hidden=true;document.body.classList.remove('idaon');idaTypeEnd();if(document.activeElement===idaIn)idaIn.blur();idaView('talk');}
+function closeIda(){if(idaRec){try{idaRec.abort();}catch(e){}}idaHush();idaP.hidden=true;document.body.classList.remove('idaon');idaTypeEnd();if(document.activeElement===idaIn)idaIn.blur();idaView('talk');}
 idaP.querySelector('#idaX').onclick=closeIda;
+/* talking instead of typing (Sisi, 13 Dec 2026: "no need to type, I can talk into the microphone"): the browser's own speech
+   recognition (Safari through Apple, Chrome through Google; the note on conversations says so). Tap the mic, speak, and
+   when you stop, what you said goes to Ida; her voice hushes while you talk. Tap again to stop. No mic support: no button. */
+const IdaSR=window.SpeechRecognition||window.webkitSpeechRecognition,idaMicB=idaP.querySelector('#idaMic');let idaRec=null,idaHeard='';
+if(IdaSR&&!SOLO){idaMicB.hidden=false;idaMicB.appendChild(idaArt('mic'));idaMicB.onclick=()=>{if(idaRec){try{idaRec.stop();}catch(e){}}else idaListen();};}
+function idaListen(){if(idaBusy||idaRec||!IdaSR)return;idaHush();let r;try{r=new IdaSR();}catch(e){return;}idaRec=r;idaHeard='';
+  r.lang=navigator.language||'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  idaP.classList.add('listening');idaMicB.setAttribute('aria-pressed','true');idaIn.placeholder='Listening…';
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;idaHeard=t;idaIn.value=t;};
+  r.onerror=e=>{if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))idaLine('act','Ida can\u2019t hear you. Allow the microphone for this page.');};
+  r.onend=()=>{idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute('aria-pressed','false');idaIn.placeholder='Tell Ida something…';
+    const v=idaHeard.trim();idaHeard='';if(v){idaIn.value='';idaSend(v,false);}};
+  try{r.start();}catch(e){idaRec=null;idaP.classList.remove('listening');idaMicB.setAttribute('aria-pressed','false');}}
+window.__idaListen=()=>{idaListen();return !!idaRec;};
 idaP.querySelector('#idaF').onsubmit=e=>{e.preventDefault();const v=idaIn.value;idaIn.value='';idaSend(v,false);};
 idaIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeIda();}});
 idaP.addEventListener('keydown',e=>{if(e.key==='Escape'&&idaP.dataset.view!=='talk'){e.preventDefault();idaView('talk');}});

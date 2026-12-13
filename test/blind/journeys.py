@@ -1231,6 +1231,7 @@ def cafe(pw, chk, device):
     C = lambda: pg.evaluate("()=>window.__cafe()")
     spot = lambda k: tuple(pg.evaluate(f"()=>window.__cafeSpot('{k}')"))
     last = lambda: pg.evaluate("()=>(window.__ai||[]).filter(b=>b&&b.kind==='npc').slice(-1)[0]||null")
+    c.context.add_init_script("""window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){setTimeout(()=>{const t=window.__fakeHeard||'';this.onresult&&this.onresult({results:[[{transcript:t}]]});this.onend&&this.onend();},300);}stop(){}abort(){}};""")
     try:
         c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)")
         pg.evaluate("""()=>{window.__aiReply=b=>b&&b.kind==='npc-event'?{stage:'regular',days:4,recent:{key:'order-flat white',at:Date.now()}}
@@ -1263,6 +1264,14 @@ def cafe(pw, chk, device):
         chk("you type a line and send it: Ida answers", wait_text_fn(pg, lambda: "You said: An oat latte please" in pg.locator("#idaLog").inner_text(), 6000), pg.locator("#idaLog").inner_text()[-200:])
         b = last() or {}
         chk("your line goes with this visit's talk so far", b.get("line") == "An oat latte please" and b.get("hello") is False and len(b.get("hist") or []) >= 1, str(b)[:300])
+        # talking instead of typing (Sisi, 13 Dec 2026): a stand-in for the browser's speech recognition hears a line
+        pg.evaluate("""()=>{window.__fakeHeard='Hello Ida, how are you';}""")
+        pg.wait_for_timeout(900)
+        mic = pg.locator("#idaMic")
+        chk("a microphone next to the arrow (where the browser can hear)", mic.is_visible())
+        c.press(mic)
+        chk("tap the mic, speak: what you said goes to Ida and she answers", wait_text_fn(pg, lambda: "You said: Hello Ida, how are you" in pg.locator("#idaLog").inner_text(), 8000), pg.locator("#idaLog").inner_text()[-200:])
+        chk("the note on conversations says where the voice goes", "Apple" in pg.evaluate("()=>document.querySelector('#idaHowV').textContent"))
         if not c.mobile:
             x0 = pg.evaluate("()=>__cafe()")
             inp.fill(""); inp.type("eee wasd"); pg.wait_for_timeout(400)

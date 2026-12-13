@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:15: talking to Ida by voice
+- Sisi: "talk into the microphone, no need to type". A rose mic button next to the arrow (only where the browser has speech
+  recognition, not in the portal): tap, speak, the words appear in the field, and when you stop they go to Ida; her voice
+  hushes while you talk; tap again to stop. Language from the browser. The note on conversations now says the browser turns
+  your voice into text (Safari through Apple, Chrome through Google) and only the text reaches Ida. Test: a stand-in
+  recognition in the café journey.
+
 ## 13 Dec 2026, 19:05: the order board after Sisi's second reference
 - Taller village notice board (about 42 x 48): red tiled roof in brick rows with a light rim, a wall of uneven planks in
   three browns with dark seams, posts with a crossbar near the ground, leaves climbing; today's three slips among old notes

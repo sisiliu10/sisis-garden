@@ -1550,6 +1550,11 @@ body.inforest #ripe,body.inforest #bAdd{display:none}   /* garden things: not in
 .idago canvas{display:block}
 .idago:hover{background:#7fa058}
 .idago:active{transform:translate(2px,2px);box-shadow:none}
+/* the microphone next to the arrow (13 Dec 2026): rose like her cups; while listening it blinks and the field says "Listening…" */
+.idamic{flex:none;width:40px;min-width:40px;background:#c96f6f;border:2px solid #2a2430;box-shadow:2px 2px 0 #2a2430;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.idamic[hidden]{display:none}.idamic canvas{display:block}.idamic:hover{background:#d98080}.idamic:active{transform:translate(2px,2px);box-shadow:none}
+.listening .idamic{background:#e8506c;animation:idamic 1s steps(2) infinite}
+@keyframes idamic{50%{background:#c96f6f}}
 .idav[hidden]{display:none}
 .idav h3{margin:12px 0 8px;font-size:16px;line-height:20px;text-align:left}
 .idanb{background:#fffdf7 repeating-linear-gradient(180deg,transparent 0 19px,#e6d4b2 19px 20px);border:0;border-left:2px solid #f4a7b9;padding:0 10px 0 12px;min-height:80px;max-height:min(26vh,180px);overflow-y:auto;font-size:14px;line-height:20px;text-align:left;white-space:pre-wrap;color:#3a3046}

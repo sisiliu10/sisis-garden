@@ -79,7 +79,8 @@ login: Supabase. Email: Resend.
   (v 2: mems, rel); rules in `functions/agents/npc-mem.ts` (journey "npc rules"). Only checked game events
   ('npc-event': visit, deliver, gift, order) make shared memories; the AI may only propose what the player said, never
   sensitive things, never changes the relationship. Her greeting needs no AI.
-- Talking to Ida (`03-cafe.js`, kind 'npc' in `functions/agents`): typed lines (phone mic key works). Sent to Anthropic
+- Talking to Ida (`03-cafe.js`, kind 'npc' in `functions/agents`): typed lines, or the mic button: the browser's own speech
+  recognition (Safari through Apple, Chrome through Google; the note on conversations says so), the text goes to her when you stop. Sent to Anthropic
   only, never Gemini: the line, this visit's last 8 lines, facts from the player's own game (name, coins, fish, forest
   bag, friends count, time, weather). Her notes (no sensitive things, max 700 chars) in `data/users/<uid>/npc/ida`, that
   player only; "Ask her to forget me" empties them. Nothing about other players. 40 lines per player a day, 400 a day and
