@@ -86,7 +86,8 @@ function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:''};}
+  const od=o.o&&typeof o.o==='object'&&typeof o.o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.o.d)?{d:o.o.d,f:n(o.o.f,7)}:{d:'',f:0};   // today's delivered orders (bits)
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',o:od};}
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
@@ -170,7 +171,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
-  vgFlyItems().forEach(o=>L.push(o));return L;}
+  vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
 let vgFly=[];
 function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
@@ -217,20 +218,43 @@ function vegTap(x,y){
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
+  if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   gGo(cx,vgBedRect(vgBedOf(i)).y1+3,()=>{av.back=true;   // in the lane at the open front of the bed, below the plot's column
     const m=vgMine(),q2=m.p[i];
     if(!q2){openVegSeeds(i);return;}
     if(vgProg(q2)<1){openVegPlot(i);return;}
     vgHarvest(i);});
   return true;}
+/* the harvest (Sisi, 13 Dec 2026: "more fun, the phone should buzz"): now and then a crop comes up big (two for the crate) or
+   golden (it sells on the spot for four times its price); three or more in a row pay a coin each on top */
+function vgLuck(){const r=Math.random();return r<.05?'gold':r<.14?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
-  m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();   /* never in the first round; tests set __vgLuck */
+  m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();
+  const [cx,cy]=VPLOTS[i];if(luck!=='gold')vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
   // until you have sold once, the line says where the money is (Sisi, 10 Dec 2026: André didn't know what to do with his pumpkins)
-  vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+  let line='+1 '+v.n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate');
+  if(luck==='big')line='A big one! +2 '+v.n;
+  if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
+  if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+'  '+(vgRun+1)+' in a row';}
+  vgLast={k:q.c,luck};if(line)vgSay(i,line);try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
+  buzz(luck?'win':vgRun>=2?'double':'tap');}
+let vgLast=null;
+/* a golden crop (Vera): the crop itself pops up out of the plot in gold with a white shine, hangs a moment, and "+64" floats up
+   in outlined gold digits; no banner */
+let vgGold=[];
+function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o.t<1600);
+  return vgGold.map(o=>({y:999,d:()=>{const e=(now-o.t)/1000,up=Math.round(Math.min(1,e/.25)*6),x=o.x,y=o.y-up;
+    const greens=new Set(Object.values(VEG_LEAF));vegArt((a,b,c)=>{if(c==='#2a2430'||greens.has(c)){R(a,b,1,1,c);return;}const h=parseInt(c.slice(1),16),l=((h>>16)*3+((h>>8)&255)*4+(h&255))/8;R(a,b,1,1,l>215?'#fff6b0':l>110?'#ffd23f':'#e8b830');},o.k,x,y);   /* leaves stay green, only the crop turns gold (Vera) */
+    if(Math.floor(e*6)%2===0)R(x-3,y-9,1,1,'#ffffff');   // a shine that winks
+    const ty=o.y-22-Math.round(e*10),str='+'+o.g,w=str.length*4;
+    for(let k=0;k<str.length;k++){const ch=str[k],bx=x-(w>>1)+k*4;
+      const pts=ch==='+'?[[1,0],[0,1],[1,1],[2,1],[1,2]].map(([a,b])=>[a,b+1]):null;
+      const put=(cx2,cy2,c)=>{if(pts){pts.forEach(([a,b])=>R(cx2+a,cy2+b,1,1,c));}else{const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'}[ch];for(let i=0;i<15;i++)if(F[i]==='1')R(cx2+i%3,cy2+Math.floor(i/3),1,1,c);}};
+      [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
   if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
@@ -346,3 +370,4 @@ window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;c
   try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
     X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
 window.__vegFill=o=>{const m=vgMine();Object.assign(m.b,o);openVegCrate();};   // tests: put things in your crate and open it
+window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago

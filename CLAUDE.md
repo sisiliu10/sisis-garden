@@ -141,6 +141,9 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   3 berries once a day (`d` = the day picked). Your own row `gardens/<uid>/x/veg` (crop and sowing time per plot, crate counts),
   public so visitors' games draw the patch; visitors only look. Portal: browser only. Next: a market stall (sell live to
   a visitor, daily prices from the date), then kitchen recipes.
+- Order board (`10-orders.js`, Sisi 13 Dec 2026, "real game loops", not tied to Ida): three orders a day from Marta, Otto, Pia,
+  Leon by the path below the hedge, same for everyone (from the date), paid more than the crate; delivered ones in the veg row
+  (`o`). Tapping a ripe plot harvests at once; big and golden crops; `buzz()` for haptics (iPhone: switch tick on finger lift).
 - Wild patches (`10-lawn.js`, Sisi 10 Dec 2026, replaces the whole-lawn mowing of 6 Dec: "no fun to mow the whole lawn"):
   while you're away a few patches come up on open lawn (tall grass, thistle, dandelion; half a day 2, a day 4, two days 6-8,
   never more than 8; they grow taller with the days, the dandelion turns to a puffball). Tap one: you walk over and pull it

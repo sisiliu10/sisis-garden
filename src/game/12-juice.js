@@ -173,3 +173,19 @@ function sqDrawK(k,ax,ay,w,h,fn){if(Math.abs(k)<.04){fn();return;}
   const b=sqB.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,sqB.width,sqB.height);b.imageSmoothingEnabled=false;b.drawImage(sqA,0,0,w,h,0,0,w2,h2);
   X.drawImage(sqB,0,0,w2,h2,ax-Math.floor(w2/2),ay-h2,w2,h2);}
 window.__sq=()=>SQ_LOG.slice();window.__sqHit=(k,a)=>sqHit(k,a);
+
+/* haptics (Sisi, 13 Dec 2026: "the phone should buzz when you harvest"): Android and others through navigator.vibrate; iPhone
+   Safari has no vibrate, but toggling a hidden switch gives its own tick, only inside a tap, so a buzz asked for while the
+   finger is down waits for the finger to lift. Kinds: tap (light), double, win. */
+const BUZZ={tap:[12],double:[10,40,10],win:[18,50,18,50,30]};
+let buzzWant=null,buzzSw=null,buzzN=0;
+function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);buzzSw=l;}
+  for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
+function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
+function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
+let ptrDownNow=false;
+addEventListener('pointerdown',()=>{ptrDownNow=true;},true);
+addEventListener('pointerup',()=>{ptrDownNow=false;if(buzzWant){const k=buzzWant;buzzWant=null;buzzNow(k);}},true);
+addEventListener('pointercancel',()=>{ptrDownNow=false;buzzWant=null;},true);
+window.__buzzN=()=>buzzN;

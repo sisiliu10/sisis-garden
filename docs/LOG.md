@@ -2007,3 +2007,17 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Sisi: the "Your vegetables" card looked ugly. Now one aligned line per kind (icon, "Carrot ×1", "16 each today"), on the
   right one fixed-width "Sell ● 16" button, a yellow "Sell everything" under the list, a darker short note, and only the ×
   closes (the extra Close link is hidden: `#vegX`). Test hook `__vegFill`. Vera: ship.
+
+## 13 Dec 2026: a real vegetable loop (order board, juicy harvest, buzz)
+- Sisi: "Gemüse ernten säen verkaufen more fun, wirkliche game loops im Garten", "von Ida entkoppeln", "Handy soll vibrieren
+  beim Ernten". New `10-orders.js`: an order board by the path below the hedge (`ORD_AT`). Every day three orders from Marta,
+  Otto, Pia and Leon (never Ida), the same for everyone from the date (`ordToday`): a quick, a middle and a big one, no kind
+  twice; they pay about half again what the crate does, all three 25 more. Delivered ones live in the veg row (`o:{d,f}`, also
+  in bridge `vegDoc`). The slips blink a gold dot when your crate can fill them, get a green stamp when delivered, a ribbon
+  when all three are done. Journey "orders".
+- Harvest: a ripe plot is picked the moment you tap it; sometimes a big one (+2 in the crate) or a golden one (sold on the spot
+  for 4x: the crop pops up in gold, "+64" floats up in outlined digits, no banner); three or more in a row pay +1 each. No luck
+  in the first round or in tests (`__vgLuck` sets it).
+- Haptics: `buzz(kind)` in `12-juice.js` (tap, double, win): navigator.vibrate, and on iPhone the switch tick, fired when the
+  finger lifts. Vera: ship.
+- Ideas not built yet: a garden level with new seeds, care in the beds (thirst, weeds, a crow).

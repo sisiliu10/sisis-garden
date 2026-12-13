@@ -733,7 +733,8 @@
     const p = Array.from({ length: 18 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
       return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
-    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '' };
+    const od = o.o && typeof o.o === 'object' && typeof o.o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.o.d) ? { d: o.o.d, f: n(o.o.f, 7) } : { d: '', f: 0 };   // the order board: which of today's three were delivered
+    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', o: od };
   };
   window.__veg = {
     async load(id) {

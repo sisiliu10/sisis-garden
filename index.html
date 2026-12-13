@@ -1832,6 +1832,21 @@ button.vgsell:active,button.vgall:active{transform:translate(2px,2px);box-shadow
 button.vgall{margin-top:12px;padding:7px 10px;background:#ffd23f}
 button.vgall:hover,button.vgall:focus-visible{background:#f2d16b;outline:none}
 .vegl.crate~.vegn{color:#4a3830}
+
+/* the order board's card (13 Dec 2026): three orders, one box each, who and why on top, what they want and the button below */
+.ordl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ordc{border:2px solid #f6ead2;padding:8px 10px;background:#fffdf7}
+.ordc.done{background:#fffdf7}
+.ordh{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:#4a3830}
+.ordh i{width:8px;height:8px;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.ordh b{color:var(--ink);font-size:15px}
+.ordw{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ordi{display:flex;align-items:center;gap:3px;font:600 14px PxNum,'Pixelify Sans',sans-serif;color:#9f9ca2}
+.ordi.ok{color:#3c8a3a}
+.ordi canvas{width:30px;height:28px;image-rendering:pixelated}
+button.ordb{width:auto;min-width:96px;margin-left:auto}
+button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
+.ordn{margin:12px 0 0;font-size:13px;line-height:18px;color:#4a3830}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -11369,7 +11384,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
   if(scene==='garden'&&Math.abs(x-WS.x)<WS.L+1&&Math.abs(y-(WS.y-1))<3) return true;   // the seesaw
   if(scene==='garden'&&lineBlocked(x,y)) return true;
-  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y)||floraBlocked(x,y))) return true;
+  if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y)||ordBlocked(x,y)||floraBlocked(x,y))) return true;
   if(decoBlocked(x,y)) return true;
   if(scene==='garden'&&x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-6&&y<COMP.y+2) return true;
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
@@ -11434,6 +11449,7 @@ function gardenDown(e){
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
+  if(ordTap(lx,ly))return;   // the order board
   if(vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
@@ -17143,7 +17159,8 @@ function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:''};}
+  const od=o.o&&typeof o.o==='object'&&typeof o.o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.o.d)?{d:o.o.d,f:n(o.o.f,7)}:{d:'',f:0};   // today's delivered orders (bits)
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',o:od};}
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
@@ -17227,7 +17244,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
-  vgFlyItems().forEach(o=>L.push(o));return L;}
+  vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
 let vgFly=[];
 function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
@@ -17274,20 +17291,43 @@ function vegTap(x,y){
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
+  if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   gGo(cx,vgBedRect(vgBedOf(i)).y1+3,()=>{av.back=true;   // in the lane at the open front of the bed, below the plot's column
     const m=vgMine(),q2=m.p[i];
     if(!q2){openVegSeeds(i);return;}
     if(vgProg(q2)<1){openVegPlot(i);return;}
     vgHarvest(i);});
   return true;}
+/* the harvest (Sisi, 13 Dec 2026: "more fun, the phone should buzz"): now and then a crop comes up big (two for the crate) or
+   golden (it sells on the spot for four times its price); three or more in a row pay a coin each on top */
+function vgLuck(){const r=Math.random();return r<.05?'gold':r<.14?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
-  m.b[q.c]=(m.b[q.c]||0)+1;m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();   /* never in the first round; tests set __vgLuck */
+  m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();
+  const [cx,cy]=VPLOTS[i];if(luck!=='gold')vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
   // until you have sold once, the line says where the money is (Sisi, 10 Dec 2026: André didn't know what to do with his pumpkins)
-  vgSay(i,'+1 '+vegBy(q.c).n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate'));try{Sfx.harvest(vgRun);}catch(e){}try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+  let line='+1 '+v.n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate');
+  if(luck==='big')line='A big one! +2 '+v.n;
+  if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
+  if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+'  '+(vgRun+1)+' in a row';}
+  vgLast={k:q.c,luck};if(line)vgSay(i,line);try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
+  buzz(luck?'win':vgRun>=2?'double':'tap');}
+let vgLast=null;
+/* a golden crop (Vera): the crop itself pops up out of the plot in gold with a white shine, hangs a moment, and "+64" floats up
+   in outlined gold digits; no banner */
+let vgGold=[];
+function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o.t<1600);
+  return vgGold.map(o=>({y:999,d:()=>{const e=(now-o.t)/1000,up=Math.round(Math.min(1,e/.25)*6),x=o.x,y=o.y-up;
+    const greens=new Set(Object.values(VEG_LEAF));vegArt((a,b,c)=>{if(c==='#2a2430'||greens.has(c)){R(a,b,1,1,c);return;}const h=parseInt(c.slice(1),16),l=((h>>16)*3+((h>>8)&255)*4+(h&255))/8;R(a,b,1,1,l>215?'#b8e0a8':l>110?'#ffd23f':'#ffd23f');},o.k,x,y);   /* leaves stay green, only the crop turns gold (Vera) */
+    if(Math.floor(e*6)%2===0)R(x-3,y-9,1,1,'#ffffff');   // a shine that winks
+    const ty=o.y-22-Math.round(e*10),str='+'+o.g,w=str.length*4;
+    for(let k=0;k<str.length;k++){const ch=str[k],bx=x-(w>>1)+k*4;
+      const pts=ch==='+'?[[1,0],[0,1],[1,1],[2,1],[1,2]].map(([a,b])=>[a,b+1]):null;
+      const put=(cx2,cy2,c)=>{if(pts){pts.forEach(([a,b])=>R(cx2+a,cy2+b,1,1,c));}else{const F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'}[ch];for(let i=0;i<15;i++)if(F[i]==='1')R(cx2+i%3,cy2+Math.floor(i/3),1,1,c);}};
+      [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
   if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgTime(v.ms));return true;}
@@ -17403,6 +17443,79 @@ window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;c
   try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
     X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
 window.__vegFill=o=>{const m=vgMine();Object.assign(m.b,o);openVegCrate();};   // tests: put things in your crate and open it
+window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago
+/* ---------- the order board (Sisi, 13 Dec 2026: "make sowing, harvesting and selling a real loop"; "not tied to Ida") ----------
+   A notice board by the path below the hedge. Every day three orders from the town's people (Marta, Otto, Pia, Leon), the same
+   for everyone (from the date): a quick one, a middle one and a big one. Bring what they ask for from your crate and they pay
+   more than the crate does; all three in a day pay a bonus. Which of today's you delivered lives in your veg row (o: {d, f}),
+   so visitors see the board too, read-only. */
+const ORD_AT={x:96,y:482};
+const ORD_WHO=[
+  {k:'marta',n:'Marta',c:'#d9483b',why:['for the bakery','for tomorrow\'s bread','for a soup']},
+  {k:'otto',n:'Otto',c:'#4b9bd6',why:['for his stall','for the market','for his neighbours']},
+  {k:'pia',n:'Pia',c:'#f2a03a',why:['for a picnic','for her rabbit','for a party']},
+  {k:'leon',n:'Leon',c:'#3c8a3a',why:['for the camp','for a long walk','for his grandma']}];
+const ORD_TIER=[{kinds:['radish','lettuce','potato'],n:[3,5],x:1.5,add:3},{kinds:['potato','tomato','carrot'],n:[2,3],x:1.5,add:6},{kinds:['carrot','cabbage','straw','beet','pumpkin'],n:[1,2],x:1.5,add:10}];   // about half again what the crate pays
+const ORD_ALL=25;   // all three in a day
+function ordRng(seed){let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296;};}
+// today's three orders: who, what (one or two kinds), why, and what they pay
+function ordToday(){const day=vgToday(),r=ordRng('orders'+day),who=ORD_WHO.slice();
+  for(let i=who.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[who[i],who[j]]=[who[j],who[i]];}
+  const used=new Set();
+  return ORD_TIER.map((T,ti)=>{const w=who[ti],ks=T.kinds.filter(k=>!used.has(k)),want={};const nk=ti===0&&r()<.5?2:ti===1&&r()<.4?2:1;
+    for(let j=0;j<nk;j++){const k=ks.splice(Math.floor(r()*ks.length),1)[0];used.add(k);want[k]=T.n[0]+Math.floor(r()*(T.n[1]-T.n[0]+1));}
+    let pay=T.add;for(const k in want)pay+=vegBy(k).sell*want[k];pay=Math.round(pay*T.x);
+    return {i:ti,who:w,want,pay,why:w.why[Math.floor(r()*w.why.length)]};});}
+function ordDone(){const o=vgHere().o||{d:'',f:0};return o.d===vgToday()?o.f:0;}
+const ordHas=want=>{const b=vgHere().b||{};return Object.keys(want).every(k=>(b[k]||0)>=want[k]);};
+function ordDeliver(i){if(visiting)return false;const O=ordToday()[i],m=vgMine();if(!O||ordDone()&1<<i||!ordHas(O.want))return false;
+  for(const k in O.want)m.b[k]-=O.want[k];
+  const f=ordDone()|1<<i;m.o={d:vgToday(),f};vgSave();
+  earnCoins(O.pay,ORD_AT.x,ORD_AT.y-18,'order');sqHit('ordboard',.9);
+  if(f===7)setTimeout(()=>{earnCoins(ORD_ALL,ORD_AT.x,ORD_AT.y-18,'orders');try{Sfx.yay();}catch(e){}buzz('win');},500);else buzz('double');
+  return true;}
+
+/* the board: two posts, a little roof, cork, three paper slips; a delivered slip gets a green stamp, all three a ribbon */
+function drawOrdBoard(t){const x=ORD_AT.x,y=ORD_AT.y,K='#2a2430',f=ordDone(),sn=winterOn();
+  ell(x,y+1,15,2,'#4f9e43');
+  R(x-13,y-22,3,23,K);R(x-12,y-21,1,21,'#8a5a36');R(x+10,y-22,3,23,K);R(x+11,y-21,1,21,'#8a5a36');   // posts
+  R(x-14,y-23,29,10,K);R(x-13,y-22,27,8,'#c69f72');R(x-13,y-22,27,1,'#dab78c');R(x-13,y-15,27,1,'#a06c48');   // the board
+  R(x-15,y-26,31,3,K);R(x-14,y-25,29,1,'#a06c48');if(sn)R(x-14,y-27,29,1,'#ffffff');   // its little roof
+  const ords=ordToday();
+  ords.forEach((O,i)=>{const px=x-11+i*9,py=y-21+(i===1?1:0),done=f&1<<i;
+    R(px,py,7,7,K);R(px+1,py+1,5,5,done?'#f6ead2':'#fffdf7');R(px+3,py,1,1,O.who.c);   // a slip with its pin
+    if(done){R(px+2,py+3,1,1,'#3c8a3a');R(px+3,py+4,1,1,'#3c8a3a');R(px+4,py+2,1,2,'#3c8a3a');}   // stamped
+    else{R(px+2,py+2,3,1,'#9f9ca2');R(px+2,py+4,2,1,'#9f9ca2');if(!visiting&&ordHas(O.want)&&Math.floor(t*2+i)%2){R(px+4,py+4,5,5,K);R(px+5,py+5,3,3,'#ffd23f');R(px+5,py+5,1,1,'#b8e0a8');}}});   // ready: a blinking gold dot on the corner (Vera)   // ready: a blink
+  if(f===7){R(x-3,y-13,7,3,K);R(x-2,y-12,5,1,'#e8506c');R(x-2,y-11,1,2,'#e8506c');R(x+2,y-11,1,2,'#e8506c');}}   // all three: a ribbon
+function ordItems(t){return scene==='garden'?[{y:ORD_AT.y,d:()=>sqDraw('ordboard',ORD_AT.x,ORD_AT.y+2,36,34,()=>drawOrdBoard(t))}]:[];}
+const ordBlocked=(x,y)=>Math.abs(x-ORD_AT.x)<15&&y>ORD_AT.y-4&&y<ORD_AT.y+3;
+const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<16&&y>ORD_AT.y-28&&y<ORD_AT.y+3;
+function ordTap(x,y){if(scene!=='garden'||!ordAt(x,y))return false;gGo(ORD_AT.x,ORD_AT.y+6,()=>{av.back=true;openOrders();});return true;}
+function ordReadyN(){if(visiting)return 0;const f=ordDone();return ordToday().filter((O,i)=>!(f&1<<i)&&ordHas(O.want)).length;}
+
+/* the card: three orders, each a line who and why, what they want with how many you have, what they pay, and Deliver */
+const ordM=document.createElement('div');ordM.className='modal';ordM.id='ordM';
+ordM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="ordT">Today\'s orders</div><div class="ordl" id="ordL"></div><p class="ordn" id="ordN"></p></div>';
+document.body.appendChild(ordM);ordM.addEventListener('click',e=>{if(e.target===ordM)ordM.classList.remove('show');});
+function openOrders(){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
+  ordM.querySelector('#ordT').textContent=visiting?'Their orders today':'Today\'s orders';
+  ordToday().forEach((O,i)=>{const done=f&1<<i,card=document.createElement('div');card.className='ordc'+(done?' done':'');card.dataset.i=i;
+    const head=document.createElement('div');head.className='ordh';const nm=pgEl('b','',O.who.n);nm.style.color=O.who.c;   // the name in their colour (Vera: no checkbox squares)
+    head.append(nm,pgEl('span','',' '+O.why));card.appendChild(head);
+    const row=document.createElement('div');row.className='ordw';
+    for(const k in O.want){const it=document.createElement('span');it.className='ordi'+((b[k]||0)>=O.want[k]?' ok':'');it.append(vegIcon(k),pgEl('span','',done?O.want[k]+'/'+O.want[k]+' ✓':(visiting?'':Math.min(b[k]||0,O.want[k])+'/')+O.want[k]));if(done)it.classList.add('ok');it.title=vegBy(k).n;row.appendChild(it);}
+    const btn=document.createElement('button');btn.type='button';btn.className='vgsell ordb';btn.dataset.i=i;
+    const ci=document.createElement('i');ci.className='ci';
+    if(done){btn.disabled=true;btn.append(pgEl('span','','Delivered'));}
+    else{btn.append(pgEl('span','',visiting?'Pays':'Deliver'),ci,pgEl('span','vn',String(O.pay)));btn.disabled=visiting||!ordHas(O.want);}
+    btn.onclick=()=>{if(ordDeliver(i))openOrders();};
+    row.appendChild(btn);card.appendChild(row);box.appendChild(card);});
+  ordM.querySelector('#ordN').textContent=f===7?'All three delivered. New orders tomorrow.':'All three today pay '+ORD_ALL+' more. New orders every day.';
+  ordM.classList.add('show');}
+window.__orders=()=>({list:ordToday().map(O=>({who:O.who.k,want:O.want,pay:O.pay})),done:ordDone(),ready:ordReadyN(),open:ordM.classList.contains('show')});
+window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-14];
+window.__ordOpen=()=>openOrders();
+window.__ordDeliver=i=>ordDeliver(i);
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
    "The project tracking idea should go everywhere, but I still want to sow single plants and watch them grow." No names,
    no progress you set, no notes, no skills: you pick a seed, it goes into the lawn where you stand (the free spot nearest to
@@ -20551,6 +20664,22 @@ function sqDrawK(k,ax,ay,w,h,fn){if(Math.abs(k)<.04){fn();return;}
   const b=sqB.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,sqB.width,sqB.height);b.imageSmoothingEnabled=false;b.drawImage(sqA,0,0,w,h,0,0,w2,h2);
   X.drawImage(sqB,0,0,w2,h2,ax-Math.floor(w2/2),ay-h2,w2,h2);}
 window.__sq=()=>SQ_LOG.slice();window.__sqHit=(k,a)=>sqHit(k,a);
+
+/* haptics (Sisi, 13 Dec 2026: "the phone should buzz when you harvest"): Android and others through navigator.vibrate; iPhone
+   Safari has no vibrate, but toggling a hidden switch gives its own tick, only inside a tap, so a buzz asked for while the
+   finger is down waits for the finger to lift. Kinds: tap (light), double, win. */
+const BUZZ={tap:[12],double:[10,40,10],win:[18,50,18,50,30]};
+let buzzWant=null,buzzSw=null,buzzN=0;
+function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);buzzSw=l;}
+  for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
+function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
+function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
+let ptrDownNow=false;
+addEventListener('pointerdown',()=>{ptrDownNow=true;},true);
+addEventListener('pointerup',()=>{ptrDownNow=false;if(buzzWant){const k=buzzWant;buzzWant=null;buzzNow(k);}},true);
+addEventListener('pointercancel',()=>{ptrDownNow=false;buzzWant=null;},true);
+window.__buzzN=()=>buzzN;
 /* ================= players' signals and the portal (CrazyGames tips, Sisi 5 Dec 2026) =================
    1. Where new players stop: each new player sends every step of the way once (opened, named, walked, planted...,
       3/10/30 minutes, came back the next day). Only the step, web or portal, phone or computer: no id, no name, nothing
@@ -20978,7 +21107,7 @@ function render(t){
   REEDS.forEach(([x,y,i])=>list.push({y,d:()=>drawReeds(x,y,i,t)}));
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
-  vegItems(t).forEach(o=>list.push(o));
+  vegItems(t).forEach(o=>list.push(o));ordItems(t).forEach(o=>list.push(o));
   floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));   // the wild patches (10-lawn.js)
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
@@ -21276,7 +21405,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797149174"></script>
+<script src="config.js?v=1797157789"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21441,7 +21570,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 09:06';
+  const BUILD = '13.12. 11:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22013,7 +22142,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const p = Array.from({ length: 18 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
       return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
-    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '' };
+    const od = o.o && typeof o.o === 'object' && typeof o.o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.o.d) ? { d: o.o.d, f: n(o.o.f, 7) } : { d: '', f: 0 };   // the order board: which of today's three were delivered
+    return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', o: od };
   };
   window.__veg = {
     async load(id) {
@@ -22284,7 +22414,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 09:06';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 11:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

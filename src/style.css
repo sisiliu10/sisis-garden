@@ -1814,3 +1814,18 @@ button.vgsell:active,button.vgall:active{transform:translate(2px,2px);box-shadow
 button.vgall{margin-top:12px;padding:7px 10px;background:#ffd23f}
 button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.crate~.vegn{color:#5a5560}
+
+/* the order board's card (13 Dec 2026): three orders, one box each, who and why on top, what they want and the button below */
+.ordl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ordc{border:2px solid #e3d8c3;padding:8px 10px;background:#fffdf7}
+.ordc.done{background:#f3f7ee}
+.ordh{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:#5a5560}
+.ordh i{width:8px;height:8px;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.ordh b{color:var(--ink);font-size:15px}
+.ordw{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ordi{display:flex;align-items:center;gap:3px;font:600 14px PxNum,'Pixelify Sans',sans-serif;color:#9f9ca2}
+.ordi.ok{color:#3c8a3a}
+.ordi canvas{width:30px;height:28px;image-rendering:pixelated}
+button.ordb{width:auto;min-width:96px;margin-left:auto}
+button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
+.ordn{margin:12px 0 0;font-size:13px;line-height:18px;color:#5a5560}
