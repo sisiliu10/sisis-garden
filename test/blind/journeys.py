@@ -1477,6 +1477,12 @@ def password_login(pw, chk, device):
         chk("the code step: short lines, one phrase each, none cut off (Sisi, 13 Dec 2026)", pg.evaluate(fits)
             and pg.locator("#gNoteT").inner_text().strip() == "Check your spam folder." and pg.locator("#gBack").inner_text().strip() == "Change email"
             and pg.locator("#gResend").inner_text().strip().startswith("Resend code"))
+        pg.evaluate("()=>{window.__otpErr={message:'For security purposes, you can only request this after 40 seconds.'};localStorage.removeItem('garden-sent')}")
+        pg.wait_for_timeout(1300); pg.locator("#gResend").click(); pg.wait_for_timeout(600)
+        chk("a resend Supabase refuses does not claim a new code went out", "Not sent yet." in pg.locator("#gMsg").inner_text(), pg.locator("#gMsg").inner_text())
+        pg.evaluate("()=>{window.__otpErr=null;localStorage.removeItem('garden-sent')}"); pg.wait_for_timeout(1300); pg.locator("#gResend").click(); pg.wait_for_timeout(600)
+        chk("a resend that goes out says so", "New code sent!" in pg.locator("#gMsg").inner_text(), pg.locator("#gMsg").inner_text())
+        pg.locator("#gTok").focus()
         pg.keyboard.type("123456"); pg.wait_for_timeout(1500)
         chk("all six typed digits go in by themselves", pg.evaluate("()=>(window.__vo||[]).some(o=>o.token==='123456')"))
     finally:

@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 18:15: resend checked
+- Sisi got no resent email. Supabase auth logs: both resends (17:55, 18:06 Berlin) reached /otp with status 200 and were
+  handed to Resend (smtp.resend.com, garden@sisi-liu.de) in ~1 s, so the button works; delivery is after Supabase
+  (Resend log, iCloud spam or Mail threading: every email has the same subject).
+- Fix: when Supabase refuses a send that comes too soon, the card said "New code sent!" anyway; now "Not sent yet." /
+  "Try again in a minute.". Mock: `window.__otpErr` makes signInWithOtp fail; journey tests both resend outcomes.
+- Open: subject with the code ("{{ .Token }} is your code for Sisi's Garden") so each email stands alone; waits for Sisi.
+
 ## 13 Dec 2026, 18:10: login copy in short lines
 - Sisi: every sentence on one line at phone widths, short standalone phrases. All login messages go through `gSay(...)`:
   one `.gl` line each, nowrap, a whole pixel smaller only if a line doesn't fit (none needs it at 320 px). New copy:

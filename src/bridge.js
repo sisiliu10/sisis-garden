@@ -1059,7 +1059,9 @@
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { invite: inv } } });
     if (error && (/signups? not allowed|not allowed for otp|user not found|database error|invite/i.test(error.message || '') || error.code === 'otp_disabled' || error.code === 'signup_disabled' || error.code === 'unexpected_failure')) {
       console.warn('[garden] invite only', error); return ['That didn\u2019t work.', 'Try again in a minute.']; }
-    if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return ''; }
+    // Supabase refuses a new email that comes too soon: the last one still works, but nothing new went out, so the resend
+    // must not say "New code sent!" (13 Dec 2026)
+    if (error && /only request this (once|after)|seconds/i.test(error.message || '')) { setSent(email); return 'soon'; }
     if (error) { console.warn('[garden] login link', error); return (/rate|limit|too many/i.test(error.message || '') || error.status === 429) ? ['Too many emails this hour.', 'Try again later.'] : ['The email didn\u2019t go out.', 'Check the address.']; }
     setSent(email); return '';
   }
@@ -1070,7 +1072,7 @@
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
     gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // a message after the first line may wrap (it ran past the card)
     gBusy(true); gSay('Sending…');
-    const bad = await sendMail(email);
+    let bad = await sendMail(email); if (bad === 'soon') bad = '';   /* the code from the email just before still works */
     gBusy(false);
     if (bad) { gSay(...bad); try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
     setPending(email); askCode(email);
@@ -1097,7 +1099,7 @@
   gResend.addEventListener('click', async e => {
     e.preventDefault(); if (waitLeft(codeEmail) || !codeEmail) return;
     gSay('Sending…'); const bad = await sendMail(codeEmail);
-    gSay(...(bad || ['New code sent!', 'Use the latest code.'])); tickResend();
+    gSay(...(bad === 'soon' ? ['Not sent yet.', 'Try again in a minute.'] : bad || ['New code sent!', 'Use the latest code.'])); tickResend();
   });
   // the address on its chip: the pixel font's @ is tiny, so it gets its own, bigger one (Sisi, 10 Dec 2026)
   // a hand-set pixel @, the height of the capitals (neither the pixel font's nor Silkscreen's fit: one tiny, one odd)
