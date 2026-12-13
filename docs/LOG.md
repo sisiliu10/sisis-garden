@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 18:30: the order board in the garden, less spartan
+- Sisi: the board "looks a bit spartan". Now a village notice board: tiled roof like the cottage's (snow in winter), cork in
+  a wooden frame, three slips in paper tones, each with a pin in its sender's colour and a dot of the wanted vegetable; an
+  open slip lifts its corner now and then; a lantern under the right eave lights at night (small light on itself and a pool
+  on the path); flowers at the posts, holly while it snows; bunting when all three are delivered. Ready to deliver: the pin
+  turns into a blinking gold one. Hit box grown to the new size. Vera: fixes applied (glow off the slips, holly, gold pin).
+
 ## 13 Dec 2026, 18:15: resend checked
 - Sisi got no resent email. Supabase auth logs: both resends (17:55, 18:06 Berlin) reached /otp with status 200 and were
   handed to Resend (smtp.resend.com, garden@sisi-liu.de) in ~1 s, so the button works; delivery is after Supabase
