@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 22:00: more garden on the phone
+- Sisi: see more at once, less walking to the lower garden. On a phone the garden is one whole scale step further out
+  (`resize` in 01-core.js, only scene garden, touch, width <= 560): an iPhone shows cottage to jetty (~630 of 700 rows)
+  instead of ~500. Screens where that step would make a game pixel smaller than 1.25 CSS px (2x phones) stay as they were.
+  `scaleKey` now tells the garden apart from islands so switching rescales.
+
 ## 13 Dec 2026, 21:45: friends on the jetty stop jumping
 - Sisi saw André jump back and forth while fishing. Between live messages a friend's y was capped at 600 (from before the
   garden grew to 700), so on the jetty (y ~640) every message pulled him down and the next frame up again. Now the same

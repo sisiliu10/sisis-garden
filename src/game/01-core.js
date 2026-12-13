@@ -337,7 +337,7 @@ let zoomFor='';
 // no zoom anywhere any more (Sisi, 9 Dec 2026: on the phone zooming in the café made no sense and the garden zoomed out to an
 // empty sky; "as simple as possible, take zoom out if needed"). Every place shows its one fixed view; a pinch does nothing.
 function zoomWhere(){return '';}
-function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):'world';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -467,7 +467,8 @@ function resize(){
     // on a phone that was too close, only ever a corner of the room (Sisi, 8 Dec 2026: "15-20% further out"): one whole
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
-  if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}   // the café on a computer: never bigger than fits
+  if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}
+  if(scene==='garden'&&!SB.cafe&&matchMedia('(pointer:coarse)').matches&&vw<=560){const k2=Math.floor(f*.86);if(k2>=2&&k2/dpr0>=1.25){k=k2;pxExact=true;}}   /* the garden on a phone a step further out (Sisi, 13 Dec 2026: see more at once, less walking to the lower garden): an iPhone shows ~630 of 700 rows instead of ~500; screens where one step would make the pixels smaller than 1.25 CSS px stay as they were */   // the café on a computer: never bigger than fits
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
