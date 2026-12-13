@@ -189,15 +189,25 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   R(x-8,y-10,16,1,'#dab78c');R(x-8,y-9,16,2,'#c99b5c');R(x-8,y-5,16,1,'#dab78c');R(x-8,y-4,16,2,'#c99b5c');R(x-8,y-2,16,1,'#a06c48');
   R(x-4,y-8,3,1,'#bc966c');R(x+3,y-3,3,1,'#bc966c');   /* grain */
   [x-9,x+6].forEach(c=>{R(c,y-12,3,12,'#4a3830');R(c+1,y-11,1,10,'#bc966c');R(c+1,y-11,1,1,'#dab78c');});   /* corner posts */
+  {const n=VEG.reduce((a,v)=>a+(b[v.k]||0),0)-(visiting?0:vgFly.reduce((a,f)=>a+(f.n||1),0));   /* still in the air: counted when it lands */if(n>0){const str=String(Math.min(99,n)),w=str.length*4+3;   /* how many are inside: a little paper tag on the front */
+    R(x-(w>>1)-1,y-8,w+2,9,'#2a2430');R(x-(w>>1),y-7,w,7,'#fffdf7');pxDigits(x-(w>>1)+2,y-5,str);}}
   if(winterOn())vgSnow(x-8,y-11,16,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
-  vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
+  vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
 let vgFly=[];
-function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
+let vgLand=[];   /* where the harvest went (Sisi, 13 Dec 2026: "clearer where the produce goes"): it lands in the crate with a bounce, a few sparks and "+1" over it */
+function vgOutTxt(x,ty,str,col){const w=str.length*4;for(let k=0;k<str.length;k++){const ch=str[k],bx=x-(w>>1)+k*4;
+  const pts=ch==='+'?[[1,1],[0,2],[1,2],[2,2],[1,3]]:null,F={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'}[ch];
+  const put=(cx2,cy2,c)=>{if(pts)pts.forEach(([a,b])=>R(cx2+a,cy2+b,1,1,c));else if(F)for(let i=0;i<15;i++)if(F[i]==='1')R(cx2+i%3,cy2+Math.floor(i/3),1,1,c);};
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,col);}}
+function vgLandItems(){const now=performance.now();vgLand=vgLand.filter(o=>now-o.t<900);
+  return vgLand.map(o=>({y:998,d:()=>{const e=(now-o.t)/900;vgOutTxt(VCRATE.x,VCRATE.y-26-Math.round(Math.min(1,e*2.2)*7),'+'+o.n,'#fffdf7');}}));}
+function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',1.1);vgLand.push({n:f.n||1,t:now});
+    for(let k=0;k<5;k++)spawn({kind:'spark',x:VCRATE.x+(Math.random()*16-8),y:VCRATE.y-12-Math.random()*3,vy:-12-Math.random()*8,life:.4+Math.random()*.25});return false;});
   return vgFly.map(f=>{const k=(now-f.t)/f.d,x=Math.round(f.x+(VCRATE.x-f.x)*k),y=Math.round(f.y+(VCRATE.y-6-f.y)*k-Math.sin(Math.PI*k)*f.h);
     return {y:999,d:()=>sqDrawK(-.9*(1-k),x,y,20,20,()=>vegArt((a,b,c)=>R(a,b,1,1,c),f.c,x,y))};});}   // stretched in flight, less as it comes down
 
@@ -245,7 +255,7 @@ function vgLuck(){const r=Math.random();return r<.05?'gold':r<.14?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();   /* never in the first round; tests set __vgLuck */
   m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();
-  const [cx,cy]=VPLOTS[i];if(luck!=='gold')vgFly.push({c:q.c,x:cx,y:cy,t:performance.now(),d:420,h:14+Math.min(16,Math.abs(VCRATE.x-cx)/4)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
+  const [cx,cy]=VPLOTS[i];if(luck!=='gold')vgFly.push({c:q.c,n:luck==='big'?2:1,x:cx,y:cy,t:performance.now(),d:760,h:22+Math.min(18,Math.abs(VCRATE.x-cx)/3)});sqHit('vg'+i,.8);for(let k=0;k<5;k++)spawn({kind:'spark',x:cx+(Math.random()*20-10),y:cy-4-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   // a run of harvests climbs (Sisi, 9 Dec 2026: a happy sound); a tiny buzz on phones that have one
   const now=Date.now();vgRun=now-vgRunT<4000?Math.min(6,vgRun+1):0;vgRunT=now;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});

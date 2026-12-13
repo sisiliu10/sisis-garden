@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 23:10: you see where the harvest goes
+- Sisi: clearer where the produce goes. A harvested crop flies in a higher, slower arc (760 ms) into the crate, the crate
+  bounces, sparks and "+1" (or "+2") rise over it; a paper tag on the crate shows how many are inside (counted on landing).
+- Note: PR #1 (warm-garden-beds, from outside this workflow) changed only index.html, not src/; this build is from src/, so
+  its bed and crop art and its canvas-scaling change are gone again. Sisi is choosing a new bed from 10 designs.
+
 ## 13 Dec 2026, 22:00: more garden on the phone
 - Sisi: see more at once, less walking to the lower garden. On a phone the garden is one whole scale step further out
   (`resize` in 01-core.js, only scene garden, touch, width <= 560): an iPhone shows cottage to jetty (~630 of 700 rows)
