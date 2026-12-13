@@ -2066,3 +2066,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 ## 13 Dec 2026 (afternoon): login card
 - The envelope on "Check your email" is Sisi's own design (13 Dec, after a sheet of 100 options): cream, maroon edge, a heart as the seal at the fold, little flower sprigs, redrawn on the game grid at 3 px.
 - Fix: a message after the first line (e.g. "the login email did not go out") kept the one-line rule and ran past the card; `codeFlow` drops it now.
+- The six code boxes: 40 x 48, 6 px apart with a wider gap after the third (3 + 3), filled ones turn paper-coloured, they shrink to fit on 320 px phones.

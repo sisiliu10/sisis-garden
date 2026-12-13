@@ -21508,13 +21508,20 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gboxes{position:relative;display:flex;justify-content:center;gap:8px;margin-bottom:4px;cursor:text}
 .gbx{flex:1 1 0;max-width:46px;height:54px;display:flex;align-items:center;justify-content:center;background:#ffffff;border:2px solid #2a2430;box-shadow:2px 2px 0 rgba(42,36,48,.18);font-family:PxNum,"Pixelify Sans",sans-serif;font-size:26px;color:#2a2430}
 .gbx.on{background:#f6ead2;box-shadow:inset 0 -4px 0 #4b9bd6}
+/* the six code boxes (Sisi, 13 Dec 2026: more compact, one piece): 40 x 48, 6 px apart, a wider gap after the third, same ink edge and hard shadow */
+.gboxes{gap:6px;margin:4px 0 8px}
+.gbx{flex:0 1 40px;min-width:0;max-width:40px;height:48px;font-size:24px;box-shadow:2px 2px 0 #cfd6da}
+.gbx:nth-of-type(3){margin-right:min(8px,2vw)}
+@media (max-width:360px){.gboxes{gap:4px}}
+.gbx:not(:empty){background:#f6ead2}
+.gbx.on{background:#f6ead2;box-shadow:2px 2px 0 #cfd6da,inset 0 -4px 0 #4b9bd6}
 #gate #gBoxes #gTok{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:16px;letter-spacing:0;color:transparent;caret-color:transparent;background:none}
 .gnote{margin:8px 0 0;font-size:13px;line-height:1.4;color:#4a3830;text-wrap:balance}.gnote #gResend{font-size:13px;color:#2a2430;margin:0}#gResend.off{color:#9f9ca2;text-decoration:none}
 #gCode #gBack{font-size:13px;margin-top:0}#gMsg .gat{width:14px;height:16px;image-rendering:pixelated;vertical-align:-3px;margin:0 2px}#gMsg .gatt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gnote .gn1,.gnote #gNoteT,.gnote .gn3{display:block}#gCount .gl{display:block;white-space:nowrap}#gMsg.one{white-space:nowrap}
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797177372"></script>
+<script src="config.js?v=1797177635"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21679,7 +21686,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 16:56';
+  const BUILD = '13.12. 17:00';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22523,7 +22530,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 16:56';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 17:00';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
