@@ -17408,24 +17408,28 @@ function drawVegSoil(){
   for(let k=0;k<nb;k++)vgDrawBed(k);
   if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
 }
-function vgDrawBed(k){   /* 13 Dec 2026 (Sisi: "Beete sehen zu ugly aus"): a low wooden raised bed seen from three quarters, a lit top rim, a
-   front plank with seams and corner posts, warm soil with one mound per plot (no long furrow stripes) */
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-6,OL='#4a3830';
-  R(x0+2,y0+h,w-1,2,'#5f9a50');R(x0+w,y0+3,1,h-1,'#5f9a50');   /* its shadow on the grass, down and to the right */
-  R(x0,y0,w,h,OL);   /* the outline, dark wood */
-  R(x0+1,y0+1,w-2,1,'#dab78c');R(x0+1,y0+2,w-2,1,'#c99b5c');   /* the back rim: lit top, its inner face */
-  R(x0+1,y0+2,2,fy-y0-2,'#c99b5c');R(x0+1,y0+1,1,fy-y0-1,'#dab78c');R(x0+w-3,y0+2,2,fy-y0-2,'#bc966c');   /* the side rims */
-  R(x0+3,y0+3,w-6,fy-y0-3,'#6b4430');R(x0+3,y0+3,w-6,1,'#5a3420');   /* the soil, in the back rim's shade at the top */
-  for(let yy=y0+4;yy<fy;yy++)for(let xx=x0+3;xx<x0+w-3;xx++){const n=(xx*73+yy*151+k*37)%29;if(n===0)R(xx,yy,1,1,'#8a5a36');else if(n===7)R(xx,yy,1,1,'#5a3420');}   /* crumbly soil */
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{const t=cy;   /* one small mound per plot: a lit crest, a rounded body, a shaded foot */
-    R(cx-3,t,7,1,'#a06c48');R(cx-5,t+1,11,1,'#8a5a36');R(cx-6,t+2,13,1,'#8a5a36');R(cx-6,t+3,13,1,'#5a3420');R(cx-1,t,2,1,'#cf9670');
-    [-4,0,4].forEach(d=>R(cx+d,t+2,1,1,'#6b4430'));});   /* three dimples where the seeds go */
-  R(x0+1,fy,w-2,1,'#dab78c');R(x0+1,fy+1,w-2,3,'#c99b5c');R(x0+1,fy+4,w-2,1,'#a06c48');   /* the front plank: lit edge, face, its foot in shade */
-  [[7,2],[16,1],[29,3],[37,2],[50,1],[58,3]].forEach(([a,b])=>R(x0+a,fy+b,2,1,'#bc966c'));   /* grain */
-  [x0+21,x0+42].forEach(x=>R(x,fy+1,1,4,'#8a5a36'));   /* the joints */
-  [x0,x0+w-3].forEach(x=>{R(x,fy-1,3,h-(fy-y0)+1,OL);R(x+1,fy,1,h-(fy-y0)-1,'#bc966c');R(x+1,fy-1,1,1,'#dab78c');});   /* front corner posts, a pixel above the rim */
-  [x0,x0+w-3].forEach(x=>{R(x,y0-1,3,3,OL);R(x+1,y0,1,1,'#dab78c');});   /* the back posts' tops */
-  if(winterOn())[[2,5],[12,3],[24,6],[38,4],[50,7]].forEach(([a,n])=>{R(x0+a,fy-1,n,1,'#ffffff');R(x0+a-1,fy,n+2,1,'#ffffff');R(x0+a-1,fy+1,n+2,1,'#cfd6da');});   /* a few lumps of snow on the front plank, not a dashed line */
+function vgDrawBed(k){   /* 13 Dec 2026, night (Sisi's two reference pictures: "eher in die Richtung"): a rustic raised bed of dark weathered
+   planks with sandy post caps, warm light-brown tilled soil, a soft furrow per plot, grass tufts growing up against the wood */
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-6,OL='#3b2a22';
+  R(x0+2,y0+h,w-1,2,'#5f9a50');R(x0+w,y0+3,1,h-1,'#5f9a50');R(x0+w+1,y0+5,1,h-3,'#6f9f4a');   /* its shadow on the grass, down and to the right */
+  R(x0,y0,w,h,OL);   /* the outline */
+  R(x0+1,y0+1,w-2,1,'#a06c48');R(x0+1,y0+2,w-2,1,'#6e4632');   /* the back plank: lit top, its face */
+  R(x0+1,y0+1,1,fy-y0-1,'#a06c48');R(x0+2,y0+2,1,fy-y0-2,'#6e4632');R(x0+w-3,y0+2,1,fy-y0-2,'#6b4430');R(x0+w-2,y0+1,1,fy-y0-1,'#5a3420');   /* the side planks */
+  R(x0+3,y0+3,w-6,fy-y0-3,'#a06c48');R(x0+3,y0+3,w-6,1,'#5a3420');R(x0+3,y0+4,w-6,1,'#8a5a36');   /* the soil, in the back plank's shade at the top */
+  for(let yy=y0+5;yy<fy;yy++)for(let xx=x0+3;xx<x0+w-3;xx++){const n=(xx*73+yy*151+k*37)%23;if(n===0||n===13)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#8a5a36');}   /* crumbly tilled soil */
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{   /* each plot a short ridge: a lit crest, the furrow beside it in shade */
+    R(cx-4,cy+1,9,1,'#eab892');R(cx-6,cy+2,13,1,'#cf9670');R(cx-7,cy+3,15,1,'#cf9670');R(cx-7,cy+4,15,1,'#a06c48');R(cx-6,cy+5,13,1,'#8a5a36');
+    [-4,0,4].forEach(d=>R(cx+d,cy+3,1,1,'#8a5a36'));});   /* three dimples where the seeds go */
+  R(x0+1,fy-1,w-2,1,'#3b2a22');R(x0+1,fy,w-2,1,'#a06c48');R(x0+1,fy+1,w-2,1,'#6e4632');R(x0+1,fy+2,w-2,1,'#4a3830');R(x0+1,fy+3,w-2,1,'#6e4632');R(x0+1,fy+4,w-2,1,'#5a3420');   /* the front: two weathered planks */
+  [[6,1],[15,3],[27,1],[35,4],[47,1],[56,3]].forEach(([a,b])=>R(x0+a,fy+b,3,1,b===1||b===3?'#8a5a36':'#6b4430'));   /* grain */
+  [[11,1],[44,3],[24,3],[52,1]].forEach(([a,b])=>R(x0+a,fy+b,1,1,'#3b2a22'));   /* nail heads */
+  [x0+21,x0+42].forEach(x=>{R(x,fy,1,5,'#3b2a22');R(x+1,fy,1,5,'#8a5a36');});   /* where the planks meet */
+  [x0,x0+w-3].forEach(x=>{R(x,fy-2,3,h-(fy-y0)+2,OL);R(x+1,fy-1,1,h-(fy-y0)-1,'#6e4632');R(x+1,fy-2,1,1,'#dab78c');R(x+1,fy-1,1,1,'#c99b5c');});   /* front corner posts with sandy caps */
+  [x0,x0+w-3].forEach(x=>{R(x,y0-2,3,4,OL);R(x+1,y0-1,1,1,'#dab78c');R(x+1,y0,1,1,'#c99b5c');});   /* the back posts' tops */
+  const tuft=(x,y,c)=>{R(x,y-1,1,2,c);R(x+1,y-3,1,4,'#3c8a3a');R(x+2,y-2,1,3,c);R(x+3,y,1,1,'#3c8a3a');};   /* grass growing up against the wood */
+  [[2,'#4f9e43'],[9,'#5c9a3c'],[17,'#4f9e43'],[30,'#5c9a3c'],[37,'#4f9e43'],[48,'#5c9a3c'],[57,'#4f9e43']].forEach(([a,c])=>{if(((a+k*5)%3)!==1)tuft(x0+a+(k*3)%4,y0+h,c);});
+  tuft(x0-2,y0+h-4,'#4f9e43');tuft(x0+w-2,y0+h-6,'#5c9a3c');
+  if(winterOn())[[2,5],[12,3],[24,6],[38,4],[50,7]].forEach(([a,n])=>{R(x0+a,fy-1,n,1,'#ffffff');R(x0+a-1,fy,n+2,1,'#ffffff');R(x0+a-1,fy+1,n+2,1,'#cfd6da');});   /* a few lumps of snow on the front plank */
 }
 // a bed still to build: a patch of worn grass in its shape with four pegs at the corners, the price sign in front
 function vgDrawLot(k){const P=vgBedRect(k);   /* Sisi, 11 Dec 2026 ("too squeezed"): no string; 13 Dec: the worn patch shows where it will stand */
@@ -17434,7 +17438,8 @@ function vgDrawLot(k){const P=vgBedRect(k);   /* Sisi, 11 Dec 2026 ("too squeeze
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 function vgPlant1(k,p,px,py){
-  if(p<.15){R(px-2,py,5,1,'#5a3420');R(px-1,py-1,3,1,'#8a5a36');return;}   // just sown: a little mound, lit on top
+  if(p<.15){R(px-2,py,5,1,'#8a5a36');R(px-1,py-1,3,1,'#eab892');return;}   // just sown: a little mound, lit on top
+  R(px-4,py,9,1,'#8a5a36');R(px-3,py+1,7,1,'#6b4430');   /* its own shadow on the soil */
   vgBedArt(p<.5?'sprout':p<1?'young':k,px,py);}   // a sprout, a young leafy plant, then the ripe crop
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
@@ -21810,7 +21815,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797199810"></script>
+<script src="config.js?v=1797200819"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21978,7 +21983,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 23:10';
+  const BUILD = '13.12. 23:26';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22826,7 +22831,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 23:10';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 23:26';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
