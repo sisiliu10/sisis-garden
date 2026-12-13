@@ -2173,6 +2173,7 @@ def palette(pw, chk, device):
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     d = _j.load(open(root + "/tools/garden-palette.json")); pal = [h for r in d["ramps"] for h in r[2]]
     html = open(root + "/index.html", encoding="utf-8").read()
+    html = "\n".join(l for l in html.split("\n") if "/*palette:off*/" not in l)   # lines Sisi took out of the palette (login envelope, 13 Dec 2026)
     lits = set(m.lower() for m in _re.findall(r"#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])", html))
     chk("the palette has 72 colours, no doubles", len(pal) == 72 and len(set(pal)) == 72, str(len(pal)))
     chk("every colour in the built page is a palette colour", lits <= set(pal), str(sorted(lits - set(pal))[:12]))

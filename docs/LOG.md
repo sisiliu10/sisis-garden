@@ -2068,3 +2068,4 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Fix: a message after the first line (e.g. "the login email did not go out") kept the one-line rule and ran past the card; `codeFlow` drops it now.
 - The six code boxes: 40 x 48, 6 px apart with a wider gap after the third (3 + 3), filled ones turn paper-coloured, they shrink to fit on 320 px phones.
 - Heading on the code step: "You’ve got mail!" instead of "Check your email" (Sisi).
+- The login envelope again, traced from Sisi's picture on its own 33 x 24 grid and cleaned by hand, in her colours: `/*palette:off*/` keeps a line out of Garden 72 (build.py and the palette test skip it; Sisi: "color code Regel erstmal rauslassen").

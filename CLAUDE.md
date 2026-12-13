@@ -266,7 +266,8 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   meat) sits in the same row right after the coins, as outlined text; Add and the ripe chip are hidden there.
 - One palette, Garden 72 (Sisi, 10 Dec 2026, "a unified look"): `docs/LOOK.md` (72 colours in ramps, six rules),
   `tools/garden-palette.json`. `build.py` moves every colour in the code, CSS and page to its palette colour; new art picks
-  palette colours directly. A new colour only with Sisi's OK.
+  palette colours directly. A new colour only with Sisi's OK. A line marked `/*palette:off*/` in `bridge.js` keeps its colours
+  exactly (Sisi, 13 Dec 2026: the login envelope, traced from her picture); the palette test skips those lines.
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
   Exception: book covers on the bookshelf are real photos from Open Library.
 - Optimise every change for phone and desktop equally. Tap on phone, keyboard on desktop.
