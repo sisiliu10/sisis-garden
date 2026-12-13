@@ -1,6 +1,6 @@
 # Playbook: the team's own lessons
 
-Kim, Bob and Anna write this for their future selves and rewrite it after every session: add what you learned,
+The daily session writes this for its future selves and rewrite it after every session: add what you learned,
 sharpen what was vague, delete what turned out wrong. Short and practical, under about 150 lines.
 Seeded on 4 Dec 2026 from Sisi's feedback so far.
 
@@ -34,7 +34,7 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   inside the ink outline, never on top of it.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
-## Taste (checklist: every point must hold, or it doesn't ship; Bob checks it, no Vera since 13 Dec 2026)
+## Taste (checklist: every point must hold, or it doesn't ship; checked on phone and desktop screenshots before shipping)
 - At a glance, on a phone: can you tell what it is? Nothing may read as something else (Sisi, 5 Dec: snow patches on
   the grass read as clouds lying around).
 - No noise: no scattered single pixels, specks or dots that look like crumbs or dust; every pixel has a job.

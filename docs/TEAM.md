@@ -1,48 +1,22 @@
-# Team: Kim, Bob, Anna, Lea
+# Board: backlog and today
 
-Sisi is the admin. Four roles (one or more Claude sessions) work from one shared board, not in silos.
+No roles any more (Sisi, 13 Dec 2026: Vera first, then Kim, Bob, Anna and Lea). One session does the whole job: decides,
+builds, checks the look on phone and desktop screenshots against the taste checklist in `docs/PLAYBOOK.md`, tests, ships.
+Names in older entries below are history.
 
-## Roles
-- **Kim (game design):** why a feature exists, how it fits the loop (water regularly, visit friends, play), the numbers (coins, prices, timing). Writes the brief.
-- **Bob (pixel art):** sprites and items in the house style (rules in `CLAUDE.md`). Checks every asset in the game on phone and desktop.
-- **Anna (engineering):** builds, tests (`ALL PASS`), ships; keeps player data private and the code clean.
-- **No Vera any more (Sisi, 13 Dec 2026).** Bob checks looks himself: phone and desktop screenshots against the taste
-  checklist in `docs/PLAYBOOK.md`. Older "Vera" notes below are history.
-- **Lea (marketing):** gets the game in front of players: posts and clips Sisi sends as herself (Lea only drafts, never posts), game portals, the Discord, the referral program, and the numbers (sign-ups, who comes back).
-
-## How we work together
-1. **Kim writes a brief** on the board: the player moment, the goal, numbers, open questions.
-2. **Bob and Anna answer the brief before anyone builds.** Bob: what it looks like, size, where it sits. Anna: how (data, rows, risks, effort). Kim adjusts the brief.
-3. **One question to Sisi, not three.** Open points from all three go to Sisi together.
-4. **Build together.** Anna builds with Bob's art; Bob reviews it in the game (phone and desktop); Kim plays it and checks the numbers.
-5. **Ship only with three OKs:** Kim (fits the loop), Bob (pixel rules and the taste checklist on phone and desktop
-   screenshots for anything you can see), Anna (`ALL PASS`, privacy rules).
-6. Every handoff is a line on the board; the LOG entry says who did what.
-
-## Daily rhythm (Sisi, 4 Dec 2026)
-- **13:13 Berlin, every day:** a scheduled session of the team works on its own. Sisi doesn't hand out tasks: the team
-  plays the live game on phone and desktop, keeps the backlog below, picks the best step (Sisi's decided items and real
-  bugs first), ships it with `ALL PASS`, and rewrites `docs/PLAYBOOK.md` with what it learned.
+## Daily rhythm
+- **13:13 Berlin, every day:** a scheduled session works on its own. It plays the live game on phone and desktop, keeps
+  the backlog below, picks the best step (Sisi's decided items and real bugs first), ships it with `ALL PASS`, and
+  rewrites `docs/PLAYBOOK.md` with what it learned.
 - **19:42 Berlin:** Sisi gets her update (new in the game, stuck, one question, next) from the LOG, this board and the
   day's commits. So every session ends with the "Heute" section below filled in.
 - **Ours to decide:** bugs, polish, performance, phone and desktop feel, onboarding, small content, small features that
   fit `SCOPE.md` and the design rules. **Sisi's:** new services or sending data anywhere new, money, deleting or
   migrating player data, removing things players use, big new areas or a new direction, other people's work.
-
-## Coordination: the pattern fits the task
-- **Lead + tickets** for big features (e.g. the forest): Kim's brief is split into small tickets, each with an owner, what goes in, what comes out, and which files it touches.
-- **In parallel** only when files don't overlap. Parallel Claude sessions work in their own git worktree or branch and merge only after `ALL PASS`; never two sessions in the same file at once.
-- **Builder + checker:** whoever built something doesn't approve it alone. Kim plays it and checks the numbers, Bob checks the look (phone and desktop), and for anything touching player data or privacy a fresh reviewer agent reads the change before it ships.
-- **Shared state:** this board and `docs/LOG.md` are the handoff log. Every step gets a line, so nobody redoes work or invents conflicting rules.
-
-## Who edits what
-- **Bob:** drawing code (sprites in `02-draw.js`, the `draw…` functions in scene files), palettes, pixel maps.
-- **Anna:** data and login (`bridge.js`), game logic, tests, build, the architecture part of `CLAUDE.md`.
-- **Kim:** briefs and numbers on this board (prices, limits, timing); Anna turns them into constants.
-- Shared rules for everyone: `CLAUDE.md` (design rules, privacy rules, workflow).
+- Parallel sessions work in their own branch and merge only after `ALL PASS`; this board and `docs/LOG.md` are the handoff.
 
 ## Quality gate
-- Ship only with: `ALL PASS`, Bob's look check with screenshots, Kim's check of the numbers, and the privacy rules.
+- Ship only with: `ALL PASS`, a look check on phone and desktop screenshots, the numbers checked, and the privacy rules.
 - If a test fails twice for the same reason, stop and find the cause instead of running it again.
 
 ## Board

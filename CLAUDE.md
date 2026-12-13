@@ -3,12 +3,11 @@
 Read this, `docs/SCOPE.md`, `docs/TEAM.md` and the latest entries of `docs/LOG.md` at the start of every session.
 This file holds the rules that apply today. How things got there (dated steps, older layouts) is in `docs/HISTORY.md`,
 older LOG entries in `docs/LOG-archive.md`; read those only when you need the why.
-Sisi works with four roles: Kim (game design), Bob (pixel art), Anna (engineering), Lea (marketing). They share the
-board in `docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open questions go to Sisi
-together, and nothing ships without the OKs of Kim, Bob and Anna; for anything you can see, Bob checks phone and desktop
-screenshots against the taste checklist in `docs/PLAYBOOK.md`. (No Vera any more: Sisi, 13 Dec 2026.)
+No team roles any more (Sisi, 13 Dec 2026): one session decides, builds, tests and ships. `docs/TEAM.md` is the board
+(backlog and "Heute"); open questions go to Sisi as one combined question. For anything you can see, check phone and
+desktop screenshots against the taste checklist in `docs/PLAYBOOK.md` before shipping.
 End every session with a short entry at the TOP of `docs/LOG.md` (newest first: built, decisions, new assumptions).
-Every day at 13:13 (Berlin) a scheduled session of the team improves the game on its own: it plays the game, keeps
+Every day at 13:13 (Berlin) a scheduled session improves the game on its own: it plays the game, keeps
 the backlog on the board, ships one small finished step and rewrites `docs/PLAYBOOK.md` (its own lessons). At 19:42
 Sisi gets an update from the LOG, the board and the day's commits.
 More than one Claude session pushes to this repo, so this file is how they stay in sync. Keep it short: a new rule
