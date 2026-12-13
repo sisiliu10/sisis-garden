@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 11:40: closer again on the phone
+- Sisi (night screenshot, iPhone): "a bit closer to everything". The garden's extra step out on phones is gone; it uses the
+  same fit as café and forest (iPhone Pro Max: 5 instead of 4 screen pixels per game pixel, ~25% bigger). With whole pixels
+  on a 3x screen there is no step in between. Price sign by the bed: two pixels of wood on each side and a round coin
+  instead of the "+"-looking one. `--quick` ALL PASS.
+
 ## 14 Dec 2026, 11:20: garden paths redrawn as one clean network
 - Sisi: "the new pathways look very messy", plus a full art-direction brief (composition, plaza, playground, winter, HUD).
   Step 1 only: `gdGround` builds one path mask (`gdMask`, cached): the spine straight from the square to the jetty 10 px,
