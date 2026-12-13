@@ -1065,6 +1065,7 @@
   const gBusy = v => { gBtn.disabled = v; };
   async function codeFlow(email) {
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
+    gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // a message after the first line may wrap (it ran past the card)
     gBusy(true); gMsg.textContent = 'Sending…';
     const bad = await sendMail(email);
     gBusy(false);
@@ -1136,8 +1137,8 @@
   let envDone = false;
   function envDraw() {
     if (envDone) return; envDone = true;
-    const M = ['.WWWWWWWWWWWWWWWWWW.', 'WkkkkkkkkkkkkkkkkkkW', 'WkkppppppppppppppkkW', 'WkskppppppppppppkskW', 'WksskppppppppppksskW', 'WkssskppppppppkssskW', 'WksssskppppppksssskW', 'WkssssskppppkssssskW', 'WkssssssrRRrsssssskW', 'WkssssssrrrrsssssskW', 'WksssssssssssssssskW', 'WkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWW.'];
-    const C = { W: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf6', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
+    const M = ['........WWW..WWW........', '.......WkkkWWkkkW.......', '......WkHRrkkrrrkW......', '.WWWWWWkRrrrrrrrkWWWWWW.', 'WkkkkkkkrrrrrrrrkkkkkkkW', 'WkkpppppkrrrrrrkpppppkkW', 'WkgkkppppkrrrrkppppkkgkW', 'WkgggkkpppkrrkpppkkgggkW', 'WkgggggkkppkkppkkgggggkW', 'WkgggggggkkppkkgggggggkW', 'WkgggggggggkkgggggggggkW', 'WkgggggkkkkkkkkkkgggggkW', 'WkgggkksssssssssskkgggkW', 'WkgkksssssssssssssskkgkW', 'WkksssssssssssssssssskkW', 'WkkkkkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWWWWWW.'];   // an open envelope with a heart rising out of it (Sisi, 13 Dec 2026)
+    const C = { W: '#ffffff', H: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf6', g: '#eec27a', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
     c.width = M[0].length; c.height = M.length; const x = c.getContext('2d');
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i, j, 1, 1); } }));
     c.style.width = M[0].length * 4 + 'px'; c.style.height = M.length * 4 + 'px'; c.style.imageRendering = 'pixelated'; c.style.display = 'block';

@@ -2062,3 +2062,7 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   resident's face as a white-edged sticker (`ordFace`, from their avatar), name in their colour, why, vegetable stickers with
   ×n and progress in their colour, the pay. A note you can fill bobs with a gold ring and "Tap to deliver"; tapping stamps it
   THANK YOU. No grey buttons; the bonus line is a paper tag. Vera: ship.
+
+## 13 Dec 2026 (afternoon): login card
+- The envelope on "Check your email" is now an open envelope with a heart rising out of it (Sisi's inspo, drawn new, not copied).
+- Fix: a message after the first line (e.g. "the login email did not go out") kept the one-line rule and ran past the card; `codeFlow` drops it now.

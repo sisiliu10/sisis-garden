@@ -21514,7 +21514,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797164376"></script>
+<script src="config.js?v=1797176065"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21679,7 +21679,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 13:19';
+  const BUILD = '13.12. 16:34';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22523,7 +22523,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 13:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 16:34';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -22583,6 +22583,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const gBusy = v => { gBtn.disabled = v; };
   async function codeFlow(email) {
     if (waitLeft(email)) { setPending(email); askCode(email); return; }
+    gMsg.classList.remove('one'); gMsg.style.fontSize = '';   // a message after the first line may wrap (it ran past the card)
     gBusy(true); gMsg.textContent = 'Sending…';
     const bad = await sendMail(email);
     gBusy(false);
@@ -22654,8 +22655,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   let envDone = false;
   function envDraw() {
     if (envDone) return; envDone = true;
-    const M = ['.WWWWWWWWWWWWWWWWWW.', 'WkkkkkkkkkkkkkkkkkkW', 'WkkppppppppppppppkkW', 'WkskppppppppppppkskW', 'WksskppppppppppksskW', 'WkssskppppppppkssskW', 'WksssskppppppksssskW', 'WkssssskppppkssssskW', 'WkssssssrRRrsssssskW', 'WkssssssrrrrsssssskW', 'WksssssssssssssssskW', 'WkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWW.'];
-    const C = { W: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf7', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
+    const M = ['........WWW..WWW........', '.......WkkkWWkkkW.......', '......WkHRrkkrrrkW......', '.WWWWWWkRrrrrrrrkWWWWWW.', 'WkkkkkkkrrrrrrrrkkkkkkkW', 'WkkpppppkrrrrrrkpppppkkW', 'WkgkkppppkrrrrkppppkkgkW', 'WkgggkkpppkrrkpppkkgggkW', 'WkgggggkkppkkppkkgggggkW', 'WkgggggggkkppkkgggggggkW', 'WkgggggggggkkgggggggggkW', 'WkgggggkkkkkkkkkkgggggkW', 'WkgggkksssssssssskkgggkW', 'WkgkksssssssssssssskkgkW', 'WkksssssssssssssssssskkW', 'WkkkkkkkkkkkkkkkkkkkkkkW', '.WWWWWWWWWWWWWWWWWWWWWW.'];   // an open envelope with a heart rising out of it (Sisi, 13 Dec 2026)
+    const C = { W: '#ffffff', H: '#ffffff', k: '#2a2430', p: '#f6ead2', s: '#fffdf7', g: '#dfa868', r: '#e8506c', R: '#f4a7b9' }, c = document.createElement('canvas');
     c.width = M[0].length; c.height = M.length; const x = c.getContext('2d');
     M.forEach((r, j) => [...r].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i, j, 1, 1); } }));
     c.style.width = M[0].length * 4 + 'px'; c.style.height = M.length * 4 + 'px'; c.style.imageRendering = 'pixelated'; c.style.display = 'block';
