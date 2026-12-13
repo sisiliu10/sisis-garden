@@ -17634,50 +17634,62 @@ function ordDeliver(i){if(visiting)return false;const O=ordToday()[i],m=vgMine()
   if(f===7)setTimeout(()=>{earnCoins(ORD_ALL,ORD_AT.x,ORD_AT.y-18,'orders');try{Sfx.yay();}catch(e){}buzz('win');},500);else buzz('double');
   return true;}
 
-/* the board (Sisi, 13 Dec 2026: "looks a bit spartan, make it nicer"): a village notice board with a tiled roof like the
-   cottage's, cork in a wooden frame, three slips in different paper tones, each pinned with its sender's colour and showing a
-   dot of the vegetable they want; an open slip lifts its corner in the wind now and then. A delivered slip gets a green stamp,
-   all three a little bunting under the roof. A lantern hangs from the roof's corner and lights up at night; flowers grow at
-   the posts. All on the game grid, colours from Garden 72. */
+/* the board (Sisi, 13 Dec 2026, evening, her reference: "more like this, it's too simple"): a tall village notice board.
+   A red tiled roof with a sloped front and a light rim, a wall of uneven planks in two browns with dark seams and knots,
+   two posts with a crossbar near the ground, vines with leaves climbing both. On it today's three orders (white slips with a
+   pin in the sender's colour and a dot of the vegetable) among a few old notes pinned at angles. A delivered slip gets a green
+   stamp, all three bunting under the roof; a slip you can deliver gets a blinking gold pin. A lantern under the right eave
+   lights at night. All on the game grid, colours from Garden 72. */
 function drawOrdBoard(t){const x=ORD_AT.x,y=ORD_AT.y,K='#2a2430',f=ordDone(),sn=winterOn();
   const night=typeof skyState==='function'&&skyState().night>.35;
-  ell(x,y+1,17,2,'#4f9e43');
-  /* posts */
-  R(x-14,y-25,3,26,K);R(x-13,y-24,1,24,'#8a5a36');R(x+12,y-25,3,26,K);R(x+13,y-24,1,24,'#8a5a36');
-  /* tufts and flowers at their feet */
-  R(x-17,y-1,1,2,'#3c8a3a');R(x-16,y-2,1,3,'#4f9e43');R(x-10,y-1,1,2,'#4f9e43');R(x+10,y-1,1,2,'#3c8a3a');R(x+16,y-2,1,3,'#4f9e43');R(x+17,y-1,1,2,'#3c8a3a');
-  if(sn){R(x-18,y-3,3,2,'#2f7a3a');R(x-17,y-4,1,1,'#2f7a3a');R(x-17,y-3,1,1,'#d9483b');R(x+16,y-3,3,2,'#2f7a3a');R(x+17,y-4,1,1,'#2f7a3a');R(x+16,y-3,1,1,'#d9483b');R(x+18,y-2,1,1,'#d9483b');}   /* winter: holly (Vera) */
-  else{R(x-17,y-4,1,3,'#3c8a3a');R(x-18,y-5,3,1,'#f4a7b9');R(x-17,y-6,1,3,'#f4a7b9');R(x-17,y-5,1,1,'#ffd23f');
-    R(x+17,y-3,1,2,'#3c8a3a');R(x+16,y-4,3,1,'#ffd23f');R(x+17,y-5,1,3,'#ffd23f');R(x+17,y-4,1,1,'#f2a03a');}
-  /* the board: wooden frame round cork with a few darker specks */
-  R(x-16,y-26,33,16,K);R(x-15,y-25,31,14,'#8a5a36');R(x-15,y-25,31,1,'#a06c48');
-  R(x-14,y-24,29,12,'#caa476');R(x-14,y-24,29,1,'#dab78c');
-  [[-12,-20],[-6,-14],[3,-22],[9,-16],[13,-20],[-1,-13],[-9,-23]].forEach(([dx,dy])=>R(x+dx,y+dy,1,1,'#bc966c'));
-  /* the roof: three rows of tiles, overhanging, a ridge on top */
-  R(x-19,y-29,39,4,K);R(x-18,y-28,37,2,'#cf7652');R(x-18,y-26,37,1,'#a06c48');
-  R(x-16,y-32,33,4,K);R(x-15,y-31,31,2,'#cf7652');R(x-15,y-29,31,1,'#a06c48');
-  R(x-12,y-34,25,3,K);R(x-11,y-33,23,1,'#dfa868');R(x-11,y-32,23,1,'#cf7652');
-  for(let i=-16;i<18;i+=4)R(x+i,y-28,1,2,'#a06c48');for(let i=-13;i<15;i+=4)R(x+i+2,y-31,1,2,'#a06c48');
-  if(sn){R(x-12,y-35,25,1,'#ffffff');R(x-16,y-33,4,1,'#ffffff');R(x+13,y-33,4,1,'#ffffff');R(x-19,y-30,3,1,'#ffffff');R(x+17,y-30,3,1,'#ffffff');}
-  /* the lantern on its hook under the right eave */
-  R(x+18,y-25,1,1,K);R(x+17,y-24,3,1,K);R(x+18,y-24,1,1,'#6b4430');R(x+16,y-23,5,6,K);R(x+17,y-22,3,4,night?'#ffd23f':'#8a5a36');R(x+18,y-22,1,4,night?'#f2a03a':'#6b4430');if(night)R(x+17,y-22,1,1,'#f6ead2');else R(x+17,y-22,1,1,'#bc966c');R(x+17,y-17,3,1,K);
-  if(night){nightLight(x+18,y-20,3);nightLight(x+23,y-12,6);}   /* a small pool below it on the path side, so no slip gets tinted (Vera) */
-  /* the three slips */
-  const ords=ordToday();
-  ords.forEach((O,i)=>{const px=x-13+i*10,py=y-23+(i===1?1:i===2?-1:0),done=f&1<<i,paper=done?'#f6ead2':ORD_PAPER[i%ORD_PAPER.length];
+  ell(x,y+1,19,2,'#4f9e43');
+  /* posts and the crossbar */
+  const post=px=>{R(px,y-40,4,41,K);R(px+1,y-39,2,39,'#a06c48');R(px+1,y-39,1,39,'#c69f72');R(px+1,y-6,2,1,'#6b4430');};
+  post(x-18);post(x+15);
+  R(x-15,y-9,30,4,K);R(x-15,y-8,30,2,'#a06c48');R(x-15,y-8,30,1,'#c69f72');
+  /* the plank wall: six rows, each cut into uneven boards */
+  R(x-15,y-37,30,26,K);
+  const rows=[[9,12,9],[6,14,10],[11,8,11],[7,13,10],[12,9,9],[8,11,11]];
+  rows.forEach((ws,j)=>{let bx=x-14;const by=y-36+j*4;ws.forEach((w,k)=>{const ww=Math.min(w,x+14-bx);if(ww<=0)return;const c=(j+k)%3===1?'#a06c48':(j+k)%3===2?'#c69f72':'#bc966c';
+    R(bx,by,ww,3,c);R(bx,by,ww,1,mix(c,'#ffffff',.18));if((j*3+k)%4===0)R(bx+Math.floor(ww/2),by+1,2,1,'#8a5a36');bx+=ww;if(bx<x+14)R(bx-1,by,1,3,'#6b4430');});
+    R(x-14,by+3,28,1,'#6b4430');});
+  /* old notes pinned at angles, behind today's orders */
+  const scrap=(sx,sy,w,h,lean,c)=>{for(let r=0;r<h;r++){const o=Math.round(lean*r);R(sx+o,sy+r,w,1,c);}R(sx+1,sy+1,1,1,'#9f9ca2');};
+  scrap(x-14,y-35,5,6,.5,'#dab78c');scrap(x+9,y-35,5,5,-.4,'#d9c4a3');scrap(x-6,y-17,6,4,.7,'#dab78c');scrap(x+7,y-18,6,5,-.5,'#d9c4a3');
+  /* the roof: a sloped front of red tiles, wider at the eaves, a light rim on top */
+  const roofRows=[[-17,34],[-18,36],[-19,38],[-20,40],[-20,40],[-21,42]];
+  R(x-18,y-46,36,1,K);
+  roofRows.forEach(([dx,w],j)=>{const ry=y-45+j;R(x+dx,ry,w,1,K);R(x+dx+1,ry,w-2,1,j===0?'#dab78c':'#d9483b');});
+  R(x-21,y-39,42,2,K);
+  /* tiles: two rows of bricks, each tile with a light top-left and a dark joint, the rows offset (Sisi's reference) */
+  [[1,2],[3,4]].forEach(([r0,r1],band)=>{const off=band?2:0;for(let r=r0;r<=r1;r++){const [dx,w]=roofRows[r],ry=y-45+r;
+    for(let i=dx+1;i<dx+w-1;i++){const p=(i-dx-1+off)%5;if(p===4)R(x+i,ry,1,1,'#6e4632');else if(r===r0&&p<3)R(x+i,ry,1,1,'#cf7652');}}
+    const [dx,w]=roofRows[r1];R(x+dx+1,y-45+r1,w-2,0,'#6e4632');});
+  R(x-19,y-40,38,1,'#6e4632');for(let i=-18;i<19;i+=5)R(x+i,y-40,3,1,'#d9483b');
+  if(sn){R(x-17,y-47,34,1,'#ffffff');R(x-18,y-46,3,1,'#ffffff');R(x+15,y-46,3,1,'#ffffff');}
+  /* vines with leaves on both posts and along the crossbar */
+  const leaf=(lx,ly,d)=>{R(lx,ly,2,1,'#8fd17c');R(lx+(d>0?1:0),ly+1,1,1,'#3c8a3a');R(lx+(d>0?0:1),ly+1,1,1,'#2f7a3a');};
+  [[x-19,y-30,-1],[x-19,y-22,-1],[x-14,y-14,1],[x-19,y-12,-1],[x-17,y-4,1],[x+18,y-33,1],[x+18,y-25,1],[x+14,y-18,-1],[x+18,y-12,1],[x-8,y-10,1],[x+2,y-10,-1],[x+9,y-10,1]].forEach(([lx,ly,d])=>leaf(lx,ly,d));
+  R(x-18,y-31,1,8,'#4f9e43');R(x+18,y-34,1,10,'#4f9e43');R(x-10,y-9,12,1,'#4f9e43');
+  /* the lantern under the right eave */
+  R(x+21,y-38,1,2,K);R(x+20,y-36,3,1,K);R(x+19,y-35,5,6,K);R(x+20,y-34,3,4,night?'#ffd23f':'#8a5a36');R(x+21,y-34,1,4,night?'#f2a03a':'#6b4430');if(night)R(x+20,y-34,1,1,'#f6ead2');else R(x+20,y-34,1,1,'#bc966c');R(x+20,y-30,3,1,K);
+  if(night){nightLight(x+21,y-33,3);nightLight(x+26,y-24,6);}
+  /* today's three orders */
+  const ords=ordToday(),spots=[[-11,-31],[-3,-33],[5,-30]];
+  ords.forEach((O,i)=>{const px=x+spots[i][0],py=y+spots[i][1],done=f&1<<i,paper=done?'#f6ead2':'#fffdf7';
     const lift=!done&&Math.floor(t*.7+i*1.7)%5===0;
-    R(px,py,8,9,K);R(px+1,py+1,6,7,paper);if(lift){R(px+6,py+7,2,2,'#caa476');R(px+6,py+7,1,1,K);R(px+5,py+8,1,1,K);}
+    R(px,py,8,10,K);R(px+1,py+1,6,8,paper);R(px+7,py+1,1,9,'#6b4430');if(lift){R(px+6,py+8,2,2,'#bc966c');R(px+6,py+8,1,1,K);R(px+5,py+9,1,1,K);}
     const ready=!done&&!visiting&&ordHas(O.want);
-    if(ready){const on=Math.floor(t*2+i)%2;R(px+2,py-2,4,4,K);R(px+3,py-1,2,2,on?'#ffd23f':'#f2a03a');if(on)R(px+3,py-1,1,1,night?'#ffffff':'#f6ead2');if(night)nightLight(px+4,py,3);}   /* ready: the pin itself turns into a blinking gold one (Vera) */
-    else{R(px+3,py-1,2,2,K);R(px+3,py-1,1,1,O.who.c);}   /* the pin, in its sender's colour */
-    if(done){R(px+2,py+4,1,1,'#3c8a3a');R(px+3,py+5,1,1,'#3c8a3a');R(px+4,py+3,1,2,'#3c8a3a');R(px+5,py+2,1,1,'#3c8a3a');}   /* stamped */
+    if(ready){const on=Math.floor(t*2+i)%2;R(px+2,py-2,4,4,K);R(px+3,py-1,2,2,on?'#ffd23f':'#f2a03a');if(on)R(px+3,py-1,1,1,night?'#ffffff':'#f6ead2');if(night)nightLight(px+4,py,3);}
+    else{R(px+3,py-1,2,2,K);R(px+3,py-1,1,1,O.who.c);}
+    if(done){R(px+2,py+5,1,1,'#3c8a3a');R(px+3,py+6,1,1,'#3c8a3a');R(px+4,py+4,1,2,'#3c8a3a');R(px+5,py+3,1,1,'#3c8a3a');}
     else{const ks=Object.keys(O.want);ks.slice(0,2).forEach((k,j)=>{const a=VEG_ART[k],col=a?a[1]:{},body=col.o||col.r||col.u||col.y||col.P||col.G||'#4f9e43',cx=px+(ks.length>1?1+j*3:2);
         R(cx,py+3,3,3,body);R(cx,py+3,1,1,mix(body,'#ffffff',.4));R(cx+1,py+2,1,1,col.G||'#4f9e43');});
       R(px+2,py+7,4,1,'#9f9ca2');}});
-  if(f===7){const C=['#e8506c','#ffd23f','#7dc46c','#9fc4ef'];for(let i=0;i<7;i++){const bx=x-13+i*4;R(bx,y-25,3,1,K);R(bx+1,y-24,1,1,C[i%4]);R(bx,y-25,3,1,C[i%4]);}}}   /* all three: bunting */
-function ordItems(t){return scene==='garden'?[{y:ORD_AT.y,d:()=>sqDraw('ordboard',ORD_AT.x,ORD_AT.y+2,42,40,()=>drawOrdBoard(t))}]:[];}
-const ordBlocked=(x,y)=>Math.abs(x-ORD_AT.x)<16&&y>ORD_AT.y-4&&y<ORD_AT.y+3;
-const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<19&&y>ORD_AT.y-35&&y<ORD_AT.y+3;
+  if(f===7){const C=['#e8506c','#ffd23f','#7dc46c','#9fc4ef'];for(let i=0;i<7;i++){const bx=x-13+i*4;R(bx,y-37,3,1,C[i%4]);R(bx+1,y-36,1,1,C[i%4]);}}}
+function ordItems(t){return scene==='garden'?[{y:ORD_AT.y,d:()=>sqDraw('ordboard',ORD_AT.x,ORD_AT.y+2,50,52,()=>drawOrdBoard(t))}]:[];}
+const ordBlocked=(x,y)=>Math.abs(x-ORD_AT.x)<19&&y>ORD_AT.y-4&&y<ORD_AT.y+3;
+const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<22&&y>ORD_AT.y-47&&y<ORD_AT.y+3;
 function ordTap(x,y){if(scene!=='garden'||!ordAt(x,y))return false;gGo(ORD_AT.x,ORD_AT.y+6,()=>{av.back=true;openOrders();});return true;}
 /* what today's open orders still ask for (Sisi, 13 Dec 2026: "make the veg loop more logical"): per vegetable how many and
    for whom, so the seed menu can tag seeds, a harvest can say who it's for and the crate keeps them back. Visitors: nothing. */
@@ -17743,7 +17755,7 @@ function openOrders(stampI){const box=ordM.querySelector('#ordL'),f=ordDone(),b=
   else bn.append('All three today: ',pgEl('b','ordplus','+'+ORD_ALL),' more.',pgEl('span','ordmore',' New orders every day.'));
   ordM.classList.add('show');}
 window.__orders=()=>({list:ordToday().map(O=>({who:O.who.k,want:O.want,pay:O.pay})),done:ordDone(),ready:ordReadyN(),open:ordM.classList.contains('show')});
-window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-14];
+window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-24];
 window.__ordOpen=()=>openOrders();
 window.__ordDeliver=i=>ordDeliver(i);
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
@@ -21665,7 +21677,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797184119"></script>
+<script src="config.js?v=1797184353"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21833,7 +21845,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 18:48';
+  const BUILD = '13.12. 18:52';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22677,7 +22689,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 18:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 18:52';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

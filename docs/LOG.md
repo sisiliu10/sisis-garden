@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:05: the order board after Sisi's second reference
+- Taller village notice board (about 42 x 48): red tiled roof in brick rows with a light rim, a wall of uneven planks in
+  three browns with dark seams, posts with a crossbar near the ground, leaves climbing; today's three slips among old notes
+  pinned at angles; lantern under the right eave. Hit box and `__ordSpot` follow the new size.
+
 ## 13 Dec 2026, 19:00: the veg loop, more logical
 - Sisi: "make the whole flow more logical and fun". Sowing: with more than one empty plot the seed menu asks "This plot" /
   "All N empty" (remembered per device; first round always one plot); one seed fills the bed, nearest first, as many as you
