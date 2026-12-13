@@ -14,6 +14,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   heart, lawn greens), 99 x 72 instead of 132 x 96, drawn as pixel art (no more WebP photo).
 - Code step calmer: even 20 px gaps, warm shadows on boxes and button, the help text in two lines. Vera: fixes applied
   (readable countdown, even gaps). Later: on phones the card's top edge cuts the roof, sunflower and slide behind it.
+- Supabase: "Email OTP length" set to 6 (Sisi in the dashboard). Email templates "Magic link or OTP" and "Confirm sign up":
+  the line "keep your projects watered" removed (Sisi: no longer fits the game). The templates live only in Supabase.
 - Tests: sign-in journey checks 6 boxes, no auto-send before 6 digits, the "6 digits" message and auto-send at 6;
   the mock's code is 123456.
 
