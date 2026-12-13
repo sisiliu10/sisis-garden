@@ -2433,3 +2433,43 @@ JOURNEYS += [
     ("D orders", orders, DESKTOP),
     ("P orders", orders, PHONE),
 ]
+
+
+def move_things(pw, chk, device):
+    """Sisi, 13 Dec 2026: what you bought can be moved or put away (+ Add -> Move things)."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("mv")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__decoOwn('flam',1);window.__decoOwn('lant',1)}")
+        spot0 = pg.evaluate("()=>window.__arr.spots('flam')[0]")
+        pg.evaluate("()=>window.__avAt(%d,%d)" % (spot0[0], spot0[1] - 30)); pg.wait_for_timeout(900)
+        c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        chk("the Add card offers Move things", seen(c.btn("Move things")))
+        c.press(c.btn("Move things"))
+        chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Tap a thing to pick it up."), 3000))
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", spot0); c.point(sx, sy); pg.wait_for_timeout(300)
+        chk("tapping the flamingo picks it up", (pg.evaluate("()=>window.__arr.state().hold") or {}).get("id") == "flam", str(pg.evaluate("()=>window.__arr.state()")))
+        tx, ty = pg.evaluate("([x,y])=>window.__garden(x-30,y-20)", spot0); c.point(tx, ty); pg.wait_for_timeout(300)
+        moved = pg.evaluate("()=>window.__arr.spots('flam')[0]")
+        chk("a tap on the lawn sets it down there", moved == [spot0[0] - 30, spot0[1] - 20], "%s -> %s" % (spot0, moved))
+        pg.wait_for_timeout(1500)
+        chk("the spot is saved with the garden", pg.evaluate("()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('garden-coins-')))).pl.flam[0]") == moved)
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", moved); c.point(sx, sy); pg.wait_for_timeout(300)
+        c.press(c.btn("Put away"))
+        chk("put away, it is gone from the garden", pg.evaluate("()=>window.__arr.spots('flam').length") == 0)
+        chk("and a button brings it back", seen(c.btn("Put back: Flamingo")))
+        c.press(c.btn("Put back: Flamingo")); pg.wait_for_timeout(200)
+        tx, ty = pg.evaluate("([x,y])=>window.__garden(x+10,y)", spot0); c.point(tx, ty); pg.wait_for_timeout(300)
+        chk("it comes back where you tap", pg.evaluate("()=>window.__arr.spots('flam')") == [[spot0[0] + 10, spot0[1]]], str(pg.evaluate("()=>window.__arr.spots('flam')")))
+        c.press(c.btn("Done"))
+        chk("Done ends moving", pg.evaluate("()=>window.__arr.state()") is None)
+    finally:
+        c.close()
+
+JOURNEYS += [
+    ("D move things", move_things, DESKTOP),
+    ("P move things", move_things, PHONE),
+]

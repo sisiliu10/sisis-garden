@@ -250,10 +250,11 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
-  document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;
+  document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;document.getElementById('aArr').hidden=!arrCanStart();
   addM.classList.add('show');
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
+document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');arrStart();};
 document.getElementById('aPlant').onclick=()=>{addM.classList.remove('show');openFloraSeeds();};   // a plant that grows on its own (10-flora.js)
 document.getElementById('aTodo').onclick=()=>{addM.classList.remove('show');openLine();setTimeout(()=>{const i=document.getElementById('lnIn');if(i)i.focus();},60);};
 function addItem(bed){

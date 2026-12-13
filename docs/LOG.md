@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 23:15: move or put away what you bought
+- Sisi: bought things (André's lanterns, flamingos) can be moved or put away. "+ Add" -> "Move things": white arrows mark
+  what moves (bench, birdhouse, flamingo, gnome, each lantern); tap to pick up, tap the lawn to set down. "Put away" sends it
+  to the shed (still owned, the bar's "Put back" brings it back to your tap). Bigger things (arch, trampoline, car, hammock,
+  ice cart, telescope, treehouse, blaster, campfire) stay in place but can be put away. Stored in the coins row (`pl`, `off`),
+  public, so visitors see the same garden. `hereOwns`/`hereCount` now count what is out. Journey "move things".
+
 ## 13 Dec 2026, 23:10: you see where the harvest goes
 - Sisi: clearer where the produce goes. A harvested crop flies in a higher, slower arc (760 ms) into the crate, the crate
   bounces, sparks and "+1" (or "+2") rise over it; a paper tag on the crate shows how many are inside (counted on landing).

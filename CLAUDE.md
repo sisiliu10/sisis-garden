@@ -106,6 +106,9 @@ login: Supabase. Email: Resend.
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
 - Order board (`10-orders.js`): three orders a day from Marta, Otto, Pia, Leon, same for everyone (from the date), paid
   more than the crate, all three give a bonus; a cork board card with notes. Not tied to Ida.
+- Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything
+  in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
+  (`off`); `hereOwns`/`hereCount` count only what is out. Own garden only. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
   visitors see the same. Row `gardens/<uid>/x/lawn`. No mower.
