@@ -84,7 +84,7 @@ const VBW=64,VBH=31,VBEDS=[{x0:140,y0:466},{x0:140,y0:505},{x0:140,y0:544}],VBED
 const VPLOTS=[];VBEDS.forEach(b=>{for(let j=0;j<6;j++)VPLOTS.push([b.x0+11+(j%3)*20,b.y0+8+Math.floor(j/3)*12]);});
 const VZONE={x0:136,y0:462,x1:228,y1:586},VLANES=[[495,507],[534,546],[573,585]];   /* 13 Dec 2026, evening: the beds 8 px further from the hedge (Sisi: "looks thrown there") */   // the fence on the path side opens at each lane
 const VGATE={y0:495,y1:507};
-const VCRATE={x:216,y:500};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
+const VCRATE={x:220,y:500};   /* the scarecrow went on 13 Dec 2026 (Sisi) */
 const vgInLane=y=>VLANES.some(([a,b])=>y>a&&y<b);
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=b=>({x0:VBEDS[b].x0,y0:VBEDS[b].y0,x1:VBEDS[b].x0+VBW,y1:VBEDS[b].y0+VBH});
 const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenced garden now
@@ -183,20 +183,29 @@ function vgSoldOnce(){try{return !!localStorage.getItem('garden-sold-once');}cat
 function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   // something to sell in your own crate: a little coin bobs over it (it pays when you tap it)
   const coin=!visiting&&VEG.some(v=>b[v.k])&&t!==undefined;
-  if(coin){const cy=y-17-(Math.floor(t*2.2)%2);R(x-2,cy,4,4,'#2a2430');R(x-1,cy-1,2,6,'#2a2430');R(x-1,cy,2,4,'#f2c94c');R(x-1,cy,1,1,'#fff3b0');}
-  R(x-8,y-1,17,2,'#5f9a50');   // shadow
-  // what's inside sits in the top of the crate: up to four, the ones you have most of
-  // with the coin over the middle, two of them sit either side of it with grass between (Vera: they stacked into one shape)
-  const slots=coin?[-7,3]:[-6,-3,0,3];
-  VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]).slice(0,slots.length).forEach((v,i)=>{const col=VEG_ART[v.k][1],body=col.o||col.r||col.l||col.b,cx=x+slots[i];
-    R(cx,y-13,3,3,body);R(cx,y-13,1,1,mix(body,'#ffffff',.35));R(cx+1,y-14,1,1,col.G||col.g);});
-  R(x-9,y-11,18,11,'#4a3830');R(x-8,y-10,16,9,'#5a3420');   /* a slatted harvest crate (13 Dec 2026): dark inside, two light slats, posts */
-  R(x-8,y-10,16,1,'#dab78c');R(x-8,y-9,16,2,'#c99b5c');R(x-8,y-5,16,1,'#dab78c');R(x-8,y-4,16,2,'#c99b5c');R(x-8,y-2,16,1,'#a06c48');
-  R(x-4,y-8,3,1,'#bc966c');R(x+3,y-3,3,1,'#bc966c');   /* grain */
-  [x-9,x+6].forEach(c=>{R(c,y-12,3,12,'#4a3830');R(c+1,y-11,1,10,'#bc966c');R(c+1,y-11,1,1,'#dab78c');});   /* corner posts */
-  {const n=VEG.reduce((a,v)=>a+(b[v.k]||0),0)-(visiting?0:vgFly.reduce((a,f)=>a+(f.n||1),0));   /* still in the air: counted when it lands */if(n>0){const str=String(Math.min(99,n)),w=str.length*4+3;   /* how many are inside: a little paper tag on the front */
-    R(x-(w>>1)-1,y-8,w+2,9,'#2a2430');R(x-(w>>1),y-7,w,7,'#fffdf7');pxDigits(x-(w>>1)+2,y-5,str);}}
-  if(winterOn())vgSnow(x-8,y-11,16,true);
+  if(coin){const cy=y-26-(Math.floor(t*2.2)%2);R(x-2,cy,4,4,'#2a2430');R(x-1,cy-1,2,6,'#2a2430');R(x-1,cy,2,4,'#f2c94c');R(x-1,cy,1,1,'#fff3b0');}
+  /* 13 Dec 2026, night (Sisi: "die Kiste daneben bitte schöner"): a wooden harvest crate to match the beds: dark weathered
+     slats with gaps, sandy post caps, the harvest heaped up over the rim, a paper tag on a nail, grass against its foot */
+  const OL='#3b2a22',L=x-13,W=26;R(L+2,y,W,2,'#5f9a50');R(L+W,y-10,2,11,'#5f9a50');   /* shadow, down and to the right */
+  R(L,y-15,W,5,OL);R(L+1,y-14,W-2,1,'#6e4632');R(L+1,y-13,W-2,2,'#4a3830');   /* the open top: the back slat's inside, the dark inside */
+  [L,L+W-3].forEach(c=>{R(c,y-16,3,2,OL);R(c+1,y-15,1,1,'#c99b5c');});   /* the back posts' tops */
+  /* what's inside heaps up over the rim: one round piece per vegetable (up to ten), in the colours of what you have */
+  {const ks=VEG.filter(v=>b[v.k]).sort((a,c)=>b[c.k]-b[a.k]),seq=[];let left=ks.map(v=>b[v.k]);
+    while(seq.length<10&&left.some(n=>n>0))ks.forEach((v,i)=>{if(left[i]>0&&seq.length<10){seq.push(v.k);left[i]--;}});
+    const spots=[[-1,-18],[-6,-17],[4,-17],[-10,-15],[9,-15],[-4,-14],[2,-14],[7,-13],[-8,-13],[0,-12]];   /* the first ones on top of the heap */
+    if(seq.length)R(L+2,y-13,W-4,3,'#3b2a22');
+    seq.map((k,i)=>[k,spots[i]]).reverse().forEach(([k,[dx,dy]])=>{const col=VEG_ART[k][1],c=col.o||col.r||col.u||col.y||col.L||col.b||col.g,px=x+dx,py=y+dy;
+      R(px,py,4,4,OL);R(px-1,py+1,6,2,OL);R(px,py+1,4,2,c);R(px+1,py,2,1,OL);R(px+1,py+1,2,1,mix(c,'#ffffff',.45));R(px+1,py+3,2,1,c);R(px+3,py+2,1,1,mix(c,'#000000',.25));
+      if(col.G||col.g)R(px+2,py-1,1,1,col.G||col.g);});}
+  R(L,y-10,W,10,OL);   /* the front */
+  [[y-9,'#a06c48','#8a5a36'],[y-6,'#8a5a36','#6e4632'],[y-3,'#8a5a36','#6e4632']].forEach(([sy,lit,face])=>{R(L+1,sy,W-2,1,lit);R(L+1,sy+1,W-2,1,face);});   /* three slats with dark gaps between */
+  R(L+6,y-8,3,1,'#6e4632');R(L+15,y-5,3,1,'#6b4430');R(L+10,y-2,4,1,'#6b4430');   /* grain */
+  [L,L+W-3].forEach(c=>{R(c,y-11,3,11,OL);R(c+1,y-10,1,9,'#6e4632');R(c+1,y-11,1,1,'#dab78c');R(c+1,y-10,1,1,'#c99b5c');R(c+1,y-6,1,1,OL);R(c+1,y-3,1,1,OL);});   /* front posts with sandy caps, two nails */
+  R(L-1,y-8,1,3,'#caa476');R(L-2,y-7,1,1,'#caa476');R(L+W,y-8,1,3,'#caa476');R(L+W+1,y-7,1,1,'#caa476');   /* rope handles */
+  R(L-2,y-1,1,2,'#4f9e43');R(L-1,y-3,1,4,'#3c8a3a');R(L+7,y-1,1,2,'#5c9a3c');R(L+8,y-2,1,3,'#3c8a3a');R(L+19,y,1,1,'#3c8a3a');R(L+20,y-1,1,2,'#4f9e43');   /* grass tufts */
+  {const n=VEG.reduce((a,v)=>a+(b[v.k]||0),0)-(visiting?0:vgFly.reduce((a,f)=>a+(f.n||1),0));   /* still in the air: counted when it lands */if(n>0){const str=String(Math.min(99,n)),w=str.length*4+3,tx=x-(w>>1);   /* how many are inside: a paper tag nailed to the front */
+    R(tx-1,y-9,w+2,9,'#2a2430');R(tx,y-8,w,7,'#fffdf7');R(x,y-9,1,1,'#caa476');pxDigits(tx+2,y-5,str);}}
+  if(winterOn())vgSnow(x-12,y-10,24,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
@@ -235,13 +244,13 @@ const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   // no hedge round it any more (Sisi, 11 Dec 2026: "too squeezed"): the beds stand free on the lawn like the flower beds
   for(let b=0;b<vgBeds();b++){const P=vgBedRect(b);if(x>P.x0-1&&x<P.x1+1&&y>P.y0-1&&y<P.y1+1)return true;}
-  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<9&&Math.abs(y-VCRATE.y+1)<2);};
-const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<10&&y>VCRATE.y-16&&y<VCRATE.y+3;
+  return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
+const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<14&&y>VCRATE.y-20&&y<VCRATE.y+3;
 function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
 function vegTap(x,y){
   if(scene!=='garden')return false;
-  if(vgCrateAt(x,y)){gGo(VCRATE.x-13,VCRATE.y-2,()=>{av.back=false;av.dir=1;openVegCrate();});return true;}
+  if(vgCrateAt(x,y)){gGo(VCRATE.x-17,VCRATE.y-2,()=>{av.back=false;av.dir=1;openVegCrate();});return true;}
   {const lot=vgLotAt(x,y);if(lot>=0&&vgPlotAt(x,y)<0){if(visiting)return false;const P=vgBedRect(lot);gGo(P.x0+VBW/2,P.y0-3,()=>{av.back=false;openVegBuild(lot);});return true;}}
   if(vgBushAt(x,y)){if(visiting){vgSayAt(VBUSH.x,VBUSH.y,vgBushRipe()?'Ripe berries':'Picked today');return true;}gGo(VBUSH.x-13,VBUSH.y-5,()=>{av.back=false;av.dir=1;vgPickBush();});return true;}
   const i=vgPlotAt(x,y);if(i<0)return false;
