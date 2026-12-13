@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:00: the veg loop, more logical
+- Sisi: "make the whole flow more logical and fun". Sowing: with more than one empty plot the seed menu asks "This plot" /
+  "All N empty" (remembered per device; first round always one plot); one seed fills the bed, nearest first, as many as you
+  can pay. Orders and sowing linked: `ordNeeds()` (10-orders.js); seeds an order still needs (not in crate, not growing) get
+  a "For Otto" tag in the person's colour. Harvest says "+1 Radish for Otto (2 / 4)" or "Otto's order is ready!". The crate
+  keeps what open orders need ("4 kept for Otto"), "Sell 3", and "Sell the rest"; `vgSellAll(k, n)` sells a number.
+- Tests: veg journey checks the choice and sowing a whole bed.
+
 ## 13 Dec 2026, 18:55: the orders card after Sisi's reference picture
 - Chunky wooden frame (border image with grain, light edges, a nail per corner), a plank sign "Orders" on its top edge,
   warm planks inside instead of cork; parchment notes in three tones (cream, yellow, pink) with curled corners and round

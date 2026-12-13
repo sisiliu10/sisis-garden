@@ -248,12 +248,24 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   for(let k=0;k<4+vgRun;k++)spawn({kind:'spark',x:cx+(Math.random()*16-8),y:cy-6-Math.random()*4,vy:-18-Math.random()*10,life:.5+Math.random()*.3});
   // until you have sold once, the line says where the money is (Sisi, 10 Dec 2026: André didn't know what to do with his pumpkins)
   let line='+1 '+v.n+(vgSoldOnce()||frOn()?'':'. Sell it at the crate');
+  /* for an order (Sisi, 13 Dec 2026: the loop should make sense): say who it's for and how far, or that the order is ready */
+  const ordLine=vgOrdLine(q.c);if(ordLine)line=ordLine;
   if(luck==='big')line='A big one! +2 '+v.n;
   if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
-  if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+'  '+(vgRun+1)+' in a row';}
+  if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck&&!ordLine)line='+1 '+v.n+'  '+(vgRun+1)+' in a row';}
   vgLast={k:q.c,luck};if(line)vgSay(i,line);try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
   buzz(luck?'win':vgRun>=2?'double':'tap');vgGain(Math.max(2,v.seed)*(luck==='big'?2:1),cx,cy);}
 let vgLast=null;
+/* the order a harvested vegetable is for: the first open order that wants it */
+function vgOrdLine(k){if(visiting||typeof ordToday!=='function'||frOn())return '';const f=ordDone(),b=vgMine().b;
+  const os=ordToday().filter((O,i)=>!(f&1<<i)&&O.want[k]);if(!os.length)return '';const O=os[0];
+  if(ordHas(O.want))return O.who.n+'\u2019s order is ready!';
+  return '+1 '+vegBy(k).n+' for '+O.who.n+' ('+Math.min(b[k]||0,O.want[k])+' / '+O.want[k]+')';}
+/* what orders still need that is neither in the crate nor growing, for the seed menu's tags */
+function vgWanted(){const need=typeof ordNeeds==='function'?ordNeeds():{},m=vgMine(),r={};
+  for(const k in need){let have=m.b[k]||0;m.p.forEach(q=>{if(q&&q.c===k)have++;});if(need[k].n>have)r[k]=need[k].who[0];}return r;}
+/* how many of a kind the crate keeps back for open orders, and for whom */
+function vgKept(k,n){const need=typeof ordNeeds==='function'?ordNeeds():{},e=need[k];return e?{n:Math.min(n,e.n),who:e.who}:{n:0,who:[]};}
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
    at least 2), every delivered order a quarter of its pay. Each level opens one new seed. Kept in the veg row (x). */
 const VG_LV=[0,30,90,200,380,650,1000,1500,2200,3100];
@@ -315,27 +327,42 @@ function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)retur
 function vgDayF(k){let h=0;const s=vgToday()+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return .85+(h%31)/100;}   // .85 to 1.15
 function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegsold-'+(myId||'me')));}catch(e){}if(!o||o.d!==vgToday()||typeof o.c!=='object')o={d:vgToday(),c:{}};return o;}
 function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.5,Math.pow(.92,nth))));}
-function vgSellAll(k){const m=vgMine(),fb=k==='berry'?vgForestB():0,n=(m.b[k]||0)+fb;if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
+function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}
-  delete m.b[k];vgSave();if(fb){const w=wdBag();w.b=Math.max(0,w.b-fb);wdSave();}earnCoins(sum,undefined,undefined,'veg');return sum;}
+  const fromB=Math.min(n,m.b[k]||0),fromF=n-fromB;m.b[k]=(m.b[k]||0)-fromB;if(!m.b[k])delete m.b[k];vgSave();if(fromF){const w=wdBag();w.b=Math.max(0,w.b-fromF);wdSave();}earnCoins(sum,undefined,undefined,'veg');return sum;}
 /* ---- the cards: pick a seed, look into the crate ---- */
 const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
 vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div><div class="vegl" id="vegL"></div><p class="vegn" id="vegN"></p><button class="gclose" id="vegX" type="button">Close</button></div>';
 document.body.appendChild(vgM);
 const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
+/* sowing a whole bed at once (Sisi, 13 Dec 2026: "more logical and fun"): with more than one empty plot the menu asks
+   "This plot" or "Every empty plot" (remembered on this device); every empty plot sows the nearest first, as many as you
+   can pay for. Seeds an open order still needs carry a little "For Otto" tag in that person's colour. */
+let vgAll=(()=>{try{return localStorage.getItem('garden-sowall')!=='0';}catch(e){return true;}})();
+function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
+function vgSowMany(i,k){const js=vgAll&&!frOn()?vgEmpty(i):[i];let n=0;for(const j of js){if(!vgPlant(j,k))break;n++;}
+  if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgTime(vegBy(k).ms));return n>0;}
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds';
+  const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1,wanted=vgWanted();
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);}
+  if(many){const sw=document.createElement('div');sw.className='vgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Where to sow');
+    [['one','This plot'],['all','All '+empty.length+' empty']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
+      b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowall',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
+    box.appendChild(sw);}
   VSEEDS.forEach(v=>{if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;const tx=document.createElement('span');tx.className='vegt';
       tx.append(pgEl('b','',v.n),pgEl('span','','Opens at garden level '+v.lv));const pr=document.createElement('span');pr.className='vegc';const lk=document.createElement('i');lk.className='vglock';pr.append(lk,pgEl('span','vn','Lv '+v.lv));b.append(vegIcon(v.k,1),tx,pr);box.appendChild(b);return;}
-    const b=document.createElement('button');b.type='button';b.className='vegs';const free=frFreeSeed(v.k)||lwSeedFree();b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
-    b.setAttribute('aria-label',v.n+', '+(free?'free':v.seed+' coins')+', grows in '+vgTime(v.ms));
-    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n),pgEl('span','','Grows in '+vgTime(v.ms)+', sells for '+v.sell));
-    const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(v.seed)));pr.firstChild.className='ci';}
-    b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
+    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
+    const cost=free?0:v.seed*cnt,who=wanted[v.k];
+    b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms)+(who?', wanted by '+who.n:''));
+    const tx=document.createElement('span');tx.className='vegt';const nm=pgEl('b','',v.n);
+    if(who){const tg=pgEl('span','vgfor','For '+who.n);tg.style.background=who.c;nm.append(' ',tg);}
+    tx.append(nm,pgEl('span','','Grows in '+vgTime(v.ms)+', sells for '+v.sell));
+    const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
+    b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
 /* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
@@ -343,17 +370,21 @@ function openVegSeeds(i){
 function openVegCrate(){
   const here={b:vgCrateB()},box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
   const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();let all=0;
-  have.forEach(v=>{const n=here.b[v.k],row=document.createElement('div');row.className='vgrow';
-    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n+' ×'+n),pgEl('span','',visiting?'In the crate':vgPrice(v.k,so.c[v.k]||0)+' each today'));
+  /* what open orders need stays in the crate (Sisi, 13 Dec 2026): "Sell" sells the rest, the row says what is kept for whom */
+  let anyKept=false,sellable=0;
+  have.forEach(v=>{const n=here.b[v.k],kept=visiting?{n:0,who:[]}:vgKept(v.k,n),extra=n-kept.n,row=document.createElement('div');row.className='vgrow';if(kept.n)anyKept=true;
+    const tx=document.createElement('span');tx.className='vegt';
+    tx.append(pgEl('b','',v.n+' ×'+n),pgEl('span','',visiting?'In the crate':kept.n?kept.n+' kept for '+kept.who.map(w=>w.n).join(' and '):vgPrice(v.k,so.c[v.k]||0)+' each today'));
     row.append(vegIcon(v.k),tx);
-    if(!visiting){let sum=0;for(let i=0;i<n;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);all+=sum;
-      const b=document.createElement('button');b.type='button';b.className='vgsell vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');
-      const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell'),ci,pgEl('span','vn',String(sum)));
-      b.onclick=()=>{vgSellAll(v.k);openVegCrate();};row.appendChild(b);}
+    if(!visiting&&extra>0){let sum=0;for(let i=0;i<extra;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);all+=sum;sellable++;
+      const b=document.createElement('button');b.type='button';b.className='vgsell vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+extra+' '+v.n+' for '+sum+' coins');
+      const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','',kept.n?'Sell '+extra:'Sell'),ci,pgEl('span','vn',String(sum)));
+      b.onclick=()=>{vgSellAll(v.k,extra);openVegCrate();};row.appendChild(b);}
+    else if(!visiting){const tg=pgEl('span','vgfor','For '+kept.who[0].n);tg.style.background=kept.who[0].c;row.appendChild(tg);}
     box.appendChild(row);});
-  if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
-    const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
-    b.onclick=()=>{have.forEach(v=>vgSellAll(v.k));openVegCrate();};box.appendChild(b);}
+  if(!visiting&&sellable>1){const b=document.createElement('button');b.type='button';b.className='vgall';const lab=anyKept?'Sell the rest':'Sell everything';b.setAttribute('aria-label',lab+' for '+all+' coins');
+    const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','',lab),ci,pgEl('span','vn',String(all)));
+    b.onclick=()=>{have.forEach(v=>{const n=here.b[v.k],e=n-vgKept(v.k,n).n;if(e>0)vgSellAll(v.k,e);});openVegCrate();};box.appendChild(b);}
   vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. Selling a lot of one kind lowers its price.'):'Nothing in here yet. Plant something in the beds next to it.';
   vgM.classList.add('show');}
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)

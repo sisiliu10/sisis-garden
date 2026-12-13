@@ -1889,3 +1889,11 @@ button.ordnote .ordwants+.ordpay,button.ordnote .ordpay{margin-top:auto}
 .vegl.seeds{border-bottom:2px dotted #e3d8c3;padding-bottom:4px}
 .vegl.seeds~.vegn{color:#5a5560}
 button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{position:static;margin:10px auto 4px}
+
+/* the veg loop (13 Dec 2026): "This plot / All 5 empty" over the seeds, and the little "For Otto" tag in the person's colour */
+.vgsw{display:flex;gap:0;margin:0 0 8px;border:2px solid #2a2430;width:max-content;max-width:100%}
+.vgsw button{font:600 14px 'Pixelify Sans',sans-serif;padding:5px 12px;border:0;background:#fffdf7;color:#2a2430;cursor:pointer;white-space:nowrap}
+.vgsw button+button{border-left:2px solid #2a2430}
+.vgsw button[aria-pressed="true"]{background:#2a2430;color:#fffdf7}
+.vgfor{display:inline-block;padding:1px 5px;font:600 11px 'Pixelify Sans',sans-serif;line-height:13px;color:#fffdf7;vertical-align:1px;white-space:nowrap}
+.vgrow>.vgfor{margin-left:auto;font-size:12px;padding:3px 7px}

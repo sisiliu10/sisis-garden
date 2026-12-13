@@ -74,6 +74,10 @@ function ordItems(t){return scene==='garden'?[{y:ORD_AT.y,d:()=>sqDraw('ordboard
 const ordBlocked=(x,y)=>Math.abs(x-ORD_AT.x)<16&&y>ORD_AT.y-4&&y<ORD_AT.y+3;
 const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<19&&y>ORD_AT.y-35&&y<ORD_AT.y+3;
 function ordTap(x,y){if(scene!=='garden'||!ordAt(x,y))return false;gGo(ORD_AT.x,ORD_AT.y+6,()=>{av.back=true;openOrders();});return true;}
+/* what today's open orders still ask for (Sisi, 13 Dec 2026: "make the veg loop more logical"): per vegetable how many and
+   for whom, so the seed menu can tag seeds, a harvest can say who it's for and the crate keeps them back. Visitors: nothing. */
+function ordNeeds(){const r={};if(visiting||typeof vgHere!=='function')return r;const f=ordDone();
+  ordToday().forEach((O,i)=>{if(f&1<<i)return;for(const k in O.want){const e=r[k]||(r[k]={n:0,who:[]});e.n+=O.want[k];e.who.push(O.who);}});return r;}
 function ordReadyN(){if(visiting)return 0;const f=ordDone();return ordToday().filter((O,i)=>!(f&1<<i)&&ordHas(O.want)).length;}
 
 /* the board up close (Sisi, 13 Dec 2026: "doesn't look nice, make it nicer"): a cork board in a wooden frame, a plank with the

@@ -1767,7 +1767,9 @@ def veg(pw, chk, device):
         chk("tapping an empty plot: you walk over and pick a seed", wait_text_fn(pg, lambda: V()["open"], 6000) and seen(pg.get_by_text("Plant a seed")))
         btn = lambda k: pg.locator("#vegL button[data-k=%s]" % k)
         chk("seeds you can afford can be picked, the pumpkin (30) too with 50 coins", btn("pumpkin").is_enabled() and btn("radish").is_enabled())
-        chk("nine kinds of seeds, lettuce, tomato and strawberry among them", pg.locator("#vegL button").count() == 9 and btn("lettuce").count() == 1 and btn("tomato").count() == 1 and btn("straw").count() == 1)
+        chk("nine kinds of seeds, lettuce, tomato and strawberry among them", pg.locator("#vegL button.vegs").count() == 9 and btn("lettuce").count() == 1 and btn("tomato").count() == 1 and btn("straw").count() == 1)
+        chk("with several empty plots the menu asks: this plot or all of them (Sisi, 13 Dec 2026)", btn("one").count() == 1 and btn("all").count() == 1 and "All 6 empty" in btn("all").inner_text())
+        c.press(btn("one")); pg.wait_for_timeout(400)
         c.press(btn("radish")); pg.wait_for_timeout(600)
         chk("the radish costs 2 coins and is sown", p0().get("c") == "radish" and not p0().get("ripe") and V()["coins"] == 48 and not V()["open"], str(V()))
         chk("it says when it will be ready", tag("Radish, ready in"))
@@ -1780,7 +1782,7 @@ def veg(pw, chk, device):
         chk("a minute later the radish is ripe", p0().get("ripe") is True, str(V()))
         pg.wait_for_timeout(2800); c.point(*spot(0))
         chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
-        chk("until you have sold once, the line says where the money is", tag("Sell it at the crate"))
+        chk("until you have sold once, the line says where the money is (or which order it is for)", wait_text_fn(pg, lambda: any(pg.locator(".ptag", has_text=t).count() > 0 for t in ("Sell it at the crate", "Radish for", "order is ready")), 5000))
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
         c.point(*spot("crate"))
         chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
@@ -1814,6 +1816,15 @@ def veg(pw, chk, device):
         fb = pg.evaluate("()=>window.__forest_t().berries")
         chk("selling them pays coins and empties the forest bag's berries", fb == 0 and V()["coins"] > before and "berry" not in V()["shown"], str(V()) + " forest " + str(fb))
         chk("the forest row is saved with the berries gone", wait_text_fn(pg, lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/forest$/.test(k));return k?window.__store[k].data.b:null}") == 0, 4000))
+        # sowing a whole bed at once
+        empties = [i for i, q in enumerate(V()["plots"][:6]) if q is None]
+        if V()["open"]: c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
+        if empties:
+            pg.wait_for_timeout(2800); c.point(*spot(empties[0])); wait_text_fn(pg, lambda: V()["open"], 6000)
+            if btn("all").count(): c.press(btn("all")); pg.wait_for_timeout(400)
+            c0 = V()["coins"]; c.press(btn("radish")); pg.wait_for_timeout(700)
+            sown = [i for i in empties if (V()["plots"][i] or {}).get("c") == "radish"]
+            chk("'All empty' sows the one seed in every empty plot of the bed", len(sown) == len(empties) and V()["coins"] == c0 - 2 * len(empties), str(V()))
     finally:
         c.close()
 
