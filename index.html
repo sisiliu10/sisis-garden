@@ -3332,6 +3332,7 @@ function drawSwimmer(x,y,look,o){
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
 function drawFountain(t){
+  if(winterOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
   ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#9f9ca2');ell(x,y-1,25,9,'#cfd6da');ell(x,y-1,24,8,'#b5aa93');
   ell(x,y-2,21,6,'#7a90c2');ell(x,y-2,20,5,'#7fb2e8');
@@ -3342,6 +3343,32 @@ function drawFountain(t){
   for(let i=0;i<7;i++){if((i+k)%3!==1)R(x,y-25+i,1,1,'#cfd6da');}
   R(x,y-26,1,1,'#ffffff');
 }
+
+/* the fountain in December (team, 13 Dec 2026; Vera on 12 Dec: it still splashed open water above the frozen pool):
+   no jet, the basin and the bowl iced over in the pool's ice colours, snow on the rim's far edge and a cap on the bowl,
+   a fringe of icicles under the bowl where the water used to drip, one glint at a time on the ice */
+function drawFountainIce(t){
+  const x=FOUNT.x,y=FOUNT.y;
+  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#9f9ca2');ell(x,y-1,25,9,'#cfd6da');ell(x,y-1,24,8,'#b5aa93');
+  ell(x,y-2,21,6,'#6fa6e3');ell(x,y-1,20,5,'#9fc4ef');ell(x+1,y,16,3,'#9fc4ef');   // ice: the far rim's shadow on top, lighter where the light falls
+  [[-15,0,4],[-12,0,2],[9,2,4],[12,2,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x+a+i,y+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});   // sheen streaks
+  // snow along the far half of the rim: a broken lip that follows the ellipse, lit on the left
+  for(let dx=-23;dx<=23;dx++){const o=dx+23;if((o>=9&&o<=12)||(o>=30&&o<=32)||(o>=40&&o<=41))continue;
+    const ry=Math.round(y-1-8*Math.sqrt(Math.max(0,1-(dx*dx)/(24*24)))),hh=(o<6||(o>=17&&o<=25))?2:1;
+    R(x+dx,ry,1,hh,SNW.b);if(dx<-6)R(x+dx,ry,1,1,SNW.hi);R(x+dx,ry+hh,1,1,SNW.lo);}
+  // the column and the bowl
+  R(x-3,y-15,6,13,'#cfd6da');R(x-3,y-15,2,13,'#f6ead2');R(x+2,y-15,1,13,'#9f9ca2');
+  ell(x,y-16,10,3,'#9f9ca2');ell(x,y-17,10,3,'#f6ead2');
+  // a cap of snow heaped on the frozen bowl: lit top left, shaded bottom right, inside the bowl's outline
+  R(x-7,y-19,14,2,SNW.b);R(x-5,y-20,10,1,SNW.b);R(x-3,y-21,5,1,SNW.b);R(x-3,y-21,3,1,SNW.hi);R(x-5,y-20,4,1,SNW.hi);R(x-7,y-19,3,1,SNW.hi);
+  R(x+3,y-20,2,1,SNW.lo);R(x+4,y-19,3,1,SNW.lo);R(x-8,y-18,16,1,SNW.lo);R(x+2,y-21,1,1,SNW.lo);
+  // icicles under the bowl's rim: different lengths, irregular gaps
+  [[-9,3],[-6,2],[-2,2],[2,3],[5,2],[8,3]].forEach(([a,l])=>{R(x+a,y-14,1,l,'#cfd6da');R(x+a,y-14,1,1,SNW.hi);});
+  // one glint at a time on the ice
+  const gk=Math.floor(t/3.1)%3,gp=[[-12,-1],[12,1],[-3,2]][gk],ga=(t%3.1)/3.1;
+  if(ga<.3){const gx=x+gp[0],gy=y+gp[1];R(gx,gy,1,1,'#ffffff');if(ga>.08&&ga<.22){R(gx-1,gy,1,1,'#ffffff');R(gx+1,gy,1,1,'#ffffff');R(gx,gy-1,1,1,'#ffffff');R(gx,gy+1,1,1,'#ffffff');}}
+}
+window.__fountain=()=>({frozen:winterOn(),spray:parts.filter(q=>q.kind==='spray').length});   // tests
 
 /* ================= cottage (outside) ================= */
 const HC=66, HB=158, HX=60; // house centre, base line, door centre (core coords)
@@ -5037,11 +5064,11 @@ function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(
 function forestPointer(lx,ly){
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
+  if(elfTap(lx,ly))return;   // an elf, if one is out: it is small and in front, so it goes before the bush or liana behind it
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
-  if(elfTap(lx,ly))return;   // an elf, if one is out
   if(caveTap(lx,ly))return;   // a Neanderthal
   if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
@@ -21132,7 +21159,7 @@ function updateRest(dt,t){
         for(let i=0;i<3;i++)spawn({kind:'pop',x:c.px-6+i*6,y:c.top-2-(i%2)*3,vy:-9-i*2,life:1.1});}}
     if(av.water<=0){av.water=0;av.pourFor=null;waterFx=null;refreshLabels();}
   }
-  sprayT+=dt;if(sprayT>.07){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-25,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
+  sprayT+=dt;if(sprayT>.07&&!winterOn()){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-25,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
   petalT+=dt;
   if(petalT>.8){petalT=0;projects().filter(p=>p.kind==='plum'&&stageOf(p)===4&&waterOf(p)>=35).forEach(p=>{const [px,py]=posOf(p),s=scaleOf(p);spawn({kind:'petal',x:px+(Math.random()*16-8)*s,y:py-(18+Math.random()*8)*s,vx:4+Math.random()*4,vy:5,floor:py+6,life:6});});}
   parts.forEach(q=>{
@@ -21487,7 +21514,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797161266"></script>
+<script src="config.js?v=1797164376"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21652,7 +21679,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 12:27';
+  const BUILD = '13.12. 13:19';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22496,7 +22523,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 12:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 13:19';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

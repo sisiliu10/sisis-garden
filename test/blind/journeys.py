@@ -2319,8 +2319,14 @@ def elves(pw, chk, device):
         e = pg.evaluate("()=>window.__elves()")[0]
         pg.evaluate(f"()=>window.__caveVisit({e['x'] - 50},{e['y'] + 20})"); pg.wait_for_timeout(600)
         coins = int(pg.locator("#coinN").inner_text() or 0)
-        c.point(*pg.evaluate(f"()=>window.__elfSpot('{e['k']}')"))
-        chk("tap one from a distance: it does something", wait_text_fn(pg, lambda: bool(pg.evaluate("()=>window.__elfSaid()")), 3000))
+        said = False
+        for _ in range(3):   # elves drift: read the spot right before each tap (12 Dec: a single tap missed twice under load)
+            sp = pg.evaluate(f"()=>window.__elfSpot('{e['k']}')")
+            if not sp: break
+            c.point(*sp)
+            said = wait_text_fn(pg, lambda: bool(pg.evaluate("()=>window.__elfSaid()")), 1500)
+            if said: break
+        chk("tap one from a distance: it does something", said)
         chk("the first time today it leaves three coins", wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text() or 0) == coins + 3, 3000), pg.evaluate("()=>window.__elfSaid()"))
         k = e["k"]; ex = pg.evaluate(f"()=>window.__elves().find(q=>q.k==='{k}')")
         if ex:
@@ -2343,9 +2349,12 @@ def pool_ice(pw, chk, device):
             c.enter(); pg.wait_for_timeout(800)
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             c.point(*pg.evaluate("()=>window.__garden(176,374)"))
+            F = lambda: pg.evaluate("()=>window.__fountain()")
             if season == "none":
                 chk("the rest of the year a tap into the pool jumps in and you swim", wait_text_fn(pg, lambda: P()["swim"], 6000), str(P()))
+                chk("the rest of the year the fountain splashes", not F()["frozen"] and F()["spray"] > 0, str(F()))
                 continue
+            chk("in December the fountain is frozen too: no jet, no spray", F()["frozen"] and F()["spray"] == 0, str(F()))
             chk("in December the pool is frozen", P()["frozen"])
             ok = wait_text_fn(pg, lambda: P()["ice"] and not P()["mv"], 6000)
             chk("a tap on the ice walks you onto it, no jump, no swimming", ok and not P()["swim"] and not P()["jump"], str(P()))

@@ -605,6 +605,7 @@ function drawSwimmer(x,y,look,o){
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
 function drawFountain(t){
+  if(winterOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
   ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
   ell(x,y-2,21,6,'#2f7fc0');ell(x,y-2,20,5,'#4fb3e8');
@@ -615,6 +616,32 @@ function drawFountain(t){
   for(let i=0;i<7;i++){if((i+k)%3!==1)R(x,y-25+i,1,1,'#bfe9ff');}
   R(x,y-26,1,1,'#ffffff');
 }
+
+/* the fountain in December (team, 13 Dec 2026; Vera on 12 Dec: it still splashed open water above the frozen pool):
+   no jet, the basin and the bowl iced over in the pool's ice colours, snow on the rim's far edge and a cap on the bowl,
+   a fringe of icicles under the bowl where the water used to drip, one glint at a time on the ice */
+function drawFountainIce(t){
+  const x=FOUNT.x,y=FOUNT.y;
+  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
+  ell(x,y-2,21,6,'#6fa6e3');ell(x,y-1,20,5,'#9fc4ef');ell(x+1,y,16,3,'#a9cbf0');   // ice: the far rim's shadow on top, lighter where the light falls
+  [[-15,0,4],[-12,0,2],[9,2,4],[12,2,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x+a+i,y+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});   // sheen streaks
+  // snow along the far half of the rim: a broken lip that follows the ellipse, lit on the left
+  for(let dx=-23;dx<=23;dx++){const o=dx+23;if((o>=9&&o<=12)||(o>=30&&o<=32)||(o>=40&&o<=41))continue;
+    const ry=Math.round(y-1-8*Math.sqrt(Math.max(0,1-(dx*dx)/(24*24)))),hh=(o<6||(o>=17&&o<=25))?2:1;
+    R(x+dx,ry,1,hh,SNW.b);if(dx<-6)R(x+dx,ry,1,1,SNW.hi);R(x+dx,ry+hh,1,1,SNW.lo);}
+  // the column and the bowl
+  R(x-3,y-15,6,13,'#cfc8bc');R(x-3,y-15,2,13,'#e6e0d6');R(x+2,y-15,1,13,'#a9a195');
+  ell(x,y-16,10,3,'#a9a195');ell(x,y-17,10,3,'#e0d9ce');
+  // a cap of snow heaped on the frozen bowl: lit top left, shaded bottom right, inside the bowl's outline
+  R(x-7,y-19,14,2,SNW.b);R(x-5,y-20,10,1,SNW.b);R(x-3,y-21,5,1,SNW.b);R(x-3,y-21,3,1,SNW.hi);R(x-5,y-20,4,1,SNW.hi);R(x-7,y-19,3,1,SNW.hi);
+  R(x+3,y-20,2,1,SNW.lo);R(x+4,y-19,3,1,SNW.lo);R(x-8,y-18,16,1,SNW.lo);R(x+2,y-21,1,1,SNW.lo);
+  // icicles under the bowl's rim: different lengths, irregular gaps
+  [[-9,3],[-6,2],[-2,2],[2,3],[5,2],[8,3]].forEach(([a,l])=>{R(x+a,y-14,1,l,'#cfe8f8');R(x+a,y-14,1,1,SNW.hi);});
+  // one glint at a time on the ice
+  const gk=Math.floor(t/3.1)%3,gp=[[-12,-1],[12,1],[-3,2]][gk],ga=(t%3.1)/3.1;
+  if(ga<.3){const gx=x+gp[0],gy=y+gp[1];R(gx,gy,1,1,'#ffffff');if(ga>.08&&ga<.22){R(gx-1,gy,1,1,'#ffffff');R(gx+1,gy,1,1,'#ffffff');R(gx,gy-1,1,1,'#ffffff');R(gx,gy+1,1,1,'#ffffff');}}
+}
+window.__fountain=()=>({frozen:winterOn(),spray:parts.filter(q=>q.kind==='spray').length});   // tests
 
 /* ================= cottage (outside) ================= */
 const HC=66, HB=158, HX=60; // house centre, base line, door centre (core coords)
