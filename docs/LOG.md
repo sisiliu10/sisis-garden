@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 18:55: the orders card after Sisi's reference picture
+- Chunky wooden frame (border image with grain, light edges, a nail per corner), a plank sign "Orders" on its top edge,
+  warm planks inside instead of cork; parchment notes in three tones (cream, yellow, pink) with curled corners and round
+  blue, red, yellow pins; name with a thin line in its colour; vegetable with "×4", "0 of 4" and a bar of one step per piece;
+  coins on a small tag at the bottom; the bonus on a nailed parchment strip ("All three today: +25 more."; the second
+  sentence only on wider screens; done: "All done! New orders tomorrow."); close button a paper square on the corner.
+
 ## 13 Dec 2026, 18:40: the orders card, Sisi's list
 - Fine cork (1-pixel crumbs, 2 px each) in a slim wooden border image with grain and light edges; "Today's Orders" right on
   the cork (no plank); notes with a folded corner and a soft pixel shadow; small round red, green, blue pins with a highlight;

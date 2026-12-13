@@ -80,53 +80,58 @@ function ordReadyN(){if(visiting)return 0;const f=ordDone();return ordToday().fi
    title, three pinned paper notes side by side. Each note: the person's face as a sticker, their name, why, the vegetables as
    stickers with how many. When your crate has it all the note bobs and gets a gold tag "Deliver" hanging under it; tapping stamps it
    THANK YOU and the coins jump. No grey buttons. */
-const ORD_PAPER=['#fffdf7','#fff6c8','#e9f3dc','#f6ead2'];
+const ORD_PAPER=['#f6ead2','#fff6c8','#fde4d0','#f6ead2'];   /* parchment, a warm yellow, a soft pink */
 let ordCork='',ordWood='';
-/* cork (Sisi, 13 Dec 2026: finer, small irregular grain instead of blurry dots): 1-pixel crumbs in three tones on the cork
-   colour, drawn on a 48-pixel tile shown at 2 screen pixels each */
-function ordCorkURL(){if(ordCork)return ordCork;const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.fillStyle='#c99b5c';x.fillRect(0,0,48,48);
-  const r=rng(77);for(let i=0;i<260;i++){const v=r();x.fillStyle=v<.45?'#bc966c':v<.85?'#caa476':v<.95?'#dab78c':'#a06c48';x.fillRect(Math.floor(r()*48),Math.floor(r()*48),1,1);}
+/* the board's inside (Sisi, 13 Dec 2026, her reference): warm planks with a little grain, 2 screen pixels per art pixel */
+function ordCorkURL(){if(ordCork)return ordCork;const c=document.createElement('canvas');c.width=48;c.height=48;const x=c.getContext('2d');
+  x.fillStyle='#c69f72';x.fillRect(0,0,48,48);const r=rng(77);
+  for(let p=0;p<4;p++){x.fillStyle='#a06c48';x.fillRect(p*12+11,0,1,48);x.fillStyle='#d9c4a3';x.fillRect(p*12,0,1,48);}
+  for(let i=0;i<70;i++){const px=Math.floor(r()*48),py=Math.floor(r()*48);x.fillStyle=r()<.6?'#bc966c':'#caa476';x.fillRect(px,py,1,2+Math.floor(r()*4));}
+  for(let i=0;i<5;i++){const px=Math.floor(r()*44)+2,py=Math.floor(r()*44)+2;x.fillStyle='#a06c48';x.fillRect(px,py,2,1);x.fillRect(px-1,py+1,1,1);x.fillRect(px+2,py+1,1,1);x.fillRect(px,py+2,2,1);}   /* knots */
   return ordCork=c.toDataURL();}
-/* the frame: slimmer wood with grain lines and a light inner edge, as a border image (4 art pixels = 8 screen pixels) */
-function ordWoodURL(){if(ordWood)return ordWood;const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');
-  x.fillStyle='#2a2430';x.fillRect(0,0,12,12);x.fillStyle='#8a5a36';x.fillRect(1,1,10,10);
-  x.fillStyle='#6b4430';[[1,2,3],[6,1,4],[2,9,4],[7,10,3]].forEach(([a,b2,w])=>x.fillRect(a,b2,w,1));[[2,5],[9,6],[1,7],[10,3]].forEach(([a,b2])=>x.fillRect(a,b2,1,2));
-  x.fillStyle='#c69f72';x.fillRect(1,1,10,1);x.fillRect(1,1,1,10);x.fillStyle='#dab78c';x.fillRect(3,3,6,1);x.fillRect(3,3,1,6);
-  x.fillStyle='#c99b5c';x.fillRect(4,4,4,4);return ordWood=c.toDataURL();}
+/* the frame: chunky wood with grain and light edges, a nail in every corner (border image, 7 art pixels = 14 screen pixels) */
+function ordWoodURL(){if(ordWood)return ordWood;const c=document.createElement('canvas');c.width=c.height=21;const x=c.getContext('2d');
+  x.fillStyle='#2a2430';x.fillRect(0,0,21,21);x.fillStyle='#a06c48';x.fillRect(1,1,19,19);
+  x.fillStyle='#cf8a5a';x.fillRect(1,1,19,1);x.fillRect(1,1,1,19);x.fillStyle='#6b4430';x.fillRect(1,19,19,1);x.fillRect(19,1,1,19);
+  x.fillStyle='#8a5a36';[[3,3,4],[9,2,6],[2,10,3],[12,9,5],[4,15,6],[13,16,4]].forEach(([a,b2,w])=>x.fillRect(a,b2,w,1));[[3,8],[16,4],[9,13],[17,12]].forEach(([a,b2])=>x.fillRect(a,b2,1,3));
+  x.fillStyle='#2a2430';x.fillRect(7,7,7,7);x.fillStyle='#c69f72';x.fillRect(8,8,5,5);   /* the inner edge */
+  [[3,3],[16,3],[3,16],[16,16]].forEach(([a,b2])=>{x.fillStyle='#6b6372';x.fillRect(a-1,b2-1,3,3);x.fillStyle='#cfd6da';x.fillRect(a-1,b2-1,2,2);x.fillStyle='#ffffff';x.fillRect(a-1,b2-1,1,1);});   /* nails */
+  return ordWood=c.toDataURL();}
 const ordFaces={};
 function ordFace(who){if(ordFaces[who.k])return ordFaceCopy(ordFaces[who.k]);const F=FOLK.find(f=>f.k===who.k),c=document.createElement('canvas');c.width=18;c.height=16;
   const keep=X;X=c.getContext('2d');try{if(F)drawAvatar(X,9,27,F.look,{raw:true,shadow:false});}catch(e){}finally{X=keep;}
   c.className='ordface';c.setAttribute('aria-hidden','true');ordFaces[who.k]=c;return ordFaceCopy(c);}
 function ordFaceCopy(c){const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);d.className=c.className;d.setAttribute('aria-hidden','true');return d;}
 const ordM=document.createElement('div');ordM.className='modal';ordM.id='ordM';
-ordM.innerHTML='<div class="ordboard"><h2 class="ordtitle" id="ordT">Today\u2019s Orders</h2><div class="ordl" id="ordL"></div><div class="ordbonus" id="ordN"></div></div>';
+ordM.innerHTML='<div class="ordboard"><h2 class="ordplank" id="ordT">Orders</h2><div class="ordl" id="ordL"></div><div class="ordbonus" id="ordN"></div></div>';
 document.body.appendChild(ordM);ordM.addEventListener('click',e=>{if(e.target===ordM)ordM.classList.remove('show');});
 function openOrders(stampI){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
   const bd=ordM.querySelector('.ordboard');bd.style.backgroundImage='url('+ordCorkURL()+')';bd.style.borderImageSource='url('+ordWoodURL()+')';
-  ordM.querySelector('#ordT').textContent=visiting?'Their Orders':'Today\u2019s Orders';
+  ordM.querySelector('#ordT').textContent=visiting?'Their Orders':'Orders';
   ordToday().forEach((O,i)=>{const done=!!(f&1<<i),ready=!done&&!visiting&&ordHas(O.want);
     const n=document.createElement('button');n.type='button';n.className='ordnote'+(done?' done':'')+(ready?' ready':'');n.dataset.i=i;n.style.background=ORD_PAPER[i%ORD_PAPER.length];
     n.style.setProperty('--off',[0,10,4][i]+'px');n.disabled=!ready;
     n.setAttribute('aria-label',O.who.n+' '+O.why+(done?', delivered':ready?', tap to deliver for '+O.pay+' coins':''));
-    const pin=document.createElement('i');pin.className='ordpin p'+i;   /* small red, green, blue pins */
-    const nm=pgEl('b','ordname',O.who.n);nm.style.color=O.who.c;
+    const pin=document.createElement('i');pin.className='ordpin p'+i;   /* round blue, red, yellow pins */
+    const nm=pgEl('b','ordname',O.who.n);nm.style.color=O.who.c;nm.style.setProperty('--c',O.who.c);
     const why=pgEl('span','ordwhy',O.why);
     const wants=document.createElement('span');wants.className='ordwants';
     /* each vegetable in the middle, how many right under it: "2 / 3" while you gather, "×3" when it's done or not yours */
     for(const k in O.want){const it=document.createElement('span');const need=O.want[k],have=Math.min(b[k]||0,need);it.className='ordi'+(have>=need?' ok':'');
-      it.append(vegIcon(k),pgEl('span','ordq',done||visiting?'×'+need:have+' / '+need));it.title=vegBy(k).n;wants.appendChild(it);}
+      const row=document.createElement('span');row.className='ordrow';row.append(vegIcon(k),pgEl('span','ordx','\u00d7'+need));it.append(row);
+      if(!done&&!visiting){const q=document.createElement('span');q.className='ordq';const hv=pgEl('b','',String(have));hv.style.color=have>=need?'#3c8a3a':O.who.c;q.append(hv,' of '+need);
+        const bar=document.createElement('span');bar.className='ordseg';for(let j=0;j<need;j++){const sg=document.createElement('i');if(j<have)sg.className='on';bar.appendChild(sg);}it.append(q,bar);}
+      it.title=vegBy(k).n;wants.appendChild(it);}
     const pay=document.createElement('span');pay.className='ordpay';const ci=document.createElement('i');ci.className='ci';pay.append(ci,pgEl('span','vn',String(O.pay)));
     n.append(pin,ordFace(O.who),nm,why,wants,pay);
     if(ready)n.append(pgEl('span','ordtap','Deliver'));   /* a gold tag hanging under the note, so the coins stay level */
     if(done)n.append(pgEl('span','ordstamp'+(stampI===i?' new':''),'THANK YOU'));
     n.onclick=()=>{if(ordDeliver(i))openOrders(i);};
     box.appendChild(n);});
-  /* the daily bonus: a small three-step bar instead of a line of text */
-  const nd=[0,1,2].filter(i=>f&1<<i).length,bn=ordM.querySelector('#ordN');bn.textContent='';
-  const bar=document.createElement('span');bar.className='ordbar';for(let i=0;i<3;i++){const s2=document.createElement('i');if(i<nd)s2.className='on';bar.appendChild(s2);}
-  const bp=document.createElement('span');bp.className='ordpay';const bc=document.createElement('i');bc.className='ci';bp.append(bc,pgEl('span','vn','+'+ORD_ALL));
-  bn.append(pgEl('span','ordbl',f===7?'New orders tomorrow':'Daily bonus'),bar,bp);bn.classList.toggle('full',f===7);
-  bn.setAttribute('aria-label',f===7?'All three delivered. New orders tomorrow.':'Daily bonus: '+nd+' of 3 delivered, '+ORD_ALL+' coins for all three.');
+  /* the daily bonus: a parchment strip nailed to the board */
+  const bn=ordM.querySelector('#ordN');bn.textContent='';bn.classList.toggle('full',f===7);
+  if(f===7)bn.append('All done! New orders tomorrow.');
+  else bn.append('All three today: ',pgEl('b','ordplus','+'+ORD_ALL),' more.',pgEl('span','ordmore',' New orders every day.'));
   ordM.classList.add('show');}
 window.__orders=()=>({list:ordToday().map(O=>({who:O.who.k,want:O.want,pay:O.pay})),done:ordDone(),ready:ordReadyN(),open:ordM.classList.contains('show')});
 window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-14];
