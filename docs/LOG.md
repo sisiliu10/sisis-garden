@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 18:40: the orders card, Sisi's list
+- Fine cork (1-pixel crumbs, 2 px each) in a slim wooden border image with grain and light edges; "Today's Orders" right on
+  the cork (no plank); notes with a folded corner and a soft pixel shadow; small round red, green, blue pins with a highlight;
+  portraits 4x (phone 3x) without the white sticker frame; each vegetable centred with "2 / 3" under it ("×3" when done or
+  visiting); coins with more contrast, at the bottom of every note; daily bonus as a three-step bar with "+25"; the close
+  button sits on the frame's corner in wood. Ready: a short "Deliver" tag hangs under the note (no wrapping).
+
 ## 13 Dec 2026, 18:30: the order board in the garden, less spartan
 - Sisi: the board "looks a bit spartan". Now a village notice board: tiled roof like the cottage's (snow in winter), cork in
   a wooden frame, three slips in paper tones, each with a pin in its sender's colour and a dot of the wanted vegetable; an

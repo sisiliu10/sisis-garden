@@ -1815,34 +1815,54 @@ button.vgall{margin-top:12px;padding:7px 10px;background:#ffd23f}
 button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.crate~.vegn{color:#5a5560}
 
-/* the order board's card (13 Dec 2026): three orders, one box each, who and why on top, what they want and the button below */
-.ordboard{position:relative;width:min(92vw,560px);padding:18px 14px 14px;background-size:120px 120px;background-repeat:repeat;image-rendering:pixelated;
-  border:6px solid #3b2a22;box-shadow:inset 0 0 0 4px #8a5a36,inset 0 0 0 6px #6b4430,4px 4px 0 #2a2430}
-.ordplank{width:max-content;margin:-6px auto 14px;padding:5px 18px 6px;background:#8a5a36;border:3px solid #3b2a22;box-shadow:inset 0 3px 0 #a06c48,inset 0 -3px 0 #6b4430;
-  font:700 20px 'Pixelify Sans',sans-serif;color:#fffdf7;letter-spacing:1px}
-.ordl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+/* the order board's card (13 Dec 2026; Sisi's list, evening): fine cork in a slim wooden frame, the title right on the cork,
+   three notes with folded corners and small round pins, a bigger portrait without a white frame, each vegetable centred with
+   how many under it, the coins at the same height on every note, a small bonus bar, the close button on the frame */
+.ordboard{position:relative;width:min(92vw,560px);padding:14px 14px 14px;background-size:96px 96px;background-repeat:repeat;image-rendering:pixelated;
+  border:8px solid #8a5a36;border-image-slice:4;border-image-width:8px;border-image-repeat:repeat;box-shadow:4px 4px 0 rgba(42,36,48,.35)}
+.ordtitle{margin:0 0 14px;text-align:center;font:400 18px Silkscreen,monospace;letter-spacing:1px;color:#fffdf7;
+  text-shadow:2px 0 0 #3b2a22,-2px 0 0 #3b2a22,0 2px 0 #3b2a22,0 -2px 0 #3b2a22,2px 2px 0 #3b2a22,3px 3px 0 #3b2a22}
+.ordl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
 button.ordnote{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:var(--off,0);padding:16px 6px 10px;border:0;
-  box-shadow:3px 3px 0 #6b4430;font:inherit;color:var(--ink);text-align:center;cursor:default;min-width:0}
-button.ordnote.ready{cursor:pointer;box-shadow:3px 3px 0 #6b4430,0 0 0 3px #ffd23f;animation:ordbob 1.2s steps(2) infinite}
+  box-shadow:2px 2px 0 rgba(59,42,34,.45);font:inherit;color:var(--ink);text-align:center;cursor:default;min-width:0}
+/* a folded corner: the paper turned down, a darker fold over a cut corner */
+button.ordnote::before{content:'';position:absolute;top:0;right:0;width:10px;height:10px;background:linear-gradient(225deg,#c99b5c 0 50%,rgba(59,42,34,.22) 50% 100%)}
+button.ordnote.ready{cursor:pointer;box-shadow:2px 2px 0 rgba(59,42,34,.45),0 0 0 3px #ffd23f;animation:ordbob 1.2s steps(2) infinite}
 @keyframes ordbob{50%{transform:translateY(-2px)}}
 button.ordnote.done{background:#e9e2d4 !important}
-.ordpin{position:absolute;top:-4px;left:50%;margin-left:-5px;width:10px;height:10px;background:#d9483b;box-shadow:inset -2px -2px 0 #9a2f2a,0 0 0 2px #2a2430}
+.ordpin{position:absolute;top:-3px;left:50%;margin-left:-4px;width:8px;height:8px;background:#d9483b;
+  clip-path:polygon(2px 0,6px 0,8px 2px,8px 6px,6px 8px,2px 8px,0 6px,0 2px);box-shadow:inset -2px -2px 0 rgba(42,36,48,.35)}
+.ordpin.p1{background:#3c8a3a}.ordpin.p2{background:#4b9bd6}
 .ordpin::after{content:'';position:absolute;left:2px;top:2px;width:2px;height:2px;background:#fffdf7}
-.ordface{width:54px;height:48px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #fffdf7) drop-shadow(0 -3px 0 #fffdf7) drop-shadow(3px 0 0 #fffdf7) drop-shadow(-3px 0 0 #fffdf7) drop-shadow(2px 2px 0 #9f9ca2)}
-.ordname{font-size:16px;line-height:18px;margin-top:4px}
+.ordface{width:72px;height:64px;image-rendering:pixelated}
+.ordname{font-size:16px;line-height:18px;margin-top:2px}
 .ordwhy{font-size:12px;line-height:15px;color:#5a5560;min-height:30px}
-.ordwants{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
-.ordi{display:flex;align-items:center;gap:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
+.ordwants{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:2px}
+.ordi{display:flex;flex-direction:column;align-items:center;gap:1px}
 .ordi canvas{width:30px;height:28px;image-rendering:pixelated}
-.ordhave{font-size:11px;color:#9f9ca2}
-.ordi.ok .ordhave{color:#3c8a3a}
-.ordpay{display:flex;align-items:center;gap:5px;margin-top:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
-.ordtap{margin-top:6px;padding:3px 6px;background:#ffd23f;border:2px solid #2a2430;font-size:12px;line-height:14px;font-weight:700}
+.ordq{font:600 13px PxNum,'Pixelify Sans',sans-serif;line-height:16px;color:#5a5560}
+.ordi.ok .ordq{color:#3c8a3a}
+.ordpay{display:flex;align-items:center;gap:6px;font:700 15px PxNum,'Pixelify Sans',sans-serif;color:#2a2430}
+button.ordnote .ordpay{margin-top:auto;padding-top:6px}
+.ordpay .ci{width:12px;height:12px;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/3px 3px no-repeat,#ffd23f;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #2a2430}
+.ordtap{position:absolute;left:50%;bottom:-13px;width:72px;margin-left:-36px;padding:3px 0;background:#ffd23f;border:2px solid #2a2430;font-size:12px;line-height:14px;font-weight:700;white-space:nowrap;box-shadow:2px 2px 0 rgba(59,42,34,.45)}
+.ordl{padding-bottom:12px}
 .ordstamp{position:absolute;left:50%;bottom:34px;margin-left:-44px;width:88px;padding:4px 0;border:3px solid #d9483b;color:#d9483b;background:#fffdf7;font:700 13px 'Pixelify Sans',sans-serif;letter-spacing:1px}
 .ordstamp.new{animation:ordstamp .3s steps(3)}
 @keyframes ordstamp{0%{transform:translateY(-12px)}100%{transform:translateY(0)}}
-.ordn{margin:14px auto 0;width:max-content;max-width:100%;padding:5px 10px;background:#fffdf7;box-shadow:3px 3px 0 #6b4430;font-size:13px;line-height:17px;color:#2a2430;text-align:center}
-@media (max-width:520px){.ordboard{padding:16px 8px 12px}.ordl{gap:6px}button.ordnote{padding:14px 3px 8px}.ordface{width:36px;height:32px}.ordname{font-size:14px}.ordwhy{font-size:11px;line-height:13px;min-height:26px}}
+/* the daily bonus: label, a three-step bar, the coins */
+.ordbonus{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;width:max-content;max-width:100%;padding:6px 10px;
+  background:rgba(59,42,34,.55);font-size:13px;line-height:16px;color:#fffdf7;white-space:nowrap}
+.ordbonus .ordpay{color:#fffdf7}
+.ordbar{display:flex;gap:2px;padding:2px;background:#2a2430}
+.ordbar i{display:block;width:18px;height:8px;background:#6b4430}
+.ordbar i.on{background:#ffd23f;box-shadow:inset 0 -2px 0 #c9962a}
+/* the close button sits on the frame's corner, wooden like it */
+#ordM .mx{position:absolute;top:-14px;right:-14px;float:none;margin:0;width:30px;height:30px;color:#fffdf7;background:#8a5a36;border:2px solid #2a2430;
+  box-shadow:inset 2px 2px 0 #c69f72,inset -2px -2px 0 #6b4430,2px 2px 0 rgba(42,36,48,.35)}
+#ordM .mx:hover{background:#a06c48}
+@media (max-width:520px){.ordboard{padding:12px 8px 12px}.ordl{gap:8px}button.ordnote{padding:14px 3px 8px}.ordface{width:54px;height:48px}.ordname{font-size:14px}
+  .ordwhy{font-size:11px;line-height:13px;min-height:26px}.ordtitle{font-size:16px}.ordbar i{width:14px}.ordbonus{gap:8px}}
 
 /* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
 .vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #e3d8c3;font-size:13px;color:#5a5560}
