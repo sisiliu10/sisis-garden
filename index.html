@@ -1834,19 +1834,33 @@ button.vgall:hover,button.vgall:focus-visible{background:#f2d16b;outline:none}
 .vegl.crate~.vegn{color:#4a3830}
 
 /* the order board's card (13 Dec 2026): three orders, one box each, who and why on top, what they want and the button below */
-.ordl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.ordc{border:2px solid #f6ead2;padding:8px 10px;background:#fffdf7}
-.ordc.done{background:#fffdf7}
-.ordh{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:#4a3830}
-.ordh i{width:8px;height:8px;flex:none;box-shadow:0 0 0 2px var(--ink)}
-.ordh b{color:var(--ink);font-size:15px}
-.ordw{display:flex;align-items:center;gap:10px;margin-top:6px}
-.ordi{display:flex;align-items:center;gap:3px;font:600 14px PxNum,'Pixelify Sans',sans-serif;color:#9f9ca2}
-.ordi.ok{color:#3c8a3a}
+.ordboard{position:relative;width:min(92vw,560px);padding:18px 14px 14px;background-size:120px 120px;background-repeat:repeat;image-rendering:pixelated;
+  border:6px solid #3b2a22;box-shadow:inset 0 0 0 4px #8a5a36,inset 0 0 0 6px #6b4430,4px 4px 0 #2a2430}
+.ordplank{width:max-content;margin:-6px auto 14px;padding:5px 18px 6px;background:#8a5a36;border:3px solid #3b2a22;box-shadow:inset 0 3px 0 #a06c48,inset 0 -3px 0 #6b4430;
+  font:700 20px 'Pixelify Sans',sans-serif;color:#fffdf7;letter-spacing:1px}
+.ordl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+button.ordnote{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:var(--off,0);padding:16px 6px 10px;border:0;
+  box-shadow:3px 3px 0 #6b4430;font:inherit;color:var(--ink);text-align:center;cursor:default;min-width:0}
+button.ordnote.ready{cursor:pointer;box-shadow:3px 3px 0 #6b4430,0 0 0 3px #ffd23f;animation:ordbob 1.2s steps(2) infinite}
+@keyframes ordbob{50%{transform:translateY(-2px)}}
+button.ordnote.done{background:#f6ead2 !important}
+.ordpin{position:absolute;top:-4px;left:50%;margin-left:-5px;width:10px;height:10px;background:#d9483b;box-shadow:inset -2px -2px 0 #d9483b,0 0 0 2px #2a2430}
+.ordpin::after{content:'';position:absolute;left:2px;top:2px;width:2px;height:2px;background:#fffdf7}
+.ordface{width:54px;height:48px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #fffdf7) drop-shadow(0 -3px 0 #fffdf7) drop-shadow(3px 0 0 #fffdf7) drop-shadow(-3px 0 0 #fffdf7) drop-shadow(2px 2px 0 #9f9ca2)}
+.ordname{font-size:16px;line-height:18px;margin-top:4px}
+.ordwhy{font-size:12px;line-height:15px;color:#4a3830;min-height:30px}
+.ordwants{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.ordi{display:flex;align-items:center;gap:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
 .ordi canvas{width:30px;height:28px;image-rendering:pixelated}
-button.ordb{width:auto;min-width:96px;margin-left:auto}
-button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
-.ordn{margin:12px 0 0;font-size:13px;line-height:18px;color:#4a3830}
+.ordhave{font-size:11px;color:#9f9ca2}
+.ordi.ok .ordhave{color:#3c8a3a}
+.ordpay{display:flex;align-items:center;gap:5px;margin-top:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
+.ordtap{margin-top:6px;padding:3px 6px;background:#ffd23f;border:2px solid #2a2430;font-size:12px;line-height:14px;font-weight:700}
+.ordstamp{position:absolute;left:50%;bottom:34px;margin-left:-44px;width:88px;padding:4px 0;border:3px solid #d9483b;color:#d9483b;background:#fffdf7;font:700 13px 'Pixelify Sans',sans-serif;letter-spacing:1px}
+.ordstamp.new{animation:ordstamp .3s steps(3)}
+@keyframes ordstamp{0%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+.ordn{margin:14px auto 0;width:max-content;max-width:100%;padding:5px 10px;background:#fffdf7;box-shadow:3px 3px 0 #6b4430;font-size:13px;line-height:17px;color:#2a2430;text-align:center}
+@media (max-width:520px){.ordboard{padding:16px 8px 12px}.ordl{gap:6px}button.ordnote{padding:14px 3px 8px}.ordface{width:36px;height:32px}.ordname{font-size:14px}.ordwhy{font-size:11px;line-height:13px;min-height:26px}}
 
 /* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
 .vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #f6ead2;font-size:13px;color:#4a3830}
@@ -1862,6 +1876,7 @@ button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
 .vegs.locked .vegc .vn{color:var(--ink)}
 .vegl.seeds{border-bottom:2px dotted #f6ead2;padding-bottom:4px}
 .vegl.seeds~.vegn{color:#4a3830}
+button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{position:static;margin:10px auto 4px}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -17541,24 +17556,43 @@ const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<16&&y>ORD_AT.y-28&&y<ORD_AT.y+3;
 function ordTap(x,y){if(scene!=='garden'||!ordAt(x,y))return false;gGo(ORD_AT.x,ORD_AT.y+6,()=>{av.back=true;openOrders();});return true;}
 function ordReadyN(){if(visiting)return 0;const f=ordDone();return ordToday().filter((O,i)=>!(f&1<<i)&&ordHas(O.want)).length;}
 
-/* the card: three orders, each a line who and why, what they want with how many you have, what they pay, and Deliver */
+/* the board up close (Sisi, 13 Dec 2026: "doesn't look nice, make it nicer"): a cork board in a wooden frame, a plank with the
+   title, three pinned paper notes side by side. Each note: the person's face as a sticker, their name, why, the vegetables as
+   stickers with how many. When your crate has it all the note bobs and gets a gold strip "Tap to deliver"; tapping stamps it
+   THANK YOU and the coins jump. No grey buttons. */
+const ORD_PAPER=['#fffdf7','#f6ead2','#f6ead2','#f6ead2'];
+let ordCork='';
+function ordCorkURL(){if(ordCork)return ordCork;const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.fillStyle='#c99b5c';x.fillRect(0,0,40,40);
+  const r=rng(77);for(let i=0;i<14;i++){x.fillStyle=r()<.5?'#a06c48':'#dab78c';x.fillRect(Math.floor(r()*39),Math.floor(r()*39),2,r()<.5?1:2);}   /* a few calm marks (Vera: no crumbs) */
+  return ordCork=c.toDataURL();}
+const ordFaces={};
+function ordFace(who){if(ordFaces[who.k])return ordFaceCopy(ordFaces[who.k]);const F=FOLK.find(f=>f.k===who.k),c=document.createElement('canvas');c.width=18;c.height=16;
+  const keep=X;X=c.getContext('2d');try{if(F)drawAvatar(X,9,27,F.look,{raw:true,shadow:false});}catch(e){}finally{X=keep;}
+  c.className='ordface';c.setAttribute('aria-hidden','true');ordFaces[who.k]=c;return ordFaceCopy(c);}
+function ordFaceCopy(c){const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);d.className=c.className;d.setAttribute('aria-hidden','true');return d;}
 const ordM=document.createElement('div');ordM.className='modal';ordM.id='ordM';
-ordM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="ordT">Today\'s orders</div><div class="ordl" id="ordL"></div><p class="ordn" id="ordN"></p></div>';
+ordM.innerHTML='<div class="ordboard"><div class="ordplank" id="ordT">Orders</div><div class="ordl" id="ordL"></div><p class="ordn" id="ordN"></p></div>';
 document.body.appendChild(ordM);ordM.addEventListener('click',e=>{if(e.target===ordM)ordM.classList.remove('show');});
-function openOrders(){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
-  ordM.querySelector('#ordT').textContent=visiting?'Their orders today':'Today\'s orders';
-  ordToday().forEach((O,i)=>{const done=f&1<<i,card=document.createElement('div');card.className='ordc'+(done?' done':'');card.dataset.i=i;
-    const head=document.createElement('div');head.className='ordh';const nm=pgEl('b','',O.who.n);nm.style.color=O.who.c;   // the name in their colour (Vera: no checkbox squares)
-    head.append(nm,pgEl('span','',' '+O.why));card.appendChild(head);
-    const row=document.createElement('div');row.className='ordw';
-    for(const k in O.want){const it=document.createElement('span');it.className='ordi'+((b[k]||0)>=O.want[k]?' ok':'');it.append(vegIcon(k),pgEl('span','',done?O.want[k]+'/'+O.want[k]+' ✓':(visiting?'':Math.min(b[k]||0,O.want[k])+'/')+O.want[k]));if(done)it.classList.add('ok');it.title=vegBy(k).n;row.appendChild(it);}
-    const btn=document.createElement('button');btn.type='button';btn.className='vgsell ordb';btn.dataset.i=i;
-    const ci=document.createElement('i');ci.className='ci';
-    if(done){btn.disabled=true;btn.append(pgEl('span','','Delivered'));}
-    else{btn.append(pgEl('span','',visiting?'Pays':'Deliver'),ci,pgEl('span','vn',String(O.pay)));btn.disabled=visiting||!ordHas(O.want);}
-    btn.onclick=()=>{if(ordDeliver(i))openOrders();};
-    row.appendChild(btn);card.appendChild(row);box.appendChild(card);});
-  ordM.querySelector('#ordN').textContent=f===7?'All three delivered. New orders tomorrow.':'All three today pay '+ORD_ALL+' more. New orders every day.';
+function openOrders(stampI){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
+  ordM.querySelector('.ordboard').style.backgroundImage='url('+ordCorkURL()+')';
+  ordM.querySelector('#ordT').textContent=visiting?'Their orders':'Orders';
+  ordToday().forEach((O,i)=>{const done=!!(f&1<<i),ready=!done&&!visiting&&ordHas(O.want);
+    const n=document.createElement('button');n.type='button';n.className='ordnote'+(done?' done':'')+(ready?' ready':'');n.dataset.i=i;n.style.background=ORD_PAPER[i%ORD_PAPER.length];
+    n.style.setProperty('--off',[0,10,4][i]+'px');n.disabled=!ready;
+    n.setAttribute('aria-label',O.who.n+' '+O.why+(done?', delivered':ready?', tap to deliver for '+O.pay+' coins':''));
+    const pin=document.createElement('i');pin.className='ordpin';
+    const nm=pgEl('b','ordname',O.who.n);nm.style.color=O.who.c;
+    const why=pgEl('span','ordwhy',O.why);
+    const wants=document.createElement('span');wants.className='ordwants';
+    for(const k in O.want){const it=document.createElement('span');const have=Math.min(b[k]||0,O.want[k]);it.className='ordi'+(have>=O.want[k]?' ok':'');
+      it.append(vegIcon(k),pgEl('span','ordx','×'+O.want[k]));if(!done&&!visiting){const hv=pgEl('span','ordhave',have>=O.want[k]?'✓':have+' of '+O.want[k]);if(have<O.want[k])hv.style.color=O.who.c;it.append(hv);}it.title=vegBy(k).n;wants.appendChild(it);}
+    const pay=document.createElement('span');pay.className='ordpay';const ci=document.createElement('i');ci.className='ci';pay.append(ci,pgEl('span','vn',String(O.pay)));
+    n.append(pin,ordFace(O.who),nm,why,wants,pay);
+    if(ready)n.append(pgEl('span','ordtap','Tap to deliver'));
+    if(done)n.append(pgEl('span','ordstamp'+(stampI===i?' new':''),'THANK YOU'));
+    n.onclick=()=>{if(ordDeliver(i))openOrders(i);};
+    box.appendChild(n);});
+  ordM.querySelector('#ordN').textContent=f===7?'All three delivered. New orders tomorrow.':'All three today: '+ORD_ALL+' more. New orders every day.';
   ordM.classList.add('show');}
 window.__orders=()=>({list:ordToday().map(O=>({who:O.who.k,want:O.want,pay:O.pay})),done:ordDone(),ready:ordReadyN(),open:ordM.classList.contains('show')});
 window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-14];
@@ -21453,7 +21487,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797159001"></script>
+<script src="config.js?v=1797161266"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21618,7 +21652,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 11:50';
+  const BUILD = '13.12. 12:27';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22462,7 +22496,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 11:50';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 12:27';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -47,24 +47,43 @@ const ordAt=(x,y)=>Math.abs(x-ORD_AT.x)<16&&y>ORD_AT.y-28&&y<ORD_AT.y+3;
 function ordTap(x,y){if(scene!=='garden'||!ordAt(x,y))return false;gGo(ORD_AT.x,ORD_AT.y+6,()=>{av.back=true;openOrders();});return true;}
 function ordReadyN(){if(visiting)return 0;const f=ordDone();return ordToday().filter((O,i)=>!(f&1<<i)&&ordHas(O.want)).length;}
 
-/* the card: three orders, each a line who and why, what they want with how many you have, what they pay, and Deliver */
+/* the board up close (Sisi, 13 Dec 2026: "doesn't look nice, make it nicer"): a cork board in a wooden frame, a plank with the
+   title, three pinned paper notes side by side. Each note: the person's face as a sticker, their name, why, the vegetables as
+   stickers with how many. When your crate has it all the note bobs and gets a gold strip "Tap to deliver"; tapping stamps it
+   THANK YOU and the coins jump. No grey buttons. */
+const ORD_PAPER=['#fffdf7','#fff6c8','#e9f3dc','#f6ead2'];
+let ordCork='';
+function ordCorkURL(){if(ordCork)return ordCork;const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.fillStyle='#c99b5c';x.fillRect(0,0,40,40);
+  const r=rng(77);for(let i=0;i<14;i++){x.fillStyle=r()<.5?'#a06c48':'#dab78c';x.fillRect(Math.floor(r()*39),Math.floor(r()*39),2,r()<.5?1:2);}   /* a few calm marks (Vera: no crumbs) */
+  return ordCork=c.toDataURL();}
+const ordFaces={};
+function ordFace(who){if(ordFaces[who.k])return ordFaceCopy(ordFaces[who.k]);const F=FOLK.find(f=>f.k===who.k),c=document.createElement('canvas');c.width=18;c.height=16;
+  const keep=X;X=c.getContext('2d');try{if(F)drawAvatar(X,9,27,F.look,{raw:true,shadow:false});}catch(e){}finally{X=keep;}
+  c.className='ordface';c.setAttribute('aria-hidden','true');ordFaces[who.k]=c;return ordFaceCopy(c);}
+function ordFaceCopy(c){const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);d.className=c.className;d.setAttribute('aria-hidden','true');return d;}
 const ordM=document.createElement('div');ordM.className='modal';ordM.id='ordM';
-ordM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="ordT">Today\'s orders</div><div class="ordl" id="ordL"></div><p class="ordn" id="ordN"></p></div>';
+ordM.innerHTML='<div class="ordboard"><div class="ordplank" id="ordT">Orders</div><div class="ordl" id="ordL"></div><p class="ordn" id="ordN"></p></div>';
 document.body.appendChild(ordM);ordM.addEventListener('click',e=>{if(e.target===ordM)ordM.classList.remove('show');});
-function openOrders(){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
-  ordM.querySelector('#ordT').textContent=visiting?'Their orders today':'Today\'s orders';
-  ordToday().forEach((O,i)=>{const done=f&1<<i,card=document.createElement('div');card.className='ordc'+(done?' done':'');card.dataset.i=i;
-    const head=document.createElement('div');head.className='ordh';const nm=pgEl('b','',O.who.n);nm.style.color=O.who.c;   // the name in their colour (Vera: no checkbox squares)
-    head.append(nm,pgEl('span','',' '+O.why));card.appendChild(head);
-    const row=document.createElement('div');row.className='ordw';
-    for(const k in O.want){const it=document.createElement('span');it.className='ordi'+((b[k]||0)>=O.want[k]?' ok':'');it.append(vegIcon(k),pgEl('span','',done?O.want[k]+'/'+O.want[k]+' ✓':(visiting?'':Math.min(b[k]||0,O.want[k])+'/')+O.want[k]));if(done)it.classList.add('ok');it.title=vegBy(k).n;row.appendChild(it);}
-    const btn=document.createElement('button');btn.type='button';btn.className='vgsell ordb';btn.dataset.i=i;
-    const ci=document.createElement('i');ci.className='ci';
-    if(done){btn.disabled=true;btn.append(pgEl('span','','Delivered'));}
-    else{btn.append(pgEl('span','',visiting?'Pays':'Deliver'),ci,pgEl('span','vn',String(O.pay)));btn.disabled=visiting||!ordHas(O.want);}
-    btn.onclick=()=>{if(ordDeliver(i))openOrders();};
-    row.appendChild(btn);card.appendChild(row);box.appendChild(card);});
-  ordM.querySelector('#ordN').textContent=f===7?'All three delivered. New orders tomorrow.':'All three today pay '+ORD_ALL+' more. New orders every day.';
+function openOrders(stampI){const box=ordM.querySelector('#ordL'),f=ordDone(),b=vgHere().b||{};box.textContent='';
+  ordM.querySelector('.ordboard').style.backgroundImage='url('+ordCorkURL()+')';
+  ordM.querySelector('#ordT').textContent=visiting?'Their orders':'Orders';
+  ordToday().forEach((O,i)=>{const done=!!(f&1<<i),ready=!done&&!visiting&&ordHas(O.want);
+    const n=document.createElement('button');n.type='button';n.className='ordnote'+(done?' done':'')+(ready?' ready':'');n.dataset.i=i;n.style.background=ORD_PAPER[i%ORD_PAPER.length];
+    n.style.setProperty('--off',[0,10,4][i]+'px');n.disabled=!ready;
+    n.setAttribute('aria-label',O.who.n+' '+O.why+(done?', delivered':ready?', tap to deliver for '+O.pay+' coins':''));
+    const pin=document.createElement('i');pin.className='ordpin';
+    const nm=pgEl('b','ordname',O.who.n);nm.style.color=O.who.c;
+    const why=pgEl('span','ordwhy',O.why);
+    const wants=document.createElement('span');wants.className='ordwants';
+    for(const k in O.want){const it=document.createElement('span');const have=Math.min(b[k]||0,O.want[k]);it.className='ordi'+(have>=O.want[k]?' ok':'');
+      it.append(vegIcon(k),pgEl('span','ordx','×'+O.want[k]));if(!done&&!visiting){const hv=pgEl('span','ordhave',have>=O.want[k]?'✓':have+' of '+O.want[k]);if(have<O.want[k])hv.style.color=O.who.c;it.append(hv);}it.title=vegBy(k).n;wants.appendChild(it);}
+    const pay=document.createElement('span');pay.className='ordpay';const ci=document.createElement('i');ci.className='ci';pay.append(ci,pgEl('span','vn',String(O.pay)));
+    n.append(pin,ordFace(O.who),nm,why,wants,pay);
+    if(ready)n.append(pgEl('span','ordtap','Tap to deliver'));
+    if(done)n.append(pgEl('span','ordstamp'+(stampI===i?' new':''),'THANK YOU'));
+    n.onclick=()=>{if(ordDeliver(i))openOrders(i);};
+    box.appendChild(n);});
+  ordM.querySelector('#ordN').textContent=f===7?'All three delivered. New orders tomorrow.':'All three today: '+ORD_ALL+' more. New orders every day.';
   ordM.classList.add('show');}
 window.__orders=()=>({list:ordToday().map(O=>({who:O.who.k,want:O.want,pay:O.pay})),done:ordDone(),ready:ordReadyN(),open:ordM.classList.contains('show')});
 window.__ordSpot=()=>[ORD_AT.x,ORD_AT.y-14];

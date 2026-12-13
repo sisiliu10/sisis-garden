@@ -1816,19 +1816,33 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.crate~.vegn{color:#5a5560}
 
 /* the order board's card (13 Dec 2026): three orders, one box each, who and why on top, what they want and the button below */
-.ordl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.ordc{border:2px solid #e3d8c3;padding:8px 10px;background:#fffdf7}
-.ordc.done{background:#f3f7ee}
-.ordh{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:#5a5560}
-.ordh i{width:8px;height:8px;flex:none;box-shadow:0 0 0 2px var(--ink)}
-.ordh b{color:var(--ink);font-size:15px}
-.ordw{display:flex;align-items:center;gap:10px;margin-top:6px}
-.ordi{display:flex;align-items:center;gap:3px;font:600 14px PxNum,'Pixelify Sans',sans-serif;color:#9f9ca2}
-.ordi.ok{color:#3c8a3a}
+.ordboard{position:relative;width:min(92vw,560px);padding:18px 14px 14px;background-size:120px 120px;background-repeat:repeat;image-rendering:pixelated;
+  border:6px solid #3b2a22;box-shadow:inset 0 0 0 4px #8a5a36,inset 0 0 0 6px #6b4430,4px 4px 0 #2a2430}
+.ordplank{width:max-content;margin:-6px auto 14px;padding:5px 18px 6px;background:#8a5a36;border:3px solid #3b2a22;box-shadow:inset 0 3px 0 #a06c48,inset 0 -3px 0 #6b4430;
+  font:700 20px 'Pixelify Sans',sans-serif;color:#fffdf7;letter-spacing:1px}
+.ordl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+button.ordnote{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:var(--off,0);padding:16px 6px 10px;border:0;
+  box-shadow:3px 3px 0 #6b4430;font:inherit;color:var(--ink);text-align:center;cursor:default;min-width:0}
+button.ordnote.ready{cursor:pointer;box-shadow:3px 3px 0 #6b4430,0 0 0 3px #ffd23f;animation:ordbob 1.2s steps(2) infinite}
+@keyframes ordbob{50%{transform:translateY(-2px)}}
+button.ordnote.done{background:#e9e2d4 !important}
+.ordpin{position:absolute;top:-4px;left:50%;margin-left:-5px;width:10px;height:10px;background:#d9483b;box-shadow:inset -2px -2px 0 #9a2f2a,0 0 0 2px #2a2430}
+.ordpin::after{content:'';position:absolute;left:2px;top:2px;width:2px;height:2px;background:#fffdf7}
+.ordface{width:54px;height:48px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #fffdf7) drop-shadow(0 -3px 0 #fffdf7) drop-shadow(3px 0 0 #fffdf7) drop-shadow(-3px 0 0 #fffdf7) drop-shadow(2px 2px 0 #9f9ca2)}
+.ordname{font-size:16px;line-height:18px;margin-top:4px}
+.ordwhy{font-size:12px;line-height:15px;color:#5a5560;min-height:30px}
+.ordwants{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.ordi{display:flex;align-items:center;gap:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
 .ordi canvas{width:30px;height:28px;image-rendering:pixelated}
-button.ordb{width:auto;min-width:96px;margin-left:auto}
-button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
-.ordn{margin:12px 0 0;font-size:13px;line-height:18px;color:#5a5560}
+.ordhave{font-size:11px;color:#9f9ca2}
+.ordi.ok .ordhave{color:#3c8a3a}
+.ordpay{display:flex;align-items:center;gap:5px;margin-top:4px;font:600 14px PxNum,'Pixelify Sans',sans-serif}
+.ordtap{margin-top:6px;padding:3px 6px;background:#ffd23f;border:2px solid #2a2430;font-size:12px;line-height:14px;font-weight:700}
+.ordstamp{position:absolute;left:50%;bottom:34px;margin-left:-44px;width:88px;padding:4px 0;border:3px solid #d9483b;color:#d9483b;background:#fffdf7;font:700 13px 'Pixelify Sans',sans-serif;letter-spacing:1px}
+.ordstamp.new{animation:ordstamp .3s steps(3)}
+@keyframes ordstamp{0%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+.ordn{margin:14px auto 0;width:max-content;max-width:100%;padding:5px 10px;background:#fffdf7;box-shadow:3px 3px 0 #6b4430;font-size:13px;line-height:17px;color:#2a2430;text-align:center}
+@media (max-width:520px){.ordboard{padding:16px 8px 12px}.ordl{gap:6px}button.ordnote{padding:14px 3px 8px}.ordface{width:36px;height:32px}.ordname{font-size:14px}.ordwhy{font-size:11px;line-height:13px;min-height:26px}}
 
 /* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
 .vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #e3d8c3;font-size:13px;color:#5a5560}
@@ -1844,3 +1858,4 @@ button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
 .vegs.locked .vegc .vn{color:var(--ink)}
 .vegl.seeds{border-bottom:2px dotted #e3d8c3;padding-bottom:4px}
 .vegl.seeds~.vegn{color:#5a5560}
+button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{position:static;margin:10px auto 4px}

@@ -2030,3 +2030,10 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   art with the ink line in their own darkest colour (`bo`).
 - The seed card starts with "Garden level N", a pixel bar and the points to the next; locked seeds show a padlock and "Lv N".
   Level-up: "Level 4! Aubergine" over you, eight gold stars, the win buzz. Journey "garden level". Vera: ship.
+
+## 13 Dec 2026: the order board up close
+- Sisi: the orders card "doesn't look nice, make it nicer". Now the board itself: cork (`ordCorkURL`, calm 2px marks) in a
+  dark wooden frame, a plank "Orders", three pinned paper notes at different heights and paper tones. Each note: the
+  resident's face as a white-edged sticker (`ordFace`, from their avatar), name in their colour, why, vegetable stickers with
+  ×n and progress in their colour, the pay. A note you can fill bobs with a gold ring and "Tap to deliver"; tapping stamps it
+  THANK YOU. No grey buttons; the bonus line is a paper tag. Vera: ship.
