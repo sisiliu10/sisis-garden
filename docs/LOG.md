@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 19:20: seed packets instead of a list
+- Sisi: the seed menu "looks like a long list, not whimsical, cozy pixel art". Now a shelf of seed packets (3 across on
+  phones, 4 on wider screens): paper packet with a flap and dotted tear line, a window in the vegetable's colour with its
+  picture, name, a little clock with the growing time, the price on a coin; "For Otto" as a flag on the corner; locked
+  packets grey with a padlock and "Level 5". Only the seed view is wide (`.vegp.wide`); crate and plot cards unchanged.
+
 ## 13 Dec 2026, 19:15: talking to Ida by voice
 - Sisi: "talk into the microphone, no need to type". A rose mic button next to the arrow (only where the browser has speech
   recognition, not in the portal): tap, speak, the words appear in the field, and when you stop they go to Ida; her voice

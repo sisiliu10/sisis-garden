@@ -345,7 +345,7 @@ function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>
 function vgSowMany(i,k){const js=vgAll&&!frOn()?vgEmpty(i):[i];let n=0;for(const j of js){if(!vgPlant(j,k))break;n++;}
   if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgTime(vegBy(k).ms));return n>0;}
 function openVegSeeds(i){
-  const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds';
+  const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1,wanted=vgWanted();
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);}
@@ -353,21 +353,28 @@ function openVegSeeds(i){
     [['one','This plot'],['all','All '+empty.length+' empty']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
       b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowall',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
     box.appendChild(sw);}
-  VSEEDS.forEach(v=>{if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;const tx=document.createElement('span');tx.className='vegt';
-      tx.append(pgEl('b','',v.n),pgEl('span','','Opens at garden level '+v.lv));const pr=document.createElement('span');pr.className='vegc';const lk=document.createElement('i');lk.className='vglock';pr.append(lk,pgEl('span','vn','Lv '+v.lv));b.append(vegIcon(v.k,1),tx,pr);box.appendChild(b);return;}
+  /* seed packets on a shelf (Sisi, 13 Dec 2026: "not a long list, whimsical, cozy"): each a little paper packet with a tear
+     line on top, a window in its vegetable's colour with the picture, the name, how long it grows and what it costs */
+  const pkCol=k=>{const a=VEG_ART[k],c=a?a[1]:{};return c.o||c.r||c.u||c.y||c.P||c.G||'#8fd17c';};
+  VSEEDS.forEach(v=>{if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
+      const win=document.createElement('span');win.className='vgwin';win.append(vegIcon(v.k,1));
+      const lk=document.createElement('i');lk.className='vglock';
+      b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
     const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
     const cost=free?0:v.seed*cnt,who=wanted[v.k];
     b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms)+(who?', wanted by '+who.n:''));
-    const tx=document.createElement('span');tx.className='vegt';const nm=pgEl('b','',v.n);
-    if(who){const tg=pgEl('span','vgfor','For '+who.n);tg.style.background=who.c;nm.append(' ',tg);}
-    tx.append(nm,pgEl('span','','Grows in '+vgTime(v.ms)+', sells for '+v.sell));
+    b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
+    const win=document.createElement('span');win.className='vgwin';win.append(vegIcon(v.k));
+    const meta=document.createElement('span');meta.className='vgmeta';const clk=document.createElement('i');clk.className='vgclock';meta.append(clk,vgTime(v.ms));
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
-    b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
+    b.append(win,pgEl('b','vgnm',v.n),meta,pr);
+    if(who){const tg=pgEl('span','vgfor','For '+who.n);tg.style.background=who.c;b.appendChild(tg);}
+    b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
 /* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
    right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
-function openVegCrate(){
+function openVegCrate(){vgM.querySelector('.vegp').classList.remove('wide');
   const here={b:vgCrateB()},box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
   const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();let all=0;
   /* what open orders need stays in the crate (Sisi, 13 Dec 2026): "Sell" sells the rest, the row says what is kept for whom */
@@ -388,7 +395,7 @@ function openVegCrate(){
   vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. Selling a lot of one kind lowers its price.'):'Nothing in here yet. Plant something in the beds next to it.';
   vgM.classList.add('show');}
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
-function openVegBuild(k){if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
+function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent=k===1?'A second bed':'A third bed';box.textContent='';box.className='vegl seeds';
   const b=document.createElement('button');b.type='button';b.className='vegs';b.dataset.k='build';b.disabled=wallet().n<c;
   const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','','Build it'),pgEl('span','','Six more plots, yours for good'));
@@ -409,7 +416,7 @@ if(vgRipeB){document.getElementById('ripeI').appendChild(vegIcon('carrot'));
     const m=vgMine(),i=m.p.findIndex((q,k)=>q&&vgOwnedPlot(k)&&vgProg(q)>=1);if(i>=0){const [cx,cy]=VPLOTS[i];vegTap(cx,cy);}};
   setInterval(()=>{const n=(scene==='garden'||scene==='house'&&hroom===4)&&!visiting?vgRipeN():0;vgRipeB.hidden=!n;if(n)vgRipeT.textContent=n+' ripe';},700);}
 // a growing plot of yours: how long still, and the fertilizer
-function openVegPlot(i){const m=vgMine(),q=m.p[i];if(!q)return;const v=vegBy(q.c),box=vgM.querySelector('#vegL');
+function openVegPlot(i){vgM.querySelector('.vegp').classList.remove('wide');const m=vgMine(),q=m.p[i];if(!q)return;const v=vegBy(q.c),box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent=v.n;box.textContent='';box.className='vegl seeds';
   const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','','Ready in '+vgLeft(q)),pgEl('span','',q.f?'Fertilized: growing twice as fast':'Sells for '+v.sell));
   const d=document.createElement('div');d.className='vegs';d.append(vegIcon(v.k),tx,pgEl('span','vegc',''));box.appendChild(d);
