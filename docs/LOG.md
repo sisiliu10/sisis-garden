@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 23:45: tap a decoration to move it
+- Sisi: tapping the flamingo should let you move it. In your own garden a tap on a flamingo, gnome, bench, birdhouse or
+  lantern picks it up (no menu); the bar says "Tap where the ... should go.", the next tap sets it down and moving ends.
+  Cancel or Put away end it too. Checked before hammock, animals, wild patches, plants, veg and pond, so a flamingo in the
+  pond is picked up instead of starting to fish; a friend standing on it still opens their menu. Visitors: nothing changes.
+- Note: journey "sign in" fails here on main too (two code-box checks), unrelated.
+
 ## 13 Dec 2026, 23:30: no team roles
 - Sisi: Kim, Bob, Anna and Lea go too (after Vera). One session does the whole job; `docs/TEAM.md` stays as the board
   (backlog, "Heute"). Changed in CLAUDE.md, TEAM.md, PLAYBOOK.md and the 13:13 and 19:42 tasks.
