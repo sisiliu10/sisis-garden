@@ -19,6 +19,12 @@ const VEG=[
   {k:'straw',n:'Strawberry',seed:15,ms:3*3600e3,sell:30},
   {k:'beet',n:'Beetroot',seed:18,ms:4*3600e3,sell:36},
   {k:'pumpkin',n:'Pumpkin',seed:30,ms:8*3600e3,sell:64},
+  // new seeds you unlock with your garden level (Sisi, 13 Dec 2026): lv = the level they open at
+  {k:'pea',n:'Peas',seed:5,ms:20*60e3,sell:9,lv:2,bo:'#2f6f2c'},
+  {k:'corn',n:'Corn',seed:10,ms:90*60e3,sell:20,lv:3,bo:'#2f6f2c'},
+  {k:'aubergine',n:'Aubergine',seed:14,ms:150*60e3,sell:29,lv:4,bo:'#3b2a22'},
+  {k:'melon',n:'Melon',seed:24,ms:5*3600e3,sell:52,lv:5,bo:'#1f5a2e'},
+  {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:82,lv:6,bo:'#3b2a22'},
   {k:'berry',n:'Berries',bush:true,sell:4},   // from the berry bush, every day: not sown
 ];
 const VSEEDS=VEG.filter(v=>!v.bush);
@@ -38,6 +44,11 @@ const VEG_ART={
   beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#c04a6e',R:'#c04a6e',r:'#8e2f4f'}],
   berry:[['...kk....','..kgGk...','.kGgk.kk.','..kkkkrrk','.krrkrRrk','krRrkrrrk','krrrkkkk.','.krrrRrk.','..krrrrk.','...kkkk..'],{...VEG_LEAF,R:'#ff8a8a',r:'#d9483b'}],   // a handful of red berries with a leaf
   pumpkin:[['......kk.....','.....kGk.....','..kkkkGkkkk..','.kyoOooOooOk.','kyoOoooOoooOk','koOoooOoooOok','koOoooOoooODk','koOoooOooODDk','.koOooOooDDk.','..kkkkkkkkk..'],{k:VEG_K,G:'#4f9e43',o:'#f39a1e',O:'#d9780e',y:'#ffc766',D:'#a8560a'}],
+  pea:[['....k.k..','...kgkgk.','..kGgGk..','.kgPgPgk.','kgPpPpPgk','kgPpPpPgk','.kgPgPgk.','..kgggk..','...kkk...'],{...VEG_LEAF,P:'#c3e88a',p:'#6bb35c'}],
+  corn:[['..k...k..','.kGk.kGk.','.kGgkgGk.','..kyYyk..','..kYyYk..','..kyYyk..','..kYyYk..','.kGyYyGk.','kGgkykgGk','.kk.k.kk.'],{...VEG_LEAF,y:'#ffd23f',Y:'#ffe08a'}],
+  aubergine:[['...kGk...','..kgGgk..','.kGkkkGk.','..kuUuk..','.kuUuuuk.','.kuuuuuk.','kuUuuuuuk','kuuuuuuuk','.kuuuuuk.','..kkkkk..'],{...VEG_LEAF,u:'#6a3aa0',U:'#b78bff'}],
+  melon:[['.....kGk.....','...kkkGkkk...','..kgGgGgGgk..','.kgGgGgGgGgk.','kgGgGgGgGgGDk','kGgGgGgGgGgDk','kgGgGgGgGgDDk','.kGgGgGgGDDk.','..kkkkkkkkk..'],{...VEG_LEAF}],
+  sunflower:[['..kkkkk..','.kyYyYyk.','kyYxXxYyk','kYxXxXxYk','kyYxXxYyk','.kyYyYyk.','..kkGkk..','.kgkGkgk.','..kgGgk..','...kGk...','...kGk...'],{...VEG_LEAF,y:'#ffd23f',Y:'#f2a03a',x:'#6b4430',X:'#3b2a22'}],
 };
 function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,h=rows.length,w=rows[0].length;
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])put(bx-Math.floor(w/2)+x,by-h+1+y,pal[ch]);}));}
@@ -61,7 +72,7 @@ const VEG_BED={
   sprout:['.o.o.','oLoLo','.oMo.','..m..'],
   young:['...o...o...','..oLo.oLo..','.oLmLoLmLo.','oLmMLoLMmLo','oMmMoMoMmMo','.oDMoMoMDo.','..ooDMDoo..','....oDo....']
 };
-function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a)return;const h=a.length,w=a[0].length;
+function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_ART[k])vegArt((x,y,c)=>R(x,y,1,1,c===VEG_K?v.bo||'#2f6f2c':c),k,bx,by);return;}const h=a.length,w=a[0].length;
   a.forEach((r,y)=>{for(let x=0;x<w;x++){const c=VEG_BPAL[r[x]];if(c)R(bx-Math.floor(w/2)+x,by-h+1+y,1,1,c);}});}
 
 /* the vegetable garden (Sisi, 11 Dec 2026: "growing vegetables should come to the front"): right behind the hedge, right of
@@ -80,14 +91,14 @@ const VPATCH=VZONE;   // older code asks for the patch's outline: it is the fenc
 // where the copies of a crop stand in its plot (dx, dy of their feet): a row of three small ones (the middle one drawn last,
 // in front), two cabbages or tomatoes, one pumpkin with its vines
 const VLAY={one:[[0,4]],two:[[-5,4],[5,4]],three:[[-5,4],[5,4],[0,4]]};
-const vgLay=k=>VLAY[k==='pumpkin'?'one':k==='cabbage'||k==='tomato'?'two':'three'];
+const vgLay=k=>VLAY[k==='pumpkin'||k==='melon'?'one':k==='cabbage'||k==='tomato'||k==='corn'||k==='aubergine'||k==='sunflower'?'two':'three'];
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
   const od=o.o&&typeof o.o==='object'&&typeof o.o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.o.d)?{d:o.o.d,f:n(o.o.f,7)}:{d:'',f:0};   // today's delivered orders (bits)
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',o:od};}
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',o:od,x:n(o.x,1e7)};}   // x: garden experience
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
 let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
@@ -171,7 +182,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))},{y:VSCARE.y,d:()=>vgDrawScare(t)}];
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
-  vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));return L;}
+  vgFlyItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
 let vgFly=[];
 function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-f.t<f.d)return true;sqHit('vgcrate',.9);return false;});
@@ -241,8 +252,24 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
   if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+'  '+(vgRun+1)+' in a row';}
   vgLast={k:q.c,luck};if(line)vgSay(i,line);try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
-  buzz(luck?'win':vgRun>=2?'double':'tap');}
+  buzz(luck?'win':vgRun>=2?'double':'tap');vgGain(Math.max(2,v.seed)*(luck==='big'?2:1),cx,cy);}
 let vgLast=null;
+/* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
+   at least 2), every delivered order a quarter of its pay. Each level opens one new seed. Kept in the veg row (x). */
+const VG_LV=[0,30,90,200,380,650,1000,1500,2200,3100];
+const vgXP=()=>vgHere().x||0;
+function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
+function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
+const vgOpen=v=>!v.lv||vgLevel()>=v.lv;
+function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);
+  if(l1>l0){const nv=VEG.find(v=>v.lv===l1);vgLevelUp={l:l1,k:nv&&nv.k,t:performance.now()};
+    setTimeout(()=>{try{Sfx.yay();}catch(e){}buzz('win');vgSayAt(Math.round(av.x),Math.round(av.y)-6,'Level '+l1+'!'+(nv?' '+nv.n:''));vgStars={x:Math.round(av.x),y:Math.round(av.y)-14,t:performance.now()};},500);}}
+/* the level-up party (Vera): eight sun-gold stars fly out round you and twinkle off */
+let vgStars=null;
+function vgStarItems(){if(!vgStars)return [];const e=(performance.now()-vgStars.t)/1000;if(e>1){vgStars=null;return [];}
+  return [{y:998,d:()=>{const r=6+Math.round(e*22);for(let k=0;k<8;k++){const a=k*Math.PI/4+.4,x=Math.round(vgStars.x+Math.cos(a)*r),y=Math.round(vgStars.y+Math.sin(a)*r*.8);
+    if(e>.75&&(k+Math.floor(e*12))%2)continue;R(x-1,y,3,1,'#ffd23f');R(x,y-1,1,3,'#ffd23f');R(x,y,1,1,'#fff6b0');R(x-2,y,1,1,'#2a2430');R(x+2,y,1,1,'#2a2430');R(x,y-2,1,1,'#2a2430');R(x,y+2,1,1,'#2a2430');}}}];}
+let vgLevelUp=null;
 /* a golden crop (Vera): the crop itself pops up out of the plot in gold with a white shine, hangs a moment, and "+64" floats up
    in outlined gold digits; no banner */
 let vgGold=[];
@@ -300,12 +327,16 @@ const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds';
-  VSEEDS.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='vegs';const free=frFreeSeed(v.k)||lwSeedFree();b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
+  {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
+    hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);}
+  VSEEDS.forEach(v=>{if(!vgOpen(v)){const b=document.createElement('div');b.className='vegs locked';b.dataset.k=v.k;const tx=document.createElement('span');tx.className='vegt';
+      tx.append(pgEl('b','',v.n),pgEl('span','','Opens at garden level '+v.lv));const pr=document.createElement('span');pr.className='vegc';const lk=document.createElement('i');lk.className='vglock';pr.append(lk,pgEl('span','vn','Lv '+v.lv));b.append(vegIcon(v.k,1),tx,pr);box.appendChild(b);return;}
+    const b=document.createElement('button');b.type='button';b.className='vegs';const free=frFreeSeed(v.k)||lwSeedFree();b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
     b.setAttribute('aria-label',v.n+', '+(free?'free':v.seed+' coins')+', grows in '+vgTime(v.ms));
     const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n),pgEl('span','','Grows in '+vgTime(v.ms)+', sells for '+v.sell));
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(v.seed)));pr.firstChild.className='ci';}
     b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It keeps growing while you are away.';
+  vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
 /* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
    right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
@@ -371,3 +402,5 @@ window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;c
     X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
 window.__vegFill=o=>{const m=vgMine();Object.assign(m.b,o);openVegCrate();};   // tests: put things in your crate and open it
 window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago
+window.__vgLevel=()=>vgLvBar();window.__vgXP=n=>{const m=vgMine();m.x=n;vgSave();};   // tests
+window.__vgCoins=n=>{const w=wallet();w.n=n;saveWallet();paintCoins();};   // tests

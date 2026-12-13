@@ -1829,3 +1829,18 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 button.ordb{width:auto;min-width:96px;margin-left:auto}
 button.ordb:disabled{opacity:.45;cursor:default;box-shadow:none}
 .ordn{margin:12px 0 0;font-size:13px;line-height:18px;color:#5a5560}
+
+/* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
+.vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #e3d8c3;font-size:13px;color:#5a5560}
+.vglv b{font-size:15px;color:var(--ink)}
+.vglvb{height:10px;border:2px solid var(--ink);background:#fffdf7;display:block}
+.vglvb i{display:block;height:100%;background:#8fd17c;box-shadow:inset 0 -2px 0 #4f9e43}
+.vegs.locked canvas{opacity:.45}
+.vegs.locked .vegt span{color:#5a5560}
+/* a tiny pixel padlock before "Lv 5": locked reads differently from "not enough coins" (Vera) */
+.vglock{display:inline-block;width:10px;height:12px;margin-right:6px;vertical-align:-1px;background:
+ linear-gradient(#2a2430,#2a2430) 2px 0/6px 2px no-repeat,linear-gradient(#2a2430,#2a2430) 2px 0/2px 6px no-repeat,linear-gradient(#2a2430,#2a2430) 6px 0/2px 6px no-repeat,
+ linear-gradient(#f2c94c,#f2c94c) 0 5px/10px 7px no-repeat;box-shadow:inset 0 0 0 0 #2a2430}
+.vegs.locked .vegc .vn{color:var(--ink)}
+.vegl.seeds{border-bottom:2px dotted #e3d8c3;padding-bottom:4px}
+.vegl.seeds~.vegn{color:#5a5560}

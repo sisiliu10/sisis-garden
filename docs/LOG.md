@@ -2021,3 +2021,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
 - Haptics: `buzz(kind)` in `12-juice.js` (tap, double, win): navigator.vibrate, and on iPhone the switch tick, fired when the
   finger lifts. Vera: ship.
 - Ideas not built yet: a garden level with new seeds, care in the beds (thirst, weeds, a crow).
+
+## 13 Dec 2026: garden level and five new seeds
+- Sisi: "ein Gartenlevel, das neue Samen freischaltet". Every harvest gives experience (its seed price, at least 2; a big one
+  twice), every delivered order a quarter of its pay; kept in the veg row (`x`, also in bridge `vegDoc`). Levels at
+  `VG_LV` (30, 90, 200, 380, 650...). Each level opens one new seed: Peas 2, Corn 3, Aubergine 4, Melon 5, Sunflower 6
+  (`lv` in `VEG`, also in bridge `VEG_KINDS`); the first nine stay open for everyone. In the bed the new crops use their card
+  art with the ink line in their own darkest colour (`bo`).
+- The seed card starts with "Garden level N", a pixel bar and the points to the next; locked seeds show a padlock and "Lv N".
+  Level-up: "Level 4! Aubergine" over you, eight gold stars, the win buzz. Journey "garden level". Vera: ship.

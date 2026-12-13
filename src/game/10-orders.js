@@ -25,7 +25,7 @@ const ordHas=want=>{const b=vgHere().b||{};return Object.keys(want).every(k=>(b[
 function ordDeliver(i){if(visiting)return false;const O=ordToday()[i],m=vgMine();if(!O||ordDone()&1<<i||!ordHas(O.want))return false;
   for(const k in O.want)m.b[k]-=O.want[k];
   const f=ordDone()|1<<i;m.o={d:vgToday(),f};vgSave();
-  earnCoins(O.pay,ORD_AT.x,ORD_AT.y-18,'order');sqHit('ordboard',.9);
+  earnCoins(O.pay,ORD_AT.x,ORD_AT.y-18,'order');vgGain(O.pay/4,ORD_AT.x,ORD_AT.y-20);sqHit('ordboard',.9);
   if(f===7)setTimeout(()=>{earnCoins(ORD_ALL,ORD_AT.x,ORD_AT.y-18,'orders');try{Sfx.yay();}catch(e){}buzz('win');},500);else buzz('double');
   return true;}
 

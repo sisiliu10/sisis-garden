@@ -2361,7 +2361,33 @@ def pool_ice(pw, chk, device):
 
 JOURNEYS += [("D pool ice", pool_ice, DESKTOP), ("P pool ice", pool_ice, PHONE)]
 
+# --- the garden level (13 Dec 2026): harvests and orders give experience; each level opens one new seed
+def garden_level(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("lv")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Lev")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(2000)
+        L = lambda: pg.evaluate("()=>window.__vgLevel()")
+        chk("a new garden starts at level 1", L()["l"] == 1, str(L()))
+        pg.evaluate("()=>window.__avAt(160,500)"); pg.wait_for_timeout(600)
+        sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
+        chk("the seed card shows the garden level", wait_seen(pg, pg.get_by_text("Garden level 1"), 6000))
+        chk("peas are locked until level 2", pg.locator("#vegL button[data-k=pea]").count() == 0 and pg.locator("#vegL .locked[data-k=pea]").count() == 1)
+        pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
+        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(25)}"); pg.wait_for_timeout(400)
+        sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy); pg.wait_for_timeout(1200)
+        chk("a harvest lifts the garden to level 2", L()["l"] == 2, str(L()))
+        chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.hidden?'':e.textContent).join('|')"), 3000))
+        sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
+        chk("now peas are on the seed card", wait_text_fn(pg, lambda: pg.locator("#vegL [data-k=pea]").count() == 1 and pg.locator("#vegL .locked[data-k=pea]").count() == 0, 6000))
+    finally:
+        c.close()
+
 JOURNEYS += [
+    ("D garden level", garden_level, DESKTOP),
+    ("P garden level", garden_level, PHONE),
     ("D orders", orders, DESKTOP),
     ("P orders", orders, PHONE),
 ]
