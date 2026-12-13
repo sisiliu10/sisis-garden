@@ -283,17 +283,23 @@ function openVegSeeds(i){
     b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'You need a few coins for seeds. Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
+/* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
+   right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
 function openVegCrate(){
   const here={b:vgCrateB()},box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
-  const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();
-  have.forEach(v=>{const n=here.b[v.k],tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n+' ×'+n));
-    if(visiting){const d=document.createElement('div');d.className='vegs';d.append(vegIcon(v.k),tx,pgEl('span','vegc',''));box.appendChild(d);return;}
-    let sum=0;for(let i=0;i<n;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);
-    tx.append(pgEl('span','','Today '+vgPrice(v.k,so.c[v.k]||0)+' each'));
-    const b=document.createElement('button');b.type='button';b.className='vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');
-    const pr=document.createElement('span');pr.className='vegc';pr.append(pgEl('span','vsell','Sell'),document.createElement('i'),pgEl('span','vn',String(sum)));pr.children[1].className='ci';
-    b.append(vegIcon(v.k),tx,pr);b.onclick=()=>{vgSellAll(v.k);openVegCrate();};box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. The more of one kind you sell today, the less it fetches.'):'Nothing in here yet. Plant something in the patch next to it.';
+  const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();let all=0;
+  have.forEach(v=>{const n=here.b[v.k],row=document.createElement('div');row.className='vgrow';
+    const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',v.n+' ×'+n),pgEl('span','',visiting?'In the crate':vgPrice(v.k,so.c[v.k]||0)+' each today'));
+    row.append(vegIcon(v.k),tx);
+    if(!visiting){let sum=0;for(let i=0;i<n;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);all+=sum;
+      const b=document.createElement('button');b.type='button';b.className='vgsell vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');
+      const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell'),ci,pgEl('span','vn',String(sum)));
+      b.onclick=()=>{vgSellAll(v.k);openVegCrate();};row.appendChild(b);}
+    box.appendChild(row);});
+  if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
+    const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
+    b.onclick=()=>{have.forEach(v=>vgSellAll(v.k));openVegCrate();};box.appendChild(b);}
+  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. Selling a lot of one kind lowers its price.'):'Nothing in here yet. Plant something in the beds next to it.';
   vgM.classList.add('show');}
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
 function openVegBuild(k){if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
@@ -339,3 +345,4 @@ window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.rou
 window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;cv.height=60;const keep=X;X=cv.getContext('2d');
   try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
     X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
+window.__vegFill=o=>{const m=vgMine();Object.assign(m.b,o);openVegCrate();};   // tests: put things in your crate and open it

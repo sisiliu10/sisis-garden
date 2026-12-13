@@ -2002,3 +2002,8 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   shadow in `AR_SHADE`; small neon name signs over the floor machines (`AR_SIGNS`, `AR_SIGN_AT`, 3x5 font `AR_F3`); on phones
   the lit back wall goes up to -84 and carries a HI SCORE board (`arHiScore`) instead of empty ceiling; the left row is spread
   evenly; on a computer PLAY keeps headroom (smaller bottom margin). Vera: ship.
+
+## 13 Dec 2026: the crate card, cleaner
+- Sisi: the "Your vegetables" card looked ugly. Now one aligned line per kind (icon, "Carrot ×1", "16 each today"), on the
+  right one fixed-width "Sell ● 16" button, a yellow "Sell everything" under the list, a darker short note, and only the ×
+  closes (the extra Close link is hidden: `#vegX`). Test hook `__vegFill`. Vera: ship.
