@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 13 Dec 2026, 21:30: no more Vera
+- Sisi: "vera weg". No taste agent any more: Bob checks phone and desktop screenshots against the taste checklist himself;
+  ship needs the OKs of Kim, Bob and Anna. Changed in CLAUDE.md, TEAM.md, PLAYBOOK.md and the 13:13 team task. Older "Vera" notes are history.
+
 ## 13 Dec 2026, 20:10: scarecrow and forest path gone
 - Sisi: "Vogelscheuche weg", "Wald preview weg". The scarecrow is removed (drawing, VSCARE, its block). The path stub with
   the pine sign at the garden's right edge is gone and the garden no longer opens the forest: only Map -> Forest (the fir

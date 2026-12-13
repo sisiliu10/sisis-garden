@@ -3,10 +3,10 @@
 Read this, `docs/SCOPE.md`, `docs/TEAM.md` and the latest entries of `docs/LOG.md` at the start of every session.
 This file holds the rules that apply today. How things got there (dated steps, older layouts) is in `docs/HISTORY.md`,
 older LOG entries in `docs/LOG-archive.md`; read those only when you need the why.
-Sisi works with five roles: Kim (game design), Bob (pixel art), Anna (engineering), Lea (marketing), Vera (Chief of
-Taste). They share the board in `docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open
-questions go to Sisi together, and nothing ships without the OKs of Kim, Bob and Anna; anything you can see also needs
-Vera's "ship" (a fresh agent judging only screenshots against the taste checklist in `docs/PLAYBOOK.md`).
+Sisi works with four roles: Kim (game design), Bob (pixel art), Anna (engineering), Lea (marketing). They share the
+board in `docs/TEAM.md`: Kim writes the brief, Bob and Anna answer it before building, open questions go to Sisi
+together, and nothing ships without the OKs of Kim, Bob and Anna; for anything you can see, Bob checks phone and desktop
+screenshots against the taste checklist in `docs/PLAYBOOK.md`. (No Vera any more: Sisi, 13 Dec 2026.)
 End every session with a short entry at the TOP of `docs/LOG.md` (newest first: built, decisions, new assumptions).
 Every day at 13:13 (Berlin) a scheduled session of the team improves the game on its own: it plays the game, keeps
 the backlog on the board, ships one small finished step and rewrites `docs/PLAYBOOK.md` (its own lessons). At 19:42
@@ -155,8 +155,8 @@ login: Supabase. Email: Resend.
    - a feature or anything in shared code: `python3 test/blind/run.py --quick` (~1.5 min, core journeys plus those
      touched since origin/main, `TOUCHES` in `run.py`; add new files there). It must print `ALL PASS`. After a feature,
      the full suite (`run.py`, ~10 min) in the background; fix forward at once.
-   A failed journey runs once more by itself; only a second failure counts. 3 workers. Ask Vera for bigger visible
-   changes, not for every pixel. Screenshots only where they decide something.
+   A failed journey runs once more by itself; only a second failure counts. 3 workers. Screenshots only where they decide
+   something.
 4. Commit `src/`, `index.html` AND `version.txt` together (without `version.txt` the live page asks to update forever).
 5. Commit messages in German, describing what changed for the player.
 

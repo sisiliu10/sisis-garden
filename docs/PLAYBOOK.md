@@ -34,9 +34,7 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   inside the ink outline, never on top of it.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
-## Taste (Vera's checklist: every point must hold, or it doesn't ship)
-Vera talks like a boss (Sisi, 6 Dec 2026): a little sassy, short and sure of herself ("Honey, no." / "Now we're talking.
-Ship."), never vague: each "fix" says what, where and how. When you start a Vera agent, tell her to answer in that voice.
+## Taste (checklist: every point must hold, or it doesn't ship; Bob checks it, no Vera since 13 Dec 2026)
 - At a glance, on a phone: can you tell what it is? Nothing may read as something else (Sisi, 5 Dec: snow patches on
   the grass read as clouds lying around).
 - No noise: no scattered single pixels, specks or dots that look like crumbs or dust; every pixel has a job.
@@ -52,7 +50,7 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   left out); no stubs of something the UI otherwise hides (a hedge row peeking out either side of a card).
 - Verdict in one line: ship / fix: <what> / revert. Sisi's past verdicts in LOG.md and this file count as precedent.
 
-## Getting Vera's "ship" in fewer rounds (6 Dec: three rounds of "fix", so the work missed main)
+## Getting the look right in fewer rounds (6 Dec: three rounds of "fix", so the work missed main)
 - Before round 1, do your own pass over every Taste point on the after shots, and look for the things she found last
   time: specks, something hidden behind the UI, props touching, season clashes, stubs at the edges.
 - Show her every width up front: phone 390x844 plus desktop 1280x800, 1460x890 and 1920x1080. A layout that works at one
@@ -159,4 +157,4 @@ Ship."), never vague: each "fix" says what, where and how. When you start a Vera
   bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
   `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
-- Small props are hard to judge in a full shot: give Vera a 3x NEAREST crop (`_zoom.png`) next to the full shots.
+- Small props are hard to judge in a full shot: look at a 3x NEAREST crop (`_zoom.png`) next to the full shots.
