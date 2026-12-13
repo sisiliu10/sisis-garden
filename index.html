@@ -2606,7 +2606,7 @@ out.id='cOut'; out.setAttribute('aria-hidden','true'); cvs.after(out);
 // direct (Sisi, 9 Dec 2026: "unscharf", "flackert" on her iPhone): with a whole-number scale the game canvas itself is shown,
 // enlarged by the browser with hard pixels (image-rendering: pixelated, the same way the sharp HUD stickers are). The copy
 // into #cOut came out soft on her iPhone (Safari smoothed the canvas-to-canvas enlargement although smoothing was off)
-// and cost a full-screen copy every frame. #cOut is only used for a scale that is not whole (not the case any more).
+// Keep iOS direct. Other engines may need an exact-size output for fractional HD ratios.
 let direct=false;
 function present(){if(direct)return;outX.imageSmoothingEnabled=false;outX.drawImage(cvs,0,0,out.width,out.height);if(!zoomBusy)out.style.transform=cvs.style.transform;}   // (a pinch stretches the picture itself for a moment)
 const bg=document.createElement('canvas'), bgc=bg.getContext('2d');
@@ -2782,9 +2782,15 @@ function resize(){
   // On dense screens (phones, about 3.5+ screen pixels per game pixel) and when the scale is almost whole, the
   // browser's last soft step only blurs (Safari especially): there the pixels stay hard, a 5th-vs-4th pixel row is invisible.
   {const dpr=realDpr(),f=S*dpr,hard=pxExact||f>=3.5||Math.abs(f-Math.round(f))<.06;outK=pxExact?Math.round(f):Math.max(1,hard?Math.floor(f+.06):Math.ceil(f-.02)); // hard: the browser only ever enlarges (never shrinks, Safari blurs any shrink); exact: 1:1
-    if(!pxExact){if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK;} out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
+    // The source is 2x. Odd physical scales (3x, 5x...) can interpolate
+    // under CSS pixelated. Prefer crisp-edges, otherwise resample once
+    // with nearest-neighbour at native size. Bound the extra buffer on large displays.
+    const crisp=typeof CSS!=='undefined'&&CSS.supports('image-rendering','crisp-edges');
+    const exactCopy=!IOS_DEV&&!crisp&&outK%HD!==0&&W*H*outK*outK<=4200000;
+    direct=pxExact&&!exactCopy;
+    if(!direct){if(out.width!==W*outK)out.width=W*outK; if(out.height!==H*outK)out.height=H*outK;} out.style.width=(W*outK/dpr)+'px'; out.style.height=(H*outK/dpr)+'px'; if(!pxExact){out.style.width=(W*S)+'px';out.style.height=(H*S)+'px';} outX.imageSmoothingEnabled=false;
     out.style.imageRendering=hard?'pixelated':'auto';
-    direct=pxExact;out.style.display=direct?'none':'';cvs.style.opacity=direct?'1':'';cvs.style.imageRendering=direct?'pixelated':'';
+    out.style.display=direct?'none':'';cvs.style.opacity=direct?'1':'';cvs.style.imageRendering=direct?(crisp?'crisp-edges':'pixelated'):'';
     if(direct&&out.width>1){out.width=1;out.height=1;}}   // (frees the big copy's memory)
   worldEl.style.width=(BW*S)+'px'; worldEl.style.height=(TH*S)+'px';
   // text over the canvas is not scaled: one pixel of the pixel font is a whole number of screen pixels, so it stays sharp
@@ -17348,39 +17354,44 @@ function drawVegSoil(){
 }
 function vgDrawBed(k){
   const {x0,y0}=vgBedRect(k);
-  const fill=(x,y,w,h,c)=>R(x0+x,y0+y,w,h,c);
-  // Six patches of turned earth. Keep the edges stable between frames.
-  fill(5,4,53,23,'#83482f');
-  fill(1,10+k,3,7,'#83482f');fill(60,14-k,3,7,'#83482f');
-  fill(17,2,10,3,'#83482f');fill(35,25,11,4,'#83482f');
-  fill(2,8,59,15,'#83482f');
-  for(let i=0;i<6;i++){
-    const [cx,cy]=VPLOTS[k*6+i],x=cx-x0,y=cy-y0;
-    const a=(i*5+k*7)%3,b=(i+k)%2;
-    const soil='#a65f3b',shade='#77412f',sun='#c9804b';
-    fill(x-7,y-6,14+b,13,shade);
-    fill(x-9,y-4,18,9,shade);
-    fill(x-6+a,y-7,8+a,1,shade);
-    fill(x-6+a,y+7,8+b,1,shade);
-    fill(x-9,y-3,18,6+b,soil);
-    fill(x-7,y-5,14,11,soil);
-    fill(x-6+a,y-6,8+a,1,soil);
-    fill(x-6+b,y+6,10+a,1,sun);
-    fill(x-8,y+4,3,1,sun);
-    fill(x+5,y+5,2,1,sun);
-    fill(x-5+a,y-3,4,1,sun);
-    fill(x+5,y-2+b,1,1,shade);
-    fill(x-2,y+1,5,1,shade);
-    fill(x-1,y,3,1,shade);
-    fill(x-1,y+2,3,1,sun);
+  const p=(x,y,w,h,c)=>R(x0+x,y0+y,w,h,c);
+  // Two long ridges, with a broken sunlit crest and a shared shaded furrow.
+  p(3,14,58,5,'#743824');
+  for(let row=0;row<2;row++){
+    const y=row*16, dark='#743824', clay='#b85d34', rim='#ed9957';
+    p(3,y+1,58,15,dark);p(1,y+3,62,11,dark);p(0,y+6,64,6,dark);
+    p(2,y+2,60,11,'#974529');p(4,y+12,56,2,'#974529');
+    p(1,y+5,62,6,clay);p(3,y+3,58,9,clay);
+    let seed=97+k*41+row*23;
+    const pick=n=>((seed=(seed*1664525+1013904223)>>>0)>>>8)%n;
+    for(let x=4;x<60;){
+      const w=Math.min(3+pick(5),60-x),dy=pick(3);
+      p(x,y+dy,w,1,'#904023');p(x,y+dy+1,w,2,'#cf713e');
+      p(x,y+dy+1,Math.max(1,w-1),1,rim);
+      p(x,y+dy+3,w,2,clay);
+      p(x,y+11,w,1+pick(3),pick(2)?'#ad512c':clay);
+      x+=w;
+    }
+    for(let i=0;i<20;i++)p(3+pick(57),y+4+pick(8),1+pick(2),1,pick(2)?'#cb6d3b':'#a44f2d');
+    for(let i=0;i<3;i++){
+      const x=VPLOTS[k*6+row*3+i][0]-x0;
+      p(x-3,y+7,7,1,'#8e4227');p(x-2,y+7,5,1,'#592d21');
+      p(x-2,y+8,5,1,'#d77b43');
+    }
   }
-  for(const [x,y] of [[2,5],[20+k,29],[41,3],[61,25]]){
-    fill(x-1,y,3,1,'#558837');fill(x,y-2,1,2,'#65963a');
-    fill(x-1,y-1,1,1,'#c1d865');fill(x+1,y-1,1,1,'#85b647');
+  for(const [x,y] of [[2,5],[59,2],[4,31],[59,31]]){
+    p(x-2,y,5,1,'#507935');p(x,y-3,1,4,'#405f2e');
+    p(x-2,y-2,2,2,'#6d982e');p(x+1,y-2,1,3,'#89b438');
+    p(x+2,y-3,1,2,'#6b942d');p(x-2,y-3,1,1,'#bbda51');
+    p(x-1,y-1,1,2,'#a5cb43');p(x+3,y-4,1,1,'#a5cb43');
   }
-  for(const [x,y] of [[4,28],[58,1]]){
-    fill(x,y,3,2,'#89775c');fill(x,y,2,1,'#dbc291');
-  }
+  // Leaf marker tucked behind the first crop, clear of the previous row.
+  const sign=(x,y,w,h,c)=>p(x-4,y,w,h,c),ink='#62371e';
+  sign(4,-7,3,11,ink);sign(5,-1,1,4,'#c27a3c');
+  sign(0,-6,11,6,ink);sign(1,-7,9,8,ink);
+  sign(1,-5,9,5,'#c78040');sign(1,-6,9,5,'#f1bc64');sign(2,-6,7,1,'#ffe397');
+  sign(3,-4,2,1,'#80a332');sign(4,-3,3,1,'#4e762e');sign(6,-4,2,1,'#68902d');
+  sign(7,-5,2,1,'#789e31');sign(5,-2,1,1,'#486129');
 }
 // a bed still to build: a patch of worn grass in its shape with four pegs at the corners, the price sign in front
 function vgDrawLot(k){const P=vgBedRect(k);   /* Sisi, 11 Dec 2026 ("too squeezed"): no string; 13 Dec: the worn patch shows where it will stand */
