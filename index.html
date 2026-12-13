@@ -17346,24 +17346,53 @@ function drawVegSoil(){
   for(let k=0;k<nb;k++)vgDrawBed(k);
   if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   // the next bed you can build: stakes and a string on the grass
 }
-function vgDrawBed(k){   /* 13 Dec 2026 (Sisi: "Beete sehen zu ugly aus"): a low wooden raised bed seen from three quarters, a lit top rim, a
-   front plank with seams and corner posts, warm soil with one mound per plot (no long furrow stripes) */
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,w=VBW,h=VBH,fy=y0+h-6,OL='#4a3830';
-  R(x0+2,y0+h,w-1,2,'#5f9a50');R(x0+w,y0+3,1,h-1,'#5f9a50');   /* its shadow on the grass, down and to the right */
-  R(x0,y0,w,h,OL);   /* the outline, dark wood */
-  R(x0+1,y0+1,w-2,1,'#dab78c');R(x0+1,y0+2,w-2,1,'#c99b5c');   /* the back rim: lit top, its inner face */
-  R(x0+1,y0+2,2,fy-y0-2,'#c99b5c');R(x0+1,y0+1,1,fy-y0-1,'#dab78c');R(x0+w-3,y0+2,2,fy-y0-2,'#bc966c');   /* the side rims */
-  R(x0+3,y0+3,w-6,fy-y0-3,'#6b4430');R(x0+3,y0+3,w-6,1,'#5a3420');   /* the soil, in the back rim's shade at the top */
-  for(let yy=y0+4;yy<fy;yy++)for(let xx=x0+3;xx<x0+w-3;xx++){const n=(xx*73+yy*151+k*37)%29;if(n===0)R(xx,yy,1,1,'#8a5a36');else if(n===7)R(xx,yy,1,1,'#5a3420');}   /* crumbly soil */
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy])=>{const t=cy;   /* one small mound per plot: a lit crest, a rounded body, a shaded foot */
-    R(cx-3,t,7,1,'#a06c48');R(cx-5,t+1,11,1,'#8a5a36');R(cx-6,t+2,13,1,'#8a5a36');R(cx-6,t+3,13,1,'#5a3420');R(cx-1,t,2,1,'#cf9670');
-    [-4,0,4].forEach(d=>R(cx+d,t+2,1,1,'#6b4430'));});   /* three dimples where the seeds go */
-  R(x0+1,fy,w-2,1,'#dab78c');R(x0+1,fy+1,w-2,3,'#c99b5c');R(x0+1,fy+4,w-2,1,'#a06c48');   /* the front plank: lit edge, face, its foot in shade */
-  [[7,2],[16,1],[29,3],[37,2],[50,1],[58,3]].forEach(([a,b])=>R(x0+a,fy+b,2,1,'#bc966c'));   /* grain */
-  [x0+21,x0+42].forEach(x=>R(x,fy+1,1,4,'#8a5a36'));   /* the joints */
-  [x0,x0+w-3].forEach(x=>{R(x,fy-1,3,h-(fy-y0)+1,OL);R(x+1,fy,1,h-(fy-y0)-1,'#bc966c');R(x+1,fy-1,1,1,'#dab78c');});   /* front corner posts, a pixel above the rim */
-  [x0,x0+w-3].forEach(x=>{R(x,y0-1,3,3,OL);R(x+1,y0,1,1,'#dab78c');});   /* the back posts' tops */
-  if(winterOn())[[2,5],[12,3],[24,6],[38,4],[50,7]].forEach(([a,n])=>{R(x0+a,fy-1,n,1,'#ffffff');R(x0+a-1,fy,n+2,1,'#ffffff');R(x0+a-1,fy+1,n+2,1,'#cfd6da');});   /* a few lumps of snow on the front plank, not a dashed line */
+function vgDrawBed(k){
+  const {x0,y0}=vgBedRect(k),w=VBW,h=VBH,front=h-6;
+  const rect=(x,y,a,b,c)=>R(x0+x,y0+y,a,b,c);
+  const edge='#50332b',dark='#83452f',wood='#bf7040',sun='#efaa60',light='#ffcf80';
+  // Stepped silhouette and contact shadow
+  rect(2,h,w-2,2,'#5f9a50');rect(w,3,1,h-2,'#5f9a50');
+  rect(1,h,w-2,1,'#497b45');
+  rect(1,0,w-2,h,edge);rect(0,1,w,h-2,edge);
+  rect(1,1,w-2,front,sun);rect(2,2,w-4,front-2,dark);
+  rect(w-3,1,2,front,wood);
+  rect(3,3,w-6,front-3,'#563129');
+  rect(4,5,w-8,front-5,'#74412f');
+  // Irregular crumbs with a stable pattern for each bed
+  let seed=217+k;
+  const rand=n=>((seed=(seed*1664525+1013904223)>>>0)>>>8)%n;
+  for(let i=0;i<62;i++)rect(4+rand(w-9),5+rand(front-5),1+rand(2),1,i%2?'#603326':'#905238');
+  for(let i=k*6;i<k*6+6;i++){
+    const [cx,cy]=VPLOTS[i],x=cx-x0,y=cy-y0;
+    rect(x-5,y+3,11,2,'#563129');rect(x-7,y,15,3,'#925033');
+    rect(x-5,y-1,11,5,'#995737');rect(x-3,y-2,7,1,'#ab6540');
+    rect(x-5,y-1,5,1,'#c47b4e');rect(x-7,y,3,1,'#b86c42');
+    rect(x+3,y+3,3,1,'#83432c');
+    rect(x-2,y+1,5,1,'#633326');rect(x-1,y,3,1,'#783c29');
+    rect(x-1,y+2,3,1,'#bb7247');
+    rect(x+3+rand(2),y,1,1,'#ce8653');rect(x-5,y+2,1,1,'#81442e');
+  }
+  // Sunlit lip, staggered board joints and grain
+  rect(1,front-1,w-2,1,edge);rect(1,front,w-2,5,sun);
+  rect(1,front+1,w-2,4,wood);rect(1,front+4,w-2,1,dark);
+  for(const x of [19,43]){
+    rect(x,front,1,5,dark);rect(x+1,front,1,4,sun);
+    rect(x-2,front+2,1,1,edge);rect(x+3,front+2,1,1,edge);
+  }
+  for(const x of [6,24,48]){
+    rect(x,1,6,1,light);rect(x,front,8,1,light);
+    rect(x+2,front+1,5,1,'#db8849');rect(x+6,front+2,3,1,'#a15533');
+    rect(x,front+3,4,1,'#a15533');
+  }
+  for(const x of [0,w-5]){
+    for(const y of [-1,front-2]){
+      const height=y<0?5:9;
+      rect(x,y+1,5,height-2,edge);rect(x+1,y,3,height,edge);
+      rect(x+1,y+1,3,height-2,dark);rect(x+1,y+1,2,height-3,wood);
+      rect(x+1,y+1,3,1,light);rect(x+1,y+2,2,1,sun);
+      if(y>0)rect(x+2,y+4,1,1,edge);
+    }
+  }
 }
 // a bed still to build: a patch of worn grass in its shape with four pegs at the corners, the price sign in front
 function vgDrawLot(k){const P=vgBedRect(k);   /* Sisi, 11 Dec 2026 ("too squeezed"): no string; 13 Dec: the worn patch shows where it will stand */
