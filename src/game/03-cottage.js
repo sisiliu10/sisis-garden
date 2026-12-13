@@ -22,7 +22,8 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
   if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
   // the arcade hall is taller: its front edge sits just above the buttons at the bottom and its ceiling fills what is
   // left above; where the screen is too short for it, the view follows you up and down
-  RY=ARH<=avail?H-bot-ARH:clamp(Math.round(top+avail*.55-av.y),H-bot-ARH,top);}
+  const dk=cafeDesk(),t2=dk?Math.ceil(40/S):top,b2=dk?Math.ceil(64/S):bot,a2=H-t2-b2;
+  RY=ARH<=a2?H-b2-ARH:clamp(Math.round(t2+a2*.55-av.y),H-b2-ARH,t2);}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){

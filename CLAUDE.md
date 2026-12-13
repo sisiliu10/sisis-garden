@@ -45,7 +45,7 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
   view then follows you sideways too. `OX` is the world's side margin (bounds), `VX` = `OX` minus the view's scroll: use
   `VX` for anything drawn or tapped on screen in the garden, `OX` for where things may be in the world.
 - Scenes: `scene` is garden, house, island, thought, group. `goScene(k)` switches. Inside 'house', `hroom` picks the room:
-  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 320, the view follows you where it does not fit),
+  0 living room, 1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, from the map, shared live key 'arc', taller than the other rooms: 212 x `ARH` 360, the view follows you where it does not fit; since 13 Dec 2026 two rows along the walls and a free aisle, no dance machine),
   3 treehouse (`03-treehouse.js`, up the ladder of the tree in the garden),
   4 forest (`03-forest.js`, the path at the garden's right edge between seesaw and pond, or Map -> Forest: a big area
   (640 x 560) the view follows, a stream with stepping stones, a grove with giant trees and a liana to swing across,

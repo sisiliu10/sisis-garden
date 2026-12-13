@@ -1989,3 +1989,12 @@ grant execute on function public.save_doc_if(text, jsonb, bigint) to authenticat
   to the world (`RD`, `rdOn`) instead of fading with alpha. Shadows and the night tint itself still use alpha (next step).
 - The smoother camera from the same article was not done: drawing the world smoothly while you move in whole pixels makes you
   shake against the screen, which is the flicker Sisi had on 8–9 Dec. The view keeps moving with you on whole pixels.
+
+## 13 Dec 2026: the arcade in order, no dance floor
+- Sisi: "Automaten stehen verstreut" -> two rows and an aisle; "Tanzfläche weg". The dance machine, its pad and dancing are gone
+  (presence `dn` always 0). Back wall under PLAY: bee, co-op (with stools), wall screen, love tester and now the white candy
+  cabinet; Four in a Row in front as the one centrepiece. Left row: capsules, easel, claw, two pinballs, sofa. Right row:
+  side cabinet, quiz podium, snacks, photo booth, with even gaps. The middle is free down to the exit.
+- On a computer the arcade frames from the PLAY sign down (`roomOrigin`, smaller top/bottom margins). Vera: ship.
+- Still open from the same list (Sisi hasn't chosen): less empty ceiling on phones, palette shadows instead of dark
+  see-through blots, small neon name signs over the machines.

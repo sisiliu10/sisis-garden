@@ -337,7 +337,7 @@ let zoomFor='';
 // no zoom anywhere any more (Sisi, 9 Dec 2026: on the phone zooming in the café made no sense and the garden zoomed out to an
 // empty sky; "as simple as possible, take zoom out if needed"). Every place shows its one fixed view; a pinch does nothing.
 function zoomWhere(){return '';}
-function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':'house'):'world';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -442,7 +442,8 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_HB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:ARH+4,top:40,bot:64};   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
+  if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_HB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();

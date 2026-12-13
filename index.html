@@ -2504,7 +2504,7 @@ let zoomFor='';
 // no zoom anywhere any more (Sisi, 9 Dec 2026: on the phone zooming in the café made no sense and the garden zoomed out to an
 // empty sky; "as simple as possible, take zoom out if needed"). Every place shows its one fixed view; a pinch does nothing.
 function zoomWhere(){return '';}
-function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':'house'):'world';}
+function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):'world';}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -2609,7 +2609,8 @@ function cafeCover(){return false;}   // (Sisi, 8 Dec 2026 evening: "lay the caf
 // sat on the bar): the whole room, its name above it, the buttons round it, as big as whole pixels allow. Phones keep the
 // garden's scale (the room is as narrow as the garden, it fits there).
 function cafeDesk(){return innerWidth>560&&!matchMedia('(pointer:coarse)').matches;}
-function sceneBox(){if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_HB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
+function sceneBox(){if(scene==='house'&&hroom===2&&cafeDesk()&&typeof ARH!=='undefined')return {w:RW+24,h:ARH+4,top:40,bot:64};   // the arcade on a computer: the whole hall, back wall and PLAY sign included (Vera, 13 Dec 2026)
+  if(scene==='house'&&hroom===5&&typeof CFW!=='undefined')return cafeDesk()?{w:CFW+40,h:CF_HB+46,top:64,bot:84,cafe:true,desk:true}:{w:CW,h:CH,top:0,bot:0,cafe:true};return {w:CW,h:CH,top:0,bot:0};}   // the café at the very scale of the garden   // the café like the garden (Sisi, 8 Dec 2026: "far too close", "make the view like the main garden"): the whole room on the screen, still; zoomed in, the view follows you
 function resize(){
   const vw=innerWidth, vh=innerHeight, dpr0=realDpr(), SB=sceneBox(), vh2=Math.max(120,vh-SB.top-SB.bot), fit=SB.cover?Math.max(vw/SB.w,vh2/SB.h):Math.min(vw/SB.w,vh2/SB.h), f=fit*dpr0;
   scaledFor=scaleKey();
@@ -3349,7 +3350,8 @@ function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   /
   if(!(scene==='house'&&hroom===2)){RY=Math.max(top,Math.floor(top+(avail-RH)/2));return;}
   // the arcade hall is taller: its front edge sits just above the buttons at the bottom and its ceiling fills what is
   // left above; where the screen is too short for it, the view follows you up and down
-  RY=ARH<=avail?H-bot-ARH:clamp(Math.round(top+avail*.55-av.y),H-bot-ARH,top);}
+  const dk=cafeDesk(),t2=dk?Math.ceil(40/S):top,b2=dk?Math.ceil(64/S):bot,a2=H-t2-b2;
+  RY=ARH<=a2?H-b2-ARH:clamp(Math.round(t2+a2*.55-av.y),H-b2-ARH,t2);}
 // Christmas in the cottage: from 25 November to 6 January
 function xmasOn(){const d=new Date(),m=d.getMonth(),day=d.getDate();return (m===10&&day>=25)||m===11||(m===0&&day<=6);}
 function houseBlocked(x,y){
@@ -4199,23 +4201,26 @@ const AR_M=[
   {k:'bee',d:84,spot:[24,50],stand:[24,92],box:[4,4,38,86],draw:drawBeeCab},
   {k:'coop',d:86,spot:[66,50],stand:[66,108],box:[44,10,88,104],draw:drawCoopCab},
   {k:'crush',d:84,spot:[156,50],stand:[156,92],box:[142,0,170,86],draw:(t,l)=>arShift(16,0,()=>drawLoveTester(t,l))},
-  {k:'rain',d:284,spot:[186,254],stand:[164,282],box:[170,222,202,284],draw:(t,l)=>arShift(8,198,()=>drawCandyCab(t,l))},   // moved off the crowded back wall to the right wall (Sisi, 12 Dec: "too tight")
-  {k:'egg',d:134,spot:[16,106],stand:[32,136],box:[2,84,30,136],draw:drawGacha},
-  {k:'hang',d:128,spot:[198,104],stand:[174,118],box:[182,84,210,130],draw:drawSideCab},
-  {k:'c4',d:130,spot:[106,110],stand:[106,140],box:[86,90,136,134],draw:t=>drawC4Table(t)},
-  {k:'draw',d:176,spot:[46,158],stand:[46,186],box:[32,140,62,180],draw:t=>drawEasel(t)},
-  {k:'quiz',d:178,spot:[160,162],stand:[160,190],box:[146,144,176,182],draw:t=>drawPodium(t)}];
+  {k:'rain',d:86,spot:[188,50],stand:[188,98],box:[172,24,204,88],draw:(t,l)=>arShift(10,0,()=>drawCandyCab(t,l))},   // back on the back wall, right of the love tester (Vera: the wall was lopsided)
+  {k:'egg',d:142,spot:[20,114],stand:[38,144],box:[6,92,34,144],draw:(t,l)=>arShift(4,8,()=>drawGacha(t,l))},
+  {k:'hang',d:140,spot:[198,116],stand:[174,130],box:[182,96,210,142],draw:(t,l)=>arShift(0,12,()=>drawSideCab(t,l))},
+  {k:'c4',d:164,spot:[101,144],stand:[101,174],box:[81,124,131,168],draw:t=>arShift(-5,34,()=>drawC4Table(t))},
+  {k:'draw',d:186,spot:[24,168],stand:[24,195],box:[10,150,40,190],draw:t=>drawEasel(t)},
+  {k:'quiz',d:200,spot:[192,184],stand:[170,196],box:[178,166,208,204],draw:t=>drawPodium(t)}];
 // draw a machine somewhere else than it was first drawn: shift the whole picture
 function arShift(dx,dy,f){X.save();X.translate(dx,dy);try{f();}finally{X.restore();}}
-const AR_EASEL={x:46,y:174},AR_POD={x:160,y:176};
-const ACOL=[[46,84,86,88],[54,93,62,101],[70,93,78,101],[4,110,28,135],[184,90,210,129],[78,106,134,130],[34,160,58,178],[148,162,172,180],[10,196,38,231],[176,176,207,215],[170,224,202,284]];
-const AR_CLAW={x:24,y:230},AR_VEND={x:192,y:214};
+const AR_EASEL={x:24,y:184},AR_POD={x:192,y:198};
+const ACOL=[[46,84,86,88],[54,93,62,101],[70,93,78,101],[8,118,32,143],[184,102,210,141],[73,140,129,164],[12,170,36,188],[180,184,204,202],[10,212,38,247],[178,228,209,267],[172,72,204,88]];
+const AR_CLAW={x:24,y:246},AR_VEND={x:194,y:266};
 // the hall is taller than the cottage's rooms, so it fills a phone from the top buttons to the bottom ones (Sisi, 3 Dec 2026).
-// The lower half: two pinball machines, a sofa corner, a dance machine, plants; the way out at the very bottom.
+// The lower half: two pinball machines, a sofa corner, a plant; the way out at the very bottom.
 const ARH=360;   // 60 px taller since 12 Dec 2026, so the machines have room between them (Sisi: "too tight")
-const AR_PIN=[{x:22,y:290,c:'#ff5fa8'},{x:50,y:290,c:'#52a3b4'}],AR_SOFA={x:36,y:346},AR_SEATS=[[20,342],[36,342],[52,342]];
-const AR_DANCE={x:112,y:284},AR_PAD_Y=302,AR_PLANTS=[[76,350]],BOOTH={x:189,y:346};   // bottom right: the photo booth (10-booth.js)
-ACOL.push([10,264,62,290],[8,326,64,344],[70,340,82,349],[AR_DANCE.x-20,252,AR_DANCE.x+20,284],[168,296,210,344]);
+const AR_PIN=[{x:22,y:310,c:'#ff5fa8'},{x:50,y:310,c:'#52a3b4'}],AR_SOFA={x:36,y:346},AR_SEATS=[[20,342],[36,342],[52,342]];
+const AR_PLANTS=[[76,350]],BOOTH={x:189,y:346};   // bottom right: the photo booth (10-booth.js)
+/* Order (Sisi, 13 Dec 2026: "two clear rows, an aisle in the middle", dance floor gone): the big cabinets stay on the back wall
+   under PLAY with Four in a Row in front of them; the left row is capsules, easel, claw, the two pinballs and the sofa, the
+   right row the side cabinet, quiz podium, snacks, candy cabinet and photo booth; the middle is free down to the exit. */
+ACOL.push([10,284,62,310],[8,326,64,344],[70,340,82,349],[168,296,210,344]);
 function arcadeBlocked(x,y){
   if(y>ARH-3&&!(Math.abs(x-RW/2)<12))return true;
   if(x<8||x>RW-8||y<84)return true;
@@ -4229,11 +4234,10 @@ const arLive=k=>{try{const g=arGame(k);return !!(g&&g.live());}catch(e){return f
 const AOBJ=[
   // g: the game it opens (for the card when you point at it); hl: how to draw it once more, lit up
   ...AR_M.map(m=>({g:m.k,hl:t=>m.draw(t,false),x:m.stand[0],y:m.stand[1],get label(){return arLabel(m.k);},act:()=>arPlay(m.k),box:m.box})),
-  {g:'claw',hl:t=>drawClaw(t),x:48,y:220,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,178,40,232]},
+  {g:'claw',hl:t=>drawClaw(t),x:48,y:236,get label(){return arLabel('claw');},act:()=>arPlay('claw'),box:[8,194,40,248]},
   {g:'two',hl:t=>tfScreen(90,17,36,26,t),x:108,y:92,get label(){return arLabel('two');},act:()=>arPlay('two'),box:[88,14,128,46]},
   ...AR_PIN.map((p,i)=>({hl:t=>drawPinball(i,t,false),x:p.x,y:p.y+8,label:'Pinball',act:()=>pinPlay(i),box:[p.x-11,p.y-46,p.x+11,p.y+2]})),
   {k:'sofa',hl:()=>{drawSofaBack();drawSofaFront();},x:AR_SOFA.x,y:AR_SOFA.y+9,get label(){return aSeat!==null?'Get up':'Sit down';},act:()=>{if(aSeat!==null)aStand();else aSit();},box:[6,322,66,346]},
-  {k:'dance',hl:t=>{drawDancePad(t,aDance);drawDanceCab(t,aDance,false);},x:AR_DANCE.x,y:AR_PAD_Y,get label(){return aDance?'Stop dancing':'Dance';},act:()=>{if(aDance)aDanceStop();else aDanceGo();},box:[AR_DANCE.x-22,244,AR_DANCE.x+22,310]},
   {k:'booth',hl:t=>drawBooth(t,boothPeers().length+(inBooth?1:0)),sub:'Take a photo strip',x:BOOTH.x,y:BOOTH.y+10,get label(){return inBooth?'Open the booth':boothFull()?'The booth is full':'Photo booth';},act:()=>{if(inBooth)openBooth();else enterBooth();},box:[168,292,210,348]},
   {x:RW/2,y:ARH-10,label:'Exit',act:()=>{av.target={x:RW/2,y:ARH+4};},box:[RW/2-16,ARH-18,RW/2+16,ARH+6]},
 ];
@@ -4244,7 +4248,7 @@ function roomGo(blocked,stops,tx,ty,cb){
     if(!blocked(wx,wy)&&clear(av.x,av.y,wx,wy)&&clear(wx,wy,tx,ty)){av.target={x:wx,y:wy,onArrive:()=>{av.target={x:tx,y:ty,onArrive:cb};}};return;}
   av.target={x:tx,y:ty,onArrive:cb};
 }
-const AR_STOPS=[[106,196],[60,196],[152,206],[40,124],[106,96],[150,104],[176,140],[30,130],[106,220],[92,140],[124,150],[90,240],[96,318],[80,318],[150,318],[106,354],[60,246],[150,226],[150,300]];
+const AR_STOPS=[[106,196],[60,196],[150,206],[56,124],[106,96],[150,104],[176,140],[30,130],[106,220],[92,140],[124,150],[90,240],[96,318],[80,318],[150,318],[106,354],[60,246],[150,226],[150,300]];
 // in the hall: a real path (search on a 4 px grid, then straightened), keeping a pixel or two from every edge,
 // because the lower half has more things standing close together than one stop in between can get round
 function aGo(tx,ty,cb){
@@ -4265,16 +4269,16 @@ function aGo(tx,ty,cb){
   const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
   step(0);
 }
-function enterArcade(){hroom=2;kSeat=null;napping=false;deskSit=false;aSeat=null;aDance=false;av.x=RW/2;av.y=ARH-4;av.back=true;av.target={x:RW/2,y:ARH-30};lastPres='';camR=-1;setPrompt(null);try{Sfx.door(.4);}catch(e){}}
+function enterArcade(){hroom=2;kSeat=null;napping=false;deskSit=false;aSeat=null;av.x=RW/2;av.y=ARH-4;av.back=true;av.target={x:RW/2,y:ARH-30};lastPres='';camR=-1;setPrompt(null);try{Sfx.door(.4);}catch(e){}}
 function arcadePointer(lx,ly){
   for(const o of AOBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
-    if(o.k==='sofa'&&aSeat!==null||o.k==='dance'&&aDance){o.act();return;}   // the same thing again: get up, stop dancing
+    if(o.k==='sofa'&&aSeat!==null){o.act();return;}   // the sofa again: get up
     aLeave();aGo(o.x,o.y,o.act);return;}}
   aLeave();aGo(clamp(lx,9,RW-9),clamp(ly,86,ARH-4));
 }
-/* ---------- the sofa, the dance machine and the pinball machines ---------- */
-let aSeat=null,aDance=false;
-function aLeave(){if(aSeat!==null)aStand();if(aDance)aDanceStop();if(inBooth)leaveBooth();}
+/* ---------- the sofa and the pinball machines ---------- */
+let aSeat=null;
+function aLeave(){if(aSeat!==null)aStand();if(inBooth)leaveBooth();}
 function aSeatsTaken(){const s=new Set();livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===2&&p.as)s.add(p.as-1);});return s;}
 function aSit(){
   const tk=aSeatsTaken(),free=[0,1,2].filter(i=>!tk.has(i)).sort((a,b)=>Math.abs(AR_SEATS[a][0]-av.x)-Math.abs(AR_SEATS[b][0]-av.x));
@@ -4282,12 +4286,6 @@ function aSit(){
   aGo(AR_SEATS[i][0],AR_SOFA.y+9,()=>{if(aSeatsTaken().has(i))return;aSeat=i;av.x=AR_SEATS[i][0];av.y=AR_SEATS[i][1];av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});
 }
 function aStand(){if(aSeat===null)return;av.x=AR_SEATS[aSeat][0];av.y=AR_SOFA.y+9;aSeat=null;lastPres='';}
-function aDanceGo(){aGo(AR_DANCE.x,AR_PAD_Y,()=>{aDance=true;av.x=AR_DANCE.x;av.y=AR_PAD_Y;av.target=null;av.moving=false;av.back=false;lastPres='';try{Sfx.hop();}catch(e){}});}
-function aDanceStop(){if(!aDance)return;aDance=false;lastPres='';}
-// a dancer: a little hop on every beat, turning left, front, right, front
-function drawDancer(x,y,look,t,blink){const b=Math.floor(t*4),ph=b%4,up=b%2?2:0;
-  if(ph===1)drawAvatar(g,x,y-up,look,{side:true,dir:1,frame:1,t,blink});else if(ph===3)drawAvatar(g,x,y-up,look,{side:true,dir:-1,frame:2,t,blink});
-  else drawAvatar(g,x,y-up,look,{frame:ph?2:1,t,blink});}
 // pinball: tap it and a ball runs for a few seconds, the bumpers light up and ring
 const pin=AR_PIN.map(()=>({on:0,x:0,y:0,vx:0,vy:0,hit:[0,0,0],sc:0}));
 const PIN_B=[[-4,-27],[3,-25],[-1,-21]];
@@ -4334,7 +4332,7 @@ function drawVend(t){const {x,y}=AR_VEND;
 }
 function arcadeUpdate(dt,t){
   clawTick(dt);pinTick(dt);
-  if((aSeat!==null||aDance||inBooth)&&(av.moving||av.target))aLeave();
+  if((aSeat!==null||inBooth)&&(av.moving||av.target))aLeave();
   if(av.y>ARH+1){aLeave();exitHouse();return;}
   houseNear=null;let bd=1e9;
   for(const o of AOBJ){const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<24&&d<bd){bd=d;houseNear=o;}}
@@ -4564,24 +4562,6 @@ function drawArcPlant(x,y,t){
   X.globalAlpha=.3;ell(x,y+1,7,2,'#1d1a22');X.globalAlpha=1;R(x-5,y-8,10,8,'#221a42');R(x-5,y-8,10,2,'#6a3aa0');
   const sw=Math.round(Math.sin(t*.8+x)*.6);[[-5,-17,'#2f7a3a'],[1,-20,'#3c8a3a'],[-2,-24,'#4f9e43'],[3,-14,'#2f7a3a'],[-7,-12,'#3c8a3a']].forEach(([a,b,c])=>{R(x+a+sw,y+b,6,4,c);R(x+a+1+sw,y+b+1,4,1,mix(c,'#ffffff',.25));});
   R(x,y-14,1,6,'#1f5a2e');}
-// the dance machine: a cabinet with speakers and arrows scrolling up its screen, the pad in front lights up under a dancer
-function drawDancePad(t,on){const {x,y}=AR_DANCE,b=Math.floor(t*4)%4,lit=['u','r','d','l'][b];
-  X.globalCompositeOperation='lighter';X.globalAlpha=on?.18:.08;ell(x,y+13,24,9,'#ff5fa8');X.globalCompositeOperation='source-over';X.globalAlpha=1;
-  R(x-20,y+1,40,24,'#1d1924');R(x-19,y+2,38,22,'#6a3aa0');R(x-19,y+2,38,1,'#7a90c2');R(x-19,y+23,38,1,'#17132e');
-  const arrow=(ax,ay,d,c)=>{const pts={u:[[2,0],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2],[4,2],[1,3],[2,3],[3,3]],d:[[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1],[1,2],[2,2],[3,2],[2,3]],
-    l:[[0,2],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3]],r:[[3,2],[2,1],[2,2],[2,3],[1,0],[1,1],[1,2],[1,3],[1,4],[0,1],[0,2],[0,3]]}[d];
-    R(ax-3,ay-3,7,7,'#17132e');pts.forEach(([a,c2])=>R(ax-2+a,ay-2+c2,1,1,c));};
-  [['u',x,y+7],['d',x,y+19],['l',x-10,y+13],['r',x+10,y+13]].forEach(([d,ax,ay])=>arrow(ax,ay,d,on&&d===lit?'#ffffff':['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][['u','r','d','l'].indexOf(d)]));
-  R(x-3,y+10,7,7,'#221a42');}
-function drawDanceCab(t,on,live){const {x,y}=AR_DANCE;
-  glow(x,y-2,22,4,'#ff5fa8');
-  R(x-20,y-32,40,32,'#1d1924');R(x-19,y-31,38,31,'#221a42');R(x-19,y-31,38,3,'#ff5fa8');R(x-19,y-31,38,1,'#eba3bb');
-  [-1,1].forEach(sd=>{const sx=sd<0?x-18:x+12;R(sx,y-26,6,20,'#17132e');const pump=on&&Math.floor(t*8)%2?1:0;disc(sx+3,y-21,2+pump,'#6a3aa0');disc(sx+3,y-12,2+pump,'#6a3aa0');R(sx+3,y-21,1,1,'#7a90c2');R(sx+3,y-12,1,1,'#7a90c2');});
-  R(x-11,y-26,22,18,'#17132e');const sp=on?14:5;
-  for(let k=0;k<4;k++){const ly=y-9-Math.floor((t*sp+k*4.5)%17);R(x-9+k*5,ly,3,2,['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][k]);}
-  R(x-10,y-24,20,1,'#7a90c2');X.globalAlpha=.12;for(let yy=y-25;yy<y-8;yy+=2)R(x-11,yy,22,1,'#1d1a22');X.globalAlpha=1;
-  R(x-14,y-38,28,7,'#1d1924');for(let k=0;k<6;k++)R(x-12+k*4,y-36,3,3,(Math.floor(t*(on?8:3))+k)%3?['#ff5fa8','#ffd23f','#52a3b4'][k%3]:'#221a42');
-  R(x-19,y-4,38,3,'#17132e');liveDot(x+16,y-30,t,live);}
 function renderArcade(t){arT=t;
   const inA=livePeers().filter(p=>p.scene==='house'&&p.hr===2),seatOf=p=>p.as?AR_SEATS[p.as-1]:null;
   setTimeout(()=>placeTags(inA.filter(p=>!p.bo).map(p=>p.as?Object.assign({},p,{x:seatOf(p)[0],y:seatOf(p)[1]}):p),(x,y)=>[(RX+x)*S,(RY+y)*S]),0);
@@ -4598,31 +4578,27 @@ function renderArcade(t){arT=t;
     const EXT=['###.#.#.###.###','#...#.#..#...#.','##...#...#...#.','#...#.#..#...#.','###.#.#.###..#.'];
     EXT.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(ex+2+i,ey+1+j,1,1,'#8fd17c');}));
     X.globalCompositeOperation='lighter';X.globalAlpha=.18;R(ex-1,ey-1,21,9,'#8fd17c');X.globalCompositeOperation='source-over';X.globalAlpha=1;}
-  const danceOn=aDance||inA.some(p=>p.dn);
-  drawDancePad(t,danceOn);
   const blink=(t%4)<.12,list=[
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
     ...AR_PIN.map((p,i)=>({y:p.y,d:()=>drawPinball(i,t,false)})),{y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
-    {y:AR_DANCE.y,d:()=>drawDanceCab(t,danceOn,false)},...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
+    ...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
     {y:BOOTH.y,d:()=>drawBooth(t,inA.filter(p=>p.bo).length+(inBooth?1:0))},
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});
   if(inBooth){}   // in the photo booth: behind the curtain, only the shoes show
   else if(aSeat!==null)list.push(sitter(aSeat,me().look,blink));
-  else if(aDance)list.push({y:av.y,d:()=>drawDancer(av.x,av.y,me().look,t,blink)});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
   inA.forEach(p=>{const bl=((t+p.x)%4)<.12;if(p.bo)return;
     if(p.as&&p.as-1!==aSeat)list.push(sitter(p.as-1,p.look,bl));
-    else if(p.dn)list.push({y:p.y,d:()=>drawDancer(p.x,p.y,p.look,t+.13,bl)});
     else if(!p.as)list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8+p.x)%4]):0,back:p.back,blink:bl,t})});});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(houseHover&&houseHover.hl&&AOBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
   g.restore();
 }
-window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,dance:aDance,pin:pin.map(p=>p.on>0)}:null;   // automated checks
+window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round(av.y),cabs:[...AR_M.map(m=>m.k),'two'],seat:aSeat,pin:pin.map(p=>p.on>0)}:null;   // automated checks
 window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};   // tests: stand somewhere in the hall (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
-window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,208],two:[108,30],sofa:[36,332],dance:[AR_DANCE.x,264],pin0:[22,264],pin1:[50,264],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,224],two:[108,30],sofa:[36,332],pin0:[22,284],pin1:[50,284],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
 /* ================= the treehouse: a little room up in the tree (hroom 3, Sisi, 3 Dec 2026) =================
    Warm planks, a big round window (the real sky at night: tap it for the stars), fairy lights, a mattress to lie down
    on, a shelf with a jar of fireflies (let them out, they come back), a rug, a beanbag. The trapdoor in the floor leads
@@ -9191,7 +9167,7 @@ function myVel(now){const x=av.x,y=av.y-(av.kh||0);if(velPX===null||now-velT>250
 function sendPresence(now){
   myVel(now);
   if(!room||now-lastPresT<60) return;
-  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,fg:scene==='garden'&&fling?[fling.n,Math.round(fling.fx),Math.round(fling.fy),Math.round(fling.tx),Math.round(fling.ty),fling.dir]:0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,cs:scene==='house'&&hroom===5&&cSeat!==null?cSeat+1:0,dn:scene==='house'&&hroom===2&&aDance?1:0,bo:scene==='house'&&hroom===2&&inBooth?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0,vn:scene==='house'&&hroom===4&&wdSw&&wdSw.ph!=='reach'?1:0};
+  const st={g:gardenKey(),u:myId||null,sw:av.swim||av.jump?1:0,say:(mySay&&mySay.until>performance.now())?{n:mySay.n,t:mySay.t}:null,ty:(document.activeElement===chatIn&&chatIn.value.trim()&&now-typingAt<5000)?1:0,x:Math.round(av.x*2)/2,y:Math.round((av.y-(av.kh||0))*2)/2,vx:Math.round(velX),vy:Math.round(velY),act:myAct,al:riding?1:0,pl:passOf||0,sl:slide?(slide.ph==='climb'?1:2):0,sg:mySeat===null?null:{s:mySeat,a:Math.round(swA*100)/100},ws:wsSeat===null||scene!=='garden'?null:[wsSeat,wsN,wsDown],s:scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g',gl:scene==='group'&&grpMe()?grpMe().log.length:0,gr:scene==='thought'&&gxR==='out'?1:0,b:av.back?1:0,m:av.moving?1:0,r:av.run&&av.moving?1:0,n:(me().name||'Friend').slice(0,14),l:me().look,w:av.water>0?1:0,nap:napping&&scene==='house'?1:0,dk:deskSit&&scene==='house'?1:0,fl:scene==='garden'?myFl():0,fg:scene==='garden'&&fling?[fling.n,Math.round(fling.fx),Math.round(fling.fy),Math.round(fling.tx),Math.round(fling.ty),fling.dir]:0,cr:drive&&scene==='garden'?carDir()+1:0,hr:scene==='house'?hroom:0,ks:scene==='house'&&hroom===1&&kSeat!==null?kSeat+1:0,as:scene==='house'&&hroom===2&&aSeat!==null?aSeat+1:0,cs:scene==='house'&&hroom===5&&cSeat!==null?cSeat+1:0,dn:0,bo:scene==='house'&&hroom===2&&inBooth?1:0,bb:gun&&scene==='garden'?1+gunBursts%9:0,cf:fireSeat!==null&&scene==='garden'?[fireSeat,mallowStage()+1]:null,hm:hamOn&&scene==='garden'?1:0,ic:ice&&scene==='garden'?[ice.f,ice.s]:null,tn:tLie&&scene==='house'&&hroom===3?1:0,vn:scene==='house'&&hroom===4&&wdSw&&wdSw.ph!=='reach'?1:0};
   {const r=foRun();st.fo=r?[r.end,r.d,r.end?0:Math.round(r.left),r.up?1:0]:null;} // the focus timer: only times, never what you work on
   st.il=scene==='island'?isleMine.length:null;
   st.fi=fishPresence()||null;
@@ -21285,7 +21261,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 #gMsg{margin-bottom:12px}#gMsg .gmail{margin:2px 0 10px}#gCode,#gForm{gap:10px}
 .glinks{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-top:4px}.glinks a{font-size:13px;margin:0;text-align:center}.acct{margin-top:16px;padding-top:12px;border-top:2px solid rgba(42,36,48,.15);font-size:13px;line-height:1.4}#help .pfoot{align-items:flex-end;flex-wrap:wrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797119601"></script>
+<script src="config.js?v=1797146483"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21450,7 +21426,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '13.12. 00:53';
+  const BUILD = '13.12. 08:21';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22293,7 +22269,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 00:53';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 13.12. 08:21';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
