@@ -62,11 +62,11 @@ function drawBGIn(){
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
    only two wide paths, the spine and the cottage path; each is a polyline */
-  {w:16,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
-  {w:14,p:[[61,163],[61,258],[84,258]]},                           /* the cottage door straight down, then across to the square */
+  {w:16,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:14,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
-const GD_SQ={rx:40,ry:17,dy:4};                                    /* the cobbled square round the fountain */
+const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
 let gdMaskC=null;
 function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Array(MW*MH);
   const put=(x,y)=>{if(x>=0&&y>=0&&x<MW&&y<MH)m[y*MW+x]=1;};
@@ -74,7 +74,7 @@ function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Ar
     for(let n=0;n+1<p.length;n++)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[n][0]+(p[n+1][0]-p[n][0])*t,p[n][1]+(p[n+1][1]-p[n][1])*t]);}
     pts.forEach(([px,py])=>{for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}});});
   {const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
-  {const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
+  if(GD_SQ.on){const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
   /* closing: grow by 3, shrink by 3, so every join gets a rounded fillet and nothing is a sharp notch */
   const K=3,off=[];for(let y=-K;y<=K;y++)for(let x=-K;x<=K;x++)if(x*x+y*y<=K*K+1)off.push([x,y]);
   const morph=(src,grow)=>{const o=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let v=grow?0:1;
@@ -86,7 +86,7 @@ function gdFlowers(x,y,rr,win,cs){const r=rng(x*31+y*7);cs=win?['#ffffff','#ffff
     R(fx,fy+1,1,1,'#3c8a3a');R(fx-1,fy,3,1,c);R(fx,fy-1,1,3,c);R(fx,fy,1,1,win&&c==='#e2483c'?'#e2483c':'#ffd23f');}}
 function gdOnPath(x,y,pad){const m=gdMask(),MW=CW;for(let dy=-pad;dy<=pad;dy++)for(let dx=-pad;dx<=pad;dx++){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<MW&&Y2<WORLD_H&&m[Y2*MW+X2])return true;}return false;}
 function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
-  const sq=(x,y)=>{const dx=(x-FOUNT.x)/GD_SQ.rx,dy=(y-FOUNT.y-GD_SQ.dy)/GD_SQ.ry;return dx*dx+dy*dy<=1;};
+  const sq=(x,y)=>{if(!GD_SQ.on)return false;const dx=(x-FOUNT.x)/GD_SQ.rx,dy=(y-FOUNT.y-GD_SQ.dy)/GD_SQ.ry;return dx*dx+dy*dy<=1;};
   /* soft edges (Sisi, 14 Dec 2026, like the new beds): the lawn bites into the path edge in small clumps, so the rim wanders
      a little instead of running dead straight; only for drawing, walking and planting still use gdMask() */
   const m=new Uint8Array(m0),in0=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m0[y*MW+x];
@@ -107,11 +107,10 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   for(let y=2;y<MH-2;y+=3)for(let x=2;x<MW-3;x++){if(at(x,y)||sq(x,y)||!(at(x+1,y)||at(x-1,y)||at(x,y+1)))continue;
     if(((x*53+y*29)%7)!==0)continue;const c=(x+y)%2?'#6bb35c':'#8fd17c';R(o+x,q+y,1,2,c);R(o+x+2,q+y,1,2,c);R(o+x+1,q+y+1,1,1,c);}
   /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
-  {const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
+  if(GD_SQ.on){const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
     for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
       R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
-  /* the sandpit with a log rim under the seesaw, laid over the path's end */
-  {const cx=o+WS.x,cy=q+WS.y+2;ell(cx,cy+1,38,12,'#8a5a36');ell(cx,cy,38,11,'#c99b5c');ell(cx,cy,35,9,'#d9c4a3');ell(cx-3,cy-2,24,5,'#f6ead2');ell(cx+2,cy+3,26,4,'#dab78c');}
+  /* no sandpit under the seesaw any more (Sisi, 14 Dec 2026): it stands on the lawn */
   /* bushes where areas meet; none lands on a path; no loose flowers (Sisi, 14 Dec 2026) */
   [[8,296,7],[16,306,5],[232,286,6],[226,296,4],[12,414,6],[22,420,4],[30,424,3],[228,410,6],[218,418,4],[210,423,3],[100,174,4],[30,520,6],[22,530,4],[24,612,6],[34,620,4],[210,614,5],[150,292,4],[158,296,3],[90,292,4],[82,296,3]].forEach(([x,y,rr])=>{if(!gdOnPath(x,y,rr+1))gdBush(o+x,q+y,rr,win);});
 }
