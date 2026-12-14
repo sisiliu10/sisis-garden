@@ -109,6 +109,8 @@ login: Supabase. Email: Resend.
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
   Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
+- Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`), no door into the
+  cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything

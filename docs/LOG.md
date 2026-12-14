@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 20:30: Sisi's evening round (alpaca, farm, crate, mailbox; live)
+- Alpaca stood on the farm sign by the fountain: the signs (`FARM_SIGNS`) are drawn in depth order now (`farmSignDraw`, not baked into the ground), their posts block, the alpaca keeps a body width away (`farmSignNear`), home 176,244.
+- Farm: a red barn (`farmBarn`, 3/4 view like the cottage, gambrel shingle roof, snow in winter) instead of the scaled second cottage ("same house twice makes no sense"); no door into the cottage from the farm, Home always comes out of the cottage door. Only one alpaca (the farm's second one is gone: "nur oben").
+- Crops in the beds at game pixel size: ripe = the catalogue sticker `VEG_STK` on a soil mound (`vgStkDraw`), sprout/young at 1x; empty plots a raked row, not a dark hole. The old 1.5-2.5x scaling broke "never two pixel sizes".
+- Crate card: a sticker shelf like the seed catalogue (`.vegl.pantry`, count tag `.vgcnt`, tap sells that kind, "Sell everything").
+- Light: Sisi tried smaller pools and said "before looked better": the farm keeps its warm lantern glows (07-world list), only the two old farm-house glows that stained the barn are gone.
+- Mailbox: letters as pixel envelopes (`mailEnvCanvas`): wax seal when new, open with the letter peeking when read, a stamp of who wrote (animal, sun = week, sprout = welcome). New shots: farm-night, mailbox.
+- Still failing on main before this session (stale tests after the farm rebuild): first visit, visitor read-only, first round, veg (visitor), garden level, visitors (mailbox tap).
+
 ## 14 Dec 2026, 19:35: farm like Sisi's reference, no tab bar (not pushed yet: waiting for Sisi's OK)
 - Tab bar (Farm/Garden/Meadow/Home/Village) gone (Sisi: "do what u think is good looking and improves user flow"): swipe to look around, walk; Map -> Garden returns to the part you left (`lastOutdoor`). HUD back on the bottom row.
 - Farm look from her reference picture: raised beds (one soil body, lit rim, furrows, front face; no tile seams), soft sand paths with grass nibbling the edges, the fenced yard a shade lighter, props in the margins (crates, barrel, watering can; decoration only), fewer loose daisies.
