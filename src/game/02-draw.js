@@ -59,11 +59,21 @@ function drawBGIn(){
    (the union is closed by 3 px, so every fork gets a fillet), a clean 1 px rim and a quiet dirt texture on a fixed
    grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
    of the ragged yard. Drawn once into the background, never blocks walking. */
-const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
-   only two wide paths, the spine and the cottage path; each is a polyline */
-  /* no long spine down the garden any more (Sisi, 14 Dec 2026: "this long line looks ugly") */
-  /* no path from the cottage either (Sisi, 14 Dec 2026: "looks unnatural"): stepping stones instead, see gdGround */
+/* the paths as they were at the start of 14 Dec 2026 (Sisi: "so wie ganz am Anfang"): thin sand paths drawn along soft
+   curves (gdCurve), without the branches to things that moved or went (slide, sandpit, order board). GD_PATHS is only the
+   mask that keeps sown plants off them; GD_OLD is what is drawn */
+const GD_OLD=[
+  {w:3,p:[[60,160],[62,182],[72,208],[86,236],[100,256]]},              /* cottage door to the fountain */
+  {w:4,p:[[120,272],[115,302],[112,332],[116,362],[121,398],[120,428],[120,452]]},   /* the fountain through the play lawn */
+  {w:4,p:[[120,446],[117,478],[121,516],[118,556],[121,596],[120,630]]},              /* down to the jetty */
+  {w:2,p:[[116,370],[132,375],[146,374]]},                               /* to the pool deck */
+  {w:2,p:[[120,552],[134,559],[142,560]]},                               /* to the crate */
+  {w:2,p:[[119,572],[106,575],[100,571]]},                               /* to the washing line */
 ];
+const GD_PATHS=GD_OLD.map(P=>({w:P.w*2+3,p:P.p}));
+function gdCurve(pts,f){for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[Math.min(pts.length-1,i+2)],n=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*2);
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,q=j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3);f(Math.round(q(0)),Math.round(q(1)));}}
+  const e=pts[pts.length-1];f(e[0],e[1]);}
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5,on:0};   /* off (Sisi, 14 Dec 2026): the crate stands on the lawn */                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
 let gdMaskC=null;
@@ -92,19 +102,15 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
     if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
   const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
-  /* the paths (Sisi, 14 Dec 2026: "minimal cozy pixel game"): one flat warm sand, a lit top edge and a shaded lower
-     edge, nothing else */
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;let c='#dab78c';
-    if(!at(x,y+1))c='#c69f72';else if(!at(x,y-1))c='#e6cfa6';
-    X.fillStyle=c;X.fillRect(o+x,q+y,1,1);}
+  /* the paths, drawn as at the start of the day: every edge first, then every fill, so the joins melt into each other */
+  {const r=rng(91);GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w+1,'#c4a978')));
+    GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w,'#d8c08f')));
+    GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>{if(r()<.07)R(o+x+Math.round((r()-.5)*P.w*1.6),q+y,2,1,'#bfa577');else if(r()<.04)R(o+x+Math.round((r()-.5)*P.w*1.4),q+y,1,1,'#e9dcc4');}));}
   /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
   if(GD_SQ.on){const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
     for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
       R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
   /* no sandpit under the seesaw any more (Sisi, 14 Dec 2026): it stands on the lawn */
-  /* stepping stones from the cottage door to the fountain: flat sandstones, each a little different, lit top, shaded foot */
-  [[60,168],[63,180],[68,192],[74,204],[81,215],[89,226],[96,236]].forEach(([x,y],i)=>{const w=i%2?6:7,h=4,X0=o+x-(w>>1),Y0=q+y;
-    R(X0+1,Y0+h,w-2,1,'#5f9a50');R(X0+1,Y0,w-2,h,'#c69f72');R(X0,Y0+1,w,h-2,'#c69f72');R(X0+1,Y0,w-2,h-1,'#dab78c');R(X0,Y0+1,w,h-3,'#dab78c');R(X0+1,Y0,w-3,1,'#e6cfa6');});
   /* no loose bushes or flowers on the lawn (Sisi, 14 Dec 2026: "keine unnötigen Büsche") */
 }
 let clouds=[];
