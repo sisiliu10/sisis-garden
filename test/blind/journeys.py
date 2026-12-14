@@ -585,7 +585,7 @@ def seesaw(pw, chk, device):
         chk("a tap on the seesaw pushes off: the end goes up", a0 is not None and a1 is not None and abs(a1 - a0) > .1, f"{a0} -> {a1}")
         pg.wait_for_timeout(1500)
         chk("alone, the end comes down again", abs(pg.evaluate("()=>window.__ws().a") - a0) < .05)
-        c.point(*tuple(pg.evaluate("()=>window.__garden(112,378)"))); pg.wait_for_timeout(800)
+        c.point(*tuple(pg.evaluate("()=>window.__garden(130,414)"))); pg.wait_for_timeout(800)
         chk("a tap on the grass gets you off", pg.evaluate("()=>window.__ws()") is None)
     finally:
         c.close()

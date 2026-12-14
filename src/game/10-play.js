@@ -250,7 +250,7 @@ function updateAlpaca(dt){
 }
 
 /* ================= slide ================= */
-const SL={x:196,y:172};
+const SL={x:192,y:338};   /* with the playground by the pool since 14 Dec 2026 (was up by the cottage) */
 let slide=null,pendSlide=false;
 const slBase=()=>[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}
@@ -286,7 +286,7 @@ function drawSlide(t){
 // One seat at each end. Whoever's end is on the ground pushes off (tap the seesaw, or space) and the other end comes
 // down, so two people take turns. Alone you just bounce up and land again. Nobody owns the plank: everyone runs the
 // same little simulation from the riders' pushes, which travel in presence as ws:[seat, pushes, end that is down].
-const WS={x:56,y:388,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
+const WS={x:92,y:386,h:9,L:30,seat:24};        // ground under the pivot, pivot height, half the plank, where the seats are
 const WS_MAX=Math.asin(WS.h/WS.L);              // tilt at which an end touches the grass
 let wsTaps=[],wsSeat=null,pendWs=null,wsN=0,wsA=-WS_MAX,wsV=0,wsDown=0,wsSeen={},wsDiffT=0,wsKey='';
 const wsSide=i=>i?1:-1;                          // seat 0 is the left end (down = negative tilt), seat 1 the right
