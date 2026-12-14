@@ -4,6 +4,7 @@ let browseY=null, travelTouch=null, lastOutdoor='farm';
 function outdoorArea(y){return y>700?'farm':y>333?'meadow':'garden';}
 function travelKey(){return 'garden-area:'+(myId||'local');}
 function returnOutdoors(){
+  if(visiting){focusArea('garden');return;}   /* a visit opens at the host's cottage and title: you see whose garden it is */
   let key=lastOutdoor;
   if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
   focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
@@ -14,8 +15,7 @@ function focusArea(key){
   av.x=x;av.y=y;av.back=false;av.target=null;av.water=0;
   camXf=Math.max(0,(CW-W)/2);camR=-1;
   camY=key==='garden'?0:clamp(y+OY-H*(key==='farm'?.47:.42),0,Math.max(0,TH-H));
-  lastOutdoor=key;
-  if(!visiting)try{localStorage.setItem(travelKey(),key);}catch(e){}
+  if(!visiting){lastOutdoor=key;try{localStorage.setItem(travelKey(),key);}catch(e){}}   /* a visit never moves where you come home to */
 }
 function travelTo(key){
   if(voy||tapBusy()||av.jump||av.hop||knock||arr||moving)return;
@@ -74,3 +74,4 @@ cvs.addEventListener('pointerup',e=>{
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
+window.__area=k=>focusArea(k);   /* the tests: look at farm, meadow or garden (the cottage) */

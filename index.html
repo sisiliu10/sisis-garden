@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7776],["07-thought.js",7986],["07-thought2.js",8505],["07-voyage.js",8854],["07-group.js",8900],["08-garden.js",9075],["08-friendbook.js",9719],["08-ideas.js",9987],["09-cuelume.js",10076],["09-sound.js",12128],["10-play.js",12375],["10-fish.js",12858],["10-dogsheet.js",13263],["10-shiba.js",13265],["10-coins.js",13324],["10-potion.js",13690],["10-car.js",13962],["10-toys.js",14102],["10-zoo.js",14281],["10-whimsy.js",14677],["10-veg.js",15033],["10-travel.js",15842],["10-flora.js",15918],["10-lawn.js",16018],["10-folk.js",16164],["10-town.js",16205],["10-cave.js",16318],["10-arcade.js",16516],["10-crush.js",16737],["10-twofold.js",16941],["10-claw.js",17257],["10-booth.js",17442],["10-coop.js",17589],["10-egg.js",18030],["11-sfx.js",18142],["12-compost-chat.js",18385],["12-safety.js",18547],["12-pinboard.js",18641],["12-records.js",18720],["12-polish.js",18764],["12-juice.js",18891],["12-portal.js",19082],["12-first.js",19171],["13-loop.js",19289]],"gl":3,"b":22203};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7776],["07-thought.js",7986],["07-thought2.js",8505],["07-voyage.js",8854],["07-group.js",8900],["08-garden.js",9075],["08-friendbook.js",9719],["08-ideas.js",9987],["09-cuelume.js",10076],["09-sound.js",12128],["10-play.js",12375],["10-fish.js",12858],["10-dogsheet.js",13263],["10-shiba.js",13265],["10-coins.js",13324],["10-potion.js",13690],["10-car.js",13962],["10-toys.js",14102],["10-zoo.js",14281],["10-whimsy.js",14677],["10-veg.js",15033],["10-travel.js",15843],["10-flora.js",15920],["10-lawn.js",16020],["10-folk.js",16166],["10-town.js",16207],["10-cave.js",16320],["10-arcade.js",16518],["10-crush.js",16739],["10-twofold.js",16943],["10-claw.js",17259],["10-booth.js",17444],["10-coop.js",17591],["10-egg.js",18032],["11-sfx.js",18144],["12-compost-chat.js",18387],["12-safety.js",18549],["12-pinboard.js",18643],["12-records.js",18722],["12-polish.js",18766],["12-juice.js",18893],["12-portal.js",19084],["12-first.js",19173],["13-loop.js",19291]],"gl":3,"b":22205};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797276183',
+      release: 'garden@1797276775',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797276183'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797276775'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12061,10 +12061,10 @@ const bJump=document.getElementById('bJump');
 // the "Skills ↓" button is gone (Sisi, 6 Dec 2026: the game is no longer mainly a habit tracker); you walk down instead.
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
-window.__toLower=()=>bJump.onclick();
+window.__toLower=()=>{av.target=null;av.x=120;av.y=464;av.back=false;camY=clamp(av.y+OY-H*.4,0,Math.max(0,TH-H));camR=-1;};   /* the lower garden: pool, seesaw, pond (the farm: __area('farm')) */
 // for the tests since the projects left the screen (11 Dec 2026): what the saved garden here holds, and a save like any change makes
 window.__homeCodes=()=>(home&&home.projects||[]).map(p=>p.code).join();window.__saveNow=()=>{if(home){home.saved=Date.now();persist();}};
-bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?464:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
+bJump.onclick=()=>focusArea(camR<=(TH-H)/2?'farm':'garden');   /* down to the farm, or back up to the cottage */
 function enterGarden(){
   slide=null;pendSlide=false;
   riding=false;pendRide=false;
@@ -18100,8 +18100,9 @@ vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e
 /* sowing a whole bed at once (Sisi, 13 Dec 2026: "more logical and fun"): with more than one empty plot the menu asks
    "This plot" or "Every empty plot" (remembered on this device); every empty plot sows the nearest first, as many as you
    can pay for. No order tags on the seeds (Sisi, 14 Dec 2026). */
-let vgAll=(()=>{try{return localStorage.getItem('garden-sowall')!=='0';}catch(e){return true;}})();
-function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
+/* one plot unless you pick the whole bed, and never more than that bed (Sisi, 14 Dec 2026: sowing filled every bed) */
+let vgAll=(()=>{try{return localStorage.getItem('garden-sowbed')==='1';}catch(e){return false;}})();
+function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgBedOf(j)===vgBedOf(i)&&vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
 function vgSowMany(i,k){const js=vgAll&&!frOn()?vgEmpty(i):[i];let n=0;for(const j of js){if(!vgPlant(j,k))break;n++;}
   if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgTime(vegBy(k).ms));return n>0;}
 function openVegSeeds(i){
@@ -18112,8 +18113,8 @@ function openVegSeeds(i){
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}
   if(many){const sw=document.createElement('div');sw.className='vgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Where to sow');
-    [['one','This plot'],['all','All '+empty.length+' empty']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
-      b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowall',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
+    [['one','This plot'],['all','Whole bed ('+empty.length+')']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
+      b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowbed',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
     box.appendChild(sw);}
   /* seed packets on a shelf (Sisi, 13 Dec 2026: "not a long list, whimsical, cozy"): each a little paper packet with a tear
      line on top, a window in its vegetable's colour with the picture, the name, how long it grows and what it costs */
@@ -18209,6 +18210,7 @@ let browseY=null, travelTouch=null, lastOutdoor='farm';
 function outdoorArea(y){return y>700?'farm':y>333?'meadow':'garden';}
 function travelKey(){return 'garden-area:'+(myId||'local');}
 function returnOutdoors(){
+  if(visiting){focusArea('garden');return;}   /* a visit opens at the host's cottage and title: you see whose garden it is */
   let key=lastOutdoor;
   if(!visiting)try{key=localStorage.getItem(travelKey())||key;}catch(e){}
   focusArea(Object.hasOwn(outdoorStops,key)?key:'farm');
@@ -18219,8 +18221,7 @@ function focusArea(key){
   av.x=x;av.y=y;av.back=false;av.target=null;av.water=0;
   camXf=Math.max(0,(CW-W)/2);camR=-1;
   camY=key==='garden'?0:clamp(y+OY-H*(key==='farm'?.47:.42),0,Math.max(0,TH-H));
-  lastOutdoor=key;
-  if(!visiting)try{localStorage.setItem(travelKey(),key);}catch(e){}
+  if(!visiting){lastOutdoor=key;try{localStorage.setItem(travelKey(),key);}catch(e){}}   /* a visit never moves where you come home to */
 }
 function travelTo(key){
   if(voy||tapBusy()||av.jump||av.hop||knock||arr||moving)return;
@@ -18279,6 +18280,7 @@ cvs.addEventListener('pointerup',e=>{
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
+window.__area=k=>focusArea(k);   /* the tests: look at farm, meadow or garden (the cottage) */
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
    "The project tracking idea should go everywhere, but I still want to sow single plants and watch them grow." No names,
    no progress you set, no notes, no skills: you pick a seed, it goes into the lawn where you stand (the free spot nearest to
@@ -22198,7 +22200,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797276183"></script>
+<script src="config.js?v=1797276775"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22366,7 +22368,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 20:23';
+  const BUILD = '14.12. 20:32';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23213,7 +23215,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:23';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:32';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

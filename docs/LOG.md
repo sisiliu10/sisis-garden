@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 20:20: all tests green again, sowing one plot (live)
+- Full suite ALL PASS (97 journeys). The failures since the farm update (04f0d3f) came from home opening on the farm: tests that expected the cottage area now say where they look (`__area('garden'|'farm'|'meadow')`, new hook), check the title by `#tName` instead of on-screen text, and expect 36 plots (6 beds). `__toLower` goes to the lower garden again (y 464).
+- Visits open at the host's cottage and title ("you are visiting"); a visit never changes where you come home to (`lastOutdoor` only for your own garden).
+- Sowing (Sisi: "macht kein Sinn, dass alle Beete voll sind"): one plot by default; the other choice is "Whole bed (n)" and only fills that bed (`vgEmpty` per bed, new key `garden-sowbed`, the old `garden-sowall` is ignored).
+
 ## 14 Dec 2026, 20:30: Sisi's evening round (alpaca, farm, crate, mailbox; live)
 - Alpaca stood on the farm sign by the fountain: the signs (`FARM_SIGNS`) are drawn in depth order now (`farmSignDraw`, not baked into the ground), their posts block, the alpaca keeps a body width away (`farmSignNear`), home 176,244.
 - Farm: a red barn (`farmBarn`, 3/4 view like the cottage, gambrel shingle roof, snow in winter) instead of the scaled second cottage ("same house twice makes no sense"); no door into the cottage from the farm, Home always comes out of the cottage door. Only one alpaca (the farm's second one is gone: "nur oben").

@@ -104,6 +104,8 @@ login: Supabase. Email: Resend.
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
+  Sowing: one plot by default, or "Whole bed (n)" for the empty plots of that one bed, never other beds (Sisi, 14 Dec 2026).
+  Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.

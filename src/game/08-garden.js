@@ -623,10 +623,10 @@ const bJump=document.getElementById('bJump');
 // the "Skills ↓" button is gone (Sisi, 6 Dec 2026: the game is no longer mainly a habit tracker); you walk down instead.
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
-window.__toLower=()=>bJump.onclick();
+window.__toLower=()=>{av.target=null;av.x=120;av.y=464;av.back=false;camY=clamp(av.y+OY-H*.4,0,Math.max(0,TH-H));camR=-1;};   /* the lower garden: pool, seesaw, pond (the farm: __area('farm')) */
 // for the tests since the projects left the screen (11 Dec 2026): what the saved garden here holds, and a save like any change makes
 window.__homeCodes=()=>(home&&home.projects||[]).map(p=>p.code).join();window.__saveNow=()=>{if(home){home.saved=Date.now();persist();}};
-bJump.onclick=()=>{const toSkills=camR<=(TH-H)/2;av.target=null;av.x=120;av.y=toSkills?464:216;av.back=false;camY=toSkills?clamp(av.y+OY-H*.4,0,Math.max(0,TH-H)):camFor(av.y);};
+bJump.onclick=()=>focusArea(camR<=(TH-H)/2?'farm':'garden');   /* down to the farm, or back up to the cottage */
 function enterGarden(){
   slide=null;pendSlide=false;
   riding=false;pendRide=false;
