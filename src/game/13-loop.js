@@ -173,6 +173,8 @@ function updateRest(dt,t){
     else if(q.kind==='clip'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=70*dt;}
     else if(q.kind==='heart'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.97;}
     else if(q.kind==='cloth'){q.vy+=170*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}
+    else if(q.kind==='clod'){if(q.y<q.floor){q.vy+=320*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>=q.floor){q.y=q.floor;q.vx=0;q.vy=0;}}}   /* soil thrown up by a pulled crop: it lands and lies there a moment */
+    else if(q.kind==='leaf'){q.vy=Math.min(q.vy+90*dt,22);q.x+=(q.vx+Math.sin(q.age*9)*14)*dt;q.y+=q.vy*dt;if(q.y>=q.floor)q.age=q.life;}
     else if(q.kind==='balloon'){const k=Math.min(1,q.age/q.life);q.x=q.sx+(q.tx-q.sx)*k;q.y=q.sy+(q.ty-q.sy)*k-Math.sin(Math.PI*k)*22;if(k>=1&&!q.done){q.done=1;q.age=q.life;q.onHit&&q.onHit();}}
     else if(q.kind==='smoke'){q.x+=q.vx*dt;q.y+=q.vy*dt;}
     else if(q.kind==='coin'){q.vy+=46*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}
@@ -276,6 +278,8 @@ function render(t){
     else if(q.kind==='spark'){const k=q.age/q.life;if(k<.45){R(x,y-1,1,3,'#fff6b0');R(x-1,y,3,1,'#fff6b0');R(x,y,1,1,'#ffffff');}else if(k<.75)R(x,y,1,1,'#fff6b0');else if(k<.92)R(x,y,1,1,'#f2c94c');}   // shrinks and cools in palette steps
     else if(q.kind==='puff')RD(x,y,2,2,'#e9e2d4',q.age/q.life);
     else if(q.kind==='petal')R(x,y,2,1,'#f9b8cc');
+    else if(q.kind==='clod'){if(q.age/q.life<.8||Math.floor(q.age*20)%2)R(x,y,q.s||1,q.s||1,q.c||'#8a5a36');}
+    else if(q.kind==='leaf'){R(x,y,2,1,'#5c9a3c');R(x,y,1,1,'#84bc52');}
     else if(q.kind==='clip'){const k=Math.max(0,2*(q.age/q.life)-1);RD(x,y,1,2,'#6bb35c',k);RD(x,y,1,1,'#a6dc8f',k);}
     else if(q.kind==='coin'&&(q.age/q.life<.7||Math.floor(q.age*20)%2)){const rx=[2,1,1,1][Math.floor(q.age*14)%4];ell(x,y,rx,2,'#c9962a');if(rx>1)ell(x,y,rx-1,1,'#f2c94c');R(x-1,y-1,1,1,'#fff6c8');g.globalAlpha=1;}
     else if(q.kind==='ring'){const k=q.age/q.life,rx=2+k*q.r,ry=Math.max(1,rx/3);for(let a=0;a<6.283;a+=.3)RD(Math.round(q.x+Math.cos(a)*rx),Math.round(q.y+Math.sin(a)*ry),1,1,'#bfe9ff',k);}

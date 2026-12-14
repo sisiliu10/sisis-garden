@@ -238,6 +238,17 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.5);o.connect(g);g.connect(out);o.start(t);o.stop(t+.55);});
     const n=c.createBufferSource();n.buffer=noiseBuf(c,.5);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const ng=c.createGain();
     ng.gain.setValueAtTime(.0001,t0);ng.gain.linearRampToValueAtTime(v*.5,t0+.1);ng.gain.exponentialRampToValueAtTime(.0003,t0+.5);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t0);n.stop(t0+.5);}
-  return {harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  /* pulling a crop (14 Dec 2026): each tug a little strained squeak and a crumble of soil, higher each time; then the cork-like pop */
+  function tug(n){const c=ready();if(!c)return;const t=c.currentTime+.005,k=n|0;
+    {const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260+k*90,t);o.frequency.exponentialRampToValueAtTime(380+k*140,t+.14);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.2);}
+    {const b=c.createBufferSource();b.buffer=noiseBuf(c,.12);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900+k*300;const g=c.createGain();
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.11);b.connect(lp);lp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.12);}}
+  function pluck(){const c=ready();if(!c)return;const t=c.currentTime+.005;
+    {const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(170,t+.09);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
+    {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
+      g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
+  return {tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
