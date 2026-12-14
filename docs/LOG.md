@@ -5,6 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 23:59: der Laden ist ein Katalog
+- Sisi: "wie bei Panfu so ein furniture Katalog", "mit purchase confirmation", "sticker artiges Design überall", Richtung
+  "Sticker sheet on paper" gewählt. Der Münz-Laden ist jetzt ein Papierbuch: Deckblatt mit Inhalt, zwei Sachen pro Seite
+  als ausgestanzte Sticker, kurzer Name und Preis darunter, Baumhaus und Auto je eine Seite; Handy eine Seite, Computer
+  zwei; blättern über Eselsohren, Wischen, Pfeiltasten. Kaufen: Tipp öffnet eine Karte mit nur "Buy".
+- Sisi: "gucke bei allen Sachen ob die wirklich gut aussehen": neu gezeichnet Flamingo (Wasserring statt Block),
+  Trampolin (ohne Schattenblock), Seifenblasen (Wolke), Laternen (warmes Glas, auch im Garten), Stehlampe (Schirm, auch im
+  Haus), Köder (Wurmdose), Baumhaus (das echte), Lagerfeuer (ohne losen Funken). Neue Journey "catalogue".
+- Offen: neue Möbel fürs Cottage (Sofa, Tisch, Regal)?
+
 ## 14 Dec 2026, 23:55: Garten kompakter (nicht live, wartet auf Sisi)
 - Sisi: "zu weitläufig", gewählt: "Abstände kleiner machen". Hecke bis Steg 116 statt 180 Reihen, Wäscheleine 500, Laternen 470/502/534; Teich, Grill, Eimer, Steg und die ganze Farm 64 Reihen höher (WORLD_H 1046). Reihenfolge und Dinge gleich.
 - Gespeicherte Positionen (verschobene Deko `pl`, wilde Flecken `w`) ohne `ly:1` laufen einmal durch `lay2`; bridge speichert `ly` mit.
