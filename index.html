@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10047],["09-cuelume.js",10136],["09-sound.js",12188],["10-play.js",12436],["10-fish.js",12919],["10-dogsheet.js",13324],["10-shiba.js",13326],["10-coins.js",13385],["10-potion.js",13751],["10-car.js",14023],["10-toys.js",14163],["10-zoo.js",14342],["10-whimsy.js",14738],["10-veg.js",15094],["10-travel.js",15991],["10-flora.js",16068],["10-lawn.js",16173],["03-barn.js",16319],["10-folk.js",16514],["10-town.js",16555],["10-cave.js",16668],["10-arcade.js",16866],["10-crush.js",17087],["10-twofold.js",17291],["10-claw.js",17607],["10-booth.js",17792],["10-coop.js",17939],["10-egg.js",18380],["11-sfx.js",18492],["12-compost-chat.js",18746],["12-safety.js",18908],["12-pinboard.js",19002],["12-records.js",19081],["12-polish.js",19125],["12-juice.js",19306],["12-portal.js",19497],["12-first.js",19586],["13-loop.js",19704]],"gl":3,"b":22647};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10047],["09-cuelume.js",10136],["09-sound.js",12188],["10-play.js",12436],["10-fish.js",12919],["10-dogsheet.js",13324],["10-shiba.js",13326],["10-coins.js",13385],["10-potion.js",13751],["10-car.js",14023],["10-toys.js",14163],["10-zoo.js",14342],["10-whimsy.js",14738],["10-veg.js",15094],["10-travel.js",15987],["10-flora.js",16064],["10-lawn.js",16169],["03-barn.js",16315],["10-folk.js",16510],["10-town.js",16551],["10-cave.js",16664],["10-arcade.js",16862],["10-crush.js",17083],["10-twofold.js",17287],["10-claw.js",17603],["10-booth.js",17788],["10-coop.js",17935],["10-egg.js",18376],["11-sfx.js",18488],["12-compost-chat.js",18742],["12-safety.js",18904],["12-pinboard.js",18998],["12-records.js",19077],["12-polish.js",19121],["12-levels.js",19302],["12-juice.js",19349],["12-portal.js",19540],["12-first.js",19629],["13-loop.js",19747]],"gl":3,"b":22702};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797288336',
+      release: 'garden@1797288799',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288336'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288799'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2040,6 +2040,18 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
    scroll, so the title never floats alone above half-cut stickers */
 .vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
 .vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
+/* level rewards list (12-levels.js) */
+.lvlist{display:flex;flex-direction:column;gap:4px;padding-top:6px!important;max-height:min(56vh,460px);overflow-y:auto;padding:0 4px}
+.lvrow{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;padding:6px 0}
+.lvnum{font-size:30px;line-height:32px;color:#f2a03a;text-align:center;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),3px 3px 0 var(--ink)}
+.lvstk{display:flex;flex-wrap:wrap;gap:4px 10px}
+.lvcell{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lvcell b{font-size:14px;line-height:16px;color:var(--ink);text-align:center}
+.lvcell canvas{image-rendering:pixelated;object-fit:contain}
+.lvrow:not(.got) .lvcell canvas,.lvrow:not(.got) .lvcell .lvimg{filter:grayscale(1);opacity:.55}
+.lvrow:not(.got) .lvnum{color:#d9c4a3}
+.lvrow:not(.got) .lvcell b{color:#9f9ca2}
+.lvrow.nxt .lvnum{color:#ffd23f}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -18202,11 +18214,7 @@ function openVegLevel(){const box=vgM.querySelector('#vegL'),p=vgM.querySelector
   box.textContent='';box.className='vegl lvcard';const L=vgLvMine();
   const hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
   hd.append(pgEl('b','','Level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);
-  /* no sentences (Sisi): two stickers with one word each for what gives levels, then the next seed, grey */
-  const ways=[['carrot','Harvest']];
-  ways.forEach(([k,h])=>{const r=document.createElement('div');r.className='lvway';r.append(vegSticker(k),pgEl('b','',h));box.appendChild(r);});
-  const nx=VEG.find(v=>v.lv===L.l+1);
-  if(nx){const r=document.createElement('div');r.className='lvway lvnext';r.append(vegSticker(nx.k),pgEl('b','','Level '+nx.lv+': '+nx.n));box.appendChild(r);}
+  lvRewardRows(box,L.l);   /* the level rewards list (12-levels.js) */
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);paintVgLv();
   if(l1>l0){const nv=VEG.find(v=>v.lv===l1);vgLevelUp={l:l1,k:nv&&nv.k,t:performance.now()};
@@ -21689,6 +21697,53 @@ function addStickers(){const m=document.getElementById('addM');if(!m)return;
     b.className='acell';b.textContent='';if(a){const i=document.createElement('img');i.src=hudSticker(a[1]);i.alt='';b.appendChild(i);}
     const w=document.createElement('b');w.textContent=word;b.appendChild(w);});}
 {const m=document.getElementById('addM');if(m){addStickers();new MutationObserver(()=>{if(m.classList.contains('show'))addStickers();}).observe(m,{attributes:true,attributeFilter:['class']});}}
+/* ================= level rewards ================= */
+/* Sisi, 14 Dec 2026 ("will in meinem spiel auch so level rewards haben"): every garden level gives something, shown in the
+   level card as a list: the level's number, then a sticker with one word per reward. Reached ones in colour, the rest grey.
+   Seeds come from VEG (lv); the other rewards are here. k = id, n = the one word, a = the drawing (16 x 16, hudSticker). */
+const LV_GIFTS=[
+  {lv:2,k:'scare',n:'Scarecrow',a:P=>{P(7,4,2,12,'#a06c48');P(1,6,14,2,'#a06c48');P(0,6,2,2,'#ffd23f');P(14,6,2,2,'#ffd23f');
+    P(4,6,8,6,'#e8506c');P(6,6,1,6,'#e8506c');P(9,6,1,6,'#e8506c');P(4,9,8,1,'#e8506c');P(5,1,6,5,'#d9c4a3');P(6,3,1,1,'#2a2430');P(9,3,1,1,'#2a2430');
+    P(3,1,10,1,'#f2d16b');P(5,0,6,1,'#f2d16b');}},
+  {lv:3,k:'wave',n:'Wave',a:P=>{P(4,7,8,7,'#eab892');P(4,2,2,6,'#eab892');P(6,1,2,7,'#eab892');P(8,1,2,7,'#eab892');P(10,3,2,5,'#eab892');P(1,8,3,2,'#eab892');P(2,7,2,1,'#eab892');
+    P(5,13,6,1,'#dab78c');P(6,3,1,4,'#dab78c');P(8,3,1,4,'#dab78c');P(10,4,1,3,'#dab78c');P(13,1,2,1,'#a8e0da');P(14,4,2,1,'#a8e0da');P(13,7,2,1,'#a8e0da');}},
+  {lv:4,k:'hive',n:'Beehive',a:P=>{P(6,2,4,1,'#f2d16b');P(4,3,8,2,'#f2d16b');P(3,5,10,2,'#f2d16b');P(2,7,12,6,'#f2d16b');
+    P(3,6,10,1,'#c99b5c');P(2,8,12,1,'#c99b5c');P(2,10,12,1,'#c99b5c');P(7,10,2,3,'#3b2a22');P(1,13,14,2,'#a06c48');
+    P(12,0,3,2,'#ffd23f');P(13,0,1,2,'#3b2a22');}},
+  {lv:5,k:'hedge',n:'Hedgehog',a:P=>{P(4,4,6,1,'#6e4632');P(3,5,8,1,'#6e4632');P(2,6,10,6,'#6e4632');P(4,6,1,1,'#a06c48');P(7,5,1,1,'#a06c48');P(9,7,1,1,'#a06c48');P(5,9,1,1,'#a06c48');P(3,8,1,1,'#a06c48');P(8,10,1,1,'#a06c48');
+    P(11,8,3,4,'#d9c4a3');P(14,10,1,1,'#2a2430');P(12,9,1,1,'#2a2430');P(4,12,2,1,'#3b2a22');P(9,12,2,1,'#3b2a22');}},
+  {lv:6,k:'sunhat',n:'Sun hat',a:P=>{P(0,9,16,3,'#f2d16b');P(1,11,14,1,'#c99b5c');P(4,4,8,5,'#f2d16b');P(5,3,6,1,'#f2d16b');P(4,7,8,2,'#e8506c');P(10,5,3,3,'#fffdf7');P(11,6,1,1,'#ffd23f');}},
+  {lv:7,k:'flies',n:'Fireflies',a:P=>{P(4,4,8,11,'#a8e0da');P(4,2,8,2,'#a06c48');P(5,5,1,8,'#fffdf7');P(6,7,2,2,'#ffd23f');P(9,10,2,2,'#ffd23f');P(7,12,1,1,'#ffd23f');P(13,2,2,2,'#ffd23f');}},
+  {lv:8,k:'dance',n:'Dance',a:P=>{P(4,2,2,9,'#6a3aa0');P(1,10,4,3,'#6a3aa0');P(6,2,3,2,'#6a3aa0');P(8,4,2,2,'#6a3aa0');P(12,5,2,8,'#4b9bd6');P(9,12,4,3,'#4b9bd6');P(13,5,2,2,'#4b9bd6');}},
+  {lv:9,k:'bunny',n:'Bunny',a:P=>{P(10,0,2,6,'#fffdf7');P(12,1,2,5,'#fffdf7');P(10,1,1,4,'#f4a7b9');P(3,8,9,5,'#fffdf7');P(9,5,5,5,'#fffdf7');P(12,7,1,1,'#2a2430');P(14,8,1,1,'#f4a7b9');
+    P(1,9,2,2,'#fffdf7');P(4,13,3,1,'#d9c4a3');P(9,13,3,1,'#d9c4a3');}},
+  {lv:10,k:'ggnome',n:'Gold gnome',a:P=>{P(7,0,2,1,'#ffd23f');P(6,1,4,2,'#ffd23f');P(5,3,6,2,'#ffd23f');P(5,5,6,3,'#f2d16b');P(6,6,1,1,'#2a2430');P(9,6,1,1,'#2a2430');
+    P(4,8,8,3,'#ffd23f');P(3,11,10,4,'#f2a03a');P(7,1,1,2,'#fffdf7');P(4,8,1,1,'#fffdf7');}},
+  {lv:10,k:'badge',n:'Badge',a:P=>{P(4,11,3,5,'#e8506c');P(9,11,3,5,'#e8506c');P(5,15,1,1,'#2a2430');P(10,15,1,1,'#2a2430');P(5,1,6,1,'#ffd23f');P(4,2,8,1,'#ffd23f');P(3,3,10,6,'#ffd23f');P(4,9,8,1,'#ffd23f');P(5,10,6,1,'#ffd23f');
+    P(5,4,6,4,'#f2a03a');P(7,5,2,2,'#ffd23f');P(4,3,1,2,'#fffdf7');}},
+];
+/* extra seeds that only the reward list knows for now (drawn like the gifts until they are real crops) */
+const LV_SEED_ART={chili:['Chili',P=>{P(9,1,2,3,'#3c8a3a');P(7,3,5,2,'#7dc46c');P(7,5,5,3,'#e8506c');P(6,8,5,3,'#e8506c');P(5,11,4,2,'#e8506c');P(4,13,3,1,'#e8506c');P(3,14,2,1,'#e8506c');
+  P(8,5,1,3,'#f4a7b9');P(10,6,2,3,'#e8506c');}],lv:7};
+/* a die-cut sticker like the seed stickers (vegSticker): the drawing, a white edge, a paper rim and a shadow below right */
+function lvImg(draw){const n=16,P=2,c=document.createElement('canvas');c.width=c.height=n+P*2+1;const x=c.getContext('2d'),art=new Map();
+  draw((a,b,w,h,col)=>{for(let j=b;j<b+h;j++)for(let i=a;i<a+w;i++)art.set(i+','+j,col);});
+  const grow=S=>{const o=new Set(S);S.forEach(p=>{const [a,b]=p.split(',').map(Number);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.add((a+dx)+','+(b+dy));});return o;};
+  const ink=new Set(),keys=new Set(art.keys());keys.forEach(p=>{const [a,b]=p.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const q=(a+dx)+','+(b+dy);if(!keys.has(q))ink.add(q);});});
+  const body=new Set([...keys,...ink]),white=grow(body),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
+  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);put(ink,'#2a2430',0);art.forEach((col,p)=>{const [a,b]=p.split(',').map(Number);x.fillStyle=col;x.fillRect(a+P,b+P,1,1);});
+  c.className='lvimg';c.style.width=c.style.height=c.width*3+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+/* one row per level: the number, then the stickers */
+function lvRewardRows(box,l){const list=document.createElement('div');list.className='lvlist';
+  for(let n=1;n<=VG_LV.length;n++){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l+1?' nxt':'');
+    r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div');st.className='lvstk';
+    const cell=(pic,word)=>{const c=document.createElement('div');c.className='lvcell';c.append(pic,pgEl('b','',word));st.appendChild(c);};
+    VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(vegSticker(v.k),v.n));
+    if(LV_SEED_ART.lv===n)cell(lvImg(LV_SEED_ART.chili[1]),LV_SEED_ART.chili[0]);
+    LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(lvImg(g.a),g.n));
+    r.appendChild(st);list.appendChild(r);}
+  box.appendChild(list);
+  requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at&&l>2)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -22642,7 +22697,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797288336"></script>
+<script src="config.js?v=1797288799"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22810,7 +22865,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 23:45';
+  const BUILD = '14.12. 23:53';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23657,7 +23712,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:45';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:53';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
