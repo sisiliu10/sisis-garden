@@ -177,9 +177,11 @@ function vgDrawBed(k){   /* one row of the vegetable garden (Sisi, 14 Dec 2026, 
   if(k===0&&!visiting){const e=here.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));if(e>=0){const [cx,cy]=VPLOTS[e],sx=cx+5,sy=cy-1;   /* a seed packet on a stick by the first empty plot */
     R(sx+2,sy+5,1,3,'#8a5a36');R(sx,sy-1,5,7,'#2a2430');R(sx+1,sy,3,5,'#f6ead2');R(sx+1,sy+2,3,2,'#e8506c');R(sx+2,sy+1,1,1,'#4f9e43');}}
 }
-function vgDrawLot(k){const P=vgBedRect(k),y0=P.y0+5,h=VBH-6;
-  R(P.x0+3,y0,VBW-6,h,'#79a852');R(P.x0+2,y0+1,VBW-4,h-2,'#79a852');
-  [[P.x0+3,y0+1],[P.x1-4,y0+1],[P.x0+3,y0+h-2],[P.x1-4,y0+h-2]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
+function vgDrawLot(k){const P=vgBedRect(k),y0=P.y0+4,h=VBH-6;   /* the next row you can build: no patch any more (Sisi, 14 Dec 2026), only
+   four pegs on the lawn with a string between them, marking where the beds will go */
+  const L=P.x0+3,Rt=P.x1-4,B=y0+h-2;
+  R(L,y0-2,Rt-L+1,1,'#c99b5c');R(L,B-2,Rt-L+1,1,'#c99b5c');R(L,y0-2,1,B-y0+1,'#c99b5c');R(Rt,y0-2,1,B-y0+1,'#c99b5c');
+  [[L,y0+1],[Rt,y0+1],[L,B+1],[Rt,B+1]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
 /* the fence round the big bed: round log posts with a cut top and two rails, along the back and the front, a post at each
    corner and the sides open like the reference; grass grows up at its foot */
 function vgDrawFences(){const x0=VGX,w=VBW,OL='#5a3420',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
