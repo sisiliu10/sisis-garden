@@ -21,7 +21,7 @@ const CF_GBENCH=[214,CFH+20],CF_ROSES=[[226,CFH+36],[190,CFH+24]];   // (11 Dec:
    // the garden: bench, bird bath, rose arch (x of its posts), rose bushes
 const CF_BAR=[30,CFW],CF_MACH=112,CF_BOOTH=[6,96],CF_BTAB={x0:12,x1:92,y:188},CF_STAGE=[126,206],CF_BARGAP=CF_BAR[0]+6;   // CF_BARGAP: the way round the bar's left end, behind it   // the bar along the back on the right, the booth under the window   // where Ida stands behind the counter: it hides her below the shoulders
 const CF_LOOK={skin:'#eab892',hair:'bun',hairColor:'#b9b4c4',top:'#6f8f4a',shirt:'tee',bottom:'pants',bottomColor:'#5a4a3a',acc:'none',hat:'none',feet:'shoes',coat:'none'};
-const CF_LONG={x0:58,x1:162,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_LIE=[30,165],CF_STOOLS=[[100,114],[166,114],[198,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter); none right in front of Ida, so a sitter never hides her face
+const CF_LONG={x0:64,x1:168,y:244},CF_LOVE=[184,296],CF_T2=[180,170],CF_T3=[84,CFH+30],CF_REC={x:190,y:248},CF_CAT=[118,150],CF_LIE=[30,165],CF_STOOLS=[[100,114],[166,114],[198,114]];   // pushed up to the bar (9 Dec evening: a sitter's head and shoulders now rise above the counter); none right in front of Ida, so a sitter never hides her face
 // not a box any more (Sisi, 7 Dec 2026 evening: "not a rectangle, like an indie dev built it"): an L-shaped house. The hall
 // runs across the back; on the right a wing comes forward; in the corner on the left lies the terrace, where the door is.
 // The walls facing you are cut low, so you see in, with flower boxes on top.
@@ -31,7 +31,7 @@ const CF_FA=CFH,CF_FX=CFW+8,CF_DX=26,CF_WR=CFW;   // (the L-shaped house is gone
 const CF_TB=CFH+52,CF_HB=CFH+14;   // the terrace's foot: the terrace and the little garden are back in front of the café (Sisi, 9 Dec 2026: "the terrace was cute"). CF_HB, the doorstep's foot, still sets the scale and where the house sits on a computer, so nothing got smaller
 function cfBayX(y){return 0;}   // the bay is gone (Sisi, 8 Dec 2026: it read like a fault in the wall): the left wall runs straight   // the inner face of the left wall
 function cfTerr(x,y){return y>=CFH&&y<=CF_TB&&x>=-6&&x<=CFW+6;}   // the terrace: in front of the café, as wide as it   // the house's corner, and a round patio spilling out of it
-const CF_PLANTS=[],CF_PLANT3=null,   /* no house plants (Sisi, 9 Dec 2026: "Zimmerpflanzen entfernen"); Gerald is the bay tree by the door */CF_COAT=[52,306],CF_LAMP2=[102,194],CF_WATER=[214,264];   // 9 Dec: a floor lamp by the settee, a water station on the right   // a leafy plant between the booth and the long table, a coat stand by the door (Sisi: fewer lonely pieces)   // a fiddle-leaf fig by the bar's end (Gerald), a monstera by the door
+const CF_PLANTS=[],CF_PLANT3=null,   /* no house plants (Sisi, 9 Dec 2026: "Zimmerpflanzen entfernen"); Gerald is the bay tree by the door */CF_COAT=[52,306],CF_LAMP2=[102,194],CF_WATER=[212,222];   // 9 Dec: a floor lamp by the settee, a water station on the right   // a leafy plant between the booth and the long table, a coat stand by the door (Sisi: fewer lonely pieces)   // a fiddle-leaf fig by the bar's end (Gerald), a monstera by the door
 // the seats (Sisi: "you should be able to sit down"): x, y of the sitter's feet, the kind of seat, and where you stand
 // when you get up. Everyone sits facing the room. Window seat 0-2, community table 3-6, table for two 7-8, round table 9-10,
 // the bistro table on the terrace 11-12.
@@ -343,7 +343,7 @@ function cafeFloor(){
   X.save();X.beginPath();X.rect(0,CFWALL,CFW,CFH-CFWALL);X.clip();   // only inside the house
   X.fillStyle=X.createPattern(cf3FloorTile(),'repeat');X.fillRect(0,CFWALL,CFW,CFH-CFWALL);   // herringbone parquet
   cf3BarTiles(CF_BAR[0]+4,CFWALL,CFW,124);   // cream tiles where Ida works and where the queue stands
-  cf3Rug(CF_LONG.x0-6,CF_LONG.y-28,CF_LONG.x1+14,CF_LONG.y+32);   // a faded vintage rug under the long table, a little off-centre
+  cf3Rug(CF_LONG.x0-10,CF_LONG.y-28,CF_LONG.x1+10,CF_LONG.y+32);   /* a faded vintage rug, centred under the long table (Sisi, 14 Dec 2026: tidier layout) */
   // (no round rugs since 11 Dec: Sisi wanted the café simpler; one rug, under the long table)
   X.globalAlpha=.16;R(0,CFWALL,CFW,4,'#2a1a10');R(0,CFWALL,3,CFH-CFWALL,'#2a1a10');R(CFW-5,CFWALL,5,CFH-CFWALL,'#2a1a10');   // shade along the walls
   X.globalAlpha=.07;R(0,CFWALL+4,CFW,4,'#2a1a10');R(CFW-12,CFWALL,7,CFH-CFWALL,'#2a1a10');X.globalAlpha=1;
