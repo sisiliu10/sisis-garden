@@ -819,7 +819,12 @@ function openVegSeeds(i){
     b.append(win,pgEl('b','vgnm',v.n),info);
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
-  vgM.classList.add('show');}
+  vgM.classList.add('show');requestAnimationFrame(()=>vgSnapPad(box));}
+/* the seed list rests on whole rows only: a little room after the last row so every row can come to rest right under the
+   garden level (no half-cut names, Sisi 14 Dec 2026) */
+function vgSnapPad(box){box.style.paddingBottom='';const hd=box.querySelector('.vglv'),hh=hd?hd.offsetHeight:0;box.style.setProperty('--vghh',hh+'px');
+  const nat=box.scrollHeight-box.clientHeight;if(nat<=0)return;const tops=[...new Set([...box.querySelectorAll('.vegs')].map(e=>e.offsetTop))].sort((a,b)=>a-b);
+  const want=tops.map(t=>t-hh).find(v=>v>=nat-1);if(want===undefined)return;const pb=parseFloat(getComputedStyle(box).paddingBottom)||0;box.style.paddingBottom=Math.round(pb+want-nat)+'px';}
 /* the crate (Sisi, 14 Dec 2026: "present the vegetables more nicely, not like this"): no list, the same die-cut stickers as
    the seed catalogue, a little ink tag with how many, the name, and under it what all of that kind bring today; tap one to
    sell that kind. A yellow "Sell everything" under them. Only the × closes. */

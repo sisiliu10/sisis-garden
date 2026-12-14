@@ -1933,3 +1933,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .bntool .bnbuy:disabled{background:#fffdf7;color:#5a5560;cursor:default}
 .vegl.bntool~.vegn{text-align:center;color:#5a5560}
 .vegl.bntool~.vegn:empty{display:none}
+/* the seed card (Sisi, 14 Dec 2026: "Plant a seed looks a bit lost"): the garden level stays under the title while the seeds
+   scroll, so the title never floats alone above half-cut stickers */
+.vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
+.vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
