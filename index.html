@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7776],["07-thought.js",7986],["07-thought2.js",8505],["07-voyage.js",8854],["07-group.js",8900],["08-garden.js",9075],["08-friendbook.js",9719],["08-ideas.js",9987],["09-cuelume.js",10076],["09-sound.js",12128],["10-play.js",12375],["10-fish.js",12858],["10-dogsheet.js",13263],["10-shiba.js",13265],["10-coins.js",13324],["10-potion.js",13690],["10-car.js",13962],["10-toys.js",14102],["10-zoo.js",14281],["10-whimsy.js",14653],["10-veg.js",15009],["10-travel.js",15818],["10-flora.js",15894],["10-lawn.js",15994],["10-folk.js",16140],["10-town.js",16181],["10-cave.js",16294],["10-arcade.js",16492],["10-crush.js",16713],["10-twofold.js",16917],["10-claw.js",17233],["10-booth.js",17418],["10-coop.js",17565],["10-egg.js",18006],["11-sfx.js",18118],["12-compost-chat.js",18361],["12-safety.js",18523],["12-pinboard.js",18617],["12-records.js",18696],["12-polish.js",18740],["12-juice.js",18867],["12-portal.js",19058],["12-first.js",19147],["13-loop.js",19265]],"gl":3,"b":22165};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7776],["07-thought.js",7986],["07-thought2.js",8505],["07-voyage.js",8854],["07-group.js",8900],["08-garden.js",9075],["08-friendbook.js",9719],["08-ideas.js",9987],["09-cuelume.js",10076],["09-sound.js",12128],["10-play.js",12375],["10-fish.js",12858],["10-dogsheet.js",13263],["10-shiba.js",13265],["10-coins.js",13324],["10-potion.js",13690],["10-car.js",13962],["10-toys.js",14102],["10-zoo.js",14281],["10-whimsy.js",14677],["10-veg.js",15033],["10-travel.js",15842],["10-flora.js",15918],["10-lawn.js",16018],["10-folk.js",16164],["10-town.js",16205],["10-cave.js",16318],["10-arcade.js",16516],["10-crush.js",16737],["10-twofold.js",16941],["10-claw.js",17257],["10-booth.js",17442],["10-coop.js",17589],["10-egg.js",18030],["11-sfx.js",18142],["12-compost-chat.js",18385],["12-safety.js",18547],["12-pinboard.js",18641],["12-records.js",18720],["12-polish.js",18764],["12-juice.js",18891],["12-portal.js",19082],["12-first.js",19171],["13-loop.js",19289]],"gl":3,"b":22203};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797275840',
+      release: 'garden@1797276183',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797275840'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797276183'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1998,6 +1998,20 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
 .vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#4a3830;text-align:center}
+
+/* the mailbox as a pile of envelopes (Sisi, 14 Dec 2026: "Mailbox zu langweilig"): no boxed rows, each letter an envelope
+   with a stamp of who wrote it, a short title and the day under it */
+.mltl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;margin-top:16px}
+.mlt{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px;text-align:center;font-size:13px;line-height:15px}
+.mlt:hover,.mlt.new{background:none}
+.mlt canvas.env2{width:76px;height:64px;image-rendering:pixelated;margin-bottom:3px;transition:transform .12s}
+.mlt:hover canvas.env2,.mlt:focus-visible canvas.env2{transform:translateY(-3px)}
+.mlt:active canvas.env2{transform:translateY(1px)}
+.mlt:focus-visible{outline:none}
+.mlt .mt{flex:none;font-size:13px;line-height:15px}
+.mlt .md{font-size:11px;line-height:13px}
+.mlt.new .mt{font-weight:700}
+@media (min-width:600px){.mltl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -16944,6 +16958,29 @@ function envCanvas(open){
     if(!open){R(5,4,2,2,'#d9483b');}}finally{X=keep;}
   pxCanvas(c);c.className='env';return c;
 }
+/* a letter in the mailbox (Sisi, 14 Dec 2026: "Mailbox zu langweilig"): a pixel envelope with a stamp of who wrote it.
+   New: the flap is shut with a red wax seal. Read: the flap is open and the letter peeks out. 2 screen px per pixel. */
+function mailEnvCanvas(m,open){
+  const W2=38,H2=32,c=document.createElement('canvas');c.width=W2;c.height=H2;const keep=X;X=c.getContext('2d');
+  try{const ink='#2a2430',pap='#fffdf7',cream='#f6ead2',sh='#d9c4a3',by=11,bh=21;
+    /* a triangle with a solid ink edge: apex at (19, ay), base on row b0, pointing up (dir -1) or down (dir 1) */
+    const tri=(b0,ay,fill)=>{const n=Math.abs(ay-b0),dir=ay<b0?-1:1;let pw=18;
+      for(let k=0;k<=n;k++){const y=b0+dir*k,w=Math.max(1,Math.round(18*(1-k/n)));R(19-w,y,2*w,1,fill);
+        R(19-pw,y,pw-w+1,1,ink);R(19+w-1,y,pw-w+1,1,ink);pw=w;}};
+    if(open){tri(by,1,cream);R(8,5,22,9,pap);R(8,5,22,1,ink);R(8,5,1,9,ink);R(29,5,1,9,ink);R(11,8,13,1,sh);R(11,10,16,1,sh);}
+    R(0,by,W2,bh,ink);R(1,by+1,W2-2,bh-2,cream);
+    for(let k=0;k<10;k++){const w=Math.round(18*k/10);R(1+w,by+bh-2-k,2,1,sh);R(W2-3-w,by+bh-2-k,2,1,sh);}   /* the folds of the front */
+    if(!open){tri(by,by+12,pap);R(0,by,W2,1,ink);R(17,by+10,5,4,'#d9483b');R(16,by+11,7,2,'#d9483b');R(17,by+11,2,1,'#e8506c');R(18,by+13,3,1,'#c96f6f');}   /* the shut flap and its wax seal */
+    /* the stamp: perforated edge, a picture of who wrote */
+    const sx=24,sy=by+3,SW=12,SH=12;R(sx,sy,SW,SH,pap);for(let k=0;k<SW;k+=2){R(sx+k,sy,1,1,sh);R(sx+k,sy+SH-1,1,1,sh);}for(let k=0;k<SH;k+=2){R(sx,sy+k,1,1,sh);R(sx+SW-1,sy+k,1,1,sh);}
+    const bg=m.k==='w'?'#9fc4ef':m.k==='h'?'#b8e0a8':'#a8e0da';R(sx+1,sy+1,SW-2,SH-2,bg);
+    const ks=m.k==='v'?[...new Set((m.l||[]).map(e=>e[0]))]:[];
+    if(m.k==='w'){const cx=sx+5,cy=sy+5;R(cx-1,cy-1,4,4,'#ffd23f');R(cx,cy-2,2,6,'#ffd23f');R(cx-2,cy,6,2,'#ffd23f');R(cx,cy,2,2,'#f2a03a');}
+    else if(m.k==='h'||!ks.length||!zooA(ks[0])){R(sx+5,sy+4,1,5,'#2f7a3a');R(sx+3,sy+4,2,1,'#4f9e43');R(sx+2,sy+3,2,1,'#4f9e43');R(sx+6,sy+3,2,1,'#4f9e43');R(sx+7,sy+2,2,1,'#4f9e43');R(sx+3,sy+9,5,1,'#8a5a36');}
+    else{X.save();X.beginPath();X.rect(sx+1,sy+1,SW-2,SH-2);X.clip();zooDraw(ks[0],sx+6,sy+SH-2,1.1,1,0,false,null);X.restore();}
+  }finally{X=keep;}
+  pxCanvas(c);c.className='env2';return c;
+}
 function animalCanvas(k,seen,w,h){
   w=w||28;h=h||26;const c=document.createElement('canvas');c.width=w;c.height=h;const keep=X;X=c.getContext('2d');
   try{zooDraw(k,Math.floor(w/2),h-(k==='duck'||k==='heron'?2:1),1.1,1,0,false,seen?null:'#cfd6da');}finally{X=keep;}
@@ -16989,9 +17026,10 @@ function renderMail(){
   const list=document.createElement('div');list.className='mltl';
   if(!Z.m.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   Z.m.forEach(m=>{const b=document.createElement('button');b.type='button';const nw=!m.r||(m.k==='v'&&m.c&&!m.g);b.className='mlt'+(nw?' new':'');
-    const tt=document.createElement('span');tt.className='mt';tt.textContent=mailTitle(m);
+    const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='w'?'Your week':mailTitle(m);
     const dd=document.createElement('span');dd.className='md';dd.textContent=mailDate(m.t);
-    b.append(envCanvas(!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
+    b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(nw?', new':''));
+    b.append(mailEnvCanvas(m,!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
   body.appendChild(list);
 }
 
@@ -22160,7 +22198,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797275840"></script>
+<script src="config.js?v=1797276183"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22328,7 +22366,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 20:17';
+  const BUILD = '14.12. 20:23';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23175,7 +23213,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:17';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:23';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

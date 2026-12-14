@@ -1909,3 +1909,17 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
 .vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#5a5560;text-align:center}
+
+/* the mailbox as a pile of envelopes (Sisi, 14 Dec 2026: "Mailbox zu langweilig"): no boxed rows, each letter an envelope
+   with a stamp of who wrote it, a short title and the day under it */
+.mltl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;margin-top:16px}
+.mlt{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px;text-align:center;font-size:13px;line-height:15px}
+.mlt:hover,.mlt.new{background:none}
+.mlt canvas.env2{width:76px;height:64px;image-rendering:pixelated;margin-bottom:3px;transition:transform .12s}
+.mlt:hover canvas.env2,.mlt:focus-visible canvas.env2{transform:translateY(-3px)}
+.mlt:active canvas.env2{transform:translateY(1px)}
+.mlt:focus-visible{outline:none}
+.mlt .mt{flex:none;font-size:13px;line-height:15px}
+.mlt .md{font-size:11px;line-height:13px}
+.mlt.new .mt{font-weight:700}
+@media (min-width:600px){.mltl{grid-template-columns:repeat(4,minmax(0,1fr))}}

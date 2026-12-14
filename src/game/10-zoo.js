@@ -314,6 +314,29 @@ function envCanvas(open){
     if(!open){R(5,4,2,2,'#e8443a');}}finally{X=keep;}
   pxCanvas(c);c.className='env';return c;
 }
+/* a letter in the mailbox (Sisi, 14 Dec 2026: "Mailbox zu langweilig"): a pixel envelope with a stamp of who wrote it.
+   New: the flap is shut with a red wax seal. Read: the flap is open and the letter peeks out. 2 screen px per pixel. */
+function mailEnvCanvas(m,open){
+  const W2=38,H2=32,c=document.createElement('canvas');c.width=W2;c.height=H2;const keep=X;X=c.getContext('2d');
+  try{const ink='#2a2430',pap='#fffdf7',cream='#f6ead2',sh='#d9c4a3',by=11,bh=21;
+    /* a triangle with a solid ink edge: apex at (19, ay), base on row b0, pointing up (dir -1) or down (dir 1) */
+    const tri=(b0,ay,fill)=>{const n=Math.abs(ay-b0),dir=ay<b0?-1:1;let pw=18;
+      for(let k=0;k<=n;k++){const y=b0+dir*k,w=Math.max(1,Math.round(18*(1-k/n)));R(19-w,y,2*w,1,fill);
+        R(19-pw,y,pw-w+1,1,ink);R(19+w-1,y,pw-w+1,1,ink);pw=w;}};
+    if(open){tri(by,1,cream);R(8,5,22,9,pap);R(8,5,22,1,ink);R(8,5,1,9,ink);R(29,5,1,9,ink);R(11,8,13,1,sh);R(11,10,16,1,sh);}
+    R(0,by,W2,bh,ink);R(1,by+1,W2-2,bh-2,cream);
+    for(let k=0;k<10;k++){const w=Math.round(18*k/10);R(1+w,by+bh-2-k,2,1,sh);R(W2-3-w,by+bh-2-k,2,1,sh);}   /* the folds of the front */
+    if(!open){tri(by,by+12,pap);R(0,by,W2,1,ink);R(17,by+10,5,4,'#d9483b');R(16,by+11,7,2,'#d9483b');R(17,by+11,2,1,'#e8506c');R(18,by+13,3,1,'#c96f6f');}   /* the shut flap and its wax seal */
+    /* the stamp: perforated edge, a picture of who wrote */
+    const sx=24,sy=by+3,SW=12,SH=12;R(sx,sy,SW,SH,pap);for(let k=0;k<SW;k+=2){R(sx+k,sy,1,1,sh);R(sx+k,sy+SH-1,1,1,sh);}for(let k=0;k<SH;k+=2){R(sx,sy+k,1,1,sh);R(sx+SW-1,sy+k,1,1,sh);}
+    const bg=m.k==='w'?'#9fc4ef':m.k==='h'?'#b8e0a8':'#a8e0da';R(sx+1,sy+1,SW-2,SH-2,bg);
+    const ks=m.k==='v'?[...new Set((m.l||[]).map(e=>e[0]))]:[];
+    if(m.k==='w'){const cx=sx+5,cy=sy+5;R(cx-1,cy-1,4,4,'#ffd23f');R(cx,cy-2,2,6,'#ffd23f');R(cx-2,cy,6,2,'#ffd23f');R(cx,cy,2,2,'#f2a03a');}
+    else if(m.k==='h'||!ks.length||!zooA(ks[0])){R(sx+5,sy+4,1,5,'#2f7a3a');R(sx+3,sy+4,2,1,'#4f9e43');R(sx+2,sy+3,2,1,'#4f9e43');R(sx+6,sy+3,2,1,'#4f9e43');R(sx+7,sy+2,2,1,'#4f9e43');R(sx+3,sy+9,5,1,'#8a5a36');}
+    else{X.save();X.beginPath();X.rect(sx+1,sy+1,SW-2,SH-2);X.clip();zooDraw(ks[0],sx+6,sy+SH-2,1.1,1,0,false,null);X.restore();}
+  }finally{X=keep;}
+  pxCanvas(c);c.className='env2';return c;
+}
 function animalCanvas(k,seen,w,h){
   w=w||28;h=h||26;const c=document.createElement('canvas');c.width=w;c.height=h;const keep=X;X=c.getContext('2d');
   try{zooDraw(k,Math.floor(w/2),h-(k==='duck'||k==='heron'?2:1),1.1,1,0,false,seen?null:'#d6cdc2');}finally{X=keep;}
@@ -359,9 +382,10 @@ function renderMail(){
   const list=document.createElement('div');list.className='mltl';
   if(!Z.m.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   Z.m.forEach(m=>{const b=document.createElement('button');b.type='button';const nw=!m.r||(m.k==='v'&&m.c&&!m.g);b.className='mlt'+(nw?' new':'');
-    const tt=document.createElement('span');tt.className='mt';tt.textContent=mailTitle(m);
+    const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='w'?'Your week':mailTitle(m);
     const dd=document.createElement('span');dd.className='md';dd.textContent=mailDate(m.t);
-    b.append(envCanvas(!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
+    b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(nw?', new':''));
+    b.append(mailEnvCanvas(m,!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
   body.appendChild(list);
 }
 
