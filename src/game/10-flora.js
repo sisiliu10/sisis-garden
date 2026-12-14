@@ -75,7 +75,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t))};});}
+function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
+  if(own&&flProg(q)<1&&flNow()-q.w>=FL_WATER_GAP)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){

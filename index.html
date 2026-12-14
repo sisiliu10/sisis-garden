@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10049],["09-cuelume.js",10138],["09-sound.js",12190],["10-play.js",12438],["10-fish.js",12921],["10-dogsheet.js",13326],["10-shiba.js",13328],["10-coins.js",13387],["10-potion.js",13753],["10-car.js",14025],["10-toys.js",14165],["10-zoo.js",14344],["10-whimsy.js",14740],["10-veg.js",15096],["10-travel.js",15993],["10-flora.js",16070],["10-lawn.js",16175],["03-barn.js",16321],["10-folk.js",16516],["10-town.js",16557],["10-cave.js",16670],["10-arcade.js",16868],["10-crush.js",17089],["10-twofold.js",17293],["10-claw.js",17609],["10-booth.js",17794],["10-coop.js",17941],["10-egg.js",18382],["11-sfx.js",18494],["12-compost-chat.js",18748],["12-safety.js",18910],["12-pinboard.js",19004],["12-records.js",19083],["12-polish.js",19127],["12-juice.js",19308],["12-portal.js",19499],["12-first.js",19588],["13-loop.js",19706]],"gl":3,"b":22651};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10049],["09-cuelume.js",10138],["09-sound.js",12190],["10-play.js",12438],["10-fish.js",12921],["10-dogsheet.js",13326],["10-shiba.js",13328],["10-coins.js",13387],["10-potion.js",13753],["10-car.js",14025],["10-toys.js",14165],["10-zoo.js",14344],["10-whimsy.js",14740],["10-veg.js",15096],["10-travel.js",16010],["10-flora.js",16087],["10-lawn.js",16193],["03-barn.js",16339],["10-folk.js",16534],["10-town.js",16575],["10-cave.js",16688],["10-arcade.js",16886],["10-crush.js",17107],["10-twofold.js",17311],["10-claw.js",17627],["10-booth.js",17812],["10-coop.js",17959],["10-egg.js",18400],["11-sfx.js",18512],["12-compost-chat.js",18766],["12-safety.js",18928],["12-pinboard.js",19022],["12-records.js",19101],["12-polish.js",19145],["12-juice.js",19326],["12-portal.js",19517],["12-first.js",19606],["13-loop.js",19724]],"gl":3,"b":22670};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797289203',
+      release: 'garden@1797289210',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797289203'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797289210'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17919,6 +17919,7 @@ function vgPlant1(k,p,px,py){
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgPlant1(q.c,p,cx,cy+VG_ROOT);
+  if(p>=1&&!visiting&&vgFirstRipe(i)){actBubble(cx,cy-19,'pick',t+i);return;}   /* one bubble per bed says "pick me" (Sisi's reference, 14 Dec 2026) */
   if(p>=1&&!visiting){
     const x=cx+10,y=cy-11;
     if((Math.floor(t*2)+i)%4===0){
@@ -18378,6 +18379,22 @@ window.__vegUnsow=(i,n)=>{const m=vgMine();m.p[i]=null;vgSave();const w=wallet()
 window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago
 window.__vgLevel=()=>vgLvBar();window.__vgXP=n=>{const m=vgMine();m.x=n;vgSave();};   // tests
 window.__vgCoins=n=>{const w=wallet();w.n=n;saveWallet();paintCoins();};   // tests
+
+/* ---- action bubbles (Sisi, 14 Dec 2026, after her reference picture: "verständlicher was man machen kann"): a small
+   paper speech bubble with one picture over something you can do right now. Own garden only, one per bed, game pixels. */
+function vgFirstRipe(i){const m=vgMine(),b=vgBedOf(i);for(let j=b*6;j<b*6+6;j++){const q=m.p[j];if(q&&vgOwnedPlot(j)&&vgProg(q)>=1)return j===i;}return false;}
+let ACTB=[];
+function actBubble(x,y,kind,t){
+  if(Math.abs(x-av.x)<12&&y>av.y-34&&y<av.y+16)return;   /* never over your own head */
+  if(ACTB.some(b=>Math.abs(b[0]-x)<26&&Math.abs(b[1]-y)<26))return;   /* plants close together share one bubble */
+  ACTB.push([x,y,kind,t]);}
+function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13-bob,INK='#2a2430',PAP='#fffdf7';
+  R(L+1,T,11,1,INK);R(L+1,T+10,11,1,INK);R(L,T+1,1,9,INK);R(L+12,T+1,1,9,INK);R(L+1,T+1,11,9,PAP);R(L+1,T+9,11,1,'#d9c4a3');
+  R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);   /* the tail points down at the thing */
+  const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
+  if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
+  else{   /* pick: a little basket */
+    I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c99b5c');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#d9c4a3');I(6,6,1,1,'#d9c4a3');I(8,6,1,1,'#d9c4a3');}}
 // Camera and travel belong to the outdoor map, independently of walking.
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -18532,7 +18549,8 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t))};});}
+function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
+  if(own&&flProg(q)<1&&flNow()-q.w>=FL_WATER_GAP)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
@@ -22386,6 +22404,7 @@ function render(t){
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3b2a22');});
   g.restore();
   drawAtmosphere(t);
+  if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden').map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
@@ -22646,7 +22665,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797289203"></script>
+<script src="config.js?v=1797289210"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */

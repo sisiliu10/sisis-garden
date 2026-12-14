@@ -436,6 +436,7 @@ function vgPlant1(k,p,px,py){
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgPlant1(q.c,p,cx,cy+VG_ROOT);
+  if(p>=1&&!visiting&&vgFirstRipe(i)){actBubble(cx,cy-19,'pick',t+i);return;}   /* one bubble per bed says "pick me" (Sisi's reference, 14 Dec 2026) */
   if(p>=1&&!visiting){
     const x=cx+10,y=cy-11;
     if((Math.floor(t*2)+i)%4===0){
@@ -895,3 +896,19 @@ window.__vegUnsow=(i,n)=>{const m=vgMine();m.p[i]=null;vgSave();const w=wallet()
 window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago
 window.__vgLevel=()=>vgLvBar();window.__vgXP=n=>{const m=vgMine();m.x=n;vgSave();};   // tests
 window.__vgCoins=n=>{const w=wallet();w.n=n;saveWallet();paintCoins();};   // tests
+
+/* ---- action bubbles (Sisi, 14 Dec 2026, after her reference picture: "verständlicher was man machen kann"): a small
+   paper speech bubble with one picture over something you can do right now. Own garden only, one per bed, game pixels. */
+function vgFirstRipe(i){const m=vgMine(),b=vgBedOf(i);for(let j=b*6;j<b*6+6;j++){const q=m.p[j];if(q&&vgOwnedPlot(j)&&vgProg(q)>=1)return j===i;}return false;}
+let ACTB=[];
+function actBubble(x,y,kind,t){
+  if(Math.abs(x-av.x)<12&&y>av.y-34&&y<av.y+16)return;   /* never over your own head */
+  if(ACTB.some(b=>Math.abs(b[0]-x)<26&&Math.abs(b[1]-y)<26))return;   /* plants close together share one bubble */
+  ACTB.push([x,y,kind,t]);}
+function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13-bob,INK='#2a2430',PAP='#fffdf7';
+  R(L+1,T,11,1,INK);R(L+1,T+10,11,1,INK);R(L,T+1,1,9,INK);R(L+12,T+1,1,9,INK);R(L+1,T+1,11,9,PAP);R(L+1,T+9,11,1,'#e6d0a8');
+  R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);   /* the tail points down at the thing */
+  const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
+  if(kind==='water'){I(6,2,1,1,'#5b9bd5');I(5,3,3,2,'#5b9bd5');I(4,5,5,3,'#5b9bd5');I(5,8,3,1,'#3f6fae');I(5,5,1,2,'#9fd4e8');}
+  else{   /* pick: a little basket */
+    I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c9925e');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#e6d0a8');I(6,6,1,1,'#e6d0a8');I(8,6,1,1,'#e6d0a8');}}
