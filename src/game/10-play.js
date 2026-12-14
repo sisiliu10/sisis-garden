@@ -250,7 +250,7 @@ function updateAlpaca(dt){
 }
 
 /* ================= slide ================= */
-const SL={x:196,y:172};
+const SL={x:192,y:338};   /* on the playground's sand by the pool since 14 Dec 2026 (was up by the cottage) */
 let slide=null,pendSlide=false;
 const slBase=()=>[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}

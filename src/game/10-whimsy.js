@@ -3,7 +3,7 @@
    scoops, tap yourself (or space) to take a bite. Telescope: at night it shows the real sky over Munich right now
    (stars, constellations, the Moon in its real phase). Treehouse: a big tree at the top of the garden; climb the ladder
    into a little room of its own (03-treehouse.js). Friends see you in the hammock, with your ice cream and up in the tree. */
-const HAM={x0:52,x1:96,y:306}, ICE={x:122,y:318}, SCOPE={x:116,y:160}, TREE={x:150,y:150};
+const HAM={x0:154,x1:198,y:212}, ICE={x:38,y:226}, SCOPE={x:116,y:160}, TREE={x:150,y:150};
 const HAM_MID=(HAM.x0+HAM.x1)/2;
 let hamOn=false,pendHam=false,hamT=0,hamZ=[],hamCv=null;
 let ice=null,pendIce=false,iceN=0;

@@ -112,9 +112,9 @@ function coinsForWin(n){earnCoins(n);}
 function useBait(){const w=wallet();if(w.bait>0){w.bait--;saveWallet();return true;}return false;}
 
 /* ---------- decorations ---------- */
-const DECO_AT={bench:[218,682],bird:[12,334],flam:[176,672],gnome:[64,692],arch:[120,446],car:[206,262],tramp:[28,298]};
+const DECO_AT={bench:[218,682],bird:[16,294],flam:[176,672],gnome:[64,692],arch:[120,446],car:[206,262],tramp:[36,338]};
 // where the 1st, 2nd and 3rd copy stand
-const DECO_SPOTS={bench:[[218,682],[30,686],[218,656]],bird:[[12,334],[104,694],[232,694]],flam:[[176,672],[66,668],[148,678]],gnome:[[64,692],[8,678],[236,670]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
+const DECO_SPOTS={bench:[[218,682],[30,686],[218,656]],bird:[[16,294],[104,694],[232,694]],flam:[[176,672],[66,668],[148,678]],gnome:[[64,692],[8,678],[236,670]]};   // the lower left is the vegetable patch (10-veg.js): never on the bed, the crate or the grill (Sisi, 11 Dec 2026: a gnome hid André's crate)
 DECO_SPOTS.lant=[[108,470],[132,470],[108,518],[132,518],[108,566],[132,566]];   /* one purchase, six lamps along the path */
 const decoSpots=id=>{const n=id==='lant'?(hereOwns('lant')?6:0):hereCount(id),pl=(hereW().pl||{})[id]||[];return DECO_SPOTS[id].slice(0,n).map((p,i)=>pl[i]||p);};
 function decoBlocked(x,y){
