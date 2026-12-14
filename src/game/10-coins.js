@@ -389,8 +389,7 @@ function catAsk(it){
   const pr=document.createElement('div');pr.className='cctp';pr.innerHTML='<i class="ci"></i>';pr.append(document.createTextNode(String(it.p)));
   const row=document.createElement('div');row.className='ccrow';
   const ok=document.createElement('button');ok.type='button';ok.className='ccok';ok.textContent='Buy';ok.onclick=()=>{catNo();buy(it);};
-  const no=document.createElement('button');no.type='button';no.className='ccno';no.textContent='Not now';no.onclick=catNo;
-  row.append(ok,no);card.append(h,pic,q,pr,row);d.appendChild(card);
+  row.append(ok);   /* no Cancel (Sisi's sticker rule): a tap beside the card, the X or Escape closes it */card.append(h,pic,q,pr,row);d.appendChild(card);
   d.addEventListener('click',e=>{if(e.target===d)catNo();});
   cat.appendChild(d);ok.focus({preventScroll:true});
 }
