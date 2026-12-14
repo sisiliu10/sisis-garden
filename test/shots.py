@@ -68,6 +68,11 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('garden-ice', ["goHome()", "av.x=176;av.y=376;av.target=null;camY=camFor(av.y)"], 2.0),   # standing on the frozen pool
     ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
     ('cottage-night', ["localStorage.setItem('garden-hour','22')", "goScene('house')"], 1.5),   # the living room at night (the window view, the tree lights)
+    ('house-igloo', ["goHome()", "travelTo('garden')", "__houseGive('igloo')", "__houseGive('porch')", "__houseUse('igloo')", "av.x=110;av.y=190;av.target=null"], 2.0),   # your house: the igloo with the porch bench and today's neighbour
+    ('house-villa', ["goHome()", "travelTo('garden')", "__houseGive('villa')", "__houseGive('porch')", "__houseUse('villa')", "av.x=110;av.y=190;av.target=null"], 2.0),
+    ('house-cottage', ["goHome()", "travelTo('garden')", "__houseGive('porch')", "av.x=110;av.y=190;av.target=null"], 2.0),
+    ('house-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "__houseGive('villa')", "__houseUse('villa')", "av.x=110;av.y=190;av.target=null"], 2.0),
+    ('house-card', ["goHome()", "(()=>{const w=wallet();w.n=900;saveWallet();})()", "__houseWood(12)", "openHouseCard()"], 1.0),   # the card: houses and the porch bench
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]
 async def shoot(b, vp, touch, name, steps, wait):

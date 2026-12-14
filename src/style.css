@@ -1937,3 +1937,11 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
    scroll, so the title never floats alone above half-cut stickers */
 .vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
 .vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
+/* your house card (10-house.js): two houses a row, a little firewood sticker next to the price */
+.vegl.houses .vgwin{height:auto}
+.vegl.houses .vegc.hswood{gap:2px}
+.vegl.houses .hsw{width:auto!important;height:22px!important}
+.vegl.houses .vegc.short{color:#c96f6f}
+.vegl.houses .vegs.poor .vgwin{opacity:.55}
+.vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
+.vegl.houses button.vegs:disabled .vgwin{opacity:1}
