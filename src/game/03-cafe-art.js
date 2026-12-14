@@ -31,11 +31,12 @@ function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createEleme
   // long boards in rows 4 px high, a crisp seam under each, the ends staggered, a knot here and there
   // 11 Dec (Sisi: "a bit muddy, a better colour code"): a darker warm walnut, so the light tables, the rattan, the sofa and
   // the people stand out against it instead of tan on tan
-  const tones=['#a06c48','#a06c48'];   // Vera: a middle walnut, calm; two wide boards per tile
+  /* 14 Dec 2026 (Sisi: "make the café's colours nicer"): a deeper walnut, so cream, sage and brass glow against it */
+  const tones=['#8a5a36','#8a5a36'];
   for(let r=0;r<2;r++){const y=r*8,off=[0,19][r];
-    P(off,y,32,7,tones[r]);P(off,y,1,7,'#8a5a36');   // one long board per row, its end somewhere else in each row
-    P(0,y+7,32,1,'#8a5a36');}
-  P(8,3,2,1,'#8a5a36');P(25,11,2,1,'#8a5a36');
+    P(off,y,32,7,tones[r]);P(off,y,1,7,'#6b4430');   // one long board per row, its end somewhere else in each row
+    P(0,y+7,32,1,'#6b4430');P(off+2,y,12,1,'#a06c48');}   /* a faint sheen along each board */
+  P(8,3,2,1,'#6b4430');P(25,11,2,1,'#6b4430');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
 function cf3BarTiles(x0,y0,x1,y1){R(x0,y0,x1-x0,y1-y0,'#d9c4a3');   // 11 Dec, later: one flat sand step (Vera: cream melted into the cream counter), no grout grid (Sisi: simpler)
@@ -43,7 +44,8 @@ function cf3BarTiles(x0,y0,x1,y1){R(x0,y0,x1-x0,y1-y0,'#d9c4a3');   // 11 Dec, l
 // ---- a vintage rug: a deep red field, an ink-blue border with a cream zigzag, a medallion, small motifs, fringes ----
 function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;   // 11 Dec, later (Sisi: simpler): a rose field, one cream border; no zigzag, stars or fringes
   X.globalAlpha=.25;R(x0+2,y0+2,w,h,'#3a2418');X.globalAlpha=1;
-  R(x0,y0,w,h,'#b97a8c');R(x0+2,y0+2,w-4,h-4,'#f6ead2');R(x0+4,y0+4,w-8,h-8,'#c96f6f');}
+  R(x0,y0,w,h,'#3b2a22');R(x0+2,y0+2,w-4,h-4,'#f6ead2');R(x0+4,y0+4,w-8,h-8,'#2f7590');   /* 14 Dec 2026: a deep teal rug, cool against the warm walnut */
+  for(let x=x0+10;x<x1-8;x+=12){R(x,y0+6,2,2,'#f6ead2');R(x,y1-8,2,2,'#f6ead2');}}
 // a floor lamp: a brass stem and a pleated linen shade
 // 11 Dec: a tapered pleated shade with a hem, a brass stem with an outline on both sides, a round weighted foot
 function cf3FloorLamp(x,y){X.globalAlpha=.22;ell(x+2,y+1,6,1,'#3a2418');X.globalAlpha=1;

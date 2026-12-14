@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 23:10: Café-Farben
+- Sisi: "Café Puck farblich schöner": dunkleres Walnuss-Parkett mit leichtem Glanz, salbeigrüne Wandvertäfelung unter dem Regal (am Computer über die Seitenwände durchgehend, `cfWainscot`), tiefer Petrol-Teppich mit Creme-Rand und Punkten statt Rosa-Rot, dunkelgrüne Lampenschirme mit Messingrand statt Mint.
+
 ## 14 Dec 2026, 22:50: Samenkarte, Arcade-Musik
 - Samenkarte (Sisi: "Plant a seed steht verloren"): Gartenlevel klebt beim Scrollen unter dem Titel, die Liste rastet auf ganzen Reihen ein (`vgSnapPad`).
 - Arcade-Musik (Sisi: "etwas nervig"): 100 statt 124 BPM, Achtel-Arpeggio auf Dreieck statt Rechteck-Sechzehntel, leiserer Bass, Melodie mit Pausen, ein weicher Kick pro Takt, keine Hi-Hats, Filter 2600 Hz.
