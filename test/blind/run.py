@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
-    "10-coins": ["move things", "potions", "portal", "catalogue"],
+    "10-coins": ["move things", "potions", "portal", "catalogue", "menu+cottage"],
     "03-cafe": ["ida day", "cafe top", "cafe", "town"], "03-cafe-art": ["cafe", "town"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "town", "zoom", "winter", "veg", "elves"], "10-town": ["town", "cafe", "forest"], "10-cave": ["forest", "cave", "elves"],
     "03-cottage": ["menu+cottage", "cafe", "kitchen", "pinboard"], "03-kitchen": ["kitchen"], "03-arcroom": ["arcade hall"],
     "03-treehouse": ["menu+cottage"], "10-veg": ["veg", "first round", "garden level", "barn tools"], "03-barn": ["barn tools"], "10-house": ["house"], "12-first": ["first round"], "10-folk": ["cafe", "town", "ida day"], "npc-mem": ["npc rules"], "garden-palette": ["palette"], "08-friendbook": ["invite"], "10-play": ["seesaw", "seesaw two"], "05-live": ["seesaw two"], "bridge": ["invite"], "build": ["palette"], "style": ["palette"], "01-core": ["palette"], "10-lawn": ["lawn", "lawn fresh"], "10-potion": ["potions"],
