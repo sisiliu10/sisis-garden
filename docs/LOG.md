@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 21:55: café without the box, tidier café, farm trees (live)
+- Sowing: no held seed (unclear how to drop it); each seed sticker has a "×n" tag that sows the whole bed (`vgSowBed`).
+- Café: tile roof band replaced first by a cornice, then (Sisi: "don't like the box", picked "inside, edge to edge", then "not too close, not too far, think about phones") by the tall-wall view: garden scale on phones, view clamped to the room's width, wall with name/shelf/prints/lamps above, terrace and lawn below. Computer: same, café walls to the screen edges (Sisi picked "like the phone").
+- Café layout: long table and rug centred, water station on the right wall.
+- Farm trees from her reference: warm greens, no snow caps on crowns, round/tall/wide crowns, looser groups, fewer at the bottom, fruit only here and there.
+- Note: Sisi asked that interrupted work isn't dropped: keep a task list and finish every item.
+
 ## 14 Dec 2026, 21:20: sow by tapping, tool card, farm opened up (live)
 - Sowing: no "This plot / Whole bed" switch ("too text heavy"): pick a seed once, you hold it (`vgHold`, its picture over your head), every tap on an empty plot sows it; other taps, no coins or 30 s put it away.
 - Barn: no price tags on the wall ("ultra ugly"); the tool card is one centred column (tool at 3x, one short line, price button, nothing faded).

@@ -54,7 +54,10 @@ login: Supabase. Email: Resend.
   three coins. Journeys "cave", "elves".
 - Café Puck (named by Sisi 12 Dec 2026; the code keeps cf/ida names, the cake keeps key "mukatz au chocolat"),
   `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
-  ONE designed room (CFW 320 x CFH 232): herringbone parquet, cream tiles behind the bar, vintage rug, tufted green booth
+  View (Sisi, 14 Dec 2026: no "box"): phone at the garden's scale, the view stays between the side walls (`CF_VIEW_IN`); above
+  the counter the wall goes on up (`cafeUpperWall`: beam, name, shelf, prints, pendant lamps) instead of roof and sky; a
+  computer shows the same with the café's walls (`cafeSideWalls`: plaster, timber, windows, prints) out to the screen's edges.
+  ONE designed room (CFW 232 x CFH 322, long table and rug centred, water station on the right wall): herringbone parquet, cream tiles behind the bar, vintage rug, tufted green booth
   under the window (seats 0-2), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
   stools), farmhouse long table (3-6), two round tables with Paris bistro rattan chairs (7-10, `cf3RattanBack`), plants
   (Gerald is the fig), the café cat. Only café things (no bookshelf, armchair, record player, wall clock). In front:
