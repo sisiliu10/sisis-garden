@@ -180,7 +180,6 @@ function blocked(x,y){
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>HC-HW/2-2&&x<HC+HW/2+2&&y<159&&!(x>54&&x<66)) return true;
-  if(y>439&&y<452&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
