@@ -221,7 +221,7 @@ function farmLandscape(win){
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-700)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=704+Math.floor(grass()*(WORLD_H-708));
-    const c=grass()<.5?'#5f9a50':'#8fd17c';
+    const c=grass()<.5?'#6bb35c':'#8fd17c';   /* the garden's own two grass greens */
     R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);
   }
   function trail(x,y,w,h){
@@ -231,9 +231,19 @@ function farmLandscape(win){
     }
   }
   farmTrail(111,702,18,99);
+  for(const [x,y] of [[119,689],[121,696]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
   farmTrail(40,785,158,14);
   farmTrail(173,780,14,10);
 
+  /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
+     garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
+  {const fr=rng(7781);for(let i=0;i<140;i++){
+    const x=Math.floor(fr()*(240+2*OX))-OX,y=580+Math.floor(fr()*136),keep=fr()<Math.pow((y-580)/136,1.4);
+    if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
+    R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
+    if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
+  farmBush(4,628,7,win,false);farmTree(-10,672,15,win);farmBush(14,700,6,win,true);
+  farmBush(226,716,6,win,false);
   for(let i=0;i<200;i++){
     const x=Math.floor(rand()*240),y=716+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>781&&y<1046&&x>14&&x<226)continue;

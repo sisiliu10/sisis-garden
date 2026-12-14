@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 22:20: kein Schnitt mehr zwischen Garten und Hof
+- Built: Der Tannenrand rechts läuft kleiner werdend neben der Eiche in den Hof aus, Grasbüschel und Gänseblümchen dünnen nach oben in den Garten aus, links führen ein Busch und ein Baum in die Obstbäume, zwei Trittsteine vom Teich zum Hofweg, Hofgras in den Grüntönen des Gartens.
+
 ## 14 Dec 2026, 22:05: Münz-Rechnung umgesetzt
 - Built: Gemüse verkauft sich für etwa ein Drittel mehr als der Samen (vorher etwa doppelt), Abschlag 12 % pro Stück bis 60 %, golden 3 %, groß 8 %, Level-Schwellen mal 4.
 - Decision (Sisi): Vorschlag aus dem Doc "Sisi's Garden: Münz-Rechnung" übernehmen; Kaufpreise und Wachstumszeiten bleiben.
