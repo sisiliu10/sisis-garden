@@ -93,6 +93,9 @@ login: Supabase. Email: Resend.
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
   vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
+  Ground (Sisi 14 Dec 2026, "one living world, not objects on green"): `gdGround` in `02-draw.js` paints a cobbled
+  square round the fountain, winding paths `GD_PATHS` with branches to every area, a sandpit under the seesaw, one worn
+  farmyard round board, beds and crate, and bushes/flowers/stones at transitions. A new thing gets a path or an area.
 - Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.

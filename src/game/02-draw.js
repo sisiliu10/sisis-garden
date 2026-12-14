@@ -40,9 +40,9 @@ function drawBGIn(){
   for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
   if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
-  const fy=OY+446, px0=OX+113, pe=OY+DOCK.y0+2;
-  R(px0,fy,14,pe-fy,'#d8c08f');R(px0,fy,1,pe-fy,'#c4a978');R(px0+13,fy,1,pe-fy,'#c4a978');
-  for(let i=0;i<(pe-fy)/5;i++){R(px0+2+Math.floor(r()*10),fy+Math.floor(r()*(pe-fy-2)),2,1,'#bfa577');}
+  const fy=OY+446;
+  for(let i=0;i<36;i++)r();   /* the old straight path drew these; kept so the hedge and pond below stay as they were */
+  gdGround(win);
   drawPondBG(r);
   for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
   [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
@@ -53,6 +53,64 @@ function drawBGIn(){
   R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
   [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');
   X=g;
+}
+/* the garden's ground (Sisi, 14 Dec 2026: "objects look placed one by one on a green surface, not part of one living
+   world"; keep the pixel style, more like Klondike's depth): a cobbled square round the fountain, winding dirt paths
+   with branches from the cottage, the slide, the play area, the gate, the order board, the crate, the washing line and
+   the jetty; a sandpit under the seesaw that joins the pool deck; trampled earth that ties the board, the beds and the
+   crate into one farmyard; bushes, flowers and stones where areas meet. Drawn once into the background, never blocks
+   walking. Its own random so nothing else in the background moves. */
+const GD_PATHS=[
+  {w:3,p:[[60,160],[62,182],[72,208],[86,236],[100,256]]},              /* cottage door to the square */
+  {w:2,p:[[146,252],[164,232],[182,208],[194,186]]},                     /* the square to the slide */
+  {w:4,p:[[120,272],[115,302],[112,332],[116,362],[121,398],[120,428],[120,452]]},   /* the square through the play lawn to the gate */
+  {w:4,p:[[120,446],[117,478],[121,516],[118,556],[121,596],[120,630]]},              /* the gate down to the jetty */
+  {w:2,p:[[116,370],[132,375],[146,374]]},                               /* to the pool deck */
+  {w:2,p:[[113,342],[100,360],[90,376]]},                                /* to the sandpit */
+  {w:2,p:[[118,494],[104,503],[94,508]]},                                /* to the order board */
+  {w:2,p:[[120,552],[134,559],[142,560]]},                               /* to the crate */
+  {w:2,p:[[119,572],[106,575],[94,571]]},                                /* to the washing line */
+];
+function gdCurve(pts,f){for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[Math.min(pts.length-1,i+2)],n=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*2);
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,q=j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3);f(Math.round(q(0)),Math.round(q(1)));}}
+  const e=pts[pts.length-1];f(e[0],e[1]);}
+function gdBush(x,y,rr,win){disc(x+1,y+1,rr,'#2f7a3a');disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-2,y-rr+1,3,1,'#6cbc58');R(x-rr+2,y-1,1,2,'#6cbc58');if(win)snowCap(x,y,rr);}
+function gdFlowers(x,y,rr,win,cs){const r=rng(x*31+y*7);cs=win?['#ffffff','#ffffff','#e2483c']:cs||['#e2483c','#f3a73a','#ffffff','#f4a7b9'];
+  for(let i=0;i<5+rr;i++){const a=r()*6.283,d=r()*rr,fx=Math.round(x+Math.cos(a)*d*1.4),fy=Math.round(y+Math.sin(a)*d*.7),c=cs[Math.floor(r()*cs.length)];
+    R(fx,fy+1,1,1,'#3c8a3a');R(fx-1,fy,3,1,c);R(fx,fy-1,1,3,c);R(fx,fy,1,1,win&&c==='#e2483c'?'#e2483c':'#ffd23f');}}
+function gdStones(x,y,n){const r=rng(x*13+y);for(let i=0;i<n;i++){const sx=Math.round(x+(r()-.5)*8),sy=Math.round(y+(r()-.5)*4),w=2+Math.floor(r()*2);
+  R(sx,sy+1,w+1,1,'#9f9ca2');R(sx,sy,w,1,'#cfd6da');R(sx,sy,1,1,'#eef3f2');}}
+function gdGround(win){const o=OX,q=OY,r=rng(91);
+  // the play area: a sandpit with a log rim under the seesaw, the pool deck's stone carried over to it as stepping stones
+  {const cx=o+WS.x,cy=q+WS.y+2;ell(cx,cy+1,38,12,'#8a5a36');ell(cx,cy,38,11,'#c99b5c');ell(cx,cy,35,9,'#d9c4a3');ell(cx-3,cy-2,24,5,'#e9dcc4');
+    for(let i=0;i<30;i++){const a=r()*6.283;R(Math.round(cx+Math.cos(a)*30*r()),Math.round(cy+Math.sin(a)*7*r()),1,1,'#c69f72');}}
+  // the farmyard: trampled earth in front of the order board, the beds, the crate and the berry bush
+  /* one worn yard, not puddles (Sisi saw blobs): a rounded rectangle with a ragged edge, grass tufts still growing in it,
+     thicker towards the rim, so it reads as ground people walk on every day */
+  {const cx=147,cy=534,A=90,B=48;
+    for(let y=cy-B-2;y<=cy+B+2;y++)for(let x=cx-A-2;x<=Math.min(240,cx+A+2);x++){const dx=Math.abs(x-cx)/A,dy=Math.abs(y-cy)/B,e=Math.pow(dx,4)+Math.pow(dy,4),n=.12*Math.sin(x*.7+y*.3)+.1*Math.sin(x*.23-y*.9);
+      if(e>1+n)continue;const rim=e>.62+n,h=((x>>1)*73+y*151+(y>>1)*29)%97;
+      if(rim&&h<45||!rim&&h<9){R(o+x,q+y,1,1,h%3?'#7dc46c':'#6bb35c');continue;}
+      R(o+x,q+y,1,1,h<16?'#caa476':h<20?'#e9dcc4':'#dab78c');}
+    for(let i=0;i<46;i++){const x=o+cx-A+8+Math.floor(r()*(A*2-16)),y=q+cy-B+6+Math.floor(r()*(B*2-12)),c=r()<.5?'#6bb35c':'#8fd17c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    for(let i=0;i<14;i++){const x=o+cx-A+10+Math.floor(r()*(A*2-20)),y=q+cy-B+8+Math.floor(r()*(B*2-16));R(x,y,3,1,'#f2d16b');R(x+1,y-1,1,1,'#dfa868');}}   /* a few straws */
+  // the paths: every edge first, then every fill, so the joins melt into each other
+  ell(o+FOUNT.x,q+FOUNT.y+4,42,19,'#a8987f');
+  GD_PATHS.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w+1,'#c4a978')));
+  ell(o+FOUNT.x,q+FOUNT.y+4,41,18,'#d9c4a3');
+  GD_PATHS.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w,'#d8c08f')));
+  GD_PATHS.forEach(P=>gdCurve(P.p,(x,y)=>{if(r()<.07)R(o+x+Math.round((r()-.5)*P.w*1.6),q+y,2,1,'#bfa577');else if(r()<.04)R(o+x+Math.round((r()-.5)*P.w*1.4),q+y,1,1,'#e9dcc4');}));
+  // the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone, grass creeping at the rim
+  {const cx=o+FOUNT.x,cy=q+FOUNT.y+4,RX=40,RY=17;
+    for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const px=cx+x,py=cy+y,row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
+      if((y+RY)%3===2||sx===5)R(px,py,1,1,'#b5aa93');else if((y+RY)%3===0&&sx===0)R(px,py,1,1,'#f6ead2');}
+    for(let i=0;i<26;i++){const a=r()*6.283,gx=Math.round(cx+Math.cos(a)*(RX+1)),gy=Math.round(cy+Math.sin(a)*(RY+1));R(gx,gy,2,1,'#6bb35c');R(gx,gy-1,1,1,'#8fd17c');}}
+  // stones where paths fork
+  [[110,374],[127,366],[108,498],[128,548],[110,568],[104,350],[154,246]].forEach(([x,y])=>gdStones(o+x,q+y,2));
+  // flowers along the paths and round the square, bushes where areas meet and along the edges
+  [[100,292],[132,318],[104,414],[134,424],[134,484],[104,528],[134,604],[104,612],[78,272],[164,272],[162,246],[80,242],[46,214],[184,222],[70,372],[160,352],[30,500],[200,600]].forEach(([x,y],i)=>gdFlowers(o+x,q+y,3+i%3,win));
+  [[8,296,7],[16,306,5],[232,286,6],[226,296,4],[12,414,6],[22,420,4],[30,424,3],[228,410,6],[218,418,4],[210,423,3],[100,174,4],[30,520,6],[22,530,4],[96,462,4],[24,612,6],[34,620,4],[210,614,5],[146,290,4],[154,294,3],[92,284,4],[84,290,3]].forEach(([x,y,rr])=>gdBush(o+x,q+y,rr,win));
+  [[16,312],[226,302],[24,426],[216,424],[30,536],[30,624],[150,298],[88,294]].forEach(([x,y])=>gdFlowers(o+x,q+y,2,win));
 }
 let clouds=[];
 function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/60));const tb=OY*.42+76;for(let i=0;i<n;i++)clouds.push({x:r()*W,y:tb+r()*Math.max(4,OY+88-tb),s:4+Math.floor(r()*4),v:1.5+r()*2.5});}

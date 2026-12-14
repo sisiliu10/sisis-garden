@@ -5,6 +5,20 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 11:00: the garden as one landscape (first pass)
+- Sisi: "objects look placed one by one on a green surface, not part of one living world"; more depth like Klondike,
+  keep the pixel style. Natural areas and transitions: square round the fountain, pool and seesaw as one play area,
+  beds + order board + crate as a farmyard, paths with curves and branches, bushes/flowers/stones at transitions.
+- Built in the background (`gdGround` in `02-draw.js`, own random, never blocks walking): a cobbled oval square round
+  the fountain (staggered stones, grass creeping at the rim); `GD_PATHS`, winding dirt paths: cottage door -> square,
+  square -> slide, square -> play lawn -> gate -> jetty, branches to the pool deck, the sandpit, the order board, the
+  crate and the washing line (edges drawn first so joins melt); a sandpit with a log rim under the seesaw; one worn
+  farmyard (ragged rounded rectangle, grass tufts and straws in it) round the board, the beds and the crate; bush groups,
+  flower clumps (white and red in winter) and stones at forks and edges. The old straight path is gone.
+- Tests: `--quick` all pass except "D weather: rain code 61 shows falling rain", which fails on origin/main too (since
+  last night's softer rain: too few moving pixels for the check). Not touched here; next session: fix the check or rain.
+- Next ideas: benches or lanterns on the square, a low hedge framing the play area, a little fence/gate into the farmyard.
+
 ## 14 Dec 2026, 10:50: garden level always in view, no shelf, no explanations
 - Sisi: no shelf stripes ("I don't like the Streifen"); levelling up should be clearer and the level visible without the
   catalogue; then "nicht erklären, nicht so text heavy". Built: the shelf is gone (rows just spaced). HUD chip `#lvl`
