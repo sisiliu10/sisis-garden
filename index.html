@@ -17338,17 +17338,23 @@ function vegSticker(k,zz){const st=VEG_STK[k];
 /* the plants in the beds (Sisi, 11 Dec 2026, her reference pictures of a lush pixel kitchen garden: "should look more like this"):
    fuller plants in rows, three small ones or two big ones per plot, no ink line round them but the darkest step of their own
    ramp (deep green leaves, dark brown roots and fruit), like the reference. The cards and the crate keep VEG_ART. */
-const VEG_BPAL={o:'#1f5a2e',D:'#2f7a3a',M:'#3c8a3a',m:'#5c9a3c',L:'#82b05a',H:'#b8e0a8',l:'#8fd17c',w:'#fffdf7',p:'#f4a7b9',r:'#e8506c',R:'#d9483b',q:'#c96f6f',x:'#5a3420',X:'#3b2a22',O:'#f2a03a',c:'#cf7652',y:'#ffd23f',Y:'#f2d16b',u:'#6a3aa0',v:'#b97a8c',a:'#a8e0da',A:'#6f9474',e:'#5f9a50',t:'#dfa868',T:'#c99b5c',s:'#dab78c',S:'#8a5a36'};
+const VEG_BPAL={W:'#c9a6e8',B:'#6a3aa0',b:'#6a3aa0',o:'#1f5a2e',D:'#2f7a3a',M:'#3c8a3a',m:'#5c9a3c',L:'#82b05a',H:'#b8e0a8',l:'#8fd17c',w:'#fffdf7',p:'#f4a7b9',r:'#e8506c',R:'#d9483b',q:'#c96f6f',x:'#5a3420',X:'#3b2a22',O:'#f2a03a',c:'#cf7652',y:'#ffd23f',Y:'#f2d16b',u:'#6a3aa0',v:'#b97a8c',a:'#a8e0da',A:'#6f9474',e:'#5f9a50',t:'#dfa868',T:'#c99b5c',s:'#dab78c',S:'#8a5a36'};
+// Mobile silhouettes fit within 15 x 17 pixels on the 16 x 20 planting grid.
 const VEG_BED={
-  radish:['.oo...oo.','oLLo.oLLo','oLmLoLmLo','oMmMoMmMo','.oDMoMDo.','..ooMoo..','..oppro..','.opwrRRx.','.xprrRRx.','..xrRRx..','...xxx...'],
-  carrot:['.l.H.l.','lLlHlLl','.lLHLl.','l.LlL.l','.L.L.L.','..LmL..','...m...','..OOO..','..OOc..','..Oc...','..c....'],
-  lettuce:['...ooooo...','.ooHlLHloo.','oHlLHlLHlLo','olHlLHlLHmo','oLlHlLlHlmo','oHlmHlHlLMo','oLlmLHlmLMo','.oMmLlLlmo.','..oMMmMMo..','...ooooo...'],
-  beet:['...o...o...','..oLo.oLo..','.oLmvooLmo.','oLmMLvLmMLo','oMLmMvMvmMo','oMmMDvvMmDo','.oDDovoDDo.','..oDovvDo..','...xqvqx...','..xqrqqux..','..xqqquux..','...xquux...','....xxx....'],
-  cabbage:['....ooooo....','..ooLHHHLoo..','.oLmHLLLHmLo.','oLmHLHHHLHmLo','oLHLHHHHHLHmo','omHLHHHHHLHMo','oMLHLHHHLHLMo','oMmLHLLLHLmMo','oDMmLHHHLmMDo','.oDMmLLLmMDo.','..ooDMMMDoo..','....ooooo....'],
-  straw:['...oo.oo...','..oLmoLmo..','.oLmMoMmLo.','oLmMLmLMmLo','oMmLmMmLmMo','oDMmDMDmMDo','xRoDDoDDoRx','RrRoooooxRr','xRyx...xRyx','.xRx...xRx.','..x.....x..'],
-  potato:['..w.....w..','.wyw.w.wyw.','.owoLwyowo.','oLmLmwLmLmo','oMmMLmMLmMo','oMmDMmMmMDo','oDMmMDMmMDo','.oDMDoDMDo.','.xtxoxoxtx.','xtTTxtxtTTx','.xxx.x.xxx.'],
-  tomato:['....s....','..oos....','.oLmsoo..','oLmMsLmo.','oMRrsMmo.','.oRRsRro.','..oxsRRo.','.oLmsxxo.','oLmMsLmo.','oMmDsRro.','.oRrsRRo.','.oRRsxx..','..xxsLo..','..oLsmo..','...oso...','....S....'],
-  pumpkin:['.......oo........','..oo..oMo..ooo...','.oMMo.oMo.oMDMo..','oMDDMoxSxoMDMDo..','oDMDoxOOOxoDDo...','.oDoxOyOcOOxo....','..xOyOOcOOOcx....','.xOyOOOcOOOOcx...','.xOOOOOcOOOOcx...','oxOOOOcOOOOOcxm.m','oxcOOOcOOOOccx.mm','.oxccOcOOOcccxm..','..oxxccccccxxm...','....xxxxxxxx.....'],
+  radish:["....oo.....",".oo.oLo.oo.","oLmoomoHLmo","oLmMoMoLmMo",".oDMoMoMDo.","..ooMDooo..","..xxrrrxx..",".xrppprrRx.","xrwwprrrRRx","xrpprrrrRRx","xrrrrrrRRRx",".xRRRRRqqx.","..xxpwwxx..","....xwx....",".....x....."],
+  carrot:[".....oo....",".oo.oLmo.oo","oLmoHLmoMLo","oLmmoLomLmo",".omMoMoMDo.","..ooMMDoo..","..xxcccxx..",".xYYYYOOcx.","xYwYOOOOOcx","xYOOOcccOcx",".xOOOOOOcx.",".xYccOOOcx.","..xOOOOcx..","..xOOcccx..","...xOOcx...","...xOcx....","....xx....."],
+  lettuce:[".....ooooo.....","..oooHLHLLooo..",".oHLLoLLmLHLLo.","oHLmLLoLoLLmLLo","oLmmoLHHLomLLmo",".omLHLLLmLLmmo.","oHLmLLmLLmLoLLo","oLLmoLmmmoLLmmo","omLLmoooomLmMmo",".oMmLLmmLLmMDo.","..oDMmmmmmMDo..","...ooDDDDDoo...",".....ooooo....."],
+  cabbage:[".....ooooo.....","...ooHaaHHoo...","..oaHwwwwHlao..",".oaHwwwHHHHleo.","oaeHwwHHllleeao","oaleHHllleeelao","oDllleeeDeellDo","oDellaDDDelllDo",".oDelllaaellDo.",".oDDeellleeDDo.","..ooDDeeeDDoo..","....ooooooo...."],
+  tomato:["......oo.....",".....oMo.....","..oooMmoooo..",".oLmMMLmMmo..","..xRoMoRRxx..",".xROORRRRRRx.","xROYYORRORRRx","xROOORRRRRRRx","xRRRRRRRRRRRx","xrRRRRRRRRRrx",".xrrrrrrrrrx.","..xxxxxxxxx.."],
+  potato:["...oo.....oo..","..oLmo...oLmo.",".oLLmo.ooLmMo.",".oMmMooLmMDo..","..ooMDMDoo....","...xxxx..xxx..","..xYYYYxxYttx.",".xYwYtttxYtTtx","xYYtttTtxTTTtx","xYttTttTxxxxxx","xtttttTTxYtTtx",".xTTTTTxYttTTx","..xxxxx.xTTTx.",".........xxx.."],
+  straw:[".....oo......","..oooLmoooo..",".oHLmoMoLmLo.","oLmmoLMmLmMmo",".ooMDomDMooo.",".xrroRororrx.","xrpprrrrrrrRx","xrwyrryrryrRx","xrrrrrrrrrRRx",".xrryrrryrRx.",".xrrrrrrrRRx.","..xrrryrRRx..","...xrRRRRx...","....xRRRx....",".....xxx....."],
+  beet:["..oo....oo...",".oLmo..oLmo..","oLmMo.ooLmMo.","oMvMooLovmMo.",".oMvooMovoo..","..oovvovo....","...xvvvxx....","..xppqqvvx...",".xppqqqvvvx..","uxpqqqvvvvux.","uvqqvvvvvuux.",".uvvvvvuuux..","..uvvuuuux...","...uuuuux....",".....uu......","......u......"],
+  pumpkin:[".......oo......","......oMo..ooo.","..ooo.oMo.oLmo.",".oLmmoxSxoMDo..","..ooxOOOcxoo...","..xcOYOOOcccx..",".xYOcYOOOcOOcx.","xYOcYOOOOOcOOcx","xYOcYOOOOOcOOcx","xOOcOOOOOOcOOcx","xOOcOOOOOOcOccx",".xOccOOOOccOcx.","..xcccccccccx..","...xxxxxxxxx..."],
+  corn:[".....ooo.....","....oYYyo....","...oYwYyyo...","...oyyOyyO...","..oYwYyYyyo..","..oyyOyyOyo..","oooyYyYyyYooo","oLoyyOyyOyoLo","oLmoYyYyYoLmo","oMLmoOyyomLMo",".oMLmoYoLmMo.",".oDMLmomMDo..","..oDMmmMDo...","...ooDDoo....",".....oo......"],
+  pea:[".........oo..","........oLmo.","......ooMooo.",".....oHLmLmo.","....oHLHLoMo.","...oLmLLmMo..","..oHLmmoMo...",".oHLHLoMo....",".oLmLmMo.....","oHLmoMo......","oLmMMo.......","oMMoo........","ooo.........."],
+  aubergine:[".......oo...","......oMo...","....ooMDoo..","...oLmLmMmo.","..ooMoMoDoo.","...uBuBuBu..","...uWBBbbu..","..uWWBbbbbu.",".uWWBBbbbbu.","uWWBBbbbbbu.","uWBBbbbbbuu.","uBBbbbbbuu..","ubbbbbuuu...",".uuuuuu....."],
+  melon:["......oo.ooo...",".....oMooLmo...",".....oMoooo....","....ooooooo....","..ooLlMDmLLoo..",".oLmLlMDmLLmMo.","oLmMLlMDmLLmMMo","oLmMLlMDmLLmMMo","oMmMLlMDmLLmMDo","oMmMmLMDmLmmMDo",".oMmMmMDmmmMDo.","..ooDDDMDDDoo..","....ooooooo...."],
+  sunflower:[".....yyy.....","..yyOyOyOyy..","..yOxxxxxOy..",".yOxSSSSSxOy.",".yOxSxSxSxOy.",".yOxSSSSSxOy.","..yOxxxxxOy..","..yyOyOyOyy..",".....yyy.....","......o..ooo.",".ooo..ooHLmo.",".oLmo.oLmMo..","..oMmoooo....","...oooo......","......o......"],
   sprout:['.o.o.','oLoLo','.oMo.','..m..'],
   young:['...o...o...','..oLo.oLo..','.oLmLoLmLo.','oLmMLoLMmLo','oMmMoMoMmMo','.oDMoMoMDo.','..ooDMDoo..','....oDo....']
 };
@@ -17359,8 +17365,8 @@ function vgBedArt(k,bx,by){const a=VEG_BED[k];if(!a){const v=vegBy(k);if(v&&VEG_
    One continuous ground layer; dark marks indicate depth, yellow is for ripe crops.
    Keep the six-column save order. Sprites and touch cells share the same grid. */
 const VG_STYLE=Object.freeze({
-  soil:'#a06c48', earth:'#8a5a36', shade:'#6e4632', deep:'#6b4430',
-  glint:'#cf9670', gold:'#ffd23f', light:'#f6ead2'
+  rim:'#6f9f4a', soil:'#dfa868', earth:'#c99b5c', shade:'#a06c48', deep:'#8a5a36',
+  glint:'#dab78c', gold:'#ffd23f', light:'#f6ead2'
 });
 const VG_COLS=6, VG_STEP=16, VG_FIRST=1+VG_STEP/2, VG_ROOT=4;
 const VGX=132,VBW=VG_COLS*VG_STEP+2,VBH=20,VBED_COST=[0,60,150];
@@ -17405,26 +17411,34 @@ function vgLeft(q){const s=Math.max(0,Math.ceil((q.t+vegBy(q.c).ms-vgNow())/1000
   if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
 function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(m/60)+' h';}
 
-// Draw the silhouette once, so adding a row never creates an internal border.
+// Each unlocked row extends the same three paired beds.
 function drawVegSoil(){
-  const nb=vgBeds(), h=nb*VBH, x=VGX, y=VBEDS[0].y0, w=VBW;
+  const nb=vgBeds(), h=nb*VBH, x=VGX, y=VBEDS[0].y0;
   const C=VG_STYLE, plots=vgHere().p;
-  R(x+2,y+2,w-4,h-4,C.soil);
-  R(x+4,y+1,w-8,h-2,C.soil);
-  R(x+1,y+4,w-2,h-8,C.soil);
-  for(const [offset,len] of [[6,13],[25,8],[36,19],[63,14],[80,11]]){
-    R(x+offset,y,len,1,C.soil);
-    R(x+w-offset-len,y+h-1,len,1,C.earth);
+  // Pair adjacent columns visually without shrinking the touch cells.
+  for(let col=0;col<VG_COLS;col+=2){
+    const left=x+col*VG_STEP+2, width=2*VG_STEP-2;
+    R(left+2,y,width-4,h,C.rim);
+    R(left,y+2,width,h-4,C.rim);
+    R(left+1,y+1,width-2,h-2,C.soil);
+    R(left+2,y+1,width-4,1,C.glint);
+    R(left+2,y+h-2,width-4,1,C.earth);
+    for(let k=1;k<nb;k++){
+      const seam=y+k*VBH;
+      R(left+2,seam,width-4,1,C.earth);
+      R(left+3,seam+1,width-6,1,C.glint);
+    }
+    for(let k=0;k<nb;k++){
+      const mid=left+VG_STEP-1, top=y+k*VBH;
+      for(let d=3;d<VBH-2;d+=4)R(mid,top+d,1,2,C.earth);
+    }
   }
-  R(x+4,y+h-2,w-8,1,C.earth);
   for(let k=0;k<nb;k++){
     const top=y+k*VBH;
-    R(x,top+5+k,1,7,C.soil);
-    R(x+w-1,top+9-k,1,6,C.earth);
     for(let j=0;j<VG_COLS;j++){
       const i=k*VG_COLS+j, [cx,cy]=VPLOTS[i];
       // Sparse, fixed crumbs between plants. Leave the root area clear.
-      const dx=cx+(i%2?6:-6), dy=top+3+(i*7)%11;
+      const dx=cx+(i%2?5:-5), dy=top+3+(i*7)%11;
       R(dx,dy,2,1,C.earth);
       if(i%3===0)R(dx+1,dy-1,1,1,C.glint);
       if(plots[i])continue;
@@ -17458,11 +17472,11 @@ function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgPlant1(q.c,p,cx,cy+VG_ROOT);
   if(p>=1&&!visiting){
-    const x=cx+5,y=cy-8;
+    const x=cx+6,y=cy-9;
     if((Math.floor(t*2)+i)%4===0){
       R(x,y-1,1,3,VG_STYLE.gold);R(x-1,y,3,1,VG_STYLE.gold);
+      R(x,y,1,1,VG_STYLE.light);
     }
-    R(x,y,1,1,VG_STYLE.light);
   }
 }
 // a short line above a plot ("Carrot, ready in 40 min"): the same dark name tag as over people, on whole pixels
