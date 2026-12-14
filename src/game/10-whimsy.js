@@ -119,13 +119,6 @@ function drawIceIcon(){
   [[8,'#f4a0b8'],[13,'#a8e8c8'],[18,'#8a5a36']].forEach(([x,c])=>R(x,11,4,2,c));
   for(const wx of [10,22]){disc(wx,23,2,'#3a3440');R(wx,23,1,1,'#c9ced6');}
 }
-function drawTreeIcon(){
-  disc(16,9,9,'#2f7a3a');disc(9,11,6,'#2f7a3a');disc(23,11,6,'#2f7a3a');disc(15,7,6,'#3f9a44');R(12,3,3,1,'#7cd05e');
-  R(14,14,4,12,'#7a5434');R(14,14,1,12,'#9a6a44');
-  R(8,11,16,6,'#c08a54');R(8,13,16,1,'#a06a3a');R(18,12,3,5,'#6a4228');R(10,12,3,3,'#9fd0f0');
-  for(let i=0;i<5;i++)R(7+i,10-i,18-2*i,1,i%2?'#c0573a':'#9a3a28');R(6,17,20,1,'#8a5a36');
-  R(15,18,1,8,'#c99260');R(17,18,1,8,'#c99260');for(let y=20;y<26;y+=3)R(15,y,3,1,'#c99260');
-}
 
 /* ---------- the telescope ---------- */
 function onScope(lx,ly){return hereOwns('scope')&&Math.abs(lx-SCOPE.x)<9&&ly>SCOPE.y-24&&ly<SCOPE.y+3;}

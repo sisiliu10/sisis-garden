@@ -5,6 +5,21 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 00:05: Weggeräumtes finden, Drag & Drop, Sounds (live, Sisi: "live")
+- Wegräumen: Sticker fliegt im Bogen in „+ Add“, der hüpft; „Stored“-Sticker unter „+ Add“ und in der Leiste holen es zurück.
+- Deko ziehen und loslassen; neue Klänge lift/drop/stow (vorher war `Sfx.pop` gar nicht da, Wegräumen war stumm), Vibration beim Absetzen.
+- Verschiebe-Leiste im Papier-Stil der „+ Add“-Karte. Sisi: überall Sticker-Stil, immer ästhetisch.
+
+
+## 14 Dec 2026, 23:59: der Laden ist ein Katalog
+- Sisi: "wie bei Panfu so ein furniture Katalog", "mit purchase confirmation", "sticker artiges Design überall", Richtung
+  "Sticker sheet on paper" gewählt. Der Münz-Laden ist jetzt ein Papierbuch: Deckblatt mit Inhalt, zwei Sachen pro Seite
+  als ausgestanzte Sticker, kurzer Name und Preis darunter, Baumhaus und Auto je eine Seite; Handy eine Seite, Computer
+  zwei; blättern über Eselsohren, Wischen, Pfeiltasten. Kaufen: Tipp öffnet eine Karte mit nur "Buy".
+- Sisi: "gucke bei allen Sachen ob die wirklich gut aussehen": neu gezeichnet Flamingo (Wasserring statt Block),
+  Trampolin (ohne Schattenblock), Seifenblasen (Wolke), Laternen (warmes Glas, auch im Garten), Stehlampe (Schirm, auch im
+  Haus), Köder (Wurmdose), Baumhaus (das echte), Lagerfeuer (ohne losen Funken). Neue Journey "catalogue".
+- Offen: neue Möbel fürs Cottage (Sofa, Tisch, Regal)?
 ## 15 Dec 2026, 00:05: Haus-Upgrades, Bank mit Tageswunsch, Upgrade-Moment (live)
 - Sisi: "man sollte sein Haus upgraden können", "mehrere Häuser kaufen und austauschen (Iglu, Baumhaus, Villa)", "Dinger gut upgraden", "mehr Wow-Effekt" (Bild mit LEVEL UP!-Band).
 - Built (`10-house.js`): Häuser am Platz der Hütte, Tür immer bei HX: Hütte (gratis), Iglu 600 (nur Dez.-Feb. kaufbar), Villa 6000 + 40 Holz. "+ Add" -> Haus-Sticker -> Karte "Your house" (Sticker, ein Wort, Preis, erster Tipp "Build?", zweiter kauft). Gewohnt wird in `hs` der Münz-Zeile (öffentlich, Besucher sehen es).

@@ -77,14 +77,14 @@ const FLAMES=[
 const FLAME_C={r:'#d9482b',o:'#f28c28',y:'#ffc93c',w:'#fff2b3'};
 function drawFireStones(x,y,front){for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
   const px=Math.round(x+Math.cos(a)*8),py=Math.round(y-1+s*3);R(px-1,py-1,3,2,'#7d7a84');R(px-1,py-1,2,1,'#a6a3ad');R(px-1,py+1,3,1,'#4e4b56');}}
-function drawCampfire(x,y,t,night){
+function drawCampfire(x,y,t,night,still){
   if(night&&X===g)nightLight(x,y-1,24+(Math.sin(t*7)>.85?1:0));   // its light lifts the dark round it in two steps (13 Dec 2026)
   drawFireStones(x,y,false);
   R(x-6,y-3,5,2,'#6a3e24');R(x+1,y-3,5,2,'#7a4a2c');R(x-2,y-4,4,2,'#8a5530');R(x-6,y-3,1,1,'#d8a76a');R(x+5,y-3,1,1,'#d8a76a');
   R(x-3,y-2,6,1,'#ff7a2a');
   const F=FLAMES[(Math.floor(t*8)%3+3)%3];
   F.forEach((row,i)=>{for(let j=0;j<row.length;j++){const c=FLAME_C[row[j]];if(c)R(x-5+j,y-15+i,1,1,c);}});
-  for(let i=0;i<3;i++){const k=(t*.55+i/3)%1;if(k>.8)continue;R(Math.round(x+Math.sin(i*2.3+t*1.7)*3),Math.round(y-15-k*14),1,1,k<.4?'#ffd25a':'#ff8a3a');}   // embers rising
+  if(!still)for(let i=0;i<3;i++){const k=(t*.55+i/3)%1;if(k>.8)continue;R(Math.round(x+Math.sin(i*2.3+t*1.7)*3),Math.round(y-15-k*14),1,1,k<.4?'#ffd25a':'#ff8a3a');}   // embers rising
   drawFireStones(x,y,true);
 }
 function drawLogSeat(x,y,outer){
