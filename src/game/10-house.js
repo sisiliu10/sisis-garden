@@ -165,7 +165,7 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
       if(mine&&!up){w.hs=h.id;saveWallet();hsArm=null;hsPuff();openHouseCard();return;}
       if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=w.n<h.p?(h.p-w.n)+' more coins':(h.wood-wood)+' more firewood';return;}
       if(hsArm!==h.id){hsArm=h.id;try{Sfx.click();}catch(e){}openHouseCard();return;}
-      if(houseBuy(h.id))openHouseCard();};
+      houseBuy(h.id);};
     box.appendChild(b);});
   vgM.querySelector('#vegN').textContent='';
   vgM.classList.add('show');}
@@ -173,7 +173,7 @@ function houseBuy(id){const h=HOUSES.concat(HUPS).find(q=>q.id===id),w=wallet(),
   if(w.n<h.p||(m.b.wood||0)<(h.wood||0)||(h.win&&!hsWinter()))return false;
   w.n-=h.p;if(h.wood){m.b.wood-=h.wood;if(!m.b.wood)delete m.b.wood;vgSave();}
   w.own.push(id);if(HOUSES.includes(h))w.hs=id;saveWallet();hsArm=null;
-  try{Sfx.yay(.45);}catch(e){}buzz&&buzz('win');hsPuff();return true;}
+  hsPuff();vgClose();upWow('UPGRADE!',houseCanvas(id),id==='porch'?'A bench by your door!':'You built the '+h.n+'!');return true;}
 function hsPuff(){for(let k=0;k<14;k++)spawn({kind:'puff',x:HC-24+Math.random()*48,y:HB-4-Math.random()*30,vy:-8,life:.6});
   for(let k=0;k<8;k++)spawn({kind:'spark',x:HC-20+Math.random()*40,y:HB-40+Math.random()*10,vy:-12,life:.6});}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aHouse';b.type='button';b.textContent='Your house';
@@ -189,3 +189,26 @@ window.__houseWood=n=>{const m=vgMine();m.b.wood=n;vgSave();};
 window.__porchSpot=()=>[(VX+PORCH.x)*S,(OY+PORCH.y-14-camR)*S];
 window.__wishGive=()=>{const m=vgMine(),v=wishVeg();m.b[v.k]=(m.b[v.k]||0)+1;vgSave();return v.k;};
 window.__houseCard=()=>openHouseCard();
+
+/* ---- the upgrade moment (Sisi, 14 Dec 2026: "wenn man was upgradet sollte sowas kommen, mehr Wow-Effekt", with a
+   picture of a "LEVEL UP!" band): a band across the screen, a big yellow pixel word, the thing itself big in the middle
+   with a burst of hard-pixel sparkles, one short line on paper under it. A tap or 2.8 s closes it. For every upgrade:
+   upWow(word, canvas, line) (houses, the bench, barn tools, garden beds). ---- */
+let upWowT=0;
+function upWow(word,pic,line){let el=document.getElementById('upwow');
+  if(!el){el=document.createElement('div');el.id='upwow';el.setAttribute('role','status');el.innerHTML='<div class="uwb"><b class="uwt"></b><div class="uwp"><canvas class="uws" width="120" height="80"></canvas></div><span class="uwl"></span></div>';
+    document.body.appendChild(el);document.addEventListener('pointerdown',()=>{if(el.classList.contains('show')&&performance.now()-upWow.at>500)upWowClose();},true);}
+  el.querySelector('.uwt').textContent=word;el.querySelector('.uwl').textContent=line;
+  const box=el.querySelector('.uwp');[...box.querySelectorAll(':scope>:not(.uws)')].forEach(n=>n.remove());if(pic){pic.classList.add('uwi');box.appendChild(pic);}
+  upWow.at=performance.now();el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  try{Sfx.yay(.6);setTimeout(()=>{try{Sfx.coin(true);}catch(e){}},260);}catch(e){}buzz&&buzz('win');
+  const cv=el.querySelector('.uws'),x=cv.getContext('2d'),P=[],C=['#fffdf7','#ffd23f','#f49ab8','#fffdf7','#8fd17c'];
+  for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,v=18+Math.random()*44;P.push({a,v,c:C[i%C.length],s:Math.random()<.3?2:1,d:Math.random()*.25});}
+  const t0=performance.now(),id=++upWowT;
+  const step=()=>{if(id!==upWowT)return;const t=(performance.now()-t0)/1000;x.clearRect(0,0,120,80);
+    P.forEach(p=>{const k=t-p.d;if(k<0||k>1.4)return;const r=p.v*(1-Math.pow(1-Math.min(1,k/1.1),3)),px=Math.round(60+Math.cos(p.a)*r*1.4),py=Math.round(40+Math.sin(p.a)*r*.9);
+      if(k>1.1&&Math.floor(k*20)%2)return;x.fillStyle=p.c;x.fillRect(px,py,p.s,p.s);if(p.s===2){x.fillRect(px-1,py+.5|0,1,1);x.fillRect(px+2,py+.5|0,1,1);}});
+    if(t<1.6)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+  clearTimeout(upWow.h);upWow.h=setTimeout(upWowClose,2800);}
+function upWowClose(){const el=document.getElementById('upwow');if(el)el.classList.remove('show');upWowT++;}

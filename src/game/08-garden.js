@@ -160,7 +160,7 @@ function burst(p,n){const [x,y]=posOf(p),top=plantTop(p);setTimeout(()=>{for(let
 let parts=[];
 function spawn(o){parts.push(Object.assign({life:1,age:0},o));}
 const flies=[]; // only neglect flies now (drawFlies); they vanish as soon as a plant is watered
-const FARM_START=874;
+const FARM_START=810;
 const av={x:120,y:FARM_START,back:false,moving:false,target:null,water:0,pourFor:null};
 const host={x:40,y:172};
 function drawSleeper(t){
@@ -288,7 +288,7 @@ function gardenDown(e){
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
       if(!blocked(tx,ty)){startHop(tx,ty);return;}}
-    if((ly>700||av.y>700)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
+    if((ly>636||av.y>636)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
     av.target={x:tx,y:ty};}
 }
 

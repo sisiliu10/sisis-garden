@@ -92,7 +92,7 @@ login: Supabase. Email: Resend.
   letter by letter, in-character errors, the room's chat bar hidden. The honest note ("A note on conversations": she is
   an AI, what goes to Anthropic) is one tap deeper and must stay accurate. Panel art 3 CSS px per art pixel (`IDA_PX`).
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
-- Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 700): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
+- Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 1046 with the farm; 14 Dec 2026 night, Sisi "zu weitläufig": hedge to jetty 116 rows instead of 180, everything from the jetty down 64 rows higher; saved spots from before go through `lay2`, rows carry `ly:1`): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
   vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.

@@ -112,38 +112,38 @@ const VG_STYLE=Object.freeze({
 const VG_STEP=30, VG_ROOT=6, VBW=3*VG_STEP, VBH=2*VG_STEP;
 const VBED_COST=[0,60,150,240,360,500];
 const VBEDS=VBED_COST.map((_,k)=>{
-  const x0=k%2?132:18,y0=803+82*Math.floor(k/2);
+  const x0=k%2?132:18,y0=739+82*Math.floor(k/2);
   return {x0,y0,x1:x0+VBW,y1:y0+VBH};
 });
 const VPLOTS=VBEDS.flatMap(b=>Array.from({length:6},(_,j)=>
   [b.x0+15+(j%3)*VG_STEP,b.y0+15+Math.floor(j/3)*VG_STEP]));
 const vgBedOf=i=>Math.floor(i/6),vgBedRect=k=>VBEDS[k];
-const VZONE={x0:0,y0:706,x1:240,y1:WORLD_H};
-const VCRATE={x:53,y:785};
+const VZONE={x0:0,y0:642,x1:240,y1:WORLD_H};
+const VCRATE={x:53,y:721};
 let farmDoor=false;
 function farmFocus(){focusArea('farm');}
 function farmTap(x,y){
   if(scene!=='garden'||riding||av.swim)return false;
-  if(vgBeds()<5&&Math.abs(x-170)<19&&Math.abs(y-(924+82*Math.floor((vgBeds()-1)/2)))<19){
+  if(vgBeds()<5&&Math.abs(x-170)<19&&Math.abs(y-(860+82*Math.floor((vgBeds()-1)/2)))<19){
     spawn({kind:'heart',x:170,y:y-14,vy:-15,life:1});return true;
   }
-  if(Math.abs(x-186)<26&&y>781-52&&y<785){gGo(186,787,()=>{av.back=true;enterBarn();});return true;}   /* into the barn: the tool wall (03-barn.js) */
+  if(Math.abs(x-186)<26&&y>717-52&&y<721){gGo(186,723,()=>{av.back=true;enterBarn();});return true;}   /* into the barn: the tool wall (03-barn.js) */
   for(const [sx,sy] of FARM_SIGNS){
     if(Math.abs(x-sx)>13||y<sy-23||y>sy+4)continue;
-    if(sy<700)farmFocus();
+    if(sy<636)farmFocus();
     else focusArea('garden');
     return true;
   }
   return false;
 }
-const FARM_SIGNS=[[141,220],[142,782]];
+const FARM_SIGNS=[[141,220],[142,718]];
 /* the two farm signs stand in the garden's depth order, not in the baked ground (Sisi, 14 Dec 2026: the alpaca stood on
    the one by the fountain); their posts block like the mailbox's */
 function farmSignDraw(x,y){
     R(x-2,y-14,4,15,'#6e4632');R(x-1,y-12,2,12,'#a06c48');
     R(x-9,y-20,19,14,'#2a2430');R(x-8,y-19,17,12,'#dab78c');
     R(x-8,y-19,17,1,'#f6ead2');R(x-8,y-8,17,1,'#a06c48');
-    if(y<700){
+    if(y<636){
       // Native-size sign icon so the carrot stays legible at the smallest phone scale.
       R(x-1,y-18,2,4,'#2f7a3a');R(x-3,y-17,2,2,'#4f9e43');R(x+1,y-17,2,2,'#4f9e43');
       for(let j=0;j<3;j++){
@@ -219,8 +219,8 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
 function farmLandscape(win){
   const grass=rng(221),rand=rng(5402);
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
-  for(let i=0;i<Math.floor(BW*(WORLD_H-700)/90);i++){
-    const x=Math.floor(grass()*BW)-OX,y=704+Math.floor(grass()*(WORLD_H-708));
+  for(let i=0;i<Math.floor(BW*(WORLD_H-636)/90);i++){
+    const x=Math.floor(grass()*BW)-OX,y=640+Math.floor(grass()*(WORLD_H-644));
     const c=grass()<.5?'#6bb35c':'#8fd17c';   /* the garden's own two grass greens */
     R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);
   }
@@ -230,29 +230,29 @@ function farmLandscape(win){
       R(x+Math.floor(rand()*(w-2)),y+Math.floor(rand()*h),2,1,rand()<.5?'#caa476':'#d9c4a3');
     }
   }
-  farmTrail(111,702,18,99);
-  for(const [x,y] of [[119,689],[121,696]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
-  farmTrail(40,785,158,14);
-  farmTrail(173,780,14,10);
+  farmTrail(111,638,18,99);
+  for(const [x,y] of [[119,625],[121,632]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
+  farmTrail(40,721,158,14);
+  farmTrail(173,716,14,10);
 
   /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
      garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
   {const fr=rng(7781);for(let i=0;i<140;i++){
-    const x=Math.floor(fr()*(240+2*OX))-OX,y=580+Math.floor(fr()*136),keep=fr()<Math.pow((y-580)/136,1.4);
+    const x=Math.floor(fr()*(240+2*OX))-OX,y=516+Math.floor(fr()*136),keep=fr()<Math.pow((y-516)/136,1.4);
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
     R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
-  farmBush(4,628,7,win,false);farmTree(-10,672,15,win);farmBush(14,700,6,win,true);
-  farmBush(226,716,6,win,false);
+  farmBush(4,564,7,win,false);farmTree(-10,608,15,win);farmBush(14,636,6,win,true);
+  farmBush(226,652,6,win,false);
   for(let i=0;i<200;i++){
-    const x=Math.floor(rand()*240),y=716+Math.floor(rand()*357);
-    if(Math.abs(x-120)<13||y>781&&y<1046&&x>14&&x<226)continue;
+    const x=Math.floor(rand()*240),y=652+Math.floor(rand()*357);
+    if(Math.abs(x-120)<13||y>717&&y<982&&x>14&&x<226)continue;
     R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
      the top, no row of crowns across it, and the lighter yard grass thins out upwards instead of starting at a line */
-  for(const y of [1059])for(const x of [6,134]){
+  for(const y of [995])for(const x of [6,134]){
     const len=100;
     for(const dy of [-7,-3]){
       R(x,y+dy,len,3,'#6e4632');R(x,y+dy,len,1,'#cf9670');
@@ -263,23 +263,23 @@ function farmLandscape(win){
     }
   }
   // Clumps leave open breaks between crowns. The cottage is the tallest landmark.
-  for(const [x,y,r] of [[3,728,22],[218,715,24],
-    [6,1072,24],[70,1096,15],[176,1098,17],[234,1071,26]])
+  for(const [x,y,r] of [[3,664,22],[218,651,24],
+    [6,1008,24],[70,1032,15],[176,1034,17],[234,1007,26]])
     farmTree(x,y,r,win,{fruit:x===176?5:0});
-  for(const [x,y,r] of [[9,762,11],[22,770,7],[231,787,9],[5,859,7],[0,884,11],[234,925,8],[238,953,11],[12,1039,8]])
+  for(const [x,y,r] of [[9,698,11],[22,706,7],[231,723,9],[5,795,7],[0,820,11],[234,861,8],[238,889,11],[12,975,8]])
     farmBush(x,y,r,win,true);
   for(const side of [-1,1])for(let u=0;u<OX;u+=72){
     const x=120+side*(149+u);
     for(let i=0;i<4;i++){
-      const y=743+i*93+Math.floor(rand()*39);
+      const y=679+i*93+Math.floor(rand()*39);
       farmTree(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
       if(i%2===0)farmTree(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
       if(i%2===1)farmBush(x-side*18,y+28,7,win,false);
     }
   }
   // Plant an old apple tree beside the harvest stand.
-  farmTree(34,738,18,false,{fruit:6});
-  for(const [x,y] of [[22,734],[38,744],[35,729],[47,734]]){
+  farmTree(34,674,18,false,{fruit:6});
+  for(const [x,y] of [[22,670],[38,680],[35,665],[47,670]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
 }
@@ -318,10 +318,10 @@ function vgPropCan(x,y){vgPropShadow(x,y,6);
   R(x+4,y-4,1,2,'#2a2430');R(x+5,y-5,1,1,'#2a2430');R(x+6,y-6,2,1,'#2a2430');R(x+6,y-7,2,1,'#7a90c2');}
 function farmGarden(t,nb){
   const night=skyState().night;
-  const rows=Math.ceil(nb/2),end=874+82*(rows-1);
-  farmTrail(111,793,18,end-781);
+  const rows=Math.ceil(nb/2),end=810+82*(rows-1);
+  farmTrail(111,729,18,end-717);
   for(let i=0;i<rows;i++){
-    const y=867+i*82;
+    const y=803+i*82;
     farmTrail(26,y,i*2+2<=nb?187:94,14);
   }
   for(let j=0;j<5;j++){
@@ -329,33 +329,33 @@ function farmGarden(t,nb){
     ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');
   }
   for(let i=0;i<10;i++){   /* a few daisies, not a border of them */
-    const x=i%2?6+i%7:228+i%6,y=800+(i*97)%230;
-    if(Math.abs(y-912)<16||Math.abs(y-996)<14||Math.abs(y-858)<16||Math.abs(y-992)<16)continue;
+    const x=i%2?6+i%7:228+i%6,y=736+(i*97)%230;
+    if(Math.abs(y-848)<16||Math.abs(y-932)<14||Math.abs(y-794)<16||Math.abs(y-928)<16)continue;
     R(x,y,1,2,'#4f9e43');R(x-1,y-1,3,1,i%3?'#fffdf7':'#f4a7b9');R(x,y-2,1,3,i%3?'#fffdf7':'#f4a7b9');R(x,y-1,1,1,'#ffd23f');
   }
-  vgPropCrate(10,912,['#f2a03a','#f2a03a','#d9483b','#f2a03a']);
-  if(nb>=3)vgPropCan(10,996);
-  vgPropBarrel(229,858);
-  vgPropCrate(229,992,['#d9483b','#8fd17c','#d9483b','#e8506c']);
+  vgPropCrate(10,848,['#f2a03a','#f2a03a','#d9483b','#f2a03a']);
+  if(nb>=3)vgPropCan(10,932);
+  vgPropBarrel(229,794);
+  vgPropCrate(229,928,['#d9483b','#8fd17c','#d9483b','#e8506c']);
   if(nb<5){
     const y=end+62;
     /* no second alpaca on the farm (Sisi, 14 Dec 2026: "2x Lama macht keinen Sinn, nur oben") */
     if(nb<3){
-      for(const [x,b,r] of [[19,971,9],[29,971,7],[101,1001,8],[21,1009,6],[89,1013,7]])
+      for(const [x,b,r] of [[19,907,9],[29,907,7],[101,937,8],[21,945,6],[89,949,7]])
         farmBush(x,b,r,false,true);
-      ell(61,994,45,19,'#6f9f4a');ell(60,992,44,19,'#caa476');
-      ell(60,991,41,17,'#4796a8');ell(60,993,41,15,'#52a3b4');
-      for(const [x,b] of [[35,990],[43,994],[76,1001],[84,999]]){
+      ell(61,930,45,19,'#6f9f4a');ell(60,928,44,19,'#caa476');
+      ell(60,927,41,17,'#4796a8');ell(60,929,41,15,'#52a3b4');
+      for(const [x,b] of [[35,926],[43,930],[76,937],[84,935]]){
         ell(x,b,4,2,'#2f7a3a');ell(x,b-1,4,1,'#84bc52');
         R(x,b-3,2,2,'#f4a7b9');R(x,b-4,1,1,'#fffdf7');
       }
-      for(let i=0;i<6;i++)R(31+i*10+Math.round(2*Math.sin(t*2+i)),986+i%3*7,4,1,'#a8e0da');
-      for(const [x,b] of [[18,986],[96,989],[66,1011]]){
+      for(let i=0;i<6;i++)R(31+i*10+Math.round(2*Math.sin(t*2+i)),922+i%3*7,4,1,'#a8e0da');
+      for(const [x,b] of [[18,922],[96,925],[66,947]]){
         R(x,b-7,1,8,'#2f7a3a');R(x,b-10,2,4,'#8a5a36');R(x+3,b-4,1,5,'#4f9e43');
       }
     }
   }
-  for(const [x,y] of [[31,780],[105,874],[135,end]]){
+  for(const [x,y] of [[31,716],[105,810],[135,end]]){
     R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
     R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
     R(x-2,y-16,5,1,'#8a5a36');
@@ -363,7 +363,7 @@ function farmGarden(t,nb){
   }
 }
 function drawVegSoil(t){
-  if(camR+H-OY<760)return;
+  if(camR+H-OY<696)return;
   const C=VG_STYLE,plots=vgHere().p,nb=vgBeds();
   VBEDS.forEach(({x0:x,y0:y},k)=>{
     const rand=rng(770+k);
@@ -521,7 +521,7 @@ function farmBarn(bx,by,t){
   R(hx-6,hy-9,12,9,OL);R(hx-5,hy-10,10,1,OL);R(hx-5,hy-9,10,8,'#f2d16b');R(hx-5,hy-9,10,1,'#f6ead2');
   R(hx-3,hy-7,6,1,'#dab78c');R(hx-4,hy-5,8,1,'#dab78c');R(hx-2,hy-3,4,1,'#dab78c');R(hx+3,hy-8,2,7,'#dab78c');R(hx-1,hy-9,1,8,'#c99b5c');
   if(snow)R(hx-5,hy-10,10,2,'#ffffff');}
-function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>farmBarn(186,781,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
+function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:717,d:()=>farmBarn(186,717,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   {const now=performance.now();vgHoles=vgHoles.filter(h=>now-h.t<1400);vgHoles.forEach(h=>L.push({y:h.y-3,d:()=>{const k=(now-h.t)/1400,rx=k<.6?5:k<.85?4:3;ell(h.x,h.y,rx,2,'#6b4430');ell(h.x,h.y+1,rx-1,1,'#5a3420');R(h.x-rx+1,h.y-2,2*rx-1,1,'#bc966c');}}));}   /* the little hole it came out of */
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>vgPull&&vgPull.i===i&&(vgPull.ph==='pull'||vgPull.ph==='snap')&&!visiting?vgPullCrop(i,q):sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
@@ -544,7 +544,7 @@ function vgFlyItems(){const now=performance.now();vgFly=vgFly.filter(f=>{if(now-
 // the next bed's little sign: a price to build it
 /* fireflies over the vegetable garden and the lawn at night (Sisi, 14 Dec 2026: warm points of light give the night depth):
    each a pale gold pixel that drifts and blinks, with a tiny light of its own */
-function vgFireflies(t){[[150,813],[205,850],[182,960],[230,985],[120,900],[95,845],[165,1010]].forEach(([fx,fy],i)=>{
+function vgFireflies(t){[[150,749],[205,786],[182,896],[230,921],[120,836],[95,781],[165,946]].forEach(([fx,fy],i)=>{
   const x=Math.round(fx+Math.sin(t*.4+i*1.7)*9),y=Math.round(fy+Math.sin(t*.55+i*2.3)*6),on=(Math.sin(t*1.3+i*2.1)+1)/2;if(on<.35)return;
   if(on>.7){R(x-1,y,3,1,'#ffd23f');R(x,y-1,1,3,'#ffd23f');}R(x,y,1,1,'#f6ead2');if(X===g)nightLight(x,y,on>.7?4:3);});}
 function vgLotSign(P){   /* a small wooden sign on a stake (Sisi, 14 Dec 2026: the paper sign was too big and cut the number) */
@@ -571,9 +571,9 @@ const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vg
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
-  if(vgBeds()<3&&Math.hypot((x-60)/43,(y-992)/20)<1)return true;
-  if(Math.abs(x-186)<26&&y>751&&y<784)return true;
-  if(Math.abs(x-219)<7&&y>777&&y<783)return true;   /* the hay bale */
+  if(vgBeds()<3&&Math.hypot((x-60)/43,(y-928)/20)<1)return true;
+  if(Math.abs(x-186)<26&&y>687&&y<720)return true;
+  if(Math.abs(x-219)<7&&y>713&&y<719)return true;   /* the hay bale */
   for(let k=0;k<vgBeds();k++){
     const b=VBEDS[k];
     if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;
@@ -596,7 +596,7 @@ function vegTap(x,y){
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
   // Interact now, with the walk serving as feedback only.
   if(!q)openVegSeeds(i);else openVegPlot(i);
-  if(av.y>700)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});
+  if(av.y>636)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});
   return true;}
 /* pulling a crop out (Sisi, 14 Dec 2026: "the figure should hang on the vegetable and pull it out, cute and funny"): you
    walk to the bed and hop in beside the crop, grab it with both hands, lean back and tug (feet scrabbling, eyes squeezed,
@@ -756,7 +756,7 @@ function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
-const VBUSH={x:86,y:783};   // in the vegetable garden's corner since 11 Dec 2026
+const VBUSH={x:86,y:719};   // in the vegetable garden's corner since 11 Dec 2026
 const vgToday=()=>{const d=new Date(vgNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const vgBushRipe=()=>vgHere().d!==vgToday();
 const vgBushAt=(x,y)=>Math.abs(x-VBUSH.x)<10&&y>VBUSH.y-16&&y<VBUSH.y+3;
@@ -858,7 +858,7 @@ function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(
 function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
   w.n-=c;saveWallet();m.n=k+1;vgSave();const P=vgBedRect(k);
   for(let n=0;n<14;n++)spawn({kind:'puff',x:P.x0+Math.random()*VBW,y:P.y0+Math.random()*VBH,vy:-6,life:.5});try{Sfx.grow();}catch(e){}
-  vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');return true;}
+  vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');upWow('UPGRADE!',vegSticker('lettuce'),'Six more plots!');return true;}
 // what is ripe in your own beds (the little note at the bottom of the screen)
 function vgRipeN(){if(visiting)return 0;const m=vgMine();return m.p.reduce((n,q,i)=>n+(q&&vgOwnedPlot(i)&&vgProg(q)>=1?1:0),0);}
 // "3 ripe" at the bottom of the screen (Sisi, 11 Dec 2026): you see at once there is something to harvest. Tap: you walk to it.

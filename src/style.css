@@ -1960,3 +1960,15 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
 .vegl.houses button.vegs:disabled .vgwin{opacity:1}
 .vegl.houses .hsok{color:#2a2430;font-size:14px}
+/* the upgrade moment (10-house.js upWow): a band across the screen, hard pixels, no glow */
+#upwow{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;pointer-events:none}
+#upwow.show{display:flex}
+#upwow .uwb{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px 20px;background:#f6d6e0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);box-shadow:0 4px 0 #c96f8a;animation:uwIn .28s steps(4) both}
+#upwow .uwt{font:700 44px/48px 'Pixelify Sans',sans-serif;color:#ffd23f;letter-spacing:2px;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px 3px 0 var(--ink),3px -3px 0 var(--ink),-3px -3px 0 var(--ink),0 7px 0 #c98a1e;animation:uwPop .5s steps(5) both .1s}
+#upwow .uwp{position:relative;width:240px;height:160px;display:flex;align-items:center;justify-content:center}
+#upwow .uws{position:absolute;inset:0;width:240px;height:160px}
+#upwow .uwi{position:relative;width:160px!important;height:auto!important;animation:uwPop .5s steps(5) both .2s}
+#upwow .uwl{background:#fffdf7;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 14px 6px;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
+@keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
