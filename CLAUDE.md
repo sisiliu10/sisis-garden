@@ -94,14 +94,12 @@ login: Supabase. Email: Resend.
   vegetable garden right, the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
   Ground (Sisi 14 Dec 2026, "one living world, not objects on green"): `gdGround` in `02-draw.js` paints a cobbled
-  square round the fountain, winding paths `GD_PATHS` with branches to every area, a sandpit under the seesaw, one worn
+  square round the fountain, only two wide straight paths `GD_PATHS` (spine and cottage path, right-angled turns; Sisi: no curves, not thin, not many), a sandpit under the seesaw, one worn
   farmyard round board, beds and crate, and bushes/flowers/stones at transitions. A new thing gets a path or an area.
 - Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
-- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
-  13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
-  costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
+- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built), drawn as two small open beds of three plots, no fence (Sisi's reference, 14 Dec 2026); the next row is not shown on the lawn, it is bought via "More beds" in the seed catalogue (60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
