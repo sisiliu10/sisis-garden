@@ -17,7 +17,7 @@ const HOUSES=[
   {id:'igloo',n:'Igloo',p:600,win:1},
   {id:'villa',n:'Villa',p:6000,wood:40},
 ];
-const HUPS=[{id:'porch',n:'Porch bench',p:400,wood:10}];
+const HUPS=[{id:'porch',n:'Bench',p:400,wood:10}];
 HOUSES.concat(HUPS).forEach(h=>{if(h.id)SHOP.push({id:h.id,n:h.n,p:h.p,g:'House'});});
 const houseKind=()=>{const s=hereW().hs||'';return HOUSES.some(h=>h.id===s)&&(s===''||hereOwns(s))?s:'';};
 const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
@@ -92,6 +92,8 @@ function porchHostId(){return visiting?String(visiting.id||''):(myId||'me');}
 /* who sits there now: the first neighbour (in today's order for this garden) who isn't in the café or the forest */
 function porchGuest(){if(!porchOn())return null;const h=hsHash(today()+porchHostId()),n=TOWN.length;
   for(let i=0;i<n;i++){const R0=TOWN[(h+i)%n];let st=null;try{st=townRes(R0);}catch(e){}if(!st)return R0;}return null;}
+/* whose wish it is today: the one sitting there, or (everyone busy) today's first, who leaves a note on the bench */
+function porchAsker(){if(!porchOn())return null;return porchGuest()||TOWN[hsHash(today()+porchHostId())%TOWN.length];}
 /* today's wish: one vegetable you can already grow, the same all day */
 function wishVeg(){const lv=vgLvMine().l,open=VSEEDS.filter(v=>!v.lv||v.lv<=lv);return open[hsHash(today()+'w'+porchHostId())%open.length];}
 const WISH_KEY=()=>'garden-wish-'+(myId||'me');
@@ -108,24 +110,27 @@ function porchItems(t){if(!porchOn())return [];const L=[],{x,y}=PORCH,G=porchGue
   L.push({y:y-1,d:()=>{X.globalAlpha=.25;ell(x,y+1,11,2,'#1e3a1e');X.globalAlpha=1;drawBench(x,y);
     R(HX-6,HB+1,12,3,'#8b6a4a');R(HX-5,HB+1,10,2,'#c0573a');for(let i=0;i<10;i+=3)R(HX-5+i,HB+1,1,2,'#d9744c');}});   /* and a doormat */
   if(G)L.push({y,d:()=>{const bl=((t+x)%4)<.12;drawAvatar(g,x,y,G.look,{sit:true,ride:true,shadow:false,t,blink:bl});}});
+  else if(!visiting&&!wishState().done)L.push({y,d:()=>{R(x-3,y-10,7,5,'#2a2430');R(x-2,y-9,5,3,'#fffdf7');R(x-1,y-8,3,1,'#c0573a');}});   /* everyone busy: a folded note on the seat */
   return L;}
-function porchBubbles(items){const G=porchGuest();if(!G)return;const now=performance.now();let txt=porchSay&&porchSay.until>now?porchSay.t:null;
+function porchBubbles(items){const G=porchGuest(),now=performance.now();if(!G){if(porchOn()&&porchSay&&porchSay.until>now)items.push({id:'porch-note',x:PORCH.x,y:PORCH.y,t:porchSay.t,lift:2});return;}let txt=porchSay&&porchSay.until>now?porchSay.t:null;
   if(!txt&&townNow()%40<5)txt=porchLine(G);   /* now and then, by itself */
   if(txt)items.push({id:'porch-'+G.k,x:PORCH.x,y:PORCH.y-10,t:txt,lift:2});}
 function porchTags(){const G=porchGuest();if(!G)return [];return Math.hypot(PORCH.x-av.x,PORCH.y-av.y)<52?[{id:'porch-'+G.k,name:G.n,x:PORCH.x,y:PORCH.y+9}]:[];}
 function porchTap(lx,ly){if(!porchOn()||scene!=='garden')return false;const {x,y}=PORCH;if(Math.abs(lx-x)>11||ly<y-36||ly>y+4)return false;
-  const G=porchGuest();gGo(x,y+10,()=>{av.back=true;if(G)wishTalk(G);});return true;}
-function wishTalk(G){const say=(t,ms)=>{porchSay={t,until:performance.now()+(ms||4200)};};
-  if(visiting){say(WISH_VISIT[G.k]);return;}
+  const G=porchAsker();gGo(x,y+10,()=>{av.back=true;if(G)wishTalk(G,!porchGuest());});return true;}
+function wishTalk(G,away){const say=(t,ms)=>{porchSay={t,until:performance.now()+(ms||4200)};};
+  if(visiting){if(!away)say(WISH_VISIT[G.k]);return;}
   const s=wishState(),v=wishVeg(),m=vgMine();
-  if(s.done){say(WISH_REST[G.k]);return;}
-  if(!(m.b[v.k]>0)){say(WISH_ASK[G.k](vegLow(v)));try{Sfx.paper(.3);}catch(e){}return;}
+  if(s.done){if(!away)say(WISH_REST[G.k]);return;}
+  if(!(m.b[v.k]>0)){say(away?'A note: \u201cBack later. A '+vegLow(v)+', please! '+G.n+'\u201d':WISH_ASK[G.k](vegLow(v)),away?5200:4200);try{Sfx.paper(.3);}catch(e){}return;}
   m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
   s.done=1;s.k=G.k;wishSave(s);
   const mem=townMem(G.k);mem.h=(mem.h||0)+1;townMemSave();
   const coins=Math.round(v.sell*2)+5;earnCoins(coins,PORCH.x,PORCH.y-30);
-  if(mem.h%3===0){const lw=lwMine&&lwMine();if(lw){lw.fs=Math.min(20,(lw.fs||0)+1);lwSave(true);}say(WISH_THX[G.k]+' And a seed, from me.',5200);}
+  if(away)say('You leave it on the bench for '+G.n+'.',4200);
+  else if(mem.h%3===0){const lw=lwMine&&lwMine();if(lw){lw.fs=Math.min(20,(lw.fs||0)+1);lwSave(true);}say(WISH_THX[G.k]+' And a seed, from me.',5200);}
   else say(WISH_THX[G.k],5000);
+  if(away&&mem.h%3===0){const lw=lwMine&&lwMine();if(lw){lw.fs=Math.min(20,(lw.fs||0)+1);lwSave(true);}}
   for(let k=0;k<5;k++)spawn({kind:'heart',x:PORCH.x+(Math.random()*8-4),y:PORCH.y-30,vx:Math.random()*16-8,vy:-14-Math.random()*8,life:1.2});
   try{Sfx.yay();}catch(e){}buzz&&buzz('win');
   npcEvent(G.k,'gift',{item:v.n.toLowerCase(),fav:false});}
@@ -150,6 +155,7 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
     else if(here)info.append(pgEl('span','vgmeta','Home'));
     else if(mine)info.append(pgEl('span','vgmeta','Move in'));
     else if(locked)info.append(pgEl('span','vgmeta','Winter only'));
+    else if(hsArm===h.id)info.append(pgEl('b','vgmeta hsok','Build?'));
     else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
       if(h.wood){const wd=document.createElement('span');wd.className='vegc hswood';const st=vegSticker('wood');st.className='hsw';wd.append(st,pgEl('span','vn',wood>=h.wood?String(h.wood):wood+'/'+h.wood));if(wood<h.wood)wd.classList.add('short');info.append(wd);}}
     b.append(win,pgEl('b','vgnm',h.n),info);
@@ -157,11 +163,11 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
     b.setAttribute('aria-label',h.n+(here?', your home':mine?(up?', yours':', move in'):locked?', winter only':', '+h.p+' coins'+(h.wood?' and '+h.wood+' firewood':'')));
     b.onclick=()=>{
       if(mine&&!up){w.hs=h.id;saveWallet();hsArm=null;hsPuff();openHouseCard();return;}
-      if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=w.n<h.p?(h.p-w.n)+' more coins.':(h.wood-wood)+' more firewood. The chainsaw in the barn cuts it.';return;}
-      if(hsArm!==h.id){hsArm=h.id;try{Sfx.click();}catch(e){}vgM.querySelector('#vegN').textContent='Tap again to build it.';return;}
+      if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=w.n<h.p?(h.p-w.n)+' more coins':(h.wood-wood)+' more firewood';return;}
+      if(hsArm!==h.id){hsArm=h.id;try{Sfx.click();}catch(e){}openHouseCard();return;}
       if(houseBuy(h.id))openHouseCard();};
     box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent='Every house keeps your upgrades.';
+  vgM.querySelector('#vegN').textContent='';
   vgM.classList.add('show');}
 function houseBuy(id){const h=HOUSES.concat(HUPS).find(q=>q.id===id),w=wallet(),m=vgMine();if(!h||!id||visiting||owns(id))return false;
   if(w.n<h.p||(m.b.wood||0)<(h.wood||0)||(h.win&&!hsWinter()))return false;
@@ -175,7 +181,7 @@ function hsPuff(){for(let k=0;k<14;k++)spawn({kind:'puff',x:HC-24+Math.random()*
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
 
 /* tests */
-window.__house=()=>({kind:houseKind(),own:HOUSES.concat(HUPS).filter(h=>h.id&&owns(h.id)).map(h=>h.id),guest:(porchGuest()||{}).k||null,wish:wishVeg().k,done:!!wishState().done,
+window.__house=()=>({kind:houseKind(),own:HOUSES.concat(HUPS).filter(h=>h.id&&owns(h.id)).map(h=>h.id),guest:(porchAsker()||{}).k||null,sits:!!porchGuest(),wish:wishVeg().k,done:!!wishState().done,
   card:vgM.classList.contains('show')?vgM.querySelector('#vegT').textContent:'',wood:hsWood()});
 window.__houseGive=id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();};
 window.__houseUse=id=>{const w=wallet();w.hs=id;saveWallet();};
