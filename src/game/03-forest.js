@@ -696,7 +696,7 @@ function renderForest(t){
     if(q.kind==='meat')g.drawImage(wdMeat(q.m,false),x-4,y-3);});
   g.drawImage(L.fg,-WD_M,-WD_M);
   g.restore();
-  if(winterOn())drawFlakes(t,2,.7,true);   // December: the same light snowfall as in the garden
+  if(winterOn())drawFlakes(t,4,.5,true);   // December: the same light snowfall as in the garden
   if(nt>.2){g.globalAlpha=nt*.3;g.fillStyle='#1d1932';g.fillRect(0,0,W,H);g.globalAlpha=1;}
 }
 
