@@ -62,7 +62,7 @@ function drawBGIn(){
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
    only two wide paths, the spine and the cottage path; each is a polyline */
   /* no long spine down the garden any more (Sisi, 14 Dec 2026: "this long line looks ugly") */
-  {w:12,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
+  /* no path from the cottage either (Sisi, 14 Dec 2026: "looks unnatural"): stepping stones instead, see gdGround */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5,on:0};   /* off (Sisi, 14 Dec 2026): the crate stands on the lawn */                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
@@ -102,6 +102,9 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
     for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
       R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
   /* no sandpit under the seesaw any more (Sisi, 14 Dec 2026): it stands on the lawn */
+  /* stepping stones from the cottage door to the fountain: flat sandstones, each a little different, lit top, shaded foot */
+  [[60,168],[63,180],[68,192],[74,204],[81,215],[89,226],[96,236]].forEach(([x,y],i)=>{const w=i%2?6:7,h=4,X0=o+x-(w>>1),Y0=q+y;
+    R(X0+1,Y0+h,w-2,1,'#5f9a50');R(X0+1,Y0,w-2,h,'#c69f72');R(X0,Y0+1,w,h-2,'#c69f72');R(X0+1,Y0,w-2,h-1,'#dab78c');R(X0,Y0+1,w,h-3,'#dab78c');R(X0+1,Y0,w-3,1,'#e6cfa6');});
   /* no loose bushes or flowers on the lawn (Sisi, 14 Dec 2026: "keine unnötigen Büsche") */
 }
 let clouds=[];
