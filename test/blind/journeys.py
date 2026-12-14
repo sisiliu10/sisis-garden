@@ -2477,6 +2477,8 @@ def barn_tools(pw, chk, device):
         chk("tapping a tool on the wall opens its card", wait_text_fn(pg, lambda: B()["card"] == "Sickle", 6000), str(B()))
         c.press(pg.locator("#vegL button[data-k=sickle]")); pg.wait_for_timeout(500)
         chk("buying it: it is yours and costs 30", "sickle" in B()["own"] and V()["coins"] == 70, str(B()) + str(V()["coins"]))
+        chk("the upgrade moment shows the new tool", seen(pg.locator("#upwow.show")) and "sickle" in pg.locator("#upwow .uwl").text_content())
+        pg.evaluate("()=>window.__toolCard('sickle')"); pg.wait_for_timeout(200)
         chk("the card then says it is yours", seen(pg.get_by_text("Yours. It works on its own.")))
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
         chk("a tool you can't afford stays locked", pg.evaluate("()=>window.__toolCard('barrow')") is True)
@@ -2508,3 +2510,44 @@ def barn_tools(pw, chk, device):
 
 
 JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
+
+
+def house(pw, chk, device):
+    """Sisi, 14 Dec 2026: houses to buy and swap (cottage, igloo, villa) and a porch bench where a neighbour wishes for a vegetable."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("house")
+    H = lambda: pg.evaluate("()=>window.__house()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ha")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(1000);window.__houseWood(12)}")
+        chk("you start in the cottage", H()["kind"] == "", str(H()))
+        c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        c.press(c.btn("Your house")); pg.wait_for_timeout(400)
+        chk("+ Add -> Your house opens the house card", H()["card"] == "Your house", str(H()))
+        c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(300)
+        chk("the first tap only asks", "porch" not in H()["own"], str(H()))
+        c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(400)
+        chk("the second tap builds the porch bench for 400 coins and 10 firewood", "porch" in H()["own"] and V()["coins"] == 600 and H()["wood"] == 2, str(H()) + str(V()["coins"]))
+        pg.evaluate("()=>window.__houseGive('igloo')")
+        pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=igloo]")); pg.wait_for_timeout(400)
+        chk("a house you own: one tap moves you in", H()["kind"] == "igloo", str(H()))
+        c.press(pg.locator("#vegL button[data-k=cottage]")); pg.wait_for_timeout(400)
+        chk("and back to the cottage, the bench stays", H()["kind"] == "" and "porch" in H()["own"], str(H()))
+        c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
+        h = H()
+        if h["guest"]:
+            k = pg.evaluate("()=>window.__wishGive()")
+            pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)
+            c.point(*pg.evaluate("()=>window.__porchSpot()"))
+            chk("bringing today's wish: it leaves the crate, coins come", wait_text_fn(pg, lambda: H()["done"], 8000) and V()["crate"].get(k, 0) == 0 and V()["coins"] > 600, str(H()) + str(V()))
+        else:
+            chk("someone sits on the porch bench", False, str(h))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
