@@ -1,20 +1,20 @@
 /* Six 3 × 2 beds. Keep the saved indices stable as each plot unlocks. */
 const VEG=[
   {k:'radish',n:'Radish',seed:2,ms:60e3,sell:3},
-  {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:5},
-  {k:'potato',n:'Potato',seed:4,ms:5*60e3,sell:7},
-  {k:'tomato',n:'Tomato',seed:6,ms:30*60e3,sell:11},
-  {k:'carrot',n:'Carrot',seed:8,ms:3600e3,sell:15},
-  {k:'cabbage',n:'Cabbage',seed:12,ms:2*3600e3,sell:24},
-  {k:'straw',n:'Strawberry',seed:15,ms:3*3600e3,sell:30},
-  {k:'beet',n:'Beetroot',seed:18,ms:4*3600e3,sell:36},
-  {k:'pumpkin',n:'Pumpkin',seed:30,ms:8*3600e3,sell:64},
+  {k:'lettuce',n:'Lettuce',seed:3,ms:3*60e3,sell:4},
+  {k:'potato',n:'Potato',seed:4,ms:5*60e3,sell:5},
+  {k:'tomato',n:'Tomato',seed:6,ms:30*60e3,sell:8},
+  {k:'carrot',n:'Carrot',seed:8,ms:3600e3,sell:11},
+  {k:'cabbage',n:'Cabbage',seed:12,ms:2*3600e3,sell:16},
+  {k:'straw',n:'Strawberry',seed:15,ms:3*3600e3,sell:20},
+  {k:'beet',n:'Beetroot',seed:18,ms:4*3600e3,sell:24},
+  {k:'pumpkin',n:'Pumpkin',seed:30,ms:8*3600e3,sell:42},
   // new seeds you unlock with your garden level (Sisi, 13 Dec 2026): lv = the level they open at
-  {k:'pea',n:'Peas',seed:5,ms:20*60e3,sell:9,lv:2,bo:'#2f7a3a'},
-  {k:'corn',n:'Corn',seed:10,ms:90*60e3,sell:20,lv:3,bo:'#2f7a3a'},
-  {k:'aubergine',n:'Aubergine',seed:14,ms:150*60e3,sell:29,lv:4,bo:'#3b2a22'},
-  {k:'melon',n:'Melon',seed:24,ms:5*3600e3,sell:52,lv:5,bo:'#1f5a2e'},
-  {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:82,lv:6,bo:'#3b2a22'},
+  {k:'pea',n:'Peas',seed:5,ms:20*60e3,sell:7,lv:2,bo:'#2f7a3a'},
+  {k:'corn',n:'Corn',seed:10,ms:90*60e3,sell:14,lv:3,bo:'#2f7a3a'},
+  {k:'aubergine',n:'Aubergine',seed:14,ms:150*60e3,sell:20,lv:4,bo:'#3b2a22'},
+  {k:'melon',n:'Melon',seed:24,ms:5*3600e3,sell:35,lv:5,bo:'#1f5a2e'},
+  {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
   {k:'berry',n:'Berries',bush:true,sell:4},
   {k:'wood',n:'Firewood',bush:true,sell:8},   // cut with the chainsaw in the barn, 3 a day (03-barn.js): not sown   // from the berry bush, every day: not sown
 ];
@@ -587,7 +587,7 @@ function vegTap(x,y){
   return true;}
 /* the harvest (Sisi, 13 Dec 2026: "more fun, the phone should buzz"): now and then a crop comes up big (two for the crate) or
    golden (it sells on the spot for four times its price); three or more in a row pay a coin each on top */
-function vgLuck(){const r=Math.random();return r<.05?'gold':r<.14?'big':'';}
+function vgLuck(){const r=Math.random();return r<.03?'gold':r<.11?'big':'';}
 function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   const v=vegBy(q.c),luck=window.__vgLuck!==undefined?window.__vgLuck:frOn()||navigator.webdriver?'':vgLuck();   /* never in the first round; tests set __vgLuck */
   m.b[q.c]=(m.b[q.c]||0)+(luck==='big'?2:luck==='gold'?0:1);m.p[i]=null;vgSave();
@@ -605,7 +605,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
 let vgLast=null;
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
    at least 2). Each level opens one new seed. Kept in the veg row (x). */
-const VG_LV=[0,30,90,200,380,650,1000,1500,2200,3100];
+const VG_LV=[0,120,360,800,1500,2600,4000,6000,8800,12400];   /* Sisi 14 Dec 2026: Münz-Rechnung, level 10 after about 12 days */
 const vgXP=()=>vgHere().x||0;
 function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
 function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
@@ -683,10 +683,10 @@ function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)retur
   const [cx,cy]=VPLOTS[i];for(let n=0;n<8;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*4-2),vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSay(i,v.n+', ready in '+vgLeft(q));return true;}
 /* ---- selling from the crate: today's price of each kind comes from the date (the same for everyone), and every one of a
-   kind you sell today fetches a little less (the market fills up), down to half. What you sold today stays in this browser. ---- */
+   kind you sell today fetches 12 % less (the market fills up), down to 60 % (Sisi 14 Dec 2026: Münz-Rechnung; a harvest brings about a third more than its seed). What you sold today stays in this browser. ---- */
 function vgDayF(k){let h=0;const s=vgToday()+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return .85+(h%31)/100;}   // .85 to 1.15
 function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegsold-'+(myId||'me')));}catch(e){}if(!o||o.d!==vgToday()||typeof o.c!=='object')o={d:vgToday(),c:{}};return o;}
-function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.5,Math.pow(.92,nth))));}
+function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.6,Math.pow(.88,nth))));}
 function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}

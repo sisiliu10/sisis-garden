@@ -2390,7 +2390,7 @@ def garden_level(pw, chk, device):
         chk("the seed card shows the garden level", wait_seen(pg, pg.get_by_text("Garden level 1"), 6000))
         chk("peas are locked until level 2", pg.locator("#vegL button[data-k=pea]").count() == 0 and pg.locator("#vegL .locked[data-k=pea]").count() == 1)
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
-        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(25)}"); pg.wait_for_timeout(400)
+        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(115)}"); pg.wait_for_timeout(400)
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy); pg.wait_for_timeout(1200)
         chk("a harvest lifts the garden to level 2", L()["l"] == 2, str(L()))
         chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.hidden?'':e.textContent).join('|')"), 3000))

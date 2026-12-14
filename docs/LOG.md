@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 22:05: Münz-Rechnung umgesetzt
+- Built: Gemüse verkauft sich für etwa ein Drittel mehr als der Samen (vorher etwa doppelt), Abschlag 12 % pro Stück bis 60 %, golden 3 %, groß 8 %, Level-Schwellen mal 4.
+- Decision (Sisi): Vorschlag aus dem Doc "Sisi's Garden: Münz-Rechnung" übernehmen; Kaufpreise und Wachstumszeiten bleiben.
+- Assumption: Gekaufte Dinge und Münzen bleiben; Spieler mit hohem Level behalten ihr Level (XP bleibt, nur die Schwellen steigen, manche fallen dadurch ein paar Level zurück, freigeschaltete Samen hängen am Level).
+- Next: ein Ziel ab Woche 3 (Werkzeug-Stufen, Café-Ausbau oder Geschenke für Ida und Nachbarn).
+
 ## 14 Dec 2026, 21:55: café without the box, tidier café, farm trees (live)
 - Sowing: no held seed (unclear how to drop it); each seed sticker has a "×n" tag that sows the whole bed (`vgSowBed`).
 - Café: tile roof band replaced first by a cornice, then (Sisi: "don't like the box", picked "inside, edge to edge", then "not too close, not too far, think about phones") by the tall-wall view: garden scale on phones, view clamped to the room's width, wall with name/shelf/prints/lamps above, terrace and lawn below. Computer: same, café walls to the screen edges (Sisi picked "like the phone").

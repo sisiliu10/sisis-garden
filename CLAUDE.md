@@ -104,7 +104,8 @@ login: Supabase. Email: Resend.
   costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
-  price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
+  price (from the date, -12% per one sold today, down to 60%). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
+  sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
   Sowing (Sisi, 14 Dec 2026): one tap on a seed sows the one plot you tapped. No switch, no held seed, no whole-bed tag.
