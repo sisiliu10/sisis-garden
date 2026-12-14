@@ -190,14 +190,17 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 // Paint the permanent scenery once into the garden background.
 /* the farm's trees and bushes (Sisi, 14 Dec 2026: the soft blobs with a pale disc looked weird): an ink-green outline, a
    cauliflower crown of lobes lit from the top left, the shade underneath, a trunk you can see (her reference picture) */
-function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),ol='#1f5a2e',dk='#2f7a3a',md='#4f9e43',lt='#84bc52',hi='#b8e0a8';
+/* trees on the farm (Sisi, 14 Dec 2026, from her reference: looser groups, different crown shapes, warm greens instead of
+   blue patches, fruit only as accents): warmer leaf ramp, no snow caps on the crowns, the crown round, tall or wide */
+function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),ol='#1f5a2e',dk='#4a7a32',md='#5c9a3c',lt='#84bc52',hi='#b0d06a';win=false;
+  const shp=o.shape||['round','tall','wide'][Math.floor(rng(x*13+y)()*3)],SX=shp==='tall'?.78:shp==='wide'?1.18:1,SY=shp==='tall'?1.22:shp==='wide'?.82:1;
   cyShadow(x+2,y+r+3,Math.round(r*.95),Math.max(3,Math.round(r*.26)),.22);
   const tw=Math.max(3,Math.round(r/4)),ty=y+Math.round(r*.45),th=Math.round(r*.6)+3;
   R(x-(tw>>1)-1,ty,tw+2,th+1,ol);R(x-(tw>>1),ty,tw,th,'#8a5a36');R(x-(tw>>1),ty,1,th,'#a06c48');R(x+tw-(tw>>1)-1,ty,1,th,'#6b4430');
   R(x-(tw>>1)-2,ty+th-1,2,2,ol);R(x+tw-(tw>>1),ty+th-1,2,2,ol);R(x-(tw>>1)-1,ty+th-1,1,1,'#8a5a36');R(x+tw-(tw>>1),ty+th-1,1,1,'#8a5a36');
   const j=()=>Math.round((rr()-.5)*r*.12);
   const L=[[0,-Math.round(r*.1),Math.round(r*.72)],[-Math.round(r*.5)+j(),Math.round(r*.12),Math.round(r*.52)],[Math.round(r*.5)+j(),Math.round(r*.14),Math.round(r*.5)],
-    [-Math.round(r*.26)+j(),-Math.round(r*.46),Math.round(r*.48)],[Math.round(r*.3)+j(),-Math.round(r*.42),Math.round(r*.46)],[j(),Math.round(r*.3),Math.round(r*.58)]].map(([a,b,c])=>[a,b,Math.max(2,c)]);
+    [-Math.round(r*.26)+j(),-Math.round(r*.46),Math.round(r*.48)],[Math.round(r*.3)+j(),-Math.round(r*.42),Math.round(r*.46)],[j(),Math.round(r*.3),Math.round(r*.58)]].map(([a,b,c])=>[Math.round(a*SX),Math.round(b*SY),Math.max(2,c)]);
   L.forEach(([a,b,c])=>disc(x+a,y+b,c+1,ol));
   L.forEach(([a,b,c])=>disc(x+a,y+b,c,dk));
   L.forEach(([a,b,c])=>disc(x+a-1,y+b-1,Math.max(1,c-2),md));
@@ -206,10 +209,10 @@ function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),ol='#1f5a2e',dk=
   for(let i=0;i<Math.round(r*.9);i++){const a=rr()*6.28,d=rr()*r*.75,px=Math.round(x+Math.cos(a)*d),py=Math.round(y+Math.sin(a)*d*.85);R(px,py,2,1,dk);R(px+1,py-1,1,1,dk);}   /* little leaf clusters */
   if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,'#d9483b');R(fx,fy,1,1,'#f4a7b9');}
   if(win)L.forEach(([a,b,c])=>{if(b<0)snowCap(x+a,y+b,c);});}
-function farmBush(x,y,r,win,berry){const ol='#1f5a2e';cyShadow(x+2,y+2,r,2,.2);
+function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2,r,2,.2);
   disc(x-Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x+Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x,y-1,r+1,ol);
-  disc(x-Math.round(r*.4),y+1,Math.round(r*.7),'#2f7a3a');disc(x+Math.round(r*.4),y+1,Math.round(r*.7),'#2f7a3a');disc(x,y-1,r,'#2f7a3a');
-  disc(x-1,y-2,Math.max(1,r-2),'#4f9e43');disc(x-Math.round(r*.35),y-Math.round(r*.45),Math.max(1,Math.round(r*.45)),'#84bc52');
+  disc(x-Math.round(r*.4),y+1,Math.round(r*.7),'#4a7a32');disc(x+Math.round(r*.4),y+1,Math.round(r*.7),'#4a7a32');disc(x,y-1,r,'#4a7a32');
+  disc(x-1,y-2,Math.max(1,r-2),'#5c9a3c');disc(x-Math.round(r*.35),y-Math.round(r*.45),Math.max(1,Math.round(r*.45)),'#84bc52');
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
@@ -255,17 +258,17 @@ function farmLandscape(win){
   }
   // Clumps leave open breaks between crowns. The cottage is the tallest landmark.
   for(const [x,y,r] of [[3,728,22],[218,715,24],
-    [6,1068,26],[47,1090,19],[91,1079,14],[160,1100,20],[196,1082,19],[232,1069,29]])
-    farmTree(x,y,r,win,{fruit:x===65?7:0});
+    [6,1072,24],[70,1096,15],[176,1098,17],[234,1071,26]])
+    farmTree(x,y,r,win,{fruit:x===176?5:0});
   for(const [x,y,r] of [[9,762,11],[22,770,7],[231,787,9],[5,859,7],[0,884,11],[234,925,8],[238,953,11],[12,1039,8]])
     farmBush(x,y,r,win,true);
   for(const side of [-1,1])for(let u=0;u<OX;u+=72){
     const x=120+side*(149+u);
     for(let i=0;i<4;i++){
       const y=743+i*93+Math.floor(rand()*39);
-      farmTree(x,y,18+Math.floor(rand()*15),win,{fruit:5});
-      farmTree(x+side*25,y+19,13+Math.floor(rand()*7),win);
-      farmBush(x-side*18,y+28,7,win,false);
+      farmTree(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
+      if(i%2===0)farmTree(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
+      if(i%2===1)farmBush(x-side*18,y+28,7,win,false);
     }
   }
   // Plant an old apple tree beside the harvest stand.
