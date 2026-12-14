@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 13:05: no loose flowers on the lawn
+- Sisi: "Die einzelnen Blümchen bitte weg auf der Wiese". The tiny scattered lawn flowers and the flower clusters (`gdFlowers`) in `gdGround` are gone; bushes, hedge and paths stay. `gdFlowers` itself stays for later use.
+
 ## 14 Dec 2026, 13:00: garden layout reverted
 - Sisi: "Bitte Version von davor wieder". The garden (src/) is back to bf47906 (round-1 paths, order board gone, closer
   phone view); the rounds 2 to 6 stay on branch claude/project-thread-02iqs4 (18b773d) if she wants parts of them.

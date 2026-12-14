@@ -38,7 +38,7 @@ function drawBGIn(){
   R(0,gt+1,W,1,L[2]);
   const n=Math.floor(W*(TH-gt)/90);
   for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
-  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
+  if(!win)for(let i=0;i<n/5;i++){r();r();r();r();}   // no single flowers in the lawn (Sisi, 14 Dec 2026); r() still runs so nothing else moves
   // skills area: path, hedge with a gate
   const fy=OY+446;
   for(let i=0;i<36;i++)r();   /* the old straight path drew these; kept so the hedge and pond below stay as they were */
@@ -107,10 +107,8 @@ function gdGround(win){const o=OX,q=OY,m=gdMask(),MW=CW,MH=WORLD_H,at=(x,y)=>x>=
       R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
   /* the sandpit with a log rim under the seesaw, laid over the path's end */
   {const cx=o+WS.x,cy=q+WS.y+2;ell(cx,cy+1,38,12,'#8a5a36');ell(cx,cy,38,11,'#c99b5c');ell(cx,cy,35,9,'#d9c4a3');ell(cx-3,cy-2,24,5,'#f6ead2');ell(cx+2,cy+3,26,4,'#dab78c');}
-  /* flowers and bushes where areas meet; none lands on a path */
-  [[100,292],[140,292],[102,414],[138,424],[134,484],[104,532],[134,604],[104,612],[78,272],[164,272],[162,246],[80,242],[46,214],[184,222],[70,372],[160,352],[30,500],[200,600]].forEach(([x,y],i)=>{if(!gdOnPath(x,y,4))gdFlowers(o+x,q+y,3+i%3,win);});
+  /* bushes where areas meet; none lands on a path; no loose flowers (Sisi, 14 Dec 2026) */
   [[8,296,7],[16,306,5],[232,286,6],[226,296,4],[12,414,6],[22,420,4],[30,424,3],[228,410,6],[218,418,4],[210,423,3],[100,174,4],[30,520,6],[22,530,4],[24,612,6],[34,620,4],[210,614,5],[150,292,4],[158,296,3],[90,292,4],[82,296,3]].forEach(([x,y,rr])=>{if(!gdOnPath(x,y,rr+1))gdBush(o+x,q+y,rr,win);});
-  [[16,312],[226,302],[24,426],[216,424],[30,536],[30,624]].forEach(([x,y])=>{if(!gdOnPath(x,y,3))gdFlowers(o+x,q+y,2,win);});
 }
 let clouds=[];
 function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/60));const tb=OY*.42+76;for(let i=0;i<n;i++)clouds.push({x:r()*W,y:tb+r()*Math.max(4,OY+88-tb),s:4+Math.floor(r()*4),v:1.5+r()*2.5});}
