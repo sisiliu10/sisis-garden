@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10047],["09-cuelume.js",10136],["09-sound.js",12188],["10-play.js",12436],["10-fish.js",12919],["10-dogsheet.js",13324],["10-shiba.js",13326],["10-coins.js",13385],["10-potion.js",13751],["10-car.js",14023],["10-toys.js",14163],["10-zoo.js",14342],["10-whimsy.js",14738],["10-veg.js",15094],["10-travel.js",15991],["10-flora.js",16068],["10-lawn.js",16173],["03-barn.js",16319],["10-folk.js",16514],["10-town.js",16555],["10-cave.js",16668],["10-arcade.js",16866],["10-crush.js",17087],["10-twofold.js",17291],["10-claw.js",17607],["10-booth.js",17792],["10-coop.js",17939],["10-egg.js",18380],["11-sfx.js",18492],["12-compost-chat.js",18746],["12-safety.js",18908],["12-pinboard.js",19002],["12-records.js",19081],["12-polish.js",19125],["12-juice.js",19306],["12-portal.js",19497],["12-first.js",19586],["13-loop.js",19704]],"gl":3,"b":22647};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9779],["08-ideas.js",10049],["09-cuelume.js",10138],["09-sound.js",12190],["10-play.js",12438],["10-fish.js",12921],["10-dogsheet.js",13326],["10-shiba.js",13328],["10-coins.js",13387],["10-potion.js",13753],["10-car.js",14025],["10-toys.js",14165],["10-zoo.js",14344],["10-whimsy.js",14740],["10-veg.js",15096],["10-travel.js",15993],["10-flora.js",16070],["10-lawn.js",16175],["03-barn.js",16321],["10-folk.js",16516],["10-town.js",16557],["10-cave.js",16670],["10-arcade.js",16868],["10-crush.js",17089],["10-twofold.js",17293],["10-claw.js",17609],["10-booth.js",17794],["10-coop.js",17941],["10-egg.js",18382],["11-sfx.js",18494],["12-compost-chat.js",18748],["12-safety.js",18910],["12-pinboard.js",19004],["12-records.js",19083],["12-polish.js",19127],["12-juice.js",19308],["12-portal.js",19499],["12-first.js",19588],["13-loop.js",19706]],"gl":3,"b":22651};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797288336',
+      release: 'garden@1797289203',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288336'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797289203'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -999,6 +999,8 @@
   .apg{padding:18px 12px 36px}
   .apol{width:94px}.gpols{gap:8px}
   .fbback{display:block}
+  .falb:not(.onpage) .apg.r,.falb:not(.onpage) .aspine,.falb.onpage .apg.l{display:none}
+  .falb.onpage .apg.r{border-top:3px solid var(--cocoa)}
   .afill label .small{min-width:96px}
 }
 /* ===== wardrobe: a mirror, wooden tabs, a clothes rail and cubbies ===== */
@@ -12083,7 +12085,7 @@ const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};
 document.getElementById('helpOk').onclick=()=>help.classList.remove('show');
 const gardensM=document.getElementById('gardens');
-document.getElementById('bGardens').onclick=()=>{fbPage=null;renderGardens();gardensM.classList.add('show');};
+document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
 function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');ideasM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
@@ -12314,10 +12316,12 @@ function renderGardens(keep){
   if(others.length){box.appendChild(el('div','asec','other gardens'));const row=el('div','aothers');others.forEach(gd=>{const b=el('button','aoth');b.type='button';b.appendChild(avatarCv(gd.data.look,'fbav sm'));b.appendChild(el('span','',gd.data.name));b.onclick=()=>openFb(gd.id);row.appendChild(b);});box.appendChild(row);}
   renderFbPage();
 }
-function openFb(id){fbPage=id;fbTurn=true;renderGardens(true);if(innerWidth<=760)document.getElementById('fbR').scrollIntoView({block:'start',behavior:'smooth'});}
+/* on a phone one page at a time (Sisi, 14 Dec 2026: "simpler"): the list, or the page you tapped, with ← back */
+function fbOne(on){const p=document.querySelector('#gardens .falb');if(p){p.classList.toggle('onpage',!!on);p.scrollTop=0;}}
+function openFb(id){fbPage=id;fbTurn=true;renderGardens(true);fbOne(true);}
 function handleBox(){
   const box=el('form','aname');box.autocomplete='off';
-  box.appendChild(el('b','','Pick your username'));box.appendChild(el('span','fsmall','So your friends can find you. You can change it on your page.'));
+  box.appendChild(el('b','','Your username'));
   const row=el('div','fbin');row.appendChild(el('span','at','@'));const i=el('input','inp');i.maxLength=15;i.value=suggestHandle();i.setAttribute('autocapitalize','none');i.spellcheck=false;row.appendChild(i);box.appendChild(row);
   const b=el('button','fbtn red','Save');b.type='submit';box.appendChild(b);const er=el('div','fberr');box.appendChild(er);
   box.onsubmit=async e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase();let m=handleError(h);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(h)))m='@'+h+' is taken';if(m){er.textContent=m;return;}home.handle=h;persist();toast('You’re now @'+h,2200);renderGardens(true);};
@@ -12339,7 +12343,7 @@ function renderFbPage(){
   if(own&&!home||!own&&!gd){if(home)box.appendChild(el('div','empty','Pick someone on the left.'));return;}
   const d=own?home:gd.data,id=own?(myId||'me'):gd.id,bg=photoBg(id),fb=d.fb||{};
   const pg=el('div','apage');box.appendChild(pg);
-  const back=el('button','fbback','← back');back.type='button';back.onclick=()=>document.getElementById('fbL').scrollIntoView({block:'start',behavior:'smooth'});pg.appendChild(back);
+  const back=el('button','fbback','← back');back.type='button';back.onclick=()=>fbOne(false);pg.appendChild(back);
   const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);
@@ -22642,7 +22646,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797288336"></script>
+<script src="config.js?v=1797289203"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22810,7 +22814,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 23:45';
+  const BUILD = '15.12. 00:00';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23657,7 +23661,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:45';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 00:00';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
