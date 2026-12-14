@@ -324,7 +324,7 @@ function farmGarden(t,nb){
   vgPropCrate(229,992,['#d9483b','#8fd17c','#d9483b','#e8506c']);
   if(nb<5){
     const y=end+62;
-    drawAlpaca(170+Math.round(4*Math.sin(t*.51)),y,-1,0,t,false);
+    /* no second alpaca on the farm (Sisi, 14 Dec 2026: "2x Lama macht keinen Sinn, nur oben") */
     if(nb<3){
       for(const [x,b,r] of [[19,971,9],[29,971,7],[101,1001,8],[21,1009,6],[89,1013,7]])
         farmBush(x,b,r,false,true);
