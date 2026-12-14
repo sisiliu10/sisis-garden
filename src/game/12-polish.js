@@ -125,3 +125,32 @@ const HUD_ART={
 function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
   document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
 hstSize();addEventListener('resize',hstSize);
+/* ================= Help: what you can do, as stickers with one word each ================= */
+/* Sisi, 14 Dec 2026 ("simpler, clearer what you can do"): seven paragraphs became six pictures, like the level card. Same
+   sticker language as the top-right buttons (hudSticker: ink outline, 2 CSS px per art pixel). */
+const HELP_ART=[
+  ['Sow',P=>{   /* a sprout in a little mound of soil */
+    P(2,11,12,4,'#8a5a3c');P(3,10,10,1,'#8a5a3c');P(4,11,8,1,'#a06c48');P(4,13,1,1,'#6e4632');P(10,12,1,1,'#6e4632');
+    P(7,4,2,7,'#3c8a3a');P(3,4,4,3,'#6bb35c');P(3,4,2,1,'#8fd17c');P(9,2,4,3,'#6bb35c');P(11,2,2,1,'#8fd17c');}],
+  ['Water',P=>{   /* a watering can, its spout up to the right */
+    P(2,7,9,7,'#5b9bd5');P(2,7,9,1,'#9fd4e8');P(9,8,2,6,'#3f6fae');P(4,4,5,1,'#3f6fae');P(3,5,1,2,'#3f6fae');P(9,5,1,2,'#3f6fae');
+    P(11,9,2,2,'#5b9bd5');P(12,8,2,2,'#5b9bd5');P(13,7,2,2,'#5b9bd5');P(14,5,2,2,'#3f6fae');
+    P(0,8,2,1,'#3f6fae');P(0,9,1,3,'#3f6fae');P(0,12,2,1,'#3f6fae');}],
+  ['Harvest',P=>{   /* a carrot with its greens */
+    P(6,5,5,3,'#e8873a');P(6,8,4,3,'#e8873a');P(7,11,3,2,'#e8873a');P(7,13,2,1,'#e8873a');P(8,14,1,1,'#e8873a');
+    P(6,5,1,3,'#f2a65a');P(9,8,1,3,'#c9662a');P(8,9,1,1,'#c9662a');P(7,6,1,1,'#c9662a');
+    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#6bb35c');P(9,1,2,1,'#6bb35c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#6bb35c');P(6,3,1,2,'#6bb35c');}],
+  ['Fish',P=>{   /* a fish */
+    P(3,6,8,5,'#e8873a');P(4,5,6,1,'#e8873a');P(4,11,6,1,'#e8873a');P(4,5,5,1,'#f2a65a');P(3,6,2,2,'#f2a65a');
+    P(11,7,1,3,'#c9662a');P(12,5,1,7,'#c9662a');P(13,4,1,2,'#c9662a');P(13,10,1,2,'#c9662a');
+    P(5,7,1,1,'#2a2430');P(8,8,1,2,'#c9662a');P(6,12,3,1,'#c9662a');}],
+  ['Café',P=>{   /* a cup with steam */
+    P(2,8,10,5,'#fffdf7');P(3,13,8,1,'#fffdf7');P(2,8,10,1,'#a06c48');P(10,9,2,4,'#e6d0a8');
+    P(12,9,2,1,'#fffdf7');P(13,10,1,2,'#fffdf7');P(12,12,1,1,'#fffdf7');P(0,14,14,1,'#e6d0a8');
+    P(5,2,1,2,'#d9c4a3');P(6,4,1,2,'#d9c4a3');P(8,1,1,2,'#d9c4a3');P(9,3,1,2,'#d9c4a3');}],
+  ['Shop',P=>{   /* a gold coin */
+    P(4,2,8,12,'#f2c94c');P(2,4,12,8,'#f2c94c');P(3,3,10,10,'#f2c94c');P(4,3,3,1,'#fff1a8');P(3,4,1,3,'#fff1a8');
+    P(11,10,1,2,'#c9962a');P(9,12,3,1,'#c9962a');P(12,7,1,4,'#c9962a');P(7,5,2,6,'#c9962a');P(6,5,1,1,'#c9962a');}]];
+(function(){const g=document.getElementById('hGrid');if(!g)return;
+  HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
+    const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();

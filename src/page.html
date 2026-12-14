@@ -352,16 +352,11 @@
 <div class="modal" id="help">
   <div class="panel help">
     <h2>How it works</h2>
-    <button class="btn dark ideab" type="button" id="bIdeas">Suggest a feature</button>
-    <p><b>Plants</b> you sow grow on their own. Water them to speed them up.</p>
-    <p><b>Vegetables</b> grow behind the hedge. Harvest them into the crate and sell them.</p>
-    <p><b>To-dos</b> hang on the clothesline.</p>
-    <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
-    <p><b>Coins</b> come from vegetables, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
-    <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
-    <p class="hsafe"><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <div class="hgrid" id="hGrid"></div>
+    <p class="hsafe">Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
-    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
+    <div class="hlinks"><button class="btn" type="button" id="bIdeas">Suggest a feature</button>
+    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button></div>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
   </div>

@@ -682,7 +682,14 @@
 .hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin-bottom:4px}
 .hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
 .hblkr .btn{font-size:13px;padding:3px 9px}
-#bKeeper{margin:4px 0 6px;font-size:14px;padding:5px 12px}
+#bKeeper{font-size:14px;padding:5px 12px}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;margin:16px 0 18px}
+.hcell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hcell img{width:54px;height:54px;image-rendering:pixelated}
+.hcell b{font-size:15px;line-height:18px}
+.help .hsafe{font-size:13px;line-height:17px;color:#5a5560;margin:0 0 10px}
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.hlinks .btn{font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #8a6414}
