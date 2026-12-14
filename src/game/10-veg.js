@@ -344,7 +344,7 @@ function farmGarden(t,nb){
     R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
     R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
     R(x-2,y-16,5,1,'#8a5a36');
-    if(night>.2)nightLight(x,y-10,21);
+    if(night>.35)nightLight(x,y-10,12);   /* small pools, only once it is dark (Sisi, 14 Dec 2026: the big orange disks at dusk looked bad) */
   }
 }
 function drawVegSoil(t){
@@ -396,7 +396,7 @@ function drawVegSoil(t){
   const lamp=VBEDS[nb-1];
   R(lamp.x1,lamp.y1-7,2,9,'#6e4632');R(lamp.x1-1,lamp.y1-8,4,5,'#3b2a22');
   R(lamp.x1,lamp.y1-7,2,3,'#ffd23f');
-  if(skyState().night>.35&&X===g)nightLight(lamp.x1,lamp.y1-6,18);
+
 }
 
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
@@ -484,7 +484,7 @@ function farmBarn(bx,by,t){
     for(let k=0;k<15;k++){const o=Math.round(k*6/14);R(x0+o,by-17+k,1,1,W);R(x0+6-o,by-17+k,1,1,W);}
     R(x0,by-17,7,1,W);R(x0,by-3,7,1,W);}
   R(bx-2,by-1,4,1,'#f2d16b');R(bx+5,by-1,2,1,'#f2d16b');   /* a few straws in front of the door */
-  if(night&&X===g)nightLight(bx,by-33,20);}
+}
 function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>farmBarn(186,781,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
@@ -707,25 +707,26 @@ function openVegSeeds(i){
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
-/* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
-   right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
-function openVegCrate(){vgM.querySelector('.vegp').classList.remove('wide');
-  const here={b:vgCrateB()},box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
-  const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();let all=0;
-  let sellable=0;
-  have.forEach(v=>{const n=here.b[v.k],row=document.createElement('div');row.className='vgrow';
-    const tx=document.createElement('span');tx.className='vegt';
-    tx.append(pgEl('b','',v.n+' ×'+n),pgEl('span','',visiting?'In the crate':vgPrice(v.k,so.c[v.k]||0)+' each today'));
-    row.append(vegIcon(v.k),tx);
-    if(!visiting){let sum=0;for(let i=0;i<n;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);all+=sum;sellable++;
-      const b=document.createElement('button');b.type='button';b.className='vgsell vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');
-      const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell'),ci,pgEl('span','vn',String(sum)));
-      b.onclick=()=>{vgSellAll(v.k,n);openVegCrate();};row.appendChild(b);}
-    box.appendChild(row);});
-  if(!visiting&&sellable>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
+/* the crate (Sisi, 14 Dec 2026: "present the vegetables more nicely, not like this"): no list, the same die-cut stickers as
+   the seed catalogue, a little ink tag with how many, the name, and under it what all of that kind bring today; tap one to
+   sell that kind. A yellow "Sell everything" under them. Only the × closes. */
+function openVegCrate(){
+  const here={b:vgCrateB()},box=vgM.querySelector('#vegL'),have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();
+  vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl packets pantry';box.style.setProperty('--n',Math.max(1,Math.min(have.length,3)));box.style.setProperty('--nw',Math.max(1,Math.min(have.length,4)));
+  vgM.querySelector('.vegp').classList.toggle('wide',have.length>2);
+  let all=0;
+  have.forEach(v=>{const n=here.b[v.k],b=document.createElement(visiting?'div':'button');b.className='vegs';b.dataset.k=v.k;
+    const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
+    const cnt=document.createElement('i');cnt.className='vgcnt';cnt.textContent='×'+n;win.append(cnt);
+    if(visiting){b.append(win,pgEl('b','vgnm',v.n));b.setAttribute('aria-label',n+' '+v.n);box.appendChild(b);return;}
+    let sum=0;for(let k=0;k<n;k++)sum+=vgPrice(v.k,(so.c[v.k]||0)+k);all+=sum;
+    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(sum)));
+    b.type='button';b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');b.title=vgPrice(v.k,so.c[v.k]||0)+' each today';
+    b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,n);openVegCrate();};box.appendChild(b);});
+  if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
     const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
     b.onclick=()=>{have.forEach(v=>{const n=here.b[v.k];if(n>0)vgSellAll(v.k,n);});openVegCrate();};box.appendChild(b);}
-  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. Selling a lot of one kind lowers its price.'):'Nothing in here yet. Plant something in the beds next to it.';
+  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Tap one to sell it.'):'Nothing in here yet.';
   vgM.classList.add('show');}
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
 function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');

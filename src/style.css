@@ -1901,3 +1901,11 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.lvcard~.vegn:empty{display:none}
 .lvway canvas{justify-self:center}
 .lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
+
+/* the crate as a shelf of stickers (Sisi, 14 Dec 2026): how many on a small ink tag at the sticker's corner */
+.vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+@media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
+.vegl.pantry .vgwin{position:relative}
+.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
+.vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
+.vegl.pantry~.vegn{color:#5a5560;text-align:center}

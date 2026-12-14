@@ -51,16 +51,7 @@ function drawAtmosphere(t){
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
-    if(scene==='garden'&&camR+H>OY+700){
-      g.save();g.globalCompositeOperation='lighter';
-      for(const [x,y,r] of [[196,764,18],[168,767,14],[31,768,14],[105,862,13],[135,862+82*Math.floor((vgBeds()-1)/2),13]]){
-        for(let j=3;j>=1;j--){
-          g.globalAlpha=night*(j===1?.36:.12);
-          disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');
-        }
-      }
-      g.restore();
-    }
+    /* no additive orange discs over the farm (Sisi, 14 Dec 2026: "Licht sieht hier nicht so gut aus"): its lamps light through nightLight pools */
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
     const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');

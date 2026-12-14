@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7775],["07-thought.js",7985],["07-thought2.js",8504],["07-voyage.js",8853],["07-group.js",8899],["08-garden.js",9074],["08-friendbook.js",9718],["08-ideas.js",9986],["09-cuelume.js",10075],["09-sound.js",12127],["10-play.js",12374],["10-fish.js",12857],["10-dogsheet.js",13262],["10-shiba.js",13264],["10-coins.js",13323],["10-potion.js",13689],["10-car.js",13961],["10-toys.js",14101],["10-zoo.js",14280],["10-whimsy.js",14652],["10-veg.js",15008],["10-travel.js",15785],["10-flora.js",15861],["10-lawn.js",15961],["10-folk.js",16107],["10-town.js",16148],["10-cave.js",16261],["10-arcade.js",16459],["10-crush.js",16680],["10-twofold.js",16884],["10-claw.js",17200],["10-booth.js",17385],["10-coop.js",17532],["10-egg.js",17973],["11-sfx.js",18085],["12-compost-chat.js",18328],["12-safety.js",18490],["12-pinboard.js",18584],["12-records.js",18663],["12-polish.js",18707],["12-juice.js",18834],["12-portal.js",19025],["12-first.js",19114],["13-loop.js",19232]],"gl":3,"b":22124};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7766],["07-thought.js",7976],["07-thought2.js",8495],["07-voyage.js",8844],["07-group.js",8890],["08-garden.js",9065],["08-friendbook.js",9709],["08-ideas.js",9977],["09-cuelume.js",10066],["09-sound.js",12118],["10-play.js",12365],["10-fish.js",12848],["10-dogsheet.js",13253],["10-shiba.js",13255],["10-coins.js",13314],["10-potion.js",13680],["10-car.js",13952],["10-toys.js",14092],["10-zoo.js",14271],["10-whimsy.js",14643],["10-veg.js",14999],["10-travel.js",15777],["10-flora.js",15853],["10-lawn.js",15953],["10-folk.js",16099],["10-town.js",16140],["10-cave.js",16253],["10-arcade.js",16451],["10-crush.js",16672],["10-twofold.js",16876],["10-claw.js",17192],["10-booth.js",17377],["10-coop.js",17524],["10-egg.js",17965],["11-sfx.js",18077],["12-compost-chat.js",18320],["12-safety.js",18482],["12-pinboard.js",18576],["12-records.js",18655],["12-polish.js",18699],["12-juice.js",18826],["12-portal.js",19017],["12-first.js",19106],["13-loop.js",19224]],"gl":3,"b":22124};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797275079',
+      release: 'garden@1797275541',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797275079'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797275541'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1990,6 +1990,14 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.lvcard~.vegn:empty{display:none}
 .lvway canvas{justify-self:center}
 .lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
+
+/* the crate as a shelf of stickers (Sisi, 14 Dec 2026): how many on a small ink tag at the sticker's corner */
+.vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+@media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
+.vegl.pantry .vgwin{position:relative}
+.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
+.vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
+.vegl.pantry~.vegn{color:#4a3830;text-align:center}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -9787,16 +9795,7 @@ function drawAtmosphere(t){
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
-    if(scene==='garden'&&camR+H>OY+700){
-      g.save();g.globalCompositeOperation='lighter';
-      for(const [x,y,r] of [[196,764,18],[168,767,14],[31,768,14],[105,862,13],[135,862+82*Math.floor((vgBeds()-1)/2),13]]){
-        for(let j=3;j>=1;j--){
-          g.globalAlpha=night*(j===1?.36:.12);
-          disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');
-        }
-      }
-      g.restore();
-    }
+    /* no additive orange discs over the farm (Sisi, 14 Dec 2026: "Licht sieht hier nicht so gut aus"): its lamps light through nightLight pools */
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
     const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#5a3420');disc(wxp,wyp,5,'#8a5a36');
@@ -17693,7 +17692,7 @@ function farmGarden(t,nb){
     R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
     R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
     R(x-2,y-16,5,1,'#8a5a36');
-    if(night>.2)nightLight(x,y-10,21);
+    if(night>.35)nightLight(x,y-10,12);   /* small pools, only once it is dark (Sisi, 14 Dec 2026: the big orange disks at dusk looked bad) */
   }
 }
 function drawVegSoil(t){
@@ -17745,7 +17744,7 @@ function drawVegSoil(t){
   const lamp=VBEDS[nb-1];
   R(lamp.x1,lamp.y1-7,2,9,'#6e4632');R(lamp.x1-1,lamp.y1-8,4,5,'#3b2a22');
   R(lamp.x1,lamp.y1-7,2,3,'#ffd23f');
-  if(skyState().night>.35&&X===g)nightLight(lamp.x1,lamp.y1-6,18);
+
 }
 
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
@@ -17833,7 +17832,7 @@ function farmBarn(bx,by,t){
     for(let k=0;k<15;k++){const o=Math.round(k*6/14);R(x0+o,by-17+k,1,1,W);R(x0+6-o,by-17+k,1,1,W);}
     R(x0,by-17,7,1,W);R(x0,by-3,7,1,W);}
   R(bx-2,by-1,4,1,'#f2d16b');R(bx+5,by-1,2,1,'#f2d16b');   /* a few straws in front of the door */
-  if(night&&X===g)nightLight(bx,by-33,20);}
+}
 function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>farmBarn(186,781,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
@@ -18056,25 +18055,26 @@ function openVegSeeds(i){
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
-/* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
-   right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
-function openVegCrate(){vgM.querySelector('.vegp').classList.remove('wide');
-  const here={b:vgCrateB()},box=vgM.querySelector('#vegL');vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl crate';
-  const have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();let all=0;
-  let sellable=0;
-  have.forEach(v=>{const n=here.b[v.k],row=document.createElement('div');row.className='vgrow';
-    const tx=document.createElement('span');tx.className='vegt';
-    tx.append(pgEl('b','',v.n+' ×'+n),pgEl('span','',visiting?'In the crate':vgPrice(v.k,so.c[v.k]||0)+' each today'));
-    row.append(vegIcon(v.k),tx);
-    if(!visiting){let sum=0;for(let i=0;i<n;i++)sum+=vgPrice(v.k,(so.c[v.k]||0)+i);all+=sum;sellable++;
-      const b=document.createElement('button');b.type='button';b.className='vgsell vegs';b.dataset.k=v.k;b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');
-      const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell'),ci,pgEl('span','vn',String(sum)));
-      b.onclick=()=>{vgSellAll(v.k,n);openVegCrate();};row.appendChild(b);}
-    box.appendChild(row);});
-  if(!visiting&&sellable>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
+/* the crate (Sisi, 14 Dec 2026: "present the vegetables more nicely, not like this"): no list, the same die-cut stickers as
+   the seed catalogue, a little ink tag with how many, the name, and under it what all of that kind bring today; tap one to
+   sell that kind. A yellow "Sell everything" under them. Only the × closes. */
+function openVegCrate(){
+  const here={b:vgCrateB()},box=vgM.querySelector('#vegL'),have=VEG.filter(v=>here.b[v.k]),so=visiting?null:vgSold();
+  vgM.querySelector('#vegT').textContent=visiting?'Their vegetables':'Your vegetables';box.textContent='';box.className='vegl packets pantry';box.style.setProperty('--n',Math.max(1,Math.min(have.length,3)));box.style.setProperty('--nw',Math.max(1,Math.min(have.length,4)));
+  vgM.querySelector('.vegp').classList.toggle('wide',have.length>2);
+  let all=0;
+  have.forEach(v=>{const n=here.b[v.k],b=document.createElement(visiting?'div':'button');b.className='vegs';b.dataset.k=v.k;
+    const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
+    const cnt=document.createElement('i');cnt.className='vgcnt';cnt.textContent='×'+n;win.append(cnt);
+    if(visiting){b.append(win,pgEl('b','vgnm',v.n));b.setAttribute('aria-label',n+' '+v.n);box.appendChild(b);return;}
+    let sum=0;for(let k=0;k<n;k++)sum+=vgPrice(v.k,(so.c[v.k]||0)+k);all+=sum;
+    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(sum)));
+    b.type='button';b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');b.title=vgPrice(v.k,so.c[v.k]||0)+' each today';
+    b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,n);openVegCrate();};box.appendChild(b);});
+  if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
     const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
     b.onclick=()=>{have.forEach(v=>{const n=here.b[v.k];if(n>0)vgSellAll(v.k,n);});openVegCrate();};box.appendChild(b);}
-  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Prices change every day. Selling a lot of one kind lowers its price.'):'Nothing in here yet. Plant something in the beds next to it.';
+  vgM.querySelector('#vegN').textContent=have.length?(visiting?'What they grew.':'Tap one to sell it.'):'Nothing in here yet.';
   vgM.classList.add('show');}
 // building the next bed: six more plots for coins (Sisi, 11 Dec 2026: 60, then 150)
 function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(visiting||k!==vgBeds()||k>=VBEDS.length)return;const c=VBED_COST[k],box=vgM.querySelector('#vegL');
@@ -22119,7 +22119,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797275079"></script>
+<script src="config.js?v=1797275541"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22287,7 +22287,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 20:04';
+  const BUILD = '14.12. 20:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23134,7 +23134,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 20:12';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
