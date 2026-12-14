@@ -1746,7 +1746,7 @@ def veg(pw, chk, device):
         btn = lambda k: pg.locator("#vegL button[data-k=%s]" % k)
         chk("seeds you can afford can be picked, the pumpkin (30) too with 50 coins", btn("pumpkin").is_enabled() and btn("radish").is_enabled())
         chk("nine kinds of seeds, lettuce, tomato and strawberry among them", pg.locator("#vegL button.vegs").count() == 9 and btn("lettuce").count() == 1 and btn("tomato").count() == 1 and btn("straw").count() == 1)
-        chk("no switch over the seeds; each seed carries a small x6 tag for the whole bed (Sisi, 14 Dec 2026)", pg.locator("#vegL .vgsw").count() == 0 and pg.locator("#vegL .vgbed[data-k=radish]").inner_text() == "\u00d76")
+        chk("no switch and no whole-bed tag over the seeds: one tap, one plot (Sisi, 14 Dec 2026)", pg.locator("#vegL .vgsw").count() == 0 and pg.locator("#vegL .vgbed").count() == 0)
         c.press(btn("radish")); pg.wait_for_timeout(600)
         chk("the radish costs 2 coins and is sown", p0().get("c") == "radish" and not p0().get("ripe") and V()["coins"] == 48 and not V()["open"], str(V()))
         chk("it says when it will be ready", tag("Radish, ready in"))
@@ -1793,17 +1793,14 @@ def veg(pw, chk, device):
         fb = pg.evaluate("()=>window.__forest_t().berries")
         chk("selling them pays coins and empties the forest bag's berries", fb == 0 and V()["coins"] > before and "berry" not in V()["shown"], str(V()) + " forest " + str(fb))
         chk("the forest row is saved with the berries gone", wait_text_fn(pg, lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/forest$/.test(k));return k?window.__store[k].data.b:null}") == 0, 4000))
-        # sowing a whole bed: pick the seed once, then tap tap tap along the bed (Sisi, 14 Dec 2026)
+        # one tap, one plot: the next empty plot gets its own card (Sisi, 14 Dec 2026)
         empties = [i for i, q in enumerate(V()["plots"][:6]) if q is None]
         if V()["open"]: c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         if empties:
             pg.wait_for_timeout(2800); c.point(*spot(empties[0])); wait_text_fn(pg, lambda: V()["open"], 6000)
-            c0 = V()["coins"]
-            if len(empties) > 1: c.press(pg.locator("#vegL .vgbed[data-k=radish]"))
-            else: c.press(btn("radish"))
-            pg.wait_for_timeout(700)
+            c0 = V()["coins"]; c.press(btn("radish")); pg.wait_for_timeout(700)
             sown = [i for i in empties if (V()["plots"][i] or {}).get("c") == "radish"]
-            chk("the x-tag on the radish sows every empty plot of the bed at once", len(sown) == len(empties) and V()["coins"] == c0 - 2 * len(empties) and not V()["open"], str(V()))
+            chk("a seed sows only the plot you tapped", sown == [empties[0]] and V()["coins"] == c0 - 2 and not V()["open"], str(V()))
     finally:
         c.close()
 

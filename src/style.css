@@ -1933,8 +1933,3 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .bntool .bnbuy:disabled{background:#fffdf7;color:#5a5560;cursor:default}
 .vegl.bntool~.vegn{text-align:center;color:#5a5560}
 .vegl.bntool~.vegn:empty{display:none}
-
-/* the "x6" tag on a seed sticker: sow the whole bed (Sisi, 14 Dec 2026) */
-.vegl.packets .vgwin{position:relative}
-.vegl.packets .vgbed{position:absolute;right:calc(50% - 36px);top:-2px;padding:2px 5px 3px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c;cursor:pointer}
-.vegl.packets .vgbed:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #dab78c}

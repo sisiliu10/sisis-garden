@@ -701,15 +701,10 @@ vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div>
 document.body.appendChild(vgM);
 const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
-/* sowing a whole bed (Sisi, 14 Dec 2026: no "This plot / Whole bed" switch, too text heavy; then no seed held over your
-   head either, it was unclear how to put it away): a tap on a seed sows the plot you tapped; with more empty plots in that
-   bed the seed's sticker carries a small ink tag "x6" in its corner, a tap on the tag sows all of them (nearest first, as
-   many as you can pay for). No mode to get out of. */
-function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgBedOf(j)===vgBedOf(i)&&vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
-function vgSowBed(i,k){let n=0;for(const j of vgEmpty(i)){if(!vgPlant(j,k))break;n++;}if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgLeft(vgMine().p[i]));return n>0;}
+/* one tap on a seed sows the one plot you tapped (Sisi, 14 Dec 2026: no switch, no seed over your head, no "x5" tag; only one plot) */
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-  const cnt=1,empty=vgEmpty(i),many=empty.length>1&&!frOn();
+  const cnt=1;
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
@@ -730,8 +725,6 @@ function openVegSeeds(i){
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
     b.append(win,pgEl('b','vgnm',v.n),info);
-    if(many&&!b.disabled){const tg=document.createElement('i');tg.className='vgcnt vgbed';tg.dataset.k=v.k;tg.textContent='\u00d7'+empty.length;tg.setAttribute('role','button');tg.setAttribute('aria-label','Sow '+v.n+' in all '+empty.length+' empty plots of this bed');
-      tg.onclick=e=>{e.stopPropagation();if(vgSowBed(i,v.k))vgClose();};win.appendChild(tg);}
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
