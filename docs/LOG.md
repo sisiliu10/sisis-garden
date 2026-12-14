@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 22:50: Samenkarte, Arcade-Musik
+- Samenkarte (Sisi: "Plant a seed steht verloren"): Gartenlevel klebt beim Scrollen unter dem Titel, die Liste rastet auf ganzen Reihen ein (`vgSnapPad`).
+- Arcade-Musik (Sisi: "etwas nervig"): 100 statt 124 BPM, Achtel-Arpeggio auf Dreieck statt Rechteck-Sechzehntel, leiserer Bass, Melodie mit Pausen, ein weicher Kick pro Takt, keine Hi-Hats, Filter 2600 Hz.
+
 ## 14 Dec 2026, 22:30: Gemüse rausziehen
 - 22:45 (Sisi: "more satisfying"): jeder Ruck ein Quietschen höher, Vibration, Erdkrümel; der letzte Ruck hält, kurzer Atemzug (75 ms), dann Korken-Plopp, Bildschirm wackelt, Erde und Blätter fliegen, Funkenkranz, kleines Loch im Boden; das Gemüse springt höher in die Kiste. Neue Partikel `clod`, `leaf`, Töne `Sfx.tug`, `Sfx.pluck`.
 - 22:40 (Sisi: "mag das Seitenprofil nicht"): jetzt von vorne, die Figur steht hinter dem Gemüse, Fäuste oben drauf, lehnt sich nach hinten; danach sitzt sie, Schuhsohlen zu dir, Augen als Bögen.

@@ -50,16 +50,16 @@ const Lofi=(()=>{
   const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
     [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
     [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
-  const BPM={focus:62,arcade:124,cafe:86,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
+  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
     if(vg&&ctx)vg.gain.setTargetAtTime(NOVINYL[k]?0:k==='tree'?.12:.25,ctx.currentTime,.5);
-    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?4200:k==='kitchen'?3200:2200,ctx.currentTime,.3);}
+    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?2600:k==='kitchen'?3200:2200,ctx.currentTime,.3);}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
-    lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=moodK==='arcade'?4200:2200;lp.Q.value=.4;
+    lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=moodK==='arcade'?2600:2200;lp.Q.value=.4;
     // louder through a soft compressor (Sisi, 6 Dec 2026: "I still hear no music"): the music peaked at only 3 % of full scale,
     // too quiet for a phone speaker, which also drops the bass; now it sits clearly under the splashes and clicks
     const mg=ctx.createGain();mg.gain.value=MUSIC_LIFT;const cp=ctx.createDynamicsCompressor();
@@ -102,12 +102,13 @@ const Lofi=(()=>{
   const LEAD=[[0,-1,2,-1,4,-1,2,3,4,-1,6,-1,5,4,2,-1],[3,-1,2,-1,0,-1,2,-1,1,2,3,-1,2,-1,0,-1]],ARPC=[0,1,2,3,2,1,2,3];
   function playChip(i,t){
     const c=bar%4,ch=CH[c],nb=ch.length;
-    chip(mtof(ch[ARPC[i%8]%nb]+(ARPC[i%8]>=nb?12:0)+12),t,S16*.9,.016,'square');                     // the arpeggio
-    if(i%2===0)chip(mtof(BASS[c]+(i%4===2?12:0)),t,S16*1.7,.11,'triangle');                          // bouncing bass
-    const L=LEAD[bar%2][i];if(L>=0&&bar%8>=2)chip(mtof(PENTA[(L+c)%PENTA.length]),t,S16*1.8,.028,'square');   // the tune, after two bars of intro
-    if(i===0||i===8||i===6&&bar%2)kick(t);
-    if(i===4||i===12)hit(t,2200,'bandpass',.16,.12);
-    if(i%2===1)hit(t,9000,'highpass',.025,.03);
+    /* softer since Sisi found it a bit annoying (14 Dec 2026): eighth notes on a triangle instead of a square buzz every
+       sixteenth, a quieter bass, the tune on a triangle with rests between phrases, one soft kick a bar, no hi-hat */
+    if(i%2===0)chip(mtof(ch[ARPC[(i/2)%8]%nb]+(ARPC[(i/2)%8]>=nb?12:0)+12),t,S16*1.6,.012,'triangle');   // the arpeggio
+    if(i%4===0)chip(mtof(BASS[c]+(i%8===4?12:0)),t,S16*3,.075,'triangle');                            // the bass
+    const L=LEAD[bar%2][i];if(L>=0&&bar%8>=2&&bar%8<6)chip(mtof(PENTA[(L+c)%PENTA.length]),t,S16*2.2,.026,'triangle');   // the tune, with rests
+    if(i===0)kick(t);
+    if(i===8)hit(t,1800,'bandpass',.05,.1);
   }
   // a softer kick (brushes, a wooden room)
   function kickSoft(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(44,t+.16);
