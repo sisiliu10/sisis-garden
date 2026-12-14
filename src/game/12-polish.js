@@ -154,3 +154,28 @@ const HELP_ART=[
 (function(){const g=document.getElementById('hGrid');if(!g)return;
   HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
     const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();
+/* ================= "+ Add": stickers with one word each ================= */
+/* Sisi, 14 Dec 2026: no sentence, no Cancel (× or a tap beside closes it). Every button in the card becomes a sticker cell;
+   the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
+   give it a drawing in ADD_ART. */
+const ADD_ART={
+  aPlant:['Plant',P=>{   /* a tulip */
+    P(7,8,2,7,'#3c8a3a');P(3,10,4,2,'#6bb35c');P(4,9,2,1,'#8fd17c');P(9,11,4,2,'#6bb35c');P(10,10,2,1,'#8fd17c');
+    P(4,2,8,6,'#e8506c');P(5,1,2,1,'#e8506c');P(9,1,2,1,'#e8506c');P(5,8,6,1,'#c9384e');P(5,2,2,3,'#ff8fa6');P(7,0,2,3,'#e8506c');P(10,3,1,4,'#c9384e');}],
+  aTodo:['To-do',P=>{   /* a paper note on a peg */
+    P(3,3,10,12,'#fffdf7');P(3,14,10,1,'#e6d0a8');P(12,4,1,10,'#e6d0a8');P(6,0,4,5,'#a06c48');P(6,0,4,1,'#c9925e');
+    P(5,7,6,1,'#5a5560');P(5,9,5,1,'#5a5560');P(5,11,6,1,'#5a5560');}],
+  aArr:['Move',P=>{   /* a cross of four arrows */
+    P(7,2,2,12,'#5b9bd5');P(2,7,12,2,'#5b9bd5');P(6,1,4,2,'#5b9bd5');P(7,0,2,1,'#5b9bd5');P(6,13,4,2,'#5b9bd5');P(7,15,2,1,'#5b9bd5');
+    P(1,6,2,4,'#5b9bd5');P(0,7,1,2,'#5b9bd5');P(13,6,2,4,'#5b9bd5');P(15,7,1,2,'#5b9bd5');P(7,2,1,5,'#9fd4e8');P(2,7,5,1,'#9fd4e8');}],
+  aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
+    P(1,7,10,1,'#c9925e');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
+    P(2,4,3,3,'#e8873a');P(5,3,3,4,'#6bb35c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
+    P(11,8,2,1,'#6e4632');P(13,7,3,1,'#6e4632');P(9,12,1,3,'#6e4632');
+    P(1,11,4,4,'#3a2a26');P(2,12,2,2,'#8b8490');}]};
+function addStickers(){const m=document.getElementById('addM');if(!m)return;
+  m.querySelectorAll('.dbtns button').forEach(b=>{if(b.id==='aCancel'||b.classList.contains('acell'))return;
+    const a=ADD_ART[b.id],word=a?a[0]:b.textContent.trim();if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.textContent.trim());
+    b.className='acell';b.textContent='';if(a){const i=document.createElement('img');i.src=hudSticker(a[1]);i.alt='';b.appendChild(i);}
+    const w=document.createElement('b');w.textContent=word;b.appendChild(w);});}
+{const m=document.getElementById('addM');if(m){addStickers();new MutationObserver(()=>{if(m.classList.contains('show'))addStickers();}).observe(m,{attributes:true,attributeFilter:['class']});}}

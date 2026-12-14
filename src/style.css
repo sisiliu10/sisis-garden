@@ -688,6 +688,13 @@
 .hcell img{width:54px;height:54px;image-rendering:pixelated}
 .hcell b{font-size:15px;line-height:18px}
 .help .hsafe{font-size:13px;line-height:17px;color:#5a5560;margin:0 0 10px}
+.agrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;margin:16px 0 4px}
+.acell{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer}
+.acell[hidden]{display:none}
+.acell img{width:54px;height:54px;image-rendering:pixelated}
+.acell b{font-size:15px;line-height:18px}
+.acell:disabled{opacity:.4;cursor:default}
+.acell:not(:disabled):active img{transform:translateY(2px)}
 .hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .hlinks .btn{font-size:14px;padding:5px 12px}
 
