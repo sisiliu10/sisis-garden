@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 23:30: mehr Garten auf dem Handy
+- Sisi: "mehr vom Garten, nicht so viel leere Fläche", "kompakter", "maximal fürs Handy". Der Garten (nur scene garden, Touch, <=560 px) ist auf dem Handy eine ganze Stufe weiter raus (iPhone 4 statt 5 Bildschirmpixel pro Spielpixel), nicht unter 1,25 CSS px. Layout unverändert. Café, Wald, Hütte wie vorher.
+
 ## 14 Dec 2026, 23:10: Café-Farben
 - Sisi: "Café Puck farblich schöner": dunkleres Walnuss-Parkett mit leichtem Glanz, salbeigrüne Wandvertäfelung unter dem Regal (am Computer über die Seitenwände durchgehend, `cfWainscot`), tiefer Petrol-Teppich mit Creme-Rand und Punkten statt Rosa-Rot, dunkelgrüne Lampenschirme mit Messingrand statt Mint.
 
