@@ -132,6 +132,9 @@ login: Supabase. Email: Resend.
 - Saving: Supabase docs, `gardens/<uid>/...` public-readable, `data/users/<uid>/...` private; row level security allows
   writes to your own rows only. Only the publishable key lives in `config.js`.
 - Third parties from the browser: Supabase, Open Library (book titles and authors only), Open-Meteo (Munich weather).
+  Sentry (EU, `src/monitor.js`, Sisi 14 Dec 2026): errors only, nothing personal (scrubbed before sending), off on
+  localhost; SDK self-hosted as `sentry.min.js` (rebuild with `tools/sentry_bundle.sh`); stack frames point at
+  `src/game/<file>` and `src/bridge.js` (line map from `build.py`).
   Fonts come from `fonts/` on the game's own site.
 - From `functions/agents`: Anthropic or Gemini (quiz, quiz topics and book texts go to free Gemini first, Anthropic only
   if it fails; Ida and the office agents get personal game data and go to Anthropic only); ipapi.is (EU): the player's IP

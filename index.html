@@ -3,6 +3,77 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
+<script>
+/* Error monitoring with Sentry (Sisi, 14 Dec 2026; EU region, org sisi-wp, project sisis-garden).
+   Only crashes and errors: no names, emails, player ids, chat or Ida lines, no IP (sendDefaultPii off), no replay, no
+   tracing. Off on localhost, so tests never send. The SDK is self-hosted (sentry.min.js, made by tools/sentry_bundle.sh)
+   and loads after the page. Frames are moved back to src/game/<file> and src/bridge.js (the line map comes from build.py), so a
+   Sentry issue points at the right line in the repo. */
+(function () {
+  var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
+  var h = location.hostname;
+  if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",500],["03-cottage.js",1190],["03-kitchen.js",1873],["03-arcroom.js",2062],["03-treehouse.js",2461],["03-forest.js",2601],["03-cafe.js",3331],["03-cafe-art.js",4743],["03-cafe-yard.js",5067],["03-focus.js",5354],["04-quiz.js",5623],["04-games.js",6272],["04-party.js",6473],["04-hang.js",6597],["04-slf.js",6707],["04-draw.js",6808],["05-live.js",7011],["06-ui.js",7113],["07-world.js",7382],["07-worldmap.js",7750],["07-thought.js",7960],["07-thought2.js",8479],["07-voyage.js",8828],["07-group.js",8874],["08-garden.js",9049],["08-friendbook.js",9691],["08-ideas.js",9959],["09-cuelume.js",10048],["09-sound.js",12100],["10-play.js",12347],["10-fish.js",12830],["10-dogsheet.js",13235],["10-shiba.js",13237],["10-coins.js",13296],["10-potion.js",13662],["10-car.js",13934],["10-toys.js",14074],["10-zoo.js",14253],["10-whimsy.js",14625],["10-veg.js",14981],["10-flora.js",15518],["10-lawn.js",15618],["10-folk.js",15764],["10-town.js",15805],["10-cave.js",15918],["10-arcade.js",16116],["10-crush.js",16337],["10-twofold.js",16541],["10-claw.js",16857],["10-booth.js",17042],["10-coop.js",17189],["10-egg.js",17630],["11-sfx.js",17742],["12-compost-chat.js",17985],["12-safety.js",18147],["12-pinboard.js",18241],["12-records.js",18320],["12-polish.js",18364],["12-juice.js",18491],["12-portal.js",18682],["12-first.js",18771],["13-loop.js",18889]],"gl":3,"b":21781};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var early = [], sent = 0;
+  function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
+  addEventListener('error', keep); addEventListener('unhandledrejection', keep);
+  /* anything that could be personal goes before it leaves the browser */
+  function clean(s) {
+    return s.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
+      .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '[id]')
+      .replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[token]')
+      .replace(/(https?:\/\/[^\s?#"']+)[?#][^\s"']*/g, '$1');
+  }
+  function walk(o, d) {
+    if (typeof o === 'string') return clean(o);
+    if (!o || typeof o !== 'object' || d > 8) return o;
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) o[k] = walk(o[k], d + 1);
+    return o;
+  }
+  function where(f) {
+    var n = f.lineno, fn = f.filename || '';
+    if (!n) return;
+    if (/game\.js$/.test(fn)) {
+      var l = n - MAP.gl, at = null;
+      for (var i = 0; i < MAP.g.length && MAP.g[i][1] <= l; i++) at = MAP.g[i];
+      if (at) { f.filename = 'src/game/' + at[0]; f.lineno = l - at[1] + 1; }
+    } else if (MAP.b && n >= MAP.b && (fn.indexOf(location.host) >= 0 || /index\.html$/.test(fn))) {
+      f.filename = 'src/bridge.js'; f.lineno = n - MAP.b + 1;
+    } else return;
+    f.abs_path = 'app:///' + f.filename; f.in_app = true;
+  }
+  function go() {
+    var S = window.Sentry; if (!S || !S.init) return;
+    removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
+    S.init({
+      dsn: DSN,
+      release: 'garden@1797265084',
+      environment: window.__solo ? 'crazygames' : 'web',
+      sendDefaultPii: false,
+      maxBreadcrumbs: 30,
+      ignoreErrors: [/ResizeObserver loop/, /^Script error\.?$/, /Load failed/, /Failed to fetch/, /NetworkError/, /AbortError/],
+      denyUrls: [/^(chrome|moz|safari(-web)?)-extension:/, /^webkit-masked-url:/],
+      beforeBreadcrumb: function (b) { return b && b.category === 'console' ? null : walk(b, 0); },
+      beforeSend: function (e) {
+        if (++sent > 20) return null;   /* one broken page must not use up the month (5,000 on the free plan) */
+        delete e.user; delete e.server_name;
+        if (e.request) e.request = { url: e.request.url, headers: { 'User-Agent': (e.request.headers || {})['User-Agent'] } };
+        try { (e.exception && e.exception.values || []).forEach(function (v) { (v.stacktrace && v.stacktrace.frames || []).forEach(where); }); } catch (x) {}
+        return walk(e, 0);
+      }
+    });
+    try { S.setTag('screen', matchMedia('(pointer:coarse)').matches ? 'touch' : 'mouse'); } catch (x) {}
+    var q = early; early = null;
+    q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
+  }
+  function load() {
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797265084'; s.async = true; s.onload = go;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+})();
+
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sisi's Garden">
 <meta name="theme-color" content="#6fa6e3">
@@ -21722,7 +21793,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797263704"></script>
+<script src="config.js?v=1797265084"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21890,7 +21961,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 16:55';
+  const BUILD = '14.12. 17:18';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22719,7 +22790,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     window.__OWNER_ID = ownerId || '__none__';
     window.claude = { use: async n => ({ db, user, room })[n] || null };
     rebuild(); connectAll();
-    const s = document.createElement('script'); s.textContent = $('gameSrc').textContent; document.body.appendChild(s);
+    const s = document.createElement('script'); s.textContent = $('gameSrc').textContent + '\n//# sourceURL=game.js'; document.body.appendChild(s);
     addAccountUi();
     if (isOwner && location.hash === '#import') openImport();
     whereFrom();
@@ -22737,7 +22808,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 16:55';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 17:18';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

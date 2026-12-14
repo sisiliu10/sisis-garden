@@ -993,7 +993,7 @@
     window.__OWNER_ID = ownerId || '__none__';
     window.claude = { use: async n => ({ db, user, room })[n] || null };
     rebuild(); connectAll();
-    const s = document.createElement('script'); s.textContent = $('gameSrc').textContent; document.body.appendChild(s);
+    const s = document.createElement('script'); s.textContent = $('gameSrc').textContent + '\n//# sourceURL=game.js'; document.body.appendChild(s);
     addAccountUi();
     if (isOwner && location.hash === '#import') openImport();
     whereFrom();

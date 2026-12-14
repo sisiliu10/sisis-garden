@@ -106,6 +106,17 @@ _tpl = read(S + '/page.html')
 if GARDEN_PALETTE:   # the page's own style blocks and inline styles too
     _tpl = re.sub(r'([a-zA-Z0-9-]+\s*:)([^;{}<>"]*)(?=[;}"])', lambda d: d.group(1) + _hex.sub(_css, d.group(2)), _tpl)
 page = _tpl.replace('/*STYLE*/', css, 1).replace('/*GAME*/', game, 1).replace('/*BRIDGE*/', _bridge if GARDEN_PALETTE else read(S + '/bridge.js'), 1)
+# Sentry (src/monitor.js, Sisi 14 Dec 2026): where each game file starts in the joined game.js and where bridge.js starts
+# in index.html, so an error report names src/game/<file> and its own line.
+page = page.replace('/*MONITOR*/', read(S + '/monitor.js'), 1)
+_gl, _g, _n = 0, [], 1
+for f in json.load(open(S + '/game/order.json')):
+    _g.append([f, _n]); _n += read(f'{S}/game/{f}').count('\n')
+_open = '<script type="text/plain" id="gameSrc">'
+_gl = page[page.index(_open) + len(_open):page.index(game)].count('\n')
+_gl += game.count('\n') - ''.join(read(f'{S}/game/{f}') for f in json.load(open(S + '/game/order.json')))[:-1].count('\n')   # lines put in front of the game (the palette)
+_bl = page[:page.index(_bridge if GARDEN_PALETTE else read(S + '/bridge.js'))].count('\n') + 1
+page = page.replace('__SRCMAP__', json.dumps({'g': _g, 'gl': _gl, 'b': _bl}, separators=(',', ':')), 1)
 stamp = os.environ.get('BUILD_STAMP') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).strftime('%d.%m. %H:%M')
 page = page.replace('__V__', os.environ.get('BUILD_V') or str(int(time.time()))).replace('__BUILD__', stamp)
 open(R + '/index.html', 'w', encoding='utf-8').write(page)
@@ -129,6 +140,7 @@ D = R + '/dist/crazygames'
 shutil.rmtree(D, ignore_errors=True); os.makedirs(D + '/fonts')
 open(D + '/index.html', 'w', encoding='utf-8').write(cg)
 shutil.copy(R + '/config.js', D + '/config.js')
+shutil.copy(R + '/sentry.min.js', D + '/sentry.min.js')
 for f in os.listdir(R + '/fonts'):
     if f.endswith('.woff2') or f.startswith('OFL'): shutil.copy(R + '/fonts/' + f, D + '/fonts/' + f)
 with zipfile.ZipFile(R + '/dist/crazygames.zip', 'w', zipfile.ZIP_DEFLATED) as z:

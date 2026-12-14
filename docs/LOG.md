@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 17:30: Sentry error monitoring (branch, not live yet)
+- Sisi asked for "ai monitoring with sentry". Free Developer plan, EU region (org sisi-wp, project sisis-garden). Seer (Sentry's paid AI) not on; the daily session reads issues through the Sentry connector instead.
+- `src/monitor.js` inlined in the head, SDK self-hosted (`sentry.min.js`, `tools/sentry_bundle.sh`), loaded after the page. Off on localhost/.test, so tests never send. No PII: no user, no IP, emails/uuids/tokens/query strings scrubbed, no console breadcrumbs, no replay or tracing, max 20 events per page load.
+- Frames map back to `src/game/<file>` and `src/bridge.js` lines (build.py writes the line map; the game script gets `sourceURL=game.js`).
+- Open: Sisi to OK going live; in Sentry set "Prevent storing of IP addresses" and the GitHub code mapping (stack root `src/` -> `src/`).
+
 ## 14 Dec 2026, 17:00: garden layout back to 13 Dec evening (live)
 - Sisi: "alles von dem Garten Layout wieder so herstellen wie gestern Abend". src/ and test/ are 33d2f24 (13 Dec evening plus the morning's seed catalogue and level HUD) with bf47906 (no order board), 376b569 (phone closer), af81b83 (Advent tree) and a42712c (weather test) re-applied. All of today's garden redesign rounds are gone from main; they stay in the history of branch claude/project-thread-02iqs4 (d478825).
 - Save data unchanged (veg rows, coins, flora: same format).
