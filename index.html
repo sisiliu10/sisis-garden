@@ -2833,8 +2833,8 @@ function drawBGIn(){
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
    only two wide paths, the spine and the cottage path; each is a polyline */
-  {w:16,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
-  {w:14,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
+  {w:22,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:20,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
@@ -2864,22 +2864,26 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
     if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
   const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
-  /* the lawn is not one flat green (Sisi, 14 Dec 2026): broad soft patches in a darker and a lighter green on 2 px steps,
+  /* the lawn is not one flat green (Sisi, 14 Dec 2026): broad soft patches in a darker green on 2 px steps,
      tufts of grass gathered in clumps; no flowers */
   {const nz=(x,y)=>Math.sin(x*.045+y*.013)+Math.sin(y*.052-x*.021+1.7)*.8+Math.sin((x+y)*.09+.4)*.35;
-    for(let y=148;y<MH;y+=2)for(let x=0;x<MW;x+=2){const v=nz(x,y);if(v>1.2)R(o+x,q+y,2,2,'#7dc46c');else if(v<-1.45)R(o+x,q+y,2,2,'#8fd17c');}
+    for(let y=148;y<MH;y+=2)for(let x=0;x<MW;x+=2){const v=nz(x,y);if(v>1.2)R(o+x,q+y,2,2,'#7dc46c');}
     const r=rng(17);for(let i=0;i<40;i++){const cx=Math.floor(r()*MW),cy=150+Math.floor(r()*(MH-160)),n=3+Math.floor(r()*4);
       for(let j=0;j<n;j++){const x=cx+Math.round((r()-.5)*14),y=cy+Math.round((r()-.5)*6);if(at(x,y)||at(x+3,y))continue;const c=nz(x,y)>.6?'#4f9e43':'#5c9a3c';R(o+x,q+y-2,1,3,c);R(o+x+2,q+y-1,1,2,c);R(o+x+1,q+y-3,1,4,j%2?'#7dc46c':c);}}}
-  /* the paths and the square: rim where the shape meets grass, a darker lower rim (the path sits a little lower than the
-     lawn, light comes from the top left), a lit row under the upper rim, the dirt itself */
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;
-    const up=at(x,y-1),dn=at(x,y+1),lf=at(x-1,y),rt=at(x+1,y);let c;
-    if(!up||!lf||!rt)c='#c69f72';else if(!dn)c='#bc966c';else if(!at(x,y-2)&&!sq(x,y))c='#caa476';else c='#dab78c';
+  /* the paths (Sisi, 14 Dec 2026: straight, but not stiff): laid from warm sandstone slabs in rows, each row shifted, slabs
+     of two tones with a lit top and a shaded foot, grass in the joints; at the edges a slab is sometimes missing or cut short,
+     so the lawn grows in */
+  const RH=9,CWD=11;   /* a row is 7 px of stone and 2 px of grass, a slab 9 px wide and 2 px of grass */
+  const slab=(x,y)=>{const r=Math.floor(y/RH),off=(r*4+((r*r)%5)*2)%CWD,cx=Math.floor((x+off)/CWD),lx=(x+off)%CWD,ly=y-r*RH,h=(r*31+cx*17+((r*cx)%5))%11;return {r,cx,lx,ly,h};};
+  const nearEdge=(x,y,d)=>{for(let k=1;k<=d;k++)if(!at(x-k,y)||!at(x+k,y)||!at(x,y-k)||!at(x,y+k))return true;return false;};
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;const S2=slab(x,y),lx=S2.lx,ly=S2.ly;let c;
+    const gap=ly>=7||lx>=9,corner=(lx===0||lx===8)&&(ly===0||ly===6);
+    let vis=0;for(let k=x-lx;k<=x-lx+8;k++)if(at(k,y))vis++;
+    if((gap||corner)&&nearEdge(x,y,1))c='#7dc46c';   /* the joints open into the lawn at the edge, no green frame */
+    else if(gap||corner)c='#5c9a3c';
+    else if(vis<5||(S2.h<2&&nearEdge(x,y,4)))c='#7dc46c';   /* a sliver of a slab or a missing one at the edge: lawn */
+    else if(ly===0)c='#f6ead2';else if(ly===6)c='#c69f72';else if(lx===8)c='#caa476';else if(lx===0)c='#d9c4a3';else c=S2.h%2?'#dab78c':'#d9c4a3';
     X.fillStyle=c;X.fillRect(o+x,q+y,1,1);}
-  /* a quiet texture on a fixed grid: one short darker dash per 7 x 5 cell, never next to the rim */
-  for(let gy=0;gy<MH;gy+=5)for(let gx=((gy/5)%2)*3;gx<MW;gx+=7){const h=(gx*73+gy*151)%23,x=gx+h%4,y=gy+(h>>2)%3;
-    if(sq(x,y)||!at(x-2,y)||!at(x+3,y)||!at(x,y-2)||!at(x,y+2))continue;
-    if(h<9){R(o+x,q+y,2,1,'#caa476');}else if(h<11){R(o+x,q+y,1,1,'#f6ead2');R(o+x+1,q+y+1,1,1,'#c69f72');}}
   /* lawn tufts lean over the path edge here and there, the same little w-shapes as on the lawn */
   for(let y=2;y<MH-2;y+=3)for(let x=2;x<MW-3;x++){if(at(x,y)||sq(x,y)||!(at(x+1,y)||at(x-1,y)||at(x,y+1)))continue;
     if(((x*53+y*29)%7)!==0)continue;const c=(x+y)%2?'#7dc46c':'#8fd17c';R(o+x,q+y,1,2,c);R(o+x+2,q+y,1,2,c);R(o+x+1,q+y+1,1,1,c);}
@@ -21772,7 +21776,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797259895"></script>
+<script src="config.js?v=1797260141"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21940,7 +21944,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 15:51';
+  const BUILD = '14.12. 15:55';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22787,7 +22791,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 15:51';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 15:55';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
