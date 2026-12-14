@@ -315,9 +315,6 @@ function vgOrdLine(k){if(visiting||typeof ordToday!=='function'||frOn())return '
   const os=ordToday().filter((O,i)=>!(f&1<<i)&&O.want[k]);if(!os.length)return '';const O=os[0];
   if(ordHas(O.want))return O.who.n+'\u2019s order is ready!';
   return '+1 '+vegBy(k).n+' for '+O.who.n+' ('+Math.min(b[k]||0,O.want[k])+' / '+O.want[k]+')';}
-/* what orders still need that is neither in the crate nor growing, for the seed menu's tags */
-function vgWanted(){const need=typeof ordNeeds==='function'?ordNeeds():{},m=vgMine(),r={};
-  for(const k in need){let have=m.b[k]||0;m.p.forEach(q=>{if(q&&q.c===k)have++;});if(need[k].n>have)r[k]=need[k].who[0];}return r;}
 /* how many of a kind the crate keeps back for open orders, and for whom */
 function vgKept(k,n){const need=typeof ordNeeds==='function'?ordNeeds():{},e=need[k];return e?{n:Math.min(n,e.n),who:e.who}:{n:0,who:[]};}
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
@@ -393,14 +390,14 @@ const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
 /* sowing a whole bed at once (Sisi, 13 Dec 2026: "more logical and fun"): with more than one empty plot the menu asks
    "This plot" or "Every empty plot" (remembered on this device); every empty plot sows the nearest first, as many as you
-   can pay for. Seeds an open order still needs carry a little "For Otto" tag in that person's colour. */
+   can pay for. No order tags on the seeds (Sisi, 14 Dec 2026: the NPC orders stay out of sowing). */
 let vgAll=(()=>{try{return localStorage.getItem('garden-sowall')!=='0';}catch(e){return true;}})();
 function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
 function vgSowMany(i,k){const js=vgAll&&!frOn()?vgEmpty(i):[i];let n=0;for(const j of js){if(!vgPlant(j,k))break;n++;}
   if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgTime(vegBy(k).ms));return n>0;}
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-  const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1,wanted=vgWanted();
+  const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1;
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);}
   if(many){const sw=document.createElement('div');sw.className='vgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Where to sow');
@@ -415,14 +412,13 @@ function openVegSeeds(i){
       const lk=document.createElement('i');lk.className='vglock';
       b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
     const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
-    const cost=free?0:v.seed*cnt,who=wanted[v.k];
-    b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms)+(who?', wanted by '+who.n:''));
+    const cost=free?0:v.seed*cnt;
+    b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms));
     b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
     const win=document.createElement('span');win.className='vgwin';win.append(vegIcon(v.k));
     const meta=document.createElement('span');meta.className='vgmeta';const clk=document.createElement('i');clk.className='vgclock';meta.append(clk,vgTime(v.ms));
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     b.append(win,pgEl('b','vgnm',v.n),meta,pr);
-    if(who){const tg=pgEl('span','vgfor','For '+who.n);tg.style.background=who.c;b.appendChild(tg);}
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}

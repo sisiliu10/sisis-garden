@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 10:25: no order tags on the seeds
+- Sisi: the NPC order logic out of "Plant a seed". The "For Marta/Leon/Otto" tags on seed packets are gone (`vgWanted()`
+  removed, aria label without "wanted by"). The order board, the harvest line ("+1 Radish for Otto") and the crate keeping
+  vegetables for orders are unchanged.
+- Also today: the 00:22 Pages deploy served some files empty (white page, then no garden behind the login); an empty
+  commit redeployed it. Several pushes within minutes can leave a broken deploy: check the live site after a push burst.
+
 ## 14 Dec 2026, 00:30: bed details and warm lights at night
 - Sisi's four points from a live night screenshot. Price sign: a small wooden sign on a stake with a coin, sized to the
   number (the "150" was cut). The front fence stands after the last row you own (`vgFenceY`), so no grass strip inside the
