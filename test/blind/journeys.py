@@ -1376,10 +1376,12 @@ def potions(pw, chk, device):
         c.press(pg.get_by_role("button", name="Coins and shop"))
         if not wait_text_fn(pg, lambda: pg.locator("#shopM.show").count() == 1, 4000): return False, {}
         pg.wait_for_timeout(300)
-        b = pg.locator("#shopList .shi", has_text=name).locator(".shb")
-        c.press(b); pg.wait_for_timeout(250)
-        asked = "?" in b.inner_text()
-        c.press(b); pg.wait_for_timeout(150)
+        pid = {"Giant potion": "potg", "Lightning potion": "potf"}[name]
+        pg.evaluate("id=>window.__catGo(id)", pid); pg.wait_for_timeout(250)
+        c.press(pg.locator("#shopList .cpg.on .shi", has_text=name).locator(".shb"))
+        card = pg.locator("#shopM .cconf")
+        asked = wait_seen(pg, card, 2000) and name in card.inner_text()
+        c.press(card.get_by_role("button", name="Buy")); pg.wait_for_timeout(150)
         return asked, P()
     try:
         pg.goto(BASE + "?u=" + me)
@@ -1389,7 +1391,9 @@ def potions(pw, chk, device):
         coins0 = coins()
         chk("some coins to spend", coins0 >= 100, str(coins0))
         c.press(pg.get_by_role("button", name="Coins and shop"))
-        chk("the shop has a Potions shelf", wait_seen(pg, pg.locator("#shopM .shi").first, 4000) and pg.locator("#shopList .shg", has_text="Potions").count() == 1)
+        chk("the shop is a catalogue: a cover with contents, Potions is a chapter", wait_seen(pg, pg.locator("#shopList .ctoc").first, 4000) and pg.locator("#shopList .ctoc button", has_text="Potions").count() == 1)
+        c.press(pg.locator("#shopList .ctoc button", has_text="Potions")); pg.wait_for_timeout(300)
+        chk("tapping Potions opens its page", pg.locator("#shopList .cpg.on .shi", has_text="Giant potion").count() == 1)
         names = ["Giant potion", "Strong potion", "Lightning potion", "Horse potion", "Wing potion"]
         chk("five potions: giant, strong, lightning, horse, wings", all(pg.locator("#shopList .shi", has_text=n).count() == 1 for n in names))
         chk("it says how long one lasts", "2 minutes" in pg.locator("#shopList").inner_text())
@@ -1403,7 +1407,7 @@ def potions(pw, chk, device):
             if diff(before, nxt) < 0.05: break
             before = nxt
         asked, st = buy("Giant potion")
-        chk("buying asks once (Buy 20?), the second tap buys", asked)
+        chk("buying asks first: a card with the name and Buy", asked)
         chk("the shop closes and you drink it at once", st.get("drink") and pg.locator("#shopM.show").count() == 0, str(st))
         pg.wait_for_timeout(1600)
         chk("then you are a giant", P()["k"] == "g", str(P()))
@@ -2525,6 +2529,43 @@ def barn_tools(pw, chk, device):
 JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
 
 
+# --- the shop as a catalogue: a paper book with a cover, pages you turn, stickers, and a card that asks before you buy -----
+def catalogue(pw, chk, device):
+    c = Ctx(pw, device, frozen_clock=True); pg = c.pg
+    me = uid("cat")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:100,v:1}))}catch(e){}" % me)
+    def coins():
+        t = pg.locator("#coinN").inner_text().strip()
+        return int(t) if t.isdigit() else -1
+    on = lambda: pg.locator("#shopList .cpg.on")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mia")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__noGroundCoins&&window.__noGroundCoins()")
+        c.press(pg.get_by_role("button", name="Coins and shop"))
+        chk("the catalogue opens on its cover", wait_seen(pg, pg.locator("#shopList .ctitle"), 4000) and "Garden Catalogue" in on().first.inner_text())
+        wide = on().count() == 2
+        chk("phone one page, computer two side by side", wide == (device is DESKTOP), str(on().count()))
+        if not wide: c.press(on().last.get_by_role("button", name="Next page")); pg.wait_for_timeout(300)
+        chk("the curled corner turns the page (computer: next to the cover): Bench is there", on().locator(".shi", has_text="Bench").count() == 1, on().first.inner_text()[:80])
+        n0 = coins()
+        c.press(on().locator(".shi", has_text="Bench").locator(".shb"))
+        card = pg.locator("#shopM .cconf")
+        chk("a card asks first, with the name and price", wait_seen(pg, card, 2000) and "Bench" in card.inner_text() and "60" in card.inner_text())
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        chk("Escape (or a tap beside it) closes the card without buying", card.count() == 0 and coins() == n0 and pg.locator("#shopM.show").count() == 1, f"{n0} -> {coins()}")
+        c.press(on().locator(".shi", has_text="Bench").locator(".cart-pic"))
+        c.press(card.get_by_role("button", name="Buy")); pg.wait_for_timeout(300)
+        chk("Buy buys it: 60 coins, 1 of 3, the same page stays open", coins() == n0 - 60 and on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "1 of 3", f"{n0} -> {coins()}")
+        pv = on().locator(".shi", has_text="Lanterns").locator(".shb")
+        chk("too little left: the price is greyed", "poor" in (pv.get_attribute("class") or ""))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes the catalogue", pg.locator("#shopM.show").count() == 0)
+    finally:
+        c.close()
+
+
 def house(pw, chk, device):
     """Sisi, 14 Dec 2026: houses to buy and swap (cottage, igloo, villa) and a porch bench where a neighbour wishes for a vegetable."""
     c = Ctx(pw, device); pg = c.pg
@@ -2563,4 +2604,5 @@ def house(pw, chk, device):
         c.close()
 
 
+JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHONE)]
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
