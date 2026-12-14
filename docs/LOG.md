@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 21:20: sow by tapping, tool card, farm opened up (live)
+- Sowing: no "This plot / Whole bed" switch ("too text heavy"): pick a seed once, you hold it (`vgHold`, its picture over your head), every tap on an empty plot sows it; other taps, no coins or 30 s put it away.
+- Barn: no price tags on the wall ("ultra ugly"); the tool card is one centred column (tool at 3x, one short line, price button, nothing faded).
+- Farm top opened to the garden ("looks cut off"): no top fence, no crown row across it, the yard grass thins out upwards.
+
 ## 14 Dec 2026, 21:05: the barn's tool wall (live)
 - Sisi: "in the barn you have tools at hand, shovel, sickle... you have to buy them", then "chainsaw too". Her answers: a real room, each tool helps, rising prices 30 to 200 (chainsaw 250).
 - `03-barn.js`: hroom 6, entered through the barn door on the farm, out the same door. Shadow board with painted outlines and price tags until bought; wheelbarrow and chainsaw on the floor. Effects hooked into 10-veg (sickle, shears, hoe), 10-lawn (rake), 10-flora (`flWaterRest`), 08-garden/13-loop (dig spot), Add menu (`#aSell`). Firewood is a new crate kind 'wood' (bridge `VEG_KINDS` too).
