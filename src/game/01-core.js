@@ -19,7 +19,7 @@ const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
 const FOUNT={x:120,y:258};
-const WORLD_H=700, BED_W=46, BED_H=28;
+const WORLD_H=1110, BED_W=46, BED_H=28;
 // the pond at the end of the path, with a little wooden dock to fish from
 const POND={x:120,y:660,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:626,y1:657};
 const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
@@ -337,7 +337,12 @@ let zoomFor='';
 // no zoom anywhere any more (Sisi, 9 Dec 2026: on the phone zooming in the café made no sense and the garden zoomed out to an
 // empty sky; "as simple as possible, take zoom out if needed"). Every place shows its one fixed view; a pinch does nothing.
 function zoomWhere(){return '';}
-function scaleKey(){const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
+// Small 2x phones can fit the 204px field at three physical pixels per world pixel.
+// Keep the original framing everywhere else, including the rest of the garden.
+function compactFarm(){
+  return scene==='garden'&&av.y>700&&innerWidth>=320&&innerWidth<360&&innerHeight>=560&&realDpr()===2;
+}
+function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more
 // sky; a screen that already shows all of it has nothing further out
 function zoomMin(){const d=realDpr(),zw=zoomWhere();
@@ -469,6 +474,7 @@ function resize(){
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
   if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}
   /* the garden on a phone uses the plain fit again, like the café and the forest (Sisi, 14 Dec 2026: "a bit closer to everything"; the step further out of 13 Dec made everything too small) */
+  if(compactFarm())k=3;
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
   W=Math.ceil(vw/S); H=Math.ceil(vh/S);
@@ -489,6 +495,10 @@ function resize(){
   ws.setProperty('--s',S); ws.setProperty('--b',Math.max(1,Math.round(S*dpr))/dpr+'px');
   if(scene==='garden')titleS=S;   // the garden's title size, which the café's name copies (Sisi, 11 Dec 2026: the same size)
   ws.setProperty('--gl',fp(vw<=560?6.2:5.5)); ws.setProperty('--gt',fp(5.5)); ws.setProperty('--gs',fp(5)); ws.setProperty('--gh',fp(4.5));
+  if(compactFarm()){
+    camXf=camXr=Math.max(0,Math.round((CW-W)/2));VX=OX-camXr;
+    camY=clamp(av.y+OY-H*.46,0,Math.max(0,TH-H));camR=-1;
+  }
   bg.width=BW; bg.height=TH; drawBG();
   g.imageSmoothingEnabled=false;
   layoutWorldUI(); initClouds();

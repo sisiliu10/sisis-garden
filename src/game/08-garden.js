@@ -160,7 +160,8 @@ function burst(p,n){const [x,y]=posOf(p),top=plantTop(p);setTimeout(()=>{for(let
 let parts=[];
 function spawn(o){parts.push(Object.assign({life:1,age:0},o));}
 const flies=[]; // only neglect flies now (drawFlies); they vanish as soon as a plant is watered
-const av={x:120,y:216,back:false,moving:false,target:null,water:0,pourFor:null};
+const FARM_START=874;
+const av={x:120,y:FARM_START,back:false,moving:false,target:null,water:0,pourFor:null};
 const host={x:40,y:172};
 function drawSleeper(t){
   const hx=host.x,hy=host.y,L=visiting.data.look;
@@ -253,7 +254,7 @@ function gardenDown(e){
   if(zooTapAt(lx,ly))return;   // an animal visiting
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
-  if(vegTap(lx,ly))return;   // the vegetable patch and its crate
+  if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate
   if(bucketAt(lx,ly)){av.target={x:BUCKET.x-9,y:BUCKET.y+1,onArrive:openAquarium};return;}
   if(grillAt(lx,ly)){goGrill();return;}
   if(onPondTap(lx,ly)){goFish();return;}
@@ -282,6 +283,7 @@ function gardenDown(e){
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
       if(!blocked(tx,ty)){startHop(tx,ty);return;}}
+    if((ly>700||av.y>700)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
     av.target={x:tx,y:ty};}
 }
 
@@ -634,8 +636,7 @@ function enterGarden(){
   if(scene==='group')exitGrp();
   if(scene==='island')exitIsland();
   syncRoom();
-  camY=0;
-  av.x=120;av.y=216;av.target=null;av.water=0;closePanel();
+  farmFocus();av.water=0;closePanel();
   document.getElementById('title').style.opacity=1;
   rebuildLabels();refreshChrome();
 }

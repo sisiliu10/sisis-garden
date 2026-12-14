@@ -72,7 +72,7 @@ function frTick(){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
     const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your vegetable garden is behind the hedge. Sow a radish there: the first seeds are free.'});return;}
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is by the cottage. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
