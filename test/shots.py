@@ -73,6 +73,7 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('house-cottage', ["goHome()", "travelTo('garden')", "__houseGive('porch')", "av.x=110;av.y=190;av.target=null"], 2.0),
     ('house-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "__houseGive('villa')", "__houseUse('villa')", "av.x=110;av.y=190;av.target=null"], 2.0),
     ('house-add', ["goHome()", "document.getElementById('addM').classList.add('show')"], 1.0),
+    ('house-wow', ["goHome()", "travelTo('garden')", "(()=>{const w=wallet();w.n=7000;saveWallet();})()", "__houseWood(50)", "houseBuy('villa')", "new Promise(r=>setTimeout(r,700))"], 0.1),   # the upgrade moment
     ('house-card', ["goHome()", "(()=>{const w=wallet();w.n=900;saveWallet();})()", "__houseWood(12)", "openHouseCard()"], 1.0),   # the card: houses and the porch bench
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]
