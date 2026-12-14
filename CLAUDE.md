@@ -89,26 +89,24 @@ login: Supabase. Email: Resend.
   letter by letter, in-character errors, the room's chat bar hidden. The honest note ("A note on conversations": she is
   an AI, what goes to Anthropic) is one tap deeper and must stay accurate. Panel art 3 CSS px per art pixel (`IDA_PX`).
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
-- Garden layout (WORLD_H 700): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
-  the play lawn (pool `POOL` at y 354, slide `SL` above it, seesaw `WS`), no hedge since 14 Dec 2026, washing line left,
-  vegetable garden right, the pond with jetty, grill and bucket at the bottom.
+- Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 700): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
+  the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
+  vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
-  Ground (Sisi 14 Dec 2026, after a day of rounds): `gdGround` in `02-draw.js` paints a calm lawn (no loose flowers,
-  bushes, hedges, cobbled square or sandpit) and the thin sand paths from the start of that day (`GD_OLD`, drawn along
-  `gdCurve`; `GD_PATHS` is only the mask that keeps sown plants off them). Left column seesaw, trampoline, washing line;
-  right column slide over the pool, beds; the fountain (`FB`, two tiers) is the centre; the cottage is bigger (`HW`...).
 - Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
-- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built), drawn as two small open beds of three plots, no fence (Sisi's reference, 14 Dec 2026); the next row is not shown on the lawn, it is bought via "More beds" in the seed catalogue (60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
+- Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
+  13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
+  costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot harvests at once (sometimes big or
   golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
-  from harvests (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots, crate, `x`),
-  public; visitors only look. Portal: browser only. Vegetables are sold at the crate only.
+  from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
+  crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
-  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`).
+  the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
   Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped

@@ -53,7 +53,7 @@ function drawAtmosphere(t){
     }
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
-    const wxp=VX+HC+12,wyp=OY+HB-16-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
+    const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
     g.globalCompositeOperation='source-over';g.globalAlpha=1;
   }
   wxParticles(t,wx,OY+142-camR);

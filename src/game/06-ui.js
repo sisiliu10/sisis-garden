@@ -186,7 +186,7 @@ function canPlace(p,x,y){
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }
   if(y<165||y>340||x<-OX+12||x>CW+OX-12) return false;
-  if(Math.hypot((x-FOUNT.x)/(FB.rx+8),(y-FOUNT.y)/(FB.ry+6))<1) return false;
+  if(Math.hypot((x-FOUNT.x)/34,(y-FOUNT.y)/16)<1) return false;
   if(x>POOL.x0-26&&x<BOARD.x1+6&&y>POOL.y0-10&&y<POOL.y1+10) return false;
   if(x>36&&x<96&&y<175) return false;
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+12) return false;   // the mailbox

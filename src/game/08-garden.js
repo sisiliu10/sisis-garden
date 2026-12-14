@@ -177,9 +177,10 @@ function blocked(x,y){
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
   if(scene==='group') return grpBlocked(x,y);
-  {const fx=(x-FOUNT.x)/(FB.rx+2),fy=(y-(FOUNT.y-1))/(FB.ry+1); if(fx*fx+fy*fy<1) return true;}
+  {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
-  if(x>HC-HW/2-2&&x<HC+HW/2+2&&y<159&&!(x>54&&x<66)) return true;
+  if(x>46&&x<86&&y<159&&!(x>55&&x<65)) return true;
+  if(y>439&&y<452&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
@@ -258,7 +259,7 @@ function gardenDown(e){
   if(onPondTap(lx,ly)){goFish();return;}
   if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
   if(!moving&&mailboxAt(lx,ly)){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};openMail();return;}
-  if(lx>HC-HEV&&lx<HC+HEV&&ly>HB-HWH-HRH-6&&ly<HB+2){goToDoor();return;}
+  if(lx>40&&lx<92&&ly>HB-46&&ly<HB+2){goToDoor();return;}
   let hit=null;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),top=plantTop(p);if(Math.abs(lx-px)<12*Math.min(s,1.6)+2&&ly>py-top-14&&ly<py+12){hit=p;break;}}
   if(!hit)for(const b of skills()){const [bx,by]=posOf(b);if(Math.abs(lx-bx)<BED_W/2+2&&ly>by-BED_H/2-12&&ly<by+BED_H/2+6){hit=b;break;}}
@@ -275,7 +276,7 @@ function gardenDown(e){
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
-  if(Math.abs(lx-FOUNT.x)<FB.rx+2&&ly>FOUNT.y-40&&ly<FOUNT.y+FB.ry+1){av.target={x:FOUNT.x,y:FOUNT.y+FB.ry+4};return;}
+  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){

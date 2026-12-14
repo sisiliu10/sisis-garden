@@ -158,33 +158,33 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 function drawVegSoil(){
   const nb=vgBeds();
   for(let k=0;k<nb;k++)vgDrawBed(k);
-  /* the next row you can build is no longer shown on the lawn (Sisi, 14 Dec 2026); it is bought from the seed catalogue */
-  /* no fence round the beds any more (Sisi, 14 Dec 2026); vgDrawFences stays unused */
+  if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   /* the next row you can build: a worn patch in front of the fence with four pegs */
+  vgDrawFences();
 }
-function vgDrawBed(k){   /* one row of the vegetable garden (Sisi, 14 Dec 2026, after her reference picture): no fence, two small open beds
-   of three plots each, warm light soil with a few furrow strokes, a shaded lower edge, grass growing in over the rims */
-  const P=vgBedRect(k),x0=P.x0,y0=P.y0,here=vgHere();
-  [[x0+2,45],[x0+51,45]].forEach(([bx,bw],half)=>{const by=y0+2,bh=VBH-3,sd=k*7+half*3;
-    R(bx+1,by,bw-2,bh,'#a06c48');R(bx,by+1,bw,bh-2,'#a06c48');
-    R(bx+1,by+bh,bw-2,1,'#6e4632');R(bx,by+bh-1,1,1,'#6e4632');R(bx+bw-1,by+bh-1,1,1,'#6e4632');   /* the soil sits a little lower than the lawn */
-    for(let yy=by+3;yy<by+bh-1;yy+=4)for(let xx=bx+3+((yy+sd)%3);xx<bx+bw-4;xx+=7)R(xx,yy,3,1,'#8a5a36');   /* furrow strokes */
-    for(let xx=bx+2+(sd%4);xx<bx+bw-2;xx+=5+((xx+sd)%3)){const t=(xx*3+sd)%4;R(xx,by,1,1+(t>1),'#5c9a3c');if(t===3)R(xx+1,by,1,1,'#4f9e43');}   /* grass hangs in over the top rim */
-    for(let yy=by+2;yy<by+bh-2;yy+=3){const t=(yy+sd)%4;if(t===0)continue;R(bx,yy,1+(t===2),1,'#5c9a3c');R(bx+bw-1-(t===3),yy+1,1+(t===3),1,'#5c9a3c');}   /* ragged sides: the lawn eats into the soil */
-    for(let xx=bx+4+(sd%3);xx<bx+bw-3;xx+=6+((xx+sd)%4)){R(xx,by+bh,1,1,'#4f9e43');R(xx+1,by+bh-1,1,2,'#5c9a3c');}   /* blades up over the lower edge */
-    [[bx-1,by+bh-1],[bx+bw-2,by+bh]].forEach(([gx,gy])=>{R(gx,gy-2,1,3,'#4f9e43');R(gx+1,gy-1,1,2,'#5c9a3c');R(gx+2,gy,1,1,'#4f9e43');});   /* tufts at the corners */
-    if(winterOn())vgSnow(bx+1,by-1,bw-2,true);});
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;if(!here.p[i]){R(cx-2,cy+2,5,1,'#6e4632');R(cx-1,cy+1,3,1,'#8a5a36');}});
+function vgDrawBed(k){   /* one row of the big bed: tilled soil, each column lighter in the middle, a darker furrow between the columns
+   (the furrows run on through every row, like the reference), crumbs, a seed mark in each plot */
+  const P=vgBedRect(k),x0=P.x0,y0=P.y0,h=VBH,w=VBW;
+  R(x0+1,y0,w-2,h,'#8a5a36');
+  for(let j=0;j<6;j++){const cx=x0+9+j*16;R(cx-5,y0,10,h,'#a06c48');if(j)R(cx-8,y0,1,h,'#6e4632');}
+  R(x0+1,y0,1,h,'#6e4632');R(x0+w-2,y0,1,h,'#6e4632');
+  if(k===0)R(x0+1,y0,w-2,1,'#6e4632');
+  for(let yy=y0;yy<y0+h;yy++)for(let xx=x0+1;xx<x0+w-1;xx++){const n=(xx*73+yy*151)%23;if(n===0)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#6e4632');}
+  const here=vgHere();
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;R(cx-3,cy+4,7,1,'#6e4632');R(cx-2,cy+3,5,1,'#cf9670');
+    if(here.p[i])return;   /* an empty plot: two seeds in the hole and, now and then, a tiny weed, so it looks ready to sow */
+    R(cx-1,cy+4,1,1,'#f6ead2');R(cx+1,cy+4,1,1,'#dfa868');
+    if((i*7+3)%5===0){R(cx+5,cy+1,1,2,'#4f9e43');R(cx+4,cy,1,1,'#8fd17c');R(cx+6,cy+1,1,1,'#8fd17c');}});
+  [[7,5],[30,13],[47,3],[66,15],[83,8]].forEach(([a,b])=>{if((a+k*11)%3===0)return;const px=x0+a+(k*13)%9,py=y0+b;R(px,py,2,1,'#9f9ca2');R(px,py,1,1,'#cfd6da');R(px,py+1,2,1,'#6e4632');});   /* a few pebbles */
   if(k===0&&!visiting){const e=here.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));if(e>=0){const [cx,cy]=VPLOTS[e],sx=cx+5,sy=cy-1;   /* a seed packet on a stick by the first empty plot */
     R(sx+2,sy+5,1,3,'#8a5a36');R(sx,sy-1,5,7,'#2a2430');R(sx+1,sy,3,5,'#f6ead2');R(sx+1,sy+2,3,2,'#e8506c');R(sx+2,sy+1,1,1,'#4f9e43');}}
+  [[-1,6,k],[w-1,12,k+1]].forEach(([a,b,s2])=>{if(s2%2){R(x0+a,y0+b,1,2,'#8a5a36');}});   /* ragged soil at the sides */
 }
-function vgDrawLot(k){const P=vgBedRect(k),y0=P.y0+4,h=VBH-6;   /* the next row you can build: no patch any more (Sisi, 14 Dec 2026), only
-   four pegs on the lawn with a string between them, marking where the beds will go */
-  const L=P.x0+3,Rt=P.x1-4,B=y0+h-2;
-  R(L,y0-2,Rt-L+1,1,'#c99b5c');R(L,B-2,Rt-L+1,1,'#c99b5c');R(L,y0-2,1,B-y0+1,'#c99b5c');R(Rt,y0-2,1,B-y0+1,'#c99b5c');
-  [[L,y0+1],[Rt,y0+1],[L,B+1],[Rt,B+1]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
+function vgDrawLot(k){const P=vgBedRect(k),y0=P.y0+5,h=VBH-6;
+  R(P.x0+3,y0,VBW-6,h,'#79a852');R(P.x0+2,y0+1,VBW-4,h-2,'#79a852');
+  [[P.x0+3,y0+1],[P.x1-4,y0+1],[P.x0+3,y0+h-2],[P.x1-4,y0+h-2]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
 /* the fence round the big bed: round log posts with a cut top and two rails, along the back and the front, a post at each
    corner and the sides open like the reference; grass grows up at its foot */
-function vgDrawFences(){const x0=VGX,w=VBW,OL='#5a3420',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
+function vgDrawFences(){const x0=VGX,w=VBW,OL='#3b2a22',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
   const tuft=(x,y,c)=>{R(x,y-1,1,2,c);R(x+1,y-3,1,4,'#3c8a3a');R(x+2,y-2,1,3,c);};
   const FY=vgFenceY(),night=typeof skyState==='function'&&skyState().night>.35;
   const fence=(y)=>{R(x0,y+1,w,2,OL);R(x0,y+4,w,2,OL);R(x0,y+1,w,1,'#8a5a36');R(x0,y+4,w,1,'#8a5a36');R(x0+6,y+1,5,1,'#a06c48');R(x0+52,y+4,6,1,'#a06c48');R(x0+29,y+1,3,1,'#6e4632');R(x0+75,y+4,4,1,'#6e4632');
@@ -252,6 +252,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   if(winterOn())vgSnow(x-12,y-10,24,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
+  if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});
   vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
@@ -465,7 +466,6 @@ function openVegSeeds(i){
     b.append(win,pgEl('b','vgnm',v.n),info);
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
-  {const nb=vgBeds();if(!visiting&&nb<VBEDS.length&&!frOn()){const mb=document.createElement('button');mb.type='button';mb.className='vgmore';mb.textContent='More beds: '+VBED_COST[nb]+' coins';mb.onclick=()=>openVegBuild(nb);box.appendChild(mb);}}   /* the next row is bought here now, no lot on the lawn (Sisi, 14 Dec 2026: "looks messy") */
   vgM.classList.add('show');}
 /* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
    right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */

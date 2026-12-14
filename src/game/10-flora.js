@@ -44,7 +44,7 @@ const flName=k=>KIND_LABEL[k]||k;
 /* ---- where a new plant goes: the free spot in the meadow nearest to you ---- */
 function flFree(x,y,m){
   if(x<FL_ZONE.x0||x>FL_ZONE.x1||y<FL_ZONE.y0||y>FL_ZONE.y1)return false;
-  if(Math.hypot((x-FOUNT.x)/(FB.rx+10),(y-FOUNT.y)/(FB.ry+7))<1)return false;
+  if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
   if(x>36&&x<96&&y<178)return false;   // the cottage's front
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
   if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;

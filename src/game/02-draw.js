@@ -38,13 +38,14 @@ function drawBGIn(){
   R(0,gt+1,W,1,L[2]);
   const n=Math.floor(W*(TH-gt)/90);
   for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
-  if(!win)for(let i=0;i<n/5;i++){r();r();r();r();}   // no single flowers in the lawn (Sisi, 14 Dec 2026); r() still runs so nothing else moves
+  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
-  const fy=OY+446;
-  for(let i=0;i<36;i++)r();   /* the old straight path drew these; kept so the hedge and pond below stay as they were */
-  gdGround(win);
+  const fy=OY+446, px0=OX+113, pe=OY+DOCK.y0+2;
+  R(px0,fy,14,pe-fy,'#d8c08f');R(px0,fy,1,pe-fy,'#c4a978');R(px0+13,fy,1,pe-fy,'#c4a978');
+  for(let i=0;i<(pe-fy)/5;i++){R(px0+2+Math.floor(r()*10),fy+Math.floor(r()*(pe-fy-2)),2,1,'#bfa577');}
   drawPondBG(r);
-  /* no hedge across the garden any more (Sisi, 14 Dec 2026: it divided without making a place) */
+  for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
+  [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
   // pool deck in the middle of the garden
   const P={x0:OX+POOL.x0,x1:OX+POOL.x1,y0:OY+POOL.y0,y1:OY+POOL.y1};
   R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');
@@ -52,66 +53,6 @@ function drawBGIn(){
   R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
   [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');
   X=g;
-}
-/* the garden's ground (Sisi, 14 Dec 2026). First pass that morning: winding paths, a cobbled square, a farmyard; second
-   pass the same day ("the new pathways look very messy"): one path network drawn as a single shape. Two widths only
-   (the spine 16 px, the cottage path 14 px), straight runs with right-angled turns, rounded joins where paths meet
-   (the union is closed by 3 px, so every fork gets a fillet), a clean 1 px rim and a quiet dirt texture on a fixed
-   grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
-   of the ragged yard. Drawn once into the background, never blocks walking. */
-/* the paths as they were at the start of 14 Dec 2026 (Sisi: "so wie ganz am Anfang"): thin sand paths drawn along soft
-   curves (gdCurve), without the branches to things that moved or went (slide, sandpit, order board). GD_PATHS is only the
-   mask that keeps sown plants off them; GD_OLD is what is drawn */
-const GD_OLD=[
-  {w:3,p:[[60,160],[62,182],[72,208],[86,236],[100,256]]},              /* cottage door to the fountain */
-  {w:4,p:[[120,272],[115,302],[112,332],[116,362],[121,398],[120,428],[120,452]]},   /* the fountain through the play lawn */
-  {w:4,p:[[120,446],[117,478],[121,516],[118,556],[121,596],[120,630]]},              /* down to the jetty */
-  {w:2,p:[[116,370],[132,375],[146,374]]},                               /* to the pool deck */
-  {w:2,p:[[120,552],[134,559],[142,560]]},                               /* to the crate */
-  {w:2,p:[[119,572],[106,575],[100,571]]},                               /* to the washing line */
-];
-const GD_PATHS=GD_OLD.map(P=>({w:P.w*2+3,p:P.p}));
-function gdCurve(pts,f){for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[Math.min(pts.length-1,i+2)],n=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*2);
-  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,q=j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3);f(Math.round(q(0)),Math.round(q(1)));}}
-  const e=pts[pts.length-1];f(e[0],e[1]);}
-const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5,on:0};   /* off (Sisi, 14 Dec 2026): the crate stands on the lawn */                  /* packed earth in front of the beds: the crate, the berry bush */
-const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
-let gdMaskC=null;
-function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Array(MW*MH);
-  const put=(x,y)=>{if(x>=0&&y>=0&&x<MW&&y<MH)m[y*MW+x]=1;};
-  GD_PATHS.forEach(P=>{const p=P.p,h=P.w/2,pts=[];
-    for(let n=0;n+1<p.length;n++)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[n][0]+(p[n+1][0]-p[n][0])*t,p[n][1]+(p[n+1][1]-p[n][1])*t]);}
-    pts.forEach(([px,py])=>{for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}});});
-  if(GD_APRON.on){const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
-  if(GD_SQ.on){const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
-  /* closing: grow by 3, shrink by 3, so every join gets a rounded fillet and nothing is a sharp notch */
-  const K=3,off=[];for(let y=-K;y<=K;y++)for(let x=-K;x<=K;x++)if(x*x+y*y<=K*K+1)off.push([x,y]);
-  const morph=(src,grow)=>{const o=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let v=grow?0:1;
-    for(const [dx,dy] of off){const X2=x+dx,Y2=y+dy,s=X2>=0&&Y2>=0&&X2<MW&&Y2<MH?src[Y2*MW+X2]:0;if(grow&&s){v=1;break;}if(!grow&&!s){v=0;break;}}o[y*MW+x]=v;}return o;};
-  gdMaskC=morph(morph(m,1),0);return gdMaskC;}
-function gdBush(x,y,rr,win){disc(x+1,y+1,rr,'#2f7a3a');disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-2,y-rr+1,3,1,'#6cbc58');R(x-rr+2,y-1,1,2,'#6cbc58');if(win)snowCap(x,y,rr);}
-function gdFlowers(x,y,rr,win,cs){const r=rng(x*31+y*7);cs=win?['#ffffff','#ffffff','#e2483c']:cs||['#e2483c','#f3a73a','#ffffff','#f4a7b9'];
-  for(let i=0;i<5+rr;i++){const a=r()*6.283,d=r()*rr,fx=Math.round(x+Math.cos(a)*d*1.4),fy=Math.round(y+Math.sin(a)*d*.7),c=cs[Math.floor(r()*cs.length)];
-    R(fx,fy+1,1,1,'#3c8a3a');R(fx-1,fy,3,1,c);R(fx,fy-1,1,3,c);R(fx,fy,1,1,win&&c==='#e2483c'?'#e2483c':'#ffd23f');}}
-function gdOnPath(x,y,pad){const m=gdMask(),MW=CW;for(let dy=-pad;dy<=pad;dy++)for(let dx=-pad;dx<=pad;dx++){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<MW&&Y2<WORLD_H&&m[Y2*MW+X2])return true;}return false;}
-function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
-  const sq=(x,y)=>{if(!GD_SQ.on)return false;const dx=(x-FOUNT.x)/GD_SQ.rx,dy=(y-FOUNT.y-GD_SQ.dy)/GD_SQ.ry;return dx*dx+dy*dy<=1;};
-  /* soft edges (Sisi, 14 Dec 2026, like the new beds): the lawn bites into the path edge in small clumps, so the rim wanders
-     a little instead of running dead straight; only for drawing, walking and planting still use gdMask() */
-  const m=new Uint8Array(m0),in0=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m0[y*MW+x];
-  for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
-    if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
-  const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
-  /* the paths, drawn as at the start of the day: every edge first, then every fill, so the joins melt into each other */
-  {const r=rng(91);GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w+1,'#c4a978')));
-    GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>disc(o+x,q+y,P.w,'#d8c08f')));
-    GD_OLD.forEach(P=>gdCurve(P.p,(x,y)=>{if(r()<.07)R(o+x+Math.round((r()-.5)*P.w*1.6),q+y,2,1,'#bfa577');else if(r()<.04)R(o+x+Math.round((r()-.5)*P.w*1.4),q+y,1,1,'#e9dcc4');}));}
-  /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
-  if(GD_SQ.on){const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
-    for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
-      R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
-  /* no sandpit under the seesaw any more (Sisi, 14 Dec 2026): it stands on the lawn */
-  /* no loose bushes or flowers on the lawn (Sisi, 14 Dec 2026: "keine unnötigen Büsche") */
 }
 let clouds=[];
 function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/60));const tb=OY*.42+76;for(let i=0;i<n;i++)clouds.push({x:r()*W,y:tb+r()*Math.max(4,OY+88-tb),s:4+Math.floor(r()*4),v:1.5+r()*2.5});}
@@ -663,24 +604,17 @@ function drawSwimmer(x,y,look,o){
   const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fdcfa');ell(Math.round(x),wl,7,1,'#3f9ad8');
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
-/* the fountain is the garden's centre (Sisi, 14 Dec 2026): a wide low basin, a two-tier column, water falling from both bowls */
-const FB={rx:34,ry:13};
-function drawFountainBase(x,y){ell(x,y+2,FB.rx+2,FB.ry+1,'#5f9a50');ell(x,y+1,FB.rx+1,FB.ry+1,'#8f877b');ell(x,y,FB.rx+1,FB.ry,'#d9d2c6');ell(x,y,FB.rx,FB.ry-1,'#c8c0b3');}
 function drawFountain(t){
   if(winterOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
-  drawFountainBase(x,y);
-  ell(x,y-1,FB.rx-4,FB.ry-4,'#2f7fc0');ell(x,y-1,FB.rx-5,FB.ry-5,'#4fb3e8');
-  for(let i=0;i<8;i++){const a=(t*.5+i/8)*Math.PI*2;R(Math.round(x+Math.cos(a)*20),Math.round(y-1+Math.sin(a)*5),2,1,'#9fdcfa');}
-  /* column, the lower bowl, a thinner column, the upper bowl */
-  R(x-3,y-16,6,15,'#cfc8bc');R(x-3,y-16,2,15,'#e6e0d6');R(x+2,y-16,1,15,'#a9a195');
-  ell(x,y-17,13,4,'#a9a195');ell(x,y-18,13,4,'#e0d9ce');ell(x,y-18,11,3,'#4fb3e8');
-  R(x-2,y-29,4,11,'#cfc8bc');R(x-2,y-29,1,11,'#e6e0d6');R(x+1,y-29,1,11,'#a9a195');
-  ell(x,y-29,7,2,'#a9a195');ell(x,y-30,7,2,'#e0d9ce');ell(x,y-30,5,1,'#4fb3e8');
-  for(let i=0;i<12;i++){if((i+k)%3!==0){R(x-13,y-16+i,1,1,'#7fd0f5');R(x+13,y-16+i,1,1,'#7fd0f5');}}
-  for(let i=0;i<11;i++){if((i+k)%3!==1){R(x-7,y-29+i,1,1,'#7fd0f5');R(x+7,y-29+i,1,1,'#7fd0f5');}}
-  for(let i=0;i<7;i++){if((i+k)%3!==2)R(x,y-38+i,1,1,'#bfe9ff');}
-  R(x,y-39,1,1,'#ffffff');
+  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
+  ell(x,y-2,21,6,'#2f7fc0');ell(x,y-2,20,5,'#4fb3e8');
+  for(let i=0;i<6;i++){const a=(t*.6+i/6)*Math.PI*2;R(Math.round(x+Math.cos(a)*14),Math.round(y-2+Math.sin(a)*3.5),2,1,'#9fdcfa');}
+  R(x-3,y-15,6,13,'#cfc8bc');R(x-3,y-15,2,13,'#e6e0d6');R(x+2,y-15,1,13,'#a9a195');
+  ell(x,y-16,10,3,'#a9a195');ell(x,y-17,10,3,'#e0d9ce');ell(x,y-17,8,2,'#4fb3e8');
+  for(let i=0;i<10;i++){if((i+k)%3!==0){R(x-10,y-15+i,1,1,'#7fd0f5');R(x+10,y-15+i,1,1,'#7fd0f5');}}
+  for(let i=0;i<7;i++){if((i+k)%3!==1)R(x,y-25+i,1,1,'#bfe9ff');}
+  R(x,y-26,1,1,'#ffffff');
 }
 
 /* the fountain in December (team, 13 Dec 2026; Vera on 12 Dec: it still splashed open water above the frozen pool):
@@ -688,12 +622,12 @@ function drawFountain(t){
    a fringe of icicles under the bowl where the water used to drip, one glint at a time on the ice */
 function drawFountainIce(t){
   const x=FOUNT.x,y=FOUNT.y;
-  drawFountainBase(x,y);
-  ell(x,y-1,FB.rx-4,FB.ry-4,'#6fa6e3');ell(x,y,FB.rx-5,FB.ry-5,'#9fc4ef');ell(x+1,y+1,FB.rx-10,FB.ry-8,'#a9cbf0');   // ice: the far rim's shadow on top, lighter where the light falls
+  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
+  ell(x,y-2,21,6,'#6fa6e3');ell(x,y-1,20,5,'#9fc4ef');ell(x+1,y,16,3,'#a9cbf0');   // ice: the far rim's shadow on top, lighter where the light falls
   [[-15,0,4],[-12,0,2],[9,2,4],[12,2,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x+a+i,y+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});   // sheen streaks
   // snow along the far half of the rim: a broken lip that follows the ellipse, lit on the left
-  for(let dx=-FB.rx+1;dx<=FB.rx-1;dx++){const o=dx+FB.rx-1;if((o>=12&&o<=16)||(o>=40&&o<=43)||(o>=55&&o<=57))continue;
-    const ry=Math.round(y-(FB.ry-1)*Math.sqrt(Math.max(0,1-(dx*dx)/(FB.rx*FB.rx)))),hh=(o<6||(o>=17&&o<=25))?2:1;
+  for(let dx=-23;dx<=23;dx++){const o=dx+23;if((o>=9&&o<=12)||(o>=30&&o<=32)||(o>=40&&o<=41))continue;
+    const ry=Math.round(y-1-8*Math.sqrt(Math.max(0,1-(dx*dx)/(24*24)))),hh=(o<6||(o>=17&&o<=25))?2:1;
     R(x+dx,ry,1,hh,SNW.b);if(dx<-6)R(x+dx,ry,1,1,SNW.hi);R(x+dx,ry+hh,1,1,SNW.lo);}
   // the column and the bowl
   R(x-3,y-15,6,13,'#cfc8bc');R(x-3,y-15,2,13,'#e6e0d6');R(x+2,y-15,1,13,'#a9a195');
@@ -712,47 +646,45 @@ window.__fountain=()=>({frozen:winterOn(),spray:parts.filter(q=>q.kind==='spray'
 /* ================= cottage (outside) ================= */
 const HC=66, HB=158, HX=60; // house centre, base line, door centre (core coords)
 let smokeT=0;
-/* the cottage, bigger (Sisi, 14 Dec 2026): walls 44 x 27, a roof 24 rows high with eaves 70 wide; the door stays at HX */
-const HW=44,HWH=27,HRH=24,HEV=35;
 function drawCottage(t){
-  const x0=HC-HW/2,top=HB-HWH,rt=top-HRH;
-  R(x0-2,HB-1,HW+4,3,'#5f9a50');
-  /* chimney */
-  R(HC+11,rt-4,7,14,'#a99a8a');R(HC+10,rt-5,9,2,'#8a7b6c');R(HC+11,rt-3,1,13,'#c4b6a6');
-  /* walls */
-  R(x0,top,HW,HWH,'#8b6a4a');R(x0+1,top,HW-2,HWH-1,'#f4e8cf');R(x0+1,top,HW-2,2,'#e2d2b2');
-  R(x0+1,HB-3,HW-2,3,'#c9b48e');for(let i=0;i<HW-2;i+=5)R(x0+1+i,HB-3,1,3,'#b09a74');
-  /* door */
-  R(HX-6,HB-17,12,17,'#5a3420');R(HX-5,HB-16,10,16,'#9a6440');R(HX-5,HB-16,10,1,'#7a4a2f');
-  R(HX-2,HB-15,1,15,'#7a4a2f');R(HX+1,HB-15,1,15,'#7a4a2f');R(HX+3,HB-8,1,1,'#f2c94c');
-  R(HX-7,HB-1,14,1,'#b09a74');
-  /* the little sign with a heart over the door */
-  R(HX-4,HB-22,8,4,'#7a4a2f');R(HX-3,HB-21,6,2,'#a8714a');R(HX-2,HB-21,1,1,'#e8506c');R(HX,HB-21,1,1,'#e8506c');R(HX-1,HB-20,1,1,'#e8506c');
-  /* window with shutters and a flower box, right of the door */
-  const nn=skyState().night,wx=HC+6;R(wx,HB-21,12,10,'#ffffff');R(wx+1,HB-20,10,8,mix('#8fc8f0','#ffd27a',nn));R(wx+5,HB-20,2,8,'#ffffff');R(wx+1,HB-17,10,1,'#ffffff');R(wx+2,HB-20,1,1,'#d6efff');
-  R(wx-3,HB-21,3,10,'#c0573a');R(wx+12,HB-21,3,10,'#c0573a');R(wx-3,HB-21,3,1,'#d9744c');R(wx+12,HB-21,3,1,'#d9744c');
-  R(wx-2,HB-10,16,2,'#7a4a2f');[[-1,'#f49ab8'],[2,'#f2c94c'],[5,'#ffffff'],[8,'#f49ab8'],[11,'#f2c94c']].forEach(([a,c])=>{R(wx+a,HB-12,2,2,c);R(wx+a,HB-11,1,1,'#4f9e3f');});
-  /* a small round window left of the door */
-  R(x0+4,HB-20,5,5,'#ffffff');R(x0+5,HB-19,3,3,mix('#8fc8f0','#ffd27a',nn));
-  /* roof */
-  for(let i=0;i<HRH;i++){const y=rt+i,w=Math.round(18+i*(HEV-18)/(HRH-1)),x=HC-w;
+  const x0=HC-18;
+  R(x0-1,HB-1,38,3,'#5f9a50');
+  // chimney
+  R(x0+25,HB-44,6,10,'#a99a8a');R(x0+24,HB-45,8,2,'#8a7b6c');R(x0+25,HB-43,1,9,'#c4b6a6');
+  // walls
+  R(x0+2,HB-21,32,21,'#8b6a4a');R(x0+3,HB-21,30,20,'#f4e8cf');R(x0+3,HB-21,30,2,'#e2d2b2');
+  R(x0+3,HB-3,30,3,'#c9b48e');for(let i=0;i<30;i+=5)R(x0+3+i,HB-3,1,3,'#b09a74');
+  // door
+  R(HX-5,HB-14,10,14,'#5a3420');R(HX-4,HB-13,8,13,'#9a6440');R(HX-4,HB-13,8,1,'#7a4a2f');
+  R(HX-2,HB-12,1,12,'#7a4a2f');R(HX+1,HB-12,1,12,'#7a4a2f');R(HX+2,HB-7,1,1,'#f2c94c');
+  R(HX-6,HB-1,12,1,'#b09a74');
+  // window with shutters + flower box
+  const nn=skyState().night;R(x0+21,HB-17,10,8,'#ffffff');R(x0+22,HB-16,8,6,mix('#8fc8f0','#ffd27a',nn));R(x0+25,HB-16,2,6,'#ffffff');R(x0+22,HB-14,8,1,'#ffffff');R(x0+23,HB-16,1,1,'#d6efff');
+  R(x0+19,HB-17,2,8,'#c0573a');R(x0+31,HB-17,2,8,'#c0573a');R(x0+19,HB-17,2,1,'#d9744c');R(x0+31,HB-17,2,1,'#d9744c');
+  R(x0+20,HB-8,12,2,'#7a4a2f');[[21,'#f49ab8'],[24,'#f2c94c'],[27,'#ffffff'],[30,'#f49ab8']].forEach(([a,c])=>{R(x0+a,HB-10,2,2,c);R(x0+a,HB-9,1,1,'#4f9e3f');});
+  // little sign with a heart
+  R(HX-4,HB-19,8,4,'#7a4a2f');R(HX-3,HB-18,6,2,'#a8714a');R(HX-2,HB-18,1,1,'#e8506c');R(HX,HB-18,1,1,'#e8506c');R(HX-1,HB-17,1,1,'#e8506c');
+  // roof
+  for(let i=0;i<20;i++){
+    const y=HB-40+i, w=Math.round(16+i*.65), x=HC-w;
     R(x,y,w*2,1,i%4===3?'#b5552a':'#dd7a40');
-    if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#c4612f');}
-  R(HC-18,rt-1,36,1,'#8a3f1e');R(HC-HEV,top-1,HEV*2,1,'#8a3f1e');
-  R(HC-16,rt+3,6,1,'#f0965a');R(HC-20,rt+8,6,1,'#f0965a');
+    if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#c4612f');
+  }
+  R(HC-16,HB-41,32,1,'#8a3f1e');R(HC-29,HB-21,58,1,'#8a3f1e');
+  R(HC-14,HB-37,5,1,'#f0965a');R(HC-17,HB-32,5,1,'#f0965a');
   if(winterOn())drawRoofSnow(x0);
 }
-/* a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
-   a white line on the gutter with small icicles under it, and a cap on the chimney */
-function drawRoofSnow(x0){const top=HB-HWH,rt=top-HRH;
-  R(HC-16,rt-3,32,1,SNW.dk);R(HC-18,rt-2,36,1,SNW.hi);R(HC-19,rt-2,1,1,SNW.dk);R(HC+18,rt-2,1,1,SNW.dk);
-  for(let i=-1;i<6;i++){const y=rt+i,w=Math.round(18+Math.max(0,i)*(HEV-18)/(HRH-1))+1,x=HC-w;
+// a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
+// a white line on the gutter with small icicles under it, and a cap on the chimney
+function drawRoofSnow(x0){
+  R(HC-14,HB-43,28,1,SNW.dk);R(HC-16,HB-42,32,1,SNW.hi);R(HC-17,HB-42,1,1,SNW.dk);R(HC+16,HB-42,1,1,SNW.dk);
+  for(let i=-1;i<6;i++){const y=HB-40+i,w=Math.round(16+i*.65)+1,x=HC-w;
     if(i<3)R(x,y,w*2,1,i<1?SNW.hi:SNW.b);
     else for(let k=x;k<HC+w;k++){const d=(k*7+i)%5;if(i===3?d<4:i===4?d<2:d<1)R(k,y,1,1,k>HC?SNW.sh:SNW.b);}
     R(x-1,y,1,1,SNW.dk);R(HC+w,y,1,1,SNW.dk);}
-  for(let i=6;i<HRH;i++){const y=rt+i,w=Math.round(18+i*(HEV-18)/(HRH-1));R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
-  R(HC-HEV,top-2,HEV*2,1,SNW.b);R(HC-HEV,top-2,24,1,SNW.hi);
-  for(let k=HC-HEV+2;k<HC+HEV-1;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,top,1,l,'#cfe8f8');R(k,top,1,1,SNW.hi);}
-  R(HC+10,rt-7,9,2,SNW.b);R(HC+10,rt-7,6,1,SNW.hi);R(HC+9,rt-6,1,1,SNW.dk);R(HC+19,rt-6,1,1,SNW.dk);
+  for(let i=6;i<20;i++){const y=HB-40+i,w=Math.round(16+i*.65);R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
+  R(HC-29,HB-22,58,1,SNW.b);R(HC-29,HB-22,20,1,SNW.hi);
+  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,'#cfe8f8');R(k,HB-20,1,1,SNW.hi);}
+  R(x0+24,HB-47,8,2,SNW.b);R(x0+24,HB-47,5,1,SNW.hi);R(x0+23,HB-46,1,1,SNW.dk);R(x0+32,HB-46,1,1,SNW.dk);
 }
 

@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 17:00: garden layout back to 13 Dec evening (live)
+- Sisi: "alles von dem Garten Layout wieder so herstellen wie gestern Abend". src/ and test/ are 33d2f24 (13 Dec evening plus the morning's seed catalogue and level HUD) with bf47906 (no order board), 376b569 (phone closer), af81b83 (Advent tree) and a42712c (weather test) re-applied. All of today's garden redesign rounds are gone from main; they stay in the history of branch claude/project-thread-02iqs4 (d478825).
+- Save data unchanged (veg rows, coins, flora: same format).
+
 ## 14 Dec 2026, 16:50: garden redesign live
 - Live after a day of rounds with Sisi: calm lawn without loose flowers, bushes or hedges; no cobbled square, no sandpit; the thin sand paths from the morning (`GD_OLD`) without dead-end branches; bigger cottage; fountain as the centre (wider basin, two tiers, `FB`); playground together (slide `SL` above the pool, seesaw and trampoline left); left/right columns; veg beds as small open beds, the next row bought via "More beds".
 - Sisi's verdicts today: no curvy-looking new paths, but she wanted the original paths back; no stone/slab paths; no decoration without a job; minimal cozy pixel look.
