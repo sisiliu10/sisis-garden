@@ -1909,8 +1909,8 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 #travelBar canvas{width:20px;height:18px;image-rendering:pixelated}
 #travelBar button[aria-current=location],#travelBar button:active{background:#f6ead2;border-color:#84bc52}
 @media(max-width:560px){
- #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(330px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
- #travelBar button{flex:1 1 auto;min-width:0;font-size:clamp(11px,calc(4vw - 2px),14px);height:45px}
+ #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(270px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
+ #travelBar button{flex:1 1 auto;min-width:min(44px,12vw);font-size:clamp(10px,calc(5vw - 6px),12px);height:45px}
  body.travelOn .hud.l{top:calc(47px + env(safe-area-inset-top));bottom:auto;left:10px}
  body.travelOn .chatbtn,body.travelOn #mapBtn{bottom:calc(15px + env(safe-area-inset-bottom))}
 }
