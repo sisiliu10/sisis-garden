@@ -729,12 +729,12 @@
 
   /* ---------- the vegetable garden: up to six beds of six plots (n = beds built) (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'berry', 'wood'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'berry', 'wood', 'wool'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const nb = Math.max(1, Math.min(6, Math.floor(+o.n || 1)));
     const p = Array.from({ length: 36 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
-      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
+      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && q.c !== 'wool' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
     return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', x: n(o.x, 1e7) };   // x: garden experience
   };
@@ -746,6 +746,38 @@
     async save(o) {
       if (!uid || !o) return false;
       try { await setDoc('gardens/' + uid + '/x/veg', vegDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
+  /* ---------- the alpaca's needs (Sisi, 14 Dec 2026): its name, four levels 1..7 and when they were last set, the nap, the
+     day it last gave wool, friends' pats counted today; your own row, public so visitors see the card. A friend's pat is
+     the friend's own row gardens/<friend>/x/pat-<host> (the day only), like the pinboard notes ---------- */
+  const DAY = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
+  const alpDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))), lv = v => Math.round(Math.max(1, Math.min(7, +v || 7)) * 100) / 100;
+    return { v: n(o.v, 1e9), n: String(o.n || '').replace(/[^A-Za-z0-9 '\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12), f: lv(o.f), j: lv(o.j), r: lv(o.r), c: lv(o.c),
+      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12) };
+  };
+  window.__alp = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/alp'); return d.exists ? alpDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/alp', alpDoc(o)); return true; } catch (e) { return false; }
+    },
+    async pat(host, day) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/pat-' + host, { d: DAY(day) }); return true; } catch (e) { return false; }
+    },
+    async pats(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/pat-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/pat-/.exec(r.path); const d = DAY(r.data && r.data.d); return m && d ? { by: m[1], d } : null; }).filter(Boolean);
+      } catch (e) { return []; }
     },
   };
 

@@ -43,8 +43,11 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
-    ('alp-card', ["goHome()", "openAlpCard()"], 1.0),   # the alpaca's care card
-    ('alp-sleepy', ["goHome()", "openAlpCard({n:'Mochi',f:2,j:4,r:1,c:6})"], 1.0),
+    ('alp-card', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:4,c:3})", "__alpCrate({carrot:2})", "openAlpCard()"], 1.0),   # the alpaca's care card
+    ('alp-nap', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:2,c:6})", "alpAct('Nap')", "openAlpCard()"], 1.0),   # napping: sleepy face, Nap waits
+    ('alp-garden', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:1,j:5,r:5,c:5,z:0})"], 1.5),   # the little bubble over its head when it is hungry
+    ('alp-visit', ["goHome()", "window.__area('meadow')", "home.fr=(home.fr||[]).concat('vx1');alpHost=alpClean({n:'Biscuit',f:6,j:4,r:5,c:7});alpHostId='vx1';alpHostAt=performance.now();visiting={id:'vx1',data:{name:'Ana',fr:[myId]}}", "openAlpCard()"], 1.0),   # a friend's alpaca: look, and pet it once a day
+    ('alp-sleep', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:5,j:5,r:2,c:5,z:0})", "alpAct('Nap')"], 1.5),   # lying down with little z's
     ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
     ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
     ('farm-full', ["goHome()", "(()=>{const m=vgMine();m.n=6;const t=Date.now(),K=['radish','carrot','lettuce','tomato','cabbage','pumpkin','beet','potato','straw','corn'];m.p=m.p.map((q,i)=>i<34&&i%7!==3?{c:K[i%K.length],t:t-(i%3?36e5*20:6e4)}:null);vgSave();})()", "travelTo('farm')"], 2.0),   # all six beds sown (the farm's look)
