@@ -438,7 +438,7 @@ def weather(pw, chk, device):
                 # the garden shows the weather only as sky, rain and snow: no city, no temperature
                 chk(f"no city or temperature shown (weather code {code})",
                     "München" not in c.text() and "Munich" not in c.text() and "°C" not in c.text(), re.findall(r"[^\n]*(?:°C|München|Munich)[^\n]*", c.text()))
-            rates[code] = moving_pixels(pg, clip)
+            rates[code] = moving_pixels(pg, clip, thr=12)   # the gentle rain (13 Dec) is faint on the lawn: count smaller changes
         finally:
             c.close()
     chk("rain code 61 shows falling rain (moving pixels vs clear)", rates[61] > max(0.003, 5 * rates[2]), str(rates))

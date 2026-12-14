@@ -201,14 +201,14 @@ def moving_white(pg, clip, n=3):
     return sum(res) / len(res)
 
 
-def moving_pixels(pg, clip, n=3):
-    """Fraction of pixels that change between two frames 250 ms apart (precipitation check)."""
+def moving_pixels(pg, clip, n=3, thr=30):
+    """Fraction of pixels that change between two frames 250 ms apart (precipitation check); thr = grey steps that count."""
     from PIL import Image, ImageChops
     res = []
     for _ in range(n):
         a = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("L")
         pg.wait_for_timeout(250)
         b = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("L")
-        d = ImageChops.difference(a, b).point(lambda v: 255 if v > 30 else 0)
+        d = ImageChops.difference(a, b).point(lambda v: 255 if v > thr else 0)
         res.append(d.histogram()[255] / (d.width * d.height))
     return sum(res) / len(res)

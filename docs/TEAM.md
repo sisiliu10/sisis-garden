@@ -266,16 +266,21 @@ Names in older entries below are history.
 - December leftovers (Vera, 12 Dec, after the pool; the fountain is frozen since 13 Dec): a glint on the ice can sit against the duck's tail (keep the streak at
   31,25 off the duck's path); snow on the white diving board doesn't show (light grey top edge or no snow); a light-blue
   shirt vanishes on the ice (avatar side outline: bigger question, all places). Impact 1-2, effort 1 each, no.
-- Cottage living room (Vera's walk, 12 Dec): (1) the Christmas tree and its gifts stand on the potted plant, one odd tower:
-  move the plant to the free left wall, the tree on the floor with its own shadow; (2) the window shows a green summer lawn
-  in December: a snowy view; (3) soft blurred glows (nightstand, desk lamp, tree star) next to hard pixels, the ceiling
-  fan smears across the garland, the green striped thing on the right wall reads as a radiator (the kitchen door); (4) the
-  wardrobe dissolves into the wall, rug and armchair flat without outline; (5) on phones a small room in a dark void.
-  Best: the cream wall with garland and wreath over the plank floor. Side place: fixes only. (1) and (2) are December
-  fixes, do them first. Impact 2, effort 1 each, no.
-- Players' signals (13 Dec, first read since 7 Dec): the funnel (`days`) has no count at all for 14 days, while place
-  counts come in every day. Either no brand-new player since about 29 Nov, or the step counter (`__play.ev`, kind 'ev' in
-  `functions/play`) is broken. Play a brand-new account on the live site and see if a step lands (Anna). Impact 3, effort 1, no.
+- Cottage living room (Vera's walk, 12 Dec; (1) and (2) shipped 14 Dec: the tree has the plant's corner, a snowy window):
+  (3) soft blurred glows (nightstand lamp, candle) next to hard pixels, the ceiling fan smears across the garland, the green
+  striped thing on the right wall reads as a radiator (the kitchen door); (4) the wardrobe dissolves into the wall, rug and
+  armchair flat without outline; (5) on phones a small room in a dark void. Side place: fixes only. Impact 1-2, effort 1 each, no.
+- New players' funnel starts only after sign-in (14 Dec): `days` is empty since about 29 Nov while ~10 returning players a
+  day fill `places`. Checked: a brand-new player in the test build sends `open` and the rest (the client works, `play` is
+  the same path as the place counts that arrive). So nobody new got past the email code in two weeks, and we can't see who
+  stops at the sign-in card. Smallest fix: three anonymous steps on the sign-in page, `gate` (card seen), `mail` (code
+  asked for), `in` (signed in), once per device, same `play` function and same shape (no id). Needs Sisi to redeploy
+  `play` (STEPS list). Impact 3, effort 1, needs Sisi (deploy).
+- The funnel step `plant` fires at once for everyone (the starter garden has projects, and projects are gone since 11 Dec):
+  replace it with `sow` in the step list `admin.html` shows. Impact 1, effort 1, no.
+- Sign-in backdrop (`gate-*.png`) is out of date: summer lawn with the loose flowers Sisi removed today, no paths, no
+  frozen fountain. Re-render with `tools/gate_bg.py` once Sisi's garden ground settles (she changed it six times today).
+  Impact 2, effort 1, no (show her the still).
 - Café terrace in December (Vera's walk, 13 Dec): (1) tulips, daisies and roses bloom in the flower boxes and the little
   garden in snow season: evergreen sprigs and bare bushes with red hips; (2) the parasol stands open: closed, or a snow cap;
   (3) the little garden on the right (phone) is a flat green box with a bench and two bushes: show its stepping stones and
@@ -371,6 +376,29 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (14. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none in 14 days** (again). Votes none, ideas none. Places (players a day, web):
+  13 Dec phones garden 9, café 7, forest 5, arcade 2, cottage 1; computers garden, forest, cottage, visit 1 each. Today so
+  far: café 2, garden 2, forest 1, arcade 1. Biggest drop: before the game starts. The step counter works (checked with a
+  brand-new player in the test build); it only starts after the email code, so anyone who stops at the sign-in card is
+  invisible. Nobody new got past the sign-in in two weeks.
+- **Shipped:** in the cottage in December the Christmas tree stands on the floor in its own corner (it stood on the potted
+  plant's leaves; the plant makes room until January), without the blurry glow round the star; the window shows snowy
+  ground and two snowy firs instead of a summer lawn, by day and by night.
+- **Found while playing:** the sign-in page still shows the summer garden with the loose lawn flowers you removed today and
+  without the new paths (on the board, after your garden settles). The first-round tip on a phone sits right over the hedge
+  gate it talks about. The brown ovals in the back hedge are still there. Garden, café, forest, map, wardrobe all load fine.
+- **Tests:** quick run ALL PASS before the push (new check: the tree has the plant's corner to itself). Full suite after it:
+  96 of 97, only the old rain check (failing since last night's gentler rain: its drops changed the picture less than the
+  check counted). The check now counts smaller changes; the weather journey passes, rain and snow both seen.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading after today's garden rounds settle (your new ground, the closer phone view, no order board,
+  the cottage in December). Not before: the garden may still change today.
+- **Question for Sisi (one):** new players are invisible until they've typed the email code, and none got past it in two
+  weeks. (a) We add three anonymous counts on the sign-in page (card seen, code asked for, signed in; no id, same `play`
+  function) and you redeploy `play` once; (b) as (a), plus a "Play without an account" button that starts a browser-only
+  garden like the CrazyGames version (bigger, a day or two); (c) leave it, the game is for friends for now.
 
 ### Heute (13. Dez, Team-Session 13:13)
 - **Players' signals:** read for the first time since 7 Dec. New players' steps: **none counted in 14 days** (the funnel is
