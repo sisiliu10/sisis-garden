@@ -55,6 +55,7 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('garden-fountain', ["goHome()", "av.x=150;av.y=280;av.target=null;camY=camFor(av.y)"], 2.0),   # the fountain (frozen in December)
     ('garden-ice', ["goHome()", "av.x=176;av.y=376;av.target=null;camY=camFor(av.y)"], 2.0),   # standing on the frozen pool
     ('forest-top', ["goScene('forest')", "av.x=330;av.y=140;av.target=null;wdCam=null"], 2.0),   # the hazy rows far back, the meadow
+    ('cottage-night', ["localStorage.setItem('garden-hour','22')", "goScene('house')"], 1.5),   # the living room at night (the window view, the tree lights)
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]
 async def shoot(b, vp, touch, name, steps, wait):

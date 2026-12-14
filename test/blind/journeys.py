@@ -225,6 +225,12 @@ def menu_and_cottage(pw, chk, device):
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
+        # Christmas weeks: the tree stands on the floor in the plant's corner (not on the plant's leaves), the floor and the
+        # kitchen door stay free; the rest of the year the plant stands there
+        X = pg.evaluate("()=>window.__cottageXmas()") or {}
+        tr, pl = X.get("tree"), X.get("plant")
+        chk("cottage: the Christmas tree has the plant's corner to itself", X.get("free") and X.get("corner") and
+            ((tr and not pl and 0 < tr[0] < 212 and 180 <= tr[1] <= 210) if X.get("on") else (pl and not tr)), str(X))
         focus_desk(c, chk)
         # the games live in the arcade hall: Map -> Arcade, then walk up to a machine
         got = goto_arcade(c)

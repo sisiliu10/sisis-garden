@@ -32,7 +32,7 @@ function houseBlocked(x,y){
   if(hroom===3)return treeBlocked(x,y);
   if(hroom===4)return forestBlocked(x,y);
   if(hroom===5)return cafeBlocked(x,y);
-  if(xmasOn()&&x>180&&x<210&&y>152&&y<174) return true;
+  if(xmasOn()&&x>180&&x<210&&y>178&&y<190) return true;   /* the tree's presents (the tree stands where the plant does) */
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
@@ -166,8 +166,9 @@ function renderHouse(t){
   // window
   const nt=skyState().night;
   g.save();g.translate(HDX+20,-3); // the window hangs above the bed
-  R(102,9,36,28,'#ffffff');R(104,11,32,24,mix('#8fc8f0','#1f2a5a',nt));R(104,29,32,6,mix('#7dc46c','#2a4a3a',nt));R(104,28,32,1,mix('#5aa84a','#22402f',nt));
-  if(nt>.3){[[107,14],[113,18],[124,13],[131,17],[128,24],[109,24]].forEach(([a,b])=>R(a,b,1,1,'#ffffff'));R(126,15,3,3,'#fff3c8');}
+  R(102,9,36,28,'#ffffff');R(104,11,32,24,mix('#8fc8f0','#1f2a5a',nt));if(winterOn()){R(104,28,32,7,mix('#cfd6da','#7a90c2',nt));R(104,28,32,1,mix('#eef3f2','#8fa0d6',nt));drawWinFir(110,nt);drawWinFir(130,nt);}
+  else{R(104,29,32,6,mix('#7dc46c','#2a4a3a',nt));R(104,28,32,1,mix('#5aa84a','#22402f',nt));}
+  if(nt>.3){[[107,14],[113,18],[124,13],[131,17],[128,24],[109,24]].forEach(([a,b])=>{if(!(winterOn()&&b>=23&&(Math.abs(a-110)<=4||Math.abs(a-130)<=4)))R(a,b,1,1,'#ffffff');});R(126,15,3,3,'#fff3c8');}
   if(nt<.3){R(108,15,7,2,'#ffffff');R(110,14,4,1,'#ffffff');R(124,19,6,2,'#ffffff');}
   R(119,11,2,24,'#ffffff');R(104,21,32,2,'#ffffff');R(100,37,40,2,'#e2d0ac');
   g.restore();
@@ -181,7 +182,7 @@ function renderHouse(t){
   // furniture + avatar, depth-sorted
   const myLook=me().look, blink=(t%4)<.12;
   const list=[
-    ...(xmasOn()?[{y:132+HDY,d:()=>{g.save();g.translate(HDX,HDY);drawXmasTree(t);g.restore();}},{y:76.5,d:()=>drawCandle(93,52,t)}]:[]),
+    ...(xmasOn()?[{y:132+HDY+XT_DY,d:()=>{g.save();g.translate(HDX,HDY+XT_DY);drawXmasTree(t);g.restore();}},{y:76.5,d:()=>drawCandle(93,52,t)}]:[]),
     {y:66,d:()=>{ // bookshelf
       R(6,18,28,48,'#6a3f27');R(7,19,26,46,'#8a5a36');R(9,21,22,42,'#5a3420');
       [34,46].forEach(sy=>R(9,sy,22,2,'#8a5a36'));
@@ -252,7 +253,7 @@ function renderHouse(t){
       R(11,120,2,2,'#3a2416');R(39,120,2,2,'#3a2416');
     }},
     {y:hereOwns('lamp')?130+HDY:-99,d:()=>{if(hereOwns('lamp')){g.save();g.translate(0,HDY);drawFloorLamp(nt>.3);g.restore();}}},
-    {y:163+HDY,d:()=>{g.save();g.translate(HDX,HDY); // plant
+    {y:xmasOn()?-99:163+HDY,d:()=>{if(xmasOn())return;g.save();g.translate(HDX,HDY); // plant (in the Christmas weeks the tree stands in its corner instead)
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       const sw=Math.round(Math.sin(t*1.1)*.7);disc(178,142,6,'#3c8a3a');disc(173+Math.min(0,sw),144,4,'#4f9e43');disc(183+Math.max(0,sw),143,4,'#4f9e43');disc(178+sw,137,4,'#58a84a');R(176+sw,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');
     g.restore();}},
@@ -643,6 +644,12 @@ function openDash(){
 
 
 /* ---------- Christmas decorations ---------- */
+const XT_DY=29;   /* the tree stands on the floor in the plant's corner (Vera, 12 Dec: it stood on the plant's leaves) */
+// a small snowy fir seen through the window in winter (light from the top left, snow on every tier)
+/* tests: where the tree and the plant stand today (in the Christmas weeks the tree takes the plant's corner) */
+window.__cottageXmas=()=>({on:xmasOn(),tree:xmasOn()?[179+HDX,132+HDY+XT_DY]:null,plant:xmasOn()?null:[178+HDX,163+HDY],free:!houseBlocked(RW/2,150)&&!houseBlocked(RW-12,111),corner:houseBlocked(195,185)});
+function drawWinFir(x,nt){const c={s:mix('#ffffff','#8a96b4',nt),g:mix('#2f7a3a','#1c2c34',nt),d:mix('#1f5a2e','#141f28',nt),t:mix('#6b4a2e','#2a2228',nt)};
+  ['...s...','..sgd..','..ggd..','.ssgdd.','.gggdd.','sssggdd','ggggddd','...t...'].forEach((r,j)=>[...r].forEach((ch,i)=>{if(c[ch])R(x-3+i,23+j,1,1,c[ch]);}));}
 const XL=['#e8443a','#f2c94c','#4fb3e8','#7cf08a','#ff9ad5'];
 function drawXmasWall(t,nt){
   // fairy lights along the top of the wall
@@ -671,6 +678,6 @@ function drawXmasTree(t){
   [[-8,-9],[-5,-10],[-2,-11],[1,-12],[4,-13],[7,-14],[-5,-19],[-2,-20],[1,-21],[4,-22]].forEach(([a,b])=>R(x+a,y+b,2,1,'#f2c94c'));
   [[-9,-8],[6,-8],[-3,-15],[5,-17],[-5,-24],[2,-27],[-9,-13],[8,-12],[-1,-30]].forEach(([a,b],i)=>{const on=(Math.floor(t*2)+i)%3!==0,c=XL[i%XL.length];R(x+a,y+b,2,2,on?c:shade(c,-.4));});
   // star on top
-  const st=y-36,gl=.3+.2*Math.sin(t*3);g.globalAlpha=gl;disc(x,st,5,'#fff2b0');g.globalAlpha=1;
+  const st=y-36;
   R(x,st-3,1,7,'#f2c94c');R(x-3,st,7,1,'#f2c94c');R(x-1,st-1,3,3,'#f2c94c');R(x,st,1,1,'#fff6c0');
 }
