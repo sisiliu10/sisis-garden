@@ -858,7 +858,7 @@ function openVegBuild(k){vgM.querySelector('.vegp').classList.remove('wide');if(
 function vgBuild(k){const m=vgMine(),c=VBED_COST[k],w=wallet();if(visiting||m.n!==k||k>=VBEDS.length||w.n<c)return false;
   w.n-=c;saveWallet();m.n=k+1;vgSave();const P=vgBedRect(k);
   for(let n=0;n<14;n++)spawn({kind:'puff',x:P.x0+Math.random()*VBW,y:P.y0+Math.random()*VBH,vy:-6,life:.5});try{Sfx.grow();}catch(e){}
-  vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');return true;}
+  vgSayAt(P.x0+VBW/2,P.y0+4,'A new bed!');upWow('UPGRADE!',vegSticker('lettuce'),'Six more plots!');return true;}
 // what is ripe in your own beds (the little note at the bottom of the screen)
 function vgRipeN(){if(visiting)return 0;const m=vgMine();return m.p.reduce((n,q,i)=>n+(q&&vgOwnedPlot(i)&&vgProg(q)>=1?1:0),0);}
 // "3 ripe" at the bottom of the screen (Sisi, 11 Dec 2026): you see at once there is something to harvest. Tap: you walk to it.

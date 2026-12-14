@@ -1990,3 +1990,24 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
    scroll, so the title never floats alone above half-cut stickers */
 .vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
 .vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
+/* your house card (10-house.js): two houses a row, a little firewood sticker next to the price */
+.vegl.houses .vgwin{height:auto}
+.vegl.houses .vegc.hswood{gap:2px}
+.vegl.houses .hsw{width:auto!important;height:22px!important}
+.vegl.houses .vegc.short{color:#c96f6f}
+.vegl.houses .vegs.poor .vgwin{opacity:.55}
+.vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
+.vegl.houses button.vegs:disabled .vgwin{opacity:1}
+.vegl.houses .hsok{color:#2a2430;font-size:14px}
+/* the upgrade moment (10-house.js upWow): a band across the screen, hard pixels, no glow */
+#upwow{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;pointer-events:none}
+#upwow.show{display:flex}
+#upwow .uwb{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px 20px;background:#f4a7b9;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);box-shadow:0 4px 0 #b97a8c;animation:uwIn .28s steps(4) both}
+#upwow .uwt{font:700 44px/48px 'Pixelify Sans',sans-serif;color:#ffd23f;letter-spacing:2px;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px 3px 0 var(--ink),3px -3px 0 var(--ink),-3px -3px 0 var(--ink),0 7px 0 #c98a1e;animation:uwPop .5s steps(5) both .1s}
+#upwow .uwp{position:relative;width:360px;max-width:100%;height:240px;display:flex;align-items:center;justify-content:center}
+#upwow .uws{position:absolute;left:50%;top:0;margin-left:-180px;width:360px;height:240px}
+#upwow .uwi{position:relative;animation:uwPop .5s steps(5) both .2s}
+#upwow .uwl{background:#fffdf7;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 14px 6px;font:600 16px/20px 'Pixelify Sans',sans-serif;color:var(--ink)}
+@keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}

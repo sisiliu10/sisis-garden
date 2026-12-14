@@ -149,11 +149,11 @@ function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting
   box.append(pic,pgEl('p','bnfx',it.fx));
   if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
     b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');const ci=document.createElement('i');ci.className='ci';b.append(ci,pgEl('span','vn',String(it.p)));
-    b.onclick=()=>{if(toolBuy(id))openToolCard(id);};box.appendChild(b);}
+    b.onclick=()=>{toolBuy(id);};box.appendChild(b);}
   vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';
   vgM.classList.add('show');}
 function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||w.n<it.p)return false;
-  w.n-=it.p;w.own.push(id);saveWallet();try{Sfx.yay(.45);}catch(e){}buzz&&buzz('win');
+  w.n-=it.p;w.own.push(id);saveWallet();vgClose();upWow('NEW TOOL!',bnToolCanvas(id),'The '+it.n.toLowerCase()+' is yours!');
   const [x]=bnSpotOf(id);for(let k=0;k<8;k++)spawn({kind:'spark',x:x+(Math.random()*16-8),y:24+Math.random()*10,vy:-12,life:.6});return true;}
 
 /* ---- the chainsaw: 3 logs of firewood a day into the crate ---- */
