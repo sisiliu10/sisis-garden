@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 11:20: garden paths redrawn as one clean network
+- Sisi: "the new pathways look very messy", plus a full art-direction brief (composition, plaza, playground, winter, HUD).
+  Step 1 only: `gdGround` builds one path mask (`gdMask`, cached): the spine straight from the square to the jetty 10 px,
+  every branch 8 px, Bezier curves, a 3 px closing so every join gets a round fillet, 1 px rim, darker lower rim, a quiet
+  dash texture on a fixed grid (no random specks). The ragged farmyard is gone; `GD_APRON` is one tidy packed-earth patch
+  round the crate and berry bush. Flowers and bushes skip spots on paths (`gdOnPath`). Sandpit drawn over the path end.
+- Tests: `--quick` passes except the known rain check (fails on main too).
+- Next steps of the brief: fountain plaza, playground as one place, cottage integration, winter snow, HUD on phone.
+
 ## 14 Dec 2026, 11:00: the garden as one landscape (first pass)
 - Sisi: "objects look placed one by one on a green surface, not part of one living world"; more depth like Klondike,
   keep the pixel style. Natural areas and transitions: square round the fountain, pool and seesaw as one play area,
