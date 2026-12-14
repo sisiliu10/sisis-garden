@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13844],["10-car.js",14116],["10-toys.js",14256],["10-zoo.js",14435],["10-whimsy.js",14831],["10-veg.js",15187],["10-travel.js",16084],["10-flora.js",16161],["10-lawn.js",16266],["03-barn.js",16412],["10-folk.js",16607],["10-town.js",16648],["10-cave.js",16761],["10-arcade.js",16959],["10-crush.js",17180],["10-twofold.js",17384],["10-claw.js",17700],["10-booth.js",17885],["10-coop.js",18032],["10-egg.js",18473],["11-sfx.js",18585],["12-compost-chat.js",18839],["12-safety.js",19001],["12-pinboard.js",19095],["12-records.js",19174],["12-polish.js",19218],["12-juice.js",19345],["12-portal.js",19536],["12-first.js",19625],["13-loop.js",19743]],"gl":3,"b":22725};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13844],["10-car.js",14116],["10-toys.js",14256],["10-zoo.js",14435],["10-whimsy.js",14831],["10-veg.js",15187],["10-travel.js",16084],["10-flora.js",16161],["10-lawn.js",16266],["03-barn.js",16412],["10-folk.js",16607],["10-town.js",16648],["10-cave.js",16761],["10-arcade.js",16959],["10-crush.js",17180],["10-twofold.js",17384],["10-claw.js",17700],["10-booth.js",17885],["10-coop.js",18032],["10-egg.js",18473],["11-sfx.js",18585],["12-compost-chat.js",18839],["12-safety.js",19001],["12-pinboard.js",19095],["12-records.js",19174],["12-polish.js",19218],["12-juice.js",19399],["12-portal.js",19590],["12-first.js",19679],["13-loop.js",19797]],"gl":3,"b":22787};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797287985',
+      release: 'garden@1797288108',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797287985'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288108'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -771,7 +771,21 @@
 .hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#9f9ca2;margin-bottom:4px}
 .hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
 .hblkr .btn{font-size:13px;padding:3px 9px}
-#bKeeper{margin:4px 0 6px;font-size:14px;padding:5px 12px}
+#bKeeper{font-size:14px;padding:5px 12px}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;margin:16px 0 18px}
+.hcell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hcell img{width:54px;height:54px;image-rendering:pixelated}
+.hcell b{font-size:15px;line-height:18px}
+.help .hsafe{font-size:13px;line-height:17px;color:#4a3830;margin:0 0 10px}
+.agrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;margin:16px 0 4px}
+.acell{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer}
+.acell[hidden]{display:none}
+.acell img{width:54px;height:54px;image-rendering:pixelated}
+.acell b{font-size:15px;line-height:18px}
+.acell:disabled{opacity:.4;cursor:default}
+.acell:not(:disabled):active img{transform:translateY(2px)}
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.hlinks .btn{font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#f6ead2,#f6ead2) 2px 2px/2px 2px no-repeat,#ffd23f;box-shadow:inset -2px -2px 0 #f2a03a,0 0 0 2px #8a5a36}
@@ -2158,8 +2172,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 <div class="modal" id="addM">
   <div class="panel" style="width:min(380px,100%)">
     <h2>Add to your garden</h2>
-    <div class="lead">Plants grow on their own, to-dos hang on the line.</div>
-    <div class="dbtns" style="margin-top:14px"><button class="btn dark" id="aPlant">Sow a plant</button><button class="btn dark" id="aTodo">Add To-Do</button><button class="btn dark" id="aArr">Move things</button><button class="btn" id="aCancel">Cancel</button></div>
+    <div class="dbtns agrid"><button class="btn dark" id="aPlant">Sow a plant</button><button class="btn dark" id="aTodo">Add To-Do</button><button class="btn dark" id="aArr">Move things</button><button class="btn" id="aCancel" hidden>Cancel</button></div>
   </div>
 </div>
 
@@ -2405,16 +2418,11 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 <div class="modal" id="help">
   <div class="panel help">
     <h2>How it works</h2>
-    <button class="btn dark ideab" type="button" id="bIdeas">Suggest a feature</button>
-    <p><b>Plants</b> you sow grow on their own. Water them to speed them up.</p>
-    <p><b>Vegetables</b> grow behind the hedge. Harvest them into the crate and sell them.</p>
-    <p><b>To-dos</b> hang on the clothesline.</p>
-    <p><b>Your outfit</b> is in the wardrobe in your cottage.</p>
-    <p><b>Coins</b> come from vegetables, fishing, mini game wins and the grass. Tap the coin counter for the shop.</p>
-    <p><b>Fishing</b> at the pond: tap when the bobber goes under. Your catch is in the bucket next to the dock.</p>
-    <p class="hsafe"><b>Safety</b> Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <div class="hgrid" id="hGrid"></div>
+    <p class="hsafe">Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
-    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button>
+    <div class="hlinks"><button class="btn" type="button" id="bIdeas">Suggest a feature</button>
+    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button></div>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
   </div>
@@ -21767,6 +21775,60 @@ const HUD_ART={
 function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
   document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
 hstSize();addEventListener('resize',hstSize);
+/* ================= Help: what you can do, as stickers with one word each ================= */
+/* Sisi, 14 Dec 2026 ("simpler, clearer what you can do"): seven paragraphs became six pictures, like the level card. Same
+   sticker language as the top-right buttons (hudSticker: ink outline, 2 CSS px per art pixel). */
+const HELP_ART=[
+  ['Sow',P=>{   /* a sprout in a little mound of soil */
+    P(2,11,12,4,'#8a5a36');P(3,10,10,1,'#8a5a36');P(4,11,8,1,'#a06c48');P(4,13,1,1,'#6e4632');P(10,12,1,1,'#6e4632');
+    P(7,4,2,7,'#3c8a3a');P(3,4,4,3,'#7dc46c');P(3,4,2,1,'#8fd17c');P(9,2,4,3,'#7dc46c');P(11,2,2,1,'#8fd17c');}],
+  ['Water',P=>{   /* a watering can, its spout up to the right */
+    P(2,7,9,7,'#4b9bd6');P(2,7,9,1,'#a8e0da');P(9,8,2,6,'#7a90c2');P(4,4,5,1,'#7a90c2');P(3,5,1,2,'#7a90c2');P(9,5,1,2,'#7a90c2');
+    P(11,9,2,2,'#4b9bd6');P(12,8,2,2,'#4b9bd6');P(13,7,2,2,'#4b9bd6');P(14,5,2,2,'#7a90c2');
+    P(0,8,2,1,'#7a90c2');P(0,9,1,3,'#7a90c2');P(0,12,2,1,'#7a90c2');}],
+  ['Harvest',P=>{   /* a carrot with its greens */
+    P(6,5,5,3,'#f2a03a');P(6,8,4,3,'#f2a03a');P(7,11,3,2,'#f2a03a');P(7,13,2,1,'#f2a03a');P(8,14,1,1,'#f2a03a');
+    P(6,5,1,3,'#dfa868');P(9,8,1,3,'#cf7652');P(8,9,1,1,'#cf7652');P(7,6,1,1,'#cf7652');
+    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#7dc46c');P(9,1,2,1,'#7dc46c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#7dc46c');P(6,3,1,2,'#7dc46c');}],
+  ['Fish',P=>{   /* a fish */
+    P(3,6,8,5,'#f2a03a');P(4,5,6,1,'#f2a03a');P(4,11,6,1,'#f2a03a');P(4,5,5,1,'#dfa868');P(3,6,2,2,'#dfa868');
+    P(11,7,1,3,'#cf7652');P(12,5,1,7,'#cf7652');P(13,4,1,2,'#cf7652');P(13,10,1,2,'#cf7652');
+    P(5,7,1,1,'#2a2430');P(8,8,1,2,'#cf7652');P(6,12,3,1,'#cf7652');}],
+  ['Café',P=>{   /* a cup with steam */
+    P(2,8,10,5,'#fffdf7');P(3,13,8,1,'#fffdf7');P(2,8,10,1,'#a06c48');P(10,9,2,4,'#d9c4a3');
+    P(12,9,2,1,'#fffdf7');P(13,10,1,2,'#fffdf7');P(12,12,1,1,'#fffdf7');P(0,14,14,1,'#d9c4a3');
+    P(5,2,1,2,'#d9c4a3');P(6,4,1,2,'#d9c4a3');P(8,1,1,2,'#d9c4a3');P(9,3,1,2,'#d9c4a3');}],
+  ['Shop',P=>{   /* a gold coin */
+    P(4,2,8,12,'#ffd23f');P(2,4,12,8,'#ffd23f');P(3,3,10,10,'#ffd23f');P(4,3,3,1,'#f2d16b');P(3,4,1,3,'#f2d16b');
+    P(11,10,1,2,'#f2a03a');P(9,12,3,1,'#f2a03a');P(12,7,1,4,'#f2a03a');P(7,5,2,6,'#f2a03a');P(6,5,1,1,'#f2a03a');}]];
+(function(){const g=document.getElementById('hGrid');if(!g)return;
+  HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
+    const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();
+/* ================= "+ Add": stickers with one word each ================= */
+/* Sisi, 14 Dec 2026: no sentence, no Cancel (× or a tap beside closes it). Every button in the card becomes a sticker cell;
+   the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
+   give it a drawing in ADD_ART. */
+const ADD_ART={
+  aPlant:['Plant',P=>{   /* a tulip */
+    P(7,8,2,7,'#3c8a3a');P(3,10,4,2,'#7dc46c');P(4,9,2,1,'#8fd17c');P(9,11,4,2,'#7dc46c');P(10,10,2,1,'#8fd17c');
+    P(4,2,8,6,'#e8506c');P(5,1,2,1,'#e8506c');P(9,1,2,1,'#e8506c');P(5,8,6,1,'#e8506c');P(5,2,2,3,'#f4a7b9');P(7,0,2,3,'#e8506c');P(10,3,1,4,'#e8506c');}],
+  aTodo:['To-do',P=>{   /* a paper note on a peg */
+    P(3,3,10,12,'#fffdf7');P(3,14,10,1,'#d9c4a3');P(12,4,1,10,'#d9c4a3');P(6,0,4,5,'#a06c48');P(6,0,4,1,'#c99b5c');
+    P(5,7,6,1,'#4a3830');P(5,9,5,1,'#4a3830');P(5,11,6,1,'#4a3830');}],
+  aArr:['Move',P=>{   /* a cross of four arrows */
+    P(7,2,2,12,'#4b9bd6');P(2,7,12,2,'#4b9bd6');P(6,1,4,2,'#4b9bd6');P(7,0,2,1,'#4b9bd6');P(6,13,4,2,'#4b9bd6');P(7,15,2,1,'#4b9bd6');
+    P(1,6,2,4,'#4b9bd6');P(0,7,1,2,'#4b9bd6');P(13,6,2,4,'#4b9bd6');P(15,7,1,2,'#4b9bd6');P(7,2,1,5,'#a8e0da');P(2,7,5,1,'#a8e0da');}],
+  aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
+    P(1,7,10,1,'#c99b5c');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
+    P(2,4,3,3,'#f2a03a');P(5,3,3,4,'#7dc46c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
+    P(11,8,2,1,'#6e4632');P(13,7,3,1,'#6e4632');P(9,12,1,3,'#6e4632');
+    P(1,11,4,4,'#3b2a22');P(2,12,2,2,'#9f9ca2');}]};
+function addStickers(){const m=document.getElementById('addM');if(!m)return;
+  m.querySelectorAll('.dbtns button').forEach(b=>{if(b.id==='aCancel'||b.classList.contains('acell'))return;
+    const a=ADD_ART[b.id],word=a?a[0]:b.textContent.trim();if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.textContent.trim());
+    b.className='acell';b.textContent='';if(a){const i=document.createElement('img');i.src=hudSticker(a[1]);i.alt='';b.appendChild(i);}
+    const w=document.createElement('b');w.textContent=word;b.appendChild(w);});}
+{const m=document.getElementById('addM');if(m){addStickers();new MutationObserver(()=>{if(m.classList.contains('show'))addStickers();}).observe(m,{attributes:true,attributeFilter:['class']});}}
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -22720,7 +22782,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797287985"></script>
+<script src="config.js?v=1797288108"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22888,7 +22950,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 23:39';
+  const BUILD = '14.12. 23:41';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23735,7 +23797,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:39';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:41';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
