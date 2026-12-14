@@ -45,6 +45,8 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
     ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
     ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
+    ('farm-full', ["goHome()", "(()=>{const m=vgMine();m.n=6;const t=Date.now(),K=['radish','carrot','lettuce','tomato','cabbage','pumpkin','beet','potato','straw','corn'];m.p=m.p.map((q,i)=>i<34&&i%7!==3?{c:K[i%K.length],t:t-(i%3?36e5*20:6e4)}:null);vgSave();})()", "travelTo('farm')"], 2.0),   # all six beds sown (the farm's look)
+    ('farm-one', ["goHome()", "travelTo('farm')"], 2.0),   # a new farm: one bed
     ('garden-meadow', ["goHome()", "travelTo('meadow')"], 2.0),   # the meadow area
     ('crate', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2};m.d='';vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=124;av.y=436;av.target=null;camY=camFor(av.y)"], 1.5),   # forest berries in the crate (the crate's coin)
     ('crate-card', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2,berry:3};vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=200;av.y=412;av.target=null;camY=camFor(av.y)", "openVegCrate()"], 1.0),

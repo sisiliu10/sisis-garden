@@ -224,7 +224,7 @@ def menu_and_cottage(pw, chk, device):
         c.press(c.btn("Idea Island", exact=False)); pg.wait_for_timeout(2000)
         chk("map: Idea Island goes to the island", seen(pg.get_by_text("Idea Island", exact=True)))
         c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
-        chk("map: Garden goes back to a garden", seen(pg.get_by_text("Garden", exact=True)))
+        chk("map: Garden goes back to a garden", pg.evaluate("()=>window.__sceneNow&&window.__sceneNow()") == 'garden')   # the view may open on the farm, below the title
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))

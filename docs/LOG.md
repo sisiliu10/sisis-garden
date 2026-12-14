@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 19:35: farm like Sisi's reference, no tab bar (not pushed yet: waiting for Sisi's OK)
+- Tab bar (Farm/Garden/Meadow/Home/Village) gone (Sisi: "do what u think is good looking and improves user flow"): swipe to look around, walk; Map -> Garden returns to the part you left (`lastOutdoor`). HUD back on the bottom row.
+- Farm look from her reference picture: raised beds (one soil body, lit rim, furrows, front face; no tile seams), soft sand paths with grass nibbling the edges, the fenced yard a shade lighter, props in the margins (crates, barrel, watering can; decoration only), fewer loose daisies.
+- Trees and bushes on the farm (`farmTree`, `farmBush`): ink-green outline, lobed crown lit from the top left, visible trunk (Sisi: "die Bäume sehen weird aus"). `cyTree` in the café yard is unchanged.
+- Night moon stays below the top-right stickers. Test hook `__sceneNow`; "island" and "menu+cottage" check the scene instead of the old tab bar's "Garden" text.
+- Known, failing on origin/main before this too (since 04f0d3f): first visit, visitor read-only, first round, veg (visitor), garden level.
+
 ## 14 Dec 2026, 17:40: Sentry error monitoring (live)
 - Sisi asked for "ai monitoring with sentry". Free Developer plan, EU region (org sisi-wp, project sisis-garden). Seer (Sentry's paid AI) not on; the daily session reads issues through the Sentry connector instead.
 - `src/monitor.js` inlined in the head, SDK self-hosted (`sentry.min.js`, `tools/sentry_bundle.sh`), loaded after the page. Off on localhost/.test, so tests never send. No PII: no user, no IP, emails/uuids/tokens/query strings scrubbed, no console breadcrumbs, no replay or tracing, max 20 events per page load.
