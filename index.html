@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7773],["07-thought.js",7983],["07-thought2.js",8502],["07-voyage.js",8851],["07-group.js",8897],["08-garden.js",9072],["08-friendbook.js",9715],["08-ideas.js",9983],["09-cuelume.js",10072],["09-sound.js",12124],["10-play.js",12371],["10-fish.js",12854],["10-dogsheet.js",13259],["10-shiba.js",13261],["10-coins.js",13320],["10-potion.js",13686],["10-car.js",13958],["10-toys.js",14098],["10-zoo.js",14277],["10-whimsy.js",14649],["10-veg.js",15005],["10-travel.js",15707],["10-flora.js",15807],["10-lawn.js",15907],["10-folk.js",16053],["10-town.js",16094],["10-cave.js",16207],["10-arcade.js",16405],["10-crush.js",16626],["10-twofold.js",16830],["10-claw.js",17146],["10-booth.js",17331],["10-coop.js",17478],["10-egg.js",17919],["11-sfx.js",18031],["12-compost-chat.js",18274],["12-safety.js",18436],["12-pinboard.js",18530],["12-records.js",18609],["12-polish.js",18653],["12-juice.js",18780],["12-portal.js",18971],["12-first.js",19060],["13-loop.js",19178]],"gl":3,"b":22083};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7773],["07-thought.js",7983],["07-thought2.js",8502],["07-voyage.js",8851],["07-group.js",8897],["08-garden.js",9072],["08-friendbook.js",9715],["08-ideas.js",9983],["09-cuelume.js",10072],["09-sound.js",12124],["10-play.js",12371],["10-fish.js",12854],["10-dogsheet.js",13259],["10-shiba.js",13261],["10-coins.js",13320],["10-potion.js",13686],["10-car.js",13958],["10-toys.js",14098],["10-zoo.js",14277],["10-whimsy.js",14649],["10-veg.js",15005],["10-travel.js",15707],["10-flora.js",15807],["10-lawn.js",15907],["10-folk.js",16053],["10-town.js",16094],["10-cave.js",16207],["10-arcade.js",16405],["10-crush.js",16626],["10-twofold.js",16830],["10-claw.js",17146],["10-booth.js",17331],["10-coop.js",17478],["10-egg.js",17919],["11-sfx.js",18031],["12-compost-chat.js",18274],["12-safety.js",18436],["12-pinboard.js",18530],["12-records.js",18609],["12-polish.js",18653],["12-juice.js",18780],["12-portal.js",18971],["12-first.js",19060],["13-loop.js",19178]],"gl":3,"b":22085};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797268451',
+      release: 'garden@1797269933',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797268451'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797269933'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1994,12 +1994,14 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 /* The two corners remain available for chat and the world map. */
 #travelBar{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));display:flex;border:3px solid #2a2430;box-shadow:0 3px #6e4632,inset 0 2px #dfa868;background:#a06c48;padding:3px;gap:2px}
 #travelBar[hidden],body:has(.modal.show) #travelBar{display:none}
-#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font:bold 12px monospace;min-width:68px;height:48px;cursor:pointer;padding:1px}
+#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font-family:inherit;font-weight:600;font-size:14px;line-height:1;min-width:68px;height:48px;cursor:pointer;padding:1px}
 #travelBar canvas{width:20px;height:18px;image-rendering:pixelated}
 #travelBar button[aria-current=location],#travelBar button:active{background:#f6ead2;border-color:#84bc52}
 @media(max-width:560px){
- #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(330px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
- #travelBar button{flex:1;min-width:0;font:700 clamp(10px,2.9vw,12px) sans-serif;height:45px}
+ #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(269px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px;background:#bc966c}
+ #travelBar button{flex:1 1 0;min-width:0;font-size:clamp(10px,calc(4.5vw - 4.5px),12px);height:45px;background:#dab78c;box-shadow:inset 0 2px #f6ead2;border-color:#c69f72;padding:0;gap:4px}
+ #travelBar button[aria-current=location],#travelBar button:active{color:#1f5a2e;background:#f6ead2;border-color:#79a852;box-shadow:inset 0 2px #fffdf7}
+ @media(max-width:365px){#travelBar button{letter-spacing:-.3px}}
  body.travelOn .hud.l{top:calc(47px + env(safe-area-inset-top));bottom:auto;left:10px}
  body.travelOn .chatbtn,body.travelOn #mapBtn{bottom:calc(15px + env(safe-area-inset-bottom))}
 }
@@ -22078,7 +22080,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797268451"></script>
+<script src="config.js?v=1797269933"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22246,7 +22248,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 18:14';
+  const BUILD = '14.12. 18:38';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23093,7 +23095,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 18:14';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 18:38';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

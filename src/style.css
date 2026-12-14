@@ -1905,12 +1905,14 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 /* The two corners remain available for chat and the world map. */
 #travelBar{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));display:flex;border:3px solid #2a2430;box-shadow:0 3px #6e4632,inset 0 2px #dfa868;background:#a06c48;padding:3px;gap:2px}
 #travelBar[hidden],body:has(.modal.show) #travelBar{display:none}
-#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font:bold 12px monospace;min-width:68px;height:48px;cursor:pointer;padding:1px}
+#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font-family:inherit;font-weight:600;font-size:14px;line-height:1;min-width:68px;height:48px;cursor:pointer;padding:1px}
 #travelBar canvas{width:20px;height:18px;image-rendering:pixelated}
 #travelBar button[aria-current=location],#travelBar button:active{background:#f6ead2;border-color:#84bc52}
 @media(max-width:560px){
- #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(330px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
- #travelBar button{flex:1;min-width:0;font:700 clamp(10px,2.9vw,12px) sans-serif;height:45px}
+ #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(269px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px;background:#bf9161}
+ #travelBar button{flex:1 1 0;min-width:0;font-size:clamp(10px,calc(4.5vw - 4.5px),12px);height:45px;background:#ebca9c;box-shadow:inset 0 2px #fff0cf;border-color:#c49565;padding:0;gap:4px}
+ #travelBar button[aria-current=location],#travelBar button:active{color:#315434;background:#fff2d6;border-color:#7ca954;box-shadow:inset 0 2px #fffaf0}
+ @media(max-width:365px){#travelBar button{letter-spacing:-.3px}}
  body.travelOn .hud.l{top:calc(47px + env(safe-area-inset-top));bottom:auto;left:10px}
  body.travelOn .chatbtn,body.travelOn #mapBtn{bottom:calc(15px + env(safe-area-inset-bottom))}
 }
