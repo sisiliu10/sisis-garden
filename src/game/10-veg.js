@@ -603,7 +603,7 @@ function vegTap(x,y){
    sweat flying) while it stretches up out of the soil, then POP: it comes free, flies to the crate and you land on your
    bottom, beaming. Taps on more ripe plots queue up; a tap anywhere else lets go (what was being pulled is harvested).
    Riding, swimming, driving or under a potion: picked at once as before. */
-const VG_PULL_D=1.05,VG_PLOP_D=.5;
+const VG_PULL_D=.6,VG_PLOP_D=.32;   /* quicker (Sisi, 14 Dec 2026, 23:00) */
 /* three tugs, each harder than the last: 0..1 how far you lean and the crop gives right now */
 function vgTug(e){const f=Math.min(1,e/VG_PULL_D)*3,n=Math.min(2,Math.floor(f)),u=f-n;return n<2?Math.sin(Math.PI*u)*(.45+.27*n):Math.min(1,u*1.8);}   /* the last tug goes all in and holds until it gives */
 /* soil flying up from the plot */
@@ -645,7 +645,7 @@ function vgPullSim(dt){const P=vgPull;if(!P)return false;
       if(n===2&&Math.random()<dt*18)vgClods(cx,ry,1,.4);}
     if(e>=VG_PULL_D){P.ph='snap';P.t0=now;return true;}
     return true;}
-  if(P.ph==='snap'){if(e<.075)return true;   /* a held breath before it gives */
+  if(P.ph==='snap'){if(e<.05)return true;   /* a held breath before it gives */
     const [cx,cy]=VPLOTS[P.i],ry=cy+VG_ROOT;vgPullPop(P);try{Sfx.pluck();}catch(er){}shake(.8,.18);
     vgClods(cx,ry,12,1.2);for(let k=0;k<4;k++)spawn({kind:'leaf',x:cx+(Math.random()*10-5),y:ry-12-Math.random()*6,vx:(Math.random()-.5)*40,vy:-30-Math.random()*20,floor:ry+2,life:1.4});
     for(let k=0;k<8;k++){const an=k/8*6.283;spawn({kind:'spark',x:cx+Math.cos(an)*9,y:ry-8+Math.sin(an)*6,vy:-8,life:.45});}
@@ -654,7 +654,7 @@ function vgPullSim(dt){const P=vgPull;if(!P)return false;
       for(let k=0;k<6;k++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-6,life:.4});
     return true;}
   if(P.ph==='plop'){if(e<VG_PLOP_D)return true;P.ph='rest';P.t0=now;if(vgPullQ.length)vgPullNext();return false;}
-  if(P.ph==='rest'&&e>.35){vgPull=null;if(vgPullQ.length){vgPullNext();return false;}
+  if(P.ph==='rest'&&e>.2){vgPull=null;if(vgPullQ.length){vgPullNext();return false;}
     if(vgInBed(av.x,av.y))startHop(P.ex,P.ey);}   /* nothing more to pull: hop back out onto the path */
   return false;}
 function vgPullDrawing(){return !!vgPull&&(vgPull.ph==='pull'||vgPull.ph==='snap'||vgPull.ph==='plop');}
@@ -676,7 +676,7 @@ function vgPullAvatar(t,look){const P=vgPull,e=vgPullE(P),x=Math.round(av.x),y=M
   return {y:av.y,d:()=>{g.fillStyle='rgba(40,80,40,.28)';g.fillRect(x-4,y-1,9,1);g.fillRect(x-5,y,11,1);g.fillRect(x-4,y+1,9,1);
     if(P.ph!=='plop'){const a=vgTug(e),wig=a>.25?(Math.sin(e*42)>0?1:-1):0;
       drawAvatar(g,x-wig,y-vgLean(e),look,{frame:a>.35?1+Math.floor(e*12)%2:0,blink:a>.2,t,shadow:false});}
-    else{const air=e<.1?-3:e<.16?-1:0,yy=y+4+air;
+    else{const air=e<.07?-3:e<.12?-1:0,yy=y+4+air;
       g.save();g.beginPath();g.rect(x-14,yy-40,28,35);g.clip();drawAvatar(g,x,yy,look,{sit:true,ride:true,t,shadow:false});g.restore();
       for(const fx of [x-5,x+2]){R(fx,yy-6,4,4,'#2a2430');R(fx+1,yy-5,2,2,'#e6e0d4');R(fx+1,yy-5,1,1,'#fffdf7');}   /* sitting: the soles of both shoes point at you */
       vgHappyEyes(x,yy,look.skin);}}};}
