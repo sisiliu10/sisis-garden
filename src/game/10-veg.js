@@ -612,8 +612,8 @@ function vgPullAdd(i){if((vgPull&&vgPull.i===i&&vgPull.ph!=='rest')||vgPullQ.inc
 function vgInBed(x,y){for(let k=0;k<vgBeds();k++){const b=VBEDS[k];if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;}return false;}
 function vgPullNext(){
   while(vgPullQ.length){const i=vgPullQ.shift(),q=vgMine().p[i];if(!q||vgProg(q)<1)continue;
-    const [cx,cy]=VPLOTS[i],side=av.x<cx?-1:1,b=VBEDS[vgBedOf(i)],front=i%6>=3;
-    const P=vgPull={i,ph:'go',dir:-side,x:cx+side*11,y:cy+VG_ROOT+1,ex:cx+side*11,ey:front?b.y1+5:b.y0-4,t0:performance.now(),walk:false};
+    const [cx,cy]=VPLOTS[i],b=VBEDS[vgBedOf(i)],front=i%6>=3;
+    const P=vgPull={i,ph:'go',dir:1,x:cx,y:cy+VG_ROOT-9,ex:cx,ey:front?b.y1+5:b.y0-4,t0:performance.now(),walk:false};   /* right behind the crop, facing you (Sisi: no side view) */
     if(vgInBed(av.x,av.y)||Math.hypot(P.x-av.x,P.y-av.y)<64)vgPullHop(P);
     else{P.walk=true;gGo(P.ex,P.ey,()=>{if(vgPull===P&&P.ph==='go')vgPullHop(P);});}
     return;}
@@ -631,12 +631,12 @@ function vgPullSim(dt){const P=vgPull;if(!P)return false;
   if(scene!=='garden'||visiting||!vgPullOk()){vgPullStop();return false;}
   const now=performance.now(),e=(now-P.t0)/1000;
   if(P.ph==='go'){if(av.hop||P.walk&&av.target)return false;
-    if(Math.hypot(P.x-av.x,P.y-av.y)<3){av.x=P.x;av.y=P.y;av.dir=P.dir;av.back=false;av.vx=av.vy=0;P.ph='pull';P.t0=now;try{Sfx.pick();}catch(e){}return true;}
+    if(Math.hypot(P.x-av.x,P.y-av.y)<3){av.x=P.x;av.y=P.y;av.back=false;av.vx=av.vy=0;P.ph='pull';P.t0=now;try{Sfx.pick();}catch(e){}return true;}
     vgPullHop(P);return false;}
   if(P.ph==='pull'){
-    if(Math.random()<dt*7)spawn({kind:'puff',x:av.x-P.dir*3+(Math.random()*4-2),y:av.y-1,vy:-4,life:.3});   /* feet scrabbling */
-    if(e>.3&&Math.random()<dt*3.5)spawn({kind:'drop',x:av.x-P.dir*2,y:av.y-24,vx:-P.dir*(18+Math.random()*14),vy:-38,floor:av.y,life:1});   /* sweat */
-    if(e>=VG_PULL_D){vgPullPop(P);P.ph='plop';P.t0=now;av.x-=P.dir*5;for(let k=0;k<3;k++)spawn({kind:'spark',x:av.x-P.dir*2+(Math.random()*12-6),y:av.y-22-Math.random()*4,vy:-10,life:.5});
+    if(Math.random()<dt*7){const sd=Math.random()<.5?-1:1;spawn({kind:'puff',x:av.x+sd*(7+Math.random()*3),y:av.y+8,vy:-4,life:.3});}   /* dust kicked up beside the crop */
+    if(e>.3&&Math.random()<dt*3.5){const sd=Math.random()<.5?-1:1;spawn({kind:'drop',x:av.x+sd*5,y:av.y-24-vgLean(e),vx:sd*(16+Math.random()*14),vy:-38,floor:av.y+6,life:1});}   /* sweat */
+    if(e>=VG_PULL_D){vgPullPop(P);P.ph='plop';P.t0=now;av.y-=4;for(let k=0;k<3;k++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-26-Math.random()*4,vy:-10,life:.5});
       for(let k=0;k<6;k++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-6,life:.4});}
     return true;}
   if(P.ph==='plop'){if(e<VG_PLOP_D)return true;P.ph='rest';P.t0=now;if(vgPullQ.length)vgPullNext();return false;}
@@ -644,19 +644,27 @@ function vgPullSim(dt){const P=vgPull;if(!P)return false;
     if(vgInBed(av.x,av.y))startHop(P.ex,P.ey);}   /* nothing more to pull: hop back out onto the path */
   return false;}
 function vgPullDrawing(){return !!vgPull&&(vgPull.ph==='pull'||vgPull.ph==='plop');}
-/* the crop in the gardener's hands: it stretches up and rises out of the soil, wobbling toward the one pulling */
-function vgPullCrop(i,q){const P=vgPull,[cx,cy]=VPLOTS[i],ry=cy+VG_ROOT,e=(performance.now()-P.t0)/1000,a=vgTug(e),wig=Math.sin(e*42)>0?1:0;
-  vgMound(cx,ry);const lift=Math.round(a*4),ax=cx-P.dir*(Math.round(a*2)+wig);
-  sqDrawK(-(.1+1.1*a),ax,ry-lift,34,40,()=>{if(VEG_STK[q.c])vgStkDraw(q.c,ax,ry-lift);else vgBedArt(q.c,ax,ry-lift,1);});}
-/* the gardener: side view, leaning back with both hands on the crop; then sitting on the ground, happy */
-function vgPullAvatar(t,look){const P=vgPull,e=(performance.now()-P.t0)/1000,d=P.dir,x=Math.round(av.x),y=Math.round(av.y);
+const vgLean=e=>Math.round(vgTug(e)*3);   /* how far back (up the screen) the gardener leans right now */
+/* the crop in the gardener's hands: it stretches up and rises out of the soil, wobbling side to side; the two hands are
+   drawn over it, holding its top */
+function vgPullCrop(i,q){const P=vgPull,[cx,cy]=VPLOTS[i],ry=cy+VG_ROOT,e=(performance.now()-P.t0)/1000,a=vgTug(e),wig=Math.sin(e*42)>0?1:-1;
+  vgMound(cx,ry);const lift=Math.round(a*4),ax=cx+(a>.25?wig:0);
+  sqDrawK(-(.1+1.1*a),ax,ry-lift,34,40,()=>{if(VEG_STK[q.c])vgStkDraw(q.c,ax,ry-lift);else vgBedArt(q.c,ax,ry-lift,1);});
+  const x=Math.round(av.x)-(a>.25?wig:0),fy=Math.round(av.y)-vgLean(e),sk=me().look.skin,O='#2a2430';
+  for(const hx of [x-6,x+2]){R(hx+1,fy-9,2,1,O);R(hx,fy-8,1,2,O);R(hx+3,fy-8,1,2,O);R(hx+1,fy-6,2,1,O);R(hx+1,fy-8,2,2,sk);R(hx+1,fy-8,1,1,shade(sk,.15));}}   /* round little fists */
+/* happy closed eyes over the front-view face (little arches) */
+function vgHappyEyes(x,fy,sk){const ox=x-7,oy=fy-25,O='#2a2430';R(ox+4,oy+6,2,2,sk);R(ox+8,oy+6,2,2,sk);
+  for(const ex of [3,8]){R(ox+ex,oy+7,1,1,O);R(ox+ex+1,oy+6,1,1,O);R(ox+ex+2,oy+7,1,1,O);}}
+/* the gardener from the front, behind the crop: leaning back with both hands on it, feet scrabbling; then sitting on the
+   ground with a big smile */
+function vgPullAvatar(t,look){const P=vgPull,e=(performance.now()-P.t0)/1000,x=Math.round(av.x),y=Math.round(av.y);
   return {y:av.y,d:()=>{g.fillStyle='rgba(40,80,40,.28)';g.fillRect(x-4,y-1,9,1);g.fillRect(x-5,y,11,1);g.fillRect(x-4,y+1,9,1);
-    if(P.ph==='pull'){const a=vgTug(e),lean=Math.round(a*4)+(Math.sin(e*42)>0?1:0);
-      drawAvatarSide(g,x-d*lean,y,look,{dir:d,frame:a>.35?Math.floor(e*12)%2:0,blink:a>.2,t});}
-    else{const air=e<.1?-3:e<.16?-1:0,yy=y+air;   /* on your bottom: upper body from the side, legs straight out along the ground */
-      g.save();g.beginPath();g.rect(x-12,yy-40,24,38);g.clip();drawAvatarSide(g,x,yy+5,look,{dir:d,seat:true,happy:true,t});g.restore();
-      const lc=legColor(look);for(let k=1;k<=7;k++){g.fillStyle='#2a2430';g.fillRect(x+d*k,yy-3,1,1);g.fillRect(x+d*k,yy,1,1);g.fillStyle=lc;g.fillRect(x+d*k,yy-2,1,2);}
-      g.fillStyle='#2a2430';g.fillRect(x+d*8,yy-5,1,6);g.fillRect(x+d*9,yy-5,1,5);}}};}
+    if(P.ph==='pull'){const a=vgTug(e),wig=a>.25?(Math.sin(e*42)>0?1:-1):0;
+      drawAvatar(g,x-wig,y-vgLean(e),look,{frame:a>.35?1+Math.floor(e*12)%2:0,blink:a>.2,t,shadow:false});}
+    else{const air=e<.1?-3:e<.16?-1:0,yy=y+4+air;
+      g.save();g.beginPath();g.rect(x-14,yy-40,28,35);g.clip();drawAvatar(g,x,yy,look,{sit:true,ride:true,t,shadow:false});g.restore();
+      for(const fx of [x-5,x+2]){R(fx,yy-6,4,4,'#2a2430');R(fx+1,yy-5,2,2,'#e6e0d4');R(fx+1,yy-5,1,1,'#fffdf7');}   /* sitting: the soles of both shoes point at you */
+      vgHappyEyes(x,yy,look.skin);}}};}
 window.__vgPull=()=>vgPull?{i:vgPull.i,ph:vgPull.ph,q:vgPullQ.slice()}:null;
 /* the harvest (Sisi, 13 Dec 2026: "more fun, the phone should buzz"): now and then a crop comes up big (two for the crate) or
    golden (it sells on the spot for four times its price); three or more in a row pay a coin each on top */

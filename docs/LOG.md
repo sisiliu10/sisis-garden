@@ -6,6 +6,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 14 Dec 2026, 22:30: Gemüse rausziehen
+- 22:40 (Sisi: "mag das Seitenprofil nicht"): jetzt von vorne, die Figur steht hinter dem Gemüse, Fäuste oben drauf, lehnt sich nach hinten; danach sitzt sie, Schuhsohlen zu dir, Augen als Bögen.
 - Built: Tippen auf reifes Gemüse: die Figur läuft hin, hüpft ins Beet, packt es, lehnt sich in drei Rucken zurück (Füße scharren, Augen zu, Schweißtropfen), das Gemüse streckt sich, ploppt raus, fliegt in die Kiste, sie plumpst strahlend auf den Po. Weitere Taps reihen sich ein, ein Tap woanders lässt los (das Gezogene wird geerntet). Danach hüpft sie aus dem Beet.
 - Decision (Sisi): "soll cute und lustig aussehen". Andere Spieler sehen nur die Position, nicht die Animation.
 
