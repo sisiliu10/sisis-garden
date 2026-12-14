@@ -313,3 +313,13 @@ Live: https://garden.sisi-liu.de/ (GitHub Pages, custom domain via `CNAME`; DNS 
 - User text goes into the DOM with `textContent` or `esc()`, never raw `innerHTML`.
 - Don't send user data to a new external service without asking Sisi first.
 - Permanent deletions of data need Sisi's explicit OK.
+
+## 13-14 Dec 2026: garden scale on phones
+- 13 Dec: the garden on a phone went one whole scale step further out (see more, walk less), only where a game pixel
+  stayed at least 1.25 CSS px. 14 Dec: Sisi found everything too small ("a bit closer to everything"), back to the plain fit.
+
+## 14 Dec 2026: the order board removed
+From 13 Dec 2026 a notice board by the path below the hedge (`10-orders.js`, `ORD_AT` 78/505) carried three orders a day
+from Marta, Otto, Pia, Leon (same for everyone, from the date), paid more than the crate, +25 for all three; delivered
+bits in the veg row (`o: {d, f}`). Seeds an order needed had a "For Otto" tag, the crate kept order pieces back, a
+harvest said who it was for. Sisi saw it on her phone and wanted it "komplett raus"; all of it went, the crate sells everything.

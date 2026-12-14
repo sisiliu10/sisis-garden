@@ -5,6 +5,27 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 12:55: garden layout, six rounds with Sisi (live)
+- Round 1 (curvy thin paths) went live and she disliked it; rounds 2 to 6 on a branch: grey stone, cross hedges, boxy
+  and blob sand, tree groups were each rejected. What shipped: sand spine with a gentle sway, cobbled fountain square
+  (benches, two flower beds) and cottage court, oval sandpit, wooden pool deck, calmer lawn (faint patches, grass
+  clumps, daisies in summer, no evenly scattered tufts or flowers), clean bed soil, December snowfall halved.
+- Moved: slide `SL` next to the pool, `HAM`, `ICE`, `FIRE`, trampoline, birdhouse; `FL_ZONE` y 208-292, sowing skips paths.
+- Tests: `--quick` passes except the known rain check. Open from her brief: horizon layers, HUD/level indicator.
+
+## 14 Dec 2026, 11:45: order board removed (live)
+- Sisi ("Das mit den ordern bitte komplett raus"): the notice board below the hedge, its card, the daily orders and the
+  +25 bonus are gone (`10-orders.js` deleted, journey "orders" deleted). With it: the "For Otto" seed tags, the crate
+  keeping pieces back ("kept for", "Sell the rest") and the harvest line "for Otto (2 / 3)". The crate sells everything
+  again. Old saves load: the `o` field in veg rows is ignored and dropped on the next save. Garden level only from
+  harvests (the level card shows only "Harvest"); the path branch to the board is gone. `--quick` ALL PASS.
+
+## 14 Dec 2026, 11:40: closer again on the phone
+- Sisi (night screenshot, iPhone): "a bit closer to everything". The garden's extra step out on phones is gone; it uses the
+  same fit as café and forest (iPhone Pro Max: 5 instead of 4 screen pixels per game pixel, ~25% bigger). With whole pixels
+  on a 3x screen there is no step in between. Price sign by the bed: two pixels of wood on each side and a round coin
+  instead of the "+"-looking one. `--quick` ALL PASS.
+
 ## 14 Dec 2026, 11:20: garden paths redrawn as one clean network
 - Sisi: "the new pathways look very messy", plus a full art-direction brief (composition, plaza, playground, winter, HUD).
   Step 1 only: `gdGround` builds one path mask (`gdMask`, cached): the spine straight from the square to the jetty 10 px,

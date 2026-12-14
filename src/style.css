@@ -1820,65 +1820,6 @@ button.vgall{margin-top:12px;padding:7px 10px;background:#ffd23f}
 button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 .vegl.crate~.vegn{color:#5a5560}
 
-/* the order board's card (13 Dec 2026, Sisi's reference picture): a chunky wooden frame with grain and nails, a plank sign
-   on its top edge, warm planks inside, three parchment notes in slightly different tones with curled corners and round pins,
-   each vegetable with "x4", "0 of 4" and a bar of one step per piece, the coins on a little tag, the bonus on a nailed strip */
-.ordboard{position:relative;width:min(94vw,580px);padding:30px 12px 12px;margin-top:18px;background-size:96px 96px;background-repeat:repeat;image-rendering:pixelated;
-  border:14px solid #a06c48;border-image-slice:7;border-image-width:14px;border-image-repeat:repeat;box-shadow:5px 5px 0 rgba(42,36,48,.4)}
-.ordplank{position:absolute;left:50%;top:-34px;width:190px;margin:0 0 0 -95px;padding:7px 0 8px;text-align:center;background:#a06c48;border:3px solid #2a2430;
-  box-shadow:inset 0 3px 0 #cf8a5a,inset 0 -3px 0 #6b4430,3px 3px 0 rgba(42,36,48,.35);font:700 24px 'Pixelify Sans',sans-serif;color:#fffdf7;letter-spacing:1px;text-shadow:2px 2px 0 #6b4430}
-.ordplank::before,.ordplank::after{content:'';position:absolute;top:50%;margin-top:-3px;width:6px;height:6px;background:#cfd6da;box-shadow:inset -2px -2px 0 #6b6372}
-.ordplank::before{left:8px}.ordplank::after{right:8px}
-.ordl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch;padding-bottom:12px}
-button.ordnote{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:var(--off,0);padding:18px 6px 12px;border:0;
-  box-shadow:inset 0 0 0 2px #dab78c,3px 3px 0 rgba(59,42,34,.5);font:inherit;color:var(--ink);text-align:center;cursor:default;min-width:0}
-/* curled corners: the top left turned down a little, the bottom right rolled up */
-button.ordnote::before{content:'';position:absolute;top:0;left:0;width:8px;height:8px;background:linear-gradient(135deg,#c69f72 0 50%,#dab78c 50% 100%)}
-button.ordnote::after{content:'';position:absolute;bottom:0;right:0;width:14px;height:14px;background:linear-gradient(315deg,#c69f72 0 50%,#fffdf7 50% 64%,#dab78c 64% 100%)}
-button.ordnote.ready{cursor:pointer;box-shadow:inset 0 0 0 2px #dab78c,3px 3px 0 rgba(59,42,34,.5),0 0 0 3px #ffd23f;animation:ordbob 1.2s steps(2) infinite}
-@keyframes ordbob{50%{transform:translateY(-2px)}}
-button.ordnote.done{background:#e9e2d4 !important}
-.ordpin{position:absolute;top:-8px;left:50%;margin-left:-6px;width:12px;height:12px;background:#4b9bd6;
-  clip-path:polygon(3px 0,9px 0,12px 3px,12px 9px,9px 12px,3px 12px,0 9px,0 3px);box-shadow:inset -3px -3px 0 rgba(42,36,48,.35),inset 0 0 0 1px rgba(42,36,48,.6)}
-.ordpin.p1{background:#d9483b}.ordpin.p2{background:#ffd23f}
-.ordpin::after{content:'';position:absolute;left:3px;top:3px;width:3px;height:3px;background:#fffdf7}
-.ordface{width:72px;height:64px;image-rendering:pixelated}
-.ordname{position:relative;font-size:18px;line-height:20px;margin-top:2px;padding-bottom:5px}
-.ordname::after{content:'';position:absolute;left:-14px;right:-14px;bottom:0;height:2px;background:var(--c,#dab78c);opacity:.35}
-.ordwhy{font-size:13px;line-height:16px;color:#5a5560;margin-top:3px}
-.ordwants{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
-.ordi{display:flex;flex-direction:column;align-items:center;gap:3px}
-.ordrow{display:flex;align-items:center;gap:8px}
-.ordi canvas{width:45px;height:42px;image-rendering:pixelated}
-.ordx{font:700 22px PxNum,'Pixelify Sans',sans-serif;color:#2a2430}
-.ordq{font:600 14px 'Pixelify Sans',sans-serif;line-height:16px;color:#5a5560}
-.ordq b{font-family:PxNum,'Pixelify Sans',sans-serif}
-.ordseg{display:flex;gap:2px;padding:2px;background:#dab78c;box-shadow:0 0 0 2px #bc966c}
-.ordseg i{display:block;width:12px;height:8px;background:#f6ead2}
-.ordseg i.on{background:#8fd17c;box-shadow:inset 0 -2px 0 #4f9e43}
-.ordpay{display:flex;align-items:center;gap:6px;font:700 17px PxNum,'Pixelify Sans',sans-serif;color:#2a2430}
-button.ordnote .ordpay{margin-top:auto;padding:4px 12px 4px 9px;background:#ecd9b4;clip-path:polygon(0 2px,2px 2px,2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px))}
-button.ordnote .ordwants+.ordpay,button.ordnote .ordpay{margin-top:auto}
-.ordpay .ci{width:14px;height:14px;background:linear-gradient(#fff6c8,#fff6c8) 3px 3px/3px 3px no-repeat,#ffd23f;box-shadow:inset -3px -3px 0 #c9962a,0 0 0 2px #2a2430}
-.ordtap{position:absolute;left:50%;bottom:-14px;width:76px;margin-left:-38px;padding:3px 0;background:#ffd23f;border:2px solid #2a2430;font-size:13px;line-height:15px;font-weight:700;white-space:nowrap;box-shadow:2px 2px 0 rgba(59,42,34,.45);z-index:1}
-.ordstamp{position:absolute;left:50%;bottom:34px;margin-left:-44px;width:88px;padding:4px 0;border:3px solid #d9483b;color:#d9483b;background:#fffdf7;font:700 13px 'Pixelify Sans',sans-serif;letter-spacing:1px}
-.ordstamp.new{animation:ordstamp .3s steps(3)}
-@keyframes ordstamp{0%{transform:translateY(-12px)}100%{transform:translateY(0)}}
-/* the bonus: a parchment strip nailed at both ends */
-.ordbonus{position:relative;margin:6px 0 0;padding:9px 22px;background:#f6ead2;box-shadow:inset 0 0 0 2px #dab78c,3px 3px 0 rgba(59,42,34,.5);
-  font-size:15px;line-height:18px;color:#2a2430;text-align:center;white-space:nowrap}
-.ordbonus::before,.ordbonus::after{content:'';position:absolute;top:50%;margin-top:-3px;width:6px;height:6px;background:#8a5a36;box-shadow:inset -2px -2px 0 #3b2a22}
-.ordbonus::before{left:8px}.ordbonus::after{right:8px}
-.ordplus{display:inline-block;padding:1px 5px;background:#b8e0a8;color:#2f7a3a;font-family:PxNum,'Pixelify Sans',sans-serif}
-/* the close button: a small paper square on the frame's corner */
-#ordM .mx{position:absolute;top:-24px;right:-24px;float:none;margin:0;width:32px;height:32px;color:#2a2430;background:#fffdf7;border:3px solid #2a2430;
-  box-shadow:3px 3px 0 rgba(42,36,48,.35)}
-#ordM .mx:hover{background:#f6ead2}
-@media (max-width:520px){.ordboard{padding:28px 6px 10px;border-width:12px;border-image-width:12px}.ordl{gap:6px}button.ordnote{padding:16px 3px 10px}
-  .ordface{width:54px;height:48px}.ordname{font-size:15px}.ordwhy{font-size:11px;line-height:13px}.ordi canvas{width:30px;height:28px}.ordx{font-size:17px}
-  .ordq{font-size:12px}.ordseg i{width:8px;height:7px}.ordpay{font-size:15px}button.ordnote .ordpay{padding:3px 8px 3px 6px}.ordplank{font-size:20px;width:150px;margin-left:-75px;top:-30px}
-  .ordbonus{font-size:13px;padding:8px 18px}.ordmore{display:none}#ordM .mx{top:-20px;right:-20px}}
-
 /* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
 .vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #e3d8c3;font-size:13px;color:#5a5560}
 .vglv b{font-size:15px;color:var(--ink)}
@@ -1893,15 +1834,12 @@ button.ordnote .ordwants+.ordpay,button.ordnote .ordpay{margin-top:auto}
 .vegs.locked .vegc .vn{color:var(--ink)}
 .vegl.seeds{border-bottom:2px dotted #e3d8c3;padding-bottom:4px}
 .vegl.seeds~.vegn{color:#5a5560}
-button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{position:static;margin:10px auto 4px}
 
-/* the veg loop (13 Dec 2026): "This plot / All 5 empty" over the seeds, and the little "For Otto" tag in the person's colour */
+/* the veg loop (13 Dec 2026): "This plot / All 5 empty" over the seeds */
 .vgsw{display:flex;gap:0;margin:0 0 8px;border:2px solid #2a2430;width:max-content;max-width:100%}
 .vgsw button{font:600 14px 'Pixelify Sans',sans-serif;padding:5px 12px;border:0;background:#fffdf7;color:#2a2430;cursor:pointer;white-space:nowrap}
 .vgsw button+button{border-left:2px solid #2a2430}
 .vgsw button[aria-pressed="true"]{background:#2a2430;color:#fffdf7}
-.vgfor{display:inline-block;padding:1px 5px;font:600 11px 'Pixelify Sans',sans-serif;line-height:13px;color:#fffdf7;vertical-align:1px;white-space:nowrap}
-.vgrow>.vgfor{margin-left:auto;font-size:12px;padding:3px 7px}
 
 /* the seed catalogue as stickers (Sisi, 14 Dec 2026: "more sticker style, not so many boxes"; before: paper packets with
    a coloured window, 13 Dec). Each seed: a die-cut sticker of the vegetable (`vegSticker`) straight on the card, the name,

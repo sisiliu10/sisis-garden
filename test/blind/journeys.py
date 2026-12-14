@@ -1027,42 +1027,6 @@ def twofold(pw, chk, device):
         c.close()
 
 
-# --- the order board (13 Dec 2026): three orders a day from the town, delivered from your crate, pay more than the crate
-def orders(pw, chk, device):
-    c = Ctx(pw, device); pg = c.pg
-    me = uid("ord")
-    O = lambda: pg.evaluate("()=>window.__orders()")
-    try:
-        pg.goto(BASE + "?u=" + me)
-        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
-        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
-        c.home()   # new players start as visitors in Sisi's garden
-        o = O()
-        chk("three orders today, each from someone in town and none from Ida", len(o["list"]) == 3 and all(x["who"] in ("marta","otto","pia","leon") for x in o["list"]), str(o))
-        kinds = [k for x in o["list"] for k in x["want"]]
-        chk("no vegetable twice on one day", len(kinds) == len(set(kinds)), str(kinds))
-        fill = {}
-        for x in o["list"]:
-            for k, v in x["want"].items(): fill[k] = fill.get(k, 0) + v
-        pg.wait_for_timeout(2500)   # your own rows have loaded
-        pg.evaluate("f=>window.__vegFill(f)", fill); pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
-        chk("with the vegetables in the crate all three are ready", wait_text_fn(pg, lambda: O()["ready"] == 3, 3000), str(O()) + str(pg.evaluate("()=>window.__veg_state().crate")))
-        pg.evaluate("()=>window.__avAt(110,500)"); pg.wait_for_timeout(800)
-        sx, sy = pg.evaluate("()=>{const [x,y]=window.__ordSpot();return window.__garden(x,y);}")
-        c.point(sx, sy)
-        chk("tapping the board opens today's orders", wait_text_fn(pg, lambda: O()["open"], 6000))
-        coins0 = pg.evaluate("()=>window.__veg_state().coins")
-        for i in range(3):
-            c.press(pg.locator("#ordL button[data-i='%d']" % i)); pg.wait_for_timeout(700)
-        pg.wait_for_timeout(700)
-        chk("all three delivered and stamped", O()["done"] == 7, str(O()))
-        chk("the card says new orders come tomorrow", seen(pg.get_by_text("New orders tomorrow")))
-        paid = sum(x["pay"] for x in o["list"]) + 25
-        chk("they paid what the board said, plus the bonus for all three", pg.evaluate("()=>window.__veg_state().coins") - coins0 == paid, str((coins0, pg.evaluate("()=>window.__veg_state().coins"), paid)))
-        chk("the crate gave the vegetables away", all((pg.evaluate("()=>window.__veg_state().crate")).get(k, 0) == 0 for k in fill), str(pg.evaluate("()=>window.__veg_state().crate")))
-    finally:
-        c.close()
-
 # --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -2403,7 +2367,7 @@ def pool_ice(pw, chk, device):
 
 JOURNEYS += [("D pool ice", pool_ice, DESKTOP), ("P pool ice", pool_ice, PHONE)]
 
-# --- the garden level (13 Dec 2026): harvests and orders give experience; each level opens one new seed
+# --- the garden level (13 Dec 2026): harvests give experience; each level opens one new seed
 def garden_level(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     me = uid("lv")
@@ -2430,8 +2394,6 @@ def garden_level(pw, chk, device):
 JOURNEYS += [
     ("D garden level", garden_level, DESKTOP),
     ("P garden level", garden_level, PHONE),
-    ("D orders", orders, DESKTOP),
-    ("P orders", orders, PHONE),
 ]
 
 

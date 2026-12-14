@@ -72,8 +72,8 @@ const GD_PATHS=[
   {w:10,c:1,p:[[61,160],[61,166],[60,200],[68,228],[86,246],[96,252]]},   /* the cottage door down to the square in one soft bend */
   {w:10,p:[[120,372],[150,372]]},                                  /* across to the pool deck */
   {w:10,c:1,p:[[120,372],[120,372],[106,373],[97,380],[97,380]]},   /* into the sandpit */
-  {w:10,p:[[120,560],[138,560]]},   /* to the crate */                                   /* across into the sand */
-  {w:10,p:[[120,512],[94,512]]},                                   /* to the order board */
+  {w:10,p:[[120,560],[138,560]]},   /* to the crate */
+  {w:10,p:[[120,560],[96,560]]},    /* to the washing line */
 ];
 const GD_SQ={rx:44,ry:20,dy:6};                                    /* the fountain square */
 const GD_YARDS=[];   /* no loose earth patches (Sisi, 14 Dec 2026: "these weird shapes look odd") */   /* packed earth: the washing line and the board, the crate and the berry bush */
