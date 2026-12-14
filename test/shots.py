@@ -43,6 +43,9 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
+    ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
+    ('garden-meadow', ["goHome()", "travelTo('meadow')"], 2.0),   # the meadow area
     ('crate', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2};m.d='';vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=124;av.y=436;av.target=null;camY=camFor(av.y)"], 1.5),   # forest berries in the crate (the crate's coin)
     ('crate-card', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const m=vgMine();m.b={carrot:2,berry:3};vgSave();const b=wdBag();b.b=12;wdSave();})()", "av.x=200;av.y=412;av.target=null;camY=camFor(av.y)", "openVegCrate()"], 1.0),
     ('forest-pick', ["goScene('forest')", "new Promise(r=>setTimeout(r,4500))", "__forestNear('bush0')", "wdPick(0)"], 0.6),   # the line you get when you pick berries

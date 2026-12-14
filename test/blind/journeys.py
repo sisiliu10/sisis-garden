@@ -203,7 +203,10 @@ def island_contribute(pw, chk, device):
         chk("tapping an item shows who left it", bool(found) and re.search(r"you|Tessa", found) is not None, str(found))
         if True:
             c.point(*pg.evaluate("()=>window.__isle(116,190)"))  # walk down the jetty
-            ok = wait_seen(pg, pg.get_by_text("Garden", exact=True), 8000)
+            ok = False   # back outdoors (the view may open on the farm, below the title)
+            for _ in range(16):
+                if pg.evaluate("()=>window.__sceneNow&&window.__sceneNow()") == 'garden': ok = True; break
+                pg.wait_for_timeout(500)
             chk("walking down the jetty returns to the garden", ok and not seen(pg.get_by_text("3 things are here")))
     finally:
         c.close()

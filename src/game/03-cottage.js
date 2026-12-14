@@ -104,7 +104,7 @@ const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();}; // the drawn world map (07-worldmap.js)
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
-window.__scene=k=>goScene(k); // used by the automated checks
+window.__scene=k=>goScene(k);window.__sceneNow=()=>scene; // used by the automated checks
 window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cottage on the screen (the cottage has its own scale)
 function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}

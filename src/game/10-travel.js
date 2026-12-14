@@ -42,36 +42,12 @@ function travelTo(key){
   if(scene!=='garden')goScene('garden');
   if(scene==='garden')focusArea(key);
 }
-const travelBar=document.createElement('nav');
-travelBar.id='travelBar';travelBar.setAttribute('aria-label','Travel');travelBar.hidden=true;
-const travelArt=[
-  ['....ooo..','oo.oLLo..','oLooMo...','.oMMo....','...o.....','..www....','.wbbbw...','wwwwwww..'],
-  ['...oo....','..oLLo...','.oLLMMo..','oLLLMMMo.','oMMMMMMo.','.oooooo..','...bb....','..wbbw...'],
-  ['...yy....','..yWWy...','..yWWy...','...yy....','.oo.o.oo.','.oLoOoLo.','..ooooo..','....o....'],
-  ['....r....','...rYr...','..rYYrr..','.rYYrrrr.','rrrrrrrrr','.WwwwWWw.','.WbboLLw.','.Wbbwwwb.'],
-  ['...b.b...','..b.b....','.........','WWWWWWW..','WrWrWrWWW','WrrrWrW.W','.WWWWWww.','bbbbbbbb.']
-];
-['Farm','Garden','Meadow','Home','Village'].forEach((label,i)=>{
-  const key=label.toLowerCase(),btn=document.createElement('button');
-  btn.type='button';btn.dataset.place=key;
-  const icon=document.createElement('canvas');icon.width=10;icon.height=9;
-  const c=icon.getContext('2d'),colors={o:'#1f5a2e',O:'#3c8a3a',M:'#4f9e43',L:'#84bc52',b:'#6e4632',w:'#c99b5c',W:'#fffdf7',y:'#ffd23f',r:'#d9483b',Y:'#cf7652'};
-  travelArt[i].forEach((row,y)=>[...row].forEach((p,x)=>{if(colors[p]){c.fillStyle=colors[p];c.fillRect(x,y,1,1);}}));
-  btn.append(icon,document.createTextNode(label));btn.onclick=()=>travelTo(key);travelBar.append(btn);
-});
-document.body.append(travelBar);
+/* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  const show=scene==='garden'&&!voy&&!moving&&!arr&&!drive&&!fish&&!slide&&!av.swim&&!editing&&!document.body.classList.contains('chatOn');
-  if(travelBar.hidden===show){travelBar.hidden=!show;document.body.classList.toggle('travelOn',show);}
   if(scene!=='garden'){browseY=null;travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
-  }
-  const visible=browseY===null?area:outdoorArea(camY+H*.47-OY);
-  if(travelBar.dataset.active!==visible){
-    travelBar.dataset.active=visible;
-    for(const b of travelBar.children)b.setAttribute('aria-current',b.dataset.place===visible?'location':'false');
   }
 }
 function beginTravelTouch(e){

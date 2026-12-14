@@ -47,7 +47,7 @@ function drawAtmosphere(t){
     const skyB=OY+86-camR;
     if(skyB>4){
       for(let i=0;i<W/3;i++){const x=(i*73+11)%W,y=(i*131+7)%Math.max(8,Math.floor(skyB));if((i+Math.floor(t*1.5))%9===0)continue;g.globalAlpha=night*(i%3?.6:1);R(x,y,1,1,'#ffffff');}
-      g.globalAlpha=night;const mx=Math.round(W*.83),my=Math.round(clamp(OY*.35+26-camR,9,skyB-14));
+      g.globalAlpha=night;const mx=Math.round(W*.83),my=Math.round(clamp(Math.max(OY*.35+26-camR,(mx+8)*S>moonHud.l?moonHud.b/S+9:0),9,skyB-14));   /* below the top-right stickers when they would cover it (phone) */
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
@@ -91,6 +91,8 @@ loadWx();setInterval(()=>{if(!document.hidden)loadWx();},15*60e3);
 // 0 = new moon, .5 = full moon
 function moonPhase(){let f=NaN;try{const o=localStorage.getItem('garden-moon');if(o)f=+o;}catch(e){}if(!isNaN(f))return f;
   const p=(Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853;return p-Math.floor(p);}
+const moonHud={l:1e9,b:0};function moonHudFit(){const r=document.querySelector('.hud.r');if(!r)return;const b=r.getBoundingClientRect();moonHud.l=b.left;moonHud.b=b.bottom;}
+addEventListener('resize',moonHudFit);setTimeout(moonHudFit,300);setTimeout(moonHudFit,2500);
 function drawMoon(mx,my,r){
   const p=moonPhase(),k=Math.cos(2*Math.PI*(p<.5?p:p-.5)),cr=[[-2,-1],[-1,-1],[-2,0],[-1,0],[2,2],[3,2],[1,-3]];
   for(let dy=-r;dy<=r;dy++){const hw=Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)),w=Math.round(hw);

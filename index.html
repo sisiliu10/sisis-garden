@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7773],["07-thought.js",7983],["07-thought2.js",8502],["07-voyage.js",8851],["07-group.js",8897],["08-garden.js",9072],["08-friendbook.js",9715],["08-ideas.js",9983],["09-cuelume.js",10072],["09-sound.js",12124],["10-play.js",12371],["10-fish.js",12854],["10-dogsheet.js",13259],["10-shiba.js",13261],["10-coins.js",13320],["10-potion.js",13686],["10-car.js",13958],["10-toys.js",14098],["10-zoo.js",14277],["10-whimsy.js",14649],["10-veg.js",15005],["10-travel.js",15707],["10-flora.js",15807],["10-lawn.js",15907],["10-folk.js",16053],["10-town.js",16094],["10-cave.js",16207],["10-arcade.js",16405],["10-crush.js",16626],["10-twofold.js",16830],["10-claw.js",17146],["10-booth.js",17331],["10-coop.js",17478],["10-egg.js",17919],["11-sfx.js",18031],["12-compost-chat.js",18274],["12-safety.js",18436],["12-pinboard.js",18530],["12-records.js",18609],["12-polish.js",18653],["12-juice.js",18780],["12-portal.js",18971],["12-first.js",19060],["13-loop.js",19178]],"gl":3,"b":22083};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1886],["03-arcroom.js",2075],["03-treehouse.js",2474],["03-forest.js",2614],["03-cafe.js",3344],["03-cafe-art.js",4756],["03-cafe-yard.js",5080],["03-focus.js",5367],["04-quiz.js",5636],["04-games.js",6285],["04-party.js",6486],["04-hang.js",6610],["04-slf.js",6720],["04-draw.js",6821],["05-live.js",7024],["06-ui.js",7126],["07-world.js",7395],["07-worldmap.js",7775],["07-thought.js",7985],["07-thought2.js",8504],["07-voyage.js",8853],["07-group.js",8899],["08-garden.js",9074],["08-friendbook.js",9717],["08-ideas.js",9985],["09-cuelume.js",10074],["09-sound.js",12126],["10-play.js",12373],["10-fish.js",12856],["10-dogsheet.js",13261],["10-shiba.js",13263],["10-coins.js",13322],["10-potion.js",13688],["10-car.js",13960],["10-toys.js",14100],["10-zoo.js",14279],["10-whimsy.js",14651],["10-veg.js",15007],["10-travel.js",15709],["10-flora.js",15785],["10-lawn.js",15885],["10-folk.js",16031],["10-town.js",16072],["10-cave.js",16185],["10-arcade.js",16383],["10-crush.js",16604],["10-twofold.js",16808],["10-claw.js",17124],["10-booth.js",17309],["10-coop.js",17456],["10-egg.js",17897],["11-sfx.js",18009],["12-compost-chat.js",18252],["12-safety.js",18414],["12-pinboard.js",18508],["12-records.js",18587],["12-polish.js",18631],["12-juice.js",18758],["12-portal.js",18949],["12-first.js",19038],["13-loop.js",19156]],"gl":3,"b":22048};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797268451',
+      release: 'garden@1797271914',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797268451'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797271914'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1990,19 +1990,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.lvcard~.vegn:empty{display:none}
 .lvway canvas{justify-self:center}
 .lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
-
-/* The two corners remain available for chat and the world map. */
-#travelBar{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));display:flex;border:3px solid #2a2430;box-shadow:0 3px #6e4632,inset 0 2px #dfa868;background:#a06c48;padding:3px;gap:2px}
-#travelBar[hidden],body:has(.modal.show) #travelBar{display:none}
-#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font:bold 12px monospace;min-width:68px;height:48px;cursor:pointer;padding:1px}
-#travelBar canvas{width:20px;height:18px;image-rendering:pixelated}
-#travelBar button[aria-current=location],#travelBar button:active{background:#f6ead2;border-color:#84bc52}
-@media(max-width:560px){
- #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(330px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
- #travelBar button{flex:1;min-width:0;font:700 clamp(10px,2.9vw,12px) sans-serif;height:45px}
- body.travelOn .hud.l{top:calc(47px + env(safe-area-inset-top));bottom:auto;left:10px}
- body.travelOn .chatbtn,body.travelOn #mapBtn{bottom:calc(15px + env(safe-area-inset-bottom))}
-}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -3661,7 +3648,7 @@ const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();}; // the drawn world map (07-worldmap.js)
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
-window.__scene=k=>goScene(k); // used by the automated checks
+window.__scene=k=>goScene(k);window.__sceneNow=()=>scene; // used by the automated checks
 window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cottage on the screen (the cottage has its own scale)
 function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
@@ -9796,7 +9783,7 @@ function drawAtmosphere(t){
     const skyB=OY+86-camR;
     if(skyB>4){
       for(let i=0;i<W/3;i++){const x=(i*73+11)%W,y=(i*131+7)%Math.max(8,Math.floor(skyB));if((i+Math.floor(t*1.5))%9===0)continue;g.globalAlpha=night*(i%3?.6:1);R(x,y,1,1,'#ffffff');}
-      g.globalAlpha=night;const mx=Math.round(W*.83),my=Math.round(clamp(OY*.35+26-camR,9,skyB-14));
+      g.globalAlpha=night;const mx=Math.round(W*.83),my=Math.round(clamp(Math.max(OY*.35+26-camR,(mx+8)*S>moonHud.l?moonHud.b/S+9:0),9,skyB-14));   /* below the top-right stickers when they would cover it (phone) */
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
@@ -9840,6 +9827,8 @@ loadWx();setInterval(()=>{if(!document.hidden)loadWx();},15*60e3);
 // 0 = new moon, .5 = full moon
 function moonPhase(){let f=NaN;try{const o=localStorage.getItem('garden-moon');if(o)f=+o;}catch(e){}if(!isNaN(f))return f;
   const p=(Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853;return p-Math.floor(p);}
+const moonHud={l:1e9,b:0};function moonHudFit(){const r=document.querySelector('.hud.r');if(!r)return;const b=r.getBoundingClientRect();moonHud.l=b.left;moonHud.b=b.bottom;}
+addEventListener('resize',moonHudFit);setTimeout(moonHudFit,300);setTimeout(moonHudFit,2500);
 function drawMoon(mx,my,r){
   const p=moonPhase(),k=Math.cos(2*Math.PI*(p<.5?p:p-.5)),cr=[[-2,-1],[-1,-1],[-2,0],[-1,0],[2,2],[3,2],[1,-3]];
   for(let dy=-r;dy<=r;dy++){const hw=Math.sqrt(Math.max(0,r*r-dy*dy+r*.6)),w=Math.round(hw);
@@ -10139,7 +10128,7 @@ let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
 const WM_AX=88,WM_AY=2;   // how far the arcade moved from its old spot on the west coast (its art is still written for the old spot)
 const WM_PLACES=[
-  {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>travelTo('garden')},
+  {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>travelTo(lastOutdoor||'garden')}   /* back to the part of the garden you left (farm, meadow or home) */,
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
@@ -18103,36 +18092,12 @@ function travelTo(key){
   if(scene!=='garden')goScene('garden');
   if(scene==='garden')focusArea(key);
 }
-const travelBar=document.createElement('nav');
-travelBar.id='travelBar';travelBar.setAttribute('aria-label','Travel');travelBar.hidden=true;
-const travelArt=[
-  ['....ooo..','oo.oLLo..','oLooMo...','.oMMo....','...o.....','..www....','.wbbbw...','wwwwwww..'],
-  ['...oo....','..oLLo...','.oLLMMo..','oLLLMMMo.','oMMMMMMo.','.oooooo..','...bb....','..wbbw...'],
-  ['...yy....','..yWWy...','..yWWy...','...yy....','.oo.o.oo.','.oLoOoLo.','..ooooo..','....o....'],
-  ['....r....','...rYr...','..rYYrr..','.rYYrrrr.','rrrrrrrrr','.WwwwWWw.','.WbboLLw.','.Wbbwwwb.'],
-  ['...b.b...','..b.b....','.........','WWWWWWW..','WrWrWrWWW','WrrrWrW.W','.WWWWWww.','bbbbbbbb.']
-];
-['Farm','Garden','Meadow','Home','Village'].forEach((label,i)=>{
-  const key=label.toLowerCase(),btn=document.createElement('button');
-  btn.type='button';btn.dataset.place=key;
-  const icon=document.createElement('canvas');icon.width=10;icon.height=9;
-  const c=icon.getContext('2d'),colors={o:'#1f5a2e',O:'#3c8a3a',M:'#4f9e43',L:'#84bc52',b:'#6e4632',w:'#c99b5c',W:'#fffdf7',y:'#ffd23f',r:'#d9483b',Y:'#cf7652'};
-  travelArt[i].forEach((row,y)=>[...row].forEach((p,x)=>{if(colors[p]){c.fillStyle=colors[p];c.fillRect(x,y,1,1);}}));
-  btn.append(icon,document.createTextNode(label));btn.onclick=()=>travelTo(key);travelBar.append(btn);
-});
-document.body.append(travelBar);
+/* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  const show=scene==='garden'&&!voy&&!moving&&!arr&&!drive&&!fish&&!slide&&!av.swim&&!editing&&!document.body.classList.contains('chatOn');
-  if(travelBar.hidden===show){travelBar.hidden=!show;document.body.classList.toggle('travelOn',show);}
   if(scene!=='garden'){browseY=null;travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
-  }
-  const visible=browseY===null?area:outdoorArea(camY+H*.47-OY);
-  if(travelBar.dataset.active!==visible){
-    travelBar.dataset.active=visible;
-    for(const b of travelBar.children)b.setAttribute('aria-current',b.dataset.place===visible?'location':'false');
   }
 }
 function beginTravelTouch(e){
@@ -22078,7 +22043,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797268451"></script>
+<script src="config.js?v=1797271914"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22246,7 +22211,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 18:14';
+  const BUILD = '14.12. 19:11';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23093,7 +23058,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 18:14';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 19:11';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
