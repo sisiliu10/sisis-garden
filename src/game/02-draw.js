@@ -61,7 +61,7 @@ function drawBGIn(){
    grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[
-  {w:10,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:12,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
   {w:8,p:[[61,163],[61,198],[76,238],[97,256]]},                   /* the cottage door down to the square */
   {w:8,p:[[146,252],[168,240],[186,216],[190,190]]},               /* the square up to the slide */
   {w:8,p:[[120,374],[132,374],[138,374],[145,374]]},               /* across to the pool deck */
@@ -89,8 +89,14 @@ function gdFlowers(x,y,rr,win,cs){const r=rng(x*31+y*7);cs=win?['#ffffff','#ffff
   for(let i=0;i<5+rr;i++){const a=r()*6.283,d=r()*rr,fx=Math.round(x+Math.cos(a)*d*1.4),fy=Math.round(y+Math.sin(a)*d*.7),c=cs[Math.floor(r()*cs.length)];
     R(fx,fy+1,1,1,'#3c8a3a');R(fx-1,fy,3,1,c);R(fx,fy-1,1,3,c);R(fx,fy,1,1,win&&c==='#e2483c'?'#e2483c':'#ffd23f');}}
 function gdOnPath(x,y,pad){const m=gdMask(),MW=CW;for(let dy=-pad;dy<=pad;dy++)for(let dx=-pad;dx<=pad;dx++){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<MW&&Y2<WORLD_H&&m[Y2*MW+X2])return true;}return false;}
-function gdGround(win){const o=OX,q=OY,m=gdMask(),MW=CW,MH=WORLD_H,at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
+function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   const sq=(x,y)=>{const dx=(x-FOUNT.x)/GD_SQ.rx,dy=(y-FOUNT.y-GD_SQ.dy)/GD_SQ.ry;return dx*dx+dy*dy<=1;};
+  /* soft edges (Sisi, 14 Dec 2026, like the new beds): the lawn bites into the path edge in small clumps, so the rim wanders
+     a little instead of running dead straight; only for drawing, walking and planting still use gdMask() */
+  const m=new Uint8Array(m0),in0=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m0[y*MW+x];
+  for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
+    if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
+  const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
   /* the paths and the square: rim where the shape meets grass, a darker lower rim (the path sits a little lower than the
      lawn, light comes from the top left), a lit row under the upper rim, the dirt itself */
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;
@@ -101,6 +107,9 @@ function gdGround(win){const o=OX,q=OY,m=gdMask(),MW=CW,MH=WORLD_H,at=(x,y)=>x>=
   for(let gy=0;gy<MH;gy+=5)for(let gx=((gy/5)%2)*3;gx<MW;gx+=7){const h=(gx*73+gy*151)%23,x=gx+h%4,y=gy+(h>>2)%3;
     if(sq(x,y)||!at(x-2,y)||!at(x+3,y)||!at(x,y-2)||!at(x,y+2))continue;
     if(h<9){R(o+x,q+y,2,1,'#caa476');}else if(h<11){R(o+x,q+y,1,1,'#f6ead2');R(o+x+1,q+y+1,1,1,'#c69f72');}}
+  /* lawn tufts lean over the path edge here and there, the same little w-shapes as on the lawn */
+  for(let y=2;y<MH-2;y+=3)for(let x=2;x<MW-3;x++){if(at(x,y)||sq(x,y)||!(at(x+1,y)||at(x-1,y)||at(x,y+1)))continue;
+    if(((x*53+y*29)%7)!==0)continue;const c=(x+y)%2?'#6bb35c':'#8fd17c';R(o+x,q+y,1,2,c);R(o+x+2,q+y,1,2,c);R(o+x+1,q+y+1,1,1,c);}
   /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
   {const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
     for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
