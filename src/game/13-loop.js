@@ -47,7 +47,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  update(dt,t);updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  update(dt,t);travelTick();updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -140,7 +140,7 @@ function updateRest(dt,t){
   // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
   const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
   camT=clamp(camT,0,Math.max(0,TH-H));
-  camY+=(camT-camY)*Math.min(1,dt*5);
+  if(browseY===null)camY+=(camT-camY)*Math.min(1,dt*5);
   {const cxT=compactFarm()?Math.max(0,(CW-W)/2):W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
   active=moving?null:best;
   if(active!==lastActive){
@@ -210,7 +210,7 @@ function render(t){
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8f5a38':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}
   if(av.target&&!av.target.plant){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#fff');R(tx+2,ty,1,1,'#fff');R(tx,ty-1,1,1,'#fff');R(tx,ty+1,1,1,'#fff');}
   const list=projects().map(p=>({y:posOf(p)[1],d:()=>withBounce(p,posOf(p)[1],()=>drawPlant(p,t))})).concat(skills().map(b=>({y:posOf(b)[1]+BED_H/2-2,d:()=>withBounce(b,posOf(b)[1]+BED_H/2,()=>drawBed(b,t))})));
-  drawPool(t);drawPond(t);drawVegSoil();drawLawn();drawGroundCoins(t);
+  drawPool(t);drawPond(t);drawVegSoil(t);drawLawn();drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
   zooItems(t,skyState().night>.3).forEach(o=>list.push(o));
@@ -300,7 +300,7 @@ function start(){
   if(started) return; started=true;
   document.getElementById('loading').hidden=true;
   if(home) localSave();
-  resize(); if(scene==='garden')farmFocus(); refreshChrome();
+  resize(); if(scene==='garden')returnOutdoors(); refreshChrome();
   if(home&&!home.created) openCreator();
   fnStart(); if(PLAT)PLAT.start();
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);

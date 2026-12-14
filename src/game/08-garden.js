@@ -226,7 +226,7 @@ let tapBuf=null;
 const tapBusy=()=>!!(slide||fling||(scene==='house'&&hroom===4&&typeof wdSw!=='undefined'&&wdSw));
 function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
-cvs.addEventListener('pointerdown',e=>gardenDown(e));
+cvs.addEventListener('pointerdown',beginTravelTouch);
 function gardenDown(e){
   if(voy)return;
   if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
@@ -636,7 +636,7 @@ function enterGarden(){
   if(scene==='group')exitGrp();
   if(scene==='island')exitIsland();
   syncRoom();
-  farmFocus();av.water=0;closePanel();
+  returnOutdoors();av.water=0;closePanel();
   document.getElementById('title').style.opacity=1;
   rebuildLabels();refreshChrome();
 }
