@@ -237,7 +237,7 @@ function drawHat(r,acc,side){
 
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
-function shopPreview(it){
+function shopPreview(it,bare){
   const cv=document.createElement('canvas');cv.width=it.id==='car'?64:32;cv.height=it.id==='car'?36:26;const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
@@ -247,7 +247,7 @@ function shopPreview(it){
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
       [[.35,'#e8506c'],[1,'#f4a7c4'],[1.57,'#ffffff'],[2.15,'#e8506c'],[2.8,'#f4a7c4']].forEach(([a,c])=>R(Math.round(16+Math.cos(a)*11.5)-1,Math.round(11-Math.sin(a)*8)-1,2,2,c));}
     else if(it.id==='bird')drawBird(15,27,0);
-    else if(it.id==='flam'){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);drawFlamingo(14,24,0);}
+    else if(it.id==='flam'){if(!bare){c.fillStyle='#4fa3b2';c.fillRect(0,22,32,4);}drawFlamingo(14,24,0);}   /* bare: no water strip (stored stickers) */
     else if(it.id==='gnome')drawGnome(15,25,0);
     else if(it.id==='car'){if(carFrames){const f=carFrames[CAR_PARK],[x0,y0,x1,y1]=f.box;X.drawImage(f.cv,Math.round((64-(x1-x0+1))/2)-x0,Math.round((36-(y1-y0+1))/2)-y0);}else drawCar(2,22,false);}
     else if(it.id==='tramp')drawTramp(16,24,0);
@@ -332,7 +332,7 @@ function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.class
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
 function arrPaint(){if(!arr||(decoDrag&&decoDrag.moved)){arrBar.hidden=true;return;}   /* while you drag, nothing in the way */arrBar.hidden=false;arrBar.textContent='';const h=arr.hold,w=wallet();
   const line=document.createElement('p');line.className='arrl';
-  line.textContent=h?(h.fixed?arrShort[h.id]+' stays where it is.':'Tap where the '+arrShort[h.id].toLowerCase()+' should go.'):'Tap a thing to pick it up.';arrBar.appendChild(line);
+  line.textContent=h?(h.fixed?arrShort[h.id]+' stays where it is.':'Tap where the '+arrShort[h.id].toLowerCase()+' should go.'):'Drag a thing, or tap it.';arrBar.appendChild(line);
   const row=document.createElement('div');row.className='arrb';
   const btn=(t,f,dark)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(dark?' dark':'');b.textContent=t;b.onclick=e=>{e.stopPropagation();f();};row.appendChild(b);return b;};
   if(h){btn('Put away',()=>arrPutAway(h.id,h.i));btn('Cancel',()=>{if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();});}
@@ -349,11 +349,11 @@ function arrPutAway(id,i){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]|
 function storedIds(){const w=wallet();return Object.keys(w.off||{}).filter(id=>w.off[id]>0&&arrShort[id]);}
 function storedTiles(pick){const w=wallet(),row=document.createElement('div');row.className='stRow';
   storedIds().forEach(id=>{const it=SHOP.find(s=>s.id===id);if(!it)return;const b=document.createElement('button');b.type='button';b.className='stT'+(id==='car'?' wide':'');
-    b.setAttribute('aria-label','Put back '+arrShort[id]);const n=document.createElement('span');n.textContent=arrShort[id]+(w.off[id]>1?' x'+w.off[id]:'');
-    b.append(shopPreview(it),n);b.onclick=e=>{e.stopPropagation();pick(id);};row.appendChild(b);});
+    b.setAttribute('aria-label','Put back '+arrShort[id]);const n=document.createElement('b');n.textContent=arrShort[id]+(w.off[id]>1?' x'+w.off[id]:'');
+    b.append(shopPreview(it,true),n);b.onclick=e=>{e.stopPropagation();pick(id);};row.appendChild(b);});
   return row;}
 function storeFly(id,x,y){const it=SHOP.find(s=>s.id===id),add=document.getElementById('bAdd');if(!it||!add||add.offsetParent===null)return;
-  const cv=shopPreview(it);cv.className='stFly'+(id==='car'?' wide':'');document.body.appendChild(cv);
+  const cv=shopPreview(it,true);cv.className='stFly'+(id==='car'?' wide':'');document.body.appendChild(cv);
   const w=id==='car'?128:64,h=id==='car'?72:52,x0=(x+VX)*S-w/2,y0=(y-camR+OY)*S-h,r=add.getBoundingClientRect(),x1=r.left+r.width/2-w/2,y1=r.top+r.height/2-h/2,t0=performance.now(),D=620;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k),lift=Math.min(140,Math.abs(y1-y0)*.5+60)*4*k*(1-k);
     cv.style.left=Math.round(x0+(x1-x0)*e)+'px';cv.style.top=Math.round(y0+(y1-y0)*e-lift)+'px';

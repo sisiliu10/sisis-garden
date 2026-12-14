@@ -2420,7 +2420,7 @@ def move_things(pw, chk, device):
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         chk("the Add card offers Move things", seen(c.btn("Move things")))
         c.press(c.btn("Move things"))
-        chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Tap a thing to pick it up."), 3000))
+        chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Drag a thing, or tap it."), 3000))
         sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", spot0); c.point(sx, sy); pg.wait_for_timeout(300)
         chk("tapping the flamingo picks it up", (pg.evaluate("()=>window.__arr.state().hold") or {}).get("id") == "flam", str(pg.evaluate("()=>window.__arr.state()")))
         tx, ty = pg.evaluate("([x,y])=>window.__garden(x-30,y-20)", spot0); c.point(tx, ty); pg.wait_for_timeout(300)
