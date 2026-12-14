@@ -56,16 +56,16 @@ function drawBGIn(){
 }
 /* the garden's ground (Sisi, 14 Dec 2026). First pass that morning: winding paths, a cobbled square, a farmyard; second
    pass the same day ("the new pathways look very messy"): one path network drawn as a single shape. Two widths only
-   (the spine 10 px, branches 8 px), smooth Bezier curves that step one pixel at a time, rounded joins where paths meet
+   (the spine 12 px, branches 8 px), straight runs with right-angled turns, rounded joins where paths meet
    (the union is closed by 3 px, so every fork gets a fillet), a clean 1 px rim and a quiet dirt texture on a fixed
    grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
    of the ragged yard. Drawn once into the background, never blocks walking. */
-const GD_PATHS=[
+const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"); each is a polyline */
   {w:12,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
-  {w:8,p:[[61,163],[61,198],[76,238],[97,256]]},                   /* the cottage door down to the square */
-  {w:8,p:[[146,252],[168,240],[186,216],[190,190]]},               /* the square up to the slide */
-  {w:8,p:[[120,374],[132,374],[138,374],[145,374]]},               /* across to the pool deck */
-  {w:8,p:[[120,374],[106,374],[98,378],[90,386]]},                 /* across to the sandpit */
+  {w:8,p:[[61,163],[61,258],[84,258]]},                            /* the cottage door straight down, then across to the square */
+  {w:8,p:[[156,258],[190,258],[190,190]]},                         /* the square across, then straight up to the slide */
+  {w:8,p:[[120,374],[145,374]]},                                   /* across to the pool deck */
+  {w:8,p:[[120,374],[90,374]]},                                    /* across to the sandpit */
   {w:8,p:[[120,570],[94,570]]},                                    /* to the washing line */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
@@ -74,8 +74,7 @@ let gdMaskC=null;
 function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Array(MW*MH);
   const put=(x,y)=>{if(x>=0&&y>=0&&x<MW&&y<MH)m[y*MW+x]=1;};
   GD_PATHS.forEach(P=>{const p=P.p,h=P.w/2,pts=[];
-    if(p.length===2)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[0][0]+(p[1][0]-p[0][0])*t,p[0][1]+(p[1][1]-p[0][1])*t]);}
-    else for(let k=0;k<=200;k++){const t=k/200,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;pts.push([a*p[0][0]+b*p[1][0]+c*p[2][0]+d*p[3][0],a*p[0][1]+b*p[1][1]+c*p[2][1]+d*p[3][1]]);}
+    for(let n=0;n+1<p.length;n++)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[n][0]+(p[n+1][0]-p[n][0])*t,p[n][1]+(p[n+1][1]-p[n][1])*t]);}
     pts.forEach(([px,py])=>{for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}});});
   {const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
   {const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
