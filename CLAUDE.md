@@ -128,7 +128,9 @@ login: Supabase. Email: Resend.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
-  picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Journey "move things".
+  picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
+  Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
+  Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
   visitors see the same. Row `gardens/<uid>/x/lawn`. No mower.

@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 00:05: Weggeräumtes finden, Drag & Drop, Sounds (live, Sisi: "live")
+- Wegräumen: Sticker fliegt im Bogen in „+ Add“, der hüpft; „Stored“-Sticker unter „+ Add“ und in der Leiste holen es zurück.
+- Deko ziehen und loslassen; neue Klänge lift/drop/stow (vorher war `Sfx.pop` gar nicht da, Wegräumen war stumm), Vibration beim Absetzen.
+- Verschiebe-Leiste im Papier-Stil der „+ Add“-Karte. Sisi: überall Sticker-Stil, immer ästhetisch.
+
 ## 14 Dec 2026, 23:55: Garten kompakter (nicht live, wartet auf Sisi)
 - Sisi: "zu weitläufig", gewählt: "Abstände kleiner machen". Hecke bis Steg 116 statt 180 Reihen, Wäscheleine 500, Laternen 470/502/534; Teich, Grill, Eimer, Steg und die ganze Farm 64 Reihen höher (WORLD_H 1046). Reihenfolge und Dinge gleich.
 - Gespeicherte Positionen (verschobene Deko `pl`, wilde Flecken `w`) ohne `ly:1` laufen einmal durch `lay2`; bridge speichert `ly` mit.
