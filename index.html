@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13844],["10-car.js",14116],["10-toys.js",14256],["10-zoo.js",14435],["10-whimsy.js",14831],["10-veg.js",15187],["10-travel.js",16084],["10-flora.js",16161],["10-lawn.js",16266],["03-barn.js",16412],["10-folk.js",16607],["10-town.js",16648],["10-cave.js",16761],["10-arcade.js",16959],["10-crush.js",17180],["10-twofold.js",17384],["10-claw.js",17700],["10-booth.js",17885],["10-coop.js",18032],["10-egg.js",18473],["11-sfx.js",18585],["12-compost-chat.js",18839],["12-safety.js",19001],["12-pinboard.js",19095],["12-records.js",19174],["12-polish.js",19218],["12-juice.js",19399],["12-portal.js",19590],["12-first.js",19679],["13-loop.js",19797]],"gl":3,"b":22787};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13854],["10-car.js",14126],["10-toys.js",14266],["10-zoo.js",14445],["10-whimsy.js",14841],["10-veg.js",15197],["10-travel.js",16094],["10-flora.js",16171],["10-lawn.js",16276],["03-barn.js",16422],["10-folk.js",16617],["10-town.js",16658],["10-cave.js",16771],["10-arcade.js",16969],["10-crush.js",17190],["10-twofold.js",17394],["10-claw.js",17710],["10-booth.js",17895],["10-coop.js",18042],["10-egg.js",18483],["11-sfx.js",18595],["12-compost-chat.js",18849],["12-safety.js",19011],["12-pinboard.js",19105],["12-records.js",19184],["12-polish.js",19228],["12-juice.js",19409],["12-portal.js",19600],["12-first.js",19689],["13-loop.js",19807]],"gl":3,"b":22796};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797288108',
+      release: 'garden@1797288211',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288108'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288211'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -821,7 +821,7 @@
 .chead{display:flex;justify-content:space-between;align-items:center;height:22px;font-size:13px;color:#9f9ca2}
 .chead .shg{margin:0}
 .cpan{position:relative;width:300px;height:360px;border:2px solid var(--ink);overflow:hidden}
-.cpan>canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
+.cpan>canvas{position:absolute;left:0;top:0;width:100%!important;height:100%!important;image-rendering:pixelated}
 .cfoot{height:40px;display:flex;align-items:center;justify-content:center;padding:0 30px}
 .cfoot .shnote{margin:0;font-size:12px;line-height:1.2;text-align:center}
 .shg{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#9f9ca2}
@@ -830,42 +830,41 @@
 .curl:active{transform:translate(1px,1px)}
 /* one thing on the panel: picture and its tag */
 .shi{position:absolute;left:0;right:0}
-.shi .cart-pic{position:absolute;width:calc(var(--q)*32);height:calc(var(--q)*26);image-rendering:pixelated}
-.shi.wide .cart-pic{width:calc(var(--q)*64);height:calc(var(--q)*36)}
+.shi .cart-pic{position:absolute;cursor:pointer;width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
+.shi.wide .cart-pic{width:calc(var(--q)*69);height:calc(var(--q)*41)}
 .shi.hi{top:0;height:50%}.shi.lo{bottom:0;height:50%}.shi.solo{top:0;bottom:0}
-.shi.hi .cart-pic{right:2%;bottom:0}
-.shi.lo .cart-pic{left:2%;top:4%}
+.shi.hi .cart-pic{right:5%;top:8%}
+.shi.lo .cart-pic{left:5%;bottom:8%}
 .shi.solo .cart-pic{left:0;right:0;margin:0 auto;top:22%}
 .ctag{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:52%;z-index:1}
-.shi.hi .ctag{left:5%;top:6%}
-.shi.lo .ctag{right:5%;bottom:8%;align-items:flex-end}
+.shi.hi .ctag{left:5%;top:12%}
+.shi.lo .ctag{right:7%;bottom:8%;align-items:flex-end}
 .shi.solo .ctag{left:0;right:0;margin:0 auto;bottom:8%;max-width:none;width:max-content;align-items:center}
-.ctag .n{background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.3);padding:3px 7px;font-size:14px;line-height:16px;color:var(--ink)}
-.shc{font-size:12px;line-height:14px;background:var(--paper);border:2px solid var(--ink);padding:1px 5px;color:#4f9e43}
-.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:15px;line-height:16px;font-weight:600;padding:3px 3px 3px 8px;background:#4f9e43;color:#fffdf7;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.3);cursor:pointer;
-  clip-path:polygon(0 2px,2px 2px,2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px))}
-.shb .cart{display:inline-block;width:22px;height:20px;background:var(--cat-cart) center/15px 14px no-repeat,#ffd23f;border-left:2px solid var(--ink);margin:-3px -3px -3px 2px}
+.ctag .n{font-size:15px;line-height:18px;color:var(--ink);text-shadow:1px 1px 0 rgba(255,253,247,.6)}
+.shc{font-size:12px;line-height:14px;color:var(--ink);opacity:.7}
+.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;line-height:18px;font-weight:600;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 .shb:active{transform:translate(1px,1px)}
-.shb.poor{background:#cfd6da;color:#9f9ca2}.shb.poor .cart{background-color:#eef3f2;opacity:.6}
-.shb:disabled{background:var(--paper);color:#4f9e43;padding:3px 8px;cursor:default}
+.shb.poor{color:var(--ink);opacity:.45}
+.shb:disabled{color:var(--ink);opacity:.7;cursor:default}
+.shi.have .cart-pic{cursor:default}
 /* purchase confirmation */
 .cconf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,36,48,.35);z-index:3}
 .ccard{background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(42,36,48,.35);padding:12px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:220px;max-width:calc(100% - 24px)}
 .ccth{align-self:stretch;font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#9f9ca2}
-.ccard .cart-pic{width:96px;height:78px;image-rendering:pixelated}.ccard .cart-pic.wide{width:192px;height:108px}
+.ccard .cart-pic{width:111px;height:93px;image-rendering:pixelated}.ccard .cart-pic.wide{width:207px;height:123px}
 .cctq{font-size:18px;line-height:22px;text-align:center}
 .cctp{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600}
 .ccrow{display:flex;gap:10px;margin-top:4px}
 .ccok,.ccno{font:inherit;font-size:15px;line-height:18px;padding:8px 18px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.3);cursor:pointer}
 .ccok{background:#4f9e43;color:#fffdf7}.ccno{background:var(--paper);color:var(--ink)}
 .ccok:active,.ccno:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(42,36,48,.3)}
-.ccov{position:absolute;left:4%;bottom:2%;display:flex}
-.ccov canvas{width:calc(var(--q)*32);height:calc(var(--q)*26);image-rendering:pixelated}
+.ccov{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;padding:0 4%}
+.ccov canvas{width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
 .ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:#fffdf7;text-shadow:3px 3px 0 #2a2430}
 .csub{position:absolute;left:0;right:0;top:calc(6% + 70px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:#ffd23f;text-shadow:2px 2px 0 #2a2430}
-.ctoc{position:absolute;left:14%;right:14%;top:calc(6% + 96px);display:flex;flex-direction:column;gap:4px}
-.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:15px;line-height:18px;padding:3px 8px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.3);cursor:pointer}
-.ctoc button span:last-child{color:#9f9ca2}
+.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 92px);display:flex;flex-direction:column;gap:2px}
+.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:#fffdf7;text-shadow:2px 2px 0 #2a2430;cursor:pointer}
+.ctoc button span:last-child{color:#ffd23f}
 .ctoc button:active{transform:translate(1px,1px)}
 
 /* friend book */
@@ -16086,7 +16085,7 @@ let catSwiped=false;   /* a swipe that ends outside the book is no tap on the ba
 /* buying takes two taps: the first one asks ("Buy 60?"), the second one buys (Sisi, 2 Dec 2026). A tap anywhere else in the
    shop, closing it, or four seconds without a second tap and the button is back to its price. */
 let shopArm=null,shopArmT=0;
-function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p+'<i class="cart"></i>';b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
+function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
 function disarmBuy(){if(!shopArm)return;clearTimeout(shopArmT);const {b,it}=shopArm;shopArm=null;if(b.isConnected){b.classList.remove('sure');shopPrice(b,it);}}
 function armBuy(b,it){disarmBuy();shopArm={b,it};b.classList.add('sure');b.innerHTML='Buy <i class="ci"></i>'+it.p+'?<i class="cart"></i>';
   b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins? Tap again to buy');shopArmT=setTimeout(disarmBuy,4000);}
@@ -16110,7 +16109,7 @@ function catBuild(){
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
 /* one pixel size per page: the panel is drawn at the same size as the things on it (q CSS px per art pixel) */
 function catSmall(){return innerWidth<356;}
-function catQ(pg){return catSmall()?3:pg.items&&pg.items.some(x=>x.id==='car')?4:5;}
+function catQ(pg){return pg.cover?(catSmall()?2:3):catSmall()?2:pg.items&&pg.items.some(x=>x.id==='car')?3:4;}
 function catBg(pg){
   /* the panel: two colours split by a stepped diagonal, a few white sparkles */
   const q=catQ(pg),W=Math.round((catSmall()?198:300)/q),H=Math.round((catSmall()?240:360)/q);
@@ -16123,10 +16122,20 @@ function catBg(pg){
   c.globalAlpha=1;
   return pxCanvas(cv);
 }
+/* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
+function catSticker(pv){
+  const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
+  const a=src.getContext('2d').getImageData(0,0,w,h).data,on=new Uint8Array((w+P*2+1)*(h+P*2+1)),W=w+P*2+1;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>60)on[(j+P)*W+i+P]=1;
+  const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
+  const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
+  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);x.drawImage(src,P,P);
+  const o=pxCanvas(c);o.className='cart-pic';return o;
+}
 function catSlot(w,it,side){
   const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');
   d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':'');
-  const pv=shopPreview(it);pv.className='cart-pic';
+  const pv=catSticker(shopPreview(it));
   const tag=document.createElement('div');tag.className='ctag';
   const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?it.n+' ('+w.bait+' left)':it.n;
   const b=document.createElement('button');b.type='button';b.className='shb';
@@ -16136,7 +16145,7 @@ function catSlot(w,it,side){
       catAsk(it);try{Sfx.click();}catch(e){}};}
   tag.append(nm);
   if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+' of '+mx;tag.append(tg);}
-  tag.append(b);d.append(pv,tag);return d;
+  tag.append(b);d.append(pv,tag);if(!have)pv.onclick=()=>b.click();return d;
 }
 function catCurl(dir){
   const b=document.createElement('button');b.type='button';b.className='curl '+dir;b.setAttribute('aria-label',dir==='next'?'Next page':'Previous page');
@@ -16160,7 +16169,7 @@ function renderShop(){
       CAT_GRPS.forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
         const a=document.createElement('span');a.textContent=grp;const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
-      ['bench'].forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(shopPreview(it));});
+      ['bench','gnome'].forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
     }else{
       const g=document.createElement('span');g.className='shg';g.textContent=pg.grp;const n=document.createElement('span');n.textContent=i;head.append(g,n);
@@ -16188,7 +16197,7 @@ function catAsk(it){
   catNo();const cat=shopM.querySelector('.cat'),d=document.createElement('div');d.className='cconf';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Purchase confirmation');
   const card=document.createElement('div');card.className='ccard';
   const h=document.createElement('div');h.className='ccth';h.textContent='Buy this?';
-  const pic=shopPreview(it);pic.className='cart-pic'+(it.id==='car'?' wide':'');
+  const pic=catSticker(shopPreview(it));if(it.id==='car')pic.classList.add('wide');
   const q=document.createElement('div');q.className='cctq';q.append(document.createTextNode(it.n));
   const pr=document.createElement('div');pr.className='cctp';pr.innerHTML='<i class="ci"></i>';pr.append(document.createTextNode(String(it.p)));
   const row=document.createElement('div');row.className='ccrow';
@@ -22782,7 +22791,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797288108"></script>
+<script src="config.js?v=1797288211"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22950,7 +22959,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 23:41';
+  const BUILD = '14.12. 23:43';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23797,7 +23806,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:41';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:43';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

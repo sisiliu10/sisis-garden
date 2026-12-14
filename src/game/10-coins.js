@@ -272,7 +272,7 @@ let catSwiped=false;   /* a swipe that ends outside the book is no tap on the ba
 /* buying takes two taps: the first one asks ("Buy 60?"), the second one buys (Sisi, 2 Dec 2026). A tap anywhere else in the
    shop, closing it, or four seconds without a second tap and the button is back to its price. */
 let shopArm=null,shopArmT=0;
-function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p+'<i class="cart"></i>';b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
+function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
 function disarmBuy(){if(!shopArm)return;clearTimeout(shopArmT);const {b,it}=shopArm;shopArm=null;if(b.isConnected){b.classList.remove('sure');shopPrice(b,it);}}
 function armBuy(b,it){disarmBuy();shopArm={b,it};b.classList.add('sure');b.innerHTML='Buy <i class="ci"></i>'+it.p+'?<i class="cart"></i>';
   b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins? Tap again to buy');shopArmT=setTimeout(disarmBuy,4000);}
@@ -296,7 +296,7 @@ function catBuild(){
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
 /* one pixel size per page: the panel is drawn at the same size as the things on it (q CSS px per art pixel) */
 function catSmall(){return innerWidth<356;}
-function catQ(pg){return catSmall()?3:pg.items&&pg.items.some(x=>x.id==='car')?4:5;}
+function catQ(pg){return pg.cover?(catSmall()?2:3):catSmall()?2:pg.items&&pg.items.some(x=>x.id==='car')?3:4;}
 function catBg(pg){
   /* the panel: two colours split by a stepped diagonal, a few white sparkles */
   const q=catQ(pg),W=Math.round((catSmall()?198:300)/q),H=Math.round((catSmall()?240:360)/q);
@@ -309,10 +309,20 @@ function catBg(pg){
   c.globalAlpha=1;
   return pxCanvas(cv);
 }
+/* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
+function catSticker(pv){
+  const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
+  const a=src.getContext('2d').getImageData(0,0,w,h).data,on=new Uint8Array((w+P*2+1)*(h+P*2+1)),W=w+P*2+1;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>60)on[(j+P)*W+i+P]=1;
+  const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
+  const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
+  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);x.drawImage(src,P,P);
+  const o=pxCanvas(c);o.className='cart-pic';return o;
+}
 function catSlot(w,it,side){
   const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');
   d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':'');
-  const pv=shopPreview(it);pv.className='cart-pic';
+  const pv=catSticker(shopPreview(it));
   const tag=document.createElement('div');tag.className='ctag';
   const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?it.n+' ('+w.bait+' left)':it.n;
   const b=document.createElement('button');b.type='button';b.className='shb';
@@ -322,7 +332,7 @@ function catSlot(w,it,side){
       catAsk(it);try{Sfx.click();}catch(e){}};}
   tag.append(nm);
   if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+' of '+mx;tag.append(tg);}
-  tag.append(b);d.append(pv,tag);return d;
+  tag.append(b);d.append(pv,tag);if(!have)pv.onclick=()=>b.click();return d;
 }
 function catCurl(dir){
   const b=document.createElement('button');b.type='button';b.className='curl '+dir;b.setAttribute('aria-label',dir==='next'?'Next page':'Previous page');
@@ -346,7 +356,7 @@ function renderShop(){
       CAT_GRPS.forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
         const a=document.createElement('span');a.textContent=grp;const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
-      ['bench'].forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(shopPreview(it));});
+      ['bench','gnome'].forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
     }else{
       const g=document.createElement('span');g.className='shg';g.textContent=pg.grp;const n=document.createElement('span');n.textContent=i;head.append(g,n);
@@ -374,7 +384,7 @@ function catAsk(it){
   catNo();const cat=shopM.querySelector('.cat'),d=document.createElement('div');d.className='cconf';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Purchase confirmation');
   const card=document.createElement('div');card.className='ccard';
   const h=document.createElement('div');h.className='ccth';h.textContent='Buy this?';
-  const pic=shopPreview(it);pic.className='cart-pic'+(it.id==='car'?' wide':'');
+  const pic=catSticker(shopPreview(it));if(it.id==='car')pic.classList.add('wide');
   const q=document.createElement('div');q.className='cctq';q.append(document.createTextNode(it.n));
   const pr=document.createElement('div');pr.className='cctp';pr.innerHTML='<i class="ci"></i>';pr.append(document.createTextNode(String(it.p)));
   const row=document.createElement('div');row.className='ccrow';
