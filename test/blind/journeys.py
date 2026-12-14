@@ -669,7 +669,7 @@ def fishing(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         pg.evaluate("()=>window.__toLower()"); pg.wait_for_timeout(1500)   # players walk down; the test jumps
-        c.point(*tuple(pg.evaluate("()=>window.__garden(150,662)")))
+        c.point(*tuple(pg.evaluate("()=>window.__garden(150,598)")))
         bit = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__fishPh()") == "bite", 20000)
         chk("walk onto the dock, cast, and a fish bites", bit)
         if not bit: return
@@ -2498,7 +2498,7 @@ def barn_tools(pw, chk, device):
         pg.evaluate("()=>{window.__toolGive('saw')}")
         chk("the chainsaw cuts 3 logs of firewood, once a day", pg.evaluate("()=>window.__sawCut()") == 3 and pg.evaluate("()=>window.__sawCut()") == 3)
         pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
-        chk("the barn door leads back to the farm", pg.evaluate("()=>window.__sceneNow()") == "garden" and pg.evaluate("()=>window.__vegAv().y") > 780)
+        chk("the barn door leads back to the farm", pg.evaluate("()=>window.__sceneNow()") == "garden" and pg.evaluate("()=>window.__vegAv().y") > 716)
         # the sickle: one tap on a ripe plot harvests every ripe plot of that bed
         pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'radish',3e5);window.__vegPut(1,'radish',3e5);window.__vegPut(4,'radish',3e5)}"); pg.wait_for_timeout(500)
         c.point(*pg.evaluate("()=>window.__vegSpot(0)")); pg.wait_for_timeout(900)
