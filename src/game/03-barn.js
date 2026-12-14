@@ -1,7 +1,7 @@
 /* ================= inside the barn: the tool wall (Sisi, 14 Dec 2026) =================
    "When you go into the barn you have tools at hand: shovel, sickle, etc. You have to buy them." Through the barn's big door
    on the farm (farmBarn in 10-veg.js) into a room of its own (hroom 6, same size as the cottage's rooms). On the back wall a
-   shadow board: every tool has its painted outline and a price tag until you buy it, then it hangs there in colour. The
+   shadow board: every tool has its painted outline until you buy it, then it hangs there in colour; no price tags (Sisi, 14 Dec 2026: "ultra ugly"), the price is in the tool's card. The
    wheelbarrow stands on the floor. Each tool helps (Sisi chose "each one helps", prices rising 30 to 200):
      sickle 30   a ripe plot: the whole bed is harvested at once
      rake 45     a wild patch: every patch on the lawn is pulled at once
@@ -110,7 +110,7 @@ function renderBarn(t){
   R(32,4,148,48,'#3b2a22');R(33,5,146,46,'#dab78c');for(let y=9;y<50;y+=5)for(let x=37;x<178;x+=5)R(x,y,1,1,'#c99b5c');
   BN_WALL.forEach((id,i)=>{const x=BN_SLOT(i)+12,small=id==='can'||id==='shears',y=small?16:9;
     R(x-1,y-3,2,2,'#6b4430');   /* the peg */
-    if(bnHas(id))bnDrawTool(id,x,y,null);else{bnDrawTool(id,x,y,'#b5aa93');bnTag(x,42,bnTool(id).p);}});
+    if(bnHas(id))bnDrawTool(id,x,y,null);else bnDrawTool(id,x,y,'#b5aa93');});
   /* workbench in front of the board */
   R(30,54,152,4,'#3b2a22');R(31,54,150,3,'#c99b5c');R(31,54,150,1,'#dfa868');R(34,58,4,22,'#6b4430');R(174,58,4,22,'#6b4430');R(34,70,144,2,'#6b4430');
   R(152,50,8,4,'#6f9474');R(153,49,6,1,'#9f9ca2');R(48,51,10,3,'#f6ead2');R(49,50,8,1,'#fffdf7');   /* a vise, a note */
@@ -120,13 +120,13 @@ function renderBarn(t){
   const bale=(x,y)=>{R(x,y,18,12,'#3b2a22');R(x+1,y+1,16,10,'#f2d16b');R(x+1,y+1,16,1,'#f6ead2');R(x+5,y+1,1,10,'#c99b5c');R(x+12,y+1,1,10,'#c99b5c');R(x+2,y+5,14,1,'#dab78c');};
   bale(176,136);bale(193,136);bale(184,124);bale(193,112);bale(176,148);bale(193,148);
   /* the wheelbarrow on the floor, or its chalk outline and tag */
-  if(bnHas('barrow'))bnDrawTool('barrow',BN_BAR.x,BN_BAR.y,null);else{bnDrawTool('barrow',BN_BAR.x,BN_BAR.y,'#c99b5c');bnTag(BN_BAR.x,BN_BAR.y-8,bnTool('barrow').p);}
+  if(bnHas('barrow'))bnDrawTool('barrow',BN_BAR.x,BN_BAR.y,null);else bnDrawTool('barrow',BN_BAR.x,BN_BAR.y,'#c99b5c');
   /* the chopping block with a log, the chainsaw on it or its outline and tag */
   {const {x,y}=BN_BLOCK,cut=!visiting&&wallet().cut===today();X.globalAlpha=.25;ell(x,y+1,11,2,'#1e3a1e');X.globalAlpha=1;
     R(x-10,y-8,20,9,'#3b2a22');R(x-9,y-7,18,7,'#8a5a36');ell(x,y-8,10,3,'#3b2a22');ell(x,y-8,9,2,'#dfa868');ell(x,y-8,5,1,'#cf9670');R(x,y-8,1,1,'#a06c48');
     if(!cut){R(x+12,y-6,12,6,'#3b2a22');R(x+13,y-5,10,4,'#8a5a36');R(x+22,y-5,2,4,'#dfa868');R(x+23,y-4,1,2,'#cf9670');}   /* today's log, waiting */
     else{for(const [a,b2] of [[x+12,y-4],[x+18,y-4],[x+15,y-8]]){R(a,b2,6,5,'#3b2a22');R(a+1,b2+1,4,3,'#dfa868');R(a+2,b2+2,2,1,'#cf9670');}}
-    if(bnHas('saw'))bnDrawTool('saw',x-2,y-22,null);else{bnDrawTool('saw',x-2,y-22,'#c99b5c');bnTag(x,y-31,bnTool('saw').p);}}
+    if(bnHas('saw'))bnDrawTool('saw',x-2,y-22,null);else bnDrawTool('saw',x-2,y-22,'#c99b5c');}
   /* the door: a gap of daylight at the bottom */
   R(RW/2-12,RH-2,24,6,mix('#b8e0a8','#2f5a4a',nt));R(RW/2-14,RH-3,2,7,'#3b2a22');R(RW/2+12,RH-3,2,7,'#3b2a22');
   const myLook=me().look,blink=(t%4)<.12,rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,list=[];
