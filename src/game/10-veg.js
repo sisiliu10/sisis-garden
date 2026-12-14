@@ -137,6 +137,27 @@ function farmTap(x,y){
   return false;
 }
 const FARM_SIGNS=[[141,220],[142,782]];
+/* the two farm signs stand in the garden's depth order, not in the baked ground (Sisi, 14 Dec 2026: the alpaca stood on
+   the one by the fountain); their posts block like the mailbox's */
+function farmSignDraw(x,y){
+    R(x-2,y-14,4,15,'#6e4632');R(x-1,y-12,2,12,'#a06c48');
+    R(x-9,y-20,19,14,'#2a2430');R(x-8,y-19,17,12,'#dab78c');
+    R(x-8,y-19,17,1,'#f6ead2');R(x-8,y-8,17,1,'#a06c48');
+    if(y<700){
+      // Native-size sign icon so the carrot stays legible at the smallest phone scale.
+      R(x-1,y-18,2,4,'#2f7a3a');R(x-3,y-17,2,2,'#4f9e43');R(x+1,y-17,2,2,'#4f9e43');
+      for(let j=0;j<3;j++){
+        R(x-3+j,y-15+2*j,7-2*j,2,'#8a5a36');
+        R(x-2+j,y-15+2*j,5-2*j,2,'#f2a03a');
+      }
+      R(x-2,y-15,2,1,'#ffd23f');
+    }
+    else {R(x-4,y-13,9,5,'#fffdf7');R(x-1,y-11,3,3,'#6e4632');
+      for(let j=0;j<5;j++)R(x-1-j,y-17+j,3+j*2,1,'#d9483b');}
+}
+function farmSignBlocked(x,y){return FARM_SIGNS.some(([sx,sy])=>Math.abs(x-sx)<4&&y>sy-3&&y<sy+2);}
+/* where the alpaca may not stand: its body (about 21 px wide, 31 tall) would cover a sign */
+function farmSignNear(x,y){return FARM_SIGNS.some(([sx,sy])=>Math.abs(x-sx)<24&&y>sy-24&&y<sy+36);}
 const VPATCH=VZONE;
 const vgNow=()=>Date.now()+(window.__vgSkip||0);   // the tests can move the clock on
 function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
@@ -248,22 +269,6 @@ function farmLandscape(win){
   farmTree(34,738,18,false,{fruit:6});
   for(const [x,y] of [[22,734],[38,744],[35,729],[47,734]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
-  }
-  for(const [x,y] of FARM_SIGNS){
-    R(x-2,y-14,4,15,'#6e4632');R(x-1,y-12,2,12,'#a06c48');
-    R(x-9,y-20,19,14,'#2a2430');R(x-8,y-19,17,12,'#dab78c');
-    R(x-8,y-19,17,1,'#f6ead2');R(x-8,y-8,17,1,'#a06c48');
-    if(y<700){
-      // Native-size sign icon so the carrot stays legible at the smallest phone scale.
-      R(x-1,y-18,2,4,'#2f7a3a');R(x-3,y-17,2,2,'#4f9e43');R(x+1,y-17,2,2,'#4f9e43');
-      for(let j=0;j<3;j++){
-        R(x-3+j,y-15+2*j,7-2*j,2,'#8a5a36');
-        R(x-2+j,y-15+2*j,5-2*j,2,'#f2a03a');
-      }
-      R(x-2,y-15,2,1,'#ffd23f');
-    }
-    else {R(x-4,y-13,9,5,'#fffdf7');R(x-1,y-11,3,3,'#6e4632');
-      for(let j=0;j<5;j++)R(x-1-j,y-17+j,3+j*2,1,'#d9483b');}
   }
 }
 function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass nibbling at the long edges (Sisi's reference) */
@@ -455,7 +460,7 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   /* no number on it (Sisi, 13 Dec 2026: "sieht nicht schön aus"): the heap shows what's inside, the crate's card counts */
   if(winterOn())vgSnow(x-12,y-10,24,true);
 }
-function vegItems(t){const here=vgHere(),L=[{y:781,d:()=>{
+function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>{
     X.save();X.translate(186,781);X.scale(1.33,1.33);X.translate(-HC,-HB);drawCottage(t);X.restore();
     for(let i=0;i<3;i++){
       const phase=(t*.36+i/3)%1;
