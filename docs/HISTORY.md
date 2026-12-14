@@ -323,3 +323,5 @@ From 13 Dec 2026 a notice board by the path below the hedge (`10-orders.js`, `OR
 from Marta, Otto, Pia, Leon (same for everyone, from the date), paid more than the crate, +25 for all three; delivered
 bits in the veg row (`o: {d, f}`). Seeds an order needed had a "For Otto" tag, the crate kept order pieces back, a
 harvest said who it was for. Sisi saw it on her phone and wanted it "komplett raus"; all of it went, the crate sells everything.
+
+- 14 Dec 2026, 11:40 to 23:30: the garden on a phone used the plain fit (Sisi then: "a bit closer"); at night she asked for more garden and less empty space, so it is one step further out again (as on 13 Dec 22:00, with the 1.25 CSS px floor).

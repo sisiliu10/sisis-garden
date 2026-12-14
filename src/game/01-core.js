@@ -473,7 +473,8 @@ function resize(){
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
   if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}
-  /* the garden on a phone uses the plain fit again, like the café and the forest (Sisi, 14 Dec 2026: "a bit closer to everything"; the step further out of 13 Dec made everything too small) */
+  /* the garden on a phone is one whole step further out than the plain fit (Sisi, 14 Dec 2026 night: "mehr vom Garten, kompakter, maximal fürs Handy"); never below 1.25 CSS px per game pixel */
+  if(scene==='garden'&&!SB.cafe&&innerWidth<=560&&matchMedia('(pointer:coarse)').matches&&(k-1)/dpr0>=1.25)k--;
   if(compactFarm())k=3;
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;
