@@ -177,7 +177,7 @@ function blocked(x,y){
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
   if(scene==='group') return grpBlocked(x,y);
-  {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
+  {const fx=(x-FOUNT.x)/(FB.rx+2),fy=(y-(FOUNT.y-1))/(FB.ry+1); if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>HC-HW/2-2&&x<HC+HW/2+2&&y<159&&!(x>54&&x<66)) return true;
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
@@ -275,7 +275,7 @@ function gardenDown(e){
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
-  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
+  if(Math.abs(lx-FOUNT.x)<FB.rx+2&&ly>FOUNT.y-40&&ly<FOUNT.y+FB.ry+1){av.target={x:FOUNT.x,y:FOUNT.y+FB.ry+4};return;}
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){

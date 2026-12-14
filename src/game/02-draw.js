@@ -654,17 +654,24 @@ function drawSwimmer(x,y,look,o){
   const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fdcfa');ell(Math.round(x),wl,7,1,'#3f9ad8');
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
+/* the fountain is the garden's centre (Sisi, 14 Dec 2026): a wide low basin, a two-tier column, water falling from both bowls */
+const FB={rx:34,ry:13};
+function drawFountainBase(x,y){ell(x,y+2,FB.rx+2,FB.ry+1,'#5f9a50');ell(x,y+1,FB.rx+1,FB.ry+1,'#8f877b');ell(x,y,FB.rx+1,FB.ry,'#d9d2c6');ell(x,y,FB.rx,FB.ry-1,'#c8c0b3');}
 function drawFountain(t){
   if(winterOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
-  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
-  ell(x,y-2,21,6,'#2f7fc0');ell(x,y-2,20,5,'#4fb3e8');
-  for(let i=0;i<6;i++){const a=(t*.6+i/6)*Math.PI*2;R(Math.round(x+Math.cos(a)*14),Math.round(y-2+Math.sin(a)*3.5),2,1,'#9fdcfa');}
-  R(x-3,y-15,6,13,'#cfc8bc');R(x-3,y-15,2,13,'#e6e0d6');R(x+2,y-15,1,13,'#a9a195');
-  ell(x,y-16,10,3,'#a9a195');ell(x,y-17,10,3,'#e0d9ce');ell(x,y-17,8,2,'#4fb3e8');
-  for(let i=0;i<10;i++){if((i+k)%3!==0){R(x-10,y-15+i,1,1,'#7fd0f5');R(x+10,y-15+i,1,1,'#7fd0f5');}}
-  for(let i=0;i<7;i++){if((i+k)%3!==1)R(x,y-25+i,1,1,'#bfe9ff');}
-  R(x,y-26,1,1,'#ffffff');
+  drawFountainBase(x,y);
+  ell(x,y-1,FB.rx-4,FB.ry-4,'#2f7fc0');ell(x,y-1,FB.rx-5,FB.ry-5,'#4fb3e8');
+  for(let i=0;i<8;i++){const a=(t*.5+i/8)*Math.PI*2;R(Math.round(x+Math.cos(a)*20),Math.round(y-1+Math.sin(a)*5),2,1,'#9fdcfa');}
+  /* column, the lower bowl, a thinner column, the upper bowl */
+  R(x-3,y-16,6,15,'#cfc8bc');R(x-3,y-16,2,15,'#e6e0d6');R(x+2,y-16,1,15,'#a9a195');
+  ell(x,y-17,13,4,'#a9a195');ell(x,y-18,13,4,'#e0d9ce');ell(x,y-18,11,3,'#4fb3e8');
+  R(x-2,y-29,4,11,'#cfc8bc');R(x-2,y-29,1,11,'#e6e0d6');R(x+1,y-29,1,11,'#a9a195');
+  ell(x,y-29,7,2,'#a9a195');ell(x,y-30,7,2,'#e0d9ce');ell(x,y-30,5,1,'#4fb3e8');
+  for(let i=0;i<12;i++){if((i+k)%3!==0){R(x-13,y-16+i,1,1,'#7fd0f5');R(x+13,y-16+i,1,1,'#7fd0f5');}}
+  for(let i=0;i<11;i++){if((i+k)%3!==1){R(x-7,y-29+i,1,1,'#7fd0f5');R(x+7,y-29+i,1,1,'#7fd0f5');}}
+  for(let i=0;i<7;i++){if((i+k)%3!==2)R(x,y-38+i,1,1,'#bfe9ff');}
+  R(x,y-39,1,1,'#ffffff');
 }
 
 /* the fountain in December (team, 13 Dec 2026; Vera on 12 Dec: it still splashed open water above the frozen pool):
@@ -672,12 +679,12 @@ function drawFountain(t){
    a fringe of icicles under the bowl where the water used to drip, one glint at a time on the ice */
 function drawFountainIce(t){
   const x=FOUNT.x,y=FOUNT.y;
-  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
-  ell(x,y-2,21,6,'#6fa6e3');ell(x,y-1,20,5,'#9fc4ef');ell(x+1,y,16,3,'#a9cbf0');   // ice: the far rim's shadow on top, lighter where the light falls
+  drawFountainBase(x,y);
+  ell(x,y-1,FB.rx-4,FB.ry-4,'#6fa6e3');ell(x,y,FB.rx-5,FB.ry-5,'#9fc4ef');ell(x+1,y+1,FB.rx-10,FB.ry-8,'#a9cbf0');   // ice: the far rim's shadow on top, lighter where the light falls
   [[-15,0,4],[-12,0,2],[9,2,4],[12,2,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x+a+i,y+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});   // sheen streaks
   // snow along the far half of the rim: a broken lip that follows the ellipse, lit on the left
-  for(let dx=-23;dx<=23;dx++){const o=dx+23;if((o>=9&&o<=12)||(o>=30&&o<=32)||(o>=40&&o<=41))continue;
-    const ry=Math.round(y-1-8*Math.sqrt(Math.max(0,1-(dx*dx)/(24*24)))),hh=(o<6||(o>=17&&o<=25))?2:1;
+  for(let dx=-FB.rx+1;dx<=FB.rx-1;dx++){const o=dx+FB.rx-1;if((o>=12&&o<=16)||(o>=40&&o<=43)||(o>=55&&o<=57))continue;
+    const ry=Math.round(y-(FB.ry-1)*Math.sqrt(Math.max(0,1-(dx*dx)/(FB.rx*FB.rx)))),hh=(o<6||(o>=17&&o<=25))?2:1;
     R(x+dx,ry,1,hh,SNW.b);if(dx<-6)R(x+dx,ry,1,1,SNW.hi);R(x+dx,ry+hh,1,1,SNW.lo);}
   // the column and the bowl
   R(x-3,y-15,6,13,'#cfc8bc');R(x-3,y-15,2,13,'#e6e0d6');R(x+2,y-15,1,13,'#a9a195');

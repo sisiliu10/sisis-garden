@@ -3425,17 +3425,24 @@ function drawSwimmer(x,y,look,o){
   const k=Math.floor(o.t*4)%2;ell(Math.round(x),wl,9+k,2,'#9fc4ef');ell(Math.round(x),wl,7,1,'#4b9bd6');
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
+/* the fountain is the garden's centre (Sisi, 14 Dec 2026): a wide low basin, a two-tier column, water falling from both bowls */
+const FB={rx:34,ry:13};
+function drawFountainBase(x,y){ell(x,y+2,FB.rx+2,FB.ry+1,'#5f9a50');ell(x,y+1,FB.rx+1,FB.ry+1,'#9f9ca2');ell(x,y,FB.rx+1,FB.ry,'#cfd6da');ell(x,y,FB.rx,FB.ry-1,'#b5aa93');}
 function drawFountain(t){
   if(winterOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
-  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#9f9ca2');ell(x,y-1,25,9,'#cfd6da');ell(x,y-1,24,8,'#b5aa93');
-  ell(x,y-2,21,6,'#7a90c2');ell(x,y-2,20,5,'#7fb2e8');
-  for(let i=0;i<6;i++){const a=(t*.6+i/6)*Math.PI*2;R(Math.round(x+Math.cos(a)*14),Math.round(y-2+Math.sin(a)*3.5),2,1,'#9fc4ef');}
-  R(x-3,y-15,6,13,'#cfd6da');R(x-3,y-15,2,13,'#f6ead2');R(x+2,y-15,1,13,'#9f9ca2');
-  ell(x,y-16,10,3,'#9f9ca2');ell(x,y-17,10,3,'#f6ead2');ell(x,y-17,8,2,'#7fb2e8');
-  for(let i=0;i<10;i++){if((i+k)%3!==0){R(x-10,y-15+i,1,1,'#9fc4ef');R(x+10,y-15+i,1,1,'#9fc4ef');}}
-  for(let i=0;i<7;i++){if((i+k)%3!==1)R(x,y-25+i,1,1,'#cfd6da');}
-  R(x,y-26,1,1,'#ffffff');
+  drawFountainBase(x,y);
+  ell(x,y-1,FB.rx-4,FB.ry-4,'#7a90c2');ell(x,y-1,FB.rx-5,FB.ry-5,'#7fb2e8');
+  for(let i=0;i<8;i++){const a=(t*.5+i/8)*Math.PI*2;R(Math.round(x+Math.cos(a)*20),Math.round(y-1+Math.sin(a)*5),2,1,'#9fc4ef');}
+  /* column, the lower bowl, a thinner column, the upper bowl */
+  R(x-3,y-16,6,15,'#cfd6da');R(x-3,y-16,2,15,'#f6ead2');R(x+2,y-16,1,15,'#9f9ca2');
+  ell(x,y-17,13,4,'#9f9ca2');ell(x,y-18,13,4,'#f6ead2');ell(x,y-18,11,3,'#7fb2e8');
+  R(x-2,y-29,4,11,'#cfd6da');R(x-2,y-29,1,11,'#f6ead2');R(x+1,y-29,1,11,'#9f9ca2');
+  ell(x,y-29,7,2,'#9f9ca2');ell(x,y-30,7,2,'#f6ead2');ell(x,y-30,5,1,'#7fb2e8');
+  for(let i=0;i<12;i++){if((i+k)%3!==0){R(x-13,y-16+i,1,1,'#9fc4ef');R(x+13,y-16+i,1,1,'#9fc4ef');}}
+  for(let i=0;i<11;i++){if((i+k)%3!==1){R(x-7,y-29+i,1,1,'#9fc4ef');R(x+7,y-29+i,1,1,'#9fc4ef');}}
+  for(let i=0;i<7;i++){if((i+k)%3!==2)R(x,y-38+i,1,1,'#cfd6da');}
+  R(x,y-39,1,1,'#ffffff');
 }
 
 /* the fountain in December (team, 13 Dec 2026; Vera on 12 Dec: it still splashed open water above the frozen pool):
@@ -3443,12 +3450,12 @@ function drawFountain(t){
    a fringe of icicles under the bowl where the water used to drip, one glint at a time on the ice */
 function drawFountainIce(t){
   const x=FOUNT.x,y=FOUNT.y;
-  ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#9f9ca2');ell(x,y-1,25,9,'#cfd6da');ell(x,y-1,24,8,'#b5aa93');
-  ell(x,y-2,21,6,'#6fa6e3');ell(x,y-1,20,5,'#9fc4ef');ell(x+1,y,16,3,'#9fc4ef');   // ice: the far rim's shadow on top, lighter where the light falls
+  drawFountainBase(x,y);
+  ell(x,y-1,FB.rx-4,FB.ry-4,'#6fa6e3');ell(x,y,FB.rx-5,FB.ry-5,'#9fc4ef');ell(x+1,y+1,FB.rx-10,FB.ry-8,'#9fc4ef');   // ice: the far rim's shadow on top, lighter where the light falls
   [[-15,0,4],[-12,0,2],[9,2,4],[12,2,2]].forEach(([a,b,n])=>{for(let i=0;i<n;i++)R(x+a+i,y+b-i,1,1,i===n-1?'#ffffff':'#eef3f2');});   // sheen streaks
   // snow along the far half of the rim: a broken lip that follows the ellipse, lit on the left
-  for(let dx=-23;dx<=23;dx++){const o=dx+23;if((o>=9&&o<=12)||(o>=30&&o<=32)||(o>=40&&o<=41))continue;
-    const ry=Math.round(y-1-8*Math.sqrt(Math.max(0,1-(dx*dx)/(24*24)))),hh=(o<6||(o>=17&&o<=25))?2:1;
+  for(let dx=-FB.rx+1;dx<=FB.rx-1;dx++){const o=dx+FB.rx-1;if((o>=12&&o<=16)||(o>=40&&o<=43)||(o>=55&&o<=57))continue;
+    const ry=Math.round(y-(FB.ry-1)*Math.sqrt(Math.max(0,1-(dx*dx)/(FB.rx*FB.rx)))),hh=(o<6||(o>=17&&o<=25))?2:1;
     R(x+dx,ry,1,hh,SNW.b);if(dx<-6)R(x+dx,ry,1,1,SNW.hi);R(x+dx,ry+hh,1,1,SNW.lo);}
   // the column and the bowl
   R(x-3,y-15,6,13,'#cfd6da');R(x-3,y-15,2,13,'#f6ead2');R(x+2,y-15,1,13,'#9f9ca2');
@@ -9622,7 +9629,7 @@ function canPlace(p,x,y){
     return !skills().some(b=>b!==p&&Math.abs(posOf(b)[0]-x)<BED_W+4&&Math.abs(posOf(b)[1]-y)<BED_H+4);
   }
   if(y<165||y>340||x<-OX+12||x>CW+OX-12) return false;
-  if(Math.hypot((x-FOUNT.x)/34,(y-FOUNT.y)/16)<1) return false;
+  if(Math.hypot((x-FOUNT.x)/(FB.rx+8),(y-FOUNT.y)/(FB.ry+6))<1) return false;
   if(x>POOL.x0-26&&x<BOARD.x1+6&&y>POOL.y0-10&&y<POOL.y1+10) return false;
   if(x>36&&x<96&&y<175) return false;
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+12) return false;   // the mailbox
@@ -11549,7 +11556,7 @@ function blocked(x,y){
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
   if(scene==='group') return grpBlocked(x,y);
-  {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
+  {const fx=(x-FOUNT.x)/(FB.rx+2),fy=(y-(FOUNT.y-1))/(FB.ry+1); if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(x>HC-HW/2-2&&x<HC+HW/2+2&&y<159&&!(x>54&&x<66)) return true;
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
@@ -11647,7 +11654,7 @@ function gardenDown(e){
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
-  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
+  if(Math.abs(lx-FOUNT.x)<FB.rx+2&&ly>FOUNT.y-40&&ly<FOUNT.y+FB.ry+1){av.target={x:FOUNT.x,y:FOUNT.y+FB.ry+4};return;}
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
@@ -17884,7 +17891,7 @@ const flName=k=>KIND_LABEL[k]||k;
 /* ---- where a new plant goes: the free spot in the meadow nearest to you ---- */
 function flFree(x,y,m){
   if(x<FL_ZONE.x0||x>FL_ZONE.x1||y<FL_ZONE.y0||y>FL_ZONE.y1)return false;
-  if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
+  if(Math.hypot((x-FOUNT.x)/(FB.rx+10),(y-FOUNT.y)/(FB.ry+7))<1)return false;
   if(x>36&&x<96&&y<178)return false;   // the cottage's front
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
   if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;
@@ -21372,7 +21379,7 @@ function updateRest(dt,t){
         for(let i=0;i<3;i++)spawn({kind:'pop',x:c.px-6+i*6,y:c.top-2-(i%2)*3,vy:-9-i*2,life:1.1});}}
     if(av.water<=0){av.water=0;av.pourFor=null;waterFx=null;refreshLabels();}
   }
-  sprayT+=dt;if(sprayT>.07&&!winterOn()){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-25,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
+  sprayT+=dt;if(sprayT>.07&&!winterOn()){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-38,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
   petalT+=dt;
   if(petalT>.8){petalT=0;projects().filter(p=>p.kind==='plum'&&stageOf(p)===4&&waterOf(p)>=35).forEach(p=>{const [px,py]=posOf(p),s=scaleOf(p);spawn({kind:'petal',x:px+(Math.random()*16-8)*s,y:py-(18+Math.random()*8)*s,vx:4+Math.random()*4,vy:5,floor:py+6,life:6});});}
   parts.forEach(q=>{
@@ -21757,7 +21764,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797262124"></script>
+<script src="config.js?v=1797262392"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -21925,7 +21932,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 16:28';
+  const BUILD = '14.12. 16:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22772,7 +22779,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 16:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 16:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
