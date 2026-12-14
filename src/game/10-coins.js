@@ -288,7 +288,7 @@ function renderShop(){
     SHOP.filter(s=>s.g===grp).forEach(it=>{
       const cnt=w.own.filter(x=>x===it.id).length,mx=it.max||1,have=!it.use&&cnt>=mx,d=document.createElement('div');d.className='shi'+(have?' have':'');
       if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+'/'+mx;tg.title=cnt+' of '+mx+' in your garden';d.appendChild(tg);}
-      const nm=document.createElement('span');nm.className='n';nm.textContent=it.n;
+      const nm=document.createElement('span');nm.className='n';nm.textContent=it.n.replace(/ (by|along|at|in) the .*$/,'');d.title=it.n;   /* stickers: the short name ("Bench", not "Bench by the pond") */
       const b=document.createElement('button');b.type='button';b.className='shb';
       if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
       else{b.innerHTML='<i class="ci"></i>'+it.p;const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
