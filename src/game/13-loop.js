@@ -141,7 +141,7 @@ function updateRest(dt,t){
   const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
   camT=clamp(camT,0,Math.max(0,TH-H));
   camY+=(camT-camY)*Math.min(1,dt*5);
-  {const cxT=W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
+  {const cxT=compactFarm()?Math.max(0,(CW-W)/2):W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
   active=moving?null:best;
   if(active!==lastActive){
     lastActive=active; if(active)placeDialog(); dlg.classList.toggle('show',!!active);
@@ -300,7 +300,7 @@ function start(){
   if(started) return; started=true;
   document.getElementById('loading').hidden=true;
   if(home) localSave();
-  resize(); refreshChrome();
+  resize(); if(scene==='garden')farmFocus(); refreshChrome();
   if(home&&!home.created) openCreator();
   fnStart(); if(PLAT)PLAT.start();
   requestAnimationFrame(frame); requestAnimationFrame(previewLoop);
