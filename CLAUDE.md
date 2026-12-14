@@ -104,9 +104,11 @@ login: Supabase. Email: Resend.
   price (from the date, -8% per one sold today, down to half). A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
-  Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers on a wooden shelf per row, name and then
+  Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
+  Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
+  word each, no sentences (Sisi: "not so text heavy").
 - Order board (`10-orders.js`): three orders a day from Marta, Otto, Pia, Leon, same for everyone (from the date), paid
   more than the crate, all three give a bonus; a cork board card with notes. Not tied to Ida.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything

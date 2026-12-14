@@ -1908,17 +1908,13 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
    a clock with the growing time, the price on a coin. No box, no window, no frame; every second sticker sits a little lower,
    like stuck on by hand. A locked one is a faded sticker with a padlock and its level. */
 .vegp.wide{width:min(440px,100%)}
-.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0;padding:4px 4px 10px;align-content:start}
+.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 0;padding:4px 4px 10px;align-content:start}
 .vegl.packets>.vglv,.vegl.packets>.vgsw{grid-column:1/-1}
 .vegl.packets>.vgsw{justify-self:center}
 .vegl.packets .vegs{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;padding:0 0 2px;background:none;box-shadow:none;text-align:center}
 .vegl.packets .vgwin{display:flex;align-items:flex-end;justify-content:center;width:100%;height:62px;background:none;box-shadow:none;position:relative}
-/* a little wooden shelf under every row of stickers (Sisi, 14 Dec 2026: "confusing, more structured"): the cells touch, so
-   the planks join into one shelf per row; the stickers stand on it, the words sit under it */
-.vegl.packets .vegs::after{content:'';display:block;order:1;align-self:stretch;height:6px;margin:0 0 6px;background:linear-gradient(#dab78c 0 2px,#c99b5c 2px 4px,#e9dcc4 4px 6px)}
-.vegl.packets .vegs>.vgwin{order:0}.vegl.packets .vegs>:not(.vgwin){order:2}
 .vegl.packets .vgwin canvas{transition:transform .12s}
-.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:0;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .vegl.packets .vgmeta{display:flex;align-items:center;gap:4px;font:600 12px PxNum,'Pixelify Sans',sans-serif;color:#5a5560;line-height:14px}
 .vegl.packets .vegc{display:flex;align-items:center;gap:4px;font:700 14px PxNum,'Pixelify Sans',sans-serif}
 .vegl.packets .vginfo{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
@@ -1950,3 +1946,20 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
 #arrBar .btn{font-size:14px;padding:6px 10px}
 #arrBar .btn:not(.dark){background:#fffdf7;color:#2a2430}
 body.arranging #chatBar,body.arranging .frtip{display:none}
+
+/* how to level up (Sisi, 14 Dec 2026): a short line under the level bar; the HUD level chip; the level card */
+.vglv.hasnx{grid-template-columns:auto 1fr auto auto}
+.vglvnx{filter:grayscale(1);opacity:.6;justify-self:end}
+#lvl.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#fff;gap:5px;cursor:pointer;
+  text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
+#lvl .lvn{word-spacing:4px}
+#lvl .lvb{display:block;width:22px;height:6px;background:#fffdf7;box-shadow:0 0 0 2px #2a2430,2px 2px 0 2px rgba(42,36,48,.35)}
+#lvl .lvb i{display:block;height:100%;background:#8fd17c}
+@media (max-width:560px){#lvl.coinp{font-size:11px;padding:2px}#lvl .lvb{width:18px}}
+.vegl.lvcard{gap:12px}
+.vegl.lvcard>.vglv{margin-bottom:2px}
+.lvway{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:12px;padding:0 8px}
+.lvway b{font-size:15px;line-height:18px;color:var(--ink)}
+.vegl.lvcard~.vegn:empty{display:none}
+.lvway canvas{justify-self:center}
+.lvway.lvnext canvas{filter:grayscale(1);opacity:.6}

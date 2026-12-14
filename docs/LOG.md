@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 10:50: garden level always in view, no shelf, no explanations
+- Sisi: no shelf stripes ("I don't like the Streifen"); levelling up should be clearer and the level visible without the
+  catalogue; then "nicht erklären, nicht so text heavy". Built: the shelf is gone (rows just spaced). HUD chip `#lvl`
+  after the coins: "Level 1" and a tiny bar, outlined like the coins, your own level also when visiting; tapping it opens
+  the level card (`openVegLevel`): level and bar, a carrot sticker "Harvest", a strawberry sticker "Orders", the next seed
+  as a grey sticker "Level 2: Peas". No sentences. In the catalogue the next seed sits as a small grey sticker at the end
+  of the level bar (`vegSticker(k, 1)`, 1 px per pixel). `--quick` ALL PASS.
+
 ## 14 Dec 2026, 10:45: seed catalogue on shelves
 - Sisi: the loose stickers were "a bit confusing, more structured". Each row of stickers now stands on a thin wooden
   shelf (the cells touch, so the planks join; `.vegs::after`), the words sit under it: the name, then time and price on

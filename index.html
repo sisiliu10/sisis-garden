@@ -1926,17 +1926,13 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
    a clock with the growing time, the price on a coin. No box, no window, no frame; every second sticker sits a little lower,
    like stuck on by hand. A locked one is a faded sticker with a padlock and its level. */
 .vegp.wide{width:min(440px,100%)}
-.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0;padding:4px 4px 10px;align-content:start}
+.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 0;padding:4px 4px 10px;align-content:start}
 .vegl.packets>.vglv,.vegl.packets>.vgsw{grid-column:1/-1}
 .vegl.packets>.vgsw{justify-self:center}
 .vegl.packets .vegs{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;padding:0 0 2px;background:none;box-shadow:none;text-align:center}
 .vegl.packets .vgwin{display:flex;align-items:flex-end;justify-content:center;width:100%;height:62px;background:none;box-shadow:none;position:relative}
-/* a little wooden shelf under every row of stickers (Sisi, 14 Dec 2026: "confusing, more structured"): the cells touch, so
-   the planks join into one shelf per row; the stickers stand on it, the words sit under it */
-.vegl.packets .vegs::after{content:'';display:block;order:1;align-self:stretch;height:6px;margin:0 0 6px;background:linear-gradient(#dab78c 0 2px,#c99b5c 2px 4px,#f6ead2 4px 6px)}
-.vegl.packets .vegs>.vgwin{order:0}.vegl.packets .vegs>:not(.vgwin){order:2}
 .vegl.packets .vgwin canvas{transition:transform .12s}
-.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:0;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .vegl.packets .vgmeta{display:flex;align-items:center;gap:4px;font:600 12px PxNum,'Pixelify Sans',sans-serif;color:#4a3830;line-height:14px}
 .vegl.packets .vegc{display:flex;align-items:center;gap:4px;font:700 14px PxNum,'Pixelify Sans',sans-serif}
 .vegl.packets .vginfo{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
@@ -1968,6 +1964,23 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
 #arrBar .btn{font-size:14px;padding:6px 10px}
 #arrBar .btn:not(.dark){background:#fffdf7;color:#2a2430}
 body.arranging #chatBar,body.arranging .frtip{display:none}
+
+/* how to level up (Sisi, 14 Dec 2026): a short line under the level bar; the HUD level chip; the level card */
+.vglv.hasnx{grid-template-columns:auto 1fr auto auto}
+.vglvnx{filter:grayscale(1);opacity:.6;justify-self:end}
+#lvl.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#ffffff;gap:5px;cursor:pointer;
+  text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
+#lvl .lvn{word-spacing:4px}
+#lvl .lvb{display:block;width:22px;height:6px;background:#fffdf7;box-shadow:0 0 0 2px #2a2430,2px 2px 0 2px rgba(42,36,48,.35)}
+#lvl .lvb i{display:block;height:100%;background:#8fd17c}
+@media (max-width:560px){#lvl.coinp{font-size:11px;padding:2px}#lvl .lvb{width:18px}}
+.vegl.lvcard{gap:12px}
+.vegl.lvcard>.vglv{margin-bottom:2px}
+.lvway{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:12px;padding:0 8px}
+.lvway b{font-size:15px;line-height:18px;color:var(--ink)}
+.vegl.lvcard~.vegn:empty{display:none}
+.lvway canvas{justify-self:center}
+.lvway.lvnext canvas{filter:grayscale(1);opacity:.6}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -17369,7 +17382,7 @@ const VEG_STK={
   melon:[["........................","............aa..........","...........abba.........","...........aba..........",".......cddcabaccc.......","......ceffeeefeeec......","....cceeeffeeefeeecd....","...ceefeggffgeefeeefd...","...ceefgggffeeefehhfd...","..dfeegfggeffeeefhhfid..",".cefeggfeeeffehhfhhhifc.",".cefeggfeeeffhhhfhhhifc.",".cefeeefeeeffhhhfhhhifc.",".ceefeeefehhfhhhfhhhifc.",".cefeeefhhhffhhhfhhfifc.",".cefeehfhhhffhhhffffifc.","..dfehhfhhhffhhhifffid..","...chhhfhhhffhffifffc...","...chfihhhffhffifffid...","....cdiffhfifffiffcd....","......cffiifffiffc......",".......ccddcccdcc.......","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#1f5a2e","d":"#10241a","e":"#8fd17c","f":"#3c8a3a","g":"#b8e0a8","h":"#5c9a3c","i":"#2f7a3a"}],
   sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}]
 };
-function vegSticker(k){const st=VEG_STK[k];
+function vegSticker(k,zz){const st=VEG_STK[k];
   const [rows,pal]=st||VEG_ART[k]||[[''],{}],w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
   const x=c.getContext('2d'),art=new Set();rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch])art.add(i+','+y);}));
   // grow the outline by one pixel (all eight neighbours): the art, then the white edge, then a thin paper rim round it
@@ -17377,7 +17390,7 @@ function vegSticker(k){const st=VEG_STK[k];
   const white=grow(art),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
   put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);   // shadow below right, rim, white edge
   rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i+P,y+P,1,1);}}));
-  const z=st?2:3;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+  const z=zz||(st?2:3);c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 /* the plants in the beds (Sisi, 11 Dec 2026, her reference pictures of a lush pixel kitchen garden: "should look more like this"):
    fuller plants in rows, three small ones or two big ones per plot, no ink line round them but the darkest step of their own
    ramp (deep green leaves, dark brown roots and fruit), like the reference. The cards and the crate keep VEG_ART. */
@@ -17647,7 +17660,30 @@ const vgXP=()=>vgHere().x||0;
 function vgLevel(x){x=x===undefined?vgXP():x;let l=1;while(l<VG_LV.length&&x>=VG_LV[l])l++;return l;}
 function vgLvBar(){const x=vgXP(),l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
 const vgOpen=v=>!v.lv||vgLevel()>=v.lv;
-function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);
+/* what the next level opens, as a small grey sticker at the end of the level bar (Sisi, 14 Dec 2026: clear how to level
+   up, but "not so text heavy", no explanations) */
+const vgNextSeed=()=>VEG.find(v=>v.lv===vgLevel()+1);
+/* the garden level in the HUD, always there (Sisi, 14 Dec 2026): after the coins, outlined text like them, "Lv 1" and a
+   tiny bar; your own level also while visiting. Tapping it opens the level card. */
+const vgLvChip=(()=>{const c=document.getElementById('coins');if(!c)return null;const b=document.createElement('button');b.type='button';b.id='lvl';b.className='coinp lvlp';
+  const t=document.createElement('span');t.className='lvn';const bar=document.createElement('span');bar.className='lvb';bar.appendChild(document.createElement('i'));
+  b.append(t,bar);c.after(b);b.onclick=()=>openVegLevel();return b;})();
+function vgLvMine(){const x=vgMine().x||0,l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
+function paintVgLv(){if(!vgLvChip)return;const L=vgLvMine();vgLvChip.firstChild.textContent='Level '+L.l;vgLvChip.lastChild.firstChild.style.width=Math.round(L.f*100)+'%';
+  vgLvChip.setAttribute('aria-label','Garden level '+L.l+(L.b>L.a?', '+(L.x-L.a)+' of '+(L.b-L.a)+' to the next level':''));}
+setInterval(paintVgLv,1000);setTimeout(paintVgLv,300);
+/* the level card: the level and its bar, how to grow, and the next seed as a grey sticker */
+function openVegLevel(){const box=vgM.querySelector('#vegL'),p=vgM.querySelector('.vegp');p.classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden level';
+  box.textContent='';box.className='vegl lvcard';const L=vgLvMine();
+  const hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
+  hd.append(pgEl('b','','Level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);
+  /* no sentences (Sisi): two stickers with one word each for what gives levels, then the next seed, grey */
+  const ways=[['carrot','Harvest'],['straw','Orders']];
+  ways.forEach(([k,h])=>{const r=document.createElement('div');r.className='lvway';r.append(vegSticker(k),pgEl('b','',h));box.appendChild(r);});
+  const nx=VEG.find(v=>v.lv===L.l+1);
+  if(nx){const r=document.createElement('div');r.className='lvway lvnext';r.append(vegSticker(nx.k),pgEl('b','','Level '+nx.lv+': '+nx.n));box.appendChild(r);}
+  vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
+function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);paintVgLv();
   if(l1>l0){const nv=VEG.find(v=>v.lv===l1);vgLevelUp={l:l1,k:nv&&nv.k,t:performance.now()};
     setTimeout(()=>{try{Sfx.yay();}catch(e){}buzz('win');vgSayAt(Math.round(av.x),Math.round(av.y)-6,'Level '+l1+'!'+(nv?' '+nv.n:''));vgStars={x:Math.round(av.x),y:Math.round(av.y)-14,t:performance.now()};},500);}}
 /* the level-up party (Vera): eight sun-gold stars fly out round you and twinkle off */
@@ -17722,7 +17758,9 @@ function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1;
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);}
+    hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
+    const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
+    box.appendChild(hd);}
   if(many){const sw=document.createElement('div');sw.className='vgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Where to sow');
     [['one','This plot'],['all','All '+empty.length+' empty']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
       b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowall',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
@@ -21890,7 +21928,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797241019"></script>
+<script src="config.js?v=1797241472"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22058,7 +22096,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 10:36';
+  const BUILD = '14.12. 10:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -22906,7 +22944,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 10:36';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 10:44';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
