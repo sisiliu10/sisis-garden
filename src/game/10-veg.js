@@ -125,9 +125,6 @@ function farmTap(x,y){
   if(vgBeds()<5&&Math.abs(x-170)<19&&Math.abs(y-(924+82*Math.floor((vgBeds()-1)/2)))<19){
     spawn({kind:'heart',x:170,y:y-14,vy:-15,life:1});return true;
   }
-  if(Math.abs(x-186)<37&&y>=720&&y<784){
-    farmDoor=true;enterHouse();return true;
-  }
   for(const [sx,sy] of FARM_SIGNS){
     if(Math.abs(x-sx)>13||y<sy-23||y>sy+4)continue;
     if(sy<700)farmFocus();
@@ -387,8 +384,7 @@ function drawVegSoil(t){
     for(let j=0;j<6;j++){
       const i=k*6+j,[cx,cy]=VPLOTS[i];
       if(!plots[i]){
-        ell(cx,cy+2,6,3,C.earth);ell(cx,cy+2,4,2,C.shade);
-        R(cx-2,cy+1,4,1,C.deep);R(cx-3,cy+5,6,1,C.glint);
+        R(cx-5,cy+4,11,1,C.earth);R(cx-4,cy+5,9,1,C.glint);   /* a raked row waiting for a seed, not a dark hole */
       }
     }
     for(let a=3;a<VBW-3;a+=8){
@@ -405,12 +401,21 @@ function drawVegSoil(t){
 
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
+/* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
+   nice; they were the small bed pictures blown up 1.5 to 2.5 times, two pixel sizes in one picture), sitting in a little
+   soil mound; sprout and young plant also at 1x */
+const vgStkBox={};
+function vgStkBounds(k){if(vgStkBox[k])return vgStkBox[k];const [rows,pal]=VEG_STK[k];let x0=99,x1=-1,y1=-1;
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch]){x0=Math.min(x0,x);x1=Math.max(x1,x);y1=Math.max(y1,y);}}));
+  return vgStkBox[k]={x0,x1,y1};}
+function vgStkDraw(k,cx,by){const [rows,pal]=VEG_STK[k],b=vgStkBounds(k),ox=cx-Math.round((b.x0+b.x1)/2),oy=by-b.y1;
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(c)R(ox+x,oy+y,1,1,c);}));}
 function vgPlant1(k,p,px,py){
-  if(p<.15){ell(px,py-2,6,3,VG_STYLE.shade);ell(px,py-3,5,2,VG_STYLE.earth);
-    R(px-2,py-4,2,1,'#f6ead2');R(px+1,py-3,2,1,'#f2d16b');return;}   // just sown: a little mound, lit on top
-  R(px-4,py,9,1,VG_STYLE.shade);R(px-3,py+1,7,1,VG_STYLE.deep);
-  const kind=p<.5?'sprout':p<1?'young':k;
-  vgBedArt(kind,px,py,p>=1?1.5:p<.5?2.5:1.75);}   /* ripe: the big bed picture, one per plot (Sisi: "größer") */   // a sprout, a young leafy plant, then the ripe crop
+  const C=VG_STYLE;
+  if(p<.15){R(px-4,py-1,9,2,C.earth);R(px-3,py-2,7,1,C.earth);R(px-2,py-2,3,1,C.glint);R(px-4,py+1,9,1,C.shade);return;}   // just sown: a little mound, lit on top
+  R(px-6,py,13,1,C.shade);R(px-5,py-1,11,1,C.earth);R(px-4,py-1,3,1,C.glint);R(px-5,py+1,11,1,C.deep);   // the soil heaped round the stem
+  if(p<1){vgBedArt(p<.5?'sprout':'young',px,py-1,1);return;}
+  if(VEG_STK[k])vgStkDraw(k,px,py);else vgBedArt(k,px,py,1);}
 function drawVegCrop(i,q,t){
   const [cx,cy]=VPLOTS[i],p=vgProg(q);
   vgPlant1(q.c,p,cx,cy+VG_ROOT);
@@ -460,19 +465,27 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   /* no number on it (Sisi, 13 Dec 2026: "sieht nicht schön aus"): the heap shows what's inside, the crate's card counts */
   if(winterOn())vgSnow(x-12,y-10,24,true);
 }
-function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>{
-    X.save();X.translate(186,781);X.scale(1.33,1.33);X.translate(-HC,-HB);drawCottage(t);X.restore();
-    for(let i=0;i<3;i++){
-      const phase=(t*.36+i/3)%1;
-      X.globalAlpha=(1-phase)*.55;disc(199+Math.round(phase*10),721-Math.round(phase*19),2+Math.floor(phase*3),'#fffdf7');
-    }
-    X.globalAlpha=1;
-    if(skyState().night>.18){
-      R(192,760,10,8,'#ffd23f');R(196,760,2,8,'#f6ead2');R(192,763,10,1,'#fffdf7');
-      R(165,761,6,9,'#3b2a22');R(166,762,4,7,'#f2a03a');R(167,763,2,5,'#fffdf7');
-      nightLight(196,765,28);nightLight(168,767,22);
-    }
-  }},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
+/* the farm's building is a red barn (Sisi, 14 Dec 2026: "the same house twice in the same garden makes no sense"); the
+   cottage at the top stays the only house. Drawn at the game's pixel size; no door into the cottage from here. */
+function farmBarn(bx,by,t){
+  const OL='#3b2a22',BR='#d9483b',RS='#b93a55',RL='#e8506c',W='#fffdf7',RF='#6e4632',RFL='#a06c48',night=skyState().night>.18;
+  ell(bx,by+1,25,3,'rgba(30,58,30,.28)');
+  R(bx-21,by-25,42,25,OL);R(bx-20,by-24,40,23,BR);
+  for(let x=bx-16;x<bx+20;x+=4)R(x,by-24,1,22,RS);   /* plank seams */
+  R(bx-20,by-24,2,22,RL);R(bx-20,by-2,40,1,'#8a5a36');
+  for(let j=0;j<20;j++){const y=by-26-j,hr=24-Math.round(j*1.25);if(hr<2)break;
+    R(bx-hr,y,2*hr,1,OL);R(bx-hr+1,y,2*hr-2,1,RF);R(bx-hr+1,y,2,1,RFL);
+    if(winterOn()){R(bx-hr+1,y,3,1,'#ffffff');R(bx+hr-4,y,3,1,'#ffffff');}
+    const hg=hr-5;if(hg>0){R(bx-hg,y,2*hg,1,BR);R(bx-hg,y,1,1,W);R(bx+hg-1,y,1,1,W);}}
+  R(bx-20,by-25,40,1,W);   /* the trim under the gable */
+  R(bx-4,by-37,9,8,OL);R(bx-3,by-36,7,6,night?'#ffd23f':'#2a2430');R(bx,by-36,1,6,W);R(bx-3,by-33,7,1,W);   /* the hay loft */
+  R(bx-10,by-19,20,18,W);R(bx-9,by-18,18,17,OL);
+  for(const d of [-1,1]){const x0=d<0?bx-8:bx+1;R(x0,by-17,7,15,RS);
+    for(let k=0;k<15;k++){const o=Math.round(k*6/14);R(x0+o,by-17+k,1,1,W);R(x0+6-o,by-17+k,1,1,W);}
+    R(x0,by-17,7,1,W);R(x0,by-3,7,1,W);}
+  R(bx-2,by-1,4,1,'#f2d16b');R(bx+5,by-1,2,1,'#f2d16b');   /* a few straws in front of the door */
+  if(night&&X===g)nightLight(bx,by-33,20);}
+function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>farmBarn(186,781,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});

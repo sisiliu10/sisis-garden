@@ -36,7 +36,7 @@ function travelTo(key){
     closePanel();
   }
   if(key==='home'||key==='village'){
-    farmDoor=lastOutdoor==='farm';
+    farmDoor=false;   /* one house: you always come out of the cottage's door */
     goScene(key==='home'?'house':'cafe');return;
   }
   if(scene!=='garden')goScene('garden');
