@@ -330,7 +330,7 @@ const arrShort={bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lan
 function arrCanStart(){return scene==='garden'&&!visiting&&SHOP.some(s=>s.g==='Garden'&&owns(s.id));}
 function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.classList.add('arranging');arrPaint();}
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
-function arrPaint(){if(!arr){arrBar.hidden=true;return;}arrBar.hidden=false;arrBar.textContent='';const h=arr.hold,w=wallet();
+function arrPaint(){if(!arr||(decoDrag&&decoDrag.moved)){arrBar.hidden=true;return;}   /* while you drag, nothing in the way */arrBar.hidden=false;arrBar.textContent='';const h=arr.hold,w=wallet();
   const line=document.createElement('p');line.className='arrl';
   line.textContent=h?(h.fixed?arrShort[h.id]+' stays where it is.':'Tap where the '+arrShort[h.id].toLowerCase()+' should go.'):'Tap a thing to pick it up.';arrBar.appendChild(line);
   const row=document.createElement('div');row.className='arrb';
@@ -342,7 +342,7 @@ function arrPaint(){if(!arr){arrBar.hidden=true;return;}arrBar.hidden=false;arrB
 function arrPutAway(id,i){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;
   const at=arr.hold&&arr.hold.at;
   if(id!=='lant'&&w.pl&&w.pl[id]){w.pl[id].splice(i,1);}   /* the others keep their spots */
-  saveWallet();try{Sfx.pop();}catch(e){}if(at)storeFly(id,at[0],at[1]);if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
+  saveWallet();try{Sfx.lift();}catch(e){}if(at)storeFly(id,at[0],at[1]);if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
 /* where put-away things go (Sisi, 14 Dec 2026: "besser kenntlich machen, wo man das hingetan hat"): the thing flies as its
    shop sticker in an arc into the "+ Add" button, which hops; "+ Add" then shows a "Stored" row (sticker, name, count),
    the Move bar the same row. Tap one to take it out again. */
@@ -357,7 +357,7 @@ function storeFly(id,x,y){const it=SHOP.find(s=>s.id===id),add=document.getEleme
   const w=id==='car'?128:64,h=id==='car'?72:52,x0=(x+VX)*S-w/2,y0=(y-camR+OY)*S-h,r=add.getBoundingClientRect(),x1=r.left+r.width/2-w/2,y1=r.top+r.height/2-h/2,t0=performance.now(),D=620;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k),lift=Math.min(140,Math.abs(y1-y0)*.5+60)*4*k*(1-k);
     cv.style.left=Math.round(x0+(x1-x0)*e)+'px';cv.style.top=Math.round(y0+(y1-y0)*e-lift)+'px';
-    if(k<1){requestAnimationFrame(step);return;}cv.remove();add.classList.remove('stHop');void add.offsetWidth;add.classList.add('stHop');buzz('tap');try{Sfx.pop();}catch(e){}};
+    if(k<1){requestAnimationFrame(step);return;}cv.remove();add.classList.remove('stHop');void add.offsetWidth;add.classList.add('stHop');buzz('tap');try{Sfx.stow();}catch(e){}};
   cv.style.left=Math.round(x0)+'px';cv.style.top=Math.round(y0)+'px';requestAnimationFrame(step);}
 /* "+ Add" -> a stored thing: a small decoration comes back into your hand (tap where it goes), a big one back to its place */
 function storedPick(id){document.getElementById('addM').classList.remove('show');
@@ -370,21 +370,40 @@ function storedMenu(){const m=document.getElementById('addM');if(!m)return;let b
 function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();
   if(DECO_MOVE.includes(id)){const n=id==='lant'?0:hereCount(id)-1;arr.hold={id,i:n};}   /* back at its usual spot, in your hand: tap where it goes */
   arrPaint();}
-function arrPlace(x,y){const h=arr.hold,w=wallet();w.pl=w.pl||{};const L=w.pl[h.id]=(w.pl[h.id]||[]).slice();
+function arrSpot(h,x,y){const w=wallet();w.pl=w.pl||{};const L=(w.pl[h.id]||[]).slice();
   const n=h.id==='lant'?6:hereCount(h.id);while(L.length<n)L.push(null);
-  L[h.i]=[Math.round(clamp(x,-OX+8,CW+OX-8)),Math.round(clamp(y,170,WORLD_H-6))];w.pl[h.id]=L.slice(0,6);saveWallet();
-  sqHit('arr',1);for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y,vy:-5,life:.4});if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
+  L[h.i]=[Math.round(clamp(x,-OX+8,CW+OX-8)),Math.round(clamp(y,170,WORLD_H-6))];w.pl[h.id]=L.slice(0,6);}
+function arrPlace(x,y){const h=arr.hold;arrSpot(h,x,y);saveWallet();
+  sqHit('arr',1);try{Sfx.drop();}catch(e){}buzz('drop');for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y,vy:-5,life:.4});if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
 function arrDecoAt(x,y){let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id).forEach(([dx,dy],i)=>{const d=Math.abs(x-dx)+Math.abs(y-(dy-8))*.7;
     if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));return best;}
 /* a tap straight on a small decoration in your own garden picks it up (Sisi, 13 Dec 2026: tap the flamingo to move it);
    the next tap sets it down and the move ends by itself ('quick'), Cancel or Put away end it too */
 function arrQuickTap(x,y){if(arr||!arrCanStart())return false;const h=arrDecoAt(x,y);if(!h)return false;h.at=[x,y];
-  arr={hold:h,quick:true};document.body.classList.add('arranging');av.target=null;buzz('tap');arrPaint();return true;}
+  arr={hold:h,quick:true};document.body.classList.add('arranging');av.target=null;buzz('tap');try{Sfx.lift();}catch(e){}arrPaint();return true;}
 function arrTap(e){const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;
   if(arr.hold&&!arr.hold.fixed){arrPlace(x,y);return;}
   let best=arrDecoAt(x,y);
   if(!best){const f=ARR_FIXED.find(([id,hit])=>hereOwns(id)&&hit(x,y));if(f)best={id:f[0],i:0,fixed:true};}
-  if(best)best.at=[x,y];arr.hold=best;if(best)buzz('tap');arrPaint();}
+  if(best)best.at=[x,y];arr.hold=best;if(best){buzz('tap');try{Sfx.lift();}catch(e){}if(!best.fixed&&e.pointerId!==undefined)decoDragBegin(e,best,true);}arrPaint();}
+/* drag and drop (Sisi, 14 Dec 2026): press on a small decoration in your own garden and drag it; it follows your finger and
+   lands where you let go (soft click per step, a thunk and a buzz on landing). A press without dragging is still a tap. */
+let decoDrag=null;   /* {pid,cx,cy,h,held,moved,lx,ly} */
+function decoDragBegin(e,h,held){const sp=decoSpots(h.id)[h.i]||[0,0],x=e.clientX/S-VX,y=e.clientY/S+camR-OY;
+  decoDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,h,held,moved:false,lx:0,ly:0,ox:sp[0]-x,oy:sp[1]-y};   /* keep where you grabbed it: no jump */try{cvs.setPointerCapture(e.pointerId);}catch(er){}}
+function decoDragDown(e){if(arr||!arrCanStart()||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
+  const h=arrDecoAt(x,y);if(!h)return false;h.at=[x,y];decoDragBegin(e,h,false);return true;}
+cvs.addEventListener('pointermove',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;
+  if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;
+    if(!d.held){arr={hold:d.h,quick:true,drag:true};document.body.classList.add('arranging');av.target=null;try{Sfx.lift();}catch(er){}arrPaint();}
+    else{arr.quick=true;arr.drag=true;arrPaint();}
+    buzzNow('tap');}
+  if(!arr||!arr.hold)return;const x=e.clientX/S-VX+d.ox,y=e.clientY/S+camR-OY+d.oy;
+  arrSpot(arr.hold,x,y);if(Math.abs(x-d.lx)+Math.abs(y-d.ly)>=10){d.lx=x;d.ly=y;try{Sfx.tick(.2);}catch(er){}}});
+cvs.addEventListener('pointerup',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;decoDrag=null;
+  if(d.moved){if(arr&&arr.hold)arrPlace(e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy);return;}
+  if(!d.held)gardenDown(e);});   /* no drag: an ordinary tap (picks it up, the next tap sets it down) */
+cvs.addEventListener('pointercancel',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;decoDrag=null;if(d.moved&&arr&&arr.hold){const [x,y]=d.h.at;arrPlace(x,y);}});
 function arrMarks(t){if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;
     const ty=y-(id==='bird'?34:id==='lant'?26:id==='flam'?30:id==='gnome'?28:16)-bob;L.push({y:998,d:()=>{R(x-2,ty,5,1,'#2a2430');R(x-1,ty+1,3,1,'#2a2430');R(x,ty+2,1,1,'#2a2430');R(x-1,ty,3,1,on?'#ffd23f':'#fffdf7');R(x,ty+1,1,1,on?'#ffd23f':'#fffdf7');}});}));

@@ -2456,6 +2456,14 @@ def move_things(pw, chk, device):
         sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", here); c.point(sx, sy); pg.wait_for_timeout(300)
         c.press(c.btn("Cancel")); pg.wait_for_timeout(200)
         chk("Cancel leaves it where it was", pg.evaluate("()=>window.__arr.state()") is None and pg.evaluate("()=>window.__arr.spots('flam')[0]") == here)
+        # Sisi, 14 Dec 2026: drag and drop
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", here); ex, ey = pg.evaluate("([x,y])=>window.__garden(x+40,y-30)", here)
+        pg.mouse.move(sx, sy); pg.mouse.down(); pg.mouse.move((sx + ex) / 2, (sy + ey) / 2, steps=4)
+        chk("dragging picks it up", ((pg.evaluate("()=>window.__arr.state()") or {}).get("hold") or {}).get("id") == "flam")
+        pg.mouse.move(ex, ey, steps=4); pg.mouse.up(); pg.wait_for_timeout(300)
+        got = pg.evaluate("()=>window.__arr.spots('flam')[0]")
+        chk("letting go sets it down there", abs(got[0] - (here[0] + 40)) <= 1 and abs(got[1] - (here[1] - 22)) <= 1, "%s %s" % (here, got))
+        chk("and the move is over", pg.evaluate("()=>window.__arr.state()") is None)
     finally:
         c.close()
 
