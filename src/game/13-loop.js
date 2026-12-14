@@ -72,6 +72,7 @@ function update(dt,t){
   if(trampSim(dt)){updateCat(dt);return updateRest(dt,t);}
   if(fireSim(dt)){updateCat(dt);return updateRest(dt,t);}
   if(hamSim(dt)||climbSim(dt)){updateCat(dt);return updateRest(dt,t);}
+  if(scene==='garden'&&vgPullSim(dt)){updateCat(dt);return updateRest(dt,t);}   // pulling a crop out of the bed
   if(av.hop&&(scene!=='garden'||av.jump||riding||slide))av.hop=null;
   if(av.hop){const J=av.hop;J.t+=dt/J.d;const k=Math.min(1,J.t);av.x=J.fx+(J.tx-J.fx)*k;av.y=J.fy+(J.ty-J.fy)*k;av.moving=false;
     if(k>=1){av.hop=null;av.land=.14;for(let i=0;i<7;i++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-4,life:.4});}
@@ -244,6 +245,7 @@ function render(t){
   else if(drive) list.push({y:av.y,d:()=>drawCarDriven(av.x,av.y,carDir(),me().look,t,skyState().night>.3,blink)});
   else if(fireSeat!==null){}   // drawn on the log by the campfire
   else if(hamOn||climb){}   // in the hammock, on the treehouse ladder
+  else if(vgPullDrawing()) list.push(vgPullAvatar(t,myLook));   // pulling a crop, then on your bottom
   else if(mySeat===null) list.push({y:av.y,d:()=>withTurn(myFl(),av.x,av.y-(av.kh||0),()=>{const kn=knock||fling,up=tramp&&tramp.t>.12&&tramp.t<.88,rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):up?1:0;
     // squash a little on landing after a leap
     const sq=av.land>0?av.land/.14:0;if(sq){g.save();g.translate(av.x,av.y);g.scale(1+sq*.22,1-sq*.22);g.translate(-av.x,-av.y);}

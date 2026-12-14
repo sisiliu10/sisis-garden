@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 22:30: Gemüse rausziehen
+- Built: Tippen auf reifes Gemüse: die Figur läuft hin, hüpft ins Beet, packt es, lehnt sich in drei Rucken zurück (Füße scharren, Augen zu, Schweißtropfen), das Gemüse streckt sich, ploppt raus, fliegt in die Kiste, sie plumpst strahlend auf den Po. Weitere Taps reihen sich ein, ein Tap woanders lässt los (das Gezogene wird geerntet). Danach hüpft sie aus dem Beet.
+- Decision (Sisi): "soll cute und lustig aussehen". Andere Spieler sehen nur die Position, nicht die Animation.
+
 ## 14 Dec 2026, 22:20: kein Schnitt mehr zwischen Garten und Hof
 - Built: Der Tannenrand rechts läuft kleiner werdend neben der Eiche in den Hof aus, Grasbüschel und Gänseblümchen dünnen nach oben in den Garten aus, links führen ein Busch und ein Baum in die Obstbäume, zwei Trittsteine vom Teich zum Hofweg, Hofgras in den Grüntönen des Gartens.
 

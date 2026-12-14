@@ -426,10 +426,11 @@ function vgStkBounds(k){if(vgStkBox[k])return vgStkBox[k];const [rows,pal]=VEG_S
   return vgStkBox[k]={x0,x1,y1};}
 function vgStkDraw(k,cx,by){const [rows,pal]=VEG_STK[k],b=vgStkBounds(k),ox=cx-Math.round((b.x0+b.x1)/2),oy=by-b.y1;
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(c)R(ox+x,oy+y,1,1,c);}));}
+function vgMound(px,py){const C=VG_STYLE;R(px-6,py,13,1,C.shade);R(px-5,py-1,11,1,C.earth);R(px-4,py-1,3,1,C.glint);R(px-5,py+1,11,1,C.deep);}
 function vgPlant1(k,p,px,py){
   const C=VG_STYLE;
   if(p<.15){R(px-4,py-1,9,2,C.earth);R(px-3,py-2,7,1,C.earth);R(px-2,py-2,3,1,C.glint);R(px-4,py+1,9,1,C.shade);return;}   // just sown: a little mound, lit on top
-  R(px-6,py,13,1,C.shade);R(px-5,py-1,11,1,C.earth);R(px-4,py-1,3,1,C.glint);R(px-5,py+1,11,1,C.deep);   // the soil heaped round the stem
+  vgMound(px,py);   // the soil heaped round the stem
   if(p<1){vgBedArt(p<.5?'sprout':'young',px,py-1,1);return;}
   if(VEG_STK[k])vgStkDraw(k,px,py);else vgBedArt(k,px,py,1);}
 function drawVegCrop(i,q,t){
@@ -522,7 +523,7 @@ function farmBarn(bx,by,t){
   if(snow)R(hx-5,hy-10,10,2,'#ffffff');}
 function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:781,d:()=>farmBarn(186,781,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
-  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
+  here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>vgPull&&vgPull.i===i&&vgPull.ph==='pull'&&!visiting?vgPullCrop(i,q):sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});
   vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
@@ -588,6 +589,7 @@ function vegTap(x,y){
   const i=vgPlotAt(x,y);if(i<0)return false;
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
+  if(q&&vgProg(q)>=1&&vgPullOk()){vgPullAdd(i);return true;}   /* walk over, grab it and pull (Sisi, 14 Dec 2026) */
   if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i);vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
@@ -595,6 +597,67 @@ function vegTap(x,y){
   if(!q)openVegSeeds(i);else openVegPlot(i);
   if(av.y>700)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});
   return true;}
+/* pulling a crop out (Sisi, 14 Dec 2026: "the figure should hang on the vegetable and pull it out, cute and funny"): you
+   walk to the bed and hop in beside the crop, grab it with both hands, lean back and tug (feet scrabbling, eyes squeezed,
+   sweat flying) while it stretches up out of the soil, then POP: it comes free, flies to the crate and you land on your
+   bottom, beaming. Taps on more ripe plots queue up; a tap anywhere else lets go (what was being pulled is harvested).
+   Riding, swimming, driving or under a potion: picked at once as before. */
+const VG_PULL_D=1.05,VG_PLOP_D=.5;
+/* three tugs, each harder than the last: 0..1 how far you lean and the crop gives right now */
+function vgTug(e){const p=Math.min(2.999,e/VG_PULL_D*3),n=Math.floor(p);return Math.sin(Math.PI*(p-n))*(.45+.27*n);}
+let vgPull=null,vgPullQ=[];
+function vgPullOk(){return scene==='garden'&&!visiting&&!riding&&!drive&&!av.swim&&!slide&&!myPot();}
+function vgPullAdd(i){if((vgPull&&vgPull.i===i&&vgPull.ph!=='rest')||vgPullQ.includes(i))return;vgPullQ.push(i);sqHit('vg'+i,-.35);
+  if(!vgPull||vgPull.ph==='rest')vgPullNext();}
+function vgInBed(x,y){for(let k=0;k<vgBeds();k++){const b=VBEDS[k];if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;}return false;}
+function vgPullNext(){
+  while(vgPullQ.length){const i=vgPullQ.shift(),q=vgMine().p[i];if(!q||vgProg(q)<1)continue;
+    const [cx,cy]=VPLOTS[i],side=av.x<cx?-1:1,b=VBEDS[vgBedOf(i)],front=i%6>=3;
+    const P=vgPull={i,ph:'go',dir:-side,x:cx+side*11,y:cy+VG_ROOT+1,ex:cx+side*11,ey:front?b.y1+5:b.y0-4,t0:performance.now(),walk:false};
+    if(vgInBed(av.x,av.y)||Math.hypot(P.x-av.x,P.y-av.y)<64)vgPullHop(P);
+    else{P.walk=true;gGo(P.ex,P.ey,()=>{if(vgPull===P&&P.ph==='go')vgPullHop(P);});}
+    return;}
+  vgPull=null;}
+function vgPullHop(P){P.walk=false;av.target=null;if(Math.hypot(P.x-av.x,P.y-av.y)<4){av.x=P.x;av.y=P.y;}else startHop(P.x,P.y);}
+function vgPullPop(P){const i=P.i,q=vgMine().p[i];
+  if(q&&vgProg(q)>=1){const b=vgBedOf(i);vgHarvest(i);
+    if(toolOwn('sickle'))VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});}   /* the sickle: the whole bed comes with it (03-barn.js) */
+  try{Sfx.pop();}catch(e){}}
+/* a tap that isn't on a ripe plot of yours: let go */
+function vgPullLetGo(x,y){if(!vgPull&&!vgPullQ.length)return;const i=vgPlotAt(x,y),q=i>=0?vgMine().p[i]:null;if(q&&vgProg(q)>=1)return;vgPullStop();}
+function vgPullStop(){const P=vgPull;vgPullQ=[];vgPull=null;if(P&&P.ph==='pull')vgPullPop(P);}
+/* each frame from update(): true while the pull holds you in place (then nothing else moves you) */
+function vgPullSim(dt){const P=vgPull;if(!P)return false;
+  if(scene!=='garden'||visiting||!vgPullOk()){vgPullStop();return false;}
+  const now=performance.now(),e=(now-P.t0)/1000;
+  if(P.ph==='go'){if(av.hop||P.walk&&av.target)return false;
+    if(Math.hypot(P.x-av.x,P.y-av.y)<3){av.x=P.x;av.y=P.y;av.dir=P.dir;av.back=false;av.vx=av.vy=0;P.ph='pull';P.t0=now;try{Sfx.pick();}catch(e){}return true;}
+    vgPullHop(P);return false;}
+  if(P.ph==='pull'){
+    if(Math.random()<dt*7)spawn({kind:'puff',x:av.x-P.dir*3+(Math.random()*4-2),y:av.y-1,vy:-4,life:.3});   /* feet scrabbling */
+    if(e>.3&&Math.random()<dt*3.5)spawn({kind:'drop',x:av.x-P.dir*2,y:av.y-24,vx:-P.dir*(18+Math.random()*14),vy:-38,floor:av.y,life:1});   /* sweat */
+    if(e>=VG_PULL_D){vgPullPop(P);P.ph='plop';P.t0=now;av.x-=P.dir*5;for(let k=0;k<3;k++)spawn({kind:'spark',x:av.x-P.dir*2+(Math.random()*12-6),y:av.y-22-Math.random()*4,vy:-10,life:.5});
+      for(let k=0;k<6;k++)spawn({kind:'puff',x:av.x+(Math.random()*12-6),y:av.y-1,vy:-6,life:.4});}
+    return true;}
+  if(P.ph==='plop'){if(e<VG_PLOP_D)return true;P.ph='rest';P.t0=now;if(vgPullQ.length)vgPullNext();return false;}
+  if(P.ph==='rest'&&e>.35){vgPull=null;if(vgPullQ.length){vgPullNext();return false;}
+    if(vgInBed(av.x,av.y))startHop(P.ex,P.ey);}   /* nothing more to pull: hop back out onto the path */
+  return false;}
+function vgPullDrawing(){return !!vgPull&&(vgPull.ph==='pull'||vgPull.ph==='plop');}
+/* the crop in the gardener's hands: it stretches up and rises out of the soil, wobbling toward the one pulling */
+function vgPullCrop(i,q){const P=vgPull,[cx,cy]=VPLOTS[i],ry=cy+VG_ROOT,e=(performance.now()-P.t0)/1000,a=vgTug(e),wig=Math.sin(e*42)>0?1:0;
+  vgMound(cx,ry);const lift=Math.round(a*4),ax=cx-P.dir*(Math.round(a*2)+wig);
+  sqDrawK(-(.1+1.1*a),ax,ry-lift,34,40,()=>{if(VEG_STK[q.c])vgStkDraw(q.c,ax,ry-lift);else vgBedArt(q.c,ax,ry-lift,1);});}
+/* the gardener: side view, leaning back with both hands on the crop; then sitting on the ground, happy */
+function vgPullAvatar(t,look){const P=vgPull,e=(performance.now()-P.t0)/1000,d=P.dir,x=Math.round(av.x),y=Math.round(av.y);
+  return {y:av.y,d:()=>{g.fillStyle='rgba(40,80,40,.28)';g.fillRect(x-4,y-1,9,1);g.fillRect(x-5,y,11,1);g.fillRect(x-4,y+1,9,1);
+    if(P.ph==='pull'){const a=vgTug(e),lean=Math.round(a*4)+(Math.sin(e*42)>0?1:0);
+      drawAvatarSide(g,x-d*lean,y,look,{dir:d,frame:a>.35?Math.floor(e*12)%2:0,blink:a>.2,t});}
+    else{const air=e<.1?-3:e<.16?-1:0,yy=y+air;   /* on your bottom: upper body from the side, legs straight out along the ground */
+      g.save();g.beginPath();g.rect(x-12,yy-40,24,38);g.clip();drawAvatarSide(g,x,yy+5,look,{dir:d,seat:true,happy:true,t});g.restore();
+      const lc=legColor(look);for(let k=1;k<=7;k++){g.fillStyle='#2a2430';g.fillRect(x+d*k,yy-3,1,1);g.fillRect(x+d*k,yy,1,1);g.fillStyle=lc;g.fillRect(x+d*k,yy-2,1,2);}
+      g.fillStyle='#2a2430';g.fillRect(x+d*8,yy-5,1,6);g.fillRect(x+d*9,yy-5,1,5);}}};}
+window.__vgPull=()=>vgPull?{i:vgPull.i,ph:vgPull.ph,q:vgPullQ.slice()}:null;
 /* the harvest (Sisi, 13 Dec 2026: "more fun, the phone should buzz"): now and then a crop comes up big (two for the crate) or
    golden (it sells on the spot for four times its price); three or more in a row pay a coin each on top */
 function vgLuck(){const r=Math.random();return r<.03?'gold':r<.11?'big':'';}
