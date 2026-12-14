@@ -222,10 +222,18 @@ function drawCfSparks(){const now=performance.now(),W0='#fffdf7',G0='#f2c94c',G1
     if(f===0){[[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>dot(dx,dy,G1));dot(0,0,W0);return;}   // a spark...
     const d=f+1;[[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>{dot(dx*d,dy*d,f===3?G1:W0);if(f<3)dot(dx*(d-1),dy*(d-1),G0);});   // ...that opens into four rays
     if(f===1)dot(0,0,W0);if(f===2)[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>dot(dx*2,dy*2,G0));});}
-const CF_VIEW={x0:-160,x1:CFW+160,y0:-200,y1:CF_TB+70};   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
+const CF_VIEW_OUT={x0:-160,x1:CFW+160,y0:-200,y1:CF_TB+70};
+/* inside, edge to edge (Sisi, 14 Dec 2026: "don't like the rectangular box"): while you are indoors the view never leaves
+   the room, no outer walls, roof, sky or lawn; it fills the screen and follows you. Out on the terrace it opens up again. */
+/* on a phone (Sisi, 14 Dec 2026: "not too close, not too far"): the garden's own scale, but no box: the view stays between
+   the side walls, and above the counter the café's wall simply goes on up (shelf, pictures, lamps) instead of roof and sky;
+   below, the door opens onto the terrace and the lawn */
+const CF_VIEW_IN={x0:0,x1:CFW,y0:-150,y1:CF_TB+70};
+const cfTall=()=>!cafeDesk();
+let CF_VIEW=CF_VIEW_OUT;   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeFoot(){return cafeDesk()?CF_HB:CF_TB;}   // where the house sits on a computer: as before the terrace came back
-function cafeView(top,bot){if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
-  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=W>=CFW-6,fy=avail>=cafeFoot()+6+(cafeDesk()?0:-CF_TOPY);   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
+function cafeView(top,bot){CF_VIEW=cfTall()?CF_VIEW_IN:CF_VIEW_OUT;if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
+  const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=cfTall()?W>=CFW:W>=CFW-6,fy=cfTall()?avail>=CF_VIEW.y1-CF_VIEW.y0:avail>=cafeFoot()+6+(cafeDesk()?0:-CF_TOPY);   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
@@ -412,6 +420,28 @@ function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32
   const ivy=(x,y0,y1,dir,seed)=>{const r=rng(seed);for(let y=y0;y<y1;y+=2){const xx=x+dir*Math.floor(r()*3);R(xx,y,1,2,'#3c7a34');if(r()<.55){R(xx+dir,y,2,2,r()<.5?'#4f9e43':'#3c8a3a');if(r()<.3)R(xx+dir*2,y-1,1,1,'#6cbc58');}}};
 }
 // on the roof: the café's sign on two posts above the bar, and a brick chimney with a curl of smoke
+/* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
+   a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */
+function cafeUpperWall(t,nt){const top=-160,P='#f8edd3',Ps='#efe0c0',ink=CF_INK;
+  R(-10,top,CFW+20,top*-1+2,P);for(let y=top+6;y<-2;y+=12)for(let x=((y/12)%2?0:9);x<CFW;x+=18)R(x,y,6,1,Ps);   /* faint plaster texture */
+  R(-10,-6,CFW+20,3,'#b07a4a');R(-10,-6,CFW+20,1,'#d29c68');R(-10,-3,CFW+20,3,'#f8edd3');R(0,0,CFW,2,'#fff6e2');   /* the picture rail where the old roof was */
+  R(-10,top,CFW+20,8,'#6b4430');R(-10,top+8,CFW+20,2,'#8a5a36');R(-10,top,CFW+20,1,'#a06c48');   /* a beam along the top */
+  /* the long shelf */
+  const sy=-46;R(24,sy,CFW-48,4,ink);R(25,sy,CFW-50,2,'#c99b5c');R(25,sy+2,CFW-50,1,'#a06c48');
+  for(const bx of [40,CFW-44])R(bx,sy+4,3,6,'#8a5a36');
+  for(let x=34;x<CFW-34;x+=16){const k=(x/16|0)%4;
+    if(k===0){R(x,sy-7,7,7,ink);R(x+1,sy-6,5,6,'#fffdf7');R(x+7,sy-5,2,3,ink);}   /* a cup */
+    else if(k===1){R(x,sy-9,6,9,ink);R(x+1,sy-8,4,8,'#cfe8f0');R(x+1,sy-4,4,4,['#dfa868','#8a5a36','#84bc52'][(x/16|0)%3]);}   /* a jar */
+    else if(k===2){R(x,sy-5,7,5,ink);R(x+1,sy-4,5,4,'#cf7652');R(x+1,sy-10,2,5,'#4f9e43');R(x+3,sy-12,2,7,'#3c8a3a');R(x+5,sy-9,2,4,'#4f9e43');}   /* a little plant */
+    else{R(x,sy-3,8,3,ink);R(x+1,sy-2,6,2,'#fffdf7');R(x+2,sy-6,4,3,ink);R(x+3,sy-5,2,2,'#fffdf7');}}   /* stacked saucers */
+  /* two framed prints */
+  [[48,-112],[CFW-80,-112]].forEach(([x,y],i)=>{R(x,y,32,26,ink);R(x+1,y+1,30,24,'#c99b5c');R(x+3,y+3,26,20,'#fffdf7');
+    if(i===0){R(x+11,y+10,10,8,'#8a5a36');R(x+21,y+12,3,3,'#8a5a36');R(x+12,y+9,8,1,'#cf9670');for(let k=0;k<3;k++)R(x+13+k*3,y+5-(k%2),1,3,'#b5aa93');}   /* a cup of coffee */
+    else{R(x+8,y+12,16,9,'#cf7652');R(x+9,y+11,14,1,'#f2a03a');R(x+10,y+9,2,2,'#e8506c');R(x+15,y+8,2,2,'#e8506c');R(x+20,y+9,2,2,'#e8506c');}});   /* a tart */
+  /* pendant lamps */
+  const on=nt>.2;[[22,-66],[CFW-22,-66]].forEach(([x,y])=>{R(x,top+10,1,y-top-10,ink);R(x-5,y,11,5,ink);R(x-4,y+1,9,3,'#6f9474');R(x-3,y+5,7,1,on?'#ffd23f':'#f6ead2');R(x-4,y+1,9,1,'#a8e0da');});
+  if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#1e2440');X.globalAlpha=1;}
+}
 function cafeRoof(t){const sx=124,sw=84,sy=-30;   // the sign stands on the gable's roof edge
   R(sx,sy,sw,16,CF_INK);R(sx+1,sy+1,sw-2,14,'#a8744a');R(sx+3,sy+3,sw-6,10,'#3f6a46');R(sx+1,sy+1,sw-2,1,'#d29c68');
   const F={C:['###','#..','#..','#..','###'],O:['###','#.#','#.#','#.#','###'],F:['###','#..','##.','#..','#..'],E:['###','#..','##.','#..','###']};
@@ -843,7 +873,7 @@ function renderCafe(t){
   if(ist.sit!==undefined){const sv=sitter(ist.sit,CF_LOOK,iblink),d=sv.d;sv.d=()=>{d();const [x,y]=CF_SEATS[ist.sit];cfHand('flat white',x,y-4,t,true);};list.push(sv);}   // Ida on her break, a cup in her hands
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   if(ist.out&&ist.wipe!==undefined&&ist.wipe!==null)idaCloth(ist,t);   // on the table top, in front of her
-  cafeWallTops();if(!CF_INSIDE)cafeRoof(t);
+  cafeWallTops();if(!CF_INSIDE)cafeRoof(t);if(cfTall())cafeUpperWall(t,nt);
   if(nt>.05){X.globalAlpha=nt*.1;R(-8,-7,CFW+16,CFH+7,'#1e2440');X.globalAlpha=1;}   // the evening inside: a touch cooler and dimmer, so the lamps' warm pools stand out   // the evening inside: warm and dim
   cafeAmbient(nt);cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
@@ -1407,7 +1437,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y=Math.round(roof-h-10*(titleS||S));cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
+function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),y=Math.round(cfTall()?(RY-66)*S-h:y0);   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
