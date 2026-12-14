@@ -199,16 +199,16 @@ function upWow(word,pic,line){let el=document.getElementById('upwow');
   if(!el){el=document.createElement('div');el.id='upwow';el.setAttribute('role','status');el.innerHTML='<div class="uwb"><b class="uwt"></b><div class="uwp"><canvas class="uws" width="120" height="80"></canvas></div><span class="uwl"></span></div>';
     document.body.appendChild(el);document.addEventListener('pointerdown',()=>{if(el.classList.contains('show')&&performance.now()-upWow.at>500)upWowClose();},true);}
   el.querySelector('.uwt').textContent=word;el.querySelector('.uwl').textContent=line;
-  const box=el.querySelector('.uwp');[...box.querySelectorAll(':scope>:not(.uws)')].forEach(n=>n.remove());if(pic){pic.classList.add('uwi');box.appendChild(pic);}
+  const box=el.querySelector('.uwp');[...box.querySelectorAll(':scope>:not(.uws)')].forEach(n=>n.remove());if(pic){pic.classList.add('uwi');pic.style.width=pic.width*3+'px';pic.style.height=pic.height*3+'px';box.appendChild(pic);}   /* 3 screen px per art pixel, like the sparkles */
   upWow.at=performance.now();el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   try{Sfx.yay(.6);setTimeout(()=>{try{Sfx.coin(true);}catch(e){}},260);}catch(e){}buzz&&buzz('win');
-  const cv=el.querySelector('.uws'),x=cv.getContext('2d'),P=[],C=['#fffdf7','#ffd23f','#f49ab8','#fffdf7','#8fd17c'];
-  for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,v=18+Math.random()*44;P.push({a,v,c:C[i%C.length],s:Math.random()<.3?2:1,d:Math.random()*.25});}
+  const cv=pxCanvas(el.querySelector('.uws'),{live:true}),x=cv.getContext('2d'),P=[],C=['#fffdf7','#ffd23f','#ffffff','#ffd23f','#b8e0a8'];
+  for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=14+Math.random()*46;P.push({a,v,c:C[i%C.length],s:Math.random()<.3?2:1,d:Math.random()*.25});}
   const t0=performance.now(),id=++upWowT;
   const step=()=>{if(id!==upWowT)return;const t=(performance.now()-t0)/1000;x.clearRect(0,0,120,80);
-    P.forEach(p=>{const k=t-p.d;if(k<0||k>1.4)return;const r=p.v*(1-Math.pow(1-Math.min(1,k/1.1),3)),px=Math.round(60+Math.cos(p.a)*r*1.4),py=Math.round(40+Math.sin(p.a)*r*.9);
-      if(k>1.1&&Math.floor(k*20)%2)return;x.fillStyle=p.c;x.fillRect(px,py,p.s,p.s);if(p.s===2){x.fillRect(px-1,py+.5|0,1,1);x.fillRect(px+2,py+.5|0,1,1);}});
-    if(t<1.6)requestAnimationFrame(step);};
+    P.forEach((p,i)=>{const k=t-p.d;if(k<0)return;const r=p.v*(1-Math.pow(1-Math.min(1,k/1.1),3)),px=Math.round(60+Math.cos(p.a)*r*1.4),py=Math.round(40+Math.sin(p.a)*r*.9);
+      if(k>1.1&&(Math.floor(t*8)+i)%3===0)return;   /* then they stay and twinkle */x.fillStyle=p.c;x.fillRect(px,py,p.s,p.s);if(p.s===2){x.fillRect(px-1,py+.5|0,1,1);x.fillRect(px+2,py+.5|0,1,1);}});
+    if(t<3)requestAnimationFrame(step);};
   requestAnimationFrame(step);
   clearTimeout(upWow.h);upWow.h=setTimeout(upWowClose,2800);}
 function upWowClose(){const el=document.getElementById('upwow');if(el)el.classList.remove('show');upWowT++;}

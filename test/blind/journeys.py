@@ -2477,6 +2477,8 @@ def barn_tools(pw, chk, device):
         chk("tapping a tool on the wall opens its card", wait_text_fn(pg, lambda: B()["card"] == "Sickle", 6000), str(B()))
         c.press(pg.locator("#vegL button[data-k=sickle]")); pg.wait_for_timeout(500)
         chk("buying it: it is yours and costs 30", "sickle" in B()["own"] and V()["coins"] == 70, str(B()) + str(V()["coins"]))
+        chk("the upgrade moment shows the new tool", seen(pg.locator("#upwow.show")) and "sickle" in pg.locator("#upwow .uwl").text_content())
+        pg.evaluate("()=>window.__toolCard('sickle')"); pg.wait_for_timeout(200)
         chk("the card then says it is yours", seen(pg.get_by_text("Yours. It works on its own.")))
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
         chk("a tool you can't afford stays locked", pg.evaluate("()=>window.__toolCard('barrow')") is True)
