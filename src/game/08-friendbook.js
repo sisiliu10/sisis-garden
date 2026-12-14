@@ -150,10 +150,12 @@ function renderGardens(keep){
   if(others.length){box.appendChild(el('div','asec','other gardens'));const row=el('div','aothers');others.forEach(gd=>{const b=el('button','aoth');b.type='button';b.appendChild(avatarCv(gd.data.look,'fbav sm'));b.appendChild(el('span','',gd.data.name));b.onclick=()=>openFb(gd.id);row.appendChild(b);});box.appendChild(row);}
   renderFbPage();
 }
-function openFb(id){fbPage=id;fbTurn=true;renderGardens(true);if(innerWidth<=760)document.getElementById('fbR').scrollIntoView({block:'start',behavior:'smooth'});}
+/* on a phone one page at a time (Sisi, 14 Dec 2026: "simpler"): the list, or the page you tapped, with ← back */
+function fbOne(on){const p=document.querySelector('#gardens .falb');if(p){p.classList.toggle('onpage',!!on);p.scrollTop=0;}}
+function openFb(id){fbPage=id;fbTurn=true;renderGardens(true);fbOne(true);}
 function handleBox(){
   const box=el('form','aname');box.autocomplete='off';
-  box.appendChild(el('b','','Pick your username'));box.appendChild(el('span','fsmall','So your friends can find you. You can change it on your page.'));
+  box.appendChild(el('b','','Your username'));
   const row=el('div','fbin');row.appendChild(el('span','at','@'));const i=el('input','inp');i.maxLength=15;i.value=suggestHandle();i.setAttribute('autocapitalize','none');i.spellcheck=false;row.appendChild(i);box.appendChild(row);
   const b=el('button','fbtn red','Save');b.type='submit';box.appendChild(b);const er=el('div','fberr');box.appendChild(er);
   box.onsubmit=async e=>{e.preventDefault();const h=i.value.trim().replace(/^@/,'').toLowerCase();let m=handleError(h);if(!m&&window.__gardens&&!(await window.__gardens.handleFree(h)))m='@'+h+' is taken';if(m){er.textContent=m;return;}home.handle=h;persist();toast('You’re now @'+h,2200);renderGardens(true);};
@@ -175,7 +177,7 @@ function renderFbPage(){
   if(own&&!home||!own&&!gd){if(home)box.appendChild(el('div','empty','Pick someone on the left.'));return;}
   const d=own?home:gd.data,id=own?(myId||'me'):gd.id,bg=photoBg(id),fb=d.fb||{};
   const pg=el('div','apage');box.appendChild(pg);
-  const back=el('button','fbback','← back');back.type='button';back.onclick=()=>document.getElementById('fbL').scrollIntoView({block:'start',behavior:'smooth'});pg.appendChild(back);
+  const back=el('button','fbback','← back');back.type='button';back.onclick=()=>fbOne(false);pg.appendChild(back);
   const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);

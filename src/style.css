@@ -910,6 +910,8 @@
   .apg{padding:18px 12px 36px}
   .apol{width:94px}.gpols{gap:8px}
   .fbback{display:block}
+  .falb:not(.onpage) .apg.r,.falb:not(.onpage) .aspine,.falb.onpage .apg.l{display:none}
+  .falb.onpage .apg.r{border-top:3px solid var(--cocoa)}
   .afill label .small{min-width:96px}
 }
 /* ===== wardrobe: a mirror, wooden tabs, a clothes rail and cubbies ===== */
