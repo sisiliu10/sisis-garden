@@ -5,7 +5,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 14 Dec 2026, 00:05: Haus-Upgrades, Bank mit Tageswunsch, Upgrade-Moment (live)
+## 15 Dec 2026, 00:05: Haus-Upgrades, Bank mit Tageswunsch, Upgrade-Moment (live)
 - Sisi: "man sollte sein Haus upgraden können", "mehrere Häuser kaufen und austauschen (Iglu, Baumhaus, Villa)", "Dinger gut upgraden", "mehr Wow-Effekt" (Bild mit LEVEL UP!-Band).
 - Built (`10-house.js`): Häuser am Platz der Hütte, Tür immer bei HX: Hütte (gratis), Iglu 600 (nur Dez.-Feb. kaufbar), Villa 6000 + 40 Holz. "+ Add" -> Haus-Sticker -> Karte "Your house" (Sticker, ein Wort, Preis, erster Tipp "Build?", zweiter kauft). Gewohnt wird in `hs` der Münz-Zeile (öffentlich, Besucher sehen es).
 - Upgrade "Bench" (400 + 10 Holz), passt zu jedem Haus: ein freier Nachbar sitzt drauf und wünscht sich ein Gemüse (pro Tag und Garten fest); bringen = 2x Verkaufspreis + 5 Münzen, ein Herz (`townMem.h`), jedes dritte Herz ein Samen. Sind alle unterwegs, liegt ein Zettel auf der Bank.
