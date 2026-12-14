@@ -61,12 +61,12 @@ function drawBGIn(){
    grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"); each is a polyline */
-  {w:12,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
-  {w:8,p:[[61,163],[61,258],[84,258]]},                            /* the cottage door straight down, then across to the square */
-  {w:8,p:[[156,258],[190,258],[190,190]]},                         /* the square across, then straight up to the slide */
-  {w:8,p:[[120,374],[145,374]]},                                   /* across to the pool deck */
-  {w:8,p:[[120,374],[90,374]]},                                    /* across to the sandpit */
-  {w:8,p:[[120,570],[94,570]]},                                    /* to the washing line */
+  {w:10,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:10,p:[[61,163],[61,258],[84,258]]},                            /* the cottage door straight down, then across to the square */
+  {w:10,p:[[156,258],[190,258],[190,190]]},                         /* the square across, then straight up to the slide */
+  {w:10,p:[[120,374],[145,374]]},                                   /* across to the pool deck */
+  {w:10,p:[[120,374],[90,374]]},                                    /* across to the sandpit */
+  {w:10,p:[[120,570],[94,570]]},                                    /* to the washing line */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4};                                    /* the cobbled square round the fountain */
@@ -94,7 +94,7 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
      a little instead of running dead straight; only for drawing, walking and planting still use gdMask() */
   const m=new Uint8Array(m0),in0=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m0[y*MW+x];
   for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
-    if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
+    if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
   const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
   /* the paths and the square: rim where the shape meets grass, a darker lower rim (the path sits a little lower than the
      lawn, light comes from the top left), a lit row under the upper rim, the dirt itself */
