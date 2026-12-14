@@ -697,45 +697,47 @@ window.__fountain=()=>({frozen:winterOn(),spray:parts.filter(q=>q.kind==='spray'
 /* ================= cottage (outside) ================= */
 const HC=66, HB=158, HX=60; // house centre, base line, door centre (core coords)
 let smokeT=0;
+/* the cottage, bigger (Sisi, 14 Dec 2026): walls 44 x 27, a roof 24 rows high with eaves 70 wide; the door stays at HX */
+const HW=44,HWH=27,HRH=24,HEV=35;
 function drawCottage(t){
-  const x0=HC-18;
-  R(x0-1,HB-1,38,3,'#5f9a50');
-  // chimney
-  R(x0+25,HB-44,6,10,'#a99a8a');R(x0+24,HB-45,8,2,'#8a7b6c');R(x0+25,HB-43,1,9,'#c4b6a6');
-  // walls
-  R(x0+2,HB-21,32,21,'#8b6a4a');R(x0+3,HB-21,30,20,'#f4e8cf');R(x0+3,HB-21,30,2,'#e2d2b2');
-  R(x0+3,HB-3,30,3,'#c9b48e');for(let i=0;i<30;i+=5)R(x0+3+i,HB-3,1,3,'#b09a74');
-  // door
-  R(HX-5,HB-14,10,14,'#5a3420');R(HX-4,HB-13,8,13,'#9a6440');R(HX-4,HB-13,8,1,'#7a4a2f');
-  R(HX-2,HB-12,1,12,'#7a4a2f');R(HX+1,HB-12,1,12,'#7a4a2f');R(HX+2,HB-7,1,1,'#f2c94c');
-  R(HX-6,HB-1,12,1,'#b09a74');
-  // window with shutters + flower box
-  const nn=skyState().night;R(x0+21,HB-17,10,8,'#ffffff');R(x0+22,HB-16,8,6,mix('#8fc8f0','#ffd27a',nn));R(x0+25,HB-16,2,6,'#ffffff');R(x0+22,HB-14,8,1,'#ffffff');R(x0+23,HB-16,1,1,'#d6efff');
-  R(x0+19,HB-17,2,8,'#c0573a');R(x0+31,HB-17,2,8,'#c0573a');R(x0+19,HB-17,2,1,'#d9744c');R(x0+31,HB-17,2,1,'#d9744c');
-  R(x0+20,HB-8,12,2,'#7a4a2f');[[21,'#f49ab8'],[24,'#f2c94c'],[27,'#ffffff'],[30,'#f49ab8']].forEach(([a,c])=>{R(x0+a,HB-10,2,2,c);R(x0+a,HB-9,1,1,'#4f9e3f');});
-  // little sign with a heart
-  R(HX-4,HB-19,8,4,'#7a4a2f');R(HX-3,HB-18,6,2,'#a8714a');R(HX-2,HB-18,1,1,'#e8506c');R(HX,HB-18,1,1,'#e8506c');R(HX-1,HB-17,1,1,'#e8506c');
-  // roof
-  for(let i=0;i<20;i++){
-    const y=HB-40+i, w=Math.round(16+i*.65), x=HC-w;
+  const x0=HC-HW/2,top=HB-HWH,rt=top-HRH;
+  R(x0-2,HB-1,HW+4,3,'#5f9a50');
+  /* chimney */
+  R(HC+11,rt-4,7,14,'#a99a8a');R(HC+10,rt-5,9,2,'#8a7b6c');R(HC+11,rt-3,1,13,'#c4b6a6');
+  /* walls */
+  R(x0,top,HW,HWH,'#8b6a4a');R(x0+1,top,HW-2,HWH-1,'#f4e8cf');R(x0+1,top,HW-2,2,'#e2d2b2');
+  R(x0+1,HB-3,HW-2,3,'#c9b48e');for(let i=0;i<HW-2;i+=5)R(x0+1+i,HB-3,1,3,'#b09a74');
+  /* door */
+  R(HX-6,HB-17,12,17,'#5a3420');R(HX-5,HB-16,10,16,'#9a6440');R(HX-5,HB-16,10,1,'#7a4a2f');
+  R(HX-2,HB-15,1,15,'#7a4a2f');R(HX+1,HB-15,1,15,'#7a4a2f');R(HX+3,HB-8,1,1,'#f2c94c');
+  R(HX-7,HB-1,14,1,'#b09a74');
+  /* the little sign with a heart over the door */
+  R(HX-4,HB-22,8,4,'#7a4a2f');R(HX-3,HB-21,6,2,'#a8714a');R(HX-2,HB-21,1,1,'#e8506c');R(HX,HB-21,1,1,'#e8506c');R(HX-1,HB-20,1,1,'#e8506c');
+  /* window with shutters and a flower box, right of the door */
+  const nn=skyState().night,wx=HC+6;R(wx,HB-21,12,10,'#ffffff');R(wx+1,HB-20,10,8,mix('#8fc8f0','#ffd27a',nn));R(wx+5,HB-20,2,8,'#ffffff');R(wx+1,HB-17,10,1,'#ffffff');R(wx+2,HB-20,1,1,'#d6efff');
+  R(wx-3,HB-21,3,10,'#c0573a');R(wx+12,HB-21,3,10,'#c0573a');R(wx-3,HB-21,3,1,'#d9744c');R(wx+12,HB-21,3,1,'#d9744c');
+  R(wx-2,HB-10,16,2,'#7a4a2f');[[-1,'#f49ab8'],[2,'#f2c94c'],[5,'#ffffff'],[8,'#f49ab8'],[11,'#f2c94c']].forEach(([a,c])=>{R(wx+a,HB-12,2,2,c);R(wx+a,HB-11,1,1,'#4f9e3f');});
+  /* a small round window left of the door */
+  R(x0+4,HB-20,5,5,'#ffffff');R(x0+5,HB-19,3,3,mix('#8fc8f0','#ffd27a',nn));
+  /* roof */
+  for(let i=0;i<HRH;i++){const y=rt+i,w=Math.round(18+i*(HEV-18)/(HRH-1)),x=HC-w;
     R(x,y,w*2,1,i%4===3?'#b5552a':'#dd7a40');
-    if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#c4612f');
-  }
-  R(HC-16,HB-41,32,1,'#8a3f1e');R(HC-29,HB-21,58,1,'#8a3f1e');
-  R(HC-14,HB-37,5,1,'#f0965a');R(HC-17,HB-32,5,1,'#f0965a');
+    if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#c4612f');}
+  R(HC-18,rt-1,36,1,'#8a3f1e');R(HC-HEV,top-1,HEV*2,1,'#8a3f1e');
+  R(HC-16,rt+3,6,1,'#f0965a');R(HC-20,rt+8,6,1,'#f0965a');
   if(winterOn())drawRoofSnow(x0);
 }
-// a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
-// a white line on the gutter with small icicles under it, and a cap on the chimney
-function drawRoofSnow(x0){
-  R(HC-14,HB-43,28,1,SNW.dk);R(HC-16,HB-42,32,1,SNW.hi);R(HC-17,HB-42,1,1,SNW.dk);R(HC+16,HB-42,1,1,SNW.dk);
-  for(let i=-1;i<6;i++){const y=HB-40+i,w=Math.round(16+i*.65)+1,x=HC-w;
+/* a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
+   a white line on the gutter with small icicles under it, and a cap on the chimney */
+function drawRoofSnow(x0){const top=HB-HWH,rt=top-HRH;
+  R(HC-16,rt-3,32,1,SNW.dk);R(HC-18,rt-2,36,1,SNW.hi);R(HC-19,rt-2,1,1,SNW.dk);R(HC+18,rt-2,1,1,SNW.dk);
+  for(let i=-1;i<6;i++){const y=rt+i,w=Math.round(18+Math.max(0,i)*(HEV-18)/(HRH-1))+1,x=HC-w;
     if(i<3)R(x,y,w*2,1,i<1?SNW.hi:SNW.b);
     else for(let k=x;k<HC+w;k++){const d=(k*7+i)%5;if(i===3?d<4:i===4?d<2:d<1)R(k,y,1,1,k>HC?SNW.sh:SNW.b);}
     R(x-1,y,1,1,SNW.dk);R(HC+w,y,1,1,SNW.dk);}
-  for(let i=6;i<20;i++){const y=HB-40+i,w=Math.round(16+i*.65);R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
-  R(HC-29,HB-22,58,1,SNW.b);R(HC-29,HB-22,20,1,SNW.hi);
-  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,'#cfe8f8');R(k,HB-20,1,1,SNW.hi);}
-  R(x0+24,HB-47,8,2,SNW.b);R(x0+24,HB-47,5,1,SNW.hi);R(x0+23,HB-46,1,1,SNW.dk);R(x0+32,HB-46,1,1,SNW.dk);
+  for(let i=6;i<HRH;i++){const y=rt+i,w=Math.round(18+i*(HEV-18)/(HRH-1));R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
+  R(HC-HEV,top-2,HEV*2,1,SNW.b);R(HC-HEV,top-2,24,1,SNW.hi);
+  for(let k=HC-HEV+2;k<HC+HEV-1;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,top,1,l,'#cfe8f8');R(k,top,1,1,SNW.hi);}
+  R(HC+10,rt-7,9,2,SNW.b);R(HC+10,rt-7,6,1,SNW.hi);R(HC+9,rt-6,1,1,SNW.dk);R(HC+19,rt-6,1,1,SNW.dk);
 }
 
