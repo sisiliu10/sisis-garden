@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13853],["10-car.js",14125],["10-toys.js",14265],["10-zoo.js",14444],["10-whimsy.js",14840],["10-veg.js",15196],["10-travel.js",16093],["10-flora.js",16170],["10-lawn.js",16275],["03-barn.js",16421],["10-folk.js",16616],["10-town.js",16657],["10-cave.js",16770],["10-arcade.js",16968],["10-crush.js",17189],["10-twofold.js",17393],["10-claw.js",17709],["10-booth.js",17894],["10-coop.js",18041],["10-egg.js",18482],["11-sfx.js",18594],["12-compost-chat.js",18848],["12-safety.js",19010],["12-pinboard.js",19104],["12-records.js",19183],["12-polish.js",19227],["12-juice.js",19408],["12-portal.js",19599],["12-first.js",19688],["13-loop.js",19806]],"gl":3,"b":22806};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",511],["03-cottage.js",1204],["03-kitchen.js",1891],["03-arcroom.js",2080],["03-treehouse.js",2479],["03-forest.js",2619],["03-cafe.js",3350],["03-cafe-art.js",4809],["03-cafe-yard.js",5135],["03-focus.js",5422],["04-quiz.js",5691],["04-games.js",6340],["04-party.js",6541],["04-hang.js",6665],["04-slf.js",6775],["04-draw.js",6876],["05-live.js",7079],["06-ui.js",7181],["07-world.js",7450],["07-worldmap.js",7831],["07-thought.js",8041],["07-thought2.js",8560],["07-voyage.js",8909],["07-group.js",8955],["08-garden.js",9130],["08-friendbook.js",9776],["08-ideas.js",10044],["09-cuelume.js",10133],["09-sound.js",12185],["10-play.js",12433],["10-fish.js",12916],["10-dogsheet.js",13321],["10-shiba.js",13323],["10-coins.js",13382],["10-potion.js",13833],["10-car.js",14105],["10-toys.js",14245],["10-zoo.js",14424],["10-whimsy.js",14820],["10-veg.js",15176],["10-travel.js",16073],["10-flora.js",16150],["10-lawn.js",16255],["03-barn.js",16401],["10-folk.js",16596],["10-town.js",16637],["10-cave.js",16750],["10-arcade.js",16948],["10-crush.js",17169],["10-twofold.js",17373],["10-claw.js",17689],["10-booth.js",17874],["10-coop.js",18021],["10-egg.js",18462],["11-sfx.js",18574],["12-compost-chat.js",18828],["12-safety.js",18990],["12-pinboard.js",19084],["12-records.js",19163],["12-polish.js",19207],["12-juice.js",19388],["12-portal.js",19579],["12-first.js",19668],["13-loop.js",19786]],"gl":3,"b":22768};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797288472',
+      release: 'garden@1797288675',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288472'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797288675'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -821,8 +821,6 @@
 .chead{display:flex;justify-content:space-between;align-items:center;height:22px;font-size:13px;color:#9f9ca2}
 .chead .shg{margin:0}
 .cpan{position:relative;box-sizing:content-box;width:300px;height:360px;border:0;overflow:hidden}
-.cpg:not(.cov) .cpan>canvas{display:none}
-.cpan>canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
 .cfoot{height:40px;display:flex;align-items:center;justify-content:center;padding:0 30px}
 .cfoot .shnote{margin:0;font-size:12px;line-height:1.2;text-align:center}
 .shg{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#9f9ca2}
@@ -830,18 +828,12 @@
 .curl.next{right:4px}.curl.prev{left:4px;background-image:var(--cat-prev)}
 .curl:active{transform:translate(1px,1px)}
 /* one thing on the panel: picture and its tag */
-.shi{position:absolute;left:0;right:0}
-.shi .cart-pic{position:absolute;cursor:pointer;width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
+.shi{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.shi .cart-pic{cursor:pointer;width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
 .shi.wide .cart-pic{width:calc(var(--q)*69);height:calc(var(--q)*41)}
 .shi.hi{top:0;height:50%}.shi.lo{bottom:0;height:50%}.shi.solo{top:0;bottom:0}
-.shi.hi .cart-pic{right:5%;top:8%}
-.shi.lo .cart-pic{left:5%;bottom:8%}
-.shi.solo .cart-pic{left:0;right:0;margin:0 auto;top:22%}
-.ctag{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:52%;z-index:1}
-.shi.hi .ctag{left:5%;top:12%}
-.shi.lo .ctag{right:7%;bottom:8%;align-items:flex-end}
-.shi.solo .ctag{left:0;right:0;margin:0 auto;bottom:8%;max-width:none;width:max-content;align-items:center}
-.ctag .n{font-size:16px;line-height:19px;color:var(--ink)}
+.ctag{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ctag .n{font-size:16px;line-height:19px;color:var(--ink);text-align:center}
 .shc{font-size:12px;line-height:14px;color:var(--ink);opacity:.7}
 .shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;line-height:18px;font-weight:600;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 .shb:active{transform:translate(1px,1px)}
@@ -861,11 +853,11 @@
 .ccok:active,.ccno:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(42,36,48,.3)}
 .ccov{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;padding:0 4%}
 .ccov canvas{width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
-.ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:#fffdf7;text-shadow:3px 3px 0 #2a2430}
-.csub{position:absolute;left:0;right:0;top:calc(6% + 70px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:#ffd23f;text-shadow:2px 2px 0 #2a2430}
-.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 92px);display:flex;flex-direction:column;gap:2px}
-.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:#fffdf7;text-shadow:2px 2px 0 #2a2430;cursor:pointer}
-.ctoc button span:last-child{color:#ffd23f}
+.ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:var(--ink)}
+.csub{position:absolute;left:0;right:0;top:calc(6% + 50px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:#9f9ca2}
+.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 84px);display:flex;flex-direction:column;gap:2px}
+.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:var(--ink);cursor:pointer}
+.ctoc button span:last-child{color:#9f9ca2}
 .ctoc button:active{transform:translate(1px,1px)}
 
 /* friend book */
@@ -2088,16 +2080,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
    scroll, so the title never floats alone above half-cut stickers */
 .vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
 .vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
-/* paper catalogue (14 Dec 2026): each thing a sticker with its name and price centred under it, like the Help stickers */
-.cpg .shi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.cpg .shi .cart-pic{position:static}
-.cpg .ctag,.cpg .shi.hi .ctag,.cpg .shi.lo .ctag,.cpg .shi.solo .ctag{position:static;align-items:center;max-width:none;gap:2px;margin:0}
-.cpg .ctag .n{text-align:center}
-.cpg.cov .cpan>canvas{display:none}
-.cpg.cov .ctitle{color:var(--ink);text-shadow:none}
-.cpg.cov .csub{color:#9f9ca2;text-shadow:none}
-.cpg.cov .ctoc button{color:var(--ink);text-shadow:none}
-.cpg.cov .ctoc button span:last-child{color:#9f9ca2}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -16089,26 +16071,17 @@ function shopPreview(it){
   return pxCanvas(cv);
 }
 function openShop(){catAt=0;renderShop();shopM.classList.add('show');}
-function closeShop(){disarmBuy();if(typeof catNo==='function')catNo();shopM.classList.remove('show');}
+function closeShop(){catNo();shopM.classList.remove('show');}
 document.getElementById('shopNo').onclick=closeShop;
 shopM.addEventListener('click',e=>{if(e.target===shopM&&!catSwiped)closeShop();catSwiped=false;});
 let catSwiped=false;   /* a swipe that ends outside the book is no tap on the backdrop */
-/* buying takes two taps: the first one asks ("Buy 60?"), the second one buys (Sisi, 2 Dec 2026). A tap anywhere else in the
-   shop, closing it, or four seconds without a second tap and the button is back to its price. */
-let shopArm=null,shopArmT=0;
+/* buying: a tap on the sticker or its price opens a small card with Buy (Sisi, 14 Dec 2026: "mit purchase confirmation") */
 function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
-function disarmBuy(){if(!shopArm)return;clearTimeout(shopArmT);const {b,it}=shopArm;shopArm=null;if(b.isConnected){b.classList.remove('sure');shopPrice(b,it);}}
-function armBuy(b,it){disarmBuy();shopArm={b,it};b.classList.add('sure');b.innerHTML='Buy <i class="ci"></i>'+it.p+'?<i class="cart"></i>';
-  b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins? Tap again to buy');shopArmT=setTimeout(disarmBuy,4000);}
-shopM.addEventListener('pointerdown',e=>{if(shopArm&&!shopArm.b.contains(e.target))disarmBuy();},true);
-/* ---------- the catalogue (Sisi, 14 Dec 2026: "wie bei Panfu so ein Katalog"): a book you leaf through. Each page is a
-   coloured pixel panel with two things on it (the dream buys get a page each): picture, a paper name tag, a price button
-   with a cart. Phone: one page at a time; wider screens: two pages side by side. Turn pages with the curled corners, a
-   swipe or the arrow keys. The cover lists the chapters. Own art, own names, palette colours only. */
+/* ---------- the catalogue (Sisi, 14 Dec 2026: "wie bei Panfu so ein Katalog", then "Sticker sheet on paper"): a book you
+   leaf through. Each paper page holds two things (the dream buys get a page each) as die-cut stickers with the name and
+   price under them; a tap opens a small card with Buy. Phone: one page at a time; wider screens: two pages side by side.
+   Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
 const CAT_GRPS=['Garden','Potions','Cottage','Outfit','Pond'];
-const CAT_COL={Garden:[['#9fc4ef','#84bc52'],['#f2d16b','#7dc46c'],['#b8e0a8','#f4a7b9'],['#a8e0da','#82b05a']],
-  Potions:[['#c9a6e8','#eba3bb'],['#a8e0da','#c9a6e8']],Cottage:[['#f6ead2','#e9b9a9'],['#dfa868','#f6ead2']],
-  Outfit:[['#ffd23f','#f4a7b9'],['#9fc4ef','#ffd23f']],Pond:[['#7fb2e8','#52a3b4']]};
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){
@@ -16118,21 +16091,9 @@ function catBuild(){
   return P;
 }
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
-/* one pixel size per page: the panel is drawn at the same size as the things on it (q CSS px per art pixel) */
+/* q: CSS px per art pixel of the stickers (the same on one page) */
 function catSmall(){return innerWidth<356;}
 function catQ(pg){return pg.cover?(catSmall()?2:3):catSmall()?2:pg.items&&pg.items.some(x=>x.id==='car')?3:4;}
-function catBg(pg){
-  /* the panel: two colours split by a stepped diagonal, a few white sparkles */
-  const q=catQ(pg),W=Math.round((catSmall()?198:300)/q),H=Math.round((catSmall()?240:360)/q);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  const cols=pg.cover?['#84bc52','#4f9e43']:CAT_COL[pg.grp][pg.k%CAT_COL[pg.grp].length],flip=pg.k%2;
-  c.fillStyle=cols[0];c.fillRect(0,0,W,H);c.fillStyle=cols[1];
-  for(let x=0;x<W;x+=3){const y=Math.round(H*(flip?.43:.58)+(flip?1:-1)*x*.18);c.fillRect(x,y,3,H-y);}
-  c.fillStyle='#ffffff';const r=rng((pg.k+1)*97+(pg.grp||'c').length*13);
-  for(let i=0;i<4;i++){const x=3+Math.floor(r()*(W-6)),y=3+Math.floor(r()*(H-6));c.globalAlpha=.55;c.fillRect(x,y-1,1,3);c.fillRect(x-1,y,3,1);}
-  c.globalAlpha=1;
-  return pxCanvas(cv);
-}
 /* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
 function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
@@ -16152,7 +16113,7 @@ function catSlot(w,it,side){
   const b=document.createElement('button');b.type='button';b.className='shb';
   if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
   else{shopPrice(b,it);const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
-    b.onclick=()=>{if(wallet().n<it.p){disarmBuy();try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
+    b.onclick=()=>{if(wallet().n<it.p){try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
       catAsk(it);try{Sfx.click();}catch(e){}};}
   tag.append(nm);
   if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+' of '+mx;tag.append(tg);}
@@ -16163,7 +16124,6 @@ function catCurl(dir){
   b.onclick=e=>{e.stopPropagation();catGo(catAt+(dir==='next'?1:-1)*(catWide()?2:1));};return b;
 }
 function renderShop(){
-  disarmBuy();
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
@@ -16172,7 +16132,7 @@ function renderShop(){
   catPages.forEach((pg,i)=>{
     const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;
     const head=document.createElement('div');head.className='chead';
-    const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');pan.appendChild(catBg(pg));
+    const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
     if(pg.cover){
       const t=document.createElement('div');t.className='ctitle';t.id='shopT';t.textContent='Garden Catalogue';
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
@@ -16202,7 +16162,7 @@ function catShow(anim){
     p.classList.toggle('on',on);if(on&&anim){p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');}});
   const bk=document.querySelector('#shopList .cbook');if(bk)bk.classList.toggle('two',wide);
 }
-function catGo(i){if(!catPages)return;const was=catAt;catAt=i;catShow(false);if(catAt!==was){disarmBuy();catShow(true);try{Sfx.click();}catch(e){}}}
+function catGo(i){if(!catPages)return;const was=catAt;catAt=i;catShow(false);if(catAt!==was){catShow(true);try{Sfx.click();}catch(e){}}}
 /* the purchase confirmation (Sisi, 14 Dec 2026): a pixel card over the book with the picture, "Buy X for N?", Buy / Not now */
 function catAsk(it){
   catNo();const cat=shopM.querySelector('.cat'),d=document.createElement('div');d.className='cconf';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Purchase confirmation');
@@ -16225,7 +16185,9 @@ shopM.addEventListener('pointerup',e=>{if(!catSw)return;const dx=e.clientX-catSw
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){catSwiped=true;setTimeout(()=>catSwiped=false,400);}if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)catGo(catAt+(dx<0?1:-1)*(catWide()?2:1));});
 addEventListener('keydown',e=>{if(!shopM.classList.contains('show'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();catGo(catAt+(e.key==='ArrowRight'?1:-1)*(catWide()?2:1));}
-  else if(e.key==='Escape'){if(shopM.querySelector('.cconf'))catNo();else closeShop();}});
+  });
+/* Escape with the card open closes only the card (before the general Escape that closes every panel) */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&shopM.classList.contains('show')&&shopM.querySelector('.cconf')){e.stopImmediatePropagation();e.preventDefault();catNo();}},true);
 let catSmallWas=null;addEventListener('resize',()=>{if(!shopM.classList.contains('show'))return;if(catSmallWas!==catSmall()){catSmallWas=catSmall();renderShop();}else catShow(false);});
 /* tests: open the page that holds a thing */
 window.__catGo=id=>{if(!catPages)return -1;const i=catPages.findIndex(p=>p.items&&p.items.some(x=>x.id===id));if(i>=0)catGo(i);return catAt;};
@@ -22801,7 +22763,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797288472"></script>
+<script src="config.js?v=1797288675"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22969,7 +22931,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 23:47';
+  const BUILD = '14.12. 23:51';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23816,7 +23778,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:47';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 23:51';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

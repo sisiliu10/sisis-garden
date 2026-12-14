@@ -265,26 +265,17 @@ function shopPreview(it){
   return pxCanvas(cv);
 }
 function openShop(){catAt=0;renderShop();shopM.classList.add('show');}
-function closeShop(){disarmBuy();if(typeof catNo==='function')catNo();shopM.classList.remove('show');}
+function closeShop(){catNo();shopM.classList.remove('show');}
 document.getElementById('shopNo').onclick=closeShop;
 shopM.addEventListener('click',e=>{if(e.target===shopM&&!catSwiped)closeShop();catSwiped=false;});
 let catSwiped=false;   /* a swipe that ends outside the book is no tap on the backdrop */
-/* buying takes two taps: the first one asks ("Buy 60?"), the second one buys (Sisi, 2 Dec 2026). A tap anywhere else in the
-   shop, closing it, or four seconds without a second tap and the button is back to its price. */
-let shopArm=null,shopArmT=0;
+/* buying: a tap on the sticker or its price opens a small card with Buy (Sisi, 14 Dec 2026: "mit purchase confirmation") */
 function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins');}
-function disarmBuy(){if(!shopArm)return;clearTimeout(shopArmT);const {b,it}=shopArm;shopArm=null;if(b.isConnected){b.classList.remove('sure');shopPrice(b,it);}}
-function armBuy(b,it){disarmBuy();shopArm={b,it};b.classList.add('sure');b.innerHTML='Buy <i class="ci"></i>'+it.p+'?<i class="cart"></i>';
-  b.setAttribute('aria-label','Buy '+it.n+' for '+it.p+' coins? Tap again to buy');shopArmT=setTimeout(disarmBuy,4000);}
-shopM.addEventListener('pointerdown',e=>{if(shopArm&&!shopArm.b.contains(e.target))disarmBuy();},true);
-/* ---------- the catalogue (Sisi, 14 Dec 2026: "wie bei Panfu so ein Katalog"): a book you leaf through. Each page is a
-   coloured pixel panel with two things on it (the dream buys get a page each): picture, a paper name tag, a price button
-   with a cart. Phone: one page at a time; wider screens: two pages side by side. Turn pages with the curled corners, a
-   swipe or the arrow keys. The cover lists the chapters. Own art, own names, palette colours only. */
+/* ---------- the catalogue (Sisi, 14 Dec 2026: "wie bei Panfu so ein Katalog", then "Sticker sheet on paper"): a book you
+   leaf through. Each paper page holds two things (the dream buys get a page each) as die-cut stickers with the name and
+   price under them; a tap opens a small card with Buy. Phone: one page at a time; wider screens: two pages side by side.
+   Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
 const CAT_GRPS=['Garden','Potions','Cottage','Outfit','Pond'];
-const CAT_COL={Garden:[['#9fc4ef','#84bc52'],['#f2d16b','#7dc46c'],['#b8e0a8','#f4a7b9'],['#a8e0da','#82b05a']],
-  Potions:[['#c9a6e8','#eba3bb'],['#a8e0da','#c9a6e8']],Cottage:[['#f6ead2','#e9b9a9'],['#dfa868','#f6ead2']],
-  Outfit:[['#ffd23f','#f4a7b9'],['#9fc4ef','#ffd23f']],Pond:[['#7fb2e8','#52a3b4']]};
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){
@@ -294,21 +285,9 @@ function catBuild(){
   return P;
 }
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
-/* one pixel size per page: the panel is drawn at the same size as the things on it (q CSS px per art pixel) */
+/* q: CSS px per art pixel of the stickers (the same on one page) */
 function catSmall(){return innerWidth<356;}
 function catQ(pg){return pg.cover?(catSmall()?2:3):catSmall()?2:pg.items&&pg.items.some(x=>x.id==='car')?3:4;}
-function catBg(pg){
-  /* the panel: two colours split by a stepped diagonal, a few white sparkles */
-  const q=catQ(pg),W=Math.round((catSmall()?198:300)/q),H=Math.round((catSmall()?240:360)/q);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  const cols=pg.cover?['#84bc52','#4f9e43']:CAT_COL[pg.grp][pg.k%CAT_COL[pg.grp].length],flip=pg.k%2;
-  c.fillStyle=cols[0];c.fillRect(0,0,W,H);c.fillStyle=cols[1];
-  for(let x=0;x<W;x+=3){const y=Math.round(H*(flip?.43:.58)+(flip?1:-1)*x*.18);c.fillRect(x,y,3,H-y);}
-  c.fillStyle='#ffffff';const r=rng((pg.k+1)*97+(pg.grp||'c').length*13);
-  for(let i=0;i<4;i++){const x=3+Math.floor(r()*(W-6)),y=3+Math.floor(r()*(H-6));c.globalAlpha=.55;c.fillRect(x,y-1,1,3);c.fillRect(x-1,y,3,1);}
-  c.globalAlpha=1;
-  return pxCanvas(cv);
-}
 /* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
 function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
@@ -328,7 +307,7 @@ function catSlot(w,it,side){
   const b=document.createElement('button');b.type='button';b.className='shb';
   if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
   else{shopPrice(b,it);const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
-    b.onclick=()=>{if(wallet().n<it.p){disarmBuy();try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
+    b.onclick=()=>{if(wallet().n<it.p){try{Sfx.err();}catch(e){}b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
       catAsk(it);try{Sfx.click();}catch(e){}};}
   tag.append(nm);
   if(mx>1&&cnt){const tg=document.createElement('span');tg.className='shc';tg.textContent=cnt+' of '+mx;tag.append(tg);}
@@ -339,7 +318,6 @@ function catCurl(dir){
   b.onclick=e=>{e.stopPropagation();catGo(catAt+(dir==='next'?1:-1)*(catWide()?2:1));};return b;
 }
 function renderShop(){
-  disarmBuy();
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
@@ -348,7 +326,7 @@ function renderShop(){
   catPages.forEach((pg,i)=>{
     const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;
     const head=document.createElement('div');head.className='chead';
-    const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');pan.appendChild(catBg(pg));
+    const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
     if(pg.cover){
       const t=document.createElement('div');t.className='ctitle';t.id='shopT';t.textContent='Garden Catalogue';
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
@@ -378,7 +356,7 @@ function catShow(anim){
     p.classList.toggle('on',on);if(on&&anim){p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');}});
   const bk=document.querySelector('#shopList .cbook');if(bk)bk.classList.toggle('two',wide);
 }
-function catGo(i){if(!catPages)return;const was=catAt;catAt=i;catShow(false);if(catAt!==was){disarmBuy();catShow(true);try{Sfx.click();}catch(e){}}}
+function catGo(i){if(!catPages)return;const was=catAt;catAt=i;catShow(false);if(catAt!==was){catShow(true);try{Sfx.click();}catch(e){}}}
 /* the purchase confirmation (Sisi, 14 Dec 2026): a pixel card over the book with the picture, "Buy X for N?", Buy / Not now */
 function catAsk(it){
   catNo();const cat=shopM.querySelector('.cat'),d=document.createElement('div');d.className='cconf';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Purchase confirmation');
@@ -401,7 +379,9 @@ shopM.addEventListener('pointerup',e=>{if(!catSw)return;const dx=e.clientX-catSw
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){catSwiped=true;setTimeout(()=>catSwiped=false,400);}if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)catGo(catAt+(dx<0?1:-1)*(catWide()?2:1));});
 addEventListener('keydown',e=>{if(!shopM.classList.contains('show'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();catGo(catAt+(e.key==='ArrowRight'?1:-1)*(catWide()?2:1));}
-  else if(e.key==='Escape'){if(shopM.querySelector('.cconf'))catNo();else closeShop();}});
+  });
+/* Escape with the card open closes only the card (before the general Escape that closes every panel) */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&shopM.classList.contains('show')&&shopM.querySelector('.cconf')){e.stopImmediatePropagation();e.preventDefault();catNo();}},true);
 let catSmallWas=null;addEventListener('resize',()=>{if(!shopM.classList.contains('show'))return;if(catSmallWas!==catSmall()){catSmallWas=catSmall();renderShop();}else catShow(false);});
 /* tests: open the page that holds a thing */
 window.__catGo=id=>{if(!catPages)return -1;const i=catPages.findIndex(p=>p.items&&p.items.some(x=>x.id===id));if(i>=0)catGo(i);return catAt;};

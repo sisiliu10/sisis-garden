@@ -732,8 +732,6 @@
 .chead{display:flex;justify-content:space-between;align-items:center;height:22px;font-size:13px;color:#9f9ca2}
 .chead .shg{margin:0}
 .cpan{position:relative;box-sizing:content-box;width:300px;height:360px;border:0;overflow:hidden}
-.cpg:not(.cov) .cpan>canvas{display:none}
-.cpan>canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
 .cfoot{height:40px;display:flex;align-items:center;justify-content:center;padding:0 30px}
 .cfoot .shnote{margin:0;font-size:12px;line-height:1.2;text-align:center}
 .shg{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490}
@@ -741,18 +739,12 @@
 .curl.next{right:4px}.curl.prev{left:4px;background-image:var(--cat-prev)}
 .curl:active{transform:translate(1px,1px)}
 /* one thing on the panel: picture and its tag */
-.shi{position:absolute;left:0;right:0}
-.shi .cart-pic{position:absolute;cursor:pointer;width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
+.shi{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.shi .cart-pic{cursor:pointer;width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
 .shi.wide .cart-pic{width:calc(var(--q)*69);height:calc(var(--q)*41)}
 .shi.hi{top:0;height:50%}.shi.lo{bottom:0;height:50%}.shi.solo{top:0;bottom:0}
-.shi.hi .cart-pic{right:5%;top:8%}
-.shi.lo .cart-pic{left:5%;bottom:8%}
-.shi.solo .cart-pic{left:0;right:0;margin:0 auto;top:22%}
-.ctag{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:52%;z-index:1}
-.shi.hi .ctag{left:5%;top:12%}
-.shi.lo .ctag{right:7%;bottom:8%;align-items:flex-end}
-.shi.solo .ctag{left:0;right:0;margin:0 auto;bottom:8%;max-width:none;width:max-content;align-items:center}
-.ctag .n{font-size:16px;line-height:19px;color:var(--ink)}
+.ctag{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ctag .n{font-size:16px;line-height:19px;color:var(--ink);text-align:center}
 .shc{font-size:12px;line-height:14px;color:var(--ink);opacity:.7}
 .shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;line-height:18px;font-weight:600;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 .shb:active{transform:translate(1px,1px)}
@@ -772,11 +764,11 @@
 .ccok:active,.ccno:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(42,36,48,.3)}
 .ccov{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;padding:0 4%}
 .ccov canvas{width:calc(var(--q)*37);height:calc(var(--q)*31);image-rendering:pixelated}
-.ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:#fffdf7;text-shadow:3px 3px 0 #2a2430}
-.csub{position:absolute;left:0;right:0;top:calc(6% + 70px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:#ffd23f;text-shadow:2px 2px 0 #2a2430}
-.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 92px);display:flex;flex-direction:column;gap:2px}
-.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:#fffdf7;text-shadow:2px 2px 0 #2a2430;cursor:pointer}
-.ctoc button span:last-child{color:#ffd23f}
+.ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:var(--ink)}
+.csub{position:absolute;left:0;right:0;top:calc(6% + 50px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:#8b8490}
+.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 84px);display:flex;flex-direction:column;gap:2px}
+.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:var(--ink);cursor:pointer}
+.ctoc button span:last-child{color:#9f9ca2}
 .ctoc button:active{transform:translate(1px,1px)}
 
 /* friend book */
@@ -1999,13 +1991,3 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
    scroll, so the title never floats alone above half-cut stickers */
 .vegl.packets>.vglv{position:sticky;top:-4px;z-index:2;background:#fffdf7;padding-top:6px;margin-top:-4px}
 .vegl.packets.seeds{scroll-snap-type:y mandatory;position:relative}.vegl.packets>.vegs{scroll-snap-align:start;scroll-margin-top:var(--vghh,50px)}   /* it comes to rest on a whole row, no half-cut names under the level */
-/* paper catalogue (14 Dec 2026): each thing a sticker with its name and price centred under it, like the Help stickers */
-.cpg .shi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.cpg .shi .cart-pic{position:static}
-.cpg .ctag,.cpg .shi.hi .ctag,.cpg .shi.lo .ctag,.cpg .shi.solo .ctag{position:static;align-items:center;max-width:none;gap:2px;margin:0}
-.cpg .ctag .n{text-align:center}
-.cpg.cov .cpan>canvas{display:none}
-.cpg.cov .ctitle{color:var(--ink);text-shadow:none}
-.cpg.cov .csub{color:#8b8490;text-shadow:none}
-.cpg.cov .ctoc button{color:var(--ink);text-shadow:none}
-.cpg.cov .ctoc button span:last-child{color:#9f9ca2}
