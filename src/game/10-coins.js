@@ -324,7 +324,7 @@ function catSlot(w,it,side){
   d.className='shi '+side+(have?' have':'')+(it.id==='car'?' wide':'');
   const pv=catSticker(shopPreview(it));
   const tag=document.createElement('div');tag.className='ctag';
-  const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?it.n+' ('+w.bait+' left)':it.n;
+  const nm=document.createElement('span');nm.className='n';nm.textContent=it.id==='bait'&&w.bait?'Bait ('+w.bait+' left)':it.n.replace(/ (by|along|at|in|for) .*$/,'');
   const b=document.createElement('button');b.type='button';b.className='shb';
   if(have){b.textContent=it.acc?'In the wardrobe':mx>1?'All '+mx+' bought':'Bought';b.disabled=true;}
   else{shopPrice(b,it);const poor=w.n<it.p;b.classList.toggle('poor',poor);b.setAttribute('aria-disabled',poor?'true':'false');
@@ -346,7 +346,7 @@ function renderShop(){
   catPages=catBuild();
   const book=document.createElement('div');book.className='cbook';box.appendChild(book);
   catPages.forEach((pg,i)=>{
-    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf');p.dataset.i=i;
+    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;
     const head=document.createElement('div');head.className='chead';
     const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');pan.appendChild(catBg(pg));
     if(pg.cover){
