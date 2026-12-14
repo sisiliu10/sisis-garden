@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1890],["03-arcroom.js",2079],["03-treehouse.js",2478],["03-forest.js",2618],["03-cafe.js",3348],["03-cafe-art.js",4760],["03-cafe-yard.js",5084],["03-focus.js",5371],["04-quiz.js",5640],["04-games.js",6289],["04-party.js",6490],["04-hang.js",6614],["04-slf.js",6724],["04-draw.js",6825],["05-live.js",7028],["06-ui.js",7130],["07-world.js",7399],["07-worldmap.js",7780],["07-thought.js",7990],["07-thought2.js",8509],["07-voyage.js",8858],["07-group.js",8904],["08-garden.js",9079],["08-friendbook.js",9724],["08-ideas.js",9992],["09-cuelume.js",10081],["09-sound.js",12133],["10-play.js",12380],["10-fish.js",12863],["10-dogsheet.js",13268],["10-shiba.js",13270],["10-coins.js",13329],["10-potion.js",13695],["10-car.js",13967],["10-toys.js",14107],["10-zoo.js",14286],["10-whimsy.js",14682],["10-veg.js",15038],["10-travel.js",15842],["10-flora.js",15919],["10-lawn.js",16024],["03-barn.js",16170],["10-folk.js",16366],["10-town.js",16407],["10-cave.js",16520],["10-arcade.js",16718],["10-crush.js",16939],["10-twofold.js",17143],["10-claw.js",17459],["10-booth.js",17644],["10-coop.js",17791],["10-egg.js",18232],["11-sfx.js",18344],["12-compost-chat.js",18587],["12-safety.js",18749],["12-pinboard.js",18843],["12-records.js",18922],["12-polish.js",18966],["12-juice.js",19093],["12-portal.js",19284],["12-first.js",19373],["13-loop.js",19491]],"gl":3,"b":22406};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",510],["03-cottage.js",1203],["03-kitchen.js",1890],["03-arcroom.js",2079],["03-treehouse.js",2478],["03-forest.js",2618],["03-cafe.js",3348],["03-cafe-art.js",4760],["03-cafe-yard.js",5084],["03-focus.js",5371],["04-quiz.js",5640],["04-games.js",6289],["04-party.js",6490],["04-hang.js",6614],["04-slf.js",6724],["04-draw.js",6825],["05-live.js",7028],["06-ui.js",7130],["07-world.js",7399],["07-worldmap.js",7780],["07-thought.js",7990],["07-thought2.js",8509],["07-voyage.js",8858],["07-group.js",8904],["08-garden.js",9079],["08-friendbook.js",9724],["08-ideas.js",9992],["09-cuelume.js",10081],["09-sound.js",12133],["10-play.js",12380],["10-fish.js",12863],["10-dogsheet.js",13268],["10-shiba.js",13270],["10-coins.js",13329],["10-potion.js",13695],["10-car.js",13967],["10-toys.js",14107],["10-zoo.js",14286],["10-whimsy.js",14682],["10-veg.js",15038],["10-travel.js",15845],["10-flora.js",15922],["10-lawn.js",16027],["03-barn.js",16173],["10-folk.js",16368],["10-town.js",16409],["10-cave.js",16522],["10-arcade.js",16720],["10-crush.js",16941],["10-twofold.js",17145],["10-claw.js",17461],["10-booth.js",17646],["10-coop.js",17793],["10-egg.js",18234],["11-sfx.js",18346],["12-compost-chat.js",18589],["12-safety.js",18751],["12-pinboard.js",18845],["12-records.js",18924],["12-polish.js",18968],["12-juice.js",19095],["12-portal.js",19286],["12-first.js",19375],["13-loop.js",19493]],"gl":3,"b":22418};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797278735',
+      release: 'garden@1797279259',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797278735'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797279259'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2012,6 +2012,16 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .mlt .md{font-size:11px;line-height:13px}
 .mlt.new .mt{font-weight:700}
 @media (min-width:600px){.mltl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* a tool's card in the barn: the tool big in the middle, one line, the price button (Sisi, 14 Dec 2026) */
+.vegl.bntool{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px;text-align:center}
+.bntool .bnpic{display:flex;align-items:flex-end;justify-content:center;min-height:64px}
+.bntool .bnpic canvas{image-rendering:pixelated}
+.bntool .bnfx{margin:0;font-size:15px;line-height:20px;color:var(--ink);max-width:260px}
+.bntool .bnbuy{width:auto;min-width:120px;margin-top:4px}
+.bntool .bnbuy:disabled{background:#fffdf7;color:#4a3830;cursor:default}
+.vegl.bntool~.vegn{text-align:center;color:#4a3830}
+.vegl.bntool~.vegn:empty{display:none}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -17641,7 +17651,10 @@ function farmLandscape(win){
     R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
   }
-  for(const y of [754,1059])for(const x of [6,134]){
+  /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
+     the top, no row of crowns across it, and the lighter yard grass thins out upwards instead of starting at a line */
+  {const fr=rng(4471);for(let i=0;i<900;i++){const x=4+Math.floor(fr()*232),d=Math.floor(Math.pow(fr(),1.8)*30),y=751-d;R(x,y,2,1,fr()<.6?'#8fd17c':'#7dc46c');}}
+  for(const y of [1059])for(const x of [6,134]){
     const len=100;
     for(const dy of [-7,-3]){
       R(x,y+dy,len,3,'#6e4632');R(x,y+dy,len,1,'#cf9670');
@@ -17652,7 +17665,7 @@ function farmLandscape(win){
     }
   }
   // Clumps leave open breaks between crowns. The cottage is the tallest landmark.
-  for(const [x,y,r] of [[3,728,22],[36,711,17],[65,721,24],[93,710,12],[144,710,17],[218,715,24],
+  for(const [x,y,r] of [[3,728,22],[218,715,24],
     [6,1068,26],[47,1090,19],[91,1079,14],[160,1100,20],[196,1082,19],[232,1069,29]])
     farmTree(x,y,r,win,{fruit:x===65?7:0});
   for(const [x,y,r] of [[9,762,11],[22,770,7],[231,787,9],[5,859,7],[0,884,11],[234,925,8],[238,953,11],[12,1039,8]])
@@ -17913,7 +17926,7 @@ function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});
-  vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
+  vgHeldItem().forEach(o=>L.push(o));vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
 /* a harvested crop hops into the crate in an arc, stretched while it flies, and the crate squashes when it lands (13 Dec 2026) */
 let vgFly=[];
 let vgLand=[];   /* where the harvest went (Sisi, 13 Dec 2026: "clearer where the produce goes"): it lands in the crate with a bounce, a few sparks and "+1" over it */
@@ -17971,11 +17984,13 @@ function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:perf
 function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
 function vegTap(x,y){
   if(scene!=='garden')return false;
-  if(vgCrateAt(x,y)){openVegCrate();return true;}
+  if(vgCrateAt(x,y)){vgHold=null;openVegCrate();return true;}
   {const lot=vgLotAt(x,y);if(lot>=0&&vgPlotAt(x,y)<0){if(visiting)return false;openVegBuild(lot);return true;}}
   if(vgBushAt(x,y)){if(visiting){vgSayAt(VBUSH.x,VBUSH.y,vgBushRipe()?'Ripe berries':'Picked today');return true;}gGo(VBUSH.x-13,VBUSH.y-5,()=>{av.back=false;av.dir=1;vgPickBush();});return true;}
-  const i=vgPlotAt(x,y);if(i<0)return false;
+  const i=vgPlotAt(x,y);if(i<0){vgHold=null;return false;}
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
+  if(!q&&!visiting&&vgSowHeld(i)){if(av.y>700){const bd=VBEDS[vgBedOf(i)],fr=i%6>=3;gGo(cx,fr?bd.y1+11:bd.y0-9,()=>{av.back=fr;});}return true;}   /* the seed in hand */
+  if(q)vgHold=null;
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
   if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i);vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
@@ -18096,25 +18111,22 @@ vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div>
 document.body.appendChild(vgM);
 const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
-/* sowing a whole bed at once (Sisi, 13 Dec 2026: "more logical and fun"): with more than one empty plot the menu asks
-   "This plot" or "Every empty plot" (remembered on this device); every empty plot sows the nearest first, as many as you
-   can pay for. No order tags on the seeds (Sisi, 14 Dec 2026). */
-/* one plot unless you pick the whole bed, and never more than that bed (Sisi, 14 Dec 2026: sowing filled every bed) */
-let vgAll=(()=>{try{return localStorage.getItem('garden-sowbed')==='1';}catch(e){return false;}})();
-function vgEmpty(i){const m=vgMine(),[x0,y0]=VPLOTS[i];return VPLOTS.map((p,j)=>j).filter(j=>vgBedOf(j)===vgBedOf(i)&&vgOwnedPlot(j)&&!m.p[j]).sort((a,b)=>(a===i?-1:b===i?1:Math.hypot(VPLOTS[a][0]-x0,VPLOTS[a][1]-y0)-Math.hypot(VPLOTS[b][0]-x0,VPLOTS[b][1]-y0)));}
-function vgSowMany(i,k){const js=vgAll&&!frOn()?vgEmpty(i):[i];let n=0;for(const j of js){if(!vgPlant(j,k))break;n++;}
-  if(n>1)vgSay(i,vegBy(k).n+' in '+n+' plots, ready in '+vgTime(vegBy(k).ms));return n>0;}
+/* sowing by tapping (Sisi, 14 Dec 2026: "one plot or the whole field should be decided by tapping, not by a switch, too
+   text heavy"): you pick a seed once and then hold it, a little picture of it over your head; every tap on an empty plot sows
+   it straight away (tap tap tap along a bed, like harvesting). Tapping anything else, running out of coins, or half a minute
+   without sowing puts it away. */
+let vgHold=null;   /* {k, at} */
+const vgHolding=()=>!!vgHold&&!visiting&&scene==='garden'&&performance.now()-vgHold.at<30000;
+function vgSowHeld(i){if(!vgHolding()||frOn())return false;const ok=vgPlant(i,vgHold.k);if(ok)vgHold.at=performance.now();else vgHold=null;return ok;}
+function vgHeldItem(){if(!vgHolding())return [];const k=vgHold.k;
+  return [{y:av.y+.4,d:()=>{const t=performance.now()/1000,x=Math.round(av.x)+9,y=Math.round(av.y)-30-(Math.floor(t*2.5)%2);vegArt((a,b,c)=>R(a,b,1,1,c),k,x,y);}}];}
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-  const empty=vgEmpty(i),many=empty.length>1&&!frOn(),cnt=many&&vgAll?empty.length:1;
+  const cnt=1;
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}
-  if(many){const sw=document.createElement('div');sw.className='vgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Where to sow');
-    [['one','This plot'],['all','Whole bed ('+empty.length+')']].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.textContent=label;
-      b.setAttribute('aria-pressed',String((key==='all')===vgAll));b.onclick=()=>{vgAll=key==='all';try{localStorage.setItem('garden-sowbed',vgAll?'1':'0');}catch(e){}openVegSeeds(i);};sw.appendChild(b);});
-    box.appendChild(sw);}
   /* seed packets on a shelf (Sisi, 13 Dec 2026: "not a long list, whimsical, cozy"): each a little paper packet with a tear
      line on top, a window in its vegetable's colour with the picture, the name, how long it grows and what it costs */
   const pkCol=k=>{const a=VEG_ART[k],c=a?a[1]:{};return c.o||c.r||c.u||c.y||c.P||c.G||'#8fd17c';};
@@ -18131,7 +18143,7 @@ function openVegSeeds(i){
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
     b.append(win,pgEl('b','vgnm',v.n),info);
-    b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
+    b.title='Sells for '+v.sell;b.onclick=()=>{if(vgPlant(i,v.k)){vgHold=frOn()?null:{k:v.k,at:performance.now()};vgClose();}};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}
 /* the crate (Sisi, 14 Dec 2026: "present the vegetables more nicely, not like this"): no list, the same die-cut stickers as
@@ -18200,6 +18212,7 @@ window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;c
   try{X.fillStyle='#7dc46c';X.fillRect(0,0,260,60);const t=performance.now()/1000;[-1,-.5,0,.5,1].forEach((k,i)=>{const dx=26+i*50-VCRATE.x,dy=52-VCRATE.y-4;
     X.setTransform(1,0,0,1,dx,dy);sqDrawK(k,VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t));});}finally{X.setTransform(1,0,0,1,0,0);X=keep;}return cv.toDataURL();};
 window.__vegFill=o=>{const m=vgMine();Object.assign(m.b,o);openVegCrate();};   // tests: put things in your crate and open it
+window.__vegUnsow=(i,n)=>{const m=vgMine();m.p[i]=null;vgSave();const w=wallet();w.n=n;saveWallet();vgHold=null;};   // tests
 window.__vegPut=(i,k,ago)=>{const m=vgMine();m.p[i]={c:k,t:vgNow()-(ago||0)};vgSave();};   // tests: a crop in a plot, sown some time ago
 window.__vgLevel=()=>vgLvBar();window.__vgXP=n=>{const m=vgMine();m.x=n;vgSave();};   // tests
 window.__vgCoins=n=>{const w=wallet();w.n=n;saveWallet();paintCoins();};   // tests
@@ -18548,13 +18561,13 @@ window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=fa
    bought; visitors see the host's board and cannot buy. Tests: window.__barn, __barnSpot. */
 const BN_TOOLS=[
   {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',x:62},
-  {id:'rake',n:'Rake',p:45,fx:'Pulls every wild patch at once.',x:84},
+  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',x:84},
   {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',x:106},
-  {id:'shovel',n:'Shovel',p:80,fx:'Dig the spot that turns up in the meadow every day.',x:128},
-  {id:'shears',n:'Shears',p:100,fx:'5 berries from the bush instead of 3.',x:150},
-  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables start growing a bit ahead.',x:40},
-  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell your vegetables from anywhere: + Add.',x:0},
-  {id:'saw',n:'Chainsaw',p:250,fx:'Cut 3 logs of firewood a day at the block. Sell them from the crate.',x:0},
+  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',x:128},
+  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',x:150},
+  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',x:40},
+  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',x:0},
+  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',x:0},
 ];
 BN_TOOLS.forEach(t=>SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'}));
 const bnTool=id=>BN_TOOLS.find(t=>t.id===id);
@@ -18674,17 +18687,16 @@ function bnTag(x,y,p){const s=String(p),w=s.length*4+9,L=x-(w>>1);R(L,y,w,7,'#3b
   R(L+2,y+2,3,3,'#ffd23f');R(L+2,y+2,1,1,'#f6ead2');pxDigits(L+6,y+3,s);}
 
 /* ---- the card: what a tool does, buy it ---- */
-function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting&&toolOwn(id),theirs=visiting&&bnHas(id);
+function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting&&toolOwn(id),theirs=visiting&&bnHas(id),coins=wallet().n;
+  /* one centred column (Sisi, 14 Dec 2026, "Fix"): the tool big, one short line, then the price button; nothing fades */
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent=it.n;
-  const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl seeds bntool';
-  const b=document.createElement(mine||visiting?'div':'button');b.className='vegs';b.dataset.k=id;
-  const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',it.fx));
-  b.append(bnToolCanvas(id),tx);
-  if(!mine&&!visiting){const coins=wallet().n;b.type='button';b.disabled=coins<it.p;b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');
-    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(it.p)));b.appendChild(pr);
-    b.onclick=()=>{if(toolBuy(id))openToolCard(id);};}
-  box.appendChild(b);
-  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don’t have this one yet.'):wallet().n<it.p?'You need '+(it.p-wallet().n)+' more coins.':'Tap to buy it.';
+  const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl bntool';
+  const pic=document.createElement('div');pic.className='bnpic';const cv=bnToolCanvas(id);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);
+  box.append(pic,pgEl('p','bnfx',it.fx));
+  if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
+    b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');const ci=document.createElement('i');ci.className='ci';b.append(ci,pgEl('span','vn',String(it.p)));
+    b.onclick=()=>{if(toolBuy(id))openToolCard(id);};box.appendChild(b);}
+  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';
   vgM.classList.add('show');}
 function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||w.n<it.p)return false;
   w.n-=it.p;w.own.push(id);saveWallet();try{Sfx.yay(.45);}catch(e){}buzz&&buzz('win');
@@ -22401,7 +22413,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797278735"></script>
+<script src="config.js?v=1797279259"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22569,7 +22581,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 21:05';
+  const BUILD = '14.12. 21:14';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23416,7 +23428,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 21:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 21:14';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

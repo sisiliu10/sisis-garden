@@ -15,13 +15,13 @@
    bought; visitors see the host's board and cannot buy. Tests: window.__barn, __barnSpot. */
 const BN_TOOLS=[
   {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',x:62},
-  {id:'rake',n:'Rake',p:45,fx:'Pulls every wild patch at once.',x:84},
+  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',x:84},
   {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',x:106},
-  {id:'shovel',n:'Shovel',p:80,fx:'Dig the spot that turns up in the meadow every day.',x:128},
-  {id:'shears',n:'Shears',p:100,fx:'5 berries from the bush instead of 3.',x:150},
-  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables start growing a bit ahead.',x:40},
-  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell your vegetables from anywhere: + Add.',x:0},
-  {id:'saw',n:'Chainsaw',p:250,fx:'Cut 3 logs of firewood a day at the block. Sell them from the crate.',x:0},
+  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',x:128},
+  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',x:150},
+  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',x:40},
+  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',x:0},
+  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',x:0},
 ];
 BN_TOOLS.forEach(t=>SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'}));
 const bnTool=id=>BN_TOOLS.find(t=>t.id===id);
@@ -141,17 +141,16 @@ function bnTag(x,y,p){const s=String(p),w=s.length*4+9,L=x-(w>>1);R(L,y,w,7,'#3b
   R(L+2,y+2,3,3,'#ffd23f');R(L+2,y+2,1,1,'#f6ead2');pxDigits(L+6,y+3,s);}
 
 /* ---- the card: what a tool does, buy it ---- */
-function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting&&toolOwn(id),theirs=visiting&&bnHas(id);
+function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting&&toolOwn(id),theirs=visiting&&bnHas(id),coins=wallet().n;
+  /* one centred column (Sisi, 14 Dec 2026, "Fix"): the tool big, one short line, then the price button; nothing fades */
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent=it.n;
-  const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl seeds bntool';
-  const b=document.createElement(mine||visiting?'div':'button');b.className='vegs';b.dataset.k=id;
-  const tx=document.createElement('span');tx.className='vegt';tx.append(pgEl('b','',it.fx));
-  b.append(bnToolCanvas(id),tx);
-  if(!mine&&!visiting){const coins=wallet().n;b.type='button';b.disabled=coins<it.p;b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');
-    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(it.p)));b.appendChild(pr);
-    b.onclick=()=>{if(toolBuy(id))openToolCard(id);};}
-  box.appendChild(b);
-  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don’t have this one yet.'):wallet().n<it.p?'You need '+(it.p-wallet().n)+' more coins.':'Tap to buy it.';
+  const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl bntool';
+  const pic=document.createElement('div');pic.className='bnpic';const cv=bnToolCanvas(id);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);
+  box.append(pic,pgEl('p','bnfx',it.fx));
+  if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
+    b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');const ci=document.createElement('i');ci.className='ci';b.append(ci,pgEl('span','vn',String(it.p)));
+    b.onclick=()=>{if(toolBuy(id))openToolCard(id);};box.appendChild(b);}
+  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';
   vgM.classList.add('show');}
 function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||w.n<it.p)return false;
   w.n-=it.p;w.own.push(id);saveWallet();try{Sfx.yay(.45);}catch(e){}buzz&&buzz('win');
