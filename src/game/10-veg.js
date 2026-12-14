@@ -218,13 +218,10 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(win)snowCap(x,y-1,r);}
 function farmLandscape(win){
   const grass=rng(221),rand=rng(5402);
-  /* the fenced yard a shade lighter than the meadow, its edge frayed into it (Sisi's reference, 14 Dec 2026) */
-  {const yr=rng(9113);R(4,752,232,310,'#8fd17c');
-    for(let a=4;a<236;a+=2){const t=1+Math.floor(yr()*3),b=1+Math.floor(yr()*3);R(a,752-t,2,t,'#8fd17c');R(a,1062,2,b,'#8fd17c');}
-    for(let b=752;b<1062;b+=2){const l=1+Math.floor(yr()*3),r=1+Math.floor(yr()*3);R(4-l,b,l,2,'#8fd17c');R(236,b,r,2,'#8fd17c');}}
+  /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-700)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=704+Math.floor(grass()*(WORLD_H-708));
-    const inYard=x>2&&x<238&&y>748&&y<1064,c=inYard?(grass()<.5?'#7dc46c':'#b8e0a8'):(grass()<.5?'#5f9a50':'#8fd17c');
+    const c=grass()<.5?'#5f9a50':'#8fd17c';
     R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);
   }
   function trail(x,y,w,h){
@@ -245,7 +242,6 @@ function farmLandscape(win){
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
      the top, no row of crowns across it, and the lighter yard grass thins out upwards instead of starting at a line */
-  {const fr=rng(4471);for(let i=0;i<900;i++){const x=4+Math.floor(fr()*232),d=Math.floor(Math.pow(fr(),1.8)*30),y=751-d;R(x,y,2,1,fr()<.6?'#8fd17c':'#7dc46c');}}
   for(const y of [1059])for(const x of [6,134]){
     const len=100;
     for(const dy of [-7,-3]){
