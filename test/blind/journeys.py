@@ -225,6 +225,12 @@ def menu_and_cottage(pw, chk, device):
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
         chk("cottage works inside", seen(c.btn("Go outside", exact=False)))
+        # Christmas weeks: the tree stands on the floor in the plant's corner (not on the plant's leaves), the floor and the
+        # kitchen door stay free; the rest of the year the plant stands there
+        X = pg.evaluate("()=>window.__cottageXmas()") or {}
+        tr, pl = X.get("tree"), X.get("plant")
+        chk("cottage: the Christmas tree has the plant's corner to itself", X.get("free") and X.get("corner") and
+            ((tr and not pl and 0 < tr[0] < 212 and 180 <= tr[1] <= 210) if X.get("on") else (pl and not tr)), str(X))
         focus_desk(c, chk)
         # the games live in the arcade hall: Map -> Arcade, then walk up to a machine
         got = goto_arcade(c)
@@ -432,7 +438,7 @@ def weather(pw, chk, device):
                 # the garden shows the weather only as sky, rain and snow: no city, no temperature
                 chk(f"no city or temperature shown (weather code {code})",
                     "München" not in c.text() and "Munich" not in c.text() and "°C" not in c.text(), re.findall(r"[^\n]*(?:°C|München|Munich)[^\n]*", c.text()))
-            rates[code] = moving_pixels(pg, clip)
+            rates[code] = moving_pixels(pg, clip, thr=12)   # the gentle rain (13 Dec) is faint on the lawn: count smaller changes
         finally:
             c.close()
     chk("rain code 61 shows falling rain (moving pixels vs clear)", rates[61] > max(0.003, 5 * rates[2]), str(rates))

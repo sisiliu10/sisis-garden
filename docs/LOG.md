@@ -5,6 +5,25 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 15:45: vegetable beds without fence, straight paths (live)
+- Sisi's reference picture: the big fenced bed is now two small open beds per row (3 plots each), warm soil, grass growing in over the rims; no fence (`vgDrawFences` unused).
+- The next row is no longer previewed on the lawn (no patch, no 150 sign: "looks messy"); it is bought via "More beds" at the bottom of the seed catalogue (`.vgmore`). The invisible lot tap still opens the build card.
+- Paths: only straight runs with right-angled turns (`GD_PATHS` are polylines now), all 10 px; small lawn tufts lean over the edges.
+- Sisi still finds the paths too thin and too many: next step.
+
+## 14 Dec 2026, 13:13 (Tages-Session): Wohnzimmer im Advent
+- Gebaut: Der Weihnachtsbaum steht im Advent (`xmasOn`) selbst in der Ecke der Topfpflanze auf dem Boden (`XT_DY`), die
+  Pflanze macht bis Januar Platz; kein durchscheinender Schein mehr um den Stern. Das Fenster zeigt im Winter (`winterOn`)
+  verschneiten Boden und zwei kleine Tannen (`drawWinFir`), nachts blau statt schwarz. Neue Prüfung in "menu+cottage"
+  (`__cottageXmas`), neue Ansicht `cottage-night` in `test/shots.py`. `--quick` ALL PASS, live 13:21 geprüft.
+- Zahlen: keine neuen Spieler in 14 Tagen (`days` leer), ~10 wiederkehrende am Tag (Garten 9, Café 7, Wald 5 am 13.12.,
+  Handy). Geprüft: der Zähler funktioniert (neuer Spieler im Test sendet `open` usw.); er beginnt aber erst nach dem
+  E-Mail-Code. Wer an der Anmeldekarte aufhört, ist unsichtbar. Frage an Sisi im Board.
+- Entschieden: nichts am Garten (Sisi arbeitet heute selbst daran), stattdessen der Dezember-Fix aus dem Backlog.
+- Annahme: Die Pflanze darf im Advent fehlen (reine Deko, kein Antippen); im Januar steht sie wieder da.
+- Tests: voller Lauf 96 von 97; nur der alte Regen-Check (seit dem sanfteren Regen zu streng: Tropfen auf dem Rasen ändern
+  weniger als 30 Grauwerte). `moving_pixels(..., thr=12)` im Wetter-Test, danach Regen 0.004, Schnee 0.0016, klar 0: PASS.
+
 ## 14 Dec 2026, 13:05: no loose flowers on the lawn
 - Sisi: "Die einzelnen Blümchen bitte weg auf der Wiese". The tiny scattered lawn flowers and the flower clusters (`gdFlowers`) in `gdGround` are gone; bushes, hedge and paths stay. `gdFlowers` itself stays for later use.
 

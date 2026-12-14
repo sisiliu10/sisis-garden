@@ -67,10 +67,6 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
   different lengths with a few irregular gaps (12 Dec, caught before Vera saw it).
-- Ask her for an extra "Later:" line for things outside the change: her walk and her verdict come from one agent, and
-  the verdict stays about the change.
-- When she ships one size but not the other (7 Dec: computers yes, phones no), ship the shipped half behind a flag
-  (`GATE_TALL`) and leave the other on a branch, instead of holding all of it back another day.
 
 ## How to find good ideas
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
@@ -78,8 +74,7 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
-- Shoot phones at device pixel ratio 3 (a real iPhone). At ratio 1 the game falls back to its smallest whole scale and
-  rooms look like postage stamps no player sees (7 Dec: a whole backlog item came from that). `test/shots.py` does it.
+- Shoot phones at device pixel ratio 3 (a real iPhone; `test/shots.py` does): at 1 rooms look like postage stamps.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
@@ -94,21 +89,18 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
-- Sisi often works in her own session at the same time (11 Dec: on the café at 13:16). Before picking, read today's
-  commits; pick work in files she isn't touching today, and leave "next" items she agreed in her session to her.
-- Every feature should feed the loop: water regularly, visit friends, play together.
-- Players' signals come first (from 5 Dec 2026, see `docs/CRAZYGAMES.md`). Every session, WebFetch
-  `https://alwltukayrnnbqjwiidh.supabase.co/functions/v1/play?stats=1` and ask for all numbers: the step where the most new
-  players stop (web and CrazyGames, phone and computer) is today's best candidate, ahead of your own ideas. Write the
-  numbers and the biggest drop into "Heute". Unattended, the web-fetch agent waits on a permission nobody answers (8-12
-  Dec); on 13 Dec plain `curl -s` from the shell got the JSON in a second: try that first. If both fail, write "not read".
-  Read `days` (steps), `votes` and `places` (entries per place); an empty `days` while `places` fill means no new players
-  or a broken step counter: check it, it is the funnel.
+- Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
+  and a revert by 13:05). Before picking, read today's commits; pick work in files she isn't touching today (a side
+  place's December fix is a safe pick), and leave "next" items she agreed in her session to her.
+- Players' signals come first (see `docs/CRAZYGAMES.md`). Every session `curl -s` the `play?stats=1` URL (the web-fetch
+  agent hangs unattended): the step where most new players stop is today's best candidate. Numbers and the biggest drop
+  go into "Heute"; if the fetch fails, write "not read".
+  Read `days` (steps), `votes` and `places` (entries per place). The steps start only after the email code (14 Dec: the
+  counter itself works, checked with a new `?u=` id on `test/serve.py` and `window.__fn`): an empty `days` while `places`
+  fill means nobody new got past the sign-in card. Don't re-check the counter; the sign-in steps are Sisi's question.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
-- The CrazyGames version (`dist/crazygames.zip`) is uploaded by Sisi, not by you: when something worth it shipped, say
-  in "Heute" that a new portal build is ready. Anything new that needs an account or other players: hide it there.
 
 ## Building
 - All game files are concatenated into one script: names are global. Prefix a module's names (`wd`, `WD_` in the
@@ -131,6 +123,8 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   (`__forestNear`), then tap it.
 - D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
   as journeys that use the same account.
+- When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
+  few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
 - Checking falling snow where other things move (a stream, residents): count pixels that turn white or stop being white
   (`moving_white`) in a cloud-free patch of sky, averaged over frame pairs; the floor must fit the smallest screen.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
@@ -153,8 +147,11 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
   gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
-  garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice; add one when a place is
+  garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice, cottage-night; add one when a place is
   bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
   `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
 - Small props are hard to judge in a full shot: look at a 3x NEAREST crop (`_zoom.png`) next to the full shots.
+- A view through a window (14 Dec): white snow next to the white frame reads as a thick frame (use the grey-white
+  `#cfd6da` with a light top line), sprites must sit clear of the crossbars, and check the night shot too (the ground went
+  black): `cottage-night` in `EXTRA` pins the hour with `garden-hour`. Three rounds, all caught by the 3x crop.
