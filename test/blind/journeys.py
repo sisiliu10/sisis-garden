@@ -1746,13 +1746,10 @@ def veg(pw, chk, device):
         btn = lambda k: pg.locator("#vegL button[data-k=%s]" % k)
         chk("seeds you can afford can be picked, the pumpkin (30) too with 50 coins", btn("pumpkin").is_enabled() and btn("radish").is_enabled())
         chk("nine kinds of seeds, lettuce, tomato and strawberry among them", pg.locator("#vegL button.vegs").count() == 9 and btn("lettuce").count() == 1 and btn("tomato").count() == 1 and btn("straw").count() == 1)
-        chk("no switch over the seeds: where you sow is decided by tapping (Sisi, 14 Dec 2026)", pg.locator("#vegL .vgsw").count() == 0)
+        chk("no switch over the seeds; each seed carries a small x6 tag for the whole bed (Sisi, 14 Dec 2026)", pg.locator("#vegL .vgsw").count() == 0 and pg.locator("#vegL .vgbed[data-k=radish]").inner_text() == "\u00d76")
         c.press(btn("radish")); pg.wait_for_timeout(600)
         chk("the radish costs 2 coins and is sown", p0().get("c") == "radish" and not p0().get("ripe") and V()["coins"] == 48 and not V()["open"], str(V()))
         chk("it says when it will be ready", tag("Radish, ready in"))
-        pg.wait_for_timeout(2900); c.point(*spot(1)); pg.wait_for_timeout(900)
-        chk("with the seed in hand, a tap on the next empty plot sows it at once, no card", (V()["plots"][1] or {}).get("c") == "radish" and not V()["open"] and V()["coins"] == 46, str(V()))
-        pg.evaluate("()=>window.__vegUnsow(1,48)")   # back to one radish, so the rest of the journey counts as before
         chk("the sown plot pops up (squash and stretch)", "vg0" in pg.evaluate("()=>window.__sq()"), str(pg.evaluate("()=>window.__sq()")))
         chk("saved only in the player's own row", wait_text_fn(pg, lambda: any(p != "gardens/%s/x/veg" % SISI for p in vegw()) and all(SISI not in p for p in vegw()), 4000), str(vegw()))
         pg.wait_for_timeout(2800); c.point(*spot(0)); pg.wait_for_timeout(1500)
@@ -1801,11 +1798,12 @@ def veg(pw, chk, device):
         if V()["open"]: c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         if empties:
             pg.wait_for_timeout(2800); c.point(*spot(empties[0])); wait_text_fn(pg, lambda: V()["open"], 6000)
-            c0 = V()["coins"]; c.press(btn("radish")); pg.wait_for_timeout(700)
-            for i in empties[1:]:
-                pg.wait_for_timeout(500); c.point(*spot(i)); pg.wait_for_timeout(500)
+            c0 = V()["coins"]
+            if len(empties) > 1: c.press(pg.locator("#vegL .vgbed[data-k=radish]"))
+            else: c.press(btn("radish"))
+            pg.wait_for_timeout(700)
             sown = [i for i in empties if (V()["plots"][i] or {}).get("c") == "radish"]
-            chk("with the seed in hand, tapping along the bed sows every empty plot, one card only", len(sown) == len(empties) and V()["coins"] == c0 - 2 * len(empties) and not V()["open"], str(V()))
+            chk("the x-tag on the radish sows every empty plot of the bed at once", len(sown) == len(empties) and V()["coins"] == c0 - 2 * len(empties) and not V()["open"], str(V()))
     finally:
         c.close()
 

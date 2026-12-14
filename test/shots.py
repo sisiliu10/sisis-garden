@@ -47,7 +47,7 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
     ('farm-full', ["goHome()", "(()=>{const m=vgMine();m.n=6;const t=Date.now(),K=['radish','carrot','lettuce','tomato','cabbage','pumpkin','beet','potato','straw','corn'];m.p=m.p.map((q,i)=>i<34&&i%7!==3?{c:K[i%K.length],t:t-(i%3?36e5*20:6e4)}:null);vgSave();})()", "travelTo('farm')"], 2.0),   # all six beds sown (the farm's look)
     ('farm-one', ["goHome()", "travelTo('farm')"], 2.0),
-    ('seed-hand', ["goHome()", "travelTo('farm')", "vgHold={k:'carrot',at:performance.now()+60000}"], 1.0),   # holding a seed: its picture over your head
+    ('seed-bed', ["goHome()", "window.__firstSet&&window.__firstSet(9)", "travelTo('farm')", "(()=>{const w=wallet();w.n=200;saveWallet();})()", "openVegSeeds(0)"], 1.0),   # the seed card with the x6 tags for the whole bed
     ('barn', ["goHome()", "enterBarn()"], 1.5),   # inside the barn: the tool wall, nothing bought
     ('barn-tools', ["goHome()", "(()=>{const w=wallet();w.own.push('sickle','can','shovel','barrow','saw');w.n=120;saveWallet();})()", "enterBarn()"], 1.5),   # some tools bought
     ('barn-card', ["goHome()", "(()=>{const w=wallet();w.n=120;saveWallet();})()", "enterBarn()", "openToolCard('rake')"], 1.0),
