@@ -2410,6 +2410,38 @@ JOURNEYS += [
 ]
 
 
+# --- level rewards (Sisi, 14 Dec 2026): every level gives something, listed in the level card; tap yourself to wave or dance
+def level_rewards(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("lr")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Rea")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        V = lambda: pg.evaluate("()=>window.__lv()")
+        chk("level 1: no pet, no sun hat, no chili", V()["pets"] == [] and not V()["hat"] and not V()["chili"], str(V()))
+        pg.evaluate("()=>{window.__vgXP(1600);document.querySelectorAll('.frtip').forEach(m=>m.hidden=true)}"); pg.wait_for_timeout(600)
+        chk("level 5: the hedgehog follows you", V()["mine"] == 5 and "mehedge" in V()["pets"] and "mebunny" not in V()["pets"], str(V()))
+        c.press(pg.locator("#lvl"))
+        chk("the level card lists ten levels", wait_text_fn(pg, lambda: pg.locator(".lvlist .lvrow").count() == 10, 4000))
+        chk("reached rewards in colour, later ones grey", pg.locator(".lvrow.got [data-k=hedge]").count() == 1 and pg.locator(".lvrow:not(.got) [data-k=bunny]").count() == 1)
+        pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
+        pg.evaluate("()=>window.__avAt(170,560)"); pg.wait_for_timeout(600)
+        x, y = pg.evaluate("()=>window.__lvMe()"); c.point(x, y)
+        chk("tapping yourself shows Wave, not yet Dance", wait_seen(pg, c.btn("Wave"), 3000) and pg.get_by_role("button", name="Dance").count() == 0)
+        c.press(c.btn("Wave")); pg.wait_for_timeout(300)
+        chk("you wave", V()["gest"] == 1 and not V()["menu"], str(V()))
+        pg.evaluate("()=>window.__vgXP(13000)"); pg.wait_for_timeout(600)
+        chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
+    finally:
+        c.close()
+
+JOURNEYS += [
+    ("D level rewards", level_rewards, DESKTOP),
+    ("P level rewards", level_rewards, PHONE),
+]
+
+
 def move_things(pw, chk, device):
     """Sisi, 13 Dec 2026: what you bought can be moved or put away (+ Add -> Move things)."""
     c = Ctx(pw, device); pg = c.pg

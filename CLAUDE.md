@@ -123,6 +123,10 @@ login: Supabase. Email: Resend.
   plants, shovel 80 a daily dig spot (`dug`), shears 100 5 berries, hoe 150 15 % head start, wheelbarrow 200 "+ Add" ->
   "Sell vegetables", chainsaw 250 3 firewood a day at the block (`cut`, VEG 'wood'). Visitors only look. Journey "barn tools".
 - Your house (`10-house.js`, Sisi 14 Dec 2026): house kinds on the cottage's spot (cottage, igloo winter-only 600, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day). Every upgrade buy shows `upWow(word,canvas,line)`. Journey "house".
+- Level rewards (`12-levels.js`, Sisi 14 Dec 2026): every garden level gives a seed and/or a reward (`LV_GIFTS`), listed
+  in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
+  presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
+  Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.

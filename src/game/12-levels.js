@@ -1,47 +1,109 @@
 /* ================= level rewards ================= */
-/* Sisi, 14 Dec 2026 ("will in meinem spiel auch so level rewards haben"): every garden level gives something, shown in the
-   level card as a list: the level's number, then a sticker with one word per reward. Reached ones in colour, the rest grey.
-   Seeds come from VEG (lv); the other rewards are here. k = id, n = the one word, a = the drawing (16 x 16, hudSticker). */
+/* Sisi, 14 Dec 2026 ("will in meinem spiel auch so level rewards haben", list approved the same night): every garden level
+   gives something. The level card lists them: the level's number, then a die-cut sticker with one word per reward; reached
+   ones in colour, later ones grey. Seeds come from VEG (lv); the rest is here. Nothing is stored: what you have follows from
+   your level (the veg row's x), so a friend's garden shows the host's rewards and the presence carries your level (lv).
+   Stickers: 24 x 24 like the seed stickers, made by tools/lv_stickers.py (palette colours only), also drawn in the garden. */
+const LV_STK={"scare":[[".........abbbba.........","........abccbbda........","........acbbddda........",".....aaaefffffffeaaa....","....agbbbbbbbbbbbbbga...",".....aaeccccchhieaaa....",".......eccjhhhjhe.......",".......ecchhhhiie.......","......eehhkhkikie.......","aaeeeellliiiiiifmeeeeea.","bblllllllmffffmfmmmmmmba","abllmllllmffffmfmmmmmmbb","bblllllllmffffmfmmmmmmba","aaeeeemmmmmmmmmmmmeeeea.",".....elllmffffmfmme.....",".....elllmffffmfmme.....",".....elllmffffmfmme.....",".....emmmmmmmmmmmme.....",".....elllmffffmfmme.....","......eeeejnejeeee......",".........abdbda.........","..........jnej..........","..........jnej..........","..........jnej.........."],{"a":"#8a5a36","b":"#ffd23f","c":"#f6ead2","d":"#f2d16b","e":"#6b4430","f":"#d9483b","g":"#dfa868","h":"#d9c4a3","i":"#c69f72","j":"#3b2a22","k":"#5a3420","l":"#e8506c","m":"#c96f6f","n":"#c99b5c"}],"wave":[["........................","........................","............aa..........",".........aaabca.....d...","........abcaecaaa..dfd..","........aecaecabca..dfd.","......aaaecaecaeca...d..",".....abcaecaecaeca...d..","...a.aecaecaecaeca..dfd.","..acaaecgecgecgeca...dfd",".acccaecgecgecgeca....d.","..acccecgecgecgeca..dd..","..acccccgecgecgecgadffd.","...accccbeceeccecga.dd..","....acebeeeecccccga.....",".....aeeeecccccccga.....",".....aeeecccccccgga.....",".....aecccccccgggga.....","......accccccgggga......",".......aggcgggggaaa.....","........aggggggaagga....",".......agggggggggaaga...","........aaaaaaaaa..a....","........................"],{"a":"#6e4632","b":"#fde4d0","c":"#eab892","d":"#221a42","e":"#f7d3b5","f":"#7fb2e8","g":"#cf9670"}],"hive":[[".................a...a..","................aba.aba.",".........cccccc..ababa..","........cddeeddccffgffc.",".......cdedddffhcffgffc.",".......cddffffhhcffgffc.","......cchhhhhhhhcccicc..",".....cddeddddffffhc.....",".....cdddfffffffhhc.....",".....cchhhhhhhhhhcc.....","....cddeeeddddffffhc....","...cdddddfffffffffhhc...","....cchhhhhhhhhhhhcc....","...ccddeeeeedddddffcc...","..cddddddddffffffffhhc..","...cddffffgjjgfhhhhhc...","...ccchhhhjjjjhhhhccc...","..cdddeeddjjjjfffffhhc..","..cdddddffjjjjfffhhhhc..","..iiichhffjjjjhhhhciii..",".ikkkkkkkkkkkkkkkkkkkki.",".ikccccccccccccccccccji.",".ikjjjjjjjjjjjjjjjjjjji.","..iiiiiiiiiiiiiiiiiiii.."],{"a":"#2f7590","b":"#eef3f2","c":"#8a5a36","d":"#ffd23f","e":"#f6ead2","f":"#f2d16b","g":"#5a3420","h":"#dfa868","i":"#3b2a22","j":"#6b4430","k":"#c99b5c"}],"hedge":[["........................","........................","........................","........................","........................",".........a..a...........","......a.abaaba.a........","...a.abaaaaaaaaba.......","..abaccccccdccca........","...accccdddcecdca.a.....",".aaccddddecccccebaba....","abcccdedccdccbbbeea.....",".accddcdcccebdbbdeaff...",".accdcccebbbbbeggggggf..",".accceccbbbbdbgghhggijf.",".accccbbbdbbbeghggaiijf.",".acdbbdbbbebbeggiiiiiiif","..abebbebbbbeegiiiijjiia","...aeebbbbeeeeejkijjjffa","....aeeeeeeeeeeabffff...",".....aaaaaaaaaa.........",".....aeea...aeea........","......aa.....aa.........","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#8a5a36","d":"#caa476","e":"#5a3420","f":"#6e4632","g":"#f7d3b5","h":"#fde4d0","i":"#eab892","j":"#cf9670","k":"#eba3bb"}],"sunhat":[["........................","........................","........................","........................",".........aaaaaa.........","........abbbbbba........",".......abbbbbbbba.......","......abbcccbbbbda......",".....abbcccbbbbddea.....",".....abccbbbbdddfea.....",".....abcbbbbdddgbfh.....",".....abbbbdddddffea.....","...aaijjjkkkkkkklliaa...",".aabbbjjjkkkkkkklllbdaa.","abbbbccddddddeeeeddddeea","abbbcbbbeedeeeeeddddddea","abbbbbbbdeeeeeeddddddeea","abbbdddddddddddddeeeeeea",".aaeeeeeeeeeeeeeeeeeeaa.","...aaaeeeeeeeeeeeeaaa...","......aaaaaaaaaaaa......","........................","........................","........................"],{"a":"#8a5a36","b":"#ffd23f","c":"#f6ead2","d":"#f2d16b","e":"#dfa868","f":"#fffdf7","g":"#ffffff","h":"#9f9ca2","i":"#6b4430","j":"#e8506c","k":"#d9483b","l":"#c96f6f"}],"flies":[["........aaaaaaaa........",".......abbbbbbbba.......","......aabcccccccaa......",".....abbbbbbbbbbbba..dd.",".....abddddddddddca.defd",".....abddddddddddca.dfgd",".....abccccccccccca..dd.","....hiiijjjjjjjjjjh.....","....hiiijjjjjjjjjjkh....","....hiiijjjjjjjjjjkh....","....hilijjjjjjjeejkh....","..ddhilijjjjjjjefjkh....",".defhilijeejjjjjjjkh....",".dfghilijefjjjjjjjkh....","..ddhilijjjjjjjjjjkh....","....hilijjjjjjeejjkh....","....hilijjjjjjefjjkh....","....hilijjjjjjjjjjkh....","....hilijjeejjjjjjkh....","....hilijjefjjjjjjkh....","....hiiijjjjjjjjjjkh....","....hiiijjjjjjjjjjkh....",".....hhhhhhhhhhhhhh.....","........................"],{"a":"#3b2a22","b":"#c99b5c","c":"#6b4430","d":"#8a5a36","e":"#ffd23f","f":"#f2d16b","g":"#dfa868","h":"#2f7590","i":"#eef3f2","j":"#a8e0da","k":"#52a3b4","l":"#ffffff"}],"dance":[["........................","............aaaaa.......","........aaaabbbcca......",".......abbbbbbbcda......",".......abbbbbbbcda......",".......abbbbbbbcda......",".......abbbbaaacda......",".......acdaa..acda......",".......acda...acda......",".......acda...acda......",".......acda.aaacda...dd.",".......acdaaccccda..deed",".......acdacfcbbda..degh",".......acdcfcbbbda..degh",".....aaacdccbbbda...degd","....accccdccbbdda...degd","...acfcbcdabddaa....degd","..acfcbbcdaaaa....dddegd","..accbbbda.......deehegd","..accbbda.......deehhegd","...addda.......deiehhegd","....aaa........deehhgdd.","................dhggd...",".................ddd...."],{"a":"#17132e","b":"#6a3aa0","c":"#b97a8c","d":"#221a42","e":"#7fb2e8","f":"#c9a6e8","g":"#2f7590","h":"#4b9bd6","i":"#9fc4ef"}],"bunny":[[".............aa....aa...","............abba..abba..","............abbcaabdba..","............adbefadeba..","............abbegbbeca..","............abbegbbeca..",".............acegbcega..",".............acegccef...",".............abcgcgga...","............abbddggbca..","............abddbbccga..","......aaaaaabbbbbchccga.","..aaaabbbbbbbbbbccccgga.",".abbbbbddddbbbcccccggif.","abbcgbdddbbbbcccccgjga..","abccgddbbbbcccgggggga...",".aggdbbbbbccccccgaaa....","..abbbbbccccccccga......","..abbbccccccccggga......","..abccccccccggggga......","...acgcccccggggga.......","....aaggggggggaaaa......",".....abbbbaaaabbbba.....","......aaaa....aaaa......"],{"a":"#9f9ca2","b":"#fffdf7","c":"#eef3f2","d":"#ffffff","e":"#eba3bb","f":"#6b4430","g":"#cfd6da","h":"#3b2a22","i":"#b97a8c","j":"#f4a7b9"}],"ggnome":[["...........aaa..........","..........abbba.........",".........acbbba.........",".........acbbbba........","........accdbbba........","........accdbbbba.......",".......accdbbbbba.......",".......acccbbbbbea......","......accccbbbbbea......","......accccbbbbbeea.....",".......fgggggggggf......",".......fghihhhihjf......",".......fghhkkhhhjf......","......lmmmmkkmmnnl......","......lmmmmmmmmnnl......",".....almmmmmmmmnnla.....","....accbmmmmmmmnbeea....","....accbmmmmmmmnbeea....","....accbmmmmmmmbbeea....","...acccbbbmmmmbbbeeea...","...acccbbbbbbbbbbeeea...","...acccbbbbbbbbbbeeea...","....aeeeeeeeeeeeeeeea...",".....aaaaaaaaaaaaaaa...."],{"a":"#8a5a36","b":"#f2d16b","c":"#ffd23f","d":"#ffffff","e":"#dfa868","f":"#6e4632","g":"#f7d3b5","h":"#eab892","i":"#3b2a22","j":"#cf9670","k":"#eba3bb","l":"#9f9ca2","m":"#fffdf7","n":"#cfd6da"}],"badge":[[".........aa..aa.........","........abbaabba........",".....aaabbbbbbbbaaa.....","....abbbbccccccbbbba....","....abbbccccccccbbba....","....abbccddddccccbba....","...abbccddbbbbcceebba...","..abbccddbccccbeeffbba..","..abbccdbcddceebeefbba..","...abcccbccceeebeefba...","...abcccbcceeefbeefba...","..abbcccbeeeeffbfffbba..","..abbcceebfeffbffffbba..","...abbeeeebbbbffffbba...","....abbfeeeefffffbba....","....abbbffefffffbbba....","....abbbbffffffbbbba....",".....aggbbbbbbbbhha.....","....aggggbbaabbhhhha....","....aggggga..ahhhhha....","....aggggga..ahhhhha....","....aggggga..ahhhhha....","....agaagga..ahaaaha....",".....a..aa....a...a....."],{"a":"#6b4430","b":"#f2a03a","c":"#ffd23f","d":"#ffffff","e":"#f2d16b","f":"#dfa868","g":"#d9483b","h":"#c96f6f"}],"chili":[["..............aaa.......",".............abbba......","............abbaa.......","............aba.........","........cccabacc........",".......cddeebdffc.......","......cddddfffffbc......",".......cfffffbbbc.......","........ghiiiiijg.......","........ghkiiiijg.......","........ghkiiiijg.......","........ghkiiiijg.......","........ghkiiiijg.......","........ghiiiiijg.......","........ghiiiijg........","........ghiiiijg........","........ghiiiijg........",".......ghiiiijg.........",".......ghiiijg..........","......ghiiijg...........",".....ghiiijg............","....ghiiijg.............","...ghiijgg..............","....gggg................"],{"a":"#10241a","b":"#3c8a3a","c":"#1f5a2e","d":"#8fd17c","e":"#b8e0a8","f":"#5c9a3c","g":"#6b4430","h":"#e8506c","i":"#d9483b","j":"#c96f6f","k":"#f4a7b9"}]};
+Object.assign(VEG_STK,LV_STK);   /* the chili is a crop, the rest only use the sticker code */
 const LV_GIFTS=[
-  {lv:2,k:'scare',n:'Scarecrow',a:P=>{P(7,4,2,12,'#a06c48');P(1,6,14,2,'#a06c48');P(0,6,2,2,'#ffd23f');P(14,6,2,2,'#ffd23f');
-    P(4,6,8,6,'#e8506c');P(6,6,1,6,'#c9384e');P(9,6,1,6,'#c9384e');P(4,9,8,1,'#c9384e');P(5,1,6,5,'#e6d0a8');P(6,3,1,1,'#2a2430');P(9,3,1,1,'#2a2430');
-    P(3,1,10,1,'#f2d16b');P(5,0,6,1,'#f2d16b');}},
-  {lv:3,k:'wave',n:'Wave',a:P=>{P(4,7,8,7,'#f2c4a0');P(4,2,2,6,'#f2c4a0');P(6,1,2,7,'#f2c4a0');P(8,1,2,7,'#f2c4a0');P(10,3,2,5,'#f2c4a0');P(1,8,3,2,'#f2c4a0');P(2,7,2,1,'#f2c4a0');
-    P(5,13,6,1,'#dab78c');P(6,3,1,4,'#dab78c');P(8,3,1,4,'#dab78c');P(10,4,1,3,'#dab78c');P(13,1,2,1,'#9fd4e8');P(14,4,2,1,'#9fd4e8');P(13,7,2,1,'#9fd4e8');}},
-  {lv:4,k:'hive',n:'Beehive',a:P=>{P(6,2,4,1,'#f2d16b');P(4,3,8,2,'#f2d16b');P(3,5,10,2,'#f2d16b');P(2,7,12,6,'#f2d16b');
-    P(3,6,10,1,'#c9925e');P(2,8,12,1,'#c9925e');P(2,10,12,1,'#c9925e');P(7,10,2,3,'#3a2a26');P(1,13,14,2,'#a06c48');
-    P(12,0,3,2,'#ffd23f');P(13,0,1,2,'#3a2a26');}},
-  {lv:5,k:'hedge',n:'Hedgehog',a:P=>{P(4,4,6,1,'#6e4632');P(3,5,8,1,'#6e4632');P(2,6,10,6,'#6e4632');P(4,6,1,1,'#a06c48');P(7,5,1,1,'#a06c48');P(9,7,1,1,'#a06c48');P(5,9,1,1,'#a06c48');P(3,8,1,1,'#a06c48');P(8,10,1,1,'#a06c48');
-    P(11,8,3,4,'#e6d0a8');P(14,10,1,1,'#2a2430');P(12,9,1,1,'#2a2430');P(4,12,2,1,'#3a2a26');P(9,12,2,1,'#3a2a26');}},
-  {lv:6,k:'sunhat',n:'Sun hat',a:P=>{P(0,9,16,3,'#f2d16b');P(1,11,14,1,'#c9925e');P(4,4,8,5,'#f2d16b');P(5,3,6,1,'#f2d16b');P(4,7,8,2,'#e8506c');P(10,5,3,3,'#fffdf7');P(11,6,1,1,'#ffd23f');}},
-  {lv:7,k:'flies',n:'Fireflies',a:P=>{P(4,4,8,11,'#9fd4e8');P(4,2,8,2,'#a06c48');P(5,5,1,8,'#fffdf7');P(6,7,2,2,'#ffd23f');P(9,10,2,2,'#ffd23f');P(7,12,1,1,'#ffd23f');P(13,2,2,2,'#ffd23f');}},
-  {lv:8,k:'dance',n:'Dance',a:P=>{P(4,2,2,9,'#6a3aa0');P(1,10,4,3,'#6a3aa0');P(6,2,3,2,'#6a3aa0');P(8,4,2,2,'#6a3aa0');P(12,5,2,8,'#5b9bd5');P(9,12,4,3,'#5b9bd5');P(13,5,2,2,'#5b9bd5');}},
-  {lv:9,k:'bunny',n:'Bunny',a:P=>{P(10,0,2,6,'#fffdf7');P(12,1,2,5,'#fffdf7');P(10,1,1,4,'#ff8fa6');P(3,8,9,5,'#fffdf7');P(9,5,5,5,'#fffdf7');P(12,7,1,1,'#2a2430');P(14,8,1,1,'#ff8fa6');
-    P(1,9,2,2,'#fffdf7');P(4,13,3,1,'#d9c4a3');P(9,13,3,1,'#d9c4a3');}},
-  {lv:10,k:'ggnome',n:'Gold gnome',a:P=>{P(7,0,2,1,'#ffd23f');P(6,1,4,2,'#ffd23f');P(5,3,6,2,'#ffd23f');P(5,5,6,3,'#f2d16b');P(6,6,1,1,'#2a2430');P(9,6,1,1,'#2a2430');
-    P(4,8,8,3,'#ffd23f');P(3,11,10,4,'#f2a03a');P(7,1,1,2,'#fffdf7');P(4,8,1,1,'#fffdf7');}},
-  {lv:10,k:'badge',n:'Badge',a:P=>{P(4,11,3,5,'#e8506c');P(9,11,3,5,'#e8506c');P(5,15,1,1,'#2a2430');P(10,15,1,1,'#2a2430');P(5,1,6,1,'#ffd23f');P(4,2,8,1,'#ffd23f');P(3,3,10,6,'#ffd23f');P(4,9,8,1,'#ffd23f');P(5,10,6,1,'#ffd23f');
-    P(5,4,6,4,'#f2a03a');P(7,5,2,2,'#ffd23f');P(4,3,1,2,'#fffdf7');}},
+  {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
+  {lv:3,k:'wave',n:'Wave',w:'Corn, and you can wave!'},
+  {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},
+  {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
+  {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},
+  {lv:7,k:'flies',n:'Fireflies',w:'Chili and fireflies!'},
+  {lv:8,k:'dance',n:'Dance',w:'You can dance!'},
+  {lv:9,k:'bunny',n:'Bunny',w:'A bunny friend!'},
+  {lv:10,k:'ggnome',n:'Gold gnome',w:'A gold gnome and a badge!'},
+  {lv:10,k:'badge',n:'Badge'},
 ];
-/* extra seeds that only the reward list knows for now (drawn like the gifts until they are real crops) */
-const LV_SEED_ART={chili:['Chili',P=>{P(9,1,2,3,'#3c8a3a');P(7,3,5,2,'#6bb35c');P(7,5,5,3,'#e8506c');P(6,8,5,3,'#e8506c');P(5,11,4,2,'#e8506c');P(4,13,3,1,'#e8506c');P(3,14,2,1,'#e8506c');
-  P(8,5,1,3,'#ff8fa6');P(10,6,2,3,'#c9384e');}],lv:7};
-/* a die-cut sticker like the seed stickers (vegSticker): the drawing, a white edge, a paper rim and a shadow below right */
-function lvImg(draw){const n=16,P=2,c=document.createElement('canvas');c.width=c.height=n+P*2+1;const x=c.getContext('2d'),art=new Map();
-  draw((a,b,w,h,col)=>{for(let j=b;j<b+h;j++)for(let i=a;i<a+w;i++)art.set(i+','+j,col);});
-  const grow=S=>{const o=new Set(S);S.forEach(p=>{const [a,b]=p.split(',').map(Number);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.add((a+dx)+','+(b+dy));});return o;};
-  const ink=new Set(),keys=new Set(art.keys());keys.forEach(p=>{const [a,b]=p.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const q=(a+dx)+','+(b+dy);if(!keys.has(q))ink.add(q);});});
-  const body=new Set([...keys,...ink]),white=grow(body),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);put(ink,'#2a2430',0);art.forEach((col,p)=>{const [a,b]=p.split(',').map(Number);x.fillStyle=col;x.fillRect(a+P,b+P,1,1);});
-  c.className='lvimg';c.style.width=c.style.height=c.width*3+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
-/* one row per level: the number, then the stickers */
+const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();
+/* one row per level: the number, then the stickers (seeds first) */
 function lvRewardRows(box,l){const list=document.createElement('div');list.className='lvlist';
   for(let n=1;n<=VG_LV.length;n++){const r=document.createElement('div');r.className='lvrow'+(n<=l?' got':'')+(n===l+1?' nxt':'');
     r.appendChild(pgEl('span','lvnum',String(n)));const st=document.createElement('div');st.className='lvstk';
-    const cell=(pic,word)=>{const c=document.createElement('div');c.className='lvcell';c.append(pic,pgEl('b','',word));st.appendChild(c);};
-    VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(vegSticker(v.k),v.n));
-    if(LV_SEED_ART.lv===n)cell(lvImg(LV_SEED_ART.chili[1]),LV_SEED_ART.chili[0]);
-    LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(lvImg(g.a),g.n));
+    const cell=(k,word)=>{const c=document.createElement('div');c.className='lvcell';c.dataset.k=k;c.append(vegSticker(k),pgEl('b','',word));st.appendChild(c);};
+    VEG.filter(v=>(v.lv||1)===n&&!v.bush&&(n>1||v.k==='radish')).forEach(v=>cell(v.k,v.n));
+    LV_GIFTS.filter(g=>g.lv===n).forEach(g=>cell(g.k,g.n));
     r.appendChild(st);list.appendChild(r);}
   box.appendChild(list);
   requestAnimationFrame(()=>{const at=list.children[Math.min(list.children.length-1,l)];if(at&&l>2)list.scrollTop=at.offsetTop+at.offsetHeight-list.clientHeight;});}
+/* the level-up moment: the house's big band (upWow, 10-house.js) with the new reward */
+function lvUpWow(l){const g=LV_GIFTS.find(x=>x.lv===l&&x.w),nv=VEG.find(v=>v.lv===l);if(typeof upWow!=='function')return;
+  upWow('LEVEL UP!',vegSticker(g?g.k:nv?nv.k:'radish'),'Level '+l+'! '+(g?g.w:nv?nv.n+'!':''));}
+
+/* ---------- in the garden: scarecrow, beehive with bees, gold gnome, fireflies at night ---------- */
+const LV_SPOT={scare:[4,792],hive:[240,762],ggnome:[238,832]};   /* beside the beds, never on a spot a new bed takes */
+function lvStkAt(k,cx,by){const [rows,pal]=LV_STK[k];const w=rows[0].length,h=rows.length,ox=cx-(w>>1);let y1=0;rows.forEach((r,y)=>{if(/[^.]/.test(r))y1=y;});
+  const oy=by-y1;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const c=pal[r[x]];if(c)R(ox+x,oy+y,1,1,c);}});}
+function lvShadow(x,y,w){g.globalAlpha=.22;R(x-(w>>1),y,w,1,'#2a2430');R(x-(w>>1)+1,y+1,w-2,1,'#2a2430');g.globalAlpha=1;}
+function lvItems(t){const L=[],l=lvHere(),night=skyState().night>.3;if(scene!=='garden')return L;
+  const deco=(k,lv)=>{if(l<lv)return;const [x,y]=LV_SPOT[k];L.push({y,d:()=>{lvShadow(x,y,k==='hive'?18:12);sqDraw('lv'+k,x,y,24,26,()=>lvStkAt(k,x,y));}});};
+  deco('scare',2);deco('hive',4);deco('ggnome',10);
+  if(l>=4){const [hx,hy]=LV_SPOT.hive;for(let i=0;i<3;i++){const a=t*(.9+i*.35)+i*2.1,bx=Math.round(hx-30+Math.sin(a)*42+Math.sin(a*2.3)*6),by=Math.round(hy-20+Math.cos(a*1.3)*14);
+    L.push({y:998,d:()=>{R(bx,by,2,1,'#ffd23f');R(bx+(Math.floor(t*14+i)%2),by,1,1,'#2a2430');if(Math.floor(t*20+i)%2)R(bx,by-1,1,1,'#eef3f2');}});}}
+  if(l>=7&&night){const n=Math.min(6,vgBeds?vgBeds():1),y0=739;for(let i=0;i<9;i++){const k=i%Math.max(1,Math.ceil(n/2)),bx0=i%2?132:18,a=t*.5+i*1.7,
+      x=Math.round(bx0+45+Math.sin(a)*40+Math.sin(a*2.7+i)*6),y=Math.round(y0+82*k+18+Math.cos(a*.8+i)*16-Math.abs(Math.sin(a*1.9))*6);
+      const b=Math.sin(t*2.1+i*1.3);if(b<-.2)continue;L.push({y:999,d:()=>{if(b>.5){R(x-1,y,3,1,'#f2d16b');R(x,y-1,1,3,'#f2d16b');}R(x,y,1,1,b>.5?'#f6ead2':'#ffd23f');nightLight(x,y,b>.5?9:6,true);}});}}
+  /* pets: yours and your friends' */
+  if(lvMine()>=5&&!visitingCar())lvPetItems('me',av.x,av.y,av.dir||1,lvMine(),t,L,!!(av.swim||riding));
+  livePeers().filter(p=>p.scene==='garden'&&p.lv>=5).forEach(p=>lvPetItems(p.id,p.x,p.y,p.dir||1,p.lv,t,L,false));
+  lvGestItems(t,L);
+  return L;}
+const visitingCar=()=>typeof drive!=='undefined'&&!!drive;
+/* ---------- pets: the hedgehog from level 5, the bunny too from level 9; they trot after you ---------- */
+const LV_PET={
+  hedge:[['...k.k.k....','..kSkSkSkk..','.kSsSsSsSFk.','kSsSsSsSFeFk','kSsSsSsFFFFn','.kkkkkkkFFk.','..kf..kf....'],{k:'#2a2430',S:'#6b4430',s:'#8a5a36',F:'#eab892',e:'#2a2430',n:'#2a2430',f:'#3b2a22'}],
+  bunny:[['......k.k.','.....kWkWk','.....kPkWk','.....kWkWk','....kWWWWk','..kkkWWeWk','.kWWWWWWWn','kWWWWWWWWk','kWwWWWWWk.','.kkfkkfkk.'],{k:'#2a2430',W:'#fffdf7',w:'#cfd6da',P:'#f4a7b9',e:'#2a2430',n:'#f4a7b9',f:'#cfd6da'}],
+};
+let lvPets={};
+function lvPetItems(id,ox,oy,dir,lv,t,L,still){const now=performance.now();
+  [['hedge',5,11],['bunny',9,21]].forEach(([k,need,back])=>{if(lv<need)return;const key=id+k;let p=lvPets[key];
+    if(!p||Math.hypot(p.x-ox,p.y-oy)>160)p=lvPets[key]={x:ox-dir*back,y:oy+1,dir,t:now,mv:0,ph:0};
+    const dt=Math.min(.1,(now-p.t)/1000);p.t=now;
+    if(!still){const tx=ox-dir*back,ty=oy+1+(k==='bunny'?-2:2),dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
+      if(d>3){const sp=Math.min(d*3,k==='bunny'?110:80)*dt;p.x+=dx/d*sp;p.y+=dy/d*sp;p.mv=1;p.ph+=dt*(k==='bunny'?9:14);if(Math.abs(dx)>1.5)p.dir=dx>0?1:-1;}else p.mv=0;}
+    const x=Math.round(p.x),y=Math.round(p.y),hop=k==='bunny'&&p.mv?Math.round(Math.abs(Math.sin(p.ph))*3):0,wad=k==='hedge'&&p.mv?Math.floor(p.ph)%2:0;
+    L.push({y,d:()=>{const [rows,pal]=LV_PET[k],w=rows[0].length,h=rows.length;lvShadow(x,y,w-2);
+      rows.forEach((r,j)=>{for(let i=0;i<w;i++){const c=pal[r[i]];if(!c)continue;if(k==='hedge'&&j===h-1&&wad)continue;R(p.dir>0?x-(w>>1)+i:x+(w>>1)-i,y-h+1+j-hop,1,1,c);}});
+      if(k==='hedge'&&wad)[[2,1],[7,1]].forEach(([i])=>R(p.dir>0?x-(w>>1)+i+1:x+(w>>1)-i-1,y,1,1,'#3b2a22'));}});});}
+
+/* ---------- gestures: tap yourself, pick Wave (level 3) or Dance (level 8); friends see it live (presence gs) ---------- */
+let lvGest=null;   // {k:1 wave, 2 dance, t0}
+const lvGestBox=(()=>{const b=document.createElement('div');b.id='lvG';b.hidden=true;document.body.appendChild(b);return b;})();
+function lvGestHide(){lvGestBox.hidden=true;}
+function lvMeTap(lx,ly){if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
+  lvGestBox.textContent='';[[1,'wave','Wave',3],[2,'dance','Dance',8]].forEach(([n,k,w,need])=>{if(lvMine()<need)return;
+    const btn=document.createElement('button');btn.type='button';btn.className='lvgb';btn.setAttribute('aria-label',w);btn.append(vegSticker(k),pgEl('b','',w));
+    btn.onclick=e=>{e.stopPropagation();lvGestHide();lvGestGo(n);};lvGestBox.appendChild(btn);});
+  const [sx,sy]=window.__garden(av.x,av.y-34);lvGestBox.hidden=false;
+  lvGestBox.style.left=Math.round(Math.max(4,Math.min(innerWidth-lvGestBox.offsetWidth-4,sx-lvGestBox.offsetWidth/2)))+'px';lvGestBox.style.top=Math.round(Math.max(4,sy-lvGestBox.offsetHeight))+'px';return true;}
+function lvGestGo(n){lvGest={k:n,t0:performance.now()};lastPres='';try{Sfx.yay(.35);}catch(e){}}
+function lvGestTick(){if(!lvGest)return;const e=(performance.now()-lvGest.t0)/1000;
+  if(e>(lvGest.k===2?3.2:2.2)||scene!=='garden'){lvGest=null;av.kh=0;lastPres='';return;}
+  if(lvGest.k===2&&!av.moving&&!av.swim)av.kh=Math.round(Math.abs(Math.sin(e*7))*3);}
+/* what a gesture looks like over someone: a waving hand by the head, or notes rising while they hop */
+const LV_HAND=['.k.k.k..','kFkFkFk.','kFkFkFk.','kFFFFFkk','kFFFFFFk','kFFFFFk.','.kFFFk..','..kkk...'];
+function lvGestDraw(x,y,k,e){if(k===1){const sw=Math.floor(e*6)%2,hx=x+7,hy=y-34;
+    LV_HAND.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;R(hx+i+(j<4?sw:0),hy+j,1,1,ch==='k'?'#2a2430':(i===1&&j<6?'#fde4d0':'#eab892'));}});
+    R(hx+9+sw,hy+1,1,2,'#fffdf7');R(hx+10,hy+4,1,2,'#fffdf7');}
+  else for(let i=0;i<3;i++){const f=((e*.8+i/3)%1),nx=x-6+i*6+Math.round(Math.sin(e*3+i)*2),ny=Math.round(y-30-f*16);if(f>.85&&Math.floor(e*10)%2)continue;
+    const c=i%2?'#4b9bd6':'#6a3aa0';R(nx-1,ny+2,4,3,'#2a2430');R(nx+2,ny-3,2,6,'#2a2430');R(nx,ny+3,2,1,c);R(nx+2,ny-2,1,6,c);R(nx+3,ny-2,1,1,c);}}
+function lvGestItems(t,L){if(lvGest){const e=(performance.now()-lvGest.t0)/1000,x=Math.round(av.x),y=Math.round(av.y-(av.kh||0)),k=lvGest.k;L.push({y:9999.5,d:()=>lvGestDraw(x,y,k,e)});}
+  livePeers().filter(p=>p.scene==='garden'&&p.gs).forEach(p=>{const x=Math.round(p.x),y=Math.round(p.y);L.push({y:9999.5,d:()=>lvGestDraw(x,y,p.gs,t)});});}
+setInterval(lvGestTick,50);
+
+/* ---------- the level chip in the HUD gets a little star (like the target look Sisi showed) ---------- */
+const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
+{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');}}
+
+/* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
+const lvOfCache={};
+function lvOf(id,cb){if(lvOfCache[id]!==undefined)return lvOfCache[id];lvOfCache[id]=0;
+  if(window.__veg)window.__veg.load(id).then(d=>{const l=vgLevel(d&&+d.x>0?+d.x:0);lvOfCache[id]=l;if(cb)cb();}).catch(()=>{});return 0;}
+function lvBadge(){const c=vegSticker('badge');c.classList.add('lvbadge');c.style.width=c.style.height='';return c;}
+/* tests */
+window.__lv=()=>({here:lvHere(),mine:lvMine(),night:+skyState().night.toFixed(2),items:lvItems(performance.now()/1000).length,pets:Object.keys(lvPets),gest:lvGest?lvGest.k:0,menu:!lvGestBox.hidden,hat:wOptions('acc').includes('sunhat'),chili:vgOpen(vegBy('chili'))});
+window.__lvMe=()=>window.__garden(av.x,av.y-12);
+window.__lvUp=l=>lvUpWow(l);

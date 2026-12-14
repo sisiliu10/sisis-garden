@@ -2046,3 +2046,11 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .lvrow:not(.got) .lvnum{color:#d9c4a3}
 .lvrow:not(.got) .lvcell b{color:#8b8490}
 .lvrow.nxt .lvnum{color:#ffd23f}
+/* gestures over your head (12-levels.js): two die-cut stickers, one word each */
+#lvG{position:fixed;z-index:30;display:flex;gap:6px}
+#lvG[hidden]{display:none}
+.lvgb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;box-shadow:none;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.lvgb b{font-size:13px;line-height:15px;color:#fffdf7;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,2px 2px 0 #2a2430}
+.lvgb:active canvas{transform:translateY(2px)}
+#lvl.lvlp::before{content:'';display:inline-block;width:18px;height:18px;margin-right:3px;vertical-align:middle;background:var(--star) center/contain no-repeat;image-rendering:pixelated}
+.lvbadge{width:29px;height:29px;vertical-align:middle;margin-left:6px}
