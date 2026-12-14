@@ -125,3 +125,61 @@ const HUD_ART={
 function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
   document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
 hstSize();addEventListener('resize',hstSize);
+/* ================= Help: what you can do, as stickers with one word each ================= */
+/* Sisi, 14 Dec 2026 ("simpler, clearer what you can do"): seven paragraphs became six pictures, like the level card. Same
+   sticker language as the top-right buttons (hudSticker: ink outline, 2 CSS px per art pixel). */
+const HELP_ART=[
+  ['Sow',P=>{   /* a sprout in a little mound of soil */
+    P(2,11,12,4,'#8a5a3c');P(3,10,10,1,'#8a5a3c');P(4,11,8,1,'#a06c48');P(4,13,1,1,'#6e4632');P(10,12,1,1,'#6e4632');
+    P(7,4,2,7,'#3c8a3a');P(3,4,4,3,'#6bb35c');P(3,4,2,1,'#8fd17c');P(9,2,4,3,'#6bb35c');P(11,2,2,1,'#8fd17c');}],
+  ['Water',P=>{   /* a watering can, its spout up to the right */
+    P(2,7,9,7,'#5b9bd5');P(2,7,9,1,'#9fd4e8');P(9,8,2,6,'#3f6fae');P(4,4,5,1,'#3f6fae');P(3,5,1,2,'#3f6fae');P(9,5,1,2,'#3f6fae');
+    P(11,9,2,2,'#5b9bd5');P(12,8,2,2,'#5b9bd5');P(13,7,2,2,'#5b9bd5');P(14,5,2,2,'#3f6fae');
+    P(0,8,2,1,'#3f6fae');P(0,9,1,3,'#3f6fae');P(0,12,2,1,'#3f6fae');}],
+  ['Harvest',P=>{   /* a carrot with its greens */
+    P(6,5,5,3,'#e8873a');P(6,8,4,3,'#e8873a');P(7,11,3,2,'#e8873a');P(7,13,2,1,'#e8873a');P(8,14,1,1,'#e8873a');
+    P(6,5,1,3,'#f2a65a');P(9,8,1,3,'#c9662a');P(8,9,1,1,'#c9662a');P(7,6,1,1,'#c9662a');
+    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#6bb35c');P(9,1,2,1,'#6bb35c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#6bb35c');P(6,3,1,2,'#6bb35c');}],
+  ['Fish',P=>{   /* a fish */
+    P(3,6,8,5,'#e8873a');P(4,5,6,1,'#e8873a');P(4,11,6,1,'#e8873a');P(4,5,5,1,'#f2a65a');P(3,6,2,2,'#f2a65a');
+    P(11,7,1,3,'#c9662a');P(12,5,1,7,'#c9662a');P(13,4,1,2,'#c9662a');P(13,10,1,2,'#c9662a');
+    P(5,7,1,1,'#2a2430');P(8,8,1,2,'#c9662a');P(6,12,3,1,'#c9662a');}],
+  ['Café',P=>{   /* a cup with steam */
+    P(2,8,10,5,'#fffdf7');P(3,13,8,1,'#fffdf7');P(2,8,10,1,'#a06c48');P(10,9,2,4,'#e6d0a8');
+    P(12,9,2,1,'#fffdf7');P(13,10,1,2,'#fffdf7');P(12,12,1,1,'#fffdf7');P(0,14,14,1,'#e6d0a8');
+    P(5,2,1,2,'#d9c4a3');P(6,4,1,2,'#d9c4a3');P(8,1,1,2,'#d9c4a3');P(9,3,1,2,'#d9c4a3');}],
+  ['Shop',P=>{   /* a gold coin */
+    P(4,2,8,12,'#f2c94c');P(2,4,12,8,'#f2c94c');P(3,3,10,10,'#f2c94c');P(4,3,3,1,'#fff1a8');P(3,4,1,3,'#fff1a8');
+    P(11,10,1,2,'#c9962a');P(9,12,3,1,'#c9962a');P(12,7,1,4,'#c9962a');P(7,5,2,6,'#c9962a');P(6,5,1,1,'#c9962a');}]];
+(function(){const g=document.getElementById('hGrid');if(!g)return;
+  HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
+    const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();
+/* ================= "+ Add": stickers with one word each ================= */
+/* Sisi, 14 Dec 2026: no sentence, no Cancel (× or a tap beside closes it). Every button in the card becomes a sticker cell;
+   the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
+   give it a drawing in ADD_ART. */
+const ADD_ART={
+  aPlant:['Plant',P=>{   /* a tulip */
+    P(7,8,2,7,'#3c8a3a');P(3,10,4,2,'#6bb35c');P(4,9,2,1,'#8fd17c');P(9,11,4,2,'#6bb35c');P(10,10,2,1,'#8fd17c');
+    P(4,2,8,6,'#e8506c');P(5,1,2,1,'#e8506c');P(9,1,2,1,'#e8506c');P(5,8,6,1,'#c9384e');P(5,2,2,3,'#ff8fa6');P(7,0,2,3,'#e8506c');P(10,3,1,4,'#c9384e');}],
+  aTodo:['To-do',P=>{   /* a paper note on a peg */
+    P(3,3,10,12,'#fffdf7');P(3,14,10,1,'#e6d0a8');P(12,4,1,10,'#e6d0a8');P(6,0,4,5,'#a06c48');P(6,0,4,1,'#c9925e');
+    P(5,7,6,1,'#5a5560');P(5,9,5,1,'#5a5560');P(5,11,6,1,'#5a5560');}],
+  aArr:['Move',P=>{   /* a cross of four arrows */
+    P(7,2,2,12,'#5b9bd5');P(2,7,12,2,'#5b9bd5');P(6,1,4,2,'#5b9bd5');P(7,0,2,1,'#5b9bd5');P(6,13,4,2,'#5b9bd5');P(7,15,2,1,'#5b9bd5');
+    P(1,6,2,4,'#5b9bd5');P(0,7,1,2,'#5b9bd5');P(13,6,2,4,'#5b9bd5');P(15,7,1,2,'#5b9bd5');P(7,2,1,5,'#9fd4e8');P(2,7,5,1,'#9fd4e8');}],
+  aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
+    P(1,7,10,1,'#c9925e');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
+    P(2,4,3,3,'#e8873a');P(5,3,3,4,'#6bb35c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
+    P(11,8,2,1,'#6e4632');P(13,7,3,1,'#6e4632');P(9,12,1,3,'#6e4632');
+    P(1,11,4,4,'#3a2a26');P(2,12,2,2,'#8b8490');}],
+  aHouse:['House',P=>{   /* a little house: red roof, cream wall, door and a window (10-house.js) */
+    P(11,1,2,4,'#a99a8a');P(7,1,2,1,'#c0573a');P(5,2,6,1,'#dd7a40');P(4,3,8,1,'#dd7a40');P(3,4,10,1,'#dd7a40');P(2,5,12,1,'#dd7a40');P(1,6,14,1,'#c0573a');
+    P(6,3,3,1,'#f0965a');P(2,7,12,8,'#f4e8cf');P(2,7,12,1,'#e2d2b2');P(4,9,3,6,'#9a6440');P(6,12,1,1,'#f2c94c');
+    P(9,9,4,3,'#8fc8f0');P(10,9,1,3,'#fffdf7');P(9,12,4,1,'#7a4a2f');P(1,15,14,1,'#5f9a50');}]};
+function addStickers(){const m=document.getElementById('addM');if(!m)return;
+  m.querySelectorAll('.dbtns button').forEach(b=>{if(b.id==='aCancel'||b.classList.contains('acell'))return;
+    const a=ADD_ART[b.id],word=a?a[0]:b.textContent.trim();if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.textContent.trim());
+    b.className='acell';b.textContent='';if(a){const i=document.createElement('img');i.src=hudSticker(a[1]);i.alt='';b.appendChild(i);}
+    const w=document.createElement('b');w.textContent=word;b.appendChild(w);});}
+{const m=document.getElementById('addM');if(m){addStickers();new MutationObserver(()=>{if(m.classList.contains('show'))addStickers();}).observe(m,{attributes:true,attributeFilter:['class']});}}

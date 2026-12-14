@@ -36,8 +36,8 @@ login: Supabase. Email: Resend.
   in one picture. Don't reset `g`'s transform to identity (`g.setTransform(HD,0,0,HD,0,0)`); `cvs.width` is `W*HD`.
   With a whole-number scale (always now) canvas `#c` is shown itself, enlarged by CSS `pixelated`; `#cOut`/`present()`
   only for other scales. Never enlarge one canvas into another with drawImage for the final picture (Safari smooths it).
-- The garden on a phone uses the plain fit, like café and forest (Sisi, 14 Dec 2026: "a bit closer to everything";
-  the one step further out from 13 Dec is gone, see `docs/HISTORY.md`).
+- The garden on a phone is one whole scale step further out than the plain fit (Sisi, 14 Dec 2026 night: "mehr vom
+  Garten, kompakter"), never below 1.25 CSS px per game pixel (`resize` in 01-core.js; earlier back and forth in `docs/HISTORY.md`).
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
