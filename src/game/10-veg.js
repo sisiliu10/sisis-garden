@@ -447,7 +447,8 @@ function openVegSeeds(i){
     const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
     const meta=document.createElement('span');meta.className='vgmeta';const clk=document.createElement('i');clk.className='vgclock';meta.append(clk,vgTime(v.ms));
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
-    b.append(win,pgEl('b','vgnm',v.n),meta,pr);
+    const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
+    b.append(win,pgEl('b','vgnm',v.n),info);
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
   vgM.classList.add('show');}

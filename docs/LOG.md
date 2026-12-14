@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 10:45: seed catalogue on shelves
+- Sisi: the loose stickers were "a bit confusing, more structured". Each row of stickers now stands on a thin wooden
+  shelf (the cells touch, so the planks join; `.vegs::after`), the words sit under it: the name, then time and price on
+  one line (`.vginfo`). No stagger any more. Still no boxes.
+
 ## 14 Dec 2026, 10:40: the seed catalogue as stickers
 - Sisi: "more sticker style, not so many boxes", then "nicer vegetables, a bit more precise, but still pixel style".
   No packet boxes, coloured windows or frames any more: each seed is a die-cut sticker (white edge, thin paper rim, soft

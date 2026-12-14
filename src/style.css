@@ -1908,16 +1908,20 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
    a clock with the growing time, the price on a coin. No box, no window, no frame; every second sticker sits a little lower,
    like stuck on by hand. A locked one is a faded sticker with a padlock and its level. */
 .vegp.wide{width:min(440px,100%)}
-.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:4px 4px 10px;align-content:start}
+.vegl.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0;padding:4px 4px 10px;align-content:start}
 .vegl.packets>.vglv,.vegl.packets>.vgsw{grid-column:1/-1}
 .vegl.packets>.vgsw{justify-self:center}
-.vegl.packets .vegs{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:auto;padding:2px 2px 4px;background:none;box-shadow:none;text-align:center}
-.vegl.packets .vgwin{display:flex;align-items:center;justify-content:center;width:62px;height:60px;background:none;box-shadow:none}
+.vegl.packets .vegs{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;padding:0 0 2px;background:none;box-shadow:none;text-align:center}
+.vegl.packets .vgwin{display:flex;align-items:flex-end;justify-content:center;width:100%;height:62px;background:none;box-shadow:none;position:relative}
+/* a little wooden shelf under every row of stickers (Sisi, 14 Dec 2026: "confusing, more structured"): the cells touch, so
+   the planks join into one shelf per row; the stickers stand on it, the words sit under it */
+.vegl.packets .vegs::after{content:'';display:block;order:1;align-self:stretch;height:6px;margin:0 0 6px;background:linear-gradient(#dab78c 0 2px,#c99b5c 2px 4px,#e9dcc4 4px 6px)}
+.vegl.packets .vegs>.vgwin{order:0}.vegl.packets .vegs>:not(.vgwin){order:2}
 .vegl.packets .vgwin canvas{transition:transform .12s}
-.vegl.packets .vegs:nth-child(even) .vgwin canvas{transform:translateY(2px)}
-.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vegl.packets .vgnm{font-size:14px;line-height:16px;margin-top:0;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .vegl.packets .vgmeta{display:flex;align-items:center;gap:4px;font:600 12px PxNum,'Pixelify Sans',sans-serif;color:#5a5560;line-height:14px}
-.vegl.packets .vegc{display:flex;align-items:center;gap:4px;margin-top:1px;font:700 14px PxNum,'Pixelify Sans',sans-serif}
+.vegl.packets .vegc{display:flex;align-items:center;gap:4px;font:700 14px PxNum,'Pixelify Sans',sans-serif}
+.vegl.packets .vginfo{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 .vgclock{display:inline-block;width:8px;height:8px;box-shadow:inset 0 0 0 1px #5a5560;background:linear-gradient(#5a5560,#5a5560) 3px 2px/1px 3px no-repeat,linear-gradient(#5a5560,#5a5560) 3px 4px/3px 1px no-repeat}
 .vegl.packets button.vegs:hover:not(:disabled),.vegl.packets button.vegs:focus-visible{background:none;outline:none}
 .vegl.packets button.vegs:hover:not(:disabled) .vgwin canvas,.vegl.packets button.vegs:focus-visible .vgwin canvas{transform:translateY(-3px)}
@@ -1929,7 +1933,7 @@ button.ordnote.done .ordwants{display:none}button.ordnote.done .ordstamp{positio
 .vegl.packets .vegs.locked{background:none}
 .vegl.packets .vegs.locked .vgwin{filter:grayscale(1);opacity:.6}
 .vegl.packets .vegs.locked .vgnm{color:#5a5560}
-.vegl.packets .vegs.locked .vglock{position:absolute;top:28px;left:50%;margin-left:-5px}
+.vegl.packets .vegs.locked .vglock{position:absolute;top:32px;left:50%;margin-left:-5px}
 /* "This plot / All 12 empty": two words to tap, the chosen one dark and underlined, no box round them */
 .vegl.packets .vgsw{border:0;gap:18px;margin:0 0 4px}
 .vegl.packets .vgsw button{background:none;padding:4px 2px;color:#9f9ca2;border:0}
