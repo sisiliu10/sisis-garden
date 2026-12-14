@@ -62,8 +62,8 @@ function drawBGIn(){
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
    only two wide paths, the spine and the cottage path; each is a polyline */
-  {w:22,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
-  {w:20,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
+  {w:12,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:12,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
 ];
 const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
@@ -93,29 +93,11 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
     if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
   const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
-  /* the lawn is not one flat green (Sisi, 14 Dec 2026): broad soft patches in a darker green on 2 px steps,
-     tufts of grass gathered in clumps; no flowers */
-  {const nz=(x,y)=>Math.sin(x*.045+y*.013)+Math.sin(y*.052-x*.021+1.7)*.8+Math.sin((x+y)*.09+.4)*.35;
-    for(let y=148;y<MH;y+=2)for(let x=0;x<MW;x+=2){const v=nz(x,y);if(v>1.2)R(o+x,q+y,2,2,'#6bb35c');}
-    const r=rng(17);for(let i=0;i<40;i++){const cx=Math.floor(r()*MW),cy=150+Math.floor(r()*(MH-160)),n=3+Math.floor(r()*4);
-      for(let j=0;j<n;j++){const x=cx+Math.round((r()-.5)*14),y=cy+Math.round((r()-.5)*6);if(at(x,y)||at(x+3,y))continue;const c=nz(x,y)>.6?'#4f9e43':'#5c9a3c';R(o+x,q+y-2,1,3,c);R(o+x+2,q+y-1,1,2,c);R(o+x+1,q+y-3,1,4,j%2?'#6bb35c':c);}}}
-  /* the paths (Sisi, 14 Dec 2026: straight, but not stiff): laid from warm sandstone slabs in rows, each row shifted, slabs
-     of two tones with a lit top and a shaded foot, grass in the joints; at the edges a slab is sometimes missing or cut short,
-     so the lawn grows in */
-  const RH=9,CWD=11;   /* a row is 7 px of stone and 2 px of grass, a slab 9 px wide and 2 px of grass */
-  const slab=(x,y)=>{const r=Math.floor(y/RH),off=(r*4+((r*r)%5)*2)%CWD,cx=Math.floor((x+off)/CWD),lx=(x+off)%CWD,ly=y-r*RH,h=(r*31+cx*17+((r*cx)%5))%11;return {r,cx,lx,ly,h};};
-  const nearEdge=(x,y,d)=>{for(let k=1;k<=d;k++)if(!at(x-k,y)||!at(x+k,y)||!at(x,y-k)||!at(x,y+k))return true;return false;};
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;const S2=slab(x,y),lx=S2.lx,ly=S2.ly;let c;
-    const gap=ly>=7||lx>=9,corner=(lx===0||lx===8)&&(ly===0||ly===6);
-    let vis=0;for(let k=x-lx;k<=x-lx+8;k++)if(at(k,y))vis++;
-    if((gap||corner)&&nearEdge(x,y,1))c='#7dc46c';   /* the joints open into the lawn at the edge, no green frame */
-    else if(gap||corner)c='#5c9a3c';
-    else if(vis<5||(S2.h<2&&nearEdge(x,y,4)))c='#7dc46c';   /* a sliver of a slab or a missing one at the edge: lawn */
-    else if(ly===0)c='#f6ead2';else if(ly===6)c='#c69f72';else if(lx===8)c='#caa476';else if(lx===0)c='#e6cfa6';else c=S2.h%2?'#dab78c':'#d9c4a3';
+  /* the paths (Sisi, 14 Dec 2026: "minimal cozy pixel game"): one flat warm sand, a lit top edge and a shaded lower
+     edge, nothing else */
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;let c='#dab78c';
+    if(!at(x,y+1))c='#c69f72';else if(!at(x,y-1))c='#e6cfa6';
     X.fillStyle=c;X.fillRect(o+x,q+y,1,1);}
-  /* lawn tufts lean over the path edge here and there, the same little w-shapes as on the lawn */
-  for(let y=2;y<MH-2;y+=3)for(let x=2;x<MW-3;x++){if(at(x,y)||sq(x,y)||!(at(x+1,y)||at(x-1,y)||at(x,y+1)))continue;
-    if(((x*53+y*29)%7)!==0)continue;const c=(x+y)%2?'#6bb35c':'#8fd17c';R(o+x,q+y,1,2,c);R(o+x+2,q+y,1,2,c);R(o+x+1,q+y+1,1,1,c);}
   /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
   if(GD_SQ.on){const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
     for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
