@@ -62,10 +62,10 @@ function drawBGIn(){
    of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[   /* straight paths with right-angled turns (Sisi, 14 Dec 2026: "keine krummen Wege"), then "too thin and too many":
    only two wide paths, the spine and the cottage path; each is a polyline */
-  {w:12,p:[[120,264],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  /* no long spine down the garden any more (Sisi, 14 Dec 2026: "this long line looks ugly") */
   {w:12,p:[[61,163],[61,256],[94,256]]},                           /* the cottage door straight down, then across to the square */
 ];
-const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
+const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5,on:0};   /* off (Sisi, 14 Dec 2026): the crate stands on the lawn */                  /* packed earth in front of the beds: the crate, the berry bush */
 const GD_SQ={rx:40,ry:17,dy:4,on:0};   /* the cobbled square round the fountain: off (Sisi, 14 Dec 2026), the fountain stands on the lawn */
 let gdMaskC=null;
 function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Array(MW*MH);
@@ -73,7 +73,7 @@ function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Ar
   GD_PATHS.forEach(P=>{const p=P.p,h=P.w/2,pts=[];
     for(let n=0;n+1<p.length;n++)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[n][0]+(p[n+1][0]-p[n][0])*t,p[n][1]+(p[n+1][1]-p[n][1])*t]);}
     pts.forEach(([px,py])=>{for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}});});
-  {const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
+  if(GD_APRON.on){const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
   if(GD_SQ.on){const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
   /* closing: grow by 3, shrink by 3, so every join gets a rounded fillet and nothing is a sharp notch */
   const K=3,off=[];for(let y=-K;y<=K;y++)for(let x=-K;x<=K;x++)if(x*x+y*y<=K*K+1)off.push([x,y]);
