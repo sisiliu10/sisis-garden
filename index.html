@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797268451',
+      release: 'garden@1797269433',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797268451'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797269433'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1994,12 +1994,12 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 /* The two corners remain available for chat and the world map. */
 #travelBar{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));display:flex;border:3px solid #2a2430;box-shadow:0 3px #6e4632,inset 0 2px #dfa868;background:#a06c48;padding:3px;gap:2px}
 #travelBar[hidden],body:has(.modal.show) #travelBar{display:none}
-#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font:bold 12px monospace;min-width:68px;height:48px;cursor:pointer;padding:1px}
+#travelBar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#3b2a22;background:#dab78c;border:0;border-bottom:3px solid #bc966c;box-shadow:inset 0 2px #f6ead2;font-family:inherit;font-weight:600;font-size:14px;line-height:1;min-width:68px;height:48px;cursor:pointer;padding:1px}
 #travelBar canvas{width:20px;height:18px;image-rendering:pixelated}
 #travelBar button[aria-current=location],#travelBar button:active{background:#f6ead2;border-color:#84bc52}
 @media(max-width:560px){
  #travelBar{bottom:calc(9px + env(safe-area-inset-bottom));width:min(330px,100vw - 96px);box-sizing:border-box;padding:2px;gap:1px}
- #travelBar button{flex:1;min-width:0;font:700 clamp(10px,2.9vw,12px) sans-serif;height:45px}
+ #travelBar button{flex:1 1 auto;min-width:0;font-size:clamp(11px,calc(4vw - 2px),14px);height:45px}
  body.travelOn .hud.l{top:calc(47px + env(safe-area-inset-top));bottom:auto;left:10px}
  body.travelOn .chatbtn,body.travelOn #mapBtn{bottom:calc(15px + env(safe-area-inset-bottom))}
 }
@@ -22078,7 +22078,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797268451"></script>
+<script src="config.js?v=1797269433"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -22246,7 +22246,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '14.12. 18:14';
+  const BUILD = '14.12. 18:30';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -23093,7 +23093,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 18:14';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 14.12. 18:30';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
