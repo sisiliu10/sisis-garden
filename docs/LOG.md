@@ -5,6 +5,34 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 00:05: Weggeräumtes finden, Drag & Drop, Sounds (live, Sisi: "live")
+- Wegräumen: Sticker fliegt im Bogen in „+ Add“, der hüpft; „Stored“-Sticker unter „+ Add“ und in der Leiste holen es zurück.
+- Deko ziehen und loslassen; neue Klänge lift/drop/stow (vorher war `Sfx.pop` gar nicht da, Wegräumen war stumm), Vibration beim Absetzen.
+- Verschiebe-Leiste im Papier-Stil der „+ Add“-Karte. Sisi: überall Sticker-Stil, immer ästhetisch.
+
+
+## 14 Dec 2026, 23:59: der Laden ist ein Katalog
+- Sisi: "wie bei Panfu so ein furniture Katalog", "mit purchase confirmation", "sticker artiges Design überall", Richtung
+  "Sticker sheet on paper" gewählt. Der Münz-Laden ist jetzt ein Papierbuch: Deckblatt mit Inhalt, zwei Sachen pro Seite
+  als ausgestanzte Sticker, kurzer Name und Preis darunter, Baumhaus und Auto je eine Seite; Handy eine Seite, Computer
+  zwei; blättern über Eselsohren, Wischen, Pfeiltasten. Kaufen: Tipp öffnet eine Karte mit nur "Buy".
+- Sisi: "gucke bei allen Sachen ob die wirklich gut aussehen": neu gezeichnet Flamingo (Wasserring statt Block),
+  Trampolin (ohne Schattenblock), Seifenblasen (Wolke), Laternen (warmes Glas, auch im Garten), Stehlampe (Schirm, auch im
+  Haus), Köder (Wurmdose), Baumhaus (das echte), Lagerfeuer (ohne losen Funken). Neue Journey "catalogue".
+- Offen: neue Möbel fürs Cottage (Sofa, Tisch, Regal)?
+## 15 Dec 2026, 00:05: Haus-Upgrades, Bank mit Tageswunsch, Upgrade-Moment (live)
+- Sisi: "man sollte sein Haus upgraden können", "mehrere Häuser kaufen und austauschen (Iglu, Baumhaus, Villa)", "Dinger gut upgraden", "mehr Wow-Effekt" (Bild mit LEVEL UP!-Band).
+- Built (`10-house.js`): Häuser am Platz der Hütte, Tür immer bei HX: Hütte (gratis), Iglu 600 (nur Dez.-Feb. kaufbar), Villa 6000 + 40 Holz. "+ Add" -> Haus-Sticker -> Karte "Your house" (Sticker, ein Wort, Preis, erster Tipp "Build?", zweiter kauft). Gewohnt wird in `hs` der Münz-Zeile (öffentlich, Besucher sehen es).
+- Upgrade "Bench" (400 + 10 Holz), passt zu jedem Haus: ein freier Nachbar sitzt drauf und wünscht sich ein Gemüse (pro Tag und Garten fest); bringen = 2x Verkaufspreis + 5 Münzen, ein Herz (`townMem.h`), jedes dritte Herz ein Samen. Sind alle unterwegs, liegt ein Zettel auf der Bank.
+- `upWow(word,canvas,line)`: rosa Band, gelbes UPGRADE!, Ding 3x, Funkeln, Ton, Vibration; bei Haus, Bank, Werkzeug (NEW TOOL!), neuem Beet.
+- Decisions: kein goldenes Gemüse als Preis (wird sofort verkauft); Baumhaus als Haus offen (es gibt schon das 5000er-Baumhaus). Next (Sisi OK): Küchenofen, Teebesuch, Werkzeug-Stufen.
+
+## 14 Dec 2026, 23:50: einfacher, Sticker statt Text
+- Sisi: "simpler vom Design und verständlicher was man machen kann", dann "genau diese sticker-artiges Design will ich überall" und "immer darauf achten, dass alles ästhetisch aussieht".
+- Built: Hilfe = sechs Sticker mit je einem Wort (Sow, Water, Harvest, Fish, Café, Shop; `HELP_ART`), Meldehinweis klein darunter. "+ Add" = Sticker-Zellen (`ADD_ART`, `addStickers()` macht jeden Knopf in `#addM .dbtns` zur Zelle, voller Name bleibt aria-label), kein Satz, kein Cancel. Freunde auf dem Handy: eine Seite auf einmal (`fbOne`), "Your username" ohne Erklärsatz.
+- Decision: 60-Schild und Online-Punkt bleiben (Vorschau mochte Sisi nicht; der Punkt ist der einzige Weg zur Insel-Karte). Shop-Sticker macht der Möbelkatalog (Entwurf auf `claude/shop-sticker-draft`).
+- Sticker-Blasen (Sisis Referenzbild): Korb über dem ersten reifen Gemüse je Beet, Tropfen über durstigen Pflanzen (`actBubble`, nach dem Nachtlicht gezeichnet, nie über dem eigenen Kopf, nahe Pflanzen teilen eine).
+
 ## 14 Dec 2026, 23:55: Garten kompakter (nicht live, wartet auf Sisi)
 - Sisi: "zu weitläufig", gewählt: "Abstände kleiner machen". Hecke bis Steg 116 statt 180 Reihen, Wäscheleine 500, Laternen 470/502/534; Teich, Grill, Eimer, Steg und die ganze Farm 64 Reihen höher (WORLD_H 1046). Reihenfolge und Dinge gleich.
 - Gespeicherte Positionen (verschobene Deko `pl`, wilde Flecken `w`) ohne `ly:1` laufen einmal durch `lay2`; bridge speichert `ly` mit.

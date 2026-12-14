@@ -168,11 +168,19 @@ const ADD_ART={
   aArr:['Move',P=>{   /* a cross of four arrows */
     P(7,2,2,12,'#5b9bd5');P(2,7,12,2,'#5b9bd5');P(6,1,4,2,'#5b9bd5');P(7,0,2,1,'#5b9bd5');P(6,13,4,2,'#5b9bd5');P(7,15,2,1,'#5b9bd5');
     P(1,6,2,4,'#5b9bd5');P(0,7,1,2,'#5b9bd5');P(13,6,2,4,'#5b9bd5');P(15,7,1,2,'#5b9bd5');P(7,2,1,5,'#9fd4e8');P(2,7,5,1,'#9fd4e8');}],
+  aHouse:['House',P=>{   /* a little cottage, red roof */
+    P(2,8,12,7,'#f6e7c8');P(2,8,12,1,'#fffdf7');P(11,9,3,6,'#e6d0a8');
+    for(let i=0;i<7;i++)P(1+i,7-i,14-2*i,1,i%2?'#d9644a':'#c9503a');P(11,2,2,4,'#9a5a46');
+    P(6,11,4,4,'#4f8a5a');P(6,11,4,1,'#6fae7c');P(3,10,2,2,'#9fd4e8');P(11,10,2,2,'#9fd4e8');}],
   aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
     P(1,7,10,1,'#c9925e');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
     P(2,4,3,3,'#e8873a');P(5,3,3,4,'#6bb35c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
     P(11,8,2,1,'#6e4632');P(13,7,3,1,'#6e4632');P(9,12,1,3,'#6e4632');
-    P(1,11,4,4,'#3a2a26');P(2,12,2,2,'#8b8490');}]};
+    P(1,11,4,4,'#3a2a26');P(2,12,2,2,'#8b8490');}],
+  aHouse:['House',P=>{   /* a little house: red roof, cream wall, door and a window (10-house.js) */
+    P(11,1,2,4,'#a99a8a');P(7,1,2,1,'#c0573a');P(5,2,6,1,'#dd7a40');P(4,3,8,1,'#dd7a40');P(3,4,10,1,'#dd7a40');P(2,5,12,1,'#dd7a40');P(1,6,14,1,'#c0573a');
+    P(6,3,3,1,'#f0965a');P(2,7,12,8,'#f4e8cf');P(2,7,12,1,'#e2d2b2');P(4,9,3,6,'#9a6440');P(6,12,1,1,'#f2c94c');
+    P(9,9,4,3,'#8fc8f0');P(10,9,1,3,'#fffdf7');P(9,12,4,1,'#7a4a2f');P(1,15,14,1,'#5f9a50');}]};
 function addStickers(){const m=document.getElementById('addM');if(!m)return;
   m.querySelectorAll('.dbtns button').forEach(b=>{if(b.id==='aCancel'||b.classList.contains('acell'))return;
     const a=ADD_ART[b.id],word=a?a[0]:b.textContent.trim();if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.textContent.trim());

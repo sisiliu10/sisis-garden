@@ -122,16 +122,23 @@ login: Supabase. Email: Resend.
   in the coins row `own`; not in the shop list), each one helps: sickle 30 whole bed, rake 45 all wild patches, can 60 all
   plants, shovel 80 a daily dig spot (`dug`), shears 100 5 berries, hoe 150 15 % head start, wheelbarrow 200 "+ Add" ->
   "Sell vegetables", chainsaw 250 3 firewood a day at the block (`cut`, VEG 'wood'). Visitors only look. Journey "barn tools".
+- Your house (`10-house.js`, Sisi 14 Dec 2026): house kinds on the cottage's spot (cottage, igloo winter-only 600, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day). Every upgrade buy shows `upWow(word,canvas,line)`. Journey "house".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
-  picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Journey "move things".
+  picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
+  Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
+  Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
   visitors see the same. Row `gardens/<uid>/x/lawn`. No mower.
+- Shop = the Garden Catalogue (`10-coins.js`, Sisi 14 Dec 2026, after Panfu's furniture book; own art and names): a paper
+  book, cover with contents, two things per page as die-cut stickers (`catSticker`) with a short name and the price under
+  them, tree and car a page each; phone one page, computer two; curled corners, swipe, arrow keys. A tap opens a card with
+  only "Buy" (tap beside or Escape closes it). No coloured panels, no boxes. Tests: `__catGo(id)`, journey "catalogue".
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.
 - First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida
@@ -202,6 +209,8 @@ login: Supabase. Email: Resend.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
+- Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
+  word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
   Exception shown like a photo: book covers (Open Library).
 - Phone and desktop equally. Tap on phone, keyboard on desktop.
