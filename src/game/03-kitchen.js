@@ -16,7 +16,7 @@ function kitchenBlocked(x,y){
 }
 const KOBJ=[
   {x:12,y:KDOOR.y,label:'Living room',act:()=>{kSeat=null;av.target={x:-8,y:KDOOR.y};},box:[-6,94,16,128]},
-  {x:84,y:92,get label(){return kEgg?'Frying…':'Fry an egg';},act:()=>kFry(),box:[60,40,92,84]},
+  {x:84,y:92,get label(){return ovenOn()&&!visiting?'Cook':kEgg?'Frying…':'Fry an egg';},act:()=>{if(ovenOn()&&!visiting)openCookCard();else kFry();},box:[60,40,92,84]},   /* with the oven upgrade (10-house.js): cook what you grew */
   {x:106,y:92,get label(){return kTea?'Kettle is on':'Make tea';},act:()=>kMakeTea(),box:[92,22,114,84]},
   {x:136,y:92,label:'Wash up',act:()=>kWashUp(),box:[114,6,156,84]},
   {x:182,y:94,get label(){return kFridge?'Close fridge':'Open fridge';},act:()=>{kFridge=!kFridge;try{Sfx.click();}catch(e){}},box:[158,2,208,88]},
@@ -98,6 +98,7 @@ function drawKitchenStuff(t){
   R(66,57,46,26,'#e6e9ec');R(66,82,46,2,'#9aa3a8');R(70,58,38,4,'#cfd6da');[74,83,95,104].forEach(x=>{R(x,59,3,2,'#2a2430');R(x+1,59,1,1,'#9aa3a8');});
   R(71,64,36,14,'#3a3440');R(72,65,34,12,kEgg?'#6a3a2a':'#4a4452');R(73,66,10,1,'#6a6472');R(70,63,38,1,'#b5bec3');
   if(kEgg){g.globalAlpha=.4+.1*Math.sin(t*9);R(72,73,34,4,'#ff9a3a');g.globalAlpha=1;}
+  if(typeof ovenOn==='function'&&ovenOn()&&!visiting){R(72,65,34,12,'#cf7652');R(72,74,34,3,'#f2a03a');R(80,70,18,4,'#3b2a22');R(81,70,16,3,'#dfa868');R(83,70,3,1,'#f2d16b');R(90,70,3,1,'#f2d16b');}   /* the oven is on: a warm window and a pie inside */
   // the pot on the back left: always simmering
   kFlame(78,47,t,0);
   R(70,33,17,13,'#9aa3a8');R(70,33,17,1,'#e8eef0');R(71,34,2,11,'#cfd6da');R(84,34,2,11,'#7d868b');R(70,45,17,1,'#5e676c');

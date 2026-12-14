@@ -1097,7 +1097,8 @@ function idaView(k){if(k!=='talk')document.body.classList.remove('idaKb');   // 
   idaP.dataset.view=k;if(k==='talk')idaLogEl.scrollTop=idaLogEl.scrollHeight;}
 async function openIda(pre){
   if(!(scene==='house'&&hroom===5))return;
-  if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}   // the first round: she takes the radish first (12-first.js)
+  if(frStep()===5&&!SOLO&&(vgMine().b.radish|0)>0){frDeliver();return;}
+  if(!idaAwayNow()&&idaTalkNow()!=='none'&&idaDishTake())return;   /* once a day she takes your best home-cooked dish (10-house.js) */   // the first round: she takes the radish first (12-first.js)
   // her day decides: away, a note; busy (baking, on her way), a short line; otherwise a real conversation
   {const tk=idaTalkNow();if(tk==='none'){idaNoteSay();return;}
    if(tk==='brief'){const L=idaNow().a.say||['Back in a moment, dear!'];cfIda(L[Math.floor(townNow()/37)%L.length],4500);return;}}

@@ -2496,7 +2496,7 @@ def barn_tools(pw, chk, device):
         chk("buying it: it is yours and costs 30", "sickle" in B()["own"] and V()["coins"] == 70, str(B()) + str(V()["coins"]))
         chk("the upgrade moment shows the new tool", seen(pg.locator("#upwow.show")) and "sickle" in pg.locator("#upwow .uwl").text_content())
         pg.evaluate("()=>window.__toolCard('sickle')"); pg.wait_for_timeout(200)
-        chk("the card then says it is yours", seen(pg.get_by_text("Yours. It works on its own.")))
+        chk("the card then shows its level and the next one", seen(pg.locator("#vegL .bnlv")) and seen(pg.locator("#vegL button[data-k=sickle-up]")))
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
         chk("a tool you can't afford stays locked", pg.evaluate("()=>window.__toolCard('barrow')") is True)
         pg.evaluate("()=>window.__vgCoins(0)")
@@ -2606,3 +2606,48 @@ def house(pw, chk, device):
 
 JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHONE)]
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
+
+
+def house_more(pw, chk, device):
+    """Sisi, 15 Dec 2026 ("Alles ok go"): tool levels, the tree house, the kitchen oven with dishes for Ida, tea on the porch."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("housemore")
+    H = lambda: pg.evaluate("()=>window.__house()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(5000);window.__houseWood(60);window.__toolGive('saw')}")
+        # tool levels: the chainsaw to level 2 cuts 5 logs
+        pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
+        pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
+        chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
+        chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
+        chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
+        pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
+        # the tree house
+        pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(200)
+        c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(500)
+        chk("the tree house is built and you live in it", H()["kind"] == "treeh", str(H()))
+        # the oven: jam from 3 berries, Ida takes it
+        pg.evaluate("()=>{window.__houseGive('oven');window.__crateSet('berry',3)}")
+        chk("the oven cooks berry jam from 3 berries", pg.evaluate("()=>window.__cook('jam')") is True and V()["crate"].get("jam") == 1 and not V()["crate"].get("berry"), str(V()["crate"]))
+        coins = V()["coins"]
+        ok = pg.evaluate("()=>window.__idaDish()")
+        chk("Ida takes one dish a day and pays twice its price", ok is True and V()["coins"] == coins + 36 and not V()["crate"].get("jam"), str(V()["coins"] - coins))
+        chk("only once a day", pg.evaluate("()=>{window.__crateSet('jam',1);return window.__idaDish()}") is False)
+        # tea on the porch
+        pg.evaluate("()=>{window.__houseGive('porch');window.__houseGive('tea')}")
+        pg.evaluate("()=>window.__wishGive()"); pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__porchSpot()"))
+        chk("the wish first", wait_text_fn(pg, lambda: H()["done"], 8000), str(H()))
+        if H()["sits"]:
+            chk("then a cup of tea with them", pg.evaluate("()=>window.__tea()") is True and pg.evaluate("()=>window.__tea()") is False)
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]

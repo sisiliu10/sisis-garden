@@ -2016,7 +2016,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 /* your house card (10-house.js): two houses a row, a little firewood sticker next to the price */
 .vegl.houses .vgwin{height:auto}
 .vegl.houses .vegc.hswood{gap:2px}
-.vegl.houses .hsw{width:auto!important;height:22px!important}
 .vegl.houses .vegc.short{color:#c96f6f}
 .vegl.houses .vegs.poor .vgwin{opacity:.55}
 .vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
@@ -2042,4 +2041,5 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .bnfx.bnnext{color:#5a5560;margin-top:10px;font-size:13px}
 button.bnup{gap:5px}
 button.bnup .bnlvw{margin-right:6px}
-button.bnup .bnw{width:auto!important;height:20px!important}
+.vegl.cook .ckneed{gap:2px;flex-wrap:wrap}
+.vegl.houses .hsw,button.bnup .bnw{display:block}

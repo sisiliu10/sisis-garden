@@ -77,6 +77,10 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('house-tree', ["goHome()", "travelTo('garden')", "__houseGive('treeh')", "__houseGive('porch')", "__houseUse('treeh')", "av.x=110;av.y=190;av.target=null"], 2.0),
     ('tool-card', ["goHome()", "(()=>{const w=wallet();w.n=500;w.own.push('sickle');saveWallet();})()", "__houseWood(8)", "enterBarn()", "openToolCard('sickle')"], 1.0),
     ('tool-wow', ["goHome()", "(()=>{const w=wallet();w.n=500;w.own.push('sickle');saveWallet();})()", "__houseWood(8)", "enterBarn()", "toolUp('sickle')", "new Promise(r=>setTimeout(r,700))"], 0.1),
+    ('cook-card', ["goHome()", "__houseGive('oven')", "(()=>{const m=vgMine();m.b={berry:4,potato:1,carrot:1,tomato:2,lettuce:1};vgSave();})()", "goScene('house')", "enterKitchen()", "openCookCard()"], 1.0),
+    ('kitchen-oven', ["goHome()", "__houseGive('oven')", "goScene('house')", "enterKitchen()"], 1.5),
+    ('porch-tea', ["goHome()", "travelTo('garden')", "__houseGive('porch')", "__houseGive('tea')", "av.x=110;av.y=190;av.target=null"], 2.0),
+    ('tea-wow', ["goHome()", "travelTo('garden')", "__houseGive('porch')", "__houseGive('tea')", "(()=>{const G=porchAsker();const m=townMem(G.k);m.h=2;townMemSave();wishSave({d:today(),done:1});})()", "__tea()", "new Promise(r=>setTimeout(r,1700))"], 0.1),
     ('house-card', ["goHome()", "(()=>{const w=wallet();w.n=900;saveWallet();})()", "__houseWood(12)", "openHouseCard()"], 1.0),   # the card: houses and the porch bench
     ('forest-east', ["goScene('forest')", "av.x=470;av.y=300;av.target=null;wdCam=null"], 2.0),   # log, rock, the big trees on the right
 ]

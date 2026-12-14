@@ -138,6 +138,7 @@ function porchLine(R0){const k=R0.k;if(visiting)return WISH_VISIT[k];return wish
 function porchItems(t){if(!porchOn())return [];const L=[],{x,y}=PORCH,G=porchGuest();
   L.push({y:y-1,d:()=>{X.globalAlpha=.25;ell(x,y+1,11,2,'#1e3a1e');X.globalAlpha=1;drawBench(x,y);
     R(HX-6,HB+1,12,3,'#8b6a4a');R(HX-5,HB+1,10,2,'#c0573a');for(let i=0;i<10;i+=3)R(HX-5+i,HB+1,1,2,'#d9744c');}});   /* and a doormat */
+  if(teaOn())L.push({y:y+1,d:()=>{const tx=x+6,ty=y-6;R(tx-1,ty,8,1,'#8a5a36');R(tx,ty-3,3,3,'#fffdf7');R(tx,ty-3,3,1,'#c96f6f');R(tx+3,ty-2,1,1,'#fffdf7');R(tx+4,ty-4,3,4,'#7fb2e8');R(tx+4,ty-5,3,1,'#4b9bd6');R(tx+7,ty-3,1,1,'#7fb2e8');}});   /* the tea tray on the bench: a cup and the pot */
   if(G)L.push({y,d:()=>{const bl=((t+x)%4)<.12;drawAvatar(g,x,y,G.look,{sit:true,ride:true,shadow:false,t,blink:bl});}});
   else if(!visiting&&!wishState().done)L.push({y,d:()=>{R(x-3,y-10,7,5,'#2a2430');R(x-2,y-9,5,3,'#fffdf7');R(x-1,y-8,3,1,'#c0573a');}});   /* everyone busy: a folded note on the seat */
   return L;}
@@ -150,7 +151,7 @@ function porchTap(lx,ly){if(!porchOn()||scene!=='garden')return false;const {x,y
 function wishTalk(G,away){const say=(t,ms)=>{porchSay={t,until:performance.now()+(ms||4200)};};
   if(visiting){if(!away)say(WISH_VISIT[G.k]);return;}
   const s=wishState(),v=wishVeg(),m=vgMine();
-  if(s.done){if(!away)say(WISH_REST[G.k]);return;}
+  if(s.done){if(!away&&!(teaOn()&&teaTime(G)))say(WISH_REST[G.k]);return;}
   if(!(m.b[v.k]>0)){say(away?'A note: \u201cBack later. A '+vegLow(v)+', please! '+G.n+'\u201d':WISH_ASK[G.k](vegLow(v)),away?5200:4200);try{Sfx.paper(.3);}catch(e){}return;}
   m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
   s.done=1;s.k=G.k;wishSave(s);
@@ -167,7 +168,9 @@ function wishTalk(G,away){const say=(t,ms)=>{porchSay={t,until:performance.now()
 /* ---- the card: your houses and upgrades, as stickers ---- */
 function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.height=70;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{ctx.translate(-(HC-32),-(HB-66));
-    if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#8b6a4a');R(HC-5,HB-4,10,2,'#c0573a');}
+    if(id==='tea'){const x=HC,y=HB-14;R(x-12,y+4,24,2,'#8a5a36');R(x-12,y+6,24,1,'#6b4430');R(x-9,y-3,6,7,'#3b2a22');R(x-8,y-2,4,5,'#fffdf7');R(x-8,y-2,4,1,'#c96f6f');R(x-4,y,2,2,'#fffdf7');R(x+1,y-7,10,11,'#3b2a22');R(x+2,y-6,8,9,'#7fb2e8');R(x+2,y-6,8,2,'#4b9bd6');R(x+10,y-3,2,2,'#7fb2e8');R(x+5,y-9,2,2,'#3b2a22');}
+    else if(id==='oven'){const x=HC-12,y=HB-30;R(x,y,24,22,'#3b2a22');R(x+1,y+1,22,20,'#e6e9ec');R(x+1,y+1,22,4,'#cfd6da');[x+4,x+9,x+14,x+19].forEach(k=>R(k,y+2,2,2,'#3b2a22'));R(x+3,y+7,18,11,'#3b2a22');R(x+4,y+8,16,9,'#cf7652');R(x+4,y+14,16,3,'#f2a03a');R(x+7,y+11,10,3,'#3b2a22');R(x+8,y+11,8,2,'#dfa868');R(x+3,y+6,18,1,'#9aa3a8');}
+    else if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#8b6a4a');R(HC-5,HB-4,10,2,'#c0573a');}
     else if(id==='igloo')drawIgloo(0);else if(id==='treeh')drawTreeHome(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
   finally{X=keep;}c.style.width='128px';c.style.height='140px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let hsArm=null;
@@ -176,20 +179,20 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
   box.textContent='';box.className='vegl packets pantry houses';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
   const live=houseKind();
   HOUSES.concat(HUPS).forEach(h=>{const up=HUPS.includes(h),mine=!h.id||owns(h.id),here=!up&&live===h.id,
-      locked=!mine&&h.win&&!hsWinter(),poor=!mine&&(w.n<h.p||wood<(h.wood||0));
+      locked=!mine&&(h.win&&!hsWinter()||h.id==='tea'&&!owns('porch')),poor=!mine&&(w.n<h.p||wood<(h.wood||0));
     const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'');b.dataset.k=h.id||'cottage';
     const win=document.createElement('span');win.className='vgwin';win.append(houseCanvas(h.id));
     const info=document.createElement('span');info.className='vginfo';
     if(up&&mine)info.append(pgEl('span','vgmeta','Yours'));
     else if(here)info.append(pgEl('span','vgmeta','Home'));
     else if(mine)info.append(pgEl('span','vgmeta','Move in'));
-    else if(locked)info.append(pgEl('span','vgmeta','Winter only'));
+    else if(locked)info.append(pgEl('span','vgmeta',h.id==='tea'?'Bench first':'Winter only'));
     else if(hsArm===h.id)info.append(pgEl('b','vgmeta hsok','Build?'));
     else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
-      if(h.wood){const wd=document.createElement('span');wd.className='vegc hswood';const st=vegSticker('wood');st.className='hsw';wd.append(st,pgEl('span','vn',wood>=h.wood?String(h.wood):wood+'/'+h.wood));if(wood<h.wood)wd.classList.add('short');info.append(wd);}}
+      if(h.wood){const wd=document.createElement('span');wd.className='vegc hswood';const st=vegSticker('wood',VEG_STK.wood?1:2);st.className='hsw';wd.append(st,pgEl('span','vn',wood>=h.wood?String(h.wood):wood+'/'+h.wood));if(wood<h.wood)wd.classList.add('short');info.append(wd);}}
     b.append(win,pgEl('b','vgnm',h.n),info);
     b.disabled=locked||(up&&mine)||here;if(!mine&&poor&&!locked)b.classList.add('poor');
-    b.setAttribute('aria-label',h.n+(here?', your home':mine?(up?', yours':', move in'):locked?', winter only':', '+h.p+' coins'+(h.wood?' and '+h.wood+' firewood':'')));
+    b.setAttribute('aria-label',h.n+(here?', your home':mine?(up?', yours':', move in'):locked?(h.id==='tea'?', needs the bench first':', winter only'):', '+h.p+' coins'+(h.wood?' and '+h.wood+' firewood':'')));
     b.onclick=()=>{
       if(mine&&!up){w.hs=h.id;saveWallet();hsArm=null;hsPuff();openHouseCard();return;}
       if(poor){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent=w.n<h.p?(h.p-w.n)+' more coins':(h.wood-wood)+' more firewood';return;}
@@ -199,10 +202,10 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
   vgM.querySelector('#vegN').textContent='';
   vgM.classList.add('show');}
 function houseBuy(id){const h=HOUSES.concat(HUPS).find(q=>q.id===id),w=wallet(),m=vgMine();if(!h||!id||visiting||owns(id))return false;
-  if(w.n<h.p||(m.b.wood||0)<(h.wood||0)||(h.win&&!hsWinter()))return false;
+  if(w.n<h.p||(m.b.wood||0)<(h.wood||0)||(h.win&&!hsWinter())||(id==='tea'&&!owns('porch')))return false;
   w.n-=h.p;if(h.wood){m.b.wood-=h.wood;if(!m.b.wood)delete m.b.wood;vgSave();}
   w.own.push(id);if(HOUSES.includes(h))w.hs=id;saveWallet();hsArm=null;
-  hsPuff();vgClose();upWow('UPGRADE!',houseCanvas(id),id==='porch'?'A bench by your door!':'You built the '+h.n+'!');return true;}
+  hsPuff();vgClose();upWow('UPGRADE!',houseCanvas(id),id==='porch'?'A bench by your door!':id==='oven'?'Cook in your kitchen!':id==='tea'?'Tea with your neighbours!':'You built the '+h.n+'!');return true;}
 function hsPuff(){for(let k=0;k<14;k++)spawn({kind:'puff',x:HC-24+Math.random()*48,y:HB-4-Math.random()*30,vy:-8,life:.6});
   for(let k=0;k<8;k++)spawn({kind:'spark',x:HC-20+Math.random()*40,y:HB-40+Math.random()*10,vy:-12,life:.6});}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aHouse';b.type='button';b.textContent='Your house';
@@ -241,3 +244,73 @@ function upWow(word,pic,line){let el=document.getElementById('upwow');
   requestAnimationFrame(step);
   clearTimeout(upWow.h);upWow.h=setTimeout(upWowClose,2800);}
 function upWowClose(){const el=document.getElementById('upwow');if(el)el.classList.remove('show');upWowT++;}
+
+/* ---- the kitchen oven (upgrade 'oven', Sisi 14 Dec 2026: "Alles ok go" to the cooking step): with it the stove in the
+   kitchen cooks what you grew into dishes. A dish sells from the crate for more than its parts, and once a day Ida takes
+   your best one for the café and pays twice its price. Dishes are crate kinds (VEG, bush, dish) so they save with the veg row. ---- */
+const DISHES=[
+  {k:'jam',n:'Berry jam',need:{berry:3},sell:18},
+  {k:'salad',n:'Salad',need:{lettuce:1,radish:1,tomato:1},sell:22},
+  {k:'soup',n:'Veggie soup',need:{potato:1,carrot:1,tomato:1},sell:34},
+  {k:'pie',n:'Pumpkin pie',need:{pumpkin:1,berry:2},sell:70},
+];
+Object.assign(VEG_ART,{
+  jam:[['..kkkkk..','.kLwLwLk.','.kwLwLwk.','..kkkkk..','.kwrrrrk.','.kwrRrrk.','.krrrrrk.','.krrrrrk.','..kkkkk..'],{k:VEG_K,L:'#d9483b',w:'#fffdf7',r:'#d9483b',R:'#c96f6f'}],
+  salad:[['..g.r.G..','.gGgrgGg.','kgGrgGrgk','kkkkkkkkk','kwbbbbbbk','.kbbbbbk.','..kkkkk..'],{k:VEG_K,g:'#8fd17c',G:'#4f9e43',r:'#d9483b',w:'#ffffff',b:'#7fb2e8'}],
+  soup:[['..s...s..','...s.s...','..s...s..','kkkkkkkkk','koooOoook','kwbbbbbbk','.kbbbbbk.','..kkkkk..'],{k:VEG_K,s:'#eef3f2',o:'#f2a03a',O:'#4f9e43',w:'#ffffff',b:'#f6ead2'}],
+  pie:[['...kkkkk...','.kkyyyyykk.','kyyYyyYyyyk','kyrrYrrYrrk','kyyYyyYyyyk','kOOOOOOOOOk','.kkkkkkkkk.'],{k:VEG_K,y:'#dfa868',Y:'#f2d16b',r:'#cf7652',O:'#c99b5c'}],
+});
+DISHES.forEach(d=>VEG.push({k:d.k,n:d.n,bush:true,dish:true,sell:d.sell}));
+HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
+const ovenOn=()=>owns('oven');
+const dishHave=(d,m)=>Object.entries(d.need).every(([k,n])=>(m.b[k]||0)>=n);
+function openCookCard(msg){const m=vgMine(),box=vgM.querySelector('#vegL');
+  vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Cook';
+  box.textContent='';box.className='vegl packets pantry houses cook';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
+  DISHES.forEach(d=>{const ok=dishHave(d,m),b=document.createElement('button');b.type='button';b.className='vegs'+(ok?'':' poor');b.dataset.k=d.k;
+    const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(d.k,4));
+    const info=document.createElement('span');info.className='vginfo ckneed';
+    Object.entries(d.need).forEach(([k,n])=>{const it=document.createElement('span');it.className='vegc'+((m.b[k]||0)>=n?'':' short');const st=vegSticker(k,VEG_STK[k]?1:2);st.className='hsw';it.append(st);if(n>1)it.append(pgEl('span','vn','×'+n));info.append(it);});
+    b.append(win,pgEl('b','vgnm',d.n),info);b.setAttribute('aria-label','Cook '+d.n);
+    b.onclick=()=>{if(!dishHave(d,vgMine())){try{Sfx.err();}catch(e){}vgM.querySelector('#vegN').textContent='Not enough yet';return;}cookDish(d.k);};box.appendChild(b);});
+  vgM.querySelector('#vegN').textContent=msg||'';vgM.classList.add('show');}
+function cookDish(k){const d=DISHES.find(q=>q.k===k),m=vgMine();if(!d||visiting||!ovenOn()||!dishHave(d,m))return false;
+  Object.entries(d.need).forEach(([q,n])=>{m.b[q]-=n;if(!m.b[q])delete m.b[q];});m.b[k]=(m.b[k]||0)+1;vgSave();
+  try{Sfx.sizzle&&Sfx.sizzle(.6);Sfx.yay(.35);}catch(e){}buzz&&buzz('double');
+  for(let i=0;i<10;i++)spawn({kind:'ksteam',x:80+Math.random()*16,y:60,vx:(Math.random()-.5)*6,vy:-10-Math.random()*6,life:1.2});
+  let seen={};try{seen=JSON.parse(localStorage.getItem('garden-cooked-'+(myId||'me')))||{};}catch(e){}
+  if(!seen[k]){seen[k]=1;try{localStorage.setItem('garden-cooked-'+(myId||'me'),JSON.stringify(seen));}catch(e){}vgClose();upWow('NEW RECIPE!',vegSticker(k,1),d.n+' is in your crate!');}
+  else openCookCard(d.n+' is in your crate');
+  return true;}
+/* Ida takes one home-cooked dish a day for the café (03-cafe.js openIda) */
+function idaDishTake(){if(visiting||SOLO)return false;const m=vgMine(),day=today();let last='';try{last=localStorage.getItem('garden-ida-dish-'+(myId||'me'))||'';}catch(e){}
+  if(last===day)return false;const have=DISHES.filter(d=>m.b[d.k]>0).sort((a,b)=>b.sell-a.sell);if(!have.length)return false;
+  const d=have[0];m.b[d.k]--;if(!m.b[d.k])delete m.b[d.k];vgSave();try{localStorage.setItem('garden-ida-dish-'+(myId||'me'),day);}catch(e){}
+  const pay=d.sell*2;earnCoins(pay);try{Sfx.yay();}catch(e){}buzz&&buzz('win');
+  const nm=townNm();cfIda('Your '+d.n.toLowerCase()+'! It goes right on the counter'+(nm?', '+nm:'')+'. '+pay+' coins, and thank you.',7000);
+  npcEvent('ida','deliver',{item:d.n.toLowerCase()});return true;}
+window.__cook=k=>cookDish(k);
+window.__idaDish=()=>idaDishTake();
+
+/* ---- tea on the porch (upgrade 'tea', a tea tray on the bench): once you brought today's wish, tap your neighbour for
+   a cup of tea: another heart, a line that grows warmer with the hearts, and at 3, 6 and 10 hearts a present ---- */
+HUPS.push({id:'tea',n:'Tea tray',p:1200,wood:20});SHOP.push({id:'tea',n:'Tea tray',p:1200,g:'House'});
+const teaOn=()=>hereOwns('tea')&&porchOn();
+const TEA_LINES={
+  marta:['Lovely tea. Do you bake, dear?','One day I’ll teach you my rolls.','You’re like family now, dear.'],
+  otto:['Hm. Good tea.','The pike. I’ll show you the spot one day.','You’re alright. Don’t tell anyone I said so.'],
+  pia:['Tea is so grown-up! I love it!','Gustav says you’re his favourite.','You’re my best friend in the whole town!'],
+  leon:['Tea before a gig. Nice.','I wrote a verse about your garden.','The next song is for you.']};
+const TEA_GIFT={3:[20,'FRIENDS!'],6:[50,'GOOD FRIENDS!'],10:[100,'BEST FRIENDS!']};
+function avatarCanvas(R0){const c=document.createElement('canvas');c.width=28;c.height=44;const ctx=c.getContext('2d');
+  try{drawAvatar(ctx,14,42,R0.look,{raw:true,shadow:false,t:0});}catch(e){}c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+function teaTime(G){const s=wishState();if(s.tea)return false;s.tea=1;wishSave(s);
+  const mem=townMem(G.k);mem.h=(mem.h||0)+1;townMemSave();const h=mem.h,L=TEA_LINES[G.k];
+  porchSay={t:L[h>=6?2:h>=3?1:0],until:performance.now()+5200};
+  for(let k=0;k<6;k++)spawn({kind:'heart',x:PORCH.x+(Math.random()*10-5),y:PORCH.y-28,vx:Math.random()*14-7,vy:-12-Math.random()*8,life:1.3});
+  for(let k=0;k<6;k++)spawn({kind:'ksteam',x:PORCH.x+7+Math.random()*3,y:PORCH.y-10,vx:(Math.random()-.5)*3,vy:-6-Math.random()*4,life:1.2});
+  try{Sfx.paper(.3);Sfx.yay(.3);}catch(e){}buzz&&buzz('tick');
+  const gift=TEA_GIFT[h];if(gift){earnCoins(gift[0]);setTimeout(()=>upWow(gift[1],avatarCanvas(G),G.n+' brought you '+gift[0]+' coins!'),900);}
+  npcEvent(G.k,'visit',{item:'tea'});return true;}
+window.__tea=()=>{const G=porchAsker();return G&&porchGuest()?teaTime(G):null;};
+window.__crateSet=(k,n)=>{const m=vgMine();if(n)m.b[k]=n;else delete m.b[k];vgSave();};

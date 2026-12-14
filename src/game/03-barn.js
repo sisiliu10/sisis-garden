@@ -155,7 +155,7 @@ function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting
   box.append(pic,pgEl('p','bnfx',lv>=3?it.f3:lv===2?it.f2:it.fx));
   if(mine&&lv<3){const [mx,wd]=BN_UP[lv-1],cost=it.p*mx,wood=(vgMine().b.wood||0),b=document.createElement('button');b.type='button';b.className='vgall bnbuy bnup';b.dataset.k=id+'-up';
     b.disabled=coins<cost||wood<wd;b.setAttribute('aria-label','Upgrade to level '+(lv+1)+' for '+cost+' coins and '+wd+' firewood');
-    const ci=document.createElement('i');ci.className='ci';const ws=vegSticker('wood');ws.className='bnw';
+    const ci=document.createElement('i');ci.className='ci';const ws=vegSticker('wood',VEG_STK.wood?1:2);ws.className='bnw';
     b.append(pgEl('span','bnlvw','Level '+(lv+1)),ci,pgEl('span','vn',String(cost)),ws,pgEl('span','vn',String(wd)));
     b.onclick=()=>{toolUp(id);};box.append(pgEl('p','bnfx bnnext',lv===1?it.f2:it.f3),b);}
   if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
