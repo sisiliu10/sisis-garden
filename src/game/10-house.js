@@ -15,6 +15,7 @@
 const HOUSES=[
   {id:'',n:'Cottage',p:0},
   {id:'igloo',n:'Igloo',p:600,win:1},
+  {id:'treeh',n:'Tree house',p:1500,wood:20},
   {id:'villa',n:'Villa',p:6000,wood:40},
 ];
 const HUPS=[{id:'porch',n:'Bench',p:400,wood:10}];
@@ -24,8 +25,8 @@ const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
 const hsWood=()=>(vgMine().b.wood||0);
 
 /* ---- the art: every house drawn from the same base line HB, door at HX ---- */
-function drawHome(t){const k=houseKind();if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
-function houseSmokeAt(){const k=houseKind();return k==='igloo'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
+function drawHome(t){const k=houseKind();if(k==='treeh')drawTreeHome(t);else if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
+function houseSmokeAt(){const k=houseKind();return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
 function houseSpan(){return houseKind()==='villa'?[38,94]:[46,86];}
 function hsWin(x,y,w,h,nn,sh){   /* a window: white frame, glass that warms up at night, a cross, shutters if asked */
   R(x-1,y-1,w+2,h+2,'#8b6a4a');R(x,y,w,h,'#ffffff');R(x+1,y+1,w-2,h-2,mix('#8fc8f0','#ffd27a',nn));
@@ -59,6 +60,34 @@ function drawVilla(t){const nn=skyState().night,L=38,Wd=56;
     for(const cx of [L+6,L+46]){R(cx-1,HB-56,8,2,SNW.b);R(cx-1,HB-56,5,1,SNW.hi);}
     for(let k=HC-29;k<HC+30;k+=5+((k*3)%3))R(k,HB-33,1,1+((k*5)%2),'#cfe8f8');
     R(HX-11,HB-25,22,1,SNW.b);}
+}
+/* the tree house: a thick old trunk, a plank deck, a little cabin in the crown, a ladder down to the door's spot */
+function drawTreeHome(t){const nn=skyState().night,K='#3b2a22';
+  R(42,HB-1,48,3,'#5f9a50');
+  /* the crown behind the cabin */
+  const leaf=(cx,cy,rx,ry)=>{ell(cx,cy,rx+1,ry+1,'#1f5a2e');ell(cx,cy,rx,ry,'#3c8a3a');ell(cx-2,cy-2,rx-3,ry-3,'#4f9e43');ell(cx-4,cy-4,Math.max(1,rx-8),Math.max(1,ry-7),'#84bc52');};
+  leaf(HC-14,HB-46,13,10);leaf(HC+15,HB-44,13,10);leaf(HC,HB-54,17,11);
+  /* trunk with roots and bark lines */
+  R(HC-9,HB-22,18,22,K);R(HC-8,HB-22,16,22,'#8a5a36');R(HC-8,HB-22,4,22,'#a06c48');R(HC+4,HB-22,4,22,'#6b4430');
+  for(const [x,y,h] of [[HC-3,HB-18,6],[HC+1,HB-12,5],[HC-5,HB-8,4],[HC+3,HB-21,4]])R(x,y,1,h,'#6b4430');
+  R(HC-13,HB-3,5,3,K);R(HC-12,HB-2,4,2,'#8a5a36');R(HC+8,HB-3,6,3,K);R(HC+9,HB-2,4,2,'#6b4430');
+  /* the deck and its railing */
+  R(40,HB-23,52,4,K);R(41,HB-22,50,2,'#c99b5c');R(41,HB-22,50,1,'#dfa868');for(let x=44;x<91;x+=6)R(x,HB-22,1,2,'#a06c48');
+  R(42,HB-19,3,6,K);R(87,HB-19,3,6,K);   /* the brackets under the deck */
+  /* the cabin: plank walls, a round window, the door */
+  R(48,HB-42,36,20,K);R(49,HB-41,34,19,'#a06c48');for(let y=HB-38;y<HB-22;y+=4)R(49,y,34,1,'#8a5a36');R(49,HB-41,34,1,'#cf9670');
+  disc(76,HB-33,4,K);disc(76,HB-33,3,mix('#9fc4ef','#ffd27a',nn));R(76,HB-36,1,7,K);R(73,HB-33,7,1,K);
+  R(HX-5,HB-36,10,14,K);R(HX-4,HB-35,8,13,'#6b4430');R(HX-4,HB-35,8,1,'#8a5a36');R(HX+2,HB-29,1,1,'#f2c94c');
+  /* the roof: a steep little gable in the leaves */
+  for(let i=0;i<9;i++){const w=4+i*2;R(HC-w,HB-51+i,w*2,1,i===8?K:(i%3===2?'#b5552a':'#dd7a40'));R(HC-w,HB-51+i,1,1,K);R(HC+w-1,HB-51+i,1,1,K);}
+  R(HC-1,HB-52,2,1,K);
+  /* railing posts and rail in front of the cabin */
+  R(41,HB-28,50,1,'#6b4430');for(const x of [41,52,80,90])R(x,HB-28,1,5,'#6b4430');
+  /* the ladder from the deck down to the ground at the door */
+  R(HX-5,HB-19,1,19,K);R(HX+4,HB-19,1,19,K);for(let y=HB-17;y<HB;y+=4)R(HX-4,y,8,1,'#c99b5c');
+  /* a lantern on the deck */
+  R(88,HB-31,3,4,K);R(89,HB-30,1,2,mix('#ffd27a','#fff6b0',nn));
+  if(winterOn()){ell(HC,HB-63,13,2,SNW.b);ell(HC-15,HB-55,8,2,SNW.b);ell(HC+16,HB-53,8,2,SNW.hi);R(HC-12,HB-52,24,1,SNW.hi);R(41,HB-24,50,1,SNW.b);}
 }
 function drawIgloo(t){const nn=skyState().night,cx=HC+2,r=21,TX=HX;
   R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
@@ -136,11 +165,11 @@ function wishTalk(G,away){const say=(t,ms)=>{porchSay={t,until:performance.now()
   npcEvent(G.k,'gift',{item:v.n.toLowerCase(),fav:false});}
 
 /* ---- the card: your houses and upgrades, as stickers ---- */
-function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.height=62;const keep=X,ctx=c.getContext('2d');X=ctx;
-  try{ctx.translate(-(HC-32),-(HB-58));
+function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.height=70;const keep=X,ctx=c.getContext('2d');X=ctx;
+  try{ctx.translate(-(HC-32),-(HB-66));
     if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#8b6a4a');R(HC-5,HB-4,10,2,'#c0573a');}
-    else if(id==='igloo')drawIgloo(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
-  finally{X=keep;}c.style.width='128px';c.style.height='124px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+    else if(id==='igloo')drawIgloo(0);else if(id==='treeh')drawTreeHome(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
+  finally{X=keep;}c.style.width='128px';c.style.height='140px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let hsArm=null;
 function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=vgM.querySelector('#vegL');
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Your house';

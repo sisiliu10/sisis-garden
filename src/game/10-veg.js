@@ -592,7 +592,7 @@ function vegTap(x,y){
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
   if(q&&vgProg(q)>=1&&vgPullOk()){vgPullAdd(i);return true;}   /* walk over, grab it and pull (Sisi, 14 Dec 2026) */
-  if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i);vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
+  if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i),sl=toolLv('sickle');let nh=1;vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&(sl>=2||vgBedOf(j)===b)&&r&&vgProg(r)>=1){vgHarvest(j);nh++;}});if(sl>=3)earnCoins(nh,VPLOTS[i][0],VPLOTS[i][1]-20);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
   // Interact now, with the walk serving as feedback only.
@@ -626,7 +626,7 @@ function vgPullNext(){
 function vgPullHop(P){P.walk=false;av.target=null;if(Math.hypot(P.x-av.x,P.y-av.y)<4){av.x=P.x;av.y=P.y;}else startHop(P.x,P.y);}
 function vgPullPop(P){const i=P.i,q=vgMine().p[i];
   if(q&&vgProg(q)>=1){const b=vgBedOf(i);vgHarvest(i);
-    if(toolOwn('sickle'))VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});}   /* the sickle: the whole bed comes with it (03-barn.js) */
+    if(toolOwn('sickle')){const sl=toolLv('sickle');let nh=1;VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&(sl>=2||vgBedOf(j)===b)&&r&&vgProg(r)>=1){vgHarvest(j);nh++;}});if(sl>=3)earnCoins(nh);}}   /* the sickle: the whole bed comes with it (03-barn.js) */
   try{Sfx.pop();}catch(e){}}
 /* a tap that isn't on a ripe plot of yours: let go */
 function vgPullLetGo(x,y){if(!vgPull&&!vgPullQ.length)return;const i=vgPlotAt(x,y),q=i>=0?vgMine().p[i]:null;if(q&&vgProg(q)>=1)return;vgPullStop();}
@@ -753,7 +753,7 @@ function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o
       [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(toolOwn('hoe')?Math.round(v.ms*.15):0)};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgLeft(m.p[i]));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')])};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgLeft(m.p[i]));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -769,7 +769,7 @@ function drawVegBush(t){const {x,y}=VBUSH,ripe=vgBushRipe(),sn=winterOn();
   if(ripe)[[-3,-6],[1,-7],[4,-5],[-1,-4],[2,-3],[-4,-3],[5,-2]].forEach(([a,b],i)=>{R(x+a,y+b,2,2,i%3===2?'#6a3aa0':'#d9483b');R(x+a,y+b,1,1,i%3===2?'#c9a6e8':'#c96f6f');});
   if(ripe&&!visiting&&Math.floor(t*1.5)%4===0){R(x+7,y-10,1,1,'#f6ead2');R(x+6,y-9,3,1,'#f6ead2');R(x+7,y-8,1,1,'#f6ead2');}}
 function vgPickBush(){const m=vgMine();if(m.d===vgToday()){vgSayAt(VBUSH.x,VBUSH.y,'Fresh berries tomorrow');return;}
-  const nb=toolOwn('shears')?5:3;m.d=vgToday();m.b.berry=(m.b.berry||0)+nb;vgSave();sqHit('vgbush',.9);
+  const nb=[3,5,7,9][toolLv('shears')];m.d=vgToday();m.b.berry=(m.b.berry||0)+nb;vgSave();sqHit('vgbush',.9);
   for(let k=0;k<5;k++)spawn({kind:'spark',x:VBUSH.x+(Math.random()*14-7),y:VBUSH.y-8-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   try{Sfx.plop();}catch(e){}vgSayAt(VBUSH.x,VBUSH.y,'+'+nb+' Berries');}
 /* ---- fertilizer (Sisi, 8 Dec 2026: "with fertilizer, for extra coins, plants should grow faster"): once per crop, for about
@@ -786,6 +786,7 @@ function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegso
 function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.6,Math.pow(.88,nth))));}
 function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
+  {const bl=toolLv('barrow');if(bl>=2)sum=Math.round(sum*(1+.05*(bl-1)));}   /* the wheelbarrow's levels: 5% and 10% more */
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}
   const fromB=Math.min(n,m.b[k]||0),fromF=n-fromB;m.b[k]=(m.b[k]||0)-fromB;if(!m.b[k])delete m.b[k];vgSave();if(fromF){const w=wdBag();w.b=Math.max(0,w.b-fromF);wdSave();}earnCoins(sum,undefined,undefined,'veg');return sum;}
 /* ---- the cards: pick a seed, look into the crate ---- */

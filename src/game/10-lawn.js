@@ -128,6 +128,7 @@ function lwPull(p){const m=lwMine(),i=m.w.indexOf(p);if(i<0)return;m.w.splice(i,
   for(let k=0;k<7;k++)spawn({kind:'clip',x:p[0]+(Math.random()*10-5),y:p[1]-4-Math.random()*6,vx:(Math.random()-.5)*36,vy:-22-Math.random()*16,life:.55});
   if(p[2]===2&&lwLevel(p[3])===3)for(let k=0;k<6;k++)spawn({kind:'spark',x:p[0]+(Math.random()*8-4),y:p[1]-8,vy:-10-Math.random()*8,life:.9});   // the puffball's seeds fly
   try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  {const rl=toolLv('rake');if(rl>=2)earnCoins(rl-1,p[0],p[1]-12);}   /* the rake's levels: a coin or two per patch */
   const r=Math.random();let say='';
   if(r<.08){earnCoins(5);say='A four-leaf clover! +5';try{Sfx.yay();}catch(e){}}
   else if(r<.18){m.fs=Math.min(20,m.fs+1);say='A seed! Your next sowing is free';}

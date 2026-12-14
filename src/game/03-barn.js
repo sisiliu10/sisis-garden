@@ -14,16 +14,20 @@
    Tools are SHOP items of the group 'Tools' (not listed in the shop), so they live in the coins row's `own` like everything
    bought; visitors see the host's board and cannot buy. Tests: window.__barn, __barnSpot. */
 const BN_TOOLS=[
-  {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',x:62},
-  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',x:84},
-  {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',x:106},
-  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',x:128},
-  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',x:150},
-  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',x:40},
-  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',x:0},
-  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',x:0},
+  {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',f2:'Harvests every bed at once.',f3:'Every bed, and a coin per crop.',x:62},
+  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',f2:'All patches, a coin each.',f3:'All patches, two coins each.',x:84},
+  {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',f2:'All plants, half the time gone.',f3:'Half the time gone, twice as often.',x:106},
+  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',f2:'Twice the coins in the ground.',f3:'Three times the coins.',x:128},
+  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',f2:'7 berries a day.',f3:'9 berries a day.',x:150},
+  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',f2:'A quarter of the time saved.',f3:'A third of the time saved.',x:40},
+  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',f2:'Anywhere, and 5% more.',f3:'Anywhere, and 10% more.',x:0},
+  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',f2:'5 logs a day.',f3:'7 logs a day.',x:0},
 ];
-BN_TOOLS.forEach(t=>SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'}));
+/* tool levels (Sisi, 14 Dec 2026: "man sollte Dinger gut upgraden können"): level 2 costs 3x the tool and 5 firewood, level 3
+   8x and 15 firewood; bought levels are SHOP items id+'b' and id+'c' (the coins row only takes letters) */
+const BN_UP=[[3,5],[8,15]];
+BN_TOOLS.forEach(t=>{SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'});SHOP.push({id:t.id+'b',n:t.n+' 2',p:t.p*3,g:'Tools'});SHOP.push({id:t.id+'c',n:t.n+' 3',p:t.p*8,g:'Tools'});});
+function toolLv(id,here){const o=here?hereOwns:owns;return o(id+'c')?3:o(id+'b')?2:o(id)?1:0;}
 const bnTool=id=>BN_TOOLS.find(t=>t.id===id);
 /* wall order left to right (the hoe sits first so the long tools frame the small ones) */
 const BN_WALL=['hoe','sickle','rake','can','shovel','shears'],BN_SLOT=i=>44+i*25,BN_BAR={x:44,y:170},BN_BLOCK={x:150,y:184};
@@ -146,12 +150,22 @@ function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent=it.n;
   const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl bntool';
   const pic=document.createElement('div');pic.className='bnpic';const cv=bnToolCanvas(id);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);
-  box.append(pic,pgEl('p','bnfx',it.fx));
+  const lv=visiting?toolLv(id,true):toolLv(id);
+  if(lv>=1){const st=document.createElement('span');st.className='bnlv';st.setAttribute('aria-label','Level '+lv);for(let k=1;k<=3;k++){const i=document.createElement('i');if(k<=lv)i.className='on';st.appendChild(i);}pic.appendChild(st);}
+  box.append(pic,pgEl('p','bnfx',lv>=3?it.f3:lv===2?it.f2:it.fx));
+  if(mine&&lv<3){const [mx,wd]=BN_UP[lv-1],cost=it.p*mx,wood=(vgMine().b.wood||0),b=document.createElement('button');b.type='button';b.className='vgall bnbuy bnup';b.dataset.k=id+'-up';
+    b.disabled=coins<cost||wood<wd;b.setAttribute('aria-label','Upgrade to level '+(lv+1)+' for '+cost+' coins and '+wd+' firewood');
+    const ci=document.createElement('i');ci.className='ci';const ws=vegSticker('wood');ws.className='bnw';
+    b.append(pgEl('span','bnlvw','Level '+(lv+1)),ci,pgEl('span','vn',String(cost)),ws,pgEl('span','vn',String(wd)));
+    b.onclick=()=>{toolUp(id);};box.append(pgEl('p','bnfx bnnext',lv===1?it.f2:it.f3),b);}
   if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
     b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');const ci=document.createElement('i');ci.className='ci';b.append(ci,pgEl('span','vn',String(it.p)));
     b.onclick=()=>{toolBuy(id);};box.appendChild(b);}
-  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';
+  {const [mx,wd]=BN_UP[Math.min(1,Math.max(0,toolLv(id)-1))]||[0,0];vgM.querySelector('#vegN').textContent=mine?(toolLv(id)>=3?'Top level.':coins<it.p*mx?(it.p*mx-coins)+' more coins':(vgMine().b.wood||0)<wd?(wd-(vgMine().b.wood||0))+' more firewood':''):visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';}
   vgM.classList.add('show');}
+function toolUp(id){const it=bnTool(id),w=wallet(),m=vgMine(),lv=toolLv(id);if(!it||visiting||lv<1||lv>=3)return false;const [mx,wd]=BN_UP[lv-1];
+  if(w.n<it.p*mx||(m.b.wood||0)<wd)return false;w.n-=it.p*mx;m.b.wood-=wd;if(!m.b.wood)delete m.b.wood;vgSave();w.own.push(id+(lv===1?'b':'c'));saveWallet();
+  vgClose();upWow('LEVEL '+(lv+1)+'!',bnToolCanvas(id),(lv===1?it.f2:it.f3));return true;}
 function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||w.n<it.p)return false;
   w.n-=it.p;w.own.push(id);saveWallet();vgClose();upWow('NEW TOOL!',bnToolCanvas(id),'The '+it.n.toLowerCase()+' is yours!');
   const [x]=bnSpotOf(id);for(let k=0;k<8;k++)spawn({kind:'spark',x:x+(Math.random()*16-8),y:24+Math.random()*10,vy:-12,life:.6});return true;}
@@ -159,9 +173,9 @@ function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||
 /* ---- the chainsaw: 3 logs of firewood a day into the crate ---- */
 function sawCut(){const w=wallet();if(visiting||!toolOwn('saw'))return;const {x,y}=BN_BLOCK;
   if(w.cut===today()){bnSay('Firewood tomorrow');return;}
-  w.cut=today();saveWallet();const m=vgMine();m.b.wood=(m.b.wood||0)+3;vgSave();
+  const nl=[0,3,5,7][toolLv('saw')];w.cut=today();saveWallet();const m=vgMine();m.b.wood=(m.b.wood||0)+nl;vgSave();
   for(let k=0;k<12;k++)spawn({kind:'spark',x:x+12+Math.random()*12,y:y-6-Math.random()*6,vy:-10-Math.random()*10,life:.4});try{Sfx.sizzle&&Sfx.sizzle(.8);Sfx.plop();}catch(e){}buzz('double');
-  bnSay('+3 Firewood. It sells from the crate');}
+  bnSay('+'+nl+' Firewood. It sells from the crate');}
 /* ---- the shovel's dig spot: once a day a little mound with a cross turns up in the meadow (the same spot all day) ---- */
 function digSpot(){if(!toolOwn('shovel')||visiting)return null;const w=wallet();if(w.dug===today())return null;
   if(digSpot.c&&digSpot.c.d===today())return digSpot.c.p;
@@ -175,7 +189,7 @@ function digItems(t){const p=digSpot();if(!p)return [];const [x,y]=p;
 function digTap(lx,ly){const p=digSpot();if(!p||scene!=='garden')return false;const [x,y]=p;if(Math.abs(lx-x)>10||ly<y-12||ly>y+5)return false;
   gGo(x+(av.x<x?-9:9),y+2,()=>{av.dir=av.x<x?1:-1;digUp(x,y);});return true;}
 function digUp(x,y){const w=wallet();if(w.dug===today())return;w.dug=today();
-  const r=Math.random(),coins=r<.2?0:3+Math.floor(Math.random()*10);
+  const r=Math.random(),coins=r<.2?0:(3+Math.floor(Math.random()*10))*Math.max(1,toolLv('shovel'));
   if(coins)earnCoins(coins,x,y-6);else{const m=lwMine&&lwMine();if(m){m.fs=Math.min(20,(m.fs||0)+1);lwSave(true);}}
   saveWallet();for(let k=0;k<10;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y-2,vy:-8-Math.random()*6,life:.5});try{Sfx.plop();}catch(e){}
   vgSayAt(x,y-14,coins?'+'+coins+' coins in the ground':'A seed! Your next sowing is free');digSpot.c=null;}

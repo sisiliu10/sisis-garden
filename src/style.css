@@ -2034,3 +2034,12 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
+/* tool levels on the tool card (03-barn.js): three pips under the tool, the next level's effect and its price */
+.bnpic{position:relative}
+.bnlv{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.bnlv i{width:8px;height:8px;background:#e6d0a8;box-shadow:1px 1px 0 var(--ink)}
+.bnlv i.on{background:#ffd23f}
+.bnfx.bnnext{color:#5a5560;margin-top:10px;font-size:13px}
+button.bnup{gap:5px}
+button.bnup .bnlvw{margin-right:6px}
+button.bnup .bnw{width:auto!important;height:20px!important}

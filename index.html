@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9781],["08-ideas.js",10051],["09-cuelume.js",10140],["09-sound.js",12192],["10-play.js",12440],["10-fish.js",12923],["10-dogsheet.js",13328],["10-shiba.js",13330],["10-coins.js",13389],["10-potion.js",13885],["10-car.js",14157],["10-toys.js",14297],["10-zoo.js",14476],["10-whimsy.js",14872],["10-veg.js",15221],["10-travel.js",16135],["10-flora.js",16213],["10-lawn.js",16319],["03-barn.js",16465],["10-folk.js",16660],["10-town.js",16701],["10-house.js",16814],["10-cave.js",17028],["10-arcade.js",17226],["10-crush.js",17447],["10-twofold.js",17651],["10-claw.js",17967],["10-booth.js",18152],["10-coop.js",18299],["10-egg.js",18740],["11-sfx.js",18852],["12-compost-chat.js",19122],["12-safety.js",19284],["12-pinboard.js",19378],["12-records.js",19457],["12-polish.js",19501],["12-juice.js",19690],["12-portal.js",19881],["12-first.js",19970],["13-loop.js",20088]],"gl":3,"b":23115};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",514],["03-cottage.js",1207],["03-kitchen.js",1894],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4812],["03-cafe-yard.js",5138],["03-focus.js",5425],["04-quiz.js",5694],["04-games.js",6343],["04-party.js",6544],["04-hang.js",6668],["04-slf.js",6778],["04-draw.js",6879],["05-live.js",7082],["06-ui.js",7184],["07-world.js",7453],["07-worldmap.js",7834],["07-thought.js",8044],["07-thought2.js",8563],["07-voyage.js",8912],["07-group.js",8958],["08-garden.js",9133],["08-friendbook.js",9781],["08-ideas.js",10051],["09-cuelume.js",10140],["09-sound.js",12192],["10-play.js",12440],["10-fish.js",12923],["10-dogsheet.js",13328],["10-shiba.js",13330],["10-coins.js",13389],["10-potion.js",13885],["10-car.js",14157],["10-toys.js",14297],["10-zoo.js",14476],["10-whimsy.js",14872],["10-veg.js",15221],["10-travel.js",16136],["10-flora.js",16214],["10-lawn.js",16321],["03-barn.js",16468],["10-folk.js",16677],["10-town.js",16718],["10-house.js",16831],["10-cave.js",17074],["10-arcade.js",17272],["10-crush.js",17493],["10-twofold.js",17697],["10-claw.js",18013],["10-booth.js",18198],["10-coop.js",18345],["10-egg.js",18786],["11-sfx.js",18898],["12-compost-chat.js",19168],["12-safety.js",19330],["12-pinboard.js",19424],["12-records.js",19503],["12-polish.js",19547],["12-juice.js",19736],["12-portal.js",19927],["12-first.js",20016],["13-loop.js",20134]],"gl":3,"b":23170};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797289848',
+      release: 'garden@1797290958',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797289848'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797290958'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2123,6 +2123,15 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
+/* tool levels on the tool card (03-barn.js): three pips under the tool, the next level's effect and its price */
+.bnpic{position:relative}
+.bnlv{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.bnlv i{width:8px;height:8px;background:#d9c4a3;box-shadow:1px 1px 0 var(--ink)}
+.bnlv i.on{background:#ffd23f}
+.bnfx.bnnext{color:#4a3830;margin-top:10px;font-size:13px}
+button.bnup{gap:5px}
+button.bnup .bnlvw{margin-right:6px}
+button.bnup .bnw{width:auto!important;height:20px!important}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -18280,7 +18289,7 @@ function vegTap(x,y){
   const q=vgHere().p[i],[cx,cy]=VPLOTS[i];
   if(visiting){vgSay(i,q?vegBy(q.c).n+(vgProg(q)>=1?', ripe':', ready in '+vgLeft(q)):'An empty plot');return true;}   // visitors only look
   if(q&&vgProg(q)>=1&&vgPullOk()){vgPullAdd(i);return true;}   /* walk over, grab it and pull (Sisi, 14 Dec 2026) */
-  if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i);vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
+  if(q&&vgProg(q)>=1&&toolOwn('sickle')){const b=vgBedOf(i),sl=toolLv('sickle');let nh=1;vgHarvest(i);VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&(sl>=2||vgBedOf(j)===b)&&r&&vgProg(r)>=1){vgHarvest(j);nh++;}});if(sl>=3)earnCoins(nh,VPLOTS[i][0],VPLOTS[i][1]-20);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   /* the sickle: the whole bed (03-barn.js) */
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
   // Interact now, with the walk serving as feedback only.
@@ -18314,7 +18323,7 @@ function vgPullNext(){
 function vgPullHop(P){P.walk=false;av.target=null;if(Math.hypot(P.x-av.x,P.y-av.y)<4){av.x=P.x;av.y=P.y;}else startHop(P.x,P.y);}
 function vgPullPop(P){const i=P.i,q=vgMine().p[i];
   if(q&&vgProg(q)>=1){const b=vgBedOf(i);vgHarvest(i);
-    if(toolOwn('sickle'))VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&vgBedOf(j)===b&&r&&vgProg(r)>=1)vgHarvest(j);});}   /* the sickle: the whole bed comes with it (03-barn.js) */
+    if(toolOwn('sickle')){const sl=toolLv('sickle');let nh=1;VPLOTS.forEach((_,j)=>{const r=vgMine().p[j];if(j!==i&&(sl>=2||vgBedOf(j)===b)&&r&&vgProg(r)>=1){vgHarvest(j);nh++;}});if(sl>=3)earnCoins(nh);}}   /* the sickle: the whole bed comes with it (03-barn.js) */
   try{Sfx.pop();}catch(e){}}
 /* a tap that isn't on a ripe plot of yours: let go */
 function vgPullLetGo(x,y){if(!vgPull&&!vgPullQ.length)return;const i=vgPlotAt(x,y),q=i>=0?vgMine().p[i]:null;if(q&&vgProg(q)>=1)return;vgPullStop();}
@@ -18441,7 +18450,7 @@ function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o
       [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(toolOwn('hoe')?Math.round(v.ms*.15):0)};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgLeft(m.p[i]));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')])};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+', ready in '+vgLeft(m.p[i]));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -18457,7 +18466,7 @@ function drawVegBush(t){const {x,y}=VBUSH,ripe=vgBushRipe(),sn=winterOn();
   if(ripe)[[-3,-6],[1,-7],[4,-5],[-1,-4],[2,-3],[-4,-3],[5,-2]].forEach(([a,b],i)=>{R(x+a,y+b,2,2,i%3===2?'#6a3aa0':'#d9483b');R(x+a,y+b,1,1,i%3===2?'#c9a6e8':'#c96f6f');});
   if(ripe&&!visiting&&Math.floor(t*1.5)%4===0){R(x+7,y-10,1,1,'#f6ead2');R(x+6,y-9,3,1,'#f6ead2');R(x+7,y-8,1,1,'#f6ead2');}}
 function vgPickBush(){const m=vgMine();if(m.d===vgToday()){vgSayAt(VBUSH.x,VBUSH.y,'Fresh berries tomorrow');return;}
-  const nb=toolOwn('shears')?5:3;m.d=vgToday();m.b.berry=(m.b.berry||0)+nb;vgSave();sqHit('vgbush',.9);
+  const nb=[3,5,7,9][toolLv('shears')];m.d=vgToday();m.b.berry=(m.b.berry||0)+nb;vgSave();sqHit('vgbush',.9);
   for(let k=0;k<5;k++)spawn({kind:'spark',x:VBUSH.x+(Math.random()*14-7),y:VBUSH.y-8-Math.random()*4,vy:-14-Math.random()*8,life:.6+Math.random()*.2});
   try{Sfx.plop();}catch(e){}vgSayAt(VBUSH.x,VBUSH.y,'+'+nb+' Berries');}
 /* ---- fertilizer (Sisi, 8 Dec 2026: "with fertilizer, for extra coins, plants should grow faster"): once per crop, for about
@@ -18474,6 +18483,7 @@ function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegso
 function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.6,Math.pow(.88,nth))));}
 function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
+  {const bl=toolLv('barrow');if(bl>=2)sum=Math.round(sum*(1+.05*(bl-1)));}   /* the wheelbarrow's levels: 5% and 10% more */
   so.c[k]=(so.c[k]||0)+n;try{localStorage.setItem('garden-vegsold-'+(myId||'me'),JSON.stringify(so));}catch(e){}
   const fromB=Math.min(n,m.b[k]||0),fromF=n-fromB;m.b[k]=(m.b[k]||0)-fromB;if(!m.b[k])delete m.b[k];vgSave();if(fromF){const w=wdBag();w.b=Math.max(0,w.b-fromF);wdSave();}earnCoins(sum,undefined,undefined,'veg');return sum;}
 /* ---- the cards: pick a seed, look into the crate ---- */
@@ -18739,16 +18749,17 @@ function flSow(k){const f=floraBy(k),w=wallet(),m=flMine();if(!f||visiting||m.p.
     for(let n=0;n<6;n++)spawn({kind:'puff',x:s[0]+(Math.random()*12-6),y:s[1]+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
     vgSayAt(s[0],s[1]-8,flName(k)+', grown in '+vgTime(f.ms));});
   return true;}
+const flGap=()=>!visiting&&toolLv('can')>=3?FL_WATER_GAP/2:FL_WATER_GAP;   /* the watering can's level 3: twice as often */
 function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   if(flProg(q)>=1){vgSayAt(q.x,q.y-24,flName(q.k));return;}
-  if(flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
-  const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();flSave();sqHit('fl'+q.x+','+q.y,.7);
+  if(flNow()-q.w<flGap()){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
+  const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();flSave();sqHit('fl'+q.x+','+q.y,.7);
   for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
   try{Sfx.pour(.3);}catch(e){}
   vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
 /* the watering can (03-barn.js): watering one plant waters every other one that can take water now */
-function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<FL_WATER_GAP)return;
-  const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();n++;sqHit('fl'+q.x+','+q.y,.7);
+function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<flGap())return;
+  const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();n++;sqHit('fl'+q.x+','+q.y,.7);
   for(let k=0;k<6;k++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});});
   if(n)flSave();return n;}
 function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSave();flPull=null;
@@ -18756,7 +18767,7 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 
 /* ---- drawing and tapping ---- */
 function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
-  if(own&&flProg(q)<1&&flNow()-q.w>=FL_WATER_GAP)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
+  if(own&&flProg(q)<1&&flNow()-q.w>=flGap())actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
@@ -18914,6 +18925,7 @@ function lwPull(p){const m=lwMine(),i=m.w.indexOf(p);if(i<0)return;m.w.splice(i,
   for(let k=0;k<7;k++)spawn({kind:'clip',x:p[0]+(Math.random()*10-5),y:p[1]-4-Math.random()*6,vx:(Math.random()-.5)*36,vy:-22-Math.random()*16,life:.55});
   if(p[2]===2&&lwLevel(p[3])===3)for(let k=0;k<6;k++)spawn({kind:'spark',x:p[0]+(Math.random()*8-4),y:p[1]-8,vy:-10-Math.random()*8,life:.9});   // the puffball's seeds fly
   try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  {const rl=toolLv('rake');if(rl>=2)earnCoins(rl-1,p[0],p[1]-12);}   /* the rake's levels: a coin or two per patch */
   const r=Math.random();let say='';
   if(r<.08){earnCoins(5);say='A four-leaf clover! +5';try{Sfx.yay();}catch(e){}}
   else if(r<.18){m.fs=Math.min(20,m.fs+1);say='A seed! Your next sowing is free';}
@@ -18946,16 +18958,20 @@ window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=fa
    Tools are SHOP items of the group 'Tools' (not listed in the shop), so they live in the coins row's `own` like everything
    bought; visitors see the host's board and cannot buy. Tests: window.__barn, __barnSpot. */
 const BN_TOOLS=[
-  {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',x:62},
-  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',x:84},
-  {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',x:106},
-  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',x:128},
-  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',x:150},
-  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',x:40},
-  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',x:0},
-  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',x:0},
+  {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',f2:'Harvests every bed at once.',f3:'Every bed, and a coin per crop.',x:62},
+  {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',f2:'All patches, a coin each.',f3:'All patches, two coins each.',x:84},
+  {id:'can',n:'Watering can',p:60,fx:'Waters all your plants at once.',f2:'All plants, half the time gone.',f3:'Half the time gone, twice as often.',x:106},
+  {id:'shovel',n:'Shovel',p:80,fx:'Dig up a new spot every day.',f2:'Twice the coins in the ground.',f3:'Three times the coins.',x:128},
+  {id:'shears',n:'Shears',p:100,fx:'5 berries a day instead of 3.',f2:'7 berries a day.',f3:'9 berries a day.',x:150},
+  {id:'hoe',n:'Hoe',p:150,fx:'Vegetables are ready sooner.',f2:'A quarter of the time saved.',f3:'A third of the time saved.',x:40},
+  {id:'barrow',n:'Wheelbarrow',p:200,fx:'Sell from anywhere with + Add.',f2:'Anywhere, and 5% more.',f3:'Anywhere, and 10% more.',x:0},
+  {id:'saw',n:'Chainsaw',p:250,fx:'3 logs of firewood a day.',f2:'5 logs a day.',f3:'7 logs a day.',x:0},
 ];
-BN_TOOLS.forEach(t=>SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'}));
+/* tool levels (Sisi, 14 Dec 2026: "man sollte Dinger gut upgraden können"): level 2 costs 3x the tool and 5 firewood, level 3
+   8x and 15 firewood; bought levels are SHOP items id+'b' and id+'c' (the coins row only takes letters) */
+const BN_UP=[[3,5],[8,15]];
+BN_TOOLS.forEach(t=>{SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'});SHOP.push({id:t.id+'b',n:t.n+' 2',p:t.p*3,g:'Tools'});SHOP.push({id:t.id+'c',n:t.n+' 3',p:t.p*8,g:'Tools'});});
+function toolLv(id,here){const o=here?hereOwns:owns;return o(id+'c')?3:o(id+'b')?2:o(id)?1:0;}
 const bnTool=id=>BN_TOOLS.find(t=>t.id===id);
 /* wall order left to right (the hoe sits first so the long tools frame the small ones) */
 const BN_WALL=['hoe','sickle','rake','can','shovel','shears'],BN_SLOT=i=>44+i*25,BN_BAR={x:44,y:170},BN_BLOCK={x:150,y:184};
@@ -19078,12 +19094,22 @@ function openToolCard(id){const it=bnTool(id);if(!it)return;const mine=!visiting
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent=it.n;
   const box=vgM.querySelector('#vegL');box.textContent='';box.className='vegl bntool';
   const pic=document.createElement('div');pic.className='bnpic';const cv=bnToolCanvas(id);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);
-  box.append(pic,pgEl('p','bnfx',it.fx));
+  const lv=visiting?toolLv(id,true):toolLv(id);
+  if(lv>=1){const st=document.createElement('span');st.className='bnlv';st.setAttribute('aria-label','Level '+lv);for(let k=1;k<=3;k++){const i=document.createElement('i');if(k<=lv)i.className='on';st.appendChild(i);}pic.appendChild(st);}
+  box.append(pic,pgEl('p','bnfx',lv>=3?it.f3:lv===2?it.f2:it.fx));
+  if(mine&&lv<3){const [mx,wd]=BN_UP[lv-1],cost=it.p*mx,wood=(vgMine().b.wood||0),b=document.createElement('button');b.type='button';b.className='vgall bnbuy bnup';b.dataset.k=id+'-up';
+    b.disabled=coins<cost||wood<wd;b.setAttribute('aria-label','Upgrade to level '+(lv+1)+' for '+cost+' coins and '+wd+' firewood');
+    const ci=document.createElement('i');ci.className='ci';const ws=vegSticker('wood');ws.className='bnw';
+    b.append(pgEl('span','bnlvw','Level '+(lv+1)),ci,pgEl('span','vn',String(cost)),ws,pgEl('span','vn',String(wd)));
+    b.onclick=()=>{toolUp(id);};box.append(pgEl('p','bnfx bnnext',lv===1?it.f2:it.f3),b);}
   if(!mine&&!visiting){const b=document.createElement('button');b.type='button';b.className='vgall bnbuy';b.dataset.k=id;b.disabled=coins<it.p;
     b.setAttribute('aria-label','Buy the '+it.n.toLowerCase()+' for '+it.p+' coins');const ci=document.createElement('i');ci.className='ci';b.append(ci,pgEl('span','vn',String(it.p)));
     b.onclick=()=>{toolBuy(id);};box.appendChild(b);}
-  vgM.querySelector('#vegN').textContent=mine?'Yours. It works on its own.':visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';
+  {const [mx,wd]=BN_UP[Math.min(1,Math.max(0,toolLv(id)-1))]||[0,0];vgM.querySelector('#vegN').textContent=mine?(toolLv(id)>=3?'Top level.':coins<it.p*mx?(it.p*mx-coins)+' more coins':(vgMine().b.wood||0)<wd?(wd-(vgMine().b.wood||0))+' more firewood':''):visiting?(theirs?'Theirs.':'They don\u2019t have this one yet.'):coins<it.p?(it.p-coins)+' more coins':'';}
   vgM.classList.add('show');}
+function toolUp(id){const it=bnTool(id),w=wallet(),m=vgMine(),lv=toolLv(id);if(!it||visiting||lv<1||lv>=3)return false;const [mx,wd]=BN_UP[lv-1];
+  if(w.n<it.p*mx||(m.b.wood||0)<wd)return false;w.n-=it.p*mx;m.b.wood-=wd;if(!m.b.wood)delete m.b.wood;vgSave();w.own.push(id+(lv===1?'b':'c'));saveWallet();
+  vgClose();upWow('LEVEL '+(lv+1)+'!',bnToolCanvas(id),(lv===1?it.f2:it.f3));return true;}
 function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||w.n<it.p)return false;
   w.n-=it.p;w.own.push(id);saveWallet();vgClose();upWow('NEW TOOL!',bnToolCanvas(id),'The '+it.n.toLowerCase()+' is yours!');
   const [x]=bnSpotOf(id);for(let k=0;k<8;k++)spawn({kind:'spark',x:x+(Math.random()*16-8),y:24+Math.random()*10,vy:-12,life:.6});return true;}
@@ -19091,9 +19117,9 @@ function toolBuy(id){const it=bnTool(id),w=wallet();if(!it||visiting||owns(id)||
 /* ---- the chainsaw: 3 logs of firewood a day into the crate ---- */
 function sawCut(){const w=wallet();if(visiting||!toolOwn('saw'))return;const {x,y}=BN_BLOCK;
   if(w.cut===today()){bnSay('Firewood tomorrow');return;}
-  w.cut=today();saveWallet();const m=vgMine();m.b.wood=(m.b.wood||0)+3;vgSave();
+  const nl=[0,3,5,7][toolLv('saw')];w.cut=today();saveWallet();const m=vgMine();m.b.wood=(m.b.wood||0)+nl;vgSave();
   for(let k=0;k<12;k++)spawn({kind:'spark',x:x+12+Math.random()*12,y:y-6-Math.random()*6,vy:-10-Math.random()*10,life:.4});try{Sfx.sizzle&&Sfx.sizzle(.8);Sfx.plop();}catch(e){}buzz('double');
-  bnSay('+3 Firewood. It sells from the crate');}
+  bnSay('+'+nl+' Firewood. It sells from the crate');}
 /* ---- the shovel's dig spot: once a day a little mound with a cross turns up in the meadow (the same spot all day) ---- */
 function digSpot(){if(!toolOwn('shovel')||visiting)return null;const w=wallet();if(w.dug===today())return null;
   if(digSpot.c&&digSpot.c.d===today())return digSpot.c.p;
@@ -19107,7 +19133,7 @@ function digItems(t){const p=digSpot();if(!p)return [];const [x,y]=p;
 function digTap(lx,ly){const p=digSpot();if(!p||scene!=='garden')return false;const [x,y]=p;if(Math.abs(lx-x)>10||ly<y-12||ly>y+5)return false;
   gGo(x+(av.x<x?-9:9),y+2,()=>{av.dir=av.x<x?1:-1;digUp(x,y);});return true;}
 function digUp(x,y){const w=wallet();if(w.dug===today())return;w.dug=today();
-  const r=Math.random(),coins=r<.2?0:3+Math.floor(Math.random()*10);
+  const r=Math.random(),coins=r<.2?0:(3+Math.floor(Math.random()*10))*Math.max(1,toolLv('shovel'));
   if(coins)earnCoins(coins,x,y-6);else{const m=lwMine&&lwMine();if(m){m.fs=Math.min(20,(m.fs||0)+1);lwSave(true);}}
   saveWallet();for(let k=0;k<10;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y-2,vy:-8-Math.random()*6,life:.5});try{Sfx.plop();}catch(e){}
   vgSayAt(x,y-14,coins?'+'+coins+' coins in the ground':'A seed! Your next sowing is free');digSpot.c=null;}
@@ -19296,6 +19322,7 @@ window.__townSays=()=>Object.fromEntries(Object.entries(townSays).filter(([k,v])
 const HOUSES=[
   {id:'',n:'Cottage',p:0},
   {id:'igloo',n:'Igloo',p:600,win:1},
+  {id:'treeh',n:'Tree house',p:1500,wood:20},
   {id:'villa',n:'Villa',p:6000,wood:40},
 ];
 const HUPS=[{id:'porch',n:'Bench',p:400,wood:10}];
@@ -19305,8 +19332,8 @@ const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
 const hsWood=()=>(vgMine().b.wood||0);
 
 /* ---- the art: every house drawn from the same base line HB, door at HX ---- */
-function drawHome(t){const k=houseKind();if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
-function houseSmokeAt(){const k=houseKind();return k==='igloo'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
+function drawHome(t){const k=houseKind();if(k==='treeh')drawTreeHome(t);else if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
+function houseSmokeAt(){const k=houseKind();return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
 function houseSpan(){return houseKind()==='villa'?[38,94]:[46,86];}
 function hsWin(x,y,w,h,nn,sh){   /* a window: white frame, glass that warms up at night, a cross, shutters if asked */
   R(x-1,y-1,w+2,h+2,'#a06c48');R(x,y,w,h,'#ffffff');R(x+1,y+1,w-2,h-2,mix('#9fc4ef','#f2d16b',nn));
@@ -19340,6 +19367,34 @@ function drawVilla(t){const nn=skyState().night,L=38,Wd=56;
     for(const cx of [L+6,L+46]){R(cx-1,HB-56,8,2,SNW.b);R(cx-1,HB-56,5,1,SNW.hi);}
     for(let k=HC-29;k<HC+30;k+=5+((k*3)%3))R(k,HB-33,1,1+((k*5)%2),'#cfd6da');
     R(HX-11,HB-25,22,1,SNW.b);}
+}
+/* the tree house: a thick old trunk, a plank deck, a little cabin in the crown, a ladder down to the door's spot */
+function drawTreeHome(t){const nn=skyState().night,K='#3b2a22';
+  R(42,HB-1,48,3,'#5f9a50');
+  /* the crown behind the cabin */
+  const leaf=(cx,cy,rx,ry)=>{ell(cx,cy,rx+1,ry+1,'#1f5a2e');ell(cx,cy,rx,ry,'#3c8a3a');ell(cx-2,cy-2,rx-3,ry-3,'#4f9e43');ell(cx-4,cy-4,Math.max(1,rx-8),Math.max(1,ry-7),'#84bc52');};
+  leaf(HC-14,HB-46,13,10);leaf(HC+15,HB-44,13,10);leaf(HC,HB-54,17,11);
+  /* trunk with roots and bark lines */
+  R(HC-9,HB-22,18,22,K);R(HC-8,HB-22,16,22,'#8a5a36');R(HC-8,HB-22,4,22,'#a06c48');R(HC+4,HB-22,4,22,'#6b4430');
+  for(const [x,y,h] of [[HC-3,HB-18,6],[HC+1,HB-12,5],[HC-5,HB-8,4],[HC+3,HB-21,4]])R(x,y,1,h,'#6b4430');
+  R(HC-13,HB-3,5,3,K);R(HC-12,HB-2,4,2,'#8a5a36');R(HC+8,HB-3,6,3,K);R(HC+9,HB-2,4,2,'#6b4430');
+  /* the deck and its railing */
+  R(40,HB-23,52,4,K);R(41,HB-22,50,2,'#c99b5c');R(41,HB-22,50,1,'#dfa868');for(let x=44;x<91;x+=6)R(x,HB-22,1,2,'#a06c48');
+  R(42,HB-19,3,6,K);R(87,HB-19,3,6,K);   /* the brackets under the deck */
+  /* the cabin: plank walls, a round window, the door */
+  R(48,HB-42,36,20,K);R(49,HB-41,34,19,'#a06c48');for(let y=HB-38;y<HB-22;y+=4)R(49,y,34,1,'#8a5a36');R(49,HB-41,34,1,'#cf9670');
+  disc(76,HB-33,4,K);disc(76,HB-33,3,mix('#9fc4ef','#f2d16b',nn));R(76,HB-36,1,7,K);R(73,HB-33,7,1,K);
+  R(HX-5,HB-36,10,14,K);R(HX-4,HB-35,8,13,'#6b4430');R(HX-4,HB-35,8,1,'#8a5a36');R(HX+2,HB-29,1,1,'#ffd23f');
+  /* the roof: a steep little gable in the leaves */
+  for(let i=0;i<9;i++){const w=4+i*2;R(HC-w,HB-51+i,w*2,1,i===8?K:(i%3===2?'#d9483b':'#cf7652'));R(HC-w,HB-51+i,1,1,K);R(HC+w-1,HB-51+i,1,1,K);}
+  R(HC-1,HB-52,2,1,K);
+  /* railing posts and rail in front of the cabin */
+  R(41,HB-28,50,1,'#6b4430');for(const x of [41,52,80,90])R(x,HB-28,1,5,'#6b4430');
+  /* the ladder from the deck down to the ground at the door */
+  R(HX-5,HB-19,1,19,K);R(HX+4,HB-19,1,19,K);for(let y=HB-17;y<HB;y+=4)R(HX-4,y,8,1,'#c99b5c');
+  /* a lantern on the deck */
+  R(88,HB-31,3,4,K);R(89,HB-30,1,2,mix('#f2d16b','#b8e0a8',nn));
+  if(winterOn()){ell(HC,HB-63,13,2,SNW.b);ell(HC-15,HB-55,8,2,SNW.b);ell(HC+16,HB-53,8,2,SNW.hi);R(HC-12,HB-52,24,1,SNW.hi);R(41,HB-24,50,1,SNW.b);}
 }
 function drawIgloo(t){const nn=skyState().night,cx=HC+2,r=21,TX=HX;
   R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
@@ -19417,11 +19472,11 @@ function wishTalk(G,away){const say=(t,ms)=>{porchSay={t,until:performance.now()
   npcEvent(G.k,'gift',{item:v.n.toLowerCase(),fav:false});}
 
 /* ---- the card: your houses and upgrades, as stickers ---- */
-function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.height=62;const keep=X,ctx=c.getContext('2d');X=ctx;
-  try{ctx.translate(-(HC-32),-(HB-58));
+function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.height=70;const keep=X,ctx=c.getContext('2d');X=ctx;
+  try{ctx.translate(-(HC-32),-(HB-66));
     if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#a06c48');R(HC-5,HB-4,10,2,'#cf7652');}
-    else if(id==='igloo')drawIgloo(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
-  finally{X=keep;}c.style.width='128px';c.style.height='124px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+    else if(id==='igloo')drawIgloo(0);else if(id==='treeh')drawTreeHome(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
+  finally{X=keep;}c.style.width='128px';c.style.height='140px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let hsArm=null;
 function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=vgM.querySelector('#vegL');
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Your house';
@@ -23110,7 +23165,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797289848"></script>
+<script src="config.js?v=1797290958"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -23278,7 +23333,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 00:10';
+  const BUILD = '15.12. 00:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -24125,7 +24180,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 00:10';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 00:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
