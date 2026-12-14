@@ -393,12 +393,14 @@ function cfDoorMat(){const x=CF_DX-9,y=CFH+2;R(x,y,19,8,CF_INK);R(x+1,y+1,17,6,'
 function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32';
   const cap=(x,y,w,h)=>{R(x,y,w,h,CF_INK);R(x+1,y+1,w-2,h-2,C);};
   R(-2,-10,CFW+4,10,'#f8edd3');R(-2,-10,CFW+4,1,'#fff6e2');   // the top of the back wall under the eaves
-  // the roof: a deep band of tiles in rows, the ridge on top, shadowed eaves underneath
-  R(-12,-30,CFW+24,21,CF_INK);for(let y=-29,r=0;y<-10;y+=4,r++){R(-11,y,CFW+22,4,r%2?'#c26a4a':'#cf7652');for(let x=-11+(r%2)*3;x<CFW+11;x+=6){R(x,y+3,5,1,'#a85a3e');R(x,y,4,1,'#e08a62');}}
-  R(-12,-33,CFW+24,4,CF_INK);R(-11,-32,CFW+22,2,'#a8503a');R(-11,-32,CFW+22,1,'#c86a4a');   // the ridge
-  X.globalAlpha=.25;R(-2,-9,CFW+4,3,'#3a2418');X.globalAlpha=1;
+  /* no tiled roof band any more (Sisi, 14 Dec 2026: "don't like the brick beam on top"): a slim wooden cornice along the
+     back wall, lit on top, little blocks under it, snow on it in winter */
+  R(-10,-17,CFW+20,8,CF_INK);R(-9,-16,CFW+18,6,'#8a5a36');R(-9,-16,CFW+18,1,'#cf9670');R(-9,-12,CFW+18,2,'#6b4430');
+  for(let x=-6;x<CFW+8;x+=7)R(x,-9,3,2,'#6b4430');
+  if(winterOn()){R(-10,-18,CFW+20,2,'#ffffff');for(let x=-8;x<CFW+8;x+=9)R(x,-16,2,1,'#eef3f2');}
+  X.globalAlpha=.2;R(-2,-7,CFW+4,2,'#3a2418');X.globalAlpha=1;
   // the chimney on the right, a lazy curl of smoke when it's cold or late
-  {const cx=CFW-46;R(cx,-48,12,17,CF_INK);R(cx+1,-47,10,16,'#b8604a');for(let y=-45;y<-32;y+=4){R(cx+1,y,10,1,'#8a4a36');R(cx+5+((y/4)%2?3:0),y-3,1,3,'#8a4a36');}R(cx-1,-50,14,3,CF_INK);R(cx,-49,12,1,'#9a5a46');
+  {const cx=CFW-46;R(cx,-48,12,32,CF_INK);R(cx+1,-47,10,31,'#b8604a');for(let y=-45;y<-18;y+=4){R(cx+1,y,10,1,'#8a4a36');R(cx+5+((y/4)%2?3:0),y-3,1,3,'#8a4a36');}R(cx-1,-50,14,3,CF_INK);R(cx,-49,12,1,'#9a5a46');
    const tt=performance.now()/1000;if(winterOn()||skyState().night>.3)for(let k=0;k<3;k++){const p=((tt*.35+k/3)%1);X.globalAlpha=.5*(1-p);disc(cx+6+Math.round(Math.sin(p*5+k)*3),-52-Math.round(p*22),2+Math.round(p*2),'#f4f2ee');X.globalAlpha=1;}}
   // the side walls: plaster caps with timber posts at the corners and windows
   cap(-8,-7,8,CFH-9);R(-7,-6,6,1,hi);R(-1,0,1,CFH-18,D);
@@ -1405,7 +1407,7 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-36)*S,y=Math.round(roof-h-10*(titleS||S));cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
+function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y=Math.round(roof-h-10*(titleS||S));cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
