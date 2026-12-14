@@ -161,30 +161,24 @@ function drawVegSoil(){
   if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   /* the next row you can build: a worn patch in front of the fence with four pegs */
   vgDrawFences();
 }
-function vgDrawBed(k){   /* one row of the big bed: tilled soil, each column lighter in the middle, a darker furrow between the columns
-   (the furrows run on through every row, like the reference), crumbs, a seed mark in each plot */
+function vgDrawBed(k){   /* one row of the big bed (Sisi, 14 Dec 2026: calmer, like the rest of the garden): dark tilled ground,
+   soft furrows across the whole bed, no crumbs, pebbles or plot boxes; a small hole marks an empty plot */
   const P=vgBedRect(k),x0=P.x0,y0=P.y0,h=VBH,w=VBW;
-  R(x0+1,y0,w-2,h,'#8a5a36');
-  for(let j=0;j<6;j++){const cx=x0+9+j*16;R(cx-5,y0,10,h,'#a06c48');if(j)R(cx-8,y0,1,h,'#6e4632');}
-  R(x0+1,y0,1,h,'#6e4632');R(x0+w-2,y0,1,h,'#6e4632');
-  if(k===0)R(x0+1,y0,w-2,1,'#6e4632');
-  for(let yy=y0;yy<y0+h;yy++)for(let xx=x0+1;xx<x0+w-1;xx++){const n=(xx*73+yy*151)%23;if(n===0)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#6e4632');}
+  R(x0+1,y0,w-2,h,'#5a3420');
+  for(let r2=y0+(k?0:2);r2<y0+h;r2+=4){const sh=((r2*7)%5)-2;   /* furrows run across the whole bed, each a little ragged at its ends */
+    R(x0+3+Math.max(0,sh),r2+2,w-6-Math.abs(sh),1,'#3b2a22');R(x0+3+Math.max(0,-sh),r2+1,w-6-Math.abs(sh),1,'#6e4632');}
+  if(k===0)R(x0+2,y0,w-4,1,'#3b2a22');
   const here=vgHere();
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;R(cx-3,cy+4,7,1,'#6e4632');R(cx-2,cy+3,5,1,'#cf9670');
-    if(here.p[i])return;   /* an empty plot: two seeds in the hole and, now and then, a tiny weed, so it looks ready to sow */
-    R(cx-1,cy+4,1,1,'#f6ead2');R(cx+1,cy+4,1,1,'#dfa868');
-    if((i*7+3)%5===0){R(cx+5,cy+1,1,2,'#4f9e43');R(cx+4,cy,1,1,'#8fd17c');R(cx+6,cy+1,1,1,'#8fd17c');}});
-  [[7,5],[30,13],[47,3],[66,15],[83,8]].forEach(([a,b])=>{if((a+k*11)%3===0)return;const px=x0+a+(k*13)%9,py=y0+b;R(px,py,2,1,'#9f9ca2');R(px,py,1,1,'#cfd6da');R(px,py+1,2,1,'#6e4632');});   /* a few pebbles */
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;if(!here.p[i])R(cx-1,cy+2,3,1,'#2a2430');});
   if(k===0&&!visiting){const e=here.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));if(e>=0){const [cx,cy]=VPLOTS[e],sx=cx+5,sy=cy-1;   /* a seed packet on a stick by the first empty plot */
     R(sx+2,sy+5,1,3,'#8a5a36');R(sx,sy-1,5,7,'#2a2430');R(sx+1,sy,3,5,'#f6ead2');R(sx+1,sy+2,3,2,'#e8506c');R(sx+2,sy+1,1,1,'#4f9e43');}}
-  [[-1,6,k],[w-1,12,k+1]].forEach(([a,b,s2])=>{if(s2%2){R(x0+a,y0+b,1,2,'#8a5a36');}});   /* ragged soil at the sides */
 }
 function vgDrawLot(k){const P=vgBedRect(k),y0=P.y0+5,h=VBH-6;
   R(P.x0+3,y0,VBW-6,h,'#79a852');R(P.x0+2,y0+1,VBW-4,h-2,'#79a852');
   [[P.x0+3,y0+1],[P.x1-4,y0+1],[P.x0+3,y0+h-2],[P.x1-4,y0+h-2]].forEach(([x,y])=>{R(x-1,y+1,3,1,'#5f9a50');R(x,y-3,1,4,'#8a5a36');R(x,y-3,1,1,'#dab78c');});}
 /* the fence round the big bed: round log posts with a cut top and two rails, along the back and the front, a post at each
    corner and the sides open like the reference; grass grows up at its foot */
-function vgDrawFences(){const x0=VGX,w=VBW,OL='#3b2a22',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
+function vgDrawFences(){const x0=VGX,w=VBW,OL='#5a3420',nb=vgBeds(),yb=VBEDS[Math.min(nb,VBEDS.length)-1].y0+VBH;
   const tuft=(x,y,c)=>{R(x,y-1,1,2,c);R(x+1,y-3,1,4,'#3c8a3a');R(x+2,y-2,1,3,c);};
   const FY=vgFenceY(),night=typeof skyState==='function'&&skyState().night>.35;
   const fence=(y)=>{R(x0,y+1,w,2,OL);R(x0,y+4,w,2,OL);R(x0,y+1,w,1,'#8a5a36');R(x0,y+4,w,1,'#8a5a36');R(x0+6,y+1,5,1,'#a06c48');R(x0+52,y+4,6,1,'#a06c48');R(x0+29,y+1,3,1,'#6e4632');R(x0+75,y+4,4,1,'#6e4632');
