@@ -324,3 +324,34 @@ function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
   if(!cf3NatCv||cf3NatKey!==key){const {x0,y0,x1,y1}=CF3_NAT;cf3NatCv=document.createElement('canvas');cf3NatCv.width=x1-x0;cf3NatCv.height=y1-y0;
     const cx=cf3NatCv.getContext('2d'),keep=X;cx.imageSmoothingEnabled=false;cx.translate(-x0,-y0);try{X=cx;cf3NatDraw(win);}catch(e){}finally{X=keep;}cf3NatKey=key;}
   R(L,T,Rt-L,B-T,'#7dc46c');const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}
+/* ---- 15 Dec 2026 (Sisi: "Café umdesignen, simpler, mehr nach Referenz-Look"): wide walnut planks with grain and a few
+   lighter and darker boards, one round rug in the middle, big pots in three corners ---- */
+let cf4Floor=null;
+function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=96,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
+  const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%TW)+TW)%TW;x.fillRect(ax,b,w,h);if(ax+w>TW)x.fillRect(ax-TW,b,w,h);};
+  const tones=['#8a5a36','#8a5a36','#8a5a36','#a06c48','#6b4430'];
+  for(let row=0;row<TH/8;row++){const y=row*8;let px=Math.floor(r()*TW);const end=px+TW;
+    while(px<end){const w=Math.min(end-px,26+Math.floor(r()*30)),col=tones[Math.floor(r()*tones.length)];
+      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#4a3830');
+      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.12));
+      if(r()<.25)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#4a3830');
+      px+=w;}
+    P(0,y+7,TW,1,'#4a3830');}
+  cf4Floor=c;return c;}
+function cf4Rug(cx,cy){const K='#2a2430';
+  X.globalAlpha=.18;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;
+  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#2f7590');ell(cx,cy,34,16,'#4796a8');ell(cx,cy,32,15,'#2f7590');ell(cx,cy,12,6,'#f6ead2');ell(cx,cy,10,5,'#d9483b');
+  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#d9483b');}
+  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*22),Math.round(cy+Math.sin(t)*10),1,1,'#f6ead2');}}
+/* a big terracotta pot with a leafy plant: clean dark outline, light from the top left */
+function cf4Pot(x,y,i){const K='#2a2430';X.globalAlpha=.22;ell(x,y+1,9,2,'#1d1a22');X.globalAlpha=1;
+  R(x-7,y-12,14,13,K);R(x-6,y-11,12,11,'#cf7652');R(x-6,y-11,12,2,'#f2a03a');R(x-6,y-3,12,1,'#a06c48');R(x-5,y-9,2,5,'#e9b9a9');
+  R(x-8,y-14,16,3,K);R(x-7,y-13,14,1,'#cf7652');
+  const s=i===1?.85:1,e=(a,b,rx,ry,c)=>ell(x+a,y+b,Math.round(rx*s),Math.round(ry*s),c);
+  e(0,-23,12,10,K);e(0,-23,11,9,'#1f5a2e');e(-4,-26,7,6,'#2f7a3a');e(5,-21,7,5,'#3c8a3a');e(-1,-30,5,4,'#4f9e43');
+  R(x-6,y-28,2,1,'#84bc52');R(x+3,y-22,2,1,'#84bc52');R(x-2,y-32,2,1,'#84bc52');R(x+6,y-26,1,1,'#84bc52');}
+/* the bottom left table: the same round top, a cake stand with slices under a glass bell */
+function cf4CakeTable(x,y,t){X.globalAlpha=.2;ell(x,y+1,12,2,'#7a4a2a');X.globalAlpha=1;
+  cf3RoundTop(x,y);
+  cf3Spr(x-5,y-24,['...kk...','..kwwk..','.kwwwwk.','kwwwwwwk','kCCRRCCk','kkkkkkkk','...kk...','..kkkk..'],{k:CF_INK,w:'#eef3f2',C:'#f6ead2',R:'#d9483b'});
+  cf3Spr(x+5,y-17,['..kkk..','.kFFFk.','kkkkkkk','kwwwwwk','.kkkkk.'],{k:CF_INK,F:'#5a3420',w:'#fffdf7'});}

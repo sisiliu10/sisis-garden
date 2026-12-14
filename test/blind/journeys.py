@@ -1290,14 +1290,9 @@ def cafe(pw, chk, device):
         chk("× closes the talk", wait_text_fn(pg, lambda: not C()["open"], 3000))
         chk("and the chat is back", wait_seen(pg, pg.locator("#chatbar" if not c.mobile else "#chatBtn"), 3000))
         # the chairs at the little tables: tap one and you sit down, tap it again and you get up
-        c.point(*spot("seat2"))
+        c.point(*spot("seat0"))
         chk("the tapped seat gives a tiny sparkle (no box)", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafeSparks()") > 0, 600))
-        chk(("tap" if c.mobile else "click") + " a seat on the window bench: you walk over and sit down on it", wait_text_fn(pg, lambda: C()["seat"] == 2, 10000), str(C()))
-        c.point(*spot("seat2"))
-        chk("the same place on the settee again: you stretch out and lie on it", wait_text_fn(pg, lambda: C()["seat"] == 17, 4000), str(C()))
-        c.point(*spot("seat2"))
-        seat2 = pg.evaluate("()=>window.__cafeSeats()[2]")
-        chk("tap the settee once more: you get up and stand in front of it", wait_text_fn(pg, lambda: C()["seat"] is None and C()["y"] > seat2[1] + 4, 4000), str(C()))
+        chk(("tap" if c.mobile else "click") + " a chair at a round table: you walk over and sit down on it", wait_text_fn(pg, lambda: C()["seat"] == 0, 10000), str(C()))
         c.point(*spot("seat1"))
         chk("sit on another seat", wait_text_fn(pg, lambda: C()["seat"] == 1, 10000), str(C()))
         c.point(*spot("exit"))
@@ -1509,6 +1504,39 @@ def music(pw, chk, device):
         c.close()
 
 
+def serve(pw, chk, device):
+    # Serve: the sticker over Ida's machine opens a 60-second rush; build the shown drink, tap the person, reach the goal for coins
+    c = Ctx(pw, device); pg = c.pg
+    S_ = lambda: pg.evaluate("()=>window.__serve()")
+    act = lambda x, y: pg.evaluate(f"()=>window.__serveAct({x},{y})")
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt&&window.__townAt(9.5)")
+        c.menu(); c.press(pg.locator(".wml", has_text="Café Puck")); pg.wait_for_timeout(1500)
+        x, y = pg.evaluate("()=>window.__servePin()"); c.point(x, y)
+        chk("the Serve sticker over the machine opens the game", wait_text_fn(pg, lambda: (S_() or {}).get("mode") == "start", 3000), str(S_()))
+        act(97, 200)
+        chk("Start begins a 60 second round and people come to the counter",
+            wait_text_fn(pg, lambda: (S_() or {}).get("mode") == "play" and any(S_()["cust"]), 4000), str(S_()))
+        s = S_(); cu = [q for q in s["cust"] if q][0]; i = s["cust"].index(cu)
+        J = {'c': 0, 'm': 1, 'b': 2, 'k': 3}; T = {'s': 0, 'w': 1, 't': 2}
+        for ch in cu["l"]: act(6 + J[ch] * 47 + 20, 300); pg.wait_for_timeout(80)
+        if cu["t"]: act(6 + T[cu["t"]] * 47 + 20, 370)
+        chk("tapping the jars builds the drink in the cup on the tray", (S_()["tray"][0] or {}).get("l") == cu["l"], str(S_()))
+        act([32, 97, 162][i], 160)
+        chk("handing it to the person scores points", wait_text_fn(pg, lambda: S_()["score"] > 0, 1500), str(S_()))
+        act(6 + 20, 300); act(168, 360)
+        chk("the bin takes a wrong cup", S_()["tray"] == [None, None], str(S_()))
+        coins = pg.evaluate("()=>window.__cafe().coins")
+        pg.evaluate("()=>window.__serveScore(40)"); pg.evaluate("()=>window.__serveEnd()")
+        chk("reaching the goal pays 15 coins", wait_text_fn(pg, lambda: S_()["mode"] == "end" and S_()["paid"] and pg.evaluate("()=>window.__cafe().coins") == coins + 15, 2000), str(S_()))
+        pg.wait_for_timeout(600); act(65, 255)
+        chk("Again starts a new round", wait_text_fn(pg, lambda: S_()["mode"] == "play" and S_()["score"] == 0, 1500), str(S_()))
+        pg.keyboard.press("Escape")
+        chk("Escape closes it, back in the café", wait_text_fn(pg, lambda: S_() is None, 1500) and pg.evaluate("()=>window.__cafe().room"), str(S_()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1558,6 +1586,8 @@ JOURNEYS = [
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
+    ("D serve", serve, DESKTOP),
+    ("P serve", serve, PHONE),
     ("P cafe", cafe, PHONE),
     ("D winter", winter, DESKTOP),
     ("P winter", winter, PHONE),
@@ -1920,14 +1950,11 @@ def cafe_seats(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter(); pg.evaluate("()=>window.__townAt(9.5)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
-        for i, where in ((0, "the booth"), (9, "the round table"), (7, "the table for two"), (4, "the long table"), (15, "a bar stool")):
+        for i, where in ((0, "the top left table"), (9, "the top right table"), (7, "the table for two"), (4, "the bottom left table"), (15, "a bar stool")):
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i))
             chk("you walk to %s and sit down" % where, wait_text_fn(pg, lambda: pg.evaluate("()=>window.__cafe().seat") == i, 9000), str(pg.evaluate("()=>window.__cafe()")))
             c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
-            if i <= 2:   # the settee: tapping your place again lays you down on it, once more gets you up
-                chk("on the settee, tap again: you lie down", pg.evaluate("()=>window.__cafe().seat") == 17, str(pg.evaluate("()=>window.__cafe()")))
-                c.point(*pg.evaluate("(k)=>window.__cafeSpot(k)", "seat%d" % i)); pg.wait_for_timeout(700)
-            else:   # any other seat: tapping your place again opens the menu to order from where you sit; a tap elsewhere gets you up
+            if True:   # any seat: tapping your place again opens the menu to order from where you sit; a tap elsewhere gets you up
                 chk("tapping your own seat opens the menu", pg.evaluate("()=>!!document.querySelector('.show#cfmM, #cfmM.show')"), "menu not open")
                 pg.keyboard.press("Escape"); pg.evaluate("()=>{const m=document.getElementById('cfmM');m&&m.classList.remove('show');}")
                 c.point(*pg.evaluate("()=>window.__cafeSpot('menu')")); pg.wait_for_timeout(700)
