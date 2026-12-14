@@ -93,6 +93,12 @@ function gdGround(win){const o=OX,q=OY,m0=gdMask(),MW=CW,MH=WORLD_H;
   for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(!in0(x,y)||sq(x,y))continue;const up=in0(x,y-1),dn=in0(x,y+1),lf=in0(x-1,y),rt=in0(x+1,y);
     if(up&&dn&&lf&&rt)continue;const h=((x/4|0)*37+(y/4|0)*91)%9;if(false&&h<3){m[y*MW+x]=0;if(h===0){const ix=!lf?1:!rt?-1:0,iy=!up?1:!dn?-1:0;m[(y+iy)*MW+x+ix]=0;}}}
   const at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
+  /* the lawn is not one flat green (Sisi, 14 Dec 2026): broad soft patches in a darker and a lighter green on 2 px steps,
+     tufts of grass gathered in clumps; no flowers */
+  {const nz=(x,y)=>Math.sin(x*.045+y*.013)+Math.sin(y*.052-x*.021+1.7)*.8+Math.sin((x+y)*.09+.4)*.35;
+    for(let y=148;y<MH;y+=2)for(let x=0;x<MW;x+=2){const v=nz(x,y);if(v>1.2)R(o+x,q+y,2,2,'#6bb35c');else if(v<-1.45)R(o+x,q+y,2,2,'#8fd17c');}
+    const r=rng(17);for(let i=0;i<40;i++){const cx=Math.floor(r()*MW),cy=150+Math.floor(r()*(MH-160)),n=3+Math.floor(r()*4);
+      for(let j=0;j<n;j++){const x=cx+Math.round((r()-.5)*14),y=cy+Math.round((r()-.5)*6);if(at(x,y)||at(x+3,y))continue;const c=nz(x,y)>.6?'#4f9e43':'#5c9a3c';R(o+x,q+y-2,1,3,c);R(o+x+2,q+y-1,1,2,c);R(o+x+1,q+y-3,1,4,j%2?'#6bb35c':c);}}}
   /* the paths and the square: rim where the shape meets grass, a darker lower rim (the path sits a little lower than the
      lawn, light comes from the top left), a lit row under the upper rim, the dirt itself */
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;
