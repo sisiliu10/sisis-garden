@@ -168,6 +168,10 @@ const ADD_ART={
   aArr:['Move',P=>{   /* a cross of four arrows */
     P(7,2,2,12,'#5b9bd5');P(2,7,12,2,'#5b9bd5');P(6,1,4,2,'#5b9bd5');P(7,0,2,1,'#5b9bd5');P(6,13,4,2,'#5b9bd5');P(7,15,2,1,'#5b9bd5');
     P(1,6,2,4,'#5b9bd5');P(0,7,1,2,'#5b9bd5');P(13,6,2,4,'#5b9bd5');P(15,7,1,2,'#5b9bd5');P(7,2,1,5,'#9fd4e8');P(2,7,5,1,'#9fd4e8');}],
+  aHouse:['House',P=>{   /* a little cottage, red roof */
+    P(2,8,12,7,'#f6e7c8');P(2,8,12,1,'#fffdf7');P(11,9,3,6,'#e6d0a8');
+    for(let i=0;i<7;i++)P(1+i,7-i,14-2*i,1,i%2?'#d9644a':'#c9503a');P(11,2,2,4,'#9a5a46');
+    P(6,11,4,4,'#4f8a5a');P(6,11,4,1,'#6fae7c');P(3,10,2,2,'#9fd4e8');P(11,10,2,2,'#9fd4e8');}],
   aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
     P(1,7,10,1,'#c9925e');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
     P(2,4,3,3,'#e8873a');P(5,3,3,4,'#6bb35c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
