@@ -595,7 +595,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(380px,calc(100vw - 12px));gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -2034,3 +2034,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
+
+/* tap a friend: stickers, one word each (10-play.js) */
+#actMenu .amc{width:68px;gap:3px;padding:2px 0}#actMenu .amc img{width:40px;height:40px}#actMenu .amc b{font-size:13px;line-height:16px}
+#actMenu .btn.quiet{background:none;border:0;box-shadow:none;padding:4px 8px 2px;font-size:12px;color:#8b8490}

@@ -19,12 +19,13 @@ const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clo
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
     .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
-  return {p,v:n(o.v,1e9)};}
-let flMe=null,flHost=null,flHostId='',flHostAt=0,flPull=null;
+  const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
+  return {p,v:n(o.v,1e9),g};}
+let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0,flPull=null;
 const flKey=()=>'garden-flora-'+(myId||'me');
 function flMine(){
   if(!flMe){try{flMe=flClean(JSON.parse(localStorage.getItem(flKey())));}catch(e){flMe=flClean(null);}
-    if(window.__flora&&myId)window.__flora.load().then(d=>{if(!d)return;const s=flClean(d);
+    if(window.__flora&&myId)window.__flora.load().then(d=>{flMeLoaded=true;if(!d)return;const s=flClean(d);
       if(s.v>flMe.v){flMe=s;try{localStorage.setItem(flKey(),JSON.stringify(s));}catch(e){}}else if(flMe.v>s.v)window.__flora.save(flMe);}).catch(()=>{});}
   return flMe;}
 function flSave(){const m=flMine();m.v++;try{localStorage.setItem(flKey(),JSON.stringify(m));}catch(e){}if(window.__flora&&myId)window.__flora.save(m);}
@@ -33,7 +34,7 @@ function flHere(){
   const id=String(visiting.id||'');if(!id||!window.__flora)return flClean(null);
   if(id!==flHostId||performance.now()-flHostAt>30000){flHostAt=performance.now();if(id!==flHostId){flHostId=id;flHost=null;}
     window.__flora.load(id).then(d=>{if(flHostId===id)flHost=d?flClean(d):flClean(null);}).catch(()=>{});}
-  return flHost||flClean(null);}
+  return flHost?fwShow(flHost):flClean(null);}
 const flProg=q=>clamp((flNow()-q.t+q.b)/floraBy(q.k).ms,0,1);
 function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.b))/1000));
   if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
@@ -76,16 +77,60 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 
 /* ---- drawing and tapping ---- */
 function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
-  if(own&&flProg(q)<1&&flNow()-q.w>=FL_WATER_GAP)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
+  if((own?flNow()-q.w>=FL_WATER_GAP:fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
   if(scene!=='garden')return false;const i=floraAt(x,y);if(i<0)return false;const q=flHere().p[i];
-  if(visiting){vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
+  if(visiting){if(fwFriend()&&flProg(q)<1){gGo(q.x,q.y+5,()=>{av.back=true;fwWater(q);});return true;}
+    vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
   if(flProg(q)>=1){   // grown: the first tap says what it is, a second one soon after pulls it up
     if(flPull&&flPull.i===i&&performance.now()-flPull.at<3000){gGo(q.x,q.y+5,()=>{av.back=true;flPullUp(i);});return true;}
     flPull={i,at:performance.now()};vgSayAt(q.x,q.y-24,flName(q.k)+'. Tap again to pull it up');return true;}
   gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);if(toolOwn('can'))flWaterRest(i);});return true;}
+
+/* ---- watering a friend's plants (Sisi, 14 Dec 2026: "viel mit Freunden interagieren", visitors may water now) ----
+   A signed-in friend may water each of your thirsty plants once a day, like you do: a third off the time left. It is written
+   only in the friend's own row (gardens/<friend>/x/fw-<you>, bridge __fwater); your game folds it into your plants when you
+   are home (fwFold) and tells you who it was. Both of you get 2 coins, once a day per friend. Not in the portal build. */
+const FW_COINS=2;let fwRow=null,fwRowHost='',fwFoldAt=0;
+const fwDay=()=>{const d=new Date(flNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function fwFriend(){return !SOLO&&!!myId&&!!visiting&&!!window.__fwater&&((home&&home.fr)||[]).includes(visiting.id);}
+function fwMine(){const id=visiting&&visiting.id;if(!id)return null;
+  if(fwRowHost!==id){fwRowHost=id;fwRow={d:'',n:'',p:[]};window.__fwater.mine(id).then(d=>{if(d&&fwRowHost===id)fwRow=d;}).catch(()=>{});}
+  if(fwRow.d!==fwDay())fwRow={d:fwDay(),n:'',p:fwRow.p.filter(e=>Date.now()-e.at<3*864e5)};   /* a new day: water again (the last days stay until your friend has seen them) */
+  return fwRow;}
+const fwToday=(r,q)=>r.p.some(e=>e.t===q.t&&fwDayOf(e.at)===r.d);
+function fwDayOf(at){const d=new Date(at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* what I see at a friend's: my own watering shows at once, before my friend's game has folded it in */
+function fwShow(h){const r=fwRowHost&&visiting&&fwRowHost===visiting.id?fwRow:null;if(!r||!r.p.length)return h;const seen=(h.g||{})[myId]||0;
+  return Object.assign({},h,{p:h.p.map(q=>{let b=q.b,w=q.w;r.p.forEach(e=>{if(e.t===q.t&&e.at>seen){b+=e.b;w=Math.max(w,e.at);}});return b===q.b&&w===q.w?q:Object.assign({},q,{b,w});})});}
+function fwCan(q){if(!fwFriend())return false;const r=fwMine();return !!r&&!fwToday(r,q)&&flNow()-q.w>=FL_WATER_GAP;}
+function fwWater(q){const r=fwMine();if(!r)return;
+  if(fwToday(r,q)||flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered');return;}
+  const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
+  r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);
+  sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
+  try{Sfx.pour(.3);}catch(e){}try{buzz('tick');}catch(e){}
+  if(first)earnCoins(FW_COINS,q.x,q.y-18);
+  const nq=flHere().p.find(z=>z.t===q.t)||q;vgSayAt(q.x,q.y-20,flProg(nq)>=1?flName(q.k)+', fully grown':'Watered!');}
+/* at home: fold friends' new waterings into my plants, now and then */
+window.__fwDbg=()=>({loaded:flMeLoaded,fr:(home&&home.fr)||null,vis:!!visiting,scene,my:!!myId,api:!!window.__fwater,at:fwFoldAt,g:flMine().g});
+function fwFold(){
+  if(SOLO||visiting||!myId||!window.__fwater||scene!=='garden')return;flMine();if(!flMeLoaded)return;   /* wait for my plants from the server first */
+  const now=performance.now();if(now-fwFoldAt<60000&&fwFoldAt)return;fwFoldAt=now;
+  window.__fwater.list(myId).then(rows=>{if(visiting||!rows.length)return;const m=flMine(),fr=(home&&home.fr)||[],who=[];let ch=false;
+    rows.forEach(r=>{if(!fr.includes(r.by)||isBlocked(r.by))return;const seen=m.g[r.by]||0;let top=seen,n=0;
+      r.p.forEach(e=>{if(e.at<=seen||e.at>Date.now()+6e4)return;top=Math.max(top,e.at);const q=m.p.find(z=>z.t===e.t);if(!q||flProg(q)>=1)return;
+        const f=floraBy(q.k),left=Math.max(0,f.ms-(flNow()-q.t+q.b));q.b+=Math.min(e.b,Math.round(left/2));q.w=Math.max(q.w,e.at);n++;sqHit('fl'+q.x+','+q.y,.7);});
+      if(top>seen){m.g[r.by]=top;ch=true;}if(n)who.push(r);});
+    if(!ch)return;flSave();if(!who.length)return;
+    let paid={};try{paid=JSON.parse(localStorage.getItem('garden-fw-paid'))||{};}catch(e){}
+    const day=fwDay();let coins=0;who.forEach(r=>{if(paid[r.by]!==day){paid[r.by]=day;coins+=FW_COINS;}});
+    try{localStorage.setItem('garden-fw-paid',JSON.stringify(paid));}catch(e){}
+    const names=who.map(r=>r.n||'A friend');const line=(names.length>2?names.length+' friends':names.join(' and '))+' watered your plants';
+    vgSayAt(av.x,av.y-30,line);if(coins)earnCoins(coins,av.x,av.y-20);try{Sfx.pour(.25);buzz('double');}catch(e){}
+  }).catch(()=>{});}
 
 /* ---- the seed card ---- */
 function flIcon(k){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
