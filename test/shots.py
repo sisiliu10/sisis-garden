@@ -43,6 +43,8 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('alp-card', ["goHome()", "openAlpCard()"], 1.0),   # the alpaca's care card
+    ('alp-sleepy', ["goHome()", "openAlpCard({n:'Mochi',f:2,j:4,r:1,c:6})"], 1.0),
     ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
     ('garden-night', ["localStorage.setItem('garden-hour','22')", "goHome()", "travelTo('garden')", "vgMine&&(()=>{const m=vgMine();const t=Date.now();m.p=m.p.map((q,i)=>i<5?{c:'radish',t:t-36e5*30}:q);vgSave();})()"], 2.5),
     ('farm-full', ["goHome()", "(()=>{const m=vgMine();m.n=6;const t=Date.now(),K=['radish','carrot','lettuce','tomato','cabbage','pumpkin','beet','potato','straw','corn'];m.p=m.p.map((q,i)=>i<34&&i%7!==3?{c:K[i%K.length],t:t-(i%3?36e5*20:6e4)}:null);vgSave();})()", "travelTo('farm')"], 2.0),   # all six beds sown (the farm's look)
@@ -108,7 +110,7 @@ def sheets():
         sh.save(os.path.join(OUT, 'sheet_' + w + '.png'))
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--disable-gpu'])
+        b = await p.chromium.launch(args=['--disable-gpu'], **({'executable_path': os.environ['PWCHROME']} if os.environ.get('PWCHROME') else {}))
         n = 0; bad = []
         for vp, touch in [({'width': 390, 'height': 844}, True), ({'width': 1460, 'height': 890}, False)]:
             for name, steps, wait in PLACES + EXTRA:
