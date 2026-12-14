@@ -1884,6 +1884,18 @@ button.vgall:hover,button.vgall:focus-visible{background:#ffe27a;outline:none}
 #arrBar .btn{font-size:14px;padding:6px 10px}
 #arrBar .btn:not(.dark){background:#fffdf7;color:#2a2430}
 body.arranging #chatBar,body.arranging .frtip{display:none}
+/* stored things (10-coins.js): sticker, name and count, in "+ Add" and in the Move bar */
+#arrBar .arrs,#aStored .arrs{margin:0 0 6px;font-size:13px;opacity:.75}
+#arrBar .stRow{margin-bottom:10px}
+#aStored{margin-top:14px}
+.stRow{display:flex;flex-wrap:wrap;gap:8px}
+.stT{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;font-size:13px;line-height:1.1;min-width:64px}
+.stT canvas{width:64px;height:52px;image-rendering:pixelated}
+.stT.wide canvas{width:128px;height:72px}
+.stFly{position:fixed;z-index:60;width:64px;height:52px;image-rendering:pixelated;pointer-events:none}
+.stFly.wide{width:128px;height:72px}
+@keyframes stHop{0%{transform:translate(0,0)}25%{transform:translate(0,-6px) scale(1.12,.9)}50%{transform:translate(0,2px) scale(.92,1.1)}75%{transform:translate(0,-2px)}100%{transform:none}}
+.stHop{animation:stHop .36s steps(4) 1}
 
 /* how to level up (Sisi, 14 Dec 2026): a short line under the level bar; the HUD level chip; the level card */
 .vglv.hasnx{grid-template-columns:auto 1fr auto auto}

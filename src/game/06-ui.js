@@ -250,7 +250,7 @@ document.getElementById('dKillYes').onclick=e=>{
 const addM=document.getElementById('addM');
 document.getElementById('bAdd').onclick=()=>{
   if(!home||visiting) return;
-  document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;document.getElementById('aArr').hidden=!arrCanStart();
+  document.getElementById('aTodo').disabled=(home.todos||[]).length>=CLN.max;document.getElementById('aArr').hidden=!arrCanStart();storedMenu();
   addM.classList.add('show');
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
