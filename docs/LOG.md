@@ -5,6 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 10:40: the seed catalogue as stickers
+- Sisi: "more sticker style, not so many boxes", then "nicer vegetables, a bit more precise, but still pixel style".
+  No packet boxes, coloured windows or frames any more: each seed is a die-cut sticker (white edge, thin paper rim, soft
+  shadow) straight on the card, then name, clock and time, coin and price; every second sticker sits 2 px lower. The
+  "This plot / All 18 empty" switch is two words, the chosen one dark and underlined. Locked seeds: grey sticker, padlock.
+- New art `VEG_STK` for all 14 seeds at 24 x 24, light from the top left, four tones and an outline in each vegetable's own
+  darkest tone, palette colours only. Made by `tools/veg_stickers.py` (shapes -> rows; re-run and paste to change one).
+  Shown at 2 screen px per pixel in the catalogue only; beds, crate and orders keep VEG_ART.
+- Open: the peas still read a bit like a cucumber; the crate and order cards could get the same stickers.
+
 ## 14 Dec 2026, 10:25: no order tags on the seeds
 - Sisi: the NPC order logic out of "Plant a seed". The "For Marta/Leon/Otto" tags on seed packets are gone (`vgWanted()`
   removed, aria label without "wanted by"). The order board, the harvest line ("+1 Radish for Otto") and the crate keeping
