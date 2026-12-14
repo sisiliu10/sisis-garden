@@ -253,6 +253,7 @@ function gardenDown(e){
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
+  if(digTap(lx,ly))return;   /* the shovel's dig spot (03-barn.js) */
   if(lawnTap(lx,ly))return;   // pull a wild patch (10-lawn.js)
   if(floraTap(lx,ly))return;   // a plant you sowed: water it, or pull it up when grown
   if(farmTap(lx,ly)||vegTap(lx,ly))return;   // the vegetable patch and its crate

@@ -379,7 +379,7 @@ function renderArcade(t){arT=t;
     ...AR_M.map(m=>({y:m.d,d:()=>m.draw(t,arLive(m.k))})),{y:100,d:drawStools},{y:AR_CLAW.y,d:()=>drawClaw(t)},{y:AR_VEND.y,d:()=>drawVend(t)},
     {y:AR_SOFA.y-14,d:drawSofaBack},{y:AR_SOFA.y+.5,d:drawSofaFront},
     ...AR_PLANTS.map(([x,y])=>({y,d:()=>drawArcPlant(x,y,t)})),
-    ...AR_SIGN_AT.map(([k,cx,y,d])=>({y:d+.5,d:()=>arSign(k,cx,y)})),
+    /* no name signs over the machines (Sisi, 14 Dec 2026: "Bitte gar keine Beschriftungen!"): AR_SIGN_AT stays unused */
     {y:BOOTH.y,d:()=>drawBooth(t,inA.filter(p=>p.bo).length+(inBooth?1:0))},
   ];
   const sitter=(i,look,bl)=>({y:AR_SEATS[i][1],d:()=>drawAvatar(g,AR_SEATS[i][0],AR_SEATS[i][1],look,{sit:true,ride:true,shadow:false,t,blink:bl})});

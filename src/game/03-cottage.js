@@ -32,6 +32,7 @@ function houseBlocked(x,y){
   if(hroom===3)return treeBlocked(x,y);
   if(hroom===4)return forestBlocked(x,y);
   if(hroom===5)return cafeBlocked(x,y);
+  if(hroom===6)return barnBlocked(x,y);
   if(xmasOn()&&x>180&&x<210&&y>178&&y<190) return true;   /* the tree's presents (the tree stands where the plant does) */
   const inDoor=Math.abs(x-RW/2)<12;
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
@@ -52,7 +53,7 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 }
 function exitHouse(){
   scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
-  av.x=farmDoor?180:HX; av.y=farmDoor?789:HB+8; farmDoor=false; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
+  av.x=farmDoor?186:HX; av.y=farmDoor?789:HB+8; farmDoor=false; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
@@ -63,6 +64,7 @@ function housePointer(lx,ly){
   if(hroom===3){treePointer(lx,ly);return;}
   if(hroom===4){forestPointer(lx,ly);return;}
   if(hroom===5){cafePointer(lx,ly);return;}
+  if(hroom===6){barnPointer(lx,ly);return;}
   if(bowlAt(lx,ly)){av.target={x:BOWL.x-12,y:BOWL.y,onArrive:fillBowl};return;}
   if(shibaAt(lx,ly)){av.target={x:clamp(shiba.x+(av.x<shiba.x?-14:14),12,RW-12),y:shiba.y+1,onArrive:petShiba};return;}
   if(ly>RH-14&&Math.abs(lx-RW/2)<14){av.target={x:RW/2,y:RH+4};return;}
@@ -79,6 +81,7 @@ function houseUpdate(dt,t){
   if(hroom===3){treeUpdate(dt,t);return;}
   if(hroom===4){forestUpdate(dt,t);return;}
   if(hroom===5){cafeUpdate(dt,t);return;}
+  if(hroom===6){barnUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
   if(av.x>RW+2){enterKitchen();return;}
   houseNear=null; let bd=1e9;
@@ -149,6 +152,7 @@ function renderHouse(t){
   if(hroom===3){renderTree(t);return;}
   if(hroom===4){renderForest(t);return;}
   if(hroom===5){renderCafe(t);return;}
+  if(hroom===6){renderBarn(t);return;}
   setTimeout(()=>{const bs=bedSleepers();placeTags(livePeers().filter(p=>p.scene==='house'&&!p.hr).map(p=>{const z=p.nap&&bs.find(b=>b.id===p.id);return z?Object.assign({},p,{x:z.x,y:66}):p.dk?Object.assign({},p,{x:DESK.x,y:DESK.y-34}):p;}),(x,y)=>[(RX+x)*S,(RY+y)*S]);},0);
   g.fillStyle='#1d1924'; g.fillRect(0,0,W,H);
   roomOrigin();

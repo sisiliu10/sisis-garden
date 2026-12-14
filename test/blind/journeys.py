@@ -2459,3 +2459,53 @@ JOURNEYS += [
     ("D move things", move_things, DESKTOP),
     ("P move things", move_things, PHONE),
 ]
+
+
+def barn_tools(pw, chk, device):
+    """Sisi, 14 Dec 2026: in the barn a wall of tools you buy, each one helps (sickle, rake, can, shovel, shears, hoe, barrow)."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("barn")
+    B = lambda: pg.evaluate("()=>window.__barn()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Bo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(100)}")
+        pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(900)
+        chk("the barn is a room of its own", B()["room"], str(B()))
+        c.point(*pg.evaluate("()=>window.__barnSpot('sickle')"))
+        chk("tapping a tool on the wall opens its card", wait_text_fn(pg, lambda: B()["card"] == "Sickle", 6000), str(B()))
+        c.press(pg.locator("#vegL button[data-k=sickle]")); pg.wait_for_timeout(500)
+        chk("buying it: it is yours and costs 30", "sickle" in B()["own"] and V()["coins"] == 70, str(B()) + str(V()["coins"]))
+        chk("the card then says it is yours", seen(pg.get_by_text("Yours. It works on its own.")))
+        c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
+        chk("a tool you can't afford stays locked", pg.evaluate("()=>window.__toolCard('barrow')") is True)
+        pg.evaluate("()=>window.__vgCoins(0)")
+        # out again, through the door, onto the farm
+        pg.evaluate("()=>{window.__toolGive('saw')}")
+        chk("the chainsaw cuts 3 logs of firewood, once a day", pg.evaluate("()=>window.__sawCut()") == 3 and pg.evaluate("()=>window.__sawCut()") == 3)
+        pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
+        chk("the barn door leads back to the farm", pg.evaluate("()=>window.__sceneNow()") == "garden" and pg.evaluate("()=>window.__vegAv().y") > 780)
+        # the sickle: one tap on a ripe plot harvests every ripe plot of that bed
+        pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'radish',3e5);window.__vegPut(1,'radish',3e5);window.__vegPut(4,'radish',3e5)}"); pg.wait_for_timeout(500)
+        c.point(*pg.evaluate("()=>window.__vegSpot(0)")); pg.wait_for_timeout(900)
+        chk("with the sickle one tap harvests the whole bed", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 3, 4000), str(V()))
+        # the shears: 5 berries a day
+        pg.evaluate("()=>window.__toolGive('shears')")
+        c.point(*pg.evaluate("()=>window.__vegSpot('bush')")); pg.wait_for_timeout(1500)
+        chk("with the shears the bush gives 5 berries", wait_text_fn(pg, lambda: V()["crate"].get("berry") == 5, 5000), str(V()))
+        # the wheelbarrow: + Add -> Sell vegetables
+        pg.evaluate("()=>window.__toolGive('barrow')")
+        c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        chk("with the wheelbarrow + Add offers Sell vegetables", seen(c.btn("Sell vegetables")))
+        c.press(c.btn("Sell vegetables")); pg.wait_for_timeout(400)
+        chk("and it opens the crate", seen(pg.get_by_text("Your vegetables")))
+        chk("the firewood is in the crate to sell", seen(pg.locator("#vegL [data-k=wood]")))
+        pg.evaluate("()=>window.__toolGive('shovel')")
+        chk("with the shovel a dig spot turns up in the meadow", B()["dig"] is not None, str(B()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]

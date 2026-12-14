@@ -43,7 +43,7 @@ login: Supabase. Email: Resend.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
-  3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck.
+  3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
 - Forest (`03-forest.js`): only Map -> Forest (the path stub and sign at the garden's right edge went on 13 Dec 2026; the fir edge stays); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); meat is grilled on your own grill; December snow painted into the sprites
@@ -111,8 +111,13 @@ login: Supabase. Email: Resend.
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
   Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
-- Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`), no door into the
-  cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).
+- Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`, Sisi's pick B), no
+  door into the cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).
+- Barn inside (`03-barn.js`, hroom 6, asked for by Sisi 14 Dec 2026): a shadow board of tools you buy (SHOP group 'Tools',
+  in the coins row `own`; not in the shop list), each one helps: sickle 30 whole bed, rake 45 all wild patches, can 60 all
+  plants, shovel 80 a daily dig spot (`dug`), shears 100 5 berries, hoe 150 15 % head start, wheelbarrow 200 "+ Add" ->
+  "Sell vegetables", chainsaw 250 3 firewood a day at the block (`cut`, VEG 'wood'). Visitors only look. Journey "barn tools".
+- Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
 - Moving bought things (`10-coins.js`, Sisi 13 Dec 2026): "+ Add" -> "Move things" (bar at the top, `arrTap` before anything

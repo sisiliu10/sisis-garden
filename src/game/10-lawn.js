@@ -122,7 +122,7 @@ function lawnTap(x,y){
   if(scene!=='garden')return false;const i=lwAt(x,y);if(i<0)return false;const m=lwHere(),p=m.w[i];
   if(visiting){vgSayAt(p[0],p[1]-20,['Tall grass','A thistle','A dandelion'][p[2]]);return true;}
   const side=av.x<p[0]?-1:1;
-  gGo(p[0]+side*4,p[1]+2,()=>{av.dir=-side;lwPull(p);});   // right next to it (it stands on open lawn, so you can get there)
+  gGo(p[0]+side*4,p[1]+2,()=>{av.dir=-side;if(toolOwn('rake'))[...lwMine().w].forEach(lwPull);else lwPull(p);});   /* the rake: every patch at once (03-barn.js) */   // right next to it (it stands on open lawn, so you can get there)
   return true;}
 function lwPull(p){const m=lwMine(),i=m.w.indexOf(p);if(i<0)return;m.w.splice(i,1);
   for(let k=0;k<7;k++)spawn({kind:'clip',x:p[0]+(Math.random()*10-5),y:p[1]-4-Math.random()*6,vx:(Math.random()-.5)*36,vy:-22-Math.random()*16,life:.55});

@@ -66,6 +66,11 @@ function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
   try{Sfx.pour(.3);}catch(e){}
   vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
+/* the watering can (03-barn.js): watering one plant waters every other one that can take water now */
+function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<FL_WATER_GAP)return;
+  const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/3));q.w=flNow();n++;sqHit('fl'+q.x+','+q.y,.7);
+  for(let k=0;k<6;k++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});});
+  if(n)flSave();return n;}
 function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSave();flPull=null;
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
@@ -79,7 +84,7 @@ function floraTap(x,y){
   if(flProg(q)>=1){   // grown: the first tap says what it is, a second one soon after pulls it up
     if(flPull&&flPull.i===i&&performance.now()-flPull.at<3000){gGo(q.x,q.y+5,()=>{av.back=true;flPullUp(i);});return true;}
     flPull={i,at:performance.now()};vgSayAt(q.x,q.y-24,flName(q.k)+'. Tap again to pull it up');return true;}
-  gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);});return true;}
+  gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);if(toolOwn('can'))flWaterRest(i);});return true;}
 
 /* ---- the seed card ---- */
 function flIcon(k){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');

@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 21:05: the barn's tool wall (live)
+- Sisi: "in the barn you have tools at hand, shovel, sickle... you have to buy them", then "chainsaw too". Her answers: a real room, each tool helps, rising prices 30 to 200 (chainsaw 250).
+- `03-barn.js`: hroom 6, entered through the barn door on the farm, out the same door. Shadow board with painted outlines and price tags until bought; wheelbarrow and chainsaw on the floor. Effects hooked into 10-veg (sickle, shears, hoe), 10-lawn (rake), 10-flora (`flWaterRest`), 08-garden/13-loop (dig spot), Add menu (`#aSell`). Firewood is a new crate kind 'wood' (bridge `VEG_KINDS` too).
+- Arcade hall: the name signs over the machines are gone ("Bitte gar keine Beschriftungen!", meant for the arcade only).
+- `--quick` ALL PASS (59 journeys); new journey "barn tools"; shots barn, barn-tools, barn-card.
+
 ## 14 Dec 2026, 20:20: all tests green again, sowing one plot (live)
 - Full suite ALL PASS (97 journeys). The failures since the farm update (04f0d3f) came from home opening on the farm: tests that expected the cottage area now say where they look (`__area('garden'|'farm'|'meadow')`, new hook), check the title by `#tName` instead of on-screen text, and expect 36 plots (6 beds). `__toLower` goes to the lower garden again (y 464).
 - Visits open at the host's cottage and title ("you are visiting"); a visit never changes where you come home to (`lastOutdoor` only for your own garden).
