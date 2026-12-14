@@ -37,124 +37,80 @@ function drawBGIn(){
   for(let x=0;x<W;x++){if(Math.sin(x*.7)+Math.sin(x*.23)>.3)R(x,gt,1,1,L[1]);}
   R(0,gt+1,W,1,L[2]);
   const n=Math.floor(W*(TH-gt)/90);
-  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[3],two=r()<.3;}   /* no evenly scattered tufts: they grow in clumps now (gdGround); r() is still drawn so the rest stays put */
-  /* no loose flowers in the grass (Sisi, 14 Dec 2026: "the single bushes and flowers are annoying") */
+  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(TH-gt-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
+  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(TH-gt-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
   const fy=OY+446;
   for(let i=0;i<36;i++)r();   /* the old straight path drew these; kept so the hedge and pond below stay as they were */
   gdGround(win);
   drawPondBG(r);
-  for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142||x<OX+40||x>OX+200)continue;   /* only either side of the gate, ending in plant groups (14 Dec 2026: no hedge cutting the garden in floors) */disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
+  for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
   [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
   // pool deck in the middle of the garden
   const P={x0:OX+POOL.x0,x1:OX+POOL.x1,y0:OY+POOL.y0,y1:OY+POOL.y1};
-  /* a wooden deck round the pool (14 Dec 2026: no grey concrete): an ink edge, warm planks, a shadow under the rim */
-  X.globalAlpha=.22;R(P.x0-6,P.y1+8,P.x1-P.x0+14,2,'#13240f');X.globalAlpha=1;
-  R(P.x0-8,P.y0-8,P.x1-P.x0+16,P.y1-P.y0+16,'#3b2a22');R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#c99b5c');
-  for(let y=P.y0-7;y<P.y1+7;y++){const k=(y-P.y0+7)%4;if(k===3)R(P.x0-7,y,P.x1-P.x0+14,1,'#8a5a36');else if(k===0)R(P.x0-7,y,P.x1-P.x0+14,1,'#dfa868');
-    if(k<3)for(let x=P.x0-7+((Math.floor((y-P.y0+7)/4)*13)%23);x<P.x1+7;x+=23)R(x,y,1,1,'#8a5a36');}
-  R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#6b4430');
+  R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');
+  for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+((y/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
+  R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
   [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');
   X=g;
 }
-/* the garden's ground (Sisi, 14 Dec 2026, third round: grey paths looked like concrete, cross hedges cut the garden into
-   floors, rounded areas looked like UI boxes, trees stood in rows; "no curvy paths, more symmetric, more character,
-   still a simple pixel style"):
-   - sand paths, straight and symmetric about the fountain: the spine down the middle, one cross at the playground, the
-     cottage path straight down with one 45 degree step into the square; joins get a small rounded fillet;
-   - a clean rim, a quiet dirt texture on a fixed grid and a few pebbles;
-   - the fountain square in warm cobbles, two benches;
-   - the playground's sand is an organic patch with a ragged rim, no frame;
-   - plants grow in mixed groups (a big tree, a smaller one of another kind, shrubs, tall grass, flowers in summer)
-     that frame the areas; no loose single bushes or flowers. Background only, never blocks walking. */
+/* the garden's ground (Sisi, 14 Dec 2026). First pass that morning: winding paths, a cobbled square, a farmyard; second
+   pass the same day ("the new pathways look very messy"): one path network drawn as a single shape. Two widths only
+   (the spine 10 px, branches 8 px), smooth Bezier curves that step one pixel at a time, rounded joins where paths meet
+   (the union is closed by 3 px, so every fork gets a fillet), a clean 1 px rim and a quiet dirt texture on a fixed
+   grid instead of random specks. The farm gets one tidy packed-earth apron round the crate and the berry bush instead
+   of the ragged yard. Drawn once into the background, never blocks walking. */
 const GD_PATHS=[
-  {w:12,c:1,p:[[120,272],[120,280],[114,324],[120,372],[125,410],[120,446],[117,500],[120,560],[123,604],[120,640],[120,648]]},   /* the spine, gently swaying, straight at the square, the cross, the gate and the jetty */
-  {w:10,c:1,p:[[61,160],[61,166],[60,200],[68,228],[86,246],[96,252]]},   /* the cottage door down to the square in one soft bend */
-  {w:10,p:[[120,372],[150,372]]},                                  /* across to the pool deck */
-  {w:10,c:1,p:[[120,372],[120,372],[106,373],[97,380],[97,380]]},   /* into the sandpit */
-  {w:10,p:[[120,560],[138,560]]},   /* to the crate */
-  {w:10,p:[[120,560],[96,560]]},    /* to the washing line */
+  {w:10,p:[[120,272],[120,640]]},                                   /* the spine: the square, the play lawn, the gate, the jetty */
+  {w:8,p:[[61,163],[61,198],[76,238],[97,256]]},                   /* the cottage door down to the square */
+  {w:8,p:[[146,252],[168,240],[186,216],[190,190]]},               /* the square up to the slide */
+  {w:8,p:[[120,374],[132,374],[138,374],[145,374]]},               /* across to the pool deck */
+  {w:8,p:[[120,374],[106,374],[98,378],[90,386]]},                 /* across to the sandpit */
+  {w:8,p:[[120,570],[94,570]]},                                    /* to the washing line */
 ];
-const GD_SQ={rx:44,ry:20,dy:6};                                    /* the fountain square */
-const GD_YARDS=[];   /* no loose earth patches (Sisi, 14 Dec 2026: "these weird shapes look odd") */   /* packed earth: the washing line and the board, the crate and the berry bush */
-const GD_COURT={cx:61,cy:172,rx:48,ry:11};                         /* cobbles in front of the cottage, from the compost to the mailbox */
-const GD_SAND=[];   /* the playground's sand */
+const GD_APRON={x0:120,y0:541,x1:231,y1:571,r:5};                  /* packed earth in front of the beds: the crate, the berry bush */
+const GD_SQ={rx:40,ry:17,dy:4};                                    /* the cobbled square round the fountain */
 let gdMaskC=null;
-const gdInBlob=(A,x,y)=>{const dx=(x+.5-A.cx)/A.rx,dy=(y+.5-A.cy)/A.ry,a=Math.atan2(dy,dx),k=1+.07*Math.sin(3*a+A.s)+.05*Math.sin(5*a+2*A.s)+.03*Math.sin(9*a+A.s);return Math.pow(Math.abs(dx),2.6)+Math.pow(Math.abs(dy),2.6)<=k;};
 function gdMask(){if(gdMaskC)return gdMaskC;const MW=CW,MH=WORLD_H,m=new Uint8Array(MW*MH);
   const put=(x,y)=>{if(x>=0&&y>=0&&x<MW&&y<MH)m[y*MW+x]=1;};
-  /* a curved path (c): a Catmull-Rom curve through its points, drawn with a round brush */
-  GD_PATHS.filter(P=>P.c).forEach(P=>{const pts=P.p,h=P.w/2;for(let i=1;i<pts.length-2;i++){const a=pts[i-1],b=pts[i],c=pts[i+1],d=pts[i+2],n=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*4);
-    for(let k=0;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t,f=j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3),px=f(0),py=f(1);
-      for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}}}});
-  GD_PATHS.filter(P=>!P.c).forEach(P=>{const [a,b]=P.p,h=P.w/2,n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*4),dg=a[0]!==b[0]&&a[1]!==b[1];
-    for(let k=0;k<=n;k++){const px=a[0]+(b[0]-a[0])*k/n,py=a[1]+(b[1]-a[1])*k/n;
-      for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=Math.abs(x+.5-px),dy=Math.abs(y+.5-py);if(dg?dx+dy<=h*1.42:dx<=h&&dy<=h)put(x,y);}}});
-  {const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx,RY=GD_SQ.ry;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
-  GD_YARDS.forEach(A=>{for(let y=A.cy-A.ry-4;y<=A.cy+A.ry+4;y++)for(let x=A.cx-A.rx-4;x<=A.cx+A.rx+4;x++)if(gdInBlob(A,x,y))put(x,y);});
-  {const C=GD_COURT;for(let y=-C.ry;y<=C.ry;y++)for(let x=-C.rx;x<=C.rx;x++)if(Math.pow(Math.abs(x/C.rx),2.4)+Math.pow(Math.abs(y/C.ry),2.4)<=1)put(C.cx+x,C.cy+y);}
-  /* closing by 3: every join gets a small rounded fillet */
-  const K=4,off=[];for(let y=-K;y<=K;y++)for(let x=-K;x<=K;x++)if(x*x+y*y<=K*K+1)off.push([x,y]);
+  GD_PATHS.forEach(P=>{const p=P.p,h=P.w/2,pts=[];
+    if(p.length===2)for(let k=0;k<=200;k++){const t=k/200;pts.push([p[0][0]+(p[1][0]-p[0][0])*t,p[0][1]+(p[1][1]-p[0][1])*t]);}
+    else for(let k=0;k<=200;k++){const t=k/200,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;pts.push([a*p[0][0]+b*p[1][0]+c*p[2][0]+d*p[3][0],a*p[0][1]+b*p[1][1]+c*p[2][1]+d*p[3][1]]);}
+    pts.forEach(([px,py])=>{for(let y=Math.floor(py-h);y<=Math.ceil(py+h);y++)for(let x=Math.floor(px-h);x<=Math.ceil(px+h);x++){const dx=x+.5-px,dy=y+.5-py;if(dx*dx+dy*dy<=h*h)put(x,y);}});});
+  {const A=GD_APRON;for(let y=A.y0;y<A.y1;y++)for(let x=A.x0;x<A.x1;x++){const cx=Math.max(A.x0+A.r,Math.min(A.x1-1-A.r,x)),cy=Math.max(A.y0+A.r,Math.min(A.y1-1-A.r,y));if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=A.r*A.r+1)put(x,y);}}
+  {const cx=FOUNT.x,cy=FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx+1,RY=GD_SQ.ry+1;for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++)if(x*x/(RX*RX)+y*y/(RY*RY)<=1)put(cx+x,cy+y);}
+  /* closing: grow by 3, shrink by 3, so every join gets a rounded fillet and nothing is a sharp notch */
+  const K=3,off=[];for(let y=-K;y<=K;y++)for(let x=-K;x<=K;x++)if(x*x+y*y<=K*K+1)off.push([x,y]);
   const morph=(src,grow)=>{const o=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let v=grow?0:1;
     for(const [dx,dy] of off){const X2=x+dx,Y2=y+dy,s=X2>=0&&Y2>=0&&X2<MW&&Y2<MH?src[Y2*MW+X2]:0;if(grow&&s){v=1;break;}if(!grow&&!s){v=0;break;}}o[y*MW+x]=v;}return o;};
-  const c=morph(morph(m,1),0);
-  GD_SAND.forEach(A=>{for(let y=A.cy-A.ry-4;y<=A.cy+A.ry+4;y++)for(let x=A.cx-A.rx-4;x<=A.cx+A.rx+4;x++)if(x>=0&&y>=0&&x<MW&&y<MH&&!c[y*MW+x]&&gdInBlob(A,x,y))c[y*MW+x]=2;});
-  gdMaskC=c;return c;}
+  gdMaskC=morph(morph(m,1),0);return gdMaskC;}
+function gdBush(x,y,rr,win){disc(x+1,y+1,rr,'#2f7a3a');disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-2,y-rr+1,3,1,'#6cbc58');R(x-rr+2,y-1,1,2,'#6cbc58');if(win)snowCap(x,y,rr);}
+function gdFlowers(x,y,rr,win,cs){const r=rng(x*31+y*7);cs=win?['#ffffff','#ffffff','#e2483c']:cs||['#e2483c','#f3a73a','#ffffff','#f4a7b9'];
+  for(let i=0;i<5+rr;i++){const a=r()*6.283,d=r()*rr,fx=Math.round(x+Math.cos(a)*d*1.4),fy=Math.round(y+Math.sin(a)*d*.7),c=cs[Math.floor(r()*cs.length)];
+    R(fx,fy+1,1,1,'#3c8a3a');R(fx-1,fy,3,1,c);R(fx,fy-1,1,3,c);R(fx,fy,1,1,win&&c==='#e2483c'?'#e2483c':'#ffd23f');}}
 function gdOnPath(x,y,pad){const m=gdMask(),MW=CW;for(let dy=-pad;dy<=pad;dy++)for(let dx=-pad;dx<=pad;dx++){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<MW&&Y2<WORLD_H&&m[Y2*MW+X2])return true;}return false;}
-function gdBush(x,y,rr,win,c){c=c||['#2f7a3a','#3c8a3a','#4f9e43','#6cbc58'];X.globalAlpha=.22;ell(x+2,y+rr,rr,2,'#13240f');X.globalAlpha=1;disc(x,y,rr+1,'#10241a');disc(x+1,y+1,rr,c[0]);disc(x,y,rr,c[1]);disc(x-1,y-1,rr-1,c[2]);R(x-2,y-rr+1,3,1,c[3]);if(win)snowCap(x,y,rr);}
-/* a wooden bench seen from the front */
-function gdBench(x,y,win){X.globalAlpha=.22;ell(x+2,y+3,11,2,'#13240f');X.globalAlpha=1;R(x-9,y-10,19,3,'#2a2430');R(x-10,y-5,21,4,'#2a2430');R(x-8,y-9,17,1,'#3b2a22');R(x-8,y-8,17,2,'#8a5a36');R(x-8,y-8,17,1,'#c99b5c');R(x-7,y-6,1,2,'#3b2a22');R(x+7,y-6,1,2,'#3b2a22');
-  R(x-9,y-4,19,1,'#3b2a22');R(x-9,y-3,19,2,'#c99b5c');R(x-9,y-1,19,1,'#8a5a36');R(x-8,y,2,3,'#3b2a22');R(x+7,y,2,3,'#3b2a22');
-  if(win){R(x-8,y-10,17,1,SNW.hi);R(x-9,y-5,19,1,SNW.b);}}
-/* tall grass: a few blades in two greens */
-function gdGrass(x,y,n){for(let i=0;i<n;i++){const bx=x+i*2-n,h=3+((i*5+x)%3);R(bx,y-h,1,h,i%2?'#4f9e43':'#3c8a3a');if(i%3===1)R(bx+1,y-h+1,1,h-1,'#6bb35c');}}
-/* a mixed group: trees of the forest's own kinds (oak, birch, fir), shrubs in two greens, tall grass, flowers in summer.
-   Each entry: [kind, dx, dy, size]; drawn back to front. */
-const GD_SHRUB2=['#3a6e2a','#4a7a32','#5c9a3c','#84bc52'];
-function gdGroup(x,y,G,win){const L=G.map(([k,dx,dy,s],i)=>({k,x:x+dx,y:y+dy,s,i})).sort((a,b)=>a.y-b.y);
-  L.forEach(e=>{if(e.k==='oak'||e.k==='birch'||e.k==='fir'){const cv=wdSpr(e.k,e.s,11+e.i*17+x,e.k==='birch'?0:e.i%2,0);X.globalAlpha=.22;ell(e.x,e.y,Math.max(3,Math.round(cv.width*.3)),2,'#13240f');X.globalAlpha=1;X.drawImage(cv,e.x-((cv.width-1)>>1),e.y-cv.height+1);}
-    else if(e.k==='bush')gdBush(e.x,e.y-e.s,e.s,win);else if(e.k==='bush2')gdBush(e.x,e.y-e.s,e.s,win,GD_SHRUB2);
-    else if(e.k==='grass')gdGrass(e.x,e.y,e.s);
-    else if(e.k==='st'){for(let j=0;j<e.s;j++){const sx=e.x+j*6-3,sy=e.y-(j%2),w=j%2?4:6;X.globalAlpha=.22;R(sx+1,sy+1,w,1,'#13240f');X.globalAlpha=1;   /* a rounded field stone, lit from the top left */
-      R(sx+1,sy-4,w-2,1,'#2a2430');R(sx,sy-3,w,3,'#2a2430');R(sx+1,sy,w-2,1,'#2a2430');R(sx+1,sy-3,w-2,3,'#9f9ca2');R(sx+1,sy-3,w-3,2,'#cfd6da');R(sx+1,sy-3,1,1,'#eef3f2');if(win)R(sx+1,sy-4,w-2,1,SNW.hi);}}
-    else if(e.k==='fl'&&!win){[[0,0],[3,1],[-3,1],[1,-2]].slice(0,e.s).forEach(([a,b],j)=>{const c=['#e2483c','#f4a7b9','#ffd23f','#ffffff'][(j+e.i)%4];R(e.x+a,e.y+b-2,1,2,'#3c8a3a');R(e.x+a-1,e.y+b-3,3,1,c);R(e.x+a,e.y+b-4,1,3,c);R(e.x+a,e.y+b-3,1,1,'#ffd23f');});}});}
-function gdGround(win){const o=OX,q=OY,m=gdMask(),MW=CW,MH=WORLD_H,at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH?m[y*MW+x]:0;
-  const sq=(x,y)=>{const dx=(x-FOUNT.x)/(GD_SQ.rx-2),dy=(y-FOUNT.y-GD_SQ.dy)/(GD_SQ.ry-2);return dx*dx+dy*dy<=1;};
-  const court=(x,y)=>{const C=GD_COURT;return Math.pow(Math.abs((x-C.cx)/(C.rx-2)),2.4)+Math.pow(Math.abs((y-C.cy)/(C.ry-2)),2.4)<=1;};
-  /* the lawn is not one flat green: soft patches in a slightly darker green (2 px steps at their edges), tufts of
-     grass gathered in clumps, daisies in little drifts in summer (Sisi, 14 Dec 2026: "the green is very flat") */
-  {const nz=(x,y)=>Math.sin(x*.045+y*.013)+Math.sin(y*.052-x*.021+1.7)*.8+Math.sin((x+y)*.09+.4)*.35;
-    for(let y=148;y<MH;y+=2)for(let x=0;x<MW;x+=2){const v=nz(x,y);if(v>1.25)R(o+x,q+y,2,2,'#6bb35c');}
-    const r=rng(17);for(let i=0;i<46;i++){const cx=Math.floor(r()*MW),cy=150+Math.floor(r()*(MH-160)),n=3+Math.floor(r()*4);
-      for(let j=0;j<n;j++){const x=cx+Math.round((r()-.5)*14),y=cy+Math.round((r()-.5)*6);if(at(x,y)||at(x+3,y))continue;const c=nz(x,y)>.6?'#4f9e43':'#5c9a3c';R(o+x,q+y-2,1,3,c);R(o+x+2,q+y-1,1,2,c);R(o+x+1,q+y-3,1,4,j%2?'#6bb35c':c);}}
-    if(!win)for(let i=0;i<14;i++){const cx=Math.floor(r()*MW),cy=150+Math.floor(r()*(MH-160));for(let j=0;j<5;j++){const x=cx+Math.round((r()-.5)*12),y=cy+Math.round((r()-.5)*5);if(at(x,y)||nz(x,y)>1.15)continue;R(o+x,q+y-1,1,1,'#ffffff');R(o+x-1,q+y,3,1,'#ffffff');R(o+x,q+y+1,1,1,'#ffffff');R(o+x,q+y,1,1,'#ffd23f');}}}
-  /* sand of the playground: a ragged darker rim, lighter towards the top left, a quiet texture */
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(at(x,y)!==2)continue;const e=at(x,y-1)!==2||at(x,y+1)!==2||at(x-1,y)!==2||at(x+1,y)!==2;
-    X.fillStyle=e?(at(x,y+1)!==2?'#bc966c':'#c99b5c'):'#d9c4a3';X.fillRect(o+x,q+y,1,1);}
-  for(let gy=0;gy<MH;gy+=5)for(let gx=((gy/5)%2)*3;gx<MW;gx+=7){const h=(gx*73+gy*151)%23,x=gx+h%4,y=gy+(h>>2)%3;if(h<7&&at(x,y)===2&&at(x-2,y)===2&&at(x+3,y)===2&&at(x,y-2)===2&&at(x,y+2)===2)R(o+x,q+y,2,1,'#caa476');}
-  /* the paths and the square: rim, a darker lower rim, the light row under the top rim, the dirt itself */
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(at(x,y)!==1)continue;
-    const up=at(x,y-1)===1,dn=at(x,y+1)===1,lf=at(x-1,y)===1,rt=at(x+1,y)===1;let c;
-    if(!up||!lf||!rt)c='#c69f72';else if(!dn)c='#bc966c';else if(at(x,y-2)!==1)c='#caa476';else c='#dab78c';
+function gdGround(win){const o=OX,q=OY,m=gdMask(),MW=CW,MH=WORLD_H,at=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&m[y*MW+x];
+  const sq=(x,y)=>{const dx=(x-FOUNT.x)/GD_SQ.rx,dy=(y-FOUNT.y-GD_SQ.dy)/GD_SQ.ry;return dx*dx+dy*dy<=1;};
+  /* the paths and the square: rim where the shape meets grass, a darker lower rim (the path sits a little lower than the
+     lawn, light comes from the top left), a lit row under the upper rim, the dirt itself */
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!at(x,y))continue;
+    const up=at(x,y-1),dn=at(x,y+1),lf=at(x-1,y),rt=at(x+1,y);let c;
+    if(!up||!lf||!rt)c='#c69f72';else if(!dn)c='#bc966c';else if(!at(x,y-2)&&!sq(x,y))c='#caa476';else c='#dab78c';
     X.fillStyle=c;X.fillRect(o+x,q+y,1,1);}
-  /* a quiet dirt texture on a fixed grid and a few pebbles */
+  /* a quiet texture on a fixed grid: one short darker dash per 7 x 5 cell, never next to the rim */
   for(let gy=0;gy<MH;gy+=5)for(let gx=((gy/5)%2)*3;gx<MW;gx+=7){const h=(gx*73+gy*151)%23,x=gx+h%4,y=gy+(h>>2)%3;
-    if(sq(x,y)||court(x,y)||at(x-2,y)!==1||at(x+3,y)!==1||at(x,y-2)!==1||at(x,y+2)!==1)continue;
-    if(h<8)R(o+x,q+y,2,1,'#caa476');else if(h===9&&(gx+gy)%4===0){R(o+x,q+y,2,1,'#cfd6da');R(o+x,q+y+1,2,1,'#9f9ca2');R(o+x,q+y,1,1,'#eef3f2');}}
-  /* the fountain square: warm cobbles in staggered rows, mortar lines, a light corner on every stone */
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!sq(x,y)&&!court(x,y))continue;const row=Math.floor(y/4),sx=((x+(row%2)*3)%7+7)%7;
-    R(o+x,q+y,1,1,y%4===3||sx===6?'#c69f72':y%4===0&&sx===0?'#f6ead2':'#d9c4a3');}   /* one cobble grid for the square and the court */
-  gdBench(o+FOUNT.x-32,q+FOUNT.y+10,win);gdBench(o+FOUNT.x+32,q+FOUNT.y+10,win);
-  /* the sandpit under the seesaw: an oval with a log rim, laid over the path's end */
-  {const cx=o+WS.x,cy=q+WS.y+2;X.globalAlpha=.22;ell(cx+2,cy+3,38,11,'#13240f');X.globalAlpha=1;ell(cx,cy+1,39,13,'#3b2a22');ell(cx,cy+1,38,12,'#8a5a36');ell(cx,cy,38,11,'#c99b5c');ell(cx,cy,35,9,'#d9c4a3');ell(cx-3,cy-2,24,5,'#f6ead2');ell(cx+2,cy+3,26,3,'#dab78c');}
-  /* two round flower beds where the square meets the spine: tulips in summer, little box balls under snow in December */
-  [[94,284],[146,284]].forEach(([bx,by])=>{const x=o+bx,y=q+by;ell(x,y+1,9,4,'#5a3420');ell(x,y,8,3,'#6b4430');ell(x-1,y-1,6,2,'#8a5a36');
-    for(let i=-6;i<=6;i+=3){const fx=x+i,fy=y-1+(Math.abs(i)>3?1:0);if(win){disc(fx,fy,2,'#2f7a3a');R(fx-1,fy-2,2,1,SNW.hi);}else{const c=['#e2483c','#f4a7b9','#ffd23f','#ffffff','#e2483c'][(i+6)/3];R(fx,fy-1,1,3,'#3c8a3a');R(fx-1,fy-3,3,2,c);R(fx,fy-4,1,1,c);}}});
-  /* mixed groups framing the areas */
-  /* low plant groups only, no extra trees (Sisi, 14 Dec 2026) */
-  /* the playground's sand edged by low plants, so it reads as a place */
-  gdGroup(o+40,q+446,[['bush',0,2,5],['bush2',10,4,4],['grass',18,4,3],['fl',-2,6,3]],win);
-  gdGroup(o+200,q+446,[['bush2',0,2,5],['bush',-10,4,4],['grass',-18,4,3],['fl',4,6,3]],win);
+    if(sq(x,y)||!at(x-2,y)||!at(x+3,y)||!at(x,y-2)||!at(x,y+2))continue;
+    if(h<9){R(o+x,q+y,2,1,'#caa476');}else if(h<11){R(o+x,q+y,1,1,'#f6ead2');R(o+x+1,q+y+1,1,1,'#c69f72');}}
+  /* the fountain square: cobbles in staggered rows, mortar lines, a light corner on every stone */
+  {const cx=o+FOUNT.x,cy=q+FOUNT.y+GD_SQ.dy,RX=GD_SQ.rx-1,RY=GD_SQ.ry-1;
+    for(let y=-RY;y<=RY;y++)for(let x=-RX;x<=RX;x++){if(x*x/(RX*RX)+y*y/(RY*RY)>1)continue;const row=Math.floor((y+RY)/3),sx=(x+RX+(row%2)*3)%6;
+      R(cx+x,cy+y,1,1,(y+RY)%3===2||sx===5?'#b5aa93':(y+RY)%3===0&&sx===0?'#f6ead2':'#d9c4a3');}}
+  /* the sandpit with a log rim under the seesaw, laid over the path's end */
+  {const cx=o+WS.x,cy=q+WS.y+2;ell(cx,cy+1,38,12,'#8a5a36');ell(cx,cy,38,11,'#c99b5c');ell(cx,cy,35,9,'#d9c4a3');ell(cx-3,cy-2,24,5,'#f6ead2');ell(cx+2,cy+3,26,4,'#dab78c');}
+  /* flowers and bushes where areas meet; none lands on a path */
+  [[100,292],[140,292],[102,414],[138,424],[134,484],[104,532],[134,604],[104,612],[78,272],[164,272],[162,246],[80,242],[46,214],[184,222],[70,372],[160,352],[30,500],[200,600]].forEach(([x,y],i)=>{if(!gdOnPath(x,y,4))gdFlowers(o+x,q+y,3+i%3,win);});
+  [[8,296,7],[16,306,5],[232,286,6],[226,296,4],[12,414,6],[22,420,4],[30,424,3],[228,410,6],[218,418,4],[210,423,3],[100,174,4],[30,520,6],[22,530,4],[24,612,6],[34,620,4],[210,614,5],[150,292,4],[158,296,3],[90,292,4],[82,296,3]].forEach(([x,y,rr])=>{if(!gdOnPath(x,y,rr+1))gdBush(o+x,q+y,rr,win);});
+  [[16,312],[226,302],[24,426],[216,424],[30,536],[30,624]].forEach(([x,y])=>{if(!gdOnPath(x,y,3))gdFlowers(o+x,q+y,2,win);});
 }
 let clouds=[];
 function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/60));const tb=OY*.42+76;for(let i=0;i<n;i++)clouds.push({x:r()*W,y:tb+r()*Math.max(4,OY+88-tb),s:4+Math.floor(r()*4),v:1.5+r()*2.5});}

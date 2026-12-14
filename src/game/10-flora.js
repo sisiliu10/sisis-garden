@@ -14,7 +14,7 @@ const FLORA=[   // ms: time to grow on its own, seed: coins
 ];
 const floraBy=k=>FLORA.find(f=>f.k===k);
 const FL_MAX=10,FL_WATER_GAP=30*60e3,FL_GAP=22;   // plants at most, how often one can be watered, how far apart they stand
-const FL_ZONE={x0:30,x1:210,y0:208,y1:292};   /* between the cottage fence and the playground hedge (14 Dec 2026) */   // the plant meadow round the fountain
+const FL_ZONE={x0:30,x1:210,y0:184,y1:336};   // the plant meadow round the fountain
 const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clock on
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
@@ -47,7 +47,7 @@ function flFree(x,y,m){
   if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
   if(x>36&&x<96&&y<178)return false;   // the cottage's front
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
-  if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y)||gdOnPath(x,y,4))return false;   /* never on the stone */
+  if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;
   return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<FL_GAP);}
 function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x1),ay=clamp(av.y,FL_ZONE.y0,FL_ZONE.y1);
   for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=4)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=4){if(!flFree(x,y,m))continue;const d=Math.hypot(x-ax,y-ay);if(d<bd){bd=d;best=[x,y];}}

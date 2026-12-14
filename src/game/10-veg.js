@@ -162,15 +162,19 @@ function drawVegSoil(){
   vgDrawFences();
 }
 function vgDrawBed(k){   /* one row of the big bed: tilled soil, each column lighter in the middle, a darker furrow between the columns
-   (the furrows run on through every row, like the reference), one planting line in each plot */
+   (the furrows run on through every row, like the reference), crumbs, a seed mark in each plot */
   const P=vgBedRect(k),x0=P.x0,y0=P.y0,h=VBH,w=VBW;
   R(x0+1,y0,w-2,h,'#8a5a36');
   for(let j=0;j<6;j++){const cx=x0+9+j*16;R(cx-5,y0,10,h,'#a06c48');if(j)R(cx-8,y0,1,h,'#6e4632');}
   R(x0+1,y0,1,h,'#6e4632');R(x0+w-2,y0,1,h,'#6e4632');
   if(k===0)R(x0+1,y0,w-2,1,'#6e4632');
-  /* clean soil, no crumbs, seeds, weeds or pebbles (Sisi, 14 Dec 2026: the little dots don't look nice) */
+  for(let yy=y0;yy<y0+h;yy++)for(let xx=x0+1;xx<x0+w-1;xx++){const n=(xx*73+yy*151)%23;if(n===0)R(xx,yy,1,1,'#cf9670');else if(n===6||n===17)R(xx,yy,1,1,'#6e4632');}
   const here=vgHere();
-  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;R(cx-3,cy+4,7,1,'#6e4632');});
+  VPLOTS.slice(k*6,k*6+6).forEach(([cx,cy],j)=>{const i=k*6+j;R(cx-3,cy+4,7,1,'#6e4632');R(cx-2,cy+3,5,1,'#cf9670');
+    if(here.p[i])return;   /* an empty plot: two seeds in the hole and, now and then, a tiny weed, so it looks ready to sow */
+    R(cx-1,cy+4,1,1,'#f6ead2');R(cx+1,cy+4,1,1,'#dfa868');
+    if((i*7+3)%5===0){R(cx+5,cy+1,1,2,'#4f9e43');R(cx+4,cy,1,1,'#8fd17c');R(cx+6,cy+1,1,1,'#8fd17c');}});
+  [[7,5],[30,13],[47,3],[66,15],[83,8]].forEach(([a,b])=>{if((a+k*11)%3===0)return;const px=x0+a+(k*13)%9,py=y0+b;R(px,py,2,1,'#9f9ca2');R(px,py,1,1,'#cfd6da');R(px,py+1,2,1,'#6e4632');});   /* a few pebbles */
   if(k===0&&!visiting){const e=here.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));if(e>=0){const [cx,cy]=VPLOTS[e],sx=cx+5,sy=cy-1;   /* a seed packet on a stick by the first empty plot */
     R(sx+2,sy+5,1,3,'#8a5a36');R(sx,sy-1,5,7,'#2a2430');R(sx+1,sy,3,5,'#f6ead2');R(sx+1,sy+2,3,2,'#e8506c');R(sx+2,sy+1,1,1,'#4f9e43');}}
   [[-1,6,k],[w-1,12,k+1]].forEach(([a,b,s2])=>{if(s2%2){R(x0+a,y0+b,1,2,'#8a5a36');}});   /* ragged soil at the sides */

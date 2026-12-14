@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 14 Dec 2026, 13:00: garden layout reverted
+- Sisi: "Bitte Version von davor wieder". The garden (src/) is back to bf47906 (round-1 paths, order board gone, closer
+  phone view); the rounds 2 to 6 stay on branch claude/project-thread-02iqs4 (18b773d) if she wants parts of them.
+
 ## 14 Dec 2026, 12:55: garden layout, six rounds with Sisi (live)
 - Round 1 (curvy thin paths) went live and she disliked it; rounds 2 to 6 on a branch: grey stone, cross hedges, boxy
   and blob sand, tree groups were each rejected. What shipped: sand spine with a gentle sway, cobbled fountain square
