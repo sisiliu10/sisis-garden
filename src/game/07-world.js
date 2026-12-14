@@ -40,7 +40,7 @@ function drawAtmosphere(t){
   wxTint(t,wx);
   /* rain darkens no more than a cloudy day (wxTint's grey): Sisi, 13 Dec 2026, "not so dark" */
   g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  if(night>0)nightLayer(night*.78,'#3a4590','multiply',scene==='garden'?(x,y)=>[VX+x,OY+y-camR]:null);else NL=[];   // lights let the day through (13 Dec 2026)
+  if(night>0)nightLayer(night*(scene==='garden'?.42:.78),'#3a4590','multiply',scene==='garden'?(x,y)=>[VX+x,OY+y-camR]:null);else NL=[];   // lights let the day through (13 Dec 2026)
   if(warm>0){g.globalAlpha=warm*.06;g.fillStyle='#ff9466';g.fillRect(0,0,W,H);}
   g.globalAlpha=1;
   if(night>.15){
@@ -50,6 +50,16 @@ function drawAtmosphere(t){
       g.globalAlpha=night;const mx=Math.round(W*.83),my=Math.round(clamp(OY*.35+26-camR,9,skyB-14));
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
+    }
+    if(scene==='garden'&&camR+H>OY+700){
+      g.save();g.globalCompositeOperation='lighter';
+      for(const [x,y,r] of [[196,764,18],[168,767,14],[31,768,14],[105,862,13],[135,862+82*Math.floor((vgBeds()-1)/2),13]]){
+        for(let j=3;j>=1;j--){
+          g.globalAlpha=night*(j===1?.36:.12);
+          disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');
+        }
+      }
+      g.restore();
     }
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
@@ -200,7 +210,7 @@ function enterIsland(){
 }
 function exitIsland(){
   scene='garden';worldEl.style.visibility='';isleHud.hidden=true;isleM.classList.remove('show');
-  av.x=120;av.y=216;av.back=false;av.target=null;camY=camFor(av.y);camR=-1;setPrompt(null);
+  returnOutdoors();setPrompt(null);
   cat.x=av.x+14;cat.y=av.y+4;syncRoom();rebuildLabels();refreshChrome();
 }
 function isleNearExit(){return onJetty(av.x,av.y)&&av.y>180;}

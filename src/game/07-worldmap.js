@@ -12,7 +12,7 @@ let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
 const WM_AX=88,WM_AY=2;   // how far the arcade moved from its old spot on the west coast (its art is still written for the old spot)
 const WM_PLACES=[
-  {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>goScene('garden')},
+  {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>travelTo('garden')},
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
