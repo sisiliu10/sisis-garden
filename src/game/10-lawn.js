@@ -14,11 +14,11 @@ const lwLevel=a=>a>=2?3:a>=1?2:1;                       // how tall a patch is a
 
 /* ---- the saved state: g days away in all, s last here, w the patches [x, y, kind, age in days], fs free seeds ---- */
 function lwBlank(){return {g:0,s:Date.now(),w:[],fs:0,v:0};}
-function lwCleanW(w){return (Array.isArray(w)?w:[]).filter(p=>Array.isArray(p)&&p.length>=4&&p.slice(0,4).every(Number.isFinite)).slice(0,LAWN_MAX)
-  .map(p=>[Math.round(p[0]),Math.round(p[1]),Math.max(0,Math.min(2,Math.round(p[2]))),Math.max(0,Math.min(365,+p[3]))]);}
+function lwCleanW(w,ly){return (Array.isArray(w)?w:[]).filter(p=>Array.isArray(p)&&p.length>=4&&p.slice(0,4).every(Number.isFinite)).slice(0,LAWN_MAX)
+  .map(p=>[Math.round(p[0]),Math.round(ly?p[1]:lay2(p[1])),Math.max(0,Math.min(2,Math.round(p[2]))),Math.max(0,Math.min(365,+p[3]))]);}
 function lwClean(o){o=o&&typeof o==='object'?o:{};
-  return {g:Math.max(0,Math.min(3650,+o.g||0)),s:Number.isFinite(+o.s)&&+o.s>1.7e12?+o.s:Date.now(),w:lwCleanW(o.w),fs:Math.max(0,Math.min(20,Math.floor(+o.fs||0))),v:Math.max(0,Math.floor(+o.v||0))};}
-const lwPack=m=>({g:Math.round(m.g*100)/100,s:Math.round(m.s),w:m.w.map(p=>[p[0],p[1],p[2],Math.round(p[3]*100)/100]),fs:m.fs,v:m.v});
+  return {g:Math.max(0,Math.min(3650,+o.g||0)),s:Number.isFinite(+o.s)&&+o.s>1.7e12?+o.s:Date.now(),w:lwCleanW(o.w,o.ly===1),ly:1,fs:Math.max(0,Math.min(20,Math.floor(+o.fs||0))),v:Math.max(0,Math.floor(+o.v||0))};}
+const lwPack=m=>({g:Math.round(m.g*100)/100,s:Math.round(m.s),w:m.w.map(p=>[p[0],p[1],p[2],Math.round(p[3]*100)/100]),fs:m.fs,v:m.v,ly:1});
 let lwMe=null,lwGrew=false,lwHost=null,lwHostId='',lwHostAt=0,lwSaveT=0,lwSeenAt=0;
 const lwKey=()=>'garden-lawn-'+(myId||'me');
 // how many come up after dd days away
