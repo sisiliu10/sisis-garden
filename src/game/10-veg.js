@@ -158,7 +158,7 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
 function drawVegSoil(){
   const nb=vgBeds();
   for(let k=0;k<nb;k++)vgDrawBed(k);
-  if(nb<VBEDS.length&&!visiting)vgDrawLot(nb);   /* the next row you can build: a worn patch with four pegs */
+  /* the next row you can build is no longer shown on the lawn (Sisi, 14 Dec 2026); it is bought from the seed catalogue */
   /* no fence round the beds any more (Sisi, 14 Dec 2026); vgDrawFences stays unused */
 }
 function vgDrawBed(k){   /* one row of the vegetable garden (Sisi, 14 Dec 2026, after her reference picture): no fence, two small open beds
@@ -252,7 +252,6 @@ function drawVegCrate(t){const x=VCRATE.x,y=VCRATE.y,b=vgCrateB();
   if(winterOn())vgSnow(x-12,y-10,24,true);
 }
 function vegItems(t){const here=vgHere(),L=[{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
-  if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+4,30,30,()=>drawVegCrop(i,q,t))});});
   if(typeof skyState==='function'&&skyState().night>.35)L.push({y:997,d:()=>vgFireflies(t||0)});
   vgFlyItems().forEach(o=>L.push(o));vgLandItems().forEach(o=>L.push(o));vgGoldItems().forEach(o=>L.push(o));vgStarItems().forEach(o=>L.push(o));return L;}
@@ -466,6 +465,7 @@ function openVegSeeds(i){
     b.append(win,pgEl('b','vgnm',v.n),info);
     b.title='Sells for '+v.sell;b.onclick=()=>{if(vgSowMany(i,v.k))vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
+  {const nb=vgBeds();if(!visiting&&nb<VBEDS.length&&!frOn()){const mb=document.createElement('button');mb.type='button';mb.className='vgmore';mb.textContent='More beds: '+VBED_COST[nb]+' coins';mb.onclick=()=>openVegBuild(nb);box.appendChild(mb);}}   /* the next row is bought here now, no lot on the lawn (Sisi, 14 Dec 2026: "looks messy") */
   vgM.classList.add('show');}
 /* the crate (Sisi, 13 Dec 2026: "ugly"): a calm list, one line per kind: the vegetable, how many and today's price, and on the
    right one button with what you get for all of them; a "Sell everything" button under the list; only the × closes */
