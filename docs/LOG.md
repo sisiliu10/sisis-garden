@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 11:20: Café sanfter (live)
+- Sisi: "zu heavy", kein intensives Dunkelbraun, cuter und ruhiger. Boden helle Honig-Dielen mit weichen Fugen, Teppich rosa/mint/creme, Paneele mint statt Salbei, Regal hinter der Bar mint, Seitenwände hellgrün, Balken hell, Name rosa statt dunkelbraun umrandet, Hocker rosa.
+
 ## 15 Dec 2026, 10:55: Serve: Getränk ziehen, Münzen auf der Theke
 - Fertigen Becher mit dem Finger zur Person ziehen (oder in den Eimer); Tippen geht weiter (Sisi: Ziehen klappte nicht).
 - Zufriedene Gäste lassen Münzen auf der Theke liegen, Tippen sammelt sie ein; was liegen bleibt, zählt am Ende automatisch (Sisi-Wunsch).
