@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7235],["07-world.js",7504],["07-worldmap.js",7891],["07-thought.js",8101],["07-thought2.js",8620],["07-voyage.js",8969],["07-group.js",9015],["08-garden.js",9190],["08-friendbook.js",9842],["08-ideas.js",10115],["09-cuelume.js",10204],["09-sound.js",12256],["10-play.js",12504],["10-fish.js",13016],["10-dogsheet.js",13421],["10-shiba.js",13423],["10-coins.js",13482],["10-potion.js",14307],["10-car.js",14579],["10-toys.js",14719],["10-zoo.js",14898],["10-whimsy.js",15309],["10-veg.js",15658],["10-gift.js",16553],["10-hearts.js",16612],["10-travel.js",16644],["10-flora.js",16729],["10-lawn.js",16881],["10-alpaca.js",17028],["03-barn.js",17325],["10-folk.js",17539],["10-town.js",17580],["10-serve.js",17690],["10-house.js",17967],["10-cave.js",18283],["10-arcade.js",18481],["10-crush.js",18702],["10-twofold.js",18906],["10-claw.js",19222],["10-booth.js",19407],["10-coop.js",19554],["10-egg.js",19995],["11-sfx.js",20107],["12-compost-chat.js",20396],["12-safety.js",20558],["12-pinboard.js",20652],["12-records.js",20731],["12-polish.js",20775],["12-likes.js",20963],["12-levels.js",21086],["12-juice.js",21211],["12-portal.js",21402],["12-first.js",21491],["13-loop.js",21610]],"gl":3,"b":24817};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7235],["07-world.js",7504],["07-worldmap.js",7891],["07-thought.js",8101],["07-thought2.js",8620],["07-voyage.js",8969],["07-group.js",9015],["08-garden.js",9190],["08-friendbook.js",9842],["08-ideas.js",10116],["09-cuelume.js",10205],["09-sound.js",12257],["10-play.js",12505],["10-fish.js",13017],["10-dogsheet.js",13422],["10-shiba.js",13424],["10-coins.js",13483],["10-potion.js",14308],["10-car.js",14580],["10-toys.js",14720],["10-zoo.js",14899],["10-whimsy.js",15321],["10-veg.js",15670],["10-gift.js",16565],["10-hearts.js",16625],["10-letter.js",16657],["10-travel.js",16729],["10-flora.js",16814],["10-lawn.js",16966],["10-alpaca.js",17113],["03-barn.js",17410],["10-folk.js",17624],["10-town.js",17665],["10-serve.js",17775],["10-house.js",18052],["10-cave.js",18368],["10-arcade.js",18566],["10-crush.js",18787],["10-twofold.js",18991],["10-claw.js",19307],["10-booth.js",19492],["10-coop.js",19639],["10-egg.js",20080],["11-sfx.js",20192],["12-compost-chat.js",20481],["12-safety.js",20643],["12-pinboard.js",20737],["12-records.js",20816],["12-polish.js",20860],["12-likes.js",21048],["12-levels.js",21171],["12-juice.js",21296],["12-portal.js",21487],["12-first.js",21576],["13-loop.js",21695]],"gl":3,"b":24917};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797338646',
+      release: 'garden@1797339283',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797338646'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797339283'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2298,6 +2298,21 @@ body.binOn #prompt{visibility:hidden}
 /* the garden's little lines ("+1 Lettuce", Sisi 15 Dec 2026: not the dark caps tag): a paper speech bubble with a tail */
 .ptag.vgsay{font-family:'Pixelify Sans',sans-serif;font-size:13px;line-height:15px;font-weight:600;color:var(--ink);background:#fffdf7;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(42,36,48,.3);padding:3px 7px 2px;margin-top:-6px}
 .ptag.vgsay::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;width:12px;height:6px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%206%203%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E") 0 0/12px 6px no-repeat}
+/* letters to friends (10-letter.js): lined paper, a sticker to send */
+.ltrw{background:#fffdf7;background-image:repeating-linear-gradient(#fffdf7 0 23px,#d9c4a3 23px 25px,#fffdf7 25px 27px);background-position:0 12px;padding:12px 14px 10px}
+.ltrw .ltrdear{font-size:17px;line-height:27px;font-weight:700}
+.ltrw textarea{display:block;width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;font-size:16px;line-height:27px;color:var(--ink);resize:none;padding:0;outline:none;min-height:135px}
+.ltrw textarea.need{animation:ltrShake .3s}
+@keyframes ltrShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ltrw .ltrsig{text-align:right;font-size:16px;line-height:27px}
+.ltrw.ltrdone{display:flex;flex-direction:column;align-items:center;background-image:none;padding:16px}
+.ltrw.ltrdone canvas.env2{width:114px;height:96px;image-rendering:pixelated}
+.ltrfoot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
+.ltrstk{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px;font:inherit;font-size:13px;line-height:16px;color:var(--ink);cursor:pointer;margin-left:auto}
+.ltrstk img{width:40px;height:40px;image-rendering:pixelated;transition:transform .12s}
+.ltrstk:hover img{transform:translateY(-3px)}
+.ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
+.ltrrep{margin:0;font-size:13px;order:-1}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -12692,6 +12707,7 @@ function renderFbPage(){
       iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
       iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
       acts.appendChild(iv);}
+    if(friend&&ltrCan(gd.id)){const lw=el('button','fbtn fpaper','✉ Write a letter');lw.type='button';lw.onclick=()=>{gardensM.classList.remove('show');fbPage=null;ltrWrite(gd.id);};acts.appendChild(lw);}   /* letters (10-letter.js) */
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
@@ -17805,14 +17821,14 @@ const ZOO_DRAW={
 const mailM=document.getElementById('mailM');
 let mailTab='l', mailOpenI=null, mailHost=null;
 function openMail(){
-  mailTab=visiting?'a':'l';mailOpenI=null;mailHost=null;try{Sfx.paper();}catch(e){}
+  mailTab=visiting?'a':'l';mailOpenI=null;mailHost=null;ltrTo=null;ltrSent=null;try{Sfx.paper();}catch(e){}
   if(visiting){const vid=String(visiting.id||'');if(window.__zoo&&/^[\w-]{1,64}$/.test(vid))window.__zoo.load(vid).then(d=>{mailHost=zooClean(d);if(mailM.classList.contains('show'))renderMail();}).catch(()=>{});}
   renderMail();mailM.classList.add('show');
 }
-function closeMail(){mailM.classList.remove('show');}
+function closeMail(){mailM.classList.remove('show');ltrTo=null;ltrSent=null;}
 document.getElementById('mailNo').onclick=closeMail;
 mailM.addEventListener('click',e=>{if(e.target===mailM)closeMail();});
-document.querySelectorAll('#mailTabs button').forEach(b=>b.onclick=()=>{mailTab=b.dataset.t;mailOpenI=null;renderMail();});
+document.querySelectorAll('#mailTabs button').forEach(b=>b.onclick=()=>{mailTab=b.dataset.t;mailOpenI=null;ltrTo=null;renderMail();});
 const zooNum=['no','a','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const zooCnt=(n,a)=>n===1?(a.an?'an ':'a ')+a.n.toLowerCase():(zooNum[n]||n)+' '+a.pl;
 const zooList=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
@@ -17828,6 +17844,7 @@ function zooWhen(s){   // "last night", "this morning", "on Tuesday evening"
 function mailDate(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const dd=Math.round((a-new Date(d).setHours(0,0,0,0))/864e5);
   return dd<=0?'Today':dd===1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function mailTitle(L){
+  if(L.k==='f'&&L.f==='letter')return 'From '+L.n;
   if(L.k==='f')return L.f==='gift'?L.n+' sent you '+(vegBy(L.veg)?'a '+vegBy(L.veg).n.toLowerCase():'a gift'):L.n+' watered your plants';
   if(L.k==='h')return 'Welcome to your mailbox';
   if(L.k==='w')return 'Your week in the garden';
@@ -17835,8 +17852,8 @@ function mailTitle(L){
   return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-  if(L.k==='f')return [];
-  if(L.k==='h')return ['Friends write here: when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
+  if(L.k==='f')return L.f==='letter'?[cleanText(L.txt)]:[];
+  if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
     if(x.top)P.push(x.top+' got the most care.');
@@ -17873,7 +17890,8 @@ function mailEnvCanvas(m,open){
     const sx=24,sy=by+3,SW=12,SH=12;R(sx,sy,SW,SH,pap);for(let k=0;k<SW;k+=2){R(sx+k,sy,1,1,sh);R(sx+k,sy+SH-1,1,1,sh);}for(let k=0;k<SH;k+=2){R(sx,sy+k,1,1,sh);R(sx+SW-1,sy+k,1,1,sh);}
     const bg=m.k==='f'?'#f4a7b9':m.k==='w'?'#9fc4ef':m.k==='h'?'#b8e0a8':'#a8e0da';R(sx+1,sy+1,SW-2,SH-2,bg);
     const ks=m.k==='v'?[...new Set((m.l||[]).map(e=>e[0]))]:[];
-    if(m.k==='f'&&m.f==='water'){R(sx+5,sy+2,2,1,'#4b9bd6');R(sx+4,sy+3,4,2,'#4b9bd6');R(sx+3,sy+5,6,3,'#4b9bd6');R(sx+4,sy+8,4,1,'#7a90c2');R(sx+4,sy+5,1,2,'#a8e0da');}
+    if(m.k==='f'&&m.f==='letter'){const H=(x,y,w)=>R(sx+x,sy+y,w,1,'#e8506c');H(2,3,3);H(6,3,3);H(1,4,9);H(1,5,9);H(2,6,7);H(3,7,5);H(4,8,3);H(5,9,1);R(sx+2,sy+4,2,1,'#fffdf7');R(sx+6,sy+6,2,1,'#e8506c');}
+    else if(m.k==='f'&&m.f==='water'){R(sx+5,sy+2,2,1,'#4b9bd6');R(sx+4,sy+3,4,2,'#4b9bd6');R(sx+3,sy+5,6,3,'#4b9bd6');R(sx+4,sy+8,4,1,'#7a90c2');R(sx+4,sy+5,1,2,'#a8e0da');}
     else if(m.k==='f'){R(sx+2,sy+4,8,6,'#c99b5c');R(sx+2,sy+4,8,1,'#eab892');R(sx+5,sy+4,2,6,'#d9483b');R(sx+2,sy+6,8,1,'#d9483b');R(sx+4,sy+2,1,2,'#d9483b');R(sx+7,sy+2,1,2,'#d9483b');}
     else if(m.k==='w'){const cx=sx+5,cy=sy+5;R(cx-1,cy-1,4,4,'#ffd23f');R(cx,cy-2,2,6,'#ffd23f');R(cx-2,cy,6,2,'#ffd23f');R(cx,cy,2,2,'#f2a03a');}
     else if(m.k==='h'||!ks.length||!zooA(ks[0])){R(sx+5,sy+4,1,5,'#2f7a3a');R(sx+3,sy+4,2,1,'#4f9e43');R(sx+2,sy+3,2,1,'#4f9e43');R(sx+6,sy+3,2,1,'#4f9e43');R(sx+7,sy+2,2,1,'#4f9e43');R(sx+3,sy+9,5,1,'#8a5a36');}
@@ -17891,6 +17909,8 @@ function animalCanvas(k,seen,w,h){
 function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e5;
   (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
   (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
+  const lold=Date.now()-60*864e5;
+  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,by:e.by});});
   return out;}
 let mailFrSeen=null;
 function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
@@ -17899,6 +17919,7 @@ function mailFrMark(m){const s=mailFrSet();if(s.has(m.i))return;s.add(m.i);try{l
 const mailAll=Z=>mailFriendL().concat(Z.m.filter(m=>m.k==='h')).sort((a,b)=>b.t-a.t);
 function renderMail(){
   const own=!visiting,Z=own?zooState():(mailHost||{a:{},m:[]}),body=document.getElementById('mailBody');body.innerHTML='';
+  if(ltrTo){ltrRender(body);return;}
   document.getElementById('mailT').textContent=own?'Mailbox':((visiting.data&&visiting.data.name)||'Friend')+'’s album';
   const tabs=document.getElementById('mailTabs');tabs.style.display=own?'':'none';
   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===mailTab));
@@ -17931,16 +17952,22 @@ function renderMail(){
       if(L.g){b.disabled=true;b.textContent=L.c+' coins taken';}
       else{b.textContent='Take '+L.c+' coins';b.onclick=()=>{if(L.g)return;L.g=1;zooSave();earnCoins(L.c);renderMail();};}
       v.appendChild(b);}
+    if(L.f==='letter'){v.classList.add('ltrv');const ft=document.createElement('div');ft.className='ltrfoot';
+      if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
+      const rp=document.createElement('button');rp.type='button';rp.className='mlback ltrrep';rp.textContent='Report';
+      rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.txt,g:'letter'});};ft.appendChild(rp);v.appendChild(ft);}
     const back=document.createElement('button');back.type='button';back.className='mlback';back.textContent='All letters';back.onclick=()=>{mailOpenI=null;renderMail();};
     body.append(v,back);return;
   }
   const list=document.createElement('div');list.className='mltl';
-  if(!mailAll(Z).length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
+  if(!SOLO&&myId&&window.__letter&&ltrFriends().length){const w=document.createElement('button');w.type='button';w.className='mlt mlw';w.setAttribute('aria-label','Write');const wt=document.createElement('span');wt.className='mt';wt.textContent='Write';w.append(ltrPadCanvas(),wt);w.onclick=()=>ltrWrite('');list.appendChild(w);}
+  if(!mailAll(Z).length&&!list.children.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   mailAll(Z).forEach(m=>{const b=document.createElement('button');b.type='button';const nw=m.k==='f'?!mailFrRead(m):!m.r;b.className='mlt'+(nw?' new':'');
     const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='f'?m.n:mailTitle(m);
     const dd=document.createElement('span');dd.className='md';dd.textContent=mailDate(m.t);
     b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(nw?', new':''));
     b.append(mailEnvCanvas(m,!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
+  if(!mailAll(Z).length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);}
   body.appendChild(list);
 }
 
@@ -19220,6 +19247,7 @@ function giftOpen(){
   giftCard.textContent='';const b=vgMine().b,sent=giftSentToday();
   if(sent){const r=giftMine();const c=vegSticker(r.k,2);giftCard.appendChild(giftCell('Sent',c,()=>giftClose()));}
   else VEG.filter(v=>b[v.k]>0).forEach(v=>giftCard.appendChild(giftCell(v.n,vegSticker(v.k,2),()=>giftSend(v.k))));
+  if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));}
   const a=document.createElement('img');a.alt='';a.src=hudSticker(GIFT_ALBUM);giftCard.appendChild(giftCell('Album',a,()=>{giftClose();openMail();}));
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
@@ -19257,7 +19285,7 @@ window.__giftDbg=()=>({pend:giftPend.map(r=>({by:r.by,k:r.k})),sent:visiting?gif
    plants 1, a gift in their mailbox 3, petting their alpaca 1, a wave, hug or kiss 1; at most 6 a day per friend. Your points
    and theirs for you add up to the hearts you share (0 to 5), shown as pixel hearts on the card when you tap them and on
    their page in the friend book. Each new heart: hearts burst out of you and 10 coins per heart. Not in the portal build. */
-const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1};
+const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1,letter:2};
 let hrtMe=null,hrtSaveT=null;const hrtThem={};
 const hrtDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function hrtMine(){if(!hrtMe){hrtMe={p:{},r:{},d:{}};if(!SOLO&&myId&&window.__hearts)window.__hearts.load().then(d=>{if(!d)return;
@@ -19284,6 +19312,78 @@ function hrtRow(n,k){const c=document.createElement('canvas'),W=8,H=7;c.width=W*
       x.fillStyle=on?(y===1&&j===1?'#f4a7b9':y>=3&&j>=4?'#e8506c':'#e8506c'):(y>=3&&j>=4?'#d9c4a3':'#f6ead2');x.fillRect(i*W+j,y,1,1);}));}
   c.style.width=c.width*k+'px';c.style.height=c.height*k+'px';c.className='hrtrow';c.setAttribute('role','img');c.setAttribute('aria-label',n+(n===1?' heart':' hearts'));return pxCanvas(c);}
 window.__hearts_t=fid=>({mine:hrtMine().p[fid]||0,lv:hrtLevel(fid),r:hrtMine().r[fid]||0});   /* the tests */
+/* ================= letters to friends (Sisi, 15 Dec 2026: "man sollte Freunden Briefe schreiben können und die kommen
+   dann in deren Briefkasten an") =================
+   A signed-in friend writes a short letter (200 characters) from your mailbox ("Write"), from their mailbox when visiting,
+   from their page in the friend book, or as a reply. It goes only into the writer's own row gardens/<you>/x/ltr-<friend>
+   (bridge __letter; the last 5 letters, at most 3 a day per friend). The friend's game reads those rows and puts each letter
+   in the mailbox (10-zoo.js mailFriendL). Only friends, never blocked people; a letter can be reported. Not in the portal build.
+   Public rows: like the pinboard, a letter is not secret. */
+const LTR_MAX=200,LTR_DAY=3,LTR_PTS=2;
+let ltrAll=[],ltrAt=0,ltrTo=null,ltrSent=null;const ltrMineRow={};
+const ltrCan=id=>!SOLO&&!!window.__letter&&hrtIsFriend(id)&&!isBlocked(id);
+const ltrFriends=()=>((home&&home.fr)||[]).filter(ltrCan).map(id=>({id,n:nameOf(id)})).sort((a,b)=>a.n.localeCompare(b.n));
+function ltrMine(id){if(!ltrMineRow[id]){const r=ltrMineRow[id]={n:'',l:[]};
+    window.__letter.mine(id).then(d=>{if(!d)return;const at=new Set(r.l.map(e=>e.at));d.l.forEach(e=>{if(!at.has(e.at))r.l.push(e);});r.l.sort((a,b)=>a.at-b.at);}).catch(()=>{});}
+  return ltrMineRow[id];}
+function ltrToday(id){const d0=new Date();d0.setHours(0,0,0,0);return ltrMine(id).l.filter(e=>e.at>=+d0).length;}
+/* open the mailbox on the writing paper: id = a friend, or '' for "who to?" */
+function ltrWrite(id){if(id&&!ltrCan(id))return;if(!mailM.classList.contains('show'))openMail();
+  ltrTo=id?{id,n:nameOf(id)}:{id:''};ltrSent=null;mailOpenI=null;if(id)ltrMine(id);renderMail();
+  if(id)setTimeout(()=>{const ta=document.getElementById('ltrTxt');if(ta&&!ta.disabled&&!matchMedia('(pointer:coarse)').matches)ta.focus();},50);}
+/* the envelope with a heart: the "Write" sticker and the stamp of a letter */
+const LTR_STK=P=>{P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#d9c4a3');for(let i=0;i<6;i++){P(1+i,4+i,1,1,'#d9c4a3');P(14-i,4+i,1,1,'#d9c4a3');}
+  P(6,8,2,1,'#e8506c');P(9,8,2,1,'#e8506c');P(6,9,5,1,'#e8506c');P(7,10,3,1,'#e8506c');P(8,11,1,1,'#e8506c');P(6,8,1,1,'#f4a7b9');};
+/* the "Write" tile in the mailbox: a sheet of paper and a pencil, as big as the envelopes (38 x 32, 2 screen px per pixel) */
+function ltrPadCanvas(){const c=document.createElement('canvas');c.width=38;c.height=32;const keep=X;X=c.getContext('2d');
+  try{const ink='#2a2430';R(8,3,20,27,ink);R(9,4,18,25,'#fffdf7');for(let y=9;y<27;y+=4)R(11,y,14,1,'#d9c4a3');R(11,6,7,1,'#e8506c');
+    for(let i=0;i<11;i++){const x=31-i,y=7+i;R(x-1,y-1,4,4,ink);}
+    for(let i=0;i<11;i++){const x=31-i,y=7+i;R(x,y,2,2,i<2?'#f4a7b9':i<3?'#d9c4a3':'#ffd23f');if(i>=3)R(x+1,y,1,1,'#f2a03a');}
+    R(19,19,2,2,'#eab892');R(18,20,2,2,'#eab892');R(17,21,2,1,ink);R(17,22,1,1,ink);}finally{X=keep;}
+  pxCanvas(c);c.className='env2';return c;}
+function ltrStk(word,on,cls){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
+  const i=document.createElement('img');i.alt='';i.src=hudSticker(LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
+function ltrRender(body){
+  document.getElementById('mailTabs').style.display='none';
+  const back=()=>{const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent=visiting?'Album':'All letters';
+    b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
+  if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
+    document.getElementById('mailT').textContent='Write to';
+    const fr=ltrFriends(),list=document.createElement('div');list.className='mltl';
+    if(!fr.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No friends yet.';body.append(p,back());return;}
+    fr.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='mlt';b.setAttribute('aria-label','Write to '+f.n);
+      const tt=document.createElement('span');tt.className='mt';tt.textContent=f.n;b.append(mailEnvCanvas({k:'f',f:'letter'},false),tt);
+      b.onclick=()=>ltrWrite(f.id);list.appendChild(b);});
+    body.append(list,back());return;}
+  document.getElementById('mailT').textContent='To '+ltrTo.n;
+  const v=document.createElement('div');v.className='mlv ltrw';
+  if(ltrSent){v.classList.add('ltrdone');v.append(mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
+  const h=document.createElement('div');h.className='ltrdear';h.textContent='Dear '+ltrTo.n+',';
+  const ta=document.createElement('textarea');ta.id='ltrTxt';ta.maxLength=LTR_MAX;ta.rows=5;ta.setAttribute('aria-label','Your letter');
+  const full=ltrToday(ltrTo.id)>=LTR_DAY;ta.disabled=full;ta.placeholder=full?'Three letters today. More tomorrow.':'';
+  const sig=document.createElement('div');sig.className='ltrsig';sig.textContent=((me()&&me().name)||'');
+  v.append(h,ta,sig);const foot=document.createElement('div');foot.className='ltrfoot';
+  if(!full)foot.appendChild(ltrStk('Send',()=>ltrSend(ta)));
+  body.append(v,foot,back());}
+let ltrBusy=0;
+async function ltrSend(ta){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.now()-ltrBusy<3000)return;
+  const t=cleanText(ta.value.replace(/\s+/g,' ').trim().slice(0,LTR_MAX));
+  if(!t){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');ta.focus();return;}
+  if(ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
+  const r=ltrMine(to.id),e={t,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
+  const ok=await window.__letter.save(to.id,o);ltrBusy=0;
+  if(!ok){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');return;}
+  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
+  if(ltrTo===to){ltrSent=e;renderMail();}}
+/* at home: look for letters now and then */
+function ltrLook(){
+  if(SOLO||visiting||!myId||!window.__letter||scene!=='garden')return;
+  const now=performance.now();if(ltrAt&&now-ltrAt<60000)return;ltrAt=now;
+  window.__letter.list(myId).then(rows=>{if(visiting)return;const fr=(home&&home.fr)||[],out=[];
+    rows.forEach(r=>{if(fr.includes(r.by)&&!isBlocked(r.by))r.l.forEach(e=>out.push({by:r.by,n:r.n,t:e.t,at:e.at}));});
+    ltrAll=out;if(mailM.classList.contains('show')&&!ltrTo&&mailOpenI==null)renderMail();}).catch(()=>{});}
+window.__ltrWrite=id=>ltrWrite(id||'');
+window.__ltrDbg=()=>({all:ltrAll.map(e=>({by:e.by,t:e.t})),to:ltrTo&&ltrTo.id,sent:!!ltrSent});   /* the tests */
 // Camera and travel belong to the outdoor map, independently of walking.
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;   /* the weathervane's tip; room down to below where you stand */
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
@@ -24476,7 +24576,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
-  fwFold();giftLook();floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
+  fwFold();giftLook();ltrLook();floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));
   digItems(t).forEach(o=>list.push(o));   /* the shovel's dig spot (03-barn.js) */   // the wild patches (10-lawn.js)
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
@@ -24812,7 +24912,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797338646"></script>
+<script src="config.js?v=1797339283"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24980,7 +25080,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 13:44';
+  const BUILD = '15.12. 13:54';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25729,6 +25829,28 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
+     gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
+  const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
+    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => ({ t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) })).filter(e => e.t && e.at) }; };
+  window.__letter = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ltr-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && d.l.length ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/ltr-' + host); return d.exists ? ltrDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
   /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
      A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
      visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).
@@ -25964,7 +26086,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:54';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

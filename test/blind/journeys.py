@@ -849,7 +849,7 @@ def visitors(pw, chk, device):
         chk("after two days away: no animal letters", all(m["k"] == "h" for m in Z()["m"]), str(Z()["m"])[:200])
         c.point(*pg.evaluate("()=>window.__mailSpot()"))
         opened = wait_seen(pg, pg.locator("#mailM .mlt").first, 4000)
-        chk("tap the mailbox: only the welcome letter", opened and pg.locator("#mailM .mlt").count() == 1)
+        chk("tap the mailbox: only the welcome letter", opened and pg.locator("#mailM .mlt:not(.mlw)").count() == 1)
         if not opened: return
         c.press(pg.get_by_role("button", name="Album"))
         cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
@@ -1563,13 +1563,13 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Album"], str(g))
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Album"], str(g))
         c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
         chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
         chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Album"], str(G(pg)))
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Album"], str(G(pg)))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1584,6 +1584,49 @@ def friend_gift(pw, chk, device):
         pg.wait_for_timeout(1500)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         chk("the mailbox keeps a letter from André", seen(pg.locator("#mailM .mlt", has_text="André")))
+    finally:
+        c.close()
+
+
+# --- letters to friends (Sisi, 15 Dec 2026: "Freunden Briefe schreiben, die kommen in deren Briefkasten an") ---
+def friend_letter(pw, chk, device):
+    import json
+    now = int(time.time() * 1000)
+    def ctx(keys):
+        c = Ctx(pw, device)
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        return c
+    L = lambda pg: pg.evaluate("()=>window.__ltrDbg()")
+    # visiting André: his mailbox has a Letter sticker; the letter goes only into her own row
+    c = ctx({}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("friend's mailbox: a Letter sticker", seen(pg.locator("#giftCard .amc[aria-label=Letter]")))
+        c.press(pg.locator("#giftCard .amc[aria-label=Letter]")); pg.wait_for_timeout(800)
+        chk("the writing paper opens, to André", seen(pg.locator("#ltrTxt")) and "André" in pg.locator("#mailT").inner_text())
+        pg.fill("#ltrTxt", "See you at the jetty!")
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
+        chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
+        chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
+    finally:
+        c.close()
+    # at home: André's letter is in the mailbox; open it, reply from there
+    c = ctx({"gardens/uid-andre/x/ltr-%s" % SISI: {"n": "André", "l": [{"t": "Come fishing tonight?", "at": now - 60000}]}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
+        chk("home: André's letter is found", wait_text_fn(pg, lambda: len(L(pg)["all"]) == 1, 6000), str(L(pg)))
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("the mailbox shows a Write tile and André's letter", seen(pg.locator("#mailM .mlw")) and seen(pg.locator("#mailM .mlt.new", has_text="André")))
+        c.press(pg.locator("#mailM .mlt", has_text="André").first); pg.wait_for_timeout(600)
+        chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Reply]")); pg.wait_for_timeout(600)
+        chk("Reply opens the paper to André", L(pg)["to"] == "uid-andre" and seen(pg.locator("#ltrTxt")))
     finally:
         c.close()
 
@@ -1679,6 +1722,8 @@ JOURNEYS = [
     ("P likes", likes, PHONE),
     ("D friend gift", friend_gift, DESKTOP),
     ("P friend gift", friend_gift, PHONE),
+    ("D friend letter", friend_letter, DESKTOP),
+    ("P friend letter", friend_letter, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
     ("P friend hearts", friend_hearts, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
