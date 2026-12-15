@@ -2229,6 +2229,26 @@ body.binOn #prompt{visibility:hidden}
 .ltrstk:hover img{transform:translateY(-3px)}
 .ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ltrrep{margin:0;font-size:13px;order:-1}
+/* a picture for a friend (10-letter.js) */
+.ltrw.ltrd{background-image:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas.ltrpic{display:block;width:min(264px,100%);aspect-ratio:1;height:auto;image-rendering:pixelated;border:2px solid var(--ink);background:#fffdf7;margin:10px auto 0}
+canvas.ltrpad{touch-action:none;cursor:crosshair;margin:0}
+canvas.ltrpad.need{animation:ltrShake .3s}
+.ltrsws{display:grid;grid-template-columns:repeat(6,28px);gap:6px;justify-content:center}
+.ltrsw{width:28px;height:28px;border:2px solid var(--ink);padding:0;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ltrsw.on{transform:translate(2px,2px);box-shadow:none;outline:2px solid var(--ink);outline-offset:2px}
+/* a voucher for real life (10-letter.js) */
+.ltrvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;margin-top:14px}
+.ltrvg .ltrstk{margin:0}.ltrvg .ltrstk img{width:48px;height:48px}
+.ltrw.ltrvw{background-image:none;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.ltrcp{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff6d6;border:2px dashed #f2a03a;padding:14px 10px 12px;margin-top:10px}
+.ltrw .ltrcp{margin-top:0}
+.ltrcp img{width:64px;height:64px;image-rendering:pixelated}
+.ltrcp .ltrcph{font-size:18px;line-height:22px;font-weight:700}
+.ltrcp .ltrcpf{font-size:14px;line-height:18px;color:#6d6472}
+.ltrcp .ltrcpn{font-size:15px;line-height:20px;margin-top:4px;text-align:center;overflow-wrap:anywhere}
+#ltrNote{font:inherit;font-size:16px;border:0;border-bottom:2px solid #e6d0a8;background:transparent;padding:4px 2px;color:var(--ink);outline:none}
+.ltryes{font-size:14px;color:#4f9e43;font-weight:700;margin-left:auto}
 /* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
