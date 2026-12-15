@@ -2076,19 +2076,19 @@ button.bnup .bnlvw{margin-right:6px}
    right, one row of stickers (no boxes) under both, every edge on one grid ---- */
 #alpM .alpp{--cut:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
   --out:2px 0 0 #2a2430,-2px 0 0 #2a2430,0 2px 0 #2a2430,0 -2px 0 #2a2430,2px 2px 0 #2a2430,-2px -2px 0 #2a2430,2px -2px 0 #2a2430,-2px 2px 0 #2a2430;
-  position:relative;width:340px;max-width:100%;background:#2a2430;padding:34px 20px 14px;clip-path:var(--cut)}
+  position:relative;width:350px;max-width:100%;background:#2a2430;padding:34px 20px 14px;clip-path:var(--cut)}
 #alpM .alpp::before{content:"";position:absolute;inset:3px;background:#fffdf7;clip-path:var(--cut)}
 #alpM .alpp::after{content:"";position:absolute;inset:6px;background:#8fa0d6;clip-path:var(--cut)}
 #alpM .alpp>*{position:relative;z-index:1}
 #alpM .alpp>.mx{position:absolute;top:8px;right:10px;float:none;margin:0;width:24px;height:24px;background:none;border:0;box-shadow:none;font-size:24px;line-height:24px;color:#fffdf7;text-shadow:var(--out);z-index:2}
 #alpM .alpp>.mx:hover{background:none;color:#fde4d0}
-.alptop{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start}
+.alptop{display:grid;grid-template-columns:141px 1fr;gap:14px;align-items:start}
 .alpwho{display:flex;flex-direction:column;align-items:center;gap:6px}
-.alptile{width:132px;height:132px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#a8e0da;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #fffdf7}
-.alppic{position:relative;width:120px;height:120px;margin-bottom:3px}
-.alppic canvas{display:block;width:120px;height:120px;image-rendering:pixelated}
+.alptile{width:141px;height:153px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#a8e0da;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #fffdf7}
+.alppic{position:relative;width:129px;height:141px}
+.alppic canvas{display:block;width:129px;height:141px;image-rendering:pixelated}
 #alpN{display:block;font-family:Silkscreen,monospace;font-size:18px;line-height:20px;letter-spacing:1px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap}
-.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:8px;align-items:center;align-content:space-between;height:158px}
+.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:8px;align-items:center;align-content:space-between;height:179px}
 .alprow{display:contents}
 .alpbars>b{font-size:15px;line-height:18px;text-align:left;color:#fffdf7;text-shadow:var(--out)}
 .alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:16px;background:#2a2430}
