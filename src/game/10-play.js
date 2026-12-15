@@ -208,9 +208,13 @@ function drawAlpaca(x,y,dir,frame,t,tuck){
   [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});}
   R(x-9,y-15,18,9,C);R(x-8,y-16,16,1,C);R(x-10,y-13,1,5,C);R(x+9,y-13,1,5,C);R(x-8,y-6,16,1,Cs);
   R(x-7,y-16,3,1,Cl);R(x+2,y-16,4,1,Cl);R(x-dir*10-1,y-14,2,3,Cl);
-  const nx=x+dir*7;R(nx-2,y-23,4,10,C);R(nx-2,y-17,4,1,Cs);
-  const hx=x+dir*8;R(hx-3,y-28,6,6,C);R(hx-2,y-29,4,1,Cl);R(hx-3,y-31,1,3,C);R(hx+2,y-31,1,3,C);
-  R(dir>0?hx+2:hx-5,y-25,4,3,Cl);R(dir>0?hx+5:hx-5,y-25,1,1,O);R(hx+dir,y-26,1,1,O);R(dir>0?hx+3:hx-4,y-23,2,1,'#e9a0a8');
+  const hd=tuck?4:0;   /* asleep: the neck bows and the head rests lower, eyes shut (Sisi, 15 Dec 2026: cuter when it sleeps) */
+  const nx=x+dir*7;R(nx-2,y-23+hd,4,10-hd,C);R(nx-2,y-17+hd,4,1,Cs);
+  const hx=x+dir*8+(tuck?dir:0),hy=y+hd;R(hx-3,hy-28,6,6,C);R(hx-2,hy-29,4,1,Cl);
+  if(tuck){R(hx-3-dir,hy-30,1,2,C);R(hx+2-dir,hy-30,1,2,C);}else{R(hx-3,y-31,1,3,C);R(hx+2,y-31,1,3,C);}
+  R(dir>0?hx+2:hx-5,hy-25,4,3,Cl);R(dir>0?hx+5:hx-5,hy-25,1,1,O);
+  if(tuck){const cx=hx+(dir>0?1:0);R(cx-2,hy-26,1,1,O);R(cx-1,hy-25,2,1,O);R(cx+1,hy-26,1,1,O);R(dir>0?hx-1:hx+1,hy-23,2,1,'#f4a7b9');}else R(hx+dir,y-26,1,1,O);
+  R(dir>0?hx+3:hx-4,hy-23,2,1,'#e9a0a8');
   R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');
 }
 function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){

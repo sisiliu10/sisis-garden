@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~14:50, Mochi sleeps cuter (alpaca thread)
+- Sisi: "wenn der schläft bitte etwas cuter" and "Strich als verschlossenes Auge hässlich". When lying down, `drawAlpaca` now bows the neck, lowers the head, folds the ears and adds a pink cheek. Closed eyes are a 4-pixel curve instead of a straight line, in the garden and on the screen; a happy eye is the same curve upside down.
+
 ## 15 Dec 2026 ~14:35, Mochi on its screen = the garden alpaca (alpaca thread)
 - Sisi said "Lama sollte süßer aussehen" and "gerade ugly". She turned down a round smooth Mochi and a cute pixel version ("Neee"), then said "sollte aussehen wie Lama im Garten" and "kein Stilwechsel". The screen now draws `drawAlpaca` from 10-play.js on a 32 x 35 canvas at 8 CSS px per pixel. It lies down (tuck) while napping, eyes shut or happy become a short line, and an open mouth is an ink pixel. Food, crumbs, hearts, wish bubble and z were moved to the new head. The 65 x 71 portrait data stays unused in the file.
 

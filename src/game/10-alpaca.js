@@ -35,8 +35,9 @@ const ALP_GW=32,ALP_GH=35,ALP_GX=18,ALP_GY=33;
 function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_GW;c.height=ALP_GH;alpPicDraw(c,mood,face);return c;}
 function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const keep=X;X=x;
   try{const nap=alpNapping(alpHere());drawAlpaca(ALP_GX,ALP_GY,-1,0,0,nap);
-    face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?5:0),hx=ALP_GX-8,ex=hx-1,ey=y-26;
-    if(eyes!=='open'){R(ex,ey,1,1,'#f4ecdc');R(ex-1,ey+(eyes==='happy'?0:1),2,1,'#2a2430');}
+    face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?9:0),hx=ALP_GX-8-(nap?1:0),ex=hx-1,ey=y-26;
+    if(eyes!=='open'&&!nap){const k='#2a2430',ux=hx-1;R(ux,ey,1,1,'#f4ecdc');   /* a curved eye: happy is a little arch, shut a little smile */
+      if(eyes==='happy'){R(ux-1,ey,1,1,k);R(ux,ey-1,2,1,k);R(ux+2,ey,1,1,k);}else{R(ux-1,ey,1,1,k);R(ux,ey+1,2,1,k);R(ux+2,ey,1,1,k);}}
     if(face.mouth)R(hx-5,y-23,1,1,'#2a2430');}
   finally{X=keep;}}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
@@ -118,8 +119,7 @@ function alpLow(st){let lo=null,v=3;ALP_NEEDS.forEach(([k])=>{const s=alpSegs(st
 function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
   drawAlpaca(alp.x,alp.y,alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap);
   const x=Math.round(alp.x),y=Math.round(alp.y);
-  if(nap){const ex=x+alp.dir*8+alp.dir,ey=y+5-26;R(ex,ey,1,1,'#f4ecdc');R(alp.dir>0?ex-1:ex,ey,2,1,'#2a2430');   /* eyes shut */
-    alpBubble(x,y,t,'z');return;}
+  if(nap){alpBubble(x,y+4,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
   if(visiting||alp.moving)return;const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
 /* the same little white bubble as the game's prompts: ink outline, a tail, a 7-pixel picture */
 function alpBubble(x,y,t,k){if(k==='z'){alpZs(R,x+alp.dir*6,y-30,t,1,'#2a2430');return;}const art=ALP_BUB[k],bx=x+alp.dir*8-5,by=y-46+(Math.floor(t*2)%2);
