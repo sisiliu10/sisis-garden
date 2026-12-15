@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7896],["07-thought.js",8106],["07-thought2.js",8625],["07-voyage.js",8974],["07-group.js",9020],["08-garden.js",9195],["08-friendbook.js",9845],["08-ideas.js",10118],["09-cuelume.js",10207],["09-sound.js",12259],["10-play.js",12507],["10-fish.js",13019],["10-dogsheet.js",13424],["10-shiba.js",13426],["10-coins.js",13485],["10-potion.js",14181],["10-car.js",14453],["10-toys.js",14593],["10-zoo.js",14772],["10-whimsy.js",15169],["10-veg.js",15518],["10-gift.js",16399],["10-hearts.js",16457],["10-travel.js",16489],["10-flora.js",16569],["10-lawn.js",16721],["10-alpaca.js",16868],["03-barn.js",17093],["10-folk.js",17302],["10-town.js",17343],["10-serve.js",17453],["10-house.js",17685],["10-cave.js",18001],["10-arcade.js",18199],["10-crush.js",18420],["10-twofold.js",18624],["10-claw.js",18940],["10-booth.js",19125],["10-coop.js",19272],["10-egg.js",19713],["11-sfx.js",19825],["12-compost-chat.js",20114],["12-safety.js",20276],["12-pinboard.js",20370],["12-records.js",20449],["12-polish.js",20493],["12-likes.js",20681],["12-levels.js",20804],["12-juice.js",20913],["12-portal.js",21104],["12-first.js",21193],["13-loop.js",21311]],"gl":3,"b":24474};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7897],["07-thought.js",8107],["07-thought2.js",8626],["07-voyage.js",8975],["07-group.js",9021],["08-garden.js",9196],["08-friendbook.js",9846],["08-ideas.js",10119],["09-cuelume.js",10208],["09-sound.js",12260],["10-play.js",12508],["10-fish.js",13020],["10-dogsheet.js",13425],["10-shiba.js",13427],["10-coins.js",13486],["10-potion.js",14182],["10-car.js",14454],["10-toys.js",14594],["10-zoo.js",14773],["10-whimsy.js",15170],["10-veg.js",15519],["10-gift.js",16403],["10-hearts.js",16461],["10-travel.js",16493],["10-flora.js",16573],["10-lawn.js",16725],["10-alpaca.js",16872],["03-barn.js",17097],["10-folk.js",17306],["10-town.js",17347],["10-serve.js",17457],["10-house.js",17689],["10-cave.js",18005],["10-arcade.js",18203],["10-crush.js",18424],["10-twofold.js",18628],["10-claw.js",18944],["10-booth.js",19129],["10-coop.js",19276],["10-egg.js",19717],["11-sfx.js",19829],["12-compost-chat.js",20118],["12-safety.js",20280],["12-pinboard.js",20374],["12-records.js",20453],["12-polish.js",20497],["12-likes.js",20685],["12-levels.js",20808],["12-juice.js",20928],["12-portal.js",21119],["12-first.js",21208],["13-loop.js",21326]],"gl":3,"b":24500};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797329078',
+      release: 'garden@1797329946',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797329078'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797329946'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2153,7 +2153,6 @@ button.bnup .bnlvw{margin-right:6px}
 .lvgb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;box-shadow:none;padding:0;font:inherit;color:var(--ink);cursor:pointer}
 .lvgb b{font-size:13px;line-height:15px;color:#fffdf7;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,2px 2px 0 #2a2430}
 .lvgb:active canvas{transform:translateY(2px)}
-#lvl.lvlp::before{content:'';display:inline-block;width:18px;height:18px;margin-right:3px;vertical-align:middle;background:var(--star) center/contain no-repeat;image-rendering:pixelated}
 .lvbadge{width:29px;height:29px;vertical-align:middle;margin-left:6px}
 
 /* tap a friend: stickers, one word each (10-play.js) */
@@ -2254,6 +2253,18 @@ body.binOn #prompt{visibility:hidden}
 #bLike::after{content:attr(data-n);position:absolute;left:-8px;right:-8px;top:calc(100% - 4px);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600;color:#fffdf7;text-shadow:var(--out,0 1px 0 #2a2430,1px 0 0 #2a2430,-1px 0 0 #2a2430,0 -1px 0 #2a2430)}
 #bLike.pop{animation:lkpop .32s steps(4)}
 @keyframes lkpop{0%{transform:scale(1)}35%{transform:scale(1.25,.85)}70%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
+/* the level, top left and big (Sisi, 15 Dec 2026) */
+#lvl.lvlp{position:fixed;left:10px;top:10px;z-index:6;display:flex;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:0;font:inherit;cursor:pointer;color:#fffdf7}
+#lvl .lvstar{width:42px;height:40px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.35))}
+#lvl .lvc{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#lvl .lvn{font-size:14px;line-height:14px;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,-1px -1px 0 #2a2430,1px -1px 0 #2a2430,-1px 1px 0 #2a2430,2px 2px 0 #2a2430}
+#lvl .lvb{display:block;width:58px;height:8px;background:#fffdf7;box-shadow:0 0 0 2px #2a2430,3px 3px 0 2px rgba(42,36,48,.35)}
+#lvl .lvb i{display:block;height:100%;background:#8fd17c;box-shadow:inset 0 -2px 0 #4f9e43}
+#lvl:active .lvstar{transform:translateY(2px)}
+.ptag[data-lv]::before{content:attr(data-lv);display:inline-block;color:#ffd23f;padding-left:15px;margin-right:4px;background:var(--lvstar) left center/13px 13px no-repeat;image-rendering:pixelated}
+#lvl .lvsw{position:relative;display:block;width:42px;height:40px}
+#lvl .lvsn{position:absolute;left:0;right:0;top:13px;text-align:center;font-size:16px;line-height:16px;color:#fffdf7;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,-1px -1px 0 #2a2430,1px -1px 0 #2a2430,-1px 1px 0 #2a2430}
+@media (min-width:561px){#lvl.lvlp{top:48px;left:12px}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -9829,6 +9840,7 @@ function placeTags(list,toScreen){
   list.forEach(p=>{keep.add(p.id);let el=tagBox.querySelector(`[data-p="${p.id}"]`);
     if(!el){el=document.createElement('div');el.className=String(p.id).startsWith('res-')?'ptag rtag':'ptag';el.dataset.p=p.id;tagBox.appendChild(el);}
     if(el.textContent!==p.name){el.textContent=p.name;el._w=0;}
+    {const lv=p.lv>=2?String(p.lv):'';if((el.dataset.lv||'')!==lv){if(lv)el.dataset.lv=lv;else delete el.dataset.lv;el._w=0;}}   /* their level as a gold star (12-levels.js) */
     if(!el._w){el._w=el.offsetWidth/2+4;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     const [sx,sy]=toScreen(p.x,p.y-29-potLift(p.pt)); el.style.left=Math.round(clamp(sx,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px'; el.style.top=Math.round(sy-el._oh)+'px';});
   [...tagBox.children].forEach(el=>{if(!keep.has(el.dataset.p))el.remove();});
@@ -18797,11 +18809,14 @@ const vgOpen=v=>!v.lv||vgLevel()>=v.lv;
 const vgNextSeed=()=>VEG.find(v=>v.lv===vgLevel()+1);
 /* the garden level in the HUD, always there (Sisi, 14 Dec 2026): after the coins, outlined text like them, "Lv 1" and a
    tiny bar; your own level also while visiting. Tapping it opens the level card. */
-const vgLvChip=(()=>{const c=document.getElementById('coins');if(!c)return null;const b=document.createElement('button');b.type='button';b.id='lvl';b.className='coinp lvlp';
-  const t=document.createElement('span');t.className='lvn';const bar=document.createElement('span');bar.className='lvb';bar.appendChild(document.createElement('i'));
-  b.append(t,bar);c.after(b);b.onclick=()=>openVegLevel();return b;})();
+/* Sisi, 15 Dec 2026: "more visible, nicht nur unten ganz klein": the level is a big gold star with the number in it, top
+   left, the word and a bar beside it (lvStarPaint in 12-levels.js draws the star). Tap it for the level card. */
+const vgLvChip=(()=>{if(!document.getElementById('coins'))return null;const b=document.createElement('button');b.type='button';b.id='lvl';b.className='lvlp';
+  const sw=document.createElement('span');sw.className='lvsw';const st=document.createElement('canvas');st.className='lvstar';st.width=21;st.height=20;const sn=document.createElement('span');sn.className='lvsn';sw.append(st,sn);
+  const col=document.createElement('span');col.className='lvc';const t=document.createElement('span');t.className='lvn';const bar=document.createElement('span');bar.className='lvb';bar.appendChild(document.createElement('i'));
+  col.append(t,bar);b.append(sw,col);document.body.appendChild(b);b.onclick=()=>openVegLevel();return b;})();
 function vgLvMine(){const x=vgMine().x||0,l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
-function paintVgLv(){if(!vgLvChip)return;const L=vgLvMine();vgLvChip.firstChild.textContent='Level '+L.l;vgLvChip.lastChild.firstChild.style.width=Math.round(L.f*100)+'%';
+function paintVgLv(){if(!vgLvChip)return;const L=vgLvMine();vgLvChip.querySelector('.lvn').textContent='Level';vgLvChip.querySelector('.lvb i').style.width=Math.round(L.f*100)+'%';if(vgLvChip._l!==L.l){vgLvChip._l=L.l;try{lvStarPaint(vgLvChip.querySelector('.lvstar'),L.l);}catch(e){}}
   vgLvChip.setAttribute('aria-label','Garden level '+L.l+(L.b>L.a?', '+(L.x-L.a)+' of '+(L.b-L.a)+' to the next level':''));}
 setInterval(paintVgLv,1000);setTimeout(paintVgLv,300);
 /* the level card: the level and its bar, how to grow, and the next seed as a grey sticker */
@@ -23496,9 +23511,20 @@ function lvGestItems(t,L){if(lvGest){const e=(performance.now()-lvGest.t0)/1000,
   livePeers().filter(p=>p.scene==='garden'&&p.gs).forEach(p=>{const x=Math.round(p.x),y=Math.round(p.y);L.push({y:9999.5,d:()=>lvGestDraw(x,y,p.gs,t)});});}
 setInterval(lvGestTick,50);
 
-/* ---------- the level chip in the HUD gets a little star (like the target look Sisi showed) ---------- */
+/* ---------- the level star, top left (Sisi, 15 Dec 2026: "more visible"): a gold star with the number in it ---------- */
+const LV_BIG=['..........X..........','.........XYX.........','........XYYYX........','........XYYYX........','.......XYYYYYX.......',
+  'XXXXXXXXYYYYYXXXXXXXX','XYYYYYYYYYYYYYYYYYYYX','.XYYYYYYYYYYYYYYYYYX.','..XYYYYYYYYYYYYYYYX..','...XYYYYYYYYYYYYYX...',
+  '....XYYYYYYYYYYYX....','....XYYYYYYYYYYYX....','...XYYYYYYYYYYYYYX...','...XYYYYYXXXYYYYYX...','..XYYYYYX...XYYYYYX..',
+  '..XYYYXX.....XXYYYX..','.XYYXX.........XXYYX.','.XXX.............XXX.','.....................','.....................'];
+const LV_DIG={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
+function lvStarPaint(c,l){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  LV_BIG.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;
+    x.fillStyle=ch==='X'?'#2a2430':(j<8&&i<10?'#ffd23f':j>12||i>14?'#f2a03a':'#f2d16b');x.fillRect(i,j,1,1);}});
+  x.fillStyle='#fffdf7';x.fillRect(8,3,1,2);x.fillRect(3,7,3,1);   /* a shine */
+  const n=c.parentNode&&c.parentNode.querySelector('.lvsn');if(n)n.textContent=String(l);}   /* the number is text over the star: sharp, easy to read */
+/* a little star for name tags over players (their level comes with the presence) */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');}}
+{const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};
@@ -24469,7 +24495,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797329078"></script>
+<script src="config.js?v=1797329946"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24637,7 +24663,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 11:04';
+  const BUILD = '15.12. 11:19';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25621,7 +25647,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:19';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

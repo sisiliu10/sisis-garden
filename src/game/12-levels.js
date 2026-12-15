@@ -94,9 +94,20 @@ function lvGestItems(t,L){if(lvGest){const e=(performance.now()-lvGest.t0)/1000,
   livePeers().filter(p=>p.scene==='garden'&&p.gs).forEach(p=>{const x=Math.round(p.x),y=Math.round(p.y);L.push({y:9999.5,d:()=>lvGestDraw(x,y,p.gs,t)});});}
 setInterval(lvGestTick,50);
 
-/* ---------- the level chip in the HUD gets a little star (like the target look Sisi showed) ---------- */
+/* ---------- the level star, top left (Sisi, 15 Dec 2026: "more visible"): a gold star with the number in it ---------- */
+const LV_BIG=['..........X..........','.........XYX.........','........XYYYX........','........XYYYX........','.......XYYYYYX.......',
+  'XXXXXXXXYYYYYXXXXXXXX','XYYYYYYYYYYYYYYYYYYYX','.XYYYYYYYYYYYYYYYYYX.','..XYYYYYYYYYYYYYYYX..','...XYYYYYYYYYYYYYX...',
+  '....XYYYYYYYYYYYX....','....XYYYYYYYYYYYX....','...XYYYYYYYYYYYYYX...','...XYYYYYXXXYYYYYX...','..XYYYYYX...XYYYYYX..',
+  '..XYYYXX.....XXYYYX..','.XYYXX.........XXYYX.','.XXX.............XXX.','.....................','.....................'];
+const LV_DIG={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
+function lvStarPaint(c,l){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  LV_BIG.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;
+    x.fillStyle=ch==='X'?'#2a2430':(j<8&&i<10?'#ffd23f':j>12||i>14?'#f2a03a':'#f2d16b');x.fillRect(i,j,1,1);}});
+  x.fillStyle='#fffdf7';x.fillRect(8,3,1,2);x.fillRect(3,7,3,1);   /* a shine */
+  const n=c.parentNode&&c.parentNode.querySelector('.lvsn');if(n)n.textContent=String(l);}   /* the number is text over the star: sharp, easy to read */
+/* a little star for name tags over players (their level comes with the presence) */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');}}
+{const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};
