@@ -48,7 +48,7 @@ login: Supabase. Email: Resend.
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no trees round garden and farm); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
-  row `gardens/<uid>/x/forest` (counts); meat is grilled on your own grill; December snow painted into the sprites
+  row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat stays in the bag; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
   Neanderthals (`10-cave.js`): Arn, Bela, little Kiko camp in the upper meadow (`CV_FIRE`, `CV_HUT`, `CV_LOGS`), shaggy
   custom sprites (not the avatar base: Sisi), walk stops by the town clock, sleep by the fire, one bubble at a time
@@ -162,7 +162,7 @@ login: Supabase. Email: Resend.
   only "Buy" (tap beside or Escape closes it). No coloured panels, no boxes. Tests: `__catGo(id)`, journey "catalogue".
   Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
   meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
-  left of the farm path (`CAT_STAND`, `drawCatStand`): tap it, you walk over and it opens.
+  left of the farm path (`CAT_STAND`, `drawCatStand`), OFF since 15 Dec 2026 (`CAT_STAND_ON=false`, Sisi: "Katalog bitte nicht im Garten"): it opens from the coins.
   Two books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage, Outfit) in the
   cottage, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
   `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").

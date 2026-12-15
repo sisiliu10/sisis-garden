@@ -7,6 +7,7 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+  #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
@@ -2145,7 +2146,7 @@ body.binOn #prompt{visibility:hidden}
 .alpfood{animation:alpfoodin .45s steps(1,end)}
 @keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
 .alpwish{left:84px;top:-36px;animation:alpwish 1.2s steps(1,end) infinite}
-.alpwish.zz{left:96px;top:-64px;animation:none}
+.alpwish.zz{left:72px;top:8px;animation:none}
 .alpbrush{width:72px;height:72px}
 .alpbrush.wait{animation:alpsway 1s steps(1,end) infinite}
 @keyframes alpsway{0%{transform:none}50%{transform:translateX(12px)}}
@@ -2228,3 +2229,6 @@ body.binOn #prompt{visibility:hidden}
 .ltrstk:hover img{transform:translateY(-3px)}
 .ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ltrrep{margin:0;font-size:13px;order:-1}
+/* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

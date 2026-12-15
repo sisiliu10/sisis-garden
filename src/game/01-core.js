@@ -299,6 +299,7 @@ function realDpr(){const d=devicePixelRatio||1;if(!IOS_DEV||!screen.width||inner
     const near=IOS_ZOOMS.find(q=>Math.abs(z-q)<.015);if(near)iosZ=near;else if(Math.abs(z-1)<.03)iosZ=1;}
   return d*iosZ;}
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
+cvs.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault();});   /* no selecting or callout when you hold a thing (Sisi, 15 Dec 2026) */
 // HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
 // coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the
 // fine grid uses half steps (R(x+.5,y,.5,.5,c)). One place switches as a whole, never two pixel sizes in one picture.

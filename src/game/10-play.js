@@ -201,8 +201,16 @@ const alp={x:176,y:244,hx:176,hy:244,tx:176,ty:244,next:performance.now()+9000,d
 // pendRide: walking over to the alpaca to get on
 let riding=false,pendRide=false;
 function alpIdle(){return !riding&&!livePeers().some(p=>p.ride);}
+/* lying down (Sisi, 15 Dec 2026, her reference): a round loaf with the head resting in front on the ground, ears up,
+   eyes shut (a lid with one lash), a pink cheek; drawn from a pixel map, mirrored when it faces right */
+const ALP_LIE=["....C...C.....................","...CKC.CKC....................","...CCCCCCC.......WWWWWWW......","..WCCCCCCCC...WWWCCRRRRCCW....",
+  ".WCCCCCCCCCSWCCCCCCRRRRCCCW...",".CCCCCCCCCCSCCCCCCCYYYYCCCCW..","WCCCHHCCCCCSCCCCCCCYCCYCCCCCW.","WCCCCHCKKCCSCCCCCCCCCCCCCCCCCW",
+  "WWWCCCCCCCSCCCCCCCCCCCCCCCCCCW","NWWWCCCCCSCCCCCCCCCCCCCCCCCCCS","WWWSCCCCSSCCCCCCCCCCCCCCCCCCSS",".SSSSSSSSSSSSSSSSSSSSSSSSSSSS."];
+const ALP_LIEC={W:'#fffaf0',C:'#f4ecdc',S:'#d8ccb2',H:'#6b5a46',N:'#2a2430',K:'#f4a7b9',R:'#e8506c',Y:'#f2c94c'};
+function drawAlpacaLying(x,y,dir){const w=ALP_LIE[0].length,h=ALP_LIE.length,x0=x-15,y0=y-h;if(X===g)ell(x+1,y,14,2,'rgba(40,80,40,.28)');
+  ALP_LIE.forEach((r,j)=>[...r].forEach((ch,i)=>{const c=ALP_LIEC[ch];if(c)R(dir>0?x0+w-1-i:x0+i,y0+j,1,1,c);}));}
 function drawAlpaca(x,y,dir,frame,t,tuck){
-  x=Math.round(x);y=Math.round(y);const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
+  x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
   else{ell(x,y,11,2,'rgba(40,80,40,.28)');
   [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});}
