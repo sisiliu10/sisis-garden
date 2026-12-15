@@ -28,12 +28,38 @@ function alpBedPic(id,layer,big){const BS=big?ALP_BEDS_BIG:ALP_BEDS,B=BS[id]||BS
 const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijjjjjjjjjjjjjjjjjjjji.","..iiiiiiiiiiiiiiiiiiii..","........................","........................","........................","........................","........................","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f"}],"Nap":[["........................","........................","...................a....",".......aa.........aba...","......acba.......aadaa..",".....accba......abdcdba.","....accca........aadaa..","...acccca.........aba...","..accccca..........a....","..accccca...............","..accccca...............","..acccccca..............","..acccccba..............","..acccccbba.............","..acccccbbbaa.....a.....","..acccccbbbbbaaaaaba....","...accccbbbbbbbbbba.....","....accceeeeeeeeea......",".....acceeeeeeeea.......","......aceeeeeeea........",".......aaaaaaaa.........","........................","........................","........................"],{"a":"#8a5a36","b":"#f2d16b","c":"#fff1a8","d":"#ffd23f","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","....acccccccccccccccca..","...adddddddddddddddddda.","...adddddddddddddddddda.","...adddddddddddddddddda.","...aeeeeeeeeeeeeeeeeeea.","....fgggggggggggggggggf.","....ehehehehehehehehehe.","....ehehehehehehehehehe.","....eieieieieieieieieie.","....eieieieieieieieieie.","....ejejejejejejejejeje.","....ejejejejejejejejeje.",".....e.e.e.e.e.e.e.e.e..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#a06c48","e":"#8a5a36","f":"#3b2a22","g":"#6b4430","h":"#fffdf7","i":"#f6ead2","j":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
 /* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
 let alpFace={eyes:'',mouth:0};
-function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_PORT[0][0].length;c.height=ALP_PORT[0].length;alpPicDraw(c,mood,face);return c;}
-function alpPicDraw(c,mood,face){const x=c.getContext('2d'),[rows,pal]=ALP_PORT,F=ALP_FACE,P=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1);};x.clearRect(0,0,c.width,c.height);
-  rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch])P(i,j,pal[ch]);}));
-  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),ink='#2a2430',wool=pal[rows[20][14]],pink='#f4a7b9',brn='#6b4430';
-  if(eyes!=='open'){F.eye.forEach(([i,j])=>P(i,j,wool));(eyes==='happy'?F.happy:F.shut).forEach(([i,j])=>P(i,j,ink));}
-  if(face.mouth){F.smile.forEach(([i,j])=>P(i,j,wool));F.open.d.forEach(([i,j])=>P(i,j,brn));F.open.p.forEach(([i,j])=>P(i,j,pink));}}
+/* Mochi drawn smooth and round (Sisi, 15 Dec 2026: "Lama sollte süßer aussehen", "muss nicht sooo pixelig sein"):
+   big round head with a fluffy top, upright ears, a big shiny eye, blush, short legs, a cloud of a body with a pastel
+   blanket. Shapes in a 100 x 110 box (facing left), drawn at 3 canvas px per CSS px; one soft brown rim round it all. */
+const ALP_SM=3,ALP_SU=2.6*ALP_SM,ALP_SY=6.7;
+const ALP_SC={w:'#fffdf7',s:'#f4ecdc',p:'#f4a7b9',P:'#e8506c',m:'#a8e0da',h:'#a06c48',o:'#8a5a44',k:'#2a2430'};
+function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=260*ALP_SM;c.height=284*ALP_SM;alpPicDraw(c,mood,face);return c;}
+function alpSmBody(x){const U=ALP_SU,C=ALP_SC,e=(x0,y0,x1,y1,col)=>{x.fillStyle=col;x.beginPath();x.ellipse((x0+x1)/2*U,((y0+y1)/2+ALP_SY)*U,(x1-x0)/2*U,(y1-y0)/2*U,0,0,Math.PI*2);x.fill();},
+    r=(x0,y0,x1,y1,col,rad)=>{x.fillStyle=col;x.beginPath();x.roundRect(x0*U,(y0+ALP_SY)*U,(x1-x0)*U,(y1-y0)*U,(rad||0)*U);x.fill();},o=(cx,cy,rr,col)=>e(cx-rr,cy-rr,cx+rr,cy+rr,col);
+  [36,48,66,78].forEach(lx=>{r(lx,84,lx+10,100,lx===48||lx===78?C.s:C.w,4);r(lx,95,lx+10,101,C.h,3);});
+  [[40,70,14],[52,64,15],[66,64,15],[80,70,13],[46,82,12],[62,84,12],[78,82,11],[86,72,9],[58,74,18]].forEach(([a,b,q])=>o(a,b,q,C.w));
+  e(40,80,90,92,C.s);[[46,80,11],[62,81,11],[77,79,10]].forEach(([a,b,q])=>o(a,b,q,C.w));e(86,62,98,74,C.w);
+  r(50,56,80,76,C.p,7);r(50,63,80,67,C.m,0);for(let t=53;t<79;t+=5)e(t-1.6,75,t+1.6,79,C.P);
+  r(24,38,44,78,C.w,10);[26,39].forEach(ex=>{e(ex-5,1,ex+5,28,C.w);e(ex-2.4,5,ex+2.4,20,C.p);});
+  e(8,14,50,52,C.w);e(2,32,26,52,C.w);e(4,40,24,52,C.s);e(3,34,25,50,C.w);
+  [[20,18,7],[29,16,6.5],[37,17,6],[44,21,5],[14,22,5]].forEach(([a,b,q])=>o(a,b,q,C.w));
+  return {e,U};}
+function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.__photo=true;x.imageSmoothingEnabled=true;x.clearRect(0,0,c.width,c.height);
+  let b=alpPicDraw.b;if(!b)b=alpPicDraw.b={a:document.createElement('canvas'),r:document.createElement('canvas')};
+  [b.a,b.r].forEach(q=>{q.width=c.width;q.height=c.height;});const ax=b.a.getContext('2d'),rx=b.r.getContext('2d');ax.__photo=rx.__photo=true;
+  const {e,U}=alpSmBody(ax),C=ALP_SC,w=2*ALP_SM;
+  for(let i=0;i<16;i++){const t=i/16*Math.PI*2;rx.drawImage(b.a,Math.cos(t)*w,Math.sin(t)*w);}
+  rx.globalCompositeOperation='source-in';rx.fillStyle=C.o;rx.fillRect(0,0,c.width,c.height);rx.globalCompositeOperation='source-over';
+  x.drawImage(b.r,0,0);x.drawImage(b.a,0,0);
+  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),Y=v=>(v+ALP_SY)*U,E=(x0,y0,x1,y1,col)=>{x.fillStyle=col;x.beginPath();x.ellipse((x0+x1)/2*U,Y((y0+y1)/2),(x1-x0)/2*U,(y1-y0)/2*U,0,0,Math.PI*2);x.fill();},
+    line=fn=>{x.strokeStyle=C.o;x.lineWidth=1.4*U;x.lineCap='round';x.beginPath();fn();x.stroke();};
+  if(eyes==='open'){E(22,27,33,40,C.k);E(24,29,28.5,33.5,C.w);E(29,35,31,37,C.w);}
+  else if(eyes==='happy')line(()=>x.arc(27.5*U,Y(35.5),4.6*U,Math.PI*1.1,Math.PI*1.9));
+  else line(()=>x.arc(27.5*U,Y(31.5),4.6*U,Math.PI*.15,Math.PI*.85));
+  E(25,41,34,46,C.p);
+  line(()=>{x.moveTo(5*U,Y(39));x.lineTo(8*U,Y(40.5));});
+  if(face.mouth){E(8,43,14,49,C.o);E(9.2,45.5,12.8,48.6,C.p);}
+  else line(()=>x.arc(11*U,Y(43.5),3.6*U,Math.PI*.15,Math.PI*.85));}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
 /* the four action stickers in the HUD's own style (Sisi, 15 Dec 2026: "passen mehr zum aktuellen Stil, nicht so detailreich"):
    16 x 16, flat colours with one light spot, the ink outline from hudSticker */

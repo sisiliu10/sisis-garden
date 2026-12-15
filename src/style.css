@@ -2092,7 +2092,7 @@ button.bnup .bnlvw{margin-right:6px}
 .alpneed.new{animation:alpnew .6s steps(1,end) 2}
 .alptile{position:absolute;width:260px;height:284px;touch-action:none;cursor:pointer;z-index:1}
 .alppic{position:relative;width:260px;height:284px}
-.alppic .alpmo{position:relative;display:block;width:260px;height:284px;image-rendering:pixelated}
+.alppic .alpmo{position:relative;display:block;width:260px;height:284px;image-rendering:auto}
 .alpbed{position:absolute;left:24px;top:112px;width:288px;height:168px;image-rendering:pixelated;pointer-events:none}
 .alpbed.front{z-index:1}
 .alptray{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:24px;z-index:2}
