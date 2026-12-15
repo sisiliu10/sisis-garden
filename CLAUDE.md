@@ -119,7 +119,8 @@ login: Supabase. Email: Resend.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
-  Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
+  Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
+  number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
 - Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`, Sisi's pick B), no
   door into the cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).

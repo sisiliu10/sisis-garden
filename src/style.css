@@ -2200,3 +2200,5 @@ body.binOn #prompt{visibility:hidden}
 #lvl .lvsn{top:calc(100% - 4px);left:-8px;right:-8px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600}
 @media (max-width:560px){#lvl .lvsw{width:var(--hstz,32px);height:var(--hstz,32px);background-size:var(--hstz,32px) var(--hstz,32px)}}
 @media (min-width:561px){#lvl.lvlp{top:12px;left:12px}.hud.l{left:60px;top:20px}}
+/* the number inside the star (Sisi, 15 Dec 2026: "die zahl sollte aber im stern zu sehen sein") */
+#lvl .lvsn{top:calc(53% - 6px);left:0;right:0;font-size:11px;line-height:12px}
