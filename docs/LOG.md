@@ -11,6 +11,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Grüner gestrichelter Fußabdruck zeigt, wo es landet; rot, wo es nicht geht (dann rutscht es zum nächsten freien Platz). Beim Ziehen von Gekauftem kommt unten die Store-Kiste: reinziehen = weggeräumt (+ Add -> Stored), nie gelöscht.
 - Journeys "cottage drag", "big drag", "move things" (Kiste). Schnelltest grün bis auf die 2 bekannten Ida-Chat-Tests.
 
+## 15 Dec 2026, 10:20: Serve-Spiel cuter und handyfüllend
+- Maßstab nach Breite, Bänder bis zum Rand, Uhr/× am Bildschirmrand (Sisi: "sieht auf mobile nicht gut aus").
+- Neuer Look (Sisi: Wand, Farben, Schublade gefielen nicht, "cuter"): Pfirsich-Tapete mit rosa Herzen, rosa-weiße Markise oben, Mint-Paneel, weiße Theke mit rosa Front und Bogenkante, Mint-Tablett, Tassenstapel, Karo-Arbeitsfläche, bunte Deckel, Erdbeer-Rosa statt Rot, Mint-Eimer.
+
 ## 15 Dec 2026, 10:00: Lama-Karte neu, Mochi von der Seite, Pflege macht Spaß (live)
 - Sisi: "hässlich von vorne", "sieht aus wie ein Mensch", "füttern und pflegen spaßiger". Mochi jetzt seitlich, ganzer Körper mit Satteldecke; Karte waagerecht ohne Kästen.
 - Füttern: Gemüse schwebt zum Maul, drei Bisse mit Krümeln, glückliche Augen, Herzen; Balken füllen sich Segment für Segment mit steigenden Glöckchen. Bürsten: Pinsel im Bild, mit dem Finger reiben (Büschel, Funkeln, alle 3 Striche +1 Fluff). Tippen aufs Lama streichelt (Hüpfer, Herz, höchstens alle 20 min +1 Fun). Wunschblase zeigt das niedrigste Bedürfnis.
