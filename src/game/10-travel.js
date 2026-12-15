@@ -83,7 +83,10 @@ function scrollRelease(p){const now=performance.now(),q=p.ts;if(q.length<2)retur
 function sideSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;
   if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||performance.now()-p.t0>1000)return;
   if(dx>0&&scene==='garden'){swipeSlide(1);goScene('arcade');return;}
-  if(dx<0&&inArcSwipe()){swipeSlide(-1);goScene('garden');}}
+  if(dx<0&&inArcSwipe()){swipeSlide(-1);goScene('garden');return;}
+  /* the other way (Sisi, 15 Dec 2026): finger left in the garden: into the café; finger right there: back out */
+  if(dx<0&&scene==='garden'){swipeSlide(-1);goScene('cafe');return;}
+  if(dx>0&&inCafeScroll()){swipeSlide(1);goScene('garden');}}
 /* the place you leave slides away with the finger and shows the next one under it (a copy of the last picture, moved by
    whole CSS pixels, gone after a quarter second) */
 function swipeSlide(dir){try{
