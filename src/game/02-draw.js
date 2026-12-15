@@ -49,12 +49,7 @@ function drawBGIn(){
   X.save();X.translate(OX,OY);farmLandscape(win);X.restore();
   for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
   [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
-  // pool deck in the middle of the garden
-  const P={x0:OX+POOL.x0,x1:OX+POOL.x1,y0:OY+POOL.y0,y1:OY+POOL.y1};
-  R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');
-  for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+((y/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
-  R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
-  [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');
+  /* the pool deck is drawn with the pool (drawPool), so it moves when you drag the pool */
   X=g;
 }
 let clouds=[];
@@ -550,6 +545,10 @@ function drawPlant(p,t){
 /* ================= fountain ================= */
 function drawPool(t){
   const {x0,x1,y0,y1}=POOL;
+  {const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
+    for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+(((y-P.y0+7)/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
+    R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
+    [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
   if(poolIce()){drawPoolIce(t);return;}
   R(x0,y0,x1-x0,y1-y0,'#3f9ad8');R(x0,y0,x1-x0,3,'#2f7fc0');
   for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,'#4fb3e8');
@@ -564,7 +563,10 @@ function drawPool(t){
 }
 /* the pool frozen in December (team, 12 Dec 2026): ice instead of water, you walk on it and glide (13-loop.js), no swim
    ring; the duck stands on the ice and slides slowly to and fro; two flat drifts at the foot, snow on the diving board */
-function poolIce(){return winterOn();}
+/* Sisi, 15 Dec 2026: "pool ist vereist obwohl es gerade nicht vereist draußen ist": the ice follows the real weather
+   (Munich, 07-world.js): only in winter and only while it is freezing outside; weather unknown = open water. */
+function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
+function poolIce(){return iceOn();}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
 window.__pool=()=>({frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
@@ -610,7 +612,7 @@ function drawSwimmer(x,y,look,o){
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
 function drawFountain(t){
-  if(winterOn()){drawFountainIce(t);return;}
+  if(iceOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
   ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
   ell(x,y-2,21,6,'#2f7fc0');ell(x,y-2,20,5,'#4fb3e8');
@@ -646,7 +648,7 @@ function drawFountainIce(t){
   const gk=Math.floor(t/3.1)%3,gp=[[-12,-1],[12,1],[-3,2]][gk],ga=(t%3.1)/3.1;
   if(ga<.3){const gx=x+gp[0],gy=y+gp[1];R(gx,gy,1,1,'#ffffff');if(ga>.08&&ga<.22){R(gx-1,gy,1,1,'#ffffff');R(gx+1,gy,1,1,'#ffffff');R(gx,gy-1,1,1,'#ffffff');R(gx,gy+1,1,1,'#ffffff');}}
 }
-window.__fountain=()=>({frozen:winterOn(),spray:parts.filter(q=>q.kind==='spray').length});   // tests
+window.__fountain=()=>({frozen:iceOn(),spray:parts.filter(q=>q.kind==='spray').length});   // tests
 
 /* ================= cottage (outside) ================= */
 const HC=66, HB=158, HX=60; // house centre, base line, door centre (core coords)

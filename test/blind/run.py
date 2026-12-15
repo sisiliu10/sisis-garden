@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = ["first visit", "sow+water", "visitor read-only", "sign in", "map+island"]
 # which journeys a changed file can break (file name part -> journey title words)
 TOUCHES = {
-    "10-coins": ["move things", "cottage drag", "big drag", "bed drag", "potions", "portal", "catalogue", "menu+cottage"],
+    "10-coins": ["move things", "cottage drag", "big drag", "bed drag", "fixed drag", "potions", "portal", "catalogue", "menu+cottage"],
     "03-cafe": ["ida day", "cafe top", "cafe", "town", "serve"], "10-serve": ["serve", "cafe"], "03-cafe-art": ["cafe", "town"], "03-cafe-yard": ["cafe", "town"], "03-forest": ["forest", "town", "zoom", "winter", "veg", "elves"], "10-town": ["town", "cafe", "forest"], "10-cave": ["forest", "cave", "elves"],
     "03-cottage": ["menu+cottage", "cottage drag", "cafe", "kitchen", "pinboard"], "03-kitchen": ["kitchen"], "03-arcroom": ["arcade hall"],
     "03-treehouse": ["menu+cottage"], "10-veg": ["veg", "first round", "garden level"], "03-barn": ["veg"], "10-alpaca": ["alpaca card"], "10-house": ["house", "house more"], "12-levels": ["garden level", "level rewards"], "12-first": ["first round"], "10-travel": ["first round"], "10-folk": ["cafe", "town", "ida day"], "npc-mem": ["npc rules"], "garden-palette": ["palette"], "08-friendbook": ["invite"], "10-play": ["seesaw", "seesaw two"], "05-live": ["seesaw two"], "bridge": ["invite"], "build": ["palette"], "style": ["palette"], "01-core": ["palette"], "10-lawn": ["lawn", "lawn fresh"], "10-potion": ["potions"],

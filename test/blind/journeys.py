@@ -2540,16 +2540,20 @@ JOURNEYS += [("D elves", elves, DESKTOP), ("P elves", elves, PHONE)]
 
 
 def pool_ice(pw, chk, device):
-    """The pool freezes in December (team, 12 Dec 2026): you walk onto the ice instead of jumping in, and you glide on it."""
+    """The pool freezes in winter while it is freezing outside (Sisi, 15 Dec 2026: not when it's mild): walk on, glide."""
     res = {}
-    for season in ("none", "winter"):
-        c = Ctx(pw, device, season=season); pg = c.pg
+    for season, temp in (("none", -3), ("winter", 4.2), ("winter", -3)):
+        c = Ctx(pw, device, season=season, temp=temp); pg = c.pg
         P = lambda: pg.evaluate("()=>window.__pool()")
         try:
             c.enter(); pg.wait_for_timeout(800)
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             c.point(*pg.evaluate("()=>window.__garden(176,374)"))
             F = lambda: pg.evaluate("()=>window.__fountain()")
+            if season == "winter" and temp > 0:
+                chk("a mild winter day: the pool is open water", not P()["frozen"], str(P()))
+                chk("and the fountain splashes", not F()["frozen"], str(F()))
+                continue
             if season == "none":
                 chk("the rest of the year a tap into the pool jumps in and you swim", wait_text_fn(pg, lambda: P()["swim"], 6000), str(P()))
                 chk("the rest of the year the fountain splashes", not F()["frozen"] and F()["spray"] > 0, str(F()))
@@ -2820,6 +2824,41 @@ def bed_drag(pw, chk, device):
 JOURNEYS += [
     ("D bed drag", bed_drag, DESKTOP),
     ("P bed drag", bed_drag, PHONE),
+]
+
+def fixed_drag(pw, chk, device):
+    """Sisi, 15 Dec 2026: "alles movable, auch Vogelscheuche auch Wippe": the garden's own things move too (hold, then drag)."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("fx")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9)}")
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        a = pg.evaluate("()=>window.__big.anchor('pool')")
+        pg.evaluate("([x,y])=>window.__avAt(x-40,y+60)", a); pg.wait_for_timeout(1200)
+        x, y = pg.evaluate("()=>window.__big.screen('pool')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("a quick swipe over the pool doesn't move it", pg.evaluate("()=>window.__big.at('pool')") == [0, 0])
+        a = pg.evaluate("()=>window.__big.anchor('ws')")
+        pg.evaluate("([x,y])=>window.__avAt(x+40,y-30)", a); pg.wait_for_timeout(1200)
+        x, y = pg.evaluate("()=>window.__big.screen('ws')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 20 * k, y - 20 * k, steps=8)
+        chk("no store box for the garden's own things", not pg.locator("#binBox").is_visible())
+        pg.mouse.up(); pg.wait_for_timeout(400)
+        at = pg.evaluate("()=>window.__big.at('ws')")
+        chk("held, the seesaw lands where you let go", abs(at[0] - 20) <= 8 and abs(at[1] + 20) <= 8, str(at))
+        a2 = pg.evaluate("()=>window.__big.anchor('ws')")
+        chk("and its seats moved with it", a2 == [a[0] + at[0], a[1] + at[1]], "%s %s" % (a, a2))
+        chk("nothing stands on the hedge", not pg.evaluate("()=>window.__big.free('ws',0,20)"))
+    finally:
+        c.close()
+
+JOURNEYS += [
+    ("D fixed drag", fixed_drag, DESKTOP),
+    ("P fixed drag", fixed_drag, PHONE),
 ]
 
 
