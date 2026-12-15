@@ -77,7 +77,7 @@ login: Supabase. Email: Resend.
   name is as big as the garden's title (`titleS`). Brand names become plain names. Ida's prompt lists the menu.
 - Serve (`10-serve.js`, Sisi 15 Dec 2026, after Panfu's ice-cream game, own art): a speech-bubble sticker "Serve" over
   the machine opens its own canvas (195 px wide, whole-number scale): residents show a layered drink, you build it from jars
-  (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), drag the cup to the person (or tap cup, then person); they leave
+  (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), or a cake slice from the stand (strawberry/chocolate, `srvCake`), drag the cup to the person (or tap cup, then person); they leave
   coins on the counter you tap to collect (left-overs count at the end); pastel look (Sisi: "cuter", no dark wood); 60 s, goal 40 pays 15 coins, at most 3
   paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
