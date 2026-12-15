@@ -62,7 +62,7 @@ login: Supabase. Email: Resend.
   ONE simple room (Sisi, 15 Dec 2026: "simpler, mehr nach Referenz-Look"; CFW 232 x CFH 322): light honey planks (`cf4FloorTile`; Sisi 15 Dec 2026: no heavy dark brown, soft and cute, pastel rug, mint panels),
   cream tiles behind the bar, four round tables round one round rug (`CF_TA` 0-1, `CF_TC` 3-4, `CF_LOVE` 7-8, `CF_T2` 9-10,
   `CF_RUG`), big pots (`CF_POTS`, `cf4Pot`), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
-  stools 14-16). Booth, settee and long table are gone; their seat numbers stay as 'gone' (`CF_GONE`). The café cat. Only café things (no bookshelf, armchair, record player, wall clock). In front:
+  stools 14-16). Booth, settee and long table are gone; their seat numbers stay as 'gone' (`CF_GONE`). The café cat. Under the name no shelf, two round framed prints (cup, cake) beside it; the name sits at the garden title's height (`cfTitleWy`). Rounded corners (`cfRR`) on panels, chalkboard, counter, Serve boxes (Sisi 15 Dec 2026: "weniger eckige Kanten"). Only café things (no bookshelf, armchair, record player, wall clock). In front:
   terrace and a little garden (`CF_TB`, seats 11-13, seat 13 the hidden 'gbench'); around it the yard (`CY`: herbs,
   deckchairs, oak with swing, orchard with beehives, pond with duck, shed, a horizon), static parts cached (`cf3NatDraw`),
   moving ones `cf3YardLife`, night lights `cf3YardLights`, winter variants. `CF_HB` / `cafeFoot()` set the scale; the
@@ -99,7 +99,7 @@ login: Supabase. Email: Resend.
   letter by letter, in-character errors, the room's chat bar hidden. The honest note ("A note on conversations": she is
   an AI, what goes to Anthropic) is one tap deeper and must stay accurate. Panel art 3 CSS px per art pixel (`IDA_PX`).
 - Ice (Sisi, 15 Dec 2026): pool and fountain freeze only in winter while Munich is at 0 °C or below (`iceOn()`, `WX.temp`); unknown weather = open water.
-- Swiping (`10-travel.js`, Sisi 15 Dec 2026): up/down glides on after letting go (`scrollFling`) in garden and café (café taps act on release, `cfBrowse`); a quick sideways swipe goes garden -> arcade (finger right) and back (finger left), `swipeSlide`. Journey "swipe glide".
+- Swiping (`10-travel.js`, Sisi 15 Dec 2026): up/down glides on after letting go (`scrollFling`) in garden and café (café taps act on release, `cfBrowse`); a quick sideways swipe goes garden -> arcade (finger right) and back (finger left), garden -> café (finger left) and back (finger right), `swipeSlide`. Journey "swipe glide".
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
 - Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 1010 with the farm; 15 Dec 2026, Sisi "Ja": the empty grass under pool/seesaw is 36 rows shorter, hedge at y 410, everything below 36 rows up; saved spots go through `layIn`/`lay3`, rows carry `ly:2`; 14 Dec 2026 night, Sisi "zu weitläufig": hedge to jetty 116 rows instead of 180, everything from the jetty down 64 rows higher; saved spots from before go through `lay2`, rows carry `ly:1`): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
@@ -113,7 +113,7 @@ login: Supabase. Email: Resend.
   costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot: you walk over, hop in behind it and pull it out, seen from the front (Sisi: no side
   view; three tugs, it pops, you land on your bottom; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
-  golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). The crate sells at today's
+  golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at today's
   price (from the date, -12% per one sold today, down to 60%). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
   sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
@@ -164,8 +164,8 @@ login: Supabase. Email: Resend.
   Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
   meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
   left of the farm path (`CAT_STAND`, `drawCatStand`), OFF since 15 Dec 2026 (`CAT_STAND_ON=false`, Sisi: "Katalog bitte nicht im Garten"): it opens from the coins.
-  Two books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage, Outfit) in the
-  cottage, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
+  Three books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage) in the
+  cottage, Outfit Catalogue, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
   `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.

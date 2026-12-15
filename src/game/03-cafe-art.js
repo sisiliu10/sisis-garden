@@ -232,7 +232,7 @@ function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   X.globalAlpha=.25;R(x0+4,111,x1-x0,3,'#3a2418');X.globalAlpha=1;
   R(x0,84,x1-x0,6,CF_INK);R(x0+1,85,x1-x0-2,4,'#eef3f2');R(x0+1,85,x1-x0-2,1,'#ffffff');R(x0+1,88,x1-x0-2,1,'#cfd6da');   // a marble top (11 Dec)
   R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#f6ead2');R(x0+2,90,x1-x0-4,1,'#fffdf7');   // cream painted panels (11 Dec, against the walnut floor; Sisi found green too heavy)
-  for(let x=x0+2;x<x1-12;x+=24){R(x+3,93,18,12,'#d9c4a3');R(x+4,94,16,10,'#f6ead2');R(x+4,94,16,1,'#fffdf7');}   // framed panels
+  for(let x=x0+2;x<x1-12;x+=24){cfRR(x+3,93,18,12,'#d9c4a3',3);cfRR(x+4,94,16,10,'#f6ead2',2);R(x+6,94,12,1,'#fffdf7');}   // framed panels
   R(x0+2,107,x1-x0-4,3,'#4a3830');R(x0+2,110,x1-x0-4,1,'#f2d16b');   // a dark kick and a brass foot rail
   // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine (11 Dec, redrawn: every cake a little outlined sprite with its layers): curved glass on a walnut base

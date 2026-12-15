@@ -421,7 +421,7 @@ function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32
 /* a computer sees more than the room's width: there the café's own walls go on to the screen's edges, plaster with timber
    framing and a window each side with the day outside, down to the front wall; the terrace and lawn stay below */
 function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#a8e0da');R(a,-40,b-a,2,'#fffdf7');R(a,-38,b-a,1,'#eef3f2');   /* 15 Dec 2026: soft mint (Sisi: calmer, cuter) */
-  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;R(x,-33,22,1,'#eef3f2');R(x,-33,1,22,'#eef3f2');R(x+21,-32,1,21,'#fffdf7');R(x+1,-12,21,1,'#fffdf7');}}   /* sage panels under the shelf, on a computer all along the walls */
+  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;cfRR(x,-33,22,22,'#eef3f2',4);cfRR(x+1,-32,20,20,'#a8e0da',3);}}   /* rounded panels (Sisi, 15 Dec 2026) */   /* sage panels under the shelf, on a computer all along the walls */
 function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f8edd3',Tm='#8a5a36';
   /* 15 Dec 2026 (Sisi: "Café sieht im Browser komisch aus"): on a computer the room simply goes on to the screen's edges:
      the same plaster and sage panels above, dark green boards behind, the same walnut floor; no posts, no lone windows */
@@ -442,19 +442,22 @@ function cafeUpperWall(t,nt){const top=-160,P='#f8edd3',Ps='#efe0c0',ink=CF_INK;
   R(-10,top,CFW+20,8,'#dab78c');R(-10,top+8,CFW+20,2,'#c99b5c');R(-10,top,CFW+20,1,'#f6ead2');   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
   cfWainscot(-10,CFW+10,6);
-  /* the long shelf */
-  const sy=-46;R(24,sy,CFW-48,4,ink);R(25,sy,CFW-50,2,'#c99b5c');R(25,sy+2,CFW-50,1,'#a06c48');
-  for(const bx of [40,CFW-44])R(bx,sy+4,3,6,'#8a5a36');
-  for(let x=34;x<CFW-34;x+=16){const k=(x/16|0)%4;
-    if(k===0){R(x,sy-7,7,7,ink);R(x+1,sy-6,5,6,'#fffdf7');R(x+7,sy-5,2,3,ink);}   /* a cup */
-    else if(k===1){R(x,sy-9,6,9,ink);R(x+1,sy-8,4,8,'#cfe8f0');R(x+1,sy-4,4,4,['#dfa868','#8a5a36','#84bc52'][(x/16|0)%3]);}   /* a jar */
-    else if(k===2){R(x,sy-5,7,5,ink);R(x+1,sy-4,5,4,'#cf7652');R(x+1,sy-10,2,5,'#4f9e43');R(x+3,sy-12,2,7,'#3c8a3a');R(x+5,sy-9,2,4,'#4f9e43');}   /* a little plant */
-    else{R(x,sy-3,8,3,ink);R(x+1,sy-2,6,2,'#fffdf7');R(x+2,sy-6,4,3,ink);R(x+3,sy-5,2,2,'#fffdf7');}}   /* stacked saucers */
+  /* (no shelf under the name: Sisi, 15 Dec 2026, picked a free wall) */
   /* two framed prints (on a computer they hang on the side walls, the name is bigger there) */
-  cfPrints(cafeDesk()?[[-60,-112],[CFW+28,-112]]:[[48,-112],[CFW-80,-112]]);cafeUpperWall2(t,nt);}
-function cfPrints(at){const ink=CF_INK;at.forEach(([x,y],i)=>{R(x,y,32,26,ink);R(x+1,y+1,30,24,'#c99b5c');R(x+3,y+3,26,20,'#fffdf7');
-    if(i===0){R(x+11,y+10,10,8,'#8a5a36');R(x+21,y+12,3,3,'#8a5a36');R(x+12,y+9,8,1,'#cf9670');for(let k=0;k<3;k++)R(x+13+k*3,y+5-(k%2),1,3,'#b5aa93');}   /* a cup of coffee */
-    else{R(x+8,y+12,16,9,'#cf7652');R(x+9,y+11,14,1,'#f2a03a');R(x+10,y+9,2,2,'#e8506c');R(x+15,y+8,2,2,'#e8506c');R(x+20,y+9,2,2,'#e8506c');}});}   /* a tart */
+  const py=cfTitle.hidden?-112:Math.round((cfTitle.getBoundingClientRect().top+cfTitle.offsetHeight/2)/S-RY-13);   /* the prints beside the name, centred on it */
+  cfPrints(cafeDesk()?[[-60,py],[CFW+28,py]]:[[38,py],[CFW-70,py]]);cafeUpperWall2(t,nt);}
+/* a rounded box on the pixel grid (Sisi, 15 Dec 2026: "weniger eckige Kanten"): r = how round, rows cut at the corners;
+   top/bot false keeps those corners square */
+const CF_RRC={1:[1],2:[2,1],3:[3,1,1],4:[4,2,1,1],5:[5,3,2,1,1]};
+function cfRR(x,y,w,h,c,r,top,bot){const k=CF_RRC[r]||[];X.fillStyle=c;for(let i=0;i<h;i++){let n=0;
+    if(top!==false&&i<k.length)n=k[i];if(bot!==false&&h-1-i<k.length)n=Math.max(n,k[h-1-i]);X.fillRect(x+n,y+i,w-2*n,1);}}
+function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, picked them over arches and a bare wall) */
+  at.forEach(([x,y],i)=>{const cx=x+16,cy=y+13;
+    disc(cx,cy,14,ink);disc(cx,cy,13,i?'#a8e0da':'#f4a7b9');disc(cx,cy,11,'#fffdf7');
+    if(i===0){const ux=cx-6,uy=cy-2;cfRR(ux,uy,10,8,'#c69f72',2,false,true);R(ux,uy,10,1,'#f6ead2');R(ux+10,uy+2,2,1,'#c69f72');R(ux+11,uy+2,1,3,'#c69f72');R(ux+10,uy+4,2,1,'#c69f72');
+      ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
+    else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
+      [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}   /* a strawberry cake on a mint plate */
 function cafeUpperWall2(t,nt){const top=-160,ink=CF_INK;
   /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#1e2440');X.globalAlpha=1;}
@@ -531,7 +534,7 @@ function cafeWindow(t,nt,wx){
 const CF_LAMPX=[76,140];
 function cafeBarWall(){X.save();X.beginPath();X.rect(34,3,43,35);X.clip();X.translate(-72,0);cafeBarWall0();X.restore();}   // the chalkboard menu, left of the machine
 function cafeBarWall0(){
-  const bx=106,by=4;R(bx,by,42,32,CF_INK);R(bx+1,by+1,40,30,'#a8744a');R(bx+3,by+3,36,26,'#2f3a32');R(bx+1,by+1,40,1,'#c99a6a');
+  const bx=106,by=4;cfRR(bx,by,42,32,CF_INK,4);cfRR(bx+1,by+1,40,30,'#dab78c',3);cfRR(bx+3,by+3,36,26,'#2f3a32',2);R(bx+4,by+1,34,1,'#f6ead2');   /* rounded, light frame (Sisi, 15 Dec 2026) */
   const ch='#efe9dc';R(bx+11,by+6,20,2,ch);   // MENU
   R(bx+6,by+12,5,4,ch);R(bx+11,by+13,1,2,ch);R(bx+7,by+12,3,1,'#a8744a');R(bx+5,by+16,7,1,'#d8a066');   // a cup
   [11,8,10].forEach((w,i)=>R(bx+15,by+12+i*3,w,1,ch));
@@ -1452,8 +1455,10 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3a2418');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),y=Math.round(cfTall()?(RY-66)*S-h:y0);   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
+/* the name sits where the garden's title sits when you come in, then scrolls with the room */
+let cfTitleW=null;function cfTitleWy(){if(cfTitleW===null){const g=parseFloat(document.getElementById('title')?.style.top)||0;   /* its resting place, not where the garden's scroll left it */if(g<=0)return 0;cfTitleW=g/S-RY;}return (RY+cfTitleW)*S;}
+function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),gt=cfTitleWy(),y=Math.round(gt>0?gt:cfTall()?(RY-66)*S-h:y0);   /* Sisi, 15 Dec 2026: the name at the same height as the garden's title */   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()||gt>0?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
-setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===5)){cfTitle.hidden=true;cfTitleW=null;}},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
 window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};

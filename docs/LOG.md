@@ -5,6 +5,25 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 18:20: Arcade: buntes Neon-PLAY auf Titelhöhe (live)
+- Sisi: Titel oben auf derselben Höhe; "nicht 2x Play, das bunte Play behalten an richtiger Stelle". Das Neon-PLAY hängt jetzt auf der Höhe von "Sisi's Garden" an der Wand über der Halle (`arPlayY`), am Computer oben an der Wand wie vorher. Kein Lüftungsgitter dahinter.
+
+## 15 Dec 2026 18:15, café round edges and pictures
+- Built: round pink/mint frames with cup and cake beside the name (Sisi picked A of round/arch/none); rounded wainscot panels, chalkboard, counter panels and Serve boxes (`cfRR`); "Café Puck" at the same height as the garden title, scrolls with the room.
+## 15 Dec 2026, evening: catalogue and crate (thread furniture catalogue)
+- Built: stickers without rim (catalogue, crate, seed catalogue), white coin chip; Outfit is its own third catalogue (lilac); a tap in the crate sells one, "Sell everything" stays.
+- Decisions: Sisi chose "ganz ohne Rand"; "Outfit bitte separater Katalog"; "nicht automatisch alles von einer Sorte verkaufen".
+## 15 Dec 2026, 18:15: Lichtpunkte auf der Farm weg (live, Sisi: "Die Lichter Punkte da raus")
+- Die drei runden Lichtkugeln nachts auf der Farm waren der Schein der entfernten Laternen, gezeichnet in `07-world.js`; jetzt raus.
+
+## 15 Dec 2026, 18:10: nach links wischen ins Café (live)
+- Sisi: "vom Garten andere Richtung -> Café". Finger nach links im Garten -> Café, im Café nach rechts -> Garten (`sideSwipe` in 10-travel.js). Journey "swipe glide" prüft alle vier Richtungen.
+
+## 15 Dec 2026, 18:05: Café ohne Regal (live)
+- Sisi: langes Regal unter dem Namen "echt nicht schön"; aus drei Varianten (kein Regal, kleines Brett, Wimpelkette) wählte sie: kein Regal.
+- Die 2 Ida-Chat-Checks in "cafe" schlagen auch auf main ohne diese Änderung fehl.
+
+
 ## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
 - Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.
