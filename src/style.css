@@ -2268,7 +2268,7 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 /* little picture tiles (fish, grill): no outline, a soft sand tile with a darker lower edge */
 .aqf{border:0;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
 /* the × (and a tap beside) closes a view: no extra "Close" line under it (sticker rule: no Cancel) */
-.modal .gclose{display:none}
+#grillNo,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
 /* Help: Wish and Letter stickers side by side under the pictures; the dandelion bobs a little, like in a breeze */
 .hlinks{justify-content:center;gap:10px 34px;margin:4px 0 12px;padding:8px 0 6px;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
 .hlinks .acell{width:84px}
