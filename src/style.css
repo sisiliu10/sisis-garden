@@ -2105,3 +2105,6 @@ button.bnup .bnlvw{margin-right:6px}
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
 #giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
 #giftCard{align-items:flex-end}
+/* friendship hearts (10-hearts.js) */
+#actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
+.fbhrt{display:flex;justify-content:center;margin:2px 0 8px}

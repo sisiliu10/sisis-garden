@@ -29,7 +29,7 @@ function giftOpen(){
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
   m.b[k]--;if(!m.b[k])delete m.b[k];vgSave();
-  const o={d:giftDay(),n:(me().name||'Friend').slice(0,14),k,at:Date.now()};giftRow=o;window.__gift.save(visiting.id,o);
+  const o={d:giftDay(),n:(me().name||'Friend').slice(0,14),k,at:Date.now()};giftRow=o;window.__gift.save(visiting.id,o);hrtAdd(visiting.id,'gift');
   for(let i=0;i<6;i++)spawn({kind:'heart',x:MAILBOX.x+(Math.random()*12-6),y:MAILBOX.y-22-Math.random()*6,vx:(Math.random()-.5)*12,vy:-14-Math.random()*8,life:1+Math.random()*.5});
   try{Sfx.pop?Sfx.pop():Sfx.bub(.5);buzz('double');}catch(e){}
   vgSayAt(MAILBOX.x,MAILBOX.y-30,'Sent!');}

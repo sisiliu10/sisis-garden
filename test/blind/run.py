@@ -22,7 +22,7 @@ TOUCHES = {
     "10-fish": ["fishing"], "10-egg": ["egg"], "10-car": ["drive"], "10-toys": ["toys"], "10-whimsy": ["whimsy"],
     "10-play": ["seesaw", "toys", "friend water"], "10-booth": ["arcade hall"], "10-arcade": ["arcade hall"], "10-twofold": ["twofold"],
     "07-worldmap": ["map+island"], "07-world": ["map+island", "island"], "07-thought": ["island"], "07-group": ["island"],
-    "08-garden": ["sow+water", "visitors"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "08-friendbook": ["visitors", "chat+panels"],
+    "08-garden": ["sow+water", "visitors"], "10-flora": ["sow+water", "visitor read-only", "friend water"], "10-gift": ["friend gift", "visitors"], "10-hearts": ["friend hearts", "friend gift", "friend water"], "08-friendbook": ["visitors", "chat+panels"],
     "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
     "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather", "pool ice"], "13-loop": ["zoom", "chat+panels", "town", "pool ice"],
