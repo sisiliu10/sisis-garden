@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~16:10, Grill nur Fisch; Bürste neu
+- Sisi: Boar ham im Grill "macht kein Sinn", gewählt: "Grill nur Fisch". `openGrill` zeigt kein Fleisch mehr (`grillMeat` bleibt ungenutzt), Fleisch bleibt im Waldbeutel; Hinweis jetzt "Catch a fish first". Journey "forest" prüft: kein Fleisch am Grill.
+- Sisi: "Die Bürste sieht nicht aus nach Bürste". Brush-Sticker jetzt von der Seite: Holzrücken mit rosa Streifen, Stiel, weiße Borsten (auch die Bürste, mit der man reibt).
+- Offen: das Fleisch hat gerade keinen Nutzen mehr (Jagd bringt nur noch Beutel-Zähler).
+
+## 15 Dec 2026 ~16:00, Mochi's four action stickers redrawn (alpaca thread)
+- Sisi: "Vier Sticker unten sind etwas hässlich". Feed/Play/Nap/Brush are now 16 x 16 pixel maps (`alpMapArt`, `ALP_HUD`) with light top left and a shaded side: a diagonal carrot with three leaf fronds, a pink/white/mint beach ball, a sleeping crescent moon (closed eye, pink cheek) with a star, a pink paddle brush (also the brush you rub with). Same size and labels.
+
 ## 15 Dec 2026 ~15:30, Mochi's sleep pose after Sisi's reference (alpaca thread)
 - Sisi rejected the bowed neck ("Schlafpose hässlich", "klapprig, nicht natürlich") and sent a reference. Lying down is now its own pixel map (`ALP_LIE`, `drawAlpacaLying` in 10-play.js), used in the garden and on the screen: a round loaf, the head resting in front on the ground, ears up with pink, a closed lid with one lash, a pink cheek. It is mirrored when facing right. On the screen it lies on the bed.
 ## 15 Dec 2026, 14:55: Briefe an Freunde (live)
