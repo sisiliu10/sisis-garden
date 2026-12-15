@@ -153,6 +153,9 @@ login: Supabase. Email: Resend.
   book, cover with contents, two things per page as die-cut stickers (`catSticker`) with a short name and the price under
   them, tree and car a page each; phone one page, computer two; curled corners, swipe, arrow keys. A tap opens a card with
   only "Buy" (tap beside or Escape closes it). No coloured panels, no boxes. Tests: `__catGo(id)`, journey "catalogue".
+  Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
+  meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
+  left of the farm path (`CAT_STAND`, `drawCatStand`): tap it, you walk over and it opens.
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.
 - First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida

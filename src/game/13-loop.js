@@ -490,7 +490,7 @@ function closeModal(m){if(!m||!m.classList.contains('show')||!mxCan(m))return;
   if(own)return own.click();
   m.classList.remove('show');}
 function mxFit(m){const box=m.firstElementChild;if(!box)return;
-  const has=box.querySelector('.mx,.qtop button[aria-label="Close"],.arctop .arcx,.maph #mapClose,.wmh #wmClose,.fbx');
+  const has=box.querySelector('.mx,.catx,.qtop button[aria-label="Close"],.arctop .arcx,.maph #mapClose,.wmh #wmClose,.fbx');
   if(!has){const b=document.createElement('button');b.type='button';b.className='mx';b.textContent='×';b.setAttribute('aria-label','Close');
     b.addEventListener('click',e=>{e.stopPropagation();closeModal(m);});box.prepend(b);}
   const x=box.querySelector('.mx');if(x)x.hidden=!mxCan(m);
