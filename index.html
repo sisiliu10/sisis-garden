@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7896],["07-thought.js",8106],["07-thought2.js",8625],["07-voyage.js",8974],["07-group.js",9020],["08-garden.js",9195],["08-friendbook.js",9845],["08-ideas.js",10118],["09-cuelume.js",10207],["09-sound.js",12259],["10-play.js",12507],["10-fish.js",13019],["10-dogsheet.js",13424],["10-shiba.js",13426],["10-coins.js",13485],["10-potion.js",14181],["10-car.js",14453],["10-toys.js",14593],["10-zoo.js",14772],["10-whimsy.js",15169],["10-veg.js",15518],["10-gift.js",16408],["10-hearts.js",16466],["10-travel.js",16498],["10-flora.js",16578],["10-lawn.js",16730],["10-alpaca.js",16877],["03-barn.js",17102],["10-folk.js",17311],["10-town.js",17352],["10-serve.js",17462],["10-house.js",17694],["10-cave.js",18010],["10-arcade.js",18208],["10-crush.js",18429],["10-twofold.js",18633],["10-claw.js",18949],["10-booth.js",19134],["10-coop.js",19281],["10-egg.js",19722],["11-sfx.js",19834],["12-compost-chat.js",20123],["12-safety.js",20285],["12-pinboard.js",20379],["12-records.js",20458],["12-polish.js",20502],["12-likes.js",20690],["12-levels.js",20813],["12-juice.js",20922],["12-portal.js",21113],["12-first.js",21202],["13-loop.js",21320]],"gl":3,"b":24483};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7896],["07-thought.js",8106],["07-thought2.js",8625],["07-voyage.js",8974],["07-group.js",9020],["08-garden.js",9195],["08-friendbook.js",9845],["08-ideas.js",10118],["09-cuelume.js",10207],["09-sound.js",12259],["10-play.js",12507],["10-fish.js",13019],["10-dogsheet.js",13424],["10-shiba.js",13426],["10-coins.js",13485],["10-potion.js",14181],["10-car.js",14453],["10-toys.js",14593],["10-zoo.js",14772],["10-whimsy.js",15169],["10-veg.js",15518],["10-gift.js",16409],["10-hearts.js",16467],["10-travel.js",16499],["10-flora.js",16579],["10-lawn.js",16731],["10-alpaca.js",16878],["03-barn.js",17085],["10-folk.js",17294],["10-town.js",17335],["10-serve.js",17445],["10-house.js",17677],["10-cave.js",17993],["10-arcade.js",18191],["10-crush.js",18412],["10-twofold.js",18616],["10-claw.js",18932],["10-booth.js",19117],["10-coop.js",19264],["10-egg.js",19705],["11-sfx.js",19817],["12-compost-chat.js",20106],["12-safety.js",20268],["12-pinboard.js",20362],["12-records.js",20441],["12-polish.js",20485],["12-likes.js",20673],["12-levels.js",20796],["12-juice.js",20905],["12-portal.js",21096],["12-first.js",21185],["13-loop.js",21303]],"gl":3,"b":24466};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797329835',
+      release: 'garden@1797330358',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797329835'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797330358'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2185,9 +2185,9 @@ button.bnup .bnlvw{margin-right:6px}
 .alpbtns{display:flex;justify-content:center;margin-top:14px}
 .alpbtns[hidden]{display:none}
 .alpbtns .acell{width:25%;padding:4px 0;gap:4px}
-.alpbtns .acell img{width:44px;height:44px}
+.alpbtns .acell img{width:58px;height:58px}
 .alpbtns .acell b{font-size:14px;line-height:16px;color:#fffdf7;text-shadow:var(--out)}
-.alpbtns .acell:disabled{opacity:.45;filter:grayscale(1)}
+.alpbtns .acell:disabled{opacity:.5}
 #alpN.own{cursor:pointer}
 .alpin{width:120px;font-family:Silkscreen,monospace;font-size:16px;line-height:20px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
 .alppic.hop canvas{animation:alphop .5s steps(1,end)}
@@ -2220,7 +2220,7 @@ body.binOn #prompt{visibility:hidden}
 .alpfood,.alpbrush,.alppop,.alpwish{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
 .alpfood{left:0;top:51px;animation:alpfoodin .45s steps(1,end)}
 @keyframes alpfoodin{0%{transform:translate(-18px,36px)}33%{transform:translate(-12px,24px)}66%{transform:translate(-6px,9px)}100%{transform:none}}
-.alpwish{left:72px;top:6px;animation:alpwish 1.2s steps(1,end) infinite}
+.alpwish{left:92px;top:10px;animation:alpwish 1.2s steps(1,end) infinite}
 @keyframes alpwish{0%{transform:none}50%{transform:translateY(-3px)}}
 .alppop.up{animation:alpup .9s steps(1,end) forwards}
 @keyframes alpup{0%{transform:none}25%{transform:translate(calc(var(--dx)/3),-12px)}50%{transform:translate(calc(var(--dx)*2/3),-24px)}75%{transform:translate(var(--dx),-33px);opacity:1}100%{transform:translate(var(--dx),-39px);opacity:0}}
@@ -18187,15 +18187,16 @@ const VEG_STK={
   melon:[["........................","............aa..........","...........abba.........","...........aba..........",".......cddcabaccc.......","......ceffeeefeeec......","....cceeeffeeefeeecd....","...ceefeggffgeefeeefd...","...ceefgggffeeefehhfd...","..dfeegfggeffeeefhhfid..",".cefeggfeeeffehhfhhhifc.",".cefeggfeeeffhhhfhhhifc.",".cefeeefeeeffhhhfhhhifc.",".ceefeeefehhfhhhfhhhifc.",".cefeeefhhhffhhhfhhfifc.",".cefeehfhhhffhhhffffifc.","..dfehhfhhhffhhhifffid..","...chhhfhhhffhffifffc...","...chfihhhffhffifffid...","....cdiffhfifffiffcd....","......cffiifffiffc......",".......ccddcccdcc.......","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#1f5a2e","d":"#10241a","e":"#8fd17c","f":"#3c8a3a","g":"#b8e0a8","h":"#5c9a3c","i":"#2f7a3a"}],
   sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}]
 };
-function vegSticker(k,zz){const st=VEG_STK[k];
-  const [rows,pal]=st||VEG_ART[k]||[[''],{}],w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
+function vegSticker(k,zz){const st=VEG_STK[k];return vegStickerOf(st||VEG_ART[k]||[[''],{}],zz||(st?2:3));}
+function vegStickerOf(st,z){
+  const [rows,pal]=st,w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
   const x=c.getContext('2d'),art=new Set();rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch])art.add(i+','+y);}));
   // grow the outline by one pixel (all eight neighbours): the art, then the white edge, then a thin paper rim round it
   const grow=S=>{const o=new Set(S);S.forEach(p=>{const [a,b]=p.split(',').map(Number);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.add((a+dx)+','+(b+dy));});return o;};
   const white=grow(art),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
   put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);   // shadow below right, rim, white edge
   rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i+P,y+P,1,1);}}));
-  const z=zz||(st?2:3);c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+  c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 // Crop sprites use Garden 72. Inventory cards and the crate retain VEG_ART.
 const VEG_BPAL={W:'#c9a6e8',B:'#6a3aa0',b:'#6a3aa0',o:'#1f5a2e',D:'#2f7a3a',M:'#3c8a3a',m:'#5c9a3c',L:'#82b05a',H:'#b8e0a8',l:'#8fd17c',w:'#fffdf7',p:'#f4a7b9',r:'#e8506c',R:'#d9483b',q:'#c96f6f',x:'#5a3420',X:'#3b2a22',O:'#f2a03a',c:'#cf7652',y:'#ffd23f',Y:'#f2d16b',u:'#6a3aa0',v:'#b97a8c',a:'#a8e0da',A:'#6f9474',e:'#5f9a50',t:'#dfa868',T:'#c99b5c',s:'#dab78c',S:'#8a5a36'};
 // Mobile silhouettes fit within 15 x 17 pixels before snapping each pixel to the 30 x 30 planting grid.
@@ -19489,39 +19490,21 @@ function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c
   return c;}
 /* the portrait (Sisi, 15 Dec 2026: "Nicht gut designed", then "sieht aus wie ein Mensch"): the whole alpaca from the side,
    like the one in the garden but big: long neck, muzzle, banana ears, wool cloud on top, four legs, the red saddle cloth.
-   43 x 47 art pixels. Sleepy: the eye shut. */
-const ALP_BUST=['..............kk...........................','.............kCCk.kk.......................','.............kPCkkCCk......................','..........kkkkPCkkPCk......................','.........kWWWWCCkkPCk......................','........kWWWWWCCkkCCk......................','.......kWWWWWWWWWkCCk......................','......kWWWWWWWWWWWkk.......................','......kWWWWWWWWWWWWWk......................','.....kCCWWWWWWWWWWWWk......................','.....kCCCWWCCCCWWWWWk......................','....kCCCCCwkCCCWWWWWk......................','...kkCCCCCkkCCCCCWCk.......................','..kWWWWWCCkkCCCCCCCk.......................','.kWWWWWWWCCCCCCCCCCk.......................','kWNWWWWWWWCCCCCCCDk........................','kWNWWWWWWWCCKKCCCDk........................','.kWWWWWWWCCCCCCCCDCk.......................','..kNWWNWkCCCCCCCCDk........................','...kNNkk.kCCCCCCCDk........................','....kk....kCCCCCCDCk.......................','..........kCCCCCCDk........................','.........kCCCCCCCDk..kkkk..kkkk............','..........kCCCCCCDCkkCCCCkkCCCCk...........','..........kCCCCCCDkkCCCCCCCCCCCCkkkkk......','.........kCCCCCCCDkkCYRRRRRRRRRRRYCCCk.....','..........kCCCCCCDCCCYRppppppRRRRYCCCCkkkk.','..........kCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','.........kCCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','..........kCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','..........kCCCCCCDCCCYYYYYYYYYYYYYCCCDWWWWk','.........kCCCCCCCCCCCCCYCCYCCYCCYCCCCDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDk.','...........kkCCCCCCCDCCCCCCCCCDDDDDDDDDDDk.','.............kCCCCDDDDDDDDDDDDDDDkDDDDDDDk.','.............kCCCkDDDkkkkkkkkkDDDkDDDDDDk..','.............kCCCkDDDk.......kDDDkDDDkkk...','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kHHHkHHHk.......kHHHkHHHk.....','.............kHHHkHHHk.......kHHHkHHHk.....','..............kkk.kkk.........kkk.kkk......'];
-const ALP_BUST_PAL={k:'#2a2430',C:'#f6ead2',W:'#fffdf7',D:'#d9c4a3',P:'#f4a7b9',p:'#f4a7b9',K:'#f4a7b9',N:'#6b4430',H:'#6b4430',w:'#ffffff',e:'#4a3830',R:'#e8506c',Y:'#ffd23f'};
+   43 x 47 art pixels, then (15 Dec, "portrait ugly", "sticker amateur") redrawn with shading from tools/alp_stickers.py:
+   a round head with a wool tuft, a big eye, blush, a fluffy body. Sleepy: the eye shut. */
+const ALP_PORT=[[".................aba.......................",".............aaaacba...a...................","............acccccdeaaaba..................",".........aaacffcccdeaccdg..................","........acccfccbcbdeccdea..................",".......acfccccbbcbdeccdea..................","......acfcbccbbbcbeccbdea..................","......accbbbbbbhcbbbceea...................","......acbbbhhhhhcbbbhbaa...................","......achbhhffccchbcffcba..................",".....acccfffccccccbcccbba..................",".....accfffcicccbbbcbbbha..................","...aaaccfcciicbbbbbbbbhha..................","..acccccccciibbbbbbbbhhha..................",".accfffcccbbbbbbbbbbbhha...................",".jkkfcccbbbhbbbbbbbbhhha...................",".accccbbbbdddbbbbbhhhhha...................",".acccbbbbbhhbbbbbhhhhha....................",".acbbbkbbhhhbbbhhhhhhha....................","..ahkkbhhhhbbbhhhhhhaa.....................","...aahhhhahhhhhhhhhha......................",".....aaaaacfcchbbbbhaaaaa..aaaa............",".........acfcccbbbbhaccccaacccca...........",".........accccbbbbbhcffccbcffccbaaaa.......",".........acccbbbbbhhcfccdddllllbaccca......",".........accbbbbbbhhccdddddllllllfccba.....",".........accbbbbbhhhcllmlllllllnllcbbhaa...","..........abbbbbhhhbboomooooooonopbbbhcca..","..........abbbbbhhhbboomooooooonopbbhhbba..","...........ahbbhhhbhhoomooooooonopbccccbha.","...........ahhhhhhhhhoomooooooonopcffccba..","............ahhhhhhccoomooooooonopcccbbha..",".............aaacccccppmpppppppnppccbbbha..","...............accccccnmnmnmnmnmnbbbbbhha..","...............accccccqbqbqbqbqbqcchhhha...","................acffccbbbbbbbbhhcfcchaa....","................acccbbhbbcffchhcfccbhba....","................acbbbbhbbbbcbhhccbbbbba....","................abbbbbhbbbbbbbhcbbbhhba....",".................abbbbabbbbbbhbbhbhhbba....",".................abbbaabbbbhhbbbaabbba.....",".................abbbaabbbhhabbbaabbba.....",".................abbbaabbbaaabbbaabbba.....",".................abbbaabbba.abbbaabbba.....",".................jkkkkjkkkkjjkkkkjkkkkj....",".................jkkkkjkkkkjjkkkkjkkkkj....","..................jjjj.jjjj..jjjj.jjjj....."],{"a":"#8a5a36","b":"#f6ead2","c":"#fffdf7","d":"#f4a7b9","e":"#d9c4a3","f":"#ffffff","g":"#b97a8c","h":"#d9c4a3","i":"#2a2430","j":"#3b2a22","k":"#5a3420","l":"#e8506c","m":"#ffd23f","n":"#f2d16b","o":"#d9483b","p":"#c96f6f","q":"#dfa868"}];
+const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijcjcjcjcjcjcjcjcjcjci.",".icicicicikekicicicici..","..i.i.i.i.kek.i.i.i.i...",".........ijjji..........","........ijiiiji.........",".........iccci..........","..........iii...........","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f","k":"#3b2a22"}],"Nap":[["........................","........................","....................a...",".......aa..........aba..","......acda........abcba.",".....accda.........aba..","....accca...........a...","...acccca...............","..accccca...............","..accccca...............","..accccca.........a.....","..acccccca.......ada....","..acccccda......aabaa...","..acccccdda....adbcbda..","..acccccdddaa...aabaa...","..acccccdddddaaaaada....","...accccdddddddddda.....","....accceeeeeeeeea......",".....acceeeeeebea.......","......aceeeeebcba.......",".......aaaaaaaba........","..............a.........","........................","........................"],{"a":"#8a5a36","b":"#ffd23f","c":"#f2d16b","d":"#f2d16b","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","...dacccccccccccccccca..","..defeeggggggggggggggga.","..dfeeeggggggggggggggga.","..deeeeggggggggggggggga.","..dhehhiiiiiiiiiiiiiiia.","...djkkkkkkkkkkkkkkkkkj.","....ililililililililili.","....ililililililililili.","....imimimimimimimimimi.","....imimimimimimimimimi.","....ininininininininini.","....ininininininininini.",".....i.i.i.i.i.i.i.i.i..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#b97a8c","e":"#f4a7b9","f":"#ffffff","g":"#a06c48","h":"#eba3bb","i":"#8a5a36","j":"#3b2a22","k":"#6b4430","l":"#fffdf7","m":"#f6ead2","n":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
 /* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
 let alpFace={eyes:'',mouth:0};
-function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_BUST[0].length;c.height=ALP_BUST.length;alpPicDraw(c,mood,face);return c;}
-function alpPicDraw(c,mood,face){const x=c.getContext('2d'),P=(i,j,col)=>{x.fillStyle=ALP_BUST_PAL[col];x.fillRect(i,j,1,1);};x.clearRect(0,0,c.width,c.height);
-  ALP_BUST.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_BUST_PAL[ch])P(i,j,ch);}));
-  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open');
-  if(eyes!=='open'){[[10,11],[11,11],[10,12],[11,12]].forEach(([i,j])=>P(i,j,'C'));
-    (eyes==='happy'?[[9,12],[10,11],[11,12]]:[[9,12],[10,12],[11,12]]).forEach(([i,j])=>P(i,j,'k'));}
-  if(face.mouth){[[3,18],[6,18]].forEach(([i,j])=>P(i,j,'N'));[[4,18],[5,18]].forEach(([i,j])=>P(i,j,'P'));[[4,19],[5,19]].forEach(([i,j])=>P(i,j,'N'));}}
-const ALP_ART={
-  Feed:P=>{   /* a carrot from your own beds */
-    P(6,5,5,3,'#f2a03a');P(6,8,4,3,'#f2a03a');P(7,11,3,2,'#f2a03a');P(7,13,2,1,'#f2a03a');P(8,14,1,1,'#f2a03a');
-    P(6,5,1,3,'#dfa868');P(9,8,1,3,'#cf7652');P(8,9,1,1,'#cf7652');P(7,6,1,1,'#cf7652');
-    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#7dc46c');P(9,1,2,1,'#7dc46c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#7dc46c');P(6,3,1,2,'#7dc46c');},
-  Ride:P=>{   /* the red saddle cloth with its gold trim */
-    P(2,4,12,7,'#e8506c');P(3,3,10,1,'#e8506c');P(2,11,12,1,'#ffd23f');P(2,4,1,8,'#ffd23f');P(13,4,1,8,'#ffd23f');
-    P(4,4,4,1,'#f4a7b9');P(5,6,6,3,'#e8506c');P(6,7,4,1,'#ffd23f');P(4,12,1,2,'#ffd23f');P(11,12,1,2,'#ffd23f');},
-  Pet:P=>{   /* a heart */
-    P(2,3,5,2,'#e8506c');P(9,3,5,2,'#e8506c');P(1,5,14,3,'#e8506c');P(2,8,12,2,'#e8506c');P(4,10,8,2,'#e8506c');P(6,12,4,1,'#e8506c');P(7,13,2,1,'#e8506c');
-    P(3,4,2,2,'#f4a7b9');P(2,5,1,2,'#f4a7b9');P(11,8,2,2,'#c96f6f');P(9,10,2,1,'#c96f6f');},
-  Brush:P=>{   /* a wooden brush, bristles down */
-    P(1,5,14,4,'#a06c48');P(1,5,14,1,'#c99b5c');P(2,8,12,1,'#8a5a36');
-    for(let i=0;i<6;i++)P(2+i*2,9,1,4,'#f6ead2');P(10,2,4,3,'#c99b5c');P(10,2,4,1,'#dab78c');}};
-/* Nap's moon: cut the inner circle out after drawing (alpStk can't draw holes) */
-function alpBtnArt(k){const c=alpStk(16,16,P=>{if(k!=='Nap')return ALP_ART[k](P);
-  P(3,3,7,10,'#f2d16b');P(2,5,1,6,'#f2d16b');P(4,2,4,1,'#f2d16b');P(4,13,4,1,'#f2d16b');P(3,4,2,3,'#f2d16b');
-  P(12,2,1,3,'#f2d16b');P(11,3,3,1,'#f2d16b');});
-  if(k==='Nap'){const x=c.getContext('2d');x.clearRect(8,4,5,10);x.clearRect(7,5,1,8);x.fillStyle='#2a2430';
-    x.fillRect(8,4,1,1);x.fillRect(7,5,1,1);x.fillRect(6,6,1,7);x.fillRect(7,13,1,1);x.fillRect(8,14,1,1);}
-  return c;}
+function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_PORT[0][0].length;c.height=ALP_PORT[0].length;alpPicDraw(c,mood,face);return c;}
+function alpPicDraw(c,mood,face){const x=c.getContext('2d'),[rows,pal]=ALP_PORT,P=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1);};x.clearRect(0,0,c.width,c.height);
+  rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch])P(i,j,pal[ch]);}));
+  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),ink='#2a2430',wool=pal[rows[12][10]],pink='#f4a7b9',brn='#6b4430';
+  if(eyes!=='open'){for(let j=11;j<=13;j++)for(let i=11;i<=12;i++)P(i,j,wool);
+    (eyes==='happy'?[[10,13],[11,12],[12,12],[13,13]]:[[10,13],[11,13],[12,13],[13,13]]).forEach(([i,j])=>P(i,j,ink));}
+  if(face.mouth){[[3,18],[6,18],[4,18],[5,18]].forEach(([i,j])=>P(i,j,brn));[[4,19],[5,19]].forEach(([i,j])=>P(i,j,pink));}}
+/* the action stickers (tools/alp_stickers.py), die-cut like the seed stickers; Feed is the seed catalogue's own carrot */
+function alpBtnArt(k){return k==='Feed'?vegSticker('carrot',2):vegStickerOf(ALP_STK[k],2);}
 const ALP_RATE={f:4*3600e3,j:5*3600e3,r:6*3600e3,c:8*3600e3},ALP_NAP=180e3;
 const alpNow=()=>Date.now()+(window.__alpSkip||0);   /* the tests can move the clock on */
 const alpDay=()=>{const d=new Date(alpNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -19667,7 +19650,7 @@ function alpFeedShow(vk,done){const tile=alpTile();if(!tile){done();return;}alpB
   setTimeout(step,450);}
 /* Brush: the brush follows your finger over the wool */
 function alpBrushSet(on){alpBrushOn=!!on&&!visiting;const tile=alpTile();if(!tile)return;tile.classList.toggle('brushing',alpBrushOn);
-  let b=tile.querySelector('.alpbrush');if(alpBrushOn&&!b){b=alpBtnArt('Brush');b.className='alpbrush';b.style.width=b.width*3+'px';b.style.height=b.height*3+'px';b.style.left='70px';b.style.top='60px';tile.append(b);}
+  let b=tile.querySelector('.alpbrush');if(alpBrushOn&&!b){b=alpBtnArt('Brush');b.className='alpbrush';b.style.left='66px';b.style.top='58px';tile.append(b);}
   if(!alpBrushOn&&b)b.remove();const bt=alpM.querySelector('.alpbtns [data-k=Brush]');if(bt)bt.classList.toggle('on',alpBrushOn);
   clearTimeout(alpBrushIdle);if(alpBrushOn){alpLast=null;alpBrushIdle=setTimeout(()=>alpBrushSet(false),8000);}}
 function alpRubAt(px,py){const b=alpTile().querySelector('.alpbrush');if(b){b.style.left=(Math.round((px-27)/3)*3)+'px';b.style.top=(Math.round((py-30)/3)*3)+'px';}
@@ -24478,7 +24461,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797329835"></script>
+<script src="config.js?v=1797330358"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24646,7 +24629,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 11:17';
+  const BUILD = '15.12. 11:25';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25630,7 +25613,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:17';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:25';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
