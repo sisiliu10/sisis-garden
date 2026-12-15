@@ -136,7 +136,7 @@ function srvTip(i,quiet){const v=srv.tips[i];if(!v)return false;srv.tips[i]=0;sr
 
 /* ---- drawing ---- */
 function srvLoop(){if(!srv)return;const now=performance.now(),dt=Math.min(.1,(now-srv.last)/1000);srv.last=now;srvTick(dt);if(!srv)return;srvDraw(now);srv.raf=requestAnimationFrame(srvLoop);}
-function srvBox(x,y,w,h,fill,line){R(x+1,y,w-2,h,line);R(x,y+1,w,h-2,line);R(x+2,y+1,w-4,h-2,fill);R(x+1,y+2,w-2,h-4,fill);}
+function srvBox(x,y,w,h,fill,line){cfRR(x,y,w,h,line,h>14&&w>14?3:1);cfRR(x+1,y+1,w-2,h-2,fill,h>14&&w>14?2:1);}   /* rounder (Sisi, 15 Dec 2026) */
 function srvText(s,x,y,sz,col,al,outline){const c=X;c.font=sz+'px "Pixelify Sans"';c.textAlign=al||'left';c.textBaseline='top';
   if(outline){c.fillStyle=SRV_INK;for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])c.fillText(s,x+dx,y+dy);}c.fillStyle=col||SRV_INK;c.fillText(s,x,y);}
 function srvCoin(x,y){R(x+1,y,5,7,'#c99b5c');R(x,y+1,7,5,'#c99b5c');R(x+1,y+1,5,5,'#ffd23f');R(x+3,y+2,1,3,'#c99b5c');}

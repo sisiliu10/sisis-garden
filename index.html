@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7887],["07-thought.js",8097],["07-thought2.js",8616],["07-voyage.js",8965],["07-group.js",9011],["08-garden.js",9186],["08-friendbook.js",9838],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13023],["10-dogsheet.js",13428],["10-shiba.js",13430],["10-coins.js",13489],["10-potion.js",14339],["10-car.js",14611],["10-toys.js",14751],["10-zoo.js",14930],["10-whimsy.js",15359],["10-veg.js",15708],["10-gift.js",16593],["10-hearts.js",16655],["10-letter.js",16687],["10-travel.js",16840],["10-flora.js",16979],["10-lawn.js",17131],["10-alpaca.js",17278],["03-barn.js",17606],["10-folk.js",17820],["10-town.js",17861],["10-serve.js",17971],["10-house.js",18248],["10-cave.js",18564],["10-arcade.js",18762],["10-crush.js",18983],["10-twofold.js",19187],["10-claw.js",19503],["10-booth.js",19688],["10-coop.js",19835],["10-egg.js",20276],["11-sfx.js",20388],["12-compost-chat.js",20677],["12-safety.js",20839],["12-pinboard.js",20933],["12-records.js",21012],["12-polish.js",21056],["12-likes.js",21244],["12-levels.js",21367],["12-juice.js",21492],["12-portal.js",21683],["12-first.js",21772],["13-loop.js",21891]],"gl":3,"b":25141};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4849],["03-cafe-yard.js",5202],["03-focus.js",5489],["04-quiz.js",5759],["04-games.js",6408],["04-party.js",6609],["04-hang.js",6733],["04-slf.js",6843],["04-draw.js",6944],["05-live.js",7147],["06-ui.js",7252],["07-world.js",7521],["07-worldmap.js",7899],["07-thought.js",8109],["07-thought2.js",8628],["07-voyage.js",8977],["07-group.js",9023],["08-garden.js",9198],["08-friendbook.js",9850],["08-ideas.js",10124],["09-cuelume.js",10213],["09-sound.js",12265],["10-play.js",12513],["10-fish.js",13035],["10-dogsheet.js",13440],["10-shiba.js",13442],["10-coins.js",13501],["10-potion.js",14351],["10-car.js",14623],["10-toys.js",14763],["10-zoo.js",14942],["10-whimsy.js",15371],["10-veg.js",15720],["10-gift.js",16605],["10-hearts.js",16667],["10-letter.js",16699],["10-travel.js",16852],["10-flora.js",16991],["10-lawn.js",17143],["10-alpaca.js",17290],["03-barn.js",17618],["10-folk.js",17832],["10-town.js",17873],["10-serve.js",17983],["10-house.js",18260],["10-cave.js",18576],["10-arcade.js",18774],["10-crush.js",18995],["10-twofold.js",19199],["10-claw.js",19515],["10-booth.js",19700],["10-coop.js",19847],["10-egg.js",20288],["11-sfx.js",20400],["12-compost-chat.js",20689],["12-safety.js",20851],["12-pinboard.js",20945],["12-records.js",21024],["12-polish.js",21068],["12-likes.js",21256],["12-levels.js",21379],["12-juice.js",21504],["12-portal.js",21695],["12-first.js",21784],["13-loop.js",21903]],"gl":3,"b":25153};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797354792',
+      release: 'garden@1797354888',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354792'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354888'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6491,7 +6491,7 @@ function cafeWallTops(){const C='#f6ead2',D='#dab78c',hi='#f6ead2',post='#6e4632
 /* a computer sees more than the room's width: there the café's own walls go on to the screen's edges, plaster with timber
    framing and a window each side with the day outside, down to the front wall; the terrace and lawn stay below */
 function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#a8e0da');R(a,-40,b-a,2,'#fffdf7');R(a,-38,b-a,1,'#eef3f2');   /* 15 Dec 2026: soft mint (Sisi: calmer, cuter) */
-  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;R(x,-33,22,1,'#eef3f2');R(x,-33,1,22,'#eef3f2');R(x+21,-32,1,21,'#fffdf7');R(x+1,-12,21,1,'#fffdf7');}}   /* sage panels under the shelf, on a computer all along the walls */
+  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;cfRR(x,-33,22,22,'#eef3f2',4);cfRR(x+1,-32,20,20,'#a8e0da',3);}}   /* rounded panels (Sisi, 15 Dec 2026) */   /* sage panels under the shelf, on a computer all along the walls */
 function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f6ead2',Tm='#8a5a36';
   /* 15 Dec 2026 (Sisi: "Café sieht im Browser komisch aus"): on a computer the room simply goes on to the screen's edges:
      the same plaster and sage panels above, dark green boards behind, the same walnut floor; no posts, no lone windows */
@@ -6514,10 +6514,20 @@ function cafeUpperWall(t,nt){const top=-160,P='#f6ead2',Ps='#f6ead2',ink=CF_INK;
   cfWainscot(-10,CFW+10,6);
   /* (no shelf under the name: Sisi, 15 Dec 2026, picked a free wall) */
   /* two framed prints (on a computer they hang on the side walls, the name is bigger there) */
-  cfPrints(cafeDesk()?[[-60,-112],[CFW+28,-112]]:[[48,-112],[CFW-80,-112]]);cafeUpperWall2(t,nt);}
-function cfPrints(at){const ink=CF_INK;at.forEach(([x,y],i)=>{R(x,y,32,26,ink);R(x+1,y+1,30,24,'#c99b5c');R(x+3,y+3,26,20,'#fffdf7');
-    if(i===0){R(x+11,y+10,10,8,'#8a5a36');R(x+21,y+12,3,3,'#8a5a36');R(x+12,y+9,8,1,'#cf9670');for(let k=0;k<3;k++)R(x+13+k*3,y+5-(k%2),1,3,'#b5aa93');}   /* a cup of coffee */
-    else{R(x+8,y+12,16,9,'#cf7652');R(x+9,y+11,14,1,'#f2a03a');R(x+10,y+9,2,2,'#e8506c');R(x+15,y+8,2,2,'#e8506c');R(x+20,y+9,2,2,'#e8506c');}});}   /* a tart */
+  const py=cfTitle.hidden?-112:Math.round((cfTitle.getBoundingClientRect().top+cfTitle.offsetHeight/2)/S-RY-13);   /* the prints beside the name, centred on it */
+  cfPrints(cafeDesk()?[[-60,py],[CFW+28,py]]:[[38,py],[CFW-70,py]]);cafeUpperWall2(t,nt);}
+/* a rounded box on the pixel grid (Sisi, 15 Dec 2026: "weniger eckige Kanten"): r = how round, rows cut at the corners;
+   top/bot false keeps those corners square */
+const CF_RRC={1:[1],2:[2,1],3:[3,1,1],4:[4,2,1,1],5:[5,3,2,1,1]};
+function cfRR(x,y,w,h,c,r,top,bot){const k=CF_RRC[r]||[];X.fillStyle=c;for(let i=0;i<h;i++){let n=0;
+    if(top!==false&&i<k.length)n=k[i];if(bot!==false&&h-1-i<k.length)n=Math.max(n,k[h-1-i]);X.fillRect(x+n,y+i,w-2*n,1);}}
+function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, picked them over arches and a bare wall) */
+  at.forEach(([x,y],i)=>{const cx=x+16,cy=y+13;
+    disc(cx,cy,14,ink);disc(cx,cy,13,i?'#a8e0da':'#f4a7b9');disc(cx,cy,11,'#fffdf7');
+    if(i===0){const ux=cx-6,uy=cy-2;cfRR(ux,uy,10,8,'#c69f72',2,false,true);R(ux,uy,10,1,'#f6ead2');R(ux+10,uy+2,2,1,'#c69f72');R(ux+11,uy+2,1,3,'#c69f72');R(ux+10,uy+4,2,1,'#c69f72');
+      ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
+    else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
+      [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}   /* a strawberry cake on a mint plate */
 function cafeUpperWall2(t,nt){const top=-160,ink=CF_INK;
   /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#17132e');X.globalAlpha=1;}
@@ -6594,7 +6604,7 @@ function cafeWindow(t,nt,wx){
 const CF_LAMPX=[76,140];
 function cafeBarWall(){X.save();X.beginPath();X.rect(34,3,43,35);X.clip();X.translate(-72,0);cafeBarWall0();X.restore();}   // the chalkboard menu, left of the machine
 function cafeBarWall0(){
-  const bx=106,by=4;R(bx,by,42,32,CF_INK);R(bx+1,by+1,40,30,'#8a5a36');R(bx+3,by+3,36,26,'#2d2d35');R(bx+1,by+1,40,1,'#c69f72');
+  const bx=106,by=4;cfRR(bx,by,42,32,CF_INK,4);cfRR(bx+1,by+1,40,30,'#dab78c',3);cfRR(bx+3,by+3,36,26,'#2d2d35',2);R(bx+4,by+1,34,1,'#f6ead2');   /* rounded, light frame (Sisi, 15 Dec 2026) */
   const ch='#f6ead2';R(bx+11,by+6,20,2,ch);   // MENU
   R(bx+6,by+12,5,4,ch);R(bx+11,by+13,1,2,ch);R(bx+7,by+12,3,1,'#8a5a36');R(bx+5,by+16,7,1,'#dfa868');   // a cup
   [11,8,10].forEach((w,i)=>R(bx+15,by+12+i*3,w,1,ch));
@@ -7515,9 +7525,11 @@ function cfCoatStand(x,y){X.globalAlpha=.2;ell(x+2,y+1,7,1,'#3b2a22');X.globalAl
 
 // the café's name in the sky above it, set like the garden's "Sisi's Garden" (Sisi, 8 Dec 2026: lay it out like the garden)
 const cfTitle=document.createElement('div');cfTitle.className='title cftitle';cfTitle.innerHTML='<div class="t1">Caf\u00e9</div><div class="t2">Puck</div>';cfTitle.hidden=true;document.body.appendChild(cfTitle);
-function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),y=Math.round(cfTall()?(RY-66)*S-h:y0);   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
+/* the name sits where the garden's title sits when you come in, then scrolls with the room */
+let cfTitleW=null;function cfTitleWy(){if(cfTitleW===null){const g=document.getElementById('title')?.getBoundingClientRect().top||0;if(g<=0)return 0;cfTitleW=g/S-RY;}return (RY+cfTitleW)*S;}
+function cafeTitlePlace(){const h=cfTitle.offsetHeight||Math.round(48*(titleS||S)),roof=(RY-20)*S,y0=roof-h-10*(titleS||S),gt=cfTitleWy(),y=Math.round(gt>0?gt:cfTall()?(RY-66)*S-h:y0);   /* Sisi, 15 Dec 2026: the name at the same height as the garden's title */   /* phone: the name hangs on the tall wall above the shelf (Sisi: higher) */   /* phone (Sisi, 14 Dec 2026: "too far down"): halfway up the sky between the buttons and the roof */cfTitle.hidden=y<(cafeDesk()||gt>0?8:56);   // just above the roof's ridge, as big as the garden's title (11 Dec); no room above it: no name   // above the roof's ridge (9 Dec: the roof is taller now)   // no room above the roof (a phone with the terrace): no title on top of the bar
   cfTitle.style.setProperty('--s',titleS||S);cfTitle.style.top=Math.round(y)+'px';cfTitle.style.left=Math.round((RX+CFW/2)*S-innerWidth/2)+'px';}
-setInterval(()=>{if(!(scene==='house'&&hroom===5))cfTitle.hidden=true;},250);
+setInterval(()=>{if(!(scene==='house'&&hroom===5)){cfTitle.hidden=true;cfTitleW=null;}},250);
 window.__cafeFree=(x,y)=>!cafeBlocked(x,y);   // tests: is this floor walkable
 window.__idaNow=()=>{const s=idaState(),A=idaNow().a;return {act:A.act,talk:idaTalkNow(),x:s.x,y:s.y,sit:s.sit,away:s.away||null,walk:!!s.walk,out:!!s.out};};
 /* ================= Café Ida, the furniture and the room's surfaces, drawn new (Sisi, 8 Dec 2026) =================
@@ -7754,7 +7766,7 @@ function cf3FrontCounter(t){const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   X.globalAlpha=.25;R(x0+4,111,x1-x0,3,'#3b2a22');X.globalAlpha=1;
   R(x0,84,x1-x0,6,CF_INK);R(x0+1,85,x1-x0-2,4,'#eef3f2');R(x0+1,85,x1-x0-2,1,'#ffffff');R(x0+1,88,x1-x0-2,1,'#cfd6da');   // a marble top (11 Dec)
   R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#f6ead2');R(x0+2,90,x1-x0-4,1,'#fffdf7');   // cream painted panels (11 Dec, against the walnut floor; Sisi found green too heavy)
-  for(let x=x0+2;x<x1-12;x+=24){R(x+3,93,18,12,'#d9c4a3');R(x+4,94,16,10,'#f6ead2');R(x+4,94,16,1,'#fffdf7');}   // framed panels
+  for(let x=x0+2;x<x1-12;x+=24){cfRR(x+3,93,18,12,'#d9c4a3',3);cfRR(x+4,94,16,10,'#f6ead2',2);R(x+6,94,12,1,'#fffdf7');}   // framed panels
   R(x0+2,107,x1-x0-4,3,'#4a3830');R(x0+2,110,x1-x0-4,1,'#f2d16b');   // a dark kick and a brass foot rail
   // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine (11 Dec, redrawn: every cake a little outlined sprite with its layers): curved glass on a walnut base
@@ -20792,7 +20804,7 @@ function srvTip(i,quiet){const v=srv.tips[i];if(!v)return false;srv.tips[i]=0;sr
 
 /* ---- drawing ---- */
 function srvLoop(){if(!srv)return;const now=performance.now(),dt=Math.min(.1,(now-srv.last)/1000);srv.last=now;srvTick(dt);if(!srv)return;srvDraw(now);srv.raf=requestAnimationFrame(srvLoop);}
-function srvBox(x,y,w,h,fill,line){R(x+1,y,w-2,h,line);R(x,y+1,w,h-2,line);R(x+2,y+1,w-4,h-2,fill);R(x+1,y+2,w-2,h-4,fill);}
+function srvBox(x,y,w,h,fill,line){cfRR(x,y,w,h,line,h>14&&w>14?3:1);cfRR(x+1,y+1,w-2,h-2,fill,h>14&&w>14?2:1);}   /* rounder (Sisi, 15 Dec 2026) */
 function srvText(s,x,y,sz,col,al,outline){const c=X;c.font=sz+'px "Pixelify Sans"';c.textAlign=al||'left';c.textBaseline='top';
   if(outline){c.fillStyle=SRV_INK;for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])c.fillText(s,x+dx,y+dy);}c.fillStyle=col||SRV_INK;c.fillText(s,x,y);}
 function srvCoin(x,y){R(x+1,y,5,7,'#c99b5c');R(x,y+1,7,5,'#c99b5c');R(x+1,y+1,5,5,'#ffd23f');R(x+3,y+2,1,3,'#c99b5c');}
@@ -25136,7 +25148,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797354792"></script>
+<script src="config.js?v=1797354888"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25304,7 +25316,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 18:13';
+  const BUILD = '15.12. 18:14';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26313,7 +26325,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 18:13';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 18:14';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
