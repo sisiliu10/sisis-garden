@@ -5,6 +5,18 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 18:10: nach links wischen ins Café (live)
+- Sisi: "vom Garten andere Richtung -> Café". Finger nach links im Garten -> Café, im Café nach rechts -> Garten (`sideSwipe` in 10-travel.js). Journey "swipe glide" prüft alle vier Richtungen.
+
+## 15 Dec 2026, 18:05: Café ohne Regal (live)
+- Sisi: langes Regal unter dem Namen "echt nicht schön"; aus drei Varianten (kein Regal, kleines Brett, Wimpelkette) wählte sie: kein Regal.
+- Die 2 Ida-Chat-Checks in "cafe" schlagen auch auf main ohne diese Änderung fehl.
+
+
+## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
+- Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
+- Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.
+- z z z ruhiger: langsamerer Zyklus (4.5 s), steigen 1 Pixel pro Schritt.
 ## 15 Dec 2026, 17:25: Wischen mit Schwung, nach rechts in die Arcade (live)
 - Sisi: "hoch und runter wischen im garten und im cafe sollte smoother sein". Garten: kein 8-px-Ruck am Anfang, nach dem Loslassen gleitet die Ansicht mit Schwung aus (`scrollFling`, 10-travel.js), Antippen stoppt sie nur. Café: Wischen scrollt jetzt (`cfBrowse`), Tippen läuft beim Loslassen.
 - Sisi: "wenn ich nach rechts swipe will ich im arcade landen". Finger nach rechts im Garten -> Arcade, nach links in der Arcade -> Garten (schnell, >=70 px, seitlich; das alte Bild gleitet weg, `swipeSlide`). Annahme: "rechts" = Fingerrichtung.

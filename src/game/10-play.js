@@ -203,10 +203,8 @@ let riding=false,pendRide=false;
 function alpIdle(){return !riding&&!livePeers().some(p=>p.ride);}
 /* lying down (Sisi, 15 Dec 2026, her reference): a round loaf with the head resting in front on the ground, ears up,
    eyes shut (a lid with one lash), a pink cheek; drawn from a pixel map, mirrored when it faces right */
-const ALP_LIE=["....C...C.....................","...CKC.CKC....................","...CCCCCCC.......WWWWWWW......","..WCCCCCCCC...WWWCCRRRRCCW....",
-  ".WCCCCCCCCCSWCCCCCCRRRRCCCW...",".CCCCCCCCCCSCCCCCCCYYYYCCCCW..","WCCCHHCCCCCSCCCCCCCYCCYCCCCCW.","WCCCCHCKKCCSCCCCCCCCCCCCCCCCCW",
-  "WWWCCCCCCCSCCCCCCCCCCCCCCCCCCW","NWWWCCCCCSCCCCCCCCCCCCCCCCCCCS","WWWSCCCCSSCCCCCCCCCCCCCCCCCCSS",".SSSSSSSSSSSSSSSSSSSSSSSSSSSS."];
-const ALP_LIEC={W:'#fffaf0',C:'#f4ecdc',S:'#d8ccb2',H:'#6b5a46',N:'#2a2430',K:'#f4a7b9',R:'#e8506c',Y:'#f2c94c'};
+const ALP_LIE=["....C...C.....................","...CKC.CKC....................","...CCCCCCC.......WWWWWWW......","..WCCCCCCCC...WWWCCRRRRCCW....",".WCMMMMMCCCSWCCCCCCRRRRCCCW...",".CMWMMMMMRRSCCCCCCCYYYYCCCCW..","WCMMMMMMCCCSCCCCCCCYCCYCCCCCW.","WCCCCCCCCCCSCCCCCCCCCCCCCCCCCW","WWWCCCCCCCSCCCCCCCCCCCCCCCCCCW","NWWWCCCCCSCCCCCCCCCCCCCCCCCCCS","WWWSCCCCSSCCCCCCCCCCCCCCCCCCSS",".SSSSSSSSSSSSSSSSSSSSSSSSSSSS."];
+const ALP_LIEC={M:'#f4a7b9',Q:'#e8506c',W:'#fffaf0',C:'#f4ecdc',S:'#d8ccb2',H:'#6b5a46',N:'#2a2430',K:'#f4a7b9',R:'#e8506c',Y:'#f2c94c'};
 function drawAlpacaLying(x,y,dir){const w=ALP_LIE[0].length,h=ALP_LIE.length,x0=x-15,y0=y-h;if(X===g)ell(x+1,y,14,2,'rgba(40,80,40,.28)');
   ALP_LIE.forEach((r,j)=>[...r].forEach((ch,i)=>{const c=ALP_LIEC[ch];if(c)R(dir>0?x0+w-1-i:x0+i,y0+j,1,1,c);}));}
 function drawAlpaca(x,y,dir,frame,t,tuck){
