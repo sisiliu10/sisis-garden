@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 18:15: Lichtpunkte auf der Farm weg (live, Sisi: "Die Lichter Punkte da raus")
+- Die drei runden Lichtkugeln nachts auf der Farm waren der Schein der entfernten Laternen, gezeichnet in `07-world.js`; jetzt raus.
+
 ## 15 Dec 2026, 18:10: nach links wischen ins Café (live)
 - Sisi: "vom Garten andere Richtung -> Café". Finger nach links im Garten -> Café, im Café nach rechts -> Garten (`sideSwipe` in 10-travel.js). Journey "swipe glide" prüft alle vier Richtungen.
 

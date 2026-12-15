@@ -51,17 +51,7 @@ function drawAtmosphere(t){
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
-    if(scene==='garden'&&camR+H>OY+600){
-      g.save();g.globalCompositeOperation='lighter';
-      /* the farm's lanterns (the two glows of the old farm house are gone with the barn, Sisi 14 Dec 2026) */
-      for(const [x,y,r] of [[31,668,14],[105,762,13],[135,762+82*Math.floor((vgBeds()-1)/2),13]]){
-        for(let j=3;j>=1;j--){
-          g.globalAlpha=night*(j===1?.36:.12);
-          disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');
-        }
-      }
-      g.restore();
-    }
+    /* no light dots on the farm at night: the lanterns are gone (Sisi, 15 Dec 2026: "Die Lichter Punkte da raus") */
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
     const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#3a2a08');disc(wxp,wyp,5,'#7a5a14');
