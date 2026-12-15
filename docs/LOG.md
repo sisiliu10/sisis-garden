@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 14:55: Briefe an Freunde (live)
+- Sisi: "Freunden Briefe schreiben, kommen in deren Briefkasten an". `10-letter.js`, Zeile `ltr-<host>` (letzte 5, 200 Zeichen, 3/Tag/Freund). Schreiben: "Write" im Briefkasten, "Letter" am Briefkasten des Freundes, Freundebuch, Reply. Report im Brief. Herz +2.
+- Sisi als Nächstes: ein Bild malen oder ein Erlebnis schenken, beides soll im Briefkasten landen.
+
 ## 15 Dec 2026, 14:55: kleine Laternen weg (live, Sisi: "die kleinen mini Laternen bitte weg")
 - Auf der Farm keine Laternen mehr an den Wegen und keine kleine Lampe am letzten Beet (`farmGarden`, `drawVegSoil`).
 
