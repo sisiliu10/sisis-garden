@@ -243,6 +243,13 @@ login: Supabase. Email: Resend.
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).
+  Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
+  visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
+  g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
+  public row `isl`. No coins for likes. Journey "likes".
+- Your island (`12-likes.js` + `renderMap` in `07-world.js`): the islands map (online chip) draws every garden as an island
+  from its public row `isl` (house kind, beds and crops, sown plants, flag, likes, views); "My island" sets name and flag
+  (`home.isl`). Phone: Idea Island on top, two staggered columns; most liked first.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

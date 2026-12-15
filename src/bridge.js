@@ -913,6 +913,42 @@
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
+     A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
+     visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).
+     The host's game adds them up and shows the totals on its island (public garden row, isl.l / isl.w). */
+  const likeDoc = o => { o = o && typeof o === 'object' ? o : {}; return { g: o.g ? 1 : 0, h: o.h ? 1 : 0 }; };
+  const viewDoc = o => { o = o && typeof o === 'object' ? o : {}; return { d: DAY(o.d), n: Math.max(0, Math.min(3650, Math.floor(+o.n || 0))) }; };
+  const okHost = h => typeof h === 'string' && /^[\w-]{1,64}$/.test(h);
+  window.__likes = {
+    async mine(host) {
+      if (!uid || !okHost(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/like-' + host); return d.exists ? likeDoc(d.data()) : likeDoc(null); } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !okHost(host) || host === uid) return false;
+      try { await setDoc('gardens/' + uid + '/x/like-' + host, likeDoc(o)); return true; } catch (e) { return false; }
+    },
+    async view(host, day) {
+      if (!uid || !okHost(host) || host === uid || !DAY(day)) return false;
+      try { const d = await getDoc('gardens/' + uid + '/x/view-' + host), v = d.exists ? viewDoc(d.data()) : viewDoc(null);
+        if (v.d === day) return false;
+        await setDoc('gardens/' + uid + '/x/view-' + host, { d: day, n: v.n + 1 }); return true; } catch (e) { return false; }
+    },
+    // everyone's likes and views for one host: [{by, g, h}] and [{by, n}]
+    async count(host) {
+      if (!okHost(host)) return null;
+      const by = r => { const m = /^gardens\/([\w-]{1,64})\/x\/(?:like|view)-/.exec(r.path); return m && m[1] !== host ? m[1] : ''; };
+      try {
+        const [a, b] = await Promise.all([
+          sb.from('docs').select('path,data').like('path', 'gardens/%/x/like-' + likeEsc(host)).limit(2000),
+          sb.from('docs').select('path,data').like('path', 'gardens/%/x/view-' + likeEsc(host)).limit(2000)]);
+        if (a.error || b.error) return null;
+        return { likes: (a.data || []).map(r => ({ by: by(r), ...likeDoc(r.data) })).filter(r => r.by),
+          views: (b.data || []).map(r => ({ by: by(r), n: viewDoc(r.data).n })).filter(r => r.by) };
+      } catch (e) { return null; }
+    },
+  };
   /* ---------- friendship hearts (Sisi, 15 Dec 2026): what you did for each friend (points), how far rewards were given;
      your own row gardens/<uid>/x/hearts, public so a friend's game can add both sides up ---------- */
   const heartsDoc = o => { o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));

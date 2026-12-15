@@ -2141,3 +2141,27 @@ body.binOn #prompt{visibility:hidden}
 @keyframes alppuff{0%{transform:none}33%{transform:translate(var(--dx),-9px)}66%{transform:translate(calc(var(--dx)*2),-15px);opacity:1}100%{transform:translate(calc(var(--dx)*2),-18px);opacity:0}}
 .alpbtns .acell.on img{transform:translateY(-3px)}
 .alpbtns .acell.on b{color:#ffd23f}
+
+/* ---- your island, likes and views (12-likes.js, Sisi 15 Dec 2026) ---- */
+.isl canvas{width:96px;height:64px}
+.isl .ilk{display:flex;align-items:center;gap:3px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:14px;color:#fffdf7;text-shadow:0 1px 0 #1e4e7a,1px 0 0 #1e4e7a,-1px 0 0 #1e4e7a,0 -1px 0 #1e4e7a}
+.isl .ilk b{font-weight:600;margin-right:4px}
+.isl .in{max-width:150px}
+#mapM .mapp{max-height:calc(100dvh - 28px);overflow-y:auto}
+.isl .ilk canvas.ici{width:14px;height:12px;filter:drop-shadow(1px 1px 0 #1e4e7a)}
+.maph .islbtn{display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;box-shadow:none;padding:0 4px;font:inherit;color:var(--ink);cursor:pointer}
+.maph .islbtn[hidden]{display:none}
+.maph .islbtn img{width:36px;height:36px;image-rendering:pixelated}
+.maph .islbtn b{font-size:12px;line-height:13px;white-space:nowrap}
+.maph .islbtn:active img{transform:translateY(2px)}
+#islCard{position:fixed;display:none;flex-direction:column;align-items:center;gap:6px;width:min(372px,calc(100vw - 12px));z-index:60;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:10px 6px 6px}
+#islCard.show{display:flex}
+#islCard .islname{width:calc(100% - 24px);font:inherit;font-size:18px;padding:6px 8px;border:2px solid #2a2430;background:#fffdf7;color:#2a2430;border-radius:0}
+#islCard .islrow{display:flex;flex-wrap:wrap;justify-content:center}
+#islCard .amc{width:58px;gap:2px;padding:2px 0}#islCard .amc img{width:40px;height:40px;image-rendering:pixelated}#islCard .amc b{font-size:12px;line-height:14px}
+#islCard .amc.on b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#islCard .amc:not(.on) img{opacity:.75}
+#bLike{position:relative;overflow:visible}
+#bLike::after{content:attr(data-n);position:absolute;left:-8px;right:-8px;top:calc(100% - 4px);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600;color:#fffdf7;text-shadow:var(--out,0 1px 0 #2a2430,1px 0 0 #2a2430,-1px 0 0 #2a2430,0 -1px 0 #2a2430)}
+#bLike.pop{animation:lkpop .32s steps(4)}
+@keyframes lkpop{0%{transform:scale(1)}35%{transform:scale(1.25,.85)}70%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
