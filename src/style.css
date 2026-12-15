@@ -2145,7 +2145,7 @@ body.binOn #prompt{visibility:hidden}
 .alpfood{animation:alpfoodin .45s steps(1,end)}
 @keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
 .alpwish{left:84px;top:-36px;animation:alpwish 1.2s steps(1,end) infinite}
-.alpwish.zz{left:96px;top:-64px;animation:none}
+.alpwish.zz{left:72px;top:8px;animation:none}
 .alpbrush{width:72px;height:72px}
 .alpbrush.wait{animation:alpsway 1s steps(1,end) infinite}
 @keyframes alpsway{0%{transform:none}50%{transform:translateX(12px)}}

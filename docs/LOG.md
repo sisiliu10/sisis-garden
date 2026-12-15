@@ -5,6 +5,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~15:30, Mochi's sleep pose after Sisi's reference (alpaca thread)
+- Sisi rejected the bowed neck ("Schlafpose hässlich", "klapprig, nicht natürlich") and sent a reference. Lying down is now its own pixel map (`ALP_LIE`, `drawAlpacaLying` in 10-play.js), used in the garden and on the screen: a round loaf, the head resting in front on the ground, ears up with pink, a closed lid with one lash, a pink cheek. It is mirrored when facing right. On the screen it lies on the bed.
 ## 15 Dec 2026, 14:55: Briefe an Freunde (live)
 - Sisi: "Freunden Briefe schreiben, kommen in deren Briefkasten an". `10-letter.js`, Zeile `ltr-<host>` (letzte 5, 200 Zeichen, 3/Tag/Freund). Schreiben: "Write" im Briefkasten, "Letter" am Briefkasten des Freundes, Freundebuch, Reply. Report im Brief. Herz +2.
 - Sisi als Nächstes: ein Bild malen oder ein Erlebnis schenken, beides soll im Briefkasten landen.
