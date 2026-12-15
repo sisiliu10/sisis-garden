@@ -12,7 +12,7 @@ const hovTag=document.createElement('div');hovTag.className='hovtag';hovTag.hidd
 function hovList(){if(scene!=='house')return [];return hroom===0?HOBJ.filter(o=>!o.own||!visiting):hroom===1?KOBJ:hroom===2?AOBJ:hroom===3?TH_OBJ:hroom===4?WD_OBJ:hroom===5?(idaP.hidden&&!cfLineOn()?CF_OBJ:[]):[];}   // no labels over the café while you talk to Ida or a line is being read (Vera, 10 Dec)
 function hovFrame(){
   let o=null;
-  if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
+  if(hovMouse&&hovMX>=0&&!document.querySelector('.modal.show')&&!(typeof hfDrag!=='undefined'&&hfDrag&&hfDrag.moved)){const lx=hovMX/S-RX,ly=hovMY/S-RY;o=hovList().find(q=>lx>q.box[0]&&lx<q.box[2]&&ly>q.box[1]&&ly<q.box[3])||null;}
   if(o!==houseHover){houseHover=o;cvs.style.cursor=o?'pointer':'';}
   if(!o||o.quiet){if(!hovTag.hidden){hovTag.hidden=true;hovKey='';}return;}   // quiet things (the café's seats) get the hand cursor, no card
   const G=o.g&&GAMES.find(q=>q.k===o.g),live=G&&G.live?G.live():'',name=G?G.n:o.label;
@@ -44,9 +44,8 @@ function hovGlow(fn,t,box){
 function drawHouseFocus(){} // the corner brackets were removed again (Sisi didn't like them); the cursor still shows what you can tap
 
 /* ---- soft shadows under the furniture, drawn on the floor before the furniture ---- */
-function drawHouseShadows(){g.globalAlpha=.16;
-  ell(20,67,15,3,'#3a2416');ell(70,77,30,3,'#3a2416');ell(111+HDX,65,11,2,'#3a2416');ell(174+HDX,69,18,3,'#3a2416');
-  ell(19,151+HDY,13,3,'#3a2416');ell(178+HDX,164+HDY,10,2,'#3a2416');g.globalAlpha=1;}
+function drawHouseShadows(){g.globalAlpha=.16;const o=id=>hbDraw(id);   /* each moves with its furniture (10-coins.js) */
+  [['shelf',20,67,15,3],['desk',70,77,30,3],['night',111+HDX,65,11,2],['ward',174+HDX,69,18,3],['rec',19,151+HDY,13,3],['plant',178+HDX,164+HDY,10,2]].forEach(([id,x,y,a,b])=>{const [dx,dy]=o(id);ell(x+dx,y+dy,a,b,'#3a2416');});g.globalAlpha=1;}
 
 /* ---- warm light: lamp, candle, screen, fairy lights and tree glow softly; the window throws light in by day ---- */
 function drawHouseLight(t,nt){

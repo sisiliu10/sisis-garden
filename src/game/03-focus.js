@@ -88,8 +88,9 @@ function foChime(brk){
 }
 
 /* ---------- sitting down ---------- */
+function deskSpot(){const [dx,dy]=hbOff('desk');DESK.x=60+dx;DESK.y=92+dy;}   /* the desk can be dragged (10-coins.js) */
 function sitDesk(card){
-  if(visiting||scene!=='house')return;
+  if(visiting||scene!=='house')return;deskSpot();
   napping=false;napT=0;deskSit=true;av.x=DESK.x;av.y=DESK.y;av.target=null;av.moving=false;lastPres='';
   try{Sfx.chair();}catch(e){}
   // no card first: you sit down and the timer runs (tap the computer to pause, stop or pick a project).
@@ -261,8 +262,8 @@ function drawChairBack(){ // a low backrest with a pink cushion; drawn over the 
 // sitting with your back to the room: only the part above the seat shows, the backrest covers the rest
 function drawDeskSitter(look,t,busy){
   const bob=busy&&Math.sin(t*2.2)>.55?1:0;
-  g.save();g.beginPath();g.rect(DESK.x-12,0,24,72);g.clip();
-  drawAvatar(g,DESK.x,76+bob,look,{back:true,frame:0,shadow:false,blink:false,t});
+  g.save();g.beginPath();g.rect(48,0,24,72);g.clip();   /* drawn inside the desk's own place (it can be dragged) */
+  drawAvatar(g,60,76+bob,look,{back:true,frame:0,shadow:false,blink:false,t});
   g.restore();
 }
 function drawMug(t){R(41,47,4,5,'#f4ead2');R(45,48,1,2,'#f4ead2');R(41,47,4,1,'#ffffff');R(42,48,2,1,'#8a5a36');

@@ -56,7 +56,8 @@ function beginTravelTouch(e){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(decoDragDown(e)){travelTouch=null;return;}   /* press on a flamingo, gnome...: drag it (10-coins.js) */
+  if(decoDragDown(e)){travelTouch=null;return;}
+  if(bigDragDown(e)){travelTouch=null;return;}   /* press on the trampoline, car...: drag it (10-coins.js) */   /* press on a flamingo, gnome...: drag it (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false};
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }

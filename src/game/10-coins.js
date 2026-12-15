@@ -41,7 +41,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
@@ -555,69 +555,139 @@ function binStore(id){const r=binEl.getBoundingClientRect(),sx=r.left+r.width/2,
   binEl.hidden=false;binImg.src=(binArt||[])[0]||'';binEl.classList.remove('hot','pop','gulp');void binEl.offsetWidth;binEl.classList.add('gulp');buzz('drop');
   setTimeout(()=>{binEl.hidden=true;binEl.classList.remove('gulp');storeFly(id,0,0,sx,sy);},260);}
 
-/* ---------- cottage furniture you drag (Sisi, 15 Dec 2026, after a cozy room game: "Objekte per drag & drop bewegen") ----------
-   In your own cottage, press on the sofa, coffee table, plant shelf, floor lamp or a bought rug and drag: it lifts, follows
+/* ---------- cottage furniture you drag (Sisi, 15 Dec 2026, after a cozy room game: "Objekte per drag & drop bewegen",
+   then "alles soll ziehbar sein") ----------
+   In your own cottage, press on any furniture (the bought sofa, coffee table, plant shelf, floor lamp, the rug, and the
+   cottage's own bookshelf, desk, nightstand, bed, wardrobe, record player, armchair and plant) and drag: it lifts, follows
    your finger and lands where you let go. It never lands on other furniture or in a doorway: it slides to the nearest free
-   spot, or back. Positions in the coins row hp ({id:[x,y]}, x,y = the thing's foot point). A press without dragging stays a tap. */
+   spot, or back. Bought things: positions in the coins row hp ({id:[x,y]}, x,y = the thing's foot point); the cottage's own
+   (CB in 03-cottage.js): offsets from their usual place in hb ({id:[dx,dy]}). A press without dragging stays a tap. */
 const HF_MOVE=['sofa','ctab','pshelf','lamp','rug'];
 const HF_AT={sofa:SOFA_AT,ctab:CTAB_AT,pshelf:PSHELF_AT,lamp:[39,170],rug:[106,136]};
 /* hit box (to grab it) and foot box (you walk round it), relative to the foot point */
 const HF_HIT={sofa:[-23,-24,23,1],ctab:[-11,-15,11,1],pshelf:[0,-37,24,1],lamp:[-6,-40,6,1],rug:[-36,-12,36,12]};
 const HF_FOOT={sofa:[-25,-10,25,2],ctab:[-12,-5,12,2],pshelf:[-2,-8,26,2],lamp:[-7,-6,7,3]};
 function cleanHp(o){const r={};if(!o||typeof o!=='object')return r;['sofa','ctab','pshelf','lamp','rug'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],0,212)),Math.round(clamp(+p[1],54,212))];});return r;}
+function cleanHb(o){const r={};if(!o||typeof o!=='object')return r;['shelf','desk','night','bed','ward','rec','chair','plant'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-212,212)),Math.round(clamp(+p[1],-212,212))];});return r;}
 let hfDrag=null;   /* {pid,cx,cy,id,ox,oy,moved,x,y,lx,ly} */
-const hfAt=id=>((hereW().hp||{})[id])||HF_AT[id];
+const hfFix=id=>!!CB[id];
+const hfHere=id=>hfFix(id)||id==='rug'||hereOwns(id);
+const hfStorable=id=>!hfFix(id)&&hereOwns(id);
+const hfAt=id=>hfFix(id)?((hereW().hb||{})[id]||[0,0]):(((hereW().hp||{})[id])||HF_AT[id]);
 const hfDrawAt=id=>hfDrag&&hfDrag.moved&&hfDrag.id===id?[hfDrag.x,hfDrag.y]:hfAt(id);
-function hfBlocked(x,y){return HF_MOVE.some(id=>{const f=HF_FOOT[id];if(!f||!hereOwns(id))return false;const [ax,ay]=hfAt(id);return x>ax+f[0]&&x<ax+f[2]&&y>ay+f[1]&&y<ay+f[3];});}
+function hbOff(id){return hfAt(id);}
+/* how a built-in is drawn now: its offset, and 3 px up while you hold it */
+function hbDraw(id){const [dx,dy]=hfDrawAt(id),up=hfDrag&&hfDrag.moved&&hfDrag.id===id?3:0;return [dx,dy,up];}
+function hbPlace(list){list.forEach(o=>{if(!o.pc)return;const f=o.d,[dx,dy,up]=hbDraw(o.pc);if(!dx&&!dy&&!up)return;o.y+=dy+(up?.5:0);o.d=()=>{g.save();g.translate(dx,dy-up);f();g.restore();};});}
+/* where it stands on the floor: one or two boxes */
+function hfFeet(id,p,moved){if(hfFix(id))return moved?[hbFoot(id,p)]:hbRects(id,p);const f=HF_FOOT[id];return f?[[p[0]+f[0],p[1]+f[1],p[0]+f[2],p[1]+f[3]]]:[];}
+function hfHitBox(id,p){if(hfFix(id)){const h=CB[id].hit;return [h[0]+p[0],h[1]+p[1],h[2]+p[0],h[3]+p[1]];}const h=HF_HIT[id];return [p[0]+h[0],p[1]+h[1],p[0]+h[2],p[1]+h[3]];}
+function hfBlocked(x,y){return HF_MOVE.some(id=>{if(!hereOwns(id))return false;return hfFeet(id,hfAt(id)).some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d);});}
 /* where it will land (Sisi, 15 Dec 2026, after the room game: "Vorschau wo das Objekt am Ende landet"): a dashed footprint on
    the floor, green where it lands; where it can't stand, a red one under your finger and the green one shows where it slides to */
 function dashRect(x0,y0,x1,y1,c){for(let x=x0;x<=x1;x++)if(((x-x0)>>1)%2===0){R(x,y0,1,1,c);R(x,y1,1,1,c);}for(let y=y0;y<=y1;y++)if(((y-y0)>>1)%2===0){R(x0,y,1,1,c);R(x1,y,1,1,c);}}
 function dashEll(cx,cy,rx,ry,c){const n=Math.round((rx+ry)*2.2);for(let k=0;k<n;k++)if(k%3!==2){const a=k/n*Math.PI*2;R(Math.round(cx+Math.cos(a)*rx),Math.round(cy+Math.sin(a)*ry),1,1,c);}}
-function footMark(id,x,y,ok){const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c';
-  if(id==='rug'){g.globalAlpha=.4;ell(x,y,36,12,l);g.globalAlpha=1;dashEll(x,y,36,12,c);return;}
-  const f=HF_FOOT[id],y0=y+f[1]-3;g.globalAlpha=.4;R(x+f[0]+1,y0+1,f[2]-f[0]-1,y+f[3]-y0-1,l);g.globalAlpha=1;dashRect(x+f[0],y0,x+f[2],y+f[3],c);}
+function footMark(id,p,ok){const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c';
+  if(id==='rug'){g.globalAlpha=.4;ell(p[0],p[1],36,12,l);g.globalAlpha=1;dashEll(p[0],p[1],36,12,c);return;}
+  hfFeet(id,p,true).forEach(([x0,y1,x1,y2])=>{const y0=y1-3;g.globalAlpha=.4;R(x0+1,y0+1,x1-x0-1,y2-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y2,c);});}
 function hfMarks(){const d=hfDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];
   const p=d.id==='rug'?[d.x,d.y]:hfNear(d.id,d.x,d.y),L=[];
-  if(!p||p[0]!==d.x||p[1]!==d.y)L.push({y:d.id==='rug'?-60:997,d:()=>footMark(d.id,d.x,d.y,false)});
-  L.push({y:d.id==='rug'?-59:998,d:()=>{const q=p||hfAt(d.id);footMark(d.id,q[0],q[1],true);}});return L;}
+  if(!p||p[0]!==d.x||p[1]!==d.y)L.push({y:d.id==='rug'?-60:997,d:()=>footMark(d.id,[d.x,d.y],false)});
+  L.push({y:d.id==='rug'?-59:998,d:()=>footMark(d.id,p||hfAt(d.id),true)});return L;}
 function hfList(nt){return hfMarks().concat(HF_MOVE.filter(id=>id!=='rug'&&hereOwns(id)).map(id=>{const [x,y]=hfDrawAt(id),up=hfDrag&&hfDrag.moved&&hfDrag.id===id?3:0;
   return {y:y+(up?.5:0),d:()=>{if(up&&binEl.classList.contains('hot'))return;   /* over the box: it is already going in */if(up){g.globalAlpha=.22;ell(x+(id==='pshelf'?12:0),y,id==='sofa'?22:12,3,'#3a2416');g.globalAlpha=1;}const yy=y-up;
     if(id==='sofa')drawSofa(x,yy);else if(id==='ctab')drawCoffeeTable(x,yy);else if(id==='pshelf')drawPlantShelf(x,yy);
     else{g.save();g.translate(x-39,yy-130);drawFloorLamp(nt>.3);g.restore();}}};}));}
-/* may a thing stand here? inside the room, off the built-in furniture, out of both doorways, off the other things */
-function hfFree(id,x,y){if(id==='rug')return true;const f=HF_FOOT[id],a=[x+f[0],y+f[1],x+f[2],y+f[3]],hit=b=>a[0]<b[2]-1&&a[2]>b[0]+1&&a[1]<b[3]-1&&a[3]>b[1]+1;
-  if(a[0]<8||a[2]>RW-8||a[1]<WALL+10||a[3]>RH-3)return false;
-  if(HCOL.some(hit))return false;
-  if(hit([RW/2-15,RH-26,RW/2+15,RH+4])||hit([RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
-  if(xmasOn()&&hit([180,178,210,190]))return false;
-  return !HF_MOVE.some(o=>o!==id&&o!=='rug'&&hereOwns(o)&&(([ox,oy])=>{const g2=HF_FOOT[o];return hit([ox+g2[0],oy+g2[1],ox+g2[2],oy+g2[3]]);})(hfAt(o)));}
-function hfClamp(id,x,y){const h=HF_HIT[id];return [Math.round(clamp(x,8-h[0],RW-8-h[2])),Math.round(clamp(y,WALL+(id==='rug'?14:12),RH-(id==='rug'?14:4)))];}
+/* may a thing stand here? inside the room, out of both doorways, off every other piece of furniture */
+function hfFree(id,x,y){if(id==='rug')return true;const fix=hfFix(id),moved=!fix||x||y,A=hfFeet(id,[x,y],moved);
+  const ov=(a,b)=>a[0]<b[2]-3&&a[2]>b[0]+3&&a[1]<b[3]-3&&a[3]>b[1]+3;   /* a few pixels may touch, as the cottage's own pieces do */
+  for(const a of A){if(moved&&(a[0]<3||a[2]>RW-3||a[1]<(fix?WALL-16:WALL)||a[3]>RH-3))return false;
+    if(ov(a,[RW/2-15,RH-26,RW/2+15,RH+4])||ov(a,[RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
+    if(xmasOn()&&id!=='plant'){const [px,py]=hfAt('plant');if(ov(a,[180+px,178+py,210+px,190+py]))return false;}
+    for(const o of CB_IDS.concat(HF_MOVE))if(o!==id&&o!=='rug'&&hfHere(o)&&hfFeet(o,hfAt(o)).some(b=>ov(a,b)))return false;}
+  return true;}
+function hfClamp(id,x,y){const h=hfHitBox(id,[0,0]);
+  if(hfFix(id)){const f=hbFoot(id,[0,0]);return [Math.round(clamp(x,3-h[0],RW-3-h[2])),Math.round(clamp(y,WALL-16-f[1],RH-3-f[3]))];}
+  return [Math.round(clamp(x,8-h[0],RW-8-h[2])),Math.round(clamp(y,WALL+(id==='rug'?14:4),RH-(id==='rug'?14:4)))];}
 function hfNear(id,x,y){if(hfFree(id,x,y))return [x,y];
   for(let r=3;r<=48;r+=3)for(let k=0;k<16;k++){const a=k/16*Math.PI*2,p=hfClamp(id,x+Math.cos(a)*r,y+Math.sin(a)*r*.7);if(hfFree(id,p[0],p[1]))return p;}return null;}
 function hfAtPoint(lx,ly){let best=null,by=-1e9;
-  HF_MOVE.forEach(id=>{if(!hereOwns(id))return;const [x,y]=hfAt(id),h=HF_HIT[id];
-    const inside=id==='rug'?Math.hypot((lx-x)/36,(ly-y)/12)<1:lx>=x+h[0]&&lx<=x+h[2]&&ly>=y+h[1]&&ly<=y+h[3];
-    const key=id==='rug'?-1e6:y;if(inside&&key>by){by=key;best=id;}});return best;}   /* the front-most; the rug only where nothing stands */
+  CB_IDS.concat(HF_MOVE).forEach(id=>{if(!hfHere(id))return;const p=hfAt(id),h=hfHitBox(id,p);
+    const inside=id==='rug'?Math.hypot((lx-p[0])/36,(ly-p[1])/12)<1:lx>=h[0]&&lx<=h[2]&&ly>=h[1]&&ly<=h[3];
+    const key=id==='rug'?-1e6:h[3];if(inside&&key>by){by=key;best=id;}});return best;}   /* the front-most; the rug only where nothing stands */
 function hfDragDown(e){if(scene!=='house'||hroom!==0||visiting||napping||deskSit||!e.isPrimary)return false;
   const lx=e.clientX/S-RX,ly=e.clientY/S-RY;if(Math.hypot(lx-av.x,(ly-av.y+10)*.8)<7)return false;   /* tapping yourself stays yours */
   const id=hfAtPoint(lx,ly);if(!id)return false;const [x,y]=hfAt(id);
   hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,id,ox:x-lx,oy:y-ly,moved:false,x,y,lx:x,ly:y};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
   if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;av.target=null;try{Sfx.lift();}catch(er){}buzzNow('tap');}
-  [d.x,d.y]=hfClamp(d.id,e.clientX/S-RX+d.ox,e.clientY/S-RY+d.oy);binShow(true,e);
+  [d.x,d.y]=hfClamp(d.id,e.clientX/S-RX+d.ox,e.clientY/S-RY+d.oy);if(hfStorable(d.id))binShow(true,e);
   if(Math.abs(d.x-d.lx)+Math.abs(d.y-d.ly)>=10){d.lx=d.x;d.ly=d.y;try{Sfx.tick(.2);}catch(er){}}});
 cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;
   if(!d.moved){gardenDown(e);return;}   /* no drag: an ordinary tap */
-  const inBin=binOver(e);binShow(false);const w=wallet();
+  const inBin=hfStorable(d.id)&&binOver(e);binShow(false);const w=wallet();
   if(inBin){w.off=w.off||{};w.off[d.id]=(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
   const p=hfNear(d.id,d.x,d.y);
-  if(p){w.hp=w.hp||{};w.hp[d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');
-    if(houseBlocked(av.x,av.y)){for(let r=4;r<60;r+=4){if(!houseBlocked(av.x,av.y+r)){av.y+=r;break;}if(!houseBlocked(av.x,av.y-r)){av.y-=r;break;}}}}   /* never stuck inside it */
+  if(p){const k=hfFix(d.id)?'hb':'hp';w[k]=w[k]||{};w[k][d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');
+    if(houseBlocked(av.x,av.y)){for(let r=4;r<80;r+=4){if(!houseBlocked(av.x,av.y+r)){av.y+=r;break;}if(!houseBlocked(av.x,av.y-r)){av.y-=r;break;}}}}   /* never stuck inside it */
   else{try{Sfx.tick(.6);}catch(er){}}});   /* no room anywhere near: back where it was */
 cvs.addEventListener('pointercancel',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;binShow(false);});
 window.__hf={at:id=>hfAt(id).slice(),drag:()=>hfDrag?{id:hfDrag.id,moved:hfDrag.moved}:null,free:(id,x,y)=>hfFree(id,x,y),
-  screen:id=>{const [x,y]=hfAt(id),h=HF_HIT[id];return [(x+(h[0]+h[2])/2+RX)*S,(y+(h[1]+h[3])/2+RY)*S];}};
-function arrMarks(t){if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
+  screen:id=>{const h=hfHitBox(id,hfAt(id));return [((h[0]+h[2])/2+RX)*S,((h[1]+h[3])/2+RY)*S];}};
+/* ---------- the big garden things you drag (Sisi, 15 Dec 2026: "alles soll ziehbar sein") ----------
+   Trampoline, sports car, rose arch, bubble blaster, campfire, hammock, ice cream cart, telescope and treehouse: in your own
+   garden press on one and drag. A dashed footprint shows where it lands (green), or red where it can't stand (water, beds,
+   paths of other things) and the green one where it slides to. Into the store box at the bottom: put away. Offsets from their
+   usual place in the coins row bg ({id:[dx,dy]}); each frame bigApply() moves their spots (DECO_AT, FIRE, HAM...) there. */
+const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree'];
+/* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
+const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
+function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;['tramp','car','arch','gun','fire','ham','ice','scope','tree'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
+let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy,moved,land,lk} */
+function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;
+  case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];}return [0,0];}
+function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
+  case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;FIRE_SEATS[0][0]=x+14;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-14;FIRE_SEATS[1][1]=y-2;break;
+  case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;}}
+const bigOff=id=>bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
+function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
+  BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
+const bigBusy=id=>id==='tramp'?!!tramp:id==='car'?!!(drive||carBusy):id==='gun'?!!gun:id==='fire'?fireSeat!==null:id==='ham'?hamOn:id==='tree'?!!climb:false;
+/* may it stand there? every point of its foot on open ground: not in the water, the pool, the beds, the house or another thing */
+function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1=b[0]+dx+f[2],y0=b[1]+dy+f[1],y1=b[1]+dy+f[3];
+  if(x0<-OX+8||x1>CW+OX-8||y0<160||y1>WORLD_H-6)return false;
+  bigOver={[id]:[-5000,-5000]};bigApply();   /* itself out of the way while we look */
+  let ok=true;for(let x=x0;x<=x1&&ok;x+=Math.max(1,Math.min(6,x1-x0)))for(let y=y0;y<=y1;y+=Math.max(1,Math.min(5,y1-y0))){if(blocked(x,y)||isWater(x,y)||inPond(x,y,4)){ok=false;break;}}
+  if(ok&&id!=='arch'){const g0=(y0+y1)/2;if(g0>396&&g0<420&&!(x0>105&&x1<135))ok=false;}
+  bigOver=null;bigApply();return ok;}
+function bigNear(id,dx,dy){if(bigFree(id,dx,dy))return [dx,dy];
+  for(let r=4;r<=60;r+=4)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r*.7)];if(bigFree(id,p[0],p[1]))return p;}return null;}
+function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));return f?f[0]:null;}
+function bigDragDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
+  const id=bigAt(x,y);if(!id||bigBusy(id))return false;const o=(wallet().bg||{})[id]||[0,0];
+  bigDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,id,o0:o.slice(),dx:o[0],dy:o[1],moved:false,land:null,lk:''};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+cvs.addEventListener('pointermove',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;
+  if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;av.target=null;try{Sfx.lift();}catch(er){}buzzNow('tap');}
+  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);binShow(true,e);
+  if(Math.abs(nx-d.dx)+Math.abs(ny-d.dy)>=10)try{Sfx.tick(.2);}catch(er){}
+  d.dx=nx;d.dy=ny;const k=nx+','+ny;if(k!==d.lk){d.lk=k;d.land=bigNear(d.id,nx,ny);}});
+cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;
+  if(!d.moved){gardenDown(e);return;}   /* no drag: an ordinary tap (sit on it, ride it...) */
+  const inBin=binOver(e);binShow(false);const w=wallet();
+  if(inBin){w.off=w.off||{};w.off[d.id]=(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
+  const p=bigNear(d.id,d.dx,d.dy);
+  if(p){w.bg=w.bg||{};w.bg[d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');const b=bigBase[d.id];
+    for(let i=0;i<6;i++)spawn({kind:'puff',x:b[0]+p[0]+(Math.random()*24-12),y:b[1]+p[1],vy:-5,life:.4});
+    if(blocked(av.x,av.y)){for(let r=4;r<60;r+=4){if(!blocked(av.x,av.y+r)){av.y+=r;break;}if(!blocked(av.x,av.y-r)){av.y-=r;break;}}}}
+  else{try{Sfx.tick(.6);}catch(er){}}});
+cvs.addEventListener('pointercancel',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;binShow(false);});
+function bigMarks(){const d=bigDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];const b=bigBase[d.id],f=BIG_FOOT[d.id],L=[];
+  const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c',x0=b[0]+dx+f[0],y0=b[1]+dy+f[1]-2,x1=b[0]+dx+f[2],y1=b[1]+dy+f[3];
+    g.globalAlpha=.4;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
+  if(!d.land||d.land[0]!==d.dx||d.land[1]!==d.dy)L.push({y:9997,d:()=>mark(d.dx,d.dy,false)});
+  if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
+window.__big={at:id=>bigOff(id).slice(),anchor:id=>bigAnchor(id).slice(),screen:id=>{const a=bigAnchor(id),f=BIG_FOOT[id];return window.__garden(a[0]+(f[0]+f[2])/2,a[1]-6);},free:(id,dx,dy)=>bigFree(id,dx,dy)};
+function arrMarks(t){if(scene==='garden'&&bigDrag)return bigMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
   if(decoDrag&&decoDrag.moved&&arr.hold&&!binEl.classList.contains('hot')){const h=arr.hold,sp=decoSpots(h.id)[h.i];
     if(sp){const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;L.push({y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}});}}
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;

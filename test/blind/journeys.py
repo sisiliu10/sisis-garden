@@ -2704,10 +2704,50 @@ def cottage_drag(pw, chk, device):
         chk("dropped in the box, the lamp is stored", pg.evaluate("()=>window.__arr.off().lamp") == 1)
         pg.evaluate("()=>window.__arr.pick('lamp')"); pg.wait_for_timeout(200)
         chk("taken out of Stored, it is back", not pg.evaluate("()=>window.__arr.off().lamp"))
+        # Sisi: "alles soll ziehbar sein": the cottage's own bed moves too, and you can still nap in it
+        bx, by = pg.evaluate("()=>window.__hf.screen('bed')")
+        pg.mouse.move(bx, by); pg.mouse.down(); pg.mouse.move(bx - 60 * k, by + 30 * k, steps=6)
+        chk("no store box for the cottage's own bed", not pg.locator("#binBox").is_visible())
+        pg.mouse.up(); pg.wait_for_timeout(300)
+        b1 = pg.evaluate("()=>window.__hf.at('bed')")
+        chk("the bed moves where you let go", b1[0] < -30 and b1[1] > 10, str(b1))
+        bx, by = pg.evaluate("()=>window.__hf.screen('bed')"); c.point(bx, by + 20 * k)
+        chk("walking to the moved bed offers a nap", wait_seen(pg, c.btn("Take a nap", exact=False), 6000))
+    finally:
+        c.close()
+
+def big_drag(pw, chk, device):
+    """Sisi, 15 Dec 2026: "alles soll ziehbar sein": the trampoline, campfire... are dragged in the garden too."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("bg")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);['tramp','fire'].forEach(id=>window.__houseGive(id))}")
+        a = pg.evaluate("()=>window.__big.anchor('tramp')")
+        pg.evaluate("([x,y])=>window.__avAt(x+30,y+20)", a); pg.wait_for_timeout(1500)
+        x, y = pg.evaluate("()=>window.__big.screen('tramp')")
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 60 * k, y + 30 * k, steps=8)
+        chk("dragging the trampoline brings the store box", wait_seen(pg, pg.locator("#binBox"), 1000))
+        pg.mouse.up(); pg.wait_for_timeout(300)
+        at = pg.evaluate("()=>window.__big.at('tramp')")
+        chk("the trampoline lands where you let go", abs(at[0] - 60) <= 12 and abs(at[1] - 30) <= 12, str(at))
+        a2 = pg.evaluate("()=>window.__big.anchor('tramp')")
+        chk("and its spot moved with it", a2 == [a[0] + at[0], a[1] + at[1]], "%s %s" % (a, a2))
+        chk("it never lands in the pond", not pg.evaluate("()=>{const p=window.__big.anchor('tramp'),o=window.__big.at('tramp');return window.__big.free('tramp',o[0]+(0),o[1]+999)}"))
+        x, y = pg.evaluate("()=>window.__big.screen('fire')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 20, y + 20, steps=4)
+        bx, by = pg.evaluate("()=>{const r=document.getElementById('binBox').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+        pg.mouse.move(bx, by, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("the campfire in the box is put away", pg.evaluate("()=>window.__arr.off().fire") == 1)
     finally:
         c.close()
 
 JOURNEYS += [
+    ("D big drag", big_drag, DESKTOP),
+    ("P big drag", big_drag, PHONE),
     ("D cottage drag", cottage_drag, DESKTOP),
     ("P cottage drag", cottage_drag, PHONE),
     ("D move things", move_things, DESKTOP),
