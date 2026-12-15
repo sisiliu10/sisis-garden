@@ -8,6 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 10:55: Serve: Getränk ziehen, Münzen auf der Theke
 - Fertigen Becher mit dem Finger zur Person ziehen (oder in den Eimer); Tippen geht weiter (Sisi: Ziehen klappte nicht).
 - Zufriedene Gäste lassen Münzen auf der Theke liegen, Tippen sammelt sie ein; was liegen bleibt, zählt am Ende automatisch (Sisi-Wunsch).
+
 ## 15 Dec 2026, 10:40: einfacher, Runde 2 (live)
 - Neue Spieler starten im eigenen Garten (Farm mit dem Radieschen-Tipp), nicht mehr als Besuch bei Sisi. `forceOwnerVisit`/`autoVisitOwner` aus, Tests gehen über `__visitKeeper()` (helpers.enter) wie vorher als Besucher los.
 - „4 ripe“ unten weg (die Korb-Blasen zeigen es), Schild „YOUR GARDEN“ weg (Home macht dasselbe). Die beiden Farm-Schilder bleiben: sie sind Abkürzungen Garten <-> Farm.
