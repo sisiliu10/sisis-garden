@@ -2872,7 +2872,8 @@ def barn_tools(pw, chk, device):
         c.close()
 
 
-JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
+# barn off since 15 Dec 2026 (BARN_ON in 03-barn.js); put this back with it
+# JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
 
 
 # --- the shop as a catalogue: a paper book with a cover, pages you turn, stickers, and a card that asks before you buy -----
@@ -2967,14 +2968,15 @@ def house_more(pw, chk, device):
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(5000);window.__houseWood(60);window.__toolGive('saw')}")
-        # tool levels: the chainsaw to level 2 cuts 5 logs
-        pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
-        pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
-        chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
-        chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
-        chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
-        pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
+        if pg.evaluate("()=>window.__barnOn"):
+            # tool levels: the chainsaw to level 2 cuts 5 logs
+            pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
+            pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
+            c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
+            chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
+            chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
+            chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
+            pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
         # the tree house
         pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(200)

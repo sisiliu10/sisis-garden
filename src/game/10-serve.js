@@ -174,14 +174,14 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
      a mint wainscot behind the people */
   c.save();c.translate(ox,oy);const top=-oy;R(X0,top,WW,H,'#fde4d0');
   const hrt=(x,y,col)=>{R(x,y,2,1,col);R(x+3,y,2,1,col);R(x,y+1,5,2,col);R(x+1,y+3,3,1,col);R(x+2,y+4,1,1,col);};
-  for(let y=Math.ceil((top+26)/22)*22-4;y<144;y+=22){const j=Math.round((y+4)/22);for(let x=X0-((X0%22)+22)%22-22+((j%2+2)%2)*11;x<X0+WW;x+=22)hrt(x+3,y,'#f4a7b9');}
+  /* (no heart wallpaper: Sisi wanted it simpler, fewer patterns) */
   const aw=top,sw=12;for(let x=X0-((X0%(2*sw))+2*sw)%(2*sw)-2*sw,i=0;x<X0+WW;x+=sw,i++){const col=(((x/sw)%2)+2)%2?'#fffdf7':'#f4a7b9';
     R(x,aw,sw,18,col);R(x+1,aw+18,sw-2,2,col);R(x+3,aw+20,sw-6,1,col);R(x,aw+18,1,1,K);R(x+sw-1,aw+18,1,1,K);R(x+1,aw+20,2,1,K);R(x+sw-3,aw+20,2,1,K);R(x+3,aw+21,sw-6,1,K);}
   R(X0,aw+3,WW,1,'#eba3bb');
   if(top<40){R(20,58,155,4,K);R(21,58,153,2,'#fffdf7');R(21,60,153,1,'#cfd6da');R(36,62,2,4,K);R(157,62,2,4,K);
     const mug=(x,col)=>{R(x,51,7,7,K);R(x+1,52,5,5,col);R(x+1,52,1,4,'#fffdf7');R(x+7,53,2,1,K);R(x+8,53,1,3,K);R(x+7,55,2,1,K);};
     const pot=x=>{R(x,52,7,6,K);R(x+1,53,5,4,'#f4a7b9');R(x+1,46,2,6,'#84bc52');R(x+3,43,2,9,'#4f9e43');R(x+5,47,2,5,'#8fd17c');R(x+3,41,2,2,'#ff5fa8');};
-    pot(26);mug(40,'#a8e0da');mug(52,'#c9a6e8');mug(64,'#f2d16b');pot(92);mug(108,'#f4a7b9');mug(120,'#a8e0da');mug(132,'#fffdf7');pot(150);mug(164,'#c9a6e8');}
+    [40,54,68,126,140,154].forEach(x=>mug(x,'#fffdf7'));}
   R(X0,150,WW,3,K);R(X0,151,WW,1,'#fffdf7');R(X0,153,WW,56,'#a8e0da');for(let x=X0-((X0%12)+12)%12;x<X0+WW;x+=12)R(x,156,1,50,'#fffdf7');
   /* the customers and their bubbles */
   const heart=(x,y,on)=>{const col=on?'#e8506c':'#f6ead2';R(x,y,2,1,col);R(x+3,y,2,1,col);R(x,y+1,5,2,col);R(x+1,y+3,3,1,col);R(x+2,y+4,1,1,col);};
@@ -198,7 +198,7 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   /* counter (Sisi: no drawer): a white top, a pink front with a cream scallop, a mint tray, a stack of cups */
   R(X0,207,WW,9,K);R(X0,208,WW,6,'#fffdf7');R(X0,213,WW,1,'#cfd6da');
   R(X0,216,WW,46,'#f4a7b9');for(let x=X0-((X0%8)+8)%8;x<X0+WW;x+=8){R(x,216,8,2,'#fffdf7');R(x+1,218,6,1,'#fffdf7');R(x+2,219,4,1,'#fffdf7');}
-  for(let y=228,j=0;y<258;y+=14,j++)for(let x=X0-((X0%16)+16)%16+(j%2)*8;x<X0+WW;x+=16)R(x+3,y,2,2,'#eba3bb');R(X0,261,WW,2,K);
+  R(X0,261,WW,2,K);
   srvBox(18,220,84,38,'#a8e0da',K);R(20,222,80,1,'#fffdf7');
   const dg=srv.drag&&srv.drag.moved?srv.drag:null;
   srv.tray.forEach((cu,i)=>{const [x,y]=srvTrayBox(i);if(!cu||(dg&&dg.i===i)){R(x+6,y+16,20,14,'#fffdf7');R(x+5,y+17,22,12,'#fffdf7');R(x+7,y+18,18,10,'#eef3f2');return;}
@@ -209,7 +209,7 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
     for(let j=0;j<5;j++)R(cx-14+j*7,238+b,3,2,'#fffdf7');
     R(cx-14,233+b,29,3,K);R(cx-13,233+b,27,1,SRV_PAP);R(cx-11,224+b,23,9,K);R(cx-10,225+b,21,8,'#f6ead2');R(cx-10,225+b,21,3,'#f4a7b9');R(cx-10,229+b,21,1,'#fffdf7');
     for(let j=0;j<3;j++){const sx=cx-8+j*7;R(sx,220+b,5,5,K);R(sx+1,221+b,3,3,'#e8506c');R(sx+2,219+b,1,2,'#4f9e43');}}
-  {const s=sh('stack');for(let i=0;i<4;i++){const y=250-i*7,x=158+s,col=['#f4a7b9','#a8e0da','#c9a6e8','#f2d16b'][i];
+  {const s=sh('stack');for(let i=0;i<4;i++){const y=250-i*7,x=158+s,col='#eef3f2';
     R(x+2,y,18,1,K);R(x+1,y+1,20,7,K);R(x,y+7,22,1,K);R(x+3,y+1,16,1,'#fffdf7');R(x+2,y+2,18,5,'#fffdf7');R(x+2,y+5,18,1,col);R(x+3,y+2,1,3,'#eef3f2');}}
   srv.tips.forEach((v,i)=>{if(!v)return;const n=Math.min(4,1+Math.floor(v/5)),x=SRV_SLOTX[i],b=Math.round(Math.sin(now/200+i));
     for(let j=0;j<n;j++){const cx=x-13+j*6,cy=200-(j%2)*4;R(cx+1,cy,9,9,K);R(cx,cy+1,11,7,K);R(cx+1,cy+1,9,7,'#ffd23f');R(cx+2,cy+1,7,1,'#f2d16b');R(cx+5,cy+3,1,3,'#dfa868');R(cx+2,cy+7,7,1,'#dfa868');}
@@ -217,20 +217,14 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   /* work top: cream and peach checks, a pink shelf for the jars */
   R(X0,263,WW,H-oy-263,'#fde4d0');R(X0,263,WW,2,'#f6ead2');   /* plain, so the jars stand out (Sisi: not clear where the jars are) */
   R(X0,317,WW,7,K);R(X0,318,WW,5,'#eba3bb');R(X0,318,WW,1,'#f4a7b9');
-  /* 15 Dec 2026, round 2 (Sisi: the jars looked like baby bottles): wide round-bellied jars, a gingham cloth over the
-     whole top tied with a string, the drink three quarters up with a soft wave, a little paper label with a heart */
-  SRV_JARS.forEach(([k,word,dk],i)=>{const x=6+i*47,y=272+(sh('jar'+i)<0?sh('jar'+i):0),w=40,sx=x+(sh('jar'+i)>0?sh('jar'+i):0),lid=['#f4a7b9','#a8e0da','#c9a6e8','#f2d16b'][i],F=SRV_FILL[k];
-    const bt=y+10,bh=34,ins=r=>r<2?3:r<4?1:r>=bh-2?3:r>=bh-4?1:0;
-    for(let r=0;r<bh;r++){const n=ins(r);R(sx+n,bt+r,w-2*n,1,K);}
-    R(sx+4,bt-1,w-8,1,K);R(sx+4,bt+bh,w-8,1,K);
-    for(let r=0;r<bh;r++){const n=ins(r)+1;let col=r<9?'#fffdf7':F;if(r===9)col=(Math.floor((sx+i)/3)%2)?F:'#fffdf7';if(r===10)col=dk;R(sx+n,bt+r,w-2*n,1,col);}
-    for(let j=0;j<6;j++)R(sx+5+j*6,bt+9,3,1,F);   /* the wave */
-    R(sx+4,bt+12,2,bh-17,'#fffdf7');R(sx+7,bt+12,1,5,'#fffdf7');   /* shine */
-    R(sx+13,bt+17,15,11,K);R(sx+14,bt+18,13,9,'#fffdf7');R(sx+13,bt+17,1,1,F);R(sx+27,bt+17,1,1,F);R(sx+13,bt+27,1,1,F);R(sx+27,bt+27,1,1,F);
-    {const hx=sx+18,hy=bt+20;R(hx,hy,2,1,lid);R(hx+3,hy,2,1,lid);R(hx,hy+1,5,2,lid);R(hx+1,hy+3,3,1,lid);R(hx+2,hy+4,1,1,lid);}
-    R(sx+1,y+1,w-2,9,K);R(sx,y+3,w,6,K);R(sx+2,y+2,w-4,7,lid);R(sx+1,y+4,w-2,4,lid);   /* the cloth */
-    for(let gy=0;gy<4;gy++)for(let gx=0;gx<9;gx++)if((gx+gy)%2)R(sx+2+gx*4,y+2+gy*2,2,2,'#fffdf7');
-    R(sx+3,y+9,w-6,1,K);R(sx+2,y+10,w-4,1,K);R(sx+3,y+11,w-6,1,'#cf7652');R(sx+w-9,y+10,3,4,'#cf7652');R(sx+w-6,y+11,2,4,'#cf7652');   /* the string and its bow ends */
+  /* 15 Dec 2026, round 3 (Sisi: "eher Marmeladenglas-Stil, gerade", simpler, fewer colours): straight jam jars, one
+     plain pink screw lid each, a short neck, the drink up to the shoulder, a white shine; no cloth, no label */
+  SRV_JARS.forEach(([k,word,dk],i)=>{const x=8+i*47,y=272+(sh('jar'+i)<0?sh('jar'+i):0),w=36,sx=x+(sh('jar'+i)>0?sh('jar'+i):0),F=SRV_FILL[k];
+    R(sx+3,y,w-6,9,K);R(sx+4,y+1,w-8,7,'#f4a7b9');R(sx+4,y+1,w-8,1,'#fffdf7');R(sx+4,y+7,w-8,1,'#eba3bb');   /* the lid */
+    R(sx+4,y+9,w-8,3,K);R(sx+5,y+9,w-10,3,'#eef3f2');   /* the neck */
+    R(sx+1,y+12,w-2,1,K);R(sx,y+13,w,32,K);R(sx+1,y+45,w-2,1,K);R(sx+1,y+13,w-2,32,'#fffdf7');   /* the glass */
+    R(sx+2,y+17,w-4,27,F);R(sx+2,y+17,w-4,1,dk);R(sx+3,y+16,w-6,1,F);
+    R(sx+4,y+19,2,18,'#fffdf7');R(sx+7,y+19,1,5,'#fffdf7');
     srvText(word,x+w/2,326,10,K,'center');});
   const bowl=(x,i,fill,word,off)=>{const y=356,s=sh('top'+i);x+=s;R(x+2,y+18,32,2,'#d9c4a3');
     R(x,y+8,36,2,K);R(x+1,y+10,34,4,K);R(x+3,y+14,30,3,K);R(x+7,y+17,22,2,K);
@@ -241,7 +235,7 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   bowl(55,1,(x,y)=>{const pf=[[x-12,y-6,9,7],[x-5,y-10,10,10],[x+3,y-6,9,7]];pf.forEach(([a,b,w,h])=>{R(a,b-1,w,h+1,K);R(a-1,b,w+2,h,K);});pf.forEach(([a,b,w,h])=>R(a,b,w,h,P));pf.forEach(([a,b])=>R(a+2,b+1,2,1,'#fffdf7'));R(x-11,y-1,22,1,'#eef3f2');},'Cream');
   bowl(102,2,(x,y)=>{[[-11,-5,'#4f9e43'],[-4,-8,'#84bc52'],[3,-6,'#4f9e43'],[-7,-2,'#84bc52'],[1,-2,'#5c9a3c']].forEach(([dx,dy,col])=>{R(x+dx,y+dy,8,5,K);R(x+dx+1,y+dy+1,6,3,col);R(x+dx+2,y+dy+2,4,1,'#2f7a3a');});},'Mint');
   {const x=152+(sh('bin')>0?sh('bin'):0),y=346+(sh('bin')<0?sh('bin'):0);R(x+2,y+6,28,22,K);R(x+3,y+7,26,20,'#a8e0da');R(x+4,y+8,2,18,'#fffdf7');
-    R(x,y+2,32,6,K);R(x+1,y+3,30,4,'#fffdf7');R(x+12,y-1,8,4,K);R(x+13,y,6,2,'#fffdf7');hrt(x+14,y+14,'#f4a7b9');srvText('Bin',168,382,10,K,'center');}
+    R(x,y+2,32,6,K);R(x+1,y+3,30,4,'#fffdf7');R(x+12,y-1,8,4,K);R(x+13,y,6,2,'#fffdf7');srvText('Bin',168,382,10,K,'center');}
   /* the drink you are dragging follows the finger; the customer under it bobs up */
   if(dg&&srv.tray[dg.i]){const cu=srv.tray[dg.i],hx=srvDropAt(dg.x,dg.y);if(hx>=0&&srv.cust[hx]&&srv.cust[hx].st==='wait')hrt(SRV_SLOTX[hx]-2,174+Math.round(Math.sin(now/120)),'#e8506c');
     srvItemDraw(Math.round(dg.x)-12,Math.round(dg.y)-20,cu,true,2);}

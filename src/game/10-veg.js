@@ -132,7 +132,7 @@ function farmTap(x,y){
   if(vgBeds()<5&&Math.abs(x-170)<19&&Math.abs(y-(824+82*Math.floor((vgBeds()-1)/2)))<19){
     spawn({kind:'heart',x:170,y:y-14,vy:-15,life:1});return true;
   }
-  if(Math.abs(x-186)<26&&y>681-52&&y<685){gGo(186,687,()=>{av.back=true;enterBarn();});return true;}   /* into the barn: the tool wall (03-barn.js) */
+  if(BARN_ON&&Math.abs(x-186)<26&&y>681-52&&y<685){gGo(186,687,()=>{av.back=true;enterBarn();});return true;}   /* into the barn: the tool wall (03-barn.js) */
   for(const [sx,sy] of FARM_SIGNS){
     if(Math.abs(x-sx)>13||y<sy-23||y>sy+4)continue;
     if(sy<600)farmFocus();
@@ -245,8 +245,8 @@ function farmLandscape(win){
   }
   farmTrail(111,602,18,99);
   for(const [x,y] of [[119,589],[121,596]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
-  farmTrail(40,685,158,14);
-  farmTrail(173,680,14,10);
+  farmTrail(40,685,BARN_ON?158:89,14);   /* without the barn the right arm stops at the main path */
+  if(BARN_ON)farmTrail(173,680,14,10);
 
   /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
      garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
@@ -498,7 +498,7 @@ function farmBarn(bx,by,t){
   R(hx-6,hy-9,12,9,OL);R(hx-5,hy-10,10,1,OL);R(hx-5,hy-9,10,8,'#f2d16b');R(hx-5,hy-9,10,1,'#f6ead2');
   R(hx-3,hy-7,6,1,'#dab78c');R(hx-4,hy-5,8,1,'#dab78c');R(hx-2,hy-3,4,1,'#dab78c');R(hx+3,hy-8,2,7,'#dab78c');R(hx-1,hy-9,1,8,'#c99b5c');
   if(snow)R(hx-5,hy-10,10,2,'#ffffff');}
-function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),{y:681,d:()=>farmBarn(186,681,t)},{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
+function vegItems(t){const here=vgHere(),L=[...FARM_SIGNS.map(([x,y])=>({y,d:()=>farmSignDraw(x,y)})),...(BARN_ON?[{y:681,d:()=>farmBarn(186,681,t)}]:[]),{y:VCRATE.y,d:()=>sqDraw('vgcrate',VCRATE.x,VCRATE.y+4,48,44,()=>drawVegCrate(t))},{y:VBUSH.y,d:()=>sqDraw('vgbush',VBUSH.x,VBUSH.y+3,30,30,()=>drawVegBush(t))}];   /* the scarecrow is gone (Sisi, 13 Dec 2026) */
   if(!visiting&&vgBeds()<VBEDS.length){const P=vgBedRect(vgBeds());L.push({y:P.y1+2,d:()=>vgLotSign(P)});}
   {const now=performance.now();vgHoles=vgHoles.filter(h=>now-h.t<1400);vgHoles.forEach(h=>L.push({y:h.y-3,d:()=>{const k=(now-h.t)/1400,rx=k<.6?5:k<.85?4:3;ell(h.x,h.y,rx,2,'#6b4430');ell(h.x,h.y+1,rx-1,1,'#5a3420');R(h.x-rx+1,h.y-2,2*rx-1,1,'#bc966c');}}));}   /* the little hole it came out of */
   here.p.forEach((q,i)=>{if(q&&vgOwnedPlot(i))L.push({y:VPLOTS[i][1]+6,d:()=>vgPull&&vgPull.i===i&&(vgPull.ph==='pull'||vgPull.ph==='snap')&&!visiting?vgPullCrop(i,q):sqDraw('vg'+i,VPLOTS[i][0],VPLOTS[i][1]+VG_ROOT,30,30,()=>drawVegCrop(i,q,t))});});
@@ -548,8 +548,8 @@ const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vg
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
-  if(Math.abs(x-186)<26&&y>651&&y<684)return true;
-  if(Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */
+  if(BARN_ON&&Math.abs(x-186)<26&&y>651&&y<684)return true;
+  if(BARN_ON&&Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */
   for(let k=0;k<vgBeds();k++){
     const b=VBEDS[k];
     if(x>b.x0-2&&x<b.x1+2&&y>b.y0-1&&y<b.y1+2)return true;

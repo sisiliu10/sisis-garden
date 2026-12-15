@@ -13,6 +13,10 @@
      saw 250     (Sisi asked for it too) at the chopping block: 3 logs of firewood a day, they sell from the crate (VEG 'wood')
    Tools are SHOP items of the group 'Tools' (not listed in the shop), so they live in the coins row's `own` like everything
    bought; visitors see the host's board and cannot buy. Tests: window.__barn, __barnSpot. */
+/* OFF since 15 Dec 2026 (Sisi: "Scheune erstmal komplett raus"): no barn on the farm, no barn room, no tool has an effect,
+   no "Sell vegetables" in + Add, no dig spot, no firewood from the chainsaw. Code and bought tools (coins row `own`) stay;
+   set BARN_ON true to bring it all back. */
+const BARN_ON=false;
 const BN_TOOLS=[
   {id:'sickle',n:'Sickle',p:30,fx:'Harvests a whole bed at once.',f2:'Harvests every bed at once.',f3:'Every bed, and a coin per crop.',x:62},
   {id:'rake',n:'Rake',p:45,fx:'Pulls all wild patches at once.',f2:'All patches, a coin each.',f3:'All patches, two coins each.',x:84},
@@ -27,11 +31,11 @@ const BN_TOOLS=[
    8x and 15 firewood; bought levels are SHOP items id+'b' and id+'c' (the coins row only takes letters) */
 const BN_UP=[[3,5],[8,15]];
 BN_TOOLS.forEach(t=>{SHOP.push({id:t.id,n:t.n,p:t.p,g:'Tools'});SHOP.push({id:t.id+'b',n:t.n+' 2',p:t.p*3,g:'Tools'});SHOP.push({id:t.id+'c',n:t.n+' 3',p:t.p*8,g:'Tools'});});
-function toolLv(id,here){const o=here?hereOwns:owns;return o(id+'c')?3:o(id+'b')?2:o(id)?1:0;}
+function toolLv(id,here){if(!BARN_ON)return 0;const o=here?hereOwns:owns;return o(id+'c')?3:o(id+'b')?2:o(id)?1:0;}
 const bnTool=id=>BN_TOOLS.find(t=>t.id===id);
 /* wall order left to right (the hoe sits first so the long tools frame the small ones) */
 const BN_WALL=['hoe','sickle','rake','can','shovel','shears'],BN_SLOT=i=>44+i*25,BN_BAR={x:44,y:170},BN_BLOCK={x:150,y:184};
-const toolOwn=id=>owns(id);                       /* your own tools: what the effects check */
+const toolOwn=id=>BARN_ON&&owns(id);                       /* your own tools: what the effects check */
 const bnHas=id=>hereOwns(id);                     /* what this barn shows (the host's when visiting) */
 
 /* ---- pixel art of each tool, drawn from its top centre; ghost: one flat colour, the painted outline on the board ---- */
@@ -78,7 +82,7 @@ function bnToolCanvas(id){const big=id==='barrow'||id==='saw',c=document.createE
 const BN_COL=[[30,0,182,80],[174,96,212,160],[0,0,22,96],[18,158,70,186],[138,176,164,190]];   /* board and bench, hay stack, ladder, wheelbarrow */
 function barnBlocked(x,y){if(x<8||x>RW-8||y<WALL+10)return true;if(y>RH-3&&Math.abs(x-RW/2)>=12)return true;
   for(const [a,b,c,d] of BN_COL)if(x>a&&x<c&&y>b&&y<d)return true;return false;}
-function enterBarn(){enterHouse();hroom=6;av.x=RW/2;av.y=RH-6;av.back=true;av.target={x:RW/2,y:RH-26};lastPres='';setPrompt(null);try{Sfx.door(.5);}catch(e){}}
+function enterBarn(){if(!BARN_ON)return;enterHouse();hroom=6;av.x=RW/2;av.y=RH-6;av.back=true;av.target={x:RW/2,y:RH-26};lastPres='';setPrompt(null);try{Sfx.door(.5);}catch(e){}}
 function bnSpotOf(id){if(id==='barrow')return [BN_BAR.x+30,178];if(id==='saw')return [BN_BLOCK.x-20,BN_BLOCK.y+2];const i=BN_WALL.indexOf(id);return [BN_SLOT(i)+12,88];}
 function bnAt(lx,ly){
   for(let i=0;i<BN_WALL.length;i++){const x=BN_SLOT(i)+12;if(Math.abs(lx-x)<11&&ly>4&&ly<84)return BN_WALL[i];}
@@ -200,6 +204,7 @@ function digUp(x,y){const w=wallet();if(w.dug===today())return;w.dug=today();
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!toolOwn('barrow');}).observe(a,{attributes:true,attributeFilter:['class']});}}
 
 /* tests */
+window.__barnOn=BARN_ON;
 window.__barn=()=>({room:scene==='house'&&hroom===6,own:BN_TOOLS.filter(t=>owns(t.id)).map(t=>t.id),card:vgM.classList.contains('show')?vgM.querySelector('#vegT').textContent:'',dig:digSpot()});
 window.__barnSpot=id=>{const [x,y]=bnSpotOf(id);return [(RX+x)*S,(RY+y-40)*S];};
 window.__barnEnter=()=>{if(scene!=='garden')goScene('garden');enterBarn();};
