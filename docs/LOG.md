@@ -5,6 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
+- Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
+- The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
+## 15 Dec 2026, 13:50: Rasen ruhiger
+- Sisi: "keine komischen Striche im Rasen". Dunkle Grashalme (Hof, Wegränder, leere Beetflächen) raus, helle Büschel halb so viele und nur ein sanftes Grün (02-draw.js, 10-veg.js; rand-Aufrufe bleiben, nichts verrutscht). Live.
+
+## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
+- Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
+- Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
+
 ## 15 Dec 2026, 13:55: Serve simpler (live)
 - Sisi: "etwas simpler, weniger Muster/Farben, Pastell gut, Gläser eher Marmeladenglas, gerade". Gerade Marmeladengläser mit rosa Schraubdeckel (alle gleich), keine Etiketten/Stofftücher; keine Herzchentapete, Regal nur weiße Tassen, Theke ohne Punkte, Tassenstapel weiß, Eimer ohne Herz.
 
