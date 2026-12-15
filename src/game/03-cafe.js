@@ -421,12 +421,17 @@ function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32
    framing and a window each side with the day outside, down to the front wall; the terrace and lawn stay below */
 function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#6f9474');R(a,-40,b-a,2,'#f6ead2');R(a,-38,b-a,1,'#4a7a32');
   for(let x=x0;x+22<=b;x+=28){if(x<a)continue;R(x,-33,22,1,'#4a7a32');R(x,-33,1,22,'#4a7a32');R(x+21,-32,1,21,'#b5aa93');R(x+1,-12,21,1,'#b5aa93');}}   /* sage panels under the shelf, on a computer all along the walls */
-function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f8edd3',Tm='#8a5a36',sky=mix('#9fc4ef','#221a42',nt);
+function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f8edd3',Tm='#8a5a36';
+  /* 15 Dec 2026 (Sisi: "Café sieht im Browser komisch aus"): on a computer the room simply goes on to the screen's edges:
+     the same plaster and sage panels above, dark green boards behind, the same walnut floor; no posts, no lone windows */
   [[Math.floor(L)-2,-8],[CFW+8,Math.ceil(Rt)+2]].forEach(([a,b],side)=>{if(b<=a)return;R(a,top,b-a,bot-top,P);
-    for(let y=top+6;y<bot;y+=12)for(let x=a+((y/12)%2?0:9);x<b;x+=18)R(x,y,6,1,'#efe0c0');
-    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,-6,b-a,3,'#b07a4a');R(a,-6,b-a,1,'#d29c68');R(a,top,b-a,10,'#6b4430');R(a,top+10,b-a,2,Tm);R(a,bot-6,b-a,6,'#b07a4a');R(a,bot-6,b-a,1,'#d29c68');
-    for(let k=0;;k++){const x=side?CFW+8+40+k*64:-8-40-k*64;if(side?x>b:x<a)break;R(x-2,top+12,4,bot-top-18,Tm);R(x-2,top+12,1,bot-top-18,'#a06c48');}   /* timber posts */
-    const wx=side?CFW+8+56:-8-56-30;if(wx+30>a&&wx<b){R(wx,40,30,40,CF_INK);R(wx+1,41,28,38,'#fffdf7');R(wx+3,43,24,34,sky);R(wx+3,66,24,11,mix('#84bc52','#1f5a2e',nt));R(wx+14,43,2,34,'#fffdf7');R(wx+3,58,24,2,'#fffdf7');R(wx-2,80,34,3,'#b07a4a');}});
+    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,top,b-a,10,'#6b4430');R(a,top+10,b-a,2,Tm);
+    R(a,-6,b-a,CFWALL+6,'#2f7a3a');for(let x=a-((a%9)+9)%9;x<b;x+=9){R(x,-3,1,CFWALL+3,'#1f5a2e');R(x+1,-3,1,CFWALL+3,'#3c8a3a');}
+    R(a,-6,b-a,3,'#8a5a36');R(a,-6,b-a,1,'#c69f72');
+    X.fillStyle=X.createPattern(cf4FloorTile(),'repeat');X.fillRect(a,CFWALL,b-a,bot-CFWALL);
+    X.globalAlpha=.25;R(a,CFWALL,b-a,4,'#1d1a22');X.globalAlpha=1;
+    const px=side?CFW+70:-70;if(px>a+10&&px<b-10)cf4Pot(px,CFWALL+18,side);
+    const qx=side?CFW+70:-70,qy=CFWALL+150;if(qx>a+10&&qx<b-10)cf4Pot(qx,qy,1-side);});
 }
 /* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
    a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */

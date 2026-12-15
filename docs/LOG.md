@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+
+## 15 Dec 2026, 08:45: Café neu, Serve-Spiel
+- Café (Sisi: "simpler, mehr nach Referenz-Look", Entwurf abgenickt): vier runde Tische um einen runden Teppich, breite Walnussdielen, große Töpfe; Sitzbank, Sofa, langer Tisch, Stehlampe, Wasserstation raus. Sitzplätze 2, 5, 6, 17-19 sind 'gone'; Bewohner-Routinen und Idas Wege angepasst.
+- Am Computer (Sisi: "sieht im Browser komisch aus"): die Seiten sind jetzt derselbe Raum (Wand, grüne Bretter, Dielen, Töpfe) statt Balken und einzelner Fenster.
+- Serve (`10-serve.js`): Sticker über der Maschine, 60-Sekunden-Runde hinter der Theke, Ziel 40 = 15 Münzen, 3 bezahlte Runden am Tag, Erdbeeren aus der Kiste. Journey "serve".
+
 ## 15 Dec 2026, 00:55: Level-Belohnungen (live, Sisi: "Alles ok go", "Go go go")
 - Sisi: "will in meinem spiel auch so level rewards haben" (Panfu-Liste als Vorbild, nur die Idee). Jedes Level gibt etwas:
   2 Erbsen + Vogelscheuche, 3 Mais + Winken, 4 Aubergine + Bienenstock, 5 Melone + Igel, 6 Sonnenblume + Sonnenhut,
