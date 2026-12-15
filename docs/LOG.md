@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 10:00: Lama-Karte neu, Mochi von der Seite, Pflege macht Spaß (live)
+- Sisi: "hässlich von vorne", "sieht aus wie ein Mensch", "füttern und pflegen spaßiger". Mochi jetzt seitlich, ganzer Körper mit Satteldecke; Karte waagerecht ohne Kästen.
+- Füttern: Gemüse schwebt zum Maul, drei Bisse mit Krümeln, glückliche Augen, Herzen; Balken füllen sich Segment für Segment mit steigenden Glöckchen. Bürsten: Pinsel im Bild, mit dem Finger reiben (Büschel, Funkeln, alle 3 Striche +1 Fluff). Tippen aufs Lama streichelt (Hüpfer, Herz, höchstens alle 20 min +1 Fun). Wunschblase zeigt das niedrigste Bedürfnis.
+
 ## 15 Dec 2026, 09:50: Gemüse ziehen simpler und süßer (live)
 - Sisi: "simpler, süßer, more satisfying". Zwei federnde Zieher statt drei, Plopp, dann Arme hoch mit dem Gemüse über dem Kopf (`drawAvatar` `cheer`, `CHEER_ARM`), glückliche Augen, Hüpfer, zwei Funkel; es fliegt vom Kopf in die Kiste (`vgFlyFrom`), der "+1"-Hinweis kommt danach. Weg: Schweiß, Staubwolken, Funkenring, Blätter, Hinplumpsen. Sisi hat das Vorher/Nachher-GIF gesehen und "Ja, live" gewählt.
 

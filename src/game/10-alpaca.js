@@ -16,10 +16,16 @@ function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c
    like the one in the garden but big: long neck, muzzle, banana ears, wool cloud on top, four legs, the red saddle cloth.
    43 x 47 art pixels. Sleepy: the eye shut. */
 const ALP_BUST=['..............kk...........................','.............kCCk.kk.......................','.............kPCkkCCk......................','..........kkkkPCkkPCk......................','.........kWWWWCCkkPCk......................','........kWWWWWCCkkCCk......................','.......kWWWWWWWWWkCCk......................','......kWWWWWWWWWWWkk.......................','......kWWWWWWWWWWWWWk......................','.....kCCWWWWWWWWWWWWk......................','.....kCCCWWCCCCWWWWWk......................','....kCCCCCwkCCCWWWWWk......................','...kkCCCCCkkCCCCCWCk.......................','..kWWWWWCCkkCCCCCCCk.......................','.kWWWWWWWCCCCCCCCCCk.......................','kWNWWWWWWWCCCCCCCDk........................','kWNWWWWWWWCCKKCCCDk........................','.kWWWWWWWCCCCCCCCDCk.......................','..kNWWNWkCCCCCCCCDk........................','...kNNkk.kCCCCCCCDk........................','....kk....kCCCCCCDCk.......................','..........kCCCCCCDk........................','.........kCCCCCCCDk..kkkk..kkkk............','..........kCCCCCCDCkkCCCCkkCCCCk...........','..........kCCCCCCDkkCCCCCCCCCCCCkkkkk......','.........kCCCCCCCDkkCYRRRRRRRRRRRYCCCk.....','..........kCCCCCCDCCCYRppppppRRRRYCCCCkkkk.','..........kCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','.........kCCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','..........kCCCCCCDCCCYRRRRRRRRRRRYCCCCWWWWk','..........kCCCCCCDCCCYYYYYYYYYYYYYCCCDWWWWk','.........kCCCCCCCCCCCCCYCCYCCYCCYCCCCDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDk','..........kCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDk.','...........kkCCCCCCCDCCCCCCCCCDDDDDDDDDDDk.','.............kCCCCDDDDDDDDDDDDDDDkDDDDDDDk.','.............kCCCkDDDkkkkkkkkkDDDkDDDDDDk..','.............kCCCkDDDk.......kDDDkDDDkkk...','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kCCCkDDDk.......kDDDkDDDk.....','.............kHHHkHHHk.......kHHHkHHHk.....','.............kHHHkHHHk.......kHHHkHHHk.....','..............kkk.kkk.........kkk.kkk......'];
-const ALP_BUST_SLEEPY={11:'....kCCCCCCCCCCWWWWWk......................',12:'...kkCCCCkCCCCCCCWCk.......................'};
 const ALP_BUST_PAL={k:'#2a2430',C:'#f6ead2',W:'#fffdf7',D:'#d9c4a3',P:'#f4a7b9',p:'#f4a7b9',K:'#f4a7b9',N:'#6b4430',H:'#6b4430',w:'#ffffff',e:'#5a5560',R:'#e8506c',Y:'#f2c94c'};
-function alpPortrait(mood){const c=document.createElement('canvas');c.width=ALP_BUST[0].length;c.height=ALP_BUST.length;const x=c.getContext('2d');
-  ALP_BUST.forEach((row,j)=>{const r=mood==='sleepy'&&ALP_BUST_SLEEPY[j]||row;[...r].forEach((ch,i)=>{const col=ALP_BUST_PAL[ch];if(col){x.fillStyle=col;x.fillRect(i,j,1,1);}});});return c;}
+/* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
+let alpFace={eyes:'',mouth:0};
+function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_BUST[0].length;c.height=ALP_BUST.length;alpPicDraw(c,mood,face);return c;}
+function alpPicDraw(c,mood,face){const x=c.getContext('2d'),P=(i,j,col)=>{x.fillStyle=ALP_BUST_PAL[col];x.fillRect(i,j,1,1);};x.clearRect(0,0,c.width,c.height);
+  ALP_BUST.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_BUST_PAL[ch])P(i,j,ch);}));
+  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open');
+  if(eyes!=='open'){[[10,11],[11,11],[10,12],[11,12]].forEach(([i,j])=>P(i,j,'C'));
+    (eyes==='happy'?[[9,12],[10,11],[11,12]]:[[9,12],[10,12],[11,12]]).forEach(([i,j])=>P(i,j,'k'));}
+  if(face.mouth){[[3,18],[6,18]].forEach(([i,j])=>P(i,j,'N'));[[4,18],[5,18]].forEach(([i,j])=>P(i,j,'P'));[[4,19],[5,19]].forEach(([i,j])=>P(i,j,'N'));}}
 const ALP_ART={
   Feed:P=>{   /* a carrot from your own beds */
     P(6,5,5,3,'#e8873a');P(6,8,4,3,'#e8873a');P(7,11,3,2,'#e8873a');P(7,13,2,1,'#e8873a');P(8,14,1,1,'#e8873a');
@@ -75,13 +81,12 @@ function alpWool(st){if(visiting||st.w===alpDay()||ALP_NEEDS.some(([k])=>alpSegs
 /* what it eats: the cheapest vegetable in your crate (never firewood or wool) */
 function alpFood(){const b=vgMine().b||{};return VEG.filter(v=>v.k!=='wood'&&v.k!=='wool'&&(b[v.k]||0)>0).sort((a,b2)=>a.sell-b2.sell)[0]||null;}
 function alpAct(k){if(visiting)return;const st=alpMine();alpCommit(st);let fx='';
-  if(k==='Feed'){const v=alpFood();if(!v||st.f>=6.99)return;const m=vgMine();m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
-    st.f=Math.min(7,st.f+2);fx=v.k;try{Sfx.munch();}catch(e){}buzz('double');}
+  if(k==='Feed'){const v=alpFood();if(!v||st.f>=6.99||alpBusy)return;const m=vgMine();m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
+    alpFeedShow(v.k,()=>{const s2=alpMine();alpCommit(s2);s2.f=Math.min(7,s2.f+2);alpFilling=true;const wool=alpWool(s2);alpSave();alpPaint('Feed','',wool);if(wool){try{Sfx.yay(.45);}catch(e){}buzz('win');}});return;}
   else if(k==='Nap'){if(alpNapping(st))return;st.z=alpNow()+ALP_NAP;alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;try{Sfx.yawn();}catch(e){}buzz('tap');}
-  else if(k==='Brush'){st.c=Math.min(7,st.c+1);try{Sfx.brush();}catch(e){}buzz('tap');
-    for(let i=0;i<4;i++)spawn({kind:'spark',x:alp.x+(Math.random()*18-9),y:alp.y-12-Math.random()*10,vy:-8,life:.5});}
+  else if(k==='Brush'){alpBrushSet(!alpBrushOn);return;}
   else if(k==='Ride'){alpM.classList.remove('show');if(alpNapping(st)){st.z=0;}alpSave();goRide();return;}
-  const wool=alpWool(st);alpSave();alpPaint(k,fx,wool);
+  alpFilling=true;const wool=alpWool(st);alpSave();alpPaint(k,fx,wool);
   if(wool){try{Sfx.yay(.45);}catch(e){}buzz('win');heartBurst(alp.x,alp.y-8,4);}}
 /* riding fills Fun: +1 on getting on (at most every 10 minutes) and +1 for every 20 seconds in the saddle */
 function alpOnMount(){if(visiting)return;const st=alpMine();alpCommit(st);st.z=0;if(alpNow()-st.rb>600e3){st.j=Math.min(7,st.j+1);st.rb=alpNow();}alpRideAcc=0;alpWool(st);alpSave();}
@@ -118,20 +123,23 @@ document.body.appendChild(alpM);
 alpM.addEventListener('pointerdown',e=>{if(e.target===alpM)alpM.classList.remove('show');});
 let alpTimer=null,alpPicMood='';
 new MutationObserver(()=>{if(!alpM.classList.contains('show')&&alpTimer){clearInterval(alpTimer);alpTimer=null;}}).observe(alpM,{attributes:true,attributeFilter:['class']});
-function openAlpCard(){alpPicMood='';alpM.classList.add('show');alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
+function openAlpCard(){alpPicMood='';alpShown={};alpFilling=false;alpBrushSet(false);alpM.classList.add('show');alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
 /* draw the card from the row; fx = what just happened (the portrait hops, the bar that grew blinks, the food or wool pops up) */
 function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const st=alpHere(),own=!visiting,nap=alpNapping(st);
   const nm=alpM.querySelector('#alpN');if(!nm.querySelector('input')){nm.textContent=alpName(st);nm.classList.toggle('own',own);}
-  const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic');
-  if(mood!==alpPicMood){alpPicMood=mood;pic.textContent='';const cv=alpPortrait(mood);pic.append(cv);}
+  const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic'),fk=mood+alpFace.eyes+alpFace.mouth;
+  if(fk!==alpPicMood){alpPicMood=fk;let cv=pic.querySelector('canvas');if(!cv){cv=alpPortrait(mood,alpFace);pic.prepend(cv);}else alpPicDraw(cv,mood,alpFace);}
+  alpWish(st,own,nap);
   if(fx){pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');}
-  if(food||wool){const st2=vegSticker(wool?'wool':food);st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
+  if(wool){const st2=vegSticker('wool');st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
   const grew={Feed:'f',Brush:'c',Pet:'j'}[fx]||'';
   const bars=alpM.querySelector('.alpbars');if(!bars.children.length)ALP_NEEDS.forEach(([k,w])=>{const b=document.createElement('b');b.textContent=w;
     const s=document.createElement('span');s.className='alpseg';s.dataset.k=k;s.setAttribute('role','meter');s.setAttribute('aria-label',w);s.setAttribute('aria-valuemin','1');s.setAttribute('aria-valuemax','7');
     for(let i=0;i<7;i++)s.append(document.createElement('i'));bars.append(b,s);});
   bars.querySelectorAll('.alpseg').forEach(s=>{const k=s.dataset.k,n=alpSegs(st,k)+(fx==='Pet'&&k==='j'&&visiting?1:0),v=Math.min(7,n);s.setAttribute('aria-valuenow',String(v));
-    [...s.children].forEach((q,i)=>{q.style.background=i<v?ALP_SEG[i]:'';q.classList.toggle('new',k===grew&&i===v-1);});});
+    alpWant[k]=v;if(!(k in alpShown)||v<alpShown[k]||!alpFilling)alpShown[k]=alpFilling&&k in alpShown?Math.min(alpShown[k],v):v;
+    [...s.children].forEach((q,i)=>{q.style.background=i<alpShown[k]?ALP_SEG[i]:'';});});
+  if(Object.keys(alpWant).some(k=>alpWant[k]>alpShown[k]))alpFillTick();
   const btns=alpM.querySelector('.alpbtns'),list=own?['Feed','Ride','Nap','Brush']:alpCanPat()||fx==='Pet'?['Pet']:[];
   if(btns.dataset.l!==list.join()){btns.dataset.l=list.join();btns.textContent='';
     list.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='acell';b.dataset.k=w;b.setAttribute('aria-label',w);
@@ -147,7 +155,71 @@ alpM.querySelector('#alpN').addEventListener('click',()=>{if(visiting)return;con
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}if(e.key==='Escape'){inp.value='';done();}});inp.addEventListener('blur',done);});
 window.__alpState=()=>{const st=alpHere();const o={n:alpName(st),nap:alpNapping(st),w:st.w};ALP_NEEDS.forEach(([k])=>o[k]=alpSegs(st,k));return o;};
 window.__alpSet=o=>{const st=alpMine();alpCommit(st);Object.assign(st,o);alpSave();alpPaint();};
+/* ================= making care fun (Sisi, 15 Dec 2026: "das füttern und pflegen spaßiger machen") =================
+   Feed: the vegetable floats to its mouth and it chews three bites (crumbs fly), then happy eyes and hearts. Brush: the
+   brush sticker follows your finger over its wool; rubbing back and forth makes tufts fly, every few strokes one more
+   segment of Fluff. Tap it: it smiles, hops and hums (a little Fun, at most every 20 minutes). Bars fill one segment at a
+   time with a rising bell. A small bubble in the picture shows what it wants most. */
+let alpBusy=false,alpBrushOn=false,alpRub=0,alpRubN=0,alpLast=null,alpBrushIdle=null,alpShown={},alpWant={},alpFilling=false,alpFillT=null,alpPetAt=0;
+const alpTile=()=>alpM.querySelector('.alptile');
+function alpFaceSet(f,ms){alpFace=Object.assign({eyes:'',mouth:0},f);alpPaintFace();if(ms){clearTimeout(alpFaceSet.t);alpFaceSet.t=setTimeout(()=>{alpFace={eyes:'',mouth:0};alpPaintFace();},ms);}}
+function alpPaintFace(){const cv=alpM.querySelector('.alppic canvas');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth;}
+/* little pixel pictures that pop in the tile: heart, crumb, wool tuft, sparkle */
+const ALP_POP={heart:['.rr.rr.','rRrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],tuft:['.ww.','wwww','wwwd','.dd.'],crumb:['oo','oO'],spark:['..y..','..y..','yyyyy','..y..','..y..']};
+const ALP_POPC={r:'#e8506c',R:'#f4a7b9',w:'#fffdf7',d:'#d9c4a3',o:'#f2a03a',O:'#cf7652',y:'#ffd23f'};
+function alpPop(kind,x,y,anim){const tile=alpTile();if(!tile)return;const art=ALP_POP[kind],c=alpStk(art[0].length,art.length,P=>art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_POPC[ch])P(i,j,1,1,ALP_POPC[ch]);})));
+  c.className='alppop '+(anim||'up');c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';c.style.left=Math.round(x)+'px';c.style.top=Math.round(y)+'px';
+  c.style.setProperty('--dx',(Math.round(Math.random()*8-4)*3)+'px');tile.append(c);setTimeout(()=>c.remove(),1000);}
+/* the bars: each segment lights up on its own, with a bell one step higher */
+function alpFillTick(){if(alpFillT)return;alpFillT=setInterval(()=>{const k=Object.keys(alpWant).find(q=>alpWant[q]>alpShown[q]);
+  if(!k){clearInterval(alpFillT);alpFillT=null;alpFilling=false;return;}alpShown[k]++;const s=alpM.querySelector('.alpseg[data-k='+k+']');
+  if(s){const q=s.children[alpShown[k]-1];if(q){q.style.background=ALP_SEG[alpShown[k]-1];q.classList.remove('new');void q.offsetWidth;q.classList.add('new');}}
+  try{Sfx.ding(alpShown[k]);}catch(e){}},130);}
+/* the vegetable as the game draws it in the beds (art pixels, so it matches the portrait's pixel size) */
+function alpVegArt(k){const a=VEG_ART[k]||VEG_ART.carrot,[rows,pal]=a,c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');
+  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));return c;}
+/* Feed: float, three bites, happy */
+function alpFeedShow(vk,done){const tile=alpTile();if(!tile){done();return;}alpBusy=true;alpBrushSet(false);
+  const v=alpVegArt(vk);v.className='alpfood';v.style.width=v.width*3+'px';v.style.height=v.height*3+'px';tile.append(v);
+  try{Sfx.pop?Sfx.pop():Sfx.plop();}catch(e){}let n=0;
+  const step=()=>{if(!alpM.classList.contains('show')){v.remove();alpBusy=false;alpFace={eyes:'',mouth:0};done();return;}
+    if(n>=6){v.remove();alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',30+Math.random()*50,30,'up'),i*160);
+      try{Sfx.sit(.5);}catch(e){}buzz('double');alpBusy=false;done();return;}
+    const open=n%2===0;alpFaceSet({eyes:n>3?'happy':'',mouth:open?1:0});
+    if(!open){try{Sfx.bite();}catch(e){}buzz('tick');const b=(n+1)/2;v.style.clipPath='inset('+Math.round(b*30)+'% 0 0 0)';
+      for(let i=0;i<2;i++)alpPop('crumb',14+Math.random()*12,62+Math.random()*6,'fall');}
+    n++;setTimeout(step,n===1?380:170);};
+  setTimeout(step,450);}
+/* Brush: the brush follows your finger over the wool */
+function alpBrushSet(on){alpBrushOn=!!on&&!visiting;const tile=alpTile();if(!tile)return;tile.classList.toggle('brushing',alpBrushOn);
+  let b=tile.querySelector('.alpbrush');if(alpBrushOn&&!b){b=alpBtnArt('Brush');b.className='alpbrush';b.style.width=b.width*3+'px';b.style.height=b.height*3+'px';b.style.left='70px';b.style.top='60px';tile.append(b);}
+  if(!alpBrushOn&&b)b.remove();const bt=alpM.querySelector('.alpbtns [data-k=Brush]');if(bt)bt.classList.toggle('on',alpBrushOn);
+  clearTimeout(alpBrushIdle);if(alpBrushOn){alpLast=null;alpBrushIdle=setTimeout(()=>alpBrushSet(false),8000);}}
+function alpRubAt(px,py){const b=alpTile().querySelector('.alpbrush');if(b){b.style.left=(Math.round((px-27)/3)*3)+'px';b.style.top=(Math.round((py-30)/3)*3)+'px';}
+  if(alpLast){alpRub+=Math.hypot(px-alpLast[0],py-alpLast[1]);}alpLast=[px,py];
+  clearTimeout(alpBrushIdle);alpBrushIdle=setTimeout(()=>alpBrushSet(false),8000);
+  if(alpRub<70)return;alpRub=0;alpRubN++;try{Sfx.brush();}catch(e){}buzz('tick');alpFaceSet({eyes:'happy'},700);
+  alpPop('tuft',px-6,py-8,'puff');if(alpRubN%2)alpPop('spark',px+6,py-14,'up');
+  if(alpRubN%3===0){const st=alpMine();alpCommit(st);if(st.c<7){st.c=Math.min(7,st.c+1);alpFilling=true;const wool=alpWool(st);alpSave();alpPaint('Brush','',wool);if(wool){try{Sfx.yay(.45);}catch(e){}buzz('win');}}
+    else{for(let i=0;i<3;i++)alpPop('spark',20+Math.random()*90,20+Math.random()*80,'up');}}}
+/* Tap it: a smile, a hop, a hum (and a little Fun now and then) */
+function alpPet(px,py){if(alpBusy)return;alpFaceSet({eyes:'happy'},900);const pic=alpM.querySelector('.alppic');pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');
+  alpPop('heart',px-10,py-20,'up');try{Sfx.sit(.5);}catch(e){}buzz('tap');
+  if(visiting){if(alpCanPat())alpPat();return;}
+  if(alpNow()-alpPetAt>1200e3){alpPetAt=alpNow();const st=alpMine();alpCommit(st);if(st.j<7){st.j=Math.min(7,st.j+1);alpFilling=true;const wool=alpWool(st);alpSave();alpPaint('Pet','',wool);}}}
+{const tile=alpTile();let down=false;
+  const at=e=>{const r=tile.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+  tile.addEventListener('pointerdown',e=>{down=true;const [x,y]=at(e);if(alpBrushOn){alpLast=null;alpRubAt(x,y);}else alpPet(x,y);e.preventDefault();});
+  tile.addEventListener('pointermove',e=>{if(!alpBrushOn)return;const [x,y]=at(e);if(down||e.pointerType==='mouse')alpRubAt(x,y);});
+  addEventListener('pointerup',()=>{down=false;alpLast=null;});}
+/* what it wants most, as a little bubble in the picture (the same bubble as in the garden) */
+function alpWish(st,own,nap){const tile=alpTile();let w=tile.querySelector('.alpwish');const lo=nap?'z':own&&!alpBusy?alpLow(st):null;
+  if(!lo){if(w)w.remove();return;}if(w&&w.dataset.k===lo)return;if(w)w.remove();
+  const art=ALP_BUB[lo],c=alpStk(11,10,P=>{P(0,0,11,10,'#fffdf7');art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_BCOL[ch])P(2+i,2+j+(art.length<6?1:0),1,1,ALP_BCOL[ch]);}));});
+  const t=document.createElement('canvas');t.width=c.width;t.height=c.height+2;const x=t.getContext('2d');x.drawImage(c,0,0);x.fillStyle='#2a2430';x.fillRect(5,c.height-1,3,2);x.fillRect(6,c.height+1,1,1);x.fillStyle='#fffdf7';x.fillRect(6,c.height-1,1,1);
+  t.className='alpwish';t.dataset.k=lo;t.style.width=t.width*3+'px';t.style.height=t.height*3+'px';tile.append(t);}
 /* tests: hold the alpaca still and get its body on screen; fill the crate; is someone riding */
 window.__alpSpot=()=>{alp.next=alpNow()+1e9;alp.tx=alp.x;alp.ty=alp.y;alp.hx=alp.x;alp.hy=alp.y;return window.__garden(alp.x,alp.y-12);};
 window.__alpCrate=o=>{const m=vgMine();m.b=Object.assign({},o);vgSave();alpPaint();return m.b;};
 window.__alpRiding=()=>riding;
+window.__alpRub=n=>{alpBrushSet(true);for(let i=0;i<n;i++){alpLast=[20,60];alpRubAt(100,60);}return alpRubN;};

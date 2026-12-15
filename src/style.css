@@ -2084,7 +2084,7 @@ button.bnup .bnlvw{margin-right:6px}
 #alpM .alpp>.mx:hover{background:none;color:#fde4d0}
 .alptop{display:grid;grid-template-columns:141px 1fr;gap:14px;align-items:start}
 .alpwho{display:flex;flex-direction:column;align-items:center;gap:6px}
-.alptile{width:141px;height:153px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#a8e0da;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #fffdf7}
+.alptile{position:relative;touch-action:none;cursor:pointer;width:141px;height:153px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#a8e0da;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #fffdf7}
 .alppic{position:relative;width:129px;height:141px}
 .alppic canvas{display:block;width:129px;height:141px;image-rendering:pixelated}
 #alpN{display:block;font-family:Silkscreen,monospace;font-size:18px;line-height:20px;letter-spacing:1px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap}
@@ -2113,3 +2113,19 @@ button.bnup .bnlvw{margin-right:6px}
 /* friendship hearts (10-hearts.js) */
 #actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
 .fbhrt{display:flex;justify-content:center;margin:2px 0 8px}
+
+/* the alpaca's play layer (15 Dec 2026): food at its mouth, brush, little pops, the wish bubble */
+.alptile.brushing{cursor:none}
+.alpfood,.alpbrush,.alppop,.alpwish{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
+.alpfood{left:0;top:51px;animation:alpfoodin .45s steps(1,end)}
+@keyframes alpfoodin{0%{transform:translate(-18px,36px)}33%{transform:translate(-12px,24px)}66%{transform:translate(-6px,9px)}100%{transform:none}}
+.alpwish{left:72px;top:6px;animation:alpwish 1.2s steps(1,end) infinite}
+@keyframes alpwish{0%{transform:none}50%{transform:translateY(-3px)}}
+.alppop.up{animation:alpup .9s steps(1,end) forwards}
+@keyframes alpup{0%{transform:none}25%{transform:translate(calc(var(--dx)/3),-12px)}50%{transform:translate(calc(var(--dx)*2/3),-24px)}75%{transform:translate(var(--dx),-33px);opacity:1}100%{transform:translate(var(--dx),-39px);opacity:0}}
+.alppop.fall{animation:alpfall .6s steps(1,end) forwards}
+@keyframes alpfall{0%{transform:none}33%{transform:translate(var(--dx),9px)}66%{transform:translate(var(--dx),24px)}100%{transform:translate(var(--dx),45px);opacity:0}}
+.alppop.puff{animation:alppuff .7s steps(1,end) forwards}
+@keyframes alppuff{0%{transform:none}33%{transform:translate(var(--dx),-9px)}66%{transform:translate(calc(var(--dx)*2),-15px);opacity:1}100%{transform:translate(calc(var(--dx)*2),-18px);opacity:0}}
+.alpbtns .acell.on img{transform:translateY(-3px)}
+.alpbtns .acell.on b{color:#ffd23f}
