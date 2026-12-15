@@ -162,7 +162,7 @@ login: Supabase. Email: Resend.
   only "Buy" (tap beside or Escape closes it). No coloured panels, no boxes. Tests: `__catGo(id)`, journey "catalogue".
   Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
   meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
-  left of the farm path (`CAT_STAND`, `drawCatStand`): tap it, you walk over and it opens.
+  left of the farm path (`CAT_STAND`, `drawCatStand`), OFF since 15 Dec 2026 (`CAT_STAND_ON=false`, Sisi: "Katalog bitte nicht im Garten"): it opens from the coins.
   Two books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage, Outfit) in the
   cottage, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
   `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
@@ -256,6 +256,9 @@ login: Supabase. Email: Resend.
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
   on the device). Old v/w letters stay stored, hidden.
+  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): mailbox "Write", "Letter" at a friend's mailbox, "Write a letter" on
+  their friend-book page, Reply; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
+  pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).

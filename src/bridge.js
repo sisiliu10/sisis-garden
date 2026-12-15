@@ -913,6 +913,28 @@
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
+     gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
+  const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
+    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => ({ t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) })).filter(e => e.t && e.at) }; };
+  window.__letter = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ltr-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/ltr-/.exec(r.path); const d = ltrDoc(r.data); return m && m[1] !== host && d.l.length ? Object.assign({ by: m[1] }, d) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/ltr-' + host); return d.exists ? ltrDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/ltr-' + host, ltrDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
   /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
      A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
      visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).

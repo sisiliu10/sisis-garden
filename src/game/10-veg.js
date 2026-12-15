@@ -331,12 +331,7 @@ function farmGarden(t,nb){
   }
   /* tidy and minimal (Sisi, 15 Dec 2026, her farm draft: beds, one path cross, the barn, trees at the edges, open meadow):
      no crates, barrel, can or daisies along the edges, no little pond on the empty farm */
-  for(const [x,y] of [[31,680],[105,774],[135,end]]){
-    R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
-    R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
-    R(x-2,y-16,5,1,'#8a5a36');
-    if(night>.2)nightLight(x,y-10,21);
-  }
+  /* no little lanterns along the paths or on the last bed (Sisi, 15 Dec 2026: "die kleinen mini Laternen bitte weg") */
 }
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
@@ -384,11 +379,6 @@ function drawVegSoil(t){
     }
   });
   farmGarden(t,nb);
-  const lamp=VBEDS[nb-1];
-  R(lamp.x1,lamp.y1-7,2,9,'#6e4632');R(lamp.x1-1,lamp.y1-8,4,5,'#3b2a22');
-  R(lamp.x1,lamp.y1-7,2,3,'#ffd23f');
-
-  if(skyState().night>.35&&X===g)nightLight(lamp.x1,lamp.y1-6,18);
 }
 
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)

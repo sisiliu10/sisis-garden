@@ -3,7 +3,7 @@
    plants 1, a gift in their mailbox 3, petting their alpaca 1, a wave, hug or kiss 1; at most 6 a day per friend. Your points
    and theirs for you add up to the hearts you share (0 to 5), shown as pixel hearts on the card when you tap them and on
    their page in the friend book. Each new heart: hearts burst out of you and 10 coins per heart. Not in the portal build. */
-const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1};
+const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1,letter:2};
 let hrtMe=null,hrtSaveT=null;const hrtThem={};
 const hrtDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function hrtMine(){if(!hrtMe){hrtMe={p:{},r:{},d:{}};if(!SOLO&&myId&&window.__hearts)window.__hearts.load().then(d=>{if(!d)return;
