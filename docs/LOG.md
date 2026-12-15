@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 08:30: neue Möbel fürs Cottage
+- Sisi ("Alles ok go", dann "Alles live"): im Katalog unter Cottage ein rosa Sofa (120, hinter dem Teppich), ein Couchtisch
+  mit Büchern und Kakao (60, auf dem Teppich) und ein Pflanzenregal (80, rechts vom Teppich). Man läuft drum herum
+  (`houseBlocked`). Sticker lassen weiche Bodenschatten weg. Die zwei Ida-Chat-Tests im Café schlagen auch auf main fehl.
+
 ## 15 Dec 2026, 00:55: Level-Belohnungen (live, Sisi: "Alles ok go", "Go go go")
 - Sisi: "will in meinem spiel auch so level rewards haben" (Panfu-Liste als Vorbild, nur die Idee). Jedes Level gibt etwas:
   2 Erbsen + Vogelscheuche, 3 Mais + Winken, 4 Aubergine + Bienenstock, 5 Melone + Igel, 6 Sonnenblume + Sonnenhut,
