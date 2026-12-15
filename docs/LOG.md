@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 14:55: kleine Laternen weg (live, Sisi: "die kleinen mini Laternen bitte weg")
+- Auf der Farm keine Laternen mehr an den Wegen und keine kleine Lampe am letzten Beet (`farmGarden`, `drawVegSoil`).
+
 ## 15 Dec 2026 ~14:50, Mochi sleeps cuter (alpaca thread)
 - Sisi: "wenn der schläft bitte etwas cuter" and "Strich als verschlossenes Auge hässlich". When lying down, `drawAlpaca` now bows the neck, lowers the head, folds the ears and adds a pink cheek. Closed eyes are a 4-pixel curve instead of a straight line, in the garden and on the screen; a happy eye is the same curve upside down.
 
