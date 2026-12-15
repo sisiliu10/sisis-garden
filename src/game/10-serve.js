@@ -139,16 +139,20 @@ function srvSliceDraw(x,y,k,sel,sc){const K=SRV_INK,w=12*sc,h=16*sc,u=sc;
   if(k==='s'){R(sx+3*u-1,sy-3*u-1,3*u+2,3*u+1,K);R(sx+3*u,sy-3*u,3*u,3*u-1,'#e8506c');R(sx+4*u,sy-4*u,u,u+1,'#4f9e43');R(sx+3*u+1,sy-2*u,1,1,'#ffd23f');}
   else{R(sx+3*u-1,sy-2*u-1,3*u+2,2*u+1,K);R(sx+3*u,sy-2*u,3*u,2*u,'#fffdf7');R(sx+4*u,sy-3*u,u,u,'#e8506c');}}
 /* a glass cup, layers from the bottom; sc 1 or 2; grow: 0..1 for the newest layer */
-function srvCupDraw(x,y,ls,top,sel,sc,grow){const w=12*sc,h=16*sc,lh=Math.floor((h-3)/4),K=SRV_INK,u=sc;
-  /* 15 Dec 2026 (Sisi: the cups didn't look nice): a round-bottomed glass mug with a white rim, a round handle, a sparkle */
-  if(sel){R(x-2,y-2,w+4,h+2-u,'#ffd23f');R(x-2+u,y+h-u,w+4-2*u,u+2,'#ffd23f');}
-  R(x-1,y-1,w+2,h+1-u,K);R(x-1+u,y+h-u,w+2-2*u,u+1,K);R(x,y,w,h-u,'#eef3f2');R(x+u,y+h-u,w-2*u,u,'#eef3f2');
-  ls.forEach((k,i)=>{let hh=lh;if(i===ls.length-1&&grow!==undefined)hh=Math.max(1,Math.round(lh*grow));const y1=y+h-1-i*lh-hh,y2=y1+hh;
-    const bot=y+h-u;if(y1<bot)R(x+1,y1,w-2,Math.min(y2,bot)-y1,SRV_FILL[k]);if(y2>bot)R(x+u,Math.max(y1,bot),w-2*u,y2-Math.max(y1,bot)-1,SRV_FILL[k]);});
-  R(x,y,w,1,SRV_PAP);R(x+1,y+2,1,h-3*u,SRV_PAP);if(u>1)R(x+3,y+3,1,4,SRV_PAP);
-  R(x+w+1,y+3*u,2*u-1,1,K);R(x+w+2*u,y+3*u+1,1,6*u-1,K);R(x+w+1,y+9*u,2*u-1,1,K);R(x+w,y+3*u+1,1,6*u-1,K);
-  if(u>1){R(x+w-5,y+3,1,3,SRV_PAP);R(x+w-6,y+4,3,1,SRV_PAP);}
-  const m=x+Math.floor(w/2);
+function srvCupDraw(x,y,ls,top,sel,sc,grow){const u=sc,w=12*u,H=13*u,K=SRV_INK,P=SRV_PAP,lh=3*u;
+  /* 15 Dec 2026, round 3 (Sisi: "Tassen sehen hässlich aus"): a short glass with a pink lip, a little pink handle and
+     a pink saucer; the drink in three layers from the bottom, the empty glass cream, not grey */
+  const ins=r=>r>=H-u?2*u:r>=H-3*u?u:0,bot=y+H;
+  if(sel){const fx=x-3*u,fy=y-3,fw=w+6*u,fh=H+3*u+4;R(fx,fy,fw,2,'#ffd23f');R(fx,fy+fh-2,fw,2,'#ffd23f');R(fx,fy,2,fh,'#ffd23f');R(fx+fw-2,fy,2,fh,'#ffd23f');}
+  R(x+w,y+3*u-1,2*u,1,K);R(x+w+2*u,y+3*u,1,5*u,K);R(x+w,y+8*u,2*u,1,K);R(x+w,y+3*u,2*u,u,'#f4a7b9');R(x+w+u,y+4*u,u,3*u,'#f4a7b9');R(x+w,y+7*u,2*u,u,'#f4a7b9');
+  R(x+w,y+4*u,u,1,K);R(x+w+u-1,y+4*u,1,3*u,K);R(x+w,y+7*u-1,u,1,K);
+  R(x-1,y-1,w+2,1,K);
+  for(let r=0;r<H;r++){const i=ins(r);R(x+i-1,y+r,1,1,K);R(x+w-i,y+r,1,1,K);
+    const fromBot=H-1-r;let col=P;const li=Math.floor(fromBot/lh);if(li<ls.length){let hh=lh;if(li===ls.length-1&&grow!==undefined)hh=Math.max(1,Math.round(lh*grow));if(fromBot-li*lh<hh)col=SRV_FILL[ls[li]];}
+    if(r<u)col='#f4a7b9';R(x+i,y+r,w-2*i,1,col);if(r>=u&&r<H-u&&i===0&&col===P)R(x+1,y+r,1,1,'#eef3f2');}
+  R(x-2*u-1,bot,w+4*u+2,u+2,K);R(x-2*u,bot+1,w+4*u,u,'#f4a7b9');R(x-u,bot+1,w+2*u,1,'#eba3bb');R(x+2*u,bot,w-4*u,1,K);   /* the saucer */
+  if(u>1)R(x+3,y+u+2,1,5,P);
+  const m=x+Math.floor(w/2),h=H;
   if(top==='s'){R(m-3*sc,y-4*sc,6*sc,5*sc,SRV_INK);R(m-2*sc,y-3*sc,4*sc,3*sc,'#d9483b');R(m-sc,y-5*sc,2*sc,2*sc,'#4f9e43');R(m-sc,y-2*sc,1,1,'#ffd23f');}
   if(top==='w'){R(x+1,y-3*sc,w-2,4*sc,SRV_INK);R(x+2,y-2*sc,w-4,3*sc,SRV_PAP);R(m-sc,y-5*sc,3*sc,3*sc,SRV_INK);R(m-sc+1,y-5*sc+1,3*sc-2,3*sc-1,SRV_PAP);}
   if(top==='t'){R(m-sc,y-5*sc,4*sc,4*sc,SRV_INK);R(m,y-4*sc,2*sc,2*sc,'#4f9e43');R(m+sc,y-6*sc,2*sc,2*sc,'#84bc52');}}
