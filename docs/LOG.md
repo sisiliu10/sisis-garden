@@ -8,6 +8,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 10:55: Serve: Getränk ziehen, Münzen auf der Theke
 - Fertigen Becher mit dem Finger zur Person ziehen (oder in den Eimer); Tippen geht weiter (Sisi: Ziehen klappte nicht).
 - Zufriedene Gäste lassen Münzen auf der Theke liegen, Tippen sammelt sie ein; was liegen bleibt, zählt am Ende automatisch (Sisi-Wunsch).
+## 15 Dec 2026, 10:40: einfacher, Runde 2 (live)
+- Neue Spieler starten im eigenen Garten (Farm mit dem Radieschen-Tipp), nicht mehr als Besuch bei Sisi. `forceOwnerVisit`/`autoVisitOwner` aus, Tests gehen über `__visitKeeper()` (helpers.enter) wie vorher als Besucher los.
+- „4 ripe“ unten weg (die Korb-Blasen zeigen es), Schild „YOUR GARDEN“ weg (Home macht dasselbe). Die beiden Farm-Schilder bleiben: sie sind Abkürzungen Garten <-> Farm.
+
+## 15 Dec 2026, 10:25: alles ziehbar (live)
+- Sisi (Referenz: ein gemütliches Zimmer-Spiel, Look nicht übernommen): "Objekte per drag & drop bewegen", "schnell löschen", "Vorschau wo das Objekt am Ende landet", "ja alles soll ziehbar sein".
+- Cottage: alle Möbel ziehbar (gekaufte in `hp`, die eigenen des Cottage `CB` in `hb` als Versatz); Antippen bleibt Antippen, Nickerchen/Schreibtisch/Bücher ziehen mit um. Garten: Deko wie bisher, dazu Trampolin, Auto, Rosenbogen, Seifenblasen, Lagerfeuer, Hängematte, Eiswagen, Teleskop, Baumhaus (`bg`, `bigApply()` jedes Frame).
+- Grüner gestrichelter Fußabdruck zeigt, wo es landet; rot, wo es nicht geht (dann rutscht es zum nächsten freien Platz). Beim Ziehen von Gekauftem kommt unten die Store-Kiste: reinziehen = weggeräumt (+ Add -> Stored), nie gelöscht.
+- Journeys "cottage drag", "big drag", "move things" (Kiste). Schnelltest grün bis auf die 2 bekannten Ida-Chat-Tests.
 
 ## 15 Dec 2026, 10:20: Serve-Spiel cuter und handyfüllend
 - Maßstab nach Breite, Bänder bis zum Rand, Uhr/× am Bildschirmrand (Sisi: "sieht auf mobile nicht gut aus").

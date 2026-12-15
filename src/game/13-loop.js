@@ -48,7 +48,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  update(dt,t);travelTick();updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -359,7 +359,9 @@ if(window.__gardens){window.__gardens.onPing(()=>setTimeout(refreshGardens,800))
 setInterval(()=>{if(!document.hidden&&started)refreshGardens();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started&&Date.now()-gLoadT>20000)refreshGardens();});
 let ownerVisited=false;
+window.__visitKeeper=()=>{window.__keeperFirst=1;ownerVisited=false;forceOwnerVisit();};
 function forceOwnerVisit(){
+  if(!window.__keeperFirst)return;   /* everyone starts in their own garden (Sisi, 15 Dec 2026: simpler first screen); the keeper's garden is in Friends. Tests: __visitKeeper() */
   if(stayHome||(home&&home.hs)) return;
   if(ownerVisited||isOwner||visiting||myId===OWNER_ID||OWNER_ID==='__none__'||(home&&home.owner)) return;
   const o=gardensList.find(g=>g.id===OWNER_ID);
@@ -368,6 +370,7 @@ function forceOwnerVisit(){
   ownerVisited=true; visiting={id:OWNER_ID,data}; visBooksFor=null; if(started)enterGarden();
 }
 function autoVisitOwner(){
+  if(!window.__keeperFirst)return;
   if(ownerVisited||stayHome||isOwner||visiting||!myId||(home&&home.hs)) return;
   const o=gardensList.find(g=>g.data.owner&&g.id!==myId); if(!o) return;
   ownerVisited=true; visiting={id:o.id,data:o.data}; visBooksFor=null; if(started)enterGarden();

@@ -72,16 +72,22 @@ class Ctx:
         name_box.wait_for(state="visible")
         return name_box
 
-    def enter(self, name="Tessa", first_round=False):
+    def enter(self, name="Tessa", first_round=False, visit=True):
         box = self.open(name)
         box.fill(name)
         self.press(self.btn("Into the garden →"))
         # the first round's tips (12-first.js) have their own journey; elsewhere they would only move pixels and cover things
         if not first_round:
             self.pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)")
+        # players start at home now (15 Dec 2026); the journeys start as a visitor in Sisi's garden like before
+        if visit:
+            self.pg.wait_for_function("()=>window.__visitKeeper", timeout=8000)
+            self.pg.evaluate("()=>window.__visitKeeper()")
         self.pg.wait_for_timeout(1200)
 
     def home(self):
+        if not self.btn("Home").is_visible():   # already at home (new players start there)
+            self.pg.wait_for_timeout(800); return
         self.press(self.btn("Home"))
         # back home the "you are visiting" line under the title goes away
         self.pg.get_by_text("you are visiting").wait_for(state="hidden", timeout=6000)

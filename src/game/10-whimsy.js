@@ -4,7 +4,7 @@
    (stars, constellations, the Moon in its real phase). Treehouse: a big tree at the top of the garden; climb the ladder
    into a little room of its own (03-treehouse.js). Friends see you in the hammock, with your ice cream and up in the tree. */
 const HAM={x0:52,x1:96,y:306}, ICE={x:122,y:318}, SCOPE={x:116,y:160}, TREE={x:150,y:150};
-const HAM_MID=(HAM.x0+HAM.x1)/2;
+let HAM_MID=(HAM.x0+HAM.x1)/2;   /* let: the hammock can be dragged (bigApply, 10-coins.js) */
 let hamOn=false,pendHam=false,hamT=0,hamZ=[],hamCv=null;
 let ice=null,pendIce=false,iceN=0;
 let climb=null;   // climbing the treehouse ladder: {t, up}
@@ -189,7 +189,7 @@ function whimBlocked(x,y){
   if(hereOwns('ham')&&[HAM.x0,HAM.x1].some(px=>Math.abs(x-px)<3)&&Math.abs(y-HAM.y)<2)return true;
   if(hereOwns('ice')&&Math.abs(x-ICE.x)<14&&y>ICE.y-6&&y<ICE.y+2)return true;
   if(hereOwns('scope')&&Math.abs(x-SCOPE.x)<5&&Math.abs(y-SCOPE.y)<2)return true;
-  if(hereOwns('tree')&&Math.abs(x-TREE.x)<10&&y<TREE.y+1)return true;
+  if(hereOwns('tree')&&Math.abs(x-TREE.x)<10&&y<TREE.y+1&&y>TREE.y-8)return true;
   return false;
 }
 function whimItems(t,night){
