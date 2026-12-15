@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 09:25: Wiese enger (live)
+- Leere Wiese unter Pool/Wippe um 36 Reihen kürzer, Hecke y 410, alles darunter 36 höher (WORLD_H 1010). Gespeicherte Positionen wandern über `layIn` (ly:2). Sisi hat vorher/nachher gesehen und "Ja" gesagt.
+
 ## 15 Dec 2026, 09:20: Freundschafts-Herzen (live)
 - Sisi: "Ja" (bauen), "Ja" (live). Punkte für Freunde (Gießen 1, Geschenk 3, Lama 1, Winken/Umarmen/Küssen 1, max 6 am Tag) in der eigenen Zeile `hearts`; beide Seiten zusammen ergeben 0-5 Herzen; neues Herz: Herzregen, 10 Münzen mal Herzzahl. Herzen oben auf der Sticker-Karte und auf der Freundesseite.
 - Note: Die Tee-Herzen am Haus (10-house.js) sind Nachbar-Herzen, nicht diese.
