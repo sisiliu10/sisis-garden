@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 08:40: Freunde gießen, Sticker-Karte (live)
+- Sisi: "viel mit Freunden interagieren können", Plan mit 6 Ideen, "Alles ok go", dann "Alles live".
+- Built: Freunde gießen durstige Pflanzen des Gastgebers (einmal pro Pflanze und Tag, ein Drittel schneller, beide 2 Münzen); nur die eigene Zeile `fw-<host>`, der Gastgeber faltet es beim nächsten Besuch ein und liest "André watered your plants". Freund antippen: Sticker-Karte statt Emoji-Knöpfe, neu Wave (Hand-Blase über dem Kopf) und Hug, Vibration beim Angetippten.
+- Note: Eine andere Session hat Level-Gesten (Wave ab Level 3, Dance ab 8, sich selbst antippen) gebaut; beide bestehen nebeneinander.
+- Next: Geschenk in den Briefkasten, Freundschafts-Herzen, Tee auf der Bank, zusammen ernten.
+
 ## 15 Dec 2026, 00:55: Level-Belohnungen (live, Sisi: "Alles ok go", "Go go go")
 - Sisi: "will in meinem spiel auch so level rewards haben" (Panfu-Liste als Vorbild, nur die Idee). Jedes Level gibt etwas:
   2 Erbsen + Vogelscheuche, 3 Mais + Winken, 4 Aubergine + Bienenstock, 5 Melone + Igel, 6 Sonnenblume + Sonnenhut,
