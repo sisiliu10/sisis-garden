@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1917],["03-arcroom.js",2107],["03-treehouse.js",2506],["03-forest.js",2646],["03-cafe.js",3376],["03-cafe-art.js",4834],["03-cafe-yard.js",5187],["03-focus.js",5474],["04-quiz.js",5744],["04-games.js",6393],["04-party.js",6594],["04-hang.js",6718],["04-slf.js",6828],["04-draw.js",6929],["05-live.js",7132],["06-ui.js",7237],["07-world.js",7506],["07-worldmap.js",7893],["07-thought.js",8103],["07-thought2.js",8622],["07-voyage.js",8971],["07-group.js",9017],["08-garden.js",9192],["08-friendbook.js",9844],["08-ideas.js",10117],["09-cuelume.js",10206],["09-sound.js",12258],["10-play.js",12506],["10-fish.js",13018],["10-dogsheet.js",13423],["10-shiba.js",13425],["10-coins.js",13484],["10-potion.js",14338],["10-car.js",14610],["10-toys.js",14750],["10-zoo.js",14929],["10-whimsy.js",15340],["10-veg.js",15689],["10-gift.js",16584],["10-hearts.js",16643],["10-travel.js",16675],["10-flora.js",16760],["10-lawn.js",16912],["10-alpaca.js",17059],["03-barn.js",17356],["10-folk.js",17570],["10-town.js",17611],["10-serve.js",17721],["10-house.js",17998],["10-cave.js",18314],["10-arcade.js",18512],["10-crush.js",18733],["10-twofold.js",18937],["10-claw.js",19253],["10-booth.js",19438],["10-coop.js",19585],["10-egg.js",20026],["11-sfx.js",20138],["12-compost-chat.js",20427],["12-safety.js",20589],["12-pinboard.js",20683],["12-records.js",20762],["12-polish.js",20806],["12-likes.js",20994],["12-levels.js",21117],["12-juice.js",21242],["12-portal.js",21433],["12-first.js",21522],["13-loop.js",21641]],"gl":3,"b":24848};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1917],["03-arcroom.js",2107],["03-treehouse.js",2506],["03-forest.js",2646],["03-cafe.js",3376],["03-cafe-art.js",4834],["03-cafe-yard.js",5187],["03-focus.js",5474],["04-quiz.js",5744],["04-games.js",6393],["04-party.js",6594],["04-hang.js",6718],["04-slf.js",6828],["04-draw.js",6929],["05-live.js",7132],["06-ui.js",7237],["07-world.js",7506],["07-worldmap.js",7893],["07-thought.js",8103],["07-thought2.js",8622],["07-voyage.js",8971],["07-group.js",9017],["08-garden.js",9192],["08-friendbook.js",9844],["08-ideas.js",10117],["09-cuelume.js",10206],["09-sound.js",12258],["10-play.js",12506],["10-fish.js",13018],["10-dogsheet.js",13423],["10-shiba.js",13425],["10-coins.js",13484],["10-potion.js",14336],["10-car.js",14608],["10-toys.js",14748],["10-zoo.js",14927],["10-whimsy.js",15338],["10-veg.js",15687],["10-gift.js",16582],["10-hearts.js",16641],["10-travel.js",16673],["10-flora.js",16758],["10-lawn.js",16910],["10-alpaca.js",17057],["03-barn.js",17354],["10-folk.js",17568],["10-town.js",17609],["10-serve.js",17719],["10-house.js",17996],["10-cave.js",18312],["10-arcade.js",18510],["10-crush.js",18731],["10-twofold.js",18935],["10-claw.js",19251],["10-booth.js",19436],["10-coop.js",19583],["10-egg.js",20024],["11-sfx.js",20136],["12-compost-chat.js",20425],["12-safety.js",20587],["12-pinboard.js",20681],["12-records.js",20760],["12-polish.js",20804],["12-likes.js",20992],["12-levels.js",21115],["12-juice.js",21240],["12-portal.js",21431],["12-first.js",21520],["13-loop.js",21639]],"gl":3,"b":24843};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797338917',
+      release: 'garden@1797339129',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797338917'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797339129'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -805,7 +805,7 @@
 .coinpop.show{animation:coinpop 1.6s steps(8) forwards}
 @keyframes coinpop{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 #shopM{padding:8px}
-@media (max-width:355px){#shopM .cpan{width:198px;height:240px}#shopM .ctitle{font-size:20px;line-height:22px;top:calc(6% + 4px)}#shopM .csub{top:calc(6% + 50px)}#shopM .ctoc{left:14%;right:14%}#shopM .ctoc button{font-size:14px;line-height:16px;padding:1px 4px}#shopM .ccov{display:none}#shopM .ctag .n{font-size:13px}}
+@media (max-width:355px){#shopM .cpan{width:198px;height:240px}#shopM .ctitle{font-size:20px;line-height:22px;top:calc(6% + 4px)}#shopM .csub{top:calc(6% + 50px)}#shopM .ctoc{left:14%;right:14%}#shopM .ctoc{top:calc(6% + 88px);gap:6px}#shopM .ctoc button{font-size:14px;line-height:16px;padding:3px 4px}#shopM .ccov{display:none}#shopM .ctag .n{font-size:13px}}
 #shopM .cat{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:0 6px 6px;--cat-cart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");--cat-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2011%2011%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");--cat-next:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3C%2Fsvg%3E");--cat-prev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");}
 .shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);line-height:1;background:#f6ead2;border:0;padding:0 10px;height:32px;box-sizing:border-box;box-shadow:2px 2px 0 rgba(42,36,48,.25)}
 .cattop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -838,10 +838,10 @@
 .ctag{display:flex;flex-direction:column;align-items:center;gap:2px}
 .ctag .n{font-size:16px;line-height:19px;color:var(--ink);text-align:center}
 .shc{font-size:12px;line-height:14px;color:var(--ink);opacity:.7}
-.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;line-height:18px;font-weight:600;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
+.shb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;line-height:18px;font-weight:600;padding:3px 10px 2px;background:var(--cc,#f6ead2);border:0;box-shadow:2px 2px 0 rgba(42,36,48,.18);color:var(--ink);cursor:pointer}
 .shb:active{transform:translate(1px,1px)}
 .shb.poor{color:var(--ink);opacity:.45}
-.shb:disabled{color:var(--ink);opacity:.7;cursor:default}
+.shb:disabled{color:var(--ink);opacity:.7;cursor:default;background:none;box-shadow:none}
 .shi.have .cart-pic{cursor:default}
 /* purchase confirmation */
 .cconf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,36,48,.35);z-index:3}
@@ -859,11 +859,8 @@
 .ctitle{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;line-height:30px;color:var(--ink)}
 .csub{position:absolute;left:0;right:0;top:calc(6% + 50px);text-align:center;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:1px;color:var(--ink)}
 .cpg.cov{background-color:#b8e0a8}
-.ctoc{position:absolute;left:18%;right:18%;top:calc(6% + 84px);display:flex;flex-direction:column;gap:2px}
-.ctoc button{display:flex;justify-content:space-between;font:inherit;font-size:17px;line-height:20px;padding:2px 4px;background:none;border:0;color:var(--ink);cursor:pointer}
-.ctoc button span:last-child{color:#9f9ca2}
-.ctoc button span:first-child{display:inline-flex;align-items:center;gap:8px}
-.ctoc button span:first-child::before{content:'';width:11px;height:11px;background:var(--cc)}
+.ctoc{position:absolute;left:22%;right:22%;top:calc(6% + 92px);display:flex;flex-direction:column;gap:8px}
+.ctoc button{display:block;text-align:center;font:inherit;font-size:17px;line-height:20px;font-weight:600;padding:6px 4px 6px;background:linear-gradient(90deg,var(--cc) 0 10px,#fffdf7 10px calc(100% - 10px),var(--cc) calc(100% - 10px));border:0;box-shadow:2px 2px 0 rgba(42,36,48,.18);color:var(--ink);cursor:pointer}
 .ctoc button:active{transform:translate(1px,1px)}
 
 /* friend book */
@@ -3198,7 +3195,7 @@ function drawBGIn(){
   // Keep the original lawn texture and random sequence when adding land south of the pond.
   const lawnHeight=TH-gt-(WORLD_H-600);
   const n=Math.floor(W*lawnHeight/90);
-  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(lawnHeight-4)),c=r()<.5?L[3]:L[4];R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(r()<.3){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}
+  for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(lawnHeight-4)),c=r()<.5?L[2]:'',k=r()<.3;if(!c)continue;R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(k){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}   /* calmer lawn (Sisi, 15 Dec 2026): half the tufts, one soft green */
   if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(lawnHeight-6)),c=['#d9483b','#6fa6e3','#ffffff','#ffffff','#ffd23f'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
   const fy=OY+410, px0=OX+113, pe=OY+DOCK.y0+2;
@@ -16541,8 +16538,7 @@ function catPageArt(cover,grp){
     card(6,ty,AW-12,th,'#fffdf7',LN);
     const sy=ty+th+3,rw=Math.round(AW*.5),rx=Math.round((AW-rw)/2);   /* the ribbon */
     P(rx,sy,rw,6,RB);P(rx,sy+6,rw,1,RD);P(rx-3,sy+1,3,6,RE);P(rx-3,sy+2,1,1,BG);P(rx-3,sy+5,1,1,BG);P(rx+rw,sy+1,3,6,RE);P(rx+rw+2,sy+2,1,1,BG);P(rx+rw+2,sy+5,1,1,BG);
-    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?18:24)+(sm?22:34))/U);
-    card(Math.round(AW*.14),cy,AW-2*Math.round(AW*.14),chh,'#fffdf7',LN);
+    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?30:40)+(sm?16:24))/U);
     const gy=AH-Math.round((sm?50:72)/U);   /* the meadow */
     if(hm){   /* a honey plank floor */
       P(0,gy,AW,AH-gy,'#dfa868');P(0,gy,AW,1,'#c99b5c');for(let j=gy+4;j<AH;j+=4)P(0,j,AW,1,'#c99b5c');
@@ -16555,7 +16551,6 @@ function catPageArt(cover,grp){
     }
     stitch('#fffdf7',2);
     [[5,5],[AW-6,5]].forEach(([i,j])=>{flower(i,j+1,'#f4a7b9','#ffd23f');flower(i+(i<AW/2?3:-3),j+4,'#fffdf7','#ffd23f');leaf(i+(i<AW/2?1:-2),j+4,1);});
-    [[Math.round(AW*.14)-1,cy+2],[AW-Math.round(AW*.14),cy+chh-3]].forEach(([i,j])=>{flower(i,j,'#c9a6e8','#ffd23f');leaf(i-1,j+2,1);});
     flower(7,ty+th-1,'#f4a7b9','#ffd23f');flower(AW-8,ty+1,'#ffd23f','#f2a03a');leaf(AW-10,ty+2,-1);
   }else{
     P(0,0,AW,AH,'#fffdf7');stitch(cc,1);
@@ -16580,7 +16575,7 @@ function renderShop(){
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
       const toc=document.createElement('div');toc.className='ctoc';
       catGrps().forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
-        const a=document.createElement('span');a.textContent=grp;a.style.setProperty('--cc',CAT_COL[grp]);const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
+        b.textContent=grp;b.style.setProperty('--cc',CAT_COL[grp]);b.setAttribute('aria-label',grp+', page '+at);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
       CAT_BOOKS[catKind].cov.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
@@ -18565,8 +18560,8 @@ function farmLandscape(win){
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=604+Math.floor(grass()*(WORLD_H-608));
-    const c=grass()<.5?'#7dc46c':'#8fd17c';   /* the garden's own two grass greens */
-    R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);
+    const c=grass()<.5?'#84bc52':'';   /* calmer lawn (Sisi, 15 Dec 2026: "Rasen schöner, keine komischen Striche"): half the tufts, one soft green */
+    if(c){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
   }
   function trail(x,y,w,h){
     R(x,y,w,h,'#dab78c');
@@ -18584,7 +18579,7 @@ function farmLandscape(win){
   {const fr=rng(7781);for(let i=0;i<140;i++){
     const x=Math.floor(fr()*(240+2*OX))-OX,y=480+Math.floor(fr()*136),keep=fr()<Math.pow((y-480)/136,1.4);
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
-    R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
+    /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
   const ft=[];const T=(x,y,r,w,o)=>ft.push([x,y,r,w,o,0]),B=(x,y,r,w,b)=>ft.push([x,y,r,w,b,1]);
   B(4,528,7,win,false);T(-10,572,15,win);B(14,600,6,win,true);
@@ -18592,7 +18587,7 @@ function farmLandscape(win){
   for(let i=0;i<200;i++){
     const x=Math.floor(rand()*240),y=616+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>681&&y<946&&x>14&&x<226)continue;
-    R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
+    /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
@@ -18640,12 +18635,12 @@ function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass
   if(w>=h)for(let a=x+3;a<x+w-3;a+=3+Math.floor(rand()*5)){
     if(rand()<.5)R(a,y,1+Math.floor(rand()*3),1,lawn);
     if(rand()<.35)R(a,y+h-1,2,1,lawn);
-    if(rand()<.2)R(a,y-1,1,3,'#4f9e43');
+    rand();
   }
   else for(let b=y+3;b<y+h-3;b+=3+Math.floor(rand()*5)){
     if(rand()<.5)R(x,b,1,1+Math.floor(rand()*3),lawn);
     if(rand()<.5)R(x+w-1,b,1,2,lawn);
-    if(rand()<.2)R(x-1,b,3,1,'#4f9e43');
+    rand();
   }
 }
 function farmGarden(t,nb){
@@ -18687,7 +18682,7 @@ function drawVegSoil(t){
       }
       for(let i=0;i<18;i++){
         const a=x+4+Math.floor(rand()*82),b=y+5+Math.floor(rand()*51);
-        R(a,b,1,3,'#4f9e43');R(a-1,b+1,3,1,'#84bc52');
+        /* no dark sprouts on empty lots (Sisi: "keine komischen Striche") */
         if(i%3===0)R(a-1,b-1,2,2,i%2?'#fffdf7':'#f2d16b');
       }
       if(k===nb&&!visiting)for(const a of [x+3,x+VBW-5])for(const b of [y+6,y+VBH-4]){
@@ -24843,7 +24838,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797338917"></script>
+<script src="config.js?v=1797339129"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25011,7 +25006,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 13:48';
+  const BUILD = '15.12. 13:52';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25995,7 +25990,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:52';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

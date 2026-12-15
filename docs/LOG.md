@@ -5,6 +5,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:50: Rasen ruhiger
+- Sisi: "keine komischen Striche im Rasen". Dunkle Grashalme (Hof, Wegränder, leere Beetflächen) raus, helle Büschel halb so viele und nur ein sanftes Grün (02-draw.js, 10-veg.js; rand-Aufrufe bleiben, nichts verrutscht). Live.
 ## 15 Dec 2026, 13:55: alles im Garten ziehbar, Pool-Eis nach Wetter (live)
 - Sisi: "alles movable auch Vogelscheuche auch Wippe" und "pool ist vereist obwohl es draußen nicht vereist ist".
 - `BIG_FIX` in 10-coins.js: Wippe, Pool (+Deck, jetzt in drawPool statt im Hintergrund), Rutsche, Briefkasten, Kompost, Level-Deko, Kiste, Beerenbusch, Katalogständer, Grill, Eimer: kurz halten (380 ms), dann ziehen; kein Store-Box; nicht auf Hecke oder Weg zum Steg. Offsets wie die großen Sachen in `bg`. Journey "fixed drag".

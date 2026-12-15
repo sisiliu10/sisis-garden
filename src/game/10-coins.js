@@ -415,8 +415,7 @@ function catPageArt(cover,grp){
     card(6,ty,AW-12,th,'#fffdf7',LN);
     const sy=ty+th+3,rw=Math.round(AW*.5),rx=Math.round((AW-rw)/2);   /* the ribbon */
     P(rx,sy,rw,6,RB);P(rx,sy+6,rw,1,RD);P(rx-3,sy+1,3,6,RE);P(rx-3,sy+2,1,1,BG);P(rx-3,sy+5,1,1,BG);P(rx+rw,sy+1,3,6,RE);P(rx+rw+2,sy+2,1,1,BG);P(rx+rw+2,sy+5,1,1,BG);
-    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?18:24)+(sm?22:34))/U);
-    card(Math.round(AW*.14),cy,AW-2*Math.round(AW*.14),chh,'#fffdf7',LN);
+    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?30:40)+(sm?16:24))/U);
     const gy=AH-Math.round((sm?50:72)/U);   /* the meadow */
     if(hm){   /* a honey plank floor */
       P(0,gy,AW,AH-gy,'#dfa868');P(0,gy,AW,1,'#c99b5c');for(let j=gy+4;j<AH;j+=4)P(0,j,AW,1,'#c99b5c');
@@ -429,7 +428,6 @@ function catPageArt(cover,grp){
     }
     stitch('#fffdf7',2);
     [[5,5],[AW-6,5]].forEach(([i,j])=>{flower(i,j+1,'#f4a7b9','#ffd23f');flower(i+(i<AW/2?3:-3),j+4,'#fffdf7','#ffd23f');leaf(i+(i<AW/2?1:-2),j+4,1);});
-    [[Math.round(AW*.14)-1,cy+2],[AW-Math.round(AW*.14),cy+chh-3]].forEach(([i,j])=>{flower(i,j,'#c9a6e8','#ffd23f');leaf(i-1,j+2,1);});
     flower(7,ty+th-1,'#f4a7b9','#ffd23f');flower(AW-8,ty+1,'#ffd23f','#f2a03a');leaf(AW-10,ty+2,-1);
   }else{
     P(0,0,AW,AH,'#fffdf7');stitch(cc,1);
@@ -454,7 +452,7 @@ function renderShop(){
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
       const toc=document.createElement('div');toc.className='ctoc';
       catGrps().forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
-        const a=document.createElement('span');a.textContent=grp;a.style.setProperty('--cc',CAT_COL[grp]);const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
+        b.textContent=grp;b.style.setProperty('--cc',CAT_COL[grp]);b.setAttribute('aria-label',grp+', page '+at);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
       CAT_BOOKS[catKind].cov.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
