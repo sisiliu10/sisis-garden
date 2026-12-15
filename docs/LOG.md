@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:55: Serve simpler (live)
+- Sisi: "etwas simpler, weniger Muster/Farben, Pastell gut, Gläser eher Marmeladenglas, gerade". Gerade Marmeladengläser mit rosa Schraubdeckel (alle gleich), keine Etiketten/Stofftücher; keine Herzchentapete, Regal nur weiße Tassen, Theke ohne Punkte, Tassenstapel weiß, Eimer ohne Herz.
+
 ## 15 Dec 2026, 13:45: Scheune raus (live)
 - Sisi: "Scheune erstmal komplett raus". `BARN_ON=false` in `03-barn.js`: keine rote Scheune und kein Wegstück dorthin auf dem Hof, kein Scheunenraum, alle Werkzeuge ohne Wirkung (Sichel, Rechen, Gießkanne, Schaufel/Grabstelle, Schere, Hacke, Schubkarre/"Sell vegetables", Kettensäge/Brennholz). Code und gekaufte Werkzeuge im Coins-Row bleiben, nichts gelöscht.
 - Journey "barn tools" auskommentiert, "house more" überspringt den Werkzeug-Teil. `--quick` ALL PASS, "house more" PASS.
