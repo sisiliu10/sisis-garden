@@ -196,6 +196,7 @@ function furCoat(r,back,o,O,top,sk){
   const keep=(x,y)=>(wide||y<=12||(y>17&&!sw)||(x>3&&x<10)||(sw&&y>17&&x>0&&x<13))&&(!sw||y<20);
   pxGrid(r,back?FUR_BACK:FUR_FRONT,-1,10,furPal(sk,top),keep);
 }
+const CHEER_ARM=['.OO....','OaaO...','OaaO...','OaaO...','OadO...','.OadO..','.OadO..','.OadO..','..OadO.','..OadO.','..OadO.','...Oaaa','...Oaad','....OOO'];
 function drawAvatar(ctx,fx,fy,look,o){
   if(o.pk!==undefined&&!o.raw)return potAvatar(ctx,fx,fy,look,o);   // a walking avatar that may be under a magic potion (10-potion.js)
   if(o.side)return drawAvatarSide(ctx,fx,fy,look,o);
@@ -238,7 +239,8 @@ function drawAvatar(ctx,fx,fy,look,o){
   }else{
   const lu=f===1?1:0,ru=f===2?1:0;
   r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
-  if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
+  if(o.cheer)CHEER_ARM.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch==='.')return;const c=ch==='O'?O:ch==='d'?ad:ac;r(i-3,y+1,1,1,c);r(16-i,y+1,1,1,c);}));   // both arms up (a crop held high, 10-veg.js)
+  else if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
   else{r(1,12,1,5,O);r(2,12,2,5,ac);r(2,16,2,1,ad);r(2,17,2,1,sk);if(!o.sip){r(12,12,1,5,O);r(10,12,2,5,ac);r(10,16,2,1,ad);r(10,17,2,1,sk);}}   // o.sip: the right arm is up, drinking a potion
   }
   if(mus){r(3,12,8,6,tc);r(3,17,8,1,td);r(2,15,1,3,O);r(11,15,1,3,O);}   // a broad chest
