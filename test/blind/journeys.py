@@ -1873,6 +1873,11 @@ def first_round(pw, chk, device):
         coins = V()["coins"]
         # home opens on the farm (14 Dec 2026), on a computer too: the tip sits over an empty plot, in view
         chk("at home the tip sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2 and not F()["edge"], str(F()))
+        cam = pg.evaluate("()=>window.__cam()")
+        chk("the first view shows the whole farm: the barn's weathervane is not cut off at the top", cam["top"] <= 627 or cam["H"] < 213, str(cam))
+        pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)   # up by the cottage the farm is out of view
+        chk("up by the cottage the tip waits at the edge and sends you down to the farm", tip("down the path") and F()["edge"] and "cottage" not in F()["tip"], str(F()))
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
         c.point(*spot(0))
         chk("the seed card offers the radish for free", wait_text_fn(pg, lambda: V()["open"], 6000) and "Free" in pg.locator("#vegL button[data-k=radish]").inner_text()
             and pg.locator("#vegL button[data-k=radish]").is_enabled())

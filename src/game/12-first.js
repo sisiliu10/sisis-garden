@@ -72,12 +72,13 @@ function frTick(){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
     const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
-    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is by the cottage. Sow a radish there: the first seeds are free.'});return;}
+    /* the farm lies below the garden (14 Dec 2026), so a far tip always points down the path */
+    const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
     if(ri<0){frSet((m.b.radish|0)>0?5:2);return;}   // harvested: on to Ida; gone some other way: sow again
     const q=m.p[ri],ripe=vgProg(q)>=1;if(ripe&&s===3){frSet(4);return;}
     if(scene!=='garden'){frHide();return;}
-    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s in the vegetable garden.':null});return;}
+    const [cx,cy]=VPLOTS[ri];frShow(ripe?'It’s ripe! Tap it to harvest.':'Ripe in '+vgLeft(q)+'. Watch it grow.',{x:cx,y:cy-10,go:[cx,cy],far:ripe?'Your radish is ripe! It’s down on your farm.':null});return;}
   if(s===5){
     if(SOLO){   // no café in the portal build: the crate buys it
       if((m.b.radish|0)<1){frFinish();return;}

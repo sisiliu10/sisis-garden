@@ -304,8 +304,14 @@ Names in older entries below are history.
 - Produce on top of the crate has no ink outline (Vera, 11 Dec). Impact 1, effort 1, no.
 - Forest phase 2, next small steps: berries as a gift for Ida or a resident (café: wait until Sisi's café work settles),
   jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
-- Desktop tip text "Your vegetable garden is behind the hedge" while no hedge is in view (it is below the first screen):
-  "down below, behind the hedge"? Sisi's wording from this morning: ask, don't change. Impact 1, effort 1, needs Sisi.
+- Farm (15 Dec walk): the next bed lot's corner stakes stand alone as 1-px brown posts and read as specks: a string
+  between them or nothing (Sisi's farm: show before/after). Impact 1, effort 1, needs Sisi.
+- First round on a phone: the far tip ("Your farm is down the path") covers the hedge gate, and its arrow lands left of the
+  path: centre the arrow on the path's x. Impact 1, effort 1, no.
+- Café scrolled to the terrace (phone): the Serve sticker slides under the HUD's Friends sticker. Impact 1, effort 1, no.
+- Mailbox card: a "Close" text link at the bottom (sticker rule: × or a tap beside). Impact 1, effort 1, no.
+- Live `play` function is older than `functions/play` (no sow/harvest/deliver in its step list): goes with the sign-in
+  question. Impact 2, effort 1, needs Sisi (deploy).
 - Phone 390x844 (Vera, 10 Dec): the chat bubble and the "1 online"/coins chips sit on the lower row of the vegetable bed, so
   the buttons cover what the first round sends you to. Let the start view rest a little lower when the first round is on,
   or lift the bed's tip target. Impact 2, effort 1, no.
@@ -376,6 +382,31 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (15. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none** (`days` empty again, 15 days now). Votes none, ideas none. Places
+  (web): 14 Dec phones garden 6, café 5, forest 4, arcade 2, cottage 2, island 1; computers garden, café, visit 1 each.
+  Today so far: phones garden 2, café 1, arcade 1; computer café 1. Biggest drop: still before the game starts (the
+  sign-in card). New: the live `play` function is older than the repo: its step list has no `sow`, `harvest`, `deliver`,
+  so even a new player who finished the first round would not show those steps. Sentry: no errors in 7 days.
+- **Shipped:** the first round's tip no longer sends new players to "your farm by the cottage" (the farm is down the
+  path, below the garden; the arrow already pointed down): it says "Your farm is down the path", and the ripe radish
+  "It's down on your farm". On a computer the first view of the farm now shows the barn's roof and weathervane and the
+  catalogue stand (at 1460 x 890 they were cut off at the top); phones and other widths are unchanged.
+- **Found while playing:** single brown corner stakes of the next bed lot on the farm read as specks; the far tip on a
+  phone covers the hedge gate and its arrow lands left of the path; in the café, scrolled to the terrace, the Serve sticker
+  slides under the HUD's Friends sticker; the mailbox card still has a "Close" text link; the brown ovals in the back
+  hedge are still there. All on the backlog. Garden, farm, café, forest, cottage, kitchen, arcade, treehouse, island, map,
+  wardrobe, Mochi's screen, catalogue, barn, mailbox and crate load without errors.
+- **Tests:** quick run ALL PASS before the push (new checks: the far tip sends you down to the farm and never names the
+  cottage; the first farm view keeps the weathervane in). No full run (2 CPUs, Sisi's sessions pushed meanwhile).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading once today's rounds settle (Mochi's screen, Serve, the catalogue stand, beds you drag);
+  the portal journeys pass.
+- **Question for Sisi (one):** new players are invisible until they've typed the email code, and the live `play` is older
+  than the repo. (a) We add three anonymous counts on the sign-in page (card seen, code asked for, signed in; no id) and you
+  redeploy `play` once from the repo (that also brings sow/harvest/deliver); (b) as (a), plus a "Play without an account"
+  button that starts a browser-only garden like the CrazyGames version (a day or two); (c) leave it for now.
 
 ### Heute (14. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none in 14 days** (again). Votes none, ideas none. Places (players a day, web):

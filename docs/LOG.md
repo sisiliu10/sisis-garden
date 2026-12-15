@@ -8,6 +8,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
 - Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
+## 15 Dec 2026, 13:13: erste Runde zeigt richtig zur Farm (live, tägliche Session)
+- Der Tipp der ersten Runde sagte oben beim Cottage "Your farm is by the cottage" und zeigte nach unten: die Farm liegt seit 14 Dez unter dem Garten. Jetzt "Your farm is down the path. Sow a radish there: the first seeds are free." und "Your radish is ripe! It's down on your farm."
+- Am Computer (1460 x 890) war beim Start auf der Farm das Scheunendach mit Wetterfahne und das Katalog-Pult oben abgeschnitten: die Kamera ruht jetzt so, dass die Wetterfahne drin ist (`FARM_TOP` in `10-travel.js`, nur wenn der Bildschirm hoch genug ist). Handy, 1280 und 1920 unverändert (gemessen mit `window.__cam()`).
+- Journey "first round": prüft beides. Schnelltest ALL PASS.
+- Signale: keine neuen Spieler-Schritte (15 Tage), keine Stimmen; das live `play` kennt sow/harvest/deliver noch nicht (älter als das Repo). Sentry: keine Fehler.
+
 ## 15 Dec 2026, 13:40: Mochi feiner gezeichnet (live)
 - Sisi: "etwas schöner von den Designs". Mochi und Betten auf dem Bildschirm in 1,5-facher Auflösung (65 x 71, 4 statt 6 px pro Kunstpixel, `ALP_PORT`/`ALP_FACE`/`ALP_BEDS_BIG` aus `tools/alp_stickers.py`): Wolllocken, gestreifte Decke mit Quasten, größeres Auge. Plaketten mit weißem Innenrand und Glanzpunkt, voll ohne weiße Kappe; Wolken nicht mehr hinter den Plaketten, ein paar Blümchen im Gras.
 
