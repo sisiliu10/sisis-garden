@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
+- Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
+- Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
+
 ## 15 Dec 2026, 12:25: Katalog sichtbar und liebevoller
 - Der Katalog liegt auf einem kleinen Pult links am Hofweg (aufgeschlagenes Buch, Blumentopf); antippen, hinlaufen, er geht auf (Sisi: "sehr versteckt").
 - Titelseite als Stoffeinband mit Blumen, Titelschild, Jahreszeit-Band, Wiese; Kapitelfarben im Inhalt und als Reiter; Innenseiten mit Naht und Zweigen (Sisi: "lieblos").

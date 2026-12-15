@@ -156,6 +156,9 @@ login: Supabase. Email: Resend.
   Cover and pages are pixel art (`catPageArt`, Sisi 15 Dec 2026 "lieblos"): sage cloth cover, title label, season ribbon,
   meadow; each chapter has a colour (`CAT_COL`) for its tab and stitched edge. The catalogue also lies on a little stand
   left of the farm path (`CAT_STAND`, `drawCatStand`): tap it, you walk over and it opens.
+  Two books (Sisi, 15 Dec 2026): Garden Catalogue (Garden, Pond, Alpaca) outside, Home Catalogue (Cottage, Outfit) in the
+  cottage, tabs on top (`CAT_BOOKS`, `catKind`); thin borders; no Potions in the shop. No text lines in the garden:
+  `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.
 - First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida
