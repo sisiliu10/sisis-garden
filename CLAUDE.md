@@ -56,11 +56,11 @@ login: Supabase. Email: Resend.
   `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
   View (Sisi, 14 Dec 2026: no "box"): phone at the garden's scale, the view stays between the side walls (`CF_VIEW_IN`); above
   the counter the wall goes on up (`cafeUpperWall`: beam, name, shelf, prints, pendant lamps) instead of roof and sky; a
-  computer shows the same with the café's walls (`cafeSideWalls`: plaster, timber, windows, prints) out to the screen's edges.
-  ONE designed room (CFW 232 x CFH 322, long table and rug centred, water station on the right wall): herringbone parquet, cream tiles behind the bar, vintage rug, tufted green booth
-  under the window (seats 0-2), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
-  stools), farmhouse long table (3-6), two round tables with Paris bistro rattan chairs (7-10, `cf3RattanBack`), plants
-  (Gerald is the fig), the café cat. Only café things (no bookshelf, armchair, record player, wall clock). In front:
+  computer the room goes on to the screen's edges (`cafeSideWalls`: plaster, sage panels, green boards, walnut floor, pots).
+  ONE simple room (Sisi, 15 Dec 2026: "simpler, mehr nach Referenz-Look"; CFW 232 x CFH 322): wide walnut planks (`cf4FloorTile`),
+  cream tiles behind the bar, four round tables round one round rug (`CF_TA` 0-1, `CF_TC` 3-4, `CF_LOVE` 7-8, `CF_T2` 9-10,
+  `CF_RUG`), big pots (`CF_POTS`, `cf4Pot`), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
+  stools 14-16). Booth, settee and long table are gone; their seat numbers stay as 'gone' (`CF_GONE`). The café cat. Only café things (no bookshelf, armchair, record player, wall clock). In front:
   terrace and a little garden (`CF_TB`, seats 11-13, seat 13 the hidden 'gbench'); around it the yard (`CY`: herbs,
   deckchairs, oak with swing, orchard with beehives, pond with duck, shed, a horizon), static parts cached (`cf3NatDraw`),
   moving ones `cf3YardLife`, night lights `cf3YardLights`, winter variants. `CF_HB` / `cafeFoot()` set the scale; the
@@ -75,6 +75,10 @@ login: Supabase. Email: Resend.
   through (`CF_SECT`, phone 4 pages `CF_PAGES`, computer two spreads), a pixel sticker per line (`CF_ART`); tapping opens
   the card reader with a tip (`cafePay`, tips in `garden-ida-tips`); you eat bite by bite (`cfEat`, ~40 s). The café's
   name is as big as the garden's title (`titleS`). Brand names become plain names. Ida's prompt lists the menu.
+- Serve (`10-serve.js`, Sisi 15 Dec 2026, after Panfu's ice-cream game, own art): a speech-bubble sticker "Serve" over
+  the machine opens its own canvas (195 px wide, whole-number scale): residents show a layered drink, you build it from jars
+  (Coffee, Milk, Berry, Cocoa) and toppings (Berries, Cream, Mint), tap the person; 60 s, goal 40 pays 15 coins, at most 3
+  paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
   same for everyone; they sit in the café (seats count as taken), fish, pick berries, play in the forest, say a line when
   tapped. Systems first, AI only as their voice; the AI never invents numbers or facts. Residents may name other players.

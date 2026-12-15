@@ -2043,6 +2043,9 @@ button.bnup{gap:5px}
 button.bnup .bnlvw{margin-right:6px}
 .vegl.cook .ckneed{gap:2px;flex-wrap:wrap}
 .vegl.houses .hsw,button.bnup .bnw{display:block}
+
+#srvM{position:fixed;inset:0;z-index:100;background:#f6ead2;display:flex;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
+#srvC{display:block;image-rendering:pixelated}
 /* level rewards list (12-levels.js) */
 .lvlist{display:flex;flex-direction:column;gap:4px;padding-top:6px!important;max-height:min(56vh,460px);overflow-y:auto;padding:0 4px}
 .lvrow{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;padding:6px 0}
