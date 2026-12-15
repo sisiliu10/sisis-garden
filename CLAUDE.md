@@ -126,7 +126,7 @@ login: Supabase. Email: Resend.
   in the coins row `own`; not in the shop list), each one helps: sickle 30 whole bed, rake 45 all wild patches, can 60 all
   plants, shovel 80 a daily dig spot (`dug`), shears 100 5 berries, hoe 150 15 % head start, wheelbarrow 200 "+ Add" ->
   "Sell vegetables", chainsaw 250 3 firewood a day at the block (`cut`, VEG 'wood'). Visitors only look. Journey "barn tools".
-- Your house (`10-house.js`, Sisi 14 Dec 2026): house kinds on the cottage's spot (cottage, igloo winter-only 600, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day). Every upgrade buy shows `upWow(word,canvas,line)`. Journey "house".
+- Your house (`10-house.js`, Sisi 14 Dec 2026): house kinds on the cottage's spot (cottage, igloo winter-only 600, tree house 1500 + 20 wood, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day; oven: cook dishes `DISHES` in the kitchen, Ida buys one a day; tea tray: tea with the neighbour after the wish, presents at 3/6/10 hearts). Barn tools have levels 2 and 3 (`toolLv`, coins-row ids id+'b'/id+'c', `BN_UP`). Every upgrade buy shows `upWow(word,canvas,line)`. Journeys "house", "house more".
 - Level rewards (`12-levels.js`, Sisi 14 Dec 2026): every garden level gives a seed and/or a reward (`LV_GIFTS`), listed
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
@@ -236,7 +236,9 @@ login: Supabase. Email: Resend.
   Friends do more (Sisi, 14 Dec 2026, "viel mit Freunden interagieren"): a signed-in friend waters each thirsty plant of the
   host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
   Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
-  Next in Sisi's OK'd plan: gift in the mailbox, friendship hearts, tea on the bench, harvest together.
+  A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
+  parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  Next in Sisi's OK'd plan: friendship hearts, tea on the bench, harvest together.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

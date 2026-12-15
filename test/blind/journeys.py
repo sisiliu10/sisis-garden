@@ -1589,6 +1589,47 @@ def serve(pw, chk, device):
         c.close()
 
 
+# --- a gift in a friend's mailbox: one thing from your crate a day; the friend's game takes it into the crate (15 Dec 2026) ---
+def friend_gift(pw, chk, device):
+    import json
+    now = int(time.time() * 1000)
+    veg = {"p": [], "b": {"carrot": 3, "radish": 2}, "n": 1, "v": 50}
+    def ctx(extra):
+        c = Ctx(pw, device)
+        keys = {"gardens/%s/x/veg" % SISI: veg}; keys.update(extra)
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        return c
+    G = lambda pg: pg.evaluate("()=>window.__giftDbg()")
+    c = ctx({}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        g = G(pg)
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Album"], str(g))
+        c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
+        chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
+        chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Album"], str(G(pg)))
+    finally:
+        c.close()
+    c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
+        chk("home: a gift from André waits", wait_text_fn(pg, lambda: len(G(pg)["pend"]) == 1, 6000), str(G(pg)))
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("the mailbox shows it", G(pg)["cells"] == ["Pumpkin"], str(G(pg)))
+        c.press(pg.locator("#giftCard .amc").first); pg.wait_for_timeout(800)
+        chk("tap: it goes in the crate, and only once", pg.evaluate("()=>window.__veg_state().crate.pumpkin") == 1 and not G(pg)["pend"], str(G(pg)))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1596,6 +1637,8 @@ JOURNEYS = [
     ("P visitor read-only", visitor_read_only, PHONE),
     ("D friend water", friend_water, DESKTOP),
     ("P friend water", friend_water, PHONE),
+    ("D friend gift", friend_gift, DESKTOP),
+    ("P friend gift", friend_gift, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),
@@ -2609,7 +2652,7 @@ def barn_tools(pw, chk, device):
         chk("buying it: it is yours and costs 30", "sickle" in B()["own"] and V()["coins"] == 70, str(B()) + str(V()["coins"]))
         chk("the upgrade moment shows the new tool", seen(pg.locator("#upwow.show")) and "sickle" in pg.locator("#upwow .uwl").text_content())
         pg.evaluate("()=>window.__toolCard('sickle')"); pg.wait_for_timeout(200)
-        chk("the card then says it is yours", seen(pg.get_by_text("Yours. It works on its own.")))
+        chk("the card then shows its level and the next one", seen(pg.locator("#vegL .bnlv")) and seen(pg.locator("#vegL button[data-k=sickle-up]")))
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(300)
         chk("a tool you can't afford stays locked", pg.evaluate("()=>window.__toolCard('barrow')") is True)
         pg.evaluate("()=>window.__vgCoins(0)")
@@ -2721,6 +2764,48 @@ JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHO
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
 
 
+def house_more(pw, chk, device):
+    """Sisi, 15 Dec 2026 ("Alles ok go"): tool levels, the tree house, the kitchen oven with dishes for Ida, tea on the porch."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("housemore")
+    H = lambda: pg.evaluate("()=>window.__house()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(5000);window.__houseWood(60);window.__toolGive('saw')}")
+        # tool levels: the chainsaw to level 2 cuts 5 logs
+        pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
+        pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
+        chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
+        chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
+        chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
+        pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
+        # the tree house
+        pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(200)
+        c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(500)
+        chk("the tree house is built and you live in it", H()["kind"] == "treeh", str(H()))
+        # the oven: jam from 3 berries, Ida takes it
+        pg.evaluate("()=>{window.__houseGive('oven');window.__crateSet('berry',3)}")
+        chk("the oven cooks berry jam from 3 berries", pg.evaluate("()=>window.__cook('jam')") is True and V()["crate"].get("jam") == 1 and not V()["crate"].get("berry"), str(V()["crate"]))
+        coins = V()["coins"]
+        ok = pg.evaluate("()=>window.__idaDish()")
+        chk("Ida takes one dish a day and pays twice its price", ok is True and V()["coins"] == coins + 36 and not V()["crate"].get("jam"), str(V()["coins"] - coins))
+        chk("only once a day", pg.evaluate("()=>{window.__crateSet('jam',1);return window.__idaDish()}") is False)
+        # tea on the porch
+        pg.evaluate("()=>{window.__houseGive('porch');window.__houseGive('tea')}")
+        pg.evaluate("()=>window.__wishGive()"); pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__porchSpot()"))
+        chk("the wish first", wait_text_fn(pg, lambda: H()["done"], 8000), str(H()))
+        if H()["sits"]:
+            chk("then a cup of tea with them", pg.evaluate("()=>window.__tea()") is True and pg.evaluate("()=>window.__tea()") is False)
+    finally:
+        c.close()
+
+
 def alpaca_card(pw, chk, device):
     """Sisi, 14 Dec 2026: the alpaca gets a care card: name, big picture, four need bars, Feed / Ride / Nap / Brush."""
     c = Ctx(pw, device); pg = c.pg
@@ -2763,4 +2848,5 @@ def alpaca_card(pw, chk, device):
         c.close()
 
 
+JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]
 JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]

@@ -595,7 +595,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu,#giftCard{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show,#giftCard.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -2016,7 +2016,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 /* your house card (10-house.js): two houses a row, a little firewood sticker next to the price */
 .vegl.houses .vgwin{height:auto}
 .vegl.houses .vegc.hswood{gap:2px}
-.vegl.houses .hsw{width:auto!important;height:22px!important}
 .vegl.houses .vegc.short{color:#c96f6f}
 .vegl.houses .vegs.poor .vgwin{opacity:.55}
 .vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
@@ -2034,6 +2033,16 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
+/* tool levels on the tool card (03-barn.js): three pips under the tool, the next level's effect and its price */
+.bnpic{position:relative}
+.bnlv{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.bnlv i{width:8px;height:8px;background:#e6d0a8;box-shadow:1px 1px 0 var(--ink)}
+.bnlv i.on{background:#ffd23f}
+.bnfx.bnnext{color:#5a5560;margin-top:10px;font-size:13px}
+button.bnup{gap:5px}
+button.bnup .bnlvw{margin-right:6px}
+.vegl.cook .ckneed{gap:2px;flex-wrap:wrap}
+.vegl.houses .hsw,button.bnup .bnw{display:block}
 
 #srvM{position:fixed;inset:0;z-index:100;background:#f6ead2;display:flex;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
 #srvC{display:block;image-rendering:pixelated}
@@ -2093,3 +2102,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
 .alpseg i.new{animation:alpnew .6s steps(1,end) 2}
 @keyframes alpnew{0%{filter:brightness(1.35)}50%{filter:none}}
+#giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
+#giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
+#giftCard{align-items:flex-end}

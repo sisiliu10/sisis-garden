@@ -176,7 +176,8 @@ function drawMailbox(t){
   R(x-6,y-12,12,1,BK);
   if(up){const w=Math.floor(t*1.2)%4===0?1:0;R(x-5,y-21,3,2,'#fffdf7');R(x-5,y-21,3,1,'#e8dcc4');   // a letter peeks out
     R(x+6,y-24+w,1,12-w,RD);R(x+7,y-24+w,3,3,'#e8443a');R(x+7,y-24+w,3,1,'#ff7a6a');}
-  else{R(x+6,y-15,1,3,RD);R(x+6,y-14,4,1,RD);R(x+9,y-15,2,3,'#c0453a');}
+  else if(!giftWaiting()){R(x+6,y-15,1,3,RD);R(x+6,y-14,4,1,RD);R(x+9,y-15,2,3,'#c0453a');}
+  giftParcel(t);   /* a friend's gift waits (10-gift.js) */
 }
 
 /* ---------- the animals: x,y = feet on the ground, d = facing (1 right, -1 left); sil = one colour for the album ---------- */
