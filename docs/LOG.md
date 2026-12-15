@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 11:55: Serve-Tassen Runde 3 (live)
+- Sisi: "Tassen sehen hässlich aus". Jetzt kurzes Glas mit rosa Rand, kleinem rosa Henkel, rosa Untertasse, leeres Glas creme statt grau; Auswahl als gelber Rahmen statt Fläche.
+
 ## 15 Dec 2026, 11:50: Lama-Karte simpler (live)
 - Sisi: "Simpler aber ästhetisch". Balken in einer ruhigen Farbe je Stand (rosa wenig, gelb mittel, mint gut) statt Regenbogen, Sticker ohne weißen Rand und mit weniger Details (Sattel ohne Fransen und Steigbügel, Mond mit einem Stern, Bürste ohne Knauf), Satteldecke ohne Streifen, Balken kompakter neben dem Bild.
 
