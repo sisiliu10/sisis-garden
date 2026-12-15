@@ -2054,3 +2054,36 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .lvgb:active canvas{transform:translateY(2px)}
 #lvl.lvlp::before{content:'';display:inline-block;width:18px;height:18px;margin-right:3px;vertical-align:middle;background:var(--star) center/contain no-repeat;image-rendering:pixelated}
 .lvbadge{width:29px;height:29px;vertical-align:middle;margin-left:6px}
+
+
+/* ---- the alpaca's care card: periwinkle panel, white tile for the portrait (Sisi's look, 14 Dec 2026) ---- */
+#alpM .alpp{--cut:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
+  width:min(320px,100%);position:relative;text-align:center;background:#2a2430;padding:3px;clip-path:var(--cut)}
+#alpM .alpp::before{content:"";position:absolute;inset:3px;background:#fffdf7;clip-path:var(--cut)}
+#alpM .alpp::after{content:"";position:absolute;inset:6px;background:#8fa0d6;clip-path:var(--cut)}
+#alpM .alpp>*{position:relative;z-index:1}
+#alpM .alpp{padding:22px 20px 16px}
+.alpx{position:absolute!important;top:12px;right:12px;width:30px;height:30px;background:#7a90c2;border:0;font:inherit;font-size:22px;line-height:30px;color:#fffdf7;text-shadow:2px 2px 0 #2a2430;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #2a2430}
+.alptile{display:inline-flex;flex-direction:column;align-items:center;background:#fffdf7;padding:14px 26px 8px;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #cfd6da;margin:4px 0 14px}
+.alppic canvas{display:block;image-rendering:pixelated}
+#alpN{display:block;margin-top:8px;font-family:Silkscreen,monospace;font-size:20px;line-height:22px;letter-spacing:1px;text-transform:uppercase;color:#8fa0d6;text-shadow:2px 2px 0 #2a2430}
+.alpbars{display:grid;grid-template-columns:auto auto;justify-content:center;gap:7px 10px;align-items:center;margin:0 0 14px}
+.alprow{display:contents}
+.alprow b{font-size:16px;line-height:18px;text-align:right;color:#fffdf7;text-shadow:2px 2px 0 #2a2430}
+.alpseg{display:flex;gap:2px;padding:2px;background:#2a2430}
+.alpseg i{display:block;width:20px;height:12px;background:#7a90c2;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.alpbtns{display:flex;justify-content:center;gap:8px;margin:2px 0 0}
+.alpbtns .acell{width:62px;padding:8px 0 6px;background:#7a90c2;box-shadow:inset 0 0 0 2px #2a2430,inset 0 0 0 4px #9fc4ef}
+.alpbtns .acell img{width:40px;height:40px}
+.alpbtns .acell b{font-size:14px;color:#fffdf7;text-shadow:2px 2px 0 #2a2430}
+.alpbtns[hidden]{display:none}
+.alpbtns .acell:disabled{opacity:1;filter:grayscale(1) brightness(.85)}
+#alpN.own{cursor:pointer}
+.alpin{width:9em;font-family:Silkscreen,monospace;font-size:18px;line-height:22px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
+.alppic{position:relative}
+.alppic.hop canvas{animation:alphop .5s steps(1,end)}
+@keyframes alphop{0%{transform:translateY(0)}15%{transform:translateY(-6px)}30%{transform:translateY(-9px)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}75%{transform:translateY(-3px)}90%{transform:translateY(0)}}
+.alpfly{position:absolute;left:50%;top:38%;image-rendering:pixelated;animation:alpfly 1.1s steps(1,end) forwards;pointer-events:none}
+@keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
+.alpseg i.new{animation:alpnew .6s steps(1,end) 2}
+@keyframes alpnew{0%{filter:brightness(1.35)}50%{filter:none}}

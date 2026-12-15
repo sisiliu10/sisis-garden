@@ -9,6 +9,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi ("Alles ok go", dann "Alles live"): im Katalog unter Cottage ein rosa Sofa (120, hinter dem Teppich), ein Couchtisch
   mit Büchern und Kakao (60, auf dem Teppich) und ein Pflanzenregal (80, rechts vom Teppich). Man läuft drum herum
   (`houseBlocked`). Sticker lassen weiche Bodenschatten weg. Die zwei Ida-Chat-Tests im Café schlagen auch auf main fehl.
+## 15 Dec 2026, 08:30: Lama-Karte (live, Sisi: "Alles ok go", "Alles live was noch nicht live ist")
+- Sisi: "lama sollte so ne anzeige haben" (Panfu-Tierkarte als Idee) + Zielbild-Look (Lila-Dialog mit weißem Porträtfeld).
+- Lama antippen -> Karte (`10-alpaca.js`): Name (antippen = umbenennen, Standard Mochi), Porträt von vorn (44 x 50, 3 CSS px),
+  Food/Fun/Rest/Fluff mit 7 Feldern rot->grün, Sticker Feed/Ride/Nap/Brush. Reiten nur noch über die Karte.
+- Bedürfnisse sinken sanft (4/5/6/8 h pro Feld), nie unter 1. Feed frisst das billigste Gemüse aus der Kiste; Reiten füllt
+  Fun; Nap = 3 min liegen; alle grün -> 1 Wolle am Tag (VEG 'wool', verkauft an der Kiste). Zeile `gardens/<uid>/x/alp`.
+- Freunde: einmal am Tag "Pet" (eigene Zeile `gardens/<freund>/x/pat-<host>`, wie Pinnwand), Gastgeber zählt +1 Fun.
+- Im Garten: weiße Blase über dem Lama bei niedrigem Bedürfnis, beim Schlafen ein Z. Neue Journey "alpaca card".
+- Gefunden: ein VEG ohne Heap-Farbe (o/r/u/y/L/b/g) lässt `drawVegCrate` werfen und friert den Garten ein.
 
 ## 15 Dec 2026, 00:55: Level-Belohnungen (live, Sisi: "Alles ok go", "Go go go")
 - Sisi: "will in meinem spiel auch so level rewards haben" (Panfu-Liste als Vorbild, nur die Idee). Jedes Level gibt etwas:
