@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 11:50: Lama-Karte simpler (live)
+- Sisi: "Simpler aber ästhetisch". Balken in einer ruhigen Farbe je Stand (rosa wenig, gelb mittel, mint gut) statt Regenbogen, Sticker ohne weißen Rand und mit weniger Details (Sattel ohne Fransen und Steigbügel, Mond mit einem Stern, Bürste ohne Knauf), Satteldecke ohne Streifen, Balken kompakter neben dem Bild.
+
 ## 15 Dec 2026, 11:40: Lama-Karte, Sticker und Porträt neu gezeichnet (live)
 - Sisi: "Sticker sehen amateur aus", "Porträt ugly". Neues Werkzeug `tools/alp_stickers.py` (wie die Saat-Sticker: schattierte Formen, Licht oben links, Kontur im dunkelsten Ton): Sattel, Mond, Bürste, Herz; Feed ist die Karotte aus dem Saatkatalog. Ausgeschnitten mit weißem Rand über `vegStickerOf` (aus `vegSticker` herausgelöst). Porträt: runder Kopf, Wollschopf, großes Auge, Bäckchen, Wollwolke als Körper. Gesperrte Sticker halb durchsichtig statt grau.
 

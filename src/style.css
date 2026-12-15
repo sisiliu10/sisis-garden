@@ -2088,15 +2088,15 @@ button.bnup .bnlvw{margin-right:6px}
 .alppic{position:relative;width:129px;height:141px}
 .alppic canvas{display:block;width:129px;height:141px;image-rendering:pixelated}
 #alpN{display:block;font-family:Silkscreen,monospace;font-size:18px;line-height:20px;letter-spacing:1px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap}
-.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:8px;align-items:center;align-content:space-between;height:179px}
+.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:10px;row-gap:22px;align-items:center;align-content:center;height:153px}
 .alprow{display:contents}
 .alpbars>b{font-size:15px;line-height:18px;text-align:left;color:#fffdf7;text-shadow:var(--out)}
-.alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:16px;background:#2a2430}
+.alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:14px;background:#2a2430}
 .alpseg i{display:block;background:#eef3f2}
 .alpbtns{display:flex;justify-content:center;margin-top:14px}
 .alpbtns[hidden]{display:none}
 .alpbtns .acell{width:25%;padding:4px 0;gap:4px}
-.alpbtns .acell img{width:58px;height:58px}
+.alpbtns .acell img{width:48px;height:48px}
 .alpbtns .acell b{font-size:14px;line-height:16px;color:#fffdf7;text-shadow:var(--out)}
 .alpbtns .acell:disabled{opacity:.5}
 #alpN.own{cursor:pointer}

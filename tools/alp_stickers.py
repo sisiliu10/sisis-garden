@@ -36,12 +36,7 @@ SADDLE=[  # drawn by hand: horn left, the seat's dip, the high cantle right, the
  ".RRRRRRDBBBBDRRRRRRRR.",
  ".rrrrrrDBBBBDrrrrrrrr.",
  ".rrrrrrrDDDDrrrrrrrrr.",
- ".GgGgGgGgGgGgGgGgGgGg.",
- ".g.g.g.g..D..g.g.g.g..",
- "..........D...........",
- ".........GGG..........",
- "........G...G.........",
- ".........ggg.........."]
+ ".GGGGGGGGGGGGGGGGGGGG."]
 def saddle():
   c=C();key={'B':('wood',2),'L':('wood',1),'D':('brn',3),'R':('red',2),'r':('red',3),'G':('gold',1),'g':('gold',3)}
   for y,r in enumerate(SADDLE):
@@ -66,7 +61,7 @@ def moon():
     for dx,dy in((1,0),(-1,0),(0,1),(0,-1)): c.put(x+dx,y+dy,'gold',1)
     if big:
       for dx,dy in((2,0),(-2,0),(0,2),(0,-2)): c.put(x+dx,y+dy,'gold',2)
-  star(18,13,True);star(20,4,False);star(14,19,False)
+  star(19,5,True)
   return c
 def brush():
   c=C()
@@ -80,7 +75,6 @@ def brush():
     for y in range(13,19):
       if x%2==1: c.put(x,y,'cream',1 if y<15 else 2 if y<17 else 3)
   c.line(5,12.5,21,12.5,'brn',2)
-  c.ell(5,10,2.5,2.5,'pink')                     # a little pink knob
   return c
 def heart():
   c=C();c.ell(8,9,5,5,'red');c.ell(16,9,5,5,'red');c.poly([(3.2,10.5),(20.8,10.5),(12,21)],'red')
@@ -112,9 +106,7 @@ def portrait():
     for x in range(19,36):
       g=c.g[y][x]
       if g and g[0]=='red': c.g[y][x]=('red',0 if (y<=25 and x<27) else 1 if y<27 else 3 if (y>31 or x>=33) else 2)
-  for x in range(22,33): c.put(x,33,'gold',1 if x%2 else 2)
-  for x in range(22,33,2): c.put(x,34,'gold',3)
-  for y in range(26,33): c.put(23,y,'gold',1);c.put(31,y,'gold',2)
+  for x in range(22,33): c.put(x,33,'gold',2)
   # the neck and the head
   c.ell(15,23,5,9,'wool')
   c.ell(14.5,13.5,9,8,'wool')

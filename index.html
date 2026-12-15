@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7234],["07-world.js",7503],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16403],["10-hearts.js",16461],["10-travel.js",16493],["10-flora.js",16573],["10-lawn.js",16725],["10-alpaca.js",16872],["03-barn.js",17079],["10-folk.js",17288],["10-town.js",17329],["10-serve.js",17439],["10-house.js",17695],["10-cave.js",18011],["10-arcade.js",18209],["10-crush.js",18430],["10-twofold.js",18634],["10-claw.js",18950],["10-booth.js",19135],["10-coop.js",19282],["10-egg.js",19723],["11-sfx.js",19835],["12-compost-chat.js",20124],["12-safety.js",20286],["12-pinboard.js",20380],["12-records.js",20459],["12-polish.js",20503],["12-likes.js",20691],["12-levels.js",20814],["12-juice.js",20923],["12-portal.js",21114],["12-first.js",21203],["13-loop.js",21321]],"gl":3,"b":24484};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7234],["07-world.js",7503],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16403],["10-hearts.js",16461],["10-travel.js",16493],["10-flora.js",16573],["10-lawn.js",16725],["10-alpaca.js",16872],["03-barn.js",17082],["10-folk.js",17291],["10-town.js",17332],["10-serve.js",17442],["10-house.js",17698],["10-cave.js",18014],["10-arcade.js",18212],["10-crush.js",18433],["10-twofold.js",18637],["10-claw.js",18953],["10-booth.js",19138],["10-coop.js",19285],["10-egg.js",19726],["11-sfx.js",19838],["12-compost-chat.js",20127],["12-safety.js",20289],["12-pinboard.js",20383],["12-records.js",20462],["12-polish.js",20506],["12-likes.js",20694],["12-levels.js",20817],["12-juice.js",20926],["12-portal.js",21117],["12-first.js",21206],["13-loop.js",21324]],"gl":3,"b":24487};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797330370',
+      release: 'garden@1797330840',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797330370'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797330840'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2177,15 +2177,15 @@ button.bnup .bnlvw{margin-right:6px}
 .alppic{position:relative;width:129px;height:141px}
 .alppic canvas{display:block;width:129px;height:141px;image-rendering:pixelated}
 #alpN{display:block;font-family:Silkscreen,monospace;font-size:18px;line-height:20px;letter-spacing:1px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap}
-.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:8px;align-items:center;align-content:space-between;height:179px}
+.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:10px;row-gap:22px;align-items:center;align-content:center;height:153px}
 .alprow{display:contents}
 .alpbars>b{font-size:15px;line-height:18px;text-align:left;color:#fffdf7;text-shadow:var(--out)}
-.alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:16px;background:#2a2430}
+.alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:14px;background:#2a2430}
 .alpseg i{display:block;background:#eef3f2}
 .alpbtns{display:flex;justify-content:center;margin-top:14px}
 .alpbtns[hidden]{display:none}
 .alpbtns .acell{width:25%;padding:4px 0;gap:4px}
-.alpbtns .acell img{width:58px;height:58px}
+.alpbtns .acell img{width:48px;height:48px}
 .alpbtns .acell b{font-size:14px;line-height:16px;color:#fffdf7;text-shadow:var(--out)}
 .alpbtns .acell:disabled{opacity:.5}
 #alpN.own{cursor:pointer}
@@ -19475,7 +19475,6 @@ window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=fa
    green: once a day it gives a ball of wool for the crate. Friends who visit may pet it once a day (their own row
    gardens/<friend>/x/pat-<host>, counted by the host as +1 Fun); other visitors only look. Row gardens/<uid>/x/alp. */
 const ALP_NEEDS=[['f','Food'],['j','Fun'],['r','Rest'],['c','Fluff']];
-const ALP_SEG=['#d9483b','#f2a03a','#ffd23f','#b8e0a8','#8fd17c','#4f9e43','#3c8a3a'];
 /* a sticker of any size: ink outline traced round the drawing (same language as hudSticker) */
 function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d');
   const P=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,ww,hh);};draw(P);
@@ -19486,8 +19485,8 @@ function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c
    like the one in the garden but big: long neck, muzzle, banana ears, wool cloud on top, four legs, the red saddle cloth.
    43 x 47 art pixels, then (15 Dec, "portrait ugly", "sticker amateur") redrawn with shading from tools/alp_stickers.py:
    a round head with a wool tuft, a big eye, blush, a fluffy body. Sleepy: the eye shut. */
-const ALP_PORT=[[".................aba.......................",".............aaaacba...a...................","............acccccdeaaaba..................",".........aaacffcccdeaccdg..................","........acccfccbcbdeccdea..................",".......acfccccbbcbdeccdea..................","......acfcbccbbbcbeccbdea..................","......accbbbbbbhcbbbceea...................","......acbbbhhhhhcbbbhbaa...................","......achbhhffccchbcffcba..................",".....acccfffccccccbcccbba..................",".....accfffcicccbbbcbbbha..................","...aaaccfcciicbbbbbbbbhha..................","..acccccccciibbbbbbbbhhha..................",".accfffcccbbbbbbbbbbbhha...................",".jkkfcccbbbhbbbbbbbbhhha...................",".accccbbbbdddbbbbbhhhhha...................",".acccbbbbbhhbbbbbhhhhha....................",".acbbbkbbhhhbbbhhhhhhha....................","..ahkkbhhhhbbbhhhhhhaa.....................","...aahhhhahhhhhhhhhha......................",".....aaaaacfcchbbbbhaaaaa..aaaa............",".........acfcccbbbbhaccccaacccca...........",".........accccbbbbbhcffccbcffccbaaaa.......",".........acccbbbbbhhcfccdddllllbaccca......",".........accbbbbbbhhccdddddllllllfccba.....",".........accbbbbbhhhcllmlllllllnllcbbhaa...","..........abbbbbhhhbboomooooooonopbbbhcca..","..........abbbbbhhhbboomooooooonopbbhhbba..","...........ahbbhhhbhhoomooooooonopbccccbha.","...........ahhhhhhhhhoomooooooonopcffccba..","............ahhhhhhccoomooooooonopcccbbha..",".............aaacccccppmpppppppnppccbbbha..","...............accccccnmnmnmnmnmnbbbbbhha..","...............accccccqbqbqbqbqbqcchhhha...","................acffccbbbbbbbbhhcfcchaa....","................acccbbhbbcffchhcfccbhba....","................acbbbbhbbbbcbhhccbbbbba....","................abbbbbhbbbbbbbhcbbbhhba....",".................abbbbabbbbbbhbbhbhhbba....",".................abbbaabbbbhhbbbaabbba.....",".................abbbaabbbhhabbbaabbba.....",".................abbbaabbbaaabbbaabbba.....",".................abbbaabbba.abbbaabbba.....",".................jkkkkjkkkkjjkkkkjkkkkj....",".................jkkkkjkkkkjjkkkkjkkkkj....","..................jjjj.jjjj..jjjj.jjjj....."],{"a":"#8a5a36","b":"#f6ead2","c":"#fffdf7","d":"#f4a7b9","e":"#d9c4a3","f":"#ffffff","g":"#b97a8c","h":"#d9c4a3","i":"#2a2430","j":"#3b2a22","k":"#5a3420","l":"#e8506c","m":"#ffd23f","n":"#f2d16b","o":"#d9483b","p":"#c96f6f","q":"#dfa868"}];
-const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijcjcjcjcjcjcjcjcjcjci.",".icicicicikekicicicici..","..i.i.i.i.kek.i.i.i.i...",".........ijjji..........","........ijiiiji.........",".........iccci..........","..........iii...........","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f","k":"#3b2a22"}],"Nap":[["........................","........................","....................a...",".......aa..........aba..","......acda........abcba.",".....accda.........aba..","....accca...........a...","...acccca...............","..accccca...............","..accccca...............","..accccca.........a.....","..acccccca.......ada....","..acccccda......aabaa...","..acccccdda....adbcbda..","..acccccdddaa...aabaa...","..acccccdddddaaaaada....","...accccdddddddddda.....","....accceeeeeeeeea......",".....acceeeeeebea.......","......aceeeeebcba.......",".......aaaaaaaba........","..............a.........","........................","........................"],{"a":"#8a5a36","b":"#ffd23f","c":"#f2d16b","d":"#f2d16b","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","...dacccccccccccccccca..","..defeeggggggggggggggga.","..dfeeeggggggggggggggga.","..deeeeggggggggggggggga.","..dhehhiiiiiiiiiiiiiiia.","...djkkkkkkkkkkkkkkkkkj.","....ililililililililili.","....ililililililililili.","....imimimimimimimimimi.","....imimimimimimimimimi.","....ininininininininini.","....ininininininininini.",".....i.i.i.i.i.i.i.i.i..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#b97a8c","e":"#f4a7b9","f":"#ffffff","g":"#a06c48","h":"#eba3bb","i":"#8a5a36","j":"#3b2a22","k":"#6b4430","l":"#fffdf7","m":"#f6ead2","n":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
+const ALP_PORT=[[".................aba.......................",".............aaaacba...a...................","............acccccdeaaaba..................",".........aaacffcccdeaccdg..................","........acccfccbcbdeccdea..................",".......acfccccbbcbdeccdea..................","......acfcbccbbbcbeccbdea..................","......accbbbbbbhcbbbceea...................","......acbbbhhhhhcbbbhbaa...................","......achbhhffccchbcffcba..................",".....acccfffccccccbcccbba..................",".....accfffcicccbbbcbbbha..................","...aaaccfcciicbbbbbbbbhha..................","..acccccccciibbbbbbbbhhha..................",".accfffcccbbbbbbbbbbbhha...................",".jkkfcccbbbhbbbbbbbbhhha...................",".accccbbbbdddbbbbbhhhhha...................",".acccbbbbbhhbbbbbhhhhha....................",".acbbbkbbhhhbbbhhhhhhha....................","..ahkkbhhhhbbbhhhhhhaa.....................","...aahhhhahhhhhhhhhha......................",".....aaaaacfcchbbbbhaaaaa..aaaa............",".........acfcccbbbbhaccccaacccca...........",".........accccbbbbbhcffccbcffccbaaaa.......",".........acccbbbbbhhcfccdddllllbaccca......",".........accbbbbbbhhccdddddllllllfccba.....",".........accbbbbbhhhclllllllllllllcbbhaa...","..........abbbbbhhhbbmmmmmmmmmmmmnbbbhcca..","..........abbbbbhhhbbmmmmmmmmmmmmnbbhhbba..","...........ahbbhhhbhhmmmmmmmmmmmmnbccccbha.","...........ahhhhhhhhhmmmmmmmmmmmmncffccba..","............ahhhhhhccmmmmmmmmmmmmncccbbha..",".............aaacccccnnnnnnnnnnnnnccbbbha..","...............accccccooooooooooobbbbbhha..","...............accccccbbbbbbbbbbhcchhhha...","................acffccbbbbbbbbhhcfcchaa....","................acccbbhbbcffchhcfccbhba....","................acbbbbhbbbbcbhhccbbbbba....","................abbbbbhbbbbbbbhcbbbhhba....",".................abbbbabbbbbbhbbhbhhbba....",".................abbbaabbbbhhbbbaabbba.....",".................abbbaabbbhhabbbaabbba.....",".................abbbaabbbaaabbbaabbba.....",".................abbbaabbba.abbbaabbba.....",".................jkkkkjkkkkjjkkkkjkkkkj....",".................jkkkkjkkkkjjkkkkjkkkkj....","..................jjjj.jjjj..jjjj.jjjj....."],{"a":"#8a5a36","b":"#f6ead2","c":"#fffdf7","d":"#f4a7b9","e":"#d9c4a3","f":"#ffffff","g":"#b97a8c","h":"#d9c4a3","i":"#2a2430","j":"#3b2a22","k":"#5a3420","l":"#e8506c","m":"#d9483b","n":"#c96f6f","o":"#f2d16b"}];
+const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijjjjjjjjjjjjjjjjjjjji.","..iiiiiiiiiiiiiiiiiiii..","........................","........................","........................","........................","........................","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f"}],"Nap":[["........................","........................","...................a....",".......aa.........aba...","......acba.......aadaa..",".....accba......abdcdba.","....accca........aadaa..","...acccca.........aba...","..accccca..........a....","..accccca...............","..accccca...............","..acccccca..............","..acccccba..............","..acccccbba.............","..acccccbbbaa.....a.....","..acccccbbbbbaaaaaba....","...accccbbbbbbbbbba.....","....accceeeeeeeeea......",".....acceeeeeeeea.......","......aceeeeeeea........",".......aaaaaaaa.........","........................","........................","........................"],{"a":"#8a5a36","b":"#f2d16b","c":"#f2d16b","d":"#ffd23f","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","....acccccccccccccccca..","...adddddddddddddddddda.","...adddddddddddddddddda.","...adddddddddddddddddda.","...aeeeeeeeeeeeeeeeeeea.","....fgggggggggggggggggf.","....ehehehehehehehehehe.","....ehehehehehehehehehe.","....eieieieieieieieieie.","....eieieieieieieieieie.","....ejejejejejejejejeje.","....ejejejejejejejejeje.",".....e.e.e.e.e.e.e.e.e..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#a06c48","e":"#8a5a36","f":"#3b2a22","g":"#6b4430","h":"#fffdf7","i":"#f6ead2","j":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
 /* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
 let alpFace={eyes:'',mouth:0};
 function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_PORT[0][0].length;c.height=ALP_PORT[0].length;alpPicDraw(c,mood,face);return c;}
@@ -19497,8 +19496,12 @@ function alpPicDraw(c,mood,face){const x=c.getContext('2d'),[rows,pal]=ALP_PORT,
   if(eyes!=='open'){for(let j=11;j<=13;j++)for(let i=11;i<=12;i++)P(i,j,wool);
     (eyes==='happy'?[[10,13],[11,12],[12,12],[13,13]]:[[10,13],[11,13],[12,13],[13,13]]).forEach(([i,j])=>P(i,j,ink));}
   if(face.mouth){[[3,18],[6,18],[4,18],[5,18]].forEach(([i,j])=>P(i,j,brn));[[4,19],[5,19]].forEach(([i,j])=>P(i,j,pink));}}
-/* the action stickers (tools/alp_stickers.py), die-cut like the seed stickers; Feed is the seed catalogue's own carrot */
-function alpBtnArt(k){return k==='Feed'?vegSticker('carrot',2):vegStickerOf(ALP_STK[k],2);}
+/* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
+function alpBtnArt(k){const [rows,pal]=k==='Feed'?VEG_STK.carrot:ALP_STK[k],c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;
+  const x=c.getContext('2d');rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));
+  c.style.width=c.width*2+'px';c.style.height=c.height*2+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+/* one calm colour per bar (Sisi, 15 Dec 2026: "simpler aber ästhetisch"): pink when low, butter in between, mint when fine */
+const alpBarCol=n=>n<=2?'#f4a7b9':n<=4?'#ffd23f':'#8fd17c';
 const ALP_RATE={f:4*3600e3,j:5*3600e3,r:6*3600e3,c:8*3600e3},ALP_NAP=180e3;
 const alpNow=()=>Date.now()+(window.__alpSkip||0);   /* the tests can move the clock on */
 const alpDay=()=>{const d=new Date(alpNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -19590,7 +19593,7 @@ function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const
     for(let i=0;i<7;i++)s.append(document.createElement('i'));bars.append(b,s);});
   bars.querySelectorAll('.alpseg').forEach(s=>{const k=s.dataset.k,n=alpSegs(st,k)+(fx==='Pet'&&k==='j'&&visiting?1:0),v=Math.min(7,n);s.setAttribute('aria-valuenow',String(v));
     alpWant[k]=v;if(!(k in alpShown)||v<alpShown[k]||!alpFilling)alpShown[k]=alpFilling&&k in alpShown?Math.min(alpShown[k],v):v;
-    [...s.children].forEach((q,i)=>{q.style.background=i<alpShown[k]?ALP_SEG[i]:'';});});
+    [...s.children].forEach((q,i)=>{q.style.background=i<alpShown[k]?alpBarCol(alpShown[k]):'';});});
   if(Object.keys(alpWant).some(k=>alpWant[k]>alpShown[k]))alpFillTick();
   const btns=alpM.querySelector('.alpbtns'),list=own?['Feed','Ride','Nap','Brush']:alpCanPat()||fx==='Pet'?['Pet']:[];
   if(btns.dataset.l!==list.join()){btns.dataset.l=list.join();btns.textContent='';
@@ -19625,7 +19628,7 @@ function alpPop(kind,x,y,anim){const tile=alpTile();if(!tile)return;const art=AL
 /* the bars: each segment lights up on its own, with a bell one step higher */
 function alpFillTick(){if(alpFillT)return;alpFillT=setInterval(()=>{const k=Object.keys(alpWant).find(q=>alpWant[q]>alpShown[q]);
   if(!k){clearInterval(alpFillT);alpFillT=null;alpFilling=false;return;}alpShown[k]++;const s=alpM.querySelector('.alpseg[data-k='+k+']');
-  if(s){const q=s.children[alpShown[k]-1];if(q){q.style.background=ALP_SEG[alpShown[k]-1];q.classList.remove('new');void q.offsetWidth;q.classList.add('new');}}
+  if(s){const q=s.children[alpShown[k]-1];if(q){[...s.children].forEach((o,i)=>{o.style.background=i<alpShown[k]?alpBarCol(alpShown[k]):'';});q.classList.remove('new');void q.offsetWidth;q.classList.add('new');}}
   try{Sfx.ding(alpShown[k]);}catch(e){}},130);}
 /* the vegetable as the game draws it in the beds (art pixels, so it matches the portrait's pixel size) */
 function alpVegArt(k){const a=VEG_ART[k]||VEG_ART.carrot,[rows,pal]=a,c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');
@@ -24479,7 +24482,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797330370"></script>
+<script src="config.js?v=1797330840"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24647,7 +24650,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 11:26';
+  const BUILD = '15.12. 11:34';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25631,7 +25634,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:26';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:34';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
