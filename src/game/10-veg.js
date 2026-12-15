@@ -17,6 +17,7 @@ const VEG=[
   {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
   {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},   /* level 7 reward (Sisi, 14 Dec 2026); its sticker is in 12-levels.js */
   {k:'berry',n:'Berries',bush:true,sell:4},
+  {k:'wool',n:'Wool',bush:true,sell:12},   /* from the alpaca, once a day when all its needs are green (10-alpaca.js): not sown */
   {k:'wood',n:'Firewood',bush:true,sell:8},   // cut with the chainsaw in the barn, 3 a day (03-barn.js): not sown   // from the berry bush, every day: not sown
 ];
 const VSEEDS=VEG.filter(v=>!v.bush);
@@ -34,6 +35,7 @@ const VEG_ART={
   cabbage:[['...kkkkkkk...','..kLLlgglgk..','.kLlgGGGgGGk.','kLlgGgggGgGDk','klgGgGgGgGGDk','klgGgGGGgGGDk','kLlgGgggGgGDk','.klggGGGgGDk.','..kDDDDDDDk..','...kkkkkkk...'],{k:VEG_K,L:'#f6ead2',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#4a7a32'}],
   straw:[['.k.k.k.','kgkgkgk','kgGgGgk','.kGDGk.','kkGGGkk','kRrrrrk','kryrrrk','krrryrk','.kryrk.','..krk..','...k...'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b',y:'#f2d16b'}],   // a leaf clump over one fat berry with seeds (Vera)
   beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#e8506c',R:'#e8506c',r:'#c96f6f'}],
+  wool:[['..kkkkk..','.kwLwLLk.','kwLLwLLDk','kLwLLwLDk','kLLwLLwDk','kwLLLwDDk','.kDLDLDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#d9c4a3'}],   /* a ball of alpaca wool */
   wood:[['...kkk...','..kOoOk..','..kOyOk..','..kOoOk..','.kkkkkkk.','kOoOkOoOk','kOyOkOyOk','kOoOkOoOk','.kkk.kkk.'],{k:VEG_K,O:'#a06c48',o:'#cf9670',y:'#dfa868'}],   // three log ends (Sisi, 14 Dec 2026: the chainsaw)
   berry:[['...kk....','..kgGk...','.kGgk.kk.','..kkkkrrk','.krrkrRrk','krRrkrrrk','krrrkkkk.','.krrrRrk.','..krrrrk.','...kkkk..'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b'}],   // a handful of red berries with a leaf
   pumpkin:[['......kk.....','.....kGk.....','..kkkkGkkkk..','.kyoOooOooOk.','kyoOoooOoooOk','koOoooOoooOok','koOoooOoooODk','koOoooOooODDk','.koOooOooDDk.','..kkkkkkkkk..'],{k:VEG_K,G:'#4f9e43',o:'#f2a03a',O:'#f2a03a',y:'#f2d16b',D:'#cf7652'}],

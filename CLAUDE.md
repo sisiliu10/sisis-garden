@@ -131,6 +131,10 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
+- Alpaca care card (`10-alpaca.js`, Sisi 14 Dec 2026): tapping the alpaca opens its card (name, portrait, Food/Fun/Rest/Fluff
+  in 7 segments, Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
+  all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
+  `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.
@@ -228,7 +232,7 @@ login: Supabase. Email: Resend.
 - The sentence „Nichts wächst hier, weil man daran zieht. Es wächst, weil man regelmäßig gießt." stays as is.
 - Visitors are read-only everywhere. Exceptions: signed-in guests may grill fish from the host's bucket (they write only
   `gardens/<guest>/x/fg-<host>`); signed-in friends pin one note on the host's pinboard (only `gardens/<guest>/x/pin-<host>`,
-  public; only the host's friends show, never blocked people; the host hides via `gardens/<host>/x/pinhide` or reports).
+  public; only the host's friends show, never blocked people; the host hides via `gardens/<host>/x/pinhide` or reports); signed-in friends pet the alpaca once a day (`gardens/<guest>/x/pat-<host>`).
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

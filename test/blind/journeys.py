@@ -2665,3 +2665,48 @@ def house(pw, chk, device):
 
 JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHONE)]
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
+
+
+def alpaca_card(pw, chk, device):
+    """Sisi, 14 Dec 2026: the alpaca gets a care card: name, big picture, four need bars, Feed / Ride / Nap / Brush."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("alp")
+    A = lambda: pg.evaluate("()=>window.__alpState()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Al")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow')}"); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__alpSpot()")); pg.wait_for_timeout(600)
+        card = pg.locator("#alpM.show")
+        chk("tapping the alpaca opens its card", seen(card))
+        chk("the card shows its name and four bars", "MOCHI" in pg.locator("#alpN").inner_text().upper() and pg.locator("#alpM [role=meter]").count() == 4, str(A()))
+        pg.evaluate("()=>window.__alpSet({f:3,j:3,r:3,c:3,w:''})"); pg.evaluate("()=>window.__alpCrate({})"); pg.wait_for_timeout(200)
+        chk("with an empty crate there is nothing to feed", pg.locator("#alpM button[data-k=Feed]").is_disabled())
+        pg.evaluate("()=>window.__alpCrate({carrot:1,pumpkin:1})"); pg.wait_for_timeout(200)
+        c.press(pg.locator("#alpM button[data-k=Feed]")); pg.wait_for_timeout(400)
+        crate = pg.evaluate("()=>window.__veg_state().crate")
+        chk("feeding takes the cheaper vegetable from the crate and fills Food", A()["f"] == 5 and crate.get("carrot", 0) == 0 and crate.get("pumpkin") == 1, str(A()) + str(crate))
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(300)
+        chk("brushing makes it fluffier", A()["c"] == 4, str(A()))
+        c.press(pg.locator("#alpM button[data-k=Nap]")); pg.wait_for_timeout(300)
+        chk("a nap: it lies down and the Nap sticker waits", A()["nap"] and pg.locator("#alpM button[data-k=Nap]").is_disabled(), str(A()))
+        pg.locator("#alpN").click(); pg.wait_for_timeout(200)
+        pg.locator("#alpN input").fill("Lulu<b>"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
+        chk("tapping the name renames it (plain letters only)", A()["n"] == "Lulub", str(A()))
+        pg.evaluate("()=>window.__alpSet({f:7,j:7,r:7,c:6,z:0,w:''})"); pg.wait_for_timeout(200)
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(400)
+        chk("all green: a ball of wool goes into the crate, once a day", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1, str(A()))
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(300)
+        chk("and only once", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1)
+        pg.evaluate("()=>{window.__alpSkip=3*864e5}"); pg.wait_for_timeout(1300)
+        st = A()
+        chk("away for three days: the bars are low but never empty", all(st[k] == 1 for k in "fjrc"), str(st))
+        pg.evaluate("()=>{window.__alpSkip=0}")
+        c.press(pg.locator("#alpM button[data-k=Ride]"))
+        chk("Ride closes the card and you get on", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__alpRiding()"), 6000) and not seen(card))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]
