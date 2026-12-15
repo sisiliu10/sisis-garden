@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
+- Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
+- Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.
+- z z z ruhiger: langsamerer Zyklus (4.5 s), steigen 1 Pixel pro Schritt.
+
 ## 15 Dec 2026, Lama-Sticker simpler
 - Sisi: "die 4 Symbole bitte simpler", Brush "neutraler, nicht so pink", Karotte "mehr Sticker-Stil", Mond simpler. Jetzt flach mit wenig Schattierung: Karotte, rosa Ball mit Band, Mond ohne Stern, Holzbuerste mit cremefarbenem Polster.
 
