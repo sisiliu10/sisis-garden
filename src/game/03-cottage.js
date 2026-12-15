@@ -1,3 +1,6 @@
+/* the Idea Island is out for now (Sisi, 15 Dec 2026: "idea island bitte komplett raus erstmal"): every way there is hidden,
+   its code and everyone's things on it stay, so it can come back by setting this to false */
+const ISLE_OFF=true;
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
@@ -118,13 +121,13 @@ mapBtn.innerHTML='<svg viewBox="0 0 20 16" width="60" height="48" shape-renderin
 const MAP_ICO={garden:PX(["...gg...",".gg.gg..","..ggg...","...g....",".rrrrrr.","..rrrr..","..rrrr.."],{g:'#4f9a4a',r:'#c8795a'}),
   island:PX(["..gggg..",".g.gg.g.","...t....","...t....",".yyyyy..","bbbbbbbb","bbbbbbbb"],{g:'#4f9a4a',t:'#8a5a36',y:'#e8cf8a',b:'#4fb3e8'})};
 const mapMenu=document.createElement('div');mapMenu.id='mapMenu';mapMenu.hidden=true;
-[['garden','Garden'],['island','Idea Island']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
+[['garden','Garden'],['island','Idea Island']].filter(([k])=>!(k==='island'&&ISLE_OFF)).forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges">'+MAP_ICO[k]+'</svg>';b.append(l);b.onclick=()=>{try{Sfx.paper(0);}catch(_){}mapMenu.hidden=true;goScene(k);};mapMenu.appendChild(b);});
 document.body.appendChild(mapMenu);document.body.appendChild(mapBtn);
 mapBtn.onclick=e=>{e.stopPropagation();mapMenu.hidden=true;openWorldMap();}; // the drawn world map (07-worldmap.js)
 document.addEventListener('pointerdown',e=>{if(!mapMenu.hidden&&!mapMenu.contains(e.target)&&e.target!==mapBtn&&!mapBtn.contains(e.target))mapMenu.hidden=true;});
 window.__scene=k=>goScene(k);window.__sceneNow=()=>scene; // used by the automated checks
 window.__room=(x,y)=>[(RX+x)*S,(RY+y)*S]; // automated checks: a spot in the cottage on the screen (the cottage has its own scale)
-function goScene(k){if(voy){voy=null;document.body.classList.remove('voyaging');}
+function goScene(k){if(k==='island'&&ISLE_OFF)return;if(voy){voy=null;document.body.classList.remove('voyaging');}
   if(k==='map'){openMap();return;}
   if(k==='groups'){openGroups();return;}
   if(k==='forest'){if(!started||scene==='house'&&hroom===4)return;   // the forest, also from the map

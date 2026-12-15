@@ -17,7 +17,7 @@ const WM_PLACES=[
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Puck',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
-].filter(p=>!(SOLO&&p.k==='cafe'));   // portal build: Ida talks through the AI server, which needs an account
+].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
 let wmShore=[];
@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&wmM.classList.contains('show
 // the land: a wobbly oval, not a perfect one
 function wmLand(x,y,f){const dx=x-92,dy=y-80,a=Math.atan2(dy/58,dx/86),m=1+.07*Math.sin(3*a+.4)+.05*Math.sin(5*a+1.3)+.03*Math.sin(9*a+2)+.02*Math.sin(13*a);
   const u=dx/(86*f*m),v=dy/(58*f*m);return u*u+v*v<1;}
-function wmIsle(x,y,f){const dx=x-210,dy=y-58,a=Math.atan2(dy/16,dx/23),m=1+.08*Math.sin(3*a+1)+.05*Math.sin(5*a);const u=dx/(23*f*m),v=dy/(16*f*m);return u*u+v*v<1;}
+function wmIsle(x,y,f){if(ISLE_OFF)return false;const dx=x-210,dy=y-58,a=Math.atan2(dy/16,dx/23),m=1+.08*Math.sin(3*a+1)+.05*Math.sin(5*a);const u=dx/(23*f*m),v=dy/(16*f*m);return u*u+v*v<1;}
 // distance from a point to the line between two points, and whether a spot is in or right next to the river or lake
 function wmSegD(x,y,[x0,y0],[x1,y1]){const dx=x1-x0,dy=y1-y0,k=clamp(((x-x0)*dx+(y-y0)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(x-x0-dx*k,y-y0-dy*k);}
 function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L.ry+m))**2<1)return true;
@@ -148,12 +148,12 @@ function wmFrame(){
     {const f=Math.floor(t*4)%2;R(86,81,1,1,'#e8f8ff');R(85-f,82+f,1,1,'#bfe6f6');R(87+f,82+f,1,1,'#bfe6f6');}
     if(Math.floor(t*1.5)%3===0)R(WM_LAKE.x+2,WM_LAKE.y-1,2,1,'#e8f8ff');
     // the boat route, dashes walking towards the island
-    for(let k=0;k<1;k+=.07){const p=(k+t*.08)%1,x=Math.round(186+(201-186)*p),y=Math.round(97+(70-97)*p-Math.sin(p*Math.PI)*6);if(Math.floor(p*14)%2===0)R(x,y,1,1,'#fffdf7');}
+    if(!ISLE_OFF)for(let k=0;k<1;k+=.07){const p=(k+t*.08)%1,x=Math.round(186+(201-186)*p),y=Math.round(97+(70-97)*p-Math.sin(p*Math.PI)*6);if(Math.floor(p*14)%2===0)R(x,y,1,1,'#fffdf7');}
     // the boat at the jetty bobs
     const b=Math.round(Math.sin(t*2.2));R(185,100+b,7,2,'#7a4a2a');R(186,102+b,5,1,'#5a3420');R(188,94+b,1,6,'#5a3420');R(189,95+b,3,4,'#fffdf7');
     // the lighthouse and the island's palm
-    R(216,44,4,11,'#fffdf7');R(216,47,4,2,'#e8506c');R(216,51,4,2,'#e8506c');R(215,42,6,2,'#3a2f38');R(217,40,2,2,'#e8506c');
-    R(203,56,1,6,'#8a5a36');R(200,54,7,2,'#3f9a44');R(202,53,3,1,'#5fbf4f');
+    if(!ISLE_OFF){R(216,44,4,11,'#fffdf7');R(216,47,4,2,'#e8506c');R(216,51,4,2,'#e8506c');R(215,42,6,2,'#3a2f38');R(217,40,2,2,'#e8506c');
+    R(203,56,1,6,'#8a5a36');R(200,54,7,2,'#3f9a44');R(202,53,3,1,'#5fbf4f');}
     // smoke from the cottage chimney
     for(let i=0;i<3;i++){const k=((t*.35+i/3)%1);X.globalAlpha=.7*(1-k);R(Math.round(72+k*4),Math.round(64-k*10),2,2,'#f2f2f6');}X.globalAlpha=1;
     // gulls over the sea by day
@@ -172,10 +172,10 @@ function wmFrame(){
     R(31,103,24,1,'#ff4fa8');R(39,108,8,1,'#ff4fa8');R(41,110,4,1,'#4fd8ff');
     const cw=['#4fd8ff','#9b6bff','#ff4fa8','#ffd84a'];R(33,108,4,3,cw[(k>>3)%4]);R(49,108,4,3,cw[((k>>3)+2)%4]);X.restore();
     R(29,111,1,1,'#ffd84a');R(56,111,1,1,'#ffd84a');
-    if(blink){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
+    if(blink&&!ISLE_OFF){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
     if(n>.02){X.globalAlpha=n;R(70,75,3,3,'#ffd27a');R(189,93+b,1,1,'#ffd84a');X.globalAlpha=1;
       wmGlow(71,76,5,'#ffb347',.3*n);wmGlow(42+WM_AX,98+WM_AY,10,'#ff4fa8',.28*n);wmGlow(43+WM_AX,111+WM_AY,6,'#4fd8ff',.22*n);wmGlow(29+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);wmGlow(56+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);
-      wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);
+      if(!ISLE_OFF)wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);
       X.globalAlpha=n;R(125,72,3,2,'#ffd27a');R(131,72,3,3,'#ffd27a');R(137,72,7,2,'#ffd27a');X.globalAlpha=1;wmGlow(134,73,9,'#ffb347',.26*n);   // Café Ida lit upwmGlow(189,93+b,3,'#ffd84a',.3*n);
       // fireflies over the meadows
       WM_FLIES.forEach(([fx,fy],i)=>{if(Math.sin(t*1.3+i*2.1)<.2)return;const x=Math.round(fx+Math.sin(t*.5+i)*3),y=Math.round(fy+Math.cos(t*.4+i*1.7)*2);X.globalAlpha=n;R(x,y,1,1,'#eaff8a');X.globalAlpha=1;});}

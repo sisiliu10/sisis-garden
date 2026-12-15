@@ -116,22 +116,11 @@ def map_and_island(pw, chk, device):
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
         chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and " ".join(lv.inner_text().split()) == ("1" if c.mobile else "1 online") and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
         chk("tapping the chip opens the Map", c.open_map_via_chip())
-        isl = c.btn("Idea Island", exact=False)
-        chk("map shows community island 'Idea Island'", seen(isl))
-        bb = first_seen(isl).bounding_box()
-        others = [b for b in pg.get_by_role("button").all() if b.evaluate(JS_SEEN) and b.bounding_box()
-                  and b.bounding_box()["width"] * b.bounding_box()["height"] < bb["width"] * bb["height"]
-                  and b.bounding_box()["width"] > 40]
-        chk("map shows smaller garden islands", len(others) >= 1, f"{[o.inner_text()[:10] for o in others]}")
+        # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
+        chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
         chk("own garden island labelled 'Your island' on map", seen(pg.get_by_role("button", name=re.compile(r"^Your island\b"))))
-        c.press(isl)
-        # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
-        wait_seen(pg, pg.get_by_text("Idea Island", exact=True), 8000); pg.wait_for_timeout(300)
-        # the title card shows the name for 2.9 s only; on a busy test machine it can be gone before we look, so the
-        # island's own HUD (shown while you are there) counts too
-        there = seen(pg.get_by_text("Idea Island", exact=True)) or pg.evaluate(
-            "()=>document.getElementById('tcardT').textContent==='Idea Island'&&!document.getElementById('isleHud').hidden")
-        chk("tapping community island goes there", there, "no title and no island HUD")
+        others = [b for b in pg.locator(".isl").all() if b.evaluate(JS_SEEN)]
+        chk("map shows the gardens' islands", len(others) >= 2, str(len(others)))
     finally:
         c.close()
 
@@ -215,12 +204,8 @@ def menu_and_cottage(pw, chk, device):
     try:
         c.enter()
         c.menu()
-        names = ["Garden", "Idea Island"]
-        chk("map lists Garden and Idea Island", all(seen(c.btn(n, exact=False)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")),
-            str([n for n in names if not seen(c.btn(n))]))
-        c.press(c.btn("Idea Island", exact=False)); pg.wait_for_timeout(2000)
-        chk("map: Idea Island goes to the island", seen(pg.get_by_text("Idea Island", exact=True)))
-        c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
+        chk("map lists Garden, no Idea Island", seen(c.btn("Garden", exact=False)) and not seen(c.btn("Idea Island", exact=False)) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")))
+        c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
         chk("map: Garden goes back to a garden", pg.evaluate("()=>window.__sceneNow&&window.__sceneNow()") == 'garden')   # the view may open on the farm, below the title
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
@@ -1460,7 +1445,6 @@ def music(pw, chk, device):
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
         go("Arcade"); chk("the arcade plays its chiptune", tune("arcade"), str(M()))
-        go("Idea Island"); chk("the island has the seaside tune", tune("sea"), str(M()))
         go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
         c.point(*room(204, 111))
@@ -1704,8 +1688,7 @@ JOURNEYS = [
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),
     ("P map+island", map_and_island, PHONE),
-    ("D island", island_contribute, DESKTOP),
-    ("P island", island_contribute, PHONE),
+    # ("D island", island_contribute, DESKTOP), the Idea Island is out for now (Sisi, 15 Dec 2026)
     ("D menu+cottage+c4", menu_and_cottage, DESKTOP),
     ("P menu+cottage+c4", menu_and_cottage, PHONE),
     ("D weather", weather, DESKTOP),

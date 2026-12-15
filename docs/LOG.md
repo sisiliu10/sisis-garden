@@ -70,6 +70,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 11:20: Farm ohne Bäume (live, Sisi: "Keine Tannen keine Bäume gar nix")
 - Um die Farm stehen keine runden Bäume, Büsche oder Tannen mehr (`FARM_TREES='none'` in `10-veg.js`; 'round' und 'fir' bleiben als Schalter). Der Tannenrand rechts (Garten) bleibt vorerst. Die "sign in"-Tests schlagen auch auf main fehl.
 
+## 15 Dec 2026, 13:50: Idea Island raus (live, Sisi: "komplett raus erstmal")
+- Weg von Insel-Karte und Weltkarte (samt Leuchtturm und Bootsroute), aus goScene und Einladungen; `ISLE_OFF` in 03-cottage.js. Code und Daten bleiben. Insel-Karte jetzt ein Raster (Handy 2, Computer 3 Spalten).
+
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (Entwurf, Branch claude/project-thread-fzx7f7)
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (live, Sisi: "Live")
 - Sisi: "jeder gestaltet seine Spaces, bekommt Likes und Aufrufe", "Map individualisieren, jeder ein Home", dann Community. Konzept abgenickt ("Mach").
