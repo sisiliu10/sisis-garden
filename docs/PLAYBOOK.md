@@ -1,8 +1,6 @@
 # Playbook: the team's own lessons
 
-The daily session writes this for its future selves and rewrite it after every session: add what you learned,
-sharpen what was vague, delete what turned out wrong. Short and practical, under about 150 lines.
-Seeded on 4 Dec 2026 from Sisi's feedback so far.
+The daily session's lessons for its future selves: add, sharpen, delete what turned out wrong. Under about 150 lines.
 
 ## What Sisi likes (design)
 - Hard pixels, whole-pixel scaling, sharp text. She tried smoothing filters and finer half pixels: "destroys the look".
@@ -20,18 +18,13 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   crescent top left that grows with the size, plus small bumps so nothing is a perfect circle; paths have ragged edges
   and fade out instead of ending in a blob; HUD bits are paper chips with an ink outline and a hard shadow, like the
   coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
-- Poses: arms framing the head read as bunny ears or a hood; an arm drawn through a profile head reads as a pole.
-  One clear gesture (one hand up, the other out) reads best at this size.
+- Poses: one clear gesture (one hand up, the other out); arms framing the head read as bunny ears.
 - Leave a pixel or two of empty room round every sprite (ears, tips): what touches the canvas edge gets no outline and looks cut off.
 - Motion: arcs, not jumps between two pictures. A hop is a parabola with a pause on the ground, and the animal moves on only while in the air.
 - HUD and labels belong in the DOM chip style (game font, ink, paper, hard shadow), not as tiny canvas digits.
   Same label style everywhere on a page (small caps label above the value), no emoji in the pixel UI.
-- Snow lying on grass must look flat: a thin shaded rim at the bottom only and a small highlight. An all-round shadow
-  plus a big highlight turns drifts into cotton balls. Fewer drifts in mixed sizes (a few big, many small) beat an even
-  scatter of same-sized ones.
-- Snow on round crowns goes only along the top edge of the whole crown. Caps on every leaf clump read as white dashes all
-  over the tree (9 Dec, Bob cut it before Vera saw it). Firs: a line on top of every tier, the tips stay green. Snow stays
-  inside the ink outline, never on top of it.
+- Snow lies flat (thin shaded rim at the bottom, small highlight; mixed sizes, not an even scatter). On crowns only along
+  the top edge of the whole crown; firs a line on every tier; always inside the ink outline.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
 
 ## Taste (checklist: every point must hold, or it doesn't ship; checked on phone and desktop screenshots before shipping)
@@ -74,7 +67,6 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
-- Shoot phones at device pixel ratio 3 (a real iPhone; `test/shots.py` does): at 1 rooms look like postage stamps.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
@@ -87,6 +79,10 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   also stop the thing's particles: grep the object's position (`FOUNT.`) for spawns in `13-loop.js`. A winter
   version should also play differently where it can (the frozen pool glides), not only look different.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
+- When a place moves (the farm went below the garden, 14 Dec), grep every tip and line that names where things are
+  (`by the cottage`, `behind the hedge`): on 15 Dec the first round still sent new players to "the farm by the cottage"
+  with an arrow pointing down. `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
+- Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none on 15 Dec).
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
 - Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
@@ -94,7 +90,8 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   place's December fix is a safe pick), and leave "next" items she agreed in her session to her.
 - Players' signals come first (see `docs/CRAZYGAMES.md`). Every session `curl -s` the `play?stats=1` URL (the web-fetch
   agent hangs unattended): the step where most new players stop is today's best candidate. Numbers and the biggest drop
-  go into "Heute"; if the fetch fails, write "not read".
+  go into "Heute"; if the fetch fails, write "not read". Its `steps` list is what is deployed: on 15 Dec it still lacked
+  `sow`, `harvest`, `deliver` (the repo has them), so the live function is older than `functions/play`.
   Read `days` (steps), `votes` and `places` (entries per place). The steps start only after the email code (14 Dec: the
   counter itself works, checked with a new `?u=` id on `test/serve.py` and `window.__fn`): an empty `days` while `places`
   fill means nobody new got past the sign-in card. Don't re-check the counter; the sign-in steps are Sisi's question.
@@ -125,24 +122,23 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   as journeys that use the same account.
 - When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
   few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
-- Checking falling snow where other things move (a stream, residents): count pixels that turn white or stop being white
-  (`moving_white`) in a cloud-free patch of sky, averaged over frame pairs; the floor must fit the smallest screen.
+- Falling snow among moving things: `moving_white` in a cloud-free patch of sky, averaged over frame pairs.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
   Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
   journey (default: no winter), so December doesn't change other journeys' pixel counts.
-- Another session may push while you test: fetch before pushing; on a conflict take theirs for `index.html` and
-  `version.txt`, rebuild, rerun `--quick`, then push.
+- Another session may push while you test (15 Dec: ~110 commits by 13:00): fetch right before pushing, `git rebase
+  origin/main`, take `origin/main`'s `index.html` and `version.txt`, rebuild, rerun `--quick`, then push. A fresh clone
+  can be shallow and detached ("unrelated histories"): `git fetch --deepen=200 origin main`, `git checkout -B main origin/main`.
+- The cloud box has 2 CPUs: run `shots.py` and the suite one after the other, never together.
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
   that shows up there twice is flaky and needs a cause.
-- If a test fails twice for the same reason, find the cause instead of rerunning. Under 3 workers a tap with a fixed
-  wait after it is the usual cause: wait until the next thing is seen (`wait_seen`) and tap again if it isn't.
+- Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
 - `python3 test/gate_shots.py <dir> [url]` shoots the signed-out sign-in page at 390, 1280, 1460 and 1920 wide (own build via
   `test/serve.py`, or the live page for "before").
-- The canvas is `HD` x the game pixels (7 Dec): a `toDataURL` copy has 2 x 2 image pixels per game pixel; scale it
-  down (NEAREST) before using it as a one-pixel-per-game-pixel still.
+- A `toDataURL` copy has `HD` x `HD` image pixels per game pixel: scale it down (NEAREST) for a 1:1 still.
 - Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
   small figure in front of a bush must be tapped before the bush (`forestPointer` order), or players miss it too.
-- Tests that count coins exactly: call `__noGroundCoins()` first (a walk can pick up a lawn coin).
+- Count coins exactly only after `__noGroundCoins()` (a walk picks up lawn coins).
 - `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
@@ -151,7 +147,5 @@ Seeded on 4 Dec 2026 from Sisi's feedback so far.
   bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
   `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
-- Small props are hard to judge in a full shot: look at a 3x NEAREST crop (`_zoom.png`) next to the full shots.
-- A view through a window (14 Dec): white snow next to the white frame reads as a thick frame (use the grey-white
-  `#cfd6da` with a light top line), sprites must sit clear of the crossbars, and check the night shot too (the ground went
-  black): `cottage-night` in `EXTRA` pins the hour with `garden-hour`. Three rounds, all caught by the 3x crop.
+- Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot.
+- A view through a window: snow `#cfd6da` (white reads as frame), sprites clear of the crossbars, check `cottage-night` too.
