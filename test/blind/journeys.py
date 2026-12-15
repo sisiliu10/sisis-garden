@@ -2896,6 +2896,8 @@ def catalogue(pw, chk, device):
         chk("Buy buys it: 60 coins, 1 of 3, the same page stays open", coins() == n0 - 60 and on().locator(".shi", has_text="Bench").locator(".shc").inner_text().strip() == "1 of 3", f"{n0} -> {coins()}")
         pv = on().locator(".shi", has_text="Lanterns").locator(".shb")
         chk("too little left: the price is greyed", "poor" in (pv.get_attribute("class") or ""))
+        c.press(pg.locator(".cattab[data-k=home]")); pg.wait_for_timeout(300)
+        chk("two books (Sisi, 15 Dec 2026): the Home tab opens the Home Catalogue with Cottage and Outfit", "Home Catalogue" in on().first.inner_text() and "Cottage" in on().first.inner_text() and "Pond" not in on().first.inner_text())
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         chk("Escape closes the catalogue", pg.locator("#shopM.show").count() == 0)
     finally:
