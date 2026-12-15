@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2509],["03-forest.js",2649],["03-cafe.js",3379],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7897],["07-thought.js",8107],["07-thought2.js",8626],["07-voyage.js",8975],["07-group.js",9021],["08-garden.js",9196],["08-friendbook.js",9848],["08-ideas.js",10122],["09-cuelume.js",10211],["09-sound.js",12263],["10-play.js",12511],["10-fish.js",13035],["10-dogsheet.js",13440],["10-shiba.js",13442],["10-coins.js",13501],["10-potion.js",14353],["10-car.js",14625],["10-toys.js",14765],["10-zoo.js",14944],["10-whimsy.js",15366],["10-veg.js",15715],["10-gift.js",16600],["10-hearts.js",16660],["10-letter.js",16692],["10-travel.js",16764],["10-flora.js",16849],["10-lawn.js",17001],["10-alpaca.js",17148],["03-barn.js",17479],["10-folk.js",17693],["10-town.js",17734],["10-serve.js",17844],["10-house.js",18121],["10-cave.js",18437],["10-arcade.js",18635],["10-crush.js",18856],["10-twofold.js",19060],["10-claw.js",19376],["10-booth.js",19561],["10-coop.js",19708],["10-egg.js",20149],["11-sfx.js",20261],["12-compost-chat.js",20550],["12-safety.js",20712],["12-pinboard.js",20806],["12-records.js",20885],["12-polish.js",20929],["12-likes.js",21117],["12-levels.js",21240],["12-juice.js",21365],["12-portal.js",21556],["12-first.js",21645],["13-loop.js",21764]],"gl":3,"b":24990};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4838],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7898],["07-thought.js",8108],["07-thought2.js",8627],["07-voyage.js",8976],["07-group.js",9022],["08-garden.js",9197],["08-friendbook.js",9849],["08-ideas.js",10123],["09-cuelume.js",10212],["09-sound.js",12264],["10-play.js",12512],["10-fish.js",13036],["10-dogsheet.js",13441],["10-shiba.js",13443],["10-coins.js",13502],["10-potion.js",14352],["10-car.js",14624],["10-toys.js",14764],["10-zoo.js",14943],["10-whimsy.js",15365],["10-veg.js",15714],["10-gift.js",16599],["10-hearts.js",16659],["10-letter.js",16691],["10-travel.js",16763],["10-flora.js",16848],["10-lawn.js",17000],["10-alpaca.js",17147],["03-barn.js",17478],["10-folk.js",17692],["10-town.js",17733],["10-serve.js",17843],["10-house.js",18120],["10-cave.js",18436],["10-arcade.js",18634],["10-crush.js",18855],["10-twofold.js",19059],["10-claw.js",19375],["10-booth.js",19560],["10-coop.js",19707],["10-egg.js",20148],["11-sfx.js",20260],["12-compost-chat.js",20549],["12-safety.js",20711],["12-pinboard.js",20805],["12-records.js",20884],["12-polish.js",20928],["12-likes.js",21116],["12-levels.js",21239],["12-juice.js",21364],["12-portal.js",21555],["12-first.js",21644],["13-loop.js",21763]],"gl":3,"b":24992};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797344341',
+      release: 'garden@1797345090',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797344341'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797345090'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -96,6 +96,9 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+  html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* Sisi, 15 Dec 2026: holding a thing selected the whole screen on the iPhone */
+  input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+  #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
@@ -2961,6 +2964,7 @@ function realDpr(){const d=devicePixelRatio||1;if(!IOS_DEV||!screen.width||inner
     const near=IOS_ZOOMS.find(q=>Math.abs(z-q)<.015);if(near)iosZ=near;else if(Math.abs(z-1)<.03)iosZ=1;}
   return d*iosZ;}
 const cvs=document.getElementById('c'), g=cvs.getContext('2d');
+cvs.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault();});   /* no selecting or callout when you hold a thing (Sisi, 15 Dec 2026) */
 // HD (Sisi, 7 Dec 2026: keep the pixel look, but sharper): the canvas holds HD x HD fine pixels per game pixel. All
 // coordinates stay game pixels (g carries a base scale of HD), so old art looks exactly as before; art redrawn on the
 // fine grid uses half steps (R(x+.5,y,.5,.5,c)). One place switches as a whole, never two pixel sizes in one picture.
@@ -16824,9 +16828,9 @@ function hfBlocked(x,y){return HF_MOVE.some(id=>{if(!hereOwns(id))return false;r
    the floor, green where it lands; where it can't stand, a red one under your finger and the green one shows where it slides to */
 function dashRect(x0,y0,x1,y1,c){for(let x=x0;x<=x1;x++)if(((x-x0)>>1)%2===0){R(x,y0,1,1,c);R(x,y1,1,1,c);}for(let y=y0;y<=y1;y++)if(((y-y0)>>1)%2===0){R(x0,y,1,1,c);R(x1,y,1,1,c);}}
 function dashEll(cx,cy,rx,ry,c){const n=Math.round((rx+ry)*2.2);for(let k=0;k<n;k++)if(k%3!==2){const a=k/n*Math.PI*2;R(Math.round(cx+Math.cos(a)*rx),Math.round(cy+Math.sin(a)*ry),1,1,c);}}
-function footMark(id,p,ok){const c=ok?'#2f7a3a':'#e8506c',l=ok?'#7dc46c':'#e8506c';
+function footMark(id,p,ok){if(!ok)return;   /* calm (Sisi, 15 Dec 2026): only where it lands, no red */const c=ok?'#2f7a3a':'#e8506c',l=ok?'#7dc46c':'#e8506c';
   if(id==='rug'){g.globalAlpha=.4;ell(p[0],p[1],36,12,l);g.globalAlpha=1;dashEll(p[0],p[1],36,12,c);return;}
-  hfFeet(id,p,true).forEach(([x0,y1,x1,y2])=>{const y0=y1-3;g.globalAlpha=.4;R(x0+1,y0+1,x1-x0-1,y2-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y2,c);});}
+  hfFeet(id,p,true).forEach(([x0,y1,x1,y2])=>{const y0=y1-3;g.globalAlpha=.25;R(x0+1,y0+1,x1-x0-1,y2-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y2,c);});}
 function hfMarks(){const d=hfDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];
   const p=d.id==='rug'?[d.x,d.y]:hfNear(d.id,d.x,d.y),L=[];
   if(!p||p[0]!==d.x||p[1]!==d.y)L.push({y:d.id==='rug'?-60:997,d:()=>footMark(d.id,[d.x,d.y],false)});
@@ -16949,8 +16953,7 @@ cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)
 cvs.addEventListener('pointercancel',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);bigDrag=null;binShow(false);});
 function bigMarks(){const d=bigDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];const b=bigBase[d.id],f=BIG_FOOT[d.id],L=[];
   const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#e8506c',l=ok?'#7dc46c':'#e8506c',x0=b[0]+dx+f[0],y0=b[1]+dy+f[1]-2,x1=b[0]+dx+f[2],y1=b[1]+dy+f[3];
-    g.globalAlpha=.4;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
-  if(!d.land||d.land[0]!==d.dx||d.land[1]!==d.dy)L.push({y:9997,d:()=>mark(d.dx,d.dy,false)});
+    g.globalAlpha=.25;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
   if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
 window.__big={at:id=>bigOff(id).slice(),anchor:id=>bigAnchor(id).slice(),screen:id=>{const a=bigAnchor(id),f=BIG_FOOT[id];return window.__garden(a[0]+(f[0]+f[2])/2,a[1]-6);},free:(id,dx,dy)=>bigFree(id,dx,dy)};
 /* ---------- vegetable beds you drag (Sisi, 15 Dec 2026: "Will Beete auch verschieben können") ----------
@@ -17000,8 +17003,7 @@ cvs.addEventListener('pointerup',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)r
 cvs.addEventListener('pointercancel',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);vbDrag=null;});
 function vbMarks(){const d=vbDrag,b=vbBase[d.k],L=[];
   const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#e8506c',l=ok?'#7dc46c':'#e8506c',x0=b[0]+dx-1,y0=b[1]+dy-1,x1=x0+VBW+2,y1=y0+VBH+3;
-    g.globalAlpha=.3;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
-  if(!d.land||d.land[0]!==d.dx||d.land[1]!==d.dy)L.push({y:9997,d:()=>mark(d.dx,d.dy,false)});
+    g.globalAlpha=.25;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
   if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
 window.__vb={at:k=>vbOff(k).slice(),rect:k=>{const b=VBEDS[k];return [b.x0,b.y0,b.x1,b.y1];},free:(k,dx,dy)=>vbFree(k,dx,dy),
   screen:k=>{const b=VBEDS[k];return window.__garden((b.x0+b.x1)/2,(b.y0+b.y1)/2);},hold:VB_HOLD};
@@ -24985,7 +24987,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797344341"></script>
+<script src="config.js?v=1797345090"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25153,7 +25155,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 15:19';
+  const BUILD = '15.12. 15:31';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26159,7 +26161,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:31';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

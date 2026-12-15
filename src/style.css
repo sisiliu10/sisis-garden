@@ -7,6 +7,9 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+  html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* Sisi, 15 Dec 2026: holding a thing selected the whole screen on the iPhone */
+  input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+  #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
