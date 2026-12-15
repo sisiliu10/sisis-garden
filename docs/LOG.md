@@ -8,6 +8,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
 - Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
 - The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
+## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
+- Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
+- Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
+
+## 15 Dec 2026, 13:55: Serve simpler (live)
+- Sisi: "etwas simpler, weniger Muster/Farben, Pastell gut, Gläser eher Marmeladenglas, gerade". Gerade Marmeladengläser mit rosa Schraubdeckel (alle gleich), keine Etiketten/Stofftücher; keine Herzchentapete, Regal nur weiße Tassen, Theke ohne Punkte, Tassenstapel weiß, Eimer ohne Herz.
+
+## 15 Dec 2026, 13:45: Scheune raus (live)
+- Sisi: "Scheune erstmal komplett raus". `BARN_ON=false` in `03-barn.js`: keine rote Scheune und kein Wegstück dorthin auf dem Hof, kein Scheunenraum, alle Werkzeuge ohne Wirkung (Sichel, Rechen, Gießkanne, Schaufel/Grabstelle, Schere, Hacke, Schubkarre/"Sell vegetables", Kettensäge/Brennholz). Code und gekaufte Werkzeuge im Coins-Row bleiben, nichts gelöscht.
+- Journey "barn tools" auskommentiert, "house more" überspringt den Werkzeug-Teil. `--quick` ALL PASS, "house more" PASS.
+- Offen (an Sisi gefragt): Brennholz kam nur aus der Kettensäge. Bank, Ofen, Teetablett, Baumhaus und Villa brauchen Holz und sind ohne neue Holzquelle nicht mehr kaufbar.
 
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).

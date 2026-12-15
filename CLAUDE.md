@@ -122,9 +122,12 @@ login: Supabase. Email: Resend.
   Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
   number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
-- Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`, Sisi's pick B), no
+- Farm (below the garden): ONE house in the garden, the cottage; no barn for now (see below), no
   door into the cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).
-- Barn inside (`03-barn.js`, hroom 6, asked for by Sisi 14 Dec 2026): a shadow board of tools you buy (SHOP group 'Tools',
+- Barn: OFF since 15 Dec 2026 (Sisi: "Scheune erstmal komplett raus"): `BARN_ON=false` in `03-barn.js` hides the red barn
+  (`farmBarn`) and its path stub, the room, every tool effect, the dig spot, "Sell vegetables" and the chainsaw's firewood.
+  Code and bought tools stay; journey "barn tools" is commented out. Don't bring it back without Sisi. What it was:
+  Barn inside (`03-barn.js`, hroom 6, asked for by Sisi 14 Dec 2026): a shadow board of tools you buy (SHOP group 'Tools',
   in the coins row `own`; not in the shop list), each one helps: sickle 30 whole bed, rake 45 all wild patches, can 60 all
   plants, shovel 80 a daily dig spot (`dug`), shears 100 5 berries, hoe 150 15 % head start, wheelbarrow 200 "+ Add" ->
   "Sell vegetables", chainsaw 250 3 firewood a day at the block (`cut`, VEG 'wood'). Visitors only look. Journey "barn tools".
@@ -247,6 +250,9 @@ login: Supabase. Email: Resend.
   Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
   A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
   parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
+  (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
+  on the device). Old v/w letters stay stored, hidden.
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).

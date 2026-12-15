@@ -844,35 +844,13 @@ def visitors(pw, chk, device):
         chk("a hedgehog turns up and goes into the album", counted, str(Z()["a"]))
         sp = pg.evaluate("()=>window.__zooSpot('hedgehog')")
         if sp: c.point(*sp); pg.wait_for_timeout(300)
-        # time passes: while you are away animals come by, a note with coins lands in the mailbox
+        # time passes: animals come by while you are away, but they write no letters any more (Sisi, 15 Dec 2026: "zu viele Briefe")
         n = pg.evaluate("()=>{window.__zooForce=null;return window.__zooBack(48)}")
-        chk("after two days away there is new mail", n >= 1, str(n))
+        chk("after two days away: no animal letters", all(m["k"] == "h" for m in Z()["m"]), str(Z()["m"])[:200])
         c.point(*pg.evaluate("()=>window.__mailSpot()"))
         opened = wait_seen(pg, pg.locator("#mailM .mlt").first, 4000)
-        chk("tap the mailbox: your letters", opened)
+        chk("tap the mailbox: only the welcome letter", opened and pg.locator("#mailM .mlt").count() == 1)
         if not opened: return
-        note = pg.locator("#mailM .mlt", has_text=re.compile(r"came by"))
-        chk("a note says who came by", seen(note.first))
-        c.press(note.first); pg.wait_for_timeout(300)
-        rows = pg.locator("#mailM .mvr").count()
-        chk("the note lists the visitors, one row each", rows >= 1, str(rows))
-        gift = pg.locator("#mailM .mgift")
-        before = int(pg.locator("#coinN").inner_text() or 0)
-        got = seen(gift) and re.search(r"Take (\d+) coins", gift.inner_text())
-        chk("they left coins", bool(got), gift.inner_text() if seen(gift) else "")
-        if got:
-            c.press(gift)
-            # read the button right away: the phone and desktop runs share this account, and the other run's sync can
-            # redraw the letter a moment later
-            gstate = [(g.inner_text(), g.is_disabled()) for g in gift.all()]
-            if gstate and "Take" in gstate[0][0]:   # the other run's sync redrew the letter under the tap: tap the new button once more
-                c.press(gift.first); gstate = [(g.inner_text(), g.is_disabled()) for g in gift.all()]
-            taken = len(gstate) == 1 and gstate[0][1] and "taken" in gstate[0][0]
-            pg.wait_for_timeout(400)
-            after = int(pg.locator("#coinN").inner_text() or 0)
-            # (other journeys play the same garden at the same time, so the counter may grow a little more)
-            # (the phone and desktop runs share one account and sync the wallet, so only "it went up" is certain here)
-            chk("take them: the coins are yours, and the button can't be used twice", after > before and taken, f"{before} -> {after} {gstate}")
         c.press(pg.get_by_role("button", name="Album"))
         cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
         chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
@@ -1603,6 +1581,9 @@ def friend_gift(pw, chk, device):
         chk("the mailbox shows it", G(pg)["cells"] == ["Pumpkin"], str(G(pg)))
         c.press(pg.locator("#giftCard .amc").first); pg.wait_for_timeout(800)
         chk("tap: it goes in the crate, and only once", pg.evaluate("()=>window.__veg_state().crate.pumpkin") == 1 and not G(pg)["pend"], str(G(pg)))
+        pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("the mailbox keeps a letter from André", seen(pg.locator("#mailM .mlt", has_text="André")))
     finally:
         c.close()
 
@@ -2872,7 +2853,8 @@ def barn_tools(pw, chk, device):
         c.close()
 
 
-JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
+# barn off since 15 Dec 2026 (BARN_ON in 03-barn.js); put this back with it
+# JOURNEYS += [("D barn tools", barn_tools, DESKTOP), ("P barn tools", barn_tools, PHONE)]
 
 
 # --- the shop as a catalogue: a paper book with a cover, pages you turn, stickers, and a card that asks before you buy -----
@@ -2967,14 +2949,15 @@ def house_more(pw, chk, device):
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(5000);window.__houseWood(60);window.__toolGive('saw')}")
-        # tool levels: the chainsaw to level 2 cuts 5 logs
-        pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
-        pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
-        chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
-        chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
-        chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
-        pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
+        if pg.evaluate("()=>window.__barnOn"):
+            # tool levels: the chainsaw to level 2 cuts 5 logs
+            pg.evaluate("()=>window.__barnEnter()"); pg.wait_for_timeout(700)
+            pg.evaluate("()=>window.__toolCard('saw')"); pg.wait_for_timeout(300)
+            c.press(pg.locator("#vegL button[data-k=saw-up]")); pg.wait_for_timeout(500)
+            chk("a tool goes to level 2 for coins and firewood", V()["coins"] == 5000 - 750 and H()["wood"] == 55, str(V()["coins"]) + " " + str(H()["wood"]))
+            chk("the level-up moment shows", seen(pg.locator("#upwow.show")))
+            chk("the level 2 chainsaw cuts 5 logs", pg.evaluate("()=>window.__sawCut()") == 60)
+            pg.evaluate("()=>window.__barnLeave()"); pg.wait_for_timeout(600)
         # the tree house
         pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(200)
