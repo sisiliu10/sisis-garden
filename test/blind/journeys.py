@@ -45,7 +45,7 @@ def visitor_read_only(pw, chk, device):
     c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/flora']={path:'gardens/%s/x/flora',data:%s};"
                               "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (SISI, SISI, json.dumps(host)))
     F = lambda: pg.evaluate("()=>window.__flora_state()")
-    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 6000)
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag.vgsay", has_text=t).count() > 0 or (pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t))), 6000)   # garden lines are kept but never shown (Sisi, 15 Dec 2026)
     try:
         c.enter()
         chk("visitor: the host's plants are there", wait_text_fn(pg, lambda: F()["n"] == 2, 8000), str(F()))
@@ -69,7 +69,7 @@ def sow_and_water(pw, chk, device):
     me = uid("sow")
     c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};" % me)
     F = lambda: pg.evaluate("()=>window.__flora_state()")
-    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 6000)
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag.vgsay", has_text=t).count() > 0 or (pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t))), 6000)   # garden lines are kept but never shown (Sisi, 15 Dec 2026)
     try:
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
@@ -1936,7 +1936,7 @@ def veg(pw, chk, device):
     V = lambda: pg.evaluate("()=>window.__veg_state()")
     spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
     vegw = lambda: pg.evaluate("()=>(window.__wpaths||[]).filter(p=>/\\/x\\/veg$/.test(p))")
-    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t)), 5000)
+    tag = lambda t: wait_text_fn(pg, lambda: pg.locator(".ptag.vgsay", has_text=t).count() > 0 or (pg.locator(".ptag", has_text=t).count() > 0 and seen(pg.locator(".ptag", has_text=t))), 5000)   # garden lines are kept but never shown (Sisi, 15 Dec 2026)
     try:
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
@@ -1978,7 +1978,7 @@ def veg(pw, chk, device):
         pg.wait_for_timeout(2800); c.point(*spot(0))
         chk("you walk over, grab it and pull (Sisi, 14 Dec 2026)", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__vgPull()") or {}).get("ph") == "pull", 6000), str(pg.evaluate("()=>window.__vgPull()")))
         chk("tapping the ripe radish puts it in the crate", wait_text_fn(pg, lambda: V()["crate"].get("radish") == 1 and V()["plots"][0] is None, 5000), str(V()))
-        chk("the harvest line is short: +1 Radish (Sisi, 15 Dec 2026: \"zu viel Text\")", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000))
+        chk("no text in the garden (Sisi, 15 Dec 2026): the harvest line +1 Radish is kept but never shown", wait_text_fn(pg, lambda: pg.locator(".vgsay", has_text="+1 Radish").count() > 0, 5000) and not pg.locator(".vgsay").is_visible())
         chk("the radish hops into the crate and the crate squashes", wait_text_fn(pg, lambda: "vgcrate" in pg.evaluate("()=>window.__sq()"), 3000), str(pg.evaluate("()=>window.__sq()")))
         c.point(*spot("crate"))
         chk("your crate shows it", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Your vegetables")) and "Radish" in pg.locator("#vegL").inner_text())
@@ -2610,7 +2610,7 @@ def garden_level(pw, chk, device):
         pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(115)}"); pg.wait_for_timeout(400)
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
         chk("a harvest lifts the garden to level 2", wait_text_fn(pg, lambda: L()["l"] == 2, 8000), str(L()))
-        chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.hidden?'':e.textContent).join('|')"), 3000))
+        chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.classList.contains('vgsay')||!e.hidden?e.textContent:'').join('|')"), 3000))
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
         chk("now peas are on the seed card", wait_text_fn(pg, lambda: pg.locator("#vegL [data-k=pea]").count() == 1 and pg.locator("#vegL .locked[data-k=pea]").count() == 0, 6000))
     finally:

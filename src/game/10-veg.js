@@ -556,8 +556,9 @@ const vegBlocked=(x,y)=>{
   }
   return (Math.abs(x-VBUSH.x)<7&&Math.abs(y-VBUSH.y+1)<3)||(Math.abs(x-VCRATE.x)<14&&Math.abs(y-VCRATE.y+1)<2);};
 const vgCrateAt=(x,y)=>Math.abs(x-VCRATE.x)<14&&y>VCRATE.y-20&&y<VCRATE.y+3;
-function vgSayAt(x,y,text){const was=vgLabel;vgLabel={i:'at',x,y,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}   // the same tag anywhere in the garden
-function vgSay(i,text){const was=vgLabel;vgLabel={i,text,until:performance.now()+2600};vgTag.textContent=text;vgTag.hidden=false;if(!was)vgTagTick();}
+/* no text in the garden (Sisi, 15 Dec 2026: "No text at all"): the line is kept, never shown, so the tests can still read it */
+function vgSayAt(x,y,text){vgTag.textContent=text;vgTag.hidden=true;}   // the same tag anywhere in the garden
+function vgSay(i,text){vgTag.textContent=text;vgTag.hidden=true;}
 function vegTap(x,y){
   if(scene!=='garden')return false;
   if(vgCrateAt(x,y)){openVegCrate();return true;}
