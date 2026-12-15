@@ -1,4 +1,5 @@
 // Camera and travel belong to the outdoor map, independently of walking.
+const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;   /* the weathervane's tip; room down to below where you stand */
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
 function outdoorArea(y){return y>600?'farm':y>333?'meadow':'garden';}
@@ -15,6 +16,8 @@ function focusArea(key){
   av.x=x;av.y=y;av.back=false;av.target=null;av.water=0;
   camXf=Math.max(0,(CW-W)/2);camR=-1;
   camY=key==='garden'?0:clamp(y+OY-H*(key==='farm'?.47:.42),0,Math.max(0,TH-H));
+  /* a tall view shows the whole farm: the barn's weathervane and the catalogue stand stay in, the empty lawn below gives way (15 Dec 2026) */
+  if(key==='farm'&&H>=FARM_TOP_NEED)camY=clamp(Math.min(camY,FARM_TOP-8+OY),0,Math.max(0,TH-H));
   if(!visiting){lastOutdoor=key;try{localStorage.setItem(travelKey(),key);}catch(e){}}   /* a visit never moves where you come home to */
 }
 function travelTo(key){
@@ -78,4 +81,5 @@ cvs.addEventListener('pointerup',e=>{
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
-window.__area=k=>focusArea(k);   /* the tests: look at farm, meadow or garden (the cottage) */
+window.__area=k=>focusArea(k);
+window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */
