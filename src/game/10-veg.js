@@ -730,8 +730,7 @@ setInterval(paintVgLv,1000);setTimeout(paintVgLv,300);
 /* the level card: the level and its bar, how to grow, and the next seed as a grey sticker */
 function openVegLevel(){const box=vgM.querySelector('#vegL'),p=vgM.querySelector('.vegp');p.classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden level';
   box.textContent='';box.className='vegl lvcard';const L=vgLvMine();
-  const hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-  hd.append(pgEl('b','','Level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);
+  box.appendChild(vgLvHead(L,null));
   lvRewardRows(box,L.l);   /* the level rewards list (12-levels.js) */
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);paintVgLv();
@@ -799,14 +798,19 @@ vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div>
 document.body.appendChild(vgM);
 const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
+/* the level head of the seed catalogue and the level card (Sisi, 15 Dec 2026: "Garden Level nicht so schön"): the gold star
+   sticker, "Level 3" big, a chunky pixel bar with notches under it and the points small under the bar; the next seed grey */
+function vgLvHead(L,nx){const hd=document.createElement('div');hd.className='vglv'+(L.b>L.a?'':' top');
+  const st=document.createElement('i');st.className='vglvst';
+  const mid=document.createElement('span');mid.className='vglvm';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.max(L.f>0?4:0,Math.round(L.f*100))+'%';bar.appendChild(fill);
+  mid.append(pgEl('b','','Level '+L.l),bar,pgEl('span','vglvn',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));hd.append(st,mid);
+  if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
+  return hd;}
 /* one tap on a seed sows the one plot you tapped (Sisi, 14 Dec 2026: no switch, no seed over your head, no "x5" tag; only one plot) */
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   const cnt=1;
-  {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
-    const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
-    box.appendChild(hd);}
+  box.appendChild(vgLvHead(vgLvBar(),vgNextSeed()));
   /* seed packets on a shelf (Sisi, 13 Dec 2026: "not a long list, whimsical, cozy"): each a little paper packet with a tear
      line on top, a window in its vegetable's colour with the picture, the name, how long it grows and what it costs */
   const pkCol=k=>{const a=VEG_ART[k],c=a?a[1]:{};return c.o||c.r||c.u||c.y||c.P||c.G||'#8fd17c';};

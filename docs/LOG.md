@@ -10,6 +10,8 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Neu: Spinach, Onion (Lv 2), Garlic, Turnip (3), Cucumber (4), Pepper, Leek (5), Broccoli (6), Cauliflower (7),
   Blueberry (8), Grapes (9), Watermelon (10). Sticker 24 x 24 aus `tools/veg_stickers.py` (nur Garden-72-Farben), kleine
   VEG_ART für Kiste/Lama. Ernte bringt ~1,4x Samenpreis wie bisher. Katalog sortiert nach Level, dann Preis.
+- Level-Kopf im Samenkatalog und auf der Level-Karte neu (Sisi: "nicht so schön"): Stern-Sticker, "Level 3", dicker
+  Pixelbalken mit Kerben, Punkte klein darüber rechts; ganz oben goldener Balken (`vgLvHead`).
 - Level 8-10 nennen jetzt auch ihre Samen beim Level-up. Shots: `test/shots.py <out> seeds-all,veg-new,crate-new`.
 ## 15 Dec 2026, 11:20: Café sanfter (live)
 - Sisi: "zu heavy", kein intensives Dunkelbraun, cuter und ruhiger. Boden helle Honig-Dielen mit weichen Fugen, Teppich rosa/mint/creme, Paneele mint statt Salbei, Regal hinter der Bar mint, Seitenwände hellgrün, Balken hell, Name rosa statt dunkelbraun umrandet, Hocker rosa.

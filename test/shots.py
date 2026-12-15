@@ -43,6 +43,8 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('seeds-mid', ["goHome()", "__firstSet&&__firstSet(9)", "travelTo('farm')", "__vgXP(500)", "__vgCoins(60)", "openVegSeeds(0)"], 1.0),   # level 4, part way
+    ('lv-card', ["goHome()", "__firstSet&&__firstSet(9)", "__vgXP(500)", "openVegLevel()"], 1.0),   # the level card
     ('seeds-all', ["goHome()", "__firstSet&&__firstSet(9)", "travelTo('farm')", "__vgXP(13000)", "__vgCoins(500)", "openVegSeeds(0)"], 1.0),   # the seed catalogue with every seed open
     ('seeds-scroll', ["goHome()", "__firstSet&&__firstSet(9)", "travelTo('farm')", "__vgXP(13000)", "__vgCoins(500)", "openVegSeeds(0)", "document.querySelector('#vegL').scrollTop=9999"], 1.0),   # its end
     ('veg-new', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const K=['spinach', 'onion', 'garlic', 'turnip', 'cucumber', 'pepper', 'leek', 'broccoli', 'cauli', 'blueberry', 'grape', 'watermelon'];const m=vgMine();m.n=3;const t=Date.now();m.p=m.p.map((q,i)=>({c:K[i%K.length],t:t-(i<12?36e5*20:6e4)}));m.b={onion:2,grape:1,watermelon:1,pepper:3};vgSave();})()", "travelTo('farm')"], 2.5),   # the new crops ripe in the beds

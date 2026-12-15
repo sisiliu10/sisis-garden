@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16393],["10-hearts.js",16451],["10-travel.js",16483],["10-flora.js",16563],["10-lawn.js",16715],["10-alpaca.js",16862],["03-barn.js",17087],["10-folk.js",17296],["10-town.js",17337],["10-serve.js",17447],["10-house.js",17679],["10-cave.js",17995],["10-arcade.js",18193],["10-crush.js",18414],["10-twofold.js",18618],["10-claw.js",18934],["10-booth.js",19119],["10-coop.js",19266],["10-egg.js",19707],["11-sfx.js",19819],["12-compost-chat.js",20108],["12-safety.js",20270],["12-pinboard.js",20364],["12-records.js",20443],["12-polish.js",20487],["12-levels.js",20675],["12-juice.js",20784],["12-portal.js",20975],["12-first.js",21064],["13-loop.js",21182]],"gl":3,"b":24321};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16436],["10-hearts.js",16494],["10-travel.js",16526],["10-flora.js",16606],["10-lawn.js",16758],["10-alpaca.js",16905],["03-barn.js",17130],["10-folk.js",17339],["10-town.js",17380],["10-serve.js",17490],["10-house.js",17722],["10-cave.js",18038],["10-arcade.js",18236],["10-crush.js",18457],["10-twofold.js",18661],["10-claw.js",18977],["10-booth.js",19162],["10-coop.js",19309],["10-egg.js",19750],["11-sfx.js",19862],["12-compost-chat.js",20151],["12-safety.js",20313],["12-pinboard.js",20407],["12-records.js",20486],["12-polish.js",20530],["12-levels.js",20718],["12-juice.js",20827],["12-portal.js",21018],["12-first.js",21107],["13-loop.js",21225]],"gl":3,"b":24371};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797327858',
+      release: 'garden@1797329803',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797327858'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797329803'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1965,10 +1965,17 @@ button.vgall:hover,button.vgall:focus-visible{background:#f2d16b;outline:none}
 .vegl.crate~.vegn{color:#4a3830}
 
 /* the garden level over the seeds (13 Dec 2026): level, a pixel bar, points to the next */
-.vglv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:2px 8px 10px;margin-bottom:4px;border-bottom:2px dotted #f6ead2;font-size:13px;color:#4a3830}
-.vglv b{font-size:15px;color:var(--ink)}
-.vglvb{height:10px;border:2px solid var(--ink);background:#fffdf7;display:block}
-.vglvb i{display:block;height:100%;background:#8fd17c;box-shadow:inset 0 -2px 0 #4f9e43}
+.vglv{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:2px 8px 12px;margin-bottom:4px;font-size:12px;color:#4a3830}
+.vglvst{display:block;width:36px;height:36px;background:var(--star) center/contain no-repeat;image-rendering:pixelated}
+.vglvm{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:6px;column-gap:8px}
+.vglvm>b{font-size:16px;line-height:16px}
+.vglvm>.vglvn{line-height:12px;text-align:right}
+.vglvm>.vglvb{grid-column:1/-1;grid-row:2}
+.vglv b{color:var(--ink)}
+.vglvb{height:12px;border:2px solid var(--ink);background:#f6ead2;display:block;box-shadow:2px 2px 0 rgba(42,36,48,.25);position:relative}
+.vglvb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(42,36,48,.18) calc(10% - 2px) 10%)}
+.vglvb i{display:block;height:100%;background:#8fd17c;box-shadow:inset 0 2px 0 #b8e0a8,inset 0 -3px 0 #4f9e43,2px 0 0 #2a2430}
+.vglv.top .vglvb i{background:#ffd23f;box-shadow:inset 0 2px 0 #f6ead2,inset 0 -3px 0 #f2a03a}
 .vegs.locked canvas{opacity:.45}
 .vegs.locked .vegt span{color:#4a3830}
 /* a tiny pixel padlock before "Lv 5": locked reads differently from "not enough coins" (Vera) */
@@ -2051,7 +2058,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .stHop{animation:stHop .36s steps(4) 1}
 
 /* how to level up (Sisi, 14 Dec 2026): a short line under the level bar; the HUD level chip; the level card */
-.vglv.hasnx{grid-template-columns:auto 1fr auto auto}
+.vglv.hasnx{grid-template-columns:auto 1fr auto}
 .vglvnx{filter:grayscale(1);opacity:.6;justify-self:end}
 #lvl.coinp{background:none;border:0;box-shadow:none;padding:2px 2px;font-size:12px;color:#ffffff;gap:5px;cursor:pointer;
   text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,2px 2px 0 rgba(42,36,48,.35)}
@@ -18102,11 +18109,25 @@ const VEG=[
   {k:'melon',n:'Melon',seed:24,ms:5*3600e3,sell:35,lv:5,bo:'#1f5a2e'},
   {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
   {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},   /* level 7 reward (Sisi, 14 Dec 2026); its sticker is in 12-levels.js */
+  /* more seeds (Sisi, 15 Dec 2026: "ganz viele die man pflanzen kann"): one or two more per level, a harvest still sells for
+     about 1.4x its seed like the others; stickers made by tools/veg_stickers.py */
+  {k:'spinach',n:'Spinach',seed:4,ms:10*60e3,sell:6,lv:2,bo:'#1f5a2e'},
+  {k:'onion',n:'Onion',seed:7,ms:40*60e3,sell:10,lv:2,bo:'#3b2a22'},
+  {k:'garlic',n:'Garlic',seed:9,ms:75*60e3,sell:13,lv:3,bo:'#3b2a22'},
+  {k:'turnip',n:'Turnip',seed:11,ms:100*60e3,sell:15,lv:3,bo:'#2f7a3a'},
+  {k:'cucumber',n:'Cucumber',seed:16,ms:3*3600e3,sell:22,lv:4,bo:'#1f5a2e'},
+  {k:'pepper',n:'Pepper',seed:20,ms:4*3600e3,sell:28,lv:5,bo:'#1f5a2e'},
+  {k:'leek',n:'Leek',seed:22,ms:4.5*3600e3,sell:31,lv:5,bo:'#2f7a3a'},
+  {k:'broccoli',n:'Broccoli',seed:28,ms:6*3600e3,sell:39,lv:6,bo:'#1f5a2e'},
+  {k:'cauli',n:'Cauliflower',seed:34,ms:7*3600e3,sell:48,lv:7,bo:'#2f7a3a'},
+  {k:'blueberry',n:'Blueberry',seed:40,ms:9*3600e3,sell:56,lv:8,bo:'#1f5a2e'},
+  {k:'grape',n:'Grapes',seed:55,ms:14*3600e3,sell:77,lv:9,bo:'#3b2a22'},
+  {k:'watermelon',n:'Watermelon',seed:70,ms:18*3600e3,sell:98,lv:10,bo:'#1f5a2e'},
   {k:'berry',n:'Berries',bush:true,sell:4},
   {k:'wool',n:'Wool',bush:true,sell:12},   /* from the alpaca, once a day when all its needs are green (10-alpaca.js): not sown */
   {k:'wood',n:'Firewood',bush:true,sell:8},   // cut with the chainsaw in the barn, 3 a day (03-barn.js): not sown   // from the berry bush, every day: not sown
 ];
-const VSEEDS=VEG.filter(v=>!v.bush);
+const VSEEDS=VEG.filter(v=>!v.bush).sort((a,b)=>(a.lv||1)-(b.lv||1)||a.seed-b.seed);   /* the catalogue by level, then price */
 const vegBy=k=>VEG.find(v=>v.k===k);
 // the ripe vegetables, drawn by Bob: each row from the top, anchored at the middle of its bottom row
 // Bob, 6 Dec 2026 (Sisi: "sharper, not so pixelated"): bigger plants with an ink outline, two per plot (one big cabbage
@@ -18131,6 +18152,19 @@ const VEG_ART={
   melon:[['.....kGk.....','...kkkGkkk...','..kgGgGgGgk..','.kgGgGgGgGgk.','kgGgGgGgGgGDk','kGgGgGgGgGgDk','kgGgGgGgGgDDk','.kGgGgGgGDDk.','..kkkkkkkkk..'],{...VEG_LEAF}],
   chili:[['....kk...','...kGk...','..kgGgk..','..krrrk..','..kRrrk..','..kRrrk..','...kRrk..','...kRrk..','..kRrk...','.krrk....','.kkk.....'],{...VEG_LEAF,R:'#e8506c',r:'#d9483b'}],
   sunflower:[['..kkkkk..','.kyYyYyk.','kyYxXxYyk','kYxXxXxYk','kyYxXxYyk','.kyYyYyk.','..kkGkk..','.kgkGkgk.','..kgGgk..','...kGk...','...kGk...'],{...VEG_LEAF,y:'#ffd23f',Y:'#f2a03a',x:'#6b4430',X:'#3b2a22'}],
+  /* twelve more seeds (Sisi 15 Dec 2026, "ganz viele die man pflanzen kann") */
+  spinach:[['..kk.kk..','.kgGkGgk.','kgGgkgGgk','kGgGkGgDk','.kGgkgDk.','..kkGkk..','...kGk...','...kkk...'],{...VEG_LEAF}],
+  onion:[['...kGk...','...kgk...','..kkgkk..','.kbLbbbk.','kbLbbbbbk','kbbbbbbck','.kbbbbck.','..kkkkk..'],{...VEG_LEAF,L:'#f6ead2',b:'#c99b5c',c:'#a06c48'}],
+  garlic:[['...kGk...','...kgk...','..kLLLk..','.kLwLwLk.','kLwLwLwLk','kLwLwLwck','.kLLLLck.','..kkkkk..'],{...VEG_LEAF,L:'#fffdf7',w:'#eef3f2',c:'#cfd6da'}],
+  turnip:[['..k...k..','.kgk.kgk.','..kGkGk..','.kuUuuuk.','kuUuuuuuk','kLwLLLLwk','.kLLLLwk.','..kkLkk..','...kkk...'],{...VEG_LEAF,u:'#b97a8c',U:'#c9a6e8',L:'#fffdf7',w:'#cfd6da'}],
+  cucumber:[['.......kk','......kGk','....kkgk.','..kkgGgk.','.kgGgGk..','kgGgGk...','kGgDk....','.kkk.....'],{...VEG_LEAF}],
+  pepper:[['...kGk...','..kgGgk..','.kyYyYyk.','kyYyyyYyk','kYyyyyyYk','kyyyyyyYk','.kyyYyYk.','..kkkkk..'],{...VEG_LEAF,y:'#ffd23f',Y:'#f2d16b'}],
+  leek:[['.k.k.k...','kgkGkgk..','.kgGgk...','..kGk....','..kgk....','..kLk....','..kLk....','..kLk....','..kkk....'],{...VEG_LEAF,L:'#fffdf7'}],
+  broccoli:[['..kkkkk..','.kGgGgGk.','kGgGDGgGk','kgGDGDGgk','.kkgggkk.','...kgk...','...kgk...','...kkk...'],{...VEG_LEAF}],
+  cauli:[['..kkkkk..','.kLwLwLk.','kLwLLLwLk','kwLwLwLwk','kgkLwLkgk','.kgGkGgk.','..kkkkk..'],{...VEG_LEAF,L:'#fffdf7',w:'#eef3f2'}],
+  blueberry:[['...kGk...','..kgkgk..','.kbbkbbk.','kbBbkbBbk','kbbbkbbbk','.kkbbbkk.','..kbBbk..','..kbbbk..','...kkk...'],{...VEG_LEAF,b:'#7a90c2',B:'#9fc4ef'}],
+  grape:[['...kGk...','..kkgGk..','.kuUkuUk.','kuuukuuuk','.kuUkuUk.','.kuukuuk.','..kuUuk..','...kuk...','...kk....'],{...VEG_LEAF,u:'#6a3aa0',U:'#c9a6e8'}],
+  watermelon:[['kkkkkkkkk','kRrrrrrrk','krrxrrxrk','.krrrrrk.','.kwkkkwk.','..kgGgk..','...kkk...'],{...VEG_LEAF,R:'#ff5fa8',r:'#e8506c',x:'#2a2430',w:'#fffdf7'}],
 };
 function vegArt(put,k,bx,by){const a=VEG_ART[k];if(!a)return;const [rows,pal]=a,h=rows.length,w=rows[0].length;
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch])put(bx-Math.floor(w/2)+x,by-h+1+y,pal[ch]);}));}
@@ -18155,7 +18189,19 @@ const VEG_STK={
   corn:[["...........aba..........","...........aba..........","..........baba..........",".........bccccb.........","........bcccccdb........","....e...bccffccb...gg...","...ehe.bcccfccdib.gjjg..","...ehe.bcffcccidb.gjg...","...ehjebcfccciddbghjg...","...ekljbcfccciiighhmg...","...ekljjcccccidihhhmg...","...eklljjcciiiihhhhmg...","...ekkljjccicidhhhmmg...","...ekkljjjiiiihhhhmmg...","...ekkkljjcicihhhhmmg...","....ekkljjiiidhhhmmg....","....ekklljjichhhhmmg....",".....ekkljjidhhhmmg.....",".....ekklhjdchhhmmg.....","......eklljddhhhmg......",".......ekljeghhmg.......",".......ekljeghhmg.......","........eehe.gjg........","..........e...g........."],{"a":"#3b2a22","b":"#8a5a36","c":"#ffd23f","d":"#dfa868","e":"#1f5a2e","f":"#f6ead2","g":"#10241a","h":"#5c9a3c","i":"#f2d16b","j":"#3c8a3a","k":"#8fd17c","l":"#b8e0a8","m":"#2f7a3a"}],
   aubergine:[[".......a................","......aba...............","......abbacc............","......cabdddc...........",".....cdddbddc...........","......cdddddc...........","......cddddddc..........","......cddddddcee........",".....effddfgggffe.......",".....eggggggghfffe......","......eggggggiiiffe.....","......ehhhhiiiiffffe....","......efhhiffffffffe....","......efffiffffffggge...",".....effffffgggggggge...",".....egggggggggggghhe...",".....egggggggggggghe....","......ehgggggggggghe....","......ehggggggghhhe.....",".......ehhhhhhhhhhe.....","........ehhhhhhhhe......",".........ehhhhhee.......","..........eeeee.........","........................"],{"a":"#3b2a22","b":"#8a5a36","c":"#1f5a2e","d":"#5c9a3c","e":"#17132e","f":"#b97a8c","g":"#6a3aa0","h":"#221a42","i":"#c9a6e8"}],
   melon:[["........................","............aa..........","...........abba.........","...........aba..........",".......cddcabaccc.......","......ceffeeefeeec......","....cceeeffeeefeeecd....","...ceefeggffgeefeeefd...","...ceefgggffeeefehhfd...","..dfeegfggeffeeefhhfid..",".cefeggfeeeffehhfhhhifc.",".cefeggfeeeffhhhfhhhifc.",".cefeeefeeeffhhhfhhhifc.",".ceefeeefehhfhhhfhhhifc.",".cefeeefhhhffhhhfhhfifc.",".cefeehfhhhffhhhffffifc.","..dfehhfhhhffhhhifffid..","...chhhfhhhffhffifffc...","...chfihhhffhffifffid...","....cdiffhfifffiffcd....","......cffiifffiffc......",".......ccddcccdcc.......","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#1f5a2e","d":"#10241a","e":"#8fd17c","f":"#3c8a3a","g":"#b8e0a8","h":"#5c9a3c","i":"#2f7a3a"}],
-  sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}]
+  sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}],
+  spinach:[["........................","........................","........................","........................","........................","...........aa...........",".......aa.abba.aa.......","......abbabcbbabba......",".....abcbdcccbbccba.....",".....acccddccbbccba.....","...eadcccddcccbccbbae...","..effdddcgddccbccbcbfe..",".efbbfddddgdgccccbbbbfe.",".efbbbdgddgdgccccbbbbfe.",".ebbbbddgdgggcbccbbbffe.","..eccccddgddgcgcbcbbfe..","..ecdcccddgdggdbcbbffe..","...eccddccgaggccbbbfe...","....eeccccggggcbffee....","......eeeecgcceeee......","..........agcf..........","...........fcf..........","...........fcf..........","...........fcf.........."],{"a":"#1f5a2e","b":"#3c8a3a","c":"#5c9a3c","d":"#8fd17c","e":"#10241a","f":"#2f7a3a","g":"#b8e0a8"}],
+  onion:[["..........a.abba........",".........acaaba.........",".........acadba.........",".........acadba.........",".........acadba.........","..........acda..........","..........efda..........","..........effe..........",".........eeffee.........","........egffffge........","......eeggggggggee......",".....eggghiiggghgfe.....",".....eggiiigggghfhe.....","....eggiihggggfhfhhe....","....eggighggfffhffhe....","....egggghgffffhffhe....","....egggghfffffhfhhe....","....egggfhfffffhhhhe....",".....egffhffffhhhhe.....",".....efhfhfffhhhhhe.....","......eehhfhhhhhee......","........ehhhhhhe........",".........eehehe.........","..........ehehe........."],{"a":"#2f7a3a","b":"#5c9a3c","c":"#84bc52","d":"#8fd17c","e":"#6b4430","f":"#c99b5c","g":"#dfa868","h":"#a06c48","i":"#f6ead2"}],
+  garlic:[["............a...........","..........aaba..........",".........acaba..........",".........acaba..........","..........acba..........","..........acba..........","..........deed..........","..........deed..........",".........dfeefd.........",".......ddfeeeefdd.......","......dfffggfffffd......",".....dfffhggffehffd.....","....dfggghgffeehffed....","...dffggfhfffeehfeehd...","...dfggffhffeeeheeehd...","...dfgfffhfeeeeheeehd...","...dfffefheeeeeheeehd...","...dffeefheeeehheehhd...","...dfeeeeheeehhhehhhd...","....deeeeheehhhhhhhd....",".....dhehhhhhhhhhhd.....","......dhhhhhhhhhhd......",".......dijjjjjjji.......",".........iiiiiii........"],{"a":"#2f7a3a","b":"#84bc52","c":"#5c9a3c","d":"#9f9ca2","e":"#eef3f2","f":"#fffdf7","g":"#ffffff","h":"#d9c4a3","i":"#6b4430","j":"#dfa868"}],
+  turnip:[["............a...........","......b....aca...bb.....",".....bdbbbaddabbbddb....",".....bdeffdddgffedb.....",".....bceefdddgfeecb.....",".....bcceedddgeeccb.....","......bccedddgeccb......",".......bccdddgccb.......",".......bccdddcccb.......",".......hiiiiiiiih.......","......hiiijjjiiiih......",".....hiijjjjiiiikkh.....",".....hiijjiiiikkklh.....","....hiijjiiiikkkkklh....","....hiiiiiiikkkkkklh....","....hiiiiikkkkkkmmno....","....hiiiimmmmmmmnnno....",".....opmmmmmmmmnnno.....",".....ommmmmmmnnnnno.....","......onnnnnnnnnno......",".......onnnnnnnno.......","........oonnnnoo........","..........onno..........","...........oo..........."],{"a":"#10241a","b":"#1f5a2e","c":"#3c8a3a","d":"#5c9a3c","e":"#b8e0a8","f":"#8fd17c","g":"#2f7a3a","h":"#221a42","i":"#c9a6e8","j":"#eba3bb","k":"#b97a8c","l":"#6a3aa0","m":"#eef3f2","n":"#d9c4a3","o":"#9f9ca2","p":"#fffdf7"}],
+  cucumber:[["........................","........................","....................aa..","...................abba.","..................cddc..","................ecfbddc.",".............eeebfffbdc.","...........eebbbfffffbc.","..........ebbbbffffaacbc","........eebbbbffgfaaaec.",".......ebbgbbfffffaae...","......ebbgbbbffffaaae...",".....ebbgbbbfgfgaaae....","....ebbggbbffffaaae.....","...ebbggbbgfffaaae......","...ebbgbbfffgfaae.......","..ebbgbbbffffaee........","..ebbbbgfgfaae..........","..ebbbbffaaee...........","...ebbfaeee.............","....eeee................","........................","........................","........................"],{"a":"#2f7a3a","b":"#5c9a3c","c":"#1f5a2e","d":"#8fd17c","e":"#10241a","f":"#3c8a3a","g":"#84bc52"}],
+  pepper:[["........................","............aaa.........","...........abbba........","...........abaa.........","...........aba..........","........cccabacc........",".......cddeebddfc.......","......cddddfbfffbc......","......ghffffbbbbhg......",".....ghhhhhhhhhhhhg.....",".....ghiihhihhjhhhg.....","....ghhihhkihhkhhjkg....","....ghiihhkhhjkhjjkg....","....ghiihhkhhjkjjjkg....","....ghhhhikhjjkjjjkg....","....ghhhhhkjjjkkjjkg....","....ghhjjhkjjjkjjjkg....","....ghhjjhkjjjkjjkkg....","....ghjjjhkjjkkjkkkg....",".....gkjjjkjjkkkkkg.....",".....gkjjjkjkkkkkkg.....","......gkkkkjkkkkkg......",".......gggkkkkggg.......","..........gggg.........."],{"a":"#10241a","b":"#3c8a3a","c":"#1f5a2e","d":"#8fd17c","e":"#b8e0a8","f":"#5c9a3c","g":"#8a5a36","h":"#ffd23f","i":"#f6ead2","j":"#f2d16b","k":"#dfa868"}],
+  leek:[[".....a....aba.....cc....","....aba..adba....ceec...","....abbaaadea..cceec....","....adfeeadeeacbbbgc....",".....affeedbecbbbbc.....",".....adffedbebbbbgc.....",".....addfbdbebbbggc.....","......adffdbebbbgc......","......addfdbebbggc......",".......adddbebggc.......","........adfbebgc........","........gddhhhbg........","........gddhhhbg........","........gddhhhbg........","........gddhhhbg........","........ijjkkkli........","........ijmkkkli........","........ijmkkkli........","........ijjkkkli........","........ijjkkkli........","........ijjkkkli........",".........ininin.........",".........nononon........","..........n.n.n........."],{"a":"#1f5a2e","b":"#5c9a3c","c":"#10241a","d":"#8fd17c","e":"#3c8a3a","f":"#b8e0a8","g":"#2f7a3a","h":"#84bc52","i":"#9f9ca2","j":"#fffdf7","k":"#eef3f2","l":"#d9c4a3","m":"#ffffff","n":"#6b4430","o":"#a06c48"}],
+  broccoli:[["........................","........................",".......aaaaaaaaaa.......","......abbbbbbbbbba......",".....abcccbdbccbbda.....",".....acbbddccbbddda.....",".....abbdddebbdddea.....","....aaddddeeddddeeaa....","...abbcedeebbedeecbba...","..abbccbdbbccbbecbbdea..","..abcbbdbbccbbdebdddea..","..abbbddbcbbdddeddddea..","..abddddbbbddddeddeeea..","...aeddebddddeeedeeea...","....aaeeaeddeeeaeeaa....","......aa.eceefe.aa......",".........ecfffe.........",".........ecfffe.........","........eccfffe.........","........eccfffbe........","........eccfffbe........","........eccfffbe........","........eccfffbe........",".........eeeeee........."],{"a":"#10241a","b":"#5c9a3c","c":"#8fd17c","d":"#3c8a3a","e":"#2f7a3a","f":"#84bc52"}],
+  cauli:[["........................","........................","........................","........................","..........aaaa..........","........aabbbbaa........",".......abbccbbbda.......",".......abccbbedea.......",".....aabbbbbddddbaa.....","....abbcbbbddddecbba....","...abbcbbebbbbeebbdea...","...abcbbbbccbbbedddea...","...abbbdbccbbddedddeaf..","..fgbddebbbedddddeeeggf.","...fgeddbbbddddeeeehff..","...fhiiebdddddeeeiihf...","...fhhiiddddeeeeiihhf...","...fhhggiieeeeiighhhf...","....fhhhgiiiiiighhhf....",".....fhhjjjiijjjhhf.....","......kjjjjjjjjjjk......",".....kijjjjigiiiiik.....",".....kiiggggggggggik....","......kkgggkkgggkkk....."],{"a":"#9f9ca2","b":"#fffdf7","c":"#ffffff","d":"#eef3f2","e":"#d9c4a3","f":"#10241a","g":"#3c8a3a","h":"#2f7a3a","i":"#5c9a3c","j":"#8fd17c","k":"#1f5a2e"}],
+  blueberry:[["........................","........................","....aaaaaa....bbbbbbb...","...acdeeeea..bcccccffb..","....afddeeeabcccccgbb...","....affcddeehcccfggb....",".....affccddhcfgggb.....","......aaffiiiiggbb......",".....jjjjiikkiijjjj.....","....jiiiiikiiilmiiij....","...jiikkikiiillmkiilj...","..jiikikiiilllllkillmj..","..jikiiliilllllmllllmj..","..jiiillillllmmmllllmj..","..jiillllmllmmmlllmmmj..","...jlllljimmmmilljmmj...","....jmmmiikkiilmmmmj....",".....jjjikiiillmjjj.....",".......jiiilllllj.......",".......jiilllllmj.......",".......jillllmmmj.......","........jmlljmmj........",".........jmmmmj.........","..........jjjj.........."],{"a":"#1f5a2e","b":"#10241a","c":"#5c9a3c","d":"#b8e0a8","e":"#8fd17c","f":"#3c8a3a","g":"#2f7a3a","h":"#8a5a36","i":"#8fa0d6","j":"#17132e","k":"#9fc4ef","l":"#7a90c2","m":"#1f3fa8"}],
+  grape:[["...............a........","............baacaaa.....","...........bdccccccaa...","...........acccceeeffa..","......gg.ggaeeeefhhaa...",".....giigiiiihiihhagg...","....gijiiijikijiiiiiig..","...gijjjjikkijjkkjjikg..","...giiiiikkliikkiiikklg.","....gkkkkkliiiiliikklg..",".....glljlljjikijiillg..",".....giiikiiikijjkklg...","......gkkklkkkiikkklg...","......glkiiiiiiiillg....",".......ggjjikjjiklg.....",".......giiikiiikklg.....","........gkkklkkklg......","........glkiiiillg......",".........ggjjikgg.......",".........giiikklg.......","..........gkkklg........","..........glkllg........","...........gggg.........","........................"],{"a":"#1f5a2e","b":"#3b2a22","c":"#8fd17c","d":"#8a5a36","e":"#b8e0a8","f":"#5c9a3c","g":"#17132e","h":"#3c8a3a","i":"#b97a8c","j":"#c9a6e8","k":"#6a3aa0","l":"#221a42"}],
+  watermelon:[["........................","........................","........................","........................","........................",".abccccccccccccccccccba.","adeffffffffffffffffffeda","addeggggggggggggggggedda","addeggghggghggghggggedda",".adeegggggggggggghgeeda.",".addeggggggggggggggedda.",".addegggghggghggggeedda.","..addeggggggggggggedda..","..adddeggggggggggeddda..","...aiddeggghggggeddia...","....adddeggggggeddda....",".....addeeeeeeeddda.....","......aiddddddddia......",".......aadiddidaa.......",".........aaaaaa.........","........................","........................","........................","........................"],{"a":"#10241a","b":"#9f9ca2","c":"#6b4430","d":"#3c8a3a","e":"#fffdf7","f":"#ff5fa8","g":"#e8506c","h":"#17132e","i":"#2f7a3a"}]
 };
 function vegSticker(k,zz){const st=VEG_STK[k];
   const [rows,pal]=st||VEG_ART[k]||[[''],{}],w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
@@ -18777,8 +18823,7 @@ setInterval(paintVgLv,1000);setTimeout(paintVgLv,300);
 /* the level card: the level and its bar, how to grow, and the next seed as a grey sticker */
 function openVegLevel(){const box=vgM.querySelector('#vegL'),p=vgM.querySelector('.vegp');p.classList.remove('wide');vgM.querySelector('#vegT').textContent='Garden level';
   box.textContent='';box.className='vegl lvcard';const L=vgLvMine();
-  const hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-  hd.append(pgEl('b','','Level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));box.appendChild(hd);
+  box.appendChild(vgLvHead(L,null));
   lvRewardRows(box,L.l);   /* the level rewards list (12-levels.js) */
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function vgGain(n,x,y){if(visiting||!n)return;const m=vgMine(),l0=vgLevel(m.x||0);m.x=(m.x||0)+Math.round(n);vgSave();const l1=vgLevel(m.x);paintVgLv();
@@ -18846,14 +18891,19 @@ vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div>
 document.body.appendChild(vgM);
 const vgClose=()=>vgM.classList.remove('show');
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
+/* the level head of the seed catalogue and the level card (Sisi, 15 Dec 2026: "Garden Level nicht so schön"): the gold star
+   sticker, "Level 3" big, a chunky pixel bar with notches under it and the points small under the bar; the next seed grey */
+function vgLvHead(L,nx){const hd=document.createElement('div');hd.className='vglv'+(L.b>L.a?'':' top');
+  const st=document.createElement('i');st.className='vglvst';
+  const mid=document.createElement('span');mid.className='vglvm';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.max(L.f>0?4:0,Math.round(L.f*100))+'%';bar.appendChild(fill);
+  mid.append(pgEl('b','','Level '+L.l),bar,pgEl('span','vglvn',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));hd.append(st,mid);
+  if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
+  return hd;}
 /* one tap on a seed sows the one plot you tapped (Sisi, 14 Dec 2026: no switch, no seed over your head, no "x5" tag; only one plot) */
 function openVegSeeds(i){
   const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   const cnt=1;
-  {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
-    const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
-    box.appendChild(hd);}
+  box.appendChild(vgLvHead(vgLvBar(),vgNextSeed()));
   /* seed packets on a shelf (Sisi, 13 Dec 2026: "not a long list, whimsical, cozy"): each a little paper packet with a tear
      line on top, a window in its vegetable's colour with the picture, the name, how long it grows and what it costs */
   const pkCol=k=>{const a=VEG_ART[k],c=a?a[1]:{};return c.o||c.r||c.u||c.y||c.P||c.G||'#8fd17c';};
@@ -23262,9 +23312,9 @@ const LV_GIFTS=[
   {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
   {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},
   {lv:7,k:'flies',n:'Fireflies',w:'Chili and fireflies!'},
-  {lv:8,k:'dance',n:'Dance',w:'You can dance!'},
-  {lv:9,k:'bunny',n:'Bunny',w:'A bunny friend!'},
-  {lv:10,k:'ggnome',n:'Gold gnome',w:'A gold gnome and a badge!'},
+  {lv:8,k:'dance',n:'Dance',w:'Blueberries, and you can dance!'},
+  {lv:9,k:'bunny',n:'Bunny',w:'Grapes and a bunny friend!'},
+  {lv:10,k:'ggnome',n:'Gold gnome',w:'Watermelon, a gold gnome and a badge!'},
   {lv:10,k:'badge',n:'Badge'},
 ];
 const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();
@@ -23345,7 +23395,7 @@ setInterval(lvGestTick,50);
 
 /* ---------- the level chip in the HUD gets a little star (like the target look Sisi showed) ---------- */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');}}
+{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');document.documentElement.style.setProperty('--star','url('+url+')');}}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};
@@ -24316,7 +24366,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797327858"></script>
+<script src="config.js?v=1797329803"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24484,7 +24534,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 10:44';
+  const BUILD = '15.12. 11:16';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25049,7 +25099,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 
   /* ---------- the vegetable garden: up to six beds of six plots (n = beds built) (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'berry', 'wood', 'wool', 'jam', 'salad', 'soup', 'pie'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'spinach', 'onion', 'garlic', 'turnip', 'cucumber', 'pepper', 'leek', 'broccoli', 'cauli', 'blueberry', 'grape', 'watermelon', 'berry', 'wood', 'wool', 'jam', 'salad', 'soup', 'pie'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const nb = Math.max(1, Math.min(6, Math.floor(+o.n || 1)));
@@ -25432,7 +25482,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 10:44';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:16';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

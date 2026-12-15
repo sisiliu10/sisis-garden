@@ -96,7 +96,7 @@ setInterval(lvGestTick,50);
 
 /* ---------- the level chip in the HUD gets a little star (like the target look Sisi showed) ---------- */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');}}
+{const c=document.getElementById('lvl');if(c){const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));c.style.setProperty('--star','url('+url+')');document.documentElement.style.setProperty('--star','url('+url+')');}}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};
