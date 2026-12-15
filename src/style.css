@@ -2108,3 +2108,16 @@ button.bnup .bnlvw{margin-right:6px}
 /* friendship hearts (10-hearts.js) */
 #actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
 .fbhrt{display:flex;justify-content:center;margin:2px 0 8px}
+
+/* the store box while you drag a thing (10-coins.js, Sisi 15 Dec 2026: "schnell löschen") */
+#binBox{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:72px;display:flex;flex-direction:column;align-items:center;pointer-events:none;
+  font-family:'Pixelify Sans',monospace;color:#fffdf7;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430}
+#binBox[hidden]{display:none}
+body.binOn #prompt{visibility:hidden}
+#binBox img{width:54px;height:54px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.35))}
+#binBox b{font-weight:500;font-size:15px;line-height:18px;margin-top:2px}
+#binBox.pop{animation:binPop .2s steps(3) 1}
+#binBox.hot img{transform:translateY(-4px) scale(1.15)}
+#binBox.gulp img{animation:binGulp .26s steps(4) 1}
+@keyframes binPop{0%{transform:translateY(24px)}100%{transform:none}}
+@keyframes binGulp{0%{transform:scale(1.2,.8)}50%{transform:scale(.9,1.12)}100%{transform:none}}

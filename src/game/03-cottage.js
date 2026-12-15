@@ -38,10 +38,7 @@ function houseBlocked(x,y){
   if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
   for(const [a,b,c,d] of HCOL) if(x>a&&x<c&&y>b&&y<d) return true;
-  if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
-  if(hereOwns('sofa')&&x>SOFA_AT[0]-25&&x<SOFA_AT[0]+25&&y>SOFA_AT[1]-10&&y<SOFA_AT[1]+2) return true;
-  if(hereOwns('ctab')&&x>CTAB_AT[0]-12&&x<CTAB_AT[0]+12&&y>CTAB_AT[1]-5&&y<CTAB_AT[1]+2) return true;
-  if(hereOwns('pshelf')&&x>PSHELF_AT[0]-2&&x<PSHELF_AT[0]+26&&y>PSHELF_AT[1]-8&&y<PSHELF_AT[1]+2) return true;
+  if(hfBlocked(x,y)) return true;   /* sofa, coffee table, plant shelf, lamp: where you dragged them (10-coins.js) */
   return false;
 }
 function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
@@ -182,7 +179,7 @@ function renderHouse(t){
   if(xmasOn())drawXmasWall(t,nt);
   drawPinboard(t);
   // rug
-  {const k=rugColors(),rx=RW/2,ry=136;ell(rx,ry,36,12,k[0]);ell(rx,ry,33,10,k[1]);ell(rx,ry,22,6,k[2]);ell(rx,ry,20,5,k[3]);}
+  {const k=rugColors(),[rx,ry]=hereOwns('rug')?hfDrawAt('rug'):HF_AT.rug;ell(rx,ry,36,12,k[0]);ell(rx,ry,33,10,k[1]);ell(rx,ry,22,6,k[2]);ell(rx,ry,20,5,k[3]);}
   if(hereOwns('poster'))drawPoster();
   // door mat
   R(RW/2-9,RH-7,18,6,'#b95a5a');R(RW/2-8,RH-6,16,4,'#d47c6a');
@@ -259,10 +256,7 @@ function renderHouse(t){
       R(22,102,8,5,'#f4a7b9');R(22,102,8,1,'#ffc8d4');
       R(11,120,2,2,'#3a2416');R(39,120,2,2,'#3a2416');
     }},
-    {y:hereOwns('sofa')?SOFA_AT[1]:-99,d:()=>{if(hereOwns('sofa'))drawSofa(...SOFA_AT);}},
-    {y:hereOwns('ctab')?CTAB_AT[1]:-99,d:()=>{if(hereOwns('ctab'))drawCoffeeTable(...CTAB_AT);}},
-    {y:hereOwns('pshelf')?PSHELF_AT[1]:-99,d:()=>{if(hereOwns('pshelf'))drawPlantShelf(...PSHELF_AT);}},
-    {y:hereOwns('lamp')?130+HDY:-99,d:()=>{if(hereOwns('lamp')){g.save();g.translate(0,HDY);drawFloorLamp(nt>.3);g.restore();}}},
+    ...hfList(nt),   /* the furniture you can drag: sofa, coffee table, plant shelf, floor lamp (10-coins.js) */
     {y:xmasOn()?-99:163+HDY,d:()=>{if(xmasOn())return;g.save();g.translate(HDX,HDY); // plant (in the Christmas weeks the tree stands in its corner instead)
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');
       const sw=Math.round(Math.sin(t*1.1)*.7);disc(178,142,6,'#3c8a3a');disc(173+Math.min(0,sw),144,4,'#4f9e43');disc(183+Math.max(0,sw),143,4,'#4f9e43');disc(178+sw,137,4,'#58a84a');R(176+sw,135,2,1,'#78c65e');R(181,140,2,1,'#78c65e');

@@ -41,14 +41,14 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
 const DECO_MOVE=['bench','bird','flam','gnome','lant'];
 function cleanPl(o,ly){const r={};if(!o||typeof o!=='object')return r;DECO_MOVE.forEach(k=>{const a=o[k];if(!Array.isArray(a))return;
   r[k]=a.slice(0,6).map(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v))?[Math.round(clamp(+p[0],-140,380)),Math.round(clamp(layIn(+p[1],ly),150,WORLD_H))]:null);});return r;}
-function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});return r;}
+function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden'||s.g==='Cottage').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});return r;}
 let wallets={}, visOwn={}, visWal={};
 function walletKey(){return 'garden-coins-'+(myId||'me');}
 function wallet(){
@@ -456,7 +456,7 @@ const ARR_FIXED=[['arch',(x,y)=>Math.abs(x-DECO_AT.arch[0])<24&&y>DECO_AT.arch[1
 let arr=null;   /* null, or {hold:null|{id,i,fixed}} */
 const arrBar=document.createElement('div');arrBar.id='arrBar';arrBar.hidden=true;document.body.appendChild(arrBar);
 const shopName=id=>{const s=SHOP.find(x=>x.id===id);return s?s.n:id;};
-const arrShort={bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire'};
+const arrShort={bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster'};
 function arrCanStart(){return scene==='garden'&&!visiting&&SHOP.some(s=>s.g==='Garden'&&owns(s.id));}
 function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.classList.add('arranging');arrPaint();}
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
@@ -469,10 +469,10 @@ function arrPaint(){if(!arr||(decoDrag&&decoDrag.moved)){arrBar.hidden=true;retu
   else{if(storedIds().length){const st=document.createElement('p');st.className='arrs';st.textContent='Stored';arrBar.appendChild(st);arrBar.appendChild(storedTiles(arrPutBack));}
     btn('Done',arrStop,true);}
   arrBar.appendChild(row);}
-function arrPutAway(id,i){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;
+function arrPutAway(id,i,fromBin){const w=wallet();w.off=w.off||{};w.off[id]=(w.off[id]||0)+1;
   const at=arr.hold&&arr.hold.at;
   if(id!=='lant'&&w.pl&&w.pl[id]){w.pl[id].splice(i,1);}   /* the others keep their spots */
-  saveWallet();try{Sfx.lift();}catch(e){}if(at)storeFly(id,at[0],at[1]);if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
+  saveWallet();try{Sfx.lift();}catch(e){}if(fromBin)binStore(id);else if(at)storeFly(id,at[0],at[1]);if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
 /* where put-away things go (Sisi, 14 Dec 2026: "besser kenntlich machen, wo man das hingetan hat"): the thing flies as its
    shop sticker in an arc into the "+ Add" button, which hops; "+ Add" then shows a "Stored" row (sticker, name, count),
    the Move bar the same row. Tap one to take it out again. */
@@ -482,9 +482,9 @@ function storedTiles(pick){const w=wallet(),row=document.createElement('div');ro
     b.setAttribute('aria-label','Put back '+arrShort[id]);const n=document.createElement('b');n.textContent=arrShort[id]+(w.off[id]>1?' x'+w.off[id]:'');
     b.append(shopPreview(it,true),n);b.onclick=e=>{e.stopPropagation();pick(id);};row.appendChild(b);});
   return row;}
-function storeFly(id,x,y){const it=SHOP.find(s=>s.id===id),add=document.getElementById('bAdd');if(!it||!add||add.offsetParent===null)return;
+function storeFly(id,x,y,sx,sy){const it=SHOP.find(s=>s.id===id),add=document.getElementById('bAdd');if(!it||!add||add.offsetParent===null)return;
   const cv=shopPreview(it,true);cv.className='stFly'+(id==='car'?' wide':id==='tree'?' tall':'');document.body.appendChild(cv);
-  const w=id==='car'?128:id==='tree'?104:64,h=id==='car'?72:id==='tree'?118:52,x0=(x+VX)*S-w/2,y0=(y-camR+OY)*S-h,r=add.getBoundingClientRect(),x1=r.left+r.width/2-w/2,y1=r.top+r.height/2-h/2,t0=performance.now(),D=620;
+  const w=id==='car'?128:id==='tree'?104:64,h=id==='car'?72:id==='tree'?118:52,x0=sx!==undefined?sx-w/2:(x+VX)*S-w/2,y0=sy!==undefined?sy-h/2:(y-camR+OY)*S-h,r=add.getBoundingClientRect(),x1=r.left+r.width/2-w/2,y1=r.top+r.height/2-h/2,t0=performance.now(),D=620;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k),lift=Math.min(140,Math.abs(y1-y0)*.5+60)*4*k*(1-k);
     cv.style.left=Math.round(x0+(x1-x0)*e)+'px';cv.style.top=Math.round(y0+(y1-y0)*e-lift)+'px';
     if(k<1){requestAnimationFrame(step);return;}cv.remove();add.classList.remove('stHop');void add.offsetWidth;add.classList.add('stHop');buzz('tap');try{Sfx.stow();}catch(e){}};
@@ -529,12 +529,97 @@ cvs.addEventListener('pointermove',e=>{const d=decoDrag;if(!d||d.pid!==e.pointer
     else{arr.quick=true;arr.drag=true;arrPaint();}
     buzzNow('tap');}
   if(!arr||!arr.hold)return;const x=e.clientX/S-VX+d.ox,y=e.clientY/S+camR-OY+d.oy;
-  arrSpot(arr.hold,x,y);if(Math.abs(x-d.lx)+Math.abs(y-d.ly)>=10){d.lx=x;d.ly=y;try{Sfx.tick(.2);}catch(er){}}});
+  binShow(true,e);arrSpot(arr.hold,x,y);if(Math.abs(x-d.lx)+Math.abs(y-d.ly)>=10){d.lx=x;d.ly=y;try{Sfx.tick(.2);}catch(er){}}});
 cvs.addEventListener('pointerup',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;decoDrag=null;
-  if(d.moved){if(arr&&arr.hold)arrPlace(e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy);return;}
+  if(d.moved){const inBin=binOver(e);binShow(false);if(arr&&arr.hold){if(inBin){arr.quick=true;arrPutAway(arr.hold.id,arr.hold.i,true);}else arrPlace(e.clientX/S-VX+d.ox,e.clientY/S+camR-OY+d.oy);}return;}
   if(!d.held)gardenDown(e);});   /* no drag: an ordinary tap (picks it up, the next tap sets it down) */
-cvs.addEventListener('pointercancel',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;decoDrag=null;if(d.moved&&arr&&arr.hold){const [x,y]=d.h.at;arrPlace(x,y);}});
+cvs.addEventListener('pointercancel',e=>{const d=decoDrag;if(!d||d.pid!==e.pointerId)return;decoDrag=null;binShow(false);if(d.moved&&arr&&arr.hold){const [x,y]=d.h.at;arrPlace(x,y);}});
+/* ---------- the store box (Sisi, 15 Dec 2026: "schnell löschen") ----------
+   While you drag a thing, a cardboard box sticker comes up at the bottom. Let go over it and the thing is put away: the box
+   gulps, the thing's sticker flies on into "+ Add" (Stored), where a tap brings it back. Nothing is ever lost. */
+const BIN_ART=open=>P=>{const C='#c98a52',L='#e2a870',D='#a8714a',K='#6b4430',T='#f6ead2';
+  if(open){P(0,1,5,2,L);P(1,0,3,1,L);P(11,1,5,2,L);P(12,0,3,1,L);P(3,3,10,3,K);P(4,4,8,1,'#4a2e20');}
+  else{P(1,3,6,2,L);P(9,3,6,2,L);P(2,5,12,1,K);}
+  P(2,6,12,9,C);P(2,6,12,1,L);P(12,7,2,8,D);P(7,6,2,9,T);P(7,6,2,1,'#fffdf7');P(2,14,12,1,D);};
+const binEl=document.createElement('div');binEl.id='binBox';binEl.hidden=true;
+const binImg=document.createElement('img');binImg.alt='';const binWord=document.createElement('b');binWord.textContent='Store';
+binEl.append(binImg,binWord);document.body.appendChild(binEl);
+let binArt=null;
+function binOver(e){if(binEl.hidden)return false;const r=binEl.getBoundingClientRect();return e.clientX>r.left-14&&e.clientX<r.right+14&&e.clientY>r.top-18&&e.clientY<r.bottom+10;}
+function binShow(on,e){document.body.classList.toggle('binOn',!!on);if(!on){binEl.hidden=true;binEl.classList.remove('hot');return;}
+  if(!binArt)binArt=[hudSticker(BIN_ART(false)),hudSticker(BIN_ART(true))];
+  if(binEl.hidden){binEl.hidden=false;binImg.src=binArt[0];binEl.classList.remove('pop');void binEl.offsetWidth;binEl.classList.add('pop');}
+  const hot=!!e&&binOver(e);if(hot!==binEl.classList.contains('hot')){binEl.classList.toggle('hot',hot);binImg.src=binArt[hot?1:0];if(hot){buzzNow('tap');try{Sfx.tick(.5);}catch(er){}}}}
+/* the box keeps standing a moment and gulps, then the sticker flies on to "+ Add" */
+function binStore(id){const r=binEl.getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2-10;
+  binEl.hidden=false;binImg.src=(binArt||[])[0]||'';binEl.classList.remove('hot','pop','gulp');void binEl.offsetWidth;binEl.classList.add('gulp');buzz('drop');
+  setTimeout(()=>{binEl.hidden=true;binEl.classList.remove('gulp');storeFly(id,0,0,sx,sy);},260);}
+
+/* ---------- cottage furniture you drag (Sisi, 15 Dec 2026, after a cozy room game: "Objekte per drag & drop bewegen") ----------
+   In your own cottage, press on the sofa, coffee table, plant shelf, floor lamp or a bought rug and drag: it lifts, follows
+   your finger and lands where you let go. It never lands on other furniture or in a doorway: it slides to the nearest free
+   spot, or back. Positions in the coins row hp ({id:[x,y]}, x,y = the thing's foot point). A press without dragging stays a tap. */
+const HF_MOVE=['sofa','ctab','pshelf','lamp','rug'];
+const HF_AT={sofa:SOFA_AT,ctab:CTAB_AT,pshelf:PSHELF_AT,lamp:[39,170],rug:[106,136]};
+/* hit box (to grab it) and foot box (you walk round it), relative to the foot point */
+const HF_HIT={sofa:[-23,-24,23,1],ctab:[-11,-15,11,1],pshelf:[0,-37,24,1],lamp:[-6,-40,6,1],rug:[-36,-12,36,12]};
+const HF_FOOT={sofa:[-25,-10,25,2],ctab:[-12,-5,12,2],pshelf:[-2,-8,26,2],lamp:[-7,-6,7,3]};
+function cleanHp(o){const r={};if(!o||typeof o!=='object')return r;['sofa','ctab','pshelf','lamp','rug'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],0,212)),Math.round(clamp(+p[1],54,212))];});return r;}
+let hfDrag=null;   /* {pid,cx,cy,id,ox,oy,moved,x,y,lx,ly} */
+const hfAt=id=>((hereW().hp||{})[id])||HF_AT[id];
+const hfDrawAt=id=>hfDrag&&hfDrag.moved&&hfDrag.id===id?[hfDrag.x,hfDrag.y]:hfAt(id);
+function hfBlocked(x,y){return HF_MOVE.some(id=>{const f=HF_FOOT[id];if(!f||!hereOwns(id))return false;const [ax,ay]=hfAt(id);return x>ax+f[0]&&x<ax+f[2]&&y>ay+f[1]&&y<ay+f[3];});}
+/* where it will land (Sisi, 15 Dec 2026, after the room game: "Vorschau wo das Objekt am Ende landet"): a dashed footprint on
+   the floor, green where it lands; where it can't stand, a red one under your finger and the green one shows where it slides to */
+function dashRect(x0,y0,x1,y1,c){for(let x=x0;x<=x1;x++)if(((x-x0)>>1)%2===0){R(x,y0,1,1,c);R(x,y1,1,1,c);}for(let y=y0;y<=y1;y++)if(((y-y0)>>1)%2===0){R(x0,y,1,1,c);R(x1,y,1,1,c);}}
+function dashEll(cx,cy,rx,ry,c){const n=Math.round((rx+ry)*2.2);for(let k=0;k<n;k++)if(k%3!==2){const a=k/n*Math.PI*2;R(Math.round(cx+Math.cos(a)*rx),Math.round(cy+Math.sin(a)*ry),1,1,c);}}
+function footMark(id,x,y,ok){const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c';
+  if(id==='rug'){g.globalAlpha=.4;ell(x,y,36,12,l);g.globalAlpha=1;dashEll(x,y,36,12,c);return;}
+  const f=HF_FOOT[id],y0=y+f[1]-3;g.globalAlpha=.4;R(x+f[0]+1,y0+1,f[2]-f[0]-1,y+f[3]-y0-1,l);g.globalAlpha=1;dashRect(x+f[0],y0,x+f[2],y+f[3],c);}
+function hfMarks(){const d=hfDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];
+  const p=d.id==='rug'?[d.x,d.y]:hfNear(d.id,d.x,d.y),L=[];
+  if(!p||p[0]!==d.x||p[1]!==d.y)L.push({y:d.id==='rug'?-60:997,d:()=>footMark(d.id,d.x,d.y,false)});
+  L.push({y:d.id==='rug'?-59:998,d:()=>{const q=p||hfAt(d.id);footMark(d.id,q[0],q[1],true);}});return L;}
+function hfList(nt){return hfMarks().concat(HF_MOVE.filter(id=>id!=='rug'&&hereOwns(id)).map(id=>{const [x,y]=hfDrawAt(id),up=hfDrag&&hfDrag.moved&&hfDrag.id===id?3:0;
+  return {y:y+(up?.5:0),d:()=>{if(up&&binEl.classList.contains('hot'))return;   /* over the box: it is already going in */if(up){g.globalAlpha=.22;ell(x+(id==='pshelf'?12:0),y,id==='sofa'?22:12,3,'#3a2416');g.globalAlpha=1;}const yy=y-up;
+    if(id==='sofa')drawSofa(x,yy);else if(id==='ctab')drawCoffeeTable(x,yy);else if(id==='pshelf')drawPlantShelf(x,yy);
+    else{g.save();g.translate(x-39,yy-130);drawFloorLamp(nt>.3);g.restore();}}};}));}
+/* may a thing stand here? inside the room, off the built-in furniture, out of both doorways, off the other things */
+function hfFree(id,x,y){if(id==='rug')return true;const f=HF_FOOT[id],a=[x+f[0],y+f[1],x+f[2],y+f[3]],hit=b=>a[0]<b[2]-1&&a[2]>b[0]+1&&a[1]<b[3]-1&&a[3]>b[1]+1;
+  if(a[0]<8||a[2]>RW-8||a[1]<WALL+10||a[3]>RH-3)return false;
+  if(HCOL.some(hit))return false;
+  if(hit([RW/2-15,RH-26,RW/2+15,RH+4])||hit([RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
+  if(xmasOn()&&hit([180,178,210,190]))return false;
+  return !HF_MOVE.some(o=>o!==id&&o!=='rug'&&hereOwns(o)&&(([ox,oy])=>{const g2=HF_FOOT[o];return hit([ox+g2[0],oy+g2[1],ox+g2[2],oy+g2[3]]);})(hfAt(o)));}
+function hfClamp(id,x,y){const h=HF_HIT[id];return [Math.round(clamp(x,8-h[0],RW-8-h[2])),Math.round(clamp(y,WALL+(id==='rug'?14:12),RH-(id==='rug'?14:4)))];}
+function hfNear(id,x,y){if(hfFree(id,x,y))return [x,y];
+  for(let r=3;r<=48;r+=3)for(let k=0;k<16;k++){const a=k/16*Math.PI*2,p=hfClamp(id,x+Math.cos(a)*r,y+Math.sin(a)*r*.7);if(hfFree(id,p[0],p[1]))return p;}return null;}
+function hfAtPoint(lx,ly){let best=null,by=-1e9;
+  HF_MOVE.forEach(id=>{if(!hereOwns(id))return;const [x,y]=hfAt(id),h=HF_HIT[id];
+    const inside=id==='rug'?Math.hypot((lx-x)/36,(ly-y)/12)<1:lx>=x+h[0]&&lx<=x+h[2]&&ly>=y+h[1]&&ly<=y+h[3];
+    const key=id==='rug'?-1e6:y;if(inside&&key>by){by=key;best=id;}});return best;}   /* the front-most; the rug only where nothing stands */
+function hfDragDown(e){if(scene!=='house'||hroom!==0||visiting||napping||deskSit||!e.isPrimary)return false;
+  const lx=e.clientX/S-RX,ly=e.clientY/S-RY;if(Math.hypot(lx-av.x,(ly-av.y+10)*.8)<7)return false;   /* tapping yourself stays yours */
+  const id=hfAtPoint(lx,ly);if(!id)return false;const [x,y]=hfAt(id);
+  hfDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,id,ox:x-lx,oy:y-ly,moved:false,x,y,lx:x,ly:y};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+cvs.addEventListener('pointermove',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;
+  if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;av.target=null;try{Sfx.lift();}catch(er){}buzzNow('tap');}
+  [d.x,d.y]=hfClamp(d.id,e.clientX/S-RX+d.ox,e.clientY/S-RY+d.oy);binShow(true,e);
+  if(Math.abs(d.x-d.lx)+Math.abs(d.y-d.ly)>=10){d.lx=d.x;d.ly=d.y;try{Sfx.tick(.2);}catch(er){}}});
+cvs.addEventListener('pointerup',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;
+  if(!d.moved){gardenDown(e);return;}   /* no drag: an ordinary tap */
+  const inBin=binOver(e);binShow(false);const w=wallet();
+  if(inBin){w.off=w.off||{};w.off[d.id]=(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
+  const p=hfNear(d.id,d.x,d.y);
+  if(p){w.hp=w.hp||{};w.hp[d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');
+    if(houseBlocked(av.x,av.y)){for(let r=4;r<60;r+=4){if(!houseBlocked(av.x,av.y+r)){av.y+=r;break;}if(!houseBlocked(av.x,av.y-r)){av.y-=r;break;}}}}   /* never stuck inside it */
+  else{try{Sfx.tick(.6);}catch(er){}}});   /* no room anywhere near: back where it was */
+cvs.addEventListener('pointercancel',e=>{const d=hfDrag;if(!d||d.pid!==e.pointerId)return;hfDrag=null;binShow(false);});
+window.__hf={at:id=>hfAt(id).slice(),drag:()=>hfDrag?{id:hfDrag.id,moved:hfDrag.moved}:null,free:(id,x,y)=>hfFree(id,x,y),
+  screen:id=>{const [x,y]=hfAt(id),h=HF_HIT[id];return [(x+(h[0]+h[2])/2+RX)*S,(y+(h[1]+h[3])/2+RY)*S];}};
 function arrMarks(t){if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
+  if(decoDrag&&decoDrag.moved&&arr.hold&&!binEl.classList.contains('hot')){const h=arr.hold,sp=decoSpots(h.id)[h.i];
+    if(sp){const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;L.push({y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}});}}
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;
     const ty=y-(id==='bird'?34:id==='lant'?26:id==='flam'?30:id==='gnome'?28:16)-bob;L.push({y:998,d:()=>{R(x-2,ty,5,1,'#2a2430');R(x-1,ty+1,3,1,'#2a2430');R(x,ty+2,1,1,'#2a2430');R(x-1,ty,3,1,on?'#ffd23f':'#fffdf7');R(x,ty+1,1,1,on?'#ffd23f':'#fffdf7');}});}));
   return L;}

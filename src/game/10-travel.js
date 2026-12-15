@@ -51,6 +51,7 @@ function travelTick(){
   }
 }
 function beginTravelTouch(e){
+  if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
   if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
     gardenDown(e);return;
   }

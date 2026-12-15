@@ -2654,10 +2654,62 @@ def move_things(pw, chk, device):
         got = pg.evaluate("()=>window.__arr.spots('flam')[0]")
         chk("letting go sets it down there", abs(got[0] - (here[0] + 40)) <= 1 and abs(got[1] - (here[1] - 22)) <= 1, "%s %s" % (here, got))
         chk("and the move is over", pg.evaluate("()=>window.__arr.state()") is None)
+        # Sisi, 15 Dec 2026: "schnell löschen": drag it into the store box at the bottom
+        here = got
+        sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", here)
+        pg.mouse.move(sx, sy); pg.mouse.down(); pg.mouse.move(sx + 20, sy + 20, steps=4)
+        chk("while you drag, the store box comes up", wait_seen(pg, pg.locator("#binBox"), 1000))
+        bx, by = pg.evaluate("()=>{const r=document.getElementById('binBox').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+        pg.mouse.move(bx, by, steps=6); pg.wait_for_timeout(100)
+        chk("over the box it opens", pg.evaluate("()=>document.getElementById('binBox').classList.contains('hot')"))
+        pg.mouse.up(); pg.wait_for_timeout(200)
+        chk("dropped in the box, it is put away", pg.evaluate("()=>window.__arr.spots('flam').length") == 0 and pg.evaluate("()=>window.__arr.off().flam") == 1)
+        pg.wait_for_timeout(900)
+        chk("and the box goes again", not pg.locator("#binBox").is_visible())
+    finally:
+        c.close()
+
+
+def cottage_drag(pw, chk, device):
+    """Sisi, 15 Dec 2026: drag the cottage furniture around (like a cozy room game) and drop it in the store box."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("hf")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);['sofa','ctab','lamp','rug'].forEach(id=>window.__houseGive(id))}")
+        pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        s0 = pg.evaluate("()=>window.__hf.at('sofa')")
+        sx, sy = pg.evaluate("()=>window.__hf.screen('sofa')")
+        pg.mouse.move(sx, sy); pg.mouse.down(); pg.mouse.move(sx, sy + 15, steps=3)
+        chk("pressing and dragging the sofa lifts it", (pg.evaluate("()=>window.__hf.drag()") or {}).get("moved"))
+        chk("the store box comes up", wait_seen(pg, pg.locator("#binBox"), 1000))
+        # 30 room pixels lower: the sofa's screen scale is read from the canvas
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        pg.mouse.move(sx, sy + 30 * k, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+        s1 = pg.evaluate("()=>window.__hf.at('sofa')")
+        chk("letting go sets it down further front", s1[1] > s0[1] + 10 and abs(s1[0] - s0[0]) <= 4, "%s -> %s" % (s0, s1))
+        chk("the spot is saved", pg.evaluate("()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('garden-coins-')))).hp.sofa") == s1)
+        chk("it never lands on the bed", not pg.evaluate("()=>window.__hf.free('sofa',150,70)"))
+        chk("nor in the doorway", not pg.evaluate("()=>window.__hf.free('ctab',106,205)"))
+        # a plain tap on it is still a tap (you walk there)
+        lx, ly = pg.evaluate("()=>window.__hf.screen('lamp')")
+        c.point(lx, ly); pg.wait_for_timeout(200)
+        chk("a tap does not move the lamp", pg.evaluate("()=>window.__hf.at('lamp')") == [39, 170])
+        # into the box
+        pg.mouse.move(lx, ly); pg.mouse.down(); pg.mouse.move(lx + 20, ly - 20, steps=3)
+        bx, by = pg.evaluate("()=>{const r=document.getElementById('binBox').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+        pg.mouse.move(bx, by, steps=6); pg.mouse.up(); pg.wait_for_timeout(1200)
+        chk("dropped in the box, the lamp is stored", pg.evaluate("()=>window.__arr.off().lamp") == 1)
+        pg.evaluate("()=>window.__arr.pick('lamp')"); pg.wait_for_timeout(200)
+        chk("taken out of Stored, it is back", not pg.evaluate("()=>window.__arr.off().lamp"))
     finally:
         c.close()
 
 JOURNEYS += [
+    ("D cottage drag", cottage_drag, DESKTOP),
+    ("P cottage drag", cottage_drag, PHONE),
     ("D move things", move_things, DESKTOP),
     ("P move things", move_things, PHONE),
 ]
