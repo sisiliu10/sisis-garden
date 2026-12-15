@@ -95,6 +95,7 @@ function placeTags(list,toScreen){
   list.forEach(p=>{keep.add(p.id);let el=tagBox.querySelector(`[data-p="${p.id}"]`);
     if(!el){el=document.createElement('div');el.className=String(p.id).startsWith('res-')?'ptag rtag':'ptag';el.dataset.p=p.id;tagBox.appendChild(el);}
     if(el.textContent!==p.name){el.textContent=p.name;el._w=0;}
+    {const lv=p.lv>=2?String(p.lv):'';if((el.dataset.lv||'')!==lv){if(lv)el.dataset.lv=lv;else delete el.dataset.lv;el._w=0;}}   /* their level as a gold star (12-levels.js) */
     if(!el._w){el._w=el.offsetWidth/2+4;el._ow=el.offsetWidth;el._oh=el.offsetHeight;}
     const [sx,sy]=toScreen(p.x,p.y-29-potLift(p.pt)); el.style.left=Math.round(clamp(sx,el._w,Math.max(el._w,innerWidth-el._w))-el._ow/2)+'px'; el.style.top=Math.round(sy-el._oh)+'px';});
   [...tagBox.children].forEach(el=>{if(!keep.has(el.dataset.p))el.remove();});
