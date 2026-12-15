@@ -788,7 +788,8 @@
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 10)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(800, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
-    return { p, v: n(o.v, 1e9) };
+    const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
+    return { p, v: n(o.v, 1e9), g };
   };
   window.__flora = {
     async load(id) {
@@ -798,6 +799,34 @@
     async save(o) {
       if (!uid || !o) return false;
       try { await setDoc('gardens/' + uid + '/x/flora', floraDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
+  /* ---------- watering a friend's plants (Sisi, 14 Dec 2026: "viel mit Freunden interagieren"): the guest writes only their
+     own row gardens/<guest>/x/fw-<host> (today's date, their name, which plants by sowing time, how much time it took off);
+     the host's game reads those rows, folds what is new into its own flora row and remembers how far it got ---------- */
+  const fwDoc = o => {
+    o = o && typeof o === 'object' ? o : {};
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 10)
+      .map(q => ({ t: Math.floor(+q.t), b: Math.max(0, Math.min(8 * 3600e3, Math.floor(+q.b || 0))), at: Math.max(0, Math.min(4e12, Math.floor(+q.at || 0))) }));
+    return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), p };
+  };
+  window.__fwater = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/fw-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/fw-/.exec(r.path); return m && m[1] !== host ? Object.assign({ by: m[1] }, fwDoc(r.data)) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/fw-' + host); return d.exists ? fwDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/fw-' + host, fwDoc(o)); return true; } catch (e) { return false; }
     },
   };
 

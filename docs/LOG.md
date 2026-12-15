@@ -10,6 +10,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Café (Sisi: "simpler, mehr nach Referenz-Look", Entwurf abgenickt): vier runde Tische um einen runden Teppich, breite Walnussdielen, große Töpfe; Sitzbank, Sofa, langer Tisch, Stehlampe, Wasserstation raus. Sitzplätze 2, 5, 6, 17-19 sind 'gone'; Bewohner-Routinen und Idas Wege angepasst.
 - Am Computer (Sisi: "sieht im Browser komisch aus"): die Seiten sind jetzt derselbe Raum (Wand, grüne Bretter, Dielen, Töpfe) statt Balken und einzelner Fenster.
 - Serve (`10-serve.js`): Sticker über der Maschine, 60-Sekunden-Runde hinter der Theke, Ziel 40 = 15 Münzen, 3 bezahlte Runden am Tag, Erdbeeren aus der Kiste. Journey "serve".
+## 15 Dec 2026, 08:30: neue Möbel fürs Cottage
+- Sisi ("Alles ok go", dann "Alles live"): im Katalog unter Cottage ein rosa Sofa (120, hinter dem Teppich), ein Couchtisch
+  mit Büchern und Kakao (60, auf dem Teppich) und ein Pflanzenregal (80, rechts vom Teppich). Man läuft drum herum
+  (`houseBlocked`). Sticker lassen weiche Bodenschatten weg. Die zwei Ida-Chat-Tests im Café schlagen auch auf main fehl.
+## 15 Dec 2026, 08:40: Freunde gießen, Sticker-Karte (live)
+- Sisi: "viel mit Freunden interagieren können", Plan mit 6 Ideen, "Alles ok go", dann "Alles live".
+- Built: Freunde gießen durstige Pflanzen des Gastgebers (einmal pro Pflanze und Tag, ein Drittel schneller, beide 2 Münzen); nur die eigene Zeile `fw-<host>`, der Gastgeber faltet es beim nächsten Besuch ein und liest "André watered your plants". Freund antippen: Sticker-Karte statt Emoji-Knöpfe, neu Wave (Hand-Blase über dem Kopf) und Hug, Vibration beim Angetippten.
+- Note: Eine andere Session hat Level-Gesten (Wave ab Level 3, Dance ab 8, sich selbst antippen) gebaut; beide bestehen nebeneinander.
+- Next: Geschenk in den Briefkasten, Freundschafts-Herzen, Tee auf der Bank, zusammen ernten.
+
 ## 15 Dec 2026, 08:30: Lama-Karte (live, Sisi: "Alles ok go", "Alles live was noch nicht live ist")
 - Sisi: "lama sollte so ne anzeige haben" (Panfu-Tierkarte als Idee) + Zielbild-Look (Lila-Dialog mit weißem Porträtfeld).
 - Lama antippen -> Karte (`10-alpaca.js`): Name (antippen = umbenennen, Standard Mochi), Porträt von vorn (44 x 50, 3 CSS px),

@@ -19,6 +19,9 @@ const SHOP=[
   {id:'poster',n:'Poster',p:30,g:'Cottage'},
   {id:'lamp',n:'Floor lamp',p:45,g:'Cottage'},
   {id:'rug',n:'Mint green rug',p:40,g:'Cottage'},
+  {id:'sofa',n:'Sofa',p:120,g:'Cottage'},          /* Sisi, 15 Dec 2026: new furniture for the cottage */
+  {id:'ctab',n:'Coffee table',p:60,g:'Cottage'},
+  {id:'pshelf',n:'Plant shelf',p:80,g:'Cottage'},
   {id:'bow',n:'Bow',p:30,g:'Outfit',acc:1},
   {id:'cap',n:'Cap',p:40,g:'Outfit',acc:1},
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
@@ -224,6 +227,42 @@ function decoItems(t){
 // cottage decorations
 function drawPoster(){R(60,7,20,24,'#2a2430');R(61,8,18,22,'#fff3d6');R(62,9,16,12,'#8fc8f0');disc(70,16,3,'#f2c94c');R(62,18,16,3,'#5aa84a');R(64,23,12,1,'#e8506c');R(64,25,9,1,'#c9b880');R(64,27,11,1,'#c9b880');}
 function drawFloorLamp(night){R(38,100,2,30,'#3a3440');R(35,129,8,2,'#3a3440');for(let i=0;i<8;i++){const w=8+Math.round(i*.6)*2;R(39-w/2,92+i,w,1,i===7?'#dfa868':'#f2d16b');R(39-w/2,92+i,1,1,'#dfa868');}R(36,93,2,5,'#f6ead2');if(night){g.globalAlpha=.25;disc(39,104,12,'#fff0b0');g.globalAlpha=1;}}
+/* the cottage furniture from the catalogue (15 Dec 2026): (cx, by) = centre and floor line */
+const SOFA_AT=[106,118],CTAB_AT=[106,141],PSHELF_AT=[170,160];
+function drawSofa(cx,by){
+  const D='#b97a8c',M='#eba3bb',L='#f4a7b9',W='#5a3420';
+  X.globalAlpha=.2;ell(cx,by,22,3,'#3a2416');X.globalAlpha=1;
+  R(cx-20,by-22,40,11,D);R(cx-19,by-21,38,9,M);R(cx-19,by-21,38,1,L);R(cx-1,by-20,2,8,D);   /* back, two panels */
+  R(cx-18,by-12,36,7,D);R(cx-18,by-12,36,5,M);R(cx-18,by-12,36,1,L);R(cx,by-12,1,5,D);   /* seat */
+  for(const sx of [-1,1]){const ax=sx<0?cx-23:cx+18;R(ax,by-17,5,13,D);R(ax+1,by-16,3,11,M);R(ax,by-17,5,1,L);R(ax+1,by-17,3,1,'#ffffff');}   /* arms */
+  R(cx-21,by-4,2,4,W);R(cx+19,by-4,2,4,W);R(cx-6,by-4,2,3,W);R(cx+4,by-4,2,3,W);
+  R(cx-15,by-18,8,6,'#f6ead2');R(cx-15,by-18,8,1,'#ffffff');R(cx-15,by-13,8,1,'#d9c4a3');   /* cushions */
+  R(cx+7,by-18,8,6,'#f2d16b');R(cx+7,by-18,8,1,'#f6ead2');R(cx+7,by-13,8,1,'#dfa868');R(cx+10,by-16,2,2,'#dfa868');
+}
+function drawCoffeeTable(cx,by){
+  X.globalAlpha=.2;ell(cx,by,12,2,'#3a2416');X.globalAlpha=1;
+  R(cx-9,by-6,2,6,'#6b4430');R(cx+7,by-6,2,6,'#6b4430');
+  R(cx-11,by-9,22,3,'#8a5a36');R(cx-11,by-10,22,2,'#c99260');R(cx-11,by-10,22,1,'#dab78c');
+  R(cx-7,by-12,7,2,'#4b9bd6');R(cx-7,by-12,7,1,'#9fc4ef');R(cx-6,by-14,6,2,'#e8506c');   /* two books */
+  R(cx+3,by-14,4,4,'#fffdf7');R(cx+7,by-13,1,2,'#fffdf7');R(cx+3,by-14,4,1,'#8a5a36');   /* a mug of cocoa */
+}
+function drawPlantShelf(x,by){
+  const Wd='#8a5a36',Wl='#c99260',P='#cf7652',Pd='#a06c48',G='#4f9e43',Gl='#7dc46c',Gd='#2f7a3a';
+  X.globalAlpha=.2;ell(x+12,by,13,2,'#3a2416');X.globalAlpha=1;
+  R(x,by-36,2,36,Wd);R(x+22,by-36,2,36,Wd);R(x,by-36,1,36,Wl);
+  for(const sy of [25,13,1]){R(x,by-sy,24,2,Wl);R(x,by-sy+2,24,1,Wd);}
+  const pot=(px,py,w)=>{R(px,py-4,w,4,P);R(px,py-4,w,1,'#e9b9a9');R(px+w-1,py-3,1,3,Pd);};
+  /* top: a trailing ivy */
+  pot(x+4,by-25,6);disc(x+7,by-31,3,G);R(x+6,by-33,2,1,Gl);for(let i=0;i<9;i++)R(x+3-(i%2),by-28+i,1,1,i%3?G:Gd);R(x+11,by-29,1,5,Gd);
+  /* top right: a little cactus */
+  pot(x+15,by-25,5);R(x+16,by-32,3,7,G);R(x+16,by-32,1,7,Gl);R(x+19,by-30,2,2,G);R(x+17,by-33,1,1,'#f4a7b9');
+  /* middle: a fern and a jar */
+  pot(x+3,by-13,7);[[0,-4],[-3,-2],[3,-2],[-2,-6],[2,-6]].forEach(([dx,dy])=>R(x+6+dx,by-17+dy,2,3,G));R(x+6,by-22,1,2,Gl);
+  R(x+15,by-19,5,6,'#a8e0da');R(x+15,by-19,5,1,'#eef3f2');R(x+16,by-16,3,2,'#f2d16b');
+  /* bottom: a watering can and a big pot */
+  R(x+3,by-6,7,5,'#7a90c2');R(x+3,by-6,7,1,'#9fc4ef');R(x+10,by-6,3,1,'#7a90c2');R(x+12,by-7,1,1,'#7a90c2');R(x+5,by-8,3,1,'#7a90c2');
+  pot(x+14,by-1,7);disc(x+17,by-8,3,Gd);disc(x+16,by-9,2,G);R(x+18,by-11,1,1,'#ffd23f');R(x+15,by-10,1,1,'#ffd23f');
+}
 function rugColors(){return hereOwns('rug')?['#4fa58a','#8fd6bd','#4fa58a','#bdeedd']:['#d9708f','#f2a8bc','#d9708f','#f7c7d4'];}
 
 /* ---------- hats (drawn on the avatar, front and side view) ---------- */
@@ -239,7 +278,7 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
-  const cv=document.createElement('canvas');cv.width=it.id==='car'?64:it.id==='tree'?104:32;cv.height=it.id==='car'?36:it.id==='tree'?118:26;const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||[32,26];cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
@@ -256,6 +295,9 @@ function shopPreview(it,bare){
     else if(it.id==='gun'){drawGun(4,20,1);[[21,13,4],[26,7,3],[28,15,2],[17,8,2]].forEach(([bx,by,r])=>{disc(bx,by,r,'#7fb2e8');disc(bx,by,r-1,'#eef3f2');R(bx-1,by-1,1,1,'#ffffff');});}   /* the bubbles as one cloud at the muzzle */
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
+    else if(it.id==='sofa')drawSofa(25,25);
+    else if(it.id==='ctab')drawCoffeeTable(16,22);
+    else if(it.id==='pshelf')drawPlantShelf(2,39);
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
     else if(it.id==='ham'){const H={x0:3,x1:29,y:24};for(const x of [H.x0,H.x1]){R(x-1,H.y-16,2,16,'#8a5a36');R(x-1,H.y-16,1,16,'#a8743e');}for(let x=H.x0+3;x<=H.x1-3;x++){const k=(x-16)/10,yb=H.y-8+Math.round(4*(1-k*k));R(x,yb-3,1,1,'#f6efe2');R(x,yb-2,1,1,'#e8506c');R(x,yb-1,1,1,'#f6efe2');R(x,yb,1,1,'#4fb3a8');}}
     else if(it.id==='scope')drawScope(15,25,0,false);
@@ -288,7 +330,7 @@ function catBuild(){
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
 /* q: CSS px per art pixel of the stickers (the same on one page) */
 function catSmall(){return innerWidth<356;}
-function catQ(pg){const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')?2:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
+function catQ(pg){const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')?2:has('pshelf')&&!catSmall()?3:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
 /* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
 function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
@@ -296,7 +338,9 @@ function catSticker(pv){
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>120)on[(j+P)*W+i+P]=1;
   const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
   const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);x.drawImage(src,P,P);
+  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);
+  const im=src.getContext('2d').getImageData(0,0,w,h);for(let k=3;k<im.data.length;k+=4)if(im.data[k]<=120)im.data[k]=0;   /* soft floor shadows stay off the sticker */
+  const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(im,0,0);x.drawImage(tmp,P,P);
   const o=pxCanvas(c);o.className='cart-pic';o.style.setProperty('--sw',c.width);o.style.setProperty('--sh',c.height);return o;
 }
 function catSlot(w,it,side){
