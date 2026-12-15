@@ -28,38 +28,17 @@ function alpBedPic(id,layer,big){const BS=big?ALP_BEDS_BIG:ALP_BEDS,B=BS[id]||BS
 const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijjjjjjjjjjjjjjjjjjjji.","..iiiiiiiiiiiiiiiiiiii..","........................","........................","........................","........................","........................","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f"}],"Nap":[["........................","........................","...................a....",".......aa.........aba...","......acba.......aadaa..",".....accba......abdcdba.","....accca........aadaa..","...acccca.........aba...","..accccca..........a....","..accccca...............","..accccca...............","..acccccca..............","..acccccba..............","..acccccbba.............","..acccccbbbaa.....a.....","..acccccbbbbbaaaaaba....","...accccbbbbbbbbbba.....","....accceeeeeeeeea......",".....acceeeeeeeea.......","......aceeeeeeea........",".......aaaaaaaa.........","........................","........................","........................"],{"a":"#8a5a36","b":"#f2d16b","c":"#fff1a8","d":"#ffd23f","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","....acccccccccccccccca..","...adddddddddddddddddda.","...adddddddddddddddddda.","...adddddddddddddddddda.","...aeeeeeeeeeeeeeeeeeea.","....fgggggggggggggggggf.","....ehehehehehehehehehe.","....ehehehehehehehehehe.","....eieieieieieieieieie.","....eieieieieieieieieie.","....ejejejejejejejejeje.","....ejejejejejejejejeje.",".....e.e.e.e.e.e.e.e.e..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#a06c48","e":"#8a5a36","f":"#3b2a22","g":"#6b4430","h":"#fffdf7","i":"#f6ead2","j":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
 /* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
 let alpFace={eyes:'',mouth:0};
-/* Mochi drawn smooth and round (Sisi, 15 Dec 2026: "Lama sollte süßer aussehen", "muss nicht sooo pixelig sein"):
-   big round head with a fluffy top, upright ears, a big shiny eye, blush, short legs, a cloud of a body with a pastel
-   blanket. Shapes in a 100 x 110 box (facing left), drawn at 3 canvas px per CSS px; one soft brown rim round it all. */
-const ALP_SM=3,ALP_SU=2.6*ALP_SM,ALP_SY=6.7;
-const ALP_SC={w:'#fffdf7',s:'#f4ecdc',p:'#f4a7b9',P:'#e8506c',m:'#a8e0da',h:'#a06c48',o:'#8a5a44',k:'#2a2430'};
-function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=260*ALP_SM;c.height=284*ALP_SM;alpPicDraw(c,mood,face);return c;}
-function alpSmBody(x){const U=ALP_SU,C=ALP_SC,e=(x0,y0,x1,y1,col)=>{x.fillStyle=col;x.beginPath();x.ellipse((x0+x1)/2*U,((y0+y1)/2+ALP_SY)*U,(x1-x0)/2*U,(y1-y0)/2*U,0,0,Math.PI*2);x.fill();},
-    r=(x0,y0,x1,y1,col,rad)=>{x.fillStyle=col;x.beginPath();x.roundRect(x0*U,(y0+ALP_SY)*U,(x1-x0)*U,(y1-y0)*U,(rad||0)*U);x.fill();},o=(cx,cy,rr,col)=>e(cx-rr,cy-rr,cx+rr,cy+rr,col);
-  [36,48,66,78].forEach(lx=>{r(lx,84,lx+10,100,lx===48||lx===78?C.s:C.w,4);r(lx,95,lx+10,101,C.h,3);});
-  [[40,70,14],[52,64,15],[66,64,15],[80,70,13],[46,82,12],[62,84,12],[78,82,11],[86,72,9],[58,74,18]].forEach(([a,b,q])=>o(a,b,q,C.w));
-  e(40,80,90,92,C.s);[[46,80,11],[62,81,11],[77,79,10]].forEach(([a,b,q])=>o(a,b,q,C.w));e(86,62,98,74,C.w);
-  r(50,56,80,76,C.p,7);r(50,63,80,67,C.m,0);for(let t=53;t<79;t+=5)e(t-1.6,75,t+1.6,79,C.P);
-  r(24,38,44,78,C.w,10);[26,39].forEach(ex=>{e(ex-5,1,ex+5,28,C.w);e(ex-2.4,5,ex+2.4,20,C.p);});
-  e(8,14,50,52,C.w);e(2,32,26,52,C.w);e(4,40,24,52,C.s);e(3,34,25,50,C.w);
-  [[20,18,7],[29,16,6.5],[37,17,6],[44,21,5],[14,22,5]].forEach(([a,b,q])=>o(a,b,q,C.w));
-  return {e,U};}
-function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.__photo=true;x.imageSmoothingEnabled=true;x.clearRect(0,0,c.width,c.height);
-  let b=alpPicDraw.b;if(!b)b=alpPicDraw.b={a:document.createElement('canvas'),r:document.createElement('canvas')};
-  [b.a,b.r].forEach(q=>{q.width=c.width;q.height=c.height;});const ax=b.a.getContext('2d'),rx=b.r.getContext('2d');ax.__photo=rx.__photo=true;
-  const {e,U}=alpSmBody(ax),C=ALP_SC,w=2*ALP_SM;
-  for(let i=0;i<16;i++){const t=i/16*Math.PI*2;rx.drawImage(b.a,Math.cos(t)*w,Math.sin(t)*w);}
-  rx.globalCompositeOperation='source-in';rx.fillStyle=C.o;rx.fillRect(0,0,c.width,c.height);rx.globalCompositeOperation='source-over';
-  x.drawImage(b.r,0,0);x.drawImage(b.a,0,0);
-  face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),Y=v=>(v+ALP_SY)*U,E=(x0,y0,x1,y1,col)=>{x.fillStyle=col;x.beginPath();x.ellipse((x0+x1)/2*U,Y((y0+y1)/2),(x1-x0)/2*U,(y1-y0)/2*U,0,0,Math.PI*2);x.fill();},
-    line=fn=>{x.strokeStyle=C.o;x.lineWidth=1.4*U;x.lineCap='round';x.beginPath();fn();x.stroke();};
-  if(eyes==='open'){E(22,27,33,40,C.k);E(24,29,28.5,33.5,C.w);E(29,35,31,37,C.w);}
-  else if(eyes==='happy')line(()=>x.arc(27.5*U,Y(35.5),4.6*U,Math.PI*1.1,Math.PI*1.9));
-  else line(()=>x.arc(27.5*U,Y(31.5),4.6*U,Math.PI*.15,Math.PI*.85));
-  E(25,41,34,46,C.p);
-  line(()=>{x.moveTo(5*U,Y(39));x.lineTo(8*U,Y(40.5));});
-  if(face.mouth){E(8,43,14,49,C.o);E(9.2,45.5,12.8,48.6,C.p);}
-  else line(()=>x.arc(11*U,Y(43.5),3.6*U,Math.PI*.15,Math.PI*.85));}
+/* Mochi on its screen is the garden's own alpaca, just bigger (Sisi, 15 Dec 2026: "sollte aussehen wie Lama im Garten",
+   "kein Stilwechsel"): drawAlpaca from 10-play.js on a 32 x 35 canvas, facing left, shown at 8 CSS px per pixel.
+   Faces: open (one ink eye), happy/shut (a short line, as when it naps in the garden), mouth open (an ink pixel under the snout). */
+const ALP_GW=32,ALP_GH=35,ALP_GX=18,ALP_GY=33;
+function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_GW;c.height=ALP_GH;alpPicDraw(c,mood,face);return c;}
+function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const keep=X;X=x;
+  try{const nap=alpNapping(alpHere());drawAlpaca(ALP_GX,ALP_GY,-1,0,0,nap);
+    face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?5:0),hx=ALP_GX-8,ex=hx-1,ey=y-26;
+    if(eyes!=='open'){R(ex,ey,1,1,'#f4ecdc');R(ex-1,ey+(eyes==='happy'?0:1),2,1,'#2a2430');}
+    if(face.mouth)R(hx-5,y-23,1,1,'#2a2430');}
+  finally{X=keep;}}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
 /* the four action stickers in the HUD's own style (Sisi, 15 Dec 2026: "passen mehr zum aktuellen Stil, nicht so detailreich"):
    16 x 16, flat colours with one light spot, the ink outline from hudSticker */
@@ -228,7 +207,7 @@ function alpTray(){const tr=alpM.querySelector('.alptray'),it=alpM.querySelector
 function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const st=alpHere(),own=!visiting,nap=alpNapping(st);
   alpBgDraw(nap);
   const nm=alpM.querySelector('#alpN');if(!nm.querySelector('input')){nm.textContent=alpName(st);nm.classList.toggle('own',own);}
-  const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic'),fk=mood+alpFace.eyes+alpFace.mouth;
+  const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic'),fk=mood+alpFace.eyes+alpFace.mouth+(nap?'n':'');
   if(fk!==alpPicMood){alpPicMood=fk;let cv=pic.querySelector('.alpmo');if(!cv){cv=alpPortrait(mood,alpFace);cv.className='alpmo';pic.prepend(cv);}else alpPicDraw(cv,mood,alpFace);}
   const bedOn=nap||alpMode==='nap',bk=bedOn?st.b:'';if(pic.dataset.bed!==bk){pic.dataset.bed=bk;pic.querySelectorAll('.alpbed').forEach(e=>e.remove());
     if(bedOn){const b=alpBedPic(st.b,'b',1),f=alpBedPic(st.b,'f',1);b.className='alpbed back';f.className='alpbed front';pic.prepend(b);pic.querySelector('.alpmo').after(f);}}
@@ -284,7 +263,7 @@ window.__alpSet=o=>{const st=alpMine();alpCommit(st);Object.assign(st,o);alpSave
 let alpBusy=false,alpBrushOn=false,alpRub=0,alpRubN=0,alpLast=null,alpBrushIdle=null,alpShown={},alpWant={},alpFilling=false,alpFillT=null,alpPetAt=0;
 const alpTile=()=>alpM.querySelector('.alptile');
 function alpFaceSet(f,ms){alpFace=Object.assign({eyes:'',mouth:0},f);alpPaintFace();if(ms){clearTimeout(alpFaceSet.t);alpFaceSet.t=setTimeout(()=>{alpFace={eyes:'',mouth:0};alpPaintFace();},ms);}}
-function alpPaintFace(){const cv=alpM.querySelector('.alppic .alpmo');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth;}
+function alpPaintFace(){const cv=alpM.querySelector('.alppic .alpmo');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth+(alpNapping(st)?'n':'');}
 /* little pixel pictures that pop in the tile: heart, crumb, wool tuft, sparkle */
 const ALP_POP={heart:['.rr.rr.','rRrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],tuft:['.ww.','wwww','wwwd','.dd.'],crumb:['oo','oO'],spark:['..y..','..y..','yyyyy','..y..','..y..']};
 const ALP_POPC={r:'#e8506c',R:'#f4a7b9',w:'#fffdf7',d:'#d9c4a3',o:'#f2a03a',O:'#cf7652',y:'#ffd23f'};
@@ -301,14 +280,14 @@ function alpVegArt(k){const a=VEG_ART[k]||VEG_ART.carrot,[rows,pal]=a,c=document
   rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));return c;}
 /* Feed: float, three bites, happy */
 function alpFeedShow(vk,done){const tile=alpTile();if(!tile){done();return;}alpBusy=true;alpBrushSet(false);
-  const v=alpVegArt(vk);v.className='alpfood';v.style.width=v.width*ALP_PX+'px';v.style.height=v.height*ALP_PX+'px';v.style.left=(-Math.round(v.width/2)*ALP_PX+18)+'px';v.style.top=(18*ALP_U-Math.round(v.height/2)*ALP_PX)+'px';tile.append(v);alpM.querySelector('.alptray').classList.add('busy');
+  const v=alpVegArt(vk);v.className='alpfood';v.style.width=v.width*ALP_PX+'px';v.style.height=v.height*ALP_PX+'px';v.style.left=(36-Math.round(v.width/2)*ALP_PX)+'px';v.style.top=(88-Math.round(v.height/2)*ALP_PX)+'px';tile.append(v);alpM.querySelector('.alptray').classList.add('busy');
   try{Sfx.pop?Sfx.pop():Sfx.plop();}catch(e){}let n=0;
   const step=()=>{if(!alpM.classList.contains('show')){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpBusy=false;alpFace={eyes:'',mouth:0};done();return;}
-    if(n>=6){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',(6+Math.round(Math.random()*18))*ALP_PX,-12,'up'),i*160);
+    if(n>=6){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',(6+Math.round(Math.random()*8))*8,-4,'up'),i*160);
       try{Sfx.sit(.5);}catch(e){}buzz('double');alpBusy=false;done();return;}
     const open=n%2===0;alpFaceSet({eyes:n>3?'happy':'',mouth:open?1:0});
     if(!open){try{Sfx.bite();}catch(e){}buzz('tick');const b=(n+1)/2;v.style.clipPath='inset('+Math.round(b*30)+'% 0 0 0)';
-      for(let i=0;i<2;i++)alpPop('crumb',(5+Math.round(Math.random()*4))*ALP_PX,29*ALP_PX,'fall');}
+      for(let i=0;i<2;i++)alpPop('crumb',(5+Math.round(Math.random()*3))*8,11*8,'fall');}
     n++;setTimeout(step,n===1?380:170);};
   setTimeout(step,450);}
 /* Brush: the brush follows your finger over the wool */

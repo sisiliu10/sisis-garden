@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~14:35, Mochi on its screen = the garden alpaca (alpaca thread)
+- Sisi said "Lama sollte süßer aussehen" and "gerade ugly". She turned down a round smooth Mochi and a cute pixel version ("Neee"), then said "sollte aussehen wie Lama im Garten" and "kein Stilwechsel". The screen now draws `drawAlpaca` from 10-play.js on a 32 x 35 canvas at 8 CSS px per pixel. It lies down (tuck) while napping, eyes shut or happy become a short line, and an open mouth is an ink pixel. Food, crumbs, hearts, wish bubble and z were moved to the new head. The 65 x 71 portrait data stays unused in the file.
+
 ## 15 Dec 2026 ~14:20, Mochi's need badges fill like jars (alpaca thread)
 - Sisi didn't like the bars and chose the "jar" from three variants. Then she said "muss nicht sooo pixelig sein überall, lieber bessere Bedienung". Now each badge is a smooth circle drawn at 3x, filling from the bottom in pale green, yellow or pink. Only the icon stays pixel art. Tapping a badge starts its care: Food opens the feed tray, Fun plays, Rest naps, Fluff brushes.
 - Assumption: the "less pixelated" wish covers the alpaca screen's UI, not the game art. Ask before smoothing other places.
