@@ -595,7 +595,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu,#giftCard{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show,#giftCard.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -2102,3 +2102,6 @@ button.bnup .bnlvw{margin-right:6px}
 @keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
 .alpseg i.new{animation:alpnew .6s steps(1,end) 2}
 @keyframes alpnew{0%{filter:brightness(1.35)}50%{filter:none}}
+#giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
+#giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
+#giftCard{align-items:flex-end}

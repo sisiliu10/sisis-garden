@@ -1589,6 +1589,47 @@ def serve(pw, chk, device):
         c.close()
 
 
+# --- a gift in a friend's mailbox: one thing from your crate a day; the friend's game takes it into the crate (15 Dec 2026) ---
+def friend_gift(pw, chk, device):
+    import json
+    now = int(time.time() * 1000)
+    veg = {"p": [], "b": {"carrot": 3, "radish": 2}, "n": 1, "v": 50}
+    def ctx(extra):
+        c = Ctx(pw, device)
+        keys = {"gardens/%s/x/veg" % SISI: veg}; keys.update(extra)
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        return c
+    G = lambda pg: pg.evaluate("()=>window.__giftDbg()")
+    c = ctx({}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        g = G(pg)
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Album"], str(g))
+        c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
+        chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
+        chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Album"], str(G(pg)))
+    finally:
+        c.close()
+    c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}")
+        chk("home: a gift from André waits", wait_text_fn(pg, lambda: len(G(pg)["pend"]) == 1, 6000), str(G(pg)))
+        c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
+        chk("the mailbox shows it", G(pg)["cells"] == ["Pumpkin"], str(G(pg)))
+        c.press(pg.locator("#giftCard .amc").first); pg.wait_for_timeout(800)
+        chk("tap: it goes in the crate, and only once", pg.evaluate("()=>window.__veg_state().crate.pumpkin") == 1 and not G(pg)["pend"], str(G(pg)))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1596,6 +1637,8 @@ JOURNEYS = [
     ("P visitor read-only", visitor_read_only, PHONE),
     ("D friend water", friend_water, DESKTOP),
     ("P friend water", friend_water, PHONE),
+    ("D friend gift", friend_gift, DESKTOP),
+    ("P friend gift", friend_gift, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),

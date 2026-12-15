@@ -168,14 +168,15 @@ function vgClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math
   const nb=Math.max(1,Math.min(VBEDS.length,Math.floor(+o.n||1)));
   const p=VPLOTS.map((_,i)=>{const q=Array.isArray(o.p)&&vgBedOf(i)<nb?o.p[i]:null;return q&&vegBy(q.c)&&!vegBy(q.c).bush&&Number.isFinite(+q.t)?Object.assign({c:q.c,t:Math.floor(+q.t)},q.f===1?{f:1}:{}):null;});
   const b={};VEG.forEach(v=>{const c=o.b&&typeof o.b==='object'?n(o.b[v.k],9999):0;if(c)b[v.k]=c;});
-  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7)};}   // x: garden experience
+  const gs={};Object.keys(o.gs&&typeof o.gs==='object'?o.gs:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))gs[k]=n(o.gs[k],4e12);});   /* friends' gifts taken up to (10-gift.js) */
+  return {p,b,n:nb,v:n(o.v,1e9),d:typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'',x:n(o.x,1e7),gs};}   // x: garden experience
 const vgBeds=()=>vgHere().n||1;
 const vgOwnedPlot=i=>vgBedOf(i)<vgBeds();
-let vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
+let vgMeLoaded=false,vgMe=null,vgHost=null,vgHostId='',vgHostAt=0,vgLabel=null;
 const vgKey=()=>'garden-veg-'+(myId||'me');
 function vgMine(){
   if(!vgMe){try{vgMe=vgClean(JSON.parse(localStorage.getItem(vgKey())));}catch(e){vgMe=vgClean(null);}
-    if(window.__veg&&myId)window.__veg.load().then(d=>{if(!d)return;const s=vgClean(d);
+    if(window.__veg&&myId)window.__veg.load().then(d=>{vgMeLoaded=true;if(!d)return;const s=vgClean(d);
       if(s.v>vgMe.v){vgMe=s;try{localStorage.setItem(vgKey(),JSON.stringify(s));}catch(e){}}else if(vgMe.v>s.v)window.__veg.save(vgMe);}).catch(()=>{});}
   return vgMe;}
 function vgSave(){const m=vgMine();m.v++;try{localStorage.setItem(vgKey(),JSON.stringify(m));}catch(e){}if(window.__veg&&myId)window.__veg.save(m);}
@@ -306,20 +307,6 @@ function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass
     if(rand()<.2)R(x-1,b,3,1,'#4f9e43');
   }
 }
-/* little farm things in the margins (Sisi's reference): decoration only, nothing to tap */
-function vgPropShadow(x,y,r){ell(x,y,r,2,'#6f9f4a');}
-function vgPropCrate(x,y,fill){vgPropShadow(x+1,y,8);
-  R(x-7,y-8,14,9,'#2a2430');R(x-6,y-7,12,7,'#a06c48');R(x-6,y-7,12,1,'#dfa868');R(x-6,y-4,12,1,'#6e4632');R(x-1,y-7,1,7,'#6e4632');
-  fill.forEach((c,k)=>{const fx=x-5+k*3;R(fx,y-10,3,3,'#2a2430');R(fx,y-10,2,2,c);R(fx+1,y-11,1,1,'#4f9e43');});
-  if(winterOn())vgSnow(x-6,y-11,12,true);}
-function vgPropBarrel(x,y){vgPropShadow(x+1,y,6);
-  R(x-4,y-12,8,13,'#2a2430');R(x-5,y-11,10,11,'#2a2430');R(x-4,y-11,8,11,'#a06c48');R(x-3,y-12,6,1,'#6e4632');
-  R(x-4,y-9,8,1,'#5a3420');R(x-4,y-3,8,1,'#5a3420');R(x-3,y-11,1,10,'#dfa868');R(x+2,y-11,1,10,'#8a5a36');
-  if(winterOn())vgSnow(x-3,y-13,6,true);else R(x-2,y-12,4,1,'#4796a8');}
-function vgPropCan(x,y){vgPropShadow(x,y,6);
-  R(x-4,y-7,8,8,'#2a2430');R(x-3,y-6,6,6,'#7a90c2');R(x-3,y-6,1,5,'#9fc4ef');R(x+2,y-6,1,6,'#4b9bd6');
-  R(x-3,y-9,6,1,'#2a2430');R(x-4,y-8,1,1,'#2a2430');R(x+3,y-8,1,1,'#2a2430');
-  R(x+4,y-4,1,2,'#2a2430');R(x+5,y-5,1,1,'#2a2430');R(x+6,y-6,2,1,'#2a2430');R(x+6,y-7,2,1,'#7a90c2');}
 function farmGarden(t,nb){
   const night=skyState().night;
   const rows=Math.ceil(nb/2),end=810+82*(rows-1);
@@ -332,33 +319,8 @@ function farmGarden(t,nb){
     const x=117+Math.round(Math.sin(j*1.35)*5),y=end+15+j*6;
     ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');
   }
-  for(let i=0;i<10;i++){   /* a few daisies, not a border of them */
-    const x=i%2?6+i%7:228+i%6,y=736+(i*97)%230;
-    if(Math.abs(y-848)<16||Math.abs(y-932)<14||Math.abs(y-794)<16||Math.abs(y-928)<16)continue;
-    R(x,y,1,2,'#4f9e43');R(x-1,y-1,3,1,i%3?'#fffdf7':'#f4a7b9');R(x,y-2,1,3,i%3?'#fffdf7':'#f4a7b9');R(x,y-1,1,1,'#ffd23f');
-  }
-  vgPropCrate(10,848,['#f2a03a','#f2a03a','#d9483b','#f2a03a']);
-  if(nb>=3)vgPropCan(10,932);
-  vgPropBarrel(229,794);
-  vgPropCrate(229,928,['#d9483b','#8fd17c','#d9483b','#e8506c']);
-  if(nb<5){
-    const y=end+62;
-    /* no second alpaca on the farm (Sisi, 14 Dec 2026: "2x Lama macht keinen Sinn, nur oben") */
-    if(nb<3){
-      for(const [x,b,r] of [[19,907,9],[29,907,7],[101,937,8],[21,945,6],[89,949,7]])
-        farmBush(x,b,r,false,true);
-      ell(61,930,45,19,'#6f9f4a');ell(60,928,44,19,'#caa476');
-      ell(60,927,41,17,'#4796a8');ell(60,929,41,15,'#52a3b4');
-      for(const [x,b] of [[35,926],[43,930],[76,937],[84,935]]){
-        ell(x,b,4,2,'#2f7a3a');ell(x,b-1,4,1,'#84bc52');
-        R(x,b-3,2,2,'#f4a7b9');R(x,b-4,1,1,'#fffdf7');
-      }
-      for(let i=0;i<6;i++)R(31+i*10+Math.round(2*Math.sin(t*2+i)),922+i%3*7,4,1,'#a8e0da');
-      for(const [x,b] of [[18,922],[96,925],[66,947]]){
-        R(x,b-7,1,8,'#2f7a3a');R(x,b-10,2,4,'#8a5a36');R(x+3,b-4,1,5,'#4f9e43');
-      }
-    }
-  }
+  /* tidy and minimal (Sisi, 15 Dec 2026, her farm draft: beds, one path cross, the barn, trees at the edges, open meadow):
+     no crates, barrel, can or daisies along the edges, no little pond on the empty farm */
   for(const [x,y] of [[31,716],[105,810],[135,end]]){
     R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
     R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
@@ -373,9 +335,9 @@ function drawVegSoil(t){
     const rand=rng(770+k);
     if(k>=nb){
       // A meadow until purchased. Only the next lot has stakes and a price.
-      for(const [u,v] of [[15,14],[63,41],[32,37],[69,17]]){
+      for(const [u,v] of [[15,14],[63,41]]){   /* two small clumps, not a flower carpet */
         const a=x+u+Math.floor(rand()*8),b=y+v+Math.floor(rand()*6);
-        for(let j=0;j<5;j++){
+        for(let j=0;j<3;j++){
           const fx=a+Math.floor(rand()*17)-8,fy=b+Math.floor(rand()*12)-6;
           R(fx,fy,1,4,'#3c8a3a');R(fx+1,fy+1,2,1,'#4f9e43');
           const petal=['#fffdf7','#f4a7b9','#f2d16b'][(k+j)%3];
@@ -576,7 +538,6 @@ const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vg
 // the bed, the crate and the sign stand in the way (you plant from the front)
 const vegBlocked=(x,y)=>{
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
-  if(vgBeds()<3&&Math.hypot((x-60)/43,(y-928)/20)<1)return true;
   if(Math.abs(x-186)<26&&y>687&&y<720)return true;
   if(Math.abs(x-219)<7&&y>713&&y<719)return true;   /* the hay bale */
   for(let k=0;k<vgBeds();k++){
