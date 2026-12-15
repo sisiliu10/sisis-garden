@@ -455,8 +455,7 @@ function cfPrints(at){const ink=CF_INK;at.forEach(([x,y],i)=>{R(x,y,32,26,ink);R
     if(i===0){R(x+11,y+10,10,8,'#8a5a36');R(x+21,y+12,3,3,'#8a5a36');R(x+12,y+9,8,1,'#cf9670');for(let k=0;k<3;k++)R(x+13+k*3,y+5-(k%2),1,3,'#b5aa93');}   /* a cup of coffee */
     else{R(x+8,y+12,16,9,'#cf7652');R(x+9,y+11,14,1,'#f2a03a');R(x+10,y+9,2,2,'#e8506c');R(x+15,y+8,2,2,'#e8506c');R(x+20,y+9,2,2,'#e8506c');}});}   /* a tart */
 function cafeUpperWall2(t,nt){const top=-160,ink=CF_INK;
-  /* pendant lamps */
-  const on=nt>.2;[[22,-66],[CFW-22,-66]].forEach(([x,y])=>{R(x,top+10,1,y-top-10,ink);R(x-5,y,11,5,ink);R(x-4,y+1,9,3,'#1f5a2e');R(x-3,y+5,7,1,on?'#ffd23f':'#f6ead2');R(x-4,y+1,9,1,'#4a7a32');R(x-5,y+4,11,1,'#c99b5c');});
+  /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#1e2440');X.globalAlpha=1;}
 }
 function cafeRoof(t){const sx=124,sw=84,sy=-30;   // the sign stands on the gable's roof edge
