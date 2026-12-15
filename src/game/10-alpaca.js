@@ -113,7 +113,7 @@ const alpPatKey=h=>'garden-pat-'+(myId||'me')+'-'+h;
 const alpPatted=h=>{try{return localStorage.getItem(alpPatKey(h))===alpDay();}catch(e){return false;}};
 const alpCanPat=()=>!SOLO&&visiting&&myId&&typeof isFriend==='function'&&isFriend(visiting)&&!alpPatted(visiting.id);
 function alpPat(){if(!alpCanPat())return;const h=visiting.id;try{localStorage.setItem(alpPatKey(h),alpDay());}catch(e){}
-  if(window.__alp)window.__alp.pat(h,alpDay());try{Sfx.sit(.6);}catch(e){}buzz('double');heartBurst(alp.x,alp.y-8,5);alpPaint('Pet');}
+  if(window.__alp)window.__alp.pat(h,alpDay());hrtAdd(h,'pet');try{Sfx.sit(.6);}catch(e){}buzz('double');heartBurst(alp.x,alp.y-8,5);alpPaint('Pet');}
 function alpPats(force){if(visiting||SOLO||!myId||!window.__alp)return;if(!force&&performance.now()-alpPatAt<300e3)return;alpPatAt=performance.now();
   window.__alp.pats(myId).then(list=>{if(visiting)return;const fr=new Set((home&&home.fr)||[]),day=alpDay();
     const n=new Set(list.filter(p=>p.d===day&&fr.has(p.by)&&!isBlocked(p.by)).map(p=>p.by)).size,st=alpMine();

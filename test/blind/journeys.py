@@ -1630,6 +1630,34 @@ def friend_gift(pw, chk, device):
         c.close()
 
 
+# --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
+def friend_hearts(pw, chk, device):
+    import json
+    now = int(time.time() * 1000)
+    c = Ctx(pw, device); pg = c.pg
+    keys = {"gardens/uid-andre/x/flora": {"p": [{"k": "tree", "x": 150, "y": 250, "t": now - 600000, "b": 0, "w": 0}], "v": 1},
+            "gardens/uid-andre/x/hearts": {"p": {SISI: 5}, "r": {}, "d": {}}}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+        "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+        "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+    H = lambda: pg.evaluate("()=>window.__hearts_t('uid-andre')")
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow');}"); pg.wait_for_timeout(1000)
+        chk("André did 5 points of kind things for Sisi: no heart yet", H()["lv"] == 0, str(H()))
+        coins = int(pg.locator("#coinN").inner_text() or 0)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(3500)
+        chk("watering his tree fills the first heart", H()["lv"] == 1 and H()["r"] == 1, str(H()))
+        pg.wait_for_timeout(1200)
+        chk("a new heart pays 10 coins (and 2 for watering)", int(pg.locator("#coinN").inner_text() or 0) == coins + 12, str(coins))
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/hearts']||{}).data)||null", SISI)
+        chk("her points are in her own row", row is not None and row["p"].get("uid-andre") == 1, str(row))
+        pg.evaluate("()=>{const r=document.getElementById('c').getBoundingClientRect();window.__actMenu(r.left+r.width/2,r.top+r.height*.6,'uid-andre');}"); pg.wait_for_timeout(300)
+        chk("tap him: the card shows one heart", seen(pg.locator("#actMenu .ahrt canvas[aria-label='1 heart']")))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
@@ -1639,6 +1667,8 @@ JOURNEYS = [
     ("P friend water", friend_water, PHONE),
     ("D friend gift", friend_gift, DESKTOP),
     ("P friend gift", friend_gift, PHONE),
+    ("D friend hearts", friend_hearts, DESKTOP),
+    ("P friend hearts", friend_hearts, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),

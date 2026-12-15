@@ -181,6 +181,7 @@ function renderFbPage(){
   const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
   const lvl=own?vgLvMine().l:lvOf(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(lvl>=10)h.appendChild(lvBadge());   /* the level 10 badge (12-levels.js) */
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
+  if(!own&&hrtIsFriend(gd.id)){const hr=el('div','fbhrt');hr.appendChild(hrtRow(hrtLevel(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();}),3));pg.appendChild(hr);}   /* friendship hearts (10-hearts.js) */
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);
   pg.appendChild(ph);
   const facts=el('div','afacts');

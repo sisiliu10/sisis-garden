@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1210],["03-kitchen.js",1903],["03-arcroom.js",2093],["03-treehouse.js",2492],["03-forest.js",2632],["03-cafe.js",3363],["03-cafe-art.js",4822],["03-cafe-yard.js",5179],["03-focus.js",5466],["04-quiz.js",5735],["04-games.js",6384],["04-party.js",6585],["04-hang.js",6709],["04-slf.js",6819],["04-draw.js",6920],["05-live.js",7123],["06-ui.js",7227],["07-world.js",7496],["07-worldmap.js",7877],["07-thought.js",8087],["07-thought2.js",8606],["07-voyage.js",8955],["07-group.js",9001],["08-garden.js",9176],["08-friendbook.js",9826],["08-ideas.js",10098],["09-cuelume.js",10187],["09-sound.js",12239],["10-play.js",12487],["10-fish.js",12997],["10-dogsheet.js",13402],["10-shiba.js",13404],["10-coins.js",13463],["10-potion.js",14004],["10-car.js",14276],["10-toys.js",14416],["10-zoo.js",14595],["10-whimsy.js",14992],["10-veg.js",15341],["10-gift.js",16218],["10-travel.js",16276],["10-flora.js",16354],["10-lawn.js",16506],["10-alpaca.js",16653],["03-barn.js",16828],["10-folk.js",17037],["10-town.js",17078],["10-serve.js",17188],["10-house.js",17389],["10-cave.js",17705],["10-arcade.js",17903],["10-crush.js",18124],["10-twofold.js",18328],["10-claw.js",18644],["10-booth.js",18829],["10-coop.js",18976],["10-egg.js",19417],["11-sfx.js",19529],["12-compost-chat.js",19813],["12-safety.js",19975],["12-pinboard.js",20069],["12-records.js",20148],["12-polish.js",20192],["12-levels.js",20381],["12-juice.js",20490],["12-portal.js",20681],["12-first.js",20770],["13-loop.js",20888]],"gl":3,"b":23988};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1210],["03-kitchen.js",1903],["03-arcroom.js",2093],["03-treehouse.js",2492],["03-forest.js",2632],["03-cafe.js",3363],["03-cafe-art.js",4822],["03-cafe-yard.js",5179],["03-focus.js",5466],["04-quiz.js",5735],["04-games.js",6384],["04-party.js",6585],["04-hang.js",6709],["04-slf.js",6819],["04-draw.js",6920],["05-live.js",7123],["06-ui.js",7227],["07-world.js",7496],["07-worldmap.js",7877],["07-thought.js",8087],["07-thought2.js",8606],["07-voyage.js",8955],["07-group.js",9001],["08-garden.js",9176],["08-friendbook.js",9826],["08-ideas.js",10099],["09-cuelume.js",10188],["09-sound.js",12240],["10-play.js",12488],["10-fish.js",13000],["10-dogsheet.js",13405],["10-shiba.js",13407],["10-coins.js",13466],["10-potion.js",14007],["10-car.js",14279],["10-toys.js",14419],["10-zoo.js",14598],["10-whimsy.js",14995],["10-veg.js",15344],["10-gift.js",16221],["10-hearts.js",16279],["10-travel.js",16311],["10-flora.js",16389],["10-lawn.js",16541],["10-alpaca.js",16688],["03-barn.js",16863],["10-folk.js",17072],["10-town.js",17113],["10-serve.js",17223],["10-house.js",17424],["10-cave.js",17740],["10-arcade.js",17938],["10-crush.js",18159],["10-twofold.js",18363],["10-claw.js",18679],["10-booth.js",18864],["10-coop.js",19011],["10-egg.js",19452],["11-sfx.js",19564],["12-compost-chat.js",19848],["12-safety.js",20010],["12-pinboard.js",20104],["12-records.js",20183],["12-polish.js",20227],["12-levels.js",20416],["12-juice.js",20525],["12-portal.js",20716],["12-first.js",20805],["13-loop.js",20923]],"gl":3,"b":24026};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797322207',
+      release: 'garden@1797322622',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797322207'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797322622'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2194,6 +2194,9 @@ button.bnup .bnlvw{margin-right:6px}
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
 #giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#9f9ca2}
 #giftCard{align-items:flex-end}
+/* friendship hearts (10-hearts.js) */
+#actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
+.fbhrt{display:flex;justify-content:center;margin:2px 0 8px}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -12545,6 +12548,7 @@ function renderFbPage(){
   const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
   const lvl=own?vgLvMine().l:lvOf(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(lvl>=10)h.appendChild(lvBadge());   /* the level 10 badge (12-levels.js) */
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
+  if(!own&&hrtIsFriend(gd.id)){const hr=el('div','fbhrt');hr.appendChild(hrtRow(hrtLevel(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();}),3));pg.appendChild(hr);}   /* friendship hearts (10-hearts.js) */
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);
   pg.appendChild(ph);
   const facts=el('div','afacts');
@@ -15050,19 +15054,21 @@ function actArt(){actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.s
 [['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
-function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
+function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
+  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
 let pendAct=null,actFromId=null,myWaveUntil=0;
-window.__actMenu=(cx,cy)=>openActMenu({id:'test-peer',u:'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
+window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
 /* a wave: a little paper bubble with a waving hand over whoever waved, for under two seconds (drawn in 13-loop.js) */
 function waveFrom(id,now){if(!id){myWaveUntil=now+1800;return;}if(ghosts[id])ghosts[id].waveUntil=now+1800;}
 function waveBubbles(t){const now=performance.now(),L=[];
   if(myWaveUntil>now)L.push([av.x,av.y-(av.kh||0)-30]);
   livePeers().forEach(p=>{const gh=ghosts[p.id];if(p.scene==='garden'&&gh&&gh.waveUntil>now)L.push([p.x,p.y-30]);});
   L.forEach(([x,y])=>actBubbleDraw(Math.round(x),Math.round(y),'wave',t));}
-function fireAct(k,id){const q=peerById(id);if(!q)return;actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
+function fireAct(k,id){const q=peerById(id);if(!q)return;if(k==='wave'||k==='hug'||k==='kiss')hrtAdd(q.u,k);   /* friendship hearts (10-hearts.js) */
+  actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
   av.back=k==='balloon'?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
 function goAct(k,id){const p=peerById(id);if(!p)return;if(av.swim||av.jump||knock)return;
   if(mySeat!==null&&k!=='balloon')standUp();
@@ -18785,7 +18791,7 @@ function giftOpen(){
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
   m.b[k]--;if(!m.b[k])delete m.b[k];vgSave();
-  const o={d:giftDay(),n:(me().name||'Friend').slice(0,14),k,at:Date.now()};giftRow=o;window.__gift.save(visiting.id,o);
+  const o={d:giftDay(),n:(me().name||'Friend').slice(0,14),k,at:Date.now()};giftRow=o;window.__gift.save(visiting.id,o);hrtAdd(visiting.id,'gift');
   for(let i=0;i<6;i++)spawn({kind:'heart',x:MAILBOX.x+(Math.random()*12-6),y:MAILBOX.y-22-Math.random()*6,vx:(Math.random()-.5)*12,vy:-14-Math.random()*8,life:1+Math.random()*.5});
   try{Sfx.pop?Sfx.pop():Sfx.bub(.5);buzz('double');}catch(e){}
   vgSayAt(MAILBOX.x,MAILBOX.y-30,'Sent!');}
@@ -18812,6 +18818,38 @@ function giftParcel(t){if(!giftWaiting())return;const {x,y}=MAILBOX,w=Math.floor
   R(x-4,y-24-w,7,5,'#c99b5c');R(x-4,y-24-w,7,1,'#eab892');R(x-1,y-24-w,1,5,'#d9483b');R(x-4,y-22-w,7,1,'#d9483b');R(x-2,y-26-w,1,2,'#d9483b');R(x,y-26-w,1,2,'#d9483b');
   R(x+6,y-24,1,12,'#8a5a36');R(x+7,y-24,3,3,'#d9483b');}
 window.__giftDbg=()=>({pend:giftPend.map(r=>({by:r.by,k:r.k})),sent:visiting?giftSentToday():null,open:giftCard.classList.contains('show'),cells:[...giftCard.querySelectorAll('.amc')].map(b=>b.getAttribute('aria-label'))});   /* the tests */
+/* ================= friendship hearts (Sisi, 15 Dec 2026: "viel mit Freunden interagieren") =================
+   Every kind thing you do for a friend earns points in your own row (gardens/<you>/x/hearts, bridge __hearts): watering their
+   plants 1, a gift in their mailbox 3, petting their alpaca 1, a wave, hug or kiss 1; at most 6 a day per friend. Your points
+   and theirs for you add up to the hearts you share (0 to 5), shown as pixel hearts on the card when you tap them and on
+   their page in the friend book. Each new heart: hearts burst out of you and 10 coins per heart. Not in the portal build. */
+const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1};
+let hrtMe=null,hrtSaveT=null;const hrtThem={};
+const hrtDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function hrtMine(){if(!hrtMe){hrtMe={p:{},r:{},d:{}};if(!SOLO&&myId&&window.__hearts)window.__hearts.load().then(d=>{if(!d)return;
+    for(const k in d.p)if(d.p[k]>(hrtMe.p[k]||0))hrtMe.p[k]=d.p[k];for(const k in d.r)if(d.r[k]>(hrtMe.r[k]||0))hrtMe.r[k]=d.r[k];
+    for(const k in d.d)if(!hrtMe.d[k]||hrtMe.d[k][0]!==hrtDay())hrtMe.d[k]=d.d[k];}).catch(()=>{});}
+  return hrtMe;}
+/* what a friend did for me: their row, read again every two minutes */
+function hrtTheirs(fid,cb){const c=hrtThem[fid],now=performance.now();
+  if(!c||now-c.at>120000){hrtThem[fid]={n:c?c.n:0,at:now};if(window.__hearts)window.__hearts.load(fid).then(d=>{hrtThem[fid].n=d&&d.p?(d.p[myId]||0):0;cb&&cb();}).catch(()=>{});}
+  return hrtThem[fid].n;}
+const hrtIsFriend=fid=>!!fid&&!SOLO&&!!myId&&fid!==myId&&((home&&home.fr)||[]).includes(fid);
+function hrtLevel(fid,cb){const pts=(hrtMine().p[fid]||0)+hrtTheirs(fid,cb);let n=0;HRT_AT.forEach(a=>{if(pts>=a)n++;});return n;}
+/* a kind thing for a friend: points (capped per day), and a reward when a new heart fills */
+function hrtAdd(fid,why){if(!hrtIsFriend(fid)||!window.__hearts)return;const m=hrtMine(),day=hrtDay(),dd=m.d[fid]&&m.d[fid][0]===day?m.d[fid]:[day,0];
+  const add=Math.min(HRT_PTS[why]||1,HRT_DAY-dd[1]);if(add<=0)return;dd[1]+=add;m.d[fid]=dd;m.p[fid]=(m.p[fid]||0)+add;
+  const lv=hrtLevel(fid);if(lv>(m.r[fid]||0)){const got=lv-(m.r[fid]||0);m.r[fid]=lv;setTimeout(()=>hrtReward(lv,got),700);}
+  clearTimeout(hrtSaveT);hrtSaveT=setTimeout(()=>window.__hearts.save(m),800);}
+function hrtReward(lv,got){heartBurst(av.x,av.y,14);try{Sfx.yay(.6);buzz('win');}catch(e){}earnCoins(10*got*lv,av.x,av.y-20);
+  if(scene==='garden')vgSayAt(av.x,av.y-34,lv+(lv===1?' heart':' hearts'));}
+/* five pixel hearts, filled up to n: a canvas, k CSS px per pixel */
+function hrtRow(n,k){const c=document.createElement('canvas'),W=8,H=7;c.width=W*5-1;c.height=H;const x=c.getContext('2d');
+  const shape=['.11.11.','1111111','1111111','.11111.','..111..','...1...'];
+  for(let i=0;i<5;i++){const on=i<n;shape.forEach((row,y)=>[...row].forEach((ch,j)=>{if(ch!=='1')return;
+      x.fillStyle=on?(y===1&&j===1?'#f4a7b9':y>=3&&j>=4?'#e8506c':'#e8506c'):(y>=3&&j>=4?'#d9c4a3':'#f6ead2');x.fillRect(i*W+j,y,1,1);}));}
+  c.style.width=c.width*k+'px';c.style.height=c.height*k+'px';c.className='hrtrow';c.setAttribute('role','img');c.setAttribute('aria-label',n+(n===1?' heart':' hearts'));return pxCanvas(c);}
+window.__hearts_t=fid=>({mine:hrtMine().p[fid]||0,lv:hrtLevel(fid),r:hrtMine().r[fid]||0});   /* the tests */
 // Camera and travel belong to the outdoor map, independently of walking.
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
@@ -19002,7 +19040,7 @@ function fwCan(q){if(!fwFriend())return false;const r=fwMine();return !!r&&!fwTo
 function fwWater(q){const r=fwMine();if(!r)return;
   if(fwToday(r,q)||flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered');return;}
   const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
-  r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);
+  r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);hrtAdd(visiting.id,'water');
   sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
   try{Sfx.pour(.3);}catch(e){}try{buzz('tick');}catch(e){}
   if(first)earnCoins(FW_COINS,q.x,q.y-18);
@@ -19304,7 +19342,7 @@ const alpPatKey=h=>'garden-pat-'+(myId||'me')+'-'+h;
 const alpPatted=h=>{try{return localStorage.getItem(alpPatKey(h))===alpDay();}catch(e){return false;}};
 const alpCanPat=()=>!SOLO&&visiting&&myId&&typeof isFriend==='function'&&isFriend(visiting)&&!alpPatted(visiting.id);
 function alpPat(){if(!alpCanPat())return;const h=visiting.id;try{localStorage.setItem(alpPatKey(h),alpDay());}catch(e){}
-  if(window.__alp)window.__alp.pat(h,alpDay());try{Sfx.sit(.6);}catch(e){}buzz('double');heartBurst(alp.x,alp.y-8,5);alpPaint('Pet');}
+  if(window.__alp)window.__alp.pat(h,alpDay());hrtAdd(h,'pet');try{Sfx.sit(.6);}catch(e){}buzz('double');heartBurst(alp.x,alp.y-8,5);alpPaint('Pet');}
 function alpPats(force){if(visiting||SOLO||!myId||!window.__alp)return;if(!force&&performance.now()-alpPatAt<300e3)return;alpPatAt=performance.now();
   window.__alp.pats(myId).then(list=>{if(visiting)return;const fr=new Set((home&&home.fr)||[]),day=alpDay();
     const n=new Set(list.filter(p=>p.d===day&&fr.has(p.by)&&!isBlocked(p.by)).map(p=>p.by)).size,st=alpMine();
@@ -23983,7 +24021,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797322207"></script>
+<script src="config.js?v=1797322622"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24151,7 +24189,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 09:10';
+  const BUILD = '15.12. 09:17';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -24900,6 +24938,23 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- friendship hearts (Sisi, 15 Dec 2026): what you did for each friend (points), how far rewards were given;
+     your own row gardens/<uid>/x/hearts, public so a friend's game can add both sides up ---------- */
+  const heartsDoc = o => { o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
+    const map = (src, f) => { const r = {}; Object.keys(src && typeof src === 'object' ? src : {}).slice(0, 200).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) { const v = f(src[k]); if (v !== null) r[k] = v; } }); return r; };
+    return { p: map(o.p, v => n(v, 1e6)), r: map(o.r, v => n(v, 5)), d: map(o.d, v => Array.isArray(v) && /^\d{4}-\d\d-\d\d$/.test(v[0]) ? [v[0], n(v[1], 99)] : null) }; };
+  window.__hearts = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/hearts'); return d.exists ? heartsDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false; const doc = heartsDoc(o);
+      try { const d = await getDoc('gardens/' + uid + '/x/hearts'); const s = d.exists ? heartsDoc(d.data()) : null;   // points only go up (another device)
+        if (s) { for (const k in s.p) if (s.p[k] > (doc.p[k] || 0)) doc.p[k] = s.p[k]; for (const k in s.r) if (s.r[k] > (doc.r[k] || 0)) doc.r[k] = s.r[k]; } } catch (e) { return false; }
+      try { await setDoc('gardens/' + uid + '/x/hearts', doc); return true; } catch (e) { return false; }
+    },
+  };
   window.__zoo = {
     merge: zooMerge,
     async load(id) {
@@ -25082,7 +25137,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 09:10';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 09:17';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -913,6 +913,23 @@
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- friendship hearts (Sisi, 15 Dec 2026): what you did for each friend (points), how far rewards were given;
+     your own row gardens/<uid>/x/hearts, public so a friend's game can add both sides up ---------- */
+  const heartsDoc = o => { o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
+    const map = (src, f) => { const r = {}; Object.keys(src && typeof src === 'object' ? src : {}).slice(0, 200).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) { const v = f(src[k]); if (v !== null) r[k] = v; } }); return r; };
+    return { p: map(o.p, v => n(v, 1e6)), r: map(o.r, v => n(v, 5)), d: map(o.d, v => Array.isArray(v) && /^\d{4}-\d\d-\d\d$/.test(v[0]) ? [v[0], n(v[1], 99)] : null) }; };
+  window.__hearts = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/hearts'); return d.exists ? heartsDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false; const doc = heartsDoc(o);
+      try { const d = await getDoc('gardens/' + uid + '/x/hearts'); const s = d.exists ? heartsDoc(d.data()) : null;   // points only go up (another device)
+        if (s) { for (const k in s.p) if (s.p[k] > (doc.p[k] || 0)) doc.p[k] = s.p[k]; for (const k in s.r) if (s.r[k] > (doc.r[k] || 0)) doc.r[k] = s.r[k]; } } catch (e) { return false; }
+      try { await setDoc('gardens/' + uid + '/x/hearts', doc); return true; } catch (e) { return false; }
+    },
+  };
   window.__zoo = {
     merge: zooMerge,
     async load(id) {
