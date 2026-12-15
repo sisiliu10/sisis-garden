@@ -451,10 +451,9 @@ function cafeUpperWall(t,nt){const top=-160,P='#f8edd3',Ps='#efe0c0',ink=CF_INK;
 const CF_RRC={1:[1],2:[2,1],3:[3,1,1],4:[4,2,1,1],5:[5,3,2,1,1]};
 function cfRR(x,y,w,h,c,r,top,bot){const k=CF_RRC[r]||[];X.fillStyle=c;for(let i=0;i<h;i++){let n=0;
     if(top!==false&&i<k.length)n=k[i];if(bot!==false&&h-1-i<k.length)n=Math.max(n,k[h-1-i]);X.fillRect(x+n,y+i,w-2*n,1);}}
-function cfPrints(at){const ink=CF_INK,v=window.__cfPicV||'A';if(v==='C')return;
+function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, picked them over arches and a bare wall) */
   at.forEach(([x,y],i)=>{const cx=x+16,cy=y+13;
-    if(v==='A'){disc(cx,cy,14,ink);disc(cx,cy,13,i?'#a8e0da':'#f4a7b9');disc(cx,cy,11,'#fffdf7');}   /* round frames, pink and mint */
-    else{cfRR(x+2,y-4,28,31,ink,5,true,false);cfRR(x+3,y-3,26,29,i?'#a8e0da':'#f4a7b9',5,true,false);cfRR(x+5,y-1,22,25,'#fffdf7',4,true,false);}   /* arched frames */
+    disc(cx,cy,14,ink);disc(cx,cy,13,i?'#a8e0da':'#f4a7b9');disc(cx,cy,11,'#fffdf7');
     if(i===0){const ux=cx-6,uy=cy-2;cfRR(ux,uy,10,8,'#c69f72',2,false,true);R(ux,uy,10,1,'#f6ead2');R(ux+10,uy+2,2,1,'#c69f72');R(ux+11,uy+2,1,3,'#c69f72');R(ux+10,uy+4,2,1,'#c69f72');
       ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
     else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
