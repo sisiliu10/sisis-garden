@@ -1997,7 +1997,9 @@ def veg(pw, chk, device):
         c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
         before = V()["coins"]
         c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(700)
-        chk("selling the berries empties them from the crate and pays coins", "berry" not in V()["crate"] and V()["coins"] > before, str(V()))
+        chk("a tap sells ONE berry (Sisi, 15 Dec 2026): two left, coins come", V()["crate"].get("berry") == 2 and V()["coins"] > before, str(V()))
+        for _ in range(2): c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(300)
+        chk("two more taps and the berries are gone", "berry" not in V()["crate"], str(V()))
         # berries picked in the forest go into the crate at home and sell there (Sisi decided: forest phase 2, sell berries)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         pg.evaluate("()=>window.__forestBerries(12)")
@@ -2005,7 +2007,10 @@ def veg(pw, chk, device):
         c.point(*spot("crate")); wait_text_fn(pg, lambda: V()["open"], 5000)
         chk("the crate card lists them as Berries ×12", pg.locator("#vegL [data-k=berry]").count() == 1 and "×12" in pg.locator("#vegL [data-k=berry]").inner_text() and "Berries" in pg.locator("#vegL [data-k=berry]").inner_text(), pg.locator("#vegL").inner_text())   # the count sits on the sticker (14 Dec 2026)
         before = V()["coins"]
-        c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(700)
+        for _ in range(12):
+            if pg.locator("#vegL button[data-k=berry]").count() == 0: break
+            c.press(pg.locator("#vegL button[data-k=berry]")); pg.wait_for_timeout(250)
+        pg.wait_for_timeout(500)
         fb = pg.evaluate("()=>window.__forest_t().berries")
         chk("selling them pays coins and empties the forest bag's berries", fb == 0 and V()["coins"] > before and "berry" not in V()["shown"], str(V()) + " forest " + str(fb))
         chk("the forest row is saved with the berries gone", wait_text_fn(pg, lambda: pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/forest$/.test(k));return k?window.__store[k].data.b:null}") == 0, 4000))

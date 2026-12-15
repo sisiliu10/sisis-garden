@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, evening: catalogue and crate (thread furniture catalogue)
+- Built: stickers without rim (catalogue, crate, seed catalogue), white coin chip; Outfit is its own third catalogue (lilac); a tap in the crate sells one, "Sell everything" stays.
+- Decisions: Sisi chose "ganz ohne Rand"; "Outfit bitte separater Katalog"; "nicht automatisch alles von einer Sorte verkaufen".
+
 ## 15 Dec 2026, Lama-Icons nach Referenz, Schlafmaske, ruhige z
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
 - Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.

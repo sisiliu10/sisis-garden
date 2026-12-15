@@ -723,7 +723,7 @@
 .cattop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cattabs{display:flex;gap:6px;margin-right:auto}
 .cattab{font:inherit;font-size:14px;line-height:16px;font-weight:600;padding:6px 10px 5px;background:var(--paper);color:var(--ink);border:0;box-shadow:2px 2px 0 rgba(42,36,48,.3);cursor:pointer;opacity:.75}
-.cattab.on{opacity:1;background:#b8e0a8}.cattab.on[data-k="home"]{background:#e9b9a9}
+.cattab.on{opacity:1}
 .cattab:active{transform:translate(1px,1px)}
 .catx{width:36px;height:36px;padding:0;border:0;background:var(--cat-x) center/33px 33px no-repeat;filter:drop-shadow(3px 3px 0 rgba(42,36,48,.3));cursor:pointer}
 .catx:active{transform:translate(1px,1px)}
@@ -1987,7 +1987,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
 .vegl.pantry .vgwin{position:relative}
-.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
+.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal}
 .vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#5a5560;text-align:center}
 
