@@ -372,6 +372,7 @@ function openGrill(){
   /* only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"); forest meat stays in the bag, grillMeat stays unused */
   const meat=[];
   if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
+  if(typeof openGrillView==='function')return openGrillView();   /* the grill up close (10-grill.js) */
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
@@ -391,11 +392,15 @@ function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSav
     if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-16,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
-function grillFish(f){
-  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id)||grilling)return;
+/* one fish leaves the bucket for the grill (yours, or the host's when you visit) */
+function grillUse(f){
+  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id))return false;
   if(visiting){const host=String(visiting.id||'');b.gx=b.gx||{};b.gx[f.id]=(b.gx[f.id]||0)+1;
     const mg=myGuest[host]=myGuest[host]||{};mg[f.id]=(mg[f.id]||0)+1;if(window.__fish&&window.__fish.guestSave){const o=Object.assign({},mg);delete o.pend;window.__fish.guestSave(host,o);}}
   else{b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();}
+  return true;}
+function grillFish(f){
+  if(grilling||!grillUse(f))return;
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}

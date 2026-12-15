@@ -1152,6 +1152,37 @@ def forest(pw, chk, device):
         c.close()
 
 
+# --- the grill up close (Sisi, 15 Dec 2026): put a fish on, flip it yourself, take it to the plate -------------------
+def grill(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); c.home()   # your own garden: your own bucket
+        pg.evaluate("()=>window.__grill.stock(['gold','gold','rotf'])")
+        pg.evaluate("()=>window.__grill.open()")
+        chk("the grill opens up close", wait_seen(pg, pg.locator("#grlM canvas"), 3000))
+        st = pg.evaluate("()=>window.__grill.state()")
+        chk("your catch lies on the board", st and st["board"] == ["gold", "rotf"], str(st))
+        pg.evaluate("()=>window.__grill.put(0)"); st = pg.evaluate("()=>window.__grill.state()")
+        chk("a fish goes onto the grate and leaves the bucket", st["on"][0] and st["on"][0]["id"] == "gold" and st["board"] == ["gold", "rotf"], str(st))
+        pg.wait_for_timeout(600); st = pg.evaluate("()=>window.__grill.state()")
+        chk("only the side facing down cooks", st["on"][0]["c"][0] > 0 and st["on"][0]["c"][1] == 0, str(st))
+        pg.evaluate("()=>window.__grill.cook(0,4.5)"); pg.evaluate("()=>window.__grill.flip(0)"); pg.wait_for_timeout(450)
+        st = pg.evaluate("()=>window.__grill.state()")
+        chk("a tap flips it: now the other side cooks", st["on"][0]["down"] == 1, str(st))
+        pg.evaluate("()=>window.__grill.cook(0,4.5)")
+        c0 = pg.evaluate("()=>window.__grill.coins()")
+        pg.evaluate("()=>window.__grill.serve(0)")
+        c1 = pg.evaluate("()=>window.__grill.coins()")
+        chk("golden on both sides pays the most", c1 - c0 >= 5, f"{c0} -> {c1}")
+        pg.evaluate("()=>window.__grill.put(0)"); pg.evaluate("()=>window.__grill.cook(0,9)")
+        c2 = pg.evaluate("()=>window.__grill.coins()"); pg.evaluate("()=>window.__grill.serve(0)")
+        chk("burnt pays only 1", pg.evaluate("()=>window.__grill.coins()") - c2 == 1)
+        c.press(pg.locator("#grlM .mx"))
+        chk("the × closes it", wait_text_fn(pg, lambda: not seen(pg.locator("#grlM")), 2000))
+    finally:
+        c.close()
+
+
 def cafe(pw, chk, device):
     # Café Ida: Ida answers through the AI function; here a stand-in answers instead and every call is recorded
     c = Ctx(pw, device); pg = c.pg
@@ -1736,6 +1767,8 @@ JOURNEYS = [
     ("D other device", other_device, DESKTOP),
     ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
     ("D db check broken", cas_broken, DESKTOP),
+    ("D grill", grill, DESKTOP),
+    ("P grill", grill, PHONE),
     ("D fishing", fishing, DESKTOP),
     ("P fishing", fishing, PHONE),
     ("D egg", egg, DESKTOP),

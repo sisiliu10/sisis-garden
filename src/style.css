@@ -2276,3 +2276,7 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 @keyframes wishBob{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){#bIdeas img{animation:none}}
 #grillM .stillsub{display:none}
+/* the grill up close (10-grill.js): its own canvas over everything, the × like every other view */
+#grlM{position:fixed;inset:0;z-index:100;background:#6f9f4a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#grlM canvas{display:block;image-rendering:pixelated}
+#grlM>.mx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none;margin:0}
