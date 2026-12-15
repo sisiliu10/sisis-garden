@@ -327,16 +327,12 @@ function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
 /* ---- 15 Dec 2026 (Sisi: "Café umdesignen, simpler, mehr nach Referenz-Look"): wide walnut planks with grain and a few
    lighter and darker boards, one round rug in the middle, big pots in three corners ---- */
 let cf4Floor=null;
-function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=96,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
+function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=120,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
+  /* 15 Dec 2026 (Sisi: "Boden zu heavy"): calm, wide honey planks in one tone, soft seams, no grain or knots */
   const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%TW)+TW)%TW;x.fillRect(ax,b,w,h);if(ax+w>TW)x.fillRect(ax-TW,b,w,h);};
-  const tones=['#dab78c','#dab78c','#dab78c','#e3c49a','#caa476'];   /* 15 Dec 2026 (Sisi: too heavy, no dark brown): light honey planks */
-  for(let row=0;row<TH/8;row++){const y=row*8;let px=Math.floor(r()*TW);const end=px+TW;
-    while(px<end){const w=Math.min(end-px,26+Math.floor(r()*30)),col=tones[Math.floor(r()*tones.length)];
-      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#bc966c');
-      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.06));
-      if(r()<.2)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#c69f72');
-      px+=w;}
-    P(0,y+7,TW,1,'#bc966c');}
+  x.fillStyle='#dab78c';x.fillRect(0,0,TW,TH);
+  for(let row=0;row<TH/12;row++){const y=row*12;P(0,y+11,TW,1,'#caa476');P(0,y,TW,1,'#dfb98f');
+    const off=(row*47)%TW;P(off,y,1,11,'#caa476');P(off+60,y,1,11,'#caa476');}
   cf4Floor=c;return c;}
 function cf4Rug(cx,cy){const K='#2a2430';
   X.globalAlpha=.18;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;

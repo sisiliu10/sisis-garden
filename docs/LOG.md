@@ -5,6 +5,33 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 12:00: Mochis eigener Bildschirm wie Pou (live)
+- Sisi: "überdenke komplett ... denke an Pou", Entwurf gezeigt, "Ja, so bauen". Statt Karte ein ganzer Bildschirm (Handy voll, am Computer eine Handy-breite Spalte): Wiese mit Zaun, Mochi groß (6 px pro Kunstpixel, Hintergrund gleich), oben Name und vier runde Plaketten ohne Worte, die sich von unten füllen; unten Feed/Play/Nap/Brush. Feed öffnet eine Leiste mit dem Gemüse aus der Kiste (Pfeile, ziehen oder tippen). Nap macht Nacht. Tippen auf Mochi streichelt.
+- Next (Sisi): verschiedene Betten für das Lama zum Kaufen.
+
+## 15 Dec 2026, 11:55: Serve-Tassen Runde 3 (live)
+- Sisi: "Tassen sehen hässlich aus". Jetzt kurzes Glas mit rosa Rand, kleinem rosa Henkel, rosa Untertasse, leeres Glas creme statt grau; Auswahl als gelber Rahmen statt Fläche.
+
+## 15 Dec 2026, 11:50: Lama-Karte simpler (live)
+- Sisi: "Simpler aber ästhetisch". Balken in einer ruhigen Farbe je Stand (rosa wenig, gelb mittel, mint gut) statt Regenbogen, Sticker ohne weißen Rand und mit weniger Details (Sattel ohne Fransen und Steigbügel, Mond mit einem Stern, Bürste ohne Knauf), Satteldecke ohne Streifen, Balken kompakter neben dem Bild.
+
+## 15 Dec 2026, 11:40: Lama-Karte, Sticker und Porträt neu gezeichnet (live)
+- Sisi: "Sticker sehen amateur aus", "Porträt ugly". Neues Werkzeug `tools/alp_stickers.py` (wie die Saat-Sticker: schattierte Formen, Licht oben links, Kontur im dunkelsten Ton): Sattel, Mond, Bürste, Herz; Feed ist die Karotte aus dem Saatkatalog. Ausgeschnitten mit weißem Rand über `vegStickerOf` (aus `vegSticker` herausgelöst). Porträt: runder Kopf, Wollschopf, großes Auge, Bäckchen, Wollwolke als Körper. Gesperrte Sticker halb durchsichtig statt grau.
+
+## 15 Dec 2026, 11:30: Tannenrand weg (live, Sisi: "tannen weg")
+- Die verschneiten Tannen am rechten Gartenrand sind raus (`WD_EDGE=[]` in `03-forest.js`). Farm und Garten haben jetzt keine Randbäume mehr.
+
+## 15 Dec 2026, 11:45: Serve mit Kuchen, hübschere Tassen (live)
+- Sisi: "auch Kuchen, nicht nur Getränke": Etagere auf der Theke (oben Erdbeer, unten Schoko), jede 4. Bestellung etwa ein Stück Kuchen auf dem Teller, 6 Punkte + Geduld. Tasten z/x.
+- Tassen: runder Boden, weißer Rand, runder Henkel, Glitzer (Sisi: Tassen nicht schön).
+
+## 15 Dec 2026, 11:25: Café ohne Hängelampen, ruhiger Boden (live)
+- Sisi mochte die zwei Hängelampen oben nicht: weg. Boden "zu heavy": breite Dielen in einem Ton, weiche Fugen, keine Maserung.
+
+## 15 Dec 2026, 11:20: Farm ohne Bäume (live, Sisi: "Keine Tannen keine Bäume gar nix")
+- Um die Farm stehen keine runden Bäume, Büsche oder Tannen mehr (`FARM_TREES='none'` in `10-veg.js`; 'round' und 'fir' bleiben als Schalter). Der Tannenrand rechts (Garten) bleibt vorerst. Die "sign in"-Tests schlagen auch auf main fehl.
+
+## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (Entwurf, Branch claude/project-thread-fzx7f7)
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (live, Sisi: "Live")
 - Sisi: "jeder gestaltet seine Spaces, bekommt Likes und Aufrufe", "Map individualisieren, jeder ein Home", dann Community. Konzept abgenickt ("Mach").
 - Insel-Karte (Online-Chip): jede Insel aus dem echten Garten gemalt (Haus-Art, Beete mit Gemüse, Pflanzen, Lama, Flagge), Name, Herz und Aufrufe darunter; "My island" = Name und Flagge (6 Farben, 5 Motive). Handy: zwei versetzte Spalten.

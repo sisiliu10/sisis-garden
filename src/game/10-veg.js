@@ -71,15 +71,16 @@ const VEG_STK={
   melon:[["........................","............aa..........","...........abba.........","...........aba..........",".......cddcabaccc.......","......ceffeeefeeec......","....cceeeffeeefeeecd....","...ceefeggffgeefeeefd...","...ceefgggffeeefehhfd...","..dfeegfggeffeeefhhfid..",".cefeggfeeeffehhfhhhifc.",".cefeggfeeeffhhhfhhhifc.",".cefeeefeeeffhhhfhhhifc.",".ceefeeefehhfhhhfhhhifc.",".cefeeefhhhffhhhfhhfifc.",".cefeehfhhhffhhhffffifc.","..dfehhfhhhffhhhifffid..","...chhhfhhhffhffifffc...","...chfihhhffhffifffid...","....cdiffhfifffiffcd....","......cffiifffiffc......",".......ccddcccdcc.......","........................","........................"],{"a":"#3b2a22","b":"#6b4430","c":"#1f5a2e","d":"#10241a","e":"#8fd17c","f":"#3c8a3a","g":"#b8e0a8","h":"#5c9a3c","i":"#2f7a3a"}],
   sunflower:[["...........aa...........","........aaabbaaa........",".......abbaccadca.......","......adccddcddcba......",".....abadccecedcada.....","....acccdeaaaacddcba....","....adddcabbaaaeccba....","....aadeabbaafggcbaa....","...abcccababfffgedcba...","...abcdeaaaffgfgcccba...","....aadcafbfgfggedaa....","....abccegfffggcddda....","....abcddcggggedccca....",".....adacdececcdaba.....","......abcddcddccdah.....","......iacdaccjbbkllh....",".....ijmmmmbbjllkhh.....","......iljmmmllkkkh......","......illjjmkkkkh.......",".......illlljihh........","........iiiili..........","...........ili..........","...........ili..........","...........ili.........."],{"a":"#8a5a36","b":"#dfa868","c":"#f2d16b","d":"#ffd23f","e":"#f6ead2","f":"#6b4430","g":"#5a3420","h":"#10241a","i":"#1f5a2e","j":"#5c9a3c","k":"#2f7a3a","l":"#3c8a3a","m":"#8fd17c"}]
 };
-function vegSticker(k,zz){const st=VEG_STK[k];
-  const [rows,pal]=st||VEG_ART[k]||[[''],{}],w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
+function vegSticker(k,zz){const st=VEG_STK[k];return vegStickerOf(st||VEG_ART[k]||[[''],{}],zz||(st?2:3));}
+function vegStickerOf(st,z){
+  const [rows,pal]=st,w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
   const x=c.getContext('2d'),art=new Set();rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch])art.add(i+','+y);}));
   // grow the outline by one pixel (all eight neighbours): the art, then the white edge, then a thin paper rim round it
   const grow=S=>{const o=new Set(S);S.forEach(p=>{const [a,b]=p.split(',').map(Number);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.add((a+dx)+','+(b+dy));});return o;};
   const white=grow(art),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
   put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);   // shadow below right, rim, white edge
   rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i+P,y+P,1,1);}}));
-  const z=zz||(st?2:3);c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+  c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 // Crop sprites use Garden 72. Inventory cards and the crate retain VEG_ART.
 const VEG_BPAL={W:'#c9a6e8',B:'#6a3aa0',b:'#6a3aa0',o:'#1f5a2e',D:'#2f7a3a',M:'#3c8a3a',m:'#5c9a3c',L:'#82b05a',H:'#b8e0a8',l:'#8fd17c',w:'#fffdf7',p:'#f4a7b9',r:'#e8506c',R:'#d9483b',q:'#c96f6f',x:'#5a3420',X:'#3b2a22',O:'#f2a03a',c:'#cf7652',y:'#ffd23f',Y:'#f2d16b',u:'#6a3aa0',v:'#b97a8c',a:'#a8e0da',A:'#6f9474',e:'#5f9a50',t:'#dfa868',T:'#c99b5c',s:'#dab78c',S:'#8a5a36'};
 // Mobile silhouettes fit within 15 x 17 pixels before snapping each pixel to the 30 x 30 planting grid.
@@ -221,6 +222,13 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
+const FARM_TREES='none';   /* round (old crowns), fir, none */
+function farmTreesDraw(L){
+  if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
+  if(FARM_TREES==='none')return;
+  /* firs like the forest's edge: no bushes, one tree language */
+  L.filter(q=>!q[5]).map(([x,y,r])=>[x,y+Math.round(r*1.05)+3,Math.round(r*2.4)]).sort((a,b)=>a[1]-b[1])
+    .forEach(([x,y,h])=>drawFir(x,y,h,Math.abs(x*7+y)|0,0));}
 function farmLandscape(win){
   const grass=rng(221),rand=rng(5402);
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
@@ -247,8 +255,9 @@ function farmLandscape(win){
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
     R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
-  farmBush(4,528,7,win,false);farmTree(-10,572,15,win);farmBush(14,600,6,win,true);
-  farmBush(226,616,6,win,false);
+  const ft=[];const T=(x,y,r,w,o)=>ft.push([x,y,r,w,o,0]),B=(x,y,r,w,b)=>ft.push([x,y,r,w,b,1]);
+  B(4,528,7,win,false);T(-10,572,15,win);B(14,600,6,win,true);
+  B(226,616,6,win,false);
   for(let i=0;i<200;i++){
     const x=Math.floor(rand()*240),y=616+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>681&&y<946&&x>14&&x<226)continue;
@@ -270,21 +279,22 @@ function farmLandscape(win){
   // Clumps leave open breaks between crowns. The cottage is the tallest landmark.
   for(const [x,y,r] of [[3,628,22],[218,615,24],
     [6,972,24],[70,996,15],[176,998,17],[234,971,26]])
-    farmTree(x,y,r,win,{fruit:x===176?5:0});
+    T(x,y,r,win,{fruit:x===176?5:0});
   for(const [x,y,r] of [[9,662,11],[22,670,7],[231,687,9],[5,759,7],[0,784,11],[234,825,8],[238,853,11],[12,939,8]])
-    farmBush(x,y,r,win,true);
+    B(x,y,r,win,true);
   for(const side of [-1,1])for(let u=0;u<OX;u+=72){
     const x=120+side*(149+u);
     for(let i=0;i<4;i++){
       const y=643+i*93+Math.floor(rand()*39);
-      farmTree(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
-      if(i%2===0)farmTree(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
-      if(i%2===1)farmBush(x-side*18,y+28,7,win,false);
+      T(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
+      if(i%2===0)T(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
+      if(i%2===1)B(x-side*18,y+28,7,win,false);
     }
   }
   // Plant an old apple tree beside the harvest stand.
-  farmTree(34,638,18,false,{fruit:6});
-  for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
+  T(34,638,18,false,{fruit:6});
+  farmTreesDraw(ft);
+  if(FARM_TREES==='round')for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
 }
@@ -684,7 +694,7 @@ const vgNextSeed=()=>VEG.find(v=>v.lv===vgLevel()+1);
 /* Sisi, 15 Dec 2026: "more visible, nicht nur unten ganz klein": the level is a big gold star with the number in it, top
    left, the word and a bar beside it (lvStarPaint in 12-levels.js draws the star). Tap it for the level card. */
 const vgLvChip=(()=>{if(!document.getElementById('coins'))return null;const b=document.createElement('button');b.type='button';b.id='lvl';b.className='lvlp';
-  const sw=document.createElement('span');sw.className='lvsw';const st=document.createElement('canvas');st.className='lvstar';st.width=21;st.height=20;const sn=document.createElement('span');sn.className='lvsn';sw.append(st,sn);
+  const sw=document.createElement('span');sw.className='lvsw';const st=document.createElement('canvas');st.className='lvstar';st.width=21;st.height=21;const sn=document.createElement('span');sn.className='lvsn';sw.append(st,sn);
   const col=document.createElement('span');col.className='lvc';const t=document.createElement('span');t.className='lvn';const bar=document.createElement('span');bar.className='lvb';bar.appendChild(document.createElement('i'));
   col.append(t,bar);b.append(sw,col);document.body.appendChild(b);b.onclick=()=>openVegLevel();return b;})();
 function vgLvMine(){const x=vgMine().x||0,l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}
