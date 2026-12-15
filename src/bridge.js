@@ -916,7 +916,8 @@
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
      gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
-    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => ({ t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) })).filter(e => e.t && e.at) }; };
+    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
+      if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; } return o; }).filter(e => (e.t || e.p) && e.at) }; };
   window.__letter = {
     async list(host) {
       if (!host || !/^[\w-]{1,64}$/.test(host)) return [];

@@ -1547,13 +1547,13 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Album"], str(g))
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Album"], str(g))
         c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
         chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
         chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Album"], str(G(pg)))
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Album"], str(G(pg)))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1597,6 +1597,14 @@ def friend_letter(pw, chk, device):
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
         chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
         chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
+        pg.evaluate("()=>window.__ltrWrite('uid-andre','p')"); pg.wait_for_timeout(500)
+        chk("a picture: the drawing pad and colours", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 12)
+        bx = pg.locator("#mailM .ltrpad").bounding_box()
+        c.press(pg.locator("#mailM .ltrsw").nth(2)); pg.mouse.move(bx["x"] + 20, bx["y"] + 20); pg.mouse.down(); pg.mouse.move(bx["x"] + bx["width"] - 20, bx["y"] + 20, steps=4); pg.mouse.up()
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
+        p = (row or {}).get("l", [{}])[-1].get("p", "")
+        chk("the picture goes in her row: a red line across", len(p) == 576 and p.count("2") >= 18, str(row)[:200])
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there
