@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2509],["03-forest.js",2649],["03-cafe.js",3379],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7897],["07-thought.js",8107],["07-thought2.js",8626],["07-voyage.js",8975],["07-group.js",9021],["08-garden.js",9196],["08-friendbook.js",9848],["08-ideas.js",10121],["09-cuelume.js",10210],["09-sound.js",12262],["10-play.js",12510],["10-fish.js",13026],["10-dogsheet.js",13431],["10-shiba.js",13433],["10-coins.js",13492],["10-potion.js",14344],["10-car.js",14616],["10-toys.js",14756],["10-zoo.js",14935],["10-whimsy.js",15346],["10-veg.js",15695],["10-gift.js",16590],["10-hearts.js",16649],["10-travel.js",16681],["10-flora.js",16766],["10-lawn.js",16918],["10-alpaca.js",17065],["03-barn.js",17396],["10-folk.js",17610],["10-town.js",17651],["10-serve.js",17761],["10-house.js",18038],["10-cave.js",18354],["10-arcade.js",18552],["10-crush.js",18773],["10-twofold.js",18977],["10-claw.js",19293],["10-booth.js",19478],["10-coop.js",19625],["10-egg.js",20066],["11-sfx.js",20178],["12-compost-chat.js",20467],["12-safety.js",20629],["12-pinboard.js",20723],["12-records.js",20802],["12-polish.js",20846],["12-likes.js",21034],["12-levels.js",21157],["12-juice.js",21282],["12-portal.js",21473],["12-first.js",21562],["13-loop.js",21681]],"gl":3,"b":24892};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2509],["03-forest.js",2649],["03-cafe.js",3379],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7897],["07-thought.js",8107],["07-thought2.js",8626],["07-voyage.js",8975],["07-group.js",9021],["08-garden.js",9196],["08-friendbook.js",9848],["08-ideas.js",10121],["09-cuelume.js",10210],["09-sound.js",12262],["10-play.js",12510],["10-fish.js",13034],["10-dogsheet.js",13439],["10-shiba.js",13441],["10-coins.js",13500],["10-potion.js",14352],["10-car.js",14624],["10-toys.js",14764],["10-zoo.js",14943],["10-whimsy.js",15354],["10-veg.js",15703],["10-gift.js",16598],["10-hearts.js",16657],["10-travel.js",16689],["10-flora.js",16774],["10-lawn.js",16926],["10-alpaca.js",17073],["03-barn.js",17404],["10-folk.js",17618],["10-town.js",17659],["10-serve.js",17769],["10-house.js",18046],["10-cave.js",18362],["10-arcade.js",18560],["10-crush.js",18781],["10-twofold.js",18985],["10-claw.js",19301],["10-booth.js",19486],["10-coop.js",19633],["10-egg.js",20074],["11-sfx.js",20186],["12-compost-chat.js",20475],["12-safety.js",20637],["12-pinboard.js",20731],["12-records.js",20810],["12-polish.js",20854],["12-likes.js",21042],["12-levels.js",21165],["12-juice.js",21290],["12-portal.js",21481],["12-first.js",21570],["13-loop.js",21689]],"gl":3,"b":24900};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797341751',
+      release: 'garden@1797344184',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797341751'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797344184'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2234,7 +2234,7 @@ body.binOn #prompt{visibility:hidden}
 .alpfood{animation:alpfoodin .45s steps(1,end)}
 @keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
 .alpwish{left:84px;top:-36px;animation:alpwish 1.2s steps(1,end) infinite}
-.alpwish.zz{left:96px;top:-64px;animation:none}
+.alpwish.zz{left:72px;top:8px;animation:none}
 .alpbrush{width:72px;height:72px}
 .alpbrush.wait{animation:alpsway 1s steps(1,end) infinite}
 @keyframes alpsway{0%{transform:none}50%{transform:translateX(12px)}}
@@ -15357,8 +15357,16 @@ const alp={x:176,y:244,hx:176,hy:244,tx:176,ty:244,next:performance.now()+9000,d
 // pendRide: walking over to the alpaca to get on
 let riding=false,pendRide=false;
 function alpIdle(){return !riding&&!livePeers().some(p=>p.ride);}
+/* lying down (Sisi, 15 Dec 2026, her reference): a round loaf with the head resting in front on the ground, ears up,
+   eyes shut (a lid with one lash), a pink cheek; drawn from a pixel map, mirrored when it faces right */
+const ALP_LIE=["....C...C.....................","...CKC.CKC....................","...CCCCCCC.......WWWWWWW......","..WCCCCCCCC...WWWCCRRRRCCW....",
+  ".WCCCCCCCCCSWCCCCCCRRRRCCCW...",".CCCCCCCCCCSCCCCCCCYYYYCCCCW..","WCCCHHCCCCCSCCCCCCCYCCYCCCCCW.","WCCCCHCKKCCSCCCCCCCCCCCCCCCCCW",
+  "WWWCCCCCCCSCCCCCCCCCCCCCCCCCCW","NWWWCCCCCSCCCCCCCCCCCCCCCCCCCS","WWWSCCCCSSCCCCCCCCCCCCCCCCCCSS",".SSSSSSSSSSSSSSSSSSSSSSSSSSSS."];
+const ALP_LIEC={W:'#fffdf7',C:'#f6ead2',S:'#d9c4a3',H:'#6e4632',N:'#2a2430',K:'#f4a7b9',R:'#e8506c',Y:'#ffd23f'};
+function drawAlpacaLying(x,y,dir){const w=ALP_LIE[0].length,h=ALP_LIE.length,x0=x-15,y0=y-h;if(X===g)ell(x+1,y,14,2,'rgba(40,80,40,.28)');
+  ALP_LIE.forEach((r,j)=>[...r].forEach((ch,i)=>{const c=ALP_LIEC[ch];if(c)R(dir>0?x0+w-1-i:x0+i,y0+j,1,1,c);}));}
 function drawAlpaca(x,y,dir,frame,t,tuck){
-  x=Math.round(x);y=Math.round(y);const C='#f6ead2',Cl='#fffdf7',Cs='#d9c4a3',H='#6e4632',O='#2a2430';
+  x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f6ead2',Cl='#fffdf7',Cs='#d9c4a3',H='#6e4632',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
   else{ell(x,y,11,2,'rgba(40,80,40,.28)');
   [-6,-3,3,6].forEach((lx,i)=>{const lift=frame&&((i%2)===(frame-1))?1:0;R(x+lx-1,y-7,2,6-lift,Cs);R(x+lx-1,y-1-lift,2,1,H);});}
@@ -19745,11 +19753,11 @@ let alpFace={eyes:'',mouth:0};
 const ALP_GW=32,ALP_GH=35,ALP_GX=18,ALP_GY=33;
 function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_GW;c.height=ALP_GH;alpPicDraw(c,mood,face);return c;}
 function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const keep=X;X=x;
-  try{const nap=alpNapping(alpHere());drawAlpaca(ALP_GX,ALP_GY,-1,0,0,nap);
+  try{const nap=alpNapping(alpHere());drawAlpaca(nap?17:ALP_GX,nap?ALP_GY-5:ALP_GY,-1,0,0,nap);
     face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?9:0),hx=ALP_GX-8-(nap?1:0),ex=hx-1,ey=y-26;
     if(eyes!=='open'&&!nap){const k='#2a2430',ux=hx-1;R(ux,ey,1,1,'#f6ead2');   /* a curved eye: happy is a little arch, shut a little smile */
       if(eyes==='happy'){R(ux-1,ey,1,1,k);R(ux,ey-1,2,1,k);R(ux+2,ey,1,1,k);}else{R(ux-1,ey,1,1,k);R(ux,ey+1,2,1,k);R(ux+2,ey,1,1,k);}}
-    if(face.mouth)R(hx-5,y-23,1,1,'#2a2430');}
+    if(face.mouth&&!nap)R(hx-5,y-23,1,1,'#2a2430');}
   finally{X=keep;}}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
 /* the four action stickers in the HUD's own style (Sisi, 15 Dec 2026: "passen mehr zum aktuellen Stil, nicht so detailreich"):
@@ -19830,7 +19838,7 @@ function alpLow(st){let lo=null,v=3;ALP_NEEDS.forEach(([k])=>{const s=alpSegs(st
 function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
   drawAlpaca(alp.x,alp.y,alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap);
   const x=Math.round(alp.x),y=Math.round(alp.y);
-  if(nap){alpBubble(x,y+4,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
+  if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
   if(visiting||alp.moving)return;const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
 /* the same little white bubble as the game's prompts: ink outline, a tail, a 7-pixel picture */
 function alpBubble(x,y,t,k){if(k==='z'){alpZs(R,x+alp.dir*6,y-30,t,1,'#2a2430');return;}const art=ALP_BUB[k],bx=x+alp.dir*8-5,by=y-46+(Math.floor(t*2)%2);
@@ -24887,7 +24895,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797341751"></script>
+<script src="config.js?v=1797344184"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25055,7 +25063,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 14:35';
+  const BUILD = '15.12. 15:16';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26039,7 +26047,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 14:35';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:16';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
