@@ -58,11 +58,11 @@ const OPT={
 const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes',coat:'none',shirt:'tee'};
 const SHIRT_LABEL={tee:'T-shirt',stripe:'Stripes',hoodie:'Hoodie',turtle:'Turtleneck',crop:'Crop top',tank:'Tank top',heart:'Jumper',star:'Star cami'};
 const COAT_LABEL={none:'No coat',fur:'Fur coat',shrug:'Shrug'};
-const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
+const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',sunhat:'Sun hat',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
 const HAT_LABEL={none:'None',beanie:'Beanie',bucket:'Bucket hat',frog:'Frog hat',party:'Party hat',prop:'Propeller',bobble:'Bobble hat'};
 const FEET_LABEL={shoes:'Shoes',duck:'Slippers',boots:'Rain boots',flip:'Flip-flops',tall:'Tall boots'};
 const BOTTOM_LABEL={skirt:'Skirt',pants:'Pants',shorts:'Shorts',dress:'Dress',swim:'Swimsuit'};
-const HEAD_ACC=['cap','straw','crown','bow'];
+const HEAD_ACC=['cap','straw','crown','bow','sunhat'];
 const HAIR_LABEL={long:'Long',bob:'Bob',bun:'Bun',pony:'Ponytail',short:'Short'};
 
 /* ================= helpers ================= */
@@ -83,7 +83,7 @@ function mix(a,b,t){const A=hex(a),B=hex(b);return toHex(A.map((v,i)=>v+(B[i]-v)
 function shade(c,amt){return amt<0?mix(c,'#000000',-amt):mix(c,'#ffffff',amt);}
 
 /* ================= data model ================= */
-const EXTRA_LOOK={hairColor:['#c27a42'],top:['#2b3550'],acc:['glasses','bow','cap','straw','crown']};
+const EXTRA_LOOK={hairColor:['#c27a42'],top:['#2b3550'],acc:['glasses','bow','cap','straw','crown','sunhat']};   /* sunhat: a level 6 reward (12-levels.js) */
 function cleanLook(l){const o={};for(const k in DEF_LOOK){const ok=(OPT[k]||[]).concat(EXTRA_LOOK[k]||[]);o[k]=(l&&ok.includes(l[k]))?l[k]:DEF_LOOK[k];}return o;}
 const LINK_TITLES={'https://claude.ai/artifact/CJPuQdDQXnnWkWCnHuHcux':'Recruiting landing page','https://claude.ai/artifact/YB33W7TjgC9V4cnaaG5YYB':'Product Education landing page','https://claude.ai/artifact/UW8b7bF8Rk5wKHQ7k9Hveh':'Freiraum website'};
 function cleanLinks(p){
@@ -476,8 +476,7 @@ function resize(){
     // step out, about a sixth, so the pixels stay whole; pinching goes further in or out from there
     if(k>=3&&matchMedia('(pointer:coarse)').matches)k=Math.min(k-1,Math.max(1,Math.round(k*.83)));}
   if(SB.desk){k=Math.max(1,Math.floor(f+.02));pxExact=true;}
-  /* the garden on a phone is one whole step further out than the plain fit (Sisi, 14 Dec 2026 night: "mehr vom Garten, kompakter, maximal fürs Handy"); never below 1.25 CSS px per game pixel */
-  if(scene==='garden'&&!SB.cafe&&innerWidth<=560&&matchMedia('(pointer:coarse)').matches&&(k-1)/dpr0>=1.25)k--;
+  /* the garden on a phone uses the plain fit (Sisi, 15 Dec 2026, after comparing three steps: "eine Stufe näher"; the step out from 14 Dec night is undone) */
   if(compactFarm())k=3;
   baseK=Math.max(1,k);if(zoomWhere()&&zoomN){zoomN=clamp(zoomN,zoomMin(),zoomMax());k=baseK+zoomN;pxExact=true;}
   S=pxExact?k/dpr0:fit;

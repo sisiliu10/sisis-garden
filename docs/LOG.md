@@ -5,6 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 00:55: Level-Belohnungen (live, Sisi: "Alles ok go", "Go go go")
+- Sisi: "will in meinem spiel auch so level rewards haben" (Panfu-Liste als Vorbild, nur die Idee). Jedes Level gibt etwas:
+  2 Erbsen + Vogelscheuche, 3 Mais + Winken, 4 Aubergine + Bienenstock, 5 Melone + Igel, 6 Sonnenblume + Sonnenhut,
+  7 Chili (neuer Samen) + Glühwürmchen, 8 Tanzen, 9 Hase, 10 Goldzwerg + Abzeichen.
+- `12-levels.js`: Level-Karte = Liste (Zahl, Sticker, ein Wort; erreicht bunt, später grau). Sticker 24 x 24 wie die
+  Samen (`tools/lv_stickers.py`), auch im Garten gezeichnet. Nichts gespeichert: alles folgt aus dem Level (veg `x`),
+  Presence `lv` (Haustiere bei Freunden) und `gs` (Geste). Dich selbst antippen -> Wave/Dance. Level-up nutzt `upWow`.
+- Deko steht neben den Beeten (`LV_SPOT`), nie auf einem Platz, den ein neues Beet braucht. Chili: 48 Samen, 12 h, 70.
+- Neue Journey "level rewards". Offen: Deko verschiebbar machen? Mehr als 10 Level?
+
 ## 15 Dec 2026, 00:05: Weggeräumtes finden, Drag & Drop, Sounds (live, Sisi: "live")
 - Wegräumen: Sticker fliegt im Bogen in „+ Add“, der hüpft; „Stored“-Sticker unter „+ Add“ und in der Leiste holen es zurück.
 - Deko ziehen und loslassen; neue Klänge lift/drop/stow (vorher war `Sfx.pop` gar nicht da, Wegräumen war stumm), Vibration beim Absetzen.
