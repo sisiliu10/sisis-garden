@@ -142,6 +142,7 @@ login: Supabase. Email: Resend.
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
   picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
+  Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Journeys "cottage drag", "big drag".
   Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
   Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
