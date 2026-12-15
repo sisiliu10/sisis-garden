@@ -250,6 +250,9 @@ login: Supabase. Email: Resend.
   Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
   A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
   parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
+  (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
+  on the device). Old v/w letters stay stored, hidden.
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).
