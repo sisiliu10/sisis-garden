@@ -231,6 +231,7 @@ window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 function gardenDown(e){
   if(voy)return;
+  if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
   if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
   if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
@@ -251,6 +252,7 @@ function gardenDown(e){
   if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
+  if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
   if(zooTapAt(lx,ly))return;   // an animal visiting
@@ -307,7 +309,7 @@ function wSubTabs(){const o=document.createElement('div');o.className='opt gen w
   WSUBS.forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.className='wsub'+(wSub===k?' on':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',wSub===k);
     const ic=document.createElement('i');ic.appendChild(wSubCv(k));b.appendChild(ic);const n=document.createElement('span');n.textContent=lab;b.appendChild(n);
     b.onclick=()=>{wSub=k;buildCreator();};o.appendChild(b);});return o;}
-function wOptions(k){return (isOwner?OPT[k]:(EXTRA_LOOK[k]||[]).filter(v=>!SHOP_ACC.includes(v)).concat(OPT[k])).concat(k==='acc'?SHOP_ACC.filter(owns):[]);}
+function wOptions(k){return (isOwner?OPT[k]:(EXTRA_LOOK[k]||[]).filter(v=>!SHOP_ACC.includes(v)&&v!=='sunhat').concat(OPT[k])).concat(k==='acc'?SHOP_ACC.filter(owns).concat(vgLvMine().l>=6?['sunhat']:[]):[]);}
 function miniCv(w,h,draw,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls||'mini';const x=c.getContext('2d'),keep=X;try{X=x;draw(x);}catch(e){}finally{X=keep;}return pxCanvas(c);}
 // a head and shoulders of the avatar with one thing changed
 function headCv(change){const L=Object.assign({},me().look,change);return miniCv(18,20,x=>drawAvatar(x,9,30,L,{shadow:false,t:0}),'mini head');}
