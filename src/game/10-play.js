@@ -1,23 +1,47 @@
 /* ================= actions: hug, kiss, push ================= */
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
-[['pill','🦙 Ride along'],['swing','🎐 Give a push'],['kiss','💋 Kiss'],['push','💨 Push'],['balloon','💦 Balloon']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=l;b.dataset.k=k;
-  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+/* tap a friend: a card of stickers, one word each (Sisi, 14 Dec 2026: sticker style everywhere, more to do with friends) */
+const ACT_ART={
+  wave:['Wave',P=>{P(3,3,2,6,'#f0c8a0');P(6,1,2,8,'#f0c8a0');P(9,1,2,8,'#f0c8a0');P(12,3,2,6,'#f0c8a0');P(3,8,11,5,'#f0c8a0');P(1,8,2,3,'#f0c8a0');P(2,10,2,2,'#f0c8a0');
+    P(4,13,9,2,'#f0c8a0');P(12,8,2,5,'#d9a57a');P(6,1,1,2,'#fffdf7');P(9,1,1,2,'#fffdf7');P(0,1,1,3,'#5b9bd5');P(15,1,1,3,'#5b9bd5');}],
+  hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
+    P(4,4,2,1,'#ff8fa6');P(3,5,1,2,'#ff8fa6');P(11,6,2,2,'#c9384e');P(9,9,2,2,'#c9384e');}],
+  kiss:['Kiss',P=>{P(3,6,4,2,'#e8506c');P(9,6,4,2,'#e8506c');P(2,8,12,2,'#e8506c');P(3,10,10,2,'#c9384e');P(5,12,6,1,'#c9384e');P(3,9,10,1,'#9a2a3e');P(4,7,2,1,'#ff8fa6');
+    P(12,1,1,1,'#ff8fa6');P(14,1,1,1,'#ff8fa6');P(12,2,3,1,'#ff8fa6');P(13,3,1,1,'#ff8fa6');}],
+  push:['Push',P=>{P(3,5,6,5,'#eef2f6');P(5,3,4,2,'#eef2f6');P(8,4,4,6,'#eef2f6');P(2,7,1,2,'#eef2f6');P(3,9,9,1,'#cfd6da');
+    P(13,4,3,1,'#5b9bd5');P(14,7,2,1,'#5b9bd5');P(13,10,3,1,'#5b9bd5');}],
+  balloon:['Splash',P=>{P(5,3,6,8,'#4fb3e8');P(4,4,8,6,'#4fb3e8');P(6,11,4,1,'#2f7fc0');P(7,12,2,2,'#2f7fc0');P(6,4,2,2,'#bfe9ff');P(10,6,1,4,'#2f7fc0');
+    P(1,11,1,2,'#4fb3e8');P(14,10,1,2,'#4fb3e8');}],
+  swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c9925e');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#5b9bd5');P(15,8,1,3,'#5b9bd5');}],
+  pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6e7c8');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
+    P(7,6,2,1,'#e6d0a8');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#c9384e');P(5,11,1,2,'#f2c94c');P(10,11,1,2,'#f2c94c');}]};
+['wave','hug','kiss','push','balloon','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+  const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
+  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+function actArt(){actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.src=hudSticker(ACT_ART[i.parentNode.dataset.k][1]);});}   /* hudSticker lives in 12-polish.js, later in the file */
 // report or block whoever you tapped (quieter than the play buttons)
 {const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
 [['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
-function openActMenu(p,cx,cy){actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actMenu.classList.add('show');
+function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
-let pendAct=null;
+let pendAct=null,actFromId=null,myWaveUntil=0;
+window.__actMenu=(cx,cy)=>openActMenu({id:'test-peer',u:'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
+/* a wave: a little paper bubble with a waving hand over whoever waved, for under two seconds (drawn in 13-loop.js) */
+function waveFrom(id,now){if(!id){myWaveUntil=now+1800;return;}if(ghosts[id])ghosts[id].waveUntil=now+1800;}
+function waveBubbles(t){const now=performance.now(),L=[];
+  if(myWaveUntil>now)L.push([av.x,av.y-(av.kh||0)-30]);
+  livePeers().forEach(p=>{const gh=ghosts[p.id];if(p.scene==='garden'&&gh&&gh.waveUntil>now)L.push([p.x,p.y-30]);});
+  L.forEach(([x,y])=>actBubbleDraw(Math.round(x),Math.round(y),'wave',t));}
 function fireAct(k,id){const q=peerById(id);if(!q)return;actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
   av.back=k==='balloon'?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
 function goAct(k,id){const p=peerById(id);if(!p)return;if(av.swim||av.jump||knock)return;
   if(mySeat!==null&&k!=='balloon')standUp();
-  if(k==='balloon'){fireAct(k,id);return;}
+  if(k==='balloon'||k==='wave'){fireAct(k,id);return;}
   pendAct={k,id,t0:performance.now(),aim:0};}
 function tickPendAct(){
   const P=pendAct;if(!P)return;const q=peerById(P.id),now=performance.now();
@@ -29,6 +53,8 @@ function tickPendAct(){
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
   const now=performance.now();
+  if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
+  if(k==='wave'){waveFrom(fromMe?null:actFromId,now);try{Sfx.bub(.55);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:ax+(Math.random()*10-5),y:ay-30-Math.random()*4,vy:-8,life:.45});if(toMe)heartBurst(bx,by,2);return;}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
@@ -100,14 +126,14 @@ function processActs(){
   const mine=myPeer(),now=Date.now();
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
-    if(!['hug','kiss','push','balloon','swing','fling'].includes(a.k))continue;
+    if(!['hug','kiss','push','balloon','swing','fling','wave'].includes(a.k))continue;
     const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
     const love=a.k==='hug'||a.k==='kiss';
     if(toMe){bx=av.x;by=av.y;}else{const gt=ghosts[a.to];if(!gt)continue;bx=gt.x;by=gt.y;if(love)gt.heartUntil=performance.now()+1800;}
     if(love)from.heartUntil=performance.now()+1800;
-    actFx(a.k,from.x,from.y,bx,by,false,toMe,a.to);}
+    actFromId=p.peer;actFx(a.k,from.x,from.y,bx,by,false,toMe,a.to);actFromId=null;}
 }
 addEventListener('pointerdown',e=>{if(!actMenu.contains(e.target))closeActMenu();},true);
 
@@ -218,7 +244,7 @@ function updatePillion(){
   av.x=d.x;av.y=d.y;av.dir=(ghosts[d.id]&&ghosts[d.id].dir)||av.dir;av.moving=d.moving;av.target=null;av.swim=false;
 }
 function goRide(){if(av.swim||av.jump||knock||mySeat!==null||passOf)return;pendRide=true;av.run=false;av.target={x:alp.x,y:alp.y+3};}
-function mount(){pendRide=false;riding=true;Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
+function mount(){pendRide=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
   alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
   const nx=av.x-(av.dir||1)*11;if(!blocked(nx,av.y+2)&&!isWater(nx,av.y+2)){av.x=nx;av.y+=2;}lastPres='';}
@@ -235,13 +261,14 @@ function alpLeader(){
 function updateAlpaca(dt){
   updatePillion();
   if(scene!=='garden')return;
-  if(riding){alp.x=av.x;alp.y=av.y;return;}
+  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
   const L=alpLeader();
   if(!L.me&&!pendRide){const a=L.peer.ap;
     if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
       alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
   if(pendRide){if(!alpIdle()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-(alp.y+3))<11){mount();return;}else if(!av.target)pendRide=false;}
+  if(alpNapping(alpHere())){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
     if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}

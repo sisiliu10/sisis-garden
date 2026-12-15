@@ -224,7 +224,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
-  floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
+  fwFold();floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));
   digItems(t).forEach(o=>list.push(o));   /* the shovel's dig spot (03-barn.js) */   // the wild patches (10-lawn.js)
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
@@ -233,7 +233,7 @@ function render(t){
   for(let r0=0;r0<lineRows();r0++)list.push({y:CLN.rows[r0],d:()=>drawLineRow(r0,t)});
   list.push({y:CLN.by,d:()=>drawBasket()});
   list.push({y:COMP.y,d:()=>drawCompost(t)});
-  if(alpIdle())list.push({y:alp.y,d:()=>drawAlpaca(alp.x,alp.y,alp.dir,alp.moving?Math.floor(t*5)%2+1:0,t)});
+  if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
   if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
@@ -295,7 +295,8 @@ function render(t){
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3a2a2a');});
   g.restore();
   drawAtmosphere(t);
-  if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}   /* action bubbles stay bright at night, like UI */
+  if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
+  g.save();g.translate(VX,OY-camR);waveBubbles(t);g.restore();   /* friends waving (10-play.js) */   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden').map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){

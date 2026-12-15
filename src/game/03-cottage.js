@@ -39,6 +39,9 @@ function houseBlocked(x,y){
   if(y>RH-3&&!inDoor) return true;
   for(const [a,b,c,d] of HCOL) if(x>a&&x<c&&y>b&&y<d) return true;
   if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
+  if(hereOwns('sofa')&&x>SOFA_AT[0]-25&&x<SOFA_AT[0]+25&&y>SOFA_AT[1]-10&&y<SOFA_AT[1]+2) return true;
+  if(hereOwns('ctab')&&x>CTAB_AT[0]-12&&x<CTAB_AT[0]+12&&y>CTAB_AT[1]-5&&y<CTAB_AT[1]+2) return true;
+  if(hereOwns('pshelf')&&x>PSHELF_AT[0]-2&&x<PSHELF_AT[0]+26&&y>PSHELF_AT[1]-8&&y<PSHELF_AT[1]+2) return true;
   return false;
 }
 function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
@@ -256,6 +259,9 @@ function renderHouse(t){
       R(22,102,8,5,'#f4a7b9');R(22,102,8,1,'#ffc8d4');
       R(11,120,2,2,'#3a2416');R(39,120,2,2,'#3a2416');
     }},
+    {y:hereOwns('sofa')?SOFA_AT[1]:-99,d:()=>{if(hereOwns('sofa'))drawSofa(...SOFA_AT);}},
+    {y:hereOwns('ctab')?CTAB_AT[1]:-99,d:()=>{if(hereOwns('ctab'))drawCoffeeTable(...CTAB_AT);}},
+    {y:hereOwns('pshelf')?PSHELF_AT[1]:-99,d:()=>{if(hereOwns('pshelf'))drawPlantShelf(...PSHELF_AT);}},
     {y:hereOwns('lamp')?130+HDY:-99,d:()=>{if(hereOwns('lamp')){g.save();g.translate(0,HDY);drawFloorLamp(nt>.3);g.restore();}}},
     {y:xmasOn()?-99:163+HDY,d:()=>{if(xmasOn())return;g.save();g.translate(HDX,HDY); // plant (in the Christmas weeks the tree stands in its corner instead)
       R(170,150,16,13,'#a8462c');R(169,150,18,3,'#d9744c');R(171,153,14,1,'#c0573a');

@@ -40,7 +40,7 @@ def first_visit(pw, chk, device):
 
 # 2 ---------------------------------------------------------------------------
 def visitor_read_only(pw, chk, device):
-    # a visitor sees the host's plants and can tap them for their name, but nothing changes (no watering, no pulling up)
+    # a visitor who is not a friend sees the host's plants and can tap them for their name, but nothing changes (no watering, no pulling up)
     import json
     c = Ctx(pw, device); pg = c.pg
     now = int(time.time() * 1000)
@@ -1509,11 +1509,65 @@ def music(pw, chk, device):
         c.close()
 
 
+# --- friends: water a friend's plants, the friend's game folds it in; tap a friend: stickers (Sisi, 14 Dec 2026) -------
+def friend_water(pw, chk, device):
+    import json
+    c = Ctx(pw, device); pg = c.pg
+    now = int(time.time() * 1000)
+    plants = {"p": [{"k": "tree", "x": 150, "y": 250, "t": now - 600000, "b": 0, "w": 0}, {"k": "sunflower", "x": 70, "y": 236, "t": now - 9000000, "b": 0, "w": 0}], "v": 5}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/uid-andre/x/flora']={path:'gardens/uid-andre/x/flora',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % json.dumps(plants))
+    F = lambda: pg.evaluate("()=>window.__flora_state()")
+    row = lambda: pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/fw-uid-andre']||{}).data)||null", SISI)
+    try:
+        # Sisi visits her friend André: his plants are thirsty, she may water them
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow');}"); pg.wait_for_timeout(1200)
+        chk("friend: the plants are there", wait_text_fn(pg, lambda: F()["n"] == 2, 8000), str(F()))
+        coins = int(pg.locator("#coinN").inner_text() or 0)
+        p0 = F()["plants"][0]["prog"]
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(3500)
+        r = row()
+        chk("friend: a tap waters it, written only in her own row", r is not None and len(r["p"]) == 1 and r["n"] == "Sisi", str(r))
+        chk("friend: it grows a third of the way at once", F()["plants"][0]["prog"] > p0 + .25, str(F()))
+        chk("friend: she gets 2 coins", int(pg.locator("#coinN").inner_text() or 0) == coins + 2)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(2500)
+        chk("friend: the same plant only once a day", len(row()["p"]) == 1, str(row()))
+        host = pg.evaluate("()=>((window.__store['gardens/uid-andre/x/flora']||{}).data||{}).p[0].b")
+        chk("friend: the host's own row is untouched", host == 0, str(host))
+        # tap a friend: one card of stickers with one word each
+        pg.evaluate("()=>{const r=document.getElementById('c').getBoundingClientRect();window.__actMenu(r.left+r.width/2,r.top+r.height*.6);}"); pg.wait_for_timeout(300)
+        words = [pg.locator("#actMenu .amc", has_text=w) for w in ("Wave", "Hug", "Kiss", "Push", "Splash")]
+        chk("tap a friend: stickers Wave, Hug, Kiss, Push, Splash", all(seen(w) for w in words))
+        c.press(words[0]); pg.wait_for_timeout(300)
+        chk("Wave closes the card", not seen(pg.locator("#actMenu .amc").first))
+    finally:
+        c.close()
+    # back home as Sisi: André watered her tree; her game folds it in and tells her
+    c = Ctx(pw, device); pg = c.pg
+    mine = {"p": [{"k": "tree", "x": 150, "y": 250, "t": now - 600000, "b": 0, "w": 0}], "v": 5}
+    fw = {"d": "x", "n": "André", "p": [{"t": now - 600000, "b": 8 * 3600000, "at": now - 60000}]}
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/flora']={path:'gardens/%s/x/flora',data:%s};"
+                              "v['gardens/uid-andre/x/fw-%s']={path:'gardens/uid-andre/x/fw-%s',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (SISI, SISI, json.dumps(mine), SISI, SISI, json.dumps(fw)))
+    F = lambda: pg.evaluate("()=>window.__flora_state()")
+    try:
+        pg.goto(BASE + "?u=" + SISI)
+        pg.evaluate("()=>window.__area('meadow')")
+        told = wait_text_fn(pg, lambda: pg.locator(".ptag", has_text="André watered your plants").count() > 0, 8000)
+        chk("host: 'André watered your plants'", told)
+        chk("host: the tree took the water", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] > .3, 4000), str(F()))
+    finally:
+        c.close()
+
+
 JOURNEYS = [
     ("D first visit", first_visit, DESKTOP),
     ("P first visit", first_visit, PHONE),
     ("D visitor read-only", visitor_read_only, DESKTOP),
     ("P visitor read-only", visitor_read_only, PHONE),
+    ("D friend water", friend_water, DESKTOP),
+    ("P friend water", friend_water, PHONE),
     ("D sow+water", sow_and_water, DESKTOP),
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),
@@ -2682,4 +2736,47 @@ def house_more(pw, chk, device):
         c.close()
 
 
+def alpaca_card(pw, chk, device):
+    """Sisi, 14 Dec 2026: the alpaca gets a care card: name, big picture, four need bars, Feed / Ride / Nap / Brush."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("alp")
+    A = lambda: pg.evaluate("()=>window.__alpState()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Al")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow')}"); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__alpSpot()")); pg.wait_for_timeout(600)
+        card = pg.locator("#alpM.show")
+        chk("tapping the alpaca opens its card", seen(card))
+        chk("the card shows its name and four bars", "MOCHI" in pg.locator("#alpN").inner_text().upper() and pg.locator("#alpM [role=meter]").count() == 4, str(A()))
+        pg.evaluate("()=>window.__alpSet({f:3,j:3,r:3,c:3,w:''})"); pg.evaluate("()=>window.__alpCrate({})"); pg.wait_for_timeout(200)
+        chk("with an empty crate there is nothing to feed", pg.locator("#alpM button[data-k=Feed]").is_disabled())
+        pg.evaluate("()=>window.__alpCrate({carrot:1,pumpkin:1})"); pg.wait_for_timeout(200)
+        c.press(pg.locator("#alpM button[data-k=Feed]")); pg.wait_for_timeout(400)
+        crate = pg.evaluate("()=>window.__veg_state().crate")
+        chk("feeding takes the cheaper vegetable from the crate and fills Food", A()["f"] == 5 and crate.get("carrot", 0) == 0 and crate.get("pumpkin") == 1, str(A()) + str(crate))
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(300)
+        chk("brushing makes it fluffier", A()["c"] == 4, str(A()))
+        c.press(pg.locator("#alpM button[data-k=Nap]")); pg.wait_for_timeout(300)
+        chk("a nap: it lies down and the Nap sticker waits", A()["nap"] and pg.locator("#alpM button[data-k=Nap]").is_disabled(), str(A()))
+        pg.locator("#alpN").click(); pg.wait_for_timeout(200)
+        pg.locator("#alpN input").fill("Lulu<b>"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
+        chk("tapping the name renames it (plain letters only)", A()["n"] == "Lulub", str(A()))
+        pg.evaluate("()=>window.__alpSet({f:7,j:7,r:7,c:6,z:0,w:''})"); pg.wait_for_timeout(200)
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(400)
+        chk("all green: a ball of wool goes into the crate, once a day", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1, str(A()))
+        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(300)
+        chk("and only once", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1)
+        pg.evaluate("()=>{window.__alpSkip=3*864e5}"); pg.wait_for_timeout(1300)
+        st = A()
+        chk("away for three days: the bars are low but never empty", all(st[k] == 1 for k in "fjrc"), str(st))
+        pg.evaluate("()=>{window.__alpSkip=0}")
+        c.press(pg.locator("#alpM button[data-k=Ride]"))
+        chk("Ride closes the card and you get on", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__alpRiding()"), 6000) and not seen(card))
+    finally:
+        c.close()
+
+
 JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]
+JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]

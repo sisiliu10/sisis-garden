@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",513],["03-cottage.js",1206],["03-kitchen.js",1893],["03-arcroom.js",2083],["03-treehouse.js",2482],["03-forest.js",2622],["03-cafe.js",3353],["03-cafe-art.js",4813],["03-cafe-yard.js",5139],["03-focus.js",5426],["04-quiz.js",5695],["04-games.js",6344],["04-party.js",6545],["04-hang.js",6669],["04-slf.js",6779],["04-draw.js",6880],["05-live.js",7083],["06-ui.js",7187],["07-world.js",7456],["07-worldmap.js",7837],["07-thought.js",8047],["07-thought2.js",8566],["07-voyage.js",8915],["07-group.js",8961],["08-garden.js",9136],["08-friendbook.js",9786],["08-ideas.js",10058],["09-cuelume.js",10147],["09-sound.js",12199],["10-play.js",12447],["10-fish.js",12930],["10-dogsheet.js",13335],["10-shiba.js",13337],["10-coins.js",13396],["10-potion.js",13893],["10-car.js",14165],["10-toys.js",14305],["10-zoo.js",14484],["10-whimsy.js",14880],["10-veg.js",15229],["10-travel.js",16142],["10-flora.js",16220],["10-lawn.js",16327],["03-barn.js",16474],["10-folk.js",16683],["10-town.js",16724],["10-house.js",16837],["10-cave.js",17153],["10-arcade.js",17351],["10-crush.js",17572],["10-twofold.js",17776],["10-claw.js",18092],["10-booth.js",18277],["10-coop.js",18424],["10-egg.js",18865],["11-sfx.js",18977],["12-compost-chat.js",19247],["12-safety.js",19409],["12-pinboard.js",19503],["12-records.js",19582],["12-polish.js",19626],["12-levels.js",19815],["12-juice.js",19924],["12-portal.js",20115],["12-first.js",20204],["13-loop.js",20322]],"gl":3,"b":23379};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",513],["03-cottage.js",1206],["03-kitchen.js",1899],["03-arcroom.js",2089],["03-treehouse.js",2488],["03-forest.js",2628],["03-cafe.js",3359],["03-cafe-art.js",4819],["03-cafe-yard.js",5145],["03-focus.js",5432],["04-quiz.js",5701],["04-games.js",6350],["04-party.js",6551],["04-hang.js",6675],["04-slf.js",6785],["04-draw.js",6886],["05-live.js",7089],["06-ui.js",7193],["07-world.js",7462],["07-worldmap.js",7843],["07-thought.js",8053],["07-thought2.js",8572],["07-voyage.js",8921],["07-group.js",8967],["08-garden.js",9142],["08-friendbook.js",9792],["08-ideas.js",10064],["09-cuelume.js",10153],["09-sound.js",12205],["10-play.js",12453],["10-fish.js",12963],["10-dogsheet.js",13368],["10-shiba.js",13370],["10-coins.js",13429],["10-potion.js",13970],["10-car.js",14242],["10-toys.js",14382],["10-zoo.js",14561],["10-whimsy.js",14957],["10-veg.js",15306],["10-travel.js",16222],["10-flora.js",16300],["10-lawn.js",16452],["10-alpaca.js",16599],["03-barn.js",16774],["10-folk.js",16983],["10-town.js",17024],["10-house.js",17137],["10-cave.js",17453],["10-arcade.js",17651],["10-crush.js",17872],["10-twofold.js",18076],["10-claw.js",18392],["10-booth.js",18577],["10-coop.js",18724],["10-egg.js",19165],["11-sfx.js",19277],["12-compost-chat.js",19561],["12-safety.js",19723],["12-pinboard.js",19817],["12-records.js",19896],["12-polish.js",19940],["12-levels.js",20129],["12-juice.js",20238],["12-portal.js",20429],["12-first.js",20518],["13-loop.js",20636]],"gl":3,"b":23730};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797319554',
+      release: 'garden@1797320291',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797319554'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797320291'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -684,7 +684,7 @@
   }
   #homeHint.up:before{top:auto;bottom:-6px;border-top:6px solid var(--ink,#2a2430);border-bottom:0}
 #clTip{position:fixed;display:none;z-index:7;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:6px 6px 6px 10px;font-size:15px;max-width:min(300px,calc(100vw - 12px))}#clTip.show{display:flex}#clTip span{overflow-wrap:anywhere}
-#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(380px,calc(100vw - 12px));gap:6px;z-index:7}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
+#actMenu{position:fixed;display:none;flex-wrap:wrap;justify-content:center;max-width:min(372px,calc(100vw - 12px));gap:2px 0;z-index:7;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:8px 6px 4px}#actMenu.show{display:flex}#actMenu .btn{white-space:nowrap}
 #bMusic.off{opacity:.45;text-decoration:line-through}
 
 /* aquarium */
@@ -2152,6 +2152,42 @@ button.bnup .bnlvw{margin-right:6px}
 .lvgb:active canvas{transform:translateY(2px)}
 #lvl.lvlp::before{content:'';display:inline-block;width:18px;height:18px;margin-right:3px;vertical-align:middle;background:var(--star) center/contain no-repeat;image-rendering:pixelated}
 .lvbadge{width:29px;height:29px;vertical-align:middle;margin-left:6px}
+
+/* tap a friend: stickers, one word each (10-play.js) */
+#actMenu .amc{width:68px;gap:3px;padding:2px 0}#actMenu .amc img{width:40px;height:40px}#actMenu .amc b{font-size:13px;line-height:16px}
+#actMenu .btn.quiet{background:none;border:0;box-shadow:none;padding:4px 8px 2px;font-size:12px;color:#9f9ca2}
+
+/* ---- the alpaca's care card: periwinkle panel, white tile for the portrait (Sisi's look, 14 Dec 2026) ---- */
+#alpM .alpp{--cut:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
+  width:min(320px,100%);position:relative;text-align:center;background:#2a2430;padding:3px;clip-path:var(--cut)}
+#alpM .alpp::before{content:"";position:absolute;inset:3px;background:#fffdf7;clip-path:var(--cut)}
+#alpM .alpp::after{content:"";position:absolute;inset:6px;background:#8fa0d6;clip-path:var(--cut)}
+#alpM .alpp>*{position:relative;z-index:1}
+#alpM .alpp{padding:22px 20px 16px}
+.alpx{position:absolute!important;top:12px;right:12px;width:30px;height:30px;background:#7a90c2;border:0;font:inherit;font-size:22px;line-height:30px;color:#fffdf7;text-shadow:2px 2px 0 #2a2430;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #2a2430}
+.alptile{display:inline-flex;flex-direction:column;align-items:center;background:#fffdf7;padding:14px 26px 8px;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #cfd6da;margin:4px 0 14px}
+.alppic canvas{display:block;image-rendering:pixelated}
+#alpN{display:block;margin-top:8px;font-family:Silkscreen,monospace;font-size:20px;line-height:22px;letter-spacing:1px;text-transform:uppercase;color:#8fa0d6;text-shadow:2px 2px 0 #2a2430}
+.alpbars{display:grid;grid-template-columns:auto auto;justify-content:center;gap:7px 10px;align-items:center;margin:0 0 14px}
+.alprow{display:contents}
+.alprow b{font-size:16px;line-height:18px;text-align:right;color:#fffdf7;text-shadow:2px 2px 0 #2a2430}
+.alpseg{display:flex;gap:2px;padding:2px;background:#2a2430}
+.alpseg i{display:block;width:20px;height:12px;background:#7a90c2;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.alpbtns{display:flex;justify-content:center;gap:8px;margin:2px 0 0}
+.alpbtns .acell{width:62px;padding:8px 0 6px;background:#7a90c2;box-shadow:inset 0 0 0 2px #2a2430,inset 0 0 0 4px #9fc4ef}
+.alpbtns .acell img{width:40px;height:40px}
+.alpbtns .acell b{font-size:14px;color:#fffdf7;text-shadow:2px 2px 0 #2a2430}
+.alpbtns[hidden]{display:none}
+.alpbtns .acell:disabled{opacity:1;filter:grayscale(1) brightness(.85)}
+#alpN.own{cursor:pointer}
+.alpin{width:9em;font-family:Silkscreen,monospace;font-size:18px;line-height:22px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
+.alppic{position:relative}
+.alppic.hop canvas{animation:alphop .5s steps(1,end)}
+@keyframes alphop{0%{transform:translateY(0)}15%{transform:translateY(-6px)}30%{transform:translateY(-9px)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}75%{transform:translateY(-3px)}90%{transform:translateY(0)}}
+.alpfly{position:absolute;left:50%;top:38%;image-rendering:pixelated;animation:alpfly 1.1s steps(1,end) forwards;pointer-events:none}
+@keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
+.alpseg i.new{animation:alpnew .6s steps(1,end) 2}
+@keyframes alpnew{0%{filter:brightness(1.35)}50%{filter:none}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -3741,6 +3777,9 @@ function houseBlocked(x,y){
   if(y>RH-3&&!inDoor) return true;
   for(const [a,b,c,d] of HCOL) if(x>a&&x<c&&y>b&&y<d) return true;
   if(hereOwns('lamp')&&x>32&&x<46&&y>164&&y<173) return true;
+  if(hereOwns('sofa')&&x>SOFA_AT[0]-25&&x<SOFA_AT[0]+25&&y>SOFA_AT[1]-10&&y<SOFA_AT[1]+2) return true;
+  if(hereOwns('ctab')&&x>CTAB_AT[0]-12&&x<CTAB_AT[0]+12&&y>CTAB_AT[1]-5&&y<CTAB_AT[1]+2) return true;
+  if(hereOwns('pshelf')&&x>PSHELF_AT[0]-2&&x<PSHELF_AT[0]+26&&y>PSHELF_AT[1]-8&&y<PSHELF_AT[1]+2) return true;
   return false;
 }
 function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their covers load while you walk to the shelf
@@ -3958,6 +3997,9 @@ function renderHouse(t){
       R(22,102,8,5,'#f4a7b9');R(22,102,8,1,'#e9b9a9');
       R(11,120,2,2,'#3b2a22');R(39,120,2,2,'#3b2a22');
     }},
+    {y:hereOwns('sofa')?SOFA_AT[1]:-99,d:()=>{if(hereOwns('sofa'))drawSofa(...SOFA_AT);}},
+    {y:hereOwns('ctab')?CTAB_AT[1]:-99,d:()=>{if(hereOwns('ctab'))drawCoffeeTable(...CTAB_AT);}},
+    {y:hereOwns('pshelf')?PSHELF_AT[1]:-99,d:()=>{if(hereOwns('pshelf'))drawPlantShelf(...PSHELF_AT);}},
     {y:hereOwns('lamp')?130+HDY:-99,d:()=>{if(hereOwns('lamp')){g.save();g.translate(0,HDY);drawFloorLamp(nt>.3);g.restore();}}},
     {y:xmasOn()?-99:163+HDY,d:()=>{if(xmasOn())return;g.save();g.translate(HDX,HDY); // plant (in the Christmas weeks the tree stands in its corner instead)
       R(170,150,16,13,'#d9483b');R(169,150,18,3,'#cf7652');R(171,153,14,1,'#cf7652');
@@ -11905,7 +11947,7 @@ function gardenDown(e){
   if(!hit)for(const b of skills()){const [bx,by]=posOf(b);if(Math.abs(lx-bx)<BED_W/2+2&&ly>by-BED_H/2-12&&ly<by+BED_H/2+6){hit=b;break;}}
   {const pp=peerAt(lx,ly);if(pp&&!moving){av.run=false;openActMenu(pp,e.clientX,e.clientY);return;}}
   if(!moving&&riding&&Math.abs(lx-av.x)<12&&ly>av.y-36&&ly<av.y+4){dismount();return;}
-  if(!moving&&!riding&&mySeat===null&&alpIdle()&&Math.abs(lx-alp.x)<14&&ly>alp.y-33&&ly<alp.y+4){goRide();return;}
+  if(!moving&&!riding&&mySeat===null&&alpIdle()&&Math.abs(lx-alp.x)<14&&ly>alp.y-33&&ly<alp.y+4){openAlpCard();return;}
   if(!moving&&onSlide(lx,ly)){goSlide();return;}
   if(!moving&&onSeesaw(lx,ly)){goSeesaw(lx);return;}
   if(!moving&&onTramp(lx,ly)){goTramp();return;}
@@ -14944,23 +14986,47 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Lofi.on
 /* ================= actions: hug, kiss, push ================= */
 let myAct=null,actN=0,myHeartUntil=0,myWetUntil=0,knock=null;const actSeen={};
 const actMenu=document.createElement('div');actMenu.id='actMenu';document.body.appendChild(actMenu);
-[['pill','🦙 Ride along'],['swing','🎐 Give a push'],['kiss','💋 Kiss'],['push','💨 Push'],['balloon','💦 Balloon']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=l;b.dataset.k=k;
-  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+/* tap a friend: a card of stickers, one word each (Sisi, 14 Dec 2026: sticker style everywhere, more to do with friends) */
+const ACT_ART={
+  wave:['Wave',P=>{P(3,3,2,6,'#eab892');P(6,1,2,8,'#eab892');P(9,1,2,8,'#eab892');P(12,3,2,6,'#eab892');P(3,8,11,5,'#eab892');P(1,8,2,3,'#eab892');P(2,10,2,2,'#eab892');
+    P(4,13,9,2,'#eab892');P(12,8,2,5,'#cf9670');P(6,1,1,2,'#fffdf7');P(9,1,1,2,'#fffdf7');P(0,1,1,3,'#4b9bd6');P(15,1,1,3,'#4b9bd6');}],
+  hug:['Hug',P=>{P(3,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(2,5,12,3,'#e8506c');P(3,8,10,2,'#e8506c');P(5,10,6,2,'#e8506c');P(7,12,2,1,'#e8506c');
+    P(4,4,2,1,'#f4a7b9');P(3,5,1,2,'#f4a7b9');P(11,6,2,2,'#e8506c');P(9,9,2,2,'#e8506c');}],
+  kiss:['Kiss',P=>{P(3,6,4,2,'#e8506c');P(9,6,4,2,'#e8506c');P(2,8,12,2,'#e8506c');P(3,10,10,2,'#e8506c');P(5,12,6,1,'#e8506c');P(3,9,10,1,'#e8506c');P(4,7,2,1,'#f4a7b9');
+    P(12,1,1,1,'#f4a7b9');P(14,1,1,1,'#f4a7b9');P(12,2,3,1,'#f4a7b9');P(13,3,1,1,'#f4a7b9');}],
+  push:['Push',P=>{P(3,5,6,5,'#eef3f2');P(5,3,4,2,'#eef3f2');P(8,4,4,6,'#eef3f2');P(2,7,1,2,'#eef3f2');P(3,9,9,1,'#cfd6da');
+    P(13,4,3,1,'#4b9bd6');P(14,7,2,1,'#4b9bd6');P(13,10,3,1,'#4b9bd6');}],
+  balloon:['Splash',P=>{P(5,3,6,8,'#7fb2e8');P(4,4,8,6,'#7fb2e8');P(6,11,4,1,'#7a90c2');P(7,12,2,2,'#7a90c2');P(6,4,2,2,'#cfd6da');P(10,6,1,4,'#7a90c2');
+    P(1,11,1,2,'#7fb2e8');P(14,10,1,2,'#7fb2e8');}],
+  swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c99b5c');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#4b9bd6');P(15,8,1,3,'#4b9bd6');}],
+  pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6ead2');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
+    P(7,6,2,1,'#d9c4a3');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#e8506c');P(5,11,1,2,'#ffd23f');P(10,11,1,2,'#ffd23f');}]};
+['wave','hug','kiss','push','balloon','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+  const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
+  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+function actArt(){actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.src=hudSticker(ACT_ART[i.parentNode.dataset.k][1]);});}   /* hudSticker lives in 12-polish.js, later in the file */
 // report or block whoever you tapped (quieter than the play buttons)
 {const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
 [['report','Report'],['block','Block']].forEach(([k,l])=>{const b=document.createElement('button');b.className='btn quiet';b.type='button';b.textContent=l;b.dataset.k=k;
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
-function openActMenu(p,cx,cy){actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'):k==='swing';});actMenu.classList.add('show');
+function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
-let pendAct=null;
+let pendAct=null,actFromId=null,myWaveUntil=0;
+window.__actMenu=(cx,cy)=>openActMenu({id:'test-peer',u:'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
+/* a wave: a little paper bubble with a waving hand over whoever waved, for under two seconds (drawn in 13-loop.js) */
+function waveFrom(id,now){if(!id){myWaveUntil=now+1800;return;}if(ghosts[id])ghosts[id].waveUntil=now+1800;}
+function waveBubbles(t){const now=performance.now(),L=[];
+  if(myWaveUntil>now)L.push([av.x,av.y-(av.kh||0)-30]);
+  livePeers().forEach(p=>{const gh=ghosts[p.id];if(p.scene==='garden'&&gh&&gh.waveUntil>now)L.push([p.x,p.y-30]);});
+  L.forEach(([x,y])=>actBubbleDraw(Math.round(x),Math.round(y),'wave',t));}
 function fireAct(k,id){const q=peerById(id);if(!q)return;actN++;const nn=actN;myAct={k,to:id,n:nn,at:Date.now()};setTimeout(()=>{if(myAct&&myAct.n===nn)myAct=null;},2500);
   av.back=k==='balloon'?q.y<av.y-4:false;if(av.back)av.backHold=performance.now()+700;actFx(k,av.x,av.y,q.x,q.y,true,false,id);}
 function goAct(k,id){const p=peerById(id);if(!p)return;if(av.swim||av.jump||knock)return;
   if(mySeat!==null&&k!=='balloon')standUp();
-  if(k==='balloon'){fireAct(k,id);return;}
+  if(k==='balloon'||k==='wave'){fireAct(k,id);return;}
   pendAct={k,id,t0:performance.now(),aim:0};}
 function tickPendAct(){
   const P=pendAct;if(!P)return;const q=peerById(P.id),now=performance.now();
@@ -14972,6 +15038,8 @@ function tickPendAct(){
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId){
   const now=performance.now();
+  if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
+  if(k==='wave'){waveFrom(fromMe?null:actFromId,now);try{Sfx.bub(.55);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:ax+(Math.random()*10-5),y:ay-30-Math.random()*4,vy:-8,life:.45});if(toMe)heartBurst(bx,by,2);return;}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{splash(bx,by-14,22,.7,false);
     if(toMe)myWetUntil=performance.now()+4000;else if(toId&&ghosts[toId])ghosts[toId].wetUntil=performance.now()+4000;}});return;}
@@ -15043,14 +15111,14 @@ function processActs(){
   const mine=myPeer(),now=Date.now();
   for(const p of ps){if(p.isMe)continue;const a=(p.presence||{}).act;if(!a||typeof a.n!=='number'||actSeen[p.peer]===a.n)continue;
     const first=actSeen[p.peer]===undefined;actSeen[p.peer]=a.n;if(first&&!(a.at&&Math.abs(now-a.at)<8000))continue;
-    if(!['hug','kiss','push','balloon','swing','fling'].includes(a.k))continue;
+    if(!['hug','kiss','push','balloon','swing','fling','wave'].includes(a.k))continue;
     const ss=(p.presence||{}).s,myS=scene==='house'?'h':scene==='island'?'i':scene==='thought'?'t':scene==='group'?'r':'g';if((ss||'g')!==myS)continue;
     const from=ghosts[p.peer];if(!from)continue;
     let bx,by,toMe=a.to===mine;
     const love=a.k==='hug'||a.k==='kiss';
     if(toMe){bx=av.x;by=av.y;}else{const gt=ghosts[a.to];if(!gt)continue;bx=gt.x;by=gt.y;if(love)gt.heartUntil=performance.now()+1800;}
     if(love)from.heartUntil=performance.now()+1800;
-    actFx(a.k,from.x,from.y,bx,by,false,toMe,a.to);}
+    actFromId=p.peer;actFx(a.k,from.x,from.y,bx,by,false,toMe,a.to);actFromId=null;}
 }
 addEventListener('pointerdown',e=>{if(!actMenu.contains(e.target))closeActMenu();},true);
 
@@ -15161,7 +15229,7 @@ function updatePillion(){
   av.x=d.x;av.y=d.y;av.dir=(ghosts[d.id]&&ghosts[d.id].dir)||av.dir;av.moving=d.moving;av.target=null;av.swim=false;
 }
 function goRide(){if(av.swim||av.jump||knock||mySeat!==null||passOf)return;pendRide=true;av.run=false;av.target={x:alp.x,y:alp.y+3};}
-function mount(){pendRide=false;riding=true;Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
+function mount(){pendRide=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
   alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
   const nx=av.x-(av.dir||1)*11;if(!blocked(nx,av.y+2)&&!isWater(nx,av.y+2)){av.x=nx;av.y+=2;}lastPres='';}
@@ -15178,13 +15246,14 @@ function alpLeader(){
 function updateAlpaca(dt){
   updatePillion();
   if(scene!=='garden')return;
-  if(riding){alp.x=av.x;alp.y=av.y;return;}
+  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
   const L=alpLeader();
   if(!L.me&&!pendRide){const a=L.peer.ap;
     if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
       alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
   if(pendRide){if(!alpIdle()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-(alp.y+3))<11){mount();return;}else if(!av.target)pendRide=false;}
+  if(alpNapping(alpHere())){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
     if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
@@ -15911,6 +15980,9 @@ const SHOP=[
   {id:'poster',n:'Poster',p:30,g:'Cottage'},
   {id:'lamp',n:'Floor lamp',p:45,g:'Cottage'},
   {id:'rug',n:'Mint green rug',p:40,g:'Cottage'},
+  {id:'sofa',n:'Sofa',p:120,g:'Cottage'},          /* Sisi, 15 Dec 2026: new furniture for the cottage */
+  {id:'ctab',n:'Coffee table',p:60,g:'Cottage'},
+  {id:'pshelf',n:'Plant shelf',p:80,g:'Cottage'},
   {id:'bow',n:'Bow',p:30,g:'Outfit',acc:1},
   {id:'cap',n:'Cap',p:40,g:'Outfit',acc:1},
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
@@ -16116,6 +16188,42 @@ function decoItems(t){
 // cottage decorations
 function drawPoster(){R(60,7,20,24,'#2a2430');R(61,8,18,22,'#f6ead2');R(62,9,16,12,'#9fc4ef');disc(70,16,3,'#ffd23f');R(62,18,16,3,'#6f9f4a');R(64,23,12,1,'#e8506c');R(64,25,9,1,'#dab78c');R(64,27,11,1,'#dab78c');}
 function drawFloorLamp(night){R(38,100,2,30,'#2d2d35');R(35,129,8,2,'#2d2d35');for(let i=0;i<8;i++){const w=8+Math.round(i*.6)*2;R(39-w/2,92+i,w,1,i===7?'#dfa868':'#f2d16b');R(39-w/2,92+i,1,1,'#dfa868');}R(36,93,2,5,'#f6ead2');if(night){g.globalAlpha=.25;disc(39,104,12,'#f7d3b5');g.globalAlpha=1;}}
+/* the cottage furniture from the catalogue (15 Dec 2026): (cx, by) = centre and floor line */
+const SOFA_AT=[106,118],CTAB_AT=[106,141],PSHELF_AT=[170,160];
+function drawSofa(cx,by){
+  const D='#b97a8c',M='#eba3bb',L='#f4a7b9',W='#5a3420';
+  X.globalAlpha=.2;ell(cx,by,22,3,'#3b2a22');X.globalAlpha=1;
+  R(cx-20,by-22,40,11,D);R(cx-19,by-21,38,9,M);R(cx-19,by-21,38,1,L);R(cx-1,by-20,2,8,D);   /* back, two panels */
+  R(cx-18,by-12,36,7,D);R(cx-18,by-12,36,5,M);R(cx-18,by-12,36,1,L);R(cx,by-12,1,5,D);   /* seat */
+  for(const sx of [-1,1]){const ax=sx<0?cx-23:cx+18;R(ax,by-17,5,13,D);R(ax+1,by-16,3,11,M);R(ax,by-17,5,1,L);R(ax+1,by-17,3,1,'#ffffff');}   /* arms */
+  R(cx-21,by-4,2,4,W);R(cx+19,by-4,2,4,W);R(cx-6,by-4,2,3,W);R(cx+4,by-4,2,3,W);
+  R(cx-15,by-18,8,6,'#f6ead2');R(cx-15,by-18,8,1,'#ffffff');R(cx-15,by-13,8,1,'#d9c4a3');   /* cushions */
+  R(cx+7,by-18,8,6,'#f2d16b');R(cx+7,by-18,8,1,'#f6ead2');R(cx+7,by-13,8,1,'#dfa868');R(cx+10,by-16,2,2,'#dfa868');
+}
+function drawCoffeeTable(cx,by){
+  X.globalAlpha=.2;ell(cx,by,12,2,'#3b2a22');X.globalAlpha=1;
+  R(cx-9,by-6,2,6,'#6b4430');R(cx+7,by-6,2,6,'#6b4430');
+  R(cx-11,by-9,22,3,'#8a5a36');R(cx-11,by-10,22,2,'#cf9670');R(cx-11,by-10,22,1,'#dab78c');
+  R(cx-7,by-12,7,2,'#4b9bd6');R(cx-7,by-12,7,1,'#9fc4ef');R(cx-6,by-14,6,2,'#e8506c');   /* two books */
+  R(cx+3,by-14,4,4,'#fffdf7');R(cx+7,by-13,1,2,'#fffdf7');R(cx+3,by-14,4,1,'#8a5a36');   /* a mug of cocoa */
+}
+function drawPlantShelf(x,by){
+  const Wd='#8a5a36',Wl='#cf9670',P='#cf7652',Pd='#a06c48',G='#4f9e43',Gl='#7dc46c',Gd='#2f7a3a';
+  X.globalAlpha=.2;ell(x+12,by,13,2,'#3b2a22');X.globalAlpha=1;
+  R(x,by-36,2,36,Wd);R(x+22,by-36,2,36,Wd);R(x,by-36,1,36,Wl);
+  for(const sy of [25,13,1]){R(x,by-sy,24,2,Wl);R(x,by-sy+2,24,1,Wd);}
+  const pot=(px,py,w)=>{R(px,py-4,w,4,P);R(px,py-4,w,1,'#e9b9a9');R(px+w-1,py-3,1,3,Pd);};
+  /* top: a trailing ivy */
+  pot(x+4,by-25,6);disc(x+7,by-31,3,G);R(x+6,by-33,2,1,Gl);for(let i=0;i<9;i++)R(x+3-(i%2),by-28+i,1,1,i%3?G:Gd);R(x+11,by-29,1,5,Gd);
+  /* top right: a little cactus */
+  pot(x+15,by-25,5);R(x+16,by-32,3,7,G);R(x+16,by-32,1,7,Gl);R(x+19,by-30,2,2,G);R(x+17,by-33,1,1,'#f4a7b9');
+  /* middle: a fern and a jar */
+  pot(x+3,by-13,7);[[0,-4],[-3,-2],[3,-2],[-2,-6],[2,-6]].forEach(([dx,dy])=>R(x+6+dx,by-17+dy,2,3,G));R(x+6,by-22,1,2,Gl);
+  R(x+15,by-19,5,6,'#a8e0da');R(x+15,by-19,5,1,'#eef3f2');R(x+16,by-16,3,2,'#f2d16b');
+  /* bottom: a watering can and a big pot */
+  R(x+3,by-6,7,5,'#7a90c2');R(x+3,by-6,7,1,'#9fc4ef');R(x+10,by-6,3,1,'#7a90c2');R(x+12,by-7,1,1,'#7a90c2');R(x+5,by-8,3,1,'#7a90c2');
+  pot(x+14,by-1,7);disc(x+17,by-8,3,Gd);disc(x+16,by-9,2,G);R(x+18,by-11,1,1,'#ffd23f');R(x+15,by-10,1,1,'#ffd23f');
+}
 function rugColors(){return hereOwns('rug')?['#6f9474','#a8e0da','#6f9474','#a8e0da']:['#c96f6f','#f4a7b9','#c96f6f','#f4a7b9'];}
 
 /* ---------- hats (drawn on the avatar, front and side view) ---------- */
@@ -16131,7 +16239,7 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
-  const cv=document.createElement('canvas');cv.width=it.id==='car'?64:it.id==='tree'?104:32;cv.height=it.id==='car'?36:it.id==='tree'?118:26;const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||[32,26];cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
@@ -16148,6 +16256,9 @@ function shopPreview(it,bare){
     else if(it.id==='gun'){drawGun(4,20,1);[[21,13,4],[26,7,3],[28,15,2],[17,8,2]].forEach(([bx,by,r])=>{disc(bx,by,r,'#7fb2e8');disc(bx,by,r-1,'#eef3f2');R(bx-1,by-1,1,1,'#ffffff');});}   /* the bubbles as one cloud at the muzzle */
     else if(it.id==='poster'){c.translate(-54,-5);drawPoster();}
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
+    else if(it.id==='sofa')drawSofa(25,25);
+    else if(it.id==='ctab')drawCoffeeTable(16,22);
+    else if(it.id==='pshelf')drawPlantShelf(2,39);
     else if(it.id==='rug'){const k=['#6f9474','#a8e0da','#6f9474','#a8e0da'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
     else if(it.id==='ham'){const H={x0:3,x1:29,y:24};for(const x of [H.x0,H.x1]){R(x-1,H.y-16,2,16,'#8a5a36');R(x-1,H.y-16,1,16,'#a06c48');}for(let x=H.x0+3;x<=H.x1-3;x++){const k=(x-16)/10,yb=H.y-8+Math.round(4*(1-k*k));R(x,yb-3,1,1,'#fffdf7');R(x,yb-2,1,1,'#e8506c');R(x,yb-1,1,1,'#fffdf7');R(x,yb,1,1,'#52a3b4');}}
     else if(it.id==='scope')drawScope(15,25,0,false);
@@ -16180,7 +16291,7 @@ function catBuild(){
 function catWide(){return innerWidth>=720&&innerHeight>=520;}
 /* q: CSS px per art pixel of the stickers (the same on one page) */
 function catSmall(){return innerWidth<356;}
-function catQ(pg){const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')?2:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
+function catQ(pg){const has=id=>pg.items&&pg.items.some(x=>x.id===id);return has('tree')?2:has('pshelf')&&!catSmall()?3:pg.cover?(catSmall()?2:3):catSmall()?2:has('car')?3:4;}
 /* a thing as a die-cut sticker, like the seed stickers: white edge, a thin paper rim, a hard shadow below right */
 function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
@@ -16188,7 +16299,9 @@ function catSticker(pv){
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>120)on[(j+P)*W+i+P]=1;
   const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
   const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);x.drawImage(src,P,P);
+  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);
+  const im=src.getContext('2d').getImageData(0,0,w,h);for(let k=3;k<im.data.length;k+=4)if(im.data[k]<=120)im.data[k]=0;   /* soft floor shadows stay off the sticker */
+  const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(im,0,0);x.drawImage(tmp,P,P);
   const o=pxCanvas(c);o.className='cart-pic';o.style.setProperty('--sw',c.width);o.style.setProperty('--sh',c.height);return o;
 }
 function catSlot(w,it,side){
@@ -17742,6 +17855,7 @@ const VEG=[
   {k:'sunflower',n:'Sunflower',seed:36,ms:10*3600e3,sell:54,lv:6,bo:'#3b2a22'},
   {k:'chili',n:'Chili',seed:48,ms:12*3600e3,sell:70,lv:7,bo:'#1f5a2e'},   /* level 7 reward (Sisi, 14 Dec 2026); its sticker is in 12-levels.js */
   {k:'berry',n:'Berries',bush:true,sell:4},
+  {k:'wool',n:'Wool',bush:true,sell:12},   /* from the alpaca, once a day when all its needs are green (10-alpaca.js): not sown */
   {k:'wood',n:'Firewood',bush:true,sell:8},   // cut with the chainsaw in the barn, 3 a day (03-barn.js): not sown   // from the berry bush, every day: not sown
 ];
 const VSEEDS=VEG.filter(v=>!v.bush);
@@ -17759,6 +17873,7 @@ const VEG_ART={
   cabbage:[['...kkkkkkk...','..kLLlgglgk..','.kLlgGGGgGGk.','kLlgGgggGgGDk','klgGgGgGgGGDk','klgGgGGGgGGDk','kLlgGgggGgGDk','.klggGGGgGDk.','..kDDDDDDDk..','...kkkkkkk...'],{k:VEG_K,L:'#f6ead2',l:'#b8e0a8',g:'#8fd17c',G:'#4f9e43',D:'#4a7a32'}],
   straw:[['.k.k.k.','kgkgkgk','kgGgGgk','.kGDGk.','kkGGGkk','kRrrrrk','kryrrrk','krrryrk','.kryrk.','..krk..','...k...'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b',y:'#f2d16b'}],   // a leaf clump over one fat berry with seeds (Vera)
   beet:[['..k...k..','.kgk.kgk.','.kgGkGgk.','..kGsGk..','...ksk...','..kRRrk..','.kRrrrrk.','.krrrrrk.','..krrrk..','...kkk...'],{...VEG_LEAF,s:'#e8506c',R:'#e8506c',r:'#c96f6f'}],
+  wool:[['..kkkkk..','.kwLwLLk.','kwLLwLLDk','kLwLLwLDk','kLLwLLwDk','kwLLLwDDk','.kDLDLDk.','..kkkkk..'],{k:VEG_K,w:'#fffdf7',L:'#f6ead2',D:'#d9c4a3'}],   /* a ball of alpaca wool */
   wood:[['...kkk...','..kOoOk..','..kOyOk..','..kOoOk..','.kkkkkkk.','kOoOkOoOk','kOyOkOyOk','kOoOkOoOk','.kkk.kkk.'],{k:VEG_K,O:'#a06c48',o:'#cf9670',y:'#dfa868'}],   // three log ends (Sisi, 14 Dec 2026: the chainsaw)
   berry:[['...kk....','..kgGk...','.kGgk.kk.','..kkkkrrk','.krrkrRrk','krRrkrrrk','krrrkkkk.','.krrrRrk.','..krrrrk.','...kkkk..'],{...VEG_LEAF,R:'#c96f6f',r:'#d9483b'}],   // a handful of red berries with a leaf
   pumpkin:[['......kk.....','.....kGk.....','..kkkkGkkkk..','.kyoOooOooOk.','kyoOoooOoooOk','koOoooOoooOok','koOoooOoooODk','koOoooOooODDk','.koOooOooDDk.','..kkkkkkkkk..'],{k:VEG_K,G:'#4f9e43',o:'#f2a03a',O:'#f2a03a',y:'#f2d16b',D:'#cf7652'}],
@@ -18633,7 +18748,8 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   R(L+1,T,11,1,INK);R(L+1,T+10,11,1,INK);R(L,T+1,1,9,INK);R(L+12,T+1,1,9,INK);R(L+1,T+1,11,9,PAP);R(L+1,T+9,11,1,'#d9c4a3');
   R(x-1,T+11,3,1,INK);R(x,T+11,1,1,PAP);R(x,T+12,1,1,INK);   /* the tail points down at the thing */
   const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
-  if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
+  if(kind==='wave'){I(3,2,1,4,'#eab892');I(5,1,1,5,'#eab892');I(7,1,1,5,'#eab892');I(9,2,1,4,'#eab892');I(2,5,1,2,'#eab892');I(3,5,7,3,'#eab892');I(4,8,5,1,'#cf9670');I(8,5,2,3,'#cf9670');}
+  else if(kind==='water'){I(6,2,1,1,'#4b9bd6');I(5,3,3,2,'#4b9bd6');I(4,5,5,3,'#4b9bd6');I(5,8,3,1,'#7a90c2');I(5,5,1,2,'#a8e0da');}
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c99b5c');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#d9c4a3');I(6,6,1,1,'#d9c4a3');I(8,6,1,1,'#d9c4a3');}}
 // Camera and travel belong to the outdoor map, independently of walking.
@@ -18735,12 +18851,13 @@ const flNow=()=>Date.now()+(window.__flSkip||0);   // the tests can move the clo
 function flClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));
   const p=(Array.isArray(o.p)?o.p:[]).filter(q=>q&&typeof q==='object'&&floraBy(q.k)&&Number.isFinite(+q.t)&&Number.isFinite(+q.x)&&Number.isFinite(+q.y)).slice(0,FL_MAX)
     .map(q=>({k:q.k,x:Math.round(+q.x),y:Math.round(+q.y),t:Math.floor(+q.t),b:n(q.b,1e10),w:n(q.w,4e12)}));
-  return {p,v:n(o.v,1e9)};}
-let flMe=null,flHost=null,flHostId='',flHostAt=0,flPull=null;
+  const g={};Object.keys(o.g&&typeof o.g==='object'?o.g:{}).slice(0,100).forEach(k=>{if(/^[\w-]{1,64}$/.test(k))g[k]=n(o.g[k],4e12);});
+  return {p,v:n(o.v,1e9),g};}
+let flMe=null,flMeLoaded=false,flHost=null,flHostId='',flHostAt=0,flPull=null;
 const flKey=()=>'garden-flora-'+(myId||'me');
 function flMine(){
   if(!flMe){try{flMe=flClean(JSON.parse(localStorage.getItem(flKey())));}catch(e){flMe=flClean(null);}
-    if(window.__flora&&myId)window.__flora.load().then(d=>{if(!d)return;const s=flClean(d);
+    if(window.__flora&&myId)window.__flora.load().then(d=>{flMeLoaded=true;if(!d)return;const s=flClean(d);
       if(s.v>flMe.v){flMe=s;try{localStorage.setItem(flKey(),JSON.stringify(s));}catch(e){}}else if(flMe.v>s.v)window.__flora.save(flMe);}).catch(()=>{});}
   return flMe;}
 function flSave(){const m=flMine();m.v++;try{localStorage.setItem(flKey(),JSON.stringify(m));}catch(e){}if(window.__flora&&myId)window.__flora.save(m);}
@@ -18749,7 +18866,7 @@ function flHere(){
   const id=String(visiting.id||'');if(!id||!window.__flora)return flClean(null);
   if(id!==flHostId||performance.now()-flHostAt>30000){flHostAt=performance.now();if(id!==flHostId){flHostId=id;flHost=null;}
     window.__flora.load(id).then(d=>{if(flHostId===id)flHost=d?flClean(d):flClean(null);}).catch(()=>{});}
-  return flHost||flClean(null);}
+  return flHost?fwShow(flHost):flClean(null);}
 const flProg=q=>clamp((flNow()-q.t+q.b)/floraBy(q.k).ms,0,1);
 function flLeft(q){const s=Math.max(0,Math.ceil((floraBy(q.k).ms-(flNow()-q.t+q.b))/1000));
   if(s<60)return s+' s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
@@ -18793,16 +18910,60 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
 
 /* ---- drawing and tapping ---- */
 function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
-  if(own&&flProg(q)<1&&flNow()-q.w>=flGap())actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
+  if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
   if(scene!=='garden')return false;const i=floraAt(x,y);if(i<0)return false;const q=flHere().p[i];
-  if(visiting){vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
+  if(visiting){if(fwFriend()&&flProg(q)<1){gGo(q.x,q.y+5,()=>{av.back=true;fwWater(q);});return true;}
+    vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
   if(flProg(q)>=1){   // grown: the first tap says what it is, a second one soon after pulls it up
     if(flPull&&flPull.i===i&&performance.now()-flPull.at<3000){gGo(q.x,q.y+5,()=>{av.back=true;flPullUp(i);});return true;}
     flPull={i,at:performance.now()};vgSayAt(q.x,q.y-24,flName(q.k)+'. Tap again to pull it up');return true;}
   gGo(q.x,q.y+5,()=>{av.back=true;flWater(i);if(toolOwn('can'))flWaterRest(i);});return true;}
+
+/* ---- watering a friend's plants (Sisi, 14 Dec 2026: "viel mit Freunden interagieren", visitors may water now) ----
+   A signed-in friend may water each of your thirsty plants once a day, like you do: a third off the time left. It is written
+   only in the friend's own row (gardens/<friend>/x/fw-<you>, bridge __fwater); your game folds it into your plants when you
+   are home (fwFold) and tells you who it was. Both of you get 2 coins, once a day per friend. Not in the portal build. */
+const FW_COINS=2;let fwRow=null,fwRowHost='',fwFoldAt=0;
+const fwDay=()=>{const d=new Date(flNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function fwFriend(){return !SOLO&&!!myId&&!!visiting&&!!window.__fwater&&((home&&home.fr)||[]).includes(visiting.id);}
+function fwMine(){const id=visiting&&visiting.id;if(!id)return null;
+  if(fwRowHost!==id){fwRowHost=id;fwRow={d:'',n:'',p:[]};window.__fwater.mine(id).then(d=>{if(d&&fwRowHost===id)fwRow=d;}).catch(()=>{});}
+  if(fwRow.d!==fwDay())fwRow={d:fwDay(),n:'',p:fwRow.p.filter(e=>Date.now()-e.at<3*864e5)};   /* a new day: water again (the last days stay until your friend has seen them) */
+  return fwRow;}
+const fwToday=(r,q)=>r.p.some(e=>e.t===q.t&&fwDayOf(e.at)===r.d);
+function fwDayOf(at){const d=new Date(at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* what I see at a friend's: my own watering shows at once, before my friend's game has folded it in */
+function fwShow(h){const r=fwRowHost&&visiting&&fwRowHost===visiting.id?fwRow:null;if(!r||!r.p.length)return h;const seen=(h.g||{})[myId]||0;
+  return Object.assign({},h,{p:h.p.map(q=>{let b=q.b,w=q.w;r.p.forEach(e=>{if(e.t===q.t&&e.at>seen){b+=e.b;w=Math.max(w,e.at);}});return b===q.b&&w===q.w?q:Object.assign({},q,{b,w});})});}
+function fwCan(q){if(!fwFriend())return false;const r=fwMine();return !!r&&!fwToday(r,q)&&flNow()-q.w>=FL_WATER_GAP;}
+function fwWater(q){const r=fwMine();if(!r)return;
+  if(fwToday(r,q)||flNow()-q.w<FL_WATER_GAP){vgSayAt(q.x,q.y-20,'Freshly watered');return;}
+  const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
+  r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);
+  sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
+  try{Sfx.pour(.3);}catch(e){}try{buzz('tick');}catch(e){}
+  if(first)earnCoins(FW_COINS,q.x,q.y-18);
+  const nq=flHere().p.find(z=>z.t===q.t)||q;vgSayAt(q.x,q.y-20,flProg(nq)>=1?flName(q.k)+', fully grown':'Watered!');}
+/* at home: fold friends' new waterings into my plants, now and then */
+window.__fwDbg=()=>({loaded:flMeLoaded,fr:(home&&home.fr)||null,vis:!!visiting,scene,my:!!myId,api:!!window.__fwater,at:fwFoldAt,g:flMine().g});
+function fwFold(){
+  if(SOLO||visiting||!myId||!window.__fwater||scene!=='garden')return;flMine();if(!flMeLoaded)return;   /* wait for my plants from the server first */
+  const now=performance.now();if(now-fwFoldAt<60000&&fwFoldAt)return;fwFoldAt=now;
+  window.__fwater.list(myId).then(rows=>{if(visiting||!rows.length)return;const m=flMine(),fr=(home&&home.fr)||[],who=[];let ch=false;
+    rows.forEach(r=>{if(!fr.includes(r.by)||isBlocked(r.by))return;const seen=m.g[r.by]||0;let top=seen,n=0;
+      r.p.forEach(e=>{if(e.at<=seen||e.at>Date.now()+6e4)return;top=Math.max(top,e.at);const q=m.p.find(z=>z.t===e.t);if(!q||flProg(q)>=1)return;
+        const f=floraBy(q.k),left=Math.max(0,f.ms-(flNow()-q.t+q.b));q.b+=Math.min(e.b,Math.round(left/2));q.w=Math.max(q.w,e.at);n++;sqHit('fl'+q.x+','+q.y,.7);});
+      if(top>seen){m.g[r.by]=top;ch=true;}if(n)who.push(r);});
+    if(!ch)return;flSave();if(!who.length)return;
+    let paid={};try{paid=JSON.parse(localStorage.getItem('garden-fw-paid'))||{};}catch(e){}
+    const day=fwDay();let coins=0;who.forEach(r=>{if(paid[r.by]!==day){paid[r.by]=day;coins+=FW_COINS;}});
+    try{localStorage.setItem('garden-fw-paid',JSON.stringify(paid));}catch(e){}
+    const names=who.map(r=>r.n||'A friend');const line=(names.length>2?names.length+' friends':names.join(' and '))+' watered your plants';
+    vgSayAt(av.x,av.y-30,line);if(coins)earnCoins(coins,av.x,av.y-20);try{Sfx.pour(.25);buzz('double');}catch(e){}
+  }).catch(()=>{});}
 
 /* ---- the seed card ---- */
 function flIcon(k){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
@@ -18968,6 +19129,181 @@ window.__lawn_state=()=>{const m=lwHere();if(!m)return null;return {g:m.g,n:m.w.
 window.__lawnNear=i=>{const m=lwHere(),p=m&&m.w[i];if(!p)return false;av.x=p[0]+14;av.y=p[1]+2;av.target=null;return true;};   // tests: stand near it so it is on screen
 window.__lawnSpot=i=>{const m=lwHere();const p=m&&m.w[i];return p?window.__garden(p[0],p[1]-8):null;};
 window.__lawnFresh=d=>{SEEN0=Date.now()-d*864e5;lwMe=null;lwGrew=false;lwWait=false;try{localStorage.removeItem(lwKey());}catch(e){}};   // tests: a gardener from before, last around d days ago
+/* ================= the alpaca's care card (Sisi, 14 Dec 2026: "lama sollte so ne anzeige haben", then "Alles ok go") =================
+   Tap the alpaca: a card with its name (tap it to rename), a big portrait, four need bars (seven segments, red to green)
+   and four stickers. Food takes a vegetable from your crate, Ride is the old ride (riding fills Fun), Nap lies it down for
+   three minutes, Brush fluffs it up. Needs fall gently and never below one segment: sleepy or scruffy, never ill. All four
+   green: once a day it gives a ball of wool for the crate. Friends who visit may pet it once a day (their own row
+   gardens/<friend>/x/pat-<host>, counted by the host as +1 Fun); other visitors only look. Row gardens/<uid>/x/alp. */
+const ALP_NEEDS=[['f','Food'],['j','Fun'],['r','Rest'],['c','Fluff']];
+const ALP_SEG=['#d9483b','#f2a03a','#ffd23f','#b8e0a8','#8fd17c','#4f9e43','#3c8a3a'];
+/* a sticker of any size: ink outline traced round the drawing (same language as hudSticker) */
+function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d');
+  const P=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a+1,b+1,ww,hh);};draw(P);
+  const d=x.getImageData(0,0,c.width,c.height).data,on=(i,j)=>i>=0&&j>=0&&i<c.width&&j<c.height&&d[(j*c.width+i)*4+3]>0;
+  x.fillStyle='#2a2430';for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))x.fillRect(i,j,1,1);
+  return c;}
+/* the portrait, seen from the front: 44 x 50 art pixels, light from the top left. mood: 'ok', 'sleepy' */
+function alpPortrait(mood){const C='#f6ead2',L='#fffdf7',D='#d9c4a3',DD='#b5aa93',H='#6e4632',O='#2a2430',K='#f4a7b9';
+  return alpStk(44,50,P=>{
+    /* thin legs with woolly tops, dark little hooves */
+    [[11,0],[17,0],[25,0],[31,0]].forEach(([x])=>{P(x,40,3,8,D);P(x+2,40,1,8,DD);P(x,48,3,2,H);});
+    /* body: a wide woolly cloud, bumps along the top and bottom */
+    P(8,31,28,10,C);P(6,33,2,7,C);P(36,33,2,7,C);P(5,35,1,3,C);P(38,35,1,3,C);
+    [[9,30,6],[16,29,5],[28,30,6]].forEach(([x,y,w])=>P(x,y,w,1,C));P(10,29,3,1,C);P(30,29,3,1,C);
+    [[8,41,5],[15,41,4],[25,41,4],[31,41,5]].forEach(([x,y,w])=>P(x,y,w,1,C));
+    P(9,31,5,2,L);P(7,34,1,3,L);P(10,30,3,1,L);
+    P(35,34,2,6,D);P(30,40,6,1,D);P(37,35,1,4,D);P(9,40,4,1,D);
+    /* the saddle cloth, red with a gold edge and little tassels */
+    P(13,30,18,7,'#e8506c');P(14,29,16,1,'#e8506c');P(13,37,18,1,'#ffd23f');P(15,31,5,1,'#f4a7b9');P(27,32,3,5,'#c96f6f');
+    [14,18,22,26,30].forEach(x=>P(x,38,1,2,'#ffd23f'));P(20,32,4,3,'#ffd23f');P(21,33,2,1,'#e8506c');
+    /* neck, fluffy at the sides */
+    P(16,22,12,9,C);P(15,24,1,2,C);P(15,27,1,2,C);P(28,24,1,2,C);P(28,27,1,2,C);P(17,23,3,6,L);P(25,23,3,7,D);
+    /* ears, leaning out */
+    P(11,7,3,3,C);P(12,10,3,3,C);P(10,5,2,2,C);P(12,8,1,3,K);P(13,11,1,1,K);
+    P(30,7,3,3,C);P(29,10,3,3,C);P(32,5,2,2,C);P(31,8,1,3,K);P(30,11,1,1,K);
+    /* head */
+    P(15,10,14,14,C);P(14,12,1,10,C);P(29,12,1,10,C);P(16,24,12,1,C);P(27,14,2,9,D);P(17,24,10,1,D);
+    /* the topknot: a puff of wool over the forehead */
+    P(16,4,12,7,L);P(14,6,2,5,L);P(28,6,2,5,L);P(18,3,3,1,L);P(23,3,3,1,L);P(15,11,14,1,C);
+    P(17,5,3,2,'#ffffff');P(26,8,3,3,C);P(15,10,2,1,C);P(22,9,3,2,C);
+    /* eyes */
+    if(mood==='sleepy'){P(17,16,3,1,O);P(24,16,3,1,O);P(17,15,1,1,O);P(26,15,1,1,O);}
+    else{P(17,14,3,4,O);P(24,14,3,4,O);P(17,14,1,1,'#ffffff');P(24,14,1,1,'#ffffff');P(16,14,1,1,O);P(27,14,1,1,O);}
+    /* muzzle, nose, a small smile, rosy cheeks */
+    P(18,19,8,5,L);P(19,24,6,1,L);P(21,20,2,1,O);P(20,22,1,1,H);P(23,22,1,1,H);P(21,23,2,1,H);
+    P(15,19,2,1,K);P(27,19,2,1,K);});}
+const ALP_ART={
+  Feed:P=>{   /* a carrot from your own beds */
+    P(6,5,5,3,'#f2a03a');P(6,8,4,3,'#f2a03a');P(7,11,3,2,'#f2a03a');P(7,13,2,1,'#f2a03a');P(8,14,1,1,'#f2a03a');
+    P(6,5,1,3,'#dfa868');P(9,8,1,3,'#cf7652');P(8,9,1,1,'#cf7652');P(7,6,1,1,'#cf7652');
+    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#7dc46c');P(9,1,2,1,'#7dc46c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#7dc46c');P(6,3,1,2,'#7dc46c');},
+  Ride:P=>{   /* the red saddle cloth with its gold trim */
+    P(2,4,12,7,'#e8506c');P(3,3,10,1,'#e8506c');P(2,11,12,1,'#ffd23f');P(2,4,1,8,'#ffd23f');P(13,4,1,8,'#ffd23f');
+    P(4,4,4,1,'#f4a7b9');P(5,6,6,3,'#e8506c');P(6,7,4,1,'#ffd23f');P(4,12,1,2,'#ffd23f');P(11,12,1,2,'#ffd23f');},
+  Pet:P=>{   /* a heart */
+    P(2,3,5,2,'#e8506c');P(9,3,5,2,'#e8506c');P(1,5,14,3,'#e8506c');P(2,8,12,2,'#e8506c');P(4,10,8,2,'#e8506c');P(6,12,4,1,'#e8506c');P(7,13,2,1,'#e8506c');
+    P(3,4,2,2,'#f4a7b9');P(2,5,1,2,'#f4a7b9');P(11,8,2,2,'#c96f6f');P(9,10,2,1,'#c96f6f');},
+  Brush:P=>{   /* a wooden brush, bristles down */
+    P(1,5,14,4,'#a06c48');P(1,5,14,1,'#c99b5c');P(2,8,12,1,'#8a5a36');
+    for(let i=0;i<6;i++)P(2+i*2,9,1,4,'#f6ead2');P(10,2,4,3,'#c99b5c');P(10,2,4,1,'#dab78c');}};
+/* Nap's moon: cut the inner circle out after drawing (alpStk can't draw holes) */
+function alpBtnArt(k){const c=alpStk(16,16,P=>{if(k!=='Nap')return ALP_ART[k](P);
+  P(3,3,7,10,'#f2d16b');P(2,5,1,6,'#f2d16b');P(4,2,4,1,'#f2d16b');P(4,13,4,1,'#f2d16b');P(3,4,2,3,'#f2d16b');
+  P(12,2,1,3,'#f2d16b');P(11,3,3,1,'#f2d16b');});
+  if(k==='Nap'){const x=c.getContext('2d');x.clearRect(8,4,5,10);x.clearRect(7,5,1,8);x.fillStyle='#2a2430';
+    x.fillRect(8,4,1,1);x.fillRect(7,5,1,1);x.fillRect(6,6,1,7);x.fillRect(7,13,1,1);x.fillRect(8,14,1,1);}
+  return c;}
+const ALP_RATE={f:4*3600e3,j:5*3600e3,r:6*3600e3,c:8*3600e3},ALP_NAP=180e3;
+const alpNow=()=>Date.now()+(window.__alpSkip||0);   /* the tests can move the clock on */
+const alpDay=()=>{const d=new Date(alpNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function alpClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0))),lv=(v,d)=>Math.round(Math.max(1,Math.min(7,+v||d))*100)/100,day=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
+  return {v:n(o.v,1e9),n:String(o.n||'').replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12),f:lv(o.f,5),j:lv(o.j,5),r:lv(o.r,6),c:lv(o.c,4),
+    t:n(o.t,4e12)||alpNow(),z:n(o.z,4e12),w:day(o.w),pd:day(o.pd),pn:n(o.pn,999),rb:n(o.rb,4e12)};}
+let alpMe=null,alpHost=null,alpHostId='',alpHostAt=0,alpRideAcc=0,alpPatAt=0;
+const alpKey=()=>'garden-alp-'+(myId||'me');
+function alpMine(){
+  if(!alpMe){try{alpMe=alpClean(JSON.parse(localStorage.getItem(alpKey())));}catch(e){alpMe=alpClean(null);}
+    if(window.__alp&&myId)window.__alp.load().then(d=>{if(!d)return;const s=alpClean(d);
+      if(s.v>alpMe.v){alpMe=s;try{localStorage.setItem(alpKey(),JSON.stringify(s));}catch(e){}alpPaint();}else if(alpMe.v>s.v)window.__alp.save(alpMe);}).catch(()=>{});}
+  return alpMe;}
+function alpSave(){const m=alpMine();m.v++;try{localStorage.setItem(alpKey(),JSON.stringify(m));}catch(e){}if(window.__alp&&myId)window.__alp.save(m);}
+function alpHere(){
+  if(!visiting)return alpMine();
+  const id=String(visiting.id||'');if(!id||!window.__alp)return alpClean(null);
+  if(id!==alpHostId||performance.now()-alpHostAt>30000){alpHostAt=performance.now();if(id!==alpHostId){alpHostId=id;alpHost=null;}
+    window.__alp.load(id).then(d=>{if(alpHostId===id){alpHost=alpClean(d);alpPaint();}}).catch(()=>{});}
+  return alpHost||alpClean(null);}
+/* a need right now: falls one segment per ALP_RATE, never below 1; while napping, Rest climbs to full */
+function alpLv(st,k){const now=alpNow();
+  if(k==='r'&&st.z>st.t){if(now<st.z)return st.r+(7-st.r)*(now-st.t)/(st.z-st.t);return Math.max(1,7-(now-st.z)/ALP_RATE.r);}
+  return Math.max(1,st[k]-(now-st.t)/ALP_RATE[k]);}
+const alpSegs=(st,k)=>Math.max(1,Math.min(7,Math.ceil(alpLv(st,k)-.001)));
+const alpNapping=st=>st.z>alpNow();
+function alpCommit(st){const now=alpNow();ALP_NEEDS.forEach(([k])=>{st[k]=Math.round(alpLv(st,k)*100)/100;});if(st.z&&now>=st.z)st.z=0;st.t=now;}
+const alpName=st=>st.n||'Mochi';
+/* all four green: once a day a ball of wool goes into the crate */
+function alpWool(st){if(visiting||st.w===alpDay()||ALP_NEEDS.some(([k])=>alpSegs(st,k)<6))return false;
+  st.w=alpDay();const m=vgMine();m.b.wool=(m.b.wool||0)+1;vgSave();return true;}
+/* what it eats: the cheapest vegetable in your crate (never firewood or wool) */
+function alpFood(){const b=vgMine().b||{};return VEG.filter(v=>v.k!=='wood'&&v.k!=='wool'&&(b[v.k]||0)>0).sort((a,b2)=>a.sell-b2.sell)[0]||null;}
+function alpAct(k){if(visiting)return;const st=alpMine();alpCommit(st);let fx='';
+  if(k==='Feed'){const v=alpFood();if(!v||st.f>=6.99)return;const m=vgMine();m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
+    st.f=Math.min(7,st.f+2);fx=v.k;try{Sfx.munch();}catch(e){}buzz('double');}
+  else if(k==='Nap'){if(alpNapping(st))return;st.z=alpNow()+ALP_NAP;alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;try{Sfx.yawn();}catch(e){}buzz('tap');}
+  else if(k==='Brush'){st.c=Math.min(7,st.c+1);try{Sfx.brush();}catch(e){}buzz('tap');
+    for(let i=0;i<4;i++)spawn({kind:'spark',x:alp.x+(Math.random()*18-9),y:alp.y-12-Math.random()*10,vy:-8,life:.5});}
+  else if(k==='Ride'){alpM.classList.remove('show');if(alpNapping(st)){st.z=0;}alpSave();goRide();return;}
+  const wool=alpWool(st);alpSave();alpPaint(k,fx,wool);
+  if(wool){try{Sfx.yay(.45);}catch(e){}buzz('win');heartBurst(alp.x,alp.y-8,4);}}
+/* riding fills Fun: +1 on getting on (at most every 10 minutes) and +1 for every 20 seconds in the saddle */
+function alpOnMount(){if(visiting)return;const st=alpMine();alpCommit(st);st.z=0;if(alpNow()-st.rb>600e3){st.j=Math.min(7,st.j+1);st.rb=alpNow();}alpRideAcc=0;alpWool(st);alpSave();}
+function alpRideTick(dt){if(visiting)return;alpRideAcc+=dt;if(alpRideAcc<20)return;alpRideAcc=0;const st=alpMine();alpCommit(st);if(st.j<7){st.j=Math.min(7,st.j+1);alpWool(st);alpSave();}}
+/* a friend's pat: their own row, once a day; the host counts today's pats from friends as Fun */
+const alpPatKey=h=>'garden-pat-'+(myId||'me')+'-'+h;
+const alpPatted=h=>{try{return localStorage.getItem(alpPatKey(h))===alpDay();}catch(e){return false;}};
+const alpCanPat=()=>!SOLO&&visiting&&myId&&typeof isFriend==='function'&&isFriend(visiting)&&!alpPatted(visiting.id);
+function alpPat(){if(!alpCanPat())return;const h=visiting.id;try{localStorage.setItem(alpPatKey(h),alpDay());}catch(e){}
+  if(window.__alp)window.__alp.pat(h,alpDay());try{Sfx.sit(.6);}catch(e){}buzz('double');heartBurst(alp.x,alp.y-8,5);alpPaint('Pet');}
+function alpPats(force){if(visiting||SOLO||!myId||!window.__alp)return;if(!force&&performance.now()-alpPatAt<300e3)return;alpPatAt=performance.now();
+  window.__alp.pats(myId).then(list=>{if(visiting)return;const fr=new Set((home&&home.fr)||[]),day=alpDay();
+    const n=new Set(list.filter(p=>p.d===day&&fr.has(p.by)&&!isBlocked(p.by)).map(p=>p.by)).size,st=alpMine();
+    if(st.pd!==day){st.pd=day;st.pn=0;}if(n<=st.pn)return;alpCommit(st);st.j=Math.min(7,st.j+n-st.pn);st.pn=n;alpWool(st);alpSave();
+    if(scene==='garden')heartBurst(alp.x,alp.y-8,3);alpPaint();}).catch(()=>{});}
+/* in the garden: lying down while it naps (with little z's), and a small white bubble over its head when a need runs low */
+const ALP_BUB={f:['..g.g..','...g...','.oooo..','..ooo..','..oo...','..o....'],j:['.rrrrr.','rrRRRrr','rrryrrr','rrrrrrr','yyyyyyy','y.y.y.y'],
+  z:['.kkkkk.','....k..','...k...','..k....','.kkkkk.'],r:['..yyy..','.yy....','yy.....','yy.....','.yy....','..yyy..'],c:['.....bb','bbbbbbb','BBBBBBB','w.w.w.w','w.w.w.w']};
+const ALP_BCOL={k:'#2a2430',g:'#4f9e43',o:'#f2a03a',r:'#e8506c',R:'#f4a7b9',y:'#ffd23f',b:'#c99b5c',B:'#a06c48',w:'#cfd6da'};
+function alpLow(st){let lo=null,v=3;ALP_NEEDS.forEach(([k])=>{const s=alpSegs(st,k);if(s<v){v=s;lo=k;}});return lo;}
+function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
+  drawAlpaca(alp.x,alp.y,alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap);
+  const x=Math.round(alp.x),y=Math.round(alp.y);
+  if(nap){const ex=x+alp.dir*8+alp.dir,ey=y+5-26;R(ex,ey,1,1,'#f6ead2');R(alp.dir>0?ex-1:ex,ey,2,1,'#2a2430');   /* eyes shut */
+    alpBubble(x,y,t,'z');return;}
+  if(visiting||alp.moving)return;const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
+/* the same little white bubble as the game's prompts: ink outline, a tail, a 7-pixel picture */
+function alpBubble(x,y,t,k){const art=ALP_BUB[k],bx=x+alp.dir*8-5,by=y-(k==='z'?41:46)+(Math.floor(t*2)%2);
+  R(bx-1,by,13,10,'#2a2430');R(bx,by-1,11,12,'#2a2430');R(bx,by,11,10,'#fffdf7');R(bx+4,by+10,3,2,'#2a2430');R(bx+5,by+10,1,1,'#fffdf7');R(bx+5,by+12,1,1,'#2a2430');
+  art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_BCOL[ch])R(bx+2+i,by+2+j+(art.length<6?1:0),1,1,ALP_BCOL[ch]);}));}
+const alpM=document.createElement('div');alpM.className='modal';alpM.id='alpM';
+alpM.innerHTML='<div class="alpp"><button class="alpx" type="button" aria-label="Close">×</button><div class="alptile"><div class="alppic"></div><b id="alpN"></b></div><div class="alpbars"></div><div class="alpbtns"></div></div>';
+document.body.appendChild(alpM);
+alpM.addEventListener('pointerdown',e=>{if(e.target===alpM||e.target.closest('.alpx'))alpM.classList.remove('show');});
+let alpTimer=null,alpPicMood='';
+new MutationObserver(()=>{if(!alpM.classList.contains('show')&&alpTimer){clearInterval(alpTimer);alpTimer=null;}}).observe(alpM,{attributes:true,attributeFilter:['class']});
+function openAlpCard(){alpPicMood='';alpM.classList.add('show');alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
+/* draw the card from the row; fx = what just happened (the portrait hops, the bar that grew blinks, the food or wool pops up) */
+function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const st=alpHere(),own=!visiting,nap=alpNapping(st);
+  const nm=alpM.querySelector('#alpN');if(!nm.querySelector('input')){nm.textContent=alpName(st);nm.classList.toggle('own',own);}
+  const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic');
+  if(mood!==alpPicMood){alpPicMood=mood;pic.textContent='';const cv=alpPortrait(mood);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);}
+  if(fx){pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');}
+  if(food||wool){const st2=vegSticker(wool?'wool':food);st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
+  const grew={Feed:'f',Brush:'c',Pet:'j'}[fx]||'';
+  const bars=alpM.querySelector('.alpbars');if(!bars.children.length)ALP_NEEDS.forEach(([k,w])=>{const b=document.createElement('b');b.textContent=w;
+    const s=document.createElement('span');s.className='alpseg';s.dataset.k=k;s.setAttribute('role','meter');s.setAttribute('aria-label',w);s.setAttribute('aria-valuemin','1');s.setAttribute('aria-valuemax','7');
+    for(let i=0;i<7;i++)s.append(document.createElement('i'));bars.append(b,s);});
+  bars.querySelectorAll('.alpseg').forEach(s=>{const k=s.dataset.k,n=alpSegs(st,k)+(fx==='Pet'&&k==='j'&&visiting?1:0),v=Math.min(7,n);s.setAttribute('aria-valuenow',String(v));
+    [...s.children].forEach((q,i)=>{q.style.background=i<v?ALP_SEG[i]:'';q.classList.toggle('new',k===grew&&i===v-1);});});
+  const btns=alpM.querySelector('.alpbtns'),list=own?['Feed','Ride','Nap','Brush']:alpCanPat()||fx==='Pet'?['Pet']:[];
+  if(btns.dataset.l!==list.join()){btns.dataset.l=list.join();btns.textContent='';
+    list.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='acell';b.dataset.k=w;b.setAttribute('aria-label',w);
+      const i=document.createElement('img');i.src=alpBtnArt(w).toDataURL();i.alt='';const t=document.createElement('b');t.textContent=w;b.append(i,t);
+      b.onclick=()=>w==='Pet'?alpPat():alpAct(w);btns.append(b);});}
+  btns.hidden=!list.length;
+  btns.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.disabled=k==='Feed'?(!alpFood()||alpLv(st,'f')>=6.99):k==='Nap'?nap:k==='Pet'?!alpCanPat():false;});}
+/* tap the name on your own card to rename it */
+alpM.querySelector('#alpN').addEventListener('click',()=>{if(visiting)return;const nm=alpM.querySelector('#alpN');if(nm.querySelector('input'))return;
+  const inp=document.createElement('input');inp.maxLength=12;inp.value=alpName(alpMine());inp.setAttribute('aria-label','Name');inp.className='alpin';inp.autocomplete='off';nm.textContent='';nm.append(inp);inp.focus();inp.select();
+  const done=()=>{if(!inp.isConnected)return;const v=inp.value.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);const st=alpMine();
+    if(v&&v!==st.n){st.n=v;alpSave();}nm.textContent=alpName(st);};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}if(e.key==='Escape'){inp.value='';done();}});inp.addEventListener('blur',done);});
+window.__alpState=()=>{const st=alpHere();const o={n:alpName(st),nap:alpNapping(st),w:st.w};ALP_NEEDS.forEach(([k])=>o[k]=alpSegs(st,k));return o;};
+window.__alpSet=o=>{const st=alpMine();alpCommit(st);Object.assign(st,o);alpSave();alpPaint();};
+/* tests: hold the alpaca still and get its body on screen; fill the crate; is someone riding */
+window.__alpSpot=()=>{alp.next=alpNow()+1e9;alp.tx=alp.x;alp.ty=alp.y;alp.hx=alp.x;alp.hy=alp.y;return window.__garden(alp.x,alp.y-12);};
+window.__alpCrate=o=>{const m=vgMine();m.b=Object.assign({},o);vgSave();alpPaint();return m.b;};
+window.__alpRiding=()=>riding;
 /* ================= inside the barn: the tool wall (Sisi, 14 Dec 2026) =================
    "When you go into the barn you have tools at hand: shovel, sickle, etc. You have to buy them." Through the barn's big door
    on the farm (farmBarn in 10-veg.js) into a room of its own (hroom 6, same size as the cottage's rooms). On the back wall a
@@ -21711,6 +22047,20 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.5);o.connect(g);g.connect(out);o.start(t);o.stop(t+.55);});
     const n=c.createBufferSource();n.buffer=noiseBuf(c,.5);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const ng=c.createGain();
     ng.gain.setValueAtTime(.0001,t0);ng.gain.linearRampToValueAtTime(v*.5,t0+.1);ng.gain.exponentialRampToValueAtTime(.0003,t0+.5);n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t0);n.stop(t0+.5);}
+  /* the alpaca (14 Dec 2026): munching (three crunchy bites, lowpassed noise), brushing (two soft bristly swishes), a yawn
+     (a little hum that sinks) */
+  function munch(){const c=ready();if(!c)return;const t0=c.currentTime+.01;
+    [0,.17,.34].forEach((dt,i)=>{const t=t0+dt,n=c.createBufferSource();n.buffer=noiseBuf(c,.09);const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1500-i*220;f.Q.value=1.4;
+      const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.085);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);});}
+  function brush(){const c=ready();if(!c)return;const t0=c.currentTime+.01;
+    [0,.2].forEach((dt,i)=>{const t=t0+dt,n=c.createBufferSource();n.buffer=noiseBuf(c,.2);const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=2.2;
+      f.frequency.setValueAtTime(i?4200:2600,t);f.frequency.linearRampToValueAtTime(i?2600:4200,t+.16);
+      const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.07,t+.05);g.gain.exponentialRampToValueAtTime(.0005,t+.18);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);});}
+  function yawn(){const c=ready();if(!c)return;const t=c.currentTime+.01,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+    o.type='triangle';o2.type='sine';o.frequency.setValueAtTime(380,t);o.frequency.linearRampToValueAtTime(420,t+.12);o.frequency.exponentialRampToValueAtTime(190,t+.7);
+    o2.frequency.setValueAtTime(760,t);o2.frequency.exponentialRampToValueAtTime(380,t+.7);f.type='lowpass';f.frequency.value=1100;const g2=c.createGain();g2.gain.value=.2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.08);g.gain.setValueAtTime(.07,t+.4);g.gain.exponentialRampToValueAtTime(.0005,t+.75);
+    o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+.8);});}
   /* pulling a crop (14 Dec 2026): each tug a little strained squeak and a crumble of soil, higher each time; then the cork-like pop */
   function tug(n){const c=ready();if(!c)return;const t=c.currentTime+.005,k=n|0;
     {const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260+k*90,t);o.frequency.exponentialRampToValueAtTime(380+k*140,t+.14);
@@ -21738,7 +22088,7 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
     {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
       g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-  return {lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
 /* ================= compost heap: projects you let go ================= */
@@ -23042,7 +23392,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
-  floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
+  fwFold();floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));
   digItems(t).forEach(o=>list.push(o));   /* the shovel's dig spot (03-barn.js) */   // the wild patches (10-lawn.js)
   list.push({y:FOUNT.y,d:()=>drawFountain(t)});
@@ -23051,7 +23401,7 @@ function render(t){
   for(let r0=0;r0<lineRows();r0++)list.push({y:CLN.rows[r0],d:()=>drawLineRow(r0,t)});
   list.push({y:CLN.by,d:()=>drawBasket()});
   list.push({y:COMP.y,d:()=>drawCompost(t)});
-  if(alpIdle())list.push({y:alp.y,d:()=>drawAlpaca(alp.x,alp.y,alp.dir,alp.moving?Math.floor(t*5)%2+1:0,t)});
+  if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
   if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
@@ -23113,7 +23463,8 @@ function render(t){
   flies.forEach(f=>{if(f.hide)return;const x=Math.round(f.x),y=Math.round(f.y),fl=Math.floor(t*10+f.ph*3)%2;if(fl){R(x-2,y-1,2,2,f.c);R(x+1,y-1,2,2,f.c);}else{R(x-1,y,1,1,f.c);R(x+1,y,1,1,f.c);}R(x,y-1,1,2,'#3b2a22');});
   g.restore();
   drawAtmosphere(t);
-  if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}   /* action bubbles stay bright at night, like UI */
+  if(ACTB.length){g.save();g.translate(VX,OY-camR);ACTB.forEach(b=>actBubbleDraw(...b));g.restore();ACTB=[];}
+  g.save();g.translate(VX,OY-camR);waveBubbles(t);g.restore();   /* friends waving (10-play.js) */   /* action bubbles stay bright at night, like UI */
   placeTags(livePeers().filter(p=>p.scene==='garden').map(p=>p.pl?Object.assign({},p,{y:p.y-9}):p).concat(sleeping?[{id:'host-zz',name:roomLive()?visiting.data.name+' is asleep':visiting.data.name,x:host.x,y:host.y+19}]:[]).concat(porchTags()),(x,y)=>[(VX+x)*S,(OY+y-camR)*S]);
 }
 function previewLoop(now){
@@ -23374,7 +23725,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797319554"></script>
+<script src="config.js?v=1797320291"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -23542,7 +23893,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 08:25';
+  const BUILD = '15.12. 08:38';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -24107,12 +24458,12 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 
   /* ---------- the vegetable garden: up to six beds of six plots (n = beds built) (crop and when it was sown) and the crate (counts only); your own row, public so
      visitors see your patch ---------- */
-  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'berry', 'wood', 'jam', 'salad', 'soup', 'pie'];
+  const VEG_KINDS = ['radish', 'lettuce', 'potato', 'tomato', 'carrot', 'cabbage', 'straw', 'beet', 'pumpkin', 'pea', 'corn', 'aubergine', 'melon', 'sunflower', 'chili', 'berry', 'wood', 'wool', 'jam', 'salad', 'soup', 'pie'];
   const vegDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const nb = Math.max(1, Math.min(6, Math.floor(+o.n || 1)));
     const p = Array.from({ length: 36 }, (_, i) => i).map(i => { const q = Array.isArray(o.p) && Math.floor(i / 6) < nb ? o.p[i] : null;
-      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
+      return q && typeof q === 'object' && VEG_KINDS.includes(q.c) && q.c !== 'berry' && q.c !== 'wood' && q.c !== 'wool' && +q.t > 1.7e12 && +q.t < 4e12 ? Object.assign({ c: q.c, t: Math.floor(+q.t) }, q.f === 1 ? { f: 1 } : {}) : null; });
     const b = {}; VEG_KINDS.forEach(k => { const c = o.b && typeof o.b === 'object' ? n(o.b[k], 9999) : 0; if (c) b[k] = c; });
     return { p, b, n: nb, v: n(o.v, 1e9), d: typeof o.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', x: n(o.x, 1e7) };   // x: garden experience
   };
@@ -24127,6 +24478,38 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
+  /* ---------- the alpaca's needs (Sisi, 14 Dec 2026): its name, four levels 1..7 and when they were last set, the nap, the
+     day it last gave wool, friends' pats counted today; your own row, public so visitors see the card. A friend's pat is
+     the friend's own row gardens/<friend>/x/pat-<host> (the day only), like the pinboard notes ---------- */
+  const DAY = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
+  const alpDoc = o => {
+    o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))), lv = v => Math.round(Math.max(1, Math.min(7, +v || 7)) * 100) / 100;
+    return { v: n(o.v, 1e9), n: String(o.n || '').replace(/[^A-Za-z0-9 '\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12), f: lv(o.f), j: lv(o.j), r: lv(o.r), c: lv(o.c),
+      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12) };
+  };
+  window.__alp = {
+    async load(id) {
+      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
+      try { const d = await getDoc('gardens/' + who + '/x/alp'); return d.exists ? alpDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(o) {
+      if (!uid || !o) return false;
+      try { await setDoc('gardens/' + uid + '/x/alp', alpDoc(o)); return true; } catch (e) { return false; }
+    },
+    async pat(host, day) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/pat-' + host, { d: DAY(day) }); return true; } catch (e) { return false; }
+    },
+    async pats(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/pat-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/pat-/.exec(r.path); const d = DAY(r.data && r.data.d); return m && d ? { by: m[1], d } : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+  };
+
   /* ---------- the plants you sow (11 Dec 2026): kind, place, when sown, the time watering saved, when last watered; your own row,
      public so visitors see your plants ---------- */
   const FLORA_KINDS = ['toadstool', 'sunflower', 'beet', 'tea', 'lantern', 'balloon', 'lollipop', 'bamboo', 'flytrap', 'plum', 'cloud', 'crystal', 'tree', 'star'];
@@ -24134,7 +24517,8 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
     const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && typeof q === 'object' && FLORA_KINDS.includes(q.k) && +q.t > 1.7e12 && +q.t < 4e12 && Number.isFinite(+q.x) && Number.isFinite(+q.y)).slice(0, 10)
       .map(q => ({ k: q.k, x: Math.round(Math.max(-100, Math.min(400, +q.x))), y: Math.round(Math.max(0, Math.min(800, +q.y))), t: Math.floor(+q.t), b: n(q.b, 1e10), w: n(q.w, 4e12) }));
-    return { p, v: n(o.v, 1e9) };
+    const g = {}; Object.keys((o.g && typeof o.g === 'object') ? o.g : {}).slice(0, 100).forEach(k => { if (/^[\w-]{1,64}$/.test(k)) g[k] = n(o.g[k], 4e12); });   // friends' waterings folded in up to this time
+    return { p, v: n(o.v, 1e9), g };
   };
   window.__flora = {
     async load(id) {
@@ -24144,6 +24528,34 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     async save(o) {
       if (!uid || !o) return false;
       try { await setDoc('gardens/' + uid + '/x/flora', floraDoc(o)); return true; } catch (e) { return false; }
+    },
+  };
+
+  /* ---------- watering a friend's plants (Sisi, 14 Dec 2026: "viel mit Freunden interagieren"): the guest writes only their
+     own row gardens/<guest>/x/fw-<host> (today's date, their name, which plants by sowing time, how much time it took off);
+     the host's game reads those rows, folds what is new into its own flora row and remembers how far it got ---------- */
+  const fwDoc = o => {
+    o = o && typeof o === 'object' ? o : {};
+    const p = (Array.isArray(o.p) ? o.p : []).filter(q => q && +q.t > 1.7e12 && +q.t < 4e12).slice(0, 10)
+      .map(q => ({ t: Math.floor(+q.t), b: Math.max(0, Math.min(8 * 3600e3, Math.floor(+q.b || 0))), at: Math.max(0, Math.min(4e12, Math.floor(+q.at || 0))) }));
+    return { d: /^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '', n: String(o.n || '').slice(0, 14), p };
+  };
+  window.__fwater = {
+    async list(host) {
+      if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
+      try {
+        const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/fw-' + host).limit(200);
+        if (error) return [];
+        return (data || []).map(r => { const m = /^gardens\/([\w-]{1,64})\/x\/fw-/.exec(r.path); return m && m[1] !== host ? Object.assign({ by: m[1] }, fwDoc(r.data)) : null; }).filter(Boolean);
+      } catch (e) { return []; }
+    },
+    async mine(host) {
+      if (!uid || !host || !/^[\w-]{1,64}$/.test(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/fw-' + host); return d.exists ? fwDoc(d.data()) : null; } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !host || host === uid || !/^[\w-]{1,64}$/.test(host)) return false;
+      try { await setDoc('gardens/' + uid + '/x/fw-' + host, fwDoc(o)); return true; } catch (e) { return false; }
     },
   };
 
@@ -24389,7 +24801,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 08:25';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 08:38';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
