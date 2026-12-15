@@ -1382,36 +1382,9 @@ def potions(pw, chk, device):
         coins0 = coins()
         chk("some coins to spend", coins0 >= 100, str(coins0))
         c.press(pg.get_by_role("button", name="Coins and shop"))
-        chk("the shop is a catalogue: a cover with contents, Potions is a chapter", wait_seen(pg, pg.locator("#shopList .ctoc").first, 4000) and pg.locator("#shopList .ctoc button", has_text="Potions").count() == 1)
-        c.press(pg.locator("#shopList .ctoc button", has_text="Potions")); pg.wait_for_timeout(300)
-        chk("tapping Potions opens its page", pg.locator("#shopList .cpg.on .shi", has_text="Giant potion").count() == 1)
-        names = ["Giant potion", "Strong potion", "Lightning potion", "Horse potion", "Wing potion"]
-        chk("five potions: giant, strong, lightning, horse, wings", all(pg.locator("#shopList .shi", has_text=n).count() == 1 for n in names))
-        chk("it says how long one lasts", "2 minutes" in pg.locator("#shopList").inner_text())
-        c.press(pg.locator("#shopNo")); pg.wait_for_timeout(300)
-        # the strip above your head, once the view has settled (two pictures in a row look the same)
-        from PIL import ImageChops
-        diff = lambda a, b: (lambda d: d.histogram()[255] / (d.width * d.height))(ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0))
-        before = strip()
-        for _ in range(10):
-            pg.wait_for_timeout(500); nxt = strip()
-            if diff(before, nxt) < 0.05: break
-            before = nxt
-        asked, st = buy("Giant potion")
-        chk("buying asks first: a card with the name and Buy", asked)
-        chk("the shop closes and you drink it at once", st.get("drink") and pg.locator("#shopM.show").count() == 0, str(st))
-        pg.wait_for_timeout(1600)
-        chk("then you are a giant", P()["k"] == "g", str(P()))
-        chip = pg.locator("#potC")
-        chk("a timer next to the coins says 2:00", seen(chip) and pg.locator("#potCT").inner_text().strip() in ("2:00", "1:59"), pg.locator("#potCT").inner_text() if chip.count() else "")
-        chk("it cost 20 coins", coins() == coins0 - 20, f"{coins0} -> {coins()}")
-        frac = diff(before, strip())
-        chk("you tower over the garden (the space above your head is filled)", frac > 0.25, f"{frac:.2f}")
-        chk("friends see it: your live presence carries the potion", P()["pres"], str(P()))
-        buy("Lightning potion"); pg.wait_for_timeout(1600)
-        chk("a new potion takes over from the old one", P()["k"] == "f" and coins() == coins0 - 35, str(P()))
-        pg.clock.set_fixed_time(c.t0 + datetime.timedelta(seconds=150)); pg.wait_for_timeout(1200)
-        chk("after two minutes it wears off and the timer goes", P()["k"] == "" and not seen(chip), str(P()))
+        chk("Potions are out of the catalogue (Sisi, 15 Dec 2026: \"Potions bitte raus\")", wait_seen(pg, pg.locator("#shopList .ctoc").first, 4000) and pg.locator("#shopList .ctoc button", has_text="Potions").count() == 0 and pg.locator("#shopList .shi", has_text="Giant potion").count() == 0)
+        c.press(pg.locator(".cattab[data-k=home]")); pg.wait_for_timeout(300)
+        chk("and not in the Home Catalogue either", pg.locator("#shopList .shi", has_text="potion").count() == 0)
     finally:
         c.close()
 

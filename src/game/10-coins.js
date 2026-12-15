@@ -345,7 +345,7 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
 /* two books (Sisi, 15 Dec 2026: "getrennte Kataloge für Garten & Haus"): the garden one opens outside, the home one
    in the cottage; two tabs above the book switch between them */
-const CAT_BOOKS={garden:{t:'Garden Catalogue',g:['Garden','Pond','Alpaca','Potions'],cov:['bench','gnome']},
+const CAT_BOOKS={garden:{t:'Garden Catalogue',g:['Garden','Pond','Alpaca'],cov:['bench','gnome']},
   home:{t:'Home Catalogue',g:['Cottage','Outfit'],cov:['sofa','lamp']}};
 let catKind='garden';
 const catGrps=()=>CAT_BOOKS[catKind].g;
@@ -406,7 +406,7 @@ function catPageArt(cover,grp){
   const stitch=(col,m)=>{for(let i=m;i<AW-m;i++)if(i%3!==2){P(i,m,1,1,col);P(i,AH-1-m,1,1,col);}for(let j=m;j<AH-m;j++)if(j%3!==2){P(m,j,1,1,col);P(AW-1-m,j,1,1,col);}};
   const flower=(i,j,pt,mid)=>{P(i,j-1,1,1,pt);P(i-1,j,1,1,pt);P(i+1,j,1,1,pt);P(i,j+1,1,1,pt);P(i,j,1,1,mid);};
   const leaf=(i,j,d)=>{P(i,j,2,1,'#6f9f4a');P(i+(d>0?1:0),j-1,1,1,'#8fd17c');};
-  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0-1+0,w-2,1,line);P(i0+1,j0+h-1,w-2,1,line);P(i0,j0+1,1,h-2,line);P(i0+w-1,j0+1,1,h-2,line);P(i0+1,j0+h,w-2,1,catKind==='home'?'#c96f6f':'#82b05a');};
+  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0+h,w-2,1,catKind==='home'?'#c96f6f':'#82b05a');};
   if(cover){
     const hm=catKind==='home',BG=hm?'#e9b9a9':'#b8e0a8',LN=hm?'#b97a8c':'#6f9f4a',SH=hm?'#c96f6f':'#82b05a',RB=hm?'#b8e0a8':'#f4a7b9',RD=hm?'#6f9f4a':'#e8506c',RE=hm?'#8fd17c':'#eba3bb';
     P(0,0,AW,AH,BG);
