@@ -27,6 +27,11 @@ const SHOP=[
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
   {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
+  /* Mochi's beds (10-alpaca.js, Sisi 15 Dec 2026): bought here or in the Nap tray, picked in the Nap tray */
+  {id:'abpil',n:'Pillow bed',p:80,g:'Alpaca'},
+  {id:'abbsk',n:'Basket bed',p:150,g:'Alpaca'},
+  {id:'abcld',n:'Cloud bed',p:300,g:'Alpaca'},
+  {id:'abroy',n:'Royal bed',p:600,g:'Alpaca'},
   // magic potions (10-potion.js): drunk right away, two minutes each; cheap on purpose, they are for playing with friends
   {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
   {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
@@ -297,10 +302,11 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
-  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||[32,26];cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||(it.g==='Alpaca'?[48,28]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
+    else if(it.g==='Alpaca')c.drawImage(alpBedPic(it.id),0,0);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -337,7 +343,7 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    leaf through. Each paper page holds two things (the dream buys get a page each) as die-cut stickers with the name and
    price under them; a tap opens a small card with Buy. Phone: one page at a time; wider screens: two pages side by side.
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
-const CAT_GRPS=['Garden','Potions','Cottage','Outfit','Pond'];
+const CAT_GRPS=['Garden','Potions','Cottage','Alpaca','Outfit','Pond'];
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){
@@ -385,7 +391,7 @@ function catCurl(dir){
    corners, a cream label for the title, a pink ribbon for the season, a cream card for the chapters and a flowery
    meadow at the foot; inner pages are paper with a stitched edge and a sprig in each top corner. Drawn on the
    3 CSS px grid of the stickers, once per size. */
-const catArtCache={},CAT_COL={Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Outfit:'#f2d16b',Pond:'#9fc4ef'};
+const catArtCache={},CAT_COL={Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Alpaca:'#a8e0da',Outfit:'#f2d16b',Pond:'#9fc4ef'};
 function catPageArt(cover,grp){
   const sm=catSmall(),pw=(sm?198:300)+20,ph=(sm?240:360)+66,k=(cover?'c':'p'+grp)+pw,U=3,cc=CAT_COL[grp]||'#e9b9a9';
   if(catArtCache[k])return catArtCache[k];
@@ -402,9 +408,9 @@ function catPageArt(cover,grp){
     card(6,ty,AW-12,th,'#fffdf7','#6f9f4a');
     const sy=ty+th+3,rw=Math.round(AW*.5),rx=Math.round((AW-rw)/2);   /* the ribbon */
     P(rx,sy,rw,6,'#f4a7b9');P(rx,sy+6,rw,1,'#e8506c');P(rx-3,sy+1,3,6,'#eba3bb');P(rx-3,sy+2,1,1,'#b8e0a8');P(rx-3,sy+5,1,1,'#b8e0a8');P(rx+rw,sy+1,3,6,'#eba3bb');P(rx+rw+2,sy+2,1,1,'#b8e0a8');P(rx+rw+2,sy+5,1,1,'#b8e0a8');
-    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((5*24+34)/U);
+    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((CAT_GRPS.length*(sm?18:24)+(sm?22:34))/U);
     card(Math.round(AW*.14),cy,AW-2*Math.round(AW*.14),chh,'#fffdf7','#6f9f4a');
-    const gy=AH-Math.round((sm?58:72)/U);   /* the meadow */
+    const gy=AH-Math.round((sm?50:72)/U);   /* the meadow */
     for(let i=0;i<AW;i++){const h=gy+((i*7)%5===0?-1:0);P(i,h,1,AH-h,'#82b05a');}
     for(let i=1;i<AW;i+=3)P(i,gy-1-(i%2),1,1,'#6f9f4a');
     P(0,gy+3,AW,AH-gy-3,'#79a852');
