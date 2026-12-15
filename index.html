@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7235],["07-world.js",7504],["07-worldmap.js",7891],["07-thought.js",8101],["07-thought2.js",8620],["07-voyage.js",8969],["07-group.js",9015],["08-garden.js",9190],["08-friendbook.js",9842],["08-ideas.js",10115],["09-cuelume.js",10204],["09-sound.js",12256],["10-play.js",12504],["10-fish.js",13016],["10-dogsheet.js",13421],["10-shiba.js",13423],["10-coins.js",13482],["10-potion.js",14294],["10-car.js",14566],["10-toys.js",14706],["10-zoo.js",14885],["10-whimsy.js",15282],["10-veg.js",15631],["10-gift.js",16525],["10-hearts.js",16583],["10-travel.js",16615],["10-flora.js",16696],["10-lawn.js",16848],["10-alpaca.js",16995],["03-barn.js",17289],["10-folk.js",17498],["10-town.js",17539],["10-serve.js",17649],["10-house.js",17932],["10-cave.js",18248],["10-arcade.js",18446],["10-crush.js",18667],["10-twofold.js",18871],["10-claw.js",19187],["10-booth.js",19372],["10-coop.js",19519],["10-egg.js",19960],["11-sfx.js",20072],["12-compost-chat.js",20361],["12-safety.js",20523],["12-pinboard.js",20617],["12-records.js",20696],["12-polish.js",20740],["12-likes.js",20928],["12-levels.js",21051],["12-juice.js",21172],["12-portal.js",21363],["12-first.js",21452],["13-loop.js",21570]],"gl":3,"b":24768};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7235],["07-world.js",7504],["07-worldmap.js",7891],["07-thought.js",8101],["07-thought2.js",8620],["07-voyage.js",8969],["07-group.js",9015],["08-garden.js",9190],["08-friendbook.js",9842],["08-ideas.js",10115],["09-cuelume.js",10204],["09-sound.js",12256],["10-play.js",12504],["10-fish.js",13016],["10-dogsheet.js",13421],["10-shiba.js",13423],["10-coins.js",13482],["10-potion.js",14294],["10-car.js",14566],["10-toys.js",14706],["10-zoo.js",14885],["10-whimsy.js",15282],["10-veg.js",15631],["10-gift.js",16525],["10-hearts.js",16583],["10-travel.js",16615],["10-flora.js",16696],["10-lawn.js",16848],["10-alpaca.js",16995],["03-barn.js",17289],["10-folk.js",17498],["10-town.js",17539],["10-serve.js",17649],["10-house.js",17932],["10-cave.js",18248],["10-arcade.js",18446],["10-crush.js",18667],["10-twofold.js",18871],["10-claw.js",19187],["10-booth.js",19372],["10-coop.js",19519],["10-egg.js",19960],["11-sfx.js",20072],["12-compost-chat.js",20361],["12-safety.js",20523],["12-pinboard.js",20617],["12-records.js",20696],["12-polish.js",20740],["12-likes.js",20928],["12-levels.js",21051],["12-juice.js",21176],["12-portal.js",21367],["12-first.js",21456],["13-loop.js",21574]],"gl":3,"b":24774};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797337707',
+      release: 'garden@1797337740',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797337707'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797337740'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2289,6 +2289,8 @@ body.binOn #prompt{visibility:hidden}
 #lvl .lvsn{top:calc(100% - 4px);left:-8px;right:-8px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600}
 @media (max-width:560px){#lvl .lvsw{width:var(--hstz,32px);height:var(--hstz,32px);background-size:var(--hstz,32px) var(--hstz,32px)}}
 @media (min-width:561px){#lvl.lvlp{top:12px;left:12px}.hud.l{left:60px;top:20px}}
+/* the number inside the star (Sisi, 15 Dec 2026: "die zahl sollte aber im stern zu sehen sein") */
+#lvl .lvsn{top:calc(53% - 6px);left:0;right:0;font-size:11px;line-height:12px}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -23784,12 +23786,15 @@ setInterval(lvGestTick,50);
    remaining design"): an 18 x 18 star through hudSticker (ink outline, light top, darker underside), the same size and
    shadow as the stickers on the right, the number under it like the like count */
 const LV_HSTAR=[".......YY.......",".......YY.......","......YYYY......","......YYYY......",".....YYYYYY.....",".YYYYYYYYYYYYYY.","YYYYYYYYYYYYYYYY",".YYYYYYYYYYYYYY.","..YYYYYYYYYYYY..","...YYYYYYYYYY...","....YYYYYYYY....","...YYYYYYYYYY...","...YYYYYYYYYY...","...YYYYYYYYYY...","...YYY....YYY...","................"];
-let lvHstUrl='';
-function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;
-  if(!lvHstUrl)lvHstUrl=hudSticker(P=>{const on=(i,j)=>LV_HSTAR[j]&&LV_HSTAR[j][i]==='Y';
-    for(let j=0;j<16;j++)for(let i=0;i<16;i++)if(on(i,j))P(i,j,1,1,!on(i,j+1)||!on(i+1,j+1)&&j>5?'#dfa868':'#f2d16b');
+/* every level its own star colour (Sisi, 15 Dec 2026: "jedes Level ... andere Farbe vom Stern"): [body, underside] */
+const LV_HCOL=[['#f2d16b','#dfa868'],['#f4a7b9','#b97a8c'],['#a8e0da','#52a3b4'],['#f6ead2','#d9c4a3'],['#9fc4ef','#6fa6e3'],
+  ['#c9a6e8','#8fa0d6'],['#f2a03a','#cf7652'],['#ff5fa8','#e8506c'],['#e8506c','#d9483b'],['#ffd23f','#f2a03a']];
+const lvHstUrl={};
+function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;const k=Math.max(1,Math.min(10,l)),C=LV_HCOL[k-1];
+  if(!lvHstUrl[k])lvHstUrl[k]=hudSticker(P=>{const on=(i,j)=>LV_HSTAR[j]&&LV_HSTAR[j][i]==='Y';
+    for(let j=0;j<16;j++)for(let i=0;i<16;i++)if(on(i,j))P(i,j,1,1,!on(i,j+1)||!on(i+1,j+1)&&j>5?C[1]:C[0]);
     P(7,2,1,2,'#fffdf7');P(6,4,1,1,'#fffdf7');});
-  sw.style.backgroundImage='url('+lvHstUrl+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
+  sw.style.backgroundImage='url('+lvHstUrl[k]+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
 /* a little star for name tags over players (their level comes with the presence) */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
 {const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
@@ -23803,6 +23808,7 @@ function lvBadge(){const c=vegSticker('badge');c.classList.add('lvbadge');c.styl
 window.__lv=()=>({here:lvHere(),mine:lvMine(),night:+skyState().night.toFixed(2),items:lvItems(performance.now()/1000).length,pets:Object.keys(lvPets),gest:lvGest?lvGest.k:0,menu:!lvGestBox.hidden,hat:wOptions('acc').includes('sunhat'),chili:vgOpen(vegBy('chili'))});
 window.__lvMe=()=>window.__garden(av.x,av.y-12);
 window.__lvUp=l=>lvUpWow(l);
+window.__lvStar=l=>lvStarPaint(document.querySelector('#lvl .lvstar'),l);   /* tests: paint the HUD star of level l */
 /* ================= game feel: portraits, typewriter text, title cards, iris, shake, sparkles, music per place =================
    All drawn as pixel art in the game's palette; nothing here changes how the game plays. */
 
@@ -24763,7 +24769,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797337707"></script>
+<script src="config.js?v=1797337740"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24931,7 +24937,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 13:28';
+  const BUILD = '15.12. 13:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25915,7 +25921,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 13:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

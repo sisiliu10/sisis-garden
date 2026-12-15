@@ -100,12 +100,15 @@ setInterval(lvGestTick,50);
    remaining design"): an 18 x 18 star through hudSticker (ink outline, light top, darker underside), the same size and
    shadow as the stickers on the right, the number under it like the like count */
 const LV_HSTAR=[".......YY.......",".......YY.......","......YYYY......","......YYYY......",".....YYYYYY.....",".YYYYYYYYYYYYYY.","YYYYYYYYYYYYYYYY",".YYYYYYYYYYYYYY.","..YYYYYYYYYYYY..","...YYYYYYYYYY...","....YYYYYYYY....","...YYYYYYYYYY...","...YYYYYYYYYY...","...YYYYYYYYYY...","...YYY....YYY...","................"];
-let lvHstUrl='';
-function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;
-  if(!lvHstUrl)lvHstUrl=hudSticker(P=>{const on=(i,j)=>LV_HSTAR[j]&&LV_HSTAR[j][i]==='Y';
-    for(let j=0;j<16;j++)for(let i=0;i<16;i++)if(on(i,j))P(i,j,1,1,!on(i,j+1)||!on(i+1,j+1)&&j>5?'#e0a060':'#f2d16b');
+/* every level its own star colour (Sisi, 15 Dec 2026: "jedes Level ... andere Farbe vom Stern"): [body, underside] */
+const LV_HCOL=[['#f2d16b','#dfa868'],['#f4a7b9','#b97a8c'],['#a8e0da','#52a3b4'],['#f6ead2','#d9c4a3'],['#9fc4ef','#6fa6e3'],
+  ['#c9a6e8','#8fa0d6'],['#f2a03a','#cf7652'],['#ff5fa8','#e8506c'],['#e8506c','#d9483b'],['#ffd23f','#f2a03a']];
+const lvHstUrl={};
+function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;const k=Math.max(1,Math.min(10,l)),C=LV_HCOL[k-1];
+  if(!lvHstUrl[k])lvHstUrl[k]=hudSticker(P=>{const on=(i,j)=>LV_HSTAR[j]&&LV_HSTAR[j][i]==='Y';
+    for(let j=0;j<16;j++)for(let i=0;i<16;i++)if(on(i,j))P(i,j,1,1,!on(i,j+1)||!on(i+1,j+1)&&j>5?C[1]:C[0]);
     P(7,2,1,2,'#fffdf7');P(6,4,1,1,'#fffdf7');});
-  sw.style.backgroundImage='url('+lvHstUrl+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
+  sw.style.backgroundImage='url('+lvHstUrl[k]+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
 /* a little star for name tags over players (their level comes with the presence) */
 const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
 {const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
@@ -119,3 +122,4 @@ function lvBadge(){const c=vegSticker('badge');c.classList.add('lvbadge');c.styl
 window.__lv=()=>({here:lvHere(),mine:lvMine(),night:+skyState().night.toFixed(2),items:lvItems(performance.now()/1000).length,pets:Object.keys(lvPets),gest:lvGest?lvGest.k:0,menu:!lvGestBox.hidden,hat:wOptions('acc').includes('sunhat'),chili:vgOpen(vegBy('chili'))});
 window.__lvMe=()=>window.__garden(av.x,av.y-12);
 window.__lvUp=l=>lvUpWow(l);
+window.__lvStar=l=>lvStarPaint(document.querySelector('#lvl .lvstar'),l);   /* tests: paint the HUD star of level l */
