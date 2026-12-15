@@ -1,7 +1,7 @@
 // Camera and travel belong to the outdoor map, independently of walking.
 const outdoorStops={farm:[120,FARM_START],garden:[120,216],meadow:[120,397]};
 let browseY=null, travelTouch=null, lastOutdoor='farm';
-function outdoorArea(y){return y>636?'farm':y>333?'meadow':'garden';}
+function outdoorArea(y){return y>600?'farm':y>333?'meadow':'garden';}
 function travelKey(){return 'garden-area:'+(myId||'local');}
 function returnOutdoors(){
   if(visiting){focusArea('garden');return;}   /* a visit opens at the host's cottage and title: you see whose garden it is */

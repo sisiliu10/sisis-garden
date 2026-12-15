@@ -15,10 +15,10 @@ const lwLevel=a=>a>=2?3:a>=1?2:1;                       // how tall a patch is a
 /* ---- the saved state: g days away in all, s last here, w the patches [x, y, kind, age in days], fs free seeds ---- */
 function lwBlank(){return {g:0,s:Date.now(),w:[],fs:0,v:0};}
 function lwCleanW(w,ly){return (Array.isArray(w)?w:[]).filter(p=>Array.isArray(p)&&p.length>=4&&p.slice(0,4).every(Number.isFinite)).slice(0,LAWN_MAX)
-  .map(p=>[Math.round(p[0]),Math.round(ly?p[1]:lay2(p[1])),Math.max(0,Math.min(2,Math.round(p[2]))),Math.max(0,Math.min(365,+p[3]))]);}
+  .map(p=>[Math.round(p[0]),Math.round(layIn(p[1],ly)),Math.max(0,Math.min(2,Math.round(p[2]))),Math.max(0,Math.min(365,+p[3]))]);}
 function lwClean(o){o=o&&typeof o==='object'?o:{};
-  return {g:Math.max(0,Math.min(3650,+o.g||0)),s:Number.isFinite(+o.s)&&+o.s>1.7e12?+o.s:Date.now(),w:lwCleanW(o.w,o.ly===1),ly:1,fs:Math.max(0,Math.min(20,Math.floor(+o.fs||0))),v:Math.max(0,Math.floor(+o.v||0))};}
-const lwPack=m=>({g:Math.round(m.g*100)/100,s:Math.round(m.s),w:m.w.map(p=>[p[0],p[1],p[2],Math.round(p[3]*100)/100]),fs:m.fs,v:m.v,ly:1});
+  return {g:Math.max(0,Math.min(3650,+o.g||0)),s:Number.isFinite(+o.s)&&+o.s>1.7e12?+o.s:Date.now(),w:lwCleanW(o.w,o.ly),ly:2,fs:Math.max(0,Math.min(20,Math.floor(+o.fs||0))),v:Math.max(0,Math.floor(+o.v||0))};}
+const lwPack=m=>({g:Math.round(m.g*100)/100,s:Math.round(m.s),w:m.w.map(p=>[p[0],p[1],p[2],Math.round(p[3]*100)/100]),fs:m.fs,v:m.v,ly:2});
 let lwMe=null,lwGrew=false,lwHost=null,lwHostId='',lwHostAt=0,lwSaveT=0,lwSeenAt=0;
 const lwKey=()=>'garden-lawn-'+(myId||'me');
 // how many come up after dd days away
@@ -76,7 +76,7 @@ function lwHere(){
 
 /* ---- where grass grows: the open lawn, not paths, water, the pool deck, beds, the patch or things that stand there ---- */
 function lwGrows(x,y){
-  if(x>111&&x<129&&y>440)return false;                                       // the path down to the dock
+  if(x>111&&x<129&&y>404)return false;                                       // the path down to the dock
   if(x>POOL.x0-9&&x<POOL.x1+9&&y>POOL.y0-9&&y<POOL.y1+9)return false;        // the pool and its deck
   if(x>=VPATCH.x0-2&&x<=VPATCH.x1+2&&y>=VPATCH.y0-2&&y<=VPATCH.y1+3)return false;   // the vegetable patch
   if(Math.hypot((x-POND.x)/(POND.rx+4),(y-POND.y)/(POND.ry+4))<1)return false;

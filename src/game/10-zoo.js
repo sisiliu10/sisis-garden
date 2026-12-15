@@ -110,21 +110,21 @@ function zooPick(list,r){const n=list.length,o=Math.floor(r*n);for(let i=0;i<n;i
 function zooNear(list,r,offs){const n=list.length;for(let i=0;i<n;i++){const [px,py]=posOf(list[(Math.floor(r*n)+i)%n]);for(const [dx,dy] of offs)if(zooFree(px+dx,py+dy))return [px+dx,py+dy];}return null;}
 // where each animal turns up (x,y = where its feet are)
 const ZOO_SPOT={
-  sparrow:r=>zooPick([[150,206],[34,214],[100,454],[214,240],[62,300]],r),
-  robin:r=>zooPick([[154,264],[96,464],[222,442],[30,250]],r),
-  duck:r=>[80+Math.round(r*16),598],
+  sparrow:r=>zooPick([[150,206],[34,214],[100,418],[214,240],[62,300]],r),
+  robin:r=>zooPick([[154,264],[96,428],[222,406],[30,250]],r),
+  duck:r=>[80+Math.round(r*16),562],
   squirrel:r=>zooPick([[146,151],[228,155],[8,157],[112,150]],r),
   butterfly:r=>{const S=skills();if(!S.length)return null;const [bx,by]=posOf(S[Math.floor(r*S.length)]);return [bx,by];},
   rabbit:r=>zooNear(projects(),r,[[18,-5],[-18,-5],[20,2]])||zooPick([[200,300],[40,320]],r),
   finch:()=>{const s=DECO_SPOTS.bird[0];return [s[0]+9,s[1]+2];},
-  frog:r=>r<.5?[60,578]:[184,578],
-  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[60,626]],r),
+  frog:r=>r<.5?[60,542]:[184,542],
+  snail:r=>zooNear(skills(),r,[[BED_W/2+9,BED_H/2+2],[BED_W/2+9,-4]])||zooNear(projects(),r,[[14,-3],[-14,-3]])||zooPick([[40,300],[60,590]],r),
   hedgehog:()=>[COMP.x+25,COMP.y+9],
-  owl:r=>[[108,502],[132,470],[132,534]][Math.floor(r*3)],   // on top of a lantern
+  owl:r=>[[108,466],[132,434],[132,498]][Math.floor(r*3)],   // on top of a lantern
   fox:()=>[FIRE.x+2,FIRE.y+13],
-  heron:()=>[158,582],
-  deer:()=>[94,462],
-  mole:r=>zooPick([[66,302],[24,330],[58,474],[96,318],[150,478]],r),
+  heron:()=>[158,546],
+  deer:()=>[94,426],
+  mole:r=>zooPick([[66,302],[24,330],[58,438],[96,318],[150,442]],r),
 };
 function zooPresent(now){
   if(window.__zooForce)return window.__zooForce.map(zooA).filter(Boolean);

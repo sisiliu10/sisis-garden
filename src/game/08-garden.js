@@ -160,7 +160,7 @@ function burst(p,n){const [x,y]=posOf(p),top=plantTop(p);setTimeout(()=>{for(let
 let parts=[];
 function spawn(o){parts.push(Object.assign({life:1,age:0},o));}
 const flies=[]; // only neglect flies now (drawFlies); they vanish as soon as a plant is watered
-const FARM_START=810;
+const FARM_START=774;
 const av={x:120,y:FARM_START,back:false,moving:false,target:null,water:0,pourFor:null};
 const host={x:40,y:172};
 function drawSleeper(t){
@@ -182,7 +182,7 @@ function blocked(x,y){
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
   if(scene==='garden'&&porchBlocked(x,y)) return true;
-  if(y>439&&y<452&&(x<105||x>135)) return true;   // the hedge, open at the gate
+  if(y>403&&y<416&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
@@ -290,7 +290,7 @@ function gardenDown(e){
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
       if(!blocked(tx,ty)){startHop(tx,ty);return;}}
-    if((ly>636||av.y>636)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
+    if((ly>600||av.y>600)&&!riding&&!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
     av.target={x:tx,y:ty};}
 }
 
@@ -629,7 +629,7 @@ const bJump=document.getElementById('bJump');
 // the "Skills ↓" button is gone (Sisi, 6 Dec 2026: the game is no longer mainly a habit tracker); you walk down instead.
 // The jump itself stays for the tests: window.__toLower().
 function updateJump(){bJump.hidden=true;}
-window.__toLower=()=>{av.target=null;av.x=120;av.y=464;av.back=false;camY=clamp(av.y+OY-H*.4,0,Math.max(0,TH-H));camR=-1;};   /* the lower garden: pool, seesaw, pond (the farm: __area('farm')) */
+window.__toLower=()=>{av.target=null;av.x=120;av.y=428;av.back=false;camY=clamp(av.y+OY-H*.4,0,Math.max(0,TH-H));camR=-1;};   /* the lower garden: pool, seesaw, pond (the farm: __area('farm')) */
 // for the tests since the projects left the screen (11 Dec 2026): what the saved garden here holds, and a save like any change makes
 window.__homeCodes=()=>(home&&home.projects||[]).map(p=>p.code).join();window.__saveNow=()=>{if(home){home.saved=Date.now();persist();}};
 bJump.onclick=()=>focusArea(camR<=(TH-H)/2?'farm':'garden');   /* down to the farm, or back up to the cottage */

@@ -19,12 +19,16 @@ const SLOTS=[[120,174],[36,214],[198,202],[34,258],[206,258],[66,318],[104,330],
 const TOPS={sunflower:[5,10,15,23,38],lantern:[5,10,13,19,22],plum:[5,10,14,27,28],tea:[5,10,8,12,17],tree:[5,10,18,27,39],bamboo:[5,10,13,20,27],beet:[5,10,11,16,21],
   toadstool:[5,10,8,13,19],lollipop:[5,10,14,21,31],cloud:[5,10,14,22,31],balloon:[5,10,13,21,31],flytrap:[5,10,12,18,24],crystal:[5,10,9,14,20],star:[5,10,14,21,31]};
 const FOUNT={x:120,y:258};
-const WORLD_H=1046, BED_W=46, BED_H=28;
+const WORLD_H=1010, BED_W=46, BED_H=28;
 /* the garden got more compact (Sisi, 14 Dec 2026 night: "zu weitläufig"): hedge to jetty 116 rows instead of 180, everything
    from the jetty down 64 rows higher. Saved spots from before (moved decorations, wild patches; rows without ly:1) go through this. */
 const lay2=y=>y<=446?y:y<626?Math.round(446+(y-446)*116/180):y-64;
+/* 15 Dec 2026 (Sisi: "Dinge näher zusammen rücken, damit man mehr sieht"): the empty lawn between the pool/seesaw and the
+   hedge is 36 rows shorter, everything from the hedge down 36 rows higher. Rows with ly:2 are already in this layout. */
+const lay3=y=>y<=396?y:y<432?396:y-36;
+const layIn=(y,ly)=>ly===2?y:lay3(ly===1?y:lay2(y));
 // the pond at the end of the path, with a little wooden dock to fish from
-const POND={x:120,y:596,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:562,y1:593};
+const POND={x:120,y:560,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:526,y1:557};
 const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
 const BED_SLOTS=[[30,480],[84,480],[30,526],[84,526]];
 const FLOWERS=['peony','tulip','daisy','lavender','cornflower','marigold'];
@@ -343,7 +347,7 @@ function zoomWhere(){return '';}
 // Small 2x phones can fit the 204px field at three physical pixels per world pixel.
 // Keep the original framing everywhere else, including the rest of the garden.
 function compactFarm(){
-  return scene==='garden'&&av.y>636&&innerWidth>=320&&innerWidth<360&&innerHeight>=560&&realDpr()===2;
+  return scene==='garden'&&av.y>600&&innerWidth>=320&&innerWidth<360&&innerHeight>=560&&realDpr()===2;
 }
 function scaleKey(){if(compactFarm())return 'farm';const zw=zoomWhere();return zoomN&&zw?'zoom'+zw+zoomN:scene==='house'?(hroom===5?'cafe':hroom===2&&cafeDesk()?'arc':'house'):scene==='garden'?'world':'w-'+scene;}
 // out (Sisi: "a wider look over more garden"): until the whole garden is on the screen, top to bottom, with a little more

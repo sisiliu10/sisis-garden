@@ -838,7 +838,7 @@
     // the wild patches (10 Dec 2026): at most 8, each [x, y, kind, age], and the free seeds found in them
     const w = (Array.isArray(o.w) ? o.w : []).filter(p => Array.isArray(p) && p.length === 4 && p.every(Number.isFinite)).slice(0, 8)
       .map(p => [Math.round(p[0]), Math.round(p[1]), Math.max(0, Math.min(2, Math.round(p[2]))), Math.round(Math.max(0, Math.min(365, p[3])) * 100) / 100]);
-    return { g: Math.round(Math.max(0, Math.min(3650, +o.g || 0)) * 100) / 100, s: t, w, fs: Math.max(0, Math.min(20, Math.floor(+o.fs || 0))), v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))), ly: o.ly === 1 ? 1 : 0 };
+    return { g: Math.round(Math.max(0, Math.min(3650, +o.g || 0)) * 100) / 100, s: t, w, fs: Math.max(0, Math.min(20, Math.floor(+o.fs || 0))), v: Math.max(0, Math.min(1e9, Math.floor(+o.v || 0))), ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0 };
   };
   window.__lawn = {
     async load(id) {
@@ -964,7 +964,7 @@
       if (!uid || !o) return false;
       const n = v => (Number.isFinite(+v) && +v > 0 ? Math.min(999999, Math.floor(+v)) : 0);
       const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 60), bait: Math.min(99, n(o.bait)),
-        day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '' };
+        day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '' };
       // where moved decorations stand and how many are put away (public, so visitors see the same garden)
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
       if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });

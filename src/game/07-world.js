@@ -51,10 +51,10 @@ function drawAtmosphere(t){
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
-    if(scene==='garden'&&camR+H>OY+636){
+    if(scene==='garden'&&camR+H>OY+600){
       g.save();g.globalCompositeOperation='lighter';
       /* the farm's lanterns (the two glows of the old farm house are gone with the barn, Sisi 14 Dec 2026) */
-      for(const [x,y,r] of [[31,704,14],[105,798,13],[135,798+82*Math.floor((vgBeds()-1)/2),13]]){
+      for(const [x,y,r] of [[31,668,14],[105,762,13],[135,762+82*Math.floor((vgBeds()-1)/2),13]]){
         for(let j=3;j>=1;j--){
           g.globalAlpha=night*(j===1?.36:.12);
           disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');

@@ -19,7 +19,7 @@ function placeLabels(){Object.values(labels).forEach(el=>{el.style.left=snapPx(e
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLabels());
 function layoutWorldUI(){
   document.getElementById('title').style.top=snapPx(Math.round(Math.max(OY*.42+10,innerWidth<=480?46/S:0))*S);
-  const sy=snapPx((OY+434)*S);
+  const sy=snapPx((OY+398)*S);
 
   signMine.style.left=snapPx((OX+5)*S); signMine.style.top=sy;
   rebuildLabels(); placeDialog();
