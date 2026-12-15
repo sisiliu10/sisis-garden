@@ -224,6 +224,9 @@ function drawCatStand(t){const {x,y}=CAT_STAND,W='#8a5a36',Wl='#c99260',Wd='#5a3
   R(x+3,y-21,4,3,'#7cbf5e');R(x+4,y-22,2,1,'#3f8f4a');R(x+3,y-17,6,1,L);   /* a little plant sticker */
   R(x+6,y-15,1,4,'#ffd24a');   /* ribbon */
   const k=(t%6)/6;if(k<.12){const lift=k<.06?1:2;R(x+2,y-22-lift,8,lift,'#fffdf7');}   /* a page lifts now and then */
+  R(x+7,y-4,6,4,'#cf7652');R(x+7,y-4,6,1,'#f2a03a');R(x+8,y-7,1,3,'#4f9e43');R(x+11,y-8,1,4,'#4f9e43');   /* a little pot of flowers */
+  R(x+7,y-8,3,1,'#f4a7b9');R(x+8,y-9,1,3,'#f4a7b9');R(x+8,y-8,1,1,'#ffd23f');R(x+10,y-9,3,1,'#fffdf7');R(x+11,y-10,1,3,'#fffdf7');R(x+11,y-9,1,1,'#ffd23f');
+  R(x-9,y-22,1,1,'#ffd23f');R(x+10,y-22,1,1,'#ffd23f');R(x-9,y-15,1,1,'#ffd23f');R(x+10,y-15,1,1,'#ffd23f');   /* gold corners */
 }
 function catStandAt(lx,ly){return scene==='garden'&&Math.abs(lx-CAT_STAND.x)<11&&ly>CAT_STAND.y-26&&ly<CAT_STAND.y+4;}
 function catStandBlocked(x,y){return Math.abs(x-CAT_STAND.x)<6&&y>CAT_STAND.y-3&&y<CAT_STAND.y+2;}
@@ -378,6 +381,45 @@ function catCurl(dir){
   const b=document.createElement('button');b.type='button';b.className='curl '+dir;b.setAttribute('aria-label',dir==='next'?'Next page':'Previous page');
   b.onclick=e=>{e.stopPropagation();catGo(catAt+(dir==='next'?1:-1)*(catWide()?2:1));};return b;
 }
+/* page art (Sisi, 15 Dec 2026: "sieht bisschen lieblos aus"): a sage cloth cover with a stitched edge, flowers in the
+   corners, a cream label for the title, a pink ribbon for the season, a cream card for the chapters and a flowery
+   meadow at the foot; inner pages are paper with a stitched edge and a sprig in each top corner. Drawn on the
+   3 CSS px grid of the stickers, once per size. */
+const catArtCache={},CAT_COL={Garden:'#b8e0a8',Potions:'#c9a6e8',Cottage:'#f4a7b9',Outfit:'#f2d16b',Pond:'#9fc4ef'};
+function catPageArt(cover,grp){
+  const sm=catSmall(),pw=(sm?198:300)+20,ph=(sm?240:360)+66,k=(cover?'c':'p'+grp)+pw,U=3,cc=CAT_COL[grp]||'#e9b9a9';
+  if(catArtCache[k])return catArtCache[k];
+  const AW=Math.ceil(pw/U),AH=Math.ceil(ph/U),c=document.createElement('canvas');c.width=AW*U;c.height=AH*U;
+  const x=c.getContext('2d'),P=(i,j,w,h,col)=>{x.fillStyle=col;x.fillRect(i*U,j*U,w*U,h*U);};
+  const stitch=(col,m)=>{for(let i=m;i<AW-m;i++)if(i%3!==2){P(i,m,1,1,col);P(i,AH-1-m,1,1,col);}for(let j=m;j<AH-m;j++)if(j%3!==2){P(m,j,1,1,col);P(AW-1-m,j,1,1,col);}};
+  const flower=(i,j,pt,mid)=>{P(i,j-1,1,1,pt);P(i-1,j,1,1,pt);P(i+1,j,1,1,pt);P(i,j+1,1,1,pt);P(i,j,1,1,mid);};
+  const leaf=(i,j,d)=>{P(i,j,2,1,'#6f9f4a');P(i+(d>0?1:0),j-1,1,1,'#8fd17c');};
+  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0-1+0,w-2,1,line);P(i0+1,j0+h-1,w-2,1,line);P(i0,j0+1,1,h-2,line);P(i0+w-1,j0+1,1,h-2,line);P(i0+1,j0+h,w-2,1,'#82b05a');};
+  if(cover){
+    P(0,0,AW,AH,'#b8e0a8');
+    stitch('#fffdf7',2);
+    const ty=Math.round((26+(sm?240:360)*.06-10)/U),th=Math.round(50/U);
+    card(6,ty,AW-12,th,'#fffdf7','#6f9f4a');
+    const sy=ty+th+3,rw=Math.round(AW*.5),rx=Math.round((AW-rw)/2);   /* the ribbon */
+    P(rx,sy,rw,6,'#f4a7b9');P(rx,sy+6,rw,1,'#e8506c');P(rx-3,sy+1,3,6,'#eba3bb');P(rx-3,sy+2,1,1,'#b8e0a8');P(rx-3,sy+5,1,1,'#b8e0a8');P(rx+rw,sy+1,3,6,'#eba3bb');P(rx+rw+2,sy+2,1,1,'#b8e0a8');P(rx+rw+2,sy+5,1,1,'#b8e0a8');
+    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((5*24+34)/U);
+    card(Math.round(AW*.14),cy,AW-2*Math.round(AW*.14),chh,'#fffdf7','#6f9f4a');
+    const gy=AH-Math.round((sm?58:72)/U);   /* the meadow */
+    for(let i=0;i<AW;i++){const h=gy+((i*7)%5===0?-1:0);P(i,h,1,AH-h,'#82b05a');}
+    for(let i=1;i<AW;i+=3)P(i,gy-1-(i%2),1,1,'#6f9f4a');
+    P(0,gy+3,AW,AH-gy-3,'#79a852');
+    [[.08,4,'#f4a7b9'],[.22,7,'#ffd23f'],[.36,3,'#fffdf7'],[.5,8,'#c9a6e8'],[.64,4,'#f4a7b9'],[.78,7,'#fffdf7'],[.92,3,'#ffd23f']].forEach(([f,d,col])=>{const i=Math.round(AW*f);P(i,gy+d+1,1,3,'#4f9e43');flower(i,gy+d,col,col==='#ffd23f'?'#f2a03a':'#ffd23f');});
+    stitch('#fffdf7',2);
+    [[5,5],[AW-6,5]].forEach(([i,j])=>{flower(i,j+1,'#f4a7b9','#ffd23f');flower(i+(i<AW/2?3:-3),j+4,'#fffdf7','#ffd23f');leaf(i+(i<AW/2?1:-2),j+4,1);});
+    [[Math.round(AW*.14)-1,cy+2],[AW-Math.round(AW*.14),cy+chh-3]].forEach(([i,j])=>{flower(i,j,'#c9a6e8','#ffd23f');leaf(i-1,j+2,1);});
+    flower(7,ty+th-1,'#f4a7b9','#ffd23f');flower(AW-8,ty+1,'#ffd23f','#f2a03a');leaf(AW-10,ty+2,-1);
+  }else{
+    P(0,0,AW,AH,'#fffdf7');stitch(cc,1);
+    const sprig=(i,j,d)=>{P(i,j,1,4,'#6f9f4a');P(i+d,j+1,2*d>0?2:2,1,'#8fd17c');P(d>0?i-2:i+1,j+2,2,1,'#8fd17c');flower(i,j-1,'#f4a7b9','#ffd23f');};
+    sprig(4,4,1);sprig(AW-5,4,-1);
+  }
+  return catArtCache[k]='url('+c.toDataURL()+')';
+}
 function renderShop(){
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
@@ -385,7 +427,7 @@ function renderShop(){
   catPages=catBuild();
   const book=document.createElement('div');book.className='cbook';box.appendChild(book);
   catPages.forEach((pg,i)=>{
-    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;
+    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
     const head=document.createElement('div');head.className='chead';
     const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
     if(pg.cover){
@@ -393,7 +435,7 @@ function renderShop(){
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
       const toc=document.createElement('div');toc.className='ctoc';
       CAT_GRPS.forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
-        const a=document.createElement('span');a.textContent=grp;const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
+        const a=document.createElement('span');a.textContent=grp;a.style.setProperty('--cc',CAT_COL[grp]);const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
       ['bench','gnome'].forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
