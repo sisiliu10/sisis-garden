@@ -6,6 +6,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 
+## 15 Dec 2026, 08:50: Geschenk in den Briefkasten (live)
+- Sisi: "Ja" (bauen), "Live". Beim Freund öffnet der Briefkasten eine Sticker-Karte mit der eigenen Kiste und "Album"; ein Geschenk pro Freund und Tag (`gift-<host>`, 10-gift.js). Zuhause: Päckchen mit Schleife schaut raus, Fahne oben, ein Tipp -> "Pumpkin from André" -> in die Kiste (veg row `gs`).
+- Next: Freundschafts-Herzen, Tee auf der Bank, zusammen ernten.
+
 ## 15 Dec 2026, 08:45: Café neu, Serve-Spiel
 - Café (Sisi: "simpler, mehr nach Referenz-Look", Entwurf abgenickt): vier runde Tische um einen runden Teppich, breite Walnussdielen, große Töpfe; Sitzbank, Sofa, langer Tisch, Stehlampe, Wasserstation raus. Sitzplätze 2, 5, 6, 17-19 sind 'gone'; Bewohner-Routinen und Idas Wege angepasst.
 - Am Computer (Sisi: "sieht im Browser komisch aus"): die Seiten sind jetzt derselbe Raum (Wand, grüne Bretter, Dielen, Töpfe) statt Balken und einzelner Fenster.
