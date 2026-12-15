@@ -2850,6 +2850,7 @@ def fixed_drag(pw, chk, device):
         x, y = pg.evaluate("()=>window.__big.screen('pool')")
         pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
         chk("a quick swipe over the pool doesn't move it", pg.evaluate("()=>window.__big.at('pool')") == [0, 0])
+        pg.wait_for_function("()=>!window.__scrollFling||!window.__scrollFling()", timeout=5000)   # the swipe's glide has run out
         a = pg.evaluate("()=>window.__big.anchor('ws')")
         pg.evaluate("([x,y])=>window.__avAt(x+40,y-30)", a); pg.wait_for_timeout(1200)
         x, y = pg.evaluate("()=>window.__big.screen('ws')")
@@ -3112,3 +3113,48 @@ def alpaca_card(pw, chk, device):
 
 JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]
 JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]
+
+
+def swipe_glide(pw, chk, device):
+    # Sisi (15 Dec 2026): "das hoch und runter wischen im garten und im cafe sollte smoother sein": the view keeps the
+    # swipe's speed when you let go and glides out; a touch while it glides only stops it; the café scrolls too
+    def swipe(pg, cdp, x, y0, y1, ms=120, steps=8):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y0}]})
+        for i in range(1, steps + 1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y0 + (y1 - y0) * i / steps}]})
+            pg.wait_for_timeout(ms / steps)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    c = Ctx(pw, dict(device, viewport={"width": 393, "height": 660})); pg = c.pg
+    try:
+        c.enter(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(600)
+        cdp = pg.context.new_cdp_session(pg)
+        top = lambda: pg.evaluate("()=>__cam().top")
+        y0 = top(); swipe(pg, cdp, 200, 500, 250)
+        y1 = top(); pg.wait_for_timeout(1200); y2 = top()
+        chk("garden: the view follows the swipe without a jump at the start", 0 < y1 - y0 <= 250 / 1.5 + 2, f"{y0} -> {y1}")
+        chk("garden: after letting go the view glides on", y2 > y1 + 20, f"{y1} -> {y2}")
+        swipe(pg, cdp, 200, 500, 250); pg.wait_for_timeout(60)
+        chk("garden: it is gliding", pg.evaluate("()=>!!window.__scrollFling()"))
+        ax = pg.evaluate("()=>window.__cam()")
+        c.point(200, 400); pg.wait_for_timeout(400)
+        chk("garden: a touch while gliding stops it", not pg.evaluate("()=>!!window.__scrollFling()"))
+        pg.evaluate("()=>{window.__cv0=__cam().top}"); pg.wait_for_timeout(500)
+        chk("garden: and doesn't walk there (the view stays)", pg.evaluate("()=>__cam().top===window.__cv0"))
+        pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1800)
+        cy0 = pg.evaluate("()=>__cafeCam().cam.y"); me0 = pg.evaluate("()=>__cafeCam().px")
+        swipe(pg, cdp, 200, 500, 250); pg.wait_for_timeout(1200)
+        cy1 = pg.evaluate("()=>__cafeCam().cam.y"); me1 = pg.evaluate("()=>__cafeCam().px")
+        chk("café: a swipe up scrolls the room", cy1 > cy0 + 30 and me1[1] < me0[1] - 30, f"{cy0} -> {cy1}, me {me0} -> {me1}")
+        swipe(pg, cdp, 200, 250, 500); pg.wait_for_timeout(1200)
+        chk("café: and back down", pg.evaluate("()=>__cafeCam().cam.y") < cy1 - 30)
+        p0 = pg.evaluate("()=>window.__cafeSpot('menu')")
+        if p0:
+            c.point(*p0); pg.wait_for_timeout(2500)
+        st = pg.evaluate("()=>__cafeCam().px")
+        chk("café: a tap still walks you there", st != me1, f"{me1} -> {st}")
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P swipe glide", swipe_glide, PHONE)]

@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2509],["03-forest.js",2649],["03-cafe.js",3379],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7897],["07-thought.js",8107],["07-thought2.js",8626],["07-voyage.js",8975],["07-group.js",9021],["08-garden.js",9196],["08-friendbook.js",9848],["08-ideas.js",10122],["09-cuelume.js",10211],["09-sound.js",12263],["10-play.js",12511],["10-fish.js",13027],["10-dogsheet.js",13432],["10-shiba.js",13434],["10-coins.js",13493],["10-potion.js",14345],["10-car.js",14617],["10-toys.js",14757],["10-zoo.js",14936],["10-whimsy.js",15358],["10-veg.js",15707],["10-gift.js",16592],["10-hearts.js",16652],["10-letter.js",16684],["10-travel.js",16756],["10-flora.js",16841],["10-lawn.js",16993],["10-alpaca.js",17140],["03-barn.js",17471],["10-folk.js",17685],["10-town.js",17726],["10-serve.js",17836],["10-house.js",18113],["10-cave.js",18429],["10-arcade.js",18627],["10-crush.js",18848],["10-twofold.js",19052],["10-claw.js",19368],["10-booth.js",19553],["10-coop.js",19700],["10-egg.js",20141],["11-sfx.js",20253],["12-compost-chat.js",20542],["12-safety.js",20704],["12-pinboard.js",20798],["12-records.js",20877],["12-polish.js",20921],["12-likes.js",21109],["12-levels.js",21232],["12-juice.js",21357],["12-portal.js",21548],["12-first.js",21637],["13-loop.js",21756]],"gl":3,"b":24982};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2509],["03-forest.js",2649],["03-cafe.js",3379],["03-cafe-art.js",4838],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7898],["07-thought.js",8108],["07-thought2.js",8627],["07-voyage.js",8976],["07-group.js",9022],["08-garden.js",9197],["08-friendbook.js",9849],["08-ideas.js",10123],["09-cuelume.js",10212],["09-sound.js",12264],["10-play.js",12512],["10-fish.js",13028],["10-dogsheet.js",13433],["10-shiba.js",13435],["10-coins.js",13494],["10-potion.js",14346],["10-car.js",14618],["10-toys.js",14758],["10-zoo.js",14937],["10-whimsy.js",15359],["10-veg.js",15708],["10-gift.js",16593],["10-hearts.js",16653],["10-letter.js",16685],["10-travel.js",16757],["10-flora.js",16874],["10-lawn.js",17026],["10-alpaca.js",17173],["03-barn.js",17504],["10-folk.js",17718],["10-town.js",17759],["10-serve.js",17869],["10-house.js",18146],["10-cave.js",18462],["10-arcade.js",18660],["10-crush.js",18881],["10-twofold.js",19085],["10-claw.js",19401],["10-booth.js",19586],["10-coop.js",19733],["10-egg.js",20174],["11-sfx.js",20286],["12-compost-chat.js",20575],["12-safety.js",20737],["12-pinboard.js",20831],["12-records.js",20910],["12-polish.js",20954],["12-likes.js",21142],["12-levels.js",21265],["12-juice.js",21390],["12-portal.js",21581],["12-first.js",21670],["13-loop.js",21789]],"gl":3,"b":25015};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797342708',
+      release: 'garden@1797343389',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797342708'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797343389'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6248,7 +6248,7 @@ function cafeUpdate(dt,t){
 // friendly"): the view keeps you in the middle and glides after you; it moves in step with you (cfCamDraw), so you never
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
-let cfCam=null,cfCamHome=false,cfMeTap=null;
+let cfCam=null,cfCamHome=false,cfMeTap=null,cfBrowse=false;   /* cfBrowse: you swiped the view (10-travel.js), it stays until you tap */
 // what you can tap, without boxes (Sisi, 9 Dec 2026): a tiny pixel sparkle on the thing you tapped, and a smaller twinkle
 // once when you walk up to something you can use (a seat, the menu, the cake case). Whole game pixels, gone in half a second.
 let cfSparks=[],cfNearWas=null;
@@ -6277,7 +6277,8 @@ function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
-  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
+  if(!cfCam){cfBrowse=false;cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
+  if(cfBrowse){cafeCamClamp(V,cfCam);return;}
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
   if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
@@ -16671,7 +16672,7 @@ function buy(it){
 // tests that count coins exactly: no coin appears on the lawn to be picked up on the way (a walk to the patch found one, 7 Dec)
 window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
 // tests and screenshots: own n copies of a decoration
-window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};
+window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;browseY=null;scrollFling=null;};   /* tests: put you somewhere, the view follows */
 window.__decoOwn=(id,n)=>{const w=wallet();w.own=w.own.filter(x=>x!==id).concat(Array(n).fill(id));saveWallet();if(visiting){const v=String(visiting.id||"");visOwn[v]=(visOwn[v]||[]).filter(x=>x!==id).concat(Array(n).fill(id));}return {spots:decoSpots(id),own:ownCount(id),vis:visiting?String(visiting.id):null};};
 
 /* ---------- moving and putting away what you bought (Sisi, 13 Dec 2026) ----------
@@ -19464,35 +19465,67 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  if(scene!=='garden'){browseY=null;travelTouch=null;return;}
+  scrollFlingTick();
+  if(scene!=='garden'){browseY=null;if(!inCafeScroll())travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
   }
 }
+/* Swiping up and down, garden and café (Sisi, 15 Dec 2026: "das hoch und runter wischen sollte smoother sein"): the view
+   follows the finger from where it is (no jump once the swipe starts), and when you let go it keeps the swipe's speed and
+   glides out softly, like a phone list. A touch while it glides only stops it (no walking there). */
+let scrollFling=null;
+const SCR_FRICTION=3.2,SCR_MAXV=5200;   /* how fast the glide fades (per second), the fastest swipe in CSS px per second */
+function inCafeScroll(){return scene==='house'&&hroom===5;}
+function scrollGetY(){return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function scrollSetY(y){   /* returns false at an edge */
+  if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
+    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
+  if(scene!=='garden')return false;
+  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;return c===y;}
+function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
+function scrollFlingTick(){const f=scrollFling;if(!f)return;
+  if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
+  const now=performance.now(),dt=Math.min(.05,(now-f.t)/1000);f.t=now;
+  const y=scrollGetY()+f.v*dt;f.v*=Math.exp(-SCR_FRICTION*dt);
+  if(!scrollSetY(y)||Math.abs(f.v)*S<14)scrollFling=null;}
+function scrollTrack(p,e){const now=performance.now();p.ts.push([now,e.clientY]);while(p.ts.length>2&&now-p.ts[0][0]>100)p.ts.shift();}
+function scrollRelease(p){const now=performance.now(),q=p.ts;if(q.length<2)return;const a=q[0],b=q[q.length-1];
+  if(now-b[0]>80||b[0]-a[0]<8)return;   /* the finger rested before letting go: no glide */
+  const v=clamp((b[1]-a[1])/((b[0]-a[0])/1000),-SCR_MAXV,SCR_MAXV);if(Math.abs(v)<120)return;
+  scrollFling={v:-v/S,t:now,where:inCafeScroll()?'cafe':scene};}
+window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
+  const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
+  if(inCafeScroll()&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go) */
+    travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
+    try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
   if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(decoDragDown(e)){travelTouch=null;return;}
+  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
-  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false};
+  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
+  scrollTrack(p,e);
   const dy=e.clientY-p.y;
   if(!p.drag&&Math.abs(dy)<8)return;
-  p.drag=true;
-  camY=browseY=clamp(p.start-dy/S,0,Math.max(0,TH-H));
+  if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
+  scrollSetY(p.start-(e.clientY-p.y)/S);
 });
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
-  if(p.drag||Math.abs(e.clientX-p.x)>12)return;
+  if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
+  if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
+  if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;
 });
@@ -24977,7 +25010,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797342708"></script>
+<script src="config.js?v=1797343389"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25145,7 +25178,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 14:51';
+  const BUILD = '15.12. 15:03';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26151,7 +26184,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 14:51';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:03';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
