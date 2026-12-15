@@ -17,6 +17,14 @@ M={ # material: [highlight, light, base, shade, outline]
  'brn':   ['dfa868','8a5a36','6b4430','5a3420','3b2a22'],
  'wht':   ['ffffff','fffdf7','eef3f2','cfd6da','9f9ca2'],
  'seed':  ['f6ead2','f6ead2','ffd23f','f2d16b','dfa868'],
+ 'oni':   ['f6ead2','dfa868','c99b5c','a06c48','6b4430'],
+ 'garl':  ['ffffff','fffdf7','eef3f2','d9c4a3','9f9ca2'],
+ 'lil':   ['eba3bb','c9a6e8','b97a8c','6a3aa0','221a42'],
+ 'cuc':   ['84bc52','5c9a3c','3c8a3a','2f7a3a','10241a'],
+ 'blue':  ['9fc4ef','8fa0d6','7a90c2','1f3fa8','17132e'],
+ 'grape': ['c9a6e8','b97a8c','6a3aa0','221a42','17132e'],
+ 'flesh': ['f4a7b9','ff5fa8','e8506c','d9483b','6b4430'],
+ 'stem':  ['b8e0a8','8fd17c','84bc52','5c9a3c','2f7a3a'],
 }
 class C:
   def __init__(s): s.g=[[None]*N for _ in range(N)]  # (material, tone)
@@ -205,9 +213,119 @@ def sunflower():
   c.ell(12,9,4.2,4.2,'brn')
   for x,y in((11,8),(13,9),(12,10),(10,10),(14,7)):c.put(x,y,'brn',0 if x<12 else 3)
   return c
-ALL=dict(radish=radish,lettuce=lettuce,potato=potato,tomato=tomato,carrot=carrot,cabbage=cabbage,straw=straw,beet=beet,pumpkin=pumpkin,pea=pea,corn=corn,aubergine=aubergine,melon=melon,sunflower=sunflower)
+
+def spinach():
+  c=C()
+  for ang,m in((-2.5,'dleaf'),(-.64,'dleaf'),(-2.0,'leaf'),(-1.15,'leaf'),(-1.57,'leaf')):
+    cx=12+8*math.cos(ang)*.85;cy=20+8*math.sin(ang)*1.05
+    c.ell(cx,cy,5.2,3.4,m,ang=ang)
+    c.line(12,21,12+7*math.cos(ang),20+8*math.sin(ang),m,0 if m=='leaf' else 1)
+  c.line(12,23,12,19,'stem',3)
+  return c
+def onion():
+  c=C()
+  c.line(12,9,10,1,'stem',2);c.line(12,9,14,0,'stem',3);c.line(12,9,12,2,'stem',1)
+  c.ell(12,15.5,7,6.5,'oni');c.poly([(10,10),(14,10),(12.5,6.5),(11.5,6.5)],'oni',2)
+  for y in range(11,21):
+    if c.g[y][9]:c.put(9,y,'oni',3)
+    if c.g[y][15]:c.put(15,y,'oni',3)
+  c.line(11,22,11,23,'oni',3);c.line(13,22,13,23,'oni',3)
+  c.put(8,13,'oni',0);c.put(9,12,'oni',0)
+  return c
+def garlic():
+  c=C()
+  c.line(12,8,12,1,'stem',2);c.line(12,6,10,2,'stem',3)
+  c.ell(8.5,16,4.5,6,'garl');c.ell(15.5,16,4.5,6,'garl');c.ell(12,15,4.5,7,'garl')
+  c.poly([(10,10),(14,10),(12.5,6),(11.5,6)],'garl',2)
+  for y in range(11,22):
+    for x in (9,15):
+      if c.g[y][x]:c.put(x,y,'garl',3)
+  for x in range(9,16):c.put(x,22,'oni',1)
+  c.put(7,13,'garl',0);c.put(8,12,'garl',0)
+  return c
+def turnip():
+  c=C()
+  c.leaf(12,9,6,2,2,'leaf');c.leaf(12,9,18,2,2,'leaf');c.leaf(12,9,12,1,1.6,'dleaf')
+  c.ell(12,15,7,6.5,'lil');c.poly([(9,19),(15,19),(12.5,23.5),(11.5,23.5)],'garl',3)
+  for y in range(N):
+    for x in range(N):
+      g=c.g[y][x]
+      if g and g[0]=='lil' and y+(x-12)*.15>=15.5: c.g[y][x]=('garl',min(3,g[1]))
+  return c
+def cucumber():
+  c=C();c.ell(12,13,10.5,4.2,'cuc',ang=-.6)
+  for x,y in((7,17),(10,14),(13,12),(16,9),(9,17),(15,12),(12,15)):
+    if c.g[y][x]:c.put(x,y,'cuc',0)
+  c.line(19,6,21,3,'stem',3);c.leaf(19,5,22,8,1.3,'leaf',vein=False)
+  return c
+def pepper():
+  c=C()
+  c.ell(9,15,4,7.5,'yel');c.ell(15,15,4,7.5,'yel');c.ell(12,15.5,3.5,8,'yel')
+  for y in range(11,23):
+    for x in (10,14):
+      if c.g[y][x]:c.put(x,y,'yel',3)
+  c.ell(12,7.5,4.5,1.6,'leaf');c.line(12,7,12,3,'dleaf',2);c.line(12,3,14,2,'dleaf',2)
+  c.put(7,11,'yel',0);c.put(7,12,'yel',0);c.put(7,13,'yel',0);c.put(8,10,'yel',0)
+  return c
+def leek():
+  c=C()
+  c.leaf(12,12,5,1,1.8,'leaf');c.leaf(12,12,19,1,1.8,'dleaf');c.leaf(12,12,11,0,1.5,'leaf',vein=False)
+  c.poly([(9.5,11),(14.5,11),(14.5,21),(9.5,21)],'stem',2)
+  for y in range(11,15):
+    for x in range(9,15):c.put(x,y,'stem',1 if x<11 else 3 if x>13 else 2)
+  for y in range(15,21):
+    for x in range(9,15):c.put(x,y,'garl',1 if x<11 else 3 if x>13 else 2)
+  for x in range(10,15,2):c.put(x,22,'oni',3)
+  c.put(10,16,'garl',0);c.put(10,17,'garl',0)
+  return c
+def broccoli():
+  c=C()
+  c.poly([(10,14),(14,14),(15,23),(9,23)],'stem',2)
+  for y in range(14,24):
+    for x in range(N):
+      if c.g[y][x]:c.put(x,y,'stem',1 if x<11 else 3 if x>13 else 2)
+  for cx,cy,r in((7,11,4),(17,11,4),(12,7.5,4.5),(9,6,3.5),(15,6,3.5),(12,12,4)):c.ell(cx,cy,r,r*.9,'dleaf')
+  for x,y in((6,9),(11,5),(16,9),(9,4),(14,4),(11,10)):c.put(x,y,'leaf',1)
+  return c
+def cauli():
+  c=C()
+  c.leaf(12,20,3,13,3,'dleaf');c.leaf(12,20,21,13,3,'dleaf');c.leaf(12,21,6,22,2,'leaf',vein=False);c.leaf(12,21,18,22,2,'leaf',vein=False)
+  for cx,cy,r in((8,12,4),(16,12,4),(12,9,4.5),(12,14,4.5)):c.ell(cx,cy,r,r*.9,'garl')
+  for x,y in((9,10),(13,7),(15,11),(11,13),(7,13)):c.put(x,y,'garl',3)
+  c.put(10,7,'garl',0);c.put(6,10,'garl',0)
+  return c
+def blueberry():
+  c=C()
+  c.leaf(12,7,4,3,2,'leaf');c.leaf(12,7,20,3,2,'dleaf');c.line(12,8,12,5,'brn',1)
+  for cx,cy in((7.5,13),(16.5,13),(12,18.5),(12,11.5)):c.ell(cx,cy,4.3,4.3,'blue')
+  for cx,cy in((7,11),(16,11),(11,16)):c.put(int(cx),int(cy),'blue',0)
+  for cx,cy in((8,15),(17,15),(12,21)):c.put(cx,cy,'blue',4)
+  return c
+def grape():
+  c=C()
+  c.line(12,6,12,2,'brn',1);c.leaf(12,5,20,3,2.2,'leaf')
+  pts=[(7,8),(11,7.5),(15,8),(19,8.5),(9,11.5),(13,11.5),(17,12),(11,15.5),(15,15.5),(13,19.5),(9,8.5)]
+  for cx,cy in pts:c.ell(cx,cy,2.6,2.6,'grape')
+  for cx,cy in pts:c.put(int(cx)-1,int(cy)-1,'grape',0)
+  return c
+def watermelon():
+  c=C()
+  c.poly([(0.5,6),(23.5,6),(21,13),(16.5,18),(12,19.5),(7.5,18),(3,13)],'cuc',2)
+  c.poly([(2,6),(22,6),(19.5,12),(15.5,16.5),(12,17.5),(8.5,16.5),(4.5,12)],'garl',1)
+  c.poly([(3,6),(21,6),(18.5,11.5),(14.8,15.5),(12,16.5),(9.2,15.5),(5.5,11.5)],'flesh',2)
+  for x in range(3,21):c.put(x,6,'flesh',1)
+  for x,y in((7,8),(11,8),(15,8),(9,11),(13,11),(17,9),(11,14)):c.put(x,y,'grape',4)
+  for x in range(4,21,3):
+    for yy in range(N-1,0,-1):
+      if c.g[yy][x] and c.g[yy][x][0]=='cuc':c.put(x,yy,'dleaf',3);break
+  return c
+ALL=dict(radish=radish,lettuce=lettuce,potato=potato,tomato=tomato,carrot=carrot,cabbage=cabbage,straw=straw,beet=beet,pumpkin=pumpkin,pea=pea,corn=corn,aubergine=aubergine,melon=melon,sunflower=sunflower,
+  spinach=spinach,onion=onion,garlic=garlic,turnip=turnip,cucumber=cucumber,pepper=pepper,leek=leek,broccoli=broccoli,
+  cauli=cauli,blueberry=blueberry,grape=grape,watermelon=watermelon)
 out={}
-sc=8;im=Image.new('RGB',(len(ALL)*(N+4)*sc//2*1,(N+4)*sc*2),'#fffdf7')
+OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/veg';ONLY=sys.argv[2].split(',') if len(sys.argv)>2 else list(ALL)
+ALL={k:ALL[k] for k in ONLY};rows_n=(len(ALL)+6)//7
+sc=8;im=Image.new('RGB',(7*(N+4)*sc,rows_n*(N+4)*sc),'#fffdf7')
 for i,(k,f) in enumerate(ALL.items()):
   c=f();c.outline();rows,pal=c.rows();out[k]=[rows,pal]
   ox=(i%7)*(N+4)*sc;oy=(i//7)*(N+4)*sc
@@ -217,5 +335,5 @@ for i,(k,f) in enumerate(ALL.items()):
         col=pal[ch]
         for a in range(sc):
           for b in range(sc): im.putpixel((ox+x*sc+a+2*sc,oy+y*sc+b+2*sc),tuple(int(col[j:j+2],16) for j in (1,3,5)))
-im=im.crop((0,0,7*(N+4)*sc,2*(N+4)*sc));im.save('/home/claude/work/veg.png')
-json.dump(out,open('/home/claude/work/veg.json','w'))
+im.save(OUT+'.png')
+json.dump(out,open(OUT+'.json','w'))

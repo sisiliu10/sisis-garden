@@ -13,9 +13,9 @@ const LV_GIFTS=[
   {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
   {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},
   {lv:7,k:'flies',n:'Fireflies',w:'Chili and fireflies!'},
-  {lv:8,k:'dance',n:'Dance',w:'You can dance!'},
-  {lv:9,k:'bunny',n:'Bunny',w:'A bunny friend!'},
-  {lv:10,k:'ggnome',n:'Gold gnome',w:'A gold gnome and a badge!'},
+  {lv:8,k:'dance',n:'Dance',w:'Blueberries, and you can dance!'},
+  {lv:9,k:'bunny',n:'Bunny',w:'Grapes and a bunny friend!'},
+  {lv:10,k:'ggnome',n:'Gold gnome',w:'Watermelon, a gold gnome and a badge!'},
   {lv:10,k:'badge',n:'Badge'},
 ];
 const lvMine=()=>vgLvMine().l,lvHere=()=>vgLevel();

@@ -43,6 +43,10 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('seeds-all', ["goHome()", "__firstSet&&__firstSet(9)", "travelTo('farm')", "__vgXP(13000)", "__vgCoins(500)", "openVegSeeds(0)"], 1.0),   # the seed catalogue with every seed open
+    ('seeds-scroll', ["goHome()", "__firstSet&&__firstSet(9)", "travelTo('farm')", "__vgXP(13000)", "__vgCoins(500)", "openVegSeeds(0)", "document.querySelector('#vegL').scrollTop=9999"], 1.0),   # its end
+    ('veg-new', [PROJ, "__firstSet&&__firstSet(9)", "(()=>{const K=['spinach', 'onion', 'garlic', 'turnip', 'cucumber', 'pepper', 'leek', 'broccoli', 'cauli', 'blueberry', 'grape', 'watermelon'];const m=vgMine();m.n=3;const t=Date.now();m.p=m.p.map((q,i)=>({c:K[i%K.length],t:t-(i<12?36e5*20:6e4)}));m.b={onion:2,grape:1,watermelon:1,pepper:3};vgSave();})()", "travelTo('farm')"], 2.5),   # the new crops ripe in the beds
+    ('crate-new', [PROJ, "__firstSet&&__firstSet(9)", "__vegFill({spinach:1,onion:2,garlic:3,turnip:1,cucumber:2,pepper:3,leek:1,broccoli:2,cauli:3,blueberry:1,grape:2,watermelon:3})"], 1.0),   # the crate card with the new crops
     ('alp-card', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:4,c:3})", "__alpCrate({carrot:2})", "openAlpCard()"], 1.0),   # the alpaca's care card
     ('alp-nap', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:2,c:6})", "alpAct('Nap')", "openAlpCard()"], 1.0),   # napping: sleepy face, Nap waits
     ('alp-garden', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:1,j:5,r:5,c:5,z:0})"], 1.5),   # the little bubble over its head when it is hungry
