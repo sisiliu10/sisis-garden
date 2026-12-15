@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2519],["03-forest.js",2659],["03-cafe.js",3389],["03-cafe-art.js",4841],["03-cafe-yard.js",5194],["03-focus.js",5481],["04-quiz.js",5751],["04-games.js",6400],["04-party.js",6601],["04-hang.js",6725],["04-slf.js",6835],["04-draw.js",6936],["05-live.js",7139],["06-ui.js",7244],["07-world.js",7513],["07-worldmap.js",7901],["07-thought.js",8111],["07-thought2.js",8630],["07-voyage.js",8979],["07-group.js",9025],["08-garden.js",9200],["08-friendbook.js",9852],["08-ideas.js",10126],["09-cuelume.js",10215],["09-sound.js",12267],["10-play.js",12515],["10-fish.js",13037],["10-dogsheet.js",13442],["10-shiba.js",13444],["10-coins.js",13503],["10-potion.js",14353],["10-car.js",14625],["10-toys.js",14765],["10-zoo.js",14944],["10-whimsy.js",15373],["10-veg.js",15722],["10-gift.js",16607],["10-hearts.js",16669],["10-letter.js",16701],["10-travel.js",16854],["10-flora.js",16993],["10-lawn.js",17145],["10-alpaca.js",17292],["03-barn.js",17620],["10-folk.js",17834],["10-town.js",17875],["10-serve.js",17985],["10-house.js",18262],["10-cave.js",18578],["10-arcade.js",18776],["10-crush.js",18997],["10-twofold.js",19201],["10-claw.js",19517],["10-booth.js",19702],["10-coop.js",19849],["10-egg.js",20290],["11-sfx.js",20402],["12-compost-chat.js",20691],["12-safety.js",20853],["12-pinboard.js",20947],["12-records.js",21026],["12-polish.js",21070],["12-likes.js",21258],["12-levels.js",21381],["12-juice.js",21506],["12-portal.js",21697],["12-first.js",21786],["13-loop.js",21905]],"gl":3,"b":25156};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4837],["03-cafe-yard.js",5190],["03-focus.js",5477],["04-quiz.js",5747],["04-games.js",6396],["04-party.js",6597],["04-hang.js",6721],["04-slf.js",6831],["04-draw.js",6932],["05-live.js",7135],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7887],["07-thought.js",8097],["07-thought2.js",8616],["07-voyage.js",8965],["07-group.js",9011],["08-garden.js",9186],["08-friendbook.js",9838],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13023],["10-dogsheet.js",13428],["10-shiba.js",13430],["10-coins.js",13489],["10-potion.js",14339],["10-car.js",14611],["10-toys.js",14751],["10-zoo.js",14930],["10-whimsy.js",15359],["10-veg.js",15708],["10-gift.js",16593],["10-hearts.js",16655],["10-letter.js",16687],["10-travel.js",16840],["10-flora.js",16979],["10-lawn.js",17131],["10-alpaca.js",17278],["03-barn.js",17606],["10-folk.js",17820],["10-town.js",17861],["10-serve.js",17971],["10-house.js",18248],["10-cave.js",18564],["10-arcade.js",18762],["10-crush.js",18983],["10-twofold.js",19187],["10-claw.js",19503],["10-booth.js",19688],["10-coop.js",19835],["10-egg.js",20276],["11-sfx.js",20388],["12-compost-chat.js",20677],["12-safety.js",20839],["12-pinboard.js",20933],["12-records.js",21012],["12-polish.js",21056],["12-likes.js",21244],["12-levels.js",21367],["12-juice.js",21492],["12-portal.js",21683],["12-first.js",21772],["13-loop.js",21891]],"gl":3,"b":25141};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797354553',
+      release: 'garden@1797354792',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354553'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354792'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -808,11 +808,11 @@
 #shopM{padding:8px}
 @media (max-width:355px){#shopM .cpan{width:198px;height:240px}#shopM .ctitle{font-size:20px;line-height:22px;top:calc(6% + 4px)}#shopM .csub{top:calc(6% + 50px)}#shopM .ctoc{left:14%;right:14%}#shopM .ctoc{top:calc(6% + 88px);gap:6px}#shopM .ctoc button{font-size:14px;line-height:16px;padding:3px 4px}#shopM .ccov{display:none}#shopM .ctag .n{font-size:13px}}
 #shopM .cat{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:0 6px 6px;--cat-cart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");--cat-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2011%2011%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fffdf7%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23e8506c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");--cat-next:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3C%2Fsvg%3E");--cat-prev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef3f2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%239f9ca2%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a2430%22%2F%3E%3C%2Fsvg%3E");}
-.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);line-height:1;background:#f6ead2;border:0;padding:0 10px;height:32px;box-sizing:border-box;box-shadow:2px 2px 0 rgba(42,36,48,.25)}
+.shwal{display:inline-flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:var(--sk16,16px);line-height:1;background:#fffdf7;border:0;padding:0 10px;height:32px;box-sizing:border-box;box-shadow:2px 2px 0 rgba(42,36,48,.25)}
 .cattop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cattabs{display:flex;gap:6px;margin-right:auto}
 .cattab{font:inherit;font-size:14px;line-height:16px;font-weight:600;padding:6px 10px 5px;background:var(--paper);color:var(--ink);border:0;box-shadow:2px 2px 0 rgba(42,36,48,.3);cursor:pointer;opacity:.75}
-.cattab.on{opacity:1;background:#b8e0a8}.cattab.on[data-k="home"]{background:#e9b9a9}
+.cattab.on{opacity:1}
 .cattab:active{transform:translate(1px,1px)}
 .catx{width:36px;height:36px;padding:0;border:0;background:var(--cat-x) center/33px 33px no-repeat;filter:drop-shadow(3px 3px 0 rgba(42,36,48,.3));cursor:pointer}
 .catx:active{transform:translate(1px,1px)}
@@ -1846,7 +1846,6 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 @media (max-width:560px){#live .olw{display:none}#live{gap:5px}}   /* a green dot and the number: "1online" was squeezed and hard to read (Sisi, 12 Dec 2026) */
 #ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
-.title.artitle{position:fixed;width:100vw;z-index:1;pointer-events:none;white-space:nowrap;text-shadow:0 calc(2px*var(--s)) 0 #ff5fa8}.title.artitle[hidden]{display:none}   /* the arcade's "Play": the garden's title, a neon pink shadow */
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
@@ -2077,7 +2076,7 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.pantry{gap:18px 0;margin-top:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @media (min-width:600px){.vegl.pantry{grid-template-columns:repeat(var(--nw,4),minmax(0,1fr))}}
 .vegl.pantry .vgwin{position:relative}
-.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal;box-shadow:2px 2px 0 #dab78c}
+.vegl.pantry .vgcnt{position:absolute;right:calc(50% - 34px);top:0;padding:1px 4px 2px;background:var(--ink);color:#fffdf7;font:700 12px/13px PxNum,'Pixelify Sans',sans-serif;font-style:normal}
 .vegl.pantry>.vgall{grid-column:1/-1;margin:4px 8px 0;width:auto}
 .vegl.pantry~.vegn{color:#4a3830;text-align:center}
 
@@ -4958,10 +4957,12 @@ const AR_ICONS={
 function drawArcadeWall(t){
   // string lights along the top
   const m4=n=>((n%4)+4)%4;
-  for(let x=4;x<RW;x+=8){if(x>78&&x<136)continue;const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#221a42');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#221a42');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#221a42');}
   // the big neon PLAY at the top of the wall, one colour per letter (Sisi liked it more than ARCADE), and neon pictures
-  [...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,1,['#ff5fa8','#ffd23f','#52a3b4','#8fd17c'][i],t,i*1.3));
+  /* the colourful neon PLAY is the hall's name: it hangs as high as "Sisi's Garden" and "Café Puck" (Sisi, 15 Dec 2026:
+     "das bunte Play behalten an richtiger Stelle"), on the wall above the hall where there is room, else at the top of the wall */
+  {const py=arPlayY();[...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,py,['#ff5fa8','#ffd23f','#52a3b4','#8fd17c'][i],t,i*1.3));}
   const board=(x,y,w,h)=>{R(x-3,y-3,w+6,h+6,'#1d1924');R(x-2,y-2,w+4,h+4,'#221a42');R(x-2,y-2,1,1,'#2f7590');R(x+w+1,y-2,1,1,'#2f7590');R(x-2,y+h+1,1,1,'#2f7590');R(x+w+1,y+h+1,1,1,'#2f7590');};   // each neon picture hangs on a dark board
   board(37,30,7,7);board(155,36,5,7);board(193,62,11,7);
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#52a3b4',t,3.1);neonPx(AR_ICONS.planet,193,62,'#c9a6e8',t,4.2);
@@ -5122,7 +5123,7 @@ function arcadeHall(){
     R(L,T,Rt-L,cy-T,'#17132e');R(L,cy,Rt-L,-cy,'#221a42');for(let x=Math.ceil(L/24)*24+8;x<Rt;x+=24)R(x,cy+4,1,-cy-4,'#221a42');
     R(L,cy,Rt-L,4,'#1d1924');R(L,cy+1,Rt-L,2,'#221a42');R(L,cy+1,Rt-L,1,'#221a42');   // the beam
     for(let by=cy-34;by>T+4;by-=34){R(L,by,Rt-L,3,'#1d1924');R(L,by+1,Rt-L,1,'#221a42');   // more beams up in the dark, and a vent now and then
-      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){R(vx,by+8,20,10,'#1d1924');R(vx+1,by+9,18,8,'#17132e');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#221a42');}}
+      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){if(vx+20>78&&vx<138&&Math.abs(by+8-arPlayY())<24)continue;   /* no vent behind the neon PLAY */R(vx,by+8,20,10,'#1d1924');R(vx+1,by+9,18,8,'#17132e');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#221a42');}}
     if(cy<=-70)arHiScore(cy);
     for(let x=6;x<RW;x+=14){const c=['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][(x/14|0)%4],on=(Math.floor(arT*2)+(x/14|0))%4<3,ly=cy+8+((x/14|0)%2)*3;
       R(x,cy+4,1,ly-cy-4,'#1d1924');R(x-1,ly,3,3,'#1d1924');R(x,ly+1,1,1,on?c:'#221a42');   // a wire and a bulb
@@ -5136,6 +5137,9 @@ function arHiScore(cy){const x0=58,w=96,y0=cy+14,h=36;
   [['IDA',62,'#eba3bb'],['ARN',54,'#52a3b4'],['KIKO',41,'#8fd17c']].forEach(([n,len,c],i)=>{const y=y0+12+i*8;word(n,x0+6,y,c);
     for(let k=0;k<len;k+=3)R(x0+26+k,y+1,2,3,c);});}
 let arT=0;
+function arTopRY(){const dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S);return ARH<=H-t2-b2?RY:t2;}   /* where the hall sits when the view is at its top */
+function arPlayY(){if(cafeDesk())return 1;const ts=parseFloat(document.getElementById('title').style.top)||46;return Math.min(1,Math.round(ts/S)-arTopRY());}
+window.__arPlay=()=>({y:arPlayY(),screen:Math.round((RY+arPlayY())*S),title:Math.round(parseFloat(document.getElementById('title').style.top)||0)});
 // big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
@@ -5194,15 +5198,6 @@ window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round
 window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};   // tests: stand somewhere in the hall (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
 window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,270],two:[108,30],sofa:[36,332],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
-/* the hall's name at the top, set like "Sisi's Garden" and "Café Puck" and at the same height (Sisi, 15 Dec 2026: "für Arcade oben
-   bitte auch Play"); it hangs on the wall, so it moves with the room where the view follows you */
-const arTitle=document.createElement('div');arTitle.className='title artitle';arTitle.innerHTML='<div class="t1">Play</div>';arTitle.hidden=true;document.body.appendChild(arTitle);
-function arTitlePlace(){const on=scene==='house'&&hroom===2&&!(typeof inBooth!=='undefined'&&inBooth);if(!on){arTitle.hidden=true;return;}
-  const s=titleS||S,gt=parseFloat(document.getElementById('title').style.top)||Math.round(46*s),dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S),
-    top0=ARH<=H-t2-b2?RY:t2,y=Math.round(gt+(RY-top0)*S);
-  arTitle.style.setProperty('--s',s);arTitle.style.top=y+'px';arTitle.style.left=Math.round((RX+RW/2)*S-innerWidth/2)+'px';arTitle.hidden=y<8||y+(arTitle.offsetHeight||Math.round(24*s))>RY*S-2;}   /* only where the wall above the hall has room for it (not on a short computer screen) */
-setInterval(arTitlePlace,100);
-window.__arTitle=()=>{const r=arTitle.getBoundingClientRect(),g=document.getElementById('title').getBoundingClientRect();return {hidden:arTitle.hidden,top:Math.round(r.top),gTop:Math.round(parseFloat(document.getElementById('title').style.top)||0),text:arTitle.textContent};};
 /* ================= the treehouse: a little room up in the tree (hroom 3, Sisi, 3 Dec 2026) =================
    Warm planks, a big round window (the real sky at night: tap it for the stars), fairy lights, a mattress to lie down
    on, a shelf with a jar of fireflies (let them out, they come back), a rug, a beanbag. The trapdoor in the floor leads
@@ -10250,17 +10245,7 @@ function drawAtmosphere(t){
       if(my>-8)drawMoon(mx,my,6);
       g.globalAlpha=1;
     }
-    if(scene==='garden'&&camR+H>OY+600){
-      g.save();g.globalCompositeOperation='lighter';
-      /* the farm's lanterns (the two glows of the old farm house are gone with the barn, Sisi 14 Dec 2026) */
-      for(const [x,y,r] of [[31,668,14],[105,762,13],[135,762+82*Math.floor((vgBeds()-1)/2),13]]){
-        for(let j=3;j>=1;j--){
-          g.globalAlpha=night*(j===1?.36:.12);
-          disc(x+VX,y+OY-camR,Math.round(r*j/3),'#f2a03a');
-        }
-      }
-      g.restore();
-    }
+    /* no light dots on the farm at night: the lanterns are gone (Sisi, 15 Dec 2026: "Die Lichter Punkte da raus") */
     // warm light from the cottage window
     g.globalCompositeOperation='lighter';g.globalAlpha=night*.5;
     const wxp=VX+HC+8,wyp=OY+HB-13-camR;disc(wxp,wyp,9,'#5a3420');disc(wxp,wyp,5,'#8a5a36');
@@ -16534,8 +16519,9 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
 /* two books (Sisi, 15 Dec 2026: "getrennte Kataloge für Garten & Haus"): the garden one opens outside, the home one
    in the cottage; two tabs above the book switch between them */
-const CAT_BOOKS={garden:{t:'Garden Catalogue',g:['Garden','Pond','Alpaca'],cov:['bench','gnome']},
-  home:{t:'Home Catalogue',g:['Cottage','Outfit'],cov:['sofa','lamp']}};
+const CAT_BOOKS={garden:{t:'Garden Catalogue',tab:'Garden',g:['Garden','Pond','Alpaca'],cov:['bench','gnome'],bg:'#b8e0a8',ln:'#6f9f4a',sh:'#82b05a',rb:'#f4a7b9',rd:'#e8506c',re:'#eba3bb'},
+  home:{t:'Home Catalogue',tab:'Home',g:['Cottage'],cov:['sofa','lamp'],bg:'#e9b9a9',ln:'#b97a8c',sh:'#c96f6f',rb:'#b8e0a8',rd:'#6f9f4a',re:'#8fd17c',floor:1},
+  outfit:{t:'Outfit Catalogue',tab:'Outfit',g:['Outfit'],cov:['straw','crown'],bg:'#c9a6e8',ln:'#8fa0d6',sh:'#8fa0d6',rb:'#fffdf7',rd:'#c9a6e8',re:'#eef3f2',floor:1}};   /* Sisi 15 Dec 2026: "Outfit bitte separater Katalog" */
 let catKind='garden';
 const catGrps=()=>CAT_BOOKS[catKind].g;
 const CAT_GRPS=[].concat(CAT_BOOKS.garden.g,CAT_BOOKS.home.g);
@@ -16556,9 +16542,8 @@ function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
   const a=src.getContext('2d').getImageData(0,0,w,h).data,on=new Uint8Array((w+P*2+1)*(h+P*2+1)),W=w+P*2+1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>120)on[(j+P)*W+i+P]=1;
-  const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
-  const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);
+  const put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
+  put(on,'#eef3f2',1);   /* Sisi 15 Dec 2026: no thick beige rim, the thing stands free with a faint shadow */
   const im=src.getContext('2d').getImageData(0,0,w,h);for(let k=3;k<im.data.length;k+=4)if(im.data[k]<=120)im.data[k]=0;   /* soft floor shadows stay off the sticker */
   const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(im,0,0);x.drawImage(tmp,P,P);
   const o=pxCanvas(c);o.className='cart-pic';o.style.setProperty('--sw',c.width);o.style.setProperty('--sh',c.height);return o;
@@ -16595,9 +16580,9 @@ function catPageArt(cover,grp){
   const stitch=(col,m)=>{for(let i=m;i<AW-m;i++)if(i%3!==2){P(i,m,1,1,col);P(i,AH-1-m,1,1,col);}for(let j=m;j<AH-m;j++)if(j%3!==2){P(m,j,1,1,col);P(AW-1-m,j,1,1,col);}};
   const flower=(i,j,pt,mid)=>{P(i,j-1,1,1,pt);P(i-1,j,1,1,pt);P(i+1,j,1,1,pt);P(i,j+1,1,1,pt);P(i,j,1,1,mid);};
   const leaf=(i,j,d)=>{P(i,j,2,1,'#6f9f4a');P(i+(d>0?1:0),j-1,1,1,'#8fd17c');};
-  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0+h,w-2,1,catKind==='home'?'#c96f6f':'#82b05a');};
+  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0+h,w-2,1,CAT_BOOKS[catKind].sh);};
   if(cover){
-    const hm=catKind==='home',BG=hm?'#e9b9a9':'#b8e0a8',LN=hm?'#b97a8c':'#6f9f4a',SH=hm?'#c96f6f':'#82b05a',RB=hm?'#b8e0a8':'#f4a7b9',RD=hm?'#6f9f4a':'#e8506c',RE=hm?'#8fd17c':'#eba3bb';
+    const bk=CAT_BOOKS[catKind],hm=!!bk.floor,BG=bk.bg,LN=bk.ln,SH=bk.sh,RB=bk.rb,RD=bk.rd,RE=bk.re;
     P(0,0,AW,AH,BG);
     stitch('#fffdf7',2);
     const ty=Math.round((26+(sm?240:360)*.06-10)/U),th=Math.round(50/U);
@@ -16629,11 +16614,11 @@ function renderShop(){
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
-  const tabs=document.getElementById('catTabs');if(tabs){tabs.textContent='';Object.keys(CAT_BOOKS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cattab'+(k===catKind?' on':'');b.dataset.k=k;b.textContent=k==='home'?'Home':'Garden';b.setAttribute('aria-pressed',k===catKind?'true':'false');b.onclick=()=>{if(catKind===k)return;catKind=k;catAt=0;renderShop();try{Sfx.click();}catch(e){}};tabs.appendChild(b);});}
+  const tabs=document.getElementById('catTabs');if(tabs){tabs.textContent='';Object.keys(CAT_BOOKS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cattab'+(k===catKind?' on':'');b.dataset.k=k;b.textContent=CAT_BOOKS[k].tab;if(k===catKind)b.style.background=CAT_BOOKS[k].bg;b.setAttribute('aria-pressed',k===catKind?'true':'false');b.onclick=()=>{if(catKind===k)return;catKind=k;catAt=0;renderShop();try{Sfx.click();}catch(e){}};tabs.appendChild(b);});}
   catPages=catBuild();
   const book=document.createElement('div');book.className='cbook';box.appendChild(book);
   catPages.forEach((pg,i)=>{
-    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.cover)p.style.backgroundColor=catKind==='home'?'#e9b9a9':'#b8e0a8';if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
+    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.cover)p.style.backgroundColor=CAT_BOOKS[catKind].bg;if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
     const head=document.createElement('div');head.className='chead';
     const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
     if(pg.cover){
@@ -18483,10 +18468,9 @@ function vegSticker(k,zz){const st=VEG_STK[k];return vegStickerOf(st||VEG_ART[k]
 function vegStickerOf(st,z){
   const [rows,pal]=st,w=rows[0].length,h=rows.length,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;
   const x=c.getContext('2d'),art=new Set();rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch])art.add(i+','+y);}));
-  // grow the outline by one pixel (all eight neighbours): the art, then the white edge, then a thin paper rim round it
-  const grow=S=>{const o=new Set(S);S.forEach(p=>{const [a,b]=p.split(',').map(Number);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.add((a+dx)+','+(b+dy));});return o;};
-  const white=grow(art),rim=grow(white),put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);   // shadow below right, rim, white edge
+  /* no rim (Sisi, 15 Dec 2026: "kein fetter beiger Rand"): the art and a faint shadow below right */
+  const put=(S,col,d)=>{x.fillStyle=col;S.forEach(p=>{const [a,b]=p.split(',').map(Number);x.fillRect(a+P+d,b+P+d,1,1);});};
+  put(art,'#eef3f2',1);
   rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i+P,y+P,1,1);}}));
   c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 // Crop sprites use Garden 72. Inventory cards and the crate retain VEG_ART.
@@ -19217,9 +19201,10 @@ function openVegCrate(){
     const cnt=document.createElement('i');cnt.className='vgcnt';cnt.textContent='×'+n;win.append(cnt);
     if(visiting){b.append(win,pgEl('b','vgnm',v.n));b.setAttribute('aria-label',n+' '+v.n);box.appendChild(b);return;}
     let sum=0;for(let k=0;k<n;k++)sum+=vgPrice(v.k,(so.c[v.k]||0)+k);all+=sum;
-    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(sum)));
-    b.type='button';b.setAttribute('aria-label','Sell '+n+' '+v.n+' for '+sum+' coins');b.title=vgPrice(v.k,so.c[v.k]||0)+' each today';
-    b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,n);openVegCrate();};box.appendChild(b);});
+    const one=vgPrice(v.k,so.c[v.k]||0);   /* a tap sells ONE (Sisi, 15 Dec 2026: not all of a kind at once) */
+    const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(one)));
+    b.type='button';b.setAttribute('aria-label','Sell 1 '+v.n+' for '+one+' coins');b.title=one+' each today';
+    b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,1);openVegCrate();};box.appendChild(b);});
   if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
     const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
     b.onclick=()=>{have.forEach(v=>{const n=here.b[v.k];if(n>0)vgSellAll(v.k,n);});openVegCrate();};box.appendChild(b);}
@@ -25151,7 +25136,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797354553"></script>
+<script src="config.js?v=1797354792"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25319,7 +25304,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 18:09';
+  const BUILD = '15.12. 18:13';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26328,7 +26313,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 18:09';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 18:13';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

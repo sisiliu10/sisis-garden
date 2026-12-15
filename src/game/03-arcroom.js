@@ -161,10 +161,12 @@ const AR_ICONS={
 function drawArcadeWall(t){
   // string lights along the top
   const m4=n=>((n%4)+4)%4;
-  for(let x=4;x<RW;x+=8){if(x>78&&x<136)continue;const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#3a2f5a');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#5a4a7a');}
   // the big neon PLAY at the top of the wall, one colour per letter (Sisi liked it more than ARCADE), and neon pictures
-  [...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,1,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));
+  /* the colourful neon PLAY is the hall's name: it hangs as high as "Sisi's Garden" and "Café Puck" (Sisi, 15 Dec 2026:
+     "das bunte Play behalten an richtiger Stelle"), on the wall above the hall where there is room, else at the top of the wall */
+  {const py=arPlayY();[...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,py,['#ff4fa8','#ffd23f','#4fd8ff','#7cf08a'][i],t,i*1.3));}
   const board=(x,y,w,h)=>{R(x-3,y-3,w+6,h+6,'#0a0816');R(x-2,y-2,w+4,h+4,'#1a1238');R(x-2,y-2,1,1,'#5a5a76');R(x+w+1,y-2,1,1,'#5a5a76');R(x-2,y+h+1,1,1,'#5a5a76');R(x+w+1,y+h+1,1,1,'#5a5a76');};   // each neon picture hangs on a dark board
   board(37,30,7,7);board(155,36,5,7);board(193,62,11,7);
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#4fd8ff',t,3.1);neonPx(AR_ICONS.planet,193,62,'#b78bff',t,4.2);
@@ -325,7 +327,7 @@ function arcadeHall(){
     R(L,T,Rt-L,cy-T,'#14102a');R(L,cy,Rt-L,-cy,'#2e2456');for(let x=Math.ceil(L/24)*24+8;x<Rt;x+=24)R(x,cy+4,1,-cy-4,'#3a2f6e');
     R(L,cy,Rt-L,4,'#0a0816');R(L,cy+1,Rt-L,2,'#3a2f5a');R(L,cy+1,Rt-L,1,'#5a4a7a');   // the beam
     for(let by=cy-34;by>T+4;by-=34){R(L,by,Rt-L,3,'#0a0816');R(L,by+1,Rt-L,1,'#251d4a');   // more beams up in the dark, and a vent now and then
-      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){R(vx,by+8,20,10,'#0a0816');R(vx+1,by+9,18,8,'#1d1838');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#2e2456');}}
+      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){if(vx+20>78&&vx<138&&Math.abs(by+8-arPlayY())<24)continue;   /* no vent behind the neon PLAY */R(vx,by+8,20,10,'#0a0816');R(vx+1,by+9,18,8,'#1d1838');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#2e2456');}}
     if(cy<=-70)arHiScore(cy);
     for(let x=6;x<RW;x+=14){const c=['#ff5fa8','#4fd8ff','#ffd23f','#7cf08a'][(x/14|0)%4],on=(Math.floor(arT*2)+(x/14|0))%4<3,ly=cy+8+((x/14|0)%2)*3;
       R(x,cy+4,1,ly-cy-4,'#0a0816');R(x-1,ly,3,3,'#0a0816');R(x,ly+1,1,1,on?c:'#3a2f5a');   // a wire and a bulb
@@ -339,6 +341,9 @@ function arHiScore(cy){const x0=58,w=96,y0=cy+14,h=36;
   [['IDA',62,'#ff8fc0'],['ARN',54,'#4fd8ff'],['KIKO',41,'#7cf08a']].forEach(([n,len,c],i)=>{const y=y0+12+i*8;word(n,x0+6,y,c);
     for(let k=0;k<len;k+=3)R(x0+26+k,y+1,2,3,c);});}
 let arT=0;
+function arTopRY(){const dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S);return ARH<=H-t2-b2?RY:t2;}   /* where the hall sits when the view is at its top */
+function arPlayY(){if(cafeDesk())return 1;const ts=parseFloat(document.getElementById('title').style.top)||46;return Math.min(1,Math.round(ts/S)-arTopRY());}
+window.__arPlay=()=>({y:arPlayY(),screen:Math.round((RY+arPlayY())*S),title:Math.round(parseFloat(document.getElementById('title').style.top)||0)});
 // big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
@@ -397,12 +402,3 @@ window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round
 window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};   // tests: stand somewhere in the hall (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
 window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,270],two:[108,30],sofa:[36,332],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
-/* the hall's name at the top, set like "Sisi's Garden" and "Café Puck" and at the same height (Sisi, 15 Dec 2026: "für Arcade oben
-   bitte auch Play"); it hangs on the wall, so it moves with the room where the view follows you */
-const arTitle=document.createElement('div');arTitle.className='title artitle';arTitle.innerHTML='<div class="t1">Play</div>';arTitle.hidden=true;document.body.appendChild(arTitle);
-function arTitlePlace(){const on=scene==='house'&&hroom===2&&!(typeof inBooth!=='undefined'&&inBooth);if(!on){arTitle.hidden=true;return;}
-  const s=titleS||S,gt=parseFloat(document.getElementById('title').style.top)||Math.round(46*s),dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S),
-    top0=ARH<=H-t2-b2?RY:t2,y=Math.round(gt+(RY-top0)*S);
-  arTitle.style.setProperty('--s',s);arTitle.style.top=y+'px';arTitle.style.left=Math.round((RX+RW/2)*S-innerWidth/2)+'px';arTitle.hidden=y<8||y+(arTitle.offsetHeight||Math.round(24*s))>RY*S-2;}   /* only where the wall above the hall has room for it (not on a short computer screen) */
-setInterval(arTitlePlace,100);
-window.__arTitle=()=>{const r=arTitle.getBoundingClientRect(),g=document.getElementById('title').getBoundingClientRect();return {hidden:arTitle.hidden,top:Math.round(r.top),gTop:Math.round(parseFloat(document.getElementById('title').style.top)||0),text:arTitle.textContent};};
