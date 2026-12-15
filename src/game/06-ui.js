@@ -39,7 +39,7 @@ function refreshChrome(){
   document.getElementById('tName').textContent=(gd?gd.name:'My')+"'s";
   document.getElementById('tSub').textContent=visiting?'you are visiting':'';
   document.title=(gd?gd.name:'My')+"'s Garden";
-  document.getElementById('bHome').hidden=!(visiting&&home); signMine.hidden=!(visiting&&home);
+  document.getElementById('bHome').hidden=!(visiting&&home); signMine.hidden=true;   /* the "YOUR GARDEN" plank is off (Sisi, 15 Dec 2026): Home does the same */
   document.getElementById('bAdd').hidden=!!visiting||!home;
   const ban=document.getElementById('banner');
   if(!home&&!visiting){ban.hidden=true;}

@@ -872,7 +872,7 @@ const vgRipeB=document.getElementById('ripe'),vgRipeT=document.getElementById('r
 if(vgRipeB){document.getElementById('ripeI').appendChild(vegIcon('carrot'));
   vgRipeB.onclick=()=>{if(scene!=='garden'){try{goScene('garden');}catch(e){}return;}
     const m=vgMine(),i=m.p.findIndex((q,k)=>q&&vgOwnedPlot(k)&&vgProg(q)>=1);if(i>=0){const [cx,cy]=VPLOTS[i];vegTap(cx,cy);}};
-  setInterval(()=>{const n=(scene==='garden'||scene==='house'&&hroom===4)&&!visiting?vgRipeN():0;vgRipeB.hidden=!n;if(n)vgRipeT.textContent=n+' ripe';},700);}
+  vgRipeB.hidden=true;}   /* the chip is off (Sisi, 15 Dec 2026: simpler bottom row): the basket bubbles over the beds show what is ripe */
 // a growing plot of yours: how long still, and the fertilizer
 function openVegPlot(i){vgM.querySelector('.vegp').classList.remove('wide');const m=vgMine(),q=m.p[i];if(!q)return;const v=vegBy(q.c),box=vgM.querySelector('#vegL');
   vgM.querySelector('#vegT').textContent=v.n;box.textContent='';box.className='vegl seeds';

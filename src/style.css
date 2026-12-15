@@ -1755,7 +1755,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
-.title.cftitle{white-space:nowrap;color:#f6e7c8;text-shadow:calc(1px*var(--s)) 0 0 #4a2e20,calc(-1px*var(--s)) 0 0 #4a2e20,0 calc(1px*var(--s)) 0 #4a2e20,0 calc(-1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(1px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #4a2e20,calc(1px*var(--s)) calc(3px*var(--s)) 0 #4a2e20,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #4a2e20,0 calc(3px*var(--s)) 0 #4a2e20}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle{white-space:nowrap;color:#fffdf7;text-shadow:calc(1px*var(--s)) 0 0 #b97a8c,calc(-1px*var(--s)) 0 0 #b97a8c,0 calc(1px*var(--s)) 0 #b97a8c,0 calc(-1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(1px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(3px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #b97a8c,0 calc(3px*var(--s)) 0 #b97a8c}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
 /* the same size and build as the garden's "Sisi's / Garden" (Sisi, 11 Dec 2026): it takes .title .t1/.t2 as they are */
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
@@ -2114,6 +2114,18 @@ button.bnup .bnlvw{margin-right:6px}
 #actMenu .ahrt{flex-basis:100%;display:flex;justify-content:center;padding:0 0 6px}.hrtrow{image-rendering:pixelated;display:block}
 .fbhrt{display:flex;justify-content:center;margin:2px 0 8px}
 
+/* the store box while you drag a thing (10-coins.js, Sisi 15 Dec 2026: "schnell löschen") */
+#binBox{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:72px;display:flex;flex-direction:column;align-items:center;pointer-events:none;
+  font-family:'Pixelify Sans',monospace;color:#fffdf7;text-shadow:2px 0 #2a2430,-2px 0 #2a2430,0 2px #2a2430,0 -2px #2a2430,2px 2px #2a2430}
+#binBox[hidden]{display:none}
+body.binOn #prompt{visibility:hidden}
+#binBox img{width:54px;height:54px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.35))}
+#binBox b{font-weight:500;font-size:15px;line-height:18px;margin-top:2px}
+#binBox.pop{animation:binPop .2s steps(3) 1}
+#binBox.hot img{transform:translateY(-4px) scale(1.15)}
+#binBox.gulp img{animation:binGulp .26s steps(4) 1}
+@keyframes binPop{0%{transform:translateY(24px)}100%{transform:none}}
+@keyframes binGulp{0%{transform:scale(1.2,.8)}50%{transform:scale(.9,1.12)}100%{transform:none}}
 /* the alpaca's play layer (15 Dec 2026): food at its mouth, brush, little pops, the wish bubble */
 .alptile.brushing{cursor:none}
 .alpfood,.alpbrush,.alppop,.alpwish{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
