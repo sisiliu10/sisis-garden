@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 11:20: Farm ohne Bäume (live, Sisi: "Keine Tannen keine Bäume gar nix")
+- Um die Farm stehen keine runden Bäume, Büsche oder Tannen mehr (`FARM_TREES='none'` in `10-veg.js`; 'round' und 'fir' bleiben als Schalter). Der Tannenrand rechts (Garten) bleibt vorerst. Die "sign in"-Tests schlagen auch auf main fehl.
+
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (Entwurf, Branch claude/project-thread-fzx7f7)
 - Sisi: "jeder gestaltet seine Spaces, bekommt Likes und Aufrufe", "Map individualisieren, jeder ein Home", dann Community. Konzept abgenickt ("Mach").
 - Insel-Karte (Online-Chip): jede Insel aus dem echten Garten gemalt (Haus-Art, Beete mit Gemüse, Pflanzen, Lama, Flagge), Name, Herz und Aufrufe darunter; "My island" = Name und Flagge (6 Farben, 5 Motive). Handy: zwei versetzte Spalten.
