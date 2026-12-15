@@ -200,7 +200,7 @@ async function isleDrop(k){
   if(!ok){toast('Couldn’t save. Check your connection.',3000);isleItems=isleItems.filter(i=>i!==c);isleMine=isleMine.filter(i=>i!==c);isleHudTxt();return;}
   syncRoom();
 }
-function enterIsland(){
+function enterIsland(){if(ISLE_OFF)return;
   if(!started)return;hideHomeHint(false);
   if(scene==='house')exitHouse();
   if(mySeat!==null)standUp();
@@ -361,7 +361,8 @@ function renderMap(soft){
   const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}
   const narrow=Wd<420,sx=Wd/2,ringX=Wd*(narrow?.3:.3),ringY=narrow?112:108,top=narrow?104:84;
   /* a phone: Idea Island on top, the gardens' islands below in two staggered columns, so names never overlap */
-  const Hd=narrow?176+Math.ceil(gs.length/2)*118:Math.max(320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=narrow?78:Hd/2;
+  const cols=narrow?2:3,g0=ISLE_OFF?70:184;
+  const Hd=(narrow||ISLE_OFF)?g0-18+Math.max(1,Math.ceil(gs.length/cols))*118:Math.max(320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=(narrow||ISLE_OFF)?78:Hd/2;
   // centred on (x,y) on whole pixels: no -50% transform, so the names stay sharp
   const place=(el,x,y)=>{sea.appendChild(el);const w=el.offsetWidth,h=el.offsetHeight;
     if(!w){el.style.transform='translate(-50%,-50%)';el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';return;}   // map not on screen yet: measured next time
@@ -372,10 +373,10 @@ function renderMap(soft){
     if(sub){const s=document.createElement('span');s.className='is';s.textContent=sub;b.appendChild(s);}
     b.onclick=onTap;return b;};
   const isleN=peopleAt('isle').length+(scene==='island'?1:0);
-  place(mk('Idea Island',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 thing':isleItems.length+' things'):''),sx,sy);
+  if(!ISLE_OFF)place(mk('Idea Island',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 thing':isleItems.length+' things'):''),sx,sy);
   let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
       const a=-Math.PI/2+2*Math.PI*(j+(narrow?0:.5))/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
-      const x=narrow?Math.round(Wd*((idx&1)?.74:.26)):clamp(sx+Math.cos(a)*rx,52,Wd-52),y=narrow?184+(idx>>1)*118+((idx&1)?40:0):sy+Math.sin(a)*ry;
+      const grid=narrow||ISLE_OFF,col=idx%cols,row=Math.floor(idx/cols),nRow=Math.min(cols,gs.length-row*cols),x=grid?Math.round(Wd*(.5+(col-(nRow-1)/2)*(cols===2?.48:.3))):clamp(sx+Math.cos(a)*rx,52,Wd-52),y=grid?g0+row*118+((col&1)?40:0):sy+Math.sin(a)*ry;
       const mine=gd.id===myId,here=scene!=='island'&&((mine&&!visiting)||(visiting&&visiting.id===gd.id));
       const cnt2=peopleAt(keyOf(gd.id)).length+(here?1:0);
       const isb=mk(islTitle(gd,mine),islDraw(gd,mine),cnt2,here?'here':'',()=>{mapM.classList.remove('show');

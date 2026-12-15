@@ -234,8 +234,8 @@ function farmLandscape(win){
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=604+Math.floor(grass()*(WORLD_H-608));
-    const c=grass()<.5?'#6bb35c':'#8fd17c';   /* the garden's own two grass greens */
-    R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);
+    const c=grass()<.5?'#74bd64':'';   /* calmer lawn (Sisi, 15 Dec 2026: "Rasen schöner, keine komischen Striche"): half the tufts, one soft green */
+    if(c){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
   }
   function trail(x,y,w,h){
     R(x,y,w,h,'#dab78c');
@@ -253,7 +253,7 @@ function farmLandscape(win){
   {const fr=rng(7781);for(let i=0;i<140;i++){
     const x=Math.floor(fr()*(240+2*OX))-OX,y=480+Math.floor(fr()*136),keep=fr()<Math.pow((y-480)/136,1.4);
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
-    R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
+    /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
   const ft=[];const T=(x,y,r,w,o)=>ft.push([x,y,r,w,o,0]),B=(x,y,r,w,b)=>ft.push([x,y,r,w,b,1]);
   B(4,528,7,win,false);T(-10,572,15,win);B(14,600,6,win,true);
@@ -261,7 +261,7 @@ function farmLandscape(win){
   for(let i=0;i<200;i++){
     const x=Math.floor(rand()*240),y=616+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>681&&y<946&&x>14&&x<226)continue;
-    R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
+    /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
@@ -309,12 +309,12 @@ function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass
   if(w>=h)for(let a=x+3;a<x+w-3;a+=3+Math.floor(rand()*5)){
     if(rand()<.5)R(a,y,1+Math.floor(rand()*3),1,lawn);
     if(rand()<.35)R(a,y+h-1,2,1,lawn);
-    if(rand()<.2)R(a,y-1,1,3,'#4f9e43');
+    rand();
   }
   else for(let b=y+3;b<y+h-3;b+=3+Math.floor(rand()*5)){
     if(rand()<.5)R(x,b,1,1+Math.floor(rand()*3),lawn);
     if(rand()<.5)R(x+w-1,b,1,2,lawn);
-    if(rand()<.2)R(x-1,b,3,1,'#4f9e43');
+    rand();
   }
 }
 function farmGarden(t,nb){
@@ -331,12 +331,7 @@ function farmGarden(t,nb){
   }
   /* tidy and minimal (Sisi, 15 Dec 2026, her farm draft: beds, one path cross, the barn, trees at the edges, open meadow):
      no crates, barrel, can or daisies along the edges, no little pond on the empty farm */
-  for(const [x,y] of [[31,680],[105,774],[135,end]]){
-    R(x-1,y-11,3,12,'#6e4632');R(x-3,y-15,7,8,'#2a2430');
-    R(x-2,y-14,5,6,night>.2?'#f2a03a':'#c99b5c');R(x-1,y-13,3,4,'#f6ead2');
-    R(x-2,y-16,5,1,'#8a5a36');
-    if(night>.2)nightLight(x,y-10,21);
-  }
+  /* no little lanterns along the paths or on the last bed (Sisi, 15 Dec 2026: "die kleinen mini Laternen bitte weg") */
 }
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
@@ -356,7 +351,7 @@ function drawVegSoil(t){
       }
       for(let i=0;i<18;i++){
         const a=x+4+Math.floor(rand()*82),b=y+5+Math.floor(rand()*51);
-        R(a,b,1,3,'#4f9e43');R(a-1,b+1,3,1,'#84bc52');
+        /* no dark sprouts on empty lots (Sisi: "keine komischen Striche") */
         if(i%3===0)R(a-1,b-1,2,2,i%2?'#fffdf7':'#f2d16b');
       }
       if(k===nb&&!visiting)for(const a of [x+3,x+VBW-5])for(const b of [y+6,y+VBH-4]){
@@ -384,11 +379,6 @@ function drawVegSoil(t){
     }
   });
   farmGarden(t,nb);
-  const lamp=VBEDS[nb-1];
-  R(lamp.x1,lamp.y1-7,2,9,'#6e4632');R(lamp.x1-1,lamp.y1-8,4,5,'#3b2a22');
-  R(lamp.x1,lamp.y1-7,2,3,'#ffd23f');
-
-  if(skyState().night>.35&&X===g)nightLight(lamp.x1,lamp.y1-6,18);
 }
 
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)

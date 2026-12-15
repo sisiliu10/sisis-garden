@@ -5,6 +5,30 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 14:55: kleine Laternen weg (live, Sisi: "die kleinen mini Laternen bitte weg")
+- Auf der Farm keine Laternen mehr an den Wegen und keine kleine Lampe am letzten Beet (`farmGarden`, `drawVegSoil`).
+
+## 15 Dec 2026 ~14:50, Mochi sleeps cuter (alpaca thread)
+- Sisi: "wenn der schläft bitte etwas cuter" and "Strich als verschlossenes Auge hässlich". When lying down, `drawAlpaca` now bows the neck, lowers the head, folds the ears and adds a pink cheek. Closed eyes are a 4-pixel curve instead of a straight line, in the garden and on the screen; a happy eye is the same curve upside down.
+
+## 15 Dec 2026 ~14:35, Mochi on its screen = the garden alpaca (alpaca thread)
+- Sisi said "Lama sollte süßer aussehen" and "gerade ugly". She turned down a round smooth Mochi and a cute pixel version ("Neee"), then said "sollte aussehen wie Lama im Garten" and "kein Stilwechsel". The screen now draws `drawAlpaca` from 10-play.js on a 32 x 35 canvas at 8 CSS px per pixel. It lies down (tuck) while napping, eyes shut or happy become a short line, and an open mouth is an ink pixel. Food, crumbs, hearts, wish bubble and z were moved to the new head. The 65 x 71 portrait data stays unused in the file.
+
+## 15 Dec 2026 ~14:20, Mochi's need badges fill like jars (alpaca thread)
+- Sisi didn't like the bars and chose the "jar" from three variants. Then she said "muss nicht sooo pixelig sein überall, lieber bessere Bedienung". Now each badge is a smooth circle drawn at 3x, filling from the bottom in pale green, yellow or pink. Only the icon stays pixel art. Tapping a badge starts its care: Food opens the feed tray, Fun plays, Rest naps, Fluff brushes.
+- Assumption: the "less pixelated" wish covers the alpaca screen's UI, not the game art. Ask before smoothing other places.
+
+## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
+- Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
+- The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
+## 15 Dec 2026, 13:50: Rasen ruhiger
+- Sisi: "keine komischen Striche im Rasen". Dunkle Grashalme (Hof, Wegränder, leere Beetflächen) raus, helle Büschel halb so viele und nur ein sanftes Grün (02-draw.js, 10-veg.js; rand-Aufrufe bleiben, nichts verrutscht). Live.
+## 15 Dec 2026, 13:55: alles im Garten ziehbar, Pool-Eis nach Wetter (live)
+- Sisi: "alles movable auch Vogelscheuche auch Wippe" und "pool ist vereist obwohl es draußen nicht vereist ist".
+- `BIG_FIX` in 10-coins.js: Wippe, Pool (+Deck, jetzt in drawPool statt im Hintergrund), Rutsche, Briefkasten, Kompost, Level-Deko, Kiste, Beerenbusch, Katalogständer, Grill, Eimer: kurz halten (380 ms), dann ziehen; kein Store-Box; nicht auf Hecke oder Weg zum Steg. Offsets wie die großen Sachen in `bg`. Journey "fixed drag".
+- `iceOn()` in 02-draw.js: Pool und Brunnen frieren nur im Winter UND bei echter Temperatur <= 0 °C (Open-Meteo); Wetter unbekannt = offenes Wasser.
+- Fest bleiben: Springbrunnen (Mitte), Teich/Steg, Wäscheleine.
+
 ## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
 - Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
 - Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
@@ -73,6 +97,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026, 11:20: Farm ohne Bäume (live, Sisi: "Keine Tannen keine Bäume gar nix")
 - Um die Farm stehen keine runden Bäume, Büsche oder Tannen mehr (`FARM_TREES='none'` in `10-veg.js`; 'round' und 'fir' bleiben als Schalter). Der Tannenrand rechts (Garten) bleibt vorerst. Die "sign in"-Tests schlagen auch auf main fehl.
+
+## 15 Dec 2026, 13:50: Idea Island raus (live, Sisi: "komplett raus erstmal")
+- Weg von Insel-Karte und Weltkarte (samt Leuchtturm und Bootsroute), aus goScene und Einladungen; `ISLE_OFF` in 03-cottage.js. Code und Daten bleiben. Insel-Karte jetzt ein Raster (Handy 2, Computer 3 Spalten).
 
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (Entwurf, Branch claude/project-thread-fzx7f7)
 ## 15 Dec 2026, 11:40: Eigene Insel, Likes und Aufrufe (live, Sisi: "Live")

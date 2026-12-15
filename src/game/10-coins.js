@@ -415,8 +415,7 @@ function catPageArt(cover,grp){
     card(6,ty,AW-12,th,'#fffdf7',LN);
     const sy=ty+th+3,rw=Math.round(AW*.5),rx=Math.round((AW-rw)/2);   /* the ribbon */
     P(rx,sy,rw,6,RB);P(rx,sy+6,rw,1,RD);P(rx-3,sy+1,3,6,RE);P(rx-3,sy+2,1,1,BG);P(rx-3,sy+5,1,1,BG);P(rx+rw,sy+1,3,6,RE);P(rx+rw+2,sy+2,1,1,BG);P(rx+rw+2,sy+5,1,1,BG);
-    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?18:24)+(sm?22:34))/U);
-    card(Math.round(AW*.14),cy,AW-2*Math.round(AW*.14),chh,'#fffdf7',LN);
+    const cy=Math.round((26+(sm?240:360)*.06+76)/U),chh=Math.round((catGrps().length*(sm?30:40)+(sm?16:24))/U);
     const gy=AH-Math.round((sm?50:72)/U);   /* the meadow */
     if(hm){   /* a honey plank floor */
       P(0,gy,AW,AH-gy,'#dfa868');P(0,gy,AW,1,'#c99b5c');for(let j=gy+4;j<AH;j+=4)P(0,j,AW,1,'#c99b5c');
@@ -429,7 +428,6 @@ function catPageArt(cover,grp){
     }
     stitch('#fffdf7',2);
     [[5,5],[AW-6,5]].forEach(([i,j])=>{flower(i,j+1,'#f4a7b9','#ffd23f');flower(i+(i<AW/2?3:-3),j+4,'#fffdf7','#ffd23f');leaf(i+(i<AW/2?1:-2),j+4,1);});
-    [[Math.round(AW*.14)-1,cy+2],[AW-Math.round(AW*.14),cy+chh-3]].forEach(([i,j])=>{flower(i,j,'#c9a6e8','#ffd23f');leaf(i-1,j+2,1);});
     flower(7,ty+th-1,'#f4a7b9','#ffd23f');flower(AW-8,ty+1,'#ffd23f','#f2a03a');leaf(AW-10,ty+2,-1);
   }else{
     P(0,0,AW,AH,'#fffdf7');stitch(cc,1);
@@ -454,7 +452,7 @@ function renderShop(){
       const m=new Date().getMonth(),s=document.createElement('div');s.className='csub';s.textContent=(m<2||m===11?'Winter':m<5?'Spring':m<8?'Summer':'Autumn')+' '+new Date().getFullYear();
       const toc=document.createElement('div');toc.className='ctoc';
       catGrps().forEach(grp=>{const at=catPages.findIndex(q=>q.grp===grp);const b=document.createElement('button');b.type='button';
-        const a=document.createElement('span');a.textContent=grp;a.style.setProperty('--cc',CAT_COL[grp]);const n=document.createElement('span');n.textContent=at;b.append(a,n);b.onclick=()=>catGo(at);toc.appendChild(b);});
+        b.textContent=grp;b.style.setProperty('--cc',CAT_COL[grp]);b.setAttribute('aria-label',grp+', page '+at);b.onclick=()=>catGo(at);toc.appendChild(b);});
       const pics=document.createElement('div');pics.className='ccov';
       CAT_BOOKS[catKind].cov.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it)pics.appendChild(catSticker(shopPreview(it)));});
       pan.append(t,s,toc,pics);head.textContent=' ';
@@ -716,48 +714,77 @@ window.__hf={at:id=>hfAt(id).slice(),drag:()=>hfDrag?{id:hfDrag.id,moved:hfDrag.
    garden press on one and drag. A dashed footprint shows where it lands (green), or red where it can't stand (water, beds,
    paths of other things) and the green one where it slides to. Into the store box at the bottom: put away. Offsets from their
    usual place in the coins row bg ({id:[dx,dy]}); each frame bigApply() moves their spots (DECO_AT, FIRE, HAM...) there. */
-const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree'];
+/* Sisi, 15 Dec 2026: "will generell dass alles movable ist auch Vogelscheuche auch wippe": the garden's own things move too.
+   They can't go into the store box, and you hold them a moment before they lift (a swipe over the pool still scrolls). */
+const BIG_FIX={
+  ws:{a:()=>[WS.x,WS.y],s:(x,y)=>{WS.x=x;WS.y=y;},f:[-34,-4,34,3],hit:(x,y)=>onSeesaw(x,y),busy:()=>wsSeat!==null},
+  pool:{a:()=>[POOL.x0,POOL.y0],s:(x,y)=>{const w=POOL.x1-POOL.x0,h=POOL.y1-POOL.y0,bx=BOARD.x0-POOL.x0,bw=BOARD.x1-BOARD.x0,by=BOARD.y-POOL.y0;
+    POOL.x0=x;POOL.y0=y;POOL.x1=x+w;POOL.y1=y+h;BOARD.x0=x+bx;BOARD.x1=x+bx+bw;BOARD.y=y+by;},f:[-8,-8,74,44],
+    hit:(x,y)=>x>POOL.x0-7&&x<BOARD.x1+1&&y>POOL.y0-8&&y<POOL.y1+7,busy:()=>!!(av.swim||av.jump)||onIce(av.x,av.y)},
+  slide:{a:()=>[SL.x,SL.y],s:(x,y)=>{SL.x=x;SL.y=y;},f:[-28,-6,34,3],hit:(x,y)=>onSlide(x,y),busy:()=>!!slide},
+  mail:{a:()=>[MAILBOX.x,MAILBOX.y],s:(x,y)=>{MAILBOX.x=x;MAILBOX.y=y;},f:[-8,-4,11,2],hit:(x,y)=>mailboxAt(x,y)},
+  comp:{a:()=>[COMP.x,COMP.y],s:(x,y)=>{COMP.x=x;COMP.y=y;},f:[-14,-6,19,2],hit:(x,y)=>x>COMP.x-14&&x<COMP.x+19&&y>COMP.y-24&&y<COMP.y+2},
+  scare:{a:()=>LV_SPOT.scare,s:(x,y)=>{LV_SPOT.scare[0]=x;LV_SPOT.scare[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=2,hit:(x,y)=>Math.abs(x-LV_SPOT.scare[0])<12&&y>LV_SPOT.scare[1]-26&&y<LV_SPOT.scare[1]+3},
+  hive:{a:()=>LV_SPOT.hive,s:(x,y)=>{LV_SPOT.hive[0]=x;LV_SPOT.hive[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=4,hit:(x,y)=>Math.abs(x-LV_SPOT.hive[0])<12&&y>LV_SPOT.hive[1]-26&&y<LV_SPOT.hive[1]+3},
+  ggnome:{a:()=>LV_SPOT.ggnome,s:(x,y)=>{LV_SPOT.ggnome[0]=x;LV_SPOT.ggnome[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=10,hit:(x,y)=>Math.abs(x-LV_SPOT.ggnome[0])<12&&y>LV_SPOT.ggnome[1]-26&&y<LV_SPOT.ggnome[1]+3},
+  crate:{a:()=>[VCRATE.x,VCRATE.y],s:(x,y)=>{VCRATE.x=x;VCRATE.y=y;},f:[-14,-5,14,2],hit:(x,y)=>vgCrateAt(x,y)},
+  bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
+  stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],hit:(x,y)=>catStandAt(x,y)},
+  grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
+  bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)}};
+const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
 /* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
 const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
-function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;['tramp','car','arch','gun','fire','ham','ice','scope','tree'].forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
+Object.keys(BIG_FIX).forEach(k=>{BIG_FOOT[k]=BIG_FIX[k].f;});
+function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;BIG_IDS.forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
 let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy,moved,land,lk} */
 function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;
-  case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];}return [0,0];}
+  case 'fire':return [FIRE.x,FIRE.y];case 'ham':return [HAM.x0,HAM.y];case 'ice':return [ICE.x,ICE.y];case 'scope':return [SCOPE.x,SCOPE.y];case 'tree':return [TREE.x,TREE.y];}return BIG_FIX[id]?BIG_FIX[id].a():[0,0];}
 function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp[1]=y;break;case 'car':DECO_AT.car[0]=x;DECO_AT.car[1]=y;break;case 'arch':DECO_AT.arch[0]=x;DECO_AT.arch[1]=y;break;
   case 'gun':GUN_AT[0]=x;GUN_AT[1]=y;break;case 'fire':FIRE.x=x;FIRE.y=y;FIRE_SEATS[0][0]=x+14;FIRE_SEATS[0][1]=y-2;FIRE_SEATS[1][0]=x-14;FIRE_SEATS[1][1]=y-2;break;
-  case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;}}
-const bigOff=id=>bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
+  case 'ham':{const w=bigBase.ham[2];HAM.x0=x;HAM.x1=x+w;HAM.y=y;HAM_MID=x+w/2;break;}case 'ice':ICE.x=x;ICE.y=y;break;case 'scope':SCOPE.x=x;SCOPE.y=y;break;case 'tree':TREE.x=x;TREE.y=y;break;default:if(BIG_FIX[id])BIG_FIX[id].s(x,y);}}
+const bigOff=id=>bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
-const bigBusy=id=>id==='tramp'?!!tramp:id==='car'?!!(drive||carBusy):id==='gun'?!!gun:id==='fire'?fireSeat!==null:id==='ham'?hamOn:id==='tree'?!!climb:false;
+const bigBusy=id=>BIG_FIX[id]?!!(BIG_FIX[id].busy&&BIG_FIX[id].busy()):id==='tramp'?!!tramp:id==='car'?!!(drive||carBusy):id==='gun'?!!gun:id==='fire'?fireSeat!==null:id==='ham'?hamOn:id==='tree'?!!climb:false;
 /* may it stand there? every point of its foot on open ground: not in the water, the pool, the beds, the house or another thing */
 function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1=b[0]+dx+f[2],y0=b[1]+dy+f[1],y1=b[1]+dy+f[3];
   if(x0<-OX+8||x1>CW+OX-8||y0<160||y1>WORLD_H-6)return false;
   bigOver={[id]:[-5000,-5000]};bigApply();   /* itself out of the way while we look */
   let ok=true;for(let x=x0;x<=x1&&ok;x+=Math.max(1,Math.min(6,x1-x0)))for(let y=y0;y<=y1;y+=Math.max(1,Math.min(5,y1-y0))){if(blocked(x,y)||isWater(x,y)||inPond(x,y,4)){ok=false;break;}}
-  if(ok&&id!=='arch'){const g0=(y0+y1)/2;if(g0>396&&g0<420&&!(x0>105&&x1<135))ok=false;}
+  if(ok&&id!=='arch'){const g0=(y0+y1)/2;if(g0>396&&g0<420&&!(x0>105&&x1<135))ok=false;
+    if(BIG_FIX[id]&&y1>398&&y0<424&&!(x0>105&&x1<135))ok=false;
+    if(BIG_FIX[id]&&x1>110&&x0<130&&y1>410&&y0<DOCK.y0+2)ok=false;}   /* and not on the path down to the jetty */   /* nothing of the garden's own on or right under the hedge */
   bigOver=null;bigApply();return ok;}
 function bigNear(id,dx,dy){if(bigFree(id,dx,dy))return [dx,dy];
   for(let r=4;r<=60;r+=4)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r*.7)];if(bigFree(id,p[0],p[1]))return p;}return null;}
-function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));return f?f[0]:null;}
+function bigAt(x,y){const f=ARR_FIXED.find(([id,hit])=>BIG_IDS.includes(id)&&hereOwns(id)&&hit(x,y));if(f)return f[0];
+  return Object.keys(BIG_FIX).find(id=>{const F=BIG_FIX[id];return (!F.on||F.on())&&F.hit(x,y);})||null;}
 function bigDragDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary)return false;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return false;
   const id=bigAt(x,y);if(!id||bigBusy(id))return false;const o=(wallet().bg||{})[id]||[0,0];
+  if(BIG_FIX[id]){   /* the garden's own things: hold, then drag; before that a swipe scrolls and a tap is a tap */
+    const d=bigDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,id,o0:o.slice(),dx:o[0],dy:o[1],moved:false,on:false,land:null,lk:''};
+    d.tm=setTimeout(()=>{if(bigDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||scene!=='garden'||bigBusy(id))return;
+      d.on=true;d.moved=true;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(er){}d.land=[d.dx,d.dy];},VB_HOLD);
+    return false;}
   bigDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,id,o0:o.slice(),dx:o[0],dy:o[1],moved:false,land:null,lk:''};try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
 cvs.addEventListener('pointermove',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;
+  if(d.on===false){d.lx=e.clientX;d.ly=e.clientY;if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);bigDrag=null;}return;}
   if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;av.target=null;try{Sfx.lift();}catch(er){}buzzNow('tap');}
-  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);binShow(true,e);
+  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);if(!BIG_FIX[d.id])binShow(true,e);
   if(Math.abs(nx-d.dx)+Math.abs(ny-d.dy)>=10)try{Sfx.tick(.2);}catch(er){}
   d.dx=nx;d.dy=ny;const k=nx+','+ny;if(k!==d.lk){d.lk=k;d.land=bigNear(d.id,nx,ny);}});
-cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;
+cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;clearTimeout(d.tm);
+  if(d.on===false)return;   /* not held long enough: the travel touch makes it a tap or a swipe */
   if(!d.moved){gardenDown(e);return;}   /* no drag: an ordinary tap (sit on it, ride it...) */
-  const inBin=binOver(e);binShow(false);const w=wallet();
+  const inBin=!BIG_FIX[d.id]&&binOver(e);binShow(false);const w=wallet();
   if(inBin){w.off=w.off||{};w.off[d.id]=(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
   const p=bigNear(d.id,d.dx,d.dy);
   if(p){w.bg=w.bg||{};w.bg[d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');const b=bigBase[d.id];
     for(let i=0;i<6;i++)spawn({kind:'puff',x:b[0]+p[0]+(Math.random()*24-12),y:b[1]+p[1],vy:-5,life:.4});
     if(blocked(av.x,av.y)){for(let r=4;r<60;r+=4){if(!blocked(av.x,av.y+r)){av.y+=r;break;}if(!blocked(av.x,av.y-r)){av.y-=r;break;}}}}
   else{try{Sfx.tick(.6);}catch(er){}}});
-cvs.addEventListener('pointercancel',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;binShow(false);});
+cvs.addEventListener('pointercancel',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);bigDrag=null;binShow(false);});
 function bigMarks(){const d=bigDrag;if(!d||!d.moved||binEl.classList.contains('hot'))return [];const b=bigBase[d.id],f=BIG_FOOT[d.id],L=[];
   const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c',x0=b[0]+dx+f[0],y0=b[1]+dy+f[1]-2,x1=b[0]+dx+f[2],y1=b[1]+dy+f[3];
     g.globalAlpha=.4;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
@@ -816,7 +843,7 @@ function vbMarks(){const d=vbDrag,b=vbBase[d.k],L=[];
   if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
 window.__vb={at:k=>vbOff(k).slice(),rect:k=>{const b=VBEDS[k];return [b.x0,b.y0,b.x1,b.y1];},free:(k,dx,dy)=>vbFree(k,dx,dy),
   screen:k=>{const b=VBEDS[k];return window.__garden((b.x0+b.x1)/2,(b.y0+b.y1)/2);},hold:VB_HOLD};
-function arrMarks(t){if(scene==='garden'&&bigDrag)return bigMarks();if(scene==='garden'&&vbDrag&&vbDrag.on)return vbMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
+function arrMarks(t){if(scene==='garden'&&bigDrag&&bigDrag.on!==false)return bigMarks();if(scene==='garden'&&vbDrag&&vbDrag.on)return vbMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
   if(decoDrag&&decoDrag.moved&&arr.hold&&!binEl.classList.contains('hot')){const h=arr.hold,sp=decoSpots(h.id)[h.i];
     if(sp){const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;L.push({y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}});}}
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;

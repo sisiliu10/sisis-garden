@@ -40,6 +40,8 @@ login: Supabase. Email: Resend.
   out of 14 Dec night is undone; she swings on this, always show before/after first).
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
+- Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
+  in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
@@ -96,6 +98,7 @@ login: Supabase. Email: Resend.
   4000 a month for everyone (`app/npc-usage/<month>`). A visit, not a chatbot: wood-framed paper, taped portrait, speech
   letter by letter, in-character errors, the room's chat bar hidden. The honest note ("A note on conversations": she is
   an AI, what goes to Anthropic) is one tap deeper and must stay accurate. Panel art 3 CSS px per art pixel (`IDA_PX`).
+- Ice (Sisi, 15 Dec 2026): pool and fountain freeze only in winter while Munich is at 0 °C or below (`iceOn()`, `WX.temp`); unknown weather = open water.
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
 - Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 1010 with the farm; 15 Dec 2026, Sisi "Ja": the empty grass under pool/seesaw is 36 rows shorter, hedge at y 410, everything below 36 rows up; saved spots go through `layIn`/`lay3`, rows carry `ly:2`; 14 Dec 2026 night, Sisi "zu weitläufig": hedge to jetty 116 rows instead of 180, everything from the jetty down 64 rows higher; saved spots from before go through `lay2`, rows carry `ly:1`): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
@@ -136,8 +139,8 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
-- Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi at 4 px per art pixel (`ALP_PX`, finer 65 x 71 art), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
-  in 7 segments, Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
+- Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi = the garden's own `drawAlpaca` sprite at 8 CSS px per pixel (Sisi: "wie Lama im Garten, kein Stilwechsel"), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
+  in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
   all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
   `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
@@ -147,7 +150,7 @@ login: Supabase. Email: Resend.
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
   picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
-  Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Vegetable beds (Sisi, 15 Dec 2026): hold a built bed ~380 ms, then drag (a swipe still scrolls); offsets `vb`, `vbApply()`/`vbTick()` move VBEDS and VPLOTS in place; the next lot steps aside (`vbLotAside`). Journeys "cottage drag", "big drag", "bed drag".
+  Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Vegetable beds (Sisi, 15 Dec 2026): hold a built bed ~380 ms, then drag (a swipe still scrolls); offsets `vb`, `vbApply()`/`vbTick()` move VBEDS and VPLOTS in place; the next lot steps aside (`vbLotAside`). The garden's own things (`BIG_FIX`: seesaw, pool, slide, mailbox, compost, level decorations, crate, berry bush, catalogue stand, grill, bucket) move the same way after a hold, never into the Store box, never onto the hedge or the jetty path; fountain, pond and washing line stay. Journeys "cottage drag", "big drag", "bed drag", "fixed drag".
   Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
   Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
@@ -262,7 +265,7 @@ login: Supabase. Email: Resend.
   public row `isl`. No coins for likes. Journey "likes".
 - Your island (`12-likes.js` + `renderMap` in `07-world.js`): the islands map (online chip) draws every garden as an island
   from its public row `isl` (house kind, beds and crops, sown plants, flag, likes, views); "My island" sets name and flag
-  (`home.isl`). Phone: Idea Island on top, two staggered columns; most liked first.
+  (`home.isl`). Grid of islands (phone 2 staggered columns, computer 3); most liked first.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

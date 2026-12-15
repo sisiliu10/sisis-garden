@@ -116,22 +116,11 @@ def map_and_island(pw, chk, device):
         lv = pg.locator("#live")   # phones: a dot and "1" (12 Dec 2026), computers: "1 online"
         chk("online chip shows a small count when alone (not 'Only you')", seen(lv) and " ".join(lv.inner_text().split()) == ("1" if c.mobile else "1 online") and not seen(pg.get_by_text("Only you", exact=True)), lv.inner_text())
         chk("tapping the chip opens the Map", c.open_map_via_chip())
-        isl = c.btn("Idea Island", exact=False)
-        chk("map shows community island 'Idea Island'", seen(isl))
-        bb = first_seen(isl).bounding_box()
-        others = [b for b in pg.get_by_role("button").all() if b.evaluate(JS_SEEN) and b.bounding_box()
-                  and b.bounding_box()["width"] * b.bounding_box()["height"] < bb["width"] * bb["height"]
-                  and b.bounding_box()["width"] > 40]
-        chk("map shows smaller garden islands", len(others) >= 1, f"{[o.inner_text()[:10] for o in others]}")
+        # the Idea Island is out for now (Sisi, 15 Dec 2026): only the gardens' islands
+        chk("map has no Idea Island any more", not seen(c.btn("Idea Island", exact=False)))
         chk("own garden island labelled 'Your island' on map", seen(pg.get_by_role("button", name=re.compile(r"^Your island\b"))))
-        c.press(isl)
-        # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
-        wait_seen(pg, pg.get_by_text("Idea Island", exact=True), 8000); pg.wait_for_timeout(300)
-        # the title card shows the name for 2.9 s only; on a busy test machine it can be gone before we look, so the
-        # island's own HUD (shown while you are there) counts too
-        there = seen(pg.get_by_text("Idea Island", exact=True)) or pg.evaluate(
-            "()=>document.getElementById('tcardT').textContent==='Idea Island'&&!document.getElementById('isleHud').hidden")
-        chk("tapping community island goes there", there, "no title and no island HUD")
+        others = [b for b in pg.locator(".isl").all() if b.evaluate(JS_SEEN)]
+        chk("map shows the gardens' islands", len(others) >= 2, str(len(others)))
     finally:
         c.close()
 
@@ -215,12 +204,8 @@ def menu_and_cottage(pw, chk, device):
     try:
         c.enter()
         c.menu()
-        names = ["Garden", "Idea Island"]
-        chk("map lists Garden and Idea Island", all(seen(c.btn(n, exact=False)) for n in names) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")),
-            str([n for n in names if not seen(c.btn(n))]))
-        c.press(c.btn("Idea Island", exact=False)); pg.wait_for_timeout(2000)
-        chk("map: Idea Island goes to the island", seen(pg.get_by_text("Idea Island", exact=True)))
-        c.menu(); c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
+        chk("map lists Garden, no Idea Island", seen(c.btn("Garden", exact=False)) and not seen(c.btn("Idea Island", exact=False)) and not seen(c.btn("Cottage")) and not seen(c.btn("Groups")))
+        c.press(c.btn("Garden", exact=False)); pg.wait_for_timeout(2000)
         chk("map: Garden goes back to a garden", pg.evaluate("()=>window.__sceneNow&&window.__sceneNow()") == 'garden')   # the view may open on the farm, below the title
         # the cottage is entered through its door; jump in directly to check what is inside
         pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(2000)
@@ -1438,7 +1423,6 @@ def music(pw, chk, device):
         chk("the café tune really plays", pg.evaluate("()=>window.__osc") > n0 + 5)
         go("Forest"); chk("the forest has its own tune", tune("forest"), str(M()))
         go("Arcade"); chk("the arcade plays its chiptune", tune("arcade"), str(M()))
-        go("Idea Island"); chk("the island has the seaside tune", tune("sea"), str(M()))
         go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
         c.point(*room(204, 111))
@@ -1730,8 +1714,7 @@ JOURNEYS = [
     ("P sow+water", sow_and_water, PHONE),
     ("D map+island", map_and_island, DESKTOP),
     ("P map+island", map_and_island, PHONE),
-    ("D island", island_contribute, DESKTOP),
-    ("P island", island_contribute, PHONE),
+    # ("D island", island_contribute, DESKTOP), the Idea Island is out for now (Sisi, 15 Dec 2026)
     ("D menu+cottage+c4", menu_and_cottage, DESKTOP),
     ("P menu+cottage+c4", menu_and_cottage, PHONE),
     ("D weather", weather, DESKTOP),
@@ -2566,16 +2549,20 @@ JOURNEYS += [("D elves", elves, DESKTOP), ("P elves", elves, PHONE)]
 
 
 def pool_ice(pw, chk, device):
-    """The pool freezes in December (team, 12 Dec 2026): you walk onto the ice instead of jumping in, and you glide on it."""
+    """The pool freezes in winter while it is freezing outside (Sisi, 15 Dec 2026: not when it's mild): walk on, glide."""
     res = {}
-    for season in ("none", "winter"):
-        c = Ctx(pw, device, season=season); pg = c.pg
+    for season, temp in (("none", -3), ("winter", 4.2), ("winter", -3)):
+        c = Ctx(pw, device, season=season, temp=temp); pg = c.pg
         P = lambda: pg.evaluate("()=>window.__pool()")
         try:
             c.enter(); pg.wait_for_timeout(800)
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
             c.point(*pg.evaluate("()=>window.__garden(176,374)"))
             F = lambda: pg.evaluate("()=>window.__fountain()")
+            if season == "winter" and temp > 0:
+                chk("a mild winter day: the pool is open water", not P()["frozen"], str(P()))
+                chk("and the fountain splashes", not F()["frozen"], str(F()))
+                continue
             if season == "none":
                 chk("the rest of the year a tap into the pool jumps in and you swim", wait_text_fn(pg, lambda: P()["swim"], 6000), str(P()))
                 chk("the rest of the year the fountain splashes", not F()["frozen"] and F()["spray"] > 0, str(F()))
@@ -2846,6 +2833,41 @@ def bed_drag(pw, chk, device):
 JOURNEYS += [
     ("D bed drag", bed_drag, DESKTOP),
     ("P bed drag", bed_drag, PHONE),
+]
+
+def fixed_drag(pw, chk, device):
+    """Sisi, 15 Dec 2026: "alles movable, auch Vogelscheuche auch Wippe": the garden's own things move too (hold, then drag)."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("fx")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9)}")
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        a = pg.evaluate("()=>window.__big.anchor('pool')")
+        pg.evaluate("([x,y])=>window.__avAt(x-40,y+60)", a); pg.wait_for_timeout(1200)
+        x, y = pg.evaluate("()=>window.__big.screen('pool')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("a quick swipe over the pool doesn't move it", pg.evaluate("()=>window.__big.at('pool')") == [0, 0])
+        a = pg.evaluate("()=>window.__big.anchor('ws')")
+        pg.evaluate("([x,y])=>window.__avAt(x+40,y-30)", a); pg.wait_for_timeout(1200)
+        x, y = pg.evaluate("()=>window.__big.screen('ws')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 20 * k, y - 20 * k, steps=8)
+        chk("no store box for the garden's own things", not pg.locator("#binBox").is_visible())
+        pg.mouse.up(); pg.wait_for_timeout(400)
+        at = pg.evaluate("()=>window.__big.at('ws')")
+        chk("held, the seesaw lands where you let go", abs(at[0] - 20) <= 8 and abs(at[1] + 20) <= 8, str(at))
+        a2 = pg.evaluate("()=>window.__big.anchor('ws')")
+        chk("and its seats moved with it", a2 == [a[0] + at[0], a[1] + at[1]], "%s %s" % (a, a2))
+        chk("nothing stands on the hedge", not pg.evaluate("()=>window.__big.free('ws',0,20)"))
+    finally:
+        c.close()
+
+JOURNEYS += [
+    ("D fixed drag", fixed_drag, DESKTOP),
+    ("P fixed drag", fixed_drag, PHONE),
 ]
 
 

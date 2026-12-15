@@ -264,7 +264,7 @@ function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')retu
 function invHide(){invCard.hidden=true;invNow=null;clearTimeout(invTimer);}
 function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
   try{gardensM.classList.remove('show');}catch(e){}
-  if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){goScene('island');return;}
+  if(pl==='arc'){goScene('arcade');return;}if(pl==='isle'){if(!ISLE_OFF)goScene('island');return;}
   const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
   if(g===myId){goHome();then();return;}
   const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
