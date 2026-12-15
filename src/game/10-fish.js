@@ -369,9 +369,9 @@ const grillM=document.getElementById('grillM');
 function openGrill(){
   if(grilling)return;
   const b=visiting?tankFish():myFish(),have=FISH.filter(f=>inBucket(b,f.id));
-  // meat from the forest can go on your own grill too (not at a friend's)
-  const meat=visiting?[]:Object.keys(WD_MEAT).filter(k=>wdBag().m[k]>0);
-  if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish or go hunting first',1800);return;}
+  /* only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"); forest meat stays in the bag, grillMeat stays unused */
+  const meat=[];
+  if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
