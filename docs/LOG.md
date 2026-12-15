@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
+- Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
+- The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
+
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
 - Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
