@@ -2113,7 +2113,7 @@ button.bnup .bnlvw{margin-right:6px}
 .alpbtns{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:0 10px;z-index:2}
 .alpbtns[hidden]{display:none}
 .alpbtns .acell{width:80px;padding:4px 0;gap:2px}
-.alpbtns .acell img{width:54px;height:54px;image-rendering:pixelated}
+.alpbtns .acell img{width:52px;height:52px;image-rendering:pixelated}
 .alpbtns .acell b{font-size:15px;line-height:18px;color:#fffdf7;text-shadow:var(--out)}
 .alpbtns .acell:disabled{opacity:.5}
 .alppic.hop .alpmo{animation:alphop .5s steps(1,end)}
@@ -2147,7 +2147,7 @@ body.binOn #prompt{visibility:hidden}
 @keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
 .alpwish{left:84px;top:-36px;animation:alpwish 1.2s steps(1,end) infinite}
 .alpwish.zz{left:72px;top:8px;animation:none}
-.alpbrush{width:72px;height:72px}
+.alpbrush{width:78px;height:78px}
 .alpbrush.wait{animation:alpsway 1s steps(1,end) infinite}
 @keyframes alpsway{0%{transform:none}50%{transform:translateX(12px)}}
 .alpbrush.tilt{transform:translateY(-4px)}
