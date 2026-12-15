@@ -7,6 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026, 16:25: Bild malen und Gutschein fürs echte Leben (live)
 - Sisi: "Brief schreiben oder Bild malen oder Erlebnis schenken", "real life Erlebnis". Im Briefkasten "Draw" (24x24, 12 Gartenfarben) und "Voucher" (Coffee, Walk, Picnic, Movie, Cook, Ice cream + Notiz); "Yes!" schickt eine Zusage zurück. Alles in `ltr-<host>`, 3 am Tag pro Freund zusammen. Kein Café-Gutschein im Spiel gebaut (Sisi meinte echtes Leben).
+
 ## 15 Dec 2026, Lama-Sticker simpler
 - Sisi: "die 4 Symbole bitte simpler", Brush "neutraler, nicht so pink", Karotte "mehr Sticker-Stil", Mond simpler. Jetzt flach mit wenig Schattierung: Karotte, rosa Ball mit Band, Mond ohne Stern, Holzbuerste mit cremefarbenem Polster.
 
