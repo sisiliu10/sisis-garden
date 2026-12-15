@@ -229,6 +229,10 @@ login: Supabase. Email: Resend.
 - Visitors are read-only everywhere. Exceptions: signed-in guests may grill fish from the host's bucket (they write only
   `gardens/<guest>/x/fg-<host>`); signed-in friends pin one note on the host's pinboard (only `gardens/<guest>/x/pin-<host>`,
   public; only the host's friends show, never blocked people; the host hides via `gardens/<host>/x/pinhide` or reports); signed-in friends pet the alpaca once a day (`gardens/<guest>/x/pat-<host>`).
+  Friends do more (Sisi, 14 Dec 2026, "viel mit Freunden interagieren"): a signed-in friend waters each thirsty plant of the
+  host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
+  Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
+  Next in Sisi's OK'd plan: gift in the mailbox, friendship hearts, tea on the bench, harvest together.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.
