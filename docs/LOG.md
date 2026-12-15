@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 12:05: Betten für Mochi (live)
+- Sisi: "verschiedene Betten für sein Lama haben und kaufen können". Heunest gratis, Kissenbett 80, Korbbett 150, Wolkenbett 300, Königsbett 600 (Katalog-Kapitel "Alpaca", SHOP g 'Alpaca'). Nap zeigt das Bett (hintere Schicht hinter Mochi, vorderer Rand davor) und eine Leiste mit allen Betten: eigene wählen, fremde mit Preis antippen = kaufen ("NEW BED!"). Gewähltes Bett im Lama-Zeilenfeld `b`. Bilder aus `tools/alp_stickers.py`.
+
 ## 15 Dec 2026, 12:00: Mochis eigener Bildschirm wie Pou (live)
 - Sisi: "überdenke komplett ... denke an Pou", Entwurf gezeigt, "Ja, so bauen". Statt Karte ein ganzer Bildschirm (Handy voll, am Computer eine Handy-breite Spalte): Wiese mit Zaun, Mochi groß (6 px pro Kunstpixel, Hintergrund gleich), oben Name und vier runde Plaketten ohne Worte, die sich von unten füllen; unten Feed/Play/Nap/Brush. Feed öffnet eine Leiste mit dem Gemüse aus der Kiste (Pfeile, ziehen oder tippen). Nap macht Nacht. Tippen auf Mochi streichelt.
 - Next (Sisi): verschiedene Betten für das Lama zum Kaufen.

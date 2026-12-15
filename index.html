@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7234],["07-world.js",7503],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16403],["10-hearts.js",16461],["10-travel.js",16493],["10-flora.js",16573],["10-lawn.js",16725],["10-alpaca.js",16872],["03-barn.js",17143],["10-folk.js",17352],["10-town.js",17393],["10-serve.js",17503],["10-house.js",17763],["10-cave.js",18079],["10-arcade.js",18277],["10-crush.js",18498],["10-twofold.js",18702],["10-claw.js",19018],["10-booth.js",19203],["10-coop.js",19350],["10-egg.js",19791],["11-sfx.js",19903],["12-compost-chat.js",20192],["12-safety.js",20354],["12-pinboard.js",20448],["12-records.js",20527],["12-polish.js",20571],["12-likes.js",20759],["12-levels.js",20882],["12-juice.js",20991],["12-portal.js",21182],["12-first.js",21271],["13-loop.js",21389]],"gl":3,"b":24554};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3374],["03-cafe-art.js",4832],["03-cafe-yard.js",5185],["03-focus.js",5472],["04-quiz.js",5742],["04-games.js",6391],["04-party.js",6592],["04-hang.js",6716],["04-slf.js",6826],["04-draw.js",6927],["05-live.js",7130],["06-ui.js",7234],["07-world.js",7503],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14181],["10-car.js",14453],["10-toys.js",14593],["10-zoo.js",14772],["10-whimsy.js",15169],["10-veg.js",15518],["10-gift.js",16409],["10-hearts.js",16467],["10-travel.js",16499],["10-flora.js",16579],["10-lawn.js",16731],["10-alpaca.js",16878],["03-barn.js",17172],["10-folk.js",17381],["10-town.js",17422],["10-serve.js",17532],["10-house.js",17792],["10-cave.js",18108],["10-arcade.js",18306],["10-crush.js",18527],["10-twofold.js",18731],["10-claw.js",19047],["10-booth.js",19232],["10-coop.js",19379],["10-egg.js",19820],["11-sfx.js",19932],["12-compost-chat.js",20221],["12-safety.js",20383],["12-pinboard.js",20477],["12-records.js",20556],["12-polish.js",20600],["12-likes.js",20788],["12-levels.js",20911],["12-juice.js",21020],["12-portal.js",21211],["12-first.js",21300],["13-loop.js",21418]],"gl":3,"b":24589};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797331544',
+      release: 'garden@1797331883',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797331544'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797331883'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2176,7 +2176,9 @@ button.bnup .bnlvw{margin-right:6px}
 .alpneed.new{animation:alpnew .6s steps(1,end) 2}
 .alptile{position:absolute;width:258px;height:282px;touch-action:none;cursor:pointer;z-index:1}
 .alppic{position:relative;width:258px;height:282px}
-.alppic canvas{display:block;width:258px;height:282px;image-rendering:pixelated}
+.alppic .alpmo{position:relative;display:block;width:258px;height:282px;image-rendering:pixelated}
+.alpbed{position:absolute;left:24px;top:114px;width:288px;height:168px;image-rendering:pixelated;pointer-events:none}
+.alpbed.front{z-index:1}
 .alptray{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:24px;z-index:2}
 .alptray[hidden]{display:none}
 .alptray.busy .alpitem{visibility:hidden}
@@ -2186,6 +2188,10 @@ button.bnup .bnlvw{margin-right:6px}
 .alparr[data-d="1"]{transform:scaleX(-1)}
 .alpitem{position:relative;display:block;cursor:grab;touch-action:none;z-index:3}
 .alpitem canvas{display:block;image-rendering:pixelated}
+.alpitem.locked canvas{filter:saturate(.55) brightness(1.05)}
+.alpitem b.price{right:auto;left:50%;margin-left:-20px;width:40px;text-align:center;bottom:-22px;color:#ffd23f}
+.alpitem.no{animation:alpno .3s steps(1,end)}
+@keyframes alpno{0%{transform:translateX(-6px)}33%{transform:translateX(6px)}66%{transform:translateX(-3px)}100%{transform:none}}
 .alpitem b{position:absolute;right:-14px;bottom:-6px;font-size:18px;line-height:20px;color:#fffdf7;text-shadow:var(--out)}
 .alpbtns{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:0 10px;z-index:2}
 .alpbtns[hidden]{display:none}
@@ -2193,7 +2199,7 @@ button.bnup .bnlvw{margin-right:6px}
 .alpbtns .acell img{width:48px;height:48px}
 .alpbtns .acell b{font-size:15px;line-height:18px;color:#fffdf7;text-shadow:var(--out)}
 .alpbtns .acell:disabled{opacity:.5}
-.alppic.hop canvas{animation:alphop .5s steps(1,end)}
+.alppic.hop .alpmo{animation:alphop .5s steps(1,end)}
 @keyframes alphop{0%{transform:translateY(0)}20%{transform:translateY(-12px)}40%{transform:translateY(-18px)}60%{transform:translateY(-12px)}80%{transform:translateY(0)}90%{transform:translateY(-6px)}}
 .alpfly{position:absolute;left:50%;top:30%;image-rendering:pixelated;animation:alpfly 1.1s steps(1,end) forwards;pointer-events:none}
 @keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
@@ -16106,6 +16112,11 @@ const SHOP=[
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
   {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
+  /* Mochi's beds (10-alpaca.js, Sisi 15 Dec 2026): bought here or in the Nap tray, picked in the Nap tray */
+  {id:'abpil',n:'Pillow bed',p:80,g:'Alpaca'},
+  {id:'abbsk',n:'Basket bed',p:150,g:'Alpaca'},
+  {id:'abcld',n:'Cloud bed',p:300,g:'Alpaca'},
+  {id:'abroy',n:'Royal bed',p:600,g:'Alpaca'},
   // magic potions (10-potion.js): drunk right away, two minutes each; cheap on purpose, they are for playing with friends
   {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
   {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
@@ -16357,10 +16368,11 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
-  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||[32,26];cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||(it.g==='Alpaca'?[48,28]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
+    else if(it.g==='Alpaca')c.drawImage(alpBedPic(it.id),0,0);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#eba3bb');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -16397,7 +16409,7 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    leaf through. Each paper page holds two things (the dream buys get a page each) as die-cut stickers with the name and
    price under them; a tap opens a small card with Buy. Phone: one page at a time; wider screens: two pages side by side.
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
-const CAT_GRPS=['Garden','Potions','Cottage','Outfit','Pond'];
+const CAT_GRPS=['Garden','Potions','Cottage','Alpaca','Outfit','Pond'];
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){
@@ -19488,6 +19500,13 @@ function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c
    43 x 47 art pixels, then (15 Dec, "portrait ugly", "sticker amateur") redrawn with shading from tools/alp_stickers.py:
    a round head with a wool tuft, a big eye, blush, a fluffy body. Sleepy: the eye shut. */
 const ALP_PORT=[[".................aba.......................",".............aaaacba...a...................","............acccccdeaaaba..................",".........aaacffcccdeaccdg..................","........acccfccbcbdeccdea..................",".......acfccccbbcbdeccdea..................","......acfcbccbbbcbeccbdea..................","......accbbbbbbhcbbbceea...................","......acbbbhhhhhcbbbhbaa...................","......achbhhffccchbcffcba..................",".....acccfffccccccbcccbba..................",".....accfffcicccbbbcbbbha..................","...aaaccfcciicbbbbbbbbhha..................","..acccccccciibbbbbbbbhhha..................",".accfffcccbbbbbbbbbbbhha...................",".jkkfcccbbbhbbbbbbbbhhha...................",".accccbbbbdddbbbbbhhhhha...................",".acccbbbbbhhbbbbbhhhhha....................",".acbbbkbbhhhbbbhhhhhhha....................","..ahkkbhhhhbbbhhhhhhaa.....................","...aahhhhahhhhhhhhhha......................",".....aaaaacfcchbbbbhaaaaa..aaaa............",".........acfcccbbbbhaccccaacccca...........",".........accccbbbbbhcffccbcffccbaaaa.......",".........acccbbbbbhhcfccdddllllbaccca......",".........accbbbbbbhhccdddddllllllfccba.....",".........accbbbbbhhhclllllllllllllcbbhaa...","..........abbbbbhhhbbmmmmmmmmmmmmnbbbhcca..","..........abbbbbhhhbbmmmmmmmmmmmmnbbhhbba..","...........ahbbhhhbhhmmmmmmmmmmmmnbccccbha.","...........ahhhhhhhhhmmmmmmmmmmmmncffccba..","............ahhhhhhccmmmmmmmmmmmmncccbbha..",".............aaacccccnnnnnnnnnnnnnccbbbha..","...............accccccooooooooooobbbbbhha..","...............accccccbbbbbbbbbbhcchhhha...","................acffccbbbbbbbbhhcfcchaa....","................acccbbhbbcffchhcfccbhba....","................acbbbbhbbbbcbhhccbbbbba....","................abbbbbhbbbbbbbhcbbbhhba....",".................abbbbabbbbbbhbbhbhhbba....",".................abbbaabbbbhhbbbaabbba.....",".................abbbaabbbhhabbbaabbba.....",".................abbbaabbbaaabbbaabbba.....",".................abbbaabbba.abbbaabbba.....",".................jkkkkjkkkkjjkkkkjkkkkj....",".................jkkkkjkkkkjjkkkkjkkkkj....","..................jjjj.jjjj..jjjj.jjjj....."],{"a":"#8a5a36","b":"#f6ead2","c":"#fffdf7","d":"#f4a7b9","e":"#d9c4a3","f":"#ffffff","g":"#b97a8c","h":"#d9c4a3","i":"#2a2430","j":"#3b2a22","k":"#5a3420","l":"#e8506c","m":"#d9483b","n":"#c96f6f","o":"#f2d16b"}];
+const ALP_BEDS={"hay":[[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","..................aaaaaaaaaaaaaaaa..............",".............aaaaabbbbbbbbbbbbbbbbaaaaa.........","..........aaabbbbcccbbbbbbdddbbbbbbcccbaaa......","........aabcccbbbcdddddddddbbcccbbbcbbdddeaa....",".......abbbcbbddddddddbcccbbbcbbdddeeedeeccca...","......abbbbbddddddbbbbbcbbbbbeeedeeeeeeeecccca..",".....abbbbbddbbbbbbbbbbbbeeeeeeeeeeeeeeeeeeccca.",".....abbbbbbbbbbbbbbeeeeeeeeeeeeeeeeeeeeeecccca.","......abbbbbbbbbeeeeeeeeeeeeeeeeeeeeeeccccccca..",".......abbbbeeeeeeeeeeeeeeeeeeeeeccccccccccca...","........aaeeeeeeeeeeeeeeeeeeecccccccccccccaa....","..........aaacccccceeeeecccccccccccccccaaa......",".............aaaaaccccccccccccccccaaaaa.........","..................aaaaaaaaaaaaaaaa..............","................................................","................................................"],{"a":"#8a5a36","b":"#ffd23f","c":"#dfa868","d":"#f2d16b","e":"#f2d16b"}],[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","..............aaaaaaaaaaaaaaaaaaaaaaaa..........","........aaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaa.aaa.","......aacccbbbbbbdddcccccccccbbbbbbdddbbbeeaccca","....aabbcbbdddcccdcccccbbbcbbdddbbbdeeccceddcdaa","...abbbbbbcdcccccbbbcbbdddbbedeeccceeeceeddddddd","...abbbbbbbbbbcbbbbbbbedeeeeeeeeceeeeeeeedeedddd","...abbbbbbbbbbbbeeeeeeeeeeeeeeeeeeeeeeeedddddddd","....aabbbbeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddaa","......aaaeedddeeeeeeeeeeeeeedddddddddddddddaaa..",".........aaaaaddddddddddddddddddddddddaaaaa....."],{"a":"#8a5a36","b":"#ffd23f","c":"#f2d16b","d":"#dfa868","e":"#f2d16b"}]],"abpil":[[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","...............aaaaaaaaaaaaaaaaaaaaaa...........","...........aaaabbbbbbbbbbbbbbbbbbbbbbaaaa.......","........aaabbbbbbbbbccccccccccbbbbbbbbbbbaaa....",".......abbbbbbbccccccccccbbbbbbbbbbbbbdddddda...","......abbbbbbccccccccbbbbbbbbbbbbdddddddddeeea..",".....abbbbbccccccbbbbbbbbbbbbddddddddddddddeeea.","....abbbbbbcbbbbbbbbbbbbbddddddddddddddddddeeeea","....abbbbbbbbbbbbbbbdddddddddddddddddddddddeeeea",".....abbbbbbbbbbdddddddddddddddddddddddeeeeeeea.","......abbbbbddddddddddddddddddddddeeeeeeeeeeea..",".......addddddddddddddddddddddeeeeeeeeeeeeeea...","........aaaeeeeeddddddddddeeeeeeeeeeeeeeeaaa....","...........aaaaeeeeeeeeeeeeeeeeeeeeeeaaaa.......","...............aaaaaaaaaaaaaaaaaaaaaa...........","................................................","................................................","................................................"],{"a":"#6b4430","b":"#f4a7b9","c":"#ffffff","d":"#eba3bb","e":"#b97a8c"}],[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","...............aaaaaaaaaaaaaaaaaaaaaa...........",".........aaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaa.....",".....aaaabbbbbbbbbcccccccccccbbbbbbbbbbbbbdaaaa.","....abbbbbbbccccccccccbbbbbbbbbbbbbbdddddddeeeea","...abbccccccccccccccccccccccccccccccccccccccccce","..abbbbbbbbbbbebbbbbbbddddedddddddddddeddddddeee","...abbbbbbbbbbbdddddddddddddddddddddddddeeeeeeee","....abbbbdddddddddddddddddddddddddeeeeeeeeeeeeea",".....aaaadeeeedddddddddddddeeeeeeeeeeeeeeeeaaaa.",".........aaaaaaeeeeeeeeeeeeeeeeeeeeeeaaaaaa....."],{"a":"#6b4430","b":"#f4a7b9","c":"#ffffff","d":"#eba3bb","e":"#b97a8c"}]],"abbsk":[[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................aaaaaaaaaaaaaaaaaaaa............","..........aaaaaabbbbbbbbbbbbbbbbbbbbaaaaaa......",".......aaabbbbbbbbccccccccccbbbbbbbbbbbbddaaa...",".....aabbbbbbcccccccceeeeeeeeeebbdddddddddfffaa.","....abbbbbbeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddffffa","....abbbeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefffa",".....aabeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefaa.",".......agadeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefaga...","..........aggggafffffeeeeeeeeeefffffagggga......","................aaaaaggggggggggaaaaa............","................................................","................................................","................................................","................................................","................................................","................................................"],{"a":"#4a3830","b":"#c99b5c","c":"#dfa868","d":"#a06c48","e":"#d9483b","f":"#8a5a36","g":"#6b4430"}],[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","..........aabbaabbaabbaabbaabb..................","....cccccaddeeddeeddeeddeeddeebccccccccccccccccc","...cfgfgfgddeeddeeddeeddeeddeefgfgfgfgfgfgfgfgfg","....cfhhhfeeddeeddeeddeeddeeddhhhfffhhhfffhhhffc","....cfhhhfeeddeeddeeddeeddeeddhhhfffhhhfffhhhffc","....chfffhdhfffdhhffehhhfefhhhfffhhhfffhhhfffhhc",".....cfffhhhfffhhhfffhhhfffhhhfffhhhfffhhhfffhc.",".....chhhfffhhhfffhhhfffhhhfffhhhfffhhhfffhhhfc.",".....chhhfffhhhfffhhhfffhhhfffhhhfffhhhfffhhhfc.","......cffiiifffiiifffiiifffiiifffiiifffiiifffc..",".......cccccccccccccccccccccccccccccccccccccc..."],{"a":"#9f9ca2","b":"#6b4430","c":"#4a3830","d":"#fffdf7","e":"#e8506c","f":"#c99b5c","g":"#dfa868","h":"#a06c48","i":"#8a5a36"}]],"abcld":[[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","..........................aaaa..................","........................aabbbbaa................","...............aaaaaa..abbbbbbbba...............",".............aabbbbbbaabbcccbbbbda.aaaaaa.......","............abbbcccbbbbbcccbbbbddeabbbbbbaa.....","............abbccbbbbdbccbbbbddddbbbcccbbbda....",".......aaaaabbccbbbdddbcbbbbdddddbbccbbbbdda....","......abbbbbbbbbbbddddbbbbddddddbbccbbbddddeaaa.",".....abbccbbbbbbddddddbbbdddddddbbbbbbdddddbbbba","....abbcbbbdbbbddddddebdddddddeebbbbdddddbbccbbb","....abcbbbddddddddddeeeddddddeeebbbddddddbccbbdd","....abbbddddddedddeeeeeaeedeeeeeadddddddebbbbddd","....abbdddddeeeeeeeeeaa.aaeeeeaaadedddeeebbbdddd",".....adddddeeeaaaaaaa.....aaaa...aaeeeeeebddddde","......aedeeeea.....................aaaaaaddddeee",".......aaaaaa............................aaeeeea","...........................................aaaa.","................................................","................................................","................................................","................................................"],{"a":"#7a90c2","b":"#fffdf7","c":"#ffffff","d":"#eef3f2","e":"#cfd6da"}],[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................",".............aaaa......aa......aaaa.............",".....aaaa..aabbbbaa..aabbaa..aabbbbaa..aaaaaa...","...aabbbbaabbcccbbbaabbbbbbaabbdccbbbaabbbbbba..","..abbccbbbebdcbbbeeabcccbbbeabccbbbeeabbccbbbea.","..abccbbeebccbbbeeebbcbbbeeebccbbbeeebbccbbeeefa",".abbbbbeeebbbbeeeeebcbbbeeeebbbbeeeeebcbbbeedefa",".abbbeeeeebbbeeeeefbbbeeeeeebbbeeeeefbbbeeeeeefa","..abeeeeeffeeeeeeffbbeeeeeeffeeeeeeffbbeeeeefffa","..aeeeeeffffeeeffffaeeeeefffafeeeffffaeeeeefffa.","...aaffffaaaaffffaa.afeefffa.aaffffaa.affffffa..",".....aaaa....aaaa....aaffaa....aaaa....aaaaaa..."],{"a":"#7a90c2","b":"#fffdf7","c":"#ffffff","d":"#ffd23f","e":"#eef3f2","f":"#cfd6da"}]],"abroy":[[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................",".................aaaaaaaaaaaaaaaaaa.............","...........aaaaaabbbbbbbbbbbbbbbbbbaaaaaa.......","........aaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaa....","......aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccaa..",".....abbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccdddda.","....abbbbbbbbbbbbbbbbbbbbccccccccccccccccccdddda","....abbbbbbbbbbbbbbbccccccccccccccccccccccddddda",".....abbbbbbbbcccccccccccccccccccccccddddddddda.","......aacccccccccccccccccccccccdddddddddddddaa..","........aaadddddccccccccccdddddddddddddddaaa....","...........aaaaaaddddddddddddddddddaaaaaa.......",".................aaaaaaaaaaaaaaaaaa.............","................................................","................................................","................................................","................................................"],{"a":"#17132e","b":"#c9a6e8","c":"#6a3aa0","d":"#221a42"}],[["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................",".....a........................................a.","....aba......................................aba","...acbda....................................acbd","...abdea....................................abde","....aea......................................aea","....aba......................................ada","....abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaada","....abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbda","....abffffffffffffffffffffffffffffffffffffffffda","....abffffffffffffffffffffffffffffffffffffffffda","....abfffffffffcfffffffffcfffffffffcffffffffffda","....abfffffffffdfffffffffdfffffffffdffffffffffda","....abffffffffffffffffffffffffffffffffffffffffda","....abffffffffffffffffffffffffffffffffffffffffda","....abeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeda"],{"a":"#8a5a36","b":"#ffd23f","c":"#f2d16b","d":"#f2d16b","e":"#dfa868","f":"#6a3aa0"}]]};
+/* Mochi's beds (Sisi, 15 Dec 2026: "verschiedene Betten für sein Lama haben und kaufen können"): the hay nest is free, the
+   others are bought (catalogue chapter "Alpaca", or right in the Nap tray). The one in use is `b` in the alpaca row. */
+const ALP_BED_LIST=[{id:'hay',n:'Hay nest',p:0},{id:'abpil',n:'Pillow bed',p:80},{id:'abbsk',n:'Basket bed',p:150},{id:'abcld',n:'Cloud bed',p:300},{id:'abroy',n:'Royal bed',p:600}];
+const alpBedOwned=id=>id==='hay'||(typeof owns==='function'&&owns(id));
+function alpBedPic(id,layer){const B=ALP_BEDS[id]||ALP_BEDS.hay,c=document.createElement('canvas');c.width=48;c.height=28;const x=c.getContext('2d');
+  (layer==='b'?[B[0]]:layer==='f'?[B[1]]:B).forEach(([rows,pal])=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}})));return c;}
 const ALP_STK={"Ride":[["........................","........................","...aa..............aaa..","..abba............abbba.",".abcdba..........abdcbba",".abddba.........abdcdbba",".abddbbaaaaaaaaabddddbba",".abdddbbbbbbbbbbddddbbba",".abddddddddddddddddbbbba","..abbbbdddddddddbbbbbba.","..abbbbbeeeeeebbbbbbba..",".fggggggebbbbeggggggggf.",".fggggggebbbbeggggggggf.",".fhhhhhhebbbbehhhhhhhhf.",".fhhhhhhheeeehhhhhhhhhf.",".ijjjjjjjjjjjjjjjjjjjji.","..iiiiiiiiiiiiiiiiiiii..","........................","........................","........................","........................","........................","........................","........................"],{"a":"#4a3830","b":"#a06c48","c":"#dfa868","d":"#c99b5c","e":"#5a3420","f":"#6b4430","g":"#d9483b","h":"#c96f6f","i":"#8a5a36","j":"#ffd23f"}],"Nap":[["........................","........................","...................a....",".......aa.........aba...","......acba.......aadaa..",".....accba......abdcdba.","....accca........aadaa..","...acccca.........aba...","..accccca..........a....","..accccca...............","..accccca...............","..acccccca..............","..acccccba..............","..acccccbba.............","..acccccbbbaa.....a.....","..acccccbbbbbaaaaaba....","...accccbbbbbbbbbba.....","....accceeeeeeeeea......",".....acceeeeeeeea.......","......aceeeeeeea........",".......aaaaaaaa.........","........................","........................","........................"],{"a":"#8a5a36","b":"#f2d16b","c":"#f2d16b","d":"#ffd23f","e":"#dfa868"}],"Brush":[["........................","........................","........................",".........aaaaaaaa.......","......aaabbbbccccaaa....",".....accbbbbbccccccca...","....acccbbbbbcccccccca..","....acccccccccccccccca..","...adddddddddddddddddda.","...adddddddddddddddddda.","...adddddddddddddddddda.","...aeeeeeeeeeeeeeeeeeea.","....fgggggggggggggggggf.","....ehehehehehehehehehe.","....ehehehehehehehehehe.","....eieieieieieieieieie.","....eieieieieieieieieie.","....ejejejejejejejejeje.","....ejejejejejejejejeje.",".....e.e.e.e.e.e.e.e.e..","........................","........................","........................","........................"],{"a":"#4a3830","b":"#dfa868","c":"#c99b5c","d":"#a06c48","e":"#8a5a36","f":"#3b2a22","g":"#6b4430","h":"#fffdf7","i":"#f6ead2","j":"#d9c4a3"}],"Pet":[["........................","........................","........................","......aaaa....aaaa......","....aabbbbaaaabbbbaa....","...abbbbbbbbbbbbbbcca...","...abbbdbbbbbbbbcccca...","..abbbdbbbbbbbbcccccca..","..abbbebbbbbbbccccccca..","..abbbbbbbbbccccccccca..","..abbbbbbbbcccccccccca..","...abbbbbbcccccccccfa...","...abbbbccccccccccffa...","....aabccccccccccfaa....","......accccccccffa......","......acccccccfffa......",".......acccccfffa.......","........accffffa........",".........affffa.........","..........affa..........","...........aa...........","........................","........................","........................"],{"a":"#6b4430","b":"#e8506c","c":"#d9483b","d":"#ffffff","e":"#f4a7b9","f":"#c96f6f"}]};
 /* the face on top of the portrait: eyes open / happy (^) / shut, the mouth open while chewing */
 let alpFace={eyes:'',mouth:0};
@@ -19509,7 +19528,7 @@ const alpNow=()=>Date.now()+(window.__alpSkip||0);   /* the tests can move the c
 const alpDay=()=>{const d=new Date(alpNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function alpClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0))),lv=(v,d)=>Math.round(Math.max(1,Math.min(7,+v||d))*100)/100,day=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
   return {v:n(o.v,1e9),n:String(o.n||'').replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12),f:lv(o.f,5),j:lv(o.j,5),r:lv(o.r,6),c:lv(o.c,4),
-    t:n(o.t,4e12)||alpNow(),z:n(o.z,4e12),w:day(o.w),pd:day(o.pd),pn:n(o.pn,999),rb:n(o.rb,4e12)};}
+    t:n(o.t,4e12)||alpNow(),z:n(o.z,4e12),w:day(o.w),pd:day(o.pd),pn:n(o.pn,999),rb:n(o.rb,4e12),b:Object.prototype.hasOwnProperty.call(ALP_BEDS,o.b)?o.b:'hay'};}
 let alpMe=null,alpHost=null,alpHostId='',alpHostAt=0,alpRideAcc=0,alpPatAt=0;
 const alpKey=()=>'garden-alp-'+(myId||'me');
 function alpMine(){
@@ -19540,7 +19559,7 @@ function alpFood(){const b=vgMine().b||{};return VEG.filter(v=>v.k!=='wood'&&v.k
 function alpAct(k,vk){if(visiting)return;const st=alpMine();alpCommit(st);let fx='';
   if(k==='Feed'){const v=vk?VEG.find(q=>q.k===vk&&((vgMine().b||{})[vk]||0)>0):alpFood();if(!v||st.f>=6.99||alpBusy)return;const m=vgMine();m.b[v.k]--;if(!m.b[v.k])delete m.b[v.k];vgSave();
     alpFeedShow(v.k,()=>{const s2=alpMine();alpCommit(s2);s2.f=Math.min(7,s2.f+2);alpFilling=true;const wool=alpWool(s2);alpSave();alpPaint('Feed','',wool);if(wool){try{Sfx.yay(.45);}catch(e){}buzz('win');}});return;}
-  else if(k==='Nap'){if(alpNapping(st))return;alpMode='';alpBrushSet(false);st.z=alpNow()+ALP_NAP;alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;try{Sfx.yawn();}catch(e){}buzz('tap');}
+  else if(k==='Nap'){if(alpNapping(st))return;alpMode='nap';alpBrushSet(false);st.z=alpNow()+ALP_NAP;alp.tx=alp.x;alp.ty=alp.y;alp.moving=false;try{Sfx.yawn();}catch(e){}buzz('tap');}
   else if(k==='Brush'){alpMode='';alpBrushSet(!alpBrushOn);alpPaint();return;}
   else if(k==='Ride'){alpM.classList.remove('show');if(alpNapping(st)){st.z=0;}alpSave();goRide();return;}
   alpFilling=true;const wool=alpWool(st);alpSave();alpPaint(k,fx,wool);
@@ -19588,7 +19607,7 @@ document.body.appendChild(alpM);
 alpM.addEventListener('pointerdown',e=>{if(e.target===alpM)alpM.classList.remove('show');});
 let alpTimer=null,alpPicMood='',alpMode='',alpTrayI=0,alpBgKey='',alpGeo={W:65,H:141,feet:100};
 new MutationObserver(()=>{if(!alpM.classList.contains('show')&&alpTimer){clearInterval(alpTimer);alpTimer=null;}}).observe(alpM,{attributes:true,attributeFilter:['class']});
-function openAlpCard(){alpPicMood='';alpShown={};alpFilling=false;alpMode='';alpTrayI=0;alpBgKey='';alpBrushSet(false);alpM.classList.add('show');alpLayout();alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
+function openAlpCard(){alpPicMood='';alpShown={};alpFilling=false;alpMode=!visiting&&alpNapping(alpHere())?'nap':'';alpTrayI=Math.max(0,ALP_BED_LIST.findIndex(b=>b.id===alpHere().b));alpM.querySelector('.alppic').dataset.bed='-';alpBgKey='';alpBrushSet(false);alpM.classList.add('show');alpLayout();alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
 addEventListener('resize',()=>{if(alpM.classList.contains('show')){alpBgKey='';alpLayout();alpPaint();}});
 /* where things go: the meadow is cut to the screen, Mochi's feet 41 art rows above the bottom (room for tray and stickers) */
 function alpLayout(){const p=alpM.querySelector('.alpp'),w=p.clientWidth||390,h=p.clientHeight||844,W=Math.ceil(w/ALP_PX),H=Math.ceil(h/ALP_PX);
@@ -19625,8 +19644,14 @@ function alpBadge(c,k,n){const x=c.getContext('2d'),fill=19-Math.round(n/7*17);x
 function alpFoods(){const b=vgMine().b||{};return VEG.filter(v=>v.k!=='wood'&&v.k!=='wool'&&(b[v.k]||0)>0).sort((a,b2)=>a.sell-b2.sell);}
 function alpArtCanvas(art,z){const [rows,pal]=art,c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');
   rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';return pxCanvas(c);}
-function alpTray(){const tr=alpM.querySelector('.alptray'),fs=alpFoods(),on=alpMode==='feed'&&!visiting&&fs.length>0;tr.hidden=!on;if(!on)return;
-  alpTrayI=(alpTrayI+fs.length)%fs.length;const v=fs[alpTrayI],it=alpM.querySelector('.alpitem'),n=(vgMine().b||{})[v.k]||0;
+function alpTray(){const tr=alpM.querySelector('.alptray'),it=alpM.querySelector('.alpitem');
+  if(alpMode==='nap'&&!visiting){tr.hidden=false;const L=ALP_BED_LIST;alpTrayI=(alpTrayI+L.length)%L.length;const bd=L[alpTrayI],st=alpMine(),own=alpBedOwned(bd.id),k='bed'+bd.id+own+(st.b===bd.id);
+    if(it.dataset.k!==k){it.dataset.k=k;it.dataset.v=bd.id;it.textContent='';const c=alpBedPic(bd.id);c.style.width=c.width*2+'px';c.style.height=c.height*2+'px';it.append(pxCanvas(c));
+      const b=document.createElement('b');b.className=own?'':'price';b.textContent=own?(st.b===bd.id?'✓':''):String(bd.p);it.append(b);it.classList.toggle('locked',!own);
+      it.setAttribute('aria-label',(own?'Sleep in the ':'Buy the ')+bd.n);}
+    tr.querySelectorAll('.alparr').forEach(a=>{a.style.visibility='';});return;}
+  const fs=alpFoods(),on=alpMode==='feed'&&!visiting&&fs.length>0;tr.hidden=!on;if(!on)return;
+  alpTrayI=(alpTrayI+fs.length)%fs.length;const v=fs[alpTrayI],n=(vgMine().b||{})[v.k]||0;it.classList.remove('locked');
   if(it.dataset.k!==v.k+n){it.dataset.k=v.k+n;it.dataset.v=v.k;it.textContent='';const c=alpArtCanvas(VEG_STK[v.k]||VEG_ART[v.k],3);it.append(c);
     const b=document.createElement('b');b.textContent='×'+n;it.append(b);it.setAttribute('aria-label','Feed '+v.n);}
   tr.querySelectorAll('.alparr').forEach(a=>{a.style.visibility=fs.length>1?'':'hidden';});}
@@ -19635,7 +19660,9 @@ function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const
   alpBgDraw(nap);
   const nm=alpM.querySelector('#alpN');if(!nm.querySelector('input')){nm.textContent=alpName(st);nm.classList.toggle('own',own);}
   const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic'),fk=mood+alpFace.eyes+alpFace.mouth;
-  if(fk!==alpPicMood){alpPicMood=fk;let cv=pic.querySelector('canvas');if(!cv){cv=alpPortrait(mood,alpFace);pic.prepend(cv);}else alpPicDraw(cv,mood,alpFace);}
+  if(fk!==alpPicMood){alpPicMood=fk;let cv=pic.querySelector('.alpmo');if(!cv){cv=alpPortrait(mood,alpFace);cv.className='alpmo';pic.prepend(cv);}else alpPicDraw(cv,mood,alpFace);}
+  const bedOn=nap||alpMode==='nap',bk=bedOn?st.b:'';if(pic.dataset.bed!==bk){pic.dataset.bed=bk;pic.querySelectorAll('.alpbed').forEach(e=>e.remove());
+    if(bedOn){const b=alpBedPic(st.b,'b'),f=alpBedPic(st.b,'f');b.className='alpbed back';f.className='alpbed front';pic.prepend(b);pic.querySelector('.alpmo').after(f);}}
   alpWish(st,own,nap);
   if(fx){pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');}
   if(wool){const st2=vegSticker('wool');st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
@@ -19649,21 +19676,28 @@ function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const
   if(btns.dataset.l!==list.join()){btns.dataset.l=list.join();btns.textContent='';
     list.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='acell';b.dataset.k=w;const word=w==='Ride'?'Play':w;b.setAttribute('aria-label',word);
       const i=document.createElement('img');i.src=alpBtnArt(w).toDataURL();i.alt='';const t=document.createElement('b');t.textContent=word;b.append(i,t);
-      b.onclick=()=>w==='Pet'?alpPat():w==='Feed'?alpFeedMode():alpAct(w);btns.append(b);});}
+      b.onclick=()=>w==='Pet'?alpPat():w==='Feed'?alpFeedMode():w==='Nap'?alpNapMode():alpAct(w);btns.append(b);});}
   btns.hidden=!list.length;
   if(alpMode==='feed'&&(!alpFoods().length||alpLv(st,'f')>=6.99))alpMode='';
-  btns.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.disabled=k==='Feed'?(!alpFood()||alpLv(st,'f')>=6.99):k==='Nap'?nap:k==='Pet'?!alpCanPat():false;
-    b.classList.toggle('on',k==='Feed'?alpMode==='feed':k==='Brush'?alpBrushOn:false);});
+  btns.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.disabled=k==='Feed'?(!alpFood()||alpLv(st,'f')>=6.99):k==='Pet'?!alpCanPat():false;
+    b.classList.toggle('on',k==='Feed'?alpMode==='feed':k==='Brush'?alpBrushOn:k==='Nap'?alpMode==='nap':false);});
   alpTray();}
 function alpFeedMode(){alpBrushSet(false);alpMode=alpMode==='feed'?'':'feed';alpPaint();}
+/* Nap: lies down in its bed, and the tray shows the beds (yours to pick, the others with their price) */
+function alpNapMode(){if(visiting)return;alpBrushSet(false);const st=alpMine();if(!alpNapping(st)){alpMode='nap';alpTrayI=Math.max(0,ALP_BED_LIST.findIndex(b=>b.id===st.b));alpAct('Nap');return;}
+  alpMode=alpMode==='nap'?'':'nap';if(alpMode)alpTrayI=Math.max(0,ALP_BED_LIST.findIndex(b=>b.id===st.b));alpPaint();}
+function alpBedTap(id){const bd=ALP_BED_LIST.find(b=>b.id===id),st=alpMine();if(!bd||visiting)return;
+  if(!alpBedOwned(id)){const w=wallet();if(w.n<bd.p){const it=alpM.querySelector('.alpitem');it.classList.remove('no');void it.offsetWidth;it.classList.add('no');try{Sfx.no?Sfx.no():Sfx.click();}catch(e){}buzz('tap');return;}
+    w.n-=bd.p;w.own.push(id);saveWallet();st.b=id;alpSave();alpPaint('Bed');upWow('NEW BED!',alpBedPic(id),'Mochi loves the '+bd.n.toLowerCase()+'!');return;}
+  if(st.b===id)return;st.b=id;alpSave();try{Sfx.drop?Sfx.drop():Sfx.click();}catch(e){}buzz('tap');alpPaint('Bed');}
 /* the tray: arrows pick, a tap or a drag to Mochi feeds */
 alpM.querySelectorAll('.alparr').forEach(a=>a.addEventListener('click',()=>{alpTrayI+=+a.dataset.d;try{Sfx.tick?Sfx.tick():Sfx.ding(2);}catch(e){}alpTray();}));
 {const it=alpM.querySelector('.alpitem');let d=null;
   it.addEventListener('pointerdown',e=>{if(alpBusy)return;d={x:e.clientX,y:e.clientY,m:0};it.setPointerCapture(e.pointerId);e.preventDefault();});
-  it.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.m=Math.max(d.m,Math.hypot(dx,dy));
+  it.addEventListener('pointermove',e=>{if(!d||alpMode==='nap')return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.m=Math.max(d.m,Math.hypot(dx,dy));
     it.style.transform='translate('+(Math.round(dx/3)*3)+'px,'+(Math.round(dy/3)*3)+'px)';});
   it.addEventListener('pointerup',e=>{if(!d)return;const r=alpM.querySelector('.alptile').getBoundingClientRect(),hit=e.clientX>r.left-30&&e.clientX<r.right&&e.clientY>r.top-30&&e.clientY<r.bottom;
-    const tap=d.m<12;d=null;it.style.transform='';if(tap||hit)alpAct('Feed',it.dataset.v);});
+    const tap=d.m<12;d=null;it.style.transform='';if(alpMode==='nap'){if(tap)alpBedTap(it.dataset.v);return;}if(tap||hit)alpAct('Feed',it.dataset.v);});
   it.addEventListener('pointercancel',()=>{d=null;it.style.transform='';});}
 /* tap the name on your own card to rename it */
 alpM.querySelector('#alpN').addEventListener('click',()=>{if(visiting)return;const nm=alpM.querySelector('#alpN');if(nm.querySelector('input'))return;
@@ -19671,7 +19705,7 @@ alpM.querySelector('#alpN').addEventListener('click',()=>{if(visiting)return;con
   const done=()=>{if(!inp.isConnected)return;const v=inp.value.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);const st=alpMine();
     if(v&&v!==st.n){st.n=v;alpSave();}nm.textContent=alpName(st);};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}if(e.key==='Escape'){inp.value='';done();}});inp.addEventListener('blur',done);});
-window.__alpState=()=>{const st=alpHere();const o={n:alpName(st),nap:alpNapping(st),w:st.w};ALP_NEEDS.forEach(([k])=>o[k]=alpSegs(st,k));return o;};
+window.__alpState=()=>{const st=alpHere();const o={n:alpName(st),nap:alpNapping(st),w:st.w,b:st.b,coins:wallet().n};ALP_NEEDS.forEach(([k])=>o[k]=alpSegs(st,k));return o;};
 window.__alpSet=o=>{const st=alpMine();alpCommit(st);Object.assign(st,o);alpSave();alpPaint();};
 /* ================= making care fun (Sisi, 15 Dec 2026: "das füttern und pflegen spaßiger machen") =================
    Feed: the vegetable floats to its mouth and it chews three bites (crumbs fly), then happy eyes and hearts. Brush: the
@@ -19681,7 +19715,7 @@ window.__alpSet=o=>{const st=alpMine();alpCommit(st);Object.assign(st,o);alpSave
 let alpBusy=false,alpBrushOn=false,alpRub=0,alpRubN=0,alpLast=null,alpBrushIdle=null,alpShown={},alpWant={},alpFilling=false,alpFillT=null,alpPetAt=0;
 const alpTile=()=>alpM.querySelector('.alptile');
 function alpFaceSet(f,ms){alpFace=Object.assign({eyes:'',mouth:0},f);alpPaintFace();if(ms){clearTimeout(alpFaceSet.t);alpFaceSet.t=setTimeout(()=>{alpFace={eyes:'',mouth:0};alpPaintFace();},ms);}}
-function alpPaintFace(){const cv=alpM.querySelector('.alppic canvas');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth;}
+function alpPaintFace(){const cv=alpM.querySelector('.alppic .alpmo');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth;}
 /* little pixel pictures that pop in the tile: heart, crumb, wool tuft, sparkle */
 const ALP_POP={heart:['.rr.rr.','rRrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],tuft:['.ww.','wwww','wwwd','.dd.'],crumb:['oo','oO'],spark:['..y..','..y..','yyyyy','..y..','..y..']};
 const ALP_POPC={r:'#e8506c',R:'#f4a7b9',w:'#fffdf7',d:'#d9c4a3',o:'#f2a03a',O:'#cf7652',y:'#ffd23f'};
@@ -19737,6 +19771,7 @@ function alpWish(st,own,nap){const tile=alpTile();let w=tile.querySelector('.alp
   const t=document.createElement('canvas');t.width=c.width;t.height=c.height+2;const x=t.getContext('2d');x.drawImage(c,0,0);x.fillStyle='#2a2430';x.fillRect(5,c.height-1,3,2);x.fillRect(6,c.height+1,1,1);x.fillStyle='#fffdf7';x.fillRect(6,c.height-1,1,1);
   t.className='alpwish';t.dataset.k=lo;t.style.width=t.width*ALP_PX+'px';t.style.height=t.height*ALP_PX+'px';tile.append(t);}
 /* tests: hold the alpaca still and get its body on screen; fill the crate; is someone riding */
+window.__upWowClose=()=>upWowClose();
 window.__alpSpot=()=>{alp.next=alpNow()+1e9;alp.tx=alp.x;alp.ty=alp.y;alp.hx=alp.x;alp.hy=alp.y;return window.__garden(alp.x,alp.y-12);};
 window.__alpCrate=o=>{const m=vgMine();m.b=Object.assign({},o);vgSave();alpPaint();return m.b;};
 window.__alpRiding=()=>riding;
@@ -24549,7 +24584,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797331544"></script>
+<script src="config.js?v=1797331883"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24717,7 +24752,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 11:45';
+  const BUILD = '15.12. 11:51';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25310,7 +25345,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const alpDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))), lv = v => Math.round(Math.max(1, Math.min(7, +v || 7)) * 100) / 100;
     return { v: n(o.v, 1e9), n: String(o.n || '').replace(/[^A-Za-z0-9 '\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12), f: lv(o.f), j: lv(o.j), r: lv(o.r), c: lv(o.c),
-      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12) };
+      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12), b: ['hay', 'abpil', 'abbsk', 'abcld', 'abroy'].includes(o.b) ? o.b : 'hay' };
   };
   window.__alp = {
     async load(id) {
@@ -25701,7 +25736,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:45';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:51';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
