@@ -345,8 +345,9 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
 /* two books (Sisi, 15 Dec 2026: "getrennte Kataloge für Garten & Haus"): the garden one opens outside, the home one
    in the cottage; two tabs above the book switch between them */
-const CAT_BOOKS={garden:{t:'Garden Catalogue',g:['Garden','Pond','Alpaca'],cov:['bench','gnome']},
-  home:{t:'Home Catalogue',g:['Cottage','Outfit'],cov:['sofa','lamp']}};
+const CAT_BOOKS={garden:{t:'Garden Catalogue',tab:'Garden',g:['Garden','Pond','Alpaca'],cov:['bench','gnome'],bg:'#b8e0a8',ln:'#6f9f4a',sh:'#82b05a',rb:'#f4a7b9',rd:'#e8506c',re:'#eba3bb'},
+  home:{t:'Home Catalogue',tab:'Home',g:['Cottage'],cov:['sofa','lamp'],bg:'#e9b9a9',ln:'#b97a8c',sh:'#c96f6f',rb:'#b8e0a8',rd:'#6f9f4a',re:'#8fd17c',floor:1},
+  outfit:{t:'Outfit Catalogue',tab:'Outfit',g:['Outfit'],cov:['straw','crown'],bg:'#c9a6e8',ln:'#8fa0d6',sh:'#8fa0d6',rb:'#fffdf7',rd:'#c9a6e8',re:'#eef3f2',floor:1}};   /* Sisi 15 Dec 2026: "Outfit bitte separater Katalog" */
 let catKind='garden';
 const catGrps=()=>CAT_BOOKS[catKind].g;
 const CAT_GRPS=[].concat(CAT_BOOKS.garden.g,CAT_BOOKS.home.g);
@@ -367,9 +368,8 @@ function catSticker(pv){
   const src=pv._src||pv,w=src.width,h=src.height,P=2,c=document.createElement('canvas');c.width=w+P*2+1;c.height=h+P*2+1;const x=c.getContext('2d');
   const a=src.getContext('2d').getImageData(0,0,w,h).data,on=new Uint8Array((w+P*2+1)*(h+P*2+1)),W=w+P*2+1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(a[(j*w+i)*4+3]>120)on[(j+P)*W+i+P]=1;
-  const grow=m=>{const o=m.slice();for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const u=i+dx,v=j+dy;if(u>=0&&v>=0&&u<W&&v<c.height)o[v*W+u]=1;}return o;};
-  const white=grow(on),rim=grow(white),put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
-  put(rim,'#dab78c',1);put(rim,'#d9c4a3',0);put(white,'#fffdf7',0);
+  const put=(m,col,d)=>{x.fillStyle=col;for(let j=0;j<c.height;j++)for(let i=0;i<W;i++)if(m[j*W+i])x.fillRect(i+d,j+d,1,1);};
+  put(on,'#eef3f2',1);   /* Sisi 15 Dec 2026: no thick beige rim, the thing stands free with a faint shadow */
   const im=src.getContext('2d').getImageData(0,0,w,h);for(let k=3;k<im.data.length;k+=4)if(im.data[k]<=120)im.data[k]=0;   /* soft floor shadows stay off the sticker */
   const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(im,0,0);x.drawImage(tmp,P,P);
   const o=pxCanvas(c);o.className='cart-pic';o.style.setProperty('--sw',c.width);o.style.setProperty('--sh',c.height);return o;
@@ -406,9 +406,9 @@ function catPageArt(cover,grp){
   const stitch=(col,m)=>{for(let i=m;i<AW-m;i++)if(i%3!==2){P(i,m,1,1,col);P(i,AH-1-m,1,1,col);}for(let j=m;j<AH-m;j++)if(j%3!==2){P(m,j,1,1,col);P(AW-1-m,j,1,1,col);}};
   const flower=(i,j,pt,mid)=>{P(i,j-1,1,1,pt);P(i-1,j,1,1,pt);P(i+1,j,1,1,pt);P(i,j+1,1,1,pt);P(i,j,1,1,mid);};
   const leaf=(i,j,d)=>{P(i,j,2,1,'#6f9f4a');P(i+(d>0?1:0),j-1,1,1,'#8fd17c');};
-  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0+h,w-2,1,catKind==='home'?'#c96f6f':'#82b05a');};
+  const card=(i0,j0,w,h,fill,line)=>{P(i0+1,j0,w-2,h,fill);P(i0,j0+1,w,h-2,fill);P(i0+1,j0+h,w-2,1,CAT_BOOKS[catKind].sh);};
   if(cover){
-    const hm=catKind==='home',BG=hm?'#e9b9a9':'#b8e0a8',LN=hm?'#b97a8c':'#6f9f4a',SH=hm?'#c96f6f':'#82b05a',RB=hm?'#b8e0a8':'#f4a7b9',RD=hm?'#6f9f4a':'#e8506c',RE=hm?'#8fd17c':'#eba3bb';
+    const bk=CAT_BOOKS[catKind],hm=!!bk.floor,BG=bk.bg,LN=bk.ln,SH=bk.sh,RB=bk.rb,RD=bk.rd,RE=bk.re;
     P(0,0,AW,AH,BG);
     stitch('#fffdf7',2);
     const ty=Math.round((26+(sm?240:360)*.06-10)/U),th=Math.round(50/U);
@@ -440,11 +440,11 @@ function renderShop(){
   const w=wallet();
   document.getElementById('shopN').textContent=w.n;
   const box=document.getElementById('shopList');box.innerHTML='';
-  const tabs=document.getElementById('catTabs');if(tabs){tabs.textContent='';Object.keys(CAT_BOOKS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cattab'+(k===catKind?' on':'');b.dataset.k=k;b.textContent=k==='home'?'Home':'Garden';b.setAttribute('aria-pressed',k===catKind?'true':'false');b.onclick=()=>{if(catKind===k)return;catKind=k;catAt=0;renderShop();try{Sfx.click();}catch(e){}};tabs.appendChild(b);});}
+  const tabs=document.getElementById('catTabs');if(tabs){tabs.textContent='';Object.keys(CAT_BOOKS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='cattab'+(k===catKind?' on':'');b.dataset.k=k;b.textContent=CAT_BOOKS[k].tab;if(k===catKind)b.style.background=CAT_BOOKS[k].bg;b.setAttribute('aria-pressed',k===catKind?'true':'false');b.onclick=()=>{if(catKind===k)return;catKind=k;catAt=0;renderShop();try{Sfx.click();}catch(e){}};tabs.appendChild(b);});}
   catPages=catBuild();
   const book=document.createElement('div');book.className='cbook';box.appendChild(book);
   catPages.forEach((pg,i)=>{
-    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.cover)p.style.backgroundColor=catKind==='home'?'#e9b9a9':'#b8e0a8';if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
+    const p=document.createElement('div');p.className='cpg'+(i%2?' rt':' lf')+(pg.cover?' cov':'');p.dataset.i=i;p.style.backgroundImage=catPageArt(!!pg.cover,pg.grp);if(pg.cover)p.style.backgroundColor=CAT_BOOKS[catKind].bg;if(pg.grp)p.style.setProperty('--cc',CAT_COL[pg.grp]||'#e9b9a9');
     const head=document.createElement('div');head.className='chead';
     const pan=document.createElement('div');pan.className='cpan';pan.style.setProperty('--q',catQ(pg)+'px');
     if(pg.cover){

@@ -7,6 +7,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026 18:15, café round edges and pictures
 - Built: round pink/mint frames with cup and cake beside the name (Sisi picked A of round/arch/none); rounded wainscot panels, chalkboard, counter panels and Serve boxes (`cfRR`); "Café Puck" at the same height as the garden title, scrolls with the room.
+## 15 Dec 2026, evening: catalogue and crate (thread furniture catalogue)
+- Built: stickers without rim (catalogue, crate, seed catalogue), white coin chip; Outfit is its own third catalogue (lilac); a tap in the crate sells one, "Sell everything" stays.
+- Decisions: Sisi chose "ganz ohne Rand"; "Outfit bitte separater Katalog"; "nicht automatisch alles von einer Sorte verkaufen".
+## 15 Dec 2026, 18:15: Lichtpunkte auf der Farm weg (live, Sisi: "Die Lichter Punkte da raus")
+- Die drei runden Lichtkugeln nachts auf der Farm waren der Schein der entfernten Laternen, gezeichnet in `07-world.js`; jetzt raus.
 
 ## 15 Dec 2026, 18:10: nach links wischen ins Café (live)
 - Sisi: "vom Garten andere Richtung -> Café". Finger nach links im Garten -> Café, im Café nach rechts -> Garten (`sideSwipe` in 10-travel.js). Journey "swipe glide" prüft alle vier Richtungen.
