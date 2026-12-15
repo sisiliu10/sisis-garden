@@ -96,7 +96,7 @@ setInterval(lvGestTick,50);
 
 /* ---------- the level star, top left (Sisi, 15 Dec 2026: "more visible"): a gold star with the number in it ---------- */
 /* Sisi, 15 Dec 2026: "sieht komisch aus", "alles minimalistischer": a plain round star, one calm colour, ink edge */
-const LV_BIG=[".....................", "..........Y..........", ".........YYY.........", ".........YYY.........", "........YYYYY........", "........YYYYY........", ".......YYYYYYY.......", "..YYYYYYYYYYYYYYYYY..", ".YYYYYYYYYYYYYYYYYYY.", "..YYYYYYYYYYYYYYYYY..", "...YYYYYYYYYYYYYYY...", "....YYYYYYYYYYYYY....", ".....YYYYYYYYYYY.....", ".....YYYYYYYYYYY.....", ".....YYYYYYYYYYY.....", ".....YYYYYYYYYYY.....", ".....YYYYYYYYYYY.....", ".....YYYY...YYYY.....", "....YYY.......YYY....", "....Y...........Y....", "....................."];
+const LV_BIG=[".................", "........Y........", ".......YYY.......", ".......YYY.......", "......YYYYY......", ".....YYYYYYY.....", ".YYYYYYYYYYYYYYY.", ".YYYYYYYYYYYYYYY.", "..YYYYYYYYYYYYY..", "...YYYYYYYYYYY...", "....YYYYYYYYY....", "....YYYYYYYYY....", "....YYYYYYYYY....", "....YYYYYYYYY....", "....YYY...YYY....", ".................", "................."];   /* 17 x 17, the size of the HUD stickers (Sisi: "noch simpler und besser aligned") */
 const LV_DIG={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
 function lvStarPaint(c,l){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const on=(i,j)=>LV_BIG[j]&&LV_BIG[j][i]==='Y';
   for(let j=0;j<LV_BIG.length;j++)for(let i=0;i<LV_BIG[j].length;i++){if(on(i,j)){x.fillStyle='#f2d16b';x.fillRect(i,j,1,1);}

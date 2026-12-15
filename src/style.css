@@ -2187,3 +2187,9 @@ body.binOn #prompt{visibility:hidden}
 #lvl .lvn{display:none}
 #lvl .lvb{width:44px;height:6px;box-shadow:0 0 0 2px #2a2430}
 #lvl .lvb i{box-shadow:none}
+/* simpler and aligned (Sisi, 15 Dec 2026): only the star with the number, centred on the row of stickers top right */
+#lvl.lvlp{top:8px;left:8px}
+#lvl .lvc{display:none}
+#lvl .lvsw,#lvl .lvstar{width:34px;height:34px}
+#lvl .lvsn{top:11px;font-size:12px;line-height:12px}
+@media (min-width:561px){#lvl.lvlp{top:13px;left:12px}.hud.l{left:54px;top:20px}}
