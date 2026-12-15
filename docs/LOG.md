@@ -7,6 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 15 Dec 2026, 11:40: Lama-Karte, Sticker und Porträt neu gezeichnet (live)
 - Sisi: "Sticker sehen amateur aus", "Porträt ugly". Neues Werkzeug `tools/alp_stickers.py` (wie die Saat-Sticker: schattierte Formen, Licht oben links, Kontur im dunkelsten Ton): Sattel, Mond, Bürste, Herz; Feed ist die Karotte aus dem Saatkatalog. Ausgeschnitten mit weißem Rand über `vegStickerOf` (aus `vegSticker` herausgelöst). Porträt: runder Kopf, Wollschopf, großes Auge, Bäckchen, Wollwolke als Körper. Gesperrte Sticker halb durchsichtig statt grau.
+
 ## 15 Dec 2026, 11:30: Tannenrand weg (live, Sisi: "tannen weg")
 - Die verschneiten Tannen am rechten Gartenrand sind raus (`WD_EDGE=[]` in `03-forest.js`). Farm und Garten haben jetzt keine Randbäume mehr.
 
