@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:55: alles im Garten ziehbar, Pool-Eis nach Wetter (live)
+- Sisi: "alles movable auch Vogelscheuche auch Wippe" und "pool ist vereist obwohl es draußen nicht vereist ist".
+- `BIG_FIX` in 10-coins.js: Wippe, Pool (+Deck, jetzt in drawPool statt im Hintergrund), Rutsche, Briefkasten, Kompost, Level-Deko, Kiste, Beerenbusch, Katalogständer, Grill, Eimer: kurz halten (380 ms), dann ziehen; kein Store-Box; nicht auf Hecke oder Weg zum Steg. Offsets wie die großen Sachen in `bg`. Journey "fixed drag".
+- `iceOn()` in 02-draw.js: Pool und Brunnen frieren nur im Winter UND bei echter Temperatur <= 0 °C (Open-Meteo); Wetter unbekannt = offenes Wasser.
+- Fest bleiben: Springbrunnen (Mitte), Teich/Steg, Wäscheleine.
+
 ## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
 - Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
 - Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
