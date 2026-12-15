@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, Lama-Sticker neu gepixelt
+- Sisi: Karotte "vergammelt", Play-Herz ohne Sinn, Brush wie eine Wolke. Die vier Aktionssticker sind jetzt Hand-Pixelkarten (`ALP_HUDA`/`ALP_HUDC`): frische Karotte, rosa Ball fuer Play, gelber Mond mit Stern, Paddelbuerste mit Borsten und Holzgriff. Pet bleibt ein Herz.
+
 ## 15 Dec 2026 ~16:10, Grill nur Fisch; Bürste neu
 - Sisi: Boar ham im Grill "macht kein Sinn", gewählt: "Grill nur Fisch". `openGrill` zeigt kein Fleisch mehr (`grillMeat` bleibt ungenutzt), Fleisch bleibt im Waldbeutel; Hinweis jetzt "Catch a fish first". Journey "forest" prüft: kein Fleisch am Grill.
 - Sisi: "Die Bürste sieht nicht aus nach Bürste". Brush-Sticker jetzt von der Seite: Holzrücken mit rosa Streifen, Stiel, weiße Borsten (auch die Bürste, mit der man reibt).
