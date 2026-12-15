@@ -170,14 +170,19 @@ const ALP_ICON={f:['.......g.g.','......gGg..','.....ooGg..','....oOOo...','...o
 const ALP_ICOL={g:'#3c8a3a',G:'#8fd17c',o:'#cf7652',O:'#f2a03a',r:'#d9483b',R:'#f4a7b9',y:'#dfa868',w:'#fffdf7',W:'#ffffff',d:'#cfd6da'};
 /* a need: its picture on a round paper badge and, under it, a bar that empties as the need runs low (Sisi, 15 Dec 2026:
    "ersichtlicher dass das eine Energieanzeige ist, die leer gehen kann"); pink and blinking when nearly empty */
-function alpBadge(c,k,n){const x=c.getContext('2d'),P=(i,y,col)=>{x.fillStyle=col;x.fillRect(i,y,1,1);};x.clearRect(0,0,20,27);
-  for(let y=0;y<20;y++)for(let i=0;i<20;i++){const d=Math.hypot(i+.5-10,y+.5-10);if(d>10)continue;P(i,y,d>8.8?'#2a2430':'#fffdf7');}
-  const ic=ALP_ICON[k],iw=Math.max(...ic.map(r=>r.replace(/\.+$/,'').length)),ix=Math.floor((20-iw)/2),oy=Math.floor((20-ic.length)/2);
-  ic.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ALP_ICOL[ch])P(i+ix,j+oy,ALP_ICOL[ch]);}));
-  if(k==='c')ic.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')return;if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>'wWd'.includes((ic[j+b]||'')[i+a]||'.')))P(i+ix,j+oy,'#9f9ca2');}));
-  x.fillStyle='#2a2430';x.fillRect(1,21,18,6);x.fillStyle='#fffdf7';x.fillRect(2,22,16,4);
-  const w=Math.round(Math.min(7,n)/7*14);x.fillStyle='#cfd6da';x.fillRect(3,23,14,2);if(w){x.fillStyle=alpBarCol(n);x.fillRect(3,23,w,2);}
+/* a round badge that fills like a jar (Sisi, 15 Dec 2026: chose it over bars; "muss nicht sooo pixelig sein, lieber bessere
+   Bedienung"): drawn smooth at 3x (a real circle, the level a soft pale fill from the bottom), only the icon stays pixel art;
+   tapping it starts the care that fills it */
+const alpJarCol=n=>n<=2?'#f4a7b9':n<=4?'#fff1a8':'#cdeec0',ALP_BZ=180;
+function alpBadge(c,k,n){const x=c.getContext('2d'),Z=ALP_BZ,r=Z/2;x.clearRect(0,0,Z,Z);x.imageSmoothingEnabled=false;
+  x.save();x.beginPath();x.arc(r,r,r-6,0,Math.PI*2);x.fillStyle='#fffdf7';x.fill();x.clip();
+  const lv=Math.min(7,n)/7;x.fillStyle=alpJarCol(n);x.fillRect(0,Z-6-(Z-12)*lv,Z,Z);x.restore();
+  x.beginPath();x.arc(r,r,r-6,0,Math.PI*2);x.lineWidth=8;x.strokeStyle='#2a2430';x.stroke();
+  const ic=ALP_ICON[k],iw=Math.max(...ic.map(q=>q.replace(/\.+$/,'').length)),u=9,ix=Math.round(r-iw*u/2),oy=Math.round(r-ic.length*u/2),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(ix+i*u,oy+j*u,u,u);};
+  ic.forEach((q,j)=>[...q].forEach((ch,i)=>{if(ALP_ICOL[ch])P(i,j,ALP_ICOL[ch]);}));
+  if(k==='c')ic.forEach((q,j)=>[...q].forEach((ch,i)=>{if(ch!=='.')return;if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>'wWd'.includes((ic[j+b]||'')[i+a]||'.')))P(i,j,'#9f9ca2');}));
   c.classList.toggle('low',n<=2);}
+function alpNeedTap(k){if(visiting||alpBusy)return;buzz('tap');if(k==='f')alpFeedMode();else if(k==='j')alpAct('Ride');else if(k==='r')alpNapMode();else alpAct('Brush');}
 /* the vegetables in your crate, cheapest first (wood and wool aren't food) */
 function alpFoods(){const b=vgMine().b||{};return VEG.filter(v=>v.k!=='wood'&&v.k!=='wool'&&(b[v.k]||0)>0).sort((a,b2)=>a.sell-b2.sell);}
 function alpArtCanvas(art,z){const [rows,pal]=art,c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');
@@ -204,7 +209,7 @@ function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const
   alpWish(st,own,nap);
   if(fx){pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');}
   if(wool){const st2=vegSticker('wool');st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
-  const nd=alpM.querySelector('.alpneeds');if(!nd.children.length)ALP_NEEDS.forEach(([k,w])=>{const c=document.createElement('canvas');c.width=20;c.height=27;c.className='alpneed';c.dataset.k=k;
+  const nd=alpM.querySelector('.alpneeds');if(!nd.children.length)ALP_NEEDS.forEach(([k,w])=>{const c=document.createElement('canvas');c.width=c.height=ALP_BZ;c.className='alpneed';c.dataset.k=k;c.addEventListener('click',()=>alpNeedTap(k));
     c.setAttribute('role','meter');c.setAttribute('aria-label',w);c.setAttribute('aria-valuemin','1');c.setAttribute('aria-valuemax','7');nd.append(c);});
   nd.querySelectorAll('.alpneed').forEach(c=>{const k=c.dataset.k,n=alpSegs(st,k)+(fx==='Pet'&&k==='j'&&visiting?1:0),v=Math.min(7,n);c.setAttribute('aria-valuenow',String(v));
     alpWant[k]=v;if(!(k in alpShown)||v<alpShown[k]||!alpFilling)alpShown[k]=alpFilling&&k in alpShown?Math.min(alpShown[k],v):v;

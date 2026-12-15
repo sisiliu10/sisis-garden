@@ -2086,7 +2086,7 @@ button.bnup .bnlvw{margin-right:6px}
 #alpN.own{cursor:pointer}
 .alpin{width:170px;font-family:Silkscreen,monospace;font-size:20px;line-height:26px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
 .alpneeds{position:absolute;left:0;right:0;margin:0 auto;width:min(100%,340px);top:calc(64px + env(safe-area-inset-top));display:flex;justify-content:space-evenly;z-index:2}
-.alpneed{width:60px;height:81px;image-rendering:pixelated}
+.alpneed{width:60px;height:60px;image-rendering:auto;cursor:pointer}
 .alpneed.low{animation:alplow 1s steps(1,end) infinite}
 @keyframes alplow{0%{transform:none}50%{transform:translateY(-3px)}}
 .alpneed.new{animation:alpnew .6s steps(1,end) 2}

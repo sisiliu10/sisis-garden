@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026 ~14:20, Mochi's need badges fill like jars (alpaca thread)
+- Sisi didn't like the bars and chose the "jar" from three variants. Then she said "muss nicht sooo pixelig sein überall, lieber bessere Bedienung". Now each badge is a smooth circle drawn at 3x, filling from the bottom in pale green, yellow or pink. Only the icon stays pixel art. Tapping a badge starts its care: Food opens the feed tray, Fun plays, Rest naps, Fluff brushes.
+- Assumption: the "less pixelated" wish covers the alpaca screen's UI, not the game art. Ask before smoothing other places.
+
 ## 15 Dec 2026 ~13:55, Mochi's screen clearer (alpaca thread)
 - Built: each need badge has a small bar under it that empties (pink when low, it bobs), so it reads as a level. The action stickers are now simple 16 px HUD stickers (carrot, ball, moon with z, brush). The brush rests by the back and sways until you rub, then follows the finger and tips with each stroke. Tufts fly from under the bristles, and hearts and crumbs sit at the head and mouth of the new art. Brushing a napping Mochi wakes it, and the wish bubble hides while you brush.
 - The sleeping "z" has no box any more (Sisi: "sieht komisch aus"): three small z's rise one after another, white on the screen's night sky and ink in the garden (`alpZs`).
