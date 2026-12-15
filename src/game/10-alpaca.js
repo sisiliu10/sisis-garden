@@ -12,36 +12,13 @@ function alpStk(w,h,draw){const c=document.createElement('canvas');c.width=w+2;c
   const d=x.getImageData(0,0,c.width,c.height).data,on=(i,j)=>i>=0&&j>=0&&i<c.width&&j<c.height&&d[(j*c.width+i)*4+3]>0;
   x.fillStyle='#2a2430';for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))x.fillRect(i,j,1,1);
   return c;}
-/* the portrait, seen from the front: 44 x 50 art pixels, light from the top left. mood: 'ok', 'sleepy' */
-function alpPortrait(mood){const C='#f4ecdc',L='#fffaf0',D='#d8ccb2',DD='#b5aa93',H='#6b5a46',O='#2a2430',K='#e9a0a8';
-  return alpStk(44,50,P=>{
-    /* thin legs with woolly tops, dark little hooves */
-    [[11,0],[17,0],[25,0],[31,0]].forEach(([x])=>{P(x,40,3,8,D);P(x+2,40,1,8,DD);P(x,48,3,2,H);});
-    /* body: a wide woolly cloud, bumps along the top and bottom */
-    P(8,31,28,10,C);P(6,33,2,7,C);P(36,33,2,7,C);P(5,35,1,3,C);P(38,35,1,3,C);
-    [[9,30,6],[16,29,5],[28,30,6]].forEach(([x,y,w])=>P(x,y,w,1,C));P(10,29,3,1,C);P(30,29,3,1,C);
-    [[8,41,5],[15,41,4],[25,41,4],[31,41,5]].forEach(([x,y,w])=>P(x,y,w,1,C));
-    P(9,31,5,2,L);P(7,34,1,3,L);P(10,30,3,1,L);
-    P(35,34,2,6,D);P(30,40,6,1,D);P(37,35,1,4,D);P(9,40,4,1,D);
-    /* the saddle cloth, red with a gold edge and little tassels */
-    P(13,30,18,7,'#e8506c');P(14,29,16,1,'#e8506c');P(13,37,18,1,'#f2c94c');P(15,31,5,1,'#f4a7b9');P(27,32,3,5,'#c96f6f');
-    [14,18,22,26,30].forEach(x=>P(x,38,1,2,'#f2c94c'));P(20,32,4,3,'#f2c94c');P(21,33,2,1,'#e8506c');
-    /* neck, fluffy at the sides */
-    P(16,22,12,9,C);P(15,24,1,2,C);P(15,27,1,2,C);P(28,24,1,2,C);P(28,27,1,2,C);P(17,23,3,6,L);P(25,23,3,7,D);
-    /* ears, leaning out */
-    P(11,7,3,3,C);P(12,10,3,3,C);P(10,5,2,2,C);P(12,8,1,3,K);P(13,11,1,1,K);
-    P(30,7,3,3,C);P(29,10,3,3,C);P(32,5,2,2,C);P(31,8,1,3,K);P(30,11,1,1,K);
-    /* head */
-    P(15,10,14,14,C);P(14,12,1,10,C);P(29,12,1,10,C);P(16,24,12,1,C);P(27,14,2,9,D);P(17,24,10,1,D);
-    /* the topknot: a puff of wool over the forehead */
-    P(16,4,12,7,L);P(14,6,2,5,L);P(28,6,2,5,L);P(18,3,3,1,L);P(23,3,3,1,L);P(15,11,14,1,C);
-    P(17,5,3,2,'#ffffff');P(26,8,3,3,C);P(15,10,2,1,C);P(22,9,3,2,C);
-    /* eyes */
-    if(mood==='sleepy'){P(17,16,3,1,O);P(24,16,3,1,O);P(17,15,1,1,O);P(26,15,1,1,O);}
-    else{P(17,14,3,4,O);P(24,14,3,4,O);P(17,14,1,1,'#ffffff');P(24,14,1,1,'#ffffff');P(16,14,1,1,O);P(27,14,1,1,O);}
-    /* muzzle, nose, a small smile, rosy cheeks */
-    P(18,19,8,5,L);P(19,24,6,1,L);P(21,20,2,1,O);P(20,22,1,1,H);P(23,22,1,1,H);P(21,23,2,1,H);
-    P(15,19,2,1,K);P(27,19,2,1,K);});}
+/* the portrait (Sisi, 15 Dec 2026: "Nicht gut designed", "alpaca redesigning"): a bust like a character portrait, 40 x 40 art
+   pixels: tall ears, a cloud of wool on top, big eyes, a little smile, a knitted red scarf. Sleepy: the eyes shut. */
+const ALP_BUST=['.........k.....................k........','........kCk...................kCk.......','.......kCCk.......kkkk........kCCk......','.......kCCk.....kkWWWWkk......kCCk......','......kCCCk..kkkWWWWWWWWkkk...kCCCk.....','.......kCPCkkWWkWWWWWWWWkWWkkkCPCk......','.......kCPCWWWWWWWWWWWWWWWWWWkCPCk......','.......kCPWWWWWWWWWWWWWWWWWWWWCPCk......','.......kCPWWWWWWWWWWWWWWWWWWWWCPCk......','.......kCCWWWWWWWWWWWWWWWWWWWWCCCk......','.......kCWWWWWWWWWWWWWWWWWWWWWWCCk......','.......kWWWWWWWWWWWWWWWWWWWWWWWWCk......','.......kWWWWWWWWWWWWWWWWWWWWWWWWk.......','........kWWWWCCWWWWCCWWWWCCWWWWk........','.........kWWCCCCCCCCCCCCCCCCWWk.........','..........kCCCCCCCCCCCCCCCCCDk..........','..........kCCCwkkCCCCCCwkkCCCk..........','.........kCCCCkkkCCCCCCkkkCCCDk.........','.........kCCCCkkkCCCCCCkkkCCCDk.........','.........kCCCCkkeCCCCCCkkeCCCDk.........','.........kCCCCCCCCCCCCCCCCCCCDk.........','.........kCPPCCCWWWWWWWWCCCPPDk.........','..........kCCCCWWWWNNWWWWCCCDk..........','..........kCCCCWWWWWWWWWWCCDDk..........','..........kCCCWWWWNWWNWWWWDDDk..........','...........kCCCWWWWNNWWWWDDDk...........','............kDCWWWWWWWWWWDDk............','.............kCDWWWWWWWWDCk.............','.............kCCCDDDDDDCCCk.............','.............kRRRRRRRRRRRRk.............','.............kRRRRRRRRRRRRk.............','.............kppppppppppppk.............','.............kRRRRRRRRRRRRk.............','.......kkkkkkkrrrrrrrrrRRRrkkkkkk.......','......kCCCCCCCCCCCCCCCCRRRrDDDDDDk......','.....kCCCCCCCCCCCCCCCCCRRRrDDDDDDDk.....','....kCCCCCCCCCCCCCCCCCCppppCCDDDDDDk....','....kCCCCCCCCCCCCCCCCCCRRRrCCCDDDDDk....','....kCCCCCCCCCCCCCCCCCCRRRrCCCCDDDDk....','....kCCCCCCCCCCCCCCCCCCRRRrCCCCDDDDk....'];
+const ALP_BUST_SLEEPY={16:'..........kCCCCCCCCCCCCCCCCCCk..........',17:'.........kCCCCCCCCCCCCCCCCCCCDk.........',19:'.........kCCCCCCCCCCCCCCCCCCCDk.........'};
+const ALP_BUST_PAL={k:'#2a2430',C:'#f6ead2',W:'#fffdf7',D:'#d9c4a3',P:'#f4a7b9',p:'#f4a7b9',N:'#6b4430',w:'#ffffff',e:'#5a5560',R:'#e8506c',r:'#c96f6f'};
+function alpPortrait(mood){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');
+  ALP_BUST.forEach((row,j)=>{const r=mood==='sleepy'&&ALP_BUST_SLEEPY[j]||row;[...r].forEach((ch,i)=>{const col=ALP_BUST_PAL[ch];if(col){x.fillStyle=col;x.fillRect(i,j,1,1);}});});return c;}
 const ALP_ART={
   Feed:P=>{   /* a carrot from your own beds */
     P(6,5,5,3,'#e8873a');P(6,8,4,3,'#e8873a');P(7,11,3,2,'#e8873a');P(7,13,2,1,'#e8873a');P(8,14,1,1,'#e8873a');
@@ -135,9 +112,9 @@ function alpBubble(x,y,t,k){const art=ALP_BUB[k],bx=x+alp.dir*8-5,by=y-(k==='z'?
   R(bx-1,by,13,10,'#2a2430');R(bx,by-1,11,12,'#2a2430');R(bx,by,11,10,'#fffdf7');R(bx+4,by+10,3,2,'#2a2430');R(bx+5,by+10,1,1,'#fffdf7');R(bx+5,by+12,1,1,'#2a2430');
   art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_BCOL[ch])R(bx+2+i,by+2+j+(art.length<6?1:0),1,1,ALP_BCOL[ch]);}));}
 const alpM=document.createElement('div');alpM.className='modal';alpM.id='alpM';
-alpM.innerHTML='<div class="alpp"><button class="alpx" type="button" aria-label="Close">×</button><div class="alptile"><div class="alppic"></div><b id="alpN"></b></div><div class="alpbars"></div><div class="alpbtns"></div></div>';
+alpM.innerHTML='<div class="alpp"><div class="alptop"><div class="alpwho"><div class="alptile"><div class="alppic"></div></div><b id="alpN"></b></div><div class="alpbars"></div></div><div class="alpbtns"></div></div>';
 document.body.appendChild(alpM);
-alpM.addEventListener('pointerdown',e=>{if(e.target===alpM||e.target.closest('.alpx'))alpM.classList.remove('show');});
+alpM.addEventListener('pointerdown',e=>{if(e.target===alpM)alpM.classList.remove('show');});
 let alpTimer=null,alpPicMood='';
 new MutationObserver(()=>{if(!alpM.classList.contains('show')&&alpTimer){clearInterval(alpTimer);alpTimer=null;}}).observe(alpM,{attributes:true,attributeFilter:['class']});
 function openAlpCard(){alpPicMood='';alpM.classList.add('show');alpPaint();alpPats(true);if(!alpTimer)alpTimer=setInterval(()=>alpPaint(),1000);}
@@ -145,7 +122,7 @@ function openAlpCard(){alpPicMood='';alpM.classList.add('show');alpPaint();alpPa
 function alpPaint(fx,food,wool){if(!alpM.classList.contains('show'))return;const st=alpHere(),own=!visiting,nap=alpNapping(st);
   const nm=alpM.querySelector('#alpN');if(!nm.querySelector('input')){nm.textContent=alpName(st);nm.classList.toggle('own',own);}
   const mood=nap||alpSegs(st,'r')<=2?'sleepy':'ok',pic=alpM.querySelector('.alppic');
-  if(mood!==alpPicMood){alpPicMood=mood;pic.textContent='';const cv=alpPortrait(mood);cv.style.width=cv.width*3+'px';cv.style.height=cv.height*3+'px';pic.append(cv);}
+  if(mood!==alpPicMood){alpPicMood=mood;pic.textContent='';const cv=alpPortrait(mood);pic.append(cv);}
   if(fx){pic.classList.remove('hop');void pic.offsetWidth;pic.classList.add('hop');}
   if(food||wool){const st2=vegSticker(wool?'wool':food);st2.className='alpfly';st2.style.width=st2.width*3+'px';st2.style.marginLeft=-Math.round(st2.width*3/2)+'px';st2.style.height=st2.height*3+'px';pic.append(st2);setTimeout(()=>st2.remove(),1100);}
   const grew={Feed:'f',Brush:'c',Pet:'j'}[fx]||'';
