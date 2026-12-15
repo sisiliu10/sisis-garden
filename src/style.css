@@ -2034,6 +2034,9 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 @keyframes uwIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes uwPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#upwow .uwb,#upwow .uwt,#upwow .uwi{animation:none}}
+
+#srvM{position:fixed;inset:0;z-index:100;background:#f6ead2;display:flex;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
+#srvC{display:block;image-rendering:pixelated}
 /* level rewards list (12-levels.js) */
 .lvlist{display:flex;flex-direction:column;gap:4px;padding-top:6px!important;max-height:min(56vh,460px);overflow-y:auto;padding:0 4px}
 .lvrow{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;padding:6px 0}

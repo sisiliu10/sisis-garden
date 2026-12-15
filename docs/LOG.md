@@ -5,6 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+
+## 15 Dec 2026, 08:50: Farm aufgeräumt (live, Sisi: "Live")
+- Sisi schickte einen Farm-Entwurf (Beete im Raster, ein Wegkreuz, Scheune, Bäume am Rand, offene Wiese) und "generell minimalistischer".
+- Weg: Kisten, Fass, Gießkanne und Gänseblümchen am Rand, der kleine Teich auf der leeren Farm; auf freien Beetplätzen nur noch zwei kleine Blumengruppen. Layout sonst unverändert.
+- Next (angeboten): den oberen Garten genauso Schritt für Schritt entrümpeln, nur mit Vorher/Nachher.
+
+## 15 Dec 2026, 08:45: Café neu, Serve-Spiel
+- Café (Sisi: "simpler, mehr nach Referenz-Look", Entwurf abgenickt): vier runde Tische um einen runden Teppich, breite Walnussdielen, große Töpfe; Sitzbank, Sofa, langer Tisch, Stehlampe, Wasserstation raus. Sitzplätze 2, 5, 6, 17-19 sind 'gone'; Bewohner-Routinen und Idas Wege angepasst.
+- Am Computer (Sisi: "sieht im Browser komisch aus"): die Seiten sind jetzt derselbe Raum (Wand, grüne Bretter, Dielen, Töpfe) statt Balken und einzelner Fenster.
+- Serve (`10-serve.js`): Sticker über der Maschine, 60-Sekunden-Runde hinter der Theke, Ziel 40 = 15 Münzen, 3 bezahlte Runden am Tag, Erdbeeren aus der Kiste. Journey "serve".
 ## 15 Dec 2026, 08:30: neue Möbel fürs Cottage
 - Sisi ("Alles ok go", dann "Alles live"): im Katalog unter Cottage ein rosa Sofa (120, hinter dem Teppich), ein Couchtisch
   mit Büchern und Kakao (60, auf dem Teppich) und ein Pflanzenregal (80, rechts vom Teppich). Man läuft drum herum

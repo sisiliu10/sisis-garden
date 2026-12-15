@@ -9,14 +9,11 @@ const TOWN=FOLK.filter(f=>f.k!=='ida');   // who they are lives in 10-folk.js
 let townOff=0;   // the tests move the town clock with this
 const townNow=()=>Date.now()/1000+townOff;
 // the way in: over the terrace and through the door, then round the long table to the seat
-function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14]];   // up the terrace, through the door
-  if(spot==='stage')return P.concat([CF_STAGE]);   // Leon plays between the booth and the long table
+function tCafePath(spot){const P=[[CF_DX,CF_TB+12],[CF_DX,CFH+14],[CF_DX,CFH-14],[CF_RUG[0],CFH-20]];   // up the terrace, through the door, to the middle aisle
+  if(spot==='stage')return P.concat([CF_STAGE]);   // Leon plays on the rug in the middle
   const [,,,sx,sy]=CF_SEATS[spot];
   if(spot>=11)return [[CF_DX,CF_TB+12],[CF_DX,CF_TB-6],[sx,sy]];   // the terrace: no need to go in
-  if(spot<=2)return P.concat([[40,212],[sx,sy]]);   // the booth
-  if(spot<=6)return P.concat([[CF_LONG.x0-20,CF_LONG.y-28],[sx,sy]]);   // behind the long table
-  if(spot<=8)return P.concat([[sx,sy]]);   // the table for two, by the door
-  return P.concat([[40,212],[126,204],[sx,sy]]);}   // the round table under the bar
+  return P.concat([[CF_RUG[0],sy],[sx,sy]]);}   /* up the aisle between the tables, then across to the chair (15 Dec 2026) */
 const TF_FISH=[188,300],TF_PLAY=[330,372],TF_GUITAR=[470,204],TF_BUSH=[[WD_BUSH[0].x,WD_BUSH[0].y+14],[WD_BUSH[1].x,WD_BUSH[1].y+14],[318,382]];   // in front of the two bushes in the clearing, on open grass (Vera: not hidden behind trees)
 function tForestPath(spot){const P=[[wdPathX(WD_H+10),WD_H+10],[wdPathX(430),430]];
   return P.concat([spot==='fish'?TF_FISH:spot==='play'?TF_PLAY:spot==='guitar'?TF_GUITAR:TF_BUSH[0]]);}
