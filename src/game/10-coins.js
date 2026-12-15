@@ -211,8 +211,24 @@ function drawGnome(x,y,k){   // k: which copy; the 2nd and 3rd wear other hat co
   R(x-3,y-16,1,1,Hl);R(x-2,y-18,1,2,Hl);R(x-1,y-21,1,2,Hl);
 }
 // garden decorations as depth-sorted items
+/* the catalogue on a little wooden stand by the barn (Sisi, 15 Dec 2026: "irgendwo sollte der Katalog zu sehen sein, so
+   wie bei Panfu"): tap it, you walk over and the book opens. Every so often a page lifts. */
+const CAT_STAND={x:88,y:662};
+function drawCatStand(t){const {x,y}=CAT_STAND,W='#8a5a36',Wl='#c99260',Wd='#5a3420',P='#e8506c',L='#cfd6da';
+  X.globalAlpha=.22;ell(x+1,y,8,2,'#1e3a1e');X.globalAlpha=1;
+  R(x-4,y-1,10,2,Wd);R(x-4,y-1,10,1,W);R(x,y-10,2,9,W);R(x,y-10,1,9,Wl);   /* foot and post */
+  R(x-9,y-13,20,3,Wd);R(x-9,y-14,20,1,Wl);   /* the slanted board */
+  R(x-9,y-22,20,8,P);R(x-9,y-22,20,1,'#f3a0b4');   /* pink cover under the pages */
+  R(x-8,y-22,8,7,'#fffdf7');R(x+2,y-22,8,7,'#f6ead2');R(x,y-22,2,7,'#d9c4a3');   /* the open book */
+  R(x-7,y-20,6,1,L);R(x-7,y-18,5,1,L);R(x-7,y-16,6,1,L);   /* lines of text */
+  R(x+3,y-21,4,3,'#7cbf5e');R(x+4,y-22,2,1,'#3f8f4a');R(x+3,y-17,6,1,L);   /* a little plant sticker */
+  R(x+6,y-15,1,4,'#ffd24a');   /* ribbon */
+  const k=(t%6)/6;if(k<.12){const lift=k<.06?1:2;R(x+2,y-22-lift,8,lift,'#fffdf7');}   /* a page lifts now and then */
+}
+function catStandAt(lx,ly){return scene==='garden'&&Math.abs(lx-CAT_STAND.x)<11&&ly>CAT_STAND.y-26&&ly<CAT_STAND.y+4;}
+function catStandBlocked(x,y){return Math.abs(x-CAT_STAND.x)<6&&y>CAT_STAND.y-3&&y<CAT_STAND.y+2;}
 function decoItems(t){
-  const L=[],night=skyState().night>.3;
+  const L=[{y:CAT_STAND.y,d:()=>drawCatStand(t)}],night=skyState().night>.3;
   decoSpots('bench').forEach(([x,y])=>L.push({y,d:()=>drawBench(x,y)}));
   decoSpots('lant').forEach(([lx,ly])=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)}));
   arrMarks(t).forEach(o=>L.push(o));
