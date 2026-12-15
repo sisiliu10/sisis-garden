@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:40: Mochi feiner gezeichnet (live)
+- Sisi: "etwas schöner von den Designs". Mochi und Betten auf dem Bildschirm in 1,5-facher Auflösung (65 x 71, 4 statt 6 px pro Kunstpixel, `ALP_PORT`/`ALP_FACE`/`ALP_BEDS_BIG` aus `tools/alp_stickers.py`): Wolllocken, gestreifte Decke mit Quasten, größeres Auge. Plaketten mit weißem Innenrand und Glanzpunkt, voll ohne weiße Kappe; Wolken nicht mehr hinter den Plaketten, ein paar Blümchen im Gras.
+
 ## 15 Dec 2026, 13:10: Beete verschieben (live)
 - Sisi: "Will Beete auch verschieben können". Gebaute Gemüsebeete im eigenen Garten: kurz halten (380 ms), dann ziehen; Wischen scrollt weiter, Tippen sät/erntet. Grüne/rote Vorschau wie bei den anderen Sachen, blockiert -> nächster freier Platz. Offsets im Coins-Row `vb`, `vbApply()` verschiebt VBEDS/VPLOTS jedes Frame. Der nächste Bauplatz weicht aus, wenn ein Beet darauf steht. Journey "bed drag".
 - Offen: der Sandweg zum alten Beetplatz bleibt liegen.

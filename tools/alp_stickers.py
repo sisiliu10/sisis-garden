@@ -180,6 +180,86 @@ def royal():
   for x in (15,25,35): f.put(x,23,'gold',0);f.put(x,24,'gold',2)
   return b,f
 BEDS=dict(hay=hay,abpil=pillow,abbsk=basket,abcld=cloud,abroy=royal)
+
+# 15 Dec 2026 afternoon (Sisi: "etwas schöner von den Designs"): the screen's Mochi and beds at 1.5x the detail, shown at
+# 4 screen px per art pixel instead of 6: the same shapes drawn on a finer grid, plus wool curls and a nicer blanket.
+class SC(C):
+  def __init__(s,k): C.__init__(s);s.k=k
+  def ell(s,cx,cy,rx,ry,m,lx=-.6,ly=-.8,shade=True,ang=0): C.ell(s,cx*s.k,cy*s.k,rx*s.k,ry*s.k,m,lx,ly,shade,ang)
+  def poly(s,pts,m,t=2): C.poly(s,[(x*s.k,y*s.k) for x,y in pts],m,t)
+  def leaf(s,x0,y0,x1,y1,w,m,vein=True): C.leaf(s,x0*s.k,y0*s.k,x1*s.k,y1*s.k,w*s.k,m,vein)
+  def line(s,x0,y0,x1,y1,m,t): C.line(s,x0*s.k,y0*s.k,x1*s.k,y1*s.k,m,t)
+  def blk(s,x,y,m,t):
+    for yy in range(int(y*s.k),int((y+1)*s.k)):
+      for xx in range(int(x*s.k),int((x+1)*s.k)): C.put(s,xx,yy,m,t)
+K=1.5
+def portrait2():
+  global N
+  N=72;c=SC(K)
+  c.ell(37.5,29.5,3,3,'wool')
+  for x in (29,34):
+    c.poly([(x,36),(x+3.6,36),(x+3.4,44),(x+.2,44)],'cream');c.poly([(x,44),(x+3.6,44),(x+3.6,46.4),(x,46.4)],'hoof')
+  c.ell(27,32,11.5,7.5,'wool')
+  for cx,cy,r in ((18,28,3.6),(23,25.6,3.6),(29,25.4,3.6),(34.5,27.4,3.4),(37,32,3),(20,37,3),(27,38.6,3),(34,37.4,3)):
+    c.ell(cx,cy,r,r,'wool')
+  for x in (18,23):
+    c.poly([(x,37),(x+3.6,37),(x+3.4,44),(x+.2,44)],'cream');c.poly([(x,44),(x+3.6,44),(x+3.6,46.4),(x,46.4)],'hoof')
+  # wool curls: little light arcs over the body
+  for cx,cy in ((22,30),(27,29),(32,31),(25,35),(31,36),(36,30),(19,33)):
+    X,Y=int(cx*K),int(cy*K)
+    for dx,dy in ((0,0),(1,-1),(2,-1),(3,0)):
+      g=c.g[Y+dy][X+dx]
+      if g and g[0]=='wool': C.put(c,X+dx,Y+dy,'wool',3 if dy==0 else 0)
+  # the blanket: rounded, pink with a cream stripe and gold tassels
+  c.ell(27.5,26.4,6.6,2.4,'red');c.poly([(21,26.3),(34,26.3),(33.6,32.6),(21.4,32.6)],'red')
+  for y in range(30,52):
+    for x in range(28,54):
+      g=c.g[y][x]
+      if g and g[0]=='red':
+        t=1 if y<41 else 3 if (y>46 or x>=50) else 2
+        if 43<=y<=44: c.g[y][x]=('chk',1)
+        else: c.g[y][x]=('red',0 if (y<=38 and x<40) else t)
+  for x in range(32,51): C.put(c,x,49,'gold',1 if x%3 else 2)
+  for x in range(33,51,3): C.put(c,x,50,'gold',3);C.put(c,x,51,'gold',3)
+  # neck and head
+  c.ell(15,23,5,9,'wool')
+  c.ell(14.5,13.5,9,8,'wool')
+  for cx,cy,r in ((10,7.2,3),(14.5,5.6,3.3),(19,7.4,3),(21.5,11,2.6)):
+    c.ell(cx,cy,r,r,'wool')
+  for cx,cy in ((11,7),(15,5.5),(18.5,7.5)):
+    X,Y=int(cx*K),int(cy*K)
+    for dx,dy in ((0,0),(1,-1),(2,-1),(3,0)): C.put(c,X+dx,Y+dy,'wool',0 if dy else 3)
+  c.leaf(17.5,7,18.5,0.4,1.7,'cream',vein=False);c.leaf(21,8,23.6,1.8,1.7,'cream',vein=False)
+  c.line(18.1,5.6,18.4,2.2,'pink',1);c.line(22.4,6,23,3.3,'pink',1)
+  c.ell(7,16.6,5.4,4.2,'face')
+  return c
+FACE2={'eye':[(16,16),(17,16),(16,17),(17,17),(18,17),(16,18),(17,18),(18,18),(17,19)],'hi':[(16,16)],
+  'happy':[(15,18),(16,17),(17,16),(18,17),(19,18)],'shut':[(15,18),(16,18),(17,18),(18,18),(19,18)],
+  'nose':[(3,22),(4,22),(4,23)],'smile':[(6,28),(7,28),(8,28),(9,27)],'blush':[(14,24),(15,24),(16,24),(17,24)],
+  'open':{'d':[(5,27),(9,27),(6,27),(7,27),(8,27)],'p':[(6,28),(7,28),(8,28)]}}
+def face2(c):
+  for x,y in FACE2['nose']: C.put(c,x,y,'brn',3)
+  for x,y in FACE2['smile']: C.put(c,x,y,'brn',3)
+  for x,y in FACE2['eye']: C.put(c,x,y,'ink',2)
+  C.put(c,16,16,'ink',0);C.put(c,17,17,'ink',0)
+  for x,y in FACE2['blush']: C.put(c,x,y,'pink',1)
+def beds2():
+  global N
+  out2={}
+  for k,fn in BEDS.items():
+    keep=C.__init__
+    b0,f0=fn()   # draw at 1x, then resample each layer at 1.5 (nearest, from the shape grid)
+    res2=[]
+    for c0 in (b0,f0):
+      N=72;c=C()
+      for y in range(42):
+        for x in range(72):
+          g=c0.g[int(y/K)][int(x/K)] if int(y/K)<48 and int(x/K)<48 else None
+          if g: c.g[y][x]=g
+      c.outline();rows,pal=c.rows();res2.append([rows[:42],pal])
+      N=48
+    out2[k]=res2
+  return out2
 res={k:out(f()) for k,f in STK.items()}
 p=portrait();face(p);res['bust']=out(p,43,47,0,0);N=24
 print('const ALP_STK='+json.dumps({k:v for k,v in res.items() if k!='bust'},separators=(',',':'))+';')
@@ -188,6 +268,10 @@ bd={}
 for k,fn in BEDS.items():
   b,f=fn();bd[k]=[crop28(b),crop28(f)]
 print('const ALP_BEDS='+json.dumps(bd,separators=(',',':'))+';')
+p2=portrait2();face2(p2);p2.outline();r2,pl2=p2.rows();N=72
+print('const ALP_PORT2='+json.dumps([[r[:65] for r in r2[:71]],pl2],separators=(',',':'))+';')
+print('const ALP_FACE2='+json.dumps(FACE2,separators=(',',':'))+';')
+print('const ALP_BEDS2='+json.dumps(beds2(),separators=(',',':'))+';')
 if len(sys.argv)>1:
   from PIL import Image
   sc=6;W=4*30+50;im=Image.new('RGB',(W*sc,52*sc),'#8fa0d6')
@@ -205,4 +289,12 @@ if len(sys.argv)>1:
     blit=lambda st,x,y,s=sc,im=im2:[im.paste(tuple(int(st[1][ch][j:j+2],16) for j in (1,3,5)),((x+i2)*s,(y+j2)*s,(x+i2+1)*s,(y+j2+1)*s)) for j2,r in enumerate(st[0]) for i2,ch in enumerate(r) if ch!='.']
     blit(bd[k][0],ox+4,19+2);blit(res['bust'],ox,2);blit(bd[k][1],ox+4,19+2)
   im2.save(sys.argv[1].replace('.png','-beds.png'))
+  im3=Image.new('RGB',(2*80*4,76*4),'#9fc4ef')
+  P2=[[r[:65] for r in r2[:71]],pl2];B2=beds2()
+  def bl(st,x,y,s=4):
+    for j2,r in enumerate(st[0]):
+      for i2,ch in enumerate(r):
+        if ch!='.': im3.paste(tuple(int(st[1][ch][j:j+2],16) for j in (1,3,5)),((x+i2)*s,(y+j2)*s,(x+i2+1)*s,(y+j2+1)*s))
+  bl(P2,4,3);bl(B2['abcld'][0],86,3+28);bl(P2,80,3);bl(B2['abcld'][1],86,3+28)
+  im3.save(sys.argv[1].replace('.png','-v2.png'))
   im.save(sys.argv[1])
