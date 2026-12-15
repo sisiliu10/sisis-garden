@@ -94,7 +94,7 @@ function floraTap(x,y){
    A signed-in friend may water each of your thirsty plants once a day, like you do: a third off the time left. It is written
    only in the friend's own row (gardens/<friend>/x/fw-<you>, bridge __fwater); your game folds it into your plants when you
    are home (fwFold) and tells you who it was. Both of you get 2 coins, once a day per friend. Not in the portal build. */
-const FW_COINS=2;let fwRow=null,fwRowHost='',fwFoldAt=0;
+const FW_COINS=2;let fwAll=[],fwRow=null,fwRowHost='',fwFoldAt=0;
 const fwDay=()=>{const d=new Date(flNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function fwFriend(){return !SOLO&&!!myId&&!!visiting&&!!window.__fwater&&((home&&home.fr)||[]).includes(visiting.id);}
 function fwMine(){const id=visiting&&visiting.id;if(!id)return null;
@@ -120,7 +120,7 @@ window.__fwDbg=()=>({loaded:flMeLoaded,fr:(home&&home.fr)||null,vis:!!visiting,s
 function fwFold(){
   if(SOLO||visiting||!myId||!window.__fwater||scene!=='garden')return;flMine();if(!flMeLoaded)return;   /* wait for my plants from the server first */
   const now=performance.now();if(now-fwFoldAt<60000&&fwFoldAt)return;fwFoldAt=now;
-  window.__fwater.list(myId).then(rows=>{if(visiting||!rows.length)return;const m=flMine(),fr=(home&&home.fr)||[],who=[];let ch=false;
+  window.__fwater.list(myId).then(rows=>{if(visiting)return;const m=flMine(),fr=(home&&home.fr)||[],who=[];let ch=false;fwAll=rows.filter(r=>fr.includes(r.by)&&!isBlocked(r.by)&&r.p.length);
     rows.forEach(r=>{if(!fr.includes(r.by)||isBlocked(r.by))return;const seen=m.g[r.by]||0;let top=seen,n=0;
       r.p.forEach(e=>{if(e.at<=seen||e.at>Date.now()+6e4)return;top=Math.max(top,e.at);const q=m.p.find(z=>z.t===e.t);if(!q||flProg(q)>=1)return;
         const f=floraBy(q.k),left=Math.max(0,f.ms-(flNow()-q.t+q.b));q.b+=Math.min(e.b,Math.round(left/2));q.w=Math.max(q.w,e.at);n++;sqHit('fl'+q.x+','+q.y,.7);});

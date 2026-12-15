@@ -3,7 +3,7 @@
    goes into the mailbox: one gift a day per friend, written only in your own row (gardens/<you>/x/gift-<friend>, bridge
    __gift). At home your game finds new gifts from friends: the flag goes up and a parcel peeks out; the mailbox gives it to
    you on a sticker card, a tap puts it in your crate (veg row gs remembers how far you took them). Not in the portal build. */
-let giftRow=null,giftRowHost='',giftPend=[],giftAt=0;
+let giftRow=null,giftRowHost='',giftPend=[],giftAt=0,giftAll=[];
 const giftCard=document.createElement('div');giftCard.id='giftCard';giftCard.className='stkcard';document.body.appendChild(giftCard);
 giftCard.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(giftCard.classList.contains('show')&&!giftCard.contains(e.target))giftClose();},true);
@@ -38,6 +38,7 @@ function giftLook(){
   if(SOLO||visiting||!myId||!window.__gift||scene!=='garden')return;vgMine();if(!vgMeLoaded)return;
   const now=performance.now();if(giftAt&&now-giftAt<60000)return;giftAt=now;
   window.__gift.list(myId).then(rows=>{if(visiting)return;const gs=vgMine().gs||{},fr=(home&&home.fr)||[];
+    giftAll=rows.filter(r=>fr.includes(r.by)&&!isBlocked(r.by)&&vegBy(r.k));
     giftPend=rows.filter(r=>fr.includes(r.by)&&!isBlocked(r.by)&&r.at>(gs[r.by]||0)&&vegBy(r.k)).sort((a,b)=>a.at-b.at);}).catch(()=>{});}
 const giftWaiting=()=>!visiting&&giftPend.length>0;
 /* the mailbox at home with a gift in it: a card with the gift, one tap takes it */

@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
+- Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
+- Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
+
 ## 15 Dec 2026, 13:55: Serve simpler (live)
 - Sisi: "etwas simpler, weniger Muster/Farben, Pastell gut, Gläser eher Marmeladenglas, gerade". Gerade Marmeladengläser mit rosa Schraubdeckel (alle gleich), keine Etiketten/Stofftücher; keine Herzchentapete, Regal nur weiße Tassen, Theke ohne Punkte, Tassenstapel weiß, Eimer ohne Herz.
 
