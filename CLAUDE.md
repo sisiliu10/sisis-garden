@@ -131,7 +131,7 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
-- Alpaca care card (`10-alpaca.js`, Sisi 14 Dec 2026): tapping the alpaca opens its card (name, portrait, Food/Fun/Rest/Fluff
+- Alpaca care card (`10-alpaca.js`, Sisi 14 Dec 2026): tapping the alpaca opens its card (name, side-view portrait (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
   in 7 segments, Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
   all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
   `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
