@@ -7,8 +7,6 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
-  html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* Sisi, 15 Dec 2026: holding a thing selected the whole screen on the iPhone */
-  input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
@@ -2231,3 +2229,6 @@ body.binOn #prompt{visibility:hidden}
 .ltrstk:hover img{transform:translateY(-3px)}
 .ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ltrrep{margin:0;font-size:13px;order:-1}
+/* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

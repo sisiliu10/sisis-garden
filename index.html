@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4838],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7898],["07-thought.js",8108],["07-thought2.js",8627],["07-voyage.js",8976],["07-group.js",9022],["08-garden.js",9197],["08-friendbook.js",9849],["08-ideas.js",10123],["09-cuelume.js",10212],["09-sound.js",12264],["10-play.js",12512],["10-fish.js",13036],["10-dogsheet.js",13441],["10-shiba.js",13443],["10-coins.js",13502],["10-potion.js",14352],["10-car.js",14624],["10-toys.js",14764],["10-zoo.js",14943],["10-whimsy.js",15365],["10-veg.js",15714],["10-gift.js",16599],["10-hearts.js",16659],["10-letter.js",16691],["10-travel.js",16763],["10-flora.js",16848],["10-lawn.js",17000],["10-alpaca.js",17147],["03-barn.js",17478],["10-folk.js",17692],["10-town.js",17733],["10-serve.js",17843],["10-house.js",18120],["10-cave.js",18436],["10-arcade.js",18634],["10-crush.js",18855],["10-twofold.js",19059],["10-claw.js",19375],["10-booth.js",19560],["10-coop.js",19707],["10-egg.js",20148],["11-sfx.js",20260],["12-compost-chat.js",20549],["12-safety.js",20711],["12-pinboard.js",20805],["12-records.js",20884],["12-polish.js",20928],["12-likes.js",21116],["12-levels.js",21239],["12-juice.js",21364],["12-portal.js",21555],["12-first.js",21644],["13-loop.js",21763]],"gl":3,"b":24992};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4838],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7898],["07-thought.js",8108],["07-thought2.js",8627],["07-voyage.js",8976],["07-group.js",9022],["08-garden.js",9197],["08-friendbook.js",9849],["08-ideas.js",10123],["09-cuelume.js",10212],["09-sound.js",12264],["10-play.js",12512],["10-fish.js",13036],["10-dogsheet.js",13441],["10-shiba.js",13443],["10-coins.js",13502],["10-potion.js",14352],["10-car.js",14624],["10-toys.js",14764],["10-zoo.js",14943],["10-whimsy.js",15365],["10-veg.js",15714],["10-gift.js",16599],["10-hearts.js",16659],["10-letter.js",16691],["10-travel.js",16763],["10-flora.js",16848],["10-lawn.js",17000],["10-alpaca.js",17147],["03-barn.js",17478],["10-folk.js",17692],["10-town.js",17733],["10-serve.js",17843],["10-house.js",18120],["10-cave.js",18436],["10-arcade.js",18634],["10-crush.js",18855],["10-twofold.js",19059],["10-claw.js",19375],["10-booth.js",19560],["10-coop.js",19707],["10-egg.js",20148],["11-sfx.js",20260],["12-compost-chat.js",20549],["12-safety.js",20711],["12-pinboard.js",20805],["12-records.js",20884],["12-polish.js",20928],["12-likes.js",21116],["12-levels.js",21239],["12-juice.js",21364],["12-portal.js",21555],["12-first.js",21644],["13-loop.js",21763]],"gl":3,"b":24993};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797345090',
+      release: 'garden@1797345171',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797345090'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797345171'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -96,8 +96,6 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
-  html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* Sisi, 15 Dec 2026: holding a thing selected the whole screen on the iPhone */
-  input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
@@ -2320,6 +2318,9 @@ body.binOn #prompt{visibility:hidden}
 .ltrstk:hover img{transform:translateY(-3px)}
 .ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ltrrep{margin:0;font-size:13px;order:-1}
+/* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -24987,7 +24988,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797345090"></script>
+<script src="config.js?v=1797345171"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25155,7 +25156,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 15:31';
+  const BUILD = '15.12. 15:32';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26161,7 +26162,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:31';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 15:32';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
