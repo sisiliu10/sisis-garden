@@ -1542,13 +1542,13 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Album"], str(g))
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher", "Album"], str(g))
         c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
         chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
         chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Album"], str(G(pg)))
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher", "Album"], str(G(pg)))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1592,6 +1592,14 @@ def friend_letter(pw, chk, device):
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
         chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
         chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
+        pg.evaluate("()=>window.__ltrWrite('uid-andre','p')"); pg.wait_for_timeout(500)
+        chk("a picture: the drawing pad and colours", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 12)
+        bx = pg.locator("#mailM .ltrpad").bounding_box()
+        c.press(pg.locator("#mailM .ltrsw").nth(2)); pg.mouse.move(bx["x"] + 20, bx["y"] + 20); pg.mouse.down(); pg.mouse.move(bx["x"] + bx["width"] - 20, bx["y"] + 20, steps=4); pg.mouse.up()
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
+        p = (row or {}).get("l", [{}])[-1].get("p", "")
+        chk("the picture goes in her row: a red line across", len(p) == 576 and p.count("2") >= 18, str(row)[:200])
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there
@@ -1606,6 +1614,13 @@ def friend_letter(pw, chk, device):
         chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
         c.press(pg.locator("#mailM .ltrstk[aria-label=Reply]")); pg.wait_for_timeout(600)
         chk("Reply opens the paper to André", L(pg)["to"] == "uid-andre" and seen(pg.locator("#ltrTxt")))
+        pg.evaluate("()=>window.__ltrWrite('uid-andre','v')"); pg.wait_for_timeout(500)
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Picnic]")); pg.wait_for_timeout(400)
+        pg.fill("#ltrNote", "Sunday?")
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
+        e = (row or {}).get("l", [{}])[-1]
+        chk("a voucher for real life: picnic with a note, in her own row", e.get("g") == "picnic" and e.get("t") == "Sunday?", str(row)[:200])
     finally:
         c.close()
 
@@ -2845,6 +2860,7 @@ def fixed_drag(pw, chk, device):
         x, y = pg.evaluate("()=>window.__big.screen('pool')")
         pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
         chk("a quick swipe over the pool doesn't move it", pg.evaluate("()=>window.__big.at('pool')") == [0, 0])
+        pg.wait_for_function("()=>!window.__scrollFling||!window.__scrollFling()", timeout=5000)   # the swipe's glide has run out
         a = pg.evaluate("()=>window.__big.anchor('ws')")
         pg.evaluate("([x,y])=>window.__avAt(x+40,y-30)", a); pg.wait_for_timeout(1200)
         x, y = pg.evaluate("()=>window.__big.screen('ws')")
@@ -3107,3 +3123,60 @@ def alpaca_card(pw, chk, device):
 
 JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]
 JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]
+
+
+def swipe_glide(pw, chk, device):
+    # Sisi (15 Dec 2026): "das hoch und runter wischen im garten und im cafe sollte smoother sein": the view keeps the
+    # swipe's speed when you let go and glides out; a touch while it glides only stops it; the café scrolls too
+    def swipe(pg, cdp, x, y0, y1, ms=120, steps=8):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y0}]})
+        for i in range(1, steps + 1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y0 + (y1 - y0) * i / steps}]})
+            pg.wait_for_timeout(ms / steps)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    c = Ctx(pw, dict(device, viewport={"width": 393, "height": 660})); pg = c.pg
+    try:
+        c.enter(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(600)
+        cdp = pg.context.new_cdp_session(pg)
+        top = lambda: pg.evaluate("()=>__cam().top")
+        y0 = top(); swipe(pg, cdp, 200, 500, 250)
+        y1 = top(); pg.wait_for_timeout(1200); y2 = top()
+        chk("garden: the view follows the swipe without a jump at the start", 0 < y1 - y0 <= 250 / 1.5 + 2, f"{y0} -> {y1}")
+        chk("garden: after letting go the view glides on", y2 > y1 + 20, f"{y1} -> {y2}")
+        swipe(pg, cdp, 200, 500, 250); pg.wait_for_timeout(60)
+        chk("garden: it is gliding", pg.evaluate("()=>!!window.__scrollFling()"))
+        ax = pg.evaluate("()=>window.__cam()")
+        c.point(200, 400); pg.wait_for_timeout(400)
+        chk("garden: a touch while gliding stops it", not pg.evaluate("()=>!!window.__scrollFling()"))
+        pg.evaluate("()=>{window.__cv0=__cam().top}"); pg.wait_for_timeout(500)
+        chk("garden: and doesn't walk there (the view stays)", pg.evaluate("()=>__cam().top===window.__cv0"))
+        # Sisi (15 Dec 2026): "wenn ich nach rechts swipe will ich im arcade landen"; a swipe left there goes back
+        def side(x0, x1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": 380}]})
+            for i in range(1, 9):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + (x1 - x0) * i / 8, "y": 380}]}); pg.wait_for_timeout(18)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        side(80, 120); pg.wait_for_timeout(800)
+        chk("a short sideways nudge stays in the garden", pg.evaluate("()=>window.__sceneNow()") == "garden")
+        side(70, 320); pg.wait_for_timeout(1200)
+        chk("swipe right in the garden: into the arcade", pg.evaluate("()=>window.__sceneNow()") == "house")
+        side(320, 70); pg.wait_for_timeout(1200)
+        chk("swipe left in the arcade: back in the garden", pg.evaluate("()=>window.__sceneNow()") == "garden")
+        pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1800)
+        cy0 = pg.evaluate("()=>__cafeCam().cam.y"); me0 = pg.evaluate("()=>__cafeCam().px")
+        swipe(pg, cdp, 200, 500, 250); pg.wait_for_timeout(1200)
+        cy1 = pg.evaluate("()=>__cafeCam().cam.y"); me1 = pg.evaluate("()=>__cafeCam().px")
+        chk("café: a swipe up scrolls the room", cy1 > cy0 + 30 and me1[1] < me0[1] - 30, f"{cy0} -> {cy1}, me {me0} -> {me1}")
+        swipe(pg, cdp, 200, 250, 500); pg.wait_for_timeout(1200)
+        chk("café: and back down", pg.evaluate("()=>__cafeCam().cam.y") < cy1 - 30)
+        p0 = pg.evaluate("()=>window.__cafeSpot('menu')")
+        if p0:
+            c.point(*p0); pg.wait_for_timeout(2500)
+        st = pg.evaluate("()=>__cafeCam().px")
+        chk("café: a tap still walks you there", st != me1, f"{me1} -> {st}")
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P swipe glide", swipe_glide, PHONE)]

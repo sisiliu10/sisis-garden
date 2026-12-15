@@ -517,7 +517,7 @@ function buy(it){
 // tests that count coins exactly: no coin appears on the lawn to be picked up on the way (a walk to the patch found one, 7 Dec)
 window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
 // tests and screenshots: own n copies of a decoration
-window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};
+window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;browseY=null;scrollFling=null;};   /* tests: put you somewhere, the view follows */
 window.__decoOwn=(id,n)=>{const w=wallet();w.own=w.own.filter(x=>x!==id).concat(Array(n).fill(id));saveWallet();if(visiting){const v=String(visiting.id||"");visOwn[v]=(visOwn[v]||[]).filter(x=>x!==id).concat(Array(n).fill(id));}return {spots:decoSpots(id),own:ownCount(id),vis:visiting?String(visiting.id):null};};
 
 /* ---------- moving and putting away what you bought (Sisi, 13 Dec 2026) ----------

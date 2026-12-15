@@ -9,6 +9,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi mochte die Icons nicht und schickte eine Pixel-Karotte als Referenz: die vier Pflege-Icons sind jetzt 26x26 (`ALP_ICA`, `alpIcon`), farbige Umrisse, drei Toene, kein Tinten-Rand, 2 px pro Pixel. Generator /tmp, Karten im Code.
 - Mochi traegt im Schlaf eine pinke Schlafmaske (in `ALP_LIE`, Garten und Screen), Wangen-Rosa dafuer weg.
 - z z z ruhiger: langsamerer Zyklus (4.5 s), steigen 1 Pixel pro Schritt.
+## 15 Dec 2026, 17:25: Wischen mit Schwung, nach rechts in die Arcade (live)
+- Sisi: "hoch und runter wischen im garten und im cafe sollte smoother sein". Garten: kein 8-px-Ruck am Anfang, nach dem Loslassen gleitet die Ansicht mit Schwung aus (`scrollFling`, 10-travel.js), Antippen stoppt sie nur. Café: Wischen scrollt jetzt (`cfBrowse`), Tippen läuft beim Loslassen.
+- Sisi: "wenn ich nach rechts swipe will ich im arcade landen". Finger nach rechts im Garten -> Arcade, nach links in der Arcade -> Garten (schnell, >=70 px, seitlich; das alte Bild gleitet weg, `swipeSlide`). Annahme: "rechts" = Fingerrichtung.
+- Halten und Ziehen unverändert. Journey "swipe glide". Die zwei Ida-Chat-Prüfungen in "D cafe" sind auch auf main rot.
+
+## 15 Dec 2026, 16:25: Bild malen und Gutschein fürs echte Leben (live)
+- Sisi: "Brief schreiben oder Bild malen oder Erlebnis schenken", "real life Erlebnis". Im Briefkasten "Draw" (24x24, 12 Gartenfarben) und "Voucher" (Coffee, Walk, Picnic, Movie, Cook, Ice cream + Notiz); "Yes!" schickt eine Zusage zurück. Alles in `ltr-<host>`, 3 am Tag pro Freund zusammen. Kein Café-Gutschein im Spiel gebaut (Sisi meinte echtes Leben).
 
 ## 15 Dec 2026, Lama-Sticker simpler
 - Sisi: "die 4 Symbole bitte simpler", Brush "neutraler, nicht so pink", Karotte "mehr Sticker-Stil", Mond simpler. Jetzt flach mit wenig Schattierung: Karotte, rosa Ball mit Band, Mond ohne Stern, Holzbuerste mit cremefarbenem Polster.

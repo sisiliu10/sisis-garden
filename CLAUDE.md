@@ -99,6 +99,7 @@ login: Supabase. Email: Resend.
   letter by letter, in-character errors, the room's chat bar hidden. The honest note ("A note on conversations": she is
   an AI, what goes to Anthropic) is one tap deeper and must stay accurate. Panel art 3 CSS px per art pixel (`IDA_PX`).
 - Ice (Sisi, 15 Dec 2026): pool and fountain freeze only in winter while Munich is at 0 °C or below (`iceOn()`, `WX.temp`); unknown weather = open water.
+- Swiping (`10-travel.js`, Sisi 15 Dec 2026): up/down glides on after letting go (`scrollFling`) in garden and café (café taps act on release, `cfBrowse`); a quick sideways swipe goes garden -> arcade (finger right) and back (finger left), `swipeSlide`. Journey "swipe glide".
 - Music (`09-sound.js`, generated live): every place its own tune via `placeMood()` (`12-juice.js`); `window.__music()`.
 - Garden layout (Sisi, 14 Dec 2026 evening: back to the layout of 13 Dec evening after a day of redesign rounds, see docs/LOG.md; don't redesign the garden layout without her) (WORLD_H 1010 with the farm; 15 Dec 2026, Sisi "Ja": the empty grass under pool/seesaw is 36 rows shorter, hedge at y 410, everything below 36 rows up; saved spots go through `layIn`/`lay3`, rows carry `ly:2`; 14 Dec 2026 night, Sisi "zu weitläufig": hedge to jetty 116 rows instead of 180, everything from the jetty down 64 rows higher; saved spots from before go through `lay2`, rows carry `ly:1`): top to bottom home (cottage, mailbox, compost, slide), the meadow round the fountain,
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
@@ -259,6 +260,9 @@ login: Supabase. Email: Resend.
   Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): mailbox "Write", "Letter" at a friend's mailbox, "Write a letter" on
   their friend-book page, Reply; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
+  Same row, same 3 a day: "Draw"/"Picture" a 24 x 24 picture in 12 palette colours (entry `p`), and "Voucher" for real life
+  (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
+  the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).

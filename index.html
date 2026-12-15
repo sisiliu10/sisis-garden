@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4838],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7241],["07-world.js",7510],["07-worldmap.js",7898],["07-thought.js",8108],["07-thought2.js",8627],["07-voyage.js",8976],["07-group.js",9022],["08-garden.js",9197],["08-friendbook.js",9849],["08-ideas.js",10123],["09-cuelume.js",10212],["09-sound.js",12264],["10-play.js",12512],["10-fish.js",13034],["10-dogsheet.js",13439],["10-shiba.js",13441],["10-coins.js",13500],["10-potion.js",14350],["10-car.js",14622],["10-toys.js",14762],["10-zoo.js",14941],["10-whimsy.js",15363],["10-veg.js",15712],["10-gift.js",16597],["10-hearts.js",16657],["10-letter.js",16689],["10-travel.js",16761],["10-flora.js",16846],["10-lawn.js",16998],["10-alpaca.js",17145],["03-barn.js",17473],["10-folk.js",17687],["10-town.js",17728],["10-serve.js",17838],["10-house.js",18115],["10-cave.js",18431],["10-arcade.js",18629],["10-crush.js",18850],["10-twofold.js",19054],["10-claw.js",19370],["10-booth.js",19555],["10-coop.js",19702],["10-egg.js",20143],["11-sfx.js",20255],["12-compost-chat.js",20544],["12-safety.js",20706],["12-pinboard.js",20800],["12-records.js",20879],["12-polish.js",20923],["12-likes.js",21111],["12-levels.js",21234],["12-juice.js",21359],["12-portal.js",21550],["12-first.js",21639],["13-loop.js",21758]],"gl":3,"b":24988};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4839],["03-cafe-yard.js",5192],["03-focus.js",5479],["04-quiz.js",5749],["04-games.js",6398],["04-party.js",6599],["04-hang.js",6723],["04-slf.js",6833],["04-draw.js",6934],["05-live.js",7137],["06-ui.js",7242],["07-world.js",7511],["07-worldmap.js",7899],["07-thought.js",8109],["07-thought2.js",8628],["07-voyage.js",8977],["07-group.js",9023],["08-garden.js",9198],["08-friendbook.js",9850],["08-ideas.js",10124],["09-cuelume.js",10213],["09-sound.js",12265],["10-play.js",12513],["10-fish.js",13035],["10-dogsheet.js",13440],["10-shiba.js",13442],["10-coins.js",13501],["10-potion.js",14351],["10-car.js",14623],["10-toys.js",14763],["10-zoo.js",14942],["10-whimsy.js",15371],["10-veg.js",15720],["10-gift.js",16605],["10-hearts.js",16667],["10-letter.js",16699],["10-travel.js",16852],["10-flora.js",16988],["10-lawn.js",17140],["10-alpaca.js",17287],["03-barn.js",17615],["10-folk.js",17829],["10-town.js",17870],["10-serve.js",17980],["10-house.js",18257],["10-cave.js",18573],["10-arcade.js",18771],["10-crush.js",18992],["10-twofold.js",19196],["10-claw.js",19512],["10-booth.js",19697],["10-coop.js",19844],["10-egg.js",20285],["11-sfx.js",20397],["12-compost-chat.js",20686],["12-safety.js",20848],["12-pinboard.js",20942],["12-records.js",21021],["12-polish.js",21065],["12-likes.js",21253],["12-levels.js",21376],["12-juice.js",21501],["12-portal.js",21692],["12-first.js",21781],["13-loop.js",21900]],"gl":3,"b":25150};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797353822',
+      release: 'garden@1797353990',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797353822'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797353990'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2318,6 +2318,26 @@ body.binOn #prompt{visibility:hidden}
 .ltrstk:hover img{transform:translateY(-3px)}
 .ltrv p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ltrrep{margin:0;font-size:13px;order:-1}
+/* a picture for a friend (10-letter.js) */
+.ltrw.ltrd{background-image:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas.ltrpic{display:block;width:min(264px,100%);aspect-ratio:1;height:auto;image-rendering:pixelated;border:2px solid var(--ink);background:#fffdf7;margin:10px auto 0}
+canvas.ltrpad{touch-action:none;cursor:crosshair;margin:0}
+canvas.ltrpad.need{animation:ltrShake .3s}
+.ltrsws{display:grid;grid-template-columns:repeat(6,28px);gap:6px;justify-content:center}
+.ltrsw{width:28px;height:28px;border:2px solid var(--ink);padding:0;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ltrsw.on{transform:translate(2px,2px);box-shadow:none;outline:2px solid var(--ink);outline-offset:2px}
+/* a voucher for real life (10-letter.js) */
+.ltrvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;margin-top:14px}
+.ltrvg .ltrstk{margin:0}.ltrvg .ltrstk img{width:48px;height:48px}
+.ltrw.ltrvw{background-image:none;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.ltrcp{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f6ead2;border:2px dashed #f2a03a;padding:14px 10px 12px;margin-top:10px}
+.ltrw .ltrcp{margin-top:0}
+.ltrcp img{width:64px;height:64px;image-rendering:pixelated}
+.ltrcp .ltrcph{font-size:18px;line-height:22px;font-weight:700}
+.ltrcp .ltrcpf{font-size:14px;line-height:18px;color:#9f9ca2}
+.ltrcp .ltrcpn{font-size:15px;line-height:20px;margin-top:4px;text-align:center;overflow-wrap:anywhere}
+#ltrNote{font:inherit;font-size:16px;border:0;border-bottom:2px solid #d9c4a3;background:transparent;padding:4px 2px;color:var(--ink);outline:none}
+.ltryes{font-size:14px;color:#4f9e43;font-weight:700;margin-left:auto}
 /* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -6253,7 +6273,7 @@ function cafeUpdate(dt,t){
 // friendly"): the view keeps you in the middle and glides after you; it moves in step with you (cfCamDraw), so you never
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
-let cfCam=null,cfCamHome=false,cfMeTap=null;
+let cfCam=null,cfCamHome=false,cfMeTap=null,cfBrowse=false;   /* cfBrowse: you swiped the view (10-travel.js), it stays until you tap */
 // what you can tap, without boxes (Sisi, 9 Dec 2026): a tiny pixel sparkle on the thing you tapped, and a smaller twinkle
 // once when you walk up to something you can use (a seat, the menu, the cake case). Whole game pixels, gone in half a second.
 let cfSparks=[],cfNearWas=null;
@@ -6282,7 +6302,8 @@ function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
 function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
-  if(!cfCam){cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
+  if(!cfCam){cfBrowse=false;cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
+  if(cfBrowse){cafeCamClamp(V,cfCam);return;}
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
   if(a.x>gx+zx)gx=a.x-zx;else if(a.x<gx-zx)gx=a.x+zx;
@@ -16682,7 +16703,7 @@ function buy(it){
 // tests that count coins exactly: no coin appears on the lawn to be picked up on the way (a walk to the patch found one, 7 Dec)
 window.__noGroundCoins=()=>{gcoins.length=0;gcoinNext=Infinity;};
 // tests and screenshots: own n copies of a decoration
-window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};
+window.__avAt=(x,y)=>{av.x=x;av.y=y;av.target=null;browseY=null;scrollFling=null;};   /* tests: put you somewhere, the view follows */
 window.__decoOwn=(id,n)=>{const w=wallet();w.own=w.own.filter(x=>x!==id).concat(Array(n).fill(id));saveWallet();if(visiting){const v=String(visiting.id||"");visOwn[v]=(visOwn[v]||[]).filter(x=>x!==id).concat(Array(n).fill(id));}return {spots:decoSpots(id),own:ownCount(id),vis:visiting?String(visiting.id):null};};
 
 /* ---------- moving and putting away what you bought (Sisi, 13 Dec 2026) ----------
@@ -17894,7 +17915,7 @@ function zooWhen(s){   // "last night", "this morning", "on Tuesday evening"
 function mailDate(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const dd=Math.round((a-new Date(d).setHours(0,0,0,0))/864e5);
   return dd<=0?'Today':dd===1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function mailTitle(L){
-  if(L.k==='f'&&L.f==='letter')return 'From '+L.n;
+  if(L.k==='f'&&L.f==='letter')return L.y?L.n+' said yes!':'From '+L.n;
   if(L.k==='f')return L.f==='gift'?L.n+' sent you '+(vegBy(L.veg)?'a '+vegBy(L.veg).n.toLowerCase():'a gift'):L.n+' watered your plants';
   if(L.k==='h')return 'Welcome to your mailbox';
   if(L.k==='w')return 'Your week in the garden';
@@ -17902,7 +17923,7 @@ function mailTitle(L){
   return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-  if(L.k==='f')return L.f==='letter'?[cleanText(L.txt)]:[];
+  if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.g?[cleanText(L.txt)]:[];
   if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
@@ -17960,7 +17981,7 @@ function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e
   (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
   (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
   const lold=Date.now()-60*864e5;
-  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,by:e.by});});
+  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,g:e.g,y:e.y,by:e.by});});
   return out;}
 let mailFrSeen=null;
 function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
@@ -18002,15 +18023,22 @@ function renderMail(){
       if(L.g){b.disabled=true;b.textContent=L.c+' coins taken';}
       else{b.textContent='Take '+L.c+' coins';b.onclick=()=>{if(L.g)return;L.g=1;zooSave();earnCoins(L.c);renderMail();};}
       v.appendChild(b);}
+    if(L.pic)v.appendChild(ltrPicCanvas(L.pic));
+    if(L.g&&L.y)v.appendChild(ltrCoupon(L.g,'from you',''));
+    else if(L.g){v.appendChild(ltrCoupon(L.g,'for you',L.txt));ltrMine(L.by);}
     if(L.f==='letter'){v.classList.add('ltrv');const ft=document.createElement('div');ft.className='ltrfoot';
-      if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
+      if(L.g&&!L.y&&ltrCan(L.by)){if(ltrSaidYes(L.by,L.t)){const y=document.createElement('span');y.className='ltryes';y.textContent='You said yes';ft.appendChild(y);}
+        else ft.appendChild(ltrStk('Yes!',()=>ltrYes(L),'',LTR_V_STK));}
+      else if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
       const rp=document.createElement('button');rp.type='button';rp.className='mlback ltrrep';rp.textContent='Report';
-      rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.txt,g:'letter'});};ft.appendChild(rp);v.appendChild(ft);}
+      rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic?'(a picture)':L.txt,g:L.pic?'picture':'letter'});};ft.appendChild(rp);v.appendChild(ft);}
     const back=document.createElement('button');back.type='button';back.className='mlback';back.textContent='All letters';back.onclick=()=>{mailOpenI=null;renderMail();};
     body.append(v,back);return;
   }
   const list=document.createElement('div');list.className='mltl';
-  if(!SOLO&&myId&&window.__letter&&ltrFriends().length){const w=document.createElement('button');w.type='button';w.className='mlt mlw';w.setAttribute('aria-label','Write');const wt=document.createElement('span');wt.className='mt';wt.textContent='Write';w.append(ltrPadCanvas(),wt);w.onclick=()=>ltrWrite('');list.appendChild(w);}
+  if(!SOLO&&myId&&window.__letter&&ltrFriends().length){const w=document.createElement('button');w.type='button';w.className='mlt mlw';w.setAttribute('aria-label','Write');const wt=document.createElement('span');wt.className='mt';wt.textContent='Write';w.append(ltrPadCanvas(),wt);w.onclick=()=>ltrWrite('');list.appendChild(w);
+    const dw=document.createElement('button');dw.type='button';dw.className='mlt mlw';dw.setAttribute('aria-label','Draw');const dt=document.createElement('span');dt.className='mt';dt.textContent='Draw';dw.append(ltrArtCanvas(),dt);dw.onclick=()=>ltrWrite('','p');list.appendChild(dw);
+    const vw=document.createElement('button');vw.type='button';vw.className='mlt mlw';vw.setAttribute('aria-label','Voucher');const vt=document.createElement('span');vt.className='mt';vt.textContent='Voucher';vw.append(ltrVCanvas(),vt);vw.onclick=()=>ltrWrite('','v');list.appendChild(vw);}
   if(!mailAll(Z).length&&!list.children.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   mailAll(Z).forEach(m=>{const b=document.createElement('button');b.type='button';const nw=m.k==='f'?!mailFrRead(m):!m.r;b.className='mlt'+(nw?' new':'');
     const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='f'?m.n:mailTitle(m);
@@ -19287,7 +19315,9 @@ function giftOpen(){
   giftCard.textContent='';const b=vgMine().b,sent=giftSentToday();
   if(sent){const r=giftMine();const c=vegSticker(r.k,2);giftCard.appendChild(giftCell('Sent',c,()=>giftClose()));}
   else VEG.filter(v=>b[v.k]>0).forEach(v=>giftCard.appendChild(giftCell(v.n,vegSticker(v.k,2),()=>giftSend(v.k))));
-  if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));}
+  if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));
+    const pi=document.createElement('img');pi.alt='';pi.src=hudSticker(LTR_PIC_STK);giftCard.appendChild(giftCell('Picture',pi,()=>{giftClose();ltrWrite(visiting.id,'p');}));
+    const vi=document.createElement('img');vi.alt='';vi.src=hudSticker(LTR_V_STK);giftCard.appendChild(giftCell('Voucher',vi,()=>{giftClose();ltrWrite(visiting.id,'v');}));}
   const a=document.createElement('img');a.alt='';a.src=hudSticker(GIFT_ALBUM);giftCard.appendChild(giftCell('Album',a,()=>{giftClose();openMail();}));
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
@@ -19360,16 +19390,20 @@ window.__hearts_t=fid=>({mine:hrtMine().p[fid]||0,lv:hrtLevel(fid),r:hrtMine().r
    in the mailbox (10-zoo.js mailFriendL). Only friends, never blocked people; a letter can be reported. Not in the portal build.
    Public rows: like the pinboard, a letter is not secret. */
 const LTR_MAX=200,LTR_DAY=3,LTR_PTS=2;
+/* a picture instead of words (Sisi, 15 Dec 2026: "ein Bild malen"): 24 x 24 cells, one hex digit each, Garden 72 colours */
+const LTR_N=24,LTR_PAL=['#fffdf7','#2a2430','#d9483b','#f4a7b9','#f2a03a','#ffd23f','#8fd17c','#4f9e43','#9fc4ef','#4b9bd6','#8a5a36','#c9a6e8'];
+let ltrPix=null,ltrCol=1;
 let ltrAll=[],ltrAt=0,ltrTo=null,ltrSent=null;const ltrMineRow={};
 const ltrCan=id=>!SOLO&&!!window.__letter&&hrtIsFriend(id)&&!isBlocked(id);
 const ltrFriends=()=>((home&&home.fr)||[]).filter(ltrCan).map(id=>({id,n:nameOf(id)})).sort((a,b)=>a.n.localeCompare(b.n));
 function ltrMine(id){if(!ltrMineRow[id]){const r=ltrMineRow[id]={n:'',l:[]};
-    window.__letter.mine(id).then(d=>{if(!d)return;const at=new Set(r.l.map(e=>e.at));d.l.forEach(e=>{if(!at.has(e.at))r.l.push(e);});r.l.sort((a,b)=>a.at-b.at);}).catch(()=>{});}
+    r.ready=window.__letter.mine(id).then(d=>{if(!d)return;const at=new Set(r.l.map(e=>e.at));d.l.forEach(e=>{if(!at.has(e.at))r.l.push(e);});r.l.sort((a,b)=>a.at-b.at);}).catch(()=>{});}
   return ltrMineRow[id];}
 function ltrToday(id){const d0=new Date();d0.setHours(0,0,0,0);return ltrMine(id).l.filter(e=>e.at>=+d0).length;}
 /* open the mailbox on the writing paper: id = a friend, or '' for "who to?" */
-function ltrWrite(id){if(id&&!ltrCan(id))return;if(!mailM.classList.contains('show'))openMail();
-  ltrTo=id?{id,n:nameOf(id)}:{id:''};ltrSent=null;mailOpenI=null;if(id)ltrMine(id);renderMail();
+function ltrWrite(id,m){if(id&&!ltrCan(id))return;if(!mailM.classList.contains('show'))openMail();
+  m=m==='p'||m==='v'?m:'l';if(m==='p'&&(!ltrPix||!ltrTo||ltrTo.id!==id))ltrPix=new Array(LTR_N*LTR_N).fill(0);
+  ltrTo=id?{id,n:nameOf(id),m}:{id:'',m};ltrSent=null;mailOpenI=null;if(id)ltrMine(id);renderMail();
   if(id)setTimeout(()=>{const ta=document.getElementById('ltrTxt');if(ta&&!ta.disabled&&!matchMedia('(pointer:coarse)').matches)ta.focus();},50);}
 /* the envelope with a heart: the "Write" sticker and the stamp of a letter */
 const LTR_STK=P=>{P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#d9c4a3');for(let i=0;i<6;i++){P(1+i,4+i,1,1,'#d9c4a3');P(14-i,4+i,1,1,'#d9c4a3');}
@@ -19381,23 +19415,82 @@ function ltrPadCanvas(){const c=document.createElement('canvas');c.width=38;c.he
     for(let i=0;i<11;i++){const x=31-i,y=7+i;R(x,y,2,2,i<2?'#f4a7b9':i<3?'#d9c4a3':'#ffd23f');if(i>=3)R(x+1,y,1,1,'#f2a03a');}
     R(19,19,2,2,'#eab892');R(18,20,2,2,'#eab892');R(17,21,2,1,ink);R(17,22,1,1,ink);}finally{X=keep;}
   pxCanvas(c);c.className='env2';return c;}
-function ltrStk(word,on,cls){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
-  const i=document.createElement('img');i.alt='';i.src=hudSticker(LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
+/* the "Draw" tile: a framed picture, sun over a hill (38 x 32 like the envelopes) */
+function ltrArtCanvas(){const c=document.createElement('canvas');c.width=38;c.height=32;const keep=X;X=c.getContext('2d');
+  try{R(6,4,26,24,'#2a2430');R(7,5,24,22,'#c99b5c');R(9,7,20,18,'#9fc4ef');R(22,9,4,4,'#ffd23f');R(21,10,6,2,'#ffd23f');R(23,8,2,6,'#ffd23f');
+    R(9,19,20,6,'#8fd17c');R(11,17,9,2,'#8fd17c');R(13,16,5,1,'#8fd17c');R(9,23,20,2,'#4f9e43');R(12,19,2,1,'#f4a7b9');R(17,21,2,1,'#d9483b');R(11,10,4,1,'#fffdf7');R(10,11,6,1,'#fffdf7');}finally{X=keep;}
+  pxCanvas(c);c.className='env2';return c;}
+const LTR_PIC_STK=P=>{P(1,2,14,12,'#c99b5c');P(2,3,12,10,'#9fc4ef');P(10,4,2,2,'#ffd23f');P(2,10,12,3,'#8fd17c');P(4,9,5,1,'#8fd17c');P(2,12,12,1,'#4f9e43');P(5,11,1,1,'#f4a7b9');};
+/* a picture as a canvas, one pixel per cell */
+function ltrPicCanvas(p){const c=document.createElement('canvas');c.width=c.height=LTR_N;const x=c.getContext('2d');
+  for(let i=0;i<LTR_N*LTR_N;i++){x.fillStyle=LTR_PAL[parseInt(p[i],16)||0];x.fillRect(i%LTR_N,Math.floor(i/LTR_N),1,1);}c.className='ltrpic';return c;}
+function ltrPad(){const c=document.createElement('canvas');c.width=c.height=LTR_N;c.className='ltrpic ltrpad';c.setAttribute('aria-label','Your picture');const x=c.getContext('2d');
+  const cell=i=>{x.fillStyle=LTR_PAL[ltrPix[i]];x.fillRect(i%LTR_N,Math.floor(i/LTR_N),1,1);};for(let i=0;i<LTR_N*LTR_N;i++)cell(i);
+  let down=false,last=-1;const at=e=>{const r=c.getBoundingClientRect(),cx=Math.floor((e.clientX-r.left)/r.width*LTR_N),cy=Math.floor((e.clientY-r.top)/r.height*LTR_N);
+    return cx<0||cy<0||cx>=LTR_N||cy>=LTR_N?-1:cy*LTR_N+cx;};
+  const dot=i=>{ltrPix[i]=ltrCol;cell(i);};
+  const paint=e=>{const i=at(e);if(i<0||i===last)return;   /* a line from the last cell, so a fast stroke has no gaps */
+    if(last>=0){let x0=last%LTR_N,y0=Math.floor(last/LTR_N);const x1=i%LTR_N,y1=Math.floor(i/LTR_N),dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let er=dx+dy;
+      for(;;){dot(y0*LTR_N+x0);if(x0===x1&&y0===y1)break;const e2=2*er;if(e2>=dy){er+=dy;x0+=sx;}if(e2<=dx){er+=dx;y0+=sy;}}}
+    else dot(i);last=i;};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();down=true;last=-1;try{c.setPointerCapture(e.pointerId);}catch(err){}paint(e);try{Sfx.bub(.2);}catch(err){}});
+  c.addEventListener('pointermove',e=>{if(down)paint(e);});
+  ['pointerup','pointercancel'].forEach(k=>c.addEventListener(k,()=>{down=false;}));
+  return c;}
+function ltrSwatches(){const row=document.createElement('div');row.className='ltrsws';
+  LTR_PAL.forEach((col,i)=>{const b=document.createElement('button');b.type='button';b.className='ltrsw'+(i===ltrCol?' on':'');b.style.background=col;b.setAttribute('aria-label',i?'Colour '+i:'Rubber');
+    b.onclick=()=>{ltrCol=i;row.querySelectorAll('.ltrsw').forEach(q=>q.classList.toggle('on',q===b));};row.appendChild(b);});
+  return row;}
+/* a voucher for something together in real life (Sisi, 15 Dec 2026: "ein Erlebnis schenken", "real life Erlebnis"):
+   no money, nothing booked; the friend taps "Yes!" and you get that answer as a letter (their row, entry {y,g}) */
+const LTR_V=[
+  {k:'coffee',w:'Coffee',n:'Coffee together',a:P=>{P(3,5,9,7,'#fffdf7');P(12,6,2,4,'#fffdf7');P(4,5,7,2,'#8a5a36');P(5,5,3,1,'#c99b5c');P(1,12,14,2,'#d9c4a3');P(6,8,3,2,'#f4a7b9');}},
+  {k:'walk',w:'Walk',n:'A walk together',a:P=>{P(3,7,5,5,'#d9483b');P(3,10,10,3,'#d9483b');P(3,13,11,1,'#fffdf7');P(5,8,1,1,'#fffdf7');P(5,10,3,1,'#fffdf7');P(10,11,3,1,'#e8506c');}},
+  {k:'picnic',w:'Picnic',n:'A picnic',a:P=>{P(4,4,8,1,'#8a5a36');P(4,4,1,4,'#8a5a36');P(11,4,1,4,'#8a5a36');P(3,8,10,6,'#c99b5c');P(3,8,10,2,'#d9483b');P(5,8,2,2,'#fffdf7');P(9,8,2,2,'#fffdf7');P(4,12,8,1,'#8a5a36');}},
+  {k:'movie',w:'Movie',n:'Movie night',a:P=>{P(4,7,8,7,'#d9483b');P(6,7,1,7,'#fffdf7');P(9,7,1,7,'#fffdf7');P(4,4,8,3,'#fffdf7');P(5,3,2,1,'#fffdf7');P(9,3,2,1,'#fffdf7');P(6,5,1,1,'#ffd23f');P(10,4,1,1,'#ffd23f');}},
+  {k:'cook',w:'Cook',n:'Cooking together',a:P=>{P(3,7,10,6,'#9fc4ef');P(4,5,8,2,'#4b9bd6');P(7,4,2,1,'#2a2430');P(1,8,2,1,'#4b9bd6');P(13,8,2,1,'#4b9bd6');P(3,12,10,1,'#4b9bd6');P(6,9,4,1,'#fffdf7');}},
+  {k:'icecream',w:'Ice cream',n:'Ice cream date',a:P=>{P(6,9,4,3,'#eab892');P(7,12,2,2,'#eab892');P(5,4,6,5,'#f4a7b9');P(6,3,4,1,'#f4a7b9');P(7,2,2,1,'#d9483b');P(6,5,1,1,'#fffdf7');}},
+];
+const ltrV=k=>LTR_V.find(v=>v.k===k);
+const LTR_V_STK=P=>{P(1,4,14,8,'#ffd23f');P(1,4,14,1,'#f2a03a');P(1,11,14,1,'#f2a03a');P(5,4,1,8,'#fffdf7');for(let y=5;y<11;y+=2)P(5,y,1,1,'#f2a03a');P(9,6,2,1,'#e8506c');P(12,6,2,1,'#e8506c');P(9,7,5,1,'#e8506c');P(10,8,3,1,'#e8506c');P(11,9,1,1,'#e8506c');};
+/* the coupon: a dashed paper ticket with the big sticker, what it is, for whom and the note */
+function ltrCoupon(g,line1,note){const v=ltrV(g),c=document.createElement('div');c.className='ltrcp';
+  const i=document.createElement('img');i.alt='';i.src=hudSticker(v?v.a:LTR_V_STK);const h=document.createElement('div');h.className='ltrcph';h.textContent=v?v.n:'Voucher';
+  const f=document.createElement('div');f.className='ltrcpf';f.textContent=line1;c.append(i,h,f);
+  if(note){const n=document.createElement('div');n.className='ltrcpn';n.textContent=cleanText(note);c.appendChild(n);}return c;}
+/* the "Voucher" tile: a yellow ticket with a heart (38 x 32) */
+function ltrVCanvas(){const c=document.createElement('canvas');c.width=38;c.height=32;const keep=X;X=c.getContext('2d');
+  try{R(3,9,32,16,'#2a2430');R(4,10,30,14,'#ffd23f');R(4,10,30,1,'#f2d16b');R(4,23,30,1,'#f2a03a');R(2,15,3,4,'#fffdf7');R(33,15,3,4,'#fffdf7');R(2,15,1,4,'#2a2430');R(35,15,1,4,'#2a2430');
+    for(let y=11;y<23;y+=2)R(12,y,1,1,'#f2a03a');R(18,13,3,2,'#e8506c');R(23,13,3,2,'#e8506c');R(18,15,8,2,'#e8506c');R(19,17,6,1,'#e8506c');R(20,18,4,1,'#e8506c');R(21,19,2,1,'#e8506c');R(19,14,1,1,'#f4a7b9');}finally{X=keep;}
+  pxCanvas(c);c.className='env2';return c;}
+function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
+  const i=document.createElement('img');i.alt='';i.src=hudSticker(art||LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
 function ltrRender(body){
   document.getElementById('mailTabs').style.display='none';
   const back=()=>{const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent=visiting?'Album':'All letters';
     b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
   if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
-    document.getElementById('mailT').textContent='Write to';
+    document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':ltrTo.m==='v'?'Voucher for':'Write to';
     const fr=ltrFriends(),list=document.createElement('div');list.className='mltl';
     if(!fr.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No friends yet.';body.append(p,back());return;}
     fr.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='mlt';b.setAttribute('aria-label','Write to '+f.n);
       const tt=document.createElement('span');tt.className='mt';tt.textContent=f.n;b.append(mailEnvCanvas({k:'f',f:'letter'},false),tt);
-      b.onclick=()=>ltrWrite(f.id);list.appendChild(b);});
+      b.onclick=()=>ltrWrite(f.id,ltrTo.m);list.appendChild(b);});
     body.append(list,back());return;}
   document.getElementById('mailT').textContent='To '+ltrTo.n;
   const v=document.createElement('div');v.className='mlv ltrw';
-  if(ltrSent){v.classList.add('ltrdone');v.append(mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
+  if(ltrSent){v.classList.add('ltrdone');v.append(ltrSent.p?ltrPicCanvas(ltrSent.p):ltrSent.g?ltrCoupon(ltrSent.g,'for '+ltrTo.n,ltrSent.t):mailEnvCanvas({k:'f',f:'letter'},false));const p=document.createElement('p');p.textContent='Sent to '+ltrTo.n+'!';v.appendChild(p);body.append(v,back());return;}
+  if(ltrTo.m==='v'){const full=ltrToday(ltrTo.id)>=LTR_DAY;
+    if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
+    if(!ltrTo.g){const grid=document.createElement('div');grid.className='ltrvg';
+      LTR_V.forEach(o=>grid.appendChild(ltrStk(o.w,()=>{ltrTo.g=o.k;renderMail();},'',o.a)));body.append(grid,back());return;}
+    v.classList.add('ltrvw');v.appendChild(ltrCoupon(ltrTo.g,'for '+ltrTo.n,''));
+    const inp=document.createElement('input');inp.id='ltrNote';inp.type='text';inp.maxLength=60;inp.placeholder='When? Where?';inp.setAttribute('aria-label','A note');v.appendChild(inp);
+    const f2=document.createElement('div');f2.className='ltrfoot';const other=document.createElement('button');other.type='button';other.className='mlback ltrrep';other.textContent='Other';other.onclick=()=>{ltrTo.g='';renderMail();};
+    f2.append(other,ltrStk('Send',()=>ltrSendV(inp)));body.append(v,f2,back());return;}
+  if(ltrTo.m==='p'){const full=ltrToday(ltrTo.id)>=LTR_DAY,f2=document.createElement('div');f2.className='ltrfoot';
+    if(full){const p=document.createElement('p');p.className='stillsub';p.textContent='Three today. More tomorrow.';body.append(p,back());return;}
+    v.classList.add('ltrd');v.append(ltrPad(),ltrSwatches());f2.appendChild(ltrStk('Send',()=>ltrSendPic()));body.append(v,f2,back());return;}
   const h=document.createElement('div');h.className='ltrdear';h.textContent='Dear '+ltrTo.n+',';
   const ta=document.createElement('textarea');ta.id='ltrTxt';ta.maxLength=LTR_MAX;ta.rows=5;ta.setAttribute('aria-label','Your letter');
   const full=ltrToday(ltrTo.id)>=LTR_DAY;ta.disabled=full;ta.placeholder=full?'Three letters today. More tomorrow.':'';
@@ -19410,19 +19503,37 @@ async function ltrSend(ta){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.n
   const t=cleanText(ta.value.replace(/\s+/g,' ').trim().slice(0,LTR_MAX));
   if(!t){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');ta.focus();return;}
   if(ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
-  const r=ltrMine(to.id),e={t,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
+  const r=ltrMine(to.id);await r.ready;const e={t,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
   const ok=await window.__letter.save(to.id,o);ltrBusy=0;
   if(!ok){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');return;}
   r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
   if(ltrTo===to){ltrSent=e;renderMail();}}
+async function ltrSendPic(){const to=ltrTo;if(!to||!to.id||!ltrCan(to.id)||Date.now()-ltrBusy<3000||!ltrPix)return;
+  const pad=document.querySelector('#mailM .ltrpad');
+  if(!ltrPix.some(Boolean)){if(pad){pad.classList.remove('need');void pad.offsetWidth;pad.classList.add('need');}return;}
+  if(ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
+  const r=ltrMine(to.id);await r.ready;const e={p:ltrPix.map(n=>n.toString(16)).join(''),at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
+  const ok=await window.__letter.save(to.id,o);ltrBusy=0;
+  if(!ok){if(pad){pad.classList.remove('need');void pad.offsetWidth;pad.classList.add('need');}return;}
+  r.l=o.l;r.n=o.n;ltrPix=null;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
+  if(ltrTo===to){ltrSent=e;renderMail();}}
+async function ltrSendV(inp){const to=ltrTo;if(!to||!to.id||!to.g||!ltrCan(to.id)||Date.now()-ltrBusy<3000||ltrToday(to.id)>=LTR_DAY)return;ltrBusy=Date.now();
+  const r=ltrMine(to.id);await r.ready;const e={g:to.g,t:cleanText(inp.value.replace(/\s+/g,' ').trim().slice(0,60)),at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
+  const ok=await window.__letter.save(to.id,o);ltrBusy=0;if(!ok)return;
+  r.l=o.l;r.n=o.n;hrtAdd(to.id,'letter');try{Sfx.paper();Sfx.bub(.5);buzz('double');}catch(err){}
+  if(ltrTo===to){ltrSent=e;renderMail();}}
+/* "Yes!" on a voucher: an answer in my own row to them (not counted in the three a day) */
+const ltrSaidYes=(by,at)=>ltrMine(by).l.some(e=>e.y===at);
+async function ltrYes(L){if(!ltrCan(L.by))return;const r=ltrMine(L.by);await r.ready;if(ltrSaidYes(L.by,L.t))return;const e={y:L.t,g:L.g,at:Date.now()},o={n:((me()&&me().name)||'Friend').slice(0,14),l:r.l.concat(e).slice(-5)};
+  if(!await window.__letter.save(L.by,o))return;r.l=o.l;r.n=o.n;heartBurst(av.x,av.y,8);try{Sfx.yay(.5);buzz('win');}catch(err){}renderMail();}
 /* at home: look for letters now and then */
 function ltrLook(){
   if(SOLO||visiting||!myId||!window.__letter||scene!=='garden')return;
   const now=performance.now();if(ltrAt&&now-ltrAt<60000)return;ltrAt=now;
   window.__letter.list(myId).then(rows=>{if(visiting)return;const fr=(home&&home.fr)||[],out=[];
-    rows.forEach(r=>{if(fr.includes(r.by)&&!isBlocked(r.by))r.l.forEach(e=>out.push({by:r.by,n:r.n,t:e.t,at:e.at}));});
+    rows.forEach(r=>{if(fr.includes(r.by)&&!isBlocked(r.by))r.l.forEach(e=>out.push({by:r.by,n:r.n,t:e.t||'',p:e.p||'',g:e.g||'',y:e.y||0,at:e.at}));});
     ltrAll=out;if(mailM.classList.contains('show')&&!ltrTo&&mailOpenI==null)renderMail();}).catch(()=>{});}
-window.__ltrWrite=id=>ltrWrite(id||'');
+window.__ltrWrite=(id,m)=>ltrWrite(id||'',m);window.__ltrPaint=(i,c)=>{if(ltrPix){ltrPix[i]=c;}};
 window.__ltrDbg=()=>({all:ltrAll.map(e=>({by:e.by,t:e.t})),to:ltrTo&&ltrTo.id,sent:!!ltrSent});   /* the tests */
 // Camera and travel belong to the outdoor map, independently of walking.
 const FARM_TOP=627,FARM_TOP_NEED=FARM_START-FARM_TOP+60;   /* the weathervane's tip; room down to below where you stand */
@@ -19473,35 +19584,86 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  if(scene!=='garden'){browseY=null;travelTouch=null;return;}
+  scrollFlingTick();
+  if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe())travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
   }
 }
+/* Swiping up and down, garden and café (Sisi, 15 Dec 2026: "das hoch und runter wischen sollte smoother sein"): the view
+   follows the finger from where it is (no jump once the swipe starts), and when you let go it keeps the swipe's speed and
+   glides out softly, like a phone list. A touch while it glides only stops it (no walking there). */
+let scrollFling=null;
+const SCR_FRICTION=3.2,SCR_MAXV=5200;   /* how fast the glide fades (per second), the fastest swipe in CSS px per second */
+function inCafeScroll(){return scene==='house'&&hroom===5;}
+function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof inBooth==='undefined'||!inBooth);}
+function scrollGetY(){return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
+function scrollSetY(y){   /* returns false at an edge */
+  if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
+    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
+  if(scene!=='garden')return false;
+  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;return c===y;}
+function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
+function scrollFlingTick(){const f=scrollFling;if(!f)return;
+  if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
+  const now=performance.now(),dt=Math.min(.05,(now-f.t)/1000);f.t=now;
+  const y=scrollGetY()+f.v*dt;f.v*=Math.exp(-SCR_FRICTION*dt);
+  if(!scrollSetY(y)||Math.abs(f.v)*S<14)scrollFling=null;}
+function scrollTrack(p,e){const now=performance.now();p.ts.push([now,e.clientY]);while(p.ts.length>2&&now-p.ts[0][0]>100)p.ts.shift();}
+function scrollRelease(p){const now=performance.now(),q=p.ts;if(q.length<2)return;const a=q[0],b=q[q.length-1];
+  if(now-b[0]>80||b[0]-a[0]<8)return;   /* the finger rested before letting go: no glide */
+  const v=clamp((b[1]-a[1])/((b[0]-a[0])/1000),-SCR_MAXV,SCR_MAXV);if(Math.abs(v)<120)return;
+  scrollFling={v:-v/S,t:now,where:inCafeScroll()?'cafe':scene};}
+/* Swipe right in the garden: into the arcade hall; swipe left there: back to the garden (Sisi, 15 Dec 2026: "wenn ich nach
+   rechts swipe will ich im arcade landen"). A clear, quick sideways swipe only; holds and drags never count. */
+function sideSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||performance.now()-p.t0>1000)return;
+  if(dx>0&&scene==='garden'){swipeSlide(1);goScene('arcade');return;}
+  if(dx<0&&inArcSwipe()){swipeSlide(-1);goScene('garden');}}
+/* the place you leave slides away with the finger and shows the next one under it (a copy of the last picture, moved by
+   whole CSS pixels, gone after a quarter second) */
+function swipeSlide(dir){try{
+  const out=document.getElementById('cOut'),src=out&&getComputedStyle(cvs).opacity==='0'?out:cvs,r=src.getBoundingClientRect();
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);
+  c.setAttribute('aria-hidden','true');c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;image-rendering:pixelated`;
+  (out||cvs).after(c);const t0=performance.now(),D=260;
+  (function step(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);c.style.transform=`translateX(${Math.round(dir*e*innerWidth)}px)`;
+    if(k<1)requestAnimationFrame(step);else c.remove();})(t0);
+}catch(e){}}
+window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
+  const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
+  if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
+    travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
+    try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
   if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(decoDragDown(e)){travelTouch=null;return;}
+  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
-  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false};
+  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
-  const dy=e.clientY-p.y;
+  scrollTrack(p,e);
+  const dy=e.clientY-p.y,dx=e.clientX-p.x;
+  if(p.side||!p.drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){p.side=true;return;}   /* sideways: a swipe to another place, no scrolling */
   if(!p.drag&&Math.abs(dy)<8)return;
-  p.drag=true;
-  camY=browseY=clamp(p.start-dy/S,0,Math.max(0,TH-H));
+  if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
+  scrollSetY(p.start-(e.clientY-p.y)/S);
 });
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
-  if(p.drag||Math.abs(e.clientX-p.x)>12)return;
+  if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
+  if(p.side){sideSwipe(p,e);return;}
+  if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
+  if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;
 });
@@ -24983,7 +25145,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797353822"></script>
+<script src="config.js?v=1797353990"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25151,7 +25313,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 17:57';
+  const BUILD = '15.12. 17:59';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25903,7 +26065,10 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   /* ---------- letters to friends (Sisi, 15 Dec 2026): the last 5 letters to one friend, only in your own row
      gardens/<guest>/x/ltr-<host>; the host's game puts them in its mailbox ---------- */
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
-    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => ({ t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) })).filter(e => e.t && e.at) }; };
+    return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
+      if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
+      if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
+      return o; }).filter(e => (e.t || e.p || e.g) && e.at) }; };
   window.__letter = {
     async list(host) {
       if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
@@ -26157,7 +26322,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 17:57';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 17:59';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
