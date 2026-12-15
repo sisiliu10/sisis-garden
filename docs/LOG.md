@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 09:20: Freundschafts-Herzen (live)
+- Sisi: "Ja" (bauen), "Ja" (live). Punkte für Freunde (Gießen 1, Geschenk 3, Lama 1, Winken/Umarmen/Küssen 1, max 6 am Tag) in der eigenen Zeile `hearts`; beide Seiten zusammen ergeben 0-5 Herzen; neues Herz: Herzregen, 10 Münzen mal Herzzahl. Herzen oben auf der Sticker-Karte und auf der Freundesseite.
+- Note: Die Tee-Herzen am Haus (10-house.js) sind Nachbar-Herzen, nicht diese.
+
 ## 15 Dec 2026, 08:30: Haus-Upgrades Runde 2 (live, Sisi: "Alles live was noch nicht live ist")
 - Werkzeuge haben Stufen 2 und 3 (Karte in der Scheune: Punkte, nächster Effekt, Preis in Münzen + Holz), Kauf zeigt "LEVEL n!".
 - Baumhaus als Hausart (1500 + 20 Holz). Ofen-Upgrade: in der Küche kochen (Marmelade, Salat, Suppe, Kuchen), Ida kauft ein Gericht am Tag.
