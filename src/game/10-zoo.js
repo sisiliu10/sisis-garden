@@ -81,10 +81,9 @@ function zooTally(){
   const z=Object.assign(zooCtx(),{rain:false}),got=[];
   for(let s=Math.max(Z.t+1,cur-ZOO_BACK);s<cur;s++)zooWho(myId,s,z).forEach(a=>{if(zooCount(Z,a.k,s))got.push([a.k,s]);});
   let ch=cur-1>Z.t;if(ch)Z.t=cur-1;
-  if(got.length){const top=Z.m[0],c=got.reduce((n,[k])=>n+zooA(k).c,0);
-    if(top&&top.k==='v'&&!top.r&&!top.g){top.l=top.l.concat(got).slice(-80);top.c=Math.min(200,top.c+c);top.t=now;}
-    else zooLetter({i:'v'+cur,t:now,k:'v',l:got,c:Math.min(200,c)});}
-  const wk=zooWeekKey(now);if(Z.w!==wk){if(Z.f&&Z.f<wk)zooLetter({i:'w'+wk.replace(/-/g,''),t:now,k:'w',x:zooWeek(wk)});Z.w=wk;ch=true;}
+  /* Sisi, 15 Dec 2026: "Zu viele Briefe, sollte eher von Freunden kommen": animals still come and go into the album, but
+     write no letters any more, and there is no weekly letter; the mailbox holds what friends did (mailFriendL) */
+  const wk=zooWeekKey(now);if(Z.w!==wk){Z.w=wk;ch=true;}
   if(ch||got.length)zooSave();
 }
 // a look back at the week before the Monday wk: watering, the most cared-for plant, who came, who is thirsty.
@@ -98,7 +97,7 @@ function zooWeek(wk){
   const v={},z=Object.assign(zooCtx(),{rain:false});for(let s=zooSlot(start);s<zooSlot(end);s++)zooWho(myId,s,z).forEach(a=>{v[a.k]=(v[a.k]||0)+1;});
   return {d:days.size,n,top:top?nm(top):'',th:th?nm(th):'',v:Object.entries(v).sort((a,b)=>b[1]-a[1]).slice(0,8)};
 }
-const zooUnread=()=>zooState().m.filter(m=>!m.r||(m.k==='v'&&m.c&&!m.g)).length;
+const zooUnread=()=>zooState().m.filter(m=>m.k==='h'&&!m.r).length+mailFriendL().filter(m=>!mailFrRead(m)).length;
 
 /* ---------- in the garden ---------- */
 let zooNow=[], zooAt=-1e9, zooTallyAt=-1e9, zooTaken=[];
@@ -289,13 +288,15 @@ function zooWhen(s){   // "last night", "this morning", "on Tuesday evening"
 function mailDate(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const dd=Math.round((a-new Date(d).setHours(0,0,0,0))/864e5);
   return dd<=0?'Today':dd===1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function mailTitle(L){
+  if(L.k==='f')return L.f==='gift'?L.n+' sent you '+(vegBy(L.veg)?'a '+vegBy(L.veg).n.toLowerCase():'a gift'):L.n+' watered your plants';
   if(L.k==='h')return 'Welcome to your mailbox';
   if(L.k==='w')return 'Your week in the garden';
   const ks=[...new Set(L.l.map(e=>e[0]))];
   return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-  if(L.k==='h')return ['Animals visit your garden, often while you are away. What stands in the garden decides who comes.','When someone has been here, a note lands in this mailbox, often with a small gift. Every Monday a letter looks back on your week.','The album keeps everyone who has come by.'];
+  if(L.k==='f')return [];
+  if(L.k==='h')return ['Friends write here: when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
     if(x.top)P.push(x.top+' got the most care.');
@@ -330,9 +331,11 @@ function mailEnvCanvas(m,open){
     if(!open){tri(by,by+12,pap);R(0,by,W2,1,ink);R(17,by+10,5,4,'#d9483b');R(16,by+11,7,2,'#d9483b');R(17,by+11,2,1,'#e8506c');R(18,by+13,3,1,'#c96f6f');}   /* the shut flap and its wax seal */
     /* the stamp: perforated edge, a picture of who wrote */
     const sx=24,sy=by+3,SW=12,SH=12;R(sx,sy,SW,SH,pap);for(let k=0;k<SW;k+=2){R(sx+k,sy,1,1,sh);R(sx+k,sy+SH-1,1,1,sh);}for(let k=0;k<SH;k+=2){R(sx,sy+k,1,1,sh);R(sx+SW-1,sy+k,1,1,sh);}
-    const bg=m.k==='w'?'#9fc4ef':m.k==='h'?'#b8e0a8':'#a8e0da';R(sx+1,sy+1,SW-2,SH-2,bg);
+    const bg=m.k==='f'?'#ffb3c4':m.k==='w'?'#9fc4ef':m.k==='h'?'#b8e0a8':'#a8e0da';R(sx+1,sy+1,SW-2,SH-2,bg);
     const ks=m.k==='v'?[...new Set((m.l||[]).map(e=>e[0]))]:[];
-    if(m.k==='w'){const cx=sx+5,cy=sy+5;R(cx-1,cy-1,4,4,'#ffd23f');R(cx,cy-2,2,6,'#ffd23f');R(cx-2,cy,6,2,'#ffd23f');R(cx,cy,2,2,'#f2a03a');}
+    if(m.k==='f'&&m.f==='water'){R(sx+5,sy+2,2,1,'#5b9bd5');R(sx+4,sy+3,4,2,'#5b9bd5');R(sx+3,sy+5,6,3,'#5b9bd5');R(sx+4,sy+8,4,1,'#3f6fae');R(sx+4,sy+5,1,2,'#9fd4e8');}
+    else if(m.k==='f'){R(sx+2,sy+4,8,6,'#c9925e');R(sx+2,sy+4,8,1,'#e6b17e');R(sx+5,sy+4,2,6,'#d9483b');R(sx+2,sy+6,8,1,'#d9483b');R(sx+4,sy+2,1,2,'#d9483b');R(sx+7,sy+2,1,2,'#d9483b');}
+    else if(m.k==='w'){const cx=sx+5,cy=sy+5;R(cx-1,cy-1,4,4,'#ffd23f');R(cx,cy-2,2,6,'#ffd23f');R(cx-2,cy,6,2,'#ffd23f');R(cx,cy,2,2,'#f2a03a');}
     else if(m.k==='h'||!ks.length||!zooA(ks[0])){R(sx+5,sy+4,1,5,'#2f7a3a');R(sx+3,sy+4,2,1,'#4f9e43');R(sx+2,sy+3,2,1,'#4f9e43');R(sx+6,sy+3,2,1,'#4f9e43');R(sx+7,sy+2,2,1,'#4f9e43');R(sx+3,sy+9,5,1,'#8a5a36');}
     else{X.save();X.beginPath();X.rect(sx+1,sy+1,SW-2,SH-2);X.clip();zooDraw(ks[0],sx+6,sy+SH-2,1.1,1,0,false,null);X.restore();}
   }finally{X=keep;}
@@ -343,6 +346,17 @@ function animalCanvas(k,seen,w,h){
   try{zooDraw(k,Math.floor(w/2),h-(k==='duck'||k==='heron'?2:1),1.1,1,0,false,seen?null:'#d6cdc2');}finally{X=keep;}
   pxCanvas(c);return c;
 }
+/* letters from friends (Sisi, 15 Dec 2026): made from what friends did, read from their own rows (10-gift.js, 10-flora.js);
+   nothing stored but which ones you opened, on this device */
+function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e5;
+  (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
+  (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
+  return out;}
+let mailFrSeen=null;
+function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
+const mailFrRead=m=>mailFrSet().has(m.i);
+function mailFrMark(m){const s=mailFrSet();if(s.has(m.i))return;s.add(m.i);try{localStorage.setItem('garden-fmail-'+(myId||'me'),JSON.stringify([...s].slice(-200)));}catch(e){}}
+const mailAll=Z=>mailFriendL().concat(Z.m.filter(m=>m.k==='h')).sort((a,b)=>b.t-a.t);
 function renderMail(){
   const own=!visiting,Z=own?zooState():(mailHost||{a:{},m:[]}),body=document.getElementById('mailBody');body.innerHTML='';
   document.getElementById('mailT').textContent=own?'Mailbox':((visiting.data&&visiting.data.name)||'Friend')+'’s album';
@@ -359,9 +373,9 @@ function renderMail(){
       d.append(animalCanvas(a.k,!!n),nm,c);grid.appendChild(d);});
     body.append(sub,grid);return;
   }
-  const L=mailOpenI&&Z.m.find(m=>m.i===mailOpenI);
+  const L=mailOpenI&&mailAll(Z).find(m=>m.i===mailOpenI);
   if(L){
-    if(!L.r){L.r=1;zooSave();}
+    if(L.k==='f')mailFrMark(L);else if(!L.r){L.r=1;zooSave();}
     const v=document.createElement('div');v.className='mlv';
     const h=document.createElement('div');h.className='mh';h.textContent=mailTitle(L);
     const dt=document.createElement('div');dt.className='md';dt.textContent=mailDate(L.t);v.append(h,dt);
@@ -381,9 +395,9 @@ function renderMail(){
     body.append(v,back);return;
   }
   const list=document.createElement('div');list.className='mltl';
-  if(!Z.m.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
-  Z.m.forEach(m=>{const b=document.createElement('button');b.type='button';const nw=!m.r||(m.k==='v'&&m.c&&!m.g);b.className='mlt'+(nw?' new':'');
-    const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='w'?'Your week':mailTitle(m);
+  if(!mailAll(Z).length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
+  mailAll(Z).forEach(m=>{const b=document.createElement('button');b.type='button';const nw=m.k==='f'?!mailFrRead(m):!m.r;b.className='mlt'+(nw?' new':'');
+    const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='f'?m.n:mailTitle(m);
     const dd=document.createElement('span');dd.className='md';dd.textContent=mailDate(m.t);
     b.setAttribute('aria-label',mailTitle(m)+', '+mailDate(m.t)+(nw?', new':''));
     b.append(mailEnvCanvas(m,!nw),tt,dd);b.onclick=()=>{mailOpenI=m.i;renderMail();};list.appendChild(b);});
