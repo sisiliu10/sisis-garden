@@ -218,7 +218,7 @@ function drawGnome(x,y,k){   // k: which copy; the 2nd and 3rd wear other hat co
 // garden decorations as depth-sorted items
 /* the catalogue on a little wooden stand by the barn (Sisi, 15 Dec 2026: "irgendwo sollte der Katalog zu sehen sein, so
    wie bei Panfu"): tap it, you walk over and the book opens. Every so often a page lifts. */
-const CAT_STAND={x:88,y:662};
+const CAT_STAND={x:88,y:662},CAT_STAND_ON=false;   /* Sisi, 15 Dec 2026: "Katalog bitte nicht im Garten": the stand is off, the catalogue opens from the coins */
 function drawCatStand(t){const {x,y}=CAT_STAND,W='#8a5a36',Wl='#c99260',Wd='#5a3420',P='#e8506c',L='#cfd6da';
   X.globalAlpha=.22;ell(x+1,y,8,2,'#1e3a1e');X.globalAlpha=1;
   R(x-4,y-1,10,2,Wd);R(x-4,y-1,10,1,W);R(x,y-10,2,9,W);R(x,y-10,1,9,Wl);   /* foot and post */
@@ -233,10 +233,10 @@ function drawCatStand(t){const {x,y}=CAT_STAND,W='#8a5a36',Wl='#c99260',Wd='#5a3
   R(x+7,y-8,3,1,'#f4a7b9');R(x+8,y-9,1,3,'#f4a7b9');R(x+8,y-8,1,1,'#ffd23f');R(x+10,y-9,3,1,'#fffdf7');R(x+11,y-10,1,3,'#fffdf7');R(x+11,y-9,1,1,'#ffd23f');
   R(x-9,y-22,1,1,'#ffd23f');R(x+10,y-22,1,1,'#ffd23f');R(x-9,y-15,1,1,'#ffd23f');R(x+10,y-15,1,1,'#ffd23f');   /* gold corners */
 }
-function catStandAt(lx,ly){return scene==='garden'&&Math.abs(lx-CAT_STAND.x)<11&&ly>CAT_STAND.y-26&&ly<CAT_STAND.y+4;}
-function catStandBlocked(x,y){return Math.abs(x-CAT_STAND.x)<6&&y>CAT_STAND.y-3&&y<CAT_STAND.y+2;}
+function catStandAt(lx,ly){return CAT_STAND_ON&&scene==='garden'&&Math.abs(lx-CAT_STAND.x)<11&&ly>CAT_STAND.y-26&&ly<CAT_STAND.y+4;}
+function catStandBlocked(x,y){return CAT_STAND_ON&&Math.abs(x-CAT_STAND.x)<6&&y>CAT_STAND.y-3&&y<CAT_STAND.y+2;}
 function decoItems(t){
-  const L=[{y:CAT_STAND.y,d:()=>drawCatStand(t)}],night=skyState().night>.3;
+  const L=CAT_STAND_ON?[{y:CAT_STAND.y,d:()=>drawCatStand(t)}]:[],night=skyState().night>.3;
   decoSpots('bench').forEach(([x,y])=>L.push({y,d:()=>drawBench(x,y)}));
   decoSpots('lant').forEach(([lx,ly])=>L.push({y:ly,d:()=>drawLantern(lx,ly,t,night)}));
   arrMarks(t).forEach(o=>L.push(o));
@@ -729,7 +729,7 @@ const BIG_FIX={
   ggnome:{a:()=>LV_SPOT.ggnome,s:(x,y)=>{LV_SPOT.ggnome[0]=x;LV_SPOT.ggnome[1]=y;},f:[-10,-4,10,2],on:()=>lvHere()>=10,hit:(x,y)=>Math.abs(x-LV_SPOT.ggnome[0])<12&&y>LV_SPOT.ggnome[1]-26&&y<LV_SPOT.ggnome[1]+3},
   crate:{a:()=>[VCRATE.x,VCRATE.y],s:(x,y)=>{VCRATE.x=x;VCRATE.y=y;},f:[-14,-5,14,2],hit:(x,y)=>vgCrateAt(x,y)},
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
-  stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],hit:(x,y)=>catStandAt(x,y)},
+  stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)}};
 const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
