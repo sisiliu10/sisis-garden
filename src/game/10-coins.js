@@ -27,6 +27,11 @@ const SHOP=[
   {id:'straw',n:'Straw hat',p:45,g:'Outfit',acc:1},
   {id:'crown',n:'Crown',p:225,g:'Outfit',acc:1},
   {id:'bait',n:'Bait for 5 casts',p:20,g:'Pond',use:1},
+  /* Mochi's beds (10-alpaca.js, Sisi 15 Dec 2026): bought here or in the Nap tray, picked in the Nap tray */
+  {id:'abpil',n:'Pillow bed',p:80,g:'Alpaca'},
+  {id:'abbsk',n:'Basket bed',p:150,g:'Alpaca'},
+  {id:'abcld',n:'Cloud bed',p:300,g:'Alpaca'},
+  {id:'abroy',n:'Royal bed',p:600,g:'Alpaca'},
   // magic potions (10-potion.js): drunk right away, two minutes each; cheap on purpose, they are for playing with friends
   {id:'potg',n:'Giant potion',p:20,g:'Potions',use:1,pot:'g'},
   {id:'potm',n:'Strong potion',p:15,g:'Potions',use:1,pot:'m'},
@@ -278,10 +283,11 @@ function drawHat(r,acc,side){
 /* ---------- shop ---------- */
 const shopM=document.getElementById('shopM');
 function shopPreview(it,bare){
-  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||[32,26];cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
+  const cv=document.createElement('canvas');const SZ={car:[64,36],tree:[104,118],sofa:[50,26],pshelf:[28,40]}[it.id]||(it.g==='Alpaca'?[48,28]:[32,26]);cv.width=SZ[0];cv.height=SZ[1];const c=cv.getContext('2d'),keep=X;X=c;
   try{
     if(it.acc){drawAvatar(c,16,30,Object.assign({},me().look,{acc:it.id,hat:'none'}),{shadow:false,t:0});}   // a hat you wear would hide the item
     else if(it.pot)potBottle(8,2,it.pot);
+    else if(it.g==='Alpaca')c.drawImage(alpBedPic(it.id),0,0);
     else if(it.id==='bench')drawBench(16,23);
     else if(it.id==='lant'){drawLantern(10,25,0,false);drawLantern(22,25,0,false);}
     else if(it.id==='arch'){[4,27].forEach(px=>{R(px,10,2,15,'#3c8a3a');R(px,16,2,2,'#e8506c');R(px,21,2,2,'#f4a7c4');});for(let a=0;a<=Math.PI;a+=.1){const px=Math.round(16+Math.cos(a)*11.5),py=Math.round(11-Math.sin(a)*8);R(px-1,py-1,3,3,'#3c8a3a');}
@@ -318,7 +324,7 @@ function shopPrice(b,it){b.innerHTML='<i class="ci"></i>'+it.p;b.setAttribute('a
    leaf through. Each paper page holds two things (the dream buys get a page each) as die-cut stickers with the name and
    price under them; a tap opens a small card with Buy. Phone: one page at a time; wider screens: two pages side by side.
    Turn pages with the curled corners, a swipe or the arrow keys. The cover lists the chapters. Own art and names. */
-const CAT_GRPS=['Garden','Potions','Cottage','Outfit','Pond'];
+const CAT_GRPS=['Garden','Potions','Cottage','Alpaca','Outfit','Pond'];
 const CAT_SOLO=['tree','car'];
 let catAt=0,catPages=null;
 function catBuild(){

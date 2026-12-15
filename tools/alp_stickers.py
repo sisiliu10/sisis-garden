@@ -129,10 +129,65 @@ def out(c,w=None,h=None,ox=0,oy=0):
   c.outline();rows,pal=c.rows()
   if w: rows=[r[ox:ox+w] for r in rows[oy:oy+h]]
   return [rows,pal]
+
+# Mochi's beds (Sisi, 15 Dec 2026: "verschiedene Betten für sein Lama haben und kaufen"): 48 x 28, placed under the portrait at
+# x 4, y 19; a back layer (behind Mochi) and a front rim (in front, hides the legs so it sits in it)
+M.update({'hay':['fff1a8','ffd23f','f2d16b','dfa868','8a5a36'],'cush':['ffffff','f4a7b9','eba3bb','b97a8c','6b4430'],
+  'wick':['dfa868','c99b5c','a06c48','8a5a36','4a3830'],'cld':['ffffff','fffdf7','eef3f2','cfd6da','7a90c2'],
+  'roy':['c9a6e8','c9a6e8','6a3aa0','221a42','17132e'],'chk':['fffdf7','fffdf7','eef3f2','cfd6da','9f9ca2']})
+def bedc():
+  global N
+  N=48;return C(),C()
+def crop28(c):
+  c.outline();rows,pal=c.rows();return [rows[:28],pal]
+def hay():
+  b,f=bedc();b.ell(26,19,20,6,'hay');f.ell(26,23.5,22,4.8,'hay')
+  for c,y0 in ((b,15),(f,21)):
+    for i,x in enumerate(range(8,46,3)):
+      if c.g[y0+(i%3)][x]: c.line(x,y0+(i%3),x+2,y0+(i%3)-1,'hay',3 if i%2 else 0)
+  return b,f
+def pillow():
+  b,f=bedc();b.ell(26,18,21,6.5,'cush');f.ell(26,23.5,23,4.6,'cush')
+  for x in (14,26,38): f.put(x,23,'cush',3)
+  f.line(6,22,46,22,'cush',0)
+  return b,f
+def basket():
+  b,f=bedc();b.ell(26,17,21,4,'wick');b.ell(26,18,18,2.6,'red',shade=False)
+  f.poly([(4,19),(48,19),(45,27.5),(7,27.5)],'wick')
+  for y in range(19,28):
+    for x in range(N):
+      g=f.g[y][x]
+      if g and g[0]=='wick': f.g[y][x]=('wick',1 if (x//3+y//2)%2 else 3 if y>25 else 2)
+  for x in range(4,48): f.put(x,19,'wick',0 if x%2 else 1)
+  for x in range(10,30):                     # the checked blanket hanging over the edge
+    for y in range(18,22+ (x%5==0)):
+      f.put(x,y,'red' if ((x//2+y//2)%2) else 'chk',1)
+  return b,f
+def cloud():
+  b,f=bedc()
+  for cx,cy,r in ((10,18,5),(18,15,6),(28,14,6.5),(38,16,6),(45,19,4.5)): b.ell(cx,cy,r,r*.9,'cld')
+  for cx,cy,r in ((7,23,4.6),(15,22.5,5),(24,23,5.2),(33,22.5,5),(42,23,4.8)): f.ell(cx,cy,r,r*.9,'cld')
+  for x,y in ((12,20),(31,19),(44,22)): f.put(x,y,'gold',1)
+  return b,f
+def royal():
+  b,f=bedc()
+  b.ell(26,18,21,5,'roy')
+  f.poly([(5,20),(46,20),(46,27.5),(5,27.5)],'roy')
+  for x in range(5,47): f.put(x,20,'gold',1);f.put(x,27,'gold',3)
+  for x in (5,46):
+    for y in range(17,28): f.put(x,y,'gold',2 if x==46 else 1)
+    f.ell(x+.5,16,1.8,1.8,'gold')
+  for x in (15,25,35): f.put(x,23,'gold',0);f.put(x,24,'gold',2)
+  return b,f
+BEDS=dict(hay=hay,abpil=pillow,abbsk=basket,abcld=cloud,abroy=royal)
 res={k:out(f()) for k,f in STK.items()}
-p=portrait();face(p);res['bust']=out(p,43,47,0,0)
+p=portrait();face(p);res['bust']=out(p,43,47,0,0);N=24
 print('const ALP_STK='+json.dumps({k:v for k,v in res.items() if k!='bust'},separators=(',',':'))+';')
 print('const ALP_PORT='+json.dumps(res['bust'],separators=(',',':'))+';')
+bd={}
+for k,fn in BEDS.items():
+  b,f=fn();bd[k]=[crop28(b),crop28(f)]
+print('const ALP_BEDS='+json.dumps(bd,separators=(',',':'))+';')
 if len(sys.argv)>1:
   from PIL import Image
   sc=6;W=4*30+50;im=Image.new('RGB',(W*sc,52*sc),'#8fa0d6')
@@ -144,4 +199,10 @@ if len(sys.argv)>1:
           col=pal[ch];im.paste(tuple(int(col[j:j+2],16) for j in (1,3,5)),((ox+x)*s,(oy+y)*s,(ox+x+1)*s,(oy+y+1)*s))
   for i,k in enumerate(STK): blit(res[k],2+i*30,2,sc)
   im.paste((168,224,218),(122*sc,2*sc,167*sc,51*sc));blit(res['bust'],123,3,sc)
+  im2=Image.new('RGB',(5*54*sc,52*sc),'#9fc4ef')
+  for i,k in enumerate(BEDS):
+    ox=i*54+1
+    blit=lambda st,x,y,s=sc,im=im2:[im.paste(tuple(int(st[1][ch][j:j+2],16) for j in (1,3,5)),((x+i2)*s,(y+j2)*s,(x+i2+1)*s,(y+j2+1)*s)) for j2,r in enumerate(st[0]) for i2,ch in enumerate(r) if ch!='.']
+    blit(bd[k][0],ox+4,19+2);blit(res['bust'],ox,2);blit(bd[k][1],ox+4,19+2)
+  im2.save(sys.argv[1].replace('.png','-beds.png'))
   im.save(sys.argv[1])

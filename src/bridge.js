@@ -757,7 +757,7 @@
   const alpDoc = o => {
     o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0))), lv = v => Math.round(Math.max(1, Math.min(7, +v || 7)) * 100) / 100;
     return { v: n(o.v, 1e9), n: String(o.n || '').replace(/[^A-Za-z0-9 '\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12), f: lv(o.f), j: lv(o.j), r: lv(o.r), c: lv(o.c),
-      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12) };
+      t: n(o.t, 4e12), z: n(o.z, 4e12), w: DAY(o.w), pd: DAY(o.pd), pn: n(o.pn, 999), rb: n(o.rb, 4e12), b: ['hay', 'abpil', 'abbsk', 'abcld', 'abroy'].includes(o.b) ? o.b : 'hay' };
   };
   window.__alp = {
     async load(id) {

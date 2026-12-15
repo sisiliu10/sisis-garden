@@ -50,6 +50,9 @@ EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots
     ('alp-feed', ["goHome()", "window.__area('meadow')", "__alpSet({f:2,j:6,r:5,c:5,z:0})", "__alpCrate({carrot:2})", "openAlpCard()", "alpAct('Feed')"], 0.6),   # mid-chew
     ('alp-brush', ["goHome()", "window.__area('meadow')", "__alpSet({f:6,j:6,r:5,c:2,z:0})", "openAlpCard()", "alpBrushSet(true);alpLast=[30,70];alpRub=60;alpRubAt(95,75)"], 0.25),   # brushing, a tuft flies
     ('alp-tray', ["goHome()", "window.__area('meadow')", "__alpSet({f:3,j:6,r:5,c:5,z:0})", "__alpCrate({carrot:2,pumpkin:1})", "openAlpCard()", "alpFeedMode()"], 0.5),   # the food tray
+    ('alp-bed', ["goHome()", "window.__area('meadow')", "__vgCoins(500)", "__alpSet({f:5,j:6,r:2,c:5,z:0,b:'hay'})", "openAlpCard()", "alpNapMode()", "alpTrayI=2;alpTray()"], 0.5),   # asleep in the hay, the basket bed for sale
+    ('alp-bed2', ["goHome()", "window.__area('meadow')", "__vgCoins(500)", "__alpSet({f:5,j:6,r:2,c:5,z:0,b:'hay'})", "openAlpCard()", "alpNapMode()", "alpBedTap('abcld')"], 2.0),   # bought the cloud bed
+    ('alp-cat', ["goHome()", "openShop()", "__catGo('abpil')"], 0.8),   # the beds in the catalogue
     ('alp-wish', ["goHome()", "window.__area('meadow')", "__alpSet({f:1,j:5,r:5,c:5,z:0})", "openAlpCard()"], 0.8),   # it wants food: the bubble in the picture
     ('alp-sleep', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:5,j:5,r:2,c:5,z:0})", "alpAct('Nap')"], 1.5),   # lying down with little z's
     ('garden-home', ["goHome()", "travelTo('garden')"], 2.0),   # the home area at the top (title, HUD)
