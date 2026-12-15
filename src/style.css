@@ -2190,8 +2190,10 @@ body.binOn #prompt{visibility:hidden}
 /* simpler and aligned (Sisi, 15 Dec 2026): only the star with the number, centred on the row of stickers top right */
 #lvl.lvlp{top:8px;left:8px}
 #lvl .lvc{display:none}
-/* bigger, rounded (Sisi, 15 Dec 2026: "größer und mehr smooth"): 23 x 23 at 2 px */
-#lvl.lvlp{top:2px;left:4px}
-#lvl .lvsw,#lvl .lvstar{width:46px;height:46px}
-#lvl .lvsn{top:18px;font-size:14px;line-height:14px}
-@media (min-width:561px){#lvl.lvlp{top:7px;left:10px}.hud.l{left:62px;top:20px}}
+/* a HUD sticker like the ones on the right (Sisi, 15 Dec 2026: the flat star "doesn't fit the remaining design") */
+#lvl.lvlp{top:12px;left:12px}
+#lvl .lvstar{display:none}
+#lvl .lvsw{width:36px;height:36px;background:no-repeat center/36px 36px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28))}
+#lvl .lvsn{top:calc(100% - 4px);left:-8px;right:-8px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600}
+@media (max-width:560px){#lvl .lvsw{width:var(--hstz,32px);height:var(--hstz,32px);background-size:var(--hstz,32px) var(--hstz,32px)}}
+@media (min-width:561px){#lvl.lvlp{top:12px;left:12px}.hud.l{left:60px;top:20px}}
