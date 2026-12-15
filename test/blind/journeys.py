@@ -1547,13 +1547,13 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Album"], str(g))
+        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher", "Album"], str(g))
         c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
         chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
         chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Album"], str(G(pg)))
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher", "Album"], str(G(pg)))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1619,6 +1619,13 @@ def friend_letter(pw, chk, device):
         chk("the letter reads what he wrote", "Come fishing tonight?" in pg.locator("#mailM .mlv").inner_text())
         c.press(pg.locator("#mailM .ltrstk[aria-label=Reply]")); pg.wait_for_timeout(600)
         chk("Reply opens the paper to André", L(pg)["to"] == "uid-andre" and seen(pg.locator("#ltrTxt")))
+        pg.evaluate("()=>window.__ltrWrite('uid-andre','v')"); pg.wait_for_timeout(500)
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Picnic]")); pg.wait_for_timeout(400)
+        pg.fill("#ltrNote", "Sunday?")
+        c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
+        row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
+        e = (row or {}).get("l", [{}])[-1]
+        chk("a voucher for real life: picnic with a note, in her own row", e.get("g") == "picnic" and e.get("t") == "Sunday?", str(row)[:200])
     finally:
         c.close()
 

@@ -288,7 +288,7 @@ function zooWhen(s){   // "last night", "this morning", "on Tuesday evening"
 function mailDate(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const dd=Math.round((a-new Date(d).setHours(0,0,0,0))/864e5);
   return dd<=0?'Today':dd===1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function mailTitle(L){
-  if(L.k==='f'&&L.f==='letter')return 'From '+L.n;
+  if(L.k==='f'&&L.f==='letter')return L.y?L.n+' said yes!':'From '+L.n;
   if(L.k==='f')return L.f==='gift'?L.n+' sent you '+(vegBy(L.veg)?'a '+vegBy(L.veg).n.toLowerCase():'a gift'):L.n+' watered your plants';
   if(L.k==='h')return 'Welcome to your mailbox';
   if(L.k==='w')return 'Your week in the garden';
@@ -296,7 +296,7 @@ function mailTitle(L){
   return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-  if(L.k==='f')return L.f==='letter'&&!L.pic?[cleanText(L.txt)]:[];
+  if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.g?[cleanText(L.txt)]:[];
   if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
@@ -354,7 +354,7 @@ function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e
   (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
   (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
   const lold=Date.now()-60*864e5;
-  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,by:e.by});});
+  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,g:e.g,y:e.y,by:e.by});});
   return out;}
 let mailFrSeen=null;
 function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
@@ -397,8 +397,12 @@ function renderMail(){
       else{b.textContent='Take '+L.c+' coins';b.onclick=()=>{if(L.g)return;L.g=1;zooSave();earnCoins(L.c);renderMail();};}
       v.appendChild(b);}
     if(L.pic)v.appendChild(ltrPicCanvas(L.pic));
+    if(L.g&&L.y)v.appendChild(ltrCoupon(L.g,'from you',''));
+    else if(L.g){v.appendChild(ltrCoupon(L.g,'for you',L.txt));ltrMine(L.by);}
     if(L.f==='letter'){v.classList.add('ltrv');const ft=document.createElement('div');ft.className='ltrfoot';
-      if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
+      if(L.g&&!L.y&&ltrCan(L.by)){if(ltrSaidYes(L.by,L.t)){const y=document.createElement('span');y.className='ltryes';y.textContent='You said yes';ft.appendChild(y);}
+        else ft.appendChild(ltrStk('Yes!',()=>ltrYes(L),'',LTR_V_STK));}
+      else if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
       const rp=document.createElement('button');rp.type='button';rp.className='mlback ltrrep';rp.textContent='Report';
       rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic?'(a picture)':L.txt,g:L.pic?'picture':'letter'});};ft.appendChild(rp);v.appendChild(ft);}
     const back=document.createElement('button');back.type='button';back.className='mlback';back.textContent='All letters';back.onclick=()=>{mailOpenI=null;renderMail();};
@@ -406,7 +410,8 @@ function renderMail(){
   }
   const list=document.createElement('div');list.className='mltl';
   if(!SOLO&&myId&&window.__letter&&ltrFriends().length){const w=document.createElement('button');w.type='button';w.className='mlt mlw';w.setAttribute('aria-label','Write');const wt=document.createElement('span');wt.className='mt';wt.textContent='Write';w.append(ltrPadCanvas(),wt);w.onclick=()=>ltrWrite('');list.appendChild(w);
-    const dw=document.createElement('button');dw.type='button';dw.className='mlt mlw';dw.setAttribute('aria-label','Draw');const dt=document.createElement('span');dt.className='mt';dt.textContent='Draw';dw.append(ltrArtCanvas(),dt);dw.onclick=()=>ltrWrite('','p');list.appendChild(dw);}
+    const dw=document.createElement('button');dw.type='button';dw.className='mlt mlw';dw.setAttribute('aria-label','Draw');const dt=document.createElement('span');dt.className='mt';dt.textContent='Draw';dw.append(ltrArtCanvas(),dt);dw.onclick=()=>ltrWrite('','p');list.appendChild(dw);
+    const vw=document.createElement('button');vw.type='button';vw.className='mlt mlw';vw.setAttribute('aria-label','Voucher');const vt=document.createElement('span');vt.className='mt';vt.textContent='Voucher';vw.append(ltrVCanvas(),vt);vw.onclick=()=>ltrWrite('','v');list.appendChild(vw);}
   if(!mailAll(Z).length&&!list.children.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   mailAll(Z).forEach(m=>{const b=document.createElement('button');b.type='button';const nw=m.k==='f'?!mailFrRead(m):!m.r;b.className='mlt'+(nw?' new':'');
     const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='f'?m.n:mailTitle(m);
