@@ -179,6 +179,7 @@ function renderFbPage(){
   const pg=el('div','apage');box.appendChild(pg);
   const back=el('button','fbback','← back');back.type='button';back.onclick=()=>fbOne(false);pg.appendChild(back);
   const hd=el('div','ahead');const h=el('h3','',own?'My page':d.name);hd.appendChild(h);
+  const lvl=own?vgLvMine().l:lvOf(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(lvl>=10)h.appendChild(lvBadge());   /* the level 10 badge (12-levels.js) */
   if(d.handle)hd.appendChild(el('span','fh','@'+d.handle));pg.appendChild(hd);
   const ph=el('div','aphoto');const inner=el('div','ph');inner.style.backgroundColor=bg.c;inner.appendChild(avatarCv(d.look,'big'));ph.appendChild(inner);
   pg.appendChild(ph);
@@ -195,6 +196,7 @@ function renderFbPage(){
     if(home&&home.frT&&home.frT[gd.id])tick('Friends since',new Date(home.frT[gd.id]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),'pink');
     if(st.t)tick(st.on?'right now':'last here',st.on?'in the garden':st.t,'blue');
     const fc=fishCount(gd.id,()=>{if(gardensM.classList.contains('show'))renderFbPage();});if(fc)tick('Fish caught',String(fc),'yellow',fbFishIcon());
+    if(lvl>1)tick('Garden level',String(lvl),'green');
     pg.appendChild(tk);
     const acts=el('div','aacts'),sf=el('div','asafe');const friend=isFriend(gd),pend=isPending(gd);   // the button, then the quiet links in one row
     const here=visiting&&visiting.id===gd.id,v=el('button','fbtn red',here?'you’re in this garden':'✿ Visit garden');v.type='button';v.disabled=here;
