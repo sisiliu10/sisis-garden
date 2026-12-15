@@ -57,7 +57,7 @@ login: Supabase. Email: Resend.
   View (Sisi, 14 Dec 2026: no "box"): phone at the garden's scale, the view stays between the side walls (`CF_VIEW_IN`); above
   the counter the wall goes on up (`cafeUpperWall`: beam, name, shelf, prints, pendant lamps) instead of roof and sky; a
   computer the room goes on to the screen's edges (`cafeSideWalls`: plaster, sage panels, green boards, walnut floor, pots).
-  ONE simple room (Sisi, 15 Dec 2026: "simpler, mehr nach Referenz-Look"; CFW 232 x CFH 322): wide walnut planks (`cf4FloorTile`),
+  ONE simple room (Sisi, 15 Dec 2026: "simpler, mehr nach Referenz-Look"; CFW 232 x CFH 322): light honey planks (`cf4FloorTile`; Sisi 15 Dec 2026: no heavy dark brown, soft and cute, pastel rug, mint panels),
   cream tiles behind the bar, four round tables round one round rug (`CF_TA` 0-1, `CF_TC` 3-4, `CF_LOVE` 7-8, `CF_T2` 9-10,
   `CF_RUG`), big pots (`CF_POTS`, `cf4Pot`), the bar along the back right (`CF_BAR`: machine, grinder, cake vitrine, till, three
   stools 14-16). Booth, settee and long table are gone; their seat numbers stay as 'gone' (`CF_GONE`). The café cat. Only café things (no bookshelf, armchair, record player, wall clock). In front:
@@ -243,6 +243,13 @@ login: Supabase. Email: Resend.
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
   10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).
+  Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
+  visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
+  g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
+  public row `isl`. No coins for likes. Journey "likes".
+- Your island (`12-likes.js` + `renderMap` in `07-world.js`): the islands map (online chip) draws every garden as an island
+  from its public row `isl` (house kind, beds and crops, sown plants, flag, likes, views); "My island" sets name and flag
+  (`home.isl`). Phone: Idea Island on top, two staggered columns; most liked first.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.

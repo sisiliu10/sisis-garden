@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7890],["07-thought.js",8100],["07-thought2.js",8619],["07-voyage.js",8968],["07-group.js",9014],["08-garden.js",9189],["08-friendbook.js",9839],["08-ideas.js",10112],["09-cuelume.js",10201],["09-sound.js",12253],["10-play.js",12501],["10-fish.js",13013],["10-dogsheet.js",13418],["10-shiba.js",13420],["10-coins.js",13479],["10-potion.js",14175],["10-car.js",14447],["10-toys.js",14587],["10-zoo.js",14766],["10-whimsy.js",15163],["10-veg.js",15512],["10-gift.js",16402],["10-hearts.js",16460],["10-travel.js",16492],["10-flora.js",16572],["10-lawn.js",16724],["10-alpaca.js",16871],["03-barn.js",17096],["10-folk.js",17305],["10-town.js",17346],["10-serve.js",17456],["10-house.js",17688],["10-cave.js",18004],["10-arcade.js",18202],["10-crush.js",18423],["10-twofold.js",18627],["10-claw.js",18943],["10-booth.js",19128],["10-coop.js",19275],["10-egg.js",19716],["11-sfx.js",19828],["12-compost-chat.js",20117],["12-safety.js",20279],["12-pinboard.js",20373],["12-records.js",20452],["12-polish.js",20496],["12-levels.js",20684],["12-juice.js",20793],["12-portal.js",20984],["12-first.js",21073],["13-loop.js",21191]],"gl":3,"b":24330};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",517],["03-cottage.js",1212],["03-kitchen.js",1915],["03-arcroom.js",2105],["03-treehouse.js",2504],["03-forest.js",2644],["03-cafe.js",3375],["03-cafe-art.js",4834],["03-cafe-yard.js",5191],["03-focus.js",5478],["04-quiz.js",5748],["04-games.js",6397],["04-party.js",6598],["04-hang.js",6722],["04-slf.js",6832],["04-draw.js",6933],["05-live.js",7136],["06-ui.js",7240],["07-world.js",7509],["07-worldmap.js",7896],["07-thought.js",8106],["07-thought2.js",8625],["07-voyage.js",8974],["07-group.js",9020],["08-garden.js",9195],["08-friendbook.js",9845],["08-ideas.js",10118],["09-cuelume.js",10207],["09-sound.js",12259],["10-play.js",12507],["10-fish.js",13019],["10-dogsheet.js",13424],["10-shiba.js",13426],["10-coins.js",13485],["10-potion.js",14181],["10-car.js",14453],["10-toys.js",14593],["10-zoo.js",14772],["10-whimsy.js",15169],["10-veg.js",15518],["10-gift.js",16408],["10-hearts.js",16466],["10-travel.js",16498],["10-flora.js",16578],["10-lawn.js",16730],["10-alpaca.js",16877],["03-barn.js",17102],["10-folk.js",17311],["10-town.js",17352],["10-serve.js",17462],["10-house.js",17694],["10-cave.js",18010],["10-arcade.js",18208],["10-crush.js",18429],["10-twofold.js",18633],["10-claw.js",18949],["10-booth.js",19134],["10-coop.js",19281],["10-egg.js",19722],["11-sfx.js",19834],["12-compost-chat.js",20123],["12-safety.js",20285],["12-pinboard.js",20379],["12-records.js",20458],["12-polish.js",20502],["12-likes.js",20690],["12-levels.js",20813],["12-juice.js",20922],["12-portal.js",21113],["12-first.js",21202],["13-loop.js",21320]],"gl":3,"b":24483};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797327910',
+      release: 'garden@1797329626',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797327910'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797329626'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1844,7 +1844,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
-.title.cftitle{white-space:nowrap;color:#f6ead2;text-shadow:calc(1px*var(--s)) 0 0 #5a3420,calc(-1px*var(--s)) 0 0 #5a3420,0 calc(1px*var(--s)) 0 #5a3420,0 calc(-1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(1px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #5a3420,calc(1px*var(--s)) calc(3px*var(--s)) 0 #5a3420,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #5a3420,0 calc(3px*var(--s)) 0 #5a3420}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
+.title.cftitle{white-space:nowrap;color:#fffdf7;text-shadow:calc(1px*var(--s)) 0 0 #b97a8c,calc(-1px*var(--s)) 0 0 #b97a8c,0 calc(1px*var(--s)) 0 #b97a8c,0 calc(-1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(1px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(-1px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(-1px*var(--s)) 0 #b97a8c,calc(1px*var(--s)) calc(3px*var(--s)) 0 #b97a8c,calc(-1px*var(--s)) calc(3px*var(--s)) 0 #b97a8c,0 calc(3px*var(--s)) 0 #b97a8c}   /* always readable (Sisi, 12 Dec 2026): a dark brown rim one art pixel all round plus a drop below, so the name reads on sky, clouds, hills, hedge and night alike; the C stays open since the font was changed (11 Dec) */   /* like the garden's: only the shadow below (a rim all round closed the C into an O, Vera 11 Dec) */   /* a warm brown rim: it reads on clouds and on the night sky */
 /* the same size and build as the garden's "Sisi's / Garden" (Sisi, 11 Dec 2026): it takes .title .t1/.t2 as they are */
 /* the top-right stickers: one size, one gap */
 .hud.r{gap:10px}.frw{gap:10px}
@@ -2230,6 +2230,30 @@ body.binOn #prompt{visibility:hidden}
 @keyframes alppuff{0%{transform:none}33%{transform:translate(var(--dx),-9px)}66%{transform:translate(calc(var(--dx)*2),-15px);opacity:1}100%{transform:translate(calc(var(--dx)*2),-18px);opacity:0}}
 .alpbtns .acell.on img{transform:translateY(-3px)}
 .alpbtns .acell.on b{color:#ffd23f}
+
+/* ---- your island, likes and views (12-likes.js, Sisi 15 Dec 2026) ---- */
+.isl canvas{width:96px;height:64px}
+.isl .ilk{display:flex;align-items:center;gap:3px;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:14px;color:#fffdf7;text-shadow:0 1px 0 #2f7590,1px 0 0 #2f7590,-1px 0 0 #2f7590,0 -1px 0 #2f7590}
+.isl .ilk b{font-weight:600;margin-right:4px}
+.isl .in{max-width:150px}
+#mapM .mapp{max-height:calc(100dvh - 28px);overflow-y:auto}
+.isl .ilk canvas.ici{width:14px;height:12px;filter:drop-shadow(1px 1px 0 #2f7590)}
+.maph .islbtn{display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;box-shadow:none;padding:0 4px;font:inherit;color:var(--ink);cursor:pointer}
+.maph .islbtn[hidden]{display:none}
+.maph .islbtn img{width:36px;height:36px;image-rendering:pixelated}
+.maph .islbtn b{font-size:12px;line-height:13px;white-space:nowrap}
+.maph .islbtn:active img{transform:translateY(2px)}
+#islCard{position:fixed;display:none;flex-direction:column;align-items:center;gap:6px;width:min(372px,calc(100vw - 12px));z-index:60;background:#fffdf7;border:2px solid #2a2430;box-shadow:3px 3px 0 #2a2430;padding:10px 6px 6px}
+#islCard.show{display:flex}
+#islCard .islname{width:calc(100% - 24px);font:inherit;font-size:18px;padding:6px 8px;border:2px solid #2a2430;background:#fffdf7;color:#2a2430;border-radius:0}
+#islCard .islrow{display:flex;flex-wrap:wrap;justify-content:center}
+#islCard .amc{width:58px;gap:2px;padding:2px 0}#islCard .amc img{width:40px;height:40px;image-rendering:pixelated}#islCard .amc b{font-size:12px;line-height:14px}
+#islCard .amc.on b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#islCard .amc:not(.on) img{opacity:.75}
+#bLike{position:relative;overflow:visible}
+#bLike::after{content:attr(data-n);position:absolute;left:-8px;right:-8px;top:calc(100% - 4px);text-align:center;font-family:PxNum,"Pixelify Sans",sans-serif;font-size:12px;line-height:13px;font-weight:600;color:#fffdf7;text-shadow:var(--out,0 1px 0 #2a2430,1px 0 0 #2a2430,-1px 0 0 #2a2430,0 -1px 0 #2a2430)}
+#bLike.pop{animation:lkpop .32s steps(4)}
+@keyframes lkpop{0%{transform:scale(1)}35%{transform:scale(1.25,.85)}70%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2689,7 +2713,7 @@ function cleanGarden(g){
   rawS.slice(0,BED_SLOTS.length).forEach((p,i)=>{const c=cleanProject(p,i,true);if(!c)return;
     if(used2.has(c.slot)){for(let s=0;s<BED_SLOTS.length;s++)if(!used2.has(s)){c.slot=s;break;}}
     used2.add(c.slot);skills.push(c);});
-  return {v:2,name:str(g.name,14)||'Someone',look:cleanLook(g.look),projects,skills,saved:num(g.saved,0),owner:!!g.owner,cat:!!g.cat,sb:g.sb!==false,listed:g.listed===undefined?!!g.owner:!!g.listed,friends:Array.isArray(g.friends)?g.friends.filter(x=>typeof x==='string'&&x.length<64).slice(0,100):[],nb:Array.isArray(g.nb)?g.nb.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,10).map(x=>({n:str(x.n,30)||'Friend',u:str(x.u,300)})):[],created:g.created!==false,hs:!!g.hs,fr1:Math.max(0,Math.min(9,Math.floor(num(g.fr1,0)))),since:num(g.since,0),inv:/^[\w-]{1,64}$/.test(String(g.inv||''))?String(g.inv):'',seen:num(g.seen,0),handle:/^[a-z0-9_]{3,15}$/.test(String(g.handle||''))?String(g.handle):'',fr:(Array.isArray(g.fr)?g.fr:Array.isArray(g.friends)?g.friends:[]).filter(x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)).slice(0,200),frT:(g.frT&&typeof g.frT==='object')?Object.fromEntries(Object.entries(g.frT).filter(([k,v])=>/^[\w-]{1,64}$/.test(k)&&Number.isFinite(+v)).slice(0,200).map(([k,v])=>[k,+v])):{},fdecl:Array.isArray(g.fdecl)?g.fdecl.filter(x=>typeof x==='string'&&x.length<64).slice(0,200):[],fb:(g.fb&&typeof g.fb==='object')?Object.fromEntries(['food','hobby','like','dream','motto','flower','season','drink','pet','bday'].filter(k=>typeof g.fb[k]==='string'&&g.fb[k].trim()).map(k=>[k,nodot(str(g.fb[k],40))])):{},ask:(g.ask&&typeof g.ask==='object')?Object.fromEntries(Object.entries(g.ask).slice(0,40).map(([k,v])=>[str(k,24),num(v,0)])):{},askDay:str(g.askDay,12),ai:!!g.ai,aiDay:str(g.aiDay,12),
+  return {v:2,name:str(g.name,14)||'Someone',look:cleanLook(g.look),projects,skills,saved:num(g.saved,0),owner:!!g.owner,cat:!!g.cat,sb:g.sb!==false,listed:g.listed===undefined?!!g.owner:!!g.listed,friends:Array.isArray(g.friends)?g.friends.filter(x=>typeof x==='string'&&x.length<64).slice(0,100):[],nb:Array.isArray(g.nb)?g.nb.filter(x=>x&&/^https:\/\//.test(x.u||'')).slice(0,10).map(x=>({n:str(x.n,30)||'Friend',u:str(x.u,300)})):[],created:g.created!==false,hs:!!g.hs,fr1:Math.max(0,Math.min(9,Math.floor(num(g.fr1,0)))),since:num(g.since,0),inv:/^[\w-]{1,64}$/.test(String(g.inv||''))?String(g.inv):'',seen:num(g.seen,0),handle:/^[a-z0-9_]{3,15}$/.test(String(g.handle||''))?String(g.handle):'',fr:(Array.isArray(g.fr)?g.fr:Array.isArray(g.friends)?g.friends:[]).filter(x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)).slice(0,200),frT:(g.frT&&typeof g.frT==='object')?Object.fromEntries(Object.entries(g.frT).filter(([k,v])=>/^[\w-]{1,64}$/.test(k)&&Number.isFinite(+v)).slice(0,200).map(([k,v])=>[k,+v])):{},fdecl:Array.isArray(g.fdecl)?g.fdecl.filter(x=>typeof x==='string'&&x.length<64).slice(0,200):[],fb:(g.fb&&typeof g.fb==='object')?Object.fromEntries(['food','hobby','like','dream','motto','flower','season','drink','pet','bday'].filter(k=>typeof g.fb[k]==='string'&&g.fb[k].trim()).map(k=>[k,nodot(str(g.fb[k],40))])):{},ask:(g.ask&&typeof g.ask==='object')?Object.fromEntries(Object.entries(g.ask).slice(0,40).map(([k,v])=>[str(k,24),num(v,0)])):{},askDay:str(g.askDay,12),ai:!!g.ai,isl:(g.isl&&typeof g.isl==='object'&&!Array.isArray(g.isl))?JSON.parse(JSON.stringify(g.isl).slice(0,2000).length<2000?JSON.stringify(g.isl):'{}'):{},aiDay:str(g.aiDay,12),
     aiRep:(g.aiRep&&typeof g.aiRep==='object'&&g.aiRep.lines&&typeof g.aiRep.lines==='object')?{d:str(g.aiRep.d,12),lines:Object.fromEntries(Object.entries(g.aiRep.lines).slice(0,8).map(([k,v])=>[str(k,24),str(v,140)]))}:null,
     od:(g.od&&typeof g.od==='object')?Object.fromEntries(Object.entries(g.od).slice(0,20).map(([k,v])=>[str(k,24),str(v,12)])):{},
     on:Array.isArray(g.on)?g.on.filter(x=>x&&typeof x.text==='string').slice(-8).map(x=>Object.assign({id:str(x.id,24),pid:str(x.pid,24),code:str(x.code,14),d:str(x.d,12),st:['new','done','gone'].includes(x.st)?x.st:'gone',text:str(x.text,60)},x.ai?{ai:true}:{})):[],
@@ -2824,7 +2848,7 @@ const open_=a=>(a||[]).filter(x=>!x.lk);
 // what visitors get of a plant: without its locked links (they never leave this device's private copy)
 const pubPlant=p=>{if(!(p.links||[]).some(l=>l.lk))return p;const links=p.links.filter(l=>!l.lk);return Object.assign({},p,{links,url:links[0]?links[0].u:''});};
 function sharedPart(obj){const out={};home.projects.concat(home.skills||[]).forEach(p=>{if(p.vis!==false&&!p.lk&&obj&&obj[p.id])out[p.id]=obj[p.id];});return out;}
-const writePub=makeWriter(pubRef,()=>({v:2,name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects).map(pubPlant),skills:open_(home.skills).map(pubPlant),notes:{},logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
+const writePub=makeWriter(pubRef,()=>({v:2,isl:(()=>{try{return islPub();}catch(e){return undefined;}})(),name:home.name,look:home.look,listed:isListed(),owner:isOwner,saved:home.saved,since:home.since||0,fb:home.fb||{},handle:home.handle||'',seen:home.seen||0,fr:home.fr||[],inv:home.inv||'',projects:open_(home.projects).map(pubPlant),skills:open_(home.skills).map(pubPlant),notes:{},logs:sharedPart(home.logs),todos:(home.todos||[]).slice(0,10).map(td=>({id:td.id,text:'private',t:td.t||0,k:tdKind(td),c:tdCi(td)})),compost:open_(home.compost).map(c=>({id:c.id,code:c.code,name:c.name,sub:c.sub,why:c.why,progress:c.progress,t:c.t,bed:c.bed,kind:c.kind,ct:c.ct})),sb:home.sb!==false}));
 const pubBooksRef=()=>(db&&myId&&canWrite!==false)?db.doc('gardens/'+myId+'/x/books'):null;
 const writePubBooks=makeWriter(pubBooksRef,()=>({saved:Date.now(),list:(home&&home.sb!==false&&books)?books.list.slice(0,400):[]}));
 let pTimer=null;
@@ -6368,14 +6392,14 @@ function cafeWallTops(){const C='#f6ead2',D='#dab78c',hi='#f6ead2',post='#6e4632
 // on the roof: the café's sign on two posts above the bar, and a brick chimney with a curl of smoke
 /* a computer sees more than the room's width: there the café's own walls go on to the screen's edges, plaster with timber
    framing and a window each side with the day outside, down to the front wall; the terrace and lawn stay below */
-function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#6f9474');R(a,-40,b-a,2,'#f6ead2');R(a,-38,b-a,1,'#4a7a32');
-  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;R(x,-33,22,1,'#4a7a32');R(x,-33,1,22,'#4a7a32');R(x+21,-32,1,21,'#b5aa93');R(x+1,-12,21,1,'#b5aa93');}}   /* sage panels under the shelf, on a computer all along the walls */
+function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#a8e0da');R(a,-40,b-a,2,'#fffdf7');R(a,-38,b-a,1,'#eef3f2');   /* 15 Dec 2026: soft mint (Sisi: calmer, cuter) */
+  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;R(x,-33,22,1,'#eef3f2');R(x,-33,1,22,'#eef3f2');R(x+21,-32,1,21,'#fffdf7');R(x+1,-12,21,1,'#fffdf7');}}   /* sage panels under the shelf, on a computer all along the walls */
 function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f6ead2',Tm='#8a5a36';
   /* 15 Dec 2026 (Sisi: "Café sieht im Browser komisch aus"): on a computer the room simply goes on to the screen's edges:
      the same plaster and sage panels above, dark green boards behind, the same walnut floor; no posts, no lone windows */
   [[Math.floor(L)-2,-8],[CFW+8,Math.ceil(Rt)+2]].forEach(([a,b],side)=>{if(b<=a)return;R(a,top,b-a,bot-top,P);
-    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,top,b-a,10,'#6b4430');R(a,top+10,b-a,2,Tm);
-    R(a,-6,b-a,CFWALL+6,'#2f7a3a');for(let x=a-((a%9)+9)%9;x<b;x+=9){R(x,-3,1,CFWALL+3,'#1f5a2e');R(x+1,-3,1,CFWALL+3,'#3c8a3a');}
+    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,top,b-a,10,'#dab78c');R(a,top+10,b-a,2,Tm);
+    R(a,-6,b-a,CFWALL+6,'#b8e0a8');for(let x=a-((a%10)+10)%10;x<b;x+=10){R(x,-3,1,CFWALL+3,'#82b05a');R(x+1,-3,1,CFWALL+3,'#b8e0a8');}
     R(a,-6,b-a,3,'#8a5a36');R(a,-6,b-a,1,'#c69f72');
     X.fillStyle=X.createPattern(cf4FloorTile(),'repeat');X.fillRect(a,CFWALL,b-a,bot-CFWALL);
     X.globalAlpha=.25;R(a,CFWALL,b-a,4,'#1d1a22');X.globalAlpha=1;
@@ -6387,7 +6411,7 @@ function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f6ead2',Tm='#8a5a3
 function cafeUpperWall(t,nt){const top=-160,P='#f6ead2',Ps='#f6ead2',ink=CF_INK;
   R(-10,top,CFW+20,top*-1+2,P);for(let y=top+6;y<-2;y+=12)for(let x=((y/12)%2?0:9);x<CFW;x+=18)R(x,y,6,1,Ps);   /* faint plaster texture */
   R(-10,-6,CFW+20,3,'#a06c48');R(-10,-6,CFW+20,1,'#dfa868');R(-10,-3,CFW+20,3,'#f6ead2');R(0,0,CFW,2,'#f6ead2');   /* the picture rail where the old roof was */
-  R(-10,top,CFW+20,8,'#6b4430');R(-10,top+8,CFW+20,2,'#8a5a36');R(-10,top,CFW+20,1,'#a06c48');   /* a beam along the top */
+  R(-10,top,CFW+20,8,'#dab78c');R(-10,top+8,CFW+20,2,'#c99b5c');R(-10,top,CFW+20,1,'#f6ead2');   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
   cfWainscot(-10,CFW+10,6);
   /* the long shelf */
@@ -6583,7 +6607,7 @@ function drawCafeCounter0(t){
   [0,3,6].forEach(k=>{R(173,82-k,8,4,CF_INK);R(174,83-k,6,2,'#fffdf7');});   // cups stacked by the machine
 }
 function drawStool(x,y){X.globalAlpha=.2;ell(x,y+1,6,1,'#8a5a36');X.globalAlpha=1;
-  R(x,y-12,2,12,'#2d2d35');R(x-4,y-5,10,1,'#2f7590');R(x-4,y-1,10,1,CF_INK);ell(x+1,y-13,6,2,CF_INK);ell(x+1,y-14,5,1,'#cf7652');R(x-3,y-15,6,1,'#cf9670');}
+  R(x,y-12,2,12,'#2d2d35');R(x-4,y-5,10,1,'#2f7590');R(x-4,y-1,10,1,CF_INK);ell(x+1,y-13,6,2,CF_INK);ell(x+1,y-14,5,1,'#f4a7b9');R(x-3,y-15,6,1,'#fde4d0');}
 // the café cat asleep in her basket by the door
 // the cat, curled up asleep: pixel art on whole pixels (Vera: half-pixel ellipses blurred her into a roast); orange with
 // darker stripes, her head on her paws at the left, her tail round the front
@@ -7578,8 +7602,8 @@ function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1],K=CF_INK;
     cf3Spr(x,24,['.kkkkkk.','kLLLLLLk','kkkkkkkk','kwggggsk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','.kkkkkk.'],{k:K,L:'#a06c48',w:'#ffffff',g:'#eef3f2',s:'#cfd6da',c,d});});
   // the back counter: a worktop on cupboards, all along the wall
   cf3Box(x0,36,x1-x0,5,'#f6ead2','#fffdf7','#d9c4a3');
-  R(x0,41,x1-x0,16,K);R(x0+1,41,x1-x0-2,15,'#6b4430');   // the open shelves' dark back
-  [48,55].forEach(y=>{R(x0+1,y,x1-x0-2,1,'#a06c48');R(x0+1,y+1,x1-x0-2,1,'#5a3420');});   // two boards, lit on top
+  R(x0,41,x1-x0,16,K);R(x0+1,41,x1-x0-2,15,'#a8e0da');   // the open shelves' dark back
+  [48,55].forEach(y=>{R(x0+1,y,x1-x0-2,1,'#fffdf7');R(x0+1,y+1,x1-x0-2,1,'#d9c4a3');});   // two boards, lit on top
   const cup=(x,y)=>cf3Spr(x,y,['kkkkk.','kwwgkk','kwwgk.','.kkk..'],{k:K,w:'#fffdf7',g:'#eef3f2'});   // a cup, handle right
   [x0+6,x0+13,x0+20].forEach(x=>{cup(x,44);cup(x,51);});   // (11 Dec, later: only cups and tins on the shelves; Sisi wanted it simpler)
   [['#c96f6f','#d9483b'],['#6f9474','#3c8a3a'],['#f2d16b','#c99b5c']].forEach(([c,d],i)=>cf3Spr(x0+38+i*7,42,['kkkkkk','kLLLLk','kccddk','kppppk','kccddk','kkkkkk'],{k:K,L:shade(c,.3),c,d,p:'#f6ead2'}));   // three tea tins with labels
@@ -7737,20 +7761,20 @@ function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
 let cf4Floor=null;
 function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=96,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
   const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%TW)+TW)%TW;x.fillRect(ax,b,w,h);if(ax+w>TW)x.fillRect(ax-TW,b,w,h);};
-  const tones=['#8a5a36','#8a5a36','#8a5a36','#a06c48','#6b4430'];
+  const tones=['#dab78c','#dab78c','#dab78c','#dab78c','#caa476'];   /* 15 Dec 2026 (Sisi: too heavy, no dark brown): light honey planks */
   for(let row=0;row<TH/8;row++){const y=row*8;let px=Math.floor(r()*TW);const end=px+TW;
     while(px<end){const w=Math.min(end-px,26+Math.floor(r()*30)),col=tones[Math.floor(r()*tones.length)];
-      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#4a3830');
-      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.12));
-      if(r()<.25)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#4a3830');
+      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#bc966c');
+      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.06));
+      if(r()<.2)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#c69f72');
       px+=w;}
-    P(0,y+7,TW,1,'#4a3830');}
+    P(0,y+7,TW,1,'#bc966c');}
   cf4Floor=c;return c;}
 function cf4Rug(cx,cy){const K='#2a2430';
   X.globalAlpha=.18;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;
-  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#2f7590');ell(cx,cy,34,16,'#4796a8');ell(cx,cy,32,15,'#2f7590');ell(cx,cy,12,6,'#f6ead2');ell(cx,cy,10,5,'#d9483b');
-  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#d9483b');}
-  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*22),Math.round(cy+Math.sin(t)*10),1,1,'#f6ead2');}}
+  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#f4a7b9');ell(cx,cy,34,16,'#fde4d0');ell(cx,cy,32,15,'#a8e0da');ell(cx,cy,24,11,'#fde4d0');ell(cx,cy,12,6,'#f4a7b9');ell(cx,cy,10,5,'#fffdf7');   /* 15 Dec 2026: pastel, Sisi wanted it cuter */
+  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#fffdf7');}
+  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*28),Math.round(cy+Math.sin(t)*13),1,1,'#f4a7b9');}}
 /* a big terracotta pot with a leafy plant: clean dark outline, light from the top left */
 function cf4Pot(x,y,i){const K='#2a2430';X.globalAlpha=.22;ell(x,y+1,9,2,'#1d1a22');X.globalAlpha=1;
   R(x-7,y-12,14,13,K);R(x-6,y-11,12,11,'#cf7652');R(x-6,y-11,12,2,'#f2a03a');R(x-6,y-3,12,1,'#a06c48');R(x-5,y-9,2,5,'#e9b9a9');
@@ -10408,16 +10432,19 @@ function openIslePick(){
 
 /* ================= the map: every garden as a small island ================= */
 const mapM=document.createElement('div');mapM.className='modal';mapM.id='mapM';
-mapM.innerHTML='<div class="panel mapp"><div class="maph"><h2>Map</h2><span class="mapon" id="mapOn"></span><button class="btn" id="mapClose" type="button" aria-label="Close">×</button></div><div class="sea" id="mapSea"></div></div>';
+mapM.innerHTML='<div class="panel mapp"><div class="maph"><h2>Map</h2><span class="mapon" id="mapOn"></span><button class="islbtn" id="mapIsl" type="button" aria-label="My island" hidden><img alt=""><b>My island</b></button><button class="btn" id="mapClose" type="button" aria-label="Close">×</button></div><div class="sea" id="mapSea"></div></div>';
 document.body.appendChild(mapM);
 mapM.querySelector('#mapClose').onclick=()=>mapM.classList.remove('show');
+{const b=mapM.querySelector('#mapIsl');b.onclick=e=>{e.stopPropagation();islOpen();};}
 mapM.addEventListener('click',e=>{if(e.target===mapM)mapM.classList.remove('show');});
 let mapTimer=null;
-function openMap(){mapM.classList.add('show');renderMap();if(Date.now()-isleLoaded>30000)loadIsle();clearInterval(mapTimer);mapTimer=setInterval(()=>{if(!mapM.classList.contains('show')){clearInterval(mapTimer);return;}renderMap(true);},2000);}
+function openMap(){mapM.classList.add('show');{const b=mapM.querySelector('#mapIsl');b.hidden=SOLO||!myId||!home;if(!b.hidden){const i=islMine();b.querySelector('img').src=islFlagSticker(i.c,i.m);}}renderMap();if(Date.now()-isleLoaded>30000)loadIsle();clearInterval(mapTimer);mapTimer=setInterval(()=>{if(!mapM.classList.contains('show')){clearInterval(mapTimer);return;}renderMap(true);},2000);}
 function mapGardens(){const fr=(home&&home.fr)||[];
   const all=myId&&home&&!gardensList.some(gd=>gd.id===myId)?gardensList.concat([{id:myId,data:home}]):gardensList;
   return all.filter(gd=>gd.id===myId||gd.data.owner||gd.data.listed||fr.includes(gd.id)||(visiting&&visiting.id===gd.id))
-    .sort((a,b)=>(b.data.owner-a.data.owner)||((b.id===myId)-(a.id===myId))||a.data.name.localeCompare(b.data.name));}
+    .sort((a,b)=>(b.data.owner-a.data.owner)||((b.id===myId)-(a.id===myId))||(mapLikes(b)-mapLikes(a))||String(a.data.name||'').localeCompare(String(b.data.name||'')));}
+/* most liked islands first (12-likes.js) */
+function mapLikes(gd){try{const i=islOf(gd.data);return i.l.g+i.l.h;}catch(e){return 0;}}
 function islandSprite(gd,big){
   const w=big?64:44,h=big?40:30,c=document.createElement('canvas');c.width=w;c.height=h;const keep=X;X=c.getContext('2d');
   const cx=w/2,cy=h/2+1,rx=w/2-3,ry=h/2-5;
@@ -10433,13 +10460,15 @@ function islandSprite(gd,big){
 }
 function renderMap(soft){
   const sea=document.getElementById('mapSea');if(!sea)return;
+  {const b=document.getElementById('mapIsl');if(b&&!b.hidden){const i=islMine(),src=islFlagSticker(i.c,i.m);if(b.dataset.f!==i.c+':'+i.m){b.dataset.f=i.c+':'+i.m;b.querySelector('img').src=src;}}}
   const gs=mapGardens(),on=globalOnline();
   document.getElementById('mapOn').textContent=on>1?on+' online':roomLive()?'1 online':'';
-  const sig=gs.map(gd=>gd.id+':'+peopleAt(keyOf(gd.id)).length+':'+Math.round(gardenAvg(gd.data)/10)).join('|')+'#'+peopleAt('isle').length+':'+isleItems.length+':'+(visiting?visiting.id:'')+scene+':'+sea.clientWidth;
+  const sig=gs.map(gd=>gd.id+':'+peopleAt(keyOf(gd.id)).length+':'+JSON.stringify(gd.id===myId?islPub():gd.data.isl||0)).join('|')+'#'+peopleAt('isle').length+':'+isleItems.length+':'+(visiting?visiting.id:'')+scene+':'+sea.clientWidth;
   if(soft&&sea.dataset.sig===sig)return;sea.dataset.sig=sig;sea.innerHTML='';
   const Wd=sea.clientWidth||340,rings=[];let left=gs.length,ri=0;while(left>0){const cap=6+ri*5;rings.push(Math.min(cap,left));left-=cap;ri++;}
-  const narrow=Wd<420,sx=Wd/2,ringX=Wd*(narrow?.255:.235),ringY=narrow?96:88,top=narrow?92:84;
-  const Hd=Math.max(narrow?300:320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=Hd/2;
+  const narrow=Wd<420,sx=Wd/2,ringX=Wd*(narrow?.3:.3),ringY=narrow?112:108,top=narrow?104:84;
+  /* a phone: Idea Island on top, the gardens' islands below in two staggered columns, so names never overlap */
+  const Hd=narrow?176+Math.ceil(gs.length/2)*118:Math.max(320,top*2+ringY*2*Math.max(1,rings.length)-ringY*.6);sea.style.height=Math.round(Hd)+'px';const sy=narrow?78:Hd/2;
   // centred on (x,y) on whole pixels: no -50% transform, so the names stay sharp
   const place=(el,x,y)=>{sea.appendChild(el);const w=el.offsetWidth,h=el.offsetHeight;
     if(!w){el.style.transform='translate(-50%,-50%)';el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';return;}   // map not on screen yet: measured next time
@@ -10452,14 +10481,15 @@ function renderMap(soft){
   const isleN=peopleAt('isle').length+(scene==='island'?1:0);
   place(mk('Idea Island',islandSprite(null,true),isleN,'big'+(scene==='island'?' here':''),()=>{mapM.classList.remove('show');if(scene!=='island')enterIsland();},isleItems.length?(isleItems.length===1?'1 thing':isleItems.length+' things'):''),sx,sy);
   let idx=0;rings.forEach((cnt,r)=>{for(let j=0;j<cnt;j++,idx++){const gd=gs[idx],h=hashStr(gd.id);
-      const a=-Math.PI/2+2*Math.PI*(j+.5)/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
-      const x=clamp(sx+Math.cos(a)*rx,46,Wd-46),y=sy+Math.sin(a)*ry;
+      const a=-Math.PI/2+2*Math.PI*(j+(narrow?0:.5))/cnt+r*.45+((h%100)/100-.5)*.22,rx=ringX*(1+r*.78),ry=ringY*(1+r*.92);
+      const x=narrow?Math.round(Wd*((idx&1)?.74:.26)):clamp(sx+Math.cos(a)*rx,52,Wd-52),y=narrow?184+(idx>>1)*118+((idx&1)?40:0):sy+Math.sin(a)*ry;
       const mine=gd.id===myId,here=scene!=='island'&&((mine&&!visiting)||(visiting&&visiting.id===gd.id));
       const cnt2=peopleAt(keyOf(gd.id)).length+(here?1:0);
-      place(mk(mine?'You':gd.data.name,islandSprite(gd,false),cnt2,here?'here':'',()=>{mapM.classList.remove('show');
+      const isb=mk(islTitle(gd,mine),islDraw(gd,mine),cnt2,here?'here':'',()=>{mapM.classList.remove('show');
         if(mine){if(visiting)goHome();else if(scene!=='garden')goScene('garden');}
         else if(visiting&&visiting.id===gd.id){if(scene!=='garden')goScene('garden');}
-        else{visit(gd);toast('Welcome to '+gd.data.name+"'s garden 🌱",2600);}}),x,y);}});
+        else{visit(gd);toast('Welcome to '+gd.data.name+"'s garden 🌱",2600);}});
+      isb.appendChild(islCounts(mine?islOf({isl:islPub()}):islOf(gd.data)));place(isb,x,y);}});
 }
 
 /* ================= world map: one drawn pixel map of the world, tap a place to go there =================
@@ -18307,7 +18337,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
-const FARM_TREES='fir';   /* round (old crowns), fir, none */
+const FARM_TREES='none';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;
@@ -23256,6 +23286,129 @@ function addStickers(){const m=document.getElementById('addM');if(!m)return;
     b.className='acell';b.textContent='';if(a){const i=document.createElement('img');i.src=hudSticker(a[1]);i.alt='';b.appendChild(i);}
     const w=document.createElement('b');w.textContent=word;b.appendChild(w);});}
 {const m=document.getElementById('addM');if(m){addStickers();new MutationObserver(()=>{if(m.classList.contains('show'))addStickers();}).observe(m,{attributes:true,attributeFilter:['class']});}}
+/* ================= your island, likes and views (Sisi, 15 Dec 2026) =================
+   "Jeder gestaltet seine eigenen Spaces und bekommt Likes und Aufrufe", "man sollte seine Map individualisieren können,
+   jeder ein Home". Your garden is your island on the islands map (07-world.js renderMap): drawn from your real garden
+   (house kind, beds and what grows in them, sown plants, alpaca), with a name and a flag you pick ("My island" on the map).
+   At someone else's garden or cottage a heart sticker sits in the top row: one like per player for each space (garden and
+   cottage count apart), a second tap takes it back. A view: a signed-in visitor, once a day per host, never yourself.
+   Likes and views live in the visitor's own rows (bridge __likes); the host's game adds them up and puts the totals on its
+   island (public garden row, isl). No coins for likes. People you blocked never count. Not in the portal build. */
+const ISL_C=['#e8506c','#ffd23f','#7fb2e8','#84bc52','#c9a6e8','#fffdf7'],ISL_CN=['Pink','Yellow','Blue','Green','Lilac','White'];
+const ISL_M=['','heart','cross','stripe','dot'],ISL_MN=['Plain','Heart','Star','Stripe','Dot'];
+const ISL_MART={heart:['1.1','111','.1.'],cross:['.1.','111','1.1'],dot:['...','.1.','...']};
+const islName=s=>String(s||'').replace(/[^\p{L}\p{N} '’.-]/gu,'').replace(/\s+/g,' ').trim().slice(0,18);
+const islDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function islMine(){if(!home)return {n:'',c:0,m:0,l:{g:0,h:0},w:0};if(!home.isl||typeof home.isl!=='object')home.isl={};const i=home.isl;
+  i.n=islName(i.n);i.c=clamp(Math.floor(+i.c||0),0,ISL_C.length-1);i.m=clamp(Math.floor(+i.m||0),0,ISL_M.length-1);
+  i.l=i.l&&typeof i.l==='object'?{g:Math.max(0,Math.floor(+i.l.g||0)),h:Math.max(0,Math.floor(+i.l.h||0))}:{g:0,h:0};i.w=Math.max(0,Math.floor(+i.w||0));return i;}
+/* what goes into the public garden row (01-core.js writePub): enough to draw your island on someone else's map */
+function islPub(){const i=islMine(),o={n:i.n,c:i.c,m:i.m,l:i.l,w:i.w,hs:'',b:1,v:[],f:0};
+  try{o.hs=String(wallet().hs||'').slice(0,8);}catch(e){}
+  try{const m=vgMine();o.b=m.n||1;o.v=m.p.slice(0,18).map(q=>q?q.c:'');}catch(e){}
+  try{o.f=flMine().p.length;}catch(e){}
+  return o;}
+/* a garden's island data, read safely (another player's row may be old or odd) */
+function islOf(data){const s=data&&data.isl&&typeof data.isl==='object'?data.isl:{},n=(v,m)=>clamp(Math.floor(+v||0),0,m);
+  return {n:islName(s.n),c:n(s.c,ISL_C.length-1),m:n(s.m,ISL_M.length-1),l:{g:n(s.l&&s.l.g,1e6),h:n(s.l&&s.l.h,1e6)},w:n(s.w,1e7),
+    hs:['igloo','treeh','villa'].includes(s.hs)?s.hs:'',b:clamp(Math.floor(+s.b||1),1,3),v:Array.isArray(s.v)?s.v.slice(0,18).map(k=>typeof k==='string'&&vegBy(k)?k:''):[],f:n(s.f,40),known:!!data&&!!data.isl};}
+const islTitle=(gd,mine)=>{const i=mine?islOf({isl:islPub()}):islOf(gd.data);return i.n||(mine?'Your island':((gd.data.name||'Someone')+'’s island'));};
+
+/* ---- the art ---- */
+function islFlag(x,y,c,m){const col=ISL_C[c]||ISL_C[0],on=c===5?'#e8506c':'#fffdf7',sh=mix(col,'#2a2430',.22);
+  R(x,y,1,9,'#6b4430');R(x,y-1,1,1,'#ffd23f');R(x+1,y,6,4,col);R(x+1,y+3,6,1,sh);
+  const k=ISL_M[m];if(k==='stripe')R(x+1,y+1,6,1,on);else if(ISL_MART[k])ISL_MART[k].forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='1')R(x+3+i,y+j,1,1,on);}));}
+function islHouse(k,x,y){   /* x,y: middle of the front, on the ground */
+  if(k==='igloo'){ell(x,y-2,6,4,'#cfd6da');ell(x,y-3,5,3,'#ffffff');R(x-1,y-3,3,3,'#9f9ca2');return;}
+  if(k==='treeh'){R(x,y-5,1,5,'#8a5a36');disc(x,y-9,5,'#4f9e43');disc(x-1,y-10,3,'#4f9e43');R(x-3,y-8,6,3,'#bc966c');R(x-3,y-9,6,1,'#cf7652');return;}
+  if(k==='villa'){R(x-7,y-6,14,6,'#f6ead2');R(x-8,y-8,16,2,'#4b9bd6');R(x-6,y-9,12,1,'#7fb2e8');R(x-1,y-3,2,3,'#8a5a36');R(x-5,y-5,2,2,'#9fc4ef');R(x+3,y-5,2,2,'#9fc4ef');return;}
+  R(x-5,y-5,10,5,'#f6ead2');for(let i=0;i<3;i++)R(x-6+i,y-6-i,12-2*i,1,i%2?'#cf7652':'#cf7652');R(x-1,y-3,2,3,'#8a5a36');R(x+2,y-4,2,2,'#9fc4ef');}
+const ISL_W=48,ISL_H=32;
+function islDraw(gd,mine){
+  const c=document.createElement('canvas');c.width=ISL_W;c.height=ISL_H;const keep=X;X=c.getContext('2d');
+  try{
+    const d=mine?Object.assign({},gd.data,{isl:islPub()}):gd.data,i=islOf(d),r=rng(hashStr(gd.id||'x'));
+    const cx=24,cy=18,rx=21,ry=11;
+    ell(cx,cy+2,rx+2,ry+2,'#7fb2e8');ell(cx,cy+1,rx,ry,'#d9c4a3');ell(cx,cy-1,rx-2,ry-2,'#7dc46c');ell(cx,cy+ry-4,rx-5,1,'#82b05a');
+    /* the house at the back left, the flag beside it */
+    islHouse(i.hs,cx-9,cy-3);islFlag(cx-1,cy-13,i.c,i.m);
+    /* the fountain in the middle, sown plants round it */
+    ell(cx+3,cy,3,1,'#9f9ca2');R(cx+2,cy,3,1,'#7fb2e8');
+    for(let k=0;k<Math.min(i.f,10);k++){const a=k*2.4+r()*.5,x=Math.round(cx+3+Math.cos(a)*(5+k%3)),y=Math.round(cy+Math.sin(a)*2.5);R(x,y,1,1,['#eba3bb','#ffd23f','#c9a6e8','#fffdf7'][k%4]);R(x,y+1,1,1,'#4f9e43');}
+    /* the vegetable bed in front: one row of six plots per bed built, a dot of colour where something grows */
+    for(let b=0;b<i.b;b++)for(let j=0;j<6;j++){const x=cx-8+j*3,y=cy+4+b*2;R(x,y,2,1,'#8a5a36');const k=i.v[b*6+j];
+      if(k){const col=(VEG_ART[k]||[])[1]||{};R(x,y-1,2,1,col.o||col.r||col.u||col.y||col.L||col.b||col.g||'#4f9e43');}}
+    /* the alpaca on the lawn */
+    R(cx+11,cy-4,3,2,'#fffdf7');R(cx+13,cy-6,1,3,'#fffdf7');R(cx+11,cy-2,1,1,'#d9c4a3');R(cx+13,cy-2,1,1,'#d9c4a3');
+    /* a tree on the right edge */
+    disc(cx+16,cy-3,2,'#2f7a3a');R(cx+15,cy-5,2,1,'#4f9e43');
+  }finally{X=keep;}
+  return pxCanvas(c);}
+/* tiny heart and eye for the counts under an island's name */
+function islIcon(kind){const c=document.createElement('canvas');c.width=7;c.height=6;const x=c.getContext('2d'),P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
+  if(kind==='heart'){P(1,0,2,1,'#e8506c');P(4,0,2,1,'#e8506c');P(0,1,7,2,'#e8506c');P(1,3,5,1,'#e8506c');P(2,4,3,1,'#e8506c');P(3,5,1,1,'#e8506c');P(1,1,1,1,'#f4a7b9');}
+  else{P(1,1,5,1,'#fffdf7');P(0,2,7,2,'#fffdf7');P(1,4,5,1,'#fffdf7');P(3,2,2,2,'#2a2430');P(3,2,1,1,'#7fb2e8');}
+  c.className='ici';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
+function islCounts(i){const s=document.createElement('span');s.className='ilk';const lk=i.l.g+i.l.h;
+  const a=document.createElement('b');a.textContent=lk;const v=document.createElement('b');v.textContent=i.w;
+  s.append(islIcon('heart'),a,islIcon('eye'),v);s.setAttribute('aria-label',lk+(lk===1?' like, ':' likes, ')+i.w+(i.w===1?' view':' views'));return s;}
+
+/* ---- "My island": name and flag ---- */
+const islCard=document.createElement('div');islCard.id='islCard';islCard.className='stkcard';islCard.setAttribute('role','dialog');islCard.setAttribute('aria-label','My island');document.body.appendChild(islCard);
+islCard.addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',e=>{if(islCard.classList.contains('show')&&!islCard.contains(e.target))islClose();},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&islCard.classList.contains('show')){e.stopImmediatePropagation();e.preventDefault();islClose();}},true);
+function islClose(){if(!islCard.classList.contains('show'))return;islCard.classList.remove('show');const inp=islCard.querySelector('input');
+  if(inp&&home){const i=islMine(),n=islName(inp.value);if(n!==i.n){i.n=n;persist();}}try{if(mapM.classList.contains('show'))renderMap();}catch(e){}}
+function islFlagSticker(c,m){return hudSticker(P=>{const col=ISL_C[c],on=c===5?'#e8506c':'#fffdf7',sh=mix(col,'#2a2430',.22);
+  P(2,1,2,16,'#6b4430');P(2,0,2,1,'#ffd23f');P(4,2,12,8,col);P(4,9,12,1,sh);
+  const k=ISL_M[m];if(k==='stripe')P(4,5,12,2,on);else if(ISL_MBIG[k])ISL_MBIG[k].forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='1')P(7+i,3+j,1,1,on);}));});}
+const ISL_MBIG={heart:['.11.11.','1111111','1111111','.11111.','..111..','...1...'],cross:['...1...','...1...','1111111','.11111.','.11.11.','.1...1.'],dot:['.......','..111..','..111..','..111..','.......','.......']};
+function islOpen(){if(!home||SOLO||!myId)return;const i=islMine();islCard.textContent='';
+  const inp=document.createElement('input');inp.type='text';inp.maxLength=18;inp.placeholder='Island name';inp.value=i.n;inp.className='islname';inp.setAttribute('aria-label','Island name');
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();islClose();}});
+  const row=(ws,img,pick,cur)=>{const d=document.createElement('div');d.className='islrow';ws.forEach((w,k)=>{const b=document.createElement('button');b.type='button';b.className='acell amc'+(k===cur?' on':'');
+      b.setAttribute('aria-label',w);b.setAttribute('aria-pressed',k===cur?'true':'false');const im=document.createElement('img');im.alt='';im.src=img(k);const t=document.createElement('b');t.textContent=w;b.append(im,t);
+      b.onclick=e=>{e.stopPropagation();const nm=inp.value;pick(k);persist();try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e2){}islOpen();islCard.querySelector('input').value=nm;};d.appendChild(b);});return d;};
+  islCard.append(inp,row(ISL_CN,k=>islFlagSticker(k,i.m),k=>{i.c=k;},i.c),row(ISL_MN,k=>islFlagSticker(i.c,k),k=>{i.m=k;},i.m));
+  islCard.classList.add('show');const w=islCard.offsetWidth,h=islCard.offsetHeight;
+  islCard.style.left=Math.round((innerWidth-w)/2)+'px';islCard.style.top=Math.round(Math.max(8,(innerHeight-h)/2))+'px';try{Sfx.paper();}catch(e){}}
+
+/* ---- the like sticker at someone else's place ---- */
+const LK_ART=(on)=>P=>{const a=on?'#e8506c':'#fffdf7',hi=on?'#f4a7b9':'#ffffff',sh=on?'#e8506c':'#f6ead2';
+  P(2,2,5,2,a);P(10,2,5,2,a);P(1,4,15,5,a);P(2,9,13,2,a);P(4,11,9,2,a);P(6,13,5,1,a);P(7,14,3,1,a);P(8,15,1,1,a);
+  P(3,3,2,2,hi);P(2,5,1,2,hi);P(11,11,2,1,sh);P(13,9,2,1,sh);P(15,6,1,3,sh);P(9,13,2,1,sh);};
+const lkBtn=document.createElement('button');lkBtn.id='bLike';lkBtn.type='button';lkBtn.className='btn ico hst';lkBtn.hidden=true;lkBtn.setAttribute('aria-label','Like');lkBtn.title='Like';
+{const music=document.getElementById('bMusic');if(music&&music.parentNode)music.parentNode.insertBefore(lkBtn,music);}
+const LK_IMG=[hudSticker(LK_ART(false)),hudSticker(LK_ART(true))];
+let lkHost='',lkMe=null,lkCount=null,lkViewed={},lkBusy=false;
+function lkSpace(){if(!visiting)return '';if(scene==='garden')return 'g';if(scene==='house'&&hroom===0)return 'h';return '';}
+function lkOn(){return !SOLO&&!!myId&&!!visiting&&!!window.__likes&&visiting.id!==myId&&!isBlocked(visiting.id);}
+function lkLoad(id){lkHost=id;lkMe=null;lkCount=null;
+  window.__likes.mine(id).then(d=>{if(lkHost===id&&d)lkMe=d;lkPaint();}).catch(()=>{});
+  window.__likes.count(id).then(d=>{if(lkHost!==id||!d)return;const L=d.likes.filter(r=>r.by!==myId&&!isBlocked(r.by));
+    lkCount={g:L.reduce((a,r)=>a+r.g,0),h:L.reduce((a,r)=>a+r.h,0)};lkPaint();}).catch(()=>{});
+  const day=islDay();if(lkViewed[id]!==day){lkViewed[id]=day;window.__likes.view(id,day).catch(()=>{});}}
+function lkPaint(){const sp=lkSpace(),on=lkOn()&&!!sp;lkBtn.hidden=!on;if(!on)return;
+  const mine=!!(lkMe&&lkMe[sp]),n=(lkCount?lkCount[sp]:0)+(mine?1:0);
+  const img='url('+LK_IMG[mine?1:0]+')';if(lkBtn.style.backgroundImage!==img)lkBtn.style.backgroundImage=img;
+  lkBtn.dataset.n=n>0?String(n):'';lkBtn.classList.toggle('on',mine);
+  lkBtn.setAttribute('aria-pressed',mine?'true':'false');lkBtn.setAttribute('aria-label',(mine?'Liked':'Like')+(lkCount?', '+n+(n===1?' like':' likes'):''));}
+lkBtn.onclick=e=>{e.stopPropagation();const sp=lkSpace();if(!lkOn()||!sp||!lkMe||lkBusy)return;
+  const id=visiting.id,o={g:lkMe.g,h:lkMe.h};o[sp]=o[sp]?0:1;lkMe=o;lkPaint();lkBusy=true;
+  window.__likes.save(id,o).then(ok=>{lkBusy=false;if(!ok&&lkHost===id){o[sp]=o[sp]?0:1;lkPaint();}}).catch(()=>{lkBusy=false;});
+  lkBtn.classList.remove('pop');void lkBtn.offsetWidth;lkBtn.classList.add('pop');
+  if(o[sp]){try{Sfx.pop?Sfx.pop():Sfx.bub(.5);buzz('double');}catch(e2){}if(scene==='garden')heartBurst(av.x,av.y,6);}};
+/* at home: add up what others gave you, now and then, and put it on your island */
+let islTallyAt=0;
+function islTally(){if(SOLO||!myId||!home||visiting||!window.__likes)return;const now=performance.now();if(islTallyAt&&now-islTallyAt<300000)return;islTallyAt=now;
+  window.__likes.count(myId).then(d=>{if(!d||visiting||!home)return;const i=islMine(),L=d.likes.filter(r=>!isBlocked(r.by)),V=d.views.filter(r=>!isBlocked(r.by));
+    const l={g:L.reduce((a,r)=>a+r.g,0),h:L.reduce((a,r)=>a+r.h,0)},w=V.reduce((a,r)=>a+r.n,0);
+    const sum=JSON.stringify(islPub());if(l.g!==i.l.g||l.h!==i.l.h||w!==i.w||sum!==islLastPub){i.l=l;i.w=w;islLastPub=JSON.stringify(islPub());persist();}}).catch(()=>{});}
+let islLastPub='';
+setInterval(()=>{try{if(lkOn()&&visiting.id!==lkHost)lkLoad(visiting.id);if(!visiting)lkHost='';lkPaint();islTally();}catch(e){}},1000);
+window.__likesDbg=()=>({host:lkHost,me:lkMe,count:lkCount,shown:!lkBtn.hidden,n:lkBtn.dataset.n||'',isl:home?islPub():null});   /* the tests */
+window.__islOpen=()=>islOpen();
 /* ================= level rewards ================= */
 /* Sisi, 14 Dec 2026 ("will in meinem spiel auch so level rewards haben", list approved the same night): every garden level
    gives something. The level card lists them: the level's number, then a die-cut sticker with one word per reward; reached
@@ -24325,7 +24478,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797327910"></script>
+<script src="config.js?v=1797329626"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -24493,7 +24646,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 10:45';
+  const BUILD = '15.12. 11:13';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -25242,6 +25395,42 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       try { await setDoc('gardens/' + uid + '/x/gift-' + host, giftDoc(o)); return true; } catch (e) { return false; }
     },
   };
+  /* ---------- likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ----------
+     A like lives in the liker's own row gardens/<guest>/x/like-<host> (g: garden, h: cottage, 0 or 1); a view in the
+     visitor's own row gardens/<guest>/x/view-<host> (d: the last day counted, n: days counted, at most one a day).
+     The host's game adds them up and shows the totals on its island (public garden row, isl.l / isl.w). */
+  const likeDoc = o => { o = o && typeof o === 'object' ? o : {}; return { g: o.g ? 1 : 0, h: o.h ? 1 : 0 }; };
+  const viewDoc = o => { o = o && typeof o === 'object' ? o : {}; return { d: DAY(o.d), n: Math.max(0, Math.min(3650, Math.floor(+o.n || 0))) }; };
+  const okHost = h => typeof h === 'string' && /^[\w-]{1,64}$/.test(h);
+  window.__likes = {
+    async mine(host) {
+      if (!uid || !okHost(host)) return null;
+      try { const d = await getDoc('gardens/' + uid + '/x/like-' + host); return d.exists ? likeDoc(d.data()) : likeDoc(null); } catch (e) { return null; }
+    },
+    async save(host, o) {
+      if (!uid || !okHost(host) || host === uid) return false;
+      try { await setDoc('gardens/' + uid + '/x/like-' + host, likeDoc(o)); return true; } catch (e) { return false; }
+    },
+    async view(host, day) {
+      if (!uid || !okHost(host) || host === uid || !DAY(day)) return false;
+      try { const d = await getDoc('gardens/' + uid + '/x/view-' + host), v = d.exists ? viewDoc(d.data()) : viewDoc(null);
+        if (v.d === day) return false;
+        await setDoc('gardens/' + uid + '/x/view-' + host, { d: day, n: v.n + 1 }); return true; } catch (e) { return false; }
+    },
+    // everyone's likes and views for one host: [{by, g, h}] and [{by, n}]
+    async count(host) {
+      if (!okHost(host)) return null;
+      const by = r => { const m = /^gardens\/([\w-]{1,64})\/x\/(?:like|view)-/.exec(r.path); return m && m[1] !== host ? m[1] : ''; };
+      try {
+        const [a, b] = await Promise.all([
+          sb.from('docs').select('path,data').like('path', 'gardens/%/x/like-' + likeEsc(host)).limit(2000),
+          sb.from('docs').select('path,data').like('path', 'gardens/%/x/view-' + likeEsc(host)).limit(2000)]);
+        if (a.error || b.error) return null;
+        return { likes: (a.data || []).map(r => ({ by: by(r), ...likeDoc(r.data) })).filter(r => r.by),
+          views: (b.data || []).map(r => ({ by: by(r), n: viewDoc(r.data).n })).filter(r => r.by) };
+      } catch (e) { return null; }
+    },
+  };
   /* ---------- friendship hearts (Sisi, 15 Dec 2026): what you did for each friend (points), how far rewards were given;
      your own row gardens/<uid>/x/hearts, public so a friend's game can add both sides up ---------- */
   const heartsDoc = o => { o = o && typeof o === 'object' ? o : {}; const n = (v, m) => Math.max(0, Math.min(m, Math.floor(+v || 0)));
@@ -25441,7 +25630,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 10:45';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 11:13';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

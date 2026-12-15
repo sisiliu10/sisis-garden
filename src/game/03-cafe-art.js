@@ -170,8 +170,8 @@ function cf3BackBar(t,nt){const x0=CF_BAR[0],x1=CF_BAR[1],K=CF_INK;
     cf3Spr(x,24,['.kkkkkk.','kLLLLLLk','kkkkkkkk','kwggggsk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','kwccccdk','.kkkkkk.'],{k:K,L:'#a06c48',w:'#ffffff',g:'#eef3f2',s:'#cfd6da',c,d});});
   // the back counter: a worktop on cupboards, all along the wall
   cf3Box(x0,36,x1-x0,5,'#f6ead2','#fffdf7','#d9c4a3');
-  R(x0,41,x1-x0,16,K);R(x0+1,41,x1-x0-2,15,'#6b4430');   // the open shelves' dark back
-  [48,55].forEach(y=>{R(x0+1,y,x1-x0-2,1,'#a06c48');R(x0+1,y+1,x1-x0-2,1,'#5a3420');});   // two boards, lit on top
+  R(x0,41,x1-x0,16,K);R(x0+1,41,x1-x0-2,15,'#a8e0da');   // the open shelves' dark back
+  [48,55].forEach(y=>{R(x0+1,y,x1-x0-2,1,'#fffdf7');R(x0+1,y+1,x1-x0-2,1,'#d9c4a3');});   // two boards, lit on top
   const cup=(x,y)=>cf3Spr(x,y,['kkkkk.','kwwgkk','kwwgk.','.kkk..'],{k:K,w:'#fffdf7',g:'#eef3f2'});   // a cup, handle right
   [x0+6,x0+13,x0+20].forEach(x=>{cup(x,44);cup(x,51);});   // (11 Dec, later: only cups and tins on the shelves; Sisi wanted it simpler)
   [['#c96f6f','#d9483b'],['#6f9474','#3c8a3a'],['#f2d16b','#c99b5c']].forEach(([c,d],i)=>cf3Spr(x0+38+i*7,42,['kkkkkk','kLLLLk','kccddk','kppppk','kccddk','kkkkkk'],{k:K,L:shade(c,.3),c,d,p:'#f6ead2'}));   // three tea tins with labels
@@ -329,20 +329,20 @@ function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
 let cf4Floor=null;
 function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=96,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
   const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%TW)+TW)%TW;x.fillRect(ax,b,w,h);if(ax+w>TW)x.fillRect(ax-TW,b,w,h);};
-  const tones=['#8a5a36','#8a5a36','#8a5a36','#a06c48','#6b4430'];
+  const tones=['#dab78c','#dab78c','#dab78c','#e3c49a','#caa476'];   /* 15 Dec 2026 (Sisi: too heavy, no dark brown): light honey planks */
   for(let row=0;row<TH/8;row++){const y=row*8;let px=Math.floor(r()*TW);const end=px+TW;
     while(px<end){const w=Math.min(end-px,26+Math.floor(r()*30)),col=tones[Math.floor(r()*tones.length)];
-      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#4a3830');
-      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.12));
-      if(r()<.25)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#4a3830');
+      P(px,y,w,7,col);P(px,y,w,1,shade(col,.1));P(px,y,1,7,'#bc966c');
+      for(let k=0;k<3;k++)P(px+3+Math.floor(r()*(w-8)),y+2+Math.floor(r()*4),2+Math.floor(r()*5),1,shade(col,-.06));
+      if(r()<.2)P(px+4+Math.floor(r()*(w-8)),y+3,2,1,'#c69f72');
       px+=w;}
-    P(0,y+7,TW,1,'#4a3830');}
+    P(0,y+7,TW,1,'#bc966c');}
   cf4Floor=c;return c;}
 function cf4Rug(cx,cy){const K='#2a2430';
   X.globalAlpha=.18;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;
-  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#2f7590');ell(cx,cy,34,16,'#4796a8');ell(cx,cy,32,15,'#2f7590');ell(cx,cy,12,6,'#f6ead2');ell(cx,cy,10,5,'#d9483b');
-  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#d9483b');}
-  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*22),Math.round(cy+Math.sin(t)*10),1,1,'#f6ead2');}}
+  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#f4a7b9');ell(cx,cy,34,16,'#fde4d0');ell(cx,cy,32,15,'#a8e0da');ell(cx,cy,24,11,'#fde4d0');ell(cx,cy,12,6,'#f4a7b9');ell(cx,cy,10,5,'#fffdf7');   /* 15 Dec 2026: pastel, Sisi wanted it cuter */
+  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#fffdf7');}
+  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*28),Math.round(cy+Math.sin(t)*13),1,1,'#f4a7b9');}}
 /* a big terracotta pot with a leafy plant: clean dark outline, light from the top left */
 function cf4Pot(x,y,i){const K='#2a2430';X.globalAlpha=.22;ell(x,y+1,9,2,'#1d1a22');X.globalAlpha=1;
   R(x-7,y-12,14,13,K);R(x-6,y-11,12,11,'#cf7652');R(x-6,y-11,12,2,'#f2a03a');R(x-6,y-3,12,1,'#a06c48');R(x-5,y-9,2,5,'#e9b9a9');

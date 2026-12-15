@@ -123,8 +123,7 @@ def map_and_island(pw, chk, device):
                   and b.bounding_box()["width"] * b.bounding_box()["height"] < bb["width"] * bb["height"]
                   and b.bounding_box()["width"] > 40]
         chk("map shows smaller garden islands", len(others) >= 1, f"{[o.inner_text()[:10] for o in others]}")
-        chk("own garden island labelled 'You' on map", seen(pg.get_by_role("button", name=re.compile(r"^You\b"))) or
-            seen(pg.get_by_text("You", exact=True)))
+        chk("own garden island labelled 'Your island' on map", seen(pg.get_by_role("button", name=re.compile(r"^Your island\b"))))
         c.press(isl)
         # the boat trip takes a moment, longer when the test machine is busy: wait for the arrival, not a fixed time
         wait_seen(pg, pg.get_by_text("Idea Island", exact=True), 8000); pg.wait_for_timeout(300)
@@ -1629,6 +1628,58 @@ def friend_gift(pw, chk, device):
         c.close()
 
 
+# --- your island, likes and views (Sisi, 15 Dec 2026: "jeder gestaltet seine Spaces und bekommt Likes und Aufrufe") ---
+def likes(pw, chk, device):
+    import json, datetime
+    day = datetime.date.today().isoformat()
+    def ctx(keys):
+        c = Ctx(pw, device)
+        c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){" + "".join(
+            "v[%s]={path:%s,data:%s};" % (json.dumps(k), json.dumps(k), json.dumps(d)) for k, d in keys.items()) +
+            "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});")
+        return c
+    L = lambda pg: pg.evaluate("()=>window.__likesDbg()")
+    row = lambda pg, k: pg.evaluate("(p)=>((window.__store[p]||{}).data)||null", k)
+    # Sisi visits André: a heart sticker in the top row; a like and a view go into her own rows
+    c = ctx({"gardens/uid-x1/x/like-uid-andre": {"g": 1, "h": 0}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI + "&g=uid-andre"); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);}")
+        chk("visiting: the like sticker shows, with the likes so far", wait_text_fn(pg, lambda: L(pg)["shown"] and L(pg)["n"] == "1", 6000), str(L(pg)))
+        v = row(pg, "gardens/%s/x/view-uid-andre" % SISI)
+        chk("the visit counts as a view, in her own row", v is not None and v["d"] == day and v["n"] == 1, str(v))
+        c.press(pg.get_by_role("button", name=re.compile("^Like"))); pg.wait_for_timeout(800)
+        r = row(pg, "gardens/%s/x/like-uid-andre" % SISI)
+        chk("a tap likes the garden: her own row, and the count goes up", r == {"g": 1, "h": 0} and L(pg)["n"] == "2", str(r) + str(L(pg)))
+        c.press(pg.get_by_role("button", name=re.compile("^Liked"))); pg.wait_for_timeout(800)
+        chk("a second tap takes it back", row(pg, "gardens/%s/x/like-uid-andre" % SISI) == {"g": 0, "h": 0} and L(pg)["n"] == "1")
+        again = pg.evaluate("(d)=>window.__likes.view('uid-andre',d)", day); pg.wait_for_timeout(300)
+        chk("one view a day, however often", again is False and row(pg, "gardens/%s/x/view-uid-andre" % SISI)["n"] == 1)
+    finally:
+        c.close()
+    # at home: what others gave her adds up on her island; she names it and picks a flag
+    c = ctx({"gardens/uid-andre/x/like-%s" % SISI: {"g": 1, "h": 1}, "gardens/uid-x1/x/like-%s" % SISI: {"g": 1, "h": 0},
+             "gardens/uid-andre/x/view-%s" % SISI: {"d": day, "n": 3}, "gardens/uid-x1/x/view-%s" % SISI: {"d": day, "n": 2}}); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);}")
+        chk("at home: no like sticker", not L(pg)["shown"])
+        chk("her island counts 3 likes and 5 views", wait_text_fn(pg, lambda: (L(pg)["isl"]["l"] == {"g": 2, "h": 1} and L(pg)["isl"]["w"] == 5), 6000), str(L(pg)["isl"]))
+        pub = lambda: (row(pg, "gardens/" + SISI) or {}).get("isl") or {}
+        chk("and puts them on her public garden row", wait_text_fn(pg, lambda: pub().get("w") == 5, 6000), str(pub()))
+        chk("the islands map shows them", c.open_map_via_chip() and wait_text_fn(pg, lambda: "3 likes, 5 views" in (pg.locator(".isl .ilk").first.get_attribute("aria-label") or ""), 4000))
+        c.press(pg.get_by_role("button", name="My island")); pg.wait_for_timeout(400)
+        pg.locator("#islCard input").fill("Moon Bay")
+        c.press(pg.locator("#islCard .amc[aria-label=Blue]")); pg.wait_for_timeout(300)
+        c.press(pg.locator("#islCard .amc[aria-label=Star]")); pg.wait_for_timeout(300)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(600)
+        i = L(pg)["isl"]
+        chk("My island: a name and a blue flag with a star", i["n"] == "Moon Bay" and i["c"] == 2 and i["m"] == 2, str(i))
+        chk("the map shows the new name", seen(pg.locator(".isl .in", has_text="Moon Bay")))
+    finally:
+        c.close()
+
+
 # --- friendship hearts: kind things for a friend fill hearts you share; a new heart pays (15 Dec 2026) ---
 def friend_hearts(pw, chk, device):
     import json
@@ -1664,6 +1715,8 @@ JOURNEYS = [
     ("P visitor read-only", visitor_read_only, PHONE),
     ("D friend water", friend_water, DESKTOP),
     ("P friend water", friend_water, PHONE),
+    ("D likes", likes, DESKTOP),
+    ("P likes", likes, PHONE),
     ("D friend gift", friend_gift, DESKTOP),
     ("P friend gift", friend_gift, PHONE),
     ("D friend hearts", friend_hearts, DESKTOP),
