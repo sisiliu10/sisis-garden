@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:10: Beete verschieben (live)
+- Sisi: "Will Beete auch verschieben können". Gebaute Gemüsebeete im eigenen Garten: kurz halten (380 ms), dann ziehen; Wischen scrollt weiter, Tippen sät/erntet. Grüne/rote Vorschau wie bei den anderen Sachen, blockiert -> nächster freier Platz. Offsets im Coins-Row `vb`, `vbApply()` verschiebt VBEDS/VPLOTS jedes Frame. Der nächste Bauplatz weicht aus, wenn ein Beet darauf steht. Journey "bed drag".
+- Offen: der Sandweg zum alten Beetplatz bleibt liegen.
+
 ## 15 Dec 2026, 12:25: Katalog sichtbar und liebevoller
 - Der Katalog liegt auf einem kleinen Pult links am Hofweg (aufgeschlagenes Buch, Blumentopf); antippen, hinlaufen, er geht auf (Sisi: "sehr versteckt").
 - Titelseite als Stoffeinband mit Blumen, Titelschild, Jahreszeit-Band, Wiese; Kapitelfarben im Inhalt und als Reiter; Innenseiten mit Naht und Zweigen (Sisi: "lieblos").
