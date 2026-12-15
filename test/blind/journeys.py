@@ -2785,6 +2785,38 @@ JOURNEYS += [
     ("P move things", move_things, PHONE),
 ]
 
+def bed_drag(pw, chk, device):
+    """Sisi, 15 Dec 2026: "Will Beete auch verschieben können": hold a vegetable bed, then drag it."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("vb")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Mo")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9)}")
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1200)
+        k = pg.evaluate("()=>{const c=document.getElementById('c');return c.getBoundingClientRect().width/(c.width/2)}")
+        x, y = pg.evaluate("()=>window.__vb.screen(0)")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("a quick swipe over the bed doesn't move it", pg.evaluate("()=>window.__vb.at(0)") == [0, 0])
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
+        r0 = pg.evaluate("()=>window.__vb.rect(0)")
+        x, y = pg.evaluate("()=>window.__vb.screen(0)")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 30 * k, y + 110 * k, steps=10); pg.mouse.up(); pg.wait_for_timeout(400)
+        at = pg.evaluate("()=>window.__vb.at(0)")
+        chk("held, the bed lands where you let go", abs(at[0] - 30) <= 8 and abs(at[1] - 110) <= 8, str(at))
+        r1 = pg.evaluate("()=>window.__vb.rect(0)")
+        chk("its plots moved with it", r1[0] == r0[0] + at[0] and r1[1] == r0[1] + at[1], "%s %s" % (r0, r1))
+        chk("it never lands on the next lot", not pg.evaluate("()=>window.__vb.free(0,114,0)"))
+    finally:
+        c.close()
+
+JOURNEYS += [
+    ("D bed drag", bed_drag, DESKTOP),
+    ("P bed drag", bed_drag, PHONE),
+]
+
 
 def barn_tools(pw, chk, device):
     """Sisi, 14 Dec 2026: in the barn a wall of tools you buy, each one helps (sickle, rake, can, shovel, shears, hoe, barrow)."""

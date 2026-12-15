@@ -8,6 +8,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
 - Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
+## 15 Dec 2026, 13:40: Serve: Gläser, Sahne, Seufzer (live)
+- Sisi: Gläser sahen aus wie Nuckelflaschen und waren schwer zu finden. Jetzt breite runde Vorratsgläser mit Karo-Stofftuch und Schnur, Etikett mit Herz; Arbeitsfläche schlicht statt Karo. Sahne als drei Tupfer statt Spitze.
+- Gast geht ohne Getränk: leises Grunzen und Seufzer (`srvHuff`, live erzeugt).
+
+## 15 Dec 2026, 13:30: Level-Stern als Sticker
+- Sisi: Stern "größer, smoother", "andere Form", "passt nicht zum restlichen Design". Jetzt: ein echter HUD-Sticker (18 px, Umriss, Schatten) oben links, Zahl im Stern, jede Stufe eigene Farbe (Butter, Rosa, Mint, Creme, Himmelblau, Flieder, Orange, Pink, Rot, Gold). Live.
+- Lehre: alles im HUD wie die anderen HUD-Sticker bauen.
+
+## 15 Dec 2026, 13:10: Beete verschieben (live)
+- Sisi: "Will Beete auch verschieben können". Gebaute Gemüsebeete im eigenen Garten: kurz halten (380 ms), dann ziehen; Wischen scrollt weiter, Tippen sät/erntet. Grüne/rote Vorschau wie bei den anderen Sachen, blockiert -> nächster freier Platz. Offsets im Coins-Row `vb`, `vbApply()` verschiebt VBEDS/VPLOTS jedes Frame. Der nächste Bauplatz weicht aus, wenn ein Beet darauf steht. Journey "bed drag".
+- Offen: der Sandweg zum alten Beetplatz bleibt liegen.
 
 ## 15 Dec 2026, 12:25: Katalog sichtbar und liebevoller
 - Der Katalog liegt auf einem kleinen Pult links am Hofweg (aufgeschlagenes Buch, Blumentopf); antippen, hinlaufen, er geht auf (Sisi: "sehr versteckt").

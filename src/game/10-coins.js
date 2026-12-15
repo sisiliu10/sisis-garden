@@ -46,7 +46,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),vb:cleanVb(o.vb),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
@@ -764,7 +764,59 @@ function bigMarks(){const d=bigDrag;if(!d||!d.moved||binEl.classList.contains('h
   if(!d.land||d.land[0]!==d.dx||d.land[1]!==d.dy)L.push({y:9997,d:()=>mark(d.dx,d.dy,false)});
   if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
 window.__big={at:id=>bigOff(id).slice(),anchor:id=>bigAnchor(id).slice(),screen:id=>{const a=bigAnchor(id),f=BIG_FOOT[id];return window.__garden(a[0]+(f[0]+f[2])/2,a[1]-6);},free:(id,dx,dy)=>bigFree(id,dx,dy)};
-function arrMarks(t){if(scene==='garden'&&bigDrag)return bigMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
+/* ---------- vegetable beds you drag (Sisi, 15 Dec 2026: "Will Beete auch verschieben können") ----------
+   In your own garden hold a built bed for a moment (a quick swipe still scrolls the view, a tap still sows or harvests):
+   it lifts with a buzz, then follows your finger with everything growing in it. The dashed footprint shows where it lands
+   (green) or can't (red: on another bed or lot, the barn, the pond...), then it slides to the nearest free spot. Offsets
+   from the bed's usual place in the coins row vb ({k:[dx,dy]}); vbApply() moves VBEDS and VPLOTS there every frame. */
+const VB_HOLD=380;
+function cleanVb(o){const r={};if(!o||typeof o!=='object')return r;for(let k=0;k<6;k++){const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-300,300)),Math.round(clamp(+p[1],-500,500))];}return r;}
+let vbBase=null,vbDrag=null,vbOver=null;   /* vbDrag: {pid,k,cx,cy,lx,ly,o0,dx,dy,on,land,lk,tm} */
+let vbAuto={key:'',k:-1,o:[0,0]};   /* the next lot steps aside when a moved bed stands on its spot */
+const vbOff=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},key=nb+JSON.stringify(vb);if(vbAuto.key===key)return;
+  vbAuto={key,k:-1,o:[0,0]};if(vb[nb])return;const P=VBEDS[nb];
+  let hit=false;for(let o=0;o<nb;o++){const q=VBEDS[o];if(P.x0<q.x1+4&&P.x1>q.x0-4&&P.y0<q.y1+4&&P.y1>q.y0-4)hit=true;}
+  if(hit){const p=vbNear(nb,0,0);if(p)vbAuto={key,k:nb,o:p};}vbApply();}
+function vbApply(){if(!vbBase)vbBase=VBEDS.map(b=>[b.x0,b.y0]);
+  VBEDS.forEach((b,k)=>{const [dx,dy]=vbOff(k),x0=vbBase[k][0]+dx,y0=vbBase[k][1]+dy;b.x0=x0;b.y0=y0;b.x1=x0+VBW;b.y1=y0+VBH;
+    for(let j=0;j<6;j++){const p=VPLOTS[k*6+j];p[0]=x0+15+(j%3)*VG_STEP;p[1]=y0+15+Math.floor(j/3)*VG_STEP;}});}
+function vbTick(){vbApply();if(scene==='garden')vbLotAside();}
+function vbAt(x,y){const nb=vgBeds();for(let k=0;k<nb;k++){const b=VBEDS[k];if(x>=b.x0&&x<=b.x1&&y>=b.y0&&y<=b.y1+2)return k;}return -1;}
+/* may the bed stand there? on open farm ground, off the other beds and lots, off the barn, the crate, the pond */
+function vbFree(k,dx,dy){const b=vbBase[k],x0=b[0]+dx,y0=b[1]+dy,x1=x0+VBW,y1=y0+VBH;
+  if(x0<-OX+4||x1>CW+OX-4||y0<VZONE.y0+20||y1>WORLD_H-8)return false;
+  for(let o=0;o<=Math.min(vgBeds(),VBEDS.length-1);o++){if(o===k)continue;   /* built beds and the next lot (the one with the sign) */const q=VBEDS[o];if(x0<q.x1+4&&x1>q.x0-4&&y0<q.y1+4&&y1>q.y0-4)return false;}
+  vbOver={[k]:[-5000,-5000]};vbApply();
+  let ok=true;for(let x=x0;x<=x1&&ok;x+=10)for(let y=y0;y<=y1+2;y+=10){if(blocked(x,y)||inPond(x,y,4)){ok=false;break;}}
+  vbOver=null;vbApply();return ok;}
+function vbNear(k,dx,dy){if(vbFree(k,dx,dy))return [dx,dy];
+  for(let r=6;r<=126;r+=6)for(let n=0;n<16;n++){const a=n/16*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r)];if(vbFree(k,p[0],p[1]))return p;}return null;}
+function vbDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary||vgPull)return;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return;
+  const k=vbAt(x,y);if(k<0)return;const o=(wallet().vb||{})[k]||[0,0];
+  vbDrag={pid:e.pointerId,k,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,o0:o.slice(),dx:o[0],dy:o[1],on:false,land:null,lk:''};
+  const d=vbDrag;d.tm=setTimeout(()=>{if(vbDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||scene!=='garden')return;
+    d.on=true;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(er){}d.land=[d.dx,d.dy];sqHit('vb'+k,1);},VB_HOLD);}
+cvs.addEventListener('pointermove',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;d.lx=e.clientX;d.ly=e.clientY;
+  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);vbDrag=null;}return;}   /* moved before the hold: a swipe */
+  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);
+  if(Math.abs(nx-d.dx)+Math.abs(ny-d.dy)>=10)try{Sfx.tick(.2);}catch(er){}
+  d.dx=nx;d.dy=ny;const key=nx+','+ny;if(key!==d.lk){d.lk=key;d.land=vbNear(d.k,nx,ny);}});
+cvs.addEventListener('pointerup',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);vbDrag=null;if(!d.on)return;
+  const p=vbNear(d.k,d.dx,d.dy),w=wallet();
+  if(p){w.vb=w.vb||{};w.vb[d.k]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');const b=vbBase[d.k];
+    for(let i=0;i<8;i++)spawn({kind:'puff',x:b[0]+p[0]+Math.random()*VBW,y:b[1]+p[1]+VBH,vy:-5,life:.4});
+    if(blocked(av.x,av.y)){for(let r=4;r<80;r+=4){if(!blocked(av.x,av.y+r)){av.y+=r;break;}if(!blocked(av.x,av.y-r)){av.y-=r;break;}}}}
+  else{try{Sfx.tick(.6);}catch(er){}}});
+cvs.addEventListener('pointercancel',e=>{const d=vbDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);vbDrag=null;});
+function vbMarks(){const d=vbDrag,b=vbBase[d.k],L=[];
+  const mark=(dx,dy,ok)=>{const c=ok?'#2f7a3a':'#a83450',l=ok?'#7dc46c':'#e8506c',x0=b[0]+dx-1,y0=b[1]+dy-1,x1=x0+VBW+2,y1=y0+VBH+3;
+    g.globalAlpha=.3;R(x0+1,y0+1,x1-x0-1,y1-y0-1,l);g.globalAlpha=1;dashRect(x0,y0,x1,y1,c);};
+  if(!d.land||d.land[0]!==d.dx||d.land[1]!==d.dy)L.push({y:9997,d:()=>mark(d.dx,d.dy,false)});
+  if(d.land)L.push({y:9998,d:()=>mark(d.land[0],d.land[1],true)});return L;}
+window.__vb={at:k=>vbOff(k).slice(),rect:k=>{const b=VBEDS[k];return [b.x0,b.y0,b.x1,b.y1];},free:(k,dx,dy)=>vbFree(k,dx,dy),
+  screen:k=>{const b=VBEDS[k];return window.__garden((b.x0+b.x1)/2,(b.y0+b.y1)/2);},hold:VB_HOLD};
+function arrMarks(t){if(scene==='garden'&&bigDrag)return bigMarks();if(scene==='garden'&&vbDrag&&vbDrag.on)return vbMarks();if(!arr||scene!=='garden')return [];const L=[],bob=Math.floor(t*3)%2;
   if(decoDrag&&decoDrag.moved&&arr.hold&&!binEl.classList.contains('hot')){const h=arr.hold,sp=decoSpots(h.id)[h.i];
     if(sp){const [x,y]=sp,rx=h.id==='bench'?13:h.id==='flam'?6:h.id==='lant'?3:6,ry=h.id==='bench'?3:2;L.push({y:999,d:()=>{g.globalAlpha=.3;ell(x,y,rx+2,ry+1,'#2a2430');g.globalAlpha=1;dashEll(x,y,rx+2,ry+1,'#fffdf7');}});}}
   DECO_MOVE.forEach(id=>decoSpots(id).forEach(([x,y],i)=>{const on=arr.hold&&arr.hold.id===id&&(id==='lant'||arr.hold.i===i);if(arr.hold&&!on)return;

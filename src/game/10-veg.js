@@ -695,7 +695,7 @@ const vgNextSeed=()=>VEG.find(v=>v.lv===vgLevel()+1);
 /* Sisi, 15 Dec 2026: "more visible, nicht nur unten ganz klein": the level is a big gold star with the number in it, top
    left, the word and a bar beside it (lvStarPaint in 12-levels.js draws the star). Tap it for the level card. */
 const vgLvChip=(()=>{if(!document.getElementById('coins'))return null;const b=document.createElement('button');b.type='button';b.id='lvl';b.className='lvlp';
-  const sw=document.createElement('span');sw.className='lvsw';const st=document.createElement('canvas');st.className='lvstar';st.width=17;st.height=17;const sn=document.createElement('span');sn.className='lvsn';sw.append(st,sn);
+  const sw=document.createElement('span');sw.className='lvsw';const st=document.createElement('canvas');st.className='lvstar';st.width=23;st.height=23;const sn=document.createElement('span');sn.className='lvsn';sw.append(st,sn);
   const col=document.createElement('span');col.className='lvc';const t=document.createElement('span');t.className='lvn';const bar=document.createElement('span');bar.className='lvb';bar.appendChild(document.createElement('i'));
   col.append(t,bar);b.append(sw,col);document.body.appendChild(b);b.onclick=()=>openVegLevel();return b;})();
 function vgLvMine(){const x=vgMine().x||0,l=vgLevel(x),a=VG_LV[l-1],b=VG_LV[l]||a;return {l,x,a,b,f:b>a?(x-a)/(b-a):1};}

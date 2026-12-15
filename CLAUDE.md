@@ -119,7 +119,8 @@ login: Supabase. Email: Resend.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
   the stickers are `VEG_STK` (24 x 24, 2 screen px per pixel, made by `tools/veg_stickers.py`), no order tags on seeds.
-  Garden level always in the HUD (`#lvl`, "Level 1" and a tiny bar after the coins); tap -> level card, pictures with one
+  Garden level always in the HUD (`#lvl`, top left, Sisi 15 Dec 2026): a HUD sticker star (`hudSticker`, `LV_HSTAR`) with the
+  number inside, one colour per level (`LV_HCOL`, no green); tap -> level card, pictures with one
   word each, no sentences (Sisi: "not so text heavy").
 - Farm (below the garden): ONE house in the garden, the cottage; the farm has a red barn (`farmBarn`, Sisi's pick B), no
   door into the cottage, and no second alpaca (Sisi, 14 Dec 2026). Crops always at game pixel size (`VEG_STK` stickers in the beds).
@@ -143,7 +144,7 @@ login: Supabase. Email: Resend.
   in `gardenDown`). Small decorations move (`DECO_MOVE`, positions in the coins row `pl`), every garden item can be put away
   (`off`); `hereOwns`/`hereCount` count only what is out. In your own garden a tap straight on one of them
   picks it up too (`arrQuickTap`, before `whimTap`; a friend standing there wins); the next tap sets it down and ends. Own garden only. Drag and drop (Sisi, 14 Dec 2026): press on one and drag (`decoDrag`, started in `beginTravelTouch`), it keeps where you grabbed it and lands where you let go.
-  Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Journeys "cottage drag", "big drag".
+  Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Vegetable beds (Sisi, 15 Dec 2026): hold a built bed ~380 ms, then drag (a swipe still scrolls); offsets `vb`, `vbApply()`/`vbTick()` move VBEDS and VPLOTS in place; the next lot steps aside (`vbLotAside`). Journeys "cottage drag", "big drag", "bed drag".
   Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
   Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
 - Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
