@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2510],["03-forest.js",2650],["03-cafe.js",3380],["03-cafe-art.js",4844],["03-cafe-yard.js",5197],["03-focus.js",5484],["04-quiz.js",5754],["04-games.js",6403],["04-party.js",6604],["04-hang.js",6728],["04-slf.js",6838],["04-draw.js",6939],["05-live.js",7142],["06-ui.js",7247],["07-world.js",7516],["07-worldmap.js",7894],["07-thought.js",8104],["07-thought2.js",8623],["07-voyage.js",8972],["07-group.js",9018],["08-garden.js",9193],["08-friendbook.js",9845],["08-ideas.js",10119],["09-cuelume.js",10208],["09-sound.js",12260],["10-play.js",12508],["10-fish.js",13030],["10-dogsheet.js",13435],["10-shiba.js",13437],["10-coins.js",13496],["10-potion.js",14346],["10-car.js",14618],["10-toys.js",14758],["10-zoo.js",14937],["10-whimsy.js",15366],["10-veg.js",15715],["10-gift.js",16600],["10-hearts.js",16662],["10-letter.js",16694],["10-travel.js",16847],["10-flora.js",16986],["10-lawn.js",17138],["10-alpaca.js",17285],["03-barn.js",17613],["10-folk.js",17827],["10-town.js",17868],["10-serve.js",17978],["10-house.js",18255],["10-cave.js",18571],["10-arcade.js",18769],["10-crush.js",18990],["10-twofold.js",19194],["10-claw.js",19510],["10-booth.js",19695],["10-coop.js",19842],["10-egg.js",20283],["11-sfx.js",20395],["12-compost-chat.js",20684],["12-safety.js",20846],["12-pinboard.js",20940],["12-records.js",21019],["12-polish.js",21063],["12-likes.js",21251],["12-levels.js",21374],["12-juice.js",21499],["12-portal.js",21690],["12-first.js",21779],["13-loop.js",21898]],"gl":3,"b":25148};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4849],["03-cafe-yard.js",5202],["03-focus.js",5489],["04-quiz.js",5759],["04-games.js",6408],["04-party.js",6609],["04-hang.js",6733],["04-slf.js",6843],["04-draw.js",6944],["05-live.js",7147],["06-ui.js",7252],["07-world.js",7521],["07-worldmap.js",7899],["07-thought.js",8109],["07-thought2.js",8628],["07-voyage.js",8977],["07-group.js",9023],["08-garden.js",9198],["08-friendbook.js",9850],["08-ideas.js",10124],["09-cuelume.js",10213],["09-sound.js",12265],["10-play.js",12513],["10-fish.js",13035],["10-dogsheet.js",13440],["10-shiba.js",13442],["10-coins.js",13501],["10-potion.js",14351],["10-car.js",14623],["10-toys.js",14763],["10-zoo.js",14942],["10-whimsy.js",15371],["10-veg.js",15720],["10-gift.js",16605],["10-hearts.js",16667],["10-letter.js",16699],["10-travel.js",16852],["10-flora.js",16991],["10-lawn.js",17143],["10-alpaca.js",17290],["03-barn.js",17618],["10-folk.js",17832],["10-town.js",17873],["10-serve.js",17983],["10-house.js",18260],["10-cave.js",18576],["10-arcade.js",18774],["10-crush.js",18995],["10-twofold.js",19199],["10-claw.js",19515],["10-booth.js",19700],["10-coop.js",19847],["10-egg.js",20288],["11-sfx.js",20400],["12-compost-chat.js",20689],["12-safety.js",20851],["12-pinboard.js",20945],["12-records.js",21024],["12-polish.js",21068],["12-likes.js",21256],["12-levels.js",21379],["12-juice.js",21504],["12-portal.js",21695],["12-first.js",21784],["13-loop.js",21903]],"gl":3,"b":25153};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797354901',
+      release: 'garden@1797354936',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354901'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797354936'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4957,10 +4957,12 @@ const AR_ICONS={
 function drawArcadeWall(t){
   // string lights along the top
   const m4=n=>((n%4)+4)%4;
-  for(let x=4;x<RW;x+=8){if(x>78&&x<136)continue;const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#221a42');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
+  for(let x=4;x<RW;x+=8){const yy=3+Math.round(Math.sin(x*.35)*1);R(x,yy,4,1,'#221a42');const n8=Math.floor(x/8),on=m4(Math.floor(t*2.5)+n8);
     const c=['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][m4(n8)];X.globalAlpha=on<3?.3:.12;R(x+1,yy,3,3,c);X.globalAlpha=1;R(x+2,yy+1,1,1,on<3?c:'#221a42');}
   // the big neon PLAY at the top of the wall, one colour per letter (Sisi liked it more than ARCADE), and neon pictures
-  [...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,1,['#ff5fa8','#ffd23f','#52a3b4','#8fd17c'][i],t,i*1.3));
+  /* the colourful neon PLAY is the hall's name: it hangs as high as "Sisi's Garden" and "Café Puck" (Sisi, 15 Dec 2026:
+     "das bunte Play behalten an richtiger Stelle"), on the wall above the hall where there is room, else at the top of the wall */
+  {const py=arPlayY();[...'PLAY'].forEach((ch,i)=>neonBig(glyphPts(AR_BIG[ch]),85+i*12,py,['#ff5fa8','#ffd23f','#52a3b4','#8fd17c'][i],t,i*1.3));}
   const board=(x,y,w,h)=>{R(x-3,y-3,w+6,h+6,'#1d1924');R(x-2,y-2,w+4,h+4,'#221a42');R(x-2,y-2,1,1,'#2f7590');R(x+w+1,y-2,1,1,'#2f7590');R(x-2,y+h+1,1,1,'#2f7590');R(x+w+1,y+h+1,1,1,'#2f7590');};   // each neon picture hangs on a dark board
   board(37,30,7,7);board(155,36,5,7);board(193,62,11,7);
   neonPx(AR_ICONS.star,37,30,'#ffd23f',t,1.1);neonPx(AR_ICONS.bolt,155,36,'#52a3b4',t,3.1);neonPx(AR_ICONS.planet,193,62,'#c9a6e8',t,4.2);
@@ -5121,7 +5123,7 @@ function arcadeHall(){
     R(L,T,Rt-L,cy-T,'#17132e');R(L,cy,Rt-L,-cy,'#221a42');for(let x=Math.ceil(L/24)*24+8;x<Rt;x+=24)R(x,cy+4,1,-cy-4,'#221a42');
     R(L,cy,Rt-L,4,'#1d1924');R(L,cy+1,Rt-L,2,'#221a42');R(L,cy+1,Rt-L,1,'#221a42');   // the beam
     for(let by=cy-34;by>T+4;by-=34){R(L,by,Rt-L,3,'#1d1924');R(L,by+1,Rt-L,1,'#221a42');   // more beams up in the dark, and a vent now and then
-      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){R(vx,by+8,20,10,'#1d1924');R(vx+1,by+9,18,8,'#17132e');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#221a42');}}
+      for(let vx=30+((by/34|0)%2)*90;vx<RW;vx+=150){if(vx+20>78&&vx<138&&Math.abs(by+8-arPlayY())<24)continue;   /* no vent behind the neon PLAY */R(vx,by+8,20,10,'#1d1924');R(vx+1,by+9,18,8,'#17132e');for(let k=0;k<4;k++)R(vx+2,by+10+k*2,16,1,'#221a42');}}
     if(cy<=-70)arHiScore(cy);
     for(let x=6;x<RW;x+=14){const c=['#ff5fa8','#52a3b4','#ffd23f','#8fd17c'][(x/14|0)%4],on=(Math.floor(arT*2)+(x/14|0))%4<3,ly=cy+8+((x/14|0)%2)*3;
       R(x,cy+4,1,ly-cy-4,'#1d1924');R(x-1,ly,3,3,'#1d1924');R(x,ly+1,1,1,on?c:'#221a42');   // a wire and a bulb
@@ -5135,6 +5137,9 @@ function arHiScore(cy){const x0=58,w=96,y0=cy+14,h=36;
   [['IDA',62,'#eba3bb'],['ARN',54,'#52a3b4'],['KIKO',41,'#8fd17c']].forEach(([n,len,c],i)=>{const y=y0+12+i*8;word(n,x0+6,y,c);
     for(let k=0;k<len;k+=3)R(x0+26+k,y+1,2,3,c);});}
 let arT=0;
+function arTopRY(){const dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S);return ARH<=H-t2-b2?RY:t2;}   /* where the hall sits when the view is at its top */
+function arPlayY(){if(cafeDesk())return 1;const ts=parseFloat(document.getElementById('title').style.top)||46;return Math.min(1,Math.round(ts/S)-arTopRY());}
+window.__arPlay=()=>({y:arPlayY(),screen:Math.round((RY+arPlayY())*S),title:Math.round(parseFloat(document.getElementById('title').style.top)||0)});
 // big neon letters for the PLAY sign on the wall
 const AR_BIG={P:['####.','#...#','#...#','####.','#....','#....','#....'],L:['#....','#....','#....','#....','#....','#....','#####'],
   A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..']};
@@ -25143,7 +25148,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797354901"></script>
+<script src="config.js?v=1797354936"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */

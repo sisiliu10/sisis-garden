@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 18:20: Arcade: buntes Neon-PLAY auf Titelhöhe (live)
+- Sisi: Titel oben auf derselben Höhe; "nicht 2x Play, das bunte Play behalten an richtiger Stelle". Das Neon-PLAY hängt jetzt auf der Höhe von "Sisi's Garden" an der Wand über der Halle (`arPlayY`), am Computer oben an der Wand wie vorher. Kein Lüftungsgitter dahinter.
+
 ## 15 Dec 2026 18:15, café round edges and pictures
 - Built: round pink/mint frames with cup and cake beside the name (Sisi picked A of round/arch/none); rounded wainscot panels, chalkboard, counter panels and Serve boxes (`cfRR`); "Café Puck" at the same height as the garden title, scrolls with the room.
 ## 15 Dec 2026, evening: catalogue and crate (thread furniture catalogue)
