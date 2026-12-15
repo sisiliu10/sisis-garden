@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, Lama-Sticker simpler
+- Sisi: "die 4 Symbole bitte simpler", Brush "neutraler, nicht so pink", Karotte "mehr Sticker-Stil", Mond simpler. Jetzt flach mit wenig Schattierung: Karotte, rosa Ball mit Band, Mond ohne Stern, Holzbuerste mit cremefarbenem Polster.
+
 ## 15 Dec 2026, Lama-Sticker neu gepixelt
 - Sisi: Karotte "vergammelt", Play-Herz ohne Sinn, Brush wie eine Wolke. Die vier Aktionssticker sind jetzt Hand-Pixelkarten (`ALP_HUDA`/`ALP_HUDC`): frische Karotte, rosa Ball fuer Play, gelber Mond mit Stern, Paddelbuerste mit Borsten und Holzgriff. Pet bleibt ein Herz.
 

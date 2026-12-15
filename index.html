@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797347617',
+      release: 'garden@1797347925',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797347617'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797347925'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -19855,7 +19855,7 @@ function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.wi
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
 /* the four action stickers, hand-pixelled on 16 x 16 (Sisi, 15 Dec 2026: "mehr thoughtful"; a fresh carrot, a ball for Play,
    the moon with a star, a real paddle hairbrush), the ink outline from hudSticker */
-const ALP_HUDA={"Feed":["...........g..g.","..........gGggG.","..........GgGg..",".........oooG...","........oyyoo...",".......oyyooo...","......oyyooO....",".....oyyoooo....","....ooyoooO.....","....oyooooo.....","...oyooOoo......","...oyoooo.......","..ooooo.........","..oooo..........",".ooo............",".oo............."],"Ride":["................",".....pppppp.....","...ppWWppppPp...","..ppWWpppppPPp..","..pWppppppppPp..",".wwwwwwwwwwwwww.",".wwwwwwwwwwwwww.",".ppppppppppppPp.",".ppppppppppppPp.","..pppppppppPPp..","..ppppppppPPPp..","...pppPPPPPPp...",".....pppppp.....","................","................","................"],"Nap":["................","......YYYY......","....YYyyL.......","...YyyL.........","..YyyL......y...","..YyL......yyy..",".YyyL.......y...",".YyyL...........",".YyyL...........",".YyyyL..........","..YyyyLL....YY..","..YYyyyyLLLYY...","...YYYyyyyYY....",".....YYYYYY.....","................","................"],"Brush":[".........BBBBB..",".......BBpppppB.","......BpwpwpwppB","......BppppppppB",".....BpwpwpwpwpB",".....BppppppppB.",".....BpwpwpwppB.",".....BBppppppB..","....bbBBBBBBB...","...bllB.........","..bllB..........","..blB...........",".bllB...........",".bBB............","................","................"]},ALP_HUDC={"k":"#2a2430","o":"#f2a03a","O":"#cf7652","y":"#ffd23f","g":"#4f9e43","G":"#8fd17c","p":"#f4a7b9","P":"#e8506c","w":"#fffdf7","W":"#ffffff","s":"#cfd6da","m":"#a8e0da","b":"#c99b5c","B":"#a06c48","l":"#dfa868","Y":"#ffd23f","L":"#f2d16b"};
+const ALP_HUDA={"Feed":["..........G..G..","...........GGG.G","..........GGGGG.",".........ooooG..","........ooooo...",".......ooooo....","......ooOooo....",".....ooooo......","....oooooo......","....ooooO.......","...ooooo........","...oooo.........","..oooo..........","..oo............",".o..............","................"],"Ride":["................",".....pppppp.....","...pppppppppp...","..pWWppppppppp..","..pWWppppppppp..",".pppppppppppppp.",".wwwwwwwwwwwwww.",".wwwwwwwwwwwwww.",".pppppppppppppp.","..pppppppppppp..","..pppppppppppp..","...pppppppppp...",".....pppppp.....","................","................","................"],"Nap":["................",".....YYYYY......","...YYYYY........","..YYYY..........","..YYY...........",".YYYY...........",".YYY............",".YYY............",".YYYY...........",".YYYY...........","..YYYYY......Y..","..YYYYYYY..YYY..","...YYYYYYYYYY...",".....YYYYYY.....","................","................"],"Brush":["........BBBBB...","......BBnnnnnB..",".....BnnnnnnnnB.",".....BndnndnnnB.",".....BnnnnnnndB.",".....BnndnndnnB.","......BnnnnnnB..","......BBBBBBB...",".....bbB........","....bbB.........","...bbB..........","..bbB...........",".bbB............",".bB.............","................","................"]},ALP_HUDC={"o":"#f2a03a","O":"#cf7652","G":"#7dc46c","p":"#f4a7b9","w":"#fffdf7","W":"#ffffff","Y":"#ffd23f","n":"#f6ead2","d":"#c99b5c","b":"#c99b5c","B":"#a06c48"};
 const ALP_HUD={};Object.keys(ALP_HUDA).forEach(k=>{ALP_HUD[k]=P=>ALP_HUDA[k].forEach((r,j)=>[...r].forEach((ch,i)=>{if(ALP_HUDC[ch])P(i,j,1,1,ALP_HUDC[ch]);}));});ALP_HUD.Pet=P=>{P(2,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(1,5,13,3,'#e8506c');P(2,8,11,2,'#e8506c');P(4,10,7,2,'#e8506c');P(6,12,3,1,'#e8506c');P(3,4,2,2,'#f4a7b9');};
 function alpBtnArt(k){const [rows,pal]=k==='Feed'?VEG_STK.carrot:ALP_STK[k],c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;
   const x=c.getContext('2d');rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));
@@ -24982,7 +24982,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797347617"></script>
+<script src="config.js?v=1797347925"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25150,7 +25150,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '15.12. 16:13';
+  const BUILD = '15.12. 16:18';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26156,7 +26156,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 16:13';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 15.12. 16:18';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
