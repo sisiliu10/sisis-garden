@@ -2071,42 +2071,44 @@ button.bnup .bnlvw{margin-right:6px}
 #actMenu .amc{width:68px;gap:3px;padding:2px 0}#actMenu .amc img{width:40px;height:40px}#actMenu .amc b{font-size:13px;line-height:16px}
 #actMenu .btn.quiet{background:none;border:0;box-shadow:none;padding:4px 8px 2px;font-size:12px;color:#8b8490}
 
-/* ---- the alpaca's care card (Sisi, 15 Dec 2026: "Nicht gut designed", "Alignment fixen"): like her reference, a
-   periwinkle panel with a white rim; the portrait in a white tile with the name under it on the left, the bars on the
-   right, one row of stickers (no boxes) under both, every edge on one grid ---- */
-#alpM .alpp{--cut:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
-  --out:2px 0 0 #2a2430,-2px 0 0 #2a2430,0 2px 0 #2a2430,0 -2px 0 #2a2430,2px 2px 0 #2a2430,-2px -2px 0 #2a2430,2px -2px 0 #2a2430,-2px 2px 0 #2a2430;
-  position:relative;width:350px;max-width:100%;background:#2a2430;padding:34px 20px 14px;clip-path:var(--cut)}
-#alpM .alpp::before{content:"";position:absolute;inset:3px;background:#fffdf7;clip-path:var(--cut)}
-#alpM .alpp::after{content:"";position:absolute;inset:6px;background:#8fa0d6;clip-path:var(--cut)}
-#alpM .alpp>*{position:relative;z-index:1}
-#alpM .alpp>.mx{position:absolute;top:8px;right:10px;float:none;margin:0;width:24px;height:24px;background:none;border:0;box-shadow:none;font-size:24px;line-height:24px;color:#fffdf7;text-shadow:var(--out);z-index:2}
+/* ---- Mochi's own screen (10-alpaca.js; Sisi, 15 Dec 2026: "denke an Pou"): a meadow filling the phone (a phone-wide
+   column on a computer), Mochi big in the middle, name and round need badges on top, a food tray, four stickers at the bottom ---- */
+#alpM{padding:0;background:rgba(42,36,48,.6)}
+#alpM .alpp{--out:2px 0 0 #2a2430,-2px 0 0 #2a2430,0 2px 0 #2a2430,0 -2px 0 #2a2430,2px 2px 0 #2a2430,-2px -2px 0 #2a2430,2px -2px 0 #2a2430,-2px 2px 0 #2a2430;
+  position:relative;width:min(100vw,430px);height:min(100dvh,900px);overflow:hidden;background:#9fc4ef;font-family:'Pixelify Sans',monospace}
+.alpbg{position:absolute;left:0;top:0;image-rendering:pixelated}
+#alpM .alpp>.mx{position:absolute;top:calc(18px + env(safe-area-inset-top));right:14px;float:none;margin:0;width:30px;height:30px;background:none;border:0;box-shadow:none;font-size:30px;line-height:30px;color:#fffdf7;text-shadow:var(--out);z-index:3}
 #alpM .alpp>.mx:hover{background:none;color:#fde4d0}
-.alptop{display:grid;grid-template-columns:141px 1fr;gap:14px;align-items:start}
-.alpwho{display:flex;flex-direction:column;align-items:center;gap:6px}
-.alptile{position:relative;touch-action:none;cursor:pointer;width:141px;height:153px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#a8e0da;box-shadow:inset 0 0 0 3px #2a2430,inset 0 0 0 6px #fffdf7}
-.alppic{position:relative;width:129px;height:141px}
-.alppic canvas{display:block;width:129px;height:141px;image-rendering:pixelated}
-#alpN{display:block;font-family:Silkscreen,monospace;font-size:18px;line-height:20px;letter-spacing:1px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap}
-.alpbars{display:grid;grid-template-columns:auto 1fr;grid-template-rows:repeat(4,20px);column-gap:10px;row-gap:22px;align-items:center;align-content:center;height:153px}
-.alprow{display:contents}
-.alpbars>b{font-size:15px;line-height:18px;text-align:left;color:#fffdf7;text-shadow:var(--out)}
-.alpseg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;height:14px;background:#2a2430}
-.alpseg i{display:block;background:#eef3f2}
-.alpbtns{display:flex;justify-content:center;margin-top:14px}
-.alpbtns[hidden]{display:none}
-.alpbtns .acell{width:25%;padding:4px 0;gap:4px}
-.alpbtns .acell img{width:48px;height:48px}
-.alpbtns .acell b{font-size:14px;line-height:16px;color:#fffdf7;text-shadow:var(--out)}
-.alpbtns .acell:disabled{opacity:.5}
+#alpN{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-family:Silkscreen,monospace;font-size:24px;line-height:28px;letter-spacing:2px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap;z-index:2}
 #alpN.own{cursor:pointer}
-.alpin{width:120px;font-family:Silkscreen,monospace;font-size:16px;line-height:20px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
+.alpin{width:170px;font-family:Silkscreen,monospace;font-size:20px;line-height:26px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
+.alpneeds{position:absolute;left:0;right:0;margin:0 auto;width:min(100%,340px);top:calc(64px + env(safe-area-inset-top));display:flex;justify-content:space-evenly;z-index:2}
+.alpneed{width:60px;height:60px;image-rendering:pixelated}
+.alpneed.new{animation:alpnew .6s steps(1,end) 2}
+.alptile{position:absolute;width:258px;height:282px;touch-action:none;cursor:pointer;z-index:1}
+.alppic{position:relative;width:258px;height:282px}
+.alppic canvas{display:block;width:258px;height:282px;image-rendering:pixelated}
+.alptray{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:24px;z-index:2}
+.alptray[hidden]{display:none}
+.alptray.busy .alpitem{visibility:hidden}
+.alparr{width:36px;height:42px;padding:0;background:none;border:0;box-shadow:none;cursor:pointer;position:relative}
+.alparr::before{content:"";position:absolute;left:6px;top:3px;width:24px;height:36px;background:#2a2430;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.alparr::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:#fffdf7;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.alparr[data-d="1"]{transform:scaleX(-1)}
+.alpitem{position:relative;display:block;cursor:grab;touch-action:none;z-index:3}
+.alpitem canvas{display:block;image-rendering:pixelated}
+.alpitem b{position:absolute;right:-14px;bottom:-6px;font-size:18px;line-height:20px;color:#fffdf7;text-shadow:var(--out)}
+.alpbtns{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:0 10px;z-index:2}
+.alpbtns[hidden]{display:none}
+.alpbtns .acell{width:80px;padding:4px 0;gap:2px}
+.alpbtns .acell img{width:48px;height:48px}
+.alpbtns .acell b{font-size:15px;line-height:18px;color:#fffdf7;text-shadow:var(--out)}
+.alpbtns .acell:disabled{opacity:.5}
 .alppic.hop canvas{animation:alphop .5s steps(1,end)}
-@keyframes alphop{0%{transform:translateY(0)}15%{transform:translateY(-6px)}30%{transform:translateY(-9px)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}75%{transform:translateY(-3px)}90%{transform:translateY(0)}}
+@keyframes alphop{0%{transform:translateY(0)}20%{transform:translateY(-12px)}40%{transform:translateY(-18px)}60%{transform:translateY(-12px)}80%{transform:translateY(0)}90%{transform:translateY(-6px)}}
 .alpfly{position:absolute;left:50%;top:30%;image-rendering:pixelated;animation:alpfly 1.1s steps(1,end) forwards;pointer-events:none}
 @keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
-.alpseg i.new{animation:alpnew .6s steps(1,end) 2}
-@keyframes alpnew{0%{filter:brightness(1.35)}50%{filter:none}}
+@keyframes alpnew{0%{filter:brightness(1.2)}50%{filter:none}}
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
 #giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
 #giftCard{align-items:flex-end}
@@ -2129,10 +2131,10 @@ body.binOn #prompt{visibility:hidden}
 /* the alpaca's play layer (15 Dec 2026): food at its mouth, brush, little pops, the wish bubble */
 .alptile.brushing{cursor:none}
 .alpfood,.alpbrush,.alppop,.alpwish{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
-.alpfood{left:0;top:51px;animation:alpfoodin .45s steps(1,end)}
-@keyframes alpfoodin{0%{transform:translate(-18px,36px)}33%{transform:translate(-12px,24px)}66%{transform:translate(-6px,9px)}100%{transform:none}}
-.alpwish{left:92px;top:10px;animation:alpwish 1.2s steps(1,end) infinite}
-@keyframes alpwish{0%{transform:none}50%{transform:translateY(-3px)}}
+.alpfood{animation:alpfoodin .45s steps(1,end)}
+@keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
+.alpwish{left:150px;top:-48px;animation:alpwish 1.2s steps(1,end) infinite}
+@keyframes alpwish{0%{transform:none}50%{transform:translateY(-6px)}}
 .alppop.up{animation:alpup .9s steps(1,end) forwards}
 @keyframes alpup{0%{transform:none}25%{transform:translate(calc(var(--dx)/3),-12px)}50%{transform:translate(calc(var(--dx)*2/3),-24px)}75%{transform:translate(var(--dx),-33px);opacity:1}100%{transform:translate(var(--dx),-39px);opacity:0}}
 .alppop.fall{animation:alpfall .6s steps(1,end) forwards}

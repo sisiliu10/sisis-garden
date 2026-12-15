@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 12:00: Mochis eigener Bildschirm wie Pou (live)
+- Sisi: "überdenke komplett ... denke an Pou", Entwurf gezeigt, "Ja, so bauen". Statt Karte ein ganzer Bildschirm (Handy voll, am Computer eine Handy-breite Spalte): Wiese mit Zaun, Mochi groß (6 px pro Kunstpixel, Hintergrund gleich), oben Name und vier runde Plaketten ohne Worte, die sich von unten füllen; unten Feed/Play/Nap/Brush. Feed öffnet eine Leiste mit dem Gemüse aus der Kiste (Pfeile, ziehen oder tippen). Nap macht Nacht. Tippen auf Mochi streichelt.
+- Next (Sisi): verschiedene Betten für das Lama zum Kaufen.
+
 ## 15 Dec 2026, 11:50: Lama-Karte simpler (live)
 - Sisi: "Simpler aber ästhetisch". Balken in einer ruhigen Farbe je Stand (rosa wenig, gelb mittel, mint gut) statt Regenbogen, Sticker ohne weißen Rand und mit weniger Details (Sattel ohne Fransen und Steigbügel, Mond mit einem Stern, Bürste ohne Knauf), Satteldecke ohne Streifen, Balken kompakter neben dem Bild.
 
