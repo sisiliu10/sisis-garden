@@ -2252,3 +2252,37 @@ canvas.ltrpad.need{animation:ltrShake .3s}
 /* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* ---- soft frames (Sisi, 15 Dec 2026: "nicht so boxy"): every view, button and little tile gets stepped round pixel corners
+   instead of a hard box. One place for all of them; the frames come from tools/soft_frame.py (ink outline, two px at the
+   bottom as a little hard shadow, white rim). A rule that sets its own border shorthand keeps its own look. ---- */
+:root{--sf-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%234a3830' d='M0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 10h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM2 2h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM3 1h1v1h-1zM3 13h1v1h-1zM3 14h1v1h-1zM4 1h1v1h-1zM4 13h1v1h-1zM4 14h1v1h-1zM5 0h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM6 0h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM7 0h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1zM8 0h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1zM9 0h1v1h-1zM9 14h1v1h-1zM9 15h1v1h-1zM10 1h1v1h-1zM10 13h1v1h-1zM10 14h1v1h-1zM11 1h1v1h-1zM11 13h1v1h-1zM11 14h1v1h-1zM12 2h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM13 3h1v1h-1zM13 4h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1z'/%3E%3Cpath fill='%23ffffff' d='M1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM4 2h1v1h-1zM4 12h1v1h-1zM5 1h1v1h-1zM5 2h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 1h1v1h-1zM6 13h1v1h-1zM7 1h1v1h-1zM7 13h1v1h-1zM8 1h1v1h-1zM8 13h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 2h1v1h-1zM10 12h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 11h1v1h-1zM11 12h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1z'/%3E%3C/svg%3E");--sf-big-clip:polygon(0px 15px,3px 15px,3px 12px,3px 9px,6px 9px,6px 6px,9px 6px,9px 3px,15px 3px,15px 0px,calc(100% - 15px) 0px,calc(100% - 15px) 3px,calc(100% - 9px) 3px,calc(100% - 9px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 9px,calc(100% - 3px) 9px,calc(100% - 3px) 12px,calc(100% - 3px) 15px,100% 15px,100% calc(100% - 15px),calc(100% - 3px) calc(100% - 15px),calc(100% - 3px) calc(100% - 12px),calc(100% - 3px) calc(100% - 9px),calc(100% - 6px) calc(100% - 9px),calc(100% - 6px) calc(100% - 6px),calc(100% - 9px) calc(100% - 6px),calc(100% - 9px) calc(100% - 3px),calc(100% - 15px) calc(100% - 3px),calc(100% - 15px) 100%,15px 100%,15px calc(100% - 3px),9px calc(100% - 3px),9px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 9px),3px calc(100% - 9px),3px calc(100% - 12px),3px calc(100% - 15px),0px calc(100% - 15px));
+  --sf-small:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%234a3830' d='M0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM1 1h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM3 0h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 0h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM5 1h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E");--sf-small-clip:polygon(0px 4px,2px 4px,2px 2px,4px 2px,4px 0px,calc(100% - 4px) 0px,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0px calc(100% - 4px));
+  --sf-tile-clip:polygon(0px 9px,3px 9px,3px 6px,3px 3px,9px 3px,9px 0px,calc(100% - 9px) 0px,calc(100% - 9px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,calc(100% - 3px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 3px) calc(100% - 9px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 9px) calc(100% - 3px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),3px calc(100% - 9px),0px calc(100% - 9px))}
+.modal .panel,.askp,.ccard,#dlg{border:3px solid transparent;border-image:var(--sf-big) 7 7 8 7/21px 21px 24px 21px stretch;clip-path:var(--sf-big-clip);box-shadow:none;background-image:none}
+.modal .panel,.askp{padding-bottom:22px}
+.btn,.tabs button,.mx{border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;clip-path:var(--sf-small-clip);box-shadow:none}
+.btn:active,.mx:active{transform:translateY(2px)}
+.mx{background:#f6ead2;margin:-6px -8px 4px 10px}
+.mx:hover{background:#fffdf7}
+/* little picture tiles (fish, grill): no outline, a soft sand tile with a darker lower edge */
+.aqf{border:0;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
+/* the × (and a tap beside) closes a view: no extra "Close" line under it (sticker rule: no Cancel) */
+.modal .gclose{display:none}
+/* Help: Wish and Letter stickers side by side under the pictures; the dandelion bobs a little, like in a breeze */
+.hlinks{justify-content:center;gap:10px 34px;margin:4px 0 12px;padding:8px 0 6px;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
+.hlinks .acell{width:84px}
+#bIdeas img{animation:wishBob 2.6s steps(1) infinite}
+@keyframes wishBob{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}
+@media (prefers-reduced-motion:reduce){#bIdeas img{animation:none}}
+#grillM .stillsub{display:none}
+/* the catalogue: round page corners, soft chips and tabs, the × like every other view */
+#shopM .cbook{clip-path:var(--sf-tile-clip)}
+#shopM .cpg{border:0;box-shadow:inset 0 -3px 0 rgba(42,36,48,.18)}
+#shopM .cbook.two .cpg.lf{box-shadow:inset -5px 0 0 #eef3f2,inset 0 -3px 0 rgba(42,36,48,.18)}
+#shopM .cbook.two .cpg.rt{box-shadow:inset 5px 0 0 #eef3f2,inset 0 -3px 0 rgba(42,36,48,.18)}
+#shopM .shwal,#shopM .cattab,#shopM .shb,#shopM .chead .shg,#shopM .ctoc button{clip-path:var(--sf-small-clip);box-shadow:inset 0 -2px 0 rgba(42,36,48,.2)}
+#shopM .shb:disabled{box-shadow:none}
+#shopM .catx{background:#f6ead2;width:32px;height:32px;clip-path:var(--sf-small-clip);border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;filter:none;
+  font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:22px;font-weight:600;color:var(--ink)}
+#shopM .catx::before{content:"×"}

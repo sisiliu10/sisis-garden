@@ -840,7 +840,7 @@ def visitors(pw, chk, device):
         cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
         chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
         chk("the hedgehog is in it", seen(pg.locator("#mailM .zc", has_text="Hedgehog")))
-        c.press(pg.locator("#mailNo"))
+        c.press(pg.locator("#mailM .mx"))
         chk("close: back in the garden", not seen(pg.locator("#mailM .zgrid")))
     finally:
         c.close()
@@ -888,7 +888,7 @@ def whimsy(pw, chk, device):
                 cap = pg.locator("#skyCap").inner_text()
                 if len(cap) > 10: break
             chk("tap a star: it says which one and its constellation", bool(st) and len(cap) > 10, cap)
-            c.press(pg.locator("#skyNo"))
+            c.press(pg.locator("#skyM .mx"))
         pg.evaluate("()=>localStorage.removeItem('garden-hour')")
         # the hammock: lie down, any tap elsewhere gets you up
         c.point(*spot("ham"))
@@ -926,7 +926,7 @@ def safety(pw, chk, device):
         done = wait_seen(pg, pg.locator("#repDone"), 8000)
         chk("send: you get an answer (sent, or try again later)", done, pg.locator("#repDone").inner_text() if done else "")
         chk("Troll is blocked and their message is gone", pg.evaluate("()=>window.__blocked('troll-x')") and pg.locator("#chatList .cm", has_text="Troll").count() == 0)
-        c.press(pg.locator("#repNo"))
+        c.press(pg.locator("#repM .mx"))
         c.press(pg.get_by_role("button", name="Help")); pg.wait_for_timeout(400)
         row = pg.locator("#hBlk .hblkr", has_text="Troll")
         chk("Help lists the players you blocked", seen(row))
@@ -935,7 +935,7 @@ def safety(pw, chk, device):
             chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
         c.press(pg.locator("#bKeeper"))
         chk("Help has a way to write to the garden keeper", wait_seen(pg, pg.get_by_text("Write to the garden keeper"), 3000) and seen(pg.locator("#repNote")))
-        c.press(pg.locator("#repNo"))
+        c.press(pg.locator("#repM .mx"))
     finally:
         c.close()
 

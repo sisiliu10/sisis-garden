@@ -239,7 +239,9 @@ login: Supabase. Email: Resend.
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
-- Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows, no rounded corners).
+- Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows). Not boxy (Sisi, 15 Dec 2026):
+  views, buttons and tiles have stepped pixel corners from the "soft frames" block at the end of `src/style.css`
+  (`--sf-big`/`--sf-small` + clip-paths, made by `tools/soft_frame.py`); no smooth border-radius, no "Close"/"Cancel" lines (the × closes).
   Exception shown like a photo: book covers (Open Library).
 - Phone and desktop equally. Tap on phone, keyboard on desktop.
 - Garden interactions stay subtle: no button boxes, no popups, no banners or toasts in the garden.

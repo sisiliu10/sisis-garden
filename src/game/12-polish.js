@@ -153,6 +153,22 @@ const HELP_ART=[
 (function(){const g=document.getElementById('hGrid');if(!g)return;
   HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
     const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();
+/* the two ways to reach the garden keeper as stickers too (Sisi, 15 Dec 2026: "Feature Request verspielt, nicht so
+   langweilig"): a dandelion to make a wish (ideas) and a letter with a heart (write to the keeper). The buttons keep
+   their full names as labels (screen readers, tests). */
+const HELP_LINKS={
+  bIdeas:['Wish',P=>{   /* a shooting star with a rainbow tail: make a wish */
+    const y='#ffd23f',o=8,q=1;P(o+3,q,1,2,y);P(o,q+2,7,1,y);P(o+1,q+3,5,1,y);P(o+2,q+4,3,1,y);P(o+1,q+5,2,1,y);P(o+4,q+5,2,1,y);
+    P(o+2,q+2,2,1,'#fff1a8');P(o+3,q+1,1,1,'#fff1a8');P(o+4,q+4,1,1,'#dfa868');
+    P(6,8,3,2,'#f4a7b9');P(4,10,3,2,'#c9a6e8');P(2,12,3,2,'#9fc4ef');P(1,6,1,1,'#ffd23f');P(4,14,1,1,'#ffd23f');}],
+  bKeeper:['Letter',P=>{   /* an envelope, sealed with a heart */
+    P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#e6d0a8');
+    P(1,4,1,1,'#d9c4a3');P(2,5,1,1,'#d9c4a3');P(3,6,1,1,'#d9c4a3');P(4,7,1,1,'#d9c4a3');P(5,8,1,1,'#d9c4a3');P(6,9,4,1,'#d9c4a3');
+    P(14,4,1,1,'#d9c4a3');P(13,5,1,1,'#d9c4a3');P(12,6,1,1,'#d9c4a3');P(11,7,1,1,'#d9c4a3');P(10,8,1,1,'#d9c4a3');
+    P(6,8,1,1,'#e8506c');P(9,8,1,1,'#e8506c');P(6,9,4,1,'#e8506c');P(7,10,2,1,'#e8506c');P(7,8,2,1,'#e8506c');P(6,8,1,1,'#ff8fa6');}]};
+(function(){for(const id in HELP_LINKS){const b=document.getElementById(id);if(!b)continue;const [w,d]=HELP_LINKS[id];
+  b.setAttribute('aria-label',b.textContent.trim());b.className='acell hlk';b.textContent='';
+  const i=document.createElement('img');i.src=hudSticker(d);i.alt='';const t=document.createElement('b');t.textContent=w;b.append(i,t);}})();
 /* ================= "+ Add": stickers with one word each ================= */
 /* Sisi, 14 Dec 2026: no sentence, no Cancel (× or a tap beside closes it). Every button in the card becomes a sticker cell;
    the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
