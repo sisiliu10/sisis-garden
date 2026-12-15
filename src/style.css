@@ -2276,13 +2276,3 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 @keyframes wishBob{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){#bIdeas img{animation:none}}
 #grillM .stillsub{display:none}
-/* the catalogue: round page corners, soft chips and tabs, the × like every other view */
-#shopM .cbook{clip-path:var(--sf-tile-clip)}
-#shopM .cpg{border:0;box-shadow:inset 0 -3px 0 rgba(42,36,48,.18)}
-#shopM .cbook.two .cpg.lf{box-shadow:inset -5px 0 0 #eef3f2,inset 0 -3px 0 rgba(42,36,48,.18)}
-#shopM .cbook.two .cpg.rt{box-shadow:inset 5px 0 0 #eef3f2,inset 0 -3px 0 rgba(42,36,48,.18)}
-#shopM .shwal,#shopM .cattab,#shopM .shb,#shopM .chead .shg,#shopM .ctoc button{clip-path:var(--sf-small-clip);box-shadow:inset 0 -2px 0 rgba(42,36,48,.2)}
-#shopM .shb:disabled{box-shadow:none}
-#shopM .catx{background:#f6ead2;width:32px;height:32px;clip-path:var(--sf-small-clip);border:2px solid transparent;border-image:var(--sf-small) 3 3 4 3/6px 6px 8px 6px stretch;filter:none;
-  font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:22px;font-weight:600;color:var(--ink)}
-#shopM .catx::before{content:"×"}
