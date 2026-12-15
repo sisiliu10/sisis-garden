@@ -442,14 +442,7 @@ function cafeUpperWall(t,nt){const top=-160,P='#f8edd3',Ps='#efe0c0',ink=CF_INK;
   R(-10,top,CFW+20,8,'#dab78c');R(-10,top+8,CFW+20,2,'#c99b5c');R(-10,top,CFW+20,1,'#f6ead2');   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
   cfWainscot(-10,CFW+10,6);
-  /* the long shelf */
-  const sy=-46;R(24,sy,CFW-48,4,ink);R(25,sy,CFW-50,2,'#c99b5c');R(25,sy+2,CFW-50,1,'#a06c48');
-  for(const bx of [40,CFW-44])R(bx,sy+4,3,6,'#8a5a36');
-  for(let x=34;x<CFW-34;x+=16){const k=(x/16|0)%4;
-    if(k===0){R(x,sy-7,7,7,ink);R(x+1,sy-6,5,6,'#fffdf7');R(x+7,sy-5,2,3,ink);}   /* a cup */
-    else if(k===1){R(x,sy-9,6,9,ink);R(x+1,sy-8,4,8,'#cfe8f0');R(x+1,sy-4,4,4,['#dfa868','#8a5a36','#84bc52'][(x/16|0)%3]);}   /* a jar */
-    else if(k===2){R(x,sy-5,7,5,ink);R(x+1,sy-4,5,4,'#cf7652');R(x+1,sy-10,2,5,'#4f9e43');R(x+3,sy-12,2,7,'#3c8a3a');R(x+5,sy-9,2,4,'#4f9e43');}   /* a little plant */
-    else{R(x,sy-3,8,3,ink);R(x+1,sy-2,6,2,'#fffdf7');R(x+2,sy-6,4,3,ink);R(x+3,sy-5,2,2,'#fffdf7');}}   /* stacked saucers */
+  /* (no shelf under the name: Sisi, 15 Dec 2026, picked a free wall) */
   /* two framed prints (on a computer they hang on the side walls, the name is bigger there) */
   cfPrints(cafeDesk()?[[-60,-112],[CFW+28,-112]]:[[48,-112],[CFW-80,-112]]);cafeUpperWall2(t,nt);}
 function cfPrints(at){const ink=CF_INK;at.forEach(([x,y],i)=>{R(x,y,32,26,ink);R(x+1,y+1,30,24,'#c99b5c');R(x+3,y+3,26,20,'#fffdf7');
