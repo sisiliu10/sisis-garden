@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 10:55: Serve: Getränk ziehen, Münzen auf der Theke
+- Fertigen Becher mit dem Finger zur Person ziehen (oder in den Eimer); Tippen geht weiter (Sisi: Ziehen klappte nicht).
+- Zufriedene Gäste lassen Münzen auf der Theke liegen, Tippen sammelt sie ein; was liegen bleibt, zählt am Ende automatisch (Sisi-Wunsch).
+
 ## 15 Dec 2026, 10:20: Serve-Spiel cuter und handyfüllend
 - Maßstab nach Breite, Bänder bis zum Rand, Uhr/× am Bildschirmrand (Sisi: "sieht auf mobile nicht gut aus").
 - Neuer Look (Sisi: Wand, Farben, Schublade gefielen nicht, "cuter"): Pfirsich-Tapete mit rosa Herzen, rosa-weiße Markise oben, Mint-Paneel, weiße Theke mit rosa Front und Bogenkante, Mint-Tablett, Tassenstapel, Karo-Arbeitsfläche, bunte Deckel, Erdbeer-Rosa statt Rot, Mint-Eimer.
