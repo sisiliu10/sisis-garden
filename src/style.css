@@ -1757,6 +1757,7 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 @media (max-width:560px){#live .olw{display:none}#live{gap:5px}}   /* a green dot and the number: "1online" was squeezed and hard to read (Sisi, 12 Dec 2026) */
 #ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
+.title.artitle{position:fixed;width:100vw;z-index:1;pointer-events:none;white-space:nowrap;text-shadow:0 calc(2px*var(--s)) 0 #ff4fa8}.title.artitle[hidden]{display:none}   /* the arcade's "Play": the garden's title, a neon pink shadow */
 .title.cftitle[hidden]{display:none}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */

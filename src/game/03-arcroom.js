@@ -397,3 +397,12 @@ window.__arcRoom=()=>scene==='house'&&hroom===2?{x:Math.round(av.x),y:Math.round
 window.__arcAt=(x,y)=>{av.x=x;av.y=y;av.target=null;};   // tests: stand somewhere in the hall (the view follows you where the hall is taller than the screen)
 window.__arcView=()=>({top:Math.round(RY*S),bottom:Math.round((RY+ARH)*S),h:innerHeight});
 window.__arcSpot=k=>{const m=AR_M.find(q=>q.k===k);const p=m?m.spot:{claw:[24,270],two:[108,30],sofa:[36,332],booth:[BOOTH.x,BOOTH.y-30],floor:[90,200]}[k]||null;return p&&[(RX+p[0])*S,(RY+p[1])*S];};
+/* the hall's name at the top, set like "Sisi's Garden" and "Café Puck" and at the same height (Sisi, 15 Dec 2026: "für Arcade oben
+   bitte auch Play"); it hangs on the wall, so it moves with the room where the view follows you */
+const arTitle=document.createElement('div');arTitle.className='title artitle';arTitle.innerHTML='<div class="t1">Play</div>';arTitle.hidden=true;document.body.appendChild(arTitle);
+function arTitlePlace(){const on=scene==='house'&&hroom===2&&!(typeof inBooth!=='undefined'&&inBooth);if(!on){arTitle.hidden=true;return;}
+  const s=titleS||S,gt=parseFloat(document.getElementById('title').style.top)||Math.round(46*s),dk=cafeDesk(),t2=dk?Math.ceil(40/S):Math.ceil(56/S),b2=dk?Math.ceil(50/S):Math.ceil(112/S),
+    top0=ARH<=H-t2-b2?RY:t2,y=Math.round(gt+(RY-top0)*S);
+  arTitle.style.setProperty('--s',s);arTitle.style.top=y+'px';arTitle.style.left=Math.round((RX+RW/2)*S-innerWidth/2)+'px';arTitle.hidden=y<8||y+(arTitle.offsetHeight||Math.round(24*s))>RY*S-2;}   /* only where the wall above the hall has room for it (not on a short computer screen) */
+setInterval(arTitlePlace,100);
+window.__arTitle=()=>{const r=arTitle.getBoundingClientRect(),g=document.getElementById('title').getBoundingClientRect();return {hidden:arTitle.hidden,top:Math.round(r.top),gTop:Math.round(parseFloat(document.getElementById('title').style.top)||0),text:arTitle.textContent};};
