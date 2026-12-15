@@ -1142,15 +1142,10 @@ def forest(pw, chk, device):
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 12000), str(F()))
         chk("back in the garden the forest chip is gone", wait_text_fn(pg, lambda: not seen(pg.locator("#wdBag")), 2000))
         if a and F()["boar"] + F()["rabbit"] >= 1:
+            # only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"): the meat stays in the bag
             pg.wait_for_timeout(1200)
-            before = int(pg.locator("#coinN").inner_text() or 0)
-            c.point(*spot("grill"))
-            meat = pg.get_by_role("button", name=re.compile("Boar ham|Rabbit leg"))
-            chk("at the grill by the dock the meat is there to grill", wait_seen(pg, meat, 12000))
-            if seen(meat):
-                c.press(first_seen(meat))
-                got = wait_text_fn(pg, lambda: int(pg.locator("#coinN").inner_text() or 0) > before, 8000)
-                chk("grilled and eaten: coins", got, f"{before} -> {pg.locator('#coinN').inner_text()}")
+            c.point(*spot("grill")); pg.wait_for_timeout(1500)
+            chk("no meat at the grill by the dock", pg.get_by_role("button", name=re.compile("Boar ham|Rabbit leg")).count() == 0)
         c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
         chk("Map -> Forest takes you straight into the forest", wait_text_fn(pg, lambda: F()["room"], 8000), str(F()))
     finally:

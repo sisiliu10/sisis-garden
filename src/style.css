@@ -7,6 +7,7 @@
   button,input,select,textarea{font-family:inherit}
   /* Pixelify Sans draws the "fi" ligature like an A ("Non-Action"): no ligatures anywhere */
   *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
+  #c{-webkit-user-drag:none}
   html,body{height:100%;overflow:hidden;background:var(--sky);font-family:PxNum,"Pixelify Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   [hidden]{display:none!important}
   canvas{image-rendering:pixelated}   /* pixel art stays crisp when the browser scales it (Sisi, 11 Dec 2026); photos below */
@@ -2248,3 +2249,6 @@ canvas.ltrpad.need{animation:ltrShake .3s}
 .ltrcp .ltrcpn{font-size:15px;line-height:20px;margin-top:4px;text-align:center;overflow-wrap:anywhere}
 #ltrNote{font:inherit;font-size:16px;border:0;border-bottom:2px solid #e6d0a8;background:transparent;padding:4px 2px;color:var(--ink);outline:none}
 .ltryes{font-size:14px;color:#4f9e43;font-weight:700;margin-left:auto}
+/* no blue text selection or callout when you hold a finger on something (Sisi, 15 Dec 2026: holding to drag marked the whole screen) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
