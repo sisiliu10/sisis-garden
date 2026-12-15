@@ -41,15 +41,15 @@ function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.wi
     if(face.mouth&&!nap)R(hx-5,y-23,1,1,'#2a2430');}
   finally{X=keep;}}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
-/* the four action stickers in the HUD's own style (Sisi, 15 Dec 2026: "passen mehr zum aktuellen Stil, nicht so detailreich"):
-   16 x 16, flat colours with one light spot, the ink outline from hudSticker */
+/* the four action stickers in the HUD's own style (Sisi, 15 Dec 2026: "passen mehr zum aktuellen Stil, nicht so detailreich";
+   then "etwas hässlich", so redrawn): 16 x 16 pixel maps with light from the top left, a shaded side and the ink outline
+   from hudSticker; a diagonal carrot, a beach ball, a sleeping moon with a star, a brush from the side (wooden back, handle, bristles: "sieht nicht aus nach Bürste" for the paddle) */
+const alpMapArt=(rows,pal)=>P=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch])P(i,j,1,1,pal[ch]);}));
 const ALP_HUD={
-  Feed:P=>{P(7,0,1,3,'#3c8a3a');P(5,1,2,2,'#6bb35c');P(9,1,2,2,'#6bb35c');P(5,3,6,3,'#f2a03a');P(6,6,4,3,'#f2a03a');P(7,9,2,3,'#f2a03a');P(7,12,1,2,'#f2a03a');
-    P(6,4,1,3,'#ffd23f');P(9,5,1,1,'#cf7652');P(7,8,1,1,'#cf7652');},
-  Ride:P=>{P(4,2,8,12,'#f4a7b9');P(2,4,12,8,'#f4a7b9');P(3,3,10,10,'#f4a7b9');P(2,7,12,2,'#fffdf7');P(7,2,2,12,'#a8e0da');P(4,4,2,2,'#ffffff');},
-  Nap:P=>{P(3,2,4,1,'#ffd23f');P(2,3,3,1,'#ffd23f');P(1,4,3,6,'#ffd23f');P(2,10,3,1,'#ffd23f');P(3,11,4,1,'#ffd23f');P(5,12,4,1,'#ffd23f');P(9,11,2,1,'#ffd23f');
-    P(2,5,1,4,'#fff1a8');P(10,1,4,1,'#8fa0d6');P(12,2,1,1,'#8fa0d6');P(11,3,1,1,'#8fa0d6');P(10,4,4,1,'#8fa0d6');},
-  Brush:P=>{P(2,4,12,4,'#c99b5c');P(3,3,10,1,'#c99b5c');P(3,4,9,1,'#dfa868');for(let i=0;i<6;i++)P(3+i*2,8,1,4,'#fffdf7');P(6,5,4,1,'#f4a7b9');},
+  Feed:alpMapArt(["................", "..........GL.LG.", "..........LGGG..", ".........Y.GgGL.", "........YOOggGG.", ".......YOOOO.G..", ".......YOOOOo...", "......YOOOOo....", ".....YOOOoo.....", "....YYOoo.......", "....OOoo........", "...OOoo.........", "..Ooo...........", "..oo............", "................", "................"],{"G": "#6bb35c", "L": "#8fd17c", "O": "#f2a03a", "Y": "#ffc86a", "g": "#3c8a3a", "o": "#cf7652"}),
+  Ride:alpMapArt(["................", "......PPPP......", "....PPPPPPPP....", "...PPPPPPPPPP...", "..PPHHPPPPPPPP..", "..WWHPPPPPPPPP..", ".WWWWWPPPPPPPpp.", ".MMWWWWPPPPPPpp.", ".MMMMWWWPPPPPpp.", ".MMMMMWWWPPPPpp.", "..MMMMMWWWPPPp..", "..MMMMMMWWPPpp..", "...MMMMMWWWpp...", "....MMmmmwwp....", "......mmmw......", "................"],{"H": "#ffffff", "M": "#a8e0da", "P": "#f4a7b9", "W": "#fffdf7", "m": "#6fb8b8", "p": "#e8768c", "w": "#e3d9cf"}),
+  Nap:alpMapArt(["................", "................", ".....LL......S..", "...LLLY.....SSS.", "..LLYY.......S..", "..LYYY..........", ".LLYYY..........", ".LYYYY..........", ".LYYYY..........", ".LYeYYe.........", ".LLYeeYY........", "..LYYYYYY.......", "..YYccYYYYYyy...", "...YYYYYYYyy....", ".....yyyyy......", "................"],{"L": "#fff1a8", "S": "#fff1a8", "Y": "#ffd23f", "c": "#f4a7b9", "e": "#8a5a36", "y": "#dfa868"}),
+  Brush:alpMapArt(["................", "................", "................", "................", "..DDDDDDD.......", ".DLLLLLLLD......", ".DLKKKKKLDLLLLL.", ".DLLLLLLLDDDDDD.", ".ddddddddd......", ".WgWgWgWgW......", ".WgWgWgWgW......", ".WgWgWgWgW......", ".WgWgWgWgW......", ".W.W.W.W.W......", "................", "................"],{"D": "#a06c48", "K": "#f4a7b9", "L": "#dfa868", "W": "#fffdf7", "d": "#8a5a36", "g": "#cfd6da"}),
   Pet:P=>{P(2,3,4,2,'#e8506c');P(9,3,4,2,'#e8506c');P(1,5,13,3,'#e8506c');P(2,8,11,2,'#e8506c');P(4,10,7,2,'#e8506c');P(6,12,3,1,'#e8506c');P(3,4,2,2,'#f4a7b9');}};
 function alpBtnArt(k){const [rows,pal]=k==='Feed'?VEG_STK.carrot:ALP_STK[k],c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;
   const x=c.getContext('2d');rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1);}}));
