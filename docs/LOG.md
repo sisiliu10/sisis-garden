@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 09:50: Gemüse ziehen simpler und süßer (live)
+- Sisi: "simpler, süßer, more satisfying". Zwei federnde Zieher statt drei, Plopp, dann Arme hoch mit dem Gemüse über dem Kopf (`drawAvatar` `cheer`, `CHEER_ARM`), glückliche Augen, Hüpfer, zwei Funkel; es fliegt vom Kopf in die Kiste (`vgFlyFrom`), der "+1"-Hinweis kommt danach. Weg: Schweiß, Staubwolken, Funkenring, Blätter, Hinplumpsen. Sisi hat das Vorher/Nachher-GIF gesehen und "Ja, live" gewählt.
+
 ## 15 Dec 2026, 09:25: Wiese enger (live)
 - Leere Wiese unter Pool/Wippe um 36 Reihen kürzer, Hecke y 410, alles darunter 36 höher (WORLD_H 1010). Gespeicherte Positionen wandern über `layIn` (ly:2). Sisi hat vorher/nachher gesehen und "Ja" gesagt.
 
