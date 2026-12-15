@@ -236,7 +236,9 @@ login: Supabase. Email: Resend.
   Friends do more (Sisi, 14 Dec 2026, "viel mit Freunden interagieren"): a signed-in friend waters each thirsty plant of the
   host once a day (only `gardens/<guest>/x/fw-<host>`; the host's game folds it in, `fwFold`, flora row `g`; both +2 coins).
   Tapping a friend opens a sticker card (Wave, Hug, Kiss, Push, Splash, Ride, Swing; `ACT_ART` in 10-play.js). Journey "friend water".
-  Next in Sisi's OK'd plan: gift in the mailbox, friendship hearts, tea on the bench, harvest together.
+  A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
+  parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
+  Next in Sisi's OK'd plan: friendship hearts, tea on the bench, harvest together.
 - Text boxes: left-aligned, paragraphs via `\n\n`, a trailing instruction on its own small line. `gxSay` pages text at
   about 150 characters; timers wait until everything is read. Short paragraphs anyway.
 - Every thought experiment ends with `gxSayEnd(key, text)` ("Quintessence" and "Context" cards); a new one needs `GX_ESS`.
