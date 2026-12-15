@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 13:50: Rasen ruhiger
+- Sisi: "keine komischen Striche im Rasen". Dunkle Grashalme (Hof, Wegränder, leere Beetflächen) raus, helle Büschel halb so viele und nur ein sanftes Grün (02-draw.js, 10-veg.js; rand-Aufrufe bleiben, nichts verrutscht). Live.
+
 ## 15 Dec 2026, 13:50: Briefkasten nur noch Freunde (live)
 - Sisi: "Zu viele Briefe, sollte eher von Freunden kommen", "diese unzähligen Tierbesuche no briefe pls". Keine "N visitors came by"- und "Your week"-Briefe mehr; Tiere kommen weiter ins Album. Briefe: Willkommen + "André sent you a pumpkin" / "André watered your plants". Alte Briefe bleiben gespeichert, versteckt.
 - Als Nächstes (Sisi): Freunden selbst Briefe schreiben.
