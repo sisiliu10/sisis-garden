@@ -701,8 +701,7 @@ function renderForest(t){
 }
 
 /* ---------- in the garden: the forest edge along the right side, a gap where the path goes in ---------- */
-const WD_EDGE=[[15,518,11],[19,536,12],[14,554,11],[18,572,9],[16,596,12],[14,632,11],[16,650,12],[12,666,10],[18,682,12],[14,698,10],
-  [16,716,10],[19,734,8],[15,754,7],[22,778,6]];   /* below the pond the edge thins out and steps back past the screen's edge into the farm's trees: no line where it ends (14 Dec 2026) */   // mostly past the edge: the forest goes on beyond it
+const WD_EDGE=[];   /* no firs along the garden's right side any more (Sisi, 15 Dec 2026: "tannen weg") */
 function wdEdgeTree(tx,ty,r,night){drawFir(tx,ty,r*3+4,tx*7+ty,Math.round(night*4));}
 // the drawings for the garden's y-sorted list: each tree on its own, plus the path and the sign
 function wdGateList(t,night){const x=WD_GATE.x,y=WD_GATE.y,sh=c=>mix(c,'#16214a',night*.5),L=[];

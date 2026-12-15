@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 11:30: Tannenrand weg (live, Sisi: "tannen weg")
+- Die verschneiten Tannen am rechten Gartenrand sind raus (`WD_EDGE=[]` in `03-forest.js`). Farm und Garten haben jetzt keine Randbäume mehr.
+
 ## 15 Dec 2026, 11:45: Serve mit Kuchen, hübschere Tassen (live)
 - Sisi: "auch Kuchen, nicht nur Getränke": Etagere auf der Theke (oben Erdbeer, unten Schoko), jede 4. Bestellung etwa ein Stück Kuchen auf dem Teller, 6 Punkte + Geduld. Tasten z/x.
 - Tassen: runder Boden, weißer Rand, runder Henkel, Glitzer (Sisi: Tassen nicht schön).
