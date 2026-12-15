@@ -8,6 +8,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 15 Dec 2026, 13:30: zwei Kataloge, kein Text im Garten
 - Garden + Home Catalogue mit Reitern, dünne Ränder, Tränke raus aus dem Laden (Sisi).
 - Garten zeigt keine Textzeilen mehr (vgSay unsichtbar, Tests lesen den versteckten Tag).
+## 15 Dec 2026, 13:40: Mochi feiner gezeichnet (live)
+- Sisi: "etwas schöner von den Designs". Mochi und Betten auf dem Bildschirm in 1,5-facher Auflösung (65 x 71, 4 statt 6 px pro Kunstpixel, `ALP_PORT`/`ALP_FACE`/`ALP_BEDS_BIG` aus `tools/alp_stickers.py`): Wolllocken, gestreifte Decke mit Quasten, größeres Auge. Plaketten mit weißem Innenrand und Glanzpunkt, voll ohne weiße Kappe; Wolken nicht mehr hinter den Plaketten, ein paar Blümchen im Gras.
+
 ## 15 Dec 2026, 13:40: Serve: Gläser, Sahne, Seufzer (live)
 - Sisi: Gläser sahen aus wie Nuckelflaschen und waren schwer zu finden. Jetzt breite runde Vorratsgläser mit Karo-Stofftuch und Schnur, Etikett mit Herz; Arbeitsfläche schlicht statt Karo. Sahne als drei Tupfer statt Spitze.
 - Gast geht ohne Getränk: leises Grunzen und Seufzer (`srvHuff`, live erzeugt).
