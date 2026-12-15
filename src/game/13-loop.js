@@ -359,7 +359,9 @@ if(window.__gardens){window.__gardens.onPing(()=>setTimeout(refreshGardens,800))
 setInterval(()=>{if(!document.hidden&&started)refreshGardens();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started&&Date.now()-gLoadT>20000)refreshGardens();});
 let ownerVisited=false;
+window.__visitKeeper=()=>{window.__keeperFirst=1;ownerVisited=false;forceOwnerVisit();};
 function forceOwnerVisit(){
+  if(!window.__keeperFirst)return;   /* everyone starts in their own garden (Sisi, 15 Dec 2026: simpler first screen); the keeper's garden is in Friends. Tests: __visitKeeper() */
   if(stayHome||(home&&home.hs)) return;
   if(ownerVisited||isOwner||visiting||myId===OWNER_ID||OWNER_ID==='__none__'||(home&&home.owner)) return;
   const o=gardensList.find(g=>g.id===OWNER_ID);
@@ -368,6 +370,7 @@ function forceOwnerVisit(){
   ownerVisited=true; visiting={id:OWNER_ID,data}; visBooksFor=null; if(started)enterGarden();
 }
 function autoVisitOwner(){
+  if(!window.__keeperFirst)return;
   if(ownerVisited||stayHome||isOwner||visiting||!myId||(home&&home.hs)) return;
   const o=gardensList.find(g=>g.data.owner&&g.id!==myId); if(!o) return;
   ownerVisited=true; visiting={id:o.id,data:o.data}; visBooksFor=null; if(started)enterGarden();
