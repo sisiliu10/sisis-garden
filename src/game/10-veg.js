@@ -221,6 +221,13 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
+const FARM_TREES='fir';   /* round (old crowns), fir, none */
+function farmTreesDraw(L){
+  if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
+  if(FARM_TREES==='none')return;
+  /* firs like the forest's edge: no bushes, one tree language */
+  L.filter(q=>!q[5]).map(([x,y,r])=>[x,y+Math.round(r*1.05)+3,Math.round(r*2.4)]).sort((a,b)=>a[1]-b[1])
+    .forEach(([x,y,h])=>drawFir(x,y,h,Math.abs(x*7+y)|0,0));}
 function farmLandscape(win){
   const grass=rng(221),rand=rng(5402);
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
@@ -247,8 +254,9 @@ function farmLandscape(win){
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
     R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#84bc52');
     if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
-  farmBush(4,528,7,win,false);farmTree(-10,572,15,win);farmBush(14,600,6,win,true);
-  farmBush(226,616,6,win,false);
+  const ft=[];const T=(x,y,r,w,o)=>ft.push([x,y,r,w,o,0]),B=(x,y,r,w,b)=>ft.push([x,y,r,w,b,1]);
+  B(4,528,7,win,false);T(-10,572,15,win);B(14,600,6,win,true);
+  B(226,616,6,win,false);
   for(let i=0;i<200;i++){
     const x=Math.floor(rand()*240),y=616+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>681&&y<946&&x>14&&x<226)continue;
@@ -270,21 +278,22 @@ function farmLandscape(win){
   // Clumps leave open breaks between crowns. The cottage is the tallest landmark.
   for(const [x,y,r] of [[3,628,22],[218,615,24],
     [6,972,24],[70,996,15],[176,998,17],[234,971,26]])
-    farmTree(x,y,r,win,{fruit:x===176?5:0});
+    T(x,y,r,win,{fruit:x===176?5:0});
   for(const [x,y,r] of [[9,662,11],[22,670,7],[231,687,9],[5,759,7],[0,784,11],[234,825,8],[238,853,11],[12,939,8]])
-    farmBush(x,y,r,win,true);
+    B(x,y,r,win,true);
   for(const side of [-1,1])for(let u=0;u<OX;u+=72){
     const x=120+side*(149+u);
     for(let i=0;i<4;i++){
       const y=643+i*93+Math.floor(rand()*39);
-      farmTree(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
-      if(i%2===0)farmTree(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
-      if(i%2===1)farmBush(x-side*18,y+28,7,win,false);
+      T(x,y,18+Math.floor(rand()*15),win,{fruit:i===1?5:0});   /* fruit only now and then */
+      if(i%2===0)T(x+side*25,y+19,13+Math.floor(rand()*7),win);   /* looser groups: the second crown only every other time */
+      if(i%2===1)B(x-side*18,y+28,7,win,false);
     }
   }
   // Plant an old apple tree beside the harvest stand.
-  farmTree(34,638,18,false,{fruit:6});
-  for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
+  T(34,638,18,false,{fruit:6});
+  farmTreesDraw(ft);
+  if(FARM_TREES==='round')for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
 }
