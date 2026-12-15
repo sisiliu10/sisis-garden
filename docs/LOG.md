@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 15 Dec 2026, 12:25: Katalog sichtbar und liebevoller
+- Der Katalog liegt auf einem kleinen Pult links am Hofweg (aufgeschlagenes Buch, Blumentopf); antippen, hinlaufen, er geht auf (Sisi: "sehr versteckt").
+- Titelseite als Stoffeinband mit Blumen, Titelschild, Jahreszeit-Band, Wiese; Kapitelfarben im Inhalt und als Reiter; Innenseiten mit Naht und Zweigen (Sisi: "lieblos").
+- Doppeltes Schließen-Kreuz weg (mxFit kennt `.catx`).
+
 ## 15 Dec 2026, 11:25: Café ohne Hängelampen, ruhiger Boden (live)
 - Sisi mochte die zwei Hängelampen oben nicht: weg. Boden "zu heavy": breite Dielen in einem Ton, weiche Fugen, keine Maserung.
 
