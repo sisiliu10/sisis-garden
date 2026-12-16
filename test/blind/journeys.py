@@ -642,6 +642,31 @@ def cas_broken(pw, chk, device):
         c.close()
 
 
+# coins on two devices (Sisi, 17 Dec 2026: André sold a lot and had 8 coins): another device saves coins meanwhile;
+# this tab must not write its old coins over them, and both changes count
+def coins_two(pw, chk, device, cas=True):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        if cas: c.context.add_init_script(CAS_MOCK)
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
+        path = "gardens/" + SISI + "/x/coins"
+        srv = lambda: pg.evaluate("(p)=>((window.__store[p]||{}).data||{}).n", path)
+        here = lambda: pg.evaluate("()=>window.__veg_state().coins")
+        n0 = here()
+        chk("the coins here are the server's", n0 == srv() and n0 > 0, f"{n0} {srv()}")
+        pg.evaluate("(p)=>{const r=window.__store[p];const d=JSON.parse(JSON.stringify(r.data));d.n+=100;d.v+=50;d.saved=(d.saved||0)+777;r.data=d;}", path)   # the other device sold for 100
+        pg.evaluate("(n)=>window.__vgCoins(n+5)", n0); pg.wait_for_timeout(1500)
+        chk("both count on the server: 100 there + 5 here", srv() == n0 + 105, f"{n0} -> {srv()}")
+        chk("and here", here() == n0 + 105, here())
+        pg.evaluate("(p)=>{const r=window.__store[p];const d=JSON.parse(JSON.stringify(r.data));d.n+=20;d.saved=(d.saved||0)+999;r.data=d;}", path)   # sold on the phone while this tab was in the background
+        pg.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(1500)
+        chk("coming back to the tab shows the other device's coins", here() == n0 + 125 and pg.evaluate("()=>document.getElementById('coinN').textContent") == str(n0 + 125), here())
+        pg.evaluate("(n)=>window.__vgCoins(n+110)", n0); pg.wait_for_timeout(1500)
+        chk("spending here saves the right amount", srv() == n0 + 110, srv())
+    finally:
+        c.close()
+
+
 # 17 ----------------------------------------------------------------------------
 # fishing: tap the pond, wait for the bite, tap; then a card says how many taps it takes (and how much time is left);
 # tapping fast lands the fish
@@ -1801,6 +1826,8 @@ JOURNEYS = [
     ("D other device", other_device, DESKTOP),
     ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
     ("D db check broken", cas_broken, DESKTOP),
+    ("coins two devices", coins_two, DESKTOP),
+    ("coins two devices (no db check)", lambda pw, chk, d: coins_two(pw, chk, d, cas=False), DESKTOP),
     ("D fishing", fishing, DESKTOP),
     ("P fishing", fishing, PHONE),
     ("D egg", egg, DESKTOP),

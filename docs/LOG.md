@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 00:45: Coins auf zwei Geräten gehen nicht mehr verloren (live)
+- Sisi: "Warum hat André nur 8 coins wenn er soviel verkauft hat eben". Seine Daten konnte ich nicht lesen. Im Code: Coins wurden nur beim Laden mit dem Server verglichen (Zähler `v`), jedes Speichern schrieb das ganze Wallet. Ein alter Tab oder ein zweites Gerät konnte so alte Coins über neue schreiben. Wahrscheinlicher bei André: sofort nachgesät (Wisch-Säen) plus fallende Tagespreise.
+- Sisi wählte "Speichern absichern". Jetzt: Coins-Zeile hat einen Stempel `saved`, geschrieben wird über save_doc_if; war ein anderes Gerät schneller, liest das Spiel dessen Stand und addiert nur die eigene Änderung seit dem letzten Abgleich (Coins, Köder; Gekauftes von beiden). Beim Zurückkommen in den Tab wird neu abgeglichen. Nur auf dem Gerät: `sy`, `b`, `bb`, `ss`, `dt`.
+- Journeys "coins two devices" (mit und ohne Datenbank-Prüfung). --quick ALL PASS.
+
 ## 16 Dec 2026, 23:20: Beete: gewählte Plots sichtbar, mehrere per Wischen (live)
 - Sisi (Screenshot der Samenkarte): "Wenn man ein Plot auswählt ist es unklar … besser man kann auch über mehrere Plots swipe oder man tippt auf eins. Either way klarer visuell, dass man was ausgewählt hat."
 - Tippen markiert den Plot, seitlich Wischen ab einem leeren Plot markiert alle leeren Plots unter dem Finger (danach in jede Richtung; zuerst hoch/runter scrollt wie bisher, auch kein Seitenwechsel zu Café/Arcade, wenn der Wisch auf einem leeren Plot beginnt). Markierung: vier gelbe Ecken mit Tinte, atmen leicht, Tick + Haptik pro Plot.
