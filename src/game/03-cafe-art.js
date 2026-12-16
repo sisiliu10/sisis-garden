@@ -39,7 +39,7 @@ function cf3FloorTile(){if(cf3Floor)return cf3Floor;const c=document.createEleme
   P(8,3,2,1,'#6b4430');P(25,11,2,1,'#6b4430');
   cf3Floor=c;return c;}
 // ---- behind the bar: small cream tiles with a pale grout and a green edge band ----
-function cf3BarTiles(x0,y0,x1,y1){R(x0,y0,x1-x0,y1-y0,'#d9c4a3');   // 11 Dec, later: one flat sand step (Vera: cream melted into the cream counter), no grout grid (Sisi: simpler)
+function cf3BarTiles(x0,y0,x1,y1){const T=cfTh();R(x0,y0,x1-x0,y1-y0,T.bar);R(x0,y1,x1-x0,1,T.seam);return;   // 11 Dec, later: one flat sand step (Vera: cream melted into the cream counter), no grout grid (Sisi: simpler)
   R(x0,y1,x1-x0,2,'#5f9a50');R(x0,y1,x1-x0,1,'#82b05a');}
 // ---- a vintage rug: a deep red field, an ink-blue border with a cream zigzag, a medallion, small motifs, fringes ----
 function cf3Rug(x0,y0,x1,y1){const w=x1-x0,h=y1-y0;   // 11 Dec, later (Sisi: simpler): a rose field, one cream border; no zigzag, stars or fringes
@@ -115,7 +115,7 @@ function cf3FrontBench(){const {x0,x1,y}=CF_LONG,yb=y+12;
 const CF3_RT={f:'#c99b5c',n:'#5a3420',h:'#dfa868'};
 // 11 Dec, later (Sisi: "the chairs look too complex, the café too refined"): one plain sage panel for every chair, like the
 // settee, a plain honey frame; no weave pattern, no nodes, no three colourways
-const CF3_WEAVE=[['#6f9474','#86ab8a'],['#6f9474','#86ab8a'],['#6f9474','#86ab8a']],CF3_WEAVE_OUT=['#6f9474','#86ab8a'];
+const CF3_WEAVE_OUT=['#6f9474','#86ab8a'];
 // a woven panel: small two-pixel strands, every row shifted by one, like a real bistro weave (Vera: not deck-chair stripes)
 function cf3Weave(x,y,w,h,W){R(x,y,w,h,W[0]);if(h>2)R(x,y,w,1,W[1]);}   // a plain panel, lit along its top
 // a rattan post, one honey pixel wide, a dark node every few pixels
@@ -134,7 +134,7 @@ function cf3RattanBack(cx,y0,W,rows){const P=7,n=Math.min(rows,16);
     else{R(cx-5,y0+j,1,1,CF_INK);R(cx+5,y0+j,1,1,CF_INK);}}
   if(n>4){cf3Post(cx-6,y0+4,n-4,true);cf3Post(cx+6,y0+4,n-4,false);}
   cf3Weave(cx-4,y0+4,9,Math.min(P-1,n-4),W);}
-function cf3WeaveOf(cx){return CF3_WEAVE[(((cx*7)>>3)%3+3)%3];}
+function cf3WeaveOf(cx){return cfTh().chair;}
 function cf3ChairBack(cx,y){if(cfFine())return cf5ChairBack(cx,y);X.globalAlpha=.2;R(cx-5,y,13,2,'#3a2418');X.globalAlpha=1;
   cf3RattanBack(cx,y-25,cf3WeaveOf(cx),15);
   if(cx===CF_LOVE[0]-23){R(cx-6,y-24,5,9,CF_INK);R(cx-5,y-23,3,8,'#c95a4a');R(cx-5,y-23,1,8,'#e07a68');R(cx-5,y-16,3,1,'#a8443a');}}   // a coat over this one
@@ -145,14 +145,14 @@ function cf3SeatFrontW(cx,y,W){if(cfFine())return cf5SeatFront(cx,y);R(cx-8,y-11
   R(cx-5,y-3,11,1,CF_INK);R(cx-5,y-3,11,1,CF3_RT.n);}
 function cf3SeatFront(cx,y){cf3SeatFrontW(cx,y,cf3WeaveOf(cx));}
 // a chair pulled up to the long table, seen from behind: its woven back towards you, the back legs, the seat's rim
-function cf3ChairFromBehind(cx,y,k){const W=CF3_WEAVE[k%3];
+function cf3ChairFromBehind(cx,y,k){const W=cfTh().chair;
   X.globalAlpha=.2;R(cx-5,y,13,2,'#3a2418');X.globalAlpha=1;
   [-6,5].forEach(d=>{R(cx+d,y-9,2,9,CF_INK);cf3Post(cx+d+(d<0?1:0),y-9,8,d<0);});   // the back legs
   R(cx-7,y-11,15,3,CF_INK);R(cx-6,y-11,13,1,CF3_RT.h);R(cx-6,y-10,13,1,CF3_RT.f);   // the seat's rim
   cf3RattanBack(cx,y-20,W,9);}
 function cf3Chair(cx,y){cf3ChairBack(cx,y);cf3SeatFront(cx,y);}
 // a chair on the far side of the long table, facing you: only its back shows above the table top (ty: the table's far edge)
-function cf3ChairFar(cx,ty,k){cf3RattanBack(cx,ty-10,CF3_WEAVE[(k+1)%3],11);}
+function cf3ChairFar(cx,ty,k){cf3RattanBack(cx,ty-10,cfTh().chair,11);}
 // ---- a round café table, bigger: a white marble top with a soft shadow on its far side, a cast-iron foot ----
 // 11 Dec: one clean oval with an even outline and a 2-pixel rim (the top's thickness) under it, light on the far left,
 // shade on the near right; a fluted iron column on a round foot
@@ -231,9 +231,9 @@ function cf3BackBar(t,nt){if(cfFine())return cf5BackBar(t,nt);const x0=CF_BAR[0]
 function cf3FrontCounter(t){if(cfFine())return cf5FrontCounter(t);const x0=CF_BAR[0]+10,x1=CF_BAR[1]-2;
   X.globalAlpha=.25;R(x0+4,111,x1-x0,3,'#3a2418');X.globalAlpha=1;
   R(x0,84,x1-x0,6,CF_INK);R(x0+1,85,x1-x0-2,4,'#eef3f2');R(x0+1,85,x1-x0-2,1,'#ffffff');R(x0+1,88,x1-x0-2,1,'#cfd6da');   // a marble top (11 Dec)
-  R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,'#f6ead2');R(x0+2,90,x1-x0-4,1,'#fffdf7');   // cream painted panels (11 Dec, against the walnut floor; Sisi found green too heavy)
-  for(let x=x0+2;x<x1-12;x+=24){cfRR(x+3,93,18,12,'#d9c4a3',3);cfRR(x+4,94,16,10,'#f6ead2',2);R(x+6,94,12,1,'#fffdf7');}   // framed panels
-  R(x0+2,107,x1-x0-4,3,'#4a3830');R(x0+2,110,x1-x0-4,1,'#f2d16b');   // a dark kick and a brass foot rail
+  const T=cfTh();R(x0+1,90,x1-x0-2,21,CF_INK);R(x0+2,90,x1-x0-4,20,T.front);R(x0+2,90,x1-x0-4,1,'#fffdf7');   // cream painted panels (11 Dec, against the walnut floor; Sisi found green too heavy)
+     // framed panels
+  R(x0+2,107,x1-x0-4,3,T.kick);R(x0+2,110,x1-x0-4,1,CF_INK);   // a dark kick and a brass foot rail
   // no name board on the counter (Sisi, 8 Dec 2026: "not nice, the CAFE IDA sign away"): just the panels
   // the cake vitrine (11 Dec, redrawn: every cake a little outlined sprite with its layers): curved glass on a walnut base
   const vx=x0+4,vy=56,K=CF_INK,o='#8a5a36';
@@ -259,7 +259,7 @@ function cf3Stool(x,y){if(cfFine())return cf5BarStool(x,y);X.globalAlpha=.22;ell
   cf3Oval(x+1,y-1,5,1,'#2d2d35','#9f9ca2',null);
   R(x-1,y-17,4,16,CF_INK);R(x,y-17,2,15,'#2d2d35');R(x,y-17,1,15,'#9f9ca2');
   R(x-4,y-8,11,3,CF_INK);R(x-3,y-7,9,1,'#c99b5c');R(x-3,y-7,4,1,'#f2d16b');   // the foot ring
-  cf3Spr(x-6,y-21,['...kkkkkkkkk...','.kkhhhcccccckk.','khhhccccccccddk','kcccccccccccddk','kccccccccccdddk','kSSSSSSSSSSSSSk','.kSSSSSSSSSSSk.','...kkkkkkkkk...'],{k:CF_INK,h:'#dfa868',c:'#cf7652',d:'#a06c48',S:'#8a5a36'});}   // the cushion: its top and its side   // a tall bar stool (9 Dec: a seated adult sits higher)
+  cf3Spr(x-6,y-21,['...kkkkkkkkk...','.kkhhhcccccckk.','khhhccccccccddk','kcccccccccccddk','kccccccccccdddk','kSSSSSSSSSSSSSk','.kSSSSSSSSSSSk.','...kkkkkkkkk...'],{k:CF_INK,h:cfTh().stool[2],c:cfTh().stool[0],d:cfTh().stool[1],S:cfTh().stool[1]});}   // the cushion: its top and its side   // a tall bar stool (9 Dec: a seated adult sits higher)
 // ---- three different plants ----
 // a monstera: big split leaves in a terracotta pot
 function cf3Monstera(x,y){X.globalAlpha=.22;ell(x+3,y+1,8,1,'#3a2418');X.globalAlpha=1;
@@ -326,19 +326,17 @@ function cf3Nature(L,T,Rt,B){const win=winterOn(),key=win?'w':'s';
   R(L,T,Rt-L,B-T,'#7dc46c');const {x0,y0}=CF3_NAT;g.imageSmoothingEnabled=false;g.drawImage(cf3NatCv,x0,y0);}
 /* ---- 15 Dec 2026 (Sisi: "Café umdesignen, simpler, mehr nach Referenz-Look"): wide walnut planks with grain and a few
    lighter and darker boards, one round rug in the middle, big pots in three corners ---- */
-let cf4Floor=null;
-function cf4FloorTile(){if(cf4Floor)return cf4Floor;const c=document.createElement('canvas'),TW=120,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
+let cf4Floor=null,cf4FloorK='';
+function cf4FloorTile(){const T=cfTh();if(cf4Floor&&cf4FloorK===T.floor)return cf4Floor;cf4FloorK=T.floor;const c=document.createElement('canvas'),TW=120,TH=48;c.width=TW;c.height=TH;const x=c.getContext('2d'),r=rng(53);
   /* 15 Dec 2026 (Sisi: "Boden zu heavy"): calm, wide honey planks in one tone, soft seams, no grain or knots */
   const P=(a,b,w,h,col)=>{x.fillStyle=col;const ax=((a%TW)+TW)%TW;x.fillRect(ax,b,w,h);if(ax+w>TW)x.fillRect(ax-TW,b,w,h);};
-  x.fillStyle='#dab78c';x.fillRect(0,0,TW,TH);
-  for(let row=0;row<TH/12;row++){const y=row*12;P(0,y+11,TW,1,'#caa476');P(0,y,TW,1,'#dfb98f');
-    const off=(row*47)%TW;P(off,y,1,11,'#caa476');P(off+60,y,1,11,'#caa476');}
+  x.fillStyle=T.floor;x.fillRect(0,0,TW,TH);
+  for(let row=0;row<TH/12;row++){const y=row*12;P(0,y+11,TW,1,T.seam);
+    const off=(row*47)%TW;P(off,y,1,11,T.seam);}   /* one seam per plank row (Sisi, 16 Dec 2026: cleaner) */
   cf4Floor=c;return c;}
-function cf4Rug(cx,cy){if(cfFine())return cf5Rug(cx,cy);const K='#2a2430';
-  X.globalAlpha=.18;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;
-  ell(cx,cy,46,24,K);ell(cx,cy,45,23,'#f6ead2');ell(cx,cy,42,21,'#f4a7b9');ell(cx,cy,34,16,'#fde4d0');ell(cx,cy,32,15,'#a8e0da');ell(cx,cy,24,11,'#fde4d0');ell(cx,cy,12,6,'#f4a7b9');ell(cx,cy,10,5,'#fffdf7');   /* 15 Dec 2026: pastel, Sisi wanted it cuter */
-  for(let a=0;a<14;a++){const t=a/14*Math.PI*2;R(Math.round(cx+Math.cos(t)*38)-1,Math.round(cy+Math.sin(t)*18),3,1,'#fffdf7');}
-  for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.2;R(Math.round(cx+Math.cos(t)*28),Math.round(cy+Math.sin(t)*13),1,1,'#f4a7b9');}}
+function cf4Rug(cx,cy){if(cfFine())return cf5Rug(cx,cy);const T=cfTh(),c=T.rug;   /* three soft rings, no dots (Sisi, 16 Dec 2026: cleaner) */
+  X.globalAlpha=.12;ell(cx,cy+2,47,25,'#1d1a22');X.globalAlpha=1;
+  ell(cx,cy,46,24,c[0]);ell(cx,cy,42,21,c[1]);ell(cx,cy,30,15,c[2]);ell(cx,cy,24,12,c[3]);ell(cx,cy,14,7,c[2]);}
 /* a big terracotta pot with a leafy plant: clean dark outline, light from the top left */
 function cf4Pot(x,y,i){if(cfFine())return cf5Pot(x,y,i);const K='#2a2430';X.globalAlpha=.22;ell(x,y+1,9,2,'#1d1a22');X.globalAlpha=1;
   R(x-7,y-12,14,13,K);R(x-6,y-11,12,11,'#cf7652');R(x-6,y-11,12,2,'#f2a03a');R(x-6,y-3,12,1,'#a06c48');R(x-5,y-9,2,5,'#e9b9a9');
@@ -354,7 +352,7 @@ function cf4CakeTable(x,y,t){if(cfFine())return cf5CakeTable(x,y,t);X.globalAlph
 /* ---- the café on the fine grid (Sisi, 15 Dec 2026: "zu pixelig", she picked finer pixels for the café): shapes drawn in half
    game pixels (the canvas holds HD = 2 per game pixel), outlines half a pixel thin, curves smooth. window.__cfFine=false shows
    the old drawing (for before/after). ---- */
-function cfFine(){return window.__cfFine!==false;}
+function cfFine(){return window.__cfFine===true;}   /* off: Sisi, 16 Dec 2026, "ändert wieder den Stil" */
 const cfH=v=>Math.round(v*2)/2;
 /* an ellipse centred on (cx,cy), radii in game pixels, rows half a pixel high */
 function fEll(cx,cy,rx,ry,c){X.fillStyle=c;const n=Math.round(ry*2);for(let j=-n;j<n;j++){const dy=(j+.5)/2,w=cfH(rx*Math.sqrt(Math.max(0,1-dy*dy/(ry*ry))));if(w>0)X.fillRect(cfH(cx-w),cfH(cy)+j/2,w*2,.5);}}
