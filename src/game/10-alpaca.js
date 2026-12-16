@@ -37,7 +37,7 @@ function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.wi
   try{const nap=alpNapping(alpHere());drawAlpaca(nap?17:ALP_GX,nap?ALP_GY-5:ALP_GY,-1,0,0,nap);
     face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?9:0),hx=ALP_GX-8-(nap?1:0),ex=hx-1,ey=y-26;
     if(eyes!=='open'&&!nap){const k='#2a2430',ux=hx-1;R(ux,ey,1,1,'#f4ecdc');   /* a curved eye: happy is a little arch, shut a little smile */
-      if(eyes==='happy'){R(ux-1,ey,1,1,k);R(ux,ey-1,2,1,k);R(ux+2,ey,1,1,k);}else{R(ux-1,ey,1,1,k);R(ux,ey+1,2,1,k);R(ux+2,ey,1,1,k);}}
+      if(eyes==='happy'){R(ux-1,ey,1,1,k);R(ux,ey-1,1,1,k);R(ux+1,ey,1,1,k);}   /* a small ^ (Sisi, 16 Dec 2026: the wide arch looked odd) */else{R(ux-1,ey,1,1,k);R(ux,ey+1,2,1,k);R(ux+2,ey,1,1,k);}}
     if(face.mouth&&!nap)R(hx-5,y-23,1,1,'#2a2430');}
   finally{X=keep;}}
 /* the action stickers (tools/alp_stickers.py), plain art with its own outline; Feed is the seed catalogue's own carrot */
@@ -268,7 +268,7 @@ const alpTile=()=>alpM.querySelector('.alptile');
 function alpFaceSet(f,ms){alpFace=Object.assign({eyes:'',mouth:0},f);alpPaintFace();if(ms){clearTimeout(alpFaceSet.t);alpFaceSet.t=setTimeout(()=>{alpFace={eyes:'',mouth:0};alpPaintFace();},ms);}}
 function alpPaintFace(){const cv=alpM.querySelector('.alppic .alpmo');if(!cv)return;const st=alpHere(),mood=alpNapping(st)||alpSegs(st,'r')<=2?'sleepy':'ok';alpPicDraw(cv,mood,alpFace);alpPicMood=mood+alpFace.eyes+alpFace.mouth+(alpNapping(st)?'n':'');}
 /* little pixel pictures that pop in the tile: heart, crumb, wool tuft, sparkle */
-const ALP_POP={heart:['.rr.rr.','rRrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],tuft:['.ww.','wwww','wwwd','.dd.'],crumb:['oo','oO'],spark:['..y..','..y..','yyyyy','..y..','..y..']};
+const ALP_POP={heart:['.rr.rr.','rRrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],tuft:['.ww.','wwww','wwwd','.dd.'],crumb:['oo','oO'],hsm:['.r.r.','rRrrr','.rrr.','..r..'],spark:['..y..','..y..','yyyyy','..y..','..y..']};
 const ALP_POPC={r:'#e8506c',R:'#f4a7b9',w:'#fffdf7',d:'#d9c4a3',o:'#f2a03a',O:'#cf7652',y:'#ffd23f'};
 function alpPop(kind,x,y,anim){const tile=alpTile();if(!tile)return;const art=ALP_POP[kind],c=alpStk(art[0].length,art.length,P=>art.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ALP_POPC[ch])P(i,j,1,1,ALP_POPC[ch]);})));
   c.className='alppop '+(anim||'up');c.style.width=c.width*ALP_PX+'px';c.style.height=c.height*ALP_PX+'px';c.style.left=Math.round(x)+'px';c.style.top=Math.round(y)+'px';
@@ -286,7 +286,7 @@ function alpFeedShow(vk,done){const tile=alpTile();if(!tile){done();return;}alpB
   const v=alpVegArt(vk);v.className='alpfood';v.style.width=v.width*ALP_PX+'px';v.style.height=v.height*ALP_PX+'px';v.style.left=(36-Math.round(v.width/2)*ALP_PX)+'px';v.style.top=(88-Math.round(v.height/2)*ALP_PX)+'px';tile.append(v);alpM.querySelector('.alptray').classList.add('busy');
   try{Sfx.pop?Sfx.pop():Sfx.plop();}catch(e){}let n=0;buzzAt([330,660,990,1180]);   /* one tick per bite, the last for the happy end */
   const step=()=>{if(!alpM.classList.contains('show')){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpBusy=false;alpFace={eyes:'',mouth:0};done();return;}
-    if(n>=6){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',(6+Math.round(Math.random()*8))*8,-4,'up'),i*160);
+    if(n>=6){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpJoy();
       try{Sfx.sit(.5);}catch(e){}alpBusy=false;done();return;}
     const open=n%2===0;alpFaceSet({eyes:n>3?'happy':'',mouth:open?1:0});
     if(!open){try{Sfx.bite();}catch(e){}const b=(n+1)/2;v.style.clipPath='inset('+Math.round(b*30)+'% 0 0 0)';
@@ -360,6 +360,16 @@ function alpThrow(dx){const p=alpM.querySelector('.alpp'),tile=alpTile(),it=alpM
         ball.remove();ball.style.left='8px';ball.style.top='76px';ball.style.width=ball.style.height='40px';pic.append(ball);   /* in the picture's own (left-facing) coordinates, so it flips along */try{Sfx.bite?Sfx.bite():Sfx.click();}catch(e){}buzz('tap');
         setTimeout(()=>run(home,-f,()=>{pic.style.transform='';ball.remove();end();
           const st=alpMine();alpCommit(st);st.j=Math.min(7,st.j+1);alpFilling=true;const wool=alpWool(st);alpSave();
-          alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',(6+Math.round(Math.random()*8))*8,-4,'up'),i*160);
+          alpJoy();
           try{Sfx.sit(.5);}catch(e){}buzz('win');alpPaint('Play','',wool);if(wool){try{Sfx.yay(.45);}catch(e){}}}),300);});});});}
 window.__alpThrow=dx=>alpThrow(dx||0);
+
+/* happy (Sisi, 16 Dec 2026: "auf der Stelle hüpfen", "Herzchen klein im Hintergrund", "um 360 Grad auf der Stelle stapfen"):
+   it hops on the spot and turns once round (side view only: left, right, left), small hearts rise behind it, one tick per landing */
+function alpJoy(){const pic=alpM.querySelector('.alppic');if(!pic)return;alpFaceSet({eyes:'happy'},2000);clearTimeout(alpJoy.t);
+  const F=[[-3,1],[0,1],[-3,-1],[0,-1],[-3,-1],[0,-1],[-3,1],[0,1],[-2,1],[0,1]],T=130;let i=0;
+  buzzAt(F.map((f,j)=>f[0]===0?j*T:-1).filter(t=>t>0));
+  for(let h=0;h<5;h++)setTimeout(()=>{alpPop('hsm',(12+Math.round(Math.random()*8))*8,(10+Math.round(Math.random()*6))*8,'up back');},h*220);
+  const step=()=>{if(!alpM.classList.contains('show')||i>=F.length){pic.style.transform='';return;}const [dy,f]=F[i++];
+    pic.style.transform='translateY('+dy*ALP_PX*2+'px)'+(f<0?' scaleX(-1)':'');if(dy!==0){try{Sfx.hop();}catch(e){}}alpJoy.t=setTimeout(step,T);};step();}
+window.__alpJoy=()=>alpJoy();
