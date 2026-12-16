@@ -104,33 +104,33 @@ function openBurgermeister(){
   .item.done canvas+canvas{display:block}
   #hint{font-size:.77em;padding-bottom:.78em;line-height:1.3}
   #hint.bad{color:#ae261a}
-  .enter{animation:enter .29s steps(7) both}
+  .enter{animation:enter .13s steps(7) both}
   @keyframes enter{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
-  #queue.out{animation:gone .21s .4s steps(5) forwards}
+  #queue.out{animation:gone .11s .19s steps(5) forwards}
   @keyframes gone{to{opacity:0;translate:0 10px}}
   #board{position:absolute;width:min(38cqw,61cqh);height:16%;bottom:6%;left:50%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 4px 0 #2c203689)}
   #paper{position:absolute;inset:0;clip-path:polygon(11% 1%,88% 1%,100% 100%,0 100%);background:linear-gradient(164deg,transparent 65%,#8d70321a 65%),#f7eacb;box-shadow:inset 0 -4px #c5ac8b;overflow:hidden}
   #stack{width:52%;height:auto;aspect-ratio:1;left:24%;position:absolute;bottom:23%;transform:scale(var(--size));transform-origin:50% 100%;filter:drop-shadow(0 4px 0 #69392655)}
-  #stack canvas{display:block;position:absolute;width:100%;left:0;image-rendering:pixelated;animation:drop .22s cubic-bezier(.15,.83,.44,1.3) both}
+  #stack canvas{display:block;position:absolute;width:100%;left:0;image-rendering:pixelated;animation:drop .12s cubic-bezier(.15,.83,.44,1.3) both}
   @keyframes drop{from{translate:0 -90%;opacity:.1}to{translate:none;opacity:1}}
-  #board.out #stack{animation:pass .36s .13s ease-in both}
+  #board.out #stack{animation:pass .14s .16s ease-in both}
   @keyframes pass{to{opacity:0;transform:translateY(-46%) scale(.55)}}
-  #pop{position:absolute;left:50%;transform:translateX(-50%);top:-95%;white-space:nowrap;color:#ffe663;font-size:clamp(23px,4.8cqh,38px);text-shadow:3px 0 #21191b,-3px 0 #21191b,0 3px #21191b,0 -3px #21191b}
-  #board.out #pop{animation:pop .6s ease-out both}
-  @keyframes pop{from{translate:0 25%;opacity:.1}40%{opacity:1}to{translate:0 -80%}}
+
+
+
   #station{background:#10241a;box-shadow:inset 0 3px #56755a,0 -4px #071820;display:flex;flex-shrink:0;justify-content:center;gap:clamp(10px,1.7vw,32px);padding:clamp(10px,2.1dvh,26px) max(env(safe-area-inset-right),2vw) max(env(safe-area-inset-bottom),2.2dvh) max(env(safe-area-inset-left),2vw)}
   #trays{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(5px,.72vw,12px);width:min(74vw,113dvh,1110px)}
-  .food,#serve{flex-direction:column;letter-spacing:-.03em;gap:.32em;min-width:0;height:clamp(84px,13.4dvh,155px);padding:0 6px 6px;font-size:clamp(16px,min(1.6vw,2.5dvh),26px)}
+  .food,#speed{flex-direction:column;letter-spacing:-.03em;gap:.32em;min-width:0;height:clamp(84px,13.4dvh,155px);padding:0 6px 6px;font-size:clamp(16px,min(1.6vw,2.5dvh),26px)}
   .food{--surface:#fff1cf;--light:#fffadf;--shade:#daba89;--rim:#d2a96f;color:#122c22}
   .food canvas{width:85%;max-height:55%;object-fit:contain;filter:drop-shadow(0 3px #80411a24)}
   .food.assist{--surface:#ffec96;--rim:#ffe06a;--shade:#e9a443;background:#fdbd3a}
   .food.shake{animation:shake .28s steps(6)}
   @keyframes shake{20%,60%{translate:-4px 0;--surface:#ffa08a}40%,80%{translate:4px 0;--surface:#ffb39e}}
-  #serve{width:min(16vw,24dvh,220px);min-height:0;font-size:clamp(17px,min(2vw,3dvh),32px);gap:.19em}
-  #serve [data-pic]{width:1.75em}
-  #serve:disabled{filter:saturate(.5) brightness(.81)}
-  #serve:not(:disabled){animation:ready .68s steps(3) infinite}
-  @keyframes ready{50%{filter:brightness(1.17);translate:0 -3px}}
+  #speed{width:min(16vw,24dvh,220px);min-height:0;font-size:clamp(17px,min(2vw,3dvh),32px);gap:.19em}
+
+
+
+
   .sheet{clip-path:var(--pixel);background:var(--ink);padding:5px}
 
   .body{text-align:center;background:var(--cream);padding:clamp(16px,3vw,26px);box-shadow:inset 0 -5px #c9ab7f}
@@ -190,8 +190,8 @@ function openBurgermeister(){
    #trays{grid-template-columns:repeat(3,1fr);width:min(100%,65dvh);gap:.7dvh 1.25vw}
    .food{height:clamp(58px,9.3dvh,114px);font-size:clamp(15px,4.2vw,22px);gap:1px}
    .food canvas{max-height:54%;width:81%}
-   #serve{width:min(100%,65dvh);height:clamp(48px,6.8dvh,80px);flex-direction:row;font-size:clamp(19px,5vw,25px);gap:.5em}
-   #serve [data-pic]{width:1.4em}
+   #speed{width:min(100%,65dvh);height:clamp(48px,6.8dvh,80px);flex-direction:row;font-size:clamp(19px,5vw,25px);gap:.5em}
+
 
    .speech:before,.speech:after{top:65%}
   }
@@ -209,11 +209,11 @@ function openBurgermeister(){
    header .square{width:42px}
    .meter{font-size:18px}
    #station{padding-top:7px;padding-bottom:max(6px,env(safe-area-inset-bottom));gap:6px}
-   .food,#serve{height:clamp(60px,16.3dvh,84px);font-size:clamp(14px,1.97vw,18px);gap:.12em}
+   .food,#speed{height:clamp(60px,16.3dvh,84px);font-size:clamp(14px,1.97vw,18px);gap:.12em}
    #trays{width:77vw;gap:3px}
    .food canvas{max-height:48%}
-   #serve{width:16vw}
-   #serve [data-pic]{width:1.45em}
+   #speed{width:16vw}
+
    .speech{font-size:clamp(16px,2.38vw,23px);width:38cqw;margin-bottom:2cqh}
    #hint{font-size:.88em;padding-bottom:.5em}
    #guest{width:min(27cqw,58cqh)}
@@ -226,11 +226,11 @@ function openBurgermeister(){
 
   }
   @media(max-width:680px) and (orientation:landscape){
-   .food,#serve{font-size:13px}
+   .food,#speed{font-size:13px}
    #station{padding-inline:5px}
    #trays{width:81vw}
    header .actions .meter{display:none}
-   #serve{width:17vw}
+   #speed{width:17vw}
   }
   .paused *{animation-play-state:paused!important}
   @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:1ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -248,7 +248,7 @@ function openBurgermeister(){
    #queue .speech{position:absolute;right:4%;bottom:21.5cqh}
    #queue .speech:after,#queue .speech:before{top:73%}
    #board{left:55%}
-   #pop{font-size:clamp(20px,5.9cqw,29px)}
+
   }
   @media(max-height:600px) and (orientation:landscape){
    #queue .speech{bottom:17cqh}
@@ -265,7 +265,7 @@ function openBurgermeister(){
   #street{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
 
   .wordmark{filter:drop-shadow(0 2px #1d1924)}
-  .meter,.square,.food,#serve{color:#fffdf7;text-shadow:2px 2px #2a2430,-2px -2px #2a2430,2px -2px #2a2430,-2px 2px #2a2430,0 3px #2a2430}
+  .meter,.square,.food,#speed{color:#fffdf7;text-shadow:2px 2px #2a2430,-2px -2px #2a2430,2px -2px #2a2430,-2px 2px #2a2430,0 3px #2a2430}
 
   #app{background:#10241a}
   header{background:#10241a;box-shadow:inset 0 -7px #1f5a2e}
@@ -285,15 +285,15 @@ function openBurgermeister(){
   #paper{background:#fffdf7;box-shadow:inset 0 -3px #d9c4a3}
   #paper svg{position:absolute;left:3%;bottom:8%;width:21%;filter:none;fill:#1f5a2e}
   #station{background:#1f5a2e;box-shadow:inset 0 3px #10241a;position:relative}
-  .food,#serve{padding:0;flex-direction:column;position:relative}
-  .food canvas,#serve canvas{filter:drop-shadow(1px 2px #10241a) drop-shadow(-1px -1px #10241a);max-width:108px}
+  .food,#speed{padding:0;flex-direction:column;position:relative}
+  .food canvas{filter:drop-shadow(1px 2px #10241a) drop-shadow(-1px -1px #10241a);max-width:108px}
   .food.assist{color:#ffd23f;background:none}
   .food.assist canvas{animation:hop .65s steps(3) infinite}
   @keyframes hop{50%{transform:translateY(-4px)}}
   .food.shake{color:#f4a7b9}
-  #serve:not(:disabled){color:#ffd23f;animation:hop .65s steps(3) infinite}
-  #serve:disabled{filter:saturate(.6) brightness(.85)}
-  #serve [data-pic]{width:2.1em}
+
+
+
   #modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;background:#1d192480;padding:12px}
   .sheet{max-height:100%;overflow:auto;width:min(380px,100%);color:#2a2430}
   .body{padding:18px}
@@ -309,16 +309,15 @@ function openBurgermeister(){
    #trays{gap:0}
    .food{gap:4px}
    .food canvas{max-height:49%;max-width:100px}
-   #serve{flex-direction:row;background:#10241a;width:calc(100% + 5.4vw);margin-bottom:-.8dvh;color:#fffdf7}
-   #serve [data-pic]{width:1.6em}
-   #serve:not(:disabled){animation:none}
-   #serve:not(:disabled) canvas{animation:hop .65s steps(3) infinite}
+   #speed{flex-direction:row;background:#10241a;width:calc(100% + 5.4vw);margin-bottom:-.8dvh;color:#fffdf7}
+
+
+
    #board{left:54%;width:min(68cqw,52cqh)}
    #queue .speech:before,#queue .speech:after{top:68%}
   }
   @media (max-height:570px){
 
-   #serve [data-pic]{width:1.55em}
   }
 
   @media (max-width:380px) and (orientation:portrait){
@@ -333,10 +332,10 @@ function openBurgermeister(){
    .body{padding:10px}
    #content p{font-size:14px;margin:6px 0}
   }
-  #view.ready #guest,#view.ready #board{pointer-events:auto;cursor:pointer}
+
   #sides{position:absolute;inset:auto 5% 22%;display:flex;align-items:end;justify-content:center;gap:3%}
-  #sides canvas{width:39%;image-rendering:pixelated;filter:drop-shadow(0 3px #4a383055);animation:drop .2s ease-out}
-  #board.out #sides{animation:pass .36s .13s ease-in both}
+  #sides canvas{width:39%;image-rendering:pixelated;filter:drop-shadow(0 3px #4a383055);animation:drop .12s ease-out}
+  #board.out #sides{animation:pass .14s .16s ease-in both}
   #board.combo #stack{left:6%;width:54%}
   #board.combo #sides{justify-content:end;right:6%}
   #steps .item canvas:first-child{max-height:1.75em;object-fit:contain}
@@ -362,8 +361,52 @@ function openBurgermeister(){
   @media (orientation:landscape) and (max-width:1000px){
     #station{gap:4px;padding-inline:5px}
     #trays{width:85vw;gap:1px}
-    #serve{width:12vw}
+    #speed{width:12vw}
     #trays .food{font-size:clamp(10px,1.45vw,14px)}
+  }
+  #line{position:absolute;z-index:2;top:2.1%;left:50%;transform:translateX(-50%);width:min(94%,650px);display:flex;justify-content:center;gap:clamp(7px,2vw,18px)}
+  .ticket{flex:1;min-width:0;height:clamp(46px,13cqh,82px);display:flex;gap:4%;justify-content:start;padding:0 3% 0 1%;background:#10241a;color:#fffdf7;box-shadow:0 3px #17132e,inset 0 0 0 2px #4a7a32;overflow:hidden}
+  .ticket>canvas{height:92%;max-width:31%;object-fit:contain;object-position:center bottom;align-self:end}
+  .details{display:grid;grid-template-rows:43% 57%;height:88%;min-width:0;flex:1}
+  .guestLabel{align-self:center;text-align:left;font-size:clamp(13px,3cqh,21px);color:#f6ead2}
+  .mini{display:flex;align-items:center;gap:3%;min-width:0}
+  .mini canvas{width:39%;min-width:0;max-height:100%;object-fit:contain}
+  .mini .made{opacity:.35}
+  #line canvas{image-rendering:pixelated}
+  #speed{display:flex;align-items:center;justify-content:center;background:#10241a;gap:5%;font-size:clamp(14px,1.8vw,22px);color:#fffdf7}
+  #chain{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  #chain i{background:#ffd23f;width:.77em;height:1.04em;clip-path:polygon(45% 0,100% 0,63% 39%,96% 39%,20% 100%,40% 56%,0 56%)}
+  #track{display:block;width:78%;height:10px;background:#1f5a2e}
+  #fuel{display:block;width:100%;height:100%;background:#ffd23f;transform-origin:left}
+  #speed.fading #fuel{background:#f2a03a}
+  #multi{font-size:1.4em;color:#ffd23f}
+  #speed.hot{background:#6b4430}
+  #speed.hot #fuel{background:#fffdf7}
+  .boost{animation:boost .29s steps(5)}
+  @keyframes boost{40%{transform:scale(1.38)}}
+  #double{display:none;position:absolute;bottom:0;left:50%;transform:translate(-50%,35%);background:#d9483b;color:white;padding:2px 9px;font-size:clamp(13px,2dvh,20px);z-index:4}
+  .low #double{display:block}
+  #burst{position:absolute;left:50%;bottom:24%;z-index:3;pointer-events:none}
+  #burst span{position:absolute;left:0;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:clamp(19px,5.4cqh,34px);color:#ffd23f;text-shadow:2px 2px #2a2430,-2px -2px #2a2430,-2px 2px #2a2430,2px -2px #2a2430;animation:scoreFly .59s ease-out both}
+  #burst .loss{color:#f4a7b9}
+  @keyframes scoreFly{0%{translate:0 8px}65%{opacity:1}100%{translate:0 -16cqh;opacity:0}}
+  #steps .item.next{background:#f2d16b;box-shadow:inset 0 -3px #f2a03a}
+  #steps .item.done canvas:first-child{opacity:.22}
+  #trays .food{color:#2a2430;text-shadow:0 1px #fffdf7;letter-spacing:-.04em;padding-block:2px 5px}
+  #trays button.side .label{font-size:.96em}
+  @media (max-width:710px) and (orientation:portrait),(max-aspect-ratio:4/5){
+    #speed{flex-direction:row;gap:4%;font-size:clamp(16px,4.7vw,23px)}
+    #track{width:43%}
+    #chain{width:5.15em}
+    #multi{width:1.6em}
+    #trays .food{gap:2px}
+    #queue .speech{bottom:18cqh}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #line{width:56%;top:1.5%}
+    .ticket{height:42px}
+    #speed{font-size:12px}
+    #speed #track{height:6px}
   }
   </style>
   <div id="app">
@@ -379,10 +422,12 @@ function openBurgermeister(){
        <div class="meter" aria-label="Orders served"><span data-pic="burger"></span><b id="served">0</b></div>
        <button class="square" data-action="pause" aria-label="Pause"><span data-pic="pause"></span></button>
      </div>
-     <div id="bar"><i></i></div>
+     <span id="double">2× POINTS</span><div id="bar"><i></i></div>
    </header>
    <div id="view">
      <canvas id="street"></canvas>
+     <div id="line" aria-label="Switch customers"></div>
+     <div id="burst" aria-hidden="true"></div>
      <div id="queue">
        <div id="guest"><canvas id="who" width="21" height="23"></canvas><div id="reaction"></div></div>
        <div class="speech">
@@ -393,12 +438,16 @@ function openBurgermeister(){
      </div>
      <div id="board">
        <div id="paper">${wordmark(2)}
-  </div><div id="stack" aria-label="Your burger"></div><div id="sides"></div><div id="pop"></div>
+  </div><div id="stack" aria-label="Your burger"></div><div id="sides"></div>
      </div>
    </div>
    <div id="station">
      <div id="trays" aria-label="Ingredients"></div>
-     <button id="serve" data-action="serve" disabled><span data-pic="bell"></span><span>Serve</span></button>
+     <div id="speed">
+       <span id="chain"><i></i><b id="hits">Combo</b></span>
+       <span id="track"><i id="fuel"></i></span>
+       <strong id="multi">×1</strong>
+     </div>
    </div>
   </section>
   <div id="modal" role="dialog" aria-labelledby="modalTitle" hidden><div class="sheet"><div class="body">
@@ -662,24 +711,24 @@ function openBurgermeister(){
     ['Meisterburger','cookie'],['','fries','shake'],['Hamburger','fries']
   ]
   const pick=(arr)=>arr[Math.floor(Math.random()*arr.length)]
+  // The shift owns the clock and combo. Each guest keeps their own tray.
   class Shift {
     constructor(){
       this.remaining=60000
-      this.count=0
-      this.score=0
-      this.streak=0
-      this.longest=0
-      this.guest=-1
-      this.recipe=-1
+      this.started=false
+      this.count=this.score=this.longest=this.issued=0
+      this.resetChain()
       this.variants={fries:-1,shake:-1,cookie:-1}
-      this.next()
+      this.line=[]
+      for(let i=0;i<3;i++)this.line.push(this.ticket())
     }
-    next(){
-      const n=this.count
-      this.guest=n<TOWN.length?n:pick(TOWN.map((_,i)=>i).filter(x=>x!==this.guest))
-      const pool=menu.map((_,i)=>i)
-      this.recipe=[0,1,2,3,4][n]??pick(pool.filter(x=>x!==this.recipe))
-      const [burger,...categories]=menu[this.recipe]
+    ticket(){
+      const n=this.issued++
+      const free=TOWN.map((_,i)=>i).filter(i=>!this.line.some(t=>t.guest===i))
+      const guest=n<3?n:pick(free)
+      const pool=menu.map((_,i)=>i).filter(i=>!this.line.some(t=>t.recipe===i))
+      const recipe=[0,1,2][n]??pick(pool)
+      const [burger,...categories]=menu[recipe]
       const layers=burgers[burger]||[]
       const items=categories.map(group=>{
         const last=this.variants[group]
@@ -687,42 +736,65 @@ function openBurgermeister(){
         this.variants[group]=i
         return group+'@'+i
       })
-      this.order=[...layers,...items]
-      this.layers=layers.length
-      this.buttons=burger?[...Object.keys(ingredients),...Object.keys(extras).filter(k=>extras[k].group===(categories[0]||'fries'))]:Object.keys(extras)
-      this.title=burger?burger+(items.length?' + '+({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]:'')
-        :items.length===1?this.name(items[0]):labels[items[0]]+' + '+labels[items[1]]+' Shake'
-      this.progress=0
-      this.clean=true
-      this.out=false
+      const buttons=burger?[...Object.keys(ingredients),...Object.keys(extras).filter(k=>extras[k].group===(categories[0]||'fries'))]:Object.keys(extras)
+      const title=burger?burger+(items.length?' + '+({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]:'')
+        :items.length===1?({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]
+        :categories[0]==='cookie'?'Cookie + Shake':'Fries + Shake'
+      return {guest,recipe,order:[...layers,...items],layers:layers.length,buttons,title,progress:0,out:false}
     }
+    get active(){return this.line[0]}
+    get guest(){return this.active.guest}
+    get buttons(){return this.active.buttons}
+    get order(){return this.active.order}
+    get progress(){return this.active.progress}
+    get layers(){return this.active.layers}
+    get out(){return this.active.out}
+    get want(){return this.order[this.progress]}
+    get multiplier(){return Math.min(4,1+Math.floor(this.streak/4))}
+    get rush(){return this.remaining<=10000&&this.remaining>0}
     name(k){return extras[k]?.name||ingredients[k]}
     image(k){return picture('bin:'+k)}
-    get ready(){return this.progress===this.order.length&&!this.out}
-    get want(){return this.order[this.progress]}
-    tick(ms){
-      this.remaining=Math.max(0,this.remaining-ms)
-    }
-    add(id){
-      if(!this.remaining||this.out||this.ready)return
-      if(id!==this.want){
-        this.streak=0
-        this.clean=false
-        this.tick(2000)
-        return false
-      }
-      this.progress++
+    select(i){
+      if(this.out||!this.line[i]||!i)return false
+      ;[this.line[0],this.line[i]]=[this.line[i],this.line[0]]
       return true
     }
-    serve(){
-      if(!this.ready||!this.remaining)return 0
-      this.out=true
-      this.count++
-      if(this.clean)this.streak++
+    next(){
+      if(!this.out)return
+      const next=this.ticket()
+      this.line.shift()
+      this.line.push(next)
+    }
+    resetChain(){
+      this.streak=0;this.window=1;this.left=0
+    }
+    tick(ms){
+      if(!this.started)return
+      this.remaining=Math.max(0,this.remaining-ms)
+      this.left=Math.max(0,this.left-ms)
+      if(!this.left&&this.streak)this.resetChain()
+    }
+    add(id){
+      if(!this.remaining||this.out||!this.buttons.includes(id))return
+      this.started=true
+      if(id!==this.want){
+        this.resetChain()
+        this.tick(1000)
+        return false
+      }
+      this.active.progress++
+      this.streak++
       this.longest=Math.max(this.streak,this.longest)
-      const reward=10*this.order.length+Math.min(5,this.streak)*10
-      this.score+=reward
-      return reward
+      if(this.progress===this.order.length){
+        this.active.out=true
+        this.count++
+      }
+      // Reading a new ticket needs more time than finding the next topping.
+      this.window=1800-(this.multiplier-1)*150+(this.out?1350:0)
+      this.left=this.window
+      const gain=(10*this.multiplier+(this.out?20:0))*(this.rush?2:1)
+      this.score+=gain
+      return gain
     }
   }
   /* Painted on the same integer grid as the garden. Repaint the train at 12 fps. */
@@ -730,7 +802,7 @@ function openBurgermeister(){
     const c=cv.getContext('2d')
     const K='#2a2430',P='#fffdf7',ink='#17132e',pine='#10241a',green='#1f5a2e',teal='#2f7a3a',gold='#ffd23f',lit='#f2d16b',amber='#f2a03a'
     const r=(x,y,b,d,color)=>{c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),Math.floor(b),Math.floor(d))}
-    const mid=w>>1,rail=Math.floor(h*.24),counter=Math.round(h*.745)
+    const mid=w>>1,rail=Math.floor(h*.31),counter=Math.round(h*.745)
     const ground=counter
     const gap=ground-rail
     const clock=now*.001
@@ -868,8 +940,8 @@ function openBurgermeister(){
   const elem=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls})
   const save=(key,v)=>{try {localStorage.setItem('garden-burger-'+(myId||'me')+'-'+key,String(v))}catch{}}
   const get=key=>{try{return localStorage.getItem('garden-burger-'+(myId||'me')+'-'+key)}catch{return null}}
-  const modal=$('#modal'),serve=$('#serve'),trays=$('#trays')
-  let state='opening',game,best=Number(get('best'))||0
+  const modal=$('#modal'),trays=$('#trays')
+  let state='opening',game,best=Number(get('sprint-best'))||0
   let frameId, last=0,elapsed=0,wait=0,warning=0,screen='',z=0
   const animate=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
   function init(){
@@ -896,6 +968,36 @@ function openBurgermeister(){
     $('#stack').append(piece)
     z+=lifts[name]||0
   }
+  function showLine(){
+    $('#line').replaceChildren(...game.line.slice(1).map((ticket,j)=>{
+      const b=elem('button','ticket'),person=TOWN[ticket.guest]
+      b.setAttribute('aria-label','Switch to '+person.n+' · '+ticket.order.map(k=>game.name(k)).join(', '))
+      const face=surface(21,23)
+      drawAvatar(face.getContext('2d'),10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:0,shadow:false})
+      const details=elem('span','details'),name=elem('b','guestLabel'),list=elem('span','mini')
+      name.textContent=person.n+' '+ticket.progress+'/'+ticket.order.length+' ›'
+      for(const [i,k] of ticket.order.entries()){
+        if(i<ticket.layers-1)continue
+        const img=i<ticket.layers?picture('burger'):game.image(k)
+        if(i<ticket.progress)img.className='made'
+        list.append(img)
+      }
+      details.append(name,list);b.append(face,details)
+      b.onclick=()=>switchGuest(j+1)
+      return b
+    }))
+  }
+  function switchGuest(i){
+    if(!advance(performance.now())||!game.select(i))return
+    srvSnd('paper',1);newOrder()
+  }
+  function plateItem(key,n){
+    if(sides.has(key))$('#sides').append(game.image(key))
+    else{
+      layer(key)
+      if(n===game.layers)layer('top')
+    }
+  }
   function newOrder(){
     z=0;warning=0;fillTrays()
     $('#stack').replaceChildren()
@@ -905,9 +1007,9 @@ function openBurgermeister(){
     $('#queue').classList.remove('out')
     $('#guest').classList.remove('delighted')
     $('#reaction').replaceChildren()
-    $('#pop').textContent=''
+    showLine()
     $('#guestName').textContent=TOWN[game.guest].n
-    $('#burgerName').textContent=game.title
+    $('#burgerName').textContent=game.active.title
     $('#who').setAttribute('aria-label',TOWN[game.guest].n)
     $('#steps').replaceChildren(...game.order.map(k=>{
       const item=elem('span','item')
@@ -919,28 +1021,43 @@ function openBurgermeister(){
     $('#steps').classList.toggle('long',game.order.length>5)
     $('#stack').style.setProperty('--size',Math.min(1,79/(42+game.order.reduce((s,k)=>s+(lifts[k]||0),0))))
     if(game.layers)layer('base')
+    for(let i=0;i<game.progress;i++)plateItem(game.order[i],i+1)
     pictureTime=-100
     animate($('#queue'),'enter')
     updateOrder()
   }
   function updateOrder(){
-    serve.disabled=!game.ready;$('#view').classList.toggle('ready',game.ready)
+    $('#line').inert=game.out
     for(const [i,s] of all('#steps .item').entries()){
       s.className='item '+(i<game.progress?'done':i===game.progress?'next':'')
     }
     for(const b of trays.children){
-      b.disabled=game.ready||game.out
+      b.disabled=game.out
       b.classList.toggle('assist',game.count===0&&b.dataset.key===game.want)
     }
     const hint=$('#hint')
     hint.classList.toggle('bad',!!warning)
-    if(game.out)hint.textContent=({marta:'Love it!',otto:'Just right.',pia:'Yum!',leon:'My favourite!'})[TOWN[game.guest].k]||'Thanks!'
-    else if(game.ready)hint.textContent='Ready to serve!'
-    else if(warning)hint.textContent='−2s! Add '+labels[game.want]
-    else if(sides.has(game.want))hint.textContent=game.order.length===1?'Tap '+labels[game.want]:game.name(game.want)
-    else hint.textContent=(game.progress?'Next up: ':'Start with ')+labels[game.want]
+    if(game.out)hint.textContent='Served!'
+    else if(warning)hint.textContent='−1s · Tap '+labels[game.want]
+    else if(!game.started)hint.textContent='Tap '+labels[game.want]+' to start'
+    else hint.textContent='Tap '+labels[game.want]
+  }
+  function flash(text,bad=false){
+    const tag=elem('span',bad?'loss':'gain')
+    tag.textContent=text
+    $('#burst').append(tag)
+    tag.addEventListener('animationend',()=>tag.remove(),{once:true})
+    if($('#burst').childElementCount>4)$('#burst').firstElementChild.remove()
   }
   function hud(){
+    const hits=game.streak?game.streak+(game.streak===1?' hit':' hits'):'Combo'
+    if($('#hits').textContent!==hits)$('#hits').textContent=hits
+    const multi='×'+game.multiplier
+    if($('#multi').textContent!==multi)$('#multi').textContent=multi
+    const fraction=game.streak?game.left/game.window:0
+    $('#fuel').style.transform='scaleX('+fraction+')'
+    $('#speed').classList.toggle('hot',game.multiplier===4)
+    $('#speed').classList.toggle('fading',!!game.streak&&fraction<.3)
     if($('#points').textContent!==String(game.score))$('#points').textContent=game.score
     if($('#served').textContent!==String(game.count))$('#served').textContent=game.count
     const secs=Math.ceil(game.remaining/1000)
@@ -952,18 +1069,19 @@ function openBurgermeister(){
   function advance(t){
     if(state!=='playing')return false
     elapsed=Math.max(0,t-last);last=t
-    const sec=Math.ceil(game.remaining/1000)
+    const sec=Math.ceil(game.remaining/1000),rush=game.rush
+    game.tick(elapsed)
+    if(!game.remaining){finish();return false}
+    if(!rush&&game.rush)flash('Double points!')
     if(wait>0){
-      wait-=elapsed
-      if(wait<=0){game.next();newOrder()}
+      wait=Math.max(0,wait-elapsed)
+      if(!wait){game.next();newOrder()}
       return false
     }
-    if(game.progress!==0||game.count||!game.clean)game.tick(elapsed)
     if(warning>0){
       warning=Math.max(0,warning-elapsed)
       if(!warning)updateOrder()
     }
-    if(!game.remaining){finish();return false}
     if(sec<=6&&Math.ceil(game.remaining/1000)!==sec)srvSnd('tick')
     return true
   }
@@ -974,37 +1092,31 @@ function openBurgermeister(){
     if(state==='playing')frameId=requestAnimationFrame(frame)
   }
   function place(key){
-    if(!advance(performance.now())||game.ready)return
-    const ok=game.add(key)
-    if(ok){
-      warning=0
-      if(sides.has(key))$('#sides').append(game.image(key))
-      else{
-        layer(key)
-        if(game.progress===game.layers)layer('top')
+    if(!advance(performance.now()))return
+    const old=game.multiplier
+    const gain=game.add(key)
+    if(gain){
+      warning=0;plateItem(key,game.progress)
+      srvBuzz(game.out?'tap':'tick')
+      if(game.out){
+        wait=300
+        $('#board').classList.add('out')
+        $('#queue').classList.add('out')
+        $('#reaction').append(picture('heart'))
+        $('#guest').classList.add('delighted')
       }
-      srvSnd('plop',.5+game.progress*.1);srvBuzz('tick')
-      if(game.ready)srvSnd('ding')
-    }else if(ok===false){
+      if(old!==game.multiplier){
+        srvSnd('yay',.55);animate($('#multi'),'boost')
+      }else if(game.out)srvSnd('coin')
+      else srvSnd('ding',Math.min(7,game.streak-1))
+      flash('+'+gain+(old!==game.multiplier?'  ×'+game.multiplier:''))
+    }else if(gain===false){
       srvSnd('err');srvBuzz('double')
       animate(trays.querySelector('[data-key="'+key+'"]'),'shake')
-      warning=950
-      if(!game.remaining){hud();finish();return}
+      warning=650;flash('−1s',true)
+      if(!game.remaining){finish();return}
     }
     updateOrder();hud()
-  }
-  function deliver(){
-    if(!advance(performance.now()))return
-    const reward=game.serve()
-    if(!reward)return
-    wait=620;warning=0
-    srvSnd('coin');srvBuzz('tap')
-    $('#board').classList.add('out')
-    $('#queue').classList.add('out')
-    $('#pop').textContent='+'+reward+(game.streak>=2?'   ×'+game.streak:'')
-    $('#reaction').append(picture('heart'))
-    $('#guest').classList.add('delighted')
-    hud();updateOrder()
   }
   function resume(){
     hideDialog();state='playing';last=performance.now()
@@ -1013,7 +1125,7 @@ function openBurgermeister(){
     frameId=requestAnimationFrame(frame)
   }
   function start(){
-    game=new Shift();wait=0
+    game=new Shift();wait=0;$('#burst').replaceChildren()
     hud();newOrder();resume();refreshScene()
   }
   function hideDialog(){
@@ -1035,10 +1147,10 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Serve your neighbours in <b>60 seconds</b>. Time starts with your first ingredient.</p>'+
-      '<p>Follow each order from left to right. We add the buns. Sides go on the tray. Tap <b>Serve</b> or tap your guest.</p>'+
-      '<p>Each item earns 10 points. Perfect orders in a row earn up to 50 extra. A wrong ingredient costs 2 seconds.</p>'+
-      '<small class="keyboard">1–9 for ingredients and sides. Space to serve. Esc for pause.</small>'+
+      '<p>Tap the icons in order. The last tap serves automatically for 20 extra points. Tap a waiting customer to switch trays.</p>'+
+      '<p>Each tap earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
+      '<p>60 seconds from your first tap. Double points in the last 10!</p>'+
+      '<small class="keyboard">1–9 for food · Q / W to switch · Esc to pause</small>'+
       '<small>Unofficial fan game</small>',
       [['resume','Got it']])
   }
@@ -1052,15 +1164,15 @@ function openBurgermeister(){
       [['resume','Resume'],['restart','Restart'],['help','How to play'],['exit','Leave']])
   }
   function finish(){
-    state='end'
+    state='end';hud()
     const won=game.score>best
-    if(won){best=game.score;save('best',best)}
+    if(won){best=game.score;save('sprint-best',best)}
     srvSnd(won?'yay':'paper')
     openDialog('end',won?'New best!':'Shift over!',
-      '<div class="big">'+game.score+' points</div><dl><dt>Orders served</dt><dd>'+game.count+'</dd><dt>Best streak</dt><dd>'+game.longest+'</dd><dt>High score</dt><dd>'+best+'</dd></dl>',
+      '<div class="big">'+game.score+' points</div><dl><dt>Orders served</dt><dd>'+game.count+'</dd><dt>Longest combo</dt><dd>'+game.longest+' hits</dd><dt>Speed record</dt><dd>'+best+'</dd></dl>',
       [['play','Play again'],['exit','Leave']])
   }
-  const actions={play:start,restart:start,resume,help,pause,serve:deliver,exit}
+  const actions={play:start,restart:start,resume,help,pause,exit}
   root.addEventListener('click',e=>{
     const b=e.target.closest('button[data-action]')
     if(b&&!b.disabled){srvSnd('click');actions[b.dataset.action]?.()}
@@ -1077,12 +1189,10 @@ function openBurgermeister(){
     }else if(state==='playing'){
       if(e.key.toLowerCase()==='p'){e.preventDefault();pause()}
       if(/^[1-9]$/.test(e.key)){e.preventDefault();place(game.buttons[Number(e.key)-1])}
-      if(e.code==='Space'){e.preventDefault();deliver()}
+      if(e.key==='q'||e.key==='w'){e.preventDefault();switchGuest(e.key==='q'?1:2)}
     }
   }
   host.addEventListener('cancel',e=>{e.preventDefault();if(state==='playing')pause();else exit()})
-  $('#guest').addEventListener('click',()=>{if(game?.ready)deliver()})
-  $('#board').addEventListener('click',()=>{if(game?.ready)deliver()})
   window.addEventListener('keydown',keyDown,true)
   document.addEventListener('visibilitychange',visibility)
   window.addEventListener('pagehide',pause)
