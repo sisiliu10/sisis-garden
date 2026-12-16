@@ -1000,6 +1000,30 @@ def twofold(pw, chk, device):
         c.close()
 
 
+# --- Honey Maze: our own bee maze cabinet beside the photo booth (Sisi, 16 Dec 2026) ----------
+def honey_maze(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    H = lambda: pg.evaluate("()=>window.__hive()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        chk("the arcade has a Honey Maze cabinet", goto_arcade(c) and "hive" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
+        c.point(*pg.evaluate("()=>window.__arcSpot('hive')"))
+        chk(("tap" if c.mobile else "click") + " the honey cabinet: you walk over and the game opens", wait_text_fn(pg, lambda: H()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box(); cx, cy = bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
+        c.point(cx, cy)
+        chk("a tap on the screen starts a round", wait_text_fn(pg, lambda: H()["st"] == "play", 3000), str(H()))
+        d0 = H()["dots"]; pg.wait_for_timeout(700)
+        if c.mobile:   # a swipe to the left
+            pg.mouse.move(cx, cy); pg.mouse.down(); pg.mouse.move(cx - 30, cy, steps=4); pg.mouse.move(cx - 60, cy, steps=4); pg.mouse.up()
+        else: pg.keyboard.press("ArrowLeft")
+        chk(("a swipe" if c.mobile else "the arrow key") + " steers the bee: it flies left and gathers pollen", wait_text_fn(pg, lambda: H()["bee"][0] < 8 and H()["dots"] < d0, 3000), str(H()))
+        chk("three hearts at most, the round keeps going", H()["lives"] <= 3 and H()["st"] == "play")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes the cabinet", not seen(pg.locator("#arcM")))
+    finally:
+        c.close()
+
+
 # --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1757,6 +1781,8 @@ JOURNEYS = [
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
     ("P arcade hall", arcade_hall, PHONE),
+    ("D honey maze", honey_maze, DESKTOP),
+    ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     ("P kitchen", kitchen, PHONE),
