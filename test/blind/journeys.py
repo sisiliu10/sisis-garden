@@ -1990,6 +1990,43 @@ def first_round(pw, chk, device):
         c.close()
 
 
+# --- choosing plots: a tap marks one, a sideways swipe marks several, one seed sows them all (Sisi, 16 Dec 2026) ---------
+def veg_swipe(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("vgsw")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};" % me)
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    sel = lambda: pg.evaluate("()=>window.__vgSel()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Vic")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__firstSet(9)"); pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__noGroundCoins&&window.__noGroundCoins()")
+        c.point(*spot(3))
+        chk("a tap on an empty plot marks it and opens the seeds", wait_text_fn(pg, lambda: V()["open"], 6000) and sel() == [3] and seen(pg.get_by_text("Plant a seed")), str(sel()))
+        chk("the seed card shows the beds as a little map with the chosen plot", pg.locator("#vegL .vgmap canvas").count() == 1 and "1 plot" in (pg.locator("#vegL .vgmapc").get_attribute("aria-label") or ""))
+        c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
+        chk("closing the card lets go of the plot", sel() == [], str(sel()))
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x2) / 2, y0, steps=6)
+        mid = sel()
+        pg.mouse.move(x2, y2, steps=6)
+        chk("a sideways swipe from an empty plot marks every plot it crosses", mid[:1] == [3] and sel() == [3, 4, 5], str(mid) + " " + str(sel()))
+        pg.mouse.up()
+        chk("letting go opens the card for three seeds", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Plant 3 seeds")))
+        chk("the price is for all three plots", "6 coins for 3 plots" in (pg.locator("#vegL button[data-k=radish]").get_attribute("aria-label") or ""))
+        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(700)
+        p = V()["plots"]
+        chk("one tap on the seed sows all three", all((p[i] or {}).get("c") == "radish" for i in (3, 4, 5)) and V()["coins"] == 44 and not V()["open"] and sel() == [], str(V()))
+        y = spot(0)[1]; x = spot(1)[0]
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 2, y - 60, steps=6); pg.mouse.up(); pg.wait_for_timeout(500)
+        chk("an up or down swipe on the bed still scrolls, nothing gets marked", sel() == [] and not V()["open"], str(sel()))
+    finally:
+        c.close()
+
+
 def veg(pw, chk, device):
     import json
     c = Ctx(pw, device); pg = c.pg
@@ -2098,6 +2135,8 @@ def veg(pw, chk, device):
 JOURNEYS += [
     ("D first round", first_round, DESKTOP),
     ("P first round", first_round, PHONE),
+    ("D veg swipe", veg_swipe, DESKTOP),
+    ("P veg swipe", veg_swipe, PHONE),
     ("D veg", veg, DESKTOP),
     ("P veg", veg, PHONE),
 ]

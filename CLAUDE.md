@@ -118,7 +118,11 @@ login: Supabase. Email: Resend.
   sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
-  Sowing (Sisi, 14 Dec 2026): one tap on a seed sows the one plot you tapped. No switch, no held seed, no whole-bed tag.
+  Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
+  empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
+  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds", shows the bed rows
+  as a little map with the chosen plots lit (`vgSelMap`, in the sticky header) and prices for all of them; one tap on a seed
+  sows them all. Closing the card lets go. No switch, no held seed, no whole-bed tag. Journey "veg swipe".
   Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;

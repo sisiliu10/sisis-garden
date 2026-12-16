@@ -2302,3 +2302,6 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
+/* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
+.vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
+.vgmapc{image-rendering:pixelated;display:block}

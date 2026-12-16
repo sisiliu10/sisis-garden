@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 23:20: Beete: gewählte Plots sichtbar, mehrere per Wischen (live)
+- Sisi (Screenshot der Samenkarte): "Wenn man ein Plot auswählt ist es unklar … besser man kann auch über mehrere Plots swipe oder man tippt auf eins. Either way klarer visuell, dass man was ausgewählt hat."
+- Tippen markiert den Plot, seitlich Wischen ab einem leeren Plot markiert alle leeren Plots unter dem Finger (danach in jede Richtung; zuerst hoch/runter scrollt wie bisher, auch kein Seitenwechsel zu Café/Arcade, wenn der Wisch auf einem leeren Plot beginnt). Markierung: vier gelbe Ecken mit Tinte, atmen leicht, Tick + Haptik pro Plot.
+- Samenkarte: "Plant 3 seeds", kleine Beet-Karte oben (nur die Beet-Reihen mit Auswahl, gewählte Plots gelb, bepflanzte grün), Preise für alle Plots, ein Tipp sät alle. Karte zu = Auswahl weg. Die Liste startet jetzt oben (Scroll-Snap sprang über die Karte).
+- Ersetzt die Regel vom 14 Dec ("one tap, one plot"); CLAUDE.md angepasst. Neue Journey "veg swipe" (D/P). --quick: nur "garden level" (Peas-Zeile) schlug einmal fehl, flackert auch auf main ohne diese Änderung.
+
 ## 16 Dec 2026, 23:00: Burgermeister: Ticket lesen statt Hüpfer antippen (live)
 - Sisi fragte, was man am Burgermeister verbessern würde, und sagte "Yes" zu Punkt 1 und 2: es gab keinen Skill (Zahlen auf den Tabletts, die nächste Zutat hüpft, Tasten 1-9 bauten jeden Burger perfekt) und alle Burger begannen mit Salat, Gurke, Patty.
 - Hilfe nur zum Aufwärmen: Zahlen, Hüpfer und "Drag 2 · Patty" nur auf den ersten 3 Bestellungen (wer schon einen Rekord hat: nur auf der ersten), dann "On your own!". Danach Hinweiszeile nur für Wünsche oder "−1s"; Ziehen nimmt jede Zutat, über die man fährt (nochmal = gleiche Zutat doppelt), und stoppt beim ersten Fehler. Tasten 1-9 wählen Tabletts, nicht Rezeptschritte. Combo-Fenster ohne Hilfe +450 ms.

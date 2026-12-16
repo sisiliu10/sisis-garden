@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10286],["09-cuelume.js",10375],["09-sound.js",12427],["10-play.js",12675],["10-fish.js",13200],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14522],["10-potion.js",14615],["10-car.js",14887],["10-toys.js",15027],["10-zoo.js",15206],["10-whimsy.js",15635],["10-veg.js",15984],["10-gift.js",16867],["10-hearts.js",16929],["10-letter.js",16995],["10-travel.js",17190],["10-flora.js",17330],["10-lawn.js",17482],["10-alpaca.js",17630],["03-barn.js",18005],["10-folk.js",18219],["10-town.js",18260],["10-serve.js",18370],["10-burger.js",18655],["10-house.js",20154],["10-cave.js",20470],["10-arcade.js",20668],["10-crush.js",20889],["10-twofold.js",21093],["10-claw.js",21409],["10-booth.js",21594],["10-coop.js",21741],["10-egg.js",22182],["10-hive.js",22294],["11-sfx.js",22476],["12-compost-chat.js",22765],["12-safety.js",22927],["12-pinboard.js",23021],["12-records.js",23100],["12-polish.js",23144],["12-likes.js",23356],["12-levels.js",23479],["12-juice.js",23603],["12-portal.js",23798],["12-first.js",23887],["13-loop.js",24006]],"gl":3,"b":27306};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10286],["09-cuelume.js",10375],["09-sound.js",12427],["10-play.js",12675],["10-fish.js",13200],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14522],["10-potion.js",14615],["10-car.js",14887],["10-toys.js",15027],["10-zoo.js",15206],["10-whimsy.js",15635],["10-veg.js",15984],["10-gift.js",16895],["10-hearts.js",16957],["10-letter.js",17023],["10-travel.js",17218],["10-flora.js",17365],["10-lawn.js",17517],["10-alpaca.js",17665],["03-barn.js",18040],["10-folk.js",18254],["10-town.js",18295],["10-serve.js",18405],["10-burger.js",18690],["10-house.js",20189],["10-cave.js",20505],["10-arcade.js",20703],["10-crush.js",20924],["10-twofold.js",21128],["10-claw.js",21444],["10-booth.js",21629],["10-coop.js",21776],["10-egg.js",22217],["10-hive.js",22329],["11-sfx.js",22511],["12-compost-chat.js",22800],["12-safety.js",22962],["12-pinboard.js",23056],["12-records.js",23135],["12-polish.js",23179],["12-likes.js",23391],["12-levels.js",23514],["12-juice.js",23638],["12-portal.js",23833],["12-first.js",23922],["13-loop.js",24041]],"gl":3,"b":27344};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797457401',
+      release: 'garden@1797458325',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797457401'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797458325'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2391,6 +2391,9 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
+/* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
+.vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
+.vgmapc{image-rendering:pixelated;display:block}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -19052,6 +19055,7 @@ function farmGarden(t,nb){
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
   const C=VG_STYLE,plots=vgHere().p,nb=vgBeds();
+  if(vgSel.length&&!vgM.classList.contains('show')&&!(travelTouch&&travelTouch.sel))vgSel=[];   /* the card closed (×, a tap beside): let go */
   VBEDS.forEach(({x0:x,y0:y},k)=>{
     const rand=rng(770+k);
     if(k>=nb){
@@ -19089,6 +19093,7 @@ function drawVegSoil(t){
         R(cx-5,cy+4,11,1,C.earth);R(cx-4,cy+5,9,1,C.glint);   /* a raked row waiting for a seed, not a dark hole */
       }
     }
+    for(let j=0;j<6;j++)if(vgSel.includes(k*6+j))vgSelMark(k*6+j,t);
     for(let a=3;a<VBW-3;a+=8){
       if(rand()<.5)R(x+a,y+VBH+1,2,1,'#84bc52');
       if(rand()<.4)R(x+a,y-1,3,2,C.earth);
@@ -19097,6 +19102,29 @@ function drawVegSoil(t){
   farmGarden(t,nb);
 }
 
+/* Chosen plots (Sisi, 16 Dec 2026: "unklar, was man ausgewählt hat"): a tap or a swipe across empty plots marks them with
+   four bright corners that breathe in and out, until you sow or close the seed card. */
+let vgSel=[];
+function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))>0?0:1,h=12-b,L=5,ink='#2a2430',hi='#ffd23f';
+  for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x0=cx+sx*h,y0=cy+sy*h;
+    const hx=sx<0?x0:x0-L+1,vy=sy<0?y0:y0-L+1;
+    R(hx-1,(sy<0?y0:y0-1)-1,L+2,4,ink);R((sx<0?x0:x0-1)-1,vy-1,4,L+2,ink);
+    R(hx,sy<0?y0:y0-1,L,2,hi);R(sx<0?x0:x0-1,vy,2,L,hi);}
+  R(cx-5,cy+4,11,1,'#fffdf7');}
+const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
+function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzz('tap');return true;}
+/* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
+function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
+  /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
+  const rws=[...new Set(vgSel.map(i=>Math.floor(vgBedOf(i)/2)))].sort((a,b)=>a-b),rows=rws.length||1,two=nb>1;
+  const c=document.createElement('canvas');c.width=two?2*BW+GAP:BW;c.height=rows*BH+(rows-1)*GAP;c.className='vgmapc';
+  const x=c.getContext('2d'),m=vgMine();const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
+  for(let k=0;k<nb;k++){const ri=rws.indexOf(Math.floor(k/2));if(ri<0)continue;const bx=(k%2)*(BW+GAP),by=ri*(BH+GAP);r(bx,by,BW,BH,C.deep);r(bx+1,by+1,BW-2,BH-2,C.earth);
+    for(let j=0;j<6;j++){const i=k*6+j,px=bx+2+(j%3)*(P+G),py=by+2+Math.floor(j/3)*(P+G),sel=vgSel.includes(i);
+      if(sel){r(px,py,P,P,'#2a2430');r(px+1,py+1,P-2,P-2,'#ffd23f');}
+      else if(m.p[i]){r(px,py,P,P,C.soil);r(px+2,py+2,P-4,P-4,'#4f9e43');}
+      else r(px,py,P,P,C.soil);}}
+  c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';c.setAttribute('aria-label',vgSel.length+(vgSel.length===1?' plot':' plots')+' chosen');return c;}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 /* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
@@ -19278,7 +19306,7 @@ function vegTap(x,y){
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
   // Interact now, with the walk serving as feedback only.
-  if(!q)openVegSeeds(i);else openVegPlot(i);
+  if(!q){vgSel=[];vgSelAdd(i);openVegSeeds(vgSel);}else openVegPlot(i);
   if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});
   return true;}
 /* pulling a crop out (Sisi, 14 Dec 2026: "the figure should hang on the vegetable and pull it out, cute and funny"; 15 Dec
@@ -19478,13 +19506,15 @@ function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b
 const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
 vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div><div class="vegl" id="vegL"></div><p class="vegn" id="vegN"></p><button class="gclose" id="vegX" type="button">Close</button></div>';
 document.body.appendChild(vgM);
-const vgClose=()=>vgM.classList.remove('show');
+const vgClose=()=>{vgM.classList.remove('show');vgSel=[];};
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
-/* one tap on a seed sows the one plot you tapped (Sisi, 14 Dec 2026: no switch, no seed over your head, no "x5" tag; only one plot) */
-function openVegSeeds(i){
-  const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-  const cnt=1;
+/* one tap on a seed sows the plots you chose: one by a tap, several by a swipe across them (Sisi, 16 Dec 2026; before,
+   14 Dec 2026, only ever one plot). The chosen plots stay marked in the garden and on the little map in the card. */
+function openVegSeeds(sel){
+  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;vgSel=plots.slice();
+  const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
+    {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}
@@ -19495,7 +19525,7 @@ function openVegSeeds(i){
       const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
       const lk=document.createElement('i');lk.className='vglock';
       b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
-    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
+    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed*cnt;b.dataset.k=v.k;
     const cost=free?0:v.seed*cnt;
     b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms));
     b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
@@ -19504,9 +19534,9 @@ function openVegSeeds(i){
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
     b.append(win,pgEl('b','vgnm',v.n),info);
-    b.title='Sells for '+v.sell;b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
+    b.title='Sells for '+v.sell;b.onclick=()=>{let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
-  vgM.classList.add('show');requestAnimationFrame(()=>vgSnapPad(box));}
+  box.scrollTop=0;vgM.classList.add('show');requestAnimationFrame(()=>{vgSnapPad(box);box.scrollTop=0;});}
 /* the seed list rests on whole rows only: a little room after the last row so every row can come to rest right under the
    garden level (no half-cut names, Sisi 14 Dec 2026) */
 function vgSnapPad(box){box.style.paddingBottom='';const hd=box.querySelector('.vglv'),hh=hd?hd.offsetHeight:0;box.style.setProperty('--vghh',hh+'px');
@@ -19573,6 +19603,7 @@ function openVegPlot(i){vgM.querySelector('.vegp').classList.remove('wide');cons
 // for the automated checks
 window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.d,plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1,f:!!q.f}:null),crate:Object.assign({},m.b),shown:vgCrateB(),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
+window.__vgSel=()=>vgSel.slice();
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
 window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;cv.height=60;const keep=X;X=cv.getContext('2d');
@@ -20038,12 +20069,18 @@ function beginTravelTouch(e){
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
+  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   scrollTrack(p,e);
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
+  /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
+     passes, in any direction after that; moving up or down first still scrolls */
+  if(p.sel||p.vg!==undefined&&!p.drag&&!p.side&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
+    if(!p.sel){p.sel=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgSel=[];vgSelAdd(p.vg);}
+    vgSelAdd(vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY));return;}
   if(p.side||!p.drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){p.side=true;return;}   /* sideways: a swipe to another place, no scrolling */
   if(!p.drag&&Math.abs(dy)<8)return;
   if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
@@ -20052,6 +20089,7 @@ cvs.addEventListener('pointermove',e=>{
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
+  if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
@@ -20059,7 +20097,7 @@ cvs.addEventListener('pointerup',e=>{
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;
 });
-for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{travelTouch=null;});
+for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */
@@ -27301,7 +27339,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797457401"></script>
+<script src="config.js?v=1797458325"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27469,7 +27507,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 22:43';
+  const BUILD = '16.12. 22:58';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28479,7 +28517,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 22:43';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 22:58';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
