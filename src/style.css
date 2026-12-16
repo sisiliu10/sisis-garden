@@ -2292,3 +2292,4 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on img{transform:translateY(-3px)}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
+#pthBar .acell.off{opacity:.45}

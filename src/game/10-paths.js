@@ -16,17 +16,28 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
     const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
-    if(!u&&!l)R(x,y,1,1,'#8fd17c');if(!u&&!rt)R(x+PTH_C-1,y,1,1,'#8fd17c');if(!d&&!l)R(x,y+PTH_C-1,1,1,'#8fd17c');if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,'#8fd17c');}}
+    if(!u&&!l)R(x,y,1,1,'#8fd17c');if(!u&&!rt)R(x+PTH_C-1,y,1,1,'#8fd17c');if(!d&&!l)R(x,y+PTH_C-1,1,1,'#8fd17c');if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,'#8fd17c');}
+  /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
+     so a diagonal stroke reads as a curve instead of stairs */
+  const done=new Set();
+  for(const k of L){const c0=Math.floor(k/1000)-100,r0=k%1000;
+    for(let dc=-1;dc<=1;dc++)for(let dr=-1;dr<=1;dr++){const c=c0+dc,r=r0+dr,e=pthKey(c,r);if(S0.has(e)||done.has(e))continue;done.add(e);
+      const x=c*PTH_C,y=r*PTH_C;
+      for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){if(!has(c+sx,r)||!has(c,r+sy))continue;
+        const ox=sx<0?x-1:x+PTH_C-1,oy=sy<0?y-1:y+PTH_C-1;
+        for(let i=0;i<5;i++){const ry=oy+(sy<0?i:-i),w=5-i;R(sx<0?ox:ox-w+1,ry,w,1,sand);}}}}}
 /* redraw the background when the paths you look at change (yours, or the host's when the visit's row arrives) */
 let pthSig='';
 function pthTick(){if(scene!=='garden')return;const L=pthHere(),s=L.length+':'+(L.length?L[0]+L[L.length-1]+L[L.length>>1]:0)+(L===PTH_DEFAULT?'d':'');if(s===pthSig)return;
   const first=!pthSig;pthSig=s;if(!first&&typeof drawBG==='function'&&bg.width)drawBG();}
 /* ---------- laying paths ---------- */
 let pth=null;   /* null, or {tool:'lay'|'erase'} */
+let pthUndo=[],pthNew=false;   /* the paths before each of your last strokes (null = the garden's own); pthNew: the next change starts a stroke */
 let pthDrag=null;   /* {pid,cx,cy,lx,ly,on,tm,ch} */
 const pthBar=document.createElement('div');pthBar.id='pthBar';pthBar.hidden=true;document.body.appendChild(pthBar);
 const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(13,2,1,12,'#caa476');P(5,5,2,1,'#caa476');P(9,9,2,1,'#caa476');P(10,4,1,1,'#d9c4a3');P(4,10,1,1,'#d9c4a3');}],
   done:['Done',P=>{P(2,8,3,3,'#3c8a3a');P(4,10,3,3,'#3c8a3a');P(6,8,3,3,'#3c8a3a');P(8,6,3,3,'#3c8a3a');P(10,4,3,3,'#3c8a3a');P(12,2,2,3,'#3c8a3a');P(3,8,1,1,'#6bb35c');P(11,4,1,1,'#6bb35c');}],
+  undo:['Undo',P=>{P(4,4,7,2,'#5b9bd5');P(11,5,2,2,'#5b9bd5');P(12,7,2,4,'#5b9bd5');P(10,11,3,2,'#5b9bd5');P(5,12,6,2,'#5b9bd5');P(1,4,3,2,'#5b9bd5');P(3,2,2,2,'#5b9bd5');P(3,6,2,2,'#5b9bd5');P(5,4,5,1,'#9fd4e8');}],
   erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#6bb35c');P(4,6,2,2,'#6bb35c');P(10,4,2,2,'#6bb35c');P(8,10,2,2,'#6bb35c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
 function pthStart(){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();pth={tool:'lay'};document.body.classList.add('pathing');pthPaint();}
 function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing');}
@@ -34,16 +45,21 @@ function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthB
   ['lay','erase'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
     const i=document.createElement('img');i.src=hudSticker(PTH_ART[k][1]);i.alt='';const t=document.createElement('b');t.textContent=PTH_ART[k][0];b.append(i,t);
     b.onclick=e=>{e.stopPropagation();pth.tool=k;buzz('tap');pthPaint();};row.appendChild(b);});
+  {const u=document.createElement('button');u.type='button';u.className='acell'+(pthUndo.length?'':' off');u.setAttribute('aria-label','Undo');const ui=document.createElement('img');ui.src=hudSticker(PTH_ART.undo[1]);ui.alt='';
+    const ut=document.createElement('b');ut.textContent='Undo';u.append(ui,ut);u.onclick=e=>{e.stopPropagation();pthUndoGo();};row.appendChild(u);}
   const x=document.createElement('button');x.type='button';x.className='acell';x.setAttribute('aria-label','Done');const xi=document.createElement('img');xi.src=hudSticker(PTH_ART.done[1]);xi.alt='';
   const xt=document.createElement('b');xt.textContent='Done';x.append(xi,xt);x.onclick=e=>{e.stopPropagation();buzz('tap');pthStop();};row.appendChild(x);
   pthBar.append(row);}
+/* Undo: back to how the paths were before your last stroke */
+function pthUndoGo(){if(!pthUndo.length){buzz('tap');return;}const p=pthUndo.pop(),w=wallet();if(p)w.pa=p;else delete w.pa;saveWallet();drawBG();pthSig='';pthTick();try{Sfx.lift();}catch(e){}buzz('tap');pthPaint();}
 /* a brush of 2 x 2 cells round the finger; no sand in the pond */
 function pthBrush(x,y,on){const w=wallet(),L=Array.isArray(w.pa)?w.pa.slice():PTH_DEFAULT.slice(),S0=new Set(L),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1;let ch=false;
   for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3;
     if(on){if(S0.has(k)||S0.size>=PTH_MAX||inPond(cx,cy,3)||cy<150||cy>WORLD_H-2||cx<-OX||cx>CW+OX)continue;S0.add(k);ch=true;}
     else if(S0.has(k)){S0.delete(k);ch=true;}}
+  if(ch&&pthNew){pthNew=false;pthUndo.push(Array.isArray(w.pa)?w.pa.slice():null);if(pthUndo.length>30)pthUndo.shift();if(pth)pthPaint();}
   if(ch){w.pa=[...S0];drawBG();pthSig='';pthTick();}return ch;}
-function pthDown(e){if(!pth||!e.isPrimary)return false;const d=pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false};
+function pthDown(e){if(!pth||!e.isPrimary)return false;pthNew=true;const d=pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false};
   d.tm=setTimeout(()=>{if(pthDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6)return;d.on=true;travelTouch=null;browseY=null;scrollFling=null;buzzNow('tap');
     const x=d.lx/S-VX,y=d.ly/S+camR-OY;if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.tick(.3);}catch(er){}}},PTH_HOLD);return true;}
 cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
@@ -59,5 +75,5 @@ cvs.addEventListener('pointercancel',e=>{const d=pthDrag;if(!d||d.pid!==e.pointe
   b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
   new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
 window.__paths={start:()=>pthStart(),stop:()=>pthStop(),on:()=>!!pth,tool:k=>{if(pth){pth.tool=k;pthPaint();}},
-  brush:(x,y,on)=>{const ch=pthBrush(x,y,on!==false);if(ch)saveWallet();return ch;},has:(x,y)=>pthHere().includes(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C))),
+  undo:()=>pthUndoGo(),brush:(x,y,on)=>{pthNew=true;const ch=pthBrush(x,y,on!==false);if(ch)saveWallet();return ch;},has:(x,y)=>pthHere().includes(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C))),
   n:()=>pthHere().length,saved:()=>Array.isArray(wallet().pa)};
