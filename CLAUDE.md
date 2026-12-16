@@ -46,7 +46,7 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no trees round garden and farm); 640 x 560, the view follows; stream with
+- Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat stays in the bag; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.

@@ -140,7 +140,7 @@ function farmTap(x,y){
   }
   return false;
 }
-const FARM_SIGNS=[[141,220],[142,682]];
+const FARM_SIGNS=[];   /* the two signs (bed by the fountain, house on the farm) are gone (Sisi, 16 Dec 2026: "Das mit den 2 Schildern weg"); the map, walking and swiping still lead between garden and farm */
 /* the two farm signs stand in the garden's depth order, not in the baked ground (Sisi, 14 Dec 2026: the alpaca stood on
    the one by the fountain); their posts block like the mailbox's */
 function farmSignDraw(x,y){
@@ -221,7 +221,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
-const FARM_TREES='none';   /* round (old crowns), fir, none */
+const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;

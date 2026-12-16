@@ -9,6 +9,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Warum hat André nur 8 coins wenn er soviel verkauft hat eben". Seine Daten konnte ich nicht lesen. Im Code: Coins wurden nur beim Laden mit dem Server verglichen (Zähler `v`), jedes Speichern schrieb das ganze Wallet. Ein alter Tab oder ein zweites Gerät konnte so alte Coins über neue schreiben. Wahrscheinlicher bei André: sofort nachgesät (Wisch-Säen) plus fallende Tagespreise.
 - Sisi wählte "Speichern absichern". Jetzt: Coins-Zeile hat einen Stempel `saved`, geschrieben wird über save_doc_if; war ein anderes Gerät schneller, liest das Spiel dessen Stand und addiert nur die eigene Änderung seit dem letzten Abgleich (Coins, Köder; Gekauftes von beiden). Beim Zurückkommen in den Tab wird neu abgeglichen. Nur auf dem Gerät: `sy`, `b`, `bb`, `ss`, `dt`.
 - Journeys "coins two devices" (mit und ohne Datenbank-Prüfung). --quick ALL PASS.
+## 17 Dec 2026, 00:45: die zwei Schilder weg (live, Sisi: "Das mit den 2 Schildern weg")
+- Das Beet-Schild am Brunnen und das Haus-Schild auf der Farm sind raus (`FARM_SIGNS=[]`). Zwischen Garten und Farm geht es weiter über Laufen, Wischen und die Karte.
+
+## 17 Dec 2026, 00:35: Bäume zurück (live, Sisi: "Bäume zurück")
+- Die runden Bäume und Büsche um die Farm sind wieder da (`FARM_TREES='round'`). Der Tannenrand rechts bleibt weg, bis Sisi ihn zurückwill.
 
 ## 16 Dec 2026, 23:20: Beete: gewählte Plots sichtbar, mehrere per Wischen (live)
 - Sisi (Screenshot der Samenkarte): "Wenn man ein Plot auswählt ist es unklar … besser man kann auch über mehrere Plots swipe oder man tippt auf eins. Either way klarer visuell, dass man was ausgewählt hat."
