@@ -2291,9 +2291,10 @@ def lawn(pw, chk, device):
 
 
 JOURNEYS += [
-    ("D lawn", lawn, DESKTOP),
-    ("P lawn", lawn, PHONE),
-    ("P lawn fresh", lawn_fresh, PHONE),
+    # wild patches are off (Sisi, 16 Dec 2026), LAWN_ON in 10-lawn.js
+    # ("D lawn", lawn, DESKTOP),
+    # ("P lawn", lawn, PHONE),
+    # ("P lawn fresh", lawn_fresh, PHONE),
 ]
 
 
