@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4849],["03-cafe-yard.js",5202],["03-focus.js",5489],["04-quiz.js",5759],["04-games.js",6408],["04-party.js",6609],["04-hang.js",6733],["04-slf.js",6843],["04-draw.js",6944],["05-live.js",7147],["06-ui.js",7252],["07-world.js",7521],["07-worldmap.js",7899],["07-thought.js",8109],["07-thought2.js",8628],["07-voyage.js",8977],["07-group.js",9023],["08-garden.js",9198],["08-friendbook.js",9850],["08-ideas.js",10124],["09-cuelume.js",10213],["09-sound.js",12265],["10-play.js",12513],["10-fish.js",13035],["10-grill.js",13445],["10-dogsheet.js",13573],["10-shiba.js",13575],["10-coins.js",13634],["10-potion.js",14484],["10-car.js",14756],["10-toys.js",14896],["10-zoo.js",15075],["10-whimsy.js",15504],["10-veg.js",15853],["10-gift.js",16738],["10-hearts.js",16800],["10-letter.js",16832],["10-travel.js",16985],["10-flora.js",17124],["10-lawn.js",17276],["10-alpaca.js",17423],["03-barn.js",17751],["10-folk.js",17965],["10-town.js",18006],["10-serve.js",18116],["10-house.js",18393],["10-cave.js",18709],["10-arcade.js",18907],["10-crush.js",19128],["10-twofold.js",19332],["10-claw.js",19648],["10-booth.js",19833],["10-coop.js",19980],["10-egg.js",20421],["11-sfx.js",20533],["12-compost-chat.js",20822],["12-safety.js",20984],["12-pinboard.js",21078],["12-records.js",21157],["12-polish.js",21201],["12-likes.js",21405],["12-levels.js",21528],["12-juice.js",21653],["12-portal.js",21844],["12-first.js",21933],["13-loop.js",22052]],"gl":3,"b":25330};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4849],["03-cafe-yard.js",5202],["03-focus.js",5489],["04-quiz.js",5759],["04-games.js",6408],["04-party.js",6609],["04-hang.js",6733],["04-slf.js",6843],["04-draw.js",6944],["05-live.js",7147],["06-ui.js",7252],["07-world.js",7521],["07-worldmap.js",7899],["07-thought.js",8109],["07-thought2.js",8628],["07-voyage.js",8977],["07-group.js",9023],["08-garden.js",9198],["08-friendbook.js",9850],["08-ideas.js",10124],["09-cuelume.js",10213],["09-sound.js",12265],["10-play.js",12513],["10-fish.js",13035],["10-grill.js",13445],["10-dogsheet.js",13573],["10-shiba.js",13575],["10-coins.js",13634],["10-potion.js",14484],["10-car.js",14756],["10-toys.js",14896],["10-zoo.js",15075],["10-whimsy.js",15504],["10-veg.js",15853],["10-gift.js",16738],["10-hearts.js",16800],["10-letter.js",16832],["10-travel.js",16985],["10-flora.js",17124],["10-lawn.js",17276],["10-alpaca.js",17423],["03-barn.js",17751],["10-folk.js",17965],["10-town.js",18006],["10-serve.js",18116],["10-house.js",18393],["10-cave.js",18709],["10-arcade.js",18907],["10-crush.js",19128],["10-twofold.js",19332],["10-claw.js",19648],["10-booth.js",19833],["10-coop.js",19980],["10-egg.js",20421],["11-sfx.js",20533],["12-compost-chat.js",20822],["12-safety.js",20984],["12-pinboard.js",21078],["12-records.js",21157],["12-polish.js",21201],["12-likes.js",21412],["12-levels.js",21535],["12-juice.js",21660],["12-portal.js",21851],["12-first.js",21940],["13-loop.js",22059]],"gl":3,"b":25339};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797408147',
+      release: 'garden@1797411538',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797408147'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797411538'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2369,6 +2369,8 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #grlM{position:fixed;inset:0;z-index:100;background:#6f9f4a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #grlM canvas{display:block;image-rendering:pixelated}
 #grlM>.mx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none;margin:0}
+/* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
+html,body{touch-action:manipulation}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -23992,6 +23994,13 @@ function drawHouseLight(t,nt){
    if(live&&pts.size===2){f=clamp(dist()/d0,(baseK+zoomMin())/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();},{passive:false}));
+ /* the phone's own zoom stays off everywhere (Sisi, 16 Dec 2026: zoomed into the alpaca screen by accident and couldn't
+    get out): no double-tap zoom (CSS touch-action), no two-finger zoom, and if Safari zoomed in anyway it springs back
+    as soon as the fingers let go (the viewport is set again) */
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+ if(window.visualViewport){const vm=document.querySelector('meta[name=viewport]'),vc=vm&&vm.content;let vt=0;
+   const back=()=>{if(!vm||visualViewport.scale<=1.01)return;vm.content=vc+', minimum-scale=1';setTimeout(()=>{vm.content=vc;},60);};
+   visualViewport.addEventListener('resize',()=>{clearTimeout(vt);vt=setTimeout(back,500);});}
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
  window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}
 
@@ -25325,7 +25334,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797408147"></script>
+<script src="config.js?v=1797411538"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -25493,7 +25502,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 09:02';
+  const BUILD = '16.12. 09:58';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -26502,7 +26511,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 09:02';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 09:58';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -2280,3 +2280,5 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #grlM{position:fixed;inset:0;z-index:100;background:#6f9f4a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #grlM canvas{display:block;image-rendering:pixelated}
 #grlM>.mx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none;margin:0}
+/* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
+html,body{touch-action:manipulation}
