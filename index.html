@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-grill.js",13609],["10-dogsheet.js",13737],["10-shiba.js",13739],["10-coins.js",13798],["10-paths.js",14648],["10-potion.js",14728],["10-car.js",15000],["10-toys.js",15140],["10-zoo.js",15319],["10-whimsy.js",15748],["10-veg.js",16097],["10-gift.js",16980],["10-hearts.js",17042],["10-letter.js",17074],["10-travel.js",17269],["10-flora.js",17409],["10-lawn.js",17561],["10-alpaca.js",17709],["03-barn.js",18084],["10-folk.js",18298],["10-town.js",18339],["10-serve.js",18449],["10-burger.js",18726],["10-house.js",19821],["10-cave.js",20137],["10-arcade.js",20335],["10-crush.js",20556],["10-twofold.js",20760],["10-claw.js",21076],["10-booth.js",21261],["10-coop.js",21408],["10-egg.js",21849],["10-hive.js",21961],["11-sfx.js",22143],["12-compost-chat.js",22432],["12-safety.js",22594],["12-pinboard.js",22688],["12-records.js",22767],["12-polish.js",22811],["12-likes.js",23023],["12-levels.js",23146],["12-juice.js",23270],["12-portal.js",23465],["12-first.js",23554],["13-loop.js",23673]],"gl":3,"b":26977};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-grill.js",13609],["10-dogsheet.js",13737],["10-shiba.js",13739],["10-coins.js",13798],["10-paths.js",14648],["10-potion.js",14741],["10-car.js",15013],["10-toys.js",15153],["10-zoo.js",15332],["10-whimsy.js",15761],["10-veg.js",16110],["10-gift.js",16993],["10-hearts.js",17055],["10-letter.js",17087],["10-travel.js",17282],["10-flora.js",17422],["10-lawn.js",17574],["10-alpaca.js",17722],["03-barn.js",18097],["10-folk.js",18311],["10-town.js",18352],["10-serve.js",18462],["10-burger.js",18739],["10-house.js",19834],["10-cave.js",20150],["10-arcade.js",20348],["10-crush.js",20569],["10-twofold.js",20773],["10-claw.js",21089],["10-booth.js",21274],["10-coop.js",21421],["10-egg.js",21862],["10-hive.js",21974],["11-sfx.js",22156],["12-compost-chat.js",22445],["12-safety.js",22607],["12-pinboard.js",22701],["12-records.js",22780],["12-polish.js",22824],["12-likes.js",23036],["12-levels.js",23159],["12-juice.js",23283],["12-portal.js",23478],["12-first.js",23567],["13-loop.js",23686]],"gl":3,"b":26990};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797421042',
+      release: 'garden@1797421489',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797421042'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797421489'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17388,8 +17388,7 @@ window.__arr={start:arrStart,stop:arrStop,state:()=>arr?{hold:arr.hold,quick:!!a
 /* ================= paths you lay yourself (Sisi, 16 Dec 2026: "Wege im Garten verschieben, löschen und hinzufügen") =================
    The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
    visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
-   a bar with two stickers, Path and Erase. Tap to lay or lift a piece; hold a moment, then draw with your finger (a quick
-   swipe still scrolls). Paths are only ground: they never block anything, and never go into the pond. */
+   a bar with Undo and Done. A finger on grass draws path, a finger on path rubs it out (or hold a path in the garden). Paths are only ground: they never block anything, and never go into the pond. */
 const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
 const pthKey=(c,r)=>(c+100)*1000+r;
 function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
@@ -17430,7 +17429,7 @@ const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(1
 function pthStart(){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();pth={tool:'lay'};document.body.classList.add('pathing');pthPaint();}
 function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing');}
 function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthBar.textContent='';const row=document.createElement('div');row.className='pthT';
-  ['lay','erase'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
+  [].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
     const i=document.createElement('img');i.src=hudSticker(PTH_ART[k][1]);i.alt='';const t=document.createElement('b');t.textContent=PTH_ART[k][0];b.append(i,t);
     b.onclick=e=>{e.stopPropagation();pth.tool=k;buzz('tap');pthPaint();};row.appendChild(b);});
   {const u=document.createElement('button');u.type='button';u.className='acell'+(pthUndo.length?'':' off');u.setAttribute('aria-label','Undo');const ui=document.createElement('img');ui.src=hudSticker(PTH_ART.undo[1]);ui.alt='';
@@ -17447,18 +17446,32 @@ function pthBrush(x,y,on){const w=wallet(),L=Array.isArray(w.pa)?w.pa.slice():PT
     else if(S0.has(k)){S0.delete(k);ch=true;}}
   if(ch&&pthNew){pthNew=false;pthUndo.push(Array.isArray(w.pa)?w.pa.slice():null);if(pthUndo.length>30)pthUndo.shift();if(pth)pthPaint();}
   if(ch){w.pa=[...S0];drawBG();pthSig='';pthTick();}return ch;}
-function pthDown(e){if(!pth||!e.isPrimary)return false;pthNew=true;const d=pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false};
-  d.tm=setTimeout(()=>{if(pthDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6)return;d.on=true;travelTouch=null;browseY=null;scrollFling=null;buzzNow('tap');
-    const x=d.lx/S-VX,y=d.ly/S+camR-OY;if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.tick(.3);}catch(er){}}},PTH_HOLD);return true;}
+/* one gesture, no switching (Sisi, 16 Dec 2026: "so easy to understand wie möglich"): a finger that starts on grass lays
+   path, a finger that starts on path takes it away; a tap does one piece, a drag a whole stretch. Near the top or bottom
+   edge the view scrolls on its own while you draw. */
+const pthOnCell=(x,y)=>{const L=new Set(pthHere()),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1;for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++)if(L.has(pthKey(c,r)))return true;return false;};
+const pthAt=(cx,cy)=>[cx/S-VX,cy/S+camR-OY];
+function pthDown(e){if(!pth||!e.isPrimary)return false;pthNew=true;const [x,y]=pthAt(e.clientX,e.clientY);
+  pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:!pthOnCell(x,y),auto:null};pth.tool=pthDrag.lay?'lay':'erase';
+  try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+function pthStroke(d,px,py){const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
+  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(pthBrush(x,y,d.lay)){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
+function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const m=70,v=d.ly<m?-1:d.ly>innerHeight-m?1:0;if(!v)return;
+  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*3);const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
 cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
-  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);pthDrag=null;}return;}   /* moved before the hold: a swipe scrolls */
-  const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
-  for(let i=1;i<=n;i++){const sx=px+(d.lx-px)*i/n,sy=py+(d.ly-py)*i/n;if(pthBrush(sx/S-VX,sy/S+camR-OY,pth&&pth.tool==='lay')){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}});
-cvs.addEventListener('pointerup',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;
-  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||!pth)return;const x=d.lx/S-VX,y=d.ly/S+camR-OY;   /* a tap: one piece */
-    if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}
-  if(d.ch)saveWallet();});
-cvs.addEventListener('pointercancel',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;if(d.ch)saveWallet();});
+  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)<5)return;d.on=true;pthStroke(d,d.cx,d.cy);}
+  pthStroke(d,px,py);pthAutoScroll(d);});
+function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearInterval(d.auto);pthDrag=null;
+  if(!d.on&&pth){const [x,y]=pthAt(d.cx,d.cy);if(pthBrush(x,y,d.lay)){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}   /* a tap: one piece */
+  if(d.ch)saveWallet();}
+cvs.addEventListener('pointerup',pthUp);cvs.addEventListener('pointercancel',pthUp);
+/* hold a path in your own garden (about half a second, not moving) and you are straight in path mode */
+let pthHold=null;
+function pthHoldDown(e){if(pth||scene!=='garden'||visiting||!myId||!e.isPrimary)return;const [x,y]=pthAt(e.clientX,e.clientY);if(!pthOnCell(x,y)||peerAt(x,y))return;
+  const h=pthHold={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY};
+  h.tm=setTimeout(()=>{if(pthHold!==h||Math.hypot(h.lx-h.cx,h.ly-h.cy)>6||scene!=='garden')return;pthHold=null;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');pthStart();},520);}
+cvs.addEventListener('pointermove',e=>{const h=pthHold;if(!h||h.pid!==e.pointerId)return;h.lx=e.clientX;h.ly=e.clientY;if(Math.hypot(h.lx-h.cx,h.ly-h.cy)>6){clearTimeout(h.tm);pthHold=null;}});
+cvs.addEventListener('pointerup',e=>{const h=pthHold;if(h&&h.pid===e.pointerId){clearTimeout(h.tm);pthHold=null;}});
 {const add=document.getElementById('aArr');if(add){const b=document.createElement('button');b.className='btn dark';b.id='aPath';b.textContent='Paths';add.after(b);
   b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
   new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
@@ -20116,10 +20129,10 @@ function beginTravelTouch(e){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(pth)pthDown(e);   /* laying paths (10-paths.js): a tap or a hold-and-draw lays sand, a swipe still scrolls */
-  else if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
-  else if(bigDragDown(e)){travelTouch=null;return;}
-  else vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
+  if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
+  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
+  if(bigDragDown(e)){travelTouch=null;return;}
+  vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
@@ -26972,7 +26985,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797421042"></script>
+<script src="config.js?v=1797421489"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27140,7 +27153,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 12:37';
+  const BUILD = '16.12. 12:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28150,7 +28163,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 12:37';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 12:44';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

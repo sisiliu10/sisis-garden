@@ -1,8 +1,7 @@
 /* ================= paths you lay yourself (Sisi, 16 Dec 2026: "Wege im Garten verschieben, löschen und hinzufügen") =================
    The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
    visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
-   a bar with two stickers, Path and Erase. Tap to lay or lift a piece; hold a moment, then draw with your finger (a quick
-   swipe still scrolls). Paths are only ground: they never block anything, and never go into the pond. */
+   a bar with Undo and Done. A finger on grass draws path, a finger on path rubs it out (or hold a path in the garden). Paths are only ground: they never block anything, and never go into the pond. */
 const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
 const pthKey=(c,r)=>(c+100)*1000+r;
 function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
@@ -43,7 +42,7 @@ const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(1
 function pthStart(){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();pth={tool:'lay'};document.body.classList.add('pathing');pthPaint();}
 function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing');}
 function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthBar.textContent='';const row=document.createElement('div');row.className='pthT';
-  ['lay','erase'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
+  [].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
     const i=document.createElement('img');i.src=hudSticker(PTH_ART[k][1]);i.alt='';const t=document.createElement('b');t.textContent=PTH_ART[k][0];b.append(i,t);
     b.onclick=e=>{e.stopPropagation();pth.tool=k;buzz('tap');pthPaint();};row.appendChild(b);});
   {const u=document.createElement('button');u.type='button';u.className='acell'+(pthUndo.length?'':' off');u.setAttribute('aria-label','Undo');const ui=document.createElement('img');ui.src=hudSticker(PTH_ART.undo[1]);ui.alt='';
@@ -60,18 +59,32 @@ function pthBrush(x,y,on){const w=wallet(),L=Array.isArray(w.pa)?w.pa.slice():PT
     else if(S0.has(k)){S0.delete(k);ch=true;}}
   if(ch&&pthNew){pthNew=false;pthUndo.push(Array.isArray(w.pa)?w.pa.slice():null);if(pthUndo.length>30)pthUndo.shift();if(pth)pthPaint();}
   if(ch){w.pa=[...S0];drawBG();pthSig='';pthTick();}return ch;}
-function pthDown(e){if(!pth||!e.isPrimary)return false;pthNew=true;const d=pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false};
-  d.tm=setTimeout(()=>{if(pthDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6)return;d.on=true;travelTouch=null;browseY=null;scrollFling=null;buzzNow('tap');
-    const x=d.lx/S-VX,y=d.ly/S+camR-OY;if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.tick(.3);}catch(er){}}},PTH_HOLD);return true;}
+/* one gesture, no switching (Sisi, 16 Dec 2026: "so easy to understand wie möglich"): a finger that starts on grass lays
+   path, a finger that starts on path takes it away; a tap does one piece, a drag a whole stretch. Near the top or bottom
+   edge the view scrolls on its own while you draw. */
+const pthOnCell=(x,y)=>{const L=new Set(pthHere()),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1;for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++)if(L.has(pthKey(c,r)))return true;return false;};
+const pthAt=(cx,cy)=>[cx/S-VX,cy/S+camR-OY];
+function pthDown(e){if(!pth||!e.isPrimary)return false;pthNew=true;const [x,y]=pthAt(e.clientX,e.clientY);
+  pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false,lay:!pthOnCell(x,y),auto:null};pth.tool=pthDrag.lay?'lay':'erase';
+  try{cvs.setPointerCapture(e.pointerId);}catch(er){}return true;}
+function pthStroke(d,px,py){const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
+  for(let i=1;i<=n;i++){const [x,y]=pthAt(px+(d.lx-px)*i/n,py+(d.ly-py)*i/n);if(pthBrush(x,y,d.lay)){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}}
+function pthAutoScroll(d){clearInterval(d.auto);d.auto=null;const m=70,v=d.ly<m?-1:d.ly>innerHeight-m?1:0;if(!v)return;
+  d.auto=setInterval(()=>{if(pthDrag!==d){clearInterval(d.auto);return;}scrollSetY(scrollGetY()+v*3);const [x,y]=pthAt(d.lx,d.ly);if(pthBrush(x,y,d.lay))d.ch=true;},40);}
 cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
-  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);pthDrag=null;}return;}   /* moved before the hold: a swipe scrolls */
-  const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
-  for(let i=1;i<=n;i++){const sx=px+(d.lx-px)*i/n,sy=py+(d.ly-py)*i/n;if(pthBrush(sx/S-VX,sy/S+camR-OY,pth&&pth.tool==='lay')){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}});
-cvs.addEventListener('pointerup',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;
-  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||!pth)return;const x=d.lx/S-VX,y=d.ly/S+camR-OY;   /* a tap: one piece */
-    if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}
-  if(d.ch)saveWallet();});
-cvs.addEventListener('pointercancel',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;if(d.ch)saveWallet();});
+  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)<5)return;d.on=true;pthStroke(d,d.cx,d.cy);}
+  pthStroke(d,px,py);pthAutoScroll(d);});
+function pthUp(e){const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearInterval(d.auto);pthDrag=null;
+  if(!d.on&&pth){const [x,y]=pthAt(d.cx,d.cy);if(pthBrush(x,y,d.lay)){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}   /* a tap: one piece */
+  if(d.ch)saveWallet();}
+cvs.addEventListener('pointerup',pthUp);cvs.addEventListener('pointercancel',pthUp);
+/* hold a path in your own garden (about half a second, not moving) and you are straight in path mode */
+let pthHold=null;
+function pthHoldDown(e){if(pth||scene!=='garden'||visiting||!myId||!e.isPrimary)return;const [x,y]=pthAt(e.clientX,e.clientY);if(!pthOnCell(x,y)||peerAt(x,y))return;
+  const h=pthHold={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY};
+  h.tm=setTimeout(()=>{if(pthHold!==h||Math.hypot(h.lx-h.cx,h.ly-h.cy)>6||scene!=='garden')return;pthHold=null;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');pthStart();},520);}
+cvs.addEventListener('pointermove',e=>{const h=pthHold;if(!h||h.pid!==e.pointerId)return;h.lx=e.clientX;h.ly=e.clientY;if(Math.hypot(h.lx-h.cx,h.ly-h.cy)>6){clearTimeout(h.tm);pthHold=null;}});
+cvs.addEventListener('pointerup',e=>{const h=pthHold;if(h&&h.pid===e.pointerId){clearTimeout(h.tm);pthHold=null;}});
 {const add=document.getElementById('aArr');if(add){const b=document.createElement('button');b.className='btn dark';b.id='aPath';b.textContent='Paths';add.after(b);
   b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
   new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
