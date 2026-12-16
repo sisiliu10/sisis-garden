@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-grill.js",13604],["10-dogsheet.js",13732],["10-shiba.js",13734],["10-coins.js",13793],["10-potion.js",14643],["10-car.js",14915],["10-toys.js",15055],["10-zoo.js",15234],["10-whimsy.js",15663],["10-veg.js",16012],["10-gift.js",16897],["10-hearts.js",16959],["10-letter.js",16991],["10-travel.js",17144],["10-flora.js",17283],["10-lawn.js",17435],["10-alpaca.js",17582],["03-barn.js",17957],["10-folk.js",18171],["10-town.js",18212],["10-serve.js",18322],["10-burger.js",18599],["10-house.js",19694],["10-cave.js",20010],["10-arcade.js",20208],["10-crush.js",20429],["10-twofold.js",20633],["10-claw.js",20949],["10-booth.js",21134],["10-coop.js",21281],["10-egg.js",21722],["10-hive.js",21834],["11-sfx.js",22016],["12-compost-chat.js",22305],["12-safety.js",22467],["12-pinboard.js",22561],["12-records.js",22640],["12-polish.js",22684],["12-likes.js",22895],["12-levels.js",23018],["12-juice.js",23143],["12-portal.js",23338],["12-first.js",23427],["13-loop.js",23546]],"gl":3,"b":26831};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-grill.js",13604],["10-dogsheet.js",13732],["10-shiba.js",13734],["10-coins.js",13793],["10-potion.js",14643],["10-car.js",14915],["10-toys.js",15055],["10-zoo.js",15234],["10-whimsy.js",15663],["10-veg.js",16012],["10-gift.js",16897],["10-hearts.js",16959],["10-letter.js",16991],["10-travel.js",17144],["10-flora.js",17283],["10-lawn.js",17435],["10-alpaca.js",17582],["03-barn.js",17957],["10-folk.js",18171],["10-town.js",18212],["10-serve.js",18322],["10-burger.js",18599],["10-house.js",19694],["10-cave.js",20010],["10-arcade.js",20208],["10-crush.js",20429],["10-twofold.js",20633],["10-claw.js",20949],["10-booth.js",21134],["10-coop.js",21281],["10-egg.js",21722],["10-hive.js",21834],["11-sfx.js",22016],["12-compost-chat.js",22305],["12-safety.js",22467],["12-pinboard.js",22561],["12-records.js",22640],["12-polish.js",22684],["12-likes.js",22895],["12-levels.js",23018],["12-juice.js",23142],["12-portal.js",23337],["12-first.js",23426],["13-loop.js",23545]],"gl":3,"b":26830};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797415465',
+      release: 'garden@1797416121',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797415465'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797416121'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -25746,12 +25746,10 @@ const LV_STK={"scare":[[".........abbbba.........","........abccbbda........",".
 Object.assign(VEG_STK,LV_STK);   /* the chili is a crop, the rest only use the sticker code */
 const LV_GIFTS=[
   {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
-  {lv:3,k:'wave',n:'Wave',w:'Corn, and you can wave!'},
   {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},
   {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
   {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},
   {lv:7,k:'flies',n:'Fireflies',w:'Chili and fireflies!'},
-  {lv:8,k:'dance',n:'Dance',w:'You can dance!'},
   {lv:9,k:'bunny',n:'Bunny',w:'A bunny friend!'},
   {lv:10,k:'ggnome',n:'Gold gnome',w:'A gold gnome and a badge!'},
   {lv:10,k:'badge',n:'Badge'},
@@ -25811,7 +25809,8 @@ function lvPetItems(id,ox,oy,dir,lv,t,L,still){const now=performance.now();
 let lvGest=null;   // {k:1 wave, 2 dance, t0}
 const lvGestBox=(()=>{const b=document.createElement('div');b.id='lvG';b.hidden=true;document.body.appendChild(b);return b;})();
 function lvGestHide(){lvGestBox.hidden=true;}
-function lvMeTap(lx,ly){if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
+function lvMeTap(lx,ly){return false;   /* off (Sisi, 16 Dec 2026: "Wave" over yourself, "ganz raus"); waving stays on a friend's card */
+  if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
   lvGestBox.textContent='';[[1,'wave','Wave',3],[2,'dance','Dance',8]].forEach(([n,k,w,need])=>{if(lvMine()<need)return;
     const btn=document.createElement('button');btn.type='button';btn.className='lvgb';btn.setAttribute('aria-label',w);btn.append(vegSticker(k),pgEl('b','',w));
     btn.onclick=e=>{e.stopPropagation();lvGestHide();lvGestGo(n);};lvGestBox.appendChild(btn);});
@@ -26826,7 +26825,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797415465"></script>
+<script src="config.js?v=1797416121"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -26994,7 +26993,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 11:04';
+  const BUILD = '16.12. 11:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28003,7 +28002,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:15';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

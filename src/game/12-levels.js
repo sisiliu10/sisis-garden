@@ -8,12 +8,10 @@ const LV_STK={"scare":[[".........abbbba.........","........abccbbda........",".
 Object.assign(VEG_STK,LV_STK);   /* the chili is a crop, the rest only use the sticker code */
 const LV_GIFTS=[
   {lv:2,k:'scare',n:'Scarecrow',w:'Peas and a scarecrow!'},
-  {lv:3,k:'wave',n:'Wave',w:'Corn, and you can wave!'},
   {lv:4,k:'hive',n:'Beehive',w:'Aubergine and a beehive!'},
   {lv:5,k:'hedge',n:'Hedgehog',w:'Melon and a hedgehog friend!'},
   {lv:6,k:'sunhat',n:'Sun hat',w:'Sunflower and a sun hat!'},
   {lv:7,k:'flies',n:'Fireflies',w:'Chili and fireflies!'},
-  {lv:8,k:'dance',n:'Dance',w:'You can dance!'},
   {lv:9,k:'bunny',n:'Bunny',w:'A bunny friend!'},
   {lv:10,k:'ggnome',n:'Gold gnome',w:'A gold gnome and a badge!'},
   {lv:10,k:'badge',n:'Badge'},
@@ -73,7 +71,8 @@ function lvPetItems(id,ox,oy,dir,lv,t,L,still){const now=performance.now();
 let lvGest=null;   // {k:1 wave, 2 dance, t0}
 const lvGestBox=(()=>{const b=document.createElement('div');b.id='lvG';b.hidden=true;document.body.appendChild(b);return b;})();
 function lvGestHide(){lvGestBox.hidden=true;}
-function lvMeTap(lx,ly){if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
+function lvMeTap(lx,ly){return false;   /* off (Sisi, 16 Dec 2026: "Wave" over yourself, "ganz raus"); waving stays on a friend's card */
+  if(scene!=='garden'||lvMine()<3||Math.abs(lx-av.x)>8||ly<av.y-28||ly>av.y+3)return false;
   lvGestBox.textContent='';[[1,'wave','Wave',3],[2,'dance','Dance',8]].forEach(([n,k,w,need])=>{if(lvMine()<need)return;
     const btn=document.createElement('button');btn.type='button';btn.className='lvgb';btn.setAttribute('aria-label',w);btn.append(vegSticker(k),pgEl('b','',w));
     btn.onclick=e=>{e.stopPropagation();lvGestHide();lvGestGo(n);};lvGestBox.appendChild(btn);});
