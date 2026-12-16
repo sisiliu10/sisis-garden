@@ -184,6 +184,10 @@ function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.se
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
 function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
+/* short ticks at set times (ms), started now while the finger has just let go: an iPhone only ticks inside that moment,
+   so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
+function buzzAt(ts){buzzN++;if(navigator.vibrate){const p=[];let t=0;ts.forEach(x=>{p.push(Math.max(1,x-t),14);t=x+14;});p[0]=Math.max(1,p[0]);try{navigator.vibrate([0].concat(p));}catch(e){}return;}
+  ts.forEach(x=>setTimeout(()=>{try{buzzIOS(1);}catch(e){}},x));}
 let ptrDownNow=false;
 addEventListener('pointerdown',()=>{ptrDownNow=true;},true);
 addEventListener('pointerup',()=>{ptrDownNow=false;if(buzzWant){const k=buzzWant;buzzWant=null;buzzNow(k);}},true);

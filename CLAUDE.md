@@ -144,6 +144,7 @@ login: Supabase. Email: Resend.
   in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
   all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
   `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
+- Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): cabinet bottom right beside the photo booth, pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
   on load. Don't bring daily orders back without Sisi.

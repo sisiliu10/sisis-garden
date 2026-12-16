@@ -15,6 +15,7 @@ const WM_PLACES=[
   {k:'garden',n:'Garden',x:67,y:111,at:[77,86],go:()=>travelTo(lastOutdoor||'garden')}   /* back to the part of the garden you left (farm, meadow or home) */,
   {k:'island',n:'Idea Island',x:208,y:76,go:()=>goScene('island')},
   {k:'arcade',n:'Arcade',x:43+WM_AX,y:128+WM_AY,at:[43+WM_AX,108+WM_AY],go:()=>goScene('arcade')},   // in the south since 7 Dec 2026 (Sisi: spread the places evenly; it stood between forest and garden)
+  {k:'burger',n:'Burgermeister',x:210,y:88,at:[210,63],go:()=>openBurgermeister()},
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Puck',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
 ].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island'));   // portal build: Ida talks through the AI server, which needs an account
@@ -149,6 +150,16 @@ function wmFrame(){
     if(Math.floor(t*1.5)%3===0)R(WM_LAKE.x+2,WM_LAKE.y-1,2,1,'#e8f8ff');
     // the boat route, dashes walking towards the island
     if(!ISLE_OFF)for(let k=0;k<1;k+=.07){const p=(k+t*.08)%1,x=Math.round(186+(201-186)*p),y=Math.round(97+(70-97)*p-Math.sin(p*Math.PI)*6);if(Math.floor(p*14)%2===0)R(x,y,1,1,'#fffdf7');}
+    /* The burger kiosk on its own little pier east of the town. */
+    for(let i=0;i<5;i++)R(186+i*3,90-i*3,2,1,'#fffdf7');
+    ell(210,69,24,9,'#4796a8');ell(210,68,23,9,'#f2d16b');ell(210,67,22,8,'#84bc52');
+    R(191,71,22,3,'#8a5a36');for(let j=0;j<20;j+=3)R(191+j,71,2,2,'#dfa868');
+    for(const x of [190,227]){R(x,60,2,8,'#6b4430');disc(x+1,60,4,'#1f5a2e');disc(x,58,3,'#4f9e43');}
+    R(195,50,30,21,'#10241a');R(196,51,28,19,'#1f5a2e');
+    R(193,49,34,2,'#10241a');R(196,47,28,2,'#1f5a2e');R(201,45,18,2,'#10241a');
+    R(197,57,26,10,'#2a2430');R(196,66,28,1,'#f6ead2');
+    R(202,48,16,10,'#10241a');R(205,46,10,1,'#2a2430');R(204,47,12,2,'#f2a03a');R(203,49,14,2,'#f2d16b');
+    R(202,51,16,1,'#4f9e43');R(203,52,14,2,'#6b4430');R(204,54,12,2,'#f2a03a');
     // the boat at the jetty bobs
     const b=Math.round(Math.sin(t*2.2));R(185,100+b,7,2,'#7a4a2a');R(186,102+b,5,1,'#5a3420');R(188,94+b,1,6,'#5a3420');R(189,95+b,3,4,'#fffdf7');
     // the lighthouse and the island's palm
@@ -165,6 +176,10 @@ function wmFrame(){
     // night falls over the map as it does in the garden
     if(n>.02){X.globalAlpha=.55*n;R(0,0,WM_W,WM_H,'#0e1330');X.globalAlpha=1;}
     // the lights, drawn after the dark so they stay bright
+    for(const x of [197,200,218,221])R(x,52,2,4,'#ffd23f');
+    R(198,58,24,1,'#f2d16b');R(200,63,2,3,'#d9483b');R(203,62,2,4,'#ffd23f');
+    R(210,61,4,3,'#f7d3b5');R(210,60,4,1,'#fffdf7');R(209,64,6,2,'#fffdf7');
+    R(218,64,4,2,'#f2a03a');R(217,62+Math.round(Math.sin(3*t)),1,1,'#fffdf7');
     const k=Math.floor(t*6),blink=Math.floor(t*1.5)%2===0;
     X.save();X.translate(WM_AX,WM_AY);
     WM_BULBS.forEach(([x,y],i)=>R(x,y,1,1,(i+k)%3?'#5a3a48':'#ffd84a'));
@@ -188,7 +203,7 @@ function wmLayout(){
   wmStage.style.width=(WM_W*wmScale)+'px';wmStage.style.height=(WM_H*wmScale)+'px';
   wmCv.style.width=(WM_W*wmScale)+'px';wmCv.style.height=(WM_H*wmScale)+'px';
   wmStage.querySelectorAll('.wml').forEach(el=>{const p=WM_PLACES.find(q=>q.k===el.dataset.k);if(!p)return;
-    const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.above!==undefined?p.above*wmScale-h:p.y*wmScale-h/2)+'px';});}
+    const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(p.k==='burger'?Math.min(p.x*wmScale-w/2, WM_W*wmScale-w-4):p.x*wmScale-w/2)+'px';el.style.top=Math.round(p.above!==undefined?p.above*wmScale-h:p.y*wmScale-h/2)+'px';});}
 function wmPeople(k){try{if(k==='garden')return peopleAt(keyOf(visiting?visiting.id:myId)).length;if(k==='island')return peopleAt('isle').length;if(k==='arcade')return peopleAt('arc').length;if(k==='cafe')return livePeers().filter(p=>p.scene==='house'&&p.hr===5).length;}catch(e){}return 0;}
 function wmRender(){
   wmStage.querySelectorAll('.wml').forEach(n=>n.remove());
