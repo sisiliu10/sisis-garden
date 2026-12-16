@@ -1648,13 +1648,13 @@ def friend_letter(pw, chk, device):
         chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
         chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
         pg.evaluate("()=>window.__ltrWrite('uid-andre','p')"); pg.wait_for_timeout(500)
-        chk("a picture: the drawing pad and colours", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 12)
+        chk("a picture: the drawing pad, twelve pencils and a rubber", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 13)
         bx = pg.locator("#mailM .ltrpad").bounding_box()
         c.press(pg.locator("#mailM .ltrsw").nth(2)); pg.mouse.move(bx["x"] + 20, bx["y"] + 20); pg.mouse.down(); pg.mouse.move(bx["x"] + bx["width"] - 20, bx["y"] + 20, steps=4); pg.mouse.up()
         c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
-        p = (row or {}).get("l", [{}])[-1].get("p", "")
-        chk("the picture goes in her row: a red line across", len(p) == 576 and p.count("2") >= 18, str(row)[:200])
+        d = (row or {}).get("l", [{}])[-1].get("d", "")
+        chk("the pencil drawing goes in her row: one red stroke across", d[:1] == "2" and "." not in d and len(d) >= 1 + 4 * 4, str(row)[:200])
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there

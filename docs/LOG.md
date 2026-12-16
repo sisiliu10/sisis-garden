@@ -5,6 +5,18 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 12:36: Lama-Freude, Wege selbst legen, breiter Steg (live)
+- Mochi freut sich: hüpft, dreht sich einmal um, kleine Herzen dahinter (`alpJoy`); Freu-Auge ein kleines ^.
+- Wave/Dance beim Tippen auf dich: raus (auch aus der Level-Karte). Wilde Blumen im Rasen: aus (`LAWN_ON=false`).
+- Steg doppelt so breit, zwei Angelplätze (`FSPOTS`), jeder wirft zu seiner Seite aus.
+- Wege als 6-px-Felder in der Coins-Zeile (`pa`, `10-paths.js`): + Add -> Paths, Path/Erase/Undo/Done, Halten und Ziehen malt. Runde Kurven gebaut und auf Sisis Wunsch wieder aus (`PTH_ROUND=false`).
+
+## 16 Dec 2026, 12:10: Briefe mit Füller, Malen mit Buntstiften
+- Sisi: "beim Briefe schreiben auf Lamy", "beim Malen auf Faber-Castell", "das Malen bitte nicht im Pixel-Stil".
+- Briefe: Schreibschrift (Homemade Apple, `fonts/`) in königsblauer Tinte auf liniertem Papier, auch beim Lesen; Write-Kachel mit Füller.
+- Malen: Buntstift-Blatt statt 24x24-Pixel: 12 Stifte + Radierer + Undo, körnige Striche, gespeichert als Striche (`d`); alte Pixelbilder bleiben lesbar. Draw-Kachel: Stifte in grüner Dose.
+- Annahme: keine Markennamen oder Logos im Spiel, nur der Look. Tests: friend letter, --quick ALL PASS.
+
 ## 16 Dec 2026, 10:31: Lama-Bildschirm (live)
 - Kein Zoomen mehr im Spiel (Pinch/Doppeltipp), Sisi steckte im Lama-Bildschirm fest. Futter nur per Drag zu Mochi, Handy vibriert pro Bissen (`buzzAt`), neue Karotte.
 - Alle Kreise mint (`alpJarCol`), Sauber = Glitzersterne. Play wirft einen Ball (`alpPlayMode`, `alpThrow`): Mochi holt ihn, +1 Spaß; kein Reiten mehr über die Karte (Sisi).
