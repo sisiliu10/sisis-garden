@@ -78,6 +78,13 @@ function drawHouseLight(t,nt){
    if(live&&pts.size===2){f=clamp(dist()/d0,(baseK+zoomMin())/dpr()/S0,3*baseK/dpr()/S0);put(ax+'px '+ay+'px','scale('+f.toFixed(4)+')');}},true);
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)zoomEnd();};cvs.addEventListener('pointerup',up,true);cvs.addEventListener('pointercancel',up,true);
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();},{passive:false}));
+ /* the phone's own zoom stays off everywhere (Sisi, 16 Dec 2026: zoomed into the alpaca screen by accident and couldn't
+    get out): no double-tap zoom (CSS touch-action), no two-finger zoom, and if Safari zoomed in anyway it springs back
+    as soon as the fingers let go (the viewport is set again) */
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+ if(window.visualViewport){const vm=document.querySelector('meta[name=viewport]'),vc=vm&&vm.content;let vt=0;
+   const back=()=>{if(!vm||visualViewport.scale<=1.01)return;vm.content=vc+', minimum-scale=1';setTimeout(()=>{vm.content=vc;},60);};
+   visualViewport.addEventListener('resize',()=>{clearTimeout(vt);vt=setTimeout(back,500);});}
  window.__zoom=n=>{if(n!==undefined)setZoom(n);return {n:zoomN,S,W,camX:camXr,busy:zoomBusy};};
  window.__pinch=(k)=>{d0=100;f=k;S0=S;live=true;zoomBusy=true;[ax,ay]=zoomAt();zoomEnd();return window.__zoom();};}
 

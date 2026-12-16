@@ -2276,3 +2276,5 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 @keyframes wishBob{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){#bIdeas img{animation:none}}
 #grillM .stillsub{display:none}
+/* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
+html,body{touch-action:manipulation}
