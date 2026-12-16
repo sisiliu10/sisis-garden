@@ -731,11 +731,16 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
-  bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)}};
+  bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
+  /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
+     its foot covers the second line once that one is up (BIG_FOOT.line) */
+  line:{a:()=>[CLN.x0,CLN.rows[0]],s:(x,y)=>{const dx=x-CLN.x0,dy=y-CLN.rows[0];CLN.x0+=dx;CLN.x1+=dx;CLN.bx+=dx;CLN.rows[0]+=dy;CLN.rows[1]+=dy;CLN.by+=dy;},
+    hit:(x,y)=>onLine(x,y)}};
 const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
 /* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
 const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
 Object.keys(BIG_FIX).forEach(k=>{BIG_FOOT[k]=BIG_FIX[k].f;});
+Object.defineProperty(BIG_FOOT,'line',{get:()=>[-4,lineRows()>1?-40:-27,94,2]});   /* the washing line: its second line only once it is up */
 function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;BIG_IDS.forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
 let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy,moved,land,lk} */
 function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;

@@ -3059,6 +3059,16 @@ def fixed_drag(pw, chk, device):
         a2 = pg.evaluate("()=>window.__big.anchor('ws')")
         chk("and its seats moved with it", a2 == [a[0] + at[0], a[1] + at[1]], "%s %s" % (a, a2))
         chk("nothing stands on the hedge", not pg.evaluate("()=>window.__big.free('ws',0,20)"))
+        # Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"
+        chk("the washing line may stay where it is", pg.evaluate("()=>window.__big.free('line',0,0)"))
+        a = pg.evaluate("()=>window.__big.anchor('line')")
+        pg.evaluate("([x,y])=>window.__avAt(x+40,y+30)", a); pg.wait_for_timeout(1200)
+        x, y = pg.evaluate("()=>window.__big.screen('line')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 16 * k, y + 24 * k, steps=8); pg.mouse.up(); pg.wait_for_timeout(400)
+        at = pg.evaluate("()=>window.__big.at('line')")
+        chk("held, the washing line moves", at != [0, 0], str(at))
+        chk("line and basket moved together", pg.evaluate("()=>window.__big.anchor('line')") == [a[0] + at[0], a[1] + at[1]])
     finally:
         c.close()
 

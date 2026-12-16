@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10286],["09-cuelume.js",10375],["09-sound.js",12427],["10-play.js",12675],["10-fish.js",13200],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14522],["10-potion.js",14615],["10-car.js",14887],["10-toys.js",15027],["10-zoo.js",15206],["10-whimsy.js",15635],["10-veg.js",15984],["10-gift.js",16895],["10-hearts.js",16957],["10-letter.js",17023],["10-travel.js",17218],["10-flora.js",17365],["10-lawn.js",17517],["10-alpaca.js",17665],["03-barn.js",18040],["10-folk.js",18254],["10-town.js",18295],["10-serve.js",18405],["10-burger.js",18690],["10-house.js",20189],["10-cave.js",20505],["10-arcade.js",20703],["10-crush.js",20924],["10-twofold.js",21128],["10-claw.js",21444],["10-booth.js",21629],["10-coop.js",21776],["10-egg.js",22217],["10-hive.js",22329],["11-sfx.js",22511],["12-compost-chat.js",22800],["12-safety.js",22962],["12-pinboard.js",23056],["12-records.js",23135],["12-polish.js",23179],["12-likes.js",23391],["12-levels.js",23514],["12-juice.js",23638],["12-portal.js",23833],["12-first.js",23922],["13-loop.js",24041]],"gl":3,"b":27344};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10286],["09-cuelume.js",10375],["09-sound.js",12427],["10-play.js",12675],["10-fish.js",13200],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14527],["10-potion.js",14620],["10-car.js",14892],["10-toys.js",15032],["10-zoo.js",15211],["10-whimsy.js",15640],["10-veg.js",15989],["10-gift.js",16900],["10-hearts.js",16962],["10-letter.js",17028],["10-travel.js",17223],["10-flora.js",17370],["10-lawn.js",17522],["10-alpaca.js",17670],["03-barn.js",18045],["10-folk.js",18259],["10-town.js",18300],["10-serve.js",18410],["10-burger.js",18695],["10-house.js",20194],["10-cave.js",20510],["10-arcade.js",20708],["10-crush.js",20929],["10-twofold.js",21133],["10-claw.js",21449],["10-booth.js",21634],["10-coop.js",21781],["10-egg.js",22222],["10-hive.js",22334],["11-sfx.js",22516],["12-compost-chat.js",22805],["12-safety.js",22967],["12-pinboard.js",23061],["12-records.js",23140],["12-polish.js",23184],["12-likes.js",23396],["12-levels.js",23519],["12-juice.js",23643],["12-portal.js",23838],["12-first.js",23927],["13-loop.js",24046]],"gl":3,"b":27349};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797463526',
+      release: 'garden@1797464139',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797463526'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797464139'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17141,11 +17141,16 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
-  bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)}};
+  bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
+  /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
+     its foot covers the second line once that one is up (BIG_FOOT.line) */
+  line:{a:()=>[CLN.x0,CLN.rows[0]],s:(x,y)=>{const dx=x-CLN.x0,dy=y-CLN.rows[0];CLN.x0+=dx;CLN.x1+=dx;CLN.bx+=dx;CLN.rows[0]+=dy;CLN.rows[1]+=dy;CLN.by+=dy;},
+    hit:(x,y)=>onLine(x,y)}};
 const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
 /* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
 const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
 Object.keys(BIG_FIX).forEach(k=>{BIG_FOOT[k]=BIG_FIX[k].f;});
+Object.defineProperty(BIG_FOOT,'line',{get:()=>[-4,lineRows()>1?-40:-27,94,2]});   /* the washing line: its second line only once it is up */
 function cleanBg(o){const r={};if(!o||typeof o!=='object')return r;BIG_IDS.forEach(k=>{const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-400,400)),Math.round(clamp(+p[1],-900,900))];});return r;}
 let bigBase=null,bigDrag=null,bigOver=null;   /* bigDrag: {pid,cx,cy,id,o0,dx,dy,moved,land,lk} */
 function bigAnchor(id){switch(id){case 'tramp':return DECO_AT.tramp;case 'car':return DECO_AT.car;case 'arch':return DECO_AT.arch;case 'gun':return GUN_AT;
@@ -27339,7 +27344,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797463526"></script>
+<script src="config.js?v=1797464139"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27507,7 +27512,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '17.12. 00:25';
+  const BUILD = '17.12. 00:35';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28517,7 +28522,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 00:25';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 00:35';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

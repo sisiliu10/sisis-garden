@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 00:45: Wäscheleine verschiebbar (Branch, wartet auf Sisi)
+- Sisi: "Wäsche Leine soll auch verschiebbar sein". Neuer Eintrag `line` in `BIG_FIX` (10-coins.js): halten, dann ziehen; beide Leinen und der Korb wandern zusammen, Versatz in `bg.line`. Fußabdruck deckt die zweite Leine nur, wenn sie hängt. Nicht auf Hecke/Steg-Weg. Journey "fixed drag" prüft es.
+
 ## 17 Dec 2026, 00:35: Bäume zurück (live, Sisi: "Bäume zurück")
 - Die runden Bäume und Büsche um die Farm sind wieder da (`FARM_TREES='round'`). Der Tannenrand rechts bleibt weg, bis Sisi ihn zurückwill.
 
