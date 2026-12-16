@@ -9,6 +9,7 @@
    version keeps it in the browser. The push mower is gone. */
 const LAWN_AWAY=.25;                                     // shorter breaks (under 6 hours) don't count as time away
 const LAWN_MAX=8;
+const LAWN_ON=false;   /* OFF (Sisi, 16 Dec 2026: "Random Blumen ... nicht mehr haben"): nothing comes up, old patches are hidden; code and rows stay */
 const LW_KINDS=['grass','thistle','dandelion'];
 const lwLevel=a=>a>=2?3:a>=1?2:1;                       // how tall a patch is after a days
 
@@ -22,7 +23,7 @@ const lwPack=m=>({g:Math.round(m.g*100)/100,s:Math.round(m.s),w:m.w.map(p=>[p[0]
 let lwMe=null,lwGrew=false,lwHost=null,lwHostId='',lwHostAt=0,lwSaveT=0,lwSeenAt=0;
 const lwKey=()=>'garden-lawn-'+(myId||'me');
 // how many come up after dd days away
-function lwNew(dd,r){return dd<.5?0:dd<1?2:dd<2?4:6+Math.floor(r()*3);}
+function lwNew(dd,r){return !LAWN_ON?0:dd<.5?0:dd<1?2:dd<2?4:6+Math.floor(r()*3);}
 // time away: the patches there grow older, new ones come up in free spots of the lawn
 function lwGrow(m,now){const dd=(now-m.s)/864e5,from=m.s;m.s=now;if(dd<LAWN_AWAY)return false;
   m.g+=dd;m.w.forEach(p=>{p[3]+=dd;});
@@ -109,14 +110,14 @@ function lwDraw1(p,t){const [x,y,k,a]=p,lv=lwLevel(a),H=LW_H[lv],W=lv===1?11:lv=
     else if(lv<3){R(hx-1,hy-1,3,3,'#f2c94c');R(hx,hy-2,1,5,'#f2c94c');R(hx-2,hy,5,1,'#f2c94c');R(hx,hy,1,1,'#fff3b0');R(hx-1,hy-1,1,1,'#ffe27a');}   // a dandelion
     else{X.globalAlpha=.9;R(hx-1,hy-3,3,1,'#ffffff');R(hx-2,hy-2,5,3,'#ffffff');R(hx-1,hy+1,3,1,'#ffffff');X.globalAlpha=1;R(hx,hy-1,1,1,'#c9d4e0');R(hx-2,hy,1,1,'#e6ecef');R(hx+2,hy-2,1,1,'#e6ecef');}}   // ...turned to a puffball
 }
-function lawnItems(t){if(scene!=='garden')return [];const m=lwHere();if(!m)return [];return m.w.map(p=>({y:p[1],d:()=>lwDraw1(p,t)}));}
+function lawnItems(t){if(!LAWN_ON||scene!=='garden')return [];const m=lwHere();if(!m)return [];return m.w.map(p=>({y:p[1],d:()=>lwDraw1(p,t)}));}
 // the old lawn layer and the grass in front of feet are gone with the mower
 function drawLawn(){}
 function lawnFront(){}
 function lawnUpdate(){}
 
 /* ---- pulling one ---- */
-const lwAt=(x,y)=>{const m=lwHere();if(!m)return -1;let best=-1,bd=1e9;
+const lwAt=(x,y)=>{const m=lwHere();if(!m||!LAWN_ON)return -1;let best=-1,bd=1e9;
   m.w.forEach((p,i)=>{const d=Math.hypot(p[0]-x,(p[1]-8)-y);if(Math.abs(x-p[0])<12&&y>p[1]-24&&y<p[1]+5&&d<bd){bd=d;best=i;}});return best;};
 function lawnTap(x,y){
   if(scene!=='garden')return false;const i=lwAt(x,y);if(i<0)return false;const m=lwHere(),p=m.w[i];
