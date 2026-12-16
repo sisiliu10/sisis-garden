@@ -254,13 +254,11 @@ function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
 let CF_INK='#4a3830';const CF_BACK='#2f2522';
-/* the café's colours (Sisi, 16 Dec 2026: "more clean", "farblich schöner"): one small set of calm colours per look, the
-   big areas (walls, wainscot, floor, rug, chairs, stools, counter) take them from here; window.__cfTh picks one */
+/* the café's colours (Sisi, 16 Dec 2026: "more clean", "farblich schöner"): one small set of calm colours (she picked cream
+   and mint over strawberry milk and sage); the big areas (walls, wainscot, floor, rug, chairs, stools, counter) take them from here */
 const CF_THEMES={
-  A:{ink:'#4a3830',wall:'#f8edd3',wain:'#a8e0da',wainHi:'#fffdf7',trim:'#c69f72',floor:'#dab78c',seam:'#caa476',bar:'#d9c4a3',rug:['#f6ead2','#f4a7b9','#fde4d0','#a8e0da'],chair:['#a8e0da','#eef3f2'],stool:['#f4a7b9','#eba3bb','#fde4d0'],front:'#f6ead2',panel:'#fffdf7',kick:'#eba3bb'},
-  B:{ink:'#b97a8c',wall:'#fffdf7',wain:'#f4a7b9',wainHi:'#fde4d0',trim:'#eba3bb',floor:'#f6ead2',seam:'#e9dcc0',bar:'#fde4d0',rug:['#fffdf7','#a8e0da','#fffdf7','#f4a7b9'],chair:['#a8e0da','#eef3f2'],stool:['#a8e0da','#8fd0c8','#eef3f2'],front:'#fffdf7',panel:'#fde4d0',kick:'#a8e0da'},
-  C:{ink:'#6b4430',wall:'#f6ead2',wain:'#b8e0a8',wainHi:'#f6ead2',trim:'#c69f72',floor:'#dab78c',seam:'#caa476',bar:'#e9dcc0',rug:['#f6ead2','#b8e0a8','#f6ead2','#e9b9a9'],chair:['#b8e0a8','#f6ead2'],stool:['#e9b9a9','#cf9670','#f6ead2'],front:'#f6ead2',panel:'#fffdf7',kick:'#82b05a'}};
-function cfTh(){return CF_THEMES[window.__cfTh]||CF_THEMES.A;}   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
+  A:{ink:'#4a3830',wall:'#f8edd3',wain:'#a8e0da',wainHi:'#fffdf7',trim:'#c69f72',floor:'#dab78c',seam:'#caa476',bar:'#d9c4a3',rug:['#f6ead2','#f4a7b9','#fde4d0','#a8e0da'],chair:['#a8e0da','#eef3f2'],stool:['#f4a7b9','#eba3bb','#fde4d0'],front:'#f6ead2',panel:'#fffdf7',kick:'#eba3bb'}};
+function cfTh(){return CF_THEMES.A;}   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
 // the lawn around the house: the garden's own greens, tufts and tiny flowers, as one repeating tile
 let cfLawnTile=null;
 function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),r=rng(77),L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];

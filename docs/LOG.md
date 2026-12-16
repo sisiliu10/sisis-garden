@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026 10:05, café cleaner (cream and mint)
+- Sisi rejected the finer-pixel redraw ("ändert wieder den Stil"); cf5 code stays, off (`cfFine()`).
+- Built and live: calmer café in the same pixel style, colours from `CF_THEMES.A`: plain walls and mint band, quieter floor, simpler rug, light menu board, side-wall windows gone, plain counter front. She picked A over strawberry milk and sage.
+- Tests: cafe top, serve ALL PASS; cafe: only the 2 known Ida-chat checks fail (also on main).
+
 ## 15 Dec 2026, 18:20: Arcade: buntes Neon-PLAY auf Titelhöhe (live)
 - Sisi: Titel oben auf derselben Höhe; "nicht 2x Play, das bunte Play behalten an richtiger Stelle". Das Neon-PLAY hängt jetzt auf der Höhe von "Sisi's Garden" an der Wand über der Halle (`arPlayY`), am Computer oben an der Wand wie vorher. Kein Lüftungsgitter dahinter.
 
