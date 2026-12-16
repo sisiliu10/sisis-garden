@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 10:25: Arcade: Honey Maze (live)
+- Sisi wollte das Gucci-Bee-Spiel; stattdessen ein eigenes Bienen-Labyrinth (`10-hive.js`, key 'hive'): Pollen sammeln, Blumen = Nektar (Wespen benommen, zurück ins Nest), 3 Herzen, nächster Garten. Wischen/Tippen/Pfeile. Eigener Honig-Automat unten rechts neben der Fotobox. Sisi: "Ja, live". Journey "honey maze".
+
 ## 16 Dec 2026 10:05, café cleaner (cream and mint)
 - Sisi rejected the finer-pixel redraw ("ändert wieder den Stil"); cf5 code stays, off (`cfFine()`).
 - Built and live: calmer café in the same pixel style, colours from `CF_THEMES.A`: plain walls and mint band, quieter floor, simpler rug, light menu board, side-wall windows gone, plain counter front. She picked A over strawberry milk and sage.

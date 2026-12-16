@@ -2282,3 +2282,6 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #grlM>.mx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none;margin:0}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
 html,body{touch-action:manipulation}
+/* Play: the ball in the tray and in flight (Sisi, 16 Dec 2026) */
+.alpitem .alpball{display:block;width:52px;height:52px;image-rendering:pixelated}
+.alpthrown{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:3}
