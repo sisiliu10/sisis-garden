@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 00:35: Bäume zurück (live, Sisi: "Bäume zurück")
+- Die runden Bäume und Büsche um die Farm sind wieder da (`FARM_TREES='round'`). Der Tannenrand rechts bleibt weg, bis Sisi ihn zurückwill.
+
 ## 16 Dec 2026, 23:20: Beete: gewählte Plots sichtbar, mehrere per Wischen (live)
 - Sisi (Screenshot der Samenkarte): "Wenn man ein Plot auswählt ist es unklar … besser man kann auch über mehrere Plots swipe oder man tippt auf eins. Either way klarer visuell, dass man was ausgewählt hat."
 - Tippen markiert den Plot, seitlich Wischen ab einem leeren Plot markiert alle leeren Plots unter dem Finger (danach in jede Richtung; zuerst hoch/runter scrollt wie bisher, auch kein Seitenwechsel zu Café/Arcade, wenn der Wisch auf einem leeren Plot beginnt). Markierung: vier gelbe Ecken mit Tinte, atmen leicht, Tick + Haptik pro Plot.
