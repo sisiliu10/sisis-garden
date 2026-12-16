@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 23:00: Burgermeister: Ticket lesen statt Hüpfer antippen (live)
+- Sisi fragte, was man am Burgermeister verbessern würde, und sagte "Yes" zu Punkt 1 und 2: es gab keinen Skill (Zahlen auf den Tabletts, die nächste Zutat hüpft, Tasten 1-9 bauten jeden Burger perfekt) und alle Burger begannen mit Salat, Gurke, Patty.
+- Hilfe nur zum Aufwärmen: Zahlen, Hüpfer und "Drag 2 · Patty" nur auf den ersten 3 Bestellungen (wer schon einen Rekord hat: nur auf der ersten), dann "On your own!". Danach Hinweiszeile nur für Wünsche oder "−1s"; Ziehen nimmt jede Zutat, über die man fährt (nochmal = gleiche Zutat doppelt), und stoppt beim ersten Fehler. Tasten 1-9 wählen Tabletts, nicht Rezeptschritte. Combo-Fenster ohne Hilfe +450 ms.
+- Sechs Burger mit eigener Reihenfolge (Hamburger, Cheeseburger, Meisterburger, Double Cheese, Bacon Melt, Green Burger), 16 Menüs; Wünsche nach der Aufwärmphase (45 %): No pickles!, No onions!, Extra cheese!, Extra bacon!, Double patty!
+- Rekord neu gezählt (`sprint-best2`), weil das Spiel schwerer ist; der alte bleibt gespeichert. Tabletts: "Cheesy", "Loaded", "Berry" (vorher am Computer abgeschnitten).
+- Neue Journey "burgermeister" (D/P), in `TOUCHES`. --quick ALL PASS.
+- Annahme: Sisis "Yes" hebt NO NEW PLACES für diese Änderung am Nebenort auf. Offen (aus meiner Liste, nicht gebaut): Gäste gehen nicht weg, keine Münzen für den Garten, der Name einer echten Kette.
+
 ## 16 Dec 2026, 22:40: Dates zwischen Freunden (live)
 - Sisi: "Add a dating component", gewählt: Dates zwischen Freunden (keine Fremden, kein Matching, nicht auf CrazyGames). Sticker "Date" beim Antippen eines Freundes, "♥ Ask on a date" im Freundebuch (online). Einladung über die Lobby (`g:<garten>:date`), Karte "X asks you on a date at Café Puck." Yes!/Not now. Beide setzen sich an den Kerzentisch (Plätze 7/8), Herzen steigen; nach 60 s Herzregen, Ida sagt etwas Nettes, +3 Herzpunkte einmal am Tag pro Freund (`dt` im hearts-Row). Code in `10-hearts.js`, Journey "date". Sisi: "Live".
 

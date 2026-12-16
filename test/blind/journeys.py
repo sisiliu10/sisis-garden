@@ -1024,6 +1024,40 @@ def honey_maze(pw, chk, device):
         c.close()
 
 
+# --- Burgermeister: numbers help on the first orders, then you read the ticket ----------
+def burgermeister(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    st = lambda: pg.evaluate("""()=>{const r=document.querySelector('#bmGame div').shadowRoot;return {steps:[...r.querySelectorAll('#steps .item')].map(x=>x.getAttribute('aria-label')),
+      ranks:r.querySelectorAll('#trays .rank').length,hop:r.querySelectorAll('#trays .assist').length,hint:r.querySelector('#hint').textContent,
+      done:r.querySelectorAll('#steps .item.done').length,pts:Number(r.querySelector('#points').textContent)}}""")
+    def serve():
+        s0 = st()
+        for name in s0["steps"]:
+            c.press(pg.locator('#bmGame #trays button.food[aria-label="' + name + '"]')); pg.wait_for_timeout(60)
+        pg.wait_for_timeout(700)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        c.menu(); c.press(pg.locator(".wml", has_text="Burgermeister"))
+        chk("Map -> Burgermeister opens the kiosk", wait_text_fn(pg, lambda: pg.locator("#bmGame #trays button.food").count() > 0 and pg.locator("#bmGame").is_visible(), 6000))
+        s = st()
+        chk("the first order shows step numbers and the next tray hops", s["ranks"] > 0 and s["hop"] == 1, str(s))
+        for _ in range(3): serve()
+        s = st()
+        chk("after the warm-up the trays have no numbers and nothing hops", s["ranks"] == 0 and s["hop"] == 0, str(s))
+        chk("the hint never names the next ingredient", not s["hint"].startswith("Drag"), s["hint"])
+        p0 = s["pts"]; serve()
+        chk("reading the ticket and tapping in order serves the guest", st()["pts"] > p0, str(st()))
+        s = st()
+        if not c.mobile:
+            wrong = [n for n in pg.locator("#bmGame #trays button.food").evaluate_all("bs=>bs.map(b=>b.getAttribute('aria-label'))")[:9]]
+            i = next(k for k, n in enumerate(wrong) if n != s["steps"][0])
+            pg.keyboard.press(str(i + 1)); pg.wait_for_timeout(300)
+            chk("number keys pick trays: a wrong tray costs a second", st()["hint"] == "−1s" and st()["done"] == 0, str(st()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    finally:
+        c.close()
+
+
 # --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1788,6 +1822,8 @@ JOURNEYS = [
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
     ("P arcade hall", arcade_hall, PHONE),
+    ("D burgermeister", burgermeister, DESKTOP),
+    ("P burgermeister", burgermeister, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),

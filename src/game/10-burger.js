@@ -691,8 +691,8 @@ function openBurgermeister(){
   }
   // Three options per row, with short labels on the buttons and full names on orders.
   const groups={
-    fries:[['Fries','Fries'],['Cheese Fries','Cheese Fries'],['Bacon Fries','Bacon & Onion Fries']],
-    shake:[['Vanilla','Vanilla Shake'],['Strawberry','Strawberry Shake'],['Crumble','Vanilla Cookie Crumble Shake']],
+    fries:[['Fries','Fries'],['Cheesy','Cheese Fries'],['Loaded','Bacon & Onion Fries']],
+    shake:[['Vanilla','Vanilla Shake'],['Berry','Strawberry Shake'],['Crumble','Vanilla Cookie Crumble Shake']],
     cookie:[['Blueberry','Blueberry Cheesecake Cookie'],['Choco Chip','Double Chocolate Peanut Chip Cookie'],['Walnut','Chocolate Chip Walnut Cookie']]
   }
   const extras=Object.fromEntries(Object.entries(groups).flatMap(([group,items])=>
@@ -806,20 +806,35 @@ function openBurgermeister(){
   const ingredients={salad:'Salad',pickle:'Pickles',patty:'Patty',cheese:'Cheese',onion:'Onions',bacon:'Bacon'}
   const labels={...ingredients,...Object.fromEntries(Object.entries(extras).map(([id,f])=>[id,f.short]))}
   // Stack from the bottom. Salad includes tomato and red onion, sauces are automatic.
+  /* Each burger stacks in its own order, so the ticket has to be read (Sisi, 16 Dec 2026). */
   const burgers={
-    Hamburger:['salad','pickle','patty'],
-    Cheeseburger:['salad','pickle','patty','cheese'],
-    Meisterburger:['salad','pickle','patty','onion','bacon']
+    Hamburger:['patty','pickle','onion'],
+    Cheeseburger:['salad','patty','cheese','pickle'],
+    Meisterburger:['salad','patty','cheese','bacon','onion'],
+    'Double Cheese':['patty','cheese','patty','cheese'],
+    'Bacon Melt':['patty','bacon','cheese','pickle'],
+    'Green Burger':['salad','cheese','onion','salad']
   }
+  /* Guest wishes change a burger's stack. Each one applies only where it changes something. */
+  const bmWishes=[
+    ['No pickles!',l=>l.includes('pickle')?l.filter(k=>k!=='pickle'):null],
+    ['No onions!',l=>l.includes('onion')?l.filter(k=>k!=='onion'):null],
+    ['Extra cheese!',l=>{const i=l.lastIndexOf('cheese');return i<0?null:[...l.slice(0,i+1),'cheese',...l.slice(i+1)]}],
+    ['Extra bacon!',l=>{const i=l.indexOf('bacon');return i<0?null:[...l.slice(0,i+1),'bacon',...l.slice(i+1)]}],
+    ['Double patty!',l=>{const i=l.indexOf('patty');return i<0||l.filter(k=>k==='patty').length>1?null:[...l.slice(0,i+1),'patty',...l.slice(i+1)]}]
+  ]
   const menu=[
-    ['Cheeseburger','fries'],['','cookie','shake'],['Meisterburger'],['','fries'],
-    ['Hamburger','shake'],['','cookie'],['','shake'],['Hamburger'],['Cheeseburger'],
-    ['Meisterburger','cookie'],['','fries','shake'],['Hamburger','fries']
+    ['Cheeseburger','fries'],['','cookie','shake'],['Hamburger'],['','fries'],
+    ['Meisterburger','shake'],['','cookie'],['Double Cheese'],['Bacon Melt','fries'],['Green Burger'],
+    ['Meisterburger','cookie'],['','fries','shake'],['Hamburger','fries'],['Double Cheese','shake'],
+    ['Bacon Melt'],['Green Burger','cookie'],['Cheeseburger']
   ]
   const pick=(arr)=>arr[Math.floor(Math.random()*arr.length)]
   // The shift owns the clock and combo. Each guest keeps their own tray.
   class Shift {
-    constructor(){
+    constructor(help=3){
+      /* The first orders show numbers and the hopping tray. After that you read the ticket. */
+      this.help=help
       this.remaining=60000
       this.started=false
       this.count=this.score=this.longest=this.issued=0
@@ -835,7 +850,11 @@ function openBurgermeister(){
       const pool=menu.map((_,i)=>i).filter(i=>!this.line.some(t=>t.recipe===i))
       const recipe=[0,1,2][n]??pick(pool)
       const [burger,...categories]=menu[recipe]
-      const layers=burgers[burger]||[]
+      let layers=burgers[burger]||[],wish=''
+      if(burger&&n>=this.help&&Math.random()<.45){
+        const ok=bmWishes.map(([w,f])=>[w,f(layers)]).filter(([,l])=>l)
+        if(ok.length)[wish,layers]=pick(ok)
+      }
       const items=categories.map(group=>{
         const last=this.variants[group]
         const i=last<0?({fries:0,cookie:2,shake:1})[group]:(last+1+Math.floor(Math.random()*2))%3
@@ -846,7 +865,7 @@ function openBurgermeister(){
       const title=burger?burger+(items.length?' + '+({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]:'')
         :items.length===1?({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]
         :categories[0]==='cookie'?'Cookie + Shake':'Fries + Shake'
-      return {guest,recipe,slot:n,patience:15000,order:[...layers,...items],layers:layers.length,buttons,title,progress:0,out:false}
+      return {guest,recipe,slot:n,patience:15000,order:[...layers,...items],layers:layers.length,buttons,title,wish,assist:n<this.help,progress:0,out:false}
     }
     get active(){return this.line[0]}
     get guest(){return this.active.guest}
@@ -856,6 +875,7 @@ function openBurgermeister(){
     get layers(){return this.active.layers}
     get out(){return this.active.out}
     get want(){return this.order[this.progress]}
+    get assist(){return this.active.assist}
     get multiplier(){return Math.min(4,1+Math.floor(this.streak/4))}
     get rush(){return this.remaining<=10000&&this.remaining>0}
     name(k){return extras[k]?.name||ingredients[k]}
@@ -897,7 +917,7 @@ function openBurgermeister(){
         this.count++
       }
       // Reading a new ticket needs more time than finding the next topping.
-      this.window=1800-(this.multiplier-1)*150+(this.out?1350:0)
+      this.window=1800-(this.multiplier-1)*150+(this.out?1350:0)+(this.assist?0:450)
       this.left=this.window
       this.tip=this.out&&this.active.patience>0?10:0
       const gain=(10*this.multiplier+(this.out?20:0)+this.tip)*(this.rush?2:1)
@@ -1075,7 +1095,7 @@ function openBurgermeister(){
   const save=(key,v)=>{try {localStorage.setItem('garden-burger-'+(myId||'me')+'-'+key,String(v))}catch{}}
   const get=key=>{try{return localStorage.getItem('garden-burger-'+(myId||'me')+'-'+key)}catch{return null}}
   const modal=$('#modal'),trays=$('#trays')
-  let state='opening',game,best=Number(get('sprint-best'))||0
+  let state='opening',game,best=Number(get('sprint-best2'))||0
   let frameId, last=0,elapsed=0,wait=0,warning=0,screen='',z=0
   const animate=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
   function init(){
@@ -1144,6 +1164,8 @@ function openBurgermeister(){
     const pic=sides.has(key)?game.image(key):picture(key)
     if(sides.has(key))pic.className='extra'
     d.ghost.insertBefore(pic,d.note)
+    d.last=b
+    if(!game.assist){d.note.textContent='';$('#hint').textContent='Drop on tray';srvSnd('ding',d.keys.length-1);return}
     const next=d.b.dataset.key===game.want?game.order[game.progress+d.keys.length]:game.want
     for(const item of d.cells)item.b.classList.toggle('assist',item.b.dataset.key===next)
     d.note.textContent=next?'Next: '+labels[next]:'Drop on tray'
@@ -1179,10 +1201,13 @@ function openBurgermeister(){
     }
     d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'
     $('#board').classList.toggle('over',overTray(e))
+    const under=d.cells.find(({r})=>e.clientX>r.left+6&&e.clientX<r.right-6&&e.clientY>r.top+5&&e.clientY<r.bottom-5)
+    if(!under){d.last=null;return}
+    if(under.b===d.last||d.keys.length>=9)return
+    if(!game.assist){pickup(d,under.b);return}
     const next=game.order[game.progress+d.keys.length]
     if(d.b.dataset.key!==game.want||!next)return
-    const hit=d.cells.find(({b,r})=>b.dataset.key===next&&e.clientX>r.left+6&&e.clientX<r.right-6&&e.clientY>r.top+5&&e.clientY<r.bottom-5)
-    if(hit)pickup(d,hit.b)
+    if(under.b.dataset.key===next)pickup(d,under.b)
   })
   trays.addEventListener('pointerup',e=>{
     const d=drag
@@ -1191,7 +1216,7 @@ function openBurgermeister(){
     if(!d.moved)return
     d.b.skipClick=true
     setTimeout(()=>{d.b.skipClick=false},400)
-    if(overTray(e))for(const b of d.keys)place(b.dataset.key)
+    if(overTray(e))for(const b of d.keys)if(place(b.dataset.key)===false)break
   })
   for(const name of ['pointercancel','lostpointercapture'])trays.addEventListener(name,e=>{if(drag?.id===e.pointerId)cancelDrag()})
   function fillTrays(){
@@ -1207,7 +1232,7 @@ function openBurgermeister(){
       span.textContent=labels[key]
       b.append(game.image(key),span)
       const step=game.order.indexOf(key)
-      if(step>=0){
+      if(step>=0&&game.assist){
         const rank=elem('span','rank')
         b.title+=' ('+(step+1)+')'
         rank.textContent=step+1
@@ -1278,7 +1303,7 @@ function openBurgermeister(){
     if(game.layers)layer('base')
     for(let i=0;i<game.progress;i++)plateItem(game.order[i],i+1)
     pictureTime=-100
-
+    if(!game.assist&&game.help&&!game.toldOwn){game.toldOwn=true;flash('On your own!')}
     updateOrder()
   }
   function updateOrder(){
@@ -1291,13 +1316,16 @@ function openBurgermeister(){
       b.disabled=game.out
       const step=game.order.indexOf(b.dataset.key)
       const done=step>=0&&step<game.progress
-      b.classList.toggle('assist',b.dataset.key===game.want)
-      b.classList.toggle('finished',done)
-      if(step>=0)b.querySelector('.rank').textContent=done?'✓':step+1
+      const help=game.assist
+      b.classList.toggle('assist',help&&b.dataset.key===game.want)
+      b.classList.toggle('finished',help&&done)
+      const rank=b.querySelector('.rank')
+      if(rank&&step>=0)rank.textContent=done?'✓':step+1
     }
     const hint=$('#hint')
     hint.classList.toggle('bad',!!warning)
     if(game.out)hint.textContent='Served!'
+    else if(!game.assist)hint.textContent=warning?'−1s':game.active.wish
     else if(warning)hint.textContent='−1s · Tap '+(game.progress+1)
     else if(!game.started&&game.order.length>1)hint.textContent='Swipe 1 → '+game.order.length
     else hint.textContent='Drag '+(game.progress+1)+' · '+labels[game.want]
@@ -1379,6 +1407,7 @@ function openBurgermeister(){
       if(!game.remaining){finish();return}
     }
     updateOrder();hud()
+    return gain
   }
   function resume(){
     hideDialog();state='playing';last=performance.now()
@@ -1387,7 +1416,7 @@ function openBurgermeister(){
     frameId=requestAnimationFrame(frame)
   }
   function start(){
-    game=new Shift();wait=0;$('#burst').replaceChildren()
+    game=new Shift(best>0?1:3);wait=0;$('#burst').replaceChildren()
     hud();newOrder();resume();refreshScene()
   }
   function hideDialog(){
@@ -1410,10 +1439,11 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Drag across the numbered ingredients in order and drop on the tray. Single taps work too. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
+      '<p>Read the ticket and stack it from the bottom up. Tap each tray in order, or drag across them and drop on the plate. Numbers help on your first orders only. Listen to wishes like "No pickles!"</p>'+
+      '<p>A finished order earns 20 points, plus 10 if the green bar is still visible.</p>'+
       '<p>Each item earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
       '<p>60 seconds from your first move. Double points in the last 10!</p>'+
-      '<small class="keyboard">Numbers for steps · Q / W to switch · Esc to pause</small>'+
+      '<small class="keyboard">Keys 1 to 9 pick trays. Q and W switch guests. Esc pauses.</small>'+
       '<small>Unofficial fan game</small>',
       [['resume','Got it']])
   }
@@ -1429,7 +1459,7 @@ function openBurgermeister(){
   function finish(){
     state='end';hud()
     const won=game.score>best
-    if(won){best=game.score;save('sprint-best',best)}
+    if(won){best=game.score;save('sprint-best2',best)}
     srvSnd(won?'yay':'paper')
     openDialog('end',won?'New best!':'Shift over!',
       '<div class="big">'+game.score+' points</div><dl><dt>Orders served</dt><dd>'+game.count+'</dd><dt>Longest combo</dt><dd>'+game.longest+' hits</dd><dt>Speed record</dt><dd>'+best+'</dd></dl>',
@@ -1452,7 +1482,7 @@ function openBurgermeister(){
       else exit()
     }else if(state==='playing'){
       if(e.key.toLowerCase()==='p'){e.preventDefault();pause()}
-      if(/^[1-9]$/.test(e.key)){e.preventDefault();const key=game.order[Number(e.key)-1];if(key)place(key)}
+      if(/^[1-9]$/.test(e.key)){e.preventDefault();const key=game.buttons[Number(e.key)-1];if(key)place(key)}
       if(e.key==='q'||e.key==='w'){e.preventDefault();switchGuest(e.key==='q'?1:2)}
     }
   }
