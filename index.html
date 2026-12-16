@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13604],["10-shiba.js",13606],["10-coins.js",13665],["10-paths.js",14515],["10-potion.js",14608],["10-car.js",14880],["10-toys.js",15020],["10-zoo.js",15199],["10-whimsy.js",15628],["10-veg.js",15977],["10-gift.js",16860],["10-hearts.js",16922],["10-letter.js",16954],["10-travel.js",17149],["10-flora.js",17289],["10-lawn.js",17441],["10-alpaca.js",17589],["03-barn.js",17964],["10-folk.js",18178],["10-town.js",18219],["10-serve.js",18329],["10-burger.js",18614],["10-house.js",19926],["10-cave.js",20242],["10-arcade.js",20440],["10-crush.js",20661],["10-twofold.js",20865],["10-claw.js",21181],["10-booth.js",21366],["10-coop.js",21513],["10-egg.js",21954],["10-hive.js",22066],["11-sfx.js",22248],["12-compost-chat.js",22537],["12-safety.js",22699],["12-pinboard.js",22793],["12-records.js",22872],["12-polish.js",22916],["12-likes.js",23128],["12-levels.js",23251],["12-juice.js",23375],["12-portal.js",23570],["12-first.js",23659],["13-loop.js",23778]],"gl":3,"b":27078};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13604],["10-shiba.js",13606],["10-coins.js",13665],["10-paths.js",14515],["10-potion.js",14608],["10-car.js",14880],["10-toys.js",15020],["10-zoo.js",15199],["10-whimsy.js",15628],["10-veg.js",15977],["10-gift.js",16860],["10-hearts.js",16922],["10-letter.js",16954],["10-travel.js",17149],["10-flora.js",17289],["10-lawn.js",17441],["10-alpaca.js",17589],["03-barn.js",17964],["10-folk.js",18178],["10-town.js",18219],["10-serve.js",18329],["10-burger.js",18614],["10-house.js",20083],["10-cave.js",20399],["10-arcade.js",20597],["10-crush.js",20818],["10-twofold.js",21022],["10-claw.js",21338],["10-booth.js",21523],["10-coop.js",21670],["10-egg.js",22111],["10-hive.js",22223],["11-sfx.js",22405],["12-compost-chat.js",22694],["12-safety.js",22856],["12-pinboard.js",22950],["12-records.js",23029],["12-polish.js",23073],["12-likes.js",23285],["12-levels.js",23408],["12-juice.js",23532],["12-portal.js",23727],["12-first.js",23816],["13-loop.js",23935]],"gl":3,"b":27235};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797456081',
+      release: 'garden@1797456496',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797456081'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797456496'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -21829,6 +21829,43 @@ function openBurgermeister(){
     #recipe{width:116cqh;font-size:10px}
     .rank{font-size:10px}
   }
+
+  /* Prep bench. The entire area around each sprite accepts touch. */
+  #trays{position:relative;isolation:isolate;touch-action:none;gap:0;user-select:none;-webkit-touch-callout:none}
+  #bench{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1;pointer-events:none}
+  #trays button.food{background:none;clip-path:none;cursor:grab;color:#fffdf7;padding:0;gap:0;font-size:clamp(12px,min(1.45vw,2.4dvh),21px);touch-action:none}
+  #trays button.food.assist,#trays button.food.finished{background:none}
+  #trays button.food:before,#trays button.food:after{display:none}
+  #trays button.food .label{background:#342439ed;font-size:.95em;padding:1px .55em 3px;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));white-space:nowrap;letter-spacing:-.02em}
+  #trays button.food canvas,#trays button.food:has(.rank) canvas{max-width:76%;max-height:58%;margin:0;width:78%;height:55%;object-fit:contain;pointer-events:none}
+  #trays button.food.side canvas{height:61%;max-height:61%}
+  #trays button.food[data-key^=fries] canvas{transform:translateY(-5%)}
+  #trays button.food.assist .label{color:#3b2a22;background:#ffd23f}
+  #trays button.food.assist canvas{filter:drop-shadow(0 2px #ffd23f) drop-shadow(0 -2px #ffd23f) drop-shadow(2px 0 #ffd23f) drop-shadow(-2px 0 #ffd23f)}
+  #trays button.food .rank{background:#1d1924;color:#fff;left:4%;top:9%;font-size:.98em}
+  #trays button.food.assist .rank{background:#ffd23f;color:#1d1924}
+  #trays button.food.finished .rank{background:#1f5a2e}
+  #trays button.food.picked canvas{opacity:.3}
+  #trays button.food.picked .rank{background:#1f5a2e;color:white}
+  #carry{position:fixed;z-index:4;pointer-events:none;display:flex;flex-direction:column-reverse;align-items:center;transform:translate(-50%,calc(-100% - 14px));filter:drop-shadow(0 4px #28233866)}
+  #carry canvas{width:clamp(72px,22vw,132px);height:auto;image-rendering:pixelated;margin-top:-9px}
+  #carry canvas.extra{width:clamp(40px,12vw,70px)}
+  #carry b{background:#10241a;color:#ffd23f;white-space:nowrap;padding:3px 8px;font-size:15px;margin-bottom:12px}
+  #board.target #paper{background:#f7d3b5;box-shadow:inset 0 0 0 4px #ffd23f}
+  #board.over #paper{background:#b8e0a8}
+  #board.target:after{content:'↓';position:absolute;top:-18%;right:12%;color:#10241a;background:#ffd23f;padding:0 6px;font-size:22px}
+  @media (max-width:710px) and (orientation:portrait),(max-aspect-ratio:4/5){
+    #station{padding-top:.45dvh;padding-inline:0;gap:.22dvh}
+    #trays{width:min(100%,72dvh);grid-template-columns:31% 33% 36%}
+    #trays button.food{font-size:clamp(13px,min(3.9vw,2.3dvh),21px);height:clamp(50px,8.65dvh,100px)}
+    #trays button.food.side .label{font-size:.88em}
+    #trays button.food .rank{left:6%;top:12%}
+    #trays button.food:has(.rank) canvas{max-width:63%;margin-left:7%}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #trays button.food{font-size:clamp(9px,1.3vw,12px)}
+    #trays button.food .rank{left:0;top:3%}
+  }
   </style>
   <div id="app">
   <section id="kitchen" aria-label="Burger counter">
@@ -22365,6 +22402,7 @@ function openBurgermeister(){
     drawAvatar(c,10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:tick*.001+t.slot,cheer:t.out,shadow:false,blink:(tick+t.slot*1150)%3600<130})
   }
   function refreshScene(){
+    paintBench()
     cancelAnimationFrame(sceneFrame)
     pictureTime=-100
     paintBackdrop(performance.now())
@@ -22392,10 +22430,124 @@ function openBurgermeister(){
   function init(){
     all('[data-pic]').forEach(x=>x.append(picture(x.dataset.pic==="burger"?"bin:Cheeseburger":x.dataset.pic)))
   }
+  function paintBench(){
+    const cv=$('#bench')
+    if(!cv)return
+    const rows=trays.children[4].offsetTop>trays.children[1].offsetTop
+    cv.width=rows?204:486;cv.height=rows?108:54
+    const {box,oval,rect,line}=draw(cv)
+    const w=cv.width,h=cv.height,ink='#2a2430'
+    // Planked cutting board, a cast iron grill and an enamel serving shelf.
+    box(0,0,w,h,'#a06c48')
+    for(let y=1;y<h;y+=12){
+      box(0,y,w,10,'#dfa868');box(0,y,w,1,'#dfa868')
+      for(let x=(y*7)%21;x<w;x+=37){box(x,y+3,12,1,'#dfa868');box(x+14,y+7,6,1,'#cf9670')}
+    }
+    const cells=[...trays.querySelectorAll('button')]
+    const start=rows?0:324,top=rows?72:0
+    box(start,top,w-start,h-top,'#1f5a2e')
+    box(start,top,w-start,2,ink);box(start,top+2,w-start,1,'#6f9474')
+    for(let i=0;i<9;i++){
+      const k=cells[i].dataset.key
+      const x=rows?[0,63,131][i%3]:i*54,y=rows?Math.floor(i/3)*36:0
+      const a=rows?[63,68,73][i%3]:54,b=rows?36:54,m=x+(a>>1),cy=y+Math.floor(b*.45)
+      if(k==='patty'||k==='bacon'){
+        const gy=rows?0:y,gh=rows?72:b
+        if(rows&&i>2)continue
+        box(x,gy,a,gh,ink);box(x+1,gy+1,a-2,gh-2,'#9f9ca2');box(x+3,gy+2,a-6,gh-4,'#2a2430')
+        for(let j=x+5;j<x+a-5;j+=5){
+          box(j,gy+3,2,gh-6,'#4a3830');box(j+2,gy+3,1,gh-6,'#1d1924')
+          for(let l=gy+5;l<gh-6;l+=12)box(j+3,l+j%4,1,3,'#cf7652')
+        }
+        continue
+      }
+      if(k.startsWith('shake')){
+        box(x,y,a,b,'#2f7590');box(x,y+1,a,2,'#cfd6da')
+        for(let j=cy;j<y+b;j+=3)box(x,j,a,1,'#2d2d35')
+        rect(m-14,y+3,28,5,1,ink);box(m-10,y+4,20,2,['#f6ead2','#f4a7b9','#cf9670'][i%3])
+      }else if(k.startsWith('fries')){
+        rect(m-22,cy-5,44,14,2,ink);rect(m-21,cy-4,42,12,2,'#9f9ca2')
+        box(m-20,cy-3,40,9,'#4a3830')
+        for(let j=m-18;j<m+20;j+=4)box(j,cy-2,1,8,'#9f9ca2')
+        box(m-20,cy+2,40,1,'#fde4d0')
+      }else if(k.startsWith('cookie')||k==='pickle'||k==='onion'){
+        oval(m,cy+2,22,10,ink);oval(m,cy,22,10,'#d9c4a3');oval(m,cy-1,21,9,'#f6ead2');oval(m,cy-1,17,7,'#caa476')
+      }else{
+        oval(m,cy+4,21,5,'#8a5a36')
+        for(let j=0;j<6;j++)box(m+((j*9)%39)-20,cy-8+j,2,1,k==='salad'?'#6f9f4a':'#f2d16b')
+      }
+    }
+  }
+  let drag=null
+  function cancelDrag(){
+    if(!drag)return
+    const d=drag;drag=null
+    d.ghost.remove()
+    $('#board').classList.remove('target','over')
+    for(const b of d.keys)b.classList.remove('picked')
+    if(d.moved)updateOrder()
+  }
+  function pickup(d,b){
+    const key=b.dataset.key
+    d.keys.push(b);b.classList.add('picked')
+    const pic=sides.has(key)?game.image(key):picture(key)
+    if(sides.has(key))pic.className='extra'
+    d.ghost.insertBefore(pic,d.note)
+    const next=d.b.dataset.key===game.want?game.order[game.progress+d.keys.length]:game.want
+    for(const item of d.cells)item.b.classList.toggle('assist',item.b.dataset.key===next)
+    d.note.textContent=next?'Next: '+labels[next]:'Drop on tray'
+    if(d.b.dataset.key===game.want){
+      for(const [i,s] of all('#steps .item').entries()){
+        const n=game.progress+d.keys.length
+        s.className='item '+(i<n?'done':i===n?'next':'')
+      }
+    }
+    $('#hint').textContent='Drop on tray'
+    srvSnd('ding',d.keys.length-1)
+  }
+  function overTray(e){
+    const r=$('#board').getBoundingClientRect()
+    return e.clientX>=r.left-34&&e.clientX<=r.right+34&&e.clientY>=r.top-60&&e.clientY<=r.bottom+20
+  }
+  trays.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button.food')
+    if(!b||!e.isPrimary||e.button!==0||drag||state!=='playing'||game.out)return
+    b.setPointerCapture(e.pointerId)
+    const ghost=elem('div',''),note=elem('b','')
+    ghost.id='carry';ghost.append(note)
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,b,ghost,note,keys:[],cells:all('#trays button').map(b=>({b,r:b.getBoundingClientRect()}))}
+  })
+  trays.addEventListener('pointermove',e=>{
+    const d=drag
+    if(!d||e.pointerId!==d.id)return
+    if(!d.moved){
+      if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return
+      d.moved=true;game.started=true
+      $('#kitchen').append(d.ghost);$('#board').classList.add('target')
+      pickup(d,d.b)
+    }
+    d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'
+    $('#board').classList.toggle('over',overTray(e))
+    const next=game.order[game.progress+d.keys.length]
+    if(d.b.dataset.key!==game.want||!next)return
+    const hit=d.cells.find(({b,r})=>b.dataset.key===next&&e.clientX>r.left+6&&e.clientX<r.right-6&&e.clientY>r.top+5&&e.clientY<r.bottom-5)
+    if(hit)pickup(d,hit.b)
+  })
+  trays.addEventListener('pointerup',e=>{
+    const d=drag
+    if(!d||e.pointerId!==d.id)return
+    cancelDrag()
+    if(!d.moved)return
+    d.b.skipClick=true
+    setTimeout(()=>{d.b.skipClick=false},400)
+    if(overTray(e))for(const b of d.keys)place(b.dataset.key)
+  })
+  for(const name of ['pointercancel','lostpointercapture'])trays.addEventListener(name,e=>{if(drag?.id===e.pointerId)cancelDrag()})
   function fillTrays(){
-    trays.replaceChildren()
+    cancelDrag()
+    const bench=surface(204,108);bench.id='bench';trays.replaceChildren(bench)
     game.buttons.forEach((key,i)=>{
-      const b=elem('button','food bevel')
+      const b=elem('button','food')
       b.dataset.key=key
       b.classList.toggle('side',sides.has(key))
       b.title=game.name(key)
@@ -22410,9 +22562,11 @@ function openBurgermeister(){
         rank.textContent=step+1
         b.append(rank)
       }
-      b.addEventListener('click',()=>place(key))
+      b.addEventListener('pointerdown',()=>{b.skipClick=false})
+      b.addEventListener('click',()=>{if(!b.skipClick)place(key)})
       trays.append(b)
     })
+    paintBench()
   }
   function layer(name){
     const piece=picture(name)
@@ -22482,7 +22636,7 @@ function openBurgermeister(){
     for(const [i,s] of all('#steps .item').entries()){
       s.className='item '+(i<game.progress?'done':i===game.progress?'next':'')
     }
-    for(const b of trays.children){
+    for(const b of all("#trays button")){
       b.disabled=game.out
       const step=game.order.indexOf(b.dataset.key)
       const done=step>=0&&step<game.progress
@@ -22494,7 +22648,8 @@ function openBurgermeister(){
     hint.classList.toggle('bad',!!warning)
     if(game.out)hint.textContent='Served!'
     else if(warning)hint.textContent='−1s · Tap '+(game.progress+1)
-    else hint.textContent='Tap '+(game.progress+1)+' · '+labels[game.want]
+    else if(!game.started&&game.order.length>1)hint.textContent='Swipe 1 → '+game.order.length
+    else hint.textContent='Drag '+(game.progress+1)+' · '+labels[game.want]
     hint.classList.toggle('wide',hint.textContent.length>14)
   }
   function flash(text,bad=false){
@@ -22589,6 +22744,7 @@ function openBurgermeister(){
     $('#kitchen').inert=false
   }
   function openDialog(kind,title,detail,actions){
+    cancelDrag()
     screen=kind
     $('#modalTitle').textContent=title
     $('#content').innerHTML=detail
@@ -22603,9 +22759,9 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Tap a guest. Follow the gold keys from 1 upwards. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
-      '<p>Each tap earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
-      '<p>60 seconds from your first tap. Double points in the last 10!</p>'+
+      '<p>Drag across the numbered ingredients in order and drop on the tray. Single taps work too. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
+      '<p>Each item earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
+      '<p>60 seconds from your first move. Double points in the last 10!</p>'+
       '<small class="keyboard">Numbers for steps · Q / W to switch · Esc to pause</small>'+
       '<small>Unofficial fan game</small>',
       [['resume','Got it']])
@@ -22634,6 +22790,7 @@ function openBurgermeister(){
     if(b&&!b.disabled){srvSnd('click');actions[b.dataset.action]?.()}
   })
   function keyDown(e){
+    if(drag&&e.key!=='Escape')return
     if(e.ctrlKey||e.altKey||e.metaKey)return
     e.stopImmediatePropagation()
     if(e.repeat){e.preventDefault();return}
@@ -27073,7 +27230,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797456081"></script>
+<script src="config.js?v=1797456496"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27241,7 +27398,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 22:21';
+  const BUILD = '16.12. 22:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28251,7 +28408,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 22:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 22:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

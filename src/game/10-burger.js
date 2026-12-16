@@ -480,6 +480,43 @@ function openBurgermeister(){
     #recipe{width:116cqh;font-size:10px}
     .rank{font-size:10px}
   }
+
+  /* Prep bench. The entire area around each sprite accepts touch. */
+  #trays{position:relative;isolation:isolate;touch-action:none;gap:0;user-select:none;-webkit-touch-callout:none}
+  #bench{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1;pointer-events:none}
+  #trays button.food{background:none;clip-path:none;cursor:grab;color:#fffbeb;padding:0;gap:0;font-size:clamp(12px,min(1.45vw,2.4dvh),21px);touch-action:none}
+  #trays button.food.assist,#trays button.food.finished{background:none}
+  #trays button.food:before,#trays button.food:after{display:none}
+  #trays button.food .label{background:#342439ed;font-size:.95em;padding:1px .55em 3px;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));white-space:nowrap;letter-spacing:-.02em}
+  #trays button.food canvas,#trays button.food:has(.rank) canvas{max-width:76%;max-height:58%;margin:0;width:78%;height:55%;object-fit:contain;pointer-events:none}
+  #trays button.food.side canvas{height:61%;max-height:61%}
+  #trays button.food[data-key^=fries] canvas{transform:translateY(-5%)}
+  #trays button.food.assist .label{color:#281b19;background:#ffda5e}
+  #trays button.food.assist canvas{filter:drop-shadow(0 2px #ffd454) drop-shadow(0 -2px #ffd454) drop-shadow(2px 0 #ffd454) drop-shadow(-2px 0 #ffd454)}
+  #trays button.food .rank{background:#231e2b;color:#fff;left:4%;top:9%;font-size:.98em}
+  #trays button.food.assist .rank{background:#ffda5e;color:#26192a}
+  #trays button.food.finished .rank{background:#1f5a2e}
+  #trays button.food.picked canvas{opacity:.3}
+  #trays button.food.picked .rank{background:#1f5a2e;color:white}
+  #carry{position:fixed;z-index:4;pointer-events:none;display:flex;flex-direction:column-reverse;align-items:center;transform:translate(-50%,calc(-100% - 14px));filter:drop-shadow(0 4px #28233866)}
+  #carry canvas{width:clamp(72px,22vw,132px);height:auto;image-rendering:pixelated;margin-top:-9px}
+  #carry canvas.extra{width:clamp(40px,12vw,70px)}
+  #carry b{background:#10241a;color:#ffda5e;white-space:nowrap;padding:3px 8px;font-size:15px;margin-bottom:12px}
+  #board.target #paper{background:#fff1b1;box-shadow:inset 0 0 0 4px #ffcf55}
+  #board.over #paper{background:#b8e0a8}
+  #board.target:after{content:'↓';position:absolute;top:-18%;right:12%;color:#173e28;background:#ffd454;padding:0 6px;font-size:22px}
+  @media (max-width:710px) and (orientation:portrait),(max-aspect-ratio:4/5){
+    #station{padding-top:.45dvh;padding-inline:0;gap:.22dvh}
+    #trays{width:min(100%,72dvh);grid-template-columns:31% 33% 36%}
+    #trays button.food{font-size:clamp(13px,min(3.9vw,2.3dvh),21px);height:clamp(50px,8.65dvh,100px)}
+    #trays button.food.side .label{font-size:.88em}
+    #trays button.food .rank{left:6%;top:12%}
+    #trays button.food:has(.rank) canvas{max-width:63%;margin-left:7%}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #trays button.food{font-size:clamp(9px,1.3vw,12px)}
+    #trays button.food .rank{left:0;top:3%}
+  }
   </style>
   <div id="app">
   <section id="kitchen" aria-label="Burger counter">
@@ -1016,6 +1053,7 @@ function openBurgermeister(){
     drawAvatar(c,10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:tick*.001+t.slot,cheer:t.out,shadow:false,blink:(tick+t.slot*1150)%3600<130})
   }
   function refreshScene(){
+    paintBench()
     cancelAnimationFrame(sceneFrame)
     pictureTime=-100
     paintBackdrop(performance.now())
@@ -1043,10 +1081,124 @@ function openBurgermeister(){
   function init(){
     all('[data-pic]').forEach(x=>x.append(picture(x.dataset.pic==="burger"?"bin:Cheeseburger":x.dataset.pic)))
   }
+  function paintBench(){
+    const cv=$('#bench')
+    if(!cv)return
+    const rows=trays.children[4].offsetTop>trays.children[1].offsetTop
+    cv.width=rows?204:486;cv.height=rows?108:54
+    const {box,oval,rect,line}=draw(cv)
+    const w=cv.width,h=cv.height,ink='#2a2131'
+    // Planked cutting board, a cast iron grill and an enamel serving shelf.
+    box(0,0,w,h,'#b67349')
+    for(let y=1;y<h;y+=12){
+      box(0,y,w,10,'#dfa66a');box(0,y,w,1,'#ffcb83')
+      for(let x=(y*7)%21;x<w;x+=37){box(x,y+3,12,1,'#f8bc74');box(x+14,y+7,6,1,'#cd895a')}
+    }
+    const cells=[...trays.querySelectorAll('button')]
+    const start=rows?0:324,top=rows?72:0
+    box(start,top,w-start,h-top,'#285441')
+    box(start,top,w-start,2,ink);box(start,top+2,w-start,1,'#608367')
+    for(let i=0;i<9;i++){
+      const k=cells[i].dataset.key
+      const x=rows?[0,63,131][i%3]:i*54,y=rows?Math.floor(i/3)*36:0
+      const a=rows?[63,68,73][i%3]:54,b=rows?36:54,m=x+(a>>1),cy=y+Math.floor(b*.45)
+      if(k==='patty'||k==='bacon'){
+        const gy=rows?0:y,gh=rows?72:b
+        if(rows&&i>2)continue
+        box(x,gy,a,gh,ink);box(x+1,gy+1,a-2,gh-2,'#87828b');box(x+3,gy+2,a-6,gh-4,'#352837')
+        for(let j=x+5;j<x+a-5;j+=5){
+          box(j,gy+3,2,gh-6,'#64505a');box(j+2,gy+3,1,gh-6,'#211926')
+          for(let l=gy+5;l<gh-6;l+=12)box(j+3,l+j%4,1,3,'#e47845')
+        }
+        continue
+      }
+      if(k.startsWith('shake')){
+        box(x,y,a,b,'#48606a');box(x,y+1,a,2,'#cdd4ce')
+        for(let j=cy;j<y+b;j+=3)box(x,j,a,1,'#283640')
+        rect(m-14,y+3,28,5,1,ink);box(m-10,y+4,20,2,['#ffedcd','#f58da2','#b68260'][i%3])
+      }else if(k.startsWith('fries')){
+        rect(m-22,cy-5,44,14,2,ink);rect(m-21,cy-4,42,12,2,'#a8a2a3')
+        box(m-20,cy-3,40,9,'#51404a')
+        for(let j=m-18;j<m+20;j+=4)box(j,cy-2,1,8,'#b7adb1')
+        box(m-20,cy+2,40,1,'#e6d9cd')
+      }else if(k.startsWith('cookie')||k==='pickle'||k==='onion'){
+        oval(m,cy+2,22,10,ink);oval(m,cy,22,10,'#ddc9aa');oval(m,cy-1,21,9,'#fff6dc');oval(m,cy-1,17,7,'#caa882')
+      }else{
+        oval(m,cy+4,21,5,'#995732')
+        for(let j=0;j<6;j++)box(m+((j*9)%39)-20,cy-8+j,2,1,k==='salad'?'#6c872c':'#fff599')
+      }
+    }
+  }
+  let drag=null
+  function cancelDrag(){
+    if(!drag)return
+    const d=drag;drag=null
+    d.ghost.remove()
+    $('#board').classList.remove('target','over')
+    for(const b of d.keys)b.classList.remove('picked')
+    if(d.moved)updateOrder()
+  }
+  function pickup(d,b){
+    const key=b.dataset.key
+    d.keys.push(b);b.classList.add('picked')
+    const pic=sides.has(key)?game.image(key):picture(key)
+    if(sides.has(key))pic.className='extra'
+    d.ghost.insertBefore(pic,d.note)
+    const next=d.b.dataset.key===game.want?game.order[game.progress+d.keys.length]:game.want
+    for(const item of d.cells)item.b.classList.toggle('assist',item.b.dataset.key===next)
+    d.note.textContent=next?'Next: '+labels[next]:'Drop on tray'
+    if(d.b.dataset.key===game.want){
+      for(const [i,s] of all('#steps .item').entries()){
+        const n=game.progress+d.keys.length
+        s.className='item '+(i<n?'done':i===n?'next':'')
+      }
+    }
+    $('#hint').textContent='Drop on tray'
+    srvSnd('ding',d.keys.length-1)
+  }
+  function overTray(e){
+    const r=$('#board').getBoundingClientRect()
+    return e.clientX>=r.left-34&&e.clientX<=r.right+34&&e.clientY>=r.top-60&&e.clientY<=r.bottom+20
+  }
+  trays.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button.food')
+    if(!b||!e.isPrimary||e.button!==0||drag||state!=='playing'||game.out)return
+    b.setPointerCapture(e.pointerId)
+    const ghost=elem('div',''),note=elem('b','')
+    ghost.id='carry';ghost.append(note)
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,b,ghost,note,keys:[],cells:all('#trays button').map(b=>({b,r:b.getBoundingClientRect()}))}
+  })
+  trays.addEventListener('pointermove',e=>{
+    const d=drag
+    if(!d||e.pointerId!==d.id)return
+    if(!d.moved){
+      if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return
+      d.moved=true;game.started=true
+      $('#kitchen').append(d.ghost);$('#board').classList.add('target')
+      pickup(d,d.b)
+    }
+    d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'
+    $('#board').classList.toggle('over',overTray(e))
+    const next=game.order[game.progress+d.keys.length]
+    if(d.b.dataset.key!==game.want||!next)return
+    const hit=d.cells.find(({b,r})=>b.dataset.key===next&&e.clientX>r.left+6&&e.clientX<r.right-6&&e.clientY>r.top+5&&e.clientY<r.bottom-5)
+    if(hit)pickup(d,hit.b)
+  })
+  trays.addEventListener('pointerup',e=>{
+    const d=drag
+    if(!d||e.pointerId!==d.id)return
+    cancelDrag()
+    if(!d.moved)return
+    d.b.skipClick=true
+    setTimeout(()=>{d.b.skipClick=false},400)
+    if(overTray(e))for(const b of d.keys)place(b.dataset.key)
+  })
+  for(const name of ['pointercancel','lostpointercapture'])trays.addEventListener(name,e=>{if(drag?.id===e.pointerId)cancelDrag()})
   function fillTrays(){
-    trays.replaceChildren()
+    cancelDrag()
+    const bench=surface(204,108);bench.id='bench';trays.replaceChildren(bench)
     game.buttons.forEach((key,i)=>{
-      const b=elem('button','food bevel')
+      const b=elem('button','food')
       b.dataset.key=key
       b.classList.toggle('side',sides.has(key))
       b.title=game.name(key)
@@ -1061,9 +1213,11 @@ function openBurgermeister(){
         rank.textContent=step+1
         b.append(rank)
       }
-      b.addEventListener('click',()=>place(key))
+      b.addEventListener('pointerdown',()=>{b.skipClick=false})
+      b.addEventListener('click',()=>{if(!b.skipClick)place(key)})
       trays.append(b)
     })
+    paintBench()
   }
   function layer(name){
     const piece=picture(name)
@@ -1133,7 +1287,7 @@ function openBurgermeister(){
     for(const [i,s] of all('#steps .item').entries()){
       s.className='item '+(i<game.progress?'done':i===game.progress?'next':'')
     }
-    for(const b of trays.children){
+    for(const b of all("#trays button")){
       b.disabled=game.out
       const step=game.order.indexOf(b.dataset.key)
       const done=step>=0&&step<game.progress
@@ -1145,7 +1299,8 @@ function openBurgermeister(){
     hint.classList.toggle('bad',!!warning)
     if(game.out)hint.textContent='Served!'
     else if(warning)hint.textContent='−1s · Tap '+(game.progress+1)
-    else hint.textContent='Tap '+(game.progress+1)+' · '+labels[game.want]
+    else if(!game.started&&game.order.length>1)hint.textContent='Swipe 1 → '+game.order.length
+    else hint.textContent='Drag '+(game.progress+1)+' · '+labels[game.want]
     hint.classList.toggle('wide',hint.textContent.length>14)
   }
   function flash(text,bad=false){
@@ -1240,6 +1395,7 @@ function openBurgermeister(){
     $('#kitchen').inert=false
   }
   function openDialog(kind,title,detail,actions){
+    cancelDrag()
     screen=kind
     $('#modalTitle').textContent=title
     $('#content').innerHTML=detail
@@ -1254,9 +1410,9 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Tap a guest. Follow the gold keys from 1 upwards. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
-      '<p>Each tap earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
-      '<p>60 seconds from your first tap. Double points in the last 10!</p>'+
+      '<p>Drag across the numbered ingredients in order and drop on the tray. Single taps work too. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
+      '<p>Each item earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
+      '<p>60 seconds from your first move. Double points in the last 10!</p>'+
       '<small class="keyboard">Numbers for steps · Q / W to switch · Esc to pause</small>'+
       '<small>Unofficial fan game</small>',
       [['resume','Got it']])
@@ -1285,6 +1441,7 @@ function openBurgermeister(){
     if(b&&!b.disabled){srvSnd('click');actions[b.dataset.action]?.()}
   })
   function keyDown(e){
+    if(drag&&e.key!=='Escape')return
     if(e.ctrlKey||e.altKey||e.metaKey)return
     e.stopImmediatePropagation()
     if(e.repeat){e.preventDefault();return}
