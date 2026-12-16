@@ -364,14 +364,6 @@ function openBurgermeister(){
     #speed{width:12vw}
     #trays .food{font-size:clamp(10px,1.45vw,14px)}
   }
-  #line{position:absolute;z-index:2;top:2.1%;left:50%;transform:translateX(-50%);width:min(94%,650px);display:flex;justify-content:center;gap:clamp(7px,2vw,18px)}
-  .ticket{flex:1;min-width:0;height:clamp(46px,13cqh,82px);display:flex;gap:4%;justify-content:start;padding:0 3% 0 1%;background:#10241a;color:#fffdf7;box-shadow:0 3px #17132e,inset 0 0 0 2px #4a7a32;overflow:hidden}
-  .ticket>canvas{height:92%;max-width:31%;object-fit:contain;object-position:center bottom;align-self:end}
-  .details{display:grid;grid-template-rows:43% 57%;height:88%;min-width:0;flex:1}
-  .guestLabel{align-self:center;text-align:left;font-size:clamp(13px,3cqh,21px);color:#f6ead2}
-  .mini{display:flex;align-items:center;gap:3%;min-width:0}
-  .mini canvas{width:39%;min-width:0;max-height:100%;object-fit:contain}
-  .mini .made{opacity:.35}
   #line canvas{image-rendering:pixelated}
   #speed{display:flex;align-items:center;justify-content:center;background:#10241a;gap:5%;font-size:clamp(14px,1.8vw,22px);color:#fffdf7}
   #chain{display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -403,11 +395,33 @@ function openBurgermeister(){
     #queue .speech{bottom:18cqh}
   }
   @media (orientation:landscape) and (max-height:500px){
-    #line{width:56%;top:1.5%}
-    .ticket{height:42px}
     #speed{font-size:12px}
     #speed #track{height:6px}
   }
+
+  #line{position:absolute;bottom:25.5%;left:50%;transform:translateX(-50%);width:min(99%,119cqh);display:flex;justify-content:space-around;align-items:end;z-index:1}
+  .seat{width:31%;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:end;gap:3.3cqh;background:none;padding:0;overflow:visible}
+  .seat .face{width:min(100%,25cqh);height:auto;display:block}
+  .wish{--paper:#fffdf7;position:relative;background:var(--paper);width:94%;max-width:23cqh;display:flex;flex-direction:column;align-items:center;gap:.45cqh;padding:.7cqh 0 1cqh;box-shadow:0 3px #282338,0 -3px #282338,3px 0 #282338,-3px 0 #282338}
+  .seat[aria-pressed=true] .wish{--paper:#ffe27c}
+  .wish:before,.wish:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);width:4cqh;height:2.5cqh;background:#282338;clip-path:polygon(0 0,100% 0,100% 50%,75% 50%,75% 75%,60% 75%,60% 100%,40% 100%,40% 75%,25% 75%,25% 50%,0 50%)}
+  .wish:after{background:var(--paper);margin-top:-3px}
+  .mini{display:flex;width:100%;justify-content:center;align-items:center;height:8cqh;gap:2%}
+  .mini canvas{width:44%;height:100%;object-fit:contain}
+  .mini .made{opacity:.35}
+  .tip{width:79%;height:max(3px,.9cqh);background:#d1ae80;z-index:1}
+  .tip i{display:block;height:100%;background:#42894b;transform-origin:left}
+  .seat.delighted .face{animation:yay .3s steps(5) both}
+  #recipe{position:absolute;left:50%;transform:translateX(-50%);top:1.75%;width:min(95%,102cqh);height:14%;background:#10241af2;color:#fffdf7;box-shadow:0 3px #16142b;display:grid;grid-template-columns:47% 53%;grid-template-rows:1fr 1fr;align-items:center;text-align:center;font-size:clamp(12px,min(3.55cqw,3.3cqh),23px);line-height:1.05}
+  #recipe #steps{grid-area:1/2/3/3;display:flex;align-items:center;gap:2px;padding:0 3%;height:74%;margin-right:4%;background:#fffaf0}
+  #recipe #steps .item{width:3.1em;min-width:0;height:88%;padding:0}
+  #recipe #steps .item canvas:first-child{max-height:2em}
+  #recipe #guestName{display:none}
+  #recipe #burgerName{font-size:1em;color:#fffdf7}
+  #recipe #hint{padding:0 3px;color:#ffe27c;font-size:1em}
+  #recipe #hint.bad{color:#ff9797}
+  #board{left:50%}
+  #burst{bottom:15%;left:74%}
   </style>
   <div id="app">
   <section id="kitchen" aria-label="Burger counter">
@@ -428,13 +442,9 @@ function openBurgermeister(){
      <canvas id="street"></canvas>
      <div id="line" aria-label="Switch customers"></div>
      <div id="burst" aria-hidden="true"></div>
-     <div id="queue">
-       <div id="guest"><canvas id="who" width="21" height="23"></canvas><div id="reaction"></div></div>
-       <div class="speech">
-         <div class="tab"><span id="guestName"></span><strong id="burgerName"></strong></div>
-         <div id="steps"></div>
-         <div id="hint" role="status"></div>
-       </div>
+     <div id="recipe">
+       <div><span id="guestName"></span> <strong id="burgerName"></strong></div>
+       <div id="steps"></div><div id="hint" role="status"></div>
      </div>
      <div id="board">
        <div id="paper">${wordmark(2)}
@@ -650,13 +660,14 @@ function openBurgermeister(){
       const [id,v]=k.split('@')
       return sideArt(id,Number(v))
     }
-    const layers=k==='burger'?['base','salad','patty','cheese','top']:[k,k]
-    const c=surface(80,k==='burger'?72:34),ctx=c.getContext('2d')
+    const recipe=burgers[k]
+    const layers=recipe?['base',...recipe,'top']:[k,k]
+    const c=surface(80,recipe?40+recipe.reduce((h,id)=>h+lifts[id],0):34),ctx=c.getContext('2d')
     let y=c.height-1
     for(const name of layers){
       const slab=food(name)
       ctx.drawImage(slab,0,y-slab.height)
-      y-=k==='burger'?lifts[name]:k==='cheese'?8:6
+      y-=recipe?(lifts[name]||0):k==='cheese'?8:6
     }
     return c
   }
@@ -688,7 +699,7 @@ function openBurgermeister(){
   }
   function picture(k){
     if(!pictures.has(k)){
-      if(k==='burger'||k.startsWith('bin:'))pictures.set(k,plate(k.split(':').pop()))
+      if(k.startsWith('bin:'))pictures.set(k,plate(k.split(':').pop()))
       else if(k in lifts||k==='top')food(k)
       else pictures.set(k,symbol(k))
     }
@@ -740,7 +751,7 @@ function openBurgermeister(){
       const title=burger?burger+(items.length?' + '+({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]:'')
         :items.length===1?({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]
         :categories[0]==='cookie'?'Cookie + Shake':'Fries + Shake'
-      return {guest,recipe,order:[...layers,...items],layers:layers.length,buttons,title,progress:0,out:false}
+      return {guest,recipe,slot:n,patience:15000,order:[...layers,...items],layers:layers.length,buttons,title,progress:0,out:false}
     }
     get active(){return this.line[0]}
     get guest(){return this.active.guest}
@@ -762,7 +773,7 @@ function openBurgermeister(){
     next(){
       if(!this.out)return
       const next=this.ticket()
-      this.line.shift()
+      next.slot=this.line.shift().slot
       this.line.push(next)
     }
     resetChain(){
@@ -771,6 +782,7 @@ function openBurgermeister(){
     tick(ms){
       if(!this.started)return
       this.remaining=Math.max(0,this.remaining-ms)
+      for(const t of this.line)if(!t.out)t.patience=Math.max(0,t.patience-ms)
       this.left=Math.max(0,this.left-ms)
       if(!this.left&&this.streak)this.resetChain()
     }
@@ -792,7 +804,8 @@ function openBurgermeister(){
       // Reading a new ticket needs more time than finding the next topping.
       this.window=1800-(this.multiplier-1)*150+(this.out?1350:0)
       this.left=this.window
-      const gain=(10*this.multiplier+(this.out?20:0))*(this.rush?2:1)
+      this.tip=this.out&&this.active.patience>0?10:0
+      const gain=(10*this.multiplier+(this.out?20:0)+this.tip)*(this.rush?2:1)
       this.score+=gain
       return gain
     }
@@ -914,10 +927,13 @@ function openBurgermeister(){
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
     const tick=still?2800:now
     scenery(cv,w,h,tick)
-    const who=$('#who'),c=who.getContext('2d')
-    const person=TOWN[game.guest]
+    for(const t of game.line)paintGuest(t,tick)
+  }
+  function paintGuest(t,tick){
+    if(!t.face)return
+    const c=t.face.getContext('2d'),person=TOWN[t.guest]
     c.clearRect(0,0,21,23)
-    drawAvatar(c,10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:tick*.001,cheer:game.out,shadow:false,blink:tick%3600<130})
+    drawAvatar(c,10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:tick*.001+t.slot,cheer:t.out,shadow:false,blink:(tick+t.slot*1150)%3600<130})
   }
   function refreshScene(){
     cancelAnimationFrame(sceneFrame)
@@ -945,7 +961,7 @@ function openBurgermeister(){
   let frameId, last=0,elapsed=0,wait=0,warning=0,screen='',z=0
   const animate=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
   function init(){
-    all('[data-pic]').forEach(x=>x.append(picture(x.dataset.pic)))
+    all('[data-pic]').forEach(x=>x.append(picture(x.dataset.pic==="burger"?"bin:Cheeseburger":x.dataset.pic)))
   }
   function fillTrays(){
     trays.replaceChildren()
@@ -969,21 +985,23 @@ function openBurgermeister(){
     z+=lifts[name]||0
   }
   function showLine(){
-    $('#line').replaceChildren(...game.line.slice(1).map((ticket,j)=>{
-      const b=elem('button','ticket'),person=TOWN[ticket.guest]
-      b.setAttribute('aria-label','Switch to '+person.n+' · '+ticket.order.map(k=>game.name(k)).join(', '))
-      const face=surface(21,23)
-      drawAvatar(face.getContext('2d'),10,31+(person.k==='pia'?1:0),person.look,{raw:true,t:0,shadow:false})
-      const details=elem('span','details'),name=elem('b','guestLabel'),list=elem('span','mini')
-      name.textContent=person.n+' '+ticket.progress+'/'+ticket.order.length+' ›'
-      for(const [i,k] of ticket.order.entries()){
-        if(i<ticket.layers-1)continue
-        const img=i<ticket.layers?picture('burger'):game.image(k)
-        if(i<ticket.progress)img.className='made'
+    $('#line').replaceChildren(...[...game.line].sort((a,b)=>a.slot-b.slot).map(t=>{
+      const b=elem('button','seat'),person=TOWN[t.guest],active=t===game.active
+      b.setAttribute('aria-label',person.n+' · '+t.title)
+      b.setAttribute('aria-pressed',String(active))
+      if(!active)b.classList.add('ticket')
+      const wish=elem('span','wish'),list=elem('span','mini'),bar=elem('span','tip')
+      t.meter=elem('i','');bar.append(t.meter)
+      t.face=surface(21,23);t.face.className='face';paintGuest(t,0)
+      for(const [i,k] of t.order.entries()){
+        if(i<t.layers-1)continue
+        const img=i<t.layers?picture('bin:'+menu[t.recipe][0]):game.image(k)
+        img.dataset.step=i
+        if(i<t.progress)img.className='made'
         list.append(img)
       }
-      details.append(name,list);b.append(face,details)
-      b.onclick=()=>switchGuest(j+1)
+      wish.append(list,bar);b.append(wish,t.face)
+      b.onclick=()=>switchGuest(game.line.indexOf(t))
       return b
     }))
   }
@@ -1004,13 +1022,9 @@ function openBurgermeister(){
     $('#sides').replaceChildren()
     $('#board').classList.toggle('combo',game.layers>0&&game.layers<game.order.length)
     $('#board').classList.remove('out')
-    $('#queue').classList.remove('out')
-    $('#guest').classList.remove('delighted')
-    $('#reaction').replaceChildren()
     showLine()
     $('#guestName').textContent=TOWN[game.guest].n
     $('#burgerName').textContent=game.active.title
-    $('#who').setAttribute('aria-label',TOWN[game.guest].n)
     $('#steps').replaceChildren(...game.order.map(k=>{
       const item=elem('span','item')
       item.setAttribute('aria-label',game.name(k));item.title=game.name(k)
@@ -1023,11 +1037,12 @@ function openBurgermeister(){
     if(game.layers)layer('base')
     for(let i=0;i<game.progress;i++)plateItem(game.order[i],i+1)
     pictureTime=-100
-    animate($('#queue'),'enter')
+
     updateOrder()
   }
   function updateOrder(){
     $('#line').inert=game.out
+    for(const img of all('.seat[aria-pressed=true] .mini canvas'))img.classList.toggle('made',Number(img.dataset.step)<game.progress)
     for(const [i,s] of all('#steps .item').entries()){
       s.className='item '+(i<game.progress?'done':i===game.progress?'next':'')
     }
@@ -1050,6 +1065,7 @@ function openBurgermeister(){
     if($('#burst').childElementCount>4)$('#burst').firstElementChild.remove()
   }
   function hud(){
+    for(const t of game.line)if(t.meter)t.meter.style.transform='scaleX('+t.patience/15000+')'
     const hits=game.streak?game.streak+(game.streak===1?' hit':' hits'):'Combo'
     if($('#hits').textContent!==hits)$('#hits').textContent=hits
     const multi='×'+game.multiplier
@@ -1101,15 +1117,15 @@ function openBurgermeister(){
       if(game.out){
         wait=300
         $('#board').classList.add('out')
-        $('#queue').classList.add('out')
-        $('#reaction').append(picture('heart'))
-        $('#guest').classList.add('delighted')
+        const seat=game.active.face.parentElement
+        seat.classList.add('delighted')
+        seat.querySelector('.mini').replaceChildren(picture('heart'))
       }
       if(old!==game.multiplier){
         srvSnd('yay',.55);animate($('#multi'),'boost')
       }else if(game.out)srvSnd('coin')
       else srvSnd('ding',Math.min(7,game.streak-1))
-      flash('+'+gain+(old!==game.multiplier?'  ×'+game.multiplier:''))
+      flash('+'+gain+(game.tip?' Tip!':old!==game.multiplier?'  ×'+game.multiplier:''))
     }else if(gain===false){
       srvSnd('err');srvBuzz('double')
       animate(trays.querySelector('[data-key="'+key+'"]'),'shake')
@@ -1147,7 +1163,7 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Tap the icons in order. The last tap serves automatically for 20 extra points. Tap a waiting customer to switch trays.</p>'+
+      '<p>Tap a guest, then the ingredients in order. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
       '<p>Each tap earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
       '<p>60 seconds from your first tap. Double points in the last 10!</p>'+
       '<small class="keyboard">1–9 for food · Q / W to switch · Esc to pause</small>'+
