@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-dogsheet.js",13599],["10-shiba.js",13601],["10-coins.js",13660],["10-potion.js",14510],["10-car.js",14782],["10-toys.js",14922],["10-zoo.js",15101],["10-whimsy.js",15530],["10-veg.js",15879],["10-gift.js",16764],["10-hearts.js",16826],["10-letter.js",16858],["10-travel.js",17011],["10-flora.js",17150],["10-lawn.js",17302],["10-alpaca.js",17449],["03-barn.js",17814],["10-folk.js",18028],["10-town.js",18069],["10-serve.js",18179],["10-burger.js",18456],["10-house.js",19551],["10-cave.js",19867],["10-arcade.js",20065],["10-crush.js",20286],["10-twofold.js",20490],["10-claw.js",20806],["10-booth.js",20991],["10-coop.js",21138],["10-egg.js",21579],["10-hive.js",21691],["11-sfx.js",21873],["12-compost-chat.js",22162],["12-safety.js",22324],["12-pinboard.js",22418],["12-records.js",22497],["12-polish.js",22541],["12-likes.js",22752],["12-levels.js",22875],["12-juice.js",23000],["12-portal.js",23195],["12-first.js",23284],["13-loop.js",23403]],"gl":3,"b":26682};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13598],["10-shiba.js",13600],["10-coins.js",13659],["10-potion.js",14509],["10-car.js",14781],["10-toys.js",14921],["10-zoo.js",15100],["10-whimsy.js",15526],["10-veg.js",15875],["10-gift.js",16760],["10-hearts.js",16822],["10-letter.js",16854],["10-travel.js",17007],["10-flora.js",17146],["10-lawn.js",17298],["10-alpaca.js",17445],["03-barn.js",17810],["10-folk.js",18024],["10-town.js",18065],["10-serve.js",18175],["10-burger.js",18452],["10-house.js",19547],["10-cave.js",19863],["10-arcade.js",20061],["10-crush.js",20282],["10-twofold.js",20486],["10-claw.js",20802],["10-booth.js",20987],["10-coop.js",21134],["10-egg.js",21575],["10-hive.js",21687],["11-sfx.js",21869],["12-compost-chat.js",22158],["12-safety.js",22320],["12-pinboard.js",22414],["12-records.js",22493],["12-polish.js",22537],["12-likes.js",22748],["12-levels.js",22871],["12-juice.js",22996],["12-portal.js",23191],["12-first.js",23280],["13-loop.js",23399]],"gl":3,"b":26678};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797413785',
+      release: 'garden@1797414726',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797413785'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797414726'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12931,7 +12931,6 @@ function renderFbPage(){
       iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
       iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
       acts.appendChild(iv);}
-    if(friend&&ltrCan(gd.id)){const lw=el('button','fbtn fpaper','✉ Write a letter');lw.type='button';lw.onclick=()=>{gardensM.classList.remove('show');fbPage=null;ltrWrite(gd.id);};acts.appendChild(lw);}   /* letters (10-letter.js) */
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));
@@ -18217,16 +18216,13 @@ function renderMail(){
     if(L.f==='letter'){v.classList.add('ltrv');const ft=document.createElement('div');ft.className='ltrfoot';
       if(L.g&&!L.y&&ltrCan(L.by)){if(ltrSaidYes(L.by,L.t)){const y=document.createElement('span');y.className='ltryes';y.textContent='You said yes';ft.appendChild(y);}
         else ft.appendChild(ltrStk('Yes!',()=>ltrYes(L),'',LTR_V_STK));}
-      else if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
+      /* no Reply here (Sisi, 16 Dec 2026): you write only at a friend's mailbox, your own mailbox is for reading */
       const rp=document.createElement('button');rp.type='button';rp.className='mlback ltrrep';rp.textContent='Report';
       rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic?'(a picture)':L.txt,g:L.pic?'picture':'letter'});};ft.appendChild(rp);v.appendChild(ft);}
     const back=document.createElement('button');back.type='button';back.className='mlback';back.textContent='All letters';back.onclick=()=>{mailOpenI=null;renderMail();};
     body.append(v,back);return;
   }
   const list=document.createElement('div');list.className='mltl';
-  if(!SOLO&&myId&&window.__letter&&ltrFriends().length){const w=document.createElement('button');w.type='button';w.className='mlt mlw';w.setAttribute('aria-label','Write');const wt=document.createElement('span');wt.className='mt';wt.textContent='Write';w.append(ltrPadCanvas(),wt);w.onclick=()=>ltrWrite('');list.appendChild(w);
-    const dw=document.createElement('button');dw.type='button';dw.className='mlt mlw';dw.setAttribute('aria-label','Draw');const dt=document.createElement('span');dt.className='mt';dt.textContent='Draw';dw.append(ltrArtCanvas(),dt);dw.onclick=()=>ltrWrite('','p');list.appendChild(dw);
-    const vw=document.createElement('button');vw.type='button';vw.className='mlt mlw';vw.setAttribute('aria-label','Voucher');const vt=document.createElement('span');vt.className='mt';vt.textContent='Voucher';vw.append(ltrVCanvas(),vt);vw.onclick=()=>ltrWrite('','v');list.appendChild(vw);}
   if(!mailAll(Z).length&&!list.children.length){const p=document.createElement('p');p.className='stillsub';p.textContent='No letters yet.';body.appendChild(p);return;}
   mailAll(Z).forEach(m=>{const b=document.createElement('button');b.type='button';const nw=m.k==='f'?!mailFrRead(m):!m.r;b.className='mlt'+(nw?' new':'');
     const tt=document.createElement('span');tt.className='mt';tt.textContent=m.k==='h'?'Welcome':m.k==='f'?m.n:mailTitle(m);
@@ -26677,7 +26673,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797413785"></script>
+<script src="config.js?v=1797414726"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -26845,7 +26841,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 10:36';
+  const BUILD = '16.12. 10:52';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -27854,7 +27850,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 10:36';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 10:52';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
