@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13604],["10-shiba.js",13606],["10-coins.js",13665],["10-paths.js",14515],["10-potion.js",14594],["10-car.js",14866],["10-toys.js",15006],["10-zoo.js",15185],["10-whimsy.js",15614],["10-veg.js",15963],["10-gift.js",16846],["10-hearts.js",16908],["10-letter.js",16940],["10-travel.js",17093],["10-flora.js",17233],["10-lawn.js",17385],["10-alpaca.js",17533],["03-barn.js",17908],["10-folk.js",18122],["10-town.js",18163],["10-serve.js",18273],["10-burger.js",18550],["10-house.js",19645],["10-cave.js",19961],["10-arcade.js",20159],["10-crush.js",20380],["10-twofold.js",20584],["10-claw.js",20900],["10-booth.js",21085],["10-coop.js",21232],["10-egg.js",21673],["10-hive.js",21785],["11-sfx.js",21967],["12-compost-chat.js",22256],["12-safety.js",22418],["12-pinboard.js",22512],["12-records.js",22591],["12-polish.js",22635],["12-likes.js",22847],["12-levels.js",22970],["12-juice.js",23094],["12-portal.js",23289],["12-first.js",23378],["13-loop.js",23497]],"gl":3,"b":26788};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10286],["09-cuelume.js",10375],["09-sound.js",12427],["10-play.js",12675],["10-fish.js",13200],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14522],["10-potion.js",14601],["10-car.js",14873],["10-toys.js",15013],["10-zoo.js",15192],["10-whimsy.js",15621],["10-veg.js",15970],["10-gift.js",16853],["10-hearts.js",16915],["10-letter.js",16981],["10-travel.js",17134],["10-flora.js",17274],["10-lawn.js",17426],["10-alpaca.js",17574],["03-barn.js",17949],["10-folk.js",18163],["10-town.js",18204],["10-serve.js",18314],["10-burger.js",18591],["10-house.js",19686],["10-cave.js",20002],["10-arcade.js",20200],["10-crush.js",20421],["10-twofold.js",20625],["10-claw.js",20941],["10-booth.js",21126],["10-coop.js",21273],["10-egg.js",21714],["10-hive.js",21826],["11-sfx.js",22008],["12-compost-chat.js",22297],["12-safety.js",22459],["12-pinboard.js",22553],["12-records.js",22632],["12-polish.js",22676],["12-likes.js",22888],["12-levels.js",23011],["12-juice.js",23135],["12-portal.js",23330],["12-first.js",23419],["13-loop.js",23538]],"gl":3,"b":26829};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797419103',
+      release: 'garden@1797419701',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797419103'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797419701'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6301,7 +6301,7 @@ function cafePointer(lx,ly){
 function cafeUpdate(dt,t){
   if(av.y>CF_TB+3){exitCafe();return;}
   cafeCamTick(dt);
-  cfSteam+=dt;cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
+  cfSteam+=dt;dateTick(dt);cafeOrderTick();cafeGiftsIn();if(cfEmote){cfEmote.t+=dt;if(cfEmote.t>2.6)cfEmote=null;}
   if(cSeat===17)cfLieT+=dt;
   if(cSeat!==null&&cSeat!==17&&!cfSeatAsked&&!cfHeld&&!cfOrd){cfSitT+=dt;if(cfSitT>4){cfSeatAsked=true;cfIda('Comfy? Tap your seat and I\'ll bring you something.',5500);}}else if(cSeat===null)cfSitT=0;
   if(cSeat!==null){if(av.moving||av.target&&!av.target.onArrive)cafeStand();else{const [x,y]=CF_SEATS[cSeat];av.x=x;av.y=y;}}
@@ -7007,7 +7007,7 @@ function renderCafe(t){CF_INK=cfTh().ink;
   if(nt>.05){X.globalAlpha=nt*.1;R(-8,-7,CFW+16,CFH+7,'#17132e');X.globalAlpha=1;}   // the evening inside: a touch cooler and dimmer, so the lamps' warm pools stand out   // the evening inside: warm and dim
   cafeAmbient(nt);cafeLight(t,nt);
   if(houseHover&&houseHover.hl&&CF_OBJ.includes(houseHover))hovGlow(houseHover.hl,t,houseHover.box);
-  srvPinDraw(t);drawCfSparks();
+  srvPinDraw(t);drawCfSparks();dateDraw();
   g.restore();
 }
 
@@ -12942,6 +12942,8 @@ function renderFbPage(){
       iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
       iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
       acts.appendChild(iv);}
+    if(friend&&!SOLO&&onlineIds().has(gd.id)){const dn=dateSent[gd.id]&&Date.now()-dateSent[gd.id]<60000,db=el('button','fbtn fpaper',dn?'Asked':'♥ Ask on a date');db.type='button';db.disabled=!!dn;   /* dates (10-hearts.js) */
+      db.onclick=()=>{gardensM.classList.remove('show');fbPage=null;if(!dateAsk(gd.id))toast('Couldn’t reach '+gd.data.name+' just now.',2400);};acts.appendChild(db);}
     if(friend&&ltrCan(gd.id)){const lw=el('button','fbtn fpaper','✉ Write a letter');lw.type='button';lw.onclick=()=>{gardensM.classList.remove('show');fbPage=null;ltrWrite(gd.id);};acts.appendChild(lw);}   /* letters (10-letter.js) */
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
@@ -12988,8 +12990,10 @@ document.body.appendChild(invCard);let invTimer=null,invNow=null;
 function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
   if(!gd||!isFriend(gd)||isBlocked(from)||SOLO)return;   // only friends, never someone you blocked
   if(invPlaceNow()===pl)return;   // already there
+  if(pl.endsWith(':date')&&!hrtIsFriend(from))return;
   const avb=invCard.querySelector('.invav');avb.textContent='';try{avb.appendChild(avatarCv(gd.data.look,'fbav'));}catch(e){}   // who is inviting, at a glance (Vera)
-  invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+' invites you to '+invWhere(pl,from)+'.';
+  const dt=pl.endsWith(':date');invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+(dt?' asks you on a date at Café Puck.':' invites you to '+invWhere(pl,from)+'.');
+  invCard.querySelector('.invgo').textContent=dt?'Yes!':'Go';
   invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 // the place, as the invited friend reads it
 function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
@@ -13002,7 +13006,7 @@ function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
   const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
   if(g===myId){goHome();then();return;}
   const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
-invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n)invGo(n.pl);};
+invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n){if(n.pl.endsWith(':date'))dateGo(n.pl);else invGo(n.pl);}};
 invCard.querySelector('.invno').onclick=invHide;
 if(window.__gardens&&window.__gardens.onInvite)window.__gardens.onInvite(invShow);
 window.__invite={befriend:id=>{if(home){home.fr=[...new Set(myFr().concat([id]))];}},why:f=>{const g=(gardensList||[]).find(x=>x.id===f);return {list:(gardensList||[]).length,found:!!g,friend:!!(g&&isFriend(g)),blocked:isBlocked(f),me:myId,mine:myFr()};},place:()=>invPlaceNow(),show:(f,p)=>invShow(f,p),card:()=>invCard.hidden?null:invCard.querySelector('.invt').textContent,go:p=>invGo(p)};
@@ -15411,11 +15415,14 @@ const ACT_ART={
   balloon:['Splash',P=>{P(5,3,6,8,'#7fb2e8');P(4,4,8,6,'#7fb2e8');P(6,11,4,1,'#7a90c2');P(7,12,2,2,'#7a90c2');P(6,4,2,2,'#cfd6da');P(10,6,1,4,'#7a90c2');
     P(1,11,1,2,'#7fb2e8');P(14,10,1,2,'#7fb2e8');}],
   swing:['Swing',P=>{P(1,0,14,1,'#6e4632');P(4,1,1,10,'#a06c48');P(11,1,1,10,'#a06c48');P(2,11,12,2,'#c99b5c');P(2,13,12,1,'#8a5a36');P(0,8,1,3,'#4b9bd6');P(15,8,1,3,'#4b9bd6');}],
+  date:['Date',P=>{P(3,7,9,6,'#fffdf7');P(4,13,7,1,'#d9c4a3');P(12,8,2,1,'#fffdf7');P(13,9,1,2,'#fffdf7');P(12,11,2,1,'#fffdf7');P(3,7,9,1,'#c99b5c');
+    P(5,9,2,1,'#e8506c');P(8,9,2,1,'#e8506c');P(5,10,5,1,'#e8506c');P(6,11,3,1,'#e8506c');P(5,9,1,1,'#f4a7b9');P(2,14,12,1,'#d9c4a3');
+    P(6,2,1,3,'#fffdf7');P(9,1,1,3,'#fffdf7');P(7,4,1,1,'#f6ead2');}],
   pill:['Ride',P=>{P(6,6,4,6,'#fffdf7');P(5,3,6,4,'#fffdf7');P(5,1,1,2,'#fffdf7');P(10,1,1,2,'#fffdf7');P(6,2,4,1,'#f6ead2');P(6,4,1,1,'#2a2430');P(9,4,1,1,'#2a2430');
     P(7,6,2,1,'#d9c4a3');P(3,11,10,3,'#e8506c');P(3,13,10,1,'#e8506c');P(5,11,1,2,'#ffd23f');P(10,11,1,2,'#ffd23f');}]};
-['wave','hug','kiss','push','balloon','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
+['wave','hug','kiss','date','push','balloon','swing','pill'].forEach(k=>{const b=document.createElement('button');b.className='acell amc';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',ACT_ART[k][0]);
   const i=document.createElement('img');i.alt='';const w=document.createElement('b');w.textContent=ACT_ART[k][0];b.append(i,w);
-  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else goAct(k,id);});actMenu.appendChild(b);});
+  b.addEventListener('click',e=>{e.stopPropagation();const id=actMenu.dataset.p;closeActMenu();try{Sfx.click();}catch(x){}if(k==='pill')goPillion(id);else if(k==='date'){const p=peerById(id);if(p&&p.u)dateAsk(p.u);}else goAct(k,id);});actMenu.appendChild(b);});
 function actArt(){actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.src=hudSticker(ACT_ART[i.parentNode.dataset.k][1]);});}   /* hudSticker lives in 12-polish.js, later in the file */
 // report or block whoever you tapped (quieter than the play buttons)
 {const br=document.createElement('div');br.className='abr';actMenu.appendChild(br);}   // on a line of their own
@@ -15423,7 +15430,7 @@ function actArt(){actMenu.querySelectorAll('.amc img').forEach(i=>{if(!i.src)i.s
   b.addEventListener('click',e=>{e.stopPropagation();const p=peerById(actMenu.dataset.p);closeActMenu();if(!p)return;openReport(k==='block'?{mode:'block',u:p.u,n:p.name}:{u:p.u,n:p.name});});actMenu.appendChild(b);});
 function closeActMenu(){actMenu.classList.remove('show');}
 function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu.querySelector('.ahrt');if(old)old.remove();if(hrtIsFriend(p.u)){const h=document.createElement('div');h.className='ahrt';h.appendChild(hrtRow(hrtLevel(p.u),3));actMenu.prepend(h);}}   /* the hearts you share (10-hearts.js) */
-  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
+  actMenu.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.hidden=k==='date'?!(hrtIsFriend(p.u)&&!p.sg):k==='report'?false:k==='block'?!p.u:k==='pill'?!canPillion(p):p.sg?!(k==='swing'||k==='balloon'||k==='kiss'||k==='wave'):k==='swing';});actMenu.classList.add('show');
   const w=actMenu.offsetWidth||220,h=actMenu.offsetHeight||40;actMenu.style.left=clamp(cx-w/2,6,innerWidth-w-6)+'px';actMenu.style.top=clamp(cy-h-14,6,innerHeight-h-6)+'px';}
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
@@ -19637,12 +19644,12 @@ window.__giftDbg=()=>({pend:giftPend.map(r=>({by:r.by,k:r.k})),sent:visiting?gif
    plants 1, a gift in their mailbox 3, petting their alpaca 1, a wave, hug or kiss 1; at most 6 a day per friend. Your points
    and theirs for you add up to the hearts you share (0 to 5), shown as pixel hearts on the card when you tap them and on
    their page in the friend book. Each new heart: hearts burst out of you and 10 coins per heart. Not in the portal build. */
-const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1,letter:2};
+const HRT_AT=[6,18,40,80,140],HRT_DAY=6,HRT_PTS={water:1,gift:3,pet:1,wave:1,hug:1,kiss:1,letter:2,date:3};
 let hrtMe=null,hrtSaveT=null;const hrtThem={};
 const hrtDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function hrtMine(){if(!hrtMe){hrtMe={p:{},r:{},d:{}};if(!SOLO&&myId&&window.__hearts)window.__hearts.load().then(d=>{if(!d)return;
     for(const k in d.p)if(d.p[k]>(hrtMe.p[k]||0))hrtMe.p[k]=d.p[k];for(const k in d.r)if(d.r[k]>(hrtMe.r[k]||0))hrtMe.r[k]=d.r[k];
-    for(const k in d.d)if(!hrtMe.d[k]||hrtMe.d[k][0]!==hrtDay())hrtMe.d[k]=d.d[k];}).catch(()=>{});}
+    for(const k in d.d)if(!hrtMe.d[k]||hrtMe.d[k][0]!==hrtDay())hrtMe.d[k]=d.d[k];if(d.dt){hrtMe.dt=hrtMe.dt||{};for(const k in d.dt)if(!hrtMe.dt[k])hrtMe.dt[k]=d.dt[k];}}).catch(()=>{});}
   return hrtMe;}
 /* what a friend did for me: their row, read again every two minutes */
 function hrtTheirs(fid,cb){const c=hrtThem[fid],now=performance.now();
@@ -19664,6 +19671,40 @@ function hrtRow(n,k){const c=document.createElement('canvas'),W=8,H=7;c.width=W*
       x.fillStyle=on?(y===1&&j===1?'#f4a7b9':y>=3&&j>=4?'#e8506c':'#e8506c'):(y>=3&&j>=4?'#d9c4a3':'#f6ead2');x.fillRect(i*W+j,y,1,1);}));}
   c.style.width=c.width*k+'px';c.style.height=c.height*k+'px';c.className='hrtrow';c.setAttribute('role','img');c.setAttribute('aria-label',n+(n===1?' heart':' hearts'));return pxCanvas(c);}
 window.__hearts_t=fid=>({mine:hrtMine().p[fid]||0,lv:hrtLevel(fid),r:hrtMine().r[fid]||0});   /* the tests */
+
+/* ================= dates (Sisi, 16 Dec 2026: "Dates zwischen Freunden") =================
+   Ask an online friend on a date: an invite over the live lobby (place g:<garden>:date, 08-friendbook.js) to Café Puck in the
+   garden you are in. Both of you walk to the table for two (seats 7 and 8, the candle). While you and a friend sit there,
+   little hearts rise over the table; after a minute together the date is done: a burst of hearts, Ida says something kind, and
+   each side adds date points to its own hearts row (once a day per friend, day in `dt`). Friends only, never blocked people;
+   nothing else is stored. Not in the portal build. */
+const DATE_SEATS=[7,8],DATE_T=60;let dateT=0,dateFx=[],dateSpawn=0,dateSent={};
+/* the friend at the table for two with you, or null */
+function datePartner(){if(SOLO||scene!=='house'||hroom!==5||!DATE_SEATS.includes(cSeat))return null;const other=cSeat===7?8:7;
+  const p=livePeers().find(q=>q.scene==='house'&&q.hr===5&&q.cs===other+1&&hrtIsFriend(q.u)&&!isBlocked(q.u));return p||null;}
+/* ask: the invite goes out, and you head to the table yourself */
+function dateAsk(fid){if(!hrtIsFriend(fid)||isBlocked(fid)||!window.__gardens||!window.__gardens.invite)return false;
+  const pl='g:'+(visiting?visiting.id:myId)+':date';if(!window.__gardens.invite(fid,pl))return false;dateSent[fid]=Date.now();dateGo(pl);return true;}
+/* go to the date: the garden's café, then the free chair at the table for two */
+function dateGo(pl){const g=pl.split(':')[1],inG=(visiting?visiting.id:myId)===g;
+  if(inG&&scene==='house'&&hroom===5){dateSit();return;}
+  if(inG)goScene('cafe');else invGo(pl.replace(/:date$/,':cafe'));
+  let n=0;const w=()=>{if(scene==='house'&&hroom===5&&n>2){dateSit();return;}if(++n<40)setTimeout(w,250);};setTimeout(w,250);}   /* once the café is there */
+function dateSit(){if(scene!=='house'||hroom!==5||DATE_SEATS.includes(cSeat))return;const tk=cSeatsTaken(),i=DATE_SEATS.find(k=>!tk.has(k));if(i===undefined)return;
+  const o=CF_OBJ.find(q=>q.seat===i);if(cSeat!==null)cafeStand();cGo(o.x,o.y,()=>{const t2=cSeatsTaken(),j=t2.has(i)?DATE_SEATS.find(k=>!t2.has(k)):i;if(j!==undefined)cafeSit(j);});}   /* the friend may have just sat in that chair */
+/* every café frame: the time together, the hearts over the table, the end of the date */
+function dateTick(dt){const p=datePartner(),cx=CF_LOVE[0]+1,cy=CF_LOVE[1]-22;
+  dateFx=dateFx.filter(h=>(h.a+=dt)<h.l);dateFx.forEach(h=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.vx*=.97;});
+  if(!p){dateT=0;return;}
+  const m=hrtMine(),day=hrtDay(),done=m.dt&&m.dt[p.u]===day;dateT+=dt;dateSpawn-=dt;
+  if(dateSpawn<=0){dateSpawn=done?1.6:.8;dateFx.push({x:cx+(Math.random()*16-8),y:cy,vx:(Math.random()-.5)*4,vy:-9-Math.random()*4,a:0,l:2.2});}
+  if(!done&&dateT>=DATE_T){m.dt=m.dt||{};m.dt[p.u]=day;hrtAdd(p.u,'date');clearTimeout(hrtSaveT);hrtSaveT=setTimeout(()=>window.__hearts&&window.__hearts.save(m),800);
+    for(let i=0;i<16;i++)dateFx.push({x:cx+(Math.random()*10-5),y:cy+4,vx:(Math.random()-.5)*36,vy:-16-Math.random()*16,a:0,l:1.4+Math.random()*.6});
+    try{Sfx.yay(.6);buzz('win');}catch(e){}setTimeout(()=>cfIda(['You two look lovely together.','That table suits you two.','Come back soon, you two.'][Math.floor(Math.random()*3)],4200),900);}}
+/* the hearts, drawn in the café after everything else (03-cafe.js) */
+function dateDraw(){dateFx.forEach(h=>{const k=Math.max(0,2*(h.a/h.l)-1),x=Math.round(h.x),y=Math.round(h.y);
+  [[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]].forEach(([a,b])=>RD(x+a-1,y+b,1,1,'#e8506c',k));RD(x-1,y+1,1,1,'#f4a7b9',k);});}
+window.__date={partner:()=>{const p=datePartner();return p?p.u:null;},t:()=>dateT,done:fid=>!!(hrtMine().dt&&hrtMine().dt[fid]===hrtDay()),fx:()=>dateFx.length,ask:fid=>dateAsk(fid),go:pl=>dateGo(pl),sit:()=>dateSit(),skip:s=>{dateT+=s;}};   /* the tests */
 /* ================= letters to friends (Sisi, 15 Dec 2026: "man sollte Freunden Briefe schreiben können und die kommen
    dann in deren Briefkasten an") =================
    A signed-in friend writes a short letter (200 characters) from your mailbox ("Write"), from their mailbox when visiting,
@@ -26783,7 +26824,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797419103"></script>
+<script src="config.js?v=1797419701"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -26951,7 +26992,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 12:05';
+  const BUILD = '16.12. 12:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -27049,7 +27090,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
   const pingFns = [], docFns = [], invFns = [];
-  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest)
+  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest, or a date in its café)
   let docTimer = null;
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -27960,7 +28001,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 12:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 12:15';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

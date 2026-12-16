@@ -2513,6 +2513,42 @@ JOURNEYS += [
 ]
 
 
+def date(pw, chk, device):
+    # Sisi (16 Dec 2026): dates between friends. Sisi asks André on a date; both sit at the café's table for two; after a
+    # minute together hearts burst and each side adds date points to its own hearts row.
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI)
+        a.evaluate("()=>window.__invite.befriend('uid-andre')")
+        sent = a.evaluate("()=>window.__date.ask('uid-andre')")
+        chk("Sisi asks André on a date", sent is True, str(sent))
+        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "") == "Sisi asks you on a date at Café Puck.", 6000)
+        chk("André: Sisi asks you on a date at Café Puck.", got, str(b.evaluate("()=>window.__invite.card()")))
+        chk("his button says Yes!", b.locator(".invcard .invgo").inner_text().strip() == "Yes!")
+        if got:
+            b.locator(".invcard .invgo").click()
+        both = wait_text_fn(a, lambda: a.evaluate("()=>window.__date.partner()") == "uid-andre", 15000)
+        chk("both sit at the table for two", both, f"{a.evaluate('()=>window.__cafe().seat')} / {b.evaluate('()=>window.__cafe().seat')}")
+        chk("in her garden's café", b.evaluate("()=>window.__invite.place()") == "g:" + SISI + ":cafe", str(b.evaluate("()=>window.__invite.place()")))
+        a.wait_for_timeout(2500)
+        chk("hearts rise over the table", a.evaluate("()=>window.__date.fx()") > 0)
+        a.screenshot(path="/tmp/date-%s.png" % ("phone" if device is PHONE else "desk"))
+        a.evaluate("()=>window.__date.skip(60)"); a.wait_for_timeout(1500)
+        chk("after a minute the date is done", a.evaluate("()=>window.__date.done('uid-andre')") is True)
+        chk("date points in her own hearts row", a.evaluate("()=>window.__hearts_t('uid-andre').mine") == 3, str(a.evaluate("()=>window.__hearts_t('uid-andre')")))
+        a.wait_for_timeout(900)
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D date", date, DESKTOP),
+    ("P date", date, PHONE),
+]
+
+
 def seesaw_two(pw, chk, device):
     # Sisi (10 Dec 2026): flung off the seesaw, the flight and the head landing weren't in sync on the other screen.
     # Now every screen plays it from the start and end the flung player sends once.

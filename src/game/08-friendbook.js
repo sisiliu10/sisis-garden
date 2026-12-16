@@ -208,6 +208,8 @@ function renderFbPage(){
       iv.disabled=!!(invSent[gd.id]&&Date.now()-invSent[gd.id]<60000);
       iv.onclick=()=>{if(window.__gardens&&window.__gardens.invite&&window.__gardens.invite(gd.id,pl)){invSent[gd.id]=Date.now();iv.textContent='Invite sent';iv.disabled=true;toast('Invite sent to '+gd.data.name+'.',2400);}else toast('Couldn’t reach '+gd.data.name+' just now.',2400);};
       acts.appendChild(iv);}
+    if(friend&&!SOLO&&onlineIds().has(gd.id)){const dn=dateSent[gd.id]&&Date.now()-dateSent[gd.id]<60000,db=el('button','fbtn fpaper',dn?'Asked':'♥ Ask on a date');db.type='button';db.disabled=!!dn;   /* dates (10-hearts.js) */
+      db.onclick=()=>{gardensM.classList.remove('show');fbPage=null;if(!dateAsk(gd.id))toast('Couldn’t reach '+gd.data.name+' just now.',2400);};acts.appendChild(db);}
     if(friend&&ltrCan(gd.id)){const lw=el('button','fbtn fpaper','✉ Write a letter');lw.type='button';lw.onclick=()=>{gardensM.classList.remove('show');fbPage=null;ltrWrite(gd.id);};acts.appendChild(lw);}   /* letters (10-letter.js) */
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
@@ -254,8 +256,10 @@ document.body.appendChild(invCard);let invTimer=null,invNow=null;
 function invShow(from,pl){const gd=(gardensList||[]).find(x=>x.id===from);
   if(!gd||!isFriend(gd)||isBlocked(from)||SOLO)return;   // only friends, never someone you blocked
   if(invPlaceNow()===pl)return;   // already there
+  if(pl.endsWith(':date')&&!hrtIsFriend(from))return;
   const avb=invCard.querySelector('.invav');avb.textContent='';try{avb.appendChild(avatarCv(gd.data.look,'fbav'));}catch(e){}   // who is inviting, at a glance (Vera)
-  invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+' invites you to '+invWhere(pl,from)+'.';
+  const dt=pl.endsWith(':date');invNow={from,pl};invCard.querySelector('.invt').textContent=(gd.data.name||'A friend')+(dt?' asks you on a date at Café Puck.':' invites you to '+invWhere(pl,from)+'.');
+  invCard.querySelector('.invgo').textContent=dt?'Yes!':'Go';
   invCard.hidden=false;try{Sfx.pop?Sfx.pop():Sfx.bub(.5);}catch(e){}clearTimeout(invTimer);invTimer=setTimeout(invHide,30000);}
 // the place, as the invited friend reads it
 function invWhere(pl,from){if(pl==='arc')return 'the arcade';if(pl==='isle')return 'the Idea Island';
@@ -268,7 +272,7 @@ function invGo(pl){const room=pl.startsWith('g:')?pl.split(':')[2]:'';
   const g=pl.split(':')[1],then=()=>{if(room)setTimeout(()=>goScene(room),450);};
   if(g===myId){goHome();then();return;}
   const gd=(gardensList||[]).find(x=>x.id===g);if(gd){visit(gd);then();}else toast('That garden isn’t loaded yet. Try again in a moment.',2600);}
-invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n)invGo(n.pl);};
+invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n){if(n.pl.endsWith(':date'))dateGo(n.pl);else invGo(n.pl);}};
 invCard.querySelector('.invno').onclick=invHide;
 if(window.__gardens&&window.__gardens.onInvite)window.__gardens.onInvite(invShow);
 window.__invite={befriend:id=>{if(home){home.fr=[...new Set(myFr().concat([id]))];}},why:f=>{const g=(gardensList||[]).find(x=>x.id===f);return {list:(gardensList||[]).length,found:!!g,friend:!!(g&&isFriend(g)),blocked:isBlocked(f),me:myId,mine:myFr()};},place:()=>invPlaceNow(),show:(f,p)=>invShow(f,p),card:()=>invCard.hidden?null:invCard.querySelector('.invt').textContent,go:p=>invGo(p)};
