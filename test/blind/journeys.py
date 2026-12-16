@@ -1000,6 +1000,32 @@ def twofold(pw, chk, device):
         c.close()
 
 
+# --- Bean Hop: our own frog-up-the-beanstalk cabinet right of the claw machine (Sisi, 16 Dec 2026) ----------
+def bean_hop(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    H = lambda: pg.evaluate("()=>window.__hop()")
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        chk("the arcade has a Bean Hop cabinet", goto_arcade(c) and "hop" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
+        c.point(*pg.evaluate("()=>window.__arcSpot('hop')"))
+        chk(("tap" if c.mobile else "click") + " the green cabinet: you walk over and the game opens", wait_text_fn(pg, lambda: H()["open"], 12000) and wait_seen(pg, pg.locator("#arcCv"), 3000))
+        bb = pg.locator("#arcCv").bounding_box(); cx, cy = bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
+        x0 = H()["x"]
+        if c.mobile:   # hold a finger on the right side of the screen: the round starts and the frog drifts right
+            pg.mouse.move(bb["x"] + bb["width"] - 10, cy); pg.mouse.down()
+        else:
+            pg.mouse.click(cx, cy); pg.keyboard.down("ArrowRight")
+        chk("the round starts and the frog jumps by itself", wait_text_fn(pg, lambda: H()["st"] == "play" and H()["y"] < -5, 3000), str(H()))
+        chk(("holding right" if c.mobile else "the arrow key") + " steers the frog to the right", wait_text_fn(pg, lambda: H()["x"] > x0 + 20, 3000), str(H()))
+        if c.mobile: pg.mouse.up()
+        else: pg.keyboard.up("ArrowRight")
+        chk("the score counts how high the frog got", H()["best"] > 15, str(H()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        chk("Escape closes the cabinet", not seen(pg.locator("#arcM")))
+    finally:
+        c.close()
+
+
 # --- the arcade hall: a big room that fills the phone, a sofa to sit on --------------
 def arcade_hall(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1757,6 +1783,8 @@ JOURNEYS = [
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
     ("P arcade hall", arcade_hall, PHONE),
+    ("D bean hop", bean_hop, DESKTOP),
+    ("P bean hop", bean_hop, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
     ("P kitchen", kitchen, PHONE),

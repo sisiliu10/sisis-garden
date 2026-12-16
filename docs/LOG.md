@@ -2,6 +2,13 @@
 
 Newest on top. A few lines per session: built, decided, assumed.
 
+## 16 Dec 2026, Bean Hop (Sisi: "sowas wie b bounce")
+- Built: `src/game/10-hop.js`, arcade key 'hop', "Bean Hop": our own endless jumper (no brand game copied). A pond frog hops up
+  a giant beanstalk by itself; hold left/right (arrows on a computer). Green leaves hold, dry ones crumble, some sway,
+  mushroom = high jump, flies +3, magpies knock you off unless you land on them. Sky goes day, dusk, starry night.
+  Green cabinet left of the exit, right of the claw. Journey "bean hop".
+- On branch claude/project-thread-36hb9p, NOT live: waiting for Sisi's OK on /mnt/project-files/bean-hop/.
+
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
