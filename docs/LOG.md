@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 00:45: die zwei Schilder weg (live, Sisi: "Das mit den 2 Schildern weg")
+- Das Beet-Schild am Brunnen und das Haus-Schild auf der Farm sind raus (`FARM_SIGNS=[]`). Zwischen Garten und Farm geht es weiter über Laufen, Wischen und die Karte.
+
 ## 17 Dec 2026, 00:35: Bäume zurück (live, Sisi: "Bäume zurück")
 - Die runden Bäume und Büsche um die Farm sind wieder da (`FARM_TREES='round'`). Der Tannenrand rechts bleibt weg, bis Sisi ihn zurückwill.
 
