@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13604],["10-shiba.js",13606],["10-coins.js",13665],["10-paths.js",14515],["10-potion.js",14608],["10-car.js",14880],["10-toys.js",15020],["10-zoo.js",15199],["10-whimsy.js",15628],["10-veg.js",15977],["10-gift.js",16860],["10-hearts.js",16922],["10-letter.js",16954],["10-travel.js",17149],["10-flora.js",17289],["10-lawn.js",17441],["10-alpaca.js",17589],["03-barn.js",17964],["10-folk.js",18178],["10-town.js",18219],["10-serve.js",18329],["10-burger.js",18606],["10-house.js",19701],["10-cave.js",20017],["10-arcade.js",20215],["10-crush.js",20436],["10-twofold.js",20640],["10-claw.js",20956],["10-booth.js",21141],["10-coop.js",21288],["10-egg.js",21729],["10-hive.js",21841],["11-sfx.js",22023],["12-compost-chat.js",22312],["12-safety.js",22474],["12-pinboard.js",22568],["12-records.js",22647],["12-polish.js",22691],["12-likes.js",22903],["12-levels.js",23026],["12-juice.js",23150],["12-portal.js",23345],["12-first.js",23434],["13-loop.js",23553]],"gl":3,"b":26853};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-dogsheet.js",13604],["10-shiba.js",13606],["10-coins.js",13665],["10-paths.js",14515],["10-potion.js",14608],["10-car.js",14880],["10-toys.js",15020],["10-zoo.js",15199],["10-whimsy.js",15628],["10-veg.js",15977],["10-gift.js",16860],["10-hearts.js",16922],["10-letter.js",16954],["10-travel.js",17149],["10-flora.js",17289],["10-lawn.js",17441],["10-alpaca.js",17589],["03-barn.js",17964],["10-folk.js",18178],["10-town.js",18219],["10-serve.js",18329],["10-burger.js",18614],["10-house.js",19709],["10-cave.js",20025],["10-arcade.js",20223],["10-crush.js",20444],["10-twofold.js",20648],["10-claw.js",20964],["10-booth.js",21149],["10-coop.js",21296],["10-egg.js",21737],["10-hive.js",21849],["11-sfx.js",22031],["12-compost-chat.js",22320],["12-safety.js",22482],["12-pinboard.js",22576],["12-records.js",22655],["12-polish.js",22699],["12-likes.js",22911],["12-levels.js",23034],["12-juice.js",23158],["12-portal.js",23353],["12-first.js",23442],["13-loop.js",23561]],"gl":3,"b":26861};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797421253',
+      release: 'garden@1797423687',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797421253'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797423687'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -21329,14 +21329,22 @@ window.__serveEnd=()=>{if(srv){srv.t0-=SRV_TIME*1000;}};
    Minigame spielen kann"). Room pixels; a tap on it opens the game at once. */
 const SRV_PIN={x:CF_MACH+8,y:-26,w:28,h:30};
 function srvPinBox(){return [SRV_PIN.x-2,SRV_PIN.y-2,SRV_PIN.x+SRV_PIN.w+2,SRV_PIN.y+SRV_PIN.h+6];}
-function srvPinTap(lx,ly){const b=srvPinBox();if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){openServe();return true;}return false;}
-function srvPinDraw(t){const K=SRV_INK,P=SRV_PAP,b=Math.round(Math.sin(t*2.2)),x=SRV_PIN.x,y=SRV_PIN.y+b,w=SRV_PIN.w,h=SRV_PIN.h;
+/* on a tall phone, scrolled down to the terrace, the sticker slid half under the top-right buttons ("Serve" peeking out between
+   Friends and Add, 16 Dec 2026): it stays away while a button covers its spot and comes back when you walk up. Button rects
+   are read twice a second, not every frame. */
+let srvHudAt=-1e9,srvHudR=[];
+function srvPinHid(){const n=performance.now();if(n-srvHudAt>500){srvHudAt=n;srvHudR=[...document.querySelectorAll('.hud.r .btn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());}
+  const b=srvPinBox(),x0=(RX+b[0])*S,x1=(RX+b[2])*S,y0=(RY+b[1]-1)*S;
+  return srvHudR.some(q=>q.right>x0&&q.left<x1&&q.bottom+4>y0);}
+function srvPinTap(lx,ly){const b=srvPinBox();if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]&&!srvPinHid()){openServe();return true;}return false;}
+function srvPinDraw(t){if(srvPinHid())return;const K=SRV_INK,P=SRV_PAP,b=Math.round(Math.sin(t*2.2)),x=SRV_PIN.x,y=SRV_PIN.y+b,w=SRV_PIN.w,h=SRV_PIN.h;
   if(scene==='house'&&cfFine())fRRo(x-1,y-1,w+2,h+2,P,3,K);else srvBox(x-1,y-1,w+2,h+2,P,K);
   const m=x+Math.floor(w/2);R(m-3,y+h,7,1,P);R(m-3,y+h+1,1,1,K);R(m+3,y+h+1,1,1,K);R(m-2,y+h+1,5,1,P);R(m-2,y+h+2,1,1,K);R(m+2,y+h+2,1,1,K);R(m-1,y+h+2,3,1,P);R(m-1,y+h+3,3,1,K);
   const ux=x+9,uy=y+5;R(ux,uy,10,13,K);R(ux+1,uy+1,8,11,'#eef3f2');R(ux+1,uy+8,8,4,'#5a3420');R(ux+1,uy+5,8,3,'#f6ead2');R(ux+1,uy+1,1,4,P);
   R(ux+10,uy+3,2,1,K);R(ux+11,uy+3,1,5,K);R(ux+10,uy+7,2,1,K);R(ux+3,uy-2,4,3,K);R(ux+4,uy-1,2,1,'#d9483b');
   if(Math.floor(t*1.5)%3===0){R(x+3,y+4,1,1,'#ffd23f');R(x+w-5,y+6,2,1,'#ffd23f');R(x+w-4,y+5,1,3,'#ffd23f');}
   srvText('Serve',m,y+h-10,8,K,'center');}
+window.__servePinHid=()=>{srvHudAt=-1e9;return srvPinHid();};
 window.__servePin=()=>{const b=srvPinBox();return [Math.round((RX+(b[0]+b[2])/2)*S),Math.round((RY+(b[1]+b[3])/2)*S)];};
 window.__serveScore=n=>{if(srv)srv.score=n;};
 /* Burgermeister. An independent kiosk on the map. All scores are local to the player.
@@ -26848,7 +26856,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797421253"></script>
+<script src="config.js?v=1797423687"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27016,7 +27024,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 12:40';
+  const BUILD = '16.12. 13:21';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28026,7 +28034,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 12:40';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 13:21';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

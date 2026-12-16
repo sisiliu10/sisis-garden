@@ -1543,6 +1543,13 @@ def serve(pw, chk, device):
         chk("Again starts a new round", wait_text_fn(pg, lambda: S_()["mode"] == "play" and S_()["score"] == 0, 1500), str(S_()))
         pg.keyboard.press("Escape")
         chk("Escape closes it, back in the café", wait_text_fn(pg, lambda: S_() is None, 1500) and pg.evaluate("()=>window.__cafe().room"), str(S_()))
+        # 16 Dec 2026: scrolled down to the terrace on a tall phone, "Serve" peeked out between the Friends and Add stickers
+        pg.evaluate("()=>window.__cafeGo(80,352)"); pg.wait_for_timeout(700)
+        clash = pg.evaluate("()=>{const b=window.__servePin(),h=[...document.querySelectorAll('.hud.r .btn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());"
+                            "return !window.__servePinHid()&&h.some(q=>q.left<b[0]+30&&q.right>b[0]-30&&q.bottom+4>b[1]-30);}")
+        chk("on the terrace the Serve sticker never sits under the top buttons", not clash)
+        pg.evaluate("()=>window.__cafeGo(116,110)"); pg.wait_for_timeout(700)
+        chk("back by the bar the Serve sticker is there again", not pg.evaluate("()=>window.__servePinHid()"))
     finally:
         c.close()
 
