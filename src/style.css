@@ -2283,3 +2283,12 @@ html,body{touch-action:manipulation}
 .alpthrown{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:3}
 .alppop.back{z-index:0}
 .alppic{z-index:1}
+/* laying paths (10-paths.js): three stickers floating at the top, no box */
+#pthBar{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));z-index:40;display:flex;justify-content:center;pointer-events:none}
+#pthBar .pthT{display:flex;gap:6px;pointer-events:auto}
+#pthBar .acell{width:78px;gap:2px}
+#pthBar .acell img{width:52px;height:52px}
+#pthBar .acell b{color:#fffdf7;text-shadow:var(--out)}
+#pthBar .acell.on img{transform:translateY(-3px)}
+#pthBar .acell.on b{color:#ffd23f}
+body.pathing #chatBar,body.pathing .frtip{display:none}

@@ -108,9 +108,10 @@ function beginTravelTouch(e){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
-  if(bigDragDown(e)){travelTouch=null;return;}
-  vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
+  if(pth)pthDown(e);   /* laying paths (10-paths.js): a tap or a hold-and-draw lays sand, a swipe still scrolls */
+  else if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
+  else if(bigDragDown(e)){travelTouch=null;return;}
+  else vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }

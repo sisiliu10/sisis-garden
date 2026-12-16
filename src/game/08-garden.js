@@ -231,7 +231,7 @@ function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 function gardenDown(e){
-  if(voy)return;
+  if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
   if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
   if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}

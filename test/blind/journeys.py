@@ -2680,6 +2680,35 @@ def level_rewards(pw, chk, device):
     finally:
         c.close()
 
+# --- paths (Sisi, 16 Dec 2026): "+ Add" -> "Paths": lay, lift and move the sand paths yourself
+def paths(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("pt")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Pat")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        P = lambda js: pg.evaluate("()=>window.__paths." + js)
+        chk("the garden starts with its usual paths", P("has(120,450)") and P("has(120,650)") and not P("saved()"))
+        pg.evaluate("()=>{document.querySelectorAll('.frtip').forEach(m=>m.hidden=true);window.__avAt(120,470)}"); pg.wait_for_timeout(500)
+        c.press(pg.locator("#bAdd")); pg.wait_for_timeout(300)
+        c.press(pg.locator("#aPath")); pg.wait_for_timeout(300)
+        chk("Paths opens the path stickers", P("on()") and seen(pg.locator("#pthBar [aria-label=Erase]")))
+        n0 = P("n()")
+        x, y = pg.evaluate("()=>window.__garden(60,470)"); c.point(x, y); pg.wait_for_timeout(400)
+        chk("a tap lays a piece of path, and it is saved", P("has(60,470)") and P("saved()") and P("n()") > n0, str(P("n()")))
+        c.press(pg.locator("#pthBar [aria-label=Erase]")); pg.wait_for_timeout(200)
+        x, y = pg.evaluate("()=>window.__garden(120,450)"); c.point(x, y); pg.wait_for_timeout(400)
+        chk("Erase lifts a piece of the old path", not P("has(120,450)"))
+        c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(200)
+        chk("Done closes it", not P("on()") and not seen(pg.locator("#pthBar")))
+        pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)
+        chk("after a reload your paths are still there", P("has(60,470)") and not P("has(120,450)"))
+    finally:
+        c.close()
+
+JOURNEYS += [("D paths", paths, DESKTOP), ("P paths", paths, PHONE)]
+
 JOURNEYS += [
     ("D level rewards", level_rewards, DESKTOP),
     ("P level rewards", level_rewards, PHONE),

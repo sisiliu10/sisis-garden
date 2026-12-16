@@ -242,10 +242,8 @@ function farmLandscape(win){
       R(x+Math.floor(rand()*(w-2)),y+Math.floor(rand()*h),2,1,rand()<.5?'#caa476':'#d9c4a3');
     }
   }
-  farmTrail(111,602,18,99);
   for(const [x,y] of [[119,589],[121,596]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
-  farmTrail(40,685,BARN_ON?158:89,14);   /* without the barn the right arm stops at the main path */
-  if(BARN_ON)farmTrail(173,680,14,10);
+  /* the farm paths are cells now (10-paths.js, PTH_DEFAULT) */
 
   /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
      garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
