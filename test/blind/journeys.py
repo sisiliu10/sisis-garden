@@ -2672,9 +2672,8 @@ def level_rewards(pw, chk, device):
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
         pg.evaluate("()=>window.__avAt(170,560)"); pg.wait_for_timeout(600)
         x, y = pg.evaluate("()=>window.__lvMe()"); c.point(x, y)
-        chk("tapping yourself shows Wave, not yet Dance", wait_seen(pg, c.btn("Wave"), 3000) and pg.get_by_role("button", name="Dance").count() == 0)
-        c.press(c.btn("Wave")); pg.wait_for_timeout(300)
-        chk("you wave", V()["gest"] == 1 and not V()["menu"], str(V()))
+        pg.wait_for_timeout(500)
+        chk("tapping yourself shows no Wave or Dance (Sisi: ganz raus)", pg.get_by_role("button", name="Wave").count() == 0 and pg.get_by_role("button", name="Dance").count() == 0)
         pg.evaluate("()=>window.__vgXP(13000)"); pg.wait_for_timeout(600)
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
     finally:
