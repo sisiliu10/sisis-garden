@@ -165,11 +165,11 @@ function alpBgDraw(night){const {W,H,feet}=alpGeo,key=W+'x'+H+night;if(key===alp
   for(let x=2;x<W;x+=10){F(x,gr-9,2,11,WK);F(x,gr-9,1,10,WD);}
   const cx=Math.round(W/2-32)+57;F(cx-31,feet-1,32,2,tu);F(cx-34,feet,38,1,tu);}
 /* a need badge: round paper, filled from the bottom, a tiny picture */
-const ALP_ICON={f:['.......g.g.','......gGg..','.....ooGg..','....oOOo...','...oOOo....','...oOo.....','..oOo......','..oo.......','.oo........','.o.........'],
+const ALP_ICON={f:['........G.g','.......gGgG','......gGgG.','.....ooOg..','....oOOOOo.','....hOOOOo.','...ohOOOo..','...oOOooo..','..ohOOOo...','..oOOOo....','.oOOo......','.oo........'],   /* a plump carrot (Sisi, 16 Dec 2026: "schöner") */
   j:['.rr...rr...','rRRr.rRrr..','rRrrrrrrr..','rrrrrrrrr..','.rrrrrrr...','..rrrrr....','...rrr.....','....r......'],
   r:['....yyyy...','..yyyy.....','.yyyy......','.yyy.......','yyyy.......','yyyy.......','yyyy.......','.yyyy......','.yyyyy.....','..yyyyyyy..','....yyyy...'],
   c:['...ww.ww...','..wwwwwww..','.wwWWwwwww.','wwWWwwwwwww','wwwwwwwwwwd','.wwwwwwwdd.','..ddwdddd..','...........']};
-const ALP_ICOL={g:'#3c8a3a',G:'#8fd17c',o:'#cf7652',O:'#f2a03a',r:'#d9483b',R:'#f4a7b9',y:'#dfa868',w:'#fffdf7',W:'#ffffff',d:'#cfd6da'};
+const ALP_ICOL={h:'#f2d16b',g:'#3c8a3a',G:'#8fd17c',o:'#cf7652',O:'#f2a03a',r:'#d9483b',R:'#f4a7b9',y:'#dfa868',w:'#fffdf7',W:'#ffffff',d:'#cfd6da'};
 /* a need: its picture on a round paper badge and, under it, a bar that empties as the need runs low (Sisi, 15 Dec 2026:
    "ersichtlicher dass das eine Energieanzeige ist, die leer gehen kann"); pink and blinking when nearly empty */
 /* a round badge that fills like a jar (Sisi, 15 Dec 2026: chose it over bars; "muss nicht sooo pixelig sein, lieber bessere
@@ -242,7 +242,9 @@ alpM.querySelectorAll('.alparr').forEach(a=>a.addEventListener('click',()=>{alpT
   it.addEventListener('pointermove',e=>{if(!d||alpMode==='nap')return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.m=Math.max(d.m,Math.hypot(dx,dy));
     it.style.transform='translate('+(Math.round(dx/3)*3)+'px,'+(Math.round(dy/3)*3)+'px)';});
   it.addEventListener('pointerup',e=>{if(!d)return;const r=alpM.querySelector('.alptile').getBoundingClientRect(),hit=e.clientX>r.left-30&&e.clientX<r.right&&e.clientY>r.top-30&&e.clientY<r.bottom;
-    const tap=d.m<12;d=null;it.style.transform='';if(alpMode==='nap'){if(tap)alpBedTap(it.dataset.v);return;}if(tap||hit)alpAct('Feed',it.dataset.v);});
+    const tap=d.m<12;d=null;it.style.transform='';if(alpMode==='nap'){if(tap)alpBedTap(it.dataset.v);return;}
+    /* food goes to Mochi only by dragging it there (Sisi, 16 Dec 2026); a tap just wiggles it */
+    if(hit&&!tap)alpAct('Feed',it.dataset.v);else{it.classList.remove('no');void it.offsetWidth;it.classList.add('no');buzz('tap');}});
   it.addEventListener('pointercancel',()=>{d=null;it.style.transform='';});}
 /* tap the name on your own card to rename it */
 alpM.querySelector('#alpN').addEventListener('click',()=>{if(visiting)return;const nm=alpM.querySelector('#alpN');if(nm.querySelector('input'))return;
@@ -278,15 +280,15 @@ function alpVegArt(k){const a=VEG_ART[k]||VEG_ART.carrot,[rows,pal]=a,c=document
 /* Feed: float, three bites, happy */
 function alpFeedShow(vk,done){const tile=alpTile();if(!tile){done();return;}alpBusy=true;alpBrushSet(false);
   const v=alpVegArt(vk);v.className='alpfood';v.style.width=v.width*ALP_PX+'px';v.style.height=v.height*ALP_PX+'px';v.style.left=(36-Math.round(v.width/2)*ALP_PX)+'px';v.style.top=(88-Math.round(v.height/2)*ALP_PX)+'px';tile.append(v);alpM.querySelector('.alptray').classList.add('busy');
-  try{Sfx.pop?Sfx.pop():Sfx.plop();}catch(e){}let n=0;
+  try{Sfx.pop?Sfx.pop():Sfx.plop();}catch(e){}let n=0;buzzAt([330,660,990,1180]);   /* one tick per bite, the last for the happy end */
   const step=()=>{if(!alpM.classList.contains('show')){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpBusy=false;alpFace={eyes:'',mouth:0};done();return;}
     if(n>=6){v.remove();alpM.querySelector('.alptray').classList.remove('busy');alpFaceSet({eyes:'happy'},1100);for(let i=0;i<3;i++)setTimeout(()=>alpPop('heart',(6+Math.round(Math.random()*8))*8,-4,'up'),i*160);
-      try{Sfx.sit(.5);}catch(e){}buzz('double');alpBusy=false;done();return;}
+      try{Sfx.sit(.5);}catch(e){}alpBusy=false;done();return;}
     const open=n%2===0;alpFaceSet({eyes:n>3?'happy':'',mouth:open?1:0});
-    if(!open){try{Sfx.bite();}catch(e){}buzz('tick');const b=(n+1)/2;v.style.clipPath='inset('+Math.round(b*30)+'% 0 0 0)';
+    if(!open){try{Sfx.bite();}catch(e){}const b=(n+1)/2;v.style.clipPath='inset('+Math.round(b*30)+'% 0 0 0)';
       for(let i=0;i<2;i++)alpPop('crumb',(5+Math.round(Math.random()*3))*8,11*8,'fall');}
-    n++;setTimeout(step,n===1?380:170);};
-  setTimeout(step,450);}
+    n++;setTimeout(step,n===1?200:165);};
+  setTimeout(step,130);}
 /* Brush: the brush follows your finger over the wool */
 function alpBrushSet(on){alpBrushOn=!!on&&!visiting;const tile=alpTile();if(!tile)return;tile.classList.toggle('brushing',alpBrushOn);
   let b=tile.querySelector('.alpbrush');if(alpBrushOn&&!b){b=document.createElement('img');b.src=alpIcon('Brush');b.alt='';b.className='alpbrush wait';b.style.left='138px';b.style.top='132px';tile.append(b);}
