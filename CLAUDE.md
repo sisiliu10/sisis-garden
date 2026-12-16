@@ -273,7 +273,8 @@ login: Supabase. Email: Resend.
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
-  10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).
+  10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
+  (place `g:<garden>:date`); both sit at the café's candle table (seats 7/8), hearts rise, after 60 s +3 points once a day (`dt`). Friends only, not on CrazyGames. Journey "date". No harvesting together (Sisi, 15 Dec 2026).
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its

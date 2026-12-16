@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 22:40: Dates zwischen Freunden (live)
+- Sisi: "Add a dating component", gewählt: Dates zwischen Freunden (keine Fremden, kein Matching, nicht auf CrazyGames). Sticker "Date" beim Antippen eines Freundes, "♥ Ask on a date" im Freundebuch (online). Einladung über die Lobby (`g:<garten>:date`), Karte "X asks you on a date at Café Puck." Yes!/Not now. Beide setzen sich an den Kerzentisch (Plätze 7/8), Herzen steigen; nach 60 s Herzregen, Ida sagt etwas Nettes, +3 Herzpunkte einmal am Tag pro Freund (`dt` im hearts-Row). Code in `10-hearts.js`, Journey "date". Sisi: "Live".
+
 ## 16 Dec 2026, 13:13: Serve-Schild nicht mehr unter den Knöpfen (live, tägliche Session)
 - Am hohen Handy (390 x 844) lag das "Serve"-Schild über der Kaffeemaschine halb unter den Knöpfen Friends/Add, sobald man zu den unteren Tischen oder zur Terrasse ging (Kamera am unteren Rand). Jetzt bleibt es weg, solange ein Knopf seinen Platz verdeckt (`srvPinHid` in 10-serve.js, Knopf-Rechtecke zweimal pro Sekunde gelesen), und ist an der Theke wieder da. Computer unverändert. Kamera und Café-Konstanten nicht angefasst.
 - Journey "serve" prüft beides. `--quick` ALL PASS, danach voller Lauf ALL PASS (127 Journeys; seesaw two, garden level, swipe glide erst im zweiten Versuch, unter Last).
