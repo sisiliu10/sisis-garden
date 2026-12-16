@@ -3146,8 +3146,14 @@ def alpaca_card(pw, chk, device):
         st = A()
         chk("away for three days: the bars are low but never empty", all(st[k] == 1 for k in "fjrc"), str(st))
         pg.evaluate("()=>{window.__alpSkip=0}")
+        pg.evaluate("()=>window.__alpSet({j:3})"); pg.wait_for_timeout(200)
         c.press(pg.locator("#alpM button[data-k=Ride]"))
-        chk("Ride closes the card and you get on", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__alpRiding()"), 6000) and not seen(card))
+        chk("Play keeps the screen open and puts a ball in the tray", seen(card) and seen(pg.locator("#alpM .alpitem .alpball")))
+        ball = pg.locator("#alpM .alpitem").bounding_box()
+        pg.mouse.move(ball["x"] + ball["width"] / 2, ball["y"] + ball["height"] / 2); pg.mouse.down()
+        pg.mouse.move(ball["x"] + ball["width"] / 2 + 60, ball["y"] - 20, steps=4); pg.mouse.up()
+        chk("a flick throws the ball, Mochi fetches it: +1 Fun, never riding", wait_text_fn(pg, lambda: A()["j"] == 4, 8000)
+            and seen(card) and not pg.evaluate("()=>window.__alpRiding()"), str(A()))
     finally:
         c.close()
 
