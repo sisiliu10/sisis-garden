@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 13:13: Serve-Schild nicht mehr unter den Knöpfen (live, tägliche Session)
+- Am hohen Handy (390 x 844) lag das "Serve"-Schild über der Kaffeemaschine halb unter den Knöpfen Friends/Add, sobald man zu den unteren Tischen oder zur Terrasse ging (Kamera am unteren Rand). Jetzt bleibt es weg, solange ein Knopf seinen Platz verdeckt (`srvPinHid` in 10-serve.js, Knopf-Rechtecke zweimal pro Sekunde gelesen), und ist an der Theke wieder da. Computer unverändert. Kamera und Café-Konstanten nicht angefasst.
+- Journey "serve" prüft beides. `--quick` ALL PASS, danach voller Lauf ALL PASS (127 Journeys; seesaw two, garden level, swipe glide erst im zweiten Versuch, unter Last).
+- Neues Werkzeug `test/probe.py`: JS im Spiel auf Handy hoch/kurz und Computer ausführen und Werte ausgeben (statt Screenshots raten).
+- Signale: keine neuen Spieler-Schritte (16 Tage), keine Stimmen; Orte 15 Dez: Garten 4, Arcade 3, Café 3. Sentry: keine Fehler.
+- Annahme: ein Schild, das nicht sauber zu zeigen ist, bleibt lieber weg, statt die Maschine zu verdecken.
+
 ## 16 Dec 2026, 12:10: Briefe mit Füller, Malen mit Buntstiften
 - Sisi: "beim Briefe schreiben auf Lamy", "beim Malen auf Faber-Castell", "das Malen bitte nicht im Pixel-Stil".
 - Briefe: Schreibschrift (Homemade Apple, `fonts/`) in königsblauer Tinte auf liniertem Papier, auch beim Lesen; Write-Kachel mit Füller.
