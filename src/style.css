@@ -2285,3 +2285,5 @@ html,body{touch-action:manipulation}
 /* Play: the ball in the tray and in flight (Sisi, 16 Dec 2026) */
 .alpitem .alpball{display:block;width:52px;height:52px;image-rendering:pixelated}
 .alpthrown{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:3}
+.alppop.back{z-index:0}
+.alppic{z-index:1}
