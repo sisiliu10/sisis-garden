@@ -422,6 +422,64 @@ function openBurgermeister(){
   #recipe #hint.bad{color:#ff9797}
   #board{left:50%}
   #burst{bottom:15%;left:74%}
+
+  /* A single ticket, with matching numbers on the prep keys. */
+  #recipe{background:#fffae9;color:#16382b;box-shadow:inset 0 -3px #ddc69b;clip-path:var(--pixel);height:14%;grid-template-columns:46% 54%;grid-template-rows:46% 54%;font-size:clamp(12px,min(3.55cqw,3.55cqh),23px)}
+  #recipe>div:first-child{align-self:end;padding:0 3px}
+  #recipe #burgerName{color:#254638;font-size:.95em}
+  #recipe #hint{color:#134532;font-size:1.15em;letter-spacing:0}
+  #recipe #hint.bad{color:#b52428}
+  #recipe #steps{border-left:2px dashed #ceb88f;background:none;margin:0;padding:0 4%;gap:3px}
+  #recipe #steps .item{height:92%;background:#efdfbf}
+  #recipe #steps .item.next{background:#ffcf55}
+  #recipe #steps .item.done{background:#abd399}
+  .meter,#speed,#trays .food{text-shadow:none;letter-spacing:0}
+  #line,#recipe{transform:none;left:0;right:0;margin:auto}
+  .wish{box-shadow:inset 0 -3px #dbc59f;clip-path:var(--pixel);padding-bottom:1.35cqh;width:100%;max-width:24cqh}
+  .seat{filter:drop-shadow(0 2px #252238) drop-shadow(0 -2px #252238) drop-shadow(2px 0 #252238) drop-shadow(-2px 0 #252238)}
+  .wish:before,.wish:after{display:none}
+  .seat:after{content:'';position:absolute;top:11cqh;width:4cqh;height:2.4cqh;background:#fffdf7;clip-path:polygon(0 0,100% 0,100% 40%,76% 40%,76% 70%,62% 70%,62% 100%,38% 100%,38% 70%,24% 70%,24% 40%,0 40%)}
+  .seat[aria-pressed=true]:after{background:#ffe27c}
+  .seat[aria-pressed=true] .wish{box-shadow:inset 0 -3px #ec9f3b}
+  .tip{width:76%;background:#d9c4a3}
+  .tip i{background:#398452}
+  #station{background:#123728;box-shadow:inset 0 3px #09241b}
+  #trays .food{--surface:#fff3d8;--shade:#d7b583;background:#0a201c;gap:2px;color:#192f26;padding:2px 3px 6px}
+  #trays .food:before{inset:2px 2px 4px;background:var(--surface);box-shadow:inset 0 -3px var(--shade),inset 0 2px #fff9}
+  #trays .food:after{display:none}
+  #trays .food canvas{filter:none;animation:none;max-width:72%;max-height:48%}
+  #trays .food.assist{--surface:#ffd454;--shade:#e7952b;background:#ffdd75}
+  #trays .food.finished{--surface:#bad8ac;--shade:#85af79}
+  #trays .food.finished canvas{opacity:.55}
+  .rank{display:grid;place-items:center;position:absolute;top:10%;left:5%;width:1.28em;height:1.28em;line-height:1;background:#664d37;color:white;font-size:.9em;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+  .assist .rank{background:#153d2d}
+  .finished .rank{background:#337438}
+  #trays .food:has(.rank) canvas{max-width:58%}
+  #trays .food:active{translate:0 2px;filter:brightness(.91)}
+  #speed{background:#0d281e}
+  #track{background:#34614b;box-shadow:0 0 0 2px #071d17}
+  #board,#stack,#sides canvas{filter:none}
+  #paper{background-color:#fffaf0;box-shadow:inset 0 -4px #d4b28a}
+  #recipe #hint,#recipe #burgerName{white-space:nowrap}
+  #recipe #hint.wide{font-size:min(.94em,3.2cqw)}
+  #recipe #burgerName{font-size:min(.94em,3.22cqw)}
+  #recipe #hint{max-width:100%}
+  .seat .face{width:min(97%,24cqh)}
+  #trays .food .label{white-space:nowrap}
+  #trays button.side .label{letter-spacing:-.02em}
+  @media (max-width:710px) and (orientation:portrait),(max-aspect-ratio:4/5){
+    #station{padding-top:1dvh;padding-inline:2vw;gap:.8dvh}
+    #trays{gap:clamp(2px,.55dvh,6px) 1vw}
+    #trays .food{font-size:clamp(13px,3.85vw,21px);height:clamp(48px,8.05dvh,92px)}
+    #trays button.side .label{font-size:.94em}
+    #trays .food canvas{max-height:49%}
+    #trays .food:has(.rank) canvas{margin-left:7%}
+    #speed{width:100vw}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #recipe{width:116cqh;font-size:10px}
+    .rank{font-size:10px}
+  }
   </style>
   <div id="app">
   <section id="kitchen" aria-label="Burger counter">
@@ -881,6 +939,8 @@ function openBurgermeister(){
         orb(tx,ty,9,pine);orb(tx-1,ty-3,7,green);orb(tx-1,ty-7,4,'#4a7a32')
       }
     }
+    // Cool the street behind the guests so the warm food and faces stand out.
+    r(0,rail,w,ground-rail,'#35295455')
     /* U1, raised track, lamps */
     const th=Math.max(11,Math.floor(Math.min(rail*.41,22))),ty=rail-th-4
     const trainLength=Math.max(4,Math.ceil(w/55))
@@ -906,10 +966,30 @@ function openBurgermeister(){
       const l=x<mid?x+10:x-6
       r(l,rail+4,1,12,K);r(l-3,rail+15,7,8,K);r(l-2,rail+16,5,6,gold);r(l-1,rail+16,2,5,P)
     }
+    // Two strings of little bulbs under the viaduct
+    for(const x of [Math.floor(w/3),Math.floor(2*w/3)]){
+      const y=rail+Math.floor(gap*.29)
+      r(x,rail+3,1,y-rail,K)
+      c.globalAlpha=.16;orb(x,y,8,gold);orb(x,y,5,lit);c.globalAlpha=1
+      r(x-1,y-3,3,3,K);r(x-2,y,5,4,gold);r(x-1,y,3,3,P);r(x-1,y+4,3,1,lit)
+    }
     r(0,counter-1,w,h-counter+1,K);r(0,counter,w,h-counter,'#dfa868')
     r(0,counter,w,2,'#f6ead2');r(0,counter+2,w,2,'#c69f72')
     for(let j=counter+7;j<h;j+=11){
       r(0,j,w,1,'#c69f72');for(let x=rand(19);x<w;x+=rand(29)+13)r(x,j-2,rand(11)+3,1,'#f2d16b')
+    }
+    if(w>135&&h>130){
+      const y=counter+Math.floor((h-counter)*.57)
+      for(const [x,col,shade] of [[5,'#db443a','#972838'],[17,gold,'#ca782e']]){
+        r(x,y,12,2,'#8a5a36')
+        r(x,y-14,10,15,K);r(x+1,y-16,8,2,K);r(x+2,y-18,6,2,K);r(x+4,y-22,2,4,K)
+        r(x+1,y-13,8,13,col);r(x+2,y-15,6,3,col);r(x+7,y-13,2,13,shade)
+        r(x+2,y-13,1,9,lit);r(x+2,y-9,6,5,P);r(x+3,y-8,4,2,green)
+      }
+      const x=w-28
+      r(x,y-12,23,14,K);r(x+1,y-11,21,11,'#1f5a2e');r(x+1,y-11,21,2,'#568560')
+      r(x+3,y-8,17,7,K);r(x+4,y-7,15,5,P);r(x+5,y-6,13,1,'#d9c4a3');r(x+6,y-4,11,1,'#d9c4a3')
+      r(x+2,y-14,19,2,K);r(x+4,y-16,15,4,P);r(x+6,y-18,10,2,P)
     }
     r(0,h-4,w,4,'#8a5a36');r(0,h-4,w,1,'#6b4430')
   }
@@ -969,11 +1049,18 @@ function openBurgermeister(){
       const b=elem('button','food bevel')
       b.dataset.key=key
       b.classList.toggle('side',sides.has(key))
-      b.title=game.name(key)+' ('+(i+1)+')'
+      b.title=game.name(key)
       b.setAttribute('aria-label',game.name(key))
       const span=elem('span','label')
       span.textContent=labels[key]
       b.append(game.image(key),span)
+      const step=game.order.indexOf(key)
+      if(step>=0){
+        const rank=elem('span','rank')
+        b.title+=' ('+(step+1)+')'
+        rank.textContent=step+1
+        b.append(rank)
+      }
       b.addEventListener('click',()=>place(key))
       trays.append(b)
     })
@@ -1048,14 +1135,18 @@ function openBurgermeister(){
     }
     for(const b of trays.children){
       b.disabled=game.out
-      b.classList.toggle('assist',game.count===0&&b.dataset.key===game.want)
+      const step=game.order.indexOf(b.dataset.key)
+      const done=step>=0&&step<game.progress
+      b.classList.toggle('assist',b.dataset.key===game.want)
+      b.classList.toggle('finished',done)
+      if(step>=0)b.querySelector('.rank').textContent=done?'✓':step+1
     }
     const hint=$('#hint')
     hint.classList.toggle('bad',!!warning)
     if(game.out)hint.textContent='Served!'
-    else if(warning)hint.textContent='−1s · Tap '+labels[game.want]
-    else if(!game.started)hint.textContent='Tap '+labels[game.want]+' to start'
-    else hint.textContent='Tap '+labels[game.want]
+    else if(warning)hint.textContent='−1s · Tap '+(game.progress+1)
+    else hint.textContent='Tap '+(game.progress+1)+' · '+labels[game.want]
+    hint.classList.toggle('wide',hint.textContent.length>14)
   }
   function flash(text,bad=false){
     const tag=elem('span',bad?'loss':'gain')
@@ -1163,10 +1254,10 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Tap a guest, then the ingredients in order. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
+      '<p>Tap a guest. Follow the gold keys from 1 upwards. Auto-serve earns 20 points, plus 10 if the green bar is still visible.</p>'+
       '<p>Each tap earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
       '<p>60 seconds from your first tap. Double points in the last 10!</p>'+
-      '<small class="keyboard">1–9 for food · Q / W to switch · Esc to pause</small>'+
+      '<small class="keyboard">Numbers for steps · Q / W to switch · Esc to pause</small>'+
       '<small>Unofficial fan game</small>',
       [['resume','Got it']])
   }
@@ -1204,7 +1295,7 @@ function openBurgermeister(){
       else exit()
     }else if(state==='playing'){
       if(e.key.toLowerCase()==='p'){e.preventDefault();pause()}
-      if(/^[1-9]$/.test(e.key)){e.preventDefault();place(game.buttons[Number(e.key)-1])}
+      if(/^[1-9]$/.test(e.key)){e.preventDefault();const key=game.order[Number(e.key)-1];if(key)place(key)}
       if(e.key==='q'||e.key==='w'){e.preventDefault();switchGuest(e.key==='q'?1:2)}
     }
   }
