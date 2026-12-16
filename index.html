@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-grill.js",13604],["10-dogsheet.js",13732],["10-shiba.js",13734],["10-coins.js",13793],["10-potion.js",14643],["10-car.js",14915],["10-toys.js",15055],["10-zoo.js",15234],["10-whimsy.js",15663],["10-veg.js",16012],["10-gift.js",16897],["10-hearts.js",16959],["10-letter.js",16991],["10-travel.js",17144],["10-flora.js",17283],["10-lawn.js",17435],["10-alpaca.js",17583],["03-barn.js",17958],["10-folk.js",18172],["10-town.js",18213],["10-serve.js",18323],["10-burger.js",18600],["10-house.js",19695],["10-cave.js",20011],["10-arcade.js",20209],["10-crush.js",20430],["10-twofold.js",20634],["10-claw.js",20950],["10-booth.js",21135],["10-coop.js",21282],["10-egg.js",21723],["10-hive.js",21835],["11-sfx.js",22017],["12-compost-chat.js",22306],["12-safety.js",22468],["12-pinboard.js",22562],["12-records.js",22641],["12-polish.js",22685],["12-likes.js",22896],["12-levels.js",23019],["12-juice.js",23143],["12-portal.js",23338],["12-first.js",23427],["13-loop.js",23546]],"gl":3,"b":26831};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-dogsheet.js",13599],["10-shiba.js",13601],["10-coins.js",13660],["10-potion.js",14510],["10-car.js",14782],["10-toys.js",14922],["10-zoo.js",15101],["10-whimsy.js",15530],["10-veg.js",15879],["10-gift.js",16764],["10-hearts.js",16826],["10-letter.js",16858],["10-travel.js",17011],["10-flora.js",17150],["10-lawn.js",17302],["10-alpaca.js",17450],["03-barn.js",17825],["10-folk.js",18039],["10-town.js",18080],["10-serve.js",18190],["10-burger.js",18467],["10-house.js",19562],["10-cave.js",19878],["10-arcade.js",20076],["10-crush.js",20297],["10-twofold.js",20501],["10-claw.js",20817],["10-booth.js",21002],["10-coop.js",21149],["10-egg.js",21590],["10-hive.js",21702],["11-sfx.js",21884],["12-compost-chat.js",22173],["12-safety.js",22335],["12-pinboard.js",22429],["12-records.js",22508],["12-polish.js",22552],["12-likes.js",22763],["12-levels.js",22886],["12-juice.js",23010],["12-portal.js",23205],["12-first.js",23294],["13-loop.js",23413]],"gl":3,"b":26694};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797416379',
+      release: 'garden@1797416455',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797416379'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797416455'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2365,10 +2365,6 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 @keyframes wishBob{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){#bIdeas img{animation:none}}
 #grillM .stillsub{display:none}
-/* the grill up close (10-grill.js): its own canvas over everything, the × like every other view */
-#grlM{position:fixed;inset:0;z-index:100;background:#6f9f4a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#grlM canvas{display:block;image-rendering:pixelated}
-#grlM>.mx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none;margin:0}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
 html,body{touch-action:manipulation}
 /* Play: the ball in the tray and in flight (Sisi, 16 Dec 2026) */
@@ -16286,7 +16282,6 @@ function openGrill(){
   /* only fish on the grill (Sisi, 15 Dec 2026: "Grill nur Fisch"); forest meat stays in the bag, grillMeat stays unused */
   const meat=[];
   if(!have.length&&!meat.length){sayFish(visiting?'The bucket is empty':'Catch a fish first',1800);return;}
-  if(typeof openGrillView==='function')return openGrillView();   /* the grill up close (10-grill.js) */
   const grid=document.getElementById('grillGrid');grid.innerHTML='';
   have.forEach(f=>{const bt=document.createElement('button');bt.type='button';bt.className='aqf grf';
     const cv=document.createElement('canvas'),im=fishImg(f.id);cv.width=16;cv.height=8;cv.getContext('2d').drawImage(im,Math.floor((16-im.width)/2),Math.floor((8-im.height)/2));pxCanvas(cv);
@@ -16306,15 +16301,11 @@ function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSav
     if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-16,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
-/* one fish leaves the bucket for the grill (yours, or the host's when you visit) */
-function grillUse(f){
-  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id))return false;
+function grillFish(f){
+  const b=visiting?tankFish():myFish();if(!inBucket(b,f.id)||grilling)return;
   if(visiting){const host=String(visiting.id||'');b.gx=b.gx||{};b.gx[f.id]=(b.gx[f.id]||0)+1;
     const mg=myGuest[host]=myGuest[host]||{};mg[f.id]=(mg[f.id]||0)+1;if(window.__fish&&window.__fish.guestSave){const o=Object.assign({},mg);delete o.pend;window.__fish.guestSave(host,o);}}
   else{b.g=b.g||{};b.g[f.id]=(b.g[f.id]||0)+1;saveFish();}
-  return true;}
-function grillFish(f){
-  if(grilling||!grillUse(f))return;
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
@@ -16322,134 +16313,6 @@ function grillFish(f){
 }
 document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');
 grillM.addEventListener('click',e=>{if(e.target===grillM)grillM.classList.remove('show');});
-/* The grill up close (Sisi, 15 Dec 2026: "Grill redesign", "wenn man drauf klickt Grill-Zoomansicht, dann grillen, muss man
-   selber wenden"). Tapping the grill opens a close-up: the kettle grill seen from above, embers glowing under the grate, your
-   catch on a board below, a plate on the right. Tap (or drag) a fish onto the grate; only the side facing down cooks. The
-   side you see is the side that was down before: tap a fish to flip it, drag it to the plate when both sides are golden.
-   Both sides golden pays the most, raw or burnt only 1 coin. Same bucket rules as before (grillUse in 10-fish.js).
-   Its own canvas over everything like Serve, 180 px wide at a whole-number scale, Garden 72 colours. 16 Dec 2026 (Sisi:
-   "nicht so klein und verpixelt"): finer and bigger, the fish smoothed three times over (Scale3x) so they keep their look. */
-const GRL_W=180,GRL_H=330,GRL_RATE=1/4.5,GRL_SLOT=[[90,92],[90,120],[90,148]];
-const GRL_GRATE={cx:90,cy:120,rx:74,ry:44},GRL_PLATE={x:146,y:274};
-let grl=null;
-function grlFish(){return FISH.filter(f=>inBucket(visiting?tankFish():myFish(),f.id));}
-function openGrillView(){if(grl)return;
-  const wrap=document.createElement('div');wrap.id='grlM';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Grill');
-  const cv=document.createElement('canvas');wrap.appendChild(cv);
-  const x=document.createElement('button');x.type='button';x.className='mx';x.textContent='×';x.setAttribute('aria-label','Close');x.onclick=closeGrillView;wrap.appendChild(x);
-  document.body.appendChild(wrap);
-  grl={wrap,cv,ctx:cv.getContext('2d'),on:[null,null,null],hold:null,fx:[],last:performance.now(),raf:0,tufts:[]};
-  for(let i=0;i<30;i++)grl.tufts.push([Math.floor(Math.random()*GRL_W),Math.floor(Math.random()*GRL_H)]);
-  grlFit();addEventListener('resize',grlFit);
-  cv.addEventListener('pointerdown',grlDown);cv.addEventListener('pointermove',grlMove);cv.addEventListener('pointerup',grlUp);cv.addEventListener('pointercancel',grlUp);
-  addEventListener('keydown',grlKey,true);try{Sfx.click();}catch(e){}grlLoop();}
-/* closing with fish still on the grate takes them off as they are */
-function closeGrillView(){if(!grl)return;grl.on.forEach((o,i)=>{if(o)grlServe(i,true);});
-  cancelAnimationFrame(grl.raf);removeEventListener('resize',grlFit);removeEventListener('keydown',grlKey,true);grl.wrap.remove();grl=null;}
-function grlKey(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();closeGrillView();}}
-function grlFit(){if(!grl)return;const vw=innerWidth,vh=innerHeight,dpr=Math.max(1,Math.round(devicePixelRatio||1));
-  let ps=Math.max(1,Math.floor(Math.min(vw/GRL_W,vh/GRL_H)));
-  grl.ps=ps;grl.k=ps*dpr;grl.W=Math.ceil(vw/ps);grl.H=Math.ceil(vh/ps);grl.ox=Math.floor((grl.W-GRL_W)/2);grl.oy=Math.floor((grl.H-GRL_H)/2);
-  grl.cv.width=grl.W*grl.k;grl.cv.height=grl.H*grl.k;grl.cv.style.width=grl.W*ps+'px';grl.cv.style.height=grl.H*ps+'px';}
-/* the board: one fish per kind you have, in your bucket's order */
-function grlBoard(){return grlFish().slice(0,6).map((f,i)=>({f,x:30+(i%2)*54,y:250+Math.floor(i/2)*26}));}
-function grlAt(e){const r=grl.cv.getBoundingClientRect();return [(e.clientX-r.left)/grl.ps-grl.ox,(e.clientY-r.top)/grl.ps-grl.oy];}
-function grlOnGrate(x,y){const dx=(x-GRL_GRATE.cx)/(GRL_GRATE.rx+8),dy=(y-GRL_GRATE.cy)/(GRL_GRATE.ry+8);return dx*dx+dy*dy<=1;}
-function grlDown(e){if(!grl)return;e.preventDefault();const [x,y]=grlAt(e);
-  for(let i=0;i<3;i++){const o=grl.on[i];if(o&&!o.hop&&Math.abs(x-GRL_SLOT[i][0])<28&&Math.abs(y-GRL_SLOT[i][1])<13){grl.hold={from:'grate',i,x,y,x0:x,y0:y,moved:false};return;}}
-  for(const b of grlBoard())if(Math.abs(x-b.x)<26&&Math.abs(y-b.y)<12){grl.hold={from:'board',f:b.f,x,y,x0:x,y0:y,moved:false};return;}}
-function grlMove(e){if(!grl||!grl.hold)return;const [x,y]=grlAt(e),h=grl.hold;h.x=x;h.y=y;if(Math.abs(x-h.x0)+Math.abs(y-h.y0)>8)h.moved=true;}
-function grlUp(e){if(!grl||!grl.hold)return;const h=grl.hold;grl.hold=null;const [x,y]=grlAt(e);
-  if(h.from==='board'){if(!h.moved||grlOnGrate(x,y))grlPut(h.f,h.moved?grlNearSlot(x,y):-1);return;}
-  if(!h.moved){grlFlip(h.i);return;}
-  if(Math.abs(x-GRL_PLATE.x)<36&&Math.abs(y-GRL_PLATE.y)<24)grlServe(h.i);}
-function grlNearSlot(x,y){let best=-1,d=1e9;for(let i=0;i<3;i++){if(grl.on[i])continue;const dd=Math.abs(y-GRL_SLOT[i][1]);if(dd<d){d=dd;best=i;}}return best;}
-/* onto the grate: a free spot (the one you aimed at, or the first); it leaves the bucket right away */
-function grlPut(f,i){if(i<0)i=grl.on.findIndex(o=>!o);if(i<0||grl.on[i])return;if(!grillUse(f))return;
-  grl.on[i]={f,c:[0,0],down:0,hop:0};try{Sfx.pour(.2);}catch(e){}try{buzz('drop');}catch(e){}}
-function grlFlip(i){const o=grl.on[i];if(!o||o.hop)return;o.hop=performance.now();try{Sfx.click();}catch(e){}try{buzz('tap');}catch(e){}}
-/* how well one side is done: 0 raw, 1 golden (best), 2 dark, 3 burnt */
-function grlSide(c){return c<.6?0:c<.95?1.5:c<=1.45?1:c<=1.75?2:3;}
-function grlServe(i,quiet){const o=grl.on[i];if(!o)return;grl.on[i]=null;
-  const s=o.c.map(grlSide),f=o.f,raw=s.includes(0),burnt=s.includes(3),gold=s.every(v=>v===1);
-  const coins=raw||burnt?1:gold?grillCoins(f)+2:grillCoins(f);
-  const word=burnt?'Oops, burnt':raw?'Still raw':gold?'Perfect!':'Yummy';
-  if(!quiet){grl.fx.push({t:performance.now(),x:GRL_PLATE.x,y:GRL_PLATE.y-40,s:'+'+coins,f,o});try{(gold?Sfx.yay:Sfx.pour)(.35);}catch(e){}}
-  sayFish(gold?pick(['Perfect!','Golden on both sides','Mmh, '+f.n+'!']):word,1800);
-  if(typeof earnCoins==='function')earnCoins(coins,GRILL.x,GRILL.y-16,'grill');}
-function grlTick(dt){const now=performance.now();
-  grl.on.forEach(o=>{if(!o)return;
-    if(o.hop&&now-o.hop>320){o.hop=0;o.down=1-o.down;}
-    if(!o.hop)o.c[o.down]+=dt*GRL_RATE;});
-  grl.fx=grl.fx.filter(p=>now-p.t<1300);}
-function grlLoop(){if(!grl)return;const now=performance.now(),dt=Math.min(.1,(now-grl.last)/1000);grl.last=now;grlTick(dt);grlDraw(now);grl.raf=requestAnimationFrame(grlLoop);}
-/* a fish with one side's cooking: tinted towards gold, grill stripes once it browns, dark when burnt */
-const grlCache={};
-/* Scale3x: three times bigger with the diagonals rounded, so a fish keeps its pixel look without the blocky steps */
-function grlUp3(src){const w=src.width,h=src.height,d=src.getContext('2d').getImageData(0,0,w,h).data,o=document.createElement('canvas');o.width=w*3;o.height=h*3;
-  const ox=o.getContext('2d'),od=ox.createImageData(w*3,h*3),D=od.data,P=(x,y)=>x<0||y<0||x>=w||y>=h?-1:(y*w+x),eq=(a,b)=>a<0||b<0?a===b:d[a*4]===d[b*4]&&d[a*4+1]===d[b*4+1]&&d[a*4+2]===d[b*4+2]&&d[a*4+3]===d[b*4+3];
-  const put=(X,Y,i)=>{const k=(Y*w*3+X)*4;if(i<0){D[k+3]=0;return;}for(let c=0;c<4;c++)D[k+c]=d[i*4+c];};
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const A=P(x-1,y-1),B=P(x,y-1),C=P(x+1,y-1),Dd=P(x-1,y),E=P(x,y),F=P(x+1,y),G=P(x-1,y+1),H=P(x,y+1),I=P(x+1,y+1);
-    let r=[E,E,E,E,E,E,E,E,E];
-    if(!eq(B,H)&&!eq(Dd,F)){r[0]=eq(Dd,B)?Dd:E;r[1]=(eq(Dd,B)&&!eq(E,C))||(eq(B,F)&&!eq(E,A))?B:E;r[2]=eq(B,F)?F:E;
-      r[3]=(eq(Dd,B)&&!eq(E,G))||(eq(Dd,H)&&!eq(E,A))?Dd:E;r[5]=(eq(B,F)&&!eq(E,I))||(eq(H,F)&&!eq(E,C))?F:E;
-      r[6]=eq(Dd,H)?Dd:E;r[7]=(eq(Dd,H)&&!eq(E,I))||(eq(H,F)&&!eq(E,G))?H:E;r[8]=eq(H,F)?F:E;}
-    for(let j=0;j<9;j++)put(x*3+j%3,y*3+Math.floor(j/3),r[j]);}
-  ox.putImageData(od,0,0);return o;}
-function grlFishImg(id,c){const st=c<.35?0:c<.7?1:c<.95?2:c<=1.45?3:c<=1.75?4:5,k=id+st;if(grlCache[k])return grlCache[k];
-  const cv=grlUp3(fishImg(id)),x=cv.getContext('2d');
-  if(st){x.globalCompositeOperation='source-atop';
-    x.fillStyle=['','rgba(223,168,104,.25)','rgba(201,155,92,.4)','rgba(201,155,92,.55)','rgba(138,90,54,.7)','rgba(59,42,34,.88)'][st];x.fillRect(0,0,cv.width,cv.height);
-    if(st>=3){x.fillStyle=st>=5?'#1d1a22':'#5a3420';for(let i=8;i<cv.width-6;i+=8)x.fillRect(i,2,2,cv.height-4);}}
-  return grlCache[k]=cv;}
-function grlDraw(now){const c=grl.ctx,oX=X;X=c;c.setTransform(grl.k,0,0,grl.k,0,0);c.imageSmoothingEnabled=false;
-  const t=now/1000;R(0,0,grl.W,grl.H,'#6f9f4a');
-  c.save();c.translate(grl.ox,grl.oy);
-  grl.tufts.forEach(([x,y])=>{R(x,y,1,3,'#82b05a');R(x+2,y+1,1,2,'#82b05a');});
-  const G=GRL_GRATE,K='#2a2430';
-  /* shadow and legs */
-  ell(G.cx,G.cy+80,58,7,'#5f9a50');R(G.cx-48,G.cy+28,4,50,K);R(G.cx+44,G.cy+28,4,50,K);R(G.cx-2,G.cy+38,4,44,K);
-  /* a red kettle: ink outline, rim, highlight, the dark inside */
-  ell(G.cx,G.cy+8,G.rx+11,G.ry+14,K);ell(G.cx,G.cy+6,G.rx+9,G.ry+11,'#c96f6f');ell(G.cx,G.cy+2,G.rx+9,G.ry+8,'#d9483b');
-  ell(G.cx,G.cy,G.rx+8,G.ry+6,'#e8506c');ell(G.cx,G.cy-1,G.rx+6,G.ry+4,'#f4a7b9');ell(G.cx,G.cy,G.rx+5,G.ry+3,'#e8506c');
-  ell(G.cx,G.cy,G.rx+3,G.ry+1,'#4a3830');ell(G.cx,G.cy+2,G.rx,G.ry-1,'#3b2a22');
-  /* embers, flickering */
-  const step=Math.floor(t*5);
-  for(let i=0;i<80;i++){const a=(i*137.5)%360*Math.PI/180,r=Math.sqrt((i*53%97)/97),ex=Math.round(G.cx+Math.cos(a)*r*(G.rx-6)),ey=Math.round(G.cy+2+Math.sin(a)*r*(G.ry-6)),k=(i+step)%5;
-    R(ex,ey,3,2,k===0?'#ffd23f':k<3?'#f2a03a':k<4?'#d9483b':'#cf7652');}
-  /* the grate */
-  for(let y=G.cy-G.ry+5;y<=G.cy+G.ry-4;y+=7){const w=Math.round((G.rx-1)*Math.sqrt(Math.max(0,1-((y-G.cy)/G.ry)**2)));R(G.cx-w+2,y,2*w-3,2,'#cfd6da');R(G.cx-w+2,y+2,2*w-3,1,'#4a3830');}
-  R(G.cx+G.rx+10,G.cy-2,5,4,K);R(G.cx+G.rx+15,G.cy-4,5,8,'#8a5a36');R(G.cx-G.rx-15,G.cy-2,5,4,K);R(G.cx-G.rx-20,G.cy-4,5,8,'#8a5a36');
-  /* fish on the grate: you see the side that faced down before; it hops when you flip it */
-  grl.on.forEach((o,i)=>{if(!o)return;const [sx,sy]=GRL_SLOT[i],h=grl.hold;
-    let x=sx,y=sy,up=1-o.down;
-    if(h&&h.from==='grate'&&h.i===i&&h.moved){x=Math.round(h.x);y=Math.round(h.y);}
-    if(o.hop){const k=Math.min(1,(now-o.hop)/320);y-=Math.round(Math.sin(k*Math.PI)*20);if(k>=.5)up=o.down;}
-    const im=grlFishImg(o.f.id,o.c[up]),flip=up===1;
-    c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-Math.floor(im.width/2),-Math.floor(im.height/2));c.restore();
-    /* the side underneath tells you through the smoke: a wisp while it cooks, a sparkle when it is golden, grey puffs when it burns */
-    const d=o.c[o.down],hw=Math.floor(im.width/2);
-    if(!o.hop&&d>=.95&&d<=1.45&&step%4<2){R(x+hw+2,y-14,2,8,'#f2d16b');R(x+hw-1,y-11,8,2,'#f2d16b');R(x+hw+2,y-11,2,2,'#ffffff');}
-    if(!o.hop&&d>1.45){const n=d>1.75?3:2,col=d>1.75?'#4a3830':'#cfd6da';for(let j=0;j<n;j++){const py=y-14-((step+j*3)%14),px=x-12+j*11;R(px,py,6,4,col);R(px+1,py-2,4,2,col);}}
-    else if(!o.hop&&d>.3&&step%3===0)R(x-4,y-16-(step%6)*2,2,4,'#eef3f2');});
-  /* the plate */
-  const P=GRL_PLATE;ell(P.x,P.y+4,32,12,'#5f9a50');ell(P.x,P.y,31,12,'#cfd6da');ell(P.x,P.y-2,29,10,'#ffffff');ell(P.x,P.y,20,6,'#eef3f2');
-  grl.fx.forEach(p=>{const k=(now-p.t)/1300,im=grlFishImg(p.f.id,Math.max(p.o.c[0],p.o.c[1]));
-    if(k<.85)c.drawImage(im,P.x-Math.floor(im.width/2),P.y-Math.floor(im.height/2)-2);
-    c.font='600 18px "Pixelify Sans"';c.textAlign='center';c.textBaseline='top';const ty=Math.round(p.y-k*20);
-    c.fillStyle=K;for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])c.fillText(p.s,P.x+dx,ty+dy);c.fillStyle='#ffd23f';c.fillText(p.s,P.x,ty);});
-  /* the board with your catch */
-  const bn=Math.max(2,Math.ceil(grlBoard().length/2)),bh=bn*26+12;R(4,232,116,bh+3,'#8a5a36');R(6,229,114,bh+2,'#c69f72');R(6,229,114,2,'#dab78c');R(6,229+bh,114,2,'#8a5a36');for(let r=1;r<bn;r++)R(6,236+r*26,114,2,'#b5aa93');
-  const hb=grl.hold&&grl.hold.from==='board'&&grl.hold.moved?grl.hold:null;
-  grlBoard().forEach(b=>{const im=grlFishImg(b.f.id,0),n=inBucket(visiting?tankFish():myFish(),b.f.id);c.drawImage(im,b.x-Math.floor(im.width/2),b.y-Math.floor(im.height/2));
-    if(n>1){c.font='600 13px "Pixelify Sans"';c.textAlign='left';c.textBaseline='middle';c.fillStyle='#6b4430';c.fillText(n+'',b.x+Math.ceil(im.width/2)+1,b.y+1);}});
-  if(hb){const im=grlFishImg(hb.f.id,0);c.drawImage(im,Math.round(hb.x)-Math.floor(im.width/2),Math.round(hb.y)-Math.floor(im.height/2));}
-  c.restore();X=oX;}
-/* for the tests */
-window.__grill={open:()=>openGrillView(),put:i=>{const b=grlBoard()[i||0];if(b)grlPut(b.f,-1);},flip:i=>grlFlip(i),serve:i=>grlServe(i),
-  cook:(i,s)=>{const o=grl&&grl.on[i];if(o)o.c[o.down]+=s*GRL_RATE;},state:()=>grl?{on:grl.on.map(o=>o&&{id:o.f.id,c:o.c.slice(),down:o.down}),board:grlBoard().map(b=>b.f.id)}:null,
-  close:()=>closeGrillView(),coins:()=>wallet().n,
-  stock:ids=>{const b=myFish();ids.forEach(id=>{b.c[id]=(b.c[id]||0)+1;});saveFish();}};
 /* generated by tools/dog_sheet.py from art/dog-sprite.png; do not edit by hand */
 const DOG_SHEET="data:image/png;base64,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", DOG_W=22, DOG_H=18, DOG_FR={"idle": 0, "breath": 1, "blink": 2, "walk1": 3, "walk2": 4, "wag1": 5, "wag2": 6, "sad": 7, "sadb": 8, "sleep": 9, "sleepb": 10, "eat1": 11, "eat2": 12};
 /* ================= shiba (lives in Sisi's cottage) ================= */
@@ -26826,7 +26689,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797416379"></script>
+<script src="config.js?v=1797416455"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -26994,7 +26857,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 11:19';
+  const BUILD = '16.12. 11:20';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28003,7 +27866,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:19';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:20';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
