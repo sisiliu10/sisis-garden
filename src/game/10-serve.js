@@ -265,13 +265,21 @@ window.__serveEnd=()=>{if(srv){srv.t0-=SRV_TIME*1000;}};
    Minigame spielen kann"). Room pixels; a tap on it opens the game at once. */
 const SRV_PIN={x:CF_MACH+8,y:-26,w:28,h:30};
 function srvPinBox(){return [SRV_PIN.x-2,SRV_PIN.y-2,SRV_PIN.x+SRV_PIN.w+2,SRV_PIN.y+SRV_PIN.h+6];}
-function srvPinTap(lx,ly){const b=srvPinBox();if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){openServe();return true;}return false;}
-function srvPinDraw(t){const K=SRV_INK,P=SRV_PAP,b=Math.round(Math.sin(t*2.2)),x=SRV_PIN.x,y=SRV_PIN.y+b,w=SRV_PIN.w,h=SRV_PIN.h;
+/* on a tall phone, scrolled down to the terrace, the sticker slid half under the top-right buttons ("Serve" peeking out between
+   Friends and Add, 16 Dec 2026): it stays away while a button covers its spot and comes back when you walk up. Button rects
+   are read twice a second, not every frame. */
+let srvHudAt=-1e9,srvHudR=[];
+function srvPinHid(){const n=performance.now();if(n-srvHudAt>500){srvHudAt=n;srvHudR=[...document.querySelectorAll('.hud.r .btn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());}
+  const b=srvPinBox(),x0=(RX+b[0])*S,x1=(RX+b[2])*S,y0=(RY+b[1]-1)*S;
+  return srvHudR.some(q=>q.right>x0&&q.left<x1&&q.bottom+4>y0);}
+function srvPinTap(lx,ly){const b=srvPinBox();if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]&&!srvPinHid()){openServe();return true;}return false;}
+function srvPinDraw(t){if(srvPinHid())return;const K=SRV_INK,P=SRV_PAP,b=Math.round(Math.sin(t*2.2)),x=SRV_PIN.x,y=SRV_PIN.y+b,w=SRV_PIN.w,h=SRV_PIN.h;
   if(scene==='house'&&cfFine())fRRo(x-1,y-1,w+2,h+2,P,3,K);else srvBox(x-1,y-1,w+2,h+2,P,K);
   const m=x+Math.floor(w/2);R(m-3,y+h,7,1,P);R(m-3,y+h+1,1,1,K);R(m+3,y+h+1,1,1,K);R(m-2,y+h+1,5,1,P);R(m-2,y+h+2,1,1,K);R(m+2,y+h+2,1,1,K);R(m-1,y+h+2,3,1,P);R(m-1,y+h+3,3,1,K);
   const ux=x+9,uy=y+5;R(ux,uy,10,13,K);R(ux+1,uy+1,8,11,'#eef3f2');R(ux+1,uy+8,8,4,'#5a3420');R(ux+1,uy+5,8,3,'#f6ead2');R(ux+1,uy+1,1,4,P);
   R(ux+10,uy+3,2,1,K);R(ux+11,uy+3,1,5,K);R(ux+10,uy+7,2,1,K);R(ux+3,uy-2,4,3,K);R(ux+4,uy-1,2,1,'#d9483b');
   if(Math.floor(t*1.5)%3===0){R(x+3,y+4,1,1,'#ffd23f');R(x+w-5,y+6,2,1,'#ffd23f');R(x+w-4,y+5,1,3,'#ffd23f');}
   srvText('Serve',m,y+h-10,8,K,'center');}
+window.__servePinHid=()=>{srvHudAt=-1e9;return srvPinHid();};
 window.__servePin=()=>{const b=srvPinBox();return [Math.round((RX+(b[0]+b[2])/2)*S),Math.round((RY+(b[1]+b[3])/2)*S)];};
 window.__serveScore=n=>{if(srv)srv.score=n;};

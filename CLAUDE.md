@@ -263,7 +263,12 @@ login: Supabase. Email: Resend.
   Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): mailbox "Write", "Letter" at a friend's mailbox, "Write a letter" on
   their friend-book page, Reply; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
-  Same row, same 3 a day: "Draw"/"Picture" a 24 x 24 picture in 12 palette colours (entry `p`), and "Voucher" for real life
+  Letters are written in royal-blue fountain-pen ink (Sisi, 16 Dec 2026, "auf Lamy zurückgreifen": font `Ink` = Homemade
+  Apple in `fonts/`, colour #1f3fa8, lined paper; the Write tile is a fountain pen; never a brand name or logo in the game).
+  Same row, same 3 a day: "Draw"/"Picture" with coloured pencils, NOT pixel art (Sisi, 16 Dec 2026, "auf Faber-Castell", "nicht
+  im Pixel-Stil"; the one exception to the pixel rule): a 480 x 480 sheet, 12 pencils `SK_PAL` + rubber + Undo, grainy
+  seeded strokes stored as entry `d` (`skCode`, max 12000 chars), shown smooth (`.ltrsk`); old 24 x 24 pictures (`p`)
+  still show. The pencil stickers and tiles stay pixel art. And "Voucher" for real life
   (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a

@@ -147,5 +147,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   bigger than one screen. Garden views must start with `goHome()`, or the fixture shows another player's garden (12 Dec).
   `page.evaluate` runs outside the game's scope: tests need a `window.__…` hook; shots.py steps run inside.
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
-- Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot.
+- Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
+  in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
 - A view through a window: snow `#cfd6da` (white reads as frame), sprites clear of the crossbars, check `cottage-night` too.
+- Canvas stickers in room pixels (Serve over the machine) slide under the DOM buttons at the camera's limits: shots only
+  catch it at one spot. Read both at the camera's extremes (top, bottom) on 390x844 and 390x664 with
+  `python3 test/probe.py "<setup>" "<read>"` (game scope, ~10 s a size): sticker box vs `.hud.r .btn` rects (16 Dec).

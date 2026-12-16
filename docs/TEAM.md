@@ -308,8 +308,13 @@ Names in older entries below are history.
   between them or nothing (Sisi's farm: show before/after). Impact 1, effort 1, needs Sisi.
 - First round on a phone: the far tip ("Your farm is down the path") covers the hedge gate, and its arrow lands left of the
   path: centre the arrow on the path's x. Impact 1, effort 1, no.
-- Café scrolled to the terrace (phone): the Serve sticker slides under the HUD's Friends sticker. Impact 1, effort 1, no.
-- Mailbox card: a "Close" text link at the bottom (sticker rule: × or a tap beside). Impact 1, effort 1, no.
+- New player's farm on a phone (16 Dec walk): one empty bed, then a whole screen of empty lawn down to a fence; the
+  stepping stones under the bed end in the grass; small pink and yellow lawn flowers bloom there in December although the
+  wild flowers are off. A new player's first screen is mostly nothing. Smallest: start the view so the bed sits in the
+  middle and the lawn below shows the next lots (Sisi's farm layout: show before/after). Impact 2, effort 1, needs Sisi.
+- The pool keeps its pink swim ring in December while the water is open (above 0 °C): summer detail in winter. Impact 1,
+  effort 1, no.
+- The berry sticker in the crate card is smaller than the carrot next to it (same 24 px cell, less filled). Impact 1, effort 1, no.
 - Live `play` function is older than `functions/play` (no sow/harvest/deliver in its step list): goes with the sign-in
   question. Impact 2, effort 1, needs Sisi (deploy).
 - Phone 390x844 (Vera, 10 Dec): the chat bubble and the "1 online"/coins chips sit on the lower row of the vegetable bed, so
@@ -382,6 +387,27 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (16. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none** (`days` empty, 16 days now). Votes none, ideas none. Places (web):
+  15 Dec phones garden 4, arcade 3, café 3, forest 1, island 1, visit 1, cottage 1; computer café 1. Today so far: phones
+  café 2, garden 2, arcade 1, cottage 1. Biggest drop: still before the game starts (the sign-in card). Sentry: no errors
+  in 7 days. The live `play` still has the old step list (no sow/harvest/deliver).
+- **Shipped:** in the café on a tall phone, walking down to the tables or the terrace no longer leaves the "Serve" sticker
+  half under the Friends and Add buttons at the top ("Serve" peeked out between them): it stays away while a button covers
+  its spot and is back as soon as you walk up to the bar. Computers unchanged.
+- **Found while playing:** a new player's farm on a phone is one empty bed and a screen of empty lawn, the stepping stones
+  end in the grass, small lawn flowers bloom there in December; the pool keeps its pink swim ring in December when the water
+  is open; the crate's berry sticker is smaller than the carrot. On the backlog. The mailbox "Close" link is gone (struck).
+  Garden, farm, café, terrace, forest, cottage, kitchen, arcade, treehouse, map and wardrobe load without errors.
+- **Tests:** "serve" (new check: on the terrace the sticker never sits under the top buttons, back at the bar it shows),
+  quick run ALL PASS before the push; the full run after it ALL PASS (127 journeys; seesaw two, garden level and swipe glide passed on the second try under load).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading once today's rounds settle (paths you draw, the calmer café, Honey Maze, letters and
+  pencils are web-only); the portal journeys pass.
+- **Question for Sisi (one):** a new player's first screen is the farm: one empty bed and a screen of empty lawn below it.
+  (a) The first view rests with the bed in the middle and a little of the meadow above (nothing moves in the garden);
+  (b) the next bed lots show as soft dug outlines with their price, so the lawn below has a purpose; (c) leave it.
 
 ### Heute (15. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty again, 15 days now). Votes none, ideas none. Places

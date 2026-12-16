@@ -8,3 +8,6 @@ the CrazyGames build load these files from the game's own site (since 7 Dec 2026
 Changed on 11 Dec 2026 (allowed by the OFL, no Reserved Font Name is declared): in all four Pixelify Sans weights the
 capital C is opened further on its right side (the gap was 34-80 of 1000 units, now about a quarter of the letter's
 height), because "Café" read as "Oafé" (Vera). Nothing else in the files changed.
+
+homemade-apple-latin-400-normal.woff2: Homemade Apple (Font Diner), Apache License 2.0 (LICENSE-homemade-apple.txt), from
+the @fontsource npm package. Font family `Ink`: the handwriting of letters to friends (Sisi, 16 Dec 2026: fountain-pen look).
