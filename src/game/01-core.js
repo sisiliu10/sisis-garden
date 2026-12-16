@@ -28,7 +28,7 @@ const lay2=y=>y<=446?y:y<626?Math.round(446+(y-446)*116/180):y-64;
 const lay3=y=>y<=396?y:y<432?396:y-36;
 const layIn=(y,ly)=>ly===2?y:lay3(ly===1?y:lay2(y));
 // the pond at the end of the path, with a little wooden dock to fish from
-const POND={x:120,y:560,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:526,y1:557};
+const POND={x:120,y:560,rx:76,ry:23}, DOCK={x0:106,x1:134,y0:526,y1:557};
 const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
 const BED_SLOTS=[[30,480],[84,480],[30,526],[84,526]];
 const FLOWERS=['peony','tulip','daisy','lavender','cornflower','marigold'];

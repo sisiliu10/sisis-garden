@@ -3,7 +3,13 @@
 // Then the fish fights: tap again and again to reel it in before time runs out. The rarer the fish, the more taps in
 // the same few seconds (Sisi: "je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch").
 // caught fish go into the aquarium in your cottage (stored per person, visitors can look but not change it)
-const FSPOT={x:120,y:554};
+const FSPOT={x:113,y:554};
+/* two spots on the wider jetty (Sisi, 16 Dec 2026: "zusammen angeln", room for two): you take the free one nearest you */
+const FSPOTS=[[113,554],[127,554]];
+function fishPickSpot(){if(FSPOTS.some(([x,y])=>Math.hypot(av.x-x,av.y-y)<3))return;
+  const taken=([x,y])=>typeof livePeers==='function'&&livePeers().some(p=>p.scene==='garden'&&Math.hypot(p.x-x,p.y-y)<6),
+    near=L=>L.slice().sort((a,b)=>Math.hypot(av.x-a[0],av.y-a[1])-Math.hypot(av.x-b[0],av.y-b[1]))[0],free=FSPOTS.filter(s=>!taken(s)),s=near(free.length?free:FSPOTS);
+  FSPOT.x=s[0];FSPOT.y=s[1];}
 function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.ry+m*.6);return a*a+b*b<1;}
 function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
@@ -93,7 +99,7 @@ function atSpot(){return Math.hypot(av.x-FSPOT.x,av.y-FSPOT.y)<3;}
 function goFish(){
   if(fish||scene!=='garden')return;
   if(riding)dismount();
-  av.run=false;
+  av.run=false;fishPickSpot();
   if(atSpot()){castLine();return;}
   const onto={x:FSPOT.x,y:FSPOT.y,onArrive:castLine}, top={x:FSPOT.x,y:DOCK.y0-4,onArrive:()=>{av.target=onto;}};
   if(onDock(av.x,av.y)){av.target=onto;return;}
@@ -105,7 +111,7 @@ function goFish(){
 function castLine(){
   if(scene!=='garden'||fish)return;
   av.back=false;av.target=null;
-  let side=Math.random()<.5?-1:1,bx=0,by=0;
+  let side=FSPOT.x<POND.x?-1:FSPOT.x>POND.x?1:(Math.random()<.5?-1:1),bx=0,by=0;   /* each spot casts out to its own side, so two lines never cross */
   for(let k=0;k<20;k++){bx=FSPOT.x+side*(18+Math.random()*26);by=POND.y-10+Math.random()*10;if(inPond(bx,by,-6))break;}
   const sp=pickFish(useBait()),wait=1.6+Math.random()*4.4;
   fish={ph:'cast',t:0,bx,by,side,wait,sp,nib:[],dip:0};
@@ -337,7 +343,7 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:100,y:528};
+const GRILL={x:94,y:528};   /* a little left of the wider jetty */
 function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
 let grilling=null;

@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-grill.js",13603],["10-dogsheet.js",13731],["10-shiba.js",13733],["10-coins.js",13792],["10-paths.js",14642],["10-potion.js",14705],["10-car.js",14977],["10-toys.js",15117],["10-zoo.js",15296],["10-whimsy.js",15725],["10-veg.js",16074],["10-gift.js",16957],["10-hearts.js",17019],["10-letter.js",17051],["10-travel.js",17204],["10-flora.js",17344],["10-lawn.js",17496],["10-alpaca.js",17644],["03-barn.js",18019],["10-folk.js",18233],["10-town.js",18274],["10-serve.js",18384],["10-burger.js",18661],["10-house.js",19756],["10-cave.js",20072],["10-arcade.js",20270],["10-crush.js",20491],["10-twofold.js",20695],["10-claw.js",21011],["10-booth.js",21196],["10-coop.js",21343],["10-egg.js",21784],["10-hive.js",21896],["11-sfx.js",22078],["12-compost-chat.js",22367],["12-safety.js",22529],["12-pinboard.js",22623],["12-records.js",22702],["12-polish.js",22746],["12-likes.js",22958],["12-levels.js",23081],["12-juice.js",23205],["12-portal.js",23400],["12-first.js",23489],["13-loop.js",23608]],"gl":3,"b":26902};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-grill.js",13609],["10-dogsheet.js",13737],["10-shiba.js",13739],["10-coins.js",13798],["10-paths.js",14648],["10-potion.js",14711],["10-car.js",14983],["10-toys.js",15123],["10-zoo.js",15302],["10-whimsy.js",15731],["10-veg.js",16080],["10-gift.js",16963],["10-hearts.js",17025],["10-letter.js",17057],["10-travel.js",17210],["10-flora.js",17350],["10-lawn.js",17502],["10-alpaca.js",17650],["03-barn.js",18025],["10-folk.js",18239],["10-town.js",18280],["10-serve.js",18390],["10-burger.js",18667],["10-house.js",19762],["10-cave.js",20078],["10-arcade.js",20276],["10-crush.js",20497],["10-twofold.js",20701],["10-claw.js",21017],["10-booth.js",21202],["10-coop.js",21349],["10-egg.js",21790],["10-hive.js",21902],["11-sfx.js",22084],["12-compost-chat.js",22373],["12-safety.js",22535],["12-pinboard.js",22629],["12-records.js",22708],["12-polish.js",22752],["12-likes.js",22964],["12-levels.js",23087],["12-juice.js",23211],["12-portal.js",23406],["12-first.js",23495],["13-loop.js",23614]],"gl":3,"b":26908};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797417264',
+      release: 'garden@1797417737',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797417264'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797417737'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2758,7 +2758,7 @@ const lay2=y=>y<=446?y:y<626?Math.round(446+(y-446)*116/180):y-64;
 const lay3=y=>y<=396?y:y<432?396:y-36;
 const layIn=(y,ly)=>ly===2?y:lay3(ly===1?y:lay2(y));
 // the pond at the end of the path, with a little wooden dock to fish from
-const POND={x:120,y:560,rx:76,ry:23}, DOCK={x0:112,x1:128,y0:526,y1:557};
+const POND={x:120,y:560,rx:76,ry:23}, DOCK={x0:106,x1:134,y0:526,y1:557};
 const POOL={x0:150,x1:206,y0:354,y1:390}, BOARD={x0:202,x1:222,y:372};   // the play lawn below the plants (11 Dec 2026)
 const BED_SLOTS=[[30,480],[84,480],[30,526],[84,526]];
 const FLOWERS=['peony','tulip','daisy','lavender','cornflower','marigold'];
@@ -15925,7 +15925,13 @@ const duckImg={'1':[duckSprite(false,1),duckSprite(true,1)],'-1':[duckSprite(fal
 // Then the fish fights: tap again and again to reel it in before time runs out. The rarer the fish, the more taps in
 // the same few seconds (Sisi: "je mehr man tappen muss in einer bestimmten Zeitspanne, desto krasser der Fisch").
 // caught fish go into the aquarium in your cottage (stored per person, visitors can look but not change it)
-const FSPOT={x:120,y:554};
+const FSPOT={x:113,y:554};
+/* two spots on the wider jetty (Sisi, 16 Dec 2026: "zusammen angeln", room for two): you take the free one nearest you */
+const FSPOTS=[[113,554],[127,554]];
+function fishPickSpot(){if(FSPOTS.some(([x,y])=>Math.hypot(av.x-x,av.y-y)<3))return;
+  const taken=([x,y])=>typeof livePeers==='function'&&livePeers().some(p=>p.scene==='garden'&&Math.hypot(p.x-x,p.y-y)<6),
+    near=L=>L.slice().sort((a,b)=>Math.hypot(av.x-a[0],av.y-a[1])-Math.hypot(av.x-b[0],av.y-b[1]))[0],free=FSPOTS.filter(s=>!taken(s)),s=near(free.length?free:FSPOTS);
+  FSPOT.x=s[0];FSPOT.y=s[1];}
 function inPond(x,y,m){m=m||0;const a=(x-POND.x)/(POND.rx+m),b=(y-POND.y)/(POND.ry+m*.6);return a*a+b*b<1;}
 function onDock(x,y){return x>DOCK.x0-2&&x<DOCK.x1+2&&y>DOCK.y0-6&&y<DOCK.y1+1;}
 function pondBlocked(x,y){return inPond(x,y,3)&&!(x>DOCK.x0+2&&x<DOCK.x1-2&&y<DOCK.y1-1);}
@@ -16015,7 +16021,7 @@ function atSpot(){return Math.hypot(av.x-FSPOT.x,av.y-FSPOT.y)<3;}
 function goFish(){
   if(fish||scene!=='garden')return;
   if(riding)dismount();
-  av.run=false;
+  av.run=false;fishPickSpot();
   if(atSpot()){castLine();return;}
   const onto={x:FSPOT.x,y:FSPOT.y,onArrive:castLine}, top={x:FSPOT.x,y:DOCK.y0-4,onArrive:()=>{av.target=onto;}};
   if(onDock(av.x,av.y)){av.target=onto;return;}
@@ -16027,7 +16033,7 @@ function goFish(){
 function castLine(){
   if(scene!=='garden'||fish)return;
   av.back=false;av.target=null;
-  let side=Math.random()<.5?-1:1,bx=0,by=0;
+  let side=FSPOT.x<POND.x?-1:FSPOT.x>POND.x?1:(Math.random()<.5?-1:1),bx=0,by=0;   /* each spot casts out to its own side, so two lines never cross */
   for(let k=0;k<20;k++){bx=FSPOT.x+side*(18+Math.random()*26);by=POND.y-10+Math.random()*10;if(inPond(bx,by,-6))break;}
   const sp=pickFish(useBait()),wait=1.6+Math.random()*4.4;
   fish={ph:'cast',t:0,bx,by,side,wait,sp,nib:[],dip:0};
@@ -16259,7 +16265,7 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:100,y:528};
+const GRILL={x:94,y:528};   /* a little left of the wider jetty */
 function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
 let grilling=null;
@@ -26897,7 +26903,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797417264"></script>
+<script src="config.js?v=1797417737"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27065,7 +27071,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 11:34';
+  const BUILD = '16.12. 11:42';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28074,7 +28080,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:34';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:42';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
