@@ -253,7 +253,12 @@ function cafeOrigin(top,bot){const V=cafeView(top,bot);if(!cfCam)cafeCamTick(0);
   if(!V.fx)RX=clamp(RX,Math.ceil(W-CF_VIEW.x1),Math.floor(-CF_VIEW.x0));if(!V.fy)RY=clamp(RY,Math.ceil(H-V.bot-CF_VIEW.y1),Math.floor(V.top-CF_VIEW.y0));}
 
 /* ---------- drawing (Bob): a little house in the garden, the same bright colours and dark outlines as the garden ---------- */
-const CF_INK='#4a3830',CF_BACK='#2f2522';   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
+let CF_INK='#4a3830';const CF_BACK='#2f2522';
+/* the café's colours (Sisi, 16 Dec 2026: "more clean", "farblich schöner"): one small set of calm colours (she picked cream
+   and mint over strawberry milk and sage); the big areas (walls, wainscot, floor, rug, chairs, stools, counter) take them from here */
+const CF_THEMES={
+  A:{ink:'#4a3830',wall:'#f8edd3',wain:'#a8e0da',wainHi:'#fffdf7',trim:'#c69f72',floor:'#dab78c',seam:'#caa476',bar:'#d9c4a3',rug:['#f6ead2','#f4a7b9','#fde4d0','#a8e0da'],chair:['#a8e0da','#eef3f2'],stool:['#f4a7b9','#eba3bb','#fde4d0'],front:'#f6ead2',panel:'#fffdf7',kick:'#eba3bb'}};
+function cfTh(){return CF_THEMES.A;}   // the furniture's outline: a warm dark brown, a step softer than the people's ink (Sisi, 8 Dec 2026: everything had the same weight)
 // the lawn around the house: the garden's own greens, tufts and tiny flowers, as one repeating tile
 let cfLawnTile=null;
 function cfLawn(){if(cfLawnTile)return cfLawnTile;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),r=rng(77),L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
@@ -369,10 +374,9 @@ function cafeTerrace(nt){const n=c=>nt>.05?mix(c,'#0e1832',nt*.45):c;
   R(CF_DX-9,CFH+1,19,7,CF_INK);R(CF_DX-8,CFH+2,17,5,n('#c9a466'));for(let x=CF_DX-6;x<CF_DX+8;x+=3)R(x,CFH+3,1,3,'#a8844a');R(CF_DX-8,CFH+2,17,1,'#dcbc80');}   // the coir mat
 // the back wall: warm cream, a mint wainscot with a wooden rail (the garden's fresh green), a dark skirting
 function cafeBackWall(){
-  R(0,0,CFW,CFWALL,'#f8edd3');R(0,0,CFW,2,'#fff6e2');
-  R(0,38,CFW,3,'#b07a4a');R(0,38,CFW,1,'#d29c68');R(0,40,CFW,1,'#8a5a36');
-  R(0,41,CFW,CFWALL-41,'#a6d38f');for(let x=6;x<CFW;x+=10){R(x,43,1,10,'#8cbf78');R(x+1,43,1,10,'#c0e4ac');}
-  R(0,CFWALL-3,CFW,3,'#8a5a36');R(0,CFWALL-3,CFW,1,'#a8744a');
+  const T=cfTh();R(0,0,CFW,CFWALL,T.wall);
+  R(0,39,CFW,2,T.trim);R(0,41,CFW,CFWALL-41,T.wain);R(0,41,CFW,1,T.wainHi);
+  R(0,CFWALL-2,CFW,2,T.trim);
 }
 // the walls facing you are cut low: a strip of plaster on a brick plinth, a cream top, flower boxes standing on it
 function cfFlowers(x0,x1,y,seed){const r=rng(seed),col=['#f4a7b9','#fffdf7','#f2c94c','#e86a6a','#b7a6ef'];
@@ -412,7 +416,7 @@ function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32
   cap(-8,-7,8,CFH-9);R(-7,-6,6,1,hi);R(-1,0,1,CFH-18,D);
   cap(CFW,-7,8,CFH-9);R(CFW+1,-6,6,1,hi);R(CFW,0,1,CFH-18,D);
   [[-9,-8],[CFW-1,-8],[-9,CFH-24],[CFW-1,CFH-24]].forEach(([x,y])=>{R(x,y,10,14,CF_INK);R(x+1,y+1,8,12,post);R(x+1,y+1,8,1,'#8a6a4a');R(x+3,y+3,4,1,'#5a3a24');});
-  CF_SIDEWIN.forEach(([x,y,h])=>{const x0=x<0?-8:CFW;R(x0,y-2,8,h+4,CF_INK);R(x0+1,y,6,h,'#cfe8f0');R(x0+1,y,6,2,'#ffffff');R(x0+1,y+Math.floor(h/2),6,1,'#efe0c0');R(x0+3,y,1,h,'#efe0c0');
+  if(0)CF_SIDEWIN.forEach(([x,y,h])=>{const x0=x<0?-8:CFW;R(x0,y-2,8,h+4,CF_INK);R(x0+1,y,6,h,'#cfe8f0');R(x0+1,y,6,2,'#ffffff');R(x0+1,y+Math.floor(h/2),6,1,'#efe0c0');R(x0+3,y,1,h,'#efe0c0');
     R(x<0?x0-2:x0+7,y-3,3,h+6,'#b07a4a');});   // glass, a mullion, the sill outside
   // ivy climbing the outside of the walls
   const ivy=(x,y0,y1,dir,seed)=>{const r=rng(seed);for(let y=y0;y<y1;y+=2){const xx=x+dir*Math.floor(r()*3);R(xx,y,1,2,'#3c7a34');if(r()<.55){R(xx+dir,y,2,2,r()<.5?'#4f9e43':'#3c8a3a');if(r()<.3)R(xx+dir*2,y-1,1,1,'#6cbc58');}}};
@@ -420,15 +424,13 @@ function cafeWallTops(){const C='#efe0c0',D='#c9b08a',hi='#fff6e2',post='#6a4a32
 // on the roof: the café's sign on two posts above the bar, and a brick chimney with a curl of smoke
 /* a computer sees more than the room's width: there the café's own walls go on to the screen's edges, plaster with timber
    framing and a window each side with the day outside, down to the front wall; the terrace and lawn stay below */
-function cfWainscot(a,b,x0){R(a,-40,b-a,34,'#a8e0da');R(a,-40,b-a,2,'#fffdf7');R(a,-38,b-a,1,'#eef3f2');   /* 15 Dec 2026: soft mint (Sisi: calmer, cuter) */
-  for(let x=x0;x+22<=b;x+=28){if(x<a)continue;cfRR(x,-33,22,22,'#eef3f2',4);cfRR(x+1,-32,20,20,'#a8e0da',3);}}   /* rounded panels (Sisi, 15 Dec 2026) */   /* sage panels under the shelf, on a computer all along the walls */
-function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f8edd3',Tm='#8a5a36';
+function cfWainscot(a,b,x0){const T=cfTh();R(a,-40,b-a,34,T.wain);R(a,-40,b-a,2,T.wainHi);R(a,-7,b-a,1,T.trim);}   /* one plain band, no panels (Sisi, 16 Dec 2026: cleaner) */
+function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,T=cfTh(),P=T.wall,Tm=T.trim;
   /* 15 Dec 2026 (Sisi: "Café sieht im Browser komisch aus"): on a computer the room simply goes on to the screen's edges:
      the same plaster and sage panels above, dark green boards behind, the same walnut floor; no posts, no lone windows */
   [[Math.floor(L)-2,-8],[CFW+8,Math.ceil(Rt)+2]].forEach(([a,b],side)=>{if(b<=a)return;R(a,top,b-a,bot-top,P);
-    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,top,b-a,10,'#dab78c');R(a,top+10,b-a,2,Tm);
-    R(a,-6,b-a,CFWALL+6,'#a6d38f');for(let x=a-((a%10)+10)%10;x<b;x+=10){R(x,-3,1,CFWALL+3,'#8cbf78');R(x+1,-3,1,CFWALL+3,'#c0e4ac');}
-    R(a,-6,b-a,3,'#8a5a36');R(a,-6,b-a,1,'#c69f72');
+    cfWainscot(a,b,side?CFW+14:6-28*Math.ceil((6-a)/28));R(a,top,b-a,6,Tm);
+    R(a,-6,b-a,CFWALL+6,T.wain);R(a,-6,b-a,2,Tm);
     X.fillStyle=X.createPattern(cf4FloorTile(),'repeat');X.fillRect(a,CFWALL,b-a,bot-CFWALL);
     X.globalAlpha=.25;R(a,CFWALL,b-a,4,'#1d1a22');X.globalAlpha=1;
     const px=side?CFW+70:-70;if(px>a+10&&px<b-10)cf4Pot(px,CFWALL+18,side);
@@ -436,10 +438,10 @@ function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,P='#f8edd3',Tm='#8a5a3
 }
 /* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
    a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */
-function cafeUpperWall(t,nt){const top=-160,P='#f8edd3',Ps='#efe0c0',ink=CF_INK;
-  R(-10,top,CFW+20,top*-1+2,P);for(let y=top+6;y<-2;y+=12)for(let x=((y/12)%2?0:9);x<CFW;x+=18)R(x,y,6,1,Ps);   /* faint plaster texture */
-  R(-10,-6,CFW+20,3,'#b07a4a');R(-10,-6,CFW+20,1,'#d29c68');R(-10,-3,CFW+20,3,'#f8edd3');R(0,0,CFW,2,'#fff6e2');   /* the picture rail where the old roof was */
-  R(-10,top,CFW+20,8,'#dab78c');R(-10,top+8,CFW+20,2,'#c99b5c');R(-10,top,CFW+20,1,'#f6ead2');   /* a beam along the top */
+function cafeUpperWall(t,nt){const top=-160,P=cfTh().wall,ink=CF_INK;
+  R(-10,top,CFW+20,top*-1+2,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
+  R(-10,-6,CFW+20,2,cfTh().trim);R(-10,-4,CFW+20,4,P);   /* the picture rail where the old roof was */
+  R(-10,top,CFW+20,6,cfTh().trim);   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
   cfWainscot(-10,CFW+10,6);
   /* (no shelf under the name: Sisi, 15 Dec 2026, picked a free wall) */
@@ -453,6 +455,7 @@ function cfRR(x,y,w,h,c,r,top,bot){const k=CF_RRC[r]||[];X.fillStyle=c;for(let i
     if(top!==false&&i<k.length)n=k[i];if(bot!==false&&h-1-i<k.length)n=Math.max(n,k[h-1-i]);X.fillRect(x+n,y+i,w-2*n,1);}}
 function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, picked them over arches and a bare wall) */
   at.forEach(([x,y],i)=>{const cx=x+16,cy=y+13;
+    if(cfFine()){const c=cx+.5,d=cy+.5;fEll(c,d,14,14,ink);fEll(c,d,13.5,13.5,i?'#a8e0da':'#f4a7b9');fEll(c,d,11.5,11.5,'#fffdf7');fEll(c,d,11,11,'#fffdf7');if(i===0){fEll(c-.5,d+3.5,7,1.5,'#f4a7b9');fRRo(c-5,d-2,9,6.5,'#c69f72',2.5,'#a06c48',false,true);fRR(c-4.5,d-1.5,8,1,'#f6ead2',0);fRRo(c+3.5,d-.5,3,3,'#c69f72',1.5,'#a06c48');for(let k=0;k<3;k++)fRR(c-3+k*2.5,d-7+(k%2),.5,3,'#d9c4a3',.25);}else{fEll(c,d+4,9,1.5,'#a8e0da');fRRo(c-7,d-3,14,7,'#f6ead2',2,'#c69f72',true,false);fRR(c-6.5,d,13,1.5,'#f4a7b9',0);[c-4,c,c+4].forEach(px=>fEll(px,d-3.5,1.25,1.25,'#e8506c'));}return;}
     disc(cx,cy,14,ink);disc(cx,cy,13,i?'#a8e0da':'#f4a7b9');disc(cx,cy,11,'#fffdf7');
     if(i===0){const ux=cx-6,uy=cy-2;cfRR(ux,uy,10,8,'#c69f72',2,false,true);R(ux,uy,10,1,'#f6ead2');R(ux+10,uy+2,2,1,'#c69f72');R(ux+11,uy+2,1,3,'#c69f72');R(ux+10,uy+4,2,1,'#c69f72');
       ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
@@ -506,7 +509,7 @@ function drawCafePlant(x,y){X.globalAlpha=.2;ell(x,y+1,7,1,'#5a4a3a');X.globalAl
     ell(x+dx,y+dy,5,3,CF_INK);ell(x+dx,y+dy,4,2,c);R(x+dx-2,y+dy-1,2,1,shade(c,.25));R(x+dx,y+dy,1,1,shade(c,-.25));});
   R(x,y-22,1,12,'#3c7a34');}
 function cafeWindows(t,nt,wx){X.save();X.translate(136,0);cafeWindow(t,nt,wx);X.restore();}   // the window now sits in the bar's back wall, on the right
-function cafeWindow(t,nt,wx){
+function cafeWindow(t,nt,wx){if(cfFine())return cf5Window(t,nt,wx);
   const x0=14,y0=6,w=68,h=29,night=nt>.5,dusk=nt>.2&&!night;
   R(x0,y0,w,h,night?'#26305a':dusk?'#f0b39a':'#a9daf2');R(x0,y0,w,8,night?'#1e2650':dusk?'#e8a090':'#98d0ee');
   if(night)[[20,9],[33,8],[52,10],[70,8],[76,12]].forEach(([x,y])=>R(x,y,1,1,'#fffdf7'));
@@ -533,9 +536,9 @@ function cafeWindow(t,nt,wx){
 // the wall behind the bar: the chalkboard menu, one shelf of jars and one of cups, two lamps over the counter
 const CF_LAMPX=[76,140];
 function cafeBarWall(){X.save();X.beginPath();X.rect(34,3,43,35);X.clip();X.translate(-72,0);cafeBarWall0();X.restore();}   // the chalkboard menu, left of the machine
-function cafeBarWall0(){
-  const bx=106,by=4;cfRR(bx,by,42,32,CF_INK,4);cfRR(bx+1,by+1,40,30,'#dab78c',3);cfRR(bx+3,by+3,36,26,'#2f3a32',2);R(bx+4,by+1,34,1,'#f6ead2');   /* rounded, light frame (Sisi, 15 Dec 2026) */
-  const ch='#efe9dc';R(bx+11,by+6,20,2,ch);   // MENU
+function cafeBarWall0(){if(cfFine())return cf5BarWall0();
+  const bx=106,by=4,T=cfTh();cfRR(bx,by,42,32,CF_INK,4);cfRR(bx+1,by+1,40,30,T.trim,3);cfRR(bx+3,by+3,36,26,'#fffdf7',2);   /* a light menu board (Sisi, 16 Dec 2026: cleaner, no dark slate) */
+  const ch=T.ink;R(bx+11,by+6,20,2,ch);   // MENU
   R(bx+6,by+12,5,4,ch);R(bx+11,by+13,1,2,ch);R(bx+7,by+12,3,1,'#a8744a');R(bx+5,by+16,7,1,'#d8a066');   // a cup
   [11,8,10].forEach((w,i)=>R(bx+15,by+12+i*3,w,1,ch));
   R(bx+6,by+22,5,2,'#8e3f8e');R(bx+7,by+21,2,1,'#ffd84a');R(bx+15,by+22,9,1,ch);   // the acai bowl
@@ -636,7 +639,7 @@ function drawCafeCounter0(t){
   R(166,70,7,15,CF_INK);R(167,71,5,13,'#4a4a56');R(167,71,1,13,'#6a6a78');R(165,64,9,7,CF_INK);R(166,65,7,5,'#d8eef4');R(166,67,7,3,'#6a3a22');R(167,67,1,1,'#8a5a36');R(169,78,3,2,'#c9ccd6');   // the grinder
   [0,3,6].forEach(k=>{R(173,82-k,8,4,CF_INK);R(174,83-k,6,2,'#fffdf7');});   // cups stacked by the machine
 }
-function drawStool(x,y){X.globalAlpha=.2;ell(x,y+1,6,1,'#7a4a2a');X.globalAlpha=1;
+function drawStool(x,y){if(cfFine())return cf5Stool(x,y);X.globalAlpha=.2;ell(x,y+1,6,1,'#7a4a2a');X.globalAlpha=1;
   R(x,y-12,2,12,'#3a3440');R(x-4,y-5,10,1,'#6a6476');R(x-4,y-1,10,1,CF_INK);ell(x+1,y-13,6,2,CF_INK);ell(x+1,y-14,5,1,'#f4a7b9');R(x-3,y-15,6,1,'#fde4d0');}
 // the café cat asleep in her basket by the door
 // the cat, curled up asleep: pixel art on whole pixels (Vera: half-pixel ellipses blurred her into a roast); orange with
@@ -649,14 +652,14 @@ function drawCatBed(x,y,t){X.globalAlpha=.2;ell(x,y+1,14,2,'#7a4a2a');X.globalAl
   if(Math.sin(t*1.6)>0)R(x+1,y-10,4,1,CF_CAT_PAL.L);   // she breathes: now and then a soft light along her back
   if((t%5)<.5){R(x+8,y-12,3,3,CF_INK);R(x+9,y-11,1,2,CF_CAT_PAL.O);R(x+9,y-12,1,1,CF_CAT_PAL.o);}   // and flicks her tail
   const z=(t*.5)%2;if(z<1){X.globalAlpha=1-z;const a=x-14,c=y-18-Math.round(z*5);R(a,c,4,1,'#6a6476');R(a+2,c+1,1,1,'#6a6476');R(a+1,c+2,1,1,'#6a6476');R(a,c+3,4,1,'#6a6476');X.globalAlpha=1;}}   // a sleepy Z, drifting up
-function drawRoundTable(x,y,t){
+function drawRoundTable(x,y,t){if(cfFine())return cf5RoundTable(x,y,t);
   X.globalAlpha=.2;ell(x,y+1,12,2,'#7a4a2a');X.globalAlpha=1;
   cf3RoundTop(x,y);
   cf3Spr(x-11,y-22,['....kk.....','...kbbk....','..kkkkkk.k.','.kbwbbbbkbk','kbwbbbbbkk.','kbbbbbbbk..','.kbbbbbk...','..kkkkk....'],{k:CF_INK,b:'#7fb2e8',w:'#eef3f2'});   // a teapot: lid knob, spout on the right (Vera: it read as a tablet)
   cf3Spr(x+5,y-17,['...r...','..kkk..','.kFFFk.','.kCCCk.','kkkkkkk','kwwwwwk','.kkkkk.'],{k:CF_INK,r:'#d9483b',F:'#f6ead2',C:'#8a5a36',w:'#fffdf7'});   // a slice of cake on a closed plate
   cfSteamAt(x-1,y-21,t,8);}
 // the table for two: a round marble table, a rose in a bud vase, a candle, two cups; two wooden chairs
-function drawLoveTable(x,y,t){
+function drawLoveTable(x,y,t){if(cfFine())return cf5LoveTable(x,y,t);
   X.globalAlpha=.2;ell(x,y+1,12,2,'#7a4a2a');X.globalAlpha=1;
   cf3RoundTop(x,y);
   R(x-2,y-21,3,7,CF_INK);R(x-1,y-20,1,6,'#cfe8f0');R(x-1,y-25,1,4,'#4f9e43');R(x,y-23,2,1,'#4f9e43');R(x-2,y-28,3,3,'#d9483b');R(x-1,y-28,1,1,'#ff8a8a');
@@ -818,7 +821,7 @@ function cafeLight(t,nt){const lamp=nt*.28,fl=0;   // no candle flicker: with st
   cfGlow(CF_LOVE[0]+5,CF_LOVE[1]-14,10,4,lamp+fl);   // the candle on the table for two
   cfGlow(CF_TA[0],CF_TA[1]-12,14,5,lamp*.6);cfGlow(CF_TC[0],CF_TC[1]-12,14,5,lamp*.6);cfGlow(CF_T2[0],CF_T2[1]-12,14,5,lamp*.6);   // the candles
   X.restore();}
-function renderCafe(t){
+function renderCafe(t){CF_INK=cfTh().ink;
   const inC=livePeers().filter(p=>p.scene==='house'&&p.hr===5),nt=skyState().night,blink=(t%4)<.12,wx=WX&&typeof wxKind==='function'?wxKind(WX.c):'';
   const town=townIn('cafe'),townSeat=new Set(town.filter(r=>r.seat!==undefined).map(r=>r.seat));
   {const s0=idaState();if(s0.sit!==undefined)townSeat.add(s0.sit);}   // her break chair is taken
