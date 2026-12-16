@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 10:31: Lama-Bildschirm (live)
+- Kein Zoomen mehr im Spiel (Pinch/Doppeltipp), Sisi steckte im Lama-Bildschirm fest. Futter nur per Drag zu Mochi, Handy vibriert pro Bissen (`buzzAt`), neue Karotte.
+- Alle Kreise mint (`alpJarCol`), Sauber = Glitzersterne. Play wirft einen Ball (`alpPlayMode`, `alpThrow`): Mochi holt ihn, +1 Spaß; kein Reiten mehr über die Karte (Sisi).
+- Grill-Nahansicht (größer) liegt weiter auf `claude/project-thread-o683vs`, wartet auf Sisis OK.
+
 ## 16 Dec 2026, 10:25: Arcade: Honey Maze (live)
 - Sisi wollte das Gucci-Bee-Spiel; stattdessen ein eigenes Bienen-Labyrinth (`10-hive.js`, key 'hive'): Pollen sammeln, Blumen = Nektar (Wespen benommen, zurück ins Nest), 3 Herzen, nächster Garten. Wischen/Tippen/Pfeile. Eigener Honig-Automat unten rechts neben der Fotobox. Sisi: "Ja, live". Journey "honey maze".
 
