@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1215],["03-kitchen.js",1921],["03-arcroom.js",2111],["03-treehouse.js",2515],["03-forest.js",2655],["03-cafe.js",3385],["03-cafe-art.js",4852],["03-cafe-yard.js",5346],["03-focus.js",5633],["04-quiz.js",5903],["04-games.js",6552],["04-party.js",6753],["04-hang.js",6877],["04-slf.js",6987],["04-draw.js",7088],["05-live.js",7291],["06-ui.js",7396],["07-world.js",7665],["07-worldmap.js",8043],["07-thought.js",8268],["07-thought2.js",8787],["07-voyage.js",9136],["07-group.js",9182],["08-garden.js",9357],["08-friendbook.js",10009],["08-ideas.js",10283],["09-cuelume.js",10372],["09-sound.js",12424],["10-play.js",12672],["10-fish.js",13194],["10-grill.js",13604],["10-dogsheet.js",13732],["10-shiba.js",13734],["10-coins.js",13793],["10-potion.js",14643],["10-car.js",14915],["10-toys.js",15055],["10-zoo.js",15234],["10-whimsy.js",15663],["10-veg.js",16012],["10-gift.js",16897],["10-hearts.js",16959],["10-letter.js",16991],["10-travel.js",17144],["10-flora.js",17283],["10-lawn.js",17435],["10-alpaca.js",17583],["03-barn.js",17958],["10-folk.js",18172],["10-town.js",18213],["10-serve.js",18323],["10-burger.js",18600],["10-house.js",19695],["10-cave.js",20011],["10-arcade.js",20209],["10-crush.js",20430],["10-twofold.js",20634],["10-claw.js",20950],["10-booth.js",21135],["10-coop.js",21282],["10-egg.js",21723],["10-hive.js",21835],["11-sfx.js",22017],["12-compost-chat.js",22306],["12-safety.js",22468],["12-pinboard.js",22562],["12-records.js",22641],["12-polish.js",22685],["12-likes.js",22896],["12-levels.js",23019],["12-juice.js",23143],["12-portal.js",23338],["12-first.js",23427],["13-loop.js",23546]],"gl":3,"b":26831};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10282],["09-cuelume.js",10371],["09-sound.js",12423],["10-play.js",12671],["10-fish.js",13193],["10-grill.js",13603],["10-dogsheet.js",13731],["10-shiba.js",13733],["10-coins.js",13792],["10-paths.js",14642],["10-potion.js",14705],["10-car.js",14977],["10-toys.js",15117],["10-zoo.js",15296],["10-whimsy.js",15725],["10-veg.js",16074],["10-gift.js",16957],["10-hearts.js",17019],["10-letter.js",17051],["10-travel.js",17204],["10-flora.js",17344],["10-lawn.js",17496],["10-alpaca.js",17644],["03-barn.js",18019],["10-folk.js",18233],["10-town.js",18274],["10-serve.js",18384],["10-burger.js",18661],["10-house.js",19756],["10-cave.js",20072],["10-arcade.js",20270],["10-crush.js",20491],["10-twofold.js",20695],["10-claw.js",21011],["10-booth.js",21196],["10-coop.js",21343],["10-egg.js",21784],["10-hive.js",21896],["11-sfx.js",22078],["12-compost-chat.js",22367],["12-safety.js",22529],["12-pinboard.js",22623],["12-records.js",22702],["12-polish.js",22746],["12-likes.js",22958],["12-levels.js",23081],["12-juice.js",23205],["12-portal.js",23400],["12-first.js",23489],["13-loop.js",23608]],"gl":3,"b":26902};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797416507',
+      release: 'garden@1797417264',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797416507'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797417264'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2376,6 +2376,15 @@ html,body{touch-action:manipulation}
 .alpthrown{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:3}
 .alppop.back{z-index:0}
 .alppic{z-index:1}
+/* laying paths (10-paths.js): three stickers floating at the top, no box */
+#pthBar{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));z-index:40;display:flex;justify-content:center;pointer-events:none}
+#pthBar .pthT{display:flex;gap:6px;pointer-events:auto}
+#pthBar .acell{width:78px;gap:2px}
+#pthBar .acell img{width:52px;height:52px}
+#pthBar .acell b{color:#fffdf7;text-shadow:var(--out)}
+#pthBar .acell.on img{transform:translateY(-3px)}
+#pthBar .acell.on b{color:#ffd23f}
+body.pathing #chatBar,body.pathing .frtip{display:none}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -3281,10 +3290,9 @@ function drawBGIn(){
   if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(lawnHeight-6)),c=['#d9483b','#6fa6e3','#ffffff','#ffffff','#ffd23f'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
   const fy=OY+410, px0=OX+113, pe=OY+DOCK.y0+2;
-  R(px0,fy,14,pe-fy,'#dab78c');R(px0,fy,1,pe-fy,'#caa476');R(px0+13,fy,1,pe-fy,'#caa476');
-  for(let i=0;i<(pe-fy)/5;i++){R(px0+2+Math.floor(r()*10),fy+Math.floor(r()*(pe-fy-2)),2,1,'#c69f72');}
+  for(let i=0;i<(pe-fy)/5;i++){r();r();}   /* the paths are your own now (10-paths.js); r() still drawn so nothing else moves */
   drawPondBG(r);
-  X.save();X.translate(OX,OY);farmLandscape(win);X.restore();
+  X.save();X.translate(OX,OY);farmLandscape(win);pthDraw();X.restore();
   for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#84bc52');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#d9483b');}}
   [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#6e4632');R(gx,fy-7,3,1,'#8a5a36');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
   /* the pool deck is drawn with the pool (drawPool), so it moves when you drag the pool */
@@ -12308,7 +12316,7 @@ function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
 function gardenDown(e){
-  if(voy)return;
+  if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
   if(arr){if(scene==='garden'&&!visiting)arrTap(e);else arrStop();return;}   /* moving bought things (10-coins.js) */
   if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
@@ -16559,7 +16567,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),vb:cleanVb(o.vb),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
@@ -17361,6 +17369,69 @@ function arrMarks(t){if(scene==='garden'&&bigDrag&&bigDrag.on!==false)return big
     const ty=y-(id==='bird'?34:id==='lant'?26:id==='flam'?30:id==='gnome'?28:16)-bob;L.push({y:998,d:()=>{R(x-2,ty,5,1,'#2a2430');R(x-1,ty+1,3,1,'#2a2430');R(x,ty+2,1,1,'#2a2430');R(x-1,ty,3,1,on?'#ffd23f':'#fffdf7');R(x,ty+1,1,1,on?'#ffd23f':'#fffdf7');}});}));
   return L;}
 window.__arr={start:arrStart,stop:arrStop,state:()=>arr?{hold:arr.hold,quick:!!arr.quick}:null,spots:id=>decoSpots(id),pick:storedPick,off:()=>Object.assign({},wallet().off||{})};
+/* ================= paths you lay yourself (Sisi, 16 Dec 2026: "Wege im Garten verschieben, löschen und hinzufügen") =================
+   The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
+   visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
+   a bar with two stickers, Path and Erase. Tap to lay or lift a piece; hold a moment, then draw with your finger (a quick
+   swipe still scrolls). Paths are only ground: they never block anything, and never go into the pond. */
+const PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
+const pthKey=(c,r)=>(c+100)*1000+r;
+function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
+/* the paths the garden always had: the gate down to the jetty, and on the farm the path down and its arm to the left */
+const PTH_DEFAULT=(()=>{const L=[];pthRectCells(113,410,127,DOCK.y0+2,L);pthRectCells(111,602,129,701,L);pthRectCells(40,685,129,699,L);return [...new Set(L)];})();
+function cleanPa(a){if(!Array.isArray(a))return null;const s=new Set();for(const v of a){const n=Math.floor(+v);if(Number.isFinite(n)&&n>=0&&n<1e6&&n%1000<400)s.add(n);if(s.size>=PTH_MAX)break;}return [...s];}
+const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
+/* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
+function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),sand='#dab78c',lip='#caa476',spk='#d9c4a3';
+  for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
+    R(x,y,PTH_C,PTH_C,sand);
+    if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
+    const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
+    if(!u&&!l)R(x,y,1,1,'#8fd17c');if(!u&&!rt)R(x+PTH_C-1,y,1,1,'#8fd17c');if(!d&&!l)R(x,y+PTH_C-1,1,1,'#8fd17c');if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,'#8fd17c');}}
+/* redraw the background when the paths you look at change (yours, or the host's when the visit's row arrives) */
+let pthSig='';
+function pthTick(){if(scene!=='garden')return;const L=pthHere(),s=L.length+':'+(L.length?L[0]+L[L.length-1]+L[L.length>>1]:0)+(L===PTH_DEFAULT?'d':'');if(s===pthSig)return;
+  const first=!pthSig;pthSig=s;if(!first&&typeof drawBG==='function'&&bg.width)drawBG();}
+/* ---------- laying paths ---------- */
+let pth=null;   /* null, or {tool:'lay'|'erase'} */
+let pthDrag=null;   /* {pid,cx,cy,lx,ly,on,tm,ch} */
+const pthBar=document.createElement('div');pthBar.id='pthBar';pthBar.hidden=true;document.body.appendChild(pthBar);
+const PTH_ART={lay:['Path',P=>{P(2,2,12,12,'#dab78c');P(2,13,12,1,'#caa476');P(13,2,1,12,'#caa476');P(5,5,2,1,'#caa476');P(9,9,2,1,'#caa476');P(10,4,1,1,'#d9c4a3');P(4,10,1,1,'#d9c4a3');}],
+  done:['Done',P=>{P(2,8,3,3,'#3c8a3a');P(4,10,3,3,'#3c8a3a');P(6,8,3,3,'#3c8a3a');P(8,6,3,3,'#3c8a3a');P(10,4,3,3,'#3c8a3a');P(12,2,2,3,'#3c8a3a');P(3,8,1,1,'#7dc46c');P(11,4,1,1,'#7dc46c');}],
+  erase:['Erase',P=>{P(2,2,12,12,'#8fd17c');P(2,13,12,1,'#7dc46c');P(4,6,2,2,'#7dc46c');P(10,4,2,2,'#7dc46c');P(8,10,2,2,'#7dc46c');P(7,3,1,3,'#3c8a3a');P(11,9,1,3,'#3c8a3a');}]};
+function pthStart(){if(scene!=='garden'||visiting||!myId)return;if(arr)arrStop();pth={tool:'lay'};document.body.classList.add('pathing');pthPaint();}
+function pthStop(){pth=null;pthDrag=null;pthBar.hidden=true;document.body.classList.remove('pathing');}
+function pthPaint(){if(!pth){pthBar.hidden=true;return;}pthBar.hidden=false;pthBar.textContent='';const row=document.createElement('div');row.className='pthT';
+  ['lay','erase'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='acell'+(pth.tool===k?' on':'');b.setAttribute('aria-label',PTH_ART[k][0]);
+    const i=document.createElement('img');i.src=hudSticker(PTH_ART[k][1]);i.alt='';const t=document.createElement('b');t.textContent=PTH_ART[k][0];b.append(i,t);
+    b.onclick=e=>{e.stopPropagation();pth.tool=k;buzz('tap');pthPaint();};row.appendChild(b);});
+  const x=document.createElement('button');x.type='button';x.className='acell';x.setAttribute('aria-label','Done');const xi=document.createElement('img');xi.src=hudSticker(PTH_ART.done[1]);xi.alt='';
+  const xt=document.createElement('b');xt.textContent='Done';x.append(xi,xt);x.onclick=e=>{e.stopPropagation();buzz('tap');pthStop();};row.appendChild(x);
+  pthBar.append(row);}
+/* a brush of 2 x 2 cells round the finger; no sand in the pond */
+function pthBrush(x,y,on){const w=wallet(),L=Array.isArray(w.pa)?w.pa.slice():PTH_DEFAULT.slice(),S0=new Set(L),c0=Math.round(x/PTH_C)-1,r0=Math.round(y/PTH_C)-1;let ch=false;
+  for(let c=c0;c<c0+2;c++)for(let r=r0;r<r0+2;r++){const k=pthKey(c,r),cx=c*PTH_C+3,cy=r*PTH_C+3;
+    if(on){if(S0.has(k)||S0.size>=PTH_MAX||inPond(cx,cy,3)||cy<150||cy>WORLD_H-2||cx<-OX||cx>CW+OX)continue;S0.add(k);ch=true;}
+    else if(S0.has(k)){S0.delete(k);ch=true;}}
+  if(ch){w.pa=[...S0];drawBG();pthSig='';pthTick();}return ch;}
+function pthDown(e){if(!pth||!e.isPrimary)return false;const d=pthDrag={pid:e.pointerId,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,on:false,ch:false};
+  d.tm=setTimeout(()=>{if(pthDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6)return;d.on=true;travelTouch=null;browseY=null;scrollFling=null;buzzNow('tap');
+    const x=d.lx/S-VX,y=d.ly/S+camR-OY;if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.tick(.3);}catch(er){}}},PTH_HOLD);return true;}
+cvs.addEventListener('pointermove',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;const px=d.lx,py=d.ly;d.lx=e.clientX;d.ly=e.clientY;
+  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);pthDrag=null;}return;}   /* moved before the hold: a swipe scrolls */
+  const n=Math.max(1,Math.ceil(Math.hypot(d.lx-px,d.ly-py)/(PTH_C*S/2)));   /* fill the gaps of a fast stroke */
+  for(let i=1;i<=n;i++){const sx=px+(d.lx-px)*i/n,sy=py+(d.ly-py)*i/n;if(pthBrush(sx/S-VX,sy/S+camR-OY,pth&&pth.tool==='lay')){if(!d.ch||i===n)try{Sfx.tick(.2);}catch(er){}d.ch=true;}}});
+cvs.addEventListener('pointerup',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;
+  if(!d.on){if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||!pth)return;const x=d.lx/S-VX,y=d.ly/S+camR-OY;   /* a tap: one piece */
+    if(pthBrush(x,y,pth.tool==='lay')){d.ch=true;try{Sfx.drop();}catch(er){}buzz('tap');}}
+  if(d.ch)saveWallet();});
+cvs.addEventListener('pointercancel',e=>{const d=pthDrag;if(!d||d.pid!==e.pointerId)return;clearTimeout(d.tm);pthDrag=null;if(d.ch)saveWallet();});
+{const add=document.getElementById('aArr');if(add){const b=document.createElement('button');b.className='btn dark';b.id='aPath';b.textContent='Paths';add.after(b);
+  b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
+  new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
+window.__paths={start:()=>pthStart(),stop:()=>pthStop(),on:()=>!!pth,tool:k=>{if(pth){pth.tool=k;pthPaint();}},
+  brush:(x,y,on)=>{const ch=pthBrush(x,y,on!==false);if(ch)saveWallet();return ch;},has:(x,y)=>pthHere().includes(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C))),
+  n:()=>pthHere().length,saved:()=>Array.isArray(wallet().pa)};
 /* ================= magic potions ================= */
 // Sisi (6 Dec 2026): "it would be funny if characters can drink a zaubertrank and for 2 min they are taller / more
 // muscular / faster / riding on a powerful horse / have wings". Bought in the shop and drunk at once; it lasts two
@@ -18974,10 +19045,8 @@ function farmLandscape(win){
       R(x+Math.floor(rand()*(w-2)),y+Math.floor(rand()*h),2,1,rand()<.5?'#caa476':'#d9c4a3');
     }
   }
-  farmTrail(111,602,18,99);
   for(const [x,y] of [[119,589],[121,596]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
-  farmTrail(40,685,BARN_ON?158:89,14);   /* without the barn the right arm stops at the main path */
-  if(BARN_ON)farmTrail(173,680,14,10);
+  /* the farm paths are cells now (10-paths.js, PTH_DEFAULT) */
 
   /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
      garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
@@ -19972,9 +20041,10 @@ function beginTravelTouch(e){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
-  if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
-  if(bigDragDown(e)){travelTouch=null;return;}
-  vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
+  if(pth)pthDown(e);   /* laying paths (10-paths.js): a tap or a hold-and-draw lays sand, a swipe still scrolls */
+  else if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
+  else if(bigDragDown(e)){travelTouch=null;return;}
+  else vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
@@ -25599,6 +25669,7 @@ const ADD_ART={
     P(2,8,12,7,'#f6ead2');P(2,8,12,1,'#fffdf7');P(11,9,3,6,'#d9c4a3');
     for(let i=0;i<7;i++)P(1+i,7-i,14-2*i,1,i%2?'#cf7652':'#d9483b');P(11,2,2,4,'#8a5a36');
     P(6,11,4,4,'#2f7a3a');P(6,11,4,1,'#6f9474');P(3,10,2,2,'#a8e0da');P(11,10,2,2,'#a8e0da');}],
+  aPath:['Paths',P=>{P(1,3,6,13,'#dab78c');P(6,3,1,13,'#caa476');P(6,9,9,5,'#dab78c');P(6,13,9,1,'#caa476');P(3,6,1,1,'#caa476');P(10,11,2,1,'#caa476');P(0,0,16,3,'#8fd17c');P(9,4,6,4,'#8fd17c');}],
   aSell:['Sell',P=>{   /* a wheelbarrow with vegetables: wheel at the front left, handles to the back right */
     P(1,7,10,1,'#c99b5c');P(1,8,10,2,'#a06c48');P(2,10,8,1,'#a06c48');P(3,11,6,1,'#6e4632');
     P(2,4,3,3,'#f2a03a');P(5,3,3,4,'#7dc46c');P(6,3,1,1,'#8fd17c');P(8,5,2,2,'#e8506c');
@@ -26314,7 +26385,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();vbTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();vbTick();pthTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -26826,7 +26897,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797416507"></script>
+<script src="config.js?v=1797417264"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -26994,7 +27065,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '16.12. 11:21';
+  const BUILD = '16.12. 11:34';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28003,7 +28074,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 16.12. 11:34';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
