@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 16 Dec 2026, 12:10: Briefe mit Füller, Malen mit Buntstiften
+- Sisi: "beim Briefe schreiben auf Lamy", "beim Malen auf Faber-Castell", "das Malen bitte nicht im Pixel-Stil".
+- Briefe: Schreibschrift (Homemade Apple, `fonts/`) in königsblauer Tinte auf liniertem Papier, auch beim Lesen; Write-Kachel mit Füller.
+- Malen: Buntstift-Blatt statt 24x24-Pixel: 12 Stifte + Radierer + Undo, körnige Striche, gespeichert als Striche (`d`); alte Pixelbilder bleiben lesbar. Draw-Kachel: Stifte in grüner Dose.
+- Annahme: keine Markennamen oder Logos im Spiel, nur der Look. Tests: friend letter, --quick ALL PASS.
+
 ## 16 Dec 2026, 10:25: Arcade: Honey Maze (live)
 - Sisi wollte das Gucci-Bee-Spiel; stattdessen ein eigenes Bienen-Labyrinth (`10-hive.js`, key 'hive'): Pollen sammeln, Blumen = Nektar (Wespen benommen, zurück ins Nest), 3 Herzen, nächster Garten. Wischen/Tippen/Pfeile. Eigener Honig-Automat unten rechts neben der Fotobox. Sisi: "Ja, live". Journey "honey maze".
 

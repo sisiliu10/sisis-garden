@@ -296,7 +296,7 @@ function mailTitle(L){
   return ks.length===1&&L.l.length===1?zooCap(zooCnt(1,zooA(ks[0])))+' came by':L.l.length+' visitors came by';
 }
 function mailParas(L){
-  if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.g?[cleanText(L.txt)]:[];
+  if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.drw&&!L.g?[cleanText(L.txt)]:[];
   if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
@@ -354,7 +354,7 @@ function mailFriendL(){if(visiting)return [];const out=[],old=Date.now()-14*864e
   (typeof giftAll!=='undefined'?giftAll:[]).forEach(r=>{if(r.at>old)out.push({i:'fg'+r.by+r.at,t:r.at,k:'f',f:'gift',n:r.n||'A friend',veg:r.k});});
   (typeof fwAll!=='undefined'?fwAll:[]).forEach(r=>{const at=Math.max(0,...r.p.map(e=>e.at));if(at>old)out.push({i:'fw'+r.by+at,t:at,k:'f',f:'water',n:r.n||'A friend'});});
   const lold=Date.now()-60*864e5;
-  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,g:e.g,y:e.y,by:e.by});});
+  (typeof ltrAll!=='undefined'?ltrAll:[]).forEach(e=>{if(e.at>lold)out.push({i:'fl'+e.by+e.at,t:e.at,k:'f',f:'letter',n:e.n||'A friend',txt:e.t,pic:e.p,drw:e.d,g:e.g,y:e.y,by:e.by});});
   return out;}
 let mailFrSeen=null;
 function mailFrSet(){if(!mailFrSeen){try{mailFrSeen=new Set(JSON.parse(localStorage.getItem('garden-fmail-'+(myId||'me')))||[]);}catch(e){mailFrSeen=new Set();}}return mailFrSeen;}
@@ -396,7 +396,7 @@ function renderMail(){
       if(L.g){b.disabled=true;b.textContent=L.c+' coins taken';}
       else{b.textContent='Take '+L.c+' coins';b.onclick=()=>{if(L.g)return;L.g=1;zooSave();earnCoins(L.c);renderMail();};}
       v.appendChild(b);}
-    if(L.pic)v.appendChild(ltrPicCanvas(L.pic));
+    if(L.drw)v.appendChild(ltrSketch(L.drw));else if(L.pic)v.appendChild(ltrPicCanvas(L.pic));
     if(L.g&&L.y)v.appendChild(ltrCoupon(L.g,'from you',''));
     else if(L.g){v.appendChild(ltrCoupon(L.g,'for you',L.txt));ltrMine(L.by);}
     if(L.f==='letter'){v.classList.add('ltrv');const ft=document.createElement('div');ft.className='ltrfoot';
@@ -404,7 +404,7 @@ function renderMail(){
         else ft.appendChild(ltrStk('Yes!',()=>ltrYes(L),'',LTR_V_STK));}
       else if(ltrCan(L.by))ft.appendChild(ltrStk('Reply',()=>ltrWrite(L.by)));
       const rp=document.createElement('button');rp.type='button';rp.className='mlback ltrrep';rp.textContent='Report';
-      rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic?'(a picture)':L.txt,g:L.pic?'picture':'letter'});};ft.appendChild(rp);v.appendChild(ft);}
+      rp.onclick=()=>{closeMail();openReport({mode:'report',u:L.by,n:L.n,text:L.pic||L.drw?'(a picture)':L.txt,g:L.pic||L.drw?'picture':'letter'});};ft.appendChild(rp);v.appendChild(ft);}
     const back=document.createElement('button');back.type='button';back.className='mlback';back.textContent='All letters';back.onclick=()=>{mailOpenI=null;renderMail();};
     body.append(v,back);return;
   }
