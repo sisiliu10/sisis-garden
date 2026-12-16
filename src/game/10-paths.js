@@ -3,7 +3,7 @@
    visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
    a bar with two stickers, Path and Erase. Tap to lay or lift a piece; hold a moment, then draw with your finger (a quick
    swipe still scrolls). Paths are only ground: they never block anything, and never go into the pond. */
-const PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
+const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
 const pthKey=(c,r)=>(c+100)*1000+r;
 function pthRectCells(x0,y0,x1,y1,out){for(let c=Math.floor(x0/PTH_C);c*PTH_C<x1;c++)for(let r=Math.floor(y0/PTH_C);r*PTH_C<y1;r++){const cx=c*PTH_C+3,cy=r*PTH_C+3;if(cx>=x0&&cx<x1&&cy>=y0&&cy<y1)out.push(pthKey(c,r));}return out;}
 /* the paths the garden always had: the gate down to the jetty, and on the farm the path down and its arm to the left */
@@ -19,6 +19,7 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
     if(!u&&!l)R(x,y,1,1,'#8fd17c');if(!u&&!rt)R(x+PTH_C-1,y,1,1,'#8fd17c');if(!d&&!l)R(x,y+PTH_C-1,1,1,'#8fd17c');if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,'#8fd17c');}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
+  if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
   const done=new Set();
   for(const k of L){const c0=Math.floor(k/1000)-100,r0=k%1000;
     for(let dc=-1;dc<=1;dc++)for(let dr=-1;dr<=1;dr++){const c=c0+dc,r=r0+dr,e=pthKey(c,r);if(S0.has(e)||done.has(e))continue;done.add(e);
