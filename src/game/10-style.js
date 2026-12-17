@@ -1,7 +1,7 @@
 /* ================= garden styles: a whole themed garden at once (Sisi, 17 Dec 2026) =================
    "Personalisierung sollte nicht nur sein, welche Möbel ich habe, sondern komplett: Motto-Garten" (sci-fi, cottagecore,
    bricks, wizard school, y2k). A style changes the ground, the hedge, the fence and gate, the house, the fountain, the pool
-   deck, the bed edges, the sky and the music in one go; the garden's layout never moves. Draft: only Cottagecore exists.
+   deck, the bed edges, the sky and the music in one go; the garden's layout never moves. Drafts: Cottagecore (mushroom house, deep wood, moss) and Concrete (brutalist).
    A style is data: the parts it sets (sky, lawn, hedge, fence, house, well, deck, bed, music). Draw code asks gsty() for a
    part and falls back to the classic look when the part is missing, so a new style only needs its own entry here (and
    art for the parts that are new), and mixing single parts later is a matter of picking parts from two entries.
@@ -12,12 +12,17 @@ var GSTYLES=[
   {id:'gscot',n:'Cottagecore',p:1500,
     sky:['#9fc4ef','#e9b9a9'],            /* a golden afternoon: blue on top, peach at the horizon */
     haze:['#fde4d0','#fffdf7'],           /* the cloud bank on the horizon, warm */
-    hills:[['#c9a6e8','#f6ead2','#8fa0d6'],['#82b05a','#b8e0a8']],   /* lavender fields far back (rows), sage hills in front */
-    band:'#5c9a3c',bush:['#4a7a32','#6f9f4a','#84bc52'],rose:['#f4a7b9','#fffdf7'],
-    lawn:['#82b05a','#6f9f4a','#79a852'],meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],
+    back:'forest',                        /* a deep wood behind the garden instead of the hills */
+    band:'#4a7a32',bush:['#2f7a3a','#4a7a32','#5c9a3c'],rose:['#f4a7b9','#fffdf7'],
+    lawn:['#6f9f4a','#5c9a3c','#79a852'],ground:'moss',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],
     play:{post:'#6b4430',postL:'#a06c48',chute:'#c69f72',chuteL:'#dfa868',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#dfa868',plankD:'#8a5a36',seat:'#f4a7b9',seatD:'#b97a8c'},
     pond:1,mail:['#82b05a','#b8e0a8','#5f9a50','#4a7a32'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
-    fence:'wattle',house:'thatch',well:1,deck:'wood',bed:'wattle',music:'cottage'},
+    fence:'wattle',house:'mushroom',well:1,deck:'wood',bed:'wattle',music:'cottage'},
+  {id:'gsbrut',n:'Concrete',p:1500,
+    sky:['#7a90c2','#cfd6da'],haze:['#cfd6da','#eef3f2'],back:'city',band:'wall',lawn:['#cfd6da','#b5aa93','#cfd6da'],ground:'slab',
+    path:['#9f9ca2','#8a7b6c','#b5aa93'],
+    play:{post:'#2d2d35',postL:'#9f9ca2',chute:'#cfd6da',chuteL:'#eef3f2',chuteD:'#9f9ca2',plank:'#9f9ca2',plankL:'#cfd6da',plankD:'#4a3830',seat:'#2d2d35',seatD:'#1d1a22'},
+    mail:['#9f9ca2','#cfd6da','#8a7b6c','#4a3830'],fence:'wall',house:'cube',basin:1,bed:'concrete',music:'brut'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 function gsty(){try{const id=hereW().gt||'';return (id&&hereOwns(id)&&GSTYLES.find(s=>s.id===id))||GSTYLES[0];}catch(e){return GSTYLES&&GSTYLES[0]||{};}}
@@ -72,49 +77,87 @@ function gsMeadows(L,win){const r=rng(53),C=gsty().wild;
 /* a wildflower in the lawn: two leaves, a stem, a head (no single specks) */
 function gsWild(x,y,c){R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#5c9a3c');R(x+1,y+2,1,1,'#5c9a3c');R(x-1,y-2,3,1,c);R(x,y-3,1,3,c);R(x,y-2,1,1,c==='#f2d16b'?'#f2a03a':'#f2d16b');}
 
-/* ---- the storybook cottage (house kind '' in the Cottagecore style), meant to look nothing like the classic one (Sisi,
-   17 Dec 2026: "the houses should look more different"): low and wide, a big round straw roof that sweeps down nearly to
-   the ground at the sides, round sandstone walls, a round green door under an arch in the straw, a round window, a
-   crooked stone chimney on the left, roses and lavender at the foot ---- */
-function drawThatch(t){
-  const win=winterOn(),nn=skyState().night,c=HC,b=HB,glass=mix('#9fc4ef','#ffd27a',nn);
-  ell(c,b,31,3,'#5f9a50');
-  /* the crooked stone chimney on the left, behind the roof */
-  R(c-22,b-47,8,20,'#8a7b6c');R(c-21,b-47,6,20,'#b5aa93');R(c-21,b-47,2,20,'#d9c4a3');R(c-23,b-48,10,2,'#8a7b6c');R(c-22,b-49,8,1,'#b5aa93');
-  for(let y=b-45;y<b-28;y+=4)R(c-21+((y>>2)%2)*3,y,3,1,'#9f9ca2');
-  /* the walls: round sandstone, only the lower part shows under the straw */
-  R(c-21,b-16,42,16,'#8a7b6c');R(c-20,b-16,40,15,'#d9c4a3');
-  for(let row=0;row<4;row++){const y=b-15+row*4,off=row%2*4;for(let x=c-20+off;x<c+20;x+=8){R(x,y,7,3,row%2?'#dab78c':'#d9c4a3');R(x,y,6,1,'#f6ead2');R(x+6,y,1,3,'#bc966c');}R(c-20,y+3,40,1,'#bc966c');}
-  R(c-21,b-2,42,2,'#b5aa93');
-  /* the roof: a big round straw hat, its rim low at the sides and lifted over the door */
-  const rim=x=>b-15+Math.round(9*Math.pow(Math.min(1,Math.abs(x-c)/31),2.2));   /* the lower edge of the straw */
-  const topY=x=>{const u=Math.abs(x-c)/31;return Math.round(b-46+Math.pow(u,1.9)*26);};
-  for(let x=c-31;x<=c+31;x++){const y0=topY(x),y1=rim(x);
-    R(x,y0-1,1,1,'#8a5a36');R(x,y0,1,y1-y0,'#dfa868');
-    if(x>c+16)R(x,y0,1,y1-y0,'#c99b5c');
-    if(x<c)R(x,y0,1,2,'#f2d16b');
-    for(let y=y0+2;y<y1-2;y+=3){const h=((x*37+y*11)*2654435761>>>27)&15;if(h<3)R(x,y,1,2,'#f2d16b');else if(h===5)R(x,y,1,2,'#c99b5c');}
-    R(x,y1-2,1,2,(x&1)?'#c99b5c':'#a06c48');R(x,y1,1,1,'#6b4430');}
-  /* a round dormer window in the straw, and a little ridge */
-  const dx=c+10,dy=b-35;for(let a=-6;a<=6;a++){const h=Math.round(Math.sqrt(36-a*a));R(dx+a,dy-h,1,1,'#8a5a36');R(dx+a,dy-h+1,1,h+4,'#dfa868');}
-  ell(dx,dy+1,4,4,'#6b4430');ell(dx,dy+1,3,3,glass);R(dx,dy-2,1,7,'#6b4430');R(dx-3,dy+1,7,1,'#6b4430');R(dx-2,dy-1,1,1,'#fffdf7');
-  /* the arch over the door: the straw lifts, a round green door */
-  const ax=HX;for(let a=-7;a<=7;a++){const h=Math.round(Math.sqrt(49-a*a)*0.9);R(ax+a,b-16-h,1,h+2,'#d9c4a3');R(ax+a,b-17-h,1,1,'#6b4430');}
-  for(let a=-5;a<=5;a++){const h=Math.round(Math.sqrt(25-a*a)*1.2);R(ax+a,b-15-h,1,h+15,'#3b2a22');}
-  for(let a=-4;a<=4;a++){const h=Math.round(Math.sqrt(16-a*a)*1.2);R(ax+a,b-14-h,1,h+14,'#5f9a50');}
-  R(ax-4,b-14,1,14,'#82b05a');R(ax,b-18,1,18,'#4f8a5a');R(ax+2,b-8,2,2,'#f2d16b');R(ax-6,b-1,12,1,'#bc966c');
-  /* a round window on the right */
-  const wx=c+10,wy=b-8;ell(wx,wy,5,5,'#6b4430');ell(wx,wy,4,4,glass);R(wx,wy-4,1,9,'#6b4430');R(wx-4,wy,9,1,'#6b4430');R(wx-2,wy-2,1,1,'#fffdf7');
-  R(wx-6,wy+5,13,1,'#8a5a36');
-  /* roses by the door and on the left wall, lavender at the foot */
-  for(const [x,y] of [[c-18,b-12],[c-15,b-9],[c-19,b-6],[c-14,b-4],[ax+7,b-10],[ax+8,b-5]]){R(x,y,4,4,'#3c8a3a');R(x+1,y,2,2,'#4f9e43');}
-  (win?[[c-17,b-11],[c-14,b-5],[ax+8,b-9]]:[[c-17,b-11],[c-15,b-8],[c-18,b-5],[c-13,b-3],[ax+8,b-9],[ax+9,b-4]]).forEach(([x,y],i)=>{
-    if(win){R(x,y,2,2,'#d9483b');R(x,y,1,1,'#e9b9a9');}else{R(x,y,3,3,i%2?'#fffdf7':'#f4a7b9');R(x+1,y+1,1,1,i%2?'#f2d16b':'#e8506c');}});
-  if(!win)for(let x=c+3;x<c+21;x+=3){R(x,b-3,1,3,'#4f9e43');R(x,b-5,1,2,(x%2)?'#c9a6e8':'#6a3aa0');}
-  if(win){/* snow on the round roof: thick on top, thin down the sides, a cap on the chimney */
-    for(let x=c-29;x<=c+29;x++){const y0=topY(x),d=Math.max(1,Math.round(5-Math.abs(x-c)/7)+((x*5)%3===0?1:0));R(x,y0-1,1,d,'#ffffff');R(x,y0-1+d,1,1,'#d2dfeb');}
-    for(let a=-6;a<=6;a++){const h=Math.round(Math.sqrt(36-a*a));R(dx+a,dy-h-1,1,2,'#ffffff');}
-    R(c-23,b-50,10,2,'#ffffff');}}
+/* ---- the mushroom house (Cottagecore, house kind ''): a big round red cap with white spots over a cream stem, a round
+   door, round windows, a little stovepipe; Sisi, 17 Dec 2026: "kleines Pilz Häuschen" ---- */
+function drawMushroom(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,glass=mix('#9fc4ef','#ffd27a',nn);
+  ell(c,b,24,3,'#4f9e43');
+  /* the stem: a fat cream barrel, wider at the foot */
+  for(let y=b-26;y<b;y++){const u=(y-(b-26))/26,w=Math.round(15+u*u*5);R(c-w-1,y,w*2+2,1,'#8a5a36');R(c-w,y,w*2,1,'#f6ead2');R(c+w-5,y,5,1,'#d9c4a3');R(c-w,y,2,1,'#fffdf7');}
+  R(c-20,b-1,40,1,'#d9c4a3');
+  /* a round door with planks and a ring */
+  const dx=HX;for(let a=-5;a<=5;a++){const h=Math.round(Math.sqrt(25-a*a)*1.3);R(dx+a,b-14-h,1,h+14,'#3b2a22');}
+  for(let a=-4;a<=4;a++){const h=Math.round(Math.sqrt(16-a*a)*1.3);R(dx+a,b-13-h,1,h+13,a%3===0?'#6b4430':'#8a5a36');}
+  R(dx+2,b-8,2,2,'#f2d16b');R(dx-6,b-1,12,1,'#bc966c');R(dx-3,b-3,6,1,'#c69f72');
+  /* round windows */
+  for(const [wx,wy,r0] of [[c+10,b-14,4],[c-15,b-17,3]]){ell(wx,wy,r0+1,r0+1,'#8a5a36');ell(wx,wy,r0,r0,glass);R(wx,wy-r0,1,r0*2+1,'#8a5a36');R(wx-r0,wy,r0*2+1,1,'#8a5a36');R(wx-1,wy-2,1,1,'#fffdf7');}
+  if(!win){[[c-19,b-4],[c+16,b-5],[c+19,b-3]].forEach(([x,y],i)=>{R(x,y,3,3,'#3c8a3a');R(x+1,y-1,2,2,i%2?'#f2d16b':'#c9a6e8');});}
+  /* the cap: a wide dome, gills underneath */
+  const cy=b-26;
+  for(let a=-34;a<=34;a++){const u=a/34,h=Math.round(Math.sqrt(1-u*u)*24),y0=cy-h;
+    R(c+a,y0-1,1,1,'#6b4430');R(c+a,y0,1,h+3,'#d9483b');}
+  R(c-34,cy+3,69,1,'#6b4430');R(c-32,cy+2,65,1,'#a06c48');R(c-28,cy+1,57,1,'#f6ead2');for(let a=-26;a<=26;a+=4)R(c+a,cy+1,1,1,'#d9c4a3');
+  /* white spots: round, different sizes */
+  for(const [ax,ay,r0] of [[-20,-12,3],[-6,-19,4],[10,-14,3],[22,-6,2],[-26,-3,2],[2,-6,2],[-12,-4,2],[17,-19,2]]){
+    if(win&&ay<-12)continue;ell(c+ax,cy+ay,r0,Math.max(1,r0-1),'#fffdf7');R(c+ax-r0+1,cy+ay-1,1,1,'#ffffff');}
+  /* a little stovepipe */
+  R(c+20,cy-24,4,8,'#4a3830');R(c+20,cy-24,1,8,'#8a7b6c');R(c+19,cy-25,6,2,'#4a3830');
+  if(win){for(let a=-30;a<=30;a++){const u=a/34,h=Math.round(Math.sqrt(1-u*u)*24),d=Math.max(1,Math.round(5-Math.abs(a)/7)+((a*5)%3===0?1:0));R(c+a,cy-h-1,1,d,'#ffffff');R(c+a,cy-h-1+d,1,1,'#d2dfeb');}R(c+19,cy-26,6,1,'#ffffff');}}
+
+/* ---- the concrete house (Concrete, house kind ''): two raw blocks, the upper one sticks out over the lawn, deep slot
+   windows, board marks in the concrete, a strip of plants on the flat roof ---- */
+function drawCube(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,lit=mix('#2d2d35','#ffd27a',nn);
+  const block=(x,y,w,h)=>{R(x-1,y-1,w+2,h+2,'#2d2d35');R(x,y,w,h,'#cfd6da');for(let k=y+3;k<y+h;k+=4)R(x,k,w,1,'#b5aa93');R(x,y,w,1,'#eef3f2');R(x+w-3,y,3,h,'#9f9ca2');};
+  block(c-24,b-20,36,20);              /* the ground block */
+  block(c-10,b-40,38,18);              /* the upper block, cantilevered to the right */
+  R(c+12,b-21,16,1,'#2d2d35');for(let x=c+13;x<c+28;x+=4)R(x,b-20,2,1,'#4a3830');   /* its shadow underside */
+  R(c+26,b-21,2,21,'#2d2d35');R(c+26,b-21,1,21,'#9f9ca2');   /* a slim steel post */
+  /* slot windows: deep and dark by day, warm at night */
+  R(c-6,b-36,30,5,'#2d2d35');R(c-5,b-35,28,3,lit);R(c-5,b-35,28,1,'#4a3830');
+  R(c+6,b-29,16,3,'#2d2d35');R(c+7,b-28,14,1,lit);
+  R(c-21,b-16,10,10,'#2d2d35');R(c-20,b-15,8,8,lit);R(c-20,b-15,8,1,'#4a3830');
+  /* the door: a black steel slab */
+  R(HX-4,b-16,8,16,'#1d1a22');R(HX-3,b-15,6,15,'#2d2d35');R(HX+1,b-9,1,3,'#9f9ca2');R(HX-6,b-1,12,1,'#9f9ca2');
+  /* a strip of grass and two little trees on the roof */
+  R(c-10,b-42,38,2,win?'#eef3f2':'#5c9a3c');
+  if(!win){for(let x=c-9;x<c+27;x+=3)R(x,b-43,1,1,'#79a852');for(const tx of [c-4,c+20]){R(tx,b-48,1,6,'#4a3830');disc(tx,b-50,4,'#3c8a3a');disc(tx-1,b-51,2,'#5c9a3c');}}
+  else{R(c-10,b-43,38,1,'#ffffff');R(c-24,b-21,14,1,'#ffffff');}}
+function drawStyleHouse(k,t){if(k==='mushroom')drawMushroom(t);else if(k==='cube')drawCube(t);else drawCottage(t);}
+
+/* ---- backdrops behind the garden, instead of the hills ---- */
+function gsBack(k,hz,W0,win){
+  if(k==='forest'){   /* a deep wood: three rows of round crowns, darker far back, a few trunks */
+    for(const [dy,cA,cB,step,rr] of [[-14,'#2f7a3a','#3c8a3a',11,10],[-6,'#2f7a3a','#4a7a32',9,9],[2,'#3c8a3a','#5c9a3c',8,8]]){
+      for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%7,r0=rr+(h%4);const y=hz+dy-h;
+        disc(x,y,r0,cA);disc(x-1,y-1,r0-1,cB);R(x-2,y-r0+1,3,1,'#6f9f4a');if(win)snowCap(x,y,r0);}
+      R(0,hz+dy+4,W0,22,cA);}
+}
+  else if(k==='city'){   /* raw concrete towers far back, slot windows */
+    const r=rng(41);R(0,hz-8,W0,30,'#9f9ca2');
+    for(let x=-10;x<W0;){const w=14+Math.floor(r()*22),h=10+Math.floor(r()*22),y=hz+6-h,col=r()<.5?'#9f9ca2':'#b5aa93';
+      R(x-1,y-1,w+2,h+30,'#8a7b6c');R(x,y,w,h+30,col);R(x,y,w,1,'#cfd6da');R(x+w-2,y,2,h+30,'#8a7b6c');
+      for(let wy=y+4;wy<hz+4;wy+=6)R(x+2,wy,w-6,2,'#5f5a60');
+      if(r()<.4){R(x+w,y+8,6,4,col);R(x+w,y+12,6,1,'#8a7b6c');}
+      if(win)R(x,y-1,w,1,'#ffffff');
+      x+=w+2+Math.floor(r()*6);}}}
+
+/* ---- the ground: moss and clover (Cottagecore), concrete slabs (Concrete) ---- */
+function gsGround(k,gt,W0,H0,win){const r=rng(19);
+  if(k==='moss'){
+    for(let i=0;i<W0*(H0-gt)/520;i++){const x=Math.floor(r()*W0),y=gt+4+Math.floor(r()*(H0-gt-6)),t=r();
+      if(t<.45){ell(x,y,3+Math.floor(r()*3),1+Math.floor(r()*2),'#5c9a3c');R(x-1,y-1,2,1,'#79a852');}   /* a moss cushion */
+      else if(t<.8){const c=r()<.5?'#84bc52':'#79a852';R(x,y,2,2,c);R(x+2,y+1,2,2,c);R(x+1,y+2,2,2,c);R(x+1,y+1,1,1,'#4f9e43');}   /* clover */
+}}
+  else if(k==='slab'){const S0=24;
+    for(let y=gt,row=0;y<H0;y+=S0,row++)for(let x=-(row%2)*12;x<W0;x+=S0){const h=((x*31+y*17)>>>0)%9;
+      R(x,y,S0,S0,'#cfd6da');R(x,y,S0,1,'#9f9ca2');R(x,y,1,S0,'#9f9ca2');R(x+1,y+1,S0-2,1,'#eef3f2');
+      if(h>6&&!win){R(x,y+2,1,S0-4,'#5c9a3c');R(x+1,y+6,1,3,'#79a852');}}}}   /* moss in a few joints */
+
+/* ---- a cast concrete wall: the band behind the garden, the hedge with the gate, the farm fence ---- */
+function gsWall(x,y,w,h,win){R(x,y,w,h,'#cfd6da');R(x,y,w,1,'#eef3f2');R(x,y+h-1,w,1,'#8a7b6c');R(x,y+h-2,w,1,'#9f9ca2');
+  for(let k=x+16;k<x+w;k+=16){R(k,y+1,1,h-2,'#9f9ca2');R(k-5,y+3,1,1,'#9f9ca2');R(k-11,y+h-4,1,1,'#9f9ca2');}
+  if(win)for(let i=0;i<w;i++){if((i*7)%11>1)R(x+i,y-1,1,1,'#ffffff');}}
+function gsWallFence(fy,gx0,gx1,win,W0){gsWall(-4,fy-9,gx0+4,12,win);gsWall(gx1+3,fy-9,W0+8-gx1,12,win);
+  [gx0,gx1].forEach(gx=>{R(gx-1,fy-15,5,19,'#2d2d35');R(gx,fy-14,3,18,'#cfd6da');R(gx,fy-14,3,1,'#eef3f2');R(gx+2,fy-14,1,18,'#9f9ca2');});}
 
 /* ---- the wishing well in a ring of lavender, where the fountain stands (FOUNT, same spot, same footprint) ---- */
 function drawWell(t){const x=FOUNT.x,y=FOUNT.y,win=winterOn(),ice=iceOn();
@@ -142,6 +185,14 @@ function drawWell(t){const x=FOUNT.x,y=FOUNT.y,win=winterOn(),ice=iceOn();
   R(x-24,y-31,48,1,'#8a5a36');R(x-23,y-30,46,1,'#c99b5c');
   if(win){for(let i=0;i<4;i++){const w=6+i*2;for(let k=x-w;k<x+w;k++)if(i<2||(k*3)%5)R(k,y-39+i,1,1,'#ffffff');}}}
 
+/* ---- the reflecting basin (Concrete), where the fountain stands: a low square pool and a tall slab ---- */
+function drawBasin(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn();
+  R(x-26,y-9,52,18,'#2d2d35');R(x-25,y-8,50,16,'#cfd6da');R(x-25,y-8,50,1,'#eef3f2');R(x-25,y+6,50,2,'#9f9ca2');
+  R(x-21,y-5,42,10,ice?'#cfd6da':'#4796a8');R(x-21,y-5,42,1,'#2d2d35');
+  if(!ice){for(let i=0;i<3;i++){const k=Math.floor(t*1.5+i*7)%34;R(x-19+k,y-2+i*2,6,1,'#7fb2e8');}}else R(x-14,y-3,6,1,'#ffffff');
+  R(x+8,y-34,8,32,'#2d2d35');R(x+9,y-33,6,31,'#cfd6da');R(x+9,y-33,6,1,'#eef3f2');R(x+13,y-33,2,31,'#9f9ca2');for(let k=y-30;k<y-2;k+=4)R(x+9,k,4,1,'#b5aa93');
+  if(win){R(x-25,y-9,50,1,'#ffffff');R(x+9,y-34,6,1,'#ffffff');}}
+
 /* ---- the pool deck in planks ---- */
 function gsDeck(P){const x=P.x0-7,y=P.y0-7,w=P.x1-P.x0+14,h=P.y1-P.y0+14;
   R(x,y,w,h,'#c69f72');
@@ -153,9 +204,9 @@ function gsDeck(P){const x=P.x0-7,y=P.y0-7,w=P.x1-P.x0+14,h=P.y1-P.y0+14;
 function gsCanvas(st){const c=document.createElement('canvas');c.width=64;c.height=56;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{const sky=st.sky||['#6fa6e3','#9cc8f1'],lawn=(st.lawn||['#7dc46c'])[0];
     for(let y=0;y<30;y++){const a=hex(sky[0]),b=hex(sky[1]),k=y/29;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';ctx.fillRect(0,y,64,1);}
-    R(0,26,64,6,(st.hills||[['#a8e0da']])[0][0]);R(0,30,64,26,lawn);
+    R(0,26,64,6,st.back==='forest'?'#2f7a3a':st.back==='city'?'#9f9ca2':'#a8e0da');R(0,30,64,26,lawn);
     ctx.translate(-(HC-32),-(HB-50));
-    if(st.house==='thatch')drawThatch(0);else drawCottage(0);}
+    drawStyleHouse(st.house,0);}
   finally{X=keep;}c.style.width='128px';c.style.height='112px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let gsArm=null;
 function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelector('#vegL');

@@ -10,12 +10,12 @@ const PTH_DEFAULT=(()=>{const L=[];pthRectCells(113,410,127,DOCK.y0+2,L);pthRect
 function cleanPa(a){if(!Array.isArray(a))return null;const s=new Set();for(const v of a){const n=Math.floor(+v);if(Number.isFinite(n)&&n>=0&&n<1e6&&n%1000<400)s.add(n);if(s.size>=PTH_MAX)break;}return [...s];}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
-function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),sand='#dab78c',lip='#caa476',spk='#d9c4a3';
+function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
     const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
-    if(!u&&!l)R(x,y,1,1,'#8fd17c');if(!u&&!rt)R(x+PTH_C-1,y,1,1,'#8fd17c');if(!d&&!l)R(x,y+PTH_C-1,1,1,'#8fd17c');if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,'#8fd17c');}
+    {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */

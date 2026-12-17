@@ -3254,7 +3254,7 @@ JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
 
 def garden_style(pw, chk, device):
     """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). Draft: Cottagecore. + Add -> Style, two taps buy it,
-    the garden's background is redrawn in the style (warm sky at the horizon), Classic is one tap back."""
+    the garden's background is redrawn in the style, Classic is one tap back."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("gstyle")
     G = lambda: pg.evaluate("()=>window.__gstyle.get()")
@@ -3275,7 +3275,7 @@ def garden_style(pw, chk, device):
         c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(900)
         chk("the second tap buys Cottagecore for 1500 coins and uses it", G() == "gscot" and V()["coins"] == 500, G() + " " + str(V()["coins"]))
         after = sky()
-        chk("the garden is redrawn in the style (the sky near the horizon turns warm)", after != before and after[0] > before[0], str(before) + " -> " + str(after))
+        chk("the garden is redrawn in the style (the backdrop changes)", after != before, str(before) + " -> " + str(after))
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
         chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
