@@ -14,6 +14,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Journey "garden style" (D/P). --quick: nur "P sign in" rot (bekannt rot auf main).
 - Gefunden: `bridge.js` `__coins.doc()` speichert `pa`, `hp`, `hb`, `bg`, `vb`, `dug`, `cut` nicht auf dem Server: Wege und verschobene Möbel bleiben nur auf dem Gerät. Nicht angefasst, an Sisi gemeldet.
 
+- Runde: Beton-Stil ersetzt durch "Neon City" (Sisi: "eher so cyberpunk Chongqing City style"): Hochhäuser in drei Schichten am Hang, Monorail durch ein Haus, Neonschilder, lila Smog-Wolken, dunkle Straßenplatten mit Neonstreifen, Turmhaus mit Leuchtschild, Neon-Ring-Brunnen, Laternen statt Farmbäume, Teich mit Neonrand, Synthwave. Nur Garden-72-Farben.
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
   2 rows of 3, computer one row of 6). Kept: three guests, timer, combo, warm-up numbers. The extras stay drawn in the code.

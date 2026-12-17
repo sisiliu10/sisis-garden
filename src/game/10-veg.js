@@ -223,18 +223,20 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(win)snowCap(x,y-1,r);}
 const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
+  if(gsty().ground==='neon'){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
+    ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;
   /* firs like the forest's edge: no bushes, one tree language */
   L.filter(q=>!q[5]).map(([x,y,r])=>[x,y+Math.round(r*1.05)+3,Math.round(r*2.4)]).sort((a,b)=>a[1]-b[1])
     .forEach(([x,y,h])=>drawFir(x,y,h,Math.abs(x*7+y)|0,0));}
 function farmLandscape(win){
-  const grass=rng(221),rand=rng(5402);
+  const grass=rng(221),rand=rng(5402),NEONF=gsty().ground==='neon';
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=604+Math.floor(grass()*(WORLD_H-608));
     const c=grass()<.5?'#74bd64':'';   /* calmer lawn (Sisi, 15 Dec 2026: "Rasen schöner, keine komischen Striche"): half the tufts, one soft green */
-    if(c){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    if(c&&!NEONF){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
   }
   function trail(x,y,w,h){
     R(x,y,w,h,'#dab78c');
@@ -251,7 +253,7 @@ function farmLandscape(win){
     const x=Math.floor(fr()*(240+2*OX))-OX,y=480+Math.floor(fr()*136),keep=fr()<Math.pow((y-480)/136,1.4);
     if(!keep||Math.hypot((x-POND.x)/(POND.rx+8),(y-POND.y)/(POND.ry+7))<1||Math.abs(x-120)<12)continue;
     /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
-    if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
+    if(i%4===0&&!NEONF)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');}}
   const ft=[];const T=(x,y,r,w,o)=>ft.push([x,y,r,w,o,0]),B=(x,y,r,w,b)=>ft.push([x,y,r,w,b,1]);
   B(4,528,7,win,false);T(-10,572,15,win);B(14,600,6,win,true);
   B(226,616,6,win,false);
@@ -259,7 +261,7 @@ function farmLandscape(win){
     const x=Math.floor(rand()*240),y=616+Math.floor(rand()*357);
     if(Math.abs(x-120)<13||y>681&&y<946&&x>14&&x<226)continue;
     /* no dark blades (Sisi, 15 Dec 2026: "keine komischen Striche") */
-    if(i%4===0)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
+    if(i%4===0&&!NEONF)R(x-1,y-1,2,2,i%8?'#fffdf7':'#f2d16b');
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
      the top, no row of crowns across it, and the lighter yard grass thins out upwards instead of starting at a line */
@@ -293,7 +295,7 @@ function farmLandscape(win){
   // Plant an old apple tree beside the harvest stand.
   T(34,638,18,false,{fruit:6});
   farmTreesDraw(ft);
-  if(FARM_TREES==='round')for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
+  if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
 }
@@ -340,7 +342,7 @@ function drawVegSoil(t){
     const rand=rng(770+k);
     if(k>=nb){
       // A meadow until purchased. Only the next lot has stakes and a price.
-      const wfl=winterOn();   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
+      const wfl=winterOn()||gsty().ground==='neon';   /* Neon City: bare street tiles */   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
       for(const [u,v] of [[15,14],[63,41]]){   /* two small clumps, not a flower carpet */
         const a=x+u+Math.floor(rand()*8),b=y+v+Math.floor(rand()*6);
         for(let j=0;j<3;j++){
@@ -354,7 +356,7 @@ function drawVegSoil(t){
       for(let i=0;i<18;i++){
         const a=x+4+Math.floor(rand()*82),b=y+5+Math.floor(rand()*51);
         /* no dark sprouts on empty lots (Sisi: "keine komischen Striche") */
-        if(i%3===0)R(a-1,b-1,2,2,i%2?'#fffdf7':'#f2d16b');
+        if(i%3===0&&!wfl)R(a-1,b-1,2,2,i%2?'#fffdf7':'#f2d16b');
       }
       if(k===nb&&!visiting)for(const a of [x+3,x+VBW-5])for(const b of [y+6,y+VBH-4]){
         R(a,b-5,2,6,'#8a5a36');R(a,b-5,2,2,'#dab78c');
@@ -368,8 +370,8 @@ function drawVegSoil(t){
     R(x+1,y+VBH-1,VBW-2,2,C.shade);
     for(let r=0;r<2;r++){const fy=y+15+r*30+9;R(x+5,fy,VBW-10,1,C.earth);R(x+5,fy+1,VBW-10,1,C.glint);}
     R(x+4,y+30,VBW-8,1,C.earth);
-    if(gsty().bed==='concrete'){const sn=winterOn();R(x-1,y-2,VBW+2,4,'#2d2d35');R(x,y-2,VBW,3,'#cfd6da');R(x,y-2,VBW,1,'#eef3f2');R(x-1,y+VBH-2,VBW+2,5,'#2d2d35');R(x,y+VBH-2,VBW,3,'#cfd6da');R(x,y+VBH+1,VBW,1,'#9f9ca2');
-      R(x-1,y,3,VBH,'#cfd6da');R(x+VBW-2,y,3,VBH,'#9f9ca2');if(sn){R(x,y-3,VBW,1,'#ffffff');R(x,y+VBH-3,VBW,1,'#ffffff');}}
+    if(gsty().bed==='concrete'){const sn=winterOn();R(x-1,y-2,VBW+2,4,'#1d1a22');R(x,y-2,VBW,3,'#2d2d35');R(x,y-2,VBW,1,'#ff5fa8');R(x-1,y+VBH-2,VBW+2,5,'#1d1a22');R(x,y+VBH-2,VBW,3,'#2d2d35');R(x,y+VBH+1,VBW,1,'#a8e0da');
+      R(x-1,y,3,VBH,'#2d2d35');R(x+VBW-2,y,3,VBH,'#221a42');if(sn){R(x,y-3,VBW,1,'#ffffff');R(x,y+VBH-3,VBW,1,'#ffffff');}}
     if(gsty().bed==='wattle'){const sn=winterOn();wattleBand(x,y-2,VBW,1,sn);wattleBand(x,y+VBH-2,VBW,1,sn);R(x,y+1,2,VBH-2,WTL.b);R(x+VBW-2,y+1,2,VBH-2,WTL.b);R(x,y+1,1,VBH-2,WTL.dk);R(x+VBW-1,y+1,1,VBH-2,WTL.dk);
       for(const a of [x-1,x+VBW-2])wattleStake(a,y-4,VBH+5,sn);}
     for(let n=0;n<40;n++){const a=x+4+Math.floor(rand()*(VBW-9)),b=y+4+Math.floor(rand()*(VBH-9));R(a,b,1+n%2,1,n%3?C.earth:C.glint);}
