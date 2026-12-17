@@ -223,7 +223,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(win)snowCap(x,y-1,r);}
 const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
-  if(gsty().ground==='neon'){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
+  if(gsty().city){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
     ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;
@@ -231,12 +231,12 @@ function farmTreesDraw(L){
   L.filter(q=>!q[5]).map(([x,y,r])=>[x,y+Math.round(r*1.05)+3,Math.round(r*2.4)]).sort((a,b)=>a[1]-b[1])
     .forEach(([x,y,h])=>drawFir(x,y,h,Math.abs(x*7+y)|0,0));}
 function farmLandscape(win){
-  const grass=rng(221),rand=rng(5402),NEONF=gsty().ground==='neon';
+  const grass=rng(221),rand=rng(5402),NEONF=gsty().city;
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/90);i++){
     const x=Math.floor(grass()*BW)-OX,y=604+Math.floor(grass()*(WORLD_H-608));
     const c=grass()<.5?'#74bd64':'';   /* calmer lawn (Sisi, 15 Dec 2026: "Rasen schöner, keine komischen Striche"): half the tufts, one soft green */
-    if(c&&!NEONF){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    if(c){const cc=NEONF?gsty().lawn[2]:c;R(x,y,1,2,cc);R(x+2,y,1,2,cc);R(x+1,y+1,1,1,cc);}if(0){R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
   }
   function trail(x,y,w,h){
     R(x,y,w,h,'#dab78c');
@@ -342,7 +342,7 @@ function drawVegSoil(t){
     const rand=rng(770+k);
     if(k>=nb){
       // A meadow until purchased. Only the next lot has stakes and a price.
-      const wfl=winterOn()||gsty().ground==='neon';   /* Neon City: bare street tiles */   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
+      const wfl=winterOn()||gsty().city;   /* Neon City: no daisies on the night meadow */   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
       for(const [u,v] of [[15,14],[63,41]]){   /* two small clumps, not a flower carpet */
         const a=x+u+Math.floor(rand()*8),b=y+v+Math.floor(rand()*6);
         for(let j=0;j<3;j++){

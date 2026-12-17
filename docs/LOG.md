@@ -15,6 +15,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Gefunden: `bridge.js` `__coins.doc()` speichert `pa`, `hp`, `hb`, `bg`, `vb`, `dug`, `cut` nicht auf dem Server: Wege und verschobene Möbel bleiben nur auf dem Gerät. Nicht angefasst, an Sisi gemeldet.
 
 - Runde: Beton-Stil ersetzt durch "Neon City" (Sisi: "eher so cyberpunk Chongqing City style"): Hochhäuser in drei Schichten am Hang, Monorail durch ein Haus, Neonschilder, lila Smog-Wolken, dunkle Straßenplatten mit Neonstreifen, Turmhaus mit Leuchtschild, Neon-Ring-Brunnen, Laternen statt Farmbäume, Teich mit Neonrand, Synthwave. Nur Garden-72-Farben.
+- Runde: Neon City wieder mit Wiese (Sisi: "soll immer noch eine Wiese sein"): dunkelgrüne Nachtwiese mit kleinen Neon-Gartenlichtern statt Straßenplatten; Stadt, Turmhaus, Monorail, Laternen bleiben.
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
   2 rows of 3, computer one row of 6). Kept: three guests, timer, combo, warm-up numbers. The extras stay drawn in the code.

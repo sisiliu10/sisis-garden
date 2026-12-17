@@ -19,7 +19,7 @@ var GSTYLES=[
     pond:1,mail:['#82b05a','#b8e0a8','#5f9a50','#4a7a32'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
     fence:'wattle',house:'mushroom',well:1,deck:'wood',bed:'wattle',music:'cottage'},
   {id:'gsneon',n:'Neon City',p:1500,
-    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',lawn:['#2d2d35','#221a42','#2d2d35'],ground:'neon',
+    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
     mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
@@ -151,11 +151,11 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
       if(t<.45){ell(x,y,3+Math.floor(r()*3),1+Math.floor(r()*2),'#5c9a3c');R(x-1,y-1,2,1,'#79a852');}   /* a moss cushion */
       else if(t<.8){const c=r()<.5?'#84bc52':'#79a852';R(x,y,2,2,c);R(x+2,y+1,2,2,c);R(x+1,y+2,2,2,c);R(x+1,y+1,1,1,'#4f9e43');}   /* clover */
 }}
-  else if(k==='neon'){const S0=24;   /* dark street tiles, a few neon strips set into the joints */
-    for(let y=gt,row=0;y<H0;y+=S0,row++)for(let x=-(row%2)*12;x<W0;x+=S0){const h=((x*31+y*17)>>>0)%11;
-      R(x,y,S0,S0,'#2d2d35');R(x,y,S0,1,'#221a42');R(x,y,1,S0,'#221a42');R(x+1,y+1,S0-2,1,'#3b2a22');
-      const q=((x*13+y*7)>>>0)%5;if(h===3&&q===0)R(x,y,S0,1,'#ff5fa8');else if(h===7&&q===1)R(x,y,1,S0,'#a8e0da');
-      if(win&&h%4===0)R(x+5,y+9,3,1,'#eef3f2');}}}
+  else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
+    for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
+      if(r()<.82){const c=r()<.5?'#4a7a32':'#5c9a3c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+      else if(r()<.5){R(x,y-5,1,6,'#1d1a22');R(x-1,y-7,3,2,r()<.5?'#ff5fa8':'#a8e0da');}
+      else{const c=r()<.5?'#ff5fa8':'#a8e0da';R(x,y,1,3,'#2f7a3a');R(x-1,y-1,3,1,win?'#ffffff':c);}}}}
 
 /* ---- a dark wall with a neon tube: the band behind the garden, the hedge with the gate, the farm fence ---- */
 function gsWall(x,y,w,h,win){R(x,y,w,h,'#2d2d35');R(x,y,w,1,'#ff5fa8');R(x,y+1,w,1,'#6a3aa0');R(x,y+h-1,w,1,'#1d1a22');
