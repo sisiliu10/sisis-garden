@@ -223,7 +223,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(win)snowCap(x,y-1,r);}
 const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
-  if(gsty().city){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
+  if(gsty().lamps){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
     ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;

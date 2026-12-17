@@ -3279,6 +3279,10 @@ def garden_style(pw, chk, device):
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
         chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
+        # templates, then mix (Sisi, 17 Dec 2026): one part from another style you own
+        pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button.gsmini[data-p=s][data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("the mix row swaps only the sky: still Classic, the backdrop is Cottagecore's", G() == "" and pg.evaluate("()=>window.__gstyle.parts()") == "s:gscot" and sky() == after, str(sky()))
     finally:
         c.close()
 

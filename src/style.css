@@ -2305,3 +2305,11 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 /* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
 .vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
 .vgmapc{image-rendering:pixelated;display:block}
+
+/* garden style card: mixing rows (part word, then one small picture per style you own) */
+.vegl.styles .gsmixh{grid-column:1/-1;font-size:18px;margin:10px 0 0;text-align:center}
+.vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:4px;flex-wrap:nowrap;justify-content:center}
+.vegl.styles .gsrw{width:56px;flex:none;font-size:13px;text-align:left}
+.vegl.styles .gsmini{padding:2px;border:2px solid transparent;background:none;cursor:pointer;line-height:0}
+.vegl.styles .gsmini.here{border-color:#2a2430}
+.vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
