@@ -555,7 +555,7 @@ function drawPlant(p,t){
 /* ================= fountain ================= */
 function drawPool(t){
   const {x0,x1,y0,y1}=POOL;
-  if(gsty().deck==='wood')gsDeck(POOL);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
+  if(gsty().deck==='wood')gsDeck(POOL);else if(gsty().deck==='stone')gsStoneRim(POOL);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
     for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+(((y-P.y0+7)/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
     R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
     [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
@@ -567,14 +567,16 @@ function drawPool(t){
     if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
     gsFrogs([[x0+9,y0+9],[x0+30,y1-7],[x1-14,y1-9],[x1-9,y0+8]],t,0);
     for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
-  for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,'#9fdcfa');}
+  for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,PD?'#7fb2e8':'#9fdcfa');}
+  if(gsty().deck==='stone')gsStoneEdge(POOL,winterOn());
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
   if(!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#3f9ad8');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
   R(dx,dy-b,6,3,'#f2c94c');R(dx+5,dy-2-b,3,3,'#f2c94c');R(dx+8,dy-1-b,2,1,'#f0862a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
-  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');
+  if(gsty().deck==='stone'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#dfa868');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#8a5a36');for(let k=BOARD.x0+5;k<BOARD.x1;k+=5)R(k,BOARD.y-2,1,3,'#a06c48');R(BOARD.x1-5,BOARD.y+2,2,5,'#6b4430');}   /* a little wooden jetty */
+  else{R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');}
 }
 /* the pool frozen in December (team, 12 Dec 2026): ice instead of water, you walk on it and glide (13-loop.js), no swim
    ring; the duck stands on the ice and slides slowly to and fro; two flat drifts at the foot, snow on the diving board */
@@ -616,7 +618,8 @@ function drawPoolIce(t){
   q(0,0,6,3,'#f2c94c');q(0,2,6,1,'#dfa868');q(5,-2,3,3,'#f2c94c');q(8,-1,2,1,'#f0862a');q(6,-2,1,1,'#2a2430');q(-1,0,1,1,'#f2c94c');
   q(1,3,1,1,'#f0862a');q(4,3,1,1,'#f0862a');
   // diving board under snow
-  R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');
+  if(gsty().deck==='stone'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#dfa868');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#8a5a36');for(let k=BOARD.x0+5;k<BOARD.x1;k+=5)R(k,BOARD.y-2,1,3,'#a06c48');R(BOARD.x1-5,BOARD.y+2,2,5,'#6b4430');}   /* a little wooden jetty */
+  else{R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');}
   R(BOARD.x0+1,BOARD.y-3,BOARD.x1-BOARD.x0-2,1,SNW.b);R(BOARD.x0+3,BOARD.y-3,8,1,SNW.hi);R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,SNW.lo);
 }
 function drawSwimmer(x,y,look,o){

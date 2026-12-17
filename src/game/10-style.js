@@ -16,7 +16,7 @@ var GSTYLES=[
     band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
     lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
-    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'wood',music:'fairy'},
+    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
     sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
@@ -132,7 +132,6 @@ function drawTower(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,blink=M
 /* little things with character for the Fairy Garden */
 function gsCrocus(x,y,n){const C=[['#c9a6e8','#6a3aa0'],['#fffdf7','#c9a6e8'],['#f2d16b','#f2a03a'],['#f4a7b9','#e8506c']][n%4];
   for(let j=0;j<5;j++){const cx=x+[-4,-1,2,5,1][j],cy=y+[0,-2,1,-1,2][j];R(cx,cy,1,3,'#2f7a3a');R(cx-1,cy+1,1,2,'#4f9e43');R(cx-1,cy-3,3,3,C[0]);R(cx,cy-3,1,2,C[1]);R(cx,cy-4,1,1,C[0]);}}
-function gsLantern(x,y){R(x-1,y-1,3,1,'#2a2430');R(x,y-9,1,9,'#2a2430');R(x-2,y-14,5,5,'#2a2430');R(x-1,y-13,3,3,'#ffd23f');R(x,y-13,1,1,'#fffdf7');R(x-2,y-15,5,1,'#4a3830');R(x-1,y-16,3,1,'#4a3830');}
 function gsBunny(x,y,d,win){const f=(a,b,w,h,c)=>R(d>0?x+a:x-a-w+1,y+b,w,h,c);
   f(-3,-4,7,4,'#cfd6da');f(-2,-5,5,1,'#eef3f2');f(3,-7,3,4,'#cfd6da');f(3,-11,1,4,'#cfd6da');f(5,-11,1,4,'#cfd6da');f(3,-10,1,2,'#eba3bb');f(5,-6,1,1,'#1d1a22');f(6,-5,1,1,'#eba3bb');f(-4,-3,2,2,'#ffffff');f(-3,0,7,1,'#3c8a3a');}
 /* frogs (Sisi, 17 Dec 2026: "frogs"): sit on the lily pads, puff their throats, now and then hop to the next pad */
@@ -238,9 +237,8 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     const at=(cx,cy)=>[OX+cx,OY+cy];
     /* light falls on the grass: stepped pools under the lanterns, the fire and the lit door (palette steps, no glow) */
     const pool=(cx,cy,rx)=>{const [x,y]=at(cx,cy);ell(x,y,rx,Math.round(rx*.42),'#4f9e43');ell(x,y,Math.round(rx*.66),Math.round(rx*.28),'#6f9f4a');ell(x,y,Math.round(rx*.36),Math.round(rx*.16),'#82b05a');};
-    [[46,186,12],[74,186,12],[95,410,12],[145,410,12],[40,238,11],[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));
+    [[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));   /* only the fire lights the grass (Sisi: no mini lanterns) */
     if(!win)[[30,178],[106,178],[96,274],[146,276],[18,402],[60,404],[176,404],[222,402],[150,236],[30,330],[200,350]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
-    [[46,184],[74,184],[95,408],[145,408],[40,236]].forEach(([a,b])=>gsLantern(...at(a,b)));
     [[62,306,1],[186,330,-1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
   else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
     for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
@@ -298,6 +296,20 @@ function gsDeck(P){const x=P.x0-7,y=P.y0-7,w=P.x1-P.x0+14,h=P.y1-P.y0+14;
   for(let yy=y,row=0;yy<y+h;yy+=4,row++){R(x,yy+3,w,1,'#a06c48');for(let k=x+(row%3)*7;k<x+w;k+=19)R(k,yy,1,3,'#a06c48');R(x,yy,w,1,row%2?'#dfa868':'#c69f72');}
   R(x,y,w,1,'#dfa868');R(x,y+h-1,w,1,'#8a5a36');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#6b4430');
   [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
+
+/* ---- a lily pond with a stone rim (Fairy Garden), where the pool is: round corners, moss, mossy stones, reeds;
+   the water and the swimming stay the pool's own ---- */
+function gsStoneRim(P){const cx=(P.x0+P.x1)/2,cy=(P.y0+P.y1)/2,rx=(P.x1-P.x0)/2+7,ry=(P.y1-P.y0)/2+7;
+  for(let dy=-ry;dy<=ry;dy++){const u=dy/ry,w=Math.round(rx*Math.pow(Math.max(0,1-Math.pow(Math.abs(u),3)),1/3));R(Math.round(cx-w),Math.round(cy+dy),w*2,1,'#2f7a3a');}}
+function gsStoneEdge(P,win){const x0=P.x0,x1=P.x1,y0=P.y0,y1=P.y1,cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;
+  /* round the water off (a soft squircle): moss outside the curve */
+  for(let dy=-ry;dy<=ry;dy++){const u=dy/ry,w=Math.round(rx*Math.pow(Math.max(0,1-Math.pow(Math.abs(u),3)),1/3));
+    if(w<rx){R(x0,Math.round(cy+dy),Math.round(rx-w),1,'#2f7a3a');R(Math.round(cx+w),Math.round(cy+dy),Math.round(rx-w)+1,1,'#2f7a3a');}}
+  /* stones of different sizes round the edge, not evenly spaced */
+  const r=rng(61),L=[];for(let a=0;a<Math.PI*2;){const ca=Math.cos(a),sa=Math.sin(a),k=Math.pow(Math.pow(Math.abs(ca),3)+Math.pow(Math.abs(sa),3),-1/3);
+    L.push([cx+ca*(rx+1)*k,cy+sa*(ry+1)*k,2+Math.floor(r()*3)]);a+=.28+r()*.22;}
+  L.sort((p,q)=>p[1]-q[1]).forEach(([x,y,sz],n)=>{x=Math.round(x);y=Math.round(y);ell(x,y+1,sz,Math.max(1,sz-1),'#6f9474');ell(x,y,sz,Math.max(1,sz-1),'#9f9ca2');R(x-sz+1,y-sz+1,sz,1,'#cfd6da');if(n%3===0)R(x,y-sz+1,2,1,'#4f9e43');if(win)R(x-sz+1,y-sz,sz*2-2,1,'#ffffff');});
+  if(!win)for(const [rx0,ry0] of [[x0+3,y0+6],[x1-6,y1-5]])for(let k=0;k<4;k++){R(rx0+k*2,ry0-6-(k%2)*2,1,8,'#4f9e43');R(rx0+k*2,ry0-8-(k%2)*2,1,3,'#8a5a36');}}
 
 /* ---- the card: styles as stickers (a little picture of the garden in that style) ---- */
 function gsCanvas(st){const c=document.createElement('canvas');c.width=64;c.height=56;const keep=X,ctx=c.getContext('2d');X=ctx;
