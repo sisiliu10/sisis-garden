@@ -118,7 +118,8 @@ function hereW(){if(!visiting)return wallet();const vid=String(visiting.id||'');
   if(!visOwn[vid]){visOwn[vid]=[];visWal[vid]=cleanWallet(null);if(window.__coins&&/^[\w-]{1,64}$/.test(vid))window.__coins.load(vid).then(d=>{if(d){const c=cleanWallet(d);visOwn[vid]=c.own;visWal[vid]=c;}}).catch(()=>{});}
   return visWal[vid]||cleanWallet(null);}
 // what the garden you are standing in has out (yours at home, the host's when visiting): bought, minus what is put away
-function hereCount(id){const w=hereW(),n=(visiting?(visOwn[String(visiting.id||'')]||[]):w.own).filter(x=>x===id).length;return Math.max(0,n-((w.off||{})[id]||0));}
+function hereCount(id){const w=hereW();let n=(visiting?(visOwn[String(visiting.id||'')]||[]):w.own).filter(x=>x===id).length;if(id==='fire'&&!n&&typeof gsty==='function'&&gsty().firepit)n=1;   /* the Fairy Cottage comes with a fire pit to gather round (Sisi, 17 Dec 2026) */
+  return Math.max(0,n-((w.off||{})[id]||0));}
 function hereOwns(id){return hereCount(id)>0;}
 
 /* ---------- counter ---------- */

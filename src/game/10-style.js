@@ -9,35 +9,26 @@
    in the same row, public, so visitors see it. "+ Add" -> "Style" opens the card. Tests: window.__gstyle. */
 var GSTYLES=[
   {id:'',n:'Classic',p:0},
-  {id:'gscot',n:'Cottagecore',p:1500,
-    sky:['#9fc4ef','#e9b9a9'],            /* a golden afternoon: blue on top, peach at the horizon */
-    haze:['#fde4d0','#fffdf7'],           /* the cloud bank on the horizon, warm */
-    back:'forest',                        /* a deep wood behind the garden instead of the hills */
-    band:'#4a7a32',bush:['#2f7a3a','#4a7a32','#5c9a3c'],rose:['#f4a7b9','#fffdf7'],
-    lawn:['#6f9f4a','#5c9a3c','#79a852'],ground:'moss',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],
-    play:{post:'#6b4430',postL:'#a06c48',chute:'#c69f72',chuteL:'#dfa868',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#dfa868',plankD:'#8a5a36',seat:'#f4a7b9',seatD:'#b97a8c'},
-    pond:1,mail:['#82b05a','#b8e0a8','#5f9a50','#4a7a32'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
-    fence:'wattle',house:'mushroom',well:1,deck:'wood',bed:'wattle',music:'cottage'},
+  /* Fairy Cottage (Sisi, 17 Dec 2026: "Cottagecore / fairy sollte 1 sein"; the id stays gscot; after her photos her photos "Fairy Garden Vibes": blue hour, golden-lit trees, string lights, lanterns
+     along the path, peonies, a white cottage with a sage door, a white picket fence, a stone birdbath, crocuses and a bunny) */
+  {id:'gscot',n:'Fairy Cottage',p:1500,
+    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:['#7a90c2','#8fa0d6'],
+    band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
+    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
+    play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
+    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'fairy',birdbath:1,firepit:1,ivy:1,deck:'wood',bed:'picket',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
     sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
     mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
-  /* Fairy Garden (Sisi, 17 Dec 2026, her photos "Fairy Garden Vibes": blue hour, golden-lit trees, string lights, lanterns
-     along the path, peonies, a white cottage with a sage door, a white picket fence, a stone birdbath, crocuses and a bunny) */
-  {id:'gsfairy',n:'Fairy Garden',p:1500,
-    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:['#7a90c2','#8fa0d6'],
-    band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
-    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
-    play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
-    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'fairy',birdbath:1,deck:'wood',bed:'picket',music:'fairy'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
    every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
    parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
-const GS_PARTS=[['h','House',['house']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
-  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond']],['t','Things',['play','mail','path','bed']],['m','Music',['music']]];
+const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
+  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond']],['t','Things',['play','mail','path','bed','firepit']],['m','Music',['music']]];
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&GS_PARTS.some(p=>p[0]===k))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
@@ -89,7 +80,7 @@ function gsWildRows(gt,fy,W0,win){if(win)return;const r=rng(97),T=gsty(),C=T.wil
 /* wildflower meadows: a few round patches of tall grass full of flowers (December: dry grass under snow) */
 function gsMeadows(L,win){const r=rng(53),C=gsty().wild;
   for(const [mx,my,rx,ry] of L){const x0=OX+mx,y0=OY+my;
-    ell(x0,y0+1,rx,ry,'#5c9a3c');ell(x0,y0,rx,ry,'#6f9f4a');ell(x0-1,y0-1,rx-3,ry-2,'#79a852');
+    const LW=gsty().lawn||['#6f9f4a','#5c9a3c','#79a852'];ell(x0,y0+1,rx,ry,LW[1]);ell(x0,y0,rx,ry,LW[2]);ell(x0-1,y0-1,rx-3,ry-2,LW[2]);
     for(let i=0;i<rx*ry/4;i++){const a=r()*Math.PI*2,d=Math.sqrt(r()),x=Math.round(x0+Math.cos(a)*d*(rx-3)),y=Math.round(y0+Math.sin(a)*d*(ry-2));
       if(win){R(x,y-2,1,3,'#c69f72');R(x,y-3,1,1,i%2?'#dfa868':'#ffffff');continue;}   /* seed heads, a little snow */
       R(x,y-1,1,2,'#4f9e43');if(i%3)gsWild(x,y-1,C[Math.floor(r()*C.length)]);}
@@ -137,10 +128,14 @@ function drawTower(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,blink=M
   R(sx+3,sy+38,1,6,'#1d1a22');
   R(c-8,b-63,10,7,'#1d1a22');R(c-7,b-62,8,6,'#9f9ca2');R(c-7,b-62,8,1,'#cfd6da');R(c-6,b-57,1,2,'#1d1a22');R(c,b-57,1,2,'#1d1a22');
   if(win){R(c-14,b-57,26,1,'#ffffff');R(c-7,b-63,8,1,'#ffffff');}}
+/* ivy (Sisi, 17 Dec 2026: "ivy covered stuff"): a vine hanging down from (x,y), little leaves left and right */
+function gsIvy(x,y,len,seed){let cx=x;for(let i=0;i<len;i++){const h=((i+seed)*37)%11;if(h===0)cx+=1;else if(h===5)cx-=1;R(cx,y+i,1,1,'#1f5a2e');
+    if(i%3===seed%3){const s=(i+seed)%2?1:-2;R(cx+s,y+i-1,2,2,'#2f7a3a');R(cx+s+(s>0?1:0),y+i-1,1,1,'#4f9e43');}}}
 /* ---- a white picket fence (Fairy Garden): pointed pickets on two rails; an arch of fairy lights over the gate ---- */
 function gsPicket(x,y,w,win){R(x,y+4,w,2,'#cfd6da');R(x,y+10,w,2,'#cfd6da');
   for(let i=0;i<w;i+=4){R(x+i,y+1,3,13,'#9f9ca2');R(x+i,y+1,2,13,'#fffdf7');R(x+i,y,2,1,'#fffdf7');R(x+i+1,y-1,1,1,'#fffdf7');if(win)R(x+i,y-1,2,1,'#ffffff');}}
 function gsPicketFence(fy,gx0,gx1,win,W0){gsPicket(-4,fy-11,gx0+4,win);gsPicket(gx1+3,fy-11,W0+8-gx1,win);
+  for(let x=6;x<W0;x+=23){if(x>gx0-6&&x<gx1+8)continue;for(let k=0;k<9;k++)R(x-4+k,fy-12+((k*5)%3),2,2,k%2?'#2f7a3a':'#1f5a2e');gsIvy(x-3,fy-10,9+(x%5),x);gsIvy(x+3,fy-10,6+(x%4),x+1);}
   const ax=(gx0+gx1+3)/2,rx=(gx1-gx0+3)/2,top=fy-30;
   [gx0,gx1].forEach(gx=>{R(gx,fy-22,3,26,'#9f9ca2');R(gx,fy-22,2,26,'#fffdf7');});
   for(let a=0;a<=60;a++){const t=Math.PI*a/60,x=Math.round(ax-Math.cos(t)*rx),y=Math.round(fy-22-Math.sin(t)*(fy-22-top));R(x-1,y,3,2,'#2f7a3a');R(x,y,1,1,'#4f9e43');
@@ -158,6 +153,7 @@ function drawFairyHouse(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,gl
   const wx=c+3;R(wx-1,b-19,14,12,'#fffdf7');R(wx,b-18,12,10,glass);R(wx+5,b-18,2,10,'#fffdf7');R(wx,b-14,12,1,'#fffdf7');R(wx-2,b-7,16,2,'#cfd6da');
   for(let x=c-25;x<c+26;x++){const u=((x-(c-25))%17)/17,y=b-23+Math.round(Math.sin(u*Math.PI)*3);R(x,y,1,1,'#1d1a22');if((x-(c-25))%5===2){R(x,y+1,1,2,'#ffd23f');}}
   for(let y=b-24;y<b-2;y+=3){R(c-21+((y>>1)%2),y,2,2,'#2f7a3a');if(!win&&y%2)R(c-20,y,2,2,'#f4a7b9');}
+  if(gsty().ivy){for(let x=c-24;x<c+25;x+=2)R(x,b-25+((x*7)%3),2,2,x%4?'#2f7a3a':'#1f5a2e');[[c-24,16,1],[c-13,7,2],[c-2,5,3],[c+14,12,4],[c+22,19,5]].forEach(([x,l,s])=>gsIvy(x,b-24,l,s));}
   if(!win){disc(c+19,b-3,5,'#2f7a3a');disc(c+18,b-4,4,'#3c8a3a');R(c+16,b-7,3,3,'#f4a7b9');R(c+20,b-6,3,3,'#eba3bb');R(c+17,b-6,1,1,'#fffdf7');}
   else{disc(c+19,b-3,5,'#2f7a3a');R(c+15,b-8,9,2,'#ffffff');}}
 /* ---- the stone birdbath (Fairy Garden), where the fountain stands: a foot, a column, a wide bowl, a small top bowl ---- */
@@ -167,6 +163,7 @@ function drawBirdbath(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn();
   R(x-7,y-3,14,5,'#9f9ca2');R(x-6,y-3,12,4,'#cfd6da');R(x-3,y-14,6,12,'#9f9ca2');R(x-2,y-14,3,12,'#cfd6da');
   ell(x,y-16,14,4,'#9f9ca2');ell(x,y-17,13,3,'#cfd6da');ell(x,y-17,10,2,ice?'#eef3f2':'#4796a8');R(x-6,y-18,4,1,ice?'#ffffff':'#a8e0da');
   R(x-1,y-25,3,8,'#9f9ca2');R(x-1,y-25,2,8,'#cfd6da');ell(x,y-26,6,2,'#9f9ca2');ell(x,y-27,5,1,ice?'#eef3f2':'#4796a8');
+  gsIvy(x-3,y-14,12,2);gsIvy(x+2,y-12,9,5);
   R(x-1,y-31,3,4,'#cfd6da');R(x,y-32,1,1,'#eef3f2');if(win){ell(x,y-18,13,1,'#ffffff');R(x-1,y-32,3,1,'#ffffff');}}
 function drawStyleHouse(k,t){if(k==='mushroom')drawMushroom(t);else if(k==='fairy')drawFairyHouse(t);else if(k==='tower')drawTower(t);else drawCottage(t);}
 
