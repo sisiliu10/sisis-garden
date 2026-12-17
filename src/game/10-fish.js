@@ -274,6 +274,7 @@ function drawPondBG(r){
 }
 // moving parts: glints, fish shadows (one of them comes over when something bites)
 function drawPond(t){
+  gsFrogs([[-44,7],[-14,17],[16,-6],[42,2],[54,11],[-33,14]].map(([a,b])=>[POND.x+a,POND.y+b]),t,.3);
   for(let i=0;i<9;i++){const x=POND.x-56+((i*31+Math.floor(t*5))%112),y=POND.y-6+((i*7)%18);if(!inPond(x,y,-7)||onDock(x,y))continue;
     if((Math.floor(t*2)+i)%3)R(x,y,3,1,'#7cc0cc');}
   for(let i=0;i<3;i++){let x=POND.x+Math.cos(t*.25*(i+1)*.7+i*2.1)*POND.rx*.62,y=POND.y+4+Math.sin(t*.21*(i+2)*.6+i)*POND.ry*.42;
