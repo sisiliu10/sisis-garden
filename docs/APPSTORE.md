@@ -20,8 +20,7 @@ Started 17 Dec 2026 (Sisi: "will App Store app daraus machen"). Not submitted ye
 
 ## Sisi's steps
 1. Deploy `functions/agents` again (Delete account needs it) and check `privacy.html` and the imprint on sisi-liu.de.
-2. Apple Developer Program, 99 USD a year: developer.apple.com/programs/enroll (individual is enough; the seller name in
-   the store is then your own name).
+2. Apple Developer account: Sisi has one (17 Dec 2026).
 3. On a Mac: Xcode from the Mac App Store, Node 24 (nodejs.org). Then in Terminal:
    `git clone https://github.com/sisiliu10/sisis-garden && cd sisis-garden/app && npm install && npx cap open ios`
 4. In Xcode: App target, "Signing & Capabilities", Team = your developer account. Run on your iPhone (cable or Wi-Fi) and
