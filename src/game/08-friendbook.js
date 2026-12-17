@@ -210,7 +210,6 @@ function renderFbPage(){
       acts.appendChild(iv);}
     if(friend&&!SOLO&&onlineIds().has(gd.id)){const dn=dateSent[gd.id]&&Date.now()-dateSent[gd.id]<60000,db=el('button','fbtn fpaper',dn?'Asked':'♥ Ask on a date');db.type='button';db.disabled=!!dn;   /* dates (10-hearts.js) */
       db.onclick=()=>{gardensM.classList.remove('show');fbPage=null;if(!dateAsk(gd.id))toast('Couldn’t reach '+gd.data.name+' just now.',2400);};acts.appendChild(db);}
-    if(friend&&ltrCan(gd.id)){const lw=el('button','fbtn fpaper','✉ Write a letter');lw.type='button';lw.onclick=()=>{gardensM.classList.remove('show');fbPage=null;ltrWrite(gd.id);};acts.appendChild(lw);}   /* letters (10-letter.js) */
     if(home&&!friend&&!pend){const inc=(d.fr||[]).includes(myId),a=el('button','fbtn blue',inc?'Accept request':'Friend request');a.type='button';
       a.onclick=()=>{addFriend(gd.id);toast(inc?'You’re friends now.':'Request to '+d.name+' sent.',2600);updateReqBadge();renderGardens(true);};acts.appendChild(a);}
     else if(pend)acts.appendChild(el('span','fsmall','Request sent, waiting for '+d.name));

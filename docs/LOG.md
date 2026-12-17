@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 08:50: Briefe nur am Briefkasten des Freundes (live)
+- Sisi: "nur im Briefkasten des Freundes, im eigenen Briefkasten nur Briefe öffnen". Write/Draw/Voucher-Kacheln, Reply und "Write a letter" im Freundebuch raus. "Yes!" auf Gutscheinen bleibt.
+
 ## 17 Dec 2026, 08:45: Wäscheleine verschiebbar (live, Sisi: "jo")
 - Sisi: "Wäsche Leine soll auch verschiebbar sein". Neuer Eintrag `line` in `BIG_FIX` (10-coins.js): halten, dann ziehen; beide Leinen und der Korb wandern zusammen, Versatz in `bg.line`. Fußabdruck deckt die zweite Leine nur, wenn sie hängt. Nicht auf Hecke/Steg-Weg. Journey "fixed drag" prüft es.
 

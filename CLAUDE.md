@@ -264,8 +264,8 @@ login: Supabase. Email: Resend.
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
   on the device). Old v/w letters stay stored, hidden.
-  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): mailbox "Write", "Letter" at a friend's mailbox, "Write a letter" on
-  their friend-book page, Reply; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
+  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture", "Voucher";
+  Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
   Letters are written in royal-blue fountain-pen ink (Sisi, 16 Dec 2026, "auf Lamy zurückgreifen": font `Ink` = Homemade
   Apple in `fonts/`, colour #1f3fa8, lined paper; the Write tile is a fountain pen; never a brand name or logo in the game).
