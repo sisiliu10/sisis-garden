@@ -555,7 +555,7 @@ function drawPool(t){
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-  ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#3f9ad8');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');
+  if(!winterOn()){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#3f9ad8');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
   R(dx,dy-b,6,3,'#f2c94c');R(dx+5,dy-2-b,3,3,'#f2c94c');R(dx+8,dy-1-b,2,1,'#f0862a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
   R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');
@@ -567,7 +567,7 @@ function drawPool(t){
 function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
 function poolIce(){return iceOn();}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
-window.__pool=()=>({frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
+window.__pool=()=>({box:[POOL.x0,POOL.y0,POOL.x1,POOL.y1],pond:[POND.x,POND.y,POND.rx,POND.ry],frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
 let pdk=null;   // the duck on the ice: where it is, which way it slides
 function drawPoolIce(t){

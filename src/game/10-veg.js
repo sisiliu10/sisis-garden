@@ -338,10 +338,12 @@ function drawVegSoil(t){
     const rand=rng(770+k);
     if(k>=nb){
       // A meadow until purchased. Only the next lot has stakes and a price.
+      const wfl=winterOn();   /* December: no blossoms on the empty lots (the garden's lawn flowers are off too); rand() still runs, so nothing moves */
       for(const [u,v] of [[15,14],[63,41]]){   /* two small clumps, not a flower carpet */
         const a=x+u+Math.floor(rand()*8),b=y+v+Math.floor(rand()*6);
         for(let j=0;j<3;j++){
           const fx=a+Math.floor(rand()*17)-8,fy=b+Math.floor(rand()*12)-6;
+          if(wfl)continue;
           R(fx,fy,1,4,'#3c8a3a');R(fx+1,fy+1,2,1,'#4f9e43');
           const petal=['#fffdf7','#f4a7b9','#f2d16b'][(k+j)%3];
           R(fx-1,fy-1,3,1,petal);R(fx,fy-2,1,3,petal);R(fx,fy-1,1,1,'#f2a03a');

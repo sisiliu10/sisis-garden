@@ -2743,9 +2743,22 @@ def pool_ice(pw, chk, device):
         try:
             c.enter(); pg.wait_for_timeout(800)
             pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(700)
+            if temp > 0 or season == "none":
+                # summer details only outside December (17 Dec 2026): the pink swim ring, the lily blossoms on the pond
+                x0, y0, x1, y1 = P()["box"]; sx0, sy0 = pg.evaluate(f"()=>window.__garden({x0},{y0})"); sx1, sy1 = pg.evaluate(f"()=>window.__garden({x1},{y1})")
+                ring = color_share(pg, dict(x=int(sx0), y=int(sy0), width=int(sx1 - sx0), height=int(sy1 - sy0)), [(232, 80, 108)])
+                pg.evaluate("()=>window.__poolPut(24,566)"); pg.wait_for_timeout(700)   # beside the pond, the view centred on it
+                px, py, rx, ry = P()["pond"]; qx0, qy0 = pg.evaluate(f"()=>window.__garden({px - rx},{py - ry})"); qx1, qy1 = pg.evaluate(f"()=>window.__garden({px + rx},{py + ry})")
+                W, H = pg.evaluate("()=>[innerWidth,innerHeight]")
+                pc = dict(x=max(0, int(qx0)), y=max(0, int(qy0)), width=int(min(W, qx1) - max(0, qx0)), height=int(min(H, qy1) - max(0, qy0)))
+                lily = color_share(pg, pc, [(244, 167, 196), (244, 167, 185)], tol=12) if pc["width"] > 10 and pc["height"] > 10 else -1
+                res[season] = (ring, lily)
+                pg.evaluate("()=>window.__poolPut(140,372)"); pg.wait_for_timeout(500)
             c.point(*pg.evaluate("()=>window.__garden(176,374)"))
             F = lambda: pg.evaluate("()=>window.__fountain()")
             if season == "winter" and temp > 0:
+                chk("the rest of the year the pool has its pink swim ring and lilies bloom on the pond", res["none"][0] > 0.002 and res["none"][1] > 0, str(res))
+                chk("a mild December day: open water but no swim ring, and no lily blossoms", res["winter"][0] < 0.0005 and res["winter"][1] == 0, str(res))
                 chk("a mild winter day: the pool is open water", not P()["frozen"], str(P()))
                 chk("and the fountain splashes", not F()["frozen"], str(F()))
                 continue

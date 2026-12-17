@@ -193,6 +193,14 @@ def hedge_flowers(pg, clip):
     return sum(1 for p in px if near(p, (226, 72, 60)) or near(p, (243, 167, 58))) / len(px)
 
 
+def color_share(pg, clip, cols, tol=10):
+    """Fraction of pixels within tol of any of the given RGB colours in the clip (e.g. a pink swim ring)."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert("RGB")
+    px = list(im.getdata())
+    return sum(1 for p in px if any(all(abs(a - b) <= tol for a, b in zip(p, q)) for q in cols)) / len(px)
+
+
 def moving_white(pg, clip, n=3):
     """Fraction of pixels that turn snow-white or stop being snow-white between two frames 250 ms apart (falling flakes,
     not a flowing stream or walking people)."""
