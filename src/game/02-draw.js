@@ -21,7 +21,7 @@ function drawBGIn(){
   for(let x=-6;x<W+12;x+=8+Math.floor(r()*6)){const rr=5+Math.floor(r()*7),y=hz-10-Math.floor(r()*8);disc(x,y,rr,T.haze?T.haze[0]:'#dcefff');disc(x-1,y-1,rr-1,T.haze?T.haze[1]:'#ffffff');}
   R(0,hz-6,W,10,T.haze?T.haze[0]:'#dcefff');
   const H1=T.hills?T.hills[0]:['#a8e0da','#c4ece6'],H2=T.hills?T.hills[1]:['#86d0c4','#a3ddd2'];
-  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),H1[0]);R(x,Math.round(hz-h+6),1,1,H1[1]);
+  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),H1[0]);if(H1[2])for(let yy=Math.round(hz-h+8)+(x>>4)%2;yy<hz+16;yy+=3)R(x,yy,1,1,H1[2]);R(x,Math.round(hz-h+6),1,1,H1[1]);
     if(win){const y=Math.round(hz-h+6),c=2+Math.round(Math.max(0,h-14)/2.5)+((x*5)%7<2?1:0);R(x,y,1,c,'#eef6f8');R(x,y,1,1,SNW.hi);R(x,y+c,1,1,'#cfe6e8');}}
   for(let x=0;x<W;x++){const h=9+5*Math.sin(x*.047+3)+3*Math.sin(x*.13+1);R(x,Math.round(hz-h+10),1,Math.round(h+10),H2[0]);R(x,Math.round(hz-h+10),1,1,H2[1]);
     if(win){const y=Math.round(hz-h+10),c=1+((x*3)%5<2?1:0)+(h>13?1:0);R(x,y,1,c,'#e4f1f0');R(x,y,1,1,'#f6fbfb');}}
@@ -52,6 +52,7 @@ function drawBGIn(){
   else for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
   if(T.fence!=='wattle')[OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
   if(T.wild)gsWildRows(gt,fy,W,win);
+  if(T.meadows)gsMeadows(T.meadows,win);
   /* the pool deck is drawn with the pool (drawPool), so it moves when you drag the pool */
   X=g;
 }
@@ -553,13 +554,17 @@ function drawPool(t){
     R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
     [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
   if(poolIce()){drawPoolIce(t);return;}
-  R(x0,y0,x1-x0,y1-y0,'#3f9ad8');R(x0,y0,x1-x0,3,'#2f7fc0');
-  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,'#4fb3e8');
+  const PD=gsty().pond;
+  R(x0,y0,x1-x0,y1-y0,PD?'#52a3b4':'#3f9ad8');R(x0,y0,x1-x0,3,PD?'#4796a8':'#2f7fc0');
+  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,PD?'#7fb2e8':'#4fb3e8');
+  if(PD){for(const [lx,ly] of [[x0+9,y0+9],[x1-14,y1-9],[x0+30,y1-7],[x1-9,y0+8]]){ell(lx,ly,4,2,'#4f9e43');ell(lx-1,ly-1,3,1,'#84bc52');R(lx+1,ly-1,2,1,'#52a3b4');}
+    if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
+    for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,'#9fdcfa');}
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-  if(!winterOn()){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#3f9ad8');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
+  if(!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#3f9ad8');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
   R(dx,dy-b,6,3,'#f2c94c');R(dx+5,dy-2-b,3,3,'#f2c94c');R(dx+8,dy-1-b,2,1,'#f0862a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
   R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fb3bd');R(BOARD.x1-5,BOARD.y+2,3,6,'#8a8a8a');

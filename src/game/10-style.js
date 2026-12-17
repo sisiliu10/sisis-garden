@@ -10,11 +10,13 @@
 var GSTYLES=[
   {id:'',n:'Classic',p:0},
   {id:'gscot',n:'Cottagecore',p:1500,
-    sky:['#9fc4ef','#f6ead2'],            /* a soft warm afternoon: blue on top, cream at the horizon */
-    haze:['#f6ead2','#fffdf7'],           /* the cloud bank on the horizon */
-    hills:[['#b8e0a8','#f6ead2'],['#8fd17c','#b8e0a8']],
+    sky:['#9fc4ef','#e9b9a9'],            /* a golden afternoon: blue on top, peach at the horizon */
+    haze:['#fde4d0','#fffdf7'],           /* the cloud bank on the horizon, warm */
+    hills:[['#c9a6e8','#f6ead2','#8fa0d6'],['#82b05a','#b8e0a8']],   /* lavender fields far back (rows), sage hills in front */
     band:'#5c9a3c',bush:['#4a7a32','#6f9f4a','#84bc52'],rose:['#f4a7b9','#fffdf7'],
-    lawn:['#84bc52','#79a852','#79a852'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
+    lawn:['#82b05a','#6f9f4a','#79a852'],meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],
+    play:{post:'#6b4430',postL:'#a06c48',chute:'#c69f72',chuteL:'#dfa868',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#dfa868',plankD:'#8a5a36',seat:'#f4a7b9',seatD:'#b97a8c'},
+    pond:1,mail:['#82b05a','#b8e0a8','#5f9a50','#4a7a32'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
     fence:'wattle',house:'thatch',well:1,deck:'wood',bed:'wattle',music:'cottage'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
@@ -47,6 +49,11 @@ function gsFence(fy,gx0,gx1,win,W0){
     if(win){R(x,y-1,2,2,'#d9483b');R(x,y-1,1,1,'#e9b9a9');}
     else{R(x-1,y-1,3,3,a%2?'#f4a7b9':'#fffdf7');R(x,y,1,1,a%2?'#e8506c':'#f2d16b');}}
   if(win)for(let a=6;a<=54;a++){const t=Math.PI*a/60,x=Math.round(ax-Math.cos(t)*rx),y=Math.round(fy-20-Math.sin(t)*(fy-20-top));if(a%5<3)R(x-1,y-3,2,1,'#ffffff');}
+  /* bunting along the fence: little flags on a string that sags between every other stake */
+  const FL=['#f4a7b9','#fffdf7','#9fc4ef','#f2d16b','#c9a6e8'];
+  for(let k=0;k+2<stakes.length;k+=2){const a=stakes[k],b2=stakes[k+2];if(b2-a>24)continue;
+    for(let x=a+1;x<b2;x++){const u=(x-a)/(b2-a),y=fy-11+Math.round(Math.sin(u*Math.PI)*3);R(x,y,1,1,'#8a5a36');
+      if((x-a)%5===2&&x<b2-2){const c=FL[((x>>2)+k)%FL.length];R(x-1,y+1,3,1,c);R(x,y+2,1,1,c);}}}
   /* a climbing rose down each stake */
   [gx0,gx1+2].forEach((gx,s)=>{for(let y=fy-18;y<fy+2;y+=4){R(gx+(s?0:-1)+((y>>2)%2),y,2,2,'#4f9e43');}
     if(!win){R(gx-1+s,fy-12,2,2,'#f4a7b9');R(gx+s,fy-5,2,2,'#fffdf7');}});}
@@ -54,6 +61,14 @@ function gsFence(fy,gx0,gx1,win,W0){
 /* wildflowers in two tidy strips: along the hedge at the top and along the willow fence (not scattered over the lawn) */
 function gsWildRows(gt,fy,W0,win){if(win)return;const r=rng(97),T=gsty(),C=T.wild;
   for(const [y0,skip] of [[gt+4,null],[fy+7,[OX+96,OX+144]]])for(let x=2;x<W0;x+=5+Math.floor(r()*6)){if(skip&&x>skip[0]&&x<skip[1])continue;if(r()<.3)continue;gsWild(x,y0+Math.floor(r()*3),C[Math.floor(r()*C.length)]);}}
+/* wildflower meadows: a few round patches of tall grass full of flowers (December: dry grass under snow) */
+function gsMeadows(L,win){const r=rng(53),C=gsty().wild;
+  for(const [mx,my,rx,ry] of L){const x0=OX+mx,y0=OY+my;
+    ell(x0,y0+1,rx,ry,'#5c9a3c');ell(x0,y0,rx,ry,'#6f9f4a');ell(x0-1,y0-1,rx-3,ry-2,'#79a852');
+    for(let i=0;i<rx*ry/4;i++){const a=r()*Math.PI*2,d=Math.sqrt(r()),x=Math.round(x0+Math.cos(a)*d*(rx-3)),y=Math.round(y0+Math.sin(a)*d*(ry-2));
+      if(win){R(x,y-2,1,3,'#c69f72');R(x,y-3,1,1,i%2?'#dfa868':'#ffffff');continue;}   /* seed heads, a little snow */
+      R(x,y-1,1,2,'#4f9e43');if(i%3)gsWild(x,y-1,C[Math.floor(r()*C.length)]);}
+}}
 /* a wildflower in the lawn: two leaves, a stem, a head (no single specks) */
 function gsWild(x,y,c){R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#5c9a3c');R(x+1,y+2,1,1,'#5c9a3c');R(x-1,y-2,3,1,c);R(x,y-3,1,3,c);R(x,y-2,1,1,c==='#f2d16b'?'#f2a03a':'#f2d16b');}
 

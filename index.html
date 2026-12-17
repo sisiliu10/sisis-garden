@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1219],["03-kitchen.js",1925],["03-arcroom.js",2115],["03-treehouse.js",2519],["03-forest.js",2659],["03-cafe.js",3389],["03-cafe-art.js",4856],["03-cafe-yard.js",5350],["03-focus.js",5637],["04-quiz.js",5907],["04-games.js",6556],["04-party.js",6757],["04-hang.js",6881],["04-slf.js",6991],["04-draw.js",7092],["05-live.js",7295],["06-ui.js",7400],["07-world.js",7669],["07-worldmap.js",8047],["07-thought.js",8272],["07-thought2.js",8791],["07-voyage.js",9140],["07-group.js",9186],["08-garden.js",9361],["08-friendbook.js",10013],["08-ideas.js",10290],["09-cuelume.js",10379],["09-sound.js",12431],["10-play.js",12689],["10-fish.js",13214],["10-dogsheet.js",13626],["10-shiba.js",13628],["10-coins.js",13687],["10-paths.js",14587],["10-potion.js",14680],["10-car.js",14952],["10-toys.js",15092],["10-zoo.js",15271],["10-whimsy.js",15697],["10-veg.js",16046],["10-gift.js",16962],["10-hearts.js",17024],["10-letter.js",17090],["10-travel.js",17285],["10-flora.js",17432],["10-lawn.js",17584],["10-alpaca.js",17732],["03-barn.js",18107],["10-folk.js",18321],["10-town.js",18362],["10-serve.js",18472],["10-burger.js",18757],["10-house.js",20253],["10-style.js",20569],["10-cave.js",20743],["10-arcade.js",20941],["10-crush.js",21162],["10-twofold.js",21366],["10-claw.js",21682],["10-booth.js",21867],["10-coop.js",22014],["10-egg.js",22455],["10-hive.js",22567],["11-sfx.js",22749],["12-compost-chat.js",23038],["12-safety.js",23200],["12-pinboard.js",23294],["12-records.js",23373],["12-polish.js",23417],["12-likes.js",23632],["12-levels.js",23755],["12-juice.js",23879],["12-portal.js",24074],["12-first.js",24163],["13-loop.js",24282]],"gl":3,"b":27585};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1224],["03-kitchen.js",1930],["03-arcroom.js",2120],["03-treehouse.js",2524],["03-forest.js",2664],["03-cafe.js",3394],["03-cafe-art.js",4861],["03-cafe-yard.js",5355],["03-focus.js",5642],["04-quiz.js",5912],["04-games.js",6561],["04-party.js",6762],["04-hang.js",6886],["04-slf.js",6996],["04-draw.js",7097],["05-live.js",7300],["06-ui.js",7405],["07-world.js",7674],["07-worldmap.js",8052],["07-thought.js",8277],["07-thought2.js",8796],["07-voyage.js",9145],["07-group.js",9191],["08-garden.js",9366],["08-friendbook.js",10018],["08-ideas.js",10295],["09-cuelume.js",10384],["09-sound.js",12436],["10-play.js",12694],["10-fish.js",13219],["10-dogsheet.js",13631],["10-shiba.js",13633],["10-coins.js",13692],["10-paths.js",14592],["10-potion.js",14685],["10-car.js",14957],["10-toys.js",15097],["10-zoo.js",15276],["10-whimsy.js",15702],["10-veg.js",16051],["10-gift.js",16967],["10-hearts.js",17029],["10-letter.js",17095],["10-travel.js",17290],["10-flora.js",17437],["10-lawn.js",17589],["10-alpaca.js",17737],["03-barn.js",18112],["10-folk.js",18326],["10-town.js",18367],["10-serve.js",18477],["10-burger.js",18762],["10-house.js",20258],["10-style.js",20574],["10-cave.js",20763],["10-arcade.js",20961],["10-crush.js",21182],["10-twofold.js",21386],["10-claw.js",21702],["10-booth.js",21887],["10-coop.js",22034],["10-egg.js",22475],["10-hive.js",22587],["11-sfx.js",22769],["12-compost-chat.js",23058],["12-safety.js",23220],["12-pinboard.js",23314],["12-records.js",23393],["12-polish.js",23437],["12-likes.js",23652],["12-levels.js",23775],["12-juice.js",23899],["12-portal.js",24094],["12-first.js",24183],["13-loop.js",24302]],"gl":3,"b":27605};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797523512',
+      release: 'garden@1797523960',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797523512'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797523960'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -3277,7 +3277,7 @@ function drawBGIn(){
   for(let x=-6;x<W+12;x+=8+Math.floor(r()*6)){const rr=5+Math.floor(r()*7),y=hz-10-Math.floor(r()*8);disc(x,y,rr,T.haze?T.haze[0]:'#eef3f2');disc(x-1,y-1,rr-1,T.haze?T.haze[1]:'#ffffff');}
   R(0,hz-6,W,10,T.haze?T.haze[0]:'#eef3f2');
   const H1=T.hills?T.hills[0]:['#a8e0da','#f6ead2'],H2=T.hills?T.hills[1]:['#a8e0da','#a8e0da'];
-  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),H1[0]);R(x,Math.round(hz-h+6),1,1,H1[1]);
+  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),H1[0]);if(H1[2])for(let yy=Math.round(hz-h+8)+(x>>4)%2;yy<hz+16;yy+=3)R(x,yy,1,1,H1[2]);R(x,Math.round(hz-h+6),1,1,H1[1]);
     if(win){const y=Math.round(hz-h+6),c=2+Math.round(Math.max(0,h-14)/2.5)+((x*5)%7<2?1:0);R(x,y,1,c,'#eef3f2');R(x,y,1,1,SNW.hi);R(x,y+c,1,1,'#cfd6da');}}
   for(let x=0;x<W;x++){const h=9+5*Math.sin(x*.047+3)+3*Math.sin(x*.13+1);R(x,Math.round(hz-h+10),1,Math.round(h+10),H2[0]);R(x,Math.round(hz-h+10),1,1,H2[1]);
     if(win){const y=Math.round(hz-h+10),c=1+((x*3)%5<2?1:0)+(h>13?1:0);R(x,y,1,c,'#eef3f2');R(x,y,1,1,'#ffffff');}}
@@ -3308,6 +3308,7 @@ function drawBGIn(){
   else for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#84bc52');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#d9483b');}}
   if(T.fence!=='wattle')[OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#6e4632');R(gx,fy-7,3,1,'#8a5a36');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
   if(T.wild)gsWildRows(gt,fy,W,win);
+  if(T.meadows)gsMeadows(T.meadows,win);
   /* the pool deck is drawn with the pool (drawPool), so it moves when you drag the pool */
   X=g;
 }
@@ -3809,13 +3810,17 @@ function drawPool(t){
     R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#cfd6da');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#9f9ca2');
     [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#eef3f2');R(lx+1,P.y0-6,1,9,'#b5aa93');});R(P.x0+6,P.y0-2,7,1,'#cfd6da');}
   if(poolIce()){drawPoolIce(t);return;}
-  R(x0,y0,x1-x0,y1-y0,'#4b9bd6');R(x0,y0,x1-x0,3,'#7a90c2');
-  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,'#7fb2e8');
+  const PD=gsty().pond;
+  R(x0,y0,x1-x0,y1-y0,PD?'#52a3b4':'#4b9bd6');R(x0,y0,x1-x0,3,PD?'#4796a8':'#7a90c2');
+  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,PD?'#7fb2e8':'#7fb2e8');
+  if(PD){for(const [lx,ly] of [[x0+9,y0+9],[x1-14,y1-9],[x0+30,y1-7],[x1-9,y0+8]]){ell(lx,ly,4,2,'#4f9e43');ell(lx-1,ly-1,3,1,'#84bc52');R(lx+1,ly-1,2,1,'#52a3b4');}
+    if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
+    for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,'#9fc4ef');}
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
-  if(!winterOn()){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
+  if(!winterOn()&&!PD){ell(fx,fy+b,6,3,'#e8506c');ell(fx,fy+b,3,1,'#4b9bd6');R(fx-3,fy-2+b,2,1,'#ffffff');R(fx+3,fy+1+b,2,1,'#ffffff');}   /* no swim ring in December, even when the water is open */
   R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');
   // diving board
   R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#ffffff');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#9fc4ef');R(BOARD.x1-5,BOARD.y+2,3,6,'#6f9474');
@@ -15737,12 +15742,12 @@ function updateSlide(dt){
       for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
 }
 function drawSlide(t){
-  const x=SL.x,y=SL.y,M='#9f9ca2',Ml='#cfd6da',Rd='#e8506c',Rl='#f4a7b9',Rk='#d9483b';
+  const Q=gsty().play,x=SL.x,y=SL.y,M=Q?Q.post:'#9f9ca2',Ml=Q?Q.postL:'#cfd6da',Rd=Q?Q.chute:'#e8506c',Rl=Q?Q.chuteL:'#f4a7b9',Rk=Q?Q.chuteD:'#d9483b';
   ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
   R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
   drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
-  R(x+9,y-30,15,2,'#cfd6da');R(x+9,y-28,15,1,'#b5aa93');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
+  R(x+9,y-30,15,2,Q?Q.chuteL:'#cfd6da');R(x+9,y-28,15,1,Q?Q.chuteD:'#b5aa93');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
@@ -15813,11 +15818,11 @@ addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&documen
 window.__garden=(x,y)=>[(VX+x)*S,(y+OY-camR)*S];window.__seesawSpot=()=>window.__garden(WS.x-12,WS.y-6);
 window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
 function drawSeesaw(t){
-  const x=WS.x,y=WS.y,py=y-WS.h,M='#9f9ca2',Ml='#cfd6da',Md='#2f7590',Y='#ffd23f',Yd='#f2a03a',Yl='#f2d16b',Rd='#e8506c',Rk='#d9483b';
+  const Q=gsty().play,x=WS.x,y=WS.y,py=y-WS.h,M=Q?Q.postL:'#9f9ca2',Ml=Q?Q.plankL:'#cfd6da',Md=Q?Q.post:'#2f7590',Y=Q?Q.plank:'#ffd23f',Yd=Q?Q.plankD:'#f2a03a',Yl=Q?Q.plankL:'#f2d16b',Rd=Q?Q.seat:'#e8506c',Rk=Q?Q.seatD:'#d9483b';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
   // the stand: a little metal A-frame on a wooden foot
   R(x-8,y-1,17,2,'#6e4632');R(x-8,y-1,17,1,'#8a5a36');
-  for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,'#4796a8');}
+  for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,Q?Q.chuteD:'#4796a8');}
   const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
   // the plank, 3 pixels thick with a dark underside, red seats at the ends
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
@@ -18176,7 +18181,7 @@ function zooTapAt(lx,ly){
 const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-26&&ly<MAILBOX.y+3;
 // the mailbox right of the cottage: blue, a red flag that is up when there is something new
 function drawMailbox(t){
-  const {x,y}=MAILBOX,up=!visiting&&myId&&zooState().t&&zooUnread()>0,B='#7a90c2',BL='#6fa6e3',BD='#2f7590',BK='#221a42',RD='#8a5a36';
+  const {x,y}=MAILBOX,up=!visiting&&myId&&zooState().t&&zooUnread()>0,MC=gsty().mail,B=MC?MC[0]:'#7a90c2',BL=MC?MC[1]:'#6fa6e3',BD=MC?MC[2]:'#2f7590',BK=MC?MC[3]:'#221a42',RD='#8a5a36';
   X.globalAlpha=.22;ell(x,y,6,1,'#10241a');X.globalAlpha=1;
   R(x-1,y-12,3,12,'#8a5a36');R(x-1,y-12,1,12,'#a06c48');R(x-2,y-1,5,1,'#6e4632');
   R(x-6,y-18,12,6,B);R(x-5,y-19,10,1,B);R(x-4,y-20,8,1,B);
@@ -23317,11 +23322,13 @@ window.__crateSet=(k,n)=>{const m=vgMine();if(n)m.b[k]=n;else delete m.b[k];vgSa
 var GSTYLES=[
   {id:'',n:'Classic',p:0},
   {id:'gscot',n:'Cottagecore',p:1500,
-    sky:['#9fc4ef','#f6ead2'],            /* a soft warm afternoon: blue on top, cream at the horizon */
-    haze:['#f6ead2','#fffdf7'],           /* the cloud bank on the horizon */
-    hills:[['#b8e0a8','#f6ead2'],['#8fd17c','#b8e0a8']],
+    sky:['#9fc4ef','#e9b9a9'],            /* a golden afternoon: blue on top, peach at the horizon */
+    haze:['#fde4d0','#fffdf7'],           /* the cloud bank on the horizon, warm */
+    hills:[['#c9a6e8','#f6ead2','#8fa0d6'],['#82b05a','#b8e0a8']],   /* lavender fields far back (rows), sage hills in front */
     band:'#5c9a3c',bush:['#4a7a32','#6f9f4a','#84bc52'],rose:['#f4a7b9','#fffdf7'],
-    lawn:['#84bc52','#79a852','#79a852'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
+    lawn:['#82b05a','#6f9f4a','#79a852'],meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],
+    play:{post:'#6b4430',postL:'#a06c48',chute:'#c69f72',chuteL:'#dfa868',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#dfa868',plankD:'#8a5a36',seat:'#f4a7b9',seatD:'#b97a8c'},
+    pond:1,mail:['#82b05a','#b8e0a8','#5f9a50','#4a7a32'],wild:['#fffdf7','#f4a7b9','#c9a6e8','#f2d16b','#9fc4ef'],
     fence:'wattle',house:'thatch',well:1,deck:'wood',bed:'wattle',music:'cottage'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
@@ -23354,6 +23361,11 @@ function gsFence(fy,gx0,gx1,win,W0){
     if(win){R(x,y-1,2,2,'#d9483b');R(x,y-1,1,1,'#e9b9a9');}
     else{R(x-1,y-1,3,3,a%2?'#f4a7b9':'#fffdf7');R(x,y,1,1,a%2?'#e8506c':'#f2d16b');}}
   if(win)for(let a=6;a<=54;a++){const t=Math.PI*a/60,x=Math.round(ax-Math.cos(t)*rx),y=Math.round(fy-20-Math.sin(t)*(fy-20-top));if(a%5<3)R(x-1,y-3,2,1,'#ffffff');}
+  /* bunting along the fence: little flags on a string that sags between every other stake */
+  const FL=['#f4a7b9','#fffdf7','#9fc4ef','#f2d16b','#c9a6e8'];
+  for(let k=0;k+2<stakes.length;k+=2){const a=stakes[k],b2=stakes[k+2];if(b2-a>24)continue;
+    for(let x=a+1;x<b2;x++){const u=(x-a)/(b2-a),y=fy-11+Math.round(Math.sin(u*Math.PI)*3);R(x,y,1,1,'#8a5a36');
+      if((x-a)%5===2&&x<b2-2){const c=FL[((x>>2)+k)%FL.length];R(x-1,y+1,3,1,c);R(x,y+2,1,1,c);}}}
   /* a climbing rose down each stake */
   [gx0,gx1+2].forEach((gx,s)=>{for(let y=fy-18;y<fy+2;y+=4){R(gx+(s?0:-1)+((y>>2)%2),y,2,2,'#4f9e43');}
     if(!win){R(gx-1+s,fy-12,2,2,'#f4a7b9');R(gx+s,fy-5,2,2,'#fffdf7');}});}
@@ -23361,6 +23373,14 @@ function gsFence(fy,gx0,gx1,win,W0){
 /* wildflowers in two tidy strips: along the hedge at the top and along the willow fence (not scattered over the lawn) */
 function gsWildRows(gt,fy,W0,win){if(win)return;const r=rng(97),T=gsty(),C=T.wild;
   for(const [y0,skip] of [[gt+4,null],[fy+7,[OX+96,OX+144]]])for(let x=2;x<W0;x+=5+Math.floor(r()*6)){if(skip&&x>skip[0]&&x<skip[1])continue;if(r()<.3)continue;gsWild(x,y0+Math.floor(r()*3),C[Math.floor(r()*C.length)]);}}
+/* wildflower meadows: a few round patches of tall grass full of flowers (December: dry grass under snow) */
+function gsMeadows(L,win){const r=rng(53),C=gsty().wild;
+  for(const [mx,my,rx,ry] of L){const x0=OX+mx,y0=OY+my;
+    ell(x0,y0+1,rx,ry,'#5c9a3c');ell(x0,y0,rx,ry,'#6f9f4a');ell(x0-1,y0-1,rx-3,ry-2,'#79a852');
+    for(let i=0;i<rx*ry/4;i++){const a=r()*Math.PI*2,d=Math.sqrt(r()),x=Math.round(x0+Math.cos(a)*d*(rx-3)),y=Math.round(y0+Math.sin(a)*d*(ry-2));
+      if(win){R(x,y-2,1,3,'#c69f72');R(x,y-3,1,1,i%2?'#dfa868':'#ffffff');continue;}   /* seed heads, a little snow */
+      R(x,y-1,1,2,'#4f9e43');if(i%3)gsWild(x,y-1,C[Math.floor(r()*C.length)]);}
+}}
 /* a wildflower in the lawn: two leaves, a stem, a head (no single specks) */
 function gsWild(x,y,c){R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#5c9a3c');R(x+1,y+2,1,1,'#5c9a3c');R(x-1,y-2,3,1,c);R(x,y-3,1,3,c);R(x,y-2,1,1,c==='#f2d16b'?'#f2a03a':'#f2d16b');}
 
@@ -27580,7 +27600,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797523512"></script>
+<script src="config.js?v=1797523960"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27748,7 +27768,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '17.12. 17:05';
+  const BUILD = '17.12. 17:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28763,7 +28783,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 17:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 17:12';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
