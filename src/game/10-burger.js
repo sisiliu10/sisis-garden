@@ -119,7 +119,7 @@ function openBurgermeister(){
 
 
   #station{background:#10241a;box-shadow:inset 0 3px #56755a,0 -4px #071820;display:flex;flex-shrink:0;justify-content:center;gap:clamp(10px,1.7vw,32px);padding:clamp(10px,2.1dvh,26px) max(env(safe-area-inset-right),2vw) max(env(safe-area-inset-bottom),2.2dvh) max(env(safe-area-inset-left),2vw)}
-  #trays{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(5px,.72vw,12px);width:min(74vw,113dvh,1110px)}
+  #trays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.72vw,12px);width:min(50vw,76dvh,740px)}
   .food,#speed{flex-direction:column;letter-spacing:-.03em;gap:.32em;min-width:0;height:clamp(84px,13.4dvh,155px);padding:0 6px 6px;font-size:clamp(16px,min(1.6vw,2.5dvh),26px)}
   .food{--surface:#fff1cf;--light:#fffadf;--shade:#daba89;--rim:#d2a96f;color:#122c22}
   .food canvas{width:85%;max-height:55%;object-fit:contain;filter:drop-shadow(0 3px #80411a24)}
@@ -823,12 +823,8 @@ function openBurgermeister(){
     ['Extra bacon!',l=>{const i=l.indexOf('bacon');return i<0?null:[...l.slice(0,i+1),'bacon',...l.slice(i+1)]}],
     ['Double patty!',l=>{const i=l.indexOf('patty');return i<0||l.filter(k=>k==='patty').length>1?null:[...l.slice(0,i+1),'patty',...l.slice(i+1)]}]
   ]
-  const menu=[
-    ['Cheeseburger','fries'],['','cookie','shake'],['Hamburger'],['','fries'],
-    ['Meisterburger','shake'],['','cookie'],['Double Cheese'],['Bacon Melt','fries'],['Green Burger'],
-    ['Meisterburger','cookie'],['','fries','shake'],['Hamburger','fries'],['Double Cheese','shake'],
-    ['Bacon Melt'],['Green Burger','cookie'],['Cheeseburger']
-  ]
+  /* Burgers only (Sisi, 17 Dec 2026: "simpler"): no fries, shakes or cookies, and no wishes. The extras stay drawn in the code for later. */
+  const menu=[['Cheeseburger'],['Hamburger'],['Meisterburger'],['Double Cheese'],['Bacon Melt'],['Green Burger']]
   const pick=(arr)=>arr[Math.floor(Math.random()*arr.length)]
   // The shift owns the clock and combo. Each guest keeps their own tray.
   class Shift {
@@ -851,7 +847,7 @@ function openBurgermeister(){
       const recipe=[0,1,2][n]??pick(pool)
       const [burger,...categories]=menu[recipe]
       let layers=burgers[burger]||[],wish=''
-      if(burger&&n>=this.help&&Math.random()<.45){
+      if(false&&burger&&n>=this.help&&Math.random()<.45){   /* wishes are off (Sisi, 17 Dec 2026) */
         const ok=bmWishes.map(([w,f])=>[w,f(layers)]).filter(([,l])=>l)
         if(ok.length)[wish,layers]=pick(ok)
       }
@@ -861,7 +857,7 @@ function openBurgermeister(){
         this.variants[group]=i
         return group+'@'+i
       })
-      const buttons=burger?[...Object.keys(ingredients),...Object.keys(extras).filter(k=>extras[k].group===(categories[0]||'fries'))]:Object.keys(extras)
+      const buttons=Object.keys(ingredients)
       const title=burger?burger+(items.length?' + '+({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]:'')
         :items.length===1?({fries:'Fries',shake:'Shake',cookie:'Cookie'})[categories[0]]
         :categories[0]==='cookie'?'Cookie + Shake':'Fries + Shake'
@@ -1105,7 +1101,8 @@ function openBurgermeister(){
     const cv=$('#bench')
     if(!cv)return
     const rows=trays.children[4].offsetTop>trays.children[1].offsetTop
-    cv.width=rows?204:486;cv.height=rows?108:54
+    const n=trays.querySelectorAll('button').length   /* 6 trays since the extras went (Sisi, 17 Dec 2026) */
+    cv.width=rows?204:n*54;cv.height=rows?Math.ceil(n/3)*36:54
     const {box,oval,rect,line}=draw(cv)
     const w=cv.width,h=cv.height,ink='#2a2131'
     // Planked cutting board, a cast iron grill and an enamel serving shelf.
@@ -1115,10 +1112,10 @@ function openBurgermeister(){
       for(let x=(y*7)%21;x<w;x+=37){box(x,y+3,12,1,'#f8bc74');box(x+14,y+7,6,1,'#cd895a')}
     }
     const cells=[...trays.querySelectorAll('button')]
-    const start=rows?0:324,top=rows?72:0
+    const start=rows?0:Math.min(324,w),top=rows?Math.min(72,h):0
     box(start,top,w-start,h-top,'#285441')
     box(start,top,w-start,2,ink);box(start,top+2,w-start,1,'#608367')
-    for(let i=0;i<9;i++){
+    for(let i=0;i<cells.length;i++){
       const k=cells[i].dataset.key
       const x=rows?[0,63,131][i%3]:i*54,y=rows?Math.floor(i/3)*36:0
       const a=rows?[63,68,73][i%3]:54,b=rows?36:54,m=x+(a>>1),cy=y+Math.floor(b*.45)
@@ -1439,7 +1436,7 @@ function openBurgermeister(){
   }
   function help(){
     openDialog('help','How to play',
-      '<p>Read the ticket and stack it from the bottom up. Tap each tray in order, or drag across them and drop on the plate. Numbers help on your first orders only. Listen to wishes like "No pickles!"</p>'+
+      '<p>Read the ticket and stack it from the bottom up. Tap each tray in order, or drag across them and drop on the plate. Numbers help on your first orders only.</p>'+
       '<p>A finished order earns 20 points, plus 10 if the green bar is still visible.</p>'+
       '<p>Each item earns 10 points. Beat the meter to reach ×2, ×3 and ×4 at 4, 8 and 12 hits. A miss breaks the combo and costs 1 second.</p>'+
       '<p>60 seconds from your first move. Double points in the last 10!</p>'+

@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026: Burgermeister simpler (live)
+- Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
+  2 rows of 3, computer one row of 6). Kept: three guests, timer, combo, warm-up numbers. The extras stay drawn in the code.
+
 ## 17 Dec 2026, 13:13: Dezember ohne Sommerblüten (live, tägliche Session)
 - Auf den leeren Farm-Feldern blühen im Dezember keine Blumen-Grüppchen mehr (rosa, weiß, gelb), die Seerosen im Teich tragen keine Blüten (nur Blätter), und der Pool hat im Dezember keinen rosa Schwimmring, auch bei offenem Wasser an milden Tagen. Rest des Jahres unverändert; die Zufallsfolge läuft weiter, nichts verrutscht.
 - Journey "pool ice" prüft Ring und Seerosenblüten per Pixelfarbe (Sommer da, milder Dezember weg); neuer Helfer `color_share`, `__pool()` liefert `box` und `pond`. --quick ALL PASS. Voller Lauf danach: 133 von 135 grün; "D seesaw two" (bekannt wackelig unter Last) und "catalogue" (las die Münzen, bevor die 100 im HUD standen: "0 -> 40", auch auf dem Stand vor heute) zweimal rot; der Katalog-Test wartet jetzt auf die 100, alleine grün.
