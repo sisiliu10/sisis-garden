@@ -57,54 +57,49 @@ function gsWildRows(gt,fy,W0,win){if(win)return;const r=rng(97),T=gsty(),C=T.wil
 /* a wildflower in the lawn: two leaves, a stem, a head (no single specks) */
 function gsWild(x,y,c){R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#5c9a3c');R(x+1,y+2,1,1,'#5c9a3c');R(x-1,y-2,3,1,c);R(x,y-3,1,3,c);R(x,y-2,1,1,c==='#f2d16b'?'#f2a03a':'#f2d16b');}
 
-/* ---- the thatched cottage (house kind '' in the Cottagecore style): straw roof with a soft round ridge, timber frame,
-   an arched sage door, climbing roses and a little bunting under the eaves ---- */
+/* ---- the storybook cottage (house kind '' in the Cottagecore style), meant to look nothing like the classic one (Sisi,
+   17 Dec 2026: "the houses should look more different"): low and wide, a big round straw roof that sweeps down nearly to
+   the ground at the sides, round sandstone walls, a round green door under an arch in the straw, a round window, a
+   crooked stone chimney on the left, roses and lavender at the foot ---- */
 function drawThatch(t){
-  const x0=HC-18,win=winterOn(),nn=skyState().night;
-  R(x0-1,HB-1,38,3,'#5f9a50');
-  /* chimney */
-  R(x0+25,HB-46,6,12,'#b5aa93');R(x0+24,HB-47,8,2,'#8a7b6c');R(x0+25,HB-45,1,11,'#d9c4a3');R(x0+27,HB-41,4,1,'#9f9ca2');
-  /* walls: cream plaster, a dark timber frame */
-  R(x0+2,HB-21,32,21,'#6b4430');R(x0+3,HB-20,30,20,'#f6ead2');
-  R(x0+3,HB-20,30,1,'#d9c4a3');R(x0+3,HB-11,30,1,'#8a5a36');
-  [x0+3,x0+15,x0+32].forEach(x=>R(x,HB-20,1,20,'#8a5a36'));
-  R(x0+4,HB-19,1,7,'#8a5a36');R(x0+5,HB-18,1,1,'#8a5a36');R(x0+6,HB-17,1,1,'#8a5a36');   /* a little brace */
-  R(x0+3,HB-3,30,3,'#d9c4a3');for(let i=0;i<30;i+=6)R(x0+3+i,HB-3,1,3,'#bc966c');
-  /* an arched door in sage */
-  R(HX-5,HB-13,10,13,'#3b2a22');R(HX-4,HB-15,8,2,'#3b2a22');R(HX-3,HB-16,6,1,'#3b2a22');
-  R(HX-4,HB-13,8,13,'#5f9a50');R(HX-3,HB-15,6,2,'#5f9a50');R(HX-3,HB-15,6,1,'#82b05a');
-  R(HX-1,HB-14,1,14,'#4f8a5a');R(HX+2,HB-7,1,1,'#f2d16b');R(HX-6,HB-1,12,1,'#bc966c');
-  /* the window: little panes, a lavender box */
-  R(x0+20,HB-18,11,9,'#6b4430');R(x0+21,HB-17,9,7,mix('#9fc4ef','#ffd27a',nn));R(x0+25,HB-17,1,7,'#6b4430');R(x0+21,HB-14,9,1,'#6b4430');R(x0+22,HB-17,2,1,'#fffdf7');
-  R(x0+19,HB-9,13,2,'#8a5a36');
-  if(!win)[21,24,27,30].forEach((a,i)=>{R(x0+a,HB-12,1,3,'#4f9e43');R(x0+a,HB-13,1,2,i%2?'#c9a6e8':'#6a3aa0');R(x0+a+1,HB-11,1,2,'#4f9e43');});
-  else [22,26,29].forEach(a=>{R(x0+a,HB-11,2,2,'#4f9e43');R(x0+a,HB-12,2,1,'#ffffff');});
-  /* the climbing rose on the left wall */
-  for(let y=HB-19;y<HB;y+=2){const dx=((y*7)>>2)%3;R(x0+4+dx,y,2,2,'#3c8a3a');R(x0+5+dx,y,1,1,'#4f9e43');}
-  R(x0+8,HB-18,2,2,'#3c8a3a');R(x0+10,HB-19,2,1,'#4f9e43');
-  (win?[[6,HB-16],[9,HB-18],[5,HB-8]]:[[6,HB-16],[9,HB-18],[4,HB-11],[7,HB-6],[5,HB-3]]).forEach(([a,y],i)=>{
-    if(win){R(x0+a,y,2,2,'#d9483b');R(x0+a,y,1,1,'#e9b9a9');}else{R(x0+a,y,3,3,i%2?'#fffdf7':'#f4a7b9');R(x0+a+1,y+1,1,1,i%2?'#f2d16b':'#e8506c');}});
-  /* the thatch: round on top, thick at the eaves, combed straw */
-  const rows=24,top=HB-44;
-  for(let i=0;i<rows;i++){const y=top+i,w=i<5?Math.round(9+Math.sqrt(i+1)*4.4):Math.round(18.5+(i-5)*.62),x=HC-w;
-    R(x-1,y,w*2+2,1,'#8a5a36');
-    R(x,y,w*2,1,'#dfa868');
-    R(HC+w-5,y,5,1,'#c99b5c');R(x,y,2,1,'#f2d16b');
-    for(let k=x+2;k<HC+w-2;k++){const h=((k*37+(i>>1)*11)*2654435761>>>27)&15;if(i%2===0&&h<3)R(k,y,1,2,'#f2d16b');else if(i%2===0&&h===5)R(k,y,1,2,'#c99b5c');}}
-  R(HC-9,top-1,18,1,'#8a5a36');
-  /* the eave: a thick bound edge that hangs down a little */
-  const ew=Math.round(18.5+(rows-6)*.62)+1;
-  R(HC-ew,HB-20,ew*2,2,'#c99b5c');R(HC-ew+1,HB-18,ew*2-2,1,'#8a5a36');
-  for(let x=HC-ew;x<HC+ew;x+=3)R(x,HB-20,1,2,'#a06c48');
-  R(HC-ew,HB-21,ew*2,1,'#f2d16b');
-  /* the ridge binding and an eyebrow window in the straw */
-  R(HC-9,top+1,18,2,'#c69f72');for(let x=HC-8;x<HC+8;x+=3)R(x,top+2,1,1,'#8a5a36');
-  const ex=HC-14,ey=HB-33;R(ex-1,ey,10,6,'#8a5a36');R(ex,ey-1,8,1,'#8a5a36');R(ex,ey+1,8,5,mix('#9fc4ef','#ffd27a',nn));R(ex+4,ey+1,1,5,'#6b4430');R(ex,ey+5,8,1,'#6b4430');R(ex-2,ey-2,12,1,'#c99b5c');R(ex-1,ey-3,10,1,'#dfa868');
-  if(win){/* snow on the straw: a soft cap over the round top, thinning down the slopes */
-    for(let i=0;i<9;i++){const y=top+i,w=i<5?Math.round(9+Math.sqrt(i+1)*4.4):Math.round(18.5+(i-5)*.62),x=HC-w;
-      for(let k=x;k<HC+w;k++){const n=((k*13)^(i*7))%9;if(i<4||n<9-i)R(k,y,1,1,i<6?'#ffffff':'#edf3f9');}}
-    R(HC-ew,HB-21,ew*2,1,'#ffffff');for(let x=HC-ew+2;x<HC+ew;x+=5+((x*3)%3))R(x,HB-18,1,1+((x>>1)%2),'#d2dfeb');
-    R(x0+24,HB-48,8,2,'#ffffff');}}
+  const win=winterOn(),nn=skyState().night,c=HC,b=HB,glass=mix('#9fc4ef','#ffd27a',nn);
+  ell(c,b,31,3,'#5f9a50');
+  /* the crooked stone chimney on the left, behind the roof */
+  R(c-22,b-47,8,20,'#8a7b6c');R(c-21,b-47,6,20,'#b5aa93');R(c-21,b-47,2,20,'#d9c4a3');R(c-23,b-48,10,2,'#8a7b6c');R(c-22,b-49,8,1,'#b5aa93');
+  for(let y=b-45;y<b-28;y+=4)R(c-21+((y>>2)%2)*3,y,3,1,'#9f9ca2');
+  /* the walls: round sandstone, only the lower part shows under the straw */
+  R(c-21,b-16,42,16,'#8a7b6c');R(c-20,b-16,40,15,'#d9c4a3');
+  for(let row=0;row<4;row++){const y=b-15+row*4,off=row%2*4;for(let x=c-20+off;x<c+20;x+=8){R(x,y,7,3,row%2?'#dab78c':'#d9c4a3');R(x,y,6,1,'#f6ead2');R(x+6,y,1,3,'#bc966c');}R(c-20,y+3,40,1,'#bc966c');}
+  R(c-21,b-2,42,2,'#b5aa93');
+  /* the roof: a big round straw hat, its rim low at the sides and lifted over the door */
+  const rim=x=>b-15+Math.round(9*Math.pow(Math.min(1,Math.abs(x-c)/31),2.2));   /* the lower edge of the straw */
+  const topY=x=>{const u=Math.abs(x-c)/31;return Math.round(b-46+Math.pow(u,1.9)*26);};
+  for(let x=c-31;x<=c+31;x++){const y0=topY(x),y1=rim(x);
+    R(x,y0-1,1,1,'#8a5a36');R(x,y0,1,y1-y0,'#dfa868');
+    if(x>c+16)R(x,y0,1,y1-y0,'#c99b5c');
+    if(x<c)R(x,y0,1,2,'#f2d16b');
+    for(let y=y0+2;y<y1-2;y+=3){const h=((x*37+y*11)*2654435761>>>27)&15;if(h<3)R(x,y,1,2,'#f2d16b');else if(h===5)R(x,y,1,2,'#c99b5c');}
+    R(x,y1-2,1,2,(x&1)?'#c99b5c':'#a06c48');R(x,y1,1,1,'#6b4430');}
+  /* a round dormer window in the straw, and a little ridge */
+  const dx=c+10,dy=b-35;for(let a=-6;a<=6;a++){const h=Math.round(Math.sqrt(36-a*a));R(dx+a,dy-h,1,1,'#8a5a36');R(dx+a,dy-h+1,1,h+4,'#dfa868');}
+  ell(dx,dy+1,4,4,'#6b4430');ell(dx,dy+1,3,3,glass);R(dx,dy-2,1,7,'#6b4430');R(dx-3,dy+1,7,1,'#6b4430');R(dx-2,dy-1,1,1,'#fffdf7');
+  /* the arch over the door: the straw lifts, a round green door */
+  const ax=HX;for(let a=-7;a<=7;a++){const h=Math.round(Math.sqrt(49-a*a)*0.9);R(ax+a,b-16-h,1,h+2,'#d9c4a3');R(ax+a,b-17-h,1,1,'#6b4430');}
+  for(let a=-5;a<=5;a++){const h=Math.round(Math.sqrt(25-a*a)*1.2);R(ax+a,b-15-h,1,h+15,'#3b2a22');}
+  for(let a=-4;a<=4;a++){const h=Math.round(Math.sqrt(16-a*a)*1.2);R(ax+a,b-14-h,1,h+14,'#5f9a50');}
+  R(ax-4,b-14,1,14,'#82b05a');R(ax,b-18,1,18,'#4f8a5a');R(ax+2,b-8,2,2,'#f2d16b');R(ax-6,b-1,12,1,'#bc966c');
+  /* a round window on the right */
+  const wx=c+10,wy=b-8;ell(wx,wy,5,5,'#6b4430');ell(wx,wy,4,4,glass);R(wx,wy-4,1,9,'#6b4430');R(wx-4,wy,9,1,'#6b4430');R(wx-2,wy-2,1,1,'#fffdf7');
+  R(wx-6,wy+5,13,1,'#8a5a36');
+  /* roses by the door and on the left wall, lavender at the foot */
+  for(const [x,y] of [[c-18,b-12],[c-15,b-9],[c-19,b-6],[c-14,b-4],[ax+7,b-10],[ax+8,b-5]]){R(x,y,4,4,'#3c8a3a');R(x+1,y,2,2,'#4f9e43');}
+  (win?[[c-17,b-11],[c-14,b-5],[ax+8,b-9]]:[[c-17,b-11],[c-15,b-8],[c-18,b-5],[c-13,b-3],[ax+8,b-9],[ax+9,b-4]]).forEach(([x,y],i)=>{
+    if(win){R(x,y,2,2,'#d9483b');R(x,y,1,1,'#e9b9a9');}else{R(x,y,3,3,i%2?'#fffdf7':'#f4a7b9');R(x+1,y+1,1,1,i%2?'#f2d16b':'#e8506c');}});
+  if(!win)for(let x=c+3;x<c+21;x+=3){R(x,b-3,1,3,'#4f9e43');R(x,b-5,1,2,(x%2)?'#c9a6e8':'#6a3aa0');}
+  if(win){/* snow on the round roof: thick on top, thin down the sides, a cap on the chimney */
+    for(let x=c-29;x<=c+29;x++){const y0=topY(x),d=Math.max(1,Math.round(5-Math.abs(x-c)/7)+((x*5)%3===0?1:0));R(x,y0-1,1,d,'#ffffff');R(x,y0-1+d,1,1,'#d2dfeb');}
+    for(let a=-6;a<=6;a++){const h=Math.round(Math.sqrt(36-a*a));R(dx+a,dy-h-1,1,2,'#ffffff');}
+    R(c-23,b-50,10,2,'#ffffff');}}
 
 /* ---- the wishing well in a ring of lavender, where the fountain stands (FOUNT, same spot, same footprint) ---- */
 function drawWell(t){const x=FOUNT.x,y=FOUNT.y,win=winterOn(),ice=iceOn();
