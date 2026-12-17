@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 13:13: Dezember ohne Sommerblüten (live, tägliche Session)
+- Auf den leeren Farm-Feldern blühen im Dezember keine Blumen-Grüppchen mehr (rosa, weiß, gelb), die Seerosen im Teich tragen keine Blüten (nur Blätter), und der Pool hat im Dezember keinen rosa Schwimmring, auch bei offenem Wasser an milden Tagen. Rest des Jahres unverändert; die Zufallsfolge läuft weiter, nichts verrutscht.
+- Journey "pool ice" prüft Ring und Seerosenblüten per Pixelfarbe (Sommer da, milder Dezember weg); neuer Helfer `color_share`, `__pool()` liefert `box` und `pond`. --quick ALL PASS. Voller Lauf danach: 133 von 135 grün; "D seesaw two" (bekannt wackelig unter Last) und "catalogue" (las die Münzen, bevor die 100 im HUD standen: "0 -> 40", auch auf dem Stand vor heute) zweimal rot; der Katalog-Test wartet jetzt auf die 100, alleine grün.
+- Signale: keine neuen Spieler-Schritte (17 Tage), keine Stimmen; Orte 16 Dez: Garten 8, Café 6, Arcade 3 (nur Handy). Sentry: keine Fehler.
+- Annahme: Blüten aus im Dezember ist dieselbe Regel wie Hecken-, Rasen- und Waldblumen ("no flowers in the snow"); Sisis Farm-Bäume (Äpfel, kein Schnee) nicht angefasst, als Frage an sie.
+
 ## 17 Dec 2026, 08:50: Briefe nur am Briefkasten des Freundes (live)
 - Sisi: "nur im Briefkasten des Freundes, im eigenen Briefkasten nur Briefe öffnen". Write/Draw/Voucher-Kacheln, Reply und "Write a letter" im Freundebuch raus. "Yes!" auf Gutscheinen bleibt.
 

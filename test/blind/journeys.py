@@ -3190,6 +3190,7 @@ def catalogue(pw, chk, device):
         chk("phone one page, computer two side by side", wide == (device is DESKTOP), str(on().count()))
         if not wide: c.press(on().last.get_by_role("button", name="Next page")); pg.wait_for_timeout(300)
         chk("the curled corner turns the page (computer: next to the cover): Bench is there", on().locator(".shi", has_text="Bench").count() == 1, on().first.inner_text()[:80])
+        wait_text_fn(pg, lambda: coins() == 100, 5000)   # the wallet shows its 100 (under load the HUD read 0 at first: "0 -> 40", 17 Dec)
         n0 = coins()
         c.press(on().locator(".shi", has_text="Bench").locator(".shb"))
         card = pg.locator("#shopM .cconf")

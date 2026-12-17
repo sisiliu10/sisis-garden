@@ -62,8 +62,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   different lengths with a few irregular gaps (12 Dec, caught before Vera saw it).
 
 ## How to find good ideas
-- Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`, or the live page in a fresh
-  browser). On 6 Dec it was an empty blue screen: the first step of the funnel had never been looked at.
+- Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`; 6 Dec it was a blank screen).
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
@@ -78,23 +77,23 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   fountain got Vera's ship in round 1 on 13 Dec by reusing the pool's ice ramp, sheen and glint). A seasonal variant must
   also stop the thing's particles: grep the object's position (`FOUNT.`) for spawns in `13-loop.js`. A winter
   version should also play differently where it can (the frozen pool glides), not only look different.
+  To find what still blooms in December: shoot `SEASON=winter` and crop at 3x; then grep the draw code for petal colours
+  (`petal`, `#f4a7`) and check each spot has a `winterOn()` guard (17 Dec: farm lots, lilies, swim ring). Keep the `rand()`
+  calls running in the skipped branch, or everything drawn after it moves.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - When a place moves (the farm went below the garden, 14 Dec), grep every tip and line that names where things are
   (`by the cottage`, `behind the hedge`): on 15 Dec the first round still sent new players to "the farm by the cottage"
   with an arrow pointing down. `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
-- Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none on 15 Dec).
+- Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-17 Dec).
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
 - Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
   and a revert by 13:05). Before picking, read today's commits; pick work in files she isn't touching today (a side
   place's December fix is a safe pick), and leave "next" items she agreed in her session to her.
-- Players' signals come first (see `docs/CRAZYGAMES.md`). Every session `curl -s` the `play?stats=1` URL (the web-fetch
-  agent hangs unattended): the step where most new players stop is today's best candidate. Numbers and the biggest drop
-  go into "Heute"; if the fetch fails, write "not read". Its `steps` list is what is deployed: on 15 Dec it still lacked
-  `sow`, `harvest`, `deliver` (the repo has them), so the live function is older than `functions/play`.
-  Read `days` (steps), `votes` and `places` (entries per place). The steps start only after the email code (14 Dec: the
-  counter itself works, checked with a new `?u=` id on `test/serve.py` and `window.__fn`): an empty `days` while `places`
-  fill means nobody new got past the sign-in card. Don't re-check the counter; the sign-in steps are Sisi's question.
+- Players' signals first: every session `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read
+  `days` (steps), `votes`, `places`. Its `steps` list is what is deployed (still without sow/harvest/deliver on 17 Dec).
+  An empty `days` while `places` fill means nobody new got past the sign-in card (the counter works, checked 14 Dec):
+  that is Sisi's question, don't re-check it. If the fetch fails, write "not read" in "Heute".
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -133,12 +132,13 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
   that shows up there twice is flaky and needs a cause.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
-- `python3 test/gate_shots.py <dir> [url]` shoots the signed-out sign-in page at 390, 1280, 1460 and 1920 wide (own build via
-  `test/serve.py`, or the live page for "before").
+- `python3 test/gate_shots.py <dir> [url]`: the signed-out sign-in page at four widths.
 - A `toDataURL` copy has `HD` x `HD` image pixels per game pixel: scale it down (NEAREST) for a 1:1 still.
 - Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
   small figure in front of a bush must be tapped before the bush (`forestPointer` order), or players miss it too.
 - Count coins exactly only after `__noGroundCoins()` (a walk picks up lawn coins).
+- "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` in `helpers.py` on a clip from `__garden()`;
+  run both seasons in one journey and compare (17 Dec, "pool ice"). Put the view on the thing with `__poolPut(x,y)`.
 - `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`

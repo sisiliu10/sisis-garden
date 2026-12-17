@@ -312,8 +312,11 @@ Names in older entries below are history.
   stepping stones under the bed end in the grass; small pink and yellow lawn flowers bloom there in December although the
   wild flowers are off. A new player's first screen is mostly nothing. Smallest: start the view so the bed sits in the
   middle and the lawn below shows the next lots (Sisi's farm layout: show before/after). Impact 2, effort 1, needs Sisi.
-- The pool keeps its pink swim ring in December while the water is open (above 0 °C): summer detail in winter. Impact 1,
-  effort 1, no.
+- Farm in December (17 Dec walk): the round farm trees carry red apples and no snow while snow falls and the fence and
+  sign have snow caps (Sisi chose crowns without snow caps from her reference, 14 Dec; `farmTree` forces `win=false`).
+  Fruit only outside December, crowns unchanged? Impact 1, effort 1, needs Sisi (her trees).
+- The empty farm's white and yellow 2 x 2 specks (`farmLandscape`, empty lots) read as crumbs on a big screen; in December
+  the white ones pass as snow, the yellow ones don't. Impact 1, effort 1, needs Sisi (her farm look).
 - The berry sticker in the crate card is smaller than the carrot next to it (same 24 px cell, less filled). Impact 1, effort 1, no.
 - Live `play` function is older than `functions/play` (no sow/harvest/deliver in its step list): goes with the sign-in
   question. Impact 2, effort 1, needs Sisi (deploy).
@@ -387,6 +390,27 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (17. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none** (`days` empty, 17 days now). Votes none, ideas none. Places (web):
+  16 Dec phones garden 8, café 6, arcade 3, forest 1, cottage 1 (no computer); today not counted yet. Biggest drop: still
+  before the game starts (the sign-in card). Sentry: no errors in 7 days. The live `play` still has the old step list.
+- **Shipped:** December without summer blossoms: the empty farm lots no longer have pink, white and yellow flower clumps
+  (the garden's lawn flowers, hedge flowers and forest flowers were already off in December), the lily pads on the pond carry
+  no blossoms, and the pool has no pink swim ring in December even when the water is open (mild day). Summer unchanged.
+- **Found while playing:** the farm trees keep red apples and no snow in December next to snowfall and snow-capped fence
+  and sign (Sisi's trees: on the backlog as a question); the empty farm's yellow 2 x 2 specks; everything else from the
+  10 places (garden, cottage, kitchen, arcade, treehouse, forest, café, terrace, map, wardrobe) loads without errors.
+- **Tests:** "pool ice" checks the ring and the lily blossoms by pixel colour (there in summer, gone on a mild December
+  day); `--quick` ALL PASS ("garden level" passed on the second try, known). Full run after the push: 133 of 135; "D seesaw two"
+  (known flaky under load) and "catalogue" (read the coins before the HUD showed the 100; same on yesterday's build) failed
+  twice; the catalogue journey now waits for the 100 and passes.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth uploading once Sisi's rounds of this week settle (Burgermeister, sowing by swiping, the calmer
+  café, Honey Maze); the portal journeys pass.
+- **Question for Sisi (one):** the farm in December still looks like summer under falling snow (round trees with red
+  apples, no snow on the crowns). (a) In December the trees lose their apples, crowns stay as you chose; (b) as (a), plus a
+  thin snow line on the top of each crown like the garden's hedges; (c) leave the farm as it is.
 
 ### Heute (16. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty, 16 days now). Votes none, ideas none. Places (web):
