@@ -1062,8 +1062,12 @@
       const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
       try { const d = await getDoc('gardens/' + who + '/x/coins'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
     },
-    async save(o) {
-      if (!uid || !o) return false;
+    async save(o) { const d = this.doc(o); if (!d) return false; try { await setDoc('gardens/' + uid + '/x/coins', d); return true; } catch (e) { return false; } },
+    // written only if the server still has the stamp `expect` (save_doc_if): an old tab or a second device can never
+    // write its old coins over newer ones (Sisi, 17 Dec 2026). {ok}, {ok:false, saved} or null (no such function: use save)
+    async saveIf(o, stamp, expect) { const d = this.doc(o); if (!d) return { ok: false, saved: null }; d.saved = stamp; try { return await setIf('gardens/' + uid + '/x/coins', d, expect); } catch (e) { return { ok: false, saved: null, err: 1 }; } },
+    doc(o) {
+      if (!uid || !o) return null;
       const n = v => (Number.isFinite(+v) && +v > 0 ? Math.min(999999, Math.floor(+v)) : 0);
       const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 60), bait: Math.min(99, n(o.bait)),
         day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '' };
@@ -1071,7 +1075,8 @@
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
       if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
       if (o.off && typeof o.off === 'object') Object.keys(o.off).filter(k8).slice(0, 20).forEach(k => { const v = Math.floor(+o.off[k]); if (v > 0) doc.off[k] = Math.min(3, v); });
-      try { await setDoc('gardens/' + uid + '/x/coins', doc); return true; } catch (e) { return false; }
+      if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
+      return doc;
     },
   };
 

@@ -140,7 +140,7 @@ function farmTap(x,y){
   }
   return false;
 }
-const FARM_SIGNS=[[141,220],[142,682]];
+const FARM_SIGNS=[];   /* the two signs (bed by the fountain, house on the farm) are gone (Sisi, 16 Dec 2026: "Das mit den 2 Schildern weg"); the map, walking and swiping still lead between garden and farm */
 /* the two farm signs stand in the garden's depth order, not in the baked ground (Sisi, 14 Dec 2026: the alpaca stood on
    the one by the fountain); their posts block like the mailbox's */
 function farmSignDraw(x,y){
