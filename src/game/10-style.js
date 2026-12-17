@@ -14,7 +14,7 @@ var GSTYLES=[
   {id:'gscot',n:'Fairy Garden',p:1500,
     sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:'none',
     band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
-    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
+    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
@@ -133,7 +133,8 @@ function drawTower(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,blink=M
 function gsCrocus(x,y,n){const C=[['#c9a6e8','#6a3aa0'],['#fffdf7','#c9a6e8'],['#f2d16b','#f2a03a'],['#f4a7b9','#e8506c']][n%4];
   for(let j=0;j<5;j++){const cx=x+[-4,-1,2,5,1][j],cy=y+[0,-2,1,-1,2][j];R(cx,cy,1,3,'#2f7a3a');R(cx-1,cy+1,1,2,'#4f9e43');R(cx-1,cy-3,3,3,C[0]);R(cx,cy-3,1,2,C[1]);R(cx,cy-4,1,1,C[0]);}}
 function gsBunny(x,y,d,win){const f=(a,b,w,h,c)=>R(d>0?x+a:x-a-w+1,y+b,w,h,c);
-  f(-3,-4,7,4,'#cfd6da');f(-2,-5,5,1,'#eef3f2');f(3,-7,3,4,'#cfd6da');f(3,-11,1,4,'#cfd6da');f(5,-11,1,4,'#cfd6da');f(3,-10,1,2,'#eba3bb');f(5,-6,1,1,'#1d1a22');f(6,-5,1,1,'#eba3bb');f(-4,-3,2,2,'#ffffff');f(-3,0,7,1,'#3c8a3a');}
+  ell(x+(d>0?1:-1),y,5,1,'#2f7a3a');f(-4,-5,9,6,'#6f9474');f(2,-8,5,4,'#6f9474');f(2,-12,3,5,'#6f9474');f(4,-12,3,5,'#6f9474');
+  f(-3,-4,7,4,'#cfd6da');f(-2,-5,5,1,'#eef3f2');f(3,-7,3,4,'#cfd6da');f(3,-11,1,4,'#cfd6da');f(5,-11,1,4,'#cfd6da');f(3,-10,1,2,'#eba3bb');f(5,-6,1,1,'#1d1a22');f(6,-5,1,1,'#eba3bb');f(-4,-3,2,2,'#ffffff');f(1,-2,4,2,'#9f9ca2');}
 /* frogs (Sisi, 17 Dec 2026: "frogs"): sit on the lily pads, puff their throats, now and then hop to the next pad */
 function gsFrog(x,y,croak){x=Math.round(x);y=Math.round(y);
   R(x-3,y-1,6,2,'#2f7a3a');R(x-2,y-2,4,1,'#4f9e43');R(x-3,y-3,2,2,'#4f9e43');R(x+1,y-3,2,2,'#4f9e43');R(x-3,y-3,1,1,'#fffdf7');R(x+2,y-3,1,1,'#fffdf7');R(x-2,y-3,1,1,'#1d1a22');R(x+1,y-3,1,1,'#1d1a22');
@@ -174,16 +175,23 @@ function drawFairyHouse(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,gl
   if(!win){disc(c+19,b-3,5,'#2f7a3a');disc(c+18,b-4,4,'#3c8a3a');R(c+16,b-7,3,3,'#f4a7b9');R(c+20,b-6,3,3,'#eba3bb');R(c+17,b-6,1,1,'#fffdf7');}
   else{disc(c+19,b-3,5,'#2f7a3a');R(c+15,b-8,9,2,'#ffffff');}}
 /* ---- the stone birdbath (Fairy Garden), where the fountain stands: a foot, a column, a wide bowl, a small top bowl ---- */
-function drawBirdbath(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn();
-  ell(x,y+2,14,4,'#2f7a3a');
-  for(let k=0;k<14;k++){const a=k/14*Math.PI*2;if(!win)R(Math.round(x+Math.cos(a)*13),Math.round(y+1+Math.sin(a)*4),2,2,k%2?'#c9a6e8':'#f4a7b9');}
-  R(x-7,y-3,14,5,'#9f9ca2');R(x-6,y-3,12,4,'#cfd6da');R(x-3,y-14,6,12,'#9f9ca2');R(x-2,y-14,3,12,'#cfd6da');
-  ell(x,y-16,14,4,'#9f9ca2');ell(x,y-17,13,3,'#cfd6da');ell(x,y-17,10,2,ice?'#eef3f2':'#4796a8');R(x-6,y-18,4,1,ice?'#ffffff':'#a8e0da');
-  R(x-1,y-25,3,8,'#9f9ca2');R(x-1,y-25,2,8,'#cfd6da');ell(x,y-26,6,2,'#9f9ca2');ell(x,y-27,5,1,ice?'#eef3f2':'#4796a8');
-  gsIvy(x-3,y-14,12,2);gsIvy(x+2,y-12,9,5);
-  if(!win){const ph=Math.floor(t/3.2)%4,bx=x+(ph===2?-9:8),by=y-18,bob=(Math.floor(t*4)%6===0)?1:0;   /* a little bluebird hops round the rim and dips its beak */
-    R(bx-2,by-3+bob,4,3,'#4b9bd6');R(bx-1,by-4+bob,2,1,'#7fb2e8');R(bx+(ph===2?-3:2),by-4+bob*2,2,2,'#4b9bd6');R(bx+(ph===2?-4:4),by-3+bob*2,1,1,'#f2a03a');R(bx+(ph===2?-2:2),by-4+bob*2,1,1,'#1d1a22');R(bx-1,by-1+bob,2,1,'#f4a7b9');R(bx+(ph===2?2:-3),by-3+bob,1,2,'#2f7590');}
-  R(x-1,y-31,3,4,'#cfd6da');R(x,y-32,1,1,'#eef3f2');if(win){ell(x,y-18,13,1,'#ffffff');R(x-1,y-32,3,1,'#ffffff');}}
+/* the Fairy Garden's drawing rules (style sheet, 17 Dec 2026): a 1 px outline in a darker colour of the object's own ramp
+   (never black), light from the top left (a highlight on the left and top edges), shade on the right and below,
+   a dark-green ground shadow; small things keep two colours and the outline */
+const FG_STONE={o:'#6f9474',sh:'#9f9ca2',b:'#cfd6da',hi:'#eef3f2'};
+function drawBirdbath(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn(),S=FG_STONE,wat=ice?'#eef3f2':'#4796a8';
+  ell(x+2,y+2,13,3,'#2f7a3a');
+  R(x-8,y-4,16,7,S.o);R(x-7,y-3,14,5,S.b);R(x-7,y-3,14,1,S.hi);R(x+2,y-2,5,4,S.sh);
+  R(x-4,y-15,8,12,S.o);R(x-3,y-15,6,12,S.b);R(x-3,y-15,1,12,S.hi);R(x+1,y-15,2,12,S.sh);
+  ell(x,y-16,15,5,S.o);ell(x,y-16,14,4,S.sh);ell(x-1,y-17,13,3,S.b);ell(x,y-17,10,2,wat);R(x-7,y-18,4,1,ice?'#ffffff':'#a8e0da');R(x-13,y-17,2,1,S.hi);
+  R(x-2,y-25,5,9,S.o);R(x-1,y-25,3,9,S.b);R(x-1,y-25,1,9,S.hi);
+  ell(x,y-26,7,3,S.o);ell(x,y-26,6,2,S.b);ell(x,y-27,4,1,wat);R(x-5,y-27,2,1,S.hi);
+  R(x-2,y-33,5,6,S.o);R(x-1,y-32,3,4,S.b);R(x-1,y-32,1,4,S.hi);
+  gsIvy(x-3,y-14,11,2);
+  if(!win){const ph=Math.floor(t/3.2)%4,L=ph===2,bx=x+(L?-9:8),by=y-18,bob=(Math.floor(t*4)%6===0)?1:0,d=L?-1:1;   /* a little bluebird hops round the rim and dips its beak */
+    const px=(a,b,w,h,c)=>R(d>0?bx+a:bx-a-w+1,by+b+bob,w,h,c);
+    px(-3,-4,6,4,'#2f7590');px(-2,-3,4,2,'#4b9bd6');px(-2,-4,3,1,'#7fb2e8');px(1,-6,4,3,'#2f7590');px(2,-5,2,1,'#4b9bd6');px(3,-5,1,1,'#1d1a22');px(5,-5,1,1,'#f2a03a');px(-1,-1,3,1,'#f4a7b9');px(-4,-3,1,2,'#2f7590');}
+  if(win){ell(x,y-18,13,1,'#ffffff');R(x-1,y-33,3,1,'#ffffff');}}
 function drawStyleHouse(k,t){if(k==='mushroom')drawMushroom(t);else if(k==='fairy')drawFairyHouse(t);else if(k==='tower')drawTower(t);else drawCottage(t);}
 
 /* ---- backdrops behind the garden, instead of the hills ---- */
@@ -199,9 +207,9 @@ function gsBack(k,hz,W0,win){
     const st=rng(5);for(let i=0;i<W0/14;i++){const x=Math.floor(st()*W0),y=hz-96+Math.floor(st()*56);R(x,y,1,1,i%5?'#c9a6e8':'#fffdf7');}   /* first stars */
     const TC=[['#1f5a2e','#2f7a3a',0],['#1f5a2e','#2f7a3a',0],['#1f5a2e','#2f7a3a','#c9a6e8'],['#1f5a2e','#3c8a3a','#f4a7b9'],['#1f5a2e','#2f7a3a',0],['#1f5a2e','#3c8a3a','#fffdf7']];   /* green crowns; some in blossom (pink, white, lilac) */
     for(const [dy,step,rr] of [[-20,14,13],[-6,11,11]]){
-      for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%9,r0=rr+(h%5);const y=hz+dy-h,q=dy<-10?[0,0,0,4,0,2][(x*7>>>0)%6]:((x*13+5)>>>0)%6,[cA,cB,fl]=TC[q];
+      for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%9,r0=rr+(h%5);const n=Math.round((x+8)/step),y=hz+dy-h,q=dy<-10?0:(n%6===2?3:n%6===5?5:n%12===8?2:0),[cA,cB,fl]=TC[q];   /* every few front crowns one in blossom, in turn */
         disc(x,y,r0,dy<-10&&q===0?'#10241a':cA);disc(x-1,y-1,r0-1,cB);
-        if(fl&&!win){const br=rng(x*7+dy);for(let k=0;k<r0;k++){const px=x-r0+3+Math.floor(br()*(2*r0-6)),py=y-r0+3+Math.floor(br()*(2*r0-5));if(Math.hypot(px-x,py-y)>r0-3)continue;R(px,py,2,2,fl);R(px,py,1,1,'#fffdf7');}}
+        if(fl&&!win){for(let k=0;k<7;k++){const a=Math.PI*(1.05+k*.13),d=r0-3-(k%2)*3,px=Math.round(x-1+Math.cos(a)*d),py=Math.round(y-1+Math.sin(a)*d*.8);R(px,py,2,2,fl);R(px,py,1,1,'#fffdf7');}}   /* blossoms on the lit upper left of the crown */
         if(win)snowCap(x,y,r0);}
       R(0,hz+dy+6,W0,24,dy<-10?'#10241a':'#1f5a2e');}
     /* string lights swagging from crown to crown at different heights, no posts */
@@ -238,8 +246,8 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     /* light falls on the grass: stepped pools under the lanterns, the fire and the lit door (palette steps, no glow) */
     const pool=(cx,cy,rx)=>{const [x,y]=at(cx,cy);ell(x,y,rx,Math.round(rx*.42),'#4f9e43');ell(x,y,Math.round(rx*.66),Math.round(rx*.28),'#6f9f4a');ell(x,y,Math.round(rx*.36),Math.round(rx*.16),'#82b05a');};
     [[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));   /* only the fire lights the grass (Sisi: no mini lanterns) */
-    if(!win)[[30,178],[106,178],[96,274],[146,276],[18,402],[60,404],[176,404],[222,402],[150,236],[30,330],[200,350]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
-    [[62,306,1],[186,330,-1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
+    if(!win)[[30,178],[106,178],[98,272],[144,274],[64,404],[176,404]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
+    [[62,306,1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
   else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
     for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
       if(r()<.82){const c=r()<.5?'#4a7a32':'#5c9a3c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
@@ -308,7 +316,7 @@ function gsStoneEdge(P,win){const x0=P.x0,x1=P.x1,y0=P.y0,y1=P.y1,cx=(x0+x1)/2,c
   /* stones of different sizes round the edge, not evenly spaced */
   const r=rng(61),L=[];for(let a=0;a<Math.PI*2;){const ca=Math.cos(a),sa=Math.sin(a),k=Math.pow(Math.pow(Math.abs(ca),3)+Math.pow(Math.abs(sa),3),-1/3);
     L.push([cx+ca*(rx+1)*k,cy+sa*(ry+1)*k,2+Math.floor(r()*3)]);a+=.28+r()*.22;}
-  L.sort((p,q)=>p[1]-q[1]).forEach(([x,y,sz],n)=>{x=Math.round(x);y=Math.round(y);ell(x,y+1,sz,Math.max(1,sz-1),'#6f9474');ell(x,y,sz,Math.max(1,sz-1),'#9f9ca2');R(x-sz+1,y-sz+1,sz,1,'#cfd6da');if(n%3===0)R(x,y-sz+1,2,1,'#4f9e43');if(win)R(x-sz+1,y-sz,sz*2-2,1,'#ffffff');});
+  L.sort((p,q)=>p[1]-q[1]).forEach(([x,y,sz],n)=>{x=Math.round(x);y=Math.round(y);ell(x,y+1,sz,Math.max(1,sz-1),'#6f9474');ell(x,y,sz,Math.max(1,sz-1),'#9f9ca2');R(x-sz+1,y-sz+1,sz,1,'#cfd6da');R(x-sz,y-sz+2,1,Math.max(1,sz-2),'#cfd6da');R(x-sz+2,y-sz+1,1,1,'#eef3f2');R(x+1,y+Math.max(0,sz-2),sz-1,1,'#6f9474');if(n%3===0)R(x,y-sz+1,2,1,'#4f9e43');if(win)R(x-sz+1,y-sz,sz*2-2,1,'#ffffff');});
   if(!win)for(const [rx0,ry0] of [[x0+3,y0+6],[x1-6,y1-5]])for(let k=0;k<4;k++){R(rx0+k*2,ry0-6-(k%2)*2,1,8,'#4f9e43');R(rx0+k*2,ry0-8-(k%2)*2,1,3,'#8a5a36');}}
 
 /* ---- the card: styles as stickers (a little picture of the garden in that style) ---- */
