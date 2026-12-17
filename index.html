@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1231],["03-kitchen.js",1937],["03-arcroom.js",2127],["03-treehouse.js",2531],["03-forest.js",2671],["03-cafe.js",3401],["03-cafe-art.js",4868],["03-cafe-yard.js",5362],["03-focus.js",5649],["04-quiz.js",5919],["04-games.js",6568],["04-party.js",6769],["04-hang.js",6893],["04-slf.js",7003],["04-draw.js",7104],["05-live.js",7307],["06-ui.js",7412],["07-world.js",7681],["07-worldmap.js",8059],["07-thought.js",8284],["07-thought2.js",8803],["07-voyage.js",9152],["07-group.js",9198],["08-garden.js",9373],["08-friendbook.js",10025],["08-ideas.js",10302],["09-cuelume.js",10391],["09-sound.js",12443],["10-play.js",12721],["10-fish.js",13246],["10-dogsheet.js",13661],["10-shiba.js",13663],["10-coins.js",13722],["10-paths.js",14623],["10-potion.js",14716],["10-car.js",14988],["10-toys.js",15128],["10-zoo.js",15307],["10-whimsy.js",15733],["10-veg.js",16082],["10-gift.js",17005],["10-hearts.js",17067],["10-letter.js",17133],["10-travel.js",17328],["10-flora.js",17475],["10-lawn.js",17627],["10-alpaca.js",17775],["03-barn.js",18150],["10-folk.js",18364],["10-town.js",18405],["10-serve.js",18515],["10-burger.js",18800],["10-house.js",20296],["10-style.js",20612],["10-cave.js",20965],["10-arcade.js",21163],["10-crush.js",21384],["10-twofold.js",21588],["10-claw.js",21904],["10-booth.js",22089],["10-coop.js",22236],["10-egg.js",22677],["10-hive.js",22789],["11-sfx.js",22971],["12-compost-chat.js",23260],["12-safety.js",23422],["12-pinboard.js",23516],["12-records.js",23595],["12-polish.js",23639],["12-likes.js",23854],["12-levels.js",23977],["12-juice.js",24101],["12-portal.js",24296],["12-first.js",24385],["13-loop.js",24504]],"gl":3,"b":27815};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1231],["03-kitchen.js",1937],["03-arcroom.js",2127],["03-treehouse.js",2531],["03-forest.js",2671],["03-cafe.js",3401],["03-cafe-art.js",4868],["03-cafe-yard.js",5362],["03-focus.js",5649],["04-quiz.js",5919],["04-games.js",6568],["04-party.js",6769],["04-hang.js",6893],["04-slf.js",7003],["04-draw.js",7104],["05-live.js",7307],["06-ui.js",7412],["07-world.js",7681],["07-worldmap.js",8059],["07-thought.js",8284],["07-thought2.js",8803],["07-voyage.js",9152],["07-group.js",9198],["08-garden.js",9373],["08-friendbook.js",10025],["08-ideas.js",10302],["09-cuelume.js",10391],["09-sound.js",12443],["10-play.js",12721],["10-fish.js",13246],["10-dogsheet.js",13661],["10-shiba.js",13663],["10-coins.js",13722],["10-paths.js",14623],["10-potion.js",14716],["10-car.js",14988],["10-toys.js",15128],["10-zoo.js",15307],["10-whimsy.js",15733],["10-veg.js",16082],["10-gift.js",17006],["10-hearts.js",17068],["10-letter.js",17134],["10-travel.js",17329],["10-flora.js",17476],["10-lawn.js",17628],["10-alpaca.js",17776],["03-barn.js",18151],["10-folk.js",18365],["10-town.js",18406],["10-serve.js",18516],["10-burger.js",18801],["10-house.js",20297],["10-style.js",20613],["10-cave.js",20980],["10-arcade.js",21178],["10-crush.js",21399],["10-twofold.js",21603],["10-claw.js",21919],["10-booth.js",22104],["10-coop.js",22251],["10-egg.js",22692],["10-hive.js",22804],["11-sfx.js",22986],["12-compost-chat.js",23275],["12-safety.js",23437],["12-pinboard.js",23531],["12-records.js",23610],["12-polish.js",23654],["12-likes.js",23869],["12-levels.js",23992],["12-juice.js",24116],["12-portal.js",24311],["12-first.js",24400],["13-loop.js",24519]],"gl":3,"b":27830};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797528024',
+      release: 'garden@1797528221',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797528024'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797528221'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -19124,6 +19124,7 @@ function farmLandscape(win){
   // Plant an old apple tree beside the harvest stand.
   T(34,638,18,false,{fruit:6});
   farmTreesDraw(ft);
+  if(gsty().ground==='crocus'){if(!win)[[30,716,0],[204,722,1],[40,926,2],[200,926,3],[150,640,1]].forEach(([a,b,n])=>gsCrocus(a,b,n));[[104,694],[136,694]].forEach(([a,b])=>gsLantern(a,b));gsBunny(196,860,-1,win);}   /* Fairy Garden: a little of its life on the farm too */
   if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
@@ -23369,12 +23370,12 @@ var GSTYLES=[
   {id:'',n:'Classic',p:0},
   /* Fairy Cottage (Sisi, 17 Dec 2026: "Cottagecore / fairy sollte 1 sein"; the id stays gscot; after her photos her photos "Fairy Garden Vibes": blue hour, golden-lit trees, string lights, lanterns
      along the path, peonies, a white cottage with a sage door, a white picket fence, a stone birdbath, crocuses and a bunny) */
-  {id:'gscot',n:'Fairy Cottage',p:1500,
-    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:['#7a90c2','#8fa0d6'],
+  {id:'gscot',n:'Fairy Garden',p:1500,
+    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:['#8fa0d6','#c9a6e8'],
     band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
-    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
+    lawn:['#4f9e43','#3c8a3a','#5c9a3c'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
-    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'wood',bed:'picket',music:'fairy'},
+    pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'wood',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
     sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
@@ -23487,10 +23488,19 @@ function drawTower(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,blink=M
   R(sx+3,sy+38,1,6,'#1d1a22');
   R(c-8,b-63,10,7,'#1d1a22');R(c-7,b-62,8,6,'#9f9ca2');R(c-7,b-62,8,1,'#cfd6da');R(c-6,b-57,1,2,'#1d1a22');R(c,b-57,1,2,'#1d1a22');
   if(win){R(c-14,b-57,26,1,'#ffffff');R(c-7,b-63,8,1,'#ffffff');}}
+/* little things with character for the Fairy Garden */
+function gsCrocus(x,y,n){const C=[['#c9a6e8','#6a3aa0'],['#fffdf7','#c9a6e8'],['#f2d16b','#f2a03a'],['#f4a7b9','#e8506c']][n%4];
+  for(let j=0;j<5;j++){const cx=x+[-4,-1,2,5,1][j],cy=y+[0,-2,1,-1,2][j];R(cx,cy,1,3,'#2f7a3a');R(cx-1,cy+1,1,2,'#4f9e43');R(cx-1,cy-3,3,3,C[0]);R(cx,cy-3,1,2,C[1]);R(cx,cy-4,1,1,C[0]);}}
+function gsLantern(x,y){R(x-1,y-1,3,1,'#2a2430');R(x,y-9,1,9,'#2a2430');R(x-2,y-14,5,5,'#2a2430');R(x-1,y-13,3,3,'#ffd23f');R(x,y-13,1,1,'#fffdf7');R(x-2,y-15,5,1,'#4a3830');R(x-1,y-16,3,1,'#4a3830');}
+function gsBunny(x,y,d,win){const f=(a,b,w,h,c)=>R(d>0?x+a:x-a-w+1,y+b,w,h,c);
+  f(-3,-4,7,4,'#cfd6da');f(-2,-5,5,1,'#eef3f2');f(3,-7,3,4,'#cfd6da');f(3,-11,1,4,'#cfd6da');f(5,-11,1,4,'#cfd6da');f(3,-10,1,2,'#eba3bb');f(5,-6,1,1,'#1d1a22');f(6,-5,1,1,'#eba3bb');f(-4,-3,2,2,'#ffffff');f(-3,0,7,1,'#3c8a3a');}
 /* frogs (Sisi, 17 Dec 2026: "frogs"): sit on the lily pads, puff their throats, now and then hop to the next pad */
 function gsFrog(x,y,croak){x=Math.round(x);y=Math.round(y);
   R(x-3,y-1,6,2,'#2f7a3a');R(x-2,y-2,4,1,'#4f9e43');R(x-3,y-3,2,2,'#4f9e43');R(x+1,y-3,2,2,'#4f9e43');R(x-3,y-3,1,1,'#fffdf7');R(x+2,y-3,1,1,'#fffdf7');R(x-2,y-3,1,1,'#1d1a22');R(x+1,y-3,1,1,'#1d1a22');
   R(x-4,y,2,1,'#2f7a3a');R(x+2,y,2,1,'#2f7a3a');if(croak)R(x-1,y,3,2,'#b8e0a8');}
+/* fireflies over the Fairy Garden: single warm pixels drifting and blinking (pixels, no glow) */
+function gsLife(t){if(!gsty().frogs||winterOn()||scene!=='garden')return;
+  for(let i=0;i<14;i++){const bx=(i*53)%220+10,by=170+(i*37)%240,x=bx+Math.sin(t*.4+i)*12,y=by+Math.sin(t*.3+i*1.7)*8;if((Math.floor(t*2+i*.7))%4===0)continue;R(Math.round(x),Math.round(y),1,1,i%3?'#ffd23f':'#fffdf7');}}
 function gsFrogs(pads,t,seed){if(!gsty().frogs||winterOn())return;   /* frogs sleep through December */
   for(let f=0;f<2;f++){const T=t/5+f*.5+seed,k=Math.floor(T),u=T-k,a=pads[(k+f*2)%pads.length],b=pads[(k+1+f*2)%pads.length];
     if(u<.88)gsFrog(a[0],a[1]-1,(t*1.3+f)%3<.4);
@@ -23531,6 +23541,8 @@ function drawBirdbath(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn();
   ell(x,y-16,14,4,'#9f9ca2');ell(x,y-17,13,3,'#cfd6da');ell(x,y-17,10,2,ice?'#eef3f2':'#4796a8');R(x-6,y-18,4,1,ice?'#ffffff':'#a8e0da');
   R(x-1,y-25,3,8,'#9f9ca2');R(x-1,y-25,2,8,'#cfd6da');ell(x,y-26,6,2,'#9f9ca2');ell(x,y-27,5,1,ice?'#eef3f2':'#4796a8');
   gsIvy(x-3,y-14,12,2);gsIvy(x+2,y-12,9,5);
+  if(!win){const ph=Math.floor(t/3.2)%4,bx=x+(ph===2?-9:8),by=y-18,bob=(Math.floor(t*4)%6===0)?1:0;   /* a little bluebird hops round the rim and dips its beak */
+    R(bx-2,by-3+bob,4,3,'#4b9bd6');R(bx-1,by-4+bob,2,1,'#7fb2e8');R(bx+(ph===2?-3:2),by-4+bob*2,2,2,'#4b9bd6');R(bx+(ph===2?-4:4),by-3+bob*2,1,1,'#f2a03a');R(bx+(ph===2?-2:2),by-4+bob*2,1,1,'#1d1a22');R(bx-1,by-1+bob,2,1,'#f4a7b9');R(bx+(ph===2?2:-3),by-3+bob,1,2,'#2f7590');}
   R(x-1,y-31,3,4,'#cfd6da');R(x,y-32,1,1,'#eef3f2');if(win){ell(x,y-18,13,1,'#ffffff');R(x-1,y-32,3,1,'#ffffff');}}
 function drawStyleHouse(k,t){if(k==='mushroom')drawMushroom(t);else if(k==='fairy')drawFairyHouse(t);else if(k==='tower')drawTower(t);else drawCottage(t);}
 
@@ -23544,11 +23556,14 @@ function gsBack(k,hz,W0,win){
 }
   else if(k==='fairy'){   /* blue hour: big dark crowns, their undersides lit gold by the garden lights, string lights sagging between them, a moon */
     const mx=Math.floor(W0*.78),my=hz-62;disc(mx,my,6,'#f6ead2');disc(mx+3,my-2,5,'#1f3fa8');R(mx-5,my-1,1,2,'#fffdf7');
-    for(const [dy,cA,cB,step,rr] of [[-20,'#10241a','#1f5a2e',14,13],[-6,'#1f5a2e','#2f7a3a',11,11]]){
-      for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%9,r0=rr+(h%5);const y=hz+dy-h;
-        disc(x,y,r0,cA);disc(x-1,y-1,r0-1,cB);
+    const st=rng(5);for(let i=0;i<W0/14;i++){const x=Math.floor(st()*W0),y=hz-96+Math.floor(st()*56);R(x,y,1,1,i%5?'#c9a6e8':'#fffdf7');}   /* first stars */
+    const TC=[['#1f5a2e','#2f7a3a',0],['#1f5a2e','#2f7a3a',0],['#1f5a2e','#2f7a3a','#c9a6e8'],['#1f5a2e','#3c8a3a','#f4a7b9'],['#1f5a2e','#2f7a3a',0],['#1f5a2e','#3c8a3a','#fffdf7']];   /* green crowns; some in blossom (pink, white, lilac) */
+    for(const [dy,step,rr] of [[-20,14,13],[-6,11,11]]){
+      for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%9,r0=rr+(h%5);const y=hz+dy-h,q=dy<-10?[0,0,0,4,0,2][(x*7>>>0)%6]:((x*13+5)>>>0)%6,[cA,cB,fl]=TC[q];
+        disc(x,y,r0,dy<-10&&q===0?'#10241a':cA);disc(x-1,y-1,r0-1,cB);
+        if(fl&&!win){const br=rng(x*7+dy);for(let k=0;k<r0;k++){const px=x-r0+3+Math.floor(br()*(2*r0-6)),py=y-r0+3+Math.floor(br()*(2*r0-5));if(Math.hypot(px-x,py-y)>r0-3)continue;R(px,py,2,2,fl);R(px,py,1,1,'#fffdf7');}}
         if(win)snowCap(x,y,r0);}
-      R(0,hz+dy+6,W0,24,cA);}
+      R(0,hz+dy+6,W0,24,dy<-10?'#10241a':'#1f5a2e');}
     for(let x=6;x<W0;x+=46){R(x,hz-2,3,22,'#3b2a22');R(x,hz-2,1,22,'#cf7652');}
     for(let x0=7;x0+46<W0+46;x0+=46){for(let x=x0;x<x0+46;x++){const u=(x-x0)/46,y=hz-4+Math.round(Math.sin(u*Math.PI)*7);R(x,y,1,1,'#1d1a22');
         if((x-x0)%6===3){R(x,y+1,2,2,'#ffd23f');R(x,y+1,1,1,'#fffdf7');}}}}
@@ -23576,12 +23591,12 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
       if(t<.45){ell(x,y,3+Math.floor(r()*3),1+Math.floor(r()*2),'#5c9a3c');R(x-1,y-1,2,1,'#79a852');}   /* a moss cushion */
       else if(t<.8){const c=r()<.5?'#84bc52':'#79a852';R(x,y,2,2,c);R(x+2,y+1,2,2,c);R(x+1,y+2,2,2,c);R(x+1,y+1,1,1,'#4f9e43');}   /* clover */
 }}
-  else if(k==='crocus'){const r=rng(83);   /* a dusk lawn with clumps of crocuses, a few garden lanterns and a bunny */
-    for(let i=0;i<W0*(H0-gt)/520;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6)),q=r();
-      if(q<.7){const c=r()<.5?'#2f7a3a':'#4f9e43';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
-      else if(q<.93){if(win){R(x,y,2,1,'#ffffff');continue;}for(let j=0;j<4;j++){const cx=x+j*3-4+(j%2),cy=y+(j%2)*2;R(cx,cy,1,3,'#4f9e43');R(cx-1,cy-3,3,3,j%3?'#c9a6e8':'#6a3aa0');R(cx,cy-3,1,2,j%3?'#6a3aa0':'#c9a6e8');R(cx,cy-4,1,1,'#fffdf7');}}
-      else if(q<.97){R(x,y-7,1,8,'#1d1a22');R(x-1,y-11,3,4,'#1d1a22');R(x,y-10,1,2,'#ffd23f');R(x-1,y-12,3,1,'#4a3830');}
-      else{R(x,y-3,5,3,'#9f9ca2');R(x+1,y-4,3,1,'#cfd6da');R(x+4,y-5,2,3,'#9f9ca2');R(x+4,y-8,1,3,'#9f9ca2');R(x+5,y-7,1,2,'#eba3bb');R(x+5,y-4,1,1,'#1d1a22');R(x-1,y-3,1,1,'#fffdf7');}}}
+  else if(k==='crocus'){const r=rng(83);   /* a calm lawn; crocuses, lanterns and bunnies only where they mean something (Sisi: "simple") */
+    for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6)),c=r()<.5?'#3c8a3a':'#5f9a50';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    const at=(cx,cy)=>[OX+cx,OY+cy];
+    if(!win)[[30,178],[106,178],[96,274],[146,276],[18,402],[60,404],[176,404],[222,402],[150,236],[30,330],[200,350]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
+    [[46,184],[74,184],[95,408],[145,408],[40,236]].forEach(([a,b])=>gsLantern(...at(a,b)));
+    [[62,306,1],[186,330,-1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
   else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
     for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
       if(r()<.82){const c=r()<.5?'#4a7a32':'#5c9a3c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
@@ -27464,7 +27479,7 @@ function render(t){
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8a5a36':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}
   if(av.target&&!av.target.plant){const tx=Math.round(av.target.x),ty=Math.round(av.target.y);R(tx-2,ty,1,1,'#ffffff');R(tx+2,ty,1,1,'#ffffff');R(tx,ty-1,1,1,'#ffffff');R(tx,ty+1,1,1,'#ffffff');}
   const list=projects().map(p=>({y:posOf(p)[1],d:()=>withBounce(p,posOf(p)[1],()=>drawPlant(p,t))})).concat(skills().map(b=>({y:posOf(b)[1]+BED_H/2-2,d:()=>withBounce(b,posOf(b)[1]+BED_H/2,()=>drawBed(b,t))})));
-  drawPool(t);drawPond(t);drawVegSoil(t);drawLawn();drawGroundCoins(t);
+  drawPool(t);drawPond(t);gsLife(t);drawVegSoil(t);drawLawn();drawGroundCoins(t);
   decoItems(t).forEach(o=>list.push(o));
   lvItems(t).forEach(o=>list.push(o));   /* level rewards (12-levels.js) */
   toyItems(t,skyState().night>.3).forEach(o=>list.push(o));
@@ -27810,7 +27825,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797528024"></script>
+<script src="config.js?v=1797528221"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27978,7 +27993,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '17.12. 18:20';
+  const BUILD = '17.12. 18:23';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28993,7 +29008,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 18:20';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 18:23';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

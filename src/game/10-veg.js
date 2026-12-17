@@ -296,6 +296,7 @@ function farmLandscape(win){
   // Plant an old apple tree beside the harvest stand.
   T(34,638,18,false,{fruit:6});
   farmTreesDraw(ft);
+  if(gsty().ground==='crocus'){if(!win)[[30,716,0],[204,722,1],[40,926,2],[200,926,3],[150,640,1]].forEach(([a,b,n])=>gsCrocus(a,b,n));[[104,694],[136,694]].forEach(([a,b])=>gsLantern(a,b));gsBunny(196,860,-1,win);}   /* Fairy Garden: a little of its life on the farm too */
   if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
     ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
   }
