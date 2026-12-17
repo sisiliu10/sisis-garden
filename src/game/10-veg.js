@@ -140,7 +140,7 @@ function farmTap(x,y){
   }
   return false;
 }
-const FARM_SIGNS=[[141,220],[142,682]];
+const FARM_SIGNS=[];   /* the two signs (bed by the fountain, house on the farm) are gone (Sisi, 16 Dec 2026: "Das mit den 2 Schildern weg"); the map, walking and swiping still lead between garden and farm */
 /* the two farm signs stand in the garden's depth order, not in the baked ground (Sisi, 14 Dec 2026: the alpaca stood on
    the one by the fountain); their posts block like the mailbox's */
 function farmSignDraw(x,y){
@@ -221,7 +221,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(r>4)R(x-Math.round(r*.6),y-r+1,Math.max(2,Math.round(r*.4)),1,'#b8e0a8');
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
-const FARM_TREES='none';   /* round (old crowns), fir, none */
+const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;
@@ -242,10 +242,8 @@ function farmLandscape(win){
       R(x+Math.floor(rand()*(w-2)),y+Math.floor(rand()*h),2,1,rand()<.5?'#caa476':'#d9c4a3');
     }
   }
-  farmTrail(111,602,18,99);
   for(const [x,y] of [[119,589],[121,596]]){ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');}   /* stepping stones from the pond's bank down to the farm path */
-  farmTrail(40,685,BARN_ON?158:89,14);   /* without the barn the right arm stops at the main path */
-  if(BARN_ON)farmTrail(173,680,14,10);
+  /* the farm paths are cells now (10-paths.js, PTH_DEFAULT) */
 
   /* no seam under the pond (Sisi, 14 Dec 2026: "still a cut here"): the farm's tufts and daisies thin out upwards into the
      garden instead of starting on a line, and a few crowns lead in along both edges (own random, so the rest stays put) */
@@ -335,6 +333,7 @@ function farmGarden(t,nb){
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
   const C=VG_STYLE,plots=vgHere().p,nb=vgBeds();
+  if(vgSel.length&&!vgM.classList.contains('show')&&!(travelTouch&&travelTouch.sel))vgSel=[];   /* the card closed (×, a tap beside): let go */
   VBEDS.forEach(({x0:x,y0:y},k)=>{
     const rand=rng(770+k);
     if(k>=nb){
@@ -372,6 +371,7 @@ function drawVegSoil(t){
         R(cx-5,cy+4,11,1,C.earth);R(cx-4,cy+5,9,1,C.glint);   /* a raked row waiting for a seed, not a dark hole */
       }
     }
+    for(let j=0;j<6;j++)if(vgSel.includes(k*6+j))vgSelMark(k*6+j,t);
     for(let a=3;a<VBW-3;a+=8){
       if(rand()<.5)R(x+a,y+VBH+1,2,1,'#84bc52');
       if(rand()<.4)R(x+a,y-1,3,2,C.earth);
@@ -380,6 +380,29 @@ function drawVegSoil(t){
   farmGarden(t,nb);
 }
 
+/* Chosen plots (Sisi, 16 Dec 2026: "unklar, was man ausgewählt hat"): a tap or a swipe across empty plots marks them with
+   four bright corners that breathe in and out, until you sow or close the seed card. */
+let vgSel=[];
+function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))>0?0:1,h=12-b,L=5,ink='#2a2430',hi='#ffd23f';
+  for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x0=cx+sx*h,y0=cy+sy*h;
+    const hx=sx<0?x0:x0-L+1,vy=sy<0?y0:y0-L+1;
+    R(hx-1,(sy<0?y0:y0-1)-1,L+2,4,ink);R((sx<0?x0:x0-1)-1,vy-1,4,L+2,ink);
+    R(hx,sy<0?y0:y0-1,L,2,hi);R(sx<0?x0:x0-1,vy,2,L,hi);}
+  R(cx-5,cy+4,11,1,'#fffdf7');}
+const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
+function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzz('tap');return true;}
+/* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
+function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
+  /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
+  const rws=[...new Set(vgSel.map(i=>Math.floor(vgBedOf(i)/2)))].sort((a,b)=>a-b),rows=rws.length||1,two=nb>1;
+  const c=document.createElement('canvas');c.width=two?2*BW+GAP:BW;c.height=rows*BH+(rows-1)*GAP;c.className='vgmapc';
+  const x=c.getContext('2d'),m=vgMine();const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
+  for(let k=0;k<nb;k++){const ri=rws.indexOf(Math.floor(k/2));if(ri<0)continue;const bx=(k%2)*(BW+GAP),by=ri*(BH+GAP);r(bx,by,BW,BH,C.deep);r(bx+1,by+1,BW-2,BH-2,C.earth);
+    for(let j=0;j<6;j++){const i=k*6+j,px=bx+2+(j%3)*(P+G),py=by+2+Math.floor(j/3)*(P+G),sel=vgSel.includes(i);
+      if(sel){r(px,py,P,P,'#2a2430');r(px+1,py+1,P-2,P-2,'#ffd23f');}
+      else if(m.p[i]){r(px,py,P,P,C.soil);r(px+2,py+2,P-4,P-4,'#4f9e43');}
+      else r(px,py,P,P,C.soil);}}
+  c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';c.setAttribute('aria-label',vgSel.length+(vgSel.length===1?' plot':' plots')+' chosen');return c;}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 /* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
@@ -561,7 +584,7 @@ function vegTap(x,y){
   if(q&&vgProg(q)>=1){vgHarvest(i);if(!av.target){av.dir=cx<av.x?-1:1;}return true;}   // ripe: picked the moment you tap it (13 Dec 2026), so you can sweep a bed tap tap tap
   const bed=VBEDS[vgBedOf(i)],front=i%6>=3;
   // Interact now, with the walk serving as feedback only.
-  if(!q)openVegSeeds(i);else openVegPlot(i);
+  if(!q){vgSel=[];vgSelAdd(i);openVegSeeds(vgSel);}else openVegPlot(i);
   if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});
   return true;}
 /* pulling a crop out (Sisi, 14 Dec 2026: "the figure should hang on the vegetable and pull it out, cute and funny"; 15 Dec
@@ -761,13 +784,15 @@ function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b
 const vgM=document.createElement('div');vgM.className='modal';vgM.id='vegM';
 vgM.innerHTML='<div class="panel ipanel vegp"><div class="askt" id="vegT"></div><div class="vegl" id="vegL"></div><p class="vegn" id="vegN"></p><button class="gclose" id="vegX" type="button">Close</button></div>';
 document.body.appendChild(vgM);
-const vgClose=()=>vgM.classList.remove('show');
+const vgClose=()=>{vgM.classList.remove('show');vgSel=[];};
 vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e.target===vgM)vgClose();});
-/* one tap on a seed sows the one plot you tapped (Sisi, 14 Dec 2026: no switch, no seed over your head, no "x5" tag; only one plot) */
-function openVegSeeds(i){
-  const box=vgM.querySelector('#vegL'),coins=wallet().n;vgM.querySelector('#vegT').textContent='Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
-  const cnt=1;
+/* one tap on a seed sows the plots you chose: one by a tap, several by a swipe across them (Sisi, 16 Dec 2026; before,
+   14 Dec 2026, only ever one plot). The chosen plots stay marked in the garden and on the little map in the card. */
+function openVegSeeds(sel){
+  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;vgSel=plots.slice();
+  const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
+    {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}
@@ -778,7 +803,7 @@ function openVegSeeds(i){
       const win=document.createElement('span');win.className='vgwin';win.append(vegSticker(v.k));
       const lk=document.createElement('i');lk.className='vglock';
       b.append(win,pgEl('b','vgnm',v.n),pgEl('span','vgmeta','Level '+v.lv),lk);b.setAttribute('aria-label',v.n+', opens at garden level '+v.lv);box.appendChild(b);return;}
-    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed;b.dataset.k=v.k;
+    const b=document.createElement('button');b.type='button';b.className='vegs';const free=cnt===1&&(frFreeSeed(v.k)||lwSeedFree());b.disabled=!free&&coins<v.seed*cnt;b.dataset.k=v.k;
     const cost=free?0:v.seed*cnt;
     b.setAttribute('aria-label',v.n+', '+(free?'free':cost+' coins'+(cnt>1?' for '+cnt+' plots':''))+', grows in '+vgTime(v.ms));
     b.style.setProperty('--pk',mix(pkCol(v.k),'#fffdf7',.55));
@@ -787,9 +812,9 @@ function openVegSeeds(i){
     const pr=document.createElement('span');pr.className='vegc';if(free)pr.append(pgEl('span','vn','Free'));else{pr.append(document.createElement('i'),pgEl('span','vn',String(cost)));pr.firstChild.className='ci';}
     const info=document.createElement('span');info.className='vginfo';info.append(meta,pr);   /* time and price on one line under the name */
     b.append(win,pgEl('b','vgnm',v.n),info);
-    b.title='Sells for '+v.sell;b.onclick=()=>{if(vgPlant(i,v.k))vgClose();};box.appendChild(b);});
+    b.title='Sells for '+v.sell;b.onclick=()=>{let ok=0;for(const i of plots)if(vgPlant(i,v.k))ok++;if(ok)vgClose();};box.appendChild(b);});
   vgM.querySelector('#vegN').textContent=frFreeSeed('radish')?'The first radish is on the house.':lwSeedFree()?'You found a seed in the lawn: one sowing is free.':coins<VEG[0].seed?'Shiny coins hide in the grass.':'It keeps growing while you are away.';
-  vgM.classList.add('show');requestAnimationFrame(()=>vgSnapPad(box));}
+  box.scrollTop=0;vgM.classList.add('show');requestAnimationFrame(()=>{vgSnapPad(box);box.scrollTop=0;});}
 /* the seed list rests on whole rows only: a little room after the last row so every row can come to rest right under the
    garden level (no half-cut names, Sisi 14 Dec 2026) */
 function vgSnapPad(box){box.style.paddingBottom='';const hd=box.querySelector('.vglv'),hh=hd?hd.offsetHeight:0;box.style.setProperty('--vghh',hh+'px');
@@ -856,6 +881,7 @@ function openVegPlot(i){vgM.querySelector('.vegp').classList.remove('wide');cons
 // for the automated checks
 window.__veg_state=()=>{const m=vgHere();return {beds:m.n,ripe:vgRipeN(),bush:m.d,plots:m.p.map(q=>q?{c:q.c,ripe:vgProg(q)>=1,f:!!q.f}:null),crate:Object.assign({},m.b),shown:vgCrateB(),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__vegBuildSpot=()=>{const P=vgBedRect(Math.min(vgBeds(),VBEDS.length-1));return window.__garden(P.x0+VBW/2,P.y0+VBH/2);};
+window.__vgSel=()=>vgSel.slice();
 window.__vegSpot=k=>{const [x,y]=k==='crate'?[VCRATE.x,VCRATE.y-4]:k==='bush'?[VBUSH.x,VBUSH.y-4]:VPLOTS[k];return window.__garden(x,y-2);};
 window.__vegAv=()=>({x:Math.round(av.x),y:Math.round(av.y),t:av.target?[Math.round(av.target.x),Math.round(av.target.y),!!av.target.onArrive]:null});
 window.__sqPreview=()=>{const cv=document.createElement('canvas');cv.width=260;cv.height=60;const keep=X;X=cv.getContext('2d');

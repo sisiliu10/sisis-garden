@@ -5,6 +5,50 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026, 08:50: Briefe nur am Briefkasten des Freundes (live)
+- Sisi: "nur im Briefkasten des Freundes, im eigenen Briefkasten nur Briefe öffnen". Write/Draw/Voucher-Kacheln, Reply und "Write a letter" im Freundebuch raus. "Yes!" auf Gutscheinen bleibt.
+
+## 17 Dec 2026, 00:45: Coins auf zwei Geräten gehen nicht mehr verloren (live)
+- Sisi: "Warum hat André nur 8 coins wenn er soviel verkauft hat eben". Seine Daten konnte ich nicht lesen. Im Code: Coins wurden nur beim Laden mit dem Server verglichen (Zähler `v`), jedes Speichern schrieb das ganze Wallet. Ein alter Tab oder ein zweites Gerät konnte so alte Coins über neue schreiben. Wahrscheinlicher bei André: sofort nachgesät (Wisch-Säen) plus fallende Tagespreise.
+- Sisi wählte "Speichern absichern". Jetzt: Coins-Zeile hat einen Stempel `saved`, geschrieben wird über save_doc_if; war ein anderes Gerät schneller, liest das Spiel dessen Stand und addiert nur die eigene Änderung seit dem letzten Abgleich (Coins, Köder; Gekauftes von beiden). Beim Zurückkommen in den Tab wird neu abgeglichen. Nur auf dem Gerät: `sy`, `b`, `bb`, `ss`, `dt`.
+- Journeys "coins two devices" (mit und ohne Datenbank-Prüfung). --quick ALL PASS.
+
+## 17 Dec 2026, 00:45: die zwei Schilder weg (live, Sisi: "Das mit den 2 Schildern weg")
+- Das Beet-Schild am Brunnen und das Haus-Schild auf der Farm sind raus (`FARM_SIGNS=[]`). Zwischen Garten und Farm geht es weiter über Laufen, Wischen und die Karte.
+
+## 17 Dec 2026, 00:35: Bäume zurück (live, Sisi: "Bäume zurück")
+- Die runden Bäume und Büsche um die Farm sind wieder da (`FARM_TREES='round'`). Der Tannenrand rechts bleibt weg, bis Sisi ihn zurückwill.
+
+## 16 Dec 2026, 23:20: Beete: gewählte Plots sichtbar, mehrere per Wischen (live)
+- Sisi (Screenshot der Samenkarte): "Wenn man ein Plot auswählt ist es unklar … besser man kann auch über mehrere Plots swipe oder man tippt auf eins. Either way klarer visuell, dass man was ausgewählt hat."
+- Tippen markiert den Plot, seitlich Wischen ab einem leeren Plot markiert alle leeren Plots unter dem Finger (danach in jede Richtung; zuerst hoch/runter scrollt wie bisher, auch kein Seitenwechsel zu Café/Arcade, wenn der Wisch auf einem leeren Plot beginnt). Markierung: vier gelbe Ecken mit Tinte, atmen leicht, Tick + Haptik pro Plot.
+- Samenkarte: "Plant 3 seeds", kleine Beet-Karte oben (nur die Beet-Reihen mit Auswahl, gewählte Plots gelb, bepflanzte grün), Preise für alle Plots, ein Tipp sät alle. Karte zu = Auswahl weg. Die Liste startet jetzt oben (Scroll-Snap sprang über die Karte).
+- Ersetzt die Regel vom 14 Dec ("one tap, one plot"); CLAUDE.md angepasst. Neue Journey "veg swipe" (D/P). --quick: nur "garden level" (Peas-Zeile) schlug einmal fehl, flackert auch auf main ohne diese Änderung.
+
+## 16 Dec 2026, 23:00: Burgermeister: Ticket lesen statt Hüpfer antippen (live)
+- Sisi fragte, was man am Burgermeister verbessern würde, und sagte "Yes" zu Punkt 1 und 2: es gab keinen Skill (Zahlen auf den Tabletts, die nächste Zutat hüpft, Tasten 1-9 bauten jeden Burger perfekt) und alle Burger begannen mit Salat, Gurke, Patty.
+- Hilfe nur zum Aufwärmen: Zahlen, Hüpfer und "Drag 2 · Patty" nur auf den ersten 3 Bestellungen (wer schon einen Rekord hat: nur auf der ersten), dann "On your own!". Danach Hinweiszeile nur für Wünsche oder "−1s"; Ziehen nimmt jede Zutat, über die man fährt (nochmal = gleiche Zutat doppelt), und stoppt beim ersten Fehler. Tasten 1-9 wählen Tabletts, nicht Rezeptschritte. Combo-Fenster ohne Hilfe +450 ms.
+- Sechs Burger mit eigener Reihenfolge (Hamburger, Cheeseburger, Meisterburger, Double Cheese, Bacon Melt, Green Burger), 16 Menüs; Wünsche nach der Aufwärmphase (45 %): No pickles!, No onions!, Extra cheese!, Extra bacon!, Double patty!
+- Rekord neu gezählt (`sprint-best2`), weil das Spiel schwerer ist; der alte bleibt gespeichert. Tabletts: "Cheesy", "Loaded", "Berry" (vorher am Computer abgeschnitten).
+- Neue Journey "burgermeister" (D/P), in `TOUCHES`. --quick ALL PASS.
+- Annahme: Sisis "Yes" hebt NO NEW PLACES für diese Änderung am Nebenort auf. Offen (aus meiner Liste, nicht gebaut): Gäste gehen nicht weg, keine Münzen für den Garten, der Name einer echten Kette.
+
+## 16 Dec 2026, 22:40: Dates zwischen Freunden (live)
+- Sisi: "Add a dating component", gewählt: Dates zwischen Freunden (keine Fremden, kein Matching, nicht auf CrazyGames). Sticker "Date" beim Antippen eines Freundes, "♥ Ask on a date" im Freundebuch (online). Einladung über die Lobby (`g:<garten>:date`), Karte "X asks you on a date at Café Puck." Yes!/Not now. Beide setzen sich an den Kerzentisch (Plätze 7/8), Herzen steigen; nach 60 s Herzregen, Ida sagt etwas Nettes, +3 Herzpunkte einmal am Tag pro Freund (`dt` im hearts-Row). Code in `10-hearts.js`, Journey "date". Sisi: "Live".
+
+## 16 Dec 2026, 13:13: Serve-Schild nicht mehr unter den Knöpfen (live, tägliche Session)
+- Am hohen Handy (390 x 844) lag das "Serve"-Schild über der Kaffeemaschine halb unter den Knöpfen Friends/Add, sobald man zu den unteren Tischen oder zur Terrasse ging (Kamera am unteren Rand). Jetzt bleibt es weg, solange ein Knopf seinen Platz verdeckt (`srvPinHid` in 10-serve.js, Knopf-Rechtecke zweimal pro Sekunde gelesen), und ist an der Theke wieder da. Computer unverändert. Kamera und Café-Konstanten nicht angefasst.
+- Journey "serve" prüft beides. `--quick` ALL PASS, danach voller Lauf ALL PASS (127 Journeys; seesaw two, garden level, swipe glide erst im zweiten Versuch, unter Last).
+- Neues Werkzeug `test/probe.py`: JS im Spiel auf Handy hoch/kurz und Computer ausführen und Werte ausgeben (statt Screenshots raten).
+- Signale: keine neuen Spieler-Schritte (16 Tage), keine Stimmen; Orte 15 Dez: Garten 4, Arcade 3, Café 3. Sentry: keine Fehler.
+- Annahme: ein Schild, das nicht sauber zu zeigen ist, bleibt lieber weg, statt die Maschine zu verdecken.
+
+## 16 Dec 2026, 12:10: Briefe mit Füller, Malen mit Buntstiften
+- Sisi: "beim Briefe schreiben auf Lamy", "beim Malen auf Faber-Castell", "das Malen bitte nicht im Pixel-Stil".
+- Briefe: Schreibschrift (Homemade Apple, `fonts/`) in königsblauer Tinte auf liniertem Papier, auch beim Lesen; Write-Kachel mit Füller.
+- Malen: Buntstift-Blatt statt 24x24-Pixel: 12 Stifte + Radierer + Undo, körnige Striche, gespeichert als Striche (`d`); alte Pixelbilder bleiben lesbar. Draw-Kachel: Stifte in grüner Dose.
+- Annahme: keine Markennamen oder Logos im Spiel, nur der Look. Tests: friend letter, --quick ALL PASS.
+
 ## 16 Dec 2026, 10:25: Arcade: Honey Maze (live)
 - Sisi wollte das Gucci-Bee-Spiel; stattdessen ein eigenes Bienen-Labyrinth (`10-hive.js`, key 'hive'): Pollen sammeln, Blumen = Nektar (Wespen benommen, zurück ins Nest), 3 Herzen, nächster Garten. Wischen/Tippen/Pfeile. Eigener Honig-Automat unten rechts neben der Fotobox. Sisi: "Ja, live". Journey "honey maze".
 

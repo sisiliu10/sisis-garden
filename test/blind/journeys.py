@@ -642,6 +642,31 @@ def cas_broken(pw, chk, device):
         c.close()
 
 
+# coins on two devices (Sisi, 17 Dec 2026: André sold a lot and had 8 coins): another device saves coins meanwhile;
+# this tab must not write its old coins over them, and both changes count
+def coins_two(pw, chk, device, cas=True):
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        if cas: c.context.add_init_script(CAS_MOCK)
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3500)
+        path = "gardens/" + SISI + "/x/coins"
+        srv = lambda: pg.evaluate("(p)=>((window.__store[p]||{}).data||{}).n", path)
+        here = lambda: pg.evaluate("()=>window.__veg_state().coins")
+        n0 = here()
+        chk("the coins here are the server's", n0 == srv() and n0 > 0, f"{n0} {srv()}")
+        pg.evaluate("(p)=>{const r=window.__store[p];const d=JSON.parse(JSON.stringify(r.data));d.n+=100;d.v+=50;d.saved=(d.saved||0)+777;r.data=d;}", path)   # the other device sold for 100
+        pg.evaluate("(n)=>window.__vgCoins(n+5)", n0); pg.wait_for_timeout(1500)
+        chk("both count on the server: 100 there + 5 here", srv() == n0 + 105, f"{n0} -> {srv()}")
+        chk("and here", here() == n0 + 105, here())
+        pg.evaluate("(p)=>{const r=window.__store[p];const d=JSON.parse(JSON.stringify(r.data));d.n+=20;d.saved=(d.saved||0)+999;r.data=d;}", path)   # sold on the phone while this tab was in the background
+        pg.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(1500)
+        chk("coming back to the tab shows the other device's coins", here() == n0 + 125 and pg.evaluate("()=>document.getElementById('coinN').textContent") == str(n0 + 125), here())
+        pg.evaluate("(n)=>window.__vgCoins(n+110)", n0); pg.wait_for_timeout(1500)
+        chk("spending here saves the right amount", srv() == n0 + 110, srv())
+    finally:
+        c.close()
+
+
 # 17 ----------------------------------------------------------------------------
 # fishing: tap the pond, wait for the bite, tap; then a card says how many taps it takes (and how much time is left);
 # tapping fast lands the fish
@@ -1020,6 +1045,40 @@ def honey_maze(pw, chk, device):
         chk("three hearts at most, the round keeps going", H()["lives"] <= 3 and H()["st"] == "play")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
         chk("Escape closes the cabinet", not seen(pg.locator("#arcM")))
+    finally:
+        c.close()
+
+
+# --- Burgermeister: numbers help on the first orders, then you read the ticket ----------
+def burgermeister(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    st = lambda: pg.evaluate("""()=>{const r=document.querySelector('#bmGame div').shadowRoot;return {steps:[...r.querySelectorAll('#steps .item')].map(x=>x.getAttribute('aria-label')),
+      ranks:r.querySelectorAll('#trays .rank').length,hop:r.querySelectorAll('#trays .assist').length,hint:r.querySelector('#hint').textContent,
+      done:r.querySelectorAll('#steps .item.done').length,pts:Number(r.querySelector('#points').textContent)}}""")
+    def serve():
+        s0 = st()
+        for name in s0["steps"]:
+            c.press(pg.locator('#bmGame #trays button.food[aria-label="' + name + '"]')); pg.wait_for_timeout(60)
+        pg.wait_for_timeout(700)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        c.menu(); c.press(pg.locator(".wml", has_text="Burgermeister"))
+        chk("Map -> Burgermeister opens the kiosk", wait_text_fn(pg, lambda: pg.locator("#bmGame #trays button.food").count() > 0 and pg.locator("#bmGame").is_visible(), 6000))
+        s = st()
+        chk("the first order shows step numbers and the next tray hops", s["ranks"] > 0 and s["hop"] == 1, str(s))
+        for _ in range(3): serve()
+        s = st()
+        chk("after the warm-up the trays have no numbers and nothing hops", s["ranks"] == 0 and s["hop"] == 0, str(s))
+        chk("the hint never names the next ingredient", not s["hint"].startswith("Drag"), s["hint"])
+        p0 = s["pts"]; serve()
+        chk("reading the ticket and tapping in order serves the guest", st()["pts"] > p0, str(st()))
+        s = st()
+        if not c.mobile:
+            wrong = [n for n in pg.locator("#bmGame #trays button.food").evaluate_all("bs=>bs.map(b=>b.getAttribute('aria-label'))")[:9]]
+            i = next(k for k, n in enumerate(wrong) if n != s["steps"][0])
+            pg.keyboard.press(str(i + 1)); pg.wait_for_timeout(300)
+            chk("number keys pick trays: a wrong tray costs a second", st()["hint"] == "−1s" and st()["done"] == 0, str(st()))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
     finally:
         c.close()
 
@@ -1543,6 +1602,13 @@ def serve(pw, chk, device):
         chk("Again starts a new round", wait_text_fn(pg, lambda: S_()["mode"] == "play" and S_()["score"] == 0, 1500), str(S_()))
         pg.keyboard.press("Escape")
         chk("Escape closes it, back in the café", wait_text_fn(pg, lambda: S_() is None, 1500) and pg.evaluate("()=>window.__cafe().room"), str(S_()))
+        # 16 Dec 2026: scrolled down to the terrace on a tall phone, "Serve" peeked out between the Friends and Add stickers
+        pg.evaluate("()=>window.__cafeGo(80,352)"); pg.wait_for_timeout(700)
+        clash = pg.evaluate("()=>{const b=window.__servePin(),h=[...document.querySelectorAll('.hud.r .btn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());"
+                            "return !window.__servePinHid()&&h.some(q=>q.left<b[0]+30&&q.right>b[0]-30&&q.bottom+4>b[1]-30);}")
+        chk("on the terrace the Serve sticker never sits under the top buttons", not clash)
+        pg.evaluate("()=>window.__cafeGo(116,110)"); pg.wait_for_timeout(700)
+        chk("back by the bar the Serve sticker is there again", not pg.evaluate("()=>window.__servePinHid()"))
     finally:
         c.close()
 
@@ -1617,13 +1683,13 @@ def friend_letter(pw, chk, device):
         chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
         chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
         pg.evaluate("()=>window.__ltrWrite('uid-andre','p')"); pg.wait_for_timeout(500)
-        chk("a picture: the drawing pad and colours", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 12)
+        chk("a picture: the drawing pad, twelve pencils and a rubber", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 13)
         bx = pg.locator("#mailM .ltrpad").bounding_box()
         c.press(pg.locator("#mailM .ltrsw").nth(2)); pg.mouse.move(bx["x"] + 20, bx["y"] + 20); pg.mouse.down(); pg.mouse.move(bx["x"] + bx["width"] - 20, bx["y"] + 20, steps=4); pg.mouse.up()
         c.press(pg.locator("#mailM .ltrstk[aria-label=Send]")); pg.wait_for_timeout(1200)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
-        p = (row or {}).get("l", [{}])[-1].get("p", "")
-        chk("the picture goes in her row: a red line across", len(p) == 576 and p.count("2") >= 18, str(row)[:200])
+        d = (row or {}).get("l", [{}])[-1].get("d", "")
+        chk("the pencil drawing goes in her row: one red stroke across", d[:1] == "2" and "." not in d and len(d) >= 1 + 4 * 4, str(row)[:200])
     finally:
         c.close()
     # at home: André's letter is in the mailbox; open it, reply from there
@@ -1759,6 +1825,8 @@ JOURNEYS = [
     ("D other device", other_device, DESKTOP),
     ("D other device (db check)", lambda pw, chk, d: other_device(pw, chk, d, cas=True), DESKTOP),
     ("D db check broken", cas_broken, DESKTOP),
+    ("coins two devices", coins_two, DESKTOP),
+    ("coins two devices (no db check)", lambda pw, chk, d: coins_two(pw, chk, d, cas=False), DESKTOP),
     ("D fishing", fishing, DESKTOP),
     ("P fishing", fishing, PHONE),
     ("D egg", egg, DESKTOP),
@@ -1780,6 +1848,8 @@ JOURNEYS = [
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
     ("P arcade hall", arcade_hall, PHONE),
+    ("D burgermeister", burgermeister, DESKTOP),
+    ("P burgermeister", burgermeister, PHONE),
     ("D honey maze", honey_maze, DESKTOP),
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
@@ -1946,6 +2016,43 @@ def first_round(pw, chk, device):
         c.close()
 
 
+# --- choosing plots: a tap marks one, a sideways swipe marks several, one seed sows them all (Sisi, 16 Dec 2026) ---------
+def veg_swipe(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("vgsw")
+    c.context.add_init_script("try{localStorage.setItem('garden-coins-%s',JSON.stringify({n:50,v:1}))}catch(e){};" % me)
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    spot = lambda k: pg.evaluate("(k)=>window.__vegSpot(k)", k)
+    sel = lambda: pg.evaluate("()=>window.__vgSel()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Vic")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>window.__firstSet(9)"); pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__noGroundCoins&&window.__noGroundCoins()")
+        c.point(*spot(3))
+        chk("a tap on an empty plot marks it and opens the seeds", wait_text_fn(pg, lambda: V()["open"], 6000) and sel() == [3] and seen(pg.get_by_text("Plant a seed")), str(sel()))
+        chk("the seed card shows the beds as a little map with the chosen plot", pg.locator("#vegL .vgmap canvas").count() == 1 and "1 plot" in (pg.locator("#vegL .vgmapc").get_attribute("aria-label") or ""))
+        c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
+        chk("closing the card lets go of the plot", sel() == [], str(sel()))
+        (x0, y0), (x2, y2) = spot(3), spot(5)
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x2) / 2, y0, steps=6)
+        mid = sel()
+        pg.mouse.move(x2, y2, steps=6)
+        chk("a sideways swipe from an empty plot marks every plot it crosses", mid[:1] == [3] and sel() == [3, 4, 5], str(mid) + " " + str(sel()))
+        pg.mouse.up()
+        chk("letting go opens the card for three seeds", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Plant 3 seeds")))
+        chk("the price is for all three plots", "6 coins for 3 plots" in (pg.locator("#vegL button[data-k=radish]").get_attribute("aria-label") or ""))
+        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(700)
+        p = V()["plots"]
+        chk("one tap on the seed sows all three", all((p[i] or {}).get("c") == "radish" for i in (3, 4, 5)) and V()["coins"] == 44 and not V()["open"] and sel() == [], str(V()))
+        y = spot(0)[1]; x = spot(1)[0]
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 2, y - 60, steps=6); pg.mouse.up(); pg.wait_for_timeout(500)
+        chk("an up or down swipe on the bed still scrolls, nothing gets marked", sel() == [] and not V()["open"], str(sel()))
+    finally:
+        c.close()
+
+
 def veg(pw, chk, device):
     import json
     c = Ctx(pw, device); pg = c.pg
@@ -2054,6 +2161,8 @@ def veg(pw, chk, device):
 JOURNEYS += [
     ("D first round", first_round, DESKTOP),
     ("P first round", first_round, PHONE),
+    ("D veg swipe", veg_swipe, DESKTOP),
+    ("P veg swipe", veg_swipe, PHONE),
     ("D veg", veg, DESKTOP),
     ("P veg", veg, PHONE),
 ]
@@ -2257,9 +2366,10 @@ def lawn(pw, chk, device):
 
 
 JOURNEYS += [
-    ("D lawn", lawn, DESKTOP),
-    ("P lawn", lawn, PHONE),
-    ("P lawn fresh", lawn_fresh, PHONE),
+    # wild patches are off (Sisi, 16 Dec 2026), LAWN_ON in 10-lawn.js
+    # ("D lawn", lawn, DESKTOP),
+    # ("P lawn", lawn, PHONE),
+    # ("P lawn fresh", lawn_fresh, PHONE),
 ]
 
 
@@ -2511,6 +2621,42 @@ JOURNEYS += [
 ]
 
 
+def date(pw, chk, device):
+    # Sisi (16 Dec 2026): dates between friends. Sisi asks André on a date; both sit at the café's table for two; after a
+    # minute together hearts burst and each side adds date points to its own hearts row.
+    c = Ctx(pw, device); a = c.pg
+    try:
+        a.goto(BASE + "?u=" + SISI); a.wait_for_timeout(3000)
+        b = a.context.new_page(); b.goto(BASE + "?u=uid-andre"); b.wait_for_timeout(3500)
+        b.evaluate("s=>window.__invite.befriend(s)", SISI)
+        a.evaluate("()=>window.__invite.befriend('uid-andre')")
+        sent = a.evaluate("()=>window.__date.ask('uid-andre')")
+        chk("Sisi asks André on a date", sent is True, str(sent))
+        got = wait_text_fn(b, lambda: (b.evaluate("()=>window.__invite.card()") or "") == "Sisi asks you on a date at Café Puck.", 6000)
+        chk("André: Sisi asks you on a date at Café Puck.", got, str(b.evaluate("()=>window.__invite.card()")))
+        chk("his button says Yes!", b.locator(".invcard .invgo").inner_text().strip() == "Yes!")
+        if got:
+            b.locator(".invcard .invgo").click()
+        both = wait_text_fn(a, lambda: a.evaluate("()=>window.__date.partner()") == "uid-andre", 15000)
+        chk("both sit at the table for two", both, f"{a.evaluate('()=>window.__cafe().seat')} / {b.evaluate('()=>window.__cafe().seat')}")
+        chk("in her garden's café", b.evaluate("()=>window.__invite.place()") == "g:" + SISI + ":cafe", str(b.evaluate("()=>window.__invite.place()")))
+        a.wait_for_timeout(2500)
+        chk("hearts rise over the table", a.evaluate("()=>window.__date.fx()") > 0)
+        a.screenshot(path="/tmp/date-%s.png" % ("phone" if device is PHONE else "desk"))
+        a.evaluate("()=>window.__date.skip(60)"); a.wait_for_timeout(1500)
+        chk("after a minute the date is done", a.evaluate("()=>window.__date.done('uid-andre')") is True)
+        chk("date points in her own hearts row", a.evaluate("()=>window.__hearts_t('uid-andre').mine") == 3, str(a.evaluate("()=>window.__hearts_t('uid-andre')")))
+        a.wait_for_timeout(900)
+    finally:
+        c.close()
+
+
+JOURNEYS += [
+    ("D date", date, DESKTOP),
+    ("P date", date, PHONE),
+]
+
+
 def seesaw_two(pw, chk, device):
     # Sisi (10 Dec 2026): flung off the seesaw, the flight and the head landing weren't in sync on the other screen.
     # Now every screen plays it from the start and end the flung player sends once.
@@ -2671,13 +2817,49 @@ def level_rewards(pw, chk, device):
         pg.evaluate("()=>document.getElementById('vegM').classList.remove('show')")
         pg.evaluate("()=>window.__avAt(170,560)"); pg.wait_for_timeout(600)
         x, y = pg.evaluate("()=>window.__lvMe()"); c.point(x, y)
-        chk("tapping yourself shows Wave, not yet Dance", wait_seen(pg, c.btn("Wave"), 3000) and pg.get_by_role("button", name="Dance").count() == 0)
-        c.press(c.btn("Wave")); pg.wait_for_timeout(300)
-        chk("you wave", V()["gest"] == 1 and not V()["menu"], str(V()))
+        pg.wait_for_timeout(500)
+        chk("tapping yourself shows no Wave or Dance (Sisi: ganz raus)", pg.get_by_role("button", name="Wave").count() == 0 and pg.get_by_role("button", name="Dance").count() == 0)
         pg.evaluate("()=>window.__vgXP(13000)"); pg.wait_for_timeout(600)
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
     finally:
         c.close()
+
+# --- paths (Sisi, 16 Dec 2026): "+ Add" -> "Paths": lay, lift and move the sand paths yourself
+def paths(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("pt")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Pat")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        P = lambda js: pg.evaluate("()=>window.__paths." + js)
+        chk("the garden starts with its usual paths", P("has(120,450)") and P("has(120,650)") and not P("saved()"))
+        pg.evaluate("()=>{document.querySelectorAll('.frtip').forEach(m=>m.hidden=true);window.__avAt(120,470)}"); pg.wait_for_timeout(500)
+        c.press(pg.locator("#bAdd")); pg.wait_for_timeout(300)
+        c.press(pg.locator("#aPath")); pg.wait_for_timeout(300)
+        chk("Paths opens Undo and Done, nothing to switch", P("on()") and seen(pg.locator("#pthBar [aria-label=Undo]")) and pg.locator("#pthBar [aria-label=Erase]").count() == 0)
+        n0 = P("n()")
+        x, y = pg.evaluate("()=>window.__garden(60,470)"); c.point(x, y); pg.wait_for_timeout(400)
+        chk("a tap on grass lays a piece of path, and it is saved", P("has(60,470)") and P("saved()") and P("n()") > n0, str(P("n()")))
+        x, y = pg.evaluate("()=>window.__garden(120,450)"); c.point(x, y); pg.wait_for_timeout(400)
+        chk("a tap on the path rubs that piece out", not P("has(120,450)"))
+        c.press(pg.locator("#pthBar [aria-label=Undo]")); pg.wait_for_timeout(300)
+        chk("Undo brings it back", P("has(120,450)") and P("has(60,470)"))
+        x0, y0 = pg.evaluate("()=>window.__garden(20,505)"); x1, y1 = pg.evaluate("()=>window.__garden(70,505)")
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x1, y1, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("a drag over grass draws a stretch of path", P("has(22,505)") and P("has(45,505)") and P("has(66,505)"))
+        x, y = pg.evaluate("()=>window.__garden(120,450)"); c.point(x, y); pg.wait_for_timeout(400)
+        c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(200)
+        chk("Done closes it", not P("on()") and not seen(pg.locator("#pthBar")))
+        x, y = pg.evaluate("()=>window.__garden(120,425)"); pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(800); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("holding a path in the garden opens path mode", P("on()"))
+        c.press(pg.locator("#pthBar [aria-label=Done]")); pg.wait_for_timeout(200)
+        pg.reload(); pg.wait_for_timeout(2500); c.home(); pg.wait_for_timeout(800)
+        chk("after a reload your paths are still there", P("has(60,470)") and not P("has(120,450)"))
+    finally:
+        c.close()
+
+JOURNEYS += [("D paths", paths, DESKTOP), ("P paths", paths, PHONE)]
 
 JOURNEYS += [
     ("D level rewards", level_rewards, DESKTOP),

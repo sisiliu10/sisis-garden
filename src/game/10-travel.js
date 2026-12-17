@@ -108,16 +108,23 @@ function beginTravelTouch(e){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
+  if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
   if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
-  vbDown(e);   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
+  vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
+  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   scrollTrack(p,e);
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
+  /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
+     passes, in any direction after that; moving up or down first still scrolls */
+  if(p.sel||p.vg!==undefined&&!p.drag&&!p.side&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
+    if(!p.sel){p.sel=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgSel=[];vgSelAdd(p.vg);}
+    vgSelAdd(vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY));return;}
   if(p.side||!p.drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){p.side=true;return;}   /* sideways: a swipe to another place, no scrolling */
   if(!p.drag&&Math.abs(dy)<8)return;
   if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
@@ -126,6 +133,7 @@ cvs.addEventListener('pointermove',e=>{
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
+  if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
@@ -133,7 +141,7 @@ cvs.addEventListener('pointerup',e=>{
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;
 });
-for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{travelTouch=null;});
+for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */

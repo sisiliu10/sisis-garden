@@ -262,7 +262,7 @@
   let rm = null, rmName = null, rmOk = false, rmRetry = null;
   let lastCast = 0, castTimer = null, castFull = false, slowSig = '', lastTrack = 0, trackTimer = null, joinTimer = null;
   const pingFns = [], docFns = [], invFns = [];
-  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest)
+  const INV_PLACE = /^(arc|isle|g:[\w-]{1,64}(:(cafe|forest|date))?)$/;   // where an invite can lead: the arcade, the island, a garden (its café or forest, or a date in its café)
   let docTimer = null;
   // my public garden was saved: the visitors in my garden reload just that one doc (a few saves in a row = one note)
   function docSaved() { clearTimeout(docTimer); docTimer = setTimeout(() => { if (rm && rmOk) { try { rm.send({ type: 'broadcast', event: 'doc', payload: { id: uid } }); } catch (e) {} } }, 600); }
@@ -918,8 +918,9 @@
   const ltrDoc = o => { o = o && typeof o === 'object' ? o : {}; const l = Array.isArray(o.l) ? o.l : [];
     return { n: String(o.n || '').slice(0, 14), l: l.slice(-5).map(e => { const p = String((e && e.p) || ''), o = { t: String((e && e.t) || '').replace(/\s+/g, ' ').trim().slice(0, 200), at: Math.max(0, Math.min(4e12, Math.floor(+(e && e.at) || 0))) };
       if (/^[0-9a-b]{576}$/.test(p)) { o.p = p; o.t = ''; }
+      const d = String((e && e.d) || ''); if (d.length <= 12000 && /^[0-9a-be](?:[A-Za-z0-9_-]{4})+(?:\.[0-9a-be](?:[A-Za-z0-9_-]{4})+)*$/.test(d)) { o.d = d; o.t = ''; }
       if (['coffee', 'walk', 'picnic', 'movie', 'cook', 'icecream'].includes(e && e.g)) { o.g = e.g; o.t = o.t.slice(0, 60); const y = Math.floor(+e.y || 0); if (y > 0 && y < 4e12) { o.y = y; o.t = ''; } }
-      return o; }).filter(e => (e.t || e.p || e.g) && e.at) }; };
+      return o; }).filter(e => (e.t || e.p || e.d || e.g) && e.at) }; };
   window.__letter = {
     async list(host) {
       if (!host || !/^[\w-]{1,64}$/.test(host)) return [];
@@ -1061,8 +1062,12 @@
       const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
       try { const d = await getDoc('gardens/' + who + '/x/coins'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
     },
-    async save(o) {
-      if (!uid || !o) return false;
+    async save(o) { const d = this.doc(o); if (!d) return false; try { await setDoc('gardens/' + uid + '/x/coins', d); return true; } catch (e) { return false; } },
+    // written only if the server still has the stamp `expect` (save_doc_if): an old tab or a second device can never
+    // write its old coins over newer ones (Sisi, 17 Dec 2026). {ok}, {ok:false, saved} or null (no such function: use save)
+    async saveIf(o, stamp, expect) { const d = this.doc(o); if (!d) return { ok: false, saved: null }; d.saved = stamp; try { return await setIf('gardens/' + uid + '/x/coins', d, expect); } catch (e) { return { ok: false, saved: null, err: 1 }; } },
+    doc(o) {
+      if (!uid || !o) return null;
       const n = v => (Number.isFinite(+v) && +v > 0 ? Math.min(999999, Math.floor(+v)) : 0);
       const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 60), bait: Math.min(99, n(o.bait)),
         day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '' };
@@ -1070,7 +1075,8 @@
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
       if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
       if (o.off && typeof o.off === 'object') Object.keys(o.off).filter(k8).slice(0, 20).forEach(k => { const v = Math.floor(+o.off[k]); if (v > 0) doc.off[k] = Math.min(3, v); });
-      try { await setDoc('gardens/' + uid + '/x/coins', doc); return true; } catch (e) { return false; }
+      if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
+      return doc;
     },
   };
 

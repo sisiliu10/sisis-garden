@@ -46,7 +46,9 @@ function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function cleanWallet(o){
   o=o&&typeof o==='object'?o:{};const n=v=>Number.isFinite(+v)&&+v>0?Math.min(999999,Math.floor(+v)):0;
   return {n:n(o.n),v:n(o.v),own:Array.isArray(o.own)?(c=>o.own.filter(x=>SHOP.some(s=>s.id===x&&!s.use)&&(c[x]=(c[x]||0)+1)<=shopMax(x)))({}).slice(0,60):[],bait:Math.min(99,n(o.bait)),
-    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),vb:cleanVb(o.vb),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:''};
+    day:typeof o.day==='string'?o.day.slice(0,10):'',dg:n(o.dg),dw:Array.isArray(o.dw)?o.dw.filter(x=>typeof x==='string').slice(0,30):[],pl:cleanPl(o.pl,o.ly),ly:2,off:cleanOff(o.off),dug:typeof o.dug==='string'?o.dug.slice(0,10):'',cut:typeof o.cut==='string'?o.cut.slice(0,10):'',hp:cleanHp(o.hp),hb:cleanHb(o.hb),bg:cleanBg(o.bg),vb:cleanVb(o.vb),pa:cleanPa(o.pa),hs:typeof o.hs==='string'&&/^[a-z]{2,8}$/.test(o.hs)?o.hs:'',
+    /* this device only (never sent): coins and bait at the last sync with the server, its stamp, unsent changes */
+    sy:o.sy===1?1:0,b:n(o.b),bb:n(o.bb),ss:Number.isFinite(+o.ss)&&o.ss!==null?+o.ss:null,dt:o.dt===1?1:0};
 }
 /* bought things you moved (pl: per item a list of [x,y], one per copy, null = its usual spot) and put away (off: how many
    copies are in the shed). Sisi, 13 Dec 2026: "remove or move what you bought" */
@@ -59,12 +61,55 @@ function walletKey(){return 'garden-coins-'+(myId||'me');}
 function wallet(){
   const k=walletKey();if(wallets[k])return wallets[k];
   let w=cleanWallet(null);try{w=cleanWallet(JSON.parse(localStorage.getItem(k)));}catch(e){}
-  wallets[k]=w;
-  if(window.__coins&&myId)window.__coins.load().then(d=>{if(!d)return;const s=cleanWallet(d);
-    if(s.v>w.v){Object.assign(w,s);try{localStorage.setItem(k,JSON.stringify(w));}catch(e){}paintCoins();}else if(w.v>s.v)window.__coins.save(w);}).catch(()=>{});
+  wallets[k]=w;walSync(w,k);
   return w;
 }
-function saveWallet(){const w=wallet();w.v++;try{localStorage.setItem(walletKey(),JSON.stringify(w));}catch(e){}if(window.__coins&&myId)window.__coins.save(w);paintCoins();}
+/* Coins on more than one device or tab (Sisi, 17 Dec 2026: André sold a lot and had 8 coins). Before, the wallet was
+   read from the server once per page load and every save wrote the whole wallet, so an old tab or a second device
+   wrote its old coins over the new ones. Now: this device remembers the coins at its last sync (b, bait bb) and the
+   server's stamp (ss). It writes only while the server still has that stamp (save_doc_if); if another device saved in
+   between, it reads theirs and adds only its own change since then (coins, bait; bought things from both). It checks
+   again whenever the game comes back to the front. */
+let walBusy={},walAgain={},walReady={};
+function walStore(w,k){try{localStorage.setItem(k,JSON.stringify(w));}catch(e){}}
+function walMerge(w,s){
+  w.n=Math.max(0,s.n+w.n-w.b);w.bait=Math.max(0,Math.min(99,s.bait+w.bait-w.bb));
+  const cs={},cm={};s.own.forEach(x=>cs[x]=(cs[x]||0)+1);w.own.forEach(x=>cm[x]=(cm[x]||0)+1);
+  Object.keys(cs).forEach(x=>{for(let i=cm[x]||0;i<cs[x];i++)w.own.push(x);});   /* bought on either device */
+  w.v=Math.max(w.v,s.v);
+}
+function walSync(w,k){
+  if(!window.__coins||!myId)return;
+  window.__coins.load().then(d=>{
+    if(wallets[k]!==w)return;
+    const sv=d&&Number.isFinite(+d.saved)?+d.saved:null;
+    if(d&&!(w.sy&&w.ss===sv)){const s=cleanWallet(d);
+      if(w.sy)walMerge(w,s);   /* another device saved since this one last did: keep theirs plus this device's change */
+      else if(s.v>=w.v){const keep={hp:w.hp,hb:w.hb,bg:w.bg,vb:w.vb,pa:w.pa,dug:w.dug,cut:w.cut};Object.assign(w,s,keep);w.dt=0;}   /* first time on this device: the server's wallet */
+      else{w.dt=1;w.b=s.n;w.bb=s.bait;}   /* first time, and this device has more (from before the stamps): it goes up */
+      w.ss=sv;w.sy=1;if(!w.dt){w.b=w.n;w.bb=w.bait;}if(sv===null)w.dt=1;walStore(w,k);paintCoins();}   /* a wallet without a stamp gets one at once */
+    else if(!d){w.sy=1;w.ss=null;if(!w.dt&&(w.n||w.own.length))w.dt=1;}
+    walReady[k]=1;if(w.dt||w.n!==w.b||w.bait!==w.bb)walPush(w,k);
+  }).catch(()=>{setTimeout(()=>{if(wallets[k]===w)walSync(w,k);},15000);});
+}
+async function walPush(w,k){
+  if(!window.__coins||!myId||!walReady[k])return;
+  if(walBusy[k]){walAgain[k]=1;return;}walBusy[k]=1;
+  try{for(let i=0;i<4;i++){
+    const n=w.n,bait=w.bait,stamp=Math.max(Date.now(),(w.ss||0)+1);w.dt=0;
+    let r=window.__coins.saveIf?await window.__coins.saveIf(w,stamp,w.ss):null;
+    if(r===null){const d=await window.__coins.load(),sv=d&&Number.isFinite(+d.saved)?+d.saved:null;   /* no database check: look first, then write */
+      if(d&&sv!==w.ss){walMerge(w,cleanWallet(d));w.ss=sv;w.dt=1;walStore(w,k);paintCoins();continue;}
+      r={ok:await window.__coins.save(Object.assign({},w,{saved:stamp}))};}
+    if(r.ok){w.ss=stamp;w.b=n;w.bb=bait;walStore(w,k);break;}
+    w.dt=1;if(r.err||r.saved===undefined)break;
+    const d=await window.__coins.load();if(!d)break;   /* someone else saved first: take theirs and add this device's change */
+    walMerge(w,cleanWallet(d));w.ss=Number.isFinite(+d.saved)?+d.saved:null;walStore(w,k);paintCoins();}
+  }catch(e){w.dt=1;}
+  walBusy[k]=0;if(walAgain[k]){walAgain[k]=0;walPush(w,k);}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!myId)return;const k=walletKey(),w=wallets[k];if(w&&walReady[k]&&!walBusy[k])walSync(w,k);});
+function saveWallet(){const w=wallet(),k=walletKey();w.v++;w.dt=1;walStore(w,k);walPush(w,k);paintCoins();}
 function dayReset(w){const d=today();if(w.day!==d){w.day=d;w.dg=0;w.dw=[];}}
 function owns(id){return wallet().own.includes(id);}
 function ownCount(id){return wallet().own.filter(x=>x===id).length;}

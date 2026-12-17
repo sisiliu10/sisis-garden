@@ -46,7 +46,7 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no trees round garden and farm); 640 x 560, the view follows; stream with
+- Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat stays in the bag; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
@@ -118,7 +118,11 @@ login: Supabase. Email: Resend.
   sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
-  Sowing (Sisi, 14 Dec 2026): one tap on a seed sows the one plot you tapped. No switch, no held seed, no whole-bed tag.
+  Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
+  empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
+  marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds", shows the bed rows
+  as a little map with the chosen plots lit (`vgSelMap`, in the sticky header) and prices for all of them; one tap on a seed
+  sows them all. Closing the card lets go. No switch, no held seed, no whole-bed tag. Journey "veg swipe".
   Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
   time and price on one line under it, no boxes or windows;
@@ -138,7 +142,7 @@ login: Supabase. Email: Resend.
 - Your house (`10-house.js`, Sisi 14 Dec 2026): house kinds on the cottage's spot (cottage, igloo winter-only 600, tree house 1500 + 20 wood, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day; oven: cook dishes `DISHES` in the kitchen, Ida buys one a day; tea tray: tea with the neighbour after the wish, presents at 3/6/10 hearts). Barn tools have levels 2 and 3 (`toolLv`, coins-row ids id+'b'/id+'c', `BN_UP`). Every upgrade buy shows `upWow(word,canvas,line)`. Journeys "house", "house more".
 - Level rewards (`12-levels.js`, Sisi 14 Dec 2026): every garden level gives a seed and/or a reward (`LV_GIFTS`), listed
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
-  presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tap yourself: Wave/Dance.
+  presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
 - Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi = the garden's own `drawAlpaca` sprite at 8 CSS px per pixel (Sisi: "wie Lama im Garten, kein Stilwechsel"), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
   in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
@@ -155,7 +159,7 @@ login: Supabase. Email: Resend.
   Everything is draggable (Sisi, 15 Dec 2026): cottage furniture (`hfDrag`; bought ones in `hp`, the cottage's own `CB` as offsets in `hb`) and the big garden things (`bigDrag`, offsets `bg`, `bigApply()` each frame moves DECO_AT/FIRE/HAM/...). A dashed footprint shows where it lands (green) or can't (red, it slides to the nearest free spot). Dragging a bought thing shows the Store box at the bottom (`binShow`): drop in = put away. Vegetable beds (Sisi, 15 Dec 2026): hold a built bed ~380 ms, then drag (a swipe still scrolls); offsets `vb`, `vbApply()`/`vbTick()` move VBEDS and VPLOTS in place; the next lot steps aside (`vbLotAside`). The garden's own things (`BIG_FIX`: seesaw, pool, slide, mailbox, compost, level decorations, crate, berry bush, catalogue stand, grill, bucket) move the same way after a hold, never into the Store box, never onto the hedge or the jetty path; fountain, pond and washing line stay. Journeys "cottage drag", "big drag", "bed drag", "fixed drag".
   Put away: the thing's shop sticker flies into "+ Add" (`storeFly`); "+ Add" and the bar show "Stored" stickers (`storedTiles`), tap one to take it out.
   Sounds `Sfx.lift/drop/stow`, haptics `buzz('drop')`. Bar styled like the "+ Add" card. Journey "move things".
-- Wild patches (`10-lawn.js`): while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
+- Wild patches (`10-lawn.js`): OFF since 16 Dec 2026 (`LAWN_ON=false`, Sisi: no random flowers; journeys "lawn" commented out). Was: while you're away up to 8 patches come up (tall grass, thistle, dandelion), tap to pull;
   sometimes a coin, a clover (5 coins) or a free seed (`fs`). Positions from a seeded random of your last visit, so
   visitors see the same. Row `gardens/<uid>/x/lawn`. No mower.
 - Shop = the Garden Catalogue (`10-coins.js`, Sisi 14 Dec 2026, after Panfu's furniture book; own art and names): a paper
@@ -260,15 +264,21 @@ login: Supabase. Email: Resend.
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
   (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
   on the device). Old v/w letters stay stored, hidden.
-  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): mailbox "Write", "Letter" at a friend's mailbox, "Write a letter" on
-  their friend-book page, Reply; only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
+  Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture", "Voucher";
+  Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
   pinboard), the host's mailbox shows them (`ltrAll`), Report inside. Hearts +2. Journey "friend letter".
-  Same row, same 3 a day: "Draw"/"Picture" a 24 x 24 picture in 12 palette colours (entry `p`), and "Voucher" for real life
+  Letters are written in royal-blue fountain-pen ink (Sisi, 16 Dec 2026, "auf Lamy zurückgreifen": font `Ink` = Homemade
+  Apple in `fonts/`, colour #1f3fa8, lined paper; the Write tile is a fountain pen; never a brand name or logo in the game).
+  Same row, same 3 a day: "Draw"/"Picture" with coloured pencils, NOT pixel art (Sisi, 16 Dec 2026, "auf Faber-Castell", "nicht
+  im Pixel-Stil"; the one exception to the pixel rule): a 480 x 480 sheet, 12 pencils `SK_PAL` + rubber + Undo, grainy
+  seeded strokes stored as entry `d` (`skCode`, max 12000 chars), shown smooth (`.ltrsk`); old 24 x 24 pictures (`p`)
+  still show. The pencil stickers and tiles stay pixel art. And "Voucher" for real life
   (Sisi: "real life Erlebnis"; Coffee, Walk, Picnic, Movie, Cook, Ice cream + a note, entry `g`/`t`; no money, nothing booked);
   the friend taps "Yes!" (entry `y` in their row to you), you get "<name> said yes!".
   Friendship hearts (`10-hearts.js`, own row `gardens/<uid>/x/hearts`): water 1, gift 3, pet 1, wave/hug/kiss 1 point, max 6 a
   day per friend; both sides add up to 0-5 hearts (6/18/40/80/140), shown on the tap card and the friend's page; a new heart pays
-  10 coins per heart. Journey "friend hearts". No harvesting together (Sisi, 15 Dec 2026).
+  10 coins per heart. Journey "friend hearts". Dates (Sisi, 16 Dec 2026): a "Date" sticker on the friend card and "♥ Ask on a date" in the friend book send an invite
+  (place `g:<garden>:date`); both sit at the café's candle table (seats 7/8), hearts rise, after 60 s +3 points once a day (`dt`). Friends only, not on CrazyGames. Journey "date". No harvesting together (Sisi, 15 Dec 2026).
   Likes and views (`12-likes.js`, Sisi 15 Dec 2026: everyone designs their spaces and gets likes and views): any signed-in
   visitor likes the host's garden or cottage with the heart sticker in the top row (only `gardens/<guest>/x/like-<host>`,
   g/h) and counts as one view a day (`view-<host>`); the host's game adds them up (blocked people left out) into its
