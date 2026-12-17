@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026: Motto-Garten, erster Entwurf Cottagecore (Branch, nicht live)
+- Sisi: Personalisierung "komplett", Motto-Gärten (Sci-Fi, Cottagecore, Bausteine, Zauberschule, Y2K); "ja" zu einem ersten Motto als Entwurf.
+- `10-style.js`: Stile sind Daten (`GSTYLES`), die Teile setzen (Himmel, Hügel, Hecke, Wiese, Zaun, Haus, Brunnen, Deck, Beet, Musik); Zeichencode fragt `gsty()` und fällt sonst auf Classic zurück. Gekauft wie Häuser (SHOP-Gruppe 'Style', `own`), gezeigt über `gt` in der Coins-Zeile (öffentlich, auch in `bridge.js` gespeichert). "+ Add" -> "Style" (Karte wie "Your house"). Cottagecore 1500 Coins (meine Annahme).
+- Cottagecore: warmer Himmel, Salbei-Hügel, Rosenhecke (Dez: Hagebutten), Wildblumen nur in zwei Streifen, Weidenzaun mit Rosenbogen am Tor, Strohdachhaus mit Fachwerk und Kletterrose (nur statt der Hütte), Ziehbrunnen im Lavendelring statt Springbrunnen (gleiche Stelle, kein Sprühwasser), Holzdeck am Pool, Weidenrand an Beeten und Farmzaun, eigene Folk-Musik. Layout unverändert.
+- Journey "garden style" (D/P). --quick: nur "P sign in" rot (bekannt rot auf main).
+- Gefunden: `bridge.js` `__coins.doc()` speichert `pa`, `hp`, `hb`, `bg`, `vb`, `dug`, `cut` nicht auf dem Server: Wege und verschobene Möbel bleiben nur auf dem Gerät. Nicht angefasst, an Sisi gemeldet.
+
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
   2 rows of 3, computer one row of 6). Kept: three guests, timer, combo, warm-up numbers. The extras stay drawn in the code.

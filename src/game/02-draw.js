@@ -13,26 +13,28 @@ function snowCap(cx,cy,r){const cap=r>=5?3:2;
 /* ================= background ================= */
 function drawBG(){const W0=W;W=BW;try{drawBGIn();}finally{W=W0;}}   // the whole garden's width, also when zoomed in
 function drawBGIn(){
-  X=bgc; const r=rng(7), hz=OY+104, win=winterOn();
+  X=bgc; const r=rng(7), hz=OY+104, win=winterOn(), T=gsty();   /* T: the garden style (10-style.js); a part it doesn't set keeps the classic look */
   worldEl.classList.remove('snow');   // the lawn is green all year, so the plant names keep their usual colours
   // sky: one smooth gradient row by row (no hard colour bands)
-  {const a=[0x6f,0xa6,0xe3],b=[0x9c,0xc8,0xf1];R(0,0,W,H,'#6fa6e3');
+  {const a=T.sky?hex(T.sky[0]):[0x6f,0xa6,0xe3],b=T.sky?hex(T.sky[1]):[0x9c,0xc8,0xf1];R(0,0,W,H,T.sky?T.sky[0]:'#6fa6e3');
    for(let y=0;y<hz;y++){const k=Math.pow(Math.max(0,(y-(hz-90))/90),1.5);X.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';X.fillRect(0,y,W,1);}}
-  for(let x=-6;x<W+12;x+=8+Math.floor(r()*6)){const rr=5+Math.floor(r()*7),y=hz-10-Math.floor(r()*8);disc(x,y,rr,'#dcefff');disc(x-1,y-1,rr-1,'#ffffff');}
-  R(0,hz-6,W,10,'#dcefff');
-  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),'#a8e0da');R(x,Math.round(hz-h+6),1,1,'#c4ece6');
+  for(let x=-6;x<W+12;x+=8+Math.floor(r()*6)){const rr=5+Math.floor(r()*7),y=hz-10-Math.floor(r()*8);disc(x,y,rr,T.haze?T.haze[0]:'#dcefff');disc(x-1,y-1,rr-1,T.haze?T.haze[1]:'#ffffff');}
+  R(0,hz-6,W,10,T.haze?T.haze[0]:'#dcefff');
+  const H1=T.hills?T.hills[0]:['#a8e0da','#c4ece6'],H2=T.hills?T.hills[1]:['#86d0c4','#a3ddd2'];
+  for(let x=0;x<W;x++){const h=15+6*Math.sin(x*.032+1)+4*Math.sin(x*.09+2)+2*Math.sin(x*.21);R(x,Math.round(hz-h+6),1,Math.round(h+10),H1[0]);R(x,Math.round(hz-h+6),1,1,H1[1]);
     if(win){const y=Math.round(hz-h+6),c=2+Math.round(Math.max(0,h-14)/2.5)+((x*5)%7<2?1:0);R(x,y,1,c,'#eef6f8');R(x,y,1,1,SNW.hi);R(x,y+c,1,1,'#cfe6e8');}}
-  for(let x=0;x<W;x++){const h=9+5*Math.sin(x*.047+3)+3*Math.sin(x*.13+1);R(x,Math.round(hz-h+10),1,Math.round(h+10),'#86d0c4');R(x,Math.round(hz-h+10),1,1,'#a3ddd2');
+  for(let x=0;x<W;x++){const h=9+5*Math.sin(x*.047+3)+3*Math.sin(x*.13+1);R(x,Math.round(hz-h+10),1,Math.round(h+10),H2[0]);R(x,Math.round(hz-h+10),1,1,H2[1]);
     if(win){const y=Math.round(hz-h+10),c=1+((x*3)%5<2?1:0)+(h>13?1:0);R(x,y,1,c,'#e4f1f0');R(x,y,1,1,'#f6fbfb');}}
   const top=x=>Math.round(OY+116+3*Math.sin(x*.045)+2*Math.sin(x*.12+1));
-  for(let x=0;x<W;x++) R(x,top(x),1,OY+144-top(x),'#5aa84a');
-  for(let i=0;i<Math.ceil(W/38);i++){const x=Math.floor(r()*W),y=OY+122+Math.floor(r()*8);ell(x,y,9+Math.floor(r()*6),4,'#7b4f33');ell(x-1,y-1,8+Math.floor(r()*4),3,'#9a6a46');ell(x-2,y-2,4,1,'#b4825a');}
-  for(let x=-4;x<W+8;x+=5+Math.floor(r()*5)){const y=top(x)+2+Math.floor(r()*5),rr=3+Math.floor(r()*4);disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#4f9e43');R(x-1,y-rr+1,2,1,'#6cbc58');if(win)snowCap(x,y,rr);}
-  for(let x=-4;x<W+8;x+=7+Math.floor(r()*7)){const y=OY+134+Math.floor(r()*6),rr=3+Math.floor(r()*3);disc(x,y,rr,'#3c8a3a');disc(x-1,y-1,rr-1,'#58a84a');if(win)snowCap(x,y,rr);}
+  for(let x=0;x<W;x++) R(x,top(x),1,OY+144-top(x),T.band||'#5aa84a');
+  const BU=T.bush||['#3c8a3a','#4f9e43','#6cbc58'];
+  for(let i=0;i<Math.ceil(W/38);i++){const x=Math.floor(r()*W),y=OY+122+Math.floor(r()*8);const ea=9+Math.floor(r()*6),eb=8+Math.floor(r()*4);if(T.bush)continue;ell(x,y,ea,4,'#7b4f33');ell(x-1,y-1,eb,3,'#9a6a46');ell(x-2,y-2,4,1,'#b4825a');}   /* bare earth patches: not in a styled garden */
+  for(let x=-4;x<W+8;x+=5+Math.floor(r()*5)){const y=top(x)+2+Math.floor(r()*5),rr=3+Math.floor(r()*4);disc(x,y,rr,BU[0]);disc(x-1,y-1,rr-1,BU[1]);R(x-1,y-rr+1,2,1,BU[2]);if(win)snowCap(x,y,rr);}
+  for(let x=-4;x<W+8;x+=7+Math.floor(r()*7)){const y=OY+134+Math.floor(r()*6),rr=3+Math.floor(r()*3);disc(x,y,rr,BU[0]);disc(x-1,y-1,rr-1,T.bush?BU[1]:'#58a84a');if(win)snowCap(x,y,rr);}
   // hedge flowers, not in December: flowers between snow caps clash (Vera); r() is still drawn, so nothing else moves
-  for(let i=0;i<W/6;i++){const x=Math.floor(r()*W),y=OY+120+Math.floor(r()*20),c=r()<.7?'#e2483c':'#f3a73a';if(win)continue;R(x-1,y,3,1,c);R(x,y-1,1,3,c);R(x,y,1,1,'#ffd9a0');}
+  for(let i=0;i<W/6;i++){const x=Math.floor(r()*W),y=OY+120+Math.floor(r()*20),c=r()<.7?'#e2483c':'#f3a73a';if(T.rose){if(i%3)continue;if(win){R(x,y,2,2,'#d9483b');R(x,y,1,1,'#e9b9a9');continue;}const rc=T.rose[i%2];R(x-1,y-1,3,3,rc);R(x,y,1,1,i%2?'#f2d16b':'#e8506c');continue;}if(win)continue;R(x-1,y,3,1,c);R(x,y-1,1,3,c);R(x,y,1,1,'#ffd9a0');}   /* a styled hedge: climbing roses, hips in December */
   const gt=OY+140;
-  const L=['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
+  const L=T.lawn?T.lawn.concat(['#6bb35c','#8fd17c']):['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
   R(0,gt,W,TH-gt,L[0]);
   for(let x=0;x<W;x++){if(Math.sin(x*.7)+Math.sin(x*.23)>.3)R(x,gt,1,1,L[1]);}
   R(0,gt+1,W,1,L[2]);
@@ -40,14 +42,16 @@ function drawBGIn(){
   const lawnHeight=TH-gt-(WORLD_H-600);
   const n=Math.floor(W*lawnHeight/90);
   for(let i=0;i<n;i++){const x=Math.floor(r()*W),y=gt+4+Math.floor(r()*(lawnHeight-4)),c=r()<.5?L[2]:'',k=r()<.3;if(!c)continue;R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);if(k){R(x+4,y-1,1,2,c);R(x+3,y,1,1,c);}}   /* calmer lawn (Sisi, 15 Dec 2026): half the tufts, one soft green */
-  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(lawnHeight-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)];R(x,y,1,1,c);if(r()<.4)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
+  if(!win)for(let i=0;i<n/5;i++){const x=Math.floor(r()*W),y=gt+6+Math.floor(r()*(lawnHeight-6)),c=['#e85a5a','#5a86e8','#ffffff','#ffffff','#f2c94c'][Math.floor(r()*5)],c2=r()<.4;if(T.wild)continue;R(x,y,1,1,c);if(c2)R(x+1,y+2,1,1,'#ffffff');}   // tiny flowers in the grass, not in December
   // skills area: path, hedge with a gate
   const fy=OY+410, px0=OX+113, pe=OY+DOCK.y0+2;
   for(let i=0;i<(pe-fy)/5;i++){r();r();}   /* the paths are your own now (10-paths.js); r() still drawn so nothing else moves */
   drawPondBG(r);
   X.save();X.translate(OX,OY);farmLandscape(win);pthDraw();X.restore();
-  for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
-  [OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
+  if(T.fence==='wattle'){for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;r();}gsFence(fy,OX+100,OX+137,win,W);}   /* r() still drawn so nothing else moves */
+  else for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
+  if(T.fence!=='wattle')[OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
+  if(T.wild)gsWildRows(gt,fy,W,win);
   /* the pool deck is drawn with the pool (drawPool), so it moves when you drag the pool */
   X=g;
 }
@@ -544,7 +548,7 @@ function drawPlant(p,t){
 /* ================= fountain ================= */
 function drawPool(t){
   const {x0,x1,y0,y1}=POOL;
-  {const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
+  if(gsty().deck==='wood')gsDeck(POOL);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
     for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+(((y-P.y0+7)/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
     R(P.x0-7,P.y0-7,P.x1-P.x0+14,1,'#d6d0c5');R(P.x0-1,P.y0-1,P.x1-P.x0+2,P.y1-P.y0+2,'#7d766b');
     [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
@@ -611,6 +615,7 @@ function drawSwimmer(x,y,look,o){
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
 function drawFountain(t){
+  if(gsty().well){drawWell(t);return;}
   if(iceOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
   ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');

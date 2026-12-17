@@ -43,14 +43,16 @@ const Lofi=(()=>{
     // the treehouse: airy and slow, wind chimes high up (Fmaj7 G6 Em7 Am7)
     tree:[[[53,60,64,69],[55,62,64,71],[52,59,62,67],[57,64,67,72]],[41,43,40,45],[84,86,88,91,93,95]],
     // the forest: a kalimba in D dorian (Dm C Bb C), wooden knocks, now and then a flute
-    forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]]};
+    forest:[[[50,57,62,65],[48,55,60,64],[46,53,58,62],[48,55,60,64]],[38,36,34,36],[74,77,79,81,84]],
+    // the Cottagecore garden (10-style.js): a folk tune in G (G C Em D), a plucked guitar, a soft shaker, a flute in the meadow
+    cottage:[[[55,59,62,67],[48,55,60,64],[52,55,59,64],[50,54,57,62]],[43,36,40,38],[74,76,79,81,83,86]]};
   // the café's walking bass: one note a beat, the last one steps into the next chord's root
   const WALK=[[41,45,48,42],[43,47,50,41],[40,43,47,44],[45,48,52,39],[38,41,45,42],[43,44,47,37],[36,40,43,44],[45,49,52,40]];
   // the café's tune: eight composed bars [step, note, length in 16ths]; on the second time round the piano improvises softly
   const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
     [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
     [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
-  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68},NOVINYL={focus:1,arcade:1};
+  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
@@ -156,7 +158,15 @@ const Lofi=(()=>{
     if(i===0||i===10&&bar%2)kickSoft(t);
     if(i===4||i===12)hit(t,900,'bandpass',.11,.07);
     if(i===8&&bar%4>=2&&Math.random()<.4)flute(mtof(pick(PENTA)),t,S16*6,.03);}
+  // the Cottagecore garden: a guitar picking the chord up and down, a bass on one and three, a shaker, now and then a flute
+  function playCottage(i,t){const c=bar%4,ch=CH[c],K=[0,2,1,3,2,1,3,2];
+    if(i%2===0)tone(mtof(ch[K[(i/2)%8]%ch.length]),t,S16*3,.034,'triangle');
+    if(i===0||i===8)tone(mtof(BASS[c]+(i?7:0)),t,S16*6,.13,'sine');
+    if(i%4===2)hit(t,6500,'highpass',.014,.04);
+    if(i===0&&bar%2===0)kickSoft(t);
+    if((i===4||i===12)&&bar%4>=2&&Math.random()<.45)flute(mtof(pick(PENTA)),t,S16*5,.028);}
   function play(i,t){
+    if(moodK==='cottage')return playCottage(i,t);
     if(moodK==='focus')return playFocus(i,t);
     if(moodK==='arcade')return playChip(i,t);
     if(moodK==='cafe')return playCafe(i,t);

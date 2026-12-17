@@ -48,7 +48,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();vbTick();pthTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -163,7 +163,7 @@ function updateRest(dt,t){
         for(let i=0;i<3;i++)spawn({kind:'pop',x:c.px-6+i*6,y:c.top-2-(i%2)*3,vy:-9-i*2,life:1.1});}}
     if(av.water<=0){av.water=0;av.pourFor=null;waterFx=null;refreshLabels();}
   }
-  sprayT+=dt;if(sprayT>.07&&!iceOn()){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-25,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
+  sprayT+=dt;if(sprayT>.07&&!iceOn()&&!gsty().well){sprayT=0;spawn({kind:'spray',x:FOUNT.x,y:FOUNT.y-25,vx:(Math.random()-.5)*16,vy:-10-Math.random()*8,floor:FOUNT.y-17,life:2});}
   petalT+=dt;
   if(petalT>.8){petalT=0;projects().filter(p=>p.kind==='plum'&&stageOf(p)===4&&waterOf(p)>=35).forEach(p=>{const [px,py]=posOf(p),s=scaleOf(p);spawn({kind:'petal',x:px+(Math.random()*16-8)*s,y:py-(18+Math.random()*8)*s,vx:4+Math.random()*4,vy:5,floor:py+6,life:6});});}
   parts.forEach(q=>{

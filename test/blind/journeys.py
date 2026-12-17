@@ -3252,6 +3252,40 @@ JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHO
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
 
 
+def garden_style(pw, chk, device):
+    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). Draft: Cottagecore. + Add -> Style, two taps buy it,
+    the garden's background is redrawn in the style (warm sky at the horizon), Classic is one tap back."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("gstyle")
+    G = lambda: pg.evaluate("()=>window.__gstyle.get()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    sky = lambda: pg.evaluate("()=>window.__gstyle.sky()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Gs")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(2000)}")
+        chk("you start in the classic garden", G() == "", G())
+        before = sky()
+        c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        c.press(c.btn("Style")); pg.wait_for_timeout(400)
+        chk("+ Add -> Style opens the style card", pg.evaluate("()=>document.getElementById('vegM').classList.contains('show')&&document.getElementById('vegT').textContent") == "Garden style")
+        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(300)
+        chk("the first tap only asks", G() == "" and V()["coins"] == 2000, str(V()["coins"]))
+        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("the second tap buys Cottagecore for 1500 coins and uses it", G() == "gscot" and V()["coins"] == 500, G() + " " + str(V()["coins"]))
+        after = sky()
+        chk("the garden is redrawn in the style (the sky near the horizon turns warm)", after != before and after[0] > before[0], str(before) + " -> " + str(after))
+        pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
+        chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D garden style", garden_style, DESKTOP), ("P garden style", garden_style, PHONE)]
+
+
 def house_more(pw, chk, device):
     """Sisi, 15 Dec 2026 ("Alles ok go"): tool levels, the tree house, the kitchen oven with dishes for Ida, tea on the porch."""
     c = Ctx(pw, device); pg = c.pg
