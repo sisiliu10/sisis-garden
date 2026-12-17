@@ -1439,6 +1439,12 @@ def password_login(pw, chk, device):
         c.press(pg.get_by_role("button", name="Help")); pg.wait_for_timeout(600)
         chk("Help has Sign out and nothing about passwords", wait_seen(pg, c.btn("Sign out"), 3000) and c.btn("Set password").count() == 0
             and "password" not in pg.locator("#help").inner_text().lower())
+        # Delete account (App Store 5.1.1(v), 17 Dec 2026): the first tap only asks, the second sends 'delete-me'
+        pg.evaluate("()=>{window.__ai=[];window.__aiReply=b=>{if(b&&b.kind==='delete-me'){sessionStorage.setItem('delme','1');return{ok:true};}return null;};}")
+        c.press(c.btn("Delete account")); pg.wait_for_timeout(300)
+        chk("Delete account asks once more first", seen(c.btn("Tap again: all gone")) and not pg.evaluate("()=>(window.__ai||[]).some(b=>b&&b.kind==='delete-me')"))
+        c.press(c.btn("Tap again: all gone")); pg.wait_for_timeout(1200)
+        chk("the second tap asks the server to delete the account", pg.evaluate("()=>sessionStorage.getItem('delme')==='1'"))
         pg.goto(BASE + "?u=out")
         em = pg.get_by_placeholder("your@email.com")
         chk("the login screen is one email field and one button", wait_seen(pg, em, 8000) and pg.locator("#gate input[type=password]").count() == 0

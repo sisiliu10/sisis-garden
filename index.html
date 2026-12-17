@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10285],["09-cuelume.js",10374],["09-sound.js",12426],["10-play.js",12674],["10-fish.js",13199],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14572],["10-potion.js",14665],["10-car.js",14937],["10-toys.js",15077],["10-zoo.js",15256],["10-whimsy.js",15682],["10-veg.js",16031],["10-gift.js",16944],["10-hearts.js",17006],["10-letter.js",17072],["10-travel.js",17267],["10-flora.js",17414],["10-lawn.js",17566],["10-alpaca.js",17714],["03-barn.js",18089],["10-folk.js",18303],["10-town.js",18344],["10-serve.js",18454],["10-burger.js",18739],["10-house.js",20235],["10-cave.js",20551],["10-arcade.js",20749],["10-crush.js",20970],["10-twofold.js",21174],["10-claw.js",21490],["10-booth.js",21675],["10-coop.js",21822],["10-egg.js",22263],["10-hive.js",22375],["11-sfx.js",22557],["12-compost-chat.js",22846],["12-safety.js",23008],["12-pinboard.js",23102],["12-records.js",23181],["12-polish.js",23225],["12-likes.js",23437],["12-levels.js",23560],["12-juice.js",23684],["12-portal.js",23879],["12-first.js",23968],["13-loop.js",24087]],"gl":3,"b":27390};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1214],["03-kitchen.js",1920],["03-arcroom.js",2110],["03-treehouse.js",2514],["03-forest.js",2654],["03-cafe.js",3384],["03-cafe-art.js",4851],["03-cafe-yard.js",5345],["03-focus.js",5632],["04-quiz.js",5902],["04-games.js",6551],["04-party.js",6752],["04-hang.js",6876],["04-slf.js",6986],["04-draw.js",7087],["05-live.js",7290],["06-ui.js",7395],["07-world.js",7664],["07-worldmap.js",8042],["07-thought.js",8267],["07-thought2.js",8786],["07-voyage.js",9135],["07-group.js",9181],["08-garden.js",9356],["08-friendbook.js",10008],["08-ideas.js",10285],["09-cuelume.js",10374],["09-sound.js",12426],["10-play.js",12674],["10-fish.js",13199],["10-dogsheet.js",13611],["10-shiba.js",13613],["10-coins.js",13672],["10-paths.js",14572],["10-potion.js",14665],["10-car.js",14937],["10-toys.js",15077],["10-zoo.js",15256],["10-whimsy.js",15682],["10-veg.js",16031],["10-gift.js",16944],["10-hearts.js",17006],["10-letter.js",17072],["10-travel.js",17267],["10-flora.js",17414],["10-lawn.js",17566],["10-alpaca.js",17714],["03-barn.js",18089],["10-folk.js",18303],["10-town.js",18344],["10-serve.js",18454],["10-burger.js",18739],["10-house.js",20235],["10-cave.js",20551],["10-arcade.js",20749],["10-crush.js",20970],["10-twofold.js",21174],["10-claw.js",21490],["10-booth.js",21675],["10-coop.js",21822],["10-egg.js",22263],["10-hive.js",22375],["11-sfx.js",22557],["12-compost-chat.js",22846],["12-safety.js",23008],["12-pinboard.js",23102],["12-records.js",23181],["12-polish.js",23225],["12-likes.js",23437],["12-levels.js",23560],["12-juice.js",23684],["12-portal.js",23884],["12-first.js",23973],["13-loop.js",24092]],"gl":3,"b":27395};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797511886',
+      release: 'garden@1797518715',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797511886'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797518715'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -26604,7 +26604,12 @@ let buzzWant=null,buzzSw=null,buzzN=0;
 function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
     const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);buzzSw=l;}
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
-function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
+/* the iOS app (Capacitor): real Taptic Engine taps instead of the switch trick */
+const BUZZ_CAP={tap:'LIGHT',tick:'LIGHT',drop:'MEDIUM',double:'MEDIUM',win:'HEAVY'};
+function buzzCap(kind){try{const H=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(!H)return false;
+  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});return true;}
+  H.impact({style:BUZZ_CAP[kind]||'LIGHT'});if(kind==='double')setTimeout(()=>{try{H.impact({style:'LIGHT'});}catch(e){}},90);return true;}catch(e){return false;}}
+function buzzNow(kind){buzzN++;if(buzzCap(kind))return;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
 /* short ticks at set times (ms), started now while the finger has just let go: an iPhone only ticks inside that moment,
    so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
@@ -27385,7 +27390,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797511886"></script>
+<script src="config.js?v=1797518715"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -27515,6 +27520,9 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
   const showGate = (msg, form) => { gate.hidden = false; gateArt(); if (form) gate.querySelector('.gcard').classList.remove('code'); gSay(...(Array.isArray(msg) ? msg : [msg || ''])); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
+  // the iOS app (app/, Capacitor around this page, Sisi 17 Dec 2026): email code only. Google blocks its sign-in inside an
+  // app's web view, and with no Google there Apple's rule 4.8 (offer Sign in with Apple too) doesn't apply.
+  const IOS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
   // smaller (whole pixels: the pixel font stays sharp).
@@ -27553,7 +27561,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '17.12. 13:51';
+  const BUILD = '17.12. 15:45';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -28568,7 +28576,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 13:51';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 17.12. 15:45';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -28577,8 +28585,28 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
+    box.appendChild(deleteButton());
     if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+  }
+
+  // Delete account (Sisi, 17 Dec 2026; the App Store asks for it, guideline 5.1.1(v)): two taps, then the server
+  // (functions/agents, kind 'delete-me') removes every row you own and your login. Nothing comes back.
+  function deleteButton() {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Delete account';
+    let armed = 0, busy = false;
+    b.onclick = async () => {
+      if (busy) return;
+      if (!armed) { b.textContent = 'Tap again: all gone'; armed = setTimeout(() => { armed = 0; b.textContent = 'Delete account'; }, 5000); return; }
+      clearTimeout(armed); armed = 0; busy = true; b.textContent = 'Deleting\u2026';
+      let ok = false;
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'delete-me' } }); ok = !error && data && data.ok; } catch (e) {}
+      if (!ok) { busy = false; b.textContent = 'Didn\u2019t work. Try again'; return; }
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      try { localStorage.clear(); } catch (e) {}
+      setTimeout(() => location.reload(), 250);
+    };
+    return b;
   }
 
   function openImport() {
@@ -28790,6 +28818,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   const dropTicket = () => { try { localStorage.removeItem(HKEY); } catch (e) {} };
   if (!SOLO) fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
     const ex = (s && s.external) || {};
+    if (IOS_APP) return;
     $('gGoogle').hidden = !ex.google; $('gApple').hidden = !ex.apple; altOn = !!(ex.google || ex.apple);
     if (altOn && !gForm.hidden) $('gAlt').hidden = false;
   }).catch(() => {});

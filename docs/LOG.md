@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 17 Dec 2026: iOS-App vorbereitet (Branch, nicht live)
+- Sisi: "will App Store app daraus machen". `app/`: Capacitor-9-Hülle (Swift Package Manager), lädt garden.sisi-liu.de,
+  Offline-Seite, Icon und Startbild aus dem Blumen-Icon, nur iPhone, Hochformat, Texte für Kamera/Mikro/Sprache.
+- Im Spiel: in der App nur E-Mail-Code (Google/Apple aus, sonst greift Apples Regel 4.8), echte Haptik. Überall neu:
+  Help -> "Delete account" (zweimal tippen; agents 'delete-me' löscht alle eigenen Zeilen und das Login). `privacy.html` neu.
+- Schritte für Sisi und Review-Risiken: `docs/APPSTORE.md`. --quick ALL PASS (Journey "sign in" prüft Delete account).
+- Annahme: Bundle-ID `de.sisiliu.garden`; nicht auf einem echten iPhone getestet (kein Mac in der Cloud).
+
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
   2 rows of 3, computer one row of 6). Kept: three guests, timer, combo, warm-up numbers. The extras stay drawn in the code.

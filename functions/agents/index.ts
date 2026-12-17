@@ -8,6 +8,7 @@
 // (to) and NOTIFY_FROM (a sender on the Resend domain). No address lives in this file.
 // Hard limits so the bill stays tiny: 1 agent round and 15 quizzes per person per day, 150 calls a day for everyone,
 // 3000 calls a month in total (worst case about 2 USD with Claude Haiku 5.5).
+// Delete account (kind 'delete-me'): the player's own rows and login, see below.
 // Reports (kind 'report'): a player reports another player or writes to the keeper; stored in a row only the keeper can
 // read and mailed to her with the same Resend secrets. At most 10 a day per player.
 // Café Ida (kind 'npc', Sisi, 5 Dec 2026): a player talks to Ida, the café host. Only with the Anthropic key, never the
@@ -397,6 +398,18 @@ Answer only with JSON: {"reply":"what Ida says","mood":"happy|warm|neutral|cool|
     if (kept.added || kept.forgot) console.log('npc kept', kept.added, kept.forgot);
     const face = ['happy', 'warm', 'neutral', 'cool', 'laugh', 'think'].includes(j?.mood) ? j.mood : 'warm';
     return out({ reply, mood: face, ...(row ? npcView(row) : { stage }) });
+  }
+
+  if (body?.kind === 'delete-me') {
+    // Delete account (Sisi, 17 Dec 2026; App Store guideline 5.1.1(v)): the player asked for it in the game (two taps).
+    // Gone: every row they own (garden, private data, likes, letters, gifts they wrote), the keeper's city row about them,
+    // then the login itself. Reports about them stay with the keeper. The keeper's own account can't delete itself here.
+    if (user.id === OWNER) return out({ error: 'owner' });
+    const { error: e1 } = await admin.from('docs').delete().eq('owner', user.id);
+    if (e1) return out({ error: 'save' });
+    await admin.from('docs').delete().eq('path', 'data/users/' + OWNER + '/geo/' + user.id);
+    const { error: e2 } = await admin.auth.admin.deleteUser(user.id);
+    return out(e2 ? { error: 'auth' } : { ok: true });
   }
 
   if (body?.kind === 'report') {
