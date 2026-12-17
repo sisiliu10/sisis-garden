@@ -12,9 +12,9 @@ var GSTYLES=[
   /* Fairy Cottage (Sisi, 17 Dec 2026: "Cottagecore / fairy sollte 1 sein"; the id stays gscot; after her photos her photos "Fairy Garden Vibes": blue hour, golden-lit trees, string lights, lanterns
      along the path, peonies, a white cottage with a sage door, a white picket fence, a stone birdbath, crocuses and a bunny) */
   {id:'gscot',n:'Fairy Garden',p:1500,
-    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:['#8fa0d6','#c9a6e8'],
+    sky:['#1f3fa8','#8fa0d6'],haze:['#7a90c2','#c9a6e8'],back:'fairy',cloud:'none',
     band:'#1f5a2e',bush:['#1f5a2e','#2f7a3a','#cf7652'],rose:['#f4a7b9','#eba3bb'],
-    lawn:['#4f9e43','#3c8a3a','#5c9a3c'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
+    lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10],[118,326,22,7]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'wood',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
@@ -205,9 +205,10 @@ function gsBack(k,hz,W0,win){
         if(fl&&!win){const br=rng(x*7+dy);for(let k=0;k<r0;k++){const px=x-r0+3+Math.floor(br()*(2*r0-6)),py=y-r0+3+Math.floor(br()*(2*r0-5));if(Math.hypot(px-x,py-y)>r0-3)continue;R(px,py,2,2,fl);R(px,py,1,1,'#fffdf7');}}
         if(win)snowCap(x,y,r0);}
       R(0,hz+dy+6,W0,24,dy<-10?'#10241a':'#1f5a2e');}
-    for(let x=6;x<W0;x+=46){R(x,hz-2,3,22,'#3b2a22');R(x,hz-2,1,22,'#cf7652');}
-    for(let x0=7;x0+46<W0+46;x0+=46){for(let x=x0;x<x0+46;x++){const u=(x-x0)/46,y=hz-4+Math.round(Math.sin(u*Math.PI)*7);R(x,y,1,1,'#1d1a22');
-        if((x-x0)%6===3){R(x,y+1,2,2,'#ffd23f');R(x,y+1,1,1,'#fffdf7');}}}}
+    /* string lights swagging from crown to crown at different heights, no posts */
+    const sr=rng(9);let x0=-4,y0=hz-6;while(x0<W0){const w=34+Math.floor(sr()*24),y1=hz-12+Math.floor(sr()*12),sag=5+Math.floor(sr()*5);
+      for(let x=x0;x<x0+w;x++){const u=(x-x0)/w,y=Math.round(y0+(y1-y0)*u+Math.sin(u*Math.PI)*sag);R(x,y,1,1,'#1d1a22');if((x-x0)%6===3){R(x,y+1,2,2,'#ffd23f');R(x,y+1,1,1,'#fffdf7');}}
+      x0+=w;y0=y1;}}
   else if(k==='neon'){   /* a hill city at dusk: three layers of towers stacked up a slope, lit windows, neon boards, a monorail */
     const r=rng(41);
     for(const [dy,body,edge,wl,step] of [[-34,'#221a42','#2d2d35',.25,9],[-18,'#2d2d35','#4a3830',.4,11],[-4,'#3b2a22','#4a3830',.5,13]]){
@@ -235,6 +236,9 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
   else if(k==='crocus'){const r=rng(83);   /* a calm lawn; crocuses, lanterns and bunnies only where they mean something (Sisi: "simple") */
     for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6)),c=r()<.5?'#3c8a3a':'#5f9a50';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
     const at=(cx,cy)=>[OX+cx,OY+cy];
+    /* light falls on the grass: stepped pools under the lanterns, the fire and the lit door (palette steps, no glow) */
+    const pool=(cx,cy,rx)=>{const [x,y]=at(cx,cy);ell(x,y,rx,Math.round(rx*.42),'#4f9e43');ell(x,y,Math.round(rx*.66),Math.round(rx*.28),'#6f9f4a');ell(x,y,Math.round(rx*.36),Math.round(rx*.16),'#82b05a');};
+    [[46,186,12],[74,186,12],[95,410,12],[145,410,12],[40,238,11],[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));
     if(!win)[[30,178],[106,178],[96,274],[146,276],[18,402],[60,404],[176,404],[222,402],[150,236],[30,330],[200,350]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
     [[46,184],[74,184],[95,408],[145,408],[40,236]].forEach(([a,b])=>gsLantern(...at(a,b)));
     [[62,306,1],[186,330,-1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
