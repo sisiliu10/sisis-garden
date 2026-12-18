@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 18 Dec 2026, house card pixel fixes (thread "Fix pixel errors in house cards")
+- Sisi sent a phone shot of "Your house": "Pixel Fehler bitte überarbeiten".
+- Tree house: the winter snow lay as flat blobs over and beside the crown; now caps follow each crown's curve inside its dark edge, plus snow on the gable.
+- Cottage: icicles were white on cream (looked loose), now blue-grey; the orange roof highlights hide under snow.
+- Card: no 55% fade for things you can't afford (alpha against the palette rule); the coin number goes red instead, like the wood. The bench picture lost its floating doormat.
+
 ## 18 Dec 2026: Vibrieren beim Wischen über Plots (live)
 - Sisi: "Beim Wischen über die einzelnen Plots bitte so ein Vibrieren". `vgSelAdd` ruft jetzt `buzzLive('tap')` (12-juice.js): sofort, auch mit dem Finger noch auf dem Glas, wo das Gerät es kann (Android `navigator.vibrate`, später die iOS-App mit Taptic Engine); sonst wie bisher beim Loslassen.
 - iPhone Safari kann das nicht: Apple hat mit iOS 26.5 das programmierte Ticken über den versteckten Schalter abgestellt (ios-haptics README); es tickt nur noch bei einem echten Tipp direkt auf einen Schalter. Damit sind vermutlich alle Web-Vibrationen auf aktuellen iPhones stumm. Lösung dort: die App (PR #7).
@@ -27,6 +33,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Runde: Pilzhaus bleibt (Fairy-Template hat zwei Häuser, `houses`, Mix-Wahl über gp-Teil `v`), Frösche auf den Seerosen (`gsFrogs`). Dann Sisi: "simple, but highly visually appealing, pixel style, don't stick to 1 color code, personality, normal garden is default, fairy garden is ONE template, perfect it": heißt wieder "Fairy Garden"; hellere Wiese, Blütenbäume (rosa, weiß, lila) und erste Sterne im Hintergrund, lila Wolken; Krokusse (vier Farben), Laternen und Hasen nur an festen Stellen (Haustür, Tor, Feuerstelle, Wiesen) statt verstreut; Blaumeise hüpft am Vogelbad, Glühwürmchen (`gsLife`); etwas davon auch auf der Farm. Mix-Karte: Überschriften über den Reihen, größer.
 - Art-Pass Fairy Garden (Sisi "Jo" zu Style-Sheet + Komposition): Style-Sheet `/mnt/project-files/motto/fairy-style-sheet.png` (Umriss im dunkleren Eigenton, Licht oben links, Bodenschatten, Detail-Dichte, Dreieck Haus-Feuer-Teich). Vogelbad neu nach den Regeln, Hase mit Umriss und nur noch einer, Krokusse 11 -> 6 neben den Helden, dritte Wildblumenwiese raus, Blütenkronen hinten im festen Rhythmus statt zufällig, Teichsteine mit Licht oben links.
 - 18.12., Sisi "Ja" zu Schritt 3: Pilzhaus als handschattiertes Sprite (`tools/fg_heroes.py` -> `FG_MUSH`, `fgSprite`), Feuerring aus Feldsteinen nach dem Style-Sheet (`fgFireStones`, nur mit `firepit`). Sisi "Ja" (Preis 1500 bleibt, Wege/verschobene Möbel auf den Server): `bridge.js` `doc()` speichert jetzt hp/hb/bg/vb/pa/dug/cut; beim ersten Laden gewinnt der Server, die eigenen nur wo der Server keine hat. --quick: nur sign in (Codeboxen) und pool ice, beide schon auf main rot.
+- 18.12.: Admin hat alle Styles (`gsAdminOwn`). Neon-Runde: Pool/Flamingo/Wippe gezeigt, Sisi "wie vorher" -> zurück; live gingen Agenten-Lama (Brille, Ohrstöpsel, schwarze Decke) und "Your house" als Kachel in der Style-Karte (Haus-Knopf im + Add weg). Fix: Hintergrund zeigte nach dem Laden noch Classic, obwohl Haus/Brunnen schon Neon waren (gsTick merkte sich den Stil, nicht den des gezeichneten Hintergrunds; jetzt `window.__gsBg`).
 
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone
