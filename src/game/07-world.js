@@ -58,7 +58,7 @@ function drawAtmosphere(t){
     g.globalCompositeOperation='source-over';g.globalAlpha=1;
   }
   wxParticles(t,wx,OY+142-camR);
-  if(winterOn()&&!wx.snow&&!wx.rain)drawFlakes(t,2,.7,true);   // December: a light snowfall in the garden, no grey tint, no fog
+  if(gsVisualWinter(winterOn(),gsty())&&!wx.snow&&!wx.rain)drawFlakes(t,2,.7,true);   // December: a light snowfall in the garden, no grey tint, no fog
   wxOver(t,wx);
 }
 

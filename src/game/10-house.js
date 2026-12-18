@@ -26,7 +26,7 @@ const hsWood=()=>(vgMine().b.wood||0);
 
 /* ---- the art: every house drawn from the same base line HB, door at HX ---- */
 function drawHome(t){const k=houseKind(),sh=!k&&gsty().house;if(sh)drawStyleHouse(sh,t);else if(k==='treeh')drawTreeHome(t);else if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
-function houseSmokeAt(){const k=houseKind();if(!k&&gsty().house==='mushroom')return [HC+22,HB-52];if(!k&&(gsty().house==='tower'||gsty().house==='fairy'))return null;return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
+function houseSmokeAt(){const k=houseKind();if(!k&&gsIsThemeHouse(gsty().house))return gsty().house==='chalet'?[HC+17,HB-49]:null;if(!k&&gsty().house==='mushroom')return [HC+22,HB-52];if(!k&&(gsty().house==='tower'||gsty().house==='fairy'))return null;return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
 function houseSpan(){return houseKind()==='villa'?[38,94]:[46,86];}
 function hsWin(x,y,w,h,nn,sh){   /* a window: white frame, glass that warms up at night, a cross, shutters if asked */
   R(x-1,y-1,w+2,h+2,'#8b6a4a');R(x,y,w,h,'#ffffff');R(x+1,y+1,w-2,h-2,mix('#8fc8f0','#ffd27a',nn));

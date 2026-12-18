@@ -247,8 +247,8 @@ function drawPeerFishing(p,t){
 // still parts of the pond, painted once into the background
 function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
-  const NP=gsty().npond;   /* Neon City: a dark rim with a pink tube, no stones or lily pads */
-  ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':'#71b862');
+  const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#71b862';   /* Neon City: a dark rim with a pink tube, no stones or lily pads */
+  ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':bank);
   ell(cx,cy-1,rx+1,ry+1,NP?'#ff5fa8':'#8f6c45');
   ell(cx,cy+2,rx,ry,'#3d8a9c');
   ell(cx,cy+3,rx-5,ry-3,'#4796a8');
@@ -260,10 +260,11 @@ function drawPondBG(r){
   if(!NP)[[-.97,-.05,3],[-.62,-.86,2],[.42,-.95,3],[.95,.15,3],[.72,.78,2],[-.78,.7,3],[.18,1.0,2]].forEach(([a,b,s])=>{const x=Math.round(cx+a*(rx+3)),y=Math.round(cy+b*(ry+2));
     ell(x,y+1,s+1,Math.max(1,s-1),'#5f6b5a');ell(x,y,s,Math.max(1,s-1),'#a9aaa0');R(x-s+1,y-Math.max(1,s-1),s,1,'#cfd0c6');});
   // lily pads, two with a flower (none in December: pads only, Taste "no flowers in the snow")
-  const lilyFl=!winterOn();
+  const lilyFl=!gsVisualWinter(winterOn(),theme);
   if(!NP)[[-44,7,4],[-33,14,3],[42,2,4],[54,11,3],[-14,17,3],[16,-6,3]].forEach(([a,b,s],i)=>{const x=cx+a,y=cy+b;
     ell(x,y,s+1,Math.max(1,s-2),'#3f8a3a');ell(x,y-1,s,Math.max(1,s-2),'#5aa84a');R(x+1,y-2,2,2,'#4796a8');R(x-s+1,y-1,2,1,'#7cc46a');
-    if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#f4a7c4');R(x-1,y-4,2,1,'#fcd3e2');R(x-1,y-3,2,1,'#ffe27a');}});
+    if(theme.lotus&&(i===0||i===3||i===4)){gsLotus(x,y);}
+    else if(lilyFl&&(i===0||i===3)){R(x-2,y-3,4,2,'#f4a7c4');R(x-1,y-4,2,1,'#fcd3e2');R(x-1,y-3,2,1,'#ffe27a');}});
   // the dock: planks across, two posts in the water
   const dx=OX+DOCK.x0,dw=DOCK.x1-DOCK.x0,dy0=OY+DOCK.y0,dy1=OY+DOCK.y1;
   R(dx,dy1,dw,2,'#2f7080');

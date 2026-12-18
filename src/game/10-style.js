@@ -22,13 +22,40 @@ var GSTYLES=[
     path:['#4a3830','#3b2a22','#6a3aa0'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
     mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
+  {id:'gsgoth',n:'Dark Academia',p:1500,
+    sky:['#221a42','#8fa0d6'],haze:['#7a90c2','#9f9ca2'],back:'gothic',cloud:['#7a90c2','#cfd6da'],
+    band:'#10241a',bush:['#10241a','#1f5a2e','#3c8a3a'],rose:['#221a42','#2a2430'],
+    lawn:['#4a7a32','#2f7a3a','#6f9474'],ground:'gothic',wild:['#221a42','#b97a8c','#f6ead2'],
+    fence:'iron',house:'conservatory',ivy:1,waterFeature:'gothic',deck:'stone',bed:'iron',
+    path:['#9f9ca2','#4a3830','#cfd6da'],mail:['#4a3830','#6b4430','#3b2a22','#1d1a22'],
+    play:{post:'#2d2d35',postL:'#9f9ca2',chute:'#6a3aa0',chuteL:'#c9a6e8',chuteD:'#221a42',plank:'#8a5a36',plankL:'#c69f72',plankD:'#4a3830',seat:'#6a3aa0',seatD:'#221a42'},music:'gothic'},
+  {id:'gszh',n:'Chinese Courtyard',p:1500,
+    sky:['#7fb2e8','#f6ead2'],haze:['#a8e0da','#eef3f2'],back:'courtyard',cloud:['#a8e0da','#fffdf7'],
+    band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
+    lawn:['#82b05a','#5c9a3c','#b8e0a8'],ground:'courtyard',wild:['#f4a7b9','#fffdf7','#c9a6e8'],
+    fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
+    path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
+    play:{post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
+  {id:'gswinter',n:'Winter Wonderland',p:1500,
+    sky:['#7a90c2','#9fc4ef'],haze:['#cfd6da','#eef3f2'],back:'alpine',cloud:['#cfd6da','#ffffff'],
+    band:'#2f7a3a',bush:['#10241a','#2f7a3a','#b8e0a8'],lawn:['#eef3f2','#cfd6da','#9fc4ef'],ground:'alpine',
+    fence:'winterrail',house:'chalet',waterFeature:'winter',deck:'wood',bed:'winterrail',
+    path:['#cfd6da','#9f9ca2','#fffdf7'],mail:['#d9483b','#f6ead2','#8a5a36','#4a3830'],
+    play:{post:'#8a5a36',postL:'#c69f72',chute:'#7fb2e8',chuteL:'#eef3f2',chuteD:'#7a90c2',plank:'#a06c48',plankL:'#f6ead2',plankD:'#6b4430',seat:'#d9483b',seatD:'#6b4430'},music:'alpine'},
+  {id:'gstrop',n:'Tropical Paradise',p:1500,
+    sky:['#4b9bd6','#a8e0da'],haze:['#9fc4ef','#fffdf7'],back:'tropical',cloud:['#a8e0da','#fffdf7'],
+    band:'#2f7a3a',bush:['#1f5a2e','#4f9e43','#84bc52'],rose:['#e8506c','#f2a03a'],
+    lawn:['#84bc52','#5c9a3c','#b8e0a8'],ground:'tropical',wild:['#e8506c','#f2a03a','#ffd23f'],
+    fence:'bamboo',house:'beachhut',waterFeature:'waterfall',pond:1,deck:'wood',bed:'bamboo',
+    path:['#f6ead2','#d9c4a3','#fffdf7'],mail:['#52a3b4','#f2d16b','#4796a8','#6b4430'],
+    play:{post:'#a06c48',postL:'#dfa868',chute:'#52a3b4',chuteL:'#a8e0da',chuteD:'#2f7590',plank:'#dfa868',plankL:'#f6ead2',plankD:'#8a5a36',seat:'#f2d16b',seatD:'#f2a03a'},music:'tropical'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
    every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
    parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
 const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
-  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
+  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs','waterFeature','lotus']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
@@ -266,10 +293,11 @@ function drawBirdbath(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn(),S=
     const px=(a,b,w,h,c)=>R(d>0?bx+a:bx-a-w+1,by+b+bob,w,h,c);
     px(-3,-4,6,4,'#2f7590');px(-2,-3,4,2,'#4b9bd6');px(-2,-4,3,1,'#7fb2e8');px(1,-6,4,3,'#2f7590');px(2,-5,2,1,'#4b9bd6');px(3,-5,1,1,'#1d1a22');px(5,-5,1,1,'#f2a03a');px(-1,-1,3,1,'#f4a7b9');px(-4,-3,1,2,'#2f7590');}
   if(win){ell(x,y-18,13,1,'#ffffff');R(x-1,y-33,3,1,'#ffffff');}}
-function drawStyleHouse(k,t){if(k==='mushroom')drawMushroom(t);else if(k==='fairy')drawFairyHouse(t);else if(k==='tower')drawTower(t);else drawCottage(t);}
+function drawStyleHouse(k,t){if(gsIsThemeHouse(k))gsThemeHouse(k,t);else if(k==='mushroom')drawMushroom(t);else if(k==='fairy')drawFairyHouse(t);else if(k==='tower')drawTower(t);else drawCottage(t);}
 
 /* ---- backdrops behind the garden, instead of the hills ---- */
 function gsBack(k,hz,W0,win){
+  if(gsIsTheme(k)){gsThemeBack(k,hz,W0);return;}
   if(k==='forest'){   /* a deep wood: three rows of round crowns, darker far back, a few trunks */
     for(const [dy,cA,cB,step,rr] of [[-14,'#2f7a3a','#3c8a3a',11,10],[-6,'#2f7a3a','#4a7a32',9,9],[2,'#3c8a3a','#5c9a3c',8,8]]){
       for(let x=-8;x<W0+12;x+=step){const h=((x*73+dy*31)>>>0)%7,r0=rr+(h%4);const y=hz+dy-h;
@@ -309,6 +337,7 @@ function gsBack(k,hz,W0,win){
 
 /* ---- the ground: moss and clover (Cottagecore), dark street tiles (Neon City) ---- */
 function gsGround(k,gt,W0,H0,win){const r=rng(19);
+  if(gsIsTheme(k)){gsThemeGround(k,gt,W0,H0,win);return;}
   if(k==='moss'){
     for(let i=0;i<W0*(H0-gt)/520;i++){const x=Math.floor(r()*W0),y=gt+4+Math.floor(r()*(H0-gt-6)),t=r();
       if(t<.45){ell(x,y,3+Math.floor(r()*3),1+Math.floor(r()*2),'#5c9a3c');R(x-1,y-1,2,1,'#79a852');}   /* a moss cushion */
@@ -398,16 +427,16 @@ function gsCanvas(st){const c=document.createElement('canvas');c.width=64;c.heig
   try{const sky=st.sky||['#6fa6e3','#9cc8f1'],lawn=(st.lawn||['#7dc46c'])[0];
     for(let y=0;y<30;y++){const a=hex(sky[0]),b=hex(sky[1]),k=y/29;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';ctx.fillRect(0,y,64,1);}
     R(0,26,64,6,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');R(0,30,64,26,lawn);
-    ctx.translate(-(HC-32),-(HB-50));
-    drawStyleHouse(st.house,0);}
+    if(gsIsTheme(st.back))gsThemeBack(st.back,24,64);
+    R(0,30,64,26,lawn);if(gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,59-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,1,60,54);}else{ctx.translate(-(HC-32),-(HB-50));drawStyleHouse(st.house,0);}}
   finally{X=keep;}c.style.width='128px';c.style.height='112px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 /* a little picture of one part of a style, for the mixing rows */
 function gsPartCanvas(st,k){const c=document.createElement('canvas');c.width=32;c.height=24;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{const sky=st.sky||['#6fa6e3','#9cc8f1'],lawn=st.lawn||['#7dc46c','#6bb35c','#8fd17c'];
-    if(k==='h'){R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}
+    if(k==='h'){R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);if(gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');X.translate(36-HC,59-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,0,28,24);}else{ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}}
     else if(k==='s'){for(let y=0;y<16;y++){const a=hex(sky[0]),b=hex(sky[1]),q=y/15;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*q)).join(',')+')';ctx.fillRect(0,y,32,1);}
       R(0,14,32,10,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');if(st.back==='fairy')for(let x=1;x<32;x+=4)R(x,15+(x%3),1,1,'#ffd23f');
-      if(st.back==='neon')for(let x=2;x<32;x+=5)R(x,16+(x%3),1,2,x%2?'#f2d16b':'#ff5fa8');if(st.back==='forest')for(let x=0;x<32;x+=6)R(x,12,5,3,'#4a7a32');}
+      if(st.back==='neon')for(let x=2;x<32;x+=5)R(x,16+(x%3),1,2,x%2?'#f2d16b':'#ff5fa8');if(gsIsTheme(st.back))gsThemeBack(st.back,14,32);if(st.back==='forest')for(let x=0;x<32;x+=6)R(x,12,5,3,'#4a7a32');}
     else if(k==='g'){R(0,0,32,24,lawn[0]);for(let i=0;i<14;i++){const x=(i*11)%30,y=(i*7)%22;R(x,y,1,2,lawn[2]||lawn[1]);R(x+2,y,1,2,lawn[2]||lawn[1]);}
       if(st.city){R(8,6,1,6,'#1d1a22');R(7,5,3,1,'#ff5fa8');R(22,12,1,6,'#1d1a22');R(21,11,3,1,'#a8e0da');}
       if(st.ground==='moss')for(let i=0;i<5;i++)R(3+i*6,4+(i*5)%14,4,3,'#5c9a3c');}
@@ -415,8 +444,9 @@ function gsPartCanvas(st,k){const c=document.createElement('canvas');c.width=32;
       if(st.fence==='wall'){R(0,8,32,9,'#2d2d35');R(0,8,32,1,'#ff5fa8');R(4,13,3,2,'#a8e0da');R(20,13,3,2,'#a8e0da');}
       else if(st.fence==='wattle')wattleBand(0,8,32,2,false);
       else if(st.fence==='picket')gsPicket(0,6,32,false);
+      else if(gsIsThemeFence(st.fence))gsThemeRail(st.fence,0,9,32);
       else{R(0,7,32,10,'#3c8a3a');R(0,7,32,2,'#4f9e43');R(6,10,2,2,'#f4a7b9');R(20,12,2,2,'#ffffff');}}
-    else if(k==='w'){R(0,0,32,24,lawn[0]);const rim=st.npond?'#ff5fa8':st.birdbath?'#9f9ca2':st.pond?'#8f6c45':'#cfd6da';ell(16,12,13,8,rim);ell(16,12,11,6,'#4796a8');R(10,10,5,1,'#a8e0da');}
+    else if(k==='w'){R(0,0,32,24,lawn[0]);const rim=st.npond?'#ff5fa8':st.birdbath?'#9f9ca2':st.pond?'#8f6c45':'#cfd6da';ell(16,12,13,8,rim);ell(16,12,11,6,'#4796a8');R(10,10,5,1,'#a8e0da');if(st.lotus)gsLotus(19,13);if(st.waterFeature==='waterfall'){R(13,2,6,10,'#9f9ca2');R(15,4,3,9,'#a8e0da');}if(st.waterFeature==='winter')ell(16,12,10,5,'#9fc4ef');}
     else if(k==='t'){R(0,0,32,24,lawn[0]);const Q=st.play||{chute:'#e8506c',chuteL:'#f4a7b9',post:'#8f9aa3'};
       for(let i=0;i<14;i++)R(6+i,4+i,3,2,Q.chute);R(6,4,2,16,Q.post);R(22,4,2,16,Q.post);R(5,3,4,1,Q.chuteL);}
     else{R(0,0,32,24,sky[1]);const col=st.music==='neon'?'#ff5fa8':st.music==='fairy'?'#6a3aa0':st.music==='cottage'?'#4a7a32':'#2a2430';R(12,5,2,12,col);R(12,5,9,2,col);R(19,5,2,10,col);ell(10,17,3,2,col);ell(17,15,3,2,col);}}
@@ -460,10 +490,99 @@ function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelect
       box.append(row);});}
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
-  w.n-=s.p;w.own.push(id);w.gt=id;saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
+  w.n-=s.p;w.own.push(id);w.gt=id;w.gp='';saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aStyle';b.type='button';b.textContent='Style';
   const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
   b.onclick=()=>{a.classList.remove('show');gsArm=null;openStyleCard();};
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
 window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
   card:()=>openStyleCard(),buy:id=>gsBuy(id),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
+
+/* Four more garden templates. Original Garden 72 pixel art, the same door and play footprints as Classic. */
+function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical'].includes(k);}
+function gsIsThemeHouse(k){return ['conservatory','pavilion','chalet','beachhut'].includes(k);}
+function gsIsThemeFence(k){return ['iron','lattice','winterrail','bamboo'].includes(k);}
+function gsVisualWinter(win,T){return T.ground==='alpine'||(T.ground!=='tropical'&&T.ground!=='courtyard'&&win);}
+function gsThemeDoor(x,y,w,frame,body,light){R(x-w/2-1,y-17,w+2,18,frame);R(x-w/2,y-16,w,16,body);R(x-w/2+1,y-15,2,14,light);R(x+2,y-7,1,1,'#ffd23f');R(x-w/2-1,y,w+2,2,frame);}
+function gsThemeWindow(x,y,w,h,frame,glass){R(x-1,y-1,w+2,h+2,frame);R(x,y,w,h,glass);R(x,y,1,h,'#eef3f2');R(x+Math.floor(w/2),y,1,h,frame);R(x,y+Math.floor(h/2),w,1,frame);R(x-2,y+h,w+4,2,frame);}
+function gsThemeLantern(x,y,pole,body){if(pole){R(x,y-14,2,14,'#4a3830');R(x,y-15,6,2,'#4a3830');x+=5;}R(x-3,y-11,6,2,'#3b2a22');R(x-4,y-9,8,7,'#6b4430');R(x-3,y-9,6,7,body);R(x-2,y-8,3,5,'#f2d16b');R(x-3,y-2,6,1,'#4a3830');R(x,y-1,1,2,'#dfa868');}
+function gsThemeHouse(k,t){const c=HC,b=HB,nn=skyState().night,ink='#2a2430',glass=mix('#9fc4ef','#f2d16b',.35+nn*.65);
+  ell(c+2,b+1,27,3,k==='chalet'?'#cfd6da':'#2f7a3a');
+  if(k==='conservatory'){
+    /* Victorian iron greenhouse: tall glazed gothic gable, side wings, ivy and dark roses. */
+    const a=c-25,w=50,top=b-31;R(a-1,top,w+2,31,ink);R(a,top+1,w,30,'#2f7590');
+    for(let i=0;i<5;i++){const x=a+2+i*10;R(x,top+2,7,23,i%2?'#4796a8':'#52a3b4');R(x,top+3,1,19,'#a8e0da');R(x+3,top+3,1,20,ink);R(x,top+12,7,1,ink);R(x,top+23,7,1,'#6f9474');}
+    for(let i=0;i<=26;i++){const h=Math.floor(17*(1-i/27)),y=top-h;for(const x of [c-i,c+i]){R(x,y,1,h+1,ink);if(i<25&&h>2){R(x,y+2,1,h-1,'#2f7590');R(x,y+2,1,1,'#a8e0da');}}}
+    for(const x of [c-17,c-9,c,c+9,c+17]){const h=Math.floor(17*(1-Math.abs(x-c)/27));R(x,top-h,1,h+29,ink);}
+    R(a-3,top+1,w+6,3,ink);R(a-2,top+1,w+4,1,'#9f9ca2');R(a-2,b-4,w+4,4,ink);R(a,b-3,w,2,'#4a3830');
+    R(c-2,top-20,5,4,ink);R(c,top-24,1,6,'#9f9ca2');R(c-2,top-22,5,1,'#9f9ca2');
+    gsThemeDoor(HX,b,10,ink,'#3b2a22','#6b4430');
+    for(const [x,l,s] of [[a+1,23,2],[a+9,13,3],[a+43,28,5]])gsIvy(x,top+2,l,s);
+    gsDarkRose(a+2,b-2,0);gsDarkRose(a+46,b-2,1);gsThemeLantern(HX-8,b-8,false,'#dfa868');
+  }else if(k==='pavilion'){
+    /* Double-eaved tiled pavilion, red lacquer beams and moon-window lattice. */
+    R(c-22,b-24,44,24,'#6b4430');R(c-20,b-23,40,23,'#f6ead2');R(c+11,b-23,9,23,'#d9c4a3');
+    R(c-23,b-26,3,26,'#d9483b');R(c+20,b-26,3,26,'#8a5a36');R(c-22,b-26,1,25,'#cf7652');
+    R(c-17,b-42,34,11,'#6b4430');R(c-15,b-41,30,10,'#d9c4a3');for(let i=-14;i<=14;i+=7)R(c+i,b-41,2,10,'#d9483b');
+    for(const [y,span,h] of [[b-27,31,13],[b-43,21,9]]){for(let i=-span;i<=span;i++){const u=Math.abs(i)/span,dy=Math.round(h*(1-u*u));const e=y-dy-(u>.8?Math.round((u-.8)*22):0);R(c+i,e,1,Math.max(1,y-e+1),'#2d2d35');if(y-e>2){R(c+i,e+1,1,y-e-1,'#2f7590');R(c+i,e,1,1,'#9f9ca2');}if(i%4===0&&y-e>4)R(c+i,e+2,1,y-e-2,'#221a42');}
+      R(c-span-1,y,2*span+3,2,'#6b4430');R(c-span,y,2*span+1,1,'#dfa868');}
+    R(c-4,b-54,9,3,'#2d2d35');R(c,b-56,1,3,'#f2d16b');
+    gsThemeDoor(HX,b,10,'#6b4430','#d9483b','#cf7652');
+    disc(c+11,b-13,6,'#6b4430');disc(c+11,b-13,5,glass);R(c+5,b-13,12,1,'#6b4430');R(c+11,b-18,1,10,'#6b4430');
+    for(const x of [c-18,c+18])gsThemeLantern(x,b-19,false,'#d9483b');R(c-24,b,48,2,'#9f9ca2');R(c-11,b+2,16,1,'#cfd6da');
+  }else if(k==='chalet'){
+    /* Snow-heavy alpine A-frame, log walls, chimney, gold windows and winter lights. */
+    R(c-23,b-23,46,24,'#4a3830');R(c-22,b-22,44,22,'#a06c48');
+    for(let y=b-22;y<b;y+=4){R(c-22,y,44,1,'#dfa868');R(c-22,y+3,44,1,'#6b4430');}
+    R(c+13,b-47,7,24,'#6b4430');R(c+14,b-46,4,24,'#a06c48');R(c+12,b-49,9,3,'#eef3f2');
+    for(let i=-28;i<=28;i++){const yy=b-47+Math.floor(Math.abs(i)*.83);R(c+i,yy,1,Math.max(1,b-20-yy),'#6b4430');R(c+i,yy,1,4,'#cfd6da');R(c+i,yy-2,1,3,'#ffffff');}
+    R(c-29,b-23,59,3,'#4a3830');R(c-28,b-25,57,2,'#eef3f2');
+    gsThemeWindow(c+5,b-17,11,10,'#4a3830',glass);gsThemeWindow(c-4,b-37,8,7,'#4a3830',glass);
+    gsThemeDoor(HX,b,10,'#4a3830','#8a5a36','#dfa868');for(let i=-24;i<=24;i+=5){R(c+i,b-21,1,2,'#ffd23f');}
+    R(HX-6,b+1,13,2,'#ffffff');gsThemeLantern(HX-10,b-7,false,'#dfa868');
+  }else{
+    /* Airy beach bungalow, a layered thatch roof and turquoise shutters. */
+    R(c-22,b-24,44,24,'#6b4430');R(c-21,b-23,42,23,'#f6ead2');R(c+13,b-23,8,23,'#d9c4a3');
+    for(let i=-30;i<=30;i++){const y=b-38+Math.floor(Math.abs(i)*.42);R(c+i,y,1,b-24-y+1,'#a06c48');if(y<b-25){R(c+i,y,1,1,'#f2d16b');R(c+i,y+1,1,b-25-y,i%3?'#dfa868':'#c69f72');}}
+    R(c-30,b-25,61,2,'#8a5a36');for(let i=-28;i<=28;i+=3)R(c+i,b-24,1,2,'#dfa868');
+    gsThemeDoor(HX,b,10,'#6b4430','#4796a8','#a8e0da');gsThemeWindow(c+6,b-18,10,10,'#2f7590',glass);
+    R(c+3,b-19,3,13,'#52a3b4');R(c+17,b-19,3,13,'#4796a8');R(c-24,b,48,3,'#8a5a36');R(c-23,b,46,1,'#dfa868');
+    for(const [x,n] of [[c-23,0],[c+22,1]])gsTropicalFlower(x,b-2,n);
+  }}
+function gsPalm(x,y,h,seed){const bend=seed%2?1:-1;for(let i=0;i<h;i++){const dx=Math.round(bend*(i/h)*(i/h)*5);R(x+dx-1,y-i,4,1,'#6b4430');R(x+dx-1,y-i,1,1,i%4?'#a06c48':'#dfa868');}const tx=x+bend*5,ty=y-h;
+  for(const [dx,dy] of [[-13,4],[-14,-3],[-8,-7],[0,-9],[9,-7],[14,-3],[13,5]]){const len=Math.max(Math.abs(dx),Math.abs(dy));for(let j=0;j<=len;j++){const u=j/len,px=Math.round(tx+dx*u),py=Math.round(ty+dy*u+Math.sin(u*Math.PI)*-2);const w=Math.max(1,Math.round(3*(1-u)+.5));R(px,py,w,3,'#1f5a2e');R(px,py,w,1,'#4f9e43');}}
+  disc(tx,ty+1,3,'#2f7a3a');R(tx-2,ty+2,2,2,'#a06c48');R(tx+1,ty+3,2,2,'#8a5a36');}
+function gsSnowFir(x,y,h){R(x-1,y-3,3,4,'#6b4430');for(let layer=0;layer<3;layer++){const top=y-h+layer*Math.floor(h*.24),height=Math.ceil(h*.55),w=Math.ceil(h*(.16+layer*.05));for(let i=0;i<height;i++){const r=Math.max(1,Math.round(w*i/height));R(x-r,top+i,2*r+1,1,'#1f5a2e');R(x-r,top+i,Math.max(1,r),1,'#2f7a3a');if(i<Math.max(3,Math.floor(height*.42))){R(x-r,top+i,2*r+1,1,'#cfd6da');R(x-r,top+i,Math.max(1,r+1),1,'#ffffff');}}}}
+function gsBamboo(x,y,h,n){for(let j=0;j<3;j++){const xx=x+(j-1)*3,hh=Math.max(3,h-((j+n)%3)*4);R(xx,y-hh,2,hh,'#1f5a2e');R(xx,y-hh,1,hh,'#84bc52');for(let i=4;i<hh;i+=6)R(xx,y-i,2,1,'#2f7a3a');for(let i=6;i<hh-2;i+=6){const d=(i+j)%2?1:-1;R(xx+d*2,y-i-1,4,1,'#4f9e43');R(xx+d*3,y-i-2,3,1,'#b8e0a8');}}}
+function gsDarkRose(x,y,n){for(let j=0;j<3;j++){const a=x+(j-1)*4,b=y-(j===1?6:3);R(a,b,1,y-b+2,'#2f7a3a');R(a-2,b+2,2,1,'#6f9474');R(a-2,b-2,5,3,'#221a42');R(a-1,b-3,3,1,'#6a3aa0');R(a-2,b-2,2,1,'#6a3aa0');R(a-1,b-1,2,1,'#2a2430');}}
+function gsTropicalFlower(x,y,n){for(let i=0;i<3;i++){const a=x+(i-1)*4,b=y-(i===1?6:3);R(a,b,1,y-b+1,'#2f7a3a');R(a-3,b+2,3,2,'#4f9e43');R(a+1,b+3,3,1,'#84bc52');R(a-2,b-2,5,3,n%2?'#f2a03a':'#e8506c');R(a-1,b-3,3,5,n%2?'#ffd23f':'#f4a7b9');R(a,b-1,1,1,'#fffdf7');}}
+function gsTropicalFruit(x,y,n){ell(x,y+1,6,2,'#5c9a3c');for(let j=0;j<3;j++){const a=x+(j-1)*4,b=y-(j===1?2:0);disc(a,b-2,2,'#f2a03a');R(a-1,b-3,2,2,'#ffd23f');R(a,b-5,1,2,'#2f7a3a');R(a+1,b-5,2,1,'#4f9e43');}}
+function gsThemeBack(k,hz,w){
+  const r=rng(311),mini=w<90;
+  if(k==='gothic'){disc(Math.round(w*.73),hz-(mini?17:64),mini?3:8,'#f6ead2');
+    for(const [col,low,step] of [['#7a90c2',-28,19],['#221a42',-12,23]]){for(let x=-8;x<w+10;x+=step){const h=(mini?6:16)+Math.floor(r()*(mini?5:22)),yy=Math.round(hz+low/(mini?3:1)-h);R(x,yy,step-5,h+45,col);for(let z=0;z<step-5;z++)R(x+z,yy-Math.round(Math.min(z,step-6-z)*.9),1,Math.round(Math.min(z,step-6-z)*.9)+1,col);if(!mini)R(x+6,yy+5,2,5,'#9f9ca2');} }
+    for(let x=-5;x<w+4;x+=mini?8:17){const y=hz-2-(x%4);disc(x,y,mini?4:9,'#10241a');disc(x-1,y-1,mini?3:7,'#1f5a2e');}R(0,hz,w,20,'#10241a');
+  }else if(k==='courtyard'||k==='alpine'){const C=k==='alpine'?['#7a90c2','#9fc4ef','#eef3f2']:['#9fc4ef','#52a3b4','#a8e0da'];
+    for(let j=0;j<2;j++){const step=mini?18:55,base=hz+(j?2:-8);for(let a=-step;a<w+step;a+=step){const h=(mini?8:30)+Math.round(r()*(mini?7:29)),mid=a+step/2;for(let x=a;x<a+step;x++){const q=Math.max(0,1-Math.abs(x-mid)/(step/2)),y=Math.round(base-h*Math.pow(q,.68));R(x,y,1,base-y+20,C[j]);if(k==='alpine')R(x,y,1,Math.max(1,Math.round((base-y)*.34)),C[2]);}}}
+    for(let x=0;x<w;x+=mini?9:24){const h=mini?6:17+(x%8);if(k==='alpine')gsSnowFir(x,hz+9,h);else gsBamboo(x,hz+9,h,x);}
+  }else{R(0,hz-(mini?5:16),w,30,'#52a3b4');R(0,hz-(mini?4:15),w,1,'#a8e0da');for(let i=0;i<w/3;i++){const x=Math.round(r()*w),y=hz-Math.round(r()*(mini?3:13));R(x,y,3,1,'#a8e0da');}R(0,hz+5,w,13,'#d9c4a3');for(let x=6;x<w;x+=mini?21:48)gsPalm(x,hz+12,mini?12:28+(x%13),x);}}
+function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a','#5c9a3c','#b8e0a8'];
+  for(let i=0;i<w*(h-gt)/980;i++){const x=Math.floor(r()*w),y=gt+5+Math.floor(r()*(h-gt-5));if(k==='alpine'){R(x,y,4,1,'#ffffff');R(x+3,y+1,3,1,'#cfd6da');}else{R(x,y,1,2,L[2]);R(x+2,y+1,1,1,L[1]);}}
+  for(const [x,y,j] of [[18,179,0],[215,183,1],[9,281,2],[233,299,3],[30,406,4],[207,406,5]]){const xx=OX+x,yy=OY+y;
+    if(k==='gothic')gsDarkRose(xx,yy,j);
+    else if(k==='courtyard')gsBamboo(xx,yy,14+j%3*3,j);
+    else if(k==='alpine'){ell(xx,yy,9,3,'#cfd6da');ell(xx-1,yy-1,8,2,'#ffffff');if(j%2===0)gsThemeLantern(xx,yy,true,'#dfa868');}
+    else gsTropicalFlower(xx,yy,j);}}
+function gsThemeRail(k,x,y,w){const a=k==='iron'||k==='lattice'?'#2a2430':'#6b4430',b=k==='iron'?'#9f9ca2':k==='lattice'?'#d9483b':k==='bamboo'?'#c69f72':'#a06c48';
+  R(x,y+3,w,2,a);R(x,y+8,w,2,a);R(x,y+3,w,1,b);R(x,y+8,w,1,b);for(let i=0;i<w;i+=k==='bamboo'?4:6){R(x+i,y,2,11,a);R(x+i,y,1,10,b);if(k==='iron'){R(x+i,y-2,2,2,a);R(x+i,y-3,1,1,b);}else if(k==='lattice'){R(x+i+2,y+5,2,1,'#cf7652');R(x+i+4,y+1,1,7,b);}else if(k==='winterrail'){R(x+i-1,y-1,4,2,'#ffffff');}else R(x+i,y+5,2,1,'#8a5a36');}}
+function gsThemeFence(k,fy,x0,x1,w){gsThemeRail(k,-4,fy-8,x0+4);gsThemeRail(k,x1+3,fy-8,w+8-x1);for(const [x,s] of [[x0,-1],[x1,1]]){R(x,fy-16,3,20,'#4a3830');R(x,fy-15,1,19,k==='lattice'?'#d9483b':'#c69f72');if(k==='iron')gsDarkRose(x+s*4,fy+2,0);else gsThemeLantern(x+s*5,fy-4,false,k==='lattice'?'#d9483b':'#dfa868');}
+  if(k==='lattice'){R(x0-4,fy-23,x1-x0+11,3,'#2d2d35');R(x0-7,fy-20,x1-x0+17,2,'#2f7590');R(x0-5,fy-18,x1-x0+13,1,'#dfa868');}}
+function gsThemeFarmTree(k,x,y,r,b,n){const base=y+Math.round(r*.8);if(b){if(k==='gothic')gsDarkRose(x,base,n);else if(k==='tropical')gsTropicalFlower(x,base,n);else if(k==='courtyard')gsBamboo(x,base,Math.max(8,r*2),n);else{ell(x,base,r,Math.max(2,Math.round(r/3)),'#cfd6da');ell(x-1,base-1,r-1,Math.max(1,Math.round(r/4)),'#ffffff');}return;}if(k==='alpine')gsSnowFir(x,base,Math.round(r*2.35));else if(k==='tropical'){gsPalm(x-4,base,Math.round(r*1.6)+8,n);if(r>20){gsPalm(x+7,base+3,Math.round(r*1.15),n+1);gsTropicalFruit(x+10,base+4,n);}}else if(k==='courtyard'){gsBamboo(x-4,base,Math.round(r*2.2),n);gsBamboo(x+5,base,Math.round(r*1.65),n+1);}else{R(x-2,y,4,r,'#4a3830');disc(x,y,r,'#10241a');disc(x-2,y-2,r-2,'#1f5a2e');disc(x-4,y-4,Math.max(2,Math.round(r*.52)),'#4a7a32');}}
+function gsLotus(x,y){ell(x,y,6,3,'#2f7a3a');ell(x-1,y-1,5,2,'#84bc52');R(x+3,y-2,3,2,'#4796a8');R(x-3,y-4,7,2,'#b97a8c');R(x-2,y-6,5,3,'#f4a7b9');R(x-4,y-5,3,2,'#f4a7b9');R(x+2,y-5,3,2,'#f4a7b9');R(x-1,y-5,3,2,'#fffdf7');R(x,y-4,1,1,'#ffd23f');}
+function gsThemeFountain(k,t){const x=FOUNT.x,y=FOUNT.y,ph=Math.floor(t*9);
+  if(k==='winter'){/* A snowy stone fountain with an open, shimmering blue basin: no fake ice physics. */
+    if(iceOn()){drawFountainIce(t);return;}ell(x,y+1,25,9,'#cfd6da');ell(x,y-1,24,8,'#ffffff');ell(x,y-2,20,6,'#4796a8');ell(x,y-3,19,4,'#9fc4ef');R(x-4,y-22,8,18,'#9f9ca2');R(x-3,y-22,6,17,'#eef3f2');ell(x,y-22,12,4,'#cfd6da');ell(x,y-24,11,3,'#ffffff');R(x,y-28,1,4,'#ffffff');for(let i=0;i<11;i++)if((i+ph)%3)R(x+(i%2?8:-8),y-20+i,1,1,'#a8e0da');return;}
+  if(k==='lotus'){ell(x,y+2,25,10,'#6f9474');ell(x,y,24,10,'#9f9ca2');ell(x,y-1,23,8,'#eef3f2');ell(x,y-1,20,6,'#4796a8');ell(x,y-2,18,4,'#52a3b4');gsLotus(x-11,y-1);gsLotus(x+8,y+1);gsLotus(x,y-4);return;}
+  if(k==='waterfall'){ell(x,y+2,25,10,'#2f7a3a');ell(x,y,24,9,'#9f9ca2');ell(x,y-1,21,7,'#52a3b4');for(const [dx,dy,r] of [[-12,-9,9],[-6,-19,8],[6,-19,10],[14,-10,8]]){disc(x+dx,y+dy,r,'#6f9474');disc(x+dx-2,y+dy-2,r-2,'#9f9ca2');R(x+dx-3,y+dy-r+1,5,2,'#cfd6da');}R(x-5,y-25,11,5,'#2f7590');R(x-4,y-23,9,19,'#52a3b4');R(x-4,y-23,2,19,'#a8e0da');for(let i=0;i<12;i++)if((i+ph)%3===0)R(x+i%7-3,y-22+i,1,3,'#eef3f2');ell(x,y-2,10,3,'#a8e0da');R(x-3,y-3,6,1,'#ffffff');gsTropicalFlower(x-19,y-4,0);gsTropicalFlower(x+18,y-5,1);return;}
+  ell(x,y+2,23,8,'#2f7a3a');ell(x,y,23,8,'#2d2d35');ell(x,y-1,21,7,'#9f9ca2');ell(x,y-1,18,5,'#2f7590');R(x-3,y-19,7,18,'#4a3830');R(x-2,y-19,2,17,'#9f9ca2');ell(x,y-20,12,4,'#2d2d35');ell(x,y-21,10,3,'#9f9ca2');ell(x,y-22,8,2,'#4796a8');for(let i=0;i<15;i++)if((i+ph)%3)R(x+(i%2?9:-9),y-18+i,1,1,'#a8e0da');gsDarkRose(x-17,y,0);gsDarkRose(x+18,y,1);
+}

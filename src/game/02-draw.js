@@ -13,7 +13,7 @@ function snowCap(cx,cy,r){const cap=r>=5?3:2;
 /* ================= background ================= */
 function drawBG(){const W0=W;W=BW;try{drawBGIn();}finally{W=W0;}try{window.__gsBg=gsty().sig;}catch(e){}}   /* the style the backdrop was drawn with (10-style.js gsTick) */   // the whole garden's width, also when zoomed in
 function drawBGIn(){
-  X=bgc; const r=rng(7), hz=OY+104, win=winterOn(), T=gsty();   /* T: the garden style (10-style.js); a part it doesn't set keeps the classic look */
+  X=bgc; const r=rng(7), hz=OY+104, T=gsty(), win=gsVisualWinter(winterOn(),T);   /* T: the garden style (10-style.js); a part it doesn't set keeps the classic look */
   worldEl.classList.remove('snow');   // the lawn is green all year, so the plant names keep their usual colours
   // sky: one smooth gradient row by row (no hard colour bands)
   {const a=T.sky?hex(T.sky[0]):[0x6f,0xa6,0xe3],b=T.sky?hex(T.sky[1]):[0x9c,0xc8,0xf1];R(0,0,W,H,T.sky?T.sky[0]:'#6fa6e3');
@@ -54,6 +54,7 @@ function drawBGIn(){
   X.save();X.translate(OX,OY);farmLandscape(win);pthDraw();X.restore();
   if(T.fence==='wall'){for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;r();}gsWallFence(fy,OX+100,OX+137,win,W);}
   else if(T.fence==='picket'){for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;r();}gsPicketFence(fy,OX+100,OX+137,win,W);}
+  else if(gsIsThemeFence(T.fence)){for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;r();}gsThemeFence(T.fence,fy,OX+100,OX+137,W);}
   else if(T.fence==='wattle'){for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;r();}gsFence(fy,OX+100,OX+137,win,W);}   /* r() still drawn so nothing else moves */
   else for(let x=-4;x<W+8;x+=6){if(x>OX+98&&x<OX+142)continue;disc(x,fy,4,'#3c8a3a');disc(x-1,fy-1,3,'#4f9e43');R(x-1,fy-3,2,1,'#6cbc58');if(win)snowCap(x,fy,4);if(r()<.25&&!win){R(x+1,fy-2,1,1,'#e2483c');}}
   if(!T.fence)[OX+100,OX+137].forEach(gx=>{R(gx,fy-7,3,11,'#7a4a2c');R(gx,fy-7,3,1,'#a8714a');R(gx+2,fy-6,1,10,'#5a3420');if(win){R(gx,fy-9,3,2,SNW.b);R(gx,fy-9,2,1,SNW.hi);R(gx+2,fy-8,1,1,SNW.sh);}});
@@ -564,7 +565,8 @@ function drawPool(t){
   R(x0,y0,x1-x0,y1-y0,NE?'#2f7590':PD?'#52a3b4':'#3f9ad8');R(x0,y0,x1-x0,3,NE?'#221a42':PD?'#4796a8':'#2f7fc0');
   for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,NE?'#4796a8':PD?'#7fb2e8':'#4fb3e8');
   if(PD){for(const [lx,ly] of [[x0+9,y0+9],[x1-14,y1-9],[x0+30,y1-7],[x1-9,y0+8]]){ell(lx,ly,4,2,'#4f9e43');ell(lx-1,ly-1,3,1,'#84bc52');R(lx+1,ly-1,2,1,'#52a3b4');}
-    if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
+    if(gsty().lotus){gsLotus(x0+30,y1-7);gsLotus(x1-9,y0+8);}
+    else if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
     gsFrogs([[x0+9,y0+9],[x0+30,y1-7],[x1-14,y1-9],[x1-9,y0+8]],t,0);
     for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,NE?(i%3?'#52a3b4':'#ff5fa8'):PD?'#7fb2e8':'#9fdcfa');}
@@ -633,7 +635,7 @@ function drawSwimmer(x,y,look,o){
   if(o.moving){R(Math.round(x)-9,wl-1-k,2,1,'#ffffff');R(Math.round(x)+8,wl-2+k,2,1,'#ffffff');}
 }
 function drawFountain(t){
-  {const F=gsty();if(F.well){drawWell(t);return;}if(F.basin){drawBasin(t);return;}if(F.birdbath){drawBirdbath(t);return;}}
+  {const F=gsty();if(F.waterFeature){gsThemeFountain(F.waterFeature,t);return;}if(F.well){drawWell(t);return;}if(F.basin){drawBasin(t);return;}if(F.birdbath){drawBirdbath(t);return;}}
   if(iceOn()){drawFountainIce(t);return;}
   const x=FOUNT.x,y=FOUNT.y,k=Math.floor(t*10);
   ell(x,y+1,26,10,'#5f9a50');ell(x,y,25,10,'#8f877b');ell(x,y-1,25,9,'#d9d2c6');ell(x,y-1,24,8,'#c8c0b3');
