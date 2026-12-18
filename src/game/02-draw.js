@@ -554,7 +554,48 @@ function drawPlant(p,t){
 }
 
 /* ================= fountain ================= */
+// Winter Wonderland has permanent ice. Leave the near side open for skaters.
+function drawWinterRink(t){
+  const {x0,x1,y0,y1}=POOL,w=x1-x0,h=y1-y0,c=x0+(w>>1),m=y0+(h>>1);
+  const ice='#9fc4ef',snow='#ffffff',shade='#cfd6da',blue='#7a90c2',red='#d9483b';
+  for(let j=-5;j<h+6;j++){
+    const d=Math.min(j+5,h+5-j),cut=[8,5,3,2,1,1][d]||0;
+    R(x0-5+cut,y0+j,w+10-2*cut,1,d<2?shade:snow);
+  }
+  for(let j=0;j<h;j++){
+    const k=[5,3,2,1,1][Math.min(j,h-1-j)]||0;
+    R(x0+k,y0+j,w-2*k,1,j<3?blue:ice);
+  }
+  R(c,y0+3,1,h-3,'#eba3bb');
+  for(const x of [c-14,c+14])R(x,y0+3,1,h-3,blue);
+  ell(c,m,8,6,snow);ell(c,m,7,5,ice);ell(c,m,2,1,snow);
+  for(const x of [x0+7,x1-8])for(const y of [m-8,m+8]){
+    ell(x,y,4,3,'#eba3bb');ell(x,y,3,2,ice);R(x,y,1,1,red);
+  }
+  for(const [x,y] of [[10,21],[33,11],[21,31],[45,19]]){
+    for(let i=0;i<5;i++)R(x0+x+i,y0+y-i,2,1,'#eef3f2');
+    if(Math.floor(t*2+x)%6===0)R(x0+x+4,y0+y-5,1,3,snow);
+  }
+  for(const side of [0,1]){
+    const x=side?x1+1:x0-4;
+    R(x,y0+3,3,h-6,shade);R(x,y0+3,2,h-6,red);
+    for(const j of [4,15,28])R(x,y0+j,2,4,snow);
+  }
+  R(x0,y0-5,w,5,shade);R(x0,y0-6,w,2,red);R(x0,y0-7,w,1,snow);
+  for(let i=0;i<=w;i+=14){
+    const x=x0+i;
+    R(x-1,y0-15,3,15,'#6b4430');R(x-1,y0-16,3,2,snow);
+    if(i===w)break;
+    for(let j=1;j<14;j++){
+      const y=y0-14+Math.round(Math.sin(j*Math.PI/14)*3);
+      R(x+j,y,1,1,'#4a3830');
+      if(j%5===2)R(x+j,y+1,2,2,j===7?'#e8506c':'#ffd23f');
+    }
+  }
+  for(const x of [x0+3,x1-18]){R(x,y1,15,3,shade);R(x,y1,15,1,red);}
+}
 function drawPool(t){
+  if(gsty().id==='gswinter'){drawWinterRink(t);return;}
   const {x0,x1,y0,y1}=POOL;
   if(gsty().deck==='wood')gsDeck(POOL);else if(gsty().deck==='stone')gsStoneRim(POOL);else if(gsty().deck==='neon')gsNeonDeck(POOL,t);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
     for(let y=P.y0-7;y<P.y1+7;y+=4)for(let x=P.x0-7+(((y-P.y0+7)/4)%2)*3;x<P.x1+7;x+=6)R(x,y,1,1,'#a29a8d');
@@ -587,7 +628,7 @@ function drawPool(t){
 /* Sisi, 15 Dec 2026: "pool ist vereist obwohl es gerade nicht vereist draußen ist": the ice follows the real weather
    (Munich, 07-world.js): only in winter and only while it is freezing outside; weather unknown = open water. */
 function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
-function poolIce(){return iceOn();}
+function poolIce(){return gsty().id==='gswinter'||iceOn();}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
 window.__pool=()=>({box:[POOL.x0,POOL.y0,POOL.x1,POOL.y1],pond:[POND.x,POND.y,POND.rx,POND.ry],frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
