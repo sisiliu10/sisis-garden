@@ -75,7 +75,7 @@ const FLAMES=[
 ['......r....','.....rr....','..r..ro....','..r.roo..r.','..rrooo..r.','..roooyorr.','.rooyyyoor.','.royyyyyor.','royywwyyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.'],
 ['...r.......','...rr......','...ror..r..','..roor..r..','..rooo.ror.','.rrooyoroo.','.rooyyyoor.','.royyyyyor.','.royywwyor.','rooywwwyoor','royywwwyyor','.rooyyyyor.']];
 const FLAME_C={r:'#d9482b',o:'#f28c28',y:'#ffc93c',w:'#fff2b3'};
-function drawFireStones(x,y,front){for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
+function drawFireStones(x,y,front){if(typeof gsty==='function'&&gsty().firepit)return fgFireStones(x,y,front);for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
   const px=Math.round(x+Math.cos(a)*8),py=Math.round(y-1+s*3);R(px-1,py-1,3,2,'#7d7a84');R(px-1,py-1,2,1,'#a6a3ad');R(px-1,py+1,3,1,'#4e4b56');}}
 function drawCampfire(x,y,t,night,still){
   if(night&&X===g)nightLight(x,y-1,24+(Math.sin(t*7)>.85?1:0));   // its light lifts the dark round it in two steps (13 Dec 2026)

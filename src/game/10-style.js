@@ -91,29 +91,80 @@ function gsWild(x,y,c){R(x,y,1,3,'#4f9e43');R(x-1,y+1,1,1,'#5c9a3c');R(x+1,y+2,1
 
 /* ---- the mushroom house (Cottagecore, house kind ''): a big round red cap with white spots over a cream stem, a round
    door, round windows, a little stovepipe; Sisi, 17 Dec 2026: "kleines Pilz Häuschen" ---- */
-function drawMushroom(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,glass=mix('#9fc4ef','#ffd27a',nn);
-  ell(c,b,24,3,'#4f9e43');
-  /* the stem: a fat cream barrel, wider at the foot */
-  for(let y=b-26;y<b;y++){const u=(y-(b-26))/26,w=Math.round(15+u*u*5);R(c-w-1,y,w*2+2,1,'#8a5a36');R(c-w,y,w*2,1,'#f6ead2');R(c+w-5,y,5,1,'#d9c4a3');R(c-w,y,2,1,'#fffdf7');}
-  R(c-20,b-1,40,1,'#d9c4a3');
-  /* a round door with planks and a ring */
-  const dx=HX;for(let a=-5;a<=5;a++){const h=Math.round(Math.sqrt(25-a*a)*1.3);R(dx+a,b-14-h,1,h+14,'#3b2a22');}
-  for(let a=-4;a<=4;a++){const h=Math.round(Math.sqrt(16-a*a)*1.3);R(dx+a,b-13-h,1,h+13,a%3===0?'#6b4430':'#8a5a36');}
-  R(dx+2,b-8,2,2,'#f2d16b');R(dx-6,b-1,12,1,'#bc966c');R(dx-3,b-3,6,1,'#c69f72');
-  /* round windows */
-  for(const [wx,wy,r0] of [[c+10,b-14,4],[c-15,b-17,3]]){ell(wx,wy,r0+1,r0+1,'#8a5a36');ell(wx,wy,r0,r0,glass);R(wx,wy-r0,1,r0*2+1,'#8a5a36');R(wx-r0,wy,r0*2+1,1,'#8a5a36');R(wx-1,wy-2,1,1,'#fffdf7');}
-  if(!win){[[c-19,b-4],[c+16,b-5],[c+19,b-3]].forEach(([x,y],i)=>{R(x,y,3,3,'#3c8a3a');R(x+1,y-1,2,2,i%2?'#f2d16b':'#c9a6e8');});}
-  /* the cap: a wide dome, gills underneath */
+/* FG_HERO: hand-shaded hero sprites, made by tools/fg_heroes.py (style sheet rules); paste its output here */
+const FG_PAL={o:'#5a3420',r:'#d9483b',h:'#e8506c',s:'#8a5a36',w:'#fffdf7',x:'#eef3f2',y:'#cfd6da',c:'#f6ead2',C:'#fffdf7',k:'#d9c4a3',K:'#dab78c',q:'#c69f72',Q:'#bc966c',d:'#8a5a36',D:'#6b4430',e:'#a06c48',f:'#3b2a22',g:'#f2d16b',G:'#glass',m:'#3c8a3a',M:'#4f9e43',n:'#2f7a3a',p:'#f4a7b9',l:'#c9a6e8',a:'#9f9ca2'};
+const FG_MUSH={cx:37,b:55,m:[
+'..........................................................................',
+'.......................................................ffffffff...........',
+'.......................................................yyyyyaaa...........',
+'...............................ooooooooooooo............fyaaaf............',
+'..........................ooooohhhhrrrrrrrrrooooo.......fyaaaf............',
+'......................oooohhhhhhhhhrrrrrrrrrrrrrroooo...fyaaaf............',
+'....................oohhhhhhhhhhrrrrrrrrrrrrrrrrrrrrroo.fyaaaf............',
+'.................ooowxyhhhhhhhwwwwwrrrrrrrrrrrrrrrrrrrwofyaaaf............',
+'................ohhwxyhhhhrrrwwwwwwxrrrrrrrrrrrrrrrrrwwwfyaaaf............',
+'..............oohhhhhhrrrrrrwwwwwwxxxrrrrrrrrrrrrrrrrrwxfyaaaf............',
+'.............ohhhhhhrrrrrrrrwwwwwxxxyrrrrrrrrrrrrrrrrrrrfyaaaf............',
+'...........oohhhrrrrrrrrrrrrwwwwxxxyyrrrrrrrrrrrrrrrrrrrrrrrrroo..........',
+'..........ohhhrrrrrrrrrrrrrrrwwxxxyyrrrrrrrrrrrrrrrrrrrrrrrrrrrso.........',
+'.........ohhhrrrrrrrrrrrrrrrrrxxxyyrrrrrrrrrrrwwwwwrrrrrrrrrrrrrso........',
+'........orhrrrrrwwwrrrrrrrrrrrrrrrrrrrrrrrrrrrwwwwxrrrrrrrrrrrrrrso.......',
+'.......orrrrrrrwwwwwrrrrrrrrrrrrrrrrrrrrrrrrrwwwwxxyrrrrrrrrrrrrrsso......',
+'......orrrrrrrwwwwwxxrrrrrrrrrrrrrrrrrrrrrrrrrwwxxyrrrrrrrrrrrrrrrsso.....',
+'......rrrrrrrrwwwwxxxrrrrrrrrrrrrrrrrrrrrrrrrrwxxyyrrrrrrrrrrrrrrrsss.....',
+'.....orrrrrrrrwwwxxxyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrssso....',
+'.....rrrrrrrrrrwxxxyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrssss....',
+'....orrrrrrrrrrrxxyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrsssso...',
+'....rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrwwwwwrrrrrrrrrrrrrrrrwwwrrrrsssss...',
+'...orrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrwwwwwxxrrrrrrrrrrrrrrwwwwxrrrssssso..',
+'...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrwwwwxxyrrrrrrrrrrrrrrwwwxxrrrssssss..',
+'...rrrrrrrrrrrrrrrrrrrrrwwwrrrrrrrrrrwwwxxyyrrrrrrrrrrrrrrwwxxyrrrssssss..',
+'...rrrrrwwwrrrrrrrrrrrrwwwxyrrrrrrrrrrwxxyyrrrrrrrrrrrrrrrrxxyrrrsssssss..',
+'...rrrrrwwxrrrrrrrrrrrrrwxyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrsssssss..',
+'.o.rrrrrwxyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrswwwssss.o',
+'.oorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrswwxssssoo',
+'.orrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrssswxyssssso',
+'.orrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrsssssssssssssssssssssssssssssssso',
+'.orrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrsssssssssssssssssssssssssssssssso',
+'..ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.',
+'......qQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQqqQq.....',
+'..........QKKQKKQKeeeKQKKQKKQKKQKKQKKQKKQKKQKKQKKQKKQKKQKKQKKQKKQ.........',
+'.................eeeeeCCCccffDdddDffccccccckkkeeeKKKQ.....................',
+'................eewdGDDCCcffeDdddDdffcccccckeeeeeeeKQ.....................',
+'...............eeGGdGGDDCcfeeDdddDddfcccccceeeGdGeDDQ.....................',
+'...............eedddddDDCcfeeDdddDddfcccccceeGwdGGDDKQ....................',
+'...............eeGGdGGDDCcfeeDdddDddfccccceeGGGdGGGDDQ....................',
+'................eDGdGDDCCffeeDdddDddffcccceedddddddDDQ....................',
+'.................DDDDDCCCfeeeDdddDdddfcccceeGGGdGGGDDQ....................',
+'..................DDDCCCCfeeeDdddDdddfccccceeGGdGGDDKQ....................',
+'....................qCCCCfeeeDdddDdddfccccceDDGdGDDDKQ....................',
+'...................qCCCCcfeeeDdddDdddfccccccDDDDDDDKKKQ...................',
+'...................qCCCCcfeeeDdddDdddfcccccckkDDDkKKKKQ...................',
+'...................qCCCCcfeeeDdddggddfcccccckkkkkkKKKKQ...................',
+'...................qCCCCcfeeeDdddggddfcccccckkkkkkKKKKQ...................',
+'..................qCCCCccfeeeDdddDQddfcccccckkkkkkKKKKKQ..................',
+'..................qCCCCccfeeeDdddDdddfcccccckkkkkkKKKKKQ..................',
+'..................qCCCCccfeeeDdddDdddfcccccckkkkkkKKKKKQ..................',
+'.................qCCCCcccfeeeDdddDdddfcccccckkkkkkkKKKKKQ.................',
+'...........rh....qCCCCcccfeeeDdddDdddfcccccckkkkkkkKKKppQ.....rh..........',
+'..........rwrs..llCCCCcccfeeeDdddDdddfcccccckkkkkkkKKKmMQ.ll.rwrs.........',
+'...........ck...mMCCCccccfeeeDdddDdddfccccccckkkkkkkKKmKKQmM..ck..........',
+'...........ck...mKKKKKKKyyyyyyyyyyyaaayKKKKKKKKKKKKKKKKKKQm...ck..........']};
+/* FG_HERO end */
+/* draws a map of single-letter colours; runs of one colour become one rect; 'G' takes the colour given (live glass) */
+function fgSprite(S,x0,y0,glass){S.m.forEach((row,j)=>{let i=0;while(i<row.length){const k=row[i];let n=1;while(row[i+n]===k)n++;
+    if(k!=='.')R(x0+i,y0+j,n,1,k==='G'?glass:FG_PAL[k]);i+=n;}});}
+/* the Fairy Garden's fire ring: round field stones by the style sheet (outline in mossy grey-green, lit top left,
+   shade bottom right), a tuft of moss on every other one; the back half before the fire, the front half after */
+function fgFireStones(x,y,front){for(let k=0;k<9;k++){const a=k/9*Math.PI*2+.2,s=Math.sin(a);if(front!==(s>0))continue;
+  const px=Math.round(x+Math.cos(a)*9),py=Math.round(y-1+s*3),w=k%3?2:1;
+  R(px-w,py-1,w*2+1,3,'#6f9474');R(px-w+1,py-2,w*2-1,1,'#6f9474');R(px-w+1,py-1,w*2-1,2,'#9f9ca2');R(px-w+1,py-1,w,1,'#cfd6da');
+  if(k%2&&!winterOn())R(px-1,py-3,2,1,'#4f9e43');if(winterOn())R(px-w+1,py-3,w*2-1,1,'#ffffff');}}
+function drawMushroom(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,glass=mix('#9fc4ef','#ffd27a',nn),S=FG_MUSH;
+  ell(c+3,b+1,27,3,'#2f7a3a');
+  fgSprite(S,c-S.cx,b-S.b,glass);
   const cy=b-26;
-  for(let a=-34;a<=34;a++){const u=a/34,h=Math.round(Math.sqrt(1-u*u)*24),y0=cy-h;
-    R(c+a,y0-1,1,1,'#6b4430');R(c+a,y0,1,h+3,'#d9483b');}
-  R(c-34,cy+3,69,1,'#6b4430');R(c-32,cy+2,65,1,'#a06c48');R(c-28,cy+1,57,1,'#f6ead2');for(let a=-26;a<=26;a+=4)R(c+a,cy+1,1,1,'#d9c4a3');
-  /* white spots: round, different sizes */
-  for(const [ax,ay,r0] of [[-20,-12,3],[-6,-19,4],[10,-14,3],[22,-6,2],[-26,-3,2],[2,-6,2],[-12,-4,2],[17,-19,2]]){
-    if(win&&ay<-12)continue;ell(c+ax,cy+ay,r0,Math.max(1,r0-1),'#fffdf7');R(c+ax-r0+1,cy+ay-1,1,1,'#ffffff');}
-  /* a little stovepipe */
-  R(c+20,cy-24,4,8,'#4a3830');R(c+20,cy-24,1,8,'#8a7b6c');R(c+19,cy-25,6,2,'#4a3830');
-  if(win){for(let a=-30;a<=30;a++){const u=a/34,h=Math.round(Math.sqrt(1-u*u)*24),d=Math.max(1,Math.round(5-Math.abs(a)/7)+((a*5)%3===0?1:0));R(c+a,cy-h-1,1,d,'#ffffff');R(c+a,cy-h-1+d,1,1,'#d2dfeb');}R(c+19,cy-26,6,1,'#ffffff');}}
+  if(win){for(let a=-31;a<=31;a++){const u=a/35,h=Math.round(Math.sqrt(1-u*u)*25),d=Math.max(1,Math.round(5-Math.abs(a)/7)+((a*5)%3===0?1:0));R(c+a,cy-h,1,d,'#ffffff');R(c+a,cy-h+d,1,1,'#cfd6da');}R(c+18,cy-28,8,1,'#ffffff');}}
 
 /* ---- the tower house (Neon City, house kind ''): a narrow stacked building, each floor a little shifted, lit windows,
    air-conditioner boxes, a tall neon sign with blocky glyphs, a water tank on the roof ---- */

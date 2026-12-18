@@ -1075,6 +1075,11 @@
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
       if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
       if (o.off && typeof o.off === 'object') Object.keys(o.off).filter(k8).slice(0, 20).forEach(k => { const v = Math.floor(+o.off[k]); if (v > 0) doc.off[k] = Math.min(3, v); });
+      // paths and moved furniture (Sisi, 18 Dec 2026: kept on the server, so every device and visitor sees them); the game cleans them again on load
+      const pairs = (m, max) => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).filter(k => /^[a-z0-9]{1,8}$/.test(k)).slice(0, max).forEach(k => { const p = xy(m[k]); if (p) r[k] = p; }); return r; };
+      doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
+      doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
+      doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
       return doc;
     },

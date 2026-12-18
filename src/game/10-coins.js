@@ -85,7 +85,7 @@ function walSync(w,k){
     const sv=d&&Number.isFinite(+d.saved)?+d.saved:null;
     if(d&&!(w.sy&&w.ss===sv)){const s=cleanWallet(d);
       if(w.sy)walMerge(w,s);   /* another device saved since this one last did: keep theirs plus this device's change */
-      else if(s.v>=w.v){const keep={hp:w.hp,hb:w.hb,bg:w.bg,vb:w.vb,pa:w.pa,dug:w.dug,cut:w.cut};Object.assign(w,s,keep);w.dt=0;}   /* first time on this device: the server's wallet */
+      else if(s.v>=w.v){const keep={};['hp','hb','bg','vb','pa','dug','cut'].forEach(f=>{const v=s[f];if(!v||(Array.isArray(v)?!v.length:typeof v==='object'&&!Object.keys(v).length))keep[f]=w[f];});Object.assign(w,s,keep);   /* paths and moved furniture come from the server too (Sisi, 18 Dec 2026); this device's own only where the server has none */w.dt=0;}   /* first time on this device: the server's wallet */
       else{w.dt=1;w.b=s.n;w.bb=s.bait;}   /* first time, and this device has more (from before the stamps): it goes up */
       w.ss=sv;w.sy=1;if(!w.dt){w.b=w.n;w.bb=w.bait;}if(sv===null)w.dt=1;walStore(w,k);paintCoins();}   /* a wallet without a stamp gets one at once */
     else if(!d){w.sy=1;w.ss=null;if(!w.dt&&(w.n||w.own.length))w.dt=1;}
