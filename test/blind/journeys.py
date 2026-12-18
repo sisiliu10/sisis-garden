@@ -2536,7 +2536,7 @@ def palette(pw, chk, device):
     html = open(root + "/index.html", encoding="utf-8").read()
     html = "\n".join(l for l in html.split("\n") if "/*palette:off*/" not in l)   # lines Sisi took out of the palette (login envelope, 13 Dec 2026)
     lits = set(m.lower() for m in _re.findall(r"#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])", html))
-    chk("the palette has 72 colours, no doubles", len(pal) == 72 and len(set(pal)) == 72, str(len(pal)))
+    chk("the palette has 80 colours, no doubles", len(pal) == 80 and len(set(pal)) == 80, str(len(pal)))   # 72 + Neon night (Sisi, 18 Dec 2026)
     chk("every colour in the built page is a palette colour", lits <= set(pal), str(sorted(lits - set(pal))[:12]))
     chk("colours set by hand point at palette colours", set(d.get("manual", {}).values()) <= set(pal), str(d.get("manual")))
     opt = _re.search(r"const OPT=\{(.*?)\n\};", open(root + "/src/game/01-core.js", encoding="utf-8").read(), _re.S).group(1)
@@ -2545,7 +2545,7 @@ def palette(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
         c.enter()
-        chk("the game knows its palette", pg.evaluate("()=>Array.isArray(window.__pal)&&window.__pal.length") == 72)
+        chk("the game knows its palette", pg.evaluate("()=>Array.isArray(window.__pal)&&window.__pal.length") == 80)
     finally:
         c.close()
 

@@ -18,10 +18,10 @@ var GSTYLES=[
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
-    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#1f5a2e','#10241a','#2f7a3a'],ground:'neongrass',
-    path:['#4a3830','#3b2a22','#6a3aa0'],
+    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#2b4a4f','#1f383d','#3b5f61'],ground:'neongrass',
+    path:['#1f383d','#17132e','#48918d'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
-    mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
+    mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',deck:'neon',music:'neon'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
@@ -214,7 +214,7 @@ function gsFrog(x,y,croak){x=Math.round(x);y=Math.round(y);
   R(x-3,y-1,6,2,'#2f7a3a');R(x-2,y-2,4,1,'#4f9e43');R(x-3,y-3,2,2,'#4f9e43');R(x+1,y-3,2,2,'#4f9e43');R(x-3,y-3,1,1,'#fffdf7');R(x+2,y-3,1,1,'#fffdf7');R(x-2,y-3,1,1,'#1d1a22');R(x+1,y-3,1,1,'#1d1a22');
   R(x-4,y,2,1,'#2f7a3a');R(x+2,y,2,1,'#2f7a3a');if(croak)R(x-1,y,3,2,'#b8e0a8');}
 /* fireflies over the Fairy Garden: single warm pixels drifting and blinking (pixels, no glow) */
-function gsLife(t){if(scene==='garden'&&gsty().city)gsDrone(t);if(!gsty().frogs||winterOn()||scene!=='garden')return;
+function gsLife(t){if(!gsty().frogs||winterOn()||scene!=='garden')return;
   for(let i=0;i<14;i++){const bx=(i*53)%220+10,by=170+(i*37)%240,x=bx+Math.sin(t*.4+i)*12,y=by+Math.sin(t*.3+i*1.7)*8;if((Math.floor(t*2+i*.7))%4===0)continue;R(Math.round(x),Math.round(y),1,1,i%3?'#ffd23f':'#fffdf7');}}
 /* a little delivery drone crosses the garden now and then (Neon City), parcel hanging below, a blinking light */
 function gsDrone(t){const P=34,u=(t%P)/P;if(u>.45)return;const k=Math.floor(t/P),dir=k%2?-1:1,v=u/.45,x=Math.round(dir>0?-20+v*280:260-v*280),y=Math.round(196+((k*37)%60)+Math.sin(t*2)*2);
@@ -294,24 +294,34 @@ function gsBack(k,hz,W0,win){
     const sr=rng(9);let x0=-4,y0=hz-6;while(x0<W0){const w=34+Math.floor(sr()*24),y1=hz-12+Math.floor(sr()*12),sag=5+Math.floor(sr()*5);
       for(let x=x0;x<x0+w;x++){const u=(x-x0)/w,y=Math.round(y0+(y1-y0)*u+Math.sin(u*Math.PI)*sag);R(x,y,1,1,'#1d1a22');if((x-x0)%6===3){R(x,y+1,2,2,'#ffd23f');R(x,y+1,1,1,'#fffdf7');}}
       x0+=w;y0=y1;}}
-  else if(k==='neon'){   /* a hill city at dusk: three layers of towers stacked up a slope, lit windows, neon boards, a monorail */
-    const r=rng(41);
-    for(const [dy,body,edge,wl,step] of [[-34,'#221a42','#221a42',.12,9],[-18,'#2d2d35','#2d2d35',.3,11],[-4,'#1d1924','#2d2d35',.45,13]]){   /* far: violet, few lights; near: darkest, most lights (depth by brightness) */
-      R(0,hz+dy+8,W0,40,body);
-      for(let x=-6;x<W0;){const w=step+Math.floor(r()*step),h=10+Math.floor(r()*26)+Math.round(8*Math.sin(x*.02+dy)),y=hz+dy-h+8;
-        R(x,y,w,h+40,body);R(x,y,w,1,edge);R(x+w-1,y,1,h+40,'#1d1a22');
-        for(let wy=y+3;wy<hz+dy+14;wy+=4)for(let wx=x+2;wx<x+w-2;wx+=3)if(r()<wl)R(wx,wy,1,2,r()<.7?'#f2d16b':r()<.5?'#ff5fa8':'#a8e0da');
-        if(r()<.3){const bx=x+1+Math.floor(r()*(w-4)),by=y+4+Math.floor(r()*8),col=r()<.5?'#ff5fa8':'#a8e0da';R(bx,by,3,7,'#1d1a22');R(bx+1,by+1,1,5,col);}
-        if(r()<.35){const ax=x+2+Math.floor(r()*(w-4)),ah=3+Math.floor(r()*6);R(ax,y-ah,1,ah,'#1d1a22');R(ax,y-ah-1,1,1,dy>-30?'#e8506c':'#6a3aa0');}   /* antennas with a red light */
-        else if(r()<.3&&w>8){R(x+2,y-3,w-4,3,body);R(x+3,y-4,w-6,1,body);}   /* a stepped roof */
-        if(win)R(x,y-1,w,1,'#ffffff');
-        x+=w+Math.floor(r()*3);}}
-    const my=hz-14;for(let x=0;x<W0;x+=34){R(x,my+2,3,40,'#1d1a22');R(x+1,my+2,1,40,'#4a3830');}
-    R(0,my,W0,3,'#2d2d35');R(0,my,W0,1,'#4a3830');R(0,my+2,W0,1,'#6a3aa0');R(0,my+3,W0,1,'#1d1a22');   /* the monorail track: dark, a violet light strip */
-    const hx=Math.floor(W0*.3);R(hx,my-20,22,44,'#4a3830');R(hx,my-20,22,1,'#6a3aa0');R(hx-1,my-20,1,44,'#1d1a22');R(hx+22,my-20,1,44,'#1d1a22');
-    for(let wy=my-17;wy<my-4;wy+=4)for(let wx=hx+2;wx<hx+20;wx+=4)R(wx,wy,2,2,(wx+wy)%3?'#f2d16b':'#221a42');
-    R(hx+5,my-3,12,8,'#1d1a22');R(hx,my,5,3,'#9f9ca2');R(hx+17,my,5,3,'#9f9ca2');   /* the track runs into the building */
-    const tx=Math.floor(W0*.62);R(tx,my-6,30,6,'#cfd6da');R(tx,my-6,30,1,'#eef3f2');for(let k=tx+3;k<tx+28;k+=5)R(k,my-4,3,2,'#221a42');R(tx,my-1,30,1,'#ff5fa8');}}
+  else if(k==='neon'){   /* Tokyo at night from a roof garden (Sisi, 18 Dec 2026): far flat silhouettes, a middle row with ordered
+       windows, and a few hero towers each with its own neon sign; no random light pixels */
+    const r=rng(41),FAR='#221a42',MID='#2d2d35',NEAR='#1d1924',WARM='#f2d16b',PINK='#ff5fa8',TEAL='#a8e0da';
+    /* far: one flat violet skyline, no windows */
+    for(let x=-4;x<W0;){const w=10+Math.floor(r()*14),h=26+Math.floor(r()*22);R(x,hz-h,w,h+30,FAR);if(r()<.4)R(x+Math.floor(w/2),hz-h-5,1,5,FAR);x+=w;}
+    /* middle: blocks with windows in tidy grids, only some floors lit */
+    for(let x=-6;x<W0;){const w=12+Math.floor(r()*10),h=14+Math.floor(r()*16),y=hz-h+6,lit=Math.floor(r()*3);R(x,y,w,h+30,MID);R(x+w-1,y,1,h+30,NEAR);
+      for(let fy=0,wy=y+3;wy<hz+12;wy+=4,fy++)if((fy+lit)%3===0)for(let wx=x+2;wx<x+w-2;wx+=3)R(wx,wy,2,2,(fy+lit)%2?WARM:'#6a3aa0');
+      x+=w+1+Math.floor(r()*2);}
+    /* hero towers in front, each with its own silhouette and sign */
+    const T=(fx,w,h)=>{const x=Math.round(W0*fx-w/2),y=hz+14-h;R(x,y,w,h+20,NEAR);R(x,y,w,1,MID);R(x+w-1,y,1,h+20,'#17132e');
+      for(let wy=y+4;wy<hz+10;wy+=5)for(let wx=x+2;wx<x+w-3;wx+=4)if(((wx-x)/4+(wy-y)/5)%4===0)R(wx,wy,2,2,WARM);return [x,y];};
+    {const [x,y]=T(.07,14,62);R(x+6,y-10,1,10,NEAR);R(x+6,y-11,1,1,'#e8506c');   /* slim tower, a tall vertical sign of glyph blocks */
+      R(x+13,y+6,5,30,'#17132e');R(x+14,y+7,3,28,PINK);for(let k=0;k<5;k++)R(x+15,y+9+k*5,1,3,'#17132e');}
+    {const [x,y]=T(.47,18,54);for(let a=0;a<9;a++){const h=Math.round(Math.sqrt(81-a*a)*.6);R(x+9-a,y-h,1,h,NEAR);R(x+8+a,y-h,1,h,NEAR);}   /* a round dome with a mint ring */
+      R(x,y-1,18,1,TEAL);R(x+2,y+12,14,1,TEAL);R(x+2,y+14,14,1,TEAL);R(x+8,y-8,2,1,TEAL);}
+    {const [x,y]=T(.66,26,40);R(x+3,y-14,20,13,'#17132e');R(x+4,y-13,18,11,MID);   /* a wide block with a noodle-bowl billboard on the roof */
+      R(x+8,y-8,10,3,PINK);R(x+9,y-5,8,1,PINK);R(x+10,y-11,1,3,TEAL);R(x+13,y-12,1,4,TEAL);R(x+16,y-11,1,3,TEAL);R(x+7,y-1,2,1,NEAR);R(x+17,y-1,2,1,NEAR);}
+    {const [x,y]=T(.88,16,58);for(let k=0;k<3;k++){R(x-2+k*2,y-4-k*6,20-k*4,2,'#17132e');R(x-1+k*2,y-4-k*6,18-k*4,1,'#e8506c');R(x+1+k*2,y-2-k*6,14-k*4,4,NEAR);}   /* stepped eaves, red lantern trim */
+      R(x+7,y-24,2,6,NEAR);R(x+6,y+18,4,5,'#e8506c');R(x+7,y+19,2,3,WARM);}
+    /* the monorail: dark track, a violet strip, a pale train at the station */
+    const my=hz-14;for(let x=0;x<W0;x+=34){R(x,my+2,3,40,'#17132e');R(x+1,my+2,1,40,MID);}
+    R(0,my,W0,3,MID);R(0,my+2,W0,1,'#6a3aa0');R(0,my+3,W0,1,'#17132e');
+    const hx=Math.floor(W0*.3);R(hx,my-20,22,44,MID);R(hx,my-20,22,1,'#6a3aa0');R(hx-1,my-20,1,44,'#17132e');R(hx+22,my-20,1,44,'#17132e');
+    for(let wy=my-17;wy<my-4;wy+=4)for(let wx=hx+2;wx<hx+20;wx+=4)R(wx,wy,2,2,(wx+wy)%3?WARM:'#221a42');
+    R(hx+5,my-3,12,8,'#17132e');
+    const tx=Math.floor(W0*.58);R(tx,my-6,30,6,'#cfd6da');R(tx,my-5,30,1,'#eef3f2');for(let k=tx+3;k<tx+28;k+=5)R(k,my-4,3,2,'#221a42');R(tx,my-1,30,1,PINK);
+    if(win)for(let x=0;x<W0;x++)R(x,my-1,1,1,'#ffffff');}}
 
 /* ---- the ground: moss and clover (Cottagecore), dark street tiles (Neon City) ---- */
 function gsGround(k,gt,W0,H0,win){const r=rng(19);
@@ -328,18 +338,23 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     [[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));   /* only the fire lights the grass (Sisi: no mini lanterns) */
     if(!win)[[30,178],[106,178],[98,272],[144,274],[64,404],[176,404]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
     [[62,306,1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
-  else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
-    for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
-      if(r()<.82){const c=r()<.5?'#2f7a3a':'#6f9474';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
-      else if(r()<.5){const c=r()<.5?'#ff5fa8':'#a8e0da';if(!win){ell(x,y+1,7,2,'#2f7a3a');ell(x,y+1,4,1,'#4a7a32');}R(x,y-5,1,6,'#1d1a22');R(x-1,y-7,3,2,c);}   /* each lamp lights a little pool of grass */
-      else{const c=r()<.5?'#ff5fa8':'#a8e0da';R(x,y,1,3,'#2f7a3a');R(x-1,y-1,3,1,win?'#ffffff':c);}}
-    gsVending(OX+124,OY+166,win);}}
+  else if(k==='neongrass'){const r=rng(77);   /* the roof meadow at night (Sisi, 18 Dec 2026): desaturated petrol grass, calm tufts,
+       and the neon lights' colour lying on the ground in stepped pools (pink and teal, no glow) */
+    for(let i=0;i<W0*(H0-gt)/900;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6)),c=r()<.6?'#3b5f61':'#557c78';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+    if(win)return;
+    const pool=(x,y,a,b,pink)=>{ell(x,y,a,b,pink?'#5a4660':'#2f6467');ell(x,y,Math.max(1,Math.round(a*.55)),Math.max(1,Math.round(b*.55)),pink?'#8a5277':'#48918d');};
+    const at=(cx,cy)=>[OX+cx,OY+cy];
+    pool(...at(HC+26,HB+4),14,3,true);    /* under the tower's sign */
+    pool(...at(FOUNT.x,FOUNT.y+4),26,5,true);   /* round the basin */
+    pool(...at(POOL.x0+(POOL.x1-POOL.x0)/2,POOL.y1+9),30,3,false);   /* the pool's teal light spills out */
+    pool(...at(WS.x,WS.y+3),16,2,false);
+    pool(...at(SL.x-24,SL.y+8),14,3,true);   /* the slide's foot */
+    for(const [x,y,p] of [[30,250,1],[206,262,0],[18,330,0],[222,322,1],[72,392,1],[176,396,0]]){const [px,py]=at(x,y);pool(px,py+1,9,2,p);R(px,py-6,1,7,'#17132e');R(px-1,py-8,3,2,p?'#ff5fa8':'#a8e0da');}}}
 
-/* ---- a dark wall with a neon tube: the band behind the garden, the hedge with the gate, the farm fence ---- */
 /* ---- Neon City railing (cozy cyberpunk, 18 Dec 2026): you stand on a roof; below the rail the city's lights,
    dark posts, a top rail with a thin neon strip, a little lit cap on every few posts ---- */
 function gsRail(x,y,w,h,win,city){
-  if(city){R(x,y,w,h,'#17132e');const r=rng(91);for(let i=0;i<w*h/14;i++){const px=x+Math.floor(r()*w),py=y+3+Math.floor(r()*(h-4));R(px,py,1,1,r()<.6?'#f2d16b':r()<.5?'#ff5fa8':'#a8e0da');}}
+  if(city){R(x,y,w,h,'#17132e');for(let k=0,sy=y+4;sy<y+h-12;sy+=4,k++)for(let px=x+(k%2)*3;px<x+w;px+=6)R(px,sy,2,1,k%3===0?'#f2d16b':k%3===1?'#6a3aa0':'#2f6467');}   /* streets far below: tidy rows of lights */
   const ry=y+h-11;R(x,ry,w,2,'#2d2d35');R(x,ry,w,1,'#ff5fa8');R(x,ry+6,w,1,'#2d2d35');R(x,y+h-1,w,1,'#1d1a22');
   for(let k=x+3;k<x+w;k+=12){R(k,ry,2,11,'#1d1a22');R(k,ry,1,11,'#2d2d35');if(((k-x)/12|0)%3===0)R(k,ry-1,2,1,'#a8e0da');}
   if(win)for(let i=0;i<w;i++)if((i*7)%11>1)R(x+i,ry-1,1,1,'#ffffff');}
