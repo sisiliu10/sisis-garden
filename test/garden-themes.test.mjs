@@ -26,3 +26,16 @@ test('new artwork executes at full size and in every mix preview; snow season is
   const g=game();g.w.own.push(...ids);for(const id of ids){g.w.gt=id;const before=g.draws;g.eval(`{const st=gsty();gsThemeHouse(st.house,0);gsThemeFountain(st.waterFeature,0);gsThemeBack(st.back,110,260);gsThemeGround(st.ground,140,260,660,false);gsThemeFence(st.fence,410,100,137,260);gsThemeFarmTree(st.ground,12,660,20,false,3);gsThemeFarmTree(st.ground,15,725,7,true,2);gsCanvas(st);for(const p of GS_PARTS)gsPartCanvas(st,p[0]);}`);assert(g.draws>before+100);}
   g.w.gt='gswinter';assert.equal(g.eval('gsVisualWinter(false,gsty())'),true);g.w.gt='gstrop';assert.equal(g.eval('gsVisualWinter(true,gsty())'),false);g.w.gt='';assert.equal(g.eval('gsVisualWinter(true,gsty())'),true);
 });
+test('Neon City renders its moving train, holograms, tower and pool independently in mixes',()=>{
+  const g=game();g.w.own.push('gsneon','gszh');g.w.gt='gsneon';
+  assert.equal(g.eval('gsty().deck'),'neon');
+  for(const winter of [false,true]){
+    g.c.winterOn=()=>winter;g.c.iceOn=()=>winter;
+    for(const width of [240,480]){
+      g.c.OX=(width-240)/2;
+      g.eval(`{const st=gsty();gsBack(st.back,104,${width},winterOn());gsGround(st.ground,140,${width},1010,winterOn());gsCanvas(st);for(const part of GS_PARTS)gsPartCanvas(st,part[0]);drawTower(2);drawBasin(2);gsLife(16);}`);
+    }
+  }
+  g.w.gp='s:gszh,g:gszh';const count=g.draws;g.eval('gsLife(10)');assert.equal(g.draws,count);
+  g.w.gp='w:gszh';assert.equal(g.eval('gsty().deck'),'stone');g.eval('gsLife(10)');assert(g.draws>count);
+});
