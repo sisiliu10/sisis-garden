@@ -697,8 +697,7 @@ function drawCottage(t){
     if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#c4612f');
   }
   R(HC-16,HB-41,32,1,'#8a3f1e');R(HC-29,HB-21,58,1,'#8a3f1e');
-  R(HC-14,HB-37,5,1,'#f0965a');R(HC-17,HB-32,5,1,'#f0965a');
-  if(winterOn())drawRoofSnow(x0);
+  if(winterOn())drawRoofSnow(x0);else{R(HC-14,HB-37,5,1,'#f0965a');R(HC-17,HB-32,5,1,'#f0965a');}
 }
 // a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
 // a white line on the gutter with small icicles under it, and a cap on the chimney
@@ -710,7 +709,7 @@ function drawRoofSnow(x0){
     R(x-1,y,1,1,SNW.dk);R(HC+w,y,1,1,SNW.dk);}
   for(let i=6;i<20;i++){const y=HB-40+i,w=Math.round(16+i*.65);R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
   R(HC-29,HB-22,58,1,SNW.b);R(HC-29,HB-22,20,1,SNW.hi);
-  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,'#cfe8f8');R(k,HB-20,1,1,SNW.hi);}
+  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,SNW.sh);R(k,HB-20,1,1,SNW.dk);}   /* icicles: blue-grey so they read on light ground too */
   R(x0+24,HB-47,8,2,SNW.b);R(x0+24,HB-47,5,1,SNW.hi);R(x0+23,HB-46,1,1,SNW.dk);R(x0+32,HB-46,1,1,SNW.dk);
 }
 
