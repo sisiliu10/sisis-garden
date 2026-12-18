@@ -561,13 +561,13 @@ function drawPool(t){
     [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#e6e6e6');R(lx+1,P.y0-6,1,9,'#9a9a9a');});R(P.x0+6,P.y0-2,7,1,'#cfcfcf');}
   if(poolIce()){drawPoolIce(t);return;}
   const PD=gsty().pond,NE=gsty().deck==='neon';
-  R(x0,y0,x1-x0,y1-y0,NE?'#2f7590':PD?'#52a3b4':'#3f9ad8');R(x0,y0,x1-x0,3,NE?'#221a42':PD?'#4796a8':'#2f7fc0');
-  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,NE?'#4796a8':PD?'#7fb2e8':'#4fb3e8');
+  R(x0,y0,x1-x0,y1-y0,NE?'#4796a8':PD?'#52a3b4':'#3f9ad8');R(x0,y0,x1-x0,3,NE?'#2f7590':PD?'#4796a8':'#2f7fc0');
+  for(let y=y0+5;y<y1;y+=6)for(let x=x0+2;x<x1;x+=6)R(x,y,4,1,NE?'#52a3b4':PD?'#7fb2e8':'#4fb3e8');
   if(PD){for(const [lx,ly] of [[x0+9,y0+9],[x1-14,y1-9],[x0+30,y1-7],[x1-9,y0+8]]){ell(lx,ly,4,2,'#4f9e43');ell(lx-1,ly-1,3,1,'#84bc52');R(lx+1,ly-1,2,1,'#52a3b4');}
     if(!winterOn()){R(x0+30,y1-9,2,2,'#f4a7b9');R(x1-9,y0+6,2,2,'#fffdf7');}
     gsFrogs([[x0+9,y0+9],[x0+30,y1-7],[x1-14,y1-9],[x1-9,y0+8]],t,0);
     for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
-  for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,NE?(i%3?'#52a3b4':'#ff5fa8'):PD?'#7fb2e8':'#9fdcfa');}
+  for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,NE?'#a8e0da':PD?'#7fb2e8':'#9fdcfa');}
   if(NE)gsNeonEdge(POOL,t);
   if(gsty().deck==='stone')gsStoneEdge(POOL,winterOn());
   // float ring + duck

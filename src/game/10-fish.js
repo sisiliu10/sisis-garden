@@ -249,7 +249,7 @@ function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
   const NP=gsty().npond;   /* Neon City: a dark rim with a pink tube, no stones or lily pads */
   ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':'#71b862');
-  ell(cx,cy-1,rx+1,ry+1,NP?'#ff5fa8':'#8f6c45');
+  ell(cx,cy-1,rx+1,ry+1,NP?'#9f9ca2':'#8f6c45');
   ell(cx,cy+2,rx,ry,'#3d8a9c');
   ell(cx,cy+3,rx-5,ry-3,'#4796a8');
   ell(cx,cy+5,rx-20,ry-9,'#52a3b4');
