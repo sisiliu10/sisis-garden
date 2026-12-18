@@ -28,14 +28,14 @@ function drawBGIn(){
     if(win){const y=Math.round(hz-h+10),c=1+((x*3)%5<2?1:0)+(h>13?1:0);R(x,y,1,c,'#e4f1f0');R(x,y,1,1,'#f6fbfb');}}}
   const top=x=>Math.round(OY+116+3*Math.sin(x*.045)+2*Math.sin(x*.12+1));
   const WALL=T.band==='wall';
-  for(let x=0;x<W;x++) R(x,top(x),1,OY+144-top(x),WALL?'#9f9ca2':T.band||'#5aa84a');
+  for(let x=0;x<W;x++) R(x,top(x),1,OY+144-top(x),WALL?'#17132e':T.band||'#5aa84a');
   const BU=T.bush||['#3c8a3a','#4f9e43','#6cbc58'];
   for(let i=0;i<Math.ceil(W/38);i++){const x=Math.floor(r()*W),y=OY+122+Math.floor(r()*8);const ea=9+Math.floor(r()*6),eb=8+Math.floor(r()*4);if(T.bush||WALL)continue;ell(x,y,ea,4,'#7b4f33');ell(x-1,y-1,eb,3,'#9a6a46');ell(x-2,y-2,4,1,'#b4825a');}   /* bare earth patches: not in a styled garden */
   for(let x=-4;x<W+8;x+=5+Math.floor(r()*5)){const y=top(x)+2+Math.floor(r()*5),rr=3+Math.floor(r()*4);if(WALL)continue;disc(x,y,rr,BU[0]);disc(x-1,y-1,rr-1,BU[1]);R(x-1,y-rr+1,2,1,BU[2]);if(win)snowCap(x,y,rr);}
   for(let x=-4;x<W+8;x+=7+Math.floor(r()*7)){const y=OY+134+Math.floor(r()*6),rr=3+Math.floor(r()*3);if(WALL)continue;disc(x,y,rr,BU[0]);disc(x-1,y-1,rr-1,T.bush?BU[1]:'#58a84a');if(win)snowCap(x,y,rr);}
   // hedge flowers, not in December: flowers between snow caps clash (Vera); r() is still drawn, so nothing else moves
   for(let i=0;i<W/6;i++){const x=Math.floor(r()*W),y=OY+120+Math.floor(r()*20),c=r()<.7?'#e2483c':'#f3a73a';if(WALL)continue;if(T.rose){if(i%3)continue;if(win){R(x,y,2,2,'#d9483b');R(x,y,1,1,'#e9b9a9');continue;}const rc=T.rose[i%2];R(x-1,y-1,3,3,rc);R(x,y,1,1,i%2?'#f2d16b':'#e8506c');continue;}if(win)continue;R(x-1,y,3,1,c);R(x,y-1,1,3,c);R(x,y,1,1,'#ffd9a0');}   /* a styled hedge: climbing roses, hips in December */
-  if(WALL)gsWall(0,OY+118,W,26,win);   /* a long cast wall behind the garden instead of the hedge */
+  if(WALL)gsRail(0,OY+118,W,26,win,true);   /* a long cast wall behind the garden instead of the hedge */
   const gt=OY+140;
   const L=T.lawn?T.lawn.concat(['#6bb35c','#8fd17c']):['#7dc46c','#6bb35c','#74bd64','#6bb35c','#8fd17c'];
   R(0,gt,W,TH-gt,L[0]);

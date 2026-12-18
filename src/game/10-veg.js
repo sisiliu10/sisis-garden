@@ -224,6 +224,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
 const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
   if(gsty().lamps){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
+    if(!winterOn()){ell(x+6,b+2,12,3,'#2f7a3a');ell(x+6,b+2,7,2,'#4a7a32');}   /* the light it throws on the grass under the lamp head */
     ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
   if(FARM_TREES==='none')return;
@@ -265,7 +266,7 @@ function farmLandscape(win){
   }
   /* the farm opens onto the garden above (Sisi, 14 Dec 2026: "the fields look cut off from the top part"): no fence along
      the top, no row of crowns across it, and the lighter yard grass thins out upwards instead of starting at a line */
-  if(gsty().fence==='wall')for(const x of [6,134])gsWall(x,948,101,10,win);
+  if(gsty().fence==='wall')for(const x of [6,134])gsRail(x,946,101,12,win,false);
   else if(gsty().fence==='picket')for(const x of [6,134])gsPicket(x,946,101,win);
   else if(gsty().fence==='wattle')for(const x of [6,134]){wattleBand(x,951,101,2,win);for(let d=0;d<=100;d+=20)wattleStake(x+d,948,14,win);}
   else for(const y of [959])for(const x of [6,134]){

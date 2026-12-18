@@ -18,7 +18,7 @@ var GSTYLES=[
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
-    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
+    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#1f5a2e','#10241a','#2f7a3a'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
     mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
@@ -214,8 +214,12 @@ function gsFrog(x,y,croak){x=Math.round(x);y=Math.round(y);
   R(x-3,y-1,6,2,'#2f7a3a');R(x-2,y-2,4,1,'#4f9e43');R(x-3,y-3,2,2,'#4f9e43');R(x+1,y-3,2,2,'#4f9e43');R(x-3,y-3,1,1,'#fffdf7');R(x+2,y-3,1,1,'#fffdf7');R(x-2,y-3,1,1,'#1d1a22');R(x+1,y-3,1,1,'#1d1a22');
   R(x-4,y,2,1,'#2f7a3a');R(x+2,y,2,1,'#2f7a3a');if(croak)R(x-1,y,3,2,'#b8e0a8');}
 /* fireflies over the Fairy Garden: single warm pixels drifting and blinking (pixels, no glow) */
-function gsLife(t){if(!gsty().frogs||winterOn()||scene!=='garden')return;
+function gsLife(t){if(scene==='garden'&&gsty().city)gsDrone(t);if(!gsty().frogs||winterOn()||scene!=='garden')return;
   for(let i=0;i<14;i++){const bx=(i*53)%220+10,by=170+(i*37)%240,x=bx+Math.sin(t*.4+i)*12,y=by+Math.sin(t*.3+i*1.7)*8;if((Math.floor(t*2+i*.7))%4===0)continue;R(Math.round(x),Math.round(y),1,1,i%3?'#ffd23f':'#fffdf7');}}
+/* a little delivery drone crosses the garden now and then (Neon City), parcel hanging below, a blinking light */
+function gsDrone(t){const P=34,u=(t%P)/P;if(u>.45)return;const k=Math.floor(t/P),dir=k%2?-1:1,v=u/.45,x=Math.round(dir>0?-20+v*280:260-v*280),y=Math.round(196+((k*37)%60)+Math.sin(t*2)*2);
+  const sp=Math.floor(t*20)%2;R(x-6,y-4,4,1,sp?'#9f9ca2':'#cfd6da');R(x+3,y-4,4,1,sp?'#cfd6da':'#9f9ca2');R(x-4,y-3,1,1,'#1d1a22');R(x+4,y-3,1,1,'#1d1a22');
+  R(x-4,y-2,9,3,'#2d2d35');R(x-3,y-2,7,1,'#4a3830');R(x+(dir>0?4:-4),y-1,1,1,Math.floor(t*3)%2?'#e8506c':'#2d2d35');R(x,y+1,1,2,'#1d1a22');R(x-2,y+3,5,4,'#c69f72');R(x-2,y+3,5,1,'#dab78c');R(x,y+3,1,4,'#a06c48');}
 function gsFrogs(pads,t,seed){if(!gsty().frogs||winterOn())return;   /* frogs sleep through December */
   for(let f=0;f<2;f++){const T=t/5+f*.5+seed,k=Math.floor(T),u=T-k,a=pads[(k+f*2)%pads.length],b=pads[(k+1+f*2)%pads.length];
     if(u<.88)gsFrog(a[0],a[1]-1,(t*1.3+f)%3<.4);
@@ -292,16 +296,18 @@ function gsBack(k,hz,W0,win){
       x0+=w;y0=y1;}}
   else if(k==='neon'){   /* a hill city at dusk: three layers of towers stacked up a slope, lit windows, neon boards, a monorail */
     const r=rng(41);
-    for(const [dy,body,edge,wl,step] of [[-34,'#221a42','#2d2d35',.25,9],[-18,'#2d2d35','#4a3830',.4,11],[-4,'#3b2a22','#4a3830',.5,13]]){
+    for(const [dy,body,edge,wl,step] of [[-34,'#221a42','#221a42',.12,9],[-18,'#2d2d35','#2d2d35',.3,11],[-4,'#1d1924','#2d2d35',.45,13]]){   /* far: violet, few lights; near: darkest, most lights (depth by brightness) */
       R(0,hz+dy+8,W0,40,body);
       for(let x=-6;x<W0;){const w=step+Math.floor(r()*step),h=10+Math.floor(r()*26)+Math.round(8*Math.sin(x*.02+dy)),y=hz+dy-h+8;
         R(x,y,w,h+40,body);R(x,y,w,1,edge);R(x+w-1,y,1,h+40,'#1d1a22');
         for(let wy=y+3;wy<hz+dy+14;wy+=4)for(let wx=x+2;wx<x+w-2;wx+=3)if(r()<wl)R(wx,wy,1,2,r()<.7?'#f2d16b':r()<.5?'#ff5fa8':'#a8e0da');
         if(r()<.3){const bx=x+1+Math.floor(r()*(w-4)),by=y+4+Math.floor(r()*8),col=r()<.5?'#ff5fa8':'#a8e0da';R(bx,by,3,7,'#1d1a22');R(bx+1,by+1,1,5,col);}
+        if(r()<.35){const ax=x+2+Math.floor(r()*(w-4)),ah=3+Math.floor(r()*6);R(ax,y-ah,1,ah,'#1d1a22');R(ax,y-ah-1,1,1,dy>-30?'#e8506c':'#6a3aa0');}   /* antennas with a red light */
+        else if(r()<.3&&w>8){R(x+2,y-3,w-4,3,body);R(x+3,y-4,w-6,1,body);}   /* a stepped roof */
         if(win)R(x,y-1,w,1,'#ffffff');
         x+=w+Math.floor(r()*3);}}
     const my=hz-14;for(let x=0;x<W0;x+=34){R(x,my+2,3,40,'#1d1a22');R(x+1,my+2,1,40,'#4a3830');}
-    R(0,my,W0,3,'#9f9ca2');R(0,my,W0,1,'#cfd6da');R(0,my+3,W0,1,'#1d1a22');
+    R(0,my,W0,3,'#2d2d35');R(0,my,W0,1,'#4a3830');R(0,my+2,W0,1,'#6a3aa0');R(0,my+3,W0,1,'#1d1a22');   /* the monorail track: dark, a violet light strip */
     const hx=Math.floor(W0*.3);R(hx,my-20,22,44,'#4a3830');R(hx,my-20,22,1,'#6a3aa0');R(hx-1,my-20,1,44,'#1d1a22');R(hx+22,my-20,1,44,'#1d1a22');
     for(let wy=my-17;wy<my-4;wy+=4)for(let wx=hx+2;wx<hx+20;wx+=4)R(wx,wy,2,2,(wx+wy)%3?'#f2d16b':'#221a42');
     R(hx+5,my-3,12,8,'#1d1a22');R(hx,my,5,3,'#9f9ca2');R(hx+17,my,5,3,'#9f9ca2');   /* the track runs into the building */
@@ -324,16 +330,28 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     [[62,306,1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
   else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
     for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
-      if(r()<.82){const c=r()<.5?'#4a7a32':'#5c9a3c';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
-      else if(r()<.5){R(x,y-5,1,6,'#1d1a22');R(x-1,y-7,3,2,r()<.5?'#ff5fa8':'#a8e0da');}
-      else{const c=r()<.5?'#ff5fa8':'#a8e0da';R(x,y,1,3,'#2f7a3a');R(x-1,y-1,3,1,win?'#ffffff':c);}}}}
+      if(r()<.82){const c=r()<.5?'#2f7a3a':'#6f9474';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
+      else if(r()<.5){const c=r()<.5?'#ff5fa8':'#a8e0da';if(!win){ell(x,y+1,7,2,'#2f7a3a');ell(x,y+1,4,1,'#4a7a32');}R(x,y-5,1,6,'#1d1a22');R(x-1,y-7,3,2,c);}   /* each lamp lights a little pool of grass */
+      else{const c=r()<.5?'#ff5fa8':'#a8e0da';R(x,y,1,3,'#2f7a3a');R(x-1,y-1,3,1,win?'#ffffff':c);}}
+    gsVending(OX+124,OY+166,win);}}
 
 /* ---- a dark wall with a neon tube: the band behind the garden, the hedge with the gate, the farm fence ---- */
+/* ---- Neon City railing (cozy cyberpunk, 18 Dec 2026): you stand on a roof; below the rail the city's lights,
+   dark posts, a top rail with a thin neon strip, a little lit cap on every few posts ---- */
+function gsRail(x,y,w,h,win,city){
+  if(city){R(x,y,w,h,'#17132e');const r=rng(91);for(let i=0;i<w*h/14;i++){const px=x+Math.floor(r()*w),py=y+3+Math.floor(r()*(h-4));R(px,py,1,1,r()<.6?'#f2d16b':r()<.5?'#ff5fa8':'#a8e0da');}}
+  const ry=y+h-11;R(x,ry,w,2,'#2d2d35');R(x,ry,w,1,'#ff5fa8');R(x,ry+6,w,1,'#2d2d35');R(x,y+h-1,w,1,'#1d1a22');
+  for(let k=x+3;k<x+w;k+=12){R(k,ry,2,11,'#1d1a22');R(k,ry,1,11,'#2d2d35');if(((k-x)/12|0)%3===0)R(k,ry-1,2,1,'#a8e0da');}
+  if(win)for(let i=0;i<w;i++)if((i*7)%11>1)R(x+i,ry-1,1,1,'#ffffff');}
+/* a little drinks vending machine beside the house (Neon City), lit front, two rows of cans */
+function gsVending(x,y,win){R(x-6,y-1,13,2,'#1d1a22');R(x-6,y-22,12,21,'#2d2d35');R(x-6,y-22,12,1,'#4a3830');R(x+5,y-22,1,21,'#1d1a22');
+  R(x-5,y-20,7,10,'#a8e0da');for(let k=0;k<3;k++){R(x-4+k*2,y-19,1,3,['#ff5fa8','#f2d16b','#e8506c'][k]);R(x-4+k*2,y-15,1,3,['#4b9bd6','#ff5fa8','#f2d16b'][k]);}
+  R(x+3,y-19,2,1,'#e8506c');R(x+3,y-16,2,2,'#1d1a22');R(x-5,y-7,7,3,'#1d1a22');R(x-6,y-23,12,1,'#ff5fa8');if(win)R(x-6,y-24,12,1,'#ffffff');}
 function gsWall(x,y,w,h,win){R(x,y,w,h,'#2d2d35');R(x,y,w,1,'#ff5fa8');R(x,y+1,w,1,'#6a3aa0');R(x,y+h-1,w,1,'#1d1a22');
   for(let k=x+16;k<x+w;k+=16){R(k,y+2,1,h-3,'#221a42');}
   for(let k=x+6;k<x+w-4;k+=32){R(k,y+h-6,4,3,'#a8e0da');}
   if(win)for(let i=0;i<w;i++){if((i*7)%11>1)R(x+i,y-1,1,1,'#ffffff');}}
-function gsWallFence(fy,gx0,gx1,win,W0){gsWall(-4,fy-9,gx0+4,12,win);gsWall(gx1+3,fy-9,W0+8-gx1,12,win);
+function gsWallFence(fy,gx0,gx1,win,W0){gsRail(-4,fy-9,gx0+4,12,win,false);gsRail(gx1+3,fy-9,W0+8-gx1,12,win,false);
   [gx0,gx1].forEach(gx=>{R(gx-1,fy-15,5,19,'#1d1a22');R(gx,fy-14,3,18,'#2d2d35');R(gx+1,fy-14,1,18,gx===gx0?'#ff5fa8':'#a8e0da');});}
 
 /* ---- the wishing well in a ring of lavender, where the fountain stands (FOUNT, same spot, same footprint) ---- */
