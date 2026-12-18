@@ -59,7 +59,10 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
-  different lengths with a few irregular gaps (12 Dec, caught before Vera saw it).
+  different lengths with a few irregular gaps (12 Dec; 18 Dec again: evergreen bumps every 4 px with white tips read as a
+  zigzag, mounds of random width 4-7 with snow on their tops read as greenery). Draw from the box's own `rng(seed)`.
+- A seasonal variant of something above people's heads (parasol, awning) keeps its height: a furled parasol came down over
+  the face of whoever stood at the table (18 Dec). Snow on top keeps the silhouette and says winter.
 
 ## How to find good ideas
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`; 6 Dec it was a blank screen).
@@ -84,7 +87,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - When a place moves (the farm went below the garden, 14 Dec), grep every tip and line that names where things are
   (`by the cottage`, `behind the hedge`): on 15 Dec the first round still sent new players to "the farm by the cottage"
   with an arrow pointing down. `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
-- Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-17 Dec).
+- Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-18 Dec).
 - Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
 - Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
@@ -121,7 +124,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   as journeys that use the same account.
 - When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
   few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
-- Falling snow among moving things: `moving_white` in a cloud-free patch of sky, averaged over frame pairs.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
   Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
   journey (default: no winter), so December doesn't change other journeys' pixel counts.
@@ -139,6 +141,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Count coins exactly only after `__noGroundCoins()` (a walk picks up lawn coins).
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` in `helpers.py` on a clip from `__garden()`;
   run both seasons in one journey and compare (17 Dec, "pool ice"). Put the view on the thing with `__poolPut(x,y)`.
+  Take the colours from a screenshot (`Counter(im.getdata())` on the clip), not the code: `build.py` moves them to Garden 72
+  (`#f2c94c` is drawn as 255,210,63). Keep other sprites out of the clip (a parasol finial is yellow too). Café: `__cafeBox()`.
 - `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
   rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`

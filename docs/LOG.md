@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 18 Dec 2026, 13:13: Café Puck im Dezember (live, tägliche Session)
+- Terrasse im Schnee ohne Sommerblüten: der große Blumenkasten auf der Mauer trägt jetzt immergrüne Polster unterschiedlicher Breite mit Schnee obendrauf und vier rote Hagebutten, der kleine Kasten rechts nur Grün mit Schnee; die zwei Rosenbüsche im Gärtchen haben Hagebutten statt Rosen und eine Schneekappe; auf dem Sonnenschirm liegt Schnee in der Mitte; das Fenster hinter der Theke zeigt verschneite Wiese und Hecke (Fensterschnee `#cfd6da`, nachts grau). Rest des Jahres unverändert.
+- Verworfen beim Look-Check: zugeklappter Schirm (verdeckte das Gesicht dessen, der am Tisch steht), Zweige im 4-px-Takt (las sich als Zickzack-Kamm).
+- Journey "cafe winter" (D/P, Hook `__cafeBox`): Gelb/Rosa im Kasten im Sommer da, im Dezember weg, Schnee da. --quick ALL PASS; voller Lauf 138 von 139 (nur "D seesaw two", bekannt wackelig unter Last, alleine grün).
+- Signale: keine neuen Spieler-Schritte (18 Tage), keine Stimmen; Orte 17 Dez: Garten 2, Café 1, Arcade 1; 18 Dez bis Mittag: Garten 4, Café 2, Arcade 2 (nur Handy). Sentry: keine Fehler (7 Tage).
+- Annahme: dieselbe Regel wie gestern ("no flowers in the snow"), Café-Layout und Farben nicht angefasst; Vorher/Nachher für Sisi in "Heute".
+
 ## 18 Dec 2026, house card pixel fixes (thread "Fix pixel errors in house cards")
 - Sisi sent a phone shot of "Your house": "Pixel Fehler bitte überarbeiten".
 - Tree house: the winter snow lay as flat blobs over and beside the crown; now caps follow each crown's curve inside its dark edge, plus snow on the gable.
