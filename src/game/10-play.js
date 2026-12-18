@@ -397,7 +397,6 @@ function drawSeesaw(t){
   const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
   // the plank, 3 pixels thick with a dark underside, red seats at the ends
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
-  if(Q&&gsty().city){const ch=Math.floor(t*6);for(let k=-WS.L+2;k<=WS.L-2;k+=3){const [px,qy]=P(k);R(px,qy-2,1,1,((k+ch)%6+6)%6<3?'#ff5fa8':'#6a3aa0');}}   /* Neon City: a chasing LED strip along the plank */
   for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
     const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
   R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt
