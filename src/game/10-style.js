@@ -21,14 +21,14 @@ var GSTYLES=[
     sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:['#b97a8c','#6a3aa0'],band:'wall',city:1,lamps:1,npond:1,lawn:['#2f7a3a','#1f5a2e','#4a7a32'],ground:'neongrass',
     path:['#4a3830','#3b2a22','#6a3aa0'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
-    mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',music:'neon'},
+    mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',deck:'neon',neonflam:1,music:'neon'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
 /* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
    every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
    parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
 const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
-  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs']],['t','Things',['play','mail','path','bed','firepit']],['m','Music',['music']]];
+  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
@@ -43,6 +43,25 @@ let gsSig=null;
 let gsAdminDone=false;
 function gsAdminOwn(){if(gsAdminDone||visiting||!myId||myId!==OWNER_ID||typeof walReady==='undefined'||!walReady[walletKey()])return;gsAdminDone=true;
   const w=wallet(),add=GSTYLES.filter(q=>q.id&&!w.own.includes(q.id)).map(q=>q.id);if(add.length){w.own.push(...add);saveWallet();}}
+/* ---- Neon City pool (Sisi, 18 Dec 2026 "JA"): a dark tiled deck, the water deep teal, a neon tube round the edge
+   (pink on the far and left side, mint on the near and right side; flat colours, no glow), chrome ladder ---- */
+function gsNeonDeck(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;
+  R(P.x0-7,P.y0-7,w+14,h+14,'#2d2d35');R(P.x0-7,P.y0-7,w+14,1,'#4a3830');R(P.x0-7,P.y1+6,w+14,1,'#1d1a22');
+  for(let y=P.y0-7;y<P.y1+7;y+=5)R(P.x0-7,y,w+14,1,'#1d1924');for(let x=P.x0-7;x<P.x1+7;x+=7)R(x,P.y0-7,1,h+14,'#1d1924');
+  R(P.x0-1,P.y0-1,w+2,h+2,'#1d1a22');
+  [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#cfd6da');R(lx+1,P.y0-6,1,9,'#9f9ca2');});R(P.x0+6,P.y0-2,7,1,'#cfd6da');}
+function gsNeonEdge(P,t){const on=Math.floor(t*3)%23!==0;   /* now and then the tube flickers */
+  const a=on?'#ff5fa8':'#b97a8c',b='#a8e0da';
+  R(P.x0,P.y0,P.x1-P.x0,1,a);R(P.x0,P.y0,1,P.y1-P.y0,a);R(P.x0,P.y1-1,P.x1-P.x0,1,b);R(P.x1-1,P.y0,1,P.y1-P.y0,b);
+  R(P.x0+1,P.y0+1,P.x1-P.x0-2,1,'#2f7590');}
+/* ---- the flamingo as a neon sign (Neon City): the outline traced in one pink tube on a dark stand, flickers sometimes ---- */
+function gsNeonFlamingo(x,y,t){const on=Math.floor(t*4+x)%37!==0,c=on?'#ff5fa8':'#b97a8c',hi=on?'#f4a7b9':'#b97a8c';
+  R(x-1,y-1,3,2,'#1d1a22');R(x,y-8,1,7,'#4a3830');
+  const P=(a,b,w,h)=>R(x+a,y+b,w,h,c);
+  P(-5,-15,9,1);P(-6,-14,1,4);P(-5,-10,9,1);P(4,-14,1,4);P(3,-15,1,1);   /* body */
+  P(3,-23,1,8);P(3,-25,3,1);P(6,-24,1,1);P(2,-24,1,1);P(7,-23,2,1);   /* neck, head, beak */
+  P(0,-9,1,9);P(-2,-9,1,5);P(-3,-5,1,1);   /* the legs, one tucked */
+  R(x-4,y-15,2,1,hi);R(x+3,y-21,1,2,hi);R(x+4,y-24,1,1,'#fffdf7');}
 function gsTick(){gsAdminOwn();if(scene!=='garden')return;const id=gsty().sig;if(id===gsSig)return;const first=gsSig===null;gsSig=id;if(!first&&bg.width)drawBG();}
 
 /* ---- woven willow (wattle): the fence, the bed edges, the farm fence. Rods run sideways over and under the stakes ---- */
@@ -423,6 +442,10 @@ function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelect
       if(gsArm!==s.id){gsArm=s.id;try{Sfx.click();}catch(e){}openStyleCard();return;}
       gsBuy(s.id);};
     box.appendChild(b);});
+  /* your house sits under the style (Sisi, 18 Dec 2026: "Style sollte über Haus stehen, von der Logik"): its card opens from here */
+  {const b=document.createElement('button');b.type='button';b.className='vegs gshouse';b.dataset.k='house';b.setAttribute('aria-label','Your house');
+    const win=document.createElement('span');win.className='vgwin';win.append(gsPartCanvas(gsty(),'h'));
+    b.append(win,pgEl('b','vgnm','Your house'),pgEl('span','vgmeta','Upgrades'));b.onclick=()=>{gsArm=null;hsArm=null;openHouseCard();};box.appendChild(b);}
   /* mix: each part from any style you own */
   const have=GSTYLES.filter(s=>!s.id||owns(s.id));
   if(have.length>1){const P=gsParts(w.gp),cur=gsty();
@@ -439,7 +462,7 @@ function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelect
 function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
   w.n-=s.p;w.own.push(id);w.gt=id;saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aStyle';b.type='button';b.textContent='Style';
-  const h=document.getElementById('aHouse');if(h)h.after(b);else btns.insertBefore(b,document.getElementById('aCancel'));
+  const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
   b.onclick=()=>{a.classList.remove('show');gsArm=null;openStyleCard();};
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
 window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},

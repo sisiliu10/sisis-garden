@@ -224,8 +224,11 @@ function drawAlpaca(x,y,dir,frame,t,tuck){
   R(dir>0?hx+2:hx-5,hy-25,4,3,Cl);R(dir>0?hx+5:hx-5,hy-25,1,1,O);
   if(tuck){const cx=hx+(dir>0?1:0);R(cx-2,hy-26,1,1,O);R(cx-1,hy-25,2,1,O);R(cx+1,hy-26,1,1,O);R(dir>0?hx-1:hx+1,hy-23,2,1,'#f4a7b9');}else R(hx+dir,y-26,1,1,O);
   R(dir>0?hx+3:hx-4,hy-23,2,1,'#e9a0a8');
-  R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');
-}
+  const AG=!tuck&&scene==='garden'&&typeof gsty==='function'&&gsty().city;   /* Neon City (Sisi, 18 Dec 2026, "FBI-mäßig cooler"): an agent */
+  if(!AG){R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');return;}
+  R(x-4,y-16,8,3,'#1d1a22');R(x-4,y-16,8,1,'#2d2d35');R(x-4,y-13,1,2,'#1d1a22');R(x+3,y-13,1,2,'#1d1a22');R(x+dir*2,y-15,1,1,'#f2d16b');   /* black saddle cloth, gold badge */
+  R(dir>0?hx-2:hx-3,y-27,6,2,'#1d1a22');R(dir>0?hx+3:hx-4,y-27,2,1,'#1d1a22');R(dir>0?hx+1:hx-1,y-27,1,1,'#a8e0da');   /* dark shades with a mint glint */
+  const ex=dir>0?hx-3:hx+2;R(ex,y-26,1,1,'#cfd6da');for(let k=0;k<5;k++)R(ex-dir*(k%2),y-25+k,1,1,'#1d1a22');}   /* earpiece and its coiled wire */
 function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
   const wl=Math.round(y-7+Math.sin(t*3)*0.6);
   g.save();g.beginPath();g.rect(x-30,wl-60,60,60);g.clip();
@@ -394,6 +397,7 @@ function drawSeesaw(t){
   const cs=Math.cos(wsA),sn=Math.sin(wsA),P=k=>[Math.round(x+k*cs),Math.round(py+k*sn)];
   // the plank, 3 pixels thick with a dark underside, red seats at the ends
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
+  if(Q&&gsty().city){const ch=Math.floor(t*6);for(let k=-WS.L+2;k<=WS.L-2;k+=3){const [px,qy]=P(k);R(px,qy-2,1,1,((k+ch)%6+6)%6<3?'#ff5fa8':'#6a3aa0');}}   /* Neon City: a chasing LED strip along the plank */
   for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
     const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
   R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt

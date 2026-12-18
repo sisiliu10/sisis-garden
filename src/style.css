@@ -2313,3 +2313,4 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 .vegl.styles .gsmini{padding:2px;border:2px solid transparent;background:none;cursor:pointer;line-height:0}
 .vegl.styles .gsmini.here{border-color:#2a2430}
 .vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
+.vegl.styles .gshouse .vgwin canvas{width:128px!important;height:96px!important;max-width:none}

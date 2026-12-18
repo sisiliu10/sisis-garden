@@ -194,7 +194,7 @@ function drawArch(x,y,front){ // two posts and a round top covered in roses
 }
 function drawBird(x,y,t){R(x,y-16,2,16,'#7a4a2c');R(x-5,y-25,12,9,'#c0573a');R(x-6,y-26,14,2,'#8a3a28');R(x-4,y-24,10,8,'#e2a35c');disc(x+1,y-20,2,'#3a2418');R(x,y-16,2,1,'#5a3420');
   const hop=Math.floor(t*1.5)%5,bx=x+(hop<3?-3:4),by=y-27-(hop===1||hop===4?1:0);R(bx,by,3,2,'#5a86e8');R(bx+(hop<3?-1:3),by,1,1,'#f2c94c');R(bx+1,by-1,1,1,'#5a86e8');}
-function drawFlamingo(x,y,t){const b=Math.round(Math.sin(t*1.2)*.5);R(x,y-8,1,8,'#e8789a');R(x-4,y-14+b,8,5,'#f48aaa');R(x-3,y-15+b,5,1,'#f9b0c6');R(x+3,y-22+b,1,8,'#f48aaa');R(x+3,y-24+b,3,2,'#f48aaa');R(x+5,y-23+b,2,1,'#2a2430');R(x+4,y-24+b,1,1,'#ffffff');R(x-3,y,7,1,'#86c9c9');}
+function drawFlamingo(x,y,t){if(scene==='garden'&&typeof gsty==='function'&&gsty().neonflam)return gsNeonFlamingo(x,y,t);const b=Math.round(Math.sin(t*1.2)*.5);R(x,y-8,1,8,'#e8789a');R(x-4,y-14+b,8,5,'#f48aaa');R(x-3,y-15+b,5,1,'#f9b0c6');R(x+3,y-22+b,1,8,'#f48aaa');R(x+3,y-24+b,3,2,'#f48aaa');R(x+5,y-23+b,2,1,'#2a2430');R(x+4,y-24+b,1,1,'#ffffff');R(x-3,y,7,1,'#86c9c9');}
 // a lime supercar, parked (our own design, no brand, no badge): pointed nose, long low body, raked glass,
 // short roof, sloping engine cover, air intake behind the door, five-spoke rims; x,y = nose, ground line
 function drawCar(x,y,night){

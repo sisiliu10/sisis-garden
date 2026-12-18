@@ -210,7 +210,8 @@ function hsPuff(){for(let k=0;k<14;k++)spawn({kind:'puff',x:HC-24+Math.random()*
   for(let k=0;k<8;k++)spawn({kind:'spark',x:HC-20+Math.random()*40,y:HB-40+Math.random()*10,vy:-12,life:.6});}
 {const a=document.getElementById('addM');if(a){const btns=a.querySelector('.dbtns'),b=document.createElement('button');b.className='btn dark';b.id='aHouse';b.type='button';b.textContent='Your house';
   const cancel=document.getElementById('aCancel');btns.insertBefore(b,cancel);b.onclick=()=>{a.classList.remove('show');hsArm=null;openHouseCard();};
-  new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
+  b.hidden=true;   /* moved under Style (10-style.js), 18 Dec 2026 */
+  new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=true;}).observe(a,{attributes:true,attributeFilter:['class']});}}
 
 /* tests */
 window.__house=()=>({kind:houseKind(),own:HOUSES.concat(HUPS).filter(h=>h.id&&owns(h.id)).map(h=>h.id),guest:(porchAsker()||{}).k||null,sits:!!porchGuest(),wish:wishVeg().k,done:!!wishState().done,
