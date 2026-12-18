@@ -15,6 +15,7 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
     const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
+    if(PC&&PC[3]){const k3=PC[3];if(!u)R(x,y-1,PTH_C,1,k3);if(!d)R(x,y+PTH_C,PTH_C,1,k3);if(!l)R(x-1,y,1,PTH_C,k3);if(!rt)R(x+PTH_C,y,1,PTH_C,k3);continue;}   /* stone slabs with a pale kerb (Neon City) */
     {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */

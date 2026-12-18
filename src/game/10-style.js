@@ -18,8 +18,8 @@ var GSTYLES=[
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
   {id:'gsneon',n:'Neon City',p:1500,
-    sky:['#17132e','#6a3aa0'],haze:['#6a3aa0','#b97a8c'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#2e4239','#2b4a4f','#3d5a4c'],ground:'neongrass',
-    path:['#1f383d','#17132e','#48918d'],
+    sky:['#17132e','#6a3aa0'],haze:['#6a3aa0','#b97a8c'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#2e4239','#3d5a4c','#1f383d'],ground:'neongrass',
+    path:['#5a4660','#2a2430','#8a5277','#9f9ca2'],
     play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
     mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',basin:1,bed:'concrete',deck:'neon',music:'neon'},
 ];
@@ -45,16 +45,21 @@ function gsAdminOwn(){if(gsAdminDone||visiting||!myId||myId!==OWNER_ID||typeof w
   const w=wallet(),add=GSTYLES.filter(q=>q.id&&!w.own.includes(q.id)).map(q=>q.id);if(add.length){w.own.push(...add);saveWallet();}}
 /* ---- Neon City pool (Sisi, 18 Dec 2026 "JA"): a dark tiled deck, the water deep teal, a neon tube round the edge
    (pink on the far and left side, mint on the near and right side; flat colours, no glow), chrome ladder ---- */
-function gsNeonDeck(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;   /* Neon City pool (18 Dec 2026): a warm wooden deck, a pale stone rim lit from the top left */
-  R(P.x0-8,P.y0-7,w+16,h+15,'#5a3420');
-  for(let y=P.y0-7;y<P.y1+8;y+=3){R(P.x0-8,y,w+16,2,'#8a5a36');R(P.x0-8,y,w+16,1,'#a06c48');}
-  for(let k=0,x=P.x0-8;x<P.x1+8;x+=11,k++)R(x+(k%2)*5,P.y0-7,1,h+15,'#5a3420');
-  R(P.x0-8,P.y1+7,w+16,1,'#3b2a22');R(P.x1+7,P.y0-7,1,h+15,'#3b2a22');
-  R(P.x0-2,P.y0-2,w+4,h+4,'#9f9ca2');R(P.x0-2,P.y0-2,w+4,1,'#eef3f2');R(P.x0-2,P.y0-2,1,h+4,'#cfd6da');
-  [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#cfd6da');R(lx+1,P.y0-6,1,9,'#9f9ca2');});R(P.x0+6,P.y0-2,7,1,'#cfd6da');}
-function gsNeonEdge(P,t){const w=P.x1-P.x0;   /* underwater lights along the far wall, a calm shimmer */
-  for(let x=P.x0+6;x<P.x1-4;x+=12){R(x,P.y0+3,3,1,'#a8e0da');R(x-1,P.y0+4,5,1,'#52a3b4');}
-  const k=Math.floor(t*2)%4;for(let i=0;i<4;i++){const x=P.x0+8+((i*17+k*5)%(w-14)),y=P.y0+10+((i*11)%(P.y1-P.y0-14));R(x,y,4,1,'#a8e0da');R(x+1,y+1,2,1,'#eef3f2');}}
+function gsNeonDeck(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;   /* Neon City infinity pool (Sisi, 18 Dec 2026): a pale stone coping on three sides,
+     the far side (towards the city) has no rim: the water runs to a thin glass edge and spills into a dark gutter */
+  R(P.x0-4,P.y0-4,w+8,h+8,'#1d1924');R(P.x0-3,P.y0-1,w+6,h+4,'#9f9ca2');R(P.x0-3,P.y0-1,1,h+4,'#cfd6da');R(P.x0-3,P.y1+2,w+6,1,'#5a4660');R(P.x1+2,P.y0-1,1,h+3,'#5a4660');
+  R(P.x0-3,P.y0-4,w+6,3,'#17132e');R(P.x0-3,P.y0-4,w+6,1,'#2a2430');   /* the gutter */
+  [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y1-2,1,6,'#cfd6da');R(lx+1,P.y1-2,1,6,'#9f9ca2');});R(P.x0+6,P.y1+1,7,1,'#cfd6da');}
+function gsNeonEdge(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;   /* the water mirrors the city: the night sky at the far edge, towers as dark columns with
+     warm windows, pink and teal signs as broken streaks that drift; nearer it turns clear teal with lights in the wall */
+  const rows=[['#221a42',4],['#1f3fa8',6],['#2f7590',8],['#4796a8',h]];let y=P.y0;for(const [c,n] of rows){R(P.x0,y,w,Math.min(n,P.y1-y),c);y+=n;if(y>=P.y1)break;}
+  R(P.x0,P.y0,w,1,'#a8e0da');   /* the glass edge, lit */
+  const sh=Math.floor(t*2)%2;   /* the skyline hangs upside down from the glass edge: towers of their own heights, windows in rows */
+  [[0,7,9],[7,5,13],[12,8,7],[20,4,16],[24,9,10],[33,6,6],[39,5,14],[44,8,9],[52,4,11]].forEach(([dx,cw,ch],k)=>{const x=P.x0+dx;if(x>=P.x1)return;cw=Math.min(cw,P.x1-x);
+    R(x,P.y0+1,cw,ch-2,'#17132e');for(let yy=ch-2;yy<ch;yy++)R(x+((yy+sh)%2),P.y0+1+yy,Math.max(1,cw-1),1,'#17132e');
+    for(let yy=P.y0+3;yy<P.y0+ch-3;yy+=3)for(let wx=x+1;wx<x+cw-1;wx+=2)if((wx*3+yy+k)%5<2)R(wx,yy,1,1,(k%3)?'#dfa868':'#f2d16b');});
+  for(let k=0;k<6;k++){const x=P.x0+3+((k*19+Math.floor(t*1.5)*3)%(w-8)),yy=P.y0+14+((k*7)%14);R(x,yy,3+k%3,1,k%2?'#ff5fa8':'#a8e0da');}
+  for(let x=P.x0+8;x<P.x1-4;x+=14){R(x,P.y1-3,3,1,'#a8e0da');R(x-1,P.y1-2,5,1,'#52a3b4');}}
 /* ---- the flamingo as a neon sign (Neon City): the outline traced in one pink tube on a dark stand, flickers sometimes ---- */
 function gsNeonFlamingo(x,y,t){const on=Math.floor(t*4+x)%37!==0,c=on?'#ff5fa8':'#b97a8c',hi=on?'#f4a7b9':'#b97a8c';
   R(x-1,y-1,3,2,'#1d1a22');R(x,y-8,1,7,'#4a3830');
@@ -193,40 +198,53 @@ function drawMushroom(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,glas
 /* ---- the tower house (Neon City, house kind ''): a narrow stacked building, each floor a little shifted, lit windows,
    air-conditioner boxes, a tall neon sign with blocky glyphs, a water tank on the roof ---- */
 function drawTower(t){const c=HC,b=HB,win=winterOn(),blink=Math.floor(t*2)%5!==0;
-  /* Neon City house (Sisi, 18 Dec 2026: a completely new cyberpunk building): a little two-storey shop house.
-     Ground floor a warm glowing shopfront with a split curtain, a tiled awning with paper lanterns; upper floor dark wood,
-     a lit window with a blind, an air-conditioner, a balcony with plants; on the roof a garden, a water tank, an antenna;
-     a tall vertical sign on the right. Light from the top left. */
-  const L=c-24,Rr=c+18,W0=Rr-L;
-  ell(c,b+1,28,3,'#1d1924');
-  /* ground floor */
-  R(L-1,b-20,W0+2,21,'#1d1924');R(L,b-19,W0,19,'#3b2a22');R(L,b-19,1,19,'#6b4430');
-  R(L+3,b-16,18,12,'#1d1924');R(L+4,b-15,16,10,'#f2d16b');R(L+4,b-9,16,4,'#dfa868');   /* the shop window, warm */
-  R(L+6,b-14,1,8,'#c69f72');R(L+11,b-14,1,8,'#c69f72');R(L+16,b-14,1,8,'#c69f72');R(L+5,b-11,14,1,'#c69f72');   /* shelves inside */
-  R(L+7,b-13,2,2,'#e8506c');R(L+13,b-13,2,2,'#4b9bd6');R(L+8,b-10,2,1,'#3c8a3a');R(L+14,b-10,3,1,'#f4a7b9');
-  R(L+3,b-4,18,1,'#4a3830');R(L+2,b-3,20,1,'#6b4430');
-  const dx=HX+2;R(dx-4,b-14,9,14,'#1d1924');R(dx-3,b-13,7,13,'#dfa868');R(dx-3,b-6,7,6,'#c69f72');   /* the door, lit inside */
-  for(let k=0;k<7;k++)if(k!==3)R(dx-3+k,b-13,1,5-(k%2),k<3?'#6a3aa0':'#221a42');R(dx-2,b-11,1,1,'#fffdf7');R(dx+2,b-11,1,1,'#fffdf7');   /* the split curtain */
-  R(dx-5,b,11,1,'#9f9ca2');R(dx-5,b,11,1,'#cfd6da');
-  /* the awning: dark tiles, a lit edge, three paper lanterns */
-  for(let k=0;k<4;k++)R(L-3+k,b-23+k,W0+6-k*2,1,k===0?'#4a3830':'#2d2d35');R(L-3,b-20,W0+6,1,'#1d1924');
-  for(const lx of [L+2,L+14,L+30]){R(lx+1,b-19,1,1,'#1d1924');R(lx,b-18,3,4,'#e8506c');R(lx+1,b-17,1,2,'#f2d16b');R(lx,b-14,3,1,'#1d1924');}
-  /* upper floor */
-  const u=b-40;R(L+1,u-1,W0-2,18,'#1d1924');R(L+2,u,W0-4,17,'#4a3830');for(let x=L+5;x<Rr-3;x+=4)R(x,u,1,17,'#3b2a22');R(L+2,u,1,17,'#6b4430');
-  R(L+6,u+3,14,9,'#1d1924');R(L+7,u+4,12,7,'#b97a8c');for(let y=u+5;y<u+11;y+=2)R(L+7,y,12,1,'#8a5277');R(L+7,u+4,12,1,'#e9b9a9');   /* a window with a pink-lit blind */
-  R(Rr-14,u+4,9,7,'#1d1924');R(Rr-13,u+5,7,5,'#9f9ca2');R(Rr-13,u+5,7,1,'#cfd6da');for(let y=u+6;y<u+10;y+=2)R(Rr-12,y,5,1,'#6f9474');   /* air-conditioner */
-  R(L+1,u+17,W0-2,2,'#1d1924');for(let x=L+2;x<Rr-2;x+=3)R(x,u+14,1,3,'#2d2d35');R(L+2,u+14,W0-4,1,'#2d2d35');   /* the balcony rail */
-  for(const px of [L+4,L+22]){R(px,u+15,4,2,'#8a5a36');R(px-1,u+12,6,3,'#3c8a3a');R(px,u+11,4,1,'#5c9a3c');R(px+1,u+12,1,1,'#f2a03a');}
-  /* roof: a ledge, a small garden, a water tank and an antenna */
-  R(L,u-3,W0,3,'#1d1924');R(L+1,u-3,W0-2,1,'#2d2d35');
-  disc(L+8,u-7,5,'#1f5a2e');disc(L+7,u-8,4,'#3c8a3a');R(L+5,u-11,3,1,'#5c9a3c');R(L+9,u-9,1,1,'#f4a7b9');
-  R(Rr-14,u-12,9,9,'#1d1924');R(Rr-13,u-11,7,8,'#9f9ca2');R(Rr-13,u-11,7,1,'#cfd6da');R(Rr-13,u-11,1,8,'#cfd6da');R(Rr-12,u-4,1,1,'#1d1924');R(Rr-7,u-4,1,1,'#1d1924');
-  R(Rr-3,u-22,1,19,'#1d1924');R(Rr-5,u-18,5,1,'#1d1924');R(Rr-3,u-23,1,1,blink?'#e8506c':'#5a3420');
+  /* Neon City house (Sisi, 18 Dec 2026: "a futuristic Japanese-inspired apartment with large, warmly lit windows"):
+     a small modern concrete house on a wooden engawa. Ground floor: one big floor-to-ceiling window (clear glass on the
+     left with a lamp, a sofa and a plant inside, shoji paper on the right), an indigo noren over the door, cedar slats.
+     Upper floor juts out to the left: a long ribbon window with a pendant lamp and a cat on the sill, a round window.
+     A thin flat roof, roof plants and an air-conditioner, paper lanterns under the overhang, a vertical sign.
+     Outline in a dark of its own, light from the top left. */
+  const L=c-24,W0=48,Rr=L+W0,K='#1d1924';
+  ell(c,b+1,29,3,'#1f383d');
+  /* the engawa: a low wooden deck along the front */
+  R(L-6,b-2,W0+8,4,K);R(L-5,b-2,W0+6,2,'#8a5a36');R(L-5,b-2,W0+6,1,'#c69f72');for(let x=L-3;x<Rr+1;x+=5)R(x,b-1,1,1,'#5a3420');R(L-5,b,W0+6,1,'#5a3420');
+  /* ground floor: concrete box */
+  R(L-1,b-25,W0+2,24,K);R(L,b-24,W0,22,'#9f9ca2');R(L,b-24,W0,1,'#cfd6da');R(L,b-24,1,22,'#cfd6da');R(Rr-1,b-24,1,22,'#5a4660');
+  for(let x=L+4;x<Rr-1;x+=8)R(x,b-20,1,1,'#5a4660');   /* the form-tie dots of poured concrete */
+  /* the big window */
+  const wx=L+3,wy=b-21,ww=22,wh=18;R(wx-1,wy-1,ww+2,wh+2,K);R(wx,wy,ww,wh,'#f2d16b');R(wx,wy+11,ww,wh-11,'#dfa868');
+  R(wx+2,wy+2,1,12,'#3b2a22');R(wx,wy+1,5,2,'#fffdf7');R(wx+1,wy+3,3,1,'#f6ead2');   /* a floor lamp */
+  R(wx+4,wy+12,7,3,'#6a3aa0');R(wx+4,wy+11,7,1,'#c9a6e8');R(wx+4,wy+15,1,2,'#3b2a22');R(wx+10,wy+15,1,2,'#3b2a22');   /* a sofa */
+  R(wx+7,wy+9,2,2,'#f4a7b9');   /* a cushion */
+  R(wx+1,wy+15,3,3,'#a06c48');disc(wx+2,wy+12,2,'#2f7a3a');R(wx+1,wy+10,2,1,'#4f9e43');   /* a plant */
+  const sh=wx+12;R(sh,wy,ww-12,wh,'#f6ead2');for(let x=sh;x<wx+ww;x+=3)R(x,wy,1,wh,'#c69f72');for(let y=wy+4;y<wy+wh;y+=5)R(sh,y,ww-12,1,'#c69f72');R(sh,wy,1,wh,'#8a5a36');   /* shoji */
+  R(wx,wy+wh,ww,1,'#5a4660');
+  /* the door with a noren, cedar slats beside it */
+  const dx=HX+2,dl=dx-3;R(wx+ww+1,b-24,Rr-1-(wx+ww+1),22,'#6b4430');for(let x=wx+ww+2;x<Rr-1;x+=2)R(x,b-24,1,22,'#8a5a36');
+  R(dl-1,b-19,9,17,K);R(dl,b-18,7,16,'#dfa868');R(dl,b-10,7,8,'#c69f72');R(dl+5,b-9,1,2,'#3b2a22');
+  for(let k=0;k<7;k++)if(k!==3)R(dl+k,b-18,1,6+(k%2),'#221a42');R(dl,b-18,7,1,'#1f3fa8');R(dl+1,b-15,1,1,'#fffdf7');R(dl+5,b-15,1,1,'#fffdf7');
+  const pw=Rr-7;R(pw-1,b-21,6,6,K);R(pw,b-20,4,4,'#f2d16b');R(pw+2,b-20,1,4,'#c69f72');   /* a small square window */
+  /* upper floor, jutting out to the left, white render */
+  const U=L-6,uw=W0+2,ub=b-25,ut=ub-19;R(U-1,ut-1,uw+2,21,K);R(U,ut,uw,19,'#cfd6da');R(U,ut,uw,1,'#eef3f2');R(U,ut,1,19,'#eef3f2');R(U,ub-2,uw,2,'#9f9ca2');R(U+uw-1,ut,1,19,'#9f9ca2');
+  R(U,ub,8,1,K);   /* the underside of the overhang */
+  const rw=U+3,ry=ut+4,rww=30;R(rw-1,ry-1,rww+2,10,K);R(rw,ry,rww,8,'#f2d16b');R(rw,ry+5,rww,3,'#dfa868');for(let x=rw+10;x<rw+rww;x+=10)R(x,ry,1,8,'#3b2a22');
+  R(rw+14,ry,1,2,'#3b2a22');R(rw+12,ry+2,5,2,'#fffdf7');R(rw+13,ry+4,3,1,'#f6ead2');   /* a pendant lamp */
+  R(rw+3,ry+3,3,4,'#2a2430');R(rw+3,ry+2,1,1,'#2a2430');R(rw+5,ry+2,1,1,'#2a2430');R(rw+6,ry+6,2,1,'#2a2430');   /* the cat on the sill */
+  for(let k=0;k<4;k++)R(rw+21+k*2,ry+3,1,4,['#e8506c','#4b9bd6','#f2a03a','#6a3aa0'][k]);   /* books */
+  R(rw,ry+8,rww,1,'#9f9ca2');
+  disc(Rr-8,ut+8,4,K);disc(Rr-8,ut+8,3,'#a8e0da');R(Rr-10,ut+6,2,1,'#eef3f2');R(Rr-8,ut+8,2,2,'#52a3b4');   /* a round window, cool light */
+  /* paper lanterns under the overhang */
+  for(const lx of [U+2,U+7]){R(lx+1,ub+1,1,2,K);R(lx,ub+3,3,5,'#e8506c');R(lx+1,ub+4,1,3,'#f2d16b');R(lx,ub+8,3,1,K);}
+  /* a thin flat roof, plants, an air-conditioner, an antenna */
+  R(U-3,ut-3,uw+6,3,K);R(U-2,ut-3,uw+4,1,'#5a4660');
+  for(const [px,pw2] of [[U+2,14],[U+20,8]]){R(px,ut-6,pw2,3,'#6b4430');R(px,ut-6,pw2,1,'#8a5a36');for(let k=0;k<pw2;k+=3){R(px+k,ut-9,2,3,'#2f7a3a');R(px+k,ut-10,1,1,'#4f9e43');}}
+  R(Rr-14,ut-11,9,8,K);R(Rr-13,ut-10,7,7,'#9f9ca2');R(Rr-13,ut-10,7,1,'#cfd6da');for(let y=ut-8;y<ut-4;y+=2)R(Rr-12,y,5,1,'#5a4660');
+  R(Rr-3,ut-22,1,19,K);R(Rr-5,ut-17,5,1,K);R(Rr-3,ut-23,1,1,blink?'#e8506c':'#5a3420');
   /* the vertical sign on the right */
-  const sx=Rr+1,sy=u-6;R(sx-1,sy-1,9,36,'#1d1924');R(sx,sy,7,34,'#221a42');
+  const sx=Rr+1,sy=ut+2;R(sx-1,sy-1,9,36,K);R(sx,sy,7,34,'#221a42');
   for(let k=0;k<4;k++){const gy=sy+2+k*8,col=k%2?'#a8e0da':'#ff5fa8';if(!blink&&k===1)continue;R(sx+1,gy,5,1,col);R(sx+3,gy,1,6,col);R(sx+1,gy+3,1,3,col);R(sx+5,gy+3,1,2,col);}
-  R(sx+3,sy+34,1,6,'#1d1924');
-  if(win){R(L,u-4,W0,1,'#ffffff');R(L-3,b-24,W0+6,1,'#ffffff');R(Rr-13,u-12,7,1,'#ffffff');}}
+  R(sx+3,sy+34,1,6,K);
+  if(win){R(U-3,ut-4,uw+6,1,'#ffffff');R(U-2,ut-5,uw+4,1,'#ffffff');R(Rr-13,ut-12,7,1,'#ffffff');R(L-5,b-3,W0+6,1,'#ffffff');}}
 /* little things with character for the Fairy Garden */
 function gsCrocus(x,y,n){const C=[['#c9a6e8','#6a3aa0'],['#fffdf7','#c9a6e8'],['#f2d16b','#f2a03a'],['#f4a7b9','#e8506c']][n%4];
   for(let j=0;j<5;j++){const cx=x+[-4,-1,2,5,1][j],cy=y+[0,-2,1,-1,2][j];R(cx,cy,1,3,'#2f7a3a');R(cx-1,cy+1,1,2,'#4f9e43');R(cx-1,cy-3,3,3,C[0]);R(cx,cy-3,1,2,C[1]);R(cx,cy-4,1,1,C[0]);}}
@@ -318,31 +336,54 @@ function gsBack(k,hz,W0,win){
     const sr=rng(9);let x0=-4,y0=hz-6;while(x0<W0){const w=34+Math.floor(sr()*24),y1=hz-12+Math.floor(sr()*12),sag=5+Math.floor(sr()*5);
       for(let x=x0;x<x0+w;x++){const u=(x-x0)/w,y=Math.round(y0+(y1-y0)*u+Math.sin(u*Math.PI)*sag);R(x,y,1,1,'#1d1a22');if((x-x0)%6===3){R(x,y+1,2,2,'#ffd23f');R(x,y+1,1,1,'#fffdf7');}}
       x0+=w;y0=y1;}}
-  else if(k==='neon'){   /* Tokyo at night from a roof garden (Sisi, 18 Dec 2026: "viel imposanter"): a moon, violet cloud bands,
-       a far haze of towers, and tall glass towers in front with vertical window stripes, a spire, crowns and a few signs */
-    const r=rng(41);
-    {const mx=OX+40,my0=hz-120;disc(mx,my0,8,'#d9c4a3');disc(mx-1,my0-1,7,'#f6ead2');R(mx+2,my0+1,2,2,'#d9c4a3');R(mx-3,my0-5,3,1,'#fffdf7');
-      for(let k=0;k<26;k++){const sx=(k*97)%W0,sy=hz-160+((k*53)%90);R(sx,sy,1,1,k%3?'#c9a6e8':'#fffdf7');}}
-    for(const [cy,cw] of [[hz-78,'#221a42'],[hz-62,'#6a3aa0']])for(let x=-10;x<W0;x+=46+((x*7)%17)){R(x,cy,30+((x*3)%20),2,cw);R(x+6,cy-1,16,1,cw);}   /* thin cloud bands */
-    for(let x=-4;x<W0;){const w=6+Math.floor(r()*10),h=30+Math.floor(r()*40);R(x,hz-h,w,h+30,'#221a42');x+=w;}   /* the far haze of towers */
-    for(let x=-4;x<W0;){const w=8+Math.floor(r()*10),h=18+Math.floor(r()*30);R(x,hz-h+4,w,h+30,'#2d2d35');for(let wy=hz-h+8;wy<hz+10;wy+=4)if((wy>>2)%3===0)R(x+2,wy,w-4,1,'#6a3aa0');x+=w+1;}
-    const tower=(x,w,h,body,lit,glass,crown)=>{const y=hz+12-h;R(x,y,w,h+20,body);R(x,y,1,h+20,lit);R(x+w-1,y,1,h+20,'#17132e');
-      for(let gx=x+2;gx<x+w-1;gx+=3)R(gx,y+3,1,h+10,glass);
-      for(let wy=y+4;wy<hz+8;wy+=6)for(let gx=x+2;gx<x+w-1;gx+=3)if(((gx-x)*7+wy)%11===0)R(gx,wy,1,2,'#f2d16b');
-      crown(x,y,w);};
-    const O=OX;
-    tower(O-2,16,92,'#1f3fa8','#4b9bd6','#2f7590',(x,y,w)=>{R(x+7,y-16,2,16,'#1f3fa8');R(x+7,y-16,1,16,'#4b9bd6');R(x+8,y-26,1,10,'#9f9ca2');R(x+8,y-27,1,1,'#e8506c');});
-    tower(O+30,12,64,'#2f7590','#a8e0da','#52a3b4',(x,y,w)=>{R(x+2,y-4,w-4,4,'#2f7590');R(x+2,y-4,1,4,'#a8e0da');});
-    tower(O+92,14,112,'#6a3aa0','#c9a6e8','#221a42',(x,y,w)=>{for(let k=0;k<5;k++)R(x+2+k,y-3-k*3,w-4-k*2,3,'#6a3aa0');R(x+5,y-18,1,3,'#c9a6e8');R(x+6,y-32,2,17,'#c9a6e8');R(x+6,y-33,1,1,'#fffdf7');   /* the spire */
-      R(x+3,y+20,8,14,'#17132e');R(x+4,y+21,6,12,'#ff5fa8');R(x+5,y+23,4,1,'#221a42');R(x+5,y+26,4,1,'#221a42');R(x+5,y+29,4,1,'#221a42');});
-    tower(O+122,13,78,'#1f3fa8','#7fb2e8','#2f7590',(x,y,w)=>{R(x,y-2,w,2,'#17132e');R(x+3,y-6,2,4,'#9f9ca2');});
-    tower(O+176,15,70,'#221a42','#6a3aa0','#2d2d35',(x,y,w)=>{R(x+2,y-8,w-4,8,'#17132e');R(x+3,y-7,w-6,6,'#2f7590');R(x+5,y-5,w-10,2,'#a8e0da');});   /* a sign box on the roof */
-    tower(O+214,18,96,'#2f7590','#a8e0da','#52a3b4',(x,y,w)=>{R(x+3,y-5,w-6,5,'#2f7590');R(x+3,y-5,1,5,'#a8e0da');R(x+8,y-14,1,9,'#9f9ca2');});
+  else if(k==='neon'){   /* Tokyo at night from a roof garden (Sisi, 18 Dec 2026, "Cozy Cyberpunk Rooftop Garden"): three depths of city.
+       Far: a violet silhouette with stepped tops, domes and masts. Middle: buildings you can tell apart (a pagoda tower,
+       a capsule tower, a big apartment block, a tower with a screen), their windows lit floor by floor in warm runs.
+       Near: two dark glass towers framing the view, a monorail with a lit train. No random sparkle. */
+    const O=OX,base=hz+16;
+    {const mx=O+40,my0=hz-122;disc(mx,my0,8,'#d9c4a3');disc(mx-1,my0-1,7,'#f6ead2');R(mx+2,my0+1,2,2,'#d9c4a3');R(mx-3,my0-5,3,1,'#fffdf7');
+      [[12,-150],[78,-140],[118,-158],[164,-146],[206,-154],[232,-136],[96,-128],[150,-126]].forEach(([sx,sy],k)=>R(O+sx,hz+sy,1,1,k%3?'#c9a6e8':'#fffdf7'));}
+    for(const [cy,cw] of [[hz-84,'#221a42'],[hz-70,'#6a3aa0']])for(let x=-10;x<W0;x+=58+((x*7)%19)){R(x,cy,34+((x*3)%20),2,cw);R(x+6,cy-1,18,1,cw);}   /* thin cloud bands */
+    /* windows lit in runs, floor by floor: rooms, not noise */
+    const lit=(x0,y0,w,h,sx,sy,cols,seed)=>{for(let y=y0,f=0;y<y0+h;y+=sy,f++){const s=((f*37+seed*11)%7),n=((f*13+seed*5)%5);
+        for(let x=x0,i=0;x<x0+w;x+=sx,i++){const on=(i>=s&&i<s+n)||((i+f+seed)%9===0);if(on)R(x,y,1,2,cols[(f+seed)%cols.length]);}}};
+    /* far: the violet silhouette, stepped tops, domes, masts */
+    {let x=-6,k=0;while(x<W0){const w=10+((k*7)%9),h=46+((k*29)%38),y=base-h;R(x,y,w,h,'#221a42');
+        const top=k%4;if(top===0){R(x+2,y-4,w-4,4,'#221a42');R(x+4,y-7,w-8,3,'#221a42');}else if(top===1){disc(x+w/2|0,y,Math.min(5,w/2|0),'#221a42');}else if(top===2){R(x+(w>>1),y-14,1,14,'#221a42');}
+        lit(x+2,y+4,w-4,h-8,3,6,['#6a3aa0'],k);x+=w;k++;}}
+    /* middle: buildings with their own faces */
+    const body=(x,y,w,h,c,edge)=>{R(x,y,w,base-y,c);R(x,y,1,base-y,edge);R(x+w-1,y,1,base-y,'#17132e');};
+    /* a pagoda tower: flared roofs every floor, red lanterns at the corners */
+    {const x=O+6,w=18,y=hz-58;body(x+2,y,w-4,0,'#2a2430','#5a4660');
+      for(let f=0;f<5;f++){const ry=y+f*11;R(x-1,ry,w+2,2,'#1d1924');R(x-2,ry+1,1,1,'#1d1924');R(x+w+1,ry+1,1,1,'#1d1924');R(x,ry,w,1,'#5a4660');R(x-2,ry+2,1,2,'#e8506c');R(x+w+1,ry+2,1,2,'#e8506c');
+        for(let k=0;k<3;k++)R(x+4+k*4,ry+4,2,4,(f+k)%3?'#dfa868':'#f2d16b');}
+      R(x+w/2-1|0,y-6,2,6,'#1d1924');R(x+(w>>1),y-11,1,5,'#9f9ca2');}
+    /* a capsule tower: stacked pods, each with a round window */
+    {const x=O+34,w=20,y=hz-74;body(x+5,y,w-10,0,'#2d2d35','#5a4660');
+      for(let f=0;f<9;f++)for(const side of [0,1]){const px=side?x+w-8:x,py=y+3+f*8+side*4;if(py>base-8)continue;R(px,py,8,7,'#9f9ca2');R(px,py,8,1,'#cfd6da');R(px+7,py,1,7,'#5a4660');
+        const on=(f*3+side*5)%4!==0;disc(px+4,py+3,2,'#1d1924');R(px+3,py+2,2,2,on?((f+side)%3?'#f2d16b':'#a8e0da'):'#2d2d35');}
+      R(x+9,y-9,1,9,'#9f9ca2');R(x+9,y-10,1,1,'#e8506c');}
+    /* the far mid towers between them, plain, windows in runs */
+    [[O+60,16,62],[O+104,12,80],[O+178,14,58]].forEach(([x,w,h],k)=>{const y=base-h;body(x,y,w,0,'#2a2430','#4a3830');lit(x+2,y+4,w-3,h-8,3,5,['#dfa868','#f2d16b','#a8e0da'],k+3);});
+    /* an apartment block: balconies, warm rooms, one teal kitchen */
+    {const x=O+124,w=34,y=hz-44;body(x,y,w,0,'#2d2d35','#5a4660');R(x,y-2,w,2,'#1d1924');
+      for(let f=0;f<6;f++){const fy=y+4+f*7;R(x+1,fy+4,w-2,1,'#1d1924');for(let k=0;k<5;k++){const on=(f*5+k*3)%7<4;R(x+3+k*6,fy,4,3,on?((f+k)%4?'#dfa868':'#a8e0da'):'#221a42');if(on)R(x+3+k*6,fy,4,1,'#f2d16b');}}}
+    /* a tower with a big screen: a pink and teal picture of a fish */
+    {const x=O+196,w=22,y=hz-96;body(x,y,w,0,'#2a2430','#5a4660');lit(x+3,y+40,w-5,56,3,5,['#dfa868','#f2d16b'],9);
+      R(x+1,y+6,w-2,24,'#1d1924');R(x+2,y+7,w-4,22,'#221a42');R(x+2,y+7,w-4,2,'#6a3aa0');
+      const fx=x+5,fy=y+14;R(fx,fy+2,9,5,'#ff5fa8');R(fx+1,fy+1,7,1,'#ff5fa8');R(fx+1,fy+7,7,1,'#ff5fa8');R(fx+9,fy+1,3,2,'#ff5fa8');R(fx+9,fy+6,3,2,'#ff5fa8');R(fx+9,fy+3,2,3,'#ff5fa8');R(fx+2,fy+3,1,1,'#fffdf7');R(fx+4,fy+3,1,3,'#f4a7b9');
+      for(let k=0;k<3;k++)R(x+4+k*5,y+26,3,1,'#a8e0da');R(x+10,y-12,1,12,'#9f9ca2');R(x+10,y-13,1,1,'#e8506c');}
+    /* near: two dark glass towers framing the view, warm floors, vertical signs */
+    const glass=(x,w,h,sign)=>{const y=hz+18-h;R(x,y,w,h+12,'#1f3fa8');R(x,y,1,h+12,'#4b9bd6');R(x+w-1,y,1,h+12,'#17132e');
+      for(let gx=x+2;gx<x+w-1;gx+=3)R(gx,y+3,1,h+8,'#2f7590');lit(x+2,y+5,w-3,h-4,3,7,['#f2d16b','#dfa868'],x);
+      R(x+2,y-3,w-4,3,'#1f3fa8');R(x+2,y-3,1,3,'#4b9bd6');
+      const sx=sign<0?x-6:x+w+1,sy=y+18;R(sx,sy,5,30,'#1d1924');for(let k=0;k<4;k++){const gy=sy+2+k*7,c=k%2?'#a8e0da':'#ff5fa8';R(sx+1,gy,3,1,c);R(sx+2,gy,1,5,c);R(sx+1,gy+3,1,2,c);}};
+    glass(O-4,14,104,1);glass(O+226,18,112,-1);
     /* the monorail in front, dark, with a lit train */
     const my=hz-14;for(let x=0;x<W0;x+=34){R(x,my+2,3,40,'#17132e');R(x+1,my+2,1,40,'#2d2d35');}
     R(0,my,W0,3,'#2d2d35');R(0,my+2,W0,1,'#6a3aa0');R(0,my+3,W0,1,'#17132e');
     const tx=O+150;R(tx,my-6,30,6,'#cfd6da');R(tx,my-5,30,1,'#eef3f2');for(let k=tx+3;k<tx+28;k+=5)R(k,my-4,3,2,'#f2d16b');R(tx,my-1,30,1,'#2f7590');
-    if(win)for(let x=0;x<W0;x++)R(x,my-1,1,1,'#ffffff');}}
+    if(win){for(let x=0;x<W0;x++)R(x,my-1,1,1,'#ffffff');}}}
 
 /* ---- the ground: moss and clover (Cottagecore), dark street tiles (Neon City) ---- */
 function gsGround(k,gt,W0,H0,win){const r=rng(19);
@@ -359,29 +400,42 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     [[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));   /* only the fire lights the grass (Sisi: no mini lanterns) */
     if(!win)[[30,178],[106,178],[98,272],[144,274],[64,404],[176,404]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
     [[62,306,1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
-  else if(k==='neongrass'){const r=rng(77);   /* a roof garden at night (Sisi, 18 Dec 2026): organic grass, paved terraces round the
-       house and the basin with grass growing over their edges, planter walls at the sides, few strong warm lights */
-    const at0=(cx,cy)=>[OX+cx,OY+cy];
-    for(let i=0;i<W0*(H0-gt)/1100;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6)),n=3+Math.floor(r()*2);
-      R(x-1,y+3,n+2,1,'#2b4a4f');for(let k=0;k<n;k++){const h=2+((k*5+x)%3);R(x+k,y+3-h,1,h,'#3d5a4c');if(k%2===0)R(x+k,y+3-h,1,1,'#6f9474');}}
-    /* paved terraces: mauve flagstones, dark joints, a lit top-left edge on each stone, ragged grass edges */
-    const pave=(cx,cy,ax,ay)=>{const [px,py]=at0(cx,cy);
-      for(let y=-ay;y<=ay;y++){const half=Math.round(ax*Math.sqrt(Math.max(0,1-(y/ay)**2)));R(px-half,py+y,half*2,1,'#5a4660');}
-      for(let y=-ay;y<=ay;y+=4){const half=Math.round(ax*Math.sqrt(Math.max(0,1-(y/ay)**2)));R(px-half,py+y,half*2,1,'#2d2d35');
-        for(let x=-half+((y/4|0)%2)*3;x<half;x+=6){R(px+x,py+y+1,1,3,'#2d2d35');R(px+x+1,py+y+1,4,1,'#8a5277');}}
-      const q=rng(cx*7+cy);for(let k=0;k<ax*1.4;k++){const a=q()*Math.PI*2,ex=Math.round(px+Math.cos(a)*ax),ey=Math.round(py+Math.sin(a)*ay);R(ex,ey-1,2,2,'#3d5a4c');R(ex,ey-2,1,1,'#6f9474');}};
-    pave(HC-2,HB+8,44,9);   /* the terrace in front of the house */
-    pave(FOUNT.x,FOUNT.y+2,40,15);   /* the little plaza round the basin */
-    if(win)return;
-    /* planter walls at the sides: brick boxes in two steps, full of green and a few orange flowers */
-    const planter=(x,y,w,h)=>{const [px,py]=at0(x,y);R(px,py,w,h,'#5a3420');R(px,py,w,1,'#a06c48');R(px,py,1,h,'#8a5a36');for(let yy=py+3;yy<py+h;yy+=3)R(px+1,yy,w-2,1,'#3b2a22');
-      const q=rng(x*13+y);for(let k=0;k<w;k+=4){const rr=3+Math.floor(q()*3);disc(px+k+2,py-1,rr,'#1f5a2e');disc(px+k+1,py-2,rr-1,'#3c8a3a');R(px+k,py-rr,2,1,'#5c9a3c');if(q()<.4)R(px+k+2,py-rr+1,2,2,'#f2a03a');}};
-    planter(0,226,20,12);planter(0,300,16,10);planter(220,232,20,12);planter(224,306,16,10);
-    planter(8,404,30,8);planter(206,404,28,8);
-    /* few strong warm lights: stone lanterns on the terraces, their light lying on the stones */
-    const lantern=(x,y)=>{const [px,py]=at0(x,y);ell(px,py+1,12,3,'#8a5277');ell(px,py+1,6,2,'#c69f72');
-      R(px-3,py-12,7,2,'#2d2d35');R(px-4,py-13,9,1,'#4a3830');R(px-2,py-10,5,4,'#1d1924');R(px-1,py-9,3,2,'#f2d16b');R(px-1,py-6,3,6,'#2d2d35');R(px-1,py-6,1,6,'#4a3830');R(px-3,py,7,1,'#1d1924');};
-    lantern(HC-32,HB+12);lantern(FOUNT.x-34,FOUNT.y+8);lantern(POOL.x0-12,POOL.y1+4);}}
+  else if(k==='neongrass'){   /* a rooftop garden at night (Sisi, 18 Dec 2026, "Cozy Cyberpunk Rooftop Garden"): no more one big lawn.
+       Mauve stone terraces (the house terrace across the top, a walk down the middle to the gate, a plaza round the basin,
+       the pool terrace) with a pale kerb, lawns between them in deep green, planters at the sides. Neon and warm windows
+       lie on the wet stone as stepped reflections (palette steps, no glow). */
+    const at0=(cx,cy)=>[OX+cx,OY+cy],q=rng(77);
+    /* the lawns: deep green, a few tufts with a light tip, petrol shadow under each */
+    for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(q()*W0),y=gt+6+Math.floor(q()*(H0-gt-6)),n=2+Math.floor(q()*3),g2=q()<.5;
+      R(x-1,y+3,n+2,1,'#1f383d');for(let k=0;k<n;k++){const h=2+((k*5+x)%3);R(x+k,y+3-h,1,h,g2?'#1f5a2e':'#3d5a4c');if(k%2===0)R(x+k,y+3-h,1,1,g2?'#2f7a3a':'#6f9474');}}
+    /* stone slabs 12 x 6, rows offset, dark joints, a light top edge on every slab, a pale kerb round the outside */
+    const slabs=(cx,cy,w,h,kerb)=>{const [x0,y0]=at0(cx,cy);R(x0,y0,w,h,'#5a4660');
+      for(let y=0;y<h;y+=8){R(x0,y0+y,w,1,'#2a2430');for(let x=((y/8)%2)*8-16;x<w;x+=16){if(x>=0)R(x0+x,y0+y,1,8,'#2a2430');{const a=Math.max(0,x+1),b=Math.min(w,x+16);if(b>a)R(x0+a,y0+y+1,b-a,1,'#8a5277');if(x+1>=0&&x+1<w)R(x0+x+1,y0+y+1,1,7,'#8a5277');}}}
+      const hs=((cx*7+cy*3)%5);for(let k=0;k<w*h/260;k++){const sx=(k*53+hs*17)%w,sy=(k*31+hs*7)%h;if(sy%8>2&&sx%16>2)R(x0+sx,y0+sy,2,1,'#4a3830');}
+      if(kerb){R(x0-1,y0-1,w+2,1,'#9f9ca2');R(x0-1,y0+h,w+2,1,'#9f9ca2');R(x0-1,y0+h+1,w+2,1,'#1f383d');R(x0-1,y0,1,h,'#9f9ca2');R(x0+w,y0,1,h,'#9f9ca2');R(x0+w+1,y0,1,h+1,'#1f383d');}};
+    /* round plaza: slabs clipped to an ellipse */
+    const plaza=(cx,cy,ax,ay)=>{const [px,py]=at0(cx,cy);for(let y=-ay;y<=ay;y++){const half=Math.round(ax*Math.sqrt(Math.max(0,1-(y/ay)**2)));R(px-half-1,py+y,half*2+2,1,'#9f9ca2');R(px-half,py+y,half*2,1,(y+ay)%8===0?'#2a2430':(y+ay)%8===1?'#8a5277':'#5a4660');
+        for(let x=-half+(((y+ay)/8|0)%2)*8;x<half;x+=16)if((y+ay)%8)R(px+x,py+y,1,1,'#2a2430');}
+      R(px-ax,py+ay+1,ax*2,1,'#1f383d');};
+    /* a reflection on wet stone: stepped streaks under a light, longer near, broken further away */
+    const refl=(cx,cy,len,c1,c2)=>{const [x,y]=at0(cx,cy);for(let k=0;k<len;k+=2){const w=Math.max(1,3-(k>>2)),c=k<len/2?c2:c1;if(k>len*.6&&(k>>1)%2)continue;R(x-(w>>1),y+k,w,1,c);}};
+    slabs(-20,140,280,44,false);R(...at0(-20,184),280,1,'#9f9ca2');R(...at0(-20,185),280,1,'#1f383d');   /* the house terrace, across the top */
+    slabs(110,186,20,54,true);   /* the walk down to the basin */
+    plaza(FOUNT.x,FOUNT.y+2,40,15);
+    slabs(110,276,20,74,true);   /* the walk from the basin to the gate */
+    slabs(132,340,128,66,true);   /* the pool terrace */
+    slabs(100,342,32,64,false);   /* where the walk meets it */
+    /* warm windows of the house on the terrace, the sign's pink, the rail's pink line at the back */
+    if(!win){for(let x=HC-20;x<HC-6;x+=2)refl(x,HB+1,14,'#a06c48','#c69f72');for(let x=HC+20;x<HC+24;x+=2)refl(x,HB+1,16,'#8a5277','#ff5fa8');
+      for(let x=4;x<236;x+=10)refl(x,141,6,'#8a5277','#8a5277');}
+    /* planters at the sides: brick boxes, green and a few orange flowers */
+    const planter=(x,y,w,h)=>{const [px,py]=at0(x,y);R(px,py,w,h,'#5a3420');R(px,py,w,1,'#a06c48');R(px,py,1,h,'#8a5a36');for(let yy=py+3;yy<py+h;yy+=3)R(px+1,yy,w-2,1,'#3b2a22');R(px,py+h,w,1,'#1f383d');
+      if(win){R(px,py-2,w,2,'#ffffff');return;}const r2=rng(x*13+y);for(let k=0;k<w;k+=4){const rr=3+Math.floor(r2()*3);disc(px+k+2,py-1,rr,'#1f5a2e');disc(px+k+1,py-2,rr-1,'#3c8a3a');R(px+k,py-rr,2,1,'#5c9a3c');if(r2()<.4)R(px+k+2,py-rr+1,2,2,'#f2a03a');}};
+    planter(0,226,20,12);planter(0,300,16,10);planter(220,232,20,12);planter(224,306,16,10);planter(8,398,30,8);
+    /* few strong warm lights: stone lanterns, their light on the stone */
+    const lantern=(x,y)=>{const [px,py]=at0(x,y);if(!win){refl(x,y+2,10,'#a06c48','#c69f72');}
+      R(px-3,py-12,7,2,'#2d2d35');R(px-4,py-13,9,1,'#4a3830');R(px-2,py-10,5,4,'#1d1924');R(px-1,py-9,3,2,'#f2d16b');R(px-1,py-6,3,6,'#2d2d35');R(px-1,py-6,1,6,'#4a3830');R(px-3,py,7,1,'#1d1924');if(win)R(px-4,py-14,9,1,'#ffffff');};
+    lantern(104,198);lantern(136,320);lantern(POOL.x0-12,POOL.y1+4);}}
 
 /* ---- Neon City railing (cozy cyberpunk, 18 Dec 2026): you stand on a roof; below the rail the city's lights,
    dark posts, a top rail with a thin neon strip, a little lit cap on every few posts ---- */

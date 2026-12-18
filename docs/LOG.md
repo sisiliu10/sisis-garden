@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 18 Dec 2026, Neon City as a cozy cyberpunk rooftop garden (draft on branch claude/project-thread-nfvve9, not live)
+- Sisi forwarded design feedback twice: "a normal garden in front of a cyberpunk wallpaper". Every Neon draft round stays on the branch until she says live.
+- Skyline in three depths: violet far silhouette; middle buildings you can tell apart (pagoda tower, capsule tower, apartment block, screen tower with a pink fish); two glass towers framing the view. Windows are lit in runs per floor, with no random sparkle.
+- Ground: mauve stone slabs (16 x 8, with a pale kerb) for the house terrace, the walk to the gate, the plaza round the basin and the pool terrace. The lawns are moody grey-green. Warm and pink reflections on the stone are stepped streaks. Paths in Neon City are drawn as slabs with a kerb (`pthDraw` 4th path colour).
+- House: a Japanese concrete mini-apartment. Big shoji/glass window, noren door, an upper floor that juts out with a cat in the ribbon window, a round window, roof plants and a sign.
+- Pool: an infinity edge towards the city. The water mirrors the skyline upside down with lit windows.
+- Open: Sisi's OK for the 8 "Neon night" palette colours, and for the go-live.
+
 ## 18 Dec 2026, house card pixel fixes (thread "Fix pixel errors in house cards")
 - Sisi sent a phone shot of "Your house": "Pixel Fehler bitte überarbeiten".
 - Tree house: the winter snow lay as flat blobs over and beside the crown; now caps follow each crown's curve inside its dark edge, plus snow on the gable.
