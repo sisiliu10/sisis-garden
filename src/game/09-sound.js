@@ -49,6 +49,10 @@ const Lofi=(()=>{
     // the Neon City garden (10-style.js): synthwave in A minor (Am F C G), a running arpeggio, a pulsing bass, a snare on two and four
     // the Fairy Garden: a music box waltzing in F (Fmaj7 Dm7 Bbmaj7 C), a soft bass, now and then a high twinkle
     fairy:[[[53,57,60,64],[50,53,57,60],[46,50,53,57],[48,52,55,60]],[29,26,34,36],[77,79,81,84,86,89]],
+    gothic:[[[50,53,57,60],[46,50,53,57],[43,46,50,57],[45,49,52,55]],[38,34,31,33],[62,65,69,72,74,77]],
+    courtyard:[[[55,62,64,67],[57,60,64,67],[48,55,60,64],[50,57,62,67]],[43,45,36,38],[67,69,72,74,76,79]],
+    alpine:[[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,69]],[36,33,41,43],[72,76,79,81,84,86]],
+    tropical:[[[53,57,60,64],[55,58,62,65],[48,52,55,62],[57,60,64,67]],[41,43,36,45],[65,69,72,74,76,77]],
     neon:[[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]],[33,29,36,31],[69,72,74,76,79,81]]};
   // the café's walking bass: one note a beat, the last one steps into the next chord's root
   const WALK=[[41,45,48,42],[43,47,50,41],[40,43,47,44],[45,48,52,39],[38,41,45,42],[43,44,47,37],[36,40,43,44],[45,49,52,40]];
@@ -56,7 +60,7 @@ const Lofi=(()=>{
   const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
     [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
     [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
-  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80,neon:104,fairy:66},NOVINYL={focus:1,arcade:1};
+  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80,neon:104,fairy:66,gothic:61,courtyard:70,alpine:64,tropical:94},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
@@ -184,6 +188,10 @@ const Lofi=(()=>{
     if(i===8)tone(mtof(ch[0]+12),t,S16*6,.03,'triangle');
     if(i%8===6&&Math.random()<.35)tone(mtof(pick(PENTA)+12),t,S16*2,.014,'sine');}
   function play(i,t){
+    if(moodK==='gothic'){const c=bar%4,ch=CH[c];if(i===0)ch.forEach((m,k)=>pno(mtof(m),t+k*.08,S16*14,.027));if(i===0||i===8)tone(mtof(BASS[c]),t,S16*7,.09,'sine');if(i===10||i===14)pno(mtof(pick(PENTA)),t,S16*5,.026);return;}
+    if(moodK==='courtyard'){const c=bar%4,ch=CH[c];if(i===0)tone(mtof(BASS[c]),t,S16*12,.09,'sine');if(i%2===0)tone(mtof(ch[[0,2,1,3,2,0,3,1][i/2]%ch.length]+12),t,S16*3,.025,'triangle');if(i===4||i===12)flute(mtof(pick(PENTA)),t,S16*5,.023);return;}
+    if(moodK==='alpine')return playFairy(i,t);
+    if(moodK==='tropical')return playCottage(i,t);
     if(moodK==='fairy')return playFairy(i,t);
     if(moodK==='neon')return playNeon(i,t);
     if(moodK==='cottage')return playCottage(i,t);
