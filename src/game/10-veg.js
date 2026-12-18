@@ -403,7 +403,7 @@ function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))
     R(hx,sy<0?y0:y0-1,L,2,hi);R(sx<0?x0:x0-1,vy,2,L,hi);}
   R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
-function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzz('tap');return true;}
+function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
 /* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
 function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
   /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */

@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 18 Dec 2026: Vibrieren beim Wischen über Plots (Branch, nicht live)
+- Sisi: "Beim Wischen über die einzelnen Plots bitte so ein Vibrieren". `vgSelAdd` ruft jetzt `buzzLive('tap')` (12-juice.js): sofort, auch mit dem Finger noch auf dem Glas, wo das Gerät es kann (Android `navigator.vibrate`, später die iOS-App mit Taptic Engine); sonst wie bisher beim Loslassen.
+- iPhone Safari kann das nicht: Apple hat mit iOS 26.5 das programmierte Ticken über den versteckten Schalter abgestellt (ios-haptics README); es tickt nur noch bei einem echten Tipp direkt auf einen Schalter. Damit sind vermutlich alle Web-Vibrationen auf aktuellen iPhones stumm. Lösung dort: die App (PR #7).
+- Journey "veg swipe" prüft drei Buzzes während des Wischens.
+
 ## 17 Dec 2026: Motto-Garten, erster Entwurf Cottagecore (Branch, nicht live)
 - Sisi: Personalisierung "komplett", Motto-Gärten (Sci-Fi, Cottagecore, Bausteine, Zauberschule, Y2K); "ja" zu einem ersten Motto als Entwurf.
 - `10-style.js`: Stile sind Daten (`GSTYLES`), die Teile setzen (Himmel, Hügel, Hecke, Wiese, Zaun, Haus, Brunnen, Deck, Beet, Musik); Zeichencode fragt `gsty()` und fällt sonst auf Classic zurück. Gekauft wie Häuser (SHOP-Gruppe 'Style', `own`), gezeigt über `gt` in der Coins-Zeile (öffentlich, auch in `bridge.js` gespeichert). "+ Add" -> "Style" (Karte wie "Your house"). Cottagecore 1500 Coins (meine Annahme).

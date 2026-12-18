@@ -2036,10 +2036,13 @@ def veg_swipe(pw, chk, device):
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("closing the card lets go of the plot", sel() == [], str(sel()))
         (x0, y0), (x2, y2) = spot(3), spot(5)
+        b0 = pg.evaluate("()=>window.__buzzN()")
         pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x2) / 2, y0, steps=6)
         mid = sel()
         pg.mouse.move(x2, y2, steps=6)
         chk("a sideways swipe from an empty plot marks every plot it crosses", mid[:1] == [3] and sel() == [3, 4, 5], str(mid) + " " + str(sel()))
+        bn = pg.evaluate("()=>window.__buzzN()") - b0
+        chk("the phone buzzes once for every plot, while the finger is still down", bn == 3, str(bn))
         pg.mouse.up()
         chk("letting go opens the card for three seeds", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Plant 3 seeds")))
         chk("the price is for all three plots", "6 coins for 3 plots" in (pg.locator("#vegL button[data-k=radish]").get_attribute("aria-label") or ""))

@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1234],["03-kitchen.js",1940],["03-arcroom.js",2130],["03-treehouse.js",2534],["03-forest.js",2674],["03-cafe.js",3404],["03-cafe-art.js",4871],["03-cafe-yard.js",5365],["03-focus.js",5652],["04-quiz.js",5922],["04-games.js",6571],["04-party.js",6772],["04-hang.js",6896],["04-slf.js",7006],["04-draw.js",7107],["05-live.js",7310],["06-ui.js",7415],["07-world.js",7684],["07-worldmap.js",8062],["07-thought.js",8287],["07-thought2.js",8806],["07-voyage.js",9155],["07-group.js",9201],["08-garden.js",9376],["08-friendbook.js",10028],["08-ideas.js",10305],["09-cuelume.js",10394],["09-sound.js",12446],["10-play.js",12724],["10-fish.js",13249],["10-dogsheet.js",13664],["10-shiba.js",13666],["10-coins.js",13725],["10-paths.js",14626],["10-potion.js",14719],["10-car.js",14991],["10-toys.js",15131],["10-zoo.js",15310],["10-whimsy.js",15736],["10-veg.js",16085],["10-gift.js",17009],["10-hearts.js",17071],["10-letter.js",17137],["10-travel.js",17332],["10-flora.js",17479],["10-lawn.js",17631],["10-alpaca.js",17779],["03-barn.js",18154],["10-folk.js",18368],["10-town.js",18409],["10-serve.js",18519],["10-burger.js",18804],["10-house.js",20300],["10-style.js",20616],["10-cave.js",21058],["10-arcade.js",21256],["10-crush.js",21477],["10-twofold.js",21681],["10-claw.js",21997],["10-booth.js",22182],["10-coop.js",22329],["10-egg.js",22770],["10-hive.js",22882],["11-sfx.js",23064],["12-compost-chat.js",23353],["12-safety.js",23515],["12-pinboard.js",23609],["12-records.js",23688],["12-polish.js",23732],["12-likes.js",23947],["12-levels.js",24070],["12-juice.js",24194],["12-portal.js",24389],["12-first.js",24478],["13-loop.js",24597]],"gl":3,"b":27908};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1234],["03-kitchen.js",1940],["03-arcroom.js",2130],["03-treehouse.js",2534],["03-forest.js",2674],["03-cafe.js",3404],["03-cafe-art.js",4871],["03-cafe-yard.js",5365],["03-focus.js",5652],["04-quiz.js",5922],["04-games.js",6571],["04-party.js",6772],["04-hang.js",6896],["04-slf.js",7006],["04-draw.js",7107],["05-live.js",7310],["06-ui.js",7415],["07-world.js",7684],["07-worldmap.js",8062],["07-thought.js",8287],["07-thought2.js",8806],["07-voyage.js",9155],["07-group.js",9201],["08-garden.js",9376],["08-friendbook.js",10028],["08-ideas.js",10305],["09-cuelume.js",10394],["09-sound.js",12446],["10-play.js",12724],["10-fish.js",13249],["10-dogsheet.js",13664],["10-shiba.js",13666],["10-coins.js",13725],["10-paths.js",14626],["10-potion.js",14719],["10-car.js",14991],["10-toys.js",15131],["10-zoo.js",15310],["10-whimsy.js",15736],["10-veg.js",16085],["10-gift.js",17009],["10-hearts.js",17071],["10-letter.js",17137],["10-travel.js",17332],["10-flora.js",17479],["10-lawn.js",17631],["10-alpaca.js",17779],["03-barn.js",18154],["10-folk.js",18368],["10-town.js",18409],["10-serve.js",18519],["10-burger.js",18804],["10-house.js",20300],["10-style.js",20616],["10-cave.js",21058],["10-arcade.js",21256],["10-crush.js",21477],["10-twofold.js",21681],["10-claw.js",21997],["10-booth.js",22182],["10-coop.js",22329],["10-egg.js",22770],["10-hive.js",22882],["11-sfx.js",23064],["12-compost-chat.js",23353],["12-safety.js",23515],["12-pinboard.js",23609],["12-records.js",23688],["12-polish.js",23732],["12-likes.js",23947],["12-levels.js",24070],["12-juice.js",24194],["12-portal.js",24392],["12-first.js",24481],["13-loop.js",24600]],"gl":3,"b":27911};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797577235',
+      release: 'garden@1797578795',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797577235'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797578795'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -19234,7 +19234,7 @@ function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))
     R(hx,sy<0?y0:y0-1,L,2,hi);R(sx<0?x0:x0-1,vy,2,L,hi);}
   R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
-function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzz('tap');return true;}
+function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
 /* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
 function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
   /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
@@ -27124,6 +27124,9 @@ function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.se
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
 function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
+/* a buzz right now even with the finger down, where the phone allows it (Android vibrate, the iOS app); iPhone Safari
+   can only tick on lift, so there it waits as usual (Sisi, 18 Dec 2026: a buzz for every plot a swipe crosses) */
+function buzzLive(kind){if(navigator.vibrate||window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())buzzNow(kind);else buzz(kind);}
 /* short ticks at set times (ms), started now while the finger has just let go: an iPhone only ticks inside that moment,
    so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
 function buzzAt(ts){buzzN++;if(navigator.vibrate){const p=[];let t=0;ts.forEach(x=>{p.push(Math.max(1,x-t),14);t=x+14;});p[0]=Math.max(1,p[0]);try{navigator.vibrate([0].concat(p));}catch(e){}return;}
@@ -27903,7 +27906,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797577235"></script>
+<script src="config.js?v=1797578795"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -28071,7 +28074,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '18.12. 08:00';
+  const BUILD = '18.12. 08:26';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29091,7 +29094,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 18.12. 08:00';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 18.12. 08:26';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
