@@ -87,7 +87,12 @@ function drawTreeHome(t){const nn=skyState().night,K='#3b2a22';
   R(HX-5,HB-19,1,19,K);R(HX+4,HB-19,1,19,K);for(let y=HB-17;y<HB;y+=4)R(HX-4,y,8,1,'#c99b5c');
   /* a lantern on the deck */
   R(88,HB-31,3,4,K);R(89,HB-30,1,2,mix('#ffd27a','#fff6b0',nn));
-  if(winterOn()){ell(HC,HB-63,13,2,SNW.b);ell(HC-15,HB-55,8,2,SNW.b);ell(HC+16,HB-53,8,2,SNW.hi);R(HC-12,HB-52,24,1,SNW.hi);R(41,HB-24,50,1,SNW.b);}
+  if(winterOn()){   /* snow caps that follow each crown's own curve, inside its dark edge, and on the gable's ridge */
+    const cap=(cx,cy,rx,ry,n)=>{for(let j=0;j<n;j++){const dy=j-ry,w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));
+      if(j<n-1)R(cx-w,cy+dy,2*w+1,1,j?SNW.b:SNW.hi);else for(let x=cx-w;x<=cx+w;x++)if((x+cy)%3)R(x,cy+dy,1,1,SNW.b);}};
+    cap(HC-14,HB-46,13,10,4);cap(HC+15,HB-44,13,10,4);cap(HC,HB-54,17,11,4);
+    for(let i=0;i<3;i++){const w=4+i*2;R(HC-w+1,HB-51+i,w*2-2,1,i?SNW.b:SNW.hi);}
+    R(41,HB-24,50,1,SNW.b);}
 }
 function drawIgloo(t){const nn=skyState().night,cx=HC+2,r=21,TX=HX;
   R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
@@ -170,7 +175,7 @@ function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.h
   try{ctx.translate(-(HC-32),-(HB-66));
     if(id==='tea'){const x=HC,y=HB-14;R(x-12,y+4,24,2,'#8a5a36');R(x-12,y+6,24,1,'#6b4430');R(x-9,y-3,6,7,'#3b2a22');R(x-8,y-2,4,5,'#fffdf7');R(x-8,y-2,4,1,'#c96f6f');R(x-4,y,2,2,'#fffdf7');R(x+1,y-7,10,11,'#3b2a22');R(x+2,y-6,8,9,'#7fb2e8');R(x+2,y-6,8,2,'#4b9bd6');R(x+10,y-3,2,2,'#7fb2e8');R(x+5,y-9,2,2,'#3b2a22');}
     else if(id==='oven'){const x=HC-12,y=HB-30;R(x,y,24,22,'#3b2a22');R(x+1,y+1,22,20,'#e6e9ec');R(x+1,y+1,22,4,'#cfd6da');[x+4,x+9,x+14,x+19].forEach(k=>R(k,y+2,2,2,'#3b2a22'));R(x+3,y+7,18,11,'#3b2a22');R(x+4,y+8,16,9,'#cf7652');R(x+4,y+14,16,3,'#f2a03a');R(x+7,y+11,10,3,'#3b2a22');R(x+8,y+11,8,2,'#dfa868');R(x+3,y+6,18,1,'#9aa3a8');}
-    else if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#8b6a4a');R(HC-5,HB-4,10,2,'#c0573a');}
+    else if(id==='porch')drawBench(HC,HB-6);
     else if(id==='igloo')drawIgloo(0);else if(id==='treeh')drawTreeHome(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
   finally{X=keep;}c.style.width='128px';c.style.height='140px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let hsArm=null;
@@ -188,7 +193,7 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
     else if(mine)info.append(pgEl('span','vgmeta','Move in'));
     else if(locked)info.append(pgEl('span','vgmeta',h.id==='tea'?'Bench first':'Winter only'));
     else if(hsArm===h.id)info.append(pgEl('b','vgmeta hsok','Build?'));
-    else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
+    else{const pr=document.createElement('span');pr.className='vegc'+(w.n<h.p?' short':'');const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
       if(h.wood){const wd=document.createElement('span');wd.className='vegc hswood';const st=vegSticker('wood',VEG_STK.wood?1:2);st.className='hsw';wd.append(st,pgEl('span','vn',wood>=h.wood?String(h.wood):wood+'/'+h.wood));if(wood<h.wood)wd.classList.add('short');info.append(wd);}}
     b.append(win,pgEl('b','vgnm',h.n),info);
     b.disabled=locked||(up&&mine)||here;if(!mine&&poor&&!locked)b.classList.add('poor');

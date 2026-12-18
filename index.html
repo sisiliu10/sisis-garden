@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1234],["03-kitchen.js",1940],["03-arcroom.js",2130],["03-treehouse.js",2534],["03-forest.js",2674],["03-cafe.js",3404],["03-cafe-art.js",4871],["03-cafe-yard.js",5365],["03-focus.js",5652],["04-quiz.js",5922],["04-games.js",6571],["04-party.js",6772],["04-hang.js",6896],["04-slf.js",7006],["04-draw.js",7107],["05-live.js",7310],["06-ui.js",7415],["07-world.js",7684],["07-worldmap.js",8062],["07-thought.js",8287],["07-thought2.js",8806],["07-voyage.js",9155],["07-group.js",9201],["08-garden.js",9376],["08-friendbook.js",10028],["08-ideas.js",10305],["09-cuelume.js",10394],["09-sound.js",12446],["10-play.js",12724],["10-fish.js",13249],["10-dogsheet.js",13664],["10-shiba.js",13666],["10-coins.js",13725],["10-paths.js",14626],["10-potion.js",14719],["10-car.js",14991],["10-toys.js",15131],["10-zoo.js",15310],["10-whimsy.js",15736],["10-veg.js",16085],["10-gift.js",17009],["10-hearts.js",17071],["10-letter.js",17137],["10-travel.js",17332],["10-flora.js",17479],["10-lawn.js",17631],["10-alpaca.js",17779],["03-barn.js",18154],["10-folk.js",18368],["10-town.js",18409],["10-serve.js",18519],["10-burger.js",18804],["10-house.js",20300],["10-style.js",20616],["10-cave.js",21062],["10-arcade.js",21260],["10-crush.js",21481],["10-twofold.js",21685],["10-claw.js",22001],["10-booth.js",22186],["10-coop.js",22333],["10-egg.js",22774],["10-hive.js",22886],["11-sfx.js",23068],["12-compost-chat.js",23357],["12-safety.js",23519],["12-pinboard.js",23613],["12-records.js",23692],["12-polish.js",23736],["12-likes.js",23951],["12-levels.js",24074],["12-juice.js",24198],["12-portal.js",24396],["12-first.js",24485],["13-loop.js",24604]],"gl":3,"b":27915};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1233],["03-kitchen.js",1939],["03-arcroom.js",2129],["03-treehouse.js",2533],["03-forest.js",2673],["03-cafe.js",3403],["03-cafe-art.js",4870],["03-cafe-yard.js",5364],["03-focus.js",5651],["04-quiz.js",5921],["04-games.js",6570],["04-party.js",6771],["04-hang.js",6895],["04-slf.js",7005],["04-draw.js",7106],["05-live.js",7309],["06-ui.js",7414],["07-world.js",7683],["07-worldmap.js",8061],["07-thought.js",8286],["07-thought2.js",8805],["07-voyage.js",9154],["07-group.js",9200],["08-garden.js",9375],["08-friendbook.js",10027],["08-ideas.js",10304],["09-cuelume.js",10393],["09-sound.js",12445],["10-play.js",12723],["10-fish.js",13248],["10-dogsheet.js",13663],["10-shiba.js",13665],["10-coins.js",13724],["10-paths.js",14625],["10-potion.js",14718],["10-car.js",14990],["10-toys.js",15130],["10-zoo.js",15309],["10-whimsy.js",15735],["10-veg.js",16084],["10-gift.js",17008],["10-hearts.js",17070],["10-letter.js",17136],["10-travel.js",17331],["10-flora.js",17478],["10-lawn.js",17630],["10-alpaca.js",17778],["03-barn.js",18153],["10-folk.js",18367],["10-town.js",18408],["10-serve.js",18518],["10-burger.js",18803],["10-house.js",20299],["10-style.js",20620],["10-cave.js",21066],["10-arcade.js",21264],["10-crush.js",21485],["10-twofold.js",21689],["10-claw.js",22005],["10-booth.js",22190],["10-coop.js",22337],["10-egg.js",22778],["10-hive.js",22890],["11-sfx.js",23072],["12-compost-chat.js",23361],["12-safety.js",23523],["12-pinboard.js",23617],["12-records.js",23696],["12-polish.js",23740],["12-likes.js",23955],["12-levels.js",24078],["12-juice.js",24202],["12-portal.js",24400],["12-first.js",24489],["13-loop.js",24608]],"gl":3,"b":27918};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797578943',
+      release: 'garden@1797579211',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797578943'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797579211'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2112,7 +2112,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.houses .vgwin{height:auto}
 .vegl.houses .vegc.hswood{gap:2px}
 .vegl.houses .vegc.short{color:#c96f6f}
-.vegl.houses .vegs.poor .vgwin{opacity:.55}
 .vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
 .vegl.houses button.vegs:disabled .vgwin{opacity:1}
 .vegl.houses .hsok{color:#2a2430;font-size:14px}
@@ -3961,8 +3960,7 @@ function drawCottage(t){
     if(i%4===1)for(let k=x+2;k<HC+w-1;k+=5)R(k,y,1,1,'#d9483b');
   }
   R(HC-16,HB-41,32,1,'#8a5a36');R(HC-29,HB-21,58,1,'#8a5a36');
-  R(HC-14,HB-37,5,1,'#dfa868');R(HC-17,HB-32,5,1,'#dfa868');
-  if(winterOn())drawRoofSnow(x0);
+  if(winterOn())drawRoofSnow(x0);else{R(HC-14,HB-37,5,1,'#dfa868');R(HC-17,HB-32,5,1,'#dfa868');}
 }
 // a blanket of snow on the cottage roof: a soft mound over the ridge, a ragged lower edge, snow down both eaves,
 // a white line on the gutter with small icicles under it, and a cap on the chimney
@@ -3974,7 +3972,7 @@ function drawRoofSnow(x0){
     R(x-1,y,1,1,SNW.dk);R(HC+w,y,1,1,SNW.dk);}
   for(let i=6;i<20;i++){const y=HB-40+i,w=Math.round(16+i*.65);R(HC-w,y,1,1,SNW.b);R(HC+w-1,y,1,1,SNW.sh);}
   R(HC-29,HB-22,58,1,SNW.b);R(HC-29,HB-22,20,1,SNW.hi);
-  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,'#cfd6da');R(k,HB-20,1,1,SNW.hi);}
+  for(let k=HC-27;k<HC+28;k+=4+((k*3)%3)){const l=1+((k*5)%3);R(k,HB-20,1,l,SNW.sh);R(k,HB-20,1,1,SNW.dk);}   /* icicles: blue-grey so they read on light ground too */
   R(x0+24,HB-47,8,2,SNW.b);R(x0+24,HB-47,5,1,SNW.hi);R(x0+23,HB-46,1,1,SNW.dk);R(x0+32,HB-46,1,1,SNW.dk);
 }
 
@@ -23133,7 +23131,12 @@ function drawTreeHome(t){const nn=skyState().night,K='#3b2a22';
   R(HX-5,HB-19,1,19,K);R(HX+4,HB-19,1,19,K);for(let y=HB-17;y<HB;y+=4)R(HX-4,y,8,1,'#c99b5c');
   /* a lantern on the deck */
   R(88,HB-31,3,4,K);R(89,HB-30,1,2,mix('#f2d16b','#b8e0a8',nn));
-  if(winterOn()){ell(HC,HB-63,13,2,SNW.b);ell(HC-15,HB-55,8,2,SNW.b);ell(HC+16,HB-53,8,2,SNW.hi);R(HC-12,HB-52,24,1,SNW.hi);R(41,HB-24,50,1,SNW.b);}
+  if(winterOn()){   /* snow caps that follow each crown's own curve, inside its dark edge, and on the gable's ridge */
+    const cap=(cx,cy,rx,ry,n)=>{for(let j=0;j<n;j++){const dy=j-ry,w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/((ry+.5)*(ry+.5)))));
+      if(j<n-1)R(cx-w,cy+dy,2*w+1,1,j?SNW.b:SNW.hi);else for(let x=cx-w;x<=cx+w;x++)if((x+cy)%3)R(x,cy+dy,1,1,SNW.b);}};
+    cap(HC-14,HB-46,13,10,4);cap(HC+15,HB-44,13,10,4);cap(HC,HB-54,17,11,4);
+    for(let i=0;i<3;i++){const w=4+i*2;R(HC-w+1,HB-51+i,w*2-2,1,i?SNW.b:SNW.hi);}
+    R(41,HB-24,50,1,SNW.b);}
 }
 function drawIgloo(t){const nn=skyState().night,cx=HC+2,r=21,TX=HX;
   R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
@@ -23216,7 +23219,7 @@ function houseCanvas(id){const c=document.createElement('canvas');c.width=64;c.h
   try{ctx.translate(-(HC-32),-(HB-66));
     if(id==='tea'){const x=HC,y=HB-14;R(x-12,y+4,24,2,'#8a5a36');R(x-12,y+6,24,1,'#6b4430');R(x-9,y-3,6,7,'#3b2a22');R(x-8,y-2,4,5,'#fffdf7');R(x-8,y-2,4,1,'#c96f6f');R(x-4,y,2,2,'#fffdf7');R(x+1,y-7,10,11,'#3b2a22');R(x+2,y-6,8,9,'#7fb2e8');R(x+2,y-6,8,2,'#4b9bd6');R(x+10,y-3,2,2,'#7fb2e8');R(x+5,y-9,2,2,'#3b2a22');}
     else if(id==='oven'){const x=HC-12,y=HB-30;R(x,y,24,22,'#3b2a22');R(x+1,y+1,22,20,'#eef3f2');R(x+1,y+1,22,4,'#cfd6da');[x+4,x+9,x+14,x+19].forEach(k=>R(k,y+2,2,2,'#3b2a22'));R(x+3,y+7,18,11,'#3b2a22');R(x+4,y+8,16,9,'#cf7652');R(x+4,y+14,16,3,'#f2a03a');R(x+7,y+11,10,3,'#3b2a22');R(x+8,y+11,8,2,'#dfa868');R(x+3,y+6,18,1,'#9f9ca2');}
-    else if(id==='porch'){drawBench(HC,HB-6);R(HC-6,HB-4,12,3,'#a06c48');R(HC-5,HB-4,10,2,'#cf7652');}
+    else if(id==='porch')drawBench(HC,HB-6);
     else if(id==='igloo')drawIgloo(0);else if(id==='treeh')drawTreeHome(0);else if(id==='villa')drawVilla(0);else drawCottage(0);}
   finally{X=keep;}c.style.width='128px';c.style.height='140px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let hsArm=null;
@@ -23234,7 +23237,7 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
     else if(mine)info.append(pgEl('span','vgmeta','Move in'));
     else if(locked)info.append(pgEl('span','vgmeta',h.id==='tea'?'Bench first':'Winter only'));
     else if(hsArm===h.id)info.append(pgEl('b','vgmeta hsok','Build?'));
-    else{const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
+    else{const pr=document.createElement('span');pr.className='vegc'+(w.n<h.p?' short':'');const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(h.p)));info.append(pr);
       if(h.wood){const wd=document.createElement('span');wd.className='vegc hswood';const st=vegSticker('wood',VEG_STK.wood?1:2);st.className='hsw';wd.append(st,pgEl('span','vn',wood>=h.wood?String(h.wood):wood+'/'+h.wood));if(wood<h.wood)wd.classList.add('short');info.append(wd);}}
     b.append(win,pgEl('b','vgnm',h.n),info);
     b.disabled=locked||(up&&mine)||here;if(!mine&&poor&&!locked)b.classList.add('poor');
@@ -27910,7 +27913,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797578943"></script>
+<script src="config.js?v=1797579211"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -28078,7 +28081,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '18.12. 08:29';
+  const BUILD = '18.12. 08:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29098,7 +29101,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 18.12. 08:29';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 18.12. 08:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
