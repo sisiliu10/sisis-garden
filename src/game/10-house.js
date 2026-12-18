@@ -25,8 +25,8 @@ const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
 const hsWood=()=>(vgMine().b.wood||0);
 
 /* ---- the art: every house drawn from the same base line HB, door at HX ---- */
-function drawHome(t){const k=houseKind(),sh=!k&&gsty().house;if(sh)drawStyleHouse(sh,t);else if(k==='treeh')drawTreeHome(t);else if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
-function houseSmokeAt(){const k=houseKind();if(!k&&gsIsThemeHouse(gsty().house))return gsty().house==='chalet'?[HC+17,HB-49]:null;if(!k&&gsty().house==='mushroom')return [HC+22,HB-52];if(!k&&(gsty().house==='tower'||gsty().house==='fairy'))return null;return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
+function drawHome(t){const k=houseKind(),sh=(!k||gsty().house==='igloo')&&gsty().house;if(sh)drawStyleHouse(sh,t);else if(k==='treeh')drawTreeHome(t);else if(k==='igloo')drawIgloo(t);else if(k==='villa')drawVilla(t);else drawCottage(t);}
+function houseSmokeAt(){const k=houseKind();if(gsty().house==='igloo'||(!k&&gsIsThemeHouse(gsty().house)))return null;if(!k&&gsty().house==='mushroom')return [HC+22,HB-52];if(!k&&(gsty().house==='tower'||gsty().house==='fairy'))return null;return k==='igloo'||k==='treeh'?null:k==='villa'?[HC+20,HB-53]:[HC+10,HB-42];}
 function houseSpan(){return houseKind()==='villa'?[38,94]:[46,86];}
 function hsWin(x,y,w,h,nn,sh){   /* a window: white frame, glass that warms up at night, a cross, shutters if asked */
   R(x-1,y-1,w+2,h+2,'#8b6a4a');R(x,y,w,h,'#ffffff');R(x+1,y+1,w-2,h-2,mix('#8fc8f0','#ffd27a',nn));
@@ -94,8 +94,8 @@ function drawTreeHome(t){const nn=skyState().night,K='#3b2a22';
     for(let i=0;i<3;i++){const w=4+i*2;R(HC-w+1,HB-51+i,w*2-2,1,i?SNW.b:SNW.hi);}
     R(41,HB-24,50,1,SNW.b);}
 }
-function drawIgloo(t){const nn=skyState().night,cx=HC+2,r=21,TX=HX;
-  R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
+function drawIgloo(t,snow=false){const nn=skyState().night,cx=HC+2,r=snow?26:21,TX=HX;
+  if(snow)ell(cx,HB+1,r+3,3,'#cfd6da');else R(cx-r-2,HB-1,2*r+5,3,'#5f9a50');
   /* the dome: snow blocks in courses, shaded on the right, a bright edge up top */
   const ww=dy=>Math.round(r*Math.sqrt(Math.max(0,1-(dy/(r+.5))**2)));
   for(let dy=0;dy<=r;dy++){const y=HB-1-dy,w=ww(dy);R(cx-w-1,y,2*w+3,1,SNW.dk);}

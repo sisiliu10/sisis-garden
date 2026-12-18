@@ -39,7 +39,7 @@ var GSTYLES=[
   {id:'gswinter',n:'Winter Wonderland',p:1500,
     sky:['#7a90c2','#9fc4ef'],haze:['#cfd6da','#eef3f2'],back:'alpine',cloud:['#cfd6da','#ffffff'],
     band:'#2f7a3a',bush:['#10241a','#2f7a3a','#b8e0a8'],lawn:['#eef3f2','#cfd6da','#9fc4ef'],ground:'alpine',
-    fence:'winterrail',house:'chalet',waterFeature:'winter',deck:'wood',bed:'winterrail',
+    fence:'winterrail',house:'igloo',waterFeature:'winter',deck:'wood',bed:'winterrail',
     path:['#cfd6da','#9f9ca2','#fffdf7'],mail:['#d9483b','#f6ead2','#8a5a36','#4a3830'],
     play:{post:'#8a5a36',postL:'#c69f72',chute:'#7fb2e8',chuteL:'#eef3f2',chuteD:'#7a90c2',plank:'#a06c48',plankL:'#f6ead2',plankD:'#6b4430',seat:'#d9483b',seatD:'#6b4430'},music:'alpine'},
   {id:'gstrop',n:'Tropical Paradise',p:1500,
@@ -571,14 +571,15 @@ window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=w
 
 /* Four more garden templates. Original Garden 72 pixel art, the same door and play footprints as Classic. */
 function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical'].includes(k);}
-function gsIsThemeHouse(k){return ['conservatory','pavilion','chalet','beachhut'].includes(k);}
+function gsIsThemeHouse(k){return ['conservatory','pavilion','igloo','beachhut'].includes(k);}
 function gsIsThemeFence(k){return ['iron','lattice','winterrail','bamboo'].includes(k);}
 function gsVisualWinter(win,T){return T.ground==='alpine'||(T.ground!=='tropical'&&T.ground!=='courtyard'&&win);}
 function gsThemeDoor(x,y,w,frame,body,light){R(x-w/2-1,y-17,w+2,18,frame);R(x-w/2,y-16,w,16,body);R(x-w/2+1,y-15,2,14,light);R(x+2,y-7,1,1,'#ffd23f');R(x-w/2-1,y,w+2,2,frame);}
 function gsThemeWindow(x,y,w,h,frame,glass){R(x-1,y-1,w+2,h+2,frame);R(x,y,w,h,glass);R(x,y,1,h,'#eef3f2');R(x+Math.floor(w/2),y,1,h,frame);R(x,y+Math.floor(h/2),w,1,frame);R(x-2,y+h,w+4,2,frame);}
 function gsThemeLantern(x,y,pole,body){if(pole){R(x,y-14,2,14,'#4a3830');R(x,y-15,6,2,'#4a3830');x+=5;}R(x-3,y-11,6,2,'#3b2a22');R(x-4,y-9,8,7,'#6b4430');R(x-3,y-9,6,7,body);R(x-2,y-8,3,5,'#f2d16b');R(x-3,y-2,6,1,'#4a3830');R(x,y-1,1,2,'#dfa868');}
 function gsThemeHouse(k,t){const c=HC,b=HB,nn=skyState().night,ink='#2a2430',glass=mix('#9fc4ef','#f2d16b',.35+nn*.65);
-  ell(c+2,b+1,27,3,k==='chalet'?'#cfd6da':'#2f7a3a');
+  if(k==='igloo'){drawIgloo(t,true);return;}
+  ell(c+2,b+1,27,3,'#2f7a3a');
   if(k==='conservatory'){
     /* Victorian iron greenhouse: tall glazed gothic gable, side wings, ivy and dark roses. */
     const a=c-25,w=50,top=b-31;R(a-1,top,w+2,31,ink);R(a,top+1,w,30,'#2f7590');
@@ -601,16 +602,6 @@ function gsThemeHouse(k,t){const c=HC,b=HB,nn=skyState().night,ink='#2a2430',gla
     gsThemeDoor(HX,b,10,'#6b4430','#d9483b','#cf7652');
     disc(c+11,b-13,6,'#6b4430');disc(c+11,b-13,5,glass);R(c+5,b-13,12,1,'#6b4430');R(c+11,b-18,1,10,'#6b4430');
     for(const x of [c-18,c+18])gsThemeLantern(x,b-19,false,'#d9483b');R(c-24,b,48,2,'#9f9ca2');R(c-11,b+2,16,1,'#cfd6da');
-  }else if(k==='chalet'){
-    /* Snow-heavy alpine A-frame, log walls, chimney, gold windows and winter lights. */
-    R(c-23,b-23,46,24,'#4a3830');R(c-22,b-22,44,22,'#a06c48');
-    for(let y=b-22;y<b;y+=4){R(c-22,y,44,1,'#dfa868');R(c-22,y+3,44,1,'#6b4430');}
-    R(c+13,b-47,7,24,'#6b4430');R(c+14,b-46,4,24,'#a06c48');R(c+12,b-49,9,3,'#eef3f2');
-    for(let i=-28;i<=28;i++){const yy=b-47+Math.floor(Math.abs(i)*.83);R(c+i,yy,1,Math.max(1,b-20-yy),'#6b4430');R(c+i,yy,1,4,'#cfd6da');R(c+i,yy-2,1,3,'#ffffff');}
-    R(c-29,b-23,59,3,'#4a3830');R(c-28,b-25,57,2,'#eef3f2');
-    gsThemeWindow(c+5,b-17,11,10,'#4a3830',glass);gsThemeWindow(c-4,b-37,8,7,'#4a3830',glass);
-    gsThemeDoor(HX,b,10,'#4a3830','#8a5a36','#dfa868');for(let i=-24;i<=24;i+=5){R(c+i,b-21,1,2,'#ffd23f');}
-    R(HX-6,b+1,13,2,'#ffffff');gsThemeLantern(HX-10,b-7,false,'#dfa868');
   }else{
     /* Airy beach bungalow, a layered thatch roof and turquoise shutters. */
     R(c-22,b-24,44,24,'#6b4430');R(c-21,b-23,42,23,'#f6ead2');R(c+13,b-23,8,23,'#d9c4a3');

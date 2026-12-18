@@ -210,7 +210,38 @@ const ALP_LIE=["....C...C.....................","...CKC.CKC...................."
 const ALP_LIEC={M:'#f4a7b9',Q:'#e8506c',W:'#fffaf0',C:'#f4ecdc',S:'#d8ccb2',H:'#6b5a46',N:'#2a2430',K:'#f4a7b9',R:'#e8506c',Y:'#f2c94c'};
 function drawAlpacaLying(x,y,dir){const w=ALP_LIE[0].length,h=ALP_LIE.length,x0=x-15,y0=y-h;if(X===g)ell(x+1,y,14,2,'rgba(40,80,40,.28)');
   ALP_LIE.forEach((r,j)=>[...r].forEach((ch,i)=>{const c=ALP_LIEC[ch];if(c)R(dir>0?x0+w-1-i:x0+i,y0+j,1,1,c);}));}
+// Same feet, saddle and portrait anchors as Mochi. Mirror around the body.
+function drawWinterDeer(x,y,dir,frame,t,tuck){
+  const fur='#a06c48',light='#dfa868',cream='#fff4d2',dark='#4a3830',hoof='#2a2430';
+  const p=(u,v,w,h,col)=>R(x+(dir>0?u:1-u-w),y+v,w,h,col);
+  if(X===g)ell(x,y,11,2,'rgba(40,54,80,.26)');
+  const dy=tuck?5:0;
+  if(!tuck)[-7,-4,4,7].forEach((a,i)=>{
+    const l=frame&&i%2===frame-1?2:0;
+    p(a,-8,2,7-l,i%2?dark:fur);p(a,-2-l,2,2,hoof);
+  });
+  const b=(a,v,w,h,c)=>p(a,v+dy,w,h,c);
+  b(-12,-15,4,3,cream);b(-11,-12,3,1,light);
+  b(-9,-15,18,9,fur);b(-8,-16,16,2,light);b(-10,-13,2,5,fur);
+  b(-8,-7,15,2,dark);b(-6,-9,12,2,cream);
+  b(-8,-13,2,1,cream);b(-6,-11,1,1,cream);
+  b(-4,-16,8,4,'#d9483b');b(-4,-13,8,1,'#ffd23f');
+  if(tuck){p(-8,-2,6,2,dark);p(3,-2,5,2,dark);}
+  const hy=tuck?13:0;
+  const h=(a,v,w,d,c)=>p(a,v+hy,w,d,c);
+  if(!tuck){p(5,-23,6,15,fur);p(9,-21,2,11,cream);p(5,-19,7,2,'#d9483b');p(8,-17,3,3,'#ffd23f');p(9,-16,1,1,cream);}
+  // Branching antlers and two chestnut ears.
+  h(5,-30,2,6,dark);h(2,-30,5,2,dark);h(1,-33,2,5,dark);h(5,-32,1,3,dark);
+  h(10,-30,2,5,dark);h(10,-30,4,2,dark);h(13,-33,2,5,dark);h(10,-32,1,3,dark);
+  h(1,-27,5,3,fur);h(2,-26,3,1,'#f4a7b9');h(11,-27,3,2,fur);
+  h(4,-26,9,5,fur);h(5,-27,7,2,light);h(6,-22,7,2,cream);
+  h(10,-23,5,3,cream);h(14,-24,2,2,'#d9483b');h(7,-23,2,1,'#eba3bb');
+  if(tuck||t%4>3.86)h(8,-24,3,1,hoof);
+  else{h(9,-26,2,3,hoof);h(10,-26,1,1,'#ffffff');}
+  if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
+}
 function drawAlpaca(x,y,dir,frame,t,tuck){
+  if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
   else{ell(x,y,11,2,'rgba(40,80,40,.28)');
