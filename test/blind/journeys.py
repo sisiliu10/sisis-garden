@@ -3468,3 +3468,24 @@ def swipe_glide(pw, chk, device):
 
 
 JOURNEYS += [("P swipe glide", swipe_glide, PHONE)]
+
+
+def cafe_winter(pw, chk, device):
+    """December at Café Puck (18 Dec 2026): no blossoms in the flower boxes in the snow, an evergreen cushion with snow
+    on it instead; the rest of the year they bloom."""
+    res = {}
+    for season in ("none", "winter"):
+        c = Ctx(pw, device, season=season); pg = c.pg
+        try:
+            c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
+            pg.evaluate("()=>window.__cafeBox()"); pg.wait_for_timeout(900)
+            x0, y0, x1, y1 = pg.evaluate("()=>window.__cafeBox()")
+            clip = dict(x=int(x0), y=int(y0), width=int(x1 - x0), height=int(y1 - y0))
+            res[season] = (color_share(pg, clip, [(255, 210, 63), (244, 167, 185)]), color_share(pg, clip, [(255, 255, 255)], tol=4))
+        finally:
+            c.close()
+    chk("the rest of the year the front flower box blooms (yellow and pink)", res["none"][0] > 0.002, str(res))
+    chk("in December no blossoms in it, snow lies on the greenery instead", res["winter"][0] < 0.0005 and res["winter"][1] > 0.02, str(res))
+
+
+JOURNEYS += [("D cafe winter", cafe_winter, DESKTOP), ("P cafe winter", cafe_winter, PHONE)]

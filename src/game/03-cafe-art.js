@@ -281,7 +281,12 @@ function cf3Pothos(x,y,t){R(x,0,1,y-6,'#8a8478');R(x-5,y-6,11,7,CF_INK);R(x-4,y-
 function cf3FlowerBox(x0,x1,y,seed,kind){const r=rng(seed),w=x1-x0;
   R(x0,y-4,w,5,CF_INK);R(x0+1,y-3,w-2,3,kind===1?'#6a8a9a':'#a86a44');R(x0+1,y-3,w-2,1,kind===1?'#8aaabb':'#c8885a');
   const col=kind===2?['#b7a6ef','#9a82d8','#fffdf7']:kind===1?['#fffdf7','#f2c94c','#fff0a0']:['#f4a7b9','#e86a6a','#fffdf7','#f2c94c'];
-  for(let x=x0+1;x<x1-1;x+=kind===2?2:3){const h=2+Math.floor(r()*(kind===2?6:4));R(x,y-4-h,1,h,'#4f9e43');
+  if(winterOn()){   /* December (18 Dec 2026): no blossoms in the snow; a low cushion of evergreen with snow lying on it, red hips in the big box */
+    for(let x=x0+1;x<x1-1;){const bw=Math.min(x1-1-x,4+Math.floor(r()*4)),bh=3+Math.floor(r()*2);   /* mounds of their own widths, snow on each top */
+      for(let i=0;i<bw;i++){const e=i===0||i===bw-1,t=y-4-bh-(e?0:1),px=x+i;R(px,t-1,1,1,CF_INK);R(px,t,1,y-4-t,'#3c7a34');R(px,t+1,1,1,'#4f9e43');if(!e)R(px,t,1,1,'#ffffff');else R(px,t,1,1,'#4f9e43');}
+      x+=bw;}
+    if(kind===0)for(let k=0;k<4;k++){const hx=x0+4+Math.floor(r()*(w-9));R(hx,y-6,2,2,'#d9483b');R(hx,y-6,1,1,'#e8506c');}}
+  else for(let x=x0+1;x<x1-1;x+=kind===2?2:3){const h=2+Math.floor(r()*(kind===2?6:4));R(x,y-4-h,1,h,'#4f9e43');
     if(r()<.65){const c=col[Math.floor(r()*col.length)];if(kind===2){R(x,y-5-h,1,3,c);}else{R(x-1,y-5-h,3,2,c);R(x,y-6-h,1,1,c);R(x,y-5-h,1,1,kind===1?'#f2c94c':shade(c,-.2));}}
     else R(x+1,y-4-h+1,1,2,'#6cbc58');}
   if(kind===0)for(let k=0;k<3;k++){const ix=x0+3+Math.floor(r()*(w-6));R(ix,y+1,1,3+Math.floor(r()*3),'#3c7a34');R(ix-1,y+3,2,1,'#4f9e43');}}   // ivy over the front
@@ -297,7 +302,9 @@ function cf3GardenFront(t){R(CF_TR,CF_TB+1,CFW+6-CF_TR,3,'#9a8e76');R(CF_TR,CF_T
 // a rose bush, each a little different
 function cf3RoseBush(x,y,i){const r=rng(80+i),rr=[8,6,7][i%3];X.globalAlpha=.25;ell(x+3,y+1,rr,2,'#1f3a1c');X.globalAlpha=1;
   disc(x,y-rr,rr+1,CF_INK);disc(x,y-rr,rr,'#3c7a34');disc(x-2,y-rr-2,rr-3,'#4f9e43');R(x-3,y-rr*2+2,2,1,'#6cbc58');
-  const c=['#e86a8a','#f4a7b9','#fffdf7'][i%3];for(let k=0;k<4;k++){const px=x-rr+3+Math.floor(r()*(rr*2-5)),py=y-rr*2+4+Math.floor(r()*(rr*2-6));R(px,py,2,2,c);R(px,py,1,1,shade(c,.25));}}
+  const c=['#e86a8a','#f4a7b9','#fffdf7'][i%3],win=winterOn();for(let k=0;k<4;k++){const px=x-rr+3+Math.floor(r()*(rr*2-5)),py=y-rr*2+4+Math.floor(r()*(rr*2-6));
+    if(win){if(k<3){R(px,py+1,2,2,'#d9483b');R(px,py+1,1,1,'#e8506c');}}else{R(px,py,2,2,c);R(px,py,1,1,shade(c,.25));}}
+  if(win)snowCap(x,y-rr,rr);}   /* December: red hips under a snow cap instead of roses */
 // the hidden bench: weathered wood, curled iron ends, half behind the lavender and a rose
 function cf3GBenchBack(){const [x,y]=CF_GBENCH;R(x-14,y-22,29,4,CF_INK);R(x-13,y-21,27,2,'#a89070');R(x-13,y-21,27,1,'#c8b090');R(x-14,y-17,29,3,CF_INK);R(x-13,y-16,27,1,'#a89070');
   [x-14,x+13].forEach(px=>{R(px,y-22,2,22,CF_INK);R(px,y-13,1,2,'#5a5a64');});}
