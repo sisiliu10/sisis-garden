@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sisi's Garden</title>
+<style>
+/* Shown by the iOS app when garden.sisi-liu.de can't be reached (capacitor.config.json server.errorPath). */
+@font-face{font-family:Pixelify;src:url(pixelify-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+html,body{margin:0;height:100%;background:#3c8a3a;color:#fffdf7;font:600 20px/1.4 Pixelify,monospace;-webkit-user-select:none;user-select:none}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+canvas{width:120px;height:132px;image-rendering:pixelated}
+button{font:inherit;color:#2a2430;background:#fffdf7;border:0;padding:8px 22px;box-shadow:0 4px 0 #2a2430;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:none}
+</style></head><body><main>
+<canvas id="f" width="10" height="11"></canvas>
+<div>No connection.<br>The garden waits for you.</div>
+<button id="again">Try again</button>
+</main><script>
+/* the app icon's flower, one canvas pixel per art pixel */
+const P={a:'#f7a8c4',b:'#ffe08a',c:'#7fd36b',d:'#5a3420',e:'#58b04a'},A=['..........','....aa....','..aabba...','...abbaa..','....aa....','.cc.dd....','..ccdd.cc.','...eddcc..','....dde...','....dd....','....dd....'];
+const c=document.getElementById('f').getContext('2d');A.forEach((r,y)=>[...r].forEach((k,x)=>{if(P[k]){c.fillStyle=P[k];c.fillRect(x,y,1,1);}}));
+document.getElementById('again').onclick=()=>{location.href='https://garden.sisi-liu.de/?app=ios';};
+</script></body></html>

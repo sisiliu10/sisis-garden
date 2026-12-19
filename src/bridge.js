@@ -126,6 +126,9 @@
   window.__alpHop = up => { if (up != null) { clearTimeout(alpT); alpDraw(up); } else alpHop(1); return !!(gArt && gArt.alp); };   // tests: one hop, or hold it at a height
   const showGate = (msg, form) => { gate.hidden = false; gateArt(); if (form) gate.querySelector('.gcard').classList.remove('code'); gSay(...(Array.isArray(msg) ? msg : [msg || ''])); gForm.hidden = !form; const gc = $('gCode'); if (gc) gc.hidden = true; const ga = $('gAlt'); if (ga) ga.hidden = !form || !altOn; if (form) showCount(); };
   let altOn = false; // true once Google or Apple sign-in is switched on in Supabase
+  // the iOS app (app/, Capacitor around this page, Sisi 17 Dec 2026): email code only. Google blocks its sign-in inside an
+  // app's web view, and with no Google there Apple's rule 4.8 (offer Sign in with Apple too) doesn't apply.
+  const IOS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
   // smaller (whole pixels: the pixel font stays sharp).
@@ -1193,8 +1196,28 @@
       setTimeout(() => location.reload(), 250); };
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
+    box.appendChild(deleteButton());
     if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
+  }
+
+  // Delete account (Sisi, 17 Dec 2026; the App Store asks for it, guideline 5.1.1(v)): two taps, then the server
+  // (functions/agents, kind 'delete-me') removes every row you own and your login. Nothing comes back.
+  function deleteButton() {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Delete account';
+    let armed = 0, busy = false;
+    b.onclick = async () => {
+      if (busy) return;
+      if (!armed) { b.textContent = 'Tap again: all gone'; armed = setTimeout(() => { armed = 0; b.textContent = 'Delete account'; }, 5000); return; }
+      clearTimeout(armed); armed = 0; busy = true; b.textContent = 'Deleting\u2026';
+      let ok = false;
+      try { const { data, error } = await sb.functions.invoke('agents', { body: { kind: 'delete-me' } }); ok = !error && data && data.ok; } catch (e) {}
+      if (!ok) { busy = false; b.textContent = 'Didn\u2019t work. Try again'; return; }
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      try { localStorage.clear(); } catch (e) {}
+      setTimeout(() => location.reload(), 250);
+    };
+    return b;
   }
 
   function openImport() {
@@ -1406,6 +1429,7 @@
   const dropTicket = () => { try { localStorage.removeItem(HKEY); } catch (e) {} };
   if (!SOLO) fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
     const ex = (s && s.external) || {};
+    if (IOS_APP) return;
     $('gGoogle').hidden = !ex.google; $('gApple').hidden = !ex.apple; altOn = !!(ex.google || ex.apple);
     if (altOn && !gForm.hidden) $('gAlt').hidden = false;
   }).catch(() => {});

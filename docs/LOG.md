@@ -46,6 +46,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Art-Pass Fairy Garden (Sisi "Jo" zu Style-Sheet + Komposition): Style-Sheet `/mnt/project-files/motto/fairy-style-sheet.png` (Umriss im dunkleren Eigenton, Licht oben links, Bodenschatten, Detail-Dichte, Dreieck Haus-Feuer-Teich). Vogelbad neu nach den Regeln, Hase mit Umriss und nur noch einer, Krokusse 11 -> 6 neben den Helden, dritte Wildblumenwiese raus, Blütenkronen hinten im festen Rhythmus statt zufällig, Teichsteine mit Licht oben links.
 - 18.12., Sisi "Ja" zu Schritt 3: Pilzhaus als handschattiertes Sprite (`tools/fg_heroes.py` -> `FG_MUSH`, `fgSprite`), Feuerring aus Feldsteinen nach dem Style-Sheet (`fgFireStones`, nur mit `firepit`). Sisi "Ja" (Preis 1500 bleibt, Wege/verschobene Möbel auf den Server): `bridge.js` `doc()` speichert jetzt hp/hb/bg/vb/pa/dug/cut; beim ersten Laden gewinnt der Server, die eigenen nur wo der Server keine hat. --quick: nur sign in (Codeboxen) und pool ice, beide schon auf main rot.
 - 18.12.: Admin hat alle Styles (`gsAdminOwn`). Neon-Runde: Pool/Flamingo/Wippe gezeigt, Sisi "wie vorher" -> zurück; live gingen Agenten-Lama (Brille, Ohrstöpsel, schwarze Decke) und "Your house" als Kachel in der Style-Karte (Haus-Knopf im + Add weg). Fix: Hintergrund zeigte nach dem Laden noch Classic, obwohl Haus/Brunnen schon Neon waren (gsTick merkte sich den Stil, nicht den des gezeichneten Hintergrunds; jetzt `window.__gsBg`).
+## 17 Dec 2026: iOS-App vorbereitet (Branch, nicht live)
+- Sisi: "will App Store app daraus machen". `app/`: Capacitor-9-Hülle (Swift Package Manager), lädt garden.sisi-liu.de,
+  Offline-Seite, Icon und Startbild aus dem Blumen-Icon, nur iPhone, Hochformat, Texte für Kamera/Mikro/Sprache.
+- Im Spiel: in der App nur E-Mail-Code (Google/Apple aus, sonst greift Apples Regel 4.8), echte Haptik. Überall neu:
+  Help -> "Delete account" (zweimal tippen; agents 'delete-me' löscht alle eigenen Zeilen und das Login). `privacy.html` neu.
+- Schritte für Sisi und Review-Risiken: `docs/APPSTORE.md`. --quick ALL PASS (Journey "sign in" prüft Delete account).
+- Annahme: Bundle-ID `de.sisiliu.garden`; nicht auf einem echten iPhone getestet (kein Mac in der Cloud).
 
 ## 17 Dec 2026: Burgermeister simpler (live)
 - Sisi: "simpler". Chosen: no fries, shakes or cookies, and no wishes ("No onions!"). Only the six burgers, six trays (phone

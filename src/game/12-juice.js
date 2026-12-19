@@ -182,7 +182,12 @@ let buzzWant=null,buzzSw=null,buzzN=0;
 function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
     const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);buzzSw=l;}
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
-function buzzNow(kind){buzzN++;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
+/* the iOS app (Capacitor): real Taptic Engine taps instead of the switch trick */
+const BUZZ_CAP={tap:'LIGHT',tick:'LIGHT',drop:'MEDIUM',double:'MEDIUM',win:'HEAVY'};
+function buzzCap(kind){try{const H=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(!H)return false;
+  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});return true;}
+  H.impact({style:BUZZ_CAP[kind]||'LIGHT'});if(kind==='double')setTimeout(()=>{try{H.impact({style:'LIGHT'});}catch(e){}},90);return true;}catch(e){return false;}}
+function buzzNow(kind){buzzN++;if(buzzCap(kind))return;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
 /* a buzz right now even with the finger down, where the phone allows it (Android vibrate, the iOS app); iPhone Safari
    can only tick on lift, so there it waits as usual (Sisi, 18 Dec 2026: a buzz for every plot a swipe crosses) */

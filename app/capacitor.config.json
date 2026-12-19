@@ -1,0 +1,16 @@
+{
+  "appId": "de.sisiliu.garden",
+  "appName": "Sisi's Garden",
+  "webDir": "www",
+  "server": {
+    "url": "https://garden.sisi-liu.de/?app=ios",
+    "errorPath": "offline.html",
+    "allowNavigation": ["garden.sisi-liu.de"]
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#3c8a3a",
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
