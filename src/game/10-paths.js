@@ -1,6 +1,6 @@
 /* ================= paths you lay yourself (Sisi, 16 Dec 2026: "Wege im Garten verschieben, löschen und hinzufügen") =================
    The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
-   visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
+   visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). holding a path (19 Dec 2026: no longer in "+ Add"):
    a bar with Undo and Done. A finger on grass draws path, a finger on path rubs it out (or hold a path in the garden). Paths are only ground: they never block anything, and never go into the pond. */
 const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
 const pthKey=(c,r)=>(c+100)*1000+r;
@@ -87,9 +87,7 @@ function pthHoldDown(e){if(pth||scene!=='garden'||visiting||!myId||!e.isPrimary)
   h.tm=setTimeout(()=>{if(pthHold!==h||Math.hypot(h.lx-h.cx,h.ly-h.cy)>6||scene!=='garden')return;pthHold=null;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');pthStart();},520);}
 cvs.addEventListener('pointermove',e=>{const h=pthHold;if(!h||h.pid!==e.pointerId)return;h.lx=e.clientX;h.ly=e.clientY;if(Math.hypot(h.lx-h.cx,h.ly-h.cy)>6){clearTimeout(h.tm);pthHold=null;}});
 cvs.addEventListener('pointerup',e=>{const h=pthHold;if(h&&h.pid===e.pointerId){clearTimeout(h.tm);pthHold=null;}});
-{const add=document.getElementById('aArr');if(add){const b=document.createElement('button');b.className='btn dark';b.id='aPath';b.textContent='Paths';add.after(b);
-  b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
-  new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
+/* no Paths in + Add (Sisi, 19 Dec 2026): hold a path in your garden to lay, lift or move paths */
 window.__paths={start:()=>pthStart(),stop:()=>pthStop(),on:()=>!!pth,tool:k=>{if(pth){pth.tool=k;pthPaint();}},
   undo:()=>pthUndoGo(),brush:(x,y,on)=>{pthNew=true;const ch=pthBrush(x,y,on!==false);if(ch)saveWallet();return ch;},has:(x,y)=>pthHere().includes(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C))),
   n:()=>pthHere().length,saved:()=>Array.isArray(wallet().pa)};

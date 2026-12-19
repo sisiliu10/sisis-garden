@@ -2846,7 +2846,7 @@ def level_rewards(pw, chk, device):
     finally:
         c.close()
 
-# --- paths (Sisi, 16 Dec 2026): "+ Add" -> "Paths": lay, lift and move the sand paths yourself
+# --- paths (Sisi, 16 Dec 2026; 19 Dec: by holding a path, not "+ Add"): lay, lift and move the sand paths yourself
 def paths(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     me = uid("pt")
@@ -2857,9 +2857,10 @@ def paths(pw, chk, device):
         P = lambda js: pg.evaluate("()=>window.__paths." + js)
         chk("the garden starts with its usual paths", P("has(120,450)") and P("has(120,650)") and not P("saved()"))
         pg.evaluate("()=>{document.querySelectorAll('.frtip').forEach(m=>m.hidden=true);window.__avAt(120,470)}"); pg.wait_for_timeout(500)
-        c.press(pg.locator("#bAdd")); pg.wait_for_timeout(300)
-        c.press(pg.locator("#aPath")); pg.wait_for_timeout(300)
-        chk("Paths opens Undo and Done, nothing to switch", P("on()") and seen(pg.locator("#pthBar [aria-label=Undo]")) and pg.locator("#pthBar [aria-label=Erase]").count() == 0)
+        chk("+ Add has no Paths any more (Sisi, 19 Dec 2026)", (c.press(pg.locator("#bAdd")) or True) and pg.locator("#aPath").count() == 0 and pg.locator("#aTodo").count() == 0)
+        pg.keyboard.press("Escape"); pg.evaluate("()=>document.getElementById('addM').classList.remove('show')"); pg.wait_for_timeout(200)
+        hx, hy = pg.evaluate("()=>window.__garden(120,450)"); pg.mouse.move(hx, hy); pg.mouse.down(); pg.wait_for_timeout(750); pg.mouse.up(); pg.wait_for_timeout(300)
+        chk("holding a path opens Undo and Done, nothing to switch", P("on()") and seen(pg.locator("#pthBar [aria-label=Undo]")) and pg.locator("#pthBar [aria-label=Erase]").count() == 0)
         n0 = P("n()")
         x, y = pg.evaluate("()=>window.__garden(60,470)"); c.point(x, y); pg.wait_for_timeout(400)
         chk("a tap on grass lays a piece of path, and it is saved", P("has(60,470)") and P("saved()") and P("n()") > n0, str(P("n()")))

@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 19 Dec 2026, 19:25: "+ Add" ohne To-do und Paths
+- Sisi: "das to do & das paths in dem 2. icon bitte entfernen". To-dos fügt man über die Wäscheleine hinzu, Wege
+  bearbeitet man, indem man einen Weg im Garten hält. Journey "paths" startet jetzt per Halten. --quick grün.
+- Offen bei Sisi: wofür der 2. Knopf logisch steht (Vorschlag: "Design" = Style, Move, Stored; Säen direkt im Garten).
+
 ## 19 Dec 2026, 19:15: Gleiche Ecken auf Handy und Computer, Laden-Sticker
 - Sisi ("yes" auf den UX-Vorschlag): Online, Münzen und ein neuer Laden-Sticker (Marktstand, `bShop` in `HUD_ART`,
   öffnet den Katalog) sitzen jetzt überall unten links nach der Sprechblase; der Stern bleibt oben links, die Karte
