@@ -195,7 +195,7 @@ function drawArch(x,y,front){ // two posts and a round top covered in roses
 }
 function drawBird(x,y,t){R(x,y-16,2,16,'#7a4a2c');R(x-5,y-25,12,9,'#c0573a');R(x-6,y-26,14,2,'#8a3a28');R(x-4,y-24,10,8,'#e2a35c');disc(x+1,y-20,2,'#3a2418');R(x,y-16,2,1,'#5a3420');
   const hop=Math.floor(t*1.5)%5,bx=x+(hop<3?-3:4),by=y-27-(hop===1||hop===4?1:0);R(bx,by,3,2,'#5a86e8');R(bx+(hop<3?-1:3),by,1,1,'#f2c94c');R(bx+1,by-1,1,1,'#5a86e8');}
-function drawFlamingo(x,y,t){if(scene==='garden'&&typeof gsty==='function'&&gsty().neonflam)return gsNeonFlamingo(x,y,t);const b=Math.round(Math.sin(t*1.2)*.5);R(x,y-8,1,8,'#e8789a');R(x-4,y-14+b,8,5,'#f48aaa');R(x-3,y-15+b,5,1,'#f9b0c6');R(x+3,y-22+b,1,8,'#f48aaa');R(x+3,y-24+b,3,2,'#f48aaa');R(x+5,y-23+b,2,1,'#2a2430');R(x+4,y-24+b,1,1,'#ffffff');R(x-3,y,7,1,'#86c9c9');}
+function drawFlamingo(x,y,t){if(scene==='garden'&&gsty().id==='gsgoth')return daRaven(x,y,t);if(scene==='garden'&&typeof gsty==='function'&&gsty().neonflam)return gsNeonFlamingo(x,y,t);const b=Math.round(Math.sin(t*1.2)*.5);R(x,y-8,1,8,'#c96f6f');R(x-4,y-14+b,8,5,'#f4a7b9');R(x-3,y-15+b,5,1,'#f4a7b9');R(x+3,y-22+b,1,8,'#f4a7b9');R(x+3,y-24+b,3,2,'#f4a7b9');R(x+5,y-23+b,2,1,'#2a2430');R(x+4,y-24+b,1,1,'#ffffff');R(x-3,y,7,1,'#a8e0da');}
 // a lime supercar, parked (our own design, no brand, no badge): pointed nose, long low body, raked glass,
 // short roof, sloping engine cover, air intake behind the door, five-spoke rims; x,y = nose, ground line
 function drawCar(x,y,night){
@@ -856,7 +856,19 @@ const VB_HOLD=380;
 function cleanVb(o){const r={};if(!o||typeof o!=='object')return r;for(let k=0;k<6;k++){const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-300,300)),Math.round(clamp(+p[1],-500,500))];}return r;}
 let vbBase=null,vbDrag=null,vbOver=null;   /* vbDrag: {pid,k,cx,cy,lx,ly,o0,dx,dy,on,land,lk,tm} */
 let vbAuto={key:'',k:-1,o:[0,0]};   /* the next lot steps aside when a moved bed stands on its spot */
-const vbOff=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+const vbRawOffset=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+// Snap only slight offsets in this theme. Keep intentional moves and stored positions intact.
+function vbOff(k){
+  const p=vbRawOffset(k);
+  if(!vbBase||vbDrag?.on||vbOver||gsty().id!=='gsgoth'||Math.max(Math.abs(p[0]),Math.abs(p[1]))>8||(!p[0]&&!p[1]))return p;
+  const [x,y]=vbBase[k];
+  for(let i=0;i<Math.min(vgBeds()+1,vbBase.length);i++){
+    if(i===k)continue;
+    const [dx,dy]=vbRawOffset(i);
+    if(Math.abs(x-vbBase[i][0]-dx)<VBW+4&&Math.abs(y-vbBase[i][1]-dy)<VBH+4)return p;
+  }
+  return [0,0];
+}
 function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},key=nb+JSON.stringify(vb);if(vbAuto.key===key)return;
   vbAuto={key,k:-1,o:[0,0]};if(vb[nb])return;const P=VBEDS[nb];
   let hit=false;for(let o=0;o<nb;o++){const q=VBEDS[o];if(P.x0<q.x1+4&&P.x1>q.x0-4&&P.y0<q.y1+4&&P.y1>q.y0-4)hit=true;}

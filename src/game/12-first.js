@@ -83,7 +83,7 @@ function frTick(){
     if(SOLO){   // no café in the portal build: the crate buys it
       if((m.b.radish|0)<1){frFinish();return;}
       if(scene!=='garden'){frHide();return;}
-      frShow('Sell your radish in the crate.',{x:VCRATE.x,y:VCRATE.y-12,go:[VCRATE.x,VCRATE.y-4]});return;}
+      frShow(gsty().bed==='iron'?'Sell your radish at the stand.':'Sell your radish in the crate.',{x:VCRATE.x,y:VCRATE.y-12,go:[VCRATE.x,VCRATE.y-4]});return;}
     if((m.b.radish|0)<1){if(ri>=0||frEmptyPlot()>=0){frSet(2);return;}frHide();return;}   // sold it after all: grow another
     if(scene==='garden'){frShow('Ida at the café loves fresh radishes. Bring her one.',{el:mapBtn});return;}
     if(scene==='house'&&hroom===5){frHide();frCafe();return;}

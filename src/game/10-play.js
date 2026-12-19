@@ -259,6 +259,7 @@ function drawWinterDeer(x,y,dir,frame,t,tuck){
   if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
 }
 function drawAlpaca(x,y,dir,frame,t,tuck){
+  if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck);
   if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
@@ -346,12 +347,13 @@ function updateAlpaca(dt){
 /* ================= slide ================= */
 const SL={x:196,y:172};
 let slide=null,pendSlide=false;
-const slBase=()=>[SL.x+31,SL.y+1];
+const slBase=()=>daPlay()?[SL.x-6,SL.y+2]:[SL.x+31,SL.y+1];
 function chute(s){return [SL.x+11-35*s,SL.y-27+30*s+5*Math.sin(Math.PI*s)];}
 function onSlide(lx,ly){return lx>SL.x-30&&lx<SL.x+36&&ly>SL.y-48&&ly<SL.y+9;}
 function goSlide(){if(av.swim||av.jump||knock||slide)return;if(riding)dismount();pendSlide=true;av.run=false;const [bx,by]=slBase();av.target={x:bx,y:by};}
 function updateSlide(dt){
   const S=slide;
+  if(daPlay()){S.ph='slide';S.t=Math.min(1,S.t+dt/4);const a=Math.sin(S.t*4*Math.PI)*.52;av.x=SL.x-6+31*Math.sin(a);av.y=SL.y-36+31*Math.cos(a);av.back=av.moving=false;if(S.t>=1){slide=null;av.y=SL.y+6;}return;}
   if(S.ph==='climb'){S.t+=dt/.9;const k=Math.min(1,S.t),lk=Math.min(1,k/.85),st=Math.floor(lk*6);
     // up the ladder rung by rung (little hops), feet on the rungs, then one step across onto the platform
     const ly=SL.y-1-29*Math.min(1,(st+sstep(0,1,(lk*6)%1))/6),lx=SL.x+29-8*((SL.y-1-ly)/29)+2;
@@ -361,13 +363,14 @@ function updateSlide(dt){
       if(!riding&&!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
       for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
 }
-function drawSlide(t){
+function drawSlide(t){if(daPlay())return daSwing(t);
   const Q=gsty().play,x=SL.x,y=SL.y,M=Q?Q.post:'#8f9aa3',Ml=Q?Q.postL:'#c3ccd3',Rd=Q?Q.chute:'#e8506c',Rl=Q?Q.chuteL:'#f58aa0',Rk=Q?Q.chuteD:'#b93a55';
   ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
   R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
   drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
+  if(gsty().id==='gscot')fairySlide(t);
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
@@ -403,7 +406,7 @@ function wsStandUp(walkTo){if(wsSeat===null)return;const [gx,gy]=wsStand(wsSeat)
 // a push from seat i (mine or a friend's): with two on it the other end comes down, alone it is a hop
 function wsKick(i,r){const both=!!(r[0]&&r[1]);if(both)wsDown=1-i;wsV=-wsSide(i)*(both?1.15:1.9);
   try{Sfx.hop(.45);}catch(e){}const [ex,ey]=wsEnd(i,WS.L-1);for(let k=0;k<4;k++)spawn({kind:'puff',x:ex+(Math.random()*6-3),y:WS.y-1,vy:-5,life:.3});}
-function wsPush(){if(wsSeat===null)return;const i=wsSeat,now=performance.now();
+function wsPush(){if(daPlay()){wsStandUp();return;}if(wsSeat===null)return;const i=wsSeat,now=performance.now();
   // three quick taps with a friend on the other end: slam your end down, they fly off (and land on their head)
   wsTaps=wsTaps.filter(x=>now-x<750);wsTaps.push(now);
   {const o=wsRiders()[1-i];if(wsTaps.length>=3&&o&&!o.me&&peerById(o.id)){wsTaps=[];wsDown=i;wsV=wsSide(i)*3.2;wsN=(wsN+1)%1000;lastPres='';fireAct('fling',o.id);return;}}
@@ -429,7 +432,7 @@ function wsSim(dt){
   for(const sd of [-1,1])if(sd*wsA>WS_MAX){const hit=Math.abs(wsV);wsA=sd*WS_MAX;wsV=-wsV*.28;if(Math.abs(wsV)<.25)wsV=0;
     if(hit>.7){try{Sfx.sit(Math.min(.55,hit*.3));}catch(e){}const [ex]=wsEnd(sd>0?1:0,WS.L-1);for(let k=0;k<5;k++)spawn({kind:'puff',x:ex+(Math.random()*8-4),y:WS.y,vy:-6,life:.35});}}
   if(wsSeat===null)return false;
-  const [sx,sy]=wsEnd(wsSeat,WS.seat);av.x=sx;av.y=Math.round(sy)+1;av.dir=wsSeat?-1:1;av.moving=false;av.target=null;av.back=false;
+  const [sx,sy]=daPlay()?[WS.x+wsSide(wsSeat)*15,WS.y-6]:wsEnd(wsSeat,WS.seat);av.x=sx;av.y=Math.round(sy)+1;av.dir=wsSeat?-1:1;av.moving=false;av.target=null;av.back=false;
   return true;}
 addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
   if(k===' '){e.preventDefault();e.stopImmediatePropagation();wsPush();}
@@ -437,7 +440,7 @@ addEventListener('keydown',e=>{if(wsSeat===null||document.activeElement&&documen
 // automated checks: a spot of the garden on the screen, and where you sit on the seesaw
 window.__garden=(x,y)=>[(VX+x)*S,(y+OY-camR)*S];window.__seesawSpot=()=>window.__garden(WS.x-12,WS.y-6);
 window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
-function drawSeesaw(t){
+function drawSeesaw(t){if(daPlay())return daBench(t);
   const Q=gsty().play,x=WS.x,y=WS.y,py=y-WS.h,M=Q?Q.postL:'#8f9aa3',Ml=Q?Q.plankL:'#c3ccd3',Md=Q?Q.post:'#66717a',Y=Q?Q.plank:'#f2c94c',Yd=Q?Q.plankD:'#c9962a',Yl=Q?Q.plankL:'#fff0a8',Rd=Q?Q.seat:'#e8506c',Rk=Q?Q.seatD:'#b93a55';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
   // the stand: a little metal A-frame on a wooden foot
