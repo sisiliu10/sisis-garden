@@ -55,7 +55,8 @@ function cleanWallet(o){
 const DECO_MOVE=['bench','bird','flam','gnome','lant'];
 function cleanPl(o,ly){const r={};if(!o||typeof o!=='object')return r;DECO_MOVE.forEach(k=>{const a=o[k];if(!Array.isArray(a))return;
   r[k]=a.slice(0,6).map(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v))?[Math.round(clamp(+p[0],-140,380)),Math.round(clamp(layIn(+p[1],ly),150,WORLD_H))]:null);});return r;}
-function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden'||s.g==='Cottage').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});return r;}
+function cleanOff(o){const r={};if(!o||typeof o!=='object')return r;SHOP.filter(s=>s.g==='Garden'||s.g==='Cottage').forEach(s=>{const v=Math.floor(+o[s.id]);if(v>0)r[s.id]=Math.min(3,v);});
+  if(Math.floor(+o.line)>0)r.line=1;return r;}   /* the washing line put away (Sisi, 19 Dec 2026) */
 let wallets={}, visOwn={}, visWal={};
 function walletKey(){return 'garden-coins-'+(myId||'me');}
 function wallet(){
@@ -368,6 +369,7 @@ function shopPreview(it,bare){
     else if(it.id==='lamp'){c.translate(-23,-95);drawFloorLamp(false);}
     else if(it.id==='sofa')drawSofa(25,25);
     else if(it.id==='ctab')drawCoffeeTable(16,22);
+    else if(it.id==='line')lineSticker();
     else if(it.id==='pshelf')drawPlantShelf(2,39);
     else if(it.id==='rug'){const k=['#4fa58a','#8fd6bd','#4fa58a','#bdeedd'];ell(16,14,14,7,k[0]);ell(16,14,12,6,k[1]);ell(16,14,8,4,k[2]);ell(16,14,7,3,k[3]);}
     else if(it.id==='ham'){const H={x0:3,x1:29,y:24};for(const x of [H.x0,H.x1]){R(x-1,H.y-16,2,16,'#8a5a36');R(x-1,H.y-16,1,16,'#a8743e');}for(let x=H.x0+3;x<=H.x1-3;x++){const k=(x-16)/10,yb=H.y-8+Math.round(4*(1-k*k));R(x,yb-3,1,1,'#f6efe2');R(x,yb-2,1,1,'#e8506c');R(x,yb-1,1,1,'#f6efe2');R(x,yb,1,1,'#4fb3a8');}}
@@ -577,7 +579,7 @@ const ARR_FIXED=[['arch',(x,y)=>Math.abs(x-DECO_AT.arch[0])<24&&y>DECO_AT.arch[1
 let arr=null;   /* null, or {hold:null|{id,i,fixed}} */
 const arrBar=document.createElement('div');arrBar.id='arrBar';arrBar.hidden=true;document.body.appendChild(arrBar);
 const shopName=id=>{const s=SHOP.find(x=>x.id===id);return s?s.n:id;};
-const arrShort={bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster'};
+const arrShort={line:'Washing line',bench:'Bench',bird:'Birdhouse',flam:'Flamingo',gnome:'Gnome',lant:'Lanterns',arch:'Rose arch',tramp:'Trampoline',car:'Sports car',ham:'Hammock',ice:'Ice cream cart',scope:'Telescope',tree:'Treehouse',gun:'Bubble blaster',fire:'Campfire',sofa:'Sofa',ctab:'Coffee table',pshelf:'Plant shelf',lamp:'Floor lamp',rug:'Rug',poster:'Poster'};
 function arrCanStart(){return scene==='garden'&&!visiting&&SHOP.some(s=>s.g==='Garden'&&owns(s.id));}
 function arrStart(){if(!arrCanStart())return;arr={hold:null};document.body.classList.add('arranging');arrPaint();}
 function arrStop(){arr=null;arrBar.hidden=true;document.body.classList.remove('arranging');}
@@ -597,13 +599,16 @@ function arrPutAway(id,i,fromBin){const w=wallet();w.off=w.off||{};w.off[id]=(w.
 /* where put-away things go (Sisi, 14 Dec 2026: "besser kenntlich machen, wo man das hingetan hat"): the thing flies as its
    shop sticker in an arc into the "+ Add" button, which hops; "+ Add" then shows a "Stored" row (sticker, name, count),
    the Move bar the same row. Tap one to take it out again. */
+/* the washing line is no shop thing, but it goes into the store box and comes back like one (Sisi, 19 Dec 2026) */
+const LINE_IT={id:'line',n:'Washing line',g:'Garden'};
+const stItem=id=>id==='line'?LINE_IT:SHOP.find(s=>s.id===id);
 function storedIds(){const w=wallet();return Object.keys(w.off||{}).filter(id=>w.off[id]>0&&arrShort[id]);}
 function storedTiles(pick){const w=wallet(),row=document.createElement('div');row.className='stRow';
-  storedIds().forEach(id=>{const it=SHOP.find(s=>s.id===id);if(!it)return;const b=document.createElement('button');b.type='button';b.className='stT'+(id==='car'?' wide':id==='tree'?' tall':'');
+  storedIds().forEach(id=>{const it=stItem(id);if(!it)return;const b=document.createElement('button');b.type='button';b.className='stT'+(id==='car'?' wide':id==='tree'?' tall':'');
     b.setAttribute('aria-label','Put back '+arrShort[id]);const n=document.createElement('b');n.textContent=arrShort[id]+(w.off[id]>1?' x'+w.off[id]:'');
     b.append(shopPreview(it,true),n);b.onclick=e=>{e.stopPropagation();pick(id);};row.appendChild(b);});
   return row;}
-function storeFly(id,x,y,sx,sy){const it=SHOP.find(s=>s.id===id),add=document.getElementById('bAdd');if(!it||!add||add.offsetParent===null)return;
+function storeFly(id,x,y,sx,sy){const it=stItem(id),add=document.getElementById('bAdd');if(!it||!add||add.offsetParent===null)return;
   const cv=shopPreview(it,true);cv.className='stFly'+(id==='car'?' wide':id==='tree'?' tall':'');document.body.appendChild(cv);
   const w=id==='car'?128:id==='tree'?104:64,h=id==='car'?72:id==='tree'?118:52,x0=sx!==undefined?sx-w/2:(x+VX)*S-w/2,y0=sy!==undefined?sy-h/2:(y-camR+OY)*S-h,r=add.getBoundingClientRect(),x1=r.left+r.width/2-w/2,y1=r.top+r.height/2-h/2,t0=performance.now(),D=620;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k),lift=Math.min(140,Math.abs(y1-y0)*.5+60)*4*k*(1-k);
@@ -613,12 +618,12 @@ function storeFly(id,x,y,sx,sy){const it=SHOP.find(s=>s.id===id),add=document.ge
 /* "+ Add" -> a stored thing: a small decoration comes back into your hand (tap where it goes), a big one back to its place */
 function storedPick(id){document.getElementById('addM').classList.remove('show');
   if(DECO_MOVE.includes(id)){arrStart();if(!arr)return;arrPutBack(id);if(arr.hold)arr.quick=true;arrPaint();return;}
-  const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();try{Sfx.yay(.4);}catch(e){}}
+  const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();try{Sfx.yay(.4);}catch(e){}}
 function storedMenu(){const m=document.getElementById('addM');if(!m)return;let box=document.getElementById('aStored');
   if(!box){box=document.createElement('div');box.id='aStored';const d=m.querySelector('.dbtns');d.parentNode.insertBefore(box,d.nextSibling);}
   box.textContent='';const ids=visiting?[]:storedIds();box.hidden=!ids.length;if(!ids.length)return;
   const h=document.createElement('p');h.className='arrs';h.textContent='Stored';box.append(h,storedTiles(storedPick));}
-function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];saveWallet();
+function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]--;if(!w.off[id])delete w.off[id];if(id==='line'&&w.bg)delete w.bg.line;saveWallet();
   if(DECO_MOVE.includes(id)){const n=id==='lant'?0:hereCount(id)-1;arr.hold={id,i:n};}   /* back at its usual spot, in your hand: tap where it goes */
   arrPaint();}
 function arrSpot(h,x,y){const w=wallet();w.pl=w.pl||{};const L=(w.pl[h.id]||[]).slice();
@@ -781,7 +786,7 @@ const BIG_FIX={
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
   line:{a:()=>[CLN.x0,CLN.rows[0]],s:(x,y)=>{const dx=x-CLN.x0,dy=y-CLN.rows[0];CLN.x0+=dx;CLN.x1+=dx;CLN.bx+=dx;CLN.rows[0]+=dy;CLN.rows[1]+=dy;CLN.by+=dy;},
-    hit:(x,y)=>onLine(x,y)}};
+    on:()=>!lineOff(),hit:(x,y)=>onLine(x,y)}};
 const BIG_IDS=['tramp','car','arch','gun','fire','ham','ice','scope','tree',...Object.keys(BIG_FIX)];
 /* foot box per thing, relative to its anchor (what blocks you, and the footprint you see) */
 const BIG_FOOT={tramp:[-17,-8,17,2],car:[-22,-6,22,3],arch:[-21,-4,21,2],gun:[-8,-4,8,1],fire:[-22,-7,22,1],ham:[-3,-4,47,2],ice:[-15,-6,15,3],scope:[-6,-4,6,2],tree:[-28,-8,28,3]};
@@ -797,6 +802,7 @@ function bigSet(id,x,y){switch(id){case 'tramp':DECO_AT.tramp[0]=x;DECO_AT.tramp
 const bigOff=id=>bigOver&&bigOver[id]||(bigDrag&&bigDrag.moved&&bigDrag.on!==false&&bigDrag.id===id?[bigDrag.dx,bigDrag.dy]:((hereW().bg||{})[id]||[0,0]));
 function bigApply(){if(!bigBase){bigBase={};BIG_IDS.forEach(id=>{const a=bigAnchor(id);bigBase[id]=[a[0],a[1]];});bigBase.ham[2]=HAM.x1-HAM.x0;}
   BIG_IDS.forEach(id=>{const [dx,dy]=bigOff(id),b=bigBase[id];bigSet(id,b[0]+dx,b[1]+dy);});}
+const bigStorable=id=>!BIG_FIX[id]||id==='line';   /* of the garden's own things only the washing line goes into the store box */
 const bigBusy=id=>BIG_FIX[id]?!!(BIG_FIX[id].busy&&BIG_FIX[id].busy()):id==='tramp'?!!tramp:id==='car'?!!(drive||carBusy):id==='gun'?!!gun:id==='fire'?fireSeat!==null:id==='ham'?hamOn:id==='tree'?!!climb:false;
 /* may it stand there? every point of its foot on open ground: not in the water, the pool, the beds, the house or another thing */
 function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1=b[0]+dx+f[2],y0=b[1]+dy+f[1],y1=b[1]+dy+f[3];
@@ -822,14 +828,14 @@ function bigDragDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary)retur
 cvs.addEventListener('pointermove',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;
   if(d.on===false){d.lx=e.clientX;d.ly=e.clientY;if(Math.hypot(d.lx-d.cx,d.ly-d.cy)>6){clearTimeout(d.tm);bigDrag=null;}return;}
   if(!d.moved){if(Math.hypot(e.clientX-d.cx,e.clientY-d.cy)<8)return;d.moved=true;av.target=null;try{Sfx.lift();}catch(er){}buzzNow('tap');}
-  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);if(!BIG_FIX[d.id])binShow(true,e);
+  const nx=Math.round(d.o0[0]+(e.clientX-d.cx)/S),ny=Math.round(d.o0[1]+(e.clientY-d.cy)/S);if(bigStorable(d.id))binShow(true,e);
   if(Math.abs(nx-d.dx)+Math.abs(ny-d.dy)>=10)try{Sfx.tick(.2);}catch(er){}
   d.dx=nx;d.dy=ny;const k=nx+','+ny;if(k!==d.lk){d.lk=k;d.land=bigNear(d.id,nx,ny);}});
 cvs.addEventListener('pointerup',e=>{const d=bigDrag;if(!d||d.pid!==e.pointerId)return;bigDrag=null;clearTimeout(d.tm);
   if(d.on===false)return;   /* not held long enough: the travel touch makes it a tap or a swipe */
   if(!d.moved){gardenDown(e);return;}   /* no drag: an ordinary tap (sit on it, ride it...) */
-  const inBin=!BIG_FIX[d.id]&&binOver(e);binShow(false);const w=wallet();
-  if(inBin){w.off=w.off||{};w.off[d.id]=(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
+  const inBin=bigStorable(d.id)&&binOver(e);binShow(false);const w=wallet();
+  if(inBin){w.off=w.off||{};w.off[d.id]=d.id==='line'?1:(w.off[d.id]||0)+1;saveWallet();try{Sfx.lift();}catch(er){}binStore(d.id);return;}
   const p=bigNear(d.id,d.dx,d.dy);
   if(p){w.bg=w.bg||{};w.bg[d.id]=p;saveWallet();try{Sfx.drop();}catch(er){}buzz('drop');const b=bigBase[d.id];
     for(let i=0;i<6;i++)spawn({kind:'puff',x:b[0]+p[0]+(Math.random()*24-12),y:b[1]+p[1],vy:-5,life:.4});

@@ -497,6 +497,9 @@ function garmentCanvas(k,ci){const key=k+'|'+ci;if(!gCache[key]){const [a,x]=GD.
   gCache[key]=spriteCanvas(GD.G[k].r,{o:mix(a,'#2a2430',.68),a,b:mix(a,'#000000',.18),h:mix(a,'#ffffff',.45),x,w:ci===5?'#f2d16b':'#fffdf7',k:mix(x,'#2a2430',.5)});}return gCache[key];}
 function ropeY(row,x){const f=(x-CLN.x0)/(CLN.x1-CLN.x0);return CLN.rows[row]-CLN.h+2+Math.sin(Math.PI*f)*3;}
 function clSlot(i){const row=Math.floor(i/CLN.per),j=i%CLN.per,x=CLN.x0+8+(CLN.x1-CLN.x0-16)*(j+.5)/CLN.per;return {row,x,y:ropeY(row,x)};}
+/* put away into the store box (Sisi, 19 Dec 2026: "put back clothing line"): gone from the garden, the to-dos stay */
+function lineOff(){return ((hereW().off||{}).line||0)>0;}
+window.__lineOff=()=>lineOff();   /* tests */
 function lineRows(){return todosOf().length>CLN.per?2:1;}
 function drawPin(x,y){R(x,y-2,2,5,'#4a2c1a');R(x,y-2,1,4,'#f0c987');R(x+1,y-2,1,4,'#c08a4a');}
 function drawPost(px,gy){const h=CLN.h,O='#4a2c1a',W='#a8714a',Wl='#c98f63',Wd='#7a4a2c';
@@ -517,14 +520,21 @@ function drawLineRow(row,t){
   L.forEach((td,i)=>{const s=clSlot(i);if(s.row===row)drawGarment(s.x,s.y,td,Math.sin(t*1.5+i*1.7)*1.3);});
   if(row===0&&!L.length)[.3,.5,.72].forEach(f=>{const x=Math.round(CLN.x0+(CLN.x1-CLN.x0)*f);drawPin(x,Math.round(ropeY(0,x)));});
 }
+/* its sticker for the store box and "Stored": two posts, the rope, a shirt and a sock */
+function lineSticker(){const O='#4a2c1a',W='#a8714a',Wl='#c98f63';
+  for(const px of [4,27]){R(px-1,7,3,18,O);R(px,8,1,17,W);R(px-3,5,7,3,O);R(px-2,6,5,1,Wl);}
+  for(let x=6;x<26;x++){const y=7+Math.round(Math.sin(Math.PI*(x-4)/23)*2);R(x,y,1,1,'#f6efdd');}
+  const a='#f08aa0',ao=mix(a,'#2a2430',.68),ah=mix(a,'#ffffff',.45),b='#6f9fd8',bo=mix(b,'#2a2430',.68),bh=mix(b,'#ffffff',.45);
+  R(7,9,11,4,ao);R(8,10,9,2,a);R(9,13,7,7,ao);R(10,12,5,7,a);R(10,12,1,6,ah);R(9,8,1,2,'#c08a4a');R(15,8,1,2,'#c08a4a');
+  R(19,9,4,8,bo);R(20,9,2,7,b);R(20,9,1,6,bh);R(19,15,6,4,bo);R(20,16,4,2,b);R(20,8,1,2,'#c08a4a');}
 function drawBasket(){
   if(!basketCv)basketCv=spriteCanvas(GD.BASKET,{o:'#4a2c1a',k:'#e0b06a',b:'#b98444',w:'#fffdf7',x:'#f08aa0',a:'#6f9fd8'});
   ell(CLN.bx,CLN.by,7,2,'rgba(30,58,30,.3)');g.drawImage(basketCv,CLN.bx-6,CLN.by-8);
 }
 function garmentAt(lx,ly){const L=todosOf().slice(0,CLN.max);for(let i=L.length-1;i>=0;i--){const s=clSlot(i),cv=garmentCanvas(tdKind(L[i]),tdCi(L[i]));if(Math.abs(lx-s.x)<cv.width/2+2&&ly>s.y-3&&ly<s.y+cv.height+2)return i;}return -1;}
-function onLine(lx,ly){if(Math.hypot(lx-CLN.bx,ly-(CLN.by-4))<9)return true;if(lx<CLN.x0-7||lx>CLN.x1+7)return false;
+function onLine(lx,ly){if(lineOff())return false;if(Math.hypot(lx-CLN.bx,ly-(CLN.by-4))<9)return true;if(lx<CLN.x0-7||lx>CLN.x1+7)return false;
   for(let r=0;r<lineRows();r++){const gy=CLN.rows[r];if(ly>gy-CLN.h-5&&ly<gy+3)return true;}return false;}
-function lineBlocked(x,y){for(let r=0;r<lineRows();r++){if(Math.abs(y-CLN.rows[r])<2.5&&(Math.abs(x-CLN.x0)<3.5||Math.abs(x-CLN.x1)<3.5))return true;}return Math.hypot(x-CLN.bx,(y-(CLN.by-2))*1.4)<6;}
+function lineBlocked(x,y){if(lineOff())return false;for(let r=0;r<lineRows();r++){if(Math.abs(y-CLN.rows[r])<2.5&&(Math.abs(x-CLN.x0)<3.5||Math.abs(x-CLN.x1)<3.5))return true;}return Math.hypot(x-CLN.bx,(y-(CLN.by-2))*1.4)<6;}
 // tap a piece of laundry: its to-do pops up with a Done button
 const clTip=document.createElement('div');clTip.id='clTip';document.body.appendChild(clTip);
 function closeTip(){clTip.classList.remove('show');}

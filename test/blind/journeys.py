@@ -3111,6 +3111,20 @@ def fixed_drag(pw, chk, device):
         at = pg.evaluate("()=>window.__big.at('line')")
         chk("held, the washing line moves", at != [0, 0], str(at))
         chk("line and basket moved together", pg.evaluate("()=>window.__big.anchor('line')") == [a[0] + at[0], a[1] + at[1]])
+        # Sisi, 19 Dec 2026: "put back clothing line": into the store box, and back from "+ Add" at its usual spot
+        x, y = pg.evaluate("()=>window.__big.screen('line')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 6 * k, y + 10 * k, steps=4)
+        chk("dragging the washing line brings the store box", wait_seen(pg, pg.locator("#binBox"), 1000))
+        bx, by = pg.evaluate("()=>{const r=document.getElementById('binBox').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+        pg.mouse.move(bx, by, steps=10); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(900)
+        chk("dropped in the box, the washing line is put away", pg.evaluate("()=>window.__lineOff()"))
+        c.press(pg.locator("#bAdd")); pg.wait_for_timeout(500)
+        back = pg.get_by_label("Put back Washing line")
+        chk("+ Add shows it under Stored", wait_seen(pg, back, 1500))
+        c.press(back); pg.wait_for_timeout(500)
+        chk("put back, the washing line is out again", not pg.evaluate("()=>window.__lineOff()"))
+        chk("and stands at its usual spot", pg.evaluate("()=>window.__big.at('line')") == [0, 0])
     finally:
         c.close()
 

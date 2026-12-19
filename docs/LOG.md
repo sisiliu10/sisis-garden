@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 19 Dec 2026: Wäscheleine wegräumen und zurückstellen (live)
+- Sisi: "Wanna be able to put back clothing line in my game". Die Wäscheleine (beide Leinen + Korb) kann jetzt beim Ziehen in die Store-Box; dann ist sie weg (`off.line` im Coins-Row, öffentlich, Besucher sehen dasselbe), die To-dos bleiben gespeichert. Unter "+ Add" -> Stored (und in der Move-Leiste) steht sie mit eigenem Sticker (`lineSticker`, Pfosten, Leine, Shirt, Socke); ein Tipp stellt sie an ihren üblichen Platz zurück (`bg.line` gelöscht).
+- Journey "fixed drag" prüft Wegräumen und Zurückstellen. --quick ALL PASS.
+- Annahme: "put back" = wegräumen und zurückholen können; zurück immer an den Standardplatz (falls sie verrutscht war).
+
 ## 18 Dec 2026, 13:13: Café Puck im Dezember (live, tägliche Session)
 - Terrasse im Schnee ohne Sommerblüten: der große Blumenkasten auf der Mauer trägt jetzt immergrüne Polster unterschiedlicher Breite mit Schnee obendrauf und vier rote Hagebutten, der kleine Kasten rechts nur Grün mit Schnee; die zwei Rosenbüsche im Gärtchen haben Hagebutten statt Rosen und eine Schneekappe; auf dem Sonnenschirm liegt Schnee in der Mitte; das Fenster hinter der Theke zeigt verschneite Wiese und Hecke (Fensterschnee `#cfd6da`, nachts grau). Rest des Jahres unverändert.
 - Verworfen beim Look-Check: zugeklappter Schirm (verdeckte das Gesicht dessen, der am Tisch steht), Zweige im 4-px-Takt (las sich als Zickzack-Kamm).
