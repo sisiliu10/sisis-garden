@@ -281,9 +281,8 @@ Names in older entries below are history.
 - Sign-in backdrop (`gate-*.png`) is out of date: summer lawn with the loose flowers Sisi removed today, no paths, no
   frozen fountain. Re-render with `tools/gate_bg.py` once Sisi's garden ground settles (she changed it six times today).
   Impact 2, effort 1, no (show her the still).
-- Café terrace in December (Vera's walk, 13 Dec): (1) tulips, daisies and roses bloom in the flower boxes and the little
-  garden in snow season: evergreen sprigs and bare bushes with red hips; (2) the parasol stands open: closed, or a snow cap;
-  (3) the little garden on the right (phone) is a flat green box with a bench and two bushes: show its stepping stones and
+- Café terrace in December (Vera's walk, 13 Dec): (1) and (2) shipped 18 Dec (flower boxes evergreen with snow and hips,
+  rose bushes with hips and a snow cap, snow on the parasol, snowy view through the bar window); (3) the little garden on the right (phone) is a flat green box with a bench and two bushes: show its stepping stones and
   a frozen bird bath; (4) terrace tiles and lawn end in one ruler-straight line, the path on the left runs into the fence;
   (5) on a computer small bushes and stones spread evenly over the yard: clumps and real empty lawn. Best: the bistro table
   with the striped parasol and the chalk board. The café is Sisi's design: (1) and (2) are December fixes, show her
@@ -390,6 +389,25 @@ Names in older entries below are history.
   effort 1 each, one per session.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (18. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none** (`days` empty, 18 days). Votes none, ideas none. Places (web, only
+  phones): 17 Dec garden 2, café 1, arcade 1; 18 Dec by noon garden 4, café 2, arcade 2. Biggest drop: still before the
+  game starts (sign-in card; the live `play` has the old step list). Sentry: no errors in 7 days.
+- **Shipped:** Café Puck in December: the flower boxes on the terrace wall no longer bloom in the snow (an evergreen
+  cushion with snow on it, red hips in the big box), the two rose bushes carry hips under a snow cap, snow lies on the
+  parasol, and the window behind the bar shows a snowy meadow and hedge. Rest of the year unchanged. Before/after shots:
+  phone and desktop terrace, plus the window (session scratchpad; on request).
+- **Found while playing:** the new player's farm on a phone is still mostly empty lawn with apple trees in the snow and
+  the next lot's lone 1-px corner stakes (both on the backlog, Sisi's farm); everything else (garden, cottage, kitchen,
+  arcade, treehouse, forest, café, terrace, map, wardrobe) loads without errors.
+- **Tests:** new journey "cafe winter" (D/P); `--quick` ALL PASS ("swipe glide" passed on the second try, known). Full run
+  after the push: 138 of 139; only "D seesaw two" (known flaky under load) failed twice, alone it passes.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** still worth one upload once the garden-style rounds settle; today's change is small.
+- **Question for Sisi (one):** December in your places. (a) Keep the café's winter look from today and also take the
+  red apples off the farm trees in December (crowns stay as you chose); (b) keep the café, the farm stays as it is;
+  (c) undo the café winter look (flowers back on the terrace).
 
 ### Heute (17. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty, 17 days now). Votes none, ideas none. Places (web):

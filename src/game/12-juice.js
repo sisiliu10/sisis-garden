@@ -148,7 +148,7 @@ function placeMood(){
   if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
   if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
-  if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return ['garden',night?'none':'birds'];}return ['garden','none'];}
+  if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return [gsty().music||'garden',night?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
 
 /* squash and stretch (Sisi, 13 Dec 2026, gamedev-cheatsheet): a short springy pop when something lands, sprouts or is hit.
@@ -189,6 +189,9 @@ function buzzCap(kind){try{const H=window.Capacitor&&window.Capacitor.isNativePl
   H.impact({style:BUZZ_CAP[kind]||'LIGHT'});if(kind==='double')setTimeout(()=>{try{H.impact({style:'LIGHT'});}catch(e){}},90);return true;}catch(e){return false;}}
 function buzzNow(kind){buzzN++;if(buzzCap(kind))return;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
+/* a buzz right now even with the finger down, where the phone allows it (Android vibrate, the iOS app); iPhone Safari
+   can only tick on lift, so there it waits as usual (Sisi, 18 Dec 2026: a buzz for every plot a swipe crosses) */
+function buzzLive(kind){if(navigator.vibrate||window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())buzzNow(kind);else buzz(kind);}
 /* short ticks at set times (ms), started now while the finger has just let go: an iPhone only ticks inside that moment,
    so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
 function buzzAt(ts){buzzN++;if(navigator.vibrate){const p=[];let t=0;ts.forEach(x=>{p.push(Math.max(1,x-t),14);t=x+14;});p[0]=Math.max(1,p[0]);try{navigator.vibrate([0].concat(p));}catch(e){}return;}

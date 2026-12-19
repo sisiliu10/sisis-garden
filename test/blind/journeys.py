@@ -2042,10 +2042,13 @@ def veg_swipe(pw, chk, device):
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("closing the card lets go of the plot", sel() == [], str(sel()))
         (x0, y0), (x2, y2) = spot(3), spot(5)
+        b0 = pg.evaluate("()=>window.__buzzN()")
         pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x2) / 2, y0, steps=6)
         mid = sel()
         pg.mouse.move(x2, y2, steps=6)
         chk("a sideways swipe from an empty plot marks every plot it crosses", mid[:1] == [3] and sel() == [3, 4, 5], str(mid) + " " + str(sel()))
+        bn = pg.evaluate("()=>window.__buzzN()") - b0
+        chk("the phone buzzes once for every plot, while the finger is still down", bn == 3, str(bn))
         pg.mouse.up()
         chk("letting go opens the card for three seeds", wait_text_fn(pg, lambda: V()["open"], 5000) and seen(pg.get_by_text("Plant 3 seeds")))
         chk("the price is for all three plots", "6 coins for 3 plots" in (pg.locator("#vegL button[data-k=radish]").get_attribute("aria-label") or ""))
@@ -3114,6 +3117,20 @@ def fixed_drag(pw, chk, device):
         at = pg.evaluate("()=>window.__big.at('line')")
         chk("held, the washing line moves", at != [0, 0], str(at))
         chk("line and basket moved together", pg.evaluate("()=>window.__big.anchor('line')") == [a[0] + at[0], a[1] + at[1]])
+        # Sisi, 19 Dec 2026: "put back clothing line": into the store box, and back from "+ Add" at its usual spot
+        x, y = pg.evaluate("()=>window.__big.screen('line')")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(600)
+        pg.mouse.move(x + 6 * k, y + 10 * k, steps=4)
+        chk("dragging the washing line brings the store box", wait_seen(pg, pg.locator("#binBox"), 1000))
+        bx, by = pg.evaluate("()=>{const r=document.getElementById('binBox').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+        pg.mouse.move(bx, by, steps=10); pg.wait_for_timeout(200); pg.mouse.up(); pg.wait_for_timeout(900)
+        chk("dropped in the box, the washing line is put away", pg.evaluate("()=>window.__lineOff()"))
+        c.press(pg.locator("#bAdd")); pg.wait_for_timeout(500)
+        back = pg.get_by_label("Put back Washing line")
+        chk("+ Add shows it under Stored", wait_seen(pg, back, 1500))
+        c.press(back); pg.wait_for_timeout(500)
+        chk("put back, the washing line is out again", not pg.evaluate("()=>window.__lineOff()"))
+        chk("and stands at its usual spot", pg.evaluate("()=>window.__big.at('line')") == [0, 0])
     finally:
         c.close()
 
@@ -3229,8 +3246,9 @@ def house(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(1000);window.__houseWood(12)}")
         chk("you start in the cottage", H()["kind"] == "", str(H()))
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        c.press(c.btn("Style")); pg.wait_for_timeout(400)
         c.press(c.btn("Your house")); pg.wait_for_timeout(400)
-        chk("+ Add -> Your house opens the house card", H()["card"] == "Your house", str(H()))
+        chk("+ Add -> Style -> Your house opens the house card", H()["card"] == "Your house", str(H()))
         c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(300)
         chk("the first tap only asks", "porch" not in H()["own"], str(H()))
         c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(400)
@@ -3256,6 +3274,44 @@ def house(pw, chk, device):
 
 JOURNEYS += [("D catalogue", catalogue, DESKTOP), ("P catalogue", catalogue, PHONE)]
 JOURNEYS += [("D house", house, DESKTOP), ("P house", house, PHONE)]
+
+
+def garden_style(pw, chk, device):
+    """Sisi, 17 Dec 2026: a whole themed garden at once ("Motto-Garten"). Draft: Cottagecore. + Add -> Style, two taps buy it,
+    the garden's background is redrawn in the style, Classic is one tap back."""
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("gstyle")
+    G = lambda: pg.evaluate("()=>window.__gstyle.get()")
+    V = lambda: pg.evaluate("()=>window.__veg_state()")
+    sky = lambda: pg.evaluate("()=>window.__gstyle.sky()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Gs")
+        c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__noGroundCoins();window.__vgCoins(2000)}")
+        chk("you start in the classic garden", G() == "", G())
+        before = sky()
+        c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
+        c.press(c.btn("Style")); pg.wait_for_timeout(400)
+        chk("+ Add -> Style opens the style card", pg.evaluate("()=>document.getElementById('vegM').classList.contains('show')&&document.getElementById('vegT').textContent") == "Garden style")
+        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(300)
+        chk("the first tap only asks", G() == "" and V()["coins"] == 2000, str(V()["coins"]))
+        c.press(pg.locator("#vegL button[data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("the second tap buys Cottagecore for 1500 coins and uses it", G() == "gscot" and V()["coins"] == 500, G() + " " + str(V()["coins"]))
+        after = sky()
+        chk("the garden is redrawn in the style (the backdrop changes)", after != before, str(before) + " -> " + str(after))
+        pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
+        chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
+        # templates, then mix (Sisi, 17 Dec 2026): one part from another style you own
+        pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
+        c.press(pg.locator("#vegL button.gsmini[data-p=s][data-k=gscot]")); pg.wait_for_timeout(900)
+        chk("the mix row swaps only the sky: still Classic, the backdrop is Cottagecore's", G() == "" and pg.evaluate("()=>window.__gstyle.parts()") == "s:gscot" and sky() == after, str(sky()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D garden style", garden_style, DESKTOP), ("P garden style", garden_style, PHONE)]
 
 
 def house_more(pw, chk, device):
@@ -3432,3 +3488,24 @@ def swipe_glide(pw, chk, device):
 
 
 JOURNEYS += [("P swipe glide", swipe_glide, PHONE)]
+
+
+def cafe_winter(pw, chk, device):
+    """December at Café Puck (18 Dec 2026): no blossoms in the flower boxes in the snow, an evergreen cushion with snow
+    on it instead; the rest of the year they bloom."""
+    res = {}
+    for season in ("none", "winter"):
+        c = Ctx(pw, device, season=season); pg = c.pg
+        try:
+            c.enter(); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1500)
+            pg.evaluate("()=>window.__cafeBox()"); pg.wait_for_timeout(900)
+            x0, y0, x1, y1 = pg.evaluate("()=>window.__cafeBox()")
+            clip = dict(x=int(x0), y=int(y0), width=int(x1 - x0), height=int(y1 - y0))
+            res[season] = (color_share(pg, clip, [(255, 210, 63), (244, 167, 185)]), color_share(pg, clip, [(255, 255, 255)], tol=4))
+        finally:
+            c.close()
+    chk("the rest of the year the front flower box blooms (yellow and pink)", res["none"][0] > 0.002, str(res))
+    chk("in December no blossoms in it, snow lies on the greenery instead", res["winter"][0] < 0.0005 and res["winter"][1] > 0.02, str(res))
+
+
+JOURNEYS += [("D cafe winter", cafe_winter, DESKTOP), ("P cafe winter", cafe_winter, PHONE)]

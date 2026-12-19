@@ -1073,11 +1073,16 @@
       if (!uid || !o) return null;
       const n = v => (Number.isFinite(+v) && +v > 0 ? Math.min(999999, Math.floor(+v)) : 0);
       const doc = { n: n(o.n), v: n(o.v), own: (Array.isArray(o.own) ? o.own : []).filter(x => typeof x === 'string' && /^[a-z]{2,8}$/.test(x)).slice(0, 60), bait: Math.min(99, n(o.bait)),
-        day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '' };
+        day: String(o.day || '').slice(0, 10), dg: n(o.dg), dw: (Array.isArray(o.dw) ? o.dw : []).filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 30), pl: {}, off: {}, ly: o.ly === 2 ? 2 : o.ly === 1 ? 1 : 0, hs: /^[a-z]{2,8}$/.test(String(o.hs || '')) ? String(o.hs) : '', gt: /^[a-z]{2,8}$/.test(String(o.gt || '')) ? String(o.gt) : '', gp: /^([a-z]:[a-z]{0,8},?){0,8}$/.test(String(o.gp || '')) ? String(o.gp || '') : '' };
       // where moved decorations stand and how many are put away (public, so visitors see the same garden)
       const k8 = x => /^[a-z]{2,8}$/.test(x), xy = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(+v)) ? [Math.round(+p[0]), Math.round(+p[1])] : null;
       if (o.pl && typeof o.pl === 'object') Object.keys(o.pl).filter(k8).slice(0, 8).forEach(k => { if (Array.isArray(o.pl[k])) doc.pl[k] = o.pl[k].slice(0, 6).map(xy); });
       if (o.off && typeof o.off === 'object') Object.keys(o.off).filter(k8).slice(0, 20).forEach(k => { const v = Math.floor(+o.off[k]); if (v > 0) doc.off[k] = Math.min(3, v); });
+      // paths and moved furniture (Sisi, 18 Dec 2026: kept on the server, so every device and visitor sees them); the game cleans them again on load
+      const pairs = (m, max) => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).filter(k => /^[a-z0-9]{1,8}$/.test(k)).slice(0, max).forEach(k => { const p = xy(m[k]); if (p) r[k] = p; }); return r; };
+      doc.hp = pairs(o.hp, 12); doc.hb = pairs(o.hb, 12); doc.bg = pairs(o.bg, 30); doc.vb = pairs(o.vb, 6);
+      doc.pa = (Array.isArray(o.pa) ? o.pa : []).map(v => Math.floor(+v)).filter(v => Number.isFinite(v) && v >= 0 && v < 1e6).slice(0, 2500);
+      doc.dug = String(o.dug || '').slice(0, 10); doc.cut = String(o.cut || '').slice(0, 10);
       if (Number.isFinite(+o.saved)) doc.saved = +o.saved;
       return doc;
     },

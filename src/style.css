@@ -2023,7 +2023,6 @@ body.arranging #chatBar,body.arranging .frtip{display:none}
 .vegl.houses .vgwin{height:auto}
 .vegl.houses .vegc.hswood{gap:2px}
 .vegl.houses .vegc.short{color:#c96f6f}
-.vegl.houses .vegs.poor .vgwin{opacity:.55}
 .vegl.houses .vegs.here .vgnm{text-decoration:underline 2px}
 .vegl.houses button.vegs:disabled .vgwin{opacity:1}
 .vegl.houses .hsok{color:#2a2430;font-size:14px}
@@ -2305,3 +2304,12 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 /* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
 .vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
 .vgmapc{image-rendering:pixelated;display:block}
+
+/* garden style card: mixing rows (part word, then one small picture per style you own) */
+.vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
+.vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.vegl.styles .gsrw{flex:0 0 100%;font-size:16px;font-weight:600;text-align:center;color:#2a2430;line-height:20px}
+.vegl.styles .gsmini{padding:2px;border:2px solid transparent;background:none;cursor:pointer;line-height:0}
+.vegl.styles .gsmini.here{border-color:#2a2430}
+.vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
+.vegl.styles .gshouse .vgwin canvas{width:128px!important;height:96px!important;max-width:none}

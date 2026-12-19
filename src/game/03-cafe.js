@@ -492,10 +492,12 @@ function drawBistroTable(x,y,t){X.globalAlpha=.2;ell(x,y+1,11,2,'#5a4a3a');X.glo
 // the parasol over it: cream and mint panels, a scalloped rim, seen a little from above; it stands above everyone's heads
 function drawParasol(x,y,t){const cy=y-44,rx=25,ry=9;
   R(x,cy,1,30,'#d8d2c4');R(x+1,cy,1,30,'#a8a296');
+
   ell(x,cy+1,rx+1,ry+1,CF_INK);
   for(let k=0;k<8;k++){const a0=k/8*Math.PI*2,a1=(k+1)/8*Math.PI*2,c=k%2?'#fff6e2':'#7fbf8f';X.beginPath();X.moveTo(x+.5,cy-3);
     for(let u=a0;u<=a1+1e-6;u+=(a1-a0)/6)X.lineTo(Math.round(x+Math.cos(u)*rx),Math.round(cy+Math.sin(u)*ry));X.closePath();X.fillStyle=c;X.fill();}
   for(let k=0;k<16;k++){const u=k/16*Math.PI*2,px=Math.round(x+Math.cos(u)*rx),py=Math.round(cy+Math.sin(u)*ry);if(Math.sin(u)>-.2){R(px-1,py,3,2,CF_INK);R(px,py,1,1,k%2?'#7fbf8f':'#fff6e2');}}
+  if(winterOn()){ell(x,cy-2,rx-9,ry-5,'#eef3f2');ell(x,cy-3,rx-10,ry-6,'#ffffff');}   /* December (18 Dec 2026): snow lies on it; it still stands above everyone's heads */
   R(x-1,cy-6,3,3,CF_INK);R(x,cy-5,1,1,'#f2c94c');}
 // green metal bistro chairs on the terrace, the same shapes as the wooden ones inside
 function drawBistroBack(cx,y){X.globalAlpha=.2;ell(cx,y+1,6,1,'#5a4a3a');X.globalAlpha=1;   // the terrace's rattan chairs (11 Dec): the same bistro chair, its own weave
@@ -518,6 +520,8 @@ function cafeWindow(t,nt,wx){if(cfFine())return cf5Window(t,nt,wx);
   R(34,22,3,10,night?'#4a3a30':'#7a4f33');disc(35,18,7,hd);disc(34,17,6,tr);disc(32,15,3,tl);   // a round tree
   for(let x=x0;x<x0+w;x+=5){disc(x+2,29,3,hd);disc(x+1,28,2,tr);}   // the hedge
   R(x0,30,w,h-24,night?'#2f5a38':'#7dc46c');R(x0,30,w,1,night?'#3a6a44':'#8fd17c');
+  if(winterOn()){const sn=night?'#9f9ca2':'#cfd6da';   /* December: snow outside too (window snow grey-white, so it doesn't read as the frame) */
+    R(x0,30,w,h-24,sn);R(32,11,5,1,sn);R(31,12,7,1,sn);for(let x=x0;x<x0+w;x+=5)R(x,26+((x*3)%2),4-((x>>2)%2),1,sn);}
   if(wx==='rain'||wx==='storm')for(let i=0;i<12;i++){const x=x0+2+(i*17)%w,yy=y0+(t*(8+(i%3)*3)+i*9)%h;X.globalAlpha=.3;R(x,Math.max(y0,yy-5),1,Math.min(5,yy-y0),'#e8f6fc');X.globalAlpha=.85;R(x,yy,1,2,'#e8f6fc');X.globalAlpha=1;}
   if(wx==='snow')for(let i=0;i<14;i++){const x=x0+((i*13+Math.floor(t*3+i))%w),yy=y0+((t*7+i*7)%h);R(x,yy,1,1,'#ffffff');}
   X.globalAlpha=.25;for(let k=0;k<9;k++)R(x0+4+k,y0+12-k,1,2,'#ffffff');X.globalAlpha=1;   // a glint on the glass
@@ -1438,6 +1442,7 @@ window.__cafe=()=>({order:cfOrd&&cfOrd.k,held:cfHeldK(),eat:cfHeld?cfEat(cfEatE(
 function cafeFocus(x,y){const sx=(RX+x)*S,sy=(RY+y)*S;if(sx>30&&sx<innerWidth-30&&sy>70&&sy<innerHeight-90)return;
   let best=null,bd=1e9;for(let dy=-40;dy<=120;dy+=4)for(let dx=-40;dx<=40;dx+=4){const ax=x+dx,ay=y+dy;if(cafeBlocked(ax,ay)||ay>CF_TB-8)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=[ax,ay];}}
   if(best){cSeat=null;av.x=best[0];av.y=best[1];av.target=null;cfCam=null;roomOrigin();}}
+window.__cafeBox=()=>{const x0=112,x1=144,y=CFH-15;cafeFocus((x0+x1)/2,y+20);return [(RX+x0)*S,(RY+y-12)*S,(RX+x1)*S,(RY+y)*S];};   /* tests: the big flower box on the front wall right of the parasol, in screen pixels */
 window.__cafeFocus=(x,y)=>cafeFocus(x,y);window.__cafeWalk=(x,y)=>cGo(x,y);window.__cafeGo=(x,y)=>{cSeat=null;av.x=x;av.y=y;av.target=null;cfCam=null;roomOrigin();};
 window.__cafeCam=()=>({cam:cfCam&&{x:Math.round(cfCam.x),y:Math.round(cfCam.y)},home:cfCamHome,me:[(RX+av.x)*S,(RY+av.y-12)*S],px:[RX+Math.round(av.x),RY+Math.round(av.y)]});
 window.__cafeSpot=k=>{const o=CF_OBJ.find(q=>q.k===k);if(!o)return null;if(av.target&&!av.target.onArrive&&cSeat===null){av.x=av.target.x;av.y=av.target.y;av.target=null;av.moving=false;}cfCam=null;roomOrigin();   // tests: the view rests before a spot is read (it glided on while you still walked in)
