@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+
+## 19 Dec 2026: iOS-App bei Apple eingereicht
+- Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
+  (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
+  App-Datenschutz, Kontakt, DSA und Formulare hat Sisi selbst ausgefüllt. Status: wartet auf Prüfung. agents neu deployt (Delete account).
 ## 19 Dec 2026, 13:13: Die Karte im Dezember (tägliche Session)
 - **Live stand still seit 08:10:** GitHub Pages brach bei jedem Push ab (Upload: der iOS-Link `app/ios/App/CapApp-SPM/symlinks/capacitor-ios` zeigt ins fehlende `node_modules`). Damit waren weder die iOS-Änderungen (Delete account, Datenschutz-Seite) noch die heutigen live. Link aus dem Repo genommen (gitignore), `npm install` in `app/` legt ihn per `postinstall` wieder an; APPSTORE.md ergänzt.
 - Weltkarte (Map-Knopf) im Dezember: Schnee weiter die Berge hinunter, Schnee auf den Tannenstufen und Baumkronen im Wald, auf den Büschen an der Küste und dem Baum im Garten, auf dem Dach der Hütte und dem Schornstein, auf dem Flachdach des Cafés (unregelmäßige Haufen), auf dem Arcade-Dach links und rechts vom Schild, auf den Dachstufen des Burger-Kiosks und seinen zwei Bäumen. Keine Blüten in den Wiesen, den Gartenbeeten (dort Schnee obendrauf), dem Teich und den Café-Blumenkästen (nur Grün); nachts im Dezember keine Glühwürmchen. Rasen bleibt grün wie im Garten, Wasser offen (wie im Spiel bei unbekanntem Wetter). Rest des Jahres pixelgleich (Desktop-Shot vorher/nachher identisch; die Zufallsfolge läuft weiter).
