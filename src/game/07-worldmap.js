@@ -8,7 +8,7 @@ wmM.innerHTML='<div class="panel wmp" role="dialog" aria-label="Map"><div class=
   '<div class="wmbox" id="wmBox"><div class="wmstage" id="wmStage"><canvas id="wmCv" width="'+WM_W+'" height="'+WM_H+'"></canvas></div></div></div>';
 document.body.appendChild(wmM);
 const wmCv=wmM.querySelector('#wmCv'),wmX=wmCv.getContext('2d'),wmStage=wmM.querySelector('#wmStage'),wmBox=wmM.querySelector('#wmBox');
-let wmBase=null,wmTimer=null,wmScale=2,wmT0=performance.now();
+let wmBase=null,wmBaseWin=null,wmTimer=null,wmScale=2,wmT0=performance.now();
 // x,y: where the name sign sits (above: its bottom edge instead, so a sign that is taller on a phone never covers the place); at: the drawn place a tap on the map goes to (when the sign sits beside it)
 const WM_AX=88,WM_AY=2;   // how far the arcade moved from its old spot on the west coast (its art is still written for the old spot)
 const WM_PLACES=[
@@ -40,7 +40,7 @@ function wmSegD(x,y,[x0,y0],[x1,y1]){const dx=x1-x0,dy=y1-y0,k=clamp(((x-x0)*dx+
 function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L.ry+m))**2<1)return true;
   return WM_RIVER.some(p=>p.some((q,i)=>i<p.length-1&&wmSegD(x,y,q,p[i+1])<m));}
 function wmBuild(){
-  const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42);
+  const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42),win=winterOn();wmBaseWin=win;
   try{
     // sea, beach, grass (remembered per pixel, so the foam can find the waterline later)
     const cls=new Uint8Array(WM_W*WM_H);
@@ -55,7 +55,7 @@ function wmBuild(){
     wmShore=[];
     for(let y=1;y<WM_H-1;y++)for(let x=1;x<WM_W-1;x++){const i=y*WM_W+x;if(cls[i]===1&&(cls[i-1]===2||cls[i+1]===2||cls[i-WM_W]===2||cls[i+WM_W]===2))wmShore.push([x,y]);}
     // mountains in the north west, with snow
-    const peak=(cx,by,h,w)=>{for(let y=by-h;y<=by;y++){const k=(y-(by-h))/h,hw=Math.round(w*k);for(let x=cx-hw;x<=cx+hw;x++){const snow=k<.32;R(x,y,1,1,snow?(x<cx?'#ffffff':'#dfe6ee'):(x<cx?'#9a9aa6':'#7d7d8a'));}}};
+    const peak=(cx,by,h,w)=>{for(let y=by-h;y<=by;y++){const k=(y-(by-h))/h,hw=Math.round(w*k);for(let x=cx-hw;x<=cx+hw;x++){const snow=k<(win?.58:.32);R(x,y,1,1,snow?(x<cx?'#ffffff':'#dfe6ee'):(x<cx?'#9a9aa6':'#7d7d8a'));}}};
     peak(40,46,18,13);peak(58,44,24,16);peak(76,47,15,11);
     // the river: green banks first, then the lake, then the water on top, so river and lake run into each other
     const along=(pts,f)=>{for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
@@ -66,7 +66,7 @@ function wmBuild(){
     WM_RIVER.forEach((p,ri)=>along(p,(x,y,i)=>{const w=ri||i>1?3:2,h=w>>1;R(x-h,y-h,w,w,'#5aa6e0');if((x*3+y)%11===0)R(x-h,y-h,1,1,'#a6dcf4');}));
     [[L.x-10,L.y+3],[L.x-8,L.y-4],[L.x+9,L.y+4],[L.x+6,L.y-5]].forEach(([x,y])=>{R(x,y-2,1,3,'#2f7a3a');R(x+1,y-1,1,2,'#3f9a44');});
     // forests along the coast and behind the garden (never in the water)
-    const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');R(x-1,y-2,2,1,'#7cd05e');};
+    const tree=(x,y)=>{disc(x,y+1,3,'#2f7a3a');disc(x-1,y,2,'#3f9a44');if(win){R(x-2,y-2,3,1,'#fffdf7');R(x+1,y-2,1,1,'#dfe6ee');R(x-3,y-1,1,1,'#fffdf7');}else R(x-1,y-2,2,1,'#7cd05e');};   /* December: snow on the crown's top edge */
     for(let i=0;i<70;i++){const a=r()*6.283,f=.78+r()*.14,x=Math.round(92+Math.cos(a)*86*f),y=Math.round(80+Math.sin(a)*58*f);
       if(y<50&&x<90)continue;if(x<51&&y>60&&y<120)continue;if(Math.abs(x-176)<14&&Math.abs(y-98)<10)continue;if(Math.abs(x-134)<14&&Math.abs(y-74)<10)continue;if(Math.abs(x-130)<16&&y>112)continue;if(Math.abs(x-43-WM_AX)<19&&y>90)continue;
       if(wmNearWater(x,y,5))continue;if(wmLand(x,y,.92))tree(x,y);}
@@ -77,13 +77,15 @@ function wmBuild(){
     const FIR=['....l....','...lmd...','..lmmdd..','...eee...','..lmmdd..','.lmmmddd.','..eeeee..','.lmmmddd.','lmmmmdddd','..eeeee..','....t....'],
       OAK=['...lll...','.llmmmd..','.lmmmmdd.','lmmmmmddd','lmmmmdddd','.mmmddde.','..eeeee..','....t....','....t....'],
       FIRC={l:'#78c85e',m:'#2f7a3a',d:'#225f2e',e:'#1a4a26',t:'#6a4228'},OAKC={l:'#a6e070',m:'#5fb04a',d:'#3f9a44',e:'#2f7a3a',t:'#7a5434'};
-    const sprite=(art,pal,x,y)=>{R(x-3,y+1,7,1,'#4f9a44');art.forEach((row,j)=>{for(let i=0;i<9;i++){const c=pal[row[i]];if(c)R(x-4+i,y-art.length+1+j,1,1,c);}});};
+    const sprite=(art,pal,x,y)=>{R(x-3,y+1,7,1,'#4f9a44');art.forEach((row,j)=>{for(let i=0;i<9;i++){let c=pal[row[i]];
+      if(c&&win&&'lmd'.includes(row[i])&&!'lmd'.includes((art[j-1]||'')[i]||'.'))c=i<4?'#fffdf7':'#dfe6ee';   /* December: snow where the sky is above */
+      if(c)R(x-4+i,y-art.length+1+j,1,1,c);}});};
     // a mixed wood (Sisi: not only conifers): firs and leafy trees in the same calm rows, picked by a fixed pattern
     for(let row=0,y=74;y<118;y+=7,row++)for(let k=0,x=16+(row%2)*4;x<48;x+=8,k++)if(inWood(x,y)&&inWood(x,y-8)&&!(x>37&&Math.abs(y-104)<5)){
       const oak=(row*2+k*3)%5<2;sprite(oak?OAK:FIR,oak?OAKC:FIRC,x,y);}
     // little flower meadows
     [[112,76],[150,108],[96,118],[166,86],[118,40],[44,60]].forEach(([cx,cy],k)=>{for(let i=0;i<7;i++){const x=cx+Math.round((r()-.5)*10),y=cy+Math.round((r()-.5)*6);
-      if(wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});
+      if(!win&&wmLand(x,y,.94)&&!wmNearWater(x,y,3))R(x,y,1,1,['#ffd84a','#ff9ac0','#fffdf7'][(i+k)%3]);}});   /* no flowers in the snow */
     const path=(pts)=>along(pts,(x,y)=>{R(x-1,y-1,3,3,'#e8d29c');R(x-1,y+1,3,1,'#d9bd80');});
     path([[100,86],[124,90],[150,94],[174,98]]);path([[150,94],[151,108],[146,119]]);path([[66,101],[60,106],[50,104],[41,102]]);   // garden gate to the jetty, and a branch down to the arcade's square
     // the garden, like the real one: a hedge round a striped lawn, the cottage at the back, a gravel cross path with the
@@ -98,13 +100,14 @@ function wmBuild(){
     R(58,73,16,9,'#f4e6c8');R(58,74,16,1,'#dcc8a0');R(58,81,16,1,'#d8c49c');
     for(let i=0;i<6;i++)R(56+i,73-i,20-2*i,1,i%2?'#c55a3c':'#b04a30');R(61,68,10,1,'#d8704c');
     R(65,76,3,6,'#7a5434');R(65,76,3,1,'#5e3f26');R(70,75,3,3,'#9fd0f0');R(70,78,3,1,'#b04a30');R(71,66,2,3,'#7a6a5a');
+    if(win){R(61,68,10,1,'#fffdf7');R(60,69,9,1,'#fffdf7');R(69,69,3,1,'#dfe6ee');R(71,66,2,1,'#fffdf7');}   /* December: snow on the cottage roof and chimney */
     // flower beds: rows of flowers on dark soil
-    const bed=(x,y,w,s)=>{R(x,y,w,3,'#3f9a44');R(x,y+2,w,1,'#6a4a2e');for(let i=0;i<w;i++)R(x+i,y+(i%2),1,1,(i+s)%2?'#3f9a44':['#e8506c','#ffd84a','#c98aff','#ff9a4a','#fffdf7'][((i>>1)+s)%5]);};
+    const bed=(x,y,w,s)=>{R(x,y,w,3,'#3f9a44');R(x,y+2,w,1,'#6a4a2e');if(win){R(x,y,w,1,'#fffdf7');R(x+w-2,y,2,1,'#dfe6ee');return;}for(let i=0;i<w;i++)R(x+i,y+(i%2),1,1,(i+s)%2?'#3f9a44':['#e8506c','#ffd84a','#c98aff','#ff9a4a','#fffdf7'][((i>>1)+s)%5]);};
     bed(56,89,8,0);bed(56,94,8,2);bed(70,89,9,1);bed(70,94,9,3);
     // the pond with its jetty
-    ell(92,94,6,3,'#6cc3dc');ell(93,95,4,2,'#4f9bd6');R(88,94,2,1,'#3f9a44');R(97,93,1,1,'#ff9ac0');R(92,88,2,4,'#b98a5a');R(92,89,2,1,'#93673f');
+    ell(92,94,6,3,'#6cc3dc');ell(93,95,4,2,'#4f9bd6');R(88,94,2,1,'#3f9a44');if(!win)R(97,93,1,1,'#ff9ac0');R(92,88,2,4,'#b98a5a');R(92,89,2,1,'#93673f');
     // a tree in the corner and the alpaca on the lawn
-    disc(96,74,3,'#2f7a3a');disc(95,73,2,'#3f9a44');R(94,71,2,1,'#7cd05e');R(96,78,1,1,'#7a5434');
+    disc(96,74,3,'#2f7a3a');disc(95,73,2,'#3f9a44');if(win){R(94,71,3,1,'#fffdf7');R(97,71,1,1,'#dfe6ee');R(93,72,1,1,'#fffdf7');}else R(94,71,2,1,'#7cd05e');R(96,78,1,1,'#7a5434');
     R(76,75,6,2,'#f6efe2');R(77,74,4,1,'#f6efe2');R(77,74,3,2,'#e8506c');R(80,71,2,4,'#f6efe2');R(80,70,3,2,'#f6efe2');R(80,69,1,1,'#f6efe2');R(82,71,1,1,'#2a2430');
     R(76,77,1,2,'#cfc3ae');R(78,77,1,2,'#cfc3ae');R(80,77,1,2,'#cfc3ae');R(81,77,1,2,'#cfc3ae');R(76,77,6,1,'#dcd2c0');
     // the jetty and a little boat
@@ -112,7 +115,8 @@ function wmBuild(){
     // Café Ida: a little shopfront (Sisi, 6 Dec 2026): a sign saying CAFE, a striped awning, a window with flower boxes,
     // the door, a big window, a table with a cup outside on the pavement and a cup hanging from the corner
     path([[132,91],[132,80]]);
-    WM_CAFE.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=WM_CAFE_PAL[r[x]];if(c)R(116+x,60+y,1,1,c);}});
+    WM_CAFE.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=WM_CAFE_PAL[win&&r[x]==='m'?'l':r[x]];   /* December: green window boxes, no flowers */if(c)R(116+x,60+y,1,1,c);}});
+    if(win){R(121,59,27,1,'#fffdf7');R(142,59,6,1,'#dfe6ee');R(123,58,7,1,'#fffdf7');R(135,58,4,1,'#fffdf7');}   /* snow on the café's flat roof, in uneven mounds */
     // (the cinema's building site is off the map for now: Sisi, 7 Dec 2026)
     // the arcade: a dark little hall on a paved square, a sign on the roof, two lamps (its lights are drawn in wmFrame)
     X.save();X.translate(WM_AX,WM_AY);
@@ -121,6 +125,7 @@ function wmBuild(){
     R(36,95,13,7,'#1a1530');R(37,96,11,5,'#241238');R(38,102,1,1,'#3a2f38');R(46,102,1,1,'#3a2f38');
     R(33,108,4,3,'#120f24');R(49,108,4,3,'#120f24');R(40,109,6,7,'#120f24');
     R(29,112,1,5,'#3a2f38');R(56,112,1,5,'#3a2f38');
+    if(win){R(30,101,6,1,'#fffdf7');R(49,101,5,1,'#fffdf7');R(54,101,2,1,'#dfe6ee');}   /* snow on the arcade's roof either side of the sign */
     X.restore();
     // a compass in the sea
     const cx=226,cy=136;R(cx,cy-6,1,13,'#fffdf7');R(cx-6,cy,13,1,'#fffdf7');R(cx-1,cy-1,3,3,'#e8506c');R(cx,cy-8,1,1,'#fffdf7');
@@ -136,7 +141,7 @@ const WM_ARC=[['.#.','#.#','###','#.#','#.#'],['##.','#.#','##.','#.#','#.#'],['
 const WM_BULBS=(()=>{const b=[];for(let x=36;x<=48;x++)b.push([x,95]);for(let y=96;y<=101;y++)b.push([48,y]);for(let x=47;x>=36;x--)b.push([x,101]);for(let y=100;y>=96;y--)b.push([36,y]);return b;})();
 const WM_FLIES=[[44,80],[108,72],[96,110],[150,82],[162,104],[118,80],[40,64],[30,96],[146,64],[84,62]];
 function wmFrame(){
-  if(!wmBase)wmBase=wmBuild();
+  if(!wmBase||wmBaseWin!==winterOn())wmBase=wmBuild();
   const t=(performance.now()-wmT0)/1000,keep=X;X=wmX;
   let n=0;try{n=skyState().night;}catch(e){}
   try{
@@ -157,6 +162,7 @@ function wmFrame(){
     for(const x of [190,227]){R(x,60,2,8,'#6b4430');disc(x+1,60,4,'#1f5a2e');disc(x,58,3,'#4f9e43');}
     R(195,50,30,21,'#10241a');R(196,51,28,19,'#1f5a2e');
     R(193,49,34,2,'#10241a');R(196,47,28,2,'#1f5a2e');R(201,45,18,2,'#10241a');
+    if(winterOn()){R(201,44,18,1,'#fffdf7');R(214,44,5,1,'#dfe6ee');R(196,46,5,1,'#fffdf7');R(219,46,5,1,'#dfe6ee');R(193,48,3,1,'#fffdf7');R(224,48,3,1,'#dfe6ee');for(const x of [190,227])R(x-1,55,3,1,'#fffdf7');}   /* December: snow on the kiosk's roof tiers and its two trees */
     R(197,57,26,10,'#2a2430');R(196,66,28,1,'#f6ead2');
     R(202,48,16,10,'#10241a');R(205,46,10,1,'#2a2430');R(204,47,12,2,'#f2a03a');R(203,49,14,2,'#f2d16b');
     R(202,51,16,1,'#4f9e43');R(203,52,14,2,'#6b4430');R(204,54,12,2,'#f2a03a');
@@ -186,14 +192,14 @@ function wmFrame(){
     WM_ARC.forEach((g,li)=>{if(Math.floor(t*4)%29===li*9+4)return;g.forEach((row,y)=>{for(let x=0;x<3;x++)if(row[x]==='#')R(37+li*4+x,96+y,1,1,'#ff4fa8');});});
     R(31,103,24,1,'#ff4fa8');R(39,108,8,1,'#ff4fa8');R(41,110,4,1,'#4fd8ff');
     const cw=['#4fd8ff','#9b6bff','#ff4fa8','#ffd84a'];R(33,108,4,3,cw[(k>>3)%4]);R(49,108,4,3,cw[((k>>3)+2)%4]);X.restore();
-    R(29,111,1,1,'#ffd84a');R(56,111,1,1,'#ffd84a');
+    R(29+WM_AX,111+WM_AY,1,1,'#ffd84a');R(56+WM_AX,111+WM_AY,1,1,'#ffd84a');   /* the arcade's two lamps (they stayed at its old spot as stray yellow specks until 19 Dec 2026) */
     if(blink&&!ISLE_OFF){R(217,42,2,1,'#ffe08a');R(221,42,4,1,'#fff3b0');R(211,42,4,1,'#fff3b0');}
     if(n>.02){X.globalAlpha=n;R(70,75,3,3,'#ffd27a');R(189,93+b,1,1,'#ffd84a');X.globalAlpha=1;
       wmGlow(71,76,5,'#ffb347',.3*n);wmGlow(42+WM_AX,98+WM_AY,10,'#ff4fa8',.28*n);wmGlow(43+WM_AX,111+WM_AY,6,'#4fd8ff',.22*n);wmGlow(29+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);wmGlow(56+WM_AX,111+WM_AY,4,'#ffd84a',.3*n);
       if(!ISLE_OFF)wmGlow(218,42,blink?9:6,'#fff3b0',.32*n);
       X.globalAlpha=n;R(125,72,3,2,'#ffd27a');R(131,72,3,3,'#ffd27a');R(137,72,7,2,'#ffd27a');X.globalAlpha=1;wmGlow(134,73,9,'#ffb347',.26*n);   // Café Ida lit upwmGlow(189,93+b,3,'#ffd84a',.3*n);
       // fireflies over the meadows
-      WM_FLIES.forEach(([fx,fy],i)=>{if(Math.sin(t*1.3+i*2.1)<.2)return;const x=Math.round(fx+Math.sin(t*.5+i)*3),y=Math.round(fy+Math.cos(t*.4+i*1.7)*2);X.globalAlpha=n;R(x,y,1,1,'#eaff8a');X.globalAlpha=1;});}
+      if(!winterOn())WM_FLIES.forEach(([fx,fy],i)=>{if(Math.sin(t*1.3+i*2.1)<.2)return;const x=Math.round(fx+Math.sin(t*.5+i)*3),y=Math.round(fy+Math.cos(t*.4+i*1.7)*2);X.globalAlpha=n;R(x,y,1,1,'#eaff8a');X.globalAlpha=1;});}
   }finally{X=keep;}
 }
 function wmLayout(){

@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 19 Dec 2026, 13:13: Die Karte im Dezember (tägliche Session)
+- Weltkarte (Map-Knopf) im Dezember: Schnee weiter die Berge hinunter, Schnee auf den Tannenstufen und Baumkronen im Wald, auf den Büschen an der Küste und dem Baum im Garten, auf dem Dach der Hütte und dem Schornstein, auf dem Flachdach des Cafés (unregelmäßige Haufen), auf dem Arcade-Dach links und rechts vom Schild, auf den Dachstufen des Burger-Kiosks und seinen zwei Bäumen. Keine Blüten in den Wiesen, den Gartenbeeten (dort Schnee obendrauf), dem Teich und den Café-Blumenkästen (nur Grün); nachts im Dezember keine Glühwürmchen. Rasen bleibt grün wie im Garten, Wasser offen (wie im Spiel bei unbekanntem Wetter). Rest des Jahres pixelgleich (Desktop-Shot vorher/nachher identisch; die Zufallsfolge läuft weiter).
+- Bug mitbehoben: die zwei gelben Lampen der Arcade standen seit dem Umzug der Arcade (7 Dez) noch an der alten Stelle, als einzelne gelbe Pixel im Wald und am Garten. Jetzt auf den Laternenpfählen.
+- Zweiter Bug (voller Lauf, auch auf main rot): ein Tipp auf die kleine Kiko ging an Arn, der hinter ihr steht (`caveFigAt` nahm den ersten in der Liste). Jetzt gewinnt, wer vorne steht. "cave" wieder grün.
+- Journey "map winter" (D/P): liest das Kartenbild direkt (Berg, Café-Dach, Tannen, Blumenkasten), Sommer und Dezember. `shots.py` hat die Ansicht `worldmap-night`. --quick ALL PASS; voller Lauf vorher 139 von 141 (nur "D/P cave", jetzt behoben; seesaw two und garden level erst im zweiten Versuch, bekannt).
+- Signale: keine neuen Spieler-Schritte (19 Tage), keine Stimmen; Orte 18 Dez: Garten 7, Café 2, Arcade 2; 19 Dez bis Mittag: Garten 4, Café 1, Besuch 1 (nur Handy). Sentry: keine Fehler (7 Tage).
+- Annahme: Karte = Nebenansicht, keine Ortsänderung; Sisi arbeitet heute an den Motto-Gärten und der Farm, deshalb nichts davon angefasst.
+
 ## 19 Dec 2026: Wäscheleine wegräumen und zurückstellen (live)
 - Sisi: "Wanna be able to put back clothing line in my game". Die Wäscheleine (beide Leinen + Korb) kann jetzt beim Ziehen in die Store-Box; dann ist sie weg (`off.line` im Coins-Row, öffentlich, Besucher sehen dasselbe), die To-dos bleiben gespeichert. Unter "+ Add" -> Stored (und in der Move-Leiste) steht sie mit eigenem Sticker (`lineSticker`, Pfosten, Leine, Shirt, Socke); ein Tipp stellt sie an ihren üblichen Platz zurück (`bg.line` gelöscht).
 - Journey "fixed drag" prüft Wegräumen und Zurückstellen. --quick ALL PASS.

@@ -367,7 +367,7 @@ Names in older entries below are history.
 - Own palette: done 10 Dec as Garden 72 (Sisi: "ja"), see docs/LOOK.md. Next, place by place: redraw what still
   breaks the six rules (grey or black shadows, flat next to shaded). Impact 2, effort 2 per place, decided.
 - Winter part 2: fur coat and bobble hat sold in December only (30 coins), owners keep them. Impact 2, effort 1 (shop) or 2 (stall), needs Sisi (where).
-- Winter on the map (the forest itself has snow since 9 Dec): snow on the map's firs and roofs in December. Impact 1, effort 1, no.
+- Winter on the map: shipped 19 Dec (snow on mountains, firs, crowns, roofs; no flowers).
 - Frozen pond in December: the pool is frozen since 12 Dec (walk and glide); the fishing pond is Sisi's design (needs Sisi). Impact 2, effort 2.
 - Desktop garden: at the start the view follows the avatar and the title "<name>'s Garden" is cut off at the top. Impact 2, effort 1, no.
 - Café Moss: the "Café Moss" banner covers Ida for the first seconds; idle lines from Ida without AI when you walk in (also while the function isn't deployed). Impact 2, effort 1, no.
@@ -387,8 +387,34 @@ Names in older entries below are history.
   under the map scroll is tiny on desktop; bubble-blaster bubbles vanish on the white shop card; the Ideas panel has pink
   corner squares the other panels don't; the in-game garden title (Pixelify) is not on the whole-pixel grid. Impact 1-2,
   effort 1 each, one per session.
+- World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
+  pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (19. Dez, Session 13:13)
+- **Players' signals:** new players' steps: **none** (`days` empty, 19 days). Votes none, ideas none. Places (web, only
+  phones): 18 Dec garden 7, café 2, arcade 2; 19 Dec by noon garden 4, café 1, visit 1. Biggest drop: still before the
+  game starts (sign-in card; the live `play` has the old step list). Sentry: no errors in 7 days.
+- **Shipped:** the world map in December: snow further down the mountains, on the firs and tree crowns, the bushes along
+  the coast, the cottage roof, the café's flat roof, the arcade's roof and the burger kiosk; no flowers in the meadows,
+  the garden beds (snow on top), the pond and the café's window boxes; no fireflies on December nights. Grass stays green
+  like the garden, water stays open. The rest of the year unchanged.
+- **Bug fixed on the way:** the arcade's two yellow lamps had stayed at its old spot since it moved (7 Dec) and showed as
+  stray yellow specks in the forest and by the garden; now on their lamp posts.
+- **Fixed from the full run:** in the forest a tap on little Kiko went to Arn standing behind her; now whoever stands in
+  front answers (failed on main too).
+- **Found while playing:** garden, cottage, kitchen, arcade, treehouse, forest, café, terrace, map, wardrobe load without
+  errors. The first round's far tip still points its arrow left of the farm path (backlog). The map's lake, pond and
+  fountain stay open in December even when the garden's are frozen (backlog, small).
+- **Tests:** new journey "map winter" (D/P, reads the map canvas directly); `--quick` ALL PASS; full run 139 of 141
+  before the cave fix (only "D/P cave", fixed; seesaw two and garden level passed on the second try, known).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload once your garden-style rounds settle (the map snow rides along); portal journeys pass.
+- **Question for Sisi (one):** no new player has been counted for 19 days, so we can't see where newcomers stop.
+  (a) I add three anonymous steps on the sign-in page (card seen, code asked for, signed in; no id, same `play`
+  function) and you paste the new `play` into the dashboard once; (b) you only redeploy `play` from the repo now (the
+  sow/harvest/deliver steps), sign-in steps later; (c) leave it for now.
 
 ### Heute (18. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty, 18 days). Votes none, ideas none. Places (web, only

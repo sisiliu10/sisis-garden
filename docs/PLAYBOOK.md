@@ -48,8 +48,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   time: specks, something hidden behind the UI, props touching, season clashes, stubs at the edges.
 - Show her every width up front: phone 390x844 plus desktop 1280x800, 1460x890 and 1920x1080. A layout that works at one
   width often cuts a prop at another.
-- Screenshots need the real fonts: route fonts.googleapis.com and fonts.gstatic.com to `fonts/` (as `test/shots.py`
-  does), or the text renders in a fallback font and Vera judges the wrong thing.
 - One rule per round: fix exactly what she named and nothing else, so the next round doesn't open new questions.
 - A wrapping bubble or chip is as wide as its max-width, not its text (11 Dec: "lopsided"). Break lines yourself with
   `\n` (`.bub` keeps them) so the box hugs the longest line. When something new shows next to an existing marker (coin,
@@ -61,6 +59,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
   different lengths with a few irregular gaps (12 Dec; 18 Dec again: evergreen bumps every 4 px with white tips read as a
   zigzag, mounds of random width 4-7 with snow on their tops read as greenery). Draw from the box's own `rng(seed)`.
+- When a thing moves by an offset constant (the map's arcade by `WM_AX`, 7 Dec), grep every coordinate of its old
+  spot, also outside its `translate` block: its two lamps stayed behind as yellow specks for 12 days (found 19 Dec in a
+  3x crop of the night map). Crop each place at day and night.
 - A seasonal variant of something above people's heads (parasol, awning) keeps its height: a furled parasol came down over
   the face of whoever stood at the table (18 Dec). Snow on top keeps the silhouette and says winter.
 
@@ -92,7 +93,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
 - Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
   and a revert by 13:05). Before picking, read today's commits; pick work in files she isn't touching today (a side
-  place's December fix is a safe pick), and leave "next" items she agreed in her session to her.
+  place's or the map's December fix is a safe pick; 19 Dec she shipped five garden styles by 08:10), and leave "next" items she agreed in her session to her.
 - Players' signals first: every session `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read
   `days` (steps), `votes`, `places`. Its `steps` list is what is deployed (still without sow/harvest/deliver on 17 Dec).
   An empty `days` while `places` fill means nobody new got past the sign-in card (the counter works, checked 14 Dec):
@@ -133,6 +134,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - The cloud box has 2 CPUs: run `shots.py` and the suite one after the other, never together.
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
   that shows up there twice is flaky and needs a cause.
+- Overlapping tap boxes (people standing close): the one drawn in front (largest y) must win; `find()` over a list picks
+  whoever comes first (19 Dec: Kiko's tap went to Arn). A debug line `window.__x=[...]` in the handler finds such a miss in minutes.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
 - `python3 test/gate_shots.py <dir> [url]`: the signed-out sign-in page at four widths.
 - A `toDataURL` copy has `HD` x `HD` image pixels per game pixel: scale it down (NEAREST) for a 1:1 still.
@@ -154,6 +157,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
 - A view through a window: snow `#cfd6da` (white reads as frame), sprites clear of the crossbars, check `cottage-night` too.
+- A small canvas drawn 1:1 (the world map's `wmCv`, 240 x 150): a journey reads its pixels with `getImageData` (one map
+  pixel = one canvas pixel), no screenshot, no scale guessing; class colours by brightness, `build.py` moves hex values.
 - Canvas stickers in room pixels (Serve over the machine) slide under the DOM buttons at the camera's limits: shots only
   catch it at one spot. Read both at the camera's extremes (top, bottom) on 390x844 and 390x664 with
   `python3 test/probe.py "<setup>" "<read>"` (game scope, ~10 s a size): sticker box vs `.hud.r .btn` rects (16 Dec).

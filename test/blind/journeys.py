@@ -3509,3 +3509,31 @@ def cafe_winter(pw, chk, device):
 
 
 JOURNEYS += [("D cafe winter", cafe_winter, DESKTOP), ("P cafe winter", cafe_winter, PHONE)]
+
+
+def map_winter(pw, chk, device):
+    """The world map in December (19 Dec 2026): snow on the mountains, the café's roof, the firs; no flowers in the café's
+    window boxes. The rest of the year as before. Read straight from the map's canvas (one canvas pixel = one map pixel)."""
+    res = {}
+    for season in ("none", "winter"):
+        c = Ctx(pw, device, season=season); pg = c.pg
+        try:
+            c.enter(); pg.wait_for_timeout(600); c.menu()
+            ok = wait_seen(pg, pg.locator("#wmM.show #wmCv"), 5000); pg.wait_for_timeout(400)
+            if season == "none": chk("the Map button opens the drawn world map", ok)
+            res[season] = pg.evaluate("""()=>{const x=document.getElementById('wmCv').getContext('2d');
+              const p=(a,b)=>Array.from(x.getImageData(a,b,1,1).data).slice(0,3);
+              const snow=q=>q[0]>215&&q[1]>215&&q[2]>215;
+              /* mountain side below the summer snow line, the café's roof, a fir's top tier, the café's window box */
+              return {mtn:snow(p(57,30)),roof:snow(p(130,59)),fir:(()=>{const d=x.getImageData(10,66,40,52).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>215&&d[i+1]>215&&d[i+2]>215)n++;return n;})(),box:p(125,74)};}""")
+        finally:
+            c.close()
+    s, w = res["none"], res["winter"]
+    purple = lambda q: q[2] > q[0] + 30 and q[2] > q[1] + 60
+    chk("the rest of the year: grey rock below the peaks, no snow on the café, purple flowers in its window box",
+        not s["mtn"] and not s["roof"] and purple(s["box"]) and s["fir"] < 5, str(s))
+    chk("in December: snow further down the mountains and on the café's roof", w["mtn"] and w["roof"], str(w))
+    chk("in December: snow on the firs of the forest, the window box is only green", w["fir"] > 40 and not purple(w["box"]), str(w))
+
+
+JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
