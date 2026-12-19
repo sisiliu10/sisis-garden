@@ -136,6 +136,7 @@ function earnCoins(n,x,y,why){
   else for(let i=0;i<Math.min(6,n);i++)spawn({kind:'coin',x:x+(Math.random()*14-7),y:y-Math.random()*4,vy:-22-Math.random()*14,vx:(Math.random()-.5)*16,life:.8+i*.05});
 }
 coinBtn.onclick=()=>openShop();
+{const shopB=document.getElementById('bShop');if(shopB)shopB.onclick=()=>openShop();}
 
 /* ---------- coins in the grass ---------- */
 let gcoins=[], gcoinNext=performance.now()+8000;

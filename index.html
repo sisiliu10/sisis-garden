@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1281],["03-kitchen.js",1987],["03-arcroom.js",2177],["03-treehouse.js",2581],["03-forest.js",2721],["03-cafe.js",3451],["03-cafe-art.js",4923],["03-cafe-yard.js",5424],["03-focus.js",5711],["04-quiz.js",5981],["04-games.js",6630],["04-party.js",6831],["04-hang.js",6955],["04-slf.js",7065],["04-draw.js",7166],["05-live.js",7369],["06-ui.js",7474],["07-world.js",7743],["07-worldmap.js",8122],["07-thought.js",8353],["07-thought2.js",8872],["07-voyage.js",9221],["07-group.js",9267],["08-garden.js",9442],["08-friendbook.js",10096],["08-ideas.js",10373],["09-cuelume.js",10462],["09-sound.js",12514],["10-play.js",12800],["10-fish.js",13390],["10-dogsheet.js",13806],["10-shiba.js",13808],["10-coins.js",13867],["10-paths.js",14786],["10-potion.js",14881],["10-car.js",15153],["10-toys.js",15293],["10-zoo.js",15472],["10-whimsy.js",15898],["10-veg.js",16247],["10-gift.js",17321],["10-hearts.js",17383],["10-letter.js",17449],["10-travel.js",17644],["10-flora.js",17791],["10-lawn.js",17943],["10-alpaca.js",18091],["03-barn.js",18468],["10-folk.js",18682],["10-town.js",18723],["10-serve.js",18833],["10-burger.js",19118],["10-house.js",20614],["10-style.js",20936],["10-cave.js",21931],["10-arcade.js",22129],["10-crush.js",22350],["10-twofold.js",22554],["10-claw.js",22870],["10-booth.js",23055],["10-coop.js",23202],["10-egg.js",23643],["10-hive.js",23755],["11-sfx.js",23937],["12-compost-chat.js",24226],["12-safety.js",24388],["12-pinboard.js",24482],["12-records.js",24561],["12-polish.js",24605],["12-likes.js",24820],["12-levels.js",24943],["12-juice.js",25067],["12-portal.js",25270],["12-first.js",25359],["13-loop.js",25478]],"gl":3,"b":28793};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1281],["03-kitchen.js",1987],["03-arcroom.js",2177],["03-treehouse.js",2581],["03-forest.js",2721],["03-cafe.js",3451],["03-cafe-art.js",4923],["03-cafe-yard.js",5424],["03-focus.js",5711],["04-quiz.js",5981],["04-games.js",6630],["04-party.js",6831],["04-hang.js",6955],["04-slf.js",7065],["04-draw.js",7166],["05-live.js",7369],["06-ui.js",7474],["07-world.js",7743],["07-worldmap.js",8122],["07-thought.js",8353],["07-thought2.js",8872],["07-voyage.js",9221],["07-group.js",9267],["08-garden.js",9442],["08-friendbook.js",10096],["08-ideas.js",10373],["09-cuelume.js",10462],["09-sound.js",12514],["10-play.js",12800],["10-fish.js",13390],["10-dogsheet.js",13806],["10-shiba.js",13808],["10-coins.js",13867],["10-paths.js",14787],["10-potion.js",14882],["10-car.js",15154],["10-toys.js",15294],["10-zoo.js",15473],["10-whimsy.js",15899],["10-veg.js",16248],["10-gift.js",17322],["10-hearts.js",17384],["10-letter.js",17450],["10-travel.js",17645],["10-flora.js",17792],["10-lawn.js",17944],["10-alpaca.js",18092],["03-barn.js",18469],["10-folk.js",18683],["10-town.js",18724],["10-serve.js",18834],["10-burger.js",19119],["10-house.js",20615],["10-style.js",20937],["10-cave.js",21932],["10-arcade.js",22130],["10-crush.js",22351],["10-twofold.js",22555],["10-claw.js",22871],["10-booth.js",23056],["10-coop.js",23203],["10-egg.js",23644],["10-hive.js",23756],["11-sfx.js",23938],["12-compost-chat.js",24227],["12-safety.js",24389],["12-pinboard.js",24483],["12-records.js",24562],["12-polish.js",24606],["12-likes.js",24827],["12-levels.js",24950],["12-juice.js",25074],["12-portal.js",25277],["12-first.js",25366],["13-loop.js",25485]],"gl":3,"b":28810};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797698959',
+      release: 'garden@1797703844',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797698959'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797703844'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2403,6 +2403,16 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 .vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
 .vegl.styles .gshouse .vgwin canvas{width:128px!important;height:96px!important;max-width:none}
 #title.academy,#title.academy .sub{color:#f6ead2;text-shadow:0 calc(2px*var(--s)) 0 #a06c48}
+/* the same corners on phone and computer (Sisi, 19 Dec 2026): the level star alone top left, then along the bottom
+   the chat bubble, online, coins and the shop sticker, the map bottom right. On a computer this row used to sit top left. */
+@media (min-width:561px){
+  .hud.l{top:auto;bottom:12px;left:60px;align-items:center}
+}
+/* between phone and big screen the open chat bar would run into that row: there the chat is only the bubble until tapped, like on a phone */
+@media (min-width:561px) and (max-width:1100px){
+  body:not(.chatOn) .chatbar{display:none}
+  body.chatOn .hud.l{bottom:62px;left:12px}
+}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2416,7 +2426,7 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 <canvas id="c"></canvas>
 <div id="world"><div class="title" id="title"><div class="t1" id="tName">Sisi's</div><div class="t2">Garden</div><div class="sub" id="tSub"></div></div></div>
 
-<div class="hud l"><div class="chip" id="mood" hidden><span class="h">♥</span> <span id="moodTxt"></span></div><button class="btn dark" id="bHome" aria-label="Home" title="Home" hidden>← Home</button><button type="button" id="live" class="live" aria-label="Who is here">···</button><button type="button" id="coins" class="coinp" aria-label="Coins and shop"><i class="ci"></i><span id="coinN">0</span></button><button type="button" id="ripe" class="coinp ripep" aria-label="Ripe vegetables" hidden><span id="ripeI"></span><span id="ripeN"></span></button><div class="potc" id="potC" role="timer" hidden><canvas id="potCI" width="7" height="10"></canvas><span id="potCT"></span></div></div>
+<div class="hud l"><div class="chip" id="mood" hidden><span class="h">♥</span> <span id="moodTxt"></span></div><button class="btn dark" id="bHome" aria-label="Home" title="Home" hidden>← Home</button><button type="button" id="live" class="live" aria-label="Who is here">···</button><button type="button" id="coins" class="coinp" aria-label="Coins and shop"><i class="ci"></i><span id="coinN">0</span></button><button type="button" class="btn ico" id="bShop" aria-label="Shop" title="Shop"></button><button type="button" id="ripe" class="coinp ripep" aria-label="Ripe vegetables" hidden><span id="ripeI"></span><span id="ripeN"></span></button><div class="potc" id="potC" role="timer" hidden><canvas id="potCI" width="7" height="10"></canvas><span id="potCT"></span></div></div>
 <div class="coinpop" id="coinPop" aria-hidden="true"></div>
 <div class="hud r"><span class="frw"><button class="btn ico" id="bGardens" aria-label="Friends" title="Friends"><svg viewBox="0 0 13 11" width="26" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" opacity=".55"/><rect x="9" y="0" width="1" height="1" opacity=".55"/><rect x="10" y="0" width="1" height="1" opacity=".55"/><rect x="7" y="1" width="1" height="1" opacity=".55"/><rect x="8" y="1" width="1" height="1" opacity=".55"/><rect x="9" y="1" width="1" height="1" opacity=".55"/><rect x="10" y="1" width="1" height="1" opacity=".55"/><rect x="11" y="1" width="1" height="1" opacity=".55"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1" opacity=".55"/><rect x="8" y="2" width="1" height="1" opacity=".55"/><rect x="9" y="2" width="1" height="1" opacity=".55"/><rect x="10" y="2" width="1" height="1" opacity=".55"/><rect x="11" y="2" width="1" height="1" opacity=".55"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1" opacity=".55"/><rect x="9" y="3" width="1" height="1" opacity=".55"/><rect x="10" y="3" width="1" height="1" opacity=".55"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1" opacity=".55"/><rect x="9" y="5" width="1" height="1" opacity=".55"/><rect x="10" y="5" width="1" height="1" opacity=".55"/><rect x="11" y="5" width="1" height="1" opacity=".55"/><rect x="12" y="5" width="1" height="1" opacity=".55"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1" opacity=".55"/><rect x="8" y="6" width="1" height="1" opacity=".55"/><rect x="9" y="6" width="1" height="1" opacity=".55"/><rect x="10" y="6" width="1" height="1" opacity=".55"/><rect x="11" y="6" width="1" height="1" opacity=".55"/><rect x="12" y="6" width="1" height="1" opacity=".55"/><rect x="6" y="7" width="1" height="1" opacity=".55"/><rect x="7" y="7" width="1" height="1" opacity=".55"/><rect x="8" y="7" width="1" height="1" opacity=".55"/><rect x="9" y="7" width="1" height="1" opacity=".55"/><rect x="10" y="7" width="1" height="1" opacity=".55"/><rect x="11" y="7" width="1" height="1" opacity=".55"/><rect x="12" y="7" width="1" height="1" opacity=".55"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1" opacity=".55"/><rect x="10" y="8" width="1" height="1" opacity=".55"/><rect x="11" y="8" width="1" height="1" opacity=".55"/><rect x="12" y="8" width="1" height="1" opacity=".55"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1" opacity=".55"/><rect x="11" y="9" width="1" height="1" opacity=".55"/><rect x="12" y="9" width="1" height="1" opacity=".55"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1" opacity=".55"/><rect x="11" y="10" width="1" height="1" opacity=".55"/><rect x="12" y="10" width="1" height="1" opacity=".55"/></svg></button><button class="btn ico" id="bAdd" aria-label="Add" title="Add a project or skill">+</button></span><button class="btn" id="bJump" hidden>Skills ↓</button><button class="btn" id="bMusic" type="button">♪</button><button class="btn" id="bHelp" aria-label="Help" title="Help">?</button></div>
 <div class="banner" id="banner" hidden></div>
@@ -16750,6 +16760,7 @@ function earnCoins(n,x,y,why){
   else for(let i=0;i<Math.min(6,n);i++)spawn({kind:'coin',x:x+(Math.random()*14-7),y:y-Math.random()*4,vy:-22-Math.random()*14,vx:(Math.random()-.5)*16,life:.8+i*.05});
 }
 coinBtn.onclick=()=>openShop();
+{const shopB=document.getElementById('bShop');if(shopB)shopB.onclick=()=>openShop();}
 
 /* ---------- coins in the grass ---------- */
 let gcoins=[], gcoinNext=performance.now()+8000;
@@ -27471,6 +27482,12 @@ const HUD_ART={
   chatBtn:P=>{   // a speech bubble with three dots
     P(1,2,14,9,'#c9a6e8');P(2,1,12,1,'#c9a6e8');P(2,11,12,1,'#c9a6e8');P(3,12,3,2,'#c9a6e8');P(3,14,1,1,'#c9a6e8');
     P(2,2,10,1,'#9fc4ef');P(4,6,2,2,'#fffdf7');P(7,6,2,2,'#fffdf7');P(10,6,2,2,'#fffdf7');P(13,4,1,6,'#8fa0d6');},
+  bShop:P=>{   /* a little market stall: striped awning, two posts, a counter with an apple and a coin (Sisi, 19 Dec 2026: the shop was only behind the coin number) */
+    for(let i=0;i<7;i++)P(1+2*i,1,2,4,i%2?'#fffdf7':'#cf7652');P(1,1,14,1,'#d9483b');
+    for(let i=0;i<7;i++)P(1+2*i,5,2,1,i%2?'#d9c4a3':'#d9483b');
+    P(2,6,12,4,'#f6ead2');P(3,6,10,1,'#d9c4a3');P(2,6,1,4,'#8a5a36');P(13,6,1,4,'#8a5a36');
+    P(4,8,2,2,'#e8506c');P(4,8,1,1,'#f4a7b9');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#ffd23f');P(10,9,1,1,'#f2a03a');
+    P(1,10,14,1,'#c99b5c');P(1,11,14,4,'#a06c48');P(2,12,3,1,'#8a5a36');P(9,13,4,1,'#8a5a36');},
   bHelp:P=>{   // a little wooden sign with a question mark
     P(0,1,14,8,'#a06c48');P(0,1,14,1,'#c99b5c');P(2,7,3,1,'#8a5a36');P(9,3,3,1,'#8a5a36');P(6,9,2,5,'#6e4632');P(4,14,6,1,'#7dc46c');
     const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
@@ -28788,7 +28805,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797698959"></script>
+<script src="config.js?v=1797703844"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -28962,7 +28979,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '19.12. 17:49';
+  const BUILD = '19.12. 19:10';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29982,7 +29999,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 17:49';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 19:10';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

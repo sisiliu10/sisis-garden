@@ -238,8 +238,9 @@ login: Supabase. Email: Resend.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
 - HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
-  tests find them by aria-label); bottom row: Home a little house, chat a speech bubble, online and coins outlined text
-  without boxes; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
+  tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
+  speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
+  (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
   row of buttons, the online chip a round dot and the number, the map at 2 px per map pixel. In the forest the bag sits
   after the coins; Add and the ripe chip are hidden there.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and

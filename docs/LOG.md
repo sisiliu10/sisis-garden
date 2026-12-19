@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 19 Dec 2026, 19:15: Gleiche Ecken auf Handy und Computer, Laden-Sticker
+- Sisi ("yes" auf den UX-Vorschlag): Online, Münzen und ein neuer Laden-Sticker (Marktstand, `bShop` in `HUD_ART`,
+  öffnet den Katalog) sitzen jetzt überall unten links nach der Sprechblase; der Stern bleibt oben links, die Karte
+  unten rechts. Bis 1100 px Breite ist der Chat nur die Sprechblase bis zum Antippen (sonst läuft die Leiste in die Reihe).
+- Geprüft ohne Überlappung bei 320, 390, 600, 768, 900, 1024, 1460 (mit Home, Reif-Chip, 5-stelligen Münzen). --quick grün.
+
 ## 19 Dec 2026, 17:50: Blaues Banner auf der Login-Seite größer
 - Sisi: "the font in blue is too small". Ursache: `countFit()` maß die Zeilenbox statt des Texts, nichts passte je, die
   Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
