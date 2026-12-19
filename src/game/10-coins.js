@@ -856,7 +856,19 @@ const VB_HOLD=380;
 function cleanVb(o){const r={};if(!o||typeof o!=='object')return r;for(let k=0;k<6;k++){const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-300,300)),Math.round(clamp(+p[1],-500,500))];}return r;}
 let vbBase=null,vbDrag=null,vbOver=null;   /* vbDrag: {pid,k,cx,cy,lx,ly,o0,dx,dy,on,land,lk,tm} */
 let vbAuto={key:'',k:-1,o:[0,0]};   /* the next lot steps aside when a moved bed stands on its spot */
-const vbOff=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+const vbRawOffset=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+// Snap only slight offsets in this theme. Keep intentional moves and stored positions intact.
+function vbOff(k){
+  const p=vbRawOffset(k);
+  if(!vbBase||vbDrag?.on||vbOver||gsty().id!=='gsgoth'||Math.max(Math.abs(p[0]),Math.abs(p[1]))>8||(!p[0]&&!p[1]))return p;
+  const [x,y]=vbBase[k];
+  for(let i=0;i<Math.min(vgBeds()+1,vbBase.length);i++){
+    if(i===k)continue;
+    const [dx,dy]=vbRawOffset(i);
+    if(Math.abs(x-vbBase[i][0]-dx)<VBW+4&&Math.abs(y-vbBase[i][1]-dy)<VBH+4)return p;
+  }
+  return [0,0];
+}
 function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},key=nb+JSON.stringify(vb);if(vbAuto.key===key)return;
   vbAuto={key,k:-1,o:[0,0]};if(vb[nb])return;const P=VBEDS[nb];
   let hit=false;for(let o=0;o<nb;o++){const q=VBEDS[o];if(P.x0<q.x1+4&&P.x1>q.x0-4&&P.y0<q.y1+4&&P.y1>q.y0-4)hit=true;}
