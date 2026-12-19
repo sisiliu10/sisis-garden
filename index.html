@@ -2394,13 +2394,7 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 .vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
 .vgmapc{image-rendering:pixelated;display:block}
 
-/* garden style card: mixing rows (part word, then one small picture per style you own) */
-.vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
-.vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.vegl.styles .gsrw{flex:0 0 100%;font-size:16px;font-weight:600;text-align:center;color:#2a2430;line-height:20px}
-.vegl.styles .gsmini{padding:2px;border:2px solid transparent;background:none;cursor:pointer;line-height:0}
-.vegl.styles .gsmini.here{border-color:#2a2430}
-.vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
+
 .vegl.styles .gshouse .vgwin canvas{width:128px!important;height:96px!important;max-width:none}
 </style>
 <script>
@@ -23193,7 +23187,7 @@ const HOUSES=[
 ];
 const HUPS=[{id:'porch',n:'Bench',p:400,wood:10}];
 HOUSES.concat(HUPS).forEach(h=>{if(h.id)SHOP.push({id:h.id,n:h.n,p:h.p,g:'House'});});
-const houseKind=()=>{const s=hereW().hs||'';return HOUSES.some(h=>h.id===s)&&(s===''||hereOwns(s))?s:'';};
+const houseKind=()=>{if(gsty().house)return '';const s=hereW().hs||'';return HOUSES.some(h=>h.id===s)&&(s===''||hereOwns(s))?s:'';};
 const hsWinter=()=>{const m=new Date().getMonth();return m===11||m<=1;};
 const hsWood=()=>(vgMine().b.wood||0);
 
@@ -23356,7 +23350,7 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
   vgM.querySelector('.vegp').classList.remove('wide');vgM.querySelector('#vegT').textContent='Your house';
   box.textContent='';box.className='vegl packets pantry houses';box.style.setProperty('--n',2);box.style.setProperty('--nw',2);
   const live=houseKind();
-  HOUSES.concat(HUPS).forEach(h=>{const up=HUPS.includes(h),mine=!h.id||owns(h.id),here=!up&&live===h.id,
+  (gsty().house?HUPS:HOUSES.concat(HUPS)).forEach(h=>{const up=HUPS.includes(h),mine=!h.id||owns(h.id),here=!up&&live===h.id,
       locked=!mine&&(h.win&&!hsWinter()||h.id==='tea'&&!owns('porch')),poor=!mine&&(w.n<h.p||wood<(h.wood||0));
     const b=document.createElement('button');b.type='button';b.className='vegs'+(here?' here':'');b.dataset.k=h.id||'cottage';
     const win=document.createElement('span');win.className='vgwin';win.append(houseCanvas(h.id));
@@ -23377,9 +23371,9 @@ function openHouseCard(){if(visiting)return;const w=wallet(),wood=hsWood(),box=v
       if(hsArm!==h.id){hsArm=h.id;try{Sfx.click();}catch(e){}openHouseCard();return;}
       houseBuy(h.id);};
     box.appendChild(b);});
-  vgM.querySelector('#vegN').textContent='';
+  vgM.querySelector('#vegN').textContent=gsty().house?'This style includes its own house.':'';
   vgM.classList.add('show');}
-function houseBuy(id){const h=HOUSES.concat(HUPS).find(q=>q.id===id),w=wallet(),m=vgMine();if(!h||!id||visiting||owns(id))return false;
+function houseBuy(id){const h=HOUSES.concat(HUPS).find(q=>q.id===id),w=wallet(),m=vgMine();if(!h||!id||visiting||owns(id)||(gsty().house&&HOUSES.includes(h)))return false;
   if(w.n<h.p||(m.b.wood||0)<(h.wood||0)||(h.win&&!hsWinter())||(id==='tea'&&!owns('porch')))return false;
   w.n-=h.p;if(h.wood){m.b.wood-=h.wood;if(!m.b.wood)delete m.b.wood;vgSave();}
   w.own.push(id);if(HOUSES.includes(h))w.hs=id;saveWallet();hsArm=null;
@@ -23499,7 +23493,7 @@ window.__crateSet=(k,n)=>{const m=vgMine();if(n)m.b[k]=n;else delete m.b[k];vgSa
    deck, the bed edges, the sky and the music in one go; the garden's layout never moves. Drafts: Cottagecore (mushroom house, deep wood, moss) and Neon City (a cyberpunk hill city after Chongqing; Sisi 17 Dec 2026, instead of a brutalist one).
    A style is data: the parts it sets (sky, lawn, hedge, fence, house, well, deck, bed, music). Draw code asks gsty() for a
    part and falls back to the classic look when the part is missing, so a new style only needs its own entry here (and
-   art for the parts that are new), and mixing single parts later is a matter of picking parts from two entries.
+   art for the parts that are new).
    Bought styles are SHOP items of the group 'Style' (in the coins row's `own`, like houses); the style you show is `gt`
    in the same row, public, so visitors see it. "+ Add" -> "Style" opens the card. Tests: window.__gstyle. */
 var GSTYLES=[
@@ -23546,19 +23540,13 @@ var GSTYLES=[
     play:{post:'#a06c48',postL:'#dfa868',chute:'#52a3b4',chuteL:'#a8e0da',chuteD:'#2f7590',plank:'#dfa868',plankL:'#f6ead2',plankD:'#8a5a36',seat:'#f2d16b',seatD:'#f2a03a'},music:'tropical'},
 ];
 GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
-/* A style is a TEMPLATE (Sisi, 17 Dec 2026: "these should be TEMPLATES", then "Startpunkt, dann mischen"): choosing one sets
-   every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
-   parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
-const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
-  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs','waterFeature','lotus']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
+/* Use one complete style for both the owner and visitors. Ignore legacy gp overrides. */
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
-function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
-function gsty(){try{const w=hereW(),id=w.gt&&hereOwns(w.gt)?w.gt:'',gp=w.gp||'',sig=id+'|'+gp;if(gsMemo.sig===sig)return gsMemo.st;
-    const st=Object.assign({},gsFind(id)),P=gsParts(gp);
-    GS_PARTS.forEach(([k,,keys])=>{if(!(k in P))return;const v=P[k];if(v&&!hereOwns(v))return;const S=gsFind(v);keys.forEach(q=>{if(q in S)st[q]=S[q];else delete st[q];});});
-    if(P.v&&GSTYLES.some(q=>q.id&&hereOwns(q.id)&&(q.houses||[]).includes(P.v)))st.house=P.v;   /* a template's second house (v) */
-    st.sig=sig;gsMemo={sig,st};return st;}
+function gsty(){try{
+    const w=hereW(),id=w.gt&&hereOwns(w.gt)?w.gt:'',sig=id+'|';
+    if(gsMemo.sig!==sig)gsMemo={sig,st:{...gsFind(id),sig}};
+    return gsMemo.st;}
   catch(e){return GSTYLES&&GSTYLES[0]||{};}}
 let gsSig=null;
 /* the keeper (admin) has every style (Sisi, 18 Dec 2026): put into her own coins row once it has loaded, so visitors see hers too */
@@ -23996,26 +23984,11 @@ function gsCanvas(st){const c=document.createElement('canvas');c.width=64;c.heig
     if(st.back==='neon')gsNightCity(32,64,false);else if(gsIsTheme(st.back))gsThemeBack(st.back,24,64);
     R(0,30,64,26,lawn);if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');if(st.house==='conservatory'){X.translate(36,58);X.scale(.7,.7);X.translate(-HX,-HB);}else X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,1,60,54);}else{ctx.translate(-(HC-32),-(HB-50));drawStyleHouse(st.house,0);}}
   finally{X=keep;}c.style.width='128px';c.style.height='112px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
-/* a little picture of one part of a style, for the mixing rows */
-function gsPartCanvas(st,k){const c=document.createElement('canvas');c.width=32;c.height=24;const keep=X,ctx=c.getContext('2d');X=ctx;
+function gsHousePreview(st){
+  if(!st.house)return houseCanvas(houseKind());
+  const c=document.createElement('canvas');c.width=32;c.height=24;const keep=X,ctx=c.getContext('2d');X=ctx;
   try{const sky=st.sky||['#6fa6e3','#9fc4ef'],lawn=st.lawn||['#7dc46c','#7dc46c','#8fd17c'];
-    if(k==='h'){R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');if(st.house==='conservatory'){X.translate(36,58);X.scale(.7,.7);X.translate(-HX,-HB);}else X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,0,28,24);}else{ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}}
-    else if(k==='s'){for(let y=0;y<16;y++){const a=hex(sky[0]),b=hex(sky[1]),q=y/15;ctx.fillStyle='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*q)).join(',')+')';ctx.fillRect(0,y,32,1);}
-      R(0,14,32,10,st.back==='forest'?'#2f7a3a':st.back==='neon'?'#2d2d35':st.back==='fairy'?'#1f5a2e':'#a8e0da');if(st.back==='fairy')for(let x=1;x<32;x+=4)R(x,15+(x%3),1,1,'#ffd23f');
-      if(st.back==='neon')for(let x=2;x<32;x+=5)R(x,16+(x%3),1,2,x%2?'#f2d16b':'#ff5fa8');if(gsIsTheme(st.back))gsThemeBack(st.back,14,32);if(st.back==='forest')for(let x=0;x<32;x+=6)R(x,12,5,3,'#4a7a32');}
-    else if(k==='g'){R(0,0,32,24,lawn[0]);for(let i=0;i<14;i++){const x=(i*11)%30,y=(i*7)%22;R(x,y,1,2,lawn[2]||lawn[1]);R(x+2,y,1,2,lawn[2]||lawn[1]);}
-      if(st.city){R(8,6,1,6,'#1d1a22');R(7,5,3,1,'#ff5fa8');R(22,12,1,6,'#1d1a22');R(21,11,3,1,'#a8e0da');}
-      if(st.ground==='moss')for(let i=0;i<5;i++)R(3+i*6,4+(i*5)%14,4,3,'#5c9a3c');}
-    else if(k==='f'){R(0,0,32,24,lawn[0]);
-      if(st.fence==='wall'){R(0,8,32,9,'#2d2d35');R(0,8,32,1,'#ff5fa8');R(4,13,3,2,'#a8e0da');R(20,13,3,2,'#a8e0da');}
-      else if(st.fence==='wattle')wattleBand(0,8,32,2,false);
-      else if(st.fence==='picket')gsPicket(0,6,32,false);
-      else if(gsIsThemeFence(st.fence))gsThemeRail(st.fence,0,9,32);
-      else{R(0,7,32,10,'#3c8a3a');R(0,7,32,2,'#4f9e43');R(6,10,2,2,'#f4a7b9');R(20,12,2,2,'#ffffff');}}
-    else if(k==='w'){R(0,0,32,24,lawn[0]);const rim=st.npond?'#ff5fa8':st.birdbath?'#9f9ca2':st.pond?'#a06c48':'#cfd6da';ell(16,12,13,8,rim);ell(16,12,11,6,'#4796a8');R(10,10,5,1,'#a8e0da');if(st.lotus)gsLotus(19,13);if(st.waterFeature==='waterfall'){R(13,2,6,10,'#9f9ca2');R(15,4,3,9,'#a8e0da');}if(st.waterFeature==='winter')ell(16,12,10,5,'#9fc4ef');}
-    else if(k==='t'){R(0,0,32,24,lawn[0]);const Q=st.play||{chute:'#e8506c',chuteL:'#f4a7b9',post:'#9f9ca2'};
-      for(let i=0;i<14;i++)R(6+i,4+i,3,2,Q.chute);R(6,4,2,16,Q.post);R(22,4,2,16,Q.post);R(5,3,4,1,Q.chuteL);}
-    else{R(0,0,32,24,sky[1]);const col=st.music==='neon'?'#ff5fa8':st.music==='fairy'?'#6a3aa0':st.music==='cottage'?'#4a7a32':'#2a2430';R(12,5,2,12,col);R(12,5,9,2,col);R(19,5,2,10,col);ell(10,17,3,2,col);ell(17,15,3,2,col);}}
+    R(0,0,32,24,sky[1]);R(0,18,32,6,lawn[0]);if(st.house==='tower'||gsIsThemeHouse(st.house)){const c2=document.createElement('canvas');c2.width=72;c2.height=64;X=c2.getContext('2d');if(st.house==='conservatory'){X.translate(36,58);X.scale(.7,.7);X.translate(-HX,-HB);}else X.translate(36-HC,(st.house==='tower'?63:59)-HB);drawStyleHouse(st.house,0);X=ctx;ctx.imageSmoothingEnabled=false;ctx.drawImage(c2,2,0,28,24);}else{ctx.translate(16-HC,26-HB);drawStyleHouse(st.house,0);}}
   finally{X=keep;}c.style.width='64px';c.style.height='48px';c.setAttribute('aria-hidden','true');return pxCanvas(c);}
 let gsArm=null;
 function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelector('#vegL');
@@ -24040,20 +24013,9 @@ function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelect
     box.appendChild(b);});
   /* your house sits under the style (Sisi, 18 Dec 2026: "Style sollte über Haus stehen, von der Logik"): its card opens from here */
   {const b=document.createElement('button');b.type='button';b.className='vegs gshouse';b.dataset.k='house';b.setAttribute('aria-label','Your house');
-    const win=document.createElement('span');win.className='vgwin';win.append(gsPartCanvas(gsty(),'h'));
+    const win=document.createElement('span');win.className='vgwin';win.append(gsHousePreview(gsty()));
     b.append(win,pgEl('b','vgnm','Your house'),pgEl('span','vgmeta','Upgrades'));b.onclick=()=>{gsArm=null;hsArm=null;openHouseCard();};box.appendChild(b);}
-  /* mix: each part from any style you own */
-  const have=GSTYLES.filter(s=>!s.id||owns(s.id));
-  if(have.length>1){const P=gsParts(w.gp),cur=gsty();
-    box.append(pgEl('b','gsmixh','Mix'));
-    GS_PARTS.forEach(([k,word])=>{const row=document.createElement('div');row.className='gsrow';row.append(pgEl('span','gsrw',word));
-      have.flatMap(s=>k==='h'?(s.houses||[s.house||'']).map(hv=>[s,hv]):[[s,null]]).forEach(([s,hv])=>{
-        const on=hv!==null?(cur.house||'')===hv:(k in P?P[k]:(w.gt&&owns(w.gt)?w.gt:''))===(s.id||'');
-        const b=document.createElement('button');b.type='button';b.className='gsmini'+(on?' here':'');b.dataset.p=k;b.dataset.k=(s.id||'classic')+(hv&&s.houses?'-'+hv:'');
-        b.setAttribute('aria-label',word+' '+s.n+(hv&&s.houses?' '+hv:''));b.append(gsPartCanvas(hv!==null?Object.assign({},s,{house:hv||undefined}):s,k));
-        b.onclick=()=>{const Q=gsParts(w.gp);Q[k]=s.id||'';if(k==='h'){if(s.houses&&hv!==s.house)Q.v=hv;else delete Q.v;}w.gp=Object.entries(Q).map(([a,v])=>a+':'+v).join(',');saveWallet();try{Sfx.click();}catch(e){}openStyleCard();};
-        row.append(b);});
-      box.append(row);});}
+
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
   w.n-=s.p;w.own.push(id);w.gt=id;w.gp='';saveWallet();gsArm=null;hsPuff();vgClose();upWow('NEW STYLE!',gsCanvas(s),'Your garden is '+s.n+'!');return true;}
@@ -24061,7 +24023,7 @@ function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||vis
   const h=document.getElementById('aHouse');if(h)h.before(b);else btns.insertBefore(b,document.getElementById('aCancel'));
   b.onclick=()=>{a.classList.remove('show');gsArm=null;openStyleCard();};
   new MutationObserver(()=>{if(a.classList.contains('show'))b.hidden=!!visiting;}).observe(a,{attributes:true,attributeFilter:['class']});}}
-window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;saveWallet();},
+window.__gstyle={get:()=>gsty().id,parts:()=>'',give:id=>{const w=wallet();if(!w.own.includes(id))w.own.push(id);saveWallet();},use:id=>{const w=wallet();w.gt=id;w.gp='';saveWallet();},
   card:()=>openStyleCard(),buy:id=>gsBuy(id),sky:()=>{const d=bg.getContext("2d").getImageData(4,(OY+40)*HD,1,1).data;return [d[0],d[1],d[2]];}};
 
 /* Four more garden templates. Original Garden 72 pixel art, the same door and play footprints as Classic. */
