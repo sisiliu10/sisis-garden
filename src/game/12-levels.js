@@ -37,7 +37,7 @@ function lvStkAt(k,cx,by){const [rows,pal]=LV_STK[k];const w=rows[0].length,h=ro
   const oy=by-y1;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const c=pal[r[x]];if(c)R(ox+x,oy+y,1,1,c);}});}
 function lvShadow(x,y,w){g.globalAlpha=.22;R(x-(w>>1),y,w,1,'#2a2430');R(x-(w>>1)+1,y+1,w-2,1,'#2a2430');g.globalAlpha=1;}
 function lvItems(t){const L=[],l=lvHere(),night=skyState().night>.3;if(scene!=='garden')return L;
-  const deco=(k,lv)=>{if(l<lv)return;const [x,y]=LV_SPOT[k];L.push({y,d:()=>{lvShadow(x,y,k==='hive'?18:12);sqDraw('lv'+k,x,y,24,26,()=>lvStkAt(k,x,y));}});};
+  const deco=(k,lv)=>{if(l<lv)return;const [x,y]=LV_SPOT[k];if(k==='scare'&&gsty().bed==='iron'){L.push({y,d:()=>sqDraw('lvscare',x,y,26,40,()=>daScare(x,y))});return;}L.push({y,d:()=>{lvShadow(x,y,k==='hive'?18:12);sqDraw('lv'+k,x,y,24,26,()=>lvStkAt(k,x,y));}});};
   deco('scare',2);deco('hive',4);deco('ggnome',10);
   if(l>=4){const [hx,hy]=LV_SPOT.hive;for(let i=0;i<3;i++){const a=t*(.9+i*.35)+i*2.1,bx=Math.round(hx-30+Math.sin(a)*42+Math.sin(a*2.3)*6),by=Math.round(hy-20+Math.cos(a*1.3)*14);
     L.push({y:998,d:()=>{R(bx,by,2,1,'#ffd23f');R(bx+(Math.floor(t*14+i)%2),by,1,1,'#2a2430');if(Math.floor(t*20+i)%2)R(bx,by-1,1,1,'#eef3f2');}});}}

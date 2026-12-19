@@ -12,10 +12,12 @@ const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;}
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
 function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
+    if(L===PTH_DEFAULT&&gsty().ground==='gothic'&&y>=600)continue;
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
-    const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
+    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
     {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
+  if(L===PTH_DEFAULT&&gsty().ground==='gothic'){farmTrail(40,686,80,12);farmTrail(111,600,18,102);}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */

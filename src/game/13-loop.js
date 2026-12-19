@@ -208,8 +208,8 @@ function render(t){
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,-camXr,-camR);
-  clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
-  drawRainbow(t,skyState().night);
+  if(!['fairy','gothic'].includes(gsty().back)){clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
+  drawRainbow(t,skyState().night);}
   g.save();g.translate(VX,OY-camR);
   if(moving&&moveHover){const ok=canPlace(moving,moveHover.x,moveHover.y),x=Math.round(moveHover.x),y=Math.round(moveHover.y);g.globalAlpha=.5;
     if(moving.bed){R(x-BED_W/2,y-BED_H/2,BED_W,BED_H,ok?'#8f5a38':'#e8506c');}else{ell(x,y,9,3,ok?'#ffffff':'#e8506c');R(x,y-10,1,10,ok?'#ffffff':'#e8506c');}g.globalAlpha=1;}

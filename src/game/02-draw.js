@@ -405,6 +405,7 @@ function pToad(x,y,st,c){
 }
 // candy on sticks: swirled discs in pink, mint and lemon
 function pLolly(x,y,st,c){
+  if(gsty().id==='gsgoth')return daFlowers(x,y,st,c);
   const stick='#f7f1e6',sd='#ddd2c0';
   const candy=(cx,cy,r,a,b)=>{disc(cx,cy,r,c.fl(a));if(r>=3)disc(cx,cy,r-2,c.fl(b));if(r>=5)disc(cx,cy,r-4,c.fl(a));R(cx-Math.max(1,r-2),cy-Math.max(1,r-2),1,1,'#ffffff');};
   if(st===2){R(x,y-9,1,9,stick);candy(x,y-11+c.dr,3,'#f58aa0','#ffd1dc');return;}
@@ -595,6 +596,7 @@ function drawWinterRink(t){
   for(const x of [x0+3,x1-18]){R(x,y1,15,3,shade);R(x,y1,15,1,red);}
 }
 function drawPool(t){
+  if(gsty().id==='gsgoth')return daWater(t);
   if(gsty().id==='gswinter'){drawWinterRink(t);return;}
   const {x0,x1,y0,y1}=POOL;
   if(gsty().deck==='wood')gsDeck(POOL);else if(gsty().deck==='stone')gsStoneRim(POOL);else if(gsty().deck==='neon')gsNeonDeck(POOL,t);else{const P=POOL;R(P.x0-7,P.y0-7,P.x1-P.x0+14,P.y1-P.y0+14,'#b9b2a6');   /* the deck round it */
@@ -628,7 +630,7 @@ function drawPool(t){
 /* Sisi, 15 Dec 2026: "pool ist vereist obwohl es gerade nicht vereist draußen ist": the ice follows the real weather
    (Munich, 07-world.js): only in winter and only while it is freezing outside; weather unknown = open water. */
 function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
-function poolIce(){return gsty().id==='gswinter'||iceOn();}
+function poolIce(){const id=gsty().id;return id==='gswinter'||(id!=='gsgoth'&&iceOn());}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
 window.__pool=()=>({box:[POOL.x0,POOL.y0,POOL.x1,POOL.y1],pond:[POND.x,POND.y,POND.rx,POND.ry],frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};
