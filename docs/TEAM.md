@@ -402,6 +402,9 @@ Names in older entries below are history.
   like the garden, water stays open. The rest of the year unchanged.
 - **Bug fixed on the way:** the arcade's two yellow lamps had stayed at its old spot since it moved (7 Dec) and showed as
   stray yellow specks in the forest and by the garden; now on their lamp posts.
+- **Live was stuck since 08:10:** every GitHub Pages deploy failed (a link in the iOS app folder pointed into the missing
+  `node_modules`), so neither the iOS commit (Delete account, privacy page) nor today's work reached the site. The link is
+  out of the repo; `npm install` in `app/` makes it again (your steps in APPSTORE.md still work as written).
 - **Fixed from the full run:** in the forest a tap on little Kiko went to Arn standing behind her; now whoever stands in
   front answers (failed on main too).
 - **Found while playing:** garden, cottage, kitchen, arcade, treehouse, forest, café, terrace, map, wardrobe load without

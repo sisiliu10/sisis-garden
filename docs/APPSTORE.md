@@ -23,6 +23,8 @@ Started 17 Dec 2026 (Sisi: "will App Store app daraus machen"). Not submitted ye
 2. Apple Developer account: Sisi has one (17 Dec 2026).
 3. On a Mac: Xcode from the Mac App Store, Node 24 (nodejs.org). Then in Terminal:
    `git clone https://github.com/sisiliu10/sisis-garden && cd sisis-garden/app && npm install && npx cap open ios`
+   (`npm install` also makes the link `ios/App/CapApp-SPM/symlinks/capacitor-ios`; it is not in the repo since 19 Dec 2026,
+   because a link pointing into the missing `node_modules` broke the GitHub Pages upload and the live site stood still.)
 4. In Xcode: App target, "Signing & Capabilities", Team = your developer account. Run on your iPhone (cable or Wi-Fi) and
    play: sign in with the email code, sow, harvest, café, photo booth, Ida with the mic, Help -> Delete account with a test
    account. Look at the top edge (notch) and the bottom (home bar).

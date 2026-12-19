@@ -3,6 +3,7 @@
   "private": true,
   "description": "Sisi's Garden as an iOS app (Capacitor shell around garden.sisi-liu.de). See docs/APPSTORE.md.",
   "scripts": {
+    "postinstall": "mkdir -p ios/App/CapApp-SPM/symlinks && ln -sfn ../../../../node_modules/@capacitor/ios ios/App/CapApp-SPM/symlinks/capacitor-ios",
     "sync": "cap sync ios",
     "open": "cap open ios"
   },

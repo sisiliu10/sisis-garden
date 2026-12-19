@@ -2,3 +2,5 @@ __pycache__/
 # never commit database setup with personal data
 *.sql
 dist/
+# the iOS app's link to node_modules (made by npm install / cap sync): a dangling link in the repo breaks the GitHub Pages upload
+app/ios/App/CapApp-SPM/symlinks/

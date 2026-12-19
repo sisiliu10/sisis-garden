@@ -128,6 +128,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
   Anything tied to the date gets a localStorage override (`garden-season`), and `Ctx(season=...)` pins it for every
   journey (default: no winter), so December doesn't change other journeys' pixel counts.
+- After a push, check the deploy, not only the push: `gh api "repos/sisiliu10/sisis-garden/actions/runs?per_page=3"` (19 Dec: Pages
+  had failed since 11:35 on a dangling symlink; `curl .../version.txt` showed the old build). Never commit symlinks.
 - Another session may push while you test (15 Dec: ~110 commits by 13:00): fetch right before pushing, `git rebase
   origin/main`, take `origin/main`'s `index.html` and `version.txt`, rebuild, rerun `--quick`, then push. A fresh clone
   can be shallow and detached ("unrelated histories"): `git fetch --deepen=200 origin main`, `git checkout -B main origin/main`.
