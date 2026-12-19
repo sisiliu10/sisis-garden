@@ -50,7 +50,9 @@ const Lofi=(()=>{
     // the Fairy Garden: a music box waltzing in F (Fmaj7 Dm7 Bbmaj7 C), a soft bass, now and then a high twinkle
     fairy:[[[53,57,60,64],[50,53,57,60],[46,50,53,57],[48,52,55,60]],[29,26,34,36],[77,79,81,84,86,89]],
     gothic:[[[50,53,57,60],[46,50,53,57],[43,46,50,57],[45,49,52,55]],[38,34,31,33],[62,65,69,72,74,77]],
-    courtyard:[[[55,62,64,67],[57,60,64,67],[48,55,60,64],[50,57,62,67]],[43,45,36,38],[67,69,72,74,76,79]],
+    // the Chinese Courtyard (Sisi, 19 Dec 2026: "noch chinesischer"): G gong pentatonic only (G A B D E), no Western chords;
+    // per bar a drone root (G G E D E D A G) and the notes a guzheng and a dizi flute pick from
+    courtyard:[[[43,50],[43,50],[40,47],[38,45],[40,47],[38,45],[45,52],[43,50]],[43,43,40,38,40,38,45,43],[67,69,71,74,76,79,81]],
     alpine:[[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,69]],[36,33,41,43],[72,76,79,81,84,86]],
     tropical:[[[53,57,60,64],[55,58,62,65],[48,52,55,62],[57,60,64,67]],[41,43,36,45],[65,69,72,74,76,77]],
     neon:[[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]],[33,29,36,31],[69,72,74,76,79,81]]};
@@ -60,12 +62,12 @@ const Lofi=(()=>{
   const CAFE_TUNE=[[[0,76,3],[6,79,2],[8,81,2],[12,79,4]],[[0,77,2],[2,76,2],[4,74,4],[10,71,2],[12,74,4]],[[0,71,3],[6,74,2],[8,78,2],[12,76,4]],
     [[0,72,6],[10,71,2],[12,69,2],[14,67,2]],[[0,69,2],[2,72,2],[4,76,4],[10,74,2],[12,72,4]],[[0,71,3],[6,68,2],[8,65,6]],
     [[0,76,8],[10,74,2],[12,71,4]],[[0,73,4],[6,77,2],[8,76,6]]];
-  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80,neon:104,fairy:66,gothic:61,courtyard:70,alpine:64,tropical:94},NOVINYL={focus:1,arcade:1};
+  const BPM={focus:62,arcade:100,cafe:86,kitchen:92,tree:60,forest:68,cottage:80,neon:104,fairy:66,gothic:61,courtyard:66,alpine:64,tropical:94},NOVINYL={focus:1,arcade:1};
   let CH=MOODS.garden[0],BASS=MOODS.garden[1],PENTA=MOODS.garden[2],moodK='garden';
   // focus music for working: slower, no drums, no record crackle; soft held chords, a quiet arpeggio and a warm bass
   function mood(k){if(!MOODS[k]||k===moodK)return;moodK=k;[CH,BASS,PENTA]=MOODS[k];S16=60/(BPM[k]||72)/4;
-    if(vg&&ctx)vg.gain.setTargetAtTime(NOVINYL[k]?0:k==='tree'?.12:.25,ctx.currentTime,.5);
-    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?2600:k==='kitchen'?3200:2200,ctx.currentTime,.3);}
+    if(vg&&ctx)vg.gain.setTargetAtTime(NOVINYL[k]?0:k==='tree'||k==='courtyard'?.12:.25,ctx.currentTime,.5);
+    if(lp&&ctx)lp.frequency.setTargetAtTime(k==='arcade'?2600:k==='kitchen'||k==='courtyard'?3200:2200,ctx.currentTime,.3);}
   function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
   function init(){
     ctx=Snd.get();if(!ctx)return;
@@ -187,9 +189,49 @@ const Lofi=(()=>{
     if(i===0)tone(mtof(BASS[c]+12),t,S16*12,.09,'sine');
     if(i===8)tone(mtof(ch[0]+12),t,S16*6,.03,'triangle');
     if(i%8===6&&Math.random()<.35)tone(mtof(pick(PENTA)+12),t,S16*2,.014,'sine');}
+  /* the Chinese Courtyard: a guzheng (bright pluck, tremolo on long notes, a sweep up the strings every four bars), a dizi
+     flute that slides into its notes with a breathy buzz, a muyu wooden fish, a small bowl bell and a soft tanggu drum.
+     Eight composed bars in G pentatonic [step, note, length in 16ths]; the dizi plays them first, the second time round
+     the guzheng takes the tune and the dizi only answers now and then. Straight time, no swing. */
+  const CY_TUNE=[[[0,74,4],[4,76,2],[6,74,2],[8,71,4],[12,69,2],[14,71,2]],[[0,67,6],[8,69,2],[10,71,2],[12,74,4]],
+    [[0,76,4],[4,79,2],[6,76,2],[8,74,3],[11,76,1],[12,74,2],[14,71,2]],[[0,69,12],[12,67,2],[14,69,2]],
+    [[0,71,3],[3,74,1],[4,71,2],[6,69,2],[8,67,4],[12,64,4]],[[0,62,6],[6,64,2],[8,67,4],[12,69,4]],
+    [[0,71,4],[4,69,2],[6,67,2],[8,64,2],[10,67,2],[12,69,2],[14,64,2]],[[0,67,16]]];
+  const CY_RUN=[55,57,59,62,64,67,69,71,74,76,79,81];   /* the open strings of a guzheng tuned to G */
+  function zheng(f,t,dur,vol){const o=ctx.createOscillator(),o2=ctx.createOscillator(),o3=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+    o.type='triangle';o2.type='sine';o3.type='sine';o.frequency.value=f;o2.frequency.value=f*2.003;o3.frequency.value=f*3.01;g2.gain.value=.3;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(vol*.3,t+.18);g.gain.exponentialRampToValueAtTime(.0006,t+dur);
+    o.connect(g);o2.connect(g2);o3.connect(g2);g2.connect(g);g.connect(out);[o,o2,o3].forEach(x=>{x.start(t);x.stop(t+dur+.05);});}
+  /* a long guzheng note: the finger keeps plucking (yao zhi), softer and softer */
+  function zhengTrem(f,t,dur,vol){for(let k=0,n=Math.floor(dur/.075);k<n;k++)zheng(f,t+k*.075,.16,vol*(k?.55-.25*k/n:1));}
+  function dizi(f,t,dur,vol,slide){const o=ctx.createOscillator(),v=ctx.createOscillator(),vd=ctx.createGain(),g=ctx.createGain();o.type='sine';
+    if(slide){o.frequency.setValueAtTime(f*.89,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);}else o.frequency.value=f;
+    v.frequency.value=5.5;vd.gain.setValueAtTime(0,t);vd.gain.linearRampToValueAtTime(f*.008,t+Math.min(.5,dur*.6));v.connect(vd);vd.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.07);g.gain.setValueAtTime(vol,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+dur+.05);v.stop(t+dur+.05);
+    /* the breath and the buzz of the dizi's membrane */
+    const s=ctx.createBufferSource(),bf=ctx.createBiquadFilter(),bg=ctx.createGain();s.buffer=noiseBuf;bf.type='bandpass';bf.frequency.value=f*2;bf.Q.value=8;
+    bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(vol*1.4,t+.05);bg.gain.exponentialRampToValueAtTime(.0005,t+dur);
+    s.connect(bf);bf.connect(bg);bg.connect(out);s.start(t,Math.random());s.stop(t+dur+.05);}
+  function muyu(t,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(700,t+.06);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+.09);o.connect(g);g.connect(out);o.start(t);o.stop(t+.1);}
+  function bowl(f,t,vol){[[1,1],[2.76,.4],[5.4,.15]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.01);g.gain.exponentialRampToValueAtTime(.0004,t+3.2/m);o.connect(g);g.connect(out);o.start(t);o.stop(t+3.3/m);});}
+  function playCourtyard(i,t){const c=bar%8,root=BASS[c],second=Math.floor(bar/8)%2;
+    if(i===0)CH[c].forEach(m=>tone(mtof(m),t,S16*15,.06,'sine'));                                 /* the low drone, root and fifth */
+    if(i%2===0&&!(bar%4===0&&i<4)){const a=[12,19,24,19,12,19,24,26][i/2];                       /* the guzheng running underneath */
+      const m=root+(a===26&&root===40?24:a);zheng(mtof(m),t,S16*3,i%4?.014:.02);}
+    if(i===0&&bar%4===0)CY_RUN.forEach((m,k)=>zheng(mtof(m),t+k*.028,.6,.009+k*.0012));          /* the sweep up the strings */
+    const n=CY_TUNE[c].find(q=>q[0]===i);
+    if(n){const d=S16*n[2];if(!second)dizi(mtof(n[1]),t,d+S16*.6,.032,n[2]>=3);
+      else if(n[2]>=6)zhengTrem(mtof(n[1]),t,d,.034);else zheng(mtof(n[1]),t,d+S16*2,.04);}
+    if(second&&i===8&&bar%2&&Math.random()<.6)dizi(mtof(pick(PENTA)+12),t,S16*6,.018,true);
+    if(i===0||i===8)muyu(t,i?.045:.06);if(i===12&&bar%2)muyu(t,.035);if(i===14&&bar%2)muyu(t,.03);
+    if(i===0&&bar%4===0)kickSoft(t);
+    if(i===0&&bar%8===0)bowl(mtof(86),t,.03);}
   function play(i,t){
     if(moodK==='gothic'){const c=bar%4,ch=CH[c];if(i===0)ch.forEach((m,k)=>pno(mtof(m),t+k*.08,S16*14,.027));if(i===0||i===8)tone(mtof(BASS[c]),t,S16*7,.09,'sine');if(i===10||i===14)pno(mtof(pick(PENTA)),t,S16*5,.026);return;}
-    if(moodK==='courtyard'){const c=bar%4,ch=CH[c];if(i===0)tone(mtof(BASS[c]),t,S16*12,.09,'sine');if(i%2===0)tone(mtof(ch[[0,2,1,3,2,0,3,1][i/2]%ch.length]+12),t,S16*3,.025,'triangle');if(i===4||i===12)flute(mtof(pick(PENTA)),t,S16*5,.023);return;}
+    if(moodK==='courtyard')return playCourtyard(i,t);
     if(moodK==='alpine')return playFairy(i,t);
     if(moodK==='tropical')return playCottage(i,t);
     if(moodK==='fairy')return playFairy(i,t);
@@ -213,7 +255,7 @@ const Lofi=(()=>{
     if(nextT<ctx.currentTime-.25)nextT=ctx.currentTime+.06;
     const ahead=document.hidden?1.4:.15;
     while(nextT<ctx.currentTime+ahead){
-      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade'&&moodK!=='tree')?S16*(moodK==='cafe'?.3:.18):0;   // a little swing (jazzier in the café), none in the focus music, the chiptune or the treehouse
+      const sw=(step%2&&moodK!=='focus'&&moodK!=='arcade'&&moodK!=='tree'&&moodK!=='courtyard')?S16*(moodK==='cafe'?.3:.18):0;   // a little swing (jazzier in the café), none in the focus music, the chiptune or the treehouse
       play(step,nextT+sw);
       nextT+=S16;step=(step+1)%16;if(!step)bar++;
     }

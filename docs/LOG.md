@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 19 Dec 2026, 20:30: Chinese Courtyard klingt chinesischer
+- Sisi: "noch chinesischere Hintergrundmusik" im Motto-Garten Chinese Courtyard. Neu in `09-sound.js` (`playCourtyard`):
+  nur G-Pentatonik (G A B D E), keine westlichen Akkorde, sondern ein Bordun aus Grundton und Quinte; Guzheng (Zupfen,
+  Tremolo auf langen Tönen, Glissando über die Saiten alle vier Takte), Dizi-Flöte mit Gleittönen und Atem/Membran-Summen,
+  Holzfisch (Muyu), Klangschale, weiche Tanggu. Acht eigene Takte (`CY_TUNE`), beim zweiten Durchgang spielt die Guzheng die
+  Melodie. Gerade (kein Swing), 66 BPM, weniger Plattenknistern, Tiefpass etwas offener.
+- Offline gerendert und geprüft (Pegel wie Café, keine Fehler). Journey "music" und --quick grün.
+
 ## 19 Dec 2026, 19:25: "+ Add" ohne To-do und Paths
 - Sisi: "das to do & das paths in dem 2. icon bitte entfernen". To-dos fügt man über die Wäscheleine hinzu, Wege
   bearbeitet man, indem man einen Weg im Garten hält. Journey "paths" startet jetzt per Halten. --quick grün.
