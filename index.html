@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1281],["03-kitchen.js",1987],["03-arcroom.js",2177],["03-treehouse.js",2581],["03-forest.js",2721],["03-cafe.js",3451],["03-cafe-art.js",4923],["03-cafe-yard.js",5424],["03-focus.js",5711],["04-quiz.js",5981],["04-games.js",6630],["04-party.js",6831],["04-hang.js",6955],["04-slf.js",7065],["04-draw.js",7166],["05-live.js",7369],["06-ui.js",7474],["07-world.js",7743],["07-worldmap.js",8122],["07-thought.js",8353],["07-thought2.js",8872],["07-voyage.js",9221],["07-group.js",9267],["08-garden.js",9442],["08-friendbook.js",10096],["08-ideas.js",10373],["09-cuelume.js",10462],["09-sound.js",12514],["10-play.js",12800],["10-fish.js",13390],["10-dogsheet.js",13806],["10-shiba.js",13808],["10-coins.js",13867],["10-paths.js",14787],["10-potion.js",14880],["10-car.js",15152],["10-toys.js",15292],["10-zoo.js",15471],["10-whimsy.js",15897],["10-veg.js",16246],["10-gift.js",17320],["10-hearts.js",17382],["10-letter.js",17448],["10-travel.js",17643],["10-flora.js",17790],["10-lawn.js",17942],["10-alpaca.js",18090],["03-barn.js",18467],["10-folk.js",18681],["10-town.js",18722],["10-serve.js",18832],["10-burger.js",19117],["10-house.js",20613],["10-style.js",20935],["10-cave.js",21930],["10-arcade.js",22128],["10-crush.js",22349],["10-twofold.js",22553],["10-claw.js",22869],["10-booth.js",23054],["10-coop.js",23201],["10-egg.js",23642],["10-hive.js",23754],["11-sfx.js",23936],["12-compost-chat.js",24225],["12-safety.js",24387],["12-pinboard.js",24481],["12-records.js",24560],["12-polish.js",24604],["12-likes.js",24825],["12-levels.js",24948],["12-juice.js",25072],["12-portal.js",25275],["12-first.js",25364],["13-loop.js",25483]],"gl":3,"b":28808};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",518],["03-cottage.js",1281],["03-kitchen.js",1987],["03-arcroom.js",2177],["03-treehouse.js",2581],["03-forest.js",2721],["03-cafe.js",3451],["03-cafe-art.js",4923],["03-cafe-yard.js",5424],["03-focus.js",5711],["04-quiz.js",5981],["04-games.js",6630],["04-party.js",6831],["04-hang.js",6955],["04-slf.js",7065],["04-draw.js",7166],["05-live.js",7369],["06-ui.js",7474],["07-world.js",7743],["07-worldmap.js",8122],["07-thought.js",8353],["07-thought2.js",8872],["07-voyage.js",9221],["07-group.js",9267],["08-garden.js",9442],["08-friendbook.js",10096],["08-ideas.js",10373],["09-cuelume.js",10462],["09-sound.js",12514],["10-play.js",12800],["10-fish.js",13390],["10-dogsheet.js",13806],["10-shiba.js",13808],["10-coins.js",13867],["10-paths.js",14787],["10-potion.js",14909],["10-car.js",15181],["10-toys.js",15321],["10-zoo.js",15500],["10-whimsy.js",15926],["10-veg.js",16275],["10-gift.js",17349],["10-hearts.js",17411],["10-letter.js",17477],["10-travel.js",17672],["10-flora.js",17819],["10-lawn.js",17971],["10-alpaca.js",18119],["03-barn.js",18496],["10-folk.js",18710],["10-town.js",18751],["10-serve.js",18861],["10-burger.js",19146],["10-house.js",20642],["10-style.js",20964],["10-cave.js",21957],["10-arcade.js",22155],["10-crush.js",22376],["10-twofold.js",22580],["10-claw.js",22896],["10-booth.js",23081],["10-coop.js",23228],["10-egg.js",23669],["10-hive.js",23781],["11-sfx.js",23963],["12-compost-chat.js",24252],["12-safety.js",24414],["12-pinboard.js",24508],["12-records.js",24587],["12-polish.js",24631],["12-likes.js",24852],["12-levels.js",24975],["12-juice.js",25099],["12-portal.js",25302],["12-first.js",25391],["13-loop.js",25510]],"gl":3,"b":28835};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797704130',
+      release: 'garden@1797704607',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797704130'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797704607'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17554,14 +17554,43 @@ const PTH_DEFAULT=(()=>{const L=[];pthRectCells(113,410,127,DOCK.y0+2,L);pthRect
 function cleanPa(a){if(!Array.isArray(a))return null;const s=new Set();for(const v of a){const n=Math.floor(+v);if(Number.isFinite(n)&&n>=0&&n<1e6&&n%1000<400)s.add(n);if(s.size>=PTH_MAX)break;}return [...s];}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
+// The default academy walk is background art. Custom paths always take priority.
+function daCourtWalk(){
+  const stone=(x,y,w,h)=>{
+    ell(x,y+1,w,h,'#2a2430');ell(x,y,w,h,'#4a3830');
+    ell(x,y-1,w-1,h-1,'#4a3830');R(x-w+3,y-h+1,2*w-6,1,'#b5aa93');
+  };
+  const x=FOUNT.x,y=FOUNT.y;
+  for(let j=0;j<16;j++){
+    const a=2*Math.PI*j/16;
+    stone(x+Math.round(34*Math.cos(a)),y+Math.round(16*Math.sin(a)),6,3);
+  }
+  for(const [u,v] of [[61,166],[58,177],[67,188],[77,198],[81,209],[84,220],[89,231],[96,240]])
+    stone(u,v,7,3);
+  for(let j=0;j<12;j++){
+    const v=y+26+j*11,u=x+Math.round(9*Math.sin(j*.56));
+    stone(u,v,7,3);
+  }
+  for(const side of [-1,1]){
+    const u=x+side*54;
+    ell(u,y+4,15,4,'#10241a');
+    for(const [dx,dy,r] of [[-8,0,6],[1,-1,8],[9,1,5]]){
+      const a=u+dx*side;
+      ell(a,y+dy,r,5,'#10241a');ell(a,y+dy-3,r,4,'#1f5a2e');
+      ell(a-1,y+dy-5,r-2,2,'#1f5a2e');
+    }
+    daRose(u-7,y-4);daRose(u+4,y-2);
+  }
+  daCobbles(112,411,16,DOCK.y0-409);
+  daCobbles(40,686,80,12);daCobbles(111,600,18,93);
+}
 function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
+  if(L===PTH_DEFAULT&&gsty().ground==='gothic')return daCourtWalk();
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
-    if(L===PTH_DEFAULT&&gsty().ground==='gothic'&&y>=600)continue;
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
     const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
     {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
-  if(L===PTH_DEFAULT&&gsty().ground==='gothic'){farmTrail(40,686,80,12);farmTrail(111,600,18,102);}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
@@ -24531,10 +24560,10 @@ function daSwing(t){
   for(const [a,b,w] of crown)ell(x+a,y-b,w,w-2,'#221a42');
   for(const [a,b,w] of crown)ell(x+a-1,y-b-3,w-1,w-4,'#c96f6f');
   for(const [a,b,w] of crown){
-    ell(x+a-3,y-b-5,w-4,w-7,'#e8506c');
-    for(let i=0;i<5;i++){
-      const u=x+a+Math.floor(r()*w)-8,v=y-b-3-Math.floor(r()*6);
-      ell(u,v,3,2,'#e8506c');if(i%2)R(u-1,v-1,3,1,'#e8506c');
+    for(let i=0;i<8;i++){
+      const u=x+a+Math.floor(r()*w)-8,v=y-b-1-Math.floor(r()*8);
+      ell(u,v,4,3,i%3?'#e8506c':'#e8506c');
+      if(i%3===0){R(u-2,v-2,4,1,'#e8506c');R(u-2,v-1,2,1,'#e8506c');}
     }
   }
   const u=x-10,v=y-43;
@@ -24662,8 +24691,6 @@ function gsThemeBack(k,hz,w){
   }else{R(0,hz-(mini?5:16),w,30,'#52a3b4');R(0,hz-(mini?4:15),w,1,'#a8e0da');for(let i=0;i<w/3;i++){const x=Math.round(r()*w),y=hz-Math.round(r()*(mini?3:13));R(x,y,3,1,'#a8e0da');}R(0,hz+5,w,13,'#d9c4a3');for(let x=6;x<w;x+=mini?21:48)gsPalm(x,hz+12,mini?12:28+(x%13),x);}}
 function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a','#5c9a3c','#b8e0a8'];
   if(k==='gothic')for(let j=0;j<40;j++){const a=Math.floor(r()*w),b=gt+Math.floor(r()*(h-gt));ell(a,b,3+j%9,1+j%3,j%2?'rgba(130,175,125,.05)':'rgba(9,24,44,.05)');}
-  if(k==='gothic'&&w>100)for(const [a,b] of [[61,166],[56,173],[66,180],[74,187],[83,194]]){
-    ell(OX+a,OY+b,6,2,'#3b2a22');ell(OX+a,OY+b-1,6,2,'#9f9ca2');R(OX+a-4,OY+b-2,7,1,'#b5aa93');}
   for(let i=0;i<w*(h-gt)/(k==='gothic'?3200:980);i++){const x=Math.floor(r()*w),y=gt+5+Math.floor(r()*(h-gt-5));if(k==='alpine'){R(x,y,4,1,'#ffffff');R(x+3,y+1,3,1,'#cfd6da');}else{R(x,y,1,2,L[2]);R(x+2,y+1,1,1,L[1]);}}
   for(const [x,y,j] of [[18,179,0],[215,183,1],[9,281,2],[233,299,3],[30,406,4],[207,406,5]]){const xx=OX+x,yy=OY+y;
     if(k==='gothic'){if(y===281||y===299)gsDarkRose(xx,yy,j);}
@@ -28803,7 +28830,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797704130"></script>
+<script src="config.js?v=1797704607"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -28977,7 +29004,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '19.12. 19:15';
+  const BUILD = '19.12. 19:23';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29997,7 +30024,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 19:15';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 19:23';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

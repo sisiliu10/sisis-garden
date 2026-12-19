@@ -839,10 +839,10 @@ function daSwing(t){
   for(const [a,b,w] of crown)ell(x+a,y-b,w,w-2,'#531f41');
   for(const [a,b,w] of crown)ell(x+a-1,y-b-3,w-1,w-4,'#902b4b');
   for(const [a,b,w] of crown){
-    ell(x+a-3,y-b-5,w-4,w-7,'#bc3950');
-    for(let i=0;i<5;i++){
-      const u=x+a+Math.floor(r()*w)-8,v=y-b-3-Math.floor(r()*6);
-      ell(u,v,3,2,'#bc3950');if(i%2)R(u-1,v-1,3,1,'#e8506c');
+    for(let i=0;i<8;i++){
+      const u=x+a+Math.floor(r()*w)-8,v=y-b-1-Math.floor(r()*8);
+      ell(u,v,4,3,i%3?'#ab3151':'#bc3950');
+      if(i%3===0){R(u-2,v-2,4,1,'#e8506c');R(u-2,v-1,2,1,'#e8506c');}
     }
   }
   const u=x-10,v=y-43;
@@ -970,8 +970,6 @@ function gsThemeBack(k,hz,w){
   }else{R(0,hz-(mini?5:16),w,30,'#52a3b4');R(0,hz-(mini?4:15),w,1,'#a8e0da');for(let i=0;i<w/3;i++){const x=Math.round(r()*w),y=hz-Math.round(r()*(mini?3:13));R(x,y,3,1,'#a8e0da');}R(0,hz+5,w,13,'#d9c4a3');for(let x=6;x<w;x+=mini?21:48)gsPalm(x,hz+12,mini?12:28+(x%13),x);}}
 function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a','#5c9a3c','#b8e0a8'];
   if(k==='gothic')for(let j=0;j<40;j++){const a=Math.floor(r()*w),b=gt+Math.floor(r()*(h-gt));ell(a,b,3+j%9,1+j%3,j%2?'rgba(130,175,125,.05)':'rgba(9,24,44,.05)');}
-  if(k==='gothic'&&w>100)for(const [a,b] of [[61,166],[56,173],[66,180],[74,187],[83,194]]){
-    ell(OX+a,OY+b,6,2,'#3b2a22');ell(OX+a,OY+b-1,6,2,'#9f9ca2');R(OX+a-4,OY+b-2,7,1,'#b5aa93');}
   for(let i=0;i<w*(h-gt)/(k==='gothic'?3200:980);i++){const x=Math.floor(r()*w),y=gt+5+Math.floor(r()*(h-gt-5));if(k==='alpine'){R(x,y,4,1,'#ffffff');R(x+3,y+1,3,1,'#cfd6da');}else{R(x,y,1,2,L[2]);R(x+2,y+1,1,1,L[1]);}}
   for(const [x,y,j] of [[18,179,0],[215,183,1],[9,281,2],[233,299,3],[30,406,4],[207,406,5]]){const xx=OX+x,yy=OY+y;
     if(k==='gothic'){if(y===281||y===299)gsDarkRose(xx,yy,j);}
