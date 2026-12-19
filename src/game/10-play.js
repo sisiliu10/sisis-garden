@@ -259,6 +259,7 @@ function drawWinterDeer(x,y,dir,frame,t,tuck){
   if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
 }
 function drawAlpaca(x,y,dir,frame,t,tuck){
+  if(gsty().city)return sfDog(Math.round(x),Math.round(y),dir,frame,t,tuck);
   if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck);
   if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
@@ -274,7 +275,7 @@ function drawAlpaca(x,y,dir,frame,t,tuck){
   R(dir>0?hx+2:hx-5,hy-25,4,3,Cl);R(dir>0?hx+5:hx-5,hy-25,1,1,O);
   if(tuck){const cx=hx+(dir>0?1:0);R(cx-2,hy-26,1,1,O);R(cx-1,hy-25,2,1,O);R(cx+1,hy-26,1,1,O);R(dir>0?hx-1:hx+1,hy-23,2,1,'#f4a7b9');}else R(hx+dir,y-26,1,1,O);
   R(dir>0?hx+3:hx-4,hy-23,2,1,'#e9a0a8');
-  const AG=!tuck&&scene==='garden'&&typeof gsty==='function'&&gsty().city;   /* Neon City (Sisi, 18 Dec 2026, "FBI-mäßig cooler"): an agent */
+  const AG=!tuck&&scene==='garden'&&typeof gsty==='function'&&gsty().city;   /* 2084 (Sisi, 18 Dec 2026, "FBI-mäßig cooler"): an agent */
   if(!AG){R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');return;}
   R(x-4,y-16,8,3,'#1d1a22');R(x-4,y-16,8,1,'#2d2d35');R(x-4,y-13,1,2,'#1d1a22');R(x+3,y-13,1,2,'#1d1a22');R(x+dir*2,y-15,1,1,'#f2d16b');   /* black saddle cloth, gold badge */
   R(dir>0?hx-2:hx-3,y-27,6,2,'#1d1a22');R(dir>0?hx+3:hx-4,y-27,2,1,'#1d1a22');R(dir>0?hx+1:hx-1,y-27,1,1,'#a8e0da');   /* dark shades with a mint glint */
@@ -363,7 +364,7 @@ function updateSlide(dt){
       if(!riding&&!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
       for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
 }
-function drawSlide(t){if(daPlay())return daSwing(t);
+function drawSlide(t){if(gsty().city){sfTanks(t);if(!slide)return;}if(daPlay())return daSwing(t);
   const Q=gsty().play,x=SL.x,y=SL.y,M=Q?Q.post:'#8f9aa3',Ml=Q?Q.postL:'#c3ccd3',Rd=Q?Q.chute:'#e8506c',Rl=Q?Q.chuteL:'#f58aa0',Rk=Q?Q.chuteD:'#b93a55';
   ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
   R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);

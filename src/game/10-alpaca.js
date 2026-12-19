@@ -34,7 +34,8 @@ let alpFace={eyes:'',mouth:0};
 const ALP_GW=32,ALP_GH=35,ALP_GX=18,ALP_GY=33;
 function alpPortrait(mood,face){const c=document.createElement('canvas');c.width=ALP_GW;c.height=ALP_GH;alpPicDraw(c,mood,face);return c;}
 function alpPicDraw(c,mood,face){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const keep=X;X=x;
-  try{const nap=alpNapping(alpHere());drawAlpaca(nap?17:ALP_GX,nap?ALP_GY-5:ALP_GY,-1,0,0,nap);
+  try{const nap=alpNapping(alpHere());drawAlpaca(gsty().city?16:nap?17:ALP_GX,nap?ALP_GY-5:ALP_GY,-1,0,0,nap);
+    if(gsty().city)return;
     face=face||{};const eyes=face.eyes||(mood==='sleepy'?'shut':'open'),y=ALP_GY+(nap?9:0),hx=ALP_GX-8-(nap?1:0),ex=hx-1,ey=y-26;
     if(eyes!=='open'&&!nap){const k='#2a2430',ux=hx-1;R(ux,ey,1,1,'#f4ecdc');   /* a curved eye: happy is a little arch, shut a little smile */
       if(eyes==='happy'){R(ux-1,ey,1,1,k);R(ux,ey-1,1,1,k);R(ux+1,ey,1,1,k);}   /* a small ^ (Sisi, 16 Dec 2026: the wide arch looked odd) */else{R(ux-1,ey,1,1,k);R(ux,ey+1,2,1,k);R(ux+2,ey,1,1,k);}}

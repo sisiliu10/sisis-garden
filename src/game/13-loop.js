@@ -208,7 +208,7 @@ function render(t){
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,-camXr,-camR);
-  if(!['fairy','gothic'].includes(gsty().back)){clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
+  if(!['neon','fairy','gothic'].includes(gsty().back)){clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
   drawRainbow(t,skyState().night);}
   g.save();g.translate(VX,OY-camR);
   if(moving&&moveHover){const ok=canPlace(moving,moveHover.x,moveHover.y),x=Math.round(moveHover.x),y=Math.round(moveHover.y);g.globalAlpha=.5;

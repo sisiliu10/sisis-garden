@@ -1,7 +1,7 @@
 /* ================= garden styles: a whole themed garden at once (Sisi, 17 Dec 2026) =================
    "Personalisierung sollte nicht nur sein, welche Möbel ich habe, sondern komplett: Motto-Garten" (sci-fi, cottagecore,
    bricks, wizard school, y2k). A style changes the ground, the hedge, the fence and gate, the house, the fountain, the pool
-   deck, the bed edges, the sky and the music in one go; the garden's layout never moves. Drafts: Cottagecore (mushroom house, deep wood, moss) and Neon City (a cyberpunk hill city after Chongqing; Sisi 17 Dec 2026, instead of a brutalist one).
+   deck, the bed edges, the sky and the music in one go; the garden's layout never moves. Drafts: Cottagecore (mushroom house, deep wood, moss) and 2084 (a cyberpunk hill city after Chongqing; Sisi 17 Dec 2026, instead of a brutalist one).
    A style is data: the parts it sets (sky, lawn, hedge, fence, house, well, deck, bed, music). Draw code asks gsty() for a
    part and falls back to the classic look when the part is missing, so a new style only needs its own entry here (and
    art for the parts that are new), and mixing single parts later is a matter of picking parts from two entries.
@@ -17,11 +17,11 @@ var GSTYLES=[
     lawn:['#3c8a3a','#2f7a3a','#4f9e43'],ground:'crocus',meadows:[[34,292,30,10],[206,298,28,10]],wild:['#c9a6e8','#f4a7b9','#fffdf7','#eba3bb'],
     play:{post:'#cfd6da',postL:'#ffffff',chute:'#f4a7b9',chuteL:'#fde4d0',chuteD:'#b97a8c',plank:'#fffdf7',plankL:'#ffffff',plankD:'#cfd6da',seat:'#a8e0da',seatD:'#6f9474'},
     pond:1,mail:['#6f9474','#b8e0a8','#5f9a50','#4a3830'],fence:'picket',house:'mushroom',houses:['mushroom','fairy'],birdbath:1,firepit:1,ivy:1,frogs:1,deck:'stone',music:'fairy'},
-  {id:'gsneon',n:'Neon City',p:1500,
-    sky:['#17132e','#b97a8c'],haze:['#6a3aa0','#c96f6f'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#1f5a2e','#10241a','#2f7a3a'],ground:'neongrass',
-    path:['#4a3830','#3b2a22','#6a3aa0'],
-    play:{post:'#1d1a22',postL:'#4a3830',chute:'#ff5fa8',chuteL:'#f4a7b9',chuteD:'#6a3aa0',plank:'#4a3830',plankL:'#a8e0da',plankD:'#1d1a22',seat:'#ff5fa8',seatD:'#6a3aa0'},
-    mail:['#4a3830','#ff5fa8','#3b2a22','#1d1a22'],fence:'wall',house:'tower',deck:'neon',basin:1,bed:'concrete',music:'neon'},
+  {id:'gsneon',n:'2084',p:1500,
+    sky:['#040e21','#235478'],haze:['#345973','#437899'],back:'neon',cloud:'none',band:'wall',city:1,lamps:1,npond:1,lawn:['#1d3547','#112434','#39586a'],ground:'neongrass', /*palette:off*/
+    path:['#375368','#122b3e','#859fac'], /*palette:off*/
+    play:{post:'#091a2a',postL:'#748fa3',chute:'#1b5267',chuteL:'#75ffff',chuteD:'#082437',plank:'#283d52',plankL:'#87e9fc',plankD:'#081729',seat:'#e44733',seatD:'#742735'}, /*palette:off*/
+    mail:['#203849','#f3422d','#102a3c','#081726'],fence:'wall',house:'tower',deck:'neon',basin:1,bed:'concrete',music:'neon'}, /*palette:off*/
   {id:'gsgoth',n:'Dark Academia',p:1500,
     sky:['#221a42','#b97a8c'],haze:['#664669','#664669'],back:'gothic',cloud:['#7a90c2','#cfd6da'],
     band:'#10241a',bush:['#10241a','#1f5a2e','#3c8a3a'],rose:['#221a42','#2a2430'],
@@ -70,7 +70,7 @@ let gsSig=null;
 let gsAdminDone=false;
 function gsAdminOwn(){if(gsAdminDone||visiting||!myId||myId!==OWNER_ID||typeof walReady==='undefined'||!walReady[walletKey()])return;gsAdminDone=true;
   const w=wallet(),add=GSTYLES.filter(q=>q.id&&!w.own.includes(q.id)).map(q=>q.id);if(add.length){w.own.push(...add);saveWallet();}}
-/* ---- Neon City pool (Sisi, 18 Dec 2026 "JA"): a dark tiled deck, the water deep teal, a neon tube round the edge
+/* ---- 2084 pool (Sisi, 18 Dec 2026 "JA"): a dark tiled deck, the water deep teal, a neon tube round the edge
    (pink on the far and left side, mint on the near and right side; flat colours, no glow), chrome ladder ---- */
 function gsNeonDeck(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;
   R(P.x0-7,P.y0-7,w+14,h+14,'#2d2d35');R(P.x0-7,P.y0-7,w+14,1,'#4a3830');R(P.x0-7,P.y1+6,w+14,1,'#1d1a22');
@@ -78,18 +78,18 @@ function gsNeonDeck(P,t){const w=P.x1-P.x0,h=P.y1-P.y0;
   R(P.x0-1,P.y0-1,w+2,h+2,'#1d1a22');
   [P.x0+6,P.x0+12].forEach(lx=>{R(lx,P.y0-6,1,9,'#cfd6da');R(lx+1,P.y0-6,1,9,'#9f9ca2');});R(P.x0+6,P.y0-2,7,1,'#cfd6da');}
 function gsNeonEdge(P,t){const on=Math.floor(t*3)%23!==0;   /* now and then the tube flickers */
-  const a=on?'#ff5fa8':'#b97a8c',b='#a8e0da';
+  const a=on?'#48e7ff':'#356b81',b='#a8e0da'; /*palette:off*/
   R(P.x0,P.y0,P.x1-P.x0,1,a);R(P.x0,P.y0,1,P.y1-P.y0,a);R(P.x0,P.y1-1,P.x1-P.x0,1,b);R(P.x1-1,P.y0,1,P.y1-P.y0,b);
   R(P.x0+1,P.y0+1,P.x1-P.x0-2,1,'#2f7590');}
-/* ---- the flamingo as a neon sign (Neon City): the outline traced in one pink tube on a dark stand, flickers sometimes ---- */
-function gsNeonFlamingo(x,y,t){const on=Math.floor(t*4+x)%37!==0,c=on?'#ff5fa8':'#b97a8c',hi=on?'#f4a7b9':'#b97a8c';
+/* ---- the flamingo as a neon sign (2084): the outline traced in one pink tube on a dark stand, flickers sometimes ---- */
+function gsNeonFlamingo(x,y,t){const on=Math.floor(t*4+x)%37!==0,c=on?'#48e7ff':'#356b81',hi=on?'#f4a7b9':'#356b81'; /*palette:off*/
   R(x-1,y-1,3,2,'#1d1a22');R(x,y-8,1,7,'#4a3830');
   const P=(a,b,w,h)=>R(x+a,y+b,w,h,c);
   P(-5,-15,9,1);P(-6,-14,1,4);P(-5,-10,9,1);P(4,-14,1,4);P(3,-15,1,1);   /* body */
   P(3,-23,1,8);P(3,-25,3,1);P(6,-24,1,1);P(2,-24,1,1);P(7,-23,2,1);   /* neck, head, beak */
   P(0,-9,1,9);P(-2,-9,1,5);P(-3,-5,1,1);   /* the legs, one tucked */
   R(x-4,y-15,2,1,hi);R(x+3,y-21,1,2,hi);R(x+4,y-24,1,1,'#fffdf7');}
-function gsTick(){gsAdminOwn();if(scene!=='garden')return;const id=gsty().sig;if(id===gsSig&&id===window.__gsBg)return;gsSig=id;const title=document.getElementById('title');title.classList.toggle('academy',gsty().id==='gsgoth');title.classList.toggle('enchanted',gsty().id==='gscot');if(bg.width&&window.__gsBg!==undefined&&window.__gsBg!==id)drawBG();}   /* redraw whenever the backdrop was drawn with another style (Sisi, 18 Dec 2026: it showed a mix after loading) */
+function gsTick(){gsAdminOwn();if(scene!=='garden')return;const id=gsty().sig;if(id===gsSig&&id===window.__gsBg)return;gsSig=id;const title=document.getElementById('title');title.classList.toggle('sf84',!!gsty().city);title.classList.toggle('academy',gsty().id==='gsgoth');title.classList.toggle('enchanted',gsty().id==='gscot');if(bg.width&&window.__gsBg!==undefined&&window.__gsBg!==id)drawBG();}   /* redraw whenever the backdrop was drawn with another style (Sisi, 18 Dec 2026: it showed a mix after loading) */
 
 /* ---- woven willow (wattle): the fence, the bed edges, the farm fence. Rods run sideways over and under the stakes ---- */
 const WTL={lit:'#dfa868',a:'#c69f72',b:'#a06c48',dk:'#6b4430',post:'#8a5a36'};
@@ -216,28 +216,74 @@ function drawMushroom(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,glas
   const cy=b-26;
   if(win){for(let a=-31;a<=31;a++){const u=a/35,h=Math.round(Math.sqrt(1-u*u)*25),d=Math.max(1,Math.round(5-Math.abs(a)/7)+((a*5)%3===0?1:0));R(c+a,cy-h,1,d,'#ffffff');R(c+a,cy-h+d,1,1,'#cfd6da');}R(c+18,cy-28,8,1,'#ffffff');}}
 
-/* ---- the tower house (Neon City, house kind ''): a narrow stacked building, each floor a little shifted, lit windows,
+/* ---- the tower house (2084, house kind ''): a narrow stacked building, each floor a little shifted, lit windows,
    air-conditioner boxes, a tall neon sign with blocky glyphs, a water tank on the roof ---- */
-function drawTower(t){const c=HC,b=HB,win=winterOn(),nn=skyState().night,blink=Math.floor(t*2)%5!==0;
-  const lit=k=>k%3===0?'#2d2d35':k%3===1?'#f2d16b':'#a8e0da';
-  const floor=(x,y,w,h,k)=>{R(x-1,y-1,w+2,h+1,'#1d1a22');R(x,y,w,h,k%2?'#221a42':'#2d2d35');R(x,y,w,1,'#6a3aa0');
-    for(let wx=x+3,n=k;wx<x+w-4;wx+=7,n++){R(wx,y+3,4,h-6,'#1d1a22');R(wx+1,y+4,2,h-8,lit(n+((nn>.5)?1:0)));}
-    R(x+w-4,y+h-5,4,3,'#9f9ca2');R(x+w-4,y+h-5,4,1,'#cfd6da');};
-  floor(c-20,b-16,34,16,0);floor(c-16,b-30,36,14,1);floor(c-22,b-44,32,14,2);floor(c-14,b-56,26,12,3);
-  R(HX-4,b-12,8,12,'#1d1a22');R(HX-3,b-11,6,11,'#221a42');R(HX-6,b-14,12,2,'#ff5fa8');R(HX-6,b-12,12,1,'#6a3aa0');R(HX-6,b-1,12,1,'#4a3830');
-  const sx=c+20,sy=b-54;R(sx-1,sy-1,9,40,'#1d1a22');R(sx,sy,7,38,'#221a42');
-  // The vertical BLOOM sign and striped shop canopy.
-  const letters=[[30,17,30,17,30],[16,16,16,16,31],[14,17,17,17,14],[14,17,17,17,14],[17,27,21,17,17]];
-  letters.forEach((rows,k)=>rows.forEach((bits,j)=>{for(let i=0;i<5;i++)if(bits&(16>>i))R(sx+1+i,sy+2+k*7+j,1,1,k===2&&!blink?'#f4a7b9':k%2?'#a8e0da':'#ff5fa8');}));
-  for(let i=0;i<6;i++)R(HX-9+i*3,b-15,3,3,i%2?'#ff5fa8':'#f4a7b9');
-  for(const [x,y,w] of [[c-23,b-32,14],[c+2,b-18,16],[c-14,b-46,11]]){
-    R(x,y,w,2,'#1d1a22');R(x,y,w,1,'#a8e0da');
-    for(let i=0;i<w-1;i+=3){R(x+i,y-3,2,3,'#2f7a3a');R(x+i,y-4,2,1,'#84bc52');R(x+i+1,y-5,1,1,'#ff5fa8');}
+function sfDog(x,y,d,f,t,sleep){
+  const k='#071221',m='#455c70',l='#95adbe',c='#75fcff',red='#ff4531'; /*palette:off*/
+  const p=(a,b,w,h,col)=>R(d<0?x-a-w+1:x+a,y+b,w,h,col);
+  ell(x,y,13,2,'rgba(3,10,19,.55)');
+  if(sleep){p(-8,-2,20,3,k);p(6,-1,6,1,l);}else for(let j=0;j<4;j++){
+    const side=j%2?1:-1,u=side*(j<2?5:8),a=f?((f+j+(j<2?0:1))%2?2:-2):0;
+    p(u-1,-11,3,6,k);p(u,-9,1,3,j<2?m:l);
+    p(u+a-1,-6,3,6,k);p(u+a,-5,1,4,m);p(u+a-1,-2,4,2,k);p(u+a,-2,2,1,l);
+    p(u-1,-7,3,2,m);p(u,-7,1,1,c);
   }
-  R(sx+3,sy+38,1,6,'#1d1a22');
-  R(c-8,b-63,10,7,'#1d1a22');R(c-7,b-62,8,6,'#9f9ca2');R(c-7,b-62,8,1,'#cfd6da');R(c-6,b-57,1,2,'#1d1a22');R(c,b-57,1,2,'#1d1a22');
-  if(win){R(c-14,b-57,26,1,'#ffffff');R(c-7,b-63,8,1,'#ffffff');}}
-/* little things with character for the Fairy Garden */
+  y+=(sleep?8:f===2?1:0);
+  for(let j=0;j<7;j++)p(-9-j,-13+Math.floor(j*(sleep?.5:Math.sin(t*3)*.35-.5)),2,2,k);
+  p(-9,-15,18,7,k);p(-8,-15,13,1,l);p(-8,-14,9,3,m);p(-8,-14,2,2,l);p(-4,-14,2,2,l);p(-5,-10,8,2,k);
+  p(-7,-12,4,1,c);p(-2,-14,5,4,'#1c3446');p(-1,-14,3,1,l); /*palette:off*/
+  p(3,-17,7,10,k);p(5,-19,6,6,k);p(6,-18,2,4,m);p(4,-15,2,1,l);
+  p(4,-13,4,4,m);p(5,-12,2,2,red);p(3,-17,5,1,red);
+  y+=sleep?6:0;
+  p(5,-23,8,6,k);p(10,-21,6,3,k);p(6,-22,5,1,l);p(6,-23,3,1,m);p(10,-19,4,1,l);p(11,-20,4,1,m);
+  for(let j=0;j<2;j++){p(5+j*4,-27,1,5,k);p(6+j*4,-25,1,3,k);}
+  p(8,-21,4,1,sleep?m:c);p(12,-18,3,1,'#78929e'); /*palette:off*/
+}
+function drawTower(t){
+  const x=HC-34,y=HB,k='#081526',m='#354e62',l='#8399a2',c='#61f9ff',r='#fa412b'; /*palette:off*/
+  ell(HC,y+1,36,4,'rgba(6,14,24,.5)');
+  R(x,y-42,68,43,k);R(x+1,y-43,66,2,l);R(x+2,y-41,64,3,m);
+  for(let i=0;i<4;i++){const a=x+4+i*6;R(a,y-49-i%2*4,5,6+i%2*4,k);R(a+1,y-48-i%2*4,1,5+i%2*4,l);R(a+2,y-47,2,1,r);}
+  R(x+18,y-61,1,16,k);R(x+18,y-61,1,2,r);
+  R(x+47,y-52,3,10,m);for(let i=0;i<15;i++){const v=y-50-Math.round((i-7)**2*.08+i*.28);R(x+40+i,v,1,3,k);R(x+40+i,v,1,1,l);}
+  R(x+6,y-37,57,16,'#135271'); /*palette:off*/
+  for(const a of [9,16,23,55]){
+    R(x+a,y-35,6,14,k);for(let j=0;j<6;j++)R(x+a+1,y-34+j*2,3,1,j===4?r:'#34a5b7'); /*palette:off*/
+  }
+  for(let i=0;i<10;i++){R(x+31+i,y-24-i,4,4,'#892e28');R(x+31+i,y-24-i,3,2,r);R(x+42+i,y-33+Math.floor(i*.49),2,3,r);} /*palette:off*/
+  for(const [a,b] of [[32,23],[42,32],[51,28]]){disc(x+a,y-b,2,k);R(x+a,y-b,1,1,l);}
+  R(x+49,y-26,1,3,k);R(x+52,y-26,1,3,k);
+  for(let j=0;j<18;j++){R(x+Math.floor((18-j)*.55),y-38+j,5,1,m);R(x+Math.floor((18-j)*.55),y-38+j,1,1,l);}
+  R(x+26,y-38,20,1,c);R(x+2,y-21,64,1,l);R(x+1,y-20,66,2,m);
+  for(let i=0;i<4;i++){const a=x+[2,10,41,58][i];R(a,y-17,7,17,m);R(a+1,y-17,1,16,l);for(let j=0;j<4;j++)R(a+2,y-14+j*3,4,2,k);}
+  R(HX-9,y-17,18,17,'#243c50');R(HX,y-16,1,16,c);R(HX-6,y-18,12,2,r);R(HX-9,y,18,1,l); /*palette:off*/
+  for(const a of [-10,9])for(let j=0;j<4;j++)R(HX+a,y-9+j*2,2,1,'#ffa948'); /*palette:off*/
+  R(x+49,y-15,8,9,'#285064');R(x+50,y-14,6,2,c);R(x+50,y-10,Math.floor(t*5)%6+1,1,c); /*palette:off*/
+}
+function sfTanks(t){
+  const x=SL.x,y=SL.y,k='#081726'; /*palette:off*/
+  for(let j=0;j<3;j++){
+    const a=x-21+j*20;
+    R(a-2,y-45,4,10,k);R(a-1,y-45,1,10,'#7e99aa');R(a-2,y-46,16,3,k); /*palette:off*/
+    R(a-9,y-38,18,39,k);R(a-7,y-35,14,28,'#096172');R(a-5,y-35,10,28,'#0c394f'); /*palette:off*/
+    for(let i=0;i<22;i++){
+      const b=a+Math.round(Math.sin(i*.32+j)*2);
+      R(b-1,y-8-i,2,1,'#5be7a4');if(i%5===1)R(b-(i%2?3:0),y-10-i,4,2,'#21b776'); /*palette:off*/
+    }
+    for(let i=0;i<4;i++)R(a-4+(j+i*3)%8,y-9-(Math.floor(t*6)+i*7+j)%24,1,1,'#91fbff'); /*palette:off*/
+    for(const d of [-7,6])R(a+d,y-35,1,29,'#57d6dc'); /*palette:off*/
+    for(const b of [y-38,y-6]){R(a-8,b,16,5,'#3b5163');R(a-8,b,16,1,'#95aab4');R(a-5,b+2,10,1,'#60ffff');} /*palette:off*/
+  }
+}
+function drawBasin(t){
+  const x=FOUNT.x,y=FOUNT.y,k='#071422',c='#56faff'; /*palette:off*/
+  for(const [w,h,col] of [[26,10,k],[24,8,'#678392'],[23,7,'#162638'],[19,5,'#247993'],[18,4,k]])ell(x,y,w,h,col); /*palette:off*/
+  R(x-8,y+7,16,1,c);
+  const a=y-16+Math.round(Math.sin(t*2)*2);
+  for(const d of [-1,1]){R(x+(d<0?-13:3),a,10,2,k);R(x+d*12-3,a-2,7,3,k);R(x+d*12-6,a-3,12,1,c);}
+  R(x-6,a-3,12,8,k);R(x-4,a-4,8,2,'#9babb4');R(x-3,a,6,2,c);R(x+4,a+2,1,1,'#ff4534'); /*palette:off*/
+  for(let i=0;i<3;i++)R(x-3+i*3,a+7+(i+Math.floor(t*9))%5,1,3,'#40b8cd'); /*palette:off*/
+}
 function gsCrocus(x,y,n){const C=[['#c9a6e8','#6a3aa0'],['#fffdf7','#c9a6e8'],['#f2d16b','#f2a03a'],['#f4a7b9','#e8506c']][n%4];
   for(let j=0;j<5;j++){const cx=x+[-4,-1,2,5,1][j],cy=y+[0,-2,1,-1,2][j];R(cx,cy,1,3,'#2f7a3a');R(cx-1,cy+1,1,2,'#4f9e43');R(cx-1,cy-3,3,3,C[0]);R(cx,cy-3,1,2,C[1]);R(cx,cy-4,1,1,C[0]);}}
 function gsBunny(x,y,d,win){const f=(a,b,w,h,c)=>R(d>0?x+a:x-a-w+1,y+b,w,h,c);
@@ -333,76 +379,94 @@ function gsBack(k,hz,W0,win){
 /* Distant and middle districts are cached in the backdrop. Keep the train in world
    coordinates so zooming or walking doesn't reset its position. */
 function gsNightCity(hz,w,win){
-  const r=rng(41),ink='#17132e',pink='#ff5fa8',mint='#a8e0da',violet='#6a3aa0';
-  const moon=Math.floor(w*.68);
-  for(let i=0;i<w/4;i++)R(Math.floor(r()*w),hz-101+Math.floor(r()*55),1,1,i%4?'#c9a6e8':mint);
-  disc(moon,hz-73,12,'#f4a7b9');
-  for(let j=0;j<5;j++)R(moon-13,hz-72+2*j,27,1,j<3?'#b97a8c':violet);
-  for(let layer=0;layer<3;layer++){
-    const body=[violet,'#221a42',ink][layer],edge=['#b97a8c','#6a3aa0','#2f7590'][layer];
-    const base=hz+21;
-    for(let x=-5;x<w;){
-      const width=8+Math.floor(r()*9)+layer*3;
-      const top=hz-32+layer*16-Math.floor(r()*28)-Math.round(9*Math.cos((x-15)*.055));
-      R(x,top,width,base-top,body);R(x,top,width,1,edge);R(x,top,1,base-top,edge);
-      R(x+3,top-3,width-6,3,body);
-      if(r()<.48){R(x+4,top-9,1,7,body);R(x+4,top-10,1,1,pink);}
-      for(let y=top+4;y<base-2;y+=4)for(let u=x+3;u<x+width-2;u+=4)
-        if(r()<.42)R(u,y,2,1,layer===0?'#c9a6e8':r()<.65?edge:r()<.6?'#f2d16b':mint);
-      if(layer===1&&width>13){R(x+width-3,top+2,1,12,r()<.5?pink:mint);}
-      if(win&&layer===2)R(x+1,top-1,width-2,1,'#cfd6da');
-      x+=width;
-    }
+  const r=rng(2084),h=hz-8,mini=w<100,s=mini?.29:1;
+  X.save();X.translate(Math.floor(w/2),h);X.scale(s,s);
+  const a=Math.ceil(w/2/s)+2;
+  for(let i=0;i<2*a;i++){
+    const u=i-a,hh=Math.floor(12+4*Math.sin(u*.084)+4*Math.cos(u*.035));
+    R(u,-hh,1,hh+3,'#294766'); /*palette:off*/
   }
-  /* The spire, observation decks and rooftop beacon. */
-  const cx=Math.floor(.45*w);
-  R(cx,hz-82,1,52,ink);R(cx,hz-83,1,2,pink);
-  for(let i=0;i<5;i++){R(cx-2-i,hz-71+i*6,5+2*i,12,ink);R(cx-2-i,hz-71+i*6,5+2*i,1,i%2?mint:pink);}
-  R(cx-7,hz-41,15,54,ink);R(cx-5,hz-40,2,24,violet);R(cx+4,hz-40,1,24,mint);
-  const rail=hz-8;
-  for(let x=6;x<w;x+=34){R(x,rail+2,4,21,ink);R(x,rail+2,1,21,violet);R(x-3,rail+3,10,3,ink);}
-  R(0,rail,w,4,ink);R(0,rail,w,1,'#7a90c2');R(0,rail+2,w,1,'#2f7590');
-  for(let x=(w<100?4:OX+13),i=0;x<w-15;x+=58,i++)gsCitySign(x,rail-23-(i%2)*8,i);
-}
-/* Pixel signs: a crescent, a sprout, a heart and a steaming cup. */
-function gsCitySign(x,y,i){
-  const dots=[[30,56,48,48,49,59,30],[0,99,119,62,8,8,8],[0,54,127,127,62,28,8],[20,40,0,126,69,62,0]][i%4];
-  const tube=i%2?'#a8e0da':'#ff5fa8';
-  R(x-1,y-1,15,14,'#1d1a22');R(x,y,13,12,tube);R(x+1,y+1,11,10,'#221a42');
-  for(let j=0;j<7;j++)for(let k=0;k<7;k++)if(dots[j]&(64>>k))R(x+3+k,y+2+j,1,1,tube);
+  for(let i=-a;i<a;i+=4){let y=-4-Math.floor(r()*12);R(i,y,4,-y,'#193452');R(i+1,y+2,1,1,'#ffb485');} /*palette:off*/
+  R(-a,0,2*a,25,'#113350'); /*palette:off*/
+  for(let i=0;i<a*2;i++)R(Math.floor(r()*2*a)-a,Math.floor(r()*20),2+Math.floor(r()*6),1,i%4?'#205170':'#437997'); /*palette:off*/
+  // Western server district
+  for(let x=-a;x<0;x+=9){
+    const y=-14-Math.floor(r()*27);
+    R(x,y,8,1-y,'#193d5e');R(x,y,1,1-y,'#28597a'); /*palette:off*/
+    for(let i=y+2;i<0;i+=3)if(r()>.3)R(x+2,i,4,1,r()<.25?'#fea371':'#579ab4'); /*palette:off*/
+  }
+  for(const [x,y,w] of [[-117,-53,17],[-90,-72,23],[-57,-49,14],[-36,-29,22]]){
+    const k='#07182e'; /*palette:off*/
+    R(x+3,y-6,w-7,9,k);R(x+4,y-15,1,15,k);R(x+4,y-15,1,2,'#ff553b'); /*palette:off*/
+    R(x,y,w,1-y,k);R(x,y,3,-y,'#254668');R(x+w-4,y,3,-y,'#132f4c'); /*palette:off*/
+    for(let i=y+3;i<-2;i+=4){
+      R(x+4,i,w-9,1,'#214963');R(x+5,i,2,1,r()<.4?'#ec725b':'#6dcadf'); /*palette:off*/
+      if(i%3)R(x+w-3,i,1,2,'#9cc7d5'); /*palette:off*/
+    }
+    R(x+1,y+1,w-2,1,'#7cbece'); /*palette:off*/
+    for(let j=0;j<4;j++)R(x+4+j*3,Math.floor(r()*6),2,1,'#41879e'); /*palette:off*/
+  }
+  for(const [x,y,w] of [[-108,-32,23],[-73,-21,23],[-51,-14,22]]){
+    R(x,y,w,5,'#07182c');R(x,y+1,w,1,'#4493b6');for(let i=1;i<w;i+=4)R(x+i,y+1,2,1,'#affaff'); /*palette:off*/
+  }
+  for(let j=0;j<3;j++){
+    const x=-85+j*5;
+    R(x,-66,2,45,'#822139');R(x,-66,1,45,'#ff4c34'); /*palette:off*/
+    for(let i=0;i<5;i++)R(x,-61+9*i,2,2,'#1f2c42'); /*palette:off*/
+    for(let i=0;i<10;i++)R(x+Math.floor(r()*3),i,3,1,i%3?'#dc3936':'#843246'); /*palette:off*/
+  }
+  for(let j=0;j<2;j++)for(let x=-7+j*9;x<a;){
+    const w=6+Math.floor(r()*10),y=-Math.floor((16+r()*38)*(x<45?.42:1))+j*16;
+    R(x,y,w,16-y,j?'#0c1c32':'#143553');R(x,y,2,14-y,'#256082'); /*palette:off*/
+    for(let v=y+2;v<12;v+=3)for(let k=3;k<w-1;k+=3)if(r()<.48)R(x+k,v,2,1,r()<.25?'#ffc68b':'#5eabc4'); /*palette:off*/
+    if(j===0&&x>51){R(x+3,y-9,1,10,'#13324c');R(x+3,y-9,1,1,'#ff5845');} /*palette:off*/
+    x+=w;
+  }
+  for(const [x,y,w] of [[58,-57,12],[74,-75,16],[93,-52,10]]){
+    R(x,y,w,-y,'#0c1c31');R(x+3,y-4,w-6,5,'#0b1930');R(x+3,y-6,w-6,2,'#56e3fc'); /*palette:off*/
+    for(let j=0;j<3;j++)R(x+2+j*3,y+1,1,-y-5,j===0?'#87eaff':'#2878a0'); /*palette:off*/
+    for(let i=y+4;i<0;i+=8){R(x-1,i,w+2,3,'#0a1f39');R(x,i,w,1,'#38678d');R(x+w-4,i+1,3,1,'#ff6646');} /*palette:off*/
+  }
+  for(let j=0;j<29;j++)ell(Math.floor(r()*a),Math.floor(r()*10)-4,15,3,'rgba(125,179,213,.13)');
+  for(let x=-a;x<a;x++){let y=14-Math.floor(x*.092);R(x,y,1,27-y,'#0b182a');R(x,y,1,1,'#7395a9');R(x,y+2,1,1,'#345269');if(x%10===0)R(x,y+1,2,1,'#5df6ff');} /*palette:off*/
+  X.restore();
 }
 function gsSkyTrain(t){
-  const span=240+2*OX+84, x=Math.floor(t*13%span)-OX-78;
-  for(let i=0;i<3;i++){
-    const u=x+i*25;
-    R(u,89,24,6,'#7a90c2');R(u+1,88,22,6,'#eef3f2');R(u,90,24,3,'#221a42');
-    for(let j=2;j<22;j+=5)R(u+j,90,3,2,'#a8e0da');
-    R(u,94,24,1,'#ff5fa8');R(u+2,95,20,1,'#17132e');
-    if(i===2){R(u+23,92,2,3,'#cfd6da');R(u+24,93,2,1,'#fffdf7');}
-  }
-}
-/* Projection plinths at the lawn edges, behind all interactive objects. */
-function gsHoloGarden(t){
-  for(const [x,y,j] of [[15,200,0],[222,236,1],[16,305,2],[218,331,3]]){
-    const c=j%2?'#ff5fa8':'#a8e0da',shade=j%2?'#6a3aa0':'#2f7590';
-    ell(x,y,8,3,'#10241a');ell(x,y-1,7,2,'#17132e');ell(x,y-2,5,1,c);
-    const b=y-6+Math.round(1.3*Math.sin(t*1.7+j));
-    R(x,b-13,1,14,c);
-    for(let i=0;i<3;i++){
-      const d=(i+j)%2?1:-1,by=b-i*4;
-      for(let k=1;k<=6;k++){
-        const h=Math.min(k,7-k),py=by-Math.floor(k*.7);
-        R(x+d*k,py-h,1,h+1,shade);R(x+d*k,py-h,1,1,c);
-      }
+  const x=120+Math.floor(t*22%(330+2*OX))-210-OX;
+  for(let j=0;j<3;j++){
+    const u=x+j*24,y=109-Math.floor((u-120)*.092);
+    for(let a=0;a<23;a++){
+      const v=y-Math.floor(a*.092);
+      R(u+a,v-7,1,7,'#bd3329');R(u+a,v-7,1,1,'#ff7152');R(u+a,v-5,1,3,'#0a1929'); /*palette:off*/
+      if(a%5<3)R(u+a,v-5,1,2,'#82cfdb');R(u+a,v-1,1,1,'#511e29'); /*palette:off*/
     }
-    const a=b-15;
-    for(const d of [-1,1]){R(x+3*d-1,a-2,3,3,c);R(x+2*d-1,a+1,3,2,c);}
-    R(x-1,a-4,3,4,c);R(x-1,a,3,2,'#fffdf7');
-    for(let i=0;i<3;i++)R(x-7+(i*5+j*3)%15,b-((Math.floor(t*5)+i*7+j)%22),1,1,c);
+    if(j===2)R(u+22,y-5,2,1,'#fff2bb'); /*palette:off*/
   }
 }
-
-/* ---- the ground: moss and clover (Cottagecore), dark street tiles (Neon City) ---- */
+function gsHoloGarden(t){
+  for(let i=0;i<48;i++){
+    const x=(i*67+Math.floor(t*9))%(240+2*OX)-OX,y=(i*41+Math.floor(t*(65+i%4*11)))%425;
+    R(x,y,1,3,'rgba(159,222,255,.21)');
+  }
+}
+function sfFloor(gt,w,h){
+  const rand=rng(2084);
+  for(let y=gt;y<h;y+=18)for(let x=(y-gt)%36?-18:0;x<w;x+=36){
+    R(x,y,36,18,'#112434');R(x+1,y+1,35,17,rand()<.52?'#20394a':'#1d3547');R(x+2,y+1,33,1,'#324f60'); /*palette:off*/
+    for(const a of [3,33])R(x+a,y+3,1,1,'#122535'); /*palette:off*/
+    if(rand()<.15)for(let j=0;j<5;j++)R(x+20+j*2,y+13,1,3,'#102637'); /*palette:off*/
+  }
+  for(const [x,y,c] of [[60,158,'255,68,49'],[89,157,'55,225,249'],[200,171,'79,251,238'],[120,262,'70,208,246'],[52,390,'90,220,239']])
+    for(let j=0;j<39;j++)R(x+OX-8+Math.floor(rand()*10),y+OY+j,Math.floor(rand()*10)+3,1,'rgba('+c+','+((40-j)*.009)+')');
+  for(let j=0;j<w*(h-gt)/169;j++)R(Math.floor(rand()*w),gt+Math.floor(rand()*(h-gt)),2+Math.floor(rand()*6),1,'rgba(137,206,228,.16)');
+}
+function gsWall(x,y,w,h,win){
+  R(x,y,w,h,'#0b1725');R(x,y,w,1,'#7291a2');R(x,y+2,w,1,'#21435b'); /*palette:off*/
+  for(let k=0;k+12<=w;k+=14){
+    R(x+k,y+4,13,h-5,'#21394b');R(x+k+1,y+4,10,1,'#3b5c6e');R(x+k+2,y+h-3,8,1,k%56?'#152739':'#4ef2fa'); /*palette:off*/
+    if(h>15){R(x+k+2,y+7,9,10,'#0b1b2b');for(let j=0;j<4;j++)R(x+k+3,y+8+j*2,7,1,'#345268');} /*palette:off*/
+  }
+}
 function gsGround(k,gt,W0,H0,win){const r=rng(19);
   if(gsIsTheme(k)){gsThemeGround(k,gt,W0,H0,win);return;}
   if(k==='moss'){
@@ -418,19 +482,10 @@ function gsGround(k,gt,W0,H0,win){const r=rng(19);
     [[74,238,22]].forEach(([a,b,r0])=>pool(a,b,r0));   /* only the fire lights the grass (Sisi: no mini lanterns) */
     if(!win)[[30,178],[106,178],[98,272],[144,274],[64,404],[176,404]].forEach(([a,b],n)=>gsCrocus(...at(a,b),n));
     [[62,306,1]].forEach(([a,b,d])=>gsBunny(...at(a,b),d,win));}
-  else if(k==='neongrass'){const r=rng(77);   /* a night meadow (Sisi: "soll immer noch eine Wiese sein"): dark grass, a few neon garden lights */
-    for(let i=0;i<W0*(H0-gt)/700;i++){const x=Math.floor(r()*W0),y=gt+6+Math.floor(r()*(H0-gt-6));
-      if(r()<.82){const c=r()<.5?'#2f7a3a':'#3c8a3a';R(x,y,1,2,c);R(x+2,y,1,2,c);R(x+1,y+1,1,1,c);}
-      else if(r()<.5){R(x,y-5,1,6,'#1d1a22');R(x-1,y-7,3,2,r()<.5?'#ff5fa8':'#a8e0da');}
-      else{const c=r()<.5?'#ff5fa8':'#a8e0da';R(x,y,1,3,'#2f7a3a');R(x-1,y-1,3,1,win?'#ffffff':c);}}}}
-
-/* ---- a dark wall with a neon tube: the band behind the garden, the hedge with the gate, the farm fence ---- */
-function gsWall(x,y,w,h,win){R(x,y,w,h,'#2d2d35');R(x,y,w,1,'#ff5fa8');R(x,y+1,w,1,'#6a3aa0');R(x,y+h-1,w,1,'#1d1a22');
-  for(let k=x+16;k<x+w;k+=16){R(k,y+2,1,h-3,'#221a42');}
-  for(let k=x+6;k<x+w-4;k+=32){R(k,y+h-6,4,3,'#a8e0da');}
-  if(win)for(let i=0;i<w;i++){if((i*7)%11>1)R(x+i,y-1,1,1,'#ffffff');}}
+  else if(k==='neongrass')sfFloor(gt,W0,H0);
+}
 function gsWallFence(fy,gx0,gx1,win,W0){gsWall(-4,fy-9,gx0+4,12,win);gsWall(gx1+3,fy-9,W0+8-gx1,12,win);
-  [gx0,gx1].forEach(gx=>{R(gx-1,fy-15,5,19,'#1d1a22');R(gx,fy-14,3,18,'#2d2d35');R(gx+1,fy-14,1,18,gx===gx0?'#ff5fa8':'#a8e0da');});}
+  [gx0,gx1].forEach(gx=>{R(gx-1,fy-15,5,19,'#1d1a22');R(gx,fy-14,3,18,'#2d2d35');R(gx+1,fy-14,1,18,gx===gx0?'#48e7ff':'#a8e0da');});} /*palette:off*/
 
 /* ---- the wishing well in a ring of lavender, where the fountain stands (FOUNT, same spot, same footprint) ---- */
 function drawWell(t){const x=FOUNT.x,y=FOUNT.y,win=winterOn(),ice=iceOn();
@@ -458,21 +513,7 @@ function drawWell(t){const x=FOUNT.x,y=FOUNT.y,win=winterOn(),ice=iceOn();
   R(x-24,y-31,48,1,'#8a5a36');R(x-23,y-30,46,1,'#c99b5c');
   if(win){for(let i=0;i<4;i++){const w=6+i*2;for(let k=x-w;k<x+w;k++)if(i<2||(k*3)%5)R(k,y-39+i,1,1,'#ffffff');}}}
 
-/* ---- the reflecting basin (Neon City), where the fountain stands: a dark pool and a neon ring ---- */
-function drawBasin(t){const x=FOUNT.x,y=FOUNT.y,ice=iceOn(),win=winterOn(),on=Math.floor(t*1.5)%4!==0;
-  R(x-26,y-9,52,18,'#1d1a22');R(x-25,y-8,50,16,'#2d2d35');R(x-25,y-8,50,1,'#ff5fa8');R(x-25,y+6,50,2,'#221a42');
-  R(x-21,y-5,42,10,ice?'#cfd6da':'#2f7590');R(x-21,y-5,42,1,'#1d1a22');
-  if(!ice){for(let i=0;i<3;i++){const k=Math.floor(t*1.5+i*7)%34;R(x-19+k,y-2+i*2,6,1,'#a8e0da');}}else R(x-14,y-3,6,1,'#ffffff');
-  R(x,y-14,2,12,'#1d1a22');
-  const rc=on?'#ff5fa8':'#6a3aa0';for(let a=0;a<40;a++){const u=a/40*Math.PI*2;R(Math.round(x+Math.cos(u)*9),Math.round(y-24+Math.sin(u)*9),2,2,rc);}
-  // A floating seedling in the fountain ring.
-  const v=y-22+Math.round(Math.sin(t*2));
-  R(x,v-4,1,8,'#a8e0da');R(x-5,v-5,4,3,'#52a3b4');R(x-4,v-3,4,2,'#a8e0da');
-  R(x+1,v-6,5,3,'#52a3b4');R(x+1,v-4,3,2,'#a8e0da');R(x+3,v-6,3,1,'#fffdf7');
-  if(!ice)for(let i=0;i<4;i++){const w=3+Math.round(2*Math.sin(t*3+i));R(x-w,y-4+i*2,2*w,1,i%2?'#52a3b4':rc);}
-  if(win)R(x-25,y-9,50,1,'#ffffff');}
-
-/* ---- the pool deck in planks ---- */
+/* ---- the reflecting basin (2084), where the fountain stands: a dark pool and a neon ring ---- */
 function gsDeck(P){const x=P.x0-7,y=P.y0-7,w=P.x1-P.x0+14,h=P.y1-P.y0+14;
   R(x,y,w,h,'#c69f72');
   for(let yy=y,row=0;yy<y+h;yy+=4,row++){R(x,yy+3,w,1,'#a06c48');for(let k=x+(row%3)*7;k<x+w;k+=19)R(k,yy,1,3,'#a06c48');R(x,yy,w,1,row%2?'#dfa868':'#c69f72');}
@@ -573,7 +614,7 @@ window.__gstyle={get:()=>gsty().id,parts:()=>wallet().gp||'',give:id=>{const w=w
 function gsIsTheme(k){return ['gothic','courtyard','alpine','tropical'].includes(k);}
 function gsIsThemeHouse(k){return ['conservatory','pavilion','igloo','beachhut'].includes(k);}
 function gsIsThemeFence(k){return ['iron','lattice','winterrail','bamboo'].includes(k);}
-function gsVisualWinter(win,T){return T.ground==='alpine'||(T.ground!=='tropical'&&T.ground!=='courtyard'&&T.ground!=='gothic'&&T.back!=='fairy'&&win);}
+function gsVisualWinter(win,T){return T.ground==='alpine'||(!T.city&&T.ground!=='tropical'&&T.ground!=='courtyard'&&T.ground!=='gothic'&&T.back!=='fairy'&&win);}
 /* Dark Academia. World sprites use the same grid as the other gardens. */
 /* Garden-specific pixel art. Coordinates are relative to the existing movable objects. */
 function gardenLight(x,y,w,h){

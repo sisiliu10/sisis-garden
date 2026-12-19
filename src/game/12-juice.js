@@ -148,7 +148,7 @@ function placeMood(){
   if(scene==='house'&&hroom===3)return ['tree','none'];   // the treehouse: wind chimes
   if(scene==='house')return [hroom===0?recPick:'home','none'];if(scene==='island')return ['sea','waves'];
   if(scene==='thought'&&gxK&&GX[gxK]){if(gxK==='cave')return ['cave','fire'];const isl=GX[gxK].hub?gxK:GX[gxK].in;return [isl==='econ'?'econ':'phil',GX[gxK].hub?'waves':'none'];}
-  if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return [gsty().music||'garden',night?'none':'birds'];}return ['garden','none'];}
+  if(scene==='garden'){const night=typeof skyState==='function'&&skyState().night>.5;return [gsty().music||'garden',night||gsty().city?'none':'birds'];}return ['garden','none'];}
 setInterval(()=>{if(!started)return;const [m,a]=placeMood();try{Lofi.mood(m);}catch(e){}Amb.power(!!(Lofi.on&&musicWanted));Amb.set(a);},600);
 
 /* squash and stretch (Sisi, 13 Dec 2026, gamedev-cheatsheet): a short springy pop when something lands, sprouts or is hit.

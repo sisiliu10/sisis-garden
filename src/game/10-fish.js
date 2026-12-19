@@ -247,9 +247,9 @@ function drawPeerFishing(p,t){
 // still parts of the pond, painted once into the background
 function drawPondBG(r){
   const cx=OX+POND.x,cy=OY+POND.y,rx=POND.rx,ry=POND.ry;
-  const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#71b862';   /* Neon City: a dark rim with a pink tube, no stones or lily pads */
+  const NP=gsty().npond,theme=gsty(), bank=gsIsTheme(theme.ground)?theme.lawn[1]:'#82b05a';   /* 2084: a dark rim with a cyan tube, no stones or lily pads */ /*palette:off*/
   ell(cx,cy+1,rx+5,ry+4,NP?'#1d1a22':bank);
-  ell(cx,cy-1,rx+1,ry+1,NP?'#ff5fa8':'#8f6c45');
+  ell(cx,cy-1,rx+1,ry+1,NP?'#5cf5ff':'#a06c48'); /*palette:off*/
   ell(cx,cy+2,rx,ry,'#3d8a9c');
   ell(cx,cy+3,rx-5,ry-3,'#4796a8');
   ell(cx,cy+5,rx-20,ry-9,'#52a3b4');
@@ -289,7 +289,7 @@ function drawPond(t){
 const REEDS=[[POND.x-POND.rx+3,POND.y-1,0],   // the left ones stay clear of the vegetable patch above
   [POND.x-POND.rx+10,POND.y+12,1],[POND.x+POND.rx-6,POND.y-9,2],[POND.x+POND.rx-14,POND.y+15,3]];
 function drawReeds(x,y,i,t){
-  if(gsty().npond){const c=i%2?'#a8e0da':'#ff5fa8';R(x-1,y-14,2,14,'#1d1a22');R(x-1,y-15,2,2,(Math.floor(t*2)+i)%4?c:'#6a3aa0');return;}   /* Neon City: little neon posts */
+  if(gsty().npond){const c=i%2?'#a8e0da':'#ee442f';R(x-1,y-14,2,14,'#1d1a22');R(x-1,y-15,2,2,(Math.floor(t*2)+i)%4?c:'#6a3aa0');return;}   /* 2084: little neon posts */ /*palette:off*/
   const n=[5,3,4,3][i];
   for(let k=0;k<n;k++){const rx=x+k*2-n,h=9+((k*5+i*3)%7),sw=Math.round(Math.sin(t*1.3+k+i)*.6);
     R(rx,y-h,1,h,k%2?'#3c8a3a':'#4f9e43');R(rx+sw,y-h,1,1,'#58a84a');

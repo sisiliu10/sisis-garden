@@ -2324,3 +2324,4 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
   body:not(.chatOn) .chatbar{display:none}
   body.chatOn .hud.l{bottom:62px;left:12px}
 }
+  #title.sf84,#title.sf84 .sub{color:#d8ffff;text-shadow:0 calc(2px*var(--s)) 0 #08768f,0 calc(3px*var(--s)) 0 #04101f}

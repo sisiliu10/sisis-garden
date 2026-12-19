@@ -97,7 +97,8 @@ if GARDEN_PALETTE:
     # the game's code: every colour written as #rrggbb or '#rgb' becomes its palette colour (night, shading and gradients
     # are computed from these, so they stay smooth)
     _n0 = len(_off)
-    game = re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), game)
+    # Keep authored neon lighting on explicitly marked lines, as in bridge.js.
+    game = '\n'.join(l if '/*palette:off*/' in l else re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), l) for l in game.split('\n'))
     game = re.sub(r"(['\"])#([0-9a-fA-F]{3})\1", lambda m: m.group(1) + '#' + _near(''.join(c * 2 for c in m.group(2))) + m.group(1), game)
     # a line marked /*palette:off*/ keeps its colours exactly (Sisi, 13 Dec 2026: the login envelope in her own colours)
     _bridge = '\n'.join(l if '/*palette:off*/' in l else re.sub(r'#([0-9a-fA-F]{6})\b(?![0-9a-fA-F])', lambda m: '#' + _near(m.group(1)), l) for l in read(S + '/bridge.js').split('\n'))
