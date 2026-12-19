@@ -17459,7 +17459,18 @@ const VB_HOLD=380;
 function cleanVb(o){const r={};if(!o||typeof o!=='object')return r;for(let k=0;k<6;k++){const p=o[k];if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(+v)))r[k]=[Math.round(clamp(+p[0],-300,300)),Math.round(clamp(+p[1],-500,500))];}return r;}
 let vbBase=null,vbDrag=null,vbOver=null;   /* vbDrag: {pid,k,cx,cy,lx,ly,o0,dx,dy,on,land,lk,tm} */
 let vbAuto={key:'',k:-1,o:[0,0]};   /* the next lot steps aside when a moved bed stands on its spot */
-const vbOff=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:((hereW().vb||{})[k]||(vbAuto.k===k?vbAuto.o:[0,0])));
+// Align small saved nudges on the original farm grid without changing the saved layout.
+function vbGridOffset(k,p){
+  if(!p||!vbBase||(!p[0]&&!p[1])||Math.max(Math.abs(p[0]),Math.abs(p[1]))>16)return p;
+  const [x,y]=vbBase[k],offsets=hereW().vb||{};
+  for(let i=0;i<vbBase.length;i++){
+    if(i===k||!offsets[i])continue;
+    const a=vbBase[i][0]+offsets[i][0],b=vbBase[i][1]+offsets[i][1];
+    if(Math.abs(x-a)<VBW+4&&Math.abs(y-b)<VBH+4)return p;
+  }
+  return [0,0];
+}
+const vbOff=k=>vbOver&&vbOver[k]||(vbDrag&&vbDrag.on&&vbDrag.k===k?[vbDrag.dx,vbDrag.dy]:(vbGridOffset(k,(hereW().vb||{})[k])||(vbAuto.k===k?vbAuto.o:[0,0])));
 function vbLotAside(){const nb=vgBeds();if(nb>=VBEDS.length||vbDrag&&vbDrag.on||vbOver){return;}const vb=hereW().vb||{},key=nb+JSON.stringify(vb);if(vbAuto.key===key)return;
   vbAuto={key,k:-1,o:[0,0]};if(vb[nb])return;const P=VBEDS[nb];
   let hit=false;for(let o=0;o<nb;o++){const q=VBEDS[o];if(P.x0<q.x1+4&&P.x1>q.x0-4&&P.y0<q.y1+4&&P.y1>q.y0-4)hit=true;}
@@ -17476,10 +17487,10 @@ function vbFree(k,dx,dy){const b=vbBase[k],x0=b[0]+dx,y0=b[1]+dy,x1=x0+VBW,y1=y0
   vbOver={[k]:[-5000,-5000]};vbApply();
   let ok=true;for(let x=x0;x<=x1&&ok;x+=10)for(let y=y0;y<=y1+2;y+=10){if(blocked(x,y)||inPond(x,y,4)){ok=false;break;}}
   vbOver=null;vbApply();return ok;}
-function vbNear(k,dx,dy){if(vbFree(k,dx,dy))return [dx,dy];
+function vbNear(k,dx,dy){if(Math.max(Math.abs(dx),Math.abs(dy))<=16&&vbFree(k,0,0))return [0,0];if(vbFree(k,dx,dy))return [dx,dy];
   for(let r=6;r<=126;r+=6)for(let n=0;n<16;n++){const a=n/16*Math.PI*2,p=[Math.round(dx+Math.cos(a)*r),Math.round(dy+Math.sin(a)*r)];if(vbFree(k,p[0],p[1]))return p;}return null;}
 function vbDown(e){if(scene!=='garden'||visiting||!myId||!e.isPrimary||vgPull)return;const x=e.clientX/S-VX,y=e.clientY/S+camR-OY;if(peerAt(x,y))return;
-  const k=vbAt(x,y);if(k<0)return;const o=(wallet().vb||{})[k]||[0,0];
+  const k=vbAt(x,y);if(k<0)return;const o=vbOff(k);
   vbDrag={pid:e.pointerId,k,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,o0:o.slice(),dx:o[0],dy:o[1],on:false,land:null,lk:''};
   const d=vbDrag;d.tm=setTimeout(()=>{if(vbDrag!==d||Math.hypot(d.lx-d.cx,d.ly-d.cy)>6||scene!=='garden')return;
     d.on=true;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');try{Sfx.lift();}catch(er){}d.land=[d.dx,d.dy];sqHit('vb'+k,1);},VB_HOLD);}
@@ -17522,10 +17533,12 @@ const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;}
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
 function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
+    if(L===PTH_DEFAULT&&gsty().ground==='gothic'&&y>=600)continue;
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
-    const h=((c*73856093)^(r*19349663))>>>0;R(x+1+h%4,y+1+(h>>3)%4,1+(h>>6)%2,1,(h>>8)%3?lip:spk);
+    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
     {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
+  if(L===PTH_DEFAULT&&gsty().ground==='gothic'){farmTrail(40,686,80,12);farmTrail(111,600,18,102);}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
@@ -19163,7 +19176,7 @@ function vgTime(ms){const m=Math.round(ms/60e3);return m<60?m+' min':Math.round(
    cauliflower crown of lobes lit from the top left, the shade underneath, a trunk you can see (her reference picture) */
 /* trees on the farm (Sisi, 14 Dec 2026, from her reference: looser groups, different crown shapes, warm greens instead of
    blue patches, fruit only as accents): warmer leaf ramp, no snow caps on the crowns, the crown round, tall or wide */
-function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),ol='#1f5a2e',dk='#4a7a32',md='#5c9a3c',lt='#84bc52',hi='#8fd17c';win=false;
+function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),[ol,dk,md,lt,hi]=o.academy?['#102c29','#193e32','#2a573d','#416d49','#648557']:['#1f5a2e','#4a7a32','#5c9a3c','#84bc52','#8fd17c'];win=false;
   const shp=o.shape||['round','tall','wide'][Math.floor(rng(x*13+y)()*3)],SX=shp==='tall'?.78:shp==='wide'?1.18:1,SY=shp==='tall'?1.22:shp==='wide'?.82:1;
   cyShadow(x+2,y+r+3,Math.round(r*.95),Math.max(3,Math.round(r*.26)),.22);
   const tw=Math.max(3,Math.round(r/4)),ty=y+Math.round(r*.45),th=Math.round(r*.6)+3;
@@ -19189,7 +19202,7 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(win)snowCap(x,y-1,r);}
 const FARM_TREES='round';   /* round (old crowns), fir, none */
 function farmTreesDraw(L){
-  const theme=gsty().ground;if(gsIsTheme(theme)){L.forEach(([x,y,r,w,o,b],i)=>{if(x===34&&y===638)farmTree(x,y,r,w,o);else gsThemeFarmTree(theme,x,y,r,b,i);});return;}
+  const theme=gsty().ground;if(gsIsTheme(theme)){L.forEach(([x,y,r,w,o,b],i)=>{if(theme==='gothic'&&!b)farmTree(x,y,r,false,{...o,academy:true});else if(x===34&&y===638)farmTree(x,y,r,w,o);else gsThemeFarmTree(theme,x,y,r,b,i);});return;}
   if(gsty().lamps){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#ff5fa8';   /* Neon City: street lamps instead of trees */
     ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
   if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
@@ -19271,6 +19284,14 @@ function farmLandscape(win){
 }
 function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass nibbling at the long edges (Sisi's reference) */
   const T=gsty(),PC=T.path,rand=rng(x*100+y),sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',lawn=T.lawn?T.lawn[0]:'#8fd17c';
+  if(T.ground==='gothic'){
+    const vertical=h>w;
+    R(x,y,w,h,sand);
+    if(vertical)R(x+w-1,y,1,h,lip);
+    else R(x,y+h-1,w,1,lip);
+    for(let i=0;i<w*h/125;i++)R(x+2+Math.floor(rand()*(w-5)),y+2+Math.floor(rand()*(h-5)),1+i%2,1,i%3?lip:PC[2]);
+    return;
+  }
   R(x+1,y,w-2,h,sand);R(x,y+1,w,h-2,sand);
   if(w>=h)R(x+1,y+h-1,w-2,1,lip);else R(x+w-1,y+1,1,h-2,lip);
   for(let i=0;i<w*h/42;i++){
@@ -19291,14 +19312,16 @@ function farmTrail(x,y,w,h){   /* sand with soft corners, a darker lip and grass
 function farmGarden(t,nb){
   const night=skyState().night;
   const rows=Math.ceil(nb/2),end=774+82*(rows-1);
-  farmTrail(111,693,18,end-681);
+  const iron=gsty().bed==='iron';
+  if(!iron)farmTrail(111,693,18,end-681);
   for(let i=0;i<rows;i++){
     const y=767+i*82;
-    farmTrail(26,y,i*2+2<=nb?187:94,14);
+    farmTrail(26,y,i*2+2<=nb?(iron?188:187):94,14);
   }
+  if(iron)farmTrail(111,693,18,end-681);
   for(let j=0;j<5;j++){
-    const x=117+Math.round(Math.sin(j*1.35)*5),y=end+15+j*6;
-    ell(x,y,4,2,'#bc966c');ell(x-1,y-1,4,1,'#dab78c');
+    const stone=gsty().ground==='gothic',x=(stone?120:117)+Math.round(Math.sin(j*1.35)*5),y=end+15+j*6;
+    ell(x,y,4,2,stone?'#514c59':'#bc966c');ell(x-1,y-1,4,1,stone?'#9f9ca2':'#dab78c');
   }
   /* tidy and minimal (Sisi, 15 Dec 2026, her farm draft: beds, one path cross, the barn, trees at the edges, open meadow):
      no crates, barrel, can or daisies along the edges, no little pond on the empty farm */
@@ -19307,6 +19330,7 @@ function farmGarden(t,nb){
 function drawVegSoil(t){
   if(camR+H-OY<660)return;
   const C=VG_STYLE,plots=vgHere().p,nb=vgBeds();
+  farmGarden(t,nb); // paths always sit behind the beds, including during a drag
   if(vgSel.length&&!vgM.classList.contains('show')&&!(travelTouch&&travelTouch.sel))vgSel=[];   /* the card closed (×, a tap beside): let go */
   VBEDS.forEach(({x0:x,y0:y},k)=>{
     const rand=rng(770+k);
@@ -19342,7 +19366,15 @@ function drawVegSoil(t){
     R(x+4,y+30,VBW-8,1,C.earth);
     if(gsty().bed==='concrete'){const sn=winterOn();R(x-1,y-2,VBW+2,4,'#1d1a22');R(x,y-2,VBW,3,'#2d2d35');R(x,y-2,VBW,1,'#ff5fa8');R(x-1,y+VBH-2,VBW+2,5,'#1d1a22');R(x,y+VBH-2,VBW,3,'#2d2d35');R(x,y+VBH+1,VBW,1,'#a8e0da');
       R(x-1,y,3,VBH,'#2d2d35');R(x+VBW-2,y,3,VBH,'#221a42');if(sn){R(x,y-3,VBW,1,'#ffffff');R(x,y+VBH-3,VBW,1,'#ffffff');}}
-    if(gsIsThemeFence(gsty().bed)){const k=gsty().bed;const c=k==='iron'?'#2d2d35':k==='lattice'?'#8a5a36':k==='winterrail'?'#cfd6da':'#c69f72';R(x-1,y-1,VBW+2,2,c);R(x-1,y+VBH-1,VBW+2,2,c);R(x-1,y,2,VBH,c);R(x+VBW-1,y,2,VBH,c);}
+    if(gsty().bed==='iron'){
+      const ink='#24252d',edge='#53505a';
+      R(x-1,y-1,VBW+2,2,ink);R(x-1,y+VBH-1,VBW+2,3,ink);
+      R(x-1,y,2,VBH,ink);R(x+VBW-1,y,2,VBH,ink);
+      R(x+1,y,VBW-2,1,edge);R(x+1,y+VBH-1,VBW-2,1,edge);
+      for(const a of [x,x+VBW-3])for(const b of [y,y+VBH-3]){
+        R(a,b,3,3,ink);R(a+1,b+1,1,1,'#dfa868');
+      }
+    }else if(gsIsThemeFence(gsty().bed)){const k=gsty().bed;const c=k==='iron'?'#2d2d35':k==='lattice'?'#8a5a36':k==='winterrail'?'#cfd6da':'#c69f72';R(x-1,y-1,VBW+2,2,c);R(x-1,y+VBH-1,VBW+2,2,c);R(x-1,y,2,VBH,c);R(x+VBW-1,y,2,VBH,c);}
     if(gsty().bed==='picket'){const sn=winterOn();gsPicket(x,y-6,VBW,sn);}
     if(gsty().bed==='wattle'){const sn=winterOn();wattleBand(x,y-2,VBW,1,sn);wattleBand(x,y+VBH-2,VBW,1,sn);R(x,y+1,2,VBH-2,WTL.b);R(x+VBW-2,y+1,2,VBH-2,WTL.b);R(x,y+1,1,VBH-2,WTL.dk);R(x+VBW-1,y+1,1,VBH-2,WTL.dk);
       for(const a of [x-1,x+VBW-2])wattleStake(a,y-4,VBH+5,sn);}
@@ -19354,12 +19386,11 @@ function drawVegSoil(t){
       }
     }
     for(let j=0;j<6;j++)if(vgSel.includes(k*6+j))vgSelMark(k*6+j,t);
-    for(let a=3;a<VBW-3;a+=8){
+    if(!gsIsThemeFence(gsty().bed)&&gsty().bed!=='concrete')for(let a=3;a<VBW-3;a+=8){
       if(rand()<.5)R(x+a,y+VBH+1,2,1,'#84bc52');
       if(rand()<.4)R(x+a,y-1,3,2,C.earth);
     }
   });
-  farmGarden(t,nb);
 }
 
 /* Chosen plots (Sisi, 16 Dec 2026: "unklar, was man ausgewählt hat"): a tap or a swipe across empty plots marks them with
@@ -23535,7 +23566,7 @@ var GSTYLES=[
     band:'#10241a',bush:['#10241a','#1f5a2e','#3c8a3a'],rose:['#221a42','#2a2430'],
     lawn:['#1b493a','#194133','#487453'],ground:'gothic',wild:['#221a42','#b97a8c','#f6ead2'],
     fence:'iron',house:'conservatory',ivy:1,waterFeature:'gothic',deck:'stone',bed:'iron',
-    path:['#9f9ca2','#4a3830','#cfd6da'],mail:['#4a3830','#6b4430','#3b2a22','#1d1a22'],
+    path:['#85818c','#605e69','#aba6ac'],mail:['#4a3830','#6b4430','#3b2a22','#1d1a22'],
     play:{academy:true,post:'#2d2d35',postL:'#9f9ca2',chute:'#6a3aa0',chuteL:'#c9a6e8',chuteD:'#221a42',plank:'#8a5a36',plankL:'#c69f72',plankD:'#4a3830',seat:'#6a3aa0',seatD:'#221a42'},music:'gothic'},
   {id:'gszh',n:'Chinese Courtyard',p:1500,
     sky:['#7fb2e8','#f6ead2'],haze:['#a8e0da','#eef3f2'],back:'courtyard',cloud:['#a8e0da','#fffdf7'],
@@ -28722,7 +28753,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '19.12. 08:27';
+  const BUILD = '19.12. 08:31';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -29742,7 +29773,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 08:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 19.12. 08:31';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
