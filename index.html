@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",1996],["03-arcroom.js",2186],["03-treehouse.js",2590],["03-forest.js",2730],["03-cafe.js",3460],["03-cafe-art.js",4932],["03-cafe-yard.js",5433],["03-focus.js",5720],["04-quiz.js",5990],["04-games.js",6639],["04-party.js",6840],["04-hang.js",6964],["04-slf.js",7074],["04-draw.js",7175],["05-live.js",7378],["06-ui.js",7483],["07-world.js",7752],["07-worldmap.js",8132],["07-thought.js",8363],["07-thought2.js",8882],["07-voyage.js",9231],["07-group.js",9277],["08-garden.js",9452],["08-friendbook.js",10123],["08-ideas.js",10400],["09-cuelume.js",10489],["09-sound.js",12541],["10-play.js",12869],["10-fish.js",13487],["10-dogsheet.js",13905],["10-shiba.js",13907],["10-coins.js",13966],["10-paths.js",14886],["10-potion.js",15012],["10-car.js",15284],["10-toys.js",15424],["10-zoo.js",15603],["10-whimsy.js",16029],["10-veg.js",16378],["10-gift.js",17476],["10-hearts.js",17538],["10-letter.js",17604],["10-travel.js",17799],["10-flora.js",17959],["10-lawn.js",18111],["10-alpaca.js",18259],["03-barn.js",18438],["10-folk.js",18652],["10-town.js",18693],["10-serve.js",18803],["10-burger.js",19088],["10-house.js",20584],["10-style.js",20906],["10-cave.js",22454],["10-arcade.js",22652],["10-crush.js",22873],["10-twofold.js",23077],["10-claw.js",23393],["10-booth.js",23578],["10-coop.js",23725],["10-egg.js",24166],["10-hive.js",24278],["11-sfx.js",24460],["12-compost-chat.js",24749],["12-safety.js",24911],["12-pinboard.js",25005],["12-records.js",25084],["12-polish.js",25128],["12-likes.js",25349],["12-levels.js",25472],["12-juice.js",25596],["12-portal.js",25799],["12-first.js",25888],["13-loop.js",26007]],"gl":3,"b":29281};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",1996],["03-arcroom.js",2186],["03-treehouse.js",2590],["03-forest.js",2730],["03-cafe.js",3460],["03-cafe-art.js",4932],["03-cafe-yard.js",5433],["03-focus.js",5720],["04-quiz.js",5990],["04-games.js",6639],["04-party.js",6840],["04-hang.js",6964],["04-slf.js",7074],["04-draw.js",7175],["05-live.js",7378],["06-ui.js",7483],["07-world.js",7752],["07-worldmap.js",8132],["07-thought.js",8363],["07-thought2.js",8882],["07-voyage.js",9231],["07-group.js",9277],["08-garden.js",9452],["08-friendbook.js",10123],["08-ideas.js",10400],["09-cuelume.js",10489],["09-sound.js",12541],["10-play.js",12869],["10-fish.js",13487],["10-dogsheet.js",13906],["10-shiba.js",13908],["10-coins.js",13967],["10-paths.js",14887],["10-potion.js",15013],["10-car.js",15285],["10-toys.js",15425],["10-zoo.js",15604],["10-whimsy.js",16031],["10-veg.js",16380],["10-gift.js",17479],["10-hearts.js",17541],["10-letter.js",17607],["10-travel.js",17802],["10-flora.js",17962],["10-lawn.js",18114],["10-alpaca.js",18262],["03-barn.js",18441],["10-folk.js",18655],["10-town.js",18696],["10-serve.js",18806],["10-burger.js",19091],["10-house.js",20587],["10-style.js",20909],["10-cave.js",22491],["10-arcade.js",22689],["10-crush.js",22910],["10-twofold.js",23114],["10-claw.js",23430],["10-booth.js",23615],["10-coop.js",23762],["10-egg.js",24203],["10-hive.js",24315],["11-sfx.js",24497],["12-compost-chat.js",24786],["12-safety.js",24948],["12-pinboard.js",25042],["12-records.js",25121],["12-polish.js",25165],["12-likes.js",25386],["12-levels.js",25509],["12-juice.js",25633],["12-portal.js",25836],["12-first.js",25925],["13-loop.js",26044]],"gl":3,"b":29318};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797766041',
+      release: 'garden@1797767838',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797766041'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797767838'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -16108,7 +16108,7 @@ function lineOff(){return ((hereW().off||{}).line||0)>0;}
 window.__lineOff=()=>lineOff();   /* tests */
 function lineRows(){return todosOf().length>CLN.per?2:1;}
 function drawPin(x,y){R(x,y-2,2,5,'#5a3420');R(x,y-2,1,4,'#dfa868');R(x+1,y-2,1,4,'#c99b5c');}
-function drawPost(px,gy){const h=CLN.h,O='#5a3420',W='#8a5a36',Wl='#cf9670',Wd='#6e4632';
+function drawPost(px,gy){if(gsty().ground==='courtyard')return zhPole(px,gy,CLN.h+1);const h=CLN.h,O='#5a3420',W='#8a5a36',Wl='#cf9670',Wd='#6e4632';
   ell(px,gy,5,1,'rgba(30,58,30,.3)');
   R(px-2,gy-h,5,h,O);R(px-1,gy-h+1,3,h-1,W);R(px-1,gy-h+1,1,h-1,Wl);R(px+1,gy-h+1,1,h-1,Wd);
   R(px-5,gy-h-1,11,4,O);R(px-4,gy-h,9,2,W);R(px-4,gy-h,9,1,Wl);
@@ -16461,6 +16461,7 @@ function drawPondBG(r){
   if(theme.ground==='courtyard')zhShore(cx,cy,rx,ry);
   // the dock: planks across, two posts in the water
   const dx=OX+DOCK.x0,dw=DOCK.x1-DOCK.x0,dy0=OY+DOCK.y0,dy1=OY+DOCK.y1;
+  if(theme.ground==='courtyard')return zhDock(dx,dw,dy0,dy1);
   R(dx,dy1,dw,2,'#2f7590');
   [[dx+1,dy1-3],[dx+dw-4,dy1-3]].forEach(([px,py])=>{R(px,py,3,6,'#5a3420');R(px,py,1,6,'#6e4632');R(px-1,py+6,5,1,'#a8e0da');});
   R(dx,dy0,dw,dy1-dy0,'#c99b5c');
@@ -18477,6 +18478,7 @@ const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-26&&ly<MA
 // the mailbox right of the cottage: blue, a red flag that is up when there is something new
 function drawMailbox(t){
   const {x,y}=MAILBOX,up=!visiting&&myId&&zooState().t&&zooUnread()>0,MC=gsty().mail,B=MC?MC[0]:'#7a90c2',BL=MC?MC[1]:'#6fa6e3',BD=MC?MC[2]:'#2f7590',BK=MC?MC[3]:'#221a42',RD='#8a5a36';
+  if(gsty().ground==='courtyard'){zhMailbox(x,y,up,t);giftParcel(t);return;}
   X.globalAlpha=.22;ell(x,y,6,1,'#10241a');X.globalAlpha=1;
   R(x-1,y-12,3,12,'#8a5a36');R(x-1,y-12,1,12,'#a06c48');R(x-2,y-1,5,1,'#6e4632');
   R(x-6,y-18,12,6,B);R(x-5,y-19,10,1,B);R(x-4,y-20,8,1,B);
@@ -19296,7 +19298,7 @@ function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),[ol,dk,md,lt,hi]
   L.forEach(([a,b,c])=>{if(b<=Math.round(r*.15))disc(x+a-Math.round(c*.22),y+b-Math.round(c*.3),Math.max(1,Math.round(c*.5)),lt);});
   L.forEach(([a,b,c])=>{if(b<0&&c>3)R(x+a-Math.round(c*.55),y+b-Math.round(c*.62),Math.max(2,Math.round(c*.45)),1,hi);});
   for(let i=0;i<Math.round(r*.9);i++){const a=rr()*6.28,d=rr()*r*.75,px=Math.round(x+Math.cos(a)*d),py=Math.round(y+Math.sin(a)*d*.85);R(px,py,2,1,dk);R(px+1,py-1,1,1,dk);}   /* little leaf clusters */
-  if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,'#d9483b');R(fx,fy,1,1,'#f4a7b9');}
+  if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,o.kaki?'#f2a03a':'#d9483b');R(fx,fy,1,1,o.kaki?'#f2d16b':'#f4a7b9');}
   if(win)L.forEach(([a,b,c])=>{if(b<0)snowCap(x+a,y+b,c);});}
 function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2,r,2,.2);
   disc(x-Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x+Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x,y-1,r+1,ol);
@@ -19310,7 +19312,7 @@ function farmTreesDraw(L){
   const theme=gsty().ground;
   if(theme==='courtyard'){
     for(const [x,y,r,w,o,b] of L){
-      if(x===34&&y===638)farmTree(x,y-5,23,false,{fruit:7,shape:'wide'});
+      if(x===34&&y===638)farmTree(x,y-5,23,false,{fruit:9,shape:'wide',kaki:1});
       else if(x===218&&y===615)zhPlum(x+4,y+12,-1);
       else if(!b)zhGrove(x,y+14,r+19);
       else zhBank(x,y,Math.max(6,r));
@@ -19364,6 +19366,7 @@ function farmLandscape(win){
   if(gsty().fence==='wall')for(const x of [6,134])gsWall(x,948,101,10,win);
   else if(gsty().fence==='picket')for(const x of [6,134])gsPicket(x,946,101,win);
   else if(gsty().ground==='gothic')daFarmGate();
+  else if(gsty().fence==='lattice')for(const x of [6,134])zhWall(x,x+101,962,17);
   else if(gsIsThemeFence(gsty().fence))for(const x of [6,134])gsThemeRail(gsty().fence,x,948,101);
   else if(gsty().fence==='wattle')for(const x of [6,134]){wattleBand(x,951,101,2,win);for(let d=0;d<=100;d+=20)wattleStake(x+d,948,14,win);}
   else for(const y of [959])for(const x of [6,134]){
@@ -19392,7 +19395,7 @@ function farmLandscape(win){
     }
   }
   // Plant an old apple tree beside the harvest stand.
-  T(34,638,18,false,{fruit:6});
+  T(34,638,18,false,{fruit:6,kaki:gsty().ground==='courtyard'});   /* the courtyard's is a persimmon */
   farmTreesDraw(ft);
   if(gsty().ground==='gothic'){
     for(const [x,y] of [[15,687],[228,682],[8,807],[230,807]]){
@@ -19402,7 +19405,7 @@ function farmLandscape(win){
   }
   if(gsty().ground==='crocus'){if(!win)[[30,716,0],[204,722,1],[40,926,2],[200,926,3],[150,640,1]].forEach(([a,b,n])=>gsCrocus(a,b,n));gsBunny(196,860,-1,win);}   /* Fairy Garden: a little of its life on the farm too */
   if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
-    ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
+    const kk=gsty().ground==='courtyard';ell(x,y,2,2,kk?'#f2a03a':'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,kk?'#3c8a3a':'#84bc52');
   }
 }
 /* Dark Academia kitchen garden. Cache the static pixel work at native world resolution. */
@@ -24789,10 +24792,11 @@ function zhGarden(gt,w){
     if(j%8===0){R(a+4,b-3,1,4,'#629446');R(a+3,b-4,3,2,j%16?'#fff6d8':'#ffd088');} /*palette:off*/
   }
   // Leave the central lawn clear around the spring.
+  let zi=0;
   for(const [x,y] of [[60,167],[64,176],[72,185],[82,194],[91,204],[94,213],[95,223],[93,233],[88,243],[85,253],[86,263],[92,273],[99,282],[109,289],[120,295],[125,304],[127,314],[128,324],[129,334],[128,343],[126,352],[125,361],[120,372],[119,389],[120,400],[120,410]]){
     const u=OX+x,v=OY+y;
-    if(y%3===0){const d=y%2?1:-1;R(u+d*10,v+1,3,1,'#719843');R(u+d*10,v,1,1,'#d3e587');} /*palette:off*/
-    zhStep(u+Math.round(1.7*Math.sin(y)),v,6+(x+y)%3,3,y);
+    if(zi++%2)continue;   /* every other stone: fewer, bigger slabs */
+    zhStep(u+Math.round(1.7*Math.sin(y)),v,9+(x+y)%2,4,y);
   }
 }
 function zhMoonGate(y,w){
@@ -24803,9 +24807,12 @@ function zhMoonGate(y,w){
     for(const s of [-1,1]){
       const u=s<0?x-26:x+d;
       R(u,y-10+j,27-d,1,'#f6ead2');
-      R(s<0?x-d-2:u,y-10+j,3,1,'#2d2d35');
-      R(x+s*(d+3),y-10+j,1,1,'#a69b88');R(x+s*(d+4),y-10+j,1,1,s<0?'#fff9e6':'#cabeaa'); /*palette:off*/
     }
+  }
+  /* the ring: pale stone, 4 px thick all round (Sisi 20 Dec 2026 preview) */
+  for(let j=-26;j<=13;j++)for(let i=-26;i<=26;i++){
+    const d=Math.hypot(i+.5,j+.5);if(d<21||d>=26)continue;
+    R(x+i,y-10+j,1,1,d<22?'#2d2d35':d>=25?'#9f9ca2':(i+j<-8?'#fffdf7':i+j>8?'#cfd6da':'#eef3f2'));
   }
   R(x-26,y-38,53,7,'#f6ead2');zhRoof(x,y-38,32,8);
   R(x-26,y-35,53,2,'#b79672');R(x-25,y-33,51,1,'#e1cfb5'); /*palette:off*/
@@ -24975,13 +24982,14 @@ function zhCrane(x,y,d,f,t,sleep,happy,mounted){
 /* Courtyard planting, paving and beds use garden coordinates. Only the textured soil
    and repeated paths are cached. Crops and selection follow the movable plot anchors. */
 function zhStep(x,y,w,h,n){
-  const tone=['#c5c6b6','#d2cdbd','#c3c4b8'][Math.abs(n)%3]; /*palette:off*/
-  ell(x+1,y+2,w,h,'rgba(39,70,43,.19)');
-  for(let i=-h;i<=h;i++){
+  /* warm sandstone slabs (Sisi 20 Dec 2026 preview: fewer, bigger, no grey) */
+  const tone=['#d9c4a3','#dab78c','#d9c4a3'][Math.abs(n)%3];
+  ell(x+1,y+2,w,h,'rgba(39,70,43,.22)');
+  for(let i=-h;i<=h+1;i++){
     const l=w-Math.max(0,Math.abs(i)*2-h)+((i+n)&1),r=w-Math.max(0,Math.abs(i-1)*2-h);
-    R(x-l,y+i+1,l+r,1,'#858b80');R(x-l,y+i,l+r,1,tone); /*palette:off*/
+    R(x-l,y+i,l+r,1,i>h?'#8a5a36':i===h?'#c69f72':tone);
   }
-  R(x-w+3,y-h,w,1,'#eef3f2');R(x+2,y+1,2,1,'#9f9ca2');
+  R(x-w+3,y-h,w-1,1,'#f6ead2');R(x-w+2,y-h+1,2,1,'#f6ead2');R(x+3,y+1,2,1,'#c69f72');
 }
 function zhPave(x,y,w,h){
   const horiz=w>h,len=Math.max(w,h),b=Math.min(w,h),r=rng(w*143+h);
@@ -24989,14 +24997,14 @@ function zhPave(x,y,w,h){
     const l=Math.min(len-a,9+Math.floor(r()*5)),pad=Math.floor(r()*3),v=b-pad-1;
     if(!horiz&&len>=95){
       const offset=len>100?Math.round(Math.sin(a*.058)*4):Math.round(Math.sin(a*.067)*2);
-      zhStep(x+Math.floor(w/2)+offset,y+a+Math.floor(l/2),6+pad,Math.max(2,Math.floor(l/2)-1),a);
-      a+=l;continue;
+      zhStep(x+Math.floor(w/2)+offset,y+a+Math.floor(l/2)+3,9,4,a);
+      a+=l+6;continue;
     }
     const rect=(u,i,m,n,c)=>horiz?R(x+a+u,y+pad+i,m,n,c):R(x+pad+i,y+a+u,n,m,c);
     if(l<3)break;
-    rect(0,1,l,v-2,'#777e6b');rect(1,0,l-2,v,'#949784'); /*palette:off*/
-    rect(1,1,l-2,v-2,r()<.5?'#c6c3ad':'#d3cdb9');rect(2,0,l-4,1,'#e6e2cb'); /*palette:off*/
-    rect(2,2,2,1,'#eef3f2');rect(l-3,v-4,1,2,'#9f9ca2');
+    rect(0,1,l,v-2,'#8a5a36');rect(1,0,l-2,v,'#c69f72');
+    rect(1,1,l-2,v-2,r()<.5?'#d9c4a3':'#dab78c');rect(2,0,l-4,1,'#f6ead2');
+    rect(2,2,2,1,'#f6ead2');rect(l-3,v-4,1,2,'#c69f72');
     if(r()<.5)rect(0,0,2,2,'#5c9a3c');a+=l;
   }
 }
@@ -25157,6 +25165,35 @@ function zhSlide(x,y){
       R(u,v+3-bevel,1,1,'#ff9b37');R(u,v+4-bevel,1,1,'#a42515'); /*palette:off*/
     }
   });
+}
+
+/* Chinese Courtyard details (Sisi 20 Dec 2026 preview): the mailbox is a stone lantern with a red letter box,
+   the washing line hangs on bamboo poles, the jetty is lacquered with a red rail, the farm has a low courtyard wall */
+function zhMailbox(x,y,up,t){
+  X.globalAlpha=.22;ell(x,y,7,1,'#10241a');X.globalAlpha=1;
+  R(x-4,y-3,9,3,'#9f9ca2');R(x-4,y-3,9,1,'#eef3f2');R(x-5,y-1,11,1,'#2d2d35');
+  R(x-1,y-11,3,8,'#9f9ca2');R(x-1,y-11,1,8,'#eef3f2');
+  R(x-5,y-19,11,8,'#2a2430');R(x-4,y-18,9,6,'#d9483b');R(x-4,y-18,9,1,'#e8506c');R(x-4,y-13,9,1,'#8a5a36');
+  R(x-2,y-16,5,1,'#2a2430');R(x-1,y-17,3,1,'#f2d16b');
+  R(x-6,y-21,13,2,'#2d2d35');R(x-7,y-20,2,1,'#2d2d35');R(x+6,y-20,2,1,'#2d2d35');R(x-5,y-21,11,1,'#6f9474');
+  R(x-1,y-23,3,2,'#2d2d35');R(x,y-24,1,1,'#f2d16b');
+  if(up){const w=Math.floor(t*1.2)%4===0?1:0;R(x-2,y-18-w,5,3,'#fffdf7');R(x-2,y-18-w,5,1,'#f6ead2');R(x,y-17-w,1,1,'#e8506c');}
+}
+function zhPole(px,gy,h){
+  ell(px,gy,4,1,'rgba(30,58,30,.3)');
+  R(px-1,gy-h,3,h,'#3c8a3a');R(px,gy-h,1,h,'#84bc52');
+  for(let v=gy-h+4;v<gy-1;v+=6){R(px-1,v,3,1,'#2f7a3a');R(px,v-1,1,1,'#b8e0a8');}
+  R(px-4,gy-h-1,9,2,'#d9483b');R(px-4,gy-h-1,9,1,'#e8506c');R(px-5,gy-h,1,1,'#8a5a36');R(px+5,gy-h,1,1,'#8a5a36');
+}
+function zhDock(dx,dw,dy0,dy1){
+  R(dx,dy1,dw,2,'#2f7590');
+  for(const px of [dx+1,dx+dw-4]){R(px,dy1-3,3,6,'#8a5a36');R(px,dy1-3,1,6,'#d9483b');R(px-1,dy1+3,5,1,'#a8e0da');}
+  R(dx,dy0,dw,dy1-dy0,'#c69f72');
+  for(let y=dy0;y<dy1;y+=4){R(dx,y,dw,1,'#dfa868');R(dx,y+3,dw,1,'#8a5a36');}
+  for(const ex of [dx-1,dx+dw-2]){
+    R(ex,dy0-3,3,dy1-dy0+3,'#8a5a36');R(ex,dy0-4,3,dy1-dy0+2,'#d9483b');R(ex,dy0-4,3,1,'#e8506c');
+    for(let y=dy0+6;y<dy1;y+=10){R(ex,y-2,3,3,'#8a5a36');R(ex+1,y-3,1,1,'#f2d16b');}
+  }
 }
 /* ---------- the Neanderthals in the forest (Sisi, 11 Dec 2026: "Im Wald sollen so Neandertaler rumlaufen").
    A small family camps on the meadow's east side: a fire ringed with stones, a lean-to of poles and hides, logs to sit on.
@@ -29276,7 +29313,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797766041"></script>
+<script src="config.js?v=1797767838"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29450,7 +29487,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '20.12. 12:27';
+  const BUILD = '20.12. 12:57';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30470,7 +30507,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 20.12. 12:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 20.12. 12:57';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

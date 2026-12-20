@@ -168,6 +168,7 @@ const mailboxAt=(lx,ly)=>lx>MAILBOX.x-9&&lx<MAILBOX.x+12&&ly>MAILBOX.y-26&&ly<MA
 // the mailbox right of the cottage: blue, a red flag that is up when there is something new
 function drawMailbox(t){
   const {x,y}=MAILBOX,up=!visiting&&myId&&zooState().t&&zooUnread()>0,MC=gsty().mail,B=MC?MC[0]:'#4f7fc0',BL=MC?MC[1]:'#7aa6e0',BD=MC?MC[2]:'#3a5f96',BK=MC?MC[3]:'#2c4a78',RD='#8a2a22';
+  if(gsty().ground==='courtyard'){zhMailbox(x,y,up,t);giftParcel(t);return;}
   X.globalAlpha=.22;ell(x,y,6,1,'#1e3a1e');X.globalAlpha=1;
   R(x-1,y-12,3,12,'#7a5434');R(x-1,y-12,1,12,'#9a6a44');R(x-2,y-1,5,1,'#6a4426');
   R(x-6,y-18,12,6,B);R(x-5,y-19,10,1,B);R(x-4,y-20,8,1,B);

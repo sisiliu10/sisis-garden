@@ -268,6 +268,7 @@ function drawPondBG(r){
   if(theme.ground==='courtyard')zhShore(cx,cy,rx,ry);
   // the dock: planks across, two posts in the water
   const dx=OX+DOCK.x0,dw=DOCK.x1-DOCK.x0,dy0=OY+DOCK.y0,dy1=OY+DOCK.y1;
+  if(theme.ground==='courtyard')return zhDock(dx,dw,dy0,dy1);
   R(dx,dy1,dw,2,'#2f7080');
   [[dx+1,dy1-3],[dx+dw-4,dy1-3]].forEach(([px,py])=>{R(px,py,3,6,'#5a3a22');R(px,py,1,6,'#7a4e2e');R(px-1,py+6,5,1,'#86c9c9');});
   R(dx,dy0,dw,dy1-dy0,'#b9854f');
