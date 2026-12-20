@@ -41,6 +41,10 @@ function daCourtWalk(){
   daCobbles(40,686,80,12);daCobbles(111,600,18,93);
 }
 function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
+  if(L===PTH_DEFAULT&&gsty().ground==='courtyard'){
+    zhPave(112,413,16,DOCK.y0-413);
+    zhPave(111,601,18,98);zhPave(40,686,71,13);return;
+  }
   if(L===PTH_DEFAULT&&gsty().ground==='gothic')return daCourtWalk();
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
     R(x,y,PTH_C,PTH_C,sand);

@@ -65,7 +65,7 @@ function drawBGIn(){
 }
 let clouds=[];
 function initClouds(){const r=rng(31);clouds=[];const n=Math.max(4,Math.round(W/60));const tb=OY*.42+76;for(let i=0;i<n;i++)clouds.push({x:r()*W,y:tb+r()*Math.max(4,OY+88-tb),s:4+Math.floor(r()*4),v:1.5+r()*2.5});}
-function drawCloud(x,y,s){x=Math.round(x);y=Math.round(y);const parts=[[0,0,s],[s+2,1,s-1],[-s-1,2,s-2],[Math.round(s*.4),-Math.round(s*.6),s-1]];const C=gsty().cloud||['#d6ebfb','#ffffff'];if(C==='none')return;parts.forEach(([a,b,r])=>disc(x+a,y+b+1,r,C[0]));parts.forEach(([a,b,r])=>disc(x+a,y+b,r,C[1]));}
+function drawCloud(x,y,s){if(gsty().back==='courtyard')return;x=Math.round(x);y=Math.round(y);const parts=[[0,0,s],[s+2,1,s-1],[-s-1,2,s-2],[Math.round(s*.4),-Math.round(s*.6),s-1]];const C=gsty().cloud||['#d6ebfb','#ffffff'];if(C==='none')return;parts.forEach(([a,b,r])=>disc(x+a,y+b+1,r,C[0]));parts.forEach(([a,b,r])=>disc(x+a,y+b,r,C[1]));}
 
 /* ================= avatar ================= */
 // shoes: plain, duck slippers (yellow, with a beak), rain boots, flip-flops, tall black boots
@@ -405,6 +405,7 @@ function pToad(x,y,st,c){
 }
 // candy on sticks: swirled discs in pink, mint and lemon
 function pLolly(x,y,st,c){
+  if(gsty().ground==='courtyard')return zhPeony(x,y,st,c);
   if(gsty().id==='gsgoth')return daFlowers(x,y,st,c);
   const stick='#f7f1e6',sd='#ddd2c0';
   const candy=(cx,cy,r,a,b)=>{disc(cx,cy,r,c.fl(a));if(r>=3)disc(cx,cy,r-2,c.fl(b));if(r>=5)disc(cx,cy,r-4,c.fl(a));R(cx-Math.max(1,r-2),cy-Math.max(1,r-2),1,1,'#ffffff');};
@@ -614,7 +615,7 @@ function drawPool(t){
     for(const [rx,s] of [[x0+1,1],[x1-3,-1]])for(let k=0;k<3;k++){R(rx+k*s,y0+4+k*2,1,8-k*2,'#4f9e43');R(rx+k*s,y0+3+k*2,1,2,'#8a5a36');}}
   for(let i=0;i<14;i++){const xx=x0+4+((i*37+Math.floor(t*14))%(x1-x0-8)),yy=y0+6+((i*13)%(y1-y0-9));R(xx,yy,3,1,NE?(i%3?'#52a3b4':'#9dffff'):PD?'#7fb2e8':'#9fc4ef');} /*palette:off*/
   if(NE)gsNeonEdge(POOL,t);
-  if(gsty().deck==='stone')gsStoneEdge(POOL,winterOn());
+  if(gsty().deck==='stone')gsStoneEdge(POOL,gsty().id!=='gszh'&&winterOn());
   // float ring + duck
   const b=Math.sin(t*2)>0?0:1;
   const fx=x1-18,fy=y0+22,dx=x0+14,dy=y1-10;
