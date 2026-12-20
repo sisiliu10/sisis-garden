@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 20 Dec 2026: Gemüse verkauft sich immer zum Tagespreis
+- André: "Meine Kürbisse verkaufen immer noch nur für 28" (Samen 30). Grund: jeder weitere Verkauf einer Sorte am selben Tag brachte 12 % weniger, bis 60 %; ab dem 5. Kürbis also unter Samenpreis. Sisi wählte "gar nicht mehr fallen" ("Man sollte Geld verdienen bei Verkauf"): `vgPrice` nutzt nur noch den Tagespreis (0,85x bis 1,15x). Journeys "veg", "crate" grün.
+
 ## 20 Dec 2026: Am Anfang Girl oder Boy wählen (live)
 - Sisi: "Geh sicher, dass man zwischen männlichen und weiblichen Charakter am Anfang auswählen muss" (ein Freund fragte, wie man ein Typ wird). Im ersten Reiter "Appearance" stehen jetzt zwei Sticker "Girl" und "Boy" (die eigene Figur im Ganzen). Ein neuer Avatar kommt erst nach einer Wahl in den Garten: sonst wackeln die Sticker kurz. Boy setzt kurze Haare und Hose (kein Crop-Top, keine Haarspange), Girl lange Haare und Rock, falls vorher kurz/Hose. Alles bleibt danach frei änderbar; im Kleiderschrank kann man umwählen. "Surprise me" bleibt bei der Wahl. Gespeichert als `look.g` ('f'/'m', '' = noch nicht gewählt).
 - Bestehende Spieler werden nicht gefragt. Tests wählen über `c.body()`. --quick: nur "visitor read-only" rot, auf main genauso rot (nicht von hier).

@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1286],["03-kitchen.js",1992],["03-arcroom.js",2182],["03-treehouse.js",2586],["03-forest.js",2726],["03-cafe.js",3456],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7479],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8359],["07-thought2.js",8878],["07-voyage.js",9227],["07-group.js",9273],["08-garden.js",9448],["08-friendbook.js",10119],["08-ideas.js",10396],["09-cuelume.js",10485],["09-sound.js",12537],["10-play.js",12865],["10-fish.js",13470],["10-dogsheet.js",13886],["10-shiba.js",13888],["10-coins.js",13947],["10-paths.js",14867],["10-potion.js",14989],["10-car.js",15261],["10-toys.js",15401],["10-zoo.js",15580],["10-whimsy.js",16006],["10-veg.js",16355],["10-gift.js",17439],["10-hearts.js",17501],["10-letter.js",17567],["10-travel.js",17762],["10-flora.js",17922],["10-lawn.js",18074],["10-alpaca.js",18222],["03-barn.js",18401],["10-folk.js",18615],["10-town.js",18656],["10-serve.js",18766],["10-burger.js",19051],["10-house.js",20547],["10-style.js",20869],["10-cave.js",22104],["10-arcade.js",22302],["10-crush.js",22523],["10-twofold.js",22727],["10-claw.js",23043],["10-booth.js",23228],["10-coop.js",23375],["10-egg.js",23816],["10-hive.js",23928],["11-sfx.js",24110],["12-compost-chat.js",24399],["12-safety.js",24561],["12-pinboard.js",24655],["12-records.js",24734],["12-polish.js",24778],["12-likes.js",24999],["12-levels.js",25122],["12-juice.js",25246],["12-portal.js",25449],["12-first.js",25538],["13-loop.js",25657]],"gl":3,"b":28931};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1286],["03-kitchen.js",1992],["03-arcroom.js",2182],["03-treehouse.js",2586],["03-forest.js",2726],["03-cafe.js",3456],["03-cafe-art.js",4928],["03-cafe-yard.js",5429],["03-focus.js",5716],["04-quiz.js",5986],["04-games.js",6635],["04-party.js",6836],["04-hang.js",6960],["04-slf.js",7070],["04-draw.js",7171],["05-live.js",7374],["06-ui.js",7479],["07-world.js",7748],["07-worldmap.js",8128],["07-thought.js",8359],["07-thought2.js",8878],["07-voyage.js",9227],["07-group.js",9273],["08-garden.js",9448],["08-friendbook.js",10119],["08-ideas.js",10396],["09-cuelume.js",10485],["09-sound.js",12537],["10-play.js",12865],["10-fish.js",13470],["10-dogsheet.js",13886],["10-shiba.js",13888],["10-coins.js",13947],["10-paths.js",14867],["10-potion.js",14989],["10-car.js",15261],["10-toys.js",15401],["10-zoo.js",15580],["10-whimsy.js",16006],["10-veg.js",16355],["10-gift.js",17440],["10-hearts.js",17502],["10-letter.js",17568],["10-travel.js",17763],["10-flora.js",17923],["10-lawn.js",18075],["10-alpaca.js",18223],["03-barn.js",18402],["10-folk.js",18616],["10-town.js",18657],["10-serve.js",18767],["10-burger.js",19052],["10-house.js",20548],["10-style.js",20870],["10-cave.js",22105],["10-arcade.js",22303],["10-crush.js",22524],["10-twofold.js",22728],["10-claw.js",23044],["10-booth.js",23229],["10-coop.js",23376],["10-egg.js",23817],["10-hive.js",23929],["11-sfx.js",24111],["12-compost-chat.js",24400],["12-safety.js",24562],["12-pinboard.js",24656],["12-records.js",24735],["12-polish.js",24779],["12-likes.js",25000],["12-levels.js",25123],["12-juice.js",25247],["12-portal.js",25450],["12-first.js",25539],["13-loop.js",25658]],"gl":3,"b":28932};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797760585',
+      release: 'garden@1797763895',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797760585'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797763895'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -20005,10 +20005,11 @@ function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)retur
   const [cx,cy]=VPLOTS[i];for(let n=0;n<8;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*4-2),vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSay(i,v.n+' '+vgLeft(q));return true;}
 /* ---- selling from the crate: today's price of each kind comes from the date (the same for everyone), and every one of a
-   kind you sell today fetches 12 % less (the market fills up), down to 60 % (Sisi 14 Dec 2026: Münz-Rechnung; a harvest brings about a third more than its seed). What you sold today stays in this browser. ---- */
+   kind sells at that price however many you sell (Sisi, 20 Dec 2026: the old 12 % drop per sale took pumpkins below their seed
+   price; Münz-Rechnung 14 Dec 2026: a harvest brings about a third more than its seed). What you sold today stays in this browser. ---- */
 function vgDayF(k){let h=0;const s=vgToday()+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return .85+(h%31)/100;}   // .85 to 1.15
 function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegsold-'+(myId||'me')));}catch(e){}if(!o||o.d!==vgToday()||typeof o.c!=='object')o={d:vgToday(),c:{}};return o;}
-function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.6,Math.pow(.88,nth))));}
+function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)));}   /* nth stays for the callers, it no longer lowers the price */
 function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   {const bl=toolLv('barrow');if(bl>=2)sum=Math.round(sum*(1+.05*(bl-1)));}   /* the wheelbarrow's levels: 5% and 10% more */
@@ -28926,7 +28927,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797760585"></script>
+<script src="config.js?v=1797763895"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29100,7 +29101,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '20.12. 10:56';
+  const BUILD = '20.12. 11:51';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30120,7 +30121,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 20.12. 10:56';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 20.12. 11:51';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
