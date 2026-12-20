@@ -1162,6 +1162,25 @@ function zhGarden(gt,w){
   for(const [u,v] of [[36,154],[103,145],[152,139],[229,165],[12,265],[227,325],[15,346]])zhBank(OX+u,OY+v,9);
   zhWillow(OX+10,gt+5);zhPlum(OX+236,gt+1,-1);
   for(const [x,y,h] of [[10,250,51],[235,319,56],[8,390,29],[236,237,32]])zhGrove(OX+x,OY+y,h);
+  // Broad, stepped shifts in light. Keep the centre bright and the edges cooler.
+  for(let j=0;j<258;j+=2){
+    const y=gt+j;
+    const edge=Math.round(24+13*Math.cos(j*.049)+6*Math.sin(j*.13));
+    for(let k=0;k<4;k++){
+      const l=Math.max(0,OX+edge+11*k),d=Math.max(0,OX+24+11*k+Math.round(15*Math.sin(j*.042+1)+7*Math.cos(j*.11)));
+      R(0,y,l,2,'rgba(22,94,58,.047)');R(w-d,y,d,2,'rgba(22,94,58,.047)');
+    }
+    const a=OX+112+Math.round(29*Math.sin(j*.036)),b=Math.round(52+19*Math.sin(j*.062)+6*Math.sin(j*.17));
+    R(a-b,y,b*2,2,'rgba(247,238,108,.075)');
+    if(j<48)R(0,y,w,2,'rgba(39,93,76,'+(.15*(1-j/48))+')');
+  }
+  for(const [u,v,r] of [[11,144,31],[235,147,29],[12,248,14],[234,319,19]]){
+    const shade=rng(u+v);
+    for(let k=0;k<34;k++){
+      const dx=Math.round((shade()-.37)*r*1.65),dy=Math.round(shade()*r*.67);
+      ell(OX+u+dx+Math.round(dy*.65),OY+v+dy,4+k%8,1+k%3,'rgba(25,82,57,.09)');
+    }
+  }
   // Sparse edge shadows and patches of low meadow grasses.
   const grass=rng(337);
   for(const [u,v,rx,ry] of [[17,148,34,11],[61,160,40,8],[217,143,28,8],[12,250,27,9],[233,318,33,12],[10,389,28,9],[231,238,21,9]]){
@@ -1182,6 +1201,18 @@ function zhGarden(gt,w){
     if(y%3===0){const d=y%2?1:-1;R(u+d*10,v+1,3,1,'#719843');R(u+d*10,v,1,1,'#d3e587');} /*palette:off*/
     zhStep(u+Math.round(1.7*Math.sin(y)),v,6+(x+y)%3,3,y);
   }
+}
+// Redraw the solid parts over anything behind the wall. The opening stays transparent.
+function zhGateDepth(list){
+  const front=()=>daTile('moonWall'+W,-OX,352,W,76,()=>{
+    zhMoonGate(58,W);
+    gsWildRows(0,58,W,false);
+  });
+  list.push({y:415.9,d:front});
+  // Tall riders still pass under the lintel when their feet emerge.
+  list.push({y:436,d:()=>{
+    g.save();g.beginPath();g.rect(101,352,38,38);g.clip();front();g.restore();
+  }});
 }
 function zhMoonGate(y,w){
   const x=OX+120;

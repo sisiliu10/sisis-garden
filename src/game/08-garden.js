@@ -180,8 +180,10 @@ function blocked(x,y){
   if(scene==='group') return grpBlocked(x,y);
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
+  if(scene==='garden'&&y<162&&x>31&&x<101&&gsty().house==='pavilion'&&!houseKind()&&!(x>55&&x<65))return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
   if(scene==='garden'&&porchBlocked(x,y)) return true;
+  if(scene==='garden'&&y>399&&y<416&&Math.abs(x-120)>9&&gsty().fence==='lattice')return true;
   if(y>403&&y<416&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
@@ -291,6 +293,14 @@ function gardenDown(e){
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
+    if(gsty().fence==='lattice'){
+      // A wall tap aims at the doorway. Walk through the arch even on a double tap.
+      if(ty>=399&&ty<416){gGo(120,av.y<408?424:394);return;}
+      if((av.y<416&&ty>=416)||(av.y>399&&ty<399)){
+        if(!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
+        gGo(120,ty>=416?424:394);return;
+      }
+    }
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
