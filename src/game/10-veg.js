@@ -957,11 +957,11 @@ function vgFertilize(i){const m=vgMine(),q=m.p[i];if(!q||q.f||vgProg(q)>=1)retur
   const left=q.t+v.ms-vgNow();w.n-=c;saveWallet();q.t=Math.floor(q.t-left/2);q.f=1;vgSave();sqHit('vg'+i,.7);
   const [cx,cy]=VPLOTS[i];for(let n=0;n<8;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*4-2),vy:-6,life:.5});try{Sfx.grow();}catch(e){}
   vgSay(i,v.n+' '+vgLeft(q));return true;}
-/* ---- selling from the crate: today's price of each kind comes from the date (the same for everyone), and every one of a
-   kind you sell today fetches 12 % less (the market fills up), down to 60 % (Sisi 14 Dec 2026: Münz-Rechnung; a harvest brings about a third more than its seed). What you sold today stays in this browser. ---- */
-function vgDayF(k){let h=0;const s=vgToday()+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return .85+(h%31)/100;}   // .85 to 1.15
+/* ---- selling from the crate: every kind has one fixed price, its `sell` in VEG, however many you sell (Sisi, 20 Dec 2026:
+   "Feste Preise"; the old day price and the 12 % drop per sale took pumpkins below their seed price; Münz-Rechnung 14 Dec 2026:
+   a harvest brings about a third more than its seed). What you sold today stays in this browser. ---- */
 function vgSold(){let o=null;try{o=JSON.parse(localStorage.getItem('garden-vegsold-'+(myId||'me')));}catch(e){}if(!o||o.d!==vgToday()||typeof o.c!=='object')o={d:vgToday(),c:{}};return o;}
-function vgPrice(k,nth){const v=vegBy(k);return Math.max(1,Math.round(v.sell*vgDayF(k)*Math.max(.6,Math.pow(.88,nth))));}
+function vgPrice(k,nth){return vegBy(k).sell;}   /* fixed; nth stays for the callers */
 function vgSellAll(k,cnt){const m=vgMine(),fb=k==='berry'?vgForestB():0,tot=(m.b[k]||0)+fb,n=cnt===undefined?tot:Math.min(cnt,tot);if(!n||visiting)return 0;try{localStorage.setItem('garden-sold-once','1');}catch(e){}const so=vgSold();let sum=0;
   for(let i=0;i<n;i++)sum+=vgPrice(k,(so.c[k]||0)+i);
   {const bl=toolLv('barrow');if(bl>=2)sum=Math.round(sum*(1+.05*(bl-1)));}   /* the wheelbarrow's levels: 5% and 10% more */
@@ -1022,7 +1022,7 @@ function openVegCrate(){
     let sum=0;for(let k=0;k<n;k++)sum+=vgPrice(v.k,(so.c[v.k]||0)+k);all+=sum;
     const one=vgPrice(v.k,so.c[v.k]||0);   /* a tap sells ONE (Sisi, 15 Dec 2026: not all of a kind at once) */
     const pr=document.createElement('span');pr.className='vegc';const ci=document.createElement('i');ci.className='ci';pr.append(ci,pgEl('span','vn',String(one)));
-    b.type='button';b.setAttribute('aria-label','Sell 1 '+v.n+' for '+one+' coins');b.title=one+' each today';
+    b.type='button';b.setAttribute('aria-label','Sell 1 '+v.n+' for '+one+' coins');b.title=one+' each';
     b.append(win,pgEl('b','vgnm',v.n),pr);b.onclick=()=>{vgSellAll(v.k,1);openVegCrate();};box.appendChild(b);});
   if(!visiting&&have.length>1){const b=document.createElement('button');b.type='button';b.className='vgall';b.setAttribute('aria-label','Sell everything for '+all+' coins');
     const ci=document.createElement('i');ci.className='ci';b.append(pgEl('span','','Sell everything'),ci,pgEl('span','vn',String(all)));
