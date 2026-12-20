@@ -99,6 +99,7 @@ function swipeSlide(dir){try{
 }catch(e){}}
 window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
+  alpTools.hidden=true;
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
   if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
@@ -109,6 +110,17 @@ function beginTravelTouch(e){
   }
   if(!e.isPrimary){travelTouch=null;return;}
   if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
+  // Capture a moving companion on press. The same swipe rules still scroll the garden.
+  if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){
+    const p=travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],animal:true,t0:performance.now()};
+    scrollTrack(p,e);
+    try{cvs.setPointerCapture(e.pointerId);}catch(err){}
+    setTimeout(()=>{
+      if(travelTouch!==p||p.drag||p.side||!alpIdle()||scene!=='garden')return;
+      p.noTap=true;alpShowTools();
+    },420);
+    return;
+  }
   if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
@@ -137,6 +149,7 @@ cvs.addEventListener('pointerup',e=>{
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
+  if(p.animal){if(scene==='garden'&&alpIdle()){browseY=null;alpTap();}return;}
   if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;

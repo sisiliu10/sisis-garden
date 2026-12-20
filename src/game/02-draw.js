@@ -622,7 +622,8 @@ function drawPool(t){
   if(NE){
     for(let i=0;i<3;i++){const a=x0+6+i*15;R(a,y0+3,6,19,'#123b54');R(a+2,y0+3,2,19,'#47bfd4');R(a-1,y0+20,8,4,'#0b2f48');R(a+1,y0+21,4,1,'#60ffff');} /*palette:off*/
     R(x0+3,y1-5,x1-x0-6,2,'#69faff'); /*palette:off*/
-  }else{R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
+  }else if(gsty().id==='gszh'){zhPool(POOL,t);}
+  else{R(dx,dy-b,6,3,'#ffd23f');R(dx+5,dy-2-b,3,3,'#ffd23f');R(dx+8,dy-1-b,2,1,'#f2a03a');R(dx+6,dy-2-b,1,1,'#2a2430');} /*palette:off*/
   // diving board
   if(gsty().deck==='stone'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#dfa868');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#8a5a36');for(let k=BOARD.x0+5;k<BOARD.x1;k+=5)R(k,BOARD.y-2,1,3,'#a06c48');R(BOARD.x1-5,BOARD.y+2,2,5,'#6b4430');}   /* a little wooden jetty */
   else if(gsty().deck==='neon'){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#2d2d35');R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,1,'#a8e0da');R(BOARD.x0,BOARD.y+1,BOARD.x1-BOARD.x0,1,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,3,6,'#1d1a22');R(BOARD.x1-5,BOARD.y+2,1,6,'#4a3830');}
@@ -633,7 +634,7 @@ function drawPool(t){
 /* Sisi, 15 Dec 2026: "pool ist vereist obwohl es gerade nicht vereist draußen ist": the ice follows the real weather
    (Munich, 07-world.js): only in winter and only while it is freezing outside; weather unknown = open water. */
 function iceOn(){if(!winterOn())return false;const t=WX.temp;return typeof t==='number'&&t<=0;}
-function poolIce(){const id=gsty().id;return id==='gswinter'||(id!=='gsneon'&&id!=='gsgoth'&&iceOn());}
+function poolIce(){const id=gsty().id;return id==='gswinter'||(id!=='gsneon'&&id!=='gsgoth'&&id!=='gszh'&&iceOn());}
 function onIce(x,y){return scene==='garden'&&poolIce()&&x>POOL.x0+1&&x<POOL.x1-1&&y>POOL.y0+3&&y<POOL.y1;}
 window.__pool=()=>({box:[POOL.x0,POOL.y0,POOL.x1,POOL.y1],pond:[POND.x,POND.y,POND.rx,POND.ry],frozen:poolIce(),ice:onIce(av.x,av.y),swim:!!av.swim,jump:!!av.jump,x:av.x,y:av.y,mv:!!av.moving});   // tests
 window.__poolPut=(x,y)=>{goHome();av.x=x;av.y=y;av.target=null;av.swim=false;av.jump=null;av.vx=av.vy=0;av.lx=x;av.ly=y;camY=camFor(av.y);};

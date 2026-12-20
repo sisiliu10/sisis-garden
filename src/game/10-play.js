@@ -258,9 +258,10 @@ function drawWinterDeer(x,y,dir,frame,t,tuck){
   else{h(9,-26,2,3,hoof);h(10,-26,1,1,'#ffffff');}
   if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
 }
-function drawAlpaca(x,y,dir,frame,t,tuck){
+function drawAlpaca(x,y,dir,frame,t,tuck,happy,mounted){
+  if(gsty().id==='gszh')return zhCrane(Math.round(x),Math.round(y),dir,frame,t,tuck,happy,mounted);
   if(gsty().city)return sfDog(Math.round(x),Math.round(y),dir,frame,t,tuck);
-  if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck);
+  if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck,mounted);
   if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
@@ -289,11 +290,11 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=9;
-  drawAlpaca(x,y-bob,dir,fr,t);
+  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:9;
+  drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
   if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
-  R(Math.round(x+front)-2,Math.round(y)-13-bob,4,2,'#e8506c');
+  R(Math.round(x+front)-2,Math.round(y)-sy-4-bob,4,2,'#e8506c');
 }
 // riding together: tap someone on the alpaca, "Ride along", and you sit behind them; any tap or step gets you off again
 let passOf=null,pendPass=null;
@@ -312,7 +313,18 @@ function updatePillion(){
   if(scene!=='garden'||!d||!d.ride||d.scene!=='garden'||twin||['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].some(k=>keys[k])){hopOff();return;}
   av.x=d.x;av.y=d.y;av.dir=(ghosts[d.id]&&ghosts[d.id].dir)||av.dir;av.moving=d.moving;av.target=null;av.swim=false;
 }
-function goRide(){if(av.swim||av.jump||knock||mySeat!==null||passOf)return;pendRide=true;av.run=false;av.target={x:alp.x,y:alp.y+3};}
+function alpRideReady(){
+  return scene==='garden'&&!visiting&&alpIdle()&&!av.swim&&!av.jump&&!knock&&!slide&&!drive&&!passOf&&mySeat===null&&wsSeat===null&&!tramp&&!fish&&!fling;
+}
+function goRide(){
+  if(!alpRideReady())return false;
+  if(gun)gunPut();
+  av.hop=null;av.run=false;pendPass=null;pendRide=true;
+  alp.moving=false;
+  if(Math.hypot(av.x-alp.x,av.y-alp.y)<11)mount();
+  else gGo(alp.x,alp.y);
+  return true;
+}
 function mount(){pendRide=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
   alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
@@ -329,6 +341,7 @@ function alpLeader(){
 }
 function updateAlpaca(dt){
   updatePillion();
+  if(!alpTools.hidden&&(scene!=='garden'||!alpIdle()||visiting||document.querySelector('.modal.show')))alpTools.hidden=true;
   if(scene!=='garden')return;
   if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
@@ -336,7 +349,7 @@ function updateAlpaca(dt){
   if(!L.me&&!pendRide){const a=L.peer.ap;
     if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
       alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
-  if(pendRide){if(!alpIdle()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-(alp.y+3))<11){mount();return;}else if(!av.target)pendRide=false;}
+  if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<11){mount();return;}else if(!av.target)pendRide=false;}
   if(alpNapping(alpHere())){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
@@ -372,6 +385,7 @@ function drawSlide(t){if(gsty().city){sfTanks(t);if(!slide)return;}if(daPlay())r
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   if(gsty().id==='gscot')fairySlide(t);
+  if(gsty().play?.song){zhRoof(x+16,y-40,15,6);zhLantern(x+28,y-38);}
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}

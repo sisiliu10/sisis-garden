@@ -2075,52 +2075,6 @@ button.bnup .bnlvw{margin-right:6px}
 #actMenu .amc{width:68px;gap:3px;padding:2px 0}#actMenu .amc img{width:40px;height:40px}#actMenu .amc b{font-size:13px;line-height:16px}
 #actMenu .btn.quiet{background:none;border:0;box-shadow:none;padding:4px 8px 2px;font-size:12px;color:#8b8490}
 
-/* ---- Mochi's own screen (10-alpaca.js; Sisi, 15 Dec 2026: "denke an Pou"): a meadow filling the phone (a phone-wide
-   column on a computer), Mochi big in the middle, name and round need badges on top, a food tray, four stickers at the bottom ---- */
-#alpM{padding:0;background:rgba(42,36,48,.6)}
-#alpM .alpp{--out:2px 0 0 #2a2430,-2px 0 0 #2a2430,0 2px 0 #2a2430,0 -2px 0 #2a2430,2px 2px 0 #2a2430,-2px -2px 0 #2a2430,2px -2px 0 #2a2430,-2px 2px 0 #2a2430;
-  position:relative;width:min(100vw,430px);height:min(100dvh,900px);overflow:hidden;background:#9fc4ef;font-family:'Pixelify Sans',monospace}
-.alpbg{position:absolute;left:0;top:0;image-rendering:pixelated}
-#alpM .alpp>.mx{position:absolute;top:calc(18px + env(safe-area-inset-top));right:14px;float:none;margin:0;width:30px;height:30px;background:none;border:0;box-shadow:none;font-size:30px;line-height:30px;color:#fffdf7;text-shadow:var(--out);z-index:3}
-#alpM .alpp>.mx:hover{background:none;color:#fde4d0}
-#alpN{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-family:Silkscreen,monospace;font-size:24px;line-height:28px;letter-spacing:2px;text-transform:uppercase;color:#fffdf7;text-shadow:var(--out);white-space:nowrap;z-index:2}
-#alpN.own{cursor:pointer}
-.alpin{width:170px;font-family:Silkscreen,monospace;font-size:20px;line-height:26px;text-transform:uppercase;text-align:center;color:#2a2430;background:#fffdf7;border:2px solid #2a2430;padding:0 4px;outline:none}
-.alpneeds{position:absolute;left:0;right:0;margin:0 auto;width:min(100%,340px);top:calc(64px + env(safe-area-inset-top));display:flex;justify-content:space-evenly;z-index:2}
-.alpneed{width:60px;height:60px;image-rendering:auto;cursor:pointer}
-.alpneed.low{animation:alplow 1s steps(1,end) infinite}
-@keyframes alplow{0%{transform:none}50%{transform:translateY(-3px)}}
-.alpneed.new{animation:alpnew .6s steps(1,end) 2}
-.alptile{position:absolute;width:260px;height:284px;touch-action:none;cursor:pointer;z-index:1}
-.alppic{position:relative;width:260px;height:284px}
-.alppic .alpmo{position:relative;display:block;width:256px;height:280px;margin-top:4px;image-rendering:pixelated}
-.alpbed{position:absolute;left:24px;top:112px;width:288px;height:168px;image-rendering:pixelated;pointer-events:none}
-.alpbed.front{z-index:1}
-.alptray{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:24px;z-index:2}
-.alptray[hidden]{display:none}
-.alptray.busy .alpitem{visibility:hidden}
-.alparr{width:36px;height:42px;padding:0;background:none;border:0;box-shadow:none;cursor:pointer;position:relative}
-.alparr::before{content:"";position:absolute;left:6px;top:3px;width:24px;height:36px;background:#2a2430;clip-path:polygon(0 50%,100% 0,100% 100%)}
-.alparr::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:#fffdf7;clip-path:polygon(0 50%,100% 0,100% 100%)}
-.alparr[data-d="1"]{transform:scaleX(-1)}
-.alpitem{position:relative;display:block;cursor:grab;touch-action:none;z-index:3}
-.alpitem canvas{display:block;image-rendering:pixelated}
-.alpitem.locked canvas{filter:saturate(.55) brightness(1.05)}
-.alpitem b.price{right:auto;left:50%;margin-left:-20px;width:40px;text-align:center;bottom:-22px;color:#ffd23f}
-.alpitem.no{animation:alpno .3s steps(1,end)}
-@keyframes alpno{0%{transform:translateX(-6px)}33%{transform:translateX(6px)}66%{transform:translateX(-3px)}100%{transform:none}}
-.alpitem b{position:absolute;right:-14px;bottom:-6px;font-size:18px;line-height:20px;color:#fffdf7;text-shadow:var(--out)}
-.alpbtns{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:0 10px;z-index:2}
-.alpbtns[hidden]{display:none}
-.alpbtns .acell{width:80px;padding:4px 0;gap:2px}
-.alpbtns .acell img{width:52px;height:52px;image-rendering:pixelated}
-.alpbtns .acell b{font-size:15px;line-height:18px;color:#fffdf7;text-shadow:var(--out)}
-.alpbtns .acell:disabled{opacity:.5}
-.alppic.hop .alpmo{animation:alphop .5s steps(1,end)}
-@keyframes alphop{0%{transform:translateY(0)}20%{transform:translateY(-12px)}40%{transform:translateY(-18px)}60%{transform:translateY(-12px)}80%{transform:translateY(0)}90%{transform:translateY(-6px)}}
-.alpfly{position:absolute;left:50%;top:30%;image-rendering:pixelated;animation:alpfly 1.1s steps(1,end) forwards;pointer-events:none}
-@keyframes alpfly{0%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-15px)}70%{transform:translateY(-18px);opacity:1}85%{opacity:.5}100%{transform:translateY(-21px);opacity:0}}
-@keyframes alpnew{0%{filter:brightness(1.2)}50%{filter:none}}
 #giftCard .amc{width:68px;gap:3px;padding:2px 0}#giftCard .amc img{width:40px;height:40px;image-rendering:pixelated}#giftCard .amc canvas{image-rendering:pixelated}#giftCard .amc b{font-size:13px;line-height:16px}
 #giftCard .gfrom{font-style:normal;font-size:12px;line-height:14px;color:#8b8490}
 #giftCard{align-items:flex-end}
@@ -2140,26 +2094,6 @@ body.binOn #prompt{visibility:hidden}
 #binBox.gulp img{animation:binGulp .26s steps(4) 1}
 @keyframes binPop{0%{transform:translateY(24px)}100%{transform:none}}
 @keyframes binGulp{0%{transform:scale(1.2,.8)}50%{transform:scale(.9,1.12)}100%{transform:none}}
-/* the alpaca's play layer (15 Dec 2026): food at its mouth, brush, little pops, the wish bubble */
-.alptile.brushing{cursor:none}
-.alpfood,.alpbrush,.alppop,.alpwish{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
-.alpfood{animation:alpfoodin .45s steps(1,end)}
-@keyframes alpfoodin{0%{transform:translate(-18px,72px)}33%{transform:translate(-12px,48px)}66%{transform:translate(-6px,18px)}100%{transform:none}}
-.alpwish{left:84px;top:-36px;animation:alpwish 1.2s steps(1,end) infinite}
-.alpwish.zz{left:72px;top:8px;animation:none}
-.alpbrush{width:78px;height:78px}
-.alpbrush.wait{animation:alpsway 1s steps(1,end) infinite}
-@keyframes alpsway{0%{transform:none}50%{transform:translateX(12px)}}
-.alpbrush.tilt{transform:translateY(-4px)}
-@keyframes alpwish{0%{transform:none}50%{transform:translateY(-6px)}}
-.alppop.up{animation:alpup .9s steps(1,end) forwards}
-@keyframes alpup{0%{transform:none}25%{transform:translate(calc(var(--dx)/3),-12px)}50%{transform:translate(calc(var(--dx)*2/3),-24px)}75%{transform:translate(var(--dx),-33px);opacity:1}100%{transform:translate(var(--dx),-39px);opacity:0}}
-.alppop.fall{animation:alpfall .6s steps(1,end) forwards}
-@keyframes alpfall{0%{transform:none}33%{transform:translate(var(--dx),9px)}66%{transform:translate(var(--dx),24px)}100%{transform:translate(var(--dx),45px);opacity:0}}
-.alppop.puff{animation:alppuff .7s steps(1,end) forwards}
-@keyframes alppuff{0%{transform:none}33%{transform:translate(var(--dx),-9px)}66%{transform:translate(calc(var(--dx)*2),-15px);opacity:1}100%{transform:translate(calc(var(--dx)*2),-18px);opacity:0}}
-.alpbtns .acell.on img{transform:translateY(-3px)}
-.alpbtns .acell.on b{color:#ffd23f}
 
 /* ---- your island, likes and views (12-likes.js, Sisi 15 Dec 2026) ---- */
 .isl canvas{width:96px;height:64px}
@@ -2325,3 +2259,11 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
   body.chatOn .hud.l{bottom:62px;left:12px}
 }
   #title.sf84,#title.sf84 .sub{color:#d8ffff;text-shadow:0 calc(2px*var(--s)) 0 #08768f,0 calc(3px*var(--s)) 0 #04101f}
+
+#companionTools:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));display:flex;z-index:25;max-width:96vw;overflow-x:auto;gap:3px;touch-action:pan-x}
+#companionTools button{display:flex;align-items:center;flex-direction:column;justify-content:end;flex:none;min-width:55px;min-height:60px;background:none;border:0;box-shadow:none;padding:3px;color:#fffdf7;font:600 14px 'Pixelify Sans',monospace;text-shadow:1px 1px 1px #2a2430,-1px -1px 1px #2a2430}
+#companionTools img,#companionTools canvas{width:40px!important;height:40px!important;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(1px 2px 0 #2a2430)}
+#companionTools button:disabled{opacity:.55}
+#companionTools:not([hidden]){padding-top:32px}
+#companionTools input{position:absolute;top:0;left:50%;transform:translateX(-50%);width:145px;text-align:center;background:transparent;color:#fffdf7;text-shadow:1px 2px #2a2430;border:0;font:600 16px 'Pixelify Sans',monospace}
+#companionTools input:focus{background:#2a2430}
