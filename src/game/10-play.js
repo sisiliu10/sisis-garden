@@ -379,19 +379,22 @@ function updateSlide(dt){
 }
 function drawSlide(t){if(gsty().city){sfTanks(t);if(!slide)return;}if(daPlay())return daSwing(t);
   const Q=gsty().play,x=SL.x,y=SL.y,M=Q?Q.post:'#8f9aa3',Ml=Q?Q.postL:'#c3ccd3',Rd=Q?Q.chute:'#e8506c',Rl=Q?Q.chuteL:'#f58aa0',Rk=Q?Q.chuteD:'#b93a55';
-  ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
-  R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
-  drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
-  for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
-  R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
-  if(gsty().id==='gscot')fairySlide(t);
   if(Q?.song)zhSlide(x,y);
+  else{
+    ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
+    R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
+    drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
+    for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
+    R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
+    if(gsty().id==='gscot')fairySlide(t);
+  }
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
-  for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
-  for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
-  {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
-  if(Q?.song)zhDragon(x,y);
+  if(!Q?.song){
+    for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
+    for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
+    {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
+  }
   if(mine&&mine.ph==='slide')drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
 }
 
@@ -468,6 +471,14 @@ function drawSeesaw(t){if(daPlay())return daBench(t);
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
   for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
     const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
+  if(Q?.song){
+    for(let k=-WS.L;k<=WS.L;k++){
+      const [u,v]=P(k);
+      R(u,v-2,1,3,'#a33821');R(u,v-2,1,1,'#ed7441');R(u,v+1,1,1,'#6d3522'); /*palette:off*/
+      if(Math.abs(Math.abs(k)-WS.seat)<=4){R(u,v-5,1,2,'#bf3321');R(u,v-5,1,1,'#ffb04e');} /*palette:off*/
+    }
+    disc(x,py-2,3,'#75361e');disc(x,py-2,2,'#ffc453'); /*palette:off*/
+  }
   R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt
   // the riders sit facing you (Sisi does not like the side profile, 2 Dec 2026); the handles stand beside them
   const r=wsRiders(),blink=(t%4)<.12;
