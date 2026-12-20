@@ -385,12 +385,13 @@ function drawSlide(t){if(gsty().city){sfTanks(t);if(!slide)return;}if(daPlay())r
   for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
   R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
   if(gsty().id==='gscot')fairySlide(t);
-  if(gsty().play?.song){zhRoof(x+16,y-40,15,6);zhLantern(x+28,y-38);}
+  if(Q?.song)zhSlide(x,y);
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
   for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
   {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
+  if(Q?.song)zhDragon(x,y);
   if(mine&&mine.ph==='slide')drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
 }
 
@@ -458,6 +459,7 @@ window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
 function drawSeesaw(t){if(daPlay())return daBench(t);
   const Q=gsty().play,x=WS.x,y=WS.y,py=y-WS.h,M=Q?Q.postL:'#8f9aa3',Ml=Q?Q.plankL:'#c3ccd3',Md=Q?Q.post:'#66717a',Y=Q?Q.plank:'#f2c94c',Yd=Q?Q.plankD:'#c9962a',Yl=Q?Q.plankL:'#fff0a8',Rd=Q?Q.seat:'#e8506c',Rk=Q?Q.seatD:'#b93a55';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
+  if(Q?.song){ell(x,y,13,3,'#6b4430');ell(x,y-1,12,2,'#dfa868');}
   // the stand: a little metal A-frame on a wooden foot
   R(x-8,y-1,17,2,'#7a4a2c');R(x-8,y-1,17,1,'#a8714a');
   for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,Q?Q.chuteD:'#7d8890');}
