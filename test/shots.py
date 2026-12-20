@@ -111,7 +111,7 @@ async def shoot(b, vp, touch, name, steps, wait):
     await pg.add_init_script(f"window.__session={{user:{{id:'uid-shot',email:'s@x'}}}};window.__store={json.dumps(FIX)};localStorage.setItem('garden-hour','14');"+(f"localStorage.setItem('garden-season','{SEASON}');" if SEASON else ''))
     await pg.goto('file://' + TMP + '/index.html'); await asyncio.sleep(2.5)
     try:
-        await pg.fill('#nm', 'Shot', timeout=4000); await pg.click('#done'); await asyncio.sleep(1.2)
+        await pg.fill('#nm', 'Shot', timeout=4000); await pg.click('#wBody button[aria-label="Girl"]', timeout=2000); await pg.click('#done'); await asyncio.sleep(1.2)
     except Exception as e: errs.append('login: ' + str(e)[:80])
     for s in steps:
         try: await pg.evaluate("(c)=>__t.ev(c)", s)

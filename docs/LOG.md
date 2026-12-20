@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 20 Dec 2026, 13:13: Pflanzen und Freunde neben dem Alpaka wieder antippbar (tägliche Session)
+- **Bug (seit heute 10:04 live):** Seit "direktes Reiten ohne Tierkarte" prüft `gardenDown` das Alpaka als Erstes. Es grast mitten in der Pflanzenwiese (Zuhause 176,244, `FL_ZONE` 30-210 x 184-336): ein Tipp auf eine gesäte Pflanze oder einen Freund neben ihm setzte einen aufs Alpaka (Besucher: streicheln), statt zu gießen, auszureißen oder die Freundeskarte zu öffnen. Der Kern-Test "visitor read-only" war deshalb rot (auch auf main).
+- Fix: wer vorne steht, bekommt den Tipp. `alpBehindTap` (08-garden.js): steht ein Freund oder eine Pflanze tiefer im Bild als die Hufe des Alpakas, geht der Tipp an sie; sonst reitet man wie von Sisi gewollt. Gilt an beiden Türen (`gardenDown` und das Halten in `beginTravelTouch`). Sisis Reiten und Halten bleiben unverändert.
+- Test: "visitor read-only" stellt das Alpaka direkt hinter den Setzling (`__alpAt`, neuer Test-Hook) und tippt den Setzling. `shots.py` und `probe.py` wählen jetzt "Girl" (sonst zeigte jedes Bild nur die Avatar-Karte).
+- Signale: **erster neuer Spieler seit 20 Tagen** (heute, Handy): open, name, move, plant, coin; nicht weiter bis water/cottage/map. Keine Stimmen. Orte 20 Dez bis Mittag: Garten 9, Besuch 1, Küche 1, Home 1, Schreibtisch 1. Sentry: keine Fehler (7 Tage).
+- Kein sichtbarer Unterschied (nur wer den Tipp bekommt), daher kein Vorher/Nachher-Bild.
+- Voller Lauf 139 von 141: nur "alpaca card" rot (Karte gibt es seit Sisis Reiten nicht mehr). Ersetzt durch Journey "alpaca ride" (Tipp reitet, nochmal Tipp steigt ab, Halten zeigt die Pflege-Sticker). Nach Rebase auf Sisis 13:31-Commit: --quick ALL PASS. CLAUDE.md: Alpaka-Regel neu (alte Pflegekarte in HISTORY.md).
+
 ## 20 Dec 2026: Gemüse hat feste Verkaufspreise
 - André: "Meine Kürbisse verkaufen immer noch nur für 28" (Samen 30). Grund: jeder weitere Verkauf einer Sorte am selben Tag brachte 12 % weniger, bis 60 %; ab dem 5. Kürbis also unter Samenpreis. Sisi wählte "gar nicht mehr fallen" ("Man sollte Geld verdienen bei Verkauf"): Danach "Feste Preise pls": `vgPrice` gibt nur noch `sell` aus `VEG` zurück (Kürbis immer 42, Samen 30), kein Tagespreis mehr. Journeys "veg", "crate" grün.
 

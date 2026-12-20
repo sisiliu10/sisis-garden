@@ -144,10 +144,11 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
-- Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi = the garden's own `drawAlpaca` sprite at 8 CSS px per pixel (Sisi: "wie Lama im Garten, kein Stilwechsel"), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
-  in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
-  all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
-  `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
+- Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"): tap it to ride, hold it for the garden tools
+  (`alpShowTools`, from `beginTravelTouch`); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
+  `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
+  (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
+  A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): cabinet bottom right beside the photo booth, pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped

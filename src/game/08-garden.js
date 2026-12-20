@@ -232,6 +232,11 @@ const tapBusy=()=>!!(slide||fling||(scene==='house'&&hroom===4&&typeof wdSw!=='u
 function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
+/* the alpaca answers a tap only where it is in front (20 Dec 2026): it grazes in the plant meadow, and a friend or a plant
+   standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
+function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
+  const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};   /* the tests: the alpaca stands still here */
 function gardenDown(e){
   if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
@@ -256,7 +261,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(alpHit(lx,ly)){alpTap();return;}
+  if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse

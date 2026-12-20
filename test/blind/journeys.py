@@ -58,6 +58,8 @@ def visitor_read_only(pw, chk, device):
         chk("visitor: the host's plants are there", wait_text_fn(pg, lambda: F()["n"] == 2, 8000), str(F()))
         chk("visitor: no Add button", not seen(c.btn("Add")))
         pg.evaluate("()=>window.__camTo&&window.__camTo(236)")
+        pg.evaluate("()=>window.__alpAt(170,226)")   # the alpaca grazes just behind the sapling: the plant in front keeps the tap (20 Dec 2026)
+        pg.wait_for_timeout(300)
         c.point(*pg.evaluate("()=>window.__floraSpot(1)"))
         chk("visitor: a tap on a growing plant only says its name and time", tag("Tree, grown in"))
         p1 = F()["plants"][1]["prog"]; pg.wait_for_timeout(1500)
@@ -3365,76 +3367,35 @@ def house_more(pw, chk, device):
         c.close()
 
 
-def alpaca_card(pw, chk, device):
-    """Sisi, 14 Dec 2026: the alpaca gets a care card: name, big picture, four need bars, Feed / Ride / Nap / Brush."""
+def alpaca_ride(pw, chk, device):
+    """Sisi, 20 Dec 2026 ("direktes Reiten ohne Tierkarte"): a tap on the alpaca rides it, a tap on it again gets off,
+    holding it shows the care tools (Feed, Play, Nap, Brush, Pet). The old care card is gone."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("alp")
-    A = lambda: pg.evaluate("()=>window.__alpState()")
+    riding = lambda: pg.evaluate("()=>window.__alpRiding()")
     try:
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Al")
         c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow')}"); pg.wait_for_timeout(1500)
-        c.point(*pg.evaluate("()=>window.__alpSpot()")); pg.wait_for_timeout(600)
-        card = pg.locator("#alpM.show")
-        chk("tapping the alpaca opens its card", seen(card))
-        chk("the screen shows its name and four need badges", "MOCHI" in pg.locator("#alpN").inner_text().upper() and pg.locator("#alpM [role=meter]").count() == 4, str(A()))
-        pg.evaluate("()=>window.__alpSet({f:3,j:3,r:3,c:3,w:''})"); pg.evaluate("()=>window.__alpCrate({})"); pg.wait_for_timeout(200)
-        chk("with an empty crate there is nothing to feed", pg.locator("#alpM button[data-k=Feed]").is_disabled())
-        pg.evaluate("()=>window.__alpCrate({carrot:1,pumpkin:1})"); pg.wait_for_timeout(200)
-        c.press(pg.locator("#alpM button[data-k=Feed]")); pg.wait_for_timeout(300)
-        chk("Feed opens the tray with the cheapest vegetable first", seen(pg.locator("#alpM .alptray")) and pg.locator("#alpM .alpitem").get_attribute("data-v") == "carrot")
-        it = pg.locator("#alpM .alpitem").bounding_box(); tl = pg.locator("#alpM .alptile").bounding_box()
-        pg.mouse.move(it["x"] + it["width"] / 2, it["y"] + it["height"] / 2); pg.mouse.down()
-        pg.mouse.move(tl["x"] + 40, tl["y"] + 110, steps=6); pg.mouse.up(); pg.wait_for_timeout(400)
-        chk("dragging it to Mochi: the vegetable comes to its mouth and it chews", seen(pg.locator("#alpM .alpfood")))
-        pg.wait_for_timeout(2600)
-        crate = pg.evaluate("()=>window.__veg_state().crate")
-        chk("feeding takes the cheaper vegetable from the crate and fills Food", A()["f"] == 5 and crate.get("carrot", 0) == 0 and crate.get("pumpkin") == 1, str(A()) + str(crate))
-        c.press(pg.locator("#alpM button[data-k=Brush]")); pg.wait_for_timeout(300)
-        chk("Brush puts the brush in your hand over its wool", seen(pg.locator("#alpM .alpbrush")))
-        bb = pg.locator("#alpM .alptile").bounding_box()
-        for i in range(8):
-            pg.mouse.move(bb["x"] + 30, bb["y"] + 70); pg.mouse.down(); pg.mouse.move(bb["x"] + 120, bb["y"] + 70, steps=4); pg.mouse.up()
+        c.point(*pg.evaluate("()=>window.__alpSpot()"))
+        chk("tapping the alpaca: you ride it, no card", wait_text_fn(pg, riding, 6000) and not seen(pg.locator("#alpM.show")))
+        pg.wait_for_timeout(800)
+        c.point(*pg.evaluate("()=>window.__alpSpot()"))
+        chk("a tap on it again: you get off", wait_text_fn(pg, lambda: not riding(), 4000))
         pg.wait_for_timeout(1200)
-        chk("rubbing back and forth makes it fluffier", A()["c"] >= 4, str(A()))
-        pg.evaluate("()=>window.__alpSet({c:3})")
-        c.press(pg.locator("#alpM button[data-k=Nap]")); pg.wait_for_timeout(300)
-        chk("a nap: it lies down in its hay nest and the tray shows the beds", A()["nap"] and A()["b"] == "hay" and seen(pg.locator("#alpM .alpbed.front")) and seen(pg.locator("#alpM .alptray")), str(A()))
-        pg.evaluate("()=>window.__vgCoins(100)")
-        c.press(pg.locator("#alpM .alparr[data-d='1']")); pg.wait_for_timeout(200)
-        c.press(pg.locator("#alpM .alpitem")); pg.wait_for_timeout(500)
-        chk("the next bed has a price; tapping it buys it and Mochi sleeps in it", A()["b"] == "abpil" and A()["coins"] == 20, str(A()))
-        pg.evaluate("()=>window.__upWowClose()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#alpM .alparr[data-d='1']")); pg.wait_for_timeout(200)
-        c.press(pg.locator("#alpM .alpitem")); pg.wait_for_timeout(300)
-        chk("a bed you can't afford stays in the shop", A()["b"] == "abpil" and A()["coins"] == 20, str(A()))
-        pg.locator("#alpN").click(); pg.wait_for_timeout(200)
-        pg.locator("#alpN input").fill("Lulu<b>"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
-        chk("tapping the name renames it (plain letters only)", A()["n"] == "Lulub", str(A()))
-        pg.evaluate("()=>window.__alpSet({f:7,j:7,r:7,c:6,z:0,w:''})"); pg.wait_for_timeout(200)
-        pg.evaluate("()=>window.__alpRub(3)"); pg.wait_for_timeout(400)
-        chk("all green: a ball of wool goes into the crate, once a day", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1, str(A()))
-        pg.evaluate("()=>{window.__alpSet({c:6});window.__alpRub(3)}"); pg.wait_for_timeout(300)
-        chk("and only once", pg.evaluate("()=>window.__veg_state().crate").get("wool") == 1)
-        pg.evaluate("()=>{window.__alpSkip=3*864e5}"); pg.wait_for_timeout(1300)
-        st = A()
-        chk("away for three days: the bars are low but never empty", all(st[k] == 1 for k in "fjrc"), str(st))
-        pg.evaluate("()=>{window.__alpSkip=0}")
-        pg.evaluate("()=>window.__alpSet({j:3})"); pg.wait_for_timeout(200)
-        c.press(pg.locator("#alpM button[data-k=Ride]"))
-        chk("Play keeps the screen open and puts a ball in the tray", seen(card) and seen(pg.locator("#alpM .alpitem .alpball")))
-        ball = pg.locator("#alpM .alpitem").bounding_box()
-        pg.mouse.move(ball["x"] + ball["width"] / 2, ball["y"] + ball["height"] / 2); pg.mouse.down()
-        pg.mouse.move(ball["x"] + ball["width"] / 2 + 60, ball["y"] - 20, steps=4); pg.mouse.up()
-        chk("a flick throws the ball, Mochi fetches it: +1 Fun, never riding", wait_text_fn(pg, lambda: A()["j"] == 4, 8000)
-            and seen(card) and not pg.evaluate("()=>window.__alpRiding()"), str(A()))
+        x, y = pg.evaluate("()=>window.__alpSpot()")
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(700); pg.mouse.up(); pg.wait_for_timeout(300)
+        tools = pg.locator("#companionTools")
+        chk("holding it shows the care tools", seen(tools) and all(tools.get_by_role("button", name=re.compile("^" + k)).count() == 1 for k in ("Feed", "Play", "Nap", "Brush", "Pet")),
+            pg.evaluate("()=>document.getElementById('companionTools').innerText"))
+        chk("holding does not ride", not riding())
     finally:
         c.close()
 
 
 JOURNEYS += [("D house more", house_more, DESKTOP), ("P house more", house_more, PHONE)]
-JOURNEYS += [("D alpaca card", alpaca_card, DESKTOP), ("P alpaca card", alpaca_card, PHONE)]
+JOURNEYS += [("D alpaca ride", alpaca_ride, DESKTOP), ("P alpaca ride", alpaca_ride, PHONE)]
 
 
 def swipe_glide(pw, chk, device):

@@ -31,7 +31,7 @@ async def one(b, w, hh):
     await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort()); await pg.route('**/fonts.gstatic.com/**', lambda r: r.abort())
     await pg.add_init_script(f"window.__session={{user:{{id:'uid-probe',email:'p@x'}}}};window.__store={json.dumps(FIX)};localStorage.setItem('garden-hour','14');" + (f"localStorage.setItem('garden-season','{SEASON}');" if SEASON else ''))
     await pg.goto('file://' + TMP + '/index.html'); await asyncio.sleep(2.5)
-    try: await pg.fill('#nm', 'Probe', timeout=4000); await pg.click('#done'); await asyncio.sleep(1.2)
+    try: await pg.fill('#nm', 'Probe', timeout=4000); await pg.click('#wBody button[aria-label="Girl"]', timeout=2000); await pg.click('#done'); await asyncio.sleep(1.2)
     except Exception: pass
     for s in SETUP:
         try: await pg.evaluate("(c)=>__t.ev(c)", s)

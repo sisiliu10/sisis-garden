@@ -387,10 +387,36 @@ Names in older entries below are history.
   under the map scroll is tiny on desktop; bubble-blaster bubbles vanish on the white shop card; the Ideas panel has pink
   corner squares the other panels don't; the in-game garden title (Pixelify) is not on the whole-pixel grid. Impact 1-2,
   effort 1 each, one per session.
+- The alpaca's home (176,244) lies inside the plant meadow (`FL_ZONE`): a plant sown there is hidden under the alpaca
+  whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
 - World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (20. Dez, Session 13:13)
+- **Plan (2 lines):** the player taps a sown plant or a friend next to the alpaca and gets the plant/friend again, not a
+  ride. Smallest: whoever stands in front wins, at both tap paths; Sisi's tap-to-ride stays. Risk: none visible.
+- **Players' signals:** **the first new player in 20 days** (today, web, phone): open, name, move, plant, coin; no water,
+  cottage or map (the live step list is old: `plant` fires for everyone, sow/harvest/deliver aren't counted, so we can't
+  see whether they sowed). No votes, no ideas. Places 20 Dec by noon: garden 9, visit 1, kitchen 1, home 1, desk 1 (all
+  phone). Sentry: no errors in 7 days.
+- **Shipped:** a tap on a sown plant or on a friend standing in front of the alpaca goes to them again (water, pull up,
+  the friend card). Since this morning's "tap the alpaca to ride" the alpaca took every tap near it, and it grazes right
+  in the plant meadow, so plants beside it couldn't be watered (the core test "visitor read-only" was red on main).
+- **Tools:** `shots.py` and `probe.py` pick "Girl" now (since the Girl/Boy pick every screenshot showed only the avatar card).
+  `CLAUDE.md`'s alpaca rule now says tap = ride, hold = tools; the old care screen text is in `docs/HISTORY.md`.
+- **Found while playing:** garden, cottage, kitchen, arcade, treehouse, forest, café, terrace, map, wardrobe load without
+  errors; the new Girl/Boy stickers look right on phone and desktop. The kitchen (taste pass): checkerboard floor with an
+  empty lower half and cabinets without ink outline, still as on the backlog.
+- **Tests:** full run 139 of 141: only "alpaca card" red, because your tap-to-ride removed the card; replaced it by the
+  journey "alpaca ride" (tap rides, tap again gets off, hold shows Feed/Play/Nap/Brush/Pet). After rebasing on your
+  13:31 moon-gate commit: `--quick` ALL PASS (25 journeys).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload once your garden-style rounds settle (the alpaca fix rides along).
+- **Question for Sisi (one):** today one new player came in and we can't see if they sowed anything. (a) You paste the
+  repo's `play` function into Edge Functions once (it counts sow, harvest and deliver instead of the old `plant`); (b) (a)
+  plus three anonymous steps on the sign-in page (card seen, code asked for, signed in), I build them; (c) leave it.
 
 ### Heute (19. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty, 19 days). Votes none, ideas none. Places (web, only

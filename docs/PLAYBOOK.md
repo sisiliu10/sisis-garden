@@ -72,32 +72,26 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   first round's tip sat below the screen on two of them, and its journey hid it by jumping the view down first.
 - Play the live game on phone (390x844) and desktop (1460x890) every session and look at the screenshots closely.
   `python3 test/shots.py <outdir>` shoots 10 places on both sizes (about 2.5 min) and writes `sheet_390.png` and
-  `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. Shots are your own build
+  `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. The same card in every frame means
+  a new required step in the creator broke the tool (20 Dec: Girl/Boy); fix `shots.py`/`probe.py` first. Shots are your own build
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
-- Look at the calendar: decided items that belong to a season (snow in December) lose value every day they wait.
-  Walk from one place into the next: a season or mood that stops at a doorway (snowy garden, green forest, 9 Dec) shows
-  up only on the way, never on a single screenshot. In a season month, Vera's walks keep finding summer leftovers (open
-  pool 8/9 Dec, fountain jet and the cottage's summer window 12 Dec): fixing one a day is a cheap, sure pick (the frozen
-  fountain got Vera's ship in round 1 on 13 Dec by reusing the pool's ice ramp, sheen and glint). A seasonal variant must
-  also stop the thing's particles: grep the object's position (`FOUNT.`) for spawns in `13-loop.js`. A winter
-  version should also play differently where it can (the frozen pool glides), not only look different.
+- Season month: summer leftovers (open pool, blooming beds, apples in snow) are a cheap, sure pick, one a day. Walk from
+  place to place (a season that stops at a doorway shows only on the way). A seasonal variant also stops the thing's
+  particles (grep its position, `FOUNT.`, in `13-loop.js`) and plays differently where it can (the frozen pool glides).
   To find what still blooms in December: shoot `SEASON=winter` and crop at 3x; then grep the draw code for petal colours
   (`petal`, `#f4a7`) and check each spot has a `winterOn()` guard (17 Dec: farm lots, lilies, swim ring). Keep the `rand()`
   calls running in the skipped branch, or everything drawn after it moves.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
-- When a place moves (the farm went below the garden, 14 Dec), grep every tip and line that names where things are
-  (`by the cottage`, `behind the hedge`): on 15 Dec the first round still sent new players to "the farm by the cottage"
-  with an arrow pointing down. `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
+- When a place moves, grep every tip that names where things are (`by the cottage`): 15 Dec the first round still sent
+  players to "the farm by the cottage". `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
 - Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-18 Dec).
-- Follow each thing a player collects to where it is used (grep its counter: `wdBag().b`). On 11 Dec forest berries were
-  counted and used by nothing: a dead end in the loop is a cheap, decided-feeling fix that feeds the core places.
-- Sisi often works in her own session at the same time (11 Dec: on the café at 13:16; 14 Dec: six garden-ground rounds
-  and a revert by 13:05). Before picking, read today's commits; pick work in files she isn't touching today (a side
-  place's or the map's December fix is a safe pick; 19 Dec she shipped five garden styles by 08:10), and leave "next" items she agreed in her session to her.
-- Players' signals first: every session `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read
-  `days` (steps), `votes`, `places`. Its `steps` list is what is deployed (still without sow/harvest/deliver on 17 Dec).
-  An empty `days` while `places` fill means nobody new got past the sign-in card (the counter works, checked 14 Dec):
-  that is Sisi's question, don't re-check it. If the fetch fails, write "not read" in "Heute".
+- Follow each thing a player collects to where it is used (grep its counter): a dead end in the loop (forest berries,
+  11 Dec) is a cheap fix that feeds the core places.
+- Sisi works in her own sessions most mornings (garden styles, farm, café). Read today's commits first; pick work in
+  files she isn't touching today, and leave "next" items she agreed in her session to her.
+- Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
+  `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone, no sow/harvest). `days` was empty
+  29 Nov-19 Dec; 20 Dec one new phone player reached open, name, move, coin. Fetch fails: "not read" in "Heute".
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -136,8 +130,12 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - The cloud box has 2 CPUs: run `shots.py` and the suite one after the other, never together.
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
   that shows up there twice is flaky and needs a cause.
-- Overlapping tap boxes (people standing close): the one drawn in front (largest y) must win; `find()` over a list picks
-  whoever comes first (19 Dec: Kiko's tap went to Arn). A debug line `window.__x=[...]` in the handler finds such a miss in minutes.
+- Overlapping tap boxes: the one drawn in front (largest y) must win; `find()` over a list picks whoever comes first (19 Dec:
+  Kiko's tap went to Arn; 20 Dec: the grazing alpaca took the taps on plants and friends after Sisi moved `alpHit` to the top
+  of `gardenDown`). A garden tap has TWO doors: `beginTravelTouch` (10-travel.js, press and hold) and `gardenDown`; guard
+  both. To find who eats a tap: a temporary `window.__dbgTap=(x,y)=>[alpHit(x,y),floraAt(x,y),...]` line, built, then removed.
+- A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
+  reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
 - `python3 test/gate_shots.py <dir> [url]`: the signed-out sign-in page at four widths.
 - A `toDataURL` copy has `HD` x `HD` image pixels per game pixel: scale it down (NEAREST) for a 1:1 still.

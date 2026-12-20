@@ -111,7 +111,7 @@ function beginTravelTouch(e){
   if(!e.isPrimary){travelTouch=null;return;}
   if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
   // Capture a moving companion on press. The same swipe rules still scroll the garden.
-  if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){
+  if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!alpBehindTap(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){
     const p=travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],animal:true,t0:performance.now()};
     scrollTrack(p,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}
