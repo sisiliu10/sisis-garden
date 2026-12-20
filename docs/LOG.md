@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 20 Dec 2026: Am Anfang Girl oder Boy wählen (live)
+- Sisi: "Geh sicher, dass man zwischen männlichen und weiblichen Charakter am Anfang auswählen muss" (ein Freund fragte, wie man ein Typ wird). Im ersten Reiter "Appearance" stehen jetzt zwei Sticker "Girl" und "Boy" (die eigene Figur im Ganzen). Ein neuer Avatar kommt erst nach einer Wahl in den Garten: sonst wackeln die Sticker kurz. Boy setzt kurze Haare und Hose (kein Crop-Top, keine Haarspange), Girl lange Haare und Rock, falls vorher kurz/Hose. Alles bleibt danach frei änderbar; im Kleiderschrank kann man umwählen. "Surprise me" bleibt bei der Wahl. Gespeichert als `look.g` ('f'/'m', '' = noch nicht gewählt).
+- Bestehende Spieler werden nicht gefragt. Tests wählen über `c.body()`. --quick: nur "visitor read-only" rot, auf main genauso rot (nicht von hier).
+- ChatGPTs Änderungen auf main bleiben (nur Kleiderschrank/Avatar angefasst).
+
 ## 19 Dec 2026, 20:30: Chinese Courtyard klingt chinesischer
 - Sisi: "noch chinesischere Hintergrundmusik" im Motto-Garten Chinese Courtyard. Neu in `09-sound.js` (`playCourtyard`):
   nur G-Pentatonik (G A B D E), keine westlichen Akkorde, sondern ein Bordun aus Grundton und Quinte; Guzheng (Zupfen,

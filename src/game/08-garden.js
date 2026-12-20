@@ -522,7 +522,7 @@ function buildCreator(){
   optsEl.querySelectorAll('.opt.gen').forEach(n=>n.remove());
   optsEl.querySelector('.wname').hidden=wTab!=='look';
   const add=o=>optsEl.appendChild(o);
-  if(wTab==='look')add(wSwatches('skin','Skin'));
+  if(wTab==='look'){optsEl.insertBefore(wBody(),optsEl.querySelector('.wname'));add(wSwatches('skin','Skin'));}
   if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none',hat:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','Colour'));}
   if(wTab==='clothes'){const L=me().look;add(wSubTabs());
     if(wSub==='tops'){add(wItems('shirt','',v=>shirtCv(L.top,v),v=>SHIRT_LABEL[v]||cap(v),'wrail'));add(wSwatches('top','Colour'));}
@@ -537,9 +537,24 @@ function buildCreator(){
   requestAnimationFrame(()=>optsEl.querySelectorAll('.wcubby').forEach(c=>{c.querySelectorAll('.wempty').forEach(e=>e.remove());const it=c.querySelectorAll('.witem');if(!it.length)return;
     const cols=Math.max(1,Math.round(c.clientWidth/it[0].offsetWidth)),n=it.length,pad=(cols-n%cols)%cols;for(let i=0;i<pad;i++){const e=document.createElement('div');e.className='wempty';c.appendChild(e);}}));
 }
+/* girl or boy (Sisi, 20 Dec 2026: "man muss am Anfang auswählen"): two stickers on the first tab; a pick sets hair and
+   clothes that fit, everything stays changeable after. A new avatar can't go into the garden before one is picked. */
+const BODY_LABEL={f:'Girl',m:'Boy'};
+function bodyLook(v,L){const o={g:v};
+  if(v==='m'){o.hair='short';o.bottom='pants';if(['crop','star','tank'].includes(L.shirt))o.shirt='tee';if(['clip','headband','bow'].includes(L.acc))o.acc='none';}
+  else{if(L.hair==='short')o.hair='long';if(L.bottom==='pants'||L.bottom==='shorts')o.bottom='skirt';}
+  return o;}
+function wBody(){const o=document.createElement('div');o.className='opt gen wbodyo';o.dataset.tab='look';o.id='wBody';
+  const box=document.createElement('div');box.className='wbody';o.appendChild(box);const L=me().look;
+  ['f','m'].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='witem'+(L.g===v?' on':'');b.setAttribute('aria-label',BODY_LABEL[v]);
+    const P=Object.assign({},L,bodyLook(v,L));b.appendChild(miniCv(18,30,x=>drawAvatar(x,9,27,P,{shadow:false,t:0}),'mini body'));
+    const n=document.createElement('span');n.textContent=BODY_LABEL[v];b.appendChild(n);
+    b.onclick=()=>{const M=me().look;Object.assign(M,bodyLook(v,M));buildCreator();};box.appendChild(b);});
+  return o;}
+let crNew=false;   /* the creator is making a new avatar (not the wardrobe): girl or boy must be picked */
 const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
-function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
+function openCreator(ward){crNew=!ward;document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
 // portal build: the CrazyGames name of a signed-in player (without its #tag), otherwise a garden name; both can be changed
 const SOLO_NAMES=['Fern','Clover','Juniper','Basil','Willow','Hazel','Maple','Sage','Poppy','Moss','Rowan','Ivy','Olive','Pip','Bramble','Daisy'];
 async function soloName(){let u=null;try{u=PLAT&&await PLAT.user();}catch(e){}const n=u&&String(u.username||'').split('.')[0].replace(/[^\w\- ]/g,'').trim().slice(0,14);
@@ -548,7 +563,8 @@ function closeCreator(){
   if(loadFailed){try{Sfx.err();}catch(e){}toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
   const m=me(),typed=(nm.value||'').trim().slice(0,14);
   if(!typed&&(!m.name||m.name==='Me'||m.name==='Visitor')){nm.focus();toast('Give your gardener a name first.',2400);return;}
-  m.name=typed||m.name||'Me';
+  if(crNew&&!m.look.g){wTab='look';buildCreator();const w=document.getElementById('wBody');if(w){w.classList.remove('want');void w.offsetWidth;w.classList.add('want');w.scrollIntoView({block:'nearest'});}try{Sfx.err();}catch(e){}return;}
+  m.name=typed||m.name||'Me';crNew=false;
   const wasCreated=!!(home&&home.created);
   if(home) home.created=true;
   if(home&&!wasCreated&&!home.fr1)home.fr1=1;   // a brand-new gardener: the first round starts (12-first.js)
@@ -568,7 +584,7 @@ addEventListener('resize',()=>hideHomeHint(false));
 // a random top never in (almost) the skin's colour: a peach top on light skin read as no top at all (Vera, 5 Dec 2026)
 function lookApart(l){const rgb=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),d=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);};
   for(let k=0;k<12&&d(l.skin,l.top)<90;k++)l.top=pick(OPT.top);}
-document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));lookApart(me().look);buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
+document.getElementById('rnd').onclick=()=>{const L=me().look;['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>L[k]=pick(OPT[k]));lookApart(L);if(L.g==='m'){Object.assign(L,bodyLook('m',L));L.bottom=pick(['pants','shorts']);}else if(L.g==='f')Object.assign(L,bodyLook('f',L));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
 document.getElementById('done').onclick=closeCreator;
 const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};

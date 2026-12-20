@@ -992,6 +992,12 @@
 .wgrid{display:flex;flex-wrap:wrap;gap:8px}
 .wgrid .witem{padding:4px 4px 5px;background:#fffaf0;border:2px solid #d8c4a4}
 .wgrid .witem canvas{width:54px;height:60px;background:#e9f1f2}
+.wbody{display:flex;gap:12px}
+.wbody .witem{padding:4px 6px 5px;background:#fffaf0;border:2px solid #d8c4a4}
+.wbody .witem canvas{width:54px;height:90px;background:#e9f1f2}
+.wbody .witem.on{border-color:#7f9a72;background:#eef4e6;box-shadow:0 0 0 2px #7f9a72;transform:translateY(-2px)}
+.wbodyo.want .wbody{animation:wbWant .45s steps(6)}
+@keyframes wbWant{0%,100%{transform:none}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 .wgrid .witem.on{border-color:#7f9a72;background:#eef4e6;box-shadow:0 0 0 2px #7f9a72;transform:translateY(-2px)}
 /* clothes: four drawer tabs, each showing what you wear from it right now */
 .wsubs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}

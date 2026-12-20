@@ -58,8 +58,9 @@ const OPT={
   hat:['none','beanie','bucket','frog','party','prop','bobble'],
   feet:['shoes','duck','boots','flip','tall'],
   coat:['none','fur','shrug'],
+  g:['','f','m'],   /* girl or boy, picked once when you make your avatar (Sisi, 20 Dec 2026); '' = not picked yet */
 };
-const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes',coat:'none',shirt:'tee'};
+const DEF_LOOK={skin:OPT.skin[1],hair:'long',hairColor:OPT.hairColor[0],top:OPT.top[0],bottom:'skirt',bottomColor:OPT.bottomColor[0],acc:'none',hat:'none',feet:'shoes',coat:'none',shirt:'tee',g:''};
 const SHIRT_LABEL={tee:'T-shirt',stripe:'Stripes',hoodie:'Hoodie',turtle:'Turtleneck',crop:'Crop top',tank:'Tank top',heart:'Jumper',star:'Star cami'};
 const COAT_LABEL={none:'No coat',fur:'Fur coat',shrug:'Shrug'};
 const ACC_LABEL={none:'None',glasses:'Glasses',shades:'Sunglasses',headband:'Pearl band',clip:'Hair clip',bow:'Bow',cap:'Cap',straw:'Straw hat',crown:'Crown',sunhat:'Sun hat',goggles:'Goggles',nose:'Clown nose',stache:'Moustache'};
