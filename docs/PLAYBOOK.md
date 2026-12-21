@@ -18,11 +18,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   crescent top left that grows with the size, plus small bumps so nothing is a perfect circle; paths have ragged edges
   and fade out instead of ending in a blob; HUD bits are paper chips with an ink outline and a hard shadow, like the
   coin chip. Check sizes next to the avatar (props bigger than her head look toy-like).
-- Poses: one clear gesture (one hand up, the other out); arms framing the head read as bunny ears.
-- Leave a pixel or two of empty room round every sprite (ears, tips): what touches the canvas edge gets no outline and looks cut off.
-- Motion: arcs, not jumps between two pictures. A hop is a parabola with a pause on the ground, and the animal moves on only while in the air.
-- HUD and labels belong in the DOM chip style (game font, ink, paper, hard shadow), not as tiny canvas digits.
-  Same label style everywhere on a page (small caps label above the value), no emoji in the pixel UI.
+- Poses: one clear gesture (arms framing the head read as bunny ears). A pixel of room round every sprite (no cut edges).
+  Motion in arcs: a hop is a parabola with a pause on the ground.
+- HUD and labels in the DOM chip style (game font, ink, paper, hard shadow), never tiny canvas digits or emoji.
 - Snow lies flat (thin shaded rim at the bottom, small highlight; mixed sizes, not an even scatter). On crowns only along
   the top edge of the whole crown; firs a line on every tier; always inside the ink outline.
 - She says it plainly when an earlier version was better ("fand davor sahs besser aus"): revert, don't argue.
@@ -38,9 +36,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Sizes fit the avatar (props bigger than her head look toy-like); whole pixels, sharp text.
 - Season and mood fit together (no flowers blooming in snow, no summer pool details in a winter scene without a reason).
 - Not generic: nothing that looks like a template or an AI default. If unsure, compare with the best place in the game.
-- Still pictures (covers, the sign-in backdrop): nothing worth seeing hides behind UI or touches the edge; props don't
-  stack into one odd shape (an apple tree's soil on a beet's leaves); no single-pixel specks (the game's lawn flowers are
-  left out); no stubs of something the UI otherwise hides (a hedge row peeking out either side of a card).
+- Still pictures (covers, sign-in backdrop): nothing hides behind UI or touches the edge, props don't stack into one shape.
 - Verdict in one line: ship / fix: <what> / revert. Sisi's past verdicts in LOG.md and this file count as precedent.
 
 ## Getting the look right in fewer rounds (6 Dec: three rounds of "fix", so the work missed main)
@@ -52,8 +48,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A wrapping bubble or chip is as wide as its max-width, not its text (11 Dec: "lopsided"). Break lines yourself with
   `\n` (`.bub` keeps them) so the box hugs the longest line. When something new shows next to an existing marker (coin,
   star), check every pixel of both in a crop: they stack into one shape.
-- A still under UI (sign-in backdrop): measure where the card lands and the props' x range by script; every prop fully
-  above or below the card, 12 CSS px from every edge, none cut. Moving a prop: crop and check what it lands on.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
 - A pattern that repeats every n pixels (snow dots on a rim, pickets) reads as a comb or a dashed line: use runs of
@@ -86,7 +80,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   players to "the farm by the cottage". `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
 - Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-18 Dec).
 - Follow each thing a player collects to where it is used (grep its counter): a dead end in the loop (forest berries,
-  11 Dec) is a cheap fix that feeds the core places.
+  11 Dec; the hunt's meat after "grill only fish", fixed 21 Dec) is a cheap fix that feeds the core places. `grep -n Offen
+  docs/LOG.md`: open ends Sisi's sessions left behind are ready-made picks.
 - Sisi works in her own sessions most mornings (garden styles, farm, café). Read today's commits first; pick work in
   files she isn't touching today, and leave "next" items she agreed in her session to her.
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
@@ -104,8 +99,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Seasonal or optional layers on a pre-drawn background get their own `rng(seed)`, so the normal layout doesn't shift.
 - Round things: `cf3Oval` (03-cafe-art.js), never two `ell` calls offset by a pixel (lumpy, uneven outline). Small props:
   `cf3Spr` letter rows, outline every piece, own material's darker step for shade. Sisi calls flat filled rectangles "not finished".
-- Big static scenes: draw the still parts once into a canvas (and tinted night copies), draw only moving things per
-  frame.
+- `earnCoins` outside the garden shows a centred "+n" pop that lands on speech bubbles: where someone speaks as they pay
+  (camp, elves) add to `wallet()` + `saveWallet()` and bump `coinBtn` instead (21 Dec).
+- `visiting` is set in the forest and café when you came from someone else's garden (new players start in Sisi's): your own
+  bag, wallet and crate never depend on it there. Test fixtures (`c.enter()`) arrive as visitors too (21 Dec).
+- Big static scenes: draw the still parts once into a canvas (and tinted night copies), only moving things per frame.
 
 ## Testing
 - `build.py` runs `node --check` on the joined game script: a syntax error stops the build (11 Dec).
@@ -113,10 +111,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   A subset: `python3 test/blind/run.py <name> [<name> ...]` (title contains any of them).
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
   `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
-- In scenes that scroll, targets can be off screen: give tests a hook to stand next to the thing first
-  (`__forestNear`), then tap it.
-- D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`, so they don't run at the same time
-  as journeys that use the same account.
+- In scenes that scroll, give tests a hook to stand next to the thing first (`__forestNear`, `__caveVisit`), then tap it.
+- D and P journeys share test accounts: new journeys go at the end of `JOURNEYS`.
 - When Sisi softens an effect (gentler rain, 13 Dec), its pixel check can go blind: measure the old and new value at a
   few thresholds (`moving_pixels(..., thr=)`) and lower the threshold, never the "seen at all" bar.
 - Tests that read real time (the telescope shows the real sky) must not depend on the hour the suite runs.
@@ -137,8 +133,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
-- `python3 test/gate_shots.py <dir> [url]`: the signed-out sign-in page at four widths.
-- A `toDataURL` copy has `HD` x `HD` image pixels per game pixel: scale it down (NEAREST) for a 1:1 still.
 - Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
   small figure in front of a bush must be tapped before the bush (`forestPointer` order), or players miss it too.
 - Count coins exactly only after `__noGroundCoins()` (a walk picks up lawn coins).
@@ -146,8 +140,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   run both seasons in one journey and compare (17 Dec, "pool ice"). Put the view on the thing with `__poolPut(x,y)`.
   Take the colours from a screenshot (`Counter(im.getdata())` on the clip), not the code: `build.py` moves them to Garden 72
   (`#f2c94c` is drawn as 255,210,63). Keep other sprites out of the clip (a parasol finial is yellow too). Café: `__cafeBox()`.
-- `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop (camera locked, `GATE_GX` in bridge.js = the OX it prints);
-  rerun it when the garden's look changes. Tidy a still by wrapping `bgc.fillRect` during `drawBG()`, never in the game.
+- `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop, `test/gate_shots.py <dir>` shoots the signed-out page.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
   gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
   garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice, cottage-night; add one when a place is
@@ -156,7 +149,6 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   Never run two `shots.py` at once: they share `/tmp/garden-shots-page`, so the "before" silently shot the "after" (13 Dec).
 - Judge small props in a 3x NEAREST crop (`_zoom.png`), not the full shot. Sisi changes the café, farm and letters
   in her own sessions most mornings: a fix that hides or moves our own sticker beats moving her camera or constants.
-- A view through a window: snow `#cfd6da` (white reads as frame), sprites clear of the crossbars, check `cottage-night` too.
 - A small canvas drawn 1:1 (the world map's `wmCv`, 240 x 150): a journey reads its pixels with `getImageData` (one map
   pixel = one canvas pixel), no screenshot, no scale guessing; class colours by brightness, `build.py` moves hex values.
 - Canvas stickers in room pixels (Serve over the machine) slide under the DOM buttons at the camera's limits: shots only

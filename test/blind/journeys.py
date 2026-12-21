@@ -2713,8 +2713,21 @@ def cave(pw, chk, device):
         k = fam[2]["k"]
         c.point(*pg.evaluate(f"()=>window.__caveSpot('{k}')"))
         chk("tap one: they say something", wait_text_fn(pg, lambda: bool(pg.evaluate(f"()=>window.__caveSaid('{k}')")), 3000))
+        # the hunt's catch goes to their fire (21 Dec 2026): tap one with meat in the bag, walk over, they take it and pay
+        pg.evaluate("()=>window.__caveMeat(1,1)"); pg.evaluate("()=>window.__caveVisit(392,215)"); pg.wait_for_timeout(500)
+        coins = pg.evaluate("()=>window.__veg_state().coins")
+        c.point(*pg.evaluate("()=>window.__caveSpot('arn')"))
+        chk("with a boar ham in the bag a tap on Arn: you walk over, he takes it and gives you 12 coins",
+            wait_text_fn(pg, lambda: "coins" in (pg.evaluate("()=>window.__caveSaid('arn')") or ""), 9000)
+            and pg.evaluate("()=>window.__forest_t().boar") == 0 and pg.evaluate("()=>window.__veg_state().coins") == coins + 12,
+            str(pg.evaluate("()=>[window.__caveSaid('arn'),window.__forest_t().boar,window.__veg_state().coins]")) + " " + str(coins))
+        chk("the ham turns on a spit over their fire", pg.evaluate("()=>window.__caveRoast()") == "boar")
+        chk("the rabbit leg stays in the bag for next time", pg.evaluate("()=>window.__forest_t().rabbit") == 1)
         pg.evaluate("()=>window.__townAt(23)"); pg.wait_for_timeout(300)
         chk("at night all three sleep by the fire", all(f["act"] == "sleep" for f in pg.evaluate("()=>window.__cave()")))
+        pg.evaluate("()=>window.__caveVisit(392,215)"); pg.wait_for_timeout(300)
+        c.point(*pg.evaluate("()=>window.__caveSpot('bela')")); pg.wait_for_timeout(1500)
+        chk("asleep they take nothing: the rabbit leg stays", pg.evaluate("()=>window.__forest_t().rabbit") == 1 and "asleep" in (pg.evaluate("()=>window.__caveSaid('bela')") or ""))
     finally:
         c.close()
 
@@ -2818,7 +2831,7 @@ def garden_level(pw, chk, device):
         pg.evaluate("()=>{window.__vgLuck='';window.__vegPut(0,'carrot',4e8);window.__vgXP(115)}"); pg.wait_for_timeout(400)
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
         chk("a harvest lifts the garden to level 2", wait_text_fn(pg, lambda: L()["l"] == 2, 8000), str(L()))
-        chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.classList.contains('vgsay')||!e.hidden?e.textContent:'').join('|')"), 3000))
+        chk("it says which seed is new", wait_text_fn(pg, lambda: "Level 2! Peas" in pg.evaluate("()=>[...document.querySelectorAll('.ptag')].map(e=>e.classList.contains('vgsay')||!e.hidden?e.textContent:'').join('|')"), 6000))
         sx, sy = pg.evaluate("()=>window.__vegSpot(0)"); c.point(sx, sy)
         chk("now peas are on the seed card", wait_text_fn(pg, lambda: pg.locator("#vegL [data-k=pea]").count() == 1 and pg.locator("#vegL .locked[data-k=pea]").count() == 0, 6000))
     finally:

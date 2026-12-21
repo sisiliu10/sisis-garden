@@ -391,8 +391,34 @@ Names in older entries below are history.
   whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
 - World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
+- First round on a phone: the tip over the empty bed covers the bed's own sign (21 Dec); lift the tip a few px or let the
+  sign show above it. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (21. Dez, Session 13:13)
+- **Plan (2 lines):** the hunt has had no use since the grill went fish-only (15 Dec): the Neanderthals take your boar ham or
+  rabbit leg at their fire and pay what the grill paid; a spit turns over their fire a while. Smallest: tap one with meat in
+  the bag. Risk: your taste on meat (you found ham on the garden grill odd; a stone-age camp fire is where it belongs).
+- **Players' signals:** no new player today (yesterday's one stopped after open, name, move, plant, coin: the old step list
+  can't show whether they sowed). No votes, no ideas. Places 20 Dec (all web, phone): garden 12, visit 1, desk 1, kitchen 1,
+  arcade 1, home 1; 21 Dec none yet at 13:15. Sentry: no errors in 7 days. Live = yesterday's build, Pages deploys green.
+- **Shipped:** in the forest, tap Arn, Bela or Kiko with a boar ham or a rabbit leg in your bag: you walk over, they take one
+  piece to their fire ("Feast!" Arn holds the boar ham up high. 12 coins for you.) and pay 12 for a ham, 8 for a leg (what the
+  grill paid before 15 Dec). For 90 s a spit turns over their fire with the meat on it (forked sticks, its seam rolls round).
+  While you carry meat, their own lines now and then ask for it ("Kiko points at your bag. Meat! Fire! Please!"). Asleep they
+  take nothing. Works in the CrazyGames version too (no account needed). Journey "cave" extended. Tests: `--quick` ALL
+  PASS; full run 140 of 141 (only "D garden level" under load, green alone, known flaky: its wait is now 6 s).
+- **Found while playing (phone + desktop, first round in December):** the first round works end to end (sow, ripe, harvest,
+  "bring it to Ida"). The round farm trees carry red apples while it snows (backlog, your trees). The tip over the empty
+  bed covers the bed's sign on phones. Forest taste pass: rich and calm; the east clearing's zigzag path still starts and ends
+  in the grass (backlog); the "The Forest" banner covers a bubble for its first seconds after entering.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload once your courtyard rounds settle (the hunt pays again, map snow, alpaca fix ride along).
+- **Question for Sisi (one):** the meat now goes to the Neanderthals' fire for coins. (a) keep it like this; (b) they pay
+  with something else instead of coins (a flint or a fur for the cottage); (c) take it out and remove hunting's meat
+  altogether (the spears then only scare animals). And if you have a minute: paste the repo's `play` into Edge Functions,
+  so we finally see whether new players sow.
 
 ### Heute (20. Dez, Session 13:13)
 - **Plan (2 lines):** the player taps a sown plant or a friend next to the alpaca and gets the plant/friend again, not a

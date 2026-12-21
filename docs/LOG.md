@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 21 Dec 2026, 13:13: Jagdbeute geht ans Feuer der Neandertaler (tägliche Session)
+- Lücke im Kreislauf: seit "Grill nur Fisch" (15 Dez) hatte das Fleisch aus der Jagd keinen Nutzen mehr (LOG 15 Dez: "Offen").
+- Neu (`10-cave.js`): mit Wildschweinschinken oder Hasenkeule im Beutel Arn, Bela oder Kiko antippen: man läuft hin, sie nehmen ein Stück ans Feuer und zahlen, was der Grill früher zahlte (12 / 8 Münzen, `WD_MEAT`). 90 s dreht sich ein Spieß über ihrem Feuer (Gabelstöcke, Stange, Fleisch mit rollender Naht; nur auf diesem Gerät). Wer Fleisch trägt, hört ab und zu "Meat? Fire good!". Schlafend nehmen sie nichts. Keine neuen Daten: Beutel minus eins, Geldbeutel plus. Münzen wie bei den Elfen ohne "+12"-Pop (der lag über ihrer Sprechblase).
+- Annahme: Fleisch am Steinzeitfeuer passt (anders als Schinken am Gartengrill); als Frage an Sisi.
+- Signale: heute kein neuer Spieler; 20 Dez Orte: Garten 12, sonst je 1. Keine Stimmen. Sentry: keine Fehler.
+- Erste Runde im Dezember auf Handy und Computer gespielt: läuft durch. Gefunden: Tipp verdeckt auf dem Handy das Beetschild (Backlog).
+- Tests: Journey "cave" erweitert (hingehen, 12 Münzen, Spieß, Keule bleibt, schlafend nichts). --quick ALL PASS. Voller Lauf 140 von 141: nur "D garden level" ("it says which seed is new") zweimal rot unter Last, allein grün (schon früher wacklig); Wartezeit für die Zeile 3 s -> 6 s.
+
 ## 20 Dec 2026, 13:13: Pflanzen und Freunde neben dem Alpaka wieder antippbar (tägliche Session)
 - **Bug (seit heute 10:04 live):** Seit "direktes Reiten ohne Tierkarte" prüft `gardenDown` das Alpaka als Erstes. Es grast mitten in der Pflanzenwiese (Zuhause 176,244, `FL_ZONE` 30-210 x 184-336): ein Tipp auf eine gesäte Pflanze oder einen Freund neben ihm setzte einen aufs Alpaka (Besucher: streicheln), statt zu gießen, auszureißen oder die Freundeskarte zu öffnen. Der Kern-Test "visitor read-only" war deshalb rot (auch auf main).
 - Fix: wer vorne steht, bekommt den Tipp. `alpBehindTap` (08-garden.js): steht ein Freund oder eine Pflanze tiefer im Bild als die Hufe des Alpakas, geht der Tipp an sie; sonst reitet man wie von Sisi gewollt. Gilt an beiden Türen (`gardenDown` und das Halten in `beginTravelTouch`). Sisis Reiten und Halten bleiben unverändert.
