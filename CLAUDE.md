@@ -85,7 +85,9 @@ login: Supabase. Email: Resend.
   paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
   same for everyone; they sit in the café (seats count as taken), fish, pick berries, play in the forest, say a line when
-  tapped. Systems first, AI only as their voice; the AI never invents numbers or facts. Residents may name other players.
+  tapped (in the forest before the bush behind them). Tapped in the forest with berries in your bag, they take a handful,
+  once a day each (`townBerryTap`, memory on the device); Marta thanks you in the café after Pia's (`townPiaTart`). Journey
+  "berry gift". Systems first, AI only as their voice; the AI never invents numbers or facts. Residents may name other players.
 - Living NPCs (`10-folk.js`, FOLK): Ida has a day from the town clock (bake, serve, break, walk; night = a note on the
   counter). What an inhabitant knows about a player lives in that player's private row `data/users/<uid>/npc/<who>`
   (v 2: mems, rel); rules in `functions/agents/npc-mem.ts` (journey "npc rules"). Only checked game events

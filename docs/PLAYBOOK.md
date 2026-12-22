@@ -46,7 +46,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   width often cuts a prop at another.
 - One rule per round: fix exactly what she named and nothing else, so the next round doesn't open new questions.
 - A wrapping bubble or chip is as wide as its max-width, not its text (11 Dec: "lopsided"). Break lines yourself with
-  `\n` (`.bub` keeps them) so the box hugs the longest line. When something new shows next to an existing marker (coin,
+  `\n` (`.bub` keeps them) so the box hugs the longest line. A speech-bubble line holds about 20 characters on a phone
+  (22 Dec: "Berries for Marta's tart!" wrapped, "Berries for Marta!" fit); write lines to that length. When something new shows next to an existing marker (coin,
   star), check every pixel of both in a crop: they stack into one shape.
 - A pointer (tail, arrow) near the bottom buttons reads as a tooltip for the nearest button: off-screen hints get a
   centred arrow flush with the card, never a tail aimed at a button (10 Dec, two rounds). Mouse text says "Click".
@@ -69,12 +70,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. The same card in every frame means
   a new required step in the creator broke the tool (20 Dec: Girl/Boy); fix `shots.py`/`probe.py` first. Shots are your own build
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
-- Season month: summer leftovers (open pool, blooming beds, apples in snow) are a cheap, sure pick, one a day. Walk from
-  place to place (a season that stops at a doorway shows only on the way). A seasonal variant also stops the thing's
-  particles (grep its position, `FOUNT.`, in `13-loop.js`) and plays differently where it can (the frozen pool glides).
-  To find what still blooms in December: shoot `SEASON=winter` and crop at 3x; then grep the draw code for petal colours
-  (`petal`, `#f4a7`) and check each spot has a `winterOn()` guard (17 Dec: farm lots, lilies, swim ring). Keep the `rand()`
-  calls running in the skipped branch, or everything drawn after it moves.
+- Season month: summer leftovers (open pool, blooming beds) were a cheap, sure pick, one a day; by 22 Dec only Sisi's
+  own (farm-tree apples) are left. Shoot `SEASON=winter`, crop at 3x, grep petal colours for a missing `winterOn()` guard;
+  keep the `rand()` calls running in a skipped branch, or everything drawn after it moves.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - When a place moves, grep every tip that names where things are (`by the cottage`): 15 Dec the first round still sent
   players to "the farm by the cottage". `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
@@ -87,6 +85,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
   `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone, no sow/harvest). `days` was empty
   29 Nov-19 Dec; 20 Dec one new phone player reached open, name, move, coin. Fetch fails: "not read" in "Heute".
+  A day missing from `places` and `ideas` means nobody played (every POST writes `app/play-usage/<day>`), not a broken
+  function: 21 Dec had none.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -106,9 +106,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Big static scenes: draw the still parts once into a canvas (and tinted night copies), only moving things per frame.
 
 ## Testing
-- `build.py` runs `node --check` on the joined game script: a syntax error stops the build (11 Dec).
-- Restart `test/serve.py` after every build (it copies `index.html` at start). Full suite: `WORKERS=3`, about 5 min.
-  A subset: `python3 test/blind/run.py <name> [<name> ...]` (title contains any of them).
+- Restart `test/serve.py` after every build (it copies `index.html`). Full suite `WORKERS=3`, ~14 min; a subset: `run.py <name> ...`.
 - A journey must not move the view or the avatar before checking what a player is told to look at (no `__toLower`,
   `__forestNear` before a "the tip shows" check); `seen()` only proves the centre is on screen, so check the target too.
 - In scenes that scroll, give tests a hook to stand next to the thing first (`__forestNear`, `__caveVisit`), then tap it.
@@ -133,14 +131,15 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - A core journey red on main after Sisi's morning commits (LOG says "auf main genauso rot") is today's real bug: her session
   reorders shared code for her feature and moves on. Find the commit with `git log -p -S<name>` and fix it without undoing her change.
 - Fails twice for the same reason: find the cause. Under 3 workers it is usually a tap with a fixed wait: `wait_seen`.
+- Shots of a moment right after entering a place: the place banner covers bubbles for 2.9 s; time the moment past it
+  (`setTimeout(...,3200)` in the view's steps, settle 3.4 s; `forest-berry` in `EXTRA`).
 - Something that moves on its own (elves drift ~17 px/s): read its spot right before each tap and retry a few times; a
-  small figure in front of a bush must be tapped before the bush (`forestPointer` order), or players miss it too.
-- Count coins exactly only after `__noGroundCoins()` (a walk picks up lawn coins).
+  small figure in front of a bush must be tapped before the bush (`forestPointer`: elves, then residents, then bushes;
+  22 Dec a tap on Pia picked the bush behind her). A "second tap only chats" check catches what took the tap.
 - "Gone in winter, there in summer": `color_share(pg, clip, [(r,g,b)])` in `helpers.py` on a clip from `__garden()`;
   run both seasons in one journey and compare (17 Dec, "pool ice"). Put the view on the thing with `__poolPut(x,y)`.
   Take the colours from a screenshot (`Counter(im.getdata())` on the clip), not the code: `build.py` moves them to Garden 72
   (`#f2c94c` is drawn as 255,210,63). Keep other sprites out of the clip (a parasol finial is yellow too). Café: `__cafeBox()`.
-- `tools/gate_bg.py [tall|wide]` renders the sign-in backdrop, `test/gate_shots.py <dir>` shoots the signed-out page.
 - `INDEX=<file> python3 test/shots.py <dir> <views>` shoots another build: `git show origin/main:index.html > before.html`
   gives the live "before" without stashing; `SEASON=winter` pins December. Named views in `EXTRA` (not in the default set):
   garden-veg, crate, crate-card, forest-pick, forest-top, forest-east, garden-pool, garden-ice, cottage-night; add one when a place is

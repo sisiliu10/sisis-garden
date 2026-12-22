@@ -5,6 +5,14 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 22 Dec 2026, 13:13: Beeren für die Nachbarn (tägliche Session)
+- Board-Punkt von Sisi ("Forest phase 2: berries as a gift for a resident", entschieden): im Wald Pia, Otto oder Leon mit Beeren im Beutel antippen: man geht hin und gibt eine Handvoll (bis 3), einmal am Tag pro Person. Jeder bedankt sich auf seine Art ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a song!"), drei Beeren fliegen rüber. Sie merken es sich wie ein Café-Geschenk (am nächsten Tag "Thanks again for the berries"). Pia sammelt für Marta: der erste Tipp auf Marta im Café danach: "Pia brought me your berries, Ola! They're in my tart." Wer Beeren trägt, wird ab und zu gefragt ("Berries in your bag? Marta needs more!"). Zweiter Tipp am selben Tag = nur Plaudern.
+- Keine neuen Daten auf dem Server: Beutel minus Beeren, Erinnerung auf dem Gerät (wie die Café-Geschenke) plus das übliche npc-Ereignis 'gift'. Läuft auch in der CrazyGames-Version (ohne Ereignis).
+- Bug mitbehoben: ein Tipp auf Pia beim Pflücken pflückte den Busch hinter ihr (der Busch kam zuerst). Jetzt kommen Bewohner im Wald vor Busch und Liane (nach den Elfen).
+- Annahme: keine Münzen als Gegenleistung (sonst wäre es ein Laden); der Lohn ist der Moment und die Erinnerung. Als Frage an Sisi.
+- Signale: 21 Dez gar keine Zahlen (keine neuen Spieler, auch keine Orte, also niemand im Spiel, auch kein Test-Spielen); 22 Dez bis 13:15 nichts. 20 Dez: ein neuer Handyspieler (open, name, move, plant, coin), Orte Garten 12. Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Tests: voller Lauf auf main vor der Änderung ALL PASS (seesaw two und garden level erst im zweiten Versuch). Neue Journey "berry gift" (D/P), `shots.py`-Ansicht `forest-berry`. --quick ALL PASS.
+
 ## 21 Dec 2026, 13:13: Jagdbeute geht ans Feuer der Neandertaler (tägliche Session)
 - Lücke im Kreislauf: seit "Grill nur Fisch" (15 Dez) hatte das Fleisch aus der Jagd keinen Nutzen mehr (LOG 15 Dez: "Offen").
 - Neu (`10-cave.js`): mit Wildschweinschinken oder Hasenkeule im Beutel Arn, Bela oder Kiko antippen: man läuft hin, sie nehmen ein Stück ans Feuer und zahlen, was der Grill früher zahlte (12 / 8 Münzen, `WD_MEAT`). 90 s dreht sich ein Spieß über ihrem Feuer (Gabelstöcke, Stange, Fleisch mit rollender Naht; nur auf diesem Gerät). Wer Fleisch trägt, hört ab und zu "Meat? Fire good!". Schlafend nehmen sie nichts. Keine neuen Daten: Beutel minus eins, Geldbeutel plus. Münzen wie bei den Elfen ohne "+12"-Pop (der lag über ihrer Sprechblase).

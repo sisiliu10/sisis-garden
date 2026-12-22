@@ -301,8 +301,10 @@ Names in older entries below are history.
 - The berry sticker on the crate card reads as a strawberry or tomato (Vera, 11 Dec): a cluster of three round berries.
   Impact 1, effort 1, no.
 - Produce on top of the crate has no ink outline (Vera, 11 Dec). Impact 1, effort 1, no.
-- Forest phase 2, next small steps: berries as a gift for Ida or a resident (café: wait until Sisi's café work settles),
-  jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
+- Forest phase 2: berries as a gift for a resident shipped 22 Dec (Pia, Otto, Leon in the forest, once a day; Marta thanks
+  you in the café). Next: jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
+- Residents in the café could take a vegetable from your crate the same way (Marta a pumpkin for her cake): the same
+  once-a-day gift, the crop leaves the crate. Impact 2, effort 1, no (after Sisi's answer on today's question).
 - Farm (15 Dec walk): the next bed lot's corner stakes stand alone as 1-px brown posts and read as specks: a string
   between them or nothing (Sisi's farm: show before/after). Impact 1, effort 1, needs Sisi.
 - First round on a phone: the far tip ("Your farm is down the path") covers the hedge gate, and its arrow lands left of the
@@ -391,10 +393,35 @@ Names in older entries below are history.
   whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
 - World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
-- First round on a phone: the tip over the empty bed covers the bed's own sign (21 Dec); lift the tip a few px or let the
-  sign show above it. Impact 1, effort 1, no.
+- First round on a phone: the sow tip over the empty bed covers the crate and the berry bush above it (21/22 Dec; on a
+  computer it clears them). Point it at a plot in the bed's lower row, so the tip sits over the empty top row. Impact 1, effort 1, no.
+- Flaky: "D/P garden level" ("it says which seed is new") fails on the first try in every full run (19-22 Dec), even with
+  the 6 s wait. Find the cause (the line or the level card's timing). Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (22. Dez, Session 13:13)
+- **Plan (2 lines):** your decided board item "berries as a gift for a resident": in the forest, tap Pia, Otto or Leon with
+  berries in your bag and they take a handful, once a day each; Pia's go to Marta, who thanks you in the café. Smallest: tap
+  = give, lines and memory only, no coins. Risk: a tap meant as chat gives berries away (once a day at most, 3 berries).
+- **Players' signals:** 21 Dec no numbers at all (no new players and no place counts: nobody played that day); 22 Dec none
+  by 13:15. 20 Dec: one new phone player (open, name, move, plant, coin), garden 12. No votes, no ideas. Sentry: no errors.
+- **Shipped:** berries for the neighbours. In the forest, tap Pia (picking berries 9-13 town time), Otto (fishing) or Leon
+  (guitar) with berries in your bag: you walk over and hand them up to 3; three berries fly across and they thank you
+  ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a
+  song!"). Next day they remember ("Thanks again for the berries"). After Pia got some, Marta in the café: "Pia brought me
+  your berries, Ola! They're in my tart." While you carry berries they ask now and then. Also: tapping a resident in the
+  forest no longer picks the bush behind them. CrazyGames too. Journey "berry gift"; `--quick` ALL PASS; full run below.
+- **Found while playing (phone + desktop, December):** all places load and look as yesterday. The first round's sow tip
+  covers the crate and berry bush on phones (it is the crate, not a sign; backlog). The farm's round trees still carry red
+  apples under falling snow (your trees, your question from 17 Dec). "garden level" passes only on the second try in every
+  full run (backlog). Taste pass on the forest clearing: calm, rich, the gift bubble hugs its two lines.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload now (hunting pays again at the camp, berries for the neighbours, map snow, alpaca fix).
+- **Question for Sisi (one):** the neighbours now take your berries for thanks and a memory, no coins. (a) keep it like
+  this; (b) once a day they give something small back (Otto a fish for your bucket, Pia a coin from her bike jar, Leon plays
+  you a song in the café that evening); (c) also let café residents take a vegetable from your crate (Marta a pumpkin for her
+  cake). And the apples on the farm trees in December: off until spring, yes or no?
 
 ### Heute (21. Dez, Session 13:13)
 - **Plan (2 lines):** the hunt has had no use since the grill went fish-only (15 Dec): the Neanderthals take your boar ham or
