@@ -244,12 +244,12 @@ function forestPointer(lx,ly){
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   if(elfTap(lx,ly))return;   // an elf, if one is out: it is small and in front, so it goes before the bush or liana behind it
+  if(townTap('forest',lx,ly))return;   /* a resident: small and in front of the bush they pick or the stream they fish, so before those (22 Dec 2026: a tap on Pia picked the bush behind her) */
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
   if(caveTap(lx,ly))return;   // a Neanderthal
-  if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
 }
 // E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach

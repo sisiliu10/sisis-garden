@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10143],["08-ideas.js",10420],["09-cuelume.js",10509],["09-sound.js",12561],["10-play.js",12889],["10-fish.js",13507],["10-dogsheet.js",13925],["10-shiba.js",13927],["10-coins.js",13986],["10-paths.js",14906],["10-potion.js",15032],["10-car.js",15304],["10-toys.js",15444],["10-zoo.js",15623],["10-whimsy.js",16049],["10-veg.js",16398],["10-gift.js",17496],["10-hearts.js",17558],["10-letter.js",17624],["10-travel.js",17819],["10-flora.js",17979],["10-lawn.js",18131],["10-alpaca.js",18279],["03-barn.js",18458],["10-folk.js",18672],["10-town.js",18713],["10-serve.js",18823],["10-burger.js",19108],["10-house.js",20604],["10-style.js",20926],["10-cave.js",22505],["10-arcade.js",22730],["10-crush.js",22951],["10-twofold.js",23155],["10-claw.js",23471],["10-booth.js",23656],["10-coop.js",23803],["10-egg.js",24244],["10-hive.js",24356],["11-sfx.js",24538],["12-compost-chat.js",24827],["12-safety.js",24989],["12-pinboard.js",25083],["12-records.js",25162],["12-polish.js",25206],["12-likes.js",25427],["12-levels.js",25550],["12-juice.js",25674],["12-portal.js",25877],["12-first.js",25966],["13-loop.js",26085]],"gl":3,"b":29360};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10143],["08-ideas.js",10420],["09-cuelume.js",10509],["09-sound.js",12561],["10-play.js",12889],["10-fish.js",13507],["10-dogsheet.js",13925],["10-shiba.js",13927],["10-coins.js",13986],["10-paths.js",14906],["10-potion.js",15032],["10-car.js",15304],["10-toys.js",15444],["10-zoo.js",15623],["10-whimsy.js",16049],["10-veg.js",16398],["10-gift.js",17496],["10-hearts.js",17558],["10-letter.js",17624],["10-travel.js",17819],["10-flora.js",17979],["10-lawn.js",18131],["10-alpaca.js",18279],["03-barn.js",18458],["10-folk.js",18672],["10-town.js",18713],["10-serve.js",18851],["10-burger.js",19136],["10-house.js",20632],["10-style.js",20954],["10-cave.js",22533],["10-arcade.js",22758],["10-crush.js",22979],["10-twofold.js",23183],["10-claw.js",23499],["10-booth.js",23684],["10-coop.js",23831],["10-egg.js",24272],["10-hive.js",24384],["11-sfx.js",24566],["12-compost-chat.js",24855],["12-safety.js",25017],["12-pinboard.js",25111],["12-records.js",25190],["12-polish.js",25234],["12-likes.js",25455],["12-levels.js",25578],["12-juice.js",25702],["12-portal.js",25905],["12-first.js",25994],["13-loop.js",26113]],"gl":3,"b":29388};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1797855860',
+      release: 'garden@1797942993',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797855860'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1797942993'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -5685,12 +5685,12 @@ function forestPointer(lx,ly){
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
   if(elfTap(lx,ly))return;   // an elf, if one is out: it is small and in front, so it goes before the bush or liana behind it
+  if(townTap('forest',lx,ly))return;   /* a resident: small and in front of the bush they pick or the stream they fish, so before those (22 Dec 2026: a tap on Pia picked the bush behind her) */
   for(const o of WD_OBJ){const b=o.box;if(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]){
     if(o.vine){wdSwingGo();return;}
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
   if(caveTap(lx,ly))return;   // a Neanderthal
-  if(townTap('forest',lx,ly))return;   // a resident (a bush or the liana behind them comes first)
   wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
 }
 // E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach
@@ -21479,6 +21479,8 @@ function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)
 function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
 function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
+  if(place==='forest'&&townBerryTap(st))return true;   // berries in your bag: you bring them a handful
+  if(place==='cafe'&&townPiaTart(st))return true;   // Marta got your berries through Pia
   const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
   // the first tap of a visit after you gave them something: they remember it
   if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}
@@ -21508,11 +21510,37 @@ function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k
   townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}
   npcEvent(k,'gift',{item:cfName(item),fav});   // remembered on the server too, in your own row
   return fav;}
+/* ---- berries for the neighbours (the board's "Forest phase 2: berries as a gift for a resident", 22 Dec 2026): in the forest,
+   tap Otto, Pia or Leon with berries in your bag: you walk over and hand them a handful (up to 3), once a day each. They thank
+   you in their own way and remember it like a café treat (the next day: "Thanks again for the berries"). Pia picks for Marta's
+   tart, so Marta thanks you in the café too. While you carry berries they now and then ask for some. Nothing new is stored on
+   the server: the bag loses the berries, the memory stays on this device (and the npc event, like every gift). ---- */
+const TOWN_BERRY=3;
+const TOWN_BERRY_TH={pia:'Berries for Marta!\nYou\u2019re the best!',   /* short lines: the bubble hugs the longer one */
+  otto:'Hm. Berries. Thanks.\nDon\u2019t tell the fish.',
+  leon:'Berries for the band!\nYou get a song!',
+  marta:'Berries! These go\nstraight into a tart.'};
+const TOWN_BERRY_ASK={pia:'Berries in your bag?\nMarta needs more!',otto:'Berries, eh?\nI wouldn\u2019t say no.',leon:'Do I smell berries?\nI play for berries.',marta:'Berries?\nI bake for berries.'};
+function townBerryOk(k){try{return townMem(k).bd!==townDayKey()&&wdBag().b>0;}catch(e){return false;}}
+function townBerryGive(st){const k=st.R.k;if(!townBerryOk(k))return false;
+  const b=wdBag(),n=Math.min(TOWN_BERRY,b.b);b.b-=n;wdSave();
+  const m=townMem(k);m.n=(m.n||0)+1;m.i='berries';m.d=m.bd=townDayKey();m.said=0;townMemSave();
+  townSay(k,TOWN_BERRY_TH[k],5600);townSays[k].n=0;try{Sfx.yay();}catch(e){}
+  for(let i=0;i<n;i++)wdParts.push({kind:'berry',x:av.x-2+i*2,y:av.y-14,vx:(st.x-av.x)*1.6+(i-1)*6,vy:-34-i*4,age:0,life:.55+i*.05});   // from your hands to theirs
+  npcEvent(k,'gift',{item:'berries',fav:k==='pia'});return true;}
+function townBerryTap(st){const k=st.R.k;if(!townBerryOk(k))return false;
+  if(Math.hypot(st.x-av.x,st.y-av.y)<30){townBerryGive(st);return true;}
+  wdGo(st.x+(av.x<st.x?-12:12),st.y+2,()=>{const q=townIn('forest').find(s=>s.R.k===k);if(q&&Math.hypot(q.x-av.x,q.y-av.y)<44)townBerryGive(q);},true);return true;}
+// the first tap on Marta in the café after Pia brought her your berries (once per gift)
+function townPiaTart(st){if(st.R.k!=='marta')return false;const p=townMem('pia'),m=townMem('marta');
+  if(!p.bd||m.pb===p.bd||Date.now()-Date.parse(p.bd)>3*864e5)return false;
+  m.pb=p.bd;townMemSave();const nm=townNm();
+  townSay('marta','Pia brought me\nyour berries'+(nm?', '+nm:'')+'!\nThey\u2019re in my tart.',5600);townSays.marta.n=0;try{Sfx.paper(.3);}catch(e){}return true;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
-    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
+    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=place==='forest'&&slot%2&&townBerryOk(st.R.k)?TOWN_BERRY_ASK[st.R.k]:townLine(st,slot);   // now and then, by themselves
     if(t)items.push({id:'res-'+st.R.k,x:st.x,y:townHeadY(st),t,lift:7});});}   // just above their name tag (Sisi, 9 Dec 2026: the bubble was far above a seated resident)
 // where a resident's figure stands for bubbles and names: seated ones are drawn where they sit (at the long table and the booth
 // a pixel lower, on a chair or a stool a little lower still), never higher than standing
@@ -29355,7 +29383,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1797855860"></script>
+<script src="config.js?v=1797942993"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29529,7 +29557,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '21.12. 13:24';
+  const BUILD = '22.12. 13:36';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30549,7 +30577,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 21.12. 13:24';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 22.12. 13:36';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

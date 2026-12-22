@@ -2735,6 +2735,43 @@ def cave(pw, chk, device):
 JOURNEYS += [("D cave", cave, DESKTOP), ("P cave", cave, PHONE)]
 
 
+def berry_gift(pw, chk, device):
+    """Berries for the neighbours (22 Dec 2026): in the forest, tap a resident with berries in the bag: you walk over and hand
+    them a handful, once a day each; Pia picks for Marta, so Marta thanks you in the cafe."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        c.enter(); pg.evaluate("()=>window.__townAt(10.2)")
+        pia = [r for r in pg.evaluate("()=>window.__townAt(10.2)") if r["k"] == "pia"][0]
+        chk("at ten Pia picks berries in the forest", pia["place"] == "forest", str(pia))
+        pg.evaluate("()=>window.__forestBerries(5)")
+        pg.evaluate(f"()=>window.__caveVisit({pia['x'] + 50},{pia['y'] + 20})"); pg.wait_for_timeout(1200)
+        def tap_pia():
+            for _ in range(3):   # she walks from bush to bush: read her spot right before the tap
+                p = pg.evaluate("()=>window.__townSpot('pia')")
+                c.point(*p)
+                if wait_text_fn(pg, lambda: "pia" in pg.evaluate("()=>window.__townSays()"), 3500): return True
+            return False
+        tapped = tap_pia()
+        said = lambda: pg.evaluate("()=>window.__townSays().pia||''")
+        chk("with berries in the bag a tap on Pia: you walk over and she takes a handful for Marta",
+            tapped and wait_text_fn(pg, lambda: "best" in said(), 6000) and pg.evaluate("()=>window.__forest_t().berries") == 2,
+            str([said(), pg.evaluate("()=>window.__forest_t().berries")]))
+        chk("she remembers it", (pg.evaluate("()=>window.__townGifts()").get("pia") or {}).get("i") == "berries")
+        pg.wait_for_timeout(6000)
+        tap_pia(); pg.wait_for_timeout(800)
+        chk("once a day: the second tap is only a chat, the berries stay", pg.evaluate("()=>window.__forest_t().berries") == 2 and "best" not in said(), said())
+        # Marta in the cafe
+        pg.evaluate("()=>window.__townAt(16)"); pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(2500)
+        c.point(*pg.evaluate("()=>window.__townSpot('marta')"))
+        chk("in the cafe Marta knows: Pia brought her your berries", wait_text_fn(pg, lambda: "berries" in pg.evaluate("()=>window.__townSays().marta||''"), 3000),
+            str(pg.evaluate("()=>window.__townSays()")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D berry gift", berry_gift, DESKTOP), ("P berry gift", berry_gift, PHONE)]
+
+
 def elves(pw, chk, device):
     """Forest elves (Sisi, 11 Dec 2026): sometimes out, shy when you come near, a wave and once a day three coins."""
     c = Ctx(pw, device); pg = c.pg
