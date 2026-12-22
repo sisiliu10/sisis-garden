@@ -11,7 +11,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Bug mitbehoben: ein Tipp auf Pia beim Pflücken pflückte den Busch hinter ihr (der Busch kam zuerst). Jetzt kommen Bewohner im Wald vor Busch und Liane (nach den Elfen).
 - Annahme: keine Münzen als Gegenleistung (sonst wäre es ein Laden); der Lohn ist der Moment und die Erinnerung. Als Frage an Sisi.
 - Signale: 21 Dez gar keine Zahlen (keine neuen Spieler, auch keine Orte, also niemand im Spiel, auch kein Test-Spielen); 22 Dez bis 13:15 nichts. 20 Dez: ein neuer Handyspieler (open, name, move, plant, coin), Orte Garten 12. Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
-- Tests: voller Lauf auf main vor der Änderung ALL PASS (seesaw two und garden level erst im zweiten Versuch). Neue Journey "berry gift" (D/P), `shots.py`-Ansicht `forest-berry`. --quick ALL PASS.
+- Tests: voller Lauf auf main vor der Änderung ALL PASS (seesaw two und garden level erst im zweiten Versuch). Neue Journey "berry gift" (D/P), `shots.py`-Ansicht `forest-berry`. --quick ALL PASS, danach voller Lauf ALL PASS (143 Journeys). Live seit 13:36, Pages grün.
 
 ## 21 Dec 2026, 13:13: Jagdbeute geht ans Feuer der Neandertaler (tägliche Session)
 - Lücke im Kreislauf: seit "Grill nur Fisch" (15 Dez) hatte das Fleisch aus der Jagd keinen Nutzen mehr (LOG 15 Dez: "Offen").

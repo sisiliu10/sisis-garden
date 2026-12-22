@@ -411,7 +411,8 @@ Names in older entries below are history.
   ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a
   song!"). Next day they remember ("Thanks again for the berries"). After Pia got some, Marta in the café: "Pia brought me
   your berries, Ola! They're in my tart." While you carry berries they ask now and then. Also: tapping a resident in the
-  forest no longer picks the bush behind them. CrazyGames too. Journey "berry gift"; `--quick` ALL PASS; full run below.
+  forest no longer picks the bush behind them. CrazyGames too. Journey "berry gift"; `--quick` ALL PASS; full run after the push ALL PASS (143 journeys;
+  seesaw two and swipe glide only on the second try).
 - **Found while playing (phone + desktop, December):** all places load and look as yesterday. The first round's sow tip
   covers the crate and berry bush on phones (it is the crate, not a sign; backlog). The farm's round trees still carry red
   apples under falling snow (your trees, your question from 17 Dec). "garden level" passes only on the second try in every
