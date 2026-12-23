@@ -2002,6 +2002,9 @@ def first_round(pw, chk, device):
         coins = V()["coins"]
         # home opens on the farm (14 Dec 2026), on a computer too: the tip sits over an empty plot, in view
         chk("at home the tip sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2 and not F()["edge"], str(F()))
+        tb = pg.locator(".frtip").bounding_box()
+        under = [k for k in ("crate", "bush") if (lambda p: tb and tb["x"] <= p[0] <= tb["x"] + tb["width"] and tb["y"] <= p[1] <= tb["y"] + tb["height"])(spot(k))]
+        chk("the sow tip leaves the crate and the berry bush above the bed in view", not under, str(under) + str(tb))
         cam = pg.evaluate("()=>window.__cam()")
         chk("the first view shows the whole farm: the barn's weathervane is not cut off at the top", cam["top"] <= 627 or cam["H"] < 213, str(cam))
         pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)   # up by the cottage the farm is out of view

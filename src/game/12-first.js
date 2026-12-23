@@ -37,6 +37,11 @@ function frFreeSeed(k){return k==='radish'&&frStep()===2;}
 // what the round needs from the patch
 function frRadishPlot(){const m=vgMine();return m.p.findIndex(q=>q&&q.c==='radish');}
 function frEmptyPlot(){const m=vgMine();return m.p.findIndex((q,i)=>!q&&vgOwnedPlot(i));}
+/* where the sow tip points: a plot in a bed's lower row first, so on a phone the tip sits over the empty top row and leaves
+   the crate and the berry bush above the bed in view (23 Dec 2026) */
+function frSowPlot(){const m=vgMine(),free=i=>!m.p[i]&&vgOwnedPlot(i);
+  for(let k=0;k<VBEDS.length;k++)for(const j of [4,3,5])if(free(k*6+j))return k*6+j;
+  return frEmptyPlot();}
 // the tip: over a spot in the garden (x,y in game pixels) or beside a button
 function frShow(text,at){
   let off=0,cx=0,cy=0;   // off: the world spot lies below (1) or above (-1) what you see
@@ -71,7 +76,7 @@ function frTick(){
   if(s===2){
     if(ri>=0){frSet(3);return;}
     if(scene!=='garden'){frHide();return;}
-    const e=frEmptyPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
+    const e=frSowPlot();if(e<0){frSet(3);return;}   // every plot is busy: nothing to show here
     /* the farm lies below the garden (14 Dec 2026), so a far tip always points down the path */
     const [cx,cy]=VPLOTS[e];frShow('Sow a radish here. The first seeds are free.',{x:cx,y:cy-6,go:[cx,cy],far:'Your farm is down the path. Sow a radish there: the first seeds are free.'});return;}
   if(s===3||s===4){
