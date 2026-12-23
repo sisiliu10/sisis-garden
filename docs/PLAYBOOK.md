@@ -70,9 +70,11 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. The same card in every frame means
   a new required step in the creator broke the tool (20 Dec: Girl/Boy); fix `shots.py`/`probe.py` first. Shots are your own build
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
-- Season month: summer leftovers (open pool, blooming beds) were a cheap, sure pick, one a day; by 22 Dec only Sisi's
-  own (farm-tree apples) are left. Shoot `SEASON=winter`, crop at 3x, grep petal colours for a missing `winterOn()` guard;
-  keep the `rand()` calls running in a skipped branch, or everything drawn after it moves.
+- Season leftovers (`SEASON=winter`, 3x crops, grep petal colours for a missing `winterOn()` guard; keep the `rand()`
+  calls running in a skipped branch) are used up by 22 Dec except Sisi's own (farm-tree apples).
+- A tip aimed at one thing must not hide its neighbours: check the tip's box against the screen points of what sits next
+  to it (`__vegSpot('crate')`, 'bush') in the journey. 23 Dec: the first sow tip hid the crate for two weeks, on the
+  computer too, where the shot looked fine because the crate's corner peeked out.
 - Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
 - When a place moves, grep every tip that names where things are (`by the cottage`): 15 Dec the first round still sent
   players to "the farm by the cottage". `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.

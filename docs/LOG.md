@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 23 Dec 2026, 13:13: Erste Runde, der Säe-Tipp verdeckt nichts mehr (tägliche Session)
+- Beim Spielen als neue Spielerin (Handy 390x844, Safari 390x664, Computer): der erste Tipp "Sow a radish here. The first seeds are free." zeigte auf das Beet oben links und lag damit genau über der Kiste und dem Beerenbusch über dem Beet (am Computer über der Kiste). Jetzt zeigt er auf das mittlere Beet der unteren Reihe (`frSowPlot` in `12-first.js`, sonst wie vorher irgendein freies): der Tipp liegt über der leeren oberen Reihe, Kiste, Busch und Weg sind zu sehen. Säen geht auf jedem freien Beet wie bisher.
+- Journey "first round" prüft neu, dass Kiste und Busch nicht unter dem Tipp liegen (auf dem alten Stand auf beiden Geräten rot, jetzt grün). --quick ALL PASS, voller Lauf danach ALL PASS (143 Journeys). Live, Pages grün.
+- Signale: seit 20 Dez gar keine Zahlen (21., 22., 23. Dez bis 13:30: keine neuen Spieler, keine Orte, also niemand im Spiel). Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Geschmacks-Check Farm (Dezember): ruhig, Weg und Beet klar; offen bleiben Sisis Punkte (Äpfel im Schnee, 2x2-Punkte auf dem Rasen, einzelne Pflöcke des nächsten Beets).
+- Annahme: welches Beet der Tipp zeigt, ist Bedienung, nicht Sisis Farm-Look; deshalb ohne Rückfrage.
+
 ## 22 Dec 2026, 13:13: Beeren für die Nachbarn (tägliche Session)
 - Board-Punkt von Sisi ("Forest phase 2: berries as a gift for a resident", entschieden): im Wald Pia, Otto oder Leon mit Beeren im Beutel antippen: man geht hin und gibt eine Handvoll (bis 3), einmal am Tag pro Person. Jeder bedankt sich auf seine Art ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a song!"), drei Beeren fliegen rüber. Sie merken es sich wie ein Café-Geschenk (am nächsten Tag "Thanks again for the berries"). Pia sammelt für Marta: der erste Tipp auf Marta im Café danach: "Pia brought me your berries, Ola! They're in my tart." Wer Beeren trägt, wird ab und zu gefragt ("Berries in your bag? Marta needs more!"). Zweiter Tipp am selben Tag = nur Plaudern.
 - Keine neuen Daten auf dem Server: Beutel minus Beeren, Erinnerung auf dem Gerät (wie die Café-Geschenke) plus das übliche npc-Ereignis 'gift'. Läuft auch in der CrazyGames-Version (ohne Ereignis).

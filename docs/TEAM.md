@@ -393,12 +393,28 @@ Names in older entries below are history.
   whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
 - World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
-- First round on a phone: the sow tip over the empty bed covers the crate and the berry bush above it (21/22 Dec; on a
-  computer it clears them). Point it at a plot in the bed's lower row, so the tip sits over the empty top row. Impact 1, effort 1, no.
 - Flaky: "D/P garden level" ("it says which seed is new") fails on the first try in every full run (19-22 Dec), even with
   the 6 s wait. Find the cause (the line or the level card's timing). Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (23. Dez, Session 13:13)
+- **Plan (2 lines):** the first thing a new player reads, "Sow a radish here", covered the crate and the berry bush on
+  phones (and the crate on a computer). Smallest: point the tip at a plot in the bed's lower row. Risk: none (any plot sows).
+- **Players' signals:** nothing since 20 Dec: no new players and no place counts on 21, 22 and 23 Dec (by 13:30), so
+  nobody opened the game. No votes, no ideas. Sentry: no errors in 7 days.
+- **Shipped:** in the first round the sow tip now points at the middle plot of the bed's lower row: it sits over the empty
+  top row, and the crate, the berry bush and the path above the bed stay in view on phone and computer. Journey "first
+  round" checks it (red on yesterday's build, green now). `--quick` ALL PASS; full run after the push ALL PASS (143 journeys; date, seesaw two, catalogue, swipe glide only on the second try).
+- **Found while playing (phone, short Safari phone, computer, December):** the first round reads well now; farm taste pass:
+  calm, the bed is the focal point; still open and yours: apples on the farm trees under falling snow, the 2x2 white and
+  yellow specks on the empty farm lawn, the lone corner stakes of the next bed lot. All other places look as yesterday.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload (hunting pays at the camp, berries for the neighbours, map snow, alpaca fix, today's tip).
+- **Question for Sisi (one, still open from yesterday):** the neighbours take your berries for thanks and a memory, no
+  coins. (a) keep it; (b) once a day they give something small back (Otto a fish, Pia a coin, Leon a song in the café);
+  (c) also let café residents take a vegetable from your crate (Marta a pumpkin for her cake). And the farm trees'
+  apples in December: off until spring, yes or no?
 
 ### Heute (22. Dez, Session 13:13)
 - **Plan (2 lines):** your decided board item "berries as a gift for a resident": in the forest, tap Pia, Otto or Leon with

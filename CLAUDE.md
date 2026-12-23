@@ -178,7 +178,7 @@ login: Supabase. Email: Resend.
   `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.
-- First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida
+- First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish (the tip points at a lower-row plot, `frSowPlot`, so crate and bush stay in view), harvests it, brings it to Ida
   (`frDeliver`: a cappuccino and 10 coins); portal: sells it from the crate. One dark tip at a time (`.frtip`).
 - iOS app (`app/`, Capacitor 9, Sisi 17 Dec 2026, not in the store yet; `docs/APPSTORE.md`): a shell that opens the live
   site, so pushes reach it; `IOS_APP` in `bridge.js` hides Google/Apple sign-in (rule 4.8), haptics via `buzzCap`. Every
