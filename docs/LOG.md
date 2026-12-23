@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 23 Dec 2026, Futtertrog fuer Mochi
+- Sisi verstand das Ziehen aus der Kiste nicht (Kiste zu weit unten). Jetzt (Sisi "jo"): Holztrog rechts vom Brunnen (`ALP_BOWL` 176,272); antippen, das guenstigste Gemuese aus der Kiste springt hinein, Mochi laeuft hin und frisst in drei Bissen. Leere Kiste: Trog wackelt. Ziehen aus der Kiste entfernt.
+
 ## 23 Dec 2026, Lama im Garten fuettern
 - Sisi "ja" zum Entwurf: auf die Kiste druecken und ziehen holt das guenstigste Gemuese heraus; auf der Wiese losgelassen liegt es im Gras, Mochi trabt hin (30 px/s, durchs Heckentor), frisst in drei Bissen (+2 Food, Herzen) und geht zurueck. Auf der Kiste losgelassen: zurueck. Kurzer Tipp auf die Kiste oeffnet sie wie bisher, Halten verschiebt sie wie bisher.
 
