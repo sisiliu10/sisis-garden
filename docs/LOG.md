@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 23 Dec 2026, Lama im Garten fuettern
+- Sisi "ja" zum Entwurf: auf die Kiste druecken und ziehen holt das guenstigste Gemuese heraus; auf der Wiese losgelassen liegt es im Gras, Mochi trabt hin (30 px/s, durchs Heckentor), frisst in drei Bissen (+2 Food, Herzen) und geht zurueck. Auf der Kiste losgelassen: zurueck. Kurzer Tipp auf die Kiste oeffnet sie wie bisher, Halten verschiebt sie wie bisher.
+
 ## 23 Dec 2026, Lama nur noch zum Reiten
 - Sisi: "Lama Funktion wieder so wie damals, man kann nur auf ihm reiten", "ich mag diese additional card nicht". Langes Druecken auf das Lama oeffnet keine Pflege-Leiste (`#companionTools`) mehr; Antippen reitet wie bisher. Code der Leiste bleibt, unbenutzt. Fuettern: Sisi will es "anders als jetzt", offen.
 
