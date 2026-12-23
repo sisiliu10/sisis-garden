@@ -212,7 +212,7 @@ function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),[ol,dk,md,lt,hi]
   L.forEach(([a,b,c])=>{if(b<=Math.round(r*.15))disc(x+a-Math.round(c*.22),y+b-Math.round(c*.3),Math.max(1,Math.round(c*.5)),lt);});
   L.forEach(([a,b,c])=>{if(b<0&&c>3)R(x+a-Math.round(c*.55),y+b-Math.round(c*.62),Math.max(2,Math.round(c*.45)),1,hi);});
   for(let i=0;i<Math.round(r*.9);i++){const a=rr()*6.28,d=rr()*r*.75,px=Math.round(x+Math.cos(a)*d),py=Math.round(y+Math.sin(a)*d*.85);R(px,py,2,1,dk);R(px+1,py-1,1,1,dk);}   /* little leaf clusters */
-  if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,'#d9483b');R(fx,fy,1,1,'#f4a7b9');}
+  if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,o.kaki?'#f2a03a':'#d9483b');R(fx,fy,1,1,o.kaki?'#f2d16b':'#f4a7b9');}
   if(win)L.forEach(([a,b,c])=>{if(b<0)snowCap(x+a,y+b,c);});}
 function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2,r,2,.2);
   disc(x-Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x+Math.round(r*.4),y+1,Math.round(r*.7)+1,ol);disc(x,y-1,r+1,ol);
@@ -226,7 +226,7 @@ function farmTreesDraw(L){
   const theme=gsty().ground;
   if(theme==='courtyard'){
     for(const [x,y,r,w,o,b] of L){
-      if(x===34&&y===638)farmTree(x,y-5,23,false,{fruit:7,shape:'wide'});
+      if(x===34&&y===638)farmTree(x,y-5,23,false,{fruit:9,shape:'wide',kaki:1});
       else if(x===218&&y===615)zhPlum(x+4,y+12,-1);
       else if(!b)zhGrove(x,y+14,r+19);
       else zhBank(x,y,Math.max(6,r));
@@ -280,6 +280,7 @@ function farmLandscape(win){
   if(gsty().fence==='wall')for(const x of [6,134])gsWall(x,948,101,10,win);
   else if(gsty().fence==='picket')for(const x of [6,134])gsPicket(x,946,101,win);
   else if(gsty().ground==='gothic')daFarmGate();
+  else if(gsty().fence==='lattice')for(const x of [6,134])zhWall(x,x+101,962,17);
   else if(gsIsThemeFence(gsty().fence))for(const x of [6,134])gsThemeRail(gsty().fence,x,948,101);
   else if(gsty().fence==='wattle')for(const x of [6,134]){wattleBand(x,951,101,2,win);for(let d=0;d<=100;d+=20)wattleStake(x+d,948,14,win);}
   else for(const y of [959])for(const x of [6,134]){
@@ -308,7 +309,7 @@ function farmLandscape(win){
     }
   }
   // Plant an old apple tree beside the harvest stand.
-  T(34,638,18,false,{fruit:6});
+  T(34,638,18,false,{fruit:6,kaki:gsty().ground==='courtyard'});   /* the courtyard's is a persimmon */
   farmTreesDraw(ft);
   if(gsty().ground==='gothic'){
     for(const [x,y] of [[15,687],[228,682],[8,807],[230,807]]){
@@ -318,7 +319,7 @@ function farmLandscape(win){
   }
   if(gsty().ground==='crocus'){if(!win)[[30,716,0],[204,722,1],[40,926,2],[200,926,3],[150,640,1]].forEach(([a,b,n])=>gsCrocus(a,b,n));gsBunny(196,860,-1,win);}   /* Fairy Garden: a little of its life on the farm too */
   if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
-    ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
+    const kk=gsty().ground==='courtyard';ell(x,y,2,2,kk?'#f2a03a':'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,kk?'#3c8a3a':'#84bc52');
   }
 }
 /* Dark Academia kitchen garden. Cache the static pixel work at native world resolution. */

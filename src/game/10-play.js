@@ -533,7 +533,7 @@ function lineOff(){return ((hereW().off||{}).line||0)>0;}
 window.__lineOff=()=>lineOff();   /* tests */
 function lineRows(){return todosOf().length>CLN.per?2:1;}
 function drawPin(x,y){R(x,y-2,2,5,'#4a2c1a');R(x,y-2,1,4,'#f0c987');R(x+1,y-2,1,4,'#c08a4a');}
-function drawPost(px,gy){const h=CLN.h,O='#4a2c1a',W='#a8714a',Wl='#c98f63',Wd='#7a4a2c';
+function drawPost(px,gy){if(gsty().ground==='courtyard')return zhPole(px,gy,CLN.h+1);const h=CLN.h,O='#4a2c1a',W='#a8714a',Wl='#c98f63',Wd='#7a4a2c';
   ell(px,gy,5,1,'rgba(30,58,30,.3)');
   R(px-2,gy-h,5,h,O);R(px-1,gy-h+1,3,h-1,W);R(px-1,gy-h+1,1,h-1,Wl);R(px+1,gy-h+1,1,h-1,Wd);
   R(px-5,gy-h-1,11,4,O);R(px-4,gy-h,9,2,W);R(px-4,gy-h,9,1,Wl);

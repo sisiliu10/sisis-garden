@@ -1196,10 +1196,11 @@ function zhGarden(gt,w){
     if(j%8===0){R(a+4,b-3,1,4,'#629446');R(a+3,b-4,3,2,j%16?'#fff6d8':'#ffd088');} /*palette:off*/
   }
   // Leave the central lawn clear around the spring.
+  let zi=0;
   for(const [x,y] of [[60,167],[64,176],[72,185],[82,194],[91,204],[94,213],[95,223],[93,233],[88,243],[85,253],[86,263],[92,273],[99,282],[109,289],[120,295],[125,304],[127,314],[128,324],[129,334],[128,343],[126,352],[125,361],[120,372],[119,389],[120,400],[120,410]]){
     const u=OX+x,v=OY+y;
-    if(y%3===0){const d=y%2?1:-1;R(u+d*10,v+1,3,1,'#719843');R(u+d*10,v,1,1,'#d3e587');} /*palette:off*/
-    zhStep(u+Math.round(1.7*Math.sin(y)),v,6+(x+y)%3,3,y);
+    if(zi++%2)continue;   /* every other stone: fewer, bigger slabs */
+    zhStep(u+Math.round(1.7*Math.sin(y)),v,9+(x+y)%2,4,y);
   }
 }
 // Redraw the solid parts over anything behind the wall. The opening stays transparent.
@@ -1222,9 +1223,12 @@ function zhMoonGate(y,w){
     for(const s of [-1,1]){
       const u=s<0?x-26:x+d;
       R(u,y-10+j,27-d,1,'#f6ead2');
-      R(s<0?x-d-2:u,y-10+j,3,1,'#2d2d35');
-      R(x+s*(d+3),y-10+j,1,1,'#a69b88');R(x+s*(d+4),y-10+j,1,1,s<0?'#fff9e6':'#cabeaa'); /*palette:off*/
     }
+  }
+  /* the ring: pale stone, 4 px thick all round (Sisi 20 Dec 2026 preview) */
+  for(let j=-26;j<=13;j++)for(let i=-26;i<=26;i++){
+    const d=Math.hypot(i+.5,j+.5);if(d<21||d>=26)continue;
+    R(x+i,y-10+j,1,1,d<22?'#2d2d35':d>=25?'#9f9ca2':(i+j<-8?'#fffdf7':i+j>8?'#cfd6da':'#eef3f2'));
   }
   R(x-26,y-38,53,7,'#f6ead2');zhRoof(x,y-38,32,8);
   R(x-26,y-35,53,2,'#b79672');R(x-25,y-33,51,1,'#e1cfb5'); /*palette:off*/
@@ -1404,13 +1408,14 @@ function zhCrane(x,y,d,f,t,sleep,happy,mounted){
 /* Courtyard planting, paving and beds use garden coordinates. Only the textured soil
    and repeated paths are cached. Crops and selection follow the movable plot anchors. */
 function zhStep(x,y,w,h,n){
-  const tone=['#c5c6b6','#d2cdbd','#c3c4b8'][Math.abs(n)%3]; /*palette:off*/
-  ell(x+1,y+2,w,h,'rgba(39,70,43,.19)');
-  for(let i=-h;i<=h;i++){
+  /* warm sandstone slabs (Sisi 20 Dec 2026 preview: fewer, bigger, no grey) */
+  const tone=['#d9c4a3','#dab78c','#d9c4a3'][Math.abs(n)%3];
+  ell(x+1,y+2,w,h,'rgba(39,70,43,.22)');
+  for(let i=-h;i<=h+1;i++){
     const l=w-Math.max(0,Math.abs(i)*2-h)+((i+n)&1),r=w-Math.max(0,Math.abs(i-1)*2-h);
-    R(x-l,y+i+1,l+r,1,'#858b80');R(x-l,y+i,l+r,1,tone); /*palette:off*/
+    R(x-l,y+i,l+r,1,i>h?'#8a5a36':i===h?'#c69f72':tone);
   }
-  R(x-w+3,y-h,w,1,'#eef3f2');R(x+2,y+1,2,1,'#9f9ca2');
+  R(x-w+3,y-h,w-1,1,'#f6ead2');R(x-w+2,y-h+1,2,1,'#f6ead2');R(x+3,y+1,2,1,'#c69f72');
 }
 function zhPave(x,y,w,h){
   const horiz=w>h,len=Math.max(w,h),b=Math.min(w,h),r=rng(w*143+h);
@@ -1418,14 +1423,14 @@ function zhPave(x,y,w,h){
     const l=Math.min(len-a,9+Math.floor(r()*5)),pad=Math.floor(r()*3),v=b-pad-1;
     if(!horiz&&len>=95){
       const offset=len>100?Math.round(Math.sin(a*.058)*4):Math.round(Math.sin(a*.067)*2);
-      zhStep(x+Math.floor(w/2)+offset,y+a+Math.floor(l/2),6+pad,Math.max(2,Math.floor(l/2)-1),a);
-      a+=l;continue;
+      zhStep(x+Math.floor(w/2)+offset,y+a+Math.floor(l/2)+3,9,4,a);
+      a+=l+6;continue;
     }
     const rect=(u,i,m,n,c)=>horiz?R(x+a+u,y+pad+i,m,n,c):R(x+pad+i,y+a+u,n,m,c);
     if(l<3)break;
-    rect(0,1,l,v-2,'#777e6b');rect(1,0,l-2,v,'#949784'); /*palette:off*/
-    rect(1,1,l-2,v-2,r()<.5?'#c6c3ad':'#d3cdb9');rect(2,0,l-4,1,'#e6e2cb'); /*palette:off*/
-    rect(2,2,2,1,'#eef3f2');rect(l-3,v-4,1,2,'#9f9ca2');
+    rect(0,1,l,v-2,'#8a5a36');rect(1,0,l-2,v,'#c69f72');
+    rect(1,1,l-2,v-2,r()<.5?'#d9c4a3':'#dab78c');rect(2,0,l-4,1,'#f6ead2');
+    rect(2,2,2,1,'#f6ead2');rect(l-3,v-4,1,2,'#c69f72');
     if(r()<.5)rect(0,0,2,2,'#5c9a3c');a+=l;
   }
 }
@@ -1594,4 +1599,33 @@ function zhSlide(x,y){
       R(u,v+3-bevel,1,1,'#ff9b37');R(u,v+4-bevel,1,1,'#a42515'); /*palette:off*/
     }
   });
+}
+
+/* Chinese Courtyard details (Sisi 20 Dec 2026 preview): the mailbox is a stone lantern with a red letter box,
+   the washing line hangs on bamboo poles, the jetty is lacquered with a red rail, the farm has a low courtyard wall */
+function zhMailbox(x,y,up,t){
+  X.globalAlpha=.22;ell(x,y,7,1,'#1e3a1e');X.globalAlpha=1;
+  R(x-4,y-3,9,3,'#9f9ca2');R(x-4,y-3,9,1,'#eef3f2');R(x-5,y-1,11,1,'#2d2d35');
+  R(x-1,y-11,3,8,'#9f9ca2');R(x-1,y-11,1,8,'#eef3f2');
+  R(x-5,y-19,11,8,'#2a2430');R(x-4,y-18,9,6,'#d9483b');R(x-4,y-18,9,1,'#e8506c');R(x-4,y-13,9,1,'#8a5a36');
+  R(x-2,y-16,5,1,'#2a2430');R(x-1,y-17,3,1,'#f2d16b');
+  R(x-6,y-21,13,2,'#2d2d35');R(x-7,y-20,2,1,'#2d2d35');R(x+6,y-20,2,1,'#2d2d35');R(x-5,y-21,11,1,'#6f9474');
+  R(x-1,y-23,3,2,'#2d2d35');R(x,y-24,1,1,'#f2d16b');
+  if(up){const w=Math.floor(t*1.2)%4===0?1:0;R(x-2,y-18-w,5,3,'#fffdf7');R(x-2,y-18-w,5,1,'#f6ead2');R(x,y-17-w,1,1,'#e8506c');}
+}
+function zhPole(px,gy,h){
+  ell(px,gy,4,1,'rgba(30,58,30,.3)');
+  R(px-1,gy-h,3,h,'#3c8a3a');R(px,gy-h,1,h,'#84bc52');
+  for(let v=gy-h+4;v<gy-1;v+=6){R(px-1,v,3,1,'#2f7a3a');R(px,v-1,1,1,'#b8e0a8');}
+  R(px-4,gy-h-1,9,2,'#d9483b');R(px-4,gy-h-1,9,1,'#e8506c');R(px-5,gy-h,1,1,'#8a5a36');R(px+5,gy-h,1,1,'#8a5a36');
+}
+function zhDock(dx,dw,dy0,dy1){
+  R(dx,dy1,dw,2,'#2f7590');
+  for(const px of [dx+1,dx+dw-4]){R(px,dy1-3,3,6,'#8a5a36');R(px,dy1-3,1,6,'#d9483b');R(px-1,dy1+3,5,1,'#a8e0da');}
+  R(dx,dy0,dw,dy1-dy0,'#c69f72');
+  for(let y=dy0;y<dy1;y+=4){R(dx,y,dw,1,'#dfa868');R(dx,y+3,dw,1,'#8a5a36');}
+  for(const ex of [dx-1,dx+dw-2]){
+    R(ex,dy0-3,3,dy1-dy0+3,'#8a5a36');R(ex,dy0-4,3,dy1-dy0+2,'#d9483b');R(ex,dy0-4,3,1,'#e8506c');
+    for(let y=dy0+6;y<dy1;y+=10){R(ex,y-2,3,3,'#8a5a36');R(ex+1,y-3,1,1,'#f2d16b');}
+  }
 }
