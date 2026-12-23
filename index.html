@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10143],["08-ideas.js",10420],["09-cuelume.js",10509],["09-sound.js",12561],["10-play.js",12889],["10-fish.js",13507],["10-dogsheet.js",13925],["10-shiba.js",13927],["10-coins.js",13986],["10-paths.js",14906],["10-potion.js",15032],["10-car.js",15304],["10-toys.js",15444],["10-zoo.js",15623],["10-whimsy.js",16049],["10-veg.js",16398],["10-gift.js",17496],["10-hearts.js",17558],["10-letter.js",17624],["10-travel.js",17819],["10-flora.js",17980],["10-lawn.js",18132],["10-alpaca.js",18280],["03-barn.js",18496],["10-folk.js",18710],["10-town.js",18751],["10-serve.js",18889],["10-burger.js",19174],["10-house.js",20670],["10-style.js",20992],["10-cave.js",22571],["10-arcade.js",22796],["10-crush.js",23017],["10-twofold.js",23221],["10-claw.js",23537],["10-booth.js",23722],["10-coop.js",23869],["10-egg.js",24310],["10-hive.js",24422],["11-sfx.js",24604],["12-compost-chat.js",24893],["12-safety.js",25055],["12-pinboard.js",25149],["12-records.js",25228],["12-polish.js",25272],["12-likes.js",25493],["12-levels.js",25616],["12-juice.js",25740],["12-portal.js",25943],["12-first.js",26032],["13-loop.js",26156]],"gl":3,"b":29432};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10144],["08-ideas.js",10421],["09-cuelume.js",10510],["09-sound.js",12562],["10-play.js",12890],["10-fish.js",13508],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16050],["10-veg.js",16399],["10-gift.js",17497],["10-hearts.js",17559],["10-letter.js",17625],["10-travel.js",17820],["10-flora.js",17977],["10-lawn.js",18129],["10-alpaca.js",18277],["03-barn.js",18498],["10-folk.js",18712],["10-town.js",18753],["10-serve.js",18891],["10-burger.js",19176],["10-house.js",20672],["10-style.js",20994],["10-cave.js",22573],["10-arcade.js",22798],["10-crush.js",23019],["10-twofold.js",23223],["10-claw.js",23539],["10-booth.js",23724],["10-coop.js",23871],["10-egg.js",24312],["10-hive.js",24424],["11-sfx.js",24606],["12-compost-chat.js",24895],["12-safety.js",25057],["12-pinboard.js",25151],["12-records.js",25230],["12-polish.js",25274],["12-likes.js",25495],["12-levels.js",25618],["12-juice.js",25742],["12-portal.js",25945],["12-first.js",26034],["13-loop.js",26158]],"gl":3,"b":29434};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798065090',
+      release: 'garden@1798065865',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798065090'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798065865'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12424,6 +12424,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
@@ -20647,16 +20648,13 @@ function beginTravelTouch(e){
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
   travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
-  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}
-  if(!flung&&!visiting&&vgCrateAt(e.clientX/S-VX,e.clientY/S+camR-OY)&&alpFood())travelTouch.crate=true;   /* pull a vegetable out for Mochi (10-alpaca.js) */   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
+  {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
 cvs.addEventListener('pointermove',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
-  if(p.feed){alpFeedMove(e);return;}
   scrollTrack(p,e);
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
-  if(p.crate&&!p.drag&&Math.hypot(dx,dy)>8){p.crate=false;if(bigDrag&&!bigDrag.on)bigDrag=null;if(alpFeedBegin(p,e))return;}
   /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
      passes, in any direction after that; moving up or down first still scrolls */
   if(p.sel||p.vg!==undefined&&!p.drag&&!p.side&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
@@ -20670,7 +20668,6 @@ cvs.addEventListener('pointermove',e=>{
 cvs.addEventListener('pointerup',e=>{
   const p=travelTouch;if(!p||p.id!==e.pointerId)return;
   travelTouch=null;
-  if(p.feed){alpFeedDrop(e);return;}
   if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
@@ -20680,7 +20677,7 @@ cvs.addEventListener('pointerup',e=>{
   gardenDown(e);
   if(!document.querySelector('.modal.show'))browseY=null;
 });
-for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;alpCarry=null;});
+for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
 window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */
@@ -21163,18 +21160,23 @@ function alpShowTools(mode){
 }
 document.addEventListener('pointerdown',e=>{if(!alpTools.contains(e.target))alpTools.hidden=true;},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')alpTools.hidden=true;});
-/* ================= feeding in the garden (draft, 23 Dec 2026; Sisi: "füttern anders als jetzt", no card) =================
-   Press on the crate and pull: the cheapest vegetable comes out under your finger. Let go on the grass and it lies there;
-   Mochi walks over (through the hedge gate), eats it in three bites and is happy. Let go on the crate: it goes back. */
-let alpCarry=null,alpTreat=null;
-const ALP_GATE={x:120,y:410};
-function alpFeedBegin(p,e){const v=alpFood();if(!v||visiting)return false;p.feed={k:v.k};alpFeedMove(e);try{Sfx.lift();}catch(er){}buzzNow('tap');return true;}
-function alpFeedMove(e){const p=travelTouch;if(!p||!p.feed)return;alpCarry={k:p.feed.k,x:Math.round(e.clientX/S-VX),y:Math.round(e.clientY/S+camR-OY)+8};}
-function alpFeedDrop(e){const c=alpCarry;alpCarry=null;if(!c)return;
-  if(vgCrateAt(c.x,c.y-8)||alpTreat||blocked(c.x,c.y)||isWater(c.x,c.y)){try{Sfx.drop();}catch(er){}return;}   /* back into the crate */
-  const m=vgMine();if(!m.b[c.k])return;if(!--m.b[c.k])delete m.b[c.k];vgSave();
-  alpTreat={k:c.k,x:c.x,y:c.y,bites:0,eat:0};try{Sfx.drop();}catch(er){}buzz('drop');
+/* ================= feeding in the garden (Sisi, 23 Dec 2026: no card; the crate was too far away to pull from) =================
+   A little wooden trough stands in Mochi's meadow. Tap it: the cheapest vegetable from your crate pops in, Mochi walks
+   over and eats it in three bites. Tapping Mochi itself still rides. Empty crate: the trough only wobbles. */
+let alpTreat=null;
+const ALP_GATE={x:120,y:410},ALP_BOWL={x:176,y:272};
+function alpBowlHit(x,y){return scene==='garden'&&Math.abs(x-ALP_BOWL.x)<15&&y>ALP_BOWL.y-11&&y<ALP_BOWL.y+4;}
+function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
+  if(alpTreat||riding){sqHit('alpbowl',.5);return;}
+  const v=alpFood();if(!v){sqHit('alpbowl',.6);try{Sfx.tick(.2);}catch(er){}return;}
+  const m=vgMine();if(!--m.b[v.k])delete m.b[v.k];vgSave();
+  alpTreat={k:v.k,x:ALP_BOWL.x,y:ALP_BOWL.y-4,bites:0,eat:0,bowl:true};sqHit('alpbowl',1);try{Sfx.drop();}catch(er){}buzz('drop');
   const st=alpMine();if(st.z){st.z=0;alpSave();}alpGoTreat();}
+function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y;sqDraw('alpbowl',x,y,24,8,()=>{
+  ell(x,y+1,12,2,'rgba(40,80,40,.28)');
+  R(x-11,y-8,22,1,'#dfa868');R(x-11,y-7,22,2,'#5a3420');R(x-11,y-7,1,2,'#dfa868');R(x+10,y-7,1,2,'#dfa868');
+  R(x-11,y-5,22,4,'#c99b5c');R(x-11,y-5,22,1,'#dfa868');R(x-11,y-3,22,1,'#bc966c');R(x-11,y-1,22,1,'#a06c48');
+  R(x-10,y,2,1,'#6b4430');R(x+8,y,2,1,'#6b4430');});}
 function alpGoTreat(){const T=alpTreat;if(!T)return;const side=alp.x<T.x?-1:1;let tx=T.x+side*20,ty=T.y+1;
   if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>12){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;T.way=true;}else T.way=false;
   alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;}
@@ -21193,13 +21195,13 @@ function alpTreatTick(dt){const T=alpTreat;if(!T||scene!=='garden'||riding)retur
 function alpTreatDraw(T){if(!VEG_STK[T.k]){vgBedArt(T.k,T.x,T.y,1);return;}
   const [rows,pal]=VEG_STK[T.k],b=vgStkBounds(T.k);let y0=99;rows.forEach((r,y)=>{if([...r].some(ch=>pal[ch]))y0=Math.min(y0,y);});
   const len=b.y1-y0+1,hi=b.x1-b.x0+1,fromL=alp.x<T.x,flip=fromL?1:-1,ox=T.x-Math.round(len/2),oy=T.y-hi,cut=Math.round(len*T.bites/3);
-  ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
+  if(!T.bowl)ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(!c)return;let nx=b.y1-y;if(!fromL)nx=len-1-nx;if(fromL?nx<cut:nx>len-1-cut)return;R(ox+nx,oy+(x-b.x0),1,1,c);}));}
 function alpFeedItems(t){const L=[];
-  if(alpTreat){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
-  if(alpCarry){const c=alpCarry;L.push({y:99999,d:()=>{ell(c.x,c.y+6,6,2,'rgba(40,80,40,.28)');VEG_STK[c.k]?vgStkDraw(c.k,c.x,c.y):vgBedArt(c.k,c.x,c.y,1);}});}
+  if(scene==='garden')L.push({y:ALP_BOWL.y,d:()=>{alpBowlDraw();if(alpTreat&&alpTreat.bowl)alpTreatDraw(alpTreat);}});
+  if(alpTreat&&!alpTreat.bowl){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
   return L;}
-window.__alpTreat=()=>alpTreat&&{k:alpTreat.k,b:alpTreat.bites};
+window.__alpTreat=()=>alpTreat&&{k:alpTreat.k,b:alpTreat.bites};window.__alpBowl=()=>window.__garden(ALP_BOWL.x,ALP_BOWL.y-3);
 /* ================= inside the barn: the tool wall (Sisi, 14 Dec 2026) =================
    "When you go into the barn you have tools at hand: shovel, sickle, etc. You have to buy them." Through the barn's big door
    on the farm (farmBarn in 10-veg.js) into a room of its own (hroom 6, same size as the cottage's rooms). On the back wall a
@@ -29427,7 +29429,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798065090"></script>
+<script src="config.js?v=1798065865"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29601,7 +29603,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '23.12. 23:31';
+  const BUILD = '23.12. 23:44';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30621,7 +30623,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 23.12. 23:31';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 23.12. 23:44';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

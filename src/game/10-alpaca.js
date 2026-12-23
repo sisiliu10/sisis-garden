@@ -177,18 +177,23 @@ function alpShowTools(mode){
 }
 document.addEventListener('pointerdown',e=>{if(!alpTools.contains(e.target))alpTools.hidden=true;},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')alpTools.hidden=true;});
-/* ================= feeding in the garden (draft, 23 Dec 2026; Sisi: "füttern anders als jetzt", no card) =================
-   Press on the crate and pull: the cheapest vegetable comes out under your finger. Let go on the grass and it lies there;
-   Mochi walks over (through the hedge gate), eats it in three bites and is happy. Let go on the crate: it goes back. */
-let alpCarry=null,alpTreat=null;
-const ALP_GATE={x:120,y:410};
-function alpFeedBegin(p,e){const v=alpFood();if(!v||visiting)return false;p.feed={k:v.k};alpFeedMove(e);try{Sfx.lift();}catch(er){}buzzNow('tap');return true;}
-function alpFeedMove(e){const p=travelTouch;if(!p||!p.feed)return;alpCarry={k:p.feed.k,x:Math.round(e.clientX/S-VX),y:Math.round(e.clientY/S+camR-OY)+8};}
-function alpFeedDrop(e){const c=alpCarry;alpCarry=null;if(!c)return;
-  if(vgCrateAt(c.x,c.y-8)||alpTreat||blocked(c.x,c.y)||isWater(c.x,c.y)){try{Sfx.drop();}catch(er){}return;}   /* back into the crate */
-  const m=vgMine();if(!m.b[c.k])return;if(!--m.b[c.k])delete m.b[c.k];vgSave();
-  alpTreat={k:c.k,x:c.x,y:c.y,bites:0,eat:0};try{Sfx.drop();}catch(er){}buzz('drop');
+/* ================= feeding in the garden (Sisi, 23 Dec 2026: no card; the crate was too far away to pull from) =================
+   A little wooden trough stands in Mochi's meadow. Tap it: the cheapest vegetable from your crate pops in, Mochi walks
+   over and eats it in three bites. Tapping Mochi itself still rides. Empty crate: the trough only wobbles. */
+let alpTreat=null;
+const ALP_GATE={x:120,y:410},ALP_BOWL={x:176,y:272};
+function alpBowlHit(x,y){return scene==='garden'&&Math.abs(x-ALP_BOWL.x)<15&&y>ALP_BOWL.y-11&&y<ALP_BOWL.y+4;}
+function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
+  if(alpTreat||riding){sqHit('alpbowl',.5);return;}
+  const v=alpFood();if(!v){sqHit('alpbowl',.6);try{Sfx.tick(.2);}catch(er){}return;}
+  const m=vgMine();if(!--m.b[v.k])delete m.b[v.k];vgSave();
+  alpTreat={k:v.k,x:ALP_BOWL.x,y:ALP_BOWL.y-4,bites:0,eat:0,bowl:true};sqHit('alpbowl',1);try{Sfx.drop();}catch(er){}buzz('drop');
   const st=alpMine();if(st.z){st.z=0;alpSave();}alpGoTreat();}
+function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y;sqDraw('alpbowl',x,y,24,8,()=>{
+  ell(x,y+1,12,2,'rgba(40,80,40,.28)');
+  R(x-11,y-8,22,1,'#dfa868');R(x-11,y-7,22,2,'#5a3420');R(x-11,y-7,1,2,'#dfa868');R(x+10,y-7,1,2,'#dfa868');
+  R(x-11,y-5,22,4,'#c99b5c');R(x-11,y-5,22,1,'#dfa868');R(x-11,y-3,22,1,'#bc966c');R(x-11,y-1,22,1,'#a06c48');
+  R(x-10,y,2,1,'#6b4430');R(x+8,y,2,1,'#6b4430');});}
 function alpGoTreat(){const T=alpTreat;if(!T)return;const side=alp.x<T.x?-1:1;let tx=T.x+side*20,ty=T.y+1;
   if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>12){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;T.way=true;}else T.way=false;
   alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;}
@@ -207,10 +212,10 @@ function alpTreatTick(dt){const T=alpTreat;if(!T||scene!=='garden'||riding)retur
 function alpTreatDraw(T){if(!VEG_STK[T.k]){vgBedArt(T.k,T.x,T.y,1);return;}
   const [rows,pal]=VEG_STK[T.k],b=vgStkBounds(T.k);let y0=99;rows.forEach((r,y)=>{if([...r].some(ch=>pal[ch]))y0=Math.min(y0,y);});
   const len=b.y1-y0+1,hi=b.x1-b.x0+1,fromL=alp.x<T.x,flip=fromL?1:-1,ox=T.x-Math.round(len/2),oy=T.y-hi,cut=Math.round(len*T.bites/3);
-  ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
+  if(!T.bowl)ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(!c)return;let nx=b.y1-y;if(!fromL)nx=len-1-nx;if(fromL?nx<cut:nx>len-1-cut)return;R(ox+nx,oy+(x-b.x0),1,1,c);}));}
 function alpFeedItems(t){const L=[];
-  if(alpTreat){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
-  if(alpCarry){const c=alpCarry;L.push({y:99999,d:()=>{ell(c.x,c.y+6,6,2,'rgba(40,80,40,.28)');VEG_STK[c.k]?vgStkDraw(c.k,c.x,c.y):vgBedArt(c.k,c.x,c.y,1);}});}
+  if(scene==='garden')L.push({y:ALP_BOWL.y,d:()=>{alpBowlDraw();if(alpTreat&&alpTreat.bowl)alpTreatDraw(alpTreat);}});
+  if(alpTreat&&!alpTreat.bowl){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
   return L;}
-window.__alpTreat=()=>alpTreat&&{k:alpTreat.k,b:alpTreat.bites};
+window.__alpTreat=()=>alpTreat&&{k:alpTreat.k,b:alpTreat.bites};window.__alpBowl=()=>window.__garden(ALP_BOWL.x,ALP_BOWL.y-3);
