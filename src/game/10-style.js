@@ -1159,9 +1159,18 @@ function zhGarden(gt,w){
     const d=Math.round(1+4*Math.sin(i*.06)+3*Math.cos(i*.04));
     R(i,gt-d,1,d+9,'#94bc58');R(i,gt-d-2,1,2,'#649c48');R(i,gt-d-3,1,1,'#d4eb96'); /*palette:off*/
   }
-  for(const [u,v] of [[36,154],[103,145],[152,139],[229,165],[12,265],[227,325],[15,346]])zhBank(OX+u,OY+v,9);
-  zhWillow(OX+10,gt+5);zhPlum(OX+236,gt+1,-1);
-  for(const [x,y,h] of [[10,250,51],[235,319,56],[8,390,29],[236,237,32]])zhGrove(OX+x,OY+y,h);
+  /* Sisi's target picture (23 Dec 2026): a walled garden. Back wall along the lake, raised terraces on the left,
+     bamboo and a pine top right, a big cherry on the right, stone lanterns, flower clusters at fixed spots, a paved walk */
+  zhWall(0,w,gt+6,16);
+  zhTerrace(OX-22,OX+30,OY+200,OY+246);zhMiniPond(OX+2,OX+48,OY+262,OY+292);zhTerrace(OX-22,OX+22,OY+318,OY+350);
+  for(const [u,v] of [[103,148],[152,146],[229,170],[36,160]])zhBank(OX+u,OY+v,9);
+  zhGrove(OX+238,gt+30,58);zhGrove(OX+226,gt+38,40);zhPine(OX+206,gt+22);
+  zhWillow(OX+10,gt+5);
+  zhGrove(OX+234,OY+238,36);
+  zhPlum(OX+232,OY+330,-1);zhPlum(OX+30,OY+318,1);
+  zhStoneLantern(OX+16,OY+212);zhStoneLantern(OX+22,OY+180);zhStoneLantern(OX+214,OY+204);zhStoneLantern(OX+30,OY+404);
+  zhRock(OX+12,OY+384,10);zhRock(OX+228,OY+396,8);
+  for(const [u,v,k] of [[124,147,0],[178,150,1],[196,152,2],[8,206,1],[24,212,2],[6,322,0],[146,352,1],[212,360,2],[226,250,0],[40,396,2]])zhFlowers(OX+u,OY+v,k);
   // Broad, stepped shifts in light. Keep the centre bright and the edges cooler.
   for(let j=0;j<258;j+=2){
     const y=gt+j;
@@ -1195,13 +1204,9 @@ function zhGarden(gt,w){
     R(a,b,4,1,'#83ad4e');R(a,b-1,1,1,'#b6d869');R(a+2,b-2,1,2,'#c3dc79'); /*palette:off*/
     if(j%8===0){R(a+4,b-3,1,4,'#629446');R(a+3,b-4,3,2,j%16?'#fff6d8':'#ffd088');} /*palette:off*/
   }
-  // Leave the central lawn clear around the spring.
-  let zi=0;
-  for(const [x,y] of [[60,167],[64,176],[72,185],[82,194],[91,204],[94,213],[95,223],[93,233],[88,243],[85,253],[86,263],[92,273],[99,282],[109,289],[120,295],[125,304],[127,314],[128,324],[129,334],[128,343],[126,352],[125,361],[120,372],[119,389],[120,400],[120,410]]){
-    const u=OX+x,v=OY+y;
-    if(zi++%2)continue;   /* every other stone: fewer, bigger slabs */
-    zhStep(u+Math.round(1.7*Math.sin(y)),v,9+(x+y)%2,4,y);
-  }
+  /* the walk: three stepping stones from the pavilion, then a paved L round the spring down to the moon gate */
+  zhStep(OX+60,OY+170,8,3,0);zhStep(OX+62,OY+180,8,3,1);
+  zhTiles(OX+53,OY+188,14,120);zhTiles(OX+53,OY+298,73,14);zhTiles(OX+112,OY+298,14,112);
 }
 // Redraw the solid parts over anything behind the wall. The opening stays transparent.
 function zhGateDepth(list){
@@ -1628,4 +1633,56 @@ function zhDock(dx,dw,dy0,dy1){
     R(ex,dy0-3,3,dy1-dy0+3,'#8a5a36');R(ex,dy0-4,3,dy1-dy0+2,'#d9483b');R(ex,dy0-4,3,1,'#e8506c');
     for(let y=dy0+6;y<dy1;y+=10){R(ex,y-2,3,3,'#8a5a36');R(ex+1,y-3,1,1,'#f2d16b');}
   }
+}
+
+function zhTiles(x,y,w,h){
+  R(x-1,y,w+2,h,'#b5aa93');
+  for(let v=0;v<h;v+=5)for(let u=-((v/5)&1)*3;u<w;u+=6){
+    const a=Math.max(0,u),b=Math.min(w,u+5),c=Math.min(h,v+4);if(b-a<2)continue;
+    R(x+a,y+v,b-a,c-v,((u+v)%3)?'#d9c4a3':'#dab78c');R(x+a,y+v,b-a-1,1,'#f6ead2');}
+  R(x-1,y,1,h,'#c69f72');R(x+w,y,1,h,'#c69f72');
+}
+function zhTerrace(x0,x1,y0,y1){
+  /* a raised grass terrace: a soft wavy edge, an earth and stone face, light on its top */
+  const edge=v=>x1+Math.round(3*Math.sin(v*.21)+2*Math.cos(v*.47))-(v-y0<3?3-(v-y0):0)-(y1-v<3?3-(y1-v):0);
+  const left=v=>x0-Math.round(3*Math.sin(v*.3+1))+(v-y0<3?3-(v-y0):0)+(y1-v<3?3-(y1-v):0);
+  for(let v=y0;v<y1;v++){const e=edge(v),l=left(v);R(l,v,e-l,1,'#84bc52');R(e-1,v,2,1,'#4f9e43');R(l,v,1,1,'#4f9e43');}
+  R(x0,y0,edge(y0)-x0-2,1,'#b8e0a8');R(x0,y0+1,edge(y0+1)-x0-6,1,'#8fd17c');
+  for(let u=left(y1-1);u<x1+3;u++){const e=edge(y1-1);if(u>e)break;R(u,y1,1,6,'#8a5a36');R(u,y1,1,1,'#4f9e43');R(u,y1+6,1,1,'#4a3830');}
+  for(let v=y0+2;v<y1+5;v++){const e=edge(Math.min(v,y1-1));R(e+1,v,2,1,'#6b4430');}
+  for(let u=x0+3;u<edge(y1-1)-3;u+=7){R(u,y1+2,4,3,'#9f9ca2');R(u,y1+2,3,1,'#cfd6da');R(u,y1+4,4,1,'#6b4430');}
+}
+function zhMiniPond(x0,x1,y0,y1){
+  /* a little lotus pond between the terraces, a stone arch over it */
+  const cx=(x0+x1)>>1,cy=(y0+y1)>>1,rx=(x1-x0)>>1,ry=(y1-y0)>>1;
+  ell(cx,cy+1,rx+2,ry+2,'#9f9ca2');ell(cx,cy,rx+1,ry+1,'#cfd6da');ell(cx,cy,rx,ry,'#2f7590');ell(cx,cy-1,rx-1,ry-1,'#4796a8');
+  for(let i=0;i<5;i++)R(cx-rx+5+i*7,cy-2+(i%2)*4,4,1,'#52a3b4');
+  gsLotus(cx-rx+8,cy+2);gsLotus(cx+rx-9,cy-1);
+  for(let i=-9;i<=9;i++){const v=cy-ry-2-Math.round(Math.sqrt(81-i*i)*.6);R(cx+i,v,1,4,'#cfd6da');R(cx+i,v,1,1,'#fffdf7');R(cx+i,v+4,1,1,'#9f9ca2');}
+  for(const d of [-9,9])R(cx+d-1,cy-ry-3,3,5,'#9f9ca2');
+}
+function zhStoneLantern(x,y){
+  ell(x,y+1,6,1,'rgba(28,66,34,.3)');
+  R(x-4,y-3,9,3,'#2d2d35');R(x-3,y-3,7,2,'#9f9ca2');R(x-3,y-3,7,1,'#cfd6da');
+  R(x-2,y-9,5,6,'#2d2d35');R(x-1,y-9,3,6,'#9f9ca2');R(x-1,y-9,1,6,'#cfd6da');
+  R(x-4,y-11,9,2,'#2d2d35');R(x-3,y-11,7,1,'#cfd6da');
+  R(x-3,y-17,7,6,'#2d2d35');R(x-2,y-16,5,4,'#cfd6da');R(x-1,y-15,3,3,'#f2d16b');R(x,y-15,1,1,'#fffdf7');
+  R(x-5,y-19,11,2,'#2d2d35');R(x-4,y-19,9,1,'#eef3f2');R(x-6,y-18,1,1,'#2d2d35');R(x+6,y-18,1,1,'#2d2d35');
+  R(x-2,y-21,5,2,'#2d2d35');R(x-1,y-21,3,1,'#cfd6da');R(x,y-23,1,2,'#2d2d35');
+}
+function zhPine(x,y){
+  /* a garden pine: a leaning trunk and flat cloud pads */
+  ell(x,y+1,14,3,'rgba(28,66,34,.3)');
+  for(const [a,b,c,d,w] of [[0,0,-6,-14,4],[-6,-14,4,-26,3],[4,-26,-4,-36,2],[-4,-18,-16,-22,2],[2,-24,14,-28,2]]){
+    zhBranch(x+a,y+b,x+c,y+d,w+2,'#4a3830');zhBranch(x+a,y+b,x+c,y+d,w,'#8a5a36');}
+  for(const [a,b,rx] of [[-18,-24,9],[15,-30,8],[-6,-38,10],[4,-20,6]]){
+    ell(x+a,y+b,rx+1,4,'#1f5a2e');ell(x+a,y+b,rx,3,'#2f7a3a');ell(x+a-1,y+b-1,rx-2,2,'#4f9e43');R(x+a-rx+3,y+b-3,rx,1,'#84bc52');}
+}
+function zhFlowers(x,y,k){
+  /* a fixed clump: blue spikes, yellow cups or pink peony buds */
+  const r=rng(x*7+y);ell(x,y+1,6,2,'#3c8a3a');ell(x,y,5,2,'#4f9e43');
+  for(let i=0;i<5;i++){const u=x-4+i*2,h=3+Math.floor(r()*5);R(u,y-h,1,h,'#3c8a3a');
+    if(k===0){R(u,y-h-3,1,3,i%2?'#7a90c2':'#9fc4ef');R(u,y-h-4,1,1,'#eef3f2');}
+    else if(k===1){R(u-1,y-h-1,2,2,'#ffd23f');R(u-1,y-h-1,1,1,'#f6ead2');}
+    else{R(u-1,y-h-2,3,2,'#f4a7b9');R(u,y-h-2,1,1,'#fffdf7');}}
 }
