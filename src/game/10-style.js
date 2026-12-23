@@ -1444,23 +1444,31 @@ function zhBank(x,y,r){
   }
 }
 function zhGrove(x,y,h){
-  const r=rng(x*31+y);
-  for(let j=-3;j<=3;j++){
-    const a=x+j*3,l=Math.round(h*(.5+r()*.48)),s=j<0?-1:1;
-    for(let k=0;k<l;k++){
-      const u=a+s*Math.floor(k/13);
-      R(u,y-k,2,1,k%8?'#245c41':'#153f31');R(u,y-k,1,1,k%8?'#76a552':'#b0c978'); /*palette:off*/
-      if(k>l*.26&&k%7===1){
-        const d=r()<.5?1:-1;
-        for(let i=1;i<=7;i++){
-          const v=y-k-Math.floor(i*.55);
-          R(u+i*d,v,2,1,'#1f5a2e');
-          if(i%2)for(let f=0;f<4;f++)R(u+(i+f)*d,v+f,2,1,i%3?'#307249':'#519352'); /*palette:off*/
-        }
-      }
-    }
+  /* bamboo (Sisi 23 Dec 2026, after her Midjourney picture): three thick jointed stalks of different heights, a few
+     long pointed leaves at the tops, gaps between them, a mossy rock at the foot; Garden 72 greens, outline in dark green */
+  const r=rng(x*31+y),O='#1f5a2e',M='#4f9e43',L='#84bc52',H='#b8e0a8',J='#2f7a3a';
+  const leaf=(sx,sy,d,n,sl)=>{
+    for(let i=0;i<n;i++){const u=sx+i*d,v=sy+Math.floor(i*sl),w=i<1||i>=n-1?1:i<2||i>=n-3?2:3;
+      R(u,v-1,1,w+2,O);R(u,v,1,w,'#4f9e43');R(u,v,1,1,'#7dc46c');if(w>2)R(u,v+w-1,1,1,'#3c8a3a');}
+    R(sx+n*d,sy+Math.floor(n*sl),1,1,O);};
+  const st=[[-5,1,-1],[1,.8,0],[6,.62,1]];
+  if(h<36)st.splice(2,1);
+  for(const [dx,f,lean] of st){
+    const l=Math.round(h*f*(.92+r()*.08)),top=y-l;
+    const at=k=>x+dx+Math.round(lean*k/16);
+    for(let k=0;k<l;k++){const u=at(k),v=y-k;
+      R(u-1,v,5,1,O);R(u,v,3,1,M);R(u,v,1,1,L);R(u+2,v,1,1,J);}
+    for(let k=6;k<l-2;k+=7+(dx&1)){const u=at(k),v=y-k;R(u,v,3,1,J);R(u,v-1,3,1,H);}
+    const tu=at(l);R(tu-1,top-1,5,1,O);R(tu,top,3,1,H);
+    const d=lean||(r()<.5?-1:1);
+    leaf(tu+(d>0?3:-1),top+1,d,11+Math.floor(r()*3),-.45);
+    leaf(tu+(d>0?3:-1),top+4,d,12+Math.floor(r()*2),.4);
+    leaf(tu+(d>0?-1:3),top+3,-d,9+Math.floor(r()*3),.2);
+    if(l>34)leaf(tu+(d>0?3:-1),top+Math.round(l*.4),d,9,.45);
   }
-  zhBank(x,y,13);
+  ell(x+1,y+1,10,2,'rgba(35,63,38,.22)');
+  zhRock(x-6,y+2,5);R(x-8,y-2,3,1,'#5c9a3c');R(x-7,y-3,2,1,'#84bc52');
+  for(const [u,c] of [[x+8,'#3c8a3a'],[x+3,'#4f9e43']]){ell(u,y+1,3,2,c);R(u-1,y-1,2,1,'#84bc52');}
 }
 function zhFarmBanks(){
   for(const [x,y,h] of [[6,488,49],[230,520,59],[8,579,39],[237,667,42],[4,748,32],[235,802,40],[6,893,46]])zhGrove(x,y,h);
