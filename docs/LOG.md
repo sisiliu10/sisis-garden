@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 23 Dec 2026, Lama nur noch zum Reiten
+- Sisi: "Lama Funktion wieder so wie damals, man kann nur auf ihm reiten", "ich mag diese additional card nicht". Langes Druecken auf das Lama oeffnet keine Pflege-Leiste (`#companionTools`) mehr; Antippen reitet wie bisher. Code der Leiste bleibt, unbenutzt. Fuettern: Sisi will es "anders als jetzt", offen.
+
 ## 23 Dec 2026, 13:13: Erste Runde, der Säe-Tipp verdeckt nichts mehr (tägliche Session)
 - Beim Spielen als neue Spielerin (Handy 390x844, Safari 390x664, Computer): der erste Tipp "Sow a radish here. The first seeds are free." zeigte auf das Beet oben links und lag damit genau über der Kiste und dem Beerenbusch über dem Beet (am Computer über der Kiste). Jetzt zeigt er auf das mittlere Beet der unteren Reihe (`frSowPlot` in `12-first.js`, sonst wie vorher irgendein freies): der Tipp liegt über der leeren oberen Reihe, Kiste, Busch und Weg sind zu sehen. Säen geht auf jedem freien Beet wie bisher.
 - Journey "first round" prüft neu, dass Kiste und Busch nicht unter dem Tipp liegen (auf dem alten Stand auf beiden Geräten rot, jetzt grün). --quick ALL PASS, voller Lauf danach ALL PASS (143 Journeys). Live, Pages grün.

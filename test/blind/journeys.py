@@ -3422,7 +3422,7 @@ def house_more(pw, chk, device):
 
 def alpaca_ride(pw, chk, device):
     """Sisi, 20 Dec 2026 ("direktes Reiten ohne Tierkarte"): a tap on the alpaca rides it, a tap on it again gets off,
-    holding it shows the care tools (Feed, Play, Nap, Brush, Pet). The old care card is gone."""
+    holding opens nothing (Sisi, 23 Dec 2026: only riding, no extra card)."""
     c = Ctx(pw, device); pg = c.pg
     me = uid("alp")
     riding = lambda: pg.evaluate("()=>window.__alpRiding()")
@@ -3440,9 +3440,8 @@ def alpaca_ride(pw, chk, device):
         x, y = pg.evaluate("()=>window.__alpSpot()")
         pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(700); pg.mouse.up(); pg.wait_for_timeout(300)
         tools = pg.locator("#companionTools")
-        chk("holding it shows the care tools", seen(tools) and all(tools.get_by_role("button", name=re.compile("^" + k)).count() == 1 for k in ("Feed", "Play", "Nap", "Brush", "Pet")),
-            pg.evaluate("()=>document.getElementById('companionTools').innerText"))
-        chk("holding does not ride", not riding())
+        chk("holding opens no card (Sisi, 23 Dec 2026: only riding)", not seen(tools), pg.evaluate("()=>document.getElementById('companionTools').innerText"))
+        chk("holding and letting go: you ride it", wait_text_fn(pg, riding, 4000))
     finally:
         c.close()
 

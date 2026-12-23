@@ -115,10 +115,7 @@ function beginTravelTouch(e){
     const p=travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],animal:true,t0:performance.now()};
     scrollTrack(p,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}
-    setTimeout(()=>{
-      if(travelTouch!==p||p.drag||p.side||!alpIdle()||scene!=='garden')return;
-      p.noTap=true;alpShowTools();
-    },420);
+    /* holding it opens nothing any more (Sisi, 23 Dec 2026: "man kann nur auf ihm reiten", no extra card) */
     return;
   }
   if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
