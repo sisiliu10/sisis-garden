@@ -235,6 +235,7 @@ function render(t){
   list.push({y:CLN.by,d:()=>drawBasket()});}
   list.push({y:COMP.y,d:()=>drawCompost(t)});
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
+  alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
   if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:gsty().fence==='lattice'?av.y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
