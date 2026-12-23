@@ -54,7 +54,11 @@ function zhPicBlocked(x,y){
   for(const s of ZH_PIC_STOP)if(x>=s[0]&&x<s[2]&&y>=s[1]&&y<s[3])return true;
   return false;}
 /* the fountain's job (wishes, its tap) moves to the koi pond; the pavilion is the door */
-function zhPicTick(){const on=zhPicOn();FOUNT.x=on?64:120;FOUNT.y=on?284:258;}
+let zhPicWas=false;
+function zhPicTick(){const on=zhPicOn();FOUNT.x=on?64:120;FOUNT.y=on?284:258;
+  if(on&&!zhPicWas&&scene==='garden'&&blocked(av.x,av.y)){   /* the picture just came on with you standing in a pond or a wall: step out */
+    for(let r=4;r<120;r+=4){if(!blocked(av.x,av.y+r)){av.y+=r;break;}if(!blocked(av.x,av.y-r)){av.y-=r;break;}}}
+  zhPicWas=on;}
 function zhPicDoorAt(lx,ly){return zhPicOn()&&!houseKind()&&lx>80&&lx<164&&ly>100&&ly<206;}
 function zhPicDoor(){gGo(122,208,()=>{av.target={x:122,y:201,onArrive:()=>{if(riding)dismount();enterHouse();}};});}
 /* in front and behind: the two cherry trees and the moon-gate wall, cut out of the picture once it has loaded */
