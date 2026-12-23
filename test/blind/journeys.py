@@ -11,25 +11,13 @@ def first_visit(pw, chk, device):
     try:
         box = c.open()
         chk("asked for a name on first visit", seen(box))
-        # the starting look is random, so pick a hair option that is NOT selected yet (unselected ones share a style)
-        sty = "e=>getComputedStyle(e).backgroundColor+getComputedStyle(e).color"
-        c.press(pg.get_by_role("tab", name="Hair")); pg.wait_for_timeout(300)
-        opts = [c.btn(n) for n in ("Long", "Bob", "Short")]
-        styles = [o.evaluate(sty) for o in opts]
-        hair = next(o for o, st in zip(opts, styles) if styles.count(st) >= 2)
-        before = hair.evaluate(sty)
-        c.press(hair); pg.wait_for_timeout(300)
-        after = hair.evaluate(sty)
-        chk("can pick a look (hair option becomes selected)", seen(c.btn("Into the garden →")) and before != after,
-            f"{before} -> {after}")
-        c.press(pg.get_by_role("tab", name="Appearance")); pg.wait_for_timeout(300)
+        # a new avatar is one simple sheet (Sisi, 24 Dec 2026): girl or boy, the name, the way in; no mirror, no tabs
+        chk("the first sheet shows only girl or boy, the name and the way in", seen(c.btn("Girl")) and seen(c.btn("Boy")) and seen(c.btn("Into the garden →"))
+            and not seen(pg.get_by_role("tab", name="Hair")) and not seen(c.btn("✦ Surprise me")))
         box.fill("Tessa"); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(600)
         chk("girl or boy must be picked first: the avatar stays open without it", seen(box) and seen(c.btn("Boy")))
         c.body("Boy"); pg.wait_for_timeout(300)
-        boy_on = "on" in (c.btn("Boy").get_attribute("class") or "")
-        c.press(pg.get_by_role("tab", name="Hair")); pg.wait_for_timeout(300)
-        chk("Boy is picked and gives short hair", boy_on and "on" in (c.btn("Short").get_attribute("class") or ""))
-        c.press(pg.get_by_role("tab", name="Appearance")); pg.wait_for_timeout(300)
+        chk("Boy is picked", "on" in (c.btn("Boy").get_attribute("class") or ""))
         c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
         chk("lands in game (name dialog closed)", not seen(pg.get_by_placeholder("Your name")))
         chk("new player starts in their own garden, not as a visitor", not seen(pg.get_by_text("you are visiting")))
@@ -2011,10 +1999,10 @@ def first_round(pw, chk, device):
         chk("up by the cottage the tip waits at the edge and sends you down to the farm", tip("down the path") and F()["edge"] and "cottage" not in F()["tip"], str(F()))
         pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(1500)
         c.point(*spot(0))
-        chk("the seed card offers the radish for free", wait_text_fn(pg, lambda: V()["open"], 6000) and "Free" in pg.locator("#vegL button[data-k=radish]").inner_text()
-            and pg.locator("#vegL button[data-k=radish]").is_enabled())
-        c.press(pg.locator("#vegL button[data-k=radish]")); pg.wait_for_timeout(600)
-        chk("the radish is sown and cost nothing; the tip counts the minute", (V()["plots"][0] or {}).get("c") == "radish" and V()["coins"] == coins and tip("Ripe in"), str(V()) + str(F()))
+        # the first tap sows the free radish straight away, no seed book (Sisi, 24 Dec 2026)
+        chk("one tap on the plot sows the radish, free, without the seed card", wait_text_fn(pg, lambda: (V()["plots"][0] or {}).get("c") == "radish", 6000)
+            and not V()["open"] and V()["coins"] == coins and tip("Ripe in"), str(V()) + str(F()))
+        chk("the first radish is ripe in about 20 seconds", re.search(r"Ripe in (1\d|20) s", F()["tip"] or "") is not None, str(F()))
         pg.evaluate("()=>{window.__vgSkip=61e3}")
         chk("a minute later the tip says it's ripe", tip("ripe"), str(F()))
         c.point(*spot(0))
@@ -2860,7 +2848,7 @@ def garden_level(pw, chk, device):
     try:
         pg.goto(BASE + "?u=" + me)
         box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Lev")
-        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(2000)
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); pg.evaluate("()=>window.__firstSet&&window.__firstSet(9)"); c.home(); pg.wait_for_timeout(2000)
         L = lambda: pg.evaluate("()=>window.__vgLevel()")
         chk("a new garden starts at level 1", L()["l"] == 1, str(L()))
         pg.evaluate("()=>window.__avAt(120,860)"); pg.wait_for_timeout(600)   # by the farm's first bed

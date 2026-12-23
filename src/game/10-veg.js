@@ -931,7 +931,7 @@ function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o
       [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')])};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(fr?Math.max(0,v.ms-20e3):Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')]))};   /* the first, free radish is ripe in 20 s */vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -976,7 +976,10 @@ vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e
 /* one tap on a seed sows the plots you chose: one by a tap, several by a swipe across them (Sisi, 16 Dec 2026; before,
    14 Dec 2026, only ever one plot). The chosen plots stay marked in the garden and on the little map in the card. */
 function openVegSeeds(sel){
-  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;vgSel=plots.slice();
+  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;
+  /* the first round (Sisi, 24 Dec 2026: "onboarding simpler"): the first tap on a plot sows the free radish, no seed book */
+  if(frFreeSeed('radish')){vgSel=[];vgPlant(plots[0],'radish');return;}
+  vgSel=plots.slice();
   const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */

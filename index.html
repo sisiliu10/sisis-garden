@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10144],["08-ideas.js",10421],["09-cuelume.js",10510],["09-sound.js",12562],["10-play.js",12890],["10-fish.js",13508],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16050],["10-veg.js",16399],["10-gift.js",17497],["10-hearts.js",17559],["10-letter.js",17625],["10-travel.js",17820],["10-flora.js",17977],["10-lawn.js",18129],["10-alpaca.js",18277],["03-barn.js",18498],["10-folk.js",18712],["10-town.js",18753],["10-serve.js",18891],["10-burger.js",19176],["10-house.js",20672],["10-style.js",20994],["10-cave.js",22573],["10-arcade.js",22798],["10-crush.js",23019],["10-twofold.js",23223],["10-claw.js",23539],["10-booth.js",23724],["10-coop.js",23871],["10-egg.js",24312],["10-hive.js",24424],["11-sfx.js",24606],["12-compost-chat.js",24895],["12-safety.js",25057],["12-pinboard.js",25151],["12-records.js",25230],["12-polish.js",25274],["12-likes.js",25495],["12-levels.js",25618],["12-juice.js",25742],["12-portal.js",25945],["12-first.js",26034],["13-loop.js",26158]],"gl":3,"b":29434};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10144],["08-ideas.js",10421],["09-cuelume.js",10510],["09-sound.js",12562],["10-play.js",12890],["10-fish.js",13508],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16050],["10-veg.js",16399],["10-gift.js",17500],["10-hearts.js",17562],["10-letter.js",17628],["10-travel.js",17823],["10-flora.js",17980],["10-lawn.js",18132],["10-alpaca.js",18280],["03-barn.js",18501],["10-folk.js",18715],["10-town.js",18756],["10-serve.js",18894],["10-burger.js",19179],["10-house.js",20675],["10-style.js",20997],["10-cave.js",22576],["10-arcade.js",22801],["10-crush.js",23022],["10-twofold.js",23226],["10-claw.js",23542],["10-booth.js",23727],["10-coop.js",23874],["10-egg.js",24315],["10-hive.js",24427],["11-sfx.js",24609],["12-compost-chat.js",24898],["12-safety.js",25060],["12-pinboard.js",25154],["12-records.js",25233],["12-polish.js",25277],["12-likes.js",25498],["12-levels.js",25621],["12-juice.js",25745],["12-portal.js",25948],["12-first.js",26037],["13-loop.js",26161]],"gl":3,"b":29443};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798066321',
+      release: 'garden@1798068577',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798066321'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798068577'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1082,6 +1082,12 @@
 .wgrid .witem{padding:4px 4px 5px;background:#fffdf7;border:2px solid #d9c4a3}
 .wgrid .witem canvas{width:54px;height:60px;background:#eef3f2}
 .wbody{display:flex;gap:12px}
+/* a new avatar (Sisi, 24 Dec 2026: onboarding simpler): only girl or boy, the name and the way in; the rest waits in the wardrobe */
+#creator.crfirst .pv,#creator.crfirst #wtabs,#creator.crfirst .lead,#creator.crfirst .wcol{display:none}
+#creator.crfirst .panel.wardrobe{width:min(380px,100%)}
+#creator.crfirst .wbody{justify-content:center;gap:18px;margin:4px 0 6px}
+#creator.crfirst .wbody .witem canvas{width:90px;height:150px}
+#creator.crfirst .wbody .witem span{font-size:16px;line-height:18px}
 .wbody .witem{padding:4px 6px 5px;background:#fffdf7;border:2px solid #d9c4a3}
 .wbody .witem canvas{width:54px;height:90px;background:#eef3f2}
 .wbody .witem.on{border-color:#6f9474;background:#eef3f2;box-shadow:0 0 0 2px #6f9474;transform:translateY(-2px)}
@@ -12733,7 +12739,7 @@ function wBody(){const o=document.createElement('div');o.className='opt gen wbod
 let crNew=false;   /* the creator is making a new avatar (not the wardrobe): girl or boy must be picked */
 const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#cf7652',top:'#2a2430',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
-function openCreator(ward){crNew=!ward;document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
+function openCreator(ward){crNew=!ward;creator.classList.toggle('crfirst',!ward);document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
 // portal build: the CrazyGames name of a signed-in player (without its #tag), otherwise a garden name; both can be changed
 const SOLO_NAMES=['Fern','Clover','Juniper','Basil','Willow','Hazel','Maple','Sage','Poppy','Moss','Rowan','Ivy','Olive','Pip','Bramble','Daisy'];
 async function soloName(){let u=null;try{u=PLAT&&await PLAT.user();}catch(e){}const n=u&&String(u.username||'').split('.')[0].replace(/[^\w\- ]/g,'').trim().slice(0,14);
@@ -20036,7 +20042,7 @@ function vgGoldItems(){const now=performance.now();vgGold=vgGold.filter(o=>now-o
       [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>put(bx+a,ty+b,'#2a2430'));put(bx,ty,'#ffd23f');}}}));}
 let vgRun=0,vgRunT=0;
 function vgPlant(i,k){const v=vegBy(k),w=wallet(),m=vgMine(),fr=frFreeSeed(k),lw=!fr&&lwSeedFree(),cost=fr||lw?0:v.seed;if(!v||m.p[i]||!vgOwnedPlot(i)||w.n<cost)return false;
-  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')])};vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
+  if(lw)lwTakeSeed();w.n-=cost;saveWallet();m.p[i]={c:k,t:vgNow()-(fr?Math.max(0,v.ms-20e3):Math.round(v.ms*[0,.15,.25,.34][toolLv('hoe')]))};   /* the first, free radish is ripe in 20 s */vgSave();const [cx,cy]=VPLOTS[i];sqHit('vg'+i,-1.1);for(let n=0;n<6;n++)spawn({kind:'puff',x:cx+(Math.random()*20-10),y:cy+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}vgSay(i,v.n+' '+vgLeft(m.p[i]));return true;}
 
 /* ---- the berry bush (Sisi, 8 Dec 2026: "daily crops"): it ripens every day by itself; tap it once a day for a handful of
    berries. The day you picked is kept in your veg row (d). ---- */
@@ -20081,7 +20087,10 @@ vgM.querySelector('#vegX').onclick=vgClose;vgM.addEventListener('click',e=>{if(e
 /* one tap on a seed sows the plots you chose: one by a tap, several by a swipe across them (Sisi, 16 Dec 2026; before,
    14 Dec 2026, only ever one plot). The chosen plots stay marked in the garden and on the little map in the card. */
 function openVegSeeds(sel){
-  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;vgSel=plots.slice();
+  const plots=(Array.isArray(sel)?sel:[sel]).filter(vgSelOk);if(!plots.length)return;
+  /* the first round (Sisi, 24 Dec 2026: "onboarding simpler"): the first tap on a plot sows the free radish, no seed book */
+  if(frFreeSeed('radish')){vgSel=[];vgPlant(plots[0],'radish');return;}
+  vgSel=plots.slice();
   const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
     {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
@@ -29429,7 +29438,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798066321"></script>
+<script src="config.js?v=1798068577"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29603,7 +29612,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '23.12. 23:52';
+  const BUILD = '24.12. 00:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30623,7 +30632,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 23.12. 23:52';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 00:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

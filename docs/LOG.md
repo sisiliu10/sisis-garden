@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026: Start einfacher (Entwurf auf claude/project-thread-677ue6, nicht live)
+- Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Wartet auf Sisis Wahl.
+
 ## 23 Dec 2026, Futtertrog fuer Mochi
 - Sisi verstand das Ziehen aus der Kiste nicht (Kiste zu weit unten). Jetzt (Sisi "jo"): Holztrog rechts vom Brunnen (`ALP_BOWL` 176,272); antippen, das guenstigste Gemuese aus der Kiste springt hinein, Mochi laeuft hin und frisst in drei Bissen. Leere Kiste: Trog wackelt. Ziehen aus der Kiste entfernt.
 
