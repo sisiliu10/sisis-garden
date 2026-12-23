@@ -261,7 +261,6 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)

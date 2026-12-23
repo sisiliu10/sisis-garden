@@ -3558,3 +3558,29 @@ def map_winter(pw, chk, device):
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
+
+
+def alpaca_hand(pw, chk, device):
+    """Sisi, 24 Dec 2026 ("aus der Hand füttern", "Lieblingsessen des Tages"): after a harvest you hold the vegetable,
+    Mochi comes to you, three taps on it are three bites; its favourite of the day gives one wool once."""
+    c = Ctx(pw, device); pg = c.pg
+    try:
+        pg.goto(BASE + "?u=" + uid("alh"))
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Al")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('farm')}"); pg.wait_for_timeout(1200)
+        fav = pg.evaluate("()=>window.__alpFav()")
+        chk("Mochi has a favourite today", bool(fav), str(fav))
+        pg.evaluate("k=>{window.__alpCrate({[k]:2});window.__alpHandSet(k)}", fav)
+        chk("Mochi comes to your hand", wait_text_fn(pg, lambda: (pg.evaluate("()=>window.__alpHand()") or {}).get("near"), 30000))
+        pg.wait_for_timeout(1500)
+        for n in range(3):
+            c.point(*pg.evaluate("()=>window.__alpSpot()")); pg.wait_for_timeout(350)
+        st = pg.evaluate("()=>[window.__alpHand(),window.__alpRiding()]")
+        chk("three bites: the vegetable is gone, no ride", st[0] is None and not st[1], str(st))
+        chk("the favourite left one wool", pg.evaluate("()=>window.__vgB().wool") == 1, str(pg.evaluate("()=>window.__vgB()")))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P alpaca hand", alpaca_hand, PHONE)]

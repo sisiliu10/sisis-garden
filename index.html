@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10144],["08-ideas.js",10421],["09-cuelume.js",10510],["09-sound.js",12562],["10-play.js",12890],["10-fish.js",13508],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16050],["10-veg.js",16399],["10-gift.js",17497],["10-hearts.js",17559],["10-letter.js",17625],["10-travel.js",17820],["10-flora.js",17977],["10-lawn.js",18129],["10-alpaca.js",18277],["03-barn.js",18498],["10-folk.js",18712],["10-town.js",18753],["10-serve.js",18891],["10-burger.js",19176],["10-house.js",20672],["10-style.js",20994],["10-cave.js",22573],["10-arcade.js",22798],["10-crush.js",23019],["10-twofold.js",23223],["10-claw.js",23539],["10-booth.js",23724],["10-coop.js",23871],["10-egg.js",24312],["10-hive.js",24424],["11-sfx.js",24606],["12-compost-chat.js",24895],["12-safety.js",25057],["12-pinboard.js",25151],["12-records.js",25230],["12-polish.js",25274],["12-likes.js",25495],["12-levels.js",25618],["12-juice.js",25742],["12-portal.js",25945],["12-first.js",26034],["13-loop.js",26158]],"gl":3,"b":29434};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10143],["08-ideas.js",10420],["09-cuelume.js",10509],["09-sound.js",12561],["10-play.js",12889],["10-fish.js",13507],["10-dogsheet.js",13925],["10-shiba.js",13927],["10-coins.js",13986],["10-paths.js",14906],["10-potion.js",15032],["10-car.js",15304],["10-toys.js",15444],["10-zoo.js",15623],["10-whimsy.js",16049],["10-veg.js",16398],["10-gift.js",17497],["10-hearts.js",17559],["10-letter.js",17625],["10-travel.js",17820],["10-flora.js",17977],["10-lawn.js",18129],["10-alpaca.js",18277],["03-barn.js",18499],["10-folk.js",18713],["10-town.js",18754],["10-serve.js",18892],["10-burger.js",19177],["10-house.js",20673],["10-style.js",20995],["10-cave.js",22574],["10-arcade.js",22799],["10-crush.js",23020],["10-twofold.js",23224],["10-claw.js",23540],["10-booth.js",23725],["10-coop.js",23872],["10-egg.js",24313],["10-hive.js",24425],["11-sfx.js",24607],["12-compost-chat.js",24896],["12-safety.js",25058],["12-pinboard.js",25152],["12-records.js",25231],["12-polish.js",25275],["12-likes.js",25496],["12-levels.js",25619],["12-juice.js",25743],["12-portal.js",25946],["12-first.js",26035],["13-loop.js",26159]],"gl":3,"b":29435};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798066321',
+      release: 'garden@1798068276',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798066321'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798068276'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12424,7 +12424,6 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
@@ -15946,12 +15945,12 @@ function updateAlpaca(dt){
     if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
       alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
   if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<11){mount();return;}else if(!av.target)pendRide=false;}
-  if(alpNapping(alpHere())&&!alpTreat){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
+  if(alpNapping(alpHere())&&!alpHand){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
     if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
   const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;alpTreatTick(dt);
-  if(alp.moving){const sp=alpTreat?30:11;alp.x+=dx/d*sp*dt;alp.y+=dy/d*sp*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
+  if(alp.moving){const sp=alpHand?30:11;alp.x+=dx/d*sp*dt;alp.y+=dy/d*sp*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
 }
 
 /* ================= slide ================= */
@@ -19982,6 +19981,7 @@ function vgHarvest(i){const m=vgMine(),q=m.p[i];if(!q||vgProg(q)<1)return;
   if(luck==='gold'){const g=vgPrice(q.c,0)*4;line='';vgGold.push({k:q.c,x:cx,y:cy,g,t:performance.now()});earnCoins(g);for(let k=0;k<4;k++)spawn({kind:'spark',x:cx+(Math.random()*24-12),y:cy-8-Math.random()*8,vy:-20-Math.random()*14,life:.7+Math.random()*.3});}
   if(vgRun>=2){earnCoins(1,cx,cy-6,'run');if(!luck)line='+1 '+v.n+' x'+(vgRun+1);}
   vgLast={k:q.c,luck};if(line){if(ff)setTimeout(()=>vgSay(i,line),ff.d+250);else vgSay(i,line);}try{Sfx.harvest(vgRun);}catch(e){}if(luck==='gold')try{Sfx.yay();}catch(e){}
+  if(luck!=='gold')alpHandSet(q.c);   /* you hold it up for Mochi (10-alpaca.js) */
   buzz(luck?'win':vgRun>=2?'double':'tap');vgGain(Math.max(2,v.seed)*(luck==='big'?2:1),cx,cy);}
 let vgLast=null;
 /* the garden level (Sisi, 13 Dec 2026: "a garden level that unlocks new seeds"): every harvest gives experience (its seed price,
@@ -20999,7 +20999,7 @@ const alpNow=()=>Date.now()+(window.__alpSkip||0);   /* the tests can move the c
 const alpDay=()=>{const d=new Date(alpNow());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function alpClean(o){o=o&&typeof o==='object'?o:{};const n=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0))),lv=(v,d)=>Math.round(Math.max(1,Math.min(7,+v||d))*100)/100,day=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
   return {v:n(o.v,1e9),n:String(o.n||'').replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12),f:lv(o.f,5),j:lv(o.j,5),r:lv(o.r,6),c:lv(o.c,4),
-    t:n(o.t,4e12)||alpNow(),z:n(o.z,4e12),w:day(o.w),pd:day(o.pd),pn:n(o.pn,999),rb:n(o.rb,4e12),b:Object.prototype.hasOwnProperty.call(ALP_BEDS,o.b)?o.b:'hay'};}
+    t:n(o.t,4e12)||alpNow(),z:n(o.z,4e12),w:day(o.w),fv:day(o.fv),pd:day(o.pd),pn:n(o.pn,999),rb:n(o.rb,4e12),b:Object.prototype.hasOwnProperty.call(ALP_BEDS,o.b)?o.b:'hay'};}
 let alpMe=null,alpHost=null,alpHostId='',alpHostAt=0,alpRideAcc=0,alpPatAt=0;
 const alpKey=()=>'garden-alp-'+(myId||'me');
 function alpMine(){
@@ -21059,7 +21059,7 @@ function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
   if(nap)X.drawImage(alpRestArt.get(st.b)[1],x-24,y-22);
   alpCareFX(x,y);
   if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
-  if(visiting||alp.moving)return;const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
+  if(visiting||alp.moving)return;if(st.fv!==alpDay()&&!alpHand){alpFavBubble(x,y,t);return;}const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
 /* the same little white bubble as the game's prompts: ink outline, a tail, a 7-pixel picture */
 function alpBubble(x,y,t,k){if(k==='z'){alpZs(R,x+alp.dir*6,y-30,t,1,'#2a2430');return;}const art=needArt(k,ALP_BUB),bx=x+alp.dir*8-5,by=y-(gsty().id==='gsgoth'?35:46)+(Math.floor(t*2)%2);
   R(bx-1,by,13,10,'#2a2430');R(bx,by-1,11,12,'#2a2430');R(bx,by,11,10,'#fffdf7');R(bx+4,by+10,3,2,'#2a2430');R(bx+5,by+10,1,1,'#fffdf7');R(bx+5,by+12,1,1,'#2a2430');
@@ -21088,6 +21088,7 @@ function alpTap(){
   alpTools.hidden=true;
   if(visiting){if(alpCanPat())alpPat();else heartBurst(alp.x,alp.y-9,2);return;}
   pendSit=null;pendAct=null;pendSlide=false;pendWs=null;pendDrive=false;pendGun=false;pendFire=null;pendTramp=false;
+  if(alpHandTap())return;   /* holding a vegetable: a bite from your hand */
   goRide();
 }
 function alpCareFX(x,y){
@@ -21160,48 +21161,48 @@ function alpShowTools(mode){
 }
 document.addEventListener('pointerdown',e=>{if(!alpTools.contains(e.target))alpTools.hidden=true;},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')alpTools.hidden=true;});
-/* ================= feeding in the garden (Sisi, 23 Dec 2026: no card; the crate was too far away to pull from) =================
-   A little wooden trough stands in Mochi's meadow. Tap it: the cheapest vegetable from your crate pops in, Mochi walks
-   over and eats it in three bites. Tapping Mochi itself still rides. Empty crate: the trough only wobbles. */
-let alpTreat=null;
-const ALP_GATE={x:120,y:410},ALP_BOWL={x:176,y:272};
-function alpBowlHit(x,y){return scene==='garden'&&Math.abs(x-ALP_BOWL.x)<15&&y>ALP_BOWL.y-11&&y<ALP_BOWL.y+4;}
-function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
-  if(alpTreat||riding){sqHit('alpbowl',.5);return;}
-  const v=alpFood();if(!v){sqHit('alpbowl',.6);try{Sfx.tick(.2);}catch(er){}return;}
-  const m=vgMine();if(!--m.b[v.k])delete m.b[v.k];vgSave();
-  alpTreat={k:v.k,x:ALP_BOWL.x,y:ALP_BOWL.y-4,bites:0,eat:0,bowl:true};sqHit('alpbowl',1);try{Sfx.drop();}catch(er){}buzz('drop');
-  const st=alpMine();if(st.z){st.z=0;alpSave();}alpGoTreat();}
-function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y;sqDraw('alpbowl',x,y,24,8,()=>{
-  ell(x,y+1,12,2,'rgba(40,80,40,.28)');
-  R(x-11,y-8,22,1,'#dfa868');R(x-11,y-7,22,2,'#5a3420');R(x-11,y-7,1,2,'#dfa868');R(x+10,y-7,1,2,'#dfa868');
-  R(x-11,y-5,22,4,'#c99b5c');R(x-11,y-5,22,1,'#dfa868');R(x-11,y-3,22,1,'#bc966c');R(x-11,y-1,22,1,'#a06c48');
-  R(x-10,y,2,1,'#6b4430');R(x+8,y,2,1,'#6b4430');});}
-function alpGoTreat(){const T=alpTreat;if(!T)return;const side=alp.x<T.x?-1:1;let tx=T.x+side*20,ty=T.y+1;
-  if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>12){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;T.way=true;}else T.way=false;
-  alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;}
-/* runs each frame from updateAlpaca's place in the loop: walking, then three bites */
-function alpTreatTick(dt){const T=alpTreat;if(!T||scene!=='garden'||riding)return;
-  const d=Math.hypot(alp.tx-alp.x,alp.ty-alp.y);if(d>1.5)return;
-  if(T.way){alpGoTreat();return;}
-  alp.dir=T.x>alp.x?1:-1;T.eat+=dt;
-  if(T.eat>0.8){T.eat=0;T.bites++;buzz('tap');try{Sfx.tick(.4);}catch(er){}
-    if(T.bites>=3){alpTreat=null;const st=alpMine();alpCommit(st);st.f=Math.min(7,st.f+2);st.z=0;
-      heartBurst(alp.x,alp.y-15,3);alpHappyUntil=performance.now()+1400;alpFX='Feed';alpWool(st);alpSave();
-      /* back home to its meadow, through the gate if it came down */
-      if(alp.y>ALP_GATE.y){alp.hx=alp.hx||200;alp.tx=ALP_GATE.x;alp.ty=ALP_GATE.y-8;}alp.next=performance.now()+2500;}}}
-/* the treat lies on its side in the grass (a standing carrot would be as tall as Mochi); each bite takes a third off the
-   end Mochi eats from */
-function alpTreatDraw(T){if(!VEG_STK[T.k]){vgBedArt(T.k,T.x,T.y,1);return;}
-  const [rows,pal]=VEG_STK[T.k],b=vgStkBounds(T.k);let y0=99;rows.forEach((r,y)=>{if([...r].some(ch=>pal[ch]))y0=Math.min(y0,y);});
-  const len=b.y1-y0+1,hi=b.x1-b.x0+1,fromL=alp.x<T.x,flip=fromL?1:-1,ox=T.x-Math.round(len/2),oy=T.y-hi,cut=Math.round(len*T.bites/3);
-  if(!T.bowl)ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
-  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(!c)return;let nx=b.y1-y;if(!fromL)nx=len-1-nx;if(fromL?nx<cut:nx>len-1-cut)return;R(ox+nx,oy+(x-b.x0),1,1,c);}));}
-function alpFeedItems(t){const L=[];
-  if(scene==='garden')L.push({y:ALP_BOWL.y,d:()=>{alpBowlDraw();if(alpTreat&&alpTreat.bowl)alpTreatDraw(alpTreat);}});
-  if(alpTreat&&!alpTreat.bowl){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
-  return L;}
-window.__alpTreat=()=>alpTreat&&{k:alpTreat.k,b:alpTreat.bites};window.__alpBowl=()=>window.__garden(ALP_BOWL.x,ALP_BOWL.y-3);
+/* ================= feeding from your hand (Sisi, 23 Dec 2026: no card, no trough; "aus der Hand füttern") =================
+   Harvest a vegetable and you hold it up for a while. Mochi sees it, trots over (through the hedge gate) and waits in
+   front of you; each tap on Mochi is one bite out of your hand, three bites and it is gone (from the crate) and Mochi is
+   happy. Every day Mochi has a favourite (thought bubble over its head): fed that one it jumps for joy and leaves one
+   wool, once a day. Without a vegetable in your hand a tap on Mochi rides as before. */
+let alpHand=null;
+const ALP_GATE={x:120,y:410},ALP_HAND_MS=90e3;
+function alpFav(){const lv=vgLevel(),L=VEG.filter(v=>VEG_ART[v.k]&&v.k!=='wood'&&v.k!=='wool'&&(v.lv||1)<=lv);if(!L.length)return null;
+  const d=String(alpDay());let h=7;for(const ch of d)h=(h*31+ch.charCodeAt(0))%9973;return L[h%L.length].k;}
+function alpHandSet(k){if(visiting||riding||scene!=='garden'||!VEG_ART[k])return;alpHand={k,t:performance.now(),bites:0,way:false};
+  const st=alpMine();if(st.z){st.z=0;alpSave();}alp.next=performance.now()+1e9;}
+function alpHandOn(){if(!alpHand)return false;if(scene!=='garden'||visiting||riding||performance.now()-alpHand.t>ALP_HAND_MS||!(vgMine().b[alpHand.k]>0)){alpHandEnd();return false;}return true;}
+function alpHandEnd(){alpHand=null;alp.next=performance.now()+2500;if(alp.y>ALP_GATE.y){alp.tx=ALP_GATE.x;alp.ty=ALP_GATE.y-8;}}
+function alpNearMe(){return Math.abs(alp.x-av.x)<32&&Math.abs(alp.y-av.y)<12;}
+/* each frame from updateAlpaca: walk to the spot just in front of you */
+function alpTreatTick(dt){if(!alpHandOn()||!alpIdle())return;const H=alpHand,side=av.dir||1;   /* it comes to the hand you hold it in */
+  let tx=av.x+side*26,ty=av.y+1;
+  if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>10){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;}
+  alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;if(Math.hypot(tx-alp.x,ty-alp.y)<2&&!alp.moving)alp.dir=av.x>alp.x?1:-1;}
+/* a tap on Mochi while you hold something: one bite */
+function alpHandTap(){if(!alpHandOn())return false;if(!alpNearMe()){heartBurst(alp.x,alp.y-15,1);return true;}
+  const H=alpHand;H.bites++;H.t=performance.now();alp.dir=av.x>alp.x?1:-1;if(!av.target)av.dir=alp.x>av.x?1:-1;sqHit('alpbite',.6);buzz('tap');try{Sfx.tick(.5);}catch(er){}
+  for(let k=0;k<3;k++)spawn({kind:'spark',x:av.x+(av.dir||1)*7+(Math.random()*6-3),y:av.y-12,vy:-10-Math.random()*6,life:.35});
+  if(H.bites<3)return true;
+  const m=vgMine();if(m.b[H.k]>0){if(!--m.b[H.k])delete m.b[H.k];vgSave();}
+  const st=alpMine();alpCommit(st);st.f=Math.min(7,st.f+2);st.z=0;const fav=H.k===alpFav();
+  heartBurst(alp.x,alp.y-15,fav?6:3);alpHappyUntil=performance.now()+(fav?3200:1400);alpFX='Feed';
+  if(fav&&st.fv!==alpDay()){st.fv=alpDay();const vm=vgMine();vm.b.wool=(vm.b.wool||0)+1;vgSave();try{Sfx.yay();}catch(er){}buzz('win');}
+  alpWool(st);alpSave();alpHand=null;setTimeout(alpHandEnd,fav?3200:1400);return true;}
+/* what you hold: drawn in front of you at your hand; bites take thirds off */
+function alpHandDraw(){const H=alpHand,a=VEG_ART[H.k];if(!a)return;const [rows]=a,w=rows[0].length,cut=Math.round(w*H.bites/3),d=av.dir||1,bob=Math.floor(performance.now()/400)%2;
+  const cx=Math.round(av.x+d*8),by=Math.round(av.y-6-bob),x0=cx-Math.floor(w/2),fromR=alp.x>av.x;
+  vegArt((x,y,c)=>{const i=x-x0;if(fromR?i>=w-cut:i<cut)return;R(x,y,1,1,c===VEG_K?(vegBy(H.k).bo||'#2f7a3a'):c);},H.k,cx,by);}
+/* the favourite: a thought bubble with the vegetable in it, while Mochi stands about and isn't fed yet today */
+function alpFavBubble(x,y,t){const k=alpFav();if(!k||alpHand)return;const a=VEG_ART[k],[rows]=a,w=rows[0].length,h=rows.length,bw=w+4,bh=h+4,
+  bx=x+alp.dir*9-Math.round(bw/2),by=y-34-bh+(Math.floor(t*1.5)%2);
+  R(bx-1,by,bw+2,bh,'#2a2430');R(bx,by-1,bw,bh+2,'#2a2430');R(bx,by,bw,bh,'#fffdf7');
+  R(bx+3,by+bh+2,2,2,'#2a2430');R(bx+1,by+bh+5,1,1,'#2a2430');   /* thought dots, not a speech tail */
+  vegArt((xx,yy,c)=>R(xx,yy,1,1,c===VEG_K?(vegBy(k).bo||'#2f7a3a'):c),k,bx+2+Math.floor(w/2),by+1+h);}
+function alpFeedItems(t){const L=[];if(alpHandOn())L.push({y:av.y+.5,d:()=>alpHandDraw()});return L;}
+window.__alpHand=()=>alpHand&&{k:alpHand.k,b:alpHand.bites,near:alpNearMe()};window.__alpFav=()=>alpFav();
+window.__alpHandSet=k=>alpHandSet(k);window.__vgB=()=>Object.assign({},vgMine().b);
 /* ================= inside the barn: the tool wall (Sisi, 14 Dec 2026) =================
    "When you go into the barn you have tools at hand: shovel, sickle, etc. You have to buy them." Through the barn's big door
    on the farm (farmBarn in 10-veg.js) into a room of its own (hroom 6, same size as the cottage's rooms). On the back wall a
@@ -29099,7 +29100,7 @@ function render(t){
   list.push({y:CLN.by,d:()=>drawBasket()});}
   list.push({y:COMP.y,d:()=>drawCompost(t)});
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
-  alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
+  alpFeedItems(t).forEach(o=>list.push(o));   /* the vegetable in your hand for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
   if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:gsty().fence==='lattice'?av.y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
@@ -29429,7 +29430,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798066321"></script>
+<script src="config.js?v=1798068276"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29603,7 +29604,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '23.12. 23:52';
+  const BUILD = '24.12. 00:24';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30623,7 +30624,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 23.12. 23:52';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 00:24';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
