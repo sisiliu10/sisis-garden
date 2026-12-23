@@ -1149,7 +1149,7 @@ function zhWall(a,b,y,h){
   }
 }
 function zhGarden(gt,w){
-  if(zhPicOn()){zhPicSides(w);X.drawImage(zhPicImg,OX+ZH_PIC_X,OY+ZH_PIC_Y);return;}   /* Sisi's target picture (10-zhpic.js) */
+  if(zhPicOn()){zhPicSides(w);X.drawImage(zhPicImg,OX+ZH_PIC_X,OY+ZH_PIC_Y,343,422);return;}   /* Sisi's target picture (10-zhpic.js) */
   const r=rng(282);
   for(let i=0;i<44;i++)R(0,gt-36+i,w,1,mix('#a2dcd9','#43a4ae',i/44)); /*palette:off*/
   for(let i=0;i<Math.floor(w*.63);i++){
