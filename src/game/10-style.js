@@ -32,7 +32,7 @@ var GSTYLES=[
   {id:'gszh',n:'Chinese Courtyard',p:1500,
     sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
     band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
-    lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
+    lawn:['#5f9a50','#4f9e43','#79a852'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
     fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
     path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
     play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
@@ -978,7 +978,7 @@ function gsThemeHouse(k,t){const c=HC,b=HB,nn=skyState().night,ink='#2a2430',gla
   ell(c+2,b+1,27,3,'#2f7a3a');
   if(k==='conservatory')return daLibrary(t);
   if(k==='pavilion'){
-    zhPavilion(c,b);
+    if(!zhPicOn())zhPavilion(c,b);
   }else{
     /* Airy beach bungalow, a layered thatch roof and turquoise shutters. */
     R(c-22,b-24,44,24,'#6b4430');R(c-21,b-23,42,23,'#f6ead2');R(c+13,b-23,8,23,'#d9c4a3');
@@ -1019,7 +1019,7 @@ function gsThemeGround(k,gt,w,h,win){const r=rng(903),L=gsty().lawn||['#82b05a',
 function gsThemeRail(k,x,y,w){const a=k==='iron'||k==='lattice'?'#2a2430':'#6b4430',b=k==='iron'?'#9f9ca2':k==='lattice'?'#d9483b':k==='bamboo'?'#c69f72':'#a06c48';
   R(x,y+3,w,2,a);R(x,y+8,w,2,a);R(x,y+3,w,1,b);R(x,y+8,w,1,b);for(let i=0;i<w;i+=k==='bamboo'?4:6){R(x+i,y,2,11,a);R(x+i,y,1,10,b);if(k==='iron'){R(x+i,y-2,2,2,a);R(x+i,y-3,1,2,'#f2d16b');}else if(k==='lattice'){R(x+i+2,y+5,2,1,'#cf7652');R(x+i+4,y+1,1,7,b);}else if(k==='winterrail'){R(x+i-1,y-1,4,2,'#ffffff');}else R(x+i,y+5,2,1,'#8a5a36');}}
 function gsThemeFence(k,fy,x0,x1,w){
-  if(k==="lattice")return zhMoonGate(fy,w);
+  if(k==="lattice")return zhPicOn()?undefined:zhMoonGate(fy,w);
   gsThemeRail(k,-4,fy-8,x0+4);gsThemeRail(k,x1+3,fy-8,w+8-x1);for(const [x,s] of [[x0,-1],[x1,1]]){R(x,fy-16,3,20,'#4a3830');R(x,fy-15,1,19,k==='lattice'?'#d9483b':'#c69f72');if(k==='iron'){daGate(x,fy,s);disc(x+1,fy-17,2,'#f2d16b');for(let j=0;j<3;j++)daRose(x+s*(4+5*j),fy-j%2*4);}else gsThemeLantern(x+s*5,fy-4,false,k==='lattice'?'#d9483b':'#dfa868');}
   if(k==='lattice'){R(x0-4,fy-23,x1-x0+11,3,'#2d2d35');R(x0-7,fy-20,x1-x0+17,2,'#2f7590');R(x0-5,fy-18,x1-x0+13,1,'#dfa868');}}
 function gsThemeFarmTree(k,x,y,r,b,n){const base=y+Math.round(r*.8);if(b){if(k==='gothic')gsDarkRose(x,base,n);else if(k==='tropical')gsTropicalFlower(x,base,n);else if(k==='courtyard')gsBamboo(x,base,Math.max(8,r*2),n);else{ell(x,base,r,Math.max(2,Math.round(r/3)),'#cfd6da');ell(x-1,base-1,r-1,Math.max(1,Math.round(r/4)),'#ffffff');}return;}if(k==='alpine')gsSnowFir(x,base,Math.round(r*2.35));else if(k==='tropical'){gsPalm(x-4,base,Math.round(r*1.6)+8,n);if(r>20){gsPalm(x+7,base+3,Math.round(r*1.15),n+1);gsTropicalFruit(x+10,base+4,n);}}else if(k==='courtyard'){gsBamboo(x-4,base,Math.round(r*2.2),n);gsBamboo(x+5,base,Math.round(r*1.65),n+1);}else{R(x-2,y,4,r,'#4a3830');disc(x,y,r,'#10241a');disc(x-2,y-2,r-2,'#1f5a2e');disc(x-4,y-4,Math.max(2,Math.round(r*.52)),'#4a7a32');}}
@@ -1029,7 +1029,7 @@ function gsThemeFountain(k,t){const x=FOUNT.x,y=FOUNT.y,ph=Math.floor(t*9);
   if(k==='bloom')return fairyBloom(x,y,t);
   if(k==='winter'){/* A snowy stone fountain with an open, shimmering blue basin: no fake ice physics. */
     if(iceOn()){drawFountainIce(t);return;}ell(x,y+1,25,9,'#cfd6da');ell(x,y-1,24,8,'#ffffff');ell(x,y-2,20,6,'#4796a8');ell(x,y-3,19,4,'#9fc4ef');R(x-4,y-22,8,18,'#9f9ca2');R(x-3,y-22,6,17,'#eef3f2');ell(x,y-22,12,4,'#cfd6da');ell(x,y-24,11,3,'#ffffff');R(x,y-28,1,4,'#ffffff');for(let i=0;i<11;i++)if((i+ph)%3)R(x+(i%2?8:-8),y-20+i,1,1,'#a8e0da');return;}
-  if(k==='lotus')return zhSpring(x,y,t);
+  if(k==='lotus')return zhPicOn()?undefined:zhSpring(x,y,t);
   if(k==='waterfall'){ell(x,y+2,25,10,'#2f7a3a');ell(x,y,24,9,'#9f9ca2');ell(x,y-1,21,7,'#52a3b4');for(const [dx,dy,r] of [[-12,-9,9],[-6,-19,8],[6,-19,10],[14,-10,8]]){disc(x+dx,y+dy,r,'#6f9474');disc(x+dx-2,y+dy-2,r-2,'#9f9ca2');R(x+dx-3,y+dy-r+1,5,2,'#cfd6da');}R(x-5,y-25,11,5,'#2f7590');R(x-4,y-23,9,19,'#52a3b4');R(x-4,y-23,2,19,'#a8e0da');for(let i=0;i<12;i++)if((i+ph)%3===0)R(x+i%7-3,y-22+i,1,3,'#eef3f2');ell(x,y-2,10,3,'#a8e0da');R(x-3,y-3,6,1,'#ffffff');gsTropicalFlower(x-19,y-4,0);gsTropicalFlower(x+18,y-5,1);return;}
   ell(x,y+2,23,8,'#2f7a3a');ell(x,y,23,8,'#2d2d35');ell(x,y-1,21,7,'#9f9ca2');ell(x,y-1,18,5,'#2f7590');R(x-3,y-19,7,18,'#4a3830');R(x-2,y-19,2,17,'#9f9ca2');ell(x,y-20,12,4,'#2d2d35');ell(x,y-21,10,3,'#9f9ca2');ell(x,y-22,8,2,'#4796a8');for(let i=0;i<15;i++)if((i+ph)%3)R(x+(i%2?9:-9),y-18+i,1,1,'#a8e0da');gsDarkRose(x-17,y,0);gsDarkRose(x+18,y,1);
 }
@@ -1149,6 +1149,7 @@ function zhWall(a,b,y,h){
   }
 }
 function zhGarden(gt,w){
+  if(zhPicOn()){zhPicSides(w);X.drawImage(zhPicImg,OX+ZH_PIC_X,OY+ZH_PIC_Y);return;}   /* Sisi's target picture (10-zhpic.js) */
   const r=rng(282);
   for(let i=0;i<44;i++)R(0,gt-36+i,w,1,mix('#a2dcd9','#43a4ae',i/44)); /*palette:off*/
   for(let i=0;i<Math.floor(w*.63);i++){
@@ -1210,6 +1211,7 @@ function zhGarden(gt,w){
 }
 // Redraw the solid parts over anything behind the wall. The opening stays transparent.
 function zhGateDepth(list){
+  if(zhPicOn())return;
   const front=()=>daTile('moonWall'+W,-OX,352,W,76,()=>{
     zhMoonGate(58,W);
     gsWildRows(0,58,W,false);
@@ -1492,7 +1494,7 @@ function zhGrove(x,y,h){
 }
 function zhFarmBanks(){
   for(const [x,y,h] of [[6,488,49],[230,520,59],[8,579,39],[237,667,42],[4,748,32],[235,802,40],[6,893,46]])zhGrove(x,y,h);
-  zhWillow(35,550);
+  if(!zhPicOn())zhWillow(35,550);
   for(const [x,y] of [[55,560],[183,570],[72,593],[167,611],[182,659],[64,479],[197,482]])zhBank(x,y,9);
   zhStep(120,590,7,3,1);zhStep(118,597,7,3,2);
 }

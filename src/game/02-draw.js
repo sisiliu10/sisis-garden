@@ -405,7 +405,7 @@ function pToad(x,y,st,c){
 }
 // candy on sticks: swirled discs in pink, mint and lemon
 function pLolly(x,y,st,c){
-  if(gsty().ground==='courtyard')return zhPeony(x,y,st,c);
+  if(gsty().ground==='courtyard'){if(zhPicOn()&&y<452)return;return zhPeony(x,y,st,c);}
   if(gsty().id==='gsgoth')return daFlowers(x,y,st,c);
   const stick='#f7f1e6',sd='#ddd2c0';
   const candy=(cx,cy,r,a,b)=>{disc(cx,cy,r,c.fl(a));if(r>=3)disc(cx,cy,r-2,c.fl(b));if(r>=5)disc(cx,cy,r-4,c.fl(a));R(cx-Math.max(1,r-2),cy-Math.max(1,r-2),1,1,'#ffffff');};
@@ -597,7 +597,7 @@ function drawWinterRink(t){
   for(const x of [x0+3,x1-18]){R(x,y1,15,3,shade);R(x,y1,15,1,red);}
 }
 function drawPool(t){
-  if(gsty().id==='gszh'){zhPool(POOL,t);gsJadeJetty();return;}
+  if(gsty().id==='gszh'){if(zhPicOn())return;zhPool(POOL,t);gsJadeJetty();return;}
   if(gsty().id==='gsgoth')return daWater(t);
   if(gsty().id==='gswinter'){drawWinterRink(t);return;}
   const {x0,x1,y0,y1}=POOL;
