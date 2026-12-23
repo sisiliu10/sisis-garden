@@ -1235,27 +1235,37 @@ function zhMoonGate(y,w){
 }
 
 function zhWillow(x,y){
-  const r=rng(752);
-  ell(x,y+1,17,4,'rgba(28,66,34,.31)');
-  for(const [a,b,c,d,w] of [[-5,-3,1,-27,7],[1,-27,-9,-48,6],[-9,-48,-15,-66,4],[-4,-35,13,-57,5],[13,-57,20,-68,3],[2,-27,12,-40,3],[-5,-38,-19,-53,3]]){
-    zhBranch(x+a,y+b,x+c,y+d,w,'#543627');zhBranch(x+a+1,y+b,x+c+1,y+d,Math.max(1,w-3),'#98613c'); /*palette:off*/
-    zhBranch(x+a+1,y+b,x+c+1,y+d,1,'#c18a51'); /*palette:off*/
-  }
-  for(const [a,b,l] of [[-16,-65,46],[13,-68,38],[23,-59,28],[-4,-77,48],[-23,-56,46],[6,-62,36]]){
-    const u=x+a,v=y+b;
-    ell(u,v+1,11,8,'#285e36');ell(u-1,v-1,10,7,'#559835');ell(u-3,v-4,7,4,'#9cc844'); /*palette:off*/
-    for(let i=-10;i<=10;i+=2){
-      const h=l-Math.floor(r()*15),bend=i<0?-1:1;
-      for(let j=0;j<h;j++){
-        const f=j/h,dx=u+i+Math.round(bend*(4*Math.sin(f*3.6)+f*1.5)+Math.sin(f*8+i)*1.3),dy=v+j-5+Math.round(i*i*.055);
-        const light=(i+10)%6===0;
-        R(dx,dy,2,2,light?'#528631':'#2e7135'); /*palette:off*/
-        R(dx-1,dy,1,2,light?'#b6d84b':'#6aa934'); /*palette:off*/
-        if(j%4===0)R(dx-2,dy+1,2,2,light?'#c5e661':'#8fc83d'); /*palette:off*/
-      }
+  /* weeping willow (Sisi 23 Dec 2026, after her Midjourney picture): a rounded crown, long separate curtains that hang
+     almost to the ground and sway out a little, gaps where the forked trunk shows; Garden 72 greens, dark green outline */
+  const r=rng(752),cx=x+2,cy=y-58,O='#1f5a2e';
+  ell(x,y+1,26,4,'rgba(28,66,34,.31)');
+  const curtain=(u0,top,bot,w,front,k)=>{
+    const F=front?'#4f9e43':'#2f7a3a',L=front?'#84bc52':'#4f9e43';
+    for(let v=top;v<=bot;v++){
+      const f=(v-top)/Math.max(1,bot-top),tip=bot-v;
+      const ww=tip<2?Math.max(1,w-3):tip<4?w-1:w-((v>>2)&1&&w>3?1:0);
+      const u=u0+Math.round(k*f*1.6+Math.sin(f*3+k)*1.2)+((w-ww)>>1);
+      R(u-1,v,ww+2,1,O);R(u,v,ww,1,F);
+      if(ww>2){const m=(v+k*3)%4;if(m===0){R(u,v,1,1,L);R(u+ww-1,v,1,1,L);}else if(m===1)R(u+(ww>>1),v,1,1,L);}
     }
+  };
+  /* back curtains, darker */
+  for(let k=-6;k<=6;k++){if(Math.abs(k)<=1)continue;
+    curtain(cx+k*5-2,cy+2,y-8-Math.floor(r()*8),4,false,k);}
+  /* trunk with a flared foot, forking into the crown */
+  for(let v=0;v<40;v++){const w=v<3?10-v*2:4,u=x-(w>>1)-(v>20?Math.round((v-20)/10):0);
+    R(u-1,y-v,w+2,1,'#4a3830');R(u,y-v,w,1,'#a06c48');R(u,y-v,1,1,'#cf9670');R(u+w-1,y-v,1,1,'#6b4430');}
+  for(const [a,b,c,d] of [[-1,-26,-13,-44],[1,-30,15,-46]]){
+    zhBranch(x+a,y+b,x+c,y+d,4,'#4a3830');zhBranch(x+a,y+b,x+c,y+d,2,'#a06c48');}
+  /* front curtains rise to a rounded crown; the middle ones are short so the trunk shows */
+  const dome=k=>Math.round(Math.sqrt(Math.max(0,1-(k/7.2)**2))*20);
+  for(const k of [-6,6,-5,5,-4,4,-3,3,-2,2,-1,1,0]){
+    const a=Math.abs(k),top=cy+6-dome(k),bot=a===0?y-46:a===1?y-40-Math.floor(r()*4):a===2?y-22-Math.floor(r()*6):y-4-Math.floor(r()*9);
+    curtain(cx+k*5,top,bot,5,true,k);
+    const u=cx+k*5+2;ell(u,top,3,2,O);ell(u,top+1,2,1,'#4f9e43');
+    if(k<=0){R(u-1,top,2,1,'#84bc52');if(k<-1)R(u-2,top+2,1,3,'#8fd17c');}
   }
-  zhRock(x-9,y+2,8);zhRock(x+9,y+3,7);
+  zhRock(x-13,y+2,6);zhRock(x+12,y+3,5);
 }
 function zhPavilion(x,y){
   const rail='#8b281e',gold='#ffd456'; /*palette:off*/
