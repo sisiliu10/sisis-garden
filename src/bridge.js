@@ -3,7 +3,7 @@
 (()=>{
   const CFG = window.GARDEN_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const GATE_HI = ['Enter your email.', 'I\u2019ll send you a code.'];   // every login message: short phrases, one per line (Sisi, 13 Dec 2026)
+  let GATE_HI = ['Enter your email.', 'I\u2019ll send you a code.'];   // every login message: short phrases, one per line (Sisi, 13 Dec 2026)
   const gate = $('gate'), gMsg = $('gMsg'), gForm = $('gForm'), gEmail = $('gEmail'), gBtn = $('gBtn');
   let counted = false; const sbRef = () => window.__gardenSb;
   // the portal build (CrazyGames): no login, no home-screen app, no update check; the portal ships new versions itself
@@ -1432,7 +1432,7 @@
   const dropTicket = () => { try { localStorage.removeItem(HKEY); } catch (e) {} };
   if (!SOLO) fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.ok ? r.json() : null).then(s => {
     const ex = (s && s.external) || {};
-    if (IOS_APP) return;
+    if (IOS_APP) { if (ex.apple && appleNative()) appleFirst(); return; }
     $('gGoogle').hidden = !ex.google; $('gApple').hidden = !ex.apple; altOn = !!(ex.google || ex.apple);
     if (altOn && !gForm.hidden) $('gAlt').hidden = false;
   }).catch(() => {});
@@ -1450,8 +1450,27 @@
     if (!window.open(data.url, '_blank')) location.href = data.url;
     watchTicket();
   }
+  /* In the iOS app Sign in with Apple is native (the app's AppleLogin plugin): Face ID, then Apple's token goes to Supabase.
+     The app shows it first, the email code stays below as the other way in. */
+  const appleNative = () => { try { return !!(IOS_APP && window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('AppleLogin')); } catch (e) { return false; } };
+  function appleFirst() {
+    const ga = $('gAlt'), gb = $('gApple'), card = gate.querySelector('.gcard'); if (!ga || !gb || !card) return;
+    $('gGoogle').hidden = true; gb.hidden = false; gb.classList.add('gapple'); gb.innerHTML = '<span class="gaLogo">\uf8ff</span> Continue with Apple';
+    ga.insertBefore(gb, ga.firstChild); card.insertBefore(ga, gForm); altOn = true; $('gBtn').classList.remove('dark'); $('gBtn').classList.add('galt');
+    GATE_HI = ['Sign in with Apple', 'or with an email code.']; if (!gForm.hidden) { ga.hidden = false; gSay(...GATE_HI); }
+  }
+  async function appleSignIn() {
+    const a = new Uint8Array(16); crypto.getRandomValues(a); const raw = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))), b => b.toString(16).padStart(2, '0')).join('');
+    let res; try { res = await window.Capacitor.Plugins.AppleLogin.signIn({ nonce: hash }); }
+    catch (e) { if (!/cancel/i.test((e && (e.code || e.message)) || '')) { console.warn('[garden] apple', e); gSay('That didn\u2019t work.', 'Please try again.'); } return; }
+    gSay('Checking…');
+    const { data, error } = await sb.auth.signInWithIdToken({ provider: 'apple', token: res.token, nonce: raw });
+    if (error) { console.warn('[garden] apple token', error); gSay('That didn\u2019t work.', 'Please try again.'); try { window.__uiErr && window.__uiErr(); } catch (e) {} return; }
+    if (data && data.session) { sbUserEmail = data.session.user.email || ''; launch(data.session); }
+  }
   $('gGoogle').addEventListener('click', () => oauth('google'));
-  $('gApple').addEventListener('click', () => oauth('apple'));
+  $('gApple').addEventListener('click', () => appleNative() ? appleSignIn() : oauth('apple'));
   let watching = 0;
   async function pickUp() {
     const h = getTicket(); if (!h || launched) { clearInterval(watching); watching = 0; return; }
