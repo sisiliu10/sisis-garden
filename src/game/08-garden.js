@@ -180,8 +180,10 @@ function blocked(x,y){
   if(scene==='group') return grpBlocked(x,y);
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
+  if(scene==='garden'&&y<162&&x>31&&x<101&&gsty().house==='pavilion'&&!houseKind()&&!(x>55&&x<65))return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
   if(scene==='garden'&&porchBlocked(x,y)) return true;
+  if(scene==='garden'&&y>399&&y<416&&Math.abs(x-120)>9&&gsty().fence==='lattice')return true;
   if(y>403&&y<416&&(x<105||x>135)) return true;   // the hedge, open at the gate
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
@@ -230,6 +232,11 @@ const tapBusy=()=>!!(slide||fling||(scene==='house'&&hroom===4&&typeof wdSw!=='u
 function tapBufTick(){if(!tapBuf||tapBusy())return;const b=tapBuf;tapBuf=null;if(performance.now()-b.at<6000&&b.where===placeKey())gardenDown({clientX:b.x,clientY:b.y,button:0,buffered:true});}
 window.__tapBuf=()=>tapBuf&&{x:tapBuf.x,y:tapBuf.y};
 cvs.addEventListener('pointerdown',beginTravelTouch);
+/* the alpaca answers a tap only where it is in front (20 Dec 2026): it grazes in the plant meadow, and a friend or a plant
+   standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
+function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
+  const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};   /* the tests: the alpaca stands still here */
 function gardenDown(e){
   if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
   if(!lvGestBox.hidden){lvGestHide();return;}   /* the gesture stickers (12-levels.js): a tap beside them closes them */
@@ -253,6 +260,9 @@ function gardenDown(e){
   if(fish){if(fish.ph==='bite'||fish.ph==='fight'||fish.ph==='show'||fish.ph==='reel'||onPondTap(lx,ly)){fishTap();return;}fish=null;}
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
+  if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
+  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
+  if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
   if(whimTap(lx,ly))return;   // hammock, ice cream, telescope, treehouse
@@ -276,8 +286,7 @@ function gardenDown(e){
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),top=plantTop(p);if(Math.abs(lx-px)<12*Math.min(s,1.6)+2&&ly>py-top-14&&ly<py+12){hit=p;break;}}
   if(!hit)for(const b of skills()){const [bx,by]=posOf(b);if(Math.abs(lx-bx)<BED_W/2+2&&ly>by-BED_H/2-12&&ly<by+BED_H/2+6){hit=b;break;}}
   {const pp=peerAt(lx,ly);if(pp&&!moving){av.run=false;openActMenu(pp,e.clientX,e.clientY);return;}}
-  if(!moving&&riding&&Math.abs(lx-av.x)<12&&ly>av.y-36&&ly<av.y+4){dismount();return;}
-  if(!moving&&!riding&&mySeat===null&&alpIdle()&&Math.abs(lx-alp.x)<14&&ly>alp.y-33&&ly<alp.y+4){openAlpCard();return;}
+
   if(!moving&&onSlide(lx,ly)){goSlide();return;}
   if(!moving&&onSeesaw(lx,ly)){goSeesaw(lx);return;}
   if(!moving&&onTramp(lx,ly)){goTramp();return;}
@@ -290,6 +299,14 @@ function gardenDown(e){
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
   {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
+    if(gsty().fence==='lattice'){
+      // A wall tap aims at the doorway. Walk through the arch even on a double tap.
+      if(ty>=399&&ty<416){gGo(120,av.y<408?424:394);return;}
+      if((av.y<416&&ty>=416)||(av.y>399&&ty<399)){
+        if(!blocked(tx,ty)&&!isWater(tx,ty)){gGo(tx,ty);return;}
+        gGo(120,ty>=416?424:394);return;
+      }
+    }
     // double tap on the grass: leap there instead of running
     if(av.run&&!riding&&!av.swim&&!passOf&&!av.hop){
       if(!poolIce()&&tx>POOL.x0+4&&tx<POOL.x1-4&&ty>POOL.y0+4&&ty<POOL.y1-2){startJump(tx,ty,true);return;}
@@ -521,7 +538,7 @@ function buildCreator(){
   optsEl.querySelectorAll('.opt.gen').forEach(n=>n.remove());
   optsEl.querySelector('.wname').hidden=wTab!=='look';
   const add=o=>optsEl.appendChild(o);
-  if(wTab==='look')add(wSwatches('skin','Skin'));
+  if(wTab==='look'){optsEl.insertBefore(wBody(),optsEl.querySelector('.wname'));add(wSwatches('skin','Skin'));}
   if(wTab==='hair'){add(wItems('hair','HAIRSTYLE',v=>headCv({hair:v,acc:'none',hat:'none'}),v=>HAIR_LABEL[v]||v,'wgrid'));add(wSwatches('hairColor','Colour'));}
   if(wTab==='clothes'){const L=me().look;add(wSubTabs());
     if(wSub==='tops'){add(wItems('shirt','',v=>shirtCv(L.top,v),v=>SHIRT_LABEL[v]||cap(v),'wrail'));add(wSwatches('top','Colour'));}
@@ -536,9 +553,24 @@ function buildCreator(){
   requestAnimationFrame(()=>optsEl.querySelectorAll('.wcubby').forEach(c=>{c.querySelectorAll('.wempty').forEach(e=>e.remove());const it=c.querySelectorAll('.witem');if(!it.length)return;
     const cols=Math.max(1,Math.round(c.clientWidth/it[0].offsetWidth)),n=it.length,pad=(cols-n%cols)%cols;for(let i=0;i<pad;i++){const e=document.createElement('div');e.className='wempty';c.appendChild(e);}}));
 }
+/* girl or boy (Sisi, 20 Dec 2026: "man muss am Anfang auswählen"): two stickers on the first tab; a pick sets hair and
+   clothes that fit, everything stays changeable after. A new avatar can't go into the garden before one is picked. */
+const BODY_LABEL={f:'Girl',m:'Boy'};
+function bodyLook(v,L){const o={g:v};
+  if(v==='m'){o.hair='short';o.bottom='pants';if(['crop','star','tank'].includes(L.shirt))o.shirt='tee';if(['clip','headband','bow'].includes(L.acc))o.acc='none';}
+  else{if(L.hair==='short')o.hair='long';if(L.bottom==='pants'||L.bottom==='shorts')o.bottom='skirt';}
+  return o;}
+function wBody(){const o=document.createElement('div');o.className='opt gen wbodyo';o.dataset.tab='look';o.id='wBody';
+  const box=document.createElement('div');box.className='wbody';o.appendChild(box);const L=me().look;
+  ['f','m'].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='witem'+(L.g===v?' on':'');b.setAttribute('aria-label',BODY_LABEL[v]);
+    const P=Object.assign({},L,bodyLook(v,L));b.appendChild(miniCv(18,30,x=>drawAvatar(x,9,27,P,{shadow:false,t:0}),'mini body'));
+    const n=document.createElement('span');n.textContent=BODY_LABEL[v];b.appendChild(n);
+    b.onclick=()=>{const M=me().look;Object.assign(M,bodyLook(v,M));buildCreator();};box.appendChild(b);});
+  return o;}
+let crNew=false;   /* the creator is making a new avatar (not the wardrobe): girl or boy must be picked */
 const GUEST_LOOK={skin:'#fde4d0',hair:'short',hairColor:'#c27a42',top:'#2b3550',bottom:'pants',bottomColor:'#2d2d35',acc:'glasses',hat:'none',feet:'shoes'};
 // first visit: pick a look; later the wardrobe in your own cottage opens the same editor
-function openCreator(ward){document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
+function openCreator(ward){crNew=!ward;document.getElementById('crT').textContent=ward?'Your wardrobe':'Create your avatar';document.getElementById('crL').textContent=ward?'Pick what you wear today.':'Pick a look. Later you can change it in the wardrobe in your cottage.';document.getElementById('done').textContent=ward?'Ready!':'Into the garden →';const m=me(),fresh=!!m&&(!m.name||m.name==='Me'||m.name==='Visitor');if(!isOwner&&fresh&&!m.tailored){m.look=Object.assign({},GUEST_LOOK);['skin','hair','hairColor','top','bottom','bottomColor','acc'].forEach(k=>m.look[k]=pick(OPT[k]));lookApart(m.look);m.tailored=1;}wTab='look';nm.dataset.kept='';buildCreator();nm.dataset.kept='1';if(fresh){nm.value='';nm.placeholder='Your name';if(SOLO&&!ward)soloName().then(n=>{if(n&&!nm.value)nm.value=n;});}creator.classList.add('show');}
 // portal build: the CrazyGames name of a signed-in player (without its #tag), otherwise a garden name; both can be changed
 const SOLO_NAMES=['Fern','Clover','Juniper','Basil','Willow','Hazel','Maple','Sage','Poppy','Moss','Rowan','Ivy','Olive','Pip','Bramble','Daisy'];
 async function soloName(){let u=null;try{u=PLAT&&await PLAT.user();}catch(e){}const n=u&&String(u.username||'').split('.')[0].replace(/[^\w\- ]/g,'').trim().slice(0,14);
@@ -547,7 +579,8 @@ function closeCreator(){
   if(loadFailed){try{Sfx.err();}catch(e){}toast('Could not load your garden. Check your connection and reload the page.',4000);return;}
   const m=me(),typed=(nm.value||'').trim().slice(0,14);
   if(!typed&&(!m.name||m.name==='Me'||m.name==='Visitor')){nm.focus();toast('Give your gardener a name first.',2400);return;}
-  m.name=typed||m.name||'Me';
+  if(crNew&&!m.look.g){wTab='look';buildCreator();const w=document.getElementById('wBody');if(w){w.classList.remove('want');void w.offsetWidth;w.classList.add('want');w.scrollIntoView({block:'nearest'});}try{Sfx.err();}catch(e){}return;}
+  m.name=typed||m.name||'Me';crNew=false;
   const wasCreated=!!(home&&home.created);
   if(home) home.created=true;
   if(home&&!wasCreated&&!home.fr1)home.fr1=1;   // a brand-new gardener: the first round starts (12-first.js)
@@ -567,7 +600,7 @@ addEventListener('resize',()=>hideHomeHint(false));
 // a random top never in (almost) the skin's colour: a peach top on light skin read as no top at all (Vera, 5 Dec 2026)
 function lookApart(l){const rgb=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),d=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);};
   for(let k=0;k<12&&d(l.skin,l.top)<90;k++)l.top=pick(OPT.top);}
-document.getElementById('rnd').onclick=()=>{['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>me().look[k]=pick(OPT[k]));lookApart(me().look);buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
+document.getElementById('rnd').onclick=()=>{const L=me().look;['skin','hair','hairColor','top','bottom','bottomColor','acc','hat','feet'].forEach(k=>L[k]=pick(OPT[k]));lookApart(L);if(L.g==='m'){Object.assign(L,bodyLook('m',L));L.bottom=pick(['pants','shorts']);}else if(L.g==='f')Object.assign(L,bodyLook('f',L));buildCreator();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');};
 document.getElementById('done').onclick=closeCreator;
 const help=document.getElementById('help');
 document.getElementById('bHelp').onclick=()=>{renderNeighbours();help.classList.add('show');};

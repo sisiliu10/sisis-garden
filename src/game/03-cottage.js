@@ -72,7 +72,12 @@ function exitHouse(){
   camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
-function goToDoor(){ if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
+function goToDoor(){
+  if(scene==='garden'&&gsty().house==='pavilion'&&!houseKind()){
+    gGo(HX,167,()=>{av.target={x:HX,y:158,onArrive:()=>{if(riding)dismount();enterHouse();}};});
+    return;
+  }
+  if(scene==='garden') av.target={x:HX,y:167,onArrive:()=>{av.target={x:HX,y:148,onArrive:enterHouse};}}; }
 function housePointer(lx,ly){
   if(hroom===1){kitchenPointer(lx,ly);return;}
   if(hroom===2){arcadePointer(lx,ly);return;}

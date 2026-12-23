@@ -5,6 +5,78 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 23 Dec 2026, Futtertrog fuer Mochi
+- Sisi verstand das Ziehen aus der Kiste nicht (Kiste zu weit unten). Jetzt (Sisi "jo"): Holztrog rechts vom Brunnen (`ALP_BOWL` 176,272); antippen, das guenstigste Gemuese aus der Kiste springt hinein, Mochi laeuft hin und frisst in drei Bissen. Leere Kiste: Trog wackelt. Ziehen aus der Kiste entfernt.
+
+## 23 Dec 2026, Lama im Garten fuettern
+- Sisi "ja" zum Entwurf: auf die Kiste druecken und ziehen holt das guenstigste Gemuese heraus; auf der Wiese losgelassen liegt es im Gras, Mochi trabt hin (30 px/s, durchs Heckentor), frisst in drei Bissen (+2 Food, Herzen) und geht zurueck. Auf der Kiste losgelassen: zurueck. Kurzer Tipp auf die Kiste oeffnet sie wie bisher, Halten verschiebt sie wie bisher.
+
+## 23 Dec 2026, Lama nur noch zum Reiten
+- Sisi: "Lama Funktion wieder so wie damals, man kann nur auf ihm reiten", "ich mag diese additional card nicht". Langes Druecken auf das Lama oeffnet keine Pflege-Leiste (`#companionTools`) mehr; Antippen reitet wie bisher. Code der Leiste bleibt, unbenutzt. Fuettern: Sisi will es "anders als jetzt", offen.
+
+## 23 Dec 2026, 13:13: Erste Runde, der Säe-Tipp verdeckt nichts mehr (tägliche Session)
+- Beim Spielen als neue Spielerin (Handy 390x844, Safari 390x664, Computer): der erste Tipp "Sow a radish here. The first seeds are free." zeigte auf das Beet oben links und lag damit genau über der Kiste und dem Beerenbusch über dem Beet (am Computer über der Kiste). Jetzt zeigt er auf das mittlere Beet der unteren Reihe (`frSowPlot` in `12-first.js`, sonst wie vorher irgendein freies): der Tipp liegt über der leeren oberen Reihe, Kiste, Busch und Weg sind zu sehen. Säen geht auf jedem freien Beet wie bisher.
+- Journey "first round" prüft neu, dass Kiste und Busch nicht unter dem Tipp liegen (auf dem alten Stand auf beiden Geräten rot, jetzt grün). --quick ALL PASS, voller Lauf danach ALL PASS (143 Journeys). Live, Pages grün.
+- Signale: seit 20 Dez gar keine Zahlen (21., 22., 23. Dez bis 13:30: keine neuen Spieler, keine Orte, also niemand im Spiel). Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Geschmacks-Check Farm (Dezember): ruhig, Weg und Beet klar; offen bleiben Sisis Punkte (Äpfel im Schnee, 2x2-Punkte auf dem Rasen, einzelne Pflöcke des nächsten Beets).
+- Annahme: welches Beet der Tipp zeigt, ist Bedienung, nicht Sisis Farm-Look; deshalb ohne Rückfrage.
+
+## 22 Dec 2026, 13:13: Beeren für die Nachbarn (tägliche Session)
+- Board-Punkt von Sisi ("Forest phase 2: berries as a gift for a resident", entschieden): im Wald Pia, Otto oder Leon mit Beeren im Beutel antippen: man geht hin und gibt eine Handvoll (bis 3), einmal am Tag pro Person. Jeder bedankt sich auf seine Art ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a song!"), drei Beeren fliegen rüber. Sie merken es sich wie ein Café-Geschenk (am nächsten Tag "Thanks again for the berries"). Pia sammelt für Marta: der erste Tipp auf Marta im Café danach: "Pia brought me your berries, Ola! They're in my tart." Wer Beeren trägt, wird ab und zu gefragt ("Berries in your bag? Marta needs more!"). Zweiter Tipp am selben Tag = nur Plaudern.
+- Keine neuen Daten auf dem Server: Beutel minus Beeren, Erinnerung auf dem Gerät (wie die Café-Geschenke) plus das übliche npc-Ereignis 'gift'. Läuft auch in der CrazyGames-Version (ohne Ereignis).
+- Bug mitbehoben: ein Tipp auf Pia beim Pflücken pflückte den Busch hinter ihr (der Busch kam zuerst). Jetzt kommen Bewohner im Wald vor Busch und Liane (nach den Elfen).
+- Annahme: keine Münzen als Gegenleistung (sonst wäre es ein Laden); der Lohn ist der Moment und die Erinnerung. Als Frage an Sisi.
+- Signale: 21 Dez gar keine Zahlen (keine neuen Spieler, auch keine Orte, also niemand im Spiel, auch kein Test-Spielen); 22 Dez bis 13:15 nichts. 20 Dez: ein neuer Handyspieler (open, name, move, plant, coin), Orte Garten 12. Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Tests: voller Lauf auf main vor der Änderung ALL PASS (seesaw two und garden level erst im zweiten Versuch). Neue Journey "berry gift" (D/P), `shots.py`-Ansicht `forest-berry`. --quick ALL PASS, danach voller Lauf ALL PASS (143 Journeys). Live seit 13:36, Pages grün.
+
+## 21 Dec 2026, 13:13: Jagdbeute geht ans Feuer der Neandertaler (tägliche Session)
+- Lücke im Kreislauf: seit "Grill nur Fisch" (15 Dez) hatte das Fleisch aus der Jagd keinen Nutzen mehr (LOG 15 Dez: "Offen").
+- Neu (`10-cave.js`): mit Wildschweinschinken oder Hasenkeule im Beutel Arn, Bela oder Kiko antippen: man läuft hin, sie nehmen ein Stück ans Feuer und zahlen, was der Grill früher zahlte (12 / 8 Münzen, `WD_MEAT`). 90 s dreht sich ein Spieß über ihrem Feuer (Gabelstöcke, Stange, Fleisch mit rollender Naht; nur auf diesem Gerät). Wer Fleisch trägt, hört ab und zu "Meat? Fire good!". Schlafend nehmen sie nichts. Keine neuen Daten: Beutel minus eins, Geldbeutel plus. Münzen wie bei den Elfen ohne "+12"-Pop (der lag über ihrer Sprechblase).
+- Annahme: Fleisch am Steinzeitfeuer passt (anders als Schinken am Gartengrill); als Frage an Sisi.
+- Signale: heute kein neuer Spieler; 20 Dez Orte: Garten 12, sonst je 1. Keine Stimmen. Sentry: keine Fehler.
+- Erste Runde im Dezember auf Handy und Computer gespielt: läuft durch. Gefunden: Tipp verdeckt auf dem Handy das Beetschild (Backlog).
+- Tests: Journey "cave" erweitert (hingehen, 12 Münzen, Spieß, Keule bleibt, schlafend nichts). --quick ALL PASS. Voller Lauf 140 von 141: nur "D garden level" ("it says which seed is new") zweimal rot unter Last, allein grün (schon früher wacklig); Wartezeit für die Zeile 3 s -> 6 s.
+
+## 20 Dec 2026, 13:13: Pflanzen und Freunde neben dem Alpaka wieder antippbar (tägliche Session)
+- **Bug (seit heute 10:04 live):** Seit "direktes Reiten ohne Tierkarte" prüft `gardenDown` das Alpaka als Erstes. Es grast mitten in der Pflanzenwiese (Zuhause 176,244, `FL_ZONE` 30-210 x 184-336): ein Tipp auf eine gesäte Pflanze oder einen Freund neben ihm setzte einen aufs Alpaka (Besucher: streicheln), statt zu gießen, auszureißen oder die Freundeskarte zu öffnen. Der Kern-Test "visitor read-only" war deshalb rot (auch auf main).
+- Fix: wer vorne steht, bekommt den Tipp. `alpBehindTap` (08-garden.js): steht ein Freund oder eine Pflanze tiefer im Bild als die Hufe des Alpakas, geht der Tipp an sie; sonst reitet man wie von Sisi gewollt. Gilt an beiden Türen (`gardenDown` und das Halten in `beginTravelTouch`). Sisis Reiten und Halten bleiben unverändert.
+- Test: "visitor read-only" stellt das Alpaka direkt hinter den Setzling (`__alpAt`, neuer Test-Hook) und tippt den Setzling. `shots.py` und `probe.py` wählen jetzt "Girl" (sonst zeigte jedes Bild nur die Avatar-Karte).
+- Signale: **erster neuer Spieler seit 20 Tagen** (heute, Handy): open, name, move, plant, coin; nicht weiter bis water/cottage/map. Keine Stimmen. Orte 20 Dez bis Mittag: Garten 9, Besuch 1, Küche 1, Home 1, Schreibtisch 1. Sentry: keine Fehler (7 Tage).
+- Kein sichtbarer Unterschied (nur wer den Tipp bekommt), daher kein Vorher/Nachher-Bild.
+- Voller Lauf 139 von 141: nur "alpaca card" rot (Karte gibt es seit Sisis Reiten nicht mehr). Ersetzt durch Journey "alpaca ride" (Tipp reitet, nochmal Tipp steigt ab, Halten zeigt die Pflege-Sticker). Nach Rebase auf Sisis 13:31-Commit: --quick ALL PASS. CLAUDE.md: Alpaka-Regel neu (alte Pflegekarte in HISTORY.md).
+
+## 20 Dec 2026: Gemüse hat feste Verkaufspreise
+- André: "Meine Kürbisse verkaufen immer noch nur für 28" (Samen 30). Grund: jeder weitere Verkauf einer Sorte am selben Tag brachte 12 % weniger, bis 60 %; ab dem 5. Kürbis also unter Samenpreis. Sisi wählte "gar nicht mehr fallen" ("Man sollte Geld verdienen bei Verkauf"): Danach "Feste Preise pls": `vgPrice` gibt nur noch `sell` aus `VEG` zurück (Kürbis immer 42, Samen 30), kein Tagespreis mehr. Journeys "veg", "crate" grün.
+
+## 20 Dec 2026: Am Anfang Girl oder Boy wählen (live)
+- Sisi: "Geh sicher, dass man zwischen männlichen und weiblichen Charakter am Anfang auswählen muss" (ein Freund fragte, wie man ein Typ wird). Im ersten Reiter "Appearance" stehen jetzt zwei Sticker "Girl" und "Boy" (die eigene Figur im Ganzen). Ein neuer Avatar kommt erst nach einer Wahl in den Garten: sonst wackeln die Sticker kurz. Boy setzt kurze Haare und Hose (kein Crop-Top, keine Haarspange), Girl lange Haare und Rock, falls vorher kurz/Hose. Alles bleibt danach frei änderbar; im Kleiderschrank kann man umwählen. "Surprise me" bleibt bei der Wahl. Gespeichert als `look.g` ('f'/'m', '' = noch nicht gewählt).
+- Bestehende Spieler werden nicht gefragt. Tests wählen über `c.body()`. --quick: nur "visitor read-only" rot, auf main genauso rot (nicht von hier).
+- ChatGPTs Änderungen auf main bleiben (nur Kleiderschrank/Avatar angefasst).
+
+## 19 Dec 2026, 20:30: Chinese Courtyard klingt chinesischer
+- Sisi: "noch chinesischere Hintergrundmusik" im Motto-Garten Chinese Courtyard. Neu in `09-sound.js` (`playCourtyard`):
+  nur G-Pentatonik (G A B D E), keine westlichen Akkorde, sondern ein Bordun aus Grundton und Quinte; Guzheng (Zupfen,
+  Tremolo auf langen Tönen, Glissando über die Saiten alle vier Takte), Dizi-Flöte mit Gleittönen und Atem/Membran-Summen,
+  Holzfisch (Muyu), Klangschale, weiche Tanggu. Acht eigene Takte (`CY_TUNE`), beim zweiten Durchgang spielt die Guzheng die
+  Melodie. Gerade (kein Swing), 66 BPM, weniger Plattenknistern, Tiefpass etwas offener.
+- Offline gerendert und geprüft (Pegel wie Café, keine Fehler). Journey "music" und --quick grün.
+
+## 19 Dec 2026, 19:25: "+ Add" ohne To-do und Paths
+- Sisi: "das to do & das paths in dem 2. icon bitte entfernen". To-dos fügt man über die Wäscheleine hinzu, Wege
+  bearbeitet man, indem man einen Weg im Garten hält. Journey "paths" startet jetzt per Halten. --quick grün.
+- Offen bei Sisi: wofür der 2. Knopf logisch steht (Vorschlag: "Design" = Style, Move, Stored; Säen direkt im Garten).
+
+## 19 Dec 2026, 19:15: Gleiche Ecken auf Handy und Computer, Laden-Sticker
+- Sisi ("yes" auf den UX-Vorschlag): Online, Münzen und ein neuer Laden-Sticker (Marktstand, `bShop` in `HUD_ART`,
+  öffnet den Katalog) sitzen jetzt überall unten links nach der Sprechblase; der Stern bleibt oben links, die Karte
+  unten rechts. Bis 1100 px Breite ist der Chat nur die Sprechblase bis zum Antippen (sonst läuft die Leiste in die Reihe).
+- Geprüft ohne Überlappung bei 320, 390, 600, 768, 900, 1024, 1460 (mit Home, Reif-Chip, 5-stelligen Münzen). --quick grün.
+
+## 19 Dec 2026, 17:50: Blaues Banner auf der Login-Seite größer
+- Sisi: "the font in blue is too small". Ursache: `countFit()` maß die Zeilenbox statt des Texts, nichts passte je, die
+  Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
+  nichts abgeschnitten. Journey "sign in" grün.
+
 
 ## 19 Dec 2026: iOS-App bei Apple eingereicht
 - Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API

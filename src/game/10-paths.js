@@ -1,6 +1,6 @@
 /* ================= paths you lay yourself (Sisi, 16 Dec 2026: "Wege im Garten verschieben, löschen und hinzufügen") =================
    The sand paths are cells on a 6 px grid, saved in the coins row as pa (a list of numbers, (column+100)*1000+row), so
-   visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). "+ Add" -> "Paths":
+   visitors see your paths too. With no pa saved the garden shows the paths it always had (PTH_DEFAULT). holding a path (19 Dec 2026: no longer in "+ Add"):
    a bar with Undo and Done. A finger on grass draws path, a finger on path rubs it out (or hold a path in the garden). Paths are only ground: they never block anything, and never go into the pond. */
 const PTH_ROUND=false,PTH_C=6,PTH_MAX=2500,PTH_HOLD=220;
 const pthKey=(c,r)=>(c+100)*1000+r;
@@ -10,14 +10,47 @@ const PTH_DEFAULT=(()=>{const L=[];pthRectCells(113,410,127,DOCK.y0+2,L);pthRect
 function cleanPa(a){if(!Array.isArray(a))return null;const s=new Set();for(const v of a){const n=Math.floor(+v);if(Number.isFinite(n)&&n>=0&&n<1e6&&n%1000<400)s.add(n);if(s.size>=PTH_MAX)break;}return [...s];}
 const pthHere=()=>{const w=hereW();return Array.isArray(w.pa)?w.pa:PTH_DEFAULT;};
 /* draw every cell into the background: sand, a darker lip on the lower and right edges, soft outer corners, a few specks */
+// The default academy walk is background art. Custom paths always take priority.
+function daCourtWalk(){
+  const stone=(x,y,w,h)=>{
+    ell(x,y+1,w,h,'#25232c');ell(x,y,w,h,'#4a3830');
+    ell(x,y-1,w-1,h-1,'#766764');R(x-w+3,y-h+1,2*w-6,1,'#b5aa93');
+  };
+  const x=FOUNT.x,y=FOUNT.y;
+  for(let j=0;j<16;j++){
+    const a=2*Math.PI*j/16;
+    stone(x+Math.round(34*Math.cos(a)),y+Math.round(16*Math.sin(a)),6,3);
+  }
+  for(const [u,v] of [[61,166],[58,177],[67,188],[77,198],[81,209],[84,220],[89,231],[96,240]])
+    stone(u,v,7,3);
+  for(let j=0;j<12;j++){
+    const v=y+26+j*11,u=x+Math.round(9*Math.sin(j*.56));
+    stone(u,v,7,3);
+  }
+  for(const side of [-1,1]){
+    const u=x+side*54;
+    ell(u,y+4,15,4,'#10241a');
+    for(const [dx,dy,r] of [[-8,0,6],[1,-1,8],[9,1,5]]){
+      const a=u+dx*side;
+      ell(a,y+dy,r,5,'#10241a');ell(a,y+dy-3,r,4,'#1f5a2e');
+      ell(a-1,y+dy-5,r-2,2,'#386448');
+    }
+    daRose(u-7,y-4);daRose(u+4,y-2);
+  }
+  daCobbles(112,411,16,DOCK.y0-409);
+  daCobbles(40,686,80,12);daCobbles(111,600,18,93);
+}
 function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)),PC=gsty().path,sand=PC?PC[0]:'#dab78c',lip=PC?PC[1]:'#caa476',spk=PC?PC[2]:'#d9c4a3';
+  if(L===PTH_DEFAULT&&gsty().ground==='courtyard'){
+    zhPave(112,413,16,DOCK.y0-413);
+    zhPave(111,601,18,98);zhPave(40,686,71,13);return;
+  }
+  if(L===PTH_DEFAULT&&gsty().ground==='gothic')return daCourtWalk();
   for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
-    if(L===PTH_DEFAULT&&gsty().ground==='gothic'&&y>=600)continue;
     R(x,y,PTH_C,PTH_C,sand);
     if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
     const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
     {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
-  if(L===PTH_DEFAULT&&gsty().ground==='gothic'){farmTrail(40,686,80,12);farmTrail(111,600,18,102);}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
@@ -87,9 +120,7 @@ function pthHoldDown(e){if(pth||scene!=='garden'||visiting||!myId||!e.isPrimary)
   h.tm=setTimeout(()=>{if(pthHold!==h||Math.hypot(h.lx-h.cx,h.ly-h.cy)>6||scene!=='garden')return;pthHold=null;travelTouch=null;browseY=null;av.target=null;buzzNow('tap');pthStart();},520);}
 cvs.addEventListener('pointermove',e=>{const h=pthHold;if(!h||h.pid!==e.pointerId)return;h.lx=e.clientX;h.ly=e.clientY;if(Math.hypot(h.lx-h.cx,h.ly-h.cy)>6){clearTimeout(h.tm);pthHold=null;}});
 cvs.addEventListener('pointerup',e=>{const h=pthHold;if(h&&h.pid===e.pointerId){clearTimeout(h.tm);pthHold=null;}});
-{const add=document.getElementById('aArr');if(add){const b=document.createElement('button');b.className='btn dark';b.id='aPath';b.textContent='Paths';add.after(b);
-  b.onclick=()=>{document.getElementById('addM').classList.remove('show');pthStart();};
-  new MutationObserver(()=>{b.hidden=visiting||scene!=='garden'||!myId;}).observe(document.getElementById('addM'),{attributes:true,attributeFilter:['class']});}}
+/* no Paths in + Add (Sisi, 19 Dec 2026): hold a path in your garden to lay, lift or move paths */
 window.__paths={start:()=>pthStart(),stop:()=>pthStop(),on:()=>!!pth,tool:k=>{if(pth){pth.tool=k;pthPaint();}},
   undo:()=>pthUndoGo(),brush:(x,y,on)=>{pthNew=true;const ch=pthBrush(x,y,on!==false);if(ch)saveWallet();return ch;},has:(x,y)=>pthHere().includes(pthKey(Math.floor(x/PTH_C),Math.floor(y/PTH_C))),
   n:()=>pthHere().length,saved:()=>Array.isArray(wallet().pa)};

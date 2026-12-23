@@ -60,6 +60,8 @@ function townSay(k,txt,ms){townSays[k]={t:txt,until:performance.now()+(ms||4200)
 function townLine(st,i){const L=st.v[4];return L[((i%L.length)+L.length)%L.length];}
 function townAt(place,lx,ly){for(const st of townIn(place)){const top=st.seat!==undefined?st.y-40:st.y-34;if(lx>=st.x-8&&lx<=st.x+8&&ly>=top&&ly<=st.y+2)return st;}return null;}
 function townTap(place,lx,ly){const st=townAt(place,lx,ly);if(!st)return false;
+  if(place==='forest'&&townBerryTap(st))return true;   // berries in your bag: you bring them a handful
+  if(place==='cafe'&&townPiaTart(st))return true;   // Marta got your berries through Pia
   const mem=townMem(st.R.k),n=(townSays[st.R.k]&&townSays[st.R.k].n||0)+1;
   // the first tap of a visit after you gave them something: they remember it
   if(n===1&&mem.n&&mem.d!==townDayKey()&&!mem.said){mem.said=1;townMemSave();townSay(st.R.k,townThanksAgain(st.R.k,mem));}
@@ -89,11 +91,37 @@ function townGive(st,item){const k=st.R.k,fav=TOWN_FAV[k]===item,L=TOWN_THANKS[k
   townSay(k,L[(m.n-1)%L.length],5000);townSays[k].n=0;try{Sfx.yay();}catch(e){}
   npcEvent(k,'gift',{item:cfName(item),fav});   // remembered on the server too, in your own row
   return fav;}
+/* ---- berries for the neighbours (the board's "Forest phase 2: berries as a gift for a resident", 22 Dec 2026): in the forest,
+   tap Otto, Pia or Leon with berries in your bag: you walk over and hand them a handful (up to 3), once a day each. They thank
+   you in their own way and remember it like a café treat (the next day: "Thanks again for the berries"). Pia picks for Marta's
+   tart, so Marta thanks you in the café too. While you carry berries they now and then ask for some. Nothing new is stored on
+   the server: the bag loses the berries, the memory stays on this device (and the npc event, like every gift). ---- */
+const TOWN_BERRY=3;
+const TOWN_BERRY_TH={pia:'Berries for Marta!\nYou\u2019re the best!',   /* short lines: the bubble hugs the longer one */
+  otto:'Hm. Berries. Thanks.\nDon\u2019t tell the fish.',
+  leon:'Berries for the band!\nYou get a song!',
+  marta:'Berries! These go\nstraight into a tart.'};
+const TOWN_BERRY_ASK={pia:'Berries in your bag?\nMarta needs more!',otto:'Berries, eh?\nI wouldn\u2019t say no.',leon:'Do I smell berries?\nI play for berries.',marta:'Berries?\nI bake for berries.'};
+function townBerryOk(k){try{return townMem(k).bd!==townDayKey()&&wdBag().b>0;}catch(e){return false;}}
+function townBerryGive(st){const k=st.R.k;if(!townBerryOk(k))return false;
+  const b=wdBag(),n=Math.min(TOWN_BERRY,b.b);b.b-=n;wdSave();
+  const m=townMem(k);m.n=(m.n||0)+1;m.i='berries';m.d=m.bd=townDayKey();m.said=0;townMemSave();
+  townSay(k,TOWN_BERRY_TH[k],5600);townSays[k].n=0;try{Sfx.yay();}catch(e){}
+  for(let i=0;i<n;i++)wdParts.push({kind:'berry',x:av.x-2+i*2,y:av.y-14,vx:(st.x-av.x)*1.6+(i-1)*6,vy:-34-i*4,age:0,life:.55+i*.05});   // from your hands to theirs
+  npcEvent(k,'gift',{item:'berries',fav:k==='pia'});return true;}
+function townBerryTap(st){const k=st.R.k;if(!townBerryOk(k))return false;
+  if(Math.hypot(st.x-av.x,st.y-av.y)<30){townBerryGive(st);return true;}
+  wdGo(st.x+(av.x<st.x?-12:12),st.y+2,()=>{const q=townIn('forest').find(s=>s.R.k===k);if(q&&Math.hypot(q.x-av.x,q.y-av.y)<44)townBerryGive(q);},true);return true;}
+// the first tap on Marta in the café after Pia brought her your berries (once per gift)
+function townPiaTart(st){if(st.R.k!=='marta')return false;const p=townMem('pia'),m=townMem('marta');
+  if(!p.bd||m.pb===p.bd||Date.now()-Date.parse(p.bd)>3*864e5)return false;
+  m.pb=p.bd;townMemSave();const nm=townNm();
+  townSay('marta','Pia brought me\nyour berries'+(nm?', '+nm:'')+'!\nThey\u2019re in my tart.',5600);townSays.marta.n=0;try{Sfx.paper(.3);}catch(e){}return true;}
 function townHeld(k){const h=townHolds[k];if(h&&h.until<performance.now())delete townHolds[k];return townHolds[k]&&townHolds[k].i;}
 window.__townGifts=()=>JSON.parse(JSON.stringify(townMemAll()));
 function townBubbles(items,place){const now=performance.now(),slot=Math.floor(townNow()/45),list=townIn(place);
   list.forEach((st,i)=>{const s=townSays[st.R.k];let t=s&&s.until>now?s.t:null;
-    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=townLine(st,slot);   // now and then, by themselves
+    if(!t&&list.length&&(slot%list.length)===i&&townNow()%45<5)t=place==='forest'&&slot%2&&townBerryOk(st.R.k)?TOWN_BERRY_ASK[st.R.k]:townLine(st,slot);   // now and then, by themselves
     if(t)items.push({id:'res-'+st.R.k,x:st.x,y:townHeadY(st),t,lift:7});});}   // just above their name tag (Sisi, 9 Dec 2026: the bubble was far above a seated resident)
 // where a resident's figure stands for bubbles and names: seated ones are drawn where they sit (at the long table and the booth
 // a pixel lower, on a chair or a stool a little lower still), never higher than standing

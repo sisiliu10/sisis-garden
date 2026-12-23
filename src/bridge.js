@@ -130,13 +130,16 @@
   // app's web view, and with no Google there Apple's rule 4.8 (offer Sign in with Apple too) doesn't apply.
   const IOS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
-  // Each line never wraps; when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
+  // Each line never wraps; it starts at 14px, and when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
   // smaller (whole pixels: the pixel font stays sharp).
   const gLine = (...parts) => { const d = document.createElement('span'); d.className = 'gl'; d.append(...parts); return d; };
   function countFit() {
     const el = $('gCount'); if (!el || el.hidden) return;
-    const fits = () => [...el.querySelectorAll('.gl')].every(l => l.scrollWidth <= el.clientWidth - 16);
-    for (const [ls, fs] of [['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
+    /* measure the text itself, not its line box (the line box is always the card's width, so nothing ever "fit" and the
+       type always ended at 9px: Sisi, 19 Dec 2026, "the font in blue is too small") */
+    const tw = l => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width; };
+    const fits = () => [...el.querySelectorAll('.gl')].every(l => tw(l) <= el.clientWidth - 16);
+    for (const [ls, fs] of [['.5px', 14], ['0px', 14], ['.5px', 13], ['0px', 13], ['.5px', 12], ['0px', 12], ['0px', 11], ['0px', 10], ['0px', 9]]) { el.style.letterSpacing = ls; el.style.fontSize = fs + 'px'; if (fits()) break; }
   }
   // the card's messages (Sisi, 13 Dec 2026): short standalone phrases, each on its own line and never wrapped; when one
   // doesn't fit a narrow card the type gets a whole pixel smaller (the pixel font stays sharp), never cut off

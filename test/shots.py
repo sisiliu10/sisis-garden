@@ -43,6 +43,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('forest-berry', ["window.__townAt(10.2)", "__forestBerries(5)", "(()=>{const p=townIn('forest').find(s=>s.R.k==='pia');__caveVisit(p.x+14,p.y+2);})()", "setTimeout(()=>townBerryGive(townIn('forest').find(s=>s.R.k==='pia')),3200)"], 3.38),   # a handful of berries for Pia (22 Dec 2026)
     ('alp-card', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:4,c:3})", "__alpCrate({carrot:2})", "openAlpCard()"], 1.0),   # the alpaca's care card
     ('alp-nap', ["goHome()", "window.__area('meadow')", "__alpSet({f:5,j:6,r:2,c:6})", "alpAct('Nap')", "openAlpCard()"], 1.0),   # napping: sleepy face, Nap waits
     ('alp-garden', ["goHome()", "window.__area('meadow')", "__alpSpot()", "__alpSet({f:1,j:5,r:5,c:5,z:0})"], 1.5),   # the little bubble over its head when it is hungry
@@ -111,7 +112,7 @@ async def shoot(b, vp, touch, name, steps, wait):
     await pg.add_init_script(f"window.__session={{user:{{id:'uid-shot',email:'s@x'}}}};window.__store={json.dumps(FIX)};localStorage.setItem('garden-hour','14');"+(f"localStorage.setItem('garden-season','{SEASON}');" if SEASON else ''))
     await pg.goto('file://' + TMP + '/index.html'); await asyncio.sleep(2.5)
     try:
-        await pg.fill('#nm', 'Shot', timeout=4000); await pg.click('#done'); await asyncio.sleep(1.2)
+        await pg.fill('#nm', 'Shot', timeout=4000); await pg.click('#wBody button[aria-label="Girl"]', timeout=2000); await pg.click('#done'); await asyncio.sleep(1.2)
     except Exception as e: errs.append('login: ' + str(e)[:80])
     for s in steps:
         try: await pg.evaluate("(c)=>__t.ev(c)", s)

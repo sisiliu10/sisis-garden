@@ -258,8 +258,10 @@ function drawWinterDeer(x,y,dir,frame,t,tuck){
   else{h(9,-26,2,3,hoof);h(10,-26,1,1,'#ffffff');}
   if(tuck){p(5,-7,7,2,'#d9483b');p(9,-5,2,2,'#ffd23f');}
 }
-function drawAlpaca(x,y,dir,frame,t,tuck){
-  if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck);
+function drawAlpaca(x,y,dir,frame,t,tuck,happy,mounted){
+  if(gsty().id==='gszh')return zhCrane(Math.round(x),Math.round(y),dir,frame,t,tuck,happy,mounted);
+  if(gsty().city)return sfDog(Math.round(x),Math.round(y),dir,frame,t,tuck);
+  if(gsty().id==='gsgoth')return daCat(Math.round(x),Math.round(y),dir,frame,t,tuck,mounted);
   if(gsty().id==='gswinter')return drawWinterDeer(Math.round(x),Math.round(y),dir,frame,t,tuck);
   x=Math.round(x);y=Math.round(y);if(tuck){drawAlpacaLying(x,y,dir);return;}const C='#f4ecdc',Cl='#fffaf0',Cs='#d8ccb2',H='#6b5a46',O='#2a2430';
   if(tuck){y+=5;[-7,3].forEach(lx=>{R(x+lx,y-7,5,2,Cs);R(x+lx+(dir>0?4:0),y-6,1,1,H);});} // lying down, legs folded under the belly
@@ -274,7 +276,7 @@ function drawAlpaca(x,y,dir,frame,t,tuck){
   R(dir>0?hx+2:hx-5,hy-25,4,3,Cl);R(dir>0?hx+5:hx-5,hy-25,1,1,O);
   if(tuck){const cx=hx+(dir>0?1:0);R(cx-2,hy-26,1,1,O);R(cx-1,hy-25,2,1,O);R(cx+1,hy-26,1,1,O);R(dir>0?hx-1:hx+1,hy-23,2,1,'#f4a7b9');}else R(hx+dir,y-26,1,1,O);
   R(dir>0?hx+3:hx-4,hy-23,2,1,'#e9a0a8');
-  const AG=!tuck&&scene==='garden'&&typeof gsty==='function'&&gsty().city;   /* Neon City (Sisi, 18 Dec 2026, "FBI-mäßig cooler"): an agent */
+  const AG=!tuck&&scene==='garden'&&typeof gsty==='function'&&gsty().city;   /* 2084 (Sisi, 18 Dec 2026, "FBI-mäßig cooler"): an agent */
   if(!AG){R(x-4,y-16,8,3,'#e8506c');R(x-4,y-14,8,1,'#f2c94c');R(x-4,y-13,1,2,'#f2c94c');R(x+3,y-13,1,2,'#f2c94c');return;}
   R(x-4,y-16,8,3,'#1d1a22');R(x-4,y-16,8,1,'#2d2d35');R(x-4,y-13,1,2,'#1d1a22');R(x+3,y-13,1,2,'#1d1a22');R(x+dir*2,y-15,1,1,'#f2d16b');   /* black saddle cloth, gold badge */
   R(dir>0?hx-2:hx-3,y-27,6,2,'#1d1a22');R(dir>0?hx+3:hx-4,y-27,2,1,'#1d1a22');R(dir>0?hx+1:hx-1,y-27,1,1,'#a8e0da');   /* dark shades with a mint glint */
@@ -288,11 +290,11 @@ function drawRiderSwim(x,y,dir,look,moving,t,heart,pass){
 }
 function drawRider(x,y,dir,look,moving,t,heart,pass){
   const fr=moving?Math.floor(t*7)%2+1:0,bob=moving&&fr===1?1:0;
-  const front=pass?dir*2:-dir,back=-dir*6,sy=9;
-  drawAlpaca(x,y-bob,dir,fr,t);
+  const front=pass?dir*2:-dir,back=-dir*6,sy=gsty().id==='gszh'?12:gsty().id==='gsgoth'?7:9;
+  drawAlpaca(x,y-bob,dir,fr,t,false,false,true);
   if(pass)drawAvatar(g,x+back,y-sy-bob,pass.look,{sit:true,ride:true,shadow:false,blink:((t+1.3)%4)<.12,t});
   drawAvatar(g,x+front,y-sy-bob,look,{sit:true,ride:true,shadow:false,blink:(t%4)<.12,heart,t});
-  R(Math.round(x+front)-2,Math.round(y)-13-bob,4,2,'#e8506c');
+  R(Math.round(x+front)-2,Math.round(y)-sy-4-bob,4,2,'#e8506c');
 }
 // riding together: tap someone on the alpaca, "Ride along", and you sit behind them; any tap or step gets you off again
 let passOf=null,pendPass=null;
@@ -311,7 +313,18 @@ function updatePillion(){
   if(scene!=='garden'||!d||!d.ride||d.scene!=='garden'||twin||['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].some(k=>keys[k])){hopOff();return;}
   av.x=d.x;av.y=d.y;av.dir=(ghosts[d.id]&&ghosts[d.id].dir)||av.dir;av.moving=d.moving;av.target=null;av.swim=false;
 }
-function goRide(){if(av.swim||av.jump||knock||mySeat!==null||passOf)return;pendRide=true;av.run=false;av.target={x:alp.x,y:alp.y+3};}
+function alpRideReady(){
+  return scene==='garden'&&!visiting&&alpIdle()&&!av.swim&&!av.jump&&!knock&&!slide&&!drive&&!passOf&&mySeat===null&&wsSeat===null&&!tramp&&!fish&&!fling;
+}
+function goRide(){
+  if(!alpRideReady())return false;
+  if(gun)gunPut();
+  av.hop=null;av.run=false;pendPass=null;pendRide=true;
+  alp.moving=false;
+  if(Math.hypot(av.x-alp.x,av.y-alp.y)<11)mount();
+  else gGo(alp.x,alp.y);
+  return true;
+}
 function mount(){pendRide=false;riding=true;alpOnMount();Sfx.sit();av.target=null;av.x=alp.x;av.y=alp.y;av.dir=alp.dir;lastPres='';for(let i=0;i<5;i++)spawn({kind:'spark',x:av.x+(Math.random()*14-7),y:av.y-22-Math.random()*8,vy:-10,life:.5});}
 function dismount(){if(!riding)return;if(av.swim||av.jump)return;riding=false;
   alp.x=alp.hx=alp.tx=av.x;alp.y=alp.hy=alp.ty=av.y;alp.dir=av.dir||1;alp.next=performance.now()+4000;
@@ -328,6 +341,7 @@ function alpLeader(){
 }
 function updateAlpaca(dt){
   updatePillion();
+  if(!alpTools.hidden&&(scene!=='garden'||!alpIdle()||visiting||document.querySelector('.modal.show')))alpTools.hidden=true;
   if(scene!=='garden')return;
   if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
@@ -335,13 +349,13 @@ function updateAlpaca(dt){
   if(!L.me&&!pendRide){const a=L.peer.ap;
     if(a){if(Math.hypot(a[0]-alp.x,a[1]-alp.y)>60){alp.x=a[0];alp.y=a[1];}else{const f=1-Math.exp(-dt*6);alp.x+=(a[0]-alp.x)*f;alp.y+=(a[1]-alp.y)*f;}
       alp.dir=a[2]>0?1:-1;alp.moving=!!a[3];alp.hx=alp.tx=a[0];alp.hy=alp.ty=a[1];return;}}
-  if(pendRide){if(!alpIdle()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-(alp.y+3))<11){mount();return;}else if(!av.target)pendRide=false;}
-  if(alpNapping(alpHere())){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
+  if(pendRide){if(!alpRideReady()){pendRide=false;}else if(Math.hypot(av.x-alp.x,av.y-alp.y)<11){mount();return;}else if(!av.target)pendRide=false;}
+  if(alpNapping(alpHere())&&!alpTreat){alp.moving=false;return;}   /* napping (10-alpaca.js): it lies where it is */
   const now=performance.now();
   if(now>alp.next&&!pendRide){alp.next=now+3500+Math.random()*4500;for(let k=0;k<6;k++){const tx=alp.hx+(Math.random()*36-18),ty=alp.hy+(Math.random()*20-10);
     if(!blocked(tx,ty)&&!blocked(tx-10,ty)&&!blocked(tx+10,ty)&&!farmSignNear(tx,ty)&&!isWater(tx,ty)&&ty>150&&ty<345&&tx>-OX+14&&tx<CW+OX-14){alp.tx=tx;alp.ty=ty;break;}}}
-  const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;
-  if(alp.moving){alp.x+=dx/d*11*dt;alp.y+=dy/d*11*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
+  const dx=alp.tx-alp.x,dy=alp.ty-alp.y,d=Math.hypot(dx,dy);alp.moving=d>1&&!pendRide;alpTreatTick(dt);
+  if(alp.moving){const sp=alpTreat?30:11;alp.x+=dx/d*sp*dt;alp.y+=dy/d*sp*dt;if(Math.abs(dx)>.5)alp.dir=dx>0?1:-1;}
 }
 
 /* ================= slide ================= */
@@ -363,19 +377,24 @@ function updateSlide(dt){
       if(!riding&&!blocked(tx,ty))knock={fx:av.x,fy:av.y,tx,ty,t:0,d:.32,spin:-1};
       for(let i=0;i<5;i++)spawn({kind:'puff',x:av.x+(Math.random()*8-4),y:av.y-1,vy:-5,life:.35});}}
 }
-function drawSlide(t){if(daPlay())return daSwing(t);
+function drawSlide(t){if(gsty().city){sfTanks(t);if(!slide)return;}if(daPlay())return daSwing(t);
   const Q=gsty().play,x=SL.x,y=SL.y,M=Q?Q.post:'#8f9aa3',Ml=Q?Q.postL:'#c3ccd3',Rd=Q?Q.chute:'#e8506c',Rl=Q?Q.chuteL:'#f58aa0',Rk=Q?Q.chuteD:'#b93a55';
-  ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
-  R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
-  drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
-  for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
-  R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
-  if(gsty().id==='gscot')fairySlide(t);
+  if(Q?.song)zhSlide(x,y);
+  else{
+    ell(x+16,y+2,13,3,'rgba(30,58,30,.28)');ell(x-14,y+5,14,2,'rgba(30,58,30,.22)');
+    R(x+10,y-28,1,28,M);R(x+21,y-28,1,30,M);R(x-6,y-9,1,11,M);
+    drawRope(x+29,y-1,x+21,y-30,M);drawRope(x+33,y+1,x+25,y-28,Ml);
+    for(let k=1;k<6;k++){const f=k/6;R(Math.round(x+29-8*f),Math.round(y-1-29*f),5,1,Ml);}
+    R(x+9,y-30,15,2,Q?Q.chuteL:'#d6d0c5');R(x+9,y-28,15,1,Q?Q.chuteD:'#a29a8d');R(x+9,y-38,1,8,M);R(x+23,y-38,1,8,M);R(x+9,y-38,15,1,Ml);
+    if(gsty().id==='gscot')fairySlide(t);
+  }
   const mine=slide,L=me().look;
   if(mine&&mine.ph==='climb')drawAvatar(g,av.x,av.y,L,{back:true,frame:(mine.step||0)%2,shadow:false,t});   // up the ladder, seen from behind
-  for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
-  for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
-  {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
+  if(!Q?.song){
+    for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-3,ry,7,3,Rd);}
+    for(let k=0;k<=44;k++){const [cx,cy]=chute(k/44),rx=Math.round(cx),ry=Math.round(cy);R(rx-1,ry,2,1,Rl);R(rx-4,ry-1,1,3,Rk);R(rx+4,ry-1,1,3,Rk);}
+    {const [ex,ey]=chute(1);R(Math.round(ex)-5,Math.round(ey)+3,9,1,Rk);}
+  }
   if(mine&&mine.ph==='slide')drawAvatar(g,av.x,av.y,L,{sit:true,kick:1,shadow:false,blink:false,t});
 }
 
@@ -443,6 +462,7 @@ window.__ws=()=>wsSeat===null?null:{seat:wsSeat,a:Math.round(wsA*100)/100};
 function drawSeesaw(t){if(daPlay())return daBench(t);
   const Q=gsty().play,x=WS.x,y=WS.y,py=y-WS.h,M=Q?Q.postL:'#8f9aa3',Ml=Q?Q.plankL:'#c3ccd3',Md=Q?Q.post:'#66717a',Y=Q?Q.plank:'#f2c94c',Yd=Q?Q.plankD:'#c9962a',Yl=Q?Q.plankL:'#fff0a8',Rd=Q?Q.seat:'#e8506c',Rk=Q?Q.seatD:'#b93a55';
   ell(x,y+1,WS.L,2,'rgba(30,58,30,.25)');
+  if(Q?.song){ell(x,y,13,3,'#6b4430');ell(x,y-1,12,2,'#dfa868');}
   // the stand: a little metal A-frame on a wooden foot
   R(x-8,y-1,17,2,'#7a4a2c');R(x-8,y-1,17,1,'#a8714a');
   for(let j=0;j<WS.h-1;j++){const w=Math.floor(j/2);R(x-1-w,py+1+j,1,1,M);R(x+1+w,py+1+j,1,1,Md);if(j>1)R(x-w,py+1+j,1+2*w,1,Q?Q.chuteD:'#7d8890');}
@@ -451,6 +471,14 @@ function drawSeesaw(t){if(daPlay())return daBench(t);
   for(let k=-WS.L;k<=WS.L;k++){const [px,qy]=P(k);R(px,qy-3,1,1,Yl);R(px,qy-2,1,2,Y);R(px,qy,1,1,Yd);}
   for(const i of [0,1]){for(let k=WS.seat-4;k<=WS.seat+4;k++){const [px,qy]=P(wsSide(i)*k);R(px,qy-4,1,1,Rd);R(px,qy-3,1,1,Rk);}
     const [ex,ey]=P(wsSide(i)*WS.L);R(ex-(i?0:1),ey-3,2,4,Yd);}
+  if(Q?.song){
+    for(let k=-WS.L;k<=WS.L;k++){
+      const [u,v]=P(k);
+      R(u,v-2,1,3,'#a33821');R(u,v-2,1,1,'#ed7441');R(u,v+1,1,1,'#6d3522'); /*palette:off*/
+      if(Math.abs(Math.abs(k)-WS.seat)<=4){R(u,v-5,1,2,'#bf3321');R(u,v-5,1,1,'#ffb04e');} /*palette:off*/
+    }
+    disc(x,py-2,3,'#75361e');disc(x,py-2,2,'#ffc453'); /*palette:off*/
+  }
   R(x-1,py-3,3,3,M);R(x,py-2,1,1,Ml);   // the bolt
   // the riders sit facing you (Sisi does not like the side profile, 2 Dec 2026); the handles stand beside them
   const r=wsRiders(),blink=(t%4)<.12;

@@ -48,11 +48,12 @@ login: Supabase. Email: Resend.
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
-  row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat stays in the bag; December snow painted into the sprites
+  row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat goes to the Neanderthals' fire; December snow painted into the sprites
   (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
   Neanderthals (`10-cave.js`): Arn, Bela, little Kiko camp in the upper meadow (`CV_FIRE`, `CV_HUT`, `CV_LOGS`), shaggy
   custom sprites (not the avatar base: Sisi), walk stops by the town clock, sleep by the fire, one bubble at a time
-  (`caveTap`); friendly, never mocking. Forest elves (`ELF_*`): out one town hour in three and every dusk, shy, once a day
+  (`caveTap`); friendly, never mocking. Tapped with meat in your bag: you walk over, they take one piece and pay 12/8 coins, a
+  spit turns over their fire 90 s (`caveGive`, `caveSpit`, 21 Dec 2026). Forest elves (`ELF_*`): out one town hour in three and every dusk, shy, once a day
   three coins. Journeys "cave", "elves".
 - Café Puck (named by Sisi 12 Dec 2026; the code keeps cf/ida names, the cake keeps key "mukatz au chocolat"),
   `03-cafe.js` + `03-cafe-art.js` (cf3*) + `03-cafe-yard.js`. The constants at the top of `03-cafe.js` are the truth.
@@ -84,7 +85,9 @@ login: Supabase. Email: Resend.
   paid rounds a day (`garden-serve-<uid>`); berries on top use berries or strawberries from your crate. Journey "serve".
 - Town residents (`10-town.js`): Marta, Otto, Pia, Leon live by routines from the clock (a town day = 4 real hours), the
   same for everyone; they sit in the café (seats count as taken), fish, pick berries, play in the forest, say a line when
-  tapped. Systems first, AI only as their voice; the AI never invents numbers or facts. Residents may name other players.
+  tapped (in the forest before the bush behind them). Tapped in the forest with berries in your bag, they take a handful,
+  once a day each (`townBerryTap`, memory on the device); Marta thanks you in the café after Pia's (`townPiaTart`). Journey
+  "berry gift". Systems first, AI only as their voice; the AI never invents numbers or facts. Residents may name other players.
 - Living NPCs (`10-folk.js`, FOLK): Ida has a day from the town clock (bake, serve, break, walk; night = a note on the
   counter). What an inhabitant knows about a player lives in that player's private row `data/users/<uid>/npc/<who>`
   (v 2: mems, rel); rules in `functions/agents/npc-mem.ts` (journey "npc rules"). Only checked game events
@@ -113,8 +116,8 @@ login: Supabase. Email: Resend.
   costs 60 then 150; plot numbers as before). Crate and berry bush in front of it (3 berries a day). Seeds cost coins, crops grow in real
   time (`VEG`; new kinds also go into `VEG_KINDS` in `bridge.js`). Tapping a ripe plot: you walk over, hop in behind it and pull it out, seen from the front (Sisi: no side
   view; three tugs, it pops, you land on your bottom; `vgPull`, more taps queue, a tap elsewhere lets go; riding/potion/swimming: at once) (sometimes big or
-  golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at today's
-  price (from the date, -12% per one sold today, down to 60%). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
+  golden, a streak gives extra coins, `buzz()` haptics; iPhone: switch tick on finger lift). A tap on a crop in the crate sells ONE (Sisi, 15 Dec 2026), "Sell everything" sells all. Stickers (catalogue, crate, seeds) have no rim, only a faint shadow (Sisi: "kein fetter beiger Rand"). The crate sells at a
+  fixed price per kind (`sell` in `VEG`; Sisi, 20 Dec 2026: "Feste Preise", no day price, no drop per sale). Economy (Sisi, 14 Dec 2026, doc "Münz-Rechnung"): a harvest
   sells for about 1.35x its seed, gold 3%, big 8%, `VG_LV` up to 12400 (level 10 after ~12 days); change it only with Sisi. A growing plot can be fertilized once (`f`). Garden level
   from harvests and orders (`x`, `VG_LV`), each level opens a seed (`lv` in `VEG`). Row `gardens/<uid>/x/veg` (plots,
   crate, `o` orders, `x`), public; visitors only look. Portal: browser only.
@@ -144,10 +147,11 @@ login: Supabase. Email: Resend.
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
-- Alpaca care screen (`10-alpaca.js`, Sisi 14 Dec 2026; 15 Dec "denke an Pou": a whole screen, meadow + Mochi = the garden's own `drawAlpaca` sprite at 8 CSS px per pixel (Sisi: "wie Lama im Garten, kein Stilwechsel"), round need badges, Feed tray from the crate (drag or tap), Nap = night and the bed tray: beds `ALP_BED_LIST`, hay free, others SHOP group 'Alpaca', chosen bed `b` in the row): tapping the alpaca opens it (name, side-view Mochi (Sisi: never front view), tap it to pet, Brush = rub with the finger, Feed = the veg is eaten bite by bite, Food/Fun/Rest/Fluff
-  in 7 steps, shown as smooth round jar badges (Sisi 15 Dec 2026: "nicht sooo pixelig, lieber bessere Bedienung"; a tap starts that care), Feed/Ride/Nap/Brush); needs fall gently, never below 1; Feed eats the cheapest crate veg, riding fills Fun,
-  all green gives one wool a day (VEG 'wool'). Row `gardens/<uid>/x/alp`. Friends pet it once a day (their own row
-  `gardens/<guest>/x/pat-<host>`), the host counts it. A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate.
+- Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
+  (the `alpShowTools` bar is unused); feeding in the garden: a wooden trough in Mochi's meadow (`ALP_BOWL`); tap it, the cheapest crate vegetable pops in, Mochi walks over and eats it in three bites (`alpBowlTap`, `alpTreatTick`; Sisi 23 Dec 2026: pulling from the far crate was unclear); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
+  `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
+  (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
+  A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): cabinet bottom right beside the photo booth, pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
@@ -174,11 +178,12 @@ login: Supabase. Email: Resend.
   `vgSay`/`vgSayAt` keep the line in a hidden tag for the tests, never shown (Sisi: "No text at all").
 - Magic potions (`10-potion.js`): shop group 'Potions', 2 minutes as giant, strongman, runner, rider or with wings;
   `drawAvatar` with `pk`/`pot`, drawn by `potAvatar`; presence letter `pt`; browser only.
-- First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish, harvests it, brings it to Ida
+- First round (`12-first.js`): a new gardener (`home.fr1`) sows a free radish (the tip points at a lower-row plot, `frSowPlot`, so crate and bush stay in view), harvests it, brings it to Ida
   (`frDeliver`: a cappuccino and 10 coins); portal: sells it from the crate. One dark tip at a time (`.frtip`).
 - iOS app (`app/`, Capacitor 9, Sisi 17 Dec 2026, not in the store yet; `docs/APPSTORE.md`): a shell that opens the live
   site, so pushes reach it; `IOS_APP` in `bridge.js` hides Google/Apple sign-in (rule 4.8), haptics via `buzzCap`. Every
   version has Help -> "Delete account" (agents kind 'delete-me', Apple 5.1.1(v)); `privacy.html` lists the third parties.
+- Avatar (`08-garden.js`, Sisi 20 Dec 2026): a new avatar must pick "Girl" or "Boy" (`wBody`, `bodyLook`, `look.g`) before "Into the garden"; the pick sets hair and clothes that fit, all changeable after.
 - Login (`src/bridge.js`): one email field, "Email me a code" (Supabase OTP), Google/Apple when on. No passwords. The code
   step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,
   3 CSS px per pixel), "You've got mail!", "I sent a login code to". The code length is `CODE_LEN` in `bridge.js` (6) and
@@ -238,8 +243,9 @@ login: Supabase. Email: Resend.
   Direction: the loop in "Sisi's Garden: der Kreislauf" (grow and gather, bring to café and residents, relationships).
 - All game text in English (UI, quiz, thought experiments, AI prompts). Commit messages German.
 - HUD: top-right buttons (Friends, Add, Music, Help) are small drawn pixel stickers (`HUD_ART` in `12-polish.js`, `.hst`;
-  tests find them by aria-label); bottom row: Home a little house, chat a speech bubble, online and coins outlined text
-  without boxes; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
+  tests find them by aria-label); bottom row on phone AND computer (Sisi, 19 Dec 2026, same corners everywhere): chat a
+  speech bubble, Home a little house, online and coins outlined text without boxes, the shop a market-stall sticker
+  (`bShop`); level star alone top left, map bottom right; up to 1100 px the chat bar opens only from the bubble; never "Only you" ("1 online"); on phones the chat is only the bubble until tapped (`body.chatOn`), one
   row of buttons, the online chip a round dot and the number, the map at 2 px per map pixel. In the forest the bag sits
   after the coins; Add and the ripe chip are hidden there.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and

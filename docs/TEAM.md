@@ -301,8 +301,10 @@ Names in older entries below are history.
 - The berry sticker on the crate card reads as a strawberry or tomato (Vera, 11 Dec): a cluster of three round berries.
   Impact 1, effort 1, no.
 - Produce on top of the crate has no ink outline (Vera, 11 Dec). Impact 1, effort 1, no.
-- Forest phase 2, next small steps: berries as a gift for Ida or a resident (café: wait until Sisi's café work settles),
-  jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
+- Forest phase 2: berries as a gift for a resident shipped 22 Dec (Pia, Otto, Leon in the forest, once a day; Marta thanks
+  you in the café). Next: jam in the kitchen (side place: only after the core). Impact 2, effort 2, decided.
+- Residents in the café could take a vegetable from your crate the same way (Marta a pumpkin for her cake): the same
+  once-a-day gift, the crop leaves the crate. Impact 2, effort 1, no (after Sisi's answer on today's question).
 - Farm (15 Dec walk): the next bed lot's corner stakes stand alone as 1-px brown posts and read as specks: a string
   between them or nothing (Sisi's farm: show before/after). Impact 1, effort 1, needs Sisi.
 - First round on a phone: the far tip ("Your farm is down the path") covers the hedge gate, and its arrow lands left of the
@@ -387,10 +389,104 @@ Names in older entries below are history.
   under the map scroll is tiny on desktop; bubble-blaster bubbles vanish on the white shop card; the Ideas panel has pink
   corner squares the other panels don't; the in-game garden title (Pixelify) is not on the whole-pixel grid. Impact 1-2,
   effort 1 each, one per session.
+- The alpaca's home (176,244) lies inside the plant meadow (`FL_ZONE`): a plant sown there is hidden under the alpaca
+  whenever it stands at home (its walks already avoid plants). Keep sowing off its home spot. Impact 1, effort 1, no.
 - World map in December (19 Dec): the lake, the garden's pond and the fountain on the map stay open while the garden's
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
+- Flaky: "D/P garden level" ("it says which seed is new") fails on the first try in every full run (19-22 Dec), even with
+  the 6 s wait. Find the cause (the line or the level card's timing). Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (23. Dez, Session 13:13)
+- **Plan (2 lines):** the first thing a new player reads, "Sow a radish here", covered the crate and the berry bush on
+  phones (and the crate on a computer). Smallest: point the tip at a plot in the bed's lower row. Risk: none (any plot sows).
+- **Players' signals:** nothing since 20 Dec: no new players and no place counts on 21, 22 and 23 Dec (by 13:30), so
+  nobody opened the game. No votes, no ideas. Sentry: no errors in 7 days.
+- **Shipped:** in the first round the sow tip now points at the middle plot of the bed's lower row: it sits over the empty
+  top row, and the crate, the berry bush and the path above the bed stay in view on phone and computer. Journey "first
+  round" checks it (red on yesterday's build, green now). `--quick` ALL PASS; full run after the push ALL PASS (143 journeys; date, seesaw two, catalogue, swipe glide only on the second try).
+- **Found while playing (phone, short Safari phone, computer, December):** the first round reads well now; farm taste pass:
+  calm, the bed is the focal point; still open and yours: apples on the farm trees under falling snow, the 2x2 white and
+  yellow specks on the empty farm lawn, the lone corner stakes of the next bed lot. All other places look as yesterday.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload (hunting pays at the camp, berries for the neighbours, map snow, alpaca fix, today's tip).
+- **Question for Sisi (one, still open from yesterday):** the neighbours take your berries for thanks and a memory, no
+  coins. (a) keep it; (b) once a day they give something small back (Otto a fish, Pia a coin, Leon a song in the café);
+  (c) also let café residents take a vegetable from your crate (Marta a pumpkin for her cake). And the farm trees'
+  apples in December: off until spring, yes or no?
+
+### Heute (22. Dez, Session 13:13)
+- **Plan (2 lines):** your decided board item "berries as a gift for a resident": in the forest, tap Pia, Otto or Leon with
+  berries in your bag and they take a handful, once a day each; Pia's go to Marta, who thanks you in the café. Smallest: tap
+  = give, lines and memory only, no coins. Risk: a tap meant as chat gives berries away (once a day at most, 3 berries).
+- **Players' signals:** 21 Dec no numbers at all (no new players and no place counts: nobody played that day); 22 Dec none
+  by 13:15. 20 Dec: one new phone player (open, name, move, plant, coin), garden 12. No votes, no ideas. Sentry: no errors.
+- **Shipped:** berries for the neighbours. In the forest, tap Pia (picking berries 9-13 town time), Otto (fishing) or Leon
+  (guitar) with berries in your bag: you walk over and hand them up to 3; three berries fly across and they thank you
+  ("Berries for Marta! You're the best!", "Hm. Berries. Thanks. Don't tell the fish.", "Berries for the band! You get a
+  song!"). Next day they remember ("Thanks again for the berries"). After Pia got some, Marta in the café: "Pia brought me
+  your berries, Ola! They're in my tart." While you carry berries they ask now and then. Also: tapping a resident in the
+  forest no longer picks the bush behind them. CrazyGames too. Journey "berry gift"; `--quick` ALL PASS; full run after the push ALL PASS (143 journeys;
+  seesaw two and swipe glide only on the second try).
+- **Found while playing (phone + desktop, December):** all places load and look as yesterday. The first round's sow tip
+  covers the crate and berry bush on phones (it is the crate, not a sign; backlog). The farm's round trees still carry red
+  apples under falling snow (your trees, your question from 17 Dec). "garden level" passes only on the second try in every
+  full run (backlog). Taste pass on the forest clearing: calm, rich, the gift bubble hugs its two lines.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload now (hunting pays again at the camp, berries for the neighbours, map snow, alpaca fix).
+- **Question for Sisi (one):** the neighbours now take your berries for thanks and a memory, no coins. (a) keep it like
+  this; (b) once a day they give something small back (Otto a fish for your bucket, Pia a coin from her bike jar, Leon plays
+  you a song in the café that evening); (c) also let café residents take a vegetable from your crate (Marta a pumpkin for her
+  cake). And the apples on the farm trees in December: off until spring, yes or no?
+
+### Heute (21. Dez, Session 13:13)
+- **Plan (2 lines):** the hunt has had no use since the grill went fish-only (15 Dec): the Neanderthals take your boar ham or
+  rabbit leg at their fire and pay what the grill paid; a spit turns over their fire a while. Smallest: tap one with meat in
+  the bag. Risk: your taste on meat (you found ham on the garden grill odd; a stone-age camp fire is where it belongs).
+- **Players' signals:** no new player today (yesterday's one stopped after open, name, move, plant, coin: the old step list
+  can't show whether they sowed). No votes, no ideas. Places 20 Dec (all web, phone): garden 12, visit 1, desk 1, kitchen 1,
+  arcade 1, home 1; 21 Dec none yet at 13:15. Sentry: no errors in 7 days. Live = yesterday's build, Pages deploys green.
+- **Shipped:** in the forest, tap Arn, Bela or Kiko with a boar ham or a rabbit leg in your bag: you walk over, they take one
+  piece to their fire ("Feast!" Arn holds the boar ham up high. 12 coins for you.) and pay 12 for a ham, 8 for a leg (what the
+  grill paid before 15 Dec). For 90 s a spit turns over their fire with the meat on it (forked sticks, its seam rolls round).
+  While you carry meat, their own lines now and then ask for it ("Kiko points at your bag. Meat! Fire! Please!"). Asleep they
+  take nothing. Works in the CrazyGames version too (no account needed). Journey "cave" extended. Tests: `--quick` ALL
+  PASS; full run 140 of 141 (only "D garden level" under load, green alone, known flaky: its wait is now 6 s).
+- **Found while playing (phone + desktop, first round in December):** the first round works end to end (sow, ripe, harvest,
+  "bring it to Ida"). The round farm trees carry red apples while it snows (backlog, your trees). The tip over the empty
+  bed covers the bed's sign on phones. Forest taste pass: rich and calm; the east clearing's zigzag path still starts and ends
+  in the grass (backlog); the "The Forest" banner covers a bubble for its first seconds after entering.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload once your courtyard rounds settle (the hunt pays again, map snow, alpaca fix ride along).
+- **Question for Sisi (one):** the meat now goes to the Neanderthals' fire for coins. (a) keep it like this; (b) they pay
+  with something else instead of coins (a flint or a fur for the cottage); (c) take it out and remove hunting's meat
+  altogether (the spears then only scare animals). And if you have a minute: paste the repo's `play` into Edge Functions,
+  so we finally see whether new players sow.
+
+### Heute (20. Dez, Session 13:13)
+- **Plan (2 lines):** the player taps a sown plant or a friend next to the alpaca and gets the plant/friend again, not a
+  ride. Smallest: whoever stands in front wins, at both tap paths; Sisi's tap-to-ride stays. Risk: none visible.
+- **Players' signals:** **the first new player in 20 days** (today, web, phone): open, name, move, plant, coin; no water,
+  cottage or map (the live step list is old: `plant` fires for everyone, sow/harvest/deliver aren't counted, so we can't
+  see whether they sowed). No votes, no ideas. Places 20 Dec by noon: garden 9, visit 1, kitchen 1, home 1, desk 1 (all
+  phone). Sentry: no errors in 7 days.
+- **Shipped:** a tap on a sown plant or on a friend standing in front of the alpaca goes to them again (water, pull up,
+  the friend card). Since this morning's "tap the alpaca to ride" the alpaca took every tap near it, and it grazes right
+  in the plant meadow, so plants beside it couldn't be watered (the core test "visitor read-only" was red on main).
+- **Tools:** `shots.py` and `probe.py` pick "Girl" now (since the Girl/Boy pick every screenshot showed only the avatar card).
+  `CLAUDE.md`'s alpaca rule now says tap = ride, hold = tools; the old care screen text is in `docs/HISTORY.md`.
+- **Found while playing:** garden, cottage, kitchen, arcade, treehouse, forest, café, terrace, map, wardrobe load without
+  errors; the new Girl/Boy stickers look right on phone and desktop. The kitchen (taste pass): checkerboard floor with an
+  empty lower half and cabinets without ink outline, still as on the backlog.
+- **Tests:** full run 139 of 141: only "alpaca card" red, because your tap-to-ride removed the card; replaced it by the
+  journey "alpaca ride" (tap rides, tap again gets off, hold shows Feed/Play/Nap/Brush/Pet). After rebasing on your
+  13:31 moon-gate commit: `--quick` ALL PASS (25 journeys).
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload once your garden-style rounds settle (the alpaca fix rides along).
+- **Question for Sisi (one):** today one new player came in and we can't see if they sowed anything. (a) You paste the
+  repo's `play` function into Edge Functions once (it counts sow, harvest and deliver instead of the old `plant`); (b) (a)
+  plus three anonymous steps on the sign-in page (card seen, code asked for, signed in), I build them; (c) leave it.
 
 ### Heute (19. Dez, Session 13:13)
 - **Players' signals:** new players' steps: **none** (`days` empty, 19 days). Votes none, ideas none. Places (web, only

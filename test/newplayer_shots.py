@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         try:
             pg.goto(BASE + "?u=" + uid("first"))
             box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Ola")
-            c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
+            c.press(c.btn("Girl")); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1500)
             c.home(); pg.wait_for_timeout(2500)
             pg.screenshot(path=f"{OUT}/{TAG}_{k}.png")
             print(k, pg.evaluate("()=>window.__first&&window.__first()"))

@@ -72,9 +72,14 @@ class Ctx:
         name_box.wait_for(state="visible")
         return name_box
 
+    def body(self, which="Girl"):
+        """a new avatar must be a girl or a boy before it goes into the garden (Sisi, 20 Dec 2026)"""
+        self.press(self.btn(which))
+
     def enter(self, name="Tessa", first_round=False, visit=True):
         box = self.open(name)
         box.fill(name)
+        self.body()
         self.press(self.btn("Into the garden →"))
         # the first round's tips (12-first.js) have their own journey; elsewhere they would only move pixels and cover things
         if not first_round:

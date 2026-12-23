@@ -119,6 +119,12 @@ const HUD_ART={
   chatBtn:P=>{   // a speech bubble with three dots
     P(1,2,14,9,'#b7a6ef');P(2,1,12,1,'#b7a6ef');P(2,11,12,1,'#b7a6ef');P(3,12,3,2,'#b7a6ef');P(3,14,1,1,'#b7a6ef');
     P(2,2,10,1,'#d8ceff');P(4,6,2,2,'#fffdf7');P(7,6,2,2,'#fffdf7');P(10,6,2,2,'#fffdf7');P(13,4,1,6,'#9a82d8');},
+  bShop:P=>{   /* a little market stall: striped awning, two posts, a counter with an apple and a coin (Sisi, 19 Dec 2026: the shop was only behind the coin number) */
+    for(let i=0;i<7;i++)P(1+2*i,1,2,4,i%2?'#fffdf7':'#d9644a');P(1,1,14,1,'#c9503a');
+    for(let i=0;i<7;i++)P(1+2*i,5,2,1,i%2?'#e6d0a8':'#c9503a');
+    P(2,6,12,4,'#f6e7c8');P(3,6,10,1,'#e6d0a8');P(2,6,1,4,'#9a6a3e');P(13,6,1,4,'#9a6a3e');
+    P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
+    P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
   bHelp:P=>{   // a little wooden sign with a question mark
     P(0,1,14,8,'#b07a4a');P(0,1,14,1,'#c9925e');P(2,7,3,1,'#9a6a3e');P(9,3,3,1,'#9a6a3e');P(6,9,2,5,'#7a4f33');P(4,14,6,1,'#6bb35c');
     const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};

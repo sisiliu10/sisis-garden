@@ -130,7 +130,7 @@ function updateRest(dt,t){
   if(scene==='island'){isleUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='thought'){gxUpdate(dt,t);islandSparkTick(dt);return;}
   if(scene==='group'){grpUpdate(dt);islandSparkTick(dt);return;}
-  if(av.x>55&&av.x<65&&av.y<150.5){if(riding)dismount();enterHouse();return;}
+  if(av.x>55&&av.x<65&&av.y<(gsty().house==='pavilion'&&!houseKind()?160:150.5)){if(riding)dismount();enterHouse();return;}
   fishUpdate(dt);coinsUpdate(dt);
   setPrompt(av.x>46&&av.x<74&&av.y<172&&!editing?'Go inside':null,'↑');
   smokeT+=dt;const smk=houseSmokeAt();if(smk&&smokeT>.45){smokeT=0;spawn({kind:'smoke',x:smk[0]+Math.random()*2,y:smk[1],vx:3+Math.random()*3,vy:-6-Math.random()*3,life:2.2});}
@@ -208,7 +208,7 @@ function render(t){
     const tt=document.getElementById('title');tt.classList.toggle('cut',zoomN>0||camR*S>(parseFloat(tt.style.top)||0)+2);   /* zoomed in: the name waits (it would crowd the treehouse, Vera) */}
   g.fillStyle='#7dc46c';g.fillRect(0,0,W,H);   // never draw on top of the last frame: if the background went missing, no trails
   g.drawImage(bg,-camXr,-camR);
-  if(!['fairy','gothic'].includes(gsty().back)){clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
+  if(!['neon','fairy','gothic'].includes(gsty().back)){clouds.forEach(cl=>drawCloud(cl.x,cl.y-camR,cl.s));
   drawRainbow(t,skyState().night);}
   g.save();g.translate(VX,OY-camR);
   if(moving&&moveHover){const ok=canPlace(moving,moveHover.x,moveHover.y),x=Math.round(moveHover.x),y=Math.round(moveHover.y);g.globalAlpha=.5;
@@ -235,12 +235,13 @@ function render(t){
   list.push({y:CLN.by,d:()=>drawBasket()});}
   list.push({y:COMP.y,d:()=>drawCompost(t)});
   if(alpIdle())list.push({y:alp.y,d:()=>alpDrawHere(t)});
+  alpFeedItems(t).forEach(o=>list.push(o));   /* a vegetable pulled from the crate for Mochi (10-alpaca.js) */
   list.push({y:HB,d:()=>drawHome(t)});porchItems(t).forEach(o=>list.push(o));   /* your house and its porch (10-house.js) */
   const myLook=me().look, blink=(t%4)<.12;
-  if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
+  if(av.jump){const J=av.jump,k=Math.min(1,J.t);list.push({y:gsty().fence==='lattice'?av.y:9999,d:()=>riding?drawRider(av.x,av.y-Math.sin(Math.PI*k)*J.h,av.dir||1,myLook,true,t,null,passengerOf(myPeer())):drawAvatar(g,av.x,av.y-Math.sin(Math.PI*k)*J.h,myLook,{frame:1,back:false,blink:false,t,shadow:false})});}
   else if(av.hop){const J=av.hop,k=Math.min(1,J.t),lift=Math.sin(Math.PI*k)*J.h;
     list.push({y:av.y,d:()=>{g.globalAlpha=.22*(1-lift/(J.h+20));ell(av.x,av.y,Math.max(3,7-lift*.12),2,'#1d1a22');g.globalAlpha=1;}});
-    list.push({y:9999,d:()=>drawAvatar(g,av.x,av.y-lift,myLook,{frame:k<.5?2:1,back:av.back,blink:false,t,shadow:false})});}
+    list.push({y:gsty().fence==='lattice'?av.y:9999,d:()=>drawAvatar(g,av.x,av.y-lift,myLook,{frame:k<.5?2:1,back:av.back,blink:false,t,shadow:false})});}
   else if(passOf&&peerById(passOf)){}
   else if(av.swim&&riding) list.push({y:av.y,d:()=>drawRiderSwim(av.x,av.y,av.dir||1,myLook,av.moving,t,myHeartUntil>performance.now()?'#e8506c':null,passengerOf(myPeer()))});
   else if(av.swim) list.push({y:av.y,d:()=>drawSwimmer(av.x,av.y,myLook,{t,moving:av.moving,back:av.back,blink})});
@@ -267,6 +268,7 @@ function render(t){
    livePeers().forEach(p=>{const gh=ghosts[p.id];if(gh&&gh.wetUntil>nowp&&p.scene==='garden'&&!p.swim){drip(p.x,p.y);if(!p.sg&&!p.sl&&!p.ws)wetFx(p.x,p.y,gh.wetUntil);}});}
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
+  if(gsty().fence==='lattice')zhGateDepth(list);
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // tall grass rooted in front of her feet covers her (10-lawn.js)
   if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);

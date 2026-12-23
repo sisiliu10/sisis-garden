@@ -114,6 +114,7 @@ function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#16214a',nb*.137
     for(let dx=-7;dx<=7;dx++){let heat=0;
       T.forEach(q=>{if(r>=q.h)return;const hw=q.w*Math.pow(1-r/q.h,.55)+.3,d=Math.abs(dx-q.dx-wob)/hw;if(d<1)heat=Math.max(heat,(1-d)*.7+(1-r/q.h)*.45);});
       if(!heat)continue;R(x+dx,py,1,1,heat>.95?'#fff6c8':heat>.72?'#ffd23f':heat>.45?'#f2a03a':'#d9483b');}}
+  if(caveRoast&&caveRoast.until>performance.now())caveSpit(x,y,t,caveRoast.k,sh);
   stones.filter(s=>s[1]>0).forEach(stone);
   // sparks drifting up and fading, smoke above
   // sparks: at most two, born 2 px, shrinking from yellow to orange to red inside the light (Vera)
@@ -122,6 +123,14 @@ function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#16214a',nb*.137
   // smoke: three puffs that grow as they rise, pale grey then grey-lilac, at least 3x3
   for(let i=0;i<3;i++){const u=((t*.3+i/3)%1),sx=Math.round(x+u*6+(i%2?1:-1)+(Math.floor(u*6)%2)),sy=Math.round(y-24-u*26);   // each puff drifts a pixel sideways in turn (Vera)
     if(u>.05&&u<.9){const [w,h]=u<.35?[3,3]:u<.65?[4,4]:[5,4],x0=sx-(w>>1),y0=sy-(h>>1);R(x0,y0,w,h,u<.35?'#cfd6da':'#9f9ca2');R(x0,y0+h-1,w,1,'#9f9ca2');R(x0+w-1,y0,1,h,'#9f9ca2');if(w>3){R(x0,y0,1,1,'#9f9ca2');}}}}   // solid puffs 3x3, 4x4, 5x4, their lower-right edge grey-lilac
+// the spit: two forked sticks either side of the fire, a pole across, the meat on it turning (its darker seam rolls round)
+const CV_SPIT={boar:['...kkkkk...','..kLLMMMk..','.kLLMMMMDkk','.kLMMMMMDWk','.kMMMMMMDkk','..kMMMMDk..','...kkkkk...'],
+  rabbit:['.kkkk...','kLMMMkkk','kMMMDkWk','.kkkkkkk']};
+function caveSpit(x,y,t,k,sh){const K='#2a2430',A=CV_SPIT[k]||CV_SPIT.boar,w=A[0].length,h=A.length,py=y-13,roll=Math.floor(t*2.5)%3;
+  [-13,12].forEach(dx=>{R(x+dx-1,py-1,3,y-py+1,K);R(x+dx,py,1,y-py,sh('#8a5a36'));R(x+dx-2,py-3,2,3,K);R(x+dx+1,py-3,2,3,K);R(x+dx-1,py-2,1,1,sh('#8a5a36'));R(x+dx+1,py-2,1,1,sh('#8a5a36'));});   // forked sticks
+  R(x-15,py-1,30,3,K);R(x-14,py,28,1,sh('#6b4430'));R(x-12,py,3,1,sh('#8a5a36'));R(x+8,py,3,1,sh('#8a5a36'));   // the pole
+  const P={k:K,L:sh('#dfa868'),M:sh('#a8582a'),D:sh('#7a3a18'),W:sh('#fff6e0')},x0=x-(w>>1),y0=py-(h>>1);
+  A.forEach((r,j)=>{for(let i=0;i<w;i++){let c=r[i];if(c==='.')continue;if(c==='M'&&j===1+roll+(k==='rabbit'?0:1)&&i%3!==roll)c='D';R(x0+i,y0+j,1,1,P[c]);}});}
 function caveHutDraw(nb){const {x,y}=CV_HUT,sh=c=>nb?mix(c,'#16214a',nb*.1375):c,K='#2a2430';
   // a lean-to: two crossed poles in front, a ridge pole back to the ground, a light hide stretched over it, open towards the fire
   R(x-16,y,32,2,'#5f9a50');
@@ -139,17 +148,35 @@ function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<11||(x>
 // speaking: tap one, or now and then one says something by itself
 let caveSays={};
 function caveFigAt(lx,ly){return caveAll().filter(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?18:28)&&ly<=st.y+3).sort((a,b)=>b.y-a.y)[0];}   /* the one in front wins (19 Dec 2026: a tap on Kiko went to Arn standing behind her) */
+/* the hunt's catch goes to the camp (21 Dec 2026: since the grill takes only fish the meat had no use). Tap one of them with a
+   boar ham or a rabbit leg in your bag: you walk over, they take one piece to their fire and give you what the grill paid. A spit
+   turns over the fire for a while, on this device only. Nothing new is stored: the bag loses the piece, the wallet gains the coins. */
+const CV_GIVE={arn:(n,c)=>'"Feast!" Arn holds the '+n+' up high. '+c+' coins for you.',
+  bela:(n,c)=>'Bela puts the '+n+' by the fire. '+c+' coins for you.',
+  kiko:(n,c)=>'Kiko claps and runs the '+n+' to the fire. '+c+' coins!'};
+const CV_ASK={arn:'"Meat? Fire good!" Arn pats the log beside him.',bela:'Bela sniffs the air. "You hunt? Bring. We cook."',kiko:'Kiko points at your bag. "Meat! Fire! Please!"'};
+let caveRoast=null;   // {k, until}: the spit over the fire after a gift
+function caveMeat(){try{const m=wdBag().m;return m.boar>0?'boar':m.rabbit>0?'rabbit':'';}catch(e){return '';}}
+function caveGive(F){const k=caveMeat();if(!k)return false;const b=wdBag();b.m[k]--;wdSave();
+  const c=WD_MEAT[k].coin,now=performance.now();const w=wallet();w.n+=c;saveWallet();try{Sfx.coin(true);coinBtn.classList.remove('bump');void coinBtn.offsetWidth;coinBtn.classList.add('bump');}catch(e){}   /* like the elves: no '+12' pop over their bubble */
+  caveSays[F.k]={t:CV_GIVE[F.k](WD_MEAT[k].n.toLowerCase(),c),until:now+6000,n:((caveSays[F.k]&&caveSays[F.k].n)||0)+1,at:now};
+  caveRoast={k,until:now+90000};return true;}
 function caveTap(lx,ly){const st=caveFigAt(lx,ly);if(!st)return false;const F=st.F,n=((caveSays[F.k]&&caveSays[F.k].n)||0)+1;
+  if(st.act!=='sleep'&&caveMeat()){   // you bring them meat: walk up first, unless you stand right there
+    if(Math.hypot(st.x-av.x,st.y-av.y)<34){caveGive(F);return true;}
+    wdGo(st.x+(av.x<st.x?-14:14),st.y+3,()=>{const q=caveAt(F);if(q.act!=='sleep')caveGive(F);},true);return true;}
   const txt=st.act==='sleep'?F.n+' is asleep. The fire crackles.':F.lines[(n+Math.floor(townNow()/97))%F.lines.length];
   caveSays[F.k]={t:txt,until:performance.now()+4600,n,at:performance.now()};try{Sfx.paper(.3);}catch(e){}return true;}
 function caveBubbles(items){const now=performance.now(),slot=Math.floor(townNow()/50),all=caveAll();   // one bubble at a time: the one you tapped last, else now and then one by itself
   let best=null;all.forEach(st=>{const s=caveSays[st.F.k];if(s&&s.until>now&&(!best||s.at>best.s.at))best={st,s};});
-  let st=best&&best.st,t=best&&best.s.t;if(!st){const q=all[slot%3];if(q.act!=='sleep'&&townNow()%50<4){st=q;t=q.F.lines[slot%q.F.lines.length];}}
+  let st=best&&best.st,t=best&&best.s.t;if(!st){const q=all[slot%3];if(q.act!=='sleep'&&townNow()%50<4){st=q;t=caveMeat()&&slot%2?CV_ASK[q.F.k]:q.F.lines[slot%q.F.lines.length];}}
   if(st&&t)items.push({id:'cave-'+st.F.k,x:st.x,y:st.y-(st.F.kid?-10:0),t,lift:7});}
 function caveTags(){const now=performance.now();return caveAll().filter(st=>caveSays[st.F.k]&&caveSays[st.F.k].until>now)   // only whoever is speaking (Vera: tags hid the others)
   .map(st=>({id:'cave-'+st.F.k,name:st.F.n,x:st.x,y:st.y-(st.F.kid?-10:0)}));}
 window.__cave=()=>caveAll().map(st=>({k:st.F.k,x:st.x,y:st.y,act:st.act||'walk',walk:!!st.walk}));
 window.__caveSpot=k=>{const st=caveAll().find(s=>s.F.k===k);return st?[(RX+st.x)*S,(RY+st.y-14)*S]:null;};
+window.__caveMeat=(boar,rabbit)=>{const b=wdBag();b.m.boar=boar|0;b.m.rabbit=rabbit|0;wdSave();return b.m;};   // tests fill the bag
+window.__caveRoast=()=>!!(caveRoast&&caveRoast.until>performance.now())&&caveRoast.k;
 window.__caveSaid=k=>caveSays[k]&&caveSays[k].until>performance.now()?caveSays[k].t:null;
 window.__caveOpen=()=>{const bad=[];CV_FAM.forEach(F=>F.way.concat([F.sleep]).forEach(([x,y])=>{if(forestBlocked(x,y))bad.push([F.k,x,y]);}));return bad;};
 window.__caveVisit=(x,y)=>{if(!(scene==="house"&&hroom===4))enterForest();av.x=x||392;av.y=y||200;av.target=null;wdCam=null;};   // tests and screenshots: stand by the camp
