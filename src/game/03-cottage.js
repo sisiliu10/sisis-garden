@@ -68,11 +68,12 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 }
 function exitHouse(){
   scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
-  av.x=farmDoor?186:HX; av.y=farmDoor?689:HB+8; farmDoor=false; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
+  av.x=farmDoor?186:HX; av.y=farmDoor?689:HB+8; farmDoor=false; if(zhPicOn()&&!houseKind()){av.x=122;av.y=208;} av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
 function goToDoor(){
+  if(scene==='garden'&&zhPicOn()&&!houseKind()){zhPicDoor();return;}
   if(scene==='garden'&&gsty().house==='pavilion'&&!houseKind()){
     gGo(HX,167,()=>{av.target={x:HX,y:158,onArrive:()=>{if(riding)dismount();enterHouse();}};});
     return;

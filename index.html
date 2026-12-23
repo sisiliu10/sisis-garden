@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10143],["08-ideas.js",10420],["09-cuelume.js",10509],["09-sound.js",12561],["10-play.js",12889],["10-fish.js",13507],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16051],["10-veg.js",16400],["10-gift.js",17499],["10-hearts.js",17561],["10-letter.js",17627],["10-travel.js",17822],["10-flora.js",17979],["10-lawn.js",18131],["10-alpaca.js",18279],["03-barn.js",18458],["10-folk.js",18672],["10-town.js",18713],["10-serve.js",18851],["10-burger.js",19136],["10-house.js",20632],["10-style.js",20954],["10-zhpic.js",22644],["10-cave.js",22665],["10-arcade.js",22890],["10-crush.js",23111],["10-twofold.js",23315],["10-claw.js",23631],["10-booth.js",23816],["10-coop.js",23963],["10-egg.js",24404],["10-hive.js",24516],["11-sfx.js",24698],["12-compost-chat.js",24987],["12-safety.js",25149],["12-pinboard.js",25243],["12-records.js",25322],["12-polish.js",25366],["12-likes.js",25587],["12-levels.js",25710],["12-juice.js",25834],["12-portal.js",26037],["12-first.js",26126],["13-loop.js",26250]],"gl":3,"b":29525};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2002],["03-arcroom.js",2192],["03-treehouse.js",2596],["03-forest.js",2736],["03-cafe.js",3466],["03-cafe-art.js",4938],["03-cafe-yard.js",5439],["03-focus.js",5726],["04-quiz.js",5996],["04-games.js",6645],["04-party.js",6846],["04-hang.js",6970],["04-slf.js",7080],["04-draw.js",7181],["05-live.js",7384],["06-ui.js",7489],["07-world.js",7758],["07-worldmap.js",8138],["07-thought.js",8369],["07-thought2.js",8888],["07-voyage.js",9237],["07-group.js",9283],["08-garden.js",9458],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13929],["10-shiba.js",13931],["10-coins.js",13990],["10-paths.js",14910],["10-potion.js",15036],["10-car.js",15308],["10-toys.js",15448],["10-zoo.js",15627],["10-whimsy.js",16054],["10-veg.js",16403],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",17982],["10-lawn.js",18134],["10-alpaca.js",18282],["03-barn.js",18461],["10-folk.js",18675],["10-town.js",18716],["10-serve.js",18854],["10-burger.js",19139],["10-house.js",20635],["10-style.js",20957],["10-zhpic.js",22647],["10-cave.js",22698],["10-arcade.js",22923],["10-crush.js",23144],["10-twofold.js",23348],["10-claw.js",23664],["10-booth.js",23849],["10-coop.js",23996],["10-egg.js",24437],["10-hive.js",24549],["11-sfx.js",24731],["12-compost-chat.js",25020],["12-safety.js",25182],["12-pinboard.js",25276],["12-records.js",25355],["12-polish.js",25399],["12-likes.js",25620],["12-levels.js",25743],["12-juice.js",25867],["12-portal.js",26070],["12-first.js",26159],["13-loop.js",26283]],"gl":3,"b":29559};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798067212',
+      release: 'garden@1798067569',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798067212'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798067569'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4064,11 +4064,12 @@ function enterHouse(){hideHomeHint(false);if(visiting)loadVisBooks(); // their c
 }
 function exitHouse(){
   scene='garden'; hroom=0; kSeat=null; worldEl.style.visibility='';
-  av.x=farmDoor?186:HX; av.y=farmDoor?689:HB+8; farmDoor=false; av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
+  av.x=farmDoor?186:HX; av.y=farmDoor?689:HB+8; farmDoor=false; if(zhPicOn()&&!houseKind()){av.x=122;av.y=208;} av.back=false; av.target=null; napT=0; napping=false; deskSit=false;
   camY=camFor(av.y); camR=-1; setPrompt(null);
   cat.x=HX+14; cat.y=HB+12;
 }
 function goToDoor(){
+  if(scene==='garden'&&zhPicOn()&&!houseKind()){zhPicDoor();return;}
   if(scene==='garden'&&gsty().house==='pavilion'&&!houseKind()){
     gGo(HX,167,()=>{av.target={x:HX,y:158,onArrive:()=>{if(riding)dismount();enterHouse();}};});
     return;
@@ -12343,6 +12344,7 @@ function blocked(x,y){
   if(scene==='group') return grpBlocked(x,y);
   {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
+  if(scene==='garden'&&zhPicOn()&&zhPicBlocked(x,y))return true;   /* the Chinese garden's picture (10-zhpic.js) */
   if(scene==='garden'&&y<162&&x>31&&x<101&&gsty().house==='pavilion'&&!houseKind()&&!(x>55&&x<65))return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
   if(scene==='garden'&&porchBlocked(x,y)) return true;
@@ -12443,7 +12445,8 @@ function gardenDown(e){
   if(porchTap(lx,ly))return;   /* the porch bench and today's neighbour (10-house.js) */
   if(gsty().house==='conservatory'&&Math.abs(lx-HX)<59&&ly>HB-78&&ly<HB+2){
     if(Math.hypot(lx-HX,ly-HB+49)<17)daSecret();else goToDoor();return;}
-  if(lx>36&&lx<96&&ly>HB-54&&ly<HB+2){goToDoor();return;}
+  if(zhPicDoorAt(lx,ly)){zhPicDoor();return;}
+  if(lx>36&&lx<96&&ly>HB-54&&ly<HB+2&&!zhPicOn()){goToDoor();return;}
   let hit=null;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),top=plantTop(p);if(Math.abs(lx-px)<12*Math.min(s,1.6)+2&&ly>py-top-14&&ly<py+12){hit=p;break;}}
   if(!hit)for(const b of skills()){const [bx,by]=posOf(b);if(Math.abs(lx-bx)<BED_W/2+2&&ly>by-BED_H/2-12&&ly<by+BED_H/2+6){hit=b;break;}}
@@ -25369,6 +25372,36 @@ function zhPicSides(w){const x0=OX+ZH_PIC_X,x1=x0+343,y=OY+ZH_PIC_Y;
     R(a,y+129,b-a,12,'#2a2430');for(let u=a-(a%4);u<b;u+=4)R(Math.max(a,u),y+131,2,7,'#2d2d35');R(a,y+129,b-a,1,'#2d2d35');
     R(a,y+141,b-a,4,'#cfd6da');R(a,y+141,b-a,1,'#eef3f2');R(a,y+145,b-a,OY+452-(y+145),'#5f9a50');
     for(let u=(a===0?b-20:a+20);a===0?u>a-10:u<b+10;u+=a===0?-46:46)zhGrove(u,y+170+((u*7)&15),40+((u*13)&15));}}
+/* ---- playing in the picture ---- */
+/* what stops you (world px, x0,y0,x1,y1): the back wall and what lies behind it, the pavilion (its steps stay open), the koi pond
+   (the arched bridge stays open), the lotus pond round the pool, the side hall, trunks, hedges, rocks, lanterns */
+const ZH_PIC_STOP=[[-400,0,700,174],[80,0,164,194],[80,194,112,205],[132,194,164,205],[168,184,262,201],
+  [22,197,86,219],[56,219,86,221],[56,233,86,237],[42,236,86,286],[47,286,82,298],
+  [168,204,262,250],[232,275,262,303],[256,190,300,290],
+  [101,290,114,301],[124,284,146,299],[167,284,188,301],[218,318,238,337],[-28,340,-6,369],[41,337,49,347],[4,247,16,259],
+  [83,340,95,351],[202,340,212,352],[-400,384,107,417],[133,384,700,417]];
+function zhPicBlocked(x,y){
+  if(x>POOL.x0&&x<POOL.x1&&y>POOL.y0&&y<POOL.y1)return false;   /* the pool itself: you swim there */
+  for(const s of ZH_PIC_STOP)if(x>=s[0]&&x<s[2]&&y>=s[1]&&y<s[3])return true;
+  return false;}
+/* the fountain's job (wishes, its tap) moves to the koi pond; the pavilion is the door */
+function zhPicTick(){const on=zhPicOn();FOUNT.x=on?64:120;FOUNT.y=on?284:258;}
+function zhPicDoorAt(lx,ly){return zhPicOn()&&!houseKind()&&lx>80&&lx<164&&ly>100&&ly<206;}
+function zhPicDoor(){gGo(122,208,()=>{av.target={x:122,y:201,onArrive:()=>{if(riding)dismount();enterHouse();}};});}
+/* in front and behind: the two cherry trees and the moon-gate wall, cut out of the picture once it has loaded */
+let zhPicOcc=null;
+function zhPicCut(){
+  const c=document.createElement('canvas');c.width=686;c.height=844;const q=c.getContext('2d');q.drawImage(zhPicImg,0,0);
+  const cut=(x0,y0,x1,y1,sy,keep)=>{const px=(x0-ZH_PIC_X)*2,py=(y0-ZH_PIC_Y)*2,w=(x1-x0)*2,h=(y1-y0)*2;
+    const d=q.getImageData(px,py,w,h),a=d.data;
+    for(let i=0;i<w*h;i++){const k=i*4;if(!keep(a[k],a[k+1],a[k+2],x0+(i%w)/2,y0+Math.floor(i/w)/2))a[k+3]=0;}
+    const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').putImageData(d,0,0);return {c:o,x:x0,y:y0,w:x1-x0,h:y1-y0,sy};};
+  const tree=(r,g,b)=>!(g>r+6&&g>=b-4)&&!(b>r+18);   /* blossom, bark and flowers, not grass or water */
+  const top=x=>x>63&&x<172?(x>80&&x<156?369:Math.abs(x-118)<70?373:386):386;
+  zhPicOcc=[cut(68,236,140,302,300,tree),cut(28,296,62,347,346,tree),
+    cut(-54,366,289,416,415.9,(r,g,b,x,y)=>y>=top(x)&&Math.hypot(x-118.5,(y-392)*1.02)>21)];}
+function zhPicDepth(list){if(!zhPicOn())return;if(!zhPicOcc){try{zhPicCut();}catch(e){zhPicOcc=[];}}
+  for(const o of zhPicOcc)list.push({y:o.sy,d:()=>X.drawImage(o.c,o.x,o.y,o.w,o.h)});}
 /* ---------- the Neanderthals in the forest (Sisi, 11 Dec 2026: "Im Wald sollen so Neandertaler rumlaufen").
    A small family camps on the meadow's east side: a fire ringed with stones, a lean-to of poles and hides, logs to sit on.
    Arn (the big one, a club), Bela (a basket, she gathers) and little Kiko. Like the town's residents everything comes from
@@ -29004,7 +29037,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();vbTick();pthTick();gsTick();zhPicTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -29224,6 +29257,7 @@ function render(t){
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
   if(gsty().fence==='lattice')zhGateDepth(list);
+  zhPicDepth(list);
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // tall grass rooted in front of her feet covers her (10-lawn.js)
   if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);
@@ -29520,7 +29554,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798067212"></script>
+<script src="config.js?v=1798067569"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29694,7 +29728,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 00:06';
+  const BUILD = '24.12. 00:12';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30714,7 +30748,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 00:06';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 00:12';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

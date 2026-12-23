@@ -48,7 +48,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
   frameT=t;
   // while a book is being dragged the garden behind the bookshelf stays still, so the drag runs smoothly
-  bigApply();vbTick();pthTick();gsTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
+  bigApply();vbTick();pthTick();gsTick();zhPicTick();update(dt,t);travelTick();   /* the big garden things where you dragged them (10-coins.js) */updateAlpaca(dt);potTick(now);if(!bkDragged){render(t);drawVoyFade();juiceFrame(t);present();}drawBubbles();hovFrame();reelCardFrame();processActs();sendPresence(now);tickLive(now);
   uiTick+=dt;if(waterFx)refreshLabels();if(uiTick>.5){uiTick=0;refreshLabels();paintCoins();edgeTint();markSeen();if(!editing)updateDialog(false);}
   requestAnimationFrame(frame);
 }
@@ -268,6 +268,7 @@ function render(t){
   const sleeping=visiting&&!hostLive();
   if(sleeping) list.push({y:host.y+6,d:()=>drawSleeper(t)});
   if(gsty().fence==='lattice')zhGateDepth(list);
+  zhPicDepth(list);
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // tall grass rooted in front of her feet covers her (10-lawn.js)
   if(!av.swim&&!av.jump&&!av.hop&&!drive&&!slide&&mySeat===null&&wsSeat===null)lawnFront(av.x,av.y);

@@ -19,3 +19,33 @@ function zhPicSides(w){const x0=OX+ZH_PIC_X,x1=x0+343,y=OY+ZH_PIC_Y;
     R(a,y+129,b-a,12,'#2a2430');for(let u=a-(a%4);u<b;u+=4)R(Math.max(a,u),y+131,2,7,'#2d2d35');R(a,y+129,b-a,1,'#2d2d35');
     R(a,y+141,b-a,4,'#cfd6da');R(a,y+141,b-a,1,'#eef3f2');R(a,y+145,b-a,OY+452-(y+145),'#5f9a50');
     for(let u=(a===0?b-20:a+20);a===0?u>a-10:u<b+10;u+=a===0?-46:46)zhGrove(u,y+170+((u*7)&15),40+((u*13)&15));}}
+/* ---- playing in the picture ---- */
+/* what stops you (world px, x0,y0,x1,y1): the back wall and what lies behind it, the pavilion (its steps stay open), the koi pond
+   (the arched bridge stays open), the lotus pond round the pool, the side hall, trunks, hedges, rocks, lanterns */
+const ZH_PIC_STOP=[[-400,0,700,174],[80,0,164,194],[80,194,112,205],[132,194,164,205],[168,184,262,201],
+  [22,197,86,219],[56,219,86,221],[56,233,86,237],[42,236,86,286],[47,286,82,298],
+  [168,204,262,250],[232,275,262,303],[256,190,300,290],
+  [101,290,114,301],[124,284,146,299],[167,284,188,301],[218,318,238,337],[-28,340,-6,369],[41,337,49,347],[4,247,16,259],
+  [83,340,95,351],[202,340,212,352],[-400,384,107,417],[133,384,700,417]];
+function zhPicBlocked(x,y){
+  if(x>POOL.x0&&x<POOL.x1&&y>POOL.y0&&y<POOL.y1)return false;   /* the pool itself: you swim there */
+  for(const s of ZH_PIC_STOP)if(x>=s[0]&&x<s[2]&&y>=s[1]&&y<s[3])return true;
+  return false;}
+/* the fountain's job (wishes, its tap) moves to the koi pond; the pavilion is the door */
+function zhPicTick(){const on=zhPicOn();FOUNT.x=on?64:120;FOUNT.y=on?284:258;}
+function zhPicDoorAt(lx,ly){return zhPicOn()&&!houseKind()&&lx>80&&lx<164&&ly>100&&ly<206;}
+function zhPicDoor(){gGo(122,208,()=>{av.target={x:122,y:201,onArrive:()=>{if(riding)dismount();enterHouse();}};});}
+/* in front and behind: the two cherry trees and the moon-gate wall, cut out of the picture once it has loaded */
+let zhPicOcc=null;
+function zhPicCut(){
+  const c=document.createElement('canvas');c.width=686;c.height=844;const q=c.getContext('2d');q.drawImage(zhPicImg,0,0);
+  const cut=(x0,y0,x1,y1,sy,keep)=>{const px=(x0-ZH_PIC_X)*2,py=(y0-ZH_PIC_Y)*2,w=(x1-x0)*2,h=(y1-y0)*2;
+    const d=q.getImageData(px,py,w,h),a=d.data;
+    for(let i=0;i<w*h;i++){const k=i*4;if(!keep(a[k],a[k+1],a[k+2],x0+(i%w)/2,y0+Math.floor(i/w)/2))a[k+3]=0;}
+    const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').putImageData(d,0,0);return {c:o,x:x0,y:y0,w:x1-x0,h:y1-y0,sy};};
+  const tree=(r,g,b)=>!(g>r+6&&g>=b-4)&&!(b>r+18);   /* blossom, bark and flowers, not grass or water */
+  const top=x=>x>63&&x<172?(x>80&&x<156?369:Math.abs(x-118)<70?373:386):386;
+  zhPicOcc=[cut(68,236,140,302,300,tree),cut(28,296,62,347,346,tree),
+    cut(-54,366,289,416,415.9,(r,g,b,x,y)=>y>=top(x)&&Math.hypot(x-118.5,(y-392)*1.02)>21)];}
+function zhPicDepth(list){if(!zhPicOn())return;if(!zhPicOcc){try{zhPicCut();}catch(e){zhPicOcc=[];}}
+  for(const o of zhPicOcc)list.push({y:o.sy,d:()=>X.drawImage(o.c,o.x,o.y,o.w,o.h)});}
