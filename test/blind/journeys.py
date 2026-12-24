@@ -931,6 +931,13 @@ def tractor_mochi(pw, chk, device):
         chk("the tractor bounces back", T("me")[0] < x0 + 1, f"{x0} {T('me')}")
         chk("Mochi spits and it lands", wait_text_fn(pg, lambda: (gag() or {}).get("ph", 0) >= 2 and gag()["spit"], 3000), str(gag()))
         chk("then it is over and you still sit in the tractor", wait_text_fn(pg, lambda: gag() is None, 8000) and T("on"))
+        # Mochi is solid (Sisi, 24 Dec 2026): keep pushing, also right after the gag, and you are never inside it
+        pg.evaluate("()=>{window.__inn=0;const f=()=>{if(window.__alpIn())window.__inn++;if(window.__inn>=0)requestAnimationFrame(f)};window.__alpBeside(70);f();}")
+        if c.mobile:
+            for _ in range(6): c.point(*pg.evaluate("()=>window.__alpPt(50)")); pg.wait_for_timeout(1000)
+        else:
+            pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(6000); pg.keyboard.up("ArrowRight")
+        chk("you never drive through Mochi", pg.evaluate("()=>window.__inn") == 0, str(pg.evaluate("()=>window.__inn")))
     finally:
         c.close()
 
