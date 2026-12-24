@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: Bücherwand im Häuschen
+- Sisi: "Bücherregal bisschen prominenter", aus drei Bildern "Bücherwand" gewählt. Hohes Regal bis unter die Lichterkette, dazu ein Teil über dem Schreibtisch (`shelfItems` in `03-cottage.js`); beide öffnen die Bücher.
+- Es stehen die eigenen Bücher darin, das gerade gelesene mit dem Cover nach vorn, sonst füllen neutrale. Mit Poster ist der Wandteil kürzer.
+- Annahme: wer das Regal verschiebt, behält den Teil über dem Tisch an der Wand.
+
 ## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
 - Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
 - Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
