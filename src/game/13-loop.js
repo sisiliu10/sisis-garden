@@ -137,12 +137,7 @@ function updateRest(dt,t){
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
-  // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
-  // so it does not drift with every step and the garden's name stays in view at the top
-  // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
-  const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
-  camT=clamp(camT,0,Math.max(0,TH-H));
-  if(browseY===null)camY+=(camT-camY)*Math.min(1,dt*5);
+  gardenCam(dt);   // up and down (10-travel.js)
   {const cxT=compactFarm()?Math.max(0,(CW-W)/2):W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
   active=moving?null:best;
   if(active!==lastActive){

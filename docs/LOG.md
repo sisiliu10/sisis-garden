@@ -8,6 +8,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, Burgermeister-Insel raus
 - Sisi: "Bürgermeister Insel bitte raus". `BURGER_OFF` (oben in `03-cottage.js`) nimmt die Kiosk-Insel samt Steg und Lichtern von der Weltkarte und den Ort aus `WM_PLACES`; `openBurgermeister()` tut nichts mehr, damit kein anderer Weg hinführt. Das Spiel ist ein Fenster, kein Ort, also kann kein Spielstand dort stehen. Code und lokale Punkte bleiben. Journey "burgermeister" auskommentiert.
 - Tests: `--quick` bis auf "map winter" und "cafe winter" grün; beide scheitern auf main genauso (nicht durch diese Änderung, offen).
+## 24 Dec 2026: Ansicht und Figur beim Scrollen (live)
+- Sisi: "nervt, dass ich meine Figur nicht sehe, wenn ich oben bin" und "dann bewegt sich meine Ansicht, wenn ich meinen Charakter bewegen will". Gemessen: ein Tipp nach dem Hochwischen warf die Ansicht 418 Pixel nach unten, danach lief die Figur gut 5 s zurück.
+- Neu (`10-travel.js`): kommt die Ansicht nach dem Wischen zur Ruhe und du bist nicht im Bild, läufst du vom nächsten Rand herein (`comeAlongTick`, ein freier gerader Weg aus `comeWay`). Ein Tipp bewegt die Ansicht nicht mehr; sie folgt erst wieder, wenn du in der Mitte bist oder aus dem Bild läufst, und fährt weich an (`gardenCam`, gedämpfte Feder statt Ruck).
+- Im Café bleibt die Ansicht beim Tippen jetzt auch stehen (`cafeCamTick`); hereinlaufen muss man dort nicht, der Raum ist klein.
+- Sisi überließ mir die Entscheidung ("überleg wie du es am sinnvollsten hältst"). Journey "swipe along".
+- "pool ice", "cafe winter" und "alpaca trough" (Farb-Prüfungen) waren in dieser Session auch auf main rot; "cafe" (Zeile an Ida) unter Last rot, allein grün.
+
+## 24 Dec 2026, abends: neues Karten-Icon
+- Sisi (Bild): "statt jetzige map icon bitte das". Ihr Bild Pixel für Pixel übernommen (36 x 32, `mapBtn` in `03-cottage.js`), ihre Farben bleiben (`/*palette:off*/`, wie der Login-Umschlag); nur zwei blaue Schmutzpixel neben dem Rand weg. Computer 2 px pro Pixel, Handy 48 px breit (iPhone, 4 echte Pixel) bzw. 54 px (2x-Geräte), damit es scharf bleibt.
 
 ## 24 Dec 2026, Musik überall leiser
 - Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
