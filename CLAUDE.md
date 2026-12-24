@@ -286,7 +286,7 @@ login: Supabase. Email: Resend.
   A friend's mailbox takes one gift a day from your crate (`10-gift.js`, only `gardens/<guest>/x/gift-<host>`); at home a
   parcel peeks out, a tap puts it in the crate (veg row `gs`). Journey "friend gift".
   Mailbox (`10-zoo.js`, Sisi 15 Dec 2026 "zu viele Briefe, eher von Freunden"): no animal-visit or weekly letters any more
-  (animals still fill the album); letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
+  (visits are still counted in the row `zoo`, shown nowhere); no animal album and no tabs (Sisi, 24 Dec 2026: "Das weg"), a stranger's mailbox does nothing; letters are the welcome letter plus friends' gifts and waterings (`mailFriendL`, read state
   on the device). Old v/w letters stay stored, hidden.
   Letters to friends (`10-letter.js`, Sisi 15 Dec 2026): written ONLY at a friend's mailbox ("Letter", "Picture", "Voucher";
   Sisi 16 Dec 2026: your own mailbox is only for opening, no Write/Reply there or in the friend book); only `gardens/<guest>/x/ltr-<host>` (last 5, 200 chars, 3 a day per friend, public like the
