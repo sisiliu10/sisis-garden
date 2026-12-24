@@ -46,11 +46,13 @@ function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L
   return WM_RIVER.some(p=>p.some((q,i)=>i<p.length-1&&wmSegD(x,y,q,p[i+1])<m));}
 /* the savanna: a golden patch of land with an umbrella acacia, a cream tent, an elephant at a little pool; 42 x 28 */
 function wmSafari(r,win){const G='#dfa868',L='#f2d16b';
-  for(let y=0;y<28;y++)for(let x=0;x<42;x++){const u=(x-20.5)/21,v=(y-14)/14,d=Math.hypot(u,v)+.09*Math.sin(x*.7)+.07*Math.sin(y*.9+x*.2);if(d<1)R(x,y,1,1,d>.88?'#b8c06a':Math.sin(x*.4+y*.8)>.75?L:G);}
-  /* the pool */ell(30,20,6,3,'#a06c48');ell(30,20,5,2,'#8fa0d6');R(28,19,3,1,'#f7d3b5');
-  /* the acacia */R(8,14,2,8,'#6b4430');R(6,12,1,2,'#6b4430');R(7,13,1,2,'#6b4430');R(11,12,1,2,'#6b4430');R(10,13,1,2,'#6b4430');R(3,8,13,3,'#4a7a32');R(1,10,7,2,'#4a7a32');R(11,10,7,2,'#4a7a32');R(4,7,11,2,'#82b05a');R(6,6,7,1,'#82b05a');R(5,7,5,1,L);
-  /* the tent */R(18,10,11,6,'#f6ead2');R(27,10,2,6,'#d9c4a3');R(22,12,3,4,'#5a3420');R(23,12,1,1,'#ffd23f');for(let i=0;i<4;i++)R(17+i,9-i,13-2*i,1,i?'#fffdf7':'#cf7652');R(17,16,13,1,'#8a5a36');
-  /* the elephant */R(19,19,6,3,'#9f9ca2');R(24,18,3,3,'#9f9ca2');R(19,22,1,2,'#7f7c86');R(20,22,1,2,'#9f9ca2');R(23,22,1,2,'#9f9ca2');R(27,20,1,3,'#9f9ca2');R(20,18,4,1,'#cfd6da');R(24,19,1,2,'#cfd6da');R(26,19,1,1,'#2a2430');}
+  for(let y=0;y<28;y++)for(let x=0;x<42;x++){const u=(x-20.5)/21,v=(y-14)/14,d=Math.hypot(u,v)*(1+.05*Math.sin(Math.atan2(v,u)*5+1));if(d<1)R(x,y,1,1,d>.9?'#caa476':G);}
+  R(12,5,9,1,L);R(9,6,8,1,L);R(28,13,8,1,L);R(26,14,7,1,L);R(9,24,10,1,L);R(13,25,9,1,L);   /* a few light strokes of grass */
+  /* the pool */ell(31,20,6,3,'#a06c48');ell(31,20,5,2,'#8fa0d6');R(29,19,3,1,'#f7d3b5');
+  /* the acacia */R(9,16,2,7,'#6b4430');R(6,13,1,2,'#6b4430');R(7,14,1,2,'#6b4430');R(8,15,1,2,'#6b4430');R(13,13,1,2,'#6b4430');R(12,14,1,2,'#6b4430');R(11,15,1,2,'#6b4430');
+  R(3,11,14,2,'#1f5a2e');R(2,10,16,2,'#4a7a32');R(3,8,14,2,'#82b05a');R(5,7,10,1,'#82b05a');R(5,8,6,1,L);R(6,7,4,1,L);
+  /* the tent */R(20,9,13,6,'#f6ead2');R(31,9,2,6,'#d9c4a3');R(25,11,3,4,'#5a3420');R(26,11,1,1,'#ffd23f');for(let i=0;i<5;i++)R(19+i,8-i,15-2*i,1,i?'#fffdf7':'#cf7652');R(19,15,15,1,'#8a5a36');
+  /* the elephant */R(18,18,6,4,'#9f9ca2');R(23,17,3,3,'#9f9ca2');R(18,22,2,2,'#9f9ca2');R(22,22,2,2,'#9f9ca2');R(26,19,1,4,'#9f9ca2');R(19,18,4,1,'#cfd6da');R(23,18,1,2,'#cfd6da');R(25,18,1,1,'#2a2430');}
 function wmBuild(){
   const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42),win=winterOn();wmBaseWin=win;
   try{

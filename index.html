@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",526],["03-cottage.js",1301],["03-kitchen.js",2045],["03-arcroom.js",2235],["03-treehouse.js",2639],["03-forest.js",2779],["03-safari.js",3509],["03-cafe.js",3952],["03-cafe-art.js",5427],["03-cafe-yard.js",5928],["03-focus.js",6215],["04-quiz.js",6485],["04-games.js",7134],["04-party.js",7335],["04-hang.js",7459],["04-slf.js",7569],["04-draw.js",7670],["05-live.js",7873],["06-ui.js",7978],["07-world.js",8248],["07-worldmap.js",8628],["07-thought.js",8870],["07-thought2.js",9389],["07-voyage.js",9738],["07-group.js",9784],["08-garden.js",9959],["08-friendbook.js",10652],["08-ideas.js",10929],["09-cuelume.js",11018],["09-sound.js",13070],["10-play.js",13411],["10-fish.js",14033],["10-dogsheet.js",14475],["10-shiba.js",14477],["10-coins.js",14536],["10-paths.js",15463],["10-potion.js",15589],["10-car.js",15861],["10-toys.js",16197],["10-zoo.js",16376],["10-whimsy.js",16802],["10-veg.js",17151],["10-gift.js",18270],["10-hearts.js",18332],["10-letter.js",18398],["10-travel.js",18593],["10-flora.js",18774],["10-lawn.js",18970],["10-alpaca.js",19118],["03-barn.js",19349],["10-folk.js",19563],["10-town.js",19604],["10-serve.js",19742],["10-burger.js",20028],["10-house.js",21525],["10-style.js",21847],["10-cave.js",23415],["10-arcade.js",23640],["10-crush.js",23861],["10-twofold.js",24065],["10-claw.js",24381],["10-booth.js",24566],["10-coop.js",24713],["10-egg.js",25154],["10-hive.js",25266],["11-sfx.js",25448],["12-compost-chat.js",25743],["12-safety.js",25905],["12-pinboard.js",25999],["12-records.js",26078],["12-polish.js",26122],["12-likes.js",26342],["12-levels.js",26465],["12-juice.js",26589],["12-portal.js",26810],["12-first.js",26899],["13-loop.js",27023]],"gl":3,"b":30321};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",526],["03-cottage.js",1301],["03-kitchen.js",2045],["03-arcroom.js",2235],["03-treehouse.js",2639],["03-forest.js",2779],["03-safari.js",3509],["03-cafe.js",3952],["03-cafe-art.js",5427],["03-cafe-yard.js",5928],["03-focus.js",6215],["04-quiz.js",6485],["04-games.js",7134],["04-party.js",7335],["04-hang.js",7459],["04-slf.js",7569],["04-draw.js",7670],["05-live.js",7873],["06-ui.js",7978],["07-world.js",8248],["07-worldmap.js",8628],["07-thought.js",8872],["07-thought2.js",9391],["07-voyage.js",9740],["07-group.js",9786],["08-garden.js",9961],["08-friendbook.js",10654],["08-ideas.js",10931],["09-cuelume.js",11020],["09-sound.js",13072],["10-play.js",13413],["10-fish.js",14035],["10-dogsheet.js",14477],["10-shiba.js",14479],["10-coins.js",14538],["10-paths.js",15465],["10-potion.js",15591],["10-car.js",15863],["10-toys.js",16199],["10-zoo.js",16378],["10-whimsy.js",16804],["10-veg.js",17153],["10-gift.js",18272],["10-hearts.js",18334],["10-letter.js",18400],["10-travel.js",18595],["10-flora.js",18776],["10-lawn.js",18972],["10-alpaca.js",19120],["03-barn.js",19351],["10-folk.js",19565],["10-town.js",19606],["10-serve.js",19744],["10-burger.js",20030],["10-house.js",21527],["10-style.js",21849],["10-cave.js",23417],["10-arcade.js",23642],["10-crush.js",23863],["10-twofold.js",24067],["10-claw.js",24383],["10-booth.js",24568],["10-coop.js",24715],["10-egg.js",25156],["10-hive.js",25268],["11-sfx.js",25450],["12-compost-chat.js",25745],["12-safety.js",25907],["12-pinboard.js",26001],["12-records.js",26080],["12-polish.js",26124],["12-likes.js",26344],["12-levels.js",26467],["12-juice.js",26591],["12-portal.js",26812],["12-first.js",26901],["13-loop.js",27025]],"gl":3,"b":30323};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798145281',
+      release: 'garden@1798145354',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798145281'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798145354'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6600,7 +6600,7 @@ function enterSafari(){if(scene!=='house')enterHouse();
   svWorld();av.x=422;av.y=388;av.back=true;av.target={x:417,y:352};lastPres='';camR=-1;svCam=null;setPrompt(null);resize();}
 function exitSafari(){svRide=false;svSeat=null;svPhoto=null;av.kh=0;exitHouse();}
 /* the view: the whole height on a phone and on most computers; it follows you sideways */
-function safariOrigin(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};
+function safariOrigin(){const top=Math.ceil((56+SAT)/S),bot=cafeDesk()?0:Math.ceil((112+SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};   /* a computer keeps no strip free below: more mountain */
   RX=W>=SV_W?Math.floor((W-SV_W)/2):clamp(Math.round(W/2)-camRound(svCam.x,av.x,'sx'),W-SV_W,0);
   RY=SV_H<=H-bot?Math.min(top,H-bot-SV_H):SV_H<=H?0:clamp(Math.round(top+(H-top-bot)*.74)-camRound(svCam.y,av.y,'sy'),H-bot-SV_H,0);}
 const SV_OBJ=[
@@ -11403,11 +11403,13 @@ function wmNearWater(x,y,m){const L=WM_LAKE;if(((x-L.x)/(L.rx+m))**2+((y-L.y)/(L
   return WM_RIVER.some(p=>p.some((q,i)=>i<p.length-1&&wmSegD(x,y,q,p[i+1])<m));}
 /* the savanna: a golden patch of land with an umbrella acacia, a cream tent, an elephant at a little pool; 42 x 28 */
 function wmSafari(r,win){const G='#dfa868',L='#f2d16b';
-  for(let y=0;y<28;y++)for(let x=0;x<42;x++){const u=(x-20.5)/21,v=(y-14)/14,d=Math.hypot(u,v)+.09*Math.sin(x*.7)+.07*Math.sin(y*.9+x*.2);if(d<1)R(x,y,1,1,d>.88?'#82b05a':Math.sin(x*.4+y*.8)>.75?L:G);}
-  /* the pool */ell(30,20,6,3,'#a06c48');ell(30,20,5,2,'#8fa0d6');R(28,19,3,1,'#f7d3b5');
-  /* the acacia */R(8,14,2,8,'#6b4430');R(6,12,1,2,'#6b4430');R(7,13,1,2,'#6b4430');R(11,12,1,2,'#6b4430');R(10,13,1,2,'#6b4430');R(3,8,13,3,'#4a7a32');R(1,10,7,2,'#4a7a32');R(11,10,7,2,'#4a7a32');R(4,7,11,2,'#82b05a');R(6,6,7,1,'#82b05a');R(5,7,5,1,L);
-  /* the tent */R(18,10,11,6,'#f6ead2');R(27,10,2,6,'#d9c4a3');R(22,12,3,4,'#5a3420');R(23,12,1,1,'#ffd23f');for(let i=0;i<4;i++)R(17+i,9-i,13-2*i,1,i?'#fffdf7':'#cf7652');R(17,16,13,1,'#8a5a36');
-  /* the elephant */R(19,19,6,3,'#9f9ca2');R(24,18,3,3,'#9f9ca2');R(19,22,1,2,'#9f9ca2');R(20,22,1,2,'#9f9ca2');R(23,22,1,2,'#9f9ca2');R(27,20,1,3,'#9f9ca2');R(20,18,4,1,'#cfd6da');R(24,19,1,2,'#cfd6da');R(26,19,1,1,'#2a2430');}
+  for(let y=0;y<28;y++)for(let x=0;x<42;x++){const u=(x-20.5)/21,v=(y-14)/14,d=Math.hypot(u,v)*(1+.05*Math.sin(Math.atan2(v,u)*5+1));if(d<1)R(x,y,1,1,d>.9?'#caa476':G);}
+  R(12,5,9,1,L);R(9,6,8,1,L);R(28,13,8,1,L);R(26,14,7,1,L);R(9,24,10,1,L);R(13,25,9,1,L);   /* a few light strokes of grass */
+  /* the pool */ell(31,20,6,3,'#a06c48');ell(31,20,5,2,'#8fa0d6');R(29,19,3,1,'#f7d3b5');
+  /* the acacia */R(9,16,2,7,'#6b4430');R(6,13,1,2,'#6b4430');R(7,14,1,2,'#6b4430');R(8,15,1,2,'#6b4430');R(13,13,1,2,'#6b4430');R(12,14,1,2,'#6b4430');R(11,15,1,2,'#6b4430');
+  R(3,11,14,2,'#1f5a2e');R(2,10,16,2,'#4a7a32');R(3,8,14,2,'#82b05a');R(5,7,10,1,'#82b05a');R(5,8,6,1,L);R(6,7,4,1,L);
+  /* the tent */R(20,9,13,6,'#f6ead2');R(31,9,2,6,'#d9c4a3');R(25,11,3,4,'#5a3420');R(26,11,1,1,'#ffd23f');for(let i=0;i<5;i++)R(19+i,8-i,15-2*i,1,i?'#fffdf7':'#cf7652');R(19,15,15,1,'#8a5a36');
+  /* the elephant */R(18,18,6,4,'#9f9ca2');R(23,17,3,3,'#9f9ca2');R(18,22,2,2,'#9f9ca2');R(22,22,2,2,'#9f9ca2');R(26,19,1,4,'#9f9ca2');R(19,18,4,1,'#cfd6da');R(23,18,1,2,'#cfd6da');R(25,18,1,1,'#2a2430');}
 function wmBuild(){
   const c=document.createElement('canvas');c.width=WM_W;c.height=WM_H;const keep=X;X=c.getContext('2d');const r=rng(42),win=winterOn();wmBaseWin=win;
   try{
@@ -30316,7 +30318,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798145281"></script>
+<script src="config.js?v=1798145354"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30491,7 +30493,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 21:48';
+  const BUILD = '24.12. 21:49';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31511,7 +31513,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:49';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

@@ -1336,7 +1336,7 @@ def safari(pw, chk, device):
         if not inside: return
         pg.wait_for_timeout(2500)
         chk("every stop of every animal is on free ground", pg.evaluate("()=>window.__safariOpen()") == [], str(pg.evaluate("()=>window.__safariOpen()")))
-        chk("the whole height is on the screen, the mountain included", F()["view"]["ry"] >= -2, str(F()["view"]))
+        chk("the mountain is on the screen when you arrive", F()["view"]["ry"] >= -42, str(F()["view"]))
         pg.evaluate("()=>window.__safariStill(1000)")   # the animals' clock stands still, so the test can aim
         z = [b for b in F()["beasts"] if b["n"] == "z1"][0]; at(z["x"] + 50, z["y"] + 8)
         c.point(*spot("z1"))

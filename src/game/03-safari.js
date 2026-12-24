@@ -362,7 +362,7 @@ function enterSafari(){if(scene!=='house')enterHouse();
   svWorld();av.x=422;av.y=388;av.back=true;av.target={x:417,y:352};lastPres='';camR=-1;svCam=null;setPrompt(null);resize();}
 function exitSafari(){svRide=false;svSeat=null;svPhoto=null;av.kh=0;exitHouse();}
 /* the view: the whole height on a phone and on most computers; it follows you sideways */
-function safariOrigin(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};
+function safariOrigin(){const top=Math.ceil((56+SAT)/S),bot=cafeDesk()?0:Math.ceil((112+SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};   /* a computer keeps no strip free below: more mountain */
   RX=W>=SV_W?Math.floor((W-SV_W)/2):clamp(Math.round(W/2)-camRound(svCam.x,av.x,'sx'),W-SV_W,0);
   RY=SV_H<=H-bot?Math.min(top,H-bot-SV_H):SV_H<=H?0:clamp(Math.round(top+(H-top-bot)*.74)-camRound(svCam.y,av.y,'sy'),H-bot-SV_H,0);}
 const SV_OBJ=[
