@@ -10,6 +10,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "Gag, wenn du gegen das Lama fährst": Traktor (und Sportwagen) prallt ab, Mochi hüpft, spuckt dir grünen Schleim ins Gesicht und trabt weg.
 - Annahmen: keine Strafe, keine Münzen; Freunde sehen den Klecks nicht; Tiere der anderen Gartenstile spucken nicht, dort gibt es Sternchen.
 
+## 24 Dec 2026, abends: das Cover ist beim Antippen eines Buchs sofort da
+- Sisi: "the covers load quite slowly when I click on one specific book". Das geöffnete Buch lud ein zweites, größeres Bild von Open Library und blieb solange leer. Jetzt zeigt es sofort das Cover aus dem Regal, das scharfe große legt sich darüber, sobald es da ist (`bookEl`). Gibt es kein großes, bleibt das vom Regal. Journey "book cover".
+- Nur mit nachgestellten Bildern getestet: Open Library ist aus der Arbeitsumgebung nicht erreichbar.
+
 ## 24 Dec 2026, abends: Pflanz-Knopf unten neben der Karte
 - Sisi: "neue pflanzen anbauen (unabhängig vom beet) sollte präsenter sein", "zu dolle versteckt oben". Aus drei Entwürfen (Knopf unten, Blumenwagen, Blase auf der Wiese) hat sie den Knopf gewählt: eine Tulpe neben der Karte (`flBtn`, `flBtnTick` in `10-flora.js`), nur im eigenen Garten, weg beim Verschieben. "Plant" ist aus "+ Add" raus.
 - Sisi: "beet ist nur dafür da um essen anzupflanzen". Offen bei ihr: Sonnenblume aus der Beet-Auswahl, Rote Bete aus der Wiesen-Auswahl nehmen?

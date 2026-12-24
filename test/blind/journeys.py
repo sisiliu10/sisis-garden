@@ -3028,8 +3028,9 @@ def move_things(pw, chk, device):
         spot0 = pg.evaluate("()=>window.__arr.spots('flam')[0]")
         pg.evaluate("()=>window.__avAt(%d,%d)" % (spot0[0], spot0[1] - 30)); pg.wait_for_timeout(900)
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
-        chk("the Add card offers Move things", seen(c.btn("Move things")))
-        c.press(c.btn("Move things"))
+        chk("the Add card has no Move button (Sisi, 24 Dec 2026)", not seen(c.btn("Move things")))
+        pg.evaluate("()=>document.getElementById('addM').classList.remove('show')"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>window.__arr.start()")
         chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Drag a thing, or tap it."), 3000))
         sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", spot0); c.point(sx, sy); pg.wait_for_timeout(300)
         chk("tapping the flamingo picks it up", (pg.evaluate("()=>window.__arr.state().hold") or {}).get("id") == "flam", str(pg.evaluate("()=>window.__arr.state()")))
@@ -3430,10 +3431,9 @@ def garden_style(pw, chk, device):
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
         chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
-        # templates, then mix (Sisi, 17 Dec 2026): one part from another style you own
+        # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button.gsmini[data-p=s][data-k=gscot]")); pg.wait_for_timeout(900)
-        chk("the mix row swaps only the sky: still Classic, the backdrop is Cottagecore's", G() == "" and pg.evaluate("()=>window.__gstyle.parts()") == "s:gscot" and sky() == after, str(sky()))
+        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
     finally:
         c.close()
 
@@ -3711,3 +3711,45 @@ def alpaca_trough(pw, chk, device):
 
 
 # off since 24 Dec 2026 (Sisi: feeding out, only riding): JOURNEYS += [("D alpaca trough", alpaca_trough, DESKTOP), ("P alpaca trough", alpaca_trough, PHONE)]
+
+
+def book_cover(pw, chk, device):
+    """Sisi, 24 Dec 2026: "the covers load quite slowly when I click on one specific book". The opened book shows the
+    shelf's cover at once, the sharper big one (slow here on purpose) is laid over it later; without a big one it stays."""
+    import json, struct, zlib, urllib.parse as up
+    def png(w, h, rgb):
+        ch = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+        return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", zlib.compress((b"\0" + bytes(rgb) * w) * h)) + ch(b"IEND", b"")
+    c = Ctx(pw, device); pg = c.pg
+    held = []
+    def cover(r):
+        u = r.request.url
+        if "-L.jpg" not in u: r.fulfill(status=200, body=png(180, 270, (200, 60, 60)), content_type="image/png")
+        elif "/102-" in u: r.fulfill(status=404, body="")
+        else: held.append(r)
+    def search(r):   # typing "First" or "Second" finds that book with its cover
+        q = up.parse_qs(up.urlparse(r.request.url).query).get("q", [""])[0]
+        docs = [{"title": q, "author_name": ["A. Writer"], "cover_i": {"First": 101, "Second": 102}[q]}] if q in ("First", "Second") else []
+        r.fulfill(status=200, body=json.dumps({"docs": docs}), headers={"content-type": "application/json", "access-control-allow-origin": "*"})
+    try:
+        pg.route("**/openlibrary.org/**", search)
+        pg.route("**/covers.openlibrary.org/**", cover)
+        c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        for ti in ("Second", "First"):
+            pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
+        chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))
+        top = "()=>{const e=document.querySelector('.bk3.big'),i=e&&[...e.querySelectorAll('img.ci')].filter(x=>x.naturalWidth);return e?{real:e.classList.contains('real'),blank:e.classList.contains('ld'),w:i.length?i[i.length-1].naturalWidth:0}:null}"
+        c.press(pg.get_by_title("First, A. Writer")); pg.wait_for_timeout(250)
+        a = pg.evaluate(top)
+        chk("the opened book shows its cover at once, the big one still loading", held and a and a["real"] and not a["blank"] and a["w"] == 180, str(a))
+        for r in held: r.fulfill(status=200, body=png(500, 750, (60, 60, 200)), content_type="image/png")
+        pg.wait_for_timeout(500); b = pg.evaluate(top)
+        chk("then the sharp one lies on top", b and b["real"] and b["w"] == 500, str(b))
+        c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Second, A. Writer")); pg.wait_for_timeout(500); d = pg.evaluate(top)
+        chk("without a big cover the shelf's one stays", d and d["real"] and not d["blank"] and d["w"] == 180, str(d))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D book cover", book_cover, DESKTOP), ("P book cover", book_cover, PHONE)]
