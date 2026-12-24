@@ -396,9 +396,10 @@ const svCamX=x=>{const d=x-SV_CX,m=Math.max(0,W/2-34);return SV_CX+(Math.abs(d)<
 function safariOrigin(){const bot=Math.ceil((cafeDesk()?0:SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};
   RX=W>=SV_W?Math.floor((W-SV_W)/2):clamp(Math.round(W/2)-camRound(svCamX(svCam.x),svCamX(av.x),'sx'),W-SV_W,0);
   RY=SV_H<=H-bot?0:clamp(Math.round(H*.55)-camRound(svCam.y,av.y,'sy'),H-bot-SV_H,0);}
-/* its name over the mountain, where the garden and the café have theirs (03-cafe.js) */
-const svTitle=document.createElement('div');svTitle.className='title svtitle';svTitle.innerHTML='<div class="t1">The</div><div class="t2">Safari</div>';svTitle.hidden=true;document.body.appendChild(svTitle);
-function svTitlePlace(){svTitle.hidden=false;const k=titleS||S,y=(parseFloat(document.getElementById('title').style.top)||0)+RY*S;
+/* "Sisi's Safari" over the mountain: the garden's title with the same name in it (Sisi, 24 Dec 2026), like another game of the same series */
+const svTitle=document.createElement('div');svTitle.className='title svtitle';svTitle.innerHTML='<div class="t1"></div><div class="t2">Safari</div>';svTitle.hidden=true;document.body.appendChild(svTitle);
+function svTitlePlace(){svTitle.hidden=false;const nm=document.getElementById('tName').textContent,t1=svTitle.firstChild;if(t1.textContent!==nm)t1.textContent=nm;
+  const k=titleS||S,y=(parseFloat(document.getElementById('title').style.top)||0)+RY*S;
   svTitle.style.setProperty('--s',k);svTitle.classList.toggle('cut',y<2);svTitle.style.top=Math.round(y)+'px';svTitle.style.left=Math.round((RX+SV_CX)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===7))svTitle.hidden=true;},250);
 const SV_OBJ=[

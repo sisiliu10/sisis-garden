@@ -10,7 +10,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Machen kann man: laufen, am Feuer sitzen, Jeep fahren, Tiere fotografieren (je ein kurzer Fakt), Freunde treffen.
 - Zweite Runde (Sisi: "vom Layout näher an den anderen Welten, einheitlich, aber unterschiedliche Stile", Pixel kritisch prüfen): Aufbau jetzt wie im Garten (Name und Berg oben, Zelt, Feuer, Wasserloch, gerader Weg nach unten, Blick geht hoch und runter statt seitwärts), ruhiger Boden mit Grasbüscheln, runde Schatten, Baumkronen nach dem Rezept der Farmbäume; Berg, Baobab, Flamingos, Gazellen und Stühle neu gemalt.
 - Dritte Runde (Sisi: "eher wie ein Zoo auf einer gelben Fläche", Art Direction "Serengeti Golden Hour"): breites Bergmassiv, gerasterter Himmel, goldenes Gras mit Oliv und roter Erde, geschwungener Weg, schlammiges Wasserloch mit Spiegelungen, Herden im hohen Gras, knorriger Baobab, Lodge mit beleuchteter Veranda, Hängematte an der großen Akazie (man kann drin liegen), lange violette Schatten, ein Ballon, Vögel, Reifenspuren. Weg gerade und runde Schatten aus der zweiten Runde sind damit überholt.
+- Titel (Sisi: "Sisi's Safari statt the"): gleiche zwei Zeilen, Schrift, Farbe und Schatten wie der Gartentitel, mit demselben Namen (beim Besuch der des Freundes).
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
+
+## 24 Dec 2026, nachts: der Traktor ist noch einmal ein Achtel kleiner (live)
+- Sisi: "Size: I'd make it 10–15% smaller. Tractor". Neu auf 48 x 32 Spielpixel gezeichnet (vorher 55 x 37, also 13 %), Blume und Figur gleich groß, Hände weiter am Lenkrad. Tippfläche und Stellfläche sind mitgeschrumpft.
 
 ## 24 Dec 2026, spätabends: die Blume auf dem Traktor ist gut zu erkennen (live)
 - Sisi: "man erkennt die Blume auf dem Traktor nicht so genau". Statt 5 jetzt 9 Pixel breit, vier runde weiße Blütenblätter mit hellbraunen Fugen, gelbe Mitte, Zierlinie mit Abstand daneben (`TRAC_ART2`).

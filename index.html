@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2068],["03-arcroom.js",2258],["03-treehouse.js",2662],["03-forest.js",2802],["03-safari.js",3532],["03-cafe.js",4017],["03-cafe-art.js",5492],["03-cafe-yard.js",5993],["03-focus.js",6280],["04-quiz.js",6550],["04-games.js",7199],["04-party.js",7400],["04-hang.js",7524],["04-slf.js",7634],["04-draw.js",7735],["05-live.js",7938],["06-ui.js",8043],["07-world.js",8313],["07-worldmap.js",8693],["07-thought.js",8937],["07-thought2.js",9456],["07-voyage.js",9805],["07-group.js",9851],["08-garden.js",10026],["08-friendbook.js",10723],["08-ideas.js",11000],["09-cuelume.js",11137],["09-sound.js",13189],["10-play.js",13530],["10-fish.js",14152],["10-dogsheet.js",14594],["10-shiba.js",14596],["10-coins.js",14655],["10-paths.js",15584],["10-potion.js",15714],["10-car.js",15986],["10-toys.js",16343],["10-zoo.js",16522],["10-whimsy.js",16931],["10-veg.js",17287],["10-gift.js",18413],["10-hearts.js",18473],["10-letter.js",18539],["10-travel.js",18734],["10-flora.js",18915],["10-lawn.js",19118],["10-alpaca.js",19266],["03-barn.js",19497],["10-folk.js",19711],["10-town.js",19752],["10-serve.js",19890],["10-burger.js",20176],["10-house.js",21673],["10-style.js",21995],["10-cave.js",23563],["10-arcade.js",23788],["10-crush.js",24009],["10-twofold.js",24213],["10-claw.js",24529],["10-booth.js",24714],["10-coop.js",24861],["10-egg.js",25302],["10-hive.js",25414],["11-sfx.js",25596],["12-compost-chat.js",25891],["12-safety.js",26053],["12-pinboard.js",26143],["12-records.js",26222],["12-polish.js",26266],["12-likes.js",26443],["12-levels.js",26566],["12-juice.js",26691],["12-portal.js",26912],["12-first.js",27001],["13-loop.js",27125]],"gl":3,"b":30407};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2068],["03-arcroom.js",2258],["03-treehouse.js",2662],["03-forest.js",2802],["03-safari.js",3532],["03-cafe.js",4018],["03-cafe-art.js",5493],["03-cafe-yard.js",5994],["03-focus.js",6281],["04-quiz.js",6551],["04-games.js",7200],["04-party.js",7401],["04-hang.js",7525],["04-slf.js",7635],["04-draw.js",7736],["05-live.js",7939],["06-ui.js",8044],["07-world.js",8314],["07-worldmap.js",8694],["07-thought.js",8938],["07-thought2.js",9457],["07-voyage.js",9806],["07-group.js",9852],["08-garden.js",10027],["08-friendbook.js",10724],["08-ideas.js",11001],["09-cuelume.js",11138],["09-sound.js",13190],["10-play.js",13531],["10-fish.js",14153],["10-dogsheet.js",14595],["10-shiba.js",14597],["10-coins.js",14656],["10-paths.js",15585],["10-potion.js",15715],["10-car.js",15987],["10-toys.js",16344],["10-zoo.js",16523],["10-whimsy.js",16932],["10-veg.js",17288],["10-gift.js",18414],["10-hearts.js",18474],["10-letter.js",18540],["10-travel.js",18735],["10-flora.js",18916],["10-lawn.js",19119],["10-alpaca.js",19267],["03-barn.js",19498],["10-folk.js",19712],["10-town.js",19753],["10-serve.js",19891],["10-burger.js",20177],["10-house.js",21674],["10-style.js",21996],["10-cave.js",23564],["10-arcade.js",23789],["10-crush.js",24010],["10-twofold.js",24214],["10-claw.js",24530],["10-booth.js",24715],["10-coop.js",24862],["10-egg.js",25303],["10-hive.js",25415],["11-sfx.js",25597],["12-compost-chat.js",25892],["12-safety.js",26054],["12-pinboard.js",26144],["12-records.js",26223],["12-polish.js",26267],["12-likes.js",26444],["12-levels.js",26567],["12-juice.js",26692],["12-portal.js",26913],["12-first.js",27002],["13-loop.js",27126]],"gl":3,"b":30408};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798148928',
+      release: 'garden@1798149841',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798148928'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798149841'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1851,8 +1851,8 @@ body.incafe .bub{font-size:11px;max-width:130px;border-width:7px;border-image-wi
 #ripe.coinp #ripeI canvas{filter:drop-shadow(1px 1px 0 rgba(42,36,48,.4))}
 .title.cftitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.cftitle[hidden]{display:none}
-/* the safari's name over the mountain, white like the garden's (03-safari.js) */
-.title.svtitle{position:fixed;width:100vw;z-index:1;pointer-events:none;color:#fffdf7;text-shadow:0 calc(2px*var(--s)) 0 #b97a8c}
+/* the safari's name over the mountain, the garden's own title style, letters and shadow (Sisi, 24 Dec 2026; 03-safari.js) */
+.title.svtitle{position:fixed;width:100vw;z-index:1;pointer-events:none}
 .title.svtitle[hidden]{display:none}.title.svtitle.cut{visibility:hidden}
 
 /* the café's name: one line, smaller, warm cream (Sisi, 8 Dec 2026: it was too large and broke oddly) */
@@ -6639,9 +6639,10 @@ const svCamX=x=>{const d=x-SV_CX,m=Math.max(0,W/2-34);return SV_CX+(Math.abs(d)<
 function safariOrigin(){const bot=Math.ceil((cafeDesk()?0:SAB)/S);if(!svCam)svCam={x:av.x,y:av.y};
   RX=W>=SV_W?Math.floor((W-SV_W)/2):clamp(Math.round(W/2)-camRound(svCamX(svCam.x),svCamX(av.x),'sx'),W-SV_W,0);
   RY=SV_H<=H-bot?0:clamp(Math.round(H*.55)-camRound(svCam.y,av.y,'sy'),H-bot-SV_H,0);}
-/* its name over the mountain, where the garden and the café have theirs (03-cafe.js) */
-const svTitle=document.createElement('div');svTitle.className='title svtitle';svTitle.innerHTML='<div class="t1">The</div><div class="t2">Safari</div>';svTitle.hidden=true;document.body.appendChild(svTitle);
-function svTitlePlace(){svTitle.hidden=false;const k=titleS||S,y=(parseFloat(document.getElementById('title').style.top)||0)+RY*S;
+/* "Sisi's Safari" over the mountain: the garden's title with the same name in it (Sisi, 24 Dec 2026), like another game of the same series */
+const svTitle=document.createElement('div');svTitle.className='title svtitle';svTitle.innerHTML='<div class="t1"></div><div class="t2">Safari</div>';svTitle.hidden=true;document.body.appendChild(svTitle);
+function svTitlePlace(){svTitle.hidden=false;const nm=document.getElementById('tName').textContent,t1=svTitle.firstChild;if(t1.textContent!==nm)t1.textContent=nm;
+  const k=titleS||S,y=(parseFloat(document.getElementById('title').style.top)||0)+RY*S;
   svTitle.style.setProperty('--s',k);svTitle.classList.toggle('cut',y<2);svTitle.style.top=Math.round(y)+'px';svTitle.style.left=Math.round((RX+SV_CX)*S-innerWidth/2)+'px';}
 setInterval(()=>{if(!(scene==='house'&&hroom===7))svTitle.hidden=true;},250);
 const SV_OBJ=[
@@ -18156,7 +18157,7 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],on:()=>VBUSH_ON,hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
-  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-25,-6,25,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
+  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-22,-6,22,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -18900,51 +18901,51 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '.........................................kkk...........',
-  '........................................kEEk...........',
-  '.......................................kEekk...........',
-  '.......................................kek.............',
-  '........khhkk.............ts...........kek.............',
-  '.......kBBhhkk...........tst...........kek.............',
-  '.......kbBhBBk.........tstT...........kkkkk............',
-  '.......kbbBBBk........tstT............kestk............',
-  '.......kbbbBBkk.......tT.tT...........kestk............',
-  '........kbbbBkkkkkkk.....tT....kkkkkkkkkkkkkkkkk.......',
-  '........kbbbbhhhhhhhkk....tTkkkpppppppppppppppRRkk.....',
-  '........kbbbbbbbbbbbbk....kRRpppRRRwwRwwRRRRRRRRRRk....',
-  '.......kkkkkkkkbbbbbbk....kRRrrrrrwwwCwwwrrrrrrrrrkkkkk',
-  '.....kkpppppppkkkkkkkk....kRrrrrrwwwwCwwwwrrrrccccckyYk',
-  '....kpppRRRRRRRRkkkk......krrrrrrwwwyyywwwrrrrcCCCkkyYk',
-  '...kppRRrrrrrrrrRRkk......krccccrrCCyyyCCrrccrckkkkkyyk',
-  '..kRRrrrkkkkkkkrrrRRk.....krrrrrrwwwyyywwwrrrrrccckkyyk',
-  '.kRRrrkkkkkkkkkkkrrrrk....krrrrrrwwwwCwwwwrrrrckkkkkkkk',
-  '.krrrkkkkkkkkkkkkkrrrk....kkrrrrrrwwwCwwwrrrrrccccck...',
-  'krrrkkkkkkkkkkkkkkkrrrkkkkkkrrrrrrrwwrwwrrrrrrckkkkk...',
-  'krrkkkkkkkkkkkkkkkkkrrkrrrrqkrrrrrrrkkkkkkkkkrccccck...',
-  'kkkk...............kkrrkqqqqkrrrrrkkppppppppkkckkkkk...',
-  '.....................krrkqqqkrrrrkpRRkkkkkkRRkkcccck...',
-  '.....................krrkqqqkrrrkRRkkkkkkkkkkRRkkkkk...',
-  '.....................krrkeeekrrrkRkkkkkkkkkkkkRrrrrk...',
-  '......................krktttkrrkRkkkkkkkkkkkkkkRrrrk...',
-  '......................krEEEEEErkRkkkkkkkkkkkkkkkrrkk...',
-  '......................kkttttttkkrkkkkkkkkkkkkkkkrkk....',
-  '......................kkkkkkkkkkkk.............kkk.....',
-  '......................kkkEEEEEkkkk.....................',
-  '........................kteeetk........................',
-  '........................kkkkkkk........................'];
+  '....................................kkk.........',
+  '...................................kEEk.........',
+  '.....khhkk.............ts.........kEekk.........',
+  '....kBBhhk............tst.........kek...........',
+  '....kbBhBk..........tstT..........kek...........',
+  '....kbbBBk.........tstT..........kkkkk..........',
+  '.....kbbBkkkkkkk...tT.tT.........kestk..........',
+  '.....kbbbhhhhhhkk.....tT....kkkkkkkkkkkkkk......',
+  '.....kbbbbbbbbbbbk.....tTkkkppppppppppppRRkk....',
+  '......kkkkkkkbbbbk.....kRRppRRwwRwwRRRRRRRRk....',
+  '....kkppppppkkkkkk.....kRRrrrwwwCwwwrrrrrrrkkkkk',
+  '...kpppRRRRRRRkkk......kRrrrwwwwCwwwwrrrcccckyYk',
+  '..kppRRrrrrrrRRkk......krrrrwwwyyywwwrrrcCCkkyYk',
+  '.kRRrrrkkkkkkrrrRRk....krccrrCCyyyCCrrcrckkkkyyk',
+  '.kRrrkkkkkkkkkkrrrrk...krrrrwwwyyywwwrrrrcckkyyk',
+  'krrrkkkkkkkkkkkkkrrrk..krrrrwwwwCwwwwrrrkkkkkkkk',
+  'krrkkkkkkkkkkkkkkkrrk..kkrrrrwwwCwwwrrrrcccck...',
+  'kkkk.............kkrrkkkkrrrrrwwrwwrrrrrkkkkk...',
+  '..................krrkrrqkrrrrrkkkkkkkkrcccck...',
+  '..................krrkqqqkrrrkkppppppppkkkkkk...',
+  '..................krrkqqqkrrkpRRkkkkkkRRkccck...',
+  '..................krrkqqqkrrkRRkkkkkkkkkkRRkk...',
+  '..................krrkeeekrrkRkkkkkkkkkkkkRrk...',
+  '...................krktttkrkRkkkkkkkkkkkkkkrk...',
+  '...................krEEEEErkRkkkkkkkkkkkkkrk....',
+  '...................kktttttkkrkkkkkkkkkkkkkk.....',
+  '...................kkkEEEEkkkk..................',
+  '.....................kteetk.....................',
+  '.....................kkkkkk.....................',
+  '................................................',
+  '................................................',
+  '................................................'];
 const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
 /* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
-   hubs; the size stays ("bisschen zu groß" before). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   hubs; an eighth smaller since the same night ("10–15% smaller"). The art is the body, tracWheel2 puts the wheels in front of it: middle,
    radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
-const TRAC_WHEELS2=[[11.5,26.5,10,5,10],[40.5,29.5,7,3.4,8]];
+const TRAC_WHEELS2=[[10.5,22.5,9,4.75,10],[35.5,25.5,6,2.9,8]];
 function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
     if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
       return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
-    if(d<=hub+.8||d>r-.75||d>r-1.8&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
+    if(d<=hub+.8||d>r-.75||d>r-(r>7?1.8:1.3)&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
     return dy>r*.62?'T':'t';}
   return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:55,h:37,ax:27,ay:36,pipe:[42,-1],lamp:35}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:48,h:32,ax:24,ay:31,pipe:[37,-1],lamp:31}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
 function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
@@ -18960,17 +18961,17 @@ const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit 
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
   const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
-  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(27),py+35,25,3,'#10241a');else ell(px+25,py+K.h-1,25,3,'#10241a');X.globalAlpha=1;
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(24),py+30,22,3,'#10241a');else ell(px+25,py+K.h-1,25,3,'#10241a');X.globalAlpha=1;
   put(0,0,K.w,K.h);
   if(o){X.save();X.beginPath();
-    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,50);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
     const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
-    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?19:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
+    X.clip();drawAvatar(X,mx(TRAC_KIND?13:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?17:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
-const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
+const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-32&&y<TRAC.y+3;
 const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
 /* A tractor or car is much wider than your feet: nothing solid may be under any part of it (Sisi, 24 Dec 2026, "auf den
    Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
@@ -30402,7 +30403,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798148928"></script>
+<script src="config.js?v=1798149841"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30577,7 +30578,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:48';
+  const BUILD = '24.12. 23:04';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31596,7 +31597,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:48';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 23:04';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

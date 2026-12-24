@@ -1339,6 +1339,10 @@ def safari(pw, chk, device):
         if not inside: return
         pg.wait_for_timeout(2500)
         chk("every stop of every animal is on free ground", pg.evaluate("()=>window.__safariOpen()") == [], str(pg.evaluate("()=>window.__safariOpen()")))
+        ttl = pg.evaluate("""()=>{const a=document.getElementById('title'),b=document.querySelector('.svtitle'),st=e=>{const c=getComputedStyle(e);return [c.color,c.textShadow,c.fontFamily]},
+          sz=e=>[...e.querySelectorAll('.t1,.t2')].map(x=>[getComputedStyle(x).fontSize,getComputedStyle(x).paddingLeft].join());
+          return {name:a.querySelector('.t1').textContent,t1:b.querySelector('.t1').textContent,t2:b.querySelector('.t2').textContent,hidden:b.hidden,same:JSON.stringify([st(a),sz(a)])===JSON.stringify([st(b),sz(b)]),d:JSON.stringify([st(a),sz(a),st(b),sz(b)])}}""")
+        chk("the title is the garden's own: your name, Safari under it, same letters and shadow", ttl["t1"] == ttl["name"] and ttl["t1"].endswith("'s") and ttl["t2"] == "Safari" and not ttl["hidden"] and ttl["same"], str(ttl))
         chk("the mountain is on the screen when you arrive", F()["view"]["ry"] > -66, str(F()["view"]))
         chk("a phone shows the middle: tent, fire and path without swiping sideways", not c.mobile or -F()["view"]["rx"] <= 246 and -F()["view"]["rx"] + F()["view"]["w"] >= 470, str(F()["view"]))
         pg.evaluate("()=>window.__safariStill(1000)")   # the animals' clock stands still, so the test can aim
