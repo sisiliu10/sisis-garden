@@ -589,28 +589,6 @@ function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))
   R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
 function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
-/* the seed card shows your beds with the chosen spots lit, since the card covers the garden. Drawn like the garden, not as a
-   grid (Sisi, 24 Dec 2026: "zu geometrisch"): a soft, uneven patch of earth, the plants as they stand, a golden ring of
-   light round the little mound where the seed goes */
-const VMP={w:60,h:36,gap:7,top:5,cx:17,cy:14};   /* one bed: its size, the gap to the next, room for tall crops, the step from plot to plot */
-function vgMapSoil(x,y,k){const C=VG_STYLE,r=rng(91+k),{w,h}=VMP,ins=[7,4,3,2,1,1],e=[0,0];
-  const at=(v,s)=>{const d=Math.min(v,h-1-v);return (d<6?ins[d]:0)+(v%4===0?e[s]=r()<.45?1:0:e[s]);};
-  const L=[],Q=[];for(let v=0;v<h;v++){L.push(at(v,0));Q.push(w-at(v,1));}
-  for(let v=0;v<h;v++)R(x+L[v],y+v,Q[v]-L[v],1,C.deep);R(x+L[h-1]+1,y+h,Q[h-1]-L[h-1]-2,1,C.shade);
-  for(let v=1;v<h-2;v++){const a=Math.max(L[v-1],L[v],L[v+1])+1,b=Math.min(Q[v-1],Q[v],Q[v+1])-1;R(x+a,y+v,b-a,1,v===1?C.glint:v===h-3?C.earth:C.soil);}
-  for(let n=0;n<22;n++)R(x+6+Math.floor(r()*(w-13)),y+4+Math.floor(r()*(h-9)),1+n%2,1,n%3?C.earth:C.glint);}
-function vgSelMap(){const nb=vgBeds(),M=VMP,m=vgMine();
-  /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
-  const rws=[...new Set(vgSel.map(i=>Math.floor(vgBedOf(i)/2)))].sort((a,b)=>a-b),rows=rws.length||1,two=nb>1,rh=M.h+M.top+1;
-  const c=document.createElement('canvas');c.width=two?2*M.w+M.gap:M.w;c.height=rows*rh;c.className='vgmapc';
-  const keep=X;X=c.getContext('2d');
-  try{for(let k=0;k<nb;k++){const ri=rws.indexOf(Math.floor(k/2));if(ri<0)continue;const bx=(k%2)*(M.w+M.gap),by=ri*rh+M.top;vgMapSoil(bx,by,k);
-    for(let j=0;j<6;j++){const i=k*6+j,px=bx+13+(j%3)*M.cx,py=by+13+Math.floor(j/3)*M.cy,q=m.p[i];
-      if(vgSel.includes(i)){ell(px,py,8,4,'#8a5a36');ell(px,py,7,3,'#ffd23f');ell(px,py,5,2,'#caa476');R(px-3,py,7,2,'#a06c48');R(px-2,py-1,5,1,'#a06c48');R(px-1,py-1,2,1,'#dab78c');}
-      else if(q){const p=vgProg(q);R(px-4,py+1,9,1,'#a06c48');R(px-3,py+2,7,1,'#8a5a36');vgBedArt(p<.5?'sprout':p<1?'young':q.c,px,py+1);}
-      else{R(px-3,py,7,1,'#bc966c');R(px-2,py+1,5,1,'#dab78c');}}}}
-  finally{X=keep;}
-  c.style.width=c.width*2+'px';c.style.height=c.height*2+'px';c.setAttribute('aria-label',vgSel.length+(vgSel.length===1?' plot':' plots')+' chosen');return c;}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 /* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
@@ -1014,7 +992,6 @@ function openVegSeeds(sel){
   vgSel=plots.slice();
   const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}

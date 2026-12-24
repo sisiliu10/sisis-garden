@@ -2081,7 +2081,7 @@ def veg_swipe(pw, chk, device):
         pg.evaluate("()=>window.__noGroundCoins&&window.__noGroundCoins()")
         c.point(*spot(3))
         chk("a tap on an empty plot marks it and opens the seeds", wait_text_fn(pg, lambda: V()["open"], 6000) and sel() == [3] and seen(pg.get_by_text("Plant a seed")), str(sel()))
-        chk("the seed card shows the beds as a little map with the chosen plot", pg.locator("#vegL .vgmap canvas").count() == 1 and "1 plot" in (pg.locator("#vegL .vgmapc").get_attribute("aria-label") or ""))
+        chk("no picture of the beds in the seed card (Sisi, 24 Dec 2026)", pg.locator("#vegL .vgmap").count() == 0)
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         chk("closing the card lets go of the plot", sel() == [], str(sel()))
         (x0, y0), (x2, y2) = spot(3), spot(5)

@@ -5,8 +5,8 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 24 Dec 2026, abends: Beete oben in der Samenkarte weich statt eckig
-- Sisi: "Mag die Quadrat View oben nicht", "Sieht mir zu geometrisch aus". `vgSelMap` (`10-veg.js`) zeichnet die Beete jetzt wie im Garten: unebene Erde mit weichem Rand, die Pflanzen im echten Stand, um den gewählten Platz ein goldener Ring. Kästchen und Raster sind weg.
+## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
+- Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
 - Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
 - Weiter rot, auch auf main: die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
 
