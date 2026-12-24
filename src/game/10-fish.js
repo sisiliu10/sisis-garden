@@ -350,23 +350,47 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:94,y:528};   /* a little left of the wider jetty */
-function grillAt(x,y){return Math.abs(x-GRILL.x)<10&&y>GRILL.y-18&&y<GRILL.y+3;}
-function grillBlocked(x,y){return Math.abs(x-GRILL.x)<7&&Math.abs(y-GRILL.y)<3;}
+const GRILL={x:92,y:528};   /* left of the wider jetty */
+function grillAt(x,y){return Math.abs(x-GRILL.x)<11&&y>GRILL.y-19&&y<GRILL.y+3;}
+function grillBlocked(x,y){return Math.abs(x-GRILL.x)<9&&y>GRILL.y-4&&y<GRILL.y+3;}
 let grilling=null;
-function drawGrill(t){const x=GRILL.x,y=GRILL.y,hot=!!grilling;
-  // round kettle grill on three legs
-  R(x-6,y-4,1,2,'#2a2430');R(x-5,y-2,1,2,'#2a2430');R(x+5,y-4,1,2,'#2a2430');R(x+6,y-2,1,2,'#2a2430');R(x,y-4,1,4,'#2a2430');
-  R(x-6,y-3,13,1,'#2a2430');
-  R(x-7,y-10,15,2,'#2f2a36');R(x-6,y-8,13,1,'#2f2a36');R(x-5,y-7,11,1,'#2f2a36');R(x-3,y-6,7,1,'#2f2a36');R(x-1,y-5,3,1,'#2a2430');
-  R(x-6,y-10,3,1,'#55505e');R(x-6,y-9,1,1,'#4a4552');R(x+5,y-9,1,1,'#3a3440');
-  R(x-8,y-11,17,1,'#8a8590');R(x-8,y-11,1,1,'#6a6570');R(x+8,y-11,1,1,'#6a6570');
-  if(hot){for(let i=0;i<13;i++){const f=(Math.floor(t*8)+i*2)%3;R(x-6+i,y-12,1,1,f===0?'#ffb347':f===1?'#e8443a':'#c2351f');}}
-  for(let i=0;i<9;i++)R(x-8+i*2,y-12,1,1,'#b9b4be');
-  R(x+8,y-9,2,1,'#6a6570');R(x+9,y-10,1,1,'#6a6570'); // handle
+/* after Sisi's own picture (24 Dec 2026), kept plain (Sisi: the first, slanted one was "zu komplex"): two wooden posts, a bar,
+   a black pan with glowing coals. h l d wood, k b iron, r w rim and grate, 0-3 coals from dark to hot */
+const GRILL_ART=[
+  ".hh.............hh.",
+  "bldbbbbbbbbbbbbbldb",
+  ".ld.............ld.",
+  ".ld.............ld.",
+  ".ldrrrrrrrrrrrrrld.",
+  ".ldr1w112w211w1rld.",
+  ".ldr1w233w332w1rld.",
+  ".ldr1w121w121w1rld.",
+  ".ldrrrrrrrrrrrrrld.",
+  ".ldbbbbbbbbbbbbbld.",
+  ".ldbbbbbbbbbbbbbld.",
+  ".ld.bbbbbbbbbbb.ld.",
+  ".ld..kkkkkkkkk..ld.",
+  ".ld.............ld.",
+  ".ld.............ld.",
+  ".ld.............ld.",
+  ".ld.............ld.",
+  ".kk.............kk."];
+const GRILL_PAL={h:'#cf9670',l:'#a06c48',d:'#5a3420',k:'#1d1a22',b:'#2d2d35',r:'#9f9ca2',w:'#9f9ca2'};
+const GRILL_HEAT=['#6b4430','#d9483b','#f2a03a','#ffd23f'];
+const GRILL_COALS=[];GRILL_ART.forEach((r,y)=>[...r].forEach((c,x)=>{if(c>='0'&&c<='3')GRILL_COALS.push([x,y,+c]);}));
+let grillCv=null;
+function drawGrill(t){const x0=GRILL.x-9,y0=GRILL.y-16,hot=!!grilling;
+  if(!grillCv)grillCv=spriteCanvas(GRILL_ART,GRILL_PAL);
+  ell(GRILL.x,GRILL.y,9,2,'rgba(30,58,30,.3)');
+  g.drawImage(grillCv,x0,y0);
+  // the coals breathe: now and then one gets a step hotter or cooler, livelier while a fish is on
+  const beat=Math.floor(t*(hot?6:1.5));
+  GRILL_COALS.forEach(([x,y,h],i)=>{const n=(i*37+beat*(i%5+3))%11;R(x0+x,y0+y,1,1,GRILL_HEAT[clamp(h+(n===0?-1:n===1||(hot&&n<5)?1:0),0,3)]);});
+  if(winterOn()){[1,16].forEach(x=>{R(x0+x,y0-1,2,1,'#ffffff');R(x0+x,y0,2,1,'#cfd6da');});}
+  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-10,hot?18:13);
   if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
-    g.drawImage(im,Math.round(x-im.width/2),y-12-im.height+1);
-    if(Math.random()<.35)spawn({kind:'smoke',x:x-3+Math.random()*6,y:y-14,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
+    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-10-im.height/2));
+    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-18,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
 }
 const grillCache={};
@@ -376,7 +400,7 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
   if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  gGo(GRILL.x+13,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
+  gGo(GRILL.x+17,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
@@ -401,7 +425,7 @@ function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSav
   grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-16,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-20,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
@@ -412,7 +436,7 @@ function grillFish(f){
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-16,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-20,'grill');},3000);
 }
 document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');
 grillM.addEventListener('click',e=>{if(e.target===grillM)grillM.classList.remove('show');});
