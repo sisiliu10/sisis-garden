@@ -148,7 +148,7 @@ login: Supabase. Email: Resend.
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
 - Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
-  (the `alpShowTools` bar is unused); feeding in the garden: a wooden trough in Mochi's meadow (`ALP_BOWL`); tap it, the cheapest crate vegetable pops in, Mochi walks over and eats it in three bites (`alpBowlTap`, `alpTreatTick`; Sisi 23 Dec 2026: pulling from the far crate was unclear; outlined, with hay, never sown onto (`flFree`), whoever stands in front of it keeps the tap: `alpBowlBehind`; journey "alpaca trough"); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
+  (the `alpShowTools` bar is unused); no feeding (Sisi, 24 Dec 2026: "Tier füttern Funktion weg, nur darauf reiten und absteigen"; the trough `ALP_BOWL` is hidden by `ALP_FEED_ON=false`, its code stays; journey "alpaca trough" off); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
   (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
   A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
@@ -183,6 +183,9 @@ login: Supabase. Email: Resend.
 - iOS app (`app/`, Capacitor 9, Sisi 17 Dec 2026, not in the store yet; `docs/APPSTORE.md`): a shell that opens the live
   site, so pushes reach it; `IOS_APP` in `bridge.js` hides Google/Apple sign-in (rule 4.8), haptics via `buzzCap`. Every
   version has Help -> "Delete account" (agents kind 'delete-me', Apple 5.1.1(v)); `privacy.html` lists the third parties.
+  Edge to edge since build 4 (Sisi, 24 Dec 2026: no strips at top and bottom): in the app the page has `html.edge` (tests: `window.__gardenEdge`); the
+  picture fills the screen, buttons/texts/cards move in by `--sat`/`--sab` (JS: `SAT`/`SAB`, `01-core.js`). Anything new fixed to
+  the top or bottom goes into the `html.edge` list at the end of `style.css`. Never a coloured frame round the game.
 - Avatar (`08-garden.js`, Sisi 20 Dec 2026): a new avatar must pick "Girl" or "Boy" (`wBody`, `bodyLook`, `look.g`) before "Into the garden"; the pick sets hair and clothes that fit, all changeable after. The first sheet (Sisi, 24 Dec 2026: simpler onboarding, `#creator.crfirst`) shows only Girl/Boy, name and the way in; mirror, tabs and skin wait in the wardrobe. The first round's free radish is sown by the first plot tap (no seed card) and is ripe in 20 s.
 - Login (`src/bridge.js`): one email field, "Email me a code" (Supabase OTP), Google/Apple when on. No passwords. The code
   step: Sisi's own envelope (her drawing, every pixel kept, recoloured onto Garden 72; a 33 x 24 pixel map in `envDraw`,

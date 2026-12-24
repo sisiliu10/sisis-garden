@@ -2279,11 +2279,11 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 #companionTools:not([hidden]){padding-top:32px}
 #companionTools input{position:absolute;top:0;left:50%;transform:translateX(-50%);width:145px;text-align:center;background:transparent;color:#fffdf7;text-shadow:1px 2px #2a2430;border:0;font:600 16px 'Pixelify Sans',monospace}
 #companionTools input:focus{background:#2a2430}
+/* ---- the iOS app to the screen's edges (Sisi, 24 Dec 2026: "oben und unten so ein Streifen"): the picture runs under the
+   Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
+html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
+html.edge :is(.hud.r,.coinpop,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
+html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
+html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
+html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
 
-/* iOS app (Sisi, 24 Dec 2026: "der Streifen sieht doof aus"): the game runs on behind the clock, the Dynamic Island and the
-   home bar (viewport-fit=cover stays on, see gateCover); only the buttons step in by the safe area. */
-html.iosapp{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
-html.iosapp .hud.r,html.iosapp #lvl,html.iosapp .toast,html.iosapp .movebar,html.iosapp #foHud,html.iosapp .btn.qjoin,
-html.iosapp #isleHud,html.iosapp #gxHud,html.iosapp #grpHud,html.iosapp .coinpop{translate:0 var(--sat)}
-html.iosapp .hud.l,html.iosapp #mapBtn,html.iosapp #mapMenu,html.iosapp .chatbtn,html.iosapp .chatbar,html.iosapp #chatWin,
-html.iosapp .prompt,html.iosapp .banner{translate:0 calc(-1 * var(--sab))}

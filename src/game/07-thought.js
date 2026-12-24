@@ -3,7 +3,7 @@
 // scene==='thought', gxK = which experiment, gxR = which room inside it.
 const GX_W=232,GX_H=200;
 let gxK=null,gxR='in',gxT=0,gxStep=0,gxLine='',gxBlind=0,gxColor=1,gxFact=0,gxAsked=false,gxOX=0,gxOY=0,gxSaid=0;
-function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46,Math.floor((H-GX_H)/2));}
+function gxOrigin(){gxOX=Math.floor((W-GX_W)/2);gxOY=Math.max(46+satR(),Math.floor((H-GX_H)/2));}
 // boats on the main island that take you to the small islands
 const GX_DOOR={phil:{x:80,y:140,n:'To the Island of Thought Experiments',f:'#c98aff',b:'paper'},econ:{x:152,y:140,n:'To Economics Island',f:'#f2c94c',b:'leaf'}};
 function gxDoorNear(){for(const k in GX_DOOR){const d=GX_DOOR[k];if(Math.abs(av.x-d.x)<10&&av.y>d.y-6&&av.y<d.y+10)return k;}return null;}

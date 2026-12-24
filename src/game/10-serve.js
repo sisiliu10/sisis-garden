@@ -43,9 +43,10 @@ function closeServe(){if(!srv)return;cancelAnimationFrame(srv.raf);removeEventLi
 function srvFit(){if(!srv)return;const vw=innerWidth,vh=innerHeight,dpr=Math.max(1,Math.round(devicePixelRatio||1));
   /* 15 Dec 2026 (Sisi: "sieht auf mobile nicht gut aus"): the scale comes from the width, so the game fills a phone; the
      wall above the bubbles gives way when the screen is short (up to 70 px), the bands run to both edges */
-  let ps=Math.max(1,Math.floor(vw/SRV_W));while(ps>1&&Math.floor(vh/ps)<SRV_H-70)ps--;
+  let ps=Math.max(1,Math.floor(vw/SRV_W));while(ps>1&&Math.floor((vh-SAT-SAB)/ps)<SRV_H-70)ps--;
   srv.ps=ps;srv.k=ps*dpr;srv.W=Math.floor(vw/ps);srv.H=Math.floor(vh/ps);srv.ox=Math.floor((srv.W-SRV_W)/2);
-  srv.oy=srv.H>=SRV_H?Math.floor((srv.H-SRV_H)/2):Math.max(-70,srv.H-SRV_H);
+  srv.st=Math.ceil(SAT/ps);const h2=srv.H-srv.st-Math.ceil(SAB/ps);   /* st: rows under the Dynamic Island (the app), the awning runs on up there */
+  srv.oy=srv.st+(h2>=SRV_H?Math.floor((h2-SRV_H)/2):Math.max(-70,h2-SRV_H));
   srv.cv.width=srv.W*srv.k;srv.cv.height=srv.H*srv.k;srv.cv.style.width=srv.W*ps+'px';srv.cv.style.height=srv.H*ps+'px';}
 
 /* ---- the round ---- */
@@ -76,7 +77,7 @@ const srvJarBox=i=>[6+i*47,268,40,70],srvTopBox=i=>[6+i*47,350,40,44],SRV_BIN=[1
 const srvTrayBox=i=>[24+i*40,218,32,38],srvCustBox=i=>[SRV_SLOTX[i]-23,100,46,108];
 function srvPt(e){const r=srv.cv.getBoundingClientRect();return [(e.clientX-r.left)/srv.ps,(e.clientY-r.top)/srv.ps];}
 function srvDown(e){e.preventDefault();e.stopPropagation();if(!srv)return;
-  const [ax,ay]=srvPt(e);if(ax>=srv.W-26&&ay<=24){srvSnd('paper',.25);closeServe();return;}const x=ax-srv.ox,y=ay-srv.oy;
+  const [ax,ay]=srvPt(e);if(ax>=srv.W-26&&ay<=24+srv.st){srvSnd('paper',.25);closeServe();return;}const x=ax-srv.ox,y=ay-srv.oy;
   /* 15 Dec 2026 (Sisi: dragging a finished drink to a customer should work): press on a filled cup and drag it over */
   if(srv.mode==='play')for(let i=0;i<2;i++)if(srv.tray[i]&&(srv.tray[i].l.length||srv.tray[i].c)&&srvHit(x,y,srvTrayBox(i))){
     srv.drag={i,x0:x,y0:y,x,y,moved:false};try{srv.cv.setPointerCapture(e.pointerId);}catch(_){}break;}
@@ -175,10 +176,10 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   c.save();c.translate(ox,oy);const top=-oy;R(X0,top,WW,H,'#fde4d0');
   const hrt=(x,y,col)=>{R(x,y,2,1,col);R(x+3,y,2,1,col);R(x,y+1,5,2,col);R(x+1,y+3,3,1,col);R(x+2,y+4,1,1,col);};
   /* (no heart wallpaper: Sisi wanted it simpler, fewer patterns) */
-  const aw=top,sw=12;for(let x=X0-((X0%(2*sw))+2*sw)%(2*sw)-2*sw,i=0;x<X0+WW;x+=sw,i++){const col=(((x/sw)%2)+2)%2?'#fffdf7':'#f4a7b9';
-    R(x,aw,sw,18,col);R(x+1,aw+18,sw-2,2,col);R(x+3,aw+20,sw-6,1,col);R(x,aw+18,1,1,K);R(x+sw-1,aw+18,1,1,K);R(x+1,aw+20,2,1,K);R(x+sw-3,aw+20,2,1,K);R(x+3,aw+21,sw-6,1,K);}
+  const aw=top+srv.st,sw=12;for(let x=X0-((X0%(2*sw))+2*sw)%(2*sw)-2*sw,i=0;x<X0+WW;x+=sw,i++){const col=(((x/sw)%2)+2)%2?'#fffdf7':'#f4a7b9';
+    R(x,top,sw,18+srv.st,col);R(x+1,aw+18,sw-2,2,col);R(x+3,aw+20,sw-6,1,col);R(x,aw+18,1,1,K);R(x+sw-1,aw+18,1,1,K);R(x+1,aw+20,2,1,K);R(x+sw-3,aw+20,2,1,K);R(x+3,aw+21,sw-6,1,K);}
   R(X0,aw+3,WW,1,'#eba3bb');
-  if(top<40){R(20,58,155,4,K);R(21,58,153,2,'#fffdf7');R(21,60,153,1,'#cfd6da');R(36,62,2,4,K);R(157,62,2,4,K);
+  if(aw<40){R(20,58,155,4,K);R(21,58,153,2,'#fffdf7');R(21,60,153,1,'#cfd6da');R(36,62,2,4,K);R(157,62,2,4,K);
     const mug=(x,col)=>{R(x,51,7,7,K);R(x+1,52,5,5,col);R(x+1,52,1,4,'#fffdf7');R(x+7,53,2,1,K);R(x+8,53,1,3,K);R(x+7,55,2,1,K);};
     const pot=x=>{R(x,52,7,6,K);R(x+1,53,5,4,'#f4a7b9');R(x+1,46,2,6,'#84bc52');R(x+3,43,2,9,'#4f9e43');R(x+5,47,2,5,'#8fd17c');R(x+3,41,2,2,'#ff5fa8');};
     [40,54,68,126,140,154].forEach(x=>mug(x,'#fffdf7'));}
@@ -242,7 +243,7 @@ function srvDraw(now){const c=srv.ctx,H=srv.H,oy=srv.oy,ox=srv.ox,WW=srv.W,X0=-o
   /* points flying up */
   srv.fx=srv.fx.filter(f=>now-f.t<900);srv.fx.forEach(f=>{const e=(now-f.t)/900;srvText(f.s,f.x,Math.round(f.y-e*24),11,'#ffd23f','center',true);});
   /* the top line: coins against the goal, the clock, the way out */
-  c.save();c.translate(-ox,-oy);srvCoin(6,7);srvText(srv.score+' / '+SRV_GOAL,17,5,11,P,'left',true);
+  c.save();c.translate(-ox,-oy+srv.st);srvCoin(6,7);srvText(srv.score+' / '+SRV_GOAL,17,5,11,P,'left',true);
   {const t=Math.ceil(srv.left),s=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),hot=srv.mode==='play'&&srv.left<=5;const cx=WW-77;R(cx,5,11,11,K);R(cx+1,6,9,9,hot?'#f2d16b':P);R(cx+5,7,1,4,K);R(cx+5,10,3,1,K);srvText(s,cx+14,5,11,hot?'#ffd23f':P,'left',true);}
   {const bx=WW-21;srvBox(bx,3,17,17,P,K);for(let i=0;i<7;i++){R(bx+5+i,8+i,2,1,K);R(bx+11-i,8+i,2,1,K);}}c.restore();   /* × closes */
   /* start and end cards: stickers, one word each */

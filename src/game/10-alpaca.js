@@ -182,7 +182,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')alpTools.hidden=true
    over and eats it in three bites. Tapping Mochi itself still rides. Empty crate: the trough only wobbles. */
 let alpTreat=null;
 const ALP_GATE={x:120,y:410},ALP_BOWL={x:176,y:272};
-function alpBowlHit(x,y){return scene==='garden'&&Math.abs(x-ALP_BOWL.x)<15&&y>ALP_BOWL.y-11&&y<ALP_BOWL.y+4;}
+const ALP_FEED_ON=false;   /* Sisi, 24 Dec 2026: "Tier füttern Funktion weg, nur darauf reiten und absteigen": the trough is hidden, its code stays */
+function alpBowlHit(x,y){return ALP_FEED_ON&&scene==='garden'&&Math.abs(x-ALP_BOWL.x)<15&&y>ALP_BOWL.y-11&&y<ALP_BOWL.y+4;}
 function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
   if(alpTreat||riding){sqHit('alpbowl',.5);return;}
   const v=alpFood();if(!v){sqHit('alpbowl',.6);try{Sfx.tick(.2);}catch(er){}return;}
@@ -223,7 +224,7 @@ function alpTreatDraw(T){if(!VEG_STK[T.k]){vgBedArt(T.k,T.x,T.y,1);return;}
   const len=b.y1-y0+1,hi=b.x1-b.x0+1,fromL=alp.x<T.x,flip=fromL?1:-1,ox=T.x-Math.round(len/2),oy=T.y-hi,cut=Math.round(len*T.bites/3);
   if(!T.bowl)ell(T.x,T.y,Math.round(len/2)-1,2,'rgba(40,80,40,.28)');
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch];if(!c)return;let nx=b.y1-y;if(!fromL)nx=len-1-nx;if(fromL?nx<cut:nx>len-1-cut)return;R(ox+nx,oy+(x-b.x0),1,1,c);}));}
-function alpFeedItems(t){const L=[];
+function alpFeedItems(t){const L=[];if(!ALP_FEED_ON)return L;
   if(scene==='garden')L.push({y:ALP_BOWL.y,d:()=>{alpBowlDraw();if(alpTreat&&alpTreat.bowl)alpTreatDraw(alpTreat);}});
   if(alpTreat&&!alpTreat.bowl){const T=alpTreat;L.push({y:T.y,d:()=>alpTreatDraw(T)});}
   return L;}
