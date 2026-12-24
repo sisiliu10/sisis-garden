@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798148830',
+      release: 'garden@1798148928',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798148830'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798148928'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6574,7 +6574,7 @@ const SV_BEASTS=[
   {k:'elephant',n:'e1',sp:9,o:0,rx:26,hit:[34,52],way:[[438,360,44,1],[462,356,8,0],[438,360,60,1],[430,354,10,0]]},
   {k:'calf',n:'e3',sp:9,o:4,rx:10,hit:[20,30],way:[[480,366,38,1],[498,358,8,0],[480,366,50,1],[490,362,10,0]]},
   {k:'elephant',n:'e2',sp:8,o:31,rx:26,hit:[34,52],way:[[574,408,40,1],[586,446,16,0],[574,408,52,1]]},
-  {k:'giraffe',n:'g1',sp:9,o:5,rx:12,hit:[26,96],way:[[402,236,70,0],[388,234,9,0],[396,236,40,0]]},
+  {k:'giraffe',n:'g1',sp:9,o:5,rx:12,hit:[26,96],way:[[378,238,70,0],[368,236,9,0],[374,238,40,0]]},
   {k:'young',n:'g2',sp:8,o:50,rx:10,hit:[20,68],way:[[538,266,44,0],[562,272,24,0],[532,262,30,0]]},
   {k:'zebra',n:'z1',sp:10,o:0,rx:13,hit:[22,36],way:[[272,364,36,1],[262,372,20,0],[280,370,30,1]]},
   {k:'zebra',n:'z2',sp:9,o:17,rx:13,hit:[22,36],way:[[244,386,60,2]]},
@@ -30402,7 +30402,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798148830"></script>
+<script src="config.js?v=1798148928"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30577,7 +30577,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:47';
+  const BUILD = '24.12. 22:48';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31596,7 +31596,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:47';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:48';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
