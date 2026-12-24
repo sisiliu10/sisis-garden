@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: der Traktor ist noch einmal ein Achtel kleiner (live)
+- Sisi: "Size: I'd make it 10–15% smaller. Tractor". Neu auf 48 x 32 Spielpixel gezeichnet (vorher 55 x 37, also 13 %), Blume und Figur gleich groß, Hände weiter am Lenkrad. Tippfläche und Stellfläche sind mitgeschrumpft.
+
 ## 24 Dec 2026, spätabends: die Blume auf dem Traktor ist gut zu erkennen (live)
 - Sisi: "man erkennt die Blume auf dem Traktor nicht so genau". Statt 5 jetzt 9 Pixel breit, vier runde weiße Blütenblätter mit hellbraunen Fugen, gelbe Mitte, Zierlinie mit Abstand daneben (`TRAC_ART2`).
 
