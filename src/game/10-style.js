@@ -33,6 +33,7 @@ var GSTYLES=[
     sky:['#80baf1','#d7f0eb'],haze:['#a8e0da','#eef3f2'],back:'courtyard', /*palette:off*/cloud:['#a8e0da','#fffdf7'],
     band:'#3c8a3a',bush:['#2f7a3a','#4f9e43','#b8e0a8'],rose:['#f4a7b9','#fffdf7'],
     lawn:['#94bc58','#679a42','#bddb82'],ground:'courtyard', /*palette:off*/wild:['#f4a7b9','#fffdf7','#c9a6e8'],
+    spot:{pool:[0,-16],ws:[0,-18]},   /* more air between them and the moon-gate wall (Sisi, 24 Dec 2026) */
     fence:'lattice',house:'pavilion',waterFeature:'lotus',lotus:1,pond:1,deck:'stone',bed:'lattice',
     path:['#cfd6da','#9f9ca2','#eef3f2'],mail:['#d9483b','#f2d16b','#8a5a36','#5a3420'],
     play:{song:true,post:'#8a5a36',postL:'#dfa868',chute:'#d9483b',chuteL:'#e9b9a9',chuteD:'#8a5a36',plank:'#c69f72',plankL:'#f2d16b',plankD:'#8a5a36',seat:'#d9483b',seatD:'#6b4430'},music:'courtyard'},
@@ -55,7 +56,7 @@ GSTYLES.forEach(s=>{if(s.id)SHOP.push({id:s.id,n:s.n,p:s.p,g:'Style'});});
    every part, then each part can be swapped on its own from any style you own. `gt` = the template, `gp` = the swapped
    parts as "h:gsneon,w:" (part letter : style id, empty = Classic), both in the coins row. */
 const GS_PARTS=[['h','House',['house','ivy']],['s','Sky',['sky','haze','back','cloud']],['g','Ground',['lawn','ground','meadows','wild','city','lamps']],
-  ['f','Fence',['band','bush','rose','fence']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs','waterFeature','lotus']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
+  ['f','Fence',['band','bush','rose','fence','spot']],['w','Water',['well','basin','birdbath','pond','deck','npond','frogs','waterFeature','lotus']],['t','Things',['play','mail','path','bed','firepit','neonflam']],['m','Music',['music']]];
 function gsFind(id){return GSTYLES.find(q=>q.id===(id||''))||GSTYLES[0];}
 function gsParts(gp){const o={};String(gp||'').split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&(k==='v'||GS_PARTS.some(p=>p[0]===k)))o[k]=v||'';});return o;}
 let gsMemo={sig:null,st:null};
@@ -1195,8 +1196,9 @@ function zhGarden(gt,w){
     R(a,b,4,1,'#83ad4e');R(a,b-1,1,1,'#b6d869');R(a+2,b-2,1,2,'#c3dc79'); /*palette:off*/
     if(j%8===0){R(a+4,b-3,1,4,'#629446');R(a+3,b-4,3,2,j%16?'#fff6d8':'#ffd088');} /*palette:off*/
   }
-  // Leave the central lawn clear around the spring.
-  for(const [x,y] of [[60,167],[64,176],[72,185],[82,194],[91,204],[94,213],[95,223],[93,233],[88,243],[85,253],[86,263],[92,273],[99,282],[109,289],[120,295],[125,304],[127,314],[128,324],[129,334],[128,343],[126,352],[125,361],[120,372],[119,389],[120,400],[120,410]]){
+  // Leave the central lawn clear around the spring. Every other stone only (Sisi, 24 Dec 2026: fewer stones), all of them in the gate.
+  const s0=23;
+  for(const [x,y] of [[60,167],[64,176],[72,185],[82,194],[91,204],[94,213],[95,223],[93,233],[88,243],[85,253],[86,263],[92,273],[99,282],[109,289],[120,295],[125,304],[127,314],[128,324],[129,334],[128,343],[126,352],[125,361],[120,372],[119,389],[120,400],[120,410]].filter((_,i)=>i%2===0||i>=s0)){
     const u=OX+x,v=OY+y;
     if(y%3===0){const d=y%2?1:-1;R(u+d*10,v+1,3,1,'#719843');R(u+d*10,v,1,1,'#d3e587');} /*palette:off*/
     zhStep(u+Math.round(1.7*Math.sin(y)),v,6+(x+y)%3,3,y);
@@ -1394,13 +1396,13 @@ function zhCrane(x,y,d,f,t,sleep,happy,mounted){
 /* Courtyard planting, paving and beds use garden coordinates. Only the textured soil
    and repeated paths are cached. Crops and selection follow the movable plot anchors. */
 function zhStep(x,y,w,h,n){
-  const tone=['#c5c6b6','#d2cdbd','#c3c4b8'][Math.abs(n)%3]; /*palette:off*/
+  const tone=['#d9c4a3','#dab78c','#d9c4a3'][Math.abs(n)%3];   /* warm sandstone (Sisi, 24 Dec 2026), not grey */
   ell(x+1,y+2,w,h,'rgba(39,70,43,.19)');
   for(let i=-h;i<=h;i++){
     const l=w-Math.max(0,Math.abs(i)*2-h)+((i+n)&1),r=w-Math.max(0,Math.abs(i-1)*2-h);
-    R(x-l,y+i+1,l+r,1,'#858b80');R(x-l,y+i,l+r,1,tone); /*palette:off*/
+    R(x-l,y+i+1,l+r,1,'#bc966c');R(x-l,y+i,l+r,1,tone);
   }
-  R(x-w+3,y-h,w,1,'#eef3f2');R(x+2,y+1,2,1,'#9f9ca2');
+  R(x-w+3,y-h,w,1,'#f6ead2');R(x+2,y+1,2,1,'#c69f72');
 }
 function zhPave(x,y,w,h){
   const horiz=w>h,len=Math.max(w,h),b=Math.min(w,h),r=rng(w*143+h);
@@ -1409,13 +1411,13 @@ function zhPave(x,y,w,h){
     if(!horiz&&len>=95){
       const offset=len>100?Math.round(Math.sin(a*.058)*4):Math.round(Math.sin(a*.067)*2);
       zhStep(x+Math.floor(w/2)+offset,y+a+Math.floor(l/2),6+pad,Math.max(2,Math.floor(l/2)-1),a);
-      a+=l;continue;
+      a+=l+8;continue;   /* a stride of grass between the stones */
     }
     const rect=(u,i,m,n,c)=>horiz?R(x+a+u,y+pad+i,m,n,c):R(x+pad+i,y+a+u,n,m,c);
     if(l<3)break;
-    rect(0,1,l,v-2,'#777e6b');rect(1,0,l-2,v,'#949784'); /*palette:off*/
-    rect(1,1,l-2,v-2,r()<.5?'#c6c3ad':'#d3cdb9');rect(2,0,l-4,1,'#e6e2cb'); /*palette:off*/
-    rect(2,2,2,1,'#eef3f2');rect(l-3,v-4,1,2,'#9f9ca2');
+    rect(0,1,l,v-2,'#bc966c');rect(1,0,l-2,v,'#c69f72');   /* the same warm sandstone as the stepping stones */
+    rect(1,1,l-2,v-2,r()<.5?'#d9c4a3':'#dab78c');rect(2,0,l-4,1,'#f6ead2');
+    rect(2,2,2,1,'#f6ead2');rect(l-3,v-4,1,2,'#c69f72');
     if(r()<.5)rect(0,0,2,2,'#5c9a3c');a+=l;
   }
 }
@@ -1487,7 +1489,7 @@ function zhShore(cx,cy,rx,ry){
   }
   for(const [u,v] of [[-60,1],[-51,-4],[52,-8],[61,1],[27,14]])gsLotus(cx+u,cy+v);
   for(const d of [-1,1]){
-    const x=cx+19*d,y=cy-24;
+    const x=cx+44*d,y=cy-21;   /* out beside the grill and the bucket, not on top of them (Sisi, 24 Dec 2026) */
     R(x-1,y-21,3,23,'#4a3830');R(x-4,y-22,9,2,'#6b4430');zhLantern(x+3*d,y-19);
   }
 }

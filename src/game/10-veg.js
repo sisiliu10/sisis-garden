@@ -501,7 +501,7 @@ function farmGarden(t,nb){
   }
   for(let j=0;j<5;j++){
     const stone=gsty().ground==='gothic',x=(stone?120:117)+Math.round(Math.sin(j*1.35)*5),y=end+15+j*6;
-    if(gsty().ground==='courtyard'){zhStep(x,y,5,2,j);continue;}
+    if(gsty().ground==='courtyard')break;   /* no stub of stones that leads nowhere (Sisi, 24 Dec 2026) */
     ell(x,y,4,2,stone?'#514c59':'#bc966c');ell(x-1,y-1,4,1,stone?'#9f9ca2':'#dab78c');
   }
   /* tidy and minimal (Sisi, 15 Dec 2026, her farm draft: beds, one path cross, the barn, trees at the edges, open meadow):
