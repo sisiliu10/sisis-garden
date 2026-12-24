@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24.12.2026 abends: Traktor schlichter, Hände am Lenkrad (live)
+- Sisi hat "Hände ans Lenkrad" und "etwas schlichter" gewählt und nach vorher/nachher "Live stellen" getippt. Anhänger und Mitfahren nicht gewählt.
+- `TRAC_ART2` neu mit ruhigen Flächen, gleiche Größe, gleiches Rot; `drawAvatar` kennt `wheel` (Arme am Lenkrad) und `bob` (Wippen).
+
+## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
+- Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
+- Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
+- Weiter rot, auch auf main: die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
+
 ## 24.12.2026 abends: Traktor kleiner, niemand steht mehr auf Baumkronen
 - Sisi: "Traktor bisschen zu groß", "nicht auf der Baumkrone", "gilt auch für andere Sachen z.B. Avatar".
 - Traktor neu gezeichnet, 53 x 38 statt 65 x 48 Pixel; die Figur bleibt gleich groß.
