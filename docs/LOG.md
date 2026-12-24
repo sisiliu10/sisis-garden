@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung, Traktor)
+- Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.
+- Traktor: leises Tuckern, solange er wirklich fährt (`buzzRide('trac')` in `tracTick`).
+- Annahme: Kippen, Schütteln und Schräghalten hat Sisi nicht ausgesucht, also nicht gebaut. Stärke nur mit einem Ersatz getestet, nicht auf einem echten iPhone gefühlt.
+
 ## 24 Dec 2026, Traktor auf der Farm (live)
 - Sisi (Bild): "add pixel tractor", "I can ride it". Ihr Traktor Pixel für Pixel übernommen (51 x 39), Farben auf Garden 72 gelegt. Steht rechts vom Farmweg über dem nächsten Beet-Platz; antippen: hingehen, einsteigen (du sitzt hinter der Scheibe), tippen oder Tasten fährt, nochmal antippen steigt aus. Er bleibt stehen, wo du aussteigst, auch nach dem Neuladen; halten und ziehen verschiebt ihn wie andere Gartensachen.
 - Räder drehen sich mit der gefahrenen Strecke, Auspuffwölkchen, leises Tuckern nur beim Anlassen, nachts Scheinwerferlicht.

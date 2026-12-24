@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13528],["10-dogsheet.js",13946],["10-shiba.js",13948],["10-coins.js",14007],["10-paths.js",14929],["10-potion.js",15055],["10-car.js",15327],["10-toys.js",15621],["10-zoo.js",15800],["10-whimsy.js",16226],["10-veg.js",16575],["10-gift.js",17676],["10-hearts.js",17738],["10-letter.js",17804],["10-travel.js",17999],["10-flora.js",18179],["10-lawn.js",18333],["10-alpaca.js",18481],["03-barn.js",18712],["10-folk.js",18926],["10-town.js",18967],["10-serve.js",19105],["10-burger.js",19391],["10-house.js",20888],["10-style.js",21210],["10-cave.js",22789],["10-arcade.js",23014],["10-crush.js",23235],["10-twofold.js",23439],["10-claw.js",23755],["10-booth.js",23940],["10-coop.js",24087],["10-egg.js",24528],["10-hive.js",24640],["11-sfx.js",24822],["12-compost-chat.js",25114],["12-safety.js",25276],["12-pinboard.js",25370],["12-records.js",25449],["12-polish.js",25493],["12-likes.js",25714],["12-levels.js",25837],["12-juice.js",25961],["12-portal.js",26164],["12-first.js",26253],["13-loop.js",26377]],"gl":3,"b":29670};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13529],["10-dogsheet.js",13947],["10-shiba.js",13949],["10-coins.js",14008],["10-paths.js",14930],["10-potion.js",15056],["10-car.js",15328],["10-toys.js",15623],["10-zoo.js",15802],["10-whimsy.js",16228],["10-veg.js",16577],["10-gift.js",17678],["10-hearts.js",17740],["10-letter.js",17806],["10-travel.js",18001],["10-flora.js",18181],["10-lawn.js",18335],["10-alpaca.js",18483],["03-barn.js",18714],["10-folk.js",18928],["10-town.js",18969],["10-serve.js",19107],["10-burger.js",19393],["10-house.js",20890],["10-style.js",21212],["10-cave.js",22791],["10-arcade.js",23016],["10-crush.js",23237],["10-twofold.js",23441],["10-claw.js",23757],["10-booth.js",23942],["10-coop.js",24089],["10-egg.js",24530],["10-hive.js",24642],["11-sfx.js",24824],["12-compost-chat.js",25116],["12-safety.js",25278],["12-pinboard.js",25372],["12-records.js",25451],["12-polish.js",25495],["12-likes.js",25716],["12-levels.js",25839],["12-juice.js",25963],["12-portal.js",26183],["12-first.js",26272],["13-loop.js",26396]],"gl":3,"b":29689};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798135535',
+      release: 'garden@1798135692',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798135535'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798135692'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -15681,7 +15681,7 @@ function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
 let pendAct=null,actFromId=null,myWaveUntil=0;
-window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
+window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);window.__hug=()=>actFx('hug',av.x,av.y,av.x+9,av.y,false,true,null);   /* the tests */
 /* a wave: a little paper bubble with a waving hand over whoever waved, for under two seconds (drawn in 13-loop.js) */
 function waveFrom(id,now){if(!id){myWaveUntil=now+1800;return;}if(ghosts[id])ghosts[id].waveUntil=now+1800;}
 function waveBubbles(t){const now=performance.now(),L=[];
@@ -15705,7 +15705,8 @@ function tickPendAct(){
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
   const now=performance.now();
-  if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
+  if(k==='hug'&&(fromMe||toMe))buzzBeat('heart');
+  else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
   if(k==='wave'){waveFrom(fromMe?null:actFromId,now);try{Sfx.bub(.55);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:ax+(Math.random()*10-5),y:ay-30-Math.random()*4,vy:-8,life:.45});if(toMe)heartBurst(bx,by,2);return;}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',snow,sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{
@@ -15980,7 +15981,7 @@ function updateAlpaca(dt){
   updatePillion();
   if(!alpTools.hidden&&(scene!=='garden'||!alpIdle()||visiting||document.querySelector('.modal.show')))alpTools.hidden=true;
   if(scene!=='garden')return;
-  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
+  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);if(av.moving&&!av.swim&&!av.jump)buzzRide('trot');return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
   const L=alpLeader();
   if(!L.me&&!pendRide){const a=L.peer.ap;
@@ -16409,7 +16410,7 @@ function fishUpdate(dt){
     F.dip=Math.max(0,F.dip-dt);
     if(F.nib.length&&F.t>=F.nib[0]){F.nib.shift();F.dip=.22;spawn({kind:'ring',x:F.bx,y:F.by,r:4,life:.6});}
     if(F.t>=F.wait){F.ph='bite';F.t=0;spawn({kind:'ring',x:F.bx,y:F.by,r:9,life:.7});spawn({kind:'ring',x:F.bx,y:F.by,r:5,life:.5});
-      try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(35);}catch(e){}}
+      try{Sfx.plop();}catch(e){}buzzBeat('bite');}
     return;}
   // the bite window: short (rare fish bite shortest); the first few catches get more time
   if(F.ph==='bite'&&F.t>=F.sp.win/1000*(fishNewbie()?1:.7)+(fishNewbie()?.6:.12)){try{if(F.sp.id!=='boot')Sfx.err();}catch(e){}sayFish(F.sp.id==='boot'?'Hm, nothing.':'Too slow, it got away …',1600);fishStreak=0;fish=null;return;}
@@ -18344,7 +18345,8 @@ function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av
   try{Sfx.hop(.3);}catch(e){}}
 function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
   if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
-  D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}}
+  D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
+  if(av.moving)buzzRide('trac');}
 window.__trac={at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
 /* ================= shop toys: bubble blaster and campfire (Sisi, 2 Dec 2026) ================= */
 // Bubble blaster: it rests on a little crate. Tap the crate: you walk over and pick it up, and while you hold it a
@@ -20973,7 +20975,7 @@ function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   if(flNow()-q.w<flGap()){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
   const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();flSave();sqHit('fl'+q.x+','+q.y,.7);
   for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
-  try{Sfx.pour(.3);}catch(e){}
+  try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
   vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
 /* the watering can (03-barn.js): watering one plant waters every other one that can take water now */
 function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<flGap())return;
@@ -21019,7 +21021,7 @@ function fwWater(q){const r=fwMine();if(!r)return;
   const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
   r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);hrtAdd(visiting.id,'water');
   sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
-  try{Sfx.pour(.3);}catch(e){}try{buzz('tick');}catch(e){}
+  try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
   if(first)earnCoins(FW_COINS,q.x,q.y-18);
   const nq=flHere().p.find(z=>z.t===q.t)||q;vgSayAt(q.x,q.y-20,flProg(nq)>=1?flName(q.k)+', fully grown':'Watered!');}
 /* at home: fold friends' new waterings into my plants, now and then */
@@ -28872,8 +28874,10 @@ function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.se
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
 /* the iOS app (Capacitor): real Taptic Engine taps instead of the switch trick */
 const BUZZ_CAP={tap:'LIGHT',tick:'LIGHT',drop:'MEDIUM',double:'MEDIUM',win:'HEAVY'};
-function buzzCap(kind){try{const H=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(!H)return false;
-  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});return true;}
+function capHaptics(){const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Haptics||null;}
+function capTick(H){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}
+function buzzCap(kind){try{const H=capHaptics();if(!H)return false;
+  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){capTick(H);return true;}
   H.impact({style:BUZZ_CAP[kind]||'LIGHT'});if(kind==='double')setTimeout(()=>{try{H.impact({style:'LIGHT'});}catch(e){}},90);return true;}catch(e){return false;}}
 function buzzNow(kind){buzzN++;if(buzzCap(kind))return;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
@@ -28884,6 +28888,21 @@ function buzzLive(kind){if(navigator.vibrate||window.Capacitor&&window.Capacitor
    so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
 function buzzAt(ts){buzzN++;if(navigator.vibrate){const p=[];let t=0;ts.forEach(x=>{p.push(Math.max(1,x-t),14);t=x+14;});p[0]=Math.max(1,p[0]);try{navigator.vibrate([0].concat(p));}catch(e){}return;}
   ts.forEach(x=>setTimeout(()=>{try{buzzIOS(1);}catch(e){}},x));}
+/* little rhythms (Sisi, 24 Dec 2026): a fish bites (hard tugs), water dribbles while you pour, a heartbeat in a hug, Mochi's
+   tock-tock, the tractor's putter. [ms, strength]: H hard, M medium, L light, s the faintest tick. The iOS app plays them
+   with the Taptic Engine, Android by vibrate; iPhone Safari can't, it gets the one plain tick. A new one replaces the last. */
+const BEATS={bite:[[0,'H'],[80,'H'],[210,'H'],[290,'H'],[460,'M']],pour:[[0,'s'],[90,'s'],[150,'s'],[270,'s'],[340,'s'],[470,'s'],[550,'s'],[700,'s'],[830,'s'],[1000,'s'],[1200,'s']],
+  heart:[[0,'M'],[140,'L'],[780,'M'],[920,'L'],[1560,'M'],[1700,'L']],trot:[[0,'L'],[110,'s']],trac:[[0,'s']]};
+const BEAT_CAP={H:'HEAVY',M:'MEDIUM',L:'LIGHT'},BEAT_MS={H:45,M:24,L:12,s:6},BEAT_RIDE={trot:286,trac:125},beatLog=[];
+let beatT=[],beatEnd=0,rideAt=0;
+function buzzBeat(kind){const b=BEATS[kind],H=capHaptics();beatLog.push(kind);if(beatLog.length>40)beatLog.shift();
+  beatT.forEach(clearTimeout);beatT=[];beatEnd=performance.now()+b[b.length-1][0]+60;
+  if(H)beatT=b.map(([at,p])=>setTimeout(()=>{try{if(p==='s')capTick(H);else H.impact({style:BEAT_CAP[p]});}catch(e){}},at));
+  else if(navigator.vibrate){const v=[];let t=0;b.forEach(([at,p])=>{if(v.length)v.push(at-t);v.push(BEAT_MS[p]);t=at+BEAT_MS[p];});try{navigator.vibrate(v);}catch(e){}}
+  else if(!BEAT_RIDE[kind])buzz('tap');}
+/* called every frame while you really ride or drive; keeps its own time and lets a running rhythm (a hug) finish */
+function buzzRide(kind){const now=performance.now();if(now<rideAt||now<beatEnd)return;rideAt=now+BEAT_RIDE[kind];buzzBeat(kind);}
+window.__beats=()=>beatLog.slice();
 let ptrDownNow=false;
 addEventListener('pointerdown',()=>{ptrDownNow=true;},true);
 addEventListener('pointerup',()=>{ptrDownNow=false;if(buzzWant){const k=buzzWant;buzzWant=null;buzzNow(k);}},true);
@@ -29665,7 +29684,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798135535"></script>
+<script src="config.js?v=1798135692"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29840,7 +29859,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 19:05';
+  const BUILD = '24.12. 19:08';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30860,7 +30879,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 19:05';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 19:08';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

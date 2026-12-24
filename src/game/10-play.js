@@ -44,7 +44,7 @@ function openActMenu(p,cx,cy){actArt();actMenu.dataset.p=p.id;{const old=actMenu
 function peerAt(lx,ly){const ps=livePeers().filter(p=>p.scene==='garden'&&(!p.swim||p.sg));let best=null,bd=1e9;ps.forEach(p=>{const d=Math.hypot(lx-p.x,(ly-(p.y-11))*.6);if(Math.abs(lx-p.x)<10&&ly>p.y-28&&ly<p.y+4&&d<bd){bd=d;best=p;}});return best;}
 function peerById(id){return livePeers().find(p=>p.id===id);}
 let pendAct=null,actFromId=null,myWaveUntil=0;
-window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);   /* the tests */
+window.__actMenu=(cx,cy,u)=>openActMenu({id:'test-peer',u:u||'test-peer',sg:null},cx,cy);window.__wave=()=>waveFrom(null,performance.now()+60000);window.__hug=()=>actFx('hug',av.x,av.y,av.x+9,av.y,false,true,null);   /* the tests */
 /* a wave: a little paper bubble with a waving hand over whoever waved, for under two seconds (drawn in 13-loop.js) */
 function waveFrom(id,now){if(!id){myWaveUntil=now+1800;return;}if(ghosts[id])ghosts[id].waveUntil=now+1800;}
 function waveBubbles(t){const now=performance.now(),L=[];
@@ -68,7 +68,8 @@ function tickPendAct(){
 function heartBurst(x,y,n){for(let i=0;i<n;i++)spawn({kind:'heart',x:x+(Math.random()*14-7),y:y-20-Math.random()*6,vx:(Math.random()-.5)*14,vy:-14-Math.random()*10,life:1.1+Math.random()*.6});}
 function actFx(k,ax,ay,bx,by,fromMe,toMe,toId,snow=snowFight()){
   const now=performance.now();
-  if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
+  if(k==='hug'&&(fromMe||toMe))buzzBeat('heart');
+  else if(toMe){try{buzz(k==='push'||k==='balloon'?'drop':'double');}catch(e){}}
   if(k==='wave'){waveFrom(fromMe?null:actFromId,now);try{Sfx.bub(.55);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'spark',x:ax+(Math.random()*10-5),y:ay-30-Math.random()*4,vy:-8,life:.45});if(toMe)heartBurst(bx,by,2);return;}
   if(k==='swing'){for(let i=0;i<5;i++)spawn({kind:'spark',x:bx+(Math.random()*12-6),y:by-14-Math.random()*8,vy:-10,life:.5});if(toMe&&mySeat!==null){swV+=swV<-.3?-.4:1.7;}return;}
   if(k==='balloon'){const d=Math.min(.9,.35+Math.hypot(bx-ax,by-ay)/260);spawn({kind:'balloon',snow,sx:ax,sy:ay-18,tx:bx,ty:by-14,x:ax,y:ay-18,life:d,onHit:()=>{
@@ -343,7 +344,7 @@ function updateAlpaca(dt){
   updatePillion();
   if(!alpTools.hidden&&(scene!=='garden'||!alpIdle()||visiting||document.querySelector('.modal.show')))alpTools.hidden=true;
   if(scene!=='garden')return;
-  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);return;}
+  if(riding){alp.x=av.x;alp.y=av.y;alpRideTick(dt);if(av.moving&&!av.swim&&!av.jump)buzzRide('trot');return;}
   if(alpDrop){alp.x=alp.hx=alp.tx=alpDrop.x;alp.y=alp.hy=alp.ty=alpDrop.y;alp.next=performance.now()+4000;alpDrop=null;}
   const L=alpLeader();
   if(!L.me&&!pendRide){const a=L.peer.ap;

@@ -290,5 +290,6 @@ function tracExit(){const D=drive;drive=null;lastPres='';av.kh=0;av.run=false;av
   try{Sfx.hop(.3);}catch(e){}}
 function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
   if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
-  D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}}
+  D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
+  if(av.moving)buzzRide('trac');}
 window.__trac={at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks

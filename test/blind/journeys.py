@@ -93,6 +93,7 @@ def sow_and_water(pw, chk, device):
         chk("tapping it waters it: a third of the time left goes", tag("Watered") and F()["plants"][0]["prog"] >= p0 + .3, str(F()))
         c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
         chk("right after, it is still freshly watered", tag("Freshly watered"))
+        chk("the phone dribbles along, once per watering", pg.evaluate("()=>window.__beats()") == ["pour"], str(pg.evaluate("()=>window.__beats()")))
         pg.evaluate("()=>{window.__flSkip=11*60e3}")
         chk("after its time it is grown", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] >= 1, 3000), str(F()))
         pg.wait_for_timeout(3200)
@@ -676,6 +677,7 @@ def fishing(pw, chk, device):
         bit = wait_text_fn(pg, lambda: pg.evaluate("()=>window.__fishPh()") == "bite", 20000)
         chk("walk onto the dock, cast, and a fish bites", bit)
         if not bit: return
+        chk("the phone tugs when it bites (Sisi, 24 Dec 2026)", "bite" in pg.evaluate("()=>window.__beats()"))
         vw, vh = pg.evaluate("()=>[innerWidth,innerHeight]")
         c.point(vw / 2, vh / 2)
         card = pg.get_by_text(re.compile(r"^(TAP|CLICK) ×\d+$"))
@@ -882,6 +884,8 @@ def tractor(pw, chk, device):
         if not got: return
         if c.mobile: c.point(*pg.evaluate("()=>window.__garden(70,870)")); pg.wait_for_timeout(5000)
         else: pg.keyboard.down("ArrowUp"); pg.wait_for_timeout(700); pg.keyboard.up("ArrowUp"); pg.wait_for_timeout(300)
+        n = pg.evaluate("()=>window.__beats().filter(k=>k==='trac').length"); pg.wait_for_timeout(500)
+        chk("the phone putters while it drives, and is still when it stands", n >= 4 and pg.evaluate("()=>window.__beats().filter(k=>k==='trac').length") == n, str(n))
         m = T("me"); chk("it drives where you want", T("on") and abs(m[0] - a0[0]) + abs(m[1] - a0[1]) > 30, str(m))
         if c.mobile: c.point(*T("spot"))
         else: pg.keyboard.press("Space")
@@ -1819,6 +1823,8 @@ def friend_hearts(pw, chk, device):
         chk("her points are in her own row", row is not None and row["p"].get("uid-andre") == 1, str(row))
         pg.evaluate("()=>{const r=document.getElementById('c').getBoundingClientRect();window.__actMenu(r.left+r.width/2,r.top+r.height*.6,'uid-andre');}"); pg.wait_for_timeout(300)
         chk("tap him: the card shows one heart", seen(pg.locator("#actMenu .ahrt canvas[aria-label='1 heart']")))
+        pg.evaluate("()=>window.__hug()")
+        chk("a hug beats like a heart (Sisi, 24 Dec 2026)", pg.evaluate("()=>window.__beats()")[-1:] == ["heart"], str(pg.evaluate("()=>window.__beats()")))
     finally:
         c.close()
 
@@ -3450,6 +3456,16 @@ def alpaca_ride(pw, chk, device):
         c.point(*pg.evaluate("()=>window.__alpSpot()"))
         chk("tapping the alpaca: you ride it, no card", wait_text_fn(pg, riding, 6000) and not seen(pg.locator("#alpM.show")))
         pg.wait_for_timeout(800)
+        # the iOS app's Taptic Engine, played by a stand-in that writes down what it is asked for (Sisi, 24 Dec 2026)
+        pg.evaluate("""()=>{const L=window.__hap=[],p=()=>Promise.resolve();window.Capacitor={isNativePlatform:()=>true,Plugins:{Haptics:{impact:o=>{L.push(o.style);return p();},
+            notification:p,selectionStart:p,selectionChanged:()=>{L.push('tick');return p();},selectionEnd:p}}};}""")
+        still = pg.evaluate("()=>window.__beats().length")
+        pg.wait_for_timeout(500)
+        chk("standing still on it: no buzz", pg.evaluate("()=>window.__beats().length") == still)
+        pg.keyboard.down("ArrowLeft"); pg.wait_for_timeout(450); pg.keyboard.up("ArrowLeft"); pg.keyboard.down("ArrowRight"); pg.wait_for_timeout(450); pg.keyboard.up("ArrowRight"); pg.wait_for_timeout(500)
+        hap = pg.evaluate("()=>window.__hap")
+        chk("riding: a soft tock-tock in the app", 4 <= len(hap) <= 10 and hap[:4] == ["LIGHT", "tick"] * 2, str(hap))
+        pg.evaluate("()=>{delete window.Capacitor;}")
         c.point(*pg.evaluate("()=>window.__alpSpot()"))
         chk("a tap on it again: you get off", wait_text_fn(pg, lambda: not riding(), 4000))
         pg.wait_for_timeout(1200)
