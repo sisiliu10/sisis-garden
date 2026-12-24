@@ -189,11 +189,20 @@ function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
   const m=vgMine();if(!--m.b[v.k])delete m.b[v.k];vgSave();
   alpTreat={k:v.k,x:ALP_BOWL.x,y:ALP_BOWL.y-4,bites:0,eat:0,bowl:true};sqHit('alpbowl',1);try{Sfx.drop();}catch(er){}buzz('drop');
   const st=alpMine();if(st.z){st.z=0;alpSave();}alpGoTreat();}
-function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y;sqDraw('alpbowl',x,y,24,8,()=>{
+/* the trough in the game's one sprite language (24 Dec 2026: it was a flat box without outline): ink outline, a lit front rim,
+   two planks with a seam, little legs, hay heaped over the back rim (so it reads as a feeding trough), snow on the front
+   rim's ends in December */
+const ALP_HAY=[[-10,3,0],[-6,4,1],[-1,3,0],[3,5,1],[8,2,0]];   /* hay tufts: left edge, width, one row higher */
+function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y,OL='#3b2a22';sqDraw('alpbowl',x,y,24,8,()=>{
   ell(x,y+1,12,2,'rgba(40,80,40,.28)');
-  R(x-11,y-8,22,1,'#dfa868');R(x-11,y-7,22,2,'#5a3420');R(x-11,y-7,1,2,'#dfa868');R(x+10,y-7,1,2,'#dfa868');
-  R(x-11,y-5,22,4,'#c99b5c');R(x-11,y-5,22,1,'#dfa868');R(x-11,y-3,22,1,'#bc966c');R(x-11,y-1,22,1,'#a06c48');
-  R(x-10,y,2,1,'#6b4430');R(x+8,y,2,1,'#6b4430');});}
+  R(x-10,y-1,2,2,OL);R(x+8,y-1,2,2,OL);R(x-9,y-1,1,1,'#6b4430');R(x+9,y-1,1,1,'#6b4430');   /* legs */
+  R(x-12,y-9,24,9,OL);   /* the outline */
+  R(x-11,y-8,22,1,'#8a5a36');R(x-11,y-7,22,1,'#5a3420');   /* the back rim, the dark inside */
+  R(x-11,y-6,22,1,'#dab78c');R(x-11,y-5,22,2,'#c99b5c');R(x-11,y-3,22,1,'#8a5a36');R(x-11,y-2,22,1,'#a06c48');   /* front rim, plank, seam, plank */
+  R(x-11,y-5,1,2,'#dfa868');R(x+10,y-5,1,2,'#a06c48');   /* light from the top left */
+  R(x-11,y-7,22,1,'#caa476');   /* the hay fills the inside, heaped over the back rim */
+  ALP_HAY.forEach(([o,w,up])=>{const hx=x+o,hy=y-8-up;R(hx,hy-1,w,1,OL);R(hx,hy,w,2+up,'#f2d16b');R(hx+w-1,hy,1,1+up,'#caa476');});
+  if(winterOn()){R(x-11,y-6,5,1,SNW.hi);R(x-6,y-6,2,1,SNW.b);R(x+5,y-6,3,1,SNW.b);R(x+8,y-6,3,1,SNW.hi);}});}
 function alpGoTreat(){const T=alpTreat;if(!T)return;const side=alp.x<T.x?-1:1;let tx=T.x+side*20,ty=T.y+1;
   if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>12){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;T.way=true;}else T.way=false;
   alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;}

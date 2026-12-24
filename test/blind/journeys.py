@@ -1468,7 +1468,7 @@ def password_login(pw, chk, device):
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
         pg.keyboard.type("12")
-        chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""))
+        chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""), pg.evaluate("()=>[document.activeElement.id,document.getElementById('gTok').value,[...document.querySelectorAll('#gBoxes .gbx')].map(b=>b.innerText+'|'+b.className).join(',')].join(' / ')"))
         pg.keyboard.type("34"); pg.wait_for_timeout(1500)
         chk("four digits of a 6-digit code do not go in on their own", not pg.evaluate("()=>(window.__vo||[]).length"))
         c.press(c.btn("Enter the garden"))
@@ -3558,3 +3558,38 @@ def map_winter(pw, chk, device):
 
 
 JOURNEYS += [("D map winter", map_winter, DESKTOP), ("P map winter", map_winter, PHONE)]
+
+
+def alpaca_trough(pw, chk, device):
+    """Mochi's trough (Sisi, 23 Dec 2026): a tap puts the cheapest crate vegetable in, Mochi walks over and eats it.
+    24 Dec 2026: plants are never sown onto the trough, a plant standing in front of it keeps its tap, and it has hay."""
+    import json
+    c = Ctx(pw, device); pg = c.pg
+    me = uid("trg"); now = int(time.time() * 1000)
+    plant = {"p": [{"k": "sunflower", "x": 178, "y": 280, "t": now - 1500000, "b": 0, "w": 0}], "v": 1}   # sown before the trough came (23 Dec)
+    c.context.add_init_script("Object.defineProperty(window,'__store',{configurable:true,get(){return undefined;},set(v){v['gardens/%s/x/flora']={path:'gardens/%s/x/flora',data:%s};"
+                              "Object.defineProperty(window,'__store',{value:v,writable:true,configurable:true});}});" % (me, me, json.dumps(plant)))
+    F = lambda: pg.evaluate("()=>window.__flora_state()")
+    treat = lambda: pg.evaluate("()=>window.__alpTreat()")
+    try:
+        pg.goto(BASE + "?u=" + me)
+        box = pg.get_by_placeholder("Your name"); box.wait_for(state="visible"); box.fill("Tr")
+        c.body(); c.press(c.btn("Into the garden →")); pg.wait_for_timeout(1800); c.home(); pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('meadow')}"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>window.__alpAt(60,230)"); pg.evaluate("()=>window.__alpCrate({carrot:2})")
+        chk("the old plant is there in front of the trough", wait_text_fn(pg, lambda: F()["n"] == 1, 6000), str(F()))
+        chk("no new plant can be sown onto the trough", not pg.evaluate("()=>window.__flFreeAt(176,272)") and not pg.evaluate("()=>window.__flFreeAt(176,288)"))
+        (x0, y0), (x1, y1) = pg.evaluate("()=>[window.__garden(164,259),window.__garden(170,266)]")
+        hay = color_share(pg, {"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0}, [(242, 209, 107)])
+        chk("hay lies in the trough", hay > 0.05, str((hay, x0, y0, x1, y1)))
+        p0 = F()["plants"][0]["prog"]
+        c.point(*pg.evaluate("()=>window.__garden(178,273)"))
+        chk("a tap on the plant in front of the trough waters it, the trough stays empty", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] > p0 + .01, 6000) and treat() is None, str((p0, treat(), F())))
+        c.point(*pg.evaluate("()=>window.__garden(165,268)"))
+        chk("a tap on the trough beside the plant: the carrot pops in", wait_text_fn(pg, lambda: (treat() or {}).get("k") == "carrot", 3000), str(treat()))
+        chk("Mochi walks over and eats it up", wait_text_fn(pg, lambda: treat() is None, 25000), str(treat()))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D alpaca trough", alpaca_trough, DESKTOP), ("P alpaca trough", alpaca_trough, PHONE)]

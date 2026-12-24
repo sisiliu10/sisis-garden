@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10144],["08-ideas.js",10421],["09-cuelume.js",10510],["09-sound.js",12562],["10-play.js",12890],["10-fish.js",13508],["10-dogsheet.js",13926],["10-shiba.js",13928],["10-coins.js",13987],["10-paths.js",14907],["10-potion.js",15033],["10-car.js",15305],["10-toys.js",15445],["10-zoo.js",15624],["10-whimsy.js",16050],["10-veg.js",16399],["10-gift.js",17497],["10-hearts.js",17559],["10-letter.js",17625],["10-travel.js",17820],["10-flora.js",17977],["10-lawn.js",18129],["10-alpaca.js",18277],["03-barn.js",18498],["10-folk.js",18712],["10-town.js",18753],["10-serve.js",18891],["10-burger.js",19176],["10-house.js",20672],["10-style.js",20994],["10-cave.js",22573],["10-arcade.js",22798],["10-crush.js",23019],["10-twofold.js",23223],["10-claw.js",23539],["10-booth.js",23724],["10-coop.js",23871],["10-egg.js",24312],["10-hive.js",24424],["11-sfx.js",24606],["12-compost-chat.js",24895],["12-safety.js",25057],["12-pinboard.js",25151],["12-records.js",25230],["12-polish.js",25274],["12-likes.js",25495],["12-levels.js",25618],["12-juice.js",25742],["12-portal.js",25945],["12-first.js",26034],["13-loop.js",26158]],"gl":3,"b":29434};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17499],["10-hearts.js",17561],["10-letter.js",17627],["10-travel.js",17822],["10-flora.js",17979],["10-lawn.js",18133],["10-alpaca.js",18281],["03-barn.js",18511],["10-folk.js",18725],["10-town.js",18766],["10-serve.js",18904],["10-burger.js",19189],["10-house.js",20685],["10-style.js",21007],["10-cave.js",22586],["10-arcade.js",22811],["10-crush.js",23032],["10-twofold.js",23236],["10-claw.js",23552],["10-booth.js",23737],["10-coop.js",23884],["10-egg.js",24325],["10-hive.js",24437],["11-sfx.js",24619],["12-compost-chat.js",24908],["12-safety.js",25070],["12-pinboard.js",25164],["12-records.js",25243],["12-polish.js",25287],["12-likes.js",25508],["12-levels.js",25631],["12-juice.js",25755],["12-portal.js",25958],["12-first.js",26047],["13-loop.js",26171]],"gl":3,"b":29447};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798068100',
+      release: 'garden@1798115365',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798068100'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798115365'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12399,6 +12399,8 @@ cvs.addEventListener('pointerdown',beginTravelTouch);
    standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
 function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
   const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
+  if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
 window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};   /* the tests: the alpaca stands still here */
 function gardenDown(e){
   if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
@@ -12424,7 +12426,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
+  if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)
@@ -20731,6 +20733,7 @@ function flFree(x,y,m){
   if(Math.hypot((x-FOUNT.x)/36,(y-FOUNT.y)/17)<1)return false;
   if(x>36&&x<96&&y<178)return false;   // the cottage's front
   if(Math.abs(x-MAILBOX.x)<16&&y<MAILBOX.y+14)return false;
+  if(Math.abs(x-ALP_BOWL.x)<20&&y>ALP_BOWL.y-14&&y<ALP_BOWL.y+22)return false;   /* Mochi's trough (10-alpaca.js) */
   if(blocked(x,y)||blocked(x-6,y)||blocked(x+6,y)||isWater(x,y))return false;
   return !m.p.some(q=>Math.hypot(q.x-x,(q.y-y)*1.4)<FL_GAP);}
 function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x1),ay=clamp(av.y,FL_ZONE.y0,FL_ZONE.y1);
@@ -20832,6 +20835,7 @@ function openFloraSeeds(){
   vgM.classList.add('show');}
 // for the tests
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
+window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
 /* ================= wild patches in the lawn (Sisi, 10 Dec 2026) =================
    First the whole lawn grew and you mowed all of it (6 Dec). Sisi: "no fun to mow the whole lawn". Now, while you're away,
@@ -21172,11 +21176,20 @@ function alpBowlTap(){if(visiting){sqHit('alpbowl',.5);return;}
   const m=vgMine();if(!--m.b[v.k])delete m.b[v.k];vgSave();
   alpTreat={k:v.k,x:ALP_BOWL.x,y:ALP_BOWL.y-4,bites:0,eat:0,bowl:true};sqHit('alpbowl',1);try{Sfx.drop();}catch(er){}buzz('drop');
   const st=alpMine();if(st.z){st.z=0;alpSave();}alpGoTreat();}
-function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y;sqDraw('alpbowl',x,y,24,8,()=>{
+/* the trough in the game's one sprite language (24 Dec 2026: it was a flat box without outline): ink outline, a lit front rim,
+   two planks with a seam, little legs, hay heaped over the back rim (so it reads as a feeding trough), snow on the front
+   rim's ends in December */
+const ALP_HAY=[[-10,3,0],[-6,4,1],[-1,3,0],[3,5,1],[8,2,0]];   /* hay tufts: left edge, width, one row higher */
+function alpBowlDraw(){const x=ALP_BOWL.x,y=ALP_BOWL.y,OL='#3b2a22';sqDraw('alpbowl',x,y,24,8,()=>{
   ell(x,y+1,12,2,'rgba(40,80,40,.28)');
-  R(x-11,y-8,22,1,'#dfa868');R(x-11,y-7,22,2,'#5a3420');R(x-11,y-7,1,2,'#dfa868');R(x+10,y-7,1,2,'#dfa868');
-  R(x-11,y-5,22,4,'#c99b5c');R(x-11,y-5,22,1,'#dfa868');R(x-11,y-3,22,1,'#bc966c');R(x-11,y-1,22,1,'#a06c48');
-  R(x-10,y,2,1,'#6b4430');R(x+8,y,2,1,'#6b4430');});}
+  R(x-10,y-1,2,2,OL);R(x+8,y-1,2,2,OL);R(x-9,y-1,1,1,'#6b4430');R(x+9,y-1,1,1,'#6b4430');   /* legs */
+  R(x-12,y-9,24,9,OL);   /* the outline */
+  R(x-11,y-8,22,1,'#8a5a36');R(x-11,y-7,22,1,'#5a3420');   /* the back rim, the dark inside */
+  R(x-11,y-6,22,1,'#dab78c');R(x-11,y-5,22,2,'#c99b5c');R(x-11,y-3,22,1,'#8a5a36');R(x-11,y-2,22,1,'#a06c48');   /* front rim, plank, seam, plank */
+  R(x-11,y-5,1,2,'#dfa868');R(x+10,y-5,1,2,'#a06c48');   /* light from the top left */
+  R(x-11,y-7,22,1,'#caa476');   /* the hay fills the inside, heaped over the back rim */
+  ALP_HAY.forEach(([o,w,up])=>{const hx=x+o,hy=y-8-up;R(hx,hy-1,w,1,OL);R(hx,hy,w,2+up,'#f2d16b');R(hx+w-1,hy,1,1+up,'#caa476');});
+  if(winterOn()){R(x-11,y-6,5,1,SNW.hi);R(x-6,y-6,2,1,SNW.b);R(x+5,y-6,3,1,SNW.b);R(x+8,y-6,3,1,SNW.hi);}});}
 function alpGoTreat(){const T=alpTreat;if(!T)return;const side=alp.x<T.x?-1:1;let tx=T.x+side*20,ty=T.y+1;
   if((alp.y<ALP_GATE.y)!==(ty<ALP_GATE.y)&&Math.abs(alp.x-ALP_GATE.x)>12){tx=ALP_GATE.x;ty=alp.y<ALP_GATE.y?ALP_GATE.y-8:ALP_GATE.y+10;T.way=true;}else T.way=false;
   alp.tx=tx;alp.ty=ty;alp.next=performance.now()+1e9;}
@@ -29429,7 +29442,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798068100"></script>
+<script src="config.js?v=1798115365"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29603,7 +29616,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 00:21';
+  const BUILD = '24.12. 13:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30623,7 +30636,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 00:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 13:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
