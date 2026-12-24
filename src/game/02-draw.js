@@ -247,6 +247,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
   if(o.cheer)CHEER_ARM.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch==='.')return;const c=ch==='O'?O:ch==='d'?ad:ac;r(i-3,y+1,1,1,c);r(16-i,y+1,1,1,c);}));   // both arms up (a crop held high, 10-veg.js)
   else if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
+  else if(o.wheel){}   // both hands on a steering wheel: drawn over the clothes, below
   else{r(1,12,1,5,O);r(2,12,2,5,ac);r(2,16,2,1,ad);r(2,17,2,1,sk);if(!o.sip){r(12,12,1,5,O);r(10,12,2,5,ac);r(10,16,2,1,ad);r(10,17,2,1,sk);}}   // o.sip: the right arm is up, drinking a potion
   }
   if(mus){r(3,12,8,6,tc);r(3,17,8,1,td);r(2,15,1,3,O);r(11,15,1,3,O);}   // a broad chest
@@ -259,6 +260,9 @@ function drawAvatar(ctx,fx,fy,look,o){
     [[3,1],[4,2],[6,1],[7,2],[9,1],[10,1]].forEach(([x,h])=>r(x,20,1,h,x%3?tc:d));}   // babydoll flare over the skirt, uneven pointed hem
   if(fur)furCoat(r,back,o,O,B==='dress'?bc:B==='swim'?sk:look.top,sk);
   if(shrug)shrugDraw(r,back,o,O);
+  if(o.wheel){const w=(a,b,n,h,c)=>r(o.wheel>0?a:14-a-n,b,n,h,c),k=o.bob||0;   // driving the tractor (10-car.js): one arm across the chest, one straight ahead
+    w(1,12,1,4,O);w(2,12,2,3,ac);w(4,14,7,1,ad);w(2,15,10,2,ac);w(2,17,11,1,O);w(12,15+k,2,2,sk);w(14,15+k,1,1,sk);
+    w(10,12,4,2,ac);w(11,11,3,1,O);w(14,11+k,2,2,sk);w(12,14,2,1,O);}
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){
