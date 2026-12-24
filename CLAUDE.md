@@ -49,9 +49,10 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 880 x 440,
-  always golden hour (no night, no winter), the whole height on the screen, the view follows sideways, sky and Kilimanjaro (`svSky`) move
-  slower. Sprites come from a small sculptor (`svPix`: ellipses, limbs, flat tones lit from the top left), colours Garden 72 plus mixes (`SVC`).
+- Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 720 x 620,
+  always golden hour (no night, no winter). Built like the garden (Sisi, same evening: "vom Layout näher an den anderen Welten, einheitlich, aber
+  unterschiedliche Stile"): name (`svTitle`) and Kilimanjaro on top, tent, fire, watering hole, one straight path down; calm flat ground with tufts,
+  soft oval shadows, crowns from the farm trees' recipe (`svCrown`). A phone shows the middle (`SV_CX`), the view goes up and down. Sprites come from a small sculptor (`svPix`), colours Garden 72 plus mixes (`SVC`).
   Animals by the clock (`SV_BEASTS`), tap one: photo and a fact (`SV_SAY`); chairs by the fire, the jeep (`svRide`); presence `sv` 1-6. Nothing is
   stored, no coins. No brand names. On the map south east (`wmSafari`). Journey "safari".
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with

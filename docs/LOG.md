@@ -8,6 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, nachts: neue Welt Safari (Entwurf)
 - Sisi: "add a new world (pls inspired by Tanzania)" mit ausführlicher Bildbeschreibung (Kilimandscharo, Akazien, Baobab, Wasserloch, Zelt-Camp, Jeep, Ballons, goldene Stunde). Alles selbst gezeichnet, in `03-safari.js`.
 - Machen kann man: laufen, am Feuer sitzen, Jeep fahren, Tiere fotografieren (je ein kurzer Fakt), Freunde treffen.
+- Zweite Runde (Sisi: "vom Layout näher an den anderen Welten, einheitlich, aber unterschiedliche Stile", Pixel kritisch prüfen): Aufbau jetzt wie im Garten (Name und Berg oben, Zelt, Feuer, Wasserloch, gerader Weg nach unten, Blick geht hoch und runter statt seitwärts), ruhiger Boden mit Grasbüscheln, runde Schatten, Baumkronen nach dem Rezept der Farmbäume; Berg, Baobab, Flamingos, Gazellen und Stühle neu gemalt.
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
 
 ## 24 Dec 2026, spätabends: ruhigere Baumkronen
