@@ -10,7 +10,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Zauberstab: erst neu ohne Schleife, dann schickte Sisi ihr eigenes Bild ("more like this"): Wunschkarte ist jetzt dieses Bild auf unserem Pixelraster (171 x 96, ihre Farben, `tools/wish_sky.py`), mit richtiger Schleife, Hügeln, Häuschen und Blumen; Sterne, Sternenstaub, Rauch und Glühwürmchen bewegen sich.
 - Sisi zum ? oben: "sieht komisch aus": jetzt ein kleiner Zauberstab (drei Varianten gezeigt).
 - Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
-- Offen: alte Wünsche liegen noch in den öffentlichen Zeilen der Spieler (`gardens/<uid>/x/ideas`), löschen nur mit Sisis OK.
+- Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
 
 ## 24 Dec 2026, nachts: das Tier-Album ist weg
 - Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
