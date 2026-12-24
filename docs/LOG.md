@@ -9,8 +9,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
 - Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Die Liste und die Abstimmung öffnet nur Sisi, mit einem Tipp auf den Himmel.
 - Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Auch weg (Sisi, zweite Runde): "All wishes", "Whisper to the gardener", der Hinweis zum Melden. Geblieben: Melden/Blockieren beim Tippen auf einen Spieler oder ⋯, Abmelden, Konto löschen.
-- Dritte Runde (Sisi: klarer ein Feature-Wunsch, aber verspielt): "Psst … what is this game missing? Wish for it, and it might just grow here.", im Feld "I wish the game had …".
+- Dritte Runde (Sisi: klarer ein Feature-Wunsch, aber verspielt): "Got an idea for the game? Make a wish, and we might build it.", im Feld "I wish the game had …".
 - Annahme: Als Kontaktweg für Apple gelten Impressum/Support-Link und die Wunschkarte; Spieler können vorerst nicht abstimmen.
+
+## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
+- Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
+- "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
+
+## 24 Dec 2026, Grill nach Sisis Bild
+- Sisi (Bild): "garden grills should look like this". Erste Fassung (schräg, 31 x 36, alle Teile aus dem Bild): "ne sieht mir zu komplex aus". Jetzt schlicht und von vorn: zwei Holzpfosten, Querstange, schwarze Wanne mit Glut (`GRILL_ART` in `10-fish.js`, 19 x 18, Garden 72). Danach Sisi: "die 2 Balken sind mir zu klobig": Pfosten 2 statt 3 Pixel breit und kürzer, Stange dünner.
+- Die Glut glimmt immer, nachts leuchtet sie, im Dezember Schnee auf den Pfosten. `GRILL.x` 92 (2 Pixel weiter links), Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.
 
 ## 24 Dec 2026, evening: Mochi ist fest (live)
 - Sisi: "gehe sicher dass man mit dem Traktor nicht durch das lama fahren kann". Nach dem Spucken ging es etwa 3 Sekunden lang. Jetzt hält `alpSolid` (`10-car.js`) Traktor und Sportwagen immer davor an, und Mochi läuft nicht in dich oder durch den geparkten Traktor.

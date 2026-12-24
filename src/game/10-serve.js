@@ -16,8 +16,8 @@ function srvToday(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+
 function srvPaidToday(){try{const o=JSON.parse(localStorage.getItem(srvDayKey()));return o&&o.d===srvToday()?o.n|0:0;}catch(e){return 0;}}
 function srvMarkPaid(){try{localStorage.setItem(srvDayKey(),JSON.stringify({d:srvToday(),n:srvPaidToday()+1}));}catch(e){}}
 /* berries in your crate (the bush's berries and strawberries both count) */
-function srvBerries(){try{const b=vgMine().b||{};return (b.berry||0)+(b.straw||0);}catch(e){return 0;}}
-function srvUseBerry(){try{const m=vgMine(),b=m.b;const k=b.berry?'berry':b.straw?'straw':null;if(!k)return;b[k]--;if(b[k]<=0)delete b[k];vgSave();}catch(e){}}
+function srvBerries(){try{const b=vgCrateB();return (b.berry||0)+(b.straw||0);}catch(e){return 0;}}
+function srvUseBerry(){try{const b=vgCrateB(),k=b.berry?'berry':b.straw?'straw':null;if(k)vgTake(k,1);}catch(e){}}
 function srvSnd(k,a){try{Sfx[k](a);}catch(e){}}
 /* Sisi 15 Dec 2026: a guest who leaves without a drink gives a soft grunt and a sigh (generated, no samples) */
 function srvHuff(){try{if(document.hidden||!Snd.started())return;const c=Snd.get();if(!c||c.state!=='running')return;const t=c.currentTime+.02,o=c.createGain();o.gain.value=.5;o.connect(c.destination);
