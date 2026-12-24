@@ -13,7 +13,7 @@ const HOBJ=[
   // the desk: sit down for a focus session (visitors still open the dashboard here; you open yours on the computer screen)
   {x:60,y:92,get label(){return visiting?'Open dashboard':deskSit?'Focus timer':'Sit at desk';},act:()=>{if(visiting)openDash();else if(deskSit)openFocus();else sitDesk();},box:[40,30,100,86]},
   {x:155,y:97,get label(){return napping?'Get up':(bedSleepers().length?'Lie down next to '+(livePeers().find(p=>p.scene==='house'&&p.nap)||{name:'them'}).name:'Take a nap');},act:()=>{napping=!napping;napT=napping?.01:0;av.target=null;av.moving=false;av.back=false;},box:[136,32,174,92]},
-  {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,16,36,68]},
+  {x:20,y:76,label:'Open bookshelf',act:()=>openBooks(),box:[4,10,38,68]},
   {x:42,y:180,get label(){return musicWanted?'Change the record':'Play a record';},sub:'Pick the music',act:()=>openRecords(),box:[4,140,34,192]},
   // the wardrobe: only in your own cottage, it is where you change your outfit
   // the doorway on the right: through to the kitchen
@@ -23,7 +23,7 @@ const HOBJ=[
 /* built-in furniture you can drag too (Sisi, 15 Dec 2026: "alles soll ziehbar sein"): r = where it blocks you at its own
    place (the old HCOL), hit = where you grab it, ft = how deep its foot is once moved (behind that you can walk). The
    offsets are in the coins row hb; what you tap on it (HOBJ) moves with it. */
-const CB={shelf:{r:[[5,0,35,69]],hit:[4,16,36,68],ft:14},desk:{r:[[39,0,99,77],[50,76,70,86]],hit:[40,30,100,86],ft:24},
+const CB={shelf:{r:[[4,0,38,69]],hit:[4,10,38,68],ft:14},desk:{r:[[39,0,99,77],[50,76,70,86]],hit:[40,30,100,86],ft:24},
   night:{r:[[116,0,138,65]],hit:[117,28,138,65],ft:12},bed:{r:[[136,0,174,94]],hit:[137,31,173,94],ft:40},
   ward:{r:[[172,0,208,69]],hit:[172,12,208,68],ft:14},rec:{r:[[5,158,33,192]],hit:[5,152,33,191],ft:14},
   chair:{r:[[9,100,43,122]],hit:[9,96,43,122],ft:12},plant:{r:[[182,188,206,204]],hit:[184,172,204,204],ft:12}};
@@ -97,6 +97,7 @@ function housePointer(lx,ly){
   // the computer: same as the chair, you sit down and the stopwatch runs (the dashboard is a link on the focus card)
   if(!visiting&&lx>=48&&lx<=72&&ly>=32&&ly<=53){av.target={x:DESK.x,y:DESK.y,onArrive:()=>{if(!deskSit)sitDesk();}};return;}
   {const [dx,dy]=hbOff('desk');lx+=dx;ly+=dy;}
+  if(lx>=38&&lx<shelfWallX()&&ly>=10&&ly<=29){const o=HOBJ[3];av.target={x:o.x,y:o.y,onArrive:o.act};return;}   /* the books above the desk open the same shelf */
   for(const o of HOBJ){ if(o.own&&visiting)continue; const b=o.box; if(b?(lx>=b[0]&&lx<=b[2]&&ly>=b[1]&&ly<=b[3]):(Math.abs(lx-o.x)<14&&Math.abs(ly-o.y)<10)){ av.target={x:o.x,y:o.y,onArrive:o.act}; return; } }
   av.target={x:clamp(lx,9,RW-9),y:clamp(ly,WALL+11,RH-4)};
 }
@@ -173,6 +174,33 @@ promptEl.onclick=()=>{
   else if(scene==='group') grpAct();
   else goToDoor();
 };
+/* the library round the desk (Sisi, 24 Dec 2026: the shelf "prominenter", picked "Bücherwand"): a tall shelf up to the fairy lights
+   (piece 'shelf', you can drag it) and a part on the wall above the desk, which stays where it is and ends before the poster.
+   Your own books stand in it, one soft-coloured spine each, the one you are reading face out; plain ones fill the gaps. */
+const SH_FILL=['#cf7652','#4b9bd6','#f2d16b','#5f9a50','#f6ead2','#e8506c','#6f9474'];
+let shMemo=null;   /* the books only change when the list is saved */
+function shelfBooks(){const B=visiting?visBooks:books,L=B&&B.list?B.list:[],col=b=>{const h=bkHash((b.en||b.ti)+'|'+b.au);return [BK_COL[h%BK_COL.length],h];};
+  if(shMemo&&shMemo.B===B&&shMemo.n===L.length&&shMemo.s===(B&&B.saved))return shMemo;
+  const now=L.find(b=>b.sh==='currently-reading');
+  return shMemo={B,n:L.length,s:B&&B.saved,now:now?col(now):null,all:L.filter(b=>b!==now&&b.sh!=='to-read').concat(L.filter(b=>b.sh==='to-read')).slice(0,70).map(col)};}
+/* one row of spines standing on y1, from x0 to x1; takes books from q, then plain ones */
+function shelfRow(q,x0,x1,y1,h,seed){let x=x0,i=seed;while(x<x1){const b=q.shift(),c=SH_FILL[(b?b[1]>>>3:i*3+seed)%SH_FILL.length],k=b?b[1]>>>6:i*5+seed;
+    let w=3+(k%3===0?1:0);if(x1-x-w<3)w=x1-x;if(w>5)w=3;const hh=h-[0,2,1,3][k%4];
+    R(x,y1-hh,w,hh,c);R(x+w-1,y1-hh,1,hh,shade(c,-.22));if(k%2)R(x,y1-hh+2,w-1,1,shade(c,bkLum(c)>.6?-.25:.4));x+=w;i++;}}
+function shelfCover(x,y,c){R(x-1,y-1,11,14,'#5a3420');R(x,y,9,12,c);R(x,y,1,12,shade(c,-.25));const k=bkLum(c)>.62?'#2a2430':'#fffdf7';R(x+3,y+2,4,1,k);R(x+3,y+4,3,1,k);R(x+3,y+8,4,2,shade(c,bkLum(c)>.6?-.25:.4));}
+function shelfTall(q,now){const x=4,w=34,y=10;
+  R(x,y,w,56,'#5a3420');R(x+1,y+1,w-2,54,'#8a5a36');R(x-1,y,w+2,3,'#5a3420');R(x-1,y,w+2,2,'#c99b5c');R(x-1,y,w+2,1,'#dfa868');R(x+1,y+3,1,52,'#c99b5c');
+  [0,1,2,3].forEach(r=>{const y0=y+3+r*13;R(x+3,y0,w-6,11,'#5a3420');R(x+3,y0+11,w-6,1,'#dfa868');});
+  shelfRow(q,x+3,x+w-3,y+14,10,1);
+  if(now){shelfRow(q,x+3,x+12,y+27,10,4);shelfRow(q,x+w-12,x+w-3,y+27,10,2);}else shelfRow(q,x+3,x+w-3,y+27,10,4);
+  shelfRow(q,x+3,x+w-3,y+40,10,6);shelfRow(q,x+3,x+w-3,y+53,10,3);
+  if(now)shelfCover(x+13,y+15,now[0]);}
+const shelfWallX=()=>hereOwns('poster')?59:78;
+function shelfWall(q,own){const x0=38,x1=shelfWallX(),w=x1-x0,m=x0+Math.floor(w/2)-1,a=own?0:3;   /* own: the tall shelf beside it is its left post */
+  R(x0,10,w,19,'#5a3420');R(x0+(own?0:1),11,w-(own?1:2),17,'#8a5a36');R(x0,10,w,2,'#c99b5c');R(x0,10,w,1,'#dfa868');R(x0+a,13,w-3-a,13,'#5a3420');R(x0+a,26,w-1-a,1,'#dfa868');
+  shelfRow(q,x0+a,m,26,11,2);R(m,13,2,13,'#8a5a36');shelfRow(q,m+2,x1-3,26,11,5);}
+function shelfItems(){const B=shelfBooks(),q=B.all.slice(),[dx,dy,up]=hbDraw('shelf'),home=!dx&&!dy&&!up;
+  return [{pc:'shelf',y:66,d:()=>shelfTall(q,B.now)},{y:1,d:()=>shelfWall(B.all.slice(B.now?32:38),home)}];}
 function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
   if(hroom===2){renderArcade(t);return;}
@@ -214,13 +242,7 @@ function renderHouse(t){
   const myLook=me().look, blink=(t%4)<.12;
   const list=[
     ...(xmasOn()?[{pc:'plant',y:132+HDY+XT_DY,d:()=>{g.save();g.translate(HDX,HDY+XT_DY);drawXmasTree(t);g.restore();}},{pc:'desk',y:76.5,d:()=>drawCandle(93,52,t)}]:[]),
-    {pc:'shelf',y:66,d:()=>{ // bookshelf
-      R(6,18,28,48,'#6a3f27');R(7,19,26,46,'#8a5a36');R(9,21,22,42,'#5a3420');
-      [34,46].forEach(sy=>R(9,sy,22,2,'#8a5a36'));
-      const cols=['#c0573a','#4f7fe0','#f2c94c','#5aa84a','#9b7bd6','#e8506c','#ffffff'];
-      [[21,13],[36,10],[48,0]].forEach(([sy,hgt],si)=>{if(!hgt)return;let x=10;let k=si*3;while(x<29){const w=2+(k%2);R(x,sy+(13-hgt)+(k%3===0?1:0),w,hgt-(k%3===0?1:0),cols[k%cols.length]);x+=w+((k%4===0)?1:0);k++;}});
-      R(9,48,22,15,'#9a6a46');R(9,55,22,1,'#7a4a2f');R(18,51,4,1,'#5a3420');R(18,58,4,1,'#5a3420');
-    }},
+    ...shelfItems(),   /* the bookshelf and its part above the desk */
     {pc:'desk',y:76,d:()=>{ // desk + computer
       R(40,52,59,4,'#b07a4a');R(40,52,59,1,'#c99260');R(42,56,4,19,'#8a5a36');R(93,56,4,19,'#8a5a36');
       R(74,56,19,13,'#9a6a46');R(74,62,19,1,'#7a4a2f');R(81,59,5,1,'#5a3420');R(81,65,5,1,'#5a3420');

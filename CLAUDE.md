@@ -43,6 +43,7 @@ login: Supabase. Email: Resend.
 - World map (`07-worldmap.js`, Sisi 24 Dec 2026): 200 x 166, garden in the middle, forest west, café east, arcade south, mountains north; signs always under their place; move a place in `WM_OFF` (its lights come along) plus its sign in `WM_PLACES`.
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
+- Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - The cottage's kitchen is OUT for now (Sisi, 24 Dec 2026: "entferne Küche for now"): `KITCHEN_OFF` (top of `03-cottage.js`) hides the doorway and takes
