@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung; Traktor vorbereitet)
+- Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.
+- Offen: `buzzRide('trac')` (leises Tuckern) ist fertig, der Aufruf kommt in den Fahr-Tick des Traktors, sobald der auf main ist.
+- Annahme: Kippen, Schütteln und Schräghalten hat Sisi nicht ausgesucht, also nicht gebaut. Stärke nur mit einem Ersatz getestet, nicht auf einem echten iPhone gefühlt.
+
 ## 24 Dec 2026, abends: seitliches Wischen wechselt den Ort nicht mehr (live)
 - Sisi: "if I swipe left / right - I arrive at other locations in the map. pls remove". Garten, Café und Arcade: ein Wisch zur Seite tut nichts mehr (`sideSwipe`, `swipeSlide` gelöscht); ein schräger Wisch scrollt jetzt hoch und runter mit. Zu anderen Orten geht es über die Karte und die Türen. Mehrere leere Beete mit einem Wisch markieren bleibt. Journey "swipe glide" prüft es.
 
