@@ -12,6 +12,8 @@ public struct CapacitorView: UIViewControllerRepresentable {
 
 /* Registers the app's own plugins (no extra package needed). */
 class GardenBridgeViewController: CAPBridgeViewController {
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppleLoginPlugin())
     }

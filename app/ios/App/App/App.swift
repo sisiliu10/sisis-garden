@@ -7,8 +7,12 @@ struct CapacitorApp: App {
 
     var body: some Scene {
         WindowGroup {
-            CapacitorView()
-                .ignoresSafeArea()
+            ZStack {
+                /* The bars above and below the game (clock, Dynamic Island, home bar) stay ink-coloured;
+                   the game itself sits inside the safe area so nothing hides behind them. */
+                Color(red: 42 / 255, green: 36 / 255, blue: 48 / 255).ignoresSafeArea()
+                CapacitorView()
+            }
                 .onOpenURL { url in
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
