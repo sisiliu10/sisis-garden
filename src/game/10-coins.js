@@ -177,6 +177,8 @@ function decoBlocked(x,y){
   if(scene!=='garden')return false;
   if(decoSpots('bench').some(([bx,by])=>x>bx-12&&x<bx+12&&y>by-4&&y<by+2))return true;
   if(decoSpots('bird').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<4))return true;
+  if(decoSpots('flam').some(([bx,by])=>Math.abs(x-bx)<4&&Math.abs(y-by)<2))return true;
+  if(hereOwns('arch')&&Math.abs(Math.abs(x-DECO_AT.arch[0])-19)<3&&y>DECO_AT.arch[1]-3&&y<DECO_AT.arch[1]+2)return true;   // its posts, you walk through the middle
   if(decoSpots('gnome').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<5))return true;
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<22&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)

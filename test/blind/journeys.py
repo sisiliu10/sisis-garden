@@ -916,6 +916,10 @@ def tractor(pw, chk, device):
             for _ in range(2): c.point(*pg.evaluate("(f)=>window.__garden(f[0]-12,f[2]-20)", tree)); pg.wait_for_timeout(5000)
             m = T("me"); chk("a tap on a crown: the tractor stops in front of the tree, not on it", T("on") and m[1] >= tree[2], f"{m} {tree}")
         hit = pg.evaluate("()=>window.__trac.tight(70,730)"); chk("no driving over a bed", hit, str(hit))
+        # nothing solid is ever under any part of it (Sisi, 24 Dec 2026: "auf den Springbrunnen fahren")
+        on = {k: pg.evaluate("([x,y])=>window.__rig(x,y)", p) for k, p in dict(fountain=[92, 258], pool=[140, 372], jetty=[120, 548], slide=[180, 172], fence=[60, 955]).items()}
+        chk("not even its nose fits on the fountain, pool, jetty, slide or fence", all(on.values()), str(on))
+        chk("the gate, the path and the meadow stay open to it", not any(pg.evaluate("([x,y])=>window.__rig(x,y)", p) for p in ([120, 410], [135, 440], [120, 300], [225, 600])))
         if c.mobile: c.point(*T("spot"))
         else: pg.keyboard.press("Space")
         pg.wait_for_timeout(700)

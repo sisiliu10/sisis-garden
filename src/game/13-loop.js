@@ -108,13 +108,13 @@ function update(dt,t){
   if(spd>.5){
     const mx0=av.vx/spd,my0=av.vy/spd,fx=len>0?ux:mx0,fy=len>0?uy:my0;if(Math.abs(fx)>.2)av.dir=fx>0?1:-1;
     const nx=av.x+av.vx*dt,ny=av.y+av.vy*dt;let mx=false,my=false;
-    if(drive&&isWater(nx,ny)){av.vx=av.vy=0;av.target=null;av.lx=av.x;av.ly=av.y;updateCat(dt);return updateRest(dt,t);}   /* the tractor stops at the water */
+    if(drive&&!drive.tr&&isWater(nx,ny)){av.vx=av.vy=0;av.target=null;av.lx=av.x;av.ly=av.y;updateCat(dt);return updateRest(dt,t);}   /* the tractor stops at the water */
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){av.vx=av.vy=0;startJump(nx+fx*10,ny+fy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
-    const stuck=blocked(av.x,av.y),ox=av.x,oy=av.y;
-    if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
-    if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
+    const rig=drive&&drive.tr&&scene==='garden',stuck=!rig&&blocked(av.x,av.y),blocked1=(x,y)=>rig?rigWorse(av.x,av.y,x,y):blocked(x,y),ox=av.x,oy=av.y;
+    if(stuck||!blocked1(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked1(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
+    if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!rig&&!blocked(sx,sy)){av.x=sx;av.y=sy;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
     if(drive&&drive.tr&&scene==='garden'&&!alpGagHold())alpSolid(ox,oy,26,av.vx,av.vy);   // Mochi is solid (10-car.js)
     av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together

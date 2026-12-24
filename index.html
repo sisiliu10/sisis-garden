@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10185],["08-ideas.js",10462],["09-cuelume.js",10551],["09-sound.js",12603],["10-play.js",12933],["10-fish.js",13555],["10-dogsheet.js",13997],["10-shiba.js",13999],["10-coins.js",14058],["10-paths.js",14985],["10-potion.js",15111],["10-car.js",15383],["10-toys.js",15719],["10-zoo.js",15898],["10-whimsy.js",16324],["10-veg.js",16673],["10-gift.js",17783],["10-hearts.js",17845],["10-letter.js",17911],["10-travel.js",18106],["10-flora.js",18287],["10-lawn.js",18483],["10-alpaca.js",18631],["03-barn.js",18862],["10-folk.js",19076],["10-town.js",19117],["10-serve.js",19255],["10-burger.js",19541],["10-house.js",21038],["10-style.js",21360],["10-cave.js",22928],["10-arcade.js",23153],["10-crush.js",23374],["10-twofold.js",23578],["10-claw.js",23894],["10-booth.js",24079],["10-coop.js",24226],["10-egg.js",24667],["10-hive.js",24779],["11-sfx.js",24961],["12-compost-chat.js",25256],["12-safety.js",25418],["12-pinboard.js",25512],["12-records.js",25591],["12-polish.js",25635],["12-likes.js",25855],["12-levels.js",25978],["12-juice.js",26102],["12-portal.js",26322],["12-first.js",26411],["13-loop.js",26535]],"gl":3,"b":29833};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10189],["08-ideas.js",10466],["09-cuelume.js",10555],["09-sound.js",12607],["10-play.js",12937],["10-fish.js",13559],["10-dogsheet.js",14001],["10-shiba.js",14003],["10-coins.js",14062],["10-paths.js",14991],["10-potion.js",15117],["10-car.js",15389],["10-toys.js",15744],["10-zoo.js",15923],["10-whimsy.js",16349],["10-veg.js",16703],["10-gift.js",17818],["10-hearts.js",17880],["10-letter.js",17946],["10-travel.js",18141],["10-flora.js",18322],["10-lawn.js",18518],["10-alpaca.js",18666],["03-barn.js",18897],["10-folk.js",19111],["10-town.js",19152],["10-serve.js",19290],["10-burger.js",19576],["10-house.js",21073],["10-style.js",21395],["10-cave.js",22963],["10-arcade.js",23188],["10-crush.js",23409],["10-twofold.js",23613],["10-claw.js",23929],["10-booth.js",24114],["10-coop.js",24261],["10-egg.js",24702],["10-hive.js",24814],["11-sfx.js",24996],["12-compost-chat.js",25291],["12-safety.js",25453],["12-pinboard.js",25547],["12-records.js",25626],["12-polish.js",25670],["12-likes.js",25890],["12-levels.js",26013],["12-juice.js",26138],["12-portal.js",26358],["12-first.js",26447],["13-loop.js",26571]],"gl":3,"b":29869};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798143655',
+      release: 'garden@1798144672',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798143655'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798144672'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -12394,12 +12394,14 @@ function drawSleeper(t){
 const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;
 
-function blocked(x,y){
+/* what stands in the way of your feet; a tractor is wider than that (rigHits, 10-car.js) */
+function blocked(x,y){return solidAt(x,y)||scene==='garden'&&!!drive&&(drive.tr?rigHits(x,y):drive.plan?rigHits(x,y,24,12,5)+(drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26))?1:0):0)>0;}
+function solidAt(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
   if(scene==='thought') return gxBlocked(x,y);
   if(scene==='group') return grpBlocked(x,y);
-  {const fx=(x-FOUNT.x)/27,fy=(y-(FOUNT.y-1))/11; if(fx*fx+fy*fy<1) return true;}
+  {const fx=(x-FOUNT.x)/(riding?34:30),fy=(y-(FOUNT.y-1))/13; if(fx*fx+fy*fy<1) return true;}
   if(y<144||y>WORLD_H-5||x<-OX+6||x>CW+OX-6) return true;
   if(scene==='garden'&&y<162&&x>31&&x<101&&gsty().house==='pavilion'&&!houseKind()&&!(x>55&&x<65))return true;
   {const hs=houseSpan();if(x>hs[0]&&x<hs[1]&&y<159&&!(x>55&&x<65)) return true;}
@@ -12409,6 +12411,8 @@ function blocked(x,y){
   for(const b of skills()){const [bx,by]=posOf(b);if(x>bx-BED_W/2-3&&x<bx+BED_W/2+3&&y>by-BED_H/2+3&&y<by+BED_H/2+3)return true;}
 
   if(scene==='garden'&&Math.hypot(x-(SL.x+15),(y-(SL.y-1))*1.5)<7) return true;
+  if(scene==='garden'&&!slide&&x>SL.x-29&&x<SL.x-12&&y>SL.y-2&&y<SL.y+4) return true;   // the foot of the chute
+  if(scene==='garden'&&lvBlocked(x,y)) return true;   // scarecrow, beehive, golden gnome
   if(scene==='garden'&&Math.abs(x-WS.x)<WS.L+1&&Math.abs(y-(WS.y-1))<3) return true;   // the seesaw
   if(scene==='garden'&&lineBlocked(x,y)) return true;
   if(scene==='garden'&&(pondBlocked(x,y)||bucketBlocked(x,y)||grillBlocked(x,y)||vegBlocked(x,y)||floraBlocked(x,y))) return true;
@@ -12417,7 +12421,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
   if(scene==='garden'&&farmSignBlocked(x,y)) return true;
   if(scene==='garden'&&catStandBlocked(x,y)) return true;   // the catalogue stand   // the farm signs' posts
-  if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y)||tracTight(x,y))) return true;
+  if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y))) return true;
   if(scene==='garden'&&whimBlocked(x,y)) return true;
   if(scene==='garden'&&forestGateBlocked(x,y)) return true;
   if(visiting&&Math.abs(x-host.x)<14&&Math.abs(y-host.y)<5) return true;
@@ -12469,7 +12473,7 @@ function gardenDown(e){
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
     if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8)));return;}
-  if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
+  if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{carGo(clamp(lx0,-OX+14,CW+OX-14),clamp(ly0,150,WORLD_H-8));}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
     if(onFire(lx0,ly0)||Math.abs(lx0-av.x)<8&&ly0>av.y-26&&ly0<av.y+3){fireEat();return;}if(!peerAt(lx0,ly0)){fireOff({x:lx0,y:ly0});return;}}
@@ -12524,7 +12528,7 @@ function gardenDown(e){
   if(!moving&&lx>COMP.x-15&&lx<COMP.x+21&&ly>COMP.y-26&&ly<COMP.y+4){av.run=false;av.target={x:COMP.x+23,y:COMP.y+3};vgSayAt(COMP.x+3,COMP.y-24,'Good soil in the making');return;}   // no composted projects any more (11 Dec 2026)
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
-  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
+  if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){gGo(FOUNT.x,FOUNT.y+(drive?22:16));return;}
   {const [tx,ty]=treeFront(clamp(lx,-OX+6,CW+OX-6),clamp(ly,145,WORLD_H-6));
     if(gsty().fence==='lattice'){
       // A wall tap aims at the doorway. Walk through the arch even on a double tap.
@@ -16964,6 +16968,8 @@ function decoBlocked(x,y){
   if(scene!=='garden')return false;
   if(decoSpots('bench').some(([bx,by])=>x>bx-12&&x<bx+12&&y>by-4&&y<by+2))return true;
   if(decoSpots('bird').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<4))return true;
+  if(decoSpots('flam').some(([bx,by])=>Math.abs(x-bx)<4&&Math.abs(y-by)<2))return true;
+  if(hereOwns('arch')&&Math.abs(Math.abs(x-DECO_AT.arch[0])-19)<3&&y>DECO_AT.arch[1]-3&&y<DECO_AT.arch[1]+2)return true;   // its posts, you walk through the middle
   if(decoSpots('gnome').some(([bx,by])=>Math.hypot(x-bx,(y-by)*1.5)<5))return true;
   if(hereOwns('tramp')&&!tramp&&Math.hypot((x-DECO_AT.tramp[0])/17,(y-(DECO_AT.tramp[1]-3))/5)<1)return true;
   if(hereOwns('car')&&!carBusy&&Math.abs(x-DECO_AT.car[0])<22&&y>DECO_AT.car[1]-6&&y<DECO_AT.car[1]+3)return true;   // parked (not while someone drives it)
@@ -18221,7 +18227,7 @@ function carDir(){return drive&&drive.tr?((av.dir||1)>0?32:33):drive?carDirOf(dr
 function onCar(lx,ly){if(!hereOwns('car')||carBusy)return false;const [x,y]=DECO_AT.car;return Math.abs(lx-x)<24&&ly>y-18&&ly<y+6;}
 function goCar(){if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
   const [x,y]=DECO_AT.car;pendDrive=true;av.run=false;av.target={x:x+2,y:y+9};}
-function carEnter(){const [x,y]=DECO_AT.car;pendDrive=false;av.target=null;drive={x,y,phi:CAR_PARK/CAR_DIRS*Math.PI*2,v:0,tx:null,ty:null};lastPres='';
+function carEnter(){const [x,y]=DECO_AT.car;pendDrive=false;av.target=null;drive={x,y,phi:CAR_PARK/CAR_DIRS*Math.PI*2,v:0,tx:null,ty:null,way:[]};lastPres='';
   try{Sfx.hop(.5);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*20-10),y:y-1,vy:-4,life:.35});}
 function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=drive;drive=null;lastPres='';av.kh=0;
   let ox=D.x,oy=D.y+9;if(blocked(ox,oy)||isWater(ox,oy))oy=D.y-9;if(blocked(ox,oy)||isWater(ox,oy)){ox=D.x;oy=D.y;}
@@ -18229,6 +18235,14 @@ function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=driv
   for(let i=0;i<5;i++)spawn({kind:'puff',x:D.x+(Math.random()*20-10),y:D.y-1,vy:-4,life:.4});
   const [px,py]=DECO_AT.car;for(let i=0;i<5;i++)spawn({kind:'puff',x:px+(Math.random()*20-10),y:py-1,vy:-4,life:.4});
   try{Sfx.hop(.3);}catch(e){}}
+/* the way on is shut when more would be under it than now: so it always gets out again */
+const rigWorse=(ox,oy,nx,ny,...b)=>{const n=rigHits(nx,ny,...b);return n>0&&(o=>o===0||n>o)(rigHits(ox,oy,...b));};
+/* tapped: the way round everything, as a list of corners (gGo plans it, the car steers) */
+function carGo(x,y){const D=drive;D.plan=alpBodies().some(b=>alpIn(b,x,y,26))?1:2;D.way=[];   /* round Mochi too, unless you aim at it */D.bump=0;const w=[];
+  try{av.target=null;gGo(Math.round(x),Math.round(y));for(let n=0;av.target&&n<99;n++){const T=av.target;w.push([T.x,T.y]);av.target=null;if(T.onArrive)T.onArrive();}}finally{D.plan=0;av.target=null;}
+  D.way=w;D.tx=null;if(w.length)carNext(D);}
+function carNext(D){const p=D.way.shift();if(p){D.tx=p[0];D.ty=p[1];}else D.tx=null;}
+const carBody=(c,s)=>[8*Math.ceil((Math.abs(c)*19+Math.abs(s)*7)/8),Math.round(Math.abs(s)*11+4),Math.round(Math.abs(s)*5+1)];
 function carSim(dt){
   alpGagTick(dt);
   carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
@@ -18239,17 +18253,17 @@ function carSim(dt){
   const D=drive,ox=D.x,oy=D.y;let ux=0,uy=0;
   if(alpGagHold()){D.v=0;D.tx=null;alpGagKeep();return true;}
   if(keys.arrowleft||keys.a)ux-=1;if(keys.arrowright||keys.d)ux+=1;if(keys.arrowup||keys.w)uy-=1;if(keys.arrowdown||keys.s)uy+=1;
-  if(ux||uy)D.tx=null;else if(D.tx!==null){ux=D.tx-D.x;uy=D.ty-D.y;if(Math.hypot(ux,uy)<6){D.tx=null;ux=uy=0;}}
+  if(ux||uy)D.tx=null;else if(D.tx!==null){ux=D.tx-D.x;uy=D.ty-D.y;D.bump=Math.max(0,(D.bump||0)-dt*.2);if(Math.hypot(ux,uy)<(D.way.length?10:6)){carNext(D);ux=uy=0;}}
   if(ux||uy){const want=Math.atan2(uy/CAR_SQ,ux);const da=((want-D.phi)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,turn=3.4*dt;
     D.phi+=Math.max(-turn,Math.min(turn,da));const top=Math.abs(da)>1.6?30:95;D.v+=(top-D.v)*Math.min(1,dt*2.5);}
   else D.v*=Math.max(0,1-dt*5);
   const psi=Math.atan2(CAR_SQ*Math.sin(D.phi),Math.cos(D.phi)),c=Math.cos(psi),s=Math.sin(psi);
   const nx=D.x+c*D.v*dt,ny=D.y+s*D.v*dt,fx=nx+c*19,fy=ny+s*11;
-  if(nx<-OX+14||nx>CW+OX-14||ny<150||ny>WORLD_H-8||blocked(nx,ny)||isWater(nx,ny)||blocked(fx,fy)||isWater(fx,fy)){
-    if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;D.tx=null;}
+  if(nx<-OX+14||nx>CW+OX-14||ny<150||ny>WORLD_H-8||rigWorse(D.x,D.y,nx,ny,...carBody(c,s))){
+    if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;if((D.bump=(D.bump||0)+dt)>1.5)D.tx=null;}   /* held up on the way to a tap: it turns on the spot and tries on, a second and a half */
   else{D.x=nx;D.y=ny;if(D.v>50&&Math.random()<dt*14)spawn({kind:'puff',x:D.x-c*20,y:D.y-s*11-1,vy:-2,life:.35});}
   av.x=D.x;av.y=D.y;av.moving=false;av.target=null;av.kh=0;av.dir=c<0?-1:1;
-  if(alpSolid(ox,oy,20,c*D.v,s*D.v)){D.x=av.x;D.y=av.y;D.v=0;D.tx=null;}
+  if(alpSolid(ox,oy,20,c*D.v,s*D.v)){D.x=av.x;D.y=av.y;D.v=0;if(alpGag||(D.bump=(D.bump||0)+dt)>1.5)D.tx=null;}
   return true;
 }
 addEventListener('keydown',e=>{if(!drive||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
@@ -18377,8 +18391,19 @@ function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,p
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
 const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
 const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
-/* it is wider than you: its front and back keep off the trunks, the beds and the water too (Sisi, 24 Dec 2026) */
-const tracTight=(x,y)=>!!(drive&&drive.tr)&&(farmTreeBlocked(x,y,18)||[-18,0,18].some(a=>vegBlocked(x+a,y)||inPond(x+a,y,3)||isWater(x+a,y)));
+/* A tractor or car is much wider than your feet: nothing solid may be under any part of it (Sisi, 24 Dec 2026, "auf den
+   Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
+   feeling along the body. w to each side, u up, d down. The hedge and the picture's edges count for the middle only, or
+   it would not fit through the gate. */
+let rigMemo=null;   /* while a path is planned (gGo) each spot is looked at once */
+const rigSolid=(x,y)=>{if(!rigMemo)return solidAt(x,y)||inPond(x,y,3);const k=x+','+y;let v=rigMemo.get(k);if(v===undefined){v=solidAt(x,y)||inPond(x,y,3);rigMemo.set(k,v);}return v;};
+function rigHits(x,y,w=24,u=5,d=1){
+  let n=solidAt(x,y)?10:0;
+  for(const id of BIG_IDS){if(id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id)))continue;
+    const [ax,ay]=bigAnchor(id),f=BIG_FOOT[id];if(x+w>ax+f[0]&&x-w<ax+f[2]&&y+d>ay+f[1]&&y-u<ay+f[3])n++;}
+  for(let a=-w;a<=w;a+=4)for(const b of u>8?[-u,-u/2|0,0,d]:[1-u,0]){const X=x+a,Y=y+b;
+    if(Y>398&&Y<417||Y<144||X<-OX+6||X>CW+OX-6)continue;if(rigSolid(X,Y))n++;}
+  return n;}
 const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
@@ -18445,7 +18470,7 @@ function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagF
     if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
     R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
 window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+40,alp.y);};   // automated checks
-window.__trac={tight:(x,y)=>blocked(x,y)&&tracTight(x,y),at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
+window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
 /* ================= shop toys: bubble blaster and campfire (Sisi, 2 Dec 2026) ================= */
 // Bubble blaster: it rests on a little crate. Tap the crate: you walk over and pick it up, and while you hold it a
 // stream of soap bubbles floats out wherever you go. Tap yourself (or space) for a big burst; tap the crate again
@@ -19064,6 +19089,11 @@ let climb=null;   // climbing the treehouse ladder: {t, up}
 // walk there round whatever is in the way (campfire logs, plants, the fountain, the pool): a search over a 4-pixel grid
 // of the garden, then only the corners of the way are kept
 function gGo(tx,ty,cb){
+  if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
+  rigMemo=new Map();try{   /* tractor or car: to the nearest place where all of it fits */
+    if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
+    gGo1(tx,ty,cb);}finally{rigMemo=null;}}
+function gGo1(tx,ty,cb){
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
@@ -19072,10 +19102,10 @@ function gGo(tx,ty,cb){
   const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
   if(clear(av.x,av.y,tx,ty)){done();return;}
   const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;
-  let found=false;
+  let found=false;const esc=!!rigMemo&&!ok(av.x,av.y);   // a car standing close to something: the first steps may lead out of there
   for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b)))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
+      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(esc&&Math.hypot(a-si,b-sj)<8))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
   if(!found){done();return;}
   const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
   const pts=[];let fx=av.x,fy=av.y,i=0;
@@ -20156,7 +20186,12 @@ const vgPlotAt=(x,y)=>{
 };
 const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vgBedRect(nb);return x>=P.x0-1&&x<=P.x1+1&&y>=P.y0-4&&y<=P.y1+2?nb:-1;};
 // the bed, the crate and the sign stand in the way (you plant from the front)
+/* the fence below the farm (open in the middle), the next lot's sign and its four stakes */
+const farmFenceBlocked=(x,y)=>y>948&&y<962&&(x>3&&x<109||x>131&&x<238);
+const vgLotBlocked=(x,y)=>{const nb=vgBeds();if(visiting||nb>=VBEDS.length)return false;const P=vgBedRect(nb),sy=P.y0+VBH/2+6;
+  return Math.abs(x-P.x0-(VBW>>1))<3&&y>sy-3&&y<sy+3||[P.x0+4,P.x0+VBW-4].some(a=>Math.abs(x-a)<3)&&[P.y0+6,P.y0+VBH-4].some(b=>Math.abs(y-b)<3);};
 const vegBlocked=(x,y)=>{
+  if(farmFenceBlocked(x,y)||vgLotBlocked(x,y))return true;
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   if(BARN_ON&&Math.abs(x-186)<26&&y>651&&y<684)return true;
   if(BARN_ON&&Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */
@@ -28743,6 +28778,7 @@ const LV_SPOT={scare:[4,756],hive:[240,726],ggnome:[238,796]};   /* beside the b
 function lvStkAt(k,cx,by){const [rows,pal]=LV_STK[k];const w=rows[0].length,h=rows.length,ox=cx-(w>>1);let y1=0;rows.forEach((r,y)=>{if(/[^.]/.test(r))y1=y;});
   const oy=by-y1;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const c=pal[r[x]];if(c)R(ox+x,oy+y,1,1,c);}});}
 function lvShadow(x,y,w){g.globalAlpha=.22;R(x-(w>>1),y,w,1,'#2a2430');R(x-(w>>1)+1,y+1,w-2,1,'#2a2430');g.globalAlpha=1;}
+const lvBlocked=(x,y)=>{const l=lvHere();return [['scare',2],['hive',4],['ggnome',10]].some(([k,n])=>l>=n&&Math.abs(x-LV_SPOT[k][0])<(k==='hive'?10:6)&&y>LV_SPOT[k][1]-4&&y<LV_SPOT[k][1]+2);};
 function lvItems(t){const L=[],l=lvHere(),night=skyState().night>.3;if(scene!=='garden')return L;
   const deco=(k,lv)=>{if(l<lv)return;const [x,y]=LV_SPOT[k];if(k==='scare'&&gsty().bed==='iron'){L.push({y,d:()=>sqDraw('lvscare',x,y,26,40,()=>daScare(x,y))});return;}L.push({y,d:()=>{lvShadow(x,y,k==='hive'?18:12);sqDraw('lv'+k,x,y,24,26,()=>lvStkAt(k,x,y));}});};
   deco('scare',2);deco('hive',4);deco('ggnome',10);
@@ -29372,13 +29408,13 @@ function update(dt,t){
   if(spd>.5){
     const mx0=av.vx/spd,my0=av.vy/spd,fx=len>0?ux:mx0,fy=len>0?uy:my0;if(Math.abs(fx)>.2)av.dir=fx>0?1:-1;
     const nx=av.x+av.vx*dt,ny=av.y+av.vy*dt;let mx=false,my=false;
-    if(drive&&isWater(nx,ny)){av.vx=av.vy=0;av.target=null;av.lx=av.x;av.ly=av.y;updateCat(dt);return updateRest(dt,t);}   /* the tractor stops at the water */
+    if(drive&&!drive.tr&&isWater(nx,ny)){av.vx=av.vy=0;av.target=null;av.lx=av.x;av.ly=av.y;updateCat(dt);return updateRest(dt,t);}   /* the tractor stops at the water */
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){av.vx=av.vy=0;startJump(nx+fx*10,ny+fy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out
-    const stuck=blocked(av.x,av.y),ox=av.x,oy=av.y;
-    if(stuck||!blocked(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
-    if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!blocked(sx,sy)){av.x=sx;av.y=sy;}
+    const rig=drive&&drive.tr&&scene==='garden',stuck=!rig&&blocked(av.x,av.y),blocked1=(x,y)=>rig?rigWorse(av.x,av.y,x,y):blocked(x,y),ox=av.x,oy=av.y;
+    if(stuck||!blocked1(nx,av.y)){av.x=nx;mx=true;}else av.vx=0; if(stuck||!blocked1(av.x,ny)){av.y=ny;my=true;}else av.vy=0;
+    if(!mx&&!my&&av.target&&len>0){const sp=spd*dt,sx=av.x+uy*sp,sy=av.y-ux*sp;if(!rig&&!blocked(sx,sy)){av.x=sx;av.y=sy;}
       else{const tg=av.target;av.target=null;av.vx=av.vy=0;if(Math.hypot(tg.x-av.x,tg.y-av.y)<3&&tg.onArrive)tg.onArrive();}}   // right in front of it: that counts as there
     if(drive&&drive.tr&&scene==='garden'&&!alpGagHold())alpSolid(ox,oy,26,av.vx,av.vy);   // Mochi is solid (10-car.js)
     av.moving=(mx||my)&&spd>4&&!(ice&&len===0);   // gliding on the ice with nothing held: standing still, feet together
@@ -29828,7 +29864,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798143655"></script>
+<script src="config.js?v=1798144672"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30003,7 +30039,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 21:20';
+  const BUILD = '24.12. 21:37';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31023,7 +31059,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:20';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:37';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
