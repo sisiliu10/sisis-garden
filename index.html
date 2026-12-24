@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2013],["03-arcroom.js",2203],["03-treehouse.js",2607],["03-forest.js",2747],["03-cafe.js",3477],["03-cafe-art.js",4952],["03-cafe-yard.js",5453],["03-focus.js",5740],["04-quiz.js",6010],["04-games.js",6659],["04-party.js",6860],["04-hang.js",6984],["04-slf.js",7094],["04-draw.js",7195],["05-live.js",7398],["06-ui.js",7503],["07-world.js",7773],["07-worldmap.js",8153],["07-thought.js",8385],["07-thought2.js",8904],["07-voyage.js",9253],["07-group.js",9299],["08-garden.js",9474],["08-friendbook.js",10167],["08-ideas.js",10444],["09-cuelume.js",10533],["09-sound.js",12585],["10-play.js",12915],["10-fish.js",13534],["10-dogsheet.js",13952],["10-shiba.js",13954],["10-coins.js",14013],["10-paths.js",14940],["10-potion.js",15066],["10-car.js",15338],["10-toys.js",15623],["10-zoo.js",15802],["10-whimsy.js",16228],["10-veg.js",16577],["10-gift.js",17687],["10-hearts.js",17749],["10-letter.js",17815],["10-travel.js",18010],["10-flora.js",18190],["10-lawn.js",18355],["10-alpaca.js",18503],["03-barn.js",18734],["10-folk.js",18948],["10-town.js",18989],["10-serve.js",19127],["10-burger.js",19413],["10-house.js",20910],["10-style.js",21232],["10-cave.js",22800],["10-arcade.js",23025],["10-crush.js",23246],["10-twofold.js",23450],["10-claw.js",23766],["10-booth.js",23951],["10-coop.js",24098],["10-egg.js",24539],["10-hive.js",24651],["11-sfx.js",24833],["12-compost-chat.js",25125],["12-safety.js",25287],["12-pinboard.js",25381],["12-records.js",25460],["12-polish.js",25504],["12-likes.js",25724],["12-levels.js",25847],["12-juice.js",25971],["12-portal.js",26191],["12-first.js",26280],["13-loop.js",26404]],"gl":3,"b":29701};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2017],["03-arcroom.js",2207],["03-treehouse.js",2611],["03-forest.js",2751],["03-cafe.js",3481],["03-cafe-art.js",4956],["03-cafe-yard.js",5457],["03-focus.js",5744],["04-quiz.js",6014],["04-games.js",6663],["04-party.js",6864],["04-hang.js",6988],["04-slf.js",7098],["04-draw.js",7199],["05-live.js",7402],["06-ui.js",7507],["07-world.js",7777],["07-worldmap.js",8157],["07-thought.js",8389],["07-thought2.js",8908],["07-voyage.js",9257],["07-group.js",9303],["08-garden.js",9478],["08-friendbook.js",10171],["08-ideas.js",10448],["09-cuelume.js",10537],["09-sound.js",12589],["10-play.js",12919],["10-fish.js",13538],["10-dogsheet.js",13956],["10-shiba.js",13958],["10-coins.js",14017],["10-paths.js",14944],["10-potion.js",15070],["10-car.js",15342],["10-toys.js",15627],["10-zoo.js",15806],["10-whimsy.js",16232],["10-veg.js",16581],["10-gift.js",17691],["10-hearts.js",17753],["10-letter.js",17819],["10-travel.js",18014],["10-flora.js",18194],["10-lawn.js",18359],["10-alpaca.js",18507],["03-barn.js",18738],["10-folk.js",18952],["10-town.js",18993],["10-serve.js",19131],["10-burger.js",19417],["10-house.js",20914],["10-style.js",21236],["10-cave.js",22804],["10-arcade.js",23029],["10-crush.js",23250],["10-twofold.js",23454],["10-claw.js",23770],["10-booth.js",23955],["10-coop.js",24102],["10-egg.js",24543],["10-hive.js",24655],["11-sfx.js",24837],["12-compost-chat.js",25129],["12-safety.js",25291],["12-pinboard.js",25385],["12-records.js",25464],["12-polish.js",25508],["12-likes.js",25728],["12-levels.js",25851],["12-juice.js",25975],["12-portal.js",26195],["12-first.js",26284],["13-loop.js",26408]],"gl":3,"b":29705};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798140195',
+      release: 'garden@1798140492',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798140195'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798140492'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4542,12 +4542,16 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,big);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+  const cu=bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
     // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
     const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
+  // the opened book shows the shelf's cover at once; the sharper big one is laid over it when it is ready
+  const bu=big?bkCovUrl(bk,true):'';if(bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
+    hi.onerror=()=>bkCovBad.add(bu);
+    hi.onload=()=>{const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' stars');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
@@ -29696,7 +29700,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798140195"></script>
+<script src="config.js?v=1798140492"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29871,7 +29875,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 20:23';
+  const BUILD = '24.12. 20:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30891,7 +30895,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:23';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
