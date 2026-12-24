@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8412],["07-thought2.js",8931],["07-voyage.js",9280],["07-group.js",9326],["08-garden.js",9501],["08-friendbook.js",10198],["08-ideas.js",10475],["09-cuelume.js",10612],["09-sound.js",12664],["10-play.js",12994],["10-fish.js",13616],["10-dogsheet.js",14058],["10-shiba.js",14060],["10-coins.js",14119],["10-paths.js",15048],["10-potion.js",15178],["10-car.js",15450],["10-toys.js",15805],["10-zoo.js",15984],["10-whimsy.js",16393],["10-veg.js",16749],["10-gift.js",17875],["10-hearts.js",17935],["10-letter.js",18001],["10-travel.js",18196],["10-flora.js",18377],["10-lawn.js",18580],["10-alpaca.js",18728],["03-barn.js",18959],["10-folk.js",19173],["10-town.js",19214],["10-serve.js",19352],["10-burger.js",19638],["10-house.js",21135],["10-style.js",21457],["10-cave.js",23025],["10-arcade.js",23250],["10-crush.js",23471],["10-twofold.js",23675],["10-claw.js",23991],["10-booth.js",24176],["10-coop.js",24323],["10-egg.js",24764],["10-hive.js",24876],["11-sfx.js",25058],["12-compost-chat.js",25353],["12-safety.js",25515],["12-pinboard.js",25605],["12-records.js",25684],["12-polish.js",25728],["12-likes.js",25905],["12-levels.js",26028],["12-juice.js",26153],["12-portal.js",26373],["12-first.js",26462],["13-loop.js",26586]],"gl":3,"b":29865};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8412],["07-thought2.js",8931],["07-voyage.js",9280],["07-group.js",9326],["08-garden.js",9501],["08-friendbook.js",10198],["08-ideas.js",10475],["09-cuelume.js",10612],["09-sound.js",12664],["10-play.js",12994],["10-fish.js",13616],["10-dogsheet.js",14058],["10-shiba.js",14060],["10-coins.js",14119],["10-paths.js",15048],["10-potion.js",15178],["10-car.js",15450],["10-toys.js",15807],["10-zoo.js",15986],["10-whimsy.js",16395],["10-veg.js",16751],["10-gift.js",17877],["10-hearts.js",17937],["10-letter.js",18003],["10-travel.js",18198],["10-flora.js",18379],["10-lawn.js",18582],["10-alpaca.js",18730],["03-barn.js",18961],["10-folk.js",19175],["10-town.js",19216],["10-serve.js",19354],["10-burger.js",19640],["10-house.js",21137],["10-style.js",21459],["10-cave.js",23027],["10-arcade.js",23252],["10-crush.js",23473],["10-twofold.js",23677],["10-claw.js",23993],["10-booth.js",24178],["10-coop.js",24325],["10-egg.js",24766],["10-hive.js",24878],["11-sfx.js",25060],["12-compost-chat.js",25355],["12-safety.js",25517],["12-pinboard.js",25607],["12-records.js",25686],["12-polish.js",25730],["12-likes.js",25907],["12-levels.js",26030],["12-juice.js",26155],["12-portal.js",26375],["12-first.js",26464],["13-loop.js",26588]],"gl":3,"b":29867};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798147307',
+      release: 'garden@1798147724',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147307'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147724'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -18361,60 +18361,62 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '.......................................kkk...........',
-  '......................................kwwk...........',
-  '......................................kwk............',
-  '......................................kwk............',
-  '......................................kwk............',
-  '.........................et...........kwk............',
-  '.........................et..........kwvk............',
-  '...........kkkk.........et...........kwvk............',
-  '..........kttttk........tT...........kwvk............',
-  '.........kettttk.......etTT..........kwvk............',
-  '.........kettttk.......tT.TT.........kwvk............',
-  '.........kettttk..........TT.........kwvk............',
-  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
-  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
-  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
-  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
-  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
-  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
-  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
-  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
-  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
-  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
-  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
-  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
-  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
-  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
-  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
-  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
-  '....kkttTTTTTkk.................kttttrrtTTTk.........',
-  '......kkkkkkk....................ktttttTTTk..........',
-  '.................................kktttTTTkk..........',
-  '...................................kkkkkk............'];
-const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
-   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
+  '.........................................kkk...........',
+  '........................................kEEk...........',
+  '.......................................kEekk...........',
+  '.......................................kek.............',
+  '........khhkk.............ts...........kek.............',
+  '.......kBBhhkk...........tst...........kek.............',
+  '.......kbBhBBk.........tstT...........kkkkk............',
+  '.......kbbBBBk........tstT............kestk............',
+  '.......kbbbBBkk.......tT.tT...........kestk............',
+  '........kbbbBkkkkkkk.....tT....kkkkkkkkkkkkkkkkk.......',
+  '........kbbbbhhhhhhhkk....tTkkkpppppppppppppppRRkk.....',
+  '........kbbbbbbbbbbbbk....kRRpppRRRRRRRRRRRRRRRRRRk....',
+  '.......kkkkkkkkbbbbbbk....kRRrrrrrrrrrrrrrrrrrrrrrkkkkk',
+  '.....kkpppppppkkkkkkkk....kRrrrrrrrrrrrrrrrrrrccccckyYk',
+  '....kpppRRRRRRRRkkkk......krrrrrrrrrcwcrrrrrrrcCCCkkyYk',
+  '...kppRRrrrrrrrrRRkk......krrrrrrrrcwwwcrrrrrrckkkkkyyk',
+  '..kRRrrrkkkkkkkrrrRRk.....krccccccrwwywwrccccrrccckkyyk',
+  '.kRRrrkkkkkkkkkkkrrrrk....krrrrrrrrcwwwcrrrrrrckkkkkkkk',
+  '.krrrkkkkkkkkkkkkkrrrk....kkrrrrrrrrcwcrrrrrrrccccck...',
+  'krrrkkkkkkkkkkkkkkkrrrkkkkkkrrrrrrrrrrrrrrrrrrckkkkk...',
+  'krrkkkkkkkkkkkkkkkkkrrkrrrrqkrrrrrrrkkkkkkkkkrccccck...',
+  'kkkk...............kkrrkqqqqkrrrrrkkppppppppkkckkkkk...',
+  '.....................krrkqqqkrrrrkpRRkkkkkkRRkkcccck...',
+  '.....................krrkqqqkrrrkRRkkkkkkkkkkRRkkkkk...',
+  '.....................krrkeeekrrrkRkkkkkkkkkkkkRrrrrk...',
+  '......................krktttkrrkRkkkkkkkkkkkkkkRrrrk...',
+  '......................krEEEEEErkRkkkkkkkkkkkkkkkrrkk...',
+  '......................kkttttttkkrkkkkkkkkkkkkkkkrkk....',
+  '......................kkkkkkkkkkkk.............kkk.....',
+  '......................kkkEEEEEkkkk.....................',
+  '........................kteeetk........................',
+  '........................kkkkkkk........................'];
+const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
+/* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
+   hubs; the size stays ("bisschen zu groß" before). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
+const TRAC_WHEELS2=[[11.5,26.5,10,5,10],[40.5,29.5,7,3.4,8]];
+function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
+    if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
+      return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
+    if(d<=hub+.8||d>r-.75||d>r-1.8&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
+    return dy>r*.62?'T':'t';}
+  return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:55,h:37,ax:27,ay:36,pipe:[42,-1],lamp:35}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
-function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
+function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
   const at=(x,y)=>(K.art[y]||'')[x]||'.';
-  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f)p=turn(p,x,y,at);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
+  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f||both)p=turn(p,x,y,at,f);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
   return k;});}
 TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y,at,f)=>tracWheel2(p,x,y,f),true);
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
@@ -29860,7 +29862,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798147307"></script>
+<script src="config.js?v=1798147724"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30035,7 +30037,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:21';
+  const BUILD = '24.12. 22:28';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31054,7 +31056,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:21';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:28';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
