@@ -1175,7 +1175,6 @@
     rebuild(); connectAll();
     const s = document.createElement('script'); s.textContent = $('gameSrc').textContent + '\n//# sourceURL=game.js'; document.body.appendChild(s);
     addAccountUi();
-    if (isOwner && location.hash === '#import') openImport();
     whereFrom();
   }
   // where you sign in from (city, for the garden keeper's admin page): the server looks it up from your IP and keeps only
@@ -1201,7 +1200,6 @@
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
     box.appendChild(deleteButton());
-    if (isOwner) { const im = document.createElement('button'); im.type = 'button'; im.className = 'btn'; im.textContent = 'Import'; im.onclick = openImport; box.appendChild(im); }
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 
@@ -1222,24 +1220,6 @@
       setTimeout(() => location.reload(), 250);
     };
     return b;
-  }
-
-  function openImport() {
-    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
-    inp.onchange = async () => {
-      const f = inp.files && inp.files[0]; if (!f) return;
-      try {
-        const j = JSON.parse(await f.text());
-        if (!j || !j.garden || !Array.isArray(j.garden.projects)) throw new Error('This is not a garden file.');
-        const g = Object.assign({}, j.garden, { saved: Date.now(), created: true, owner: true });
-        await setDoc('data/users/' + uid + '/garden', g);
-        await setDoc('gardens/' + uid, g);
-        if (j.books) { await setDoc('data/users/' + uid + '/books', j.books); await setDoc('gardens/' + uid + '/x/books', j.books); }
-        try { localStorage.removeItem('sisis-garden-v2'); localStorage.removeItem('garden-books'); } catch (e) {}
-        alert('Garden imported. The page reloads now.'); location.hash = ''; location.reload();
-      } catch (e) { alert('Import failed: ' + (e.message || e)); }
-    };
-    inp.click();
   }
 
   // the same small click as in the game, for the login button
