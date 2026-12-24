@@ -7,6 +7,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 24 Dec 2026: Start einfacher (live)
 - Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Sisi wählte A+B+C (24 Dec 2026).
+
 ## 24 Dec 2026, 13:13: Mochis Futtertrog fertig gemacht (tägliche Session)
 - Gestriger Trog (Sisis Session, "jo") beim Spielen geprüft: Füttern läuft (Tipp, Karotte springt rein, Mochi läuft hin, drei Bissen). Aber: (1) der Trog war ein flacher Kasten ohne Umriss (einziges Holzding im Garten ohne Tintenrand, im Schnee ohne Schnee); (2) er steht mitten in der Pflanzenwiese (`FL_ZONE`), Säen konnte eine Pflanze direkt auf ihn setzen; (3) der Trog nahm jeden Tipp vor allen anderen: eine Pflanze vor oder auf dem Trog ließ sich nicht mehr gießen oder ausreißen, ein Freund dort nicht antippen.
 - Neu (`10-alpaca.js`): Umriss `#3b2a22` wie die Kiste, Licht von oben links, zwei Bretter mit Fuge, kleine Füße, fünf Heu-Büschel über dem hinteren Rand (Strohfarben aus Garden 72), im Dezember Schnee auf den Enden des vorderen Rands. Größe, Stelle und Bedienung unverändert. Ein Versuch mit abgerundeten Heu-Spitzen wirkte krümelig (dunkle Ecken-Pixel): verworfen.
