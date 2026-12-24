@@ -14,7 +14,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, nachts: schönerer Zauberstab, Wünsche nur noch für Sisi
 - Sisi: "komische pinke 3 Punkte" (das war die Schleife), "Zauberstab more nicer looking", "All wishes soll nur ich als admin sehen".
 - Zauberstab: erst neu ohne Schleife, dann schickte Sisi ihr eigenes Bild ("more like this"): Wunschkarte ist jetzt dieses Bild auf unserem Pixelraster (171 x 96, ihre Farben, `tools/wish_sky.py`), mit richtiger Schleife, Hügeln, Häuschen und Blumen; Sterne, Sternenstaub, Rauch und Glühwürmchen bewegen sich.
-- Sisi zum ? oben: "sieht komisch aus": erst drei Zauberstäbe gezeigt, dann "doch bei nem anderen Symbol": Sternschnuppe (Wunschglas und Pusteblume standen auch zur Wahl).
+- Sisi zum ? oben: "sieht komisch aus". Zauberstäbe, Sternschnuppe, Wunschglas und Pusteblume gezeigt; sie will "wieder das ?, aber ohne Stern als Punkt". Jetzt ein blaues ? mit rundem Punkt.
 - Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
 - Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
 

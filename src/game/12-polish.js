@@ -125,8 +125,11 @@ const HUD_ART={
     P(2,6,12,4,'#f6e7c8');P(3,6,10,1,'#e6d0a8');P(2,6,1,4,'#9a6a3e');P(13,6,1,4,'#9a6a3e');
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
     P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
-  bHelp:P=>{   /* a shooting star for the wishing card behind it (Sisi, 24 Dec 2026: no ?, no wand) */
-    P(10,0,2,1,'#8f6bc4');P(9,1,2,1,'#8f6bc4');P(14,1,2,1,'#e8506c');P(8,2,2,1,'#8f6bc4');P(13,2,2,1,'#e8506c');P(7,3,2,1,'#8f6bc4');P(12,3,2,1,'#e8506c');P(3,4,1,1,'#ffcb35');P(6,4,2,1,'#8f6bc4');P(11,4,2,1,'#e8506c');P(15,4,1,1,'#4b9bd6');P(3,5,1,1,'#ffcb35');P(5,5,2,1,'#8f6bc4');P(10,5,2,1,'#e8506c');P(14,5,2,1,'#4b9bd6');P(2,6,3,1,'#ffcb35');P(5,6,1,1,'#8f6bc4');P(9,6,2,1,'#e8506c');P(13,6,2,1,'#4b9bd6');P(2,7,6,1,'#ffcb35');P(8,7,2,1,'#e8506c');P(12,7,2,1,'#4b9bd6');P(0,8,9,1,'#ffcb35');P(9,8,1,1,'#f2a03a');P(11,8,2,1,'#4b9bd6');P(1,9,2,1,'#ffcb35');P(3,9,1,1,'#2a2430');P(4,9,2,1,'#ffcb35');P(6,9,1,1,'#2a2430');P(7,9,1,1,'#ffcb35');P(8,9,1,1,'#f2a03a');P(10,9,2,1,'#4b9bd6');P(1,10,2,1,'#ffcb35');P(3,10,1,1,'#2a2430');P(4,10,2,1,'#ffcb35');P(6,10,1,1,'#2a2430');P(7,10,1,1,'#ffcb35');P(8,10,1,1,'#f2a03a');P(9,10,2,1,'#4b9bd6');P(2,11,6,1,'#ffcb35');P(8,11,1,1,'#f2a03a');P(2,12,6,1,'#ffcb35');P(8,12,1,1,'#f2a03a');P(1,13,3,1,'#ffcb35');P(4,13,2,1,'#f2a03a');P(6,13,3,1,'#ffcb35');P(9,13,1,1,'#f2a03a');P(1,14,1,1,'#ffcb35');P(2,14,2,1,'#f2a03a');P(6,14,2,1,'#f2a03a');P(8,14,1,1,'#ffcb35');P(9,14,1,1,'#f2a03a');}};
+  bHelp:P=>{   /* a chubby question mark with a plain round dot (Sisi, 24 Dec 2026: no star, no wand) */
+    const b='#4b9bd6',l='#9fc4ef',d='#2f7590';
+    P(4,0,8,1,b);P(3,1,10,1,b);P(2,2,4,3,b);P(10,2,4,4,b);P(9,6,4,1,b);P(7,7,5,1,b);P(6,8,4,2,b);
+    P(4,0,5,1,l);P(3,1,3,1,l);P(2,2,2,1,l);P(2,3,1,1,l);P(10,2,1,1,l);P(13,2,1,4,d);P(12,6,1,1,d);P(10,7,2,1,d);P(9,8,1,2,d);P(2,4,4,1,d);
+    P(6,12,4,4,b);P(6,12,2,1,l);P(6,13,1,1,l);P(9,13,1,3,d);P(7,15,2,1,d);P(6,15,1,1,d);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
