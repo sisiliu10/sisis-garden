@@ -67,7 +67,7 @@ addEventListener('pagehide',plSend);
 
 /* ---------- the portal ---------- */
 // panels that are a break from playing (the portal counts play time and shows ads only outside play)
-const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','ideasM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
+const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
 function portalTick(){if(!PLAT)return;const brk=BREAK_PANELS.some(id=>{const m=document.getElementById(id);return m&&m.classList.contains('show');})||!!document.querySelector('#wmM.show');PLAT.play(!brk);}
 // a natural break (a round is over and the player asked for the next one): maybe a short ad, then go on
 function adBreak(go){if(!PLAT||!PLAT.ads){go();return;}PLAT.play(false);PLAT.breakTime(()=>{go();});}

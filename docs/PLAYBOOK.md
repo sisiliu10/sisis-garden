@@ -87,9 +87,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
   `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone). Fetch fails: "not read" in "Heute".
   A day missing from `places` means nobody played, not a broken function. Sum `places` over days with a few lines of Python.
-- The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
-  good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
-  options from the backlog, written for players.
+- Wishes from players are private and only Sisi reads them (`admin.html`); there is no vote in the game any more (24 Dec 2026).
 
 ## Building
 - All game files are concatenated into one script: names are global. Prefix a module's names (`wd`, `WD_` in the

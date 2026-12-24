@@ -5,6 +5,13 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: schönerer Zauberstab, Wünsche nur noch für Sisi
+- Sisi: "komische pinke 3 Punkte" (das war die Schleife), "Zauberstab more nicer looking", "All wishes soll nur ich als admin sehen".
+- Zauberstab: erst neu ohne Schleife, dann schickte Sisi ihr eigenes Bild ("more like this"): Wunschkarte ist jetzt dieses Bild auf unserem Pixelraster (171 x 96, ihre Farben, `tools/wish_sky.py`), mit richtiger Schleife, Hügeln, Häuschen und Blumen; Sterne, Sternenstaub, Rauch und Glühwürmchen bewegen sich.
+- Sisi zum ? oben: "sieht komisch aus": jetzt ein kleiner Zauberstab (drei Varianten gezeigt).
+- Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
+- Offen: alte Wünsche liegen noch in den öffentlichen Zeilen der Spieler (`gardens/<uid>/x/ideas`), löschen nur mit Sisis OK.
+
 ## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
 - Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
 - Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.

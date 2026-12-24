@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8412],["07-thought2.js",8931],["07-voyage.js",9280],["07-group.js",9326],["08-garden.js",9501],["08-friendbook.js",10198],["08-ideas.js",10475],["09-cuelume.js",10612],["09-sound.js",12664],["10-play.js",12994],["10-fish.js",13616],["10-dogsheet.js",14058],["10-shiba.js",14060],["10-coins.js",14119],["10-paths.js",15048],["10-potion.js",15178],["10-car.js",15450],["10-toys.js",15805],["10-zoo.js",15984],["10-whimsy.js",16410],["10-veg.js",16766],["10-gift.js",17891],["10-hearts.js",17953],["10-letter.js",18019],["10-travel.js",18214],["10-flora.js",18395],["10-lawn.js",18591],["10-alpaca.js",18739],["03-barn.js",18970],["10-folk.js",19184],["10-town.js",19225],["10-serve.js",19363],["10-burger.js",19649],["10-house.js",21146],["10-style.js",21468],["10-cave.js",23036],["10-arcade.js",23261],["10-crush.js",23482],["10-twofold.js",23686],["10-claw.js",24002],["10-booth.js",24187],["10-coop.js",24334],["10-egg.js",24775],["10-hive.js",24887],["11-sfx.js",25069],["12-compost-chat.js",25364],["12-safety.js",25526],["12-pinboard.js",25616],["12-records.js",25695],["12-polish.js",25739],["12-likes.js",25916],["12-levels.js",26039],["12-juice.js",26164],["12-portal.js",26384],["12-first.js",26473],["13-loop.js",26597]],"gl":3,"b":29885};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8412],["07-thought2.js",8931],["07-voyage.js",9280],["07-group.js",9326],["08-garden.js",9501],["08-friendbook.js",10198],["08-ideas.js",10475],["09-cuelume.js",10533],["09-sound.js",12585],["10-play.js",12915],["10-fish.js",13537],["10-dogsheet.js",13979],["10-shiba.js",13981],["10-coins.js",14040],["10-paths.js",14969],["10-potion.js",15099],["10-car.js",15371],["10-toys.js",15726],["10-zoo.js",15905],["10-whimsy.js",16331],["10-veg.js",16687],["10-gift.js",17812],["10-hearts.js",17874],["10-letter.js",17940],["10-travel.js",18135],["10-flora.js",18316],["10-lawn.js",18512],["10-alpaca.js",18660],["03-barn.js",18891],["10-folk.js",19105],["10-town.js",19146],["10-serve.js",19284],["10-burger.js",19570],["10-house.js",21067],["10-style.js",21389],["10-cave.js",22957],["10-arcade.js",23182],["10-crush.js",23403],["10-twofold.js",23607],["10-claw.js",23923],["10-booth.js",24108],["10-coop.js",24255],["10-egg.js",24696],["10-hive.js",24808],["11-sfx.js",24990],["12-compost-chat.js",25285],["12-safety.js",25447],["12-pinboard.js",25537],["12-records.js",25616],["12-polish.js",25660],["12-likes.js",25834],["12-levels.js",25957],["12-juice.js",26082],["12-portal.js",26302],["12-first.js",26391],["13-loop.js",26515]],"gl":3,"b":29769};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798146748',
+      release: 'garden@1798147621',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798146748'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147621'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -904,22 +904,8 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 #bGardens.req::after,#bHelp.req::after{content:attr(data-n);position:absolute;top:-7px;right:-7px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;background:#e8506c;color:#ffffff;font-size:11px;line-height:16px;text-align:center;border:2px solid var(--ink)}
 
 /* ideas */
-.ideab{margin:4px 0 10px}
-#ideasM .ideap{max-height:min(88vh,760px);overflow:auto}
 .ideaf{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ideaf textarea{margin:0;width:100%;resize:none;font:inherit;font-size:16px}
 .ideaf .btn{align-self:flex-start}
-.idealist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.idea{background:#ffffff;border:2px solid var(--ink);padding:9px 11px}
-.idea.done{opacity:.65}.idea.hidden{opacity:.45;border-style:dashed}
-.itop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.iby{font-weight:700;font-size:14px}.iwhen{font-size:12px;color:var(--muted)}
-.ist{font-family:Silkscreen,monospace;font-size:var(--sk9,9px);letter-spacing:1px;text-transform:uppercase;padding:2px 6px;background:#fffdf7;border:2px solid #6f9f4a;color:#3c8a3a}
-.idea.done .ist{background:#eef3f2;border-color:#b5aa93;color:#9f9ca2}
-.itx{font-size:16px;margin-top:4px;line-height:1.3;white-space:pre-wrap;word-break:break-word}
-.irow{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
-.ivote{font:inherit;font-size:14px;padding:3px 9px;background:#ffffff;border:2px solid #f6ead2;color:var(--muted);cursor:pointer}
-.ivote.on{border-color:#e8506c;color:#e8506c;background:#fffdf7}
-.ilink{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline dotted}
-.ilink.on{color:var(--ink);font-weight:700}
 
 
 /* ===== friend book: a treasured childhood friendship album ===== */
@@ -1749,16 +1735,6 @@ body.idaon #chatbar,body.idaon #chatBtn,body.idaon #chatWin{display:none!importa
 .shadb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .shadb svg{width:14px;height:11px;fill:currentColor}
 /* the vote on what the gardeners build next (Ideas panel) */
-.votebox{margin:2px 0 14px}.votebox[hidden]{display:none}
-.votebox .vq{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:8px}
-.votebox .vo{display:flex;flex-direction:column;gap:6px}
-.vopt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.2;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,36,48,.25);padding:9px 11px;cursor:pointer;overflow:hidden}
-.vopt:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,36,48,.25)}
-.vopt:disabled{cursor:default;box-shadow:none;background:#ffffff}
-.vopt i{position:absolute;left:0;bottom:0;height:4px;background:#6f9474;z-index:0}   /* the share: a bar along the bottom, the label stays on plain paper */
-.vopt span,.vopt b{position:relative;z-index:1}.vopt b{font-weight:400;font-family:PxNum,"Pixelify Sans",sans-serif}
-.vopt .vme{font-style:normal;font-size:12px;margin-left:8px;padding:1px 5px;background:var(--ink);color:#fffdf7;white-space:nowrap}
-.votebox .vnote{font-size:13px;line-height:1.35;opacity:.7;margin-top:7px}
 /* short screens (landscape phone, the smallest CrazyGames frame 821x462): the way into the garden stays in view */
 @media (max-height:560px){
   #creator .pfoot{position:sticky;bottom:-18px;margin:10px -18px -18px;padding:8px 18px 12px;background:#f6ead2;border-top:2px solid #d9c4a3;z-index:2;box-shadow:inset 4px 0 0 #f6ead2,inset -4px 0 0 #f6ead2,inset 0 -4px 0 #f6ead2}
@@ -1770,16 +1746,12 @@ body.idaon #chatbar,body.idaon #chatBtn,body.idaon #chatWin{display:none!importa
 /* while the avatar is made, the buttons and the garden's name wait (they peeked out around the panel on short screens) */
 body:has(#creator.show) .hud,body:has(#creator.show) #title{visibility:hidden}
 /* the Ideas panel: the × closes it, no second Close button */
-#ideasM .pfoot{display:none}
 /* in a short window (821x462) everything fits without scrolling */
 @media (max-height:560px){
   body:has(.modal.show) .hud{visibility:hidden}
-  #ideasM .ideap{padding-top:12px;padding-bottom:12px}
   .ideaf{flex-direction:row;align-items:stretch;margin-top:6px}
   .ideaf textarea{height:46px;min-height:0;flex:1}
   .ideaf .btn{align-self:stretch}
-  .vopt{padding:5px 10px}
-  .votebox{margin-bottom:6px}.votebox .vo{gap:5px}.votebox .vq{margin-bottom:6px}
 }
 /* the vegetable patch: pick a seed, look into the crate (10-veg.js) */
 .vegp{width:min(330px,100%)}
@@ -2311,11 +2283,14 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 .aqf{border:0;background:#f6ead2;box-shadow:inset 0 -3px 0 #d9c4a3;clip-path:var(--sf-tile-clip)}
 /* the × (and a tap beside) closes a view: no extra "Close" line under it (sticker rule: no Cancel) */
 #helpOk,#grillNo,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
-/* Help = the wishing card (Sisi, 24 Dec 2026): a night sky with the wand (08-ideas.js, 3 CSS px per art pixel), one field, two quiet links */
+/* Help = the wishing card (Sisi, 24 Dec 2026): a night sky with the wand (08-ideas.js, 2 CSS px per art pixel on phones, 3 on computers), one field */
+#bWishes{text-decoration:none}
 .wsky{display:block;width:100%;height:186px;margin:12px 0 0;image-rendering:pixelated;background:#221a42;clip-path:var(--sf-tile-clip)}
 .help .wline{font-size:17px;line-height:22px;margin:14px 0 0;min-height:44px;text-wrap:pretty}
 .help .ideaf{margin-top:8px}
-@media (max-height:700px){.wsky{height:126px}}
+@media (min-width:560px){.wsky{height:279px}}
+@media (min-width:560px) and (max-height:800px){.wsky{height:240px}}
+@media (max-width:559px) and (max-height:700px){.wsky{height:160px}}
 #grillM .stillsub{display:none}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
 html,body{touch-action:manipulation}
@@ -2689,15 +2664,6 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
       <div class="aspine" aria-hidden="true"></div>
       <div class="apg r" id="fbR"><div id="fbPageBox"></div></div>
     </div>
-  </div>
-</div>
-
-<div class="modal" id="ideasM">
-  <div class="panel ideap" role="dialog" aria-labelledby="ideasT">
-    <h2 id="ideasT">All wishes</h2>
-    <div id="voteBox" class="votebox"></div>
-    <div id="ideaList" class="idealist"></div>
-    <div class="pfoot"><span></span><button class="btn" type="button" id="ideasNo">Close</button></div>
   </div>
 </div>
 
@@ -12837,7 +12803,7 @@ const gardensM=document.getElementById('gardens');
 document.getElementById('bGardens').onclick=()=>{fbPage=null;fbOne(false);renderGardens();gardensM.classList.add('show');};
 document.getElementById('gClose').onclick=()=>gardensM.classList.remove('show');
 document.getElementById('bHome').onclick=()=>{hideHomeHint(true);goHome();};
-function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');ideasM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
+function closeModals(){if(typeof coM!=='undefined'&&coM.classList.contains('show'))coClose();shopM.classList.remove('show');arcM.classList.remove('show');grillM.classList.remove('show');if(fishM.classList.contains('show'))closeAquarium();document.querySelectorAll('.modal.pgm.show').forEach(m=>m._close());compM.classList.remove('show');mapM.classList.remove('show');isleM.classList.remove('show');lineM.classList.remove('show');askM.classList.remove('show');if(quizM.classList.contains('show'))closeQuiz();if(c4M.classList.contains('show'))closeC4();stillM.classList.remove('show');dashM.classList.remove('show');focusM.classList.remove('show');booksM.classList.remove('show');if(creator.classList.contains('show'))closeCreator();help.classList.remove('show');gardensM.classList.remove('show');addM.classList.remove('show');
   if(typeof closeModal==='function')document.querySelectorAll('.modal.show').forEach(closeModal);}   // anything not listed above (groups, the world map, …)
 
 /* ================= gardens (visiting) ================= */
@@ -13190,143 +13156,64 @@ invCard.querySelector('.invgo').onclick=()=>{const n=invNow;invHide();if(n){if(n
 invCard.querySelector('.invno').onclick=invHide;
 if(window.__gardens&&window.__gardens.onInvite)window.__gardens.onInvite(invShow);
 window.__invite={befriend:id=>{if(home){home.fr=[...new Set(myFr().concat([id]))];}},why:f=>{const g=(gardensList||[]).find(x=>x.id===f);return {list:(gardensList||[]).length,found:!!g,friend:!!(g&&isFriend(g)),blocked:isBlocked(f),me:myId,mine:myFr()};},place:()=>invPlaceNow(),show:(f,p)=>invShow(f,p),card:()=>invCard.hidden?null:invCard.querySelector('.invt').textContent,go:p=>invGo(p)};
-/* ================= ideas (feature requests) ================= */
-// Players send ideas for the game; everyone can read them and give a heart. Sisi (the owner) can mark one
-// as planned, done or hide it. Each player's ideas and hearts live in their own doc (gardens/<id>/x/ideas).
-const ideasM=document.getElementById('ideasM');
-let ideaDocs={}, ideaLoaded=0, myIdeas=null;
-function ideaKey(by,id){return by+':'+id;}
-async function loadIdeas(force){
-  if(!window.__ideas||!myId)return;
-  if(!force&&Date.now()-ideaLoaded<20000)return;ideaLoaded=Date.now();
-  // everyone's ideas in one request (not one per garden)
-  let all=window.__ideas.all?await window.__ideas.all().catch(()=>null):null;
-  if(!all){const ids=[...new Set(gardensList.map(g=>g.id).concat([myId]))];const res=await Promise.all(ids.map(id=>window.__ideas.load(id).catch(()=>null)));all={};ids.forEach((id,i)=>{if(res[i])all[id]=res[i];});}
-  ideaDocs=all;
-  myIdeas=ideaDocs[myId]||{list:[],votes:[],st:{}};
-  renderIdeas();ideaBadge();
-}
-function mine(){return myIdeas||(myIdeas={list:[],votes:[],st:{}});}
-function saveIdeas(){ideaDocs[myId]=mine();if(window.__ideas)window.__ideas.save(mine());}
+/* ================= wishes (the ? card "Make a wish") ================= */
+/* A wish is a feature request. It goes privately to Sisi (window.__wish in bridge.js: the same keeper-only rows as reports, by mail
+   too), nobody else can read or load it. She reads them on admin.html (Sisi, 24 Dec 2026: "nur ich als admin"); the shared list,
+   the hearts and the vote are gone. Your own wishes stay in your sky as golden stars: only their times, on this device. */
 function nameOf(id){if(id===myId)return home?home.name:'You';const g=gardensList.find(x=>x.id===id);return g?g.data.name:'Someone';}
-function allIdeas(){
-  const st=(ideaDocs[OWNER_ID]&&ideaDocs[OWNER_ID].st)||{},votes={};
-  Object.values(ideaDocs).forEach(d=>(d.votes||[]).forEach(k=>{votes[k]=(votes[k]||0)+1;}));
-  const L=[];Object.entries(ideaDocs).forEach(([by,d])=>(d.list||[]).forEach(x=>{const k=ideaKey(by,x.id);L.push({by,id:x.id,k,text:x.text,t:x.t,st:st[k]||'',v:votes[k]||0});}));
-  return L;
-}
-function renderIdeas(){
-  const box=document.getElementById('ideaList');if(!box)return;box.innerHTML='';
-  // portal build: ideas go to the gardeners only (nobody else reads them), so there is no list to show
-  if(SOLO){box.hidden=true;return;}
-  if(!window.__ideas||!myId){box.appendChild(el('div','empty','Wishes show up once you are signed in.'));return;}
-  const owner=myId===OWNER_ID,my=mine();
-  let L=allIdeas().filter(x=>x.st!=='hidden'||owner);
-  const rank=x=>x.st==='done'?2:x.st==='hidden'?3:0;
-  L.sort((a,b)=>rank(a)-rank(b)||b.v-a.v||b.t-a.t);
-  if(!L.length){box.appendChild(el('div','empty','No wishes yet. Yours could be the first star.'));return;}
-  L.forEach(x=>{
-    const c=el('div','idea'+(x.st?' '+x.st:''));
-    const top=el('div','itop');top.appendChild(el('span','iby',nameOf(x.by)));top.appendChild(el('span','iwhen',agoTxt(x.t)));
-    if(x.st==='planned')top.appendChild(el('span','ist','planned'));if(x.st==='done')top.appendChild(el('span','ist','done'));if(x.st==='hidden')top.appendChild(el('span','ist','hidden'));
-    c.appendChild(top);c.appendChild(el('div','itx',x.text));
-    const row=el('div','irow');
-    const voted=(my.votes||[]).includes(x.k),h=el('button','ivote'+(voted?' on':''),'♥ '+x.v);h.type='button';h.setAttribute('aria-label','Heart this wish');
-    h.onclick=()=>{const m=mine();m.votes=voted?m.votes.filter(v=>v!==x.k):(m.votes||[]).concat([x.k]);saveIdeas();renderIdeas();};row.appendChild(h);
-    if(x.by===myId){const d=el('button','ilink','Delete');d.type='button';d.onclick=()=>{if(!d.dataset.a){d.dataset.a=1;d.textContent='Tap again to delete';return;}const m=mine();m.list=m.list.filter(y=>y.id!==x.id);saveIdeas();renderIdeas();};row.appendChild(d);}
-    if(owner)[['planned','Planned'],['done','Done'],['hidden','Hide']].forEach(([k,lab])=>{const b=el('button','ilink'+(x.st===k?' on':''),lab);b.type='button';
-      b.onclick=()=>{const m=mine();m.st=m.st||{};if(m.st[x.k]===k)delete m.st[x.k];else m.st[x.k]=k;saveIdeas();renderIdeas();};row.appendChild(b);});
-    c.appendChild(row);box.appendChild(c);});
-}
-document.getElementById('ideaF').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ideaIn'),t=nodot(i.value.trim()).slice(0,200);if(!t)return;
-  if(SOLO){if(Date.now()-(ideaSent||0)<20000){wishSay('One wish at a time. Try again in a moment.');return;}ideaSent=Date.now();i.value='';
-    wishSay('Off it goes! The gardeners read every wish.');wishCast();if(window.__play)window.__play.idea(t);return;}
-  if(!myId||!window.__ideas){wishSay('Sign in to make a wish.');return;}
-  const m=mine();m.list=(m.list||[]).concat([{id:Date.now().toString(36),text:t,t:Date.now()}]).slice(-30);saveIdeas();i.value='';wishSay('There it goes! Your wish is a star now.');wishCast();renderIdeas();});
+const wishKey=()=>'garden-wishes-'+(myId||'me');
+function wishStars(){try{const l=JSON.parse(localStorage.getItem(wishKey())||'[]');return Array.isArray(l)?l.filter(Number.isFinite):[];}catch(e){return [];}}
+function wishKeep(){try{localStorage.setItem(wishKey(),JSON.stringify([Date.now()].concat(wishStars()).slice(0,30)));}catch(e){}}
 let ideaSent=0;
-/* ---------- players pick what grows next (a tip from a CrazyGames developer, Sisi 5 Dec 2026) ----------
-   The team puts 3 or 4 options here; one tap is your vote, once per round. The totals come from the `play` function (no
-   ids, just counts). When a round is decided the team builds the winner and starts a new round with a new id. */
-const VOTE={id:'r1',q:'What should grow next?',o:[['pets','A pet for your garden'],['cinema','The cinema on the map'],['arcade','More arcade games'],['cook','Cooking what you grow']]};
-let voteTot=null,voteAt=0;
-function myVote(){try{return localStorage.getItem('garden-vote-'+VOTE.id)||'';}catch(e){return '';}}
-async function loadVotes(){if(!window.__play||Date.now()-voteAt<30000)return;voteAt=Date.now();const s=await window.__play.stats();const v=s&&s.votes&&s.votes[VOTE.id];if(v&&typeof v==='object'){voteTot=v;renderVote();}}
-function renderVote(){
-  const box=document.getElementById('voteBox');if(!box)return;box.innerHTML='';
-  if(!VOTE||!VOTE.o.length){box.hidden=true;return;}box.hidden=false;
-  const mine=myVote(),tot=voteTot||{},sum=VOTE.o.reduce((a,[k])=>a+(+tot[k]||0),0);
-  // shares in whole percent that add up to exactly 100 (largest remainder)
-  const pcs={};if(sum){const raw=VOTE.o.map(([k])=>[k,(+tot[k]||0)*100/sum]);let left=100;raw.forEach(([k,v])=>{pcs[k]=Math.floor(v);left-=pcs[k];});
-    raw.sort((a,b)=>(b[1]%1)-(a[1]%1)).slice(0,left).forEach(([k])=>pcs[k]++);}
-  box.appendChild(el('div','vq',VOTE.q));const L=el('div','vo');
-  VOTE.o.forEach(([k,lab])=>{const b=el('button','vopt'+(mine===k?' mine':''));b.type='button';
-    if(mine){const pc=pcs[k]||0,bar=el('i','');bar.style.width=pc+'%';const sp=el('span','',lab);if(mine===k)sp.appendChild(el('em','vme','your vote'));b.append(bar,sp,el('b','',sum?pc+'%':''));b.disabled=true;}
-    else{b.appendChild(el('span','',lab));b.onclick=()=>castVote(k);}
-    L.appendChild(b);});
-  box.appendChild(L);
-  box.appendChild(el('div','vnote',mine?'Thanks for your vote! The gardeners build what most players pick.':'One tap is your vote. The gardeners build what most players pick.'));
-}
-function castVote(k){if(myVote())return;try{localStorage.setItem('garden-vote-'+VOTE.id,k);}catch(e){}
-  voteTot=Object.assign({},voteTot||{});voteTot[k]=(+voteTot[k]||0)+1;try{Sfx.yay(.35);}catch(e){}renderVote();
-  if(window.__play)window.__play.vote(VOTE.id,k).then(()=>{voteAt=0;setTimeout(loadVotes,1500);});}
-/* ---------- the wishing sky in Help (Sisi, 24 Dec 2026: "more lore logical", "schönerer Zauberstab") ----------
-   A magic wand over the garden at night. Every wish players made is a star up there (your own are golden); a new wish
-   flies out of the wand and stays. Runs only while the card is open. */
-const WISH_STAR=['.......#.......','......###......','......###......','.....#####.....','###############','.#############.','..###########..','...#########...',
-  '...#########...','...#########...','..###########..','..#####.#####..','..###.....###..','.##.........##.'];
-let wishWandC=null,wishT0=0,wishRaf=0,wishFrame=-1;
+document.getElementById('ideaF').addEventListener('submit',async e=>{e.preventDefault();const i=document.getElementById('ideaIn'),b=e.target.querySelector('button'),t=nodot(i.value.trim()).slice(0,200);if(!t||b.disabled)return;
+  if(SOLO){if(Date.now()-ideaSent<20000){wishSay('One wish at a time. Try again in a moment.');return;}ideaSent=Date.now();if(window.__play)window.__play.idea(t);}
+  else{if(!myId||!window.__wish){wishSay('Sign in to make a wish.');return;}
+    b.disabled=true;let r=null;try{r=await window.__wish.send(t);}catch(x){}b.disabled=false;
+    if(!r||!r.ok){wishSay(r&&r.error==='limit'?'So many wishes today! Come back tomorrow.':'The stars can’t hear you right now. Try again later.');return;}}
+  i.value='';wishKeep();wishSay('There it goes! Your wish is a star now.');wishCast();});
+
+/* ---------- the wishing sky (Sisi, 24 Dec 2026: "more like this", her own picture) ----------
+   Her picture on our pixel grid, 171 x 96, her colours kept: the night and the wand as two pictures, made by tools/wish_sky.py. Drawn
+   here because it moves: stars, stardust, smoke, fireflies. A new wish flies out of the wand and stays as a golden star. */
+const WISH_PIC={night:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKsAAABgCAIAAADtpRU5AAAJaklEQVR42u2ZbWhb1xnHHyvXcqxcyzeTanlSstgkkd3EZU7bedRkrRleyLzSlGwENpushgbC8sE0ZGGf/GGfRhYKYyuMxSxtyBiMzLRhLcMNwTMm0HRtNCa2SlWI1VmurchElmW51m7sfXiU4+Nz3yU5o8nzR5irq/ty7vn/npdzXdPi6wXSYywXTQERQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJCIABIRQCICSEQAiQggEQEkIoBEBJD+75JoCr5Eqlv8lG2vNOwlAh4jv5lO97UmM9nIlPqvZcoBj7r9fzsaEna+MJpC+2+nF6Gh+WET4Gnvlte8+ZocAMhr3nTsr+TTJmlf/ezPvhmI59SwV7ocLfA/RaZUhkgZhWC6YXbH4gZ0alp8vebnNLUd5r/ma3LympffQyhsRvRfjhYuxO9d6A2EvRIAXI4WBjo8mAbwsAu9gRPX5pxC4IAAwXimj2fefDr4iu5PhEJ17T/d1/r6e3dOhLcPdHgwE3R9zQ0ANz8r4gYAOIJgumEWN3gIRAKMjGf244YRBJgkCp/ceGwtxFpZXmCg/fGceuLa3Om+VnlvNwD8/Fd/YA0BywTxnMo4OP6BtxICJO2ImZGJe2Odyg+09ptnAnnNKz/A6JHPCp72bnzk9V1r1tnUaFqY/bubGp4sFr71mvt3Pxn/ftf2F0ZTfFfI7L/5WXGgw2PZEOAg+bC817Gn7b97Sjmgq/u8SbiHQ0f5x+MhMEkDj3yBMM+UZUwL6/wx/w8P9ec/vQEAbT2Hm5vlS78Z+fPNe3wmYFUAUThxbU77hoCP7Uj2ymohz//q8sgY3voE6DrN7ywDAlxEfKkLRHnGm+RLNi33P3yLlf/hof5nngmKrwHO/BYAfn/QG8+p/3Z7niwWeAKwIZh97rsAwIKbV6w2sZSc5Pew2NYngD8BR2/f/lhtwuhpQ2oT5kx8bF4PnwwTO3G9o1312FSsNhFSm9i5OHXmENz/8C3cHh7q/9FrbgCITfjRddTr508eOf5L9vWTqUHcaG+5yHbe2bcTAOobO/i7G0UvG5LLkhdWDkzyBD5GrDaB9gu4MaWkdEpK6yLiae/GcrXZZbup7TB+TA7D6SvPfnz8eGpUmCVdD1i/dWffzi3f+DEAhELrN72dXjzyrP/Is378+s6ln+5uahge6h8e6mfH4PadfTvRfgBYXogmlq5HCm9HslditQn0xejW+ZqcxP+MCWT5bkRIF3nIsUcSIAiHjqakNL9TON0IBSEx8D0LO2Z7NFHlZm1t01MLm08hhbg8srAnX5NLSenSdBXVRHGsFQAAFseuAABsPbm7qQEAfvhy5p2/Q9vzmdiEn51bOgYA4CUAWM1m8Rbgltj2aiG/lJyMA2zbdVA7TpeipKT08kJU0o5eaBniqVHdSwDAtl0HU7DR/oUonr6UnDQ6y4gGHoXS1/am8srEhgXOmq3ybF6t7YsFQDw16lIUtn+1kJcVL5vn5YUoFEtv9w4MBP55cwUAIPF5c7P88ewAEnI7vZjMSL8YkQBU3n4A+OPb/mQmu8uvyA+avzc6/aciGRfILo/86/DWU5EMABxSYUzST8mr2exyMQIAEj8UcEvr2xt9NUp3gs31jR1L2cky0ua2XQeNUBDSgyUKTW2HLWMdG5FI9gr2w4h+rDah20YJUWvS5aSkNB8/e7Z9O54d1Z6+fDeCrj/VVQcAJfsBAOCjj2ZYIcAcYKT9z/UJew6p0PmVL85Nq8nMF2d3SMC9QjbRRsuL+idgYjFHvv6JTqEDsJ8GhIPtoICdGqPBaZeORW21kAcF2LCXkpMQ3GO/sTUpbfxdmBJL1+sbO9iMqfHsrThIYUWNZxk3g+9e783lsQkAAIAG3Mau8HZ6cfDd66VYnZoI/mfrTCDf+uD6YxKMTZccPDetAsAhg6G6PPL6O0HPy/pzp07lTYw3upxQQUwIWL4bEaBxKUp9Y4fJIsK8cXO0KGXe4AjZGOwja8Sx7v6v9rXwX+dnrEPzwt6nWTLoGx+vbrOixtedrXF3Gj6z1CIbXuIBH7z9WgJKv7olrbVLyUmXR65/orO82TdhQui2tNFp5FMlECwvRAPdilObTbxPpUoL5sH3J0yMqFxmBJhDIAAhtcjqVF4oGQIfGPRC3PPHO519sUHRVjG3xPcolgSY5CGtvPunnfqNU2Sii995nm0Pvj9hXcVtw4G31h6/TgCz0P5djS6KGcKlKPqNhVuCoipkC/sG2Fltmkv31vwY+GEzajfJci0BLAHYIUCXA0c3tcgBdu49/72TjW+ct6ga8awdD9jyiXGg77dbsgh95/ZrS7UvKDnN6k79NoFgvcN/8y/CAYFuZe5GVmqRfUFp7ka2wttZE7AyPgIAdT2v6v66cOrMav6sSz6HENhJTXzra95XGqoCAhgEZXRnlVuOM6NO5dFFOxykUjn7yaD6BKyMjxQuvgQAnsGrJhDw9tupVRhen783VY79lREQ6PE7tVwodpUE+oFjvlt/mse/NrsBR+WAOQIA5qZw7wMqVvjWiJ0+URtwLArnZ9RiZHpTX9ai8fMzqpHxlr6WYXym87g/confg8Yb2T/2yosY9BXav5o/CwALp87ZgcCCgLqeV1fGrwpVQPtgllDz08do4M1wd+5g6WFuPFO55VJYYclGazyDsiqV28j+LV8/n4EzwlwZhTu/AnTkvdaOKvcBQsXCB7v/j9KDHTjmm5m+X0k/YnfBGbe6hVvCS/mCUtmBbn9BVKE3uuFeRtALdpRRBXQIECwPdCvBHVv4EDeHDvNBeVNpTgNrzjckCSvj7Q+DXcc+0Oxhn+qq02ZB3XZPqPFOV//ax9Haob0vjpPt53O2S/tI8zPqgWM+9lVbt/Z7rhplC7aN//Moo7UWPkL3gB8prOAn0OPX1hSTK9i5Oz937OLC+z77aYPNJAv9UMjLL/bQe0v7A90KFFVfUNKORNcO4b7YfuqWbOsqoH1CbVZ4OOIzBBtSVVp0+0XQUdsv1Eejku8o7Vva4bQuO34jVHnhf2ylm/8rXOtXoQ9zesLDD/1H1fuqqHI7/gde+kNVmeuFYwAAAABJRU5ErkJggg==',wand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABECAYAAAA85kOPAAAEa0lEQVR42u2bP0gbURzHvy+IQpfWDqGBgi5iCHQwm1jRUVwEoaBTN2eXkqGOdji6ZO7WKYVCwCU4KhrckkGQgywZCgkZKi6Ci69D7uJ7L+/dvcv9v+uDkOTucrl88v19f7/fuzuyOr+EDA5qPZNZd1DIIhSzXYTZLrKAcg+Gmu0isPIdAHzBKWQsfEhQOyMZ8RhqqWOslt4XbmV5Y+TZb7LnMQKUPHsM5yuy0TEWPHvNXApSbqRKSTqYF8/QGRJfYcerj68BjDwZdBLNd9pI7TDxqYrH6wcAQLX2pOSRhlAKPDzGygHMtnx9eWM0qZiTmq5px1iY/JCoBquoRGcl+0Dj+K4kF3jUTrUq5ViFG1RG7bbeyX+S7DHEhvN4/RBKWIkqsaCQNBR4xCGDhAbFMZTM+yuUFzeTWdf8/jp+/vSNCxt7G/a1bHsWCgOeaBV4CYKiNcx2UctTJFBIWrtrb1WwRgipVJLt7tqbueM/mIxNOwQaRl6mIeay8g+zphpEzRMFGOo1vr2oRdY2BFEQhg2G3u0eTi2stBq+z/soCjQ7TPw7c4jpmt7tHqJgHAAAnmu/RDhuYDjFqBpKSeqlLBxROUJPRKIGwymlYBxMgdGAQ1UKENoEovNZG1CcYKThIxvNbh8ngxvZAVKXlkQ3BKkqtNzARJ6um93+5PX+2rLsn6bm/dWkX6sbl6gblywQL75EqrWnqalMNyixpetmt6+CAhsKAJz/eAYAHNe2/JxhJBYMT2cdIleMDaTZ7dse4wjFIeXPAoi4qc4c/QzPY05L69hfW+bCRgydSqsB0YsqrQbM+ysOynFty1da99ShW1BCzUqnpXXlypPBDWSpnFGQX9P1Badc/BxuHeO0UlH4wVabbDDgAgHEzuFE7jGnpfWpBwD0hgNuO/a9GIIsTOvzM3kOk90AQAkljFCioiJ6wwFuB09cGLHQ2OWy8JOpR6NqTlQTSWUhsvKuBGAMx4ZiG6xlrMqs9aG0gLhGUKFE73YPoap4RSgAsHNUmJI2G0b7a8sW1JRPVFVaDWlWqbQaU1DEOkUMoWa3r/QZ1fKkhhIRPUaEpKhoOTg2QBuUWCH3hgNVb5VcxTiYI3GAQsQMJhp0bziYPPY6F5EVe2FlJeLS+3AqO6tuczuxAMRS4IXVRE5+bN24xM5RQUspfAbj9kXjgBJWd03N2zPgvT4UMfucVbex17mgUcMI1WPGUN46Gq3biDNNh6UYOoHy5y/OW2/Y+ZRYFRCnYihntC9QtD1Co7tOX+Wrm5LdUnxS4PhN17opWTfFOy1LjcdwKplVKYrtSFpDKSgo2TbfrEGZFQx1mM3PBBSvHsMZrWQmP9ZRNy4DPQ7drOTmKZlSi65iMm+0s3hMLqG4KUZpslmH4gjGAUqmgTiBUZ7MygsU0WMoC8W+aCegSzFSqxjpFZLlxc3A64O0DLI6v8Tft8zch6h73X22Pcb5xkySN8Uo65go70dMDZi8Q2F7panLPvPqLbImkubdV9jxD/+5XrkncvsGAAAAAElFTkSuQmCC'}; /*palette:off*/
+const WISH_SKY={smoke:[[149,2],[148,4],[148,4],[148,4],[145,6],[144,5],[144,2],[145,2],[145,1],[145,1]],dots:[[14,4],[58,3],[81,4],[41,9],[47,12],[9,14],[75,18],[20,27],[46,34],[33,44],[37,48],[101,60],[40,66],[139,5],[155,8],[164,3],[163,20],[149,39],[139,43],[137,45],[168,47]],
+  white:[[57,23],[9,37],[19,52],[125,57],[159,35]],plus:[[30,18],[129,18],[119,38]],fly:[[4,84],[62,87],[163,84],[34,79]],
+  dust:[[110,41,'#c878d8',1],[114,40,'#ffb84a',1],[121,33,'#ffc45a',1],[125,34,'#ffb84a',1],[128,32,'#ffc45a',2],[132,31,'#e89ab0',1],[134,28,'#ffb84a',2],[139,27,'#ffb84a',1],[141,25,'#ffc45a',1],[136,23,'#f58ab8',1],[139,23,'#f58ab8',1]]}; /*palette:off*/
+const WISH_COL={sky:'#201344',dot:'#9a5fd0',dim:'#4c2f86',star:'#fff5e2',gold:'#ffcb35',fly:'#ffe15a',smoke:'#a58cc4',dust:['#ffcb35','#fff5e2','#fd5078','#b78fe0','#ffcb35']}; /*palette:off*/
+let wishImg=null,wishT0=0,wishRaf=0,wishFrame=-1;
 function wishSay(t){document.getElementById('ideasLead').textContent=t;}
-function wishWand(){   /* drawn once: the star with its sleepy face, a bow, a candy-striped stick, an ink outline */
-  if(wishWandC)return wishWandC;const n=44,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),P=(a,b,w,h,k)=>{x.fillStyle=k;x.fillRect(a,b,w,h);};
-  for(let i=0;i<21;i++){P(25-i,16+i,3,2,Math.floor(i/3)%2?'#c9a6e8':'#fffdf7');P(27-i,17+i,1,1,Math.floor(i/3)%2?'#6a3aa0':'#c9a6e8');}
-  P(3,37,4,4,'#ffd23f');P(3,37,2,1,'#f2d16b');P(6,39,1,2,'#dfa868');P(4,40,3,1,'#dfa868');
-  WISH_STAR.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='#')P(25+i,2+j,1,1,j>3&&((WISH_STAR[j+1]||'')[i+1]||'.')!=='#'&&i>6?'#f2a03a':'#ffd23f');}));
-  P(32,3,1,3,'#f2d16b');P(27,6,4,1,'#f2d16b');P(30,8,1,2,'#2a2430');P(34,8,1,2,'#2a2430');P(32,10,1,1,'#2a2430');P(29,10,1,1,'#f4a7b9');P(35,10,1,1,'#f4a7b9');
-  [[16,14],[23,21]].forEach(([a,b])=>{P(a,b+1,5,3,'#e8506c');P(a+1,b,3,5,'#e8506c');P(a+1,b+1,2,1,'#f4a7b9');});P(20,18,4,4,'#e8506c');P(21,19,2,2,'#f4a7b9');
-  const d=x.getImageData(0,0,n,n).data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&d[(j*n+i)*4+3]>0;
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))P(i,j,1,1,'#17132e');
-  return wishWandC=c;}
-function wishStars(){try{return allIdeas().filter(q=>q.st!=='hidden').sort((a,b)=>b.t-a.t).slice(0,40);}catch(e){return [];}}
+function wishLoad(){if(wishImg)return;wishImg={};for(const k in WISH_PIC){const i=new Image();i.onload=()=>{wishImg[k]=i;if(!wishRaf)wishDraw(1);};i.src=WISH_PIC[k];}}
 function wishDraw(t){
-  const c=document.getElementById('wSky'),W0=Math.max(60,Math.round(c.clientWidth/3)),H0=Math.max(30,Math.round(c.clientHeight/3));
-  if(c.width!==W0||c.height!==H0){c.width=W0;c.height=H0;}
-  const x=c.getContext('2d'),P=(a,b,w,h,k)=>{x.fillStyle=k;x.fillRect(Math.round(a),Math.round(b),w,h);},f=Math.floor(t*6);
-  P(0,0,W0,H0,'#221a42');
-  const r=rng(7);for(let i=0;i<W0*.35;i++){const a=r()*W0,b=r()*(H0-16);P(a,b,1,1,(f+i*5)%23<3?'#fffdf7':'#6a3aa0');}
-  /* the garden asleep below: two hills and the cottage with its light on */
-  for(let i=0;i<W0;i++){const a=H0-9-Math.round(3*Math.sin(i/17+1)),b=H0-5-Math.round(2*Math.sin(i/11+4));P(i,a,1,H0,'#1f5a2e');P(i,b,1,H0,'#10241a');}
-  const hx=W0-24,hy=H0-19;P(hx+9,hy-2,2,5,'#5a3420');for(let i=0;i<6;i++)P(hx-1+i,hy+5-i,14-2*i,1,'#8a5a36');P(hx+1,hy+6,10,7,'#cf9670');P(hx+3,hy+8,2,3,'#ffd23f');P(hx+7,hy+8,2,5,'#5a3420');
-  for(let i=0;i<3;i++){const k=(t*.5+i/3)%1;P(hx+9+Math.round(Math.sin(k*5+i)),hy-4-k*9,k<.5?2:1,k<.5?2:1,'#6a3aa0');}
-  /* the wand, bobbing; it dips when a wish flies off */
-  const cast=wishT0?t-wishT0:9,wx=Math.round(W0/2)-24+(cast<.35?-3:cast<.6?2:0),wy=Math.round((H0-44)/2)-1+(cast<.35?3:Math.round(Math.sin(t*1.6)));
-  const list=wishStars(),spot=i=>{const q=rng(i.k.split('').reduce((a,ch)=>a*31+ch.charCodeAt(0)|0,7));let a=q()*(W0/2-24);if(q()<.5)a=W0-1-a;return [Math.max(3,Math.min(W0-4,Math.round(a))),4+Math.round(q()*(H0-30))];};
-  const twinkle=(a,b,k,big)=>{P(a,b-1,1,3,k);P(a-1,b,3,1,k);P(a,b,1,1,'#fffdf7');if(big){P(a,b-2,1,5,k);P(a-2,b,5,1,k);P(a,b,1,1,'#fffdf7');}};
-  list.forEach((i,n)=>{if(n===0&&cast<1.5&&i.by===myId)return;const [a,b]=spot(i);twinkle(a,b,i.by===myId?'#ffd23f':'#9fc4ef',(f+n*7)%19<3);});
-  x.drawImage(wishWand(),wx,wy);
-  /* stardust trailing from the star */
-  const col=['#ffd23f','#f4a7b9','#c9a6e8','#fffdf7','#9fc4ef'];for(let i=0;i<9;i++){const k=(t*.35+i/9)%1,a=wx+41+Math.sin(i*2.4)*5+k*9,b=wy+7+k*k*30+Math.cos(i*3)*4;
-    if(k<.35&&i%3===0)twinkle(Math.round(a),Math.round(b),col[i%5]);else if(k<.9)P(a,b,k<.5?2:1,k<.5?2:1,col[i%5]);}
-  if(cast<1.5&&cast>.35){const k=(cast-.35)/1.15,me=list[0]&&list[0].by===myId?spot(list[0]):[W0-10,5];
-    for(let i=5;i>=0;i--){const q=Math.max(0,k-i*.05),a=wx+32+(me[0]-wx-32)*q,b=wy+8+(me[1]-wy-8)*q-Math.sin(q*Math.PI)*8;if(i)P(a,b,i<3?2:1,i<3?2:1,col[i%5]);else twinkle(Math.round(a),Math.round(b),'#ffd23f',true);}}
+  const c=document.getElementById('wSky'),K=c.clientHeight>=230?3:2,W0=Math.max(60,Math.floor(document.getElementById('ideasLead').clientWidth/K)),H0=Math.max(30,Math.round(c.clientHeight/K));
+  if(c.width!==W0||c.height!==H0){c.width=W0;c.height=H0;c.style.width=W0*K+'px';}   /* whole pixels only */
+  const C=WISH_COL,x=c.getContext('2d'),ox=W0>=150?Math.round((W0-171)/2):W0-156,oy=-Math.min(5,Math.max(0,96-H0)),f=Math.floor(t*6);
+  const P=(a,b,w,h,k)=>{x.fillStyle=k;x.fillRect(Math.round(a)+ox,Math.round(b)+oy,w,h);};
+  x.fillStyle=C.sky;x.fillRect(0,0,W0,H0);if(!wishImg||!wishImg.night||!wishImg.wand)return;
+  const N=wishImg.night;if(ox>0){x.drawImage(N,0,0,1,96,0,oy,ox,96);x.drawImage(N,170,0,1,96,ox+171,oy,W0-ox-171,96);}x.drawImage(N,ox,oy);
+  const twinkle=(a,b,k,big)=>{P(a,b-1,1,3,k);P(a-1,b,3,1,k);if(big){P(a,b-2,1,5,k);P(a-2,b,5,1,k);P(a,b,1,1,C.star);}};
+  WISH_SKY.dots.forEach(([a,b],i)=>P(a,b,1,1,(f+i*7)%31<4?C.dim:C.dot));WISH_SKY.white.forEach(([a,b],i)=>P(a,b,1,1,(f+i*9)%37<4?C.dot:C.star));
+  WISH_SKY.plus.forEach(([a,b],i)=>{if((f+i*13)%29<3)P(a,b,1,1,C.star);else twinkle(a,b,C.star);});
+  WISH_SKY.fly.forEach(([a,b],i)=>{if((f+i*11)%26<17)P(a+Math.sin(t*.7+i*2),b+Math.cos(t*.5+i),1,1,C.fly);});
+  WISH_SKY.smoke.forEach(([a,w],i)=>P(a+Math.sin(t*1.3+i*.45)*(9-i)*.14,55+i,w,1,C.smoke));P(152+Math.sin(t*1.3-1),52-Math.floor(t)%3,1,1,C.smoke);
+  WISH_SKY.dust.forEach(([a,b,k,w],i)=>{if((Math.floor(t*5)-i+99)%16>2)P(a,b,w,w,k);});   /* a gap runs along the trail: the dust seems to drift outwards */
+  /* the wand bobs a pixel; it dips when a wish flies off */
+  const cast=wishT0?t-wishT0:9,wx=cast<.35?-3:cast<.6?2:0,wy=cast<.35?3:Math.round(Math.sin(t*1.6));
+  const list=wishStars(),spot=i=>{const q=rng(i%2147483647|0),l=q()<.5;return [l?Math.round(12+q()*36):Math.round(124+q()*32),Math.round(9+q()*(l?48:38))];};
+  list.forEach((i,n)=>{if(n===0&&cast<1.5)return;const [a,b]=spot(i);twinkle(a,b,C.gold,(f+n*7)%19<3);});
+  x.drawImage(wishImg.wand,51+wx+ox,7+wy+oy);
+  if(cast<1.5&&cast>.35){const k=(cast-.35)/1.15,me=list.length?spot(list[0]):[150,10];
+    for(let i=5;i>=0;i--){const q=Math.max(0,k-i*.05),a=104+(me[0]-104)*q,b=20+(me[1]-20)*q-Math.sin(q*Math.PI)*8;if(i)P(a,b,i<3?2:1,i<3?2:1,C.dust[i%5]);else twinkle(Math.round(a),Math.round(b),C.gold,true);}}
 }
 function wishTick(now){if(!help.classList.contains('show')){wishRaf=0;return;}wishRaf=requestAnimationFrame(wishTick);
   const f=Math.floor(now/80);if(f===wishFrame)return;wishFrame=f;wishDraw(now/1000);}
-function wishOpen(){wishSay('Got an idea for the game? Make a wish, and we might build it.');
-  loadIdeas();if(matchMedia('(prefers-reduced-motion:reduce)').matches){wishDraw(1);return;}if(!wishRaf)wishRaf=requestAnimationFrame(wishTick);}
+function wishOpen(){wishSay('Got an idea for the game? Make a wish, and we might build it.');wishLoad();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){wishDraw(1);return;}if(!wishRaf)wishRaf=requestAnimationFrame(wishTick);}
 function wishCast(){try{Sfx.yay(.35);}catch(e){}if(matchMedia('(prefers-reduced-motion:reduce)').matches)wishDraw(1);else wishT0=performance.now()/1000;}
-function openIdeas(){help.classList.remove('show');ideasM.classList.add('show');renderVote();loadVotes();renderIdeas();loadIdeas(true);
-  if(myId===OWNER_ID){try{localStorage.setItem('ideas-seen',String(Date.now()));}catch(e){}ideaBadge();}}
-/* the list of wishes and the vote: only Sisi opens it, by tapping the sky (24 Dec 2026: no links on the card) */
-if(!SOLO)document.getElementById('wSky').onclick=()=>{if(myId===OWNER_ID)openIdeas();};
-window.__wishes=openIdeas;
 document.getElementById('bHelp').addEventListener('click',wishOpen);
-document.getElementById('ideasNo').onclick=()=>ideasM.classList.remove('show');
-ideasM.addEventListener('click',e=>{if(e.target===ideasM)ideasM.classList.remove('show');});
-// Sisi gets a little number on the ? button when someone sent a new idea
-function ideaBadge(){if(myId!==OWNER_ID)return;let seen=0;try{seen=+localStorage.getItem('ideas-seen')||0;}catch(e){}
-  const n=allIdeas().filter(x=>x.by!==myId&&x.t>seen).length,b=document.getElementById('bHelp');b.classList.toggle('req',n>0);b.dataset.n=n||'';}
-setInterval(()=>{if(myId===OWNER_ID&&!document.hidden)loadIdeas();},120000);
-setTimeout(()=>{if(myId===OWNER_ID)loadIdeas(true);},8000);
+/* Sisi only: a little number on the ? and on her "Wishes" button (bridge.js) while there are wishes she hasn't marked as done */
+async function wishBadge(){if(myId!==OWNER_ID||document.hidden||!window.__wish)return;const n=await window.__wish.count();if(n===null)return;
+  const b=document.getElementById('bHelp'),w=document.getElementById('bWishes');b.classList.toggle('req',n>0);b.dataset.n=n||'';if(w)w.textContent=n?'Wishes ('+n+')':'Wishes';}
+setInterval(wishBadge,120000);setTimeout(wishBadge,8000);
 /* ================= Cuelume 0.2.10: interface sounds, synthesized live (Web Audio, no files, no network) =================
    github.com/danielwh2/cuelume, bundled from its npm package into one script with the global Cue
    (play, press, release, unlock, setEnabled, setTheme, setVolume, bind, sounds, themes).
@@ -28581,11 +28468,8 @@ const HUD_ART={
     P(2,6,12,4,'#f6ead2');P(3,6,10,1,'#d9c4a3');P(2,6,1,4,'#8a5a36');P(13,6,1,4,'#8a5a36');
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#f4a7b9');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#ffd23f');P(10,9,1,1,'#f2a03a');
     P(1,10,14,1,'#c99b5c');P(1,11,14,4,'#a06c48');P(2,12,3,1,'#8a5a36');P(9,13,4,1,'#8a5a36');},
-  bHelp:P=>{   // a chubby question mark with a wishing star for its dot (Sisi, 24 Dec 2026)
-    const b='#4b9bd6',l='#9fc4ef',d='#2f7590',y='#ffd23f';
-    P(4,0,7,1,b);P(3,1,9,1,b);P(2,2,4,3,b);P(9,2,4,3,b);P(8,5,4,1,b);P(6,6,5,1,b);P(6,7,3,2,b);
-    P(5,0,4,1,l);P(3,1,3,1,l);P(2,2,2,1,l);P(12,2,1,3,d);P(11,5,1,1,d);P(9,6,2,1,d);P(8,7,1,2,d);P(2,4,4,1,d);
-    P(7,10,1,1,y);P(6,11,3,1,y);P(4,12,7,1,y);P(5,13,5,1,y);P(5,14,2,1,y);P(8,14,2,1,y);P(6,12,1,1,'#f2d16b');P(9,13,1,1,'#dfa868');}};
+  bHelp:P=>{   /* the wand of the wishing card behind it (Sisi, 24 Dec 2026: the ? "sieht komisch aus") */
+    const y='#ffd23f',o='#f2a03a',l='#f2d16b',k='#2a2430';for(let i=0;i<5;i++){P(7-i,8+i,2,1,'#f6ead2');P(8-i,9+i,1,1,'#c9a6e8');}P(0,13,3,3,y);P(0,13,1,1,l);P(2,15,1,1,o);P(2,14,1,1,o);P(11,0,1,1,y);P(10,1,3,1,y);P(10,2,3,1,y);P(7,3,9,1,y);P(8,4,7,1,y);P(9,5,5,1,y);P(9,6,5,1,y);P(8,7,3,1,y);P(12,7,3,1,y);P(8,8,2,1,y);P(13,8,2,1,y);P(15,3,1,1,o);P(14,4,1,1,o);P(13,5,1,1,o);P(13,6,1,1,o);P(14,7,1,1,o);P(14,8,1,1,o);P(9,8,1,1,o);P(11,1,1,1,l);P(8,3,1,1,l);P(9,3,1,1,l);P(10,4,1,2,k);P(12,4,1,2,k);P(3,1,1,3,'#f6ead2');P(2,2,3,1,'#f6ead2');P(12,11,1,3,l);P(11,12,3,1,l);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
@@ -29168,7 +29052,7 @@ addEventListener('pagehide',plSend);
 
 /* ---------- the portal ---------- */
 // panels that are a break from playing (the portal counts play time and shows ads only outside play)
-const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','ideasM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
+const BREAK_PANELS=['help','shopM','creator','addM','dashM','booksM','gardens','repM','mailM','pinM','focusM','askM','stillM'];
 function portalTick(){if(!PLAT)return;const brk=BREAK_PANELS.some(id=>{const m=document.getElementById(id);return m&&m.classList.contains('show');})||!!document.querySelector('#wmM.show');PLAT.play(!brk);}
 // a natural break (a round is over and the player asked for the next one): maybe a short ad, then go on
 function adBreak(go){if(!PLAT||!PLAT.ads){go();return;}PLAT.play(false);PLAT.breakTime(()=>{go();});}
@@ -29880,7 +29764,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798146748"></script>
+<script src="config.js?v=1798147621"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30055,7 +29939,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:12';
+  const BUILD = '24.12. 22:27';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30976,26 +30860,13 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
-  /* ---------- ideas: everyone keeps their own ideas and votes; all signed-in players can read them ---------- */
-  window.__ideas = {
-    async all() {
-      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ideas').order('updated_at', { ascending: false }).limit(500);
-      if (error || !Array.isArray(data)) return null;
-      const out = {}; data.forEach(r => { const id = r.path.split('/')[1]; if (r.data) out[id] = r.data; }); return out;
-    },
-    async load(id) {
-      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
-      try { const d = await getDoc('gardens/' + who + '/x/ideas'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
-    },
-    async save(o) {
-      if (!uid || !o) return false;
-      const s = (v, n) => String(v == null ? '' : v).slice(0, n);
-      const doc = {
-        list: (Array.isArray(o.list) ? o.list : []).slice(0, 30).map(x => ({ id: s(x.id, 16).replace(/[^\w-]/g, ''), text: s(x.text, 200), t: Number(x.t) || 0 })).filter(x => x.id && x.text.trim()),
-        votes: (Array.isArray(o.votes) ? o.votes : []).filter(v => typeof v === 'string').map(v => s(v, 90)).slice(0, 300),
-        st: (o.st && typeof o.st === 'object') ? Object.fromEntries(Object.entries(o.st).slice(0, 300).filter(([k, v]) => ['planned', 'done', 'hidden'].includes(v)).map(([k, v]) => [s(k, 90), v])) : {},
-      };
-      try { await setDoc('gardens/' + uid + '/x/ideas', doc); return true; } catch (e) { return false; }
+  /* ---------- wishes: a feature request goes only to the garden keeper, on the same way as a report (agents, why 'keeper') ---------- */
+  window.__wish = {
+    send(t) { return window.__safety.report({ why: 'keeper', note: 'Wish: ' + String(t || '').slice(0, 200) }); },
+    // the keeper's own rows (nobody else can read them): how many messages are not done yet
+    async count() {
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/reports/%').limit(300);
+      return error || !Array.isArray(data) ? null : data.filter(r => r.data && r.data.why === 'keeper' && r.data.st !== 'done').length;
     },
   };
 
@@ -31074,7 +30945,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:12';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:27';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
@@ -31084,6 +30955,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
     box.appendChild(deleteButton());
+    if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }   // only Sisi: her admin page
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 

@@ -125,11 +125,8 @@ const HUD_ART={
     P(2,6,12,4,'#f6e7c8');P(3,6,10,1,'#e6d0a8');P(2,6,1,4,'#9a6a3e');P(13,6,1,4,'#9a6a3e');
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
     P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
-  bHelp:P=>{   // a chubby question mark with a wishing star for its dot (Sisi, 24 Dec 2026)
-    const b='#4b9bd6',l='#9fc4ef',d='#2f7590',y='#ffd23f';
-    P(4,0,7,1,b);P(3,1,9,1,b);P(2,2,4,3,b);P(9,2,4,3,b);P(8,5,4,1,b);P(6,6,5,1,b);P(6,7,3,2,b);
-    P(5,0,4,1,l);P(3,1,3,1,l);P(2,2,2,1,l);P(12,2,1,3,d);P(11,5,1,1,d);P(9,6,2,1,d);P(8,7,1,2,d);P(2,4,4,1,d);
-    P(7,10,1,1,y);P(6,11,3,1,y);P(4,12,7,1,y);P(5,13,5,1,y);P(5,14,2,1,y);P(8,14,2,1,y);P(6,12,1,1,'#fff1a8');P(9,13,1,1,'#dfa868');}};
+  bHelp:P=>{   /* the wand of the wishing card behind it (Sisi, 24 Dec 2026: the ? "sieht komisch aus") */
+    const y='#ffcb35',o='#f2a03a',l='#fff1a8',k='#2a2430';for(let i=0;i<5;i++){P(7-i,8+i,2,1,'#fff5e2');P(8-i,9+i,1,1,'#b78fe0');}P(0,13,3,3,y);P(0,13,1,1,l);P(2,15,1,1,o);P(2,14,1,1,o);P(11,0,1,1,y);P(10,1,3,1,y);P(10,2,3,1,y);P(7,3,9,1,y);P(8,4,7,1,y);P(9,5,5,1,y);P(9,6,5,1,y);P(8,7,3,1,y);P(12,7,3,1,y);P(8,8,2,1,y);P(13,8,2,1,y);P(15,3,1,1,o);P(14,4,1,1,o);P(13,5,1,1,o);P(13,6,1,1,o);P(14,7,1,1,o);P(14,8,1,1,o);P(9,8,1,1,o);P(11,1,1,1,l);P(8,3,1,1,l);P(9,3,1,1,l);P(10,4,1,2,k);P(12,4,1,2,k);P(3,1,1,3,'#fff5e2');P(2,2,3,1,'#fff5e2');P(12,11,1,3,l);P(11,12,3,1,l);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;

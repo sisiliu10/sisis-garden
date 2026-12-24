@@ -1092,26 +1092,13 @@
     },
   };
 
-  /* ---------- ideas: everyone keeps their own ideas and votes; all signed-in players can read them ---------- */
-  window.__ideas = {
-    async all() {
-      const { data, error } = await sb.from('docs').select('path,data').like('path', 'gardens/%/x/ideas').order('updated_at', { ascending: false }).limit(500);
-      if (error || !Array.isArray(data)) return null;
-      const out = {}; data.forEach(r => { const id = r.path.split('/')[1]; if (r.data) out[id] = r.data; }); return out;
-    },
-    async load(id) {
-      const who = id || uid; if (!who || !/^[\w-]{1,64}$/.test(who)) return null;
-      try { const d = await getDoc('gardens/' + who + '/x/ideas'); return d.exists ? (d.data() || null) : null; } catch (e) { return null; }
-    },
-    async save(o) {
-      if (!uid || !o) return false;
-      const s = (v, n) => String(v == null ? '' : v).slice(0, n);
-      const doc = {
-        list: (Array.isArray(o.list) ? o.list : []).slice(0, 30).map(x => ({ id: s(x.id, 16).replace(/[^\w-]/g, ''), text: s(x.text, 200), t: Number(x.t) || 0 })).filter(x => x.id && x.text.trim()),
-        votes: (Array.isArray(o.votes) ? o.votes : []).filter(v => typeof v === 'string').map(v => s(v, 90)).slice(0, 300),
-        st: (o.st && typeof o.st === 'object') ? Object.fromEntries(Object.entries(o.st).slice(0, 300).filter(([k, v]) => ['planned', 'done', 'hidden'].includes(v)).map(([k, v]) => [s(k, 90), v])) : {},
-      };
-      try { await setDoc('gardens/' + uid + '/x/ideas', doc); return true; } catch (e) { return false; }
+  /* ---------- wishes: a feature request goes only to the garden keeper, on the same way as a report (agents, why 'keeper') ---------- */
+  window.__wish = {
+    send(t) { return window.__safety.report({ why: 'keeper', note: 'Wish: ' + String(t || '').slice(0, 200) }); },
+    // the keeper's own rows (nobody else can read them): how many messages are not done yet
+    async count() {
+      const { data, error } = await sb.from('docs').select('path,data').like('path', 'data/users/' + uid + '/reports/%').limit(300);
+      return error || !Array.isArray(data) ? null : data.filter(r => r.data && r.data.why === 'keeper' && r.data.st !== 'done').length;
     },
   };
 
@@ -1200,6 +1187,7 @@
     const box = left || help; if (left) { left.style.display = 'flex'; left.style.gap = '8px'; left.style.flexWrap = 'wrap'; }
     box.appendChild(out);
     box.appendChild(deleteButton());
+    if (isOwner || ownerId === uid) { const w = document.createElement('a'); w.className = 'btn'; w.id = 'bWishes'; w.href = 'admin.html'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Wishes'; box.appendChild(w); }   // only Sisi: her admin page
     if (foot) help.insertBefore(info, foot); else help.appendChild(info);
   }
 
