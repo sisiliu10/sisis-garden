@@ -203,15 +203,16 @@ function farmTree(x,y,r,win,o){o=o||{};const rr=rng(x*31+y*7+r),[ol,dk,md,lt,hi]
   const tw=Math.max(3,Math.round(r/4)),ty=y+Math.round(r*.45),th=Math.round(r*.6)+3;
   R(x-(tw>>1)-1,ty,tw+2,th+1,ol);R(x-(tw>>1),ty,tw,th,'#8a5a36');R(x-(tw>>1),ty,1,th,'#a06c48');R(x+tw-(tw>>1)-1,ty,1,th,'#6b4430');
   R(x-(tw>>1)-2,ty+th-1,2,2,ol);R(x+tw-(tw>>1),ty+th-1,2,2,ol);R(x-(tw>>1)-1,ty+th-1,1,1,'#8a5a36');R(x+tw-(tw>>1),ty+th-1,1,1,'#8a5a36');
-  const j=()=>Math.round((rr()-.5)*r*.12);
-  const L=[[0,-Math.round(r*.1),Math.round(r*.72)],[-Math.round(r*.5)+j(),Math.round(r*.12),Math.round(r*.52)],[Math.round(r*.5)+j(),Math.round(r*.14),Math.round(r*.5)],
-    [-Math.round(r*.26)+j(),-Math.round(r*.46),Math.round(r*.48)],[Math.round(r*.3)+j(),-Math.round(r*.42),Math.round(r*.46)],[j(),Math.round(r*.3),Math.round(r*.58)]].map(([a,b,c])=>[Math.round(a*SX),Math.round(b*SY),Math.max(2,c)]);
-  L.forEach(([a,b,c])=>disc(x+a,y+b,c+1,ol));
-  L.forEach(([a,b,c])=>disc(x+a,y+b,c,dk));
-  L.forEach(([a,b,c])=>disc(x+a-1,y+b-1,Math.max(1,c-2),md));
-  L.forEach(([a,b,c])=>{if(b<=Math.round(r*.15))disc(x+a-Math.round(c*.22),y+b-Math.round(c*.3),Math.max(1,Math.round(c*.5)),lt);});
-  L.forEach(([a,b,c])=>{if(b<0&&c>3)R(x+a-Math.round(c*.55),y+b-Math.round(c*.62),Math.max(2,Math.round(c*.45)),1,hi);});
-  for(let i=0;i<Math.round(r*.9);i++){const a=rr()*6.28,d=rr()*r*.75,px=Math.round(x+Math.cos(a)*d),py=Math.round(y+Math.sin(a)*d*.85);R(px,py,2,1,dk);R(px+1,py-1,1,1,dk);}   /* little leaf clusters */
+  /* the crown (Sisi, 24 Dec 2026: "Bäume grade alle ugly"): clumps of leaves painted from the back to the front, each with its
+     own dark edge, a lit top left and a shaded bottom right, so it reads as a soft round crown; no scattered dark dots */
+  const K=[[0,-Math.round(r*.18),Math.round(r*.62)],[-Math.round(r*.48),Math.round(r*.1),Math.round(r*.48)],[Math.round(r*.48),Math.round(r*.12),Math.round(r*.46)],
+    [-Math.round(r*.22),-Math.round(r*.5),Math.round(r*.42)],[Math.round(r*.26),-Math.round(r*.46),Math.round(r*.4)],[0,Math.round(r*.26),Math.round(r*.5)]]
+    .map(([a,b,c])=>[Math.round(a*SX+(rr()-.5)*2),Math.round(b*SY),Math.max(3,c)]);
+  K.forEach(([a,b,c])=>disc(x+a,y+b,c+1,ol));   /* one dark edge round the whole crown */
+  K.forEach(([a,b,c])=>disc(x+a,y+b,c,dk));
+  K.forEach(([a,b,c])=>disc(x+a-1,y+b-2,Math.max(1,c-2),md));   /* the shade stays under each clump */
+  K.forEach(([a,b,c])=>{if(b<=Math.round(r*.15))disc(x+a-Math.round(c*.3),y+b-Math.round(c*.42),Math.max(1,Math.round(c*.42)),lt);});
+  K.forEach(([a,b,c])=>{if(b<0&&c>4)R(x+a-Math.round(c*.5),y+b-Math.round(c*.7),Math.max(2,Math.round(c*.35)),1,hi);});
   if(o.fruit&&!win)for(let i=0;i<o.fruit;i++){const a=rr()*6.28,d=rr()*r*.7;const fx=Math.round(x+Math.cos(a)*d),fy=Math.round(y+Math.sin(a)*d*.8);R(fx,fy,2,2,'#d9483b');R(fx,fy,1,1,'#f4a7b9');}
   if(win)L.forEach(([a,b,c])=>{if(b<0)snowCap(x+a,y+b,c);});}
 function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2,r,2,.2);
