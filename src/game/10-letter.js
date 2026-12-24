@@ -122,8 +122,8 @@ function ltrVCanvas(){const c=document.createElement('canvas');c.width=38;c.heig
 function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
   const i=document.createElement('img');i.alt='';i.src=hudSticker(art||LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
 function ltrRender(body){
-  document.getElementById('mailTabs').style.display='none';
-  const back=()=>{const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent=visiting?'Album':'All letters';
+  const back=()=>{if(visiting)return '';   /* at a friend's there is no list to go back to: the × closes */
+    const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent='All letters';
     b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
   if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
     document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':ltrTo.m==='v'?'Voucher for':'Write to';
