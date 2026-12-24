@@ -3003,8 +3003,9 @@ def move_things(pw, chk, device):
         spot0 = pg.evaluate("()=>window.__arr.spots('flam')[0]")
         pg.evaluate("()=>window.__avAt(%d,%d)" % (spot0[0], spot0[1] - 30)); pg.wait_for_timeout(900)
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
-        chk("the Add card offers Move things", seen(c.btn("Move things")))
-        c.press(c.btn("Move things"))
+        chk("the Add card has no Move button (Sisi, 24 Dec 2026)", not seen(c.btn("Move things")))
+        pg.evaluate("()=>document.getElementById('addM').classList.remove('show')"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>window.__arr.start()")
         chk("a bar says what to do", wait_seen(pg, pg.get_by_text("Drag a thing, or tap it."), 3000))
         sx, sy = pg.evaluate("([x,y])=>window.__garden(x,y-8)", spot0); c.point(sx, sy); pg.wait_for_timeout(300)
         chk("tapping the flamingo picks it up", (pg.evaluate("()=>window.__arr.state().hold") or {}).get("id") == "flam", str(pg.evaluate("()=>window.__arr.state()")))
@@ -3405,10 +3406,9 @@ def garden_style(pw, chk, device):
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
         c.press(pg.locator("#vegL button[data-k=classic]")); pg.wait_for_timeout(900)
         chk("one tap back to Classic, Cottagecore stays yours", G() == "" and V()["coins"] == 500 and sky() == before, str(sky()))
-        # templates, then mix (Sisi, 17 Dec 2026): one part from another style you own
+        # no mixing any more (Sisi, 24 Dec 2026): the card only has whole styles
         pg.evaluate("()=>window.__gstyle.card()"); pg.wait_for_timeout(300)
-        c.press(pg.locator("#vegL button.gsmini[data-p=s][data-k=gscot]")); pg.wait_for_timeout(900)
-        chk("the mix row swaps only the sky: still Classic, the backdrop is Cottagecore's", G() == "" and pg.evaluate("()=>window.__gstyle.parts()") == "s:gscot" and sky() == after, str(sky()))
+        chk("no Mix rows on the card (Sisi, 24 Dec 2026)", pg.locator("#vegL .gsmini").count() == 0 and pg.locator("#vegL .gsmixh").count() == 0)
     finally:
         c.close()
 
