@@ -120,4 +120,5 @@ function lvBadge(){const c=vegSticker('badge');c.classList.add('lvbadge');c.styl
 window.__lv=()=>({here:lvHere(),mine:lvMine(),night:+skyState().night.toFixed(2),items:lvItems(performance.now()/1000).length,pets:Object.keys(lvPets),gest:lvGest?lvGest.k:0,menu:!lvGestBox.hidden,hat:wOptions('acc').includes('sunhat'),chili:vgOpen(vegBy('chili'))});
 window.__lvMe=()=>window.__garden(av.x,av.y-12);
 window.__lvUp=l=>lvUpWow(l);
+window.__tagFor=p=>placeTags([p],(x,y)=>[x,y]);   /* tests: the name over another player */
 window.__lvStar=l=>lvStarPaint(document.querySelector('#lvl .lvstar'),l);   /* tests: paint the HUD star of level l */
