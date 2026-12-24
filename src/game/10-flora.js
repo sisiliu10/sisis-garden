@@ -55,7 +55,7 @@ function flSpot(m){let best=null,bd=1e9;const ax=clamp(av.x,FL_ZONE.x0,FL_ZONE.x
   for(let y=FL_ZONE.y0;y<=FL_ZONE.y1;y+=4)for(let x=FL_ZONE.x0;x<=FL_ZONE.x1;x+=4){if(!flFree(x,y,m))continue;const d=Math.hypot(x-ax,y-ay);if(d<bd){bd=d;best=[x,y];}}
   return best;}
 function flSow(k){const f=floraBy(k),w=wallet(),m=flMine();if(!f||visiting||m.p.length>=FL_MAX||w.n<f.seed)return false;
-  const s=flAim&&flFree(flAim[0],flAim[1],m)?flAim:flSpot(m);flAim=null;if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
+  const s=flSpot(m);if(!s){vgSayAt(av.x,av.y-20,'No free spot left in the meadow');return false;}
   w.n-=f.seed;saveWallet();
   gGo(s[0],s[1]+5,()=>{av.back=true;const q={k,x:s[0],y:s[1],t:flNow(),b:0,w:0};m.p.push(q);flSave();sqHit('fl'+q.x+','+q.y,-1.2);   // the sprout pops up
     for(let n=0;n<6;n++)spawn({kind:'puff',x:s[0]+(Math.random()*12-6),y:s[1]+(Math.random()*3-1),vy:-5,life:.45});try{Sfx.grow();}catch(e){}
@@ -78,12 +78,12 @@ function flPullUp(i){const m=flMine(),q=m.p[i];if(!q)return;m.p.splice(i,1);flSa
   for(let n=0;n<8;n++)spawn({kind:'puff',x:q.x+(Math.random()*14-7),y:q.y-Math.random()*8,vy:-6,life:.5});try{Sfx.plop();}catch(e){}}
 
 /* ---- drawing and tapping ---- */
-function floraItems(t){const own=!visiting;return flInvite(t).concat(flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
-  if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};}));}   /* thirsty: a water bubble (14 Dec 2026) */
+function floraItems(t){const own=!visiting;return flHere().p.map((q,i)=>{const o=flObj(q,i);return {y:q.y,d:()=>{sqDraw('fl'+q.x+','+q.y,q.x,q.y+6,60,90,()=>drawPlant(o,t));
+  if((own?flNow()-q.w>=flGap():fwCan(q))&&flProg(q)<1)actBubble(q.x,q.y-plantTop(o)-3,'water',t+i*.7);}};});}   /* thirsty: a water bubble (14 Dec 2026) */
 function floraAt(x,y){const L=flHere().p;for(let i=L.length-1;i>=0;i--){const q=L[i],o=flObj(q,i),top=plantTop(o)+4;if(Math.abs(x-q.x)<9&&y>q.y-top&&y<q.y+4)return i;}return -1;}
 function floraBlocked(x,y){if(scene!=='garden')return false;return flHere().p.some(q=>{const ex=(x-q.x)/6,ey=(y-q.y)/4;return ex*ex+ey*ey<1;});}
 function floraTap(x,y){
-  if(scene!=='garden')return false;const i=floraAt(x,y);if(i<0)return flInviteTap(x,y);const q=flHere().p[i];
+  if(scene!=='garden')return false;const i=floraAt(x,y);if(i<0)return false;const q=flHere().p[i];
   if(visiting){if(fwFriend()&&flProg(q)<1){gGo(q.x,q.y+5,()=>{av.back=true;fwWater(q);});return true;}
     vgSayAt(q.x,q.y-20,flName(q.k)+(flProg(q)>=1?'':', grown in '+flLeft(q)));return true;}
   if(flProg(q)>=1){   // grown: the first tap says what it is, a second one soon after pulls it up
@@ -153,32 +153,13 @@ window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q
 window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
 
-/* ================= DRAFT (24 Dec 2026): planting on the meadow easier to find; localStorage garden-plantui = a | b | c =================
-   a: a Plant button at the bottom beside the map; b: a flower cart in the meadow; c: a flower bubble on the free spot beside you */
-let flAim=null;const FL_UI=(()=>{try{return localStorage.getItem('garden-plantui')||'';}catch(e){return '';}})();
-const FL_CART={x:52,y:252};
-const flPlantArt=P=>{   /* a tulip in a little mound of soil */
+/* ================= the Plant button (Sisi, 24 Dec 2026: planting was "zu dolle versteckt oben" in + Add) =================
+   A tulip sticker beside the map, always there in your own garden; it opens the seed card. The vegetable bed is only for food. */
+const flBtn=document.createElement('button');flBtn.type='button';flBtn.id='bPlant';flBtn.hidden=true;flBtn.title='Plant';flBtn.setAttribute('aria-label','Plant');
+flBtn.onclick=()=>openFloraSeeds();document.body.appendChild(flBtn);
+const FL_BTN_ART=P=>{   /* a tulip in a little mound of soil; made into a sticker with the others (12-polish.js) */
   P(4,12,8,1,'#a06c48');P(3,13,10,1,'#8a5a3c');P(2,14,12,1,'#8a5a3c');P(5,13,2,1,'#6e4632');P(10,14,2,1,'#6e4632');
-  P(7,6,2,6,'#3c8a3a');P(3,7,1,2,'#8fd17c');P(4,8,1,2,'#6bb35c');P(5,9,2,2,'#6bb35c');P(12,6,1,2,'#8fd17c');P(11,7,1,2,'#6bb35c');P(9,8,2,2,'#6bb35c');
+  P(7,6,2,6,'#2f7a3a');P(3,7,1,2,'#4f9e43');P(4,8,1,2,'#4f9e43');P(5,9,2,2,'#3c8a3a');P(12,6,1,2,'#4f9e43');P(11,7,1,2,'#4f9e43');P(9,8,2,2,'#3c8a3a');
   P(5,1,6,4,'#e8506c');P(5,0,1,1,'#e8506c');P(7,0,2,1,'#e8506c');P(10,0,1,1,'#e8506c');P(6,5,4,1,'#c9384e');P(10,2,1,3,'#c9384e');P(6,1,1,3,'#ff8fa6');};
-function flTulip(x,y,c,d,l){R(x+1,y+4,1,5,'#3c8a3a');R(x,y+6,1,1,'#6bb35c');R(x-1,y,5,4,'#2a2430');R(x,y,3,3,c);R(x+2,y+1,1,2,d);R(x,y+1,1,1,l);}
-function drawFlCart(){const {x,y}=FL_CART,K='#2a2430',W='#c9925e',Wd='#a06c48',Wk='#6e4632';ell(x,y+1,20,4,'#5f9a50');
-  [[-14,-26,'#e8506c','#c9384e','#ff8fa6'],[-8,-29,'#f2c94c','#c9962a','#fff1a8'],[-2,-26,'#b7a6ef','#9a82d8','#d8ceff'],[4,-29,'#e8506c','#c9384e','#ff8fa6'],[10,-26,'#f2c94c','#c9962a','#fff1a8']].forEach(q=>flTulip(x+q[0],y+q[1],q[2],q[3],q[4]));
-  R(x-16,y-19,32,4,'#3c8a3a');R(x-15,y-20,5,2,'#6bb35c');R(x-6,y-20,6,2,'#6bb35c');R(x+5,y-20,6,2,'#6bb35c');
-  R(x-18,y-17,36,11,K);R(x-17,y-16,34,9,W);R(x-17,y-16,34,1,'#e0b080');R(x-17,y-12,34,1,Wd);R(x-17,y-8,34,1,Wd);R(x+17,y-15,8,3,K);R(x+17,y-14,7,1,Wk);
-  R(x+12,y-6,3,6,K);R(x+13,y-6,1,5,Wk);
-  disc(x-9,y-5,6,K);disc(x-9,y-5,4,Wd);R(x-9,y-9,1,9,Wk);R(x-13,y-5,9,1,Wk);R(x-10,y-6,3,3,K);}
-function flStand(){   /* c: the free spot beside you, once you stand still in the meadow */
-  if(visiting||!home||av.target||av.vx||riding||drive||av.y<FL_ZONE.y0||av.y>FL_ZONE.y1)return null;const m=flMine();if(m.p.length>=FL_MAX)return null;
-  for(const [a,b] of [[24,0],[-24,0],[24,8],[-24,8],[0,22]]){const x=Math.round(av.x+a),y=Math.round(av.y+b);if(flFree(x,y,m))return [x,y];}return null;}
-function flInvite(t){if(visiting||!home)return [];
-  if(FL_UI==='b')return [{y:FL_CART.y,d:()=>{drawFlCart();actBubble(FL_CART.x,FL_CART.y-31,'plant',t);}}];
-  if(FL_UI==='c'){const s=flStand();if(s)return [{y:s[1]-1,d:()=>{const [x,y]=s;ell(x,y,8,3,'#6e4632');ell(x,y-1,7,2,'#a06c48');actBubble(x,y-5,'plant',t);}}];}
-  return [];}
-function flInviteTap(x,y){if(visiting||!home)return false;
-  if(FL_UI==='b'&&Math.abs(x-FL_CART.x)<20&&y>FL_CART.y-46&&y<FL_CART.y+4){gGo(FL_CART.x+6,FL_CART.y+7,()=>{av.back=true;openFloraSeeds();});return true;}
-  if(FL_UI==='c'){const s=flStand();if(s&&Math.abs(x-s[0])<10&&y>s[1]-22&&y<s[1]+4){flAim=s;openFloraSeeds();return true;}}
-  return false;}
-if(FL_UI==='a'){const b=document.createElement('button');b.type='button';b.id='bPlant';b.setAttribute('aria-label','Plant');b.title='Plant';b.onclick=()=>openFloraSeeds();document.body.appendChild(b);
-  setTimeout(()=>{b.style.backgroundImage='url('+hudSticker(flPlantArt)+')';},0);
-  setInterval(()=>{b.hidden=!home||!!visiting||scene!=='garden';},300);}
+/* every frame (13-loop.js): only in your own garden, and not while you move things (the Store box stands there) */
+function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!moving;if(flBtn.hidden!==h)flBtn.hidden=h;}

@@ -60,7 +60,7 @@ def visitor_read_only(pw, chk, device):
 
 
 def sow_and_water(pw, chk, device):
-    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): Add -> Sow a plant -> a seed; it goes into the lawn where
+    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): the Plant button -> a seed; it goes into the lawn where
     # you stand and grows on its own; watering takes a third off the time left; a grown one is pulled up with two taps
     c = Ctx(pw, device); pg = c.pg
     me = uid("sow")
@@ -74,13 +74,18 @@ def sow_and_water(pw, chk, device):
         c.home(); pg.wait_for_timeout(1200)   # a new gardener lands in Sisi's garden first
         pg.evaluate("()=>window.__noGroundCoins()")
         chk("no project labels or skill beds in a new garden", pg.locator(".plabel, .lbl").filter(has_text=re.compile("NEW SEED")).count() == 0 and F()["n"] == 0, str(F()))
+        # the Plant button at the bottom beside the map (Sisi, 24 Dec 2026: "zu dolle versteckt oben"), no Plant in + Add any more
+        plant, box = c.btn("Plant"), lambda i: pg.evaluate("i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}", i)
+        P, M, C = box("bPlant"), box("mapBtn"), box("bShop")
+        chk("the Plant button stands beside the map, clear of its neighbours", seen(plant) and P[2] <= M[0] and P[0] >= C[2] and P[3] <= pg.viewport_size["height"], str((P, M, C)))
+        c.press(c.btn("Add")); pg.wait_for_timeout(400)
+        chk("+ Add has no Plant any more", pg.locator("#addM.show").count() == 1 and pg.locator("#aPlant").count() == 0)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        if pg.locator("#addM.show").count(): pg.locator("#addM").click(position={"x": 5, "y": 5}); pg.wait_for_timeout(400)
         for _ in range(3):
-            c.press(c.btn("Add")); wait_seen(pg, c.btn("Sow a plant"), 4000)
-            chk_add = seen(c.btn("Sow a plant")) and not seen(pg.get_by_role("button", name="Add Project")) and not seen(pg.get_by_role("button", name="Add Skill"))
-            c.press(c.btn("Sow a plant"))
+            c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
-            pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
-        chk("+ Add offers Sow a plant (no Add Project, no Add Skill)", chk_add)
+        chk("the Plant button opens the seeds", F()["open"])
         coins = F()["coins"]
         c.press(pg.locator("#vegL button[data-k=toadstool]"))
         ok = wait_text_fn(pg, lambda: F()["n"] == 1, 9000)

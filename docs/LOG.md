@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Pflanz-Knopf unten neben der Karte
+- Sisi: "neue pflanzen anbauen (unabhängig vom beet) sollte präsenter sein", "zu dolle versteckt oben". Aus drei Entwürfen (Knopf unten, Blumenwagen, Blase auf der Wiese) hat sie den Knopf gewählt: eine Tulpe neben der Karte (`flBtn`, `flBtnTick` in `10-flora.js`), nur im eigenen Garten, weg beim Verschieben. "Plant" ist aus "+ Add" raus.
+- Sisi: "beet ist nur dafür da um essen anzupflanzen". Offen bei ihr: Sonnenblume aus der Beet-Auswahl, Rote Bete aus der Wiesen-Auswahl nehmen?
+
 ## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
 - Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
 - Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
