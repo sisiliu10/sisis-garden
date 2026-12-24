@@ -51,7 +51,7 @@ function openReport(o){
   const T=document.getElementById('repT'),Sx=document.getElementById('repS'),W=document.getElementById('repWhy'),N=document.getElementById('repNote'),BL=document.getElementById('repBlkL'),B=document.getElementById('repBlk'),go=document.getElementById('repGo'),done=document.getElementById('repDone');
   const who=rep.n||'this player';done.hidden=true;go.hidden=false;go.disabled=false;N.value='';N.hidden=rep.mode==='block';W.textContent='';W.hidden=rep.mode!=='report';
   document.getElementById('repNo').textContent='Cancel';
-  if(rep.mode==='keeper'){T.textContent='Write to the garden keeper';Sx.textContent='A question, an idea, or something that went wrong. The garden keeper reads every message.';N.placeholder='Your message';go.textContent='Send';BL.hidden=true;}
+  if(rep.mode==='keeper'){T.textContent='Whisper to the gardener';Sx.textContent='A question, or something that went wrong? Only the gardener reads this.';N.placeholder='Your message';go.textContent='Send';BL.hidden=true;}
   else if(rep.mode==='block'){T.textContent='Block '+who+'?';Sx.textContent='You won’t see them, their messages or their garden anymore. You can undo this in Help.';go.textContent='Block';BL.hidden=true;}
   else{
     T.textContent='Report '+who;Sx.textContent=rep.text?'“'+rep.text+'”':'What is wrong?';N.placeholder='What happened? (optional)';go.textContent='Send report';
@@ -74,7 +74,7 @@ document.getElementById('repGo').onclick=async()=>{
   if(r.mode==='report'&&r.u&&document.getElementById('repBlk').checked)blockUser(r.u,r.n);
   go.disabled=true;go.textContent='Sending…';
   let res=null;try{res=window.__safety?await window.__safety.report({about:r.u,name:r.n,why:r.mode==='keeper'?'keeper':r.why,text:r.text,note,g:r.g||gardenKey()}):null;}catch(e){}
-  if(res&&res.ok)finish(r.mode==='keeper'?'Thank you. Your message is with the garden keeper.':'Thank you. The garden keeper looks at every report within a day.');
+  if(res&&res.ok)finish(r.mode==='keeper'?'Thank you. The gardener heard you.':'Thank you. The garden keeper looks at every report within a day.');
   else{go.disabled=false;go.textContent=r.mode==='keeper'?'Send':'Send report';finish(res&&res.error==='limit'?'That was a lot of reports today. Please try again tomorrow.':'It could not be sent right now. Please try again later.');go.hidden=false;}
 };
 

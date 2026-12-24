@@ -5,6 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
+- Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
+- Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Darunter "All wishes" (Abstimmung und Liste).
+- Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Geblieben: Melden/Blockieren, Abmelden, Konto löschen.
+- Annahme: Apple verlangt einen Kontaktweg, darum bleibt er als stiller Textlink "Whisper to the gardener".
+
 ## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
 - Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
 - Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
