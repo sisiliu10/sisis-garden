@@ -26,7 +26,7 @@ TOUCHES = {
     "12-likes": ["likes", "map+island"],
     "09-sound": ["music"], "12-juice": ["music", "veg", "sow+water"], "12-polish": ["zoom", "chat+panels"], "12-safety": ["safety"],
     "12-pinboard": ["pinboard"], "12-portal": ["portal", "gate"], "05-live": ["visitors", "chat+panels", "town"],
-    "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather", "pool ice"], "13-loop": ["zoom", "chat+panels", "town", "pool ice"],
+    "01-core": ["zoom", "weather", "winter"], "02-draw": ["winter", "weather", "pool ice"], "10-travel": ["swipe glide", "swipe along", "veg swipe"], "13-loop": ["swipe along", "zoom", "chat+panels", "town", "pool ice"],
     "solo.js": ["portal", "gate"], "bridge.js": ["old copy", "other device", "db check", "signals", "sign in"],
     "page.html": ["chat+panels", "safety"], "gate-": ["gate"], "gate_bg": ["gate"], "style.css": ["chat+panels"], "journeys.py": [],
 }

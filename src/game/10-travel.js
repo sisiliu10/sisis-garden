@@ -47,13 +47,56 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  scrollFlingTick();
+  scrollFlingTick();comeAlongTick();
   if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe())travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
   }
 }
+/* The garden's view, up and down. A calm camera with a dead zone: it only moves when you walk out of the middle of the
+   screen, so the garden's name stays in view at the top (resting at the very top it waits until you are in the lowest
+   fifth). It starts and stops softly (a critically damped spring, CAM_T = how far it trails, in seconds).
+   After a swipe the view stays where you look (`browseY`), also when you tap (Sisi, 24 Dec 2026: "dann bewegt sich meine
+   Ansicht, wenn ich meinen Charakter bewegen will"): it follows you again once you are back in the middle or walk out of
+   the picture. */
+const CAM_T=.24;
+let camV=0,camAvY=0,camTap=false;   /* camTap: a tap came after the swipe */
+function gardenCam(dt){
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*(camY<1?.8:.62),dy=av.y-camAvY;camAvY=av.y;
+  if(browseY!==null&&camTap&&!travelTouch&&(sy>=zt&&sy<=zb||dy<0&&sy<zt||dy>0&&sy>zb))browseY=null;
+  if(browseY!==null){camV=0;return;}
+  const max=Math.max(0,TH-H),goal=clamp(sy<zt?av.y+OY-zt:sy>zb?av.y+OY-zb:camY,0,max);
+  const w=2/CAM_T,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=camY-goal,k=(camV+w*d)*dt;
+  camV=(camV-w*k)*e;camY=goal+(d+k)*e;
+  if(camY<0||camY>max){camY=clamp(camY,0,max);camV=0;}
+}
+/* You come along (Sisi, 24 Dec 2026: "es nervt, dass ich meine Figur nicht sehe, wenn ich oben bin"): when the swiped view
+   comes to rest without you in it, you run in from the edge nearest to you. A tap before that puts you at that edge, so
+   you never walk the whole garden first. */
+let comeAt=0;
+function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null);}
+function comeBusy(){return !!(travelBusy()||av.hop||av.water>0||knock||climb||hamOn||passOf||fireSeat!==null||pth||vgPull||bigDrag||decoDrag||vbDrag||document.querySelector('.modal.show'));}
+function outOfView(){const sy=av.y+OY-camY;return sy<H*.1||sy>H*.94;}
+/* a free straight way in: [x, y at the edge, y in the view], the column nearest to you; null where water or a fence is in the way */
+function comeWay(){
+  const top=camY-OY,up=av.y>top+H/2,y0=up?Math.min(av.y,top+H+28,WORLD_H-8):Math.max(av.y,top-2);
+  const free=(x,y)=>!blocked(x-1,y)&&!blocked(x+1,y)&&!isWater(x,y);
+  for(const f of up?[.6,.7,.8]:[.34,.26,.2]){const y1=top+H*f;
+    for(let i=0;i<=CW/2;i++){const x=clamp(av.x,12,CW-12)+(i%2?1:-1)*Math.ceil(i/2)*4;if(x<12||x>CW-12)continue;
+      let ok=true;for(let y=y0;ok&&(up?y>y1:y<y1);y+=up?-3:3)ok=free(x,y);
+      if(ok&&free(x,y1))return [x,y0,y1];}}
+  return null;}
+function comePut(w){if(Math.abs(av.y-w[1])>1){av.x=w[0];av.y=w[1];av.target=null;}}
+function tapInView(){camTap=true;
+  if(browseY===null||!outOfView()||comeBusy())return;
+  const w=comeWay();if(w)comePut(w);else browseY=null;}   /* no way in: the view goes to you */
+function comeAlongTick(){
+  if(scene!=='garden'||browseY===null||travelTouch||scrollFling||!outOfView()||av.target||comeBusy()){comeAt=0;return;}
+  const now=performance.now();if(!comeAt)comeAt=now+200;if(now<comeAt)return;
+  comeAt=now+1500;   /* nowhere to come in: look again later */
+  const w=comeWay();if(!w)return;
+  comePut(w);gGo(w[0],w[2]);av.run=true;}
 /* Swiping up and down, garden and café (Sisi, 15 Dec 2026: "das hoch und runter wischen sollte smoother sein"): the view
    follows the finger from where it is (no jump once the swipe starts), and when you let go it keeps the swipe's speed and
    glides out softly, like a phone list. A touch while it glides only stops it (no walking there). */
@@ -66,7 +109,7 @@ function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
     const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
   if(scene!=='garden')return false;
-  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;return c===y;}
+  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
 function scrollFlingTick(){const f=scrollFling;if(!f)return;
   if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
@@ -105,7 +148,7 @@ function beginTravelTouch(e){
   if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
     travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
-  if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
+  if(scene!=='garden'||travelBusy()){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
@@ -146,12 +189,13 @@ cvs.addEventListener('pointerup',e=>{
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
-  if(p.animal){if(scene==='garden'&&alpIdle()){browseY=null;alpTap();}return;}
+  if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
   if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
+  if(scene==='garden')tapInView();
   gardenDown(e);
-  if(!document.querySelector('.modal.show'))browseY=null;
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
-window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
+window.addEventListener('keydown',e=>{if(browseY!==null&&scene==='garden'&&/^(Arrow|[wasd]$)/i.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))tapInView();});
+window.__comeWay=(y,cam)=>{const k=[av.y,camY];av.y=y;camY=clamp(cam,0,Math.max(0,TH-H));const w=comeWay();[av.y,camY]=k;return w;};   /* tests: the way in from y when the view is at cam */
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */

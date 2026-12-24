@@ -3499,6 +3499,46 @@ def swipe_glide(pw, chk, device):
 JOURNEYS += [("P swipe glide", swipe_glide, PHONE)]
 
 
+def swipe_along(pw, chk, device):
+    """Sisi (24 Dec 2026): after swiping away you come running into the view, and a tap no longer moves the view."""
+    c = Ctx(pw, dict(device, viewport={"width": 393, "height": 760})); pg = c.pg
+    try:
+        c.enter(visit=False); cdp = pg.context.new_cdp_session(pg)
+        def swipe(y0, y1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 330, "y": y0}]})
+            for i in range(1, 11):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": 330, "y": y0 + (y1 - y0) * i / 10}]}); pg.wait_for_timeout(16)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); pg.wait_for_timeout(500)
+        feet = lambda: pg.evaluate("()=>__avPos()[1]-__cam().top")
+        top = lambda: pg.evaluate("()=>__cam().top")
+        H = pg.evaluate("()=>__cam().H")
+        holes = pg.evaluate("()=>{const C=__cam(),r=[];for(let cam=0;cam<=1010+C.OY-C.H;cam+=24)for(const y of [170,480,930]){const s=y+C.OY-cam;if((s<C.H*.1||s>C.H*.94)&&!__comeWay(y,cam))r.push([y,cam]);}return r;}")
+        chk("there is a way in at every place of the garden", not holes, holes)
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(500)
+        swipe(250, 630); swipe(250, 630); v0 = top()
+        pg.wait_for_function("()=>{const a=__avPos(),y=a[1]-__cam().top;return !a[4]&&y>__cam().H*.1&&y<__cam().H*.9}", timeout=6000)
+        chk("swiped up: you come into the view from below", H * .3 < feet() < H * .85, feet())
+        chk("the view stays where you swiped it", top() == v0, f"{v0} -> {top()}")
+        y0 = pg.evaluate("()=>__avPos()[1]"); c.point(250, 400)
+        seen = pg.evaluate("()=>new Promise(d=>{const t=__cam().top,t0=performance.now();let m=0;(function f(){m=Math.max(m,Math.abs(__cam().top-t));performance.now()-t0<1500?requestAnimationFrame(f):d(m);})();})")
+        chk("a tap walks you and the view stays still", seen == 0 and abs(pg.evaluate("()=>__avPos()[1]") - y0) > 10, f"view moved {seen}")
+        pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(400)
+        swipe(630, 250); swipe(630, 250)
+        pg.wait_for_function("()=>{const a=__avPos(),y=a[1]-__cam().top;return !a[4]&&y>__cam().H*.1&&y<__cam().H*.9}", timeout=6000)
+        chk("swiped down: you come into the view from above", H * .1 < feet() < H * .6, feet())
+        # walking out of the picture: the view follows again, without a jerk
+        pg.evaluate("()=>{window.__area('garden');window.__avAt(120,300)}"); swipe(630, 520); pg.wait_for_timeout(1500); v1 = top()
+        pg.keyboard.down("ArrowDown")
+        step = pg.evaluate("()=>new Promise(d=>{let l=__cam().camY,m=0;const t0=performance.now();(function f(){const y=__cam().camY;m=Math.max(m,Math.abs(y-l));l=y;performance.now()-t0<2500?requestAnimationFrame(f):d(m);})();})")
+        pg.keyboard.up("ArrowDown")
+        chk("walking on: the view follows softly", top() > v1 and step < 12, f"{v1} -> {top()}, biggest step {step}")
+    finally:
+        c.close()
+
+
+JOURNEYS += [("P swipe along", swipe_along, PHONE)]
+
+
 def cafe_winter(pw, chk, device):
     """December at Café Puck (18 Dec 2026): no blossoms in the flower boxes in the snow, an evergreen cushion with snow
     on it instead; the rest of the year they bloom."""

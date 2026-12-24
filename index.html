@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",17982],["10-lawn.js",18136],["10-alpaca.js",18284],["03-barn.js",18514],["10-folk.js",18728],["10-town.js",18769],["10-serve.js",18907],["10-burger.js",19192],["10-house.js",20688],["10-style.js",21010],["10-cave.js",22589],["10-arcade.js",22814],["10-crush.js",23035],["10-twofold.js",23239],["10-claw.js",23555],["10-booth.js",23740],["10-coop.js",23887],["10-egg.js",24328],["10-hive.js",24440],["11-sfx.js",24622],["12-compost-chat.js",24911],["12-safety.js",25073],["12-pinboard.js",25167],["12-records.js",25246],["12-polish.js",25290],["12-likes.js",25511],["12-levels.js",25634],["12-juice.js",25758],["12-portal.js",25961],["12-first.js",26050],["13-loop.js",26174]],"gl":3,"b":29464};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",18026],["10-lawn.js",18180],["10-alpaca.js",18328],["03-barn.js",18558],["10-folk.js",18772],["10-town.js",18813],["10-serve.js",18951],["10-burger.js",19236],["10-house.js",20732],["10-style.js",21054],["10-cave.js",22633],["10-arcade.js",22858],["10-crush.js",23079],["10-twofold.js",23283],["10-claw.js",23599],["10-booth.js",23784],["10-coop.js",23931],["10-egg.js",24372],["10-hive.js",24484],["11-sfx.js",24666],["12-compost-chat.js",24955],["12-safety.js",25117],["12-pinboard.js",25211],["12-records.js",25290],["12-polish.js",25334],["12-likes.js",25555],["12-levels.js",25678],["12-juice.js",25802],["12-portal.js",26005],["12-first.js",26094],["13-loop.js",26218]],"gl":3,"b":29503};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798130528',
+      release: 'garden@1798130846',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798130528'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798130846'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -20592,13 +20592,56 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  scrollFlingTick();
+  scrollFlingTick();comeAlongTick();
   if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe())travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
   }
 }
+/* The garden's view, up and down. A calm camera with a dead zone: it only moves when you walk out of the middle of the
+   screen, so the garden's name stays in view at the top (resting at the very top it waits until you are in the lowest
+   fifth). It starts and stops softly (a critically damped spring, CAM_T = how far it trails, in seconds).
+   After a swipe the view stays where you look (`browseY`), also when you tap (Sisi, 24 Dec 2026: "dann bewegt sich meine
+   Ansicht, wenn ich meinen Charakter bewegen will"): it follows you again once you are back in the middle or walk out of
+   the picture. */
+const CAM_T=.24;
+let camV=0,camAvY=0,camTap=false;   /* camTap: a tap came after the swipe */
+function gardenCam(dt){
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*(camY<1?.8:.62),dy=av.y-camAvY;camAvY=av.y;
+  if(browseY!==null&&camTap&&!travelTouch&&(sy>=zt&&sy<=zb||dy<0&&sy<zt||dy>0&&sy>zb))browseY=null;
+  if(browseY!==null){camV=0;return;}
+  const max=Math.max(0,TH-H),goal=clamp(sy<zt?av.y+OY-zt:sy>zb?av.y+OY-zb:camY,0,max);
+  const w=2/CAM_T,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=camY-goal,k=(camV+w*d)*dt;
+  camV=(camV-w*k)*e;camY=goal+(d+k)*e;
+  if(camY<0||camY>max){camY=clamp(camY,0,max);camV=0;}
+}
+/* You come along (Sisi, 24 Dec 2026: "es nervt, dass ich meine Figur nicht sehe, wenn ich oben bin"): when the swiped view
+   comes to rest without you in it, you run in from the edge nearest to you. A tap before that puts you at that edge, so
+   you never walk the whole garden first. */
+let comeAt=0;
+function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null);}
+function comeBusy(){return !!(travelBusy()||av.hop||av.water>0||knock||climb||hamOn||passOf||fireSeat!==null||pth||vgPull||bigDrag||decoDrag||vbDrag||document.querySelector('.modal.show'));}
+function outOfView(){const sy=av.y+OY-camY;return sy<H*.1||sy>H*.94;}
+/* a free straight way in: [x, y at the edge, y in the view], the column nearest to you; null where water or a fence is in the way */
+function comeWay(){
+  const top=camY-OY,up=av.y>top+H/2,y0=up?Math.min(av.y,top+H+28,WORLD_H-8):Math.max(av.y,top-2);
+  const free=(x,y)=>!blocked(x-1,y)&&!blocked(x+1,y)&&!isWater(x,y);
+  for(const f of up?[.6,.7,.8]:[.34,.26,.2]){const y1=top+H*f;
+    for(let i=0;i<=CW/2;i++){const x=clamp(av.x,12,CW-12)+(i%2?1:-1)*Math.ceil(i/2)*4;if(x<12||x>CW-12)continue;
+      let ok=true;for(let y=y0;ok&&(up?y>y1:y<y1);y+=up?-3:3)ok=free(x,y);
+      if(ok&&free(x,y1))return [x,y0,y1];}}
+  return null;}
+function comePut(w){if(Math.abs(av.y-w[1])>1){av.x=w[0];av.y=w[1];av.target=null;}}
+function tapInView(){camTap=true;
+  if(browseY===null||!outOfView()||comeBusy())return;
+  const w=comeWay();if(w)comePut(w);else browseY=null;}   /* no way in: the view goes to you */
+function comeAlongTick(){
+  if(scene!=='garden'||browseY===null||travelTouch||scrollFling||!outOfView()||av.target||comeBusy()){comeAt=0;return;}
+  const now=performance.now();if(!comeAt)comeAt=now+200;if(now<comeAt)return;
+  comeAt=now+1500;   /* nowhere to come in: look again later */
+  const w=comeWay();if(!w)return;
+  comePut(w);gGo(w[0],w[2]);av.run=true;}
 /* Swiping up and down, garden and café (Sisi, 15 Dec 2026: "das hoch und runter wischen sollte smoother sein"): the view
    follows the finger from where it is (no jump once the swipe starts), and when you let go it keeps the swipe's speed and
    glides out softly, like a phone list. A touch while it glides only stops it (no walking there). */
@@ -20611,7 +20654,7 @@ function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
     const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
   if(scene!=='garden')return false;
-  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;return c===y;}
+  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
 function scrollFlingTick(){const f=scrollFling;if(!f)return;
   if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
@@ -20650,7 +20693,7 @@ function beginTravelTouch(e){
   if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
     travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
-  if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
+  if(scene!=='garden'||travelBusy()){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
@@ -20691,13 +20734,14 @@ cvs.addEventListener('pointerup',e=>{
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
-  if(p.animal){if(scene==='garden'&&alpIdle()){browseY=null;alpTap();}return;}
+  if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
   if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
+  if(scene==='garden')tapInView();
   gardenDown(e);
-  if(!document.querySelector('.modal.show'))browseY=null;
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
-window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
+window.addEventListener('keydown',e=>{if(browseY!==null&&scene==='garden'&&/^(Arrow|[wasd]$)/i.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))tapInView();});
+window.__comeWay=(y,cam)=>{const k=[av.y,camY];av.y=y;camY=clamp(cam,0,Math.max(0,TH-H));const w=comeWay();[av.y,camY]=k;return w;};   /* tests: the way in from y when the view is at cam */
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
@@ -29031,12 +29075,7 @@ function updateRest(dt,t){
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
-  // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
-  // so it does not drift with every step and the garden's name stays in view at the top
-  // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
-  const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
-  camT=clamp(camT,0,Math.max(0,TH-H));
-  if(browseY===null)camY+=(camT-camY)*Math.min(1,dt*5);
+  gardenCam(dt);   // up and down (10-travel.js)
   {const cxT=compactFarm()?Math.max(0,(CW-W)/2):W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
   active=moving?null:best;
   if(active!==lastActive){
@@ -29459,7 +29498,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798130528"></script>
+<script src="config.js?v=1798130846"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29635,7 +29674,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 17:42';
+  const BUILD = '24.12. 17:47';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30655,7 +30694,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 17:42';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 17:47';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
