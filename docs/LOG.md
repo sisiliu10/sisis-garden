@@ -5,6 +5,15 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, 13:13: Mochis Futtertrog fertig gemacht (tägliche Session)
+- Gestriger Trog (Sisis Session, "jo") beim Spielen geprüft: Füttern läuft (Tipp, Karotte springt rein, Mochi läuft hin, drei Bissen). Aber: (1) der Trog war ein flacher Kasten ohne Umriss (einziges Holzding im Garten ohne Tintenrand, im Schnee ohne Schnee); (2) er steht mitten in der Pflanzenwiese (`FL_ZONE`), Säen konnte eine Pflanze direkt auf ihn setzen; (3) der Trog nahm jeden Tipp vor allen anderen: eine Pflanze vor oder auf dem Trog ließ sich nicht mehr gießen oder ausreißen, ein Freund dort nicht antippen.
+- Neu (`10-alpaca.js`): Umriss `#3b2a22` wie die Kiste, Licht von oben links, zwei Bretter mit Fuge, kleine Füße, fünf Heu-Büschel über dem hinteren Rand (Strohfarben aus Garden 72), im Dezember Schnee auf den Enden des vorderen Rands. Größe, Stelle und Bedienung unverändert. Ein Versuch mit abgerundeten Heu-Spitzen wirkte krümelig (dunkle Ecken-Pixel): verworfen.
+- Wer vorne steht, bekommt den Tipp (`alpBowlBehind` in `08-garden.js`, wie `alpBehindTap`): Freund, Pflanze oder Mochi tiefer im Bild als der Trog. Neue Pflanzen kommen nie auf den Trog (`flFree`). Alte Pflanzen an der Stelle bleiben, wo sie sind (keine Datenänderung).
+- Neue Journey "alpaca trough" (D/P; Heu da, nicht auf den Trog säen, Pflanze davor wird gegossen, Trog daneben füttert, Mochi frisst auf); `shots.py`-Ansicht `garden-trough`. --quick ALL PASS. Voller Lauf danach 144 von 145: nur "D cafe" (Zeile an Ida) zweimal rot unter Last, allein grün, heute nicht angefasst. Live seit 13:30, Pages grün.
+- "sign in" war heute früh dreimal hintereinander rot (Tippen landete nicht in den Code-Kästchen, auf dem Handy kein Fokus), danach sechsmal grün, auch auf älteren Builds. Ursache nicht gefunden; der Check zeigt jetzt Fokus und Kästchen im Fehlertext.
+- Signale: seit 20 Dez keine neuen Spieler. Orte 23 Dez: Garten 6, Café 1, Besuch 1, Wald 1; 24 Dez bis 13:15: Garten 1. Zwei Wochen Orte (11.-24. Dez): Garten 79, Café 41, Wald 28, Arcade 22, Cottage 11, Besuch 8, Insel 3, je 1 Gedankenexperiment, Fotobox, Schreibtisch, Küche, Baumhaus 0. Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Annahme: Umriss und Heu sind Politur im Stil des Spiels, kein neuer Look; Vorher/Nachher für Sisi in "Heute".
+
 ## 23 Dec 2026, Futtertrog fuer Mochi
 - Sisi verstand das Ziehen aus der Kiste nicht (Kiste zu weit unten). Jetzt (Sisi "jo"): Holztrog rechts vom Brunnen (`ALP_BOWL` 176,272); antippen, das guenstigste Gemuese aus der Kiste springt hinein, Mochi laeuft hin und frisst in drei Bissen. Leere Kiste: Trog wackelt. Ziehen aus der Kiste entfernt.
 

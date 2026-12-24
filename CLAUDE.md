@@ -148,7 +148,7 @@ login: Supabase. Email: Resend.
   presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
 - Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
-  (the `alpShowTools` bar is unused); feeding in the garden: a wooden trough in Mochi's meadow (`ALP_BOWL`); tap it, the cheapest crate vegetable pops in, Mochi walks over and eats it in three bites (`alpBowlTap`, `alpTreatTick`; Sisi 23 Dec 2026: pulling from the far crate was unclear); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
+  (the `alpShowTools` bar is unused); feeding in the garden: a wooden trough in Mochi's meadow (`ALP_BOWL`); tap it, the cheapest crate vegetable pops in, Mochi walks over and eats it in three bites (`alpBowlTap`, `alpTreatTick`; Sisi 23 Dec 2026: pulling from the far crate was unclear; outlined, with hay, never sown onto (`flFree`), whoever stands in front of it keeps the tap: `alpBowlBehind`; journey "alpaca trough"); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
   (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
   A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
