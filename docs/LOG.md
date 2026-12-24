@@ -14,6 +14,15 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "alles besser anordnen nochmal auf der karte" (im Osten war nach der Burgermeister-Insel nur noch leeres Meer). Garten in der Mitte, Wald links, Café Puck rechts, Arcade unten, Berge und See oben; gerade Wege, jedes Schild unter seinem Ort. Die Karte ist 200 x 166 statt 240 x 150, auf dem iPhone ist dadurch alles ein Viertel größer.
 - Orte verschiebt man jetzt an einer Stelle (`WM_OFF`), ihre Lichter kommen mit.
 - Annahme: Sisi schrieb "cafe puck raus", gemeint war die Burgermeister-Insel; Café Puck bleibt auf der Karte.
+## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
+- Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
+- Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Die Liste und die Abstimmung öffnet nur Sisi, mit einem Tipp auf den Himmel.
+- Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Auch weg (Sisi, zweite Runde): "All wishes", "Whisper to the gardener", der Hinweis zum Melden. Geblieben: Melden/Blockieren beim Tippen auf einen Spieler oder ⋯, Abmelden, Konto löschen.
+- Dritte Runde (Sisi: klarer ein Feature-Wunsch, aber verspielt): "Got an idea for the game? Make a wish, and we might build it.", im Feld "I wish the game had …".
+- Annahme: Als Kontaktweg für Apple gelten Impressum/Support-Link und die Wunschkarte; Spieler können vorerst nicht abstimmen.
+
+## 24 Dec 2026, abends: der Farmweg ist eine gerade Linie
+- Sisi: "warum sieht mein weg da so off aus". Der verlegbare Weg liegt auf einem 6er-Raster, der feste Weg zwischen den Beeten lag 3 Pixel daneben. `pthDraw` zieht die Außenkanten über den Beeten jetzt mit; gespeicherte eigene Wege bleiben unverändert.
 
 ## 24 Dec 2026, abends: kein roher Code mehr in Buchbeschreibungen
 - Sisi (Bild von "Breakneck"): die KI hatte die Beschreibung als JSON geschickt, das Spiel zeigte und speicherte es roh. `bkPlain` holt nur den Text heraus, beim Empfangen und beim Laden, also auch bei schon gespeicherten Büchern. `functions/agents` kennt das Feld `description` jetzt auch (wirkt erst beim nächsten Deploy, nicht nötig für die Reparatur). Journey "book text".

@@ -125,9 +125,11 @@ const HUD_ART={
     P(2,6,12,4,'#f6e7c8');P(3,6,10,1,'#e6d0a8');P(2,6,1,4,'#9a6a3e');P(13,6,1,4,'#9a6a3e');
     P(4,8,2,2,'#e8506c');P(4,8,1,1,'#ffb3c4');P(5,7,1,1,'#3c8a3a');P(9,8,2,2,'#f2c94c');P(10,9,1,1,'#c9962a');
     P(1,10,14,1,'#c9925e');P(1,11,14,4,'#b07a4a');P(2,12,3,1,'#9a6a3e');P(9,13,4,1,'#9a6a3e');},
-  bHelp:P=>{   // a little wooden sign with a question mark
-    P(0,1,14,8,'#b07a4a');P(0,1,14,1,'#c9925e');P(2,7,3,1,'#9a6a3e');P(9,3,3,1,'#9a6a3e');P(6,9,2,5,'#7a4f33');P(4,14,6,1,'#6bb35c');
-    const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
+  bHelp:P=>{   // a chubby question mark with a wishing star for its dot (Sisi, 24 Dec 2026)
+    const b='#4b9bd6',l='#9fc4ef',d='#2f7590',y='#ffd23f';
+    P(4,0,7,1,b);P(3,1,9,1,b);P(2,2,4,3,b);P(9,2,4,3,b);P(8,5,4,1,b);P(6,6,5,1,b);P(6,7,3,2,b);
+    P(5,0,4,1,l);P(3,1,3,1,l);P(2,2,2,1,l);P(12,2,1,3,d);P(11,5,1,1,d);P(9,6,2,1,d);P(8,7,1,2,d);P(2,4,4,1,d);
+    P(7,10,1,1,y);P(6,11,3,1,y);P(4,12,7,1,y);P(5,13,5,1,y);P(5,14,2,1,y);P(8,14,2,1,y);P(6,12,1,1,'#fff1a8');P(9,13,1,1,'#dfa868');}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
   t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
@@ -138,51 +140,6 @@ const HUD_ART={
 function hstSize(){const d=typeof realDpr==='function'?realDpr():(devicePixelRatio||1),k=Math.max(1,Math.round(29*d/18));
   document.documentElement.style.setProperty('--hstz',(k*18/d)+'px');}
 hstSize();addEventListener('resize',hstSize);
-/* ================= Help: what you can do, as stickers with one word each ================= */
-/* Sisi, 14 Dec 2026 ("simpler, clearer what you can do"): seven paragraphs became six pictures, like the level card. Same
-   sticker language as the top-right buttons (hudSticker: ink outline, 2 CSS px per art pixel). */
-const HELP_ART=[
-  ['Sow',P=>{   /* a sprout in a little mound of soil */
-    P(2,11,12,4,'#8a5a3c');P(3,10,10,1,'#8a5a3c');P(4,11,8,1,'#a06c48');P(4,13,1,1,'#6e4632');P(10,12,1,1,'#6e4632');
-    P(7,4,2,7,'#3c8a3a');P(3,4,4,3,'#6bb35c');P(3,4,2,1,'#8fd17c');P(9,2,4,3,'#6bb35c');P(11,2,2,1,'#8fd17c');}],
-  ['Water',P=>{   /* a watering can, its spout up to the right */
-    P(2,7,9,7,'#5b9bd5');P(2,7,9,1,'#9fd4e8');P(9,8,2,6,'#3f6fae');P(4,4,5,1,'#3f6fae');P(3,5,1,2,'#3f6fae');P(9,5,1,2,'#3f6fae');
-    P(11,9,2,2,'#5b9bd5');P(12,8,2,2,'#5b9bd5');P(13,7,2,2,'#5b9bd5');P(14,5,2,2,'#3f6fae');
-    P(0,8,2,1,'#3f6fae');P(0,9,1,3,'#3f6fae');P(0,12,2,1,'#3f6fae');}],
-  ['Harvest',P=>{   /* a carrot with its greens */
-    P(6,5,5,3,'#e8873a');P(6,8,4,3,'#e8873a');P(7,11,3,2,'#e8873a');P(7,13,2,1,'#e8873a');P(8,14,1,1,'#e8873a');
-    P(6,5,1,3,'#f2a65a');P(9,8,1,3,'#c9662a');P(8,9,1,1,'#c9662a');P(7,6,1,1,'#c9662a');
-    P(7,1,1,4,'#3c8a3a');P(8,0,1,5,'#6bb35c');P(9,1,2,1,'#6bb35c');P(10,2,1,3,'#3c8a3a');P(5,2,2,1,'#6bb35c');P(6,3,1,2,'#6bb35c');}],
-  ['Fish',P=>{   /* a fish */
-    P(3,6,8,5,'#e8873a');P(4,5,6,1,'#e8873a');P(4,11,6,1,'#e8873a');P(4,5,5,1,'#f2a65a');P(3,6,2,2,'#f2a65a');
-    P(11,7,1,3,'#c9662a');P(12,5,1,7,'#c9662a');P(13,4,1,2,'#c9662a');P(13,10,1,2,'#c9662a');
-    P(5,7,1,1,'#2a2430');P(8,8,1,2,'#c9662a');P(6,12,3,1,'#c9662a');}],
-  ['Café',P=>{   /* a cup with steam */
-    P(2,8,10,5,'#fffdf7');P(3,13,8,1,'#fffdf7');P(2,8,10,1,'#a06c48');P(10,9,2,4,'#e6d0a8');
-    P(12,9,2,1,'#fffdf7');P(13,10,1,2,'#fffdf7');P(12,12,1,1,'#fffdf7');P(0,14,14,1,'#e6d0a8');
-    P(5,2,1,2,'#d9c4a3');P(6,4,1,2,'#d9c4a3');P(8,1,1,2,'#d9c4a3');P(9,3,1,2,'#d9c4a3');}],
-  ['Shop',P=>{   /* a gold coin */
-    P(4,2,8,12,'#f2c94c');P(2,4,12,8,'#f2c94c');P(3,3,10,10,'#f2c94c');P(4,3,3,1,'#fff1a8');P(3,4,1,3,'#fff1a8');
-    P(11,10,1,2,'#c9962a');P(9,12,3,1,'#c9962a');P(12,7,1,4,'#c9962a');P(7,5,2,6,'#c9962a');P(6,5,1,1,'#c9962a');}]];
-(function(){const g=document.getElementById('hGrid');if(!g)return;
-  HELP_ART.forEach(([w,d])=>{const c=document.createElement('div');c.className='hcell';const i=document.createElement('img');i.src=hudSticker(d);i.alt='';
-    const b=document.createElement('b');b.textContent=w;c.append(i,b);g.appendChild(c);});})();
-/* the two ways to reach the garden keeper as stickers too (Sisi, 15 Dec 2026: "Feature Request verspielt, nicht so
-   langweilig"): a dandelion to make a wish (ideas) and a letter with a heart (write to the keeper). The buttons keep
-   their full names as labels (screen readers, tests). */
-const HELP_LINKS={
-  bIdeas:['Wish',P=>{   /* a shooting star with a rainbow tail: make a wish */
-    const y='#ffd23f',o=8,q=1;P(o+3,q,1,2,y);P(o,q+2,7,1,y);P(o+1,q+3,5,1,y);P(o+2,q+4,3,1,y);P(o+1,q+5,2,1,y);P(o+4,q+5,2,1,y);
-    P(o+2,q+2,2,1,'#fff1a8');P(o+3,q+1,1,1,'#fff1a8');P(o+4,q+4,1,1,'#dfa868');
-    P(6,8,3,2,'#f4a7b9');P(4,10,3,2,'#c9a6e8');P(2,12,3,2,'#9fc4ef');P(1,6,1,1,'#ffd23f');P(4,14,1,1,'#ffd23f');}],
-  bKeeper:['Letter',P=>{   /* an envelope, sealed with a heart */
-    P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#e6d0a8');
-    P(1,4,1,1,'#d9c4a3');P(2,5,1,1,'#d9c4a3');P(3,6,1,1,'#d9c4a3');P(4,7,1,1,'#d9c4a3');P(5,8,1,1,'#d9c4a3');P(6,9,4,1,'#d9c4a3');
-    P(14,4,1,1,'#d9c4a3');P(13,5,1,1,'#d9c4a3');P(12,6,1,1,'#d9c4a3');P(11,7,1,1,'#d9c4a3');P(10,8,1,1,'#d9c4a3');
-    P(6,8,1,1,'#e8506c');P(9,8,1,1,'#e8506c');P(6,9,4,1,'#e8506c');P(7,10,2,1,'#e8506c');P(7,8,2,1,'#e8506c');P(6,8,1,1,'#ff8fa6');}]};
-(function(){for(const id in HELP_LINKS){const b=document.getElementById(id);if(!b)continue;const [w,d]=HELP_LINKS[id];
-  b.setAttribute('aria-label',b.textContent.trim());b.className='acell hlk';b.textContent='';
-  const i=document.createElement('img');i.src=hudSticker(d);i.alt='';const t=document.createElement('b');t.textContent=w;b.append(i,t);}})();
 /* ================= "+ Add": stickers with one word each ================= */
 /* Sisi, 14 Dec 2026: no sentence, no Cancel (× or a tap beside closes it). Every button in the card becomes a sticker cell;
    the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
