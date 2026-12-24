@@ -1,5 +1,5 @@
 /* ================= a gift in a friend's mailbox (Sisi, 15 Dec 2026: "viel mit Freunden interagieren") =================
-   At a friend's, the mailbox opens a sticker card: everything in your crate, one word each, and the album. Tap one and it
+   At a friend's, the mailbox opens a sticker card: everything in your crate, one word each, and paper to write on. Tap one and it
    goes into the mailbox: one gift a day per friend, written only in your own row (gardens/<you>/x/gift-<friend>, bridge
    __gift). At home your game finds new gifts from friends: the flag goes up and a parcel peeks out; the mailbox gives it to
    you on a sticker card, a tap puts it in your crate (veg row gs remembers how far you took them). Not in the portal build. */
@@ -14,8 +14,6 @@ function giftMine(){const id=visiting&&visiting.id;if(!id)return null;
   if(giftRowHost!==id){giftRowHost=id;giftRow={d:'',n:'',k:'',at:0};window.__gift.mine(id).then(d=>{if(d&&giftRowHost===id&&d.at>giftRow.at)giftRow=d;}).catch(()=>{});}
   return giftRow;}
 const giftSentToday=()=>{const r=giftMine();return !!r&&!!r.k&&r.d===giftDay();};
-/* the envelope sticker that opens the album (the friend's animals) */
-const GIFT_ALBUM=P=>{P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#e6d0a8');for(let i=0;i<6;i++){P(1+i,4+i,1,1,'#d9c4a3');P(14-i,4+i,1,1,'#d9c4a3');}P(7,9,2,2,'#d9483b');P(11,5,3,3,'#a8e0da');};
 function giftCell(word,img,on){const b=document.createElement('button');b.type='button';b.className='acell amc';b.setAttribute('aria-label',word);
   const w=document.createElement('b');w.textContent=word;b.append(img,w);b.onclick=e=>{e.stopPropagation();on();};return b;}
 function giftPlace(){const [sx,sy]=window.__garden?window.__garden(MAILBOX.x,MAILBOX.y-26):[innerWidth/2,innerHeight/2],w=giftCard.offsetWidth||220,h=giftCard.offsetHeight||100;
@@ -28,7 +26,7 @@ function giftOpen(){
   if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));
     const pi=document.createElement('img');pi.alt='';pi.src=hudSticker(LTR_PIC_STK);giftCard.appendChild(giftCell('Picture',pi,()=>{giftClose();ltrWrite(visiting.id,'p');}));
     const vi=document.createElement('img');vi.alt='';vi.src=hudSticker(LTR_V_STK);giftCard.appendChild(giftCell('Voucher',vi,()=>{giftClose();ltrWrite(visiting.id,'v');}));}
-  const a=document.createElement('img');a.alt='';a.src=hudSticker(GIFT_ALBUM);giftCard.appendChild(giftCell('Album',a,()=>{giftClose();openMail();}));
+  if(!giftCard.firstChild)return;
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
   m.b[k]--;if(!m.b[k])delete m.b[k];vgSave();

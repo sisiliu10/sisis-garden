@@ -1,26 +1,25 @@
-/* ================= visitors: animals that drop by, the mailbox and the album ================= */
+/* ================= visitors: animals that drop by, the mailbox ================= */
 // Every garden gets visits in two-hour slots. Who comes is worked out from the garden's id, the slot and what stands in
-// the garden, so no server is needed and a friend who visits sees the same animals. Visits while you are away pile up
-// as a note in the mailbox, with a small gift; the album keeps everyone who has come by. Every Monday a letter looks
-// back on the week (Sisi, 3 Dec 2026).
+// the garden, so no server is needed and a friend who visits sees the same animals. The visits
+// are still counted, but shown nowhere: no letters (Sisi, 15 Dec 2026) and no album any more (Sisi, 24 Dec 2026).
 const ZOO_SLOT=7200000, ZOO_BACK=36, MAILBOX={x:94,y:166};
 const Z_DAY=[[7,19]], Z_DUSK=[[5,9],[17,21]];
 const ZOO=[
-  {k:'sparrow',n:'Sparrow',pl:'sparrows',p:.55,c:1,hr:Z_DAY,gift:'a little feather',hint:'Drops in on most days.',hb:[9,8]},
-  {k:'robin',n:'Robin',pl:'robins',p:.5,c:1,hr:Z_DAY,mo:[10,11,0,1,2],gift:'a red feather',hint:'A winter guest, November to March.',hb:[9,8]},
-  {k:'duck',n:'Duck',pl:'ducks',p:.4,c:1,hr:[[6,20]],gift:'a smooth pebble',hint:'Paddles on the pond by day.',hb:[13,10]},
-  {k:'squirrel',n:'Squirrel',pl:'squirrels',p:.3,c:1,hr:[[7,18]],gift:'a hazelnut',hint:'Comes down from the trees by day.',hb:[11,12]},
-  {k:'butterfly',n:'Butterfly',pl:'butterflies',p:.45,c:1,hr:[[9,18]],mo:[2,3,4,5,6,7,8,9],need:z=>z.beds>0,gift:'a petal',hint:'Visits flower beds, spring to autumn.',hb:[10,8]},
-  {k:'rabbit',n:'Rabbit',pl:'rabbits',p:.35,c:1,hr:Z_DUSK,need:z=>z.plants>0,gift:'a clover leaf',hint:'Nibbles near your plants at dawn and dusk.',hb:[11,12]},
-  {k:'finch',n:'Goldfinch',pl:'goldfinches',p:.5,c:1,hr:Z_DAY,need:z=>z.own('bird'),gift:'a yellow feather',hint:'Pecks seeds under a birdhouse.',hb:[9,8]},
-  {k:'frog',n:'Frog',pl:'frogs',p:.35,c:1,hr:[[18,7]],orRain:1,gift:'a lily pad',hint:'Sits by the pond in the evening, and in the rain.',hb:[9,7]},
-  {k:'snail',n:'Snail',pl:'snails',p:.7,c:1,rain:1,gift:'a tiny shell',hint:'Only comes out when it rains.',hb:[10,7]},
-  {k:'hedgehog',n:'Hedgehog',pl:'hedgehogs',p:.35,c:2,hr:[[21,5]],gift:'a crunchy leaf',hint:'Snuffles round the compost at night.',hb:[12,8]},
-  {k:'owl',n:'Owl',pl:'owls',an:1,p:.3,c:3,hr:[[20,6]],need:z=>z.own('lant'),gift:'a soft feather',hint:'Looks for a lantern to sit on at night.',hb:[10,12]},
-  {k:'fox',n:'Fox',pl:'foxes',p:.3,c:3,hr:[[19,3]],need:z=>z.own('fire'),gift:'a smooth stick',hint:'Warms up by a campfire at night.',hb:[20,12]},
-  {k:'heron',n:'Heron',pl:'herons',p:.25,c:3,hr:[[5,11]],need:z=>z.own('flam'),gift:'a fish scale',hint:'Fishes in the morning, if a flamingo keeps it company.',hb:[12,24]},
-  {k:'deer',n:'Deer',pl:'deer',p:.14,c:5,hr:Z_DUSK,need:z=>z.own('arch'),gift:'a sprig of heather',hint:'Shy. Steps through a rose arch at dawn or dusk.',hb:[18,22]},
-  {k:'mole',n:'Mole',pl:'moles',p:.1,c:3,need:z=>z.plants>=3,gift:'an old button',hint:'Digs where lots of plants grow.',hb:[13,8]},
+  {k:'sparrow',n:'Sparrow',pl:'sparrows',p:.55,c:1,hr:Z_DAY,gift:'a little feather',hb:[9,8]},
+  {k:'robin',n:'Robin',pl:'robins',p:.5,c:1,hr:Z_DAY,mo:[10,11,0,1,2],gift:'a red feather',hb:[9,8]},
+  {k:'duck',n:'Duck',pl:'ducks',p:.4,c:1,hr:[[6,20]],gift:'a smooth pebble',hb:[13,10]},
+  {k:'squirrel',n:'Squirrel',pl:'squirrels',p:.3,c:1,hr:[[7,18]],gift:'a hazelnut',hb:[11,12]},
+  {k:'butterfly',n:'Butterfly',pl:'butterflies',p:.45,c:1,hr:[[9,18]],mo:[2,3,4,5,6,7,8,9],need:z=>z.beds>0,gift:'a petal',hb:[10,8]},
+  {k:'rabbit',n:'Rabbit',pl:'rabbits',p:.35,c:1,hr:Z_DUSK,need:z=>z.plants>0,gift:'a clover leaf',hb:[11,12]},
+  {k:'finch',n:'Goldfinch',pl:'goldfinches',p:.5,c:1,hr:Z_DAY,need:z=>z.own('bird'),gift:'a yellow feather',hb:[9,8]},
+  {k:'frog',n:'Frog',pl:'frogs',p:.35,c:1,hr:[[18,7]],orRain:1,gift:'a lily pad',hb:[9,7]},
+  {k:'snail',n:'Snail',pl:'snails',p:.7,c:1,rain:1,gift:'a tiny shell',hb:[10,7]},
+  {k:'hedgehog',n:'Hedgehog',pl:'hedgehogs',p:.35,c:2,hr:[[21,5]],gift:'a crunchy leaf',hb:[12,8]},
+  {k:'owl',n:'Owl',pl:'owls',an:1,p:.3,c:3,hr:[[20,6]],need:z=>z.own('lant'),gift:'a soft feather',hb:[10,12]},
+  {k:'fox',n:'Fox',pl:'foxes',p:.3,c:3,hr:[[19,3]],need:z=>z.own('fire'),gift:'a smooth stick',hb:[20,12]},
+  {k:'heron',n:'Heron',pl:'herons',p:.25,c:3,hr:[[5,11]],need:z=>z.own('flam'),gift:'a fish scale',hb:[12,24]},
+  {k:'deer',n:'Deer',pl:'deer',p:.14,c:5,hr:Z_DUSK,need:z=>z.own('arch'),gift:'a sprig of heather',hb:[18,22]},
+  {k:'mole',n:'Mole',pl:'moles',p:.1,c:3,need:z=>z.plants>=3,gift:'an old button',hb:[13,8]},
 ];
 const zooA=k=>ZOO.find(a=>a.k===k);
 
@@ -42,7 +41,7 @@ function zooCtx(){let rain=false;try{const k=wxKind(WX.c);rain=k==='rain'||k==='
   return {own:hereOwns,plants:open_(projects()).length,beds:open_(skills()).length,rain};}   // locked plants count for nobody, so friends see the same animals
 const zooGid=()=>visiting?String(visiting.id||''):(myId||'me');
 
-/* ---------- the album and the letters: in this browser, and in gardens/<you>/x/zoo ---------- */
+/* ---------- the visits and the letters: in this browser, and in gardens/<you>/x/zoo ---------- */
 function zooClean(o){
   o=o&&typeof o==='object'?o:{};const int=(v,m)=>Number.isFinite(+v)&&+v>0?Math.min(m,Math.floor(+v)):0,str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
   const kk=e=>Array.isArray(e)&&/^[a-z]{2,10}$/.test(String(e[0])),a={};
@@ -71,8 +70,7 @@ const zooPad=n=>String(n).padStart(2,'0');
 const zooDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+zooPad(d.getMonth()+1)+'-'+zooPad(d.getDate());};
 function zooWeekKey(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return zooDay(d.getTime());}   // the Monday of that week
 // count one visit of an animal in a slot, once (the same slot is never counted twice, also not on a second device)
-function zooCount(Z,k,s){const e=Z.a[k]||(Z.a[k]={n:0,s:0,d:''});if(s<=e.s)return false;e.n++;e.s=s;if(!e.d)e.d=zooDay(zooStart(s));if(e.n===1)zooFresh[k]=1;return true;}
-let zooFresh={};
+function zooCount(Z,k,s){const e=Z.a[k]||(Z.a[k]={n:0,s:0,d:''});if(s<=e.s)return false;e.n++;e.s=s;if(!e.d)e.d=zooDay(zooStart(s));return true;}
 function zooLetter(L){const Z=zooState();if(Z.m.some(m=>m.i===L.i))return;Z.m.unshift(Object.assign({r:0,g:0,c:0,l:[]},L));Z.m=Z.m.slice(0,24);}
 // the slots that went by since the last look: who came, a note with their gifts; on a new week a letter about the last one
 function zooTally(){
@@ -81,7 +79,7 @@ function zooTally(){
   const z=Object.assign(zooCtx(),{rain:false}),got=[];
   for(let s=Math.max(Z.t+1,cur-ZOO_BACK);s<cur;s++)zooWho(myId,s,z).forEach(a=>{if(zooCount(Z,a.k,s))got.push([a.k,s]);});
   let ch=cur-1>Z.t;if(ch)Z.t=cur-1;
-  /* Sisi, 15 Dec 2026: "Zu viele Briefe, sollte eher von Freunden kommen": animals still come and go into the album, but
+  /* Sisi, 15 Dec 2026: "Zu viele Briefe, sollte eher von Freunden kommen": animals still come and are counted, but
      write no letters any more, and there is no weekly letter; the mailbox holds what friends did (mailFriendL) */
   const wk=zooWeekKey(now);if(Z.w!==wk){Z.w=wk;ch=true;}
   if(ch||got.length)zooSave();
@@ -153,14 +151,14 @@ function zooItems(t,night){
   L.push({y:MAILBOX.y,d:()=>drawMailbox(t)});
   return L;
 }
-// a tap on an animal: it hops, a heart, and you say who it is (new ones: that it is new in the album)
+// a tap on an animal: it hops, a heart, and you say who it is
 function zooTapAt(lx,ly){
   for(const o of zooNow){const [w,h]=o.a.hb,x=o.sx??o.x,y=o.sy??o.y;
     if(Math.abs(lx-x)<w/2+3&&ly>y-h-3&&ly<y+4){
       o.hop=.4;try{o.a.k==='duck'?Sfx.quack():Sfx.hop();}catch(e){}
       spawn({kind:'heart',x,y:y-h-2,vy:-10,life:1});
       const nm=(o.a.an?'An ':'A ')+o.a.n.toLowerCase();
-      if(!visiting&&zooFresh[o.a.k]){delete zooFresh[o.a.k];sayFish(nm+'! New in your album.',2600);}else sayFish(nm+'!',1800);
+      sayFish(nm+'!',1800);
       return true;}}
   return false;
 }
@@ -179,7 +177,7 @@ function drawMailbox(t){
   giftParcel(t);   /* a friend's gift waits (10-gift.js) */
 }
 
-/* ---------- the animals: x,y = feet on the ground, d = facing (1 right, -1 left); sil = one colour for the album ---------- */
+/* ---------- the animals: x,y = feet on the ground, d = facing (1 right, -1 left); sil = one colour, as a silhouette ---------- */
 function zooDraw(k,x,y,t,d,ph,night,sil){
   const P=(dx,dy,w,h,c)=>R(d>0?x+dx:x-dx-w+1,y+dy,w,h,sil||c);
   const sh=r=>{if(sil)return;X.globalAlpha=.22;ell(x,y,r,1,'#1e3a1e');X.globalAlpha=1;};
@@ -261,18 +259,16 @@ const ZOO_DRAW={
     if(h){P(-2,-3-h,5,h,'#3a3440');P(-1,-4-h,3,1,'#3a3440');P(-1,-3-h,1,1,'#55505e');P(2,-3-h,2,1,'#e8a0a8');P(1,-4-h,1,1,'#8a8a92');if(h>2){P(-3,-4,1,1,'#e8a0a8');P(3,-4,1,1,'#e8a0a8');}}},
 };
 
-/* ---------- the mailbox: letters and the album ---------- */
+/* ---------- the mailbox: your letters; at a friend's only the paper to write on (10-letter.js) ---------- */
 const mailM=document.getElementById('mailM');
-let mailTab='l', mailOpenI=null, mailHost=null;
+let mailOpenI=null;
 function openMail(){
-  mailTab=visiting?'a':'l';mailOpenI=null;mailHost=null;ltrTo=null;ltrSent=null;try{Sfx.paper();}catch(e){}
-  if(visiting){const vid=String(visiting.id||'');if(window.__zoo&&/^[\w-]{1,64}$/.test(vid))window.__zoo.load(vid).then(d=>{mailHost=zooClean(d);if(mailM.classList.contains('show'))renderMail();}).catch(()=>{});}
+  mailOpenI=null;ltrTo=null;ltrSent=null;try{Sfx.paper();}catch(e){}
   renderMail();mailM.classList.add('show');
 }
 function closeMail(){mailM.classList.remove('show');ltrTo=null;ltrSent=null;}
 document.getElementById('mailNo').onclick=closeMail;
 mailM.addEventListener('click',e=>{if(e.target===mailM)closeMail();});
-document.querySelectorAll('#mailTabs button').forEach(b=>b.onclick=()=>{mailTab=b.dataset.t;mailOpenI=null;ltrTo=null;renderMail();});
 const zooNum=['no','a','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const zooCnt=(n,a)=>n===1?(a.an?'an ':'a ')+a.n.toLowerCase():(zooNum[n]||n)+' '+a.pl;
 const zooList=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
@@ -297,7 +293,7 @@ function mailTitle(L){
 }
 function mailParas(L){
   if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.drw&&!L.g?[cleanText(L.txt)]:[];
-  if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
+  if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
     if(x.top)P.push(x.top+' got the most care.');
@@ -362,22 +358,9 @@ const mailFrRead=m=>mailFrSet().has(m.i);
 function mailFrMark(m){const s=mailFrSet();if(s.has(m.i))return;s.add(m.i);try{localStorage.setItem('garden-fmail-'+(myId||'me'),JSON.stringify([...s].slice(-200)));}catch(e){}}
 const mailAll=Z=>mailFriendL().concat(Z.m.filter(m=>m.k==='h')).sort((a,b)=>b.t-a.t);
 function renderMail(){
-  const own=!visiting,Z=own?zooState():(mailHost||{a:{},m:[]}),body=document.getElementById('mailBody');body.innerHTML='';
+  const Z=zooState(),body=document.getElementById('mailBody');body.innerHTML='';
   if(ltrTo){ltrRender(body);return;}
-  document.getElementById('mailT').textContent=own?'Mailbox':((visiting.data&&visiting.data.name)||'Friend')+'’s album';
-  const tabs=document.getElementById('mailTabs');tabs.style.display=own?'':'none';
-  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===mailTab));
-  if(mailTab==='a'||!own){
-    const seen=ZOO.filter(a=>Z.a[a.k]&&Z.a[a.k].n);
-    const sub=document.createElement('p');sub.className='stillsub';
-    sub.textContent=seen.length?seen.length+' of '+ZOO.length+' have come by.':(own?'Nobody yet. Come back later, animals visit while you are away.':'Nobody has come by yet.');
-    const grid=document.createElement('div');grid.className='zgrid';
-    ZOO.forEach(a=>{const e=Z.a[a.k],n=e&&e.n||0,d=document.createElement('div');d.className='zc'+(n?'':' no');
-      const nm=document.createElement('span');nm.className='n';nm.textContent=n?a.n:'???';
-      const c=document.createElement('span');c.className=n?'c':'h';c.textContent=n?(n===1?'1 visit':n+' visits'):a.hint;
-      d.append(animalCanvas(a.k,!!n),nm,c);grid.appendChild(d);});
-    body.append(sub,grid);return;
-  }
+  document.getElementById('mailT').textContent='Mailbox';
   const L=mailOpenI&&mailAll(Z).find(m=>m.i===mailOpenI);
   if(L){
     if(L.k==='f')mailFrMark(L);else if(!L.r){L.r=1;zooSave();}
@@ -419,7 +402,7 @@ function renderMail(){
   body.appendChild(list);
 }
 
-// test hooks: screen spots of the mailbox and of an animal, the album, and letting time pass
+// test hooks: screen spots of the mailbox and of an animal, the counted visits, and letting time pass
 window.__mailSpot=()=>[(VX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
 window.__zooSpot=k=>{zooRefresh();const o=zooNow.find(o=>o.a.k===k);if(!o)return null;return [(VX+(o.sx??o.x))*S,(OY+(o.sy??o.y)-4-camR)*S];};
 window.__zooState=()=>JSON.parse(JSON.stringify(zooClean(zooState())));
