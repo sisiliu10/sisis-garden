@@ -12,6 +12,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi überließ mir die Entscheidung ("überleg wie du es am sinnvollsten hältst"). Journey "swipe along".
 - "pool ice", "cafe winter" und "alpaca trough" (Farb-Prüfungen) waren in dieser Session auch auf main rot; "cafe" (Zeile an Ida) unter Last rot, allein grün.
 
+## 24 Dec 2026, abends: neues Karten-Icon
+- Sisi (Bild): "statt jetzige map icon bitte das". Ihr Bild Pixel für Pixel übernommen (36 x 32, `mapBtn` in `03-cottage.js`), ihre Farben bleiben (`/*palette:off*/`, wie der Login-Umschlag); nur zwei blaue Schmutzpixel neben dem Rand weg. Computer 2 px pro Pixel, Handy 48 px breit (iPhone, 4 echte Pixel) bzw. 54 px (2x-Geräte), damit es scharf bleibt.
+
 ## 24 Dec 2026, Musik überall leiser
 - Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
 
