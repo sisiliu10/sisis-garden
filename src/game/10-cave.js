@@ -3,17 +3,17 @@
    Arn (the big one, a club), Bela (a basket, she gathers) and little Kiko. Like the town's residents everything comes from
    the clock, so everyone online sees them in the same place doing the same thing; at night they sleep by the fire.
    Tap one: a gesture and a few words (never mocking: they are clever people with a different life). Nothing is stored. ---------- */
-const CV_FIRE={x:420,y:160},CV_HUT={x:456,y:140},CV_SP=13;   // in the open upper meadow, clear of the trees
-const CV_LOGS=[[400,168],[440,170],[420,180]];
+const CV_FIRE={x:420,y:160},CV_HUT={x:462,y:138},CV_HUT2={x:360,y:126},CV_RACK={x:514,y:146},CV_TOOLS={x:386,y:146},CV_BONES={x:474,y:200},CV_SP=13;   // in the open upper meadow, clear of the trees
+const CV_LOGS=[[394,170],[446,172],[420,186]];
 const CV_FAM=[
   {k:'arn',n:'Arn',hair:'#3b2a22',hairL:'#6b4430',beard:1,big:1,fur:['#dfa868','#eeb46a','#6b4430'],sleep:[374,188],
-   way:[[396,176,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
+   way:[[394,178,40,'sit'],[330,130,24,'look'],[300,190,22,'look'],[380,180,12,'stand']],
    lines:['Arn taps his chest. "Arn."','Arn points at the boars. "Fast. Very fast."','Arn holds out his club for you to see. Then he takes it back.','"Fire good," says Arn, and means it.','Arn shows you the scar on his arm. A big story, told with his hands.']},
-  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[456,180],
-   way:[[440,177,34,'sit'],[250,122,26,'pick'],[270,180,26,'pick'],[360,192,10,'stand']],
+  {k:'bela',n:'Bela',hair:'#8a5a36',hairL:'#cf7652',long:1,fur:['#c69f72','#d9c4a3','#8a5a36'],sleep:[462,182],
+   way:[[446,180,34,'sit'],[250,122,26,'pick'],[270,180,26,'pick'],[360,192,10,'stand']],
    lines:['Bela holds up a berry. "Red one. Good."','Bela hums something very old.','"You. Garden. Grow things?" Bela looks impressed.','Bela shows you a flint, sharp as glass.','Bela smells the air. "Snow soon."']},
-  {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[420,192],
-   way:[[420,188,26,'sit','back'],[492,168,14,'play'],[380,196,14,'play'],[452,190,10,'stand']],
+  {k:'kiko',n:'Kiko',hair:'#3b2a22',hairL:'#6b4430',kid:1,fur:['#4f9e43','#8fd17c','#2f7a3a'],sleep:[420,202],
+   way:[[420,194,26,'sit','back'],[492,168,14,'play'],[380,196,14,'play'],[452,190,10,'stand']],
    lines:['Kiko giggles and hides behind Bela.','Kiko draws a boar in the dirt with a stick.','"Again! Again!" Kiko spins round the fire.','Kiko gives you a smooth pebble, then wants it back.','Kiko copies the way you walk, very seriously.']}];
 // asleep by the fire at night (town hours 21 to 5)
 function caveNight(){const h=((townNow()%TOWN_DAY)/TOWN_H);return h>=21||h<5;}
@@ -93,58 +93,75 @@ function caveZ(x,y,k){CV_Z.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')R(x+
 // the campfire (Sisi, 11 Dec 2026: "schöner gestalten"): a ring of stones, two logs crossed over a bed of embers, flames
 // made of three tongues that flicker at 10 frames a second (hot white and yellow at the heart, orange, red at the edges),
 // a warm dithered pool of light on the grass, sparks and smoke rising
-function caveFireDraw(t,nb){const {x,y}=CV_FIRE,sh=c=>nb?mix(c,'#16214a',nb*.1375):c,K='#2a2430',f=Math.floor(t*10);
-  // the light on the grass: a checker of warm pixels, denser near the fire, stronger at night
-  const fl=(f%5===0)?1:0;   // the light on the grass: three soft bands, a little flicker
-     // its light at night is a pool of the day's ground (wdLightPools in 03-forest.js), no glow drawn here (13 Dec 2026)
+function caveFireDraw(t){const {x,y}=CV_FIRE,sh=c=>c,K='#2a2430',f=Math.floor(t*10);
+  // bigger since 24 Dec 2026 (Sisi: "small, weak glow"); its light on people, tent and trees is wdNight in 03-forest.js
+  R(x-15,y-5,31,12,'#5a3420');ell(x,y+1,17,7,'#5a3420');ell(x,y+1,14,5,'#3b2a22');   // the trodden, sooty ground
   // the stones, back half first (the front half is drawn after the flames so they sit inside the ring)
-  const stones=[[-11,0,0],[-8,-4,1],[-2,-5,2],[4,-5,0],[9,-3,1],[11,1,2],[7,4,0],[0,5,1],[-7,4,2]],SC=[['#9f9ca2','#cfd6da'],['#8f8a96','#b5aa93'],['#7a7480','#9f9ca2']];
-  const sh2=c=>nb?mix(c,'#16214a',nb*.08):c,stone=([dx,dy,v])=>{const sx=x+dx,sy=y+dy;R(sx-1,sy-2,4,1,K);R(sx-2,sy-1,6,2,K);R(sx-1,sy+1,4,1,K);R(sx-1,sy-1,4,2,sh2(SC[v][0]));R(sx-1,sy-1,2,1,sh2(SC[v][1]));R(sx+2,sy,1,1,sh2('#5a5560'));if(dy<=0)R(sx-1,sy-1,1,1,'#f2d16b');};   // round, lit from the fire
+  const stones=[[-15,0,0],[-12,-4,1],[-6,-6,2],[0,-7,0],[6,-6,1],[12,-4,2],[15,0,0],[-12,4,2],[-6,6,1],[0,7,0],[7,6,2],[12,4,1]],SC=[['#9f9ca2','#cfd6da'],['#8f8a96','#b5aa93'],['#7a7480','#9f9ca2']];
+  const stone=([dx,dy,v])=>{const sx=x+dx,sy=y+dy;R(sx-2,sy-3,5,1,K);R(sx-3,sy-2,7,4,K);R(sx-2,sy+2,5,1,K);R(sx-2,sy-2,5,4,SC[v][0]);R(sx-2,sy-2,3,1,SC[v][1]);R(sx+2,sy+1,1,1,'#5a5560');if(dy<=0)R(sx-1,sy+1,3,1,'#f2a03a');};   // round, lit from the fire
   stones.filter(s=>s[1]<=0).forEach(stone);
   // embers under the logs, glowing in a slow pulse
-  R(x-6,y-2,13,4,K);R(x-5,y-2,11,3,'#6b2a22');for(let i=0;i<9;i++){const ex=x-5+((i*5+f)%11),ey=y-2+((i*3)%3);R(ex,ey,1,1,(i+f)%3?'#d9483b':'#f2a03a');}
-  // two logs crossed, their cut ends light
-  const log=(x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const px=Math.round(x0+(x1-x0)*i/n),py=Math.round(y0+(y1-y0)*i/n);R(px,py-1,1,4,K);}
-    for(let i=1;i<n;i++){const px=Math.round(x0+(x1-x0)*i/n),py=Math.round(y0+(y1-y0)*i/n);R(px,py,1,2,sh('#6b4430'));if(i%3===0)R(px,py,1,1,sh('#8a5a36'));}
-    R(x0-1,y0-1,3,4,K);R(x0,y0,1,2,sh('#dfa868'));R(x1-1,y1-1,3,4,K);R(x1,y1,1,2,sh('#dfa868'));};
-  log(x-8,y+1,x+6,y-3);log(x-6,y-3,x+8,y+1);
-  // the flames
-  const T=[{dx:0,h:13+(f%3),w:4.2},{dx:-3,h:8+((f+1)%3),w:2.6},{dx:3,h:9+((f+2)%4),w:2.6}],H=17;
-  for(let r=0;r<H;r++){const wob=Math.round(Math.sin(r*.8+f*1.7)*Math.min(1.5,r/5)),py=y-3-r;
-    for(let dx=-7;dx<=7;dx++){let heat=0;
-      T.forEach(q=>{if(r>=q.h)return;const hw=q.w*Math.pow(1-r/q.h,.55)+.3,d=Math.abs(dx-q.dx-wob)/hw;if(d<1)heat=Math.max(heat,(1-d)*.7+(1-r/q.h)*.45);});
-      if(!heat)continue;R(x+dx,py,1,1,heat>.95?'#fff6c8':heat>.72?'#ffd23f':heat>.45?'#f2a03a':'#d9483b');}}
+  R(x-9,y-2,19,5,K);R(x-8,y-2,17,4,'#6b2a22');for(let i=0;i<16;i++){const ex=x-8+((i*5+f)%17),ey=y-2+((i*3)%4);R(ex,ey,1,1,(i+f)%3?'#d9483b':'#f2a03a');}
+  // logs crossed, their cut ends light
+  const log=(x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const px=Math.round(x0+(x1-x0)*i/n),py=Math.round(y0+(y1-y0)*i/n);R(px,py-1,1,5,K);}
+    for(let i=1;i<n;i++){const px=Math.round(x0+(x1-x0)*i/n),py=Math.round(y0+(y1-y0)*i/n);R(px,py,1,3,'#6b4430');if(i%3)R(px,py,1,1,'#8a5a36');}
+    R(x0-1,y0-1,3,5,K);R(x0,y0,1,3,'#dfa868');R(x1-1,y1-1,3,5,K);R(x1,y1,1,3,'#dfa868');};
+  log(x-11,y+1,x+8,y-5);log(x-8,y-5,x+11,y+1);
+  // the flames: a tall one, two beside it, two small ones at the rim
+  const T=[{dx:0,h:23+(f%4),w:6},{dx:-5,h:15+((f+1)%4),w:3.6},{dx:5,h:16+((f+2)%5),w:3.6},{dx:-9,h:7+((f+3)%3),w:2},{dx:9,h:6+(f%3),w:2}],H=28;
+  for(let r=0;r<H;r++){const wob=Math.round(Math.sin(r*.6+f*1.7)*Math.min(2.2,r/6)),py=y-3-r;
+    for(let dx=-13;dx<=13;dx++){let heat=0;
+      T.forEach(q=>{if(r>=q.h)return;const hw=q.w*Math.pow(1-r/q.h,.6)+.3,d=Math.abs(dx-q.dx-wob)/hw;if(d<1)heat=Math.max(heat,(1-d)*.7+(1-r/q.h)*.45);});
+      if(!heat)continue;R(x+dx,py,1,1,heat>.92?'#fff6c8':heat>.68?'#ffd23f':heat>.4?'#f2a03a':'#d9483b');}}
   if(caveRoast&&caveRoast.until>performance.now())caveSpit(x,y,t,caveRoast.k,sh);
   stones.filter(s=>s[1]>0).forEach(stone);
   // sparks drifting up and fading, smoke above
-  // sparks: at most two, born 2 px, shrinking from yellow to orange to red inside the light (Vera)
-  for(let i=0;i<2;i++){const u=((t*.6+i*.5)%1),sx=Math.round(x+Math.sin(t*2+i*2.3)*3+(i?2:-2)),sy=Math.round(y-12-u*16);
+  // sparks: born 2 px, shrinking from yellow to orange to red inside the light (Vera)
+  for(let i=0;i<6;i++){const u=((t*.45+i/6)%1),sx=Math.round(x+Math.sin(t*1.7+i*2.3)*(4+u*5)+(i%3-1)*4),sy=Math.round(y-20-u*34);
     if(u<.3){R(sx,sy,2,2,'#ffd23f');R(sx,sy,1,1,'#fff6b0');}else if(u<.6)R(sx,sy,1,1,'#f2a03a');else if(u<.85)R(sx,sy,1,1,'#d9483b');}
   // smoke: three puffs that grow as they rise, pale grey then grey-lilac, at least 3x3
-  for(let i=0;i<3;i++){const u=((t*.3+i/3)%1),sx=Math.round(x+u*6+(i%2?1:-1)+(Math.floor(u*6)%2)),sy=Math.round(y-24-u*26);   // each puff drifts a pixel sideways in turn (Vera)
+  for(let i=0;i<3;i++){const u=((t*.3+i/3)%1),sx=Math.round(x+u*6+(i%2?1:-1)+(Math.floor(u*6)%2)),sy=Math.round(y-40-u*26);   // each puff drifts a pixel sideways in turn (Vera)
     if(u>.05&&u<.9){const [w,h]=u<.35?[3,3]:u<.65?[4,4]:[5,4],x0=sx-(w>>1),y0=sy-(h>>1);R(x0,y0,w,h,u<.35?'#cfd6da':'#9f9ca2');R(x0,y0+h-1,w,1,'#9f9ca2');R(x0+w-1,y0,1,h,'#9f9ca2');if(w>3){R(x0,y0,1,1,'#9f9ca2');}}}}   // solid puffs 3x3, 4x4, 5x4, their lower-right edge grey-lilac
 // the spit: two forked sticks either side of the fire, a pole across, the meat on it turning (its darker seam rolls round)
 const CV_SPIT={boar:['...kkkkk...','..kLLMMMk..','.kLLMMMMDkk','.kLMMMMMDWk','.kMMMMMMDkk','..kMMMMDk..','...kkkkk...'],
   rabbit:['.kkkk...','kLMMMkkk','kMMMDkWk','.kkkkkkk']};
-function caveSpit(x,y,t,k,sh){const K='#2a2430',A=CV_SPIT[k]||CV_SPIT.boar,w=A[0].length,h=A.length,py=y-13,roll=Math.floor(t*2.5)%3;
-  [-13,12].forEach(dx=>{R(x+dx-1,py-1,3,y-py+1,K);R(x+dx,py,1,y-py,sh('#8a5a36'));R(x+dx-2,py-3,2,3,K);R(x+dx+1,py-3,2,3,K);R(x+dx-1,py-2,1,1,sh('#8a5a36'));R(x+dx+1,py-2,1,1,sh('#8a5a36'));});   // forked sticks
-  R(x-15,py-1,30,3,K);R(x-14,py,28,1,sh('#6b4430'));R(x-12,py,3,1,sh('#8a5a36'));R(x+8,py,3,1,sh('#8a5a36'));   // the pole
+function caveSpit(x,y,t,k,sh){const K='#2a2430',A=CV_SPIT[k]||CV_SPIT.boar,w=A[0].length,h=A.length,py=y-16,roll=Math.floor(t*2.5)%3;
+  [-17,16].forEach(dx=>{R(x+dx-1,py-1,3,y-py+1,K);R(x+dx,py,1,y-py,sh('#8a5a36'));R(x+dx-2,py-3,2,3,K);R(x+dx+1,py-3,2,3,K);R(x+dx-1,py-2,1,1,sh('#8a5a36'));R(x+dx+1,py-2,1,1,sh('#8a5a36'));});   // forked sticks
+  R(x-19,py-1,38,3,K);R(x-18,py,36,1,sh('#6b4430'));R(x-12,py,3,1,sh('#8a5a36'));R(x+8,py,3,1,sh('#8a5a36'));   // the pole
   const P={k:K,L:sh('#dfa868'),M:sh('#a8582a'),D:sh('#7a3a18'),W:sh('#fff6e0')},x0=x-(w>>1),y0=py-(h>>1);
   A.forEach((r,j)=>{for(let i=0;i<w;i++){let c=r[i];if(c==='.')continue;if(c==='M'&&j===1+roll+(k==='rabbit'?0:1)&&i%3!==roll)c='D';R(x0+i,y0+j,1,1,P[c]);}});}
-function caveHutDraw(nb){const {x,y}=CV_HUT,sh=c=>nb?mix(c,'#16214a',nb*.1375):c,K='#2a2430';
-  // a lean-to: two crossed poles in front, a ridge pole back to the ground, a light hide stretched over it, open towards the fire
-  R(x-16,y,32,2,'#5f9a50');
-  for(let j=0;j<17;j++){const a=x-12+Math.round(j*.25),w=Math.round(5+j*1.25);R(a,y-17+j,w+1,1,K);R(a+1,y-17+j,w-1,1,sh(j%4===3?'#c69f72':'#dab78c'));}   // the hide
-  for(let j=1;j<17;j+=3)R(x-12+Math.round(j*.25)+1,y-17+j,1,1,sh('#f6ead2'));   // stitches along its edge
-  for(let j=0;j<19;j++){R(x-13+Math.round(j*.3),y-19+j,2,1,K);R(x-10-Math.round(j*.3),y-19+j,2,1,K);}R(x-13,y-19,1,1,sh('#8a5a36'));R(x-9,y-19,1,1,sh('#8a5a36'));   // the crossed poles, tips out at the top
-  for(let j=0;j<18;j++)R(x-11+Math.round(j*1.3),y-18+j,1,1,sh('#6b4430'));   // the ridge pole
-  [[-8,0],[-5,-1],[-2,0],[1,-1],[4,0],[7,-1]].forEach(([dx,dy])=>R(x+dx,y+dy,2,1,sh('#f2d16b')));   // straw at its foot
-  R(x-6,y-3,9,3,K);R(x-5,y-3,7,2,sh('#8a5a36'));R(x-5,y-3,7,1,sh('#c99b5c'));}   // a fur to sleep on
-function caveLogDraw(i,nb){const [x,y]=CV_LOGS[i],sh=c=>nb?mix(c,'#16214a',nb*.1375):c;R(x-6,y-3,13,4,'#2a2430');R(x-5,y-3,11,2,sh('#8a5a36'));R(x-5,y-1,11,1,sh('#5a3420'));R(x+5,y-3,2,3,sh('#c99b5c'));}
-function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t,nb)},{y:CV_HUT.y,d:()=>caveHutDraw(nb)}];
-  CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveLogDraw(i,nb)}));
+// a tent of animal hides over poles, open towards the fire: k = its size (1 the big one)
+function caveTent(x,y,h,flip){const K='#2a2430',D=(a,b,w,q,c)=>R(flip?x-a-w+1:x+a,y+b,w,q,c),ax=-Math.round(h*.42);
+  X.globalAlpha=.25;ell(x+(flip?-4:4),y+1,Math.round(h*.95),3,'#13240f');X.globalAlpha=1;
+  for(let j=0;j<h;j++){const l=ax-Math.round(j*.42),m=ax+Math.round(j*.36),e=ax+1+Math.round(j*1.32),yy=-h+j;   // inside, then the hide that slopes to the ground
+    D(l,yy,m-l+1,1,j>h*.55?'#4a3830':'#3b2a22');D(m,yy,e-m+2,1,K);D(m+1,yy,e-m,1,(j+Math.floor(e/5))%7===6?'#a06c48':'#c69f72');if(j>2)D(m+1,yy,Math.max(1,Math.round((e-m)*.45)),1,'#dab78c');}
+  [[.45,.62,5],[.75,.5,6],[.8,.85,5]].forEach(([u,v,w])=>{const j=Math.round(h*u),m=ax+Math.round(j*.36),e=ax+Math.round(j*1.32),a=Math.round(m+(e-m)*v*.8);D(a,-h+j,w,3,'#bc966c');D(a,-h+j+3,w-1,1,'#a06c48');D(a+1,-h+j-1,w-2,1,'#bc966c');});   // spots of the fur
+  for(let j=2;j<h;j+=3)D(ax+1+Math.round(j*.36),-h+j,1,1,'#f6ead2');   // stitches along the opening
+  {const a=ax+Math.round(h*.36),b=ax+Math.round(h*1.32);for(let i=a;i<=b;i+=2)D(i,0,1,1+(i%4?0:1),'#8a5a36');}   // a ragged hem
+  for(let j=0;j<h+5;j++){D(ax+3-Math.round(j*.42)-1,-h-4+j,3,1,K);D(ax+3-Math.round(j*.42),-h-4+j,1,1,'#8a5a36');}   // the two poles cross at the top
+  for(let j=0;j<h+5;j++){D(ax-3+Math.round(j*.36)-1,-h-4+j,3,1,K);D(ax-3+Math.round(j*.36),-h-4+j,1,1,'#a06c48');}
+  D(ax-2,-h,5,2,'#dab78c');D(ax-2,-h+1,5,1,'#8a5a36');   // tied with hide
+  const w=Math.round(h*.5);D(ax-Math.round(w*.6),-2,w,2,'#dfa868');D(ax-Math.round(w*.6),-1,w,1,'#a06c48');}   // a fur to sleep on
+// a drying rack: two hides over a pole
+function caveRack(){const {x,y}=CV_RACK,K='#2a2430';X.globalAlpha=.25;ell(x,y+1,16,2,'#13240f');X.globalAlpha=1;
+  [-14,13].forEach(d=>{R(x+d-1,y-25,4,26,K);R(x+d,y-24,2,24,'#8a5a36');R(x+d,y-24,1,24,'#a06c48');R(x+d-2,y-27,2,3,K);R(x+d+2,y-27,2,3,K);});
+  R(x-18,y-23,37,4,K);R(x-17,y-22,35,2,'#8a5a36');R(x-17,y-22,35,1,'#bc966c');
+  [[-9,11,'#c69f72','#dab78c'],[2,9,'#a06c48','#c69f72']].forEach(([a,w,c,l],i)=>{const h=13-i*2;for(let j=0;j<h;j++){const n=j<2?1:j>h-4?(j-h+4):0;R(x+a+n-1,y-20+j,w-n*2+2,1,K);R(x+a+n,y-20+j,w-n*2,1,c);R(x+a+n,y-20+j,Math.max(1,(w>>1)-n),1,l);}
+    R(x+a-1,y-20+h-4,2,4,K);R(x+a+w-1,y-20+h-4,2,4,K);R(x+a+2,y-16,2,2,'#8a5a36');R(x+a+w-4,y-13,2,1,'#8a5a36');R(x+a+1,y-22,1,2,'#f6ead2');R(x+a+w-2,y-22,1,2,'#f6ead2');});}
+// what they work with: two spears and a stone axe against a block of wood
+function caveTools(){const {x,y}=CV_TOOLS,K='#2a2430';X.globalAlpha=.25;ell(x,y+1,9,2,'#13240f');X.globalAlpha=1;
+  [[-5,.22],[-1,.1]].forEach(([d,q])=>{for(let j=0;j<25;j++)R(x+d+Math.round(j*q)-1,y-1-j,3,1,K);for(let j=0;j<25;j++)R(x+d+Math.round(j*q),y-1-j,1,1,'#a06c48');const tx=x+d+Math.round(25*q);R(tx-1,y-30,3,5,K);R(tx,y-32,1,3,K);R(tx,y-30,1,4,'#cfd6da');R(tx-1,y-28,1,2,'#9f9ca2');});
+  R(x-6,y-8,13,9,K);R(x-5,y-7,11,7,'#6b4430');R(x-5,y-7,11,2,'#dab78c');R(x-5,y-5,2,5,'#8a5a36');R(x-3,y-7,6,1,'#bc966c');   // the block
+  for(let j=0;j<10;j++)R(x+3+Math.round(j*.6)-1,y-6-j,3,2,K);for(let j=0;j<10;j++)R(x+3+Math.round(j*.6),y-6-j,1,1,'#bc966c');R(x+5,y-19,8,6,K);R(x+6,y-18,6,4,'#9f9ca2');R(x+6,y-18,4,1,'#cfd6da');R(x+8,y-18,2,4,'#dfa868');}
+// bones from old meals: a skull with tusks and a few ribs
+function caveBones(){const {x,y}=CV_BONES,K='#2a2430',B='#f6ead2',S='#d9c4a3';X.globalAlpha=.2;ell(x+2,y+1,14,2,'#13240f');X.globalAlpha=1;
+  R(x-9,y-8,9,7,K);R(x-10,y-6,11,4,K);R(x-8,y-7,7,5,B);R(x-9,y-5,9,2,B);R(x-8,y-3,7,1,S);R(x-7,y-5,2,2,K);R(x-3,y-5,2,2,K);R(x-6,y-2,5,2,K);R(x-5,y-2,3,1,S);R(x-11,y-4,2,3,B);R(x+1,y-4,2,3,B);
+  [0,4,8].forEach((d,i)=>{for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a-1,y-j-1,3,2,K);}for(let j=0;j<8-i;j++){const a=Math.round(Math.sin(j/(8-i)*2.6)*3);R(x+5+d+a,y-j-1,1,1,j%3?B:S);}});}
+function caveLogDraw(i){const [x,y]=CV_LOGS[i];X.globalAlpha=.22;ell(x,y+1,11,2,'#13240f');X.globalAlpha=1;R(x-9,y-5,19,6,'#2a2430');R(x-8,y-4,17,4,'#8a5a36');R(x-8,y-4,17,1,'#bc966c');R(x-8,y-1,17,1,'#5a3420');R(x-4,y-3,4,1,'#6b4430');R(x+7,y-4,3,4,'#dab78c');R(x+8,y-3,1,2,'#a06c48');}
+function caveItems(t,nb){const L=[{y:CV_FIRE.y,d:()=>caveFireDraw(t)},{y:CV_HUT.y,d:()=>caveTent(CV_HUT.x,CV_HUT.y,30)},{y:CV_HUT2.y,d:()=>caveTent(CV_HUT2.x,CV_HUT2.y,20,true)},{y:CV_RACK.y,d:caveRack},{y:CV_TOOLS.y,d:caveTools},{y:CV_BONES.y,d:caveBones}];
+  CV_LOGS.forEach((l,i)=>L.push({y:l[1]-2,d:()=>caveLogDraw(i)}));
   caveAll().forEach(st=>L.push({y:st.y+(st.act==='sit'||st.act==='sleep'?1:0),d:()=>caveFig(st,t,nb)}));return L;}
-function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<11||(x>CV_HUT.x-12&&x<CV_HUT.x+14&&y>CV_HUT.y-4&&y<CV_HUT.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<7&&Math.abs(y-ly+1)<2);}
+function caveBlocked(x,y){return Math.hypot(x-CV_FIRE.x,(y-CV_FIRE.y)*2)<17||[[CV_HUT,-24,28],[CV_HUT2,-18,16],[CV_RACK,-16,16],[CV_TOOLS,-7,8],[CV_BONES,-11,14]].some(([o,a,b])=>x>o.x+a&&x<o.x+b&&y>o.y-4&&y<o.y+2)||CV_LOGS.some(([lx,ly])=>Math.abs(x-lx)<10&&Math.abs(y-ly+1)<2);}
 // speaking: tap one, or now and then one says something by itself
 let caveSays={};
 function caveFigAt(lx,ly){return caveAll().filter(st=>lx>=st.x-10&&lx<=st.x+10&&ly>=st.y-(st.F.kid?18:28)&&ly<=st.y+3).sort((a,b)=>b.y-a.y)[0];}   /* the one in front wins (19 Dec 2026: a tap on Kiko went to Arn standing behind her) */
@@ -187,7 +204,7 @@ window.__caveMap=st=>{const w=wdWorld(),out=[];for(let y=100;y<WD_H;y+=st){let r
    drift between the trees round the clearing and the meadow, a faint glow about them. Shy: come close and they vanish in a puff
    of sparkles, to turn up a little way off. Tap one from a distance: it waves; once a day one leaves you a few coins.
    When and where comes from the clock, so friends in the forest see them together. Nothing is sent anywhere. ---------- */
-const ELF_SPOTS=[[262,318],[318,392],[372,330],[430,388],[470,318],[220,170],[300,140],[520,140],[120,330],[80,250]];
+const ELF_SPOTS=[[262,318],[318,392],[372,330],[430,388],[470,318],[266,172],[300,140],[520,140],[120,330],[80,250]];
 const ELF_MAP=['....k....','...kgk...','..kgGgk..','.kgggggk.','kgkssskgk','sksesesks','.ksssssk.','..kkkkk..','.ktttttk.','kstttttsk','.ktttttk.','..kbkbk..','..kk.kk..'];
 const ELF_LINES=['The elf giggles and waves.','A tiny bow, then a wink.','It whispers something to a leaf.','It holds a finger to its lips: shh.','It points at the tallest tree and smiles.'];
 const elfGone={};   // on this device: an elf that fled stays away a few seconds
@@ -201,7 +218,7 @@ function elfAll(){if(!elfOut())return [];const now=townNow(),slot=Math.floor(now
     out.push({k,x,y,face:Math.cos(t)>0?1:-1,hue:i});}
   return out;}
 function elfDraw(e,t,nb){const hoods=[['#5c9a3c','#8fd17c'],['#4796a8','#a8e0da'],['#b97a8c','#f4a7b9']][e.hue%3],bob=Math.round(Math.sin(t*3+e.x)*2),top=e.y-16+bob;
-  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#13240f');X.globalAlpha=1;   // its glow at night: a small pool of light on the ground (wdLightPools)
+  X.globalAlpha=.2;ell(e.x,e.y+1,4,1,'#13240f');X.globalAlpha=1;   // its glow at night: a small pool of light on the ground (wdNight)
   const P={k:'#2a2430',g:hoods[0],G:hoods[1],s:'#fde4d0',e:'#2a2430',t:'#4f9e43',b:'#6b4430'};
   ELF_MAP.forEach((r,j)=>{for(let i=0;i<9;i++){const c=r[i];if(c==='.')continue;R(e.x-4+(e.face<0?8-i:i),top+j,1,1,P[c]);}});
   for(let q=0;q<3;q++){const u=((t*.8+q/3+e.x*.01)%1),sx=e.x-e.face*(6+Math.round(u*10)),sy=top+5+Math.round(Math.sin(u*9+q)*3);if(u<.4){R(sx,sy-1,1,3,'#a8e0da');R(sx-1,sy,3,1,'#a8e0da');R(sx,sy,1,1,'#ffffff');}else if(u<.8)R(sx,sy,1,1,'#a8e0da');}}   // sparkles shrink instead of fading   // a trail of little mint sparkles behind it

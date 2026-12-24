@@ -55,7 +55,8 @@ login: Supabase. Email: Resend.
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own
   row `gardens/<uid>/x/forest` (counts); the grill takes only fish (Sisi, 15 Dec 2026), the meat goes to the Neanderthals' fire; December snow painted into the sprites
-  (`wdSnowNow`), the floor stays green. Lights are pools in `wdLightPools`.
+  (`wdSnowNow`), the floor stays green. Night (`wdNight`, 24 Dec 2026): everything is drawn in day colours, then two baked light maps go over it (moon blue, amber round the fire, dark water), plus fireflies; never tint single forest sprites.
+  Undergrowth (`underCv`: ferns, shrubs, mossy rocks, bluebells, shining mushrooms) is in the world list `U`; paths `wdPathX`/`WD_TRAIL` with loose stepping stones, log bridge at `WD_FORD`; the forest's edge gets darker in steps (`far`).
   Trees (Sisi, 24 Dec 2026: no similar silhouettes): ancient oaks, towering pines, crooked trunks, hanging moss (`aoakCv`, `pineCv`, `crookCv`, `wdMoss`), few details each; the big ones stand at fixed spots (`WD_OLD`), sizes per kind in `WD_KIND`; no crown over the camp, the clearing or the path.
   Neanderthals (`10-cave.js`): Arn, Bela, little Kiko camp in the upper meadow (`CV_FIRE`, `CV_HUT`, `CV_LOGS`), shaggy
   custom sprites (not the avatar base: Sisi), walk stops by the town clock, sleep by the fire, one bubble at a time
@@ -318,7 +319,7 @@ login: Supabase. Email: Resend.
 - Squash and stretch: `sqHit(key,a)` + `sqDraw(key,ax,ay,w,h,fn)` (`12-juice.js`), pixel-true, under half a second. Taps
   while busy (slide, fling, liana) are buffered (`tapBuf`, `gardenDown`).
 - Light and fading from palette colours: no see-through glows. Lights call `nightLight(x,y,r)` (garden) or are pools in
-  `wdLightPools` (forest); fades use `RD`/`rdOn` or colour steps. Shadows and the night tint still use alpha.
+  the maps in `wdLightMaps` (forest, the one place light multiplies over the picture); fades use `RD`/`rdOn` or colour steps. Shadows and the night tint still use alpha.
 - Texture filtering: pixel art nearest, photos linear. `drawImage`/`createPattern` forced nearest in `01-core.js` unless
   the context has `__photo=true`; every `canvas` is `pixelated` in CSS; `.photo`/`img.photo` stay smooth.
 - No smoothing or upscaling filters on the game picture; whole-number pixel scaling everywhere.
