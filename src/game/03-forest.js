@@ -158,19 +158,40 @@ function wdGo(tx,ty,cb,walk){
   const ok=(x,y)=>!blk(x,y)&&!blk(x-2,y)&&!blk(x+2,y)&&!blk(x,y-2)&&!blk(x,y+2);
   const clear=(ax,ay,bx,by,f)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!f(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
   // long walks become a run (the forest is big); walking up to an animal never does, it would hear you
-  const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>150);
+  const go=pts=>{const [lx,ly]=pts[pts.length-1],rn=walk==='run'||!walk&&(run0||Math.hypot(lx-av.x,ly-av.y)>150);wdMark=walk?null:{x:lx,y:ly};
     const step=k=>{const [x,y]=pts[k];av.run=rn;av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};step(0);};
   if(clear(av.x,av.y,tx,ty,(x,y)=>!blk(x,y))){go([[tx,ty]]);return;}
-  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false;
-  for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
+  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;let found=false,end=ti+tj*nx,best=1e9;
+  for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx,far=Math.hypot(i-ti,j-tj);if(far<best){best=far;end=c;}
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b)))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
-  if(!found){go([[tx,ty]]);return;}
-  const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
+      if(!(a===ti&&b===tj)&&!ok(...P(a,b)))continue;prev[k]=c;if(a===ti&&b===tj){found=true;end=k;break;}Q.push(k);}}
+  if(!found){if(end===si+sj*nx){if(walk!=='run')wdMark=null;return;}[tx,ty]=P(end%nx,(end-end%nx)/nx);}   // no way in there: as near as you can get
+  const path=[];for(let k=end;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
   const pts=[];let fx=av.x,fy=av.y,i=0;
   while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1],ok)){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
   go(pts);
 }
+
+// the free spot nearest to where you tapped (a trunk, a rock, the water); in front of a thing rather than behind it
+function wdNear(x,y){x=clamp(x,31,WD_W-31);y=clamp(y,109,WD_H-4);const free=(a,b)=>!forestBlocked(a,b)&&!forestBlocked(a-2,b)&&!forestBlocked(a+2,b)&&!forestBlocked(a,b-2)&&!forestBlocked(a,b+2);
+  if(!forestBlocked(x,y))return [x,y];
+  let bx=x,by=y,bd=1e9;for(let b=-48;b<=48;b+=3)for(let a=-48;a<=48;a+=3){const d=Math.hypot(a,b)+(b<0?5:0);if(d<bd&&free(x+a,y+b)){bd=d;bx=x+a;by=y+b;}}
+  return [bx,by];}
+
+/* ---------- hold and steer (Sisi, 24 Dec 2026: the way you move in the forest isn't user friendly) ----------
+   A short tap walks there, on letting go. Rest the finger (or the mouse) and you follow it round the trees: far away you run,
+   close by you walk, let go and you stop. The touch itself is travelTouch in 10-travel.js. */
+let wdMark=null,wdSteerOn=false,wdSteerT=0;
+const wdSteerTap=p=>performance.now()-p.t0<350&&!p.mv;   // short and still: a tap
+function wdSteerStop(){if(!wdSteerOn)return;wdSteerOn=false;av.target=null;av.run=false;}
+function wdSteerTick(dt){const p=travelTouch&&travelTouch.steer?travelTouch:null;
+  if(!p||wdSw||!p.mv&&performance.now()-p.t0<260){if(!p||wdSw)wdSteerStop();return;}
+  const x=p.cx/S-RX,y=p.cy/S-RY,d=Math.hypot(x-av.x,y-av.y);
+  if(!wdSteerOn){wdSteerOn=true;wdSteerT=0;wdMark=null;}
+  if(d<9){av.target=null;av.run=false;return;}
+  if((wdSteerT-=dt)>0&&av.target)return;wdSteerT=.12;
+  if(y>WD_H-2&&Math.abs(x-wdPathX(WD_H))<18&&av.y>WD_H-30){wdGo(wdPathX(WD_H),WD_H+4,null,'walk');return;}   // down the path and out
+  const run=d>(av.run?52:70);av.run=run;wdGo(...wdNear(x,y),null,run?'run':'walk');}
 
 /* ---------- the liana ---------- */
 // Sisi, 4 Dec 2026: "like Tarzan, hang on and swing". Walk to the bank, the liana swings over to you, you jump up, grab
@@ -259,7 +280,7 @@ function spearUpdate(dt){
 // too far for a throw: walk (never run) up to about 84 px first, then throw where it is now
 function wdAim(a){const d=Math.hypot(a.x-av.x,a.y-av.y);av.run=false;if(d<=100){wdThrow(a.x,a.y-4);return;}
   const k=84/d;wdGo(a.x+(av.x-a.x)*k,a.y+(av.y-a.y)*k,()=>{if(!a.gone&&Math.hypot(a.x-av.x,a.y-av.y)<=112)wdThrow(a.x,a.y-4);},true);}
-function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+8);}
+function wdAnimalAt(lx,ly){return wdAnimals.find(a=>!a.gone&&Math.hypot(lx-a.x,(ly-(a.y-4))*1.1)<a.r+3);}   // straight on the animal: a tap beside it is a walk, not a spear
 function forestPointer(lx,ly){
   if(wdSw)return;
   const a=wdAnimalAt(lx,ly);if(a){wdAim(a);return;}
@@ -270,7 +291,8 @@ function forestPointer(lx,ly){
     if(o===WD_OBJ[0]){wdGo(o.x,WD_H-6,()=>{av.target={x:wdPathX(WD_H),y:WD_H+4};});return;}
     wdGo(o.x,o.y,o.act);return;}}
   if(caveTap(lx,ly))return;   // a Neanderthal
-  wdGo(clamp(lx,31,WD_W-31),clamp(ly,109,WD_H-4));
+  const sg=WD_SIGNS.find(o=>Math.abs(lx-o.x)<14&&ly>o.y-25&&ly<o.y+6);if(sg){av.run=true;wdGo(...wdNear(...sg.to));return;}   // a sign takes you where it points
+  wdGo(...wdNear(lx,ly));
 }
 // E or space: what you stand at (bush, liana), otherwise throw at the nearest animal in reach
 function forestAct(){
@@ -280,6 +302,7 @@ function forestAct(){
   if(a)wdAim(a);
 }
 function forestUpdate(dt,t){
+  wdSteerTick(dt);
   if(av.y>WD_H+1){exitForest();return;}
   wdSwingUpdate(dt);elfTick();   // shy elves vanish when you come near
   houseNear=null;
@@ -296,7 +319,7 @@ function forestUpdate(dt,t){
 }
 
 /* ---------- where the trails go (Sisi, 12 Dec 2026: "the paths lead nowhere"): little wooden signs, a picture and an arrow, no words ---------- */
-const WD_SIGNS=[{x:406,y:312,ic:'fire',ar:'u'},{x:290,y:462,ic:'wave',ar:'l'}];   // the camp up in the meadow, the stream and the grove to the west (the path down is the way you came)
+const WD_SIGNS=[{x:406,y:312,ic:'fire',ar:'u',to:[402,206]},{x:290,y:462,ic:'wave',ar:'l',to:[wdStreamX(WD_FORD),WD_FORD]}];   // the camp up in the meadow, the stream and the grove to the west (the path down is the way you came)
 function drawWdSign(o,nt){const sh=c=>mix(c,'#16214a',nt*.55),{x,y}=o,bx=x-8,by=y-19;
   X.globalAlpha=.22;ell(x,y+1,4,1,'#13240f');X.globalAlpha=1;
   R(x-1,y-11,3,11,sh('#2a2430'));R(x,y-11,1,11,sh('#7a5434'));   // the post
@@ -781,6 +804,21 @@ function wdNight(t,nt){const L=wdLightMaps(nt),q=L.q;if(!q)return;
   if(q>.4){WD_FLIES.forEach(f=>{const p=wdFlyAt(f,t);if(p.on){R(p.x-1,p.y,3,1,'#c99b5c');R(p.x,p.y-1,1,3,'#c99b5c');R(p.x,p.y,1,1,'#ffd23f');}});
     for(let i=0;i<34;i++){const y=112+(i*61)%(WD_H-130),x=wdStreamX(y)-wdStreamHW(y)+4+(i*17)%Math.max(1,2*wdStreamHW(y)-9);if(Math.abs(y-WD_FORD)>9&&Math.sin(t*1.6+i*2.1)>.25)R(x,y,2+i%3,1,i%4?'#52a3b4':'#a8e0da');}}   // the moon on the water
   g.restore();}
+// where you are going: four little corners that breathe
+function wdMarkDraw(t){if(!wdMark||!av.target||wdSteerOn){if(!av.target)wdMark=null;return;}
+  const x=Math.round(wdMark.x),y=Math.round(wdMark.y),k=3+(Math.floor(t*4)%2);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const cx=x+a*(k+2),cy=y+b*k;R(a<0?cx:cx-1,cy,2,1,'#fff6e0');R(cx,b<0?cy:cy-1,1,2,'#fff6e0');});}
+// behind a crown you stay visible: your outline and every second pixel of you, only where leaves or trunks cover you
+let wdOutA=null,wdOutB=null,wdOutC=null,wdOutM=null;
+function wdOutline(o){if(av.kh>0||wdSw)return;const w=wdWorld(),ax=Math.round(av.x),ay=Math.round(av.y),CW0=40,CH0=52,ox=ax-20,oy=ay-44;
+  const T=w.T.filter(q=>q.y>av.y&&q.k!=='stump'&&q.y-WD_KIND[q.k].up(q.h)-6<ay&&Math.abs(q.x-ax)<WD_KIND[q.k].hw(q.h)+16);if(!T.length&&ay<WD_H-90)return;
+  if(!wdOutA)[wdOutA,wdOutB,wdOutC]=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=CW0;c.height=CH0;return c.getContext('2d');});
+  const [A,B,C]=[wdOutA,wdOutB,wdOutC],clr=c=>{c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW0,CH0);};[A,B,C].forEach(clr);
+  A.setTransform(1,0,0,1,-ox,-oy);drawAvatar(A,ax,ay,me().look,Object.assign({},o,{shadow:false}));A.setTransform(1,0,0,1,0,0);
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>B.drawImage(A.canvas,a,b));B.globalCompositeOperation='source-in';B.fillStyle='#fff6e0';B.fillRect(0,0,CW0,CH0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,0,0);
+  if(!wdOutM){wdOutM=document.createElement('canvas');wdOutM.width=CW0;wdOutM.height=CH0;const m=wdOutM.getContext('2d');for(let y=0;y<CH0;y++)for(let x=y&1;x<CW0;x+=2)m.fillRect(x,y,1,1);}
+  A.globalCompositeOperation='destination-in';A.drawImage(wdOutM,0,0);B.globalCompositeOperation='source-over';B.drawImage(A.canvas,0,0);   // every second pixel of you between the leaves
+  T.forEach(q=>{const cv=wdSpr(q.k,q.h,q.s,q.p,0);C.drawImage(cv,q.x-((cv.width-1)>>1)-ox,q.y-cv.height+1-oy);});C.drawImage(wdLayers().fg,-WD_M-ox,-WD_M-oy);
+  B.globalCompositeOperation='destination-in';B.drawImage(C.canvas,0,0);g.drawImage(B.canvas,ox,oy);}
 function renderForest(t){
   const inF=livePeers().filter(p=>p.scene==='house'&&p.hr===4),nt=skyState().night,nb=0,sh=c=>c,w=wdWorld();
   roomOrigin();
@@ -804,14 +842,15 @@ function renderForest(t){
   elfItems(t,nb).forEach(o=>list.push(o));   // now and then, the elves
   wdAnimals.forEach(a=>list.push({y:a.y,d:()=>a.k==='boar'?drawBoar(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb):drawRabbit(Math.round(a.x),Math.round(a.y),a.face,a.hop,nb)}));
   // the liana: on its own it hangs and sways; while you hold on it goes down to your hands
-  const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');
+  let outO=null;const s=wdSw,held=s&&(s.ph==='jump'||s.ph==='swing');
   if(!held)list.push({y:WD_VG-1,d:()=>{const [ex,ey]=wdVineEnd(wdVine.a+Math.sin(t*1.1)*.03);wdVineLine(WD_PV.x,WD_PV.y,ex,ey,sh);
     R(Math.round(ex)-1,Math.round(ey),3,2,sh('#3f5a22'));R(Math.round(ex),Math.round(ey)+2,1,2,sh('#3f5a22'));}});
   if(av.kh>0||held)list.push({y:WD_VG,d:()=>{X.globalAlpha=.25;ell(Math.round(av.x),Math.round(av.y),5,1,'#13240f');X.globalAlpha=1;
     if(held)wdVineLine(WD_PV.x,WD_PV.y,av.x+3,av.y-av.kh-29,sh);
     drawAvatar(g,av.x,av.y-av.kh,me().look,{hang:true,kick:s?s.kick:0,shadow:false,blink,t});}});
   else{const rn=av.run&&av.moving,fr=av.moving?(rn?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0;
-    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,{pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn})});}
+    outO={pk:'me',pot:myPot(),frame:fr,back:av.back,blink,t,run:rn};
+    list.push({y:av.y,d:()=>drawAvatar(g,av.x,av.y-(rn&&fr===1?1:0),me().look,outO)});}
   inF.forEach(p=>{
     if(p.vn){list.push({y:WD_VG,d:()=>{if(Math.abs(p.x-WD_PV.x)<=WD_L+6)wdVineLine(WD_PV.x,WD_PV.y,p.x+3,p.y-29,sh);drawAvatar(g,p.x,p.y,p.look,{hang:true,shadow:false,blink,t});}});return;}
     list.push({y:p.y,d:()=>drawAvatar(g,p.x,p.y,p.look,{pk:p.id,pot:p.pt,run:p.run&&p.moving,frame:p.moving?(p.run?[1,2][Math.floor(t*10)%2]:[1,0,2,0][Math.floor(t*8)%4]):0,back:p.back,blink,t})});});
@@ -824,6 +863,7 @@ function renderForest(t){
   g.drawImage(L.fg,-WD_M,-WD_M);
   g.restore();
   wdNight(t,nt);
+  g.save();g.translate(RX,RY);if(outO)wdOutline(outO);wdMarkDraw(t);g.restore();
   if(winterOn())drawFlakes(t,2,.7,true);   // December: the same light snowfall as in the garden
 }
 
@@ -840,7 +880,8 @@ function forestGateBlocked(x,y){const gx=WD_GATE.x;return WD_EDGE.some(([dx,ty])
 window.__forestBerries=n=>{const b=wdBag();b.b=n;wdSave();};   // the tests fill the bag (selling them at the crate)
 window.__forest_t=()=>{const b=wdBag();return {room:scene==='house'&&hroom===4,spears:wdSpearsLeft(),berries:b.b,boar:b.m.boar,rabbit:b.m.rabbit,
   animals:wdAnimals.map(a=>({k:a.k,x:a.x,y:a.y})),picked:b.bu.slice(),spear:!!wdSpear,x:av.x,y:av.y,side:wdSideOf(av.x,av.y),swing:wdSw?wdSw.ph:null,
-  view:{rx:RX,ry:RY,w:W,h:H}};};
+  view:{rx:RX,ry:RY,w:W,h:H},run:!!av.run,steer:wdSteerOn,mark:wdMark&&{x:wdMark.x,y:wdMark.y}};};
+window.__forestAt=(x,y)=>[(RX+x)*S,(RY+y)*S];window.__forestPut=(x,y)=>{av.x=x;av.y=y;av.target=null;wdCam=null;};window.__forestFree=(x,y)=>!forestBlocked(x,y);
 window.__forestSpot=k=>{
   if(k==='gate')return window.__garden(WD_GATE.x+4,WD_GATE.y-12);
   if(k==='grill')return window.__garden(GRILL.x,GRILL.y-6);

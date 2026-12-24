@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: leichter durch den Wald laufen (Entwurf, wartet auf "live")
+- Sisi: "Navigation des Charakters im Wald ... nicht so ganz user friendly". Finger halten und lenken, Tippen kommt immer so nah wie möglich an (Marker am Ziel), hinter Kronen bleibt man sichtbar, Schilder bringen einen hin, die Trefferfläche der Tiere ist kleiner.
+- Annahme: ein Tipp läuft jetzt beim Loslassen los, nicht schon beim Auflegen (sonst ließe sich Halten nicht unterscheiden).
+
 ## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
 - Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
 - Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.

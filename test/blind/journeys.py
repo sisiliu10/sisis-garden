@@ -3826,3 +3826,48 @@ def book_text(pw, chk, device):
 
 JOURNEYS += [("D book text", book_text, DESKTOP), ("P book text", book_text, PHONE)]
 JOURNEYS += [("D book cover", book_cover, DESKTOP), ("P book cover", book_cover, PHONE)]
+
+
+def forest_steer(pw, chk, device):
+    """Walking in the forest (Sisi, 24 Dec 2026: "nicht so ganz user friendly"): rest the finger and you follow it, let go and
+    you stop; a tap on a trunk or the water ends as near as you can get; a sign takes you there; no spear by accident."""
+    c = Ctx(pw, device); pg = c.pg
+    F = lambda: pg.evaluate("()=>window.__forest_t()")
+    at = lambda x, y: tuple(pg.evaluate(f"()=>window.__forestAt({x},{y})"))
+    put = lambda x, y: (pg.evaluate(f"()=>window.__forestPut({x},{y})"), pg.wait_for_timeout(500))
+    try:
+        c.enter(); c.menu(); c.press(pg.locator(".wml", has_text="Forest"))
+        if not wait_text_fn(pg, lambda: F()["room"], 20000):
+            chk("in the forest", False); return
+        pg.evaluate("()=>window.__forestCalm(true)"); pg.wait_for_timeout(1500)
+        cdp = pg.context.new_cdp_session(pg) if c.mobile else None
+        def down(x, y):
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            else: pg.mouse.move(x, y); pg.mouse.down()
+        def move(x, y):
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y}]})
+            else: pg.mouse.move(x, y)
+        def up():
+            if cdp: cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            else: pg.mouse.up()
+        put(330, 400); a = F(); x, y = at(335, 330); down(x, y); pg.wait_for_timeout(900); b = F()
+        chk("rest the finger: you follow it", b["steer"] and b["y"] < a["y"] - 25, f"{a['y']} -> {b['y']}, {b['steer']}")
+        x, y = at(b["x"] - 40, b["y"] + 4); move(x, y); pg.wait_for_timeout(700); d = F()
+        chk("move it: you turn and go that way", d["x"] < b["x"] - 15, f"{b['x']} -> {d['x']}")
+        up(); pg.wait_for_timeout(300); e = F(); pg.wait_for_timeout(500); f = F()
+        chk("let go: you stop", not f["steer"] and abs(e["x"] - f["x"]) + abs(e["y"] - f["y"]) < 1, f"{e['x']},{e['y']} -> {f['x']},{f['y']}")
+        put(262, 318); wx = pg.evaluate("()=>{for(let x=212;x>100;x--)if(!window.__forestFree(x,330))return x-8;}")
+        c.point(*at(wx, 330)); pg.wait_for_timeout(200); m = F()["mark"]
+        chk("tap the water: a small mark shows where you will stand, on the bank", m and pg.evaluate(f"()=>window.__forestFree({m['x']},{m['y']})"), str(m))
+        near = wait_text_fn(pg, lambda: F()["mark"] is None and abs(F()["x"] - wx) < 30, 5000)
+        chk("and you arrive there", near, str((F()["x"], F()["y"], wx)))
+        put(380, 340); c.point(*at(406, 300))
+        chk("tap the sign with the fire: you go to the camp", wait_text_fn(pg, lambda: F()["y"] < 225, 9000), str((F()["x"], F()["y"])))
+        put(330, 380); an = [q for q in F()["animals"]][0]; put(an["x"] - 60, an["y"]); sp = F()["spears"]; an = min(F()["animals"], key=lambda q: abs(q["x"] - an["x"]) + abs(q["y"] - an["y"]))
+        c.point(*at(an["x"], an["y"] - 19)); pg.wait_for_timeout(900)
+        chk("a tap just beside an animal throws no spear", F()["spears"] == sp and not F()["spear"], str(F()["spears"]))
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D forest steer", forest_steer, DESKTOP), ("P forest steer", forest_steer, PHONE)]
