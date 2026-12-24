@@ -9,6 +9,12 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "bäume grade alle ugly", dann "live" zum Vorher/Nachher. `farmTree` (10-veg.js): keine verstreuten dunklen Blattflecken mehr, sechs Kronen-Bällchen mit einem Rand, Schatten unter jedem, Licht oben links.
 - Offen auf eigenen Zweigen (nicht live): chinesischer Garten aufgeräumt (`claude/zh-tidy`: Laternen am Steg, Wippe/Teich weg von der Mauer, weniger Trittsteine in Sandton, neuer Bambus), Kirschbaum auf der Wiese (`claude/zh-cherry`). Bild-Garten verworfen ("too crowded"), liegt auf `claude/zh-bamboo`.
 
+## 24 Dec 2026, abends: Karte neu geordnet (live)
+- Sisi: "alles besser anordnen nochmal auf der karte" (im Osten war nach der Burgermeister-Insel nur noch leeres Meer). Garten in der Mitte, Wald links, Café Puck rechts, Arcade unten, Berge und See oben; gerade Wege, jedes Schild unter seinem Ort. Die Karte ist 200 x 166 statt 240 x 150, auf dem iPhone ist dadurch alles ein Viertel größer.
+- Orte verschiebt man jetzt an einer Stelle (`WM_OFF`), ihre Lichter kommen mit.
+- Annahme: Sisi schrieb "cafe puck raus", gemeint war die Burgermeister-Insel; Café Puck bleibt auf der Karte.
+
+
 ## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
 - Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
 - Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Die Liste und die Abstimmung öffnet nur Sisi, mit einem Tipp auf den Himmel.
