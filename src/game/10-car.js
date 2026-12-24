@@ -279,15 +279,30 @@ const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y
    Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
    feeling along the body. w to each side, u up, d down. The hedge and the picture's edges count for the middle only, or
    it would not fit through the gate. */
-let rigMemo=null;   /* while a path is planned (gGo) each spot is looked at once */
-const rigSolid=(x,y)=>{if(!rigMemo)return solidAt(x,y)||inPond(x,y,3);const k=x+','+y;let v=rigMemo.get(k);if(v===undefined){v=solidAt(x,y)||inPond(x,y,3);rigMemo.set(k,v);}return v;};
+const rigSolid=(x,y)=>solidAt(x,y)||inPond(x,y,3);
+const rigSkip=(x,y)=>y>398&&y<417||y<144||x<-OX+6||x>CW+OX-6;
+const rigOut=id=>id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id));
 function rigHits(x,y,w=22,u=4,d=1){
   let n=solidAt(x,y)?10:0;
-  for(const id of BIG_IDS){if(id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id)))continue;
+  for(const id of BIG_IDS){if(rigOut(id))continue;
     const [ax,ay]=bigAnchor(id),f=BIG_FOOT[id];if(x+w>ax+f[0]&&x-w<ax+f[2]&&y+d>ay+f[1]&&y-u<ay+f[3])n++;}
   for(let a=-w;a<=w;a+=4)for(const b of u>8?[-u,-u/2|0,0,d]:[1-u,0]){const X=x+a,Y=y+b;
-    if(Y>398&&Y<417||Y<144||X<-OX+6||X>CW+OX-6)continue;if(rigSolid(X,Y))n++;}
+    if(!rigSkip(X,Y)&&rigSolid(X,Y))n++;}
   return n;}
+/* Planning a way (gGo) asks this for thousands of spots, and feeling along the body each time froze the game for seconds. So a
+   plan keeps one map of the garden, a point every 4 x 2 pixels, each felt once when it is first needed; whether the body fits
+   is then a look at the points under it. w has 3 pixels more than the body, so nothing slips between two points. */
+let rigPlan=null;
+function rigPlanMake(){const x0=-Math.ceil(OX/4)*4-40,y0=130,nx=Math.ceil((CW+OX+40-x0)/4)+1;
+  return {x0,y0,nx,at:new Uint8Array(nx*(Math.ceil((WORLD_H+20-y0)/2)+1)),
+    boxes:BIG_IDS.filter(id=>!rigOut(id)).map(id=>{const [x,y]=bigAnchor(id),f=BIG_FOOT[id];return [x+f[0],y+f[1],x+f[2],y+f[3]];})};}
+function rigFits(x,y,w,u,d){const {x0,y0,nx,at,boxes}=rigPlan;
+  for(const b of boxes)if(x+w>b[0]&&x-w<b[2]&&y+d>b[1]&&y-u<b[3])return false;
+  const i1=Math.floor((x+w-x0)/4),j1=Math.floor((y+d-y0)/2);
+  for(let j=Math.ceil((y-u-y0)/2);j<=j1;j++)for(let i=Math.ceil((x-w-x0)/4);i<=i1;i++){const k=i+j*nx;
+    if(!at[k]){const X=x0+i*4,Y=y0+j*2;at[k]=!rigSkip(X,Y)&&rigSolid(X,Y)?2:1;}if(at[k]===2)return false;}
+  /* the hedge and the edges: the middle only */
+  return !((y>396&&y<419||y<147||y>WORLD_H-8||x<-OX+8||x>CW+OX-8)&&(solidAt(x,y)||solidAt(x-1,y)||solidAt(x+1,y)||solidAt(x,y-1)||solidAt(x,y+1)));}
 const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
@@ -354,4 +369,4 @@ function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagF
     if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
     R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
 window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+6,alp.y);};   // automated checks
-window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
+window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={planMs:(x,y)=>{const t=performance.now();gGo(x,y);av.target=null;return Math.round(performance.now()-t);},tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
