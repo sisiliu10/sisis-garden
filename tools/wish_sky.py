@@ -26,30 +26,38 @@ while todo:
 def dot(im, x, y, w, h, c): im[y:y + h, x:x + w, :3] = hx(c)
 is_ = lambda im, c: (im[..., :3] == hx(c)).all(-1)
 
-# her wand, redrawn as one piece (Sisi, 24 Dec 2026: big pink bow out, "Zauberstab und Stern harmonischer"): the stick runs into the
-# middle of the star, the star leans the same way, stick and star share the same gold; her face, her outline colour, no bow
-K, CX, CY, LEAN = 8, 97, 28, 20
+# the wand in the garden's own style (Sisi, 24 Dec 2026: "naeher an dem Stil von unserem Garten", "I don't like it that it smiles"):
+# a crooked twig in the colours of the farm trees with their leaves, on top the star of the garden level, no face, no bow; Garden 72 colours
+K, CX, CY = 8, 98, 25
 def mask(fn):              # a shape drawn 8 times as big, then taken onto the grid
     im = Image.new('L', (NX * K, NY * K)); fn(ImageDraw.Draw(im)); return np.asarray(im.resize((NX, NY), Image.BOX)) > 127
 def move(m, dx, dy): return np.roll(np.roll(m, dy, 0), dx, 1)
-def star(d):
-    r = 2.3 * K; p = [((CX + .5 + q * np.cos(t)) * K, (CY + .5 + q * np.sin(t)) * K) for t, q in ((np.radians(LEAN - 90 + 36 * i), 9.4 if i % 2 else 16.7) for i in range(10))]
-    d.polygon(p, fill=255); d.line(p + p[:2], fill=255, width=int(2 * r), joint='curve')
-    for x, y in p: d.ellipse([x - r, y - r, x + r, y + r], fill=255)
-wand = np.zeros((NY, NX, 4), np.uint8)
+def limb(pts, w0, w1):     # a branch: round brush along the points, thinner towards the end
+    def fn(d):
+        n = 60 * (len(pts) - 1)
+        for i in range(n + 1):
+            q = i / n * (len(pts) - 1); a = min(int(q), len(pts) - 2); q -= a; r = (w0 + (w1 - w0) * i / n) / 2 * K
+            x, y = [(pts[a][k] + (pts[a + 1][k] - pts[a][k]) * q + .5) * K for k in (0, 1)]; d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    return mask(fn)
+yy, xx = np.mgrid[:NY, :NX]; wand = np.zeros((NY, NX, 4), np.uint8)
 def put(m, c): wand[m] = hx(c) + (255,)
-def outlined(m, c): put((move(m, 1, 0) | move(m, -1, 0) | move(m, 0, 1) | move(m, 0, -1)) & ~m, '27061f'); put(m, c)
-light, dark = np.zeros((NY, NX), bool), np.zeros((NY, NX), bool)
-for y in range(CY + 4, 68): x = CX - (y - CY) // 2; light[y, x - 2:x + 1] = True; dark[y, x + 1:x + 3] = True
-outlined(light | dark, 'fff5e2'); put(dark, 'f2a02c')
-ball = mask(lambda d: d.ellipse([74 * K, 65 * K, 80.99 * K, 71.99 * K], fill=255)); outlined(ball, 'ffcb35'); put(ball & ~move(ball, -1, -1), 'f58f26'); dot(wand, 76, 67, 2, 1, 'fff0c0')
-st = mask(star); st &= (move(st, 1, 0) | move(st, -1, 0)) & (move(st, 0, 1) | move(st, 0, -1))
-for _ in range(2): st &= sum(move(st, dx, dy).astype(int) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) > 1      # no single pixels sticking out
-outlined(st, 'ffcb35'); put(st & ~move(st, -2, -2), 'f58f26')
-dot(wand, 84, 18, 2, 2, 'fff0c0'); dot(wand, 87, 18, 1, 1, 'fff0c0'); dot(wand, 84, 21, 1, 1, 'fff0c0')
-for x in (CX - 5, CX + 4): dot(wand, x, CY - 2, 2, 3, '27061f')
-for x in (CX - 7, CX + 6): dot(wand, x, CY + 1, 2, 2, 'ff76b0')
-dot(wand, CX - 1, CY + 1, 1, 1, '27061f'); dot(wand, CX + 2, CY + 1, 1, 1, '27061f'); dot(wand, CX, CY + 2, 2, 1, '27061f')
+def outlined(m, c, ink='2a2430'): put((move(m, 1, 0) | move(m, -1, 0) | move(m, 0, 1) | move(m, 0, -1)) & ~m, ink); put(m, c)
+twig = limb([(74, 70), (78, 63), (81, 58), (87, 50), (90, 43), (96, 34)], 4.8, 3.6) | limb([(82, 57), (77, 52), (76, 49)], 3, 2) | limb([(88, 48), (94, 47), (97, 45)], 3, 2)
+outlined(twig, '8a5a36'); put(twig & ~move(twig, 1, 1), 'a06c48'); put(twig & ~move(twig, -1, -1), '6b4430')
+for x, y in ((80, 61), (85, 53), (90, 45), (77, 66)): dot(wand, x, y, 1, 2, '6b4430')
+LEAF = {'up': ['...ll.', '.lllgg', 'lllggg', 'llggd.', '.gd...'], 'out': ['.lll..', 'llllgg', 'gggggd', '.gddd.']}
+def leaf(x, y, kind, flip=False):
+    rows = [r[::-1] if flip else r for r in LEAF[kind]]; m = np.zeros((NY, NX), bool)
+    for j, r in enumerate(rows):
+        for i, ch in enumerate(r): m[y + j, x + i] = ch != '.'
+    outlined(m, '5c9a3c', '1f5a2e')
+    for j, r in enumerate(rows):
+        for i, ch in enumerate(r):
+            if ch != '.': dot(wand, x + i, y + j, 1, 1, {'l': '84bc52', 'g': '5c9a3c', 'd': '4a7a32'}[ch])
+leaf(75, 44, 'up'); leaf(70, 48, 'out', True); leaf(97, 41, 'up'); leaf(99, 46, 'out')
+st = mask(lambda d: d.polygon([((CX + .5 + q * np.sin(t)) * K, (CY + 2 - q * np.cos(t)) * K) for t, q in ((np.pi / 5 * i, 8 if i % 2 else 15.6) for i in range(10))], fill=255))
+outlined(st, 'f2d16b'); put(st & ~move(st, -2, -1) & (xx > CX - 3) & (yy > CY - 12), 'dfa868'); put(st & ~move(st, 0, -2) & (yy > CY + 3), 'dfa868')
+dot(wand, CX - 2, CY - 8, 2, 4, 'fffdf7'); dot(wand, CX - 3, CY - 4, 1, 1, 'fffdf7'); dot(wand, CX - 10, CY - 3, 3, 1, 'fffdf7')
 
 # the night: hills, firs, cottage; the sky is one calm colour
 LAND = ['201344', '363a8c', '2a3b7e', '0f3f68', '06303c', '062a38', '04202c', '0a5048', '1d6a4c', '37864f', '27061f', 'e8583a', 'c24a36', '8c2c30', 'd8a894', 'a5757a', 'c09088', 'ffe680', 'f2a02c', '7a3c30', '4a1c2c', '995040']
