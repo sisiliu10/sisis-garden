@@ -2249,10 +2249,6 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
-/* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
-.vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
-.vgmapc{image-rendering:pixelated;display:block}
-
 /* garden style card: mixing rows (part word, then one small picture per style you own) */
 .vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
 .vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
