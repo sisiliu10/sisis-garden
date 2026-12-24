@@ -130,7 +130,7 @@ const HUD_ART={
     const q='#fffdf7';P(5,2,4,1,q);P(4,3,1,2,q);P(9,3,1,2,q);P(8,5,1,1,q);P(7,6,1,1,q);P(7,8,1,1,q);}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
-  t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}`;
+  t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}#bPlant.put{background-image:url(${hudSticker(FL_X_ART)})}`;
   css.textContent=t;document.head.appendChild(css);})();
 // the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with
 // more room between them. The size is a whole number of screen pixels per sticker pixel (18 of them), so they never blur:

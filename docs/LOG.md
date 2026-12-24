@@ -9,6 +9,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "gehe sicher dass man mit dem Traktor nicht durch das lama fahren kann". Nach dem Spucken ging es etwa 3 Sekunden lang. Jetzt hält `alpSolid` (`10-car.js`) Traktor und Sportwagen immer davor an, und Mochi läuft nicht in dich oder durch den geparkten Traktor.
 - Geprüft: je sechs Richtungen mit Traktor und Sportwagen, in keinem Bild im Lama; Journey "tractor mochi" schiebt jetzt weiter.
 
+## 24 Dec 2026, abends: du suchst aus, wo die Pflanze wächst
+- Sisi: "bei Pflanze anbauen sollte man vorher auswählen können wo man die sät". Nach der Samenwahl gleitet die Ansicht zur Wiese, die Pflanze schwebt über einem gestrichelten Fleck; antippen oder hinziehen und loslassen, dann läufst du hin und säst (`flPut*` in `10-flora.js`). Bezahlt wird erst, wenn sie im Boden ist (vorher waren die Münzen weg, wenn man unterwegs woanders hintippte). Der Pflanz-Knopf ist solange ein ×.
+- Annahme: gepflanzt wird weiter nur auf der Wiese um den Brunnen, ein Tipp daneben nimmt den nächsten freien Platz.
+
 ## 24 Dec 2026, abends: Buchbeschreibungen sind schneller da
 - Sisi: "book descriptions also load too slowly". Bisher wartete das Buch auf Open Library und danach bis zu 20 s auf die KI. Jetzt holt das offene Regal die Texte im Voraus (`bkAhead`, höchstens 40 Bücher, Reading und Next up zuerst), das Buch zeigt den Text sofort, die KI kürzt ihn im Hintergrund für das nächste Öffnen. Hat Open Library keinen englischen Text, wartet das Buch weiter auf die KI. Journey "book text".
 - Annahme: nie die KI im Voraus fragen, ihr Tageslimit (150 für alle, geteilt mit dem Quiz) ist klein.
