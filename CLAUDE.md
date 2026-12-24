@@ -45,6 +45,8 @@ login: Supabase. Email: Resend.
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
+- The cottage's kitchen is OUT for now (Sisi, 24 Dec 2026: "entferne Küche for now"): `KITCHEN_OFF` (top of `03-cottage.js`) hides the doorway and takes
+  the oven off "Your house"; code, bought ovens and cooked dishes stay (dishes still sell, Ida still takes them). Journey "kitchen" is off.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),

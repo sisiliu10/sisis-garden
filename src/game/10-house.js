@@ -267,7 +267,7 @@ Object.assign(VEG_ART,{
   pie:[['...kkkkk...','.kkyyyyykk.','kyyYyyYyyyk','kyrrYrrYrrk','kyyYyyYyyyk','kOOOOOOOOOk','.kkkkkkkkk.'],{k:VEG_K,y:'#dfa868',Y:'#f2d16b',r:'#cf7652',O:'#c99b5c'}],
 });
 DISHES.forEach(d=>VEG.push({k:d.k,n:d.n,bush:true,dish:true,sell:d.sell}));
-HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
+if(!KITCHEN_OFF)HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
 const ovenOn=()=>owns('oven');
 const dishHave=d=>{const b=vgCrateB();return Object.entries(d.need).every(([k,n])=>(b[k]||0)>=n);};   /* the forest's berries count too */
 function openCookCard(msg){const have=vgCrateB(),box=vgM.querySelector('#vegL');
