@@ -589,18 +589,6 @@ function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))
   R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
 function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
-/* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
-function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
-  /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
-  const rws=[...new Set(vgSel.map(i=>Math.floor(vgBedOf(i)/2)))].sort((a,b)=>a-b),rows=rws.length||1,two=nb>1;
-  const c=document.createElement('canvas');c.width=two?2*BW+GAP:BW;c.height=rows*BH+(rows-1)*GAP;c.className='vgmapc';
-  const x=c.getContext('2d'),m=vgMine();const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
-  for(let k=0;k<nb;k++){const ri=rws.indexOf(Math.floor(k/2));if(ri<0)continue;const bx=(k%2)*(BW+GAP),by=ri*(BH+GAP);r(bx,by,BW,BH,C.deep);r(bx+1,by+1,BW-2,BH-2,C.earth);
-    for(let j=0;j<6;j++){const i=k*6+j,px=bx+2+(j%3)*(P+G),py=by+2+Math.floor(j/3)*(P+G),sel=vgSel.includes(i);
-      if(sel){r(px,py,P,P,'#2a2430');r(px+1,py+1,P-2,P-2,'#ffd23f');}
-      else if(m.p[i]){r(px,py,P,P,C.soil);r(px+2,py+2,P-4,P-4,'#4f9e43');}
-      else r(px,py,P,P,C.soil);}}
-  c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';c.setAttribute('aria-label',vgSel.length+(vgSel.length===1?' plot':' plots')+' chosen');return c;}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 /* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
@@ -1004,7 +992,6 @@ function openVegSeeds(sel){
   vgSel=plots.slice();
   const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}

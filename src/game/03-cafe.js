@@ -735,10 +735,10 @@ function idaTalkNow(){const st=idaState();if(st.away)return 'none';if(st.walk&&s
 const idaAwayNow=()=>!!idaState().away;
 function idaBreakSeat(){const A=idaNow().a,taken=new Set();if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);
   try{livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});}catch(e){}
-  const L=A.seats||[8];return L.find(q=>!taken.has(q))??L[0];}
+  const L=A.seats||[10];return L.find(q=>!taken.has(q))??L[0];}
 // the ways she walks: to her break seat, and out of the door (to her walk, to bed)
 function idaWayTo(seat){const [sx,sy]=CF_SEATS[seat],head=[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124]];
-  return seat===8?head.concat([[150,136],[150,206],[214,206],[214,282],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
+  return seat===10?head.concat([[150,136],[150,206],[sx,206],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
 const IDA_OUT=()=>[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14],[CF_DX,CF_TB+12],[CF_DX,CF_TB+40]];
 // behind the bar she is drawn behind the front counter, out in the room among the guests (Sisi, 10 Dec: she walked on the counter)
 const idaOutAt=(x,y)=>x<CF_BARGAP||y>CF_IDA.y;
