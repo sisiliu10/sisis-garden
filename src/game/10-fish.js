@@ -350,65 +350,50 @@ function aqLoop(now){
 
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
-const GRILL={x:90,y:528};   /* left of the wider jetty */
-function grillAt(x,y){return Math.abs(x-GRILL.x)<15&&y>GRILL.y-34&&y<GRILL.y+3;}
-function grillBlocked(x,y){return Math.abs(x-GRILL.x)<15&&y>GRILL.y-8&&y<GRILL.y+3;}
+const GRILL={x:92,y:528};   /* left of the wider jetty */
+function grillAt(x,y){return Math.abs(x-GRILL.x)<12&&y>GRILL.y-21&&y<GRILL.y+3;}
+function grillBlocked(x,y){return Math.abs(x-GRILL.x)<11&&y>GRILL.y-4&&y<GRILL.y+3;}
 let grilling=null;
-/* Sisi's own picture (24 Dec 2026), at the garden's pixel size: a black pan hung in a wooden frame, coals glowing under a
-   slanted grate. h l m d wood, k g b c iron, r w rim and grate, s far rim, o q handle, i fittings, 0-3 coals from dark to hot */
+/* after Sisi's own picture (24 Dec 2026), kept plain (Sisi: the first, slanted one was "zu komplex"): two wooden posts, a bar,
+   a black pan with glowing coals. h l d wood, k b iron, r w rim and grate, 0-3 coals from dark to hot */
 const GRILL_ART=[
-  "....hhh........................",
-  "....lmd........................",
-  "....lmd........................",
-  "ggmmlmd........................",
-  "kkddlmd........................",
-  "..kklmdgg..............hhh.....",
-  "....lmdkkgggg..........lmd.....",
-  "....lmd.sskkkgggg......lmd.....",
-  "....lmdrccssskkkkgggg..lmd.....",
-  "....lmrccwccwssbbkkkkgglmd.....",
-  "..ilmrccw23w3cwsssbbbkklmdggg..",
-  "..ilrccw11w22w1cwcsssbblmdkkkgg",
-  "...rccwc1w01w11w11wccsslmd...kk",
-  "..rccwc1w10w12w33w11wclmd.i....",
-  ".rrrw01w11w11w33w21w0clmd.i....",
-  ".kbbrrrr1w01w11w11w32wlmd.i....",
-  "..kbbbbbrrrr11w01w23wcliii.....",
-  "...kbbobbbbbrrrrr11w0rlmd......",
-  "...lkbobbbbbbobbbrrrrblmdmdd...",
-  "...lmkkoobbbbobbbbbbbblmdmdd...",
-  "...lmd.qqoooobbbbbbbbklmdmdd...",
-  "..lmd...mqqqqkkkkbbbb.lmd.mdd..",
-  "..lmd...mddllll..kkkk.lmd.mdd..",
-  "..lmd...mmdddddlll....lmd.mdd..",
-  "..lmd...mmd....dddllllmd..mdd..",
-  "..lmd...kkk.......dddlmdl.mdd..",
-  "lilmd................lmddlldi..",
-  "dddlll...............lmd.ddmdd.",
-  ".lmdddlllll..........lmd...mdd.",
-  ".lmd..dddddlll.......lmd...mdd.",
-  ".lmd.......dddlllll..lmd...kkk.",
-  ".kkk..........dddddlimd........",
-  "...................dlmd........",
-  "....................lmd........",
-  "....................lmd........",
-  "....................kkk........"];
-const GRILL_PAL={h:'#cf9670',l:'#a06c48',m:'#8a5a36',d:'#5a3420',k:'#1d1a22',g:'#2d2d35',b:'#2d2d35',c:'#1d1a22',r:'#9f9ca2',w:'#9f9ca2',s:'#4a3830',o:'#cf7652',q:'#6b4430',i:'#cfd6da'};
+  "..hhh.............hhh..",
+  "..lld.............lld..",
+  "..lld.............lld..",
+  "bblldbbbbbbbbbbbbblldbb",
+  "kklldkkkkkkkkkkkkklldkk",
+  "..lld.............lld..",
+  "..lld.............lld..",
+  "..lldrrrrrrrrrrrrrlld..",
+  "..lldr1w112w211w1rlld..",
+  "..lldr1w233w332w1rlld..",
+  "..lldr1w121w121w1rlld..",
+  "..lldrrrrrrrrrrrrrlld..",
+  "..lldbbbbbbbbbbbbblld..",
+  "..lldbbbbbbbbbbbbblld..",
+  "..lld.bbbbbbbbbbb.lld..",
+  "..lld..kkkkkkkkk..lld..",
+  "..lld.............lld..",
+  "..lld.............lld..",
+  "..lld.............lld..",
+  "..lld.............lld..",
+  "..kkk.............kkk.."];
+const GRILL_PAL={h:'#cf9670',l:'#a06c48',d:'#5a3420',k:'#1d1a22',b:'#2d2d35',r:'#9f9ca2',w:'#9f9ca2'};
 const GRILL_HEAT=['#6b4430','#d9483b','#f2a03a','#ffd23f'];
 const GRILL_COALS=[];GRILL_ART.forEach((r,y)=>[...r].forEach((c,x)=>{if(c>='0'&&c<='3')GRILL_COALS.push([x,y,+c]);}));
 let grillCv=null;
-function drawGrill(t){const x0=GRILL.x-15,y0=GRILL.y-34,hot=!!grilling;
+function drawGrill(t){const x0=GRILL.x-11,y0=GRILL.y-19,hot=!!grilling;
   if(!grillCv)grillCv=spriteCanvas(GRILL_ART,GRILL_PAL);
-  ell(GRILL.x,GRILL.y-2,15,4,'rgba(30,58,30,.3)');
+  ell(GRILL.x,GRILL.y,11,2,'rgba(30,58,30,.3)');
   g.drawImage(grillCv,x0,y0);
   // the coals breathe: now and then one gets a step hotter or cooler, livelier while a fish is on
   const beat=Math.floor(t*(hot?6:1.5));
   GRILL_COALS.forEach(([x,y,h],i)=>{const n=(i*37+beat*(i%5+3))%11;R(x0+x,y0+y,1,1,GRILL_HEAT[clamp(h+(n===0?-1:n===1||(hot&&n<5)?1:0),0,3)]);});
-  if(winterOn()){R(x0+4,y0-1,3,1,'#ffffff');R(x0+4,y0,3,1,'#cfd6da');R(x0+23,y0+4,3,1,'#ffffff');R(x0+23,y0+5,3,1,'#cfd6da');}
-  if(skyState().night>.3)nightLight(GRILL.x-2,GRILL.y-20,hot?20:15);
+  if(winterOn()){[2,18].forEach(x=>{R(x0+x,y0-1,3,1,'#ffffff');R(x0+x,y0,3,1,'#cfd6da');});}
+  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-10,hot?18:13);
   if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
-    g.drawImage(im,Math.round(GRILL.x-3-im.width/2),Math.round(GRILL.y-21-im.height/2));
-    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-6+Math.random()*8,y:GRILL.y-29,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
+    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-10-im.height/2));
+    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-18,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
 }
 const grillCache={};
@@ -418,7 +403,7 @@ function grillImg(id){if(grillCache[id])return grillCache[id];const src=fishImg(
 function goGrill(){
   // guests may grill the host's fish too (signed in): it leaves the host's bucket, the coins are the guest's
   if(visiting&&!myId){sayFish('Sign in to grill',1800);return;}
-  gGo(GRILL.x+20,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
+  gGo(GRILL.x+18,GRILL.y+1,()=>{av.back=false;av.dir=-1;openGrill();});   // from the path (the seesaw lies on its left since 11 Dec 2026)
 }
 const grillM=document.getElementById('grillM');
 function openGrill(){
@@ -443,7 +428,7 @@ function grillMeat(k){const b=wdBag();if(!b.m[k]||grilling)return;b.m[k]--;wdSav
   grilling={meat:k,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Smells like a campfire','Hunter\u2019s dinner']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-30,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(WD_MEAT[k].coin,GRILL.x,GRILL.y-20,'grill');},3000);
 }
 function grillCoins(f){return Math.max(3,f.coin*2);}
 function grillFish(f){
@@ -454,7 +439,7 @@ function grillFish(f){
   grilling={id:f.id,t0:performance.now()/1000,dur:3,k:0};try{Sfx.pour(.25);}catch(e){}
   setTimeout(()=>{try{Sfx.pour(.2);}catch(e){}},1400);
   setTimeout(()=>{grilling=null;sayFish(pick(['Yummy!','Mmh, '+f.n+'!','Tastes like summer']),2000);try{Sfx.yay(.4);}catch(e){}
-    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-30,'grill');},3000);
+    if(typeof earnCoins==='function')earnCoins(grillCoins(f),GRILL.x,GRILL.y-20,'grill');},3000);
 }
 document.getElementById('grillNo').onclick=()=>grillM.classList.remove('show');
 grillM.addEventListener('click',e=>{if(e.target===grillM)grillM.classList.remove('show');});
