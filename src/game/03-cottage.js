@@ -422,14 +422,25 @@ function bkWarm(){if(bkWarm.done)return;bkWarm.done=1;['https://openlibrary.org'
   inp.addEventListener('blur',()=>setTimeout(bkSugHide,150));})();
 let sampleFn=null, sampleChecked=false;
 async function getSample(){ if(!sampleChecked){sampleChecked=true; try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null;}catch(e){sampleFn=null;}} return sampleFn; }
-// a description for every book: Open Library's text, put into 2 or 3 German sentences by the AI on the server.
-// Without the AI (limit, offline) Open Library's text is shown as it is.
-async function bkOLText(bk){
+// a description for every book: Open Library's text shows as soon as it is there; the AI on the server puts it into 2 or 3
+// sentences meanwhile, for the next look. Without the AI (limit, offline) Open Library's text stays.
+const bkOLMem=new Map();   // one lookup per book, shared by the shelf (ahead of time) and the opened book
+function bkOLText(bk){const q=bkCovQ(bk);if(!bkOLMem.has(q))bkOLMem.set(q,bkOLFetch(bk).then(o=>{if(!o)bkOLMem.delete(q);return o;}));return bkOLMem.get(q);}
+const bkIsEn=t=>(t.match(/\b(the|and|of|is|in|to|with|his|her)\b/gi)||[]).length>=Math.max(2,t.split(' ').length/12);
+// while the shelf is open the texts of books without a description are fetched ahead, one after the other (never the AI: its daily limit is small)
+let bkAheadBusy=false;
+async function bkAhead(){
+  if(bkAheadBusy)return;const B=visiting?visBooks:books;if(!B)return;bkAheadBusy=true;
+  try{const rank={'currently-reading':0,'to-read':1};
+    for(const bk of B.list.filter(b=>!b.ds).sort((a,b)=>(rank[a.sh]??2)-(rank[b.sh]??2)).slice(0,40)){
+      if(!booksM.classList.contains('show'))break;if(!await bkOLText(bk))break;}
+  }finally{bkAheadBusy=false;}}
+async function bkOLFetch(bk){
   const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
   for(const [ti,au] of tries){
-    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
+    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''),{signal:AbortSignal.timeout(6000)});if(!r.ok)continue;
       const d=((await r.json()).docs||[])[0];if(!d)continue;
-      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json');if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
+      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json',{signal:AbortSignal.timeout(6000)});if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
       if(!txt&&d.first_sentence)txt=[].concat(d.first_sentence)[0]||'';
       txt=String(txt).replace(/\r/g,'').split(/\n-{3,}|\n\*{3,}|\(\[source\]|\[source\]/i)[0].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
       return {txt,yr:d.first_publish_year||0};}catch(e){return null;}}
@@ -440,10 +451,13 @@ async function describeBook(bk){
   bk.pending=true;renderBooks();
   try{
     const ol=await bkOLText(bk);if(ol&&ol.yr&&!bk.yr)bk.yr=ol.yr;
+    const first=ol&&ol.txt&&bkIsEn(ol.txt)?bkShort(ol.txt):'';
+    if(first){bk.ds=first.slice(0,420);delete bk.pending;renderBooks();}   // read now; the tidied text comes with the next look, not under your eyes
     let ds='';const ai=window.__book&&window.__book.describe;
     if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
     if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
     if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
+    if(first){if(!visiting)saveBooks();return;}
   }catch(e){}
   delete bk.pending;if(!visiting)saveBooks();renderBooks();
 }
@@ -513,16 +527,16 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+  const bu=big?bkCovUrl(bk,true):'',cu=bu&&bkCovOk.has(bu)?bu:bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
     // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
     const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
   // the opened book shows the shelf's cover at once; the sharper big one is laid over it when it is ready
-  const bu=big?bkCovUrl(bk,true):'';if(bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
+  if(bu&&cu!==bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
     hi.onerror=()=>bkCovBad.add(bu);
-    hi.onload=()=>{const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
+    hi.onload=()=>{bkCovOk.add(bu);const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' stars');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
@@ -629,9 +643,9 @@ let visBooks=undefined, visBooksFor=null;
 async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(visBooksFor===visiting.id) return; visBooksFor=visiting.id; visBooks=undefined;
   try{const sn=await db.doc('gardens/'+visiting.id+'/x/books').get(); visBooks=sn&&sn.exists?cleanBooks(sn.data()):null;}catch(e){visBooks=null;}
   bkWarmCovers(visBooks);
-  if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
+  if(booksM.classList.contains('show')){renderBooks();bkCovers();bkAhead();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
-function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers().then(()=>bkGenres());getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
+function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers().then(()=>bkGenres());bkAhead();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
 
 /* ================= dashboard ================= */
 const dashM=document.getElementById('dashM');

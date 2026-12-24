@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2017],["03-arcroom.js",2207],["03-treehouse.js",2611],["03-forest.js",2751],["03-cafe.js",3481],["03-cafe-art.js",4956],["03-cafe-yard.js",5457],["03-focus.js",5744],["04-quiz.js",6014],["04-games.js",6663],["04-party.js",6864],["04-hang.js",6988],["04-slf.js",7098],["04-draw.js",7199],["05-live.js",7402],["06-ui.js",7507],["07-world.js",7777],["07-worldmap.js",8157],["07-thought.js",8389],["07-thought2.js",8908],["07-voyage.js",9257],["07-group.js",9303],["08-garden.js",9478],["08-friendbook.js",10171],["08-ideas.js",10448],["09-cuelume.js",10537],["09-sound.js",12589],["10-play.js",12919],["10-fish.js",13538],["10-dogsheet.js",13956],["10-shiba.js",13958],["10-coins.js",14017],["10-paths.js",14944],["10-potion.js",15070],["10-car.js",15342],["10-toys.js",15627],["10-zoo.js",15806],["10-whimsy.js",16232],["10-veg.js",16581],["10-gift.js",17691],["10-hearts.js",17753],["10-letter.js",17819],["10-travel.js",18014],["10-flora.js",18194],["10-lawn.js",18359],["10-alpaca.js",18507],["03-barn.js",18738],["10-folk.js",18952],["10-town.js",18993],["10-serve.js",19131],["10-burger.js",19417],["10-house.js",20914],["10-style.js",21236],["10-cave.js",22804],["10-arcade.js",23029],["10-crush.js",23250],["10-twofold.js",23454],["10-claw.js",23770],["10-booth.js",23955],["10-coop.js",24102],["10-egg.js",24543],["10-hive.js",24655],["11-sfx.js",24837],["12-compost-chat.js",25129],["12-safety.js",25291],["12-pinboard.js",25385],["12-records.js",25464],["12-polish.js",25508],["12-likes.js",25728],["12-levels.js",25851],["12-juice.js",25975],["12-portal.js",26195],["12-first.js",26284],["13-loop.js",26408]],"gl":3,"b":29705};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10185],["08-ideas.js",10462],["09-cuelume.js",10551],["09-sound.js",12603],["10-play.js",12933],["10-fish.js",13552],["10-dogsheet.js",13970],["10-shiba.js",13972],["10-coins.js",14031],["10-paths.js",14958],["10-potion.js",15084],["10-car.js",15356],["10-toys.js",15641],["10-zoo.js",15820],["10-whimsy.js",16246],["10-veg.js",16595],["10-gift.js",17705],["10-hearts.js",17767],["10-letter.js",17833],["10-travel.js",18028],["10-flora.js",18208],["10-lawn.js",18373],["10-alpaca.js",18521],["03-barn.js",18752],["10-folk.js",18966],["10-town.js",19007],["10-serve.js",19145],["10-burger.js",19431],["10-house.js",20928],["10-style.js",21250],["10-cave.js",22818],["10-arcade.js",23043],["10-crush.js",23264],["10-twofold.js",23468],["10-claw.js",23784],["10-booth.js",23969],["10-coop.js",24116],["10-egg.js",24557],["10-hive.js",24669],["11-sfx.js",24851],["12-compost-chat.js",25143],["12-safety.js",25305],["12-pinboard.js",25399],["12-records.js",25478],["12-polish.js",25522],["12-likes.js",25742],["12-levels.js",25865],["12-juice.js",25989],["12-portal.js",26209],["12-first.js",26298],["13-loop.js",26422]],"gl":3,"b":29719};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798140492',
+      release: 'garden@1798140587',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798140492'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798140587'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4451,14 +4451,25 @@ function bkWarm(){if(bkWarm.done)return;bkWarm.done=1;['https://openlibrary.org'
   inp.addEventListener('blur',()=>setTimeout(bkSugHide,150));})();
 let sampleFn=null, sampleChecked=false;
 async function getSample(){ if(!sampleChecked){sampleChecked=true; try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null;}catch(e){sampleFn=null;}} return sampleFn; }
-// a description for every book: Open Library's text, put into 2 or 3 German sentences by the AI on the server.
-// Without the AI (limit, offline) Open Library's text is shown as it is.
-async function bkOLText(bk){
+// a description for every book: Open Library's text shows as soon as it is there; the AI on the server puts it into 2 or 3
+// sentences meanwhile, for the next look. Without the AI (limit, offline) Open Library's text stays.
+const bkOLMem=new Map();   // one lookup per book, shared by the shelf (ahead of time) and the opened book
+function bkOLText(bk){const q=bkCovQ(bk);if(!bkOLMem.has(q))bkOLMem.set(q,bkOLFetch(bk).then(o=>{if(!o)bkOLMem.delete(q);return o;}));return bkOLMem.get(q);}
+const bkIsEn=t=>(t.match(/\b(the|and|of|is|in|to|with|his|her)\b/gi)||[]).length>=Math.max(2,t.split(' ').length/12);
+// while the shelf is open the texts of books without a description are fetched ahead, one after the other (never the AI: its daily limit is small)
+let bkAheadBusy=false;
+async function bkAhead(){
+  if(bkAheadBusy)return;const B=visiting?visBooks:books;if(!B)return;bkAheadBusy=true;
+  try{const rank={'currently-reading':0,'to-read':1};
+    for(const bk of B.list.filter(b=>!b.ds).sort((a,b)=>(rank[a.sh]??2)-(rank[b.sh]??2)).slice(0,40)){
+      if(!booksM.classList.contains('show'))break;if(!await bkOLText(bk))break;}
+  }finally{bkAheadBusy=false;}}
+async function bkOLFetch(bk){
   const tries=[[bk.ti,bk.au],[bk.en,bk.au],[bk.ti,'']].filter((t,i,a)=>t[0]&&a.findIndex(u=>u[0]===t[0]&&u[1]===t[1])===i);
   for(const [ti,au] of tries){
-    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''));if(!r.ok)continue;
+    try{const r=await fetch('https://openlibrary.org/search.json?limit=3&fields=key,first_publish_year,first_sentence&title='+encodeURIComponent(ti)+(au?'&author='+encodeURIComponent(au.split(',')[0]):''),{signal:AbortSignal.timeout(6000)});if(!r.ok)continue;
       const d=((await r.json()).docs||[])[0];if(!d)continue;
-      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json');if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
+      let txt='';if(d.key){try{const w=await fetch('https://openlibrary.org'+d.key+'.json',{signal:AbortSignal.timeout(6000)});if(w.ok){const j=await w.json();txt=typeof j.description==='string'?j.description:(j.description&&j.description.value)||'';}}catch(e){}}
       if(!txt&&d.first_sentence)txt=[].concat(d.first_sentence)[0]||'';
       txt=String(txt).replace(/\r/g,'').split(/\n-{3,}|\n\*{3,}|\(\[source\]|\[source\]/i)[0].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
       return {txt,yr:d.first_publish_year||0};}catch(e){return null;}}
@@ -4469,10 +4480,13 @@ async function describeBook(bk){
   bk.pending=true;renderBooks();
   try{
     const ol=await bkOLText(bk);if(ol&&ol.yr&&!bk.yr)bk.yr=ol.yr;
+    const first=ol&&ol.txt&&bkIsEn(ol.txt)?bkShort(ol.txt):'';
+    if(first){bk.ds=first.slice(0,420);delete bk.pending;renderBooks();}   // read now; the tidied text comes with the next look, not under your eyes
     let ds='';const ai=window.__book&&window.__book.describe;
     if(ai){const r=await Promise.race([ai({title:bk.en||bk.ti,author:bk.au,source:ol?ol.txt:''}),new Promise(f=>setTimeout(()=>f(null),20000))]);if(r&&typeof r.ds==='string')ds=r.ds.trim();}
     if(!ds&&ol&&ol.txt)ds=bkShort(ol.txt);
     if(ds)bk.ds=ds.slice(0,420);else bk.dsTried=Date.now();
+    if(first){if(!visiting)saveBooks();return;}
   }catch(e){}
   delete bk.pending;if(!visiting)saveBooks();renderBooks();
 }
@@ -4542,16 +4556,16 @@ function bookEl(bk,big){
   const lw=Math.max(...(bk.en||bk.ti).split(/[\s-]+/).map(w=>w.length));el.style.setProperty('--k',Math.max(.68,Math.min(1,((h>>>12)%5===2?7:8.5)/lw)).toFixed(2));
   if(bk.au){const au=document.createElement('span');au.className='ba';au.textContent=bk.au;cv.appendChild(au);}
   el.appendChild(cv);
-  const cu=bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+  const bu=big?bkCovUrl(bk,true):'',cu=bu&&bkCovOk.has(bu)?bu:bkCovUrl(bk,false);if(cu&&!bkCovBad.has(cu)){const im=document.createElement('img');im.className='ci';im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
     // while the real cover is on its way the book shows a quiet blank cover, never first the made-up one and then the photo
     const done=ok=>{clearTimeout(tw);el.classList.remove('ld');if(ok){bkCovOk.add(cu);el.classList.add('real');}else{bkCovBad.add(cu);im.remove();}};
     const tw=setTimeout(()=>el.classList.remove('ld'),5000);
     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=cu;el.appendChild(im);
     if(bkCovOk.has(cu)||(im.complete&&im.naturalWidth>0)){clearTimeout(tw);el.classList.add('real');}else el.classList.add('ld');}
   // the opened book shows the shelf's cover at once; the sharper big one is laid over it when it is ready
-  const bu=big?bkCovUrl(bk,true):'';if(bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
+  if(bu&&cu!==bu&&!bkCovBad.has(bu)){const hi=document.createElement('img');hi.className='ci';hi.alt='';hi.referrerPolicy='no-referrer';
     hi.onerror=()=>bkCovBad.add(bu);
-    hi.onload=()=>{const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
+    hi.onload=()=>{bkCovOk.add(bu);const lay=()=>{el.appendChild(hi);el.classList.remove('ld');el.classList.add('real');};hi.decode?hi.decode().then(lay,lay):lay();};hi.src=bu;}
   if(!big&&bk.sh==='read'&&bk.ra){const tg=document.createElement('span');tg.className='tg r'+Math.max(1,Math.min(5,Math.round(bk.ra)));tg.textContent=String(bk.ra);tg.setAttribute('aria-label',bk.ra+' stars');el.appendChild(tg);}
   el.title=(bk.en||bk.ti)+(bk.au?', '+bk.au:'');
   return el;}
@@ -4658,9 +4672,9 @@ let visBooks=undefined, visBooksFor=null;
 async function loadVisBooks(){ if(!visiting||!db) {visBooks=null;return;} if(visBooksFor===visiting.id) return; visBooksFor=visiting.id; visBooks=undefined;
   try{const sn=await db.doc('gardens/'+visiting.id+'/x/books').get(); visBooks=sn&&sn.exists?cleanBooks(sn.data()):null;}catch(e){visBooks=null;}
   bkWarmCovers(visBooks);
-  if(booksM.classList.contains('show')){renderBooks();bkCovers();} }
+  if(booksM.classList.contains('show')){renderBooks();bkCovers();bkAhead();} }
 function paintBkLock(){const lb=document.getElementById('bkLock');lb.hidden=!!visiting||!home;if(!lb.hidden)paintLock(lb,home.sb===false,'bookshelf');}
-function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers().then(()=>bkGenres());getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
+function openBooks(){ bkOpen=null; bkSugHide(); bkWarm(); if(visiting) loadVisBooks();paintBkLock();renderBooks();booksM.classList.add('show');bkCovers().then(()=>bkGenres());bkAhead();getSample().then(()=>{if(booksM.classList.contains('show'))renderBooks();});}
 
 /* ================= dashboard ================= */
 const dashM=document.getElementById('dashM');
@@ -29700,7 +29714,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798140492"></script>
+<script src="config.js?v=1798140587"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29875,7 +29889,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 20:28';
+  const BUILD = '24.12. 20:29';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30895,7 +30909,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:29';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

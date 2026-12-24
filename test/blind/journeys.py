@@ -3727,4 +3727,41 @@ def book_cover(pw, chk, device):
         c.close()
 
 
+def book_text(pw, chk, device):
+    """Sisi, 24 Dec 2026: "book descriptions also load too slowly". Open Library's text is fetched while the shelf is open and
+    shows at once; the AI (here: 4 s) tidies it up for the next look, not under your eyes."""
+    import json, urllib.parse as up
+    c = Ctx(pw, device); pg = c.pg
+    raw = "The story of a girl and the garden behind her house. It is about the summer in which she learns to wait."
+    asked = []; ready = []
+    def ol(r):
+        u = up.urlparse(r.request.url); q = up.parse_qs(u.query)
+        if u.path.startswith("/works/"): asked.append(1); j = {"description": raw}
+        elif "q" in q: j = {"docs": [{"title": q["q"][0], "author_name": ["A. Writer"]}]}
+        else: j = {"docs": [{"key": "/works/OL1W", "first_publish_year": 1999}] if ready else []}
+        r.fulfill(status=200, body=json.dumps(j), headers={"content-type": "application/json", "access-control-allow-origin": "*"})
+    try:
+        pg.route("**/openlibrary.org/**", ol)
+        c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
+        shelf = lambda: c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        # added while nothing is known about it yet: no description
+        pg.evaluate("()=>{window.__book={describe:async()=>({ds:''})}}")
+        shelf(); pg.locator("#bkT").fill("Waiting"); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(800)
+        # another day (the page is opened again): now there is a text
+        ready.append(1); pg.reload(); pg.wait_for_timeout(2500)
+        pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__aiN=0;window.__book={describe:()=>{window.__aiN++;return new Promise(f=>setTimeout(()=>f({ds:'Tidy text.'}),4000))}};window.__scene('house')}"); pg.wait_for_timeout(1500)
+        shelf(); wait_seen(pg, pg.locator("#booksM.show .slot .bk3"), 8000); pg.wait_for_timeout(700)
+        chk("the open shelf fetches the text ahead, without the AI", asked and pg.evaluate("()=>window.__aiN") == 0, str(asked))
+        c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(300)
+        ds = lambda: pg.locator("#booksM .ds").inner_text()
+        chk("the opened book shows its description at once", ds() == raw, ds())
+        pg.wait_for_timeout(4300)
+        chk("it doesn't change while you read", ds() == raw, ds())
+        c.press(pg.locator(".bkback")); c.press(pg.get_by_title("Waiting, A. Writer")); pg.wait_for_timeout(200)
+        chk("the next look has the tidied text", ds() == "Tidy text." and pg.evaluate("()=>window.__aiN") == 1, ds())
+    finally:
+        c.close()
+
+
+JOURNEYS += [("D book text", book_text, DESKTOP), ("P book text", book_text, PHONE)]
 JOURNEYS += [("D book cover", book_cover, DESKTOP), ("P book cover", book_cover, PHONE)]
