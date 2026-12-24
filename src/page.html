@@ -15,9 +15,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Sisi's Garden</title>
 <script>
-/* the iOS app from build 4 (24 Dec 2026): the garden runs to the screen's edges, only buttons and texts keep clear of the
-   Dynamic Island and the home bar (html.edge, --sat, --sab). The app sets __gardenEdge; older builds stay as they were. */
-if(window.__gardenEdge){document.documentElement.classList.add('edge');const m=document.querySelector('meta[name="viewport"]');m.setAttribute('content',m.getAttribute('content')+', viewport-fit=cover');}
+/* the iOS app (24 Dec 2026): the garden runs to the screen's edges, only buttons and texts keep clear of the
+   Dynamic Island and the home bar (html.edge, --sat, --sab). __gardenEdge: the tests' switch. */
+if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){document.documentElement.classList.add('edge');const m=document.querySelector('meta[name="viewport"]');m.setAttribute('content',m.getAttribute('content')+', viewport-fit=cover');}
 </script>
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>

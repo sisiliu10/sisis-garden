@@ -21,8 +21,9 @@
   // so the garden runs on behind it with no strip of another colour (Sisi, 10 Dec 2026: "gar kein Streifen,
   // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
   function gateCover(on) {
+    if (!on && document.documentElement.classList.contains('edge')) return;   // the iOS app always reaches under the clock and the home bar; html.edge moves the buttons in
     const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
-    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on || window.__gardenEdge ? base + ', viewport-fit=cover' : base;
+    const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
     if (m.getAttribute('content') !== want) m.setAttribute('content', want);
   }
   function gateArt() {

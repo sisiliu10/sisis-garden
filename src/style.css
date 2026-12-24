@@ -2282,7 +2282,8 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 /* ---- the iOS app to the screen's edges (Sisi, 24 Dec 2026: "oben und unten so ein Streifen"): the picture runs under the
    Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
 html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
-html.edge :is(.hud.r,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
+html.edge :is(.hud.r,.coinpop,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
 html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
 html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
 html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
+

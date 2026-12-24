@@ -183,7 +183,7 @@ login: Supabase. Email: Resend.
 - iOS app (`app/`, Capacitor 9, Sisi 17 Dec 2026, not in the store yet; `docs/APPSTORE.md`): a shell that opens the live
   site, so pushes reach it; `IOS_APP` in `bridge.js` hides Google/Apple sign-in (rule 4.8), haptics via `buzzCap`. Every
   version has Help -> "Delete account" (agents kind 'delete-me', Apple 5.1.1(v)); `privacy.html` lists the third parties.
-  Edge to edge since build 4 (Sisi, 24 Dec 2026: no strips at top and bottom): the app sets `window.__gardenEdge` -> `html.edge`; the
+  Edge to edge since build 4 (Sisi, 24 Dec 2026: no strips at top and bottom): in the app the page has `html.edge` (tests: `window.__gardenEdge`); the
   picture fills the screen, buttons/texts/cards move in by `--sat`/`--sab` (JS: `SAT`/`SAB`, `01-core.js`). Anything new fixed to
   the top or bottom goes into the `html.edge` list at the end of `style.css`. Never a coloured frame round the game.
 - Avatar (`08-garden.js`, Sisi 20 Dec 2026): a new avatar must pick "Girl" or "Boy" (`wBody`, `bodyLook`, `look.g`) before "Into the garden"; the pick sets hair and clothes that fit, all changeable after. The first sheet (Sisi, 24 Dec 2026: simpler onboarding, `#creator.crfirst`) shows only Girl/Boy, name and the way in; mirror, tabs and skin wait in the wardrobe. The first round's free radish is sown by the first plot tap (no seed card) and is ripe in 20 s.

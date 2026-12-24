@@ -8,11 +8,7 @@ struct CapacitorApp: App {
     var body: some Scene {
         WindowGroup {
             CapacitorView()
-                /* The garden fills the whole screen; the page itself keeps its buttons clear of the
-                   Dynamic Island and the home bar (html.edge in src/style.css). No clock over the picture. */
                 .ignoresSafeArea()
-                .statusBarHidden(true)
-                .persistentSystemOverlays(.hidden)
                 .onOpenURL { url in
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
