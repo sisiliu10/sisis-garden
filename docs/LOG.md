@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: der Farmweg ist eine gerade Linie
+- Sisi: "warum sieht mein weg da so off aus". Der verlegbare Weg liegt auf einem 6er-Raster, der feste Weg zwischen den Beeten lag 3 Pixel daneben. `pthDraw` zieht die Außenkanten über den Beeten jetzt mit; gespeicherte eigene Wege bleiben unverändert.
+
 ## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
 - Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
 - "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.

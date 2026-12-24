@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10185],["08-ideas.js",10462],["09-cuelume.js",10551],["09-sound.js",12603],["10-play.js",12933],["10-fish.js",13555],["10-dogsheet.js",13997],["10-shiba.js",13999],["10-coins.js",14058],["10-paths.js",14985],["10-potion.js",15111],["10-car.js",15383],["10-toys.js",15719],["10-zoo.js",15898],["10-whimsy.js",16324],["10-veg.js",16673],["10-gift.js",17792],["10-hearts.js",17854],["10-letter.js",17920],["10-travel.js",18115],["10-flora.js",18296],["10-lawn.js",18492],["10-alpaca.js",18640],["03-barn.js",18871],["10-folk.js",19085],["10-town.js",19126],["10-serve.js",19264],["10-burger.js",19550],["10-house.js",21047],["10-style.js",21369],["10-cave.js",22937],["10-arcade.js",23162],["10-crush.js",23383],["10-twofold.js",23587],["10-claw.js",23903],["10-booth.js",24088],["10-coop.js",24235],["10-egg.js",24676],["10-hive.js",24788],["11-sfx.js",24970],["12-compost-chat.js",25265],["12-safety.js",25427],["12-pinboard.js",25521],["12-records.js",25600],["12-polish.js",25644],["12-likes.js",25864],["12-levels.js",25987],["12-juice.js",26111],["12-portal.js",26331],["12-first.js",26420],["13-loop.js",26544]],"gl":3,"b":29842};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2031],["03-arcroom.js",2221],["03-treehouse.js",2625],["03-forest.js",2765],["03-cafe.js",3495],["03-cafe-art.js",4970],["03-cafe-yard.js",5471],["03-focus.js",5758],["04-quiz.js",6028],["04-games.js",6677],["04-party.js",6878],["04-hang.js",7002],["04-slf.js",7112],["04-draw.js",7213],["05-live.js",7416],["06-ui.js",7521],["07-world.js",7791],["07-worldmap.js",8171],["07-thought.js",8403],["07-thought2.js",8922],["07-voyage.js",9271],["07-group.js",9317],["08-garden.js",9492],["08-friendbook.js",10185],["08-ideas.js",10462],["09-cuelume.js",10551],["09-sound.js",12603],["10-play.js",12933],["10-fish.js",13555],["10-dogsheet.js",13997],["10-shiba.js",13999],["10-coins.js",14058],["10-paths.js",14985],["10-potion.js",15115],["10-car.js",15387],["10-toys.js",15723],["10-zoo.js",15902],["10-whimsy.js",16328],["10-veg.js",16677],["10-gift.js",17796],["10-hearts.js",17858],["10-letter.js",17924],["10-travel.js",18119],["10-flora.js",18300],["10-lawn.js",18496],["10-alpaca.js",18644],["03-barn.js",18875],["10-folk.js",19089],["10-town.js",19130],["10-serve.js",19268],["10-burger.js",19554],["10-house.js",21051],["10-style.js",21373],["10-cave.js",22941],["10-arcade.js",23166],["10-crush.js",23387],["10-twofold.js",23591],["10-claw.js",23907],["10-booth.js",24092],["10-coop.js",24239],["10-egg.js",24680],["10-hive.js",24792],["11-sfx.js",24974],["12-compost-chat.js",25269],["12-safety.js",25431],["12-pinboard.js",25525],["12-records.js",25604],["12-polish.js",25648],["12-likes.js",25868],["12-levels.js",25991],["12-juice.js",26115],["12-portal.js",26335],["12-first.js",26424],["13-loop.js",26548]],"gl":3,"b":29846};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798143934',
+      release: 'garden@1798144431',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798143934'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798144431'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17760,11 +17760,15 @@ function pthDraw(){const L=pthHere(),S0=new Set(L),has=(c,r)=>S0.has(pthKey(c,r)
     zhPave(111,601,18,98);zhPave(40,686,71,13);return;
   }
   if(L===PTH_DEFAULT&&gsty().ground==='gothic')return daCourtWalk();
-  for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,x=c*PTH_C,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r);
-    R(x,y,PTH_C,PTH_C,sand);
-    if(!d)R(x,y+PTH_C-1,PTH_C,1,lip);if(!rt)R(x+PTH_C-1,y,1,PTH_C,lip);
-    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(x+1+h%4,y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
-    {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(x+PTH_C-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(x+PTH_C-1,y+PTH_C-1,1,1,gc);}}
+  /* the farm path between the beds (farmGarden, x 111 to 129) lies half a cell right of the grid: the three cells above it
+     move their outer edges along, so it is one straight line (Sisi, 24 Dec 2026: "warum sieht mein weg da so off aus") */
+  const trunk=r=>r>=100&&r<118&&has(18,r)&&has(19,r)&&has(20,r);
+  for(const k of L){const c=Math.floor(k/1000)-100,r=k%1000,y=r*PTH_C,u=has(c,r-1),d=has(c,r+1),l=has(c-1,r),rt=has(c+1,r),
+      tr=trunk(r),x=c*PTH_C+(tr&&c===18&&!l?3:0),e=(c+1)*PTH_C+(tr&&c===20&&!rt?3:0);
+    R(x,y,e-x,PTH_C,sand);
+    if(!d)R(x,y+PTH_C-1,e-x,1,lip);if(!rt)R(e-1,y,1,PTH_C,lip);
+    const h=((c*73856093)^(r*19349663))>>>0;if(gsty().ground!=='gothic'||h%3===0)R(Math.min(x+1+h%4,e-3),y+1+(h>>>3)%4,1+(h>>>6)%2,1,(h>>>8)%3?lip:spk);
+    {const gc=(gsty().lawn||['#8fd17c'])[0];if(!u&&!l)R(x,y,1,1,gc);if(!u&&!rt)R(e-1,y,1,1,gc);if(!d&&!l)R(x,y+PTH_C-1,1,1,gc);if(!d&&!rt)R(e-1,y+PTH_C-1,1,1,gc);}}
   /* rounder bends (Sisi, 16 Dec 2026): an empty cell with path on two sides that meet at a corner gets a sand wedge there,
      so a diagonal stroke reads as a curve instead of stairs */
   if(!PTH_ROUND)return;   /* off: Sisi, 16 Dec 2026 "Will keine runden Kurven" (the steps stay) */
@@ -29837,7 +29841,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798143934"></script>
+<script src="config.js?v=1798144431"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30012,7 +30016,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 21:25';
+  const BUILD = '24.12. 21:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31032,7 +31036,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:25';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 21:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
