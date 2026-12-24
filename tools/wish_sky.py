@@ -34,6 +34,23 @@ for x in (98, 106): dot(wand, x, 20, 2, 3, '27061f')
 for x in (96, 108): dot(wand, x, 23, 2, 2, 'ff76b0')
 dot(wand, 101, 23, 1, 1, '27061f'); dot(wand, 104, 23, 1, 1, '27061f'); dot(wand, 102, 24, 2, 1, '27061f')
 
+# her big pink bow is out (Sisi, 24 Dec 2026: "doesn't fit the vibe and is too big"): the stick goes through, with a small one or none
+BOWS = {'none': None, 'lilac': ('b78fe0', 'e6d3f5', '7d52b8'), 'rose': ('f4a7b9', 'ffe0e6', 'd9748f')}
+BOW = ['.aa.......aa.', 'aAaa.....aaAa', 'aaaab...baaaa', 'aaaabbkbbaaaa', 'aaab.kKk.baaa', '.aa..bkb..aa.', '....aa.aa....', '...aa...aa...', '...a.....a...']
+def stick(kind):
+    seen[36:64, 60:100] = False; seen[28:57, 60:88] = False
+    for j in range(35, 65):
+        x = round(89 - 1.07 * (j - 35)); seen[j, x - 1:x + 6] = True
+        dot(wand, x - 1, j, 7, 1, '27061f'); dot(wand, x, j, 3, 1, 'fff5e2'); dot(wand, x + 3, j, 2, 1, 'b78fe0')
+    c = BOWS[kind]
+    if not c: return
+    on = {(77 + i, 38 + j): ch for j, r in enumerate(BOW) for i, ch in enumerate(r) if ch != '.'}
+    for x, y in on:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) not in on: dot(wand, x + dx, y + dy, 1, 1, '27061f'); seen[y + dy, x + dx] = True
+    for (x, y), ch in on.items(): dot(wand, x, y, 1, 1, c[{'a': 0, 'A': 1, 'b': 2, 'k': 0, 'K': 1}[ch]]); seen[y, x] = True
+stick(os.environ.get('BOW', 'lilac')); wand[..., 3] = seen * 255
+
 # the night: hills, firs, cottage; the sky is one calm colour
 LAND = ['201344', '363a8c', '2a3b7e', '0f3f68', '06303c', '062a38', '04202c', '0a5048', '1d6a4c', '37864f', '27061f', 'e8583a', 'c24a36', '8c2c30', 'd8a894', 'a5757a', 'c09088', 'ffe680', 'f2a02c', '7a3c30', '4a1c2c', '995040']
 night = near(o, LAND); night[seen] = SKY
