@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798149408',
+      release: 'garden@1798149839',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798149408'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798149839'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -17768,7 +17768,7 @@ const BIG_FIX={
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],on:()=>VBUSH_ON,hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
-  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-25,-6,25,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
+  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-22,-6,22,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -18512,51 +18512,51 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '.........................................kkk...........',
-  '........................................kEEk...........',
-  '.......................................kEekk...........',
-  '.......................................kek.............',
-  '........khhkk.............ts...........kek.............',
-  '.......kBBhhkk...........tst...........kek.............',
-  '.......kbBhBBk.........tstT...........kkkkk............',
-  '.......kbbBBBk........tstT............kestk............',
-  '.......kbbbBBkk.......tT.tT...........kestk............',
-  '........kbbbBkkkkkkk.....tT....kkkkkkkkkkkkkkkkk.......',
-  '........kbbbbhhhhhhhkk....tTkkkpppppppppppppppRRkk.....',
-  '........kbbbbbbbbbbbbk....kRRpppRRRwwRwwRRRRRRRRRRk....',
-  '.......kkkkkkkkbbbbbbk....kRRrrrrrwwwCwwwrrrrrrrrrkkkkk',
-  '.....kkpppppppkkkkkkkk....kRrrrrrwwwwCwwwwrrrrccccckyYk',
-  '....kpppRRRRRRRRkkkk......krrrrrrwwwyyywwwrrrrcCCCkkyYk',
-  '...kppRRrrrrrrrrRRkk......krccccrrCCyyyCCrrccrckkkkkyyk',
-  '..kRRrrrkkkkkkkrrrRRk.....krrrrrrwwwyyywwwrrrrrccckkyyk',
-  '.kRRrrkkkkkkkkkkkrrrrk....krrrrrrwwwwCwwwwrrrrckkkkkkkk',
-  '.krrrkkkkkkkkkkkkkrrrk....kkrrrrrrwwwCwwwrrrrrccccck...',
-  'krrrkkkkkkkkkkkkkkkrrrkkkkkkrrrrrrrwwrwwrrrrrrckkkkk...',
-  'krrkkkkkkkkkkkkkkkkkrrkrrrrqkrrrrrrrkkkkkkkkkrccccck...',
-  'kkkk...............kkrrkqqqqkrrrrrkkppppppppkkckkkkk...',
-  '.....................krrkqqqkrrrrkpRRkkkkkkRRkkcccck...',
-  '.....................krrkqqqkrrrkRRkkkkkkkkkkRRkkkkk...',
-  '.....................krrkeeekrrrkRkkkkkkkkkkkkRrrrrk...',
-  '......................krktttkrrkRkkkkkkkkkkkkkkRrrrk...',
-  '......................krEEEEEErkRkkkkkkkkkkkkkkkrrkk...',
-  '......................kkttttttkkrkkkkkkkkkkkkkkkrkk....',
-  '......................kkkkkkkkkkkk.............kkk.....',
-  '......................kkkEEEEEkkkk.....................',
-  '........................kteeetk........................',
-  '........................kkkkkkk........................'];
+  '....................................kkk.........',
+  '...................................kEEk.........',
+  '.....khhkk.............ts.........kEekk.........',
+  '....kBBhhk............tst.........kek...........',
+  '....kbBhBk..........tstT..........kek...........',
+  '....kbbBBk.........tstT..........kkkkk..........',
+  '.....kbbBkkkkkkk...tT.tT.........kestk..........',
+  '.....kbbbhhhhhhkk.....tT....kkkkkkkkkkkkkk......',
+  '.....kbbbbbbbbbbbk.....tTkkkppppppppppppRRkk....',
+  '......kkkkkkkbbbbk.....kRRppRRwwRwwRRRRRRRRk....',
+  '....kkppppppkkkkkk.....kRRrrrwwwCwwwrrrrrrrkkkkk',
+  '...kpppRRRRRRRkkk......kRrrrwwwwCwwwwrrrcccckyYk',
+  '..kppRRrrrrrrRRkk......krrrrwwwyyywwwrrrcCCkkyYk',
+  '.kRRrrrkkkkkkrrrRRk....krccrrCCyyyCCrrcrckkkkyyk',
+  '.kRrrkkkkkkkkkkrrrrk...krrrrwwwyyywwwrrrrcckkyyk',
+  'krrrkkkkkkkkkkkkkrrrk..krrrrwwwwCwwwwrrrkkkkkkkk',
+  'krrkkkkkkkkkkkkkkkrrk..kkrrrrwwwCwwwrrrrcccck...',
+  'kkkk.............kkrrkkkkrrrrrwwrwwrrrrrkkkkk...',
+  '..................krrkrrqkrrrrrkkkkkkkkrcccck...',
+  '..................krrkqqqkrrrkkppppppppkkkkkk...',
+  '..................krrkqqqkrrkpRRkkkkkkRRkccck...',
+  '..................krrkqqqkrrkRRkkkkkkkkkkRRkk...',
+  '..................krrkeeekrrkRkkkkkkkkkkkkRrk...',
+  '...................krktttkrkRkkkkkkkkkkkkkkrk...',
+  '...................krEEEEErkRkkkkkkkkkkkkkrk....',
+  '...................kktttttkkrkkkkkkkkkkkkkk.....',
+  '...................kkkEEEEkkkk..................',
+  '.....................kteetk.....................',
+  '.....................kkkkkk.....................',
+  '................................................',
+  '................................................',
+  '................................................'];
 const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
 /* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
-   hubs; the size stays ("bisschen zu groß" before). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   hubs; an eighth smaller since the same night ("10–15% smaller"). The art is the body, tracWheel2 puts the wheels in front of it: middle,
    radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
-const TRAC_WHEELS2=[[11.5,26.5,10,5,10],[40.5,29.5,7,3.4,8]];
+const TRAC_WHEELS2=[[10.5,22.5,9,4.75,10],[35.5,25.5,6,2.9,8]];
 function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
     if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
       return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
-    if(d<=hub+.8||d>r-.75||d>r-1.8&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
+    if(d<=hub+.8||d>r-.75||d>r-(r>7?1.8:1.3)&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
     return dy>r*.62?'T':'t';}
   return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:55,h:37,ax:27,ay:36,pipe:[42,-1],lamp:35}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:48,h:32,ax:24,ay:31,pipe:[37,-1],lamp:31}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
 function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
@@ -18572,17 +18572,17 @@ const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit 
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
   const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
-  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(27),py+35,25,3,'#10241a');else ell(px+25,py+K.h-1,25,3,'#10241a');X.globalAlpha=1;
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(24),py+30,22,3,'#10241a');else ell(px+25,py+K.h-1,25,3,'#10241a');X.globalAlpha=1;
   put(0,0,K.w,K.h);
   if(o){X.save();X.beginPath();
-    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,50);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
     const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
-    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?19:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
+    X.clip();drawAvatar(X,mx(TRAC_KIND?13:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?17:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
-const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
+const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-32&&y<TRAC.y+3;
 const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
 /* A tractor or car is much wider than your feet: nothing solid may be under any part of it (Sisi, 24 Dec 2026, "auf den
    Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
@@ -30030,7 +30030,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798149408"></script>
+<script src="config.js?v=1798149839"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30205,7 +30205,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:56';
+  const BUILD = '24.12. 23:03';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31224,7 +31224,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:56';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 23:03';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
