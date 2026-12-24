@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, keine Beduerfnis-Blase mehr ueber Reittieren
+- Sisi: "beim Lama und anderen Tieren sollte keine Moehre-Sprechblase mehr kommen". Die Blase fuer niedrige Beduerfnisse (Moehre etc.) in `alpDrawHere` ist weg, fuer alle Gartenstile (Kranich usw.). Die Schlaf-z bleiben.
+
 ## 24 Dec 2026, Burgermeister-Insel raus
 - Sisi: "Bürgermeister Insel bitte raus". `BURGER_OFF` (oben in `03-cottage.js`) nimmt die Kiosk-Insel samt Steg und Lichtern von der Weltkarte und den Ort aus `WM_PLACES`; `openBurgermeister()` tut nichts mehr, damit kein anderer Weg hinführt. Das Spiel ist ein Fenster, kein Ort, also kann kein Spielstand dort stehen. Code und lokale Punkte bleiben. Journey "burgermeister" auskommentiert.
 - Tests: `--quick` bis auf "map winter" und "cafe winter" grün; beide scheitern auf main genauso (nicht durch diese Änderung, offen).

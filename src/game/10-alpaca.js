@@ -76,7 +76,7 @@ function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
   if(nap)X.drawImage(alpRestArt.get(st.b)[1],x-24,y-22);
   alpCareFX(x,y);
   if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
-  if(visiting||alp.moving)return;const lo=alpLow(st);if(lo)alpBubble(x,y,t,lo);}
+  /* no need bubble (carrot etc.) over Mochi or any other companion (Sisi, 24 Dec 2026: "keine Möhre Sprechblase mehr") */}
 /* the same little white bubble as the game's prompts: ink outline, a tail, a 7-pixel picture */
 function alpBubble(x,y,t,k){if(k==='z'){alpZs(R,x+alp.dir*6,y-30,t,1,'#2a2430');return;}const art=needArt(k,ALP_BUB),bx=x+alp.dir*8-5,by=y-(gsty().id==='gsgoth'?35:46)+(Math.floor(t*2)%2);
   R(bx-1,by,13,10,'#2a2430');R(bx,by-1,11,12,'#2a2430');R(bx,by,11,10,'#fffdf7');R(bx+4,by+10,3,2,'#2a2430');R(bx+5,by+10,1,1,'#fffdf7');R(bx+5,by+12,1,1,'#2a2430');
