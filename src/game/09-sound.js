@@ -20,6 +20,7 @@ const Snd=(()=>{
 })();
 /* ================= lofi music (generated live, no samples) ================= */
 const MUSIC_LIFT=3;   // with the compressor about +15 dB over the old level
+const MUSIC_VOL=.35;   // the volume of all music, after the compressor: about 9 dB down, half as loud (Sisi, 24 Dec 2026: quieter everywhere)
 const Lofi=(()=>{
   let ctx=null,out=null,on=false,timer=null,step=0,nextT=0,bar=0,noiseBuf=null,vinyl=null,vg=null,lp=null;
   let S16=60/72/4;   // one sixteenth note; the focus music is slower
@@ -76,7 +77,8 @@ const Lofi=(()=>{
     // too quiet for a phone speaker, which also drops the bass; now it sits clearly under the splashes and clicks
     const mg=ctx.createGain();mg.gain.value=MUSIC_LIFT;const cp=ctx.createDynamicsCompressor();
     cp.threshold.value=-18;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.01;cp.release.value=.3;
-    out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(mg);mg.connect(cp);cp.connect(ctx.destination);
+    out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(mg);mg.connect(cp);
+    const mv=ctx.createGain();mv.gain.value=MUSIC_VOL;cp.connect(mv);mv.connect(ctx.destination);
     noiseBuf=noise();
     // vinyl hiss + crackle
     const vb=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),vd=vb.getChannelData(0);
