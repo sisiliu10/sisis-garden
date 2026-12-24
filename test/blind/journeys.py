@@ -915,6 +915,8 @@ def tractor(pw, chk, device):
             pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(500)
             for _ in range(2): c.point(*pg.evaluate("(f)=>window.__garden(f[0]-12,f[2]-20)", tree)); pg.wait_for_timeout(5000)
             m = T("me"); chk("a tap on a crown: the tractor stops in front of the tree, not on it", T("on") and m[1] >= tree[2], f"{m} {tree}")
+        ms = [pg.evaluate("([x,y])=>window.__trac.planMs(x,y)", p) for p in ([60, 560], [120, 290], [60, 250])]
+        chk("planning a way does not freeze the game (it took 3 to 10 s)", max(ms) < 800, str(ms))
         hit = pg.evaluate("()=>window.__trac.tight(70,730)"); chk("no driving over a bed", hit, str(hit))
         # nothing solid is ever under any part of it (Sisi, 24 Dec 2026: "auf den Springbrunnen fahren")
         on = {k: pg.evaluate("([x,y])=>window.__rig(x,y)", p) for k, p in dict(fountain=[92, 258], pool=[140, 372], jetty=[120, 548], slide=[180, 172], fence=[60, 955]).items()}

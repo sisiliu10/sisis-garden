@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2068],["03-arcroom.js",2258],["03-treehouse.js",2662],["03-forest.js",2802],["03-safari.js",3659],["03-cafe.js",4122],["03-cafe-art.js",5597],["03-cafe-yard.js",6098],["03-focus.js",6385],["04-quiz.js",6655],["04-games.js",7304],["04-party.js",7505],["04-hang.js",7629],["04-slf.js",7739],["04-draw.js",7840],["05-live.js",8043],["06-ui.js",8148],["07-world.js",8418],["07-worldmap.js",8798],["07-thought.js",9042],["07-thought2.js",9561],["07-voyage.js",9910],["07-group.js",9956],["08-garden.js",10131],["08-friendbook.js",10828],["08-ideas.js",11105],["09-cuelume.js",11242],["09-sound.js",13294],["10-play.js",13635],["10-fish.js",14257],["10-dogsheet.js",14699],["10-shiba.js",14701],["10-coins.js",14760],["10-paths.js",15689],["10-potion.js",15819],["10-car.js",16091],["10-toys.js",16448],["10-zoo.js",16627],["10-whimsy.js",17036],["10-veg.js",17392],["10-gift.js",18518],["10-hearts.js",18578],["10-letter.js",18644],["10-travel.js",18839],["10-flora.js",19020],["10-lawn.js",19223],["10-alpaca.js",19371],["03-barn.js",19602],["10-folk.js",19816],["10-town.js",19857],["10-serve.js",19995],["10-burger.js",20281],["10-house.js",21778],["10-style.js",22100],["10-cave.js",23668],["10-arcade.js",23910],["10-crush.js",24131],["10-twofold.js",24335],["10-claw.js",24651],["10-booth.js",24836],["10-coop.js",24983],["10-egg.js",25424],["10-hive.js",25536],["11-sfx.js",25718],["12-compost-chat.js",26013],["12-safety.js",26175],["12-pinboard.js",26265],["12-records.js",26344],["12-polish.js",26388],["12-likes.js",26565],["12-levels.js",26688],["12-juice.js",26813],["12-portal.js",27034],["12-first.js",27123],["13-loop.js",27247]],"gl":3,"b":30529};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2068],["03-arcroom.js",2258],["03-treehouse.js",2662],["03-forest.js",2802],["03-safari.js",3659],["03-cafe.js",4122],["03-cafe-art.js",5597],["03-cafe-yard.js",6098],["03-focus.js",6385],["04-quiz.js",6655],["04-games.js",7304],["04-party.js",7505],["04-hang.js",7629],["04-slf.js",7739],["04-draw.js",7840],["05-live.js",8043],["06-ui.js",8148],["07-world.js",8418],["07-worldmap.js",8798],["07-thought.js",9042],["07-thought2.js",9561],["07-voyage.js",9910],["07-group.js",9956],["08-garden.js",10131],["08-friendbook.js",10830],["08-ideas.js",11107],["09-cuelume.js",11244],["09-sound.js",13296],["10-play.js",13637],["10-fish.js",14259],["10-dogsheet.js",14701],["10-shiba.js",14703],["10-coins.js",14762],["10-paths.js",15691],["10-potion.js",15821],["10-car.js",16093],["10-toys.js",16465],["10-zoo.js",16644],["10-whimsy.js",17053],["10-veg.js",17416],["10-gift.js",18542],["10-hearts.js",18602],["10-letter.js",18668],["10-travel.js",18863],["10-flora.js",19044],["10-lawn.js",19247],["10-alpaca.js",19395],["03-barn.js",19626],["10-folk.js",19840],["10-town.js",19881],["10-serve.js",20019],["10-burger.js",20305],["10-house.js",21802],["10-style.js",22124],["10-cave.js",23692],["10-arcade.js",23934],["10-crush.js",24155],["10-twofold.js",24359],["10-claw.js",24675],["10-booth.js",24860],["10-coop.js",25007],["10-egg.js",25448],["10-hive.js",25560],["11-sfx.js",25742],["12-compost-chat.js",26037],["12-safety.js",26199],["12-pinboard.js",26289],["12-records.js",26368],["12-polish.js",26412],["12-likes.js",26589],["12-levels.js",26712],["12-juice.js",26837],["12-portal.js",27058],["12-first.js",27147],["13-loop.js",27271]],"gl":3,"b":30553};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798151452',
+      release: 'garden@1798152027',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798151452'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798152027'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -13016,7 +13016,9 @@ const keys={};
 let t0=performance.now(),petalT=0,sprayT=0;
 
 /* what stands in the way of your feet; a tractor is wider than that (rigHits, 10-car.js), and its way is planned with some room to spare */
-function blocked(x,y){return solidAt(x,y)||scene==='garden'&&!!drive&&(drive.tr?(rigMemo?rigHits(x,y,24,6,2):rigHits(x,y)):drive.plan?rigHits(x,y,24,12,5)+(drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26))?1:0):0)>0;}
+function blocked(x,y){
+  if(scene==='garden'&&drive&&rigPlan)return !rigFits(x,y,25,...(drive.tr?[7,3]:[12,5]))||drive.plan>1&&alpBodies().some(b=>alpIn(b,x,y,26));
+  return solidAt(x,y)||scene==='garden'&&!!drive&&!!drive.tr&&rigHits(x,y)>0;}
 function solidAt(x,y){
   if(scene==='house') return houseBlocked(x,y);
   if(scene==='island') return isleBlocked(x,y);
@@ -19081,15 +19083,30 @@ const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y
    Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
    feeling along the body. w to each side, u up, d down. The hedge and the picture's edges count for the middle only, or
    it would not fit through the gate. */
-let rigMemo=null;   /* while a path is planned (gGo) each spot is looked at once */
-const rigSolid=(x,y)=>{if(!rigMemo)return solidAt(x,y)||inPond(x,y,3);const k=x+','+y;let v=rigMemo.get(k);if(v===undefined){v=solidAt(x,y)||inPond(x,y,3);rigMemo.set(k,v);}return v;};
+const rigSolid=(x,y)=>solidAt(x,y)||inPond(x,y,3);
+const rigSkip=(x,y)=>y>398&&y<417||y<144||x<-OX+6||x>CW+OX-6;
+const rigOut=id=>id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id));
 function rigHits(x,y,w=22,u=4,d=1){
   let n=solidAt(x,y)?10:0;
-  for(const id of BIG_IDS){if(id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id)))continue;
+  for(const id of BIG_IDS){if(rigOut(id))continue;
     const [ax,ay]=bigAnchor(id),f=BIG_FOOT[id];if(x+w>ax+f[0]&&x-w<ax+f[2]&&y+d>ay+f[1]&&y-u<ay+f[3])n++;}
   for(let a=-w;a<=w;a+=4)for(const b of u>8?[-u,-u/2|0,0,d]:[1-u,0]){const X=x+a,Y=y+b;
-    if(Y>398&&Y<417||Y<144||X<-OX+6||X>CW+OX-6)continue;if(rigSolid(X,Y))n++;}
+    if(!rigSkip(X,Y)&&rigSolid(X,Y))n++;}
   return n;}
+/* Planning a way (gGo) asks this for thousands of spots, and feeling along the body each time froze the game for seconds. So a
+   plan keeps one map of the garden, a point every 4 x 2 pixels, each felt once when it is first needed; whether the body fits
+   is then a look at the points under it. w has 3 pixels more than the body, so nothing slips between two points. */
+let rigPlan=null;
+function rigPlanMake(){const x0=-Math.ceil(OX/4)*4-40,y0=130,nx=Math.ceil((CW+OX+40-x0)/4)+1;
+  return {x0,y0,nx,at:new Uint8Array(nx*(Math.ceil((WORLD_H+20-y0)/2)+1)),
+    boxes:BIG_IDS.filter(id=>!rigOut(id)).map(id=>{const [x,y]=bigAnchor(id),f=BIG_FOOT[id];return [x+f[0],y+f[1],x+f[2],y+f[3]];})};}
+function rigFits(x,y,w,u,d){const {x0,y0,nx,at,boxes}=rigPlan;
+  for(const b of boxes)if(x+w>b[0]&&x-w<b[2]&&y+d>b[1]&&y-u<b[3])return false;
+  const i1=Math.floor((x+w-x0)/4),j1=Math.floor((y+d-y0)/2);
+  for(let j=Math.ceil((y-u-y0)/2);j<=j1;j++)for(let i=Math.ceil((x-w-x0)/4);i<=i1;i++){const k=i+j*nx;
+    if(!at[k]){const X=x0+i*4,Y=y0+j*2;at[k]=!rigSkip(X,Y)&&rigSolid(X,Y)?2:1;}if(at[k]===2)return false;}
+  /* the hedge and the edges: the middle only */
+  return !((y>396&&y<419||y<147||y>WORLD_H-8||x<-OX+8||x>CW+OX-8)&&(solidAt(x,y)||solidAt(x-1,y)||solidAt(x+1,y)||solidAt(x,y-1)||solidAt(x,y+1)));}
 const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
@@ -19156,7 +19173,7 @@ function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagF
     if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
     R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
 window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+6,alp.y);};   // automated checks
-window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
+window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={planMs:(x,y)=>{const t=performance.now();gGo(x,y);av.target=null;return Math.round(performance.now()-t);},tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
 /* ================= shop toys: bubble blaster and campfire (Sisi, 2 Dec 2026) ================= */
 // Bubble blaster: it rests on a little crate. Tap the crate: you walk over and pick it up, and while you hold it a
 // stream of soap bubbles floats out wherever you go. Tap yourself (or space) for a big burst; tap the crate again
@@ -19759,26 +19776,33 @@ let climb=null;   // climbing the treehouse ladder: {t, up}
 // of the garden, then only the corners of the way are kept
 function gGo(tx,ty,cb){
   if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
-  rigMemo=new Map();try{   /* tractor or car: to the nearest place where all of it fits */
+  rigPlan=rigPlanMake();try{   /* tractor or car: to the nearest place where all of it fits */
     if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
-    gGo1(tx,ty,cb);}finally{rigMemo=null;}}
+    gGo1(tx,ty,cb);}finally{rigPlan=null;}}
 function gGo1(tx,ty,cb){
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
-  const ok=(x,y)=>!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
+  const rig=!!rigPlan,ok=(x,y)=>rig?!blocked(x,y)&&!isWater(x,y):!blocked(x,y)&&!blocked(x-1,y)&&!blocked(x+1,y)&&!blocked(x,y-1)&&!blocked(x,y+1)&&!isWater(x,y);
   const clear=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/2);for(let k=1;k<n;k++){const u=k/n;if(!ok(ax+(bx-ax)*u,ay+(by-ay)*u))return false;}return true;};
   const done=()=>{av.target={x:tx,y:ty,onArrive:cb};};
   if(clear(av.x,av.y,tx,ty)){done();return;}
-  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;
-  let found=false;
-  const rig=!!rigMemo,tight=(x,y)=>!rigWorse(av.x,av.y,x,y)&&!isWater(x,y);   /* tractor or car: the first steps, and if there is no roomy way all of it, may squeeze through */
-  for(const near of rig?[8,1e9]:[0]){if(found)break;prev.fill(-1);prev[si+sj*nx]=si+sj*nx;Q.length=1;
-  for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
-    for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(rig&&Math.hypot(a-si,b-sj)<near&&tight(...P(a,b))))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}}
-  if(!found){done();return;}
-  const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
+  /* A*, searched from the goal back to you (Sisi, 24 Dec 2026: "das Spiel hackt"): it heads for you instead of looking at the
+     whole garden, and a goal with no way out is noticed after a few steps. Steps cost 5 straight, 7 aslant; open[f] holds the
+     cells whose way is f long at best. */
+  const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),S0=si+sj*nx,T0=ti+tj*nx,prev=new Int32Array(nx*ny),cost=new Int32Array(nx*ny),shut=new Uint8Array(nx*ny);
+  const left=(i,j)=>{const a=Math.abs(i-si),b=Math.abs(j-sj);return a>b?5*a+2*b:5*b+2*a;};
+  const tight=rig&&blocked(av.x,av.y)?rigHits(av.x,av.y):-1;   /* tractor or car standing close to something: the first steps may squeeze out */
+  const nearMe=(a,b,x,y)=>{if(tight<0||Math.hypot(a-si,b-sj)>=8||isWater(x,y))return false;const n=rigHits(x,y);return !n||tight>0&&n<=tight;};
+  const search=free=>{prev.fill(-1);shut.fill(0);prev[T0]=T0;cost[T0]=0;const open=[];let f=left(ti,tj);open[f]=[T0];
+    for(;f<open.length;f++){const B=open[f];while(B&&B.length){const c=B.pop();if(shut[c])continue;shut[c]=1;if(c===S0)return true;const i=c%nx,j=(c-i)/nx;
+      for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;
+        const k=a+b*nx,n=cost[c]+(di&&dj?7:5);if(shut[k]||prev[k]>=0&&cost[k]<=n)continue;
+        if(prev[k]<0&&k!==S0){const [x,y]=P(a,b);if(!free(x,y)&&!nearMe(a,b,x,y)){shut[k]=1;continue;}}
+        prev[k]=c;cost[k]=n;const F=n+left(a,b);(open[F]||(open[F]=[])).push(k);}}}
+    return false;};
+  if(!(S0!==T0&&(search(ok)||rig&&search((x,y)=>rigFits(x,y,22,4,1)&&!isWater(x,y))))){done();return;}   /* no roomy way for tractor or car: a tight one */
+  const path=[];for(let k=S0,d=0;k!==T0;k=prev[k]){const n=prev[k];if(n-k!==d&&k!==S0)path.push(P(k%nx,(k-k%nx)/nx));d=n-k;}path.push([tx,ty]);   /* only where it turns */
   const pts=[];let fx=av.x,fy=av.y,i=0;
   while(i<path.length){let far=i;for(let k=path.length-1;k>i;k--)if(clear(fx,fy,path[k][0],path[k][1])){far=k;break;}pts.push(path[far]);[fx,fy]=path[far];i=far+1;}
   const step=k=>{const [x,y]=pts[k];av.target=k===pts.length-1?{x,y,onArrive:cb}:{x,y,onArrive:()=>step(k+1)};};
@@ -30524,7 +30548,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798151452"></script>
+<script src="config.js?v=1798152027"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30699,7 +30723,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 23:30';
+  const BUILD = '24.12. 23:40';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31718,7 +31742,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 23:30';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 23:40';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

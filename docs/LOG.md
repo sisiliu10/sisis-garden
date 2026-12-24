@@ -15,6 +15,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Titel (Sisi: "Sisi's Safari statt the"): gleiche zwei Zeilen, Schrift, Farbe und Schatten wie der Gartentitel, mit demselben Namen (beim Besuch der des Freundes).
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
 
+## 24 Dec 2026, nachts: das Spiel hängt beim Fahren nicht mehr (live)
+- Sisi: "Wenn ich mit Traktor durch die Gegend fahre und Objekt nähere ruckelt das manchmal und das Spiel bleibt stehen." Ursache: seit `rigHits` (selber Abend) fühlte die Wegsuche nach jedem Tipp den ganzen Traktor an tausenden Stellen ab, und sie durchsuchte dafür den ganzen Garten. Gemessen: Traktor bis 10,5 s, Sportwagen bis 19 s, zu Fuß bis 0,6 s Stillstand.
+- Jetzt: eine Karte pro Wegsuche (`rigPlanMake`, `rigFits`), jeder Punkt wird nur einmal geprüft, und die Suche (`gGo1`) läuft als A* gezielt vom Ziel zu dir. Danach: Traktor unter 0,1 s, Sportwagen unter 0,2 s, zu Fuß unter 0,1 s. Der tractor-Test prüft die Zeit.
+
 ## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
 - Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
 - Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.
