@@ -5,7 +5,7 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 24 Dec 2026, nachts: der Wald nach Sisis Bild (Entwurf, wartet auf "live")
+## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
 - Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
 - Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.
 - Annahme: die Lichtfarben sind Licht, keine neuen Kunstfarben; im Dezember bleibt dünner Schnee auf den Kronen.
