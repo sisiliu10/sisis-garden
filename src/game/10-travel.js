@@ -121,32 +121,13 @@ function scrollRelease(p){const now=performance.now(),q=p.ts;if(q.length<2)retur
   if(now-b[0]>80||b[0]-a[0]<8)return;   /* the finger rested before letting go: no glide */
   const v=clamp((b[1]-a[1])/((b[0]-a[0])/1000),-SCR_MAXV,SCR_MAXV);if(Math.abs(v)<120)return;
   scrollFling={v:-v/S,t:now,where:inCafeScroll()?'cafe':scene};}
-/* Swipe right in the garden: into the arcade hall; swipe left there: back to the garden (Sisi, 15 Dec 2026: "wenn ich nach
-   rechts swipe will ich im arcade landen"). A clear, quick sideways swipe only; holds and drags never count. */
-function sideSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||performance.now()-p.t0>1000)return;
-  if(dx>0&&scene==='garden'){swipeSlide(1);goScene('arcade');return;}
-  if(dx<0&&inArcSwipe()){swipeSlide(-1);goScene('garden');return;}
-  /* the other way (Sisi, 15 Dec 2026): finger left in the garden: into the café; finger right there: back out */
-  if(dx<0&&scene==='garden'){swipeSlide(-1);goScene('cafe');return;}
-  if(dx>0&&inCafeScroll()){swipeSlide(1);goScene('garden');}}
-/* the place you leave slides away with the finger and shows the next one under it (a copy of the last picture, moved by
-   whole CSS pixels, gone after a quarter second) */
-function swipeSlide(dir){try{
-  const out=document.getElementById('cOut'),src=out&&getComputedStyle(cvs).opacity==='0'?out:cvs,r=src.getBoundingClientRect();
-  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);
-  c.setAttribute('aria-hidden','true');c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;image-rendering:pixelated`;
-  (out||cvs).after(c);const t0=performance.now(),D=260;
-  (function step(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);c.style.transform=`translateX(${Math.round(dir*e*innerWidth)}px)`;
-    if(k<1)requestAnimationFrame(step);else c.remove();})(t0);
-}catch(e){}}
 window.__scrollFling=()=>scrollFling&&{v:Math.round(scrollFling.v*S)};
 function beginTravelTouch(e){
   alpTools.hidden=true;
   const flung=scrollStop();   /* a touch while the view glides stops it */
   if(scene==='house'&&hfDragDown(e))return;   /* press on the sofa, lamp...: drag it (10-coins.js) */
-  if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
-    travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
+  if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a tap acts on letting go too, so a swipe opens nothing */
+    travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
   if(scene!=='garden'||travelBusy()){
     gardenDown(e);return;
@@ -155,7 +136,7 @@ function beginTravelTouch(e){
   if(pth){pthDown(e);travelTouch=null;return;}   /* laying paths (10-paths.js): the finger draws or rubs out */
   // Capture a moving companion on press. The same swipe rules still scroll the garden.
   if(!flung&&alpHit(e.clientX/S-VX,e.clientY/S+camR-OY)&&!alpBehindTap(e.clientX/S-VX,e.clientY/S+camR-OY)&&!passOf&&fireSeat===null){
-    const p=travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],animal:true,t0:performance.now()};
+    const p=travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],animal:true};
     scrollTrack(p,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}
     /* holding it opens nothing any more (Sisi, 23 Dec 2026: "man kann nur auf ihm reiten", no extra card) */
@@ -164,7 +145,7 @@ function beginTravelTouch(e){
   if(!flung&&decoDragDown(e)){travelTouch=null;return;}   /* a touch that stops the glide never grabs a decoration */
   if(bigDragDown(e)){travelTouch=null;return;}
   vbDown(e);pthHoldDown(e);   /* hold a path: path mode (10-paths.js) */   /* hold a vegetable bed to lift and drag it; a swipe still scrolls (10-coins.js) */
-  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
+  travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:camY,drag:false,ts:[],noTap:flung};scrollTrack(travelTouch,e);
   {const vi=vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY);if(!flung&&vgSelOk(vi))travelTouch.vg=vi;}   /* starts on an empty plot: a sideways swipe chooses plots (10-veg.js) */
   try{cvs.setPointerCapture(e.pointerId);}catch(err){}
 }
@@ -174,10 +155,9 @@ cvs.addEventListener('pointermove',e=>{
   const dy=e.clientY-p.y,dx=e.clientX-p.x;
   /* swipe across empty plots (Sisi, 16 Dec 2026): starting on one and moving sideways marks every empty plot the finger
      passes, in any direction after that; moving up or down first still scrolls */
-  if(p.sel||p.vg!==undefined&&!p.drag&&!p.side&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
+  if(p.sel||p.vg!==undefined&&!p.drag&&Math.hypot(dx,dy)>8&&Math.abs(dx)>=Math.abs(dy)*.6){
     if(!p.sel){p.sel=true;vbDrag&&clearTimeout(vbDrag.tm);vbDrag=null;vgSel=[];vgSelAdd(p.vg);}
     vgSelAdd(vgPlotAt(e.clientX/S-VX,e.clientY/S+camR-OY));return;}
-  if(p.side||!p.drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){p.side=true;return;}   /* sideways: a swipe to another place, no scrolling */
   if(!p.drag&&Math.abs(dy)<8)return;
   if(!p.drag){p.drag=true;p.y+=Math.sign(dy)*8;p.start=scrollGetY();}   /* starts from where it is: no jump of the first 8 px */
   scrollSetY(p.start-(e.clientY-p.y)/S);
@@ -187,7 +167,6 @@ cvs.addEventListener('pointerup',e=>{
   travelTouch=null;
   if(p.sel){if(vgSel.length){const [cx,cy]=VPLOTS[vgSel[0]],bed=VBEDS[vgBedOf(vgSel[0])],front=vgSel[0]%6>=3;openVegSeeds(vgSel);if(av.y>600)gGo(cx,front?bed.y1+11:bed.y0-9,()=>{av.back=front;});}return;}
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
-  if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
   if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */

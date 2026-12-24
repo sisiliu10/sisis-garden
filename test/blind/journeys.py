@@ -3464,22 +3464,23 @@ def swipe_glide(pw, chk, device):
         chk("garden: a touch while gliding stops it", not pg.evaluate("()=>!!window.__scrollFling()"))
         pg.evaluate("()=>{window.__cv0=__cam().top}"); pg.wait_for_timeout(500)
         chk("garden: and doesn't walk there (the view stays)", pg.evaluate("()=>__cam().top===window.__cv0"))
-        # Sisi (15 Dec 2026): "wenn ich nach rechts swipe will ich im arcade landen"; a swipe left there goes back
+        # Sisi (24 Dec 2026): "if I swipe left / right I arrive at other locations, pls remove": a sideways swipe stays where you are
         def side(x0, x1):
             cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": 380}]})
             for i in range(1, 9):
                 cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + (x1 - x0) * i / 8, "y": 380}]}); pg.wait_for_timeout(18)
             cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-        side(80, 120); pg.wait_for_timeout(800)
-        chk("a short sideways nudge stays in the garden", pg.evaluate("()=>window.__sceneNow()") == "garden")
-        side(70, 320); pg.wait_for_timeout(1200)
-        chk("swipe right in the garden: into the arcade", pg.evaluate("()=>window.__sceneNow()") == "house")
-        side(320, 70); pg.wait_for_timeout(1200)
-        chk("swipe left in the arcade: back in the garden", pg.evaluate("()=>window.__sceneNow()") == "garden")
-        side(320, 70); pg.wait_for_timeout(1200)
-        chk("swipe left in the garden: into the café", pg.evaluate("()=>window.__sceneNow()") == "house" and pg.evaluate("()=>!!document.body.classList.contains('incafe')"))
-        side(70, 320); pg.wait_for_timeout(1200)
-        chk("swipe right in the café: back in the garden", pg.evaluate("()=>window.__sceneNow()") == "garden")
+        for place, room in (("garden", "()=>window.__sceneNow()==='garden'"), ("arcade", "()=>window.__sceneNow()==='house'&&!document.body.classList.contains('incafe')"),
+                            ("cafe", "()=>document.body.classList.contains('incafe')")):
+            pg.evaluate(f"()=>window.__scene('{place}')"); pg.wait_for_timeout(1200)
+            ok = []
+            for a, b in ((70, 320), (320, 70)):
+                side(a, b); pg.wait_for_timeout(700); ok.append(pg.evaluate(room))
+            pg.mouse.move(200, 380); pg.mouse.wheel(600, 0); pg.wait_for_timeout(300); pg.mouse.wheel(-600, 0); pg.wait_for_timeout(500)   # a trackpad
+            ok.append(pg.evaluate(room))
+            ok.append(pg.evaluate("()=>!document.querySelector('.modal.show')"))
+            chk(f"{place}: a swipe right, left or sideways on a trackpad stays there and opens nothing", all(ok), str(ok))
+        pg.evaluate("()=>window.__scene('garden')"); pg.wait_for_timeout(900)
         pg.evaluate("()=>window.__scene('cafe')"); pg.wait_for_timeout(1800)
         cy0 = pg.evaluate("()=>__cafeCam().cam.y"); me0 = pg.evaluate("()=>__cafeCam().px")
         swipe(pg, cdp, 200, 500, 250); pg.wait_for_timeout(1200)
