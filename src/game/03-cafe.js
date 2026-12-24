@@ -229,14 +229,14 @@ const CF_VIEW_IN={x0:0,x1:CFW,y0:-150,y1:CF_TB+70};
 const cfTall=()=>true;   /* phone and computer alike (Sisi, 14 Dec 2026: the computer like the phone) */
 let CF_VIEW=CF_VIEW_OUT;   // like the garden: sky and the café's name above, lawn round it   // below the door a strip of lawn, so the bottom buttons never cover the door or the table for two   // the walls' outer edge and the roof: on a phone the view never shows past them   // how far the view may show past the walls: a strip of lawn, no wood
 function cafeFoot(){return cafeDesk()?CF_HB:CF_TB;}   // where the house sits on a computer: as before the terrace came back
-function cafeView(top,bot){CF_VIEW=cfTall()?CF_VIEW_IN:CF_VIEW_OUT;if(innerWidth<=560)bot=Math.ceil(64/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
+function cafeView(top,bot){CF_VIEW=cfTall()?CF_VIEW_IN:CF_VIEW_OUT;if(innerWidth<=560)bot=Math.ceil((64+SAB)/S);if(cafeCover()){top=0;bot=0;}   // on a phone only one low row of buttons at the bottom
   const avail=H-top-bot,cy=top+avail*.5,V=CF_VIEW,fx=cfTall()?W>=CFW:W>=CFW-6,fy=cfTall()?avail>=CF_VIEW.y1-CF_VIEW.y0:avail>=cafeFoot()+6+(cafeDesk()?0:-CF_TOPY);   // as wide as the garden: a phone shows it whole, like the garden   // more than fits: the café sits in the middle
   // where the middle of the view can be (in room pixels): the view's edges stay inside CF_VIEW
   return {avail,top,bot,cy,fx,fy,x0:V.x0+W/2,x1:V.x1-W/2,y0:V.y0+(cy-top),y1:V.y1-(H-bot-cy)};}
 function cafeCamAim(V){return {x:av.x,y:av.y-12};}
 function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(c.y,V.y0,V.y1);return c;}
 let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
-function cafeCamTick(dt){const V=cafeView(Math.ceil(56/S),Math.ceil(112/S)),a=cafeCamAim(V);
+function cafeCamTick(dt){const V=cafeView(Math.ceil((56+SAT)/S),Math.ceil((112+SAB)/S)),a=cafeCamAim(V);
   if(!cfCam){cfBrowse=false;cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
   if(cfBrowse){cafeCamClamp(V,cfCam);return;}
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
@@ -438,8 +438,8 @@ function cafeSideWalls(L,Rt,nt){const top=-160,bot=CFH-12,T=cfTh(),P=T.wall,Tm=T
 }
 /* the café's wall going on up above the counter (phone, see CF_VIEW_IN): plaster, a picture rail, the name painted large,
    a long shelf with cups and little plants, two framed prints, pendant lamps on long cords, a beam along the top */
-function cafeUpperWall(t,nt){const top=-160,P=cfTh().wall,ink=CF_INK;
-  R(-10,top,CFW+20,top*-1+2,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
+function cafeUpperWall(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,P=cfTh().wall,ink=CF_INK;
+  R(-10,top,CFW+20,top*-1+2,P);if(SAT)R(-RX-2,top,W+4,-154-top,P);   /* plain plaster (Sisi, 16 Dec 2026: cleaner) */
   R(-10,-6,CFW+20,2,cfTh().trim);R(-10,-4,CFW+20,4,P);   /* the picture rail where the old roof was */
   R(-10,top,CFW+20,6,cfTh().trim);   /* a beam along the top */
   /* a sage wainscot under the shelf, panelled, with a cream rail on top (14 Dec 2026: the café's colours) */
@@ -461,7 +461,7 @@ function cfPrints(at){const ink=CF_INK;   /* round frames (Sisi, 15 Dec 2026, pi
       ell(cx-1,uy+9,8,1,'#f4a7b9');for(let k=0;k<3;k++)R(ux+2+k*3,uy-5+(k%2),1,3,'#d9c4a3');}   /* a cup of coffee on a pink saucer */
     else{const kx=cx-8,ky=cy-2;cfRR(kx,ky,16,9,'#f6ead2',2,true,false);R(kx,ky+4,16,2,'#f4a7b9');R(kx,ky,16,2,'#fffdf7');ell(cx,ky+9,10,1,'#a8e0da');
       [kx+3,kx+8,kx+13].forEach(px=>{disc(px,ky-1,1,'#e8506c');});}});}   /* a strawberry cake on a mint plate */
-function cafeUpperWall2(t,nt){const top=-160,ink=CF_INK;
+function cafeUpperWall2(t,nt){const top=SAT?Math.min(-160,-RY-8):-160,ink=CF_INK;
   /* (the two pendant lamps went on 15 Dec 2026: Sisi didn't like them) */
   if(nt>.05){X.globalAlpha=nt*.1;R(-10,top,CFW+20,-top,'#1e2440');X.globalAlpha=1;}
 }

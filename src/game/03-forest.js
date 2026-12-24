@@ -60,7 +60,7 @@ function exitForest(){
 }
 // the view: the forest fills the screen and follows you; where the screen is bigger than the forest, it sits in the middle
 const wdLead=()=>10+Math.round(Math.max(0,H-160)*.12);   // you sit a little below the middle: more clearing and meadow ahead, less dense wood behind (Sisi, 12 Dec 2026)
-function forestOrigin(){const top=Math.ceil(56/S),bot=Math.ceil(112/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
+function forestOrigin(){const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S);if(!wdCam)wdCam={x:av.x,y:av.y-wdLead()};
   RX=W>=WD_W?Math.floor((W-WD_W)/2):clamp(Math.round(W/2)-camRound(wdCam.x,av.x,'fx'),W-WD_W,0);   // in step with you (no shaking by a pixel)
   RY=WD_H<=H-bot?Math.floor((H-bot-WD_H)/2):clamp(Math.round(top+(H-top-bot)*.5)-camRound(wdCam.y,av.y,'fy'),H-bot-WD_H,0);}
 

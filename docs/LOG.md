@@ -8,6 +8,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, Musik überall leiser
 - Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
 
+## 24 Dec 2026, abends: iOS-App ohne Streifen (App-Build 1.0 (4))
+- Sisi (Screenshot): "Jetzt ist da oben und unten so ein Streifen was auch nicht schön aussieht". Das kam aus Build 3 (Branch `claude/ios-safe-area-1798119106`, nie auf main): das Spiel saß im sicheren Bereich, darum herum Tinte.
+- Zwei Sessions haben es gleichzeitig gelöst; zusammengeführt: die App (Build 4) ist wieder randlos (aus `claude/ios-cover-1798130353`), die Seite erkennt die App (`html.edge` in `page.html`). Das Bild läuft unter Uhr, Dynamic Island und Home-Balken weiter, Knöpfe, Texte und Karten rücken ein (`--sat`/`--sab` in CSS, `SAT`/`SAB` in `01-core.js`). Garten: mehr Himmel über dem Titel (`OY`), Café: Wand geht hoch, Serve: Markise geht hoch, Karten bleiben frei.
+- Browser: unverändert (alles 0).
+- Offen: "cafe winter" und "map winter" sind auch ohne diese Änderung rot.
+- Geprüft mit simulierten Rändern (440 x 956, 62/34 px) in allen Orten und Stilen; der native Teil ist hier nicht kompilierbar, also am iPhone ansehen.
+
+## 24 Dec 2026, Lama: Fuettern raus
+- Sisi: "Tier fuettern Funktion weg, nur darauf reiten und absteigen". `ALP_FEED_ON=false` versteckt den Futtertrog (Tippen, Zeichnen, Saeh-Sperre); Code bleibt. Journey "alpaca trough" aus. Entwurf Hand-Fuettern (Branch claude/alp-hand-draft) nicht live.
+
 ## 24 Dec 2026: Start einfacher (live)
 - Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Sisi wählte A+B+C (24 Dec 2026).
 

@@ -14,6 +14,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233c8a3a'/%3E%3Crect x='7' y='5' width='2' height='8' fill='%235a3420'/%3E%3Crect x='5' y='3' width='6' height='4' fill='%23e8506c'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Sisi's Garden</title>
+<script>
+/* the iOS app (24 Dec 2026): the garden runs to the screen's edges, only buttons and texts keep clear of the
+   Dynamic Island and the home bar (html.edge, --sat, --sab). __gardenEdge: the tests' switch. */
+if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){document.documentElement.classList.add('edge');const m=document.querySelector('meta[name="viewport"]');m.setAttribute('content',m.getAttribute('content')+', viewport-fit=cover');}
+</script>
 <!-- the pixel fonts come from this site, not from Google Fonts (Sisi, 7 Dec 2026: on her phone Google's font never arrived) -->
 <link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
