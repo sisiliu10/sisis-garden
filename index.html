@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3502],["03-cafe-art.js",4977],["03-cafe-yard.js",5478],["03-focus.js",5765],["04-quiz.js",6035],["04-games.js",6684],["04-party.js",6885],["04-hang.js",7009],["04-slf.js",7119],["04-draw.js",7220],["05-live.js",7423],["06-ui.js",7528],["07-world.js",7798],["07-worldmap.js",8178],["07-thought.js",8412],["07-thought2.js",8931],["07-voyage.js",9280],["07-group.js",9326],["08-garden.js",9501],["08-friendbook.js",10198],["08-ideas.js",10475],["09-cuelume.js",10612],["09-sound.js",12664],["10-play.js",12994],["10-fish.js",13616],["10-dogsheet.js",14058],["10-shiba.js",14060],["10-coins.js",14119],["10-paths.js",15048],["10-potion.js",15178],["10-car.js",15450],["10-toys.js",15805],["10-zoo.js",15984],["10-whimsy.js",16410],["10-veg.js",16766],["10-gift.js",17891],["10-hearts.js",17953],["10-letter.js",18019],["10-travel.js",18214],["10-flora.js",18395],["10-lawn.js",18591],["10-alpaca.js",18739],["03-barn.js",18970],["10-folk.js",19184],["10-town.js",19225],["10-serve.js",19363],["10-burger.js",19649],["10-house.js",21146],["10-style.js",21468],["10-cave.js",23036],["10-arcade.js",23261],["10-crush.js",23482],["10-twofold.js",23686],["10-claw.js",24002],["10-booth.js",24187],["10-coop.js",24334],["10-egg.js",24775],["10-hive.js",24887],["11-sfx.js",25069],["12-compost-chat.js",25364],["12-safety.js",25526],["12-pinboard.js",25616],["12-records.js",25695],["12-polish.js",25739],["12-likes.js",25916],["12-levels.js",26039],["12-juice.js",26164],["12-portal.js",26384],["12-first.js",26473],["13-loop.js",26597]],"gl":3,"b":29885};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2072],["03-arcroom.js",2262],["03-treehouse.js",2666],["03-forest.js",2806],["03-cafe.js",3536],["03-cafe-art.js",5011],["03-cafe-yard.js",5512],["03-focus.js",5799],["04-quiz.js",6069],["04-games.js",6718],["04-party.js",6919],["04-hang.js",7043],["04-slf.js",7153],["04-draw.js",7254],["05-live.js",7457],["06-ui.js",7562],["07-world.js",7832],["07-worldmap.js",8212],["07-thought.js",8446],["07-thought2.js",8965],["07-voyage.js",9314],["07-group.js",9360],["08-garden.js",9535],["08-friendbook.js",10232],["08-ideas.js",10509],["09-cuelume.js",10646],["09-sound.js",12698],["10-play.js",13028],["10-fish.js",13650],["10-dogsheet.js",14092],["10-shiba.js",14094],["10-coins.js",14153],["10-paths.js",15082],["10-potion.js",15212],["10-car.js",15484],["10-toys.js",15839],["10-zoo.js",16018],["10-whimsy.js",16444],["10-veg.js",16800],["10-gift.js",17925],["10-hearts.js",17987],["10-letter.js",18053],["10-travel.js",18248],["10-flora.js",18429],["10-lawn.js",18625],["10-alpaca.js",18773],["03-barn.js",19004],["10-folk.js",19218],["10-town.js",19259],["10-serve.js",19397],["10-burger.js",19683],["10-house.js",21180],["10-style.js",21502],["10-cave.js",23070],["10-arcade.js",23295],["10-crush.js",23516],["10-twofold.js",23720],["10-claw.js",24036],["10-booth.js",24221],["10-coop.js",24368],["10-egg.js",24809],["10-hive.js",24921],["11-sfx.js",25103],["12-compost-chat.js",25398],["12-safety.js",25560],["12-pinboard.js",25650],["12-records.js",25729],["12-polish.js",25773],["12-likes.js",25950],["12-levels.js",26073],["12-juice.js",26198],["12-portal.js",26418],["12-first.js",26507],["13-loop.js",26631]],"gl":3,"b":29919};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798146748',
+      release: 'garden@1798147205',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798146748'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147205'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4188,6 +4188,46 @@ promptEl.onclick=()=>{
   else if(scene==='group') grpAct();
   else goToDoor();
 };
+/* the bookshelf in the living room, DRAFTS (24 Dec 2026, nothing live): SHELF_V 0 as before, 1 up to the ceiling, 2 a library round
+   the desk, 3 a reading corner. From 1 on it shows your own books (one spine each, in soft colours), the one you
+   are reading stands face out; free space is filled with plain ones so it never looks empty. */
+let SHELF_V=0;window.__shelfV=v=>{SHELF_V=v;};
+const SH_FILL=['#cf7652','#4b9bd6','#f2d16b','#5f9a50','#f6ead2','#e8506c','#6f9474'];
+function shelfBooks(){const B=visiting?visBooks:books,L=B&&B.list?B.list:[],col=b=>{const h=bkHash((b.en||b.ti)+'|'+b.au);return [BK_COL[h%BK_COL.length],h];};
+  const now=L.find(b=>b.sh==='currently-reading');
+  return {now:now?col(now):null,all:L.filter(b=>b!==now&&b.sh!=='to-read').concat(L.filter(b=>b.sh==='to-read')).map(col)};}
+/* one row of spines standing on y1, from x0 to x1; takes books from q, then plain ones */
+function shelfRow(q,x0,x1,y1,h,seed){let x=x0,i=seed;while(x<x1){const b=q.shift(),c=SH_FILL[(b?b[1]>>>3:i*3+seed)%SH_FILL.length],k=b?b[1]>>>6:i*5+seed;
+    let w=3+(k%3===0?1:0);if(x1-x-w<3)w=x1-x;if(w>5)w=3;const hh=h-[0,2,1,3][k%4];
+    R(x,y1-hh,w,hh,c);R(x+w-1,y1-hh,1,hh,shade(c,-.22));if(k%2)R(x,y1-hh+2,w-1,1,shade(c,bkLum(c)>.6?-.25:.4));x+=w;i++;}}
+function shelfCover(x,y,c){R(x-1,y-1,11,14,'#5a3420');R(x,y,9,12,c);R(x,y,1,12,shade(c,-.25));const k=bkLum(c)>.62?'#2a2430':'#fffdf7';R(x+3,y+2,4,1,k);R(x+3,y+4,3,1,k);R(x+3,y+8,4,2,shade(c,bkLum(c)>.6?-.25:.4));}
+function shelfTall(q,now){const x=4,w=34,y=10;
+  R(x,y,w,56,'#5a3420');R(x+1,y+1,w-2,54,'#8a5a36');R(x-1,y,w+2,3,'#5a3420');R(x-1,y,w+2,2,'#c99b5c');R(x-1,y,w+2,1,'#dfa868');R(x+1,y+3,1,52,'#c99b5c');
+  [0,1,2,3].forEach(r=>{const y0=y+3+r*13;R(x+3,y0,w-6,11,'#5a3420');R(x+3,y0+11,w-6,1,'#dfa868');});
+  shelfRow(q,x+3,x+w-3,y+14,10,1);
+  if(now){shelfRow(q,x+3,x+12,y+27,10,4);shelfRow(q,x+w-12,x+w-3,y+27,10,2);}else shelfRow(q,x+3,x+w-3,y+27,10,4);
+  shelfRow(q,x+3,x+w-3,y+40,10,6);shelfRow(q,x+3,x+w-3,y+53,10,3);
+  if(now)shelfCover(x+13,y+15,now[0]);}
+function shelfItems(t){
+  if(!SHELF_V)return [{pc:'shelf',y:66,d:shelfOld}];
+  const B=shelfBooks(),q=B.all.slice(),l=[];
+  if(SHELF_V===2){const x0=38,x1=hereOwns('poster')?59:78,w=x1-x0;   /* the wall part ends before the poster */
+    l.push({y:1,d:()=>{const q2=B.all.slice(30);R(x0,10,w,19,'#5a3420');R(x0,11,w-1,17,'#8a5a36');R(x0,10,w,2,'#c99b5c');R(x0,10,w,1,'#dfa868');R(x0,13,w-3,13,'#5a3420');R(x0,26,w-1,1,'#dfa868');
+      const m=x0+Math.floor(w/2)-1;shelfRow(q2,x0,m,26,11,2);R(m,13,2,13,'#8a5a36');shelfRow(q2,m+2,x1-3,26,11,5);}});}
+  l.push({pc:'shelf',y:66,d:()=>shelfTall(q,B.now)});
+  if(SHELF_V===3){const c=B.now?B.now[0]:'#4b9bd6';
+    l.push({pc:'chair',y:122.2,d:()=>{R(20,110,12,6,'#5a3420');R(21,109,5,6,'#fffdf7');R(26,109,5,6,'#f6ead2');R(21,115,10,1,c);[111,113].forEach(y=>{R(22,y,3,1,'#b5aa93');R(27,y,3,1,'#b5aa93');});}});
+    l.push({pc:'chair',y:121,d:()=>{R(44,120,9,2,'#5a3420');R(48,97,1,23,'#8a5a36');R(45,90,7,2,'#f2d16b');R(44,92,9,3,'#f2d16b');R(43,95,11,2,'#ffd23f');R(45,90,7,1,'#fffdf7');}});}
+  return l;}
+/* the light and the small rug of the reading corner, on the floor */
+function shelfFloor(){if(SHELF_V!==3)return;const [dx,dy]=hbDraw('chair');ell(30+dx,121+dy,28,8,'#c99b5c');ell(30+dx,121+dy,27,7,'#f6ead2');ell(30+dx,121+dy,23,5,'#d9c4a3');ell(30+dx,121+dy,22,4,'#f6ead2');}
+function shelfOld(){
+      R(6,18,28,48,'#6b4430');R(7,19,26,46,'#8a5a36');R(9,21,22,42,'#5a3420');
+      [34,46].forEach(sy=>R(9,sy,22,2,'#8a5a36'));
+      const cols=['#cf7652','#6fa6e3','#ffd23f','#6f9f4a','#c9a6e8','#e8506c','#ffffff'];
+      [[21,13],[36,10],[48,0]].forEach(([sy,hgt],si)=>{if(!hgt)return;let x=10;let k=si*3;while(x<29){const w=2+(k%2);R(x,sy+(13-hgt)+(k%3===0?1:0),w,hgt-(k%3===0?1:0),cols[k%cols.length]);x+=w+((k%4===0)?1:0);k++;}});
+      R(9,48,22,15,'#8a5a36');R(9,55,22,1,'#6e4632');R(18,51,4,1,'#5a3420');R(18,58,4,1,'#5a3420');
+}
 function renderHouse(t){
   if(hroom===1){renderKitchen(t);return;}
   if(hroom===2){renderArcade(t);return;}
@@ -4205,7 +4245,7 @@ function renderHouse(t){
   R(0,WALL,RW,RH-WALL,'#dfa868');
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#c99b5c');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#c99b5c');
-  drawHouseShadows();drawKitchenDoor();
+  shelfFloor();drawHouseShadows();drawKitchenDoor();
   R(RW/2-12,RH,24,4,'#c99b5c');R(RW/2-12,RH+3,24,1,'#cf9670');   // the doorway: a gap in the wall, nothing sticks out
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#d9c4a3');R(0,WALL-5,RW,5,'#dab78c');R(0,WALL-5,RW,1,'#caa476');
@@ -4229,13 +4269,7 @@ function renderHouse(t){
   const myLook=me().look, blink=(t%4)<.12;
   const list=[
     ...(xmasOn()?[{pc:'plant',y:132+HDY+XT_DY,d:()=>{g.save();g.translate(HDX,HDY+XT_DY);drawXmasTree(t);g.restore();}},{pc:'desk',y:76.5,d:()=>drawCandle(93,52,t)}]:[]),
-    {pc:'shelf',y:66,d:()=>{ // bookshelf
-      R(6,18,28,48,'#6b4430');R(7,19,26,46,'#8a5a36');R(9,21,22,42,'#5a3420');
-      [34,46].forEach(sy=>R(9,sy,22,2,'#8a5a36'));
-      const cols=['#cf7652','#6fa6e3','#ffd23f','#6f9f4a','#c9a6e8','#e8506c','#ffffff'];
-      [[21,13],[36,10],[48,0]].forEach(([sy,hgt],si)=>{if(!hgt)return;let x=10;let k=si*3;while(x<29){const w=2+(k%2);R(x,sy+(13-hgt)+(k%3===0?1:0),w,hgt-(k%3===0?1:0),cols[k%cols.length]);x+=w+((k%4===0)?1:0);k++;}});
-      R(9,48,22,15,'#8a5a36');R(9,55,22,1,'#6e4632');R(18,51,4,1,'#5a3420');R(18,58,4,1,'#5a3420');
-    }},
+    ...shelfItems(t),
     {pc:'desk',y:76,d:()=>{ // desk + computer
       R(40,52,59,4,'#a06c48');R(40,52,59,1,'#cf9670');R(42,56,4,19,'#8a5a36');R(93,56,4,19,'#8a5a36');
       R(74,56,19,13,'#8a5a36');R(74,62,19,1,'#6e4632');R(81,59,5,1,'#5a3420');R(81,65,5,1,'#5a3420');
@@ -29880,7 +29914,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798146748"></script>
+<script src="config.js?v=1798147205"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30055,7 +30089,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:12';
+  const BUILD = '24.12. 22:20';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31074,7 +31108,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:12';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:20';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
