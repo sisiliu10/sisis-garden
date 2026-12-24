@@ -95,7 +95,7 @@ function update(dt,t){
      swimming; hops, jumps and flings are steered by their own curves). Tap-to-walk brakes in time to stop on its target.
      Anything that puts the avatar somewhere else (sitting down, a door, a seesaw) also stops it dead. */
   if(av.vx===undefined||Math.abs(av.x-(av.lx??av.x))>3||Math.abs(av.y-(av.ly??av.y))>3){av.vx=0;av.vy=0;}   // a jump of more than 3 px between frames: put somewhere else
-  const top=(av.swim?38:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
+  const top=(av.swim?38:drive?88:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
   const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
   let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
     if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
@@ -107,6 +107,7 @@ function update(dt,t){
   if(spd>.5){
     const mx0=av.vx/spd,my0=av.vy/spd,fx=len>0?ux:mx0,fy=len>0?uy:my0;if(Math.abs(fx)>.2)av.dir=fx>0?1:-1;
     const nx=av.x+av.vx*dt,ny=av.y+av.vy*dt;let mx=false,my=false;
+    if(drive&&isWater(nx,ny)){av.vx=av.vy=0;av.target=null;av.lx=av.x;av.ly=av.y;updateCat(dt);return updateRest(dt,t);}   /* the tractor stops at the water */
     if(scene==='garden'&&!av.swim&&isWater(nx,ny)){av.vx=av.vy=0;startJump(nx+fx*10,ny+fy*10,false);return updateRest(dt,t);}
     if(scene==='garden'&&av.swim&&!isWater(nx,ny)){av.swim=false;splash(av.x,av.y-4,6);}
     // standing inside something (it can happen when a scene changes around you): let the avatar walk out

@@ -868,6 +868,32 @@ def visitors(pw, chk, device):
         c.close()
 
 
+# --- the tractor on the farm: climb in, drive, get out; it stays where you parked it -----------------------
+def tractor(pw, chk, device):
+    c = Ctx(pw, device); pg = c.pg; T = lambda k: pg.evaluate("(k)=>window.__trac[k]()", k)
+    try:
+        pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
+        pg.evaluate("()=>window.__area('farm')"); pg.wait_for_timeout(800)
+        x, y = T("spot"); vw, vh = pg.evaluate("()=>[innerWidth,innerHeight]")
+        chk("the tractor stands on the farm, in view", 0 < x < vw and 0 < y < vh, f"{x},{y}")
+        a0 = T("at"); c.point(x, y)
+        got = wait_text_fn(pg, lambda: T("on"), 12000)
+        chk("tap the tractor: you walk over and climb in", got)
+        if not got: return
+        if c.mobile: c.point(*pg.evaluate("()=>window.__garden(70,870)")); pg.wait_for_timeout(5000)
+        else: pg.keyboard.down("ArrowUp"); pg.wait_for_timeout(700); pg.keyboard.up("ArrowUp"); pg.wait_for_timeout(300)
+        m = T("me"); chk("it drives where you want", T("on") and abs(m[0] - a0[0]) + abs(m[1] - a0[1]) > 30, str(m))
+        if c.mobile: c.point(*T("spot"))
+        else: pg.keyboard.press("Space")
+        pg.wait_for_timeout(700)
+        a1 = T("at"); chk("get out again, it stays parked there", not T("on") and abs(a1[0] - m[0]) + abs(a1[1] - m[1]) < 40, f"{m} {a1}")
+        me = T("me"); chk("you stand beside it", 5 < abs(me[0] - a1[0]) + abs(me[1] - a1[1]) < 40, str(me))
+        pg.wait_for_timeout(2500); pg.reload(); pg.wait_for_timeout(3500)
+        chk("after a reload it is still parked there", T("at") == a1, f"{a1} {T('at')}")
+    finally:
+        c.close()
+
+
 # --- treehouse, telescope, hammock, ice cream cart -------------------------------------------------------
 def whimsy(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
@@ -1834,6 +1860,8 @@ JOURNEYS = [
     ("P fishing", fishing, PHONE),
     ("D egg", egg, DESKTOP),
     ("P egg", egg, PHONE),
+    ("D tractor", tractor, DESKTOP),
+    ("P tractor", tractor, PHONE),
     ("D drive", drive, DESKTOP),
     ("P drive", drive, PHONE),
     ("D toys", toys, DESKTOP),

@@ -154,6 +154,7 @@ login: Supabase. Email: Resend.
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
   (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
   A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
+- Tractor (`10-car.js`, Sisi 24 Dec 2026, drawn after her pictures pixel for pixel; "I can ride it"; two looks, `TRAC_KIND`: 0 the red one with a cab in Garden 72 colours, 1 (live) the open one after her second picture, painted red (Sisi: "der offene aber Traktor Farbe soll rot sein"), greys from her picture with palette:off, you see the driver): everyone's farm has one right of the path (`TRAC`), free. Tap: you walk over and climb into the cab, tap where to go or keys, tap it or space to get out. It moves like walking (13-loop, `gGo` paths; stops at water) and stays parked where you get out (offset `bg.tractor`, `BIG_FIX`); a visitor's ride ends with it back on its spot. `drive.tr`, presence `cr` 33/34. Journey "tractor".
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): cabinet bottom right beside the photo booth, pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
 - No order board (Sisi, 14 Dec 2026: "komplett raus"): `10-orders.js` is gone, an old `o` field in veg rows is dropped
