@@ -1602,7 +1602,8 @@ def music(pw, chk, device):
         go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
         c.point(*room(204, 111))
-        chk("the kitchen has its own breakfast tune", tune("kitchen", 10000), str(M()))
+        pg.wait_for_timeout(2500)   # the kitchen is out (KITCHEN_OFF, Sisi 24 Dec 2026): a plain wall on the right
+        chk("no kitchen: a tap on the right edge keeps you in the living room", pg.evaluate("()=>window.__kitchen().room") == 0, str(M()))
         b = pg.locator("#bMusic"); c.press(b); pg.wait_for_timeout(800)
         chk("♪ turns the music off", not M()["on"] and not M()["wanted"], str(M()))
         c.press(b)
@@ -1948,7 +1949,7 @@ JOURNEYS = [
     ("P toys", toys, PHONE),
     ("D music", music, DESKTOP),
     ("P music", music, PHONE),
-    ("D kitchen", kitchen, DESKTOP),
+    # ("D kitchen", kitchen, DESKTOP),
     ("D twofold", twofold, DESKTOP),
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
@@ -1959,7 +1960,7 @@ JOURNEYS = [
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
-    ("P kitchen", kitchen, PHONE),
+    # ("P kitchen", kitchen, PHONE),
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
@@ -3402,8 +3403,8 @@ def house(pw, chk, device):
         chk("you start in the cottage", H()["kind"] == "", str(H()))
         c.press(c.pg.get_by_role("button", name="Add")); pg.wait_for_timeout(400)
         c.press(c.btn("Style")); pg.wait_for_timeout(400)
-        c.press(c.btn("Your house")); pg.wait_for_timeout(400)
-        chk("+ Add -> Style -> Your house opens the house card", H()["card"] == "Your house", str(H()))
+        chk("the style card has no house tile any more", seen(pg.locator("#vegL button[data-k=classic]")) and pg.locator("#vegL button[data-k=house]").count() == 0)
+        pg.evaluate("()=>window.__houseCard()"); pg.wait_for_timeout(400)
         c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(300)
         chk("the first tap only asks", "porch" not in H()["own"], str(H()))
         c.press(pg.locator("#vegL button[data-k=porch]")); pg.wait_for_timeout(400)
@@ -3763,7 +3764,7 @@ def book_cover(pw, chk, device):
         pg.route("**/openlibrary.org/**", search)
         pg.route("**/covers.openlibrary.org/**", cover)
         c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
-        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        c.point(*pg.evaluate("()=>window.__room(50,20)"))   # the books above the desk (24 Dec 2026) open the same shelf
         for ti in ("Second", "First"):
             pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
         chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))

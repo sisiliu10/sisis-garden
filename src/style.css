@@ -2214,7 +2214,6 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 .vegl.styles .gsmini{padding:2px;border:2px solid transparent;background:none;cursor:pointer;line-height:0}
 .vegl.styles .gsmini.here{border-color:#2a2430}
 .vegl.styles .gsmini canvas{display:block;width:64px!important;height:48px!important;max-width:none}
-.vegl.styles .gshouse .vgwin canvas{width:128px!important;height:96px!important;max-width:none}
 #title.academy,#title.academy .sub{color:#fff3d4;text-shadow:0 calc(2px*var(--s)) 0 #ae7640}
 /* the same corners on phone and computer (Sisi, 19 Dec 2026): the level star alone top left, then along the bottom
    the chat bubble, online, coins and the shop sticker, the map bottom right. On a computer this row used to sit top left. */

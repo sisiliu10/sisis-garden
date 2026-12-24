@@ -5,12 +5,30 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: "Your house" ist aus der Style-Karte raus
+- Sisi (Bild der Style-Karte): "Das letzte bitte weg (Your house Upgrades)". Die Karte zeigt nur noch ganze Gartenstile. Gekaufte Häuser, Bank und Tee bleiben, neue kann man im Moment nirgends kaufen; der Code (`openHouseCard`) bleibt.
+
 ## 24 Dec 2026, nachts: schönerer Zauberstab, Wünsche nur noch für Sisi
 - Sisi: "komische pinke 3 Punkte" (das war die Schleife), "Zauberstab more nicer looking", "All wishes soll nur ich als admin sehen".
 - Zauberstab: erst neu ohne Schleife, dann schickte Sisi ihr eigenes Bild ("more like this"): Wunschkarte ist jetzt dieses Bild auf unserem Pixelraster (171 x 96, ihre Farben, `tools/wish_sky.py`), mit richtiger Schleife, Hügeln, Häuschen und Blumen; Sterne, Sternenstaub, Rauch und Glühwürmchen bewegen sich.
 - Sisi zum ? oben: "sieht komisch aus": jetzt ein kleiner Zauberstab (drei Varianten gezeigt).
 - Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
 - Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
+
+## 24 Dec 2026, nachts: der Traktor ist noch einmal ein Achtel kleiner (live)
+- Sisi: "Size: I'd make it 10–15% smaller. Tractor". Neu auf 48 x 32 Spielpixel gezeichnet (vorher 55 x 37, also 13 %), Blume und Figur gleich groß, Hände weiter am Lenkrad. Tippfläche und Stellfläche sind mitgeschrumpft.
+
+## 24 Dec 2026, spätabends: die Blume auf dem Traktor ist gut zu erkennen (live)
+- Sisi: "man erkennt die Blume auf dem Traktor nicht so genau". Statt 5 jetzt 9 Pixel breit, vier runde weiße Blütenblätter mit hellbraunen Fugen, gelbe Mitte, Zierlinie mit Abstand daneben (`TRAC_ART2`).
+
+## 24 Dec 2026, nachts: Bücherwand im Häuschen
+- Sisi: "Bücherregal bisschen prominenter", aus drei Bildern "Bücherwand" gewählt. Hohes Regal bis unter die Lichterkette, dazu ein Teil über dem Schreibtisch (`shelfItems` in `03-cottage.js`); beide öffnen die Bücher.
+- Es stehen die eigenen Bücher darin, das gerade gelesene mit dem Cover nach vorn, sonst füllen neutrale. Mit Poster ist der Wandteil kürzer.
+- Annahme: wer das Regal verschiebt, behält den Teil über dem Tisch an der Wand.
+
+## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
+- Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
+- Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
 
 ## 24 Dec 2026, nachts: das Tier-Album ist weg
 - Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.

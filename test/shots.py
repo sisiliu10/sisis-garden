@@ -43,6 +43,7 @@ PLACES = [  # name, steps (JS in the game's scope), seconds to let it settle
     ('shoes', ["openCreator(true)", "Object.assign(me().look,{skin:'#f7d3b5',hair:'long',hairColor:'#1d1a22',top:'#f4a7b9',shirt:'heart',bottom:'shorts',bottomColor:'#7a90c2',feet:'duck',coat:'none',hat:'prop',acc:'none'});wTab='clothes';wSub='shoes';buildCreator()"], 1.0),
 ]
 EXTRA = [  # not in the default set: name them to shoot them (python3 test/shots.py <out> forest-top,forest-east)
+    ('style-card', ["goHome()", "openStyleCard()"], 1.0),   # + Add -> Style
     ('help', ["goHome()", "document.getElementById('bHelp').click()"], 1.0),   # the ? card
     ('help-cast', ["goHome()", "document.getElementById('bHelp').click()", "document.getElementById('ideaIn').value='a cat that naps on the bench';window.__aiReply=()=>({ok:true});document.getElementById('ideaF').requestSubmit()"], 0.5),
     ('forest-berry', ["window.__townAt(10.2)", "__forestBerries(5)", "(()=>{const p=townIn('forest').find(s=>s.R.k==='pia');__caveVisit(p.x+14,p.y+2);})()", "setTimeout(()=>townBerryGive(townIn('forest').find(s=>s.R.k==='pia')),3200)"], 3.38),   # a handful of berries for Pia (22 Dec 2026)

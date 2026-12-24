@@ -590,10 +590,7 @@ function openStyleCard(){if(visiting)return;const w=wallet(),box=vgM.querySelect
       if(gsArm!==s.id){gsArm=s.id;try{Sfx.click();}catch(e){}openStyleCard();return;}
       gsBuy(s.id);};
     box.appendChild(b);});
-  /* your house sits under the style (Sisi, 18 Dec 2026: "Style sollte über Haus stehen, von der Logik"): its card opens from here */
-  {const b=document.createElement('button');b.type='button';b.className='vegs gshouse';b.dataset.k='house';b.setAttribute('aria-label','Your house');
-    const win=document.createElement('span');win.className='vgwin';win.append(gsPartCanvas(gsty(),'h'));
-    b.append(win,pgEl('b','vgnm','Your house'),pgEl('span','vgmeta','Upgrades'));b.onclick=()=>{gsArm=null;hsArm=null;openHouseCard();};box.appendChild(b);}
+  /* no "Your house" tile under the styles any more (Sisi, 24 Dec 2026: "Das letzte bitte weg"); openHouseCard() stays, nothing opens it */
   /* no Mix rows any more (Sisi, 24 Dec 2026: "mix sky ground etc should be removed"): only whole styles */
   vgM.querySelector('#vegN').textContent='';vgM.classList.add('show');}
 function gsBuy(id){const s=GSTYLES.find(q=>q.id===id),w=wallet();if(!s||!id||visiting||owns(id)||w.n<s.p)return false;
