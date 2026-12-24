@@ -192,46 +192,47 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '........................................kk...........',
-  '.......................................kwwk..........',
-  '......................................kvwk...........',
-  '......................................kvk............',
+  '.......................................kkk...........',
+  '......................................kwwk...........',
   '......................................kwk............',
   '......................................kwk............',
-  '.....................................kwwk............',
-  '...........kkkk......................kwwk............',
-  '..........keeeek..........kkk........kwwk............',
-  '.........kttettk.........ktts........kwwk............',
-  '.........kttettk......ttkuuktk.......kwwk............',
-  '.........kttettk.kkkkkskkuukrpkk.....kwwk............',
-  '.........kkttetkkkpppkkkkkkppqqpkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkkrrrrrrrrkrrppqpppppppppppppppwwk....',
-  '...kopppppppppppkkkkkkTrkprrrrqrrrrrrpppppprpwwwwk...',
-  '..krrrrrrrrroyrpkkeeeekkkrrrrrqrrrrrrrrrrrrrvvvwuwk..',
-  '..krqqqqqqqqqorrkksssskkrrrrrrqrrrrrrrrrrrrwuekkkwk..',
-  '..krqkkkkkkkkrrkkktssskkwwwwwwqwwwwwwwwwwwwwukkktwk..',
-  '..kkkktttttttkkkkktsssvvkwwwwwqwwwwwuuuwwwwwukkkkwk..',
-  '...kkttetttettkk.kuuuukkkpprrrqrrrrrrrrrrrrwukektwkk.',
-  '..ktttttttttttttkkuuuuuuukkrrrqrrrrrrrrrrrrwukkkkwkyk',
-  '.kktetttttttttetkkkuuuuuwuutqqqqqqrrrkkkkrrwukkkkwkyk',
-  '.ktttttvvvvvtttttkkuuuuwvvvvuvvuuuqrrkoykrrwuekkewkyk',
-  'ktttttvwwuwwvtttttkkvvvvvvvvuvvvvvvvvkoykrrwukkuvwk..',
-  'ktettvwwwwwwwvtteTkkvvvvvvvvuvvvvuuuukkkkrrwvvvwwwkk.',
-  'kttttvwwpppwwvttTTkkvvvvvvvvuvvvvvvvvvpppppwwvvwvwkek',
-  'kttttvuwpppwuvtTTTkkvvvvvvvvvuuuuuukkkkkkuuuwvvwtktk.',
-  'kttttvwwpppwwvTTTTkkvvvvvvvvvvvvvkkttttttkkvuvvkkttek',
-  'ktettvwwwwwwwvTTeTkkssssskkk....kkttttttttekuqrrtttek',
-  'ktttttvwwuwwvTTTTTkkkkkkkk......kttttrrttttkurrrtttek',
-  '.ktttttvvvvvTTTTTk..............ktttrrrrttekttttttttk',
-  '.kktetttttTTTTeTkk..............kttrrqqrrtTktttttttk.',
-  '..kttttttTTTTTTTk...............kttrrqqrrTTkttttk....',
-  '...kktteTTTeTTkk................ktttrrrrTTekkkkk.....',
-  '....kktTTTTTTkk.................kttttrrTTTTk.........',
-  '......kkkkkkk....................kttttTTTTk..........',
-  '.................................kkttTTTTkk..........',
+  '......................................kwk............',
+  '.........................kk...........kwk............',
+  '.........................kk..........kwvk............',
+  '...........kkkk.........kk...........kwvk............',
+  '..........kttttk........kk...........kwvk............',
+  '.........kettttk.......kkkk..........kwvk............',
+  '.........kettttk.......kk.kk.........kwvk............',
+  '.........kettttk..........kk.........kwvk............',
+  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
+  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
+  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
+  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
+  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
+  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
+  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
+  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
+  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
+  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
+  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
+  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
+  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
+  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
+  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
+  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
+  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
+  '....kkttTTTTTkk.................kttttrrtTTTk.........',
+  '......kkkkkkk....................ktttttTTTk..........',
+  '.................................kktttTTTkk..........',
   '...................................kkkkkk............'];
 const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size */
+/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
+   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
 const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
@@ -244,11 +245,7 @@ TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-9,dy=y-26,r=Math.hypot(dx,dy);if(r>8.6)return p;
-  if(r<4.5)return Math.abs(dx)===2&&Math.abs(dy)===2?'u':p==='u'?'w':p;   /* the hub's four holes */
-  if(!'tTe'.includes(p))return p;
-  for(let k=0;k<12;k++){const a=k/12*2*Math.PI;if(Math.round(7.6*Math.cos(a))===dx&&Math.round(7.6*Math.sin(a))===dy)return 'e';}
-  return p==='e'?(dx+dy>5?'T':'t'):p;});
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
@@ -258,8 +255,8 @@ function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,p
   if(o){X.save();X.beginPath();
     if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
-    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15),py+(TRAC_KIND?19:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(TRAC_KIND)put(22,8,9,5);   /* the steering wheel in front of you */
+    const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
+    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?19:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
