@@ -9,6 +9,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi (Bild): "garden grills should look like this". Erste Fassung (schräg, 31 x 36, alle Teile aus dem Bild): "ne sieht mir zu komplex aus". Jetzt schlicht und von vorn: zwei Holzpfosten, Querstange, schwarze Wanne mit Glut (`GRILL_ART` in `10-fish.js`, 23 x 21, Garden 72).
 - Die Glut glimmt immer, nachts leuchtet sie, im Dezember Schnee auf den Pfosten. `GRILL.x` 92 (2 Pixel weiter links), Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.
 
+## 24 Dec 2026, abends: seitliches Wischen wechselt den Ort nicht mehr (live)
+- Sisi: "if I swipe left / right - I arrive at other locations in the map. pls remove". Garten, Café und Arcade: ein Wisch zur Seite tut nichts mehr (`sideSwipe`, `swipeSlide` gelöscht); ein schräger Wisch scrollt jetzt hoch und runter mit. Zu anderen Orten geht es über die Karte und die Türen. Mehrere leere Beete mit einem Wisch markieren bleibt. Journey "swipe glide" prüft es.
+
 ## 24 Dec 2026, keine Beduerfnis-Blase mehr ueber Reittieren
 - Sisi: "beim Lama und anderen Tieren sollte keine Moehre-Sprechblase mehr kommen". Die Blase fuer niedrige Beduerfnisse (Moehre etc.) in `alpDrawHere` ist weg, fuer alle Gartenstile (Kranich usw.). Die Schlaf-z bleiben.
 
