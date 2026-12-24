@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, Musik überall leiser
+- Sisi: "bitte mach Musik leiser überall". Ein Regler für alle Musik (`MUSIC_VOL` .35 in `09-sound.js`, hinter dem Kompressor): 9 dB leiser, etwa halb so laut, an jedem Ort gleich viel. `MUSIC_LIFT` senken hätte den Garten kaum und stille Orte stark leiser gemacht (gemessen). Geräusche, Naturklänge und Idas Stimme unverändert; Minispiele haben keine eigene Musik.
+
 ## 24 Dec 2026, abends: iOS-App ohne Streifen (App-Build 1.0 (4))
 - Sisi (Screenshot): "Jetzt ist da oben und unten so ein Streifen was auch nicht schön aussieht". Das kam aus Build 3 (Branch `claude/ios-safe-area-1798119106`, nie auf main): das Spiel saß im sicheren Bereich, darum herum Tinte.
 - Zwei Sessions haben es gleichzeitig gelöst; zusammengeführt: die App (Build 4) ist wieder randlos (aus `claude/ios-cover-1798130353`), die Seite erkennt die App (`html.edge` in `page.html`). Das Bild läuft unter Uhr, Dynamic Island und Home-Balken weiter, Knöpfe, Texte und Karten rücken ein (`--sat`/`--sab` in CSS, `SAT`/`SAB` in `01-core.js`). Garten: mehr Himmel über dem Titel (`OY`), Café: Wand geht hoch, Serve: Markise geht hoch, Karten bleiben frei.
