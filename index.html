@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2008],["03-arcroom.js",2198],["03-treehouse.js",2602],["03-forest.js",2742],["03-cafe.js",3472],["03-cafe-art.js",4944],["03-cafe-yard.js",5445],["03-focus.js",5732],["04-quiz.js",6002],["04-games.js",6651],["04-party.js",6852],["04-hang.js",6976],["04-slf.js",7086],["04-draw.js",7187],["05-live.js",7390],["06-ui.js",7495],["07-world.js",7764],["07-worldmap.js",8144],["07-thought.js",8375],["07-thought2.js",8894],["07-voyage.js",9243],["07-group.js",9289],["08-garden.js",9464],["08-friendbook.js",10153],["08-ideas.js",10430],["09-cuelume.js",10519],["09-sound.js",12571],["10-play.js",12901],["10-fish.js",13519],["10-dogsheet.js",13937],["10-shiba.js",13939],["10-coins.js",13998],["10-paths.js",14918],["10-potion.js",15044],["10-car.js",15316],["10-toys.js",15456],["10-zoo.js",15635],["10-whimsy.js",16061],["10-veg.js",16410],["10-gift.js",17511],["10-hearts.js",17573],["10-letter.js",17639],["10-travel.js",17834],["10-flora.js",17991],["10-lawn.js",18145],["10-alpaca.js",18293],["03-barn.js",18524],["10-folk.js",18738],["10-town.js",18779],["10-serve.js",18917],["10-burger.js",19203],["10-house.js",20699],["10-style.js",21021],["10-cave.js",22600],["10-arcade.js",22825],["10-crush.js",23046],["10-twofold.js",23250],["10-claw.js",23566],["10-booth.js",23751],["10-coop.js",23898],["10-egg.js",24339],["10-hive.js",24451],["11-sfx.js",24633],["12-compost-chat.js",24922],["12-safety.js",25084],["12-pinboard.js",25178],["12-records.js",25257],["12-polish.js",25301],["12-likes.js",25522],["12-levels.js",25645],["12-juice.js",25769],["12-portal.js",25972],["12-first.js",26061],["13-loop.js",26185]],"gl":3,"b":29482};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2008],["03-arcroom.js",2198],["03-treehouse.js",2602],["03-forest.js",2742],["03-cafe.js",3472],["03-cafe-art.js",4947],["03-cafe-yard.js",5448],["03-focus.js",5735],["04-quiz.js",6005],["04-games.js",6654],["04-party.js",6855],["04-hang.js",6979],["04-slf.js",7089],["04-draw.js",7190],["05-live.js",7393],["06-ui.js",7498],["07-world.js",7767],["07-worldmap.js",8147],["07-thought.js",8378],["07-thought2.js",8897],["07-voyage.js",9246],["07-group.js",9292],["08-garden.js",9467],["08-friendbook.js",10156],["08-ideas.js",10433],["09-cuelume.js",10522],["09-sound.js",12574],["10-play.js",12904],["10-fish.js",13522],["10-dogsheet.js",13940],["10-shiba.js",13942],["10-coins.js",14001],["10-paths.js",14921],["10-potion.js",15047],["10-car.js",15319],["10-toys.js",15459],["10-zoo.js",15638],["10-whimsy.js",16064],["10-veg.js",16413],["10-gift.js",17514],["10-hearts.js",17576],["10-letter.js",17642],["10-travel.js",17837],["10-flora.js",18038],["10-lawn.js",18192],["10-alpaca.js",18340],["03-barn.js",18571],["10-folk.js",18785],["10-town.js",18826],["10-serve.js",18964],["10-burger.js",19250],["10-house.js",20746],["10-style.js",21068],["10-cave.js",22647],["10-arcade.js",22872],["10-crush.js",23093],["10-twofold.js",23297],["10-claw.js",23613],["10-booth.js",23798],["10-coop.js",23945],["10-egg.js",24386],["10-hive.js",24498],["11-sfx.js",24680],["12-compost-chat.js",24969],["12-safety.js",25131],["12-pinboard.js",25225],["12-records.js",25304],["12-polish.js",25348],["12-likes.js",25569],["12-levels.js",25692],["12-juice.js",25816],["12-portal.js",26019],["12-first.js",26108],["13-loop.js",26232]],"gl":3,"b":29524};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798132405',
+      release: 'garden@1798132600',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798132405'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798132600'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -6407,7 +6407,7 @@ function cafeUpdate(dt,t){
 // friendly"): the view keeps you in the middle and glides after you; it moves in step with you (cfCamDraw), so you never
 // shake by a pixel against the room while walking. It stops at the edge of the café's little garden (CF_VIEW).
 // null: it starts right on you (arriving, tests putting you somewhere).
-let cfCam=null,cfCamHome=false,cfMeTap=null,cfBrowse=false;   /* cfBrowse: you swiped the view (10-travel.js), it stays until you tap */
+let cfCam=null,cfCamHome=false,cfMeTap=null,cfBrowse=false,cfAvY=0;   /* cfBrowse: you swiped the view (10-travel.js) */
 // what you can tap, without boxes (Sisi, 9 Dec 2026): a tiny pixel sparkle on the thing you tapped, and a smaller twinkle
 // once when you walk up to something you can use (a seat, the menu, the cake case). Whole game pixels, gone in half a second.
 let cfSparks=[],cfNearWas=null;
@@ -6437,6 +6437,9 @@ function cafeCamClamp(V,c){if(!V.fx)c.x=clamp(c.x,V.x0,V.x1);if(!V.fy)c.y=clamp(
 let cfCamTop=false;const CF_TOPY=-118;   // entering: the room's y at the top of the view (below the buttons), so the name and a strip of sky show
 function cafeCamTick(dt){const V=cafeView(Math.ceil((56+SAT)/S),Math.ceil((112+SAB)/S)),a=cafeCamAim(V);
   if(!cfCam){cfBrowse=false;cfCam=cafeCamClamp(V,{x:a.x,y:cfCamTop&&!V.fy?CF_TOPY+(V.cy-V.top):a.y});cfCamTop=false;cfCamHome=false;return;}   // starts on you, or at the top with the sky and the name (entering)
+  if(cfBrowse&&camTap&&!travelTouch){   /* after a tap the view stays where you look until you are back in the middle or walk out of the picture, like in the garden (gardenCam) */
+    const off=a.y-cfCam.y,dy=a.y-cfAvY;if(Math.abs(off)<=V.avail*.35||dy*off>0)cfBrowse=false;}
+  cfAvY=a.y;
   if(cfBrowse){cafeCamClamp(V,cfCam);return;}
   // still, like the garden (Sisi, 8 Dec 2026): the view only slides once you walk into the outer fifth of the screen
   let gx=cfCam.x,gy=cfCam.y;const zx=W*.4,zy=V.avail*.35;
@@ -20608,13 +20611,56 @@ function travelTo(key){
 }
 /* No tab bar (Sisi, 14 Dec 2026: "do what u think is good looking and improves user flow"): you swipe to look around and walk; the map goes to the other places. */
 function travelTick(){
-  scrollFlingTick();
+  scrollFlingTick();comeAlongTick();
   if(scene!=='garden'){browseY=null;if(!inCafeScroll()&&!inArcSwipe())travelTouch=null;return;}
   const area=outdoorArea(av.y);
   if(!visiting&&area!==lastOutdoor){
     lastOutdoor=area;try{localStorage.setItem(travelKey(),area);}catch(e){}
   }
 }
+/* The garden's view, up and down. A calm camera with a dead zone: it only moves when you walk out of the middle of the
+   screen, so the garden's name stays in view at the top (resting at the very top it waits until you are in the lowest
+   fifth). It starts and stops softly (a critically damped spring, CAM_T = how far it trails, in seconds).
+   After a swipe the view stays where you look (`browseY`), also when you tap (Sisi, 24 Dec 2026: "dann bewegt sich meine
+   Ansicht, wenn ich meinen Charakter bewegen will"): it follows you again once you are back in the middle or walk out of
+   the picture. */
+const CAM_T=.24;
+let camV=0,camAvY=0,camTap=false;   /* camTap: a tap came after the swipe */
+function gardenCam(dt){
+  const sy=av.y+OY-camY,zt=H*.3,zb=H*(camY<1?.8:.62),dy=av.y-camAvY;camAvY=av.y;
+  if(browseY!==null&&camTap&&!travelTouch&&(sy>=zt&&sy<=zb||dy<0&&sy<zt||dy>0&&sy>zb))browseY=null;
+  if(browseY!==null){camV=0;return;}
+  const max=Math.max(0,TH-H),goal=clamp(sy<zt?av.y+OY-zt:sy>zb?av.y+OY-zb:camY,0,max);
+  const w=2/CAM_T,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=camY-goal,k=(camV+w*d)*dt;
+  camV=(camV-w*k)*e;camY=goal+(d+k)*e;
+  if(camY<0||camY>max){camY=clamp(camY,0,max);camV=0;}
+}
+/* You come along (Sisi, 24 Dec 2026: "es nervt, dass ich meine Figur nicht sehe, wenn ich oben bin"): when the swiped view
+   comes to rest without you in it, you run in from the edge nearest to you. A tap before that puts you at that edge, so
+   you never walk the whole garden first. */
+let comeAt=0;
+function travelBusy(){return !!(moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null);}
+function comeBusy(){return !!(travelBusy()||av.hop||av.water>0||knock||climb||hamOn||passOf||fireSeat!==null||pth||vgPull||bigDrag||decoDrag||vbDrag||document.querySelector('.modal.show'));}
+function outOfView(){const sy=av.y+OY-camY;return sy<H*.1||sy>H*.94;}
+/* a free straight way in: [x, y at the edge, y in the view], the column nearest to you; null where water or a fence is in the way */
+function comeWay(){
+  const top=camY-OY,up=av.y>top+H/2,y0=up?Math.min(av.y,top+H+28,WORLD_H-8):Math.max(av.y,top-2);
+  const free=(x,y)=>!blocked(x-1,y)&&!blocked(x+1,y)&&!isWater(x,y);
+  for(const f of up?[.6,.7,.8]:[.34,.26,.2]){const y1=top+H*f;
+    for(let i=0;i<=CW/2;i++){const x=clamp(av.x,12,CW-12)+(i%2?1:-1)*Math.ceil(i/2)*4;if(x<12||x>CW-12)continue;
+      let ok=true;for(let y=y0;ok&&(up?y>y1:y<y1);y+=up?-3:3)ok=free(x,y);
+      if(ok&&free(x,y1))return [x,y0,y1];}}
+  return null;}
+function comePut(w){if(Math.abs(av.y-w[1])>1){av.x=w[0];av.y=w[1];av.target=null;}}
+function tapInView(){camTap=true;
+  if(browseY===null||!outOfView()||comeBusy())return;
+  const w=comeWay();if(w)comePut(w);else browseY=null;}   /* no way in: the view goes to you */
+function comeAlongTick(){
+  if(scene!=='garden'||browseY===null||travelTouch||scrollFling||!outOfView()||av.target||comeBusy()){comeAt=0;return;}
+  const now=performance.now();if(!comeAt)comeAt=now+200;if(now<comeAt)return;
+  comeAt=now+1500;   /* nowhere to come in: look again later */
+  const w=comeWay();if(!w)return;
+  comePut(w);gGo(w[0],w[2]);av.run=true;}
 /* Swiping up and down, garden and café (Sisi, 15 Dec 2026: "das hoch und runter wischen sollte smoother sein"): the view
    follows the finger from where it is (no jump once the swipe starts), and when you let go it keeps the swipe's speed and
    glides out softly, like a phone list. A touch while it glides only stops it (no walking there). */
@@ -20625,9 +20671,9 @@ function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof i
 function scrollGetY(){return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
-    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
+    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
   if(scene!=='garden')return false;
-  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;return c===y;}
+  const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
 function scrollFlingTick(){const f=scrollFling;if(!f)return;
   if(f.where!==(inCafeScroll()?'cafe':scene)){scrollFling=null;return;}
@@ -20666,7 +20712,7 @@ function beginTravelTouch(e){
   if((inCafeScroll()||inArcSwipe())&&e.isPrimary){   /* the café: a swipe scrolls, a tap walks (on letting go); the arcade: a swipe left goes back out */
     travelTouch={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollGetY(),drag:false,ts:[],noTap:flung,t0:performance.now()};scrollTrack(travelTouch,e);
     try{cvs.setPointerCapture(e.pointerId);}catch(err){}return;}
-  if(scene!=='garden'||moving||arr||drive||fish||slide||riding||av.jump||av.swim||gun||voy||tapBusy()||tramp||mySeat!==null||wsSeat!==null){
+  if(scene!=='garden'||travelBusy()){
     gardenDown(e);return;
   }
   if(!e.isPrimary){travelTouch=null;return;}
@@ -20707,13 +20753,14 @@ cvs.addEventListener('pointerup',e=>{
   if(p.drag){scrollTrack(p,e);scrollRelease(p);return;}
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
-  if(p.animal){if(scene==='garden'&&alpIdle()){browseY=null;alpTap();}return;}
-  if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
+  if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
+  if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
+  if(scene==='garden')tapInView();
   gardenDown(e);
-  if(!document.querySelector('.modal.show'))browseY=null;
 });
 for(const evt of ['pointercancel','lostpointercapture'])cvs.addEventListener(evt,()=>{if(travelTouch&&travelTouch.sel&&!vgM.classList.contains('show'))vgSel=[];travelTouch=null;});
-window.addEventListener('keydown',e=>{if(/^(Arrow|[wasd]$)/i.test(e.key))browseY=null;});
+window.addEventListener('keydown',e=>{if(browseY!==null&&scene==='garden'&&/^(Arrow|[wasd]$)/i.test(e.key)&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))tapInView();});
+window.__comeWay=(y,cam)=>{const k=[av.y,camY];av.y=y;camY=clamp(cam,0,Math.max(0,TH-H));const w=comeWay();[av.y,camY]=k;return w;};   /* tests: the way in from y when the view is at cam */
 window.__area=k=>focusArea(k);
 window.__cam=()=>({camY,H,OY,S,top:Math.round(camY-OY),bottom:Math.round(camY-OY+H)});   /* the tests: look at farm, meadow or garden (the cottage) */
 /* ================= plants you sow (Sisi, 11 Dec 2026) =================
@@ -29049,12 +29096,7 @@ function updateRest(dt,t){
   let best=null,bd=1e9;
   for(const p of projects()){const [px,py]=posOf(p),s=scaleOf(p),d=Math.hypot(av.x-px,(av.y-py)*1.1),lim=(p.kind==='tree'?24:21)+(s-1)*8;if(d<lim&&d<bd){bd=d;best=p;}}
   for(const b of skills()){const [bx,by]=posOf(b),qx=clamp(av.x,bx-BED_W/2,bx+BED_W/2),qy=clamp(av.y,by-BED_H/2,by+BED_H/2),d=Math.hypot(av.x-qx,av.y-qy)*2;if(d<20&&d<bd){bd=d;best=b;}}
-  // a calm camera with a dead zone, as in most games: it only moves when you walk out of the middle of the screen,
-  // so it does not drift with every step and the garden's name stays in view at the top
-  // while the view rests at the very top it waits until you are in the lowest fifth: the garden's name stays in view
-  const sy=av.y+OY-camY,zt=H*.3,zb=H*(scene==='garden'&&camY<1?.8:.62);let camT=camY;if(sy<zt)camT=av.y+OY-zt;else if(sy>zb)camT=av.y+OY-zb;
-  camT=clamp(camT,0,Math.max(0,TH-H));
-  if(browseY===null)camY+=(camT-camY)*Math.min(1,dt*5);
+  gardenCam(dt);   // up and down (10-travel.js)
   {const cxT=compactFarm()?Math.max(0,(CW-W)/2):W<CW?clamp(av.x-W/2,0,CW-W):0;camXf+=(cxT-camXf)*Math.min(1,dt*5);}   // zoomed in: the view follows you sideways
   active=moving?null:best;
   if(active!==lastActive){
@@ -29477,7 +29519,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798132405"></script>
+<script src="config.js?v=1798132600"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29652,7 +29694,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 18:13';
+  const BUILD = '24.12. 18:16';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30672,7 +30714,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 18:13';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 18:16';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
