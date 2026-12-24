@@ -10,6 +10,10 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Es stehen die eigenen Bücher darin, das gerade gelesene mit dem Cover nach vorn, sonst füllen neutrale. Mit Poster ist der Wandteil kürzer.
 - Annahme: wer das Regal verschiebt, behält den Teil über dem Tisch an der Wand.
 
+## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
+- Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
+- Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
+
 ## 24 Dec 2026, nachts: das Tier-Album ist weg
 - Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
 - Tiere kommen weiter vorbei, ihre Besuche werden weiter gezählt (nichts gelöscht), nur nicht mehr gezeigt.

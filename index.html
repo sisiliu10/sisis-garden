@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2060],["03-arcroom.js",2250],["03-treehouse.js",2654],["03-forest.js",2794],["03-cafe.js",3524],["03-cafe-art.js",4999],["03-cafe-yard.js",5500],["03-focus.js",5787],["04-quiz.js",6057],["04-games.js",6706],["04-party.js",6907],["04-hang.js",7031],["04-slf.js",7141],["04-draw.js",7242],["05-live.js",7445],["06-ui.js",7550],["07-world.js",7820],["07-worldmap.js",8200],["07-thought.js",8434],["07-thought2.js",8953],["07-voyage.js",9302],["07-group.js",9348],["08-garden.js",9523],["08-friendbook.js",10220],["08-ideas.js",10497],["09-cuelume.js",10634],["09-sound.js",12686],["10-play.js",13016],["10-fish.js",13638],["10-dogsheet.js",14080],["10-shiba.js",14082],["10-coins.js",14141],["10-paths.js",15070],["10-potion.js",15200],["10-car.js",15472],["10-toys.js",15829],["10-zoo.js",16008],["10-whimsy.js",16417],["10-veg.js",16773],["10-gift.js",17899],["10-hearts.js",17959],["10-letter.js",18025],["10-travel.js",18220],["10-flora.js",18401],["10-lawn.js",18604],["10-alpaca.js",18752],["03-barn.js",18983],["10-folk.js",19197],["10-town.js",19238],["10-serve.js",19376],["10-burger.js",19662],["10-house.js",21159],["10-style.js",21481],["10-cave.js",23049],["10-arcade.js",23274],["10-crush.js",23495],["10-twofold.js",23699],["10-claw.js",24015],["10-booth.js",24200],["10-coop.js",24347],["10-egg.js",24788],["10-hive.js",24900],["11-sfx.js",25082],["12-compost-chat.js",25377],["12-safety.js",25539],["12-pinboard.js",25629],["12-records.js",25708],["12-polish.js",25752],["12-likes.js",25929],["12-levels.js",26052],["12-juice.js",26177],["12-portal.js",26397],["12-first.js",26486],["13-loop.js",26610]],"gl":3,"b":29889};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2062],["03-arcroom.js",2252],["03-treehouse.js",2656],["03-forest.js",2796],["03-cafe.js",3526],["03-cafe-art.js",5001],["03-cafe-yard.js",5502],["03-focus.js",5789],["04-quiz.js",6059],["04-games.js",6708],["04-party.js",6909],["04-hang.js",7033],["04-slf.js",7143],["04-draw.js",7244],["05-live.js",7447],["06-ui.js",7552],["07-world.js",7822],["07-worldmap.js",8202],["07-thought.js",8436],["07-thought2.js",8955],["07-voyage.js",9304],["07-group.js",9350],["08-garden.js",9525],["08-friendbook.js",10222],["08-ideas.js",10499],["09-cuelume.js",10636],["09-sound.js",12688],["10-play.js",13018],["10-fish.js",13640],["10-dogsheet.js",14082],["10-shiba.js",14084],["10-coins.js",14143],["10-paths.js",15072],["10-potion.js",15202],["10-car.js",15474],["10-toys.js",15831],["10-zoo.js",16010],["10-whimsy.js",16419],["10-veg.js",16775],["10-gift.js",17901],["10-hearts.js",17961],["10-letter.js",18027],["10-travel.js",18222],["10-flora.js",18403],["10-lawn.js",18606],["10-alpaca.js",18754],["03-barn.js",18985],["10-folk.js",19199],["10-town.js",19240],["10-serve.js",19378],["10-burger.js",19664],["10-house.js",21161],["10-style.js",21483],["10-cave.js",23051],["10-arcade.js",23276],["10-crush.js",23497],["10-twofold.js",23701],["10-claw.js",24017],["10-booth.js",24202],["10-coop.js",24349],["10-egg.js",24790],["10-hive.js",24902],["11-sfx.js",25084],["12-compost-chat.js",25379],["12-safety.js",25541],["12-pinboard.js",25631],["12-records.js",25710],["12-polish.js",25754],["12-likes.js",25931],["12-levels.js",26054],["12-juice.js",26179],["12-portal.js",26399],["12-first.js",26488],["13-loop.js",26612]],"gl":3,"b":29891};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798147888',
+      release: 'garden@1798147995',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147888'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147995'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -4010,6 +4010,7 @@ function gsJadeJetty(){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOA
    its code and everyone's things on it stay, so it can come back by setting this to false */
 const ISLE_OFF=true;
 const BURGER_OFF=true;   /* Burgermeister kiosk island out (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): gone from the world map, openBurgermeister() does nothing; code and local scores stay */
+const KITCHEN_OFF=true;   /* the cottage's kitchen out for now (Sisi, 24 Dec 2026: "entferne Küche for now"): no doorway, no oven to buy; its code (03-kitchen.js), bought ovens and cooked dishes stay */
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
@@ -4039,6 +4040,7 @@ function hbFoot(id,[dx,dy]){const P=CB[id],u=P.r.reduce((a,b)=>[Math.min(a[0],b[
 function hbRects(id,off){const o=off||hbOff(id);if(!o[0]&&!o[1])return CB[id].r;return [hbFoot(id,o)];}
 [['desk',1],['bed',2],['shelf',3],['rec',4],['ward',6]].forEach(([pc,i])=>{const o=HOBJ[i],bx=o.x,by=o.y,bb=o.box;
   Object.defineProperties(o,{x:{get:()=>bx+hbOff(pc)[0]},y:{get:()=>by+hbOff(pc)[1]},box:{get:()=>{const [dx,dy]=hbOff(pc);return [bb[0]+dx,bb[1]+dy,bb[2]+dx,bb[3]+dy];}}});});
+if(KITCHEN_OFF)HOBJ.splice(5,1);   /* the doorway's entry; only after the line above, which counts places in HOBJ */
 function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   // the forest is bigger than the screen
   const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),avail=H-top-bot;
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
@@ -4059,7 +4061,7 @@ function houseBlocked(x,y){
   if(hroom===6)return barnBlocked(x,y);
   if(xmasOn()&&(([dx,dy])=>x>180+dx&&x<210+dx&&y>178+dy&&y<190+dy)(hbOff('plant'))) return true;   /* the tree's presents (the tree stands where the plant does) */
   const inDoor=Math.abs(x-RW/2)<12;
-  if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
+  if(x<8||x>RW-8&&(KITCHEN_OFF||!(y>KDOOR.y0&&y<KDOOR.y1))||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
   for(const id of CB_IDS)for(const [a,b,c,d] of hbRects(id)) if(x>a&&x<c&&y>b&&y<d) return true;
   if(hfBlocked(x,y)) return true;   /* sofa, coffee table, plant shelf, lamp: where you dragged them (10-coins.js) */
@@ -4115,7 +4117,7 @@ function houseUpdate(dt,t){
   if(hroom===5){cafeUpdate(dt,t);return;}
   if(hroom===6){barnUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
-  if(av.x>RW+2){enterKitchen();return;}
+  if(!KITCHEN_OFF&&av.x>RW+2){enterKitchen();return;}
   deskSpot();
   houseNear=null; let bd=1e9;
   for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
@@ -4224,7 +4226,7 @@ function renderHouse(t){
   R(0,WALL,RW,RH-WALL,'#dfa868');
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#c99b5c');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#c99b5c');
-  drawHouseShadows();drawKitchenDoor();
+  drawHouseShadows();if(!KITCHEN_OFF)drawKitchenDoor();
   R(RW/2-12,RH,24,4,'#c99b5c');R(RW/2-12,RH+3,24,1,'#cf9670');   // the doorway: a gap in the wall, nothing sticks out
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#d9c4a3');R(0,WALL-5,RW,5,'#dab78c');R(0,WALL-5,RW,1,'#caa476');
@@ -17581,11 +17583,11 @@ function hfList(nt){return hfMarks().concat(HF_MOVE.filter(id=>id!=='rug'&&hereO
   return {y:y+(up?.5:0),d:()=>{if(up&&binEl.classList.contains('hot'))return;   /* over the box: it is already going in */if(up){g.globalAlpha=.22;ell(x+(id==='pshelf'?12:0),y,id==='sofa'?22:12,3,'#3b2a22');g.globalAlpha=1;}const yy=y-up;
     if(id==='sofa')drawSofa(x,yy);else if(id==='ctab')drawCoffeeTable(x,yy);else if(id==='pshelf')drawPlantShelf(x,yy);
     else{g.save();g.translate(x-39,yy-130);drawFloorLamp(nt>.3);g.restore();}}};}));}
-/* may a thing stand here? inside the room, out of both doorways, off every other piece of furniture */
+/* may a thing stand here? inside the room, out of the doorways, off every other piece of furniture */
 function hfFree(id,x,y){if(id==='rug')return true;const fix=hfFix(id),moved=!fix||x||y,A=hfFeet(id,[x,y],moved);
   const ov=(a,b)=>a[0]<b[2]-3&&a[2]>b[0]+3&&a[1]<b[3]-3&&a[3]>b[1]+3;   /* a few pixels may touch, as the cottage's own pieces do */
   for(const a of A){if(moved&&(a[0]<3||a[2]>RW-3||a[1]<(fix?WALL-16:WALL)||a[3]>RH-3))return false;
-    if(ov(a,[RW/2-15,RH-26,RW/2+15,RH+4])||ov(a,[RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
+    if(ov(a,[RW/2-15,RH-26,RW/2+15,RH+4])||!KITCHEN_OFF&&ov(a,[RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
     if(xmasOn()&&id!=='plant'){const [px,py]=hfAt('plant');if(ov(a,[180+px,178+py,210+px,190+py]))return false;}
     for(const o of CB_IDS.concat(HF_MOVE))if(o!==id&&o!=='rug'&&hfHere(o)&&hfFeet(o,hfAt(o)).some(b=>ov(a,b)))return false;}
   return true;}
@@ -24134,7 +24136,7 @@ Object.assign(VEG_ART,{
   pie:[['...kkkkk...','.kkyyyyykk.','kyyYyyYyyyk','kyrrYrrYrrk','kyyYyyYyyyk','kOOOOOOOOOk','.kkkkkkkkk.'],{k:VEG_K,y:'#dfa868',Y:'#f2d16b',r:'#cf7652',O:'#c99b5c'}],
 });
 DISHES.forEach(d=>VEG.push({k:d.k,n:d.n,bush:true,dish:true,sell:d.sell}));
-HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
+if(!KITCHEN_OFF)HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
 const ovenOn=()=>owns('oven');
 const dishHave=d=>{const b=vgCrateB();return Object.entries(d.need).every(([k,n])=>(b[k]||0)>=n);};   /* the forest's berries count too */
 function openCookCard(msg){const have=vgCrateB(),box=vgM.querySelector('#vegL');
@@ -29884,7 +29886,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798147888"></script>
+<script src="config.js?v=1798147995"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30059,7 +30061,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:31';
+  const BUILD = '24.12. 22:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -31078,7 +31080,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:31';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

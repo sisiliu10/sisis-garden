@@ -1601,7 +1601,8 @@ def music(pw, chk, device):
         go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
         c.point(*room(204, 111))
-        chk("the kitchen has its own breakfast tune", tune("kitchen", 10000), str(M()))
+        pg.wait_for_timeout(2500)   # the kitchen is out (KITCHEN_OFF, Sisi 24 Dec 2026): a plain wall on the right
+        chk("no kitchen: a tap on the right edge keeps you in the living room", pg.evaluate("()=>window.__kitchen().room") == 0, str(M()))
         b = pg.locator("#bMusic"); c.press(b); pg.wait_for_timeout(800)
         chk("♪ turns the music off", not M()["on"] and not M()["wanted"], str(M()))
         c.press(b)
@@ -1947,7 +1948,7 @@ JOURNEYS = [
     ("P toys", toys, PHONE),
     ("D music", music, DESKTOP),
     ("P music", music, PHONE),
-    ("D kitchen", kitchen, DESKTOP),
+    # ("D kitchen", kitchen, DESKTOP),
     ("D twofold", twofold, DESKTOP),
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
@@ -1958,7 +1959,7 @@ JOURNEYS = [
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
-    ("P kitchen", kitchen, PHONE),
+    # ("P kitchen", kitchen, PHONE),
     ("D forest", forest, DESKTOP),
     ("P forest", forest, PHONE),
     ("D cafe", cafe, DESKTOP),
