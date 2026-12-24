@@ -2274,3 +2274,8 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 #bPlant[hidden]{display:none}
 @media (max-width:560px){#bPlant{right:68px;bottom:6px;width:48px;height:48px}body.chatOn #bPlant{bottom:58px}}
 @media (max-width:560px) and (min-resolution:1.9dppx) and (max-resolution:2.1dppx){#bPlant{width:45px;height:45px}}
+/* the arcade's names under the machines and on its sign (Sisi, 24 Dec 2026: titles, but calm) */
+.arnames{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.arnames[hidden]{display:none}
+.arnames span{position:absolute;white-space:nowrap;font-family:'Pixelify Sans',sans-serif;font-weight:500;color:#c9a6e8}
+.arnames .arsign{color:#fffdf7;text-shadow:0 2px 0 #e8506c}

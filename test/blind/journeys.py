@@ -248,7 +248,7 @@ def menu_and_cottage(pw, chk, device):
         chk("Arcade has Sun & Rain", "coop" in cabs)
         opened = False
         if got:
-            pg.evaluate("()=>window.__arcAt(106,150)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
+            pg.evaluate("()=>window.__arcAt(106,178)"); pg.wait_for_timeout(900)   # the hall can be taller than the screen: the view follows you up
             c.point(*pg.evaluate("()=>window.__arcSpot('coop')"))
             opened = wait_seen(pg, c.btn("Play online"), 15000)   # the hall is taller since 12 Dec: a longer walk
         chk(("tap" if c.mobile else "click") + " the Sun & Rain machine: you walk over and it opens", opened)
@@ -1064,7 +1064,7 @@ def twofold(pw, chk, device):
     cell = lambda i: tuple(pg.evaluate(f"()=>window.__tfCell({i})"))
     try:
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
-        chk("the arcade has a Twofold screen on the wall", goto_arcade(c) and "two" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
+        chk("the arcade has a Twofold machine", goto_arcade(c) and "two" in (pg.evaluate("()=>window.__arcRoom()") or {}).get("cabs", []))
         c.point(*pg.evaluate("()=>window.__arcSpot('two')"))
         opened = wait_text_fn(pg, lambda: (T() or {}).get("open") and seen(pg.locator("#arcM")), 9000)
         chk(("tap" if c.mobile else "click") + " the wall screen: you walk over and Twofold opens", opened)
@@ -1184,15 +1184,18 @@ def arcade_hall(pw, chk, device):
         pg.goto(BASE + "?u=" + SISI); pg.wait_for_timeout(3000)
         chk("Map -> Arcade", goto_arcade(c))
         v = pg.evaluate("()=>window.__arcView()")
+        nm = pg.locator(".arnames span")
+        chk("every machine has its name under it, all twelve on the screen at once", nm.count() == 13 and all(seen(nm.nth(i)) for i in range(12)), str(nm.all_inner_texts()))
         if c.mobile: chk("on a phone the hall reaches down to the buttons at the bottom", v["bottom"] >= .8 * v["h"] and v["top"] <= .45 * v["h"], str(v))
         if not c.mobile:
             # pointing with the mouse: a card says what it is, and it goes away again
-            pg.evaluate("()=>window.__arcAt(106,100)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
+            pg.evaluate("()=>window.__arcAt(106,104)"); pg.wait_for_timeout(900)   # the view follows you up to the wall
             pg.mouse.move(*spot("two")); pg.wait_for_timeout(500)
             tag = pg.locator(".hovtag")
-            chk("point at the wall screen: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
+            chk("point at the Twofold machine: a card shows Twofold", seen(tag) and "Twofold" in tag.inner_text(), tag.inner_text() if seen(tag) else "")
             pg.mouse.move(*spot("floor")); pg.wait_for_timeout(400)
             chk("point at the empty floor: the card goes away", not seen(tag))
+        pg.evaluate("()=>window.__arcAt(106,330)"); pg.wait_for_timeout(900)   # down to the lounge: on a low window the view follows you
         c.point(*spot("sofa"))
         chk(("tap" if c.mobile else "click") + " the sofa: you walk over and sit down", wait_text_fn(pg, lambda: A().get("seat") is not None, 12000), str(A()))
         c.point(*spot("sofa")); pg.wait_for_timeout(500)
