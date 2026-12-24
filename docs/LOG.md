@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: das Tier-Album ist weg
+- Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
+- Tiere kommen weiter vorbei, ihre Besuche werden weiter gezählt (nichts gelöscht), nur nicht mehr gezeigt.
+- Annahme: am Briefkasten von Fremden passiert jetzt nichts mehr, dort gab es nur das Album.
+
 ## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
 - Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
 - Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.
