@@ -96,7 +96,7 @@ function update(dt,t){
      swimming; hops, jumps and flings are steered by their own curves). Tap-to-walk brakes in time to stop on its target.
      Anything that puts the avatar somewhere else (sitting down, a door, a seesaw) also stops it dead. */
   if(av.vx===undefined||Math.abs(av.x-(av.lx??av.x))>3||Math.abs(av.y-(av.ly??av.y))>3){av.vx=0;av.vy=0;}   // a jump of more than 3 px between frames: put somewhere else
-  const top=(av.swim?38:drive||svRide?88:riding?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
+  const top=(av.swim?38:drive||svRide?88:riding||svOn?(av.run?185:112):(av.run?150:70)*potSpd(av.run)),air=av.swim?.5:1,ice=!av.swim&&onIce(av.x,av.y),acc=top/.15*air*(ice?.35:1),fric=top/.10*air*(ice?.16:1);   // on the frozen pool you glide
   const held=!!(keys.arrowleft||keys.a||keys.arrowright||keys.d||keys.arrowup||keys.w||keys.arrowdown||keys.s);
   let ux=0,uy=0,want=0;if(len>0){ux=dx/len;uy=dy/len;want=top;
     if(!held&&av.target){const dd=Math.hypot(av.target.x-av.x,av.target.y-av.y);want=Math.min(top,Math.sqrt(2*fric*dd)+6);}}
