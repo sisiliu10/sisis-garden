@@ -52,12 +52,13 @@ login: Supabase. Email: Resend.
   1 kitchen (`03-kitchen.js`), 2 arcade hall (`03-arcroom.js`, shared live key 'arc', 212 x `ARH` 360, the view follows;
   two rows along the walls, a free aisle, neon name signs, HI SCORE board; no dance machine, no pinballs),
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
-- Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 720 x 620,
-  always golden hour (no night, no winter). Built like the garden (Sisi, same evening: "vom Layout näher an den anderen Welten, einheitlich, aber
-  unterschiedliche Stile"): name (`svTitle`: "Sisi's Safari", the garden title's own style and name) and mountain on top, the view goes up and down, same scale;
-  a phone shows the middle (`SV_CX`). Inside that her art direction "Serengeti Golden Hour" (24 Dec 2026, night): broad Kilimanjaro, dithered sky
-  (`svBay`), gold grass with olive and red earth, winding worn path (`SV_WAY`), muddy lopsided watering hole with reflections, small herds half
-  hidden in tall grass (`SV_GRASS`), long violet shadows (`svShadow`), lodge with lit veranda, hammock under the big acacia (`SV_HAM`), ONE balloon, ruts
+- Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 720 x 800,
+  always golden hour (no night, no winter). An alternative version of the original garden (Sisi, same night): "gleiches Layout, andere Objekte", x = garden x + 240, y the
+  same: lodge = cottage, wood pile = compost, letter post = mailbox, acacia with hammock = slide, camp fire = fountain, zebras = alpaca, log with mongooses = seesaw,
+  elephants' pool = pool, grass and thorn row with gate = hedge, cloths = washing line, pot = grill, basket = bucket, watering hole with deck = pond, jeep = tractor.
+  Something new goes where the garden has its counterpart. Title "Sisi's Safari" (`svTitle`): the garden title's own style and name. A phone shows the middle (`SV_CX`).
+  Look: her "Serengeti Golden Hour" (24 Dec 2026): broad Kilimanjaro, dithered sky (`svBay`), gold grass with olive and red earth, worn path (`SV_WAY`),
+  lopsided water with reflections, small herds half hidden in tall grass (`SV_GRASS`), long violet shadows (`svShadow`), ONE balloon, ruts
   behind the jeep. Every sprite from the sculptor (`svPix`): three tones and an outline, colours only from `SVC`, no finer detail than the avatar's.
   Animals by the clock (`SV_BEASTS`), tap one: photo and a fact (`SV_SAY`); chairs by the fire, the jeep (`svRide`); presence `sv` 1-7 (7 the hammock). Nothing is
   stored, no coins. No brand names. On the map south east (`wmSafari`). Journey "safari".
