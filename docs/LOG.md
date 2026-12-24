@@ -8,6 +8,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, spätabends: die Blume auf dem Traktor ist gut zu erkennen (live)
 - Sisi: "man erkennt die Blume auf dem Traktor nicht so genau". Statt 5 jetzt 9 Pixel breit, vier runde weiße Blütenblätter mit hellbraunen Fugen, gelbe Mitte, Zierlinie mit Abstand daneben (`TRAC_ART2`).
 
+## 24 Dec 2026, nachts: das Tier-Album ist weg
+- Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
+- Tiere kommen weiter vorbei, ihre Besuche werden weiter gezählt (nichts gelöscht), nur nicht mehr gezeigt.
+- Annahme: am Briefkasten von Fremden passiert jetzt nichts mehr, dort gab es nur das Album.
+
 ## 24 Dec 2026, spätabends: der Traktor sieht aus wie auf Sisis neuem Bild (live)
 - Sisi (Bild): "Traktor sollte eher so aussehen". Kirschrot, Gänseblümchen auf der Haube, brauner Sitz, cremefarbene Felgen und Grill, Lampe vorn. Aus dem Bild auf 55 x 37 Spielpixel übertragen, praktisch gleich groß wie vorher.
 - Annahme: die Farben aus ihrem Bild gelten (Garden 72 hat kein Kirschrot), das Lenkrad bleibt grau ohne schwarzen Rand.
