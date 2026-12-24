@@ -8,6 +8,7 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, Burgermeister-Insel raus
 - Sisi: "Bürgermeister Insel bitte raus". `BURGER_OFF` (oben in `03-cottage.js`) nimmt die Kiosk-Insel samt Steg und Lichtern von der Weltkarte und den Ort aus `WM_PLACES`; `openBurgermeister()` tut nichts mehr, damit kein anderer Weg hinführt. Das Spiel ist ein Fenster, kein Ort, also kann kein Spielstand dort stehen. Code und lokale Punkte bleiben. Journey "burgermeister" auskommentiert.
 - Tests: `--quick` bis auf "map winter" und "cafe winter" grün; beide scheitern auf main genauso (nicht durch diese Änderung, offen).
+
 ## 24 Dec 2026: Ansicht und Figur beim Scrollen (live)
 - Sisi: "nervt, dass ich meine Figur nicht sehe, wenn ich oben bin" und "dann bewegt sich meine Ansicht, wenn ich meinen Charakter bewegen will". Gemessen: ein Tipp nach dem Hochwischen warf die Ansicht 418 Pixel nach unten, danach lief die Figur gut 5 s zurück.
 - Neu (`10-travel.js`): kommt die Ansicht nach dem Wischen zur Ruhe und du bist nicht im Bild, läufst du vom nächsten Rand herein (`comeAlongTick`, ein freier gerader Weg aus `comeWay`). Ein Tipp bewegt die Ansicht nicht mehr; sie folgt erst wieder, wenn du in der Mitte bist oder aus dem Bild läufst, und fährt weich an (`gardenCam`, gedämpfte Feder statt Ruck).
