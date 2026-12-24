@@ -507,7 +507,7 @@ def chat_and_panels(pw, chk, device):
         c.press(c.btn("Close the chat")); pg.wait_for_timeout(400)
         chk("the chat window closes again" + ("" if c.mobile else ", the field stays"), not seen(pg.locator("#chatList")) and (seen(box) != c.mobile) and seen(c.btn("Open the chat")))
         c.press(c.btn("Help")); pg.wait_for_timeout(800)
-        chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("How it works|Help", re.I))))
+        chk("? opens help panel", seen(pg.get_by_role("heading", name=re.compile("Make a wish", re.I))))
         for n in ["Got it", "Close", "×"]:
             if seen(c.btn(n)): c.press(c.btn(n)); pg.wait_for_timeout(500); break
         chk("no Avatar button at the top (the outfit lives in the cottage wardrobe)", not seen(c.btn("Avatar")))
@@ -1021,7 +1021,7 @@ def whimsy(pw, chk, device):
         c.close()
 
 
-# --- safety: report a chat line and block the sender, unblock in Help, write to the keeper -----------------
+# --- safety: report a chat line and block the sender, unblock in Help -----------------
 def safety(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -1045,9 +1045,8 @@ def safety(pw, chk, device):
         if seen(row):
             c.press(row.get_by_role("button", name="Unblock")); pg.wait_for_timeout(300)
             chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
-        c.press(pg.locator("#bKeeper"))
-        chk("Help has a way to write to the garden keeper", wait_seen(pg, pg.get_by_text("Write to the garden keeper"), 3000) and seen(pg.locator("#repNote")))
-        c.press(pg.locator("#repM .mx"))
+        c.press(pg.locator("#wSky"))
+        chk("Sisi taps the sky on the wish card: the list of wishes opens", wait_seen(pg, pg.locator("#ideasT"), 3000))
     finally:
         c.close()
 
@@ -1545,6 +1544,7 @@ def password_login(pw, chk, device):
             and pg.locator("#gBoxes .gbx").count() == 6 and pg.locator("#gTok").get_attribute("maxlength") == "6" and seen(pg.get_by_text("You’ve got mail!")))
         addr = pg.locator("#gMsg .gmail")
         chk("the email address stands on its own paper chip", seen(addr) and addr.text_content().strip() == "lia@x", addr.text_content())
+        chk("the cursor is in the code field by itself", wait_text_fn(pg, lambda: pg.evaluate("()=>document.activeElement.id==='gTok'"), 2000))   # it gets there after 50 ms, a person never types sooner
         pg.keyboard.type("12")
         chk("typed digits land in the boxes, the next box glows", pg.locator("#gBoxes .gbx").nth(1).inner_text() == "2" and "on" in (pg.locator("#gBoxes .gbx").nth(2).get_attribute("class") or ""), pg.evaluate("()=>[document.activeElement.id,document.getElementById('gTok').value,[...document.querySelectorAll('#gBoxes .gbx')].map(b=>b.innerText+'|'+b.className).join(',')].join(' / ')"))
         pg.keyboard.type("34"); pg.wait_for_timeout(1500)
@@ -1977,9 +1977,12 @@ def signals(pw, chk, device):
         c.point(*( (200, 600) if c.mobile else (700, 600) ))
         chk("walking counts 'walked'", wait_text_fn(pg, lambda: "move" in fn(), 8000), str(fn()))
         pg.evaluate("()=>{window.__playStats={votes:{r1:{pets:3,cinema:1}}}}")
-        c.press(c.btn("Help")); c.press(c.btn("Suggest a feature"))
+        c.press(c.btn("Help")); pg.locator("#ideaIn").fill("a cat that naps on the bench"); c.press(c.btn("Send it to the stars"))
+        chk("Help: your wish flies off and you are told so", wait_seen(pg, pg.get_by_text("Your wish is a star now."), 3000) and pg.locator("#ideaIn").input_value() == "")
+        pg.evaluate("()=>window.__wishes()")
+        chk("and it is among all wishes", wait_seen(pg, pg.locator("#ideaList .itx", has_text="a cat that naps on the bench"), 5000))
         opts = pg.locator(".vopt")
-        chk("the Ideas panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
+        chk("the wishes panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)
         c.press(opts.nth(1))
         chk("one tap is your vote: it goes out with the round and the choice", pg.evaluate("()=>window.__votes||[]") == [["r1", "cinema"]], str(pg.evaluate("()=>window.__votes||[]")))
         t = pg.locator("#voteBox").inner_text()
