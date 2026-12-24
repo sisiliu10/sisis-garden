@@ -115,7 +115,7 @@ login: Supabase. Email: Resend.
 - Plants you sow (`10-flora.js`): the tulip button at the bottom beside the map (`#bPlant`, own garden only; Sisi, 24 Dec 2026: "zu versteckt oben",
   so no Plant in "+ Add"; the vegetable bed is only for food) opens "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins). You choose the
   spot (Sisi, same evening): the plant hovers over the meadow (`flPut`), tap or drag it to where it grows (nearest free spot in
-  `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
+  `FL_ZONE`), paid when it is in the ground, the button is a × meanwhile; watering (tap) takes a third off the time left, once per half hour; a grown one stays when tapped, you walk over; only its shovel bubble (`flDig`, 5 s) takes it out (Sisi, 24 Dec 2026: plants vanished);
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
 - Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
   13 Dec 2026), six columns, one plant per plot; each of the 3 rows of 6 plots is a "bed" (`VBEDS`, `n` built, next row
