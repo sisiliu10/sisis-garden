@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
+- Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
+- Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
+
 ## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
 - Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
 
