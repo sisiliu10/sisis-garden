@@ -1,6 +1,7 @@
 /* the Idea Island is out for now (Sisi, 15 Dec 2026: "idea island bitte komplett raus erstmal"): every way there is hidden,
    its code and everyone's things on it stay, so it can come back by setting this to false */
 const ISLE_OFF=true;
+const BURGER_OFF=true;   /* Burgermeister kiosk island out (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): gone from the world map, openBurgermeister() does nothing; code and local scores stay */
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;

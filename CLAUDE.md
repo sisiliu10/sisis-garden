@@ -40,6 +40,8 @@ login: Supabase. Email: Resend.
   out of 14 Dec night is undone; she swings on this, always show before/after first).
 - No zoom (Sisi, 9 Dec 2026): `zoomWhere()` returns '' everywhere, pinch does nothing; the zoom code stays, switched
   off. `OX` = the world's side margin, `VX` = `OX` minus the view's scroll: `VX` for drawing and taps, `OX` for bounds.
+- Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
+  kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - Scenes: `scene` is garden, house, island, thought, group; `goScene(k)`. In 'house', `hroom`: 0 living room,

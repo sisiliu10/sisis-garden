@@ -1,6 +1,7 @@
 /* Burgermeister. An independent kiosk on the map. All scores are local to the player.
    The native dialog keeps taps off the garden. Its own styles are scoped to this counter. */
 function openBurgermeister(){
+    if(BURGER_OFF)return
     if(document.getElementById('bmGame'))return
     const host=document.createElement('dialog')
     host.id='bmGame';host.setAttribute('aria-label','Burgermeister')

@@ -18,7 +18,7 @@ const WM_PLACES=[
   {k:'burger',n:'Burgermeister',x:210,y:88,at:[210,63],go:()=>openBurgermeister()},
   {k:'forest',n:'Forest',x:30,y:62,at:[31,78],go:()=>goScene('forest')},   // the forest of firs on the west coast (Sisi, 4 Dec 2026)
   {k:'cafe',n:'Café Puck',x:134,y:52,above:57,at:[134,70],go:()=>goScene('cafe')},   // Ida's café below the lake (Sisi, 5 Dec 2026)
-].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island'));   // portal build: Ida talks through the AI server, which needs an account
+].filter(p=>!(SOLO&&p.k==='cafe')&&!(ISLE_OFF&&p.k==='island')&&!(BURGER_OFF&&p.k==='burger'));   // portal build: Ida talks through the AI server, which needs an account
 // the river runs from the snow of the mountains into a little lake and on to the north coast
 const WM_RIVER=[[[70,49],[82,53],[96,52],[110,55],[127,55]],[[148,53],[155,49],[164,41]]],WM_LAKE={x:138,y:54,rx:11,ry:5};
 let wmShore=[];
@@ -156,6 +156,7 @@ function wmFrame(){
     // the boat route, dashes walking towards the island
     if(!ISLE_OFF)for(let k=0;k<1;k+=.07){const p=(k+t*.08)%1,x=Math.round(186+(201-186)*p),y=Math.round(97+(70-97)*p-Math.sin(p*Math.PI)*6);if(Math.floor(p*14)%2===0)R(x,y,1,1,'#fffdf7');}
     /* The burger kiosk on its own little pier east of the town. */
+    if(!BURGER_OFF){
     for(let i=0;i<5;i++)R(186+i*3,90-i*3,2,1,'#fffdf7');
     ell(210,69,24,9,'#4796a8');ell(210,68,23,9,'#f2d16b');ell(210,67,22,8,'#84bc52');
     R(191,71,22,3,'#8a5a36');for(let j=0;j<20;j+=3)R(191+j,71,2,2,'#dfa868');
@@ -165,7 +166,7 @@ function wmFrame(){
     if(winterOn()){R(201,44,18,1,'#fffdf7');R(214,44,5,1,'#dfe6ee');R(196,46,5,1,'#fffdf7');R(219,46,5,1,'#dfe6ee');R(193,48,3,1,'#fffdf7');R(224,48,3,1,'#dfe6ee');for(const x of [190,227])R(x-1,55,3,1,'#fffdf7');}   /* December: snow on the kiosk's roof tiers and its two trees */
     R(197,57,26,10,'#2a2430');R(196,66,28,1,'#f6ead2');
     R(202,48,16,10,'#10241a');R(205,46,10,1,'#2a2430');R(204,47,12,2,'#f2a03a');R(203,49,14,2,'#f2d16b');
-    R(202,51,16,1,'#4f9e43');R(203,52,14,2,'#6b4430');R(204,54,12,2,'#f2a03a');
+    R(202,51,16,1,'#4f9e43');R(203,52,14,2,'#6b4430');R(204,54,12,2,'#f2a03a');}
     // the boat at the jetty bobs
     const b=Math.round(Math.sin(t*2.2));R(185,100+b,7,2,'#7a4a2a');R(186,102+b,5,1,'#5a3420');R(188,94+b,1,6,'#5a3420');R(189,95+b,3,4,'#fffdf7');
     // the lighthouse and the island's palm
@@ -182,10 +183,10 @@ function wmFrame(){
     // night falls over the map as it does in the garden
     if(n>.02){X.globalAlpha=.55*n;R(0,0,WM_W,WM_H,'#0e1330');X.globalAlpha=1;}
     // the lights, drawn after the dark so they stay bright
-    for(const x of [197,200,218,221])R(x,52,2,4,'#ffd23f');
+    if(!BURGER_OFF){for(const x of [197,200,218,221])R(x,52,2,4,'#ffd23f');   /* the burger kiosk lit */
     R(198,58,24,1,'#f2d16b');R(200,63,2,3,'#d9483b');R(203,62,2,4,'#ffd23f');
     R(210,61,4,3,'#f7d3b5');R(210,60,4,1,'#fffdf7');R(209,64,6,2,'#fffdf7');
-    R(218,64,4,2,'#f2a03a');R(217,62+Math.round(Math.sin(3*t)),1,1,'#fffdf7');
+    R(218,64,4,2,'#f2a03a');R(217,62+Math.round(Math.sin(3*t)),1,1,'#fffdf7');}
     const k=Math.floor(t*6),blink=Math.floor(t*1.5)%2===0;
     X.save();X.translate(WM_AX,WM_AY);
     WM_BULBS.forEach(([x,y],i)=>R(x,y,1,1,(i+k)%3?'#5a3a48':'#ffd84a'));
