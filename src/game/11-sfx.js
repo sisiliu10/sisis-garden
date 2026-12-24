@@ -178,6 +178,9 @@ const Sfx=(()=>{
   // fishing: a soft whoosh when you cast, a low "blub" when something bites, quick reel clicks when you pull
   function cast(){const c=ready();if(!c)return;const t=c.currentTime+.01,b=c.createBufferSource();b.buffer=noiseBuf(c,.4);const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(900,t);bp.frequency.exponentialRampToValueAtTime(2800,t+.3);
     const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.38);b.connect(bp);bp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.4);}
+  // the tractor starts: soft low putts that catch and settle
+  function putt(){const c=ready();if(!c)return;const t0=c.currentTime+.01;[0,.17,.31,.43,.54,.64,.74,.84].forEach((d,i)=>{const t=t0+d,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';lp.type='lowpass';lp.frequency.value=420;
+    o.frequency.setValueAtTime(95+i*5,t);o.frequency.exponentialRampToValueAtTime(48,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.13*(1-i*.08),t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.12);});}
   function hop(vol){const c=ready();if(!c)return;const t=c.currentTime+.01,v=(vol===undefined?1:vol)*.05,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(720,t+.16);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
   // the egg in the pan: soft filtered noise that fades out
@@ -284,6 +287,6 @@ const Sfx=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15);}
     {const b=c.createBufferSource();b.buffer=noiseBuf(c,.03);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();
       g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);b.connect(hp);hp.connect(g);g.connect(c.destination);b.start(t);b.stop(t+.04);}}
-  return {bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
+  return {putt,bite,ding,munch,brush,yawn,lift,drop,stow,tug,pluck,harvest,gulp,magic,err,bub,sizzle,kettle,hop,paper,coin,woof,cast,plop,reel,tick,beep,click,join,splash,whee,yay,pour,grow,sit,quack,door,chair,preload:()=>{const c=Snd.started()&&Snd.get();if(c)loadDoor(c);}};
 })();
 
