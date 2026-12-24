@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2038],["03-arcroom.js",2228],["03-treehouse.js",2632],["03-forest.js",2772],["03-cafe.js",3572],["03-cafe-art.js",5047],["03-cafe-yard.js",5548],["03-focus.js",5835],["04-quiz.js",6105],["04-games.js",6754],["04-party.js",6955],["04-hang.js",7079],["04-slf.js",7189],["04-draw.js",7290],["05-live.js",7493],["06-ui.js",7598],["07-world.js",7868],["07-worldmap.js",8248],["07-thought.js",8482],["07-thought2.js",9001],["07-voyage.js",9350],["07-group.js",9396],["08-garden.js",9571],["08-friendbook.js",10268],["08-ideas.js",10545],["09-cuelume.js",10682],["09-sound.js",12734],["10-play.js",13064],["10-fish.js",13686],["10-dogsheet.js",14128],["10-shiba.js",14130],["10-coins.js",14189],["10-paths.js",15118],["10-potion.js",15248],["10-car.js",15520],["10-toys.js",15875],["10-zoo.js",16054],["10-whimsy.js",16480],["10-veg.js",16836],["10-gift.js",17962],["10-hearts.js",18024],["10-letter.js",18090],["10-travel.js",18285],["10-flora.js",18466],["10-lawn.js",18669],["10-alpaca.js",18817],["03-barn.js",19048],["10-folk.js",19262],["10-town.js",19303],["10-serve.js",19441],["10-burger.js",19727],["10-house.js",21224],["10-style.js",21546],["10-cave.js",23114],["10-arcade.js",23339],["10-crush.js",23560],["10-twofold.js",23764],["10-claw.js",24080],["10-booth.js",24265],["10-coop.js",24412],["10-egg.js",24853],["10-hive.js",24965],["11-sfx.js",25147],["12-compost-chat.js",25442],["12-safety.js",25604],["12-pinboard.js",25694],["12-records.js",25773],["12-polish.js",25817],["12-likes.js",25994],["12-levels.js",26117],["12-juice.js",26242],["12-portal.js",26462],["12-first.js",26551],["13-loop.js",26675]],"gl":3,"b":29963};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2040],["03-arcroom.js",2230],["03-treehouse.js",2634],["03-forest.js",2774],["03-cafe.js",3574],["03-cafe-art.js",5049],["03-cafe-yard.js",5550],["03-focus.js",5837],["04-quiz.js",6107],["04-games.js",6756],["04-party.js",6957],["04-hang.js",7081],["04-slf.js",7191],["04-draw.js",7292],["05-live.js",7495],["06-ui.js",7600],["07-world.js",7870],["07-worldmap.js",8250],["07-thought.js",8484],["07-thought2.js",9003],["07-voyage.js",9352],["07-group.js",9398],["08-garden.js",9573],["08-friendbook.js",10270],["08-ideas.js",10547],["09-cuelume.js",10684],["09-sound.js",12736],["10-play.js",13066],["10-fish.js",13688],["10-dogsheet.js",14130],["10-shiba.js",14132],["10-coins.js",14191],["10-paths.js",15120],["10-potion.js",15250],["10-car.js",15522],["10-toys.js",15879],["10-zoo.js",16058],["10-whimsy.js",16467],["10-veg.js",16823],["10-gift.js",17949],["10-hearts.js",18009],["10-letter.js",18075],["10-travel.js",18270],["10-flora.js",18451],["10-lawn.js",18654],["10-alpaca.js",18802],["03-barn.js",19033],["10-folk.js",19247],["10-town.js",19288],["10-serve.js",19426],["10-burger.js",19712],["10-house.js",21209],["10-style.js",21531],["10-cave.js",23099],["10-arcade.js",23324],["10-crush.js",23545],["10-twofold.js",23749],["10-claw.js",24065],["10-booth.js",24250],["10-coop.js",24397],["10-egg.js",24838],["10-hive.js",24950],["11-sfx.js",25132],["12-compost-chat.js",25427],["12-safety.js",25589],["12-pinboard.js",25679],["12-records.js",25758],["12-polish.js",25802],["12-likes.js",25979],["12-levels.js",26102],["12-juice.js",26227],["12-portal.js",26447],["12-first.js",26536],["13-loop.js",26660]],"gl":3,"b":29939};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798147709',
+      release: 'garden@1798148019',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798147709'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798148019'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -709,9 +709,8 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 .aqf .c{font-size:13px;color:#9f9ca2;min-height:15px}
 .aqf.no{background:transparent;border-style:dashed;border-color:#b5aa93;color:#9f9ca2}
 
-/* the mailbox: letters and the album of visitors */
+/* the mailbox: letters */
 #mailM .mailp{width:min(460px,100%)}
-#mailTabs{margin-top:10px}
 .mltl{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .mlt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#ffffff;border:2px solid var(--ink);padding:8px 10px;font:inherit;font-size:15px;line-height:1.2;color:var(--ink);cursor:pointer}
 .mlt .mt{flex:1;min-width:0}
@@ -732,13 +731,6 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 .mlv .mgift{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px}
 .mlv .mgift:disabled{opacity:.55;cursor:default}
 .mlback{display:block;margin:10px 0 0;background:none;border:0;font:inherit;font-size:15px;color:#9f9ca2;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px;padding:0}
-.zgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.zc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 8px;background:#ffffff;border:2px solid var(--ink);font-size:14px;line-height:1.15;text-align:center}
-.zc canvas{width:84px;height:78px;image-rendering:pixelated}
-.zc .c{font-size:13px;color:#9f9ca2}
-.zc .h{font-size:12px;line-height:1.3;color:#9f9ca2;padding:0 2px}
-.zc.no{background:transparent;border-style:dashed;border-color:#b5aa93;color:#9f9ca2}
-@media (max-width:420px){.zc canvas{width:56px;height:52px}}
 
 /* the night sky (telescope, treehouse window): the canvas at a whole-number scale */
 #skyM .skyp{width:min(560px,100%)}
@@ -2633,7 +2625,6 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 <div class="modal" id="mailM">
   <div class="askp mailp" role="dialog" aria-labelledby="mailT">
     <div class="askt" id="mailT">Mailbox</div>
-    <div class="tabs" id="mailTabs"><button type="button" data-t="l" class="on">Letters</button><button type="button" data-t="a">Album</button></div>
     <div id="mailBody"></div>
     <button class="gclose" id="mailNo" type="button">Close</button>
   </div>
@@ -4019,6 +4010,7 @@ function gsJadeJetty(){R(BOARD.x0,BOARD.y-2,BOARD.x1-BOARD.x0,3,'#c69f72');R(BOA
    its code and everyone's things on it stay, so it can come back by setting this to false */
 const ISLE_OFF=true;
 const BURGER_OFF=true;   /* Burgermeister kiosk island out (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): gone from the world map, openBurgermeister() does nothing; code and local scores stay */
+const KITCHEN_OFF=true;   /* the cottage's kitchen out for now (Sisi, 24 Dec 2026: "entferne Küche for now"): no doorway, no oven to buy; its code (03-kitchen.js), bought ovens and cooked dishes stay */
 /* ================= cottage (inside) ================= */
 const RW=212, RH=212, WALL=54, HDX=16, HDY=40;
 let scene='garden', RX=0, RY=0, houseNear=null, napT=0, napping=false, deskSit=false;
@@ -4048,6 +4040,7 @@ function hbFoot(id,[dx,dy]){const P=CB[id],u=P.r.reduce((a,b)=>[Math.min(a[0],b[
 function hbRects(id,off){const o=off||hbOff(id);if(!o[0]&&!o[1])return CB[id].r;return [hbFoot(id,o)];}
 [['desk',1],['bed',2],['shelf',3],['rec',4],['ward',6]].forEach(([pc,i])=>{const o=HOBJ[i],bx=o.x,by=o.y,bb=o.box;
   Object.defineProperties(o,{x:{get:()=>bx+hbOff(pc)[0]},y:{get:()=>by+hbOff(pc)[1]},box:{get:()=>{const [dx,dy]=hbOff(pc);return [bb[0]+dx,bb[1]+dy,bb[2]+dx,bb[3]+dy];}}});});
+if(KITCHEN_OFF)HOBJ.splice(5,1);   /* the doorway's entry; only after the line above, which counts places in HOBJ */
 function roomOrigin(){if(scene==='house'&&hroom===4){forestOrigin();return;}   // the forest is bigger than the screen
   const top=Math.ceil((56+SAT)/S),bot=Math.ceil((112+SAB)/S),avail=H-top-bot;
   if(scene==='house'&&hroom===5){cafeOrigin(top,bot);return;}   // the café: a little house as wide as a phone screen
@@ -4068,7 +4061,7 @@ function houseBlocked(x,y){
   if(hroom===6)return barnBlocked(x,y);
   if(xmasOn()&&(([dx,dy])=>x>180+dx&&x<210+dx&&y>178+dy&&y<190+dy)(hbOff('plant'))) return true;   /* the tree's presents (the tree stands where the plant does) */
   const inDoor=Math.abs(x-RW/2)<12;
-  if(x<8||x>RW-8&&!(y>KDOOR.y0&&y<KDOOR.y1)||y<WALL+10) return true;
+  if(x<8||x>RW-8&&(KITCHEN_OFF||!(y>KDOOR.y0&&y<KDOOR.y1))||y<WALL+10) return true;
   if(y>RH-3&&!inDoor) return true;
   for(const id of CB_IDS)for(const [a,b,c,d] of hbRects(id)) if(x>a&&x<c&&y>b&&y<d) return true;
   if(hfBlocked(x,y)) return true;   /* sofa, coffee table, plant shelf, lamp: where you dragged them (10-coins.js) */
@@ -4123,7 +4116,7 @@ function houseUpdate(dt,t){
   if(hroom===5){cafeUpdate(dt,t);return;}
   if(hroom===6){barnUpdate(dt,t);return;}
   if(av.y>RH+1){exitHouse();return;}
-  if(av.x>RW+2){enterKitchen();return;}
+  if(!KITCHEN_OFF&&av.x>RW+2){enterKitchen();return;}
   deskSpot();
   houseNear=null; let bd=1e9;
   for(const o of HOBJ){if(o.own&&visiting)continue;const d=Math.hypot(av.x-o.x,av.y-o.y);if(d<28&&d<bd){bd=d;houseNear=o;}}
@@ -4205,7 +4198,7 @@ function renderHouse(t){
   R(0,WALL,RW,RH-WALL,'#dfa868');
   for(let y=WALL+9;y<RH;y+=10)R(0,y,RW,1,'#c99b5c');
   for(let row=0,y=WALL;y<RH;y+=10,row++)for(let x=(row%2)*24+12;x<RW;x+=48)R(x,y,1,9,'#c99b5c');
-  drawHouseShadows();drawKitchenDoor();
+  drawHouseShadows();if(!KITCHEN_OFF)drawKitchenDoor();
   R(RW/2-12,RH,24,4,'#c99b5c');R(RW/2-12,RH+3,24,1,'#cf9670');   // the doorway: a gap in the wall, nothing sticks out
   // wall
   R(0,0,RW,WALL,'#f6ead2');R(0,0,RW,3,'#d9c4a3');R(0,WALL-5,RW,5,'#dab78c');R(0,WALL-5,RW,1,'#caa476');
@@ -12575,7 +12568,7 @@ function gardenDown(e){
   if(onPondTap(lx,ly)){goFish();return;}
   if(lx>=BOARD.x0-4&&lx<=BOARD.x1+2&&Math.abs(ly-BOARD.y)<8&&!av.swim&&!poolIce()){av.run=false;av.target={x:BOARD.x1-3,y:BOARD.y,onArrive:()=>{av.target={x:BOARD.x0+2,y:BOARD.y,onArrive:()=>startJump(BOARD.x0-20,BOARD.y+4,true)};}};return;}
   if(!moving&&catStandAt(lx,ly)){av.run=false;av.target={x:CAT_STAND.x+14,y:CAT_STAND.y+2,onArrive:()=>{av.dir=-1;openShop();}};try{Sfx.click();}catch(e){}return;}   /* the catalogue on its stand */
-  if(!moving&&mailboxAt(lx,ly)){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}   /* gifts first (10-gift.js) */
+  if(!moving&&mailboxAt(lx,ly)&&(!visiting||giftFriend())){av.run=false;av.target={x:MAILBOX.x+4,y:MAILBOX.y+5};if(!giftMailTap())openMail();return;}   /* gifts first (10-gift.js) */
   if(porchTap(lx,ly))return;   /* the porch bench and today's neighbour (10-house.js) */
   if(gsty().house==='conservatory'&&Math.abs(lx-HX)<59&&ly>HB-78&&ly<HB+2){
     if(Math.hypot(lx-HX,ly-HB+49)<17)daSecret();else goToDoor();return;}
@@ -17638,11 +17631,11 @@ function hfList(nt){return hfMarks().concat(HF_MOVE.filter(id=>id!=='rug'&&hereO
   return {y:y+(up?.5:0),d:()=>{if(up&&binEl.classList.contains('hot'))return;   /* over the box: it is already going in */if(up){g.globalAlpha=.22;ell(x+(id==='pshelf'?12:0),y,id==='sofa'?22:12,3,'#3b2a22');g.globalAlpha=1;}const yy=y-up;
     if(id==='sofa')drawSofa(x,yy);else if(id==='ctab')drawCoffeeTable(x,yy);else if(id==='pshelf')drawPlantShelf(x,yy);
     else{g.save();g.translate(x-39,yy-130);drawFloorLamp(nt>.3);g.restore();}}};}));}
-/* may a thing stand here? inside the room, out of both doorways, off every other piece of furniture */
+/* may a thing stand here? inside the room, out of the doorways, off every other piece of furniture */
 function hfFree(id,x,y){if(id==='rug')return true;const fix=hfFix(id),moved=!fix||x||y,A=hfFeet(id,[x,y],moved);
   const ov=(a,b)=>a[0]<b[2]-3&&a[2]>b[0]+3&&a[1]<b[3]-3&&a[3]>b[1]+3;   /* a few pixels may touch, as the cottage's own pieces do */
   for(const a of A){if(moved&&(a[0]<3||a[2]>RW-3||a[1]<(fix?WALL-16:WALL)||a[3]>RH-3))return false;
-    if(ov(a,[RW/2-15,RH-26,RW/2+15,RH+4])||ov(a,[RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
+    if(ov(a,[RW/2-15,RH-26,RW/2+15,RH+4])||!KITCHEN_OFF&&ov(a,[RW-34,KDOOR.y0-8,RW+4,KDOOR.y1+6]))return false;
     if(xmasOn()&&id!=='plant'){const [px,py]=hfAt('plant');if(ov(a,[180+px,178+py,210+px,190+py]))return false;}
     for(const o of CB_IDS.concat(HF_MOVE))if(o!==id&&o!=='rug'&&hfHere(o)&&hfFeet(o,hfAt(o)).some(b=>ov(a,b)))return false;}
   return true;}
@@ -18440,60 +18433,62 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '.......................................kkk...........',
-  '......................................kwwk...........',
-  '......................................kwk............',
-  '......................................kwk............',
-  '......................................kwk............',
-  '.........................et...........kwk............',
-  '.........................et..........kwvk............',
-  '...........kkkk.........et...........kwvk............',
-  '..........kttttk........tT...........kwvk............',
-  '.........kettttk.......etTT..........kwvk............',
-  '.........kettttk.......tT.TT.........kwvk............',
-  '.........kettttk..........TT.........kwvk............',
-  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
-  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
-  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
-  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
-  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
-  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
-  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
-  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
-  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
-  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
-  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
-  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
-  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
-  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
-  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
-  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
-  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
-  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
-  '....kkttTTTTTkk.................kttttrrtTTTk.........',
-  '......kkkkkkk....................ktttttTTTk..........',
-  '.................................kktttTTTkk..........',
-  '...................................kkkkkk............'];
-const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
-   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
+  '.........................................kkk...........',
+  '........................................kEEk...........',
+  '.......................................kEekk...........',
+  '.......................................kek.............',
+  '........khhkk.............ts...........kek.............',
+  '.......kBBhhkk...........tst...........kek.............',
+  '.......kbBhBBk.........tstT...........kkkkk............',
+  '.......kbbBBBk........tstT............kestk............',
+  '.......kbbbBBkk.......tT.tT...........kestk............',
+  '........kbbbBkkkkkkk.....tT....kkkkkkkkkkkkkkkkk.......',
+  '........kbbbbhhhhhhhkk....tTkkkpppppppppppppppRRkk.....',
+  '........kbbbbbbbbbbbbk....kRRpppRRRRRRRRRRRRRRRRRRk....',
+  '.......kkkkkkkkbbbbbbk....kRRrrrrrrrrrrrrrrrrrrrrrkkkkk',
+  '.....kkpppppppkkkkkkkk....kRrrrrrrrrrrrrrrrrrrccccckyYk',
+  '....kpppRRRRRRRRkkkk......krrrrrrrrrcwcrrrrrrrcCCCkkyYk',
+  '...kppRRrrrrrrrrRRkk......krrrrrrrrcwwwcrrrrrrckkkkkyyk',
+  '..kRRrrrkkkkkkkrrrRRk.....krccccccrwwywwrccccrrccckkyyk',
+  '.kRRrrkkkkkkkkkkkrrrrk....krrrrrrrrcwwwcrrrrrrckkkkkkkk',
+  '.krrrkkkkkkkkkkkkkrrrk....kkrrrrrrrrcwcrrrrrrrccccck...',
+  'krrrkkkkkkkkkkkkkkkrrrkkkkkkrrrrrrrrrrrrrrrrrrckkkkk...',
+  'krrkkkkkkkkkkkkkkkkkrrkrrrrqkrrrrrrrkkkkkkkkkrccccck...',
+  'kkkk...............kkrrkqqqqkrrrrrkkppppppppkkckkkkk...',
+  '.....................krrkqqqkrrrrkpRRkkkkkkRRkkcccck...',
+  '.....................krrkqqqkrrrkRRkkkkkkkkkkRRkkkkk...',
+  '.....................krrkeeekrrrkRkkkkkkkkkkkkRrrrrk...',
+  '......................krktttkrrkRkkkkkkkkkkkkkkRrrrk...',
+  '......................krEEEEEErkRkkkkkkkkkkkkkkkrrkk...',
+  '......................kkttttttkkrkkkkkkkkkkkkkkkrkk....',
+  '......................kkkkkkkkkkkk.............kkk.....',
+  '......................kkkEEEEEkkkk.....................',
+  '........................kteeetk........................',
+  '........................kkkkkkk........................'];
+const TRAC_COL2={k:'#2a2430',t:'#424554',T:'#383846',e:'#787e90',s:'#62646f',E:'#a0a5b4',r:'#aa263c',R:'#d03448',p:'#ff6862',q:'#6c102c',c:'#f0dcb2',C:'#d4b88e',w:'#fffdf7',y:'#f0c452',Y:'#fce08c',b:'#6c4024',B:'#8e562c',h:'#b06c3c'};   /*palette:off*/ /* the colours of her third picture */
+/* the open one, after Sisi's third picture (24 Dec 2026, "Traktor sollte eher so aussehen"): crimson, daisy on the bonnet, brown seat, cream
+   hubs; the size stays ("bisschen zu groß" before). The art is the body, tracWheel2 puts the wheels in front of it: middle,
+   radius, hub, lugs. The steering wheel has no black outline (Sisi: "intensiv schwarz") */
+const TRAC_WHEELS2=[[11.5,26.5,10,5,10],[40.5,29.5,7,3.4,8]];
+function tracWheel2(p,x,y,turn){for(const [cx,cy,r,hub,lugs] of TRAC_WHEELS2){const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d>r+.3)continue;
+    if(d<=hub){const big=hub>4;if(Math.max(Math.abs(dx),Math.abs(dy))<=1.6&&Math.abs(dx)+Math.abs(dy)<=(big?3:2))return dx*(turn?-1:1)<0&&dy<0?'R':'r';
+      return big&&d>2.6&&d<=4.2&&(turn?dx<0:dy<0)?'C':'c';}
+    if(d<=hub+.8||d>r-.75||d>r-1.8&&Math.cos(Math.atan2(dy,dx)*lugs+(turn?Math.PI:0))<-.55)return 'k';
+    return dy>r*.62?'T':'t';}
+  return p;}
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:55,h:37,ax:27,ay:36,pipe:[42,-1],lamp:35}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
-function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
+function tracBake(K,turn,both){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
   const at=(x,y)=>(K.art[y]||'')[x]||'.';
-  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f)p=turn(p,x,y,at);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
+  for(let y=0;y<K.h;y++)for(let x=0;x<K.w;x++){let p=at(x,y);if(f||both)p=turn(p,x,y,at,f);if(p!=='.'){c.fillStyle=K.col[p];c.fillRect(x,y,1,1);}}
   return k;});}
 TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=>Math.hypot(x-wx,y-wy)<(i?8:12.5));
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y,at,f)=>tracWheel2(p,x,y,f),true);
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
@@ -18769,29 +18764,28 @@ addEventListener('keydown',e=>{if(document.activeElement&&document.activeElement
 // automated checks
 window.__gunSpot=()=>window.__garden(GUN_AT[0],GUN_AT[1]-6);window.__fireSpot=()=>window.__garden(FIRE.x,FIRE.y-8);
 window.__toys=()=>({gun:!!gun,bubs:bubs.length,seat:fireSeat,mallow:mallowStage(),me:window.__garden(av.x,av.y-12)});
-/* ================= visitors: animals that drop by, the mailbox and the album ================= */
+/* ================= visitors: animals that drop by, the mailbox ================= */
 // Every garden gets visits in two-hour slots. Who comes is worked out from the garden's id, the slot and what stands in
-// the garden, so no server is needed and a friend who visits sees the same animals. Visits while you are away pile up
-// as a note in the mailbox, with a small gift; the album keeps everyone who has come by. Every Monday a letter looks
-// back on the week (Sisi, 3 Dec 2026).
+// the garden, so no server is needed and a friend who visits sees the same animals. The visits
+// are still counted, but shown nowhere: no letters (Sisi, 15 Dec 2026) and no album any more (Sisi, 24 Dec 2026).
 const ZOO_SLOT=7200000, ZOO_BACK=36, MAILBOX={x:94,y:166};
 const Z_DAY=[[7,19]], Z_DUSK=[[5,9],[17,21]];
 const ZOO=[
-  {k:'sparrow',n:'Sparrow',pl:'sparrows',p:.55,c:1,hr:Z_DAY,gift:'a little feather',hint:'Drops in on most days.',hb:[9,8]},
-  {k:'robin',n:'Robin',pl:'robins',p:.5,c:1,hr:Z_DAY,mo:[10,11,0,1,2],gift:'a red feather',hint:'A winter guest, November to March.',hb:[9,8]},
-  {k:'duck',n:'Duck',pl:'ducks',p:.4,c:1,hr:[[6,20]],gift:'a smooth pebble',hint:'Paddles on the pond by day.',hb:[13,10]},
-  {k:'squirrel',n:'Squirrel',pl:'squirrels',p:.3,c:1,hr:[[7,18]],gift:'a hazelnut',hint:'Comes down from the trees by day.',hb:[11,12]},
-  {k:'butterfly',n:'Butterfly',pl:'butterflies',p:.45,c:1,hr:[[9,18]],mo:[2,3,4,5,6,7,8,9],need:z=>z.beds>0,gift:'a petal',hint:'Visits flower beds, spring to autumn.',hb:[10,8]},
-  {k:'rabbit',n:'Rabbit',pl:'rabbits',p:.35,c:1,hr:Z_DUSK,need:z=>z.plants>0,gift:'a clover leaf',hint:'Nibbles near your plants at dawn and dusk.',hb:[11,12]},
-  {k:'finch',n:'Goldfinch',pl:'goldfinches',p:.5,c:1,hr:Z_DAY,need:z=>z.own('bird'),gift:'a yellow feather',hint:'Pecks seeds under a birdhouse.',hb:[9,8]},
-  {k:'frog',n:'Frog',pl:'frogs',p:.35,c:1,hr:[[18,7]],orRain:1,gift:'a lily pad',hint:'Sits by the pond in the evening, and in the rain.',hb:[9,7]},
-  {k:'snail',n:'Snail',pl:'snails',p:.7,c:1,rain:1,gift:'a tiny shell',hint:'Only comes out when it rains.',hb:[10,7]},
-  {k:'hedgehog',n:'Hedgehog',pl:'hedgehogs',p:.35,c:2,hr:[[21,5]],gift:'a crunchy leaf',hint:'Snuffles round the compost at night.',hb:[12,8]},
-  {k:'owl',n:'Owl',pl:'owls',an:1,p:.3,c:3,hr:[[20,6]],need:z=>z.own('lant'),gift:'a soft feather',hint:'Looks for a lantern to sit on at night.',hb:[10,12]},
-  {k:'fox',n:'Fox',pl:'foxes',p:.3,c:3,hr:[[19,3]],need:z=>z.own('fire'),gift:'a smooth stick',hint:'Warms up by a campfire at night.',hb:[20,12]},
-  {k:'heron',n:'Heron',pl:'herons',p:.25,c:3,hr:[[5,11]],need:z=>z.own('flam'),gift:'a fish scale',hint:'Fishes in the morning, if a flamingo keeps it company.',hb:[12,24]},
-  {k:'deer',n:'Deer',pl:'deer',p:.14,c:5,hr:Z_DUSK,need:z=>z.own('arch'),gift:'a sprig of heather',hint:'Shy. Steps through a rose arch at dawn or dusk.',hb:[18,22]},
-  {k:'mole',n:'Mole',pl:'moles',p:.1,c:3,need:z=>z.plants>=3,gift:'an old button',hint:'Digs where lots of plants grow.',hb:[13,8]},
+  {k:'sparrow',n:'Sparrow',pl:'sparrows',p:.55,c:1,hr:Z_DAY,gift:'a little feather',hb:[9,8]},
+  {k:'robin',n:'Robin',pl:'robins',p:.5,c:1,hr:Z_DAY,mo:[10,11,0,1,2],gift:'a red feather',hb:[9,8]},
+  {k:'duck',n:'Duck',pl:'ducks',p:.4,c:1,hr:[[6,20]],gift:'a smooth pebble',hb:[13,10]},
+  {k:'squirrel',n:'Squirrel',pl:'squirrels',p:.3,c:1,hr:[[7,18]],gift:'a hazelnut',hb:[11,12]},
+  {k:'butterfly',n:'Butterfly',pl:'butterflies',p:.45,c:1,hr:[[9,18]],mo:[2,3,4,5,6,7,8,9],need:z=>z.beds>0,gift:'a petal',hb:[10,8]},
+  {k:'rabbit',n:'Rabbit',pl:'rabbits',p:.35,c:1,hr:Z_DUSK,need:z=>z.plants>0,gift:'a clover leaf',hb:[11,12]},
+  {k:'finch',n:'Goldfinch',pl:'goldfinches',p:.5,c:1,hr:Z_DAY,need:z=>z.own('bird'),gift:'a yellow feather',hb:[9,8]},
+  {k:'frog',n:'Frog',pl:'frogs',p:.35,c:1,hr:[[18,7]],orRain:1,gift:'a lily pad',hb:[9,7]},
+  {k:'snail',n:'Snail',pl:'snails',p:.7,c:1,rain:1,gift:'a tiny shell',hb:[10,7]},
+  {k:'hedgehog',n:'Hedgehog',pl:'hedgehogs',p:.35,c:2,hr:[[21,5]],gift:'a crunchy leaf',hb:[12,8]},
+  {k:'owl',n:'Owl',pl:'owls',an:1,p:.3,c:3,hr:[[20,6]],need:z=>z.own('lant'),gift:'a soft feather',hb:[10,12]},
+  {k:'fox',n:'Fox',pl:'foxes',p:.3,c:3,hr:[[19,3]],need:z=>z.own('fire'),gift:'a smooth stick',hb:[20,12]},
+  {k:'heron',n:'Heron',pl:'herons',p:.25,c:3,hr:[[5,11]],need:z=>z.own('flam'),gift:'a fish scale',hb:[12,24]},
+  {k:'deer',n:'Deer',pl:'deer',p:.14,c:5,hr:Z_DUSK,need:z=>z.own('arch'),gift:'a sprig of heather',hb:[18,22]},
+  {k:'mole',n:'Mole',pl:'moles',p:.1,c:3,need:z=>z.plants>=3,gift:'an old button',hb:[13,8]},
 ];
 const zooA=k=>ZOO.find(a=>a.k===k);
 
@@ -18813,7 +18807,7 @@ function zooCtx(){let rain=false;try{const k=wxKind(WX.c);rain=k==='rain'||k==='
   return {own:hereOwns,plants:open_(projects()).length,beds:open_(skills()).length,rain};}   // locked plants count for nobody, so friends see the same animals
 const zooGid=()=>visiting?String(visiting.id||''):(myId||'me');
 
-/* ---------- the album and the letters: in this browser, and in gardens/<you>/x/zoo ---------- */
+/* ---------- the visits and the letters: in this browser, and in gardens/<you>/x/zoo ---------- */
 function zooClean(o){
   o=o&&typeof o==='object'?o:{};const int=(v,m)=>Number.isFinite(+v)&&+v>0?Math.min(m,Math.floor(+v)):0,str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
   const kk=e=>Array.isArray(e)&&/^[a-z]{2,10}$/.test(String(e[0])),a={};
@@ -18842,8 +18836,7 @@ const zooPad=n=>String(n).padStart(2,'0');
 const zooDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+zooPad(d.getMonth()+1)+'-'+zooPad(d.getDate());};
 function zooWeekKey(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return zooDay(d.getTime());}   // the Monday of that week
 // count one visit of an animal in a slot, once (the same slot is never counted twice, also not on a second device)
-function zooCount(Z,k,s){const e=Z.a[k]||(Z.a[k]={n:0,s:0,d:''});if(s<=e.s)return false;e.n++;e.s=s;if(!e.d)e.d=zooDay(zooStart(s));if(e.n===1)zooFresh[k]=1;return true;}
-let zooFresh={};
+function zooCount(Z,k,s){const e=Z.a[k]||(Z.a[k]={n:0,s:0,d:''});if(s<=e.s)return false;e.n++;e.s=s;if(!e.d)e.d=zooDay(zooStart(s));return true;}
 function zooLetter(L){const Z=zooState();if(Z.m.some(m=>m.i===L.i))return;Z.m.unshift(Object.assign({r:0,g:0,c:0,l:[]},L));Z.m=Z.m.slice(0,24);}
 // the slots that went by since the last look: who came, a note with their gifts; on a new week a letter about the last one
 function zooTally(){
@@ -18852,7 +18845,7 @@ function zooTally(){
   const z=Object.assign(zooCtx(),{rain:false}),got=[];
   for(let s=Math.max(Z.t+1,cur-ZOO_BACK);s<cur;s++)zooWho(myId,s,z).forEach(a=>{if(zooCount(Z,a.k,s))got.push([a.k,s]);});
   let ch=cur-1>Z.t;if(ch)Z.t=cur-1;
-  /* Sisi, 15 Dec 2026: "Zu viele Briefe, sollte eher von Freunden kommen": animals still come and go into the album, but
+  /* Sisi, 15 Dec 2026: "Zu viele Briefe, sollte eher von Freunden kommen": animals still come and are counted, but
      write no letters any more, and there is no weekly letter; the mailbox holds what friends did (mailFriendL) */
   const wk=zooWeekKey(now);if(Z.w!==wk){Z.w=wk;ch=true;}
   if(ch||got.length)zooSave();
@@ -18924,14 +18917,14 @@ function zooItems(t,night){
   L.push({y:MAILBOX.y,d:()=>drawMailbox(t)});
   return L;
 }
-// a tap on an animal: it hops, a heart, and you say who it is (new ones: that it is new in the album)
+// a tap on an animal: it hops, a heart, and you say who it is
 function zooTapAt(lx,ly){
   for(const o of zooNow){const [w,h]=o.a.hb,x=o.sx??o.x,y=o.sy??o.y;
     if(Math.abs(lx-x)<w/2+3&&ly>y-h-3&&ly<y+4){
       o.hop=.4;try{o.a.k==='duck'?Sfx.quack():Sfx.hop();}catch(e){}
       spawn({kind:'heart',x,y:y-h-2,vy:-10,life:1});
       const nm=(o.a.an?'An ':'A ')+o.a.n.toLowerCase();
-      if(!visiting&&zooFresh[o.a.k]){delete zooFresh[o.a.k];sayFish(nm+'! New in your album.',2600);}else sayFish(nm+'!',1800);
+      sayFish(nm+'!',1800);
       return true;}}
   return false;
 }
@@ -18950,7 +18943,7 @@ function drawMailbox(t){
   giftParcel(t);   /* a friend's gift waits (10-gift.js) */
 }
 
-/* ---------- the animals: x,y = feet on the ground, d = facing (1 right, -1 left); sil = one colour for the album ---------- */
+/* ---------- the animals: x,y = feet on the ground, d = facing (1 right, -1 left); sil = one colour, as a silhouette ---------- */
 function zooDraw(k,x,y,t,d,ph,night,sil){
   const P=(dx,dy,w,h,c)=>R(d>0?x+dx:x-dx-w+1,y+dy,w,h,sil||c);
   const sh=r=>{if(sil)return;X.globalAlpha=.22;ell(x,y,r,1,'#10241a');X.globalAlpha=1;};
@@ -19032,18 +19025,16 @@ const ZOO_DRAW={
     if(h){P(-2,-3-h,5,h,'#2d2d35');P(-1,-4-h,3,1,'#2d2d35');P(-1,-3-h,1,1,'#2d2d35');P(2,-3-h,2,1,'#f4a7b9');P(1,-4-h,1,1,'#9f9ca2');if(h>2){P(-3,-4,1,1,'#f4a7b9');P(3,-4,1,1,'#f4a7b9');}}},
 };
 
-/* ---------- the mailbox: letters and the album ---------- */
+/* ---------- the mailbox: your letters; at a friend's only the paper to write on (10-letter.js) ---------- */
 const mailM=document.getElementById('mailM');
-let mailTab='l', mailOpenI=null, mailHost=null;
+let mailOpenI=null;
 function openMail(){
-  mailTab=visiting?'a':'l';mailOpenI=null;mailHost=null;ltrTo=null;ltrSent=null;try{Sfx.paper();}catch(e){}
-  if(visiting){const vid=String(visiting.id||'');if(window.__zoo&&/^[\w-]{1,64}$/.test(vid))window.__zoo.load(vid).then(d=>{mailHost=zooClean(d);if(mailM.classList.contains('show'))renderMail();}).catch(()=>{});}
+  mailOpenI=null;ltrTo=null;ltrSent=null;try{Sfx.paper();}catch(e){}
   renderMail();mailM.classList.add('show');
 }
 function closeMail(){mailM.classList.remove('show');ltrTo=null;ltrSent=null;}
 document.getElementById('mailNo').onclick=closeMail;
 mailM.addEventListener('click',e=>{if(e.target===mailM)closeMail();});
-document.querySelectorAll('#mailTabs button').forEach(b=>b.onclick=()=>{mailTab=b.dataset.t;mailOpenI=null;ltrTo=null;renderMail();});
 const zooNum=['no','a','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const zooCnt=(n,a)=>n===1?(a.an?'an ':'a ')+a.n.toLowerCase():(zooNum[n]||n)+' '+a.pl;
 const zooList=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
@@ -19068,7 +19059,7 @@ function mailTitle(L){
 }
 function mailParas(L){
   if(L.k==='f')return L.f==='letter'&&!L.pic&&!L.drw&&!L.g?[cleanText(L.txt)]:[];
-  if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too. The album keeps everyone who has come by.'];
+  if(L.k==='h')return ['Friends write here: letters, and when they water your plants or leave you a gift.','Animals visit your garden too.'];
   if(L.k==='w'){const x=L.x||{},P=[];
     P.push(!x.n?'No watering this week. The garden is patient.':x.n===1?'You watered once this week.':'You watered '+x.n+' times, on '+(x.d===1?'one day':x.d+' days')+'.');
     if(x.top)P.push(x.top+' got the most care.');
@@ -19133,22 +19124,9 @@ const mailFrRead=m=>mailFrSet().has(m.i);
 function mailFrMark(m){const s=mailFrSet();if(s.has(m.i))return;s.add(m.i);try{localStorage.setItem('garden-fmail-'+(myId||'me'),JSON.stringify([...s].slice(-200)));}catch(e){}}
 const mailAll=Z=>mailFriendL().concat(Z.m.filter(m=>m.k==='h')).sort((a,b)=>b.t-a.t);
 function renderMail(){
-  const own=!visiting,Z=own?zooState():(mailHost||{a:{},m:[]}),body=document.getElementById('mailBody');body.innerHTML='';
+  const Z=zooState(),body=document.getElementById('mailBody');body.innerHTML='';
   if(ltrTo){ltrRender(body);return;}
-  document.getElementById('mailT').textContent=own?'Mailbox':((visiting.data&&visiting.data.name)||'Friend')+'’s album';
-  const tabs=document.getElementById('mailTabs');tabs.style.display=own?'':'none';
-  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===mailTab));
-  if(mailTab==='a'||!own){
-    const seen=ZOO.filter(a=>Z.a[a.k]&&Z.a[a.k].n);
-    const sub=document.createElement('p');sub.className='stillsub';
-    sub.textContent=seen.length?seen.length+' of '+ZOO.length+' have come by.':(own?'Nobody yet. Come back later, animals visit while you are away.':'Nobody has come by yet.');
-    const grid=document.createElement('div');grid.className='zgrid';
-    ZOO.forEach(a=>{const e=Z.a[a.k],n=e&&e.n||0,d=document.createElement('div');d.className='zc'+(n?'':' no');
-      const nm=document.createElement('span');nm.className='n';nm.textContent=n?a.n:'???';
-      const c=document.createElement('span');c.className=n?'c':'h';c.textContent=n?(n===1?'1 visit':n+' visits'):a.hint;
-      d.append(animalCanvas(a.k,!!n),nm,c);grid.appendChild(d);});
-    body.append(sub,grid);return;
-  }
+  document.getElementById('mailT').textContent='Mailbox';
   const L=mailOpenI&&mailAll(Z).find(m=>m.i===mailOpenI);
   if(L){
     if(L.k==='f')mailFrMark(L);else if(!L.r){L.r=1;zooSave();}
@@ -19190,7 +19168,7 @@ function renderMail(){
   body.appendChild(list);
 }
 
-// test hooks: screen spots of the mailbox and of an animal, the album, and letting time pass
+// test hooks: screen spots of the mailbox and of an animal, the counted visits, and letting time pass
 window.__mailSpot=()=>[(VX+MAILBOX.x)*S,(OY+MAILBOX.y-10-camR)*S];
 window.__zooSpot=k=>{zooRefresh();const o=zooNow.find(o=>o.a.k===k);if(!o)return null;return [(VX+(o.sx??o.x))*S,(OY+(o.sy??o.y)-4-camR)*S];};
 window.__zooState=()=>JSON.parse(JSON.stringify(zooClean(zooState())));
@@ -20678,7 +20656,7 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c99b5c');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#d9c4a3');I(6,6,1,1,'#d9c4a3');I(8,6,1,1,'#d9c4a3');}}
 /* ================= a gift in a friend's mailbox (Sisi, 15 Dec 2026: "viel mit Freunden interagieren") =================
-   At a friend's, the mailbox opens a sticker card: everything in your crate, one word each, and the album. Tap one and it
+   At a friend's, the mailbox opens a sticker card: everything in your crate, one word each, and paper to write on. Tap one and it
    goes into the mailbox: one gift a day per friend, written only in your own row (gardens/<you>/x/gift-<friend>, bridge
    __gift). At home your game finds new gifts from friends: the flag goes up and a parcel peeks out; the mailbox gives it to
    you on a sticker card, a tap puts it in your crate (veg row gs remembers how far you took them). Not in the portal build. */
@@ -20693,8 +20671,6 @@ function giftMine(){const id=visiting&&visiting.id;if(!id)return null;
   if(giftRowHost!==id){giftRowHost=id;giftRow={d:'',n:'',k:'',at:0};window.__gift.mine(id).then(d=>{if(d&&giftRowHost===id&&d.at>giftRow.at)giftRow=d;}).catch(()=>{});}
   return giftRow;}
 const giftSentToday=()=>{const r=giftMine();return !!r&&!!r.k&&r.d===giftDay();};
-/* the envelope sticker that opens the album (the friend's animals) */
-const GIFT_ALBUM=P=>{P(1,4,14,10,'#fffdf7');P(1,13,14,1,'#d9c4a3');for(let i=0;i<6;i++){P(1+i,4+i,1,1,'#d9c4a3');P(14-i,4+i,1,1,'#d9c4a3');}P(7,9,2,2,'#d9483b');P(11,5,3,3,'#a8e0da');};
 function giftCell(word,img,on){const b=document.createElement('button');b.type='button';b.className='acell amc';b.setAttribute('aria-label',word);
   const w=document.createElement('b');w.textContent=word;b.append(img,w);b.onclick=e=>{e.stopPropagation();on();};return b;}
 function giftPlace(){const [sx,sy]=window.__garden?window.__garden(MAILBOX.x,MAILBOX.y-26):[innerWidth/2,innerHeight/2],w=giftCard.offsetWidth||220,h=giftCard.offsetHeight||100;
@@ -20707,7 +20683,7 @@ function giftOpen(){
   if(ltrCan(visiting.id)){const l=document.createElement('img');l.alt='';l.src=hudSticker(LTR_STK);giftCard.appendChild(giftCell('Letter',l,()=>{giftClose();ltrWrite(visiting.id);}));
     const pi=document.createElement('img');pi.alt='';pi.src=hudSticker(LTR_PIC_STK);giftCard.appendChild(giftCell('Picture',pi,()=>{giftClose();ltrWrite(visiting.id,'p');}));
     const vi=document.createElement('img');vi.alt='';vi.src=hudSticker(LTR_V_STK);giftCard.appendChild(giftCell('Voucher',vi,()=>{giftClose();ltrWrite(visiting.id,'v');}));}
-  const a=document.createElement('img');a.alt='';a.src=hudSticker(GIFT_ALBUM);giftCard.appendChild(giftCell('Album',a,()=>{giftClose();openMail();}));
+  if(!giftCard.firstChild)return;
   giftCard.classList.add('show');giftPlace();try{Sfx.paper();}catch(e){}}
 function giftSend(k){const m=vgMine(),r=giftMine();if(!r||giftSentToday()||!(m.b[k]>0))return;giftClose();
   m.b[k]--;if(!m.b[k])delete m.b[k];vgSave();
@@ -20929,8 +20905,8 @@ function ltrVCanvas(){const c=document.createElement('canvas');c.width=38;c.heig
 function ltrStk(word,on,cls,art){const b=document.createElement('button');b.type='button';b.className='ltrstk'+(cls?' '+cls:'');b.setAttribute('aria-label',word);
   const i=document.createElement('img');i.alt='';i.src=hudSticker(art||LTR_STK);const w=document.createElement('b');w.textContent=word;b.append(i,w);b.onclick=on;return b;}
 function ltrRender(body){
-  document.getElementById('mailTabs').style.display='none';
-  const back=()=>{const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent=visiting?'Album':'All letters';
+  const back=()=>{if(visiting)return '';   /* at a friend's there is no list to go back to: the × closes */
+    const b=document.createElement('button');b.type='button';b.className='mlback';b.textContent='All letters';
     b.onclick=()=>{ltrTo=null;ltrSent=null;renderMail();};return b;};
   if(!ltrTo.id){   /* who to: an addressed envelope for each friend */
     document.getElementById('mailT').textContent=ltrTo.m==='p'?'Draw for':ltrTo.m==='v'?'Voucher for':'Write to';
@@ -24208,7 +24184,7 @@ Object.assign(VEG_ART,{
   pie:[['...kkkkk...','.kkyyyyykk.','kyyYyyYyyyk','kyrrYrrYrrk','kyyYyyYyyyk','kOOOOOOOOOk','.kkkkkkkkk.'],{k:VEG_K,y:'#dfa868',Y:'#f2d16b',r:'#cf7652',O:'#c99b5c'}],
 });
 DISHES.forEach(d=>VEG.push({k:d.k,n:d.n,bush:true,dish:true,sell:d.sell}));
-HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
+if(!KITCHEN_OFF)HUPS.push({id:'oven',n:'Oven',p:800,wood:15});SHOP.push({id:'oven',n:'Oven',p:800,g:'House'});
 const ovenOn=()=>owns('oven');
 const dishHave=d=>{const b=vgCrateB();return Object.entries(d.need).every(([k,n])=>(b[k]||0)>=n);};   /* the forest's berries count too */
 function openCookCard(msg){const have=vgCrateB(),box=vgM.querySelector('#vegL');
@@ -29958,7 +29934,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798147709"></script>
+<script src="config.js?v=1798148019"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -30133,7 +30109,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 22:28';
+  const BUILD = '24.12. 22:33';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30838,7 +30814,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     },
   };
 
-  /* ---------- visitors: the album of animals that came by and the mailbox; friends can read it for the album ---------- */
+  /* ---------- visitors: how often each animal came by (counted, shown nowhere since 24 Dec 2026) and the welcome letter ---------- */
   const zooClean = o => {
     o = o && typeof o === 'object' ? o : {};
     const int = (v, m) => (Number.isFinite(+v) && +v > 0 ? Math.min(m, Math.floor(+v)) : 0), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -31152,7 +31128,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:28';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 22:33';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

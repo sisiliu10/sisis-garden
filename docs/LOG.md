@@ -10,6 +10,19 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Lager, Lichtung, Büsche, Stein und Baumstamm bleiben frei; alles ist weiter erreichbar.
 - Offen: "cafe winter" (Blumenkasten) schlägt auch auf main fehl, nicht von dieser Änderung.
 
+## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
+- Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
+- Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
+
+## 24 Dec 2026, nachts: das Tier-Album ist weg
+- Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
+- Tiere kommen weiter vorbei, ihre Besuche werden weiter gezählt (nichts gelöscht), nur nicht mehr gezeigt.
+- Annahme: am Briefkasten von Fremden passiert jetzt nichts mehr, dort gab es nur das Album.
+
+## 24 Dec 2026, spätabends: der Traktor sieht aus wie auf Sisis neuem Bild (live)
+- Sisi (Bild): "Traktor sollte eher so aussehen". Kirschrot, Gänseblümchen auf der Haube, brauner Sitz, cremefarbene Felgen und Grill, Lampe vorn. Aus dem Bild auf 55 x 37 Spielpixel übertragen, praktisch gleich groß wie vorher.
+- Annahme: die Farben aus ihrem Bild gelten (Garden 72 hat kein Kirschrot), das Lenkrad bleibt grau ohne schwarzen Rand.
+
 ## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
 - Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
 
