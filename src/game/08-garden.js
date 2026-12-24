@@ -236,6 +236,8 @@ cvs.addEventListener('pointerdown',beginTravelTouch);
    standing lower on the screen than its hooves is drawn over it, so that one gets the tap (water, pull up, the friend card) */
 function alpBehindTap(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=alp.y)return true;
   const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=alp.y;}
+function alpBowlBehind(lx,ly){const p=peerAt(lx,ly);if(p&&p.y>=ALP_BOWL.y)return true;
+  if(alpHit(lx,ly)&&alp.y>=ALP_BOWL.y)return true;const i=floraAt(lx,ly);return i>=0&&flHere().p[i].y>=ALP_BOWL.y;}
 window.__alpAt=(x,y)=>{alp.x=alp.hx=alp.tx=x;alp.y=alp.hy=alp.ty=y;alp.next=performance.now()+1e9;};   /* the tests: the alpaca stands still here */
 function gardenDown(e){
   if(voy||pth)return;   /* laying paths: taps lay sand (10-paths.js) */
@@ -261,7 +263,7 @@ function gardenDown(e){
   if(moving){av.run=false;placeAt(lx,ly);return;}
   if(passOf){hopOff();return;}
   if(riding&&Math.abs(lx-av.x)<17&&ly>av.y-39&&ly<av.y+5){dismount();return;}
-  if(alpBowlHit(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js) */
+  if(alpBowlHit(lx,ly)&&!alpBowlBehind(lx,ly)){alpBowlTap();return;}   /* Mochi's feeding trough (10-alpaca.js); a friend, plant or Mochi in front keeps the tap */
   if(alpHit(lx,ly)&&!alpBehindTap(lx,ly)){alpTap();return;}   /* a friend or a sown plant in front of the alpaca keeps its tap */
   if(!moving&&!riding&&!gun&&lvMeTap(lx,ly))return;   /* tap yourself: Wave, Dance (12-levels.js) */
   if(!peerAt(lx,ly)&&arrQuickTap(lx,ly))return;   // tap a flamingo, gnome, bench... in your own garden: pick it up (10-coins.js)

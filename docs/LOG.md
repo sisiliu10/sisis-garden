@@ -5,8 +5,16 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 24 Dec 2026: Start einfacher (Entwurf auf claude/project-thread-677ue6, nicht live)
-- Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Wartet auf Sisis Wahl.
+## 24 Dec 2026: Start einfacher (live)
+- Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Sisi wählte A+B+C (24 Dec 2026).
+## 24 Dec 2026, 13:13: Mochis Futtertrog fertig gemacht (tägliche Session)
+- Gestriger Trog (Sisis Session, "jo") beim Spielen geprüft: Füttern läuft (Tipp, Karotte springt rein, Mochi läuft hin, drei Bissen). Aber: (1) der Trog war ein flacher Kasten ohne Umriss (einziges Holzding im Garten ohne Tintenrand, im Schnee ohne Schnee); (2) er steht mitten in der Pflanzenwiese (`FL_ZONE`), Säen konnte eine Pflanze direkt auf ihn setzen; (3) der Trog nahm jeden Tipp vor allen anderen: eine Pflanze vor oder auf dem Trog ließ sich nicht mehr gießen oder ausreißen, ein Freund dort nicht antippen.
+- Neu (`10-alpaca.js`): Umriss `#3b2a22` wie die Kiste, Licht von oben links, zwei Bretter mit Fuge, kleine Füße, fünf Heu-Büschel über dem hinteren Rand (Strohfarben aus Garden 72), im Dezember Schnee auf den Enden des vorderen Rands. Größe, Stelle und Bedienung unverändert. Ein Versuch mit abgerundeten Heu-Spitzen wirkte krümelig (dunkle Ecken-Pixel): verworfen.
+- Wer vorne steht, bekommt den Tipp (`alpBowlBehind` in `08-garden.js`, wie `alpBehindTap`): Freund, Pflanze oder Mochi tiefer im Bild als der Trog. Neue Pflanzen kommen nie auf den Trog (`flFree`). Alte Pflanzen an der Stelle bleiben, wo sie sind (keine Datenänderung).
+- Neue Journey "alpaca trough" (D/P; Heu da, nicht auf den Trog säen, Pflanze davor wird gegossen, Trog daneben füttert, Mochi frisst auf); `shots.py`-Ansicht `garden-trough`. --quick ALL PASS. Voller Lauf danach 144 von 145: nur "D cafe" (Zeile an Ida) zweimal rot unter Last, allein grün, heute nicht angefasst. Live seit 13:30, Pages grün.
+- "sign in" war heute früh dreimal hintereinander rot (Tippen landete nicht in den Code-Kästchen, auf dem Handy kein Fokus), danach sechsmal grün, auch auf älteren Builds. Ursache nicht gefunden; der Check zeigt jetzt Fokus und Kästchen im Fehlertext.
+- Signale: seit 20 Dez keine neuen Spieler. Orte 23 Dez: Garten 6, Café 1, Besuch 1, Wald 1; 24 Dez bis 13:15: Garten 1. Zwei Wochen Orte (11.-24. Dez): Garten 79, Café 41, Wald 28, Arcade 22, Cottage 11, Besuch 8, Insel 3, je 1 Gedankenexperiment, Fotobox, Schreibtisch, Küche, Baumhaus 0. Keine Stimmen, keine Ideen. Sentry: keine Fehler (7 Tage).
+- Annahme: Umriss und Heu sind Politur im Stil des Spiels, kein neuer Look; Vorher/Nachher für Sisi in "Heute".
 
 ## 23 Dec 2026, Futtertrog fuer Mochi
 - Sisi verstand das Ziehen aus der Kiste nicht (Kiste zu weit unten). Jetzt (Sisi "jo"): Holztrog rechts vom Brunnen (`ALP_BOWL` 176,272); antippen, das guenstigste Gemuese aus der Kiste springt hinein, Mochi laeuft hin und frisst in drei Bissen. Leere Kiste: Trog wackelt. Ziehen aus der Kiste entfernt.
@@ -80,6 +88,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
   Schrift landete immer bei 9px. Jetzt misst es den Text (Range) und startet bei 14px: iPhone 13px, 320px breit 11px,
   nichts abgeschnitten. Journey "sign in" grün.
 
+
+## 19 Dec 2026: iOS-App bei Apple eingereicht
+- Auf Sisis Mac (Remote Control): Xcode, Archiv 1.0 (1), Bundle-ID registriert, Upload, Store-Eintrag per App-Store-Connect-API
+  (Texte und Screenshots in `app/store/`, Screenshots aus `tools/appstore_shots.py`, Alter 4+, kostenlos, ohne China).
+  App-Datenschutz, Kontakt, DSA und Formulare hat Sisi selbst ausgefüllt. Status: wartet auf Prüfung. agents neu deployt (Delete account).
 ## 19 Dec 2026, 13:13: Die Karte im Dezember (tägliche Session)
 - **Live stand still seit 08:10:** GitHub Pages brach bei jedem Push ab (Upload: der iOS-Link `app/ios/App/CapApp-SPM/symlinks/capacitor-ios` zeigt ins fehlende `node_modules`). Damit waren weder die iOS-Änderungen (Delete account, Datenschutz-Seite) noch die heutigen live. Link aus dem Repo genommen (gitignore), `npm install` in `app/` legt ihn per `postinstall` wieder an; APPSTORE.md ergänzt.
 - Weltkarte (Map-Knopf) im Dezember: Schnee weiter die Berge hinunter, Schnee auf den Tannenstufen und Baumkronen im Wald, auf den Büschen an der Küste und dem Baum im Garten, auf dem Dach der Hütte und dem Schornstein, auf dem Flachdach des Cafés (unregelmäßige Haufen), auf dem Arcade-Dach links und rechts vom Schild, auf den Dachstufen des Burger-Kiosks und seinen zwei Bäumen. Keine Blüten in den Wiesen, den Gartenbeeten (dort Schnee obendrauf), dem Teich und den Café-Blumenkästen (nur Grün); nachts im Dezember keine Glühwürmchen. Rasen bleibt grün wie im Garten, Wasser offen (wie im Spiel bei unbekanntem Wetter). Rest des Jahres pixelgleich (Desktop-Shot vorher/nachher identisch; die Zufallsfolge läuft weiter).

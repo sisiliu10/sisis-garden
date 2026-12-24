@@ -61,6 +61,8 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   the face of whoever stood at the table (18 Dec). Snow on top keeps the silhouette and says winter.
 
 ## How to find good ideas
+- Ask what would make a player come back tomorrow, bring a friend, or smile. When a place moves, grep every tip that
+  names where it is.
 - Look at what a brand-new visitor sees before signing in (`test/serve.py` with `?out=1`; 6 Dec it was a blank screen).
 - Play every new player-facing flow as a brand-new player from the real first view, on three sizes: computer, tall phone
   and a short Safari phone (390x664, the address bar eats ~180 px): `python3 test/newplayer_shots.py <dir>`. On 10 Dec the
@@ -70,25 +72,21 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
   `sheet_1460.png`: read the two sheets first, then open single shots for what looks off. The same card in every frame means
   a new required step in the creator broke the tool (20 Dec: Girl/Boy); fix `shots.py`/`probe.py` first. Shots are your own build
   with the mock, so a plant label or hint that looks wrong may be the script's set-up: check before filing a bug.
-- Season leftovers (`SEASON=winter`, 3x crops, grep petal colours for a missing `winterOn()` guard; keep the `rand()`
-  calls running in a skipped branch) are used up by 22 Dec except Sisi's own (farm-tree apples).
 - A tip aimed at one thing must not hide its neighbours: check the tip's box against the screen points of what sits next
   to it (`__vegSpot('crate')`, 'bush') in the journey. 23 Dec: the first sow tip hid the crate for two weeks, on the
   computer too, where the shot looked fine because the crate's corner peeked out.
-- Ask: what would make a player come back tomorrow, bring a friend, or smile? Prefer that over more menus.
-- When a place moves, grep every tip that names where things are (`by the cottage`): 15 Dec the first round still sent
-  players to "the farm by the cottage". `test/newplayer_shots.py` plus `__area('garden')` shows the far tip.
 - Real bugs first: the Sentry tools (project `sisis-garden`, `search_issues`, 7d) list live errors (none 15-18 Dec).
+- Check what Sisi's evening session shipped the next day, as a player: her features land without a journey and in a hurry
+  (24 Dec: the trough had no outline, sat in the plant meadow and took every tap). Three questions: does it share the
+  sprite language, can something else be placed on it, who gets the tap when things overlap?
 - Follow each thing a player collects to where it is used (grep its counter): a dead end in the loop (forest berries,
   11 Dec; the hunt's meat after "grill only fish", fixed 21 Dec) is a cheap fix that feeds the core places. `grep -n Offen
   docs/LOG.md`: open ends Sisi's sessions left behind are ready-made picks.
 - Sisi works in her own sessions most mornings (garden styles, farm, café). Read today's commits first; pick work in
   files she isn't touching today, and leave "next" items she agreed in her session to her.
 - Players' signals first: `curl -s` the `play?stats=1` URL (the web-fetch agent hangs unattended); read `days`, `votes`,
-  `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone, no sow/harvest). `days` was empty
-  29 Nov-19 Dec; 20 Dec one new phone player reached open, name, move, coin. Fetch fails: "not read" in "Heute".
-  A day missing from `places` and `ideas` means nobody played (every POST writes `app/play-usage/<day>`), not a broken
-  function: 21 Dec had none.
+  `places`. Its `steps` list is what is deployed (old: `plant` fires for everyone). Fetch fails: "not read" in "Heute".
+  A day missing from `places` means nobody played, not a broken function. Sum `places` over days with a few lines of Python.
 - The vote (`VOTE` in `src/game/08-ideas.js`): when one option clearly leads (and at least 50 votes), build its smallest
   good version or, if it needs Sisi, put it in her question. After it ships, start a new round with a new id and 3 or 4
   options from the backlog, written for players.
@@ -96,8 +94,7 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 ## Building
 - All game files are concatenated into one script: names are global. Prefix a module's names (`wd`, `WD_` in the
   forest) and grep before naming (`foKey` already existed in 03-focus.js).
-- Time in the frame loop can start slightly negative on the first frame; anything that indexes arrays by time must
-  be safe for that (a campfire froze the game on 4 Dec).
+- Time in the frame loop can start slightly negative on the first frame: index arrays by time safely.
 - Seasonal or optional layers on a pre-drawn background get their own `rng(seed)`, so the normal layout doesn't shift.
 - Round things: `cf3Oval` (03-cafe-art.js), never two `ell` calls offset by a pixel (lumpy, uneven outline). Small props:
   `cf3Spr` letter rows, outline every piece, own material's darker step for shade. Sisi calls flat filled rectangles "not finished".
@@ -126,6 +123,9 @@ The daily session's lessons for its future selves: add, sharpen, delete what tur
 - The cloud box has 2 CPUs: run `shots.py` and the suite one after the other, never together.
 - `run.py` prints `# first try: FAIL ...` for journeys that pass only on the second try: read those lines, a check
   that shows up there twice is flaky and needs a cause.
+- A new tappable thing in the garden: add it to `flFree` (plants) and give it a front-wins guard like `alpBehindTap`.
+  `build.py` moves off-palette colours (`#8f5f38`, `#b47e50` both became `#a06c48`, so a seam vanished): pick from
+  `tools/garden-palette.json` ramps and check the built line in `index.html`.
 - Overlapping tap boxes: the one drawn in front (largest y) must win; `find()` over a list picks whoever comes first (19 Dec:
   Kiko's tap went to Arn; 20 Dec: the grazing alpaca took the taps on plants and friends after Sisi moved `alpHit` to the top
   of `gardenDown`). A garden tap has TWO doors: `beginTravelTouch` (10-travel.js, press and hold) and `gardenDown`; guard

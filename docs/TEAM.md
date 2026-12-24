@@ -395,8 +395,36 @@ Names in older entries below are history.
   pool and fountain freeze below 0 °C: follow `iceOn()` on the map too. Impact 1, effort 1, no.
 - Flaky: "D/P garden level" ("it says which seed is new") fails on the first try in every full run (19-22 Dec), even with
   the 6 s wait. Find the cause (the line or the level card's timing). Impact 1, effort 1, no.
+- Mochi's trough (24 Dec, after the polish): when the carrot lies in it, the carrot sticker is as long as the trough and
+  hides the hay; a smaller "in the trough" picture (half the sticker) would read better. Sisi's feature: show before/after.
+  Impact 1, effort 1, needs Sisi.
+- Flaky: "sign in" (code boxes get no focus, 24 Dec morning, three runs in a row, then six green). Watch the new detail in
+  the failure line. Impact 1, effort 1, no.
 - At 1460x890 the start view now rests at the top (so the garden's name shows) and ends on the pool's top rim. Find a resting
   view that cuts nothing (Vera). Impact 1, effort 1.
+
+### Heute (24. Dez, Session 13:13)
+- **Plan (2 lines):** yesterday's trough for Mochi works, but it is a flat box without outline, plants can be sown onto it,
+  and it takes the tap from a plant or friend in front of it. Smallest: outline and hay, keep plants off, front wins the tap.
+- **Players' signals:** no new players since 20 Dec. Places 23 Dec: garden 6, café 1, visit 1, forest 1; 24 Dec by 13:15:
+  garden 1. Two weeks (11-24 Dec): garden 79, café 41, forest 28, arcade 22, cottage 11, visits 8, island 3, thought
+  experiment, photo booth, desk, kitchen 1 each, treehouse 0. No votes, no ideas. Sentry: no errors in 7 days.
+- **Shipped:** Mochi's trough now looks like the other wooden things (dark outline, lit rim, two planks, little legs) and
+  has hay in it, so it reads as a feeding trough; in December snow lies on its front rim. New plants never land on it, and
+  a plant, a friend or Mochi standing in front of it keeps the tap (before, a plant there could not be watered). Journey
+  "alpaca trough"; `--quick` ALL PASS; full run 144 of 145 (only "D cafe", the line to Ida under load, twice; alone green,
+  untouched today). Before/after (phone, 3x): flat box -> outlined trough with hay.
+- **Found while playing (phone + desktop, December):** all places load as yesterday. The far tip's arrow ("Your farm is down
+  the path") still lands left of the path (backlog). "sign in" failed three times in a row this morning, then passed six
+  times, also on older builds: no cause found yet, the check now prints focus and boxes.
+- **In progress:** nothing half-built. **Blocked:** nothing.
+- **CrazyGames:** worth one upload (hunting pays at the camp, berries for the neighbours, map snow, alpaca fixes, the first
+  round's tip, the trough).
+- **Question for Sisi (one):** two weeks of place counts are in (the 24 Dec check from the board): garden 79, café 41,
+  forest 28, arcade 22, cottage 11; island 3; thought experiment, photo booth, desk, kitchen 1 each; treehouse 0. (a) leave
+  every place where it is; (b) take treehouse, kitchen, photo booth and focus desk out of sight like the island (code and
+  data stay); (c) (b) and the arcade only from the map, not by swiping from the garden. (Still open from 22 Dec: berries for
+  the neighbours stay a thank-you, or they give something small back.)
 
 ### Heute (23. Dez, Session 13:13)
 - **Plan (2 lines):** the first thing a new player reads, "Sow a radish here", covered the crate and the berry bush on
