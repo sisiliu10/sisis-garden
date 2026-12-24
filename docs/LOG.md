@@ -9,7 +9,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi: "add a new world (pls inspired by Tanzania)" mit ausführlicher Bildbeschreibung (Kilimandscharo, Akazien, Baobab, Wasserloch, Zelt-Camp, Jeep, Ballons, goldene Stunde). Alles selbst gezeichnet, in `03-safari.js`.
 - Machen kann man: laufen, am Feuer sitzen, Jeep fahren, Tiere fotografieren (je ein kurzer Fakt), Freunde treffen.
 - Zweite Runde (Sisi: "vom Layout näher an den anderen Welten, einheitlich, aber unterschiedliche Stile", Pixel kritisch prüfen): Aufbau jetzt wie im Garten (Name und Berg oben, Zelt, Feuer, Wasserloch, gerader Weg nach unten, Blick geht hoch und runter statt seitwärts), ruhiger Boden mit Grasbüscheln, runde Schatten, Baumkronen nach dem Rezept der Farmbäume; Berg, Baobab, Flamingos, Gazellen und Stühle neu gemalt.
+- Dritte Runde (Sisi: "eher wie ein Zoo auf einer gelben Fläche", Art Direction "Serengeti Golden Hour"): breites Bergmassiv, gerasterter Himmel, goldenes Gras mit Oliv und roter Erde, geschwungener Weg, schlammiges Wasserloch mit Spiegelungen, Herden im hohen Gras, knorriger Baobab, Lodge mit beleuchteter Veranda, Hängematte an der großen Akazie (man kann drin liegen), lange violette Schatten, ein Ballon, Vögel, Reifenspuren. Weg gerade und runde Schatten aus der zweiten Runde sind damit überholt.
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
+
+## 24 Dec 2026, spätabends: die Blume auf dem Traktor ist gut zu erkennen (live)
+- Sisi: "man erkennt die Blume auf dem Traktor nicht so genau". Statt 5 jetzt 9 Pixel breit, vier runde weiße Blütenblätter mit hellbraunen Fugen, gelbe Mitte, Zierlinie mit Abstand daneben (`TRAC_ART2`).
+
+## 24 Dec 2026, nachts: Bücherwand im Häuschen
+- Sisi: "Bücherregal bisschen prominenter", aus drei Bildern "Bücherwand" gewählt. Hohes Regal bis unter die Lichterkette, dazu ein Teil über dem Schreibtisch (`shelfItems` in `03-cottage.js`); beide öffnen die Bücher.
+- Es stehen die eigenen Bücher darin, das gerade gelesene mit dem Cover nach vorn, sonst füllen neutrale. Mit Poster ist der Wandteil kürzer.
+- Annahme: wer das Regal verschiebt, behält den Teil über dem Tisch an der Wand.
 
 ## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
 - Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.

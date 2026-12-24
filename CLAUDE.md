@@ -43,6 +43,7 @@ login: Supabase. Email: Resend.
 - World map (`07-worldmap.js`, Sisi 24 Dec 2026): 200 x 166, garden in the middle, forest west, café east, arcade south, mountains north; signs always under their place; move a place in `WM_OFF` (its lights come along) plus its sign in `WM_PLACES`.
 - Burgermeister is OUT (Sisi, 24 Dec 2026: "Bürgermeister Insel bitte raus"): `BURGER_OFF` (top of `03-cottage.js`) hides the
   kiosk island on the world map and makes `openBurgermeister()` (`10-burger.js`) do nothing; code stays. Journey off.
+- Bookshelf in the cottage (`shelfItems`, `03-cottage.js`, Sisi 24 Dec 2026: "Bücherwand"): tall shelf (piece 'shelf', draggable) plus a fixed part above the desk (shorter with the poster); shows the player's own books, the one being read face out.
 - Idea Island is OUT for now (Sisi, 15 Dec 2026: "komplett raus erstmal"): `ISLE_OFF` (top of `03-cottage.js`) hides it on both maps,
   in `goScene`/`enterIsland` and invites; its code and data stay. Journey "island" is off.
 - The cottage's kitchen is OUT for now (Sisi, 24 Dec 2026: "entferne Küche for now"): `KITCHEN_OFF` (top of `03-cottage.js`) hides the doorway and takes
@@ -53,9 +54,12 @@ login: Supabase. Email: Resend.
   3 treehouse (`03-treehouse.js`), 4 forest, 5 Café Puck, 6 the barn (`03-barn.js`).
 - Safari (`03-safari.js`, hroom 7, Sisi 24 Dec 2026: "add a new world, inspired by Tanzania"; her order lifts NO NEW PLACES for this one): 720 x 620,
   always golden hour (no night, no winter). Built like the garden (Sisi, same evening: "vom Layout näher an den anderen Welten, einheitlich, aber
-  unterschiedliche Stile"): name (`svTitle`) and Kilimanjaro on top, tent, fire, watering hole, one straight path down; calm flat ground with tufts,
-  soft oval shadows, crowns from the farm trees' recipe (`svCrown`). A phone shows the middle (`SV_CX`), the view goes up and down. Sprites come from a small sculptor (`svPix`), colours Garden 72 plus mixes (`SVC`).
-  Animals by the clock (`SV_BEASTS`), tap one: photo and a fact (`SV_SAY`); chairs by the fire, the jeep (`svRide`); presence `sv` 1-6. Nothing is
+  unterschiedliche Stile"): name (`svTitle`) and mountain on top, the view goes up and down, same scale;
+  a phone shows the middle (`SV_CX`). Inside that her art direction "Serengeti Golden Hour" (24 Dec 2026, night): broad Kilimanjaro, dithered sky
+  (`svBay`), gold grass with olive and red earth, winding worn path (`SV_WAY`), muddy lopsided watering hole with reflections, small herds half
+  hidden in tall grass (`SV_GRASS`), long violet shadows (`svShadow`), lodge with lit veranda, hammock under the big acacia (`SV_HAM`), ONE balloon, ruts
+  behind the jeep. Every sprite from the sculptor (`svPix`): three tones and an outline, colours only from `SVC`, no finer detail than the avatar's.
+  Animals by the clock (`SV_BEASTS`), tap one: photo and a fact (`SV_SAY`); chairs by the fire, the jeep (`svRide`); presence `sv` 1-7 (7 the hammock). Nothing is
   stored, no coins. No brand names. On the map south east (`wmSafari`). Journey "safari".
 - Forest (`03-forest.js`): only Map -> Forest (the path stub, sign and the fir edge at the garden's right edge are gone, Sisi 15 Dec 2026: no firs at the garden's edge; the round farm trees are back since 16 Dec 2026); 640 x 560, the view follows; stream with
   stepping stones, grove with giant trees and a liana, berries, hunting with spears (animals dodge); your bag is your own

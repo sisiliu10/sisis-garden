@@ -1339,21 +1339,23 @@ def safari(pw, chk, device):
         if not inside: return
         pg.wait_for_timeout(2500)
         chk("every stop of every animal is on free ground", pg.evaluate("()=>window.__safariOpen()") == [], str(pg.evaluate("()=>window.__safariOpen()")))
-        chk("the mountain is on the screen when you arrive", F()["view"]["ry"] >= -42, str(F()["view"]))
-        chk("a phone shows the middle: tent, fire and path without swiping sideways", not c.mobile or -F()["view"]["rx"] <= 246 and -F()["view"]["rx"] + F()["view"]["w"] >= 474, str(F()["view"]))
+        chk("the mountain is on the screen when you arrive", F()["view"]["ry"] > -66, str(F()["view"]))
+        chk("a phone shows the middle: tent, fire and path without swiping sideways", not c.mobile or -F()["view"]["rx"] <= 246 and -F()["view"]["rx"] + F()["view"]["w"] >= 470, str(F()["view"]))
         pg.evaluate("()=>window.__safariStill(1000)")   # the animals' clock stands still, so the test can aim
         z = [b for b in F()["beasts"] if b["n"] == "z1"][0]; at(z["x"] + 50, z["y"] + 8)
         c.point(*spot("z1"))
         chk(("tap" if c.mobile else "click") + " a zebra: a photo slides out and you learn something", wait_text_fn(pg, lambda: F()["photo"] == "zebra", 8000) and wait_text_fn(pg, lambda: "same stripes" in (pg.locator("#bubbles").inner_text() or ""), 3000), str(F()))
         at(360, 336); c.point(*spot("chair"))
         chk("tap a chair: you sit down by the fire", wait_text_fn(pg, lambda: F()["seat"] == 1, 8000), str(F()["seat"]))
-        at(424, 545); c.point(*spot("jeep"))
+        at(400, 290); c.point(*spot("hammock"))
+        chk("tap the hammock: you rest in it", wait_text_fn(pg, lambda: F()["seat"] == 6, 8000), str(F()["seat"]))
+        at(400, 552); c.point(*spot("jeep"))
         chk("tap the jeep: you drive it", wait_text_fn(pg, lambda: F()["ride"], 8000), str(F()))
         x0 = pg.evaluate("()=>window.__avPos()[0]"); j = spot("jeep"); c.point(j[0] + (70 if c.mobile else 110), j[1] + 14)
         chk("it rolls where you tap", wait_text_fn(pg, lambda: pg.evaluate("()=>window.__avPos()[0]") > x0 + 20, 6000), str(x0))
         pg.wait_for_timeout(1500); c.point(*spot("jeep"))
         chk("tap it again: you get out, it stays there", wait_text_fn(pg, lambda: not F()["ride"], 4000) and F()["jeep"]["x"] > x0 + 20, str(F()["jeep"]))
-        at(360, 560); pg.wait_for_timeout(600); pg.keyboard.down("ArrowDown")
+        at(356, 560); pg.wait_for_timeout(600); pg.keyboard.down("ArrowDown")
         chk("the path at the bottom leads back to the garden", wait_text_fn(pg, lambda: not F()["room"], 6000), str(F()))
         pg.keyboard.up("ArrowDown")
     finally:
@@ -3803,7 +3805,7 @@ def book_cover(pw, chk, device):
         pg.route("**/openlibrary.org/**", search)
         pg.route("**/covers.openlibrary.org/**", cover)
         c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
-        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        c.point(*pg.evaluate("()=>window.__room(50,20)"))   # the books above the desk (24 Dec 2026) open the same shelf
         for ti in ("Second", "First"):
             pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
         chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))
