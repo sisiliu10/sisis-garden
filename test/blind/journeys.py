@@ -2996,6 +2996,8 @@ def level_rewards(pw, chk, device):
         pg.wait_for_timeout(500)
         chk("tapping yourself shows no Wave or Dance (Sisi: ganz raus)", pg.get_by_role("button", name="Wave").count() == 0 and pg.get_by_role("button", name="Dance").count() == 0)
         pg.evaluate("()=>window.__vgXP(13000)"); pg.wait_for_timeout(600)
+        tag = pg.evaluate("()=>{placeTags([{id:'q-1',name:'Mia',x:100,y:100,lv:7}],(x,y)=>[x,y]);const e=document.querySelector('[data-p=\"q-1\"]');return [e.textContent,getComputedStyle(e,'::before').content];}")
+        chk("no level over other players, only the name", tag[0] == "Mia" and tag[1] in ("none", "normal"), str(tag))
         chk("level 10: bunny too, sun hat in the wardrobe, chili seeds", "mebunny" in V()["pets"] and V()["hat"] and V()["chili"], str(V()))
     finally:
         c.close()

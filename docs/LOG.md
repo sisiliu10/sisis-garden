@@ -18,6 +18,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Wünsche gehen über denselben privaten Weg wie Meldungen an Sisi (vorher lagen sie in öffentlichen Zeilen, jedes Spiel lud alle). Tipp auf den Himmel macht nichts; Sisi hat neben "Sign out" den Knopf "Wishes" zu `admin.html`, dort stehen auch die alten. Liste, Herzen und Abstimmung sind aus dem Spiel gelöscht.
 - Alte Wünsche (`gardens/<uid>/x/ideas`) sind seit 24 Dec 22:55 per Datenbankregel "old wishes only for Sisi" nur noch für Sisi und die Person selbst lesbar (in Supabase ausgeführt, nichts gelöscht).
 
+## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
+- Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
+- Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.
+- Annahme: die Lichtfarben sind Licht, keine neuen Kunstfarben; im Dezember bleibt dünner Schnee auf den Kronen.
+
+## 24 Dec 2026, nachts: der Wald bekommt alte Eichen, hohe Kiefern, krumme Stämme und Moos
+- Sisi: "Too repetitive, similar silhouettes. Instead ancient oaks, towering pines, crooked trunks, hanging moss". Drei neue Baumarten (`aoakCv`, `pineCv`, `crookCv` mit vier Formen), Moos (`wdMoss`), die zwei Riesenbäume im gleichen Stil, schmale und breite Tannen. Die großen alten Bäume haben feste Plätze (`WD_OLD`), kleinere füllen die Lücken; etwa 100 statt 165 Bäume.
+- Lager, Lichtung, Büsche, Stein und Baumstamm bleiben frei; alles ist weiter erreichbar.
+- Offen: "cafe winter" (Blumenkasten) schlägt auch auf main fehl, nicht von dieser Änderung.
+
 ## 24 Dec 2026, nachts: der Traktor ist noch einmal ein Achtel kleiner (live)
 - Sisi: "Size: I'd make it 10–15% smaller. Tractor". Neu auf 48 x 32 Spielpixel gezeichnet (vorher 55 x 37, also 13 %), Blume und Figur gleich groß, Hände weiter am Lenkrad. Tippfläche und Stellfläche sind mitgeschrumpft.
 
