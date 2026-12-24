@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
+- Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
+- "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
+
 ## 24 Dec 2026, Grill nach Sisis Bild
 - Sisi (Bild): "garden grills should look like this". Erste Fassung (schräg, 31 x 36, alle Teile aus dem Bild): "ne sieht mir zu komplex aus". Jetzt schlicht und von vorn: zwei Holzpfosten, Querstange, schwarze Wanne mit Glut (`GRILL_ART` in `10-fish.js`, 19 x 18, Garden 72). Danach Sisi: "die 2 Balken sind mir zu klobig": Pfosten 2 statt 3 Pixel breit und kürzer, Stange dünner.
 - Die Glut glimmt immer, nachts leuchtet sie, im Dezember Schnee auf den Pfosten. `GRILL.x` 92 (2 Pixel weiter links), Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.

@@ -2087,8 +2087,8 @@ def first_round(pw, chk, device):
         # home opens on the farm (14 Dec 2026), on a computer too: the tip sits over an empty plot, in view
         chk("at home the tip sits over an empty plot, in view: sow a radish, free", tip("Sow a radish here") and F()["step"] == 2 and not F()["edge"], str(F()))
         tb = pg.locator(".frtip").bounding_box()
-        under = [k for k in ("crate", "bush") if (lambda p: tb and tb["x"] <= p[0] <= tb["x"] + tb["width"] and tb["y"] <= p[1] <= tb["y"] + tb["height"])(spot(k))]
-        chk("the sow tip leaves the crate and the berry bush above the bed in view", not under, str(under) + str(tb))
+        under = [k for k in ("crate",) if (lambda p: tb and tb["x"] <= p[0] <= tb["x"] + tb["width"] and tb["y"] <= p[1] <= tb["y"] + tb["height"])(spot(k))]
+        chk("the sow tip leaves the crate above the bed in view", not under, str(under) + str(tb))
         cam = pg.evaluate("()=>window.__cam()")
         chk("the first view shows the whole farm: the barn's weathervane is not cut off at the top", cam["top"] <= 627 or cam["H"] < 213, str(cam))
         pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(1200)   # up by the cottage the farm is out of view
@@ -2219,11 +2219,9 @@ def veg(pw, chk, device):
         c.press(pg.locator("#vegM .mx")); pg.wait_for_timeout(400)
         saved = pg.evaluate("()=>{const k=Object.keys(window.__store).find(k=>/^gardens\\/bt-veg-[^/]+\\/x\\/veg$/.test(k));return k?window.__store[k].data:null}")
         chk("the public row holds counts only: the crate and the empty plots", bool(saved) and saved.get("b") == {"radish": 1} and saved.get("p") == [None] * 36 and saved.get("n") == 1, str(saved))
-        c.point(*spot("bush"))
-        chk("the berry bush gives three berries a day", wait_text_fn(pg, lambda: V()["crate"].get("berry") == 3 and V()["bush"] != "", 6000), str(V()))
-        pg.wait_for_timeout(600); c.point(*spot("bush"))
-        # the tag shows for 2.6 s: look for it right away (waiting first sometimes missed it)
-        chk("only once a day", tag("Fresh berries tomorrow") and V()["crate"].get("berry") == 3, str(V()))
+        c.point(*spot("bush")); pg.wait_for_timeout(1200)
+        chk("no berry bush beside the crate any more (Sisi, 24 Dec 2026)", "berry" not in V()["crate"] and not V()["bush"], str(V()))
+        pg.evaluate("()=>window.__crateSet('berry',3)")   # berries from before stay in the crate and sell
         c.point(*spot(1)); wait_text_fn(pg, lambda: V()["open"], 6000)
         c.press(btn("carrot")); pg.wait_for_timeout(700)
         coins = V()["coins"]
@@ -3490,8 +3488,8 @@ def house_more(pw, chk, device):
         c.press(pg.locator("#vegL button[data-k=treeh]")); pg.wait_for_timeout(500)
         chk("the tree house is built and you live in it", H()["kind"] == "treeh", str(H()))
         # the oven: jam from 3 berries, Ida takes it
-        pg.evaluate("()=>{window.__houseGive('oven');window.__crateSet('berry',3)}")
-        chk("the oven cooks berry jam from 3 berries", pg.evaluate("()=>window.__cook('jam')") is True and V()["crate"].get("jam") == 1 and not V()["crate"].get("berry"), str(V()["crate"]))
+        pg.evaluate("()=>{window.__houseGive('oven');window.__crateSet('berry',1);window.__forestBerries(2)}")
+        chk("the oven cooks berry jam from 3 berries, the forest bag counts too", pg.evaluate("()=>window.__forest_t().berries") == 2 and pg.evaluate("()=>window.__cook('jam')") is True and V()["crate"].get("jam") == 1 and not V()["shown"].get("berry"), str(V()["shown"]))
         coins = V()["coins"]
         ok = pg.evaluate("()=>window.__idaDish()")
         chk("Ida takes one dish a day and pays twice its price", ok is True and V()["coins"] == coins + 36 and not V()["crate"].get("jam"), str(V()["coins"] - coins))
