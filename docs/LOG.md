@@ -9,6 +9,23 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi (Bild): "garden grills should look like this". Erste Fassung (schräg, 31 x 36, alle Teile aus dem Bild): "ne sieht mir zu komplex aus". Jetzt schlicht und von vorn: zwei Holzpfosten, Querstange, schwarze Wanne mit Glut (`GRILL_ART` in `10-fish.js`, 19 x 18, Garden 72). Danach Sisi: "die 2 Balken sind mir zu klobig": Pfosten 2 statt 3 Pixel breit und kürzer, Stange dünner.
 - Die Glut glimmt immer, nachts leuchtet sie, im Dezember Schnee auf den Pfosten. `GRILL.x` 92 (2 Pixel weiter links), Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.
 
+## 24.12.2026 abends: Traktor kleiner, niemand steht mehr auf Baumkronen
+- Sisi: "Traktor bisschen zu groß", "nicht auf der Baumkrone", "gilt auch für andere Sachen z.B. Avatar".
+- Traktor neu gezeichnet, 53 x 38 statt 65 x 48 Pixel; die Figur bleibt gleich groß.
+- Bäume und Büsche der Farm sind Dinge mit Fuß (`treeAdd`): Stämme halten auf, Kronen liegen vor allem, was dahinter ist, in allen Gartenstilen. Tippen auf eine Krone führt vor den Baum. Verschobene Sachen rutschen von Kronen, Beeten und Haus.
+- Annahmen: gespeicherte Plätze bleiben, bis man sie selbst verschiebt. Der Traktor passt nicht mehr zwischen zwei Beeten durch.
+
+## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung, Traktor)
+- Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.
+- Traktor: leises Tuckern, solange er wirklich fährt (`buzzRide('trac')` in `tracTick`).
+- Annahme: Kippen, Schütteln und Schräghalten hat Sisi nicht ausgesucht, also nicht gebaut. Stärke nur mit einem Ersatz getestet, nicht auf einem echten iPhone gefühlt.
+
+## 24 Dec 2026, Traktor auf der Farm (live)
+- Sisi (Bild): "add pixel tractor", "I can ride it". Ihr Traktor Pixel für Pixel übernommen (51 x 39), Farben auf Garden 72 gelegt. Steht rechts vom Farmweg über dem nächsten Beet-Platz; antippen: hingehen, einsteigen (du sitzt hinter der Scheibe), tippen oder Tasten fährt, nochmal antippen steigt aus. Er bleibt stehen, wo du aussteigst, auch nach dem Neuladen; halten und ziehen verschiebt ihn wie andere Gartensachen.
+- Räder drehen sich mit der gefahrenen Strecke, Auspuffwölkchen, leises Tuckern nur beim Anlassen, nachts Scheinwerferlicht.
+- Zweites Bild von Sisi ("i want to see the avatar besser"): offener Traktor, 65 x 48, die Figur sitzt frei vor der Lehne. Sisi: "der offene aber Traktor Farbe soll rot sein": das Rot vom Kabinen-Traktor, die Grautöne aus ihrem Bild (`palette:off`). `TRAC_KIND` wählt, welcher auf den Farmen steht (1 = offen).
+- Annahmen: für alle da und kostenlos, kein Shop-Ding; hilft (noch) nicht bei der Ernte. Journey "tractor".
+
 ## 24 Dec 2026, abends: seitliches Wischen wechselt den Ort nicht mehr (live)
 - Sisi: "if I swipe left / right - I arrive at other locations in the map. pls remove". Garten, Café und Arcade: ein Wisch zur Seite tut nichts mehr (`sideSwipe`, `swipeSlide` gelöscht); ein schräger Wisch scrollt jetzt hoch und runter mit. Zu anderen Orten geht es über die Karte und die Türen. Mehrere leere Beete mit einem Wisch markieren bleibt. Journey "swipe glide" prüft es.
 

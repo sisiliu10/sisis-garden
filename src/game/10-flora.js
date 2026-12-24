@@ -67,7 +67,7 @@ function flWater(i){const m=flMine(),q=m.p[i];if(!q)return;const f=floraBy(q.k);
   if(flNow()-q.w<flGap()){vgSayAt(q.x,q.y-20,'Freshly watered. Grown in '+flLeft(q));return;}
   const left=f.ms-(flNow()-q.t+q.b);q.b+=Math.max(0,Math.round(left/(toolLv('can')>=2?2:3)));q.w=flNow();flSave();sqHit('fl'+q.x+','+q.y,.7);
   for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
-  try{Sfx.pour(.3);}catch(e){}
+  try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
   vgSayAt(q.x,q.y-20,flProg(q)>=1?flName(q.k)+', fully grown':'Watered. Grown in '+flLeft(q));}
 /* the watering can (03-barn.js): watering one plant waters every other one that can take water now */
 function flWaterRest(skip){const m=flMine();let n=0;m.p.forEach((q,j)=>{if(j===skip||flProg(q)>=1||flNow()-q.w<flGap())return;
@@ -113,7 +113,7 @@ function fwWater(q){const r=fwMine();if(!r)return;
   const f=floraBy(q.k),left=f.ms-(flNow()-q.t+q.b),b=Math.max(0,Math.round(left/3)),first=!r.p.some(e=>fwDayOf(e.at)===r.d);
   r.p=r.p.filter(e=>e.t!==q.t).concat([{t:q.t,b,at:flNow()}]).slice(-10);r.n=(me().name||'Friend').slice(0,14);window.__fwater.save(visiting.id,r);hrtAdd(visiting.id,'water');
   sqHit('fl'+q.x+','+q.y,.7);for(let n=0;n<10;n++)spawn({kind:'drop',x:q.x+Math.round(Math.random()*10-5),y:q.y-16+Math.random()*6,vy:10,floor:q.y,life:1});
-  try{Sfx.pour(.3);}catch(e){}try{buzz('tick');}catch(e){}
+  try{Sfx.pour(.3);}catch(e){}buzzBeat('pour');
   if(first)earnCoins(FW_COINS,q.x,q.y-18);
   const nq=flHere().p.find(z=>z.t===q.t)||q;vgSayAt(q.x,q.y-20,flProg(nq)>=1?flName(q.k)+', fully grown':'Watered!');}
 /* at home: fold friends' new waterings into my plants, now and then */

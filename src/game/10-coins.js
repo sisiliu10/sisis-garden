@@ -293,6 +293,7 @@ function decoItems(t){
   decoSpots('flam').forEach(([x,y],k)=>L.push({y,d:()=>drawFlamingo(x,y,t+k*2.3)}));
   decoSpots('gnome').forEach(([x,y],k)=>L.push({y,d:()=>drawGnome(x,y,k)}));
   if(hereOwns('car')&&!carBusy)L.push({y:DECO_AT.car[1],d:()=>drawCarStack(...DECO_AT.car,CAR_PARK,night)});
+  if(!tracBusy())L.push({y:TRAC.y,d:()=>drawTractor(TRAC.x,TRAC.y,TRAC.dir)});   /* 10-car.js */
   if(hereOwns('tramp'))L.push({y:DECO_AT.tramp[1],d:()=>drawTramp(...DECO_AT.tramp,trampDip())});
   return L;
 }
@@ -630,7 +631,11 @@ function arrPutBack(id){const w=wallet();if(!w.off||!w.off[id])return;w.off[id]-
 function arrSpot(h,x,y){const w=wallet();w.pl=w.pl||{};const L=(w.pl[h.id]||[]).slice();
   const n=h.id==='lant'?6:hereCount(h.id);while(L.length<n)L.push(null);
   L[h.i]=[Math.round(clamp(x,-OX+8,CW+OX-8)),Math.round(clamp(y,170,WORLD_H-6))];w.pl[h.id]=L.slice(0,6);}
-function arrPlace(x,y){const h=arr.hold;arrSpot(h,x,y);saveWallet();
+/* not on a tree's crown, a bed or the house: it slides to the nearest free spot (Sisi, 24 Dec 2026) */
+const arrBad=(x,y)=>{const hs=houseSpan();return treeOver(x,y)||farmTreeBlocked(x,y)||vegBlocked(x,y)||x>hs[0]&&x<hs[1]&&y<159;};
+function arrClear(x,y){if(!arrBad(x,y))return [x,y];
+  for(let r=3;r<=90;r+=3)for(let k=0;k<16;k++){const a=k/16*Math.PI*2,u=x+Math.cos(a)*r,v=y+Math.sin(a)*r;if(u>-OX+8&&u<CW+OX-8&&v>170&&v<WORLD_H-6&&!arrBad(u,v))return [u,v];}return [x,y];}
+function arrPlace(x,y){const h=arr.hold;[x,y]=arrClear(clamp(x,-OX+8,CW+OX-8),clamp(y,170,WORLD_H-6));arrSpot(h,x,y);saveWallet();
   sqHit('arr',1);try{Sfx.drop();}catch(e){}buzz('drop');for(let k=0;k<4;k++)spawn({kind:'puff',x:x+(Math.random()*12-6),y:y,vy:-5,life:.4});if(arr.quick){arrStop();return;}arr.hold=null;arrPaint();}
 function arrDecoAt(x,y){let best=null,bd=1e9;DECO_MOVE.forEach(id=>decoSpots(id).forEach(([dx,dy],i)=>{const d=Math.abs(x-dx)+Math.abs(y-(dy-8))*.7;
     if(Math.abs(x-dx)<12&&y>dy-28&&y<dy+5&&d<bd){bd=d;best={id,i,fixed:false};}}));return best;}
@@ -782,7 +787,12 @@ const BIG_FIX={
   crate:{a:()=>[VCRATE.x,VCRATE.y],s:(x,y)=>{VCRATE.x=x;VCRATE.y=y;},f:[-14,-5,14,2],hit:(x,y)=>vgCrateAt(x,y)},
   bush:{a:()=>[VBUSH.x,VBUSH.y],s:(x,y)=>{VBUSH.x=x;VBUSH.y=y;},f:[-10,-5,10,2],hit:(x,y)=>vgBushAt(x,y)},
   stand:{a:()=>[CAT_STAND.x,CAT_STAND.y],s:(x,y)=>{CAT_STAND.x=x;CAT_STAND.y=y;},f:[-10,-4,10,2],on:()=>CAT_STAND_ON,hit:(x,y)=>catStandAt(x,y)},
+<<<<<<< HEAD
   grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-9,-4,9,2],hit:(x,y)=>grillAt(x,y)},
+=======
+  grill:{a:()=>[GRILL.x,GRILL.y],s:(x,y)=>{GRILL.x=x;GRILL.y=y;},f:[-10,-5,10,2],hit:(x,y)=>grillAt(x,y)},
+  tractor:{a:()=>[TRAC.x,TRAC.y],s:(x,y)=>{TRAC.x=x;TRAC.y=y;},f:[-25,-6,25,2],busy:()=>tracBusy(),hit:(x,y)=>onTractor(x,y)},
+>>>>>>> origin/main
   bucket:{a:()=>[BUCKET.x,BUCKET.y],s:(x,y)=>{BUCKET.x=x;BUCKET.y=y;},f:[-7,-4,7,2],hit:(x,y)=>bucketAt(x,y)},
   /* the washing line (Sisi, 16 Dec 2026: "Wäscheleine soll auch verschiebbar sein"): both lines and the basket move together;
      its foot covers the second line once that one is up (BIG_FOOT.line) */
@@ -810,6 +820,7 @@ function bigFree(id,dx,dy){const b=bigBase[id],f=BIG_FOOT[id],x0=b[0]+dx+f[0],x1
   if(x0<-OX+8||x1>CW+OX-8||y0<160||y1>WORLD_H-6)return false;
   bigOver={[id]:[-5000,-5000]};bigApply();   /* itself out of the way while we look */
   let ok=true;for(let x=x0;x<=x1&&ok;x+=Math.max(1,Math.min(6,x1-x0)))for(let y=y0;y<=y1;y+=Math.max(1,Math.min(5,y1-y0))){if(blocked(x,y)||isWater(x,y)||inPond(x,y,4)){ok=false;break;}}
+  if(ok&&[f[0],0,f[2]].some(a=>treeOver(b[0]+dx+a,b[1]+dy)))ok=false;   /* never hidden behind a tree's crown */
   if(ok&&id!=='arch'){const g0=(y0+y1)/2;if(g0>396&&g0<420&&!(x0>105&&x1<135))ok=false;
     if(BIG_FIX[id]&&y1>398&&y0<424&&!(x0>105&&x1<135))ok=false;
     if(BIG_FIX[id]&&x1>110&&x0<130&&y1>410&&y0<DOCK.y0+2)ok=false;}   /* and not on the path down to the jetty */   /* nothing of the garden's own on or right under the hedge */

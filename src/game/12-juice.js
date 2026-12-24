@@ -184,8 +184,10 @@ function buzzIOS(n){try{if(!buzzSw){const l=document.createElement('label');l.se
   for(let k=0;k<n;k++)setTimeout(()=>{try{buzzSw.click();}catch(e){}},k*70);}catch(e){}}
 /* the iOS app (Capacitor): real Taptic Engine taps instead of the switch trick */
 const BUZZ_CAP={tap:'LIGHT',tick:'LIGHT',drop:'MEDIUM',double:'MEDIUM',win:'HEAVY'};
-function buzzCap(kind){try{const H=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(!H)return false;
-  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});return true;}
+function capHaptics(){const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Haptics||null;}
+function capTick(H){H.selectionStart().then(()=>H.selectionChanged()).then(()=>H.selectionEnd()).catch(()=>{});}
+function buzzCap(kind){try{const H=capHaptics();if(!H)return false;
+  if(kind==='win'){H.notification({type:'SUCCESS'});return true;}if(kind==='tick'){capTick(H);return true;}
   H.impact({style:BUZZ_CAP[kind]||'LIGHT'});if(kind==='double')setTimeout(()=>{try{H.impact({style:'LIGHT'});}catch(e){}},90);return true;}catch(e){return false;}}
 function buzzNow(kind){buzzN++;if(buzzCap(kind))return;const p=BUZZ[kind]||BUZZ.tap;if(navigator.vibrate){try{navigator.vibrate(p);}catch(e){}return;}buzzIOS(Math.ceil(p.length/2));}
 function buzz(kind){if(ptrDownNow)buzzWant=kind;else buzzNow(kind);}
@@ -196,6 +198,21 @@ function buzzLive(kind){if(navigator.vibrate||window.Capacitor&&window.Capacitor
    so a chewing rhythm is planned at once instead of one tick per bite (Sisi, 16 Dec 2026: the phone buzzes while Mochi eats) */
 function buzzAt(ts){buzzN++;if(navigator.vibrate){const p=[];let t=0;ts.forEach(x=>{p.push(Math.max(1,x-t),14);t=x+14;});p[0]=Math.max(1,p[0]);try{navigator.vibrate([0].concat(p));}catch(e){}return;}
   ts.forEach(x=>setTimeout(()=>{try{buzzIOS(1);}catch(e){}},x));}
+/* little rhythms (Sisi, 24 Dec 2026): a fish bites (hard tugs), water dribbles while you pour, a heartbeat in a hug, Mochi's
+   tock-tock, the tractor's putter. [ms, strength]: H hard, M medium, L light, s the faintest tick. The iOS app plays them
+   with the Taptic Engine, Android by vibrate; iPhone Safari can't, it gets the one plain tick. A new one replaces the last. */
+const BEATS={bite:[[0,'H'],[80,'H'],[210,'H'],[290,'H'],[460,'M']],pour:[[0,'s'],[90,'s'],[150,'s'],[270,'s'],[340,'s'],[470,'s'],[550,'s'],[700,'s'],[830,'s'],[1000,'s'],[1200,'s']],
+  heart:[[0,'M'],[140,'L'],[780,'M'],[920,'L'],[1560,'M'],[1700,'L']],trot:[[0,'L'],[110,'s']],trac:[[0,'s']]};
+const BEAT_CAP={H:'HEAVY',M:'MEDIUM',L:'LIGHT'},BEAT_MS={H:45,M:24,L:12,s:6},BEAT_RIDE={trot:286,trac:125},beatLog=[];
+let beatT=[],beatEnd=0,rideAt=0;
+function buzzBeat(kind){const b=BEATS[kind],H=capHaptics();beatLog.push(kind);if(beatLog.length>40)beatLog.shift();
+  beatT.forEach(clearTimeout);beatT=[];beatEnd=performance.now()+b[b.length-1][0]+60;
+  if(H)beatT=b.map(([at,p])=>setTimeout(()=>{try{if(p==='s')capTick(H);else H.impact({style:BEAT_CAP[p]});}catch(e){}},at));
+  else if(navigator.vibrate){const v=[];let t=0;b.forEach(([at,p])=>{if(v.length)v.push(at-t);v.push(BEAT_MS[p]);t=at+BEAT_MS[p];});try{navigator.vibrate(v);}catch(e){}}
+  else if(!BEAT_RIDE[kind])buzz('tap');}
+/* called every frame while you really ride or drive; keeps its own time and lets a running rhythm (a hug) finish */
+function buzzRide(kind){const now=performance.now();if(now<rideAt||now<beatEnd)return;rideAt=now+BEAT_RIDE[kind];buzzBeat(kind);}
+window.__beats=()=>beatLog.slice();
 let ptrDownNow=false;
 addEventListener('pointerdown',()=>{ptrDownNow=true;},true);
 addEventListener('pointerup',()=>{ptrDownNow=false;if(buzzWant){const k=buzzWant;buzzWant=null;buzzNow(k);}},true);

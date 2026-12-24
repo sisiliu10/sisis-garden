@@ -222,26 +222,51 @@ function farmBush(x,y,r,win,berry){const ol='#1f5a2e';win=false;cyShadow(x+2,y+2
   if(berry&&!win)for(const [a,b] of [[-r*.4,0],[r*.3,-r*.3],[r*.1,r*.35]])R(Math.round(x+a),Math.round(y+b),2,2,'#d9483b');
   if(win)snowCap(x,y-1,r);}
 const FARM_TREES='round';   /* round (old crowns), fir, none */
+/* Trees are things, not wallpaper (Sisi, 24 Dec 2026: nobody and nothing stands on a tree's crown): each one is still painted
+   into the background, and kept as a picture of its own that the garden draws again in the order of who stands in front
+   (treeItems, 13-loop.js). Its foot, the last rows it touches the ground with, is in the way of everyone (farmTreeBlocked, in
+   blocked()). Both come from the picture itself, so a new kind of tree or a garden style needs nothing extra. */
+let TREES=[];   /* {x,y,cv,foot:[x0,x1,y],px}: cv's top left in the world, the foot, the opaque pixels */
+const TREE_W=128,TREE_UP=100;
+function treeAdd(x,y,draw){draw();
+  const cv=document.createElement('canvas');cv.width=TREE_W;cv.height=TREE_W+32;const c=cv.getContext('2d',{willReadFrequently:true}),keep=X,ox=x-TREE_W/2,oy=y-TREE_UP;
+  X=c;c.translate(-ox,-oy);try{draw();}finally{X=keep;}
+  const im=c.getImageData(0,0,cv.width,cv.height),d=im.data,px=new Uint8Array(cv.width*cv.height);let low=-1,a=1e9,b=-1;
+  for(let i=0;i<px.length;i++){if(d[i*4+3]<255)d[i*4+3]=0;else{px[i]=1;low=Math.floor(i/TREE_W);}}   /* the soft shadow stays on the lawn */
+  if(low<0)return;
+  for(let v=Math.max(0,low-2);v<=low;v++)for(let u=0;u<TREE_W;u++)if(px[v*TREE_W+u]){a=Math.min(a,u);b=Math.max(b,u);}
+  c.putImageData(im,0,0);TREES.push({x:ox,y:oy,cv,foot:[ox+a,ox+b,oy+low+1],px});}
+const treeItems=()=>TREES.filter(q=>q.y+q.cv.height>camR-OY&&q.y<camR-OY+H).map(q=>({y:q.foot[2],d:()=>g.drawImage(q.cv,q.x,q.y)}));
+/* a trunk or a bush in the way? pad: how much wider than a person you are */
+const farmTreeBlocked=(x,y,pad)=>TREES.some(({foot:[a,b,f]})=>y>f-5&&y<f+1&&x>a-2-(pad||0)&&x<b+2+(pad||0));
+/* behind a crown: a thing put down here would be hidden */
+const treeOver1=(q,x,y)=>{const u=Math.round(x-q.x),v=Math.round(y-q.y);return u>=0&&u<TREE_W&&v>=0&&v<q.cv.height&&!!q.px[v*TREE_W+u];},treeOver=(x,y)=>TREES.some(q=>treeOver1(q,x,y));
+/* a tap on a crown means the tree: you go and stand in front of it, not hidden behind it */
+function treeFront(x,y){for(let n=0;n<4;n++){const q=TREES.filter(o=>treeOver1(o,x,y)).sort((a,b)=>b.foot[2]-a.foot[2])[0];if(!q||q.foot[2]+4>WORLD_H-6)break;y=q.foot[2]+4;}return [x,y];}
+window.__trees=()=>TREES.map(q=>q.foot);
 function farmTreesDraw(L){
   const theme=gsty().ground;
-  if(theme==='courtyard'){
-    for(const [x,y,r,w,o,b] of L){
-      if(x===34&&y===638)farmTree(x,y-5,23,false,{fruit:7,shape:'wide'});
+  if(!gsIsTheme(theme)&&theme!=='courtyard'&&!gsty().lamps&&FARM_TREES==='none')return;
+  const apple=q=>q[0]===34&&q[1]===638;   /* the old apple tree beside the harvest stand, with four big apples */
+  const one=([x,y,r,w,o,b],i)=>{
+    if(theme==='courtyard'){
+      if(apple([x,y]))farmTree(x,y-5,23,false,{fruit:7,shape:'wide'});
       else if(x===218&&y===615)zhPlum(x+4,y+12,-1);
       else if(!b)zhGrove(x,y+14,r+19);
       else zhBank(x,y,Math.max(6,r));
     }
-    return;
-  }
-  if(gsIsTheme(theme)){L.forEach(([x,y,r,w,o,b],i)=>{if(theme==='gothic'&&!b)farmTree(x,y,r,false,{...o,academy:true,red:x===218&&y===615});else if(x===34&&y===638)farmTree(x,y,r,w,o);else gsThemeFarmTree(theme,x,y,r,b,i);});return;}
-  if(gsty().lamps){L.filter(q=>!q[5]).forEach(([x,y,r],i)=>{const h=Math.round(r*1.6)+10,b=y+Math.round(r*.9),col=i%2?'#a8e0da':'#48e7ff';   /* 2084: street lamps instead of trees */ /*palette:off*/
-    ell(x,b+1,4,1,'#1d1a22');R(x-1,b-h,3,h,'#1d1a22');R(x,b-h,1,h,'#4a3830');R(x-1,b-h,8,2,'#1d1a22');R(x+4,b-h+2,4,2,col);R(x+5,b-h+4,2,1,'#221a42');});return;}
-  if(FARM_TREES==='round'){L.forEach(([x,y,r,w,o,b])=>b?farmBush(x,y,r,w,o):farmTree(x,y,r,w,o));return;}
-  if(FARM_TREES==='none')return;
-  /* firs like the forest's edge: no bushes, one tree language */
-  L.filter(q=>!q[5]).map(([x,y,r])=>[x,y+Math.round(r*1.05)+3,Math.round(r*2.4)]).sort((a,b)=>a[1]-b[1])
-    .forEach(([x,y,h])=>drawFir(x,y,h,Math.abs(x*7+y)|0,0));}
+    else if(gsIsTheme(theme)){if(theme==='gothic'&&!b)farmTree(x,y,r,false,{...o,academy:true,red:x===218&&y===615});else if(apple([x,y]))farmTree(x,y,r,w,o);else gsThemeFarmTree(theme,x,y,r,b,i);}
+    else if(gsty().lamps){const h=Math.round(r*1.6)+10,f=y+Math.round(r*.9),col=i%2?'#a8e0da':'#48e7ff';   /* 2084: street lamps instead of trees */ /*palette:off*/
+      ell(x,f+1,4,1,'#1d1a22');R(x-1,f-h,3,h,'#1d1a22');R(x,f-h,1,h,'#4a3830');R(x-1,f-h,8,2,'#1d1a22');R(x+4,f-h+2,4,2,col);R(x+5,f-h+4,2,1,'#221a42');}
+    else if(FARM_TREES==='round'){if(b)farmBush(x,y,r,w,o);else farmTree(x,y,r,w,o);}
+    else drawFir(x,y+Math.round(r*1.05)+3,Math.round(r*2.4),Math.abs(x*7+y+Math.round(r*1.05)+3)|0,0);   /* firs like the forest's edge */
+    if(apple([x,y])&&FARM_TREES==='round'&&!gsty().city)for(const [ax,ay] of [[22,634],[38,644],[35,629],[47,634]]){
+      ell(ax,ay,2,2,'#d9483b');R(ax-1,ay-1,1,1,'#f6ead2');R(ax,ay-3,2,1,'#84bc52');}
+  };
+  const noBush=gsty().lamps&&!gsIsTheme(theme)&&theme!=='courtyard'||FARM_TREES==='fir';
+  L.filter(q=>!noBush||!q[5]).forEach((q,i)=>treeAdd(q[0],q[1],()=>one(q,i)));}
 function farmLandscape(win){
+  TREES=[];
   const grass=rng(221),rand=rng(5402),NEONF=gsty().city;
   /* one meadow all the way down (Sisi, 14 Dec 2026: "the lawn below and above are not the same"): no lighter yard patch */
   for(let i=0;i<Math.floor(BW*(WORLD_H-600)/(['courtyard','gothic'].includes(gsty().ground)?480:90));i++){
@@ -317,9 +342,6 @@ function farmLandscape(win){
     }
   }
   if(gsty().ground==='crocus'){if(!win)[[30,716,0],[204,722,1],[40,926,2],[200,926,3],[150,640,1]].forEach(([a,b,n])=>gsCrocus(a,b,n));gsBunny(196,860,-1,win);}   /* Fairy Garden: a little of its life on the farm too */
-  if(FARM_TREES==='round'&&!NEONF)for(const [x,y] of [[22,634],[38,644],[35,629],[47,634]]){
-    ell(x,y,2,2,'#d9483b');R(x-1,y-1,1,1,'#f6ead2');R(x,y-3,2,1,'#84bc52');
-  }
 }
 /* Dark Academia kitchen garden. Cache the static pixel work at native world resolution. */
 const daFarmTiles=new Map();

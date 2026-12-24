@@ -154,7 +154,7 @@ function fishUpdate(dt){
     F.dip=Math.max(0,F.dip-dt);
     if(F.nib.length&&F.t>=F.nib[0]){F.nib.shift();F.dip=.22;spawn({kind:'ring',x:F.bx,y:F.by,r:4,life:.6});}
     if(F.t>=F.wait){F.ph='bite';F.t=0;spawn({kind:'ring',x:F.bx,y:F.by,r:9,life:.7});spawn({kind:'ring',x:F.bx,y:F.by,r:5,life:.5});
-      try{Sfx.plop();}catch(e){}try{navigator.vibrate&&navigator.vibrate(35);}catch(e){}}
+      try{Sfx.plop();}catch(e){}buzzBeat('bite');}
     return;}
   // the bite window: short (rare fish bite shortest); the first few catches get more time
   if(F.ph==='bite'&&F.t>=F.sp.win/1000*(fishNewbie()?1:.7)+(fishNewbie()?.6:.12)){try{if(F.sp.id!=='boot')Sfx.err();}catch(e){}sayFish(F.sp.id==='boot'?'Hm, nothing.':'Too slow, it got away …',1600);fishStreak=0;fish=null;return;}
