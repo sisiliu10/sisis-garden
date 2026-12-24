@@ -351,46 +351,48 @@ function aqLoop(now){
 /* ================= the grill next to the dock ================= */
 // pick a fish from your bucket, it sizzles on the grate for a moment, then you eat it: coins, and it leaves the bucket
 const GRILL={x:92,y:528};   /* left of the wider jetty */
-function grillAt(x,y){return Math.abs(x-GRILL.x)<11&&y>GRILL.y-19&&y<GRILL.y+3;}
+function grillAt(x,y){return Math.abs(x-GRILL.x)<13&&y>GRILL.y-20&&y<GRILL.y+3;}
 function grillBlocked(x,y){return Math.abs(x-GRILL.x)<9&&y>GRILL.y-4&&y<GRILL.y+3;}
 let grilling=null;
-/* after Sisi's own picture (24 Dec 2026), kept plain (Sisi: the first, slanted one was "zu komplex"): two wooden posts, a bar,
-   a black pan with glowing coals. h l d wood, k b iron, r w rim and grate, 0-3 coals from dark to hot */
+/* after Sisi's second picture (24 Dec 2026, evening): a round iron bowl of glowing coals on three legs, two handles, two thin
+   wisps of smoke. k outline, r rim, b iron, o its warm underside, t the right handle, 0-3 coals from dark to hot */
 const GRILL_ART=[
-  ".hh.............hh.",
-  "bldbbbbbbbbbbbbbldb",
-  ".ld.............ld.",
-  ".ld.............ld.",
-  ".ldrrrrrrrrrrrrrld.",
-  ".ldr1w112w211w1rld.",
-  ".ldr1w233w332w1rld.",
-  ".ldr1w121w121w1rld.",
-  ".ldrrrrrrrrrrrrrld.",
-  ".ldbbbbbbbbbbbbbld.",
-  ".ldbbbbbbbbbbbbbld.",
-  ".ld.bbbbbbbbbbb.ld.",
-  ".ld..kkkkkkkkk..ld.",
-  ".ld.............ld.",
-  ".ld.............ld.",
-  ".ld.............ld.",
-  ".ld.............ld.",
-  ".kk.............kk."];
-const GRILL_PAL={h:'#cf9670',l:'#a06c48',d:'#5a3420',k:'#1d1a22',b:'#2d2d35',r:'#9f9ca2',w:'#9f9ca2'};
+  ".......kkkkkkkkkkkkk.......",
+  ".kk..kkrrrrrrrrrrrrrkk.....",
+  "k..kkrr1111222221111rrk....",
+  "k...kr011231231231211rk....",
+  ".kkkkr112122233122211rktt..",
+  "....krr1112223222111rrk..t.",
+  "....kbrrrrrrrrrrrrrrrbk..t.",
+  "....kbbbbbbbbbbbbbbbbbktt..",
+  ".....kbbbbbbbbbbbbbbbk.....",
+  "......kkoooooooooookk......",
+  ".......kkkkkkkkkkkkk.......",
+  ".......kbk..kbk..kbk.......",
+  "......kbk...kbk...kbk......",
+  ".....kbk....kbk....kbk.....",
+  ".....kbk....kbk....kbk.....",
+  "....kbk.....kbk.....kbk....",
+  "....kkk.....kbk.....kkk....",
+  "............kbk............",
+  "............kkk............"];
+const GRILL_PAL={k:'#2a2430',r:'#cfd6da',b:'#9f9ca2',o:'#8a5a36',t:'#cf9670'};
 const GRILL_HEAT=['#6b4430','#d9483b','#f2a03a','#ffd23f'];
 const GRILL_COALS=[];GRILL_ART.forEach((r,y)=>[...r].forEach((c,x)=>{if(c>='0'&&c<='3')GRILL_COALS.push([x,y,+c]);}));
 let grillCv=null;
-function drawGrill(t){const x0=GRILL.x-9,y0=GRILL.y-16,hot=!!grilling;
+function drawGrill(t){const x0=GRILL.x-13,y0=GRILL.y-17,hot=!!grilling;
   if(!grillCv)grillCv=spriteCanvas(GRILL_ART,GRILL_PAL);
-  ell(GRILL.x,GRILL.y,9,2,'rgba(30,58,30,.3)');
+  ell(GRILL.x,GRILL.y-1,10,3,'rgba(30,58,30,.3)');
   g.drawImage(grillCv,x0,y0);
   // the coals breathe: now and then one gets a step hotter or cooler, livelier while a fish is on
   const beat=Math.floor(t*(hot?6:1.5));
   GRILL_COALS.forEach(([x,y,h],i)=>{const n=(i*37+beat*(i%5+3))%11;R(x0+x,y0+y,1,1,GRILL_HEAT[clamp(h+(n===0?-1:n===1||(hot&&n<5)?1:0),0,3)]);});
-  if(winterOn()){[1,16].forEach(x=>{R(x0+x,y0-1,2,1,'#ffffff');R(x0+x,y0,2,1,'#cfd6da');});}
-  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-10,hot?18:13);
+  // two thin wisps of smoke that sway as they rise (a fish on the coals makes its own puffs)
+  if(!hot)[[-4,4],[2,8]].forEach(([dx,n],w)=>{for(let i=0;i<n;i++)R(GRILL.x+dx+Math.round(Math.sin(i*.9-t*1.6+w*2)*.8),y0-2-i,1,1,'#cfd6da');});
+  if(skyState().night>.3)nightLight(GRILL.x,GRILL.y-12,hot?18:13);
   if(grilling){const G=grilling,k=Math.min(1,(t-G.t0)/G.dur),im=G.meat?wdMeat(G.meat,G.k>=.5):G.k>=.5?grillImg(G.id):fishImg(G.id);
-    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-10-im.height/2));
-    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-18,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
+    g.drawImage(im,Math.round(GRILL.x-im.width/2),Math.round(GRILL.y-13-im.height/2));
+    if(Math.random()<.12)spawn({kind:'smoke',x:GRILL.x-4+Math.random()*8,y:GRILL.y-20,vx:(Math.random()-.5)*4,vy:-9-Math.random()*5,life:1.1});
     G.k=k;}
 }
 const grillCache={};

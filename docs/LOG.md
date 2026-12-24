@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, spät: Grill nach Sisis zweitem Bild
+- Sisi (Bild): "make grill look a little bit more like thus". Statt Wanne zwischen Holzpfosten jetzt eine runde Eisenschale mit Glut auf drei Beinen, zwei Griffe, zwei dünne Rauchfäden (`GRILL_ART` in `10-fish.js`, 27 x 19, Garden 72). Kein Schnee mehr darauf, er glüht ja. Größe, Platz und Grillen wie vorher.
+
 ## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
 - Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
 - "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
