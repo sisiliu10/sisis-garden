@@ -12,6 +12,9 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Offen: "cafe winter" und "map winter" sind auch ohne diese Änderung rot.
 - Geprüft mit simulierten Rändern (440 x 956, 62/34 px) in allen Orten und Stilen; der native Teil ist hier nicht kompilierbar, also am iPhone ansehen.
 
+## 24 Dec 2026, Lama: Fuettern raus
+- Sisi: "Tier fuettern Funktion weg, nur darauf reiten und absteigen". `ALP_FEED_ON=false` versteckt den Futtertrog (Tippen, Zeichnen, Saeh-Sperre); Code bleibt. Journey "alpaca trough" aus. Entwurf Hand-Fuettern (Branch claude/alp-hand-draft) nicht live.
+
 ## 24 Dec 2026: Start einfacher (live)
 - Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Sisi wählte A+B+C (24 Dec 2026).
 

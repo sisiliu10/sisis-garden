@@ -3580,4 +3580,4 @@ def alpaca_trough(pw, chk, device):
         c.close()
 
 
-JOURNEYS += [("D alpaca trough", alpaca_trough, DESKTOP), ("P alpaca trough", alpaca_trough, PHONE)]
+# off since 24 Dec 2026 (Sisi: feeding out, only riding): JOURNEYS += [("D alpaca trough", alpaca_trough, DESKTOP), ("P alpaca trough", alpaca_trough, PHONE)]
