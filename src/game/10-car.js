@@ -192,57 +192,48 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '..................................................kk.............',
-  '.................................................kwwk............',
-  '................................................kvwv.............',
-  '................................................kvvk.............',
-  '................................................kwk..............',
-  '................................................kwk..............',
-  '................................................kwk..............',
-  '................................................kwk..............',
-  '...............................................kwwwk.............',
-  '.............kkkkkk............................kwwwk.............',
-  '............keeeeeek..........kkk..............kwwwk.............',
-  '...........kttettttk.........kttsk.............kwwwk.............',
-  '...........kttettttk.......kkkkktk.............kwwwk.............',
-  '...........kttettttkk.....ktkuk.tk.............kwwwk.............',
-  '...........kttetttttk.....ttkuuktkk............kwwwk.............',
-  '...........kttetttttkkkkkkskkuukrppkkkk........kwwwk.............',
-  '...........kttetttttkppppkkkkkkpppqqqppkkkkkkkkkkkkkkkkkkkkk.....',
-  '......kkkkkkkkkkkkkkkrrrrrrrrkrrpppqppppppppppppppppppppppwwk....',
-  '....kkoppppppppppppkkkkkkkTrkprrrrrqrrrrrrrrrrrppppppprpwwwwwk...',
-  '...kprrrrrrrrrroyopppkeeeekkkrrrrrrqrrrrrrrrrrrrrrrrrrrvvvvwuwk..',
-  '..krrrqqqqqqqqqqoorrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwvkkkkkwk..',
-  '..krrqrrkkkkkkkkrrqrrksssskkrrrrrrrqrrrrrrrrrrrrrrrrrrwueekkkwk..',
-  '..kqrrkkttttttttkkrrrktssskkwwwwwwwqwwwwwwwwwwwwwwwwwwwukkkktwk..',
-  '..krkkttttttttttttkrrktsssvvkwwwwwwqwwwwwwwwwuuuuwwwwwwukkkkkwk..',
-  '...kttttttetttettttkkkuuuukkkpprrrrqrrrrrrrrrrrrrrrrrrwukeektwkk.',
-  '..ktttetttttttttttttkkuuuuuuukkrrrrqqrrrrrrrrrrrrrrrrrwukkkkkwkyk',
-  '.kttttttttttttttttettkkuuuuuwuutqqqqqqqqqqrrrrrkkkkkrrwukkkkkwkyk',
-  '.ktttttttvvvvvttttttttkuuuuwvvvvuvvvuuuuuuqqrrrkoyykrrwueekkewkyk',
-  'kttettttvwwwwwwttttttttkuuuvvvvvuwwwuvvvuuvuqqrkoyykrrwukkkkkwkk.',
-  'kttttttvwwwuuwwwtttttttkvvvvvvvvuvvvuvvvvvvvvvqkoyykrrwukkkuvwk..',
-  'ktttttvwwwwwwwwwvtttettkvvvvvvvvuvvvuvvvuuuuuuqkkkkkrrwvvvvwwwkk.',
-  'ktttttvwvwwppwvwvttttTtkvvvvvvvvuvvvuvvvvvvvvvuvppppppwwvvvwvwkek',
-  'ktetttvwuwwppwuwvtttTTtkvvvvvvvvvuuuuuuuuuuukkkkkuuuuuuwvvvwtktk.',
-  'ktttttvwwwwwwwwwvttTTTtkvvvvvvvvvvvvvvvvvvkktttttkkkuuvuvvvkkttek',
-  'ktttttvwwwwwwwwwvtTTeTtkkkkkkkkkkkkkk.vvkkttttttttttuuvkkkkrtttek',
-  'ktttttTvwwwuuwwvTTTTTTtkssssskkk......kkktttttttttttkkkuqqrrtttek',
-  '.ketttttvwwwwwwTTTTTTTtkkkkkkk..........ktttttTtttttekkurrrrtttek',
-  '..ktttttTvvvvvtTTTTTTTk................kttttrrrrttttetkrrrrttttek',
-  '..ktttttttttTtTTTTTeTk.................ktttrrrrrrTtteTktttttttttk',
-  '..kktttttttttTTTTTTTkk.................ktttrrqqrrTtteTkttttttttk.',
-  '....ktttttttTTTTTTTk...................ktttrrqqrrTtTeTkttttttk...',
-  '.....ktttttTTTTTeTkk...................ktttrrrrrrTTTeTktttttk....',
-  '......kketTTeTTTkk.....................kttttrrrrTTTTetkkkkkk.....',
-  '........kkkkkkkk........................ktttttttTTTTTk...........',
-  '........................................kttttttTTTTTk............',
-  '.........................................kttttTTTTTkk............',
-  '..........................................kktTTTTkk..............',
-  '............................................kkkkk................'];
+  '........................................kk...........',
+  '.......................................kwwk..........',
+  '......................................kvwk...........',
+  '......................................kvk............',
+  '......................................kwk............',
+  '......................................kwk............',
+  '.....................................kwwk............',
+  '...........kkkk......................kwwk............',
+  '..........keeeek..........kkk........kwwk............',
+  '.........kttettk.........ktts........kwwk............',
+  '.........kttettk......ttkuuktk.......kwwk............',
+  '.........kttettk.kkkkkskkuukrpkk.....kwwk............',
+  '.........kkttetkkkpppkkkkkkppqqpkkkkkkkkkkkkkkkk.....',
+  '....kkkkkkkkkkkkkrrrrrrrrkrrppqpppppppppppppppwwk....',
+  '...kopppppppppppkkkkkkTrkprrrrqrrrrrrpppppprpwwwwk...',
+  '..krrrrrrrrroyrpkkeeeekkkrrrrrqrrrrrrrrrrrrrvvvwuwk..',
+  '..krqqqqqqqqqorrkksssskkrrrrrrqrrrrrrrrrrrrwuekkkwk..',
+  '..krqkkkkkkkkrrkkktssskkwwwwwwqwwwwwwwwwwwwwukkktwk..',
+  '..kkkktttttttkkkkktsssvvkwwwwwqwwwwwuuuwwwwwukkkkwk..',
+  '...kkttetttettkk.kuuuukkkpprrrqrrrrrrrrrrrrwukektwkk.',
+  '..ktttttttttttttkkuuuuuuukkrrrqrrrrrrrrrrrrwukkkkwkyk',
+  '.kktetttttttttetkkkuuuuuwuutqqqqqqrrrkkkkrrwukkkkwkyk',
+  '.ktttttvvvvvtttttkkuuuuwvvvvuvvuuuqrrkoykrrwuekkewkyk',
+  'ktttttvwwuwwvtttttkkvvvvvvvvuvvvvvvvvkoykrrwukkuvwk..',
+  'ktettvwwwwwwwvtteTkkvvvvvvvvuvvvvuuuukkkkrrwvvvwwwkk.',
+  'kttttvwwpppwwvttTTkkvvvvvvvvuvvvvvvvvvpppppwwvvwvwkek',
+  'kttttvuwpppwuvtTTTkkvvvvvvvvvuuuuuukkkkkkuuuwvvwtktk.',
+  'kttttvwwpppwwvTTTTkkvvvvvvvvvvvvvkkttttttkkvuvvkkttek',
+  'ktettvwwwwwwwvTTeTkkssssskkk....kkttttttttekuqrrtttek',
+  'ktttttvwwuwwvTTTTTkkkkkkkk......kttttrrttttkurrrtttek',
+  '.ktttttvvvvvTTTTTk..............ktttrrrrttekttttttttk',
+  '.kktetttttTTTTeTkk..............kttrrqqrrtTktttttttk.',
+  '..kttttttTTTTTTTk...............kttrrqqrrTTkttttk....',
+  '...kktteTTTeTTkk................ktttrrrrTTekkkkk.....',
+  '....kktTTTTTTkk.................kttttrrTTTTk.........',
+  '......kkkkkkk....................kttttTTTTk..........',
+  '.................................kkttTTTTkk..........',
+  '...................................kkkkkk............'];
 const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
+/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size */
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
-const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:65,h:48,ax:32,ay:46,pipe:[51,-1],lamp:42}];
+const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
 // two pictures each: as drawn, and with the wheels turned half a lug further
 function tracBake(K,turn){return [0,1].map(f=>{const k=document.createElement('canvas');k.width=K.w;k.height=K.h;const c=k.getContext('2d');
@@ -253,27 +244,29 @@ TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-11,dy=y-33,r=Math.hypot(dx,dy);if(r>10.4)return p;
-  if(r<5.2)return Math.abs(dx)<2&&Math.abs(dy)<2?p:Math.abs(dx)===3&&Math.abs(dy)===3?'u':p==='u'||p==='v'&&r<4.6?'w':p;   /* the hub's four holes */
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-9,dy=y-26,r=Math.hypot(dx,dy);if(r>8.6)return p;
+  if(r<4.5)return Math.abs(dx)===2&&Math.abs(dy)===2?'u':p==='u'?'w':p;   /* the hub's four holes */
   if(!'tTe'.includes(p))return p;
-  for(let k=0;k<14;k++){const a=(k+.5)/14*2*Math.PI+.1;if(Math.round(9.4*Math.cos(a))===dx&&Math.round(9.4*Math.sin(a))===dy)return 'e';}
-  return p==='e'?(dx+dy>7?'T':'t'):p;});
+  for(let k=0;k<12;k++){const a=k/12*2*Math.PI;if(Math.round(7.6*Math.cos(a))===dx&&Math.round(7.6*Math.sin(a))===dy)return 'e';}
+  return p==='e'?(dx+dy>5?'T':'t'):p;});
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
   const put=(a,b,w,h)=>{X.save();if(flip){X.translate(px+K.w,py);X.scale(-1,1);}else X.translate(px,py);X.drawImage(K.fr[f],a,b,w,h,a,b,w,h);X.restore();},mx=c=>px+(flip?K.w-1-c:c);
-  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(33),py+44,31,4,'#1e3a1e');else ell(px+25,py+K.h-1,25,3,'#1e3a1e');X.globalAlpha=1;
+  X.globalAlpha=.25;if(TRAC_KIND)ell(mx(27),py+35,25,3,'#1e3a1e');else ell(px+25,py+K.h-1,25,3,'#1e3a1e');X.globalAlpha=1;
   put(0,0,K.w,K.h);
   if(o){X.save();X.beginPath();
-    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,57);   /* open: you sit in front of the backrest, the mudguard hides your legs */
+    if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
-    X.clip();drawAvatar(X,mx(TRAC_KIND?20:15),py+(TRAC_KIND?23:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(TRAC_KIND)put(26,10,9,7);   /* the steering wheel in front of you */
+    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15),py+(TRAC_KIND?19:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
+    if(TRAC_KIND)put(22,8,9,5);   /* the steering wheel in front of you */
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
 const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
 const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
+/* it is wider than you: its front and back keep off the trunks, the beds and the water too (Sisi, 24 Dec 2026) */
+const tracTight=(x,y)=>!!(drive&&drive.tr)&&(farmTreeBlocked(x,y,18)||[-18,0,18].some(a=>vegBlocked(x+a,y)||inPond(x+a,y,3)||isWater(x+a,y)));
 const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
@@ -292,4 +285,4 @@ function tracTick(dt){const D=drive;if(scene!=='garden'){tracExit();return;}
   if(av.y<174){av.y=174;if(av.target&&av.target.y<174)av.target=null;}   /* never up to the cottage door */
   D.x=av.x;D.y=av.y;D.pf+=dt;if(D.pf>(av.moving?.22:.7)){D.pf=0;tracPuff();}
   if(av.moving)buzzRide('trac');}
-window.__trac={at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
+window.__trac={tight:(x,y)=>blocked(x,y)&&tracTight(x,y),at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks

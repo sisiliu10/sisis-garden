@@ -196,7 +196,7 @@ function blocked(x,y){
   if(scene==='garden'&&Math.abs(x-MAILBOX.x)<4&&y>MAILBOX.y-3&&y<MAILBOX.y+2) return true;   // the mailbox post
   if(scene==='garden'&&farmSignBlocked(x,y)) return true;
   if(scene==='garden'&&catStandBlocked(x,y)) return true;   // the catalogue stand   // the farm signs' posts
-  if(scene==='garden'&&tracBlocked(x,y)) return true;
+  if(scene==='garden'&&(tracBlocked(x,y)||farmTreeBlocked(x,y)||tracTight(x,y))) return true;
   if(scene==='garden'&&whimBlocked(x,y)) return true;
   if(scene==='garden'&&forestGateBlocked(x,y)) return true;
   if(visiting&&Math.abs(x-host.x)<14&&Math.abs(y-host.y)<5) return true;
@@ -247,7 +247,7 @@ function gardenDown(e){
   if(tapBusy()){tapBuf={x:e.clientX,y:e.clientY,at:performance.now(),where:placeKey()};return;}
   pendAct=null;pendSit=null;pendRide=false;pendSlide=false;pendWs=null;pendTramp=false;pendDrive=false;pendGun=false;pendFire=null;
   if(drive&&drive.tr&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;   /* the tractor (10-car.js): tap it to get out, anywhere else drives there */
-    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8));return;}
+    if(Math.abs(lx0-av.x)<TRACS[TRAC_KIND].ax&&ly0>av.y-44&&ly0<av.y+4)carExit();else gGo(...treeFront(clamp(lx0,-OX+26,CW+OX-26),clamp(ly0,175,WORLD_H-8)));return;}
   if(drive&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(Math.abs(lx0-drive.x)<18&&ly0>drive.y-18&&ly0<drive.y+5)carExit();else{drive.tx=clamp(lx0,-OX+14,CW+OX-14);drive.ty=clamp(ly0,150,WORLD_H-8);}return;}
   if(tramp&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;if(onTramp(lx0,ly0)){goTramp();return;}if(!peerAt(lx0,ly0)){trampOff({x:lx0,y:ly0});return;}}
   if(fireSeat!==null&&scene==='garden'){const lx0=e.clientX/S-VX,ly0=e.clientY/S+camR-OY;
@@ -304,7 +304,7 @@ function gardenDown(e){
   if(!moving&&onLine(lx,ly)){av.target=null;const gi=garmentAt(lx,ly);if(gi>=0)openTip(gi,e.clientX,e.clientY);else openLine();return;}
   if(hit){av.target=besideTarget(hit);return;}
   if(Math.abs(lx-FOUNT.x)<28&&ly>FOUNT.y-28&&ly<FOUNT.y+12){av.target={x:FOUNT.x,y:FOUNT.y+14};return;}
-  {const tx=clamp(lx,-OX+6,CW+OX-6),ty=clamp(ly,145,WORLD_H-6);
+  {const [tx,ty]=treeFront(clamp(lx,-OX+6,CW+OX-6),clamp(ly,145,WORLD_H-6));
     if(gsty().fence==='lattice'){
       // A wall tap aims at the doorway. Walk through the arch even on a double tap.
       if(ty>=399&&ty<416){gGo(120,av.y<408?424:394);return;}

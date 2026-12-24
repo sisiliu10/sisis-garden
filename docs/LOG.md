@@ -7,7 +7,14 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 24 Dec 2026, abends: Beete oben in der Samenkarte weich statt eckig
 - Sisi: "Mag die Quadrat View oben nicht", "Sieht mir zu geometrisch aus". `vgSelMap` (`10-veg.js`) zeichnet die Beete jetzt wie im Garten: unebene Erde mit weichem Rand, die Pflanzen im echten Stand, um den gewählten Platz ein goldener Ring. Kästchen und Raster sind weg.
-- Beim kompletten Testlauf ist "date" rot (die zweite Person setzt sich nicht an den Tisch), auch auf main vor dem Vibrieren; ebenso weiter die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
+- Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
+- Weiter rot, auch auf main: die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
+
+## 24.12.2026 abends: Traktor kleiner, niemand steht mehr auf Baumkronen
+- Sisi: "Traktor bisschen zu groß", "nicht auf der Baumkrone", "gilt auch für andere Sachen z.B. Avatar".
+- Traktor neu gezeichnet, 53 x 38 statt 65 x 48 Pixel; die Figur bleibt gleich groß.
+- Bäume und Büsche der Farm sind Dinge mit Fuß (`treeAdd`): Stämme halten auf, Kronen liegen vor allem, was dahinter ist, in allen Gartenstilen. Tippen auf eine Krone führt vor den Baum. Verschobene Sachen rutschen von Kronen, Beeten und Haus.
+- Annahmen: gespeicherte Plätze bleiben, bis man sie selbst verschiebt. Der Traktor passt nicht mehr zwischen zwei Beeten durch.
 
 ## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung, Traktor)
 - Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.

@@ -221,6 +221,7 @@ function render(t){
   list.push({y:BUCKET.y,d:()=>drawBucket(t)});
   list.push({y:GRILL.y,d:()=>drawGrill(t)});
   vegItems(t).forEach(o=>list.push(o));
+  treeItems().forEach(o=>list.push(o));   /* the farm's trees and bushes: in front of whoever stands behind them (10-veg.js) */
   fwFold();giftLook();ltrLook();floraItems(t).forEach(o=>list.push(o));   // the plants you sowed (10-flora.js)
   lawnItems(t).forEach(o=>list.push(o));
   digItems(t).forEach(o=>list.push(o));   /* the shovel's dig spot (03-barn.js) */   // the wild patches (10-lawn.js)
