@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13529],["10-dogsheet.js",13947],["10-shiba.js",13949],["10-coins.js",14008],["10-paths.js",14935],["10-potion.js",15061],["10-car.js",15333],["10-toys.js",15621],["10-zoo.js",15800],["10-whimsy.js",16226],["10-veg.js",16575],["10-gift.js",17685],["10-hearts.js",17747],["10-letter.js",17813],["10-travel.js",18008],["10-flora.js",18188],["10-lawn.js",18342],["10-alpaca.js",18490],["03-barn.js",18721],["10-folk.js",18935],["10-town.js",18976],["10-serve.js",19114],["10-burger.js",19400],["10-house.js",20897],["10-style.js",21219],["10-cave.js",22798],["10-arcade.js",23023],["10-crush.js",23244],["10-twofold.js",23448],["10-claw.js",23764],["10-booth.js",23949],["10-coop.js",24096],["10-egg.js",24537],["10-hive.js",24649],["11-sfx.js",24831],["12-compost-chat.js",25123],["12-safety.js",25285],["12-pinboard.js",25379],["12-records.js",25458],["12-polish.js",25502],["12-likes.js",25723],["12-levels.js",25846],["12-juice.js",25970],["12-portal.js",26190],["12-first.js",26279],["13-loop.js",26403]],"gl":3,"b":29693};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2013],["03-arcroom.js",2203],["03-treehouse.js",2607],["03-forest.js",2747],["03-cafe.js",3477],["03-cafe-art.js",4952],["03-cafe-yard.js",5453],["03-focus.js",5740],["04-quiz.js",6010],["04-games.js",6659],["04-party.js",6860],["04-hang.js",6984],["04-slf.js",7094],["04-draw.js",7195],["05-live.js",7398],["06-ui.js",7503],["07-world.js",7772],["07-worldmap.js",8152],["07-thought.js",8384],["07-thought2.js",8903],["07-voyage.js",9252],["07-group.js",9298],["08-garden.js",9473],["08-friendbook.js",10166],["08-ideas.js",10443],["09-cuelume.js",10532],["09-sound.js",12584],["10-play.js",12914],["10-fish.js",13533],["10-dogsheet.js",13951],["10-shiba.js",13953],["10-coins.js",14012],["10-paths.js",14939],["10-potion.js",15065],["10-car.js",15337],["10-toys.js",15622],["10-zoo.js",15801],["10-whimsy.js",16227],["10-veg.js",16576],["10-gift.js",17686],["10-hearts.js",17748],["10-letter.js",17814],["10-travel.js",18009],["10-flora.js",18189],["10-lawn.js",18343],["10-alpaca.js",18491],["03-barn.js",18722],["10-folk.js",18936],["10-town.js",18977],["10-serve.js",19115],["10-burger.js",19401],["10-house.js",20898],["10-style.js",21220],["10-cave.js",22799],["10-arcade.js",23024],["10-crush.js",23245],["10-twofold.js",23449],["10-claw.js",23765],["10-booth.js",23950],["10-coop.js",24097],["10-egg.js",24538],["10-hive.js",24650],["11-sfx.js",24832],["12-compost-chat.js",25124],["12-safety.js",25286],["12-pinboard.js",25380],["12-records.js",25459],["12-polish.js",25503],["12-likes.js",25724],["12-levels.js",25847],["12-juice.js",25971],["12-portal.js",26191],["12-first.js",26280],["13-loop.js",26404]],"gl":3,"b":29694};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798138962',
+      release: 'garden@1798139720',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798138962'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798139720'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -3495,6 +3495,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
   if(o.cheer)CHEER_ARM.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch==='.')return;const c=ch==='O'?O:ch==='d'?ad:ac;r(i-3,y+1,1,1,c);r(16-i,y+1,1,1,c);}));   // both arms up (a crop held high, 10-veg.js)
   else if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
+  else if(o.wheel){}   // both hands on a steering wheel: drawn over the clothes, below
   else{r(1,12,1,5,O);r(2,12,2,5,ac);r(2,16,2,1,ad);r(2,17,2,1,sk);if(!o.sip){r(12,12,1,5,O);r(10,12,2,5,ac);r(10,16,2,1,ad);r(10,17,2,1,sk);}}   // o.sip: the right arm is up, drinking a potion
   }
   if(mus){r(3,12,8,6,tc);r(3,17,8,1,td);r(2,15,1,3,O);r(11,15,1,3,O);}   // a broad chest
@@ -3507,6 +3508,9 @@ function drawAvatar(ctx,fx,fy,look,o){
     [[3,1],[4,2],[6,1],[7,2],[9,1],[10,1]].forEach(([x,h])=>r(x,20,1,h,x%3?tc:d));}   // babydoll flare over the skirt, uneven pointed hem
   if(fur)furCoat(r,back,o,O,B==='dress'?bc:B==='swim'?sk:look.top,sk);
   if(shrug)shrugDraw(r,back,o,O);
+  if(o.wheel){const w=(a,b,n,h,c)=>r(o.wheel>0?a:14-a-n,b,n,h,c),k=o.bob||0;   // driving the tractor (10-car.js): one arm across the chest, one straight ahead
+    w(1,12,1,4,O);w(2,12,2,3,ac);w(4,14,7,1,ad);w(2,15,10,2,ac);w(2,17,11,1,O);w(12,15+k,2,2,sk);w(14,15+k,1,1,sk);
+    w(10,12,4,2,ac);w(11,11,3,1,O);w(14,11+k,2,2,sk);w(12,14,2,1,O);}
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){
@@ -18248,46 +18252,47 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '........................................kk...........',
-  '.......................................kwwk..........',
-  '......................................kvwk...........',
-  '......................................kvk............',
+  '.......................................kkk...........',
+  '......................................kwwk...........',
   '......................................kwk............',
   '......................................kwk............',
-  '.....................................kwwk............',
-  '...........kkkk......................kwwk............',
-  '..........keeeek..........kkk........kwwk............',
-  '.........kttettk.........ktts........kwwk............',
-  '.........kttettk......ttkuuktk.......kwwk............',
-  '.........kttettk.kkkkkskkuukrpkk.....kwwk............',
-  '.........kkttetkkkpppkkkkkkppqqpkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkkrrrrrrrrkrrppqpppppppppppppppwwk....',
-  '...kopppppppppppkkkkkkTrkprrrrqrrrrrrpppppprpwwwwk...',
-  '..krrrrrrrrroyrpkkeeeekkkrrrrrqrrrrrrrrrrrrrvvvwuwk..',
-  '..krqqqqqqqqqorrkksssskkrrrrrrqrrrrrrrrrrrrwuekkkwk..',
-  '..krqkkkkkkkkrrkkktssskkwwwwwwqwwwwwwwwwwwwwukkktwk..',
-  '..kkkktttttttkkkkktsssvvkwwwwwqwwwwwuuuwwwwwukkkkwk..',
-  '...kkttetttettkk.kuuuukkkpprrrqrrrrrrrrrrrrwukektwkk.',
-  '..ktttttttttttttkkuuuuuuukkrrrqrrrrrrrrrrrrwukkkkwkyk',
-  '.kktetttttttttetkkkuuuuuwuutqqqqqqrrrkkkkrrwukkkkwkyk',
-  '.ktttttvvvvvtttttkkuuuuwvvvvuvvuuuqrrkoykrrwuekkewkyk',
-  'ktttttvwwuwwvtttttkkvvvvvvvvuvvvvvvvvkoykrrwukkuvwk..',
-  'ktettvwwwwwwwvtteTkkvvvvvvvvuvvvvuuuukkkkrrwvvvwwwkk.',
-  'kttttvwwpppwwvttTTkkvvvvvvvvuvvvvvvvvvpppppwwvvwvwkek',
-  'kttttvuwpppwuvtTTTkkvvvvvvvvvuuuuuukkkkkkuuuwvvwtktk.',
-  'kttttvwwpppwwvTTTTkkvvvvvvvvvvvvvkkttttttkkvuvvkkttek',
-  'ktettvwwwwwwwvTTeTkkssssskkk....kkttttttttekuqrrtttek',
-  'ktttttvwwuwwvTTTTTkkkkkkkk......kttttrrttttkurrrtttek',
-  '.ktttttvvvvvTTTTTk..............ktttrrrrttekttttttttk',
-  '.kktetttttTTTTeTkk..............kttrrqqrrtTktttttttk.',
-  '..kttttttTTTTTTTk...............kttrrqqrrTTkttttk....',
-  '...kktteTTTeTTkk................ktttrrrrTTekkkkk.....',
-  '....kktTTTTTTkk.................kttttrrTTTTk.........',
-  '......kkkkkkk....................kttttTTTTk..........',
-  '.................................kkttTTTTkk..........',
+  '......................................kwk............',
+  '.........................kk...........kwk............',
+  '.........................kk..........kwvk............',
+  '...........kkkk.........kk...........kwvk............',
+  '..........kttttk........kk...........kwvk............',
+  '.........kettttk.......kkkk..........kwvk............',
+  '.........kettttk.......kk.kk.........kwvk............',
+  '.........kettttk..........kk.........kwvk............',
+  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
+  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
+  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
+  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
+  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
+  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
+  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
+  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
+  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
+  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
+  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
+  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
+  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
+  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
+  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
+  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
+  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
+  '....kkttTTTTTkk.................kttttrrtTTTk.........',
+  '......kkkkkkk....................ktttttTTTk..........',
+  '.................................kktttTTTkk..........',
   '...................................kkkkkk............'];
 const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size */
+/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
+   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
 const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
@@ -18300,11 +18305,7 @@ TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-9,dy=y-26,r=Math.hypot(dx,dy);if(r>8.6)return p;
-  if(r<4.5)return Math.abs(dx)===2&&Math.abs(dy)===2?'u':p==='u'?'w':p;   /* the hub's four holes */
-  if(!'tTe'.includes(p))return p;
-  for(let k=0;k<12;k++){const a=k/12*2*Math.PI;if(Math.round(7.6*Math.cos(a))===dx&&Math.round(7.6*Math.sin(a))===dy)return 'e';}
-  return p==='e'?(dx+dy>5?'T':'t'):p;});
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
@@ -18314,8 +18315,8 @@ function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,p
   if(o){X.save();X.beginPath();
     if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
-    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15),py+(TRAC_KIND?19:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(TRAC_KIND)put(22,8,9,5);   /* the steering wheel in front of you */
+    const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
+    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?19:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
@@ -29688,7 +29689,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798138962"></script>
+<script src="config.js?v=1798139720"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29863,7 +29864,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 20:02';
+  const BUILD = '24.12. 20:15';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30883,7 +30884,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:02';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:15';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
