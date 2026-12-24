@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13529],["10-dogsheet.js",13971],["10-shiba.js",13973],["10-coins.js",14032],["10-paths.js",14959],["10-potion.js",15085],["10-car.js",15357],["10-toys.js",15645],["10-zoo.js",15824],["10-whimsy.js",16250],["10-veg.js",16599],["10-gift.js",17722],["10-hearts.js",17784],["10-letter.js",17850],["10-travel.js",18045],["10-flora.js",18225],["10-lawn.js",18379],["10-alpaca.js",18527],["03-barn.js",18758],["10-folk.js",18972],["10-town.js",19013],["10-serve.js",19151],["10-burger.js",19437],["10-house.js",20934],["10-style.js",21256],["10-cave.js",22835],["10-arcade.js",23060],["10-crush.js",23281],["10-twofold.js",23485],["10-claw.js",23801],["10-booth.js",23986],["10-coop.js",24133],["10-egg.js",24574],["10-hive.js",24686],["11-sfx.js",24868],["12-compost-chat.js",25160],["12-safety.js",25322],["12-pinboard.js",25416],["12-records.js",25495],["12-polish.js",25539],["12-likes.js",25760],["12-levels.js",25883],["12-juice.js",26007],["12-portal.js",26227],["12-first.js",26316],["13-loop.js",26440]],"gl":3,"b":29734};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10528],["09-sound.js",12580],["10-play.js",12910],["10-fish.js",13529],["10-dogsheet.js",13971],["10-shiba.js",13973],["10-coins.js",14032],["10-paths.js",14959],["10-potion.js",15085],["10-car.js",15357],["10-toys.js",15645],["10-zoo.js",15824],["10-whimsy.js",16250],["10-veg.js",16599],["10-gift.js",17709],["10-hearts.js",17771],["10-letter.js",17837],["10-travel.js",18032],["10-flora.js",18212],["10-lawn.js",18366],["10-alpaca.js",18514],["03-barn.js",18745],["10-folk.js",18959],["10-town.js",19000],["10-serve.js",19138],["10-burger.js",19424],["10-house.js",20921],["10-style.js",21243],["10-cave.js",22822],["10-arcade.js",23047],["10-crush.js",23268],["10-twofold.js",23472],["10-claw.js",23788],["10-booth.js",23973],["10-coop.js",24120],["10-egg.js",24561],["10-hive.js",24673],["11-sfx.js",24855],["12-compost-chat.js",25147],["12-safety.js",25309],["12-pinboard.js",25403],["12-records.js",25482],["12-polish.js",25526],["12-likes.js",25747],["12-levels.js",25870],["12-juice.js",25994],["12-portal.js",26214],["12-first.js",26303],["13-loop.js",26427]],"gl":3,"b":29717};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798139043',
+      release: 'garden@1798139122',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798139043'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798139122'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2343,10 +2343,6 @@ html,body{touch-action:manipulation}
 #pthBar .acell.on b{color:#ffd23f}
 body.pathing #chatBar,body.pathing .frtip{display:none}
 #pthBar .acell.off{opacity:.45}
-/* the little bed map in the seed card: which plots you chose (Sisi, 16 Dec 2026) */
-.vglv>.vgmap{grid-column:1/-1;display:flex;justify-content:center;padding:0 0 8px}
-.vgmapc{image-rendering:pixelated;display:block}
-
 /* garden style card: mixing rows (part word, then one small picture per style you own) */
 .vegl.styles .gsmixh{grid-column:1/-1;font-size:20px;margin:10px 0 0;text-align:center}
 .vegl.styles .gsrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
@@ -6935,10 +6931,10 @@ function idaTalkNow(){const st=idaState();if(st.away)return 'none';if(st.walk&&s
 const idaAwayNow=()=>!!idaState().away;
 function idaBreakSeat(){const A=idaNow().a,taken=new Set();if(typeof cSeat==='number'&&cSeat!==null)taken.add(cSeat);
   try{livePeers().forEach(p=>{if(p.scene==='house'&&p.hr===5&&p.cs)taken.add(p.cs-1);});}catch(e){}
-  const L=A.seats||[8];return L.find(q=>!taken.has(q))??L[0];}
+  const L=A.seats||[10];return L.find(q=>!taken.has(q))??L[0];}
 // the ways she walks: to her break seat, and out of the door (to her walk, to bed)
 function idaWayTo(seat){const [sx,sy]=CF_SEATS[seat],head=[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124]];
-  return seat===8?head.concat([[150,136],[150,206],[214,206],[214,282],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
+  return seat===10?head.concat([[150,136],[150,206],[sx,206],[sx,sy]]):head.concat([[150,138],[sx,sy+6],[sx,sy]]);}
 const IDA_OUT=()=>[[CF_IDA.x,CF_IDA.y],[CF_BARGAP,CF_IDA.y],[CF_BARGAP,124],[100,136],[100,208],[40,214],[CF_DX,CFH-10],[CF_DX,CFH+14],[CF_DX,CF_TB+12],[CF_DX,CF_TB+40]];
 // behind the bar she is drawn behind the front counter, out in the room among the guests (Sisi, 10 Dec: she walked on the counter)
 const idaOutAt=(x,y)=>x<CF_BARGAP||y>CF_IDA.y;
@@ -19915,18 +19911,6 @@ function vgSelMark(i,t){const [cx,cy]=VPLOTS[i],b=Math.round(Math.sin((t||0)*6))
   R(cx-5,cy+4,11,1,'#fffdf7');}
 const vgSelOk=i=>i>=0&&!visiting&&vgOwnedPlot(i)&&!vgMine().p[i];
 function vgSelAdd(i){if(!vgSelOk(i)||vgSel.includes(i))return false;vgSel.push(i);sqHit('vg'+i,.6);try{Sfx.tick(.15+.05*Math.min(8,vgSel.length));}catch(e){}buzzLive('tap');return true;}
-/* the seed card shows your beds as a little map with the chosen plots lit, since the card covers the garden */
-function vgSelMap(){const nb=vgBeds(),P=7,G=1,BW=3*P+2*G+4,BH=2*P+G+4,GAP=4,C=VG_STYLE;
-  /* only the rows of beds that hold a chosen plot, so it stays small with six beds; two beds side by side as in the garden */
-  const rws=[...new Set(vgSel.map(i=>Math.floor(vgBedOf(i)/2)))].sort((a,b)=>a-b),rows=rws.length||1,two=nb>1;
-  const c=document.createElement('canvas');c.width=two?2*BW+GAP:BW;c.height=rows*BH+(rows-1)*GAP;c.className='vgmapc';
-  const x=c.getContext('2d'),m=vgMine();const r=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
-  for(let k=0;k<nb;k++){const ri=rws.indexOf(Math.floor(k/2));if(ri<0)continue;const bx=(k%2)*(BW+GAP),by=ri*(BH+GAP);r(bx,by,BW,BH,C.deep);r(bx+1,by+1,BW-2,BH-2,C.earth);
-    for(let j=0;j<6;j++){const i=k*6+j,px=bx+2+(j%3)*(P+G),py=by+2+Math.floor(j/3)*(P+G),sel=vgSel.includes(i);
-      if(sel){r(px,py,P,P,'#2a2430');r(px+1,py+1,P-2,P-2,'#ffd23f');}
-      else if(m.p[i]){r(px,py,P,P,C.soil);r(px+2,py+2,P-4,P-4,'#4f9e43');}
-      else r(px,py,P,P,C.soil);}}
-  c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';c.setAttribute('aria-label',vgSel.length+(vgSel.length===1?' plot':' plots')+' chosen');return c;}
 // snow lying on a plank: uneven lumps with gaps where the wood shows, a pale blue-grey row under them (Vera)
 function vgSnow(x,y,w,flat){for(let i=0;i<w;i++){const k=(i*7+((i/5)|0)*3)%11;if(k<2)continue;R(x+i,y,1,1,'#ffffff');if(k>8&&!flat)R(x+i,y-1,1,1,'#ffffff');R(x+i,y+1,1,1,'#cfd6da');}}   // flat: no bumps over an outline
 /* the ripe crop is its catalogue sticker drawn at the game's own pixel size (Sisi, 14 Dec 2026: the vegetables did not look
@@ -20330,7 +20314,6 @@ function openVegSeeds(sel){
   vgSel=plots.slice();
   const box=vgM.querySelector('#vegL'),coins=wallet().n,cnt=plots.length;vgM.querySelector('#vegT').textContent=cnt>1?'Plant '+cnt+' seeds':'Plant a seed';box.textContent='';box.className='vegl seeds packets';vgM.querySelector('.vegp').classList.add('wide');
   {const L=vgLvBar(),hd=document.createElement('div');hd.className='vglv';const bar=document.createElement('span');bar.className='vglvb';const fill=document.createElement('i');fill.style.width=Math.round(L.f*100)+'%';bar.appendChild(fill);
-    {const mp=document.createElement('div');mp.className='vgmap';mp.append(vgSelMap());hd.appendChild(mp);}   /* stays on top while the seeds scroll */
     hd.append(pgEl('b','','Garden level '+L.l),bar,pgEl('span','',L.b>L.a?(L.x-L.a)+' / '+(L.b-L.a):'Top level'));
     const nx=vgNextSeed();if(nx){const n=vegSticker(nx.k,1);n.classList.add('vglvnx');n.title='Level '+nx.lv+': '+nx.n;hd.appendChild(n);hd.classList.add('hasnx');}
     box.appendChild(hd);}
@@ -21709,7 +21692,7 @@ const FOLK=[
    likes:['mint tea','old jazz records','rainy afternoons','a fresh rose on the table for two'],knows:{marta:'old friend, buys her rolls',otto:'regular, black coffee',pia:'calls her "Auntie Ida"',leon:'lets him play in the evening'},
    day:[{from:5,to:7,act:'bake',talk:'brief',say:["Buns first, dear. Give me a minute.","Flour everywhere! I'll be with you in a bit.","The first tray is nearly done. Patience!"]},
         {from:7,to:14,act:'serve',talk:'open'},
-        {from:14,to:15,act:'break',talk:'open',seats:[8,9]},
+        {from:14,to:15,act:'break',talk:'open',seats:[10,9]},
         {from:15,to:16,act:'walk',talk:'none',note:'Out for a little walk. Back soon. Ida'},
         {from:16,to:21,act:'serve',talk:'open'},
         {from:21,to:29,act:'night',talk:'none',note:'Upstairs, fast asleep. Back at dawn. Ida'}]},
@@ -21720,7 +21703,7 @@ const FOLK=[
    day:[[4,10,'forest','fish',["Quiet. You'll scare the fish.","The old pike is in there. I've seen her.","Thirty years at this stream."]],
         [10,12,'cafe',[3,4],["Black coffee. Nothing fancy.","Prices these days, honestly.","Don't sit there, that's Marta's side."]],
         [12,17,'forest','fish',["Second shift. The pike bites after noon.","Hm.","Not a word about the fish I lost."]],
-        [17,19,'cafe',[8,7],["The table by the door is the best seat in town.","Evening light on the stream, that's all I need."]]]},
+        [17,19,'cafe',[3,4],["The table by the door is the best seat in town.","Evening light on the stream, that's all I need."]]]},
   {k:'pia',n:'Pia',look:{skin:'#8a5a36',hair:'pony',hairColor:'#1d1a22',top:'#ffd23f',shirt:'tee',bottom:'shorts',bottomColor:'#4b9bd6',acc:'none',hat:'bobble',feet:'shoes',coat:'none'},
    day:[[7,9,'cafe',[1,0],["Hot chocolate! With the foam!","Marta says I can help her later.","Did you know Otto talks to the fish?"]],
         [9,13,'forest','berries',["I'm picking berries for Marta.","These ones are sour. Don't tell her.","I'm saving up for a bike!"]],
@@ -29729,7 +29712,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798139043"></script>
+<script src="config.js?v=1798139122"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29904,7 +29887,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 20:04';
+  const BUILD = '24.12. 20:05';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30924,7 +30907,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:04';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:05';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

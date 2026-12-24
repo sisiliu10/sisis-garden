@@ -9,6 +9,11 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Sisi (Bild): "garden grills should look like this". Erste Fassung (schräg, 31 x 36, alle Teile aus dem Bild): "ne sieht mir zu komplex aus". Jetzt schlicht und von vorn: zwei Holzpfosten, Querstange, schwarze Wanne mit Glut (`GRILL_ART` in `10-fish.js`, 19 x 18, Garden 72). Danach Sisi: "die 2 Balken sind mir zu klobig": Pfosten 2 statt 3 Pixel breit und kürzer, Stange dünner.
 - Die Glut glimmt immer, nachts leuchtet sie, im Dezember Schnee auf den Pfosten. `GRILL.x` 92 (2 Pixel weiter links), Tippfläche, Hindernis und Zieh-Umriss passen dazu. Grillen und Besucher wie bisher.
 
+## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
+- Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.
+- Date repariert: Otto saß jeden Stadttag von 17 bis 19 Uhr (alle vier Stunden gut eine Viertelstunde) auf einem der zwei Stühle am Date-Tisch, dann fand die zweite Person keinen Platz; Ida machte dort auch ihre Pause (14 bis 15 Uhr), sie sitzt jetzt am Tisch oben rechts. Er sitzt jetzt am Tisch gleich neben der Tür (`10-folk.js`, passt auch zu seinem Satz); Journey "date" prüft alle Stunden.
+- Weiter rot, auch auf main: die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
+
 ## 24.12.2026 abends: Traktor kleiner, niemand steht mehr auf Baumkronen
 - Sisi: "Traktor bisschen zu groß", "nicht auf der Baumkrone", "gilt auch für andere Sachen z.B. Avatar".
 - Traktor neu gezeichnet, 53 x 38 statt 65 x 48 Pixel; die Figur bleibt gleich groß.
