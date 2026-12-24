@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Pflanz-Knopf unten neben der Karte
+- Sisi: "neue pflanzen anbauen (unabhängig vom beet) sollte präsenter sein", "zu dolle versteckt oben". Aus drei Entwürfen (Knopf unten, Blumenwagen, Blase auf der Wiese) hat sie den Knopf gewählt: eine Tulpe neben der Karte (`flBtn`, `flBtnTick` in `10-flora.js`), nur im eigenen Garten, weg beim Verschieben. "Plant" ist aus "+ Add" raus.
+- Sisi: "beet ist nur dafür da um essen anzupflanzen". Offen bei ihr: Sonnenblume aus der Beet-Auswahl, Rote Bete aus der Wiesen-Auswahl nehmen?
+
 ## 24.12.2026 abends: Traktor schlichter, Hände am Lenkrad (live)
 - Sisi hat "Hände ans Lenkrad" und "etwas schlichter" gewählt und nach vorher/nachher "Live stellen" getippt. Anhänger und Mitfahren nicht gewählt.
 - `TRAC_ART2` neu mit ruhigen Flächen, gleiche Größe, gleiches Rot; `drawAvatar` kennt `wheel` (Arme am Lenkrad) und `bob` (Wippen).
