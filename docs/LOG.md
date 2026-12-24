@@ -5,6 +5,10 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: Beete oben in der Samenkarte weich statt eckig
+- Sisi: "Mag die Quadrat View oben nicht", "Sieht mir zu geometrisch aus". `vgSelMap` (`10-veg.js`) zeichnet die Beete jetzt wie im Garten: unebene Erde mit weichem Rand, die Pflanzen im echten Stand, um den gewählten Platz ein goldener Ring. Kästchen und Raster sind weg.
+- Beim kompletten Testlauf ist "date" rot (die zweite Person setzt sich nicht an den Tisch), auch auf main vor dem Vibrieren; ebenso weiter die Farb-Prüfungen "pool ice", "cafe winter", "map winter". Offen.
+
 ## 24 Dec 2026, abends: mehr Vibrieren (Angeln, Mochi, Gießen, Umarmung, Traktor)
 - Sisi hat fünf Vibrationen ausgesucht. Kleine Rhythmen in `12-juice.js` (`BEATS`, `buzzBeat`): kräftiges Rucken, wenn ein Fisch anbeißt (vorher nur Android), feines Tröpfeln beim Gießen (etwa so lang wie das Geräusch), Herzschlag bei einer Umarmung für beide, sanftes Tock-tock beim Reiten (`buzzRide('trot')`, gilt für die Reittiere aller Gartenstile). In der iOS-App über die Taptic Engine, auf Android über vibrate; iPhone-Safari kann es nicht. Kein neuer App-Build nötig.
 - Traktor: leises Tuckern, solange er wirklich fährt (`buzzRide('trac')` in `tracTick`).

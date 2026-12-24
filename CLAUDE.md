@@ -127,7 +127,7 @@ login: Supabase. Email: Resend.
   Sowing (Sisi, 16 Dec 2026, "unklar, was man ausgewählt hat"): a tap marks one empty plot, a sideways swipe starting on an
   empty plot marks every empty plot it crosses (up/down first still scrolls; `travelTouch.vg/.sel` in `10-travel.js`);
   marked plots get breathing yellow corners (`vgSel`, `vgSelMark`), the seed card says "Plant 3 seeds", shows the bed rows
-  as a little map with the chosen plots lit (`vgSelMap`, in the sticky header) and prices for all of them; one tap on a seed
+  with the chosen plots ringed in gold (`vgSelMap`, in the sticky header, soft earth and real plants, no grid: Sisi, 24 Dec 2026, "zu geometrisch") and prices for all of them; one tap on a seed
   sows them all. Closing the card lets go. No switch, no held seed, no whole-bed tag. Journey "veg swipe".
   Home opens on the farm; a visit opens at the host's cottage. Tests look elsewhere with `__area(k)`.
   Seed catalogue ("Plant a seed", Sisi 14 Dec 2026): die-cut pixel stickers in rows (no shelf), name and then
