@@ -385,7 +385,13 @@ function svSitGo(i){const c=SV_CHAIRS[i];if(svTaken().some(p=>p.sv===i+1)){i=SV_
 function svHamGo(){if(svTaken().some(p=>p.sv===7))return;svGo(SV_HAM.x,SV_HAM.y+4,()=>{svSeat=6;av.x=SV_HAM.x;av.y=SV_HAM.y+4;av.target=null;av.back=false;lastPres='';try{Sfx.sit(.5);}catch(e){}});}
 
 /* ---------- coming, going, tapping ---------- */
-function svGo(x,y,cb,walk){wdGo(x,y,cb,walk,{w:SV_W,h:SV_H,blk:svBlocked});}
+/* finding a way asks about the same spots over and over (a tap in the jeep took up to 90 ms): each one is worked out once per
+   tap, and what never moves only once per visit */
+const svHardC={};
+function svGo(x,y,cb,walk){const N=SV_W+1,p=svRide?22:0,hard=svHardC[p]||(svHardC[p]=new Uint8Array(N*(SV_H+5))),seen=new Uint8Array(N*(SV_H+5));
+  const blk=(a,b)=>{a=Math.round(a);b=Math.round(b);if(a<0||b<0||a>SV_W||b>SV_H+4)return svBlocked(a,b);const k=b*N+a;
+    if(!hard[k])hard[k]=svHard(a,b,p)?2:1;if(hard[k]===2)return true;if(!seen[k])seen[k]=svBlocked(a,b)?2:1;return seen[k]===2;};
+  wdGo(x,y,cb,walk,{w:SV_W,h:SV_H,blk});}
 let svCam=null;
 function enterSafari(){if(scene!=='house')enterHouse();
   hroom=7;kSeat=null;napping=false;deskSit=false;tLie=false;av.kh=0;svRide=false;svSeat=null;svPhoto=null;svJeep=Object.assign({},SV_PARK);

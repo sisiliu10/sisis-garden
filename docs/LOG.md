@@ -13,6 +13,16 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Titel (Sisi: "Sisi's Safari statt the"): gleiche zwei Zeilen, Schrift, Farbe und Schatten wie der Gartentitel, mit demselben Namen (beim Besuch der des Freundes).
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
 
+## 24 Dec 2026, nachts: der Wald nach Sisis Bild (live)
+- Sisi: "thats the vision", dazu ihr Nachtbild und eine Liste. Nachts jetzt mondblau, das Lagerfeuer groß und bernsteinfarben, es beleuchtet Figuren, Zelte und Büsche (`wdNight`, `wdLightMaps`); Glühwürmchen, Leuchtpilze, Mondstrahlen, dunkles Wasser mit Glanz.
+- Boden: Farne, Büsche, Moossteine, Glockenblumen, Laub, Moosflecken (`underCv`, Liste `U`). Wege geschwungen bis ans Lager, mit unregelmäßigen Trittsteinen und Holzbrücke. Lager: zwei Fellzelte, Trockengestell, Werkzeug, Knochen. Der Waldrand wird nach hinten dunkler.
+- Annahme: die Lichtfarben sind Licht, keine neuen Kunstfarben; im Dezember bleibt dünner Schnee auf den Kronen.
+
+## 24 Dec 2026, nachts: der Wald bekommt alte Eichen, hohe Kiefern, krumme Stämme und Moos
+- Sisi: "Too repetitive, similar silhouettes. Instead ancient oaks, towering pines, crooked trunks, hanging moss". Drei neue Baumarten (`aoakCv`, `pineCv`, `crookCv` mit vier Formen), Moos (`wdMoss`), die zwei Riesenbäume im gleichen Stil, schmale und breite Tannen. Die großen alten Bäume haben feste Plätze (`WD_OLD`), kleinere füllen die Lücken; etwa 100 statt 165 Bäume.
+- Lager, Lichtung, Büsche, Stein und Baumstamm bleiben frei; alles ist weiter erreichbar.
+- Offen: "cafe winter" (Blumenkasten) schlägt auch auf main fehl, nicht von dieser Änderung.
+
 ## 24 Dec 2026, nachts: der Traktor ist noch einmal ein Achtel kleiner (live)
 - Sisi: "Size: I'd make it 10–15% smaller. Tractor". Neu auf 48 x 32 Spielpixel gezeichnet (vorher 55 x 37, also 13 %), Blume und Figur gleich groß, Hände weiter am Lenkrad. Tippfläche und Stellfläche sind mitgeschrumpft.
 
