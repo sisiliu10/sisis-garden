@@ -109,7 +109,7 @@ function carDir(){return drive&&drive.tr?((av.dir||1)>0?32:33):drive?carDirOf(dr
 function onCar(lx,ly){if(!hereOwns('car')||carBusy)return false;const [x,y]=DECO_AT.car;return Math.abs(lx-x)<24&&ly>y-18&&ly<y+6;}
 function goCar(){if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return;if(riding)dismount();
   const [x,y]=DECO_AT.car;pendDrive=true;av.run=false;av.target={x:x+2,y:y+9};}
-function carEnter(){const [x,y]=DECO_AT.car;pendDrive=false;av.target=null;drive={x,y,phi:CAR_PARK/CAR_DIRS*Math.PI*2,v:0,tx:null,ty:null};lastPres='';
+function carEnter(){const [x,y]=DECO_AT.car;pendDrive=false;av.target=null;drive={x,y,phi:CAR_PARK/CAR_DIRS*Math.PI*2,v:0,tx:null,ty:null,way:[]};lastPres='';
   try{Sfx.hop(.5);}catch(e){}for(let i=0;i<4;i++)spawn({kind:'puff',x:x+(Math.random()*20-10),y:y-1,vy:-4,life:.35});}
 function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=drive;drive=null;lastPres='';av.kh=0;
   let ox=D.x,oy=D.y+9;if(blocked(ox,oy)||isWater(ox,oy))oy=D.y-9;if(blocked(ox,oy)||isWater(ox,oy)){ox=D.x;oy=D.y;}
@@ -117,6 +117,14 @@ function carExit(){if(!drive)return;if(drive.tr){tracExit();return;}const D=driv
   for(let i=0;i<5;i++)spawn({kind:'puff',x:D.x+(Math.random()*20-10),y:D.y-1,vy:-4,life:.4});
   const [px,py]=DECO_AT.car;for(let i=0;i<5;i++)spawn({kind:'puff',x:px+(Math.random()*20-10),y:py-1,vy:-4,life:.4});
   try{Sfx.hop(.3);}catch(e){}}
+/* the way on is shut when more would be under it than now: so it always gets out again */
+const rigWorse=(ox,oy,nx,ny,...b)=>{const n=rigHits(nx,ny,...b);return n>0&&(o=>o===0||n>o)(rigHits(ox,oy,...b));};
+/* tapped: the way round everything, as a list of corners (gGo plans it, the car steers) */
+function carGo(x,y){const D=drive;D.plan=alpBodies().some(b=>alpIn(b,x,y,26))?1:2;D.way=[];   /* round Mochi too, unless you aim at it */D.bump=0;const w=[];
+  try{av.target=null;gGo(Math.round(x),Math.round(y));for(let n=0;av.target&&n<99;n++){const T=av.target;w.push([T.x,T.y]);av.target=null;if(T.onArrive)T.onArrive();}}finally{D.plan=0;av.target=null;}
+  D.way=w;D.tx=null;if(w.length)carNext(D);}
+function carNext(D){const p=D.way.shift();if(p){D.tx=p[0];D.ty=p[1];}else D.tx=null;}
+const carBody=(c,s)=>[8*Math.ceil((Math.abs(c)*19+Math.abs(s)*7)/8),Math.round(Math.abs(s)*11+4),Math.round(Math.abs(s)*5+1)];
 function carSim(dt){
   alpGagTick(dt);
   carBusy=!!(drive&&!drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr&&p.cr<33));
@@ -127,17 +135,17 @@ function carSim(dt){
   const D=drive,ox=D.x,oy=D.y;let ux=0,uy=0;
   if(alpGagHold()){D.v=0;D.tx=null;alpGagKeep();return true;}
   if(keys.arrowleft||keys.a)ux-=1;if(keys.arrowright||keys.d)ux+=1;if(keys.arrowup||keys.w)uy-=1;if(keys.arrowdown||keys.s)uy+=1;
-  if(ux||uy)D.tx=null;else if(D.tx!==null){ux=D.tx-D.x;uy=D.ty-D.y;if(Math.hypot(ux,uy)<6){D.tx=null;ux=uy=0;}}
+  if(ux||uy)D.tx=null;else if(D.tx!==null){ux=D.tx-D.x;uy=D.ty-D.y;D.bump=Math.max(0,(D.bump||0)-dt*.2);if(Math.hypot(ux,uy)<(D.way.length?10:6)){carNext(D);ux=uy=0;}}
   if(ux||uy){const want=Math.atan2(uy/CAR_SQ,ux);const da=((want-D.phi)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,turn=3.4*dt;
     D.phi+=Math.max(-turn,Math.min(turn,da));const top=Math.abs(da)>1.6?30:95;D.v+=(top-D.v)*Math.min(1,dt*2.5);}
   else D.v*=Math.max(0,1-dt*5);
   const psi=Math.atan2(CAR_SQ*Math.sin(D.phi),Math.cos(D.phi)),c=Math.cos(psi),s=Math.sin(psi);
   const nx=D.x+c*D.v*dt,ny=D.y+s*D.v*dt,fx=nx+c*19,fy=ny+s*11;
-  if(nx<-OX+14||nx>CW+OX-14||ny<150||ny>WORLD_H-8||blocked(nx,ny)||isWater(nx,ny)||blocked(fx,fy)||isWater(fx,fy)){
-    if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;D.tx=null;}
+  if(nx<-OX+14||nx>CW+OX-14||ny<150||ny>WORLD_H-8||rigWorse(D.x,D.y,nx,ny,...carBody(c,s))){
+    if(D.v>40){try{Sfx.hop(.2);}catch(e){}for(let i=0;i<3;i++)spawn({kind:'puff',x:fx,y:fy-2,vy:-3,life:.3});}D.v=0;if((D.bump=(D.bump||0)+dt)>2.5)D.tx=null;}   /* held up on the way to a tap: it turns on the spot and tries on, two and a half seconds */
   else{D.x=nx;D.y=ny;if(D.v>50&&Math.random()<dt*14)spawn({kind:'puff',x:D.x-c*20,y:D.y-s*11-1,vy:-2,life:.35});}
   av.x=D.x;av.y=D.y;av.moving=false;av.target=null;av.kh=0;av.dir=c<0?-1:1;
-  if(alpSolid(ox,oy,20,c*D.v,s*D.v)){D.x=av.x;D.y=av.y;D.v=0;D.tx=null;}
+  if(alpSolid(ox,oy,20,c*D.v,s*D.v)){D.x=av.x;D.y=av.y;D.v=0;if(alpGag||(D.bump=(D.bump||0)+dt)>2.5)D.tx=null;}
   return true;
 }
 addEventListener('keydown',e=>{if(!drive||document.activeElement&&document.activeElement.tagName==='INPUT')return;const k=e.key.toLowerCase();
@@ -265,8 +273,19 @@ function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,p
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
 const onTractor=(x,y)=>!tracBusy()&&Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax&&y>TRAC.y-36&&y<TRAC.y+3;
 const tracBlocked=(x,y)=>Math.abs(x-TRAC.x)<TRACS[TRAC_KIND].ax-2&&y>TRAC.y-6&&y<TRAC.y+2&&!tracBusy();
-/* it is wider than you: its front and back keep off the trunks, the beds and the water too (Sisi, 24 Dec 2026) */
-const tracTight=(x,y)=>!!(drive&&drive.tr)&&(farmTreeBlocked(x,y,18)||[-18,0,18].some(a=>vegBlocked(x+a,y)||inPond(x+a,y,3)||isWater(x+a,y)));
+/* A tractor or car is much wider than your feet: nothing solid may be under any part of it (Sisi, 24 Dec 2026, "auf den
+   Springbrunnen fahren"). Counts what is: every big thing by the footprint it is placed with (BIG_FOOT), all the rest by
+   feeling along the body. w to each side, u up, d down. The hedge and the picture's edges count for the middle only, or
+   it would not fit through the gate. */
+let rigMemo=null;   /* while a path is planned (gGo) each spot is looked at once */
+const rigSolid=(x,y)=>{if(!rigMemo)return solidAt(x,y)||inPond(x,y,3);const k=x+','+y;let v=rigMemo.get(k);if(v===undefined){v=solidAt(x,y)||inPond(x,y,3);rigMemo.set(k,v);}return v;};
+function rigHits(x,y,w=22,u=4,d=1){
+  let n=solidAt(x,y)?10:0;
+  for(const id of BIG_IDS){if(id==='arch'||(id==='tractor'?tracBusy():id==='car'?!!carBusy||!hereOwns('car'):BIG_FIX[id]?BIG_FIX[id].on&&!BIG_FIX[id].on():!hereOwns(id)))continue;
+    const [ax,ay]=bigAnchor(id),f=BIG_FOOT[id];if(x+w>ax+f[0]&&x-w<ax+f[2]&&y+d>ay+f[1]&&y-u<ay+f[3])n++;}
+  for(let a=-w;a<=w;a+=4)for(const b of u>8?[-u,-u/2|0,0,d]:[1-u,0]){const X=x+a,Y=y+b;
+    if(Y>398&&Y<417||Y<144||X<-OX+6||X>CW+OX-6)continue;if(rigSolid(X,Y))n++;}
+  return n;}
 const tracBeside=()=>[[0,7],[0,-10],[38,0],[-38,0]].map(([a,b])=>[TRAC.x+a,TRAC.y+b]).find(([a,b])=>!blocked(a,b)&&!isWater(a,b));
 function tracTap(lx,ly){if(!onTractor(lx,ly)||peerAt(lx,ly))return false;
   if(drive||av.swim||av.jump||knock||fling||slide||passOf||tramp||wsSeat!==null||mySeat!==null)return true;if(riding)dismount();if(gun)gunPut();
@@ -332,5 +351,5 @@ function alpGagDraw(t){const G=alpGag;if(!G||!drive)return;const [fx,fy]=alpGagF
   else if(G.t>=.8&&G.t<3.8){const n=Math.min(4,Math.floor((G.t-.8)*2)),s=G.t>3.3;   /* runs down, then it is gone */
     if(!s){R(fx-3,fy-3,6,4,'#84bc52');R(fx-4,fy-2,8,2,'#84bc52');R(fx-2,fy-3,4,3,'#b8e0a8');R(fx-2,fy-3,1,1,'#fffdf7');}
     R(fx-3,fy,2,1+n,'#84bc52');R(fx+1,fy,1,1+(n>>1),'#84bc52');}}
-window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+40,alp.y);};   // automated checks
-window.__trac={tight:(x,y)=>blocked(x,y)&&tracTight(x,y),at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks
+window.__alpIn=()=>!!drive&&alpBodies().some(b=>alpIn(b,av.x,av.y,(drive.tr?26:20)-1));window.__alpAt=(x,y)=>{alp.x=alp.tx=alp.hx=x;alp.y=alp.ty=alp.hy=y;};window.__alpPt=(dx,dy)=>window.__garden(alp.x+dx,alp.y+(dy||0));window.__alpPut=(dx,dy)=>{av.x=alp.x+dx;av.y=alp.y+dy;av.vx=av.vy=0;if(drive){drive.x=av.x;drive.y=av.y;drive.v=0;}return blocked(av.x,av.y);};window.__alpGag=()=>alpGag&&{ph:alpGag.ph,spit:alpGag.spit};window.__alpBeside=d=>{av.x=alp.x-(d||60);av.y=alp.y;av.vx=av.vy=0;return window.__garden(alp.x+6,alp.y);};   // automated checks
+window.__rig=(x,y)=>rigHits(x,y);window.__solid=(x,y)=>solidAt(x,y);window.__trac={tight:(x,y)=>rigHits(x,y)>0,at:()=>[TRAC.x,TRAC.y],on:()=>!!(drive&&drive.tr),me:()=>[Math.round(av.x),Math.round(av.y)],spot:()=>drive?window.__garden(av.x,av.y-12):window.__garden(TRAC.x,TRAC.y-12)};   // automated checks

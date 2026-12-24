@@ -762,7 +762,12 @@ const vgPlotAt=(x,y)=>{
 };
 const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vgBedRect(nb);return x>=P.x0-1&&x<=P.x1+1&&y>=P.y0-4&&y<=P.y1+2?nb:-1;};
 // the bed, the crate and the sign stand in the way (you plant from the front)
+/* the fence below the farm (open in the middle), the next lot's sign and its four stakes */
+const farmFenceBlocked=(x,y)=>y>948&&y<962&&(x>3&&x<109||x>131&&x<238);
+const vgLotBlocked=(x,y)=>{const nb=vgBeds();if(visiting||nb>=VBEDS.length)return false;const P=vgBedRect(nb),sy=P.y0+(VBH>>1)+12;
+  return Math.abs(x-P.x0-(VBW>>1))<13&&y>sy-4&&y<sy+3||[P.x0+4,P.x0+VBW-4].some(a=>Math.abs(x-a)<3)&&[P.y0+6,P.y0+VBH-4].some(b=>Math.abs(y-b)<3);};
 const vegBlocked=(x,y)=>{
+  if(farmFenceBlocked(x,y)||vgLotBlocked(x,y))return true;
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   if(BARN_ON&&Math.abs(x-186)<26&&y>651&&y<684)return true;
   if(BARN_ON&&Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */

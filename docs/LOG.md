@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
+- Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
+- Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.
+- Annahme: durch das Tor in der Hecke passt der Traktor weiter, obwohl er breiter ist als die Lücke; sonst käme er nicht vom Hof in den Garten.
+
 ## 24 Dec 2026, spätabends: ruhigere Baumkronen
 - Sisi: "bäume grade alle ugly", dann "live" zum Vorher/Nachher. `farmTree` (10-veg.js): keine verstreuten dunklen Blattflecken mehr, sechs Kronen-Bällchen mit einem Rand, Schatten unter jedem, Licht oben links.
 - Offen auf eigenen Zweigen (nicht live): chinesischer Garten aufgeräumt (`claude/zh-tidy`: Laternen am Steg, Wippe/Teich weg von der Mauer, weniger Trittsteine in Sandton, neuer Bambus), Kirschbaum auf der Wiese (`claude/zh-cherry`). Bild-Garten verworfen ("too crowded"), liegt auf `claude/zh-bamboo`.

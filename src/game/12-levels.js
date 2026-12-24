@@ -36,6 +36,7 @@ const LV_SPOT={scare:[4,756],hive:[240,726],ggnome:[238,796]};   /* beside the b
 function lvStkAt(k,cx,by){const [rows,pal]=LV_STK[k];const w=rows[0].length,h=rows.length,ox=cx-(w>>1);let y1=0;rows.forEach((r,y)=>{if(/[^.]/.test(r))y1=y;});
   const oy=by-y1;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const c=pal[r[x]];if(c)R(ox+x,oy+y,1,1,c);}});}
 function lvShadow(x,y,w){g.globalAlpha=.22;R(x-(w>>1),y,w,1,'#2a2430');R(x-(w>>1)+1,y+1,w-2,1,'#2a2430');g.globalAlpha=1;}
+const lvBlocked=(x,y)=>{const l=lvHere();return [['scare',2],['hive',4],['ggnome',10]].some(([k,n])=>l>=n&&Math.abs(x-LV_SPOT[k][0])<(k==='hive'?10:6)&&y>LV_SPOT[k][1]-4&&y<LV_SPOT[k][1]+2);};
 function lvItems(t){const L=[],l=lvHere(),night=skyState().night>.3;if(scene!=='garden')return L;
   const deco=(k,lv)=>{if(l<lv)return;const [x,y]=LV_SPOT[k];if(k==='scare'&&gsty().bed==='iron'){L.push({y,d:()=>sqDraw('lvscare',x,y,26,40,()=>daScare(x,y))});return;}L.push({y,d:()=>{lvShadow(x,y,k==='hive'?18:12);sqDraw('lv'+k,x,y,24,26,()=>lvStkAt(k,x,y));}});};
   deco('scare',2);deco('hive',4);deco('ggnome',10);
