@@ -3487,6 +3487,9 @@ def swipe_glide(pw, chk, device):
         chk("café: a swipe up scrolls the room", cy1 > cy0 + 30 and me1[1] < me0[1] - 30, f"{cy0} -> {cy1}, me {me0} -> {me1}")
         swipe(pg, cdp, 200, 250, 500); pg.wait_for_timeout(1200)
         chk("café: and back down", pg.evaluate("()=>__cafeCam().cam.y") < cy1 - 30)
+        c.point(150, 330)
+        seen = pg.evaluate("()=>new Promise(d=>{const t=__cafeCam().cam.y,t0=performance.now();let m=0;(function f(){m=Math.max(m,Math.abs(__cafeCam().cam.y-t));performance.now()-t0<1500?requestAnimationFrame(f):d(m);})();})")
+        chk("café: a tap after a swipe leaves the view where it is", seen < 1, f"view moved {seen}")
         p0 = pg.evaluate("()=>window.__cafeSpot('menu')")
         if p0:
             c.point(*p0); pg.wait_for_timeout(2500)

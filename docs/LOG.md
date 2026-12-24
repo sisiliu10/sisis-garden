@@ -5,10 +5,12 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
-## 24 Dec 2026: Ansicht und Figur beim Scrollen (Entwurf, wartet auf Sisi)
+## 24 Dec 2026: Ansicht und Figur beim Scrollen (live)
 - Sisi: "nervt, dass ich meine Figur nicht sehe, wenn ich oben bin" und "dann bewegt sich meine Ansicht, wenn ich meinen Charakter bewegen will". Gemessen: ein Tipp nach dem Hochwischen warf die Ansicht 418 Pixel nach unten, danach lief die Figur gut 5 s zurück.
 - Neu (`10-travel.js`): kommt die Ansicht nach dem Wischen zur Ruhe und du bist nicht im Bild, läufst du vom nächsten Rand herein (`comeAlongTick`, ein freier gerader Weg aus `comeWay`). Ein Tipp bewegt die Ansicht nicht mehr; sie folgt erst wieder, wenn du in der Mitte bist oder aus dem Bild läufst, und fährt weich an (`gardenCam`, gedämpfte Feder statt Ruck).
-- Nur der Garten; das Café ist unverändert. Journey "swipe along".
+- Im Café bleibt die Ansicht beim Tippen jetzt auch stehen (`cafeCamTick`); hereinlaufen muss man dort nicht, der Raum ist klein.
+- Sisi überließ mir die Entscheidung ("überleg wie du es am sinnvollsten hältst"). Journey "swipe along".
+- "pool ice" (Schwimmring-Farbe) und "alpaca trough" (Heu-Farbe) waren in dieser Session auch auf main rot.
 
 ## 24 Dec 2026: Start einfacher (live)
 - Sisi: "überlege wie onboarding noch simpler gestaltet werden kann". Entwurf: neuer Avatar nur Girl/Boy, Name, "Into the garden" (kein Spiegel, keine Reiter, kein Erklärsatz; `#creator.crfirst`); das erste Antippen eines Beets sät das Gratis-Radieschen direkt ohne Samenbuch (`openVegSeeds`); das erste Radieschen ist in 20 s reif. Der Weg zu Ida bleibt. Sisi wählte A+B+C (24 Dec 2026).

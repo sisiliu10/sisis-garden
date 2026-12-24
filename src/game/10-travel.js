@@ -107,7 +107,7 @@ function inArcSwipe(){return scene==='house'&&hroom===2&&aSeat===null&&(typeof i
 function scrollGetY(){return inCafeScroll()?(cfCam?cfCam.y:0):camY;}
 function scrollSetY(y){   /* returns false at an edge */
   if(inCafeScroll()){if(!cfCam)return false;const V=cafeView(Math.ceil(56/S),Math.ceil(112/S));if(V.fy)return false;
-    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;return c===y;}
+    const c=clamp(y,V.y0,V.y1);cfCam.y=c;cfBrowse=true;camTap=false;return c===y;}
   if(scene!=='garden')return false;
   const c=clamp(y,0,Math.max(0,TH-H));camY=browseY=c;camTap=false;return c===y;}
 function scrollStop(){const f=scrollFling;scrollFling=null;return !!f&&Math.abs(f.v)*S>60;}
@@ -190,7 +190,7 @@ cvs.addEventListener('pointerup',e=>{
   if(p.side){sideSwipe(p,e);return;}
   if(p.noTap||Math.abs(e.clientX-p.x)>12)return;
   if(p.animal){if(scene==='garden'&&alpIdle()){tapInView();alpTap();}return;}
-  if(inCafeScroll())cfBrowse=false;   /* a tap: the view goes back to following you */
+  if(inCafeScroll())camTap=true;   /* the view stays, like in the garden (cafeCamTick) */
   if(scene==='garden')tapInView();
   gardenDown(e);
 });
