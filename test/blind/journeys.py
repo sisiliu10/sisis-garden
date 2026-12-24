@@ -87,8 +87,24 @@ def sow_and_water(pw, chk, device):
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
         chk("the Plant button opens the seeds", F()["open"])
         coins = F()["coins"]
-        c.press(pg.locator("#vegL button[data-k=toadstool]"))
-        ok = wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
+        # you choose the spot (Sisi, 24 Dec 2026): the plant hovers over the meadow until you tap or drop it somewhere
+        T = lambda: pg.evaluate("()=>window.__flPut()")
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        chk("picking a seed sows nothing yet: it waits for a spot, nothing paid", T() and not T()["go"] and F()["n"] == 0 and F()["coins"] == coins, str((T(), F())))
+        c.press(c.btn("Put it back")); pg.wait_for_timeout(300)
+        chk("the x puts the seed back for free", T() is None and F()["n"] == 0 and F()["coins"] == coins and seen(plant), str(F()))
+        c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000)
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__garden(120,258)")); pg.wait_for_timeout(150)
+        a = T(); chk("a tap on the fountain takes the nearest free grass", a and pg.evaluate("a=>window.__flFreeAt(a.x,a.y)", a), str(a))
+        pg.wait_for_timeout(200); pg.keyboard.press("Escape")
+        wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
+        c.press(plant); wait_text_fn(pg, lambda: F()["open"], 4000); coins = F()["coins"]
+        c.press(pg.locator("#vegL button[data-k=toadstool]")); pg.wait_for_timeout(1200)
+        c.point(*pg.evaluate("()=>window.__garden(60,290)"))
+        ok = wait_text_fn(pg, lambda: F()["n"] == 2, 9000)
+        spot = F()["plants"][-1]; chk("it grows exactly where you tapped", ok and abs(spot["x"] - 60) <= 1 and abs(spot["y"] - 290) <= 1, str(spot))
+        pg.evaluate("()=>window.__flDrop(0)"); ok = ok and F()["n"] == 1   # the first one goes, the rest of the journey looks at one plant
         chk("a seed goes into the lawn and costs its price", ok and F()["coins"] == coins - 2 and F()["plants"][0]["k"] == "toadstool", str(F()))
         if not ok: return
         chk("it says when it will be grown", tag("grown in"))
