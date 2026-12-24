@@ -110,8 +110,6 @@ function lvStarPaint(c,l){const sw=c&&c.parentNode;if(!sw)return;const k=Math.ma
     P(7,2,1,2,'#fffdf7');P(6,4,1,1,'#fffdf7');});
   sw.style.backgroundImage='url('+lvHstUrl[k]+')';const n=sw.querySelector('.lvsn');if(n)n.textContent=String(l);}
 /* a little star for name tags over players (their level comes with the presence) */
-const LV_STAR=['......X......','.....XYX.....','.....XYX.....','XXXXXYYYXXXXX','.XYYYYYYYYYX.','..XYYYYYYYX..','...XYYYYYX...','...XYYYYYX...','..XYYXXXYYX..','..XYX...XYX..','.XX.......XX.'];
-{const url=hudSticker(P=>LV_STAR.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='Y')P(x+1,y+2,1,1,y<4&&x<7?'#ffd23f':'#f2d16b');else if(ch==='X')P(x+1,y+2,1,1,'#f2a03a');})));document.documentElement.style.setProperty('--lvstar','url('+url+')');}
 
 /* ---------- a friend's level, for their page (08-friendbook.js) ---------- */
 const lvOfCache={};

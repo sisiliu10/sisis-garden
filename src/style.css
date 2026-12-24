@@ -2096,7 +2096,6 @@ body.binOn #prompt{visibility:hidden}
 #lvl .lvb{display:block;width:58px;height:8px;background:#fffdf7;box-shadow:0 0 0 2px #2a2430,3px 3px 0 2px rgba(42,36,48,.35)}
 #lvl .lvb i{display:block;height:100%;background:#8fd17c;box-shadow:inset 0 -2px 0 #4f9e43}
 #lvl:active .lvstar{transform:translateY(2px)}
-.ptag[data-lv]::before{content:attr(data-lv);display:inline-block;color:#ffd23f;padding-left:15px;margin-right:4px;background:var(--lvstar) left center/13px 13px no-repeat;image-rendering:pixelated}
 #lvl .lvsw{position:relative;display:block;width:42px;height:42px}
 #lvl .lvsn{position:absolute;left:0;right:0;top:17px;text-align:center;font-size:16px;line-height:16px;color:#fffdf7;text-shadow:1px 0 0 #2a2430,-1px 0 0 #2a2430,0 1px 0 #2a2430,0 -1px 0 #2a2430,1px 1px 0 #2a2430,-1px -1px 0 #2a2430,1px -1px 0 #2a2430,-1px 1px 0 #2a2430}
 @media (min-width:561px){#lvl.lvlp{top:48px;left:12px}}

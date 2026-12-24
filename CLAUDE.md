@@ -154,7 +154,7 @@ login: Supabase. Email: Resend.
 - Your house (`10-house.js`, Sisi 14 Dec 2026): nothing opens its card any more (Sisi, 24 Dec 2026: "bitte weg" from the Style card), what players own stays. house kinds on the cottage's spot (cottage, igloo winter-only 600, tree house 1500 + 20 wood, villa 6000 + 40 wood; SHOP group 'House', lived-in kind `hs` in the coins row), upgrades that work with every kind (bench: a free neighbour wishes one vegetable a day; oven: cook dishes `DISHES` in the kitchen, Ida buys one a day; tea tray: tea with the neighbour after the wish, presents at 3/6/10 hearts). Barn tools have levels 2 and 3 (`toolLv`, coins-row ids id+'b'/id+'c', `BN_UP`). Every upgrade buy shows `upWow(word,canvas,line)`. Journeys "house", "house more".
 - Level rewards (`12-levels.js`, Sisi 14 Dec 2026): every garden level gives a seed and/or a reward (`LV_GIFTS`), listed
   in the level card (number, sticker, one word). Nothing stored: it follows from the level; friends get yours over
-  presence `lv`/`gs`. Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
+  presence `lv`/`gs`. No level over other players' names (Sisi, 24 Dec 2026). Stickers from `tools/lv_stickers.py` (24 x 24, like the seed stickers). Tapping yourself does nothing (Sisi, 16 Dec 2026: Wave/Dance out).
   Decorations stand beside the beds (`LV_SPOT`), never where a new bed goes. Journey "level rewards".
 - Alpaca (`10-alpaca.js`, Sisi 20 Dec 2026: "direktes Reiten ohne Tierkarte"; 23 Dec 2026: "nur auf ihm reiten", no extra card): tap it to ride, holding opens nothing
   (the `alpShowTools` bar is unused); no feeding (Sisi, 24 Dec 2026: "Tier füttern Funktion weg, nur darauf reiten und absteigen"; the trough `ALP_BOWL` is hidden by `ALP_FEED_ON=false`, its code stays; journey "alpaca trough" off); the care card is gone, needs, beds (`ALP_BED_LIST`) and the row
@@ -265,7 +265,7 @@ login: Supabase. Email: Resend.
 - One palette, Garden 72 (`docs/LOOK.md`, `tools/garden-palette.json`): `build.py` moves every colour in code, CSS and
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
-- Help (a little wand in the top row, no ? any more) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it), your own wishes golden stars; no how-to pictures, no
+- Help (a shooting star in the top row, no ? and no wand, Sisi) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): Sisi's own picture on our pixel grid (her colours, `tools/wish_sky.py`; don't redraw it), your own wishes golden stars; no how-to pictures, no
   letter sticker, no import, no links or hints. A wish goes privately to Sisi (`__wish`, agents kind 'report', why 'keeper'); only she reads them, on `admin.html` (button "Wishes", owner only). No shared list, no vote in the game. Keep for Apple: Blocked list, Sign out, Delete account.
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
