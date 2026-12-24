@@ -5,6 +5,11 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24.12.2026 abends: Lenkrad weicher, Mochi spuckt (live)
+- Sisi: Lenkrad "intensiv schwarz", jetzt grau wie Sitz und Reifen; das Shirt ist beim Fahren wieder ganz zu sehen.
+- Sisi: "Gag, wenn du gegen das Lama fährst": Traktor (und Sportwagen) prallt ab, Mochi hüpft, spuckt dir grünen Schleim ins Gesicht und trabt weg.
+- Annahmen: keine Strafe, keine Münzen; Freunde sehen den Klecks nicht; Tiere der anderen Gartenstile spucken nicht, dort gibt es Sternchen.
+
 ## 24 Dec 2026, abends: Pflanz-Knopf unten neben der Karte
 - Sisi: "neue pflanzen anbauen (unabhängig vom beet) sollte präsenter sein", "zu dolle versteckt oben". Aus drei Entwürfen (Knopf unten, Blumenwagen, Blase auf der Wiese) hat sie den Knopf gewählt: eine Tulpe neben der Karte (`flBtn`, `flBtnTick` in `10-flora.js`), nur im eigenen Garten, weg beim Verschieben. "Plant" ist aus "+ Add" raus.
 - Sisi: "beet ist nur dafür da um essen anzupflanzen". Offen bei ihr: Sonnenblume aus der Beet-Auswahl, Rote Bete aus der Wiesen-Auswahl nehmen?

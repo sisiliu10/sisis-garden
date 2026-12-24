@@ -66,13 +66,13 @@ const ALP_BUB={f:['..g.g..','...g...','.oooo..','..ooo..','..oo...','..o....'],j
 const ALP_BCOL={k:'#2a2430',g:'#4f9e43',o:'#f2a03a',r:'#e8506c',R:'#f4a7b9',y:'#ffd23f',b:'#c99b5c',s:'#487b96',B:'#a06c48',w:'#cfd6da'};
 function alpLow(st){let lo=null,v=3;ALP_NEEDS.forEach(([k])=>{const s=alpSegs(st,k);if(s<v){v=s;lo=k;}});return lo;}
 const alpRestArt=new Map();
-function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st);
+function alpDrawHere(t){const st=alpHere(),nap=alpNapping(st)&&!alpGagOn();
   const x=Math.round(alp.x),y=Math.round(alp.y);
   if(nap){
     if(!alpRestArt.has(st.b))alpRestArt.set(st.b,[alpBedPic(st.b,'b'),alpBedPic(st.b,'f')]);
     X.drawImage(alpRestArt.get(st.b)[0],x-24,y-22);
   }
-  drawAlpaca(alp.x,alp.y,alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap,performance.now()<alpHappyUntil);
+  drawAlpaca(alp.x,alp.y-alpHopY(),alp.dir,nap?0:alp.moving?Math.floor(t*5)%2+1:0,t,nap,performance.now()<alpHappyUntil);
   if(nap)X.drawImage(alpRestArt.get(st.b)[1],x-24,y-22);
   alpCareFX(x,y);
   if(nap){alpBubble(x,y+16,t,'z');return;}   /* drawAlpaca shuts the eyes itself when it lies down */
