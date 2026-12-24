@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",17982],["10-lawn.js",18136],["10-alpaca.js",18284],["03-barn.js",18514],["10-folk.js",18728],["10-town.js",18769],["10-serve.js",18907],["10-burger.js",19192],["10-house.js",20688],["10-style.js",21010],["10-cave.js",22589],["10-arcade.js",22814],["10-crush.js",23035],["10-twofold.js",23239],["10-claw.js",23555],["10-booth.js",23740],["10-coop.js",23887],["10-egg.js",24328],["10-hive.js",24440],["11-sfx.js",24622],["12-compost-chat.js",24911],["12-safety.js",25073],["12-pinboard.js",25167],["12-records.js",25246],["12-polish.js",25290],["12-likes.js",25511],["12-levels.js",25634],["12-juice.js",25758],["12-portal.js",25961],["12-first.js",26050],["13-loop.js",26174]],"gl":3,"b":29456};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",519],["03-cottage.js",1290],["03-kitchen.js",2001],["03-arcroom.js",2191],["03-treehouse.js",2595],["03-forest.js",2735],["03-cafe.js",3465],["03-cafe-art.js",4937],["03-cafe-yard.js",5438],["03-focus.js",5725],["04-quiz.js",5995],["04-games.js",6644],["04-party.js",6845],["04-hang.js",6969],["04-slf.js",7079],["04-draw.js",7180],["05-live.js",7383],["06-ui.js",7488],["07-world.js",7757],["07-worldmap.js",8137],["07-thought.js",8368],["07-thought2.js",8887],["07-voyage.js",9236],["07-group.js",9282],["08-garden.js",9457],["08-friendbook.js",10146],["08-ideas.js",10423],["09-cuelume.js",10512],["09-sound.js",12564],["10-play.js",12892],["10-fish.js",13510],["10-dogsheet.js",13928],["10-shiba.js",13930],["10-coins.js",13989],["10-paths.js",14909],["10-potion.js",15035],["10-car.js",15307],["10-toys.js",15447],["10-zoo.js",15626],["10-whimsy.js",16052],["10-veg.js",16401],["10-gift.js",17502],["10-hearts.js",17564],["10-letter.js",17630],["10-travel.js",17825],["10-flora.js",17982],["10-lawn.js",18136],["10-alpaca.js",18284],["03-barn.js",18514],["10-folk.js",18728],["10-town.js",18769],["10-serve.js",18907],["10-burger.js",19192],["10-house.js",20688],["10-style.js",21010],["10-cave.js",22589],["10-arcade.js",22814],["10-crush.js",23035],["10-twofold.js",23239],["10-claw.js",23555],["10-booth.js",23740],["10-coop.js",23887],["10-egg.js",24328],["10-hive.js",24440],["11-sfx.js",24622],["12-compost-chat.js",24911],["12-safety.js",25073],["12-pinboard.js",25167],["12-records.js",25246],["12-polish.js",25290],["12-likes.js",25511],["12-levels.js",25634],["12-juice.js",25758],["12-portal.js",25961],["12-first.js",26050],["13-loop.js",26174]],"gl":3,"b":29464};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798118820',
+      release: 'garden@1798130400',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798118820'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798130400'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -2368,6 +2368,14 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
 #companionTools:not([hidden]){padding-top:32px}
 #companionTools input{position:absolute;top:0;left:50%;transform:translateX(-50%);width:145px;text-align:center;background:transparent;color:#fffdf7;text-shadow:1px 2px #2a2430;border:0;font:600 16px 'Pixelify Sans',monospace}
 #companionTools input:focus{background:#2a2430}
+
+/* iOS app (Sisi, 24 Dec 2026: "der Streifen sieht doof aus"): the game runs on behind the clock, the Dynamic Island and the
+   home bar (viewport-fit=cover stays on, see gateCover); only the buttons step in by the safe area. */
+html.iosapp{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html.iosapp .hud.r,html.iosapp #lvl,html.iosapp .toast,html.iosapp .movebar,html.iosapp #foHud,html.iosapp .btn.qjoin,
+html.iosapp #isleHud,html.iosapp #gxHud,html.iosapp #grpHud,html.iosapp .coinpop{translate:0 var(--sat)}
+html.iosapp .hud.l,html.iosapp #mapBtn,html.iosapp #mapMenu,html.iosapp .chatbtn,html.iosapp .chatbar,html.iosapp #chatWin,
+html.iosapp .prompt,html.iosapp .banner{translate:0 calc(-1 * var(--sab))}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -29451,7 +29459,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798118820"></script>
+<script src="config.js?v=1798130400"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29476,6 +29484,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   // so the garden runs on behind it with no strip of another colour (Sisi, 10 Dec 2026: "gar kein Streifen,
   // zusammenhängend"). The game itself keeps its edges, so this is switched off again when you go in.
   function gateCover(on) {
+    if (!on && typeof IOS_APP !== 'undefined' && IOS_APP) return;   // the iOS app always reaches under the clock and the home bar; html.iosapp moves the buttons in
     const m = document.querySelector('meta[name="viewport"]'); if (!m) return;
     const base = m.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''), want = on ? base + ', viewport-fit=cover' : base;
     if (m.getAttribute('content') !== want) m.setAttribute('content', want);
@@ -29584,6 +29593,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   // the iOS app (app/, Capacitor around this page, Sisi 17 Dec 2026): email code only. Google blocks its sign-in inside an
   // app's web view, and with no Google there Apple's rule 4.8 (offer Sign in with Apple too) doesn't apply.
   const IOS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (IOS_APP) { document.documentElement.classList.add('iosapp'); gateCover(true); }
   // the blue banner: exactly two lines, one sentence each (Sisi, 10 Dec 2026: three lines on her iPhone, "don't like").
   // Each line never wraps; it starts at 14px, and when the longer one doesn't fit the card, the letters move closer, then the type gets a pixel
   // smaller (whole pixels: the pixel font stays sharp).
@@ -29625,7 +29635,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 14:27';
+  const BUILD = '24.12. 17:40';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30645,7 +30655,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 14:27';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 17:40';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';
