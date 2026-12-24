@@ -60,7 +60,7 @@ def visitor_read_only(pw, chk, device):
 
 
 def sow_and_water(pw, chk, device):
-    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): Add -> Sow a plant -> a seed; it goes into the lawn where
+    # plants you sow (Sisi, 11 Dec 2026: no project tracking any more): the Plant button -> a seed; it goes into the lawn where
     # you stand and grows on its own; watering takes a third off the time left; a grown one is pulled up with two taps
     c = Ctx(pw, device); pg = c.pg
     me = uid("sow")
@@ -74,13 +74,18 @@ def sow_and_water(pw, chk, device):
         c.home(); pg.wait_for_timeout(1200)   # a new gardener lands in Sisi's garden first
         pg.evaluate("()=>window.__noGroundCoins()")
         chk("no project labels or skill beds in a new garden", pg.locator(".plabel, .lbl").filter(has_text=re.compile("NEW SEED")).count() == 0 and F()["n"] == 0, str(F()))
+        # the Plant button at the bottom beside the map (Sisi, 24 Dec 2026: "zu dolle versteckt oben"), no Plant in + Add any more
+        plant, box = c.btn("Plant"), lambda i: pg.evaluate("i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}", i)
+        P, M, C = box("bPlant"), box("mapBtn"), box("bShop")
+        chk("the Plant button stands beside the map, clear of its neighbours", seen(plant) and P[2] <= M[0] and P[0] >= C[2] and P[3] <= pg.viewport_size["height"], str((P, M, C)))
+        c.press(c.btn("Add")); pg.wait_for_timeout(400)
+        chk("+ Add has no Plant any more", pg.locator("#addM.show").count() == 1 and pg.locator("#aPlant").count() == 0)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        if pg.locator("#addM.show").count(): pg.locator("#addM").click(position={"x": 5, "y": 5}); pg.wait_for_timeout(400)
         for _ in range(3):
-            c.press(c.btn("Add")); wait_seen(pg, c.btn("Sow a plant"), 4000)
-            chk_add = seen(c.btn("Sow a plant")) and not seen(pg.get_by_role("button", name="Add Project")) and not seen(pg.get_by_role("button", name="Add Skill"))
-            c.press(c.btn("Sow a plant"))
+            c.press(plant)
             if wait_text_fn(pg, lambda: F()["open"], 4000): break
-            pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
-        chk("+ Add offers Sow a plant (no Add Project, no Add Skill)", chk_add)
+        chk("the Plant button opens the seeds", F()["open"])
         coins = F()["coins"]
         c.press(pg.locator("#vegL button[data-k=toadstool]"))
         ok = wait_text_fn(pg, lambda: F()["n"] == 1, 9000)
@@ -970,7 +975,7 @@ def whimsy(pw, chk, device):
         c.close()
 
 
-# --- safety: report a chat line and block the sender, unblock in Help, write to the keeper -----------------
+# --- safety: report a chat line and block the sender, unblock in Help -----------------
 def safety(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     try:
@@ -994,9 +999,8 @@ def safety(pw, chk, device):
         if seen(row):
             c.press(row.get_by_role("button", name="Unblock")); pg.wait_for_timeout(300)
             chk("unblock: they can be seen again", not pg.evaluate("()=>window.__blocked('troll-x')"))
-        c.press(pg.locator("#bKeeper"))
-        chk("Help has a way to write to the gardener alone", wait_seen(pg, pg.locator("#repT", has_text="Whisper to the gardener"), 3000) and seen(pg.locator("#repNote")))
-        c.press(pg.locator("#repM .mx"))
+        c.press(pg.locator("#wSky"))
+        chk("Sisi taps the sky on the wish card: the list of wishes opens", wait_seen(pg, pg.locator("#ideasT"), 3000))
     finally:
         c.close()
 
@@ -1926,7 +1930,7 @@ def signals(pw, chk, device):
         pg.evaluate("()=>{window.__playStats={votes:{r1:{pets:3,cinema:1}}}}")
         c.press(c.btn("Help")); pg.locator("#ideaIn").fill("a cat that naps on the bench"); c.press(c.btn("Send it to the stars"))
         chk("Help: your wish flies off and you are told so", wait_seen(pg, pg.get_by_text("Your wish is a star now."), 3000) and pg.locator("#ideaIn").input_value() == "")
-        c.press(c.btn("All wishes"))
+        pg.evaluate("()=>window.__wishes()")
         chk("and it is among all wishes", wait_seen(pg, pg.locator("#ideaList .itx", has_text="a cat that naps on the bench"), 5000))
         opts = pg.locator(".vopt")
         chk("the wishes panel asks what should grow next, with 4 choices", wait_seen(pg, pg.get_by_text("What should grow next?"), 5000) and opts.count() == 4)

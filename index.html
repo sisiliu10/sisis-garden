@@ -13,7 +13,7 @@
   var DSN = 'https://789f4afb281a7479870d5e5564c8b93c@o4512600856461312.ingest.de.sentry.io/4512600872452176';
   var h = location.hostname;
   if (!DSN || location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || /\.(localhost|test)$/.test(h)) return;
-  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1296],["03-kitchen.js",2009],["03-arcroom.js",2199],["03-treehouse.js",2603],["03-forest.js",2743],["03-cafe.js",3473],["03-cafe-art.js",4948],["03-cafe-yard.js",5449],["03-focus.js",5736],["04-quiz.js",6006],["04-games.js",6655],["04-party.js",6856],["04-hang.js",6980],["04-slf.js",7090],["04-draw.js",7191],["05-live.js",7394],["06-ui.js",7499],["07-world.js",7768],["07-worldmap.js",8148],["07-thought.js",8380],["07-thought2.js",8899],["07-voyage.js",9248],["07-group.js",9294],["08-garden.js",9469],["08-friendbook.js",10162],["08-ideas.js",10439],["09-cuelume.js",10574],["09-sound.js",12626],["10-play.js",12956],["10-fish.js",13575],["10-dogsheet.js",13993],["10-shiba.js",13995],["10-coins.js",14054],["10-paths.js",14981],["10-potion.js",15107],["10-car.js",15379],["10-toys.js",15667],["10-zoo.js",15846],["10-whimsy.js",16272],["10-veg.js",16621],["10-gift.js",17731],["10-hearts.js",17793],["10-letter.js",17859],["10-travel.js",18054],["10-flora.js",18234],["10-lawn.js",18388],["10-alpaca.js",18536],["03-barn.js",18767],["10-folk.js",18981],["10-town.js",19022],["10-serve.js",19160],["10-burger.js",19446],["10-house.js",20943],["10-style.js",21265],["10-cave.js",22844],["10-arcade.js",23069],["10-crush.js",23290],["10-twofold.js",23494],["10-claw.js",23810],["10-booth.js",23995],["10-coop.js",24142],["10-egg.js",24583],["10-hive.js",24695],["11-sfx.js",24877],["12-compost-chat.js",25169],["12-safety.js",25331],["12-pinboard.js",25425],["12-records.js",25504],["12-polish.js",25548],["12-likes.js",25726],["12-levels.js",25849],["12-juice.js",25973],["12-portal.js",26193],["12-first.js",26282],["13-loop.js",26406]],"gl":3,"b":29692};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
+  var MAP = {"g":[["01-core.js",1],["02-draw.js",525],["03-cottage.js",1300],["03-kitchen.js",2013],["03-arcroom.js",2203],["03-treehouse.js",2607],["03-forest.js",2747],["03-cafe.js",3477],["03-cafe-art.js",4952],["03-cafe-yard.js",5453],["03-focus.js",5740],["04-quiz.js",6010],["04-games.js",6659],["04-party.js",6860],["04-hang.js",6984],["04-slf.js",7094],["04-draw.js",7195],["05-live.js",7398],["06-ui.js",7503],["07-world.js",7772],["07-worldmap.js",8152],["07-thought.js",8384],["07-thought2.js",8903],["07-voyage.js",9252],["07-group.js",9298],["08-garden.js",9473],["08-friendbook.js",10166],["08-ideas.js",10443],["09-cuelume.js",10580],["09-sound.js",12632],["10-play.js",12962],["10-fish.js",13581],["10-dogsheet.js",13999],["10-shiba.js",14001],["10-coins.js",14060],["10-paths.js",14987],["10-potion.js",15113],["10-car.js",15385],["10-toys.js",15670],["10-zoo.js",15849],["10-whimsy.js",16275],["10-veg.js",16624],["10-gift.js",17734],["10-hearts.js",17796],["10-letter.js",17862],["10-travel.js",18057],["10-flora.js",18237],["10-lawn.js",18402],["10-alpaca.js",18550],["03-barn.js",18781],["10-folk.js",18995],["10-town.js",19036],["10-serve.js",19174],["10-burger.js",19460],["10-house.js",20957],["10-style.js",21279],["10-cave.js",22858],["10-arcade.js",23083],["10-crush.js",23304],["10-twofold.js",23508],["10-claw.js",23824],["10-booth.js",24009],["10-coop.js",24156],["10-egg.js",24597],["10-hive.js",24709],["11-sfx.js",24891],["12-compost-chat.js",25183],["12-safety.js",25345],["12-pinboard.js",25435],["12-records.js",25514],["12-polish.js",25558],["12-likes.js",25734],["12-levels.js",25857],["12-juice.js",25981],["12-portal.js",26201],["12-first.js",26290],["13-loop.js",26414]],"gl":3,"b":29699};   /* {g:[[file,firstLine],...], gl:offset of game line 1 in game.js, b:first line of bridge in index.html} */
   var early = [], sent = 0;
   function keep(e) { if (early && early.length < 5) early.push(e && (e.error || e.reason) || e); }
   addEventListener('error', keep); addEventListener('unhandledrejection', keep);
@@ -47,7 +47,7 @@
     removeEventListener('error', keep); removeEventListener('unhandledrejection', keep);
     S.init({
       dsn: DSN,
-      release: 'garden@1798139355',
+      release: 'garden@1798140678',
       environment: window.__solo ? 'crazygames' : 'web',
       sendDefaultPii: false,
       maxBreadcrumbs: 30,
@@ -67,7 +67,7 @@
     q.forEach(function (x) { try { S.captureException(x); } catch (y) {} });
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798139355'; s.async = true; s.onload = go;
+    var s = document.createElement('script'); s.src = 'sentry.min.js?v=1798140678'; s.async = true; s.onload = go;
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -267,7 +267,7 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
   /* editing a plant needs the whole form: let the panel grow up to the top buttons */
   #dlg.low:has(#dForm:not([hidden])){max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}
   /* phones: the map button sits where the panel ends, so it steps aside while a panel is open */
-  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #mapMenu,body:has(#dlg.show) .chatbtn,body:has(#dlg.show) .chatbar,body:has(#dlg.show) #chatWin{display:none}}
+  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #bPlant,body:has(#dlg.show) #mapMenu,body:has(#dlg.show) .chatbtn,body:has(#dlg.show) .chatbar,body:has(#dlg.show) #chatWin{display:none}}
   .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   #dCode{font-size:22px;font-weight:700;letter-spacing:1px}
   #dLv{display:none}
@@ -778,7 +778,6 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 .hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#9f9ca2;margin-bottom:4px}
 .hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
 .hblkr .btn{font-size:13px;padding:3px 9px}
-.help .hsafe{font-size:13px;line-height:17px;color:#4a3830;margin:0 0 10px}
 .agrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;margin:16px 0 4px}
 .acell{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer}
 .acell[hidden]{display:none}
@@ -786,8 +785,6 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 .acell b{font-size:15px;line-height:18px}
 .acell:disabled{opacity:.4;cursor:default}
 .acell:not(:disabled):active img{transform:translateY(2px)}
-.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-.hlinks .btn{font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#f6ead2,#f6ead2) 2px 2px/2px 2px no-repeat,#ffd23f;box-shadow:inset -2px -2px 0 #f2a03a,0 0 0 2px #8a5a36}
@@ -1745,7 +1742,7 @@ body.idaon #chatbar,body.idaon #chatBtn,body.idaon #chatWin{display:none!importa
 .snow .label{color:#1f5a2e;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}
 
 /* the portal build (CrazyGames, src/solo.js): no account, so nothing that needs other players */
-.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin,.solo #bKeeper,.solo .hsafe{display:none!important}
+.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin{display:none!important}
 /* the shop's free coins for a video (portal only, when ads are on) */
 .shad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;background:#f6ead2;border:2px solid var(--ink);padding:8px 10px}
 .shad .n{font-size:14px;line-height:1.2}
@@ -2316,11 +2313,8 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #helpOk,#grillNo,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
 /* Help = the wishing card (Sisi, 24 Dec 2026): a night sky with the wand (08-ideas.js, 3 CSS px per art pixel), one field, two quiet links */
 .wsky{display:block;width:100%;height:186px;margin:12px 0 0;image-rendering:pixelated;background:#221a42;clip-path:var(--sf-tile-clip)}
-.help .wline{font-size:17px;line-height:22px;margin:14px 0 0;min-height:44px;text-wrap:pretty}
+.help .wline{font-size:17px;line-height:22px;margin:14px 0 0;min-height:22px;text-wrap:pretty}
 .help .ideaf{margin-top:8px}
-.hlinks{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 0}
-.wlink{font:inherit;font-size:15px;line-height:20px;padding:6px 0;border:0;background:none;color:#6b4430;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.help .hsafe{margin:14px 0 0}
 @media (max-height:700px){.wsky{height:126px}}
 #grillM .stillsub{display:none}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
@@ -2372,10 +2366,16 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
    Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
 html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
 html.edge :is(.hud.r,.coinpop,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
-html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
+html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#bPlant,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
 html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
 html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
 
+
+/* the Plant button beside the map (10-flora.js): 18 sticker pixels, whole screen pixels each */
+#bPlant{position:fixed;right:98px;bottom:12px;z-index:6;width:54px;height:54px;padding:0;border:0;background:no-repeat 0 0/100% 100%;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));cursor:pointer}
+#bPlant[hidden]{display:none}
+@media (max-width:560px){#bPlant{right:68px;bottom:6px;width:48px;height:48px}body.chatOn #bPlant{bottom:58px}}
+@media (max-width:560px) and (min-resolution:1.9dppx) and (max-resolution:2.1dppx){#bPlant{width:45px;height:45px}}
 </style>
 <script>
 /* Silkscreen is drawn on an 8-pixel grid: font sizes are snapped so each of its pixels covers whole screen pixels (sharp, not blurred) */
@@ -2460,7 +2460,7 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
 <div class="modal" id="addM">
   <div class="panel" style="width:min(380px,100%)">
     <h2>Add to your garden</h2>
-    <div class="dbtns agrid"><button class="btn dark" id="aPlant">Sow a plant</button><button class="btn dark" id="aArr">Move things</button><button class="btn" id="aCancel" hidden>Cancel</button></div>
+    <div class="dbtns agrid"><button class="btn dark" id="aArr">Move things</button><button class="btn" id="aCancel" hidden>Cancel</button></div>
   </div>
 </div>
 
@@ -2707,8 +2707,6 @@ html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(-
     <canvas class="wsky" id="wSky" aria-hidden="true"></canvas>
     <p class="wline" id="ideasLead" aria-live="polite"></p>
     <form id="ideaF" autocomplete="off" class="ideaf"><textarea class="inp" id="ideaIn" maxlength="200" rows="2" placeholder="I wish for …" aria-label="Your wish"></textarea><button class="btn dark" type="submit">Send it to the stars</button></form>
-    <div class="hlinks"><button class="wlink" type="button" id="bIdeas">All wishes</button><button class="wlink" type="button" id="bKeeper">Whisper to the gardener</button></div>
-    <p class="hsafe">Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
     <div class="hblk" id="hBlk" hidden></div>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
@@ -3491,6 +3489,7 @@ function drawAvatar(ctx,fx,fy,look,o){
   r(4,20,2,3-lu,legC);r(8,20,2,3-ru,legC);ft(3,23-lu);ft(8,23-ru);
   if(o.cheer)CHEER_ARM.forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch==='.')return;const c=ch==='O'?O:ch==='d'?ad:ac;r(i-3,y+1,1,1,c);r(16-i,y+1,1,1,c);}));   // both arms up (a crop held high, 10-veg.js)
   else if(mus)potArms(r,sk,O,ac,ad,Math.floor((o.t||0)*2)%2);
+  else if(o.wheel){}   // both hands on a steering wheel: drawn over the clothes, below
   else{r(1,12,1,5,O);r(2,12,2,5,ac);r(2,16,2,1,ad);r(2,17,2,1,sk);if(!o.sip){r(12,12,1,5,O);r(10,12,2,5,ac);r(10,16,2,1,ad);r(10,17,2,1,sk);}}   // o.sip: the right arm is up, drinking a potion
   }
   if(mus){r(3,12,8,6,tc);r(3,17,8,1,td);r(2,15,1,3,O);r(11,15,1,3,O);}   // a broad chest
@@ -3503,6 +3502,9 @@ function drawAvatar(ctx,fx,fy,look,o){
     [[3,1],[4,2],[6,1],[7,2],[9,1],[10,1]].forEach(([x,h])=>r(x,20,1,h,x%3?tc:d));}   // babydoll flare over the skirt, uneven pointed hem
   if(fur)furCoat(r,back,o,O,B==='dress'?bc:B==='swim'?sk:look.top,sk);
   if(shrug)shrugDraw(r,back,o,O);
+  if(o.wheel){const w=(a,b,n,h,c)=>r(o.wheel>0?a:14-a-n,b,n,h,c),k=o.bob||0;   // driving the tractor (10-car.js): one arm across the chest, one straight ahead
+    w(1,12,1,4,O);w(2,12,2,3,ac);w(4,14,7,1,ad);w(2,15,10,2,ac);w(2,17,11,1,O);w(12,15+k,2,2,sk);w(14,15+k,1,1,sk);
+    w(10,12,4,2,ac);w(11,11,3,1,O);w(14,11+k,2,2,sk);w(12,14,2,1,O);}
   r(2,3,10,8,O);r(4,11,6,1,O);r(3,3,8,8,sk);r(3,10,1,1,O);r(10,10,1,1,O);
   r(3,-1,8,1,O);r(2,0,1,1,O);r(11,0,1,1,O);r(1,1,1,2,O);r(12,1,1,2,O);r(3,0,8,1,hc);r(2,1,10,2,hc);r(4,0,3,1,hl);
   if(back){
@@ -10473,7 +10475,7 @@ document.getElementById('bAdd').onclick=()=>{
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
 document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');arrStart();};
-document.getElementById('aPlant').onclick=()=>{addM.classList.remove('show');openFloraSeeds();};   // a plant that grows on its own (10-flora.js)
+/* no Plant in + Add (Sisi, 24 Dec 2026): it has its own button beside the map (10-flora.js) */
 /* no To-do in + Add (Sisi, 19 Dec 2026): to-dos are added by tapping the washing line */
 function addItem(bed){
   addM.classList.remove('show');
@@ -13277,12 +13279,14 @@ function wishDraw(t){
 }
 function wishTick(now){if(!help.classList.contains('show')){wishRaf=0;return;}wishRaf=requestAnimationFrame(wishTick);
   const f=Math.floor(now/80);if(f===wishFrame)return;wishFrame=f;wishDraw(now/1000);}
-function wishOpen(){wishSay('Psst … what would you wish for?'+(SOLO?'':' Every wish becomes a star for all to see.'));
+function wishOpen(){wishSay('Psst … what would you wish for?');
   loadIdeas();if(matchMedia('(prefers-reduced-motion:reduce)').matches){wishDraw(1);return;}if(!wishRaf)wishRaf=requestAnimationFrame(wishTick);}
 function wishCast(){try{Sfx.yay(.35);}catch(e){}if(matchMedia('(prefers-reduced-motion:reduce)').matches)wishDraw(1);else wishT0=performance.now()/1000;}
 function openIdeas(){help.classList.remove('show');ideasM.classList.add('show');renderVote();loadVotes();renderIdeas();loadIdeas(true);
   if(myId===OWNER_ID){try{localStorage.setItem('ideas-seen',String(Date.now()));}catch(e){}ideaBadge();}}
-document.getElementById('bIdeas').onclick=openIdeas;
+/* the list of wishes and the vote: only Sisi opens it, by tapping the sky (24 Dec 2026: no links on the card) */
+if(!SOLO)document.getElementById('wSky').onclick=()=>{if(myId===OWNER_ID)openIdeas();};
+window.__wishes=openIdeas;
 document.getElementById('bHelp').addEventListener('click',wishOpen);
 document.getElementById('ideasNo').onclick=()=>ideasM.classList.remove('show');
 ideasM.addEventListener('click',e=>{if(e.target===ideasM)ideasM.classList.remove('show');});
@@ -18290,46 +18294,47 @@ const TRAC_ART=[
   '........kddkkkddk....................kkdttddkk.....',
   '........kkk..kkk......................kkkkkk.......'];
 const TRAC_ART2=[
-  '........................................kk...........',
-  '.......................................kwwk..........',
-  '......................................kvwk...........',
-  '......................................kvk............',
+  '.......................................kkk...........',
+  '......................................kwwk...........',
   '......................................kwk............',
   '......................................kwk............',
-  '.....................................kwwk............',
-  '...........kkkk......................kwwk............',
-  '..........keeeek..........kkk........kwwk............',
-  '.........kttettk.........ktts........kwwk............',
-  '.........kttettk......ttkuuktk.......kwwk............',
-  '.........kttettk.kkkkkskkuukrpkk.....kwwk............',
-  '.........kkttetkkkpppkkkkkkppqqpkkkkkkkkkkkkkkkk.....',
-  '....kkkkkkkkkkkkkrrrrrrrrkrrppqpppppppppppppppwwk....',
-  '...kopppppppppppkkkkkkTrkprrrrqrrrrrrpppppprpwwwwk...',
-  '..krrrrrrrrroyrpkkeeeekkkrrrrrqrrrrrrrrrrrrrvvvwuwk..',
-  '..krqqqqqqqqqorrkksssskkrrrrrrqrrrrrrrrrrrrwuekkkwk..',
-  '..krqkkkkkkkkrrkkktssskkwwwwwwqwwwwwwwwwwwwwukkktwk..',
-  '..kkkktttttttkkkkktsssvvkwwwwwqwwwwwuuuwwwwwukkkkwk..',
-  '...kkttetttettkk.kuuuukkkpprrrqrrrrrrrrrrrrwukektwkk.',
-  '..ktttttttttttttkkuuuuuuukkrrrqrrrrrrrrrrrrwukkkkwkyk',
-  '.kktetttttttttetkkkuuuuuwuutqqqqqqrrrkkkkrrwukkkkwkyk',
-  '.ktttttvvvvvtttttkkuuuuwvvvvuvvuuuqrrkoykrrwuekkewkyk',
-  'ktttttvwwuwwvtttttkkvvvvvvvvuvvvvvvvvkoykrrwukkuvwk..',
-  'ktettvwwwwwwwvtteTkkvvvvvvvvuvvvvuuuukkkkrrwvvvwwwkk.',
-  'kttttvwwpppwwvttTTkkvvvvvvvvuvvvvvvvvvpppppwwvvwvwkek',
-  'kttttvuwpppwuvtTTTkkvvvvvvvvvuuuuuukkkkkkuuuwvvwtktk.',
-  'kttttvwwpppwwvTTTTkkvvvvvvvvvvvvvkkttttttkkvuvvkkttek',
-  'ktettvwwwwwwwvTTeTkkssssskkk....kkttttttttekuqrrtttek',
-  'ktttttvwwuwwvTTTTTkkkkkkkk......kttttrrttttkurrrtttek',
-  '.ktttttvvvvvTTTTTk..............ktttrrrrttekttttttttk',
-  '.kktetttttTTTTeTkk..............kttrrqqrrtTktttttttk.',
-  '..kttttttTTTTTTTk...............kttrrqqrrTTkttttk....',
-  '...kktteTTTeTTkk................ktttrrrrTTekkkkk.....',
-  '....kktTTTTTTkk.................kttttrrTTTTk.........',
-  '......kkkkkkk....................kttttTTTTk..........',
-  '.................................kkttTTTTkk..........',
+  '......................................kwk............',
+  '.........................kk...........kwk............',
+  '.........................kk..........kwvk............',
+  '...........kkkk.........kk...........kwvk............',
+  '..........kttttk........kk...........kwvk............',
+  '.........kettttk.......kkkk..........kwvk............',
+  '.........kettttk.......kk.kk.........kwvk............',
+  '.........kettttk..........kk.........kwvk............',
+  '.........kettttk..........kkkkkkkkkkkkkkkkkkkkkk.....',
+  '....kkkkkkkkkkkkk........kpppppppppppppppppppwwwk....',
+  '...kppppppppppppkkkkkkkkkrrrrrrrrrrrrrrrrrrrwwwwwk...',
+  '..krrrrrrrrrrrrrkTTTTTTTkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '..krrrrrrrrrrrrrkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkkkkwk..',
+  '..kqqkkkkkkkkqqqkTTTTTTTkrwwwwwwwwwwwwwwwwwwwkeekwk..',
+  '..kkkktttttttkkkkkkkkkkkkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '...kktttttttttkkkvvvvvvvkrrrrrrrrrrrrrrryyrrwkkkkwk..',
+  '..ktttttttttttttkvvvvvvvkrrrrrrrrrrrrrrryyrrwkeekwk..',
+  '.kktttttttttttttkkvvvvvvkrrrrrrrrrrrrrrrrrrrwkkkkwk..',
+  '.ktttttwwwwwtttttkvvvvvvkrqqqqqqqqqqqqqqqqqqwkkkkwk..',
+  'ktttttwwwwwwwtttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwwwwwwwttttkvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwwk..',
+  'kttttwwwrrrwwwtttTkvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk..',
+  'kttttwuwrrrwuwttTTkvvvvvvvvvvvvvvvvkkkkkkvvkTTTTTTTk.',
+  'kttttwwwrrrwwwtTTTkuuuuuuuuuuuuuukkttttttkkkTTTTTTTk.',
+  'kttttwwwwwwwwwTTTTkkkkkkkkkkkkkkkkttttttttkTTTTTTTTTk',
+  'ktttttwwwwwwwTTTTTk.............kttttrrttttkTTTTTTTTk',
+  '.ktttttwwwwwTTTTTk..............ktttrrrrtttkTTTTTTTk.',
+  '.kkttttttttTTTTTkk..............kttrrqqrrttkTTTTTTTk.',
+  '..ktttttttTTTTTTk...............kttrrqqrrtTkkTTTTTk..',
+  '...kkttttTTTTTkk................ktttrrrrtTTk.kkkkk...',
+  '....kkttTTTTTkk.................kttttrrtTTTk.........',
+  '......kkkkkkk....................ktttttTTTk..........',
+  '.................................kktttTTTkk..........',
   '...................................kkkkkk............'];
 const TRAC_COL2={k:'#2a2430',t:'#62646f',T:'#4e505c',e:'#7f889c',s:'#525e73',r:'#d9483b',p:'#ef8474',q:'#a5342c',w:'#e4e5ee',v:'#cbc3bc',u:'#a69b95',y:'#fae128',o:'#fa822a'};   /*palette:off*/ /* her picture's own greys; the red is the cab tractor's (Sisi: "Traktor Farbe soll rot sein") */
-/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size */
+/* the open one is a fifth smaller since the evening of 24 Dec 2026 (Sisi: "bisschen zu groß"), redrawn, not scaled; the driver keeps its size. Plainer since
+   that night (Sisi: "etwas schlichter"): big calm areas like the trees, no rivets, lugs or vents */
 /* w, h: size; ax, ay: the point that stands on its spot; pipe: the exhaust's mouth; lamp: how far ahead the light falls */
 const TRACS=[{art:TRAC_ART,col:TRAC_COL,w:51,h:39,ax:25,ay:38,pipe:[34,0],lamp:36},{art:TRAC_ART2,col:TRAC_COL2,w:53,h:38,ax:26,ay:36,pipe:[42,-1],lamp:34}];
 const TRAC_WHEELS=[[11.5,26.5],[41.5,31]];
@@ -18342,11 +18347,7 @@ TRACS[0].fr=tracBake(TRACS[0],(p,x,y,at)=>{const w=TRAC_WHEELS.find(([wx,wy],i)=
   if(!w||!'tdg'.includes(p))return p;const [wx,wy]=w,r=Math.hypot(x-wx,y-wy);
   if(r<2.5)return at(24-x,y);if(r<=(w===TRAC_WHEELS[1]?6:9))return p;
   const a=Math.atan2(y-wy,x-wx)-.26;return at(Math.round(wx+Math.cos(a)*r),Math.round(wy+Math.sin(a)*r))==='g'?'g':p==='g'?'t':p;});
-TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>{const dx=x-9,dy=y-26,r=Math.hypot(dx,dy);if(r>8.6)return p;
-  if(r<4.5)return Math.abs(dx)===2&&Math.abs(dy)===2?'u':p==='u'?'w':p;   /* the hub's four holes */
-  if(!'tTe'.includes(p))return p;
-  for(let k=0;k<12;k++){const a=k/12*2*Math.PI;if(Math.round(7.6*Math.cos(a))===dx&&Math.round(7.6*Math.sin(a))===dy)return 'e';}
-  return p==='e'?(dx+dy>5?'T':'t'):p;});
+TRACS[1].fr=tracBake(TRACS[1],(p,x,y)=>x===6&&y===26||x===12&&y===26?'w':x===9&&(y===23||y===29)?'u':p);   /* the hub's two holes go round */
 const TRAC_SEAT=[];   // the glass of the rear window, [x,y,w] per row: you sit behind it
 TRAC_ART.forEach((r,y)=>{const m=/[bc]+/.exec(r.slice(0,21));if(m&&y<13)TRAC_SEAT.push([m.index,y,m[0].length]);});
 function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,py=Math.round(y)-K.ay,flip=dir<0,f=o?((Math.floor((x+y)/4)%2)+2)%2:0;
@@ -18356,8 +18357,8 @@ function drawTractor(x,y,dir,o){const K=TRACS[TRAC_KIND],px=Math.round(x)-K.ax,p
   if(o){X.save();X.beginPath();
     if(TRAC_KIND)X.rect(px-20,py-40,K.w+40,53);   /* open: you sit in front of the backrest, the mudguard hides your legs */
     else TRAC_SEAT.forEach(([a,b,w])=>X.rect(px+(flip?K.w-a-w:a),py+b,w,1));
-    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15),py+(TRAC_KIND?19:26),o.look,{blink:o.blink,shadow:false,t:o.t});X.restore();
-    if(TRAC_KIND)put(22,8,9,5);   /* the steering wheel in front of you */
+    const bob=TRAC_KIND?((Math.floor((x+y)/9)%2)+2)%2:0;   /* the seat rocks a little while it rolls; the hands stay on the wheel */
+    X.clip();drawAvatar(X,mx(TRAC_KIND?16:15)+(TRAC_KIND&&flip?1:0),py+(TRAC_KIND?19:26)-bob,o.look,{blink:o.blink,shadow:false,t:o.t,wheel:TRAC_KIND?(flip?-1:1):0,bob});X.restore();
     if(o.night&&X===g)nightLight(x+dir*K.lamp,y-10,16);}
 }
 const tracBusy=()=>!!(drive&&drive.tr)||(scene==='garden'&&livePeers().some(p=>p.cr>32));
@@ -21105,6 +21106,17 @@ function openFloraSeeds(){
 window.__flora_state=()=>{const m=flHere();return {n:m.p.length,plants:m.p.map(q=>({k:q.k,x:q.x,y:q.y,prog:Math.round(flProg(q)*100)/100})),coins:wallet().n,open:vgM.classList.contains('show')};};
 window.__flFreeAt=(x,y)=>flFree(x,y,flMine());
 window.__floraSpot=i=>{const q=flHere().p[i];return q?window.__garden(q.x,q.y-6):null;};
+
+/* ================= the Plant button (Sisi, 24 Dec 2026: planting was "zu dolle versteckt oben" in + Add) =================
+   A tulip sticker beside the map, always there in your own garden; it opens the seed card. The vegetable bed is only for food. */
+const flBtn=document.createElement('button');flBtn.type='button';flBtn.id='bPlant';flBtn.hidden=true;flBtn.title='Plant';flBtn.setAttribute('aria-label','Plant');
+flBtn.onclick=()=>openFloraSeeds();document.body.appendChild(flBtn);
+const FL_BTN_ART=P=>{   /* a tulip in a little mound of soil; made into a sticker with the others (12-polish.js) */
+  P(4,12,8,1,'#a06c48');P(3,13,10,1,'#8a5a36');P(2,14,12,1,'#8a5a36');P(5,13,2,1,'#6e4632');P(10,14,2,1,'#6e4632');
+  P(7,6,2,6,'#2f7a3a');P(3,7,1,2,'#4f9e43');P(4,8,1,2,'#4f9e43');P(5,9,2,2,'#3c8a3a');P(12,6,1,2,'#4f9e43');P(11,7,1,2,'#4f9e43');P(9,8,2,2,'#3c8a3a');
+  P(5,1,6,4,'#e8506c');P(5,0,1,1,'#e8506c');P(7,0,2,1,'#e8506c');P(10,0,1,1,'#e8506c');P(6,5,4,1,'#e8506c');P(10,2,1,3,'#e8506c');P(6,1,1,3,'#f4a7b9');};
+/* every frame (13-loop.js): only in your own garden, and not while you move things (the Store box stands there) */
+function flBtnTick(){const h=!home||!!visiting||scene!=='garden'||!!arr||!!moving;if(flBtn.hidden!==h)flBtn.hidden=h;}
 /* ================= wild patches in the lawn (Sisi, 10 Dec 2026) =================
    First the whole lawn grew and you mowed all of it (6 Dec). Sisi: "no fun to mow the whole lawn". Now, while you're away,
    a few wild patches come up instead: tall grass, a thistle, a dandelion. Half a day away: 2, a day: 4, two days: 6 to 8
@@ -28053,8 +28065,7 @@ setInterval(()=>{if(chatOpen()){chatPlace();const w=document.getElementById('cha
    (push, balloon, kiss), their garden in the lists and their friend requests. A friendship ends. The list is private
    (data/users/<you>/block); Help shows it, with a way to undo.
    Report: a player, a chat line or a garden goes to the garden keeper through the agents function. It is stored where
-   only the keeper can read it and mailed to her, so it can be handled within a day. The same form writes to the keeper
-   (the in-app contact Apple asks for; no address in the game).
+   only the keeper can read it and mailed to her, so it can be handled within a day.
    Filter: chat lines and names pass a small filter that masks slurs and the worst swearing. */
 let blocks=[],blkSet=new Set(),blkAt=0,blkK='';
 const blkKey=()=>'garden-block-'+(myId||'me');
@@ -28092,17 +28103,16 @@ const BAD_WORD=['fag','fags','kys','hure','huren','fick','ficken','ficker','fick
 const BAD_RE=new RegExp('(^|[^a-zäöüß])((?:'+BAD_STEM.join('|')+')[a-zäöüß]*|(?:'+BAD_WORD.join('|')+')(?=[^a-zäöüß]|$))','gi');
 function cleanText(s){return String(s==null?'':s).replace(BAD_RE,(m,a,w)=>a+w.charAt(0)+'*'.repeat(w.length-1));}
 
-/* ---------- the form: report someone, block someone, or write to the keeper ---------- */
+/* ---------- the form: report someone or block someone ---------- */
 const repM=document.getElementById('repM');
 const REP_WHY=[['chat','Something they wrote'],['name','Their name'],['act','How they behave'],['garden','Their garden'],['other','Something else']];
-let rep=null;   // {mode:'report'|'block'|'keeper', u, n, text, g, why}
+let rep=null;   // {mode:'report'|'block', u, n, text, g, why}
 function openReport(o){
   rep=Object.assign({mode:'report',u:'',n:'',text:'',g:'',why:o&&o.text?'chat':''},o);closeActMenu();
   const T=document.getElementById('repT'),Sx=document.getElementById('repS'),W=document.getElementById('repWhy'),N=document.getElementById('repNote'),BL=document.getElementById('repBlkL'),B=document.getElementById('repBlk'),go=document.getElementById('repGo'),done=document.getElementById('repDone');
   const who=rep.n||'this player';done.hidden=true;go.hidden=false;go.disabled=false;N.value='';N.hidden=rep.mode==='block';W.textContent='';W.hidden=rep.mode!=='report';
   document.getElementById('repNo').textContent='Cancel';
-  if(rep.mode==='keeper'){T.textContent='Whisper to the gardener';Sx.textContent='A question, or something that went wrong? Only the gardener reads this.';N.placeholder='Your message';go.textContent='Send';BL.hidden=true;}
-  else if(rep.mode==='block'){T.textContent='Block '+who+'?';Sx.textContent='You won’t see them, their messages or their garden anymore. You can undo this in Help.';go.textContent='Block';BL.hidden=true;}
+  if(rep.mode==='block'){T.textContent='Block '+who+'?';Sx.textContent='You won’t see them, their messages or their garden anymore. You can undo this in Help.';go.textContent='Block';BL.hidden=true;}
   else{
     T.textContent='Report '+who;Sx.textContent=rep.text?'“'+rep.text+'”':'What is wrong?';N.placeholder='What happened? (optional)';go.textContent='Send report';
     REP_WHY.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='repc'+(rep.why===k?' on':'');b.textContent=l;b.setAttribute('aria-pressed',rep.why===k?'true':'false');
@@ -28118,17 +28128,16 @@ document.getElementById('repGo').onclick=async()=>{
   if(!rep)return;const go=document.getElementById('repGo'),done=document.getElementById('repDone'),note=document.getElementById('repNote').value.trim().slice(0,500),r=rep;
   const finish=msg=>{done.textContent=msg;done.hidden=false;go.hidden=true;document.getElementById('repNo').textContent='Close';};
   if(r.mode==='block'){blockUser(r.u,r.n);finish(r.n?r.n+' is blocked.':'Blocked.');return;}
-  if(r.mode==='keeper'&&!note){document.getElementById('repNote').focus();return;}
   if(r.mode==='report'&&!r.why){document.getElementById('repWhy').classList.add('need');setTimeout(()=>document.getElementById('repWhy').classList.remove('need'),700);return;}
   // a block happens at once, also when the report cannot be sent right now
   if(r.mode==='report'&&r.u&&document.getElementById('repBlk').checked)blockUser(r.u,r.n);
   go.disabled=true;go.textContent='Sending…';
-  let res=null;try{res=window.__safety?await window.__safety.report({about:r.u,name:r.n,why:r.mode==='keeper'?'keeper':r.why,text:r.text,note,g:r.g||gardenKey()}):null;}catch(e){}
-  if(res&&res.ok)finish(r.mode==='keeper'?'Thank you. The gardener heard you.':'Thank you. The garden keeper looks at every report within a day.');
-  else{go.disabled=false;go.textContent=r.mode==='keeper'?'Send':'Send report';finish(res&&res.error==='limit'?'That was a lot of reports today. Please try again tomorrow.':'It could not be sent right now. Please try again later.');go.hidden=false;}
+  let res=null;try{res=window.__safety?await window.__safety.report({about:r.u,name:r.n,why:r.why,text:r.text,note,g:r.g||gardenKey()}):null;}catch(e){}
+  if(res&&res.ok)finish('Thank you. The garden keeper looks at every report within a day.');
+  else{go.disabled=false;go.textContent='Send report';finish(res&&res.error==='limit'?'That was a lot of reports today. Please try again tomorrow.':'It could not be sent right now. Please try again later.');go.hidden=false;}
 };
 
-/* ---------- in Help: who you blocked, and a way to write to the keeper ---------- */
+/* ---------- in Help: who you blocked ---------- */
 function renderBlocked(){
   const box=document.getElementById('hBlk');if(!box)return;box.textContent='';blkLoad();
   if(!blocks.length){box.hidden=true;return;}box.hidden=false;
@@ -28136,7 +28145,6 @@ function renderBlocked(){
   blocks.slice().reverse().forEach(b=>{const r=document.createElement('div');r.className='hblkr';const n=document.createElement('span');n.textContent=b.n||'A player';
     const u=document.createElement('button');u.type='button';u.className='btn';u.textContent='Unblock';u.onclick=()=>unblockUser(b.u);r.append(n,u);box.appendChild(r);});
 }
-document.getElementById('bKeeper').onclick=()=>{document.getElementById('help').classList.remove('show');openReport({mode:'keeper'});};
 new MutationObserver(()=>{if(document.getElementById('help').classList.contains('show'))renderBlocked();}).observe(document.getElementById('help'),{attributes:true,attributeFilter:['class']});
 
 // automated checks
@@ -28399,6 +28407,7 @@ const HUD_ART={
     P(7,10,1,1,y);P(6,11,3,1,y);P(4,12,7,1,y);P(5,13,5,1,y);P(5,14,2,1,y);P(8,14,2,1,y);P(6,12,1,1,'#f2d16b');P(9,13,1,1,'#dfa868');}};
 (function(){const css=document.createElement('style');let t='';
   for(const id in HUD_ART){const b=document.getElementById(id);if(!b)continue;b.classList.add('hst');[...b.childNodes].forEach(n=>{if(n.nodeType===3||n.tagName==='SVG'||n.tagName==='svg'||n.tagName==='SPAN')n.remove();});t+=`#${id}.hst{background-image:url(${hudSticker(HUD_ART[id])})}`;}
+  t+=`#bPlant{background-image:url(${hudSticker(FL_BTN_ART)})}`;
   css.textContent=t;document.head.appendChild(css);})();
 // the top-right stickers on a phone (Sisi, 9 Dec 2026: "a bit more space, or slightly smaller"): a little smaller, with
 // more room between them. The size is a whole number of screen pixels per sticker pixel (18 of them), so they never blur:
@@ -28411,9 +28420,6 @@ hstSize();addEventListener('resize',hstSize);
    the button keeps its full name as its label (screen readers, tests). A new button with no art here shows its word only:
    give it a drawing in ADD_ART. */
 const ADD_ART={
-  aPlant:['Plant',P=>{   /* a tulip */
-    P(7,8,2,7,'#3c8a3a');P(3,10,4,2,'#7dc46c');P(4,9,2,1,'#8fd17c');P(9,11,4,2,'#7dc46c');P(10,10,2,1,'#8fd17c');
-    P(4,2,8,6,'#e8506c');P(5,1,2,1,'#e8506c');P(9,1,2,1,'#e8506c');P(5,8,6,1,'#e8506c');P(5,2,2,3,'#f4a7b9');P(7,0,2,3,'#e8506c');P(10,3,1,4,'#e8506c');}],
   aTodo:['To-do',P=>{   /* a paper note on a peg */
     P(3,3,10,12,'#fffdf7');P(3,14,10,1,'#d9c4a3');P(12,4,1,10,'#d9c4a3');P(6,0,4,5,'#a06c48');P(6,0,4,1,'#c99b5c');
     P(5,7,6,1,'#4a3830');P(5,9,5,1,'#4a3830');P(5,11,6,1,'#4a3830');}],
@@ -29026,7 +29032,7 @@ frTip.querySelector('.frx').onclick=e=>{e.stopPropagation();frSet(FR_DONE);};
 let frGo=null;
 frTip.onclick=e=>{if(!frGo||e.target.closest('.frx'))return;e.stopPropagation();const [x,y]=frGo;vegTap(x,y);};
 // the lowest screen y a tip may point at: the top of the buttons along the bottom (CSS px)
-function frFloor(){let f=innerHeight;for(const el of [mapBtn,chatBtn,document.getElementById('chatbar'),document.getElementById('bHome'),document.getElementById('live'),document.getElementById('coins')]){
+function frFloor(){let f=innerHeight;for(const el of [mapBtn,flBtn,chatBtn,document.getElementById('chatbar'),document.getElementById('bHome'),document.getElementById('live'),document.getElementById('coins')]){
     if(!el)continue;const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&r.top>innerHeight*.5)f=Math.min(f,r.top);}
   return f;}
 function frStep(){return home&&home.created?(home.fr1|0):0;}
@@ -29168,6 +29174,7 @@ function drawBubbles(){
 function frame(now){
   if(zoomN&&zoomWhere()!==zoomFor)zoomN=0;   // each place (garden, forest) starts unzoomed
   if(started&&scaledFor!==scaleKey())resize(); // entering or leaving the cottage: its own scale
+  flBtnTick();
   {const fo=scene==='house'&&hroom===4;if(fo!==document.body.classList.contains('inforest'))document.body.classList.toggle('inforest',fo);}
   {const ic=scene==='house'&&hroom===5;if(ic!==document.body.classList.contains('incafe'))document.body.classList.toggle('incafe',ic);if(!ic)promptPin(null);}   // the café dresses the buttons in its own wood
   const dt=Math.min(.05,(now-last)/1000);last=now;tapBufTick();const t=Math.max(0,(now-t0)/1000);   // the first frame can come a moment before t0: never negative
@@ -29687,7 +29694,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
 .gcard.code #gResend.off{color:#9f9ca2;opacity:1;font-weight:400}
 .gcard.code .gnote{margin-top:-4px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=1798139355"></script>
+<script src="config.js?v=1798140678"></script>
 <script>
 /* Sisi's Garden web app: login + Supabase bridge.
    Gives the game the same small interface it had inside Claude (db, user, room). */
@@ -29862,7 +29869,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
   if (!SOLO && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- always the newest version, without hard reloads ---------- */
-  const BUILD = '24.12. 20:09';
+  const BUILD = '24.12. 20:31';
   const goNew = v => location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
   let updChip = null;
   async function checkVersion(auto) {
@@ -30881,7 +30888,7 @@ new MutationObserver(ms=>{for(const r of ms){const t=r.target;
     const foot = help.querySelector('.pfoot'), left = foot && foot.querySelector('span');
     const info = document.createElement('div'); info.className = 'acct';
     const who = document.createElement('div'); who.textContent = 'Signed in as ' + (sbUserEmail || 'you'); who.style.wordBreak = 'break-all';
-    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:09';
+    const ver = document.createElement('div'); ver.style.opacity = '.6'; ver.style.marginTop = '2px'; ver.textContent = 'Version 24.12. 20:31';
     if (SOLO) { info.appendChild(ver); if (foot) help.insertBefore(info, foot); else help.appendChild(info); return; }
     info.appendChild(who); info.appendChild(ver);
     const out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Sign out';

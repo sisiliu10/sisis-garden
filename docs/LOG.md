@@ -7,9 +7,17 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
 ## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
 - Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
-- Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Darunter "All wishes" (Abstimmung und Liste).
-- Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Geblieben: Melden/Blockieren, Abmelden, Konto löschen.
-- Annahme: Apple verlangt einen Kontaktweg, darum bleibt er als stiller Textlink "Whisper to the gardener".
+- Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Die Liste und die Abstimmung öffnet nur Sisi, mit einem Tipp auf den Himmel.
+- Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Auch weg (Sisi, zweite Runde): "All wishes", "Whisper to the gardener", der Hinweis zum Melden. Geblieben: Melden/Blockieren beim Tippen auf einen Spieler oder ⋯, Abmelden, Konto löschen.
+- Annahme: Als Kontaktweg für Apple gelten Impressum/Support-Link und die Wunschkarte; Spieler können vorerst nicht abstimmen.
+
+## 24 Dec 2026, abends: Pflanz-Knopf unten neben der Karte
+- Sisi: "neue pflanzen anbauen (unabhängig vom beet) sollte präsenter sein", "zu dolle versteckt oben". Aus drei Entwürfen (Knopf unten, Blumenwagen, Blase auf der Wiese) hat sie den Knopf gewählt: eine Tulpe neben der Karte (`flBtn`, `flBtnTick` in `10-flora.js`), nur im eigenen Garten, weg beim Verschieben. "Plant" ist aus "+ Add" raus.
+- Sisi: "beet ist nur dafür da um essen anzupflanzen". Offen bei ihr: Sonnenblume aus der Beet-Auswahl, Rote Bete aus der Wiesen-Auswahl nehmen?
+
+## 24.12.2026 abends: Traktor schlichter, Hände am Lenkrad (live)
+- Sisi hat "Hände ans Lenkrad" und "etwas schlichter" gewählt und nach vorher/nachher "Live stellen" getippt. Anhänger und Mitfahren nicht gewählt.
+- `TRAC_ART2` neu mit ruhigen Flächen, gleiche Größe, gleiches Rot; `drawAvatar` kennt `wheel` (Arme am Lenkrad) und `bob` (Wippen).
 
 ## 24 Dec 2026, abends: keine Beete mehr oben in der Samenkarte, Date-Tisch immer frei
 - Sisi: "Mag die Quadrat View oben nicht", "zu geometrisch". Nach einem weicher gezeichneten Entwurf hat sie "ganz weglassen" gewählt: `vgSelMap` ist gelöscht. Die gewählten Plätze zeigen die gelben Ecken im Garten, die Zahl steht im Titel.

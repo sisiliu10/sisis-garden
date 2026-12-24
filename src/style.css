@@ -173,7 +173,7 @@
   /* editing a plant needs the whole form: let the panel grow up to the top buttons */
   #dlg.low:has(#dForm:not([hidden])){max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}
   /* phones: the map button sits where the panel ends, so it steps aside while a panel is open */
-  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #mapMenu,body:has(#dlg.show) .chatbtn,body:has(#dlg.show) .chatbar,body:has(#dlg.show) #chatWin{display:none}}
+  @media (max-width:560px){body:has(#dlg.show) #mapBtn,body:has(#dlg.show) #bPlant,body:has(#dlg.show) #mapMenu,body:has(#dlg.show) .chatbtn,body:has(#dlg.show) .chatbar,body:has(#dlg.show) #chatWin{display:none}}
   .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   #dCode{font-size:22px;font-weight:700;letter-spacing:1px}
   #dLv{display:none}
@@ -684,7 +684,6 @@
 .hblkh{font-family:Silkscreen,monospace;font-size:var(--sk12,12px);letter-spacing:1px;text-transform:uppercase;color:#8b8490;margin-bottom:4px}
 .hblkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
 .hblkr .btn{font-size:13px;padding:3px 9px}
-.help .hsafe{font-size:13px;line-height:17px;color:#5a5560;margin:0 0 10px}
 .agrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;margin:16px 0 4px}
 .acell{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer}
 .acell[hidden]{display:none}
@@ -692,8 +691,6 @@
 .acell b{font-size:15px;line-height:18px}
 .acell:disabled{opacity:.4;cursor:default}
 .acell:not(:disabled):active img{transform:translateY(2px)}
-.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-.hlinks .btn{font-size:14px;padding:5px 12px}
 
 /* coins + shop */
 .ci{display:inline-block;width:10px;height:10px;flex:none;background:linear-gradient(#fff6c8,#fff6c8) 2px 2px/2px 2px no-repeat,#f2c94c;box-shadow:inset -2px -2px 0 #c9962a,0 0 0 2px #8a6414}
@@ -1651,7 +1648,7 @@ body.idaon #chatbar,body.idaon #chatBtn,body.idaon #chatWin{display:none!importa
 .snow .label{color:#2f5f2a;text-shadow:0 var(--gl) 0 #fffdf7,var(--gl) 0 0 #fffdf7,calc(-1*var(--gl)) 0 0 #fffdf7,0 calc(-1*var(--gl)) 0 #fffdf7}
 
 /* the portal build (CrazyGames, src/solo.js): no account, so nothing that needs other players */
-.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin,.solo #bKeeper,.solo .hsafe{display:none!important}
+.solo #bGardens,.solo #live,.solo #chatBtn,.solo #chatbar,.solo #chatWin{display:none!important}
 /* the shop's free coins for a video (portal only, when ads are on) */
 .shad{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;background:#fff6d8;border:2px solid var(--ink);padding:8px 10px}
 .shad .n{font-size:14px;line-height:1.2}
@@ -2222,11 +2219,8 @@ input,textarea,[contenteditable],[contenteditable] *{-webkit-user-select:text;us
 #helpOk,#grillNo,#fishNo,#mailNo,#askNo,#pinX,#skyNo,#eggNo,#repNo,#cfrX,#grX,#iNo,#vegX{display:none}
 /* Help = the wishing card (Sisi, 24 Dec 2026): a night sky with the wand (08-ideas.js, 3 CSS px per art pixel), one field, two quiet links */
 .wsky{display:block;width:100%;height:186px;margin:12px 0 0;image-rendering:pixelated;background:#221a42;clip-path:var(--sf-tile-clip)}
-.help .wline{font-size:17px;line-height:22px;margin:14px 0 0;min-height:44px;text-wrap:pretty}
+.help .wline{font-size:17px;line-height:22px;margin:14px 0 0;min-height:22px;text-wrap:pretty}
 .help .ideaf{margin-top:8px}
-.hlinks{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 0}
-.wlink{font:inherit;font-size:15px;line-height:20px;padding:6px 0;border:0;background:none;color:#6b4430;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.help .hsafe{margin:14px 0 0}
 @media (max-height:700px){.wsky{height:126px}}
 #grillM .stillsub{display:none}
 /* no double-tap zoom anywhere: taps stay taps (petting, brushing, grilling) */
@@ -2278,7 +2272,13 @@ body.pathing #chatBar,body.pathing .frtip{display:none}
    Dynamic Island and the home bar, buttons, texts and cards move in by what those cover ---- */
 html.edge{--sat:env(safe-area-inset-top,0px);--sab:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
 html.edge :is(.hud.r,.coinpop,#lvl.lvlp,.toast,.movebar,.btn.qjoin,#foHud,#dlg.dock){translate:0 var(--sat)}
-html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
+html.edge :is(.hud.l,.chatbtn,.chatbar,#chatWin,#mapBtn,#bPlant,#mapMenu,.banner,.prompt:not(.pin),#dlg.low){translate:0 calc(-1*var(--sab))}
 html.edge .modal{padding-top:calc(var(--sat) + 6px);padding-bottom:calc(var(--sab) + 12px)}
 html.edge #cfmM .panel.cfmp,html.edge #mapM .mapp{max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
 
+
+/* the Plant button beside the map (10-flora.js): 18 sticker pixels, whole screen pixels each */
+#bPlant{position:fixed;right:98px;bottom:12px;z-index:6;width:54px;height:54px;padding:0;border:0;background:no-repeat 0 0/100% 100%;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(42,36,48,.28));cursor:pointer}
+#bPlant[hidden]{display:none}
+@media (max-width:560px){#bPlant{right:68px;bottom:6px;width:48px;height:48px}body.chatOn #bPlant{bottom:58px}}
+@media (max-width:560px) and (min-resolution:1.9dppx) and (max-resolution:2.1dppx){#bPlant{width:45px;height:45px}}

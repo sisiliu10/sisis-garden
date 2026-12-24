@@ -255,7 +255,7 @@ document.getElementById('bAdd').onclick=()=>{
 };
 document.getElementById('aCancel').onclick=()=>addM.classList.remove('show');
 document.getElementById('aArr').onclick=()=>{addM.classList.remove('show');arrStart();};
-document.getElementById('aPlant').onclick=()=>{addM.classList.remove('show');openFloraSeeds();};   // a plant that grows on its own (10-flora.js)
+/* no Plant in + Add (Sisi, 24 Dec 2026): it has its own button beside the map (10-flora.js) */
 /* no To-do in + Add (Sisi, 19 Dec 2026): to-dos are added by tapping the washing line */
 function addItem(bed){
   addM.classList.remove('show');

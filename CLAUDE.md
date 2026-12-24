@@ -111,7 +111,8 @@ login: Supabase. Email: Resend.
   the play lawn (pool `POOL` at y 354, seesaw `WS`), the hedge with the gate (y 446), flower beds and washing line left,
   vegetable garden right, the order board left of the path below the hedge (above the washing line), the pond with jetty, grill and bucket at the bottom.
   Beds placed before 11 Dec keep their old y: `bedY()` reads y<=440 90 px lower.
-- Plants you sow (`10-flora.js`): + Add -> "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
+- Plants you sow (`10-flora.js`): the tulip button at the bottom beside the map (`#bPlant`, own garden only; Sisi, 24 Dec 2026: "zu versteckt oben",
+  so no Plant in "+ Add"; the vegetable bed is only for food) opens "Sow a plant" (FLORA, 10 min to 24 h, 2-40 coins), into the free spot of
   `FL_ZONE` nearest you; watering (tap) takes a third off the time left, once per half hour; two taps pull a grown one up;
   at most 10. Row `gardens/<uid>/x/flora` (bridge `__flora`), public, visitors only look.
 - Vegetables (`10-veg.js`): right of the hedge gate (`VZONE`), ONE big bed with a log fence back and front (Sisi's reference,
@@ -155,7 +156,7 @@ login: Supabase. Email: Resend.
   `gardens/<uid>/x/alp` stay. It grazes in the plant meadow: a friend or sown plant in front of it keeps the tap
   (`alpBehindTap`, both in `gardenDown` and `beginTravelTouch`). Friends pet it once a day (`gardens/<guest>/x/pat-<host>`).
   A new VEG kind needs a heap colour key (o/r/u/y/L/b/g) for the crate. The old care screen: `docs/HISTORY.md`.
-- Tractor (`10-car.js`, Sisi 24 Dec 2026, drawn after her pictures pixel for pixel; "I can ride it"; two looks, `TRAC_KIND`: 0 the red one with a cab in Garden 72 colours, 1 (live) the open one after her second picture, painted red (Sisi: "der offene aber Traktor Farbe soll rot sein"), greys from her picture with palette:off, you see the driver): everyone's farm has one right of the path (`TRAC`), free. Tap: you walk over and climb into the cab, tap where to go or keys, tap it or space to get out. It moves like walking (13-loop, `gGo` paths; stops at water) and stays parked where you get out (offset `bg.tractor`, `BIG_FIX`); a visitor's ride ends with it back on its spot. `drive.tr`, presence `cr` 33/34. Journey "tractor". A fifth smaller since the evening of 24 Dec 2026 ("bisschen zu groß"). Wider than you: `tracTight` keeps it off trunks, beds and water.
+- Tractor (`10-car.js`, Sisi 24 Dec 2026, drawn after her pictures pixel for pixel; "I can ride it"; two looks, `TRAC_KIND`: 0 the red one with a cab in Garden 72 colours, 1 (live) the open one after her second picture, painted red (Sisi: "der offene aber Traktor Farbe soll rot sein"), greys from her picture with palette:off, you see the driver): everyone's farm has one right of the path (`TRAC`), free. Tap: you walk over and climb into the cab, tap where to go or keys, tap it or space to get out. It moves like walking (13-loop, `gGo` paths; stops at water) and stays parked where you get out (offset `bg.tractor`, `BIG_FIX`); a visitor's ride ends with it back on its spot. `drive.tr`, presence `cr` 33/34. Journey "tractor". A fifth smaller since the evening of 24 Dec 2026 ("bisschen zu groß"). Plain on purpose (Sisi, same evening: "etwas schlichter"): big calm areas, no rivets or vents; both hands on the wheel (`wheel`/`bob` in `drawAvatar`), the driver rocks a pixel while it rolls. No trailer, no passengers (she didn't pick them). Wider than you: `tracTight` keeps it off trunks, beds and water.
 - Trees on the farm are things (`treeAdd`, `TREES` in `10-veg.js`, Sisi 24 Dec 2026: nothing stands on a tree's crown, "gilt auch für andere Sachen z.B. Avatar"): drawn again in depth order (`treeItems`), trunk and bush block everyone (`farmTreeBlocked`), a tap on a crown leads in front of the tree (`treeFront`), moved things slide off crowns, beds and the house (`treeOver`, `arrClear`). Paint any new tree through `treeAdd`. Saved spots stay as they are until moved.
 - Honey Maze (`10-hive.js`, Sisi 16 Dec 2026, our own bee maze instead of a brand game): cabinet bottom right beside the photo booth, pollen, nectar flowers, wasps, 3 hearts. Journey "honey maze".
 - Arcade hall: no name signs over the machines (Sisi, 14 Dec 2026: "gar keine Beschriftungen").
@@ -260,7 +261,7 @@ login: Supabase. Email: Resend.
   page to its palette colour; new art picks palette colours. A new colour only with Sisi's OK. A line marked
   `/*palette:off*/` in `bridge.js` keeps its colours (build and palette test skip it).
 - Help (the ?) is the card "Make a wish" (`08-ideas.js`, Sisi 24 Dec 2026): night sky with a magic wand, each player's wish a star; no how-to pictures, no
-  letter sticker, no import. The quiet link "Whisper to the gardener" is the contact Apple asks for: keep it, like report/block, Sign out and Delete account.
+  letter sticker, no import. No links or hints on it either (Sisi): the list of wishes and the vote open only for her, by tapping the sky. Keep for Apple: Blocked list, Sign out, Delete account.
 - Sticker style everywhere (Sisi, 14 Dec 2026): an action or thing is a drawn sticker (`hudSticker`, ink outline) with one
   word under it, no boxes, no explaining sentences, no Cancel (× or a tap beside closes). Always check it looks aesthetic.
 - Pixel-art style for all game UI (Pixelify Sans, ink #2a2430, paper #fffdf7, hard shadows). Not boxy (Sisi, 15 Dec 2026):

@@ -119,12 +119,14 @@ function wishDraw(t){
 }
 function wishTick(now){if(!help.classList.contains('show')){wishRaf=0;return;}wishRaf=requestAnimationFrame(wishTick);
   const f=Math.floor(now/80);if(f===wishFrame)return;wishFrame=f;wishDraw(now/1000);}
-function wishOpen(){wishSay('Psst … what would you wish for?'+(SOLO?'':' Every wish becomes a star for all to see.'));
+function wishOpen(){wishSay('Psst … what would you wish for?');
   loadIdeas();if(matchMedia('(prefers-reduced-motion:reduce)').matches){wishDraw(1);return;}if(!wishRaf)wishRaf=requestAnimationFrame(wishTick);}
 function wishCast(){try{Sfx.yay(.35);}catch(e){}if(matchMedia('(prefers-reduced-motion:reduce)').matches)wishDraw(1);else wishT0=performance.now()/1000;}
 function openIdeas(){help.classList.remove('show');ideasM.classList.add('show');renderVote();loadVotes();renderIdeas();loadIdeas(true);
   if(myId===OWNER_ID){try{localStorage.setItem('ideas-seen',String(Date.now()));}catch(e){}ideaBadge();}}
-document.getElementById('bIdeas').onclick=openIdeas;
+/* the list of wishes and the vote: only Sisi opens it, by tapping the sky (24 Dec 2026: no links on the card) */
+if(!SOLO)document.getElementById('wSky').onclick=()=>{if(myId===OWNER_ID)openIdeas();};
+window.__wishes=openIdeas;
 document.getElementById('bHelp').addEventListener('click',wishOpen);
 document.getElementById('ideasNo').onclick=()=>ideasM.classList.remove('show');
 ideasM.addEventListener('click',e=>{if(e.target===ideasM)ideasM.classList.remove('show');});
