@@ -11,6 +11,27 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 - Zweite Runde (Sisi: "vom Layout näher an den anderen Welten, einheitlich, aber unterschiedliche Stile", Pixel kritisch prüfen): Aufbau jetzt wie im Garten (Name und Berg oben, Zelt, Feuer, Wasserloch, gerader Weg nach unten, Blick geht hoch und runter statt seitwärts), ruhiger Boden mit Grasbüscheln, runde Schatten, Baumkronen nach dem Rezept der Farmbäume; Berg, Baobab, Flamingos, Gazellen und Stühle neu gemalt.
 - Annahmen: immer goldene Stunde, auch nachts und im Dezember; keine Münzen, nichts gespeichert; Farben aus Garden 72 und Mischungen daraus. Baut auf der neuen Karte auf (Branch der Kartenordnung).
 
+## 24 Dec 2026, nachts: die Küche im Häuschen ist erstmal weg
+- Sisi: "entferne Küche for now". Schalter `KITCHEN_OFF` (oben in `03-cottage.js`): kein Durchgang mehr im Wohnzimmer, dort dürfen jetzt Möbel stehen; der Ofen (800 Münzen) steht nicht mehr zum Kauf.
+- Damit ist auch Kochen aus (ging nur am Herd). Gekaufte Öfen bleiben gespeichert, fertige Gerichte lassen sich weiter verkaufen, Ida nimmt sie weiter.
+
+## 24 Dec 2026, nachts: das Tier-Album ist weg
+- Sisi (Bild vom Album im Briefkasten): "Das weg". Der Briefkasten zeigt nur noch Briefe, ohne Reiter; auch der Sticker "Album" am Briefkasten von Freunden und "New in your album" sind weg.
+- Tiere kommen weiter vorbei, ihre Besuche werden weiter gezählt (nichts gelöscht), nur nicht mehr gezeigt.
+- Annahme: am Briefkasten von Fremden passiert jetzt nichts mehr, dort gab es nur das Album.
+
+## 24 Dec 2026, spätabends: der Traktor sieht aus wie auf Sisis neuem Bild (live)
+- Sisi (Bild): "Traktor sollte eher so aussehen". Kirschrot, Gänseblümchen auf der Haube, brauner Sitz, cremefarbene Felgen und Grill, Lampe vorn. Aus dem Bild auf 55 x 37 Spielpixel übertragen, praktisch gleich groß wie vorher.
+- Annahme: die Farben aus ihrem Bild gelten (Garden 72 hat kein Kirschrot), das Lenkrad bleibt grau ohne schwarzen Rand.
+
+## 24 Dec 2026, nachts: Pflanzen verschwinden nicht mehr beim Hingehen
+- Sisi: "if I got to a plant than the plant is gone ? why ?". Zweimal tippen innerhalb von 3 s riss eine ausgewachsene Pflanze aus, der Hinweis dazu war unsichtbar. Jetzt läuft man nur hin und sie wippt; herausnehmen nur über die Schaufel-Blase darüber (`flDig`).
+
+## 24 Dec 2026, nachts: nichts Festes liegt mehr unter Traktor, Auto oder Füßen (live)
+- Sisi (Bild: Traktor auf dem Springbrunnen): "pls fix. Generell überlege gegen welche Objekte man nicht drauf kommen sollte visuell". Traktor und Sportwagen prüfen jetzt ihre ganze Breite statt nur die Mitte (`rigHits`), ein Tipp führt außen herum.
+- Zu Fuß neu fest: Brunnenrand, Fuß der Rutsche, Vogelscheuche, Bienenstock, goldener Zwerg, Flamingos, Bogenpfosten, Zaun unter dem Hof, Preisschild und Pflöcke des nächsten Beets.
+- Annahme: durch das Tor in der Hecke passt der Traktor weiter, obwohl er breiter ist als die Lücke; sonst käme er nicht vom Hof in den Garten.
+
 ## 24 Dec 2026, spätabends: ruhigere Baumkronen
 - Sisi: "bäume grade alle ugly", dann "live" zum Vorher/Nachher. `farmTree` (10-veg.js): keine verstreuten dunklen Blattflecken mehr, sechs Kronen-Bällchen mit einem Rand, Schatten unter jedem, Licht oben links.
 - Offen auf eigenen Zweigen (nicht live): chinesischer Garten aufgeräumt (`claude/zh-tidy`: Laternen am Steg, Wippe/Teich weg von der Mauer, weniger Trittsteine in Sandton, neuer Bambus), Kirschbaum auf der Wiese (`claude/zh-cherry`). Bild-Garten verworfen ("too crowded"), liegt auf `claude/zh-bamboo`.

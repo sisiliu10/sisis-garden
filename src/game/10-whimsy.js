@@ -11,6 +11,11 @@ let climb=null;   // climbing the treehouse ladder: {t, up}
 // walk there round whatever is in the way (campfire logs, plants, the fountain, the pool): a search over a 4-pixel grid
 // of the garden, then only the corners of the way are kept
 function gGo(tx,ty,cb){
+  if(!(drive&&(drive.tr||drive.plan)&&scene==='garden'))return gGo1(tx,ty,cb);
+  rigMemo=new Map();try{   /* tractor or car: to the nearest place where all of it fits */
+    if(blocked(tx,ty)){let hit=null;for(let r=4;r<=72&&!hit;r+=4)for(let a=0;a<16&&!hit;a++){const x=Math.round(tx+Math.cos(a*Math.PI/8)*r),y=Math.round(ty+Math.sin(a*Math.PI/8)*r);if(!blocked(x,y))hit=[x,y];}if(!hit)return;[tx,ty]=hit;}
+    gGo1(tx,ty,cb);}finally{rigMemo=null;}}
+function gGo1(tx,ty,cb){
   const C=4,x0=-OX+6,y0=146,nx=Math.ceil((CW+2*OX-12)/C)+1,ny=Math.ceil((WORLD_H-6-y0)/C)+1;
   const ci=(x,y)=>[clamp(Math.round((x-x0)/C),0,nx-1),clamp(Math.round((y-y0)/C),0,ny-1)],P=(i,j)=>[x0+i*C,y0+j*C];
   // a pixel of room on every side: a path that hugs an edge (the veg patch's fence) left the avatar a hair inside it, stuck
@@ -20,9 +25,11 @@ function gGo(tx,ty,cb){
   if(clear(av.x,av.y,tx,ty)){done();return;}
   const [si,sj]=ci(av.x,av.y),[ti,tj]=ci(tx,ty),prev=new Int32Array(nx*ny).fill(-1),Q=[si+sj*nx];prev[si+sj*nx]=si+sj*nx;
   let found=false;
+  const rig=!!rigMemo,tight=(x,y)=>!rigWorse(av.x,av.y,x,y)&&!isWater(x,y);   /* tractor or car: the first steps, and if there is no roomy way all of it, may squeeze through */
+  for(const near of rig?[8,1e9]:[0]){if(found)break;prev.fill(-1);prev[si+sj*nx]=si+sj*nx;Q.length=1;
   for(let h=0;h<Q.length&&!found;h++){const c=Q[h],i=c%nx,j=(c-i)/nx;
     for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const k=a+b*nx;if(prev[k]>=0)continue;
-      if(!(a===ti&&b===tj)&&!ok(...P(a,b)))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}
+      if(!(a===ti&&b===tj)&&!ok(...P(a,b))&&!(rig&&Math.hypot(a-si,b-sj)<near&&tight(...P(a,b))))continue;prev[k]=c;if(a===ti&&b===tj){found=true;break;}Q.push(k);}}}
   if(!found){done();return;}
   const path=[];for(let k=ti+tj*nx;k!==si+sj*nx;k=prev[k])path.unshift(P(k%nx,(k-k%nx)/nx));path[path.length-1]=[tx,ty];
   const pts=[];let fx=av.x,fy=av.y,i=0;

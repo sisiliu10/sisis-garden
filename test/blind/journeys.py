@@ -119,9 +119,12 @@ def sow_and_water(pw, chk, device):
         chk("after its time it is grown", wait_text_fn(pg, lambda: F()["plants"][0]["prog"] >= 1, 3000), str(F()))
         pg.wait_for_timeout(3200)
         c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
-        chk("a grown plant: the first tap says its name", tag("Tap again"))
-        c.point(*pg.evaluate("()=>window.__floraSpot(0)"))
-        chk("the second tap pulls it up", wait_text_fn(pg, lambda: F()["n"] == 0, 8000), str(F()))
+        pg.wait_for_timeout(300); c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(2500)
+        c.point(*pg.evaluate("()=>window.__floraSpot(0)")); pg.wait_for_timeout(1500)
+        chk("a grown plant stays however often you tap it (Sisi, 24 Dec 2026)", F()["n"] == 1, str(F()))
+        dig = pg.evaluate("()=>window.__flDig()"); chk("standing at it, a shovel bubble shows", bool(dig))
+        c.point(*dig)
+        chk("only the shovel takes it out", wait_text_fn(pg, lambda: F()["n"] == 0, 3000), str(F()))
     finally:
         c.close()
 
@@ -859,7 +862,7 @@ def kitchen(pw, chk, device):
         c.close()
 
 
-# --- visitors: animals drop by, the mailbox collects their notes and gifts, the album keeps them -------------
+# --- visitors: animals drop by, the mailbox holds letters only -------------
 def visitors(pw, chk, device):
     c = Ctx(pw, device); pg = c.pg
     Z = lambda: pg.evaluate("()=>window.__zooState()")
@@ -868,10 +871,10 @@ def visitors(pw, chk, device):
         pg.evaluate("()=>window.__area('garden')"); pg.wait_for_timeout(600)   # home opens on the farm: walk up to the cottage
         ok = wait_text_fn(pg, lambda: Z()["t"] > 0, 8000)
         chk("the mailbox by the cottage starts with a welcome letter", ok and any(m["k"] == "h" for m in Z()["m"]), str(Z())[:200])
-        # an animal turns up: a hedgehog by the compost; seeing it puts it in the album, a tap makes it hop
+        # an animal turns up: a hedgehog by the compost; seeing it counts the visit, a tap makes it hop
         pg.evaluate("()=>{window.__zooForce=['hedgehog'];}")
         counted = wait_text_fn(pg, lambda: (Z()["a"].get("hedgehog") or {}).get("n", 0) >= 1, 9000)
-        chk("a hedgehog turns up and goes into the album", counted, str(Z()["a"]))
+        chk("a hedgehog turns up and is counted", counted, str(Z()["a"]))
         sp = pg.evaluate("()=>window.__zooSpot('hedgehog')")
         if sp: c.point(*sp); pg.wait_for_timeout(300)
         # time passes: animals come by while you are away, but they write no letters any more (Sisi, 15 Dec 2026: "zu viele Briefe")
@@ -881,12 +884,9 @@ def visitors(pw, chk, device):
         opened = wait_seen(pg, pg.locator("#mailM .mlt").first, 4000)
         chk("tap the mailbox: only the welcome letter", opened and pg.locator("#mailM .mlt:not(.mlw)").count() == 1)
         if not opened: return
-        c.press(pg.get_by_role("button", name="Album"))
-        cards = pg.locator("#mailM .zc"); pg.wait_for_timeout(200)
-        chk("the album shows every kind of animal, the missing ones with a hint", cards.count() == 15 and pg.locator("#mailM .zc.no").count() >= 1, str(cards.count()))
-        chk("the hedgehog is in it", seen(pg.locator("#mailM .zc", has_text="Hedgehog")))
+        chk("no album and no tabs in the mailbox (Sisi, 24 Dec 2026)", pg.locator("#mailM .tabs").count() == 0 and "album" not in pg.locator("#mailM").inner_text().lower())
         c.press(pg.locator("#mailM .mx"))
-        chk("close: back in the garden", not seen(pg.locator("#mailM .zgrid")))
+        chk("close: back in the garden", not seen(pg.locator("#mailM .mltl")))
     finally:
         c.close()
 
@@ -916,6 +916,10 @@ def tractor(pw, chk, device):
             for _ in range(2): c.point(*pg.evaluate("(f)=>window.__garden(f[0]-12,f[2]-20)", tree)); pg.wait_for_timeout(5000)
             m = T("me"); chk("a tap on a crown: the tractor stops in front of the tree, not on it", T("on") and m[1] >= tree[2], f"{m} {tree}")
         hit = pg.evaluate("()=>window.__trac.tight(70,730)"); chk("no driving over a bed", hit, str(hit))
+        # nothing solid is ever under any part of it (Sisi, 24 Dec 2026: "auf den Springbrunnen fahren")
+        on = {k: pg.evaluate("([x,y])=>window.__rig(x,y)", p) for k, p in dict(fountain=[92, 258], pool=[140, 372], jetty=[120, 548], slide=[180, 172], fence=[60, 955]).items()}
+        chk("not even its nose fits on the fountain, pool, jetty, slide or fence", all(on.values()), str(on))
+        chk("the gate, the path and the meadow stay open to it", not any(pg.evaluate("([x,y])=>window.__rig(x,y)", p) for p in ([120, 410], [135, 440], [120, 300], [225, 600])))
         if c.mobile: c.point(*T("spot"))
         else: pg.keyboard.press("Space")
         pg.wait_for_timeout(700)
@@ -1632,7 +1636,8 @@ def music(pw, chk, device):
         go("Garden"); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
         chk("the living room plays the record (the cottage tune unless you put on another)", tune("home"), str(M()))
         c.point(*room(204, 111))
-        chk("the kitchen has its own breakfast tune", tune("kitchen", 10000), str(M()))
+        pg.wait_for_timeout(2500)   # the kitchen is out (KITCHEN_OFF, Sisi 24 Dec 2026): a plain wall on the right
+        chk("no kitchen: a tap on the right edge keeps you in the living room", pg.evaluate("()=>window.__kitchen().room") == 0, str(M()))
         b = pg.locator("#bMusic"); c.press(b); pg.wait_for_timeout(800)
         chk("♪ turns the music off", not M()["on"] and not M()["wanted"], str(M()))
         c.press(b)
@@ -1760,13 +1765,13 @@ def friend_gift(pw, chk, device):
         pg.evaluate("()=>{window.__firstSet&&window.__firstSet(9);window.__area('garden');}"); pg.wait_for_timeout(1000)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
         g = G(pg)
-        chk("friend's mailbox: stickers of your crate and the album", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher", "Album"], str(g))
+        chk("friend's mailbox: stickers of your crate and things to write", g["open"] and g["cells"] == ["Radish", "Carrot", "Letter", "Picture", "Voucher"], str(g))
         c.press(pg.locator("#giftCard .amc[aria-label=Carrot]")); pg.wait_for_timeout(800)
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/gift-uid-andre']||{}).data)||null", SISI)
         chk("a carrot goes in, written only in her own row", row is not None and row["k"] == "carrot" and row["n"] == "Sisi", str(row))
         chk("it left her crate", pg.evaluate("(s)=>window.__store['gardens/'+s+'/x/veg'].data.b.carrot", SISI) == 2)
         c.point(*pg.evaluate("()=>window.__mailSpot()")); pg.wait_for_timeout(800)
-        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher", "Album"], str(G(pg)))
+        chk("one gift a day: the card shows it was sent", G(pg)["cells"] == ["Sent", "Letter", "Picture", "Voucher"], str(G(pg)))
     finally:
         c.close()
     c = ctx({"gardens/uid-andre/x/gift-%s" % SISI: {"d": "2026-12-15", "n": "André", "k": "pumpkin", "at": now - 60000}}); pg = c.pg
@@ -1810,6 +1815,7 @@ def friend_letter(pw, chk, device):
         row = pg.evaluate("(s)=>((window.__store['gardens/'+s+'/x/ltr-uid-andre']||{}).data)||null", SISI)
         chk("the letter is written only in her own row", row is not None and row["n"] == "Sisi" and row["l"][-1]["t"] == "See you at the jetty!", str(row))
         chk("the paper says it was sent", L(pg)["sent"] and seen(pg.locator("#mailM .ltrdone")))
+        chk("nothing leads to an album or another list", pg.locator("#mailM .mlback").count() == 0)
         pg.evaluate("()=>window.__ltrWrite('uid-andre','p')"); pg.wait_for_timeout(500)
         chk("a picture: the drawing pad, twelve pencils and a rubber", seen(pg.locator("#mailM .ltrpad")) and pg.locator("#mailM .ltrsw").count() == 13)
         bx = pg.locator("#mailM .ltrpad").bounding_box()
@@ -1977,7 +1983,7 @@ JOURNEYS = [
     ("P toys", toys, PHONE),
     ("D music", music, DESKTOP),
     ("P music", music, PHONE),
-    ("D kitchen", kitchen, DESKTOP),
+    # ("D kitchen", kitchen, DESKTOP),
     ("D twofold", twofold, DESKTOP),
     ("P twofold", twofold, PHONE),
     ("D arcade hall", arcade_hall, DESKTOP),
@@ -1988,7 +1994,7 @@ JOURNEYS = [
     ("P honey maze", honey_maze, PHONE),
     ("D pinboard", pinboard, DESKTOP),
     ("P pinboard", pinboard, PHONE),
-    ("P kitchen", kitchen, PHONE),
+    # ("P kitchen", kitchen, PHONE),
     ("D safari", safari, DESKTOP),
     ("P safari", safari, PHONE),
     ("D forest", forest, DESKTOP),

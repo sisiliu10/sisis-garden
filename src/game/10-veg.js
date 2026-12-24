@@ -762,7 +762,12 @@ const vgPlotAt=(x,y)=>{
 };
 const vgLotAt=(x,y)=>{const nb=vgBeds();if(nb>=VBEDS.length)return -1;const P=vgBedRect(nb);return x>=P.x0-1&&x<=P.x1+1&&y>=P.y0-4&&y<=P.y1+2?nb:-1;};
 // the bed, the crate and the sign stand in the way (you plant from the front)
+/* the fence below the farm (open in the middle), the next lot's sign and its four stakes */
+const farmFenceBlocked=(x,y)=>y>948&&y<962&&(x>3&&x<109||x>131&&x<238);
+const vgLotBlocked=(x,y)=>{const nb=vgBeds();if(visiting||nb>=VBEDS.length)return false;const P=vgBedRect(nb),sy=P.y0+(VBH>>1)+12;
+  return Math.abs(x-P.x0-(VBW>>1))<13&&y>sy-4&&y<sy+3||[P.x0+4,P.x0+VBW-4].some(a=>Math.abs(x-a)<3)&&[P.y0+6,P.y0+VBH-4].some(b=>Math.abs(y-b)<3);};
 const vegBlocked=(x,y)=>{
+  if(farmFenceBlocked(x,y)||vgLotBlocked(x,y))return true;
   if(x<VZONE.x0-3||x>VZONE.x1+2||y<VZONE.y0-30||y>VZONE.y1+3)return false;
   if(BARN_ON&&Math.abs(x-186)<26&&y>651&&y<684)return true;
   if(BARN_ON&&Math.abs(x-219)<7&&y>677&&y<683)return true;   /* the hay bale */
@@ -1116,5 +1121,6 @@ function actBubbleDraw(x,y,kind,t){const bob=Math.sin(t*2.4)>.2?1:0,L=x-6,T=y-13
   const I=(a,b,w,h,c)=>R(L+a,T+b,w,h,c);
   if(kind==='wave'){I(3,2,1,4,'#f0c8a0');I(5,1,1,5,'#f0c8a0');I(7,1,1,5,'#f0c8a0');I(9,2,1,4,'#f0c8a0');I(2,5,1,2,'#f0c8a0');I(3,5,7,3,'#f0c8a0');I(4,8,5,1,'#d9a57a');I(8,5,2,3,'#d9a57a');}
   else if(kind==='water'){I(6,2,1,1,'#5b9bd5');I(5,3,3,2,'#5b9bd5');I(4,5,5,3,'#5b9bd5');I(5,8,3,1,'#3f6fae');I(5,5,1,2,'#9fd4e8');}
+  else if(kind==='dig'){I(5,2,3,1,'#8a5a36');I(6,3,1,3,'#c9925e');I(4,6,5,1,'#6d7a8a');I(4,7,5,1,'#cfd6da');I(5,8,3,1,'#cfd6da');I(6,9,1,1,'#9fb0bd');}   /* a little shovel */
   else{   /* pick: a little basket */
     I(4,2,5,1,'#8a5a36');I(3,3,1,2,'#8a5a36');I(9,3,1,2,'#8a5a36');I(2,5,9,1,'#6e4632');I(3,6,7,2,'#c9925e');I(4,8,5,1,'#a06c48');I(4,6,1,1,'#e6d0a8');I(6,6,1,1,'#e6d0a8');I(8,6,1,1,'#e6d0a8');}}
