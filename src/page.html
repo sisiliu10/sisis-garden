@@ -343,10 +343,8 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 
 <div class="modal" id="ideasM">
   <div class="panel ideap" role="dialog" aria-labelledby="ideasT">
-    <h2 id="ideasT">Ideas</h2>
+    <h2 id="ideasT">All wishes</h2>
     <div id="voteBox" class="votebox"></div>
-    <div class="lead" id="ideasLead">What would make the garden better? Everyone can read the ideas and give a ♥ to the ones they want too.</div>
-    <form id="ideaF" autocomplete="off" class="ideaf"><textarea class="inp" id="ideaIn" maxlength="200" rows="3" placeholder="My idea …"></textarea><button class="btn dark" type="submit">Send idea</button></form>
     <div id="ideaList" class="idealist"></div>
     <div class="pfoot"><span></span><button class="btn" type="button" id="ideasNo">Close</button></div>
   </div>
@@ -354,12 +352,11 @@ if(window.__gardenEdge||(window.Capacitor&&window.Capacitor.isNativePlatform&&wi
 
 <div class="modal" id="help">
   <div class="panel help">
-    <h2>How it works</h2>
-    <div class="hgrid" id="hGrid"></div>
-    <p class="hsafe">Tap a player, or the ⋯ next to a chat message, to report or block them.</p>
+    <h2>Make a wish</h2>
+    <canvas class="wsky" id="wSky" aria-hidden="true"></canvas>
+    <p class="wline" id="ideasLead" aria-live="polite"></p>
+    <form id="ideaF" autocomplete="off" class="ideaf"><textarea class="inp" id="ideaIn" maxlength="200" rows="2" placeholder="I wish the game had …" aria-label="Your wish"></textarea><button class="btn dark" type="submit">Send it to the stars</button></form>
     <div class="hblk" id="hBlk" hidden></div>
-    <div class="hlinks"><button class="btn" type="button" id="bIdeas">Suggest a feature</button>
-    <button class="btn" type="button" id="bKeeper">Write to the garden keeper</button></div>
     <div hidden><div id="gMine"><div id="nbList"></div><form id="nbAdd"><input id="nbN"><input id="nbU"></form><input type="checkbox" id="gSB"></div></div>
     <div class="pfoot"><span></span><button class="btn dark" id="helpOk">Got it</button></div>
   </div>

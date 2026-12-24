@@ -8,6 +8,13 @@ Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 ## 24 Dec 2026, spät: Grill nach Sisis zweitem Bild
 - Sisi (Bild): "make grill look a little bit more like thus", zur ersten freien Zeichnung: "nee bitte closer to the grill I sent you". Jetzt direkt aus ihrem Bild übernommen, auf zwei Drittel verkleinert und von Hand bereinigt (`GRILL_ART` in `10-fish.js`, 33 x 27): runde Eisenschale mit Glut, drei Beine, zwei Griffe, zwei dünne Rauchfäden. In Originalgröße (47 x 37) wäre er viel größer als die Figur. Die Grautöne und das Korall der Glut sind ihre (`palette:off`). Kein Schnee darauf, er glüht ja. `GRILL.x` 88.
 
+## 24 Dec 2026, abends: das Fragezeichen wird zur Wunschkarte
+- Sisi: "? redesign", "6 pixels remove", "Zauberstab schöner", "letter gone", "more lore logical", "import remove".
+- Neues ?-Symbol (dickes blaues Fragezeichen, der Punkt ist ein Stern). Die Karte heißt "Make a wish": Nachthimmel mit Zauberstab (`wishDraw` in `08-ideas.js`), jeder Wunsch aller Spieler ist ein Stern, eigene golden; ein neuer fliegt aus dem Stab hoch. Die Liste und die Abstimmung öffnet nur Sisi, mit einem Tipp auf den Himmel.
+- Weg: die sechs Bilder, der Brief-Sticker, "Got it", Import samt `#import`. Auch weg (Sisi, zweite Runde): "All wishes", "Whisper to the gardener", der Hinweis zum Melden. Geblieben: Melden/Blockieren beim Tippen auf einen Spieler oder ⋯, Abmelden, Konto löschen.
+- Dritte Runde (Sisi: klarer ein Feature-Wunsch, aber verspielt): "Got an idea for the game? Make a wish, and we might build it.", im Feld "I wish the game had …".
+- Annahme: Als Kontaktweg für Apple gelten Impressum/Support-Link und die Wunschkarte; Spieler können vorerst nicht abstimmen.
+
 ## 24 Dec 2026, abends: der Farmweg ist eine gerade Linie
 - Sisi: "warum sieht mein weg da so off aus". Der verlegbare Weg liegt auf einem 6er-Raster, der feste Weg zwischen den Beeten lag 3 Pixel daneben. `pthDraw` zieht die Außenkanten über den Beeten jetzt mit; gespeicherte eigene Wege bleiben unverändert.
 
