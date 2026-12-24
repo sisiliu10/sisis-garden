@@ -3766,7 +3766,7 @@ def book_cover(pw, chk, device):
         pg.route("**/openlibrary.org/**", search)
         pg.route("**/covers.openlibrary.org/**", cover)
         c.enter(visit=False); pg.evaluate("()=>window.__scene('house')"); pg.wait_for_timeout(1500)
-        c.point(*pg.evaluate("()=>window.__room(20,50)"))
+        c.point(*pg.evaluate("()=>window.__room(50,20)"))   # the books above the desk (24 Dec 2026) open the same shelf
         for ti in ("Second", "First"):
             pg.locator("#bkT").fill(ti); wait_seen(pg, pg.locator("#bkSug .sg"), 5000); c.press(pg.locator("#bkSug .sg")); pg.wait_for_timeout(300)
         chk("the bookshelf opens with its covers", wait_seen(pg, pg.locator("#booksM.show .slot .bk3.real").nth(1), 6000))
