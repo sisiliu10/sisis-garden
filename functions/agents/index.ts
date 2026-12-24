@@ -487,7 +487,7 @@ ${src ? '- Source (blurb): ' + src + '\n- Stick to the source, invent nothing.\n
     const bt = await ask(bp, 400, undefined, true, true);
     if (bt === null) return out({ error: 'ai', why: lastFail.join(', ').slice(0, 200) });
     let ds = bt.trim().replace(/^["„]|["“]$/g, '');
-    try { const j = JSON.parse(ds); if (typeof j === 'string') ds = j; else if (j && typeof j.text === 'string') ds = j.text; else if (j && typeof j.ds === 'string') ds = j.ds; } catch { /* plain text */ }
+    try { const j = JSON.parse(ds); if (typeof j === 'string') ds = j; else if (j && typeof j.text === 'string') ds = j.text; else if (j && typeof j.ds === 'string') ds = j.ds; else if (j && typeof j.description === 'string') ds = j.description; } catch { /* plain text */ }
     if (!ds || /^(EMPTY|LEER)\b/i.test(ds)) return out({ ds: '' });
     return out({ ds: ds.slice(0, 420) });
   }

@@ -5,6 +5,9 @@ Newest on top. A few lines per session: built, decided, assumed.
 
 Older entries (until 10 Dec 2026): `docs/LOG-archive.md`.
 
+## 24 Dec 2026, abends: kein roher Code mehr in Buchbeschreibungen
+- Sisi (Bild von "Breakneck"): die KI hatte die Beschreibung als JSON geschickt, das Spiel zeigte und speicherte es roh. `bkPlain` holt nur den Text heraus, beim Empfangen und beim Laden, also auch bei schon gespeicherten Büchern. `functions/agents` kennt das Feld `description` jetzt auch (wirkt erst beim nächsten Deploy, nicht nötig für die Reparatur). Journey "book text".
+
 ## 24 Dec 2026, abends: Beerenbusch weg, neues Preisschild fürs nächste Beet (live)
 - Sisi mag den kleinen Busch neben der Kiste nicht: ausgeblendet (`VBUSH_ON`), Beeren in der Kiste bleiben. Beeren gibt es im Wald; sie zählen jetzt auch beim Kochen und bei Serve (vorher nur die aus der Kiste).
 - "360"-Schild gefiel ihr nicht: aus zwei Varianten hat sie das helle Holzschild auf zwei Beinen gewählt (`vgLotSign`). Auf dem nächsten Beet-Platz wachsen keine Blümchen mehr.
