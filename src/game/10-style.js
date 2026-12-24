@@ -1493,9 +1493,9 @@ function zhGrove(x,y,h){
   for(const [u,c] of [[x+8,'#3c8a3a'],[x+3,'#4f9e43']]){ell(u,y+1,3,2,c);R(u-1,y-1,2,1,'#84bc52');}
 }
 function zhFarmBanks(){
-  for(const [x,y,h] of [[6,488,49],[230,520,59],[8,579,39],[237,667,42],[4,748,32],[235,802,40],[6,893,46]])zhGrove(x,y,h);
+  for(const [x,y,h] of [[6,488,49],[230,520,59],[8,579,39],[237,667,42],[4,748,32],[235,802,40],[6,893,46]])if(!zhPicOn()||y>560)zhGrove(x,y,h);   /* under her picture the lawn stays calm */
   if(!zhPicOn())zhWillow(35,550);
-  for(const [x,y] of [[55,560],[183,570],[72,593],[167,611],[182,659],[64,479],[197,482]])zhBank(x,y,9);
+  for(const [x,y] of [[55,560],[183,570],[72,593],[167,611],[182,659],[64,479],[197,482]])if(!zhPicOn()||y>560)zhBank(x,y,9);
   zhStep(120,590,7,3,1);zhStep(118,597,7,3,2);
 }
 function zhShore(cx,cy,rx,ry){
